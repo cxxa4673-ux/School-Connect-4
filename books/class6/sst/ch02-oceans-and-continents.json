@@ -15,6 +15,199 @@
    "text": "Prithvi ka 71% hissa paani - 5 mahasagar aur 7 mahadesh!"
   },
   {
+   "type": "h2",
+   "text": "1. Prithvi ki satah",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Prithvi ki satah ka lagbhag 71 pratishat hissa paani hai aur 29 pratishat zameen. Isliye prithvi ko \"neela grah\" (blue planet) kehte hain. Paani ke bade-bade bhaag mahasagar (oceans) hote hain aur zameen ke bade bhaag mahadesh (continents).",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Saat mahadesh hote hain: Asia (sabse bada), Africa, North America, South America, Antarctica, Europe aur Australia (sabse chhota). Paanch mahasagar hote hain: Pacific (sabse bada aur gehra), Atlantic, Indian, Southern (Antarctic) aur Arctic (sabse chhota).",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Mahadesh",
+    "Khaas baat",
+    "Ek udaharan"
+   ],
+   "rows": [
+    [
+     "Asia",
+     "sabse bada; sabse zyada aabadi",
+     "Himalaya, Ganga"
+    ],
+    [
+     "Africa",
+     "duniya ka sabse bada registan (Sahara)",
+     "Nile nadi"
+    ],
+    [
+     "North America",
+     "bada aur aadhunik",
+     "Mississippi nadi"
+    ],
+    [
+     "South America",
+     "duniya ka sabse bada rainforest",
+     "Amazon"
+    ],
+    [
+     "Antarctica",
+     "sabse thanda; barf hi barf",
+     "South Pole"
+    ],
+    [
+     "Europe",
+     "chhota par ghana aabadi",
+     "Alps pahad"
+    ],
+    [
+     "Australia",
+     "sabse chhota mahadesh",
+     "Kangaroo"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Mahasagar",
+    "Khaas baat"
+   ],
+   "rows": [
+    [
+     "Pacific (Prashant)",
+     "sabse bada aur sabse gehra"
+    ],
+    [
+     "Atlantic",
+     "S-shaped; dono taraf mahadesh"
+    ],
+    [
+     "Indian",
+     "Bharat ke naam se juda (Hind Mahasagar)"
+    ],
+    [
+     "Southern",
+     "Antarctica ke chaaron taraf"
+    ],
+    [
+     "Arctic",
+     "sabse chhota; uttar me barf se dhaka"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Mahasagar ka mahatva",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Mahasagar hamare liye bahut zaroori hain. Ye mausam ko niyantrit karte hain (barish laate hain), oxygen dete hain, khana (machhli) dete hain aur samudri jahaz ke raaste se vyapaar karate hain. Samundar me lakho jeev rehte hain - isliye use \"jeevan ka palna\" bhi kehte hain.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Samudri paani khaara (salty) hota hai kyunki usme namak ghula hota hai. Samundar ke tal par pahad, khaai (trench) aur maidan hote hain - yani samundar ke andar bhi bhoomi-aakar hote hain.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Prithvi ke saat mahadesh aur paanch mahasagar ke naam likho aur batao kaunsa sabse bada hai.",
+     ""
+    ],
+    [
+     "(1) Mahadesh: Asia, Africa, North America, South America, Antarctica, Europe, Australia.",
+     ""
+    ],
+    [
+     "(2) Mahasagar: Pacific, Atlantic, Indian, Southern, Arctic.",
+     ""
+    ],
+    [
+     "(3) Sabse bada mahadesh Asia aur sabse bada mahasagar Pacific hai.",
+     ""
+    ],
+    [
+     "(4) Sabse chhota mahadesh Australia aur sabse chhota mahasagar Arctic hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: mahadesh aur mahasagar ko mila dena. Yaad rakho - mahadesh zameen ka bhaag hote hain (Asia, Africa) aur mahasagar paani ka (Pacific, Atlantic). Arctic sabse chhota mahasagar hai, mahadesh nahi."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: Pacific sabse bada aur sabse gehra hai; Indian Ocean ka naam Bharat ke paas hone ke kaaran pada hai (purane naam \"Hind Mahasagar\" se)."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Prithvi ki satah ka kitna hissa paani hai?   (Uttar: Lagbhag 71 pratishat (71%).)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Sabse chhota mahadesh kaun sa hai?   (Uttar: Australia.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Blue planet poster",
+   "text": "Ek chart par prithvi ka gol banao aur usme saare mahadesh aur mahasagar rangeen karke likho. Neeche 3 line likho - kis mahasagar me sabse zyada machhliyan milti hain aur kyun.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Prithvi ki satah ke 3 hisse paani (mahasagar) aur 1 hissa zameen (mahadesh) hain.",
+    "Saat mahadesh: Asia, Africa, North America, South America, Antarctica, Europe, Australia.",
+    "Paanch mahasagar: Pacific, Atlantic, Indian, Southern (Antarctic), Arctic.",
+    "Pacific sabse bada aur gehla mahasagar hai. Marina Trench sabse gehri jagah hai.",
+    "Samundar ka paani khara hota hai kyunki usme namak ghula hua hai."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -35,14 +228,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Prithvi ki satah ke 3 hisse paani (mahasagar) aur 1 hissa zameen (mahadesh) hain."
-  },
-  {
-   "type": "p",
-   "text": "Saat mahadesh: Asia, Africa, North America, South America, Antarctica, Europe, Australia."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -57,18 +242,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Paanch mahasagar: Pacific, Atlantic, Indian, Southern (Antarctic), Arctic."
-  },
-  {
-   "type": "p",
-   "text": "Pacific sabse bada aur gehla mahasagar hai. Marina Trench sabse gehri jagah hai."
-  },
-  {
-   "type": "p",
-   "text": "Samundar ka paani khara hota hai kyunki usme namak ghula hua hai."
   },
   {
    "type": "table",
@@ -184,6 +357,68 @@
        "a": "Apne shabdon me likho: Prithvi ki satah ke 3 hisse paani (mahasagar) aur 1 hissa zameen (mahadesh) hain. Saat mahadesh: Asia, Africa, North America, South America, Antarctica, Europe, Australia."
       }
      ]
+    },
+    {
+     "name": "Aage ke prashn (jawab ke saath)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Prithvi ko neela grah kyun kehte hain?",
+       "a": "Kyunki uski satah ka bahut bada hissa paani hai."
+      },
+      {
+       "q": "Saat mahadesh ke naam likho.",
+       "a": "Asia, Africa, North America, South America, Antarctica, Europe, Australia."
+      },
+      {
+       "q": "Paanch mahasagar ke naam likho.",
+       "a": "Pacific, Atlantic, Indian, Southern aur Arctic."
+      },
+      {
+       "q": "Sabse bada aur sabse gehra mahasagar kaun sa hai?",
+       "a": "Pacific (Prashant)."
+      },
+      {
+       "q": "Samudri paani khaara kyun hota hai?",
+       "a": "Kyunki usme ghula hua namak hota hai."
+      },
+      {
+       "q": "Mahasagar mausam ko kaise prabhavit karte hain?",
+       "a": "Bhaap banakar badal aur barish laate hain; garmi-thand ko santulit karte hain."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas: prithvi aur samundar",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Antarctica kis disha me hai aur wahan kya milta hai?",
+       "a": "Dakshin me; barf, penguin aur research station milte hain."
+      },
+      {
+       "q": "Sahara registan kis mahadesh me hai?",
+       "a": "Africa me."
+      },
+      {
+       "q": "Amazon rainforest kis mahadesh me hai?",
+       "a": "South America me."
+      },
+      {
+       "q": "Samundar se hamein kya-kya milta hai?",
+       "a": "Machhli (khana), namak, oxygen aur vyapaar ke raaste."
+      },
+      {
+       "q": "Mahasagar aur samundar me kya farak hai?",
+       "a": "Mahasagar bade-bade khule jal-kshetra hote hain; samundar bhukhand ke paas ka chhota jal-bhaag hota hai (jaise Arab Samundar)."
+      },
+      {
+       "q": "Ek line me likho: samundar bachana kyun zaroori hai?",
+       "a": "Kyunki samundar duniya ka sabse bada jeev aur mausam ka santulan hai; pradushan se sab ko nuksaan hota hai."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -193,5 +428,14 @@
    "title": "Yaad rakho",
    "text": "Dharti ka zyada hissa paani hai - phir bhi peene layak paani kam hai."
   }
- ]
+ ],
+ "deep_points": [
+  "Prithvi ki satah ke 3 hisse paani (mahasagar) aur 1 hissa zameen (mahadesh) hain.",
+  "Saat mahadesh: Asia, Africa, North America, South America, Antarctica, Europe, Australia.",
+  "Paanch mahasagar: Pacific, Atlantic, Indian, Southern (Antarctic), Arctic.",
+  "Pacific sabse bada aur gehla mahasagar hai. Marina Trench sabse gehri jagah hai.",
+  "Samundar ka paani khara hota hai kyunki usme namak ghula hua hai."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

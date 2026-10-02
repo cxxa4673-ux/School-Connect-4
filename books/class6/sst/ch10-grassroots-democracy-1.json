@@ -15,6 +15,169 @@
    "text": "Loktantra ki neev - gaon aur mohalle se shuru!"
   },
   {
+   "type": "h2",
+   "text": "1. Shasan (governance) kya hai?",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Shasan ka matlab hai niyamon ke saath desh, rajya ya samuday ko chalana. Jaise school me principal, teacher aur monitors milkar niyam banate aur chalate hain, waise hi desh me sarkaar aur uske kaarmchari yeh kaam karte hain - kanoon banana, unhe lagu karna aur nyay dena.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Kanoon (law) hamare saath zindagi bhar rehta hai: sadak par traffic ka niyam, school ki age ka niyam, safai ka niyam. Kanoon ka maksad humein suraksha aur samaanta dena hota hai - kisi ko chhoti-badi se rokna nahi.",
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Loktantra (democracy) kya hai?",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Loktantra ka matlab hai \"logon ka raaj, logon ke liye raaj\". Yahan aam log apne neta chunte hain, aur wo neta unki awaaz sarkaar tak pahuchate hain. Bharat duniya ka sabse bada loktantra hai.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Loktantra ke teen zaroori stambh hote hain: (1) chunav (election) - har kuch saal baad vote; (2) samvidhaan (Constitution) - sabse bada niyam-granth, jo adhikar aur kartavya batata hai; (3) samaan adhikar - sab ko vote, sab ko nyay, sab ko azaadi.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Stambh",
+    "Kaam",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Chunav",
+     "log apne pratinidhi chunte hain",
+     "Lok Sabha aur Vidhan Sabha ke chunav"
+    ],
+    [
+     "Samvidhaan",
+     "adhikar aur kartavya likhe hain",
+     "Article 1, mool adhikar"
+    ],
+    [
+     "Kanoon",
+     "sabke liye barabar",
+     "traffic niyam, shiksha ka adhikar"
+    ],
+    [
+     "Swatantra nyayapalika",
+     "nyay deti hai",
+     "Supreme Court, High Court"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Loktantra me nagrik ka kaam",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Loktantra sirf sarkaar ka kaam nahi hai - nagrikon ke bina ye nahi chalta. Achhe nagrik ke kaam hain: vote dena, kanoon maanna, safai rakhna, school jaana, kharaab kaam ka virodh karna aur doosron ki madad karna.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Bachche bhi nagrik hain - unka pehla kaam hai padhna, sikhna, school ki zindagi me hissa lena (sports day, safai abhiyan, class mono) aur school me bhi \"loktantra\" ke niyam seekhna: fair chunav aur bhaag lena.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Loktantra ke teen zaroori stambh kya hain aur kyun?",
+     ""
+    ],
+    [
+     "(1) Chunav: isse logon ki awaaz sarkaar tak pahunchti hai.",
+     ""
+    ],
+    [
+     "(2) Samvidhaan: ye poore desh ke liye sabse bada niyam hai - adhikar aur kartavya deta hai.",
+     ""
+    ],
+    [
+     "(3) Samaan adhikar: sabko ek jaisa samman aur ek vote.",
+     ""
+    ],
+    [
+     "(4) Ant me likho: in teen stambhon ke bina loktantra adhoora hota hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: loktantra ko sirf \"vote dena\" samajhna. Vote uske karan hai, par loktantra me kanoon, adhikar aur nyay bhi shaamil hain. Isliye jawab me teen cheezein likho."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: samvidhaan ka \"Preamble\" desh ka saar hai - usme satya nishtha, swatantrata, samaanta aur bandhutva jaise shabd aate hain."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Loktantra ka matlab ek line me likho.   (Uttar: Logon ka raaj, logon ke liye raaj.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Samvidhaan kya hai?   (Uttar: Desh ka sabse bada niyam-granth - adhikar aur kartavya batata hai.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Class ka chunav",
+   "text": "Apni class ka monitor chunne ke liye chunav karwao - udyog, vote aur natije likh kar class notice board par lagao. Ant me likho: chunav me kya sikh mili?",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Loktantra (democracy) ka matlab: logon ka raaj, logon ke liye raaj. Yahan log apne pratinidhi chunte hain.",
+    "Samvidhaan (Constitution) hamara sabse bada niyam-granth hai - isme adhikar aur kartavya likhe hain.",
+    "Sarkar ke teen star hain: kendra (Union), rajya (State) aur sthanik (Local).",
+    "Sthanik star par gaon me Gram Panchayat aur shehar me Nagar Palika kaam karti hai.",
+    "Chunav me har vayask nagrik ko ek vote ka adhikar hota hai - sabke vote barabar hote hain."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -35,14 +198,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Loktantra (democracy) ka matlab: logon ka raaj, logon ke liye raaj. Yahan log apne pratinidhi chunte hain."
-  },
-  {
-   "type": "p",
-   "text": "Samvidhaan (Constitution) hamara sabse bada niyam-granth hai - isme adhikar aur kartavya likhe hain."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -57,18 +212,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Sarkar ke teen star hain: kendra (Union), rajya (State) aur sthanik (Local)."
-  },
-  {
-   "type": "p",
-   "text": "Sthanik star par gaon me Gram Panchayat aur shehar me Nagar Palika kaam karti hai."
-  },
-  {
-   "type": "p",
-   "text": "Chunav me har vayask nagrik ko ek vote ka adhikar hota hai - sabke vote barabar hote hain."
   },
   {
    "type": "table",
@@ -180,6 +323,68 @@
        "a": "Apne shabdon me likho: Loktantra (democracy) ka matlab: logon ka raaj, logon ke liye raaj. Yahan log apne pratinidhi chunte hain. Samvidhaan (Constitution) hamara sabse bada niyam-granth hai - isme adhikar aur kartavya likhe hain."
       }
      ]
+    },
+    {
+     "name": "Aage ke prashn (jawab ke saath)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Shasan kise kehte hain?",
+       "a": "Niyamon ke saath desh/rajya/samuday ko chalana."
+      },
+      {
+       "q": "Kanoon hamare liye kyun zaroori hai?",
+       "a": "Suraksha, samaanta aur vyavastha ke liye - sabke adhikar bachane ke liye."
+      },
+      {
+       "q": "Loktantra ke teen stambh likho.",
+       "a": "Chunav, samvidhaan aur samaan adhikar."
+      },
+      {
+       "q": "Bharat ko duniya ka sabse bada loktantra kyun kehte hain?",
+       "a": "Kyunki yahan sabse zyada voters hain aur chunav poori tarah bhaag lete hain."
+      },
+      {
+       "q": "Nagrik ke do kartavya likho.",
+       "a": "Vote dena aur kanoon maanna; safai rakhna aur school jaana."
+      },
+      {
+       "q": "Bachche nagrik ke roop me kya kar sakte hain?",
+       "a": "Padhna, school me hissa lena, niyam maanna aur doosron ki madad karna."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas: loktantra aur hum",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Vote dene ki umar kitni hai?",
+       "a": "18 saal."
+      },
+      {
+       "q": "Election kis-kis ko chunte hain?",
+       "a": "Pratinidhiyon ko - jaise MP, MLA, sarpanch."
+      },
+      {
+       "q": "Nyayapalika ka kya kaam hai?",
+       "a": "Kanoon ke hisaab se nyay dena aur jhagde niptana."
+      },
+      {
+       "q": "Ek line likho: achha neta kaisa hona chahiye?",
+       "a": "Imaandaar, mehnati aur janta ki baat sunne wala."
+      },
+      {
+       "q": "School me chunav ka fayda kya hai?",
+       "a": "Zimmedari, fairness aur imaandaari ki seekh milti hai."
+      },
+      {
+       "q": "Do adhikar likho jo samvidhaan deta hai.",
+       "a": "Shiksha ka adhikar, bolne ki azaadi."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -189,5 +394,14 @@
    "title": "Yaad rakho",
    "text": "Loktantra tabhi chalega jab har nagrik vote daale aur niyam mane."
   }
- ]
+ ],
+ "deep_points": [
+  "Loktantra (democracy) ka matlab: logon ka raaj, logon ke liye raaj. Yahan log apne pratinidhi chunte hain.",
+  "Samvidhaan (Constitution) hamara sabse bada niyam-granth hai - isme adhikar aur kartavya likhe hain.",
+  "Sarkar ke teen star hain: kendra (Union), rajya (State) aur sthanik (Local).",
+  "Sthanik star par gaon me Gram Panchayat aur shehar me Nagar Palika kaam karti hai.",
+  "Chunav me har vayask nagrik ko ek vote ka adhikar hota hai - sabke vote barabar hote hain."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

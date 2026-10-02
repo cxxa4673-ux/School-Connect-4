@@ -11,6 +11,199 @@
  "chapterTitle": "Timeline and Sources of History",
  "blocks": [
   {
+   "type": "h2",
+   "text": "1. Itihaas kya hai?",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Itihaas (history) humein batata hai ki pehle kya hua - sabooton (sources) ke aadhar par. Jo cheez kisi purane samay se hum tak pahunchi hai, wo saboot ban sakti hai: patthar ki likhi baatein, purane sikke, imaaratein, murtiyan, kitabein aur logon ke bachche-bachche kahanian.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Itihaas sirf raja-rani ki kahani nahi hai. Isme aam logon ka jeevan bhi shaamil hota hai - kisaan, karigar, vyapari, aurte aur bachche kaise rehte the, kya khaate the, kya pehente the. Isliye itihaas ko \"samajh kar padhna\" padta hai.",
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Itihaas ke srot (sources)",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Srot",
+    "Kya hai",
+    "Kya batata hai"
+   ],
+   "rows": [
+    [
+     "Shilalekh (inscription)",
+     "patthar/dhatu par khudi likhawat",
+     "raja ke aadesh, samay, bhumi-daan"
+    ],
+    [
+     "Sikke (coins)",
+     "purane paise",
+     "raja ka naam, chetra, samay"
+    ],
+    [
+     "Imaaratein aur smarak",
+     "mandir, masjid, qila, stupa",
+     "kala, dharm, takneek"
+    ],
+    [
+     "Puraan aur kitabein",
+     "likhi rachnayein, kavya",
+     "parampara, ghatnayein, jeevan-shaili"
+    ],
+    [
+     "Murtiyan aur bartan",
+     "patthar, mitti, dhatu ki cheezein",
+     "kala, puja, roj-marra"
+    ],
+    [
+     "Dhruv-sthala (archaeology)",
+     "khanan se mili cheezein",
+     "purani bastiyan, khana-peena"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Srot do prakar ke hote hain: aalekhit (written) - shilalekh, kitabein, sikke; aur aalekhit-rahit (unwritten) - imaaratein, murtiyan, bartan, auzaar. Dono milkar itihaas banate hain.",
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Timeline (samay-rekha)",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Timeline ek seedhi rekha hoti hai jispar ghatnayein purane se naye kram me likhi jaati hain. Isse pata chalta hai kaunsi ghatna pehle hui aur kaunsi baad me. Samay ko BC (Isa purva) aur AD (Isa ke baad) me baanta jaata hai.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Isi tarah hum dashak (decade - 10 saal), shatabdi (century - 100 saal) aur sahasrabdi (millennium - 1000 saal) me samay maapte hain. 2500 BC ka matlab hai 2500 saal Isa se pehle.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Samay ka naap",
+    "Kitne saal",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Dashak (decade)",
+     "10 saal",
+     "2010 se 2020"
+    ],
+    [
+     "Shatabdi (century)",
+     "100 saal",
+     "20vi shatabdi"
+    ],
+    [
+     "Sahasrabdi (millennium)",
+     "1000 saal",
+     "3ra sahastrabdi"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Kisi bhi gaon ka purana itihaas jaanne ke teen srot likho aur batao unse kya pata chalega.",
+     ""
+    ],
+    [
+     "(1) Purana mandir ya imaaratein - kala aur samay ke baare me.",
+     ""
+    ],
+    [
+     "(2) Purane sikke ya bhumi-lekh - raja/shask aur samay ke baare me.",
+     ""
+    ],
+    [
+     "(3) Bade-buron ki yadein aur ghar ke kapde-bartan - jeevan-shaili aur parampara.",
+     ""
+    ],
+    [
+     "(4) Ant me likho: is tarah likhit aur bina-likhit srot milkar itihaas banate hain.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: BC aur AD ka kram ulat-pulat karna. BC me angka ulta chalta hai - 300 BC, 200 BC se purana hai. Time-line hamesha purane se naye ki taraf padho."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: shilalekh (inscription) sabse bharosemand sroton me se ek hai, kyunki wo patthar par khuda hota hai aur usme samay likha hota hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Itihaas ke do prakar ke srot ke naam likho.   (Uttar: Aalekhit (likhit) aur alikhit (bina likhit).)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Ek shatabdi me kitne saal hote hain?   (Uttar: 100 saal.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Apna timeline",
+   "text": "Ek kaagaz par apne jeevan ki 5 ghatnayein timeline me likho - janm, school jaana, pehla puraskar, koi yatra, aaj. Isi tarah apne ghar ka \"purana itihaas\" 3 line me likho.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Itihaas (history) kisi bhi samay ki jaankari hai jo sabooton se milti hai.",
+    "Itihaas ke srot (sources): shilalekh (inscriptions), sikke (coins), imaarat, chitrakala, puraani kitaabein, murtiyan, auzaar aur muh ki parampara (oral history).",
+    "Timeline ek seedhi lakeer hoti hai jis par samay-ke-anusaar ghatnayein likhi jaati hain - jaise BC (Isa se pehle) aur AD (Isa ke baad).",
+    "Puraatatv-vidya (archaeology) sabooton ki khoj karti hai - khudai se bani cheezein milti hain."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -35,10 +228,6 @@
    "text": "Itihaas ko jaanne ke liye saboot chahiye - sikke, shilalekh aur imaarat!"
   },
   {
-   "type": "p",
-   "text": "Itihaas (history) kisi bhi samay ki jaankari hai jo sabooton se milti hai."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -49,18 +238,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Itihaas ke srot (sources): shilalekh (inscriptions), sikke (coins), imaarat, chitrakala, puraani kitaabein, murtiyan, auzaar aur muh ki parampara (oral history)."
-  },
-  {
-   "type": "p",
-   "text": "Timeline ek seedhi lakeer hoti hai jis par samay-ke-anusaar ghatnayein likhi jaati hain - jaise BC (Isa se pehle) aur AD (Isa ke baad)."
-  },
-  {
-   "type": "p",
-   "text": "Puraatatv-vidya (archaeology) sabooton ki khoj karti hai - khudai se bani cheezein milti hain."
   },
   {
    "type": "table",
@@ -176,6 +353,68 @@
        "a": "Apne shabdon me likho: Itihaas (history) kisi bhi samay ki jaankari hai jo sabooton se milti hai. Itihaas ke srot (sources): shilalekh (inscriptions), sikke (coins), imaarat, chitrakala, puraani kitaabein, murtiyan, auzaar aur muh ki parampara (oral history)."
       }
      ]
+    },
+    {
+     "name": "Aage ke prashn (jawab ke saath)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Itihaas kya hai?",
+       "a": "Beete samay ki jaankari jo sabooton (sources) par aadharit hoti hai."
+      },
+      {
+       "q": "Shilalekh kya hota hai?",
+       "a": "Patthar ya dhatu par khuda hua likha, jaise raja ke aadesh."
+      },
+      {
+       "q": "Sikke itihaas ke liye zaroori kyun hain?",
+       "a": "Inse raja ka naam, samay aur vyapaar ke baare me pata chalta hai."
+      },
+      {
+       "q": "Timeline ka kya kaam hai?",
+       "a": "Ghatnaon ka sahi kram (pehle-baad) dikhata hai."
+      },
+      {
+       "q": "BC ka matlab kya hai?",
+       "a": "Isa se pehle - Isa ke janm se pehle ka samay."
+      },
+      {
+       "q": "Ek udaharan do jisme likhit aur bina-likhit srot saath aate hain.",
+       "a": "Ek purana sikka (likhit) aur usi samay ke bartan (bina-likhit) milkar vyapaar aur jeevan batate hain."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas: itihaas ke saboot",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Purane kile se hum kya jaan sakte hain?",
+       "a": "Raksha-vyavastha, kala, samay aur shasan ke baare me."
+      },
+      {
+       "q": "Ek aalekhit srot aur ek alikhit srot likho.",
+       "a": "Aalekhit: kitab; Alikhit: murti."
+      },
+      {
+       "q": "Shatabdi aur dashak me kitna farak hai?",
+       "a": "Shatabdi 100 saal, dashak 10 saal."
+      },
+      {
+       "q": "Shaheed smarak kya batata hai?",
+       "a": "Desh ke liye balidan aur us samay ki ghatnayein."
+      },
+      {
+       "q": "Aaj hum apna record kaise rakhte hain?",
+       "a": "Photo, video, mobile, kitab aur diary se."
+      },
+      {
+       "q": "Ek line likho: itihaas padhna kyun zaroori hai?",
+       "a": "Itihaas se galtiyon se seekh kar behtar bhavishya banaya ja sakta hai."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -185,5 +424,13 @@
    "title": "Yaad rakho",
    "text": "Itihaas saboot maangta hai - bina saboot kahani sirf kahani hai."
   }
- ]
+ ],
+ "deep_points": [
+  "Itihaas (history) kisi bhi samay ki jaankari hai jo sabooton se milti hai.",
+  "Itihaas ke srot (sources): shilalekh (inscriptions), sikke (coins), imaarat, chitrakala, puraani kitaabein, murtiyan, auzaar aur muh ki parampara (oral history).",
+  "Timeline ek seedhi lakeer hoti hai jis par samay-ke-anusaar ghatnayein likhi jaati hain - jaise BC (Isa se pehle) aur AD (Isa ke baad).",
+  "Puraatatv-vidya (archaeology) sabooton ki khoj karti hai - khudai se bani cheezein milti hain."
+ ],
+ "deepened": true,
+ "deep_prefix": 0
 }

@@ -15,6 +15,189 @@
    "text": "Gram Panchayat - gaon ki apni sarkar!"
   },
   {
+   "type": "h2",
+   "text": "1. Gaon ki sarkar: Gram Panchayat",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Bharat ki bahut badi aabadi gaon me rehti hai, isliye gaon ki apni sarkar hoti hai - Gram Panchayat. Iske pramukh ko Sarpanch (ya Gram Pradhan) kehte hain. Gaon wale apne sarpanch aur panch (sadasya) chunte hain.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Gram Panchayat kai varshon ke liye chuni jaati hai. Iska kaam hai gaon ke roz-marra ke kaam dekhna: sadak, naali, street light, paani, safai, school, swasthya kendra aur chhote jhagde niptana.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Gram Panchayat ka kaam",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Sadak aur naali",
+     "gaon ki gali pukki, paani ki nikal"
+    ],
+    [
+     "Paani aur safai",
+     "kuan/handpump, kooda-daan, safai karmchari"
+    ],
+    [
+     "Street light",
+     "sham ko roshni - suraksha"
+    ],
+    [
+     "School aur swasthya",
+     "primary school, aanganwadi, tika-karan"
+    ],
+    [
+     "Jhagde aur nirnay",
+     "chhote land-jhagde, gaon ke lok-kalyan ke nirnay"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Panchayat ke doosre roop",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Gram Panchayat se upar Panchayat Samiti (block level) hoti hai, aur usse upar Zila Parishad (jila level) hoti hai. Gram Panchayat gaon ke chhote kaam dekhti hai; Panchayat Samiti aur Zila Parishad madhyam-bade kaam - school, sadak, kheti ki suvidha aur bade clinic - ki yojana banati hain.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sanstha",
+    "Star",
+    "Kaam"
+   ],
+   "rows": [
+    [
+     "Gram Panchayat",
+     "gaon",
+     "roz-marra ke kaam, safai, paani, chhote jhagde"
+    ],
+    [
+     "Panchayat Samiti",
+     "block",
+     "school, sadak, kheti me madad"
+    ],
+    [
+     "Zila Parishad",
+     "jila",
+     "bade vikas kaam, yojana aur hisaab"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Panchayat ke faisle uske chunav se chune log lete hain, par gram sabha - matlab gaon ke saare logon ki sabha - bade faislon par apni baat keh sakti hai. Yahi seedha loktantra (grassroots democracy) hai - faisle logon ke paas, unke gaon me.",
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Panchayat ke paise kahan se aate hain?",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Panchayat ka kaam chalane ke liye paisa chahiye. Iske srot hain: sarkaar se anudan (grant), gaon me tay chhote kar (tax), aur kuch yojanaon ke liye alag se milne wali madad. Panchayat ko ye paisa imaandaari se kharch karna hota hai, warna audit me pakda jaata hai.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Gram Panchayat ke chaar kaam likho aur batao wo paisa kahan se laati hai.",
+     ""
+    ],
+    [
+     "(1) Kaam: sadak-naali, paani aur safai, street light, school-swasthya ki suvidha.",
+     ""
+    ],
+    [
+     "(2) Paisa: sarkaar ka anudan, gaon ke chhote kar (tax), yojanaon ki madad.",
+     ""
+    ],
+    [
+     "(3) Faisle: gaon ki gram sabha aur sarpanch milk kar lete hain.",
+     ""
+    ],
+    [
+     "(4) Ant me likho: isi tarah gaon ka vikas logon ki bhaagidari se hota hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: ye samajhna ki Sarpanch hi sab kuch hai. Gram Panchayat me kai panch (members) hote hain aur gaon ki sabha (gram sabha) bhi suni jaati hai. Faisla milkar hota hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: 73vein samvidhan sanshodhan (1992) ne Panchayati Raj ko samvidhaanik darja diya - isliye aaj gaon ki sarkar kanooni roop se hamesha chuni jaati hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Gram Panchayat ke pramukh ko kya kehte hain?   (Uttar: Sarpanch (ya Gram Pradhan).)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Zila Parishad kis star par kaam karti hai?   (Uttar: Zila (district) star par.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Gaon ka sarpanch bano",
+   "text": "Apne gaon/mohalle ki 3 samasyaayein likho (jaise paani, naali, street light). Phir likho: unhe suljhaane ke liye panchayat se kya kehoge aur kaunse kaam pehle karoge.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Gaon ki sarkar ko Gram Panchayat kehte hain. Iske pramukh Sarpanch (ya Gram Pradhan) hote hain.",
+    "Gram Panchayat ke kaam: sadak, naali, street light, paani, safai, school aur swasthya ki suvidha.",
+    "Gram Sabha ke saare vayask gaon-wale milte hain aur faisle lete hain. Panchayat ke kharch ka hisaab Gram Sabha me rakha jaata hai.",
+    "Gram Panchayat ko sarkar se paisa milta hai aur gaon ke log bhi \"shramdaan\" karte hain.",
+    "Panchayat ke chunav me 1/3 seat mahilaon ke liye aarakshit hoti hain."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -35,14 +218,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Gaon ki sarkar ko Gram Panchayat kehte hain. Iske pramukh Sarpanch (ya Gram Pradhan) hote hain."
-  },
-  {
-   "type": "p",
-   "text": "Gram Panchayat ke kaam: sadak, naali, street light, paani, safai, school aur swasthya ki suvidha."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -57,18 +232,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Gram Sabha ke saare vayask gaon-wale milte hain aur faisle lete hain. Panchayat ke kharch ka hisaab Gram Sabha me rakha jaata hai."
-  },
-  {
-   "type": "p",
-   "text": "Gram Panchayat ko sarkar se paisa milta hai aur gaon ke log bhi \"shramdaan\" karte hain."
-  },
-  {
-   "type": "p",
-   "text": "Panchayat ke chunav me 1/3 seat mahilaon ke liye aarakshit hoti hain."
   },
   {
    "type": "table",
@@ -184,6 +347,68 @@
        "a": "Apne shabdon me likho: Gaon ki sarkar ko Gram Panchayat kehte hain. Iske pramukh Sarpanch (ya Gram Pradhan) hote hain. Gram Panchayat ke kaam: sadak, naali, street light, paani, safai, school aur swasthya ki suvidha."
       }
      ]
+    },
+    {
+     "name": "Aage ke prashn (jawab ke saath)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Gaon ki sarkar ko kya kehte hain?",
+       "a": "Gram Panchayat."
+      },
+      {
+       "q": "Gram Panchayat ke pramukh kaun hote hain?",
+       "a": "Sarpanch (ya Gram Pradhan)."
+      },
+      {
+       "q": "Panchayat ke teen kaam likho.",
+       "a": "Sadak-naali, paani-safai aur street light."
+      },
+      {
+       "q": "Gram Sabha kya hoti hai?",
+       "a": "Gaon ke saare logon ki sabha - bade faislon me apni baat rakhti hai."
+      },
+      {
+       "q": "Panchayat ka paisa kahan se aata hai?",
+       "a": "Sarkaar ke anudan, gaon ke chhote kar aur yojanaon ki madad se."
+      },
+      {
+       "q": "Panchayat ke faisle kaun lete hain?",
+       "a": "Chune hue sarpanch aur panch milkar, gram sabha ki salah se."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas: gaon aur loktantra",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Gram Panchayat ka chunav kitne samay par hota hai?",
+       "a": "Paanch saal me ek baar (aam taur par)."
+      },
+      {
+       "q": "Panchayat school ke liye kya kar sakti hai?",
+       "a": "School ki marammat, kitab-madad, mid-day meal ki nigrani."
+      },
+      {
+       "q": "Safai ke liye panchayat kya karti hai?",
+       "a": "Kooda uthana, naali safai, safai karmchaari niyukt karna."
+      },
+      {
+       "q": "Ek line likho: gaon ka vikas kaise tez hota hai?",
+       "a": "Jab log khud aage aakar panchayat ke saath kaam karte hain."
+      },
+      {
+       "q": "Panchayat ke kaam me tum bachcha kaise madad kar sakte ho?",
+       "a": "Safai rakhna, paani bachana, kapda-kitaab donate karna."
+      },
+      {
+       "q": "Panchayat Samiti aur Gram Panchayat me farak likho.",
+       "a": "Gram Panchayat gaon star, Panchayat Samiti block star ki sanstha hai."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -193,5 +418,14 @@
    "title": "Yaad rakho",
    "text": "Gaon ki samasya gaon wale milkar hi suljha sakte hain."
   }
- ]
+ ],
+ "deep_points": [
+  "Gaon ki sarkar ko Gram Panchayat kehte hain. Iske pramukh Sarpanch (ya Gram Pradhan) hote hain.",
+  "Gram Panchayat ke kaam: sadak, naali, street light, paani, safai, school aur swasthya ki suvidha.",
+  "Gram Sabha ke saare vayask gaon-wale milte hain aur faisle lete hain. Panchayat ke kharch ka hisaab Gram Sabha me rakha jaata hai.",
+  "Gram Panchayat ko sarkar se paisa milta hai aur gaon ke log bhi \"shramdaan\" karte hain.",
+  "Panchayat ke chunav me 1/3 seat mahilaon ke liye aarakshit hoti hain."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

@@ -11,6 +11,168 @@
  "chapterTitle": "The Value of Work",
  "blocks": [
   {
+   "type": "h2",
+   "text": "1. Kaam kya hota hai?",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Kaam wah hai jo hum doosron ke liye ya apne liye karte hain - jisse kuch ban jaye, kuch sudhre ya kisi ko madad mile. Kaam sirf naukri nahi hota: ghar ka kaam, padhai, kheti, safai, khana banana - sab kaam hai.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Kaam ko mukhya roop se do hisson me baant sakte hain: shaareerik kaam (jisme shareer ki mehnat hoti hai - kheti, nirmaan, safai) aur mansik kaam (jisme soch aur samajh lagti hai - padhna, likhna, hisaab, ilaaj, teaching).",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kaam",
+    "Kaise kiya jaata hai",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Shaareerik",
+     "shareer ki mehnat se",
+     "kheti, nirmaan, safai, load uthana"
+    ],
+    [
+     "Mansik",
+     "soch, samajh aur kala se",
+     "padhai, doctor, engineer, teacher"
+    ],
+    [
+     "Ghar ka kaam",
+     "bina paise ke, prem se",
+     "khana, kapde, bachchon ki dekhbhal"
+    ],
+    [
+     "Swayam kaam",
+     "apne liye",
+     "apni safai, apni padhai, apne kapde rakhna"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Ghar ka kaam aur dekhbhal ka kaam",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Ghar ka kaam bina paise ke hota hai - par wo sabse zaroori kaam hai. Khaana banana, safai, kapde, bachchon aur buzon ki dekhbhal - ye sab \"dekhbhal ka kaam\" (care work) kehlata hai. Ye har din hota hai aur iske bina ghar chal nahi sakta.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Isi tarah samaj me kuch kaam dikhate nahi - safai karamchari subah-subah gali saaf karte hain, chhoti dukaan wale der raat tak khade rehte hain. Aise \"parde ke peeche ke kaam\" ka bhi utna hi aadar hona chahiye.",
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Kaam ka aadar aur samaanta",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Har kaam ko samaan samman milna chahiye - chahe wo mansik ho ya shaareerik. Kisi kaam ko chhota ya ganda kehna galat hai. Mehnat kARNE wale ka aadar karna humari zimedari hai.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Kaam se humein sirf paisa hi nahi milta - anubhav, hunar (skill), aatm-vishwas, naye dost aur samaj me pehchaan bhi milti hai. Bidya, safai aur mehnat sab kaam ka phal hai.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Shaareerik aur mansik kaam me farak likho, aur ek-ek udaharan do.",
+     ""
+    ],
+    [
+     "(1) Shaareerik kaam me shareer lagta hai: kheti, safai, bhar uthana.",
+     ""
+    ],
+    [
+     "(2) Mansik kaam me soch lagti hai: padhai, hisaab, ilaaj.",
+     ""
+    ],
+    [
+     "(3) Dono ek doosre par nirbhar hain - kisan anaj ugata hai, engineer traktor banata hai.",
+     ""
+    ],
+    [
+     "(4) Ant me likho: dono ka samaan aadar hona chahiye.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: ghar ke kaam ko \"kaam nahi\" samajhna ya safai karamchari ko chhota kehna. Is chapter ka mool sandesh yahi hai - sab kaam samaan hain aur dekhbhal ka kaam sabse bada kaam hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: \"dekhbhal ka kaam\" ko English me \"care work\" kehte hain - ghar, bachche, buzurg aur bimar logon ki dekhbhal. Ye arth-vyavastha (economy) ka woh hissa hai jo bina paise ke chalta hai par sab kuch chalata hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Ghar ka kaam bina paise ke kyun hota hai?   (Uttar: Kyunki ye prem aur zimmedari se kiya jaata hai - par iska mol sabse zyada hai.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Mansik kaam ka ek udaharan do.   (Uttar: Teacher ka padhaana ya doctor ka ilaaj karna.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Kaam ka samman",
+   "text": "Apne ghar me 5 kaam likho jo roz hote hain aur unhe karne wale ka naam likho. Socho: unme se kaunsa kaam tum aaj khud kar sakte ho? Wahi kaam aaj karke likho ki kaisa laga.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Kaam ke prakar: shaareerik (paidal, uthana-phirana), mansik (sochna, padhna), ghar ka kaam (khana, safai, dekhbhal) aur samudayik kaam (samaroh, madad).",
+    "Ghar ka kaam bina paise ke hota hai - par wo sabse zaroori kaam hai. Isiliye use \"dekhbhal ka kaam\" kehte hain.",
+    "Kaam ka samman (dignity of labour) ka matlab: kisi bhi kaam ko chhota na samajhna.",
+    "Bachche padhai ke saath ghar ke kaam me madad karke samay aur zimmedari seekhte hain."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -35,10 +197,6 @@
    "text": "Kaam bada ya chhota nahi hota - har kaam samman ke yogya hai!"
   },
   {
-   "type": "p",
-   "text": "Kaam ke prakar: shaareerik (paidal, uthana-phirana), mansik (sochna, padhna), ghar ka kaam (khana, safai, dekhbhal) aur samudayik kaam (samaroh, madad)."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -53,18 +211,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Ghar ka kaam bina paise ke hota hai - par wo sabse zaroori kaam hai. Isiliye use \"dekhbhal ka kaam\" kehte hain."
-  },
-  {
-   "type": "p",
-   "text": "Kaam ka samman (dignity of labour) ka matlab: kisi bhi kaam ko chhota na samajhna."
-  },
-  {
-   "type": "p",
-   "text": "Bachche padhai ke saath ghar ke kaam me madad karke samay aur zimmedari seekhte hain."
   },
   {
    "type": "table",
@@ -180,6 +326,68 @@
        "a": "Apne shabdon me likho: Kaam ke prakar: shaareerik (paidal, uthana-phirana), mansik (sochna, padhna), ghar ka kaam (khana, safai, dekhbhal) aur samudayik kaam (samaroh, madad). Ghar ka kaam bina paise ke hota hai - par wo sabse zaroori kaam hai. Isiliye use \"dekhbhal ka kaam\" kehte hain."
       }
      ]
+    },
+    {
+     "name": "Aage ke prashn (jawab ke saath)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Kaam kise kehte hain?",
+       "a": "Wah kaam jo kisi ke liye ya apne liye kiya jaata hai - jisse kuch bane, sudhre ya madad mile."
+      },
+      {
+       "q": "Do prakar ke kaam ke naam likho.",
+       "a": "Shaareerik aur mansik kaam."
+      },
+      {
+       "q": "Care work (dekhbhal ka kaam) kya hai?",
+       "a": "Ghar, bachche, buzurg aur bimar logon ki dekhbhal ka kaam - bina paise ke hota hai."
+      },
+      {
+       "q": "Kaam ke do laabh likho.",
+       "a": "Paisa/hunar, anubhav aur aatm-vishwas; samaj me pehchaan."
+      },
+      {
+       "q": "Har kaam ko samaan aadar kyun milna chahiye?",
+       "a": "Kyunki har kaam samaj ke liye zaroori hai - koi kaam chhota nahi hota."
+      },
+      {
+       "q": "Bachche kaunse kaam seekhte hain?",
+       "a": "Apni safai, samaan rakhna, chhote bhai-behen ki madad, padhai."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas: mehnat aur samman",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ek shaareerik kaam aur ek mansik kaam likho.",
+       "a": "Safai karamchari se safai; teacher se padhaana."
+      },
+      {
+       "q": "\"Hunar\" (skill) ka matlab kya hai?",
+       "a": "Kaam karne ki seekhi hui kaabiliyat."
+      },
+      {
+       "q": "Safai karamchari ka aadar kaise kar sakte ho?",
+       "a": "Namaste karna, ganda na karna, safai me unki madad karna."
+      },
+      {
+       "q": "Mehnat se kya milta hai?",
+       "a": "Aatma-samman, paisa, hunar aur samaj me izzat."
+      },
+      {
+       "q": "Kya ghar ka kaam \"kaam\" hai? Kyun?",
+       "a": "Haan - kyunki bina uske ghar aur parivaar chal nahi sakta."
+      },
+      {
+       "q": "Ek line likho: kaam ka kya mahatva hai?",
+       "a": "Kaam se hum apni aur doosron ki zindagi behtar banate hain."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -189,5 +397,13 @@
    "title": "Yaad rakho",
    "text": "Har kaam karne wale ka samman karo - kaam se hi sab chalta hai."
   }
- ]
+ ],
+ "deep_points": [
+  "Kaam ke prakar: shaareerik (paidal, uthana-phirana), mansik (sochna, padhna), ghar ka kaam (khana, safai, dekhbhal) aur samudayik kaam (samaroh, madad).",
+  "Ghar ka kaam bina paise ke hota hai - par wo sabse zaroori kaam hai. Isiliye use \"dekhbhal ka kaam\" kehte hain.",
+  "Kaam ka samman (dignity of labour) ka matlab: kisi bhi kaam ko chhota na samajhna.",
+  "Bachche padhai ke saath ghar ke kaam me madad karke samay aur zimmedari seekhte hain."
+ ],
+ "deepened": true,
+ "deep_prefix": 0
 }

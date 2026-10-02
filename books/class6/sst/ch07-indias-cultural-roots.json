@@ -11,6 +11,181 @@
  "chapterTitle": "India's Cultural Roots",
  "blocks": [
   {
+   "type": "h2",
+   "text": "1. Sanskritik jadein kya hain?",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Bharat ki sanskritik jadein bahut gehri hain. Generations se log yahan sikhate, gaate, poojte aur ek doosre ke saath rehte aaye hain - inhi vichaaron se humari sanskriti bani, jise \"parampara\" ya \"virasat\" kehte hain.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Sabse purani jaankari Vedon me hai - Rigveda, Samaveda, Yajurveda aur Atharvaveda. Ye duniya ki sabse purani chand-baddh rachnayein maani jaati hain. Ved bhaajan, prarthana aur jeevan ke niyam sikhate hain.",
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Sanskriti ke stambh",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Stambh",
+    "Kya hai",
+    "Kya sikhata hai"
+   ],
+   "rows": [
+    [
+     "Ved",
+     "chaar purani rachnayein (Rig, Sama, Yajur, Atharva)",
+     "gyaan, prarthana, jeevan ke niyam"
+    ],
+    [
+     "Upanishad",
+     "Vedon ka gehra arth",
+     "aatma, satya aur dhyan"
+    ],
+    [
+     "Purana",
+     "purani kathayein",
+     "dharm, kartavya aur bhakti"
+    ],
+    [
+     "Ramayan",
+     "Valmiki ki rachna",
+     "maryada, satya aur kartavya"
+    ],
+    [
+     "Mahabharat",
+     "Ved Vyas ki rachna, Geeta samet",
+     "karm, dharm aur nyay"
+    ],
+    [
+     "Geeta",
+     "Krishna ka updesh Arjun ko",
+     "karm karo, phal ki chinta mat karo"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Bharat me alag-alag dharmon ka janm hua ya wo yahan aaye - Hindu, Bauddh, Jain, Sikh, Islam aur Isai. Sabhi ne yahan ke jeevan me apna yogdan diya: karuna, seva, satya, aadar aur ekta ke vichaar.",
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Kala, tyohaar aur jeevan",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Humari sanskriti kala me dikhti hai - nritya, sangeet, chitrakala, shilp aur veshbhoosha me. Bharat me tyohaar har mausam me aate hain - Bihu, Pongal, Baisakhi, Diwali, Eid, Christmas - aur har tyohaar ke saath ek sandesh juda hota hai.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Parakritik samman bhi humari parampara ka hissa hai: ped, nadi, pashu aur dhruv ko devta maana gaya hai. Isliye humari sanskriti zameen, paani aur jeev-jantu ke saath mel se rehna sikhaati hai.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Bharat ki sanskritik jadein kaun-kaun se stambhon par khadi hain?",
+     ""
+    ],
+    [
+     "(1) Ved - gyaan aur prarthana.",
+     ""
+    ],
+    [
+     "(2) Upanishad - gehra vichaar aur dhyan.",
+     ""
+    ],
+    [
+     "(3) Puran aur mahakavya - kathayein aur kartavya.",
+     ""
+    ],
+    [
+     "(4) Bhakti aur dharm-vichar - karuna, seva aur samanvay.",
+     ""
+    ],
+    [
+     "(5) Kala aur tyohaar - nritya, sangeet, melon ka lok-jeevan.",
+     ""
+    ],
+    [
+     "(6) Ant me likho: in sab ne milkar humari ekta aur pehchaan banayi.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: ye likhna ki \"sirf ek dharm ne humari sanskriti banayi\". Bharat ki sanskriti anek dhaaraon ka sangam hai - sab aaye aur sabne mil kar ise rich kiya."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: Ved ko \"Veda\" ka matlab hai \"gyaan\" - ye shabd Sanskrit ke \"vid\" (janna) se aaya hai. Isliye Ved gyaan ke granth hain, kisi ek vyakti ki rachna nahi."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Chaar Vedon ke naam likho.   (Uttar: Rigveda, Samaveda, Yajurveda, Atharvaveda.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Mahabharat ke rachayita kaun mane jaate hain?   (Uttar: Ved Vyas.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Meri parampara",
+   "text": "Ghar ke kisi bade se poochho: aapke ghar me kaunsi parampara sabse purani hai? (jaise pooja, tyohaar, khana, kisi kaam ka tarika). Uske 5 line likho aur likho ki ye parampara kitni peedhi se chalti aa rahi hai.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Bharat ki sanskritik jadein bahut gehari hain. Sabse puraani jaankari Vedon me hai - Rigveda, Samaveda, Yajurveda, Atharvaveda.",
+    "Upanishad, Puran aur do mahakavya - Ramayan aur Mahabharat - hamari parampara ke bade stambh hain.",
+    "Bhasha ke kshetra me Sanskrit, Pali, Prakrit aur Tamil jaise puraane bhashaayein hain.",
+    "Sangam sahitya Tamil ka puraana khand-kavya hai. Bharatiya ganit me shunya, dashamlav paddhati aur Aryabhatta ka yogdan bada hai."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -35,10 +210,6 @@
    "text": "Bharat ki sanskritik jadein - Ved, Ramayan, Mahabharat aur jaati-vividhta!"
   },
   {
-   "type": "p",
-   "text": "Bharat ki sanskritik jadein bahut gehari hain. Sabse puraani jaankari Vedon me hai - Rigveda, Samaveda, Yajurveda, Atharvaveda."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -53,18 +224,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Upanishad, Puran aur do mahakavya - Ramayan aur Mahabharat - hamari parampara ke bade stambh hain."
-  },
-  {
-   "type": "p",
-   "text": "Bhasha ke kshetra me Sanskrit, Pali, Prakrit aur Tamil jaise puraane bhashaayein hain."
-  },
-  {
-   "type": "p",
-   "text": "Sangam sahitya Tamil ka puraana khand-kavya hai. Bharatiya ganit me shunya, dashamlav paddhati aur Aryabhatta ka yogdan bada hai."
   },
   {
    "type": "table",
@@ -180,6 +339,68 @@
        "a": "Apne shabdon me likho: Bharat ki sanskritik jadein bahut gehari hain. Sabse puraani jaankari Vedon me hai - Rigveda, Samaveda, Yajurveda, Atharvaveda. Upanishad, Puran aur do mahakavya - Ramayan aur Mahabharat - hamari parampara ke bade stambh hain."
       }
      ]
+    },
+    {
+     "name": "Aage ke prashn (jawab ke saath)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Sabse purani jaankari kis granth me hai?",
+       "a": "Vedon me - Rigveda sabse purana hai."
+      },
+      {
+       "q": "Upanishad kya sikhate hain?",
+       "a": "Aatma, satya aur dhyan ke baare me gehra vichaar."
+      },
+      {
+       "q": "Ramayan aur Mahabharat ke rachayita kaun hain?",
+       "a": "Ramayan - Valmiki; Mahabharat - Ved Vyas."
+      },
+      {
+       "q": "Geeta ka updesh kya hai?",
+       "a": "Karm karo, phal ki chinta mat karo; dharm ke raah par chalo."
+      },
+      {
+       "q": "Bharat ki sanskriti me tyohaaron ka kya sthaan hai?",
+       "a": "Har mausam me aate hain aur ek sandesh - khushi, prem, ekta - le kar aate hain."
+      },
+      {
+       "q": "Parakritik samman humari parampara me kaise dikhta hai?",
+       "a": "Ped, nadi, pashu aur dhruv ko pujna aur unki raksha karna."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas: virasat aur hum",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ek mahakavya ka naam aur uska sandesh likho.",
+       "a": "Mahabharat - dharm aur nyay ka sandesh."
+      },
+      {
+       "q": "Ek tyohaar jo kheti se juda hai likho.",
+       "a": "Baisakhi / Pongal / Bihu / Onam."
+      },
+      {
+       "q": "Nritya ke do prakar likho.",
+       "a": "Shastriya (jaise Bharatanatyam) aur lok (jaise Bhangra, Garba)."
+      },
+      {
+       "q": "Ved aur Upanishad me ek farak likho.",
+       "a": "Ved me prarthana aur niyam hain; Upanishad me unka gehra vichaar."
+      },
+      {
+       "q": "Ek sangeet ka prakar likho.",
+       "a": "Shastriya sangeet ya lok sangeet (jaise dhrupad, kajri)."
+      },
+      {
+       "q": "Ek line likho: sanskriti bachane ke liye hum kya kar sakte hain?",
+       "a": "Bhasha, kala, tyohaar aur purani kitabon ko jaan kar unhe aage badhana."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -189,5 +410,13 @@
    "title": "Yaad rakho",
    "text": "Apni sanskriti jaanne se apni jadein mazboot hoti hain."
   }
- ]
+ ],
+ "deep_points": [
+  "Bharat ki sanskritik jadein bahut gehari hain. Sabse puraani jaankari Vedon me hai - Rigveda, Samaveda, Yajurveda, Atharvaveda.",
+  "Upanishad, Puran aur do mahakavya - Ramayan aur Mahabharat - hamari parampara ke bade stambh hain.",
+  "Bhasha ke kshetra me Sanskrit, Pali, Prakrit aur Tamil jaise puraane bhashaayein hain.",
+  "Sangam sahitya Tamil ka puraana khand-kavya hai. Bharatiya ganit me shunya, dashamlav paddhati aur Aryabhatta ka yogdan bada hai."
+ ],
+ "deepened": true,
+ "deep_prefix": 0
 }

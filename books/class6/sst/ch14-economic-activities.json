@@ -15,6 +15,192 @@
    "text": "Kheti, karkhane aur dukan - teen tarah ke kaam se desh chalta hai!"
   },
   {
+   "type": "h2",
+   "text": "1. Arthik gatividhiyan kya hain?",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Wo kaam jinme paisa kamaya jaata hai ya aajeevika chalti hai, unhe arthik gatividhiyan (economic activities) kehte hain. Jaise kisaan ka kheti karna, dukaandaar ka bechna, doctor ka ilaaj karna aur driver ka gaadi chalana.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Arthik gatividhiyan teen kshetron (sectors) me baanti jaati hain: prathamik (primary), dvitiyak (secondary) aur tritiyak (tertiary). Har kshetra ek doosre par nirbhar hota hai - isi se poora desh ka arth-vyavastha (economy) chalta hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kshetra",
+    "Kaam kya hota hai",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Prathamik (primary)",
+     "seedha prakriti se lena",
+     "kheti, machhli pakadna, khanan, pashupalan, jangal se lakdi"
+    ],
+    [
+     "Dvitiyak (secondary)",
+     "cheezein banana/processing",
+     "factory me kapda, cheeni, steel, biscuit, makaan banana"
+    ],
+    [
+     "Tritiyak (tertiary)",
+     "seva (service) dena",
+     "dukaan, bank, hospital, school, transport, mobile company"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Ek udaharan se samjho: kisaan (primary) gehun ugata hai -> mill me atta banti hai (secondary) -> dukaan/baker use bechta hai ya biscuit banata hai (tertiary se bechta hai). Ek hi cheez teen kshetron se guzarti hai.",
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Arth-vyavastha me sab ka yogdan",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Bharat me bahut se log abhi bhi kheti (primary) par nirbhar hain, par factory aur seva kshetra tezi se badh rahe hain. Tertiary kshetra sabse tez badhta hai kyunki logon ko bank, transport, school aur hospital jaise kaam roz chahiye.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Har kshetra doosre par nirbhar hai. Bina kheti ke factory ko kachcha maal nahi milega; bina factory ke dukaan ko saamaan nahi milega; aur bina dukaan ke kisaan ko paisa nahi milega. Isliye kisi bhi kshetra ko chhota nahi samajhna chahiye.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kaam",
+    "Kaunsa kshetra"
+   ],
+   "rows": [
+    [
+     "Machhli pakadna",
+     "Prathamik"
+    ],
+    [
+     "Chawal mill chalana",
+     "Dvitiyak"
+    ],
+    [
+     "Bank me cash dena",
+     "Tritiyak"
+    ],
+    [
+     "Biscuit factory",
+     "Dvitiyak"
+    ],
+    [
+     "Bus chalana",
+     "Tritiyak"
+    ],
+    [
+     "Kuan khodna (khanan)",
+     "Prathamik"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Ek kapde ka safar likho - cotton se dukaan tak - aur har kadam ka kshetra batao.",
+     ""
+    ],
+    [
+     "(1) Kisaan kapas ugata hai - prathamik.",
+     ""
+    ],
+    [
+     "(2) Mill kapas ko dhaage (cloth) me badalti hai - dvitiyak.",
+     ""
+    ],
+    [
+     "(3) Dukaan kapda bechti hai - tritiyak.",
+     ""
+    ],
+    [
+     "(4) Tum usse kameez banwaate ho - dukaan aur darzi dono tritiyak.",
+     ""
+    ],
+    [
+     "(5) Ant me likho: teen kshetr milkar hi ek kapda hamare tak pahunchate hain.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: khanan aur machhli pakadna ko \"secondary\" likh dena. Yaad rakho - jo seedha prakriti se milta hai (kheti, machhli, khanan, lakdi) wo primary hai; jo banana/banwana hai wo secondary hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: GDP (desh ka kul utpadan) ke teen kshetra hote hain - primary, secondary, tertiary. Bharat me abhi tertiary kshetra GDP ka sabse bada hissa deta hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Factory me cheezein banana kaunsa kshetra hai?   (Uttar: Dvitiyak (secondary).)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Doctor ka ilaaj karna kaunsa kshetra hai?   (Uttar: Tritiyak (tertiary) - seva.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Mere ghar ke 5 kaam",
+   "text": "Apne parivaar ke 5 logon ke kaam likho aur har ek ke saamne likho: primary, secondary ya tertiary? Agar koi ghar ka kaam karta hai, to likho - ye care work hai, jo directly paisa nahi kamata par sab kuch chalata hai.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Arthik gatividhiyan wo kaam hain jinse paisa kamaya jaata hai. Ye 3 kshetron me baanti jaati hain.",
+    "Prathamik (primary): kheti, machhli-pakad, khanan, pashupalan - seedha prakriti se.",
+    "Dvitiyak (secondary): karkhane me kapda, biscuit, gaadi banana - bani cheez banane wala.",
+    "Tritiyak (tertiary): dukan, bank, school, hospital, transport, IT - sewa dene wala.",
+    "Gaon me zyada log prathamik kaam karte hain; shehar me tritiyak kaam zyada hote hain."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -35,14 +221,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Arthik gatividhiyan wo kaam hain jinse paisa kamaya jaata hai. Ye 3 kshetron me baanti jaati hain."
-  },
-  {
-   "type": "p",
-   "text": "Prathamik (primary): kheti, machhli-pakad, khanan, pashupalan - seedha prakriti se."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -57,18 +235,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Dvitiyak (secondary): karkhane me kapda, biscuit, gaadi banana - bani cheez banane wala."
-  },
-  {
-   "type": "p",
-   "text": "Tritiyak (tertiary): dukan, bank, school, hospital, transport, IT - sewa dene wala."
-  },
-  {
-   "type": "p",
-   "text": "Gaon me zyada log prathamik kaam karte hain; shehar me tritiyak kaam zyada hote hain."
   },
   {
    "type": "table",
@@ -185,6 +351,68 @@
        "a": "Apne shabdon me likho: Arthik gatividhiyan wo kaam hain jinse paisa kamaya jaata hai. Ye 3 kshetron me baanti jaati hain. Prathamik (primary): kheti, machhli-pakad, khanan, pashupalan - seedha prakriti se."
       }
      ]
+    },
+    {
+     "name": "Aage ke prashn (jawab ke saath)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Arthik gatividhiyan kise kehte hain?",
+       "a": "Wo kaam jisse paisa ya aajeevika kamai jaati hai."
+      },
+      {
+       "q": "Teen kshetron ke naam likho.",
+       "a": "Prathamik, dvitiyak aur tritiyak."
+      },
+      {
+       "q": "Prathamik kshetra ke do udaharan do.",
+       "a": "Kheti aur machhli pakadna (ya khanan, pashupalan)."
+      },
+      {
+       "q": "Cheeni mill kaunsa kshetra hai?",
+       "a": "Dvitiyak - kachche ganne ko cheeni me badalti hai."
+      },
+      {
+       "q": "Bank aur school kaunse kshetra me aate hain?",
+       "a": "Tritiyak (seva kshetra)."
+      },
+      {
+       "q": "Teenon kshetra ek doosre par nirbhar kaise hain?",
+       "a": "Primary kachcha maal deta hai, secondary banata hai, tertiary bechta aur seva deta hai - ek ke bina doosra nahi chalta."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas: kaam aur kshetra",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Kasht-kar (karigar) ka kaam kaunsa kshetra hai?",
+       "a": "Dvitiyak - haath se cheezein banata hai."
+      },
+      {
+       "q": "Ek gaadi (taxi) chalana kis kshetra me aata hai?",
+       "a": "Tritiyak - transport seva."
+      },
+      {
+       "q": "Khanan (mining) se kya milta hai?",
+       "a": "Koyla, loha, sone jaise khaniz - kachcha maal."
+      },
+      {
+       "q": "Bharat me sabse zyada log kis kshetra me kaam karte hain?",
+       "a": "Prathamik (kheti) me - abhi bhi."
+      },
+      {
+       "q": "Ek line likho: kaam ke kshetra jaanne ka fayda kya hai?",
+       "a": "Isse pata chalta hai desh ki arth-vyavastha kaise chalti hai aur kaunse kaam zaroori hain."
+      },
+      {
+       "q": "Doodh ka dudh se dahi banane wala kaam kaunsa kshetra hai?",
+       "a": "Dvitiyak - processing."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -194,5 +422,14 @@
    "title": "Yaad rakho",
    "text": "Kheti, karkhane aur sewa - teenon milkar desh chalate hain."
   }
- ]
+ ],
+ "deep_points": [
+  "Arthik gatividhiyan wo kaam hain jinse paisa kamaya jaata hai. Ye 3 kshetron me baanti jaati hain.",
+  "Prathamik (primary): kheti, machhli-pakad, khanan, pashupalan - seedha prakriti se.",
+  "Dvitiyak (secondary): karkhane me kapda, biscuit, gaadi banana - bani cheez banane wala.",
+  "Tritiyak (tertiary): dukan, bank, school, hospital, transport, IT - sewa dene wala.",
+  "Gaon me zyada log prathamik kaam karte hain; shehar me tritiyak kaam zyada hote hain."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

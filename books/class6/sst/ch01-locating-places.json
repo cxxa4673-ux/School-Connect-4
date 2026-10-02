@@ -15,6 +15,231 @@
    "text": "Naksha, disha aur asthan - duniya me apni jagah pehchaanna!"
   },
   {
+   "type": "h2",
+   "text": "1. Disha (directions)",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Kisi jagah ko dhoondhne ke liye pehle disha pata karni padti hai. Chaar mool disha hoti hain: uttar (North), dakshin (South), purva (East) aur pashchim (West). Inhe \"cardinal directions\" kehte hain.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Beech ki dishaayein bhi hoti hain: uttar-purva (North-East), dakshin-purva (South-East), dakshin-pashchim (South-West) aur uttar-pashchim (North-West). Inhe \"intermediate directions\" kehte hain. Subah sooraj purva me ugta hai, shaam ko pashchim me doobta hai - isi se disha ka andaza hota hai.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Compass (diksuchak) ek chhota yantra hai jiski suiyaan hamesha uttar ki taraf rukti hain. Naksha par uttar aam taur par upar ki taraf dikhaya jaata hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Disha",
+    "English",
+    "Yaad rakhne ka tarika"
+   ],
+   "rows": [
+    [
+     "Uttar",
+     "North",
+     "Compass ki sui yahan rukti hai"
+    ],
+    [
+     "Dakshin",
+     "South",
+     "Uttar ke bilkul ulta"
+    ],
+    [
+     "Purva",
+     "East",
+     "Sooraj yahan ugta hai"
+    ],
+    [
+     "Pashchim",
+     "West",
+     "Sooraj yahan doobta hai"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Naksha (map) aur skele ka upyog",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Naksha kisi jagah ka upar se dekha gaya chhota chitr hota hai. Naksha ke teen zaroori hisse hote hain: (1) title - naksha kis jagah ka hai; (2) scale - zameen aur naksha ka anupat; (3) key ya legend - rang aur chinh ka arth (jaise neeli line nadi, tirchhi line railway).",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Scale ka matlab samajhna zaroori hai. 1 cm = 10 km ka scale matlab naksha par 1 cm, zameen ke 10 km ko dikhaata hai. Isi tarah naksha par doori naap kar asli doori nikalti hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Naksha ka hissa",
+    "Kaam",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Title",
+     "batata hai naksha kahan ka hai",
+     "\"Bharat ka Rajnitik Naksha\""
+    ],
+    [
+     "Scale",
+     "zameen aur naksha ka anupat",
+     "1 cm = 10 km"
+    ],
+    [
+     "Key/Legend",
+     "rang aur chinh ka arth",
+     "neela = jalasthaan"
+    ],
+    [
+     "Direction",
+     "uttar ki disha",
+     "Naksha par upar uttar"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Ek naksha me 1 cm = 20 km ka scale hai. Do shahron ke beech naksha par doori 5 cm hai. Asli doori kitni hogi?",
+     ""
+    ],
+    [
+     "(1) Scale likho: 1 cm = 20 km.",
+     ""
+    ],
+    [
+     "(2) Naksha ki doori = 5 cm.",
+     ""
+    ],
+    [
+     "(3) Asli doori = 5 x 20 = 100 km.",
+     ""
+    ],
+    [
+     "(4) Jaanch: 100 / 20 = 5 cm - sahi. Isi tarah apne ghar se school ki doori bhi naksha se naap sakte ho.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Rekhaayein: akshansh aur deshaantar",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Prithvi gol hai, isliye us par jagah batane ke liye kalpit rekhaayein banayi gayi hain. Ekdum beech me kaalpanik rekha ko bhumi-madhya rekha (Equator) kehte hain. Ekdum oopar se neeche jaane wali rekhaayein deshaantar rekhaayein (longitudes) kehlati hain.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Deshaantar ke madad se hi samay ka pata chalta hai: har 15 degree ke badlaav par 1 ghanta ka farak hota hai. Isi liye Bharat ka manak samay (IST) 82 degree 30 minute purva deshaantar par tay kiya gaya hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Rekha",
+    "Kya batata hai",
+    "Khaas baat"
+   ],
+   "rows": [
+    [
+     "Ekvaator (0 degree)",
+     "Prithvi ko do barabar hisson me baanti",
+     "Sabse lambi rekha"
+    ],
+    [
+     "Deshaantar rekhaayein",
+     "Uttar-dakshin disha me jaati hain",
+     "Samay batane me madad"
+    ],
+    [
+     "Akshansh rekhaayein",
+     "Purva-pashchim disha me",
+     "Jalwayu aur taapman se juda"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Yahan galti hoti hai: naksha par doori naapne samay scale bhoolna, aur compass par \"purva\" aur \"dakshin\" ki jagah badal dena. Hamesha pehle naksha ka scale aur naksha ki disha likho."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: naksha me ek sagar ke upar jaane wali rekha akshansh (latitude) hoti hai aur upar se neeche jaane wali deshaantar (longitude). Equator 0 degree akshansh hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Sooraj kis disha me ugta hai?   (Uttar: Purva (East).)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Compass ki sui kis disha me rukti hai?   (Uttar: Uttar (North).)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Apna naksha banao",
+   "text": "Apne ghar ka ek simple naksha banao - kamre, darwaza, rasoi, aangan. Sanket ka upyog karo (rang aur chinh) aur ek chhota \"key\" neeche likho. Phir likho - naksha me kaunsa kamra uttar disha me hai?",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Kisi jagah ko dhoondhne ke liye hum disha (uttar, dakshin, purva, pashchim) aur naksha (map) ka istemaal karte hain.",
+    "Naksha par Uttar (North) upar hota hai. Compass ki madad se disha pata karte hain.",
+    "Prithvi par asthan batane ke liye akshansh (latitude) aur deshantar (longitude) ki jaali ka istemaal hota hai.",
+    "Akshansh vishuvat rekha (Equator) se uttar-dakshin naapte hain; deshantar prime meridian (Greenwich) se purva-pashchim.",
+    "Bhartiya varsh 2026 me nayi NCERT kitaab me Surya-Siddhanta jaise prachin bharatiya yogdan bhi padhaaye jaate hain."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -35,14 +260,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Kisi jagah ko dhoondhne ke liye hum disha (uttar, dakshin, purva, pashchim) aur naksha (map) ka istemaal karte hain."
-  },
-  {
-   "type": "p",
-   "text": "Naksha par Uttar (North) upar hota hai. Compass ki madad se disha pata karte hain."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -57,18 +274,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Prithvi par asthan batane ke liye akshansh (latitude) aur deshantar (longitude) ki jaali ka istemaal hota hai."
-  },
-  {
-   "type": "p",
-   "text": "Akshansh vishuvat rekha (Equator) se uttar-dakshin naapte hain; deshantar prime meridian (Greenwich) se purva-pashchim."
-  },
-  {
-   "type": "p",
-   "text": "Bhartiya varsh 2026 me nayi NCERT kitaab me Surya-Siddhanta jaise prachin bharatiya yogdan bhi padhaaye jaate hain."
   },
   {
    "type": "table",
@@ -180,6 +385,68 @@
        "a": "Apne shabdon me likho: Kisi jagah ko dhoondhne ke liye hum disha (uttar, dakshin, purva, pashchim) aur naksha (map) ka istemaal karte hain. Naksha par Uttar (North) upar hota hai. Compass ki madad se disha pata karte hain."
       }
      ]
+    },
+    {
+     "name": "Aage ke prashn (jawab ke saath)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Chaar mool disha ke naam likho.",
+       "a": "Uttar, dakshin, purva, pashchim."
+      },
+      {
+       "q": "Naksha par uttar kis taraf dikhaya jaata hai?",
+       "a": "Aam taur par upar ki taraf."
+      },
+      {
+       "q": "Scale ka kya kaam hai?",
+       "a": "Zameen ki asli doori aur naksha par ki doori ka anupat batata hai."
+      },
+      {
+       "q": "Naksha me 1 cm = 5 km hai to 8 cm ki asli doori kitni?",
+       "a": "8 x 5 = 40 km."
+      },
+      {
+       "q": "Legend (key) ka matlab kya hai?",
+       "a": "Naksha ke rang aur chinh ka arth batane wala hissa."
+      },
+      {
+       "q": "Equator kya hai?",
+       "a": "Prithvi ko do barabar hisson me baanti kalpit rekha (0 degree akshansh)."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas: disha aur naksha",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Uttar-purva ke beech ki disha ka naam likho.",
+       "a": "North-East kehlati hai."
+      },
+      {
+       "q": "Compass ke bina disha kaise pata karein? Do tarike likho.",
+       "a": "Sooraj se (ugta-tehelta) aur raat me Dhruv tara dekh kar."
+      },
+      {
+       "q": "Naksha aur globe me ek farak likho.",
+       "a": "Naksha samtal (flat) hota hai, globe gol hota hai."
+      },
+      {
+       "q": "Naksha me nadi kaunse rang se dikhate hain?",
+       "a": "Neela rang."
+      },
+      {
+       "q": "15 degree deshaantar ka farak kitna samay dilaata hai?",
+       "a": "Ek ghanta."
+      },
+      {
+       "q": "Bharat ka manak samay kis deshaantar par tay hai?",
+       "a": "82 degree 30 minute purva deshaantar par."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -189,5 +456,14 @@
    "title": "Yaad rakho",
    "text": "Bina disha samjhe naksha padhna mushkil hota hai - pehle Uttar dhoondo."
   }
- ]
+ ],
+ "deep_points": [
+  "Kisi jagah ko dhoondhne ke liye hum disha (uttar, dakshin, purva, pashchim) aur naksha (map) ka istemaal karte hain.",
+  "Naksha par Uttar (North) upar hota hai. Compass ki madad se disha pata karte hain.",
+  "Prithvi par asthan batane ke liye akshansh (latitude) aur deshantar (longitude) ki jaali ka istemaal hota hai.",
+  "Akshansh vishuvat rekha (Equator) se uttar-dakshin naapte hain; deshantar prime meridian (Greenwich) se purva-pashchim.",
+  "Bhartiya varsh 2026 me nayi NCERT kitaab me Surya-Siddhanta jaise prachin bharatiya yogdan bhi padhaaye jaate hain."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }
