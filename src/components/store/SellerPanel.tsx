@@ -327,7 +327,7 @@ export const SellerPanel: React.FC = () => {
               // ke peeche tha. Ab intent bhejte hain: Library seedha School
               // Library section + khula hua publish panel (Book type chuna hua)
               // par khulega, taaki yahin se dabe button se sach me publish ho.
-              setLibraryManageIntent({ contentType: 'Book' });
+              setLibraryManageIntent({ contentType: 'Book', publishToStore: true });
               setCurrentView('ncert' as never);
             }}
             title="Library ka publish panel khulta hai — Book type pehle se chuna hua"

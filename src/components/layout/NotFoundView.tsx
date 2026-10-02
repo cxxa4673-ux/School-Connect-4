@@ -22,7 +22,7 @@ export const NotFoundView: React.FC = () => {
         setCurrentView('teacher-portal');
         break;
       case 'institution_admin':
-        setCurrentView('institution-batches');
+        setCurrentView('institution-portal');
         break;
       default:
         setCurrentView('dashboard');

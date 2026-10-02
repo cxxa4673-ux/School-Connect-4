@@ -58,10 +58,13 @@ describe('PYQ home directory', () => {
 describe('Institution safe destination', () => {
   it('keeps roster navigation within permitted institution tests, not restricted syllabus', () => {
     render(<InstitutionDashboard initialTab="students" />);
-    expect(screen.getByText('Test Learner')).toBeTruthy();
+    // Overview summary and roster row both name the selected learner.
+    expect(screen.getAllByText('Test Learner').length).toBeGreaterThan(0);
     // The row action is now student-scoped (M4): it opens this institution's
     // own tests tab filtered to that student instead of navigating away.
-    fireEvent.click(screen.getByLabelText('View tests for Test Learner'));
+    // The responsive roster renders mobile-card and desktop-table actions; use
+    // the mobile card here, while the dashboard test covers the same handler.
+    fireEvent.click(screen.getAllByLabelText('View tests for Test Learner')[0]);
     expect(state.setCurrentView).not.toHaveBeenCalled();
     expect(screen.queryByText('Student Syllabus Micro-Tracking Restricted')).toBeNull();
     expect(screen.getByText(/Schedule one from the Test Series/)).toBeTruthy();

@@ -262,6 +262,9 @@ describe('public SEO guide (?view=revise&guide=1, signed out)', () => {
     expect(h1?.textContent).toMatch(/Prep Dashboard/i);
     expect(h1?.textContent).not.toMatch(/^Welcome back/i);
 
+    // JSON-LD is inserted by an effect after the signed-in dashboard paints;
+    // wait for the graph rather than racing its first render on a busy test run.
+    await waitFor(() => expect(typesIn('ld-view')).toContain('Organization'));
     const types = typesIn('ld-view');
     expect(types).toContain('Organization');
     expect(types).toContain('WebPage');

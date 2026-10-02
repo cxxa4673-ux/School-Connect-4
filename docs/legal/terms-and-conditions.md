@@ -14,7 +14,7 @@ School-Connect · public page: `/?view=tos`
 
 > The rules for using School-Connect — written in plain language.
 
-**Last updated:** 2 October 2026  
+**Last updated:** 2 October 2026<br>
 **In the app:** `/?view=tos` · **Support:** support@school-connect.app
 
 These Terms are an agreement between you and School-Connect. By creating an account or using the platform, you accept them. Please read them once — they are short and simple on purpose.
@@ -179,7 +179,7 @@ Questions about these Terms? Write to support@school-connect.app. For any compla
 
 > School-Connect इस्तेमाल करने के नियम — आसान भाषा में।
 
-**Last updated:** 2 अक्टूबर 2026  
+**Last updated:** 2 अक्टूबर 2026<br>
 **In the app:** `/?view=tos` · **Support:** support@school-connect.app
 
 ये Terms आपके और School-Connect के बीच एक समझौता हैं। Account बनाकर या platform इस्तेमाल करके आप इन्हें स्वीकार करते हैं। एक बार पढ़ लें — ये जान-बूझकर छोटे और आसान रखे गए हैं।

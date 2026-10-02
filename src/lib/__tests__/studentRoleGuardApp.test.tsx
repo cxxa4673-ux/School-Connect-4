@@ -58,7 +58,7 @@ describe('the URL cannot outrun the role', () => {
       // No other role’s UI, not even for a frame: the portal content must be
       // absent and the address bar must have been corrected to the student home.
       expect(text(), `${view} leaked its portal to a student`).not.toMatch(
-        /Publish to Question Bank|Add Student by Unique School-Connect ID|Parent Mirror Portal|Child Live Overview|Curate New CBT Exam/
+        /Publish to Question Bank|Campus dashboard|Invite a student|Parent Mirror Portal|Child Live Overview|Curate New CBT Exam/
       );
       expect(window.location.search, `${view} stayed in the URL`).toBe('?view=dashboard');
 
@@ -103,7 +103,7 @@ describe('the URL cannot outrun the role', () => {
 
     await goToView('institution-students' as never);
     await settle(1500);
-    expect(text()).toMatch(/Add Student by Unique School-Connect ID/i);
+    expect(text()).toMatch(/Invite a student/i);
     expect(screen.queryByText(/This screen is for/i)).toBeNull();
   }, 180000);
 });

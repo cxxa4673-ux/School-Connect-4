@@ -14,7 +14,7 @@ School-Connect · public page: `/?view=privacy`
 
 > What we collect, why we collect it, and how you stay in control.
 
-**Last updated:** 2 October 2026  
+**Last updated:** 2 October 2026<br>
 **In the app:** `/?view=privacy` · **Support:** support@school-connect.app
 
 School-Connect is a study and exam-preparation platform for students, parents, teachers and institutions. This policy explains, in simple words, what information we take, why we take it, who can see it, and what you can do about it.
@@ -174,7 +174,7 @@ For any privacy question, or to use your rights, write to support@school-connect
 
 > हम क्या जानकारी लेते हैं, क्यों लेते हैं, और आपका कंट्रोल कैसे बना रहता है।
 
-**Last updated:** 2 अक्टूबर 2026  
+**Last updated:** 2 अक्टूबर 2026<br>
 **In the app:** `/?view=privacy` · **Support:** support@school-connect.app
 
 School-Connect एक पढ़ाई और exam-preparation platform है — students, parents, teachers और institutions के लिए। यह नीति आसान भाषा में बताती है कि हम कौन सी जानकारी लेते हैं, क्यों लेते हैं, कौन देख सकता है, और आप क्या-क्या कर सकते हैं।

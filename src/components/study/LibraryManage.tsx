@@ -63,6 +63,7 @@ type Draft = {
 const emptyDraft = (
   classLevel: number,
   contentType: ResourceItem['contentType'] = 'Notes',
+  publishToStore = false,
 ): Draft => ({
   id: null,
   title: '',
@@ -75,7 +76,7 @@ const emptyDraft = (
   url: '',
   audience: 'school',
   price: 'Free',
-  publishToStore: false,
+  publishToStore,
 });
 
 /**
@@ -92,7 +93,8 @@ const emptyDraft = (
  */
 export const LibraryManage: React.FC<{
   initialContentType?: string;
-}> = ({ initialContentType }) => {
+  initialPublishToStore?: boolean;
+}> = ({ initialContentType, initialPublishToStore = false }) => {
   const {
     currentUser,
     marketplaceItems,
@@ -120,6 +122,7 @@ export const LibraryManage: React.FC<{
       (MATERIAL_TYPES as string[]).includes(initialContentType || '')
         ? (initialContentType as ResourceItem['contentType'])
         : 'Notes',
+      initialPublishToStore,
     ),
   );
   const [msg, setMsg] = useState<{ kind: 'ok' | 'err'; text: string } | null>(null);

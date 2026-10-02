@@ -276,7 +276,7 @@ describe('Library page', () => {
       standardClass: 'Class 12',
       institutionId: 'sch-1',
     };
-    setLibraryManageIntent({ contentType: 'Book' });
+    setLibraryManageIntent({ contentType: 'Book', publishToStore: true });
     mount();
 
     // School Library seedha khula (NCERT Hub nahi)…
@@ -285,6 +285,7 @@ describe('Library page', () => {
     // …publish panel bina toggle dabaye khula hai, aur Book type pehle se chuna hai.
     expect(screen.getByText('Naya material daalo')).toBeTruthy();
     expect((screen.getByDisplayValue('Book') as HTMLSelectElement).value).toBe('Book');
+    expect((screen.getByLabelText(/Book Store me publish karo/) as HTMLInputElement).checked).toBe(true);
     // Intent ek hi baar consume hota hai — dobara mount par panel khud nahi khulega.
     expect(takeLibraryManageIntent()).toBeNull();
   });

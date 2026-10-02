@@ -170,7 +170,7 @@ describe('Teacher account — every reported bug is fixed and pinned', () => {
       const t = mainText();
       // Either the app bounced to the teacher's own portal, or it rendered the
       // explicit denial. What must NEVER happen is the other role's real UI.
-      const leakedAdmin = /Campus Overview|Enrolled Students|Admin Activity Log|Faculty Showcase|Create New Batch|Add Student by Unique/i.test(t);
+      const leakedAdmin = /Campus dashboard|Invite a student|Campus Overview|Enrolled Students|Admin Activity Log|Faculty Showcase|Create New Batch/i.test(t);
       const leakedParent = /Child Live Overview|Linked Child|Parent Mirror Portal|AI Progress Guard/i.test(t);
       expect(leakedAdmin, `${v}: institution-admin UI rendered for a teacher`).toBe(false);
       expect(leakedParent, `${v}: parent UI rendered for a teacher`).toBe(false);

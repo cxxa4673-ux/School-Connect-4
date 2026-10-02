@@ -300,7 +300,10 @@ const SchoolLibrary: React.FC<SchoolLibraryProps> = ({ items, user, initial, man
         </div>
       )}
       {managing && staff && (
-        <LibraryManage initialContentType={manageIntent?.contentType} />
+        <LibraryManage
+          initialContentType={manageIntent?.contentType}
+          initialPublishToStore={manageIntent?.publishToStore}
+        />
       )}
 
       {/* Class → Subject → Chapter: NCERT website jaisa simple flow */}

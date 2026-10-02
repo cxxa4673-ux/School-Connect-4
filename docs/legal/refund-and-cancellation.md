@@ -14,7 +14,7 @@ School-Connect · public page: `/?view=refund`
 
 > Clear rules for the Book Store — including when a refund is and is not possible.
 
-**Last updated:** 2 October 2026  
+**Last updated:** 2 October 2026<br>
 **In the app:** `/?view=refund` · **Support:** support@school-connect.app
 
 This policy applies to paid digital material bought in the School-Connect Book Store — notes, tests, practice sets, PDFs and books published by teachers and institutions. Please read it before you buy.
@@ -108,7 +108,7 @@ A refund is considered only in these situations:
 
 > Book Store के साफ नियम — कब refund मिल सकता है और कब नहीं।
 
-**Last updated:** 2 अक्टूबर 2026  
+**Last updated:** 2 अक्टूबर 2026<br>
 **In the app:** `/?view=refund` · **Support:** support@school-connect.app
 
 यह नीति School-Connect Book Store से खरीदे गए paid digital material पर लागू होती है — teachers और institutions की publish की हुई notes, tests, practice sets, PDFs और books। खरीदने से पहले इसे एक बार पढ़ लें।

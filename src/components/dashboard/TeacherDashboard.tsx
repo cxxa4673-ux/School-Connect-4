@@ -1622,7 +1622,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                     hint: 'Library + Store + Study, sab jagah dikhega',
                     title: 'Library ka publish panel khulega — Book type chuna hua',
                     onClick: () => {
-                      setLibraryManageIntent({ contentType: 'Book' });
+                      setLibraryManageIntent({ contentType: 'Book', publishToStore: true });
                       setCurrentView('ncert' as never);
                     },
                   },
@@ -3097,7 +3097,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                   // Sirf Library kholna kaafi nahi tha — publish ka mauka andar
                   // chhupe toggle ke peeche tha. Intent bhejte hain to publish
                   // panel khula milega (Book type chuna hua).
-                  setLibraryManageIntent({ contentType: 'Book' });
+                  setLibraryManageIntent({ contentType: 'Book', publishToStore: true });
                   setCurrentView('ncert' as never);
                 }}
               >

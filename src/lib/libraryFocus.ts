@@ -1,10 +1,10 @@
 /**
- * Library focus hand-off.
+ * One-shot Library navigation hand-offs.
  *
- * Baaki pages (jaise PYQ ka chapter page) student ko Library me usi
- * class/subject/chapter par le jate hain — isliye chhota sa focus packet
- * sessionStorage se pass hota hai. Library use ek hi baar padhti hai aur
- * clear kar deti hai, taaki baad me normal jagah khule.
+ * Study/PYQ pages can send a class/subject/chapter focus. Publishing
+ * shortcuts can send an intent to open School Library's manage panel with an
+ * optional content type and Book Store setting already selected. The Library
+ * consumes each packet once so later visits use the normal default view.
  */
 export type LibraryFocus = {
   classLevel: number;
@@ -12,21 +12,29 @@ export type LibraryFocus = {
   chapter: string;
 };
 
-const KEY = 'sc:libraryFocus';
+export type LibraryManageIntent = {
+  /** Material type preselected in the publish panel (for example, "Book"). */
+  contentType?: string;
+  /** Whether the form should publish the item to the global Book Store. */
+  publishToStore?: boolean;
+};
+
+const FOCUS_KEY = 'sc:libraryFocus';
+const MANAGE_INTENT_KEY = 'sc:libraryManageIntent';
 
 export const setLibraryFocus = (focus: LibraryFocus): void => {
   try {
-    sessionStorage.setItem(KEY, JSON.stringify(focus));
+    sessionStorage.setItem(FOCUS_KEY, JSON.stringify(focus));
   } catch {
-    /* storage unavailable (private mode) — Library bas default khulegi */
+    /* storage unavailable (private mode) — Library will open its default */
   }
 };
 
 export const takeLibraryFocus = (): LibraryFocus | null => {
   try {
-    const raw = sessionStorage.getItem(KEY);
+    const raw = sessionStorage.getItem(FOCUS_KEY);
     if (!raw) return null;
-    sessionStorage.removeItem(KEY);
+    sessionStorage.removeItem(FOCUS_KEY);
     const parsed = JSON.parse(raw) as Partial<LibraryFocus>;
     if (!parsed || !parsed.subject || !parsed.chapter) return null;
     const level = Number(parsed.classLevel);
@@ -40,41 +48,25 @@ export const takeLibraryFocus = (): LibraryFocus | null => {
   }
 };
 
-/* -------------------------------------------------------------------------- */
-/* Publish-intent hand-off                                                     */
-/*                                                                            */
-/* "Nayi book publish karo" (Meri Books / Bikri) jaise buttons pehle sirf      */
-/* Library kholte the — publishing ka mauka Library ke andar "Upload / manage  */
-/* material" toggle ke peeche chhupa tha, jo user ko khud dhundna padta tha.  */
-/* Ab ye intent packet Library tak pahunchta hai: School Library section seedha*/
-/* khulta hai, publish panel pehle se khula milta hai (chahe to material type */
-/* pehle se chuna hua), aur panel viewport me scroll ho jata hai — publish    */
-/* karna asli me mumkin ho jata hai.                                          */
-/* -------------------------------------------------------------------------- */
-
-export type LibraryManageIntent = {
-  /** Publish panel me pehle se chuna hua material type (jaise 'Book'). */
-  contentType?: string;
-};
-
-const MANAGE_KEY = 'sc:libraryManageIntent';
-
 export const setLibraryManageIntent = (intent: LibraryManageIntent): void => {
   try {
-    sessionStorage.setItem(MANAGE_KEY, JSON.stringify(intent));
+    sessionStorage.setItem(MANAGE_INTENT_KEY, JSON.stringify(intent));
   } catch {
-    /* storage unavailable (private mode) — Library bas default khulegi */
+    /* storage unavailable (private mode) — Library will open its default */
   }
 };
 
 export const takeLibraryManageIntent = (): LibraryManageIntent | null => {
   try {
-    const raw = sessionStorage.getItem(MANAGE_KEY);
+    const raw = sessionStorage.getItem(MANAGE_INTENT_KEY);
     if (!raw) return null;
-    sessionStorage.removeItem(MANAGE_KEY);
+    sessionStorage.removeItem(MANAGE_INTENT_KEY);
     const parsed = JSON.parse(raw) as Partial<LibraryManageIntent>;
-    if (!parsed) return null;
-    return { contentType: parsed.contentType ? String(parsed.contentType) : undefined };
+    if (!parsed || typeof parsed !== 'object') return null;
+    return {
+      contentType: typeof parsed.contentType === 'string' ? parsed.contentType : undefined,
+      publishToStore: typeof parsed.publishToStore === 'boolean' ? parsed.publishToStore : undefined,
+    };
   } catch {
     return null;
   }

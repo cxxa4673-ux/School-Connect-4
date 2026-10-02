@@ -63,8 +63,16 @@ const book: ResourceItem = {
 
 beforeEach(() => {
   localStorage.clear();
+  sessionStorage.clear();
   state.marketplaceItems = [book];
-  state.currentUser = { ...state.currentUser, purchasedItems: [] };
+  state.currentUser = {
+    id: 'stu-1',
+    name: 'Aarav',
+    role: 'student',
+    standardClass: 'Class 12',
+    institutionId: 'sch-1',
+    purchasedItems: [],
+  };
   state.updateUserProfile = vi.fn();
   state.setCurrentView = vi.fn();
 });
@@ -72,6 +80,22 @@ beforeEach(() => {
 afterEach(cleanup);
 
 describe('Book Store loop: le lo → bika → padho', () => {
+  it('Nayi book publish seller ko Library ke upload form tak bhejta hai', async () => {
+    state.currentUser = { ...state.currentUser, id: 'tea-1', name: 'Ravi Sir', role: 'teacher' };
+    const fetchSpy = vi.spyOn(globalThis, 'fetch').mockRejectedValue(new Error('offline (test)'));
+    try {
+      render(<SellerPanel />);
+      await waitFor(() => expect(screen.getByText(/Abhi koi order nahi aaya/)).toBeTruthy());
+      fireEvent.click(screen.getByRole('button', { name: 'Nayi book publish karo' }));
+      expect(state.setCurrentView).toHaveBeenCalledWith('ncert');
+      expect(sessionStorage.getItem('sc:libraryManageIntent')).toBe(
+        JSON.stringify({ contentType: 'Book', publishToStore: true }),
+      );
+    } finally {
+      fetchSpy.mockRestore();
+    }
+  });
+
   it('seller ko buyer ka order dikhta hai aur paid mark karne par student ko access milta hai', async () => {
     // 1) Student book leta hai (paid → order pending).
     render(<BookStore />);

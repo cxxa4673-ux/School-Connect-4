@@ -14,7 +14,7 @@ School-Connect · public page: `/?view=contact`
 
 > One email for everything — we read every message.
 
-**Last updated:** 2 October 2026  
+**Last updated:** 2 October 2026<br>
 **In the app:** `/?view=contact` · **Support:** support@school-connect.app
 
 Need help, found a mistake, or want to report something? Write to us at support@school-connect.app. This page explains what to write, where it goes, and how long a reply takes.
@@ -100,7 +100,7 @@ If you believe something on the platform is unsafe, or you have a privacy or sec
 
 > हर चीज़ के लिए एक ही email — हम हर message पढ़ते हैं।
 
-**Last updated:** 2 अक्टूबर 2026  
+**Last updated:** 2 अक्टूबर 2026<br>
 **In the app:** `/?view=contact` · **Support:** support@school-connect.app
 
 मदद चाहिए, कोई गलती मिली, या कुछ report करना है? हमें support@school-connect.app पर लिखें। यह page बताता है कि क्या लिखें, कहाँ जाता है, और जवाब में कितना समय लगता है।
