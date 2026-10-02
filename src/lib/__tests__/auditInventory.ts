@@ -75,6 +75,16 @@ export function controlName(el: Element): string {
   return '(unnamed)';
 }
 
+/** Text supplied through aria-describedby (a disabled-control requirement, hint, etc.). */
+export function descriptionFor(el: Element): string {
+  return (el.getAttribute('aria-describedby') || '')
+    .split(/\s+/)
+    .map((id) => document.getElementById(id)?.textContent?.replace(/\s+/g, ' ').trim() || '')
+    .filter(Boolean)
+    .join(' ')
+    .slice(0, 300);
+}
+
 /** Which <label> (if any) is programmatically tied to this field. */
 export function labelFor(el: Element): string | null {
   const id = el.getAttribute('id');
@@ -112,6 +122,8 @@ export interface ControlInfo {
   href: string | null;
   visible: boolean;
   owner: string[];
+  /** Text attached through aria-describedby. */
+  description: string;
   /** extra notes collected by specific checks */
   notes: string[];
 }
@@ -342,6 +354,7 @@ export function inventory(view: string, root: ParentNode = document): ControlInf
       href: tag === 'a' ? el.getAttribute('href') : null,
       visible: isVisible(el),
       owner: ownerChain(el),
+      description: descriptionFor(el),
       notes,
     });
   }
@@ -409,5 +422,20 @@ export function domFingerprint(): string {
   // every navigation change them without touching body text much).
   const theme = document.documentElement.getAttribute('class') || document.documentElement.getAttribute('data-theme') || '';
   const sel = body.querySelectorAll('select,input:checked').length;
-  return `${nodes}|${dialogs}|${theme}|${window.location.search}|${sel}|${text.slice(0, 20000)}`;
+  // Many selectors correctly change only their semantic state (for example a
+  // filter Chip updates aria-pressed without adding/removing text or nodes).
+  // Attribute state is user-visible to assistive technology and is a real DOM
+  // transition, so omitting it turns a valid filter into a false "no-op".
+  const semanticState = Array.from(
+    body.querySelectorAll('[aria-pressed],[aria-selected],[aria-current],[aria-expanded]')
+  )
+    .map((el) => [
+      el.getAttribute('aria-label') || el.getAttribute('title') || el.textContent?.trim().slice(0, 80) || el.tagName,
+      el.getAttribute('aria-pressed') || '',
+      el.getAttribute('aria-selected') || '',
+      el.getAttribute('aria-current') || '',
+      el.getAttribute('aria-expanded') || '',
+    ].join(':'))
+    .join('|');
+  return `${nodes}|${dialogs}|${theme}|${window.location.search}|${sel}|${semanticState}|${text.slice(0, 20000)}`;
 }

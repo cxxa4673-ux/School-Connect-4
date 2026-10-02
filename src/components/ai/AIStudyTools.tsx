@@ -1129,6 +1129,7 @@ export const AIStudyTools: React.FC = () => {
             className="relative overflow-hidden"
             onClick={generate}
             disabled={busy || !topic.trim()}
+            aria-describedby={!topic.trim() && !busy ? 'ai-study-generate-help' : undefined}
           >
             {busy ? (
               <>
@@ -1157,7 +1158,11 @@ export const AIStudyTools: React.FC = () => {
               </>
             )}
           </Button>
-          <span className="text-[11px] text-slate-500">Ctrl/Cmd + Enter se bhi chal sakta hai</span>
+          <span id="ai-study-generate-help" className="text-[11px] text-slate-500">
+            {!topic.trim() && !busy
+              ? 'Pehle topic ya question likhein — tab Generate active hoga.'
+              : 'Ctrl/Cmd + Enter se bhi chal sakta hai'}
+          </span>
         </div>
       </motion.div>
 

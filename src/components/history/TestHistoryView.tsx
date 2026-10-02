@@ -57,7 +57,7 @@ export const TestHistoryView: React.FC = () => {
         </Button>
       </div>
 
-      {!isParent && <section className="space-y-3 rounded-xl border border-slate-700 bg-slate-900 p-4 text-slate-200">
+      {!isParent && own.length > 0 && <section className="space-y-3 rounded-xl border border-slate-700 bg-slate-900 p-4 text-slate-200">
         <div className="flex flex-wrap gap-2">{['All','PYQ','Mock','Custom','Other'].map(k => <Button variant="ghost" key={k} aria-pressed={kind===k} className={secondary + (kind===k?' ring-2 ring-blue-500':'')} onClick={()=>{setKind(k);setPage(1);}}>{k}</Button>)}</div>
         <div className="grid grid-cols-2 lg:grid-cols-5 gap-3">
           <label className="text-xs">Search history<input className={field} value={search} onChange={e=>{setSearch(e.target.value);setPage(1);}}/></label>
@@ -80,7 +80,7 @@ export const TestHistoryView: React.FC = () => {
             View Child's Scorecards
           </Button>
         </div>
-      ) : testAttempts.length === 0 ? (
+      ) : own.length === 0 ? (
         <div className="grid gap-4 md:grid-cols-2">
           <div className="p-8 text-center bg-slate-900 border border-slate-800 rounded-xl space-y-3">
             <p className="text-sm font-bold text-white">No completed tests yet</p>

@@ -40,9 +40,9 @@ export const QuestionBankManager: React.FC = () => {
     };
   }, []);
 
-  const load = async () => {
+  const load = async (showStatus = false) => {
     setLoading(true);
-    setMsg(null);
+    setMsg(showStatus ? { ok: true, text: 'Refreshing question bank status…' } : null);
     const result = await listQuestionBanks();
     if (!alive.current) return;
     setLoading(false);
@@ -53,6 +53,7 @@ export const QuestionBankManager: React.FC = () => {
     }
     setBanks(result.banks);
     setServerCanInstall(result.serverCanInstall);
+    if (showStatus) setMsg({ ok: true, text: 'Question bank status refreshed.' });
   };
 
   const toggle = () => {
@@ -259,8 +260,9 @@ export const QuestionBankManager: React.FC = () => {
           </ul>
 
           {banks && (
-            <Button variant="ghost" type="button" onClick={() => void load()} disabled={loading} className="text-[11px] font-semibold text-slate-400 hover:text-slate-200 inline-flex items-center gap-1">
-              <RefreshCw className={`w-3 h-3 ${loading ? 'animate-spin' : ''}`} /> Refresh status
+            <Button variant="ghost" type="button" onClick={() => void load(true)} disabled={loading} className="text-[11px] font-semibold text-slate-400 hover:text-slate-200 inline-flex items-center gap-1">
+              <RefreshCw className={`w-3 h-3 ${loading ? 'animate-spin' : ''}`} />
+              {loading ? 'Refreshing status…' : 'Refresh status'}
             </Button>
           )}
         </div>

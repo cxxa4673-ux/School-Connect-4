@@ -125,31 +125,16 @@ describe('Teacher account — Phase 7: definitive structural checks', () => {
       record({ severity: 'major', area: 'unreachable-feature', view: 'teacher-doubts', title: 'The empty Doubt Queue offers the teacher no action to create the first thread', detail: `Text: "${dq.slice(0, 200)}" Buttons in main: ${addButtons.join(' | ') || '(none)'}`, expected: 'an action, or an explanation of how doubts arrive', actual: dq.slice(0, 160) });
     }
 
-    // ---- and the teacher's own "Open 1-on-1 Doubt Clearing" button ----
+    // ---- Teacher CTA must open a teacher-side workflow, not call the
+    // student→teacher resolver with the teacher's own subject. ----
     await goTo('syllabus', 3500);
-    const sm = document.querySelector('main');
-    const smText = (sm?.textContent || '').replace(/\s+/g, ' ');
-    const doubtBtn = Array.from(sm?.querySelectorAll('button') || []).find((b) => /Open 1-on-1 Doubt Clearing/i.test(b.textContent || ''));
-    if (smText.length < 50) {
-      count('syllabus:did-not-render-in-time', 1);
-    } else if (!doubtBtn) {
-      record({ severity: 'minor', area: 'missing-control', view: 'syllabus', title: 'The teacher syllabus screen has no "Open 1-on-1 Doubt Clearing" button', detail: smText.slice(0, 200) });
-    } else {
-      fireEvent.click(doubtBtn);
-      await act(async () => { await new Promise((r) => setTimeout(r, 1500)); });
-      const after = (document.body.textContent || '').replace(/\s+/g, ' ');
-      if (/No faculty chat is set up/i.test(after)) {
-        record({
-          severity: 'major', area: 'unreachable-feature', view: 'syllabus',
-          title: 'A TEACHER pressing "Open 1-on-1 Doubt Clearing" is told "No faculty chat is set up … ask your institution to add one"',
-          detail: 'The button calls openChatWithTeacher(subject), which is a STUDENT-side helper: it looks for an existing student_teacher channel. On a teacher\'s own screen it can only ever fail, and the message tells an independent teacher (who has no institution) to ask an institution. There is no way for anyone to create that channel.',
-          evidence: after.match(/No faculty chat is set up[^”"]*/)?.[0] || after.slice(0, 200),
-          location: 'src/components/syllabus/SyllabusTracker.tsx teacher view → openChatWithTeacher()',
-          expected: 'a teacher-side action (open their own doubt queue / start a thread with a student)',
-          actual: 'a dead-end error aimed at a student',
-        });
-      } else count('syllabus:doubt-button-works', 1);
-    }
+    const doubtBtn = screen.getByRole('button', { name: 'Open Doubt Resolution Queue' });
+    fireEvent.click(doubtBtn);
+    await waitFor(() =>
+      expect(new URLSearchParams(window.location.search).get('view')).toBe('teacher-doubts')
+    );
+    expect(document.querySelector('main')?.textContent).toMatch(/Active Student Doubts|No open doubts/i);
+    count('syllabus:teacher-doubt-queue-cta-works', 1);
     expect(true).toBe(true);
   }, 500000);
 
