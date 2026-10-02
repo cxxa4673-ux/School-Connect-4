@@ -60,10 +60,13 @@ type Draft = {
   publishToStore: boolean;
 };
 
-const emptyDraft = (classLevel: number): Draft => ({
+const emptyDraft = (
+  classLevel: number,
+  contentType: ResourceItem['contentType'] = 'Notes',
+): Draft => ({
   id: null,
   title: '',
-  contentType: 'Notes',
+  contentType,
   classLevel,
   subject: 'Physics',
   chapter: '',
@@ -82,8 +85,14 @@ const emptyDraft = (classLevel: number): Draft => ({
  * jata hai — jo Study page, AI suggestions aur dashboard padhte hain.
  * Isliye yahan ki ek entry poori website me dikhti hai; alag se kahin aur
  * upload karne ki zarurat nahi.
+ *
+ * `initialContentType`: "Nayi book publish karo" jaise buttons se aane par
+ * 'Book' pehle se chuna hota hai, taaki flow wahi se shuru ho jahan user ne
+ * button dabaya tha.
  */
-export const LibraryManage: React.FC = () => {
+export const LibraryManage: React.FC<{
+  initialContentType?: string;
+}> = ({ initialContentType }) => {
   const {
     currentUser,
     marketplaceItems,
@@ -100,7 +109,19 @@ export const LibraryManage: React.FC = () => {
     return Number.isFinite(n) && n >= 6 && n <= 12 ? n : 11;
   }, [currentUser.standardClass]);
 
-  const [draft, setDraft] = useState<Draft>(() => emptyDraft(defaultClass));
+  /** Aakhri publish — confirmation me "kahan gayi" ke asli links dikhane ke liye. */
+  const [published, setPublished] = useState<{
+    title: string;
+    storeVisible: boolean;
+  } | null>(null);
+  const [draft, setDraft] = useState<Draft>(() =>
+    emptyDraft(
+      defaultClass,
+      (MATERIAL_TYPES as string[]).includes(initialContentType || '')
+        ? (initialContentType as ResourceItem['contentType'])
+        : 'Notes',
+    ),
+  );
   const [msg, setMsg] = useState<{ kind: 'ok' | 'err'; text: string } | null>(null);
   const [uploading, setUploading] = useState(false);
 
@@ -238,11 +259,15 @@ export const LibraryManage: React.FC = () => {
           ? `"${title}" Book Store me publish ho gayi — sabko dikhegi (${draft.price.trim() || 'Free'}).`
           : `"${title}" Library me publish ho gaya.`,
       });
+      setPublished({ title, storeVisible: draft.publishToStore });
     }
-    setDraft(emptyDraft(draft.classLevel));
+    // Ek jaisi cheezein back-to-back daalna aasaan rahe — publish ke baad
+    // bhi wahi material type chuna rahe (Book → phir Book).
+    setDraft(emptyDraft(draft.classLevel, draft.contentType));
   };
 
   const edit = (item: ResourceItem) => {
+    setPublished(null);
     // Private content ka link row me nahi hota — author ke liye wapas laao,
     // warna edit karte waqt link khaali dikhta aur save par ud jata.
     if (!item.url) {
@@ -281,7 +306,7 @@ export const LibraryManage: React.FC = () => {
         {draft.id && (
           <Button variant="ghost"
             type="button"
-            onClick={() => setDraft(emptyDraft(draft.classLevel))}
+            onClick={() => setDraft(emptyDraft(draft.classLevel, draft.contentType))}
             className="text-[11px] text-slate-300 hover:text-white flex items-center gap-1"
           >
             <X className="w-3 h-3" /> cancel edit
@@ -514,6 +539,45 @@ export const LibraryManage: React.FC = () => {
           )}
           {msg.text}
         </p>
+      )}
+
+      {/* Publish hone ke baad "asli me kahan gayi" — seedha wahan jakar dekh
+          sakte hain. Yeh links tabhi dikhte hain jab waqai publish hua ho. */}
+      {published && (
+        <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/5 p-3 space-y-2">
+          <p className="text-[11px] text-emerald-200">
+            <CheckCircle2 className="w-3.5 h-3.5 inline mr-1 align-[-2px]" />
+            “{published.title}” ab live hai — kahan dikhegi:
+          </p>
+          <div className="flex flex-wrap items-center gap-2">
+            <Button variant="ghost" type="button" size="sm"
+              onClick={() => setCurrentView('study' as never)}
+              className="border border-slate-700"
+              title="Study page — students yahan padhte hain"
+            >
+              Study page ↗
+            </Button>
+            {published.storeVisible && (
+              <Button variant="ghost" type="button" size="sm"
+                onClick={() => setCurrentView('book-store' as never)}
+                className="border border-slate-700"
+                title="Book Store ki listing"
+              >
+                Book Store ↗
+              </Button>
+            )}
+            <Button variant="ghost" type="button" size="sm"
+              onClick={() => setCurrentView('seller-panel' as never)}
+              className="border border-slate-700"
+              title="Bikri, rating aur earning ka hisaab"
+            >
+              Meri books / bikri dekho ↗
+            </Button>
+            <span className="text-[10px] text-slate-500">
+              Library ki shelf me bhi class → subject → chapter ke saath dikhega.
+            </span>
+          </div>
+        </div>
       )}
 
       {mine.length > 0 && (
