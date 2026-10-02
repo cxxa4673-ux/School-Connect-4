@@ -15,8 +15,312 @@
    "text": "Aakash ke aage - taare, grah aur antariksh!"
   },
   {
+   "type": "h2",
+   "text": "1. Raat ke aakash me kya dekhte hain",
+   "deep": true
+  },
+  {
    "type": "p",
-   "text": "Prithvi suraj ke charon taraf ghoomti hai - suraj ek tara (star) hai, prithvi grah (planet) hai."
+   "text": "Saaf raat me aakash me hazaron chhote-chamakte nishaan dikhte hain - ye taare hain. Kuch aur bhi dikhta hai: chand, kayee grah (jaise shukra aur mangal) aur kabhi-kabhi ulta chalne wala \"taara\" jise hum ulka (meteor) kehte hain. Inhe dekhne ke liye zaroori hai ki koi roshni aadi na ho - gaon ya pahad ka aakash shehar se saaf dikhta hai.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Taare aapas me jude hue mehsoos hote hain - jaise Saptarishi (Ursa Major), Kalpurush (Orion) aur Dhruv Tara. Dhruv Tara uttar disha me hamesha ek jagah rehta hai, isliye purane yatri isi se disha pata karte the. Vaigyanik taaron ko samooh me dekhte hain, aur hazaaron-karodon taaron ke bade samooh ko galaxi (galaxy) kehte hain; hamari galaxi ka naam Akash Ganga (Milky Way) hai.",
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Taare, grah aur unki doori",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Taare khud roshni dete hain (unki garmi aur roshni apne andar ke reaction se aati hai), isliye wo timtimate (twinkle) hain. Grah apni roshni nahi dete - wo sooraj ki roshni ko chamakte hain, isliye unka prakaash sthir lagta hai. Hamara sooraj bhi ek taara hai - sabse nazdeek taara; isliye wo bada aur chamakdar dikhta hai.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Aakash ki dooriyan itni badi hain ki kilometre se ginna mushkil ho jaata hai. Isliye vaigyanik \"prakaash-varsh\" (light year) istemal karte hain - prakaash ek saal me jitni doori tay karta hai, lagbhag 9.46 x 10^12 km (9,46,00,00,00,000 km). Dhruv Tara humse 433 prakaash-varsh door hai; matlab jo roshni aaj hum dekhte hain, wo 433 saal pehle chali thi!",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kya",
+    "Doori / khaas baat"
+   ],
+   "rows": [
+    [
+     "Prithvi se chand",
+     "3,84,400 km - sabse nazdeek khagoliya padosi"
+    ],
+    [
+     "Prithvi se sooraj",
+     "Lagbhag 15 crore km (1 AU)"
+    ],
+    [
+     "Sooraj ka prakaash prithvi tak",
+     "Lagbhag 8 minute 20 second"
+    ],
+    [
+     "1 prakaash-varsh",
+     "Lagbhag 9.46 x 10^12 km"
+    ],
+    [
+     "Sooraj",
+     "Ek taara; prithvi se 109 guna bada"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Sooraj aur uske parivaar (solar system)",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Sooraj ke chaaron taraf jo bhi ghoomta hai - grah, upgrah, ulkapind aur dhool - sab milkar saura parivaar (solar system) banate hain. Grah apne-apne raaste par sooraj ki parikrama karte hain. Sooraj ke paas aath grah hain, doori ke kram se: Budh (Mercury), Shukra (Venus), Prithvi (Earth), Mangal (Mars), Guru (Jupiter), Shani (Saturn), Arun (Uranus) aur Varun (Neptune).",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Budh sabse chhota aur sooraj ke sabse paas hai; Shukra sabse garam (uska mota vayumandal garmi rokta hai); Prithvi hamara ghar; Mangal laal rang ka; Guru sabse bada; Shani ke chaaron taraf sundar chhalle (rings); Arun thanda aur tirchha ghoomta hai; aur Varun sabse door. Mangal aur Guru ke beech pattharon ki ek patti (asteroid belt) hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Grah",
+    "Khaas baat",
+    "Sooraj se doori (crore km)"
+   ],
+   "rows": [
+    [
+     "Budh (Mercury)",
+     "Sabse chhota, sabse tez",
+     "5.8"
+    ],
+    [
+     "Shukra (Venus)",
+     "Sabse garam aur sabse chamakdar",
+     "10.8"
+    ],
+    [
+     "Prithvi (Earth)",
+     "Sirf yahi par jeevan",
+     "15.0"
+    ],
+    [
+     "Mangal (Mars)",
+     "Laal grah, robot ghoomte hain",
+     "22.8"
+    ],
+    [
+     "Guru (Jupiter)",
+     "Sabse bada, bada laal daag",
+     "77.8"
+    ],
+    [
+     "Shani (Saturn)",
+     "Chhalle wala grah",
+     "143"
+    ],
+    [
+     "Arun (Uranus)",
+     "Tirchha ghoomta hai",
+     "287"
+    ],
+    [
+     "Varun (Neptune)",
+     "Sabse door, thanda",
+     "450"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "4. Chand: hamara padosi",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Chand prithvi ka ekmatra prakritik upgrah (natural satellite) hai. Wo apni roshni nahi deta - wo sooraj ki roshni ko chamakta hai. Chand prithvi ke chaaron taraf lagbhag 27 din me ek chakkar poora karta hai, aur isi kaaran hume uski kalayein (phases) dikhti hain: amavasya (naya chand) -> badhta chand -> poornima (pura chand) -> ghatata chand -> phir amavasya.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Jab chand sooraj aur prithvi ke beech aa jaata hai, to suraj grahan (solar eclipse) hota hai (amavasya ke din); jab prithvi sooraj aur chand ke beech aa jaati hai, to chand grahan (lunar eclipse) hota hai (poornima ke din). Suraj grahan ko kabhi nangi aankh se na dekho - aankh kharab ho sakti hai. Sooraj aur chand ke khinchav se samundar me do baar aane wala paani ka chadhav-jhavav (jaavar-bhaata) bhi hota hai.",
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "5. Prithvi se aage: upgrah aur antariksh yatra",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Chand ke baad insaan ne apne bane upgrah (artificial satellites) aakash me bheje. Ye upgrah TV, mobile, mausam ki bhavishyavani, GPS aur kheti ki jaankari kaam aate hain. Unhe sooraj ki urja se chalta hai ya khaas battery se. Dhoom-ketu, tara-grah aur door ki galaxiyon ko dekhne ke liye doorbeen (telescope) aur bade radio-antenna upyog hote hain.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Bharat ne khaas tarakki ki hai: Chandrayaan-3 ne 23 August 2023 ko chand ke dakshin dhruv ke paas safal landing ki (hum duniya me pehla aisa desh bane), Mangalyaan 2014 me Mangal ki barik (orbit) me pahunch gaya (pehle hi prayas me - bade kaam), Aditya-L1 sooraj ke adhyayan ke liye bheja gaya, aur Gaganyaan par bharat ke antrikhsh-yatriyon ko bhejne ki taiyari chal rahi hai. ISRO ke in kaam se poora desh garv karta hai.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Ek bachcha kehta hai ki sooraj chand ke peeche chhup kar ghoomta hai. Is kathan me kya galat hai?",
+     ""
+    ],
+    [
+     "(1) Sooraj chand se bada aur bahut door hai - sooraj ke aage chand nahi aa sakta.",
+     ""
+    ],
+    [
+     "(2) Chand prithvi ke chaaron taraf ghoomta hai, prithvi sooraj ke chaaron taraf, aur sooraj khud apne sthan par lagbhag sthir hai (wo bhi galaxi ke saath chalta hai).",
+     ""
+    ],
+    [
+     "(3) Din-raat prithvi ke apne dhure par ghoomne se hoti hai, sooraj ke chalne se nahi.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Sooraj ko nangi aankh se na dekho - na grahan ke din, na aam din. Telescope ya camera se bhi nahi, bina khaas filter ke. Aankh ki retina jal sakti hai aur dikhna hamesha ke liye kam ho sakta hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Chand ki diary",
+   "text": "Do hafte tak roz raat ek hi samay par chand dekho aur uska aakar (jaise aadha, pura, gayab) copy par banao. Ant me likho: kis raat sabse mota chand tha aur kis raat bilkul nahi dikha? Phir apni diary ko kalayein (phases) ke naam se milao.",
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "6. Grahan, jaavar-bhaata aur chand ka ek hi chehra",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Chand hamare chaaron taraf ghoomta hai, par hamein uski sirf ek hi taraf dikhti hai. Kaaran: chand apni dhuri par bhi wahi samay (lagbhag 27 din) leta hai jitna prithvi ke chaaron taraf ek chakkar me - isliye doosri taraf hamesha chhupi rehti hai. Isi taraf ko \"chand ka andhera hissa\" kehte hain (us par bhi kabhi sooraj padta hai, par humse nahi dikhta).",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Prithvi ke chaaron taraf chand ka khinchav samundar ke paani ko bhi hilata hai - isse do baar paani chadhta aur do baar utarta hai. Ise jaavar-bhaata (tides) kehte hain. Isi khinchav se baarish aur mausam par bhi halka asar padta hai. Machhera log jaavar-bhaata dekh kar machhli pakadne ka samay tay karte hain.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Suraj grahan (solar eclipse) amavasya ke din hota hai - jab chand sooraj aur prithvi ke beech aa jaata hai. Chand grahan (lunar eclipse) poornima ke din - jab prithvi sooraj aur chand ke beech. Har mahine grahan nahi hota, kyunki chand ka raasta thoda tirchha hai; isliye tino ek seedh me nahi aate.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Ghatna",
+    "Kab",
+    "Kya hota hai"
+   ],
+   "rows": [
+    [
+     "Suraj grahan",
+     "Amavasya",
+     "Chand sooraj-prithvi ke beech"
+    ],
+    [
+     "Chand grahan",
+     "Poornima",
+     "Prithvi sooraj-chand ke beech"
+    ],
+    [
+     "Jaavar-bhaata",
+     "Din me do baar (lagbhag)",
+     "Chand ka khinchav samundar par"
+    ],
+    [
+     "Chand ki kalayein",
+     "Har 27 din",
+     "Roshni ka hissa badalta hai"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Sankhyatmak prashn",
+   "lines": [
+    [
+     "Ek bachche ne poonam ki raat chand dekha aur 7 din baad phir dekha. Ab chand ka aakar kaisa hoga aur kyun?",
+     ""
+    ],
+    [
+     "(1) 7 din baad chand aadha ya usse kam dikhega (ghatata hua chand), lagbhag aadha aanchal.",
+     ""
+    ],
+    [
+     "(2) Kaaran: chand ne apne raaste ka chauthai hissa tay kar liya hai, isliye sooraj ki roshni uske hamari taraf wale hisse par kam pad rahi hai.",
+     ""
+    ],
+    [
+     "(3) Poornima --> aadha --> amavasya --> phir badhta chand, ye chakra har mahine dohrata hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Antariksh me dooriyan itni badi hain ki sooraj ka prakaash hamein lagbhag 8 minute 20 second me pahunchta hai. Matlab jab hum sooraj dekhte hain, to hum usko bite hue samay me dekhte hain, ab ka nahi. Yeh soch vigyan ko aur bhi mazedaar bana deta hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Chand ke sirf ek hi taraf hamein kyun dikhti hai?   (Uttar: Kyunki chand prithvi ka ek chakkar aur apni dhuri par ek chakkar, dono lagbhag same samay (27 din) me poora karta hai.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Solar system ka model",
+   "text": "Ek bade gend ko sooraj banao aur 8 chhote-chhote gend grah banao (ek befkar le lo). Sabko sahi kram me rakho - Budh se Varun tak. Ant me likho: kaunsa grah sabse paas tha aur kaun sabse door.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Prithvi suraj ke charon taraf ghoomti hai - suraj ek tara (star) hai, prithvi grah (planet) hai."
+   ],
+   "deep": true
   },
   {
    "type": "qbox",
@@ -39,18 +343,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Saur mandal ke 8 grah: Budh, Shukra, Prithvi, Mangal, Guru, Shani, Arun, Varun."
-  },
-  {
-   "type": "p",
-   "text": "Chand prithvi ka upgrah (satellite) hai; suraj ke charon taraf 7-8 grah aur unke upgrah hain."
-  },
-  {
-   "type": "p",
-   "text": "Tara (stars) raat me chamakte hain - wo door ke suraj hain; nakshatra (constellation) binduon ki aakritiyan."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -65,22 +357,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Antariksh mejh (space) me astronauts jaate hain - ISS me research hoti hai."
-  },
-  {
-   "type": "p",
-   "text": "Bharat ke mission: Chandrayaan-3 (2023, chand par utra), Mangalyaan (Mangal), Aditya-L1 (suraj), Gaganyaan."
-  },
-  {
-   "type": "p",
-   "text": "Sooraj se hamein praksh aur oorja milti hai; chaand se tides banti hain."
-  },
-  {
-   "type": "p",
-   "text": "Aage chalkar hum antariksh me vaspatti (colony) banane ka sapna dekhte hain - jaise ISRO ke plans."
   },
   {
    "type": "table",
@@ -197,6 +473,64 @@
        "a": "Budh, Shukra, Prithvi, Mangal, Guru, Shani, Arun, Varun."
       }
      ]
+    },
+    {
+     "name": "Aage ke prashn (jawab ke saath)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Taare timtimate hain par grah nahi - kyun?",
+       "a": "Taare khud roshni dete hain aur unki roshni hamare vayumandal se guzarte hue mudti hai; grah sooraj ki roshni chamakte hain, isliye sthir dikhte hain."
+      },
+      {
+       "q": "Sooraj ke paas kitne grah hain? Doori ke kram se pehle chaar likho.",
+       "a": "Aath grah - Budh, Shukra, Prithvi, Mangal (phir Guru, Shani, Arun, Varun)."
+      },
+      {
+       "q": "Prakaash-varsh kya hai?",
+       "a": "Wo doori jo prakaash ek saal me tay karta hai - lagbhag 9.46 x 10^12 km."
+      },
+      {
+       "q": "Chand ki kalayein kyun banti hain?",
+       "a": "Kyunki chand prithvi ke chaaron taraf ghoomta hai aur uski roshni-wali satah hamari taraf ka hissa badalta rehta hai - isliye aakar badalta dikhta hai."
+      },
+      {
+       "q": "Sooraj grahan aur chand grahan me farak likho.",
+       "a": "Sooraj grahan: chand sooraj aur prithvi ke beech (amavasya). Chand grahan: prithvi sooraj aur chand ke beech (poornima)."
+      },
+      {
+       "q": "Bharat ke do antariksh abhiyanon ke naam likho.",
+       "a": "Chandrayaan-3 (2023, chand par safal landing) aur Mangalyaan (2014, Mangal ki barik); Aditya-L1 bhi."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas: antariksh",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Chand ke do baar hi kyun dekh paate hain?",
+       "a": "Kyunki chand ghoomte samay apni roshni wali satah ka hissa palat kar hamaari taraf karta hai; kuch raat wo bilkul andhera taraf hota hai."
+      },
+      {
+       "q": "Suraj grahan nangi aankh se dekhna kyun mana hai?",
+       "a": "Sooraj ki tez kiranein retina ko jala sati hain aur dikhna hamesha ke liye kam ho sakta hai."
+      },
+      {
+       "q": "Jaavar-bhaata kis ke khinchav se hota hai?",
+       "a": "Chand ke khinchav (gravity) se - isliye samundar ka paani chadhta-utarta hai."
+      },
+      {
+       "q": "Grah aur taare me ek farak likho.",
+       "a": "Taare khud roshni dete hain aur timtimate hain; grah sooraj ki roshni chamakte hain aur sthir lagte hain."
+      },
+      {
+       "q": "ISRO ne chand par safal landing kab ki?",
+       "a": "23 August 2023 (Chandrayaan-3) - chand ke dakshin dhruv ke paas."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -206,5 +540,9 @@
    "title": "Yaad rakho",
    "text": "Hum saur mandal ka ek chhota hissa hain - khoj abhi shuru hui hai."
   }
- ]
+ ],
+ "deep_points": [
+  "Prithvi suraj ke charon taraf ghoomti hai - suraj ek tara (star) hai, prithvi grah (planet) hai."
+ ],
+ "deepened": true
 }

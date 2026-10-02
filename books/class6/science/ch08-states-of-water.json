@@ -15,8 +15,283 @@
    "text": "Paani ka safar - barf, paani aur bhaap!"
   },
   {
+   "type": "h2",
+   "text": "1. Paani ke teen roop",
+   "deep": true
+  },
+  {
    "type": "p",
-   "text": "Paani teen avastha me hota hai: thos (barf), dravia (paani) aur gas (bhaap)."
+   "text": "Paani hamare aas-paas teen roopon me milta hai: thos (solid) - barf; drav (liquid) - paani; aur gas - bhaap (jise hum aksar dekh nahi paate). Eent ka matlab ye hai ki paani ke kan (particles) kitne paas-paas aur kitne tezi se hil rahe hain: barf me kan shanti se chipke rehte hain, paani me wo bahne lagte hain aur bhaap me tez udte hain.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Taapman badhne se paani barf se paani banta hai aur phir bhaap me badal jaata hai; taapman ghatne par ye ulta safar karta hai - bhaap se paani aur paani se barf. Isi ko paani ke roop ka badlav kehte hain, aur ye badlav taapman ke saath saath hota rehta hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Badlav",
+    "Naam",
+    "Taapman (samundar tal)",
+    "Roz ka udaharan"
+   ],
+   "rows": [
+    [
+     "Thos se drav",
+     "Pighalna (melting)",
+     "0 degree C par barf pighalti hai",
+     "Baraf ka paani ban jana"
+    ],
+    [
+     "Drav se thos",
+     "Jamna (freezing)",
+     "0 degree C",
+     "Fridge me barf jama"
+    ],
+    [
+     "Drav se gas",
+     "Bhaap banna (evaporation)",
+     "Har taapman par (garam me tez)",
+     "Geela kapda sookhna"
+    ],
+    [
+     "Gas se drav",
+     "Sanghanan (condensation)",
+     "Thanda hone par",
+     "Thande glass par boond"
+    ],
+    [
+     "Drav se gas (tez)",
+     "Ubalna (boiling)",
+     "100 degree C par",
+     "Chai ki keetli, patila"
+    ],
+    [
+     "Thos se gas (seedha)",
+     "Sublimation",
+     "Khaas padarth (camphor)",
+     "Kapoor ka gayab hona"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Bhaap banna (evaporation): kab tez, kab dheema",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Kapde sookhna, talab ka sookhna aur paseena sookhna - sab bhaap banne ke udaharan hain. Bhaap banna sirf ubalne par nahi hota; ye 100 degree C se pehle bhi hota rehta hai, bas tezi ka farak hota hai. Bhaap banne ki gati badhti hai jab: (1) taapman zyada ho, (2) paani ki satah (surface) badi ho, (3) hawa chalti ho (pankha), aur (4) hawa me pehle se nami kam ho.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Isi liye plate me rakha paani glass me rakhe paani se jaldi sookhta hai (surface zyada), geela kapda pankhe ke neeche jaldi sookhta hai, aur dhoop me kapde jaldi sookhte hain (taapman zyada).",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Bhaap banne ke saath ek aur khoobsurat kirdaar hota hai - thanda hona. Jab paani bhaap banta hai, wo apne saath tap le jaata hai, isliye bache hue hisse ka taapman kam ho jaata hai. Yahi kaaran hai ki matka (mitki) ka paani thanda lagta hai, paseena aane par shareer thanda hota hai, aur geela kapda maathe par rakhne se bukhar me aaram milta hai.",
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Jal-chakra (water cycle)",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Samundar, nadi, talab aur zameen ka paani sooraj ki garmi se bhaap banta hai aur hawa me chala jaata hai. Upar pahunch kar thanda hone par ye chhote-chhote boond me badal jaata hai (sanghanan). Ye boondein dhool ke kano par tik kar baadal banaate hain. Jab boondein bhaari ho jaati hain, to wo baarish ya barf ban kar neeche gir jaati hain (varsha), aur nadi-talab me mil jaati hain - aur yahi chakra phir shuru ho jaata hai.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Baadal se girne wala paani kahin nadi me bahta hai, kahin zameen me sochh (soakh) kar bhoomigat paani (groundwater) ban jaata hai. Thandi subah me ghaas par jama boondein os (dew) kehlati hain, aur zameen ke paas bani badal ki moti teh ko kohra (fog) kehte hain.",
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "4. Paani kitna hai aur kitna bachaana hai",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Prithvi par paani bahut hai, par sab peene layak nahi. Lagbhag 97% paani samundro ka khaara (salty) paani hai, aur sirf 3% aisa hai jise hum peene ke liye saaf kar sakte hain - usme bhi zyada hissa pol aur barf bankar jama hai. Matlaab saaf paani bahut hi kam hai, aur isi liye hamein ise bachaana hai.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Paani bachaane ke tarike: nal ko zaroorat par kholna, nahaate samay paani band karna, baarish ka paani ikatha karna (rainwater harvesting), kheti me drip ya spray sinchai, leak hote nal ko turant theek karana aur khele-khele paani barbaad na karna. Yaad rakho: paani baarbaad karna aane wale bachchon se udhaar lena hai.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Ek geela kapda dhoop me 2 ghante me sookha, par thandi aur hawa-bandi jagah me 6 ghante lagae. Kaaran batao.",
+     ""
+    ],
+    [
+     "(1) Dhoop me taapman zyada tha, isliye bhaap banne ki gati tez thi.",
+     ""
+    ],
+    [
+     "(2) Band kamre me hawa nahi chalti, isliye bhaap ke kan paas hi ruk jaate hain aur naya paani bhaap me badalna dheema ho jaata hai.",
+     ""
+    ],
+    [
+     "(3) Yaad rakho: taapman zyada + hawa chalna = jaldi sookhna.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Ubalna aur bhaap banna ek nahi hai: ubalna sirf 100 degree C par poore paani me hota hai (keetli me chhap-chhap), par bhaap banna har taapman par seedha satah se hota hai - isliye thanda paani bhi rakh me dheere-dheere kam hota rehta hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Boond banne ka khel",
+   "text": "Ek glass me barf aur paani lo. Uske bahar ki taraf kuchh der me chhoti boondein dikhengi. Batao ye boondein kahan se aayi - glass ke andar se nahi, hawa ki bhaap se! Ab ek thali me paani rakh kar usko chhaay me aur ek ko dhoop me rakho, aur 1 ghante baad dekho ki kaunsa jaldi kam hua.",
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "5. Baadal se nal tak: paani ka safar",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Baadal jab bhaari ho jaate hain, to paani boondon me girta hai - baarish, ole (hail) ya barf ke roop me. Girne wala paani kahin nadi me milta hai, kahin talab me thehrta hai aur kahin zameen me utar jaata hai. Zameen me soakh kar gaya paani bhoomigat jal (groundwater) ban jaata hai, jise kue, bore aur hand-pump se nikaala jaata hai.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Ghar me aane wala paani peene se pehle saaf karna padta hai. Sabse aasan tarika ubaalna hai - paani ko 2-3 minute tak ubaalo, jisme keet-mar (germs) mar jaate hain. Filter (RO, candle wala) bhi isi kaam aata hai, aur kai jagah paani me chlorine ki goli daali jaati hai. Baarish ka paani peene ke liye theek hai, par usko bhi chhaan kar aur ubaal kar hi peena chahiye.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Kabhi zyada baarish se baadh aati hai aur kabhi baarish na hone se sookha padta hai. Dono soorat me sabse zyada takleef aam aadmi ko hoti hai. Isliye paani ko sirf \"istemal\" nahi, \"sambhal\" kar chahiye - thoda-thoda bacha kar rakha paani hi mushkil ke waqt kaam aata hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sthiti",
+    "Paani ke roop ka badlav",
+    "Roz ka udaharan"
+   ],
+   "rows": [
+    [
+     "Dhoop me kapda sookhna",
+     "Drav -> gas (bhaap)",
+     "Evaporation"
+    ],
+    [
+     "Thande glass par boond",
+     "Gas -> drav",
+     "Sanghanan"
+    ],
+    [
+     "Freezer me barf",
+     "Drav -> thos",
+     "Jamna"
+    ],
+    [
+     "Holi se pehle barf",
+     "Thos -> drav",
+     "Pighalna"
+    ],
+    [
+     "Chai ki bhaap se chhanni geela",
+     "Gas -> drav",
+     "Sanghanan"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Sankhyatmak prashn",
+   "lines": [
+    [
+     "Ek thali me 100 ml paani dhoop me rakha. 2 ghante baad 60 ml bacha. Kya hua aur bache paani ko wapas pane ka tarika likho?",
+     ""
+    ],
+    [
+     "(1) 40 ml paani bhaap ban kar hawa me chala gaya (evaporation) - ye bhaap dikh nahi takti.",
+     ""
+    ],
+    [
+     "(2) Wapas paana hai to bhaap ko thanda karna padega - ek thanda plate uspar rakho, boondein jama ho jaayengi.",
+     ""
+    ],
+    [
+     "(3) Nadi-talab ka paani bhi isi tarah chhann kar, ubaal kar peene layak banta hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Peene ka paani (potable water) wahi hai jo saaf, rangheen, gandheen-free ho aur usme keet-mar na ho. Ubaalna sabse sasta aur bharosemand tarika hai - 2-3 minute ubaalna kaafi hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Talab-nadi ka paani bina ubaale kabhi na piyo, chahe wo kitna saaf dikhe - isme sookshm jeev (bacteria) hote hain jo aankh se nahi dikhte, aur ulti-dast ho sakti hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Baarish ka paani peene se pehle kya karna chahiye?   (Uttar: Chhaan kar ubaalna - hawa ki dhool aur bacteria dono se bachne ke liye.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Baadal banao",
+   "text": "Ek saaf botal me thoda garam paani lo, uspar thanda plate rakho aur dekho plate ki neeche taraf boondein. Ye sanghanan hai. Ab batao: asli baadal me ye boondein kis cheez par (dhool ke kanon par) banti hain?",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Paani teen avastha me hota hai: thos (barf), dravia (paani) aur gas (bhaap)."
+   ],
+   "deep": true
   },
   {
    "type": "qbox",
@@ -39,18 +314,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Ghalna (melting): thos se dravia - barf 0 °C par pighalti hai."
-  },
-  {
-   "type": "p",
-   "text": "Vashpeekaran (evaporation): dravia se gas - chhote kan hawa me ud jaate hain; kapde sukhna isi se."
-  },
-  {
-   "type": "p",
-   "text": "Sandran (condensation): gas se dravia - thandi botal ke bahar paani ki boondein."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -65,22 +328,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Sankshepan (freezing): dravia se thos - freezer me paani barf ban jaata hai."
-  },
-  {
-   "type": "p",
-   "text": "Water cycle: samundar se bhaap, badal, barish, nadi, phir samundar - yehi chakra chalta rehta hai."
-  },
-  {
-   "type": "p",
-   "text": "Vaspeekaran garmi aur hawa se tez hota hai - isliye dhoop me kapde jaldi sookhte hain."
-  },
-  {
-   "type": "p",
-   "text": "Paani bachao: brush karte waqt tap band karo, paani ki balti use karo."
   },
   {
    "type": "diagram",
@@ -202,6 +449,64 @@
        "a": "Vashpeekaran, sandran, varsha, bahav, samundar me wapasi."
       }
      ]
+    },
+    {
+     "name": "Aage ke prashn (jawab ke saath)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Paani ke teen roop likho aur ek-ek udaharan do.",
+       "a": "Thos - barf; drav - paani; gas - bhaap (invisible water vapour)."
+      },
+      {
+       "q": "Pighalna aur jamna me farak likho.",
+       "a": "Pighalna: thos se drav (0 degree C par barf pighalti hai). Jamna: drav se thos (paani 0 degree C par barf banta hai)."
+      },
+      {
+       "q": "Kapde dhoop aur hawa me jaldi kyun sookhte hain?",
+       "a": "Taapman zyada hone se bhaap tez banti hai aur hawa chalne se bhaap door ud jaati hai, isliye sookhna jaldi hota hai."
+      },
+      {
+       "q": "Matke ka paani thanda kyun rehta hai?",
+       "a": "Matke ki deewaron se paani bhaap banta rehta hai; bhaap apne saath tap le jaata hai, isliye bacha paani thanda rehta hai."
+      },
+      {
+       "q": "Jal-chakra ke chaar kadam likho.",
+       "a": "Bhaap banna (evaporation) -> sanghanan se baadal -> varsha (precipitation) -> nadi-talab-zameen me ikattha hona; phir chakra dohrata hai."
+      },
+      {
+       "q": "Paani bachaane ke do upay batao.",
+       "a": "Rainwater harvesting aur nal ko zaroorat par band rakhna; leak theek karna aur sinchai me drip/ spray ka istemal."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas: paani ka safar",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Baarish ka paani zameen me jaa kar kya banta hai?",
+       "a": "Bhoomigat jal (groundwater), jo kue aur hand-pump se milta hai."
+      },
+      {
+       "q": "Paani peene layak kaise banate hain?",
+       "a": "Chhaan kar (filter) aur 2-3 minute ubaal kar; chlorine ki goli se bhi keet-mar marte hain."
+      },
+      {
+       "q": "Sookha aur baadh dono ka ek-ek nuksan likho.",
+       "a": "Sookha: fasal sookh jaati hai, paani nahi milta. Baadh: ghar-khet doob jaate hain, beemaariyan failti hain."
+      },
+      {
+       "q": "Thande glass ke bahar boondein kahan se aati hain?",
+       "a": "Hawa ki bhaap se - glass ke andar se nahi. Ye sanghanan hai."
+      },
+      {
+       "q": "Paani bachaane ka ek aisa tarika likho jo paisa bhi bachaaye.",
+       "a": "Leak hote nal/pipe turant theek karna - isse bekaar ka paani aur bill dono kam hote hain."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -211,5 +516,9 @@
    "title": "Yaad rakho",
    "text": "Paani ka safar kabhi rukta nahi - water cycle."
   }
- ]
+ ],
+ "deep_points": [
+  "Paani teen avastha me hota hai: thos (barf), dravia (paani) aur gas (bhaap)."
+ ],
+ "deepened": true
 }

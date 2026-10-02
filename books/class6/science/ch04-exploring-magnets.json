@@ -15,6 +15,317 @@
    "text": "Chumbak (magnet) ka jadu - dhruv, aakarshan aur kshetra!"
   },
   {
+   "type": "h2",
+   "text": "1. Chumbak kya hai?",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Chumbak (magnet) wo cheez hai jo loha, nickel aur cobalt ko apni taraf kheench leta hai. Bahut purane kathao me likha hai ki Magnesia naam ke ilaake me ek aisi chattan mili thi jo loha ko kheench leti thi; isi paathar ko lodestone ya magnetite kehte hain. Ye ek prakritik (natural) chumbak hai. Aaj hum karamchari (artificial) chumbak banate hain - jaise sooi (needle), daakiya chumbak, ya fridge ke darwaze me laga chumbak ki patti.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Chumbak ke do sira hote hain jinhe dhruv (poles) kehte hain: uttari dhruv (N) aur dakshini dhruv (S). Chumbak ko dhaage se latka kar svatantr chhod do to wo hamesha uttar-dakshin disha me rukta hai - yahi gun compass me kaam aata hai.",
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Chumbakiya aur achumbakiya padarth",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Har padarth chumbak se chipakta nahi. Jo padarth chumbak ki taraf khinche jaate hain, unhe chumbakiya (magnetic) kehte hain - loha, nickel, cobalt aur steel. Jo nahi khinche, unhe achumbakiya (non-magnetic) kehte hain - lakdi, kagaz, plastic, kaanch, taamba, aluminium, chaandi aur sona.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Yaad rakho: chumbak loha ko kheenchta hai, par taamba (copper) aur aluminium ko nahi - isliye bijli ke taare taambe ke bante hain aur chumbak unhe nahi pakadta. Ek aur baat: chumbak ki shakti dono dhruvon ke paas sabse zyada hoti hai, beech me sabse kam. Aaye hue lohe ke buradon (iron filings) ko chumbak ke paas le jaakar dekho - sira sabse zyada burad uthaata hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Padarth",
+    "Chumbakiya?",
+    "Kyun / kahan"
+   ],
+   "rows": [
+    [
+     "Loha (iron)",
+     "Haan",
+     "Chumbak ise pakadta hai"
+    ],
+    [
+     "Nickel aur cobalt",
+     "Haan",
+     "Chumbakiya dhatu"
+    ],
+    [
+     "Steel",
+     "Haan (kam)",
+     "Loha mila hua"
+    ],
+    [
+     "Taamba",
+     "Nahi",
+     "Isliye bijli ke taare me"
+    ],
+    [
+     "Aluminium",
+     "Nahi",
+     "Halka bartan"
+    ],
+    [
+     "Plastic, lakdi, kaanch",
+     "Nahi",
+     "Ghar ke saamaan"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Aakarshan aur apkarshan (attraction aur repulsion)",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Do chumbak ke beech kya hota hai? Vipreet dhruv ek doosre ko kheenchte hain (N-S aakarshan) aur samaan dhruv ek doosre ko dhakelte hain (N-N ya S-S apkarshan). Ye apkarshan (repulsion) hi pakka sabut hai ki dono cheezein chumbak hain - kyunki sirf aakarshan se ye pata nahi chalta (ek loha ka tukda bhi kheenchta ja sakta hai).",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Ek chhota prayog: ek chumbak ko dhaage se latkao, uske uttari dhruv ko doosre chumbak ke uttari dhruv ke paas lao - wo peeche hat jaayega. Ab dakshini dhruv lao - wo paas aa jaayega. Compass ki sooi bhi isi niyam par ghoomti hai aur uttar ki taraf rukti hai.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Ek sooi ko chumbak ki taraf laane par wo chipak gayi. Kya sooi chumbak ban gayi?",
+     ""
+    ],
+    [
+     "(1) Chipakne se sirf aakarshan pata chalta hai - ye sabut nahi ki sooi chumbak hai.",
+     ""
+    ],
+    [
+     "(2) Sooi ko dhaage se latka kar dekho: agar wo dono dhruvon ki taraf ek hi tarah kheenchi jaaye, to wo sirf loha hai.",
+     ""
+    ],
+    [
+     "(3) Agar chumbak ka uttari dhruv sooi ke ek sira ko dhakel de, to sooi chumbak ban gayi hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "4. Chumbakiya kshetra (magnetic field)",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Chumbak ke chaaron taraf ek na dikhne wala asar hota hai jisme loha jaise padarth khinch jaate hain - ise chumbakiya kshetra kehte hain. Ise dekhne ke liye kagaz ke neeche chumbak rakh do aur upar se lohe ka burada (iron filings) halka-halka chhidko; burada kuchh sundar lakeeron jaisa jam jaayega. Ye lakeerein chumbakiya kshetra ki disha batati hain, aur ye dhruvon ke paas sabse ghan (dense) hoti hain.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Chumbakiya kshetra ki disha hamesha uttari se bahar aur dakshini me pravesh karti hai (bahar se andar). Isi liye chumbak ke dono dhruv ek doosre se alag nahi kiye ja sakte - chumbak ko kitna bhi todo, har tukde ke apne do dhruv paida ho jaate hain.",
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "5. Chumbak banana aur unhe bachaana",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Loha ki sooi ko chumbak bana sakte ho: ek chumbak ke ek dhruv ko sooi par rakho aur ek hi disha me ek-tarfa (ek hi or) 30-40 baar ragdo. Sooi chumbak ban jaayegi. Doosra tarika: sooi ko chumbak ke paas rakh kar mota taar (coil) me se ek-disha dhara bahao - electromagnet banta hai.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Chumbak ki shakti kam ho jaati hai agar use garam kiya jaaye, zameen par patka jaaye ya hila-ghuma kar rakha jaaye. Isliye chumbak ko dhak kar, saath me lohe ki patti (keeper) laga kar rakha jaata hai, taaki uska kshetra bekaar me kharch na ho.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Teen galtiyan se bacho: (1) chumbak ko garam na karo - shakti chali jaayegi; (2) chumbak ke paas ghadi, mobile, TV ya ATM card na rakho - unka data aur kaam kharab ho sakta hai; (3) chumbak ko zameen par patak kar na giraao."
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "6. Prithvi: ek bada chumbak",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Hamari prithvi bhi ek bada dhruv (magnetic) ki tarah kaam karti hai. Isi liye compass ki sooi hamesha uttar ki taraf mud jaati hai - sooi ka uttari dhruv prithvi ke chumbakiya dakshin ki taraf khinchta hai. Samudra-yatra aur pahadi safar me ye khoj zindagi bachaane wali rahi hai; aaj bhi jahaaz aur hawai jahaaz compass ke bina nahi chalte.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Prithvi ka chumbakiya kshetra hamein sooraj se aane wale khatarnaak aveshit kanon (charged particles) se bachaata hai. In kanon ke prithvi ke vayumandal se takrane se kon-Dhvaj (aurora) jaise sundar prakaash polar kshetra me dikhte hain.",
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "7. Chumbak ke upyog",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Chumbak hamare kaam ko aasan banate hain: fridge ka darwaza band rakhna, computer ki hard disk me data likhna, speaker aur earphone me awaaz paida karna, crane se lohe ka kabaad uthana, aur doctor ke MHC scan (MRI) me shareer ke andar dekhna - sab chumbak ki den hai. Pin-box me se pin chunne jaise chhote kaam me bhi ye kaam aata hai.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Apna compass banao",
+   "text": "Ek loha ki sooi ko chumbak se ragdo. Use halka sa kagaz ke tukde par rakh kar paani ki thali me tairao. Dekho sooi kis disha me rukti hai - wahi uttar hai. Ab thoda ghumao aur phir chhod do; dekho wo phir usi disha me rukti hai.",
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "8. Vidyut chumbak (electromagnet) aur chumbak ka bada parivaar",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Ab tak jo chumbak dekhe, wo sthayi (permanent) the - unki shakti khatam nahi hoti. Ek doosra chumbak bhi hota hai jo bijli se banta hai: taar ko keel par lapeto aur taar ke dono siron battery se jodo - keel chumbak ban jaayegi. Ise vidyut chumbak (electromagnet) kehte hain.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Iska sabse bada fayda: dhara (current) band karo to chumbak ki shakti turant chali jaati hai. Isliye purane telephone, ghanti (bell), crane aur motor me vidyut chumbak lagte hain. Chumbak ki shakti badhane ke liye: dhara badhao, taar ke chakkar (turns) badhao, ya keel ki jagah loha ka mota taar lo.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Chumbak hamare ghar me chhup kar kaam karta hai: fridge ka darwaza chipka rehta hai, speaker aur earphone me awaaz chumbak se hi banti hai, computer ki hard disk me data chumbakiya daag (magnetic marks) bankar likha jaata hai, aur train ke darwaze bina pakde band ho jaate hain. Bhagwan ke mandir-masjid ke gate par laga lohe ka taala bhi chumbak ki tarah hi pakadta hai (ha, wo taala khaas chumbak se khulta hai).",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Chumbak ka prakar",
+    "Kaise banta hai",
+    "Shakti",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Sthayi (permanent)",
+     "Loha khaas dhaatuon se",
+     "Bani rehti hai",
+     "Fridge magnet, sooi"
+    ],
+    [
+     "Vidyut (electromagnet)",
+     "Taar ke chakkar + bijli",
+     "Bijli se chalu-band",
+     "Bell, crane, motor"
+    ],
+    [
+     "Prakritik",
+     "Prakriti me milta hai",
+     "Kam",
+     "Lodestone (magnetite)"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Sankhyatmak prashn",
+   "lines": [
+    [
+     "Ek crane kabaad ke dher se lohe ka maal uthaata hai aur phir alag jagah girata hai. Uske paas kaunsa chumbak hoga aur kyun?",
+     ""
+    ],
+    [
+     "(1) Uske paas vidyut chumbak (electromagnet) hoga, kyunki uski shakti bijli se chalu-band hoti hai.",
+     ""
+    ],
+    [
+     "(2) Jab kabaad uthana ho - dhara chalu, loha chipak gaya.",
+     ""
+    ],
+    [
+     "(3) Jab girana ho - dhara band, loha turant chhoot gaya.",
+     ""
+    ],
+    [
+     "(4) Sthayi chumbak hota to loha chhipka reh jaata aur kabaad girana mushkil hota.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Chumbak ki shakti ke teen badhane ke upay: (1) zyada dhara, (2) taar ke zyada chakkar (turns), (3) andar loha ka bada keel (core)."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Vidyut chumbak banate samay bijli ke taar ko zyada der tak joda na rakho - taar garam ho jaata hai aur haath jal sakta hai. Bade dhara ke liye sirf teacher ke kehne par hi kaam karo."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Vidyut chumbak ko sthayi chumbak se ek bada fayda kya hai?   (Uttar: Bijli band karte hi chumbak ka asar khatam ho jaata hai - isliye crane aur bell me kaam aata hai.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Apni ghanti banao",
+   "text": "Ek keel par 50 baar patla insulated taar lapeto. Uske siron ko ek purani battery se jodo aur keel ke paas pin/sooi laao. Dhara band karke phir dekho - sooi gir jaayegi. Ab chakkar 100 karke dekho: shakti badhi ya nahi?",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Chumbak lohe ko khinchta hai; do chumbak saman dhruv vikarshit (repel) aur viprit dhruv aakarshit (attract) karte hain.",
+    "Chumbak ke do dhruv hote hain: uttar (N) aur dakshin (S). Swatantra latka chumbak hamesha N-S me rukta hai.",
+    "Compass ek chhota chumbak hai jo disha batata hai - yatriyon aur jahaziyon ke liye zaroori.",
+    "Chumbak ko loha, cobalt, nickel khinchta hai; lakdi, plastic, kagaz nahi khinchte.",
+    "Chumbak ke aas-paas ka kshetra - lohe ke burade se banaya ja sakta hai (kshetra ki lines).",
+    "Chumbak ke prakar: prakritik (lodestone) aur banaye hue (bar, horse-shoe, disc).",
+    "Chumbak garam karne ya jhatka lagane se kamzor ho jaata hai."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -35,18 +346,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Chumbak lohe ko khinchta hai; do chumbak saman dhruv vikarshit (repel) aur viprit dhruv aakarshit (attract) karte hain."
-  },
-  {
-   "type": "p",
-   "text": "Chumbak ke do dhruv hote hain: uttar (N) aur dakshin (S). Swatantra latka chumbak hamesha N-S me rukta hai."
-  },
-  {
-   "type": "p",
-   "text": "Compass ek chhota chumbak hai jo disha batata hai - yatriyon aur jahaziyon ke liye zaroori."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -65,22 +364,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Chumbak ko loha, cobalt, nickel khinchta hai; lakdi, plastic, kagaz nahi khinchte."
-  },
-  {
-   "type": "p",
-   "text": "Chumbak ke aas-paas ka kshetra - lohe ke burade se banaya ja sakta hai (kshetra ki lines)."
-  },
-  {
-   "type": "p",
-   "text": "Chumbak ke prakar: prakritik (lodestone) aur banaye hue (bar, horse-shoe, disc)."
-  },
-  {
-   "type": "p",
-   "text": "Chumbak garam karne ya jhatka lagane se kamzor ho jaata hai."
   },
   {
    "type": "diagram",
@@ -202,6 +485,64 @@
        "a": "Apne shabdon me likho: Chumbak lohe ko khinchta hai; do chumbak saman dhruv vikarshit (repel) aur viprit dhruv aakarshit (attract) karte hain. Chumbak ke do dhruv hote hain: uttar (N) aur dakshin (S). Swatantra latka chumbak hamesha N-S me rukta hai."
       }
      ]
+    },
+    {
+     "name": "Aage ke prashn (jawab ke saath)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Chumbak ke dhruv kaise kaam karte hain?",
+       "a": "Vipreet dhruv aakarshit hote hain (N-S) aur samaan dhruv apkarshit (N-N ya S-S) - yahi chumbak ka pahla niyam hai."
+      },
+      {
+       "q": "Chumbakiya aur achumbakiya padarth me do udaharan se farak likho.",
+       "a": "Chumbakiya: loha, nickel (chumbak khinchta hai). Achumbakiya: taamba, plastic (chumbak nahi khinchta)."
+      },
+      {
+       "q": "Sirf aakarshan se ye kyun nahi keh sakte ki sooi chumbak hai?",
+       "a": "Kyunki loha bhi chumbak se kheenchta hai; pakka sabut apkarshan hai - samaan dhruv ek doosre ko dhakelte hain."
+      },
+      {
+       "q": "Chumbak ki shakti kam kaise hoti hai?",
+       "a": "Garam karne, patakne ya hila-ghumake rakhne se; dhak kar keeper ke saath rakhne se chumbak bacha rehta hai."
+      },
+      {
+       "q": "Prithvi ko chumbak kyun kehte hain?",
+       "a": "Kyunki iske chumbakiya kshetra ke kaaran compass ki sooi uttar-dakshin disha me rukti hai."
+      },
+      {
+       "q": "Chumbak ke teen upyog likho.",
+       "a": "Fridge ka darwaza band rakhna, crane se kabaad uthana, aur compass se disha pata karna (MRI aur speaker bhi)."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas: vidyut chumbak",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Vidyut chumbak kaise banta hai?",
+       "a": "Ek loha ke core par insulated taar ke chakkar lapeto aur taar ke siron ko battery se jodo - chumbak ban jaata hai."
+      },
+      {
+       "q": "Vidyut chumbak ki shakti kaise badha sakte hain?",
+       "a": "Zyada dhara dena, taar ke zyada chakkar, aur bada loha ka core - teenon se shakti badhti hai."
+      },
+      {
+       "q": "Crane me vidyut chumbak kyun lagta hai?",
+       "a": "Kyunki dhara band karte hi loha chhoot jaata hai - kabaad girana asaan hota hai."
+      },
+      {
+       "q": "Ghar me chumbak ke do upyog likho.",
+       "a": "Fridge ka darwaza band rakhna, aur speaker/earphone me awaaz paida karna (hard disk me data likhna bhi)."
+      },
+      {
+       "q": "Chumbak se door kya-kya rakhna chahiye?",
+       "a": "Ghadi, mobile, TV aur ATM/debit card - chumbak inka kaam kharab kar sakta hai."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -211,5 +552,15 @@
    "title": "Yaad rakho",
    "text": "Chumbak hamesha uttar-dakshin dikhata hai - compass ka raaz."
   }
- ]
+ ],
+ "deep_points": [
+  "Chumbak lohe ko khinchta hai; do chumbak saman dhruv vikarshit (repel) aur viprit dhruv aakarshit (attract) karte hain.",
+  "Chumbak ke do dhruv hote hain: uttar (N) aur dakshin (S). Swatantra latka chumbak hamesha N-S me rukta hai.",
+  "Compass ek chhota chumbak hai jo disha batata hai - yatriyon aur jahaziyon ke liye zaroori.",
+  "Chumbak ko loha, cobalt, nickel khinchta hai; lakdi, plastic, kagaz nahi khinchte.",
+  "Chumbak ke aas-paas ka kshetra - lohe ke burade se banaya ja sakta hai (kshetra ki lines).",
+  "Chumbak ke prakar: prakritik (lodestone) aur banaye hue (bar, horse-shoe, disc).",
+  "Chumbak garam karne ya jhatka lagane se kamzor ho jaata hai."
+ ],
+ "deepened": true
 }

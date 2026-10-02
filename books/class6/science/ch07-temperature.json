@@ -15,6 +15,250 @@
    "text": "Garam-kadwa naapna - thermometer ka kaam!"
   },
   {
+   "type": "h2",
+   "text": "1. Garm aur thanda: ehsaas aur sach",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Hum haath se turant bata sakte hain ki koi cheez garm hai ya thandi - par ye sirf ehsaas (feel) hai, maap nahi. Ek hi paani thanda bhi lag sakta hai aur garam bhi, ye dekhne par ki tumhara haath pehle kahan tha. Ek prayog karo: teen bartan lo - ek me thanda paani, ek me garam (sambhal kar) aur ek me sadharan paani. Ek haath thande me aur doosra garam me 1 minute rakho, phir dono ko sadharan paani me daalo. Thanda haath use garam bataayega aur garam haath use thanda. Isliye ehsaas par bharosa nahi karte - hum taapman naapte hain.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Taapman (temperature) ye batata hai ki koi cheez kitni garm ya thandi hai. Ise naapne ke liye taapman-mapaak (thermometer) istemal hota hai, aur iska maapak degree Celsius (degree C) hai - ya degree Fahrenheit (degree F) bhi.",
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Thermometer: banawat aur kaam",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Thermometer me ek patli nali hoti hai jisme koi drav (liquid) bhara hota hai - aaj kal mercury ke bajaye alcohol ya digital sensor wale thermometer zyada chalte hain, kyunki mercury zehreeli hoti hai aur tootne par nuksan karti hai. Jab bulb garam hota hai, andar ka drav failta hai aur nali me upar chadhta hai; thanda hone par neeche utar aata hai - yahi padhne wala number taapman hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Thermometer",
+    "Range",
+    "Kahan use hota hai",
+    "Khaas baat"
+   ],
+   "rows": [
+    [
+     "Clinical (bukhar wala)",
+     "35 degree C se 42 degree C",
+     "Shareer ka bukhar",
+     "Chhota; tirchha padhne ke liye"
+    ],
+    [
+     "Lab (prayogshala)",
+     "0 degree C se 100 degree C",
+     "Paani, rasayan garam karna",
+     "Bade nishaan, 1 degree C tak"
+    ],
+    [
+     "Digital",
+     "Aksar -50 se 150 degree C",
+     "Ghar, school, bukhar",
+     "Number screen par, jaldi padho"
+    ],
+    [
+     "Max-min (mausam)",
+     "Din-raat ka badlav",
+     "Mausam vigyan",
+     "Din ka sabse zyada-kam taapman yaad rakhta hai"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Celsius scale aur padhne ka tarika",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Celsius scale par paani 0 degree C par jamta hai aur 100 degree C par ubalta hai (samundar tal ke paas). Isi liye 0 aur 100 ko hamesha yaad rakho - ye thermometer ki do nishaniyan hain. Shareer ka sadharan taapman 37 degree C (98.6 degree F) hota hai; 38 degree C ya usse zyada bukhar maana jaata hai.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Thermometer se padhne ke niyam: (1) bulb ko poori tarah us cheez me doobao jiska taapman naap rahe ho, (2) bulb bartan ki deewar ya tala ko na chhue, (3) nali ko seedha (aankh ke samne) rakh kar padho taaki tirchhe se padhne ki galti na ho, (4) padhne se pehle 30-60 second ruk jao jab tak padha number sthir na ho jaaye, (5) clinical thermometer ko padhne se pehle saaf aur thanda karo, aur use garam paani me na dhoyo.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Sankhyatmak prashn",
+   "lines": [
+    [
+     "Ek clinical thermometer bukhar wale bachche ki bagal me 15 second rakhne par 39.2 degree C dikhaata hai. Kya bachche ko bukhar hai? Aur agar thermometer scale 35 se shuru hota hai to 39.2 kahan hoga?",
+     ""
+    ],
+    [
+     "(1) 37 degree C sadharan hai, 39.2 degree C usse zyada hai - haan, bukhar hai (lagbhag 1.2 degree C zyada).",
+     ""
+    ],
+    [
+     "(2) Scale par 35, 36, 37, 38, 39 ke baad 39 aur 40 ke beech 5 chhote khaane hain, to 39.2 doosra chhota nishaan hai - 39 se thoda upar.",
+     ""
+    ],
+    [
+     "(3) Bukhar ki jaankari aage daktar ko batao; khud se dawa nahi.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "4. Tap aur taapman: dono alag cheezein",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Tap (heat) ek urja hai jo garam cheez se thandi cheez ki taraf apne aap bah jaati hai. Taapman ye batata hai ki wo cheez kitni garm hai. Ek bade mug me garam chai ho aur ek chhoti chammach me wahi chai ho - dono ka taapman ek hi hai, par mug me tap zyada hai, kyunki usme paani zyada hai. Isi liye ek badi degchi ko garam karne me zyada samay lagta hai.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Thermometer me drav ka chunav bhi issi garmi-badlav se hota hai: mercury -39 degree C par jam jaati hai, isliye bahut thande ilaakon (Siberia, Antarctica) me alcohol wale thermometer chalte hain kyunki alcohol -114 degree C tak taral rehta hai.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Do galtiyan aam hain: (1) thermometer ko dekh kar bina number padhe \"thoda garam hai\" keh dena - hamesha number padho; (2) boiling water me thermometer daal kar seedha bahar dekhna, jisse scale padhne me tirchhaki ho. Ye galti answer-key me bhi galti kara deti hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Apni thali ke taapman",
+   "text": "Ek din ke teen samay - subah, dopahar aur raat - thermometer se ye taapman naapo: (a) hawa ka (chhaya me), (b) tap ke paani ka, (c) fridge band karne ke baad uske andar ka. Talika banao aur dekho ki jis cheez ka taapman jitna zyada tha, wo itni hi \"garm\" thi.",
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "5. Garmi kaise phailti hai aur hum khud ko kaise bachaate hain",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Garmi hamesha garam cheez se thandi cheez ki taraf jaati hai - ulta nahi. Chai ki keetli ko chhoo lo to haath garam ho jaata hai, kyunki garmi keetli se haath me aayi. Jab hum chai ko thanda hone dete hain, garmi chai se hawa me chali jaati hai. Isi liye garam cheez har samay thandi hoti rehti hai, aur thandi cheez garm cheez se garmi le kar garam hoti rehti hai.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Sardi me hum oon (wool) ke kapde pehente hain. Oon khud garmi nahi deta - wo hamare shareer ki garmi ko bahar jaane se rokta hai. Isi tarah chamach ka mutha lakdi/plastic ka kyun hota hai? Kyunki wo tap ka ku-chaalak hai, isliye garam chamach ka danka phaail kar haath nahi jalaata.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Mausam ki jaankari bhi taapman se aati hai. Max-min thermometer din ka sabse zyada aur sabse kam taapman yaad rakhta hai, jisse pata chalta hai ki raat kitni thandi thi. Panchayat aur TV mausam vibhag inhi aankdon se kisaanon ko batate hain ki beej kab bona hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Cheez",
+    "Garmi kaise rokta hai",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Oon ke kapde",
+     "Hawa ki parat andar rokta hai",
+     "Sweater, shaal"
+    ],
+    [
+     "Thermos (flask)",
+     "Dohri deewar aur khaali jagah",
+     "Garam paani theek rakhna"
+    ],
+    [
+     "Lakdi/plastic ka mutha",
+     "Tap ka kharab chaalak",
+     "Garam patila uthana"
+    ],
+    [
+     "DHUP me safed kapde",
+     "Safed roshni wapas bhejta hai",
+     "Garmi me halke kapde"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Ek thermos me garam chai bharni hai. Kaise bharoge ki wo 4 ghante tak garam rahe?",
+     ""
+    ],
+    [
+     "(1) Pehle thermos ke andar garam paani daal kar usko garam karo (5 minute), phir nikaal do - isse andar ki thandi hawa nikal jaayegi.",
+     ""
+    ],
+    [
+     "(2) Ab chai bhar kar dhakkan turant band karo - juT (gap) na chhodo.",
+     ""
+    ],
+    [
+     "(3) Beech-beech me mat kholo, warna garmi hawa me chali jaayegi.",
+     ""
+    ],
+    [
+     "(4) Yaad rakho: thermos garmi \"deta\" nahi, \"rokta\" hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Oon ke kapde garmi kyun dete hain?   (Uttar: Wo garmi nahi dete - hamare shareer ki garmi ko bahar jaane se rokte hain, isliye hum garm mehsoos karte hain.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Thanda-garm test",
+   "text": "Teen glass lo: ek me garam paani (sambhal kar), ek me tap ka paani aur ek me barf wala paani. Har glass me thermometer daal kar 1 minute baad padho aur likho. Phir 10 minute baad phir padho - kaunse glass ka taapman sabse zyada badla aur kyun?",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Taapman (temperature) batata hai ki cheez kitni garam ya thandi hai - unit degree Celsius (°C).",
+    "Thermometer me paara (mercury) ya alcohol hota hai jo garam hone par badhta hai - isse padha jaata hai.",
+    "Clinical thermometer 35 °C se 42 °C tak ka hota hai - insaan ka sharir 37 °C ke aas-paas rehta hai.",
+    "Bukhar (fever) matlab sharir ka taapman 37 °C se zyada - usi se bimari ka pata chalta hai.",
+    "Thermometer ko ragad kar saaf karo, bulb ko chhuo mat, aur padhte waqt aankh seedhi rakho.",
+    "Kuch cheezein garam aur thandi ek saath ho sakti hain - jaise dhoop me chair ka loha garam aur lakdi thanda.",
+    "Same taapman wale padarth me garmi ka ahesaas alag ho sakta hai - isliye thermometer sach batata hai, haath nahi."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -35,18 +279,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Taapman (temperature) batata hai ki cheez kitni garam ya thandi hai - unit degree Celsius (°C)."
-  },
-  {
-   "type": "p",
-   "text": "Thermometer me paara (mercury) ya alcohol hota hai jo garam hone par badhta hai - isse padha jaata hai."
-  },
-  {
-   "type": "p",
-   "text": "Clinical thermometer 35 °C se 42 °C tak ka hota hai - insaan ka sharir 37 °C ke aas-paas rehta hai."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -61,22 +293,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Bukhar (fever) matlab sharir ka taapman 37 °C se zyada - usi se bimari ka pata chalta hai."
-  },
-  {
-   "type": "p",
-   "text": "Thermometer ko ragad kar saaf karo, bulb ko chhuo mat, aur padhte waqt aankh seedhi rakho."
-  },
-  {
-   "type": "p",
-   "text": "Kuch cheezein garam aur thandi ek saath ho sakti hain - jaise dhoop me chair ka loha garam aur lakdi thanda."
-  },
-  {
-   "type": "p",
-   "text": "Same taapman wale padarth me garmi ka ahesaas alag ho sakta hai - isliye thermometer sach batata hai, haath nahi."
   },
   {
    "type": "table",
@@ -192,6 +408,64 @@
        "a": "Apne shabdon me likho: Taapman (temperature) batata hai ki cheez kitni garam ya thandi hai - unit degree Celsius (°C). Thermometer me paara (mercury) ya alcohol hota hai jo garam hone par badhta hai - isse padha jaata hai."
       }
      ]
+    },
+    {
+     "name": "Aage ke prashn (jawab ke saath)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Taapman aur tap me kya farak hai?",
+       "a": "Tap urja hai jo garm se thandi taraf behti hai; taapman ye degree batata hai ki cheez kitni garm hai (naap)."
+      },
+      {
+       "q": "Celsius scale par paani ke jamne aur ubalne ke taapman likho.",
+       "a": "Jamna: 0 degree C; ubalna: 100 degree C (samundar tal par)."
+      },
+      {
+       "q": "Shareer ka sadharan taapman kitna hota hai?",
+       "a": "Lagbhag 37 degree C (98.6 degree F)."
+      },
+      {
+       "q": "Clinical aur lab thermometer me ek farak likho.",
+       "a": "Clinical chhota aur 35-42 degree C ka hota hai; lab wala bada, 0-100 degree C tak, aur usme 1 degree C ke chhote nishaan hote hain."
+      },
+      {
+       "q": "Thermometer padhte samay bulb ko bartan ki deewar se kyun nahi chhoona chahiye?",
+       "a": "Kyunki deewar ka taapman paani se alag hota hai; chhu jaane par galat padhne aa jaata hai."
+      },
+      {
+       "q": "Thande ilaakon me alcohol thermometer kyun chalte hain?",
+       "a": "Kyunki mercury -39 degree C par jam jaati hai, par alcohol -114 degree C tak taral rehta hai."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas: taapman aur garmi",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Garmi kis taraf jaati hai?",
+       "a": "Garam cheez se thandi cheez ki taraf - apne aap, bina bahar se kuch kiye."
+      },
+      {
+       "q": "Thermos me chai garam kyun rehti hai?",
+       "a": "Uske dohri deewar aur khaali (vacuum) jagah garmi ko bahar jaane se rokte hain."
+      },
+      {
+       "q": "Mausam me max-min thermometer ka kya kaam hai?",
+       "a": "Din ka sabse zyada aur sabse kam taapman yaad rakhna - mausam ki jaankari ke liye."
+      },
+      {
+       "q": "Garam patila utthate samay kapde ka chhota tukda kyun pakadte hain?",
+       "a": "Kyunki kapda tap ka ku-chaalak hai - isse haath nahi jalta."
+      },
+      {
+       "q": "Taapman ko degree me likhna kyun zaroori hai?",
+       "a": "Kyunki number akela adhoora hai; 37 degree C aur 37 degree F me bahut farak hai."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -201,5 +475,15 @@
    "title": "Yaad rakho",
    "text": "Haath hamesha sach nahi bolta - thermometer sach bolta hai."
   }
- ]
+ ],
+ "deep_points": [
+  "Taapman (temperature) batata hai ki cheez kitni garam ya thandi hai - unit degree Celsius (°C).",
+  "Thermometer me paara (mercury) ya alcohol hota hai jo garam hone par badhta hai - isse padha jaata hai.",
+  "Clinical thermometer 35 °C se 42 °C tak ka hota hai - insaan ka sharir 37 °C ke aas-paas rehta hai.",
+  "Bukhar (fever) matlab sharir ka taapman 37 °C se zyada - usi se bimari ka pata chalta hai.",
+  "Thermometer ko ragad kar saaf karo, bulb ko chhuo mat, aur padhte waqt aankh seedhi rakho.",
+  "Kuch cheezein garam aur thandi ek saath ho sakti hain - jaise dhoop me chair ka loha garam aur lakdi thanda.",
+  "Same taapman wale padarth me garmi ka ahesaas alag ho sakta hai - isliye thermometer sach batata hai, haath nahi."
+ ],
+ "deepened": true
 }

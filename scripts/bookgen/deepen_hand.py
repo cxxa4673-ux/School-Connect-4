@@ -60,8 +60,11 @@ def load_deep():
         data = getattr(mod, 'DEEP', {})
         for k, v in data.items():
             if k in out:
-                print('  !! duplicate deep key %s (%s)' % (k, name))
-            out[k] = v
+                # ek hi chapter ka content kai files me bant sakta hai (part 1/2/3) -
+                # kram se jod do, taaki poora pack ek hi jagah lage.
+                out[k] = list(out[k]) + list(v)
+            else:
+                out[k] = v
     return kit, out
 
 
@@ -127,8 +130,9 @@ def romanize_block(b):
 
 
 def blocks_for(kit, spec):
-    """DSL spec -> chapter blocks (build_book/bookgen ka block schema)."""
+    """DSL spec -> (chapter blocks, extra exercise sections)."""
     blocks = []
+    ex_sections = []
     for item in spec:
         if not item:
             continue
@@ -166,9 +170,17 @@ def blocks_for(kit, spec):
         elif kind == 'img':
             if os.path.exists(os.path.join(ROOT, item[1])):
                 blocks.append({'type': 'image', 'path': item[1], 'caption': item[2]})
+        elif kind == 'ex':
+            # ('ex', 'E. Aage ke sawaal', [(q, a), ...]) -> abhyas me naya section
+            items = []
+            for pair in item[2]:
+                q, a = (list(pair) + ['', ''])[:2]
+                items.append({'q': q, 'a': a})
+            items = [{'q': romanize(i['q']), 'a': romanize(i['a'])} for i in items]
+            ex_sections.append({'name': item[1], 'type': 'extra', 'items': items, 'deep': True})
         else:
             raise ValueError('unknown deep kind: %r' % (kind,))
-    return [romanize_block(b) for b in blocks]
+    return [romanize_block(b) for b in blocks], ex_sections
 
 
 STEP_RE = re.compile(r'\s*\((\d+)\)\s*')
@@ -190,6 +202,13 @@ def _strip_deep(ch):
     blocks = []
     skip_recap = False
     for b in ch.get('blocks') or []:
+        if b.get('type') == 'exercise':
+            # deep sections ko chhod do, chapter ke apne section rahne do
+            keep = [s for s in b.get('sections', []) if not s.get('deep')]
+            if keep:
+                b = dict(b, sections=keep)
+            elif b.get('deep'):
+                continue
         if b.get('deep'):
             skip_recap = True
             continue
@@ -205,28 +224,54 @@ def _strip_deep(ch):
     return ch
 
 
+# In blocks ke aage chapter ka apna content shuru hota hai (exercise, table, box).
+ANCHOR_TYPES = ('qbox', 'keywords', 'exercise', 'table', 'box', 'bullets', 'image', 'diagram', 'objects',
+                'numberline', 'clock', 'boardfocus', 'pyq', 'mistakes', 'formula', 'revision')
+
+
 def deepen_chapter(kit, ch, spec):
     """Chapter ke andar deep content daalo (ek hi baar)."""
     ch = _strip_deep(ch)
     blocks = ch.get('blocks') or []
-    body_start = 0
+    points = [b['text'] for b in blocks if b.get('type') == 'p' and b.get('text')]
+    if points:
+        ch['deep_points'] = points          # asli chapter ke bindu, dobara chalane par bhi bache rahein
+    else:
+        points = ch.get('deep_points') or []
+
+    # deep content chapter ke prose ki jagah lagta hai (purane paragraphs recap me jaate hain).
+    # Agar chapter me ab apna prose nahi bacha (deep pehle hi lag chuka hai) to deep content
+    # lead ke turant baad, end-matter se pehle lagta hai - warna wo exercise ke baad chala jaata tha.
+    body_start = None
     for i, b in enumerate(blocks):
         if b.get('type') == 'p':
             body_start = i
             break
-    else:
+    if body_start is None:
         body_start = len(blocks)
-
-    points = [b['text'] for b in blocks if b.get('type') == 'p' and b.get('text')]
+        for i, b in enumerate(blocks):
+            if b.get('type') in ANCHOR_TYPES:
+                body_start = i
+                break
     rest = [b for b in blocks[body_start:] if b.get('type') != 'p']
-    deep = blocks_for(kit, spec)
+    deep, ex_sections = blocks_for(kit, spec)
     if not deep:
         return 0
     new = [dict(b, deep=True) for b in deep]
     if points:
         new = new + [{'type': 'h3', 'text': 'Mukhya bindu - ek nazar me', 'deep': True},
                      {'type': 'bullets', 'items': points, 'deep': True}]
-    ch['blocks'] = blocks[:body_start] + new + rest
+    body = blocks[:body_start] + new + rest
+    if ex_sections:
+        last = None
+        for b in body:
+            if b.get('type') == 'exercise':
+                last = b
+        if last is not None:
+            last.setdefault('sections', []).extend(ex_sections)
+        else:
+            body.append({'type': 'exercise', 'title': 'Abhyas', 'sections': ex_sections, 'deep': True})
+    ch['blocks'] = body
     ch['deepened'] = True
     return len(deep)
 

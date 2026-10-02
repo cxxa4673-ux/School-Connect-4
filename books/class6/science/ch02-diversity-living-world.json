@@ -15,6 +15,388 @@
    "text": "Duniya ke jeev - kitne rang, kitne prakar!"
   },
   {
+   "type": "h2",
+   "text": "1. Jeev-jagat ki vividhta (biodiversity)",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Hamare aas-paas hazaaron tarah ke jeev hain - chhote-chhote kit se lekar badi-badi imli ke ped tak, aur chinti se lekar haathi tak. Isi anekta ko jeev-vividhta ya biodiversity kehte hain. Vaigyanikon ne abhi tak duniya ke lagbhag 15 lakh (15 million) jeevon ke naam likh chuke hain, par andaza hai ki inki ginti kayee guni zyada hai - bahut se kit aur samundar ke jeev abhi bhi anjaan hain.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Bharat is maamle me dhanee hai: hamare desh me duniya ki sirf 2.4% zameen hai, par jeev-vividhta ka lagbhag 8% hissa yahin paaya jaata hai. Isliye Bharat ko \"mega-diverse\" desh kaha jaata hai.",
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Aavaas (habitat): jeev kahan rehte hain",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Jis jagah ko jeev apne rehne ke liye chunta hai, use aavaas (habitat) kehte hain. Aavaas mukhya roop se do tarah ka hota hai: sthal (land) wala aur jaliya (water) wala. Jungle, ghaas ke maidan, registan, pahad aur polar kshetra sthal aavaas hain; talab, nadi, jheel aur samudra jaliya aavaas hain.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Har jeev ka shareer uske aavaas ke hisaab se dhaala gaya hai. Ise anukulan (adaptation) kehte hain: unt ke paas paani bachaane ke liye kubad aur mote hoth hote hain, machhli ke paas gills aur fin, aur ped (desert ke paas kam patte ya kaantte).",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Aavaas",
+    "Udaharan",
+    "Shareer ki khaas baat (anukulan)"
+   ],
+   "rows": [
+    [
+     "Registan",
+     "Unt, chhipkali, cactus",
+     "Kam paani me rehna; kaantte/ khaals"
+    ],
+    [
+     "Jungle",
+     "Bandar, baagh, araiya",
+     "Ped par chadhna; khaufnak hisse"
+    ],
+    [
+     "Jaliya (talab)",
+     "Machhli, mendhak, kamal",
+     "Gills se saans; fins se tairna"
+    ],
+    [
+     "Samudra",
+     "Mirgin (shark), whale",
+     "Namak sambhalna; bada shareer"
+    ],
+    [
+     "Pahad",
+     "Bharal, yak, deodar",
+     "Garam rakhta reval; mote baaal"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Paudhon me vividhta",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Paudhe aakaar me alag-alag hote hain aur isi aadhaar par unhe baantte hain: herba (Herbs) - mash, palak, tulsi jaisi chhoti, narm paudhe; shrub (Ayurvedic jaisa) - gudhal, mehandi jaisi hard, jhaadi; tree (Vriksh) - neem, aam, banyan jaisi badi, lakdi wali; climber (Bel) - jisse kisi sahare par chadhna ho, jaise mirch; creeper (Conch) - jo zameen par sarti hai, jaise kaddu.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Patte ki shakal, kinara, nasein (venation) aur rang bhi alag hote hain. Kuch paudhon me phool aate hain aur beej bante hain, kuch me nahi (jaise ferns aur moss) - ve beejakon (spores) se badhte hain.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Paudh ka prakar",
+    "Pehchaan",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Herb",
+     "Narm, hara, chhota",
+     "Palak, tulsi, mash"
+    ],
+    [
+     "Shrub",
+     "Hard, jhaadi wala",
+     "Gudhal, mehandi"
+    ],
+    [
+     "Tree",
+     "Moti lakdi, lamba",
+     "Neem, aam, peepal"
+    ],
+    [
+     "Climber",
+     "Sahare par chadhta",
+     "Mirch, lauki"
+    ],
+    [
+     "Creeper",
+     "Zameen par sarta",
+     "Kaddu, turmaia"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "4. Jaanwaron me vividhta",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Jaanwaron ko hum do bade hisson me baantte hain: jinke shareer me reedh ki haddi (vertebrates) hoti hai, jaise machhli, mendhak, sarisrap, pakshi aur stanpaayi; aur jinke shareer me reedh ki haddi nahi hoti (invertebrates), jaise kit, chinte, makadi, ghanghi aur samudri tara.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Stanpaayi (mammals) bachhon ko doodh pilate hain aur unka shareer baaalon se dhaka hota hai - insaan, gaay, kutta, whale. Pakshiyon ke paas pankh aur chonch hote hain. Sarisrap (reptiles) jaise saamp aur chhipkali apne shareer ki garmi apne aap sambhal nahi pate, isliye dhoop me baithe rehte hain. Mendhak dono jagah reh sakta hai - paani me bhi aur zameen par bhi.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Varg",
+    "Pehchaan",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Stanpaayi",
+     "Doodh pilate hain, baaal",
+     "Insaan, whale, chammagadar"
+    ],
+    [
+     "Pakshi",
+     "Pankh aur chonch",
+     "Mor, kabootar, penguin"
+    ],
+    [
+     "Sarisrap",
+     "Sookhi shalk, aande",
+     "Saamp, magarmachh, kachhua"
+    ],
+    [
+     "Ubhaychar (amphibian)",
+     "Paani me aande, jal-sthal",
+     "Mendhak, tadpole"
+    ],
+    [
+     "Machhli",
+     "Gills, fins",
+     "Rohu, mirgin"
+    ],
+    [
+     "Kit (insects)",
+     "6 pair tang, 3 hisse",
+     "Chiti, titli, madhumakhi"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "5. Vargeekaran (classification): naam aur kram",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Itne jeevon ko samajhne ke liye unhe saman gun ke aadhaar par samooh me baantna padta hai - ise vargeekaran kehte hain. Vaigyanik har jeev ko do naam wala naam dete hain: pehla \"vansh\" (genus) aur doosra \"jaati\" (species). Isse poori duniya me ek hi jeev ka ek hi naam hota hai, chahe kisi bhi bhasha me baat ho.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Jaise aam ka vaigyanik naam Mangifera indica hai, baagh ka Panthera tigris, aur insaan ka Homo sapiens. Dhyan do: pehla akshar bada, dono shabd tirche (italic) likhe jaate hain. Vargeekaran me hum pehle bade samooh (jaise Paudhe aur Jaanwar), phir chhote samooh, phir parivaar aur aage species tak jaate hain.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Vargeekaran ke asaan sach: (1) saman gun wale jeev ek samooh me, (2) naam do hote hain - genus aur species, (3) naam latin me hote hain taaki duniya bhar me ek hi rahe."
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "6. Vividhta ka mahatva aur sanrakshan",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Har jeev kisi doosre se juda hai. Ped khana banate hain, kit aur titli phoolon ka parag (pollen) ek ped se doosre ped le jaate hain, aur pakshi kit khaate hain - isi silsile ko khadyan jalak (food chain) kehte hain. Agar ek kadi toot jaaye to poora silsila hil jaata hai.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Insaan ko bhi vividhta chahiye: anaj (wheat, rice ki kayee jaatiyan), dawa banane wale paudhe, aur saaf hawa-paani sab isi vividhta se milte hain. Isliye hum jeevon aur unke aavaas ko bachaate hain. Isi kaam ke liye sanrakshit kshetra banaye gaye hain - rashtriya udyan (national park), abhyaranya (wildlife sanctuary) aur biosphere reserve. Baagh, haathi aur bharat ke doosre jeevon ko bachane ke liye \"Project Tiger\" jaise karyakram chalte hain.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Hamare paas jo bhi jeev hai, wo humari virasat hai - agar ek species hamesha ke liye chali gayi, to wo kabhi wapas nahi aayegi. Isliye \"dono haath se mat pakdo\" se lekar \"plastic kam karo\" tak, chhoti chhoti aadat se hum sanrakshan me hissa de sakte hain.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Ek bagiche me 5 paudhe hain: tulsi, gudhal, neem, mirch aur kaddu. Inhe vargeekaran ke hisaab se baanto.",
+     ""
+    ],
+    [
+     "(1) Tulsi - Kshupa (kuch jagah herb), narm tana.",
+     ""
+    ],
+    [
+     "(2) Gudhal - Shrub, hard jhaadi.",
+     ""
+    ],
+    [
+     "(3) Neem - Tree, lamba aur lakdi wala.",
+     ""
+    ],
+    [
+     "(4) Mirch - Climber, sahare par chadhta hai.",
+     ""
+    ],
+    [
+     "(5) Kaddu - Creeper, zameen par sarta hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Sahbhagi vividhta khata",
+   "text": "Apne ghar ke aam se 100 kadam ke dayare me jo bhi jeev dikhein - 5 paudhe, 5 jaanwar aur 2 kite - unke naam likho. Har ek ke aage likho: sthal (zameen) par rehta hai ya jaliya (paani) me, aur uske shareer me kya khaas hai.",
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "7. Vargeekaran ki seedhi aur pehchaan ki kunjee",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Vargeekaran sirf naam rakhna nahi, ek seedhi ki tarah kaam karta hai. Sabse bade samooh se shuru kar chhote-chhote samooh tak jaate hain aur ant me ek jeev tak pahunchte hain. Hamari class me bhi kuch aise hi hai: \"Jaanwar\" ek bada samooh hai, usme \"pakshi\" ek chhota samooh hai, usme \"kabootar\" ek aur chhota, aur phir \"kabootar\" ki alag-alag jaatiyan.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Kisi anjaan paudhe ya jaanwar ko pehchanne ke liye vaigyanik \"chaabi\" (key) banate hain - ye haan/na waale sawaalon ki ek seedhi hoti hai. Jaise: \"Pankh hain?\" - haan to pakshi, nahi to aage; \"Paanch se zyada tar hein?\" - haan to kit, nahi to aur aage. Isi tarah pehchaan ki kunjee se hum shaam tak anjaan jeev ka naam pata kar lete hain.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Vaigyanik anjaan jeevon ka record rakhne ke liye herbarium (sookhe paudhon ke nammoo), museum ke nammoo (sample), chitrakala aur field-notbook istemal karte hain. Har nammoo par jagah, tareekh aur kisne ikattha kiya - sab likha hota hai, taaki koi doosra bhi usi jaankari ko jaanch sake.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Samooh",
+    "Udaharan",
+    "Khaas pehchaan"
+   ],
+   "rows": [
+    [
+     "Samooh: jaanwar",
+     "Kabootar, machhli, mendhak",
+     "Khud khana nahi banaate"
+    ],
+    [
+     "Samooh: pakshi",
+     "Kabootar, mor",
+     "Pankh, chonch"
+    ],
+    [
+     "Samooh: kit",
+     "Chinti, titli",
+     "6 tar, 3 hisse"
+    ],
+    [
+     "Samooh: paudhe",
+     "Neem, gudhal",
+     "Khud khana banaate"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Sankhyatmak prashn",
+   "lines": [
+    [
+     "Char jaanwar diye hain: gaay, makadi, mendhak aur kabootar. Ek haan/na ki kunjee (key) bana kar sabko alag karo.",
+     ""
+    ],
+    [
+     "(1) Pankh hain? Haan -> kabootar. Nahi -> aage.",
+     ""
+    ],
+    [
+     "(2) 6 se zyada tar hain? Haan -> makadi (8 tar).",
+     ""
+    ],
+    [
+     "(3) Paani me aande? Haan -> mendhak.",
+     ""
+    ],
+    [
+     "(4) Doodh pilata hai? Haan -> gaay.",
+     ""
+    ],
+    [
+     "(5) Isi tarah kunjee har baar ek sawaal poochhti hai aur ek jeev alag ho jaata hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Bharat me jeev-vividhta ke chaar bade kshetr (hotspots) hain: pashchimi ghat, himalaya, indo-burma aur nikobar/andaman. Yahan aise jeev milte hain jo duniya me kahi aur nahi - ve \"sira-matra\" kehlate hain."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Pehchaan ki kunjee (key) kaise kaam karti hai?   (Uttar: Haan/na waale sawaalon ki seedhi se - har sawaal par kuch jeev alag ho jaate hain.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Aao kunjee banayein",
+   "text": "Apne school ke medaan me milne wale 6 paudhon ko dekho. Unki patti, phool aur tane ki tulna karo. Haan/na sawaal likho taaki tumhara dost bina naam jaane unhe pehchaan sake.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Is duniya me laakhon prakar ke jeev hain - chhote bacteria se lekar bade hathi tak.",
+    "Vividhta (diversity) ka matlab: alag-alag prakar ke jeev aur paudhe.",
+    "Paudhon ko pehchaan: jad, tana, patta, phool; jantu: jeev-jantu, pakshi, machhli, keeday.",
+    "Jeevon ko do bade samooh me baantte hain: paudhe (plants) aur jantu (animals).",
+    "Har jeev apne aas-paas ke mahaul (habitat) me rehne ke liye dhal jaata hai - jaise oont registan me, machhli paani me.",
+    "Thanda, garam, barsaat, pahad, samundar - har jagah juda jeev jeevan bitaata hai.",
+    "Vividhta bachana zaroori hai - ek prakar gaya to santulan bigadta hai."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -35,18 +417,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Is duniya me laakhon prakar ke jeev hain - chhote bacteria se lekar bade hathi tak."
-  },
-  {
-   "type": "p",
-   "text": "Vividhta (diversity) ka matlab: alag-alag prakar ke jeev aur paudhe."
-  },
-  {
-   "type": "p",
-   "text": "Paudhon ko pehchaan: jad, tana, patta, phool; jantu: jeev-jantu, pakshi, machhli, keeday."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -61,22 +431,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Jeevon ko do bade samooh me baantte hain: paudhe (plants) aur jantu (animals)."
-  },
-  {
-   "type": "p",
-   "text": "Har jeev apne aas-paas ke mahaul (habitat) me rehne ke liye dhal jaata hai - jaise oont registan me, machhli paani me."
-  },
-  {
-   "type": "p",
-   "text": "Thanda, garam, barsaat, pahad, samundar - har jagah juda jeev jeevan bitaata hai."
-  },
-  {
-   "type": "p",
-   "text": "Vividhta bachana zaroori hai - ek prakar gaya to santulan bigadta hai."
   },
   {
    "type": "table",
@@ -197,6 +551,64 @@
        "a": "Apne shabdon me likho: Is duniya me laakhon prakar ke jeev hain - chhote bacteria se lekar bade hathi tak. Vividhta (diversity) ka matlab: alag-alag prakar ke jeev aur paudhe."
       }
      ]
+    },
+    {
+     "name": "Aage ke prashn (jawab ke saath)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Biodiversity ka matlab kya hai?",
+       "a": "Duniya me paaye jaane wale alag-alag jeevon ki anekta (vividhta) - paudhe, jaanwar, kit aur sookshm jeev sab isme aate hain."
+      },
+      {
+       "q": "Anukulan kya hai? Do udaharan do.",
+       "a": "Aavaas ke hisaab se shareer me aayi khaas baat. Unt: paani bachane ke liye kubad; machhli: saans ke liye gills."
+      },
+      {
+       "q": "Climber aur creeper me farak likho.",
+       "a": "Climber kisi sahare (stick ya ped) par chadh jaata hai, jaise mirch; creeper zameen par sarta hai, jaise kaddu."
+      },
+      {
+       "q": "Jin jaanwaron me reedh ki haddi nahi hoti, unko kya kehte hain? Ek udaharan do.",
+       "a": "Invertebrates (abandi prani) - jaise chinti ya ghanghi."
+      },
+      {
+       "q": "Vaigyanik naam me kya khaas dhyan rakha jaata hai?",
+       "a": "Pehla akshar bada, poora naam italic me, aur poore vishw me ek hi naam - jaise Homo sapiens."
+      },
+      {
+       "q": "Vividhta bachane ke liye do tarike batao.",
+       "a": "Rashtriya udyan/abhyaranya banana aur ped kaatna kam karna; plastic aur pradushan kam karna; jeevon ko tang na karna."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas: vargeekaran",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Jaanwar aur paudhe ke beech ek bada farak likho.",
+       "a": "Paudhe khana khud banate hain, jaanwar khana khaate hain."
+      },
+      {
+       "q": "Herbarium kya hota hai?",
+       "a": "Sookhae hue paudhon ka nammoo (sample) jisme jagah aur tareekh likhi hoti hai."
+      },
+      {
+       "q": "Sira-matra (endemic) jeev ka matlab kya hai?",
+       "a": "Wo jeev jo sirf ek hi kshetr me paaya jaata hai aur kahin aur nahi milta."
+      },
+      {
+       "q": "Ek kit aur ek makadi me kya farak hai?",
+       "a": "Kit ke 6 tar hote hain; makadi ke 8 tar hote hain (makadi kit nahi)."
+      },
+      {
+       "q": "Vargeekaran ka ek fayda likho.",
+       "a": "Jeevon ko naam se pehchaan-na aur unke gun samajhna asaan ho jaata hai, chahe ve kisi bhi desh me hon."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -206,5 +618,15 @@
    "title": "Yaad rakho",
    "text": "Har jeev ka apna ghar - habitat."
   }
- ]
+ ],
+ "deep_points": [
+  "Is duniya me laakhon prakar ke jeev hain - chhote bacteria se lekar bade hathi tak.",
+  "Vividhta (diversity) ka matlab: alag-alag prakar ke jeev aur paudhe.",
+  "Paudhon ko pehchaan: jad, tana, patta, phool; jantu: jeev-jantu, pakshi, machhli, keeday.",
+  "Jeevon ko do bade samooh me baantte hain: paudhe (plants) aur jantu (animals).",
+  "Har jeev apne aas-paas ke mahaul (habitat) me rehne ke liye dhal jaata hai - jaise oont registan me, machhli paani me.",
+  "Thanda, garam, barsaat, pahad, samundar - har jagah juda jeev jeevan bitaata hai.",
+  "Vividhta bachana zaroori hai - ek prakar gaya to santulan bigadta hai."
+ ],
+ "deepened": true
 }

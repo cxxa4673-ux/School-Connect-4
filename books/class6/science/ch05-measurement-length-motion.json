@@ -15,6 +15,297 @@
    "text": "Naapna aur chalna - meter se gati tak!"
   },
   {
+   "type": "h2",
+   "text": "1. Maap aur maapak (measurement)",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Maap ke bina koi kaam pakka nahi hota - darzi kapde ki naap leta hai, raajmistri deewar ki, aur daktar bukhar ki. Maapne ka matlab hai kisi rashi ki tulna ek tay maap se karna. Jaise \"kamre ki lambai 4 kadam\" - yahan kadam maap hai. Par har vyakti ka kadam alag hota hai, isliye bazaar me \"mera kadam\" nahi chalega.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Isi liye duniya ne mil-jul kar ek hi maap tay kiye - inhe SI maapak (standard units) kehte hain. Lambai ka SI maapak metre (m) hai. Iske chhote-bade roop: 1 kilometre = 1000 metre, 1 metre = 100 centimetre, 1 centimetre = 10 millimetre. (Class me chhote maap ke liye mm, ghar-dukaan ke liye m/km.)",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Maapak",
+    "Kitna hai",
+    "Kahan use hota hai"
+   ],
+   "rows": [
+    [
+     "Millimetre (mm)",
+     "1/10 cm",
+     "Kagaz ki motai, chhote parde"
+    ],
+    [
+     "Centimetre (cm)",
+     "1/100 m",
+     "Pencil, copy, kad"
+    ],
+    [
+     "Metre (m)",
+     "100 cm",
+     "Kamra, kapda, doori"
+    ],
+    [
+     "Kilometre (km)",
+     "1000 m",
+     "Shehar ki doori, sadak"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Lambai naapne ke sahi tarike",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "School me hum scale (foot/patari) se naapte hain. Ek scale par chhote-chhote nishaan hote hain; sabse chhota nishaan 1 millimetre (mm) ka hota hai. Isi ko scale ka \"least count\" kehte hain - matlab itna chhota farak hum dekh sakte hain.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Naapte samay ye baatein dhyan rakho: (1) scale ka 0 ka nishaan vastu ke ek sira par rakho (scale ka toota hua sira istemal na karo), (2) scale vastu ke bilkul paas rakho, tirchha na rakho, (3) aankh vaise hi seedhi rakho - tirchhi aankh se padhne par padhne me farak aa jaata hai (ise parallax error kehte hain), (4) naap likhte samay maapak zaroor likho: 14 cm, sirf \"14\" nahi.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Kuch cheezein seedhi nahi hoti. Tirchi ya gol cheez (jaise dhage ya neta) naapne ke liye ek soot (thread) lo, usko cheez par chipka do, phir soot ko seedha karke scale se naapo. Bahut patli cheez ki motai naapne ke liye 20 sikke ek saath rakho, poori dher ki motai naapo aur 20 se bhaag do.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Sankhyatmak prashn",
+   "lines": [
+    [
+     "Ek pencil 12.4 cm ki hai aur ek pen 98 mm ka. Dono mila kar kitne cm honge?",
+     ""
+    ],
+    [
+     "(1) Pehle dono ko same maapak me lao: 98 mm = 9.8 cm.",
+     ""
+    ],
+    [
+     "(2) Ab jodo: 12.4 cm + 9.8 cm = 22.2 cm.",
+     ""
+    ],
+    [
+     "(3) Yaad rakho: judne se pehle maapak same karna zaroori hai - warna jawaab galat aayega.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Gati aur vishram (motion aur rest)",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Jab koi cheez apni jagah nahi badalti, to wo vishram (rest) me hai; jab wo apni jagah badalti hai to gati (motion) me hai. Ye dono \"kiske hisaab se\" dekha ja raha hai, is par nirbhar karte hain - bus ke andar baithe bachche ke liye bus vishram me hai, par sadak par khade dost ke liye bus chal rahi hai.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Gati ke kaee prakar hote hain: seedhi line me chalna (rectilinear) - kahe to seedha jaana; gol chakkar (circular) - jaise pankhe ki taraf ya merry-go-round; ghoomna (rotational) - jaise spinning top, apni jagah par; aur door (periodic) - jaise jhoola, pendulum ya dil ki dhadkan. Kai cheezein ek saath do gatiyan bhi kar leti hain - jaise sutali ki gaadi chalti bhi hai aur pahiye ghoomte bhi hain.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Gati ka prakar",
+    "Kya hota hai",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Seedhi (rectilinear)",
+     "Seedhi ek disha me chalna",
+     "Saans, chalna, train"
+    ],
+    [
+     "Gol (circular)",
+     "Gol raasta",
+     "Merry-go-round, pankha"
+    ],
+    [
+     "Ghoomna (rotational)",
+     "Apni dhuri par ghoomna",
+     "Lato, spinning top"
+    ],
+    [
+     "Door (periodic)",
+     "Ek hi samay me dohrana",
+     "Jhoola, pendulum, dhadkan"
+    ],
+    [
+     "Mila (combination)",
+     "Ek se zyada gatiyaan saath",
+     "Pahiye wali gaadi"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "4. Doori, samay aur chaal (speed)",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Do jagah ke beech ki doori ko hum lambai ke maapak me likhte hain (m ya km), aur samay ko ghante, minute ya second me. Jab hum doori aur samay dono jaante hain, to hum chaal (speed) nikal sakte hain: chaal = doori / samay. Iska maapak metre per second (m/s) ya kilometre per hour (km/h) hota hai.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "1 km/h ko m/s me badalne ke liye 5/18 se guna karte hain; 1 m/s = 18/5 km/h. Jaise 36 km/h = 36 x 5/18 = 10 m/s. Yahi sabse zyada galti wali jagah hai, isliye badalne se pehle likh lo.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Sankhyatmak prashn",
+   "lines": [
+    [
+     "Ek cyclist 12 km ki doori 30 minute me tay karta hai. Uska chaal kitna hai?",
+     ""
+    ],
+    [
+     "(1) Samay ko ghante me lao: 30 minute = 0.5 ghanta.",
+     ""
+    ],
+    [
+     "(2) Chaal = doori / samay = 12 / 0.5 = 24 km/h.",
+     ""
+    ],
+    [
+     "(3) m/s me chahiye to 24 x 5/18 = 6.67 m/s (lagbhag).",
+     ""
+    ],
+    [
+     "(4) Check: aadhe ghante me 12 km, poore ghante me 24 km - sahi hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Numerical me maapak mila kar likhna sabse badi galti hai: 5 km aur 300 m ko judne se pehle ek hi maapak me lao (5.3 km ya 5300 m). Aur chaal ke jawaab me maapak kabhi na bhoolo."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Apni chaal naapo",
+   "text": "School ke maidan me 20 m ki doori naapo (ya seedhiyon se naapo). Ek dost stopwatch chalaaye. Tum apni saadharan chaal se daudo aur samay note karo. Chaal = 20/samay nikaalo. Phir tez daudo aur dono chaal tulna karo.",
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "5. Maapak badalna aur samay naapna",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Bade-chhote maap me badalne ke liye hum 10, 100 aur 1000 ka hisaab istemal karte hain: 1 km = 1000 m, 1 m = 100 cm, 1 cm = 10 mm. Chhote se bade jaane me bhaag (divide) karte hain aur bade se chhote jaane me guna (multiply). Jaise 2500 m = 2.5 km (1000 se bhaag diya) aur 3.5 m = 350 cm (100 se guna kiya). Isi tarah 7500 g = 7.5 kg.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Samay naapne ke liye ghadi, stopwatch aur purane samay me sooraj ki chhaayaa wali ghaadiyan istemal hoti thi. Ek jhoolte pendulum ke aage-peeche jhoolne ka samay hamesha lagbhag same rehta hai - isi khayal se purane \"pendulam clock\" bane. Aaj hum stopwatch se second aur millisecond tak naap sakte hain - daud, tair aur cricket me yahi kaam aata hai.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Kabhi hume do cheezon ki ek saath lambai naapni hoti hai - jaise kamre ki lambai aur chaudai. Iske liye kisi ek jagah se naapo aur copy me likho, phir doosri jagah naapo. Bina likhe do baar naapna se galti ho jaati hai. Aur haan, har naap ke saath maapak likhna mat bhoolo - \"2 m\" aur \"2 cm\" me bahut farak hai!",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Sankhyatmak prashn",
+   "lines": [
+    [
+     "Ek kamre ki lambai 4 m 25 cm hai aur chaudai 3 m hai. Iska perimeter (chaaron taraf ka ghera) kitna hoga?",
+     ""
+    ],
+    [
+     "(1) Pehle same maapak me lao: 4 m 25 cm = 4.25 m.",
+     ""
+    ],
+    [
+     "(2) Perimeter = 2 x (lambai + chaudai) = 2 x (4.25 + 3) = 2 x 7.25 = 14.5 m.",
+     ""
+    ],
+    [
+     "(3) m me jawaab chahiye to 14 m 50 cm likho.",
+     ""
+    ],
+    [
+     "(4) Check: chaar taraf ka jod - 4.25 + 3 + 4.25 + 3 = 14.5 m sahi hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "1 m 20 cm ko sirf metre me kaise likhenge?   (Uttar: 1.20 m (kyunki 20 cm = 20/100 m = 0.20 m).)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Pendulum wali ghaadi kis gun par chalti hai?   (Uttar: Pendulum ke har jhoolne ka samay lagbhag same rehne par.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Apna stopwatch banao",
+   "text": "Ek 30 cm ka dhaga, uske sira ek chhota sikka bandho aur ek tinku (stand) se latkao. Use 10 baar jhoolao aur ek dost stopwatch se samay naapo. Samay ko 10 se bhaag do - ye ek jhoolne ka samay hai. Ab dhaga lamba karke dekho: samay badha ya nahi?",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Lambai ki SI unit meter hai; chhoti lambai cm/mm me aur lambi km me naapte hain.",
+    "Sahi tareeka: scale ko vastu ke saath chipkao, aankh seedhi rakho, aur broken scale se naapna galat hai.",
+    "Gati (motion): ek jagah se doosri jagah jaana; sthir (rest) matlab jagah nahi badalna.",
+    "Gati ke prakar: saral rekha (straight line), vartul (circular), dohlan (oscillatory/back-forth).",
+    "Distance aur displacement me farak: distance kul chal, displacement seedha antar.",
+    "Chaali ki SI unit m/s hai; gati ka graph samay-sthan ya samay-chaal hota hai.",
+    "Sahi naap se hi sahi ganit - isliye unit likhna zaroori hai."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -35,18 +326,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Lambai ki SI unit meter hai; chhoti lambai cm/mm me aur lambi km me naapte hain."
-  },
-  {
-   "type": "p",
-   "text": "Sahi tareeka: scale ko vastu ke saath chipkao, aankh seedhi rakho, aur broken scale se naapna galat hai."
-  },
-  {
-   "type": "p",
-   "text": "Gati (motion): ek jagah se doosri jagah jaana; sthir (rest) matlab jagah nahi badalna."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -61,22 +340,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Gati ke prakar: saral rekha (straight line), vartul (circular), dohlan (oscillatory/back-forth)."
-  },
-  {
-   "type": "p",
-   "text": "Distance aur displacement me farak: distance kul chal, displacement seedha antar."
-  },
-  {
-   "type": "p",
-   "text": "Chaali ki SI unit m/s hai; gati ka graph samay-sthan ya samay-chaal hota hai."
-  },
-  {
-   "type": "p",
-   "text": "Sahi naap se hi sahi ganit - isliye unit likhna zaroori hai."
   },
   {
    "type": "table",
@@ -194,6 +457,64 @@
        "a": "Chaali = doori/samay - accept correct calculation."
       }
      ]
+    },
+    {
+     "name": "Aage ke prashn (jawab ke saath)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Maapak tay kyun karna padta hai?",
+       "a": "Kyunki har vyakti ka \"kadam\" ya \"hath\" alag hota hai; ek hi tay maapak hone se poori duniya me naap ek jaisi rehti hai."
+      },
+      {
+       "q": "1 m me kitne mm hote hain?",
+       "a": "1000 mm (1 m = 100 cm, 1 cm = 10 mm)."
+      },
+      {
+       "q": "Scale se naapte samay do saavdhaniyan likho.",
+       "a": "(1) Scale ka 0 ka nishaan vastu ke sira par rakho, (2) aankh seedhi rakh kar padho taaki parallax error na ho."
+      },
+      {
+       "q": "Gol cheez ki lambai kaise naapenge?",
+       "a": "Soot (thread) ko us par chipka kar, phir soot ko seedha kar scale se naapenge."
+      },
+      {
+       "q": "Rest aur motion me farak udaharan se likho.",
+       "a": "Bus me baitha bachcha bus ke hisaab se rest me hai, par sadak par khade dost ke hisaab se motion me - dono sahi hain."
+      },
+      {
+       "q": "72 km/h ko m/s me badlo.",
+       "a": "72 x 5/18 = 20 m/s."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas: maap aur samay",
+     "type": "extra",
+     "items": [
+      {
+       "q": "3 km 500 m ko metre me likho.",
+       "a": "3500 m (3 x 1000 + 500)."
+      },
+      {
+       "q": "Ek 15 cm ki pencil aur 85 mm ka pen - kaun lamba hai?",
+       "a": "Pencil (15 cm = 150 mm), pen 85 mm - matlab pencil 65 mm lambi hai."
+      },
+      {
+       "q": "Ek ghante me kitne second hote hain?",
+       "a": "3600 second (60 x 60)."
+      },
+      {
+       "q": "Stopwatch kis kaam aata hai?",
+       "a": "Bahut kam samay (second, millisecond) sahi-sahi naapne ke liye - daud aur khel me."
+      },
+      {
+       "q": "Ek cheez ki lambai do baar alag kyun aa sakti hai?",
+       "a": "Kyunki scale tirchha rakha gaya, aankh seedhi nahi thi (parallax), ya scale ka 0 nishaan vastu ke sira par nahi tha."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -203,5 +524,15 @@
    "title": "Yaad rakho",
    "text": "Naapna sahi seekho - unit likhna mat bhoolo."
   }
- ]
+ ],
+ "deep_points": [
+  "Lambai ki SI unit meter hai; chhoti lambai cm/mm me aur lambi km me naapte hain.",
+  "Sahi tareeka: scale ko vastu ke saath chipkao, aankh seedhi rakho, aur broken scale se naapna galat hai.",
+  "Gati (motion): ek jagah se doosri jagah jaana; sthir (rest) matlab jagah nahi badalna.",
+  "Gati ke prakar: saral rekha (straight line), vartul (circular), dohlan (oscillatory/back-forth).",
+  "Distance aur displacement me farak: distance kul chal, displacement seedha antar.",
+  "Chaali ki SI unit m/s hai; gati ka graph samay-sthan ya samay-chaal hota hai.",
+  "Sahi naap se hi sahi ganit - isliye unit likhna zaroori hai."
+ ],
+ "deepened": true
 }

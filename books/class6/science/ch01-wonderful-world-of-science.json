@@ -15,6 +15,323 @@
    "text": "Science kya hai? Sawaal poochhne ka tarika!"
   },
   {
+   "type": "h2",
+   "text": "1. Vigyan kya hai?",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Vigyan (science) koi jaadu nahi, ek tarika hai duniya ko samajhne ka. Iska pehla eendhan hai jigyaasa - \"ye kyun hota hai?\", \"agar aisa karein to kya hoga?\" Bachche sawaal poochhte hain, vaigyanik bhi wahi karte hain; farak sirf itna hai ki vaigyanik sawaal ka jawaab andaze se nahi, jaanch (test) se nikalte hain.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Jab hum aam (mango) kaat kar dekhte hain ki beej kahan hai, ya paani me cheeni gholte hain, to hum bhi vigyan kar rahe hote hain - kyunki hum dekh rahe hain, badal rahe hain aur nateeja note kar rahe hain. Vigyan ke teen kadam hamesha yaad rakho: (1) dhyan se dekho, (2) sawaal poochho, (3) jaanch kar jawaab dhoondo.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Vigyan ka matlab sirf \"khoj\" nahi, \"saabit karna\" bhi hai. Ek baar ka nateeja kaafi nahi hota; wahi prayog baar-baar same natija de to hum us par bharosa karte hain. Isi soch ko vaigyanik vidhi (scientific method) kehte hain, jo aage samjhayi gayi hai.",
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Vaigyanik vidhi (scientific method) ke kadam",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Vaigyanik vidhi ek seedhi seedhi raah hai jisse sawaal se jawaab tak pahunchte hain. Iske mukhya kadam hain: nirikshan (observation) -> sawaal -> parikalpana (hypothesis) -> prayog (experiment) -> data ikattha karna -> nishkarsh (conclusion) -> doosron se jaanch (peer review).",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Nirikshan ka matlab hai apni aankh, kaan, naak, jeevha aur sparsh se jaankari lena - par dhyan rahe, \"dekhna\" aur \"maan lena\" ek nahi hai. Agar tumhe lage ki thanda paani garam paani se bhaari hota hai, to ye ek andaza (hypothesis) hai; ise tarazu par tol kar hi sabit ya galat kaha ja sakta hai.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Ek achhe prayog me sirf ek cheez badalti hai, baaki sab same rakhi jaati hai. Isse pata chalta hai ki badlav kis kaaran se hua. Jaise agar tum poochho \"paudha dhoop me tez badhta hai ya chhaya me\", to dono paudhon ko same mitti, same paani aur same gamla dena padega - sirf dhoop ka farak rahega. Ise \"ek samay par ek badlav\" (fair test) kehte hain.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kadam",
+    "Kya karte hain",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Nirikshan",
+     "Dhyan se dekhna aur note karna",
+     "Chai ki patti garam paani me ghulti hai"
+    ],
+    [
+     "Sawaal",
+     "Ek saaf sawaal banana",
+     "Garam paani me jaldi ghulti hai kyun?"
+    ],
+    [
+     "Parikalpana",
+     "Ek test karne layak andaza",
+     "Garam paani me kan ghulti gati tez hoti hai"
+    ],
+    [
+     "Prayog",
+     "Ek cheez badal kar test karna",
+     "Thande aur garam paani me samay naapna"
+    ],
+    [
+     "Data aur nishkarsh",
+     "Aankde mila kar jawaab likhna",
+     "Garam paani me 20 s, thande me 60 s"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Hypothesis galat bhi ho sakta hai - aur ye koi asafalta nahi hai. Vigyan me \"saabit karna\" ka matlab hota hai \"sabut ke saath kehna\", \"maine maan liya\" nahi. Bade-bade se bade vaigyanik ke vichaar bhi naye prayog se badal jaate hain; isi liye vigyan roz aage badhta hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Vigyan ki shakhaayein",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Vigyan bahut bada hai, isliye samajhne ke liye ise shakhaon me baanta gaya hai. Bhautiki (Physics) me gati, bal, urja, prakaash aur dhwani ka adhyayan hota hai. Rasayan (Chemistry) me padarth, unke gun aur unke baadlav - jaise loha zang kyun lagta hai - dekhe jaate hain. Jeev-vigyan (Biology) me paudhe, jaanwar aur insaan shareer ke baare me padha jaata hai. Khagol-vigyan (Astronomy) aakash ki cheezon - taare, grah, chand - ko dekhta hai, aur paryavaran-vigyan (Environmental science) hawa, paani, mitti aur unke sanrakshan par kaam karta hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shakha",
+    "Kya padhti hai",
+    "Roz ka udaharan"
+   ],
+   "rows": [
+    [
+     "Bhautiki",
+     "Gati, bal, urja, prakaash, dhwani",
+     "Cricket ball ka udna, aawaz ka goonjna"
+    ],
+    [
+     "Rasayan",
+     "Padarth, unke gun aur badlav",
+     "Doodh se dahi banna, loha zang lagana"
+    ],
+    [
+     "Jeev-vigyan",
+     "Saajeev prani aur paudhe",
+     "Beej se paudha, shareer me pachna"
+    ],
+    [
+     "Khagol-vigyan",
+     "Grah, taare, brahmand",
+     "Chand ki kalayein, suraj grahan"
+    ],
+    [
+     "Paryavaran-vigyan",
+     "Prakriti aur sanrakshan",
+     "Baarish, pradushan, van sanrakshan"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "In shakhaon ke beech ek deewar nahi hoti. Jaise bijli (electricity) bhautiki ka vishay hai, par battery banane me rasayan lagti hai, aur jal-pradushan samajhne ke liye jeev-vigyan bhi chahiye. Isi liye aaj ke vaigyanik mil kar kaam karte hain - jaise ISRO me engineers, physicists, computer scientists aur doctors ek saath hote hain.",
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "4. Vigyan hamare roz ke jeevan me",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Subah uthne se raat sone tak hum vigyan se ghiraa hain. Pressure cooker ka valve bhautik tathyon par chalta hai, fridge khane ko thanda rakhta hai, sabun paani ke saath mil kaar gandagi hataata hai, aur mobile me radio waves ki chamatkar kaam karti hai. Kagaz, kapda, dawa, neel (vaccine) - sab vigyan ki den hai.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Sirf cheezein hi nahi, vigyan hume soch bhi sikhaata hai: kisi baat ko sunte hi sach maan lena nahi, apne sawaal poochhna aur sabut dekhna. Isi soch se hum afwah (rumour) aur vigyan me farak kar sakte hain.",
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "5. Bharat ke vaigyanik aur unke yogdan",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Bharat ki vigyan parampara bahut purani hai. Aryabhatta ne paanchve sadi me btaya ki chand ka apna prakaash nahi hai aur usne soorya grahan ka ganit diya; usne pi (pi) ka bahut sahi maan bhi nikala. Charak aur Sushruta ne chikitsa-shastra ke aadhaar likhe. Aage chal kar C.V. Raman ne Raman prabhav ki khoj ki (aur India ko science ka Nobel mila), Homi Bhabha ne parmanu urja ki neev rakhi, Janaki Ammal ne paudhon ki vividhta par kaam kiya, aur A.P.J. Abdul Kalam ne raket aur missile ke kshetra me desh ko aage badhaya.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Aaj ISRO ke Chandrayaan (chand ki khoj) aur Mangalyaan (Mangal grah ki khoj) ne duniya ko dikha diya ki khoj-sawaal chhote gaon aur chhote shehron se bhi poochhe ja sakte hain - ho sakta hai agla bada vaigyanik tum khud ho.",
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "6. Vigyan ka safar: kaise aage badhein",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Vigyan me safal hone ke liye teen aadatein kaam aati hain: (1) sabr - kuch khokhla jaldi nahi hota, prayog baar-baar karna padta hai, (2) imaandaari - nateeja jo aaya wahi likhna, \"jo chahiye tha\" wo nahi, (3) suraksha - prayog karte samay vaigyanik jaise dhyan rakhte hain, waise hi hamein bhi: bina poochhe rasayan na chhoona, dhoop me lens se aag na banana, bijli ke taaron se door rehna.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Sawaal ki diary banao",
+   "text": "Ek chhoti copy me agle saato din roz ek sawaal likho jo tumhe chaunkta hai (jaise \"chai upar se garam kyun lagti hai?\"). Har sawaal ke aage likho ki usko kaise test karoge - kya dekho, kya naapo. Saatva din dekhni ki tumne kitne sawaal apne aap hal kiye.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Vigyan ke teen sunehre niyam: dhyan se dekho, saaf sawaal poochho, aur jawaab ko jaanch kar maano. Jo cheez test nahi ki ja sakti, wo vigyan nahi - vishwas hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "7. Vigyan kaise aage badhta hai: naap, model aur sabut",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Vigyan me sirf dekhna kaafi nahi - naapna bhi zaroori hai. \"Ye bhaari hai\" se kaam nahi chalta; \"iska wazan 2 kilogram hai\" se baat aage badhti hai. Isi liye vaigyanik maapak (units) istemal karte hain - lambai ke liye metre, wazan ke liye kilogram aur samay ke liye second. Jab sab ek hi maapak bolein, to poore vishw ke vaigyanik ek doosre ki khoj samajh sakte hain.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Kabhi-kabhi cheez itni badi ya itni chhoti hoti hai ki seedha dekhna mushkil ho jaata hai - jaise prithvi ka ghoomna ya ek koshika. Aise samay vaigyanik model (naksha ya chhota roop) banate hain. Prithvi ka globe, solar system ka model aur koshika ka chart - ye sab model hain. Model se humara samajhna asaan hota hai, par yaad rakho: model asli cheez nahi hota, sirf uski tasveer hoti hai.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Aur sabse badi baat - sabut (evidence). Ek hi prayog se koi baat \"sahi\" nahi ho jaati; doosre vaigyanik wahi prayog dohraate hain. Agar wahi nateeja aaye, tab baat pakki hoti hai. Isi liye vigyan me \"maine suna hai\" ya \"sab kehte hain\" ki koi jagah nahi hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Vigyan ka kadam",
+    "Kaam",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Naap (measurement)",
+     "Sahi aankda lena",
+     "Paani 45 degree C tha"
+    ],
+    [
+     "Model",
+     "Naksha/chhota roop banana",
+     "Solar system ka model"
+    ],
+    [
+     "Sabut (evidence)",
+     "Prayog se jaanch",
+     "Test2 baar sahi nikla"
+    ],
+    [
+     "Dohrana (repeat)",
+     "Doosron ka same nateeja",
+     "Doosri class ne bhi parkha"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Sankhyatmak prashn",
+   "lines": [
+    [
+     "Ek bachche ne kaha: \"Bhaari cheez hamesha pehle neeche girti hai.\" Is kathan ko test karne ke liye ek prayog likho.",
+     ""
+    ],
+    [
+     "(1) Do gende lo - ek bhaari aur ek halka, dono ek hi aakar ke.",
+     ""
+    ],
+    [
+     "(2) Dono ko ek hi oonchai se ek saath (same samay par) chhodo, kai baar.",
+     ""
+    ],
+    [
+     "(3) Har baar samay naapo (ya video banao) aur likho kaun pehle gira.",
+     ""
+    ],
+    [
+     "(4) Yaad rakho: sirf aakar aur oonchai same rakho, warna test fair nahi hai.",
+     ""
+    ],
+    [
+     "(5) Agar har baar dono ek saath gire, to nateeja cheez \"bhaari/halka\" se nahi, bulki hawa ke pra-tirodh se juda hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Vigyan me \"model\" ka kya kaam hai?   (Uttar: Cheez badi ya chhoti ho to uska chhota/naksha roop bana kar samajhna asaan karna - jaise globe.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Ek hi prayog ka nateeja pakka kyun nahi maana jaata?   (Uttar: Kyunki galti ho sakti hai; doosron ke dohrane par nateeja pakka hota hai.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Do Model banao",
+   "text": "Ek gudde ki dori se 1 metre ka \"metre scale\" banao aur usse mez, copy aur kamre ki lambai naapo. Phir apne solar system ka ek model banao: ek bada gend sooraj, kuch chhote gend grah, aur unhe sahi doori ke kram me rakho. Dono ka nateeja copy me likho.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Science wo tarika hai jisme hum dekhte hain (observation), sawaal poochhte hain aur pariksha (experiment) karke jawaab dhoondhte hain.",
+    "Hamare aas-paas sab kuch science hai - khana pakna, bijli jalna, baarish aana, aur humara saans lena.",
+    "Scientific method: nirikshan -> sawaal -> hypothesis -> prayog -> nateeja.",
+    "Science ki teen shakhaayein: Physics (gati, bal, oorja), Chemistry (padarth), Biology (jeev).",
+    "Kuch bade vaigyanik: Aryabhatta, C.V. Raman, Marie Curie, A.P.J. Abdul Kalam.",
+    "Science ka vaada: jigyaasa (curiosity) kabhi khatam nahi hoti."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -35,14 +352,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Science wo tarika hai jisme hum dekhte hain (observation), sawaal poochhte hain aur pariksha (experiment) karke jawaab dhoondhte hain."
-  },
-  {
-   "type": "p",
-   "text": "Hamare aas-paas sab kuch science hai - khana pakna, bijli jalna, baarish aana, aur humara saans lena."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -57,22 +366,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Scientific method: nirikshan -> sawaal -> hypothesis -> prayog -> nateeja."
-  },
-  {
-   "type": "p",
-   "text": "Science ki teen shakhaayein: Physics (gati, bal, oorja), Chemistry (padarth), Biology (jeev)."
-  },
-  {
-   "type": "p",
-   "text": "Kuch bade vaigyanik: Aryabhatta, C.V. Raman, Marie Curie, A.P.J. Abdul Kalam."
-  },
-  {
-   "type": "p",
-   "text": "Science ka vaada: jigyaasa (curiosity) kabhi khatam nahi hoti."
   },
   {
    "type": "table",
@@ -189,6 +482,64 @@
        "a": "Apne shabdon me likho: Science wo tarika hai jisme hum dekhte hain (observation), sawaal poochhte hain aur pariksha (experiment) karke jawaab dhoondhte hain. Hamare aas-paas sab kuch science hai - khana pakna, bijli jalna, baarish aana, aur humara saans lena."
       }
      ]
+    },
+    {
+     "name": "Aage ke prashn (jawab ke saath)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Vigyan ka pehla kadam kya hai aur kyun?",
+       "a": "Nirikshan - kyunki bina dhyan se dekhe sawaal hi nahi banega aur galat sawaal ka galat jawaab milega."
+      },
+      {
+       "q": "Ek samay par ek badlav wala niyam kya hai?",
+       "a": "Prayog me sirf ek cheez badalna aur baaki sab kuch same rakhna, taaki pata chale ki asar kis kaaran se hua."
+      },
+      {
+       "q": "Hypothesis galat nikla to kya karte hain?",
+       "a": "Naya hypothesis banate hain aur naye prayog se test karte hain; galat nateeja bhi ek jaankari hai."
+      },
+      {
+       "q": "Physics aur Chemistry me ek-ek udaharan se farak samjhao.",
+       "a": "Physics: ball ka girna (gati aur bal). Chemistry: doodh ka phatna (padarth ka badlav)."
+      },
+      {
+       "q": "Aryabhatta ka ek yogdan likho.",
+       "a": "Usne bataya ki chand ka apna prakaash nahi hai aur grahan ka ganit diya; pi ka sahi maan bhi nikala."
+      },
+      {
+       "q": "Vigyan aur afwah me farak kaise pata karenge?",
+       "a": "Vigyan ke paas sabut (data aur test) hota hai; afwah sirf suni-sunai baat hoti hai jise test nahi kiya gaya."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas: naap aur sabut",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Naap ke do maapak (units) ke naam likho.",
+       "a": "Metre (lambai), kilogram (wazan), second (samay) - SI maapak."
+      },
+      {
+       "q": "Vigyan me sabut kyun zaroori hai?",
+       "a": "Kyunki bina sabut koi baat maan lena andaza hota hai; sabut se pata chalta hai ki baat sach hai ya nahi."
+      },
+      {
+       "q": "Model ka ek fayda aur ek nukasan likho.",
+       "a": "Fayda: badi cheez ko chhota kar ke samajhna asaan. Nukasan: model asli cheez jaisa bilkul nahi hota, isliye sirf usi par bharosa nahi karna chahiye."
+      },
+      {
+       "q": "\"Suni-sunai baat\" vigyan me kyun nahi chalti?",
+       "a": "Kyunki wo kisi prayog se jaanchi nahi gayi; vigyan me sirf test kiya hua nateeja chalta hai."
+      },
+      {
+       "q": "Ek sawaal likho jiska jawaab tum khud ek hafte me test kar sakte ho.",
+       "a": "Udaharan: \"Baahar rakhe kapde chhaay se dhoop me jaldi sookhte hain?\" - do jagah rakh kar samay naapo."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -198,5 +549,14 @@
    "title": "Yaad rakho",
    "text": "Poochhna seekho - science wahi se shuru hoti hai."
   }
- ]
+ ],
+ "deep_points": [
+  "Science wo tarika hai jisme hum dekhte hain (observation), sawaal poochhte hain aur pariksha (experiment) karke jawaab dhoondhte hain.",
+  "Hamare aas-paas sab kuch science hai - khana pakna, bijli jalna, baarish aana, aur humara saans lena.",
+  "Scientific method: nirikshan -> sawaal -> hypothesis -> prayog -> nateeja.",
+  "Science ki teen shakhaayein: Physics (gati, bal, oorja), Chemistry (padarth), Biology (jeev).",
+  "Kuch bade vaigyanik: Aryabhatta, C.V. Raman, Marie Curie, A.P.J. Abdul Kalam.",
+  "Science ka vaada: jigyaasa (curiosity) kabhi khatam nahi hoti."
+ ],
+ "deepened": true
 }
