@@ -198,10 +198,17 @@ LEAD_KINDS = ('lead', 'board')
 
 
 def _strip_deep(ch):
-    """Pehle jo deep content daala gaya tha use hata do (dobara chalane par duplicate na ho)."""
+    """Pehle jo deep content daala gaya tha use hata do (dobara chalane par duplicate na ho).
+
+    Saath hi ye batata hai ki deep content se pehle kitne block the (`n_before`) -
+    isse dobara chalane par deep content bilkul wahi jagah lagta hai.
+    """
     blocks = []
+    n_before = None
     skip_recap = False
     for b in ch.get('blocks') or []:
+        if n_before is None and b.get('deep'):
+            n_before = len(blocks)
         if b.get('type') == 'exercise':
             # deep sections ko chhod do, chapter ke apne section rahne do
             keep = [s for s in b.get('sections', []) if not s.get('deep')]
@@ -221,7 +228,7 @@ def _strip_deep(ch):
         skip_recap = False
         blocks.append(b)
     ch['blocks'] = blocks
-    return ch
+    return ch, n_before
 
 
 # In blocks ke aage chapter ka apna content shuru hota hai (exercise, table, box).
@@ -231,7 +238,7 @@ ANCHOR_TYPES = ('qbox', 'keywords', 'exercise', 'table', 'box', 'bullets', 'imag
 
 def deepen_chapter(kit, ch, spec):
     """Chapter ke andar deep content daalo (ek hi baar)."""
-    ch = _strip_deep(ch)
+    ch, n_before = _strip_deep(ch)
     blocks = ch.get('blocks') or []
     points = [b['text'] for b in blocks if b.get('type') == 'p' and b.get('text')]
     if points:
@@ -247,6 +254,17 @@ def deepen_chapter(kit, ch, spec):
         if b.get('type') == 'p':
             body_start = i
             break
+    # Kuch kitaabon (jaise Hindi) me pehla paragraph aane se pehle hi ek in-text
+    # qbox aata hai. Us haalat me deep content us qbox se bhi pehle lagta hai,
+    # warna sawaal theory se pehle chhap jaata hai.
+    first_q = next((i for i, b in enumerate(blocks) if b.get('type') == 'qbox'), None)
+    if first_q is not None and (body_start is None or first_q < body_start):
+        body_start = first_q
+    # Jab chapter me deep content pehle hi lag chuka ho (koi apna `p` nahi bacha),
+    # to wahi jagah Use dobara lagao jahan wo pehle tha - isse baar-baar chalane
+    # par block ka kram bilkul nahi badalta.
+    if isinstance(n_before, int) and 0 <= n_before <= len(blocks):
+        body_start = n_before
     if body_start is None:
         body_start = len(blocks)
         for i, b in enumerate(blocks):
@@ -273,6 +291,7 @@ def deepen_chapter(kit, ch, spec):
             body.append({'type': 'exercise', 'title': 'Abhyas', 'sections': ex_sections, 'deep': True})
     ch['blocks'] = body
     ch['deepened'] = True
+    ch['deep_prefix'] = body_start        # re-run par kram wahi rahe
     return len(deep)
 
 

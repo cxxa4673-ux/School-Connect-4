@@ -396,5 +396,6 @@
   "Circle ka kendra (centre) wo bindu hota hai jahan compass ki sui gadi. Kendra se kinare tak ki doori \"trijya\" (radius) kehlati hai.",
   "Circle ke aar-paar kendra se jaane wali doori \"vyaas\" (diameter) hoti hai = 2 x trijya."
  ],
- "deepened": true
+ "deepened": true,
+ "deep_prefix": 2
 }

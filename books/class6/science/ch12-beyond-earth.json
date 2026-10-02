@@ -544,5 +544,6 @@
  "deep_points": [
   "Prithvi suraj ke charon taraf ghoomti hai - suraj ek tara (star) hai, prithvi grah (planet) hai."
  ],
- "deepened": true
+ "deepened": true,
+ "deep_prefix": 1
 }

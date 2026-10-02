@@ -422,5 +422,6 @@
   "Right angle = 90°, straight angle = 180°, pura chakkar = 360°.",
   "90° se chhota kona acute, 90° se bada obtuse aur 180° se bada reflex kehlata hai."
  ],
- "deepened": true
+ "deepened": true,
+ "deep_prefix": 2
 }

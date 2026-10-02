@@ -23,6 +23,7 @@ DICT = {
     'aisa': 'ऐसा', 'aisi': 'ऐसी', 'aise': 'ऐसे', 'itna': 'इतना',
     'utna': 'उतना', 'sirf': 'सिर्फ', 'bahut': 'बहुत', 'thoda': 'थोड़ा',
     'thodi': 'थोड़ी', 'thode': 'थोड़े', 'zyada': 'ज़्यादा', 'kam': 'कम',
+    'panktiyan': 'पंक्तियाँ', 'panktiyon': 'पंक्तियों',
     'sab': 'सब', 'sabhi': 'सभी', 'sabse': 'सबसे', 'koi': 'कोई', 'kuch': 'कुछ',
     'kuchh': 'कुछ', 'har': 'हर', 'apna': 'अपना', 'apne': 'अपने', 'apni': 'अपनी',
     'mera': 'मेरा', 'mere': 'मेरे', 'meri': 'मेरी', 'tera': 'तेरा',
@@ -765,7 +766,7 @@ DICT.update({
     'alayah': 'आलयः', 'anand': 'आनंद', 'arabic': 'अरबी', 'ari': 'अरि',
     'aruk': 'अरुक', 'asafalta': 'असफलता', 'asi': 'असि', 'asmi': 'अस्मि',
     'atm': 'आत्म', 'atma': 'आत्मा', 'auratein': 'औरतें', 'auzaar': 'औज़ार',
-    'ayurveda': 'आयुर्वेद', 'baadalon': 'बादलों', 'baandho': 'बाँधो', 'baaton': 'बातों',
+    'ayurveda': 'आयुर्वेद', 'baadalon': 'बादलों', 'baandho': 'बाँधो', 'baaton': 'बातों', 'rituon': 'ऋतुओं',
     'bachayi': 'बचाई', 'bachcho': 'बच्चों', 'badhai': 'बधाई', 'badshahat': 'बादशाहत',
     'banai': 'बनाई', 'bhadant': 'भदंत', 'bhai-behan': 'भाई-बहन', 'bharein': 'भरें',
     'bhashayein': 'भाषाएँ', 'bhujangasana': 'भुजंगासन', 'bigadta': 'बिगड़ता', 'chaturai': 'चतुराई',
@@ -1077,4 +1078,28 @@ PHRASES.update({
     'case-based': 'प्रकरण-आधारित',
     'source-based': 'स्रोत-आधारित',
     'assertion-reason': 'अभिकथन-कारण',
+})
+
+# --- depth packs (class 6-10 Hindi): oblique plurals & -ein/-e.in forms ---------
+DICT.update({
+    'yaadon': 'यादों', 'rachnaon': 'रचनाओं', 'kavitaon': 'कविताओं', 'ghatnaon': 'घटनाओं',
+    'galtiyon': 'गलतियों', 'sattron': 'सत्त्रों', 'nadiyon': 'नदियों', 'mushkilon': 'मुश्किलों',
+    'dinon': 'दिनों', 'deshwasiyon': 'देशवासियों', 'chhoton': 'छोटों', 'aankhon': 'आँखों',
+    'talaabon': 'तालाबों', 'shararaton': 'शरारतों', 'raahon': 'राहों', 'patton': 'पत्तों',
+    'pahadon': 'पहाड़ों', 'muhavaron': 'मुहावरों', 'kirnon': 'किरणों', 'kheton': 'खेतों',
+    'kathinaiyon': 'कठिनाइयों', 'kashton': 'कष्टों', 'hisson': 'हिस्सों', 'donon': 'दोनों',
+    'chidiyon': 'चिड़ियों', 'aksharon': 'अक्षरों', 'pattiyon': 'पत्तियों', 'nrityon': 'नृत्यों',
+    'baaton': 'बातों', 'rituon': 'ऋतुओं', 'panktiyon': 'पंक्तियों', 'rituyon': 'ऋतुओं', 'sangharshon': 'संघर्षों',
+    'matrayein': 'मात्राएँ', 'rachnayein': 'रचनाएँ', 'shararatein': 'शरारतें', 'mahilayein': 'महिलाएँ',
+    'jaayein': 'जाएँ', 'hamein': 'हमें', 'ghatnayein': 'घटनाएँ', 'dikhayein': 'दिखाएँ',
+    'daudein': 'दौड़ें', 'bhavnein': 'भावनाएँ', 'bhavnayein': 'भावनाएँ', 'baithein': 'बैठें',
+    'kathayein': 'कथाएँ', 'pustakein': 'पुस्तकें', 'laayein': 'लाएँ', 'gaayein': 'गाएँ',
+    'likhein': 'लिखें', 'padhein': 'पढ़ें', 'sunein': 'सुनें', 'karein': 'करें', 'hotein': 'होतें',
+})
+
+# --- depth packs: verb + "ki" (conjunction) phrases ----------------------------
+PHRASES.update({
+    'hai ki': 'है कि', 'hain ki': 'हैं कि', 'likho ki': 'लिखो कि', 'rakho ki': 'रखो कि',
+    'jo ki': 'जो कि', 'samjho ki': 'समझो कि', 'socho ki': 'सोचो कि', 'batao ki': 'बताओ कि',
+    'pata hai ki': 'पता है कि', 'lagta hai ki': 'लगता है कि',
 })

@@ -373,5 +373,6 @@
   "Kuch aakar me ek se zyada symmetry lakeerein hoti hain - jaise circle me ank! (infinite) aur square me 4.",
   "Ghumane par bhi symmetry dikh sakti hai - jaise fan ki pankh (rotational symmetry)."
  ],
- "deepened": true
+ "deepened": true,
+ "deep_prefix": 1
 }

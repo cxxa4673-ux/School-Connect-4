@@ -558,5 +558,6 @@
   "Kuch bade vaigyanik: Aryabhatta, C.V. Raman, Marie Curie, A.P.J. Abdul Kalam.",
   "Science ka vaada: jigyaasa (curiosity) kabhi khatam nahi hoti."
  ],
- "deepened": true
+ "deepened": true,
+ "deep_prefix": 1
 }

@@ -534,5 +534,6 @@
   "Chaali ki SI unit m/s hai; gati ka graph samay-sthan ya samay-chaal hota hai.",
   "Sahi naap se hi sahi ganit - isliye unit likhna zaroori hai."
  ],
- "deepened": true
+ "deepened": true,
+ "deep_prefix": 1
 }

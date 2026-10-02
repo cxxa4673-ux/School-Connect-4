@@ -454,5 +454,6 @@
   "Bhinn ke prakar: uchit bhinn (proper), visham bhinn (improper), mishrit bhinn (mixed) aur tulya bhinn (equivalent).",
   "Tulya bhinn: 1/2 = 2/4 = 3/6 = 4/8. Inka maan barabar hota hai."
  ],
- "deepened": true
+ "deepened": true,
+ "deep_prefix": 2
 }

@@ -471,5 +471,6 @@
   "Data ko dikhane ke tarike: table, pictograph (chitra se), bar graph, line graph.",
   "Bar graph me har bar ki unchai sankhya batati hai."
  ],
- "deepened": true
+ "deepened": true,
+ "deep_prefix": 2
 }

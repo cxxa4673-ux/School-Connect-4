@@ -429,5 +429,6 @@
   "Negative sankhya aage - ka matlab hai ulti disha. Lift me -1 ka matlab hai ek manzil neeche.",
   "Do negative numbers me jo zero se door hai wo chhota hota hai: -7 < -3."
  ],
- "deepened": true
+ "deepened": true,
+ "deep_prefix": 2
 }

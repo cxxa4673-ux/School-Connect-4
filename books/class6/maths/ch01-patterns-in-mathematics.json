@@ -439,5 +439,6 @@
   "Kuch patterns shakal me hote hain - tiles, rangoli, jaali. Kuch sankhya me - triangular numbers, square numbers.",
   "Vedic maths aur Fibonacci jaisi series bhi pattern hi hain: 1, 1, 2, 3, 5, 8, 13..."
  ],
- "deepened": true
+ "deepened": true,
+ "deep_prefix": 1
 }

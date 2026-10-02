@@ -429,5 +429,6 @@
   "Rectangle: perimeter = 2 x (lambai + chaurai), area = lambai x chaurai.",
   "Square: perimeter = 4 x bhuja, area = bhuja x bhuja."
  ],
- "deepened": true
+ "deepened": true,
+ "deep_prefix": 2
 }

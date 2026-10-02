@@ -450,5 +450,6 @@
   "Palindrom wahi number hota hai jo ulta padhne par bhi wahi rehta hai - jaise 121, 3443.",
   "Magic square me har row, column aur diagonal ka jod barabar hota hai."
  ],
- "deepened": true
+ "deepened": true,
+ "deep_prefix": 3
 }

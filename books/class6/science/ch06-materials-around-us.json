@@ -594,5 +594,6 @@
  "deep_points": [
   "Har samaan alag padarth (material) se banta hai - aur uska chunav kaam ke hisaab se hota hai."
  ],
- "deepened": true
+ "deepened": true,
+ "deep_prefix": 1
 }

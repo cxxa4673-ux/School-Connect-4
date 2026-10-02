@@ -498,5 +498,6 @@
   "Gunankhand (factor) nikalein: 24 = 1, 2, 3, 4, 6, 8, 12, 24.",
   "HCF sabse bada saanjha gunankhand hota hai; LCM sabse chhota saanjha gune hota hai."
  ],
- "deepened": true
+ "deepened": true,
+ "deep_prefix": 2
 }

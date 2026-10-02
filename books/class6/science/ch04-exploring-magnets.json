@@ -562,5 +562,6 @@
   "Chumbak ke prakar: prakritik (lodestone) aur banaye hue (bar, horse-shoe, disc).",
   "Chumbak garam karne ya jhatka lagane se kamzor ho jaata hai."
  ],
- "deepened": true
+ "deepened": true,
+ "deep_prefix": 1
 }
