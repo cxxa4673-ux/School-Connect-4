@@ -24,7 +24,9 @@ vi.stubEnv('VITE_SUPABASE_URL', '');
 vi.stubEnv('VITE_SUPABASE_ANON_KEY', '');
 
 const go = (view: string) => {
-  window.history.replaceState({}, '', `/?view=${view}`);
+  // Long-form public copy is an explicit guide route. The normal signed-out
+  // product URL remains a focused login screen.
+  window.history.replaceState({}, '', `/?view=${view}&guide=1`);
 };
 
 const boot = async () => {
@@ -73,7 +75,20 @@ afterEach(() => {
   cleanup();
 });
 
-describe('public SEO landing (?view=revise, signed out)', () => {
+describe('signed-out routing', () => {
+  it('keeps the normal product URL focused on login', async () => {
+    window.history.replaceState({}, '', '/?view=dashboard');
+    await boot();
+
+    await waitFor(() => expect(document.body.textContent).toMatch(/Continue with Google/i));
+    expect(document.body.textContent).not.toMatch(/Student Dashboard: Syllabus Coverage/i);
+    expect(document.body.textContent).not.toMatch(/Sources and official references/i);
+    expect(document.querySelectorAll('h1')).toHaveLength(1);
+    expect(document.querySelector('h1')?.textContent).toMatch(/School-Connect/i);
+  });
+});
+
+describe('public SEO guide (?view=revise&guide=1, signed out)', () => {
   it('renders one H1 and a real H2 outline over the sign-in card', async () => {
     go('revise');
     await boot();
