@@ -142,6 +142,19 @@ export const LegalPage: React.FC<LegalProps> = ({ kind }) => {
     }
   }, [kind]);
 
+  // Tell assistive tech (and the font stack) which language the page is in.
+  // The app shell itself is English, so the attribute is restored on leaving —
+  // and React runs this cleanup before re-running the effect when the reader
+  // switches language, so the captured `previous` stays 'en'.
+  useEffect(() => {
+    const root = document.documentElement;
+    const previous = root.lang;
+    root.lang = lang;
+    return () => {
+      root.lang = previous;
+    };
+  }, [lang]);
+
   const chooseLang = (next: LegalLang) => {
     setLang(next);
     try {
@@ -231,7 +244,7 @@ export const LegalPage: React.FC<LegalProps> = ({ kind }) => {
       {kind === 'contact' && (
         <div className="rounded-xl border border-blue-500/20 bg-blue-600/10 p-4">
           <p className="text-xs font-semibold uppercase tracking-wide text-blue-300">
-            {lang === 'hi' ? 'Support email' : 'Support email'}
+            {lang === 'hi' ? 'सहायता email' : 'Support email'}
           </p>
           <a
             href={`mailto:${LEGAL_CONTACT_EMAIL}`}

@@ -188,7 +188,7 @@ Messenger look (own bubbles indigo, incoming slate, pinned to the viewport like 
 - Desktop: pinned sidebar + scrolling content column. Mobile: 60% drawer + bottom tab bar.
 - PWA (`public/sw.js`) — installable on phone/tablet/laptop; offline queue + cache; writes replay on reconnect.
 - Global `ErrorBoundary`, boot loader, sync-error banner, offline indicator, session-degraded banner. No blank white screens.
-- Legal: Terms of Service and Privacy Policy at `/?view=tos` and `/?view=privacy`.
+- Legal: four public pages — Privacy Policy, Terms and Conditions, Contact & Support and Refund & Cancellation — at `/?view=privacy`, `/?view=tos`, `/?view=contact` and `/?view=refund`. Each is available in English and हिंदी (toggle in the page header), is readable without an account, and ends with its own Disclaimer / Acceptable Use / AI notice. Copy lives in `src/data/legalContent*.ts`; `npm run legal:export` writes the Markdown copies to `docs/legal/`.
 - Marketing landing: `public/landing.html` (standalone, no build step) — Features, Portals, How it works, Safety, FAQ, Create-account modal that hands off to the real signup.
 
 ---
@@ -297,7 +297,7 @@ Set `DEV_TEST_EMAIL` / `DEV_TEST_PASSWORD` in `.env.local` (git-ignored). Server
 | `/` | App (login if signed out) |
 | `/landing.html` | Public marketing page |
 | `/?view=dashboard` | Student home (role-gated — a student cannot open `teacher-portal`) |
-| `/?view=tos` / `/?view=privacy` | Legal pages |
+| `/?view=privacy` · `/tos` · `/contact` · `/refund` | Legal pages (Privacy, Terms, Contact & Support, Refund) — public, English + हिंदी |
 | `GET /api/health` | Liveness + AI chain state |
 | `GET /api/public-config` | Runtime subset the browser will use (no secrets) |
 | `GET /api/auth/diagnostics` | Channel-by-channel auth setup (sends no mail/SMS) |

@@ -31,6 +31,8 @@ import { LEGAL_PAGE_ORDER, LEGAL_VIEW_FOR_DOC, type LegalDocId } from '../../dat
 /** Full titles, as shown in the sign-in footer (the sidebar uses short ones). */
 const LOGIN_LEGAL_LABEL: Record<LegalDocId, string> = {
   privacy: 'Privacy Policy',
+  // "Terms & Conditions" matches the page's own <h1> and the landing footer —
+  // one name for one document everywhere it is linked.
   terms: 'Terms & Conditions',
   contact: 'Contact & Support',
   refund: 'Refund Policy',

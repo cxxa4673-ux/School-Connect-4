@@ -156,6 +156,20 @@ describe('legal page rendering', () => {
     expect(setCurrentView).toHaveBeenCalledWith('dashboard');
   });
 
+  it('marks the document language and restores it after leaving', () => {
+    const original = document.documentElement.lang;
+    const { unmount } = render(<LegalPage kind="contact" />);
+    // English tab is the default, so the page announces itself as English…
+    expect(document.documentElement.lang).toBe('en');
+
+    fireEvent.click(screen.getByRole('button', { name: /हिंदी/ }));
+    // …and switches the document language with the reader's choice.
+    expect(document.documentElement.lang).toBe('hi');
+
+    unmount();
+    expect(document.documentElement.lang).toBe(original);
+  });
+
   it('remembers the chosen language on the next page', () => {
     render(<LegalPage kind="terms" />);
     fireEvent.click(screen.getByRole('button', { name: /हिंदी/ }));
