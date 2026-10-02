@@ -118,6 +118,31 @@ def wrap(text, size, font, width):
     return lines or ['']
 
 
+# ----------------------------------------------------------------------------
+# Exercise item helpers — shared by bookgen.py and build_book.py
+# ----------------------------------------------------------------------------
+def option_letter(i):
+    """Option label letter: a, b, c, ... — never an IndexError, even above 26."""
+    return chr(ord('a') + i) if 0 <= i < 26 else 'a%d' % (i - 25)
+
+
+def exercise_q(item):
+    """Exercise items may be plain strings or {q, a} / {q, options, answer} dicts."""
+    if isinstance(item, dict):
+        return str(item.get('q') or item.get('text') or '')
+    return str(item)
+
+
+def case_parts(item):
+    """Sub-questions of a case-based item. Board chapters use `parts`, the
+    school-extra sample papers use `sub` — reading only `parts` used to drop
+    every sub-question of those papers from both the page and the answer key."""
+    if not isinstance(item, dict):
+        return []
+    parts = item.get('parts') or item.get('sub') or []
+    return [p for p in parts if isinstance(p, dict)]
+
+
 def enc_cp(s):
     """Keep only characters the WinAnsi (cp1252) built-in fonts can show."""
     out = []
@@ -636,42 +661,137 @@ class Book:
             self.y += 12.4
         self.y += 10
 
-    # ---------- whole chapter ----------
+    # ---------- exercises ----------
+    def exercise_block(self, block, collected):
+        """One exercise block. Modern chapters carry `sections` (named groups of
+        MCQ / case-based / short-long-answer items); the legacy format is one
+        flat `items` list. Answers the items carry inline are collected for the
+        chapter answer key — the same question-in-place / key-at-the-end
+        contract build_book.py uses, so single-chapter and whole-book PDFs
+        agree."""
+        self.heading(block.get('title', 'Exercises'), 2)
+        if block.get('items') and not block.get('sections'):
+            self.bullets([exercise_q(i) for i in block['items']], numbered=True, size=10.5)
+            return
+        letters = 'ABCDEFGH'
+        for si, section in enumerate(block.get('sections') or [], 1):
+            name = section.get('name')
+            if name:
+                self.heading(str(name), 3)
+            kind = section.get('type')
+            letter = letters[si - 1] if si <= len(letters) else str(si)
+            try:
+                start = int(section.get('start') or 1)   # papers number Q1..Q38
+            except (TypeError, ValueError):
+                start = 1
+            items = [i for i in (section.get('items') or []) if i is not None]
+            if kind == 'mcq':
+                for qi, item in enumerate(items, start):
+                    self.exercise_mcq(item, qi)
+                    if isinstance(item, dict):
+                        idx = item.get('answer')
+                        opts = item.get('options') or []
+                        if isinstance(idx, int) and 0 <= idx < len(opts):
+                            collected.append('%s%d. (%s) %s' % (letter, qi, option_letter(idx), str(opts[idx])[:70]))
+            elif kind == 'case':
+                for qi, item in enumerate(items, start):
+                    self.exercise_case(item, qi)
+                    parts = case_parts(item)
+                    for pi, part in enumerate(parts, 1):
+                        if part.get('a'):
+                            collected.append('%s%d(%d). %s' % (letter, qi, pi, str(part['a'])[:110]))
+                    if not parts and isinstance(item, dict) and item.get('a'):
+                        collected.append('%s%d. %s' % (letter, qi, str(item['a'])[:110]))
+            else:
+                for qi, item in enumerate(items, start):
+                    self.exercise_mcq(item, qi)   # stem + options when present
+                    if isinstance(item, dict) and item.get('a'):
+                        collected.append('%s%d. %s' % (letter, qi, str(item['a']).replace('\n', ' - ')[:110]))
+
+    def exercise_mcq(self, item, qno):
+        """Question stem, then any options on indented (a) (b) (c) lines."""
+        size = self.body_size - 1.2
+        for line in wrap('Q%d. %s' % (qno, exercise_q(item)), size, 'T', CONTENT_W):
+            self.need(size + 5)
+            self.pdf.text(MARGIN_X, self.y, size, 'T', line, INK)
+            self.y += size + 4
+        opts = item.get('options') if isinstance(item, dict) else None
+        for oi, opt in enumerate(opts or []):
+            label = '(%s) %s' % (option_letter(oi), opt)
+            for line in wrap(label, size - 0.4, 'T', CONTENT_W - 18):
+                self.need(size + 4)
+                self.pdf.text(MARGIN_X + 16, self.y, size - 0.4, 'T', line, (0.30, 0.33, 0.40))
+                self.y += size + 3.6
+        self.y += 5
+
+    def exercise_case(self, item, qno):
+        """Case-based item: stem, the passage in a shaded box, then its parts."""
+        size = self.body_size - 1.2
+        for line in wrap('Q%d. %s' % (qno, exercise_q(item)), size, 'TB', CONTENT_W):
+            self.need(size + 5)
+            self.pdf.text(MARGIN_X, self.y, size, 'TB', line, INK)
+            self.y += size + 4
+        passage = str(item.get('passage', '')) if isinstance(item, dict) else ''
+        if passage:
+            lines = wrap(passage, size - 0.4, 'TI', CONTENT_W - 24)
+            box_h = len(lines) * (size + 3.4) + 14
+            self.need(box_h + 12)
+            top = self.y
+            self.pdf.round_rect(MARGIN_X + 8, top, CONTENT_W - 8, box_h, 5,
+                                fill=(0.985, 0.985, 0.975), stroke=(0.78, 0.80, 0.84), line=0.7)
+            yy = top + 10
+            for line in lines:
+                self.pdf.text(MARGIN_X + 18, yy, size - 0.4, 'TI', line, (0.24, 0.28, 0.34))
+                yy += size + 3.4
+            self.y = top + box_h + 6
+        for pi, part in enumerate(case_parts(item), 1):
+            for line in wrap('%d. %s' % (pi, exercise_q(part)), size, 'T', CONTENT_W - 18):
+                self.need(size + 5)
+                self.pdf.text(MARGIN_X + 16, self.y, size, 'T', line, INK)
+                self.y += size + 4
+        self.y += 8
+
     def render(self, blocks):
+        collected_keys = []
         for block in blocks:
             kind = block.get('type')
             if kind == 'pagebreak':
                 self.new_page()
             elif kind == 'h1':
-                self.heading(block['text'], 1)
+                self.heading(block.get('text', ''), 1)
             elif kind == 'h2':
-                self.heading(block['text'], 2)
+                self.heading(block.get('text', ''), 2)
             elif kind == 'h3':
-                self.heading(block['text'], 3)
+                self.heading(block.get('text', ''), 3)
             elif kind == 'p':
-                self.para(block['text'])
+                self.para(block.get('text', ''))
             elif kind == 'lead':
-                self.para(block['text'], size=12, font='TI', leading=17, color=(0.24, 0.28, 0.34))
+                self.para(block.get('text', ''), size=12, font='TI', leading=17, color=(0.24, 0.28, 0.34))
             elif kind == 'bullets':
-                self.bullets(block['items'])
+                self.bullets(block.get('items') or [])
             elif kind == 'numbered':
-                self.bullets(block['items'], numbered=True)
+                self.bullets(block.get('items') or [], numbered=True)
             elif kind == 'box':
                 self.box(block.get('kind', 'fact'), block.get('title', 'Note'), block.get('text', ''),
                          items=block.get('items'), example_lines=block.get('lines'))
             elif kind == 'table':
-                self.table(block['head'], block['rows'], block.get('widths'))
+                self.table(block.get('head') or [], block.get('rows') or [], block.get('widths'))
             elif kind == 'diagram':
-                self.diagram(block['name'], block.get('caption'))
+                self.diagram(block.get('name', ''), block.get('caption'))
             elif kind == 'image':
-                self.image_block(block['path'], block.get('caption'), block.get('frac', 0.72))
+                self.image_block(block.get('path', ''), block.get('caption'), block.get('frac', 0.72))
             elif kind == 'exercise':
-                self.heading(block.get('title', 'Exercises'), 2)
-                self.bullets(block['items'], numbered=True, size=10.5)
+                self.exercise_block(block, collected_keys)
             elif kind == 'answers':
                 self.heading(block.get('title', 'Answers'), 2)
-                for item in block['items']:
+                for item in block.get('items') or []:
                     self.para(item, size=9.8, leading=13.6, gap=3)
+        # No explicit answer block but the items carried answers — print the
+        # collected key so solutions are never silently dropped from the PDF.
+        if collected_keys and not any(b.get('type') == 'answers' for b in blocks):
+            self.heading('Answer key', 2)
+            for line in collected_keys:
+                self.para(line, size=9.8, leading=13.6, gap=3)
 
 
 # ----------------------------------------------------------------------------
@@ -923,6 +1043,14 @@ def draw_contents(book, blocks):
 def build(chapter_path, out_path, art_path=None):
     with open(chapter_path) as fh:
         data = json.load(fh)
+    if not isinstance(data.get('blocks'), list):
+        # A book-manifest.json was the old `KeyError: 'blocks'` crash; say what
+        # the file actually is and which tool builds it.
+        if isinstance(data.get('chapters'), list):
+            raise SystemExit(
+                '%s is a book manifest, not a chapter — build whole books with '
+                'build_book.py: python3 scripts/bookgen/build_book.py %s <out.pdf>' % (chapter_path, chapter_path))
+        raise SystemExit('%s has no "blocks" list — is this a chapter JSON?' % chapter_path)
     meta = data['book']
     meta.setdefault('bookTitle', '%s %s' % (meta['classLabel'], meta['subject']))
     meta.setdefault('series', 'School-Connect Books')

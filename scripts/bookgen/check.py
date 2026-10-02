@@ -39,9 +39,12 @@ def main(gen, manifest_path, out_pdf, expect_slug_prefix='ch'):
     for f in stale:
         os.rename(f, os.path.join(d, 'stale-' + os.path.basename(f)))
         print('parked stale:', os.path.basename(f))
+    # Repo-RELATIVE paths in the manifest: an absolute path breaks (or, with
+    # the silent `except: continue` readers, silently empties) the book the
+    # moment the repo is cloned anywhere else.
     files = sorted(os.path.join(d, f) for f in os.listdir(d) if f.startswith('ch') and f.endswith('.json'))
     man = json.load(open(os.path.join(ROOT, manifest_path), encoding='utf-8'))
-    man['chapters'] = files
+    man['chapters'] = [os.path.relpath(f, ROOT) for f in files]
     json.dump(man, open(os.path.join(ROOT, manifest_path), 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
     print('manifest chapters:', len(files))
     bad2 = {}

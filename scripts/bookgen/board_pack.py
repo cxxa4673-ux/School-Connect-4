@@ -175,7 +175,9 @@ def load_book(book_dir):
         if SLUG in p:
             continue
         try:
-            ch = json.load(open(p, encoding='utf-8'))
+            # Repo-relative manifest paths resolve against ROOT, not cwd — a
+            # silent `continue` here used to empty the whole book on any clone.
+            ch = json.load(open(p if os.path.isabs(p) else os.path.join(ROOT, p), encoding='utf-8'))
         except Exception:
             continue
         entry = {'title': ch.get('chapterTitle', ''), 'slug': os.path.basename(p),
@@ -488,7 +490,9 @@ def main(argv):
                        'blocks': blocks}, open(out, 'w', encoding='utf-8'),
                       ensure_ascii=False, indent=1)
             chs = [c for c in man.get('chapters', []) if SLUG not in c]
-            chs = chs + [out]
+            # Repo-relative, like every other manifest entry — an absolute path
+            # here was one of the ways manifests became machine-specific.
+            chs = chs + [os.path.relpath(out, ROOT)]
             man['chapters'] = chs
             json.dump(man, open(man_path, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
         done += 1

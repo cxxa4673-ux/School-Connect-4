@@ -31,7 +31,18 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import bookgen
 from bookgen import (ACCENT, CONTENT_W, INK, MARGIN_BOTTOM, MARGIN_TOP, MARGIN_X,
-                     MUTED, PAGE_H, PAGE_W, RULE, Book, PDF, draw_cover, num, text_width, wrap)
+                     MUTED, PAGE_H, PAGE_W, RULE, Book, PDF, case_parts, draw_cover,
+                     num, option_letter, text_width, wrap)
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(os.path.dirname(HERE))
+
+
+def root_path(p):
+    """Manifest chapter paths are repo-relative (older manifests were written
+    with machine-specific absolute paths — resolve those too, but never let a
+    relative one depend on the caller's cwd)."""
+    return p if os.path.isabs(p) else os.path.join(ROOT, p)
 
 # extra box styles used by school books
 bookgen.BOX_STYLES.update({
@@ -119,13 +130,16 @@ class SchoolBook(Book):
                 self.y += size + 4.5
             opts = [str(o) for o in item.get('options', [])]
             col_w = (CONTENT_W - 18) / 2.0
+            letters = UI.get('mcq_letters', 'abcd')
             for r in range(0, len(opts), 2):
                 self.need(18)
                 for k in range(2):
                     idx = r + k
                     if idx >= len(opts):
                         break
-                    label = '(%s) %s' % (UI.get('mcq_letters', 'abcd')[idx], opts[idx])
+                    # a 5th (or 26th) option must not IndexError the build.
+                    letter = letters[idx] if idx < len(letters) else option_letter(idx)
+                    label = '(%s) %s' % (letter, opts[idx])
                     limit = col_w - 14
                     if text_width(label, size, 'T') > limit:      # keep the columns apart
                         while label and text_width(label + '...', size, 'T') > limit:
@@ -160,7 +174,10 @@ class SchoolBook(Book):
                 self.pdf.text(MARGIN_X + 18, yy, size - 0.4, 'TI', line, (0.24, 0.28, 0.34))
                 yy += size + 3.4
             self.y = top + box_h + 6
-            for pi, part in enumerate(item.get('parts', []), 1):
+            # case_parts(): school-extra sample papers key their sub-questions
+            # as `sub`, board chapters as `parts` — reading only `parts` printed
+            # the passage and then dropped every sub-question.
+            for pi, part in enumerate(case_parts(item), 1):
                 for line in wrap('%d. %s' % (pi, self._qt(part)), size, 'T', CONTENT_W - 18):
                     self.need(18)
                     self.pdf.text(MARGIN_X + 16, self.y, size, 'T', line, INK)
@@ -229,22 +246,32 @@ class SchoolBook(Book):
             for si, section in enumerate(block.get('sections', []), 1):
                 letters = UI.get('section_letters', 'ABCDEFGH')
                 letter = letters[si - 1] if si <= len(letters) else str(si)
-                for qi, item in enumerate(section.get('items', []), 1):
+                stype = section.get('type')
+                try:
+                    start = int(section.get('start') or 1)   # sections can continue numbering (Q19..)
+                except (TypeError, ValueError):
+                    start = 1
+                for qi, item in enumerate(section.get('items', []), start):
                     if not isinstance(item, dict):
                         continue
-                    if section.get('type') == 'mcq':
+                    if stype == 'mcq':
                         idx = item.get('answer')
                         opts = item.get('options', [])
                         if isinstance(idx, int) and 0 <= idx < len(opts):
-                            out.append('%s%d. (%s) %s' % (letter, qi, 'abcd'[idx], str(opts[idx])[:70]))
-                    elif item.get('type') == 'ar':
+                            out.append('%s%d. (%s) %s' % (letter, qi, option_letter(idx), str(opts[idx])[:70]))
+                    elif stype == 'ar' or item.get('type') == 'ar':
                         idx = item.get('answer')
-                        out.append('%s%d. (%s) %s' % (letter, qi, 'abcd'[idx] if isinstance(idx, int) else '?',
+                        out.append('%s%d. (%s) %s' % (letter, qi, option_letter(idx) if isinstance(idx, int) else '?',
                                                       str(item.get('a', '')).replace('\n', ' - ')[:110]))
-                    elif item.get('type') == 'case':
-                        for pi, part in enumerate(item.get('parts', []), 1):
+                    elif stype == 'case' or item.get('type') == 'case':
+                        # case_parts() so `sub`-keyed sample papers also answer;
+                        # an item-level `a` still answers parts-less entries.
+                        parts = case_parts(item)
+                        for pi, part in enumerate(parts, 1):
                             if part.get('a'):
                                 out.append('%s%d(%d). %s' % (letter, qi, pi, str(part['a'])[:110]))
+                        if not parts and item.get('a'):
+                            out.append('%s%d. %s' % (letter, qi, str(item['a'])[:110]))
                     elif item.get('a'):
                         out.append('%s%d. %s' % (letter, qi, str(item['a'])))
         return out
@@ -542,7 +569,7 @@ def _build(manifest, out_path, page_map=None):
 
     b = SchoolBook(meta)
     LAST_BOOK = b
-    chapters = [json.load(open(p)) for p in manifest['chapters']]
+    chapters = [json.load(open(root_path(p), encoding='utf-8')) for p in manifest['chapters']]
     draw_book_cover(b, manifest.get('coverArt'), meta, len(chapters))
     if manifest.get('howToUse'):
         how_to_page(b, manifest['howToUse'], meta)
@@ -560,7 +587,8 @@ def _build(manifest, out_path, page_map=None):
 def build(manifest, out_path):
     use_modern_fonts()
     _, starts = _build(manifest, out_path)                       # pass 1: learn page numbers
-    chapters = [json.load(open(p)) for p in json.load(open(manifest))['chapters']]
+    chapters = [json.load(open(root_path(p), encoding='utf-8'))
+                for p in json.load(open(manifest))['chapters']]
     rows = [(c.get('chapterTitle', ''), starts[i]) for i, c in enumerate(chapters)]
     pages, _ = _build(manifest, out_path, rows)                  # pass 2: real page numbers
     return pages, rows

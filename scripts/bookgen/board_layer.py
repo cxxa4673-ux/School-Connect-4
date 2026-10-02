@@ -438,6 +438,8 @@ def main(argv):
                 continue
             data = json.load(open(man, encoding='utf-8'))
             for path in data.get('chapters', []):
+                # Repo-relative manifest paths resolve against ROOT, not cwd.
+                path = path if os.path.isabs(path) else os.path.join(ROOT, path)
                 slug = os.path.basename(path)[:-5]
                 ch = json.load(open(path, encoding='utf-8'))
                 if ch.get('board_layer'):          # already framed in an earlier run

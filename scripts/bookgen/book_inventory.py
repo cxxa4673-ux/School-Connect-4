@@ -53,7 +53,9 @@ def collect():
         chapters = []
         for p in data.get('chapters', []):
             try:
-                ch = json.load(open(p, encoding='utf-8'))
+                # Repo-relative manifest paths resolve against ROOT, not cwd —
+                # a silent `continue` here dropped whole books on any clone.
+                ch = json.load(open(p if os.path.isabs(p) else os.path.join(ROOT, p), encoding='utf-8'))
             except Exception:
                 continue
             title = ch.get('chapterTitle', os.path.basename(p))

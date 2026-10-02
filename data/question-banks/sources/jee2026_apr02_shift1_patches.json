@@ -1,0 +1,15 @@
+{
+ "_meta": {
+  "paper": "JEE Main 2026 (2 Apr, Shift 1)",
+  "note": "Corrections vs the ExamOven source transcription (github.com/Samkarya/online-exam-questions, file India/undergraduate/JEEMains/jeeMain_2026_02April_shift1.json). Q17: the source transcribed option (d) as $e^{2e}$, duplicating the correct option (c); the official NTA paper's option (d) is $e^{2^e}$. With the duplicate, a student picking the identical value at (d) scored -1 while (c) scored +4."
+ },
+ "17": {
+  "fix": {
+   "options": {
+    "d": "$e^{2^e}$"
+   }
+  },
+  "explanation": "### Concept\n**Differential Equations.** Identify the type first: variables separable, homogeneous ($y=vx$), linear $\\\\dfrac{dy}{dx}+Py=Q$ with integrating factor $e^{\\\\int P\\\\,dx}$, or exact/Bernoulli. Apply the given initial condition to fix the constant, then evaluate what is asked.\n\n### Solution\n1. Given $dy = y(2 + \\\\log_e x) dx$, separate variables:\n2. $\\\\int \\\\frac{dy}{y} = \\\\int (2 + \\\\ln x) dx$\n3. Integrating both sides:\n4. $\\\\ln y = 2x + (x \\\\ln x - x) + C = x + x \\\\ln x + C$\n5. The curve passes through $(1, e)$, so substitute $x = 1, y = e$:\n6. $\\\\ln e = 1 + 1 \\\\ln 1 + C \\\\implies 1 = 1 + 0 + C \\\\implies C = 0$. So the curve is $\\\\ln y = x + x \\\\ln x = x(1 + \\\\ln x)$, i.e. $y = x^x \\\\cdot e^x$.\n7. To find $f(e)$, substitute $x = e$:\n8. $\\\\ln y = e(1 + \\\\ln e) = e(1 + 1) = 2e$.\n9. Exponentiating gives $y = e^{2e}$.\n\n**Final answer:** (c) $e^{2e}$",
+  "tags": ["text_corrected"]
+ }
+}
