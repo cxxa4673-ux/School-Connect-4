@@ -249,6 +249,12 @@
       window.addEventListener('unhandledrejection', function (e) {
         if (appHasMounted()) return; // post-mount rejections are handled in-app
         var m = e && e.reason && (e.reason.message || e.reason);
+        var str = String(m || '');
+        // Ignore non-fatal background noise (WebSocket disconnects, network blips, aborts, cache warmups)
+        if (/websocket|failed to fetch|networkerror|aborterror|load failed|sw\.js|indexeddb/i.test(str)) {
+          console.warn('[boot] Non-fatal background rejection ignored during boot:', str);
+          return;
+        }
         if (m) showFatal('Promise: ' + m);
       });
     </script>
