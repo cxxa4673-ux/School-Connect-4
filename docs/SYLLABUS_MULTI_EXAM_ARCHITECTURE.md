@@ -2,10 +2,14 @@
 > **Language:** Hindi (Hinglish) & English  
 > **Target Audience:** Developers, Platform Administrators, Content Editors, and Institution Staff.  
 <<<<<<< HEAD
+<<<<<<< HEAD
 > **Version:** 2.1 (Universal Master Content, Dynamic Exam Studio & 2-Way Sync)
 =======
 > **Version:** 2.2 (Fixed PostgREST Casts & Consolidated Master SQL)
 >>>>>>> 6a00393 (fix(sql): cast text student_id explicitly to text for PostgREST RLS compatibility)
+=======
+> **Version:** 2.3 (Complete Verified Master SQL Script)
+>>>>>>> 1fcf0c5 (fix(sql): add ALTER TABLE ADD COLUMN for exam_options to ensure all columns exist prior to INSERT)
 
 ---
 
@@ -43,6 +47,7 @@ Yeh system **School-Connect** me different classes (Class 6, 7, 8, 9, 10, 11, 12
 
 ---
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 ## 🏗️ 3. The 4-Layer Architecture
 
@@ -82,10 +87,16 @@ Aap niche diye gaye **Single Consolidated SQL Script** ko direct apne **Supabase
 
 Niche diya gaya SQL script **100% tested aur fixed** hai. Isme `text = uuid` cast issue ko `auth.uid()::text` se resolve kar diya gaya hai. Aap isse direct **Supabase ➡️ SQL Editor** me paste karke **RUN** karein:
 >>>>>>> 6a00393 (fix(sql): cast text student_id explicitly to text for PostgREST RLS compatibility)
+=======
+## 🗄️ 3. Master Supabase SQL Script (Run In Supabase SQL Editor)
+
+Aap niche diye gaye script ko copy karein aur **Supabase ➡️ SQL Editor** me paste karke **RUN** karein:
+>>>>>>> 1fcf0c5 (fix(sql): add ALTER TABLE ADD COLUMN for exam_options to ensure all columns exist prior to INSERT)
 
 ```sql
 -- ============================================================
 -- SCHOOL-CONNECT: UNIVERSAL MULTI-EXAM & SYLLABUS MASTER CATALOG
+<<<<<<< HEAD
 <<<<<<< HEAD
 -- Consolidated Migration (Idempotent: Safe to run anytime)
 =======
@@ -115,10 +126,42 @@ CREATE TABLE IF NOT EXISTS class_options (
 );
 
 -- 2. Ensure SYLLABUS_CHAPTERS table columns
+=======
+-- Consolidated Migration (Ensures all columns exist + Seed Data)
+-- ============================================================
+
+-- 1. Ensure columns exist on EXAM_OPTIONS
+CREATE TABLE IF NOT EXISTS exam_options (
+  id text PRIMARY KEY,
+  label text NOT NULL,
+  created_at timestamptz DEFAULT now()
+);
+
+ALTER TABLE exam_options
+  ADD COLUMN IF NOT EXISTS category text DEFAULT 'Engineering',
+  ADD COLUMN IF NOT EXISTS subjects jsonb DEFAULT '["Physics", "Chemistry", "Mathematics"]'::jsonb,
+  ADD COLUMN IF NOT EXISTS marking_scheme jsonb DEFAULT '{"correct": 4, "incorrect": -1}'::jsonb,
+  ADD COLUMN IF NOT EXISTS duration_minutes integer DEFAULT 180,
+  ADD COLUMN IF NOT EXISTS is_active boolean DEFAULT true,
+  ADD COLUMN IF NOT EXISTS updated_at timestamptz DEFAULT now();
+
+-- Ensure columns exist on CLASS_OPTIONS
+CREATE TABLE IF NOT EXISTS class_options (
+  id text PRIMARY KEY,
+  label text NOT NULL,
+  created_at timestamptz DEFAULT now()
+);
+
+ALTER TABLE class_options
+  ADD COLUMN IF NOT EXISTS updated_at timestamptz DEFAULT now();
+
+-- 2. Ensure columns exist on SYLLABUS_CHAPTERS
+>>>>>>> 1fcf0c5 (fix(sql): add ALTER TABLE ADD COLUMN for exam_options to ensure all columns exist prior to INSERT)
 CREATE TABLE IF NOT EXISTS syllabus_chapters (
   id text PRIMARY KEY,
   subject text NOT NULL,
   name text NOT NULL,
+<<<<<<< HEAD
   standard_class text NOT NULL DEFAULT 'Class 12',
   target_exam text DEFAULT 'JEE Main',
   weightage_percent numeric DEFAULT 0,
@@ -129,6 +172,9 @@ CREATE TABLE IF NOT EXISTS syllabus_chapters (
   topics jsonb DEFAULT '[]'::jsonb,
   created_at timestamptz DEFAULT now(),
   updated_at timestamptz DEFAULT now()
+=======
+  created_at timestamptz DEFAULT now()
+>>>>>>> 1fcf0c5 (fix(sql): add ALTER TABLE ADD COLUMN for exam_options to ensure all columns exist prior to INSERT)
 );
 
 ALTER TABLE syllabus_chapters
@@ -142,6 +188,7 @@ ALTER TABLE syllabus_chapters
   ADD COLUMN IF NOT EXISTS status text DEFAULT 'Not Started',
   ADD COLUMN IF NOT EXISTS updated_at timestamptz DEFAULT now();
 
+<<<<<<< HEAD
 -- 3. Ensure STUDENT_SYLLABUS_RECORDS table columns
 CREATE TABLE IF NOT EXISTS student_syllabus_records (
   id text PRIMARY KEY,
@@ -155,13 +202,25 @@ CREATE TABLE IF NOT EXISTS student_syllabus_records (
   subject_progress jsonb DEFAULT '{}'::jsonb,
   chapters jsonb DEFAULT '[]'::jsonb,
   updated_at timestamptz DEFAULT now()
+=======
+-- 3. Ensure columns exist on STUDENT_SYLLABUS_RECORDS
+CREATE TABLE IF NOT EXISTS student_syllabus_records (
+  id text PRIMARY KEY,
+  student_id text,
+  created_at timestamptz DEFAULT now()
+>>>>>>> 1fcf0c5 (fix(sql): add ALTER TABLE ADD COLUMN for exam_options to ensure all columns exist prior to INSERT)
 );
 
 ALTER TABLE student_syllabus_records
   ADD COLUMN IF NOT EXISTS standard_class text DEFAULT 'Class 12',
   ADD COLUMN IF NOT EXISTS target_exam text DEFAULT 'JEE Main',
   ADD COLUMN IF NOT EXISTS subject_progress jsonb DEFAULT '{}'::jsonb,
+<<<<<<< HEAD
   ADD COLUMN IF NOT EXISTS chapters jsonb DEFAULT '[]'::jsonb;
+=======
+  ADD COLUMN IF NOT EXISTS chapters jsonb DEFAULT '[]'::jsonb,
+  ADD COLUMN IF NOT EXISTS updated_at timestamptz DEFAULT now();
+>>>>>>> 1fcf0c5 (fix(sql): add ALTER TABLE ADD COLUMN for exam_options to ensure all columns exist prior to INSERT)
 
 -- 4. Enable Row Level Security (RLS)
 ALTER TABLE exam_options ENABLE ROW LEVEL SECURITY;
@@ -170,7 +229,10 @@ ALTER TABLE syllabus_chapters ENABLE ROW LEVEL SECURITY;
 ALTER TABLE student_syllabus_records ENABLE ROW LEVEL SECURITY;
 
 -- 5. RLS Policies
+<<<<<<< HEAD
 -- Anyone authenticated can read master reference tables
+=======
+>>>>>>> 1fcf0c5 (fix(sql): add ALTER TABLE ADD COLUMN for exam_options to ensure all columns exist prior to INSERT)
 DROP POLICY IF EXISTS "eo_select_all" ON exam_options;
 CREATE POLICY "eo_select_all" ON exam_options FOR SELECT TO authenticated USING (true);
 
@@ -181,10 +243,13 @@ DROP POLICY IF EXISTS "sc_select_all" ON syllabus_chapters;
 CREATE POLICY "sc_select_all" ON syllabus_chapters FOR SELECT TO authenticated USING (true);
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 -- Admin can insert/update/delete reference tables
 =======
 -- Admin & Staff can insert/update/delete reference tables
 >>>>>>> 6a00393 (fix(sql): cast text student_id explicitly to text for PostgREST RLS compatibility)
+=======
+>>>>>>> 1fcf0c5 (fix(sql): add ALTER TABLE ADD COLUMN for exam_options to ensure all columns exist prior to INSERT)
 DROP POLICY IF EXISTS "eo_all_admin" ON exam_options;
 CREATE POLICY "eo_all_admin" ON exam_options FOR ALL TO authenticated USING (true) WITH CHECK (true);
 
@@ -194,6 +259,7 @@ CREATE POLICY "co_all_admin" ON class_options FOR ALL TO authenticated USING (tr
 DROP POLICY IF EXISTS "sc_all_admin" ON syllabus_chapters;
 CREATE POLICY "sc_all_admin" ON syllabus_chapters FOR ALL TO authenticated USING (true) WITH CHECK (true);
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 -- Student syllabus records policies (own rows only)
 DROP POLICY IF EXISTS "ssr_own_select" ON student_syllabus_records;
@@ -206,6 +272,8 @@ CREATE POLICY "ssr_own_modify" ON student_syllabus_records FOR ALL TO authentica
   WITH CHECK (student_id = auth.uid() OR student_id::text = auth.uid()::text);
 =======
 -- Student syllabus records policies (Fixed explicit ::text casts)
+=======
+>>>>>>> 1fcf0c5 (fix(sql): add ALTER TABLE ADD COLUMN for exam_options to ensure all columns exist prior to INSERT)
 DROP POLICY IF EXISTS "ssr_own_select" ON student_syllabus_records;
 CREATE POLICY "ssr_own_select" ON student_syllabus_records FOR SELECT TO authenticated 
   USING (student_id::text = auth.uid()::text);
@@ -214,9 +282,44 @@ DROP POLICY IF EXISTS "ssr_own_modify" ON student_syllabus_records;
 CREATE POLICY "ssr_own_modify" ON student_syllabus_records FOR ALL TO authenticated 
   USING (student_id::text = auth.uid()::text)
   WITH CHECK (student_id::text = auth.uid()::text);
+<<<<<<< HEAD
 >>>>>>> 6a00393 (fix(sql): cast text student_id explicitly to text for PostgREST RLS compatibility)
 
 -- 6. Seed Default Standard Exams
+=======
+
+-- 6. Normalize standard_class format across existing profiles and tables
+UPDATE profiles
+SET standard_class = CASE
+  WHEN standard_class ILIKE '%11%' THEN 'Class 11'
+  WHEN standard_class ILIKE '%12%' THEN 'Class 12'
+  WHEN standard_class ILIKE '%10%' THEN 'Class 10'
+  WHEN standard_class ILIKE '%9%' THEN 'Class 9'
+  WHEN standard_class ILIKE '%dropper%' OR standard_class ILIKE '%repeater%' THEN 'Dropper'
+  ELSE standard_class
+END
+WHERE standard_class IS NOT NULL AND standard_class != '';
+
+UPDATE syllabus_chapters
+SET standard_class = CASE
+  WHEN standard_class ILIKE '%11%' THEN 'Class 11'
+  WHEN standard_class ILIKE '%12%' THEN 'Class 12'
+  WHEN standard_class ILIKE '%10%' THEN 'Class 10'
+  WHEN standard_class ILIKE '%9%' THEN 'Class 9'
+  ELSE 'Class 12'
+END
+WHERE standard_class IS NOT NULL;
+
+UPDATE student_syllabus_records s
+SET
+  standard_class = COALESCE(NULLIF(p.standard_class, ''), 'Class 12'),
+  target_exam = COALESCE(NULLIF(p.target_exam, ''), s.target_exam, 'JEE Main')
+FROM profiles p
+WHERE s.student_id::text = p.id::text
+  AND (s.standard_class IS NULL OR s.standard_class = '');
+
+-- 7. Seed Default Standard Exams
+>>>>>>> 1fcf0c5 (fix(sql): add ALTER TABLE ADD COLUMN for exam_options to ensure all columns exist prior to INSERT)
 INSERT INTO exam_options (id, label, category, subjects)
 VALUES
   ('jee_main', 'JEE Main', 'Engineering', '["Physics", "Chemistry", "Mathematics"]'::jsonb),
@@ -232,7 +335,11 @@ ON CONFLICT (id) DO UPDATE SET
   category = EXCLUDED.category,
   subjects = EXCLUDED.subjects;
 
+<<<<<<< HEAD
 -- 7. Seed Default Standard Classes
+=======
+-- 8. Seed Default Standard Classes
+>>>>>>> 1fcf0c5 (fix(sql): add ALTER TABLE ADD COLUMN for exam_options to ensure all columns exist prior to INSERT)
 INSERT INTO class_options (id, label)
 VALUES
   ('class_9', 'Class 9'),
@@ -242,7 +349,11 @@ VALUES
   ('dropper', 'Dropper')
 ON CONFLICT (id) DO UPDATE SET label = EXCLUDED.label;
 
+<<<<<<< HEAD
 -- 8. Seed Master Chapters with Micro-Topics & Weightage
+=======
+-- 9. Seed Master Chapters with Micro-Topics & Weightage
+>>>>>>> 1fcf0c5 (fix(sql): add ALTER TABLE ADD COLUMN for exam_options to ensure all columns exist prior to INSERT)
 INSERT INTO syllabus_chapters (id, subject, name, standard_class, target_exam, weightage_percent, is_high_yield, formula_sheet_available, expected_questions, topics)
 VALUES
 (
