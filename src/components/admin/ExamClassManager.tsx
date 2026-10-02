@@ -34,7 +34,7 @@ const PRESET_EXAMS = [
 ];
 
 export const ExamClassManager: React.FC = () => {
-  const { exams, classes, addExam, removeExam, addClass, removeClass } = useApp();
+  const { exams, classes, addExam, removeExam, addClass, removeClass, canManageCatalog } = useApp();
 
   const [examInput, setExamInput] = useState('');
   const [classInput, setClassInput] = useState('');
@@ -69,7 +69,11 @@ export const ExamClassManager: React.FC = () => {
       flash(false, `"${value}" is already in the list.`);
       return;
     }
-    addExam(value);
+    const res = addExam(value);
+    if (!res.ok) {
+      flash(false, res.message || `Could not add "${value}".`);
+      return;
+    }
     setExamInput('');
     flash(true, `Exam "${value}" added and synced to database.`);
   };
@@ -88,20 +92,29 @@ export const ExamClassManager: React.FC = () => {
       flash(false, `"${value}" is already in the list.`);
       return;
     }
-    addClass(value);
+    const res = addClass(value);
+    if (!res.ok) {
+      flash(false, res.message || `Could not add "${value}".`);
+      return;
+    }
     setClassInput('');
     flash(true, `Class "${value}" added and synced to database.`);
   };
 
   const confirmRemove = () => {
     if (!pending) return;
-    if (pending.kind === 'exam') {
-      removeExam(pending.value);
-      flash(true, `Exam "${pending.value}" removed from database and code.`);
-    } else {
-      removeClass(pending.value);
-      flash(true, `Class "${pending.value}" removed from database and code.`);
+    const res = pending.kind === 'exam' ? removeExam(pending.value) : removeClass(pending.value);
+    if (!res.ok) {
+      flash(false, res.message || `Could not remove "${pending.value}".`);
+      setPending(null);
+      return;
     }
+    flash(
+      true,
+      pending.kind === 'exam'
+        ? `Exam "${pending.value}" removed from database and code.`
+        : `Class "${pending.value}" removed from database and code.`
+    );
     setPending(null);
   };
 
@@ -115,6 +128,16 @@ export const ExamClassManager: React.FC = () => {
           Add or remove the exams and classes available across the platform. Changes persist in Supabase and sync instantly to all student and teacher dropdowns.
         </p>
       </div>
+
+      {!canManageCatalog && (
+        <div
+          role="status"
+          className="py-2.5 px-3 rounded-lg text-xs border bg-amber-500/10 border-amber-500/40 text-amber-200"
+        >
+          You are signed in without catalog rights, so adding or removing here would do nothing. Sign in as the
+          institution admin (or the platform-admin email) to edit the shared exam and class lists.
+        </div>
+      )}
 
       {msg && (
         <div
@@ -169,7 +192,7 @@ export const ExamClassManager: React.FC = () => {
                 variant="ghost"
                 key={p.name}
                 type="button"
-                disabled={exists}
+                disabled={exists || !canManageCatalog}
                 onClick={() => submitExam(p.name)}
                 className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 border ${
                   exists

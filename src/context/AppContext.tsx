@@ -227,6 +227,9 @@ export type DeleteVerification =
   | { kind: 'password'; password: string }
   | { kind: 'otp'; channel: 'email' | 'phone'; contact: string; code: string };
 
+/** Outcome of an exam/class catalog write (add or remove). */
+export type CatalogWriteResult = { ok: boolean; message?: string };
+
 interface AppContextType {
   // Navigation & View
   currentView: AppView;
@@ -471,10 +474,17 @@ interface AppContextType {
   /** Admin-configured exams PLUS every exam that actually has questions or published papers. Derived — new content exams appear everywhere automatically. */
   availableExams: ExamType[];
   classes: string[];
-  addExam: (exam: string) => void;
-  removeExam: (exam: string) => void;
-  addClass: (cls: string) => void;
-  removeClass: (cls: string) => void;
+  /**
+   * Catalog writes report their outcome instead of failing silently: the
+   * caller can show the real reason (not permitted / duplicate / empty)
+   * rather than a fake "added" toast.
+   */
+  addExam: (exam: string) => CatalogWriteResult;
+  removeExam: (exam: string) => CatalogWriteResult;
+  addClass: (cls: string) => CatalogWriteResult;
+  removeClass: (cls: string) => CatalogWriteResult;
+  /** True when this account may edit the shared exam/class catalog. */
+  canManageCatalog: boolean;
 
   // Syllabus Tracker & Student Records
   syllabus: SyllabusChapter[];
@@ -1185,37 +1195,66 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     mergeCatalogWithDefaults(loadLocal<string[]>('classes', DEFAULT_CLASSES), DEFAULT_CLASSES)
   );
 
-  const addExam = (exam: string) => {
+  /**
+   * Who may edit the shared exam/class catalog.
+   *
+   * BUGFIX: this used to be `role === 'institution_admin'` only. The Platform
+   * Admin Console ("Curriculum & Exams" tab) runs on an ORDINARY account whose
+   * capability comes from PLATFORM_ADMIN_EMAIL(S), not from the role — so
+   * every "Add Exam" / "Add Class" click there returned early and did nothing
+   * while the panel still flashed "added and synced". Both admin kinds are
+   * allowed now, and refusals are reported instead of swallowed.
+   */
+  const canManageCatalog = currentUser.role === 'institution_admin' || platformAdmin;
+
+  const DENIED: CatalogWriteResult = {
+    ok: false,
+    message: 'Only an institution admin or the platform admin can change the shared exam/class catalog.',
+  };
+
+  const addExam = (exam: string): CatalogWriteResult => {
     const trimmed = exam.trim();
-    if (!trimmed) return;
-    if (currentUser.role !== 'institution_admin') return;
-    setExams((prev) => (prev.includes(trimmed as ExamType) ? prev : [...prev, trimmed as ExamType]));
+    if (!trimmed) return { ok: false, message: 'Type an exam name first.' };
+    if (!canManageCatalog) return DENIED;
+    if (exams.some((e) => e.toLowerCase() === trimmed.toLowerCase()))
+      return { ok: false, message: `"${trimmed}" is already in the list.` };
+    setExams((prev) =>
+      prev.some((e) => e.toLowerCase() === trimmed.toLowerCase()) ? prev : [...prev, trimmed as ExamType]
+    );
     const examId = trimmed.toLowerCase().replace(/[^a-z0-9]+/g, '_');
     upsertCollection('exams', [{ id: examId, label: trimmed }]);
     logAdminAction('add_exam', 'exam_options', trimmed, undefined, { label: trimmed }, currentUser.id, currentUser.role);
+    return { ok: true };
   };
-  const removeExam = (exam: string) => {
-    if (currentUser.role !== 'institution_admin') return;
+  const removeExam = (exam: string): CatalogWriteResult => {
+    if (!canManageCatalog) return DENIED;
     setExams((prev) => prev.filter((e) => e !== exam));
     const examId = exam.toLowerCase().replace(/[^a-z0-9]+/g, '_');
     void deleteRow('exams', examId);
     logAdminAction('remove_exam', 'exam_options', exam, { label: exam }, undefined, currentUser.id, currentUser.role);
+    return { ok: true };
   };
-  const addClass = (cls: string) => {
+  const addClass = (cls: string): CatalogWriteResult => {
     const trimmed = cls.trim();
-    if (!trimmed) return;
-    if (currentUser.role !== 'institution_admin') return;
-    setClasses((prev) => (prev.includes(trimmed) ? prev : [...prev, trimmed]));
+    if (!trimmed) return { ok: false, message: 'Type a class name first.' };
+    if (!canManageCatalog) return DENIED;
+    if (classes.some((c) => c.toLowerCase() === trimmed.toLowerCase()))
+      return { ok: false, message: `"${trimmed}" is already in the list.` };
+    setClasses((prev) =>
+      prev.some((c) => c.toLowerCase() === trimmed.toLowerCase()) ? prev : [...prev, trimmed]
+    );
     const classId = trimmed.toLowerCase().replace(/[^a-z0-9]+/g, '_');
     upsertCollection('classes', [{ id: classId, label: trimmed }]);
     logAdminAction('add_class', 'class_options', trimmed, undefined, { label: trimmed }, currentUser.id, currentUser.role);
+    return { ok: true };
   };
-  const removeClass = (cls: string) => {
-    if (currentUser.role !== 'institution_admin') return;
+  const removeClass = (cls: string): CatalogWriteResult => {
+    if (!canManageCatalog) return DENIED;
     setClasses((prev) => prev.filter((c) => c !== cls));
     const classId = cls.toLowerCase().replace(/[^a-z0-9]+/g, '_');
     void deleteRow('classes', classId);
     logAdminAction('remove_class', 'class_options', cls, { label: cls }, undefined, currentUser.id, currentUser.role);
+    return { ok: true };
   };
 
   // 3-Line Hamburger Menu Sidebar Toggle
@@ -7474,6 +7513,7 @@ id: uniqueLocalId('msg_ai'),
         availableExams,
         classes,
         addExam,
+        canManageCatalog,
         removeExam,
         addClass,
         removeClass,
