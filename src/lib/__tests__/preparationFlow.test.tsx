@@ -400,6 +400,50 @@ describe("connected preparation workflows", () => {
     fireEvent.click(screen.getByText("Continue preparation"));
     expect(state.setCurrentView).toHaveBeenCalledWith("test-series");
   });
+  it("Classroom Tests: filters ek hi row me hain aur test ka data 4 rect stat boxes me aata hai", () => {
+    // User report (2026-10-02): "Test category" aur "Attempt status" alag-alag
+    // poori rows le rahe the aur test ki details ek lambi dot-line thi jisme
+    // text box se bahar nikal jata tha. Fix pin karta hai:
+    state.tests = [
+      {
+        id: "t1",
+        targetExam: "JEE Main",
+        testType: "Topic Test",
+        questions: [question],
+        title: "Lens drill",
+        durationMinutes: 20,
+        totalMarks: 4,
+        instructions: [],
+      },
+    ];
+    mount(<StructuredSeries />);
+
+    // Dono filters EK HI grid row me hain (2 columns) — do alag full-width rows nahi.
+    const catLabel = screen.getByText("Test category", { exact: false });
+    const statusLabel = screen.getByText("Attempt status", { exact: false });
+    const catRow = catLabel.closest("div");
+    expect(catRow, "filters ka common parent").toBeTruthy();
+    expect(catRow!.className).toContain("grid");
+    expect(catRow!.className).toContain("sm:grid-cols-2");
+    expect(statusLabel.closest("div")).toBe(catRow);
+
+    // Test kholne par 4 stat boxes dikhte hain — Category / Time / Marks / Questions.
+    fireEvent.click(screen.getByText("Lens drill"));
+    expect(screen.getAllByText("Category").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("Time").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("Marks").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("Questions").length).toBeGreaterThan(0);
+    // Values bhi unhi boxes me (dot-separated lambi line ke bajaye) — filter
+    // ke <option> me wahi text ho sakta hai, isliye allBy se count check karo.
+    expect(screen.getAllByText("Topic Test").length).toBeGreaterThanOrEqual(2);
+    expect(screen.getByText("20m")).toBeTruthy();
+    expect(screen.getAllByText("4").length).toBeGreaterThan(0);
+    // Stat grid: mobile par 2×2, sm+ par ek row me 4 boxes.
+    const statGrid = screen.getByText("Category").closest("div")!.parentElement!;
+    expect(statGrid.className).toContain("grid-cols-2");
+    expect(statGrid.className).toContain("sm:grid-cols-4");
+  });
+
   it("groups actual series metadata without making up papers", () => {
     state.tests = [
       {
