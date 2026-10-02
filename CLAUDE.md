@@ -143,7 +143,11 @@ npm start        # serve production build
 - `Cache-Control: no-store` on `/api/*`.
 - Global `ErrorBoundary` prevents blank white screens.
 
-See `docs/ARCHITECTURE.md`, `docs/INFRASTRUCTURE.md`, and `SECURITY.md` for depth.
+See `docs/ARCHITECTURE.md`, `docs/INFRASTRUCTURE.md`, `SECURITY.md`, `docs/AI_DEVELOPMENT_WORKFLOW.md`, `docs/AI_CHANGE_TEMPLATE.md`, and `docs/PROJECT_ACCEPTANCE_CRITERIA.md` for depth. The workflow document defines the 16-phase review-safe process for AI-assisted changes; use the change template and project acceptance criteria before implementing a feature or fix.
+
+## Mandatory instruction for every AI coding agent
+
+Any AI that writes or edits code in this repository MUST treat the 16-phase workflow as a required engineering process, not optional advice. Before editing, inspect the relevant architecture, contracts, roles, services, schema, security rules, and tests. Implement the smallest complete change, preserve existing behavior and public contracts, and do not rewrite working code without a concrete requirement. After editing, run the relevant tests, type-check, build, security/schema checks, and a clean diff review. Add regression coverage for changed behavior, report every skipped or environment-blocked check honestly, and never claim a line-by-line review or production verification that was not actually performed. Never expose secrets, bypass service boundaries, weaken permissions/RLS, force dependency updates, or leave unrelated/generated changes in the diff.
 
 ---
 
