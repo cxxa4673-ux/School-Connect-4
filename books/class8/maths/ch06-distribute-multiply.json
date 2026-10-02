@@ -15,6 +15,232 @@
    "text": "Baantne par bhi badhta hai - kheti, kaam aur paisa!"
   },
   {
+   "type": "h2",
+   "text": "1. Baantne ka niyam - distributive law",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Jab ek sankhya do sankhyaon ke jod par guna hoti hai, to woh har ek par alag-alag guna ho jaati hai - isi ko \"distributive law\" kehte hain: a x (b + c) = a x b + a x c. Jaise 7 x 23 = 7 x (20 + 3) = 140 + 21 = 161. Yeh niyam ghatane par bhi chalta hai: a x (b - c) = a x b - a x c. Isi niyam se bade guna aasani se, dimaag me, kiye ja sakte hain.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Roop",
+    "Matlab",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "a(b + c)",
+     "Dono par guna",
+     "5 x 34 = 5 x 30 + 5 x 4 = 170"
+    ],
+    [
+     "a(b - c)",
+     "Ghatane par bhi",
+     "9 x 98 = 9 x 100 - 9 x 2 = 882"
+    ],
+    [
+     "(a + b)(c + d)",
+     "Chaar gunayab",
+     "(x+2)(x+3) = x^2 + 5x + 6"
+    ],
+    [
+     "(a + b)^2",
+     "Identity",
+     "a^2 + 2ab + b^2"
+    ],
+    [
+     "(a + b)(a - b)",
+     "Identity",
+     "a^2 - b^2"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Algebra me guna - bracket kholna",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Algebra me \"2x(x + 3)\" ka matlab hai 2x har pad se guna hoga: 2x x x + 2x x 3 = 2x^2 + 6x. Do bracket: (x + 2)(x + 3) me pehle bracket ke har pad ko doosre ke har pad se guna karo - x x x + x x 3 + 2 x x + 2 x 3 = x^2 + 3x + 2x + 6 = x^2 + 5x + 6. Isi tarah (a + b)(a - b) = a^2 - b^2 - yahi \"difference of squares\" hai.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Sankhyatmak prashn",
+   "lines": [
+    [
+     "Sawaal: (x + 4)(x + 5) ko expand karo.",
+     ""
+    ],
+    [
+     "(1) Pehla pad: x x x = x^2.",
+     ""
+    ],
+    [
+     "(2) Bahari guna: x x 5 = 5x.",
+     ""
+    ],
+    [
+     "(3) Andar guna: 4 x x = 4x.",
+     ""
+    ],
+    [
+     "(4) Aakhri: 4 x 5 = 20.",
+     ""
+    ],
+    [
+     "(5) Jod: x^2 + 5x + 4x + 20 = x^2 + 9x + 20. Jaanch: x = 1 rakho - (1+4)(1+5) = 5 x 6 = 30; doosri taraf 1 + 9 + 20 = 30 - sahi.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Identity aur unke upyog",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Teen sarvalikaran (identities) sabse zyada kaam aate hain: (a + b)^2 = a^2 + 2ab + b^2; (a - b)^2 = a^2 - 2ab + b^2; (a + b)(a - b) = a^2 - b^2. Inse bade hisaab turant hote hain: 102^2 = (100 + 2)^2 = 10000 + 400 + 4 = 10404. 99 x 101 = (100 - 1)(100 + 1) = 10000 - 1 = 9999. Pariksha me \"guna karo bina seedha\" wale sawaal inhi par aate hain.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Guna",
+    "Tod kar likho",
+    "Jawab"
+   ],
+   "rows": [
+    [
+     "102^2",
+     "(100 + 2)^2",
+     "10404"
+    ],
+    [
+     "98^2",
+     "(100 - 2)^2",
+     "9604"
+    ],
+    [
+     "99 x 101",
+     "(100 - 1)(100 + 1)",
+     "9999"
+    ],
+    [
+     "103 x 97",
+     "(100 + 3)(100 - 3)",
+     "9991"
+    ],
+    [
+     "(x + 7)^2",
+     "x^2 + 14x + 49",
+     "identity"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: 103 x 107 ko identity se nikaalo.",
+     ""
+    ],
+    [
+     "(1) 103 = 100 + 3 aur 107 = 100 + 7 likho.",
+     ""
+    ],
+    [
+     "(2) (100 + 3)(100 + 7) me x = 100 maano to form (x + a)(x + b) = x^2 + (a + b)x + ab hai.",
+     ""
+    ],
+    [
+     "(3) Yahan x^2 = 10000, (a + b)x = 10 x 100 = 1000, ab = 3 x 7 = 21.",
+     ""
+    ],
+    [
+     "(4) Jod: 10000 + 1000 + 21 = 11021.",
+     ""
+    ],
+    [
+     "(5) Jaanch: seedha guna karke dekho - 103 x 107 = 11021 - sahi.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: (x + 3)^2 ko x^2 + 9 likh dena - beech ka pad 2ab bhoolna. (x + 3)^2 = x^2 + 6x + 9. Isliye har identity me beech ka 2ab likhna kabhi na bhoolo."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: distributive law sirf ganit me nahi - rozana bhi chalta hai: \"2 tofe, har tofe me 3 kitab aur 2 pen\" = 2 x (3 + 2) = 10 cheezein. Aur computer me bhi yeh niyam kaam aata hai - jaise 1024 ko 1000 + 24 tod kar hisaab karna."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "a(b + c) ka formula likho.   (Uttar: a x b + a x c.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "(a + b)(a - b) ka parinam?   (Uttar: a^2 - b^2.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Dimaag se guna",
+   "text": "Inhe identity se karo: 101^2, 99^2, 51 x 49. Neeche likho: kaunse sabse aasan lage.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Kuch cheezein baantne par badhti hain: beej bone par ek beej se sau daane, padhai baantne par gyaan badhta hai.",
+    "Rasayanik abhikriya me bhi guna hota hai - cell ka baar-baar bantna (mitosis).",
+    "Arthashastra me nivesh (investment) baant-baant kar badhta hai - chhoti bachat se bada fund.",
+    "Ganit me \"distributive law\": a x (b + c) = a x b + a x c - baantne ka niyam.",
+    "Jaivik janan (reproduction) me ek jeev se kaee jeev bante hain.",
+    "Simple interest: SI = (P x R x T)/100; chakravriddhi byaaj (compound interest) me paisa tezi se badhta hai."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -35,14 +261,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Kuch cheezein baantne par badhti hain: beej bone par ek beej se sau daane, padhai baantne par gyaan badhta hai."
-  },
-  {
-   "type": "p",
-   "text": "Rasayanik abhikriya me bhi guna hota hai - cell ka baar-baar bantna (mitosis)."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -57,22 +275,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Arthashastra me nivesh (investment) baant-baant kar badhta hai - chhoti bachat se bada fund."
-  },
-  {
-   "type": "p",
-   "text": "Ganit me \"distributive law\": a x (b + c) = a x b + a x c - baantne ka niyam."
-  },
-  {
-   "type": "p",
-   "text": "Jaivik janan (reproduction) me ek jeev se kaee jeev bante hain."
-  },
-  {
-   "type": "p",
-   "text": "Simple interest: SI = (P x R x T)/100; chakravriddhi byaaj (compound interest) me paisa tezi se badhta hai."
   },
   {
    "type": "table",
@@ -189,6 +391,68 @@
        "a": "SI = 120; CI lagbhag 129.86."
       }
      ]
+    },
+    {
+     "name": "Exercise (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "(x + 6)(x + 2) expand karo.",
+       "a": "x^2 + 8x + 12."
+      },
+      {
+       "q": "(x - 5)^2 likho.",
+       "a": "x^2 - 10x + 25."
+      },
+      {
+       "q": "99^2 identity se nikaalo.",
+       "a": "(100 - 1)^2 = 10000 - 200 + 1 = 9801."
+      },
+      {
+       "q": "3x(2x + 5) ko expand karo.",
+       "a": "6x^2 + 15x."
+      },
+      {
+       "q": "(a + b)^2 me beech ka pad kya hai?",
+       "a": "2ab."
+      },
+      {
+       "q": "7 x 106 ko distributive law se karo.",
+       "a": "7 x 100 + 7 x 6 = 700 + 42 = 742."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas",
+     "type": "extra",
+     "items": [
+      {
+       "q": "(x + 1)(x - 1) ka jawab?",
+       "a": "x^2 - 1."
+      },
+      {
+       "q": "105 x 95 ko identity se karo.",
+       "a": "(100 + 5)(100 - 5) = 10000 - 25 = 9975."
+      },
+      {
+       "q": "2(x + 3) + 5(x + 1) simplify karo.",
+       "a": "2x + 6 + 5x + 5 = 7x + 11."
+      },
+      {
+       "q": "Kya (x + 2)^2 = x^2 + 4?",
+       "a": "Nahi - x^2 + 4x + 4 hota hai."
+      },
+      {
+       "q": "Identity ka ek rozana udaharan likho.",
+       "a": "2 thaile x (3 + 2) cheezein = 10 cheezein."
+      },
+      {
+       "q": "Ek line: identity ka faayda?",
+       "a": "Bada guna chhote-kadam me - galti kam, speed zyada."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -198,5 +462,15 @@
    "title": "Yaad rakho",
    "text": "Baantne se badhne wali cheezein - beej, gyaan aur bachat."
   }
- ]
+ ],
+ "deep_points": [
+  "Kuch cheezein baantne par badhti hain: beej bone par ek beej se sau daane, padhai baantne par gyaan badhta hai.",
+  "Rasayanik abhikriya me bhi guna hota hai - cell ka baar-baar bantna (mitosis).",
+  "Arthashastra me nivesh (investment) baant-baant kar badhta hai - chhoti bachat se bada fund.",
+  "Ganit me \"distributive law\": a x (b + c) = a x b + a x c - baantne ka niyam.",
+  "Jaivik janan (reproduction) me ek jeev se kaee jeev bante hain.",
+  "Simple interest: SI = (P x R x T)/100; chakravriddhi byaaj (compound interest) me paisa tezi se badhta hai."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

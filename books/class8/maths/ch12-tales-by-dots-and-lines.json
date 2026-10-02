@@ -15,6 +15,232 @@
    "text": "Data ki kahani - dot plot, mean aur graph!"
   },
   {
+   "type": "h2",
+   "text": "1. Aankde (data) ko samajhna",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Data matlab jaankari ke aankde - jaise 10 vidyarthiyon ke number: 45, 60, 38, 72, 55, 62, 48, 70, 51, 66. Inhe seedha dekhne se kuchh samajh nahi aata; isliye hum unhe \"vyavasthit\" karte hain - chadhhte ya ghatte kram me, aur phir ausat (mean), madhya (median) aur bahulak (mode) nikaalte hain. Inhe \"central tendency\" kehte hain - saare data ki ek \"jhalak\" dene wale ank.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kendra-maap",
+    "Kaise nikaale",
+    "Kab behtar"
+   ],
+   "rows": [
+    [
+     "Mean (ausat)",
+     "Saare aankdon ka jod / ginti",
+     "Jab sab aankde samaan mahatva ke hon"
+    ],
+    [
+     "Median (madhya)",
+     "Kram me lagao - beech wala aankda",
+     "Jab koi aankda hadd se bada-chhota ho"
+    ],
+    [
+     "Mode (bahulak)",
+     "Sabse zyada baar aane wala",
+     "Dukaan-school ke sawaal me - \"sabse common\""
+    ],
+    [
+     "Range",
+     "Sabse bada - sabse chhota",
+     "Data ka failav (spread) batata hai"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Sankhyatmak prashn",
+   "lines": [
+    [
+     "Sawaal: 45, 60, 38, 72, 55, 62, 48, 70, 51, 66 - mean, median, mode nikaalo.",
+     ""
+    ],
+    [
+     "(1) Jod: 45+60+38+72+55+62+48+70+51+66 = 567.",
+     ""
+    ],
+    [
+     "(2) Mean = 567 / 10 = 56.7.",
+     ""
+    ],
+    [
+     "(3) Kram me lagao: 38, 45, 48, 51, 55, 60, 62, 66, 70, 72.",
+     ""
+    ],
+    [
+     "(4) 10 aankde hain - beech ke do (5va aur 6va): 55 aur 60; median = (55 + 60) / 2 = 57.5.",
+     ""
+    ],
+    [
+     "(5) Mode: koi aankda do baar nahi aaya - isliye mode nahi hai. Range = 72 - 38 = 34.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Graaf aur unka chunav",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Data dikhane ke tarike: dot plot (har aankda ek bindu - turant ginti dikhe), bar graph (shreni ka tulna - alag-alag rang ke dabbe), line graph (samay ke saath badlav - bukhar ka chart), pie chart (hisse - poorab dekha), aur infographic (chitra ke saath kahani). Graaf me hamesha title, aksh (axes) ke naam aur ikai (units) likho - bina inke graaf adha-adhoora rehta hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Graaf",
+    "Kis liye",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Dot plot",
+     "Chhote data me ginti",
+     "10 vidyarthi ke number"
+    ],
+    [
+     "Bar graph",
+     "Shreni ke beech tulna",
+     "Saal-wise barish"
+    ],
+    [
+     "Line graph",
+     "Samay ke saath badlav",
+     "Mausam ka taapman"
+    ],
+    [
+     "Pie chart",
+     "Hissa-poora",
+     "Kharch ka baantwara"
+    ],
+    [
+     "Histogram",
+     "Aavritti (frequency)",
+     "Number ka range-wise batwara"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Mean ka \"jhooth\" aur sahi soch",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Mean hamesha sach nahi bolta - agar ek aadmi ki aay 10 lakh aur baaki 4 ki 20-20 hazaar ho, to mean 2.16 lakh aayega jo kisi ki bhi nahi hai! Isi liye median dekhna zaroori hai - yahan median 20,000 sach ke zyada kareeb hai. Isi tarah \"outlier\" (hadd se bada-chhota aankda) mean ko ghaseet leta hai. Data padhte waqt poochho: kaun-kaun shaamil hain, kaise (kaise naapa, kitne log) - warna graph jhootha bhi lag sakta hai.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Ek cricket team ke 5 batsmen ke runs: 20, 25, 30, 35, 90. Mean kyam midian kyon behtar hai?",
+     ""
+    ],
+    [
+     "(1) Jod = 200, mean = 200 / 5 = 40.",
+     ""
+    ],
+    [
+     "(2) Kram me: 20, 25, 30, 35, 90 - median (beech wala) = 30.",
+     ""
+    ],
+    [
+     "(3) 90 ek \"outlier\" hai - usne mean ko 40 tak khinch diya.",
+     ""
+    ],
+    [
+     "(4) Team ke \"aam\" score ko dikhane ke liye median",
+     ""
+    ],
+    [
+     "(5) zyada sahi hai - kyunki 40 kisi ne nahi banaya.",
+     ""
+    ],
+    [
+     "(6) Aakhir me likho: data ke saath mean-median-mode teenon dekho, tabhi sahi kahani banti hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: median nikaalte waqt data ko kram me lagana bhoolna. Kram ke bina \"beech wala\" anayaksach nahi hota - isliye pehla kadam hamesha: chadhta ya ghatta kram."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: log (n) aankdon ke liye median = beech ka aankda (agar n vishm ho) ya beech ke do ka mean (yadi n sam ho). Aur \"mode\" ek se zyada bhi ho sakte hain - sabse zyada aane wale sabhi aankde."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Mean nikaalne ka formula kya?   (Uttar: Saare aankdon ka jod / aankdon ki ginti.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Median ke liye pehla kadam?   (Uttar: Data ko chadhte ya ghatte kram me lagana.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Mera data project",
+   "text": "Apne 10 doston ki umar (saal) likho aur mean-median-mode nikaalo. Ek dot plot banao. Neeche likho: teenon me se kya alag-alag bata rahe hain?",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Data ko samajhne ke tarike: dot plot, bar graph, line graph aur infographic.",
+    "Mean (ausat) saare aankdon ka jod / sankhya. Median beech wala aankda. Mode sabse zyada baar aane wala.",
+    "Range = sabse bada - sabse chhota aankda.",
+    "Dot plot me har aankda ek bindu se dikhate hain - turant ginti dikh jaati hai.",
+    "Line graph samay ke saath badlav dikhaata hai - jaise taapman ya bikri.",
+    "Infographic me chitra aur numbers milkar kahani banate hain.",
+    "Data padhne me dhyan rakho - average ke saath range bhi dekho; warna galat nateeja nikalta hai."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -35,18 +261,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Data ko samajhne ke tarike: dot plot, bar graph, line graph aur infographic."
-  },
-  {
-   "type": "p",
-   "text": "Mean (ausat) saare aankdon ka jod / sankhya. Median beech wala aankda. Mode sabse zyada baar aane wala."
-  },
-  {
-   "type": "p",
-   "text": "Range = sabse bada - sabse chhota aankda."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -61,22 +275,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Dot plot me har aankda ek bindu se dikhate hain - turant ginti dikh jaati hai."
-  },
-  {
-   "type": "p",
-   "text": "Line graph samay ke saath badlav dikhaata hai - jaise taapman ya bikri."
-  },
-  {
-   "type": "p",
-   "text": "Infographic me chitra aur numbers milkar kahani banate hain."
-  },
-  {
-   "type": "p",
-   "text": "Data padhne me dhyan rakho - average ke saath range bhi dekho; warna galat nateeja nikalta hai."
   },
   {
    "type": "table",
@@ -193,6 +391,68 @@
        "a": "Apne shabdon me likho: Data ko samajhne ke tarike: dot plot, bar graph, line graph aur infographic. Mean (ausat) saare aankdon ka jod / sankhya. Median beech wala aankda. Mode sabse zyada baar aane wala."
       }
      ]
+    },
+    {
+     "name": "Exercise (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "2, 4, 4, 6, 9 ka mean?",
+       "a": "25 / 5 = 5."
+      },
+      {
+       "q": "2, 4, 4, 6, 9 ka median?",
+       "a": "Kram me beech wala - 4."
+      },
+      {
+       "q": "Mode kya hoga usi data me?",
+       "a": "4 - do baar aaya."
+      },
+      {
+       "q": "Range 15 se 48 tak - range kitna?",
+       "a": "48 - 15 = 33."
+      },
+      {
+       "q": "Line graph kis liye behtar?",
+       "a": "Samay ke saath badlav dikhane ke liye - jaise bukhar chart."
+      },
+      {
+       "q": "Outlier mean par kya karta hai?",
+       "a": "Mean ko apni taraf khinch leta hai - mean jhootha lagne lagta hai."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas",
+     "type": "extra",
+     "items": [
+      {
+       "q": "5 aankde ka sum 100, mean?",
+       "a": "20."
+      },
+      {
+       "q": "Median 4 hai - kya mean bhi 4 hoga?",
+       "a": "Zaroori nahi - aankde alag ho sakte hain."
+      },
+      {
+       "q": "Dot plot me kya fayda?",
+       "a": "Har aankda ek bindu - ginti aur baar-baar aana turant dikhta hai."
+      },
+      {
+       "q": "Bar graph me axes ke naam kyun?",
+       "a": "Taaki pata chale kis cheez ka kya - warna graaf adhoora."
+      },
+      {
+       "q": "Ek aisa sawaal jahan mode behtar?",
+       "a": "Dukaan me kaunsi size ki chappal zyada bikti hai - mode."
+      },
+      {
+       "q": "Ek line: data ka sahi istemal?",
+       "a": "Pehle poochho \"kaise aur kaun\" - phir mean-median-mode dekho."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -202,5 +462,16 @@
    "title": "Yaad rakho",
    "text": "Data ki kahani padhne ke liye mean, median aur range - teenon dekho."
   }
- ]
+ ],
+ "deep_points": [
+  "Data ko samajhne ke tarike: dot plot, bar graph, line graph aur infographic.",
+  "Mean (ausat) saare aankdon ka jod / sankhya. Median beech wala aankda. Mode sabse zyada baar aane wala.",
+  "Range = sabse bada - sabse chhota aankda.",
+  "Dot plot me har aankda ek bindu se dikhate hain - turant ginti dikh jaati hai.",
+  "Line graph samay ke saath badlav dikhaata hai - jaise taapman ya bikri.",
+  "Infographic me chitra aur numbers milkar kahani banate hain.",
+  "Data padhne me dhyan rakho - average ke saath range bhi dekho; warna galat nateeja nikalta hai."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

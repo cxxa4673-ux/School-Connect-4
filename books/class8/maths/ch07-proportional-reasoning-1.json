@@ -15,6 +15,213 @@
    "text": "Anupat aur samanupat - cheezein milti hain kaise!"
   },
   {
+   "type": "h2",
+   "text": "1. Anupat (ratio)",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Anupat do sankhyaon ka tulna hai - batata hai ki pehli sankhya doosri se kitni guna hai. 3:4 ka matlab hai pehli 3 hisse, doosri 4 hisse. Anupat me koi ikai (unit) nahi likhi jaati - dono sankhyaon ki ikai same honi chahiye. Anupat ko chhote roop me likhna achha hota hai: 12:18 = 2:3 (dono ko 6 se bhaag diya). Aur 2:3 ko 19/20 %.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Anupat",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "2:3",
+     "Pehli 2 hisse, doosri 3 hisse"
+    ],
+    [
+     "1:4",
+     "Pehli 1 guna, doosri 4 guna"
+    ],
+    [
+     "5:5",
+     "Barabar (matlab 1:1)"
+    ],
+    [
+     "12:18",
+     "Chhota roop 2:3"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Samanupat (proportion) aurunitary method",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Jab do anupat barabar hon to use samanupat kehte hain: 2:3 = 4:6 (dono me cross guna barabar - 2 x 6 = 3 x 4 = 12). Isi se \"a:b :: c:d\" likhte hain aur a x d = b x c. Unitary method: pehle 1 cheez ka maan nikaalo, phir jo chahiye uska. Jaise 5 kitab ka daam 200 rupaye to 1 kitab 40 rupaye, aur 8 kitab 8 x 40 = 320 rupaye.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Sankhyatmak prashn",
+   "lines": [
+    [
+     "Sawaal: 4 pen ka daam 60 rupaye hai - 9 pen ka daam kya hoga?",
+     ""
+    ],
+    [
+     "(1) Unitary method: 4 pen = 60 rupaye.",
+     ""
+    ],
+    [
+     "(2) 1 pen = 60 / 4 = 15 rupaye.",
+     ""
+    ],
+    [
+     "(3) 9 pen = 9 x 15 = 135 rupaye.",
+     ""
+    ],
+    [
+     "(4) Jaanch anupat se: 4:9 = 60:x, isliye 4x = 540, x = 135 - sahi. Isliye 9 pen ka daam 135 rupaye.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Seedha aur vyutkram samanupat",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Seedha samanupat (direct proportion): dono cheezein saath badhti-ghti hain - jaise pen zyada to daam zyada; samay zyada to kaam zyada. Vyutkram samanupat (inverse proportion): ek badhe to doosra ghate - jaise kaam karne wale mazdoor zyada hon to samay kam; raftaar zyada ho to samay kam. Pehchaan: dono ka guna (product) constant rahe to vyutkram; dono ka bhaag (ya # relation) constant rahe to seedha.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sthiti",
+    "Prakar",
+    "Gun"
+   ],
+   "rows": [
+    [
+     "Pen zyada - daam zyada",
+     "Seedha",
+     "daam / pen = sthir"
+    ],
+    [
+     "Mazdoor zyada - samay kam",
+     "Vyutkram",
+     "mazdoor x samay = sthir"
+    ],
+    [
+     "Raftaar zyada - samay kam",
+     "Vyutkram",
+     "raftaar x samay = doori"
+    ],
+    [
+     "Doori zyada - tel zyada",
+     "Seedha",
+     "tel / doori = sthir"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: 6 mazdoor ek deewar 12 din me banate hain - 9 mazdoor kitne din me banayenge?",
+     ""
+    ],
+    [
+     "(1) Yeh vyutkram samanupat hai - mazdoor zyada to samay kam.",
+     ""
+    ],
+    [
+     "(2) Product sthir: mazdoor x samay = 6 x 12 = 72.",
+     ""
+    ],
+    [
+     "(3) Ab 9 mazdoor ke liye: 9 x samay = 72.",
+     ""
+    ],
+    [
+     "(4) samay = 72 / 9 = 8 din.",
+     ""
+    ],
+    [
+     "(5) Samajh: 9 / 6 guna zyada log, isliye din 12 x 6/9 = 8. Isliye 8 din.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: har sawaal ko seedha samanupat maan lena. Pehle poochho - \"zyada ka matlab zyada ya kam?\" Mazdoor zyada = din kam (vyutkram); pen zyada = daam zyada (seedha). Galat prakar chunne se jawab ulta aata hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: samanupat ka cross-guna niyam a x d = b x c bahut kaam aata hai - jaise map, recipe aur speed ke sawaalon me. Aur \"rate\" (per unit maan) hamesha pehle nikaalo - unitary method ka dil wahi hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "2:3 aur 4:6 samanupat hain?   (Uttar: Haan - 2 x 6 = 3 x 4 = 12 (cross guna barabar).)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Unitary method me pehla kadam kya?   (Uttar: Ek cheez ka maan nikaalna.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Recipe ka ganit",
+   "text": "Ek recipe lo (jaise 4 log ke liye 2 cup chawal). 6 log ke liye kitna chahiye? Anupat se hisaab karo aur likho.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Anupat (ratio) do sankhyaon ka tulna hai: 3:4 matlab pehli teen, doosri chaar guna.",
+    "Samanupat (proportion) tab hoti hai jab do anupat barabar hon: 2:3 = 4:6.",
+    "Unitary method: pehle 1 cheez ka maan nikaalo, phir jo chahiye uska.",
+    "Seedha samanupat (direct proportion) me dono saath badhte hain; vyutkram (inverse) me ek badhe to doosra ghate.",
+    "Speed, daam, nakshe ka paimana (scale) - sab samanupat par chalte hain.",
+    "Percentage bhi ek anupat hai - \"pratishat\" matlab \"sau me se\"."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -35,14 +242,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Anupat (ratio) do sankhyaon ka tulna hai: 3:4 matlab pehli teen, doosri chaar guna."
-  },
-  {
-   "type": "p",
-   "text": "Samanupat (proportion) tab hoti hai jab do anupat barabar hon: 2:3 = 4:6."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -57,22 +256,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Unitary method: pehle 1 cheez ka maan nikaalo, phir jo chahiye uska."
-  },
-  {
-   "type": "p",
-   "text": "Seedha samanupat (direct proportion) me dono saath badhte hain; vyutkram (inverse) me ek badhe to doosra ghate."
-  },
-  {
-   "type": "p",
-   "text": "Speed, daam, nakshe ka paimana (scale) - sab samanupat par chalte hain."
-  },
-  {
-   "type": "p",
-   "text": "Percentage bhi ek anupat hai - \"pratishat\" matlab \"sau me se\"."
   },
   {
    "type": "table",
@@ -184,6 +367,68 @@
        "a": "420 km."
       }
      ]
+    },
+    {
+     "name": "Exercise (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "15:25 ko chhote roop me likho.",
+       "a": "3:5."
+      },
+      {
+       "q": "5 kg seb ka daam 250 rupaye - 8 kg ka?",
+       "a": "1 kg = 50, 8 kg = 400 rupaye."
+      },
+      {
+       "q": "2:7 :: 8:x me x kya hoga?",
+       "a": "2x = 56, x = 28."
+      },
+      {
+       "q": "4 mazdoor 10 din - 8 mazdoor kitne din?",
+       "a": "Vyutkram: 4 x 10 = 40; 40 / 8 = 5 din."
+      },
+      {
+       "q": "100 km me 8 litre - 250 km me kitna?",
+       "a": "Seedha: 8 / 100 x 250 = 20 litre."
+      },
+      {
+       "q": "Seedha aur vyutkram me ek-ek udaharan likho.",
+       "a": "Seedha - pen-daam; vyutkram - mazdoor-samay."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Anupat 3:4 ko pratishat me likho.",
+       "a": "3/4 = 75%."
+      },
+      {
+       "q": "12:18 ka chhota roop?",
+       "a": "2:3."
+      },
+      {
+       "q": "Kya 3, 4, 9, 12 samanupat me hain?",
+       "a": "3 x 12 = 36 aur 4 x 9 = 36 - haan."
+      },
+      {
+       "q": "6 kitab 480 rupaye - 1 kitab?",
+       "a": "80 rupaye (unitary)."
+      },
+      {
+       "q": "Speed 60 km/h, samay 3 ghante - doori?",
+       "a": "180 km (seedha - doori = speed x samay)."
+      },
+      {
+       "q": "Ek line: anupat ka faayda?",
+       "a": "Do cheezon ka rishta saaf dikhata hai - tulna aasan."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -193,5 +438,15 @@
    "title": "Yaad rakho",
    "text": "Pehle 1 ka maan nikaalo - phir sab aasan."
   }
- ]
+ ],
+ "deep_points": [
+  "Anupat (ratio) do sankhyaon ka tulna hai: 3:4 matlab pehli teen, doosri chaar guna.",
+  "Samanupat (proportion) tab hoti hai jab do anupat barabar hon: 2:3 = 4:6.",
+  "Unitary method: pehle 1 cheez ka maan nikaalo, phir jo chahiye uska.",
+  "Seedha samanupat (direct proportion) me dono saath badhte hain; vyutkram (inverse) me ek badhe to doosra ghate.",
+  "Speed, daam, nakshe ka paimana (scale) - sab samanupat par chalte hain.",
+  "Percentage bhi ek anupat hai - \"pratishat\" matlab \"sau me se\"."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

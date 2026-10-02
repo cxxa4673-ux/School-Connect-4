@@ -15,6 +15,233 @@
    "text": "Varg aur ghan - square aur cube ke jaadu!"
   },
   {
+   "type": "h2",
+   "text": "1. Varg (square) - paribhasha aur gun",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Kisi sankhya ka varg usko khud se guna karne par milta hai: 7 x 7 = 49, isliye 7 ka varg 49 hai. Varg ki ikai (unit) varg-metre ya varg-cm me naapte hain. Perfect square wo sankhya hai jiska varg-mool poora number ho - jaise 1, 4, 9, 16, 25, 36, ... Iski pehchaan ke gun: (1) perfect square ke ant me 0, 1, 4, 5, 6 ya 9 hota hai - 2, 3, 7, 8 kabhi nahi. (2) Jis sankhya ke ant me 1 ya 9 ho, uske varg ke ant me 1 aata hai. (3) Perfect square me ant ke zero ki sankhya hamesha jodi (even) me hoti hai - 100, 400, 90000.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sankhya",
+    "Varg",
+    "Ant ka ank"
+   ],
+   "rows": [
+    [
+     "11",
+     "121",
+     "1"
+    ],
+    [
+     "12",
+     "144",
+     "4"
+    ],
+    [
+     "15",
+     "225",
+     "5"
+    ],
+    [
+     "19",
+     "361",
+     "1"
+    ],
+    [
+     "25",
+     "625",
+     "5"
+    ],
+    [
+     "30",
+     "900",
+     "0 (do zero)"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Varg-mool (square root) nikalne ke tarike",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Varg-mool nikalne ke teen aasan tarike hain: (1) Prime factorisation - sankhya ko abhajya gunankhand me todo, jodi (pair) banao, har jodi se ek-ek gunaank lo. (2) Repeated subtraction - sankhya se 1, 3, 5, 7... baar-baar ghatao; kitni baar ghata, wahi varg-mool. (3) Long division - badi sankhya ke liye sabse pakka tarika. Anuman (estimation) ke liye jaano: 40^2 = 1600 aur 50^2 = 2500, isliye 1764 ka varg-mool 40 se 50 ke beech hoga.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Sankhyatmak prashn",
+   "lines": [
+    [
+     "Sawaal: 1764 ka varg-mool nikaalo.",
+     ""
+    ],
+    [
+     "(1) Prime factorisation: 1764 = 2 x 882 = 2 x 2 x 441 = 2^2 x 3^2 x 7^2.",
+     ""
+    ],
+    [
+     "(2) Har jodi se ek gunaank lo: 2, 3, 7.",
+     ""
+    ],
+    [
+     "(3) Guna karo: 2 x 3 x 7 = 42.",
+     ""
+    ],
+    [
+     "(4) Jaanch: 42 x 42 = 1764 - sahi. Isliye varg-mool 42.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Ghan (cube) aur ghan-mool",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Ghan usko do baar khud se guna karne par milta hai: 3 x 3 x 3 = 27, isliye 3 ka ghan 27. Ghan ke ant ka ank us sankhya ke ant ke ank se hi tay hota hai - 1^3 = 1, 2^3 = 8, 3^3 = 27, 4^3 = 64, 5^3 = 125, 6^3 = 216, 7^3 = 343, 8^3 = 512, 9^3 = 729, 0^3 = 0. Isliye ghan-mool ka ant ka ank turant pata chal jaata hai (jaise 13824 ka ant ka ank 4 hai to ghan-mool ke ant ka ank 4 hoga). Ghan-mool ke liye prime factorisation me teen-teen ka samuh banao.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Sankhyatmak prashn",
+   "lines": [
+    [
+     "Sawaal: 13824 ka ghan-mool nikaalo.",
+     ""
+    ],
+    [
+     "(1) 13824 = 2 x 6912 = 2^9 x 27 = 2^9 x 3^3.",
+     ""
+    ],
+    [
+     "(2) Teen-teen ka samuh: (2 x 2 x 2) x (2 x 2 x 2) x (2 x 2 x 2) x (3 x 3 x 3).",
+     ""
+    ],
+    [
+     "(3) Har samuh se ek gunaank: 2, 2, 2, 3.",
+     ""
+    ],
+    [
+     "(4) Guna: 2 x 2 x 2 x 3 = 24.",
+     ""
+    ],
+    [
+     "(5) Jaanch: 24 x 24 x 24 = 13824 - sahi.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Kya 500 ek perfect square hai? Karan batao.",
+     ""
+    ],
+    [
+     "(1) 500 ka ant me do zero hain - perfect square me zero ki ginti jodi honi chahiye, do to jodi hai.",
+     ""
+    ],
+    [
+     "(2) Isliye 500 ko todte hain: 500 = 2^2 x 5^3.",
+     ""
+    ],
+    [
+     "(3) Yahan 5 ki ghat",
+     ""
+    ],
+    [
+     "(4) vishm (odd) hai - jodi nahi bana sakte.",
+     ""
+    ],
+    [
+     "(5) Isliye 500 perfect square nahi hai.",
+     ""
+    ],
+    [
+     "(6) Ant me likho: perfect square ke gunankhand me har abhajya ki ghat jodi me hoti hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: varg-mool nikaalte waqt gunaank ko jod dena - 2 + 3 + 7 = 12 likh dena. Varg-mool me jodi (pair) se ek-ek gunaank nikalta hai aur phir guna (multiply) hota hai - 2 x 3 x 7 = 42."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: \"Pythagorean triplet\" ka formula: (2m, m^2 - 1, m^2 + 1) - jaise m = 2 se (4, 3, 5); m = 3 se (6, 8, 10); m = 4 se (8, 15, 17). Aur 1 se 9 tak ke varg aur ghan zubani yaad rakho - isse sab calculator-free nikal jaata hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Perfect square ke ant me kaunse ank aa sakte hain?   (Uttar: 0, 1, 4, 5, 6, 9 - inke alawa nahi.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "169 ka varg-mool kya hoga?   (Uttar: 13 (13 x 13 = 169).)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Varg aur ghan ki table",
+   "text": "1 se 20 tak ke varg aur 1 se 10 tak ke ghan ka chart banao. Neeche likho: kaunse varg 100 aur 400 ke beech hain?",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Kisi sankhya ka varg (square) usko khud se guna karne par milta hai: 7 ka varg 49.",
+    "Ghan (cube) usko do baar khud se guna karne par: 3 ka ghan 27.",
+    "Varg-mool (square root) nikaalne par wahi sankhya milti hai jiska varg diya ho. 144 ka varg-mool 12, kyunki 12 x 12 = 144.",
+    "Ghan-mool (cube root) nikaalne par wahi sankhya milti hai jiska ghan diya ho. 64 ka ghan-mool 4, kyunki 4 x 4 x 4 = 64.",
+    "Perfect square ke gun: unke ant me 0, 1, 4, 5, 6 ya 9 hota hai; negative sankhya ka varg-mool asli sankhya me nahi hota.",
+    "Varg-mool nikaalne ke tarike: abhajya gunankhandan aur lamba bhaag (long division)."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -35,14 +262,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Kisi sankhya ka varg (square) usko khud se guna karne par milta hai: 7 ka varg 49."
-  },
-  {
-   "type": "p",
-   "text": "Ghan (cube) usko do baar khud se guna karne par: 3 ka ghan 27."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -57,22 +276,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Varg-mool (square root) nikaalne par wahi sankhya milti hai jiska varg diya ho. 144 ka varg-mool 12, kyunki 12 x 12 = 144."
-  },
-  {
-   "type": "p",
-   "text": "Ghan-mool (cube root) nikaalne par wahi sankhya milti hai jiska ghan diya ho. 64 ka ghan-mool 4, kyunki 4 x 4 x 4 = 64."
-  },
-  {
-   "type": "p",
-   "text": "Perfect square ke gun: unke ant me 0, 1, 4, 5, 6 ya 9 hota hai; negative sankhya ka varg-mool asli sankhya me nahi hota."
-  },
-  {
-   "type": "p",
-   "text": "Varg-mool nikaalne ke tarike: abhajya gunankhandan aur lamba bhaag (long division)."
   },
   {
    "type": "table",
@@ -194,6 +397,68 @@
        "a": "32."
       }
      ]
+    },
+    {
+     "name": "Exercise (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "196 ka varg-mool nikaalo (prime factorisation se).",
+       "a": "2^2 x 7^2 se 2 x 7 = 14."
+      },
+      {
+       "q": "2197 ka ghan-mool kya hai?",
+       "a": "13 - kyunki 13^3 = 2197."
+      },
+      {
+       "q": "Kya 216 ek perfect cube hai?",
+       "a": "Haan - 6^3 = 216."
+      },
+      {
+       "q": "900 me kitne zero hain aur kya woh perfect square hai?",
+       "a": "Do zero (jodi) aur 30^2 = 900 - haan."
+      },
+      {
+       "q": "Ek sankhya ka varg 1 se badha - 1, 3, 5, 7... kyun?",
+       "a": "Repeated subtraction ke tarike se - varg-mool nikalne ka ek tarika."
+      },
+      {
+       "q": "1000 ka ghan-mool kya hai?",
+       "a": "10 - kyunki 10^3 = 1000."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Kya 2, 3, 7, 8 se koi perfect square khatam ho sakta hai?",
+       "a": "Nahi - sirf 0, 1, 4, 5, 6, 9."
+      },
+      {
+       "q": "1024 ka varg-mool likho.",
+       "a": "32 (2^10 ka aadha - 2^5 = 32)."
+      },
+      {
+       "q": "Ek perfect square likho jiske ant me 6 ho.",
+       "a": "16, 36, 196 - jaise 196."
+      },
+      {
+       "q": "3 m ke varg-kshetra ka area kya hoga?",
+       "a": "9 varg-metre (agar bhuja 3 m ho)."
+      },
+      {
+       "q": "Kya 2^3 + 3^3 ek perfect cube hai?",
+       "a": "8 + 27 = 35 - nahi, 35 perfect cube nahi."
+      },
+      {
+       "q": "Ek line: varg aur ghan me antar?",
+       "a": "Varg = do baar guna (n x n); ghan = teen baar (n x n x n)."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -203,5 +468,15 @@
    "title": "Yaad rakho",
    "text": "Varg = sankhya x sankhya; ghan = sankhya x sankhya x sankhya."
   }
- ]
+ ],
+ "deep_points": [
+  "Kisi sankhya ka varg (square) usko khud se guna karne par milta hai: 7 ka varg 49.",
+  "Ghan (cube) usko do baar khud se guna karne par: 3 ka ghan 27.",
+  "Varg-mool (square root) nikaalne par wahi sankhya milti hai jiska varg diya ho. 144 ka varg-mool 12, kyunki 12 x 12 = 144.",
+  "Ghan-mool (cube root) nikaalne par wahi sankhya milti hai jiska ghan diya ho. 64 ka ghan-mool 4, kyunki 4 x 4 x 4 = 64.",
+  "Perfect square ke gun: unke ant me 0, 1, 4, 5, 6 ya 9 hota hai; negative sankhya ka varg-mool asli sankhya me nahi hota.",
+  "Varg-mool nikaalne ke tarike: abhajya gunankhandan aur lamba bhaag (long division)."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

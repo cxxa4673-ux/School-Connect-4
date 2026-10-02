@@ -15,6 +15,222 @@
    "text": "Sankhyaon ke puzzle, cryptarithm aur Fibonacci!"
   },
   {
+   "type": "h2",
+   "text": "1. Cryptarithm - ank chhupao khel",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Cryptarithm (ank-ganit) aisi paheli hai jisme ankon ki jagah akshar hote hain - jaise AB + AB = BA. Hal karne ke niyam: (1) ek akshar = ek hi ank (0-9). (2) alag akshar = alag ank. (3) kisi sankhya ke shuru me shunya nahi (04 nahi, 4). (4) Pehle ikai ke sthaan se shuru karo, phir dahai, saikda - jaise jod ke sawaal me karo. Isi tarah logic aur jaanch se paheli khulti hai.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Sankhyatmak prashn",
+   "lines": [
+    [
+     "Sawaal: Cryptarithm hal karo - AA + AA = BB.",
+     ""
+    ],
+    [
+     "(1) AA ka matlab 10A + A = 11A.",
+     ""
+    ],
+    [
+     "(2) BB ka matlab 11B.",
+     ""
+    ],
+    [
+     "(3) Sawal: 11A + 11A = 11B, matlab 22A = 11B, yaani B = 2A.",
+     ""
+    ],
+    [
+     "(4) A = 1 se 4 tak hi ho sakta hai (kyunki B ek ank ho).",
+     ""
+    ],
+    [
+     "(5) A = 4 to B = 8: 44 + 44 = 88 - sahi. Isliye A = 4, B = 8.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Fibonacci anukram aur number patterns",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Fibonacci anukram: 1, 1, 2, 3, 5, 8, 13, 21, ... - har pad (term) pehle do ka jod hota hai. Yeh anukram prakriti me bahut dikhta hai - soorajmukhi ke beej, pine cone ke patter, shankh ki golai. Iske paas wale pado ka anupat \"golden ratio\" (lagbhag 1.618) ke paas pahunchta hai - isi liye kala aur design me bhi ise sundarta ka anupat kehte hain.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Anukram",
+    "Niyam",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Fibonacci",
+     "Pehle do ka jod",
+     "1, 1, 2, 3, 5, 8, 13"
+    ],
+    [
+     "Varg-sankhya",
+     "1, 4, 9, 16, 25",
+     "n^2"
+    ],
+    [
+     "Triangular",
+     "1, 3, 6, 10, 15",
+     "1+2, 1+2+3"
+    ],
+    [
+     "Ghan-sankhya",
+     "1, 8, 27, 64",
+     "n^3"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Vibhajyata ke niyam (divisibility rules)",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Divisibility ke aasan niyam: 2 - ant ka ank joda (even); 3 - ankon ka jod 3 se bhaajya; 4 - antim do ank 4 se bhaajya; 5 - ant me 0 ya 5; 6 - 2 aur 3 dono se bhaajya; 8 - antim teen ank 8 se bhaajya; 9 - ankon ka jod 9 se bhaajya; 10 - ant me 0; 11 - ek-antarit ankon ke jod ka antar 0 ya 11 ka gunak ho. Inse bina bhaag kiye turant pata chal jaata hai.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Sankhyatmak prashn",
+   "lines": [
+    [
+     "Sawaal: Check karo 4576, 11 se bhaajya hai ya nahi.",
+     ""
+    ],
+    [
+     "(1) Ek-antarit ankon ke do jod banao - dayein se: 6 + 5 = 11 aur 7 + 4 = 11.",
+     ""
+    ],
+    [
+     "(2) Antar: 11 - 11 = 0.",
+     ""
+    ],
+    [
+     "(3) 0, 11 ka gunak hai - isliye 4576, 11 se bhaajya hai.",
+     ""
+    ],
+    [
+     "(4) Jaanch: 4576 / 11 = 416 - sahi.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: 2486 ke bhaajak 2, 3, 4, 6, 9, 11 - kaun-kaun se hain?",
+     ""
+    ],
+    [
+     "(1) 2: ant ka ank 6 (joda) - haan.",
+     ""
+    ],
+    [
+     "(2) 3: 2+4+8+6 = 20, 20, 3 se bhaajya nahi - nahi.",
+     ""
+    ],
+    [
+     "(3) 4: antim do ank 86, jo 4 se bhaajya nahi (84 hota to haan) - nahi.",
+     ""
+    ],
+    [
+     "(4) 6: 2 se haan par 3 se nahi - nahi.",
+     ""
+    ],
+    [
+     "(5) 9: 20, 9 se nahi - nahi.",
+     ""
+    ],
+    [
+     "(6) 11: (6+4) - (8+2) = 10 - 10 = 0 - haan. Isliye 2486 sirf 2 aur 11 se bhaajya hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: divisibility ke niyam tab bhi lagana jab sankhya badi ho - par yaad rakho, niyam \"kaam\" karta hai, \"saaboot\" nahi deta: 3 ke niyam me ankon ka jod 3 se to bhaajya ho, phir bhi sawaal me poora bhaag dikhana zaroori hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: 9 ka niyam aur 3 ka niyam ek jaise dikhte hain - dono me ankon ka jod dekhte hain, par 9 ke liye jod 9 se bhaajya hona chahiye (jaise 729: 7+2+9 = 18, 18, 9 se bhaajya - haan). Aur \"1089 ka magic\": koi bhi 3-an wali sankhya lo, ulta karo, ghatao, phir ulta karke jodo - jawab hamesha 1089!"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "5 se bhaajyata ka niyam kya hai?   (Uttar: Ant me 0 ya 5.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Fibonacci ka agla pad: 5, 8, 13, ... ?   (Uttar: 21 (13 + 8).)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "1089 ka magic",
+   "text": "Koi bhi 3-an wali sankhya lo (jaise 732), ulta karo (237), ghatao (732 - 237 = 495), phir ulta karke jodo (495 + 594). Kya aaya? Do-teen baar karo aur likho.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Cryptarithm me akshar sankhyaon ko chhupate hain - COD + COD = DOC jaisi paheliyan.",
+    "Fibonacci anukram: 1, 1, 2, 3, 5, 8, 13... har number pehle do ka jod hota hai.",
+    "Divisibility ke niyam: 2 (joda), 3 (ankon ka jod 3 se), 5 (ant me 0/5), 9 (ankon ka jod 9 se), 11 (ekantarit ankon ka farak).",
+    "Sankhyaon ke jadu: kisi 2-ank wali sankhya ko ulta karke jodne par 9, 99 ya 1089 jaise jawaab aate hain.",
+    "Puzzle hal karne ke liye tark (logic) aur system ka istemaal karo - seedha andaaza nahi."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -35,14 +251,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Cryptarithm me akshar sankhyaon ko chhupate hain - COD + COD = DOC jaisi paheliyan."
-  },
-  {
-   "type": "p",
-   "text": "Fibonacci anukram: 1, 1, 2, 3, 5, 8, 13... har number pehle do ka jod hota hai."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -57,18 +265,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Divisibility ke niyam: 2 (joda), 3 (ankon ka jod 3 se), 5 (ant me 0/5), 9 (ankon ka jod 9 se), 11 (ekantarit ankon ka farak)."
-  },
-  {
-   "type": "p",
-   "text": "Sankhyaon ke jadu: kisi 2-ank wali sankhya ko ulta karke jodne par 9, 99 ya 1089 jaise jawaab aate hain."
-  },
-  {
-   "type": "p",
-   "text": "Puzzle hal karne ke liye tark (logic) aur system ka istemaal karo - seedha andaaza nahi."
   },
   {
    "type": "table",
@@ -185,6 +381,68 @@
        "a": "Apne shabdon me likho: Cryptarithm me akshar sankhyaon ko chhupate hain - COD + COD = DOC jaisi paheliyan. Fibonacci anukram: 1, 1, 2, 3, 5, 8, 13... har number pehle do ka jod hota hai."
       }
      ]
+    },
+    {
+     "name": "Exercise (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "3 se bhaajyata ka niyam likho.",
+       "a": "Ankon ka jod 3 se bhaajya ho."
+      },
+      {
+       "q": "Kya 123456, 6 se bhaajya hai?",
+       "a": "Haan - joda bhi hai aur ankon ka jod 21 (3 se bhaajya)."
+      },
+      {
+       "q": "11 se bhaajyata kaise check karte hain?",
+       "a": "Ek-antarit ankon ke jod ka antar 0 ya 11 ka gunak ho."
+      },
+      {
+       "q": "Cryptarithm me \"AA\" ka matlab kya?",
+       "a": "11A - matlab do baar wahi ank."
+      },
+      {
+       "q": "Fibonacci ke pehle paanch pad likho.",
+       "a": "1, 1, 2, 3, 5."
+      },
+      {
+       "q": "Kya 4 se bhaajyata ke liye poora bhaag karna padta?",
+       "a": "Nahi - antim do ank dekh lo (jaise 736 me 36, 4 se bhaajya)."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas",
+     "type": "extra",
+     "items": [
+      {
+       "q": "9 se bhaajyata ka test 918 par karo.",
+       "a": "9+1+8 = 18, 9 se bhaajya - haan."
+      },
+      {
+       "q": "8 se bhaajyata ka niyam?",
+       "a": "Antim teen ank 8 se bhaajya."
+      },
+      {
+       "q": "Fibonacci ka 8va pad?",
+       "a": "21 (1,1,2,3,5,8,13,21)."
+      },
+      {
+       "q": "Cryptarithm me niyam kyun zaroori hain?",
+       "a": "Taaki ek hi hal (unique) mile - guess nahi."
+      },
+      {
+       "q": "Ek sankhya likho jo 2, 3, 5, 9 se bhaajya ho.",
+       "a": "90 (ya 180, 270 - 90 ka gunak)."
+      },
+      {
+       "q": "Ek line: number play me sabse zaroori?",
+       "a": "Tark (logic) aur jaanch (check) - andaaza nahi."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -194,5 +452,14 @@
    "title": "Yaad rakho",
    "text": "Sankhyaon ke niyam jaano - puzzles aasan ho jaate hain."
   }
- ]
+ ],
+ "deep_points": [
+  "Cryptarithm me akshar sankhyaon ko chhupate hain - COD + COD = DOC jaisi paheliyan.",
+  "Fibonacci anukram: 1, 1, 2, 3, 5, 8, 13... har number pehle do ka jod hota hai.",
+  "Divisibility ke niyam: 2 (joda), 3 (ankon ka jod 3 se), 5 (ant me 0/5), 9 (ankon ka jod 9 se), 11 (ekantarit ankon ka farak).",
+  "Sankhyaon ke jadu: kisi 2-ank wali sankhya ko ulta karke jodne par 9, 99 ya 1089 jaise jawaab aate hain.",
+  "Puzzle hal karne ke liye tark (logic) aur system ka istemaal karo - seedha andaaza nahi."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

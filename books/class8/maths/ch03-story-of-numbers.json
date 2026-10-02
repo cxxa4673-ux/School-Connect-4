@@ -15,6 +15,237 @@
    "text": "Sankhya kab aur kaise bani - zero ki khoj!"
   },
   {
+   "type": "h2",
+   "text": "1. Ginti ka safar",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Pehle log ginti ke liye ungliyan, lakdi ke tukde, pathhar aur \"gatte (tally)\" use karte the - har paanch par ek tirchhi lakeer. Misr (Egypt) aur Babil me alag-alag chinh bane; Rome me Roman numerals (I, V, X, L, C, D, M) chale. Bharat me dashamlav paddhati (0-9 ke das ank) aur - sabse badi khoj - \"shunya\" (zero) paida hua. Yahi paddhati duniya bhar me pahunchi aur aaj bhi chalti hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "System",
+    "Ank/Udaharan"
+   ],
+   "rows": [
+    [
+     "Gatte (tally)",
+     "IIII par tirchhi lakeer - paanch-paanch"
+    ],
+    [
+     "Roman",
+     "I=1, V=5, X=10, L=50, C=100, D=500, M=1000"
+    ],
+    [
+     "Bharatiya dashamlav",
+     "0, 1, 2, 3, 4, 5, 6, 7, 8, 9 - sthaan ke hisaab se maan"
+    ],
+    [
+     "Binary (computer)",
+     "Sirf 0 aur 1"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Shunya ki khoj aur bharatiya ganitgya",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Shunya (zero) sirf \"kuchh nahi\" nahi - woh ek sankhya hai jiske apne niyam hain. Brahmagupta ne 628 AD me \"Brahmasphutasiddhanta\" me shunya aur rin (negative) sankhyaon ke niyam likhe - jaise a + 0 = a aur a x 0 = 0. Aryabhatta ne sthaan-man (place value) aur varg-mool-ghan-mool likhe; Bhaskaracharya ki \"Lilavati\" me kai paheliyan-thiyoram hain; Mahavira ne bhi ganit par likha. Arab vyapariyon ke zariye yeh paddhati Europe pahunchi - wahan se \"Arabic numerals\" naam pada, par asli khoj Bharatiya hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Ganitgya",
+    "Yogdan"
+   ],
+   "rows": [
+    [
+     "Aryabhatta",
+     "Sthaan-man, varg-mool/ghan-mool, dashamlav paddhati"
+    ],
+    [
+     "Brahmagupta",
+     "Shunya aur rin sankhyaon ke niyam (628 AD)"
+    ],
+    [
+     "Bhaskaracharya",
+     "Lilavati - ganit ki prasiddh kitab"
+    ],
+    [
+     "Mahavira",
+     "Ganit-sar-sangrah - bhinn aur anupat"
+    ],
+    [
+     "Ramanujan",
+     "Sankhya-siddhant ke adbhut parinam (20th sadi)"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Roman numerals aur sthaan-man",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Roman numerals me chhota ank bade ke aage likha jaaye to ghatao aur peeche likha jaaye to jodo - IV = 4, VI = 6, IX = 9, XI = 11, XL = 40, XC = 90, CD = 400, CM = 900. Ek hi chinh teen se zyada baar nahi likha jaata. Bharatiya sthaan-man me har sthaan 10 guna hai - ekon, dahai, saikda, hazaar, das-hazaar, laakh, das-laakh, crore. Isliye 1 laakh = 100 thousand aur 1 crore = 100 laakh = 10 million.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Sankhyatmak prashn",
+   "lines": [
+    [
+     "Sawaal: 1987 ko Roman numerals me likho.",
+     ""
+    ],
+    [
+     "(1) 1000 = M.",
+     ""
+    ],
+    [
+     "(2) 900 = CM.",
+     ""
+    ],
+    [
+     "(3) 80 = LXXX.",
+     ""
+    ],
+    [
+     "(4) 7 = VII.",
+     ""
+    ],
+    [
+     "(5) Sab jodo: M + CM + LXXX + VII = MCMLXXXVII. Jaanch: M",
+     ""
+    ],
+    [
+     "(6) + CM",
+     ""
+    ],
+    [
+     "(7) + L",
+     ""
+    ],
+    [
+     "(8) + XXX",
+     ""
+    ],
+    [
+     "(9) + VII",
+     ""
+    ],
+    [
+     "(10) = 1987 - sahi.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Shunya ki khoj ne ganit me kya badlav laaya?",
+     ""
+    ],
+    [
+     "(1) Bina shunya ke sthaan-man (place value) adhoora tha - 10, 100, 1000 me farak nahi dikhta.",
+     ""
+    ],
+    [
+     "(2) Shunya se \"khali jagah\" ka chinh mila - 205 aur 25 alag likhe ja sakte hain.",
+     ""
+    ],
+    [
+     "(3) Shunya ke niyam (a + 0 = a, a x 0 = 0) se ganit ke niyam pakke hue.",
+     ""
+    ],
+    [
+     "(4) Dashamlav bhinn (0.5) aur badi sankhyaon ki likhawat aasan hui.",
+     ""
+    ],
+    [
+     "(5) Ant me likho: isliye shunya ko \"Bharat ka sabse bada tohfa\" kaha jaata hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: Roman numeral me ek chinh ko chaar ya zyada baar likh dena - IIII (galat) ki jagah IV likhna chahiye. Aur \"0\" Roman me nahi hota - shunya ka koi Roman chinh nahi hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: dashamlav paddhati ko Europe \"Arabic\" kehta hai kyunki Arab vyapari use le gaye - par asli janm Bharat me hua. \"Fibonacci\" (Italy) ne Arab se yeh paddhati seekh kar Europe me failai; uski kitab \"Liber Abaci\" (1202) mashhoor hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Shunya ke niyam kisne likhe?   (Uttar: Brahmagupta ne - 628 AD me Brahmasphutasiddhanta me.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "XL ka maan kya hai?   (Uttar: 40 - X (10) se pehle L (50) ka matlab 50 - 10 = 40.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Apna janmdin Roman me",
+   "text": "Apna janmdin (din-mahina-saal) Roman numerals me likho. Neeche likho: kis hisse me sabse zyada chinh lage?",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Pehle log ginti ke liye ungliyan, lakdi ke tukde aur gatte (tally) use karte the.",
+    "Bharat me hi shunya (zero) ki khoj hui - Brahmagupta ne 628 AD me iske niyam likhe.",
+    "Bharatiya dashamlav paddhati (0-9 ke 10 ank) duniya bhar me pahunchi - Arab vyapariyon ke zariye.",
+    "Aryabhatta, Brahmagupta, Bhaskaracharya aur Mahavira ne ganit ke kaee niyam likhe.",
+    "Aaj computer bhi 0 aur 1 par chalta hai - binary system.",
+    "Sankhyaon ke prakar: prakritik (1, 2, 3...), poorn (0, 1, 2...), integer (..., -1, 0, 1...), parimey aur aparimey.",
+    "Decimal, zero aur negative numbers - teenon ki jadein hamare desh me hain."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -35,18 +266,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Pehle log ginti ke liye ungliyan, lakdi ke tukde aur gatte (tally) use karte the."
-  },
-  {
-   "type": "p",
-   "text": "Bharat me hi shunya (zero) ki khoj hui - Brahmagupta ne 628 AD me iske niyam likhe."
-  },
-  {
-   "type": "p",
-   "text": "Bharatiya dashamlav paddhati (0-9 ke 10 ank) duniya bhar me pahunchi - Arab vyapariyon ke zariye."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -61,22 +280,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Aryabhatta, Brahmagupta, Bhaskaracharya aur Mahavira ne ganit ke kaee niyam likhe."
-  },
-  {
-   "type": "p",
-   "text": "Aaj computer bhi 0 aur 1 par chalta hai - binary system."
-  },
-  {
-   "type": "p",
-   "text": "Sankhyaon ke prakar: prakritik (1, 2, 3...), poorn (0, 1, 2...), integer (..., -1, 0, 1...), parimey aur aparimey."
-  },
-  {
-   "type": "p",
-   "text": "Decimal, zero aur negative numbers - teenon ki jadein hamare desh me hain."
   },
   {
    "type": "table",
@@ -192,6 +395,68 @@
        "a": "Apne shabdon me likho: Pehle log ginti ke liye ungliyan, lakdi ke tukde aur gatte (tally) use karte the. Bharat me hi shunya (zero) ki khoj hui - Brahmagupta ne 628 AD me iske niyam likhe."
       }
      ]
+    },
+    {
+     "name": "Exercise (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "IX + XI ka maan likho.",
+       "a": "9 + 11 = 20 (XX)."
+      },
+      {
+       "q": "1998 ko Roman me likho.",
+       "a": "MCMXCVIII."
+      },
+      {
+       "q": "1 crore me kitne laakh?",
+       "a": "100 laakh (10 million)."
+      },
+      {
+       "q": "Binary system me kaun-kaun se ank hote hain?",
+       "a": "Sirf 0 aur 1 - computer isi par chalta hai."
+      },
+      {
+       "q": "\"Lilavati\" kiski rachna hai?",
+       "a": "Bhaskaracharya ki."
+      },
+      {
+       "q": "Kya Roman me shunya likha ja sakta hai?",
+       "a": "Nahi - Roman system me shunya ka chinh nahi tha."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas",
+     "type": "extra",
+     "items": [
+      {
+       "q": "CM + XL ka maan?",
+       "a": "900 + 40 = 940."
+      },
+      {
+       "q": "Ek laakh ko sankhya me likho.",
+       "a": "1,00,000 = 100,000."
+      },
+      {
+       "q": "Kaunsa chhota hai: 1 million ya 1 crore?",
+       "a": "1 million (10 laakh) - crore se chhota."
+      },
+      {
+       "q": "Do bharatiya ganitgyaon ke naam likho.",
+       "a": "Aryabhatta aur Brahmagupta."
+      },
+      {
+       "q": "Ank \"0\" ke bina 205 kaise likhte?",
+       "a": "205 aur 25 me farak nahi dikhta - isliye shunya zaroori."
+      },
+      {
+       "q": "Ek line: ganit ka sabse purana \"app\"?",
+       "a": "Ginti aur sthaan-man - hazaaron saal purana."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -201,5 +466,16 @@
    "title": "Yaad rakho",
    "text": "Ganit ki jadein Bharat me hain - garv karo."
   }
- ]
+ ],
+ "deep_points": [
+  "Pehle log ginti ke liye ungliyan, lakdi ke tukde aur gatte (tally) use karte the.",
+  "Bharat me hi shunya (zero) ki khoj hui - Brahmagupta ne 628 AD me iske niyam likhe.",
+  "Bharatiya dashamlav paddhati (0-9 ke 10 ank) duniya bhar me pahunchi - Arab vyapariyon ke zariye.",
+  "Aryabhatta, Brahmagupta, Bhaskaracharya aur Mahavira ne ganit ke kaee niyam likhe.",
+  "Aaj computer bhi 0 aur 1 par chalta hai - binary system.",
+  "Sankhyaon ke prakar: prakritik (1, 2, 3...), poorn (0, 1, 2...), integer (..., -1, 0, 1...), parimey aur aparimey.",
+  "Decimal, zero aur negative numbers - teenon ki jadein hamare desh me hain."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

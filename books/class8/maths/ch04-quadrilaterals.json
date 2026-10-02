@@ -15,6 +15,185 @@
    "text": "Chaar bhuja wale aakar - square se lekar rhombus tak!"
   },
   {
+   "type": "h2",
+   "text": "1. Chaturbhuj (quadrilateral) aur uske kone",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Quadrilateral ek band aakar hai jiski 4 bhujaayein, 4 kone aur 4 shirsh (vertices) hote hain. Uske andar ke kono ka jod hamesha 360 hota hai (degree). Isliye ek kona 360 se ghata kar baaki teenon ka jod nikal sakte hain. Quadrilateral ke do vikarn (diagonals) hote hain - aamne-saamne ke shirshon ko jodti hain. Quadrilateral ke prakar: trapezium, samantar chaturbhuj (parallelogram), aayat (rectangle), varg (square), sam chaturbhuj (rhombus) aur patang (kite).",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Aakar",
+    "Khaas gun"
+   ],
+   "rows": [
+    [
+     "Samantar chaturbhuj",
+     "Aamne-saamne bhujaayein barabar-samantar; vikarn aadhe kat-te hain"
+    ],
+    [
+     "Aayat (rectangle)",
+     "Chaaron kone 90; vikarn barabar"
+    ],
+    [
+     "Varg (square)",
+     "Chaaron bhujaayein barabar + chaaron kone 90"
+    ],
+    [
+     "Sam chaturbhuj (rhombus)",
+     "Chaaron bhujaayein barabar; vikarn 90 par kat-te hain"
+    ],
+    [
+     "Trapezium",
+     "Ek jodi aamne-saamne bhujaayein samantar"
+    ],
+    [
+     "Patang (kite)",
+     "Do-do jodi barabar bhujaayein; ek vikarn sabse lamba"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Samantar chaturbhuj ke gun",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Parallelogram ke gun: (1) aamne-saamne bhujaayein barabar aur samantar. (2) aamne-saamne kone barabar. (3) Kramik (adjacent) kono ka jod 180 hota hai - kyunki woh sah-sambandhi (co-interior) hote hain. (4) Vikarn ek doosre ko aadha-aadha kat-te hain - AC aur BD ka katne wala bindu dono ka madhya-bindu hota hai. Rectangle, square aur rhombus - teenon parallelogram hi hain, kuchh extra gun ke saath.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Sankhyatmak prashn",
+   "lines": [
+    [
+     "Sawaal: Ek parallelogram me ek kona 70 hai - baaki teenon kone nikaalo.",
+     ""
+    ],
+    [
+     "(1) Aamne-saamne kona barabar: saamne wala kona bhi 70.",
+     ""
+    ],
+    [
+     "(2) Kramik kono ka jod 180: 180 - 70 = 110.",
+     ""
+    ],
+    [
+     "(3) Chautha kona bhi 110 (saamne wala).",
+     ""
+    ],
+    [
+     "(4) Jaanch: 70 + 110 + 70 + 110 = 360 - sahi. Isliye kone: 70, 110, 70, 110.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Kono ke hisaab se naam aur vishesh",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Kono ke hisaab se: jis chaturbhuj ke chaaron kone 90 hon woh aayat hai; agar chaaron bhujaayein bhi barabar hon to varg. \"Sam chaturbhuj\" ki bhujaayein barabar hoti hain par kone 90 nahi. Trapezium me ek jodi samantar; samdwi (isosceles) trapezium me samantar-itar bhujaayein barabar hoti hain. Patang (kite) ke do-do jodi barabar bhujaayein - iska ek vikarn doosre ko 90 par kaat-ta hai. Isi jaanch se pariksha me aakar ki pehchaan hoti hai.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Kaise jaanoge ki ek chaturbhuj varg hai? Do tarike likho.",
+     ""
+    ],
+    [
+     "(1) Tarika 1: chaaron bhujaayein barabar + chaaron kone 90 + vikarn barabar aur 90 par kat-te hain.",
+     ""
+    ],
+    [
+     "(2) Tarika 2: pehle check karo ki woh samantar chaturbhuj hai (dono jodi samantar), phir ek kona 90 aur do kramik bhujaayein barabar - aise hi varg hota hai.",
+     ""
+    ],
+    [
+     "(3) Dhyaan do: sirf chaaron bhujaayein barabar hone se varg nahi, \"sam chaturbhuj\" ho sakta hai - kone 90 bhi check karo.",
+     ""
+    ],
+    [
+     "(4) Aakhir me likho: isliye aakar pehchaanne ke liye bhuja-kona-vikarn - teenon par nazar rakho.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: \"sam chaturbhuj\" ko varg maan lena. Rhombus me chaaron bhujaayein barabar hoti hain par kone 90 nahi hote - par uska area vikarnon se aata hai: 1/2 x d1 x d2."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: kisi bhi quadrilateral ke bahari kono (exterior angles) ka jod bhi 360 hota hai. Aur vikarn jis chaturbhuj me ek doosre ko kat-te hain, woh parallelogram hota hai - yeh converse test pariksha me kaam aata hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Quadrilateral ke andar ke kono ka jod kitna?   (Uttar: 360.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Sam chaturbhuj ke vikarn ka kya gun hai?   (Uttar: Ek doosre ko 90 par kaat-te hain.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Aakar banao",
+   "text": "Kaagaz par 5 quadrilateral banao - trapezium, parallelogram, rectangle, rhombus, kite. Har ek ki bhujaayein naapo aur kone naapo (protractor se) - likho kya paya.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Quadrilateral wo band aakar hai jiski 4 bhujaayein aur 4 kone hote hain.",
+    "Iske prakar: samantar chaturbhuj (parallelogram), aayat (rectangle), varg (square), samachaturbhuj (rhombus), trapejaaium, patang (kite).",
+    "Quadrilateral ke andar ke kono ka jod 360° hota hai.",
+    "Parallelogram me aamne-saamne ki bhujaayein barabar aur samantar hoti hain; aamne-saamne ke kone barabar.",
+    "Rectangle ke saare kone 90°; square me saare kone 90° aur saari bhujaayein barabar; rhombus me saari bhujaayein barabar."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -35,14 +214,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Quadrilateral wo band aakar hai jiski 4 bhujaayein aur 4 kone hote hain."
-  },
-  {
-   "type": "p",
-   "text": "Iske prakar: samantar chaturbhuj (parallelogram), aayat (rectangle), varg (square), samachaturbhuj (rhombus), trapejaaium, patang (kite)."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -57,18 +228,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Quadrilateral ke andar ke kono ka jod 360° hota hai."
-  },
-  {
-   "type": "p",
-   "text": "Parallelogram me aamne-saamne ki bhujaayein barabar aur samantar hoti hain; aamne-saamne ke kone barabar."
-  },
-  {
-   "type": "p",
-   "text": "Rectangle ke saare kone 90°; square me saare kone 90° aur saari bhujaayein barabar; rhombus me saari bhujaayein barabar."
   },
   {
    "type": "table",
@@ -188,6 +347,68 @@
        "a": "Apne shabdon me likho: Quadrilateral wo band aakar hai jiski 4 bhujaayein aur 4 kone hote hain. Iske prakar: samantar chaturbhuj (parallelogram), aayat (rectangle), varg (square), samachaturbhuj (rhombus), trapejaaium, patang (kite)."
       }
      ]
+    },
+    {
+     "name": "Exercise (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ek quadrilateral ke teen kone 80, 95, 100 hain - chautha kona?",
+       "a": "360 - 275 = 85."
+      },
+      {
+       "q": "Parallelogram me kramik kono ka jod kya?",
+       "a": "180."
+      },
+      {
+       "q": "Kaunse chaturbhuj me chaaron kone 90 hote hain?",
+       "a": "Aayat aur varg."
+      },
+      {
+       "q": "Kite me kitni jodi bhujaayein barabar?",
+       "a": "Do jodi."
+      },
+      {
+       "q": "Trapezium kya hota hai?",
+       "a": "Ek jodi aamne-saamne bhujaayein samantar wala chaturbhuj."
+      },
+      {
+       "q": "Ek chaturbhuj ke do kone 90, 90 hain aur baaki do barabar - kaunsa aakar?",
+       "a": "Aayat ya parallelogram ke kone - baaki do 90, 90 (rectangle)."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Varg ke vikarn ka kya gun?",
+       "a": "Barabar aur 90 par kat-te hain."
+      },
+      {
+       "q": "Parallelogram ka area formula likho.",
+       "a": "Area = aadhaar x unchai (base x height)."
+      },
+      {
+       "q": "Rhombus ka area vikarnon se?",
+       "a": "1/2 x (vikarn 1) x (vikarn 2)."
+      },
+      {
+       "q": "Kya aayat ek parallelogram hai?",
+       "a": "Haan - chaaron kone 90 wala parallelogram."
+      },
+      {
+       "q": "Bahari kono ka jod?",
+       "a": "360 (har chaturbhuj me)."
+      },
+      {
+       "q": "Ek line: aakar pehchaanne ka aasan tarika?",
+       "a": "Bhujaayan + kone + vikarn - teenon ka gun dekho."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -197,5 +418,14 @@
    "title": "Yaad rakho",
    "text": "Quadrilateral ke kono ka jod hamesha 360° - yaad rakho."
   }
- ]
+ ],
+ "deep_points": [
+  "Quadrilateral wo band aakar hai jiski 4 bhujaayein aur 4 kone hote hain.",
+  "Iske prakar: samantar chaturbhuj (parallelogram), aayat (rectangle), varg (square), samachaturbhuj (rhombus), trapejaaium, patang (kite).",
+  "Quadrilateral ke andar ke kono ka jod 360° hota hai.",
+  "Parallelogram me aamne-saamne ki bhujaayein barabar aur samantar hoti hain; aamne-saamne ke kone barabar.",
+  "Rectangle ke saare kone 90°; square me saare kone 90° aur saari bhujaayein barabar; rhombus me saari bhujaayein barabar."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

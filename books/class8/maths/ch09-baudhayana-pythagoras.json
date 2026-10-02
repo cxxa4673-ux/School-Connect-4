@@ -15,6 +15,230 @@
    "text": "Samkon triangle ka sabse bada niyam - jiski khoj Bharat me hui!"
   },
   {
+   "type": "h2",
+   "text": "1. Samkon (right-angled) triangle",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Samkon triangle me ek kona 90 hota hai. Iski teen bhujaayein: samkon banane wali do bhujaayein \"aadhaar (base)\" aur \"lamb (perpendicular)\" kehlati hain, aur 90 ke saamne wali sabse badi bhuja \"karn (hypotenuse)\" hoti hai. Karn hamesha samkon ke saamne hoti hai - isliye woh sabse lambi hoti hai. Isi triangle par Baudhayana-Pythagoras ka niyam lagta hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Naam",
+    "Kahan",
+    "Khaas baat"
+   ],
+   "rows": [
+    [
+     "Aadhaar (base)",
+     "Samkon ke paas ek traf",
+     "Chhoti/badi ho sakti hai"
+    ],
+    [
+     "Lamb (height)",
+     "Samkon ke paas doosri traf",
+     "90 par"
+    ],
+    [
+     "Karn (hypotenuse)",
+     "90 ke saamne",
+     "Sabse lambi bhuja"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Theorem - niyam",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Samkon triangle me karn ka varg (square) baaki do bhujaon ke vargon ke jod ke barabar hotaa hai: (karn)^2 = (aadhaar)^2 + (lamb)^2. Matlab agar aadhaar 3 aur lamb 4 ho to karn ka varg = 9 + 16 = 25, isliye karn = 5. Iska ulta (converse) bhi sach hai - agar kisi triangle me ek bhuja ka varg baaki do ke vargon ke jod ke barabar ho, to woh samkon triangle hai.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Sankhyatmak prashn",
+   "lines": [
+    [
+     "Sawaal: Ek samkon triangle me aadhaar 9 cm aur lamb 12 cm hai - karn nikaalo.",
+     ""
+    ],
+    [
+     "(1) Formula: karn^2 = aadhaar^2 + lamb^2.",
+     ""
+    ],
+    [
+     "(2) Rakho: karn^2 = 9^2 + 12^2 = 81 + 144 = 225.",
+     ""
+    ],
+    [
+     "(3) Karn = varg-mool 225 = 15 cm.",
+     ""
+    ],
+    [
+     "(4) Jaanch: 15^2 = 225 = 81 + 144 - sahi. Isliye karn 15 cm hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Triplets aur itihaas",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Pythagorean triplet aise teen poore numbers hote hain jo niyam ko sahi karte hain - jaise (3, 4, 5), (5, 12, 13), (8, 15, 17), (7, 24, 25), (20, 21, 29). Inhe banana: (2m, m^2 - 1, m^2 + 1) - m ke liye koi bhi number lo, m > 1. Itihaas ki baat: yeh niyam Bharat ke \"Baudhayana Shulbasutra\" me Pythagoras se lagbhag 300 saal pehle kisi tarah likha hua tha - isliye hum ise \"Baudhayana-Pythagoras theorem\" kehte hain.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "m",
+    "2m",
+    "m^2 - 1",
+    "m^2 + 1",
+    "Triplet"
+   ],
+   "rows": [
+    [
+     "2",
+     "4",
+     "3",
+     "5",
+     "(3, 4, 5)"
+    ],
+    [
+     "3",
+     "6",
+     "8",
+     "10",
+     "(6, 8, 10)"
+    ],
+    [
+     "4",
+     "8",
+     "15",
+     "17",
+     "(8, 15, 17)"
+    ],
+    [
+     "5",
+     "10",
+     "24",
+     "26",
+     "(10, 24, 26)"
+    ],
+    [
+     "6",
+     "12",
+     "35",
+     "37",
+     "(12, 35, 37)"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Kya (6, 8, 10) ek samkon triangle ka triplet hai? Jaanch karo.",
+     ""
+    ],
+    [
+     "(1) Sabse badi bhuja 10 - wahi karn hogi.",
+     ""
+    ],
+    [
+     "(2) Karn ka varg: 10^2 = 100.",
+     ""
+    ],
+    [
+     "(3) Baaki do ka jod: 6^2 + 8^2 = 36 + 64 = 100.",
+     ""
+    ],
+    [
+     "(4) Dono barabar - 100 = 100.",
+     ""
+    ],
+    [
+     "(5) Isliye haan, (6, 8, 10) valid triplet hai. Aakhir me likho: isi tarah 3-4-5 ka gunak bhi hamesha triplet hota hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: sabse lambi bhuja ko pehchaanna bhoolna. Sawaal me 3, 4, 5 diya ho to 5 karn hai; par agar 6, 8, 10 ho to karn 10 hai. Galti se agar 6^2 + 10^2 = 8^2 likh do to hisaab galat - pehle karn chuno."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: is theorem ka ulta (converse) building aur carpentry me kaam aata hai - mason \"3-4-5\" rassi se 90 ka kona banate hain. Aur Bhaskaracharya ne is theorem ka \"proof\" bhi likha (Behold! wala chitra-tarika - bina shabd, chitra se saaboot)."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Theorem ka formula likho.   (Uttar: (karn)^2 = (aadhaar)^2 + (lamb)^2.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Karn kahan hoti hai?   (Uttar: Samkon (90) ke saamne - sabse lambi bhuja.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Triplet banayo",
+   "text": "Formula (2m, m^2 - 1, m^2 + 1) se m = 7 aur m = 8 ke triplet banao aur jaanch karo.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Baudhayana Shulbasutra me samkon triangle ka niyam likha hua hai - Pythagoras se lagbhag 300 saal pehle.",
+    "Niyam: samkon triangle me (karn)^2 = (aadhaar)^2 + (lamb)^2.",
+    "Jaise 3, 4, 5 ka triangle samkon hota hai: 9 + 16 = 25.",
+    "Karn (hypotenuse) hamesha sabse badi bhuja hoti hai, samkon ke saamne.",
+    "Pythagorean triplets: 3-4-5, 5-12-13, 8-15-17, 7-24-25.",
+    "Is niyam se doori bhi nikaal sakte hain - nakshe par ya khule maidan me."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -35,14 +259,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Baudhayana Shulbasutra me samkon triangle ka niyam likha hua hai - Pythagoras se lagbhag 300 saal pehle."
-  },
-  {
-   "type": "p",
-   "text": "Niyam: samkon triangle me (karn)^2 = (aadhaar)^2 + (lamb)^2."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -57,22 +273,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Jaise 3, 4, 5 ka triangle samkon hota hai: 9 + 16 = 25."
-  },
-  {
-   "type": "p",
-   "text": "Karn (hypotenuse) hamesha sabse badi bhuja hoti hai, samkon ke saamne."
-  },
-  {
-   "type": "p",
-   "text": "Pythagorean triplets: 3-4-5, 5-12-13, 8-15-17, 7-24-25."
-  },
-  {
-   "type": "p",
-   "text": "Is niyam se doori bhi nikaal sakte hain - nakshe par ya khule maidan me."
   },
   {
    "type": "diagram",
@@ -199,6 +399,68 @@
        "a": "varg-mool(169 - 25) = 12 m."
       }
      ]
+    },
+    {
+     "name": "Exercise (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Aadhaar 5, lamb 12 - karn?",
+       "a": "13 (25 + 144 = 169)."
+      },
+      {
+       "q": "Karn 26, lamb 24 - aadhaar?",
+       "a": "10 (676 - 576 = 100)."
+      },
+      {
+       "q": "Kya (9, 12, 15) triplet hai?",
+       "a": "Haan - 81 + 144 = 225 = 15^2."
+      },
+      {
+       "q": "Theorem kis kitab me Pythagoras se pehle likha tha?",
+       "a": "Baudhayana Shulbasutra me."
+      },
+      {
+       "q": "5 m ki rassi se 90 ka kona kaise?",
+       "a": "3-4-5 ka gunak - teen taraf naap kar rassi se."
+      },
+      {
+       "q": "Converse theorem kya hai?",
+       "a": "Agar bhujaon ke varg ka jod karn ke varg ke barabar ho to triangle samkon hai."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas",
+     "type": "extra",
+     "items": [
+      {
+       "q": "(7, 24, 25) me karn kaun?",
+       "a": "25 - 49 + 576 = 625."
+      },
+      {
+       "q": "m = 9 se triplet banao.",
+       "a": "(18, 80, 82) - 18^2 + 80^2 = 324 + 6400 = 6724 = 82^2."
+      },
+      {
+       "q": "10 m ladder, deewar 8 m - niche kitni door?",
+       "a": "6 m (100 - 64 = 36)."
+      },
+      {
+       "q": "Kya (2, 3, 4) triplet hai?",
+       "a": "Nahi - 4 + 9 = 13, 16 nahi."
+      },
+      {
+       "q": "Ek shabd: 90 ke saamne wali bhuja?",
+       "a": "Karn (hypotenuse)."
+      },
+      {
+       "q": "Ek line: theorem ka faayda?",
+       "a": "Do bhujaayein pata hon to teesri turant - naapne ki zaroorat nahi."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -208,5 +470,15 @@
    "title": "Yaad rakho",
    "text": "Bharat ki khoj ko bhoolna nahi - Baudhayana-Pythagoras niyam."
   }
- ]
+ ],
+ "deep_points": [
+  "Baudhayana Shulbasutra me samkon triangle ka niyam likha hua hai - Pythagoras se lagbhag 300 saal pehle.",
+  "Niyam: samkon triangle me (karn)^2 = (aadhaar)^2 + (lamb)^2.",
+  "Jaise 3, 4, 5 ka triangle samkon hota hai: 9 + 16 = 25.",
+  "Karn (hypotenuse) hamesha sabse badi bhuja hoti hai, samkon ke saamne.",
+  "Pythagorean triplets: 3-4-5, 5-12-13, 8-15-17, 7-24-25.",
+  "Is niyam se doori bhi nikaal sakte hain - nakshe par ya khule maidan me."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }
