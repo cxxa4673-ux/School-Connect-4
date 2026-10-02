@@ -883,7 +883,11 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                 {myReviewCount === 1 ? '' : 's'}
               </span>
             </div>
-            <Button variant="primary" onClick={() => setActiveTab('create-question')}>
+            <Button
+              variant="primary"
+              onClick={() => setActiveTab('create-question')}
+              aria-pressed={activeTab === 'create-question'}
+            >
               <Plus className="w-4 h-4" />
               <span>Create Question / Test</span>
             </Button>
@@ -1898,7 +1902,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
               </div>
             )}
 
-            <form onSubmit={handleCreateTest} className="space-y-3 text-xs">
+            <form noValidate onSubmit={handleCreateTest} className="space-y-3 text-xs">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div className="sm:col-span-2">
                   <label

@@ -32,6 +32,20 @@ beforeEach(() => {
 afterEach(cleanup);
 
 describe('chat discovery without pre-existing conversations', () => {
+  it('explains how to enable Add & Chat and binds the ID label to its input', () => {
+    render(<AddClassmateModal onClose={() => {}} />);
+    const idInput = screen.getByLabelText(/Enter the student's School-Connect Unique ID/i);
+    const add = screen.getByRole('button', { name: 'Add & Chat' });
+
+    expect((add as HTMLButtonElement).disabled).toBe(true);
+    expect(add.getAttribute('aria-describedby')).toBe('add-chat-requirement');
+    expect(screen.getByText(/Pehle School-Connect ID daalein/i)).toBeTruthy();
+
+    fireEvent.change(idInput, { target: { value: 'sc-stu-9342' } });
+    expect((add as HTMLButtonElement).disabled).toBe(false);
+    expect(add.hasAttribute('aria-describedby')).toBe(false);
+  });
+
   it('finds a real classmate by name and opens their unique-ID conversation', async () => {
     render(<AddClassmateModal onClose={() => {}} />);
     fireEvent.change(screen.getByPlaceholderText('Search classmates by name or ID...'), { target: { value: 'Zara' } });

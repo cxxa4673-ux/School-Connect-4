@@ -98,6 +98,18 @@ describe('Library page', () => {
   });
   afterEach(cleanup);
 
+  it('exposes the active library section as a pressed selector state', () => {
+    mount();
+    const ncert = screen.getByRole('button', { name: 'NCERT Hub' });
+    const school = screen.getByRole('button', { name: 'School Library' });
+    expect(ncert.getAttribute('aria-pressed')).toBe('true');
+    expect(school.getAttribute('aria-pressed')).toBe('false');
+
+    fireEvent.click(school);
+    expect(ncert.getAttribute('aria-pressed')).toBe('false');
+    expect(school.getAttribute('aria-pressed')).toBe('true');
+  });
+
   it('jis class ki NCERT book nahi hai, wahan se seedha School Library khulti hai', () => {
     state.currentUser = {
       id: 'student-a',

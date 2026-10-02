@@ -60,6 +60,17 @@ describe('history and scorecard fallback flow', () => {
     expect(state.testAttempts).toHaveLength(0);
   });
 
+  it('keeps the empty state honest when storage only contains a sample or another user’s attempt', () => {
+    state.testAttempts = [
+      { ...SAMPLE_SCORECARD_ATTEMPT },
+      { ...SAMPLE_SCORECARD_ATTEMPT, id: 'another-user-attempt', userId: 'another-user', isSample: false },
+    ];
+    render(<TestHistoryView />);
+
+    expect(screen.getByText('No completed tests yet')).toBeTruthy();
+    expect(screen.queryByLabelText('Exam')).toBeNull();
+  });
+
   it('shows summary insights, detailed solutions, and launches real targeted practice', () => {
     state.currentAttempt = SAMPLE_SCORECARD_ATTEMPT;
     render(<TestResultView />);

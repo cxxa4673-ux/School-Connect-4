@@ -98,6 +98,18 @@ describe('AIStudyTools', () => {
     expect(options).toContain('__add_new__');
   });
 
+  it('explains how to enable Generate when no topic has been entered', () => {
+    render(<AIStudyTools />);
+    const generate = screen.getByRole('button', { name: 'Generate Explain' });
+    expect((generate as HTMLButtonElement).disabled).toBe(true);
+    expect(generate.getAttribute('aria-describedby')).toBe('ai-study-generate-help');
+    expect(screen.getByText(/Pehle topic ya question likhein/i)).toBeTruthy();
+
+    fireEvent.change(screen.getByLabelText('Topic / Question'), { target: { value: 'Torque' } });
+    expect((generate as HTMLButtonElement).disabled).toBe(false);
+    expect(generate.hasAttribute('aria-describedby')).toBe(false);
+  });
+
   it('starts in Auto, permits manual selection, and resets to Auto after a refresh', () => {
     const view = render(<AIStudyTools />);
     const subject = screen.getByLabelText('Subject') as HTMLSelectElement;

@@ -112,6 +112,7 @@ export const Library: React.FC = () => {
             <Button variant="ghost"
               key={key}
               type="button"
+              aria-pressed={section === key}
               onClick={() => setSection(key)}
               className={`px-4 py-2 rounded-lg text-xs font-bold transition-all duration-200 ${
                 section === key
