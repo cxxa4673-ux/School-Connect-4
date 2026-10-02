@@ -15,24 +15,195 @@
    "text": "Craft: Best out of Waste (Art Education) - padho, samjho, karo."
   },
   {
-   "type": "p",
-   "text": "Kachre se upyogi cheezein banao."
+   "type": "h2",
+   "text": "1. Waste se best kyun?",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Plastic bottle se pot ya bird feeder."
+   "text": "Ghar me roz kooda nikalta hai - plastic bottle, purane akhbaar, tin ke dabbe, kapde ke tukde. Inhe phenkne ke bajaye hum naye kaam ki cheez bana sakte hain. Isi ko \"best out of waste\" (purane se naya) kehte hain.",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Purane akhbaar se paper bag."
+   "text": "Iska double fayda hai: kachra kam hota hai (pradushan kam) aur bina kharch ke sundar cheezein banti hain. Yahi \"3R\" - Reduce (kam karo), Reuse (dobara use karo), Recycle (naya banao) - ka asar mein roop hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kachra",
+    "Kya bana sakte hain"
+   ],
+   "rows": [
+    [
+     "Plastic bottle",
+     "pen stand, flower pot, bird feeder, jhadu"
+    ],
+    [
+     "Akhbaar",
+     "paper bag, envelope, kagaz ka pankha, mache"
+    ],
+    [
+     "Tin ke dabbe",
+     "pencil box, money bank, diya stand"
+    ],
+    [
+     "Purane kapde",
+     "thaila, pochha, gudda ke kapde, patti"
+    ],
+    [
+     "CD/mobile box",
+     "deewar ki saja, coaster, jewellery box"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Ek project: plastic bottle ka pen stand",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Purane kapde se thaila (bag)."
+   "text": "Aao ek pen stand banayein. (1) Bottle ko saaf karo aur upar se kaato (bade ki madad se). (2) Kinare ko taar/feeta se saaf karo. (3) Kapde, kaagaz ya rang se sajao - apni pasand ke pattern banao. (4) Neeche halka gada banao taaki seedha khada rahe. (5) Ant me kaagaz par naam lagao - \"Mera Pen Stand\".",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Step",
+    "Kya karna hai",
+    "Savdhani"
+   ],
+   "rows": [
+    [
+     "1. Saaf karo",
+     "bottle dho kar sukhana",
+     "kachra alag - safai"
+    ],
+    [
+     "2. Kaato",
+     "bade ki nigrani me cutter",
+     "ungli door rakho"
+    ],
+    [
+     "3. Sajao",
+     "rang, kapda, kaagaz, tape",
+     "glue halke se"
+    ],
+    [
+     "4. Finish",
+     "kinare saaf, naama likho",
+     "kinaara tiksha na ho"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Composting - koode ka khaad",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Creativity + paryavaran raksha - dono fayde."
+   "text": "Geela kachra (sabzi-fal ke chhilke, chai patti, patte) ko gaddhe me daal kar dhak do. Kuch hafte baad unmein khaad (compost) ban jaata hai - jo paudhon ke liye best khad hai. Isse kooda-daan halka rehta hai aur mitti ki shakti badhti hai.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Ek akhbaar se paper bag banane ke steps likho.",
+     ""
+    ],
+    [
+     "(1) Akhbaar ko khole kar tikona (diagonal) mukao.",
+     ""
+    ],
+    [
+     "(2) Fold kar ke ek bhaag se needle jaisa dhaancha banao.",
+     ""
+    ],
+    [
+     "(3) Kinare glue/tape se chipka do.",
+     ""
+    ],
+    [
+     "(4) Upar ka hissa palat kar handle banao.",
+     ""
+    ],
+    [
+     "(5) Neeche chowkda base banao jisse bag khada rahe.",
+     ""
+    ],
+    [
+     "(6) Ant me likho: ye bag plastic ka badal hai - aur mitti me gal jaata hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: kachi sabzi ke chhilke aur plastic ko ek hi koode me daalna. Geela kachra (kitchen) aur sookha (plastic-kagaz) alag rakho - tabhi compost banta hai aur recycle aasan hota hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: plastic ko jalaana zeher failata hai. Use alag karke recycle centre ya safai-wale ko do. Ek plastic bottle ko dobara use karna usse behtar hai ki use jala do."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "3R ke teen naam likho.   (Uttar: Reduce, Reuse, Recycle.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Compost kis kachre se banta hai?   (Uttar: Geela kachra - sabzi-fal ke chhilke, patte, chai patti.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Mera best out of waste",
+   "text": "Ghar ke kachre se ek cheez banao (pen stand, paper bag, flower pot). Uska steps, saman (material) aur photo/naama ek page par likho. Ant me likho: isse kya-kya fayda hua.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Kachre se upyogi cheezein banao.",
+    "Plastic bottle se pot ya bird feeder.",
+    "Purane akhbaar se paper bag.",
+    "Purane kapde se thaila (bag).",
+    "Creativity + paryavaran raksha - dono fayde."
+   ],
+   "deep": true
   },
   {
    "type": "table",
@@ -152,6 +323,68 @@
        "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
       }
      ]
+    },
+    {
+     "name": "Aage ke prashn (jawab ke saath)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Best out of waste ka kya matlab hai?",
+       "a": "Purani/kachre cheezon se nayi kaam ki cheez banana."
+      },
+      {
+       "q": "Iske do fayde likho.",
+       "a": "Kachra-pradushan kam hota hai aur bina kharch sundar cheezein banti hain."
+      },
+      {
+       "q": "Ek plastic bottle se kya bana sakte hain?",
+       "a": "Pen stand, flower pot, bird feeder."
+      },
+      {
+       "q": "Geela aur sookha kachra kya hai?",
+       "a": "Geela - kitchen ka (chhilke, patte); sookha - kagaz, plastic, metal."
+      },
+      {
+       "q": "Compost kya hota hai?",
+       "a": "Kachre se bani kaali khaad - paudhon ke liye best."
+      },
+      {
+       "q": "Purane kapde ka kya kar sakte hain?",
+       "a": "Thaila, pochha, gudda ke kapde ya quilt banane me."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas: soch aur kaushal",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Kooda kam karne ka ek tarika likho.",
+       "a": "Kapda thaila use karo, plastic bag nahi."
+      },
+      {
+       "q": "Kaagaz dobara kaise use kar sakte hain?",
+       "a": "Dono taraf likho, purane kaagaz se envelope/bag banao."
+      },
+      {
+       "q": "Sabse zaroori savdhani kya hai?",
+       "a": "Cutter/kaatosni bade ki nigrani me use karo."
+      },
+      {
+       "q": "Ek line likho: safai aur kala ka rishta?",
+       "a": "Purani cheez se nayi cheez banane se safai aur kaynat dono bachti hai."
+      },
+      {
+       "q": "Kya jala hua kachra sookha kachra kehlata hai?",
+       "a": "Nahi - jalaana alag cheez hai; jala hua kachra zeher failata hai."
+      },
+      {
+       "q": "Ek project ka saman likho jo pen stand me lagta hai.",
+       "a": "Bottle, kaga, glue, tape, rang/kapda, kainchi."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -161,5 +394,14 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
   }
- ]
+ ],
+ "deep_points": [
+  "Kachre se upyogi cheezein banao.",
+  "Plastic bottle se pot ya bird feeder.",
+  "Purane akhbaar se paper bag.",
+  "Purane kapde se thaila (bag).",
+  "Creativity + paryavaran raksha - dono fayde."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

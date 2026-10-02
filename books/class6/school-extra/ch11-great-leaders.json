@@ -15,24 +15,187 @@
    "text": "Great Leaders and Thinkers (GK) - padho, samjho, karo."
   },
   {
-   "type": "p",
-   "text": "Gautam Buddha - karuna aur ahimsa."
+   "type": "h2",
+   "text": "1. Mahaan sochne wale kaun the?",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Mahavir Swami - satya aur aparigrah."
+   "text": "Bharat ki parampara me aise bahut se log hue jinhone soch, karuna aur nyay se duniya badalne ki koshish ki. Mahaatma Gandhi, Swami Vivekananda, Gautam Buddha, Chhatrapati Shivaji, Rani Lakshmibai aur Dr. B.R. Ambedkar jaise naam desh ke aatma-bal ke prateek hain.",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Swami Vivekananda - \"utho, jago\" ka sandesh."
+   "text": "In sab ka ek sajha gund: saahi baat, sahasi faisla aur desh-priya. Kuch ne satya ke raah chuni, kuch ne ahimsa ki, kuch ne vidya aur samvidhaan ke liye kaam kiya.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Neta",
+    "Mool sandesh",
+    "Yaad ka vaaki"
+   ],
+   "rows": [
+    [
+     "Gautam Buddha",
+     "karuna aur madhyam marg",
+     "Sarnath me pehla updesh"
+    ],
+    [
+     "Mahatma Gandhi",
+     "ahimsa aur satya",
+     "Dandi Yatra (1930)"
+    ],
+    [
+     "Swami Vivekananda",
+     "aatm-vishwas aur seva",
+     "Chicago ka bhasaan (1893)"
+    ],
+    [
+     "Dr. B.R. Ambedkar",
+     "samaan adhikar aur shiksha",
+     "samvidhaan ke mukhya rachanakaar"
+    ],
+    [
+     "Rani Lakshmibai",
+     "sahasi satya",
+     "Jhansi ki Rani (1857)"
+    ],
+    [
+     "Chhatrapati Shivaji",
+     "surajya aur swaraj",
+     "Maratha samrajya ke sansthaapak"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Inki seekh",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Mahatma Gandhi - satya aur ahimsa ke pujari."
+   "text": "Gandhi ji ki ahimsa ka sabak aaj bhi kaam aata hai - jhagde bina jeet sakte hain. Vivekananda ki \"utho, jago aur lakshya tak pahucho\" jaisi baat bachchon ko himmat deti hai. Buddha ki kahaani batati hai ki prem se sab jeete jaate hain. Ambedkar ji ki mehnat se humein adhikar mile.",
+   "deep": true
   },
   {
-   "type": "p",
-   "text": "Dr. Ambedkar - samajik nyay aur samvidhan."
+   "type": "table",
+   "head": [
+    "Sikh",
+    "Aaj kaam kaise aata hai"
+   ],
+   "rows": [
+    [
+     "Sach bolo",
+     "jab galti ho to maan lena - bharosa banta hai"
+    ],
+    [
+     "Kisi ko chhota na samjho",
+     "class me sab se baat karo, sabko khel me lo"
+    ],
+    [
+     "Mehnat karo",
+     "padhai me dhairya rakho, hasil milega"
+    ],
+    [
+     "Himmat rakho",
+     "naye kaam se daro na, koshish karo"
+    ],
+    [
+     "Desh ka aadar",
+     "niyam maano, safai rakho, vote ke din yaad dilao"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Gandhi ji ki ahimsa ki seekh aaj school me kaise use kar sakte ho?",
+     ""
+    ],
+    [
+     "(1) Jhagda hone par maar-peet ki jagah baat karke suljhana.",
+     ""
+    ],
+    [
+     "(2) Bully karne wale ko datna nahi, samjhaana aur teacher ko batana.",
+     ""
+    ],
+    [
+     "(3) Kisi ko mazak ka nishana nahi banana.",
+     ""
+    ],
+    [
+     "(4) Ant me likho: ahimsa kamzori nahi, sabse bada sahasa hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: mahaan neta ko \"sirf ek kahaani\" samajhna. Unki baatein hamare roz ke faislon me lagti hain - isliye jawab me ek aaj ka udaharan zaroor likho."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: 2 October (Gandhi Jayanti) aur 14 April (Ambedkar Jayanti) rashtriya avkaash hain. 15 August (Swatantrata Diwas) aur 26 January (Gantantra Diwas) desh ke bade din hain."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Swami Vivekananda ka mashhoor bhasaan kahan hua?   (Uttar: Chicago (1893) me, dharm sansad me.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Buddha ne pehla updesh kahan diya?   (Uttar: Sarnath me.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Mera priya neta",
+   "text": "Apne priya neta par 5 line likho: kaun, kahan, kya kaam kiya, kya seekh mili aur aaj tum kya kar sakte ho. Ant me unka ek prasiddh vaaki likho.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Gautam Buddha - karuna aur ahimsa.",
+    "Mahavir Swami - satya aur aparigrah.",
+    "Swami Vivekananda - \"utho, jago\" ka sandesh.",
+    "Mahatma Gandhi - satya aur ahimsa ke pujari.",
+    "Dr. Ambedkar - samajik nyay aur samvidhan."
+   ],
+   "deep": true
   },
   {
    "type": "table",
@@ -152,6 +315,68 @@
        "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
       }
      ]
+    },
+    {
+     "name": "Aage ke prashn (jawab ke saath)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Gandhi ji ki do baatein likho.",
+       "a": "Ahimsa aur satya; satyagraha aur swadeshi."
+      },
+      {
+       "q": "Dr. Ambedkar ka mukhya kaam kya tha?",
+       "a": "Samvidhaan ke mukhya rachanakaar aur samaan adhikar ke liye sangharsh."
+      },
+      {
+       "q": "Rani Lakshmibai kis liye yaad ki jaati hain?",
+       "a": "1857 ke swatantrata sangram me Jhansi ke liye sahasi ladai."
+      },
+      {
+       "q": "Buddha ka mool sandesh kya tha?",
+       "a": "Karuna aur madhyam marg - kisi ko dukh na pahunchna."
+      },
+      {
+       "q": "Vivekananda ne kya sikhaya?",
+       "a": "Aatm-vishwas, himmat aur doosron ki seva."
+      },
+      {
+       "q": "Shivaji ki khaas baat kya thi?",
+       "a": "Swaraj aur aisa surajya jahan sabki suraksha ho."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas: soch aur vyavhaar",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Kisi ki madad karna kaunse neta ki seekh hai?",
+       "a": "Vivekananda ki \"seva\" wali seekh."
+      },
+      {
+       "q": "Ek line likho: satya bolne ka fayda?",
+       "a": "Doosron ka bharosa milta hai aur dil halka rehta hai."
+      },
+      {
+       "q": "Class me sabko saath le kar khelna kaunsi seekh hai?",
+       "a": "Samaan adhikar aur bhai-chare ki."
+      },
+      {
+       "q": "Mushkil me himmat rakhna kis neta se seekh sakte ho?",
+       "a": "Rani Lakshmibai / Shivaji / Vivekananda."
+      },
+      {
+       "q": "Ek line likho: swatantrata ka kya matlab hai?",
+       "a": "Apne desh me apne niyam se rehna - gulami se azaadi."
+      },
+      {
+       "q": "Gandhi ji ne swadeshi kyun kaha?",
+       "a": "Kyunki deshi cheez use karne se desh ka kaam-paisa bachta hai."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -161,5 +386,14 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
   }
- ]
+ ],
+ "deep_points": [
+  "Gautam Buddha - karuna aur ahimsa.",
+  "Mahavir Swami - satya aur aparigrah.",
+  "Swami Vivekananda - \"utho, jago\" ka sandesh.",
+  "Mahatma Gandhi - satya aur ahimsa ke pujari.",
+  "Dr. Ambedkar - samajik nyay aur samvidhan."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

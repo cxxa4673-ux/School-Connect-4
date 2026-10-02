@@ -15,24 +15,209 @@
    "text": "Internet and Email (Computer / IT) - padho, samjho, karo."
   },
   {
-   "type": "p",
-   "text": "Internet duniya ka jaal hai - jaankari ka sagar."
+   "type": "h2",
+   "text": "1. Internet kya hai?",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Browser se website kholte hain."
+   "text": "Internet duniya bhar ke computers ka bada jaal hai - sab ek doosre se judte hain aur jaankari baantte hain. Iske liye har computer ka ek pata (IP address) hota hai. Hum internet par website dhoondhne ke liye browser (Chrome, Firefox) ka use karte hain.",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "URL - website ka pata (www.kahan.com)."
+   "text": "Internet ke bade kaam: khoj (search), email, video, online class, paisa (UPI), map aur games. Jo cheez internet par milti hai uske liye ek address hota hai - URL, jaise www.example.com.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Trip",
+    "Matlab"
+   ],
+   "rows": [
+    [
+     "Browser",
+     "software",
+     "website kholne ka program - Chrome"
+    ],
+    [
+     "Website",
+     "pages ka jhund",
+     "ek jagah ka saara page"
+    ],
+    [
+     "URL",
+     "address",
+     "website ka pata - www.ncert.nic.in"
+    ],
+    [
+     "Search engine",
+     "khoj",
+     "Google, Bing - sawaal likho, jawab dhoondho"
+    ],
+    [
+     "Download/Upload",
+     "file aana/jaana",
+     "internet se file lena / bhejna"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Email - patra ka naya roop",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Email se patra bhejte hain - To, Subject, Body."
+   "text": "Email ka matlab electronic mail hai. Isse hum kisi ko turant likha hua sandesh, file ya photo bhej sakte hain. Email address me do hisse hote hain: naam aur server, jaise ravi@example.com - \"@\" ke pehle naam aur baad me server ka pata.",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Netiquettes - online vyavhaar ke niyam."
+   "text": "Email ke khaas hisse: To (kisko), Cc (copy wale log), Subject (kis baare me), Message (sandesh) aur Attach (file jodna). Email kabhi bhi bhej sakte ho aur paane wale ko wo apne inbox me milta hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Hissa",
+    "Kaam"
+   ],
+   "rows": [
+    [
+     "To",
+     "jinhe sandesh bhejna hai"
+    ],
+    [
+     "Cc",
+     "jinko sirf jaankari deni hai (sabko dikhta hai)"
+    ],
+    [
+     "Subject",
+     "sandesh kis baare me hai - chhota"
+    ],
+    [
+     "Body",
+     "asli sandesh - namaste se dhanyavad tak"
+    ],
+    [
+     "Attachment",
+     "photo/file jodna (paperclip icon)"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Achhe email ka dhaancha",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Tumhe email likhne ke liye ye dhaancha yaad rakho: greeting (Namaste/Hello), thanks with reason (main theek hoon, aasha hai aap bhi), kaam ki baat saaf-saaf, aur ant me thanks aur naam. Title me saaf likho - \"Homework submission - Ravi Class 6 B\" - isse saamne wale ko turant pata chalta hai.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Teacher ko homework bhejne wali email ka dhaancha likho.",
+     ""
+    ],
+    [
+     "(1) To: teacher ka email.",
+     ""
+    ],
+    [
+     "(2) Subject: Homework - Class 6B - naam.",
+     ""
+    ],
+    [
+     "(3) Greeting: \"Respected Sir/Madam\".",
+     ""
+    ],
+    [
+     "(4) Body: kaam ki baat - \"Maine chapter 4 ka homework attach kiya hai.\"",
+     ""
+    ],
+    [
+     "(5) Attachment: file jodo.",
+     ""
+    ],
+    [
+     "(6) Ant: \"Thank you\" aur apna naam.",
+     ""
+    ],
+    [
+     "(7) Send dabao - bhejte waqt address check karo.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: bina subject ke email bhejna, ya Cc me anjaan logon ko daalna. Aur ek galti - attachment jodne se pehle send dabana. Isliye pehle file jodo, phir ek baar dekh kar bhejo."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: internet par sab kuch sahi nahi hota. Jaankari check karo - do jagah se mila jawab sahi hone ke zyada aasar hote hain. Aur apni nijji baat internet par kabhi nahi."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Browser ka ek naam likho.   (Uttar: Google Chrome (ya Firefox, Edge, Safari).)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Email address me \"@\" ka kya kaam hai?   (Uttar: Naam aur server ke pata ko alag karta hai.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Sabse achha email",
+   "text": "Ek email likho (dost ko picnic ki jaankari deni hai) - subject, greeting, body aur name ke saath. Print karke class me sunao. Ant me likho: kya kya check kiya bhejne se pehle.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Internet duniya ka jaal hai - jaankari ka sagar.",
+    "Browser se website kholte hain.",
+    "URL - website ka pata (www.kahan.com).",
+    "Email se patra bhejte hain - To, Subject, Body.",
+    "Netiquettes - online vyavhaar ke niyam."
+   ],
+   "deep": true
   },
   {
    "type": "table",
@@ -152,6 +337,68 @@
        "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
       }
      ]
+    },
+    {
+     "name": "Aage ke prashn (jawab ke saath)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Internet kya hai?",
+       "a": "Duniya bhar ke computers ka jaal - jaankari aur sandesh baantne ke liye."
+      },
+      {
+       "q": "Website ka pata kya kehlata hai?",
+       "a": "URL."
+      },
+      {
+       "q": "Search engine kya karta hai?",
+       "a": "Sawaal likhne par jaankari ke link dhoondh kar dikhata hai."
+      },
+      {
+       "q": "Email ka kya fayda hai?",
+       "a": "Turant sandesh, file aur photo bhejna - bina kaagaz."
+      },
+      {
+       "q": "Cc aur To me farak likho.",
+       "a": "To me wo log jinhe sandesh bhejna hai; Cc me wo jinhe sirf jaankari deni hai."
+      },
+      {
+       "q": "Attachment ka matlab kya hai?",
+       "a": "Email ke saath file/photo jodna."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas: safe internet user",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Online class ke liye kaunsa tool kaam aata hai?",
+       "a": "Zoom, Google Meet jaise video meeting apps."
+      },
+      {
+       "q": "Download karna aur upload karna me farak likho.",
+       "a": "Download = file internet se lena; upload = file internet par bhejna."
+      },
+      {
+       "q": "Email bhejne se pehle kya check karoge?",
+       "a": "Address, subject, attachment aur likha sahi hai ya nahi."
+      },
+      {
+       "q": "Ek line likho: internet ka ek fayda aur ek savdhani?",
+       "a": "Fayda - turant jaankari; savdhani - galat aur khatarnak jaankari se bachna."
+      },
+      {
+       "q": "Netiquette kya hai?",
+       "a": "Internet par achhe vyavhaar ke niyam - auron ka aadar."
+      },
+      {
+       "q": "Kabhi bhi kisi ajnabi ko kya nahi dena chahiye?",
+       "a": "Apna password, address ya phone number."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -161,5 +408,14 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
   }
- ]
+ ],
+ "deep_points": [
+  "Internet duniya ka jaal hai - jaankari ka sagar.",
+  "Browser se website kholte hain.",
+  "URL - website ka pata (www.kahan.com).",
+  "Email se patra bhejte hain - To, Subject, Body.",
+  "Netiquettes - online vyavhaar ke niyam."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

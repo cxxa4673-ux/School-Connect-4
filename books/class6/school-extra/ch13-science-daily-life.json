@@ -15,24 +15,185 @@
    "text": "Science in Everyday Life (GK) - padho, samjho, karo."
   },
   {
-   "type": "p",
-   "text": "Science hamare ghar me hai - bijli, mixer, pressure cooker."
+   "type": "h2",
+   "text": "1. Ghar me vigyan",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Balanced diet ka vigyan (science)."
+   "text": "Science sirf lab me nahi hota - ghar ke har kaam me hota hai. Pressure cooker me bhaap ka dabav khana jaldi pakaata hai; fridge ka thanda hona gas ke failne se hota hai; bijli ke bulb me taar garam hokar roshni deta hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Cheez",
+    "Vigyan ka kaam"
+   ],
+   "rows": [
+    [
+     "Pressure cooker",
+     "bhaap ka dabav - khana jaldi pakaata hai"
+    ],
+    [
+     "Fridge/AC",
+     "gas ke failne par thanda - cooling"
+    ],
+    [
+     "Diya/mombatti",
+     "jalne (combustion) se roshni aur garmi"
+    ],
+    [
+     "Bijli ka bulb",
+     "taar garam hokar roshni deta hai"
+    ],
+    [
+     "Chhata/pankha",
+     "hawa aur bhaap ka chalna - air pressure"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Roz-marra me badalnA",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Safai aur bimari ka sambandh - sukshmjiv."
+   "text": "Doodh se dahi jamna (bacteria ki madad se), aate ka fulna (yeast), sabzi ka namak dal kar paani chhodna (osmosis), kapde ka sukhna (evaporation) - ye sab vigyan ke roop hain. Chai me cheeni ghulna \"dissolving\" hai aur gehu ka aata \"grinding\".",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Ghatna",
+    "Vigyan ka naam"
+   ],
+   "rows": [
+    [
+     "Paani ka bhaap banna",
+     "Evaporation (vaaspikaran)"
+    ],
+    [
+     "Doodh se dahi",
+     "Fermentation - bacteria"
+    ],
+    [
+     "Aate ka fulna",
+     "Yeast (fungus) ka kaam"
+    ],
+    [
+     "Cheeni ka ghulna",
+     "Dissolving (ghulna)"
+    ],
+    [
+     "Sabzi ka murjhana",
+     "Osmosis se paani nikalna"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Safe rehna - vigyan se",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Mausam ka anumaan aur satellite."
+   "text": "Vigyan hamari suraksha bhi karta hai: bijli ke taar bhige haath se nahi chhune, gas ko band karke hi stove jalaana, aag par paani na daalna (tel ki aag me), aur dhoop me topi/chaon lena. Aise chhote niyam bade haadse bachaate hain.",
+   "deep": true
   },
   {
-   "type": "p",
-   "text": "Jigyasa rakho - sawaal poochho."
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Pressure cooker khana jaldi kyun pakaata hai?",
+     ""
+    ],
+    [
+     "(1) Cooker band dabbe me bhaap bahar nahi nikal pati.",
+     ""
+    ],
+    [
+     "(2) Isse andar ka dabav badhta hai.",
+     ""
+    ],
+    [
+     "(3) Dabav badhne se paani ka ubaal (boiling point) 100 degree se upar chala jaata hai.",
+     ""
+    ],
+    [
+     "(4) Zyada garmi se khana jaldi naram pakaata hai.",
+     ""
+    ],
+    [
+     "(5) Ant me likho: isi liye cooker me chana-daal jaldi pakti hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: gas stove par tel ki aag dekh kar paani daal dena - aag aur bhadakti hai. Tel ki aag me dhakkan (lid) ya kapda daal kar hawa band karo aur gas band karo."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: vigyan ke saare \"jaadu\" ke peeche kaaran hote hain - koi cheez apne aap nahi hoti. Poochhna \"ye kyun hua?\" hi scientist banne ka pehla kadam hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Fridge thanda kaise hota hai?   (Uttar: Uske andar gas failti (expand) hai - isse thanda hona hota hai.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Doodh se dahi kaise banta hai?   (Uttar: Achhe bacteria ki madad se (fermentation).)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Ghar ka vigyan",
+   "text": "Apne ghar me 5 cheezein dhoondho jahan vigyan kaam kar raha ho (cooker, fridge, pankha, bulb, chhata). Har ek ke saamne ek line likho - kaunsa vigyan kaam kar raha hai.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Science hamare ghar me hai - bijli, mixer, pressure cooker.",
+    "Balanced diet ka vigyan (science).",
+    "Safai aur bimari ka sambandh - sukshmjiv.",
+    "Mausam ka anumaan aur satellite.",
+    "Jigyasa rakho - sawaal poochho."
+   ],
+   "deep": true
   },
   {
    "type": "table",
@@ -152,6 +313,68 @@
        "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
       }
      ]
+    },
+    {
+     "name": "Aage ke prashn (jawab ke saath)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Vigyan roz-marra ki zindagi me kahan dikhta hai?",
+       "a": "Khana pakane, thanda karne, roshni, safai aur safar - har jagah."
+      },
+      {
+       "q": "Cooker me khana jaldi kyun pakta hai?",
+       "a": "Bhaap ke dabav se paani ka ubaal point badh jaata hai."
+      },
+      {
+       "q": "Evaporation kya hai?",
+       "a": "Paani ka bhaap banna - kapde sukhne me dikhta hai."
+      },
+      {
+       "q": "Yeast ka kya kaam hai?",
+       "a": "Aate ko fulata hai (fermentation)."
+      },
+      {
+       "q": "Bijli se bachav ke do niyam likho.",
+       "a": "Bhige haath se switch na chhuna, kharab taar turant bade ko batana."
+      },
+      {
+       "q": "Sabzi me namak dalne par paani kyun aata hai?",
+       "a": "Osmosis - paani namak ki taraf nikalta hai."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas: socho aur samjho",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Mombatti jalne me kya hota hai?",
+       "a": "Combustion - oxygen ke saath jalna, roshni aur garmi."
+      },
+      {
+       "q": "Barish ke baad mitti ki khushbu kyun aati hai?",
+       "a": "Mitti ke bacteria se nikalne wali gas aur tel - \"petrichor\"."
+      },
+      {
+       "q": "Kapde dhoop me jaldi kyun sukhte hain?",
+       "a": "Dhoop se evaporation tez hota hai."
+      },
+      {
+       "q": "Chhata barish me kaam kyun aata hai?",
+       "a": "Wo paani ko rokta hai - waterproof kapda/plastic."
+      },
+      {
+       "q": "Ek line likho: vigyan ke bina ghar kaisa hota?",
+       "a": "Khane-thanda-roshni sab mushkil - vigyan ne zindagi aasan banayi."
+      },
+      {
+       "q": "Hamming me thermometer kya batata hai?",
+       "a": "Temperatur - kitna garm/thanda hai."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -161,5 +384,14 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
   }
- ]
+ ],
+ "deep_points": [
+  "Science hamare ghar me hai - bijli, mixer, pressure cooker.",
+  "Balanced diet ka vigyan (science).",
+  "Safai aur bimari ka sambandh - sukshmjiv.",
+  "Mausam ka anumaan aur satellite.",
+  "Jigyasa rakho - sawaal poochho."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

@@ -15,24 +15,194 @@
    "text": "Folk Art of India (Art Education) - padho, samjho, karo."
   },
   {
-   "type": "p",
-   "text": "Madhubani (Bihar) - puraan aur prakriti ke chitr."
+   "type": "h2",
+   "text": "1. Lok kala kya hai?",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Warli (Maharashtra) - safed aur kaala."
+   "text": "Lok kala \"logon ki kala\" hai - jo gaon, tyohaar, vivaah aur rivaz se judi hui hai. Ye kisi ek school ki kala nahi, balki peedhiyon se maa-baap se bachchon tak chalti aayi kala hai. Isi liye ismein hamari parampara, kathayein aur pakriti dikhti hain.",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Pattachitra (Odisha) - katha-chitr."
+   "text": "Lok kala ke sau roop hain: deewar par chitra (Madhubani), mitti ke khilone, rangoli, mehndi, kathputli, aur lok nritya bhi. Ye sab hat se nahi, dil aur yaad se banaye jaate hain.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Lok kala",
+    "Rajya",
+    "Khaas baat"
+   ],
+   "rows": [
+    [
+     "Madhubani",
+     "Bihar",
+     "deewar par gehra rang, machhli-ped-suraj ke rup"
+    ],
+    [
+     "Warli",
+     "Maharashtra",
+     "safed rang, mitti ki deewar, chhote aadmi-nach"
+    ],
+    [
+     "Pattachitra",
+     "Odisha",
+     "kapde par katha, gehra rang, Mahabharat ke chitra"
+    ],
+    [
+     "Kalamkari",
+     "Andhra Pradesh",
+     "kapde par pen se katha, qudrati rang"
+    ],
+    [
+     "Gond",
+     "Madhya Pradesh",
+     "jungle-janvar, bindu-rekha se bhara"
+    ],
+    [
+     "Phulkari",
+     "Punjab",
+     "kapde par resham ke phool - kadhai"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Madhubani aur Warli ko samjho",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Kalamkari (Andhra) - kapde par chhapai."
+   "text": "Madhubani (Bihar, Mithila) me aurat apni deewar par poori kahani banati hai - machhli (paani), mor (pyaar), suraj-chand (shakti). Har chinh ka apna matlab hota hai. Warli (Maharashtra) me mitti ki deewar par safed rang se chhote-chhote aadmi, jaanvar aur naach dikhaate hain - \"tarpa\" nritya unki khaas baat hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Rang",
+    "Kaunsa kala",
+    "Bana kaise"
+   ],
+   "rows": [
+    [
+     "Safed",
+     "Warli",
+     "chawal ka pisa paste"
+    ],
+    [
+     "Gehra laal/kaala",
+     "Madhubani",
+     "koniyan - praakritik rang"
+    ],
+    [
+     "Hara-peela",
+     "Madhubani",
+     "patte aur haldi - praakritik"
+    ],
+    [
+     "Chhote dots",
+     "Gond",
+     "bindu se bhar kar roop"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Lok kala ka mahatva",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Lok-kala roj-marra ki zindagi se aati hai."
+   "text": "Lok kala se humein pata chalta hai ki hamare purvaj kaisa sochte the - unki katha, mausam aur tyohaar. Ye ghar ko sundar banati hai, pariwar ko jodti hai aur gaon ki pehchaan deti hai. Aaj ye kala kaagaz, kapde aur digital design me bhi ja rahi hai - par asli roop gaon ki deewaron par hi zinda hai.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Madhubani aur Warli kala me do samanta aur do farak likho.",
+     ""
+    ],
+    [
+     "(1) Samanta: dono deewar par banti hain, dono praakritik rang se banti hain, dono lok kala hain.",
+     ""
+    ],
+    [
+     "(2) Farak: Madhubani Bihar (Mithila) ki hai, Warli Maharashtra ki; Madhubani me gehra rang aur bhare hue roop, Warli me safed rang aur chhote geem-shape wale aadmi.",
+     ""
+    ],
+    [
+     "(3) Ant me likho: dono apne kshetra ki pehchaan hain.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: lok kala ko \"ghatiya\" ya \"purana\" kehna. Ye hamari asli jad hai - iska aadar modern art jitna hi hona chahiye. Aaj fashion aur design me ye kala sabse zyada chal rahi hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: Madhubani ko \"Mithila painting\" bhi kehte hain. 1960s ke sukhaal ke baad ye kaagaz par aa gayi aur duniya bhar me mashhoor hui."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Warli kala kis rajya ki hai?   (Uttar: Maharashtra ki.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Madhubani me kaunsa rang zyada dikhta hai?   (Uttar: Gehra laal, kaala, hara-peela - praakritik rang.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Lok kala ka nakal",
+   "text": "Ek kaagaz par Warli ya Madhubani ka chhota roop banao. Warli ke liye safed rang aur mitti ka rang use karo. Ant me likho: banane me kya mushkil aayi.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Madhubani (Bihar) - puraan aur prakriti ke chitr.",
+    "Warli (Maharashtra) - safed aur kaala.",
+    "Pattachitra (Odisha) - katha-chitr.",
+    "Kalamkari (Andhra) - kapde par chhapai.",
+    "Lok-kala roj-marra ki zindagi se aati hai."
+   ],
+   "deep": true
   },
   {
    "type": "table",
@@ -152,6 +322,68 @@
        "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
       }
      ]
+    },
+    {
+     "name": "Aage ke prashn (jawab ke saath)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Lok kala kise kehte hain?",
+       "a": "Gaon-tyohaar-rivaz se judi kala - jo peedhiyon se chalti hai."
+      },
+      {
+       "q": "Madhubani kis rajya ki hai?",
+       "a": "Bihar (Mithila) ki."
+      },
+      {
+       "q": "Pattachitra kya hai?",
+       "a": "Odisha ki kapde par katha-banane wali lok kala."
+      },
+      {
+       "q": "Warli kala me kya banate hain?",
+       "a": "Safed rang se aadmi, jaanvar aur nach ke chhote roop."
+      },
+      {
+       "q": "Lok kala ka mahatva likho.",
+       "a": "Ye pehchaan, parampara aur gaon ki katha bachati hai - ghar ko sundar banati hai."
+      },
+      {
+       "q": "Rangoli kaunsi kala hai?",
+       "a": "Lok kala - farsh par rang se banai jaati hai."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas: kala ke roop",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Phulkari kis rajya ki kadhai hai?",
+       "a": "Punjab ki."
+      },
+      {
+       "q": "Gond kala kis rajya se hai?",
+       "a": "Madhya Pradesh se."
+      },
+      {
+       "q": "Ek line likho: lok kala bachane ke liye kya karoge?",
+       "a": "Seekh kar banaunga, doosron ko sikhauonga aur uske baare me likhoonga."
+      },
+      {
+       "q": "Kalamkari kis cheez par banti hai?",
+       "a": "Kapde par - pen ki tarah tool se."
+      },
+      {
+       "q": "Lok nritya ka ek naam likho.",
+       "a": "Bhangra (Punjab), Garba (Gujarat), Bihu (Assam)."
+      },
+      {
+       "q": "Ehsaas ki ek line likho apni priya lok kala par.",
+       "a": "Aap likho - jaise \"Warli ki chhoti aadmi mujhe ghar jaisi lagti hai.\""
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -161,5 +393,14 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
   }
- ]
+ ],
+ "deep_points": [
+  "Madhubani (Bihar) - puraan aur prakriti ke chitr.",
+  "Warli (Maharashtra) - safed aur kaala.",
+  "Pattachitra (Odisha) - katha-chitr.",
+  "Kalamkari (Andhra) - kapde par chhapai.",
+  "Lok-kala roj-marra ki zindagi se aati hai."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

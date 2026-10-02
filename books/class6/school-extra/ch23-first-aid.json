@@ -15,24 +15,205 @@
    "text": "First Aid Basics (Health & PE) - padho, samjho, karo."
   },
   {
-   "type": "p",
-   "text": "First aid - turant di gayi madad."
+   "type": "h2",
+   "text": "1. First aid kya hai?",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Chot lage to saaf paani se dhokar patti bandho."
+   "text": "First aid ka matlab hai choti chot par turant di gayi pehli madad - doctor aane ya bimar ko aspatal le jaane se pehle. Iska maksad hai: sabse pehle noch (bimari) rokna, dard kam karna aur aage nuksaan na hone dena.",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Jalne par thanda paani daalo - barf nahi."
+   "text": "First aid ka golden rule hai \"3 C\": Check karo (jagah safe hai? kon chot-grast hai?), Call karo (bade/doctor/108 ambulance), Care karo (jaha tak aata ho madad karo). Kabhi bhi khud bade kaam nahi karna.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Chot",
+    "Turant kya karein",
+    "Kya nahi karein"
+   ],
+   "rows": [
+    [
+     "Kaata (cut)",
+     "saaf paani se dhoyo, saaf kapda se dabao, bandage",
+     "ganda kapda ya mitti na lagao"
+    ],
+    [
+     "Jalna (burn)",
+     "thande paani me 10 min rakho, dhak do",
+     "barf seedha na lagao, bulb na phodo"
+    ],
+    [
+     "Chot (sprain)",
+     "aaram, ice, patti, upar uutha kar rakho",
+     "zor se masaaj na karo"
+    ],
+    [
+     "Nak se khoon",
+     "aage jhuk kar naak dabao, thanda kapda",
+     "sar peeche na jhukao"
+    ],
+    [
+     "Behosh",
+     "chit karke legs uthao, kapde dhile, 108",
+     "kuch khilao-pilao mat"
+    ],
+    [
+     "Keeda kata",
+     "nakhun se nikal nahi, dho kar doctor",
+     "zor se na nichoRo"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. First aid box me kya ho?",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Nakseer (nosebleed) me sir aage jhukao."
+   "text": "Har ghar/school me ek first aid box ho: cotton, antiseptic (Dettol), band-aid, patti-roll, kaainchi, thermometer, crepe bandage, ORS packet, torch, gloves aur ek list (doctor ke number). Box ki jagah sabko pata ho aur saman ki tareekh check hoti rahe.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Saman",
+    "Kaam"
+   ],
+   "rows": [
+    [
+     "Antiseptic",
+     "ghaav saaf karna - infection se bachav"
+    ],
+    [
+     "Band-aid/patti",
+     "kaata dhakna, khoon rokna"
+    ],
+    [
+     "Crepe bandage",
+     "moch (sprain) par support"
+    ],
+    [
+     "ORS",
+     "dast/ulti ke baad paani-namak ki kami"
+    ],
+    [
+     "Torch",
+     "dekhna - kaata me kuch phansa hai kya"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Emergency me kya karein",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Badi chot par turant bado/doctor ko bulao."
+   "text": "Emergency me pehle khud ko shaant rakho, phir 108 (ambulance) ya 112 (sabhi emergency) par call karo. Jagah batao, kya hua batao aur kitne log hain. Jitne chot-grast hain unke paas rukho, unse baat karte raho - isse unhe himmat milti hai.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Kisi ke haath me kaata lag kar khoon aaya hai - tum kya karogi?",
+     ""
+    ],
+    [
+     "(1) Sabse pehle apne haath dhoyungi/saaf karungi.",
+     ""
+    ],
+    [
+     "(2) Ghaav ko saaf paani se dhoyungi.",
+     ""
+    ],
+    [
+     "(3) Saaf kapda ya cotton se halka dab av - khoon rokne ke liye.",
+     ""
+    ],
+    [
+     "(4) Antiseptic laga kar band-aid/patti se band karungi.",
+     ""
+    ],
+    [
+     "(5) Agar khoon nahi rukta to turant teacher/parents ko batakar aspatal le jaunga.",
+     ""
+    ],
+    [
+     "(6) Ant me likho: ghaav par mitti ya ganda kapda nahi lagana.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: jalne par barf lagana ya bulb phodna - skin ko aur nuksaan hota hai. Aur behosh aadmi ko kuch khilana-pilana - saans me ja sakta hai. Aise kaam kabhi na karo."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: emergency numbers - 108 (ambulance), 100 (police), 101 (fire), 112 (sabhi). Inhe ek jagah likh kar deewar par lagao."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "First aid ke 3 C kya hain?   (Uttar: Check, Call, Care.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Jalne par kya karna chahiye?   (Uttar: Thande paani me 10 minute rakhna aur dhak dena.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Mera first aid box",
+   "text": "Ghar me first aid box ki list banao aur ek box sajao. Isme kam se kam 8 cheezein rakho aur box par apna naam likho. Ant me likho: sabse zaroori kya lagta hai.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "First aid - turant di gayi madad.",
+    "Chot lage to saaf paani se dhokar patti bandho.",
+    "Jalne par thanda paani daalo - barf nahi.",
+    "Nakseer (nosebleed) me sir aage jhukao.",
+    "Badi chot par turant bado/doctor ko bulao."
+   ],
+   "deep": true
   },
   {
    "type": "table",
@@ -152,6 +333,68 @@
        "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
       }
      ]
+    },
+    {
+     "name": "Aage ke prashn (jawab ke saath)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "First aid kya hai?",
+       "a": "Chot par turant di gayi pehli madad - doctor/aspatal se pehle."
+      },
+      {
+       "q": "First aid ka maksad kya hai?",
+       "a": "Khoon/aur nuksaan rokna, dard kam karna aur himmat dena."
+      },
+      {
+       "q": "3 C kya hain?",
+       "a": "Check (jaanch), Call (madad bulana), Care (dekhbhal)."
+      },
+      {
+       "q": "Moch (sprain) me kya karein?",
+       "a": "Aaram, ice, patti aur pair upar utha kar rakho."
+      },
+      {
+       "q": "Nak se khoon aaye to kya karein?",
+       "a": "Aage jhuk kar naak ka naram hissa dabao - aur thanda kapda rakho."
+      },
+      {
+       "q": "First aid box me teen cheezein likho.",
+       "a": "Band-aid, antiseptic, patti (ya ORS, thermometer)."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas: turant faisla",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Emergency number 108 kis liye hai?",
+       "a": "Ambulance - bimar ko aspatal le jaane ke liye."
+      },
+      {
+       "q": "Behosh aadmi ko kuch khilana kyun nahi?",
+       "a": "Khaana saans ki nali me ja sakta hai - khatra hai."
+      },
+      {
+       "q": "Kaate me phansi cheez nikalne ka sahi tarika?",
+       "a": "Khud nahi nikalna - doctor/bade ko dikhao."
+      },
+      {
+       "q": "Keeda kaatne par kya nahi karna?",
+       "a": "Nakhun se na nichoRo ya zor se na kuraidna."
+      },
+      {
+       "q": "Ek line likho: emergency me shaant rehna kyun zaroori?",
+       "a": "Shaant reh kar sahi madad di ja sakti hai - ghabrahat me galti hoti hai."
+      },
+      {
+       "q": "First aid ka golden rule kya hai?",
+       "a": "\"Pehle apni aur jagah ki suraksha, phir madad.\""
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -161,5 +404,14 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
   }
- ]
+ ],
+ "deep_points": [
+  "First aid - turant di gayi madad.",
+  "Chot lage to saaf paani se dhokar patti bandho.",
+  "Jalne par thanda paani daalo - barf nahi.",
+  "Nakseer (nosebleed) me sir aage jhukao.",
+  "Badi chot par turant bado/doctor ko bulao."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

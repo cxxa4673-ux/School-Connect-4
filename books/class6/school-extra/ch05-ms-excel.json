@@ -15,24 +15,202 @@
    "text": "Spreadsheet: MS Excel (Computer / IT) - padho, samjho, karo."
   },
   {
-   "type": "p",
-   "text": "Spreadsheet me data table me rakha jaata hai."
+   "type": "h2",
+   "text": "1. Spreadsheet kya hai?",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Cell = row + column (A1, B2)."
+   "text": "MS Excel ek spreadsheet software hai - isme kaam hota hai rows (line, 1 se neeche) aur columns (khada, A se aage) ki jali (grid) par. Is jali ke chhote box ko cell kehte hain - jaise A1, B3, D7. Har cell me number, shabd ya formula likha ja sakta hai.",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Formula \"=\" se shuru hota hai - =SUM(A1:A5)."
+   "text": "Spreadsheet ka fayda: aankdon (numbers) ka hisaab, chart aur list banana. Expense, marks, inventory - sab isi me sundar table me likh sakte ho.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Matlab",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Row",
+     "khadi safline - number wali",
+     "1, 2, 3..."
+    ],
+    [
+     "Column",
+     "khada hissa - letter wala",
+     "A, B, C..."
+    ],
+    [
+     "Cell",
+     "row aur column ka milne ka box",
+     "A1, C5"
+    ],
+    [
+     "Range",
+     "cells ka jhund",
+     "A1:A10"
+    ],
+    [
+     "Formula",
+     "khud hisaab karne ka niyam",
+     "=SUM(A1:A5)"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Formula - Excel ki jaan",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Average, Max, Min ke function hote hain."
+   "text": "Formula hamesha \"=\" se shuru hota hai. Jaise =A1+B1 aa jayega. Sabse aam formulas: SUM (jod), AVERAGE (ausat), MAX (sabse bada), MIN (sabse chhota) aur COUNT (kitne number hai). Formula daalne par cell ke andar hisaab aur result dikhata hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Formula",
+    "Kaam",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "=SUM()",
+     "jod karna",
+     "=SUM(A1:A5)"
+    ],
+    [
+     "=AVERAGE()",
+     "ausat nikalna",
+     "=AVERAGE(B1:B10)"
+    ],
+    [
+     "=MAX() / =MIN()",
+     "sabse bada / chhota",
+     "=MAX(C1:C5)"
+    ],
+    [
+     "=COUNT()",
+     "kitne number hain gino",
+     "=COUNT(D1:D9)"
+    ],
+    [
+     "=A1+B1",
+     "seedha jod",
+     "cell ke number jodna"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Chart aur sundar banana",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Chart se data ka chitr banta hai."
+   "text": "Numbers ko samajhne ke liye chart banate hain - bar chart, pie chart, line chart. Insert tab > Chart se chart banta hai. Percentage dikhane ke liye cell ko percentage format de sakte ho, aur border-colour se table sundar bana sakte ho.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: 5 students ke marks A1:A5 me hain. Inka kul, ausat aur sabse zyada marks nikaalne ke formulas likho.",
+     ""
+    ],
+    [
+     "(1) Kul (total): =SUM(A1:A5) likho - sab marks ka jod aayega.",
+     ""
+    ],
+    [
+     "(2) Ausat: =AVERAGE(A1:A5) - average aayega.",
+     ""
+    ],
+    [
+     "(3) Sabse zyada: =MAX(A1:A5).",
+     ""
+    ],
+    [
+     "(4) Sabse kam: =MIN(A1:A5).",
+     ""
+    ],
+    [
+     "(5) Ant me likho: formula ke bina hum numbers gin sakte hain, formula ke saath result turant aata hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: formula me \"=\" na lagana. Bina \"=\" ke Excel use shabd samajhta hai, hisaab nahi karta. Aur ek galti: cell dhundhne ke liye galti se range ulta likh dena (A5:A1)."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: formula yaad nahi ho to Insert Function (fx) button se choose kar sakte ho. Function ka naam aur range mere () ke andar likhe jaate hain."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Cell kya hota hai?   (Uttar: Row aur column ka milne ka box - jaise A1, B2.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Jod karne ka function kaunsa hai?   (Uttar: SUM.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Ghar ka kharch",
+   "text": "Excel me ek table banao: pehle 5 kharch likho aur unhi ke saamne rok (paisa) likho. Neeche =SUM() se kul kharch nikaalo. Phir ek pie chart banado. Save karo.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Spreadsheet me data table me rakha jaata hai.",
+    "Cell = row + column (A1, B2).",
+    "Formula \"=\" se shuru hota hai - =SUM(A1:A5).",
+    "Average, Max, Min ke function hote hain.",
+    "Chart se data ka chitr banta hai."
+   ],
+   "deep": true
   },
   {
    "type": "table",
@@ -152,6 +330,68 @@
        "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
       }
      ]
+    },
+    {
+     "name": "Aage ke prashn (jawab ke saath)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Excel kis kaam ka software hai?",
+       "a": "Spreadsheet - aankdon ka hisaab aur table banane ke liye."
+      },
+      {
+       "q": "Row aur column me farak likho.",
+       "a": "Row khadi safline (1,2,3), column khada hissa (A,B,C)."
+      },
+      {
+       "q": "Range ka matlab kya hai?",
+       "a": "Cells ka jhund - jaise A1:A10."
+      },
+      {
+       "q": "Formula hamesha kis se shuru hota hai?",
+       "a": "\"=\" se."
+      },
+      {
+       "q": "Average nikalne ka formula likho.",
+       "a": "=AVERAGE(A1:A10)."
+      },
+      {
+       "q": "Excel me chart kis liye banate hain?",
+       "a": "Numbers ko tasveer me samajhne ke liye - bar, pie, line."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas: khud karo",
+     "type": "extra",
+     "items": [
+      {
+       "q": "10 numbers ka jod kaise nikaaloge?",
+       "a": "=SUM(A1:A10) - agar numbers A1 se A10 tak hain."
+      },
+      {
+       "q": "Sabse bada number nikalne ka formula?",
+       "a": "=MAX(A1:A10)."
+      },
+      {
+       "q": "=COUNT(A1:A10) kya batayega?",
+       "a": "Kitni cells me number hai."
+      },
+      {
+       "q": "Percentage format kahan se lagate hain?",
+       "a": "Home tab ke Number group me \"%\" button se."
+      },
+      {
+       "q": "Ek line likho: spreadsheet ka fayda?",
+       "a": "Hisaab tez, sahi aur sudharne me aasan hota hai."
+      },
+      {
+       "q": "Galti hone par formula kaise theek karoge?",
+       "a": "Cell par double click karke formula sudharo aur Enter dabao."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -161,5 +401,14 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
   }
- ]
+ ],
+ "deep_points": [
+  "Spreadsheet me data table me rakha jaata hai.",
+  "Cell = row + column (A1, B2).",
+  "Formula \"=\" se shuru hota hai - =SUM(A1:A5).",
+  "Average, Max, Min ke function hote hain.",
+  "Chart se data ka chitr banta hai."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

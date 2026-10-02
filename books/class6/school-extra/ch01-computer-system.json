@@ -15,24 +15,223 @@
    "text": "Computer System: Hardware, Software and Peopleware (Computer / IT) - padho, samjho, karo."
   },
   {
-   "type": "p",
-   "text": "Computer system ke 3 hisse - hardware, software aur peopleware."
+   "type": "h2",
+   "text": "1. Computer system ke teen hisse",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Hardware - dikhne wale hisse (monitor, CPU, keyboard)."
+   "text": "Computer ek machine hai jo humari baat (data) leti hai, us par kaam karti hai aur natija (output) dikhati hai. Par computer akela kaam nahi karta - uske liye teen cheezein milni chahiye: hardware, software aur peopleware. Isi teen ke jode ko computer system kehte hain.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Hissa",
+    "Kya hai",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Hardware",
+     "dikhne-chhoone wale hisse",
+     "monitor, CPU, keyboard, mouse, printer"
+    ],
+    [
+     "Software",
+     "program/instructions jo kaam karate hain",
+     "Windows, MS Word, Paint, browser"
+    ],
+    [
+     "Peopleware",
+     "log jo computer chalate hain",
+     "student, teacher, programmer, operator"
+    ]
+   ],
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Software - program jo kaam karate hain (Windows, Paint)."
+   "text": "In teeno ka apna-apna kaam hai. Hardware bin software ke bas ek dhaanche (box) jaisa hai; software bin hardware ke chal hi nahi sakta (jahan chalega hi nahi); aur dono ko chalane ke liye insaan chahiye. Isi liye teeno ek team ki tarah kaam karte hain.",
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Hardware ke do bade hisse",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Peopleware - log jo computer chalate hain."
+   "text": "Hardware ko do hisson me baant sakte hain: andar ke hisse (internal) aur bahar ke hisse (external). Monitor, keyboard, mouse, speaker aam taur par bahar lagte hain; CPU, RAM, hard disk, motherboard computer ke andar rehte hain.",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Teeno milkar kaam karte hain - ek bhi kami ho to kaam nahi."
+   "text": "Dhyan do: CPU koi \"box\" ka naam nahi, wo processor (dimag) ka naam hai. Par aam bol-chaal me log CPU ke dabbe ko hi CPU keh dete hain - jisme processor, RAM aur storage sab andar hote hain.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Hissa",
+    "Kaam",
+    "Kahan"
+   ],
+   "rows": [
+    [
+     "Processor (CPU)",
+     "sochne-hisaab karne wala dimag",
+     "andar"
+    ],
+    [
+     "RAM",
+     "chalte time ka aarzi yaad-aash",
+     "andar"
+    ],
+    [
+     "Hard disk",
+     "saari files ka pakka store",
+     "andar"
+    ],
+    [
+     "Monitor",
+     "natija dikhata hai",
+     "bahar"
+    ],
+    [
+     "Keyboard/mouse",
+     "humara data leta hai",
+     "bahar"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Software ke prakar",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Software do prakar ka hota hai: system software (jo computer ko chalata hai - jaise Windows, Linux) aur application software (jo humara kaam karta hai - jaise MS Word, Paint, game). System software bina application nahi chalti; aur application software bina system ke install nahi hoti.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Prakar",
+    "Kaam",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "System software",
+     "computer ko chalana aur sambhalna",
+     "Windows, Linux, Android"
+    ],
+    [
+     "Application software",
+     "user ka kaam karna",
+     "MS Word, MS Excel, Paint, game, browser"
+    ],
+    [
+     "Utility software",
+     "computer ki dekhbhal",
+     "antivirus, disk cleanup, backup"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Hardware, software aur peopleware ko ek udaharan se samjhao.",
+     ""
+    ],
+    [
+     "(1) Maan lo tum computer par ek drawing banao.",
+     ""
+    ],
+    [
+     "(2) Hardware: monitor par drawing dikh rahi hai, mouse se line khich raha ho.",
+     ""
+    ],
+    [
+     "(3) Software: Paint program jo mouse ki line ko screen par laata hai.",
+     ""
+    ],
+    [
+     "(4) Peopleware: tum - jo soch kar line khich rahe ho.",
+     ""
+    ],
+    [
+     "(5) Ant me likho: teeno ke bina drawing poori nahi hoti.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: ye kehna ki \"computer khud kaam karta hai\". Computer sirf batayi hui baat bahut tez karta hai - asli soch aur faisla insaan ka hota hai. Isi liye peopleware bhi ek hissa hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: RAM \"volatile\" hoti hai - bijli jate hi uska data chala jata hai. Isliye kaam karte waqt file save karte rehna chahiye, warna mehnat barbaad ho sakti hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "CPU ka asli kaam kya hai?   (Uttar: Sochna, hisaab karna aur saare kaam ko control karna.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Windows kaunsa software hai?   (Uttar: System software (operating system).)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Computer ke hisse gino",
+   "text": "Computer lab me jaakar 8 hisse likho jo tum dekh sakte ho (bahar ke) aur 3 hisse jo andar hote hain. Ant me likho: inme se kaun-kaun hardware hai aur kaun-kaun software.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Computer system ke 3 hisse - hardware, software aur peopleware.",
+    "Hardware - dikhne wale hisse (monitor, CPU, keyboard).",
+    "Software - program jo kaam karate hain (Windows, Paint).",
+    "Peopleware - log jo computer chalate hain.",
+    "Teeno milkar kaam karte hain - ek bhi kami ho to kaam nahi."
+   ],
+   "deep": true
   },
   {
    "type": "table",
@@ -152,6 +351,68 @@
        "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
       }
      ]
+    },
+    {
+     "name": "Aage ke prashn (jawab ke saath)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Computer system ke teen hisse kya hain?",
+       "a": "Hardware, software aur peopleware."
+      },
+      {
+       "q": "Hardware kise kehte hain?",
+       "a": "Computer ke dikhne-chhoone wale hisse - monitor, CPU, keyboard."
+      },
+      {
+       "q": "Software ke do prakar likho.",
+       "a": "System software aur application software."
+      },
+      {
+       "q": "RAM aur hard disk me farak likho.",
+       "a": "RAM aarzi yaad hai (bijli jane par khatam), hard disk pakka store hai - files save rehti hain."
+      },
+      {
+       "q": "Peopleware ka ek udaharan do.",
+       "a": "Student, teacher ya programmer jo computer chalata hai."
+      },
+      {
+       "q": "Bina software computer kaisa hai?",
+       "a": "Sirf ek dhaancha - kuch kaam nahi kar sakta."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas: aur bhi sawaal",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Operating system ka kaam kya hai?",
+       "a": "Computer ko chalana aur baaki software ko chalaane dena."
+      },
+      {
+       "q": "Ek system software aur ek application software likho.",
+       "a": "Windows - system; MS Word - application."
+      },
+      {
+       "q": "Computer ka \"dimag\" kise kehte hain?",
+       "a": "Processor (CPU)."
+      },
+      {
+       "q": "Antivirus kaunsa software hai?",
+       "a": "Utility software."
+      },
+      {
+       "q": "Ek line likho: computer system ka fayda kya hai?",
+       "a": "Tez kaam, sahi hisaab aur files sambhal kar rakhna."
+      },
+      {
+       "q": "Computer ke do bahar ke hisse likho jo input dete hain.",
+       "a": "Keyboard aur mouse."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -161,5 +422,14 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
   }
- ]
+ ],
+ "deep_points": [
+  "Computer system ke 3 hisse - hardware, software aur peopleware.",
+  "Hardware - dikhne wale hisse (monitor, CPU, keyboard).",
+  "Software - program jo kaam karate hain (Windows, Paint).",
+  "Peopleware - log jo computer chalate hain.",
+  "Teeno milkar kaam karte hain - ek bhi kami ho to kaam nahi."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

@@ -15,24 +15,212 @@
    "text": "Input and Output Devices (Computer / IT) - padho, samjho, karo."
   },
   {
-   "type": "p",
-   "text": "Input device - computer me jaankari daalte hain."
+   "type": "h2",
+   "text": "1. Input aur output ka matlab",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Keyboard, mouse, scanner, mic, webcam - input."
+   "text": "Input ka matlab hai \"andar dena\" - jo cheez hum computer ko dete hain (aawaz, akshar, photo, click). Output ka matlab hai \"bahar aana\" - jo computer humein dikhata ya sunata hai (screen par text, print, awaaz).",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Output device - computer se jaankari milti hai."
+   "text": "Jo device input deta hai use input device kehte hain, aur jo natija dikhata hai use output device. Jaise keyboard par type karna input hai, aur monitor par wo akshar chhapna output hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Device",
+    "Kaam",
+    "Input ya Output"
+   ],
+   "rows": [
+    [
+     "Keyboard",
+     "akshar aur number type karna",
+     "Input"
+    ],
+    [
+     "Mouse",
+     "pointer ghumana aur click karna",
+     "Input"
+    ],
+    [
+     "Scanner",
+     "kaagaz ki photo computer me daalna",
+     "Input"
+    ],
+    [
+     "Microphone",
+     "aawaz computer me daalna",
+     "Input"
+    ],
+    [
+     "Monitor",
+     "screen par dikhana",
+     "Output"
+    ],
+    [
+     "Printer",
+     "kaagaz par chhapna",
+     "Output"
+    ],
+    [
+     "Speaker",
+     "awaaz sunana",
+     "Output"
+    ],
+    [
+     "Headphone",
+     "khaas kar sunana",
+     "Output"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Kuch device dono kaam ke hain",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Monitor, printer, speaker, projector - output."
+   "text": "Kuch device input aur output dono ka kaam karte hain. Touch screen par tum ungli se click bhi karte ho (input) aur us par likha dekhte bhi ho (output). Modem internet se data bhejta aur leta dono hai. Isi liye inhe \"input-output device\" ya \"I/O device\" kehte hain.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Device",
+    "Input kaam",
+    "Output kaam"
+   ],
+   "rows": [
+    [
+     "Touch screen",
+     "ungli se click/draw",
+     "screen par dikhana"
+    ],
+    [
+     "Modem/router",
+     "internet se data lena",
+     "data bhejna"
+    ],
+    [
+     "Printer-cum-scanner",
+     "scan karna",
+     "print karna"
+    ],
+    [
+     "Headset",
+     "mic se bolna",
+     "speaker se sunna"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Sahi device chunna",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Kuch device dono kaam karte hain - touchscreen."
+   "text": "Kaam ke hisaab se device chunte hain. Baljeet ko awaaz record karni hai to microphone; Anita ko purana certificate computer me daalna hai to scanner; ghar par film dekhni hai to speaker/monitor chahiye. Password ya typing ke liye keyboard, aur design/cursor ke liye mouse.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Ek kaam batao jisme ek input aur do output devices lagein.",
+     ""
+    ],
+    [
+     "(1) Kaam: teacher ne class ke project ki report likhi.",
+     ""
+    ],
+    [
+     "(2) Input: keyboard se report type ki.",
+     ""
+    ],
+    [
+     "(3) Output 1: monitor par report dikhi.",
+     ""
+    ],
+    [
+     "(4) Output 2: printer se report chhapi.",
+     ""
+    ],
+    [
+     "(5) Ant me likho: isi tarah input-output milkar kaam pura karte hain.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: printer ko input samajhna. Printer ka kaam sirf chhaapna hai - wo computer se natija leta hai, isliye output hai. Input wahi hota hai jo hum computer ko dete hain."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: \"GIGO\" - Garbage In, Garbage Out. Agar input hi galat hoga to output bhi galat aayega. Isliye type karne se pehle check karo."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Scanner input hai ya output?   (Uttar: Input - wo kaagaz ki tasveer computer me daalta hai.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Do output device ke naam likho.   (Uttar: Monitor aur printer (ya speaker, headphone).)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Input-output ki jodi",
+   "text": "Apne computer lab me 10 device dhoondho aur unki table banao: naam | input/output/dono | ek line kyun. Ant me likho: sabse zyada kya mila - input ya output?",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Input device - computer me jaankari daalte hain.",
+    "Keyboard, mouse, scanner, mic, webcam - input.",
+    "Output device - computer se jaankari milti hai.",
+    "Monitor, printer, speaker, projector - output.",
+    "Kuch device dono kaam karte hain - touchscreen."
+   ],
+   "deep": true
   },
   {
    "type": "table",
@@ -152,6 +340,68 @@
        "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
       }
      ]
+    },
+    {
+     "name": "Aage ke prashn (jawab ke saath)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Input device kise kehte hain?",
+       "a": "Wo device jo computer ko data ya instruction deta hai."
+      },
+      {
+       "q": "Output device kise kehte hain?",
+       "a": "Wo device jo computer ke kaam ka natija dikhata/sunata hai."
+      },
+      {
+       "q": "Keyboard input kyun hai?",
+       "a": "Kyunki usse hum akshar aur number computer ko dete hain."
+      },
+      {
+       "q": "Microphone ka kaam kya hai?",
+       "a": "Aawaz ko computer me daalna (record karna)."
+      },
+      {
+       "q": "Touch screen ko I/O device kyun kehte hain?",
+       "a": "Kyunki wo input (touch/click) aur output (dikhana) dono karta hai."
+      },
+      {
+       "q": "Ek input aur ek output device ki jodi likho.",
+       "a": "Keyboard (input) aur monitor (output)."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas: practical soch",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Photo computer me daalne ke liye kaunsa device chahiye?",
+       "a": "Scanner (ya camera)."
+      },
+      {
+       "q": "Gaana sunne ke liye kaunsa device chahiye?",
+       "a": "Speaker ya headphone."
+      },
+      {
+       "q": "Bina monitor computer chal sakta hai?",
+       "a": "Chal to sakta hai par natija dekhna mushkil hai - output device zaroori hai."
+      },
+      {
+       "q": "Projector kaunsi device hai?",
+       "a": "Output - badi screen par dikhata hai."
+      },
+      {
+       "q": "Joystick kaunsa device hai aur kahan use hota hai?",
+       "a": "Input - gaming me."
+      },
+      {
+       "q": "Ek line likho: GIGO ka matlab?",
+       "a": "Agar input galat hai to output bhi galat hoga."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -161,5 +411,14 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
   }
- ]
+ ],
+ "deep_points": [
+  "Input device - computer me jaankari daalte hain.",
+  "Keyboard, mouse, scanner, mic, webcam - input.",
+  "Output device - computer se jaankari milti hai.",
+  "Monitor, printer, speaker, projector - output.",
+  "Kuch device dono kaam karte hain - touchscreen."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

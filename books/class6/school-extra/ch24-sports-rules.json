@@ -15,24 +15,206 @@
    "text": "Sports and Rules (Health & PE) - padho, samjho, karo."
   },
   {
-   "type": "p",
-   "text": "Kabaddi - 7 khiladi, 2 half, raider aur stopper."
+   "type": "h2",
+   "text": "1. Khel aur niyam kyun?",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Kho-kho - 9 khiladi, chase aur run."
+   "text": "Har khel ke apne niyam hote hain - bina niyam khel adhoora aur khatarnak ho jaata hai. Niyam faisla saaf rakhte hain, sab ko barabar mauka dete hain aur khel ko maza-bhara banate hain. Ek achha khiladi niyam maanta hai, chahe faisla uske khilaf ho.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Khel",
+    "Khiladi (per team)",
+    "Maidan/kaam"
+   ],
+   "rows": [
+    [
+     "Cricket",
+     "11",
+     "pitch aur billiyan; 20-over ka T20"
+    ],
+    [
+     "Football",
+     "11",
+     "gol - 2 half, 45-45 min"
+    ],
+    [
+     "Kabaddi",
+     "7",
+     "raider ki saans - 30 sec"
+    ],
+    [
+     "Kho-Kho",
+     "9 (12 me se)",
+     "chase aur touch"
+    ],
+    [
+     "Badminton",
+     "1 ya 2 (doubles)",
+     "21 points, 3 game"
+    ],
+    [
+     "Volleyball",
+     "6",
+     "25 points, 5 set"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Gend ke khel me basic niyam",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Football - 11 khiladi, goal aur offside."
+   "text": "Cricket me: batsman out kaise hota hai - bowled, caught, LBW, run out, stumped. Ek over me 6 ball. Football me: sirf goalkeeper haath use kar sakta hai, offside ka niyam, foul par free kick/penalty. Kabaddi me raider ko ek saans me \"kabaddi-kabaddi\" bolte hue jaana aur palatna hota hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Khel",
+    "Matlab"
+   ],
+   "rows": [
+    [
+     "Over",
+     "cricket",
+     "6 ball ka set"
+    ],
+    [
+     "Offside",
+     "football",
+     "aage ghusna - foul"
+    ],
+    [
+     "Raider",
+     "kabaddi",
+     "doosri taraf jaane wala khiladi"
+    ],
+    [
+     "Deuce",
+     "badminton/tennis",
+     "20-20 par baraabar"
+    ],
+    [
+     "Set point",
+     "volleyball",
+     "25 tak pahuchne ka mauka"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Fair play aur sportsmanship",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Khel me niyam ka palan - safai (fair play)."
+   "text": "Fair play ka matlab hai niyam se khelna - cheat nahi karna, referee ka aadar karna, jeetne par ghamand nahi aur haarne par dosh dena nahi. \"Sportsmanship\" me jeet-har dono me smile rakhna aur doosri team ki tareef karna aata hai. Yahi asli khiladi ki pehchaan hai.",
+   "deep": true
   },
   {
-   "type": "p",
-   "text": "Jeet me vinamrata, haar me sahas."
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Batsman out hone ke chaar tarike likho aur har ek ko ek line me samjhao.",
+     ""
+    ],
+    [
+     "(1) Bowled: ball ne stump gir di.",
+     ""
+    ],
+    [
+     "(2) Caught: ball hawa me fielder ne pick li.",
+     ""
+    ],
+    [
+     "(3) LBW: ball pair par aay.",
+     ""
+    ],
+    [
+     "(4) Run out: daudte waqt stump gir gaya.",
+     ""
+    ],
+    [
+     "(5) Stumped: wicketkeeper ne ball se stump gira di.",
+     ""
+    ],
+    [
+     "(6) Ant me likho: umpire ka faisla antim hota hai - uski respect karo.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: khel me gussa kar ke niyam todna ya baar-baar referee se bahas karna. Isse khel kharab hota hai aur aapka naam bhi. Aur chot lagne par chhupa kar khelna - pehle aaram aur teacher ko batao."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: hockey Bharat ka rashtriya khel hai (manaa jaata hai), aur \"Khelo India\" jaisi yojana bachchon ko khel me aage laane ke liye hai. Olympics har 4 saal me hote hain."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Cricket me ek over me kitni ball hoti hain?   (Uttar: 6.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Football me haath kaun use kar sakta hai?   (Uttar: Sirf goalkeeper, apne penalty area me.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Mera priya khel",
+   "text": "Apne pasandida khel ke 5 niyam likho aur ek chhota ground ka naksha banao (pitch/touch line/boundary). Ant me likho: kaunsa niyam tumhe sabse zaroori lagta hai.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Kabaddi - 7 khiladi, 2 half, raider aur stopper.",
+    "Kho-kho - 9 khiladi, chase aur run.",
+    "Football - 11 khiladi, goal aur offside.",
+    "Khel me niyam ka palan - safai (fair play).",
+    "Jeet me vinamrata, haar me sahas."
+   ],
+   "deep": true
   },
   {
    "type": "table",
@@ -152,6 +334,68 @@
        "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
       }
      ]
+    },
+    {
+     "name": "Aage ke prashn (jawab ke saath)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Khel me niyam kyun zaroori hain?",
+       "a": "Faisla saaf rahe, sabko barabar mauka mile aur khel safe rahe."
+      },
+      {
+       "q": "Cricket me out ke do tarike likho.",
+       "a": "Bowled aur caught (ya LBW, run out)."
+      },
+      {
+       "q": "Kabaddi me kitne khiladi hote hain (team me)?",
+       "a": "7 khiladi (maidan par)."
+      },
+      {
+       "q": "Offside kya hai?",
+       "a": "Football me aage ghusne ka foul."
+      },
+      {
+       "q": "Sportsmanship kya hai?",
+       "a": "Niyam maanna, referee ka aadar aur jeet-har dono me santulan rakhna."
+      },
+      {
+       "q": "Badminton me match kitne points ka hota hai?",
+       "a": "21 points ka game - 3 me se 2 jeet kar match."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas: khel ke shabd",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Batsman 6 chakke kya kehlate hain?",
+       "a": "Chhokka - ball boundary ke bahar jaati hai."
+      },
+      {
+       "q": "Volleyball me net ki oonchai (approx) kitni?",
+       "a": "Purushon ke liye 2.43 m, mahilaon ke liye 2.24 m."
+      },
+      {
+       "q": "Ek line likho: fair play ka matlab?",
+       "a": "Niyam se khelna - cheat nahi karna."
+      },
+      {
+       "q": "Hockey ka maidan kis shape ka hota hai?",
+       "a": "Aayat (rectangle) - dono taraf goal."
+      },
+      {
+       "q": "Khelne se kya seekhte hain?",
+       "a": "Timwork, dhairya, niyam maanna aur himmat."
+      },
+      {
+       "q": "Chot lagne par kya karoge?",
+       "a": "Khel rokunga, aaram karunga aur teacher/doctor ko bataunga."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -161,5 +405,14 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
   }
- ]
+ ],
+ "deep_points": [
+  "Kabaddi - 7 khiladi, 2 half, raider aur stopper.",
+  "Kho-kho - 9 khiladi, chase aur run.",
+  "Football - 11 khiladi, goal aur offside.",
+  "Khel me niyam ka palan - safai (fair play).",
+  "Jeet me vinamrata, haar me sahas."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

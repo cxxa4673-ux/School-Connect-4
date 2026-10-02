@@ -15,24 +15,164 @@
    "text": "Indian Heritage and Culture (GK) - padho, samjho, karo."
   },
   {
-   "type": "p",
-   "text": "Bharat ki virasat (heritage) - smarak aur parampara."
+   "type": "h2",
+   "text": "1. Virasat (heritage) kya hai?",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Smarak - Taj Mahal, Qutub Minar, Sanchi Stupa."
+   "text": "Virasat ka matlab hai wahi cheezein jo humein purvajon se mili hain - imaaratein, kalaayein, granth, rivaz aur soch. Virasat do tarah ki hoti hai: praakritik virasat (sundar pahad, jangal, biodiversity) aur sanskritik virasat (smarak, nritya, sangeet, tyohaar, bhasha).",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Nritya - Bharatanatyam, Kathak, Odissi."
+   "text": "Virasat sirf purani cheez nahi hoti - wo humari pehchaan hai. Jo imaaratein sadiyon tak khadi rehti hain, veekhaan humein apne purvajon ke hunar aur vichaaron se jodti hain.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Virasat",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Smarak (monuments)",
+     "Taj Mahal, Lal Qila, Konark, Khajuraho, Hampi"
+    ],
+    [
+     "Nritya",
+     "Kathak, Bharatanatyam, Kathakali, Odissi, Kuchipudi"
+    ],
+    [
+     "Chitrakala",
+     "Madhubani, Warli, Pattachitra"
+    ],
+    [
+     "Sangeet",
+     "Hindustani aur Carnatic - tabla, veena, sitar"
+    ],
+    [
+     "Tyaohaar",
+     "Diwali, Onam, Pongal, Bihu, Eid, Christmas, Guru Purab"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. UNESCO dharohar",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Sangeet - Hindustani aur Carnatic."
+   "text": "Kuch jagah itni khaas hoti hain ki unhe duniya bhar me \"World Heritage Site\" kehlate hain - UNESCO aisi jagahon ki suchi rakhata hai aur unki dekhbhal me madad karta hai. Bharat me Taj Mahal, Qutub Minar, Konark ka Surya Mandir, Sundarbans (praakritik) jaise kai naam is suchi me hain.",
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Virasat ki dekhbhal",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Tyohaar aur mela - Ekta ka prateek."
+   "text": "Humein virasat ko bachana hai: smarak par likhna nahi, kooda na karna, purani cheezon ko todna nahi. Har bachcha \"heritage protector\" ban sakta hai - photo kheencho, jaankari likho, aur doosron ko batao. Isi tarah kalaayein bhi bachti hain: lok nritya seekhna, hoonar sikhana.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Sanskritik virasat ke paanch prakar likho aur har ek ka ek udaharan do.",
+     ""
+    ],
+    [
+     "(1) Smarak: Taj Mahal.",
+     ""
+    ],
+    [
+     "(2) Nritya: Kathak ya Bharatanatyam.",
+     ""
+    ],
+    [
+     "(3) Chitrakala: Madhubani.",
+     ""
+    ],
+    [
+     "(4) Sangeet: Hindustani sangeet - tabla.",
+     ""
+    ],
+    [
+     "(5) Tyaohaar: Diwali/Onam.",
+     ""
+    ],
+    [
+     "(6) Ant me likho: ye sab milkar Bharat ki pehchaan banate hain.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: virasat ko sirf \"imarat\" samajhna. Virasat me nritya, sangeet, bhasha, tyohaar aur khaana bhi shaamil hai - inhe \"intangible heritage\" bhi kehte hain, jo cheezon se zyada seekhne-parakhne wali hoti hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: 18 April ko \"World Heritage Day\" manaaya jaata hai. Isi tarah 2023 me Bharat me G20 ke dauran \"Bharat Mandapam\" jaise naye smarak bhi sakshya bane."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Virasat ke do prakar likho.   (Uttar: Praakritik (jungle-pahad) aur sanskritik (smarak-kala).)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Taj Mahal kahan hai?   (Uttar: Agra, Uttar Pradesh.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Mera virasat",
+   "text": "Apne kshetra ke 3 virasat likho (mandir, mela, kala, khaana) aur har ek ke baare me 2 line likho: kya hai aur kyun zaroori hai. Ant me likho: isse bachane ke liye main kya karunga.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Bharat ki virasat (heritage) - smarak aur parampara.",
+    "Smarak - Taj Mahal, Qutub Minar, Sanchi Stupa.",
+    "Nritya - Bharatanatyam, Kathak, Odissi.",
+    "Sangeet - Hindustani aur Carnatic.",
+    "Tyohaar aur mela - Ekta ka prateek."
+   ],
+   "deep": true
   },
   {
    "type": "table",
@@ -152,6 +292,68 @@
        "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
       }
      ]
+    },
+    {
+     "name": "Aage ke prashn (jawab ke saath)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Virasat kya hai?",
+       "a": "Purvajon se mili cheezein - smarak, kalaayein, granth, rivaz aur soch."
+      },
+      {
+       "q": "Praakritik aur sanskritik virasat me farak likho.",
+       "a": "Praakritik me pahad-jangal-nadi aate hain; sanskritik me smarak, nritya, sangeet, tyohaar."
+      },
+      {
+       "q": "Bharat ke do smarak likho.",
+       "a": "Taj Mahal (Agra) aur Konark ka Surya Mandir (Odisha)."
+      },
+      {
+       "q": "UNESCO World Heritage Site kya hoti hai?",
+       "a": "Duniya ke liye khaas dharohar wali jagah - UNESCO suchi me hoti hai."
+      },
+      {
+       "q": "Virasat bachane ke do kaam likho.",
+       "a": "Smarak par na likhna/kooda na karna, aur purani cheez na todna."
+      },
+      {
+       "q": "Madhubani kala kis rajya ki hai?",
+       "a": "Bihar ki."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas: kala aur lok katha",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Bharat ka rashtriya pashu aur pakshi kaun?",
+       "a": "Bagh (royal Bengal tiger) aur Mor."
+      },
+      {
+       "q": "Ek lok nritya aur uski cheez likho.",
+       "a": "Bhangra - Punjab; dhol ke saath hota hai."
+      },
+      {
+       "q": "Kathak kis rajya se juda hai?",
+       "a": "Uttar Pradesh (awadh) - Hindustani sangeet ke saath."
+      },
+      {
+       "q": "Ek line likho: virasat hamari pehchaan kaise hai?",
+       "a": "Isse pata chalta hai hum kaun hain aur kahan se aaye hain."
+      },
+      {
+       "q": "Ek tyohaar jo fasl se juda hai?",
+       "a": "Baisakhi (Punjab), Pongal (Tamil Nadu), Onam (Kerala), Bihu (Assam)."
+      },
+      {
+       "q": "Purani haveli ya mandir ki dekhbhal kaun karta hai?",
+       "a": "ASI (Archaeological Survey of India) aur sthaaniya log."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -161,5 +363,14 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
   }
- ]
+ ],
+ "deep_points": [
+  "Bharat ki virasat (heritage) - smarak aur parampara.",
+  "Smarak - Taj Mahal, Qutub Minar, Sanchi Stupa.",
+  "Nritya - Bharatanatyam, Kathak, Odissi.",
+  "Sangeet - Hindustani aur Carnatic.",
+  "Tyohaar aur mela - Ekta ka prateek."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

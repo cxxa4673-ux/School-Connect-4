@@ -15,24 +15,209 @@
    "text": "Elements of Art (Art Education) - padho, samjho, karo."
   },
   {
-   "type": "p",
-   "text": "Rekha (line), aakaar (shape), rang (colour)."
+   "type": "h2",
+   "text": "1. Kala ke tatva kya hain?",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Texture - chhune ka anubhav."
+   "text": "Har tasveer kuch asaas cheezon se banti hai - line, shape, form, rang, texture, space aur value. Inhe kala ke \"elements\" kehte hain. Jaise bhasha shabdon se banti hai, waise tasveer in saat tatvon se banti hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Tatva",
+    "Kya hai",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Line",
+     "khinchav/khadi lakeer",
+     "seedhi, ghoomti, zigzag"
+    ],
+    [
+     "Shape",
+     "2D dhaancha",
+     "gola (circle), chaukor (square)"
+    ],
+    [
+     "Form",
+     "3D roop",
+     "ball, ghana, dhakkan - gehrai ke saath"
+    ],
+    [
+     "Rang (Colour)",
+     "roop - laal, neela, peela",
+     "rang chakra"
+    ],
+    [
+     "Texture",
+     "chhune ka ehsas",
+     "khurakdaar, smooth, mulayam"
+    ],
+    [
+     "Space",
+     "khaali jagah",
+     "aage-peeche, oopar-neeche"
+    ],
+    [
+     "Value",
+     "ghere aur halke ki tarang",
+     "kaala safed, chhaon"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Line - kala ki pehli seekh",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Space - khaali jagah ka istemal."
+   "text": "Line sabse zaroori tatva hai. Seedha line dikhati hai kadi mehnat aur sthairya; ghoomti line dikhati hai narmi aur josh; tirchi (slanted) line dikhati hai tez gati; zigzag se aakaar aur utraav. Rangoli se lekar comic tak, sab line se shuru hota hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Line ka prakar",
+    "Kaisa ehsas deta hai"
+   ],
+   "rows": [
+    [
+     "Seedhi (vertical/horizontal)",
+     "sthir, shaant, badi"
+    ],
+    [
+     "Ghoomti (curved)",
+     "narm, sundar, pyaar"
+    ],
+    [
+     "Tirchi (diagonal)",
+     "gati, tez, josh"
+    ],
+    [
+     "Zigzag/Tooti",
+     "utraav, khatra, energy"
+    ],
+    [
+     "Lahardaar (wavy)",
+     "paani, sangeet, behta"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Shape, form aur space",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Value - halka aur gehra (tone)."
+   "text": "Shape do napaas (2D) hota hai - jaise kaagaz par banaya gola ya tribhuj. Form teen napaas (3D) hai - jaise gend. Space batata hai kaun cheez aage hai aur kaun peeche - chhoti cheez door dikhti hai, badi paas. In sab ko milkar banayi gayi tasveer \"composed\" kehlati hai.",
+   "deep": true
   },
   {
-   "type": "p",
-   "text": "Pattern - dohrane se banta design."
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Ek tasveer me panch elements dhoondh kar likho (apne school bag ya ghar ke kamre se).",
+     ""
+    ],
+    [
+     "(1) Line: almari ka kinara seedhi line.",
+     ""
+    ],
+    [
+     "(2) Shape: table ka chaukor.",
+     ""
+    ],
+    [
+     "(3) Form: bag ka ghana (3D).",
+     ""
+    ],
+    [
+     "(4) Rang: deewar ka neela.",
+     ""
+    ],
+    [
+     "(5) Texture: farash ka khurakdaar.",
+     ""
+    ],
+    [
+     "(6) Value: khidki ki chhaon.",
+     ""
+    ],
+    [
+     "(7) Ant me likho: yahi saat tatva har tasveer me hote hain.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: shape aur form ko ek samajhna. Shape 2D hai (kaagaz par), form 3D hai (gehrai ke saath). Isi tarah rang ka gaada-halka (value) aur asli rang (hue) alag cheezein hain."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: artist pehle halke se sketch (line) banata hai, phir shape bharta hai, phir chhaon-rang (value) lagata hai. Isi kram se tasveer jaan padti hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Kala ke saat tatva gino.   (Uttar: Line, shape, form, rang, texture, space, value.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Texture ka matlab kya hai?   (Uttar: Chhoone ka ehsas - khurakdaar, smooth ya mulayam.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Saat tatva ki khoj",
+   "text": "Ek purani magazine ka page lo aur usme saaton tatva dhoondh kar circle karo - line, shape, form, rang, texture, space, value. Ant me likho: kaunsa tatva sabse zyada dikha.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Rekha (line), aakaar (shape), rang (colour).",
+    "Texture - chhune ka anubhav.",
+    "Space - khaali jagah ka istemal.",
+    "Value - halka aur gehra (tone).",
+    "Pattern - dohrane se banta design."
+   ],
+   "deep": true
   },
   {
    "type": "table",
@@ -152,6 +337,68 @@
        "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
       }
      ]
+    },
+    {
+     "name": "Aage ke prashn (jawab ke saath)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Kala ke elements kya hote hain?",
+       "a": "Wo asaas cheezein jinse tasveer banti hai - line, shape, form, rang, texture, space, value."
+      },
+      {
+       "q": "Shape aur form me farak likho.",
+       "a": "Shape 2D (chapta), form 3D (gehra)."
+      },
+      {
+       "q": "Do line ke prakar aur unka ehsas likho.",
+       "a": "Seedhi - sthir; ghoomti - narm."
+      },
+      {
+       "q": "Rang chakra kya dikhata hai?",
+       "a": "Rangon ka rishta - kaun kiska milaap banata hai."
+      },
+      {
+       "q": "Space ka kaam kya hai?",
+       "a": "Aage-peeche aur doori ka ehsas dikhana."
+      },
+      {
+       "q": "Value ka matlab kya hai?",
+       "a": "Rang ka gaada-halka - roshni aur chhaon."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas: chhote kaam",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Tum tasveer me gehrai (doori) kaise dikhaoge?",
+       "a": "Chhoti cheezein door, badi paas - space ke niyam se."
+      },
+      {
+       "q": "Zigzag line kaisa ehsas deti hai?",
+       "a": "Josh, utraav ya khatra."
+      },
+      {
+       "q": "Texture banane ka ek tarika likho.",
+       "a": "Pencil se halke-halke dots ya chhote strokes."
+      },
+      {
+       "q": "Ek line likho: line ke bina tasveer?",
+       "a": "Line ke bina tasveer nahi banti - line sabse pehla tatva hai."
+      },
+      {
+       "q": "Kala me safed jagah ka kya kaam hai?",
+       "a": "Aaram, khulaapan aur roshni dikhata hai."
+      },
+      {
+       "q": "Composition kya hai?",
+       "a": "Saat tatvon ko sundar tarah se ek jagah sajaana."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -161,5 +408,14 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
   }
- ]
+ ],
+ "deep_points": [
+  "Rekha (line), aakaar (shape), rang (colour).",
+  "Texture - chhune ka anubhav.",
+  "Space - khaali jagah ka istemal.",
+  "Value - halka aur gehra (tone).",
+  "Pattern - dohrane se banta design."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }
