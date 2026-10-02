@@ -1,12 +1,14 @@
 -- =========================================================================
 -- UNIVERSAL SYLLABUS, EXAMS, AND CLASS CATALOG MIGRATION (046)
 -- Clean, idempotent script designed for the Supabase SQL Editor.
+-- Handles legacy schemas where 'label' or 'name' have NOT NULL constraints.
 -- =========================================================================
 
 -- 1. EXAM OPTIONS TABLE & COLUMNS
 CREATE TABLE IF NOT EXISTS public.exam_options (
     id TEXT PRIMARY KEY,
-    name TEXT NOT NULL,
+    label TEXT,
+    name TEXT,
     category TEXT NOT NULL DEFAULT 'Engineering',
     standard_classes JSONB DEFAULT '["Class 11", "Class 12"]'::jsonb,
     is_active BOOLEAN DEFAULT true,
@@ -14,26 +16,48 @@ CREATE TABLE IF NOT EXISTS public.exam_options (
     created_at TIMESTAMPTZ DEFAULT timezone('utc'::text, now())
 );
 
+ALTER TABLE public.exam_options ADD COLUMN IF NOT EXISTS label TEXT;
 ALTER TABLE public.exam_options ADD COLUMN IF NOT EXISTS name TEXT;
 ALTER TABLE public.exam_options ADD COLUMN IF NOT EXISTS category TEXT NOT NULL DEFAULT 'Engineering';
 ALTER TABLE public.exam_options ADD COLUMN IF NOT EXISTS standard_classes JSONB DEFAULT '["Class 11", "Class 12"]'::jsonb;
 ALTER TABLE public.exam_options ADD COLUMN IF NOT EXISTS is_active BOOLEAN DEFAULT true;
 ALTER TABLE public.exam_options ADD COLUMN IF NOT EXISTS sort_order INTEGER DEFAULT 0;
 
+-- Drop NOT NULL constraint on label if it exists from older schema
+DO $$ 
+BEGIN
+    ALTER TABLE public.exam_options ALTER COLUMN label DROP NOT NULL;
+EXCEPTION
+    WHEN OTHERS THEN NULL;
+END $$;
+
 -- 2. CLASS OPTIONS TABLE
 CREATE TABLE IF NOT EXISTS public.class_options (
     id TEXT PRIMARY KEY,
-    label TEXT NOT NULL,
+    label TEXT,
+    name TEXT,
     sort_order INTEGER DEFAULT 0,
     created_at TIMESTAMPTZ DEFAULT timezone('utc'::text, now())
 );
 
+ALTER TABLE public.class_options ADD COLUMN IF NOT EXISTS label TEXT;
+ALTER TABLE public.class_options ADD COLUMN IF NOT EXISTS name TEXT;
+ALTER TABLE public.class_options ADD COLUMN IF NOT EXISTS sort_order INTEGER DEFAULT 0;
+
+DO $$ 
+BEGIN
+    ALTER TABLE public.class_options ALTER COLUMN label DROP NOT NULL;
+EXCEPTION
+    WHEN OTHERS THEN NULL;
+END $$;
+
 -- 3. SYLLABUS MASTER CATALOG TABLE
 CREATE TABLE IF NOT EXISTS public.syllabus_master_catalog (
     id TEXT PRIMARY KEY,
-    name TEXT NOT NULL,
-    subject TEXT NOT NULL,
-    standard_class TEXT NOT NULL,
+    name TEXT NOT NULL DEFAULT '',
+    label TEXT,
+    subject TEXT NOT NULL DEFAULT 'Physics',
+    standard_class TEXT NOT NULL DEFAULT 'Class 12',
     target_exams JSONB NOT NULL DEFAULT '["JEE Main", "NEET UG"]'::jsonb,
     weightage_percent NUMERIC(5,2) DEFAULT 0,
     expected_questions INTEGER DEFAULT 1,
@@ -44,6 +68,8 @@ CREATE TABLE IF NOT EXISTS public.syllabus_master_catalog (
     updated_at TIMESTAMPTZ DEFAULT timezone('utc'::text, now())
 );
 
+ALTER TABLE public.syllabus_master_catalog ADD COLUMN IF NOT EXISTS label TEXT;
+ALTER TABLE public.syllabus_master_catalog ADD COLUMN IF NOT EXISTS name TEXT;
 ALTER TABLE public.syllabus_master_catalog ADD COLUMN IF NOT EXISTS target_exams JSONB NOT NULL DEFAULT '["JEE Main", "NEET UG"]'::jsonb;
 ALTER TABLE public.syllabus_master_catalog ADD COLUMN IF NOT EXISTS weightage_percent NUMERIC(5,2) DEFAULT 0;
 ALTER TABLE public.syllabus_master_catalog ADD COLUMN IF NOT EXISTS expected_questions INTEGER DEFAULT 1;
@@ -54,8 +80,9 @@ ALTER TABLE public.syllabus_master_catalog ADD COLUMN IF NOT EXISTS topics JSONB
 -- 4. LEGACY / COMPATIBILITY SYLLABUS CHAPTERS TABLE
 CREATE TABLE IF NOT EXISTS public.syllabus_chapters (
     id TEXT PRIMARY KEY,
-    subject TEXT NOT NULL,
-    name TEXT NOT NULL,
+    subject TEXT NOT NULL DEFAULT 'Physics',
+    name TEXT NOT NULL DEFAULT '',
+    label TEXT,
     standard_class TEXT NOT NULL DEFAULT 'Class 12',
     target_exam TEXT DEFAULT 'JEE Main',
     expected_questions INTEGER DEFAULT 1,
@@ -67,6 +94,9 @@ CREATE TABLE IF NOT EXISTS public.syllabus_chapters (
     created_at TIMESTAMPTZ DEFAULT timezone('utc'::text, now()),
     updated_at TIMESTAMPTZ DEFAULT timezone('utc'::text, now())
 );
+
+ALTER TABLE public.syllabus_chapters ADD COLUMN IF NOT EXISTS label TEXT;
+ALTER TABLE public.syllabus_chapters ADD COLUMN IF NOT EXISTS name TEXT;
 
 -- 5. STUDENT PROGRESS & TRACKING TABLE
 CREATE TABLE IF NOT EXISTS public.student_syllabus_progress (
@@ -149,41 +179,43 @@ CREATE POLICY "Students manage own records" ON public.student_syllabus_records F
 USING (auth.uid() IS NULL OR student_id::text = auth.uid()::text)
 WITH CHECK (auth.uid() IS NULL OR student_id::text = auth.uid()::text);
 
--- 8. SEED STANDARD EXAM PRESETS
-INSERT INTO public.exam_options (id, name, category, standard_classes, is_active, sort_order)
+-- 8. SEED STANDARD EXAM PRESETS (With both 'label' and 'name' populated)
+INSERT INTO public.exam_options (id, label, name, category, standard_classes, is_active, sort_order)
 VALUES
-    ('jee-main', 'JEE Main', 'Engineering', '["Class 11", "Class 12", "Dropper"]'::jsonb, true, 1),
-    ('neet-ug', 'NEET UG', 'Medical', '["Class 11", "Class 12", "Dropper"]'::jsonb, true, 2),
-    ('cbse-12', 'CBSE Class 12', 'Board', '["Class 12"]'::jsonb, true, 3),
-    ('cbse-10', 'CBSE Class 10', 'Board', '["Class 10"]'::jsonb, true, 4),
-    ('cuet-ug', 'CUET UG', 'University', '["Class 12"]'::jsonb, true, 5),
-    ('wbjee', 'WBJEE', 'Engineering', '["Class 11", "Class 12"]'::jsonb, true, 6),
-    ('bitsat', 'BITSAT', 'Engineering', '["Class 11", "Class 12"]'::jsonb, true, 7),
-    ('foundation-9', 'Foundation Class 9', 'Foundation', '["Class 9"]'::jsonb, true, 8)
+    ('jee-main', 'JEE Main', 'JEE Main', 'Engineering', '["Class 11", "Class 12", "Dropper"]'::jsonb, true, 1),
+    ('neet-ug', 'NEET UG', 'NEET UG', 'Medical', '["Class 11", "Class 12", "Dropper"]'::jsonb, true, 2),
+    ('cbse-12', 'CBSE Class 12', 'CBSE Class 12', 'Board', '["Class 12"]'::jsonb, true, 3),
+    ('cbse-10', 'CBSE Class 10', 'CBSE Class 10', 'Board', '["Class 10"]'::jsonb, true, 4),
+    ('cuet-ug', 'CUET UG', 'CUET UG', 'University', '["Class 12"]'::jsonb, true, 5),
+    ('wbjee', 'WBJEE', 'WBJEE', 'Engineering', '["Class 11", "Class 12"]'::jsonb, true, 6),
+    ('bitsat', 'BITSAT', 'BITSAT', 'Engineering', '["Class 11", "Class 12"]'::jsonb, true, 7),
+    ('foundation-9', 'Foundation Class 9', 'Foundation Class 9', 'Foundation', '["Class 9"]'::jsonb, true, 8)
 ON CONFLICT (id) DO UPDATE SET
-    name = EXCLUDED.name,
+    label = COALESCE(EXCLUDED.label, EXCLUDED.name, exam_options.label),
+    name = COALESCE(EXCLUDED.name, EXCLUDED.label, exam_options.name),
     category = EXCLUDED.category,
     standard_classes = EXCLUDED.standard_classes,
     is_active = EXCLUDED.is_active,
     sort_order = EXCLUDED.sort_order;
 
--- 9. SEED STANDARD CLASS PRESETS
-INSERT INTO public.class_options (id, label, sort_order)
+-- 9. SEED STANDARD CLASS PRESETS (With both 'label' and 'name' populated)
+INSERT INTO public.class_options (id, label, name, sort_order)
 VALUES
-    ('class-9', 'Class 9', 1),
-    ('class-10', 'Class 10', 2),
-    ('class-11', 'Class 11', 3),
-    ('class-12', 'Class 12', 4),
-    ('dropper', 'Dropper / Repeater', 5)
+    ('class-9', 'Class 9', 'Class 9', 1),
+    ('class-10', 'Class 10', 'Class 10', 2),
+    ('class-11', 'Class 11', 'Class 11', 3),
+    ('class-12', 'Class 12', 'Class 12', 4),
+    ('dropper', 'Dropper / Repeater', 'Dropper / Repeater', 5)
 ON CONFLICT (id) DO UPDATE SET
-    label = EXCLUDED.label,
+    label = COALESCE(EXCLUDED.label, EXCLUDED.name, class_options.label),
+    name = COALESCE(EXCLUDED.name, EXCLUDED.label, class_options.name),
     sort_order = EXCLUDED.sort_order;
 
 -- 10. SEED MASTER SYLLABUS CHAPTERS & MICRO-TOPICS
 -- Physics Class 12: Ray Optics
-INSERT INTO public.syllabus_master_catalog (id, name, subject, standard_class, target_exams, weightage_percent, is_high_yield, expected_questions, formula_sheet_available, topics)
+INSERT INTO public.syllabus_master_catalog (id, label, name, subject, standard_class, target_exams, weightage_percent, is_high_yield, expected_questions, formula_sheet_available, topics)
 VALUES (
-    'ch_phy_optics', 'Ray Optics & Optical Instruments', 'Physics', 'Class 12',
+    'ch_phy_optics', 'Ray Optics & Optical Instruments', 'Ray Optics & Optical Instruments', 'Physics', 'Class 12',
     '["JEE Main", "NEET UG", "CBSE Class 12", "WBJEE"]'::jsonb,
     8.0, true, 2, true,
     '[
@@ -194,14 +226,15 @@ VALUES (
         {"id": "top_opt_5", "name": "Compound Microscope & Astronomical Telescope Magnification", "difficulty": "Hard", "syllabusStatus": "in"}
     ]'::jsonb
 ) ON CONFLICT (id) DO UPDATE SET
-    name = EXCLUDED.name,
+    label = COALESCE(EXCLUDED.label, EXCLUDED.name, syllabus_master_catalog.label),
+    name = COALESCE(EXCLUDED.name, EXCLUDED.label, syllabus_master_catalog.name),
     weightage_percent = EXCLUDED.weightage_percent,
     topics = EXCLUDED.topics;
 
 -- Physics Class 12: Electrostatics
-INSERT INTO public.syllabus_master_catalog (id, name, subject, standard_class, target_exams, weightage_percent, is_high_yield, expected_questions, formula_sheet_available, topics)
+INSERT INTO public.syllabus_master_catalog (id, label, name, subject, standard_class, target_exams, weightage_percent, is_high_yield, expected_questions, formula_sheet_available, topics)
 VALUES (
-    'ch_phy_electro', 'Electrostatics & Electric Potential', 'Physics', 'Class 12',
+    'ch_phy_electro', 'Electrostatics & Electric Potential', 'Electrostatics & Electric Potential', 'Physics', 'Class 12',
     '["JEE Main", "NEET UG", "CBSE Class 12", "BITSAT"]'::jsonb,
     9.0, true, 2, true,
     '[
@@ -211,14 +244,15 @@ VALUES (
         {"id": "top_elc_4", "name": "Capacitance & Dielectric Polarisation", "difficulty": "Hard", "syllabusStatus": "in"}
     ]'::jsonb
 ) ON CONFLICT (id) DO UPDATE SET
-    name = EXCLUDED.name,
+    label = COALESCE(EXCLUDED.label, EXCLUDED.name, syllabus_master_catalog.label),
+    name = COALESCE(EXCLUDED.name, EXCLUDED.label, syllabus_master_catalog.name),
     weightage_percent = EXCLUDED.weightage_percent,
     topics = EXCLUDED.topics;
 
 -- Chemistry Class 12: Chemical Kinetics
-INSERT INTO public.syllabus_master_catalog (id, name, subject, standard_class, target_exams, weightage_percent, is_high_yield, expected_questions, formula_sheet_available, topics)
+INSERT INTO public.syllabus_master_catalog (id, label, name, subject, standard_class, target_exams, weightage_percent, is_high_yield, expected_questions, formula_sheet_available, topics)
 VALUES (
-    'ch_chem_kinetics', 'Chemical Kinetics', 'Chemistry', 'Class 12',
+    'ch_chem_kinetics', 'Chemical Kinetics', 'Chemical Kinetics', 'Chemistry', 'Class 12',
     '["JEE Main", "NEET UG", "CBSE Class 12"]'::jsonb,
     7.0, true, 2, true,
     '[
@@ -228,14 +262,15 @@ VALUES (
         {"id": "top_kin_4", "name": "Arrhenius Equation & Activation Energy Curves", "difficulty": "Hard", "syllabusStatus": "in"}
     ]'::jsonb
 ) ON CONFLICT (id) DO UPDATE SET
-    name = EXCLUDED.name,
+    label = COALESCE(EXCLUDED.label, EXCLUDED.name, syllabus_master_catalog.label),
+    name = COALESCE(EXCLUDED.name, EXCLUDED.label, syllabus_master_catalog.name),
     weightage_percent = EXCLUDED.weightage_percent,
     topics = EXCLUDED.topics;
 
 -- Mathematics Class 12: Integrals
-INSERT INTO public.syllabus_master_catalog (id, name, subject, standard_class, target_exams, weightage_percent, is_high_yield, expected_questions, formula_sheet_available, topics)
+INSERT INTO public.syllabus_master_catalog (id, label, name, subject, standard_class, target_exams, weightage_percent, is_high_yield, expected_questions, formula_sheet_available, topics)
 VALUES (
-    'ch_math_integrals', 'Definite & Indefinite Integrals', 'Mathematics', 'Class 12',
+    'ch_math_integrals', 'Definite & Indefinite Integrals', 'Definite & Indefinite Integrals', 'Mathematics', 'Class 12',
     '["JEE Main", "WBJEE", "BITSAT", "CBSE Class 12"]'::jsonb,
     11.0, true, 3, true,
     '[
@@ -245,14 +280,15 @@ VALUES (
         {"id": "top_int_4", "name": "Leibnitz Rule of Differentiation under Integral Sign", "difficulty": "Hard", "syllabusStatus": "in"}
     ]'::jsonb
 ) ON CONFLICT (id) DO UPDATE SET
-    name = EXCLUDED.name,
+    label = COALESCE(EXCLUDED.label, EXCLUDED.name, syllabus_master_catalog.label),
+    name = COALESCE(EXCLUDED.name, EXCLUDED.label, syllabus_master_catalog.name),
     weightage_percent = EXCLUDED.weightage_percent,
     topics = EXCLUDED.topics;
 
 -- Biology Class 12: Molecular Basis of Inheritance
-INSERT INTO public.syllabus_master_catalog (id, name, subject, standard_class, target_exams, weightage_percent, is_high_yield, expected_questions, formula_sheet_available, topics)
+INSERT INTO public.syllabus_master_catalog (id, label, name, subject, standard_class, target_exams, weightage_percent, is_high_yield, expected_questions, formula_sheet_available, topics)
 VALUES (
-    'ch_bio_molecular', 'Molecular Basis of Inheritance', 'Biology', 'Class 12',
+    'ch_bio_molecular', 'Molecular Basis of Inheritance', 'Molecular Basis of Inheritance', 'Biology', 'Class 12',
     '["NEET UG", "CBSE Class 12", "CUET UG"]'::jsonb,
     12.0, true, 4, false,
     '[
@@ -263,6 +299,7 @@ VALUES (
         {"id": "top_bio_5", "name": "Regulation of Gene Expression: Lac Operon", "difficulty": "Hard", "syllabusStatus": "in"}
     ]'::jsonb
 ) ON CONFLICT (id) DO UPDATE SET
-    name = EXCLUDED.name,
+    label = COALESCE(EXCLUDED.label, EXCLUDED.name, syllabus_master_catalog.label),
+    name = COALESCE(EXCLUDED.name, EXCLUDED.label, syllabus_master_catalog.name),
     weightage_percent = EXCLUDED.weightage_percent,
     topics = EXCLUDED.topics;
