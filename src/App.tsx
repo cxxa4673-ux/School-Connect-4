@@ -420,22 +420,33 @@ const AppShell: React.FC = () => {
   }
 
   /**
-   * Signed-out: the sign-in card sits inside the PUBLIC landing page for the
-   * requested view.
+   * Signed-out visitors must get the login screen, not a several-thousand-word
+   * guide wrapped around the form. The guide used to be the default for every
+   * `?view=` URL (including `/` because its default view is `dashboard`), which
+   * is why the dashboard article suddenly appeared above and below login and
+   * made the auth controls look broken.
    *
-   * SEO/AEO: a crawler landing on `/?view=revise` has no session, so it used to
-   * get the auth card and nothing else — one H1, no H2s, no links, no schema
-   * and no answer-shaped text. The landing supplies the real page around the
-   * card (takeaway, definition, question headings, comparison, FAQ, internal
-   * and external links, JSON-LD) and it is the same DOM a human sees, so
-   * nothing is served to bots only.
+   * Keep the useful public guide available only through an explicit shareable
+   * URL (`?view=dashboard&guide=1`). This is a route choice, not user-agent
+   * sniffing, so people and crawlers receive the same page for the same URL.
    */
   if (!isAuthenticated) {
-    return (
-      <PublicSeoLanding content={landingForView(currentView)}>
-        <LoginPage brandHeadingLevel={2} compact />
-      </PublicSeoLanding>
-    );
+    let showPublicGuide = false;
+    try {
+      showPublicGuide = new URLSearchParams(window.location.search).get('guide') === '1';
+    } catch {
+      /* non-browser render: the safe default is the login screen */
+    }
+
+    if (showPublicGuide) {
+      return (
+        <PublicSeoLanding content={landingForView(currentView)}>
+          <LoginPage brandHeadingLevel={2} compact />
+        </PublicSeoLanding>
+      );
+    }
+
+    return <LoginPage />;
   }
 
   if (needsOnboarding) {

@@ -339,16 +339,38 @@ export type AuthChangeEvent =
  * (which also fires SIGNED_OUT but the session may still be recoverable).
  */
 export function subscribeAuth(
-  onSession: (session: Session | null, event: AuthChangeEvent) => void
+  onSession: (session: Session | null, event: AuthChangeEvent) => void | Promise<void>
 ): () => void {
   const supabase = getSupabase();
   if (!supabase) return () => {};
 
+  let active = true;
   const { data } = supabase.auth.onAuthStateChange((event, session) => {
-    onSession(session, event as AuthChangeEvent);
+    /**
+     * IMPORTANT: return from Supabase's callback synchronously.
+     *
+     * auth-js holds an internal auth lock while it notifies subscribers. Our
+     * AppContext handler hydrates the profile and verifies the session, which
+     * call Supabase again. Awaiting that work inside this callback can therefore
+     * deadlock the lock: `signInWithPassword()` never resolves, the Login button
+     * spins forever, and auth appears not to work despite valid credentials.
+     * Supabase explicitly recommends deferring follow-up client calls out of an
+     * `onAuthStateChange` callback for this reason.
+     */
+    setTimeout(() => {
+      if (!active) return;
+      try {
+        void Promise.resolve(onSession(session, event as AuthChangeEvent)).catch((err) => {
+          console.warn('[auth] deferred auth-state handler failed:', err);
+        });
+      } catch (err) {
+        console.warn('[auth] deferred auth-state handler failed:', err);
+      }
+    }, 0);
   });
 
   return () => {
+    active = false;
     data.subscription.unsubscribe();
   };
 }
