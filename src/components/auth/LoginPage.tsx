@@ -26,6 +26,17 @@ import { DevOnly, NotDev } from './DevOnly';
 import StandaloneAuthForm from '../AuthForm';
 // Shared button vocabulary: five colour variants, one geometry (issue 3).
 import { Button } from '../ui/Button';
+import { LEGAL_PAGE_ORDER, LEGAL_VIEW_FOR_DOC, type LegalDocId } from '../../data/legalContent';
+
+/** Full titles, as shown in the sign-in footer (the sidebar uses short ones). */
+const LOGIN_LEGAL_LABEL: Record<LegalDocId, string> = {
+  privacy: 'Privacy Policy',
+  // "Terms & Conditions" matches the page's own <h1> and the landing footer —
+  // one name for one document everywhere it is linked.
+  terms: 'Terms & Conditions',
+  contact: 'Contact & Support',
+  refund: 'Refund Policy',
+};
 
 /** How long we wait for the OAuth handshake before declaring it failed. */
 const OAUTH_TIMEOUT_MS = 12000;
@@ -509,9 +520,21 @@ export const LoginPage: React.FC<{ brandHeadingLevel?: 1 | 2; compact?: boolean 
       {/* Demo mode removed: no "preview the demo dashboards" entry any more.
           Every visitor signs in with a real account (Google, email or mobile). */}
 
-      <nav aria-label="Legal information" className="flex justify-center gap-4 text-xs text-slate-400 mt-4 relative z-10">
-        <a href="?view=tos" target="_blank" rel="noopener noreferrer" className="underline hover:text-white">Terms of Service <span className="sr-only">(opens in a new tab)</span></a>
-        <a href="?view=privacy" target="_blank" rel="noopener noreferrer" className="underline hover:text-white">Privacy Policy <span className="sr-only">(opens in a new tab)</span></a>
+      {/* All four legal/informational pages are reachable before signing in, so a
+          visitor can read them without creating an account. The list comes from
+          data/legalContent.ts — add a page there and it appears here too. */}
+      <nav aria-label="Legal information" className="flex flex-wrap justify-center gap-x-4 gap-y-1.5 text-xs text-slate-400 mt-4 relative z-10">
+        {LEGAL_PAGE_ORDER.map((doc) => (
+          <a
+            key={doc}
+            href={`?view=${LEGAL_VIEW_FOR_DOC[doc]}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline hover:text-white"
+          >
+            {LOGIN_LEGAL_LABEL[doc]} <span className="sr-only">(opens in a new tab)</span>
+          </a>
+        ))}
       </nav>
       <p className="text-center text-xs text-slate-400 mt-4 relative z-10">
         © {new Date().getFullYear()} School-Connect · Secure Academic CBT Platform

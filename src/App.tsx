@@ -37,6 +37,7 @@ import { LegalPage } from './components/layout/LegalPages';
 import { NotFoundView } from './components/layout/NotFoundView';
 import { PublicSeoLanding } from './components/seo/PublicSeoLanding';
 import { landingForView } from './data/seoLandingContent';
+import { LEGAL_DOC_FOR_VIEW } from './data/legalContent';
 import { NO_ASSISTANT_VIEWS } from './lib/assistantVisibility';
 import { canAccessView } from './lib/viewRoute';
 import { preferencesManager } from './lib/preferences';
@@ -231,6 +232,10 @@ const useActiveViewElement = (): React.ReactNode => {
       return <LegalPage kind="terms" />;
     case 'privacy':
       return <LegalPage kind="privacy" />;
+    case 'contact':
+      return <LegalPage kind="contact" />;
+    case 'refund':
+      return <LegalPage kind="refund" />;
     // ----- Parent portal (tabbed dashboard) -----
     case 'parent-mirror':
     case 'parent-reports':
@@ -398,10 +403,16 @@ const AppShell: React.FC = () => {
     );
   }
 
-  if ((!isAuthenticated || needsOnboarding) && (currentView === 'tos' || currentView === 'privacy')) {
+  // Legal/informational pages are public: a visitor can read the Privacy
+  // Policy, Terms, Contact and Refund pages before creating an account (the
+  // sign-in screen links to all four). `LEGAL_DOC_FOR_VIEW` keeps the mapping
+  // in step with the sidebar, so a new legal page cannot be reachable for
+  // signed-in users but dead for guests.
+  const guestLegalDoc = LEGAL_DOC_FOR_VIEW[currentView];
+  if ((!isAuthenticated || needsOnboarding) && guestLegalDoc) {
     return (
       <main className="min-h-screen bg-slate-950 text-slate-100 p-4 sm:p-8">
-        <LegalPage kind={currentView === 'tos' ? 'terms' : 'privacy'} />
+        <LegalPage kind={guestLegalDoc} />
       </main>
     );
   }

@@ -37,13 +37,25 @@
   </url>
   <url>
     <loc>https://school-connect-4-bvtv.vercel.app/?view=privacy</loc>
-    <lastmod>2026-09-09</lastmod>
+    <lastmod>2026-10-02</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
     <loc>https://school-connect-4-bvtv.vercel.app/?view=tos</loc>
-    <lastmod>2026-09-09</lastmod>
+    <lastmod>2026-10-02</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://school-connect-4-bvtv.vercel.app/?view=contact</loc>
+    <lastmod>2026-10-02</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://school-connect-4-bvtv.vercel.app/?view=refund</loc>
+    <lastmod>2026-10-02</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>

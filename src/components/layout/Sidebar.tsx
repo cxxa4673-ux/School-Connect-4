@@ -9,6 +9,24 @@ import { isDemoUser } from '../../lib/userScope';
 import { getStorageMode, canSwitchRoles } from '../../lib/config';
 import { primarySubject } from '../../lib/teacherSubject';
 import { Button } from '../ui/Button';
+import { LEGAL_PAGE_ORDER, LEGAL_VIEW_FOR_DOC, type LegalDocId } from '../../data/legalContent';
+
+/**
+ * The bottom-of-rail legal links. Kept short (one word each) because the rail
+ * is narrow; the pages themselves carry the full titles.
+ */
+const LEGAL_SIDEBAR_LABEL: Record<LegalDocId, string> = {
+  privacy: 'Privacy',
+  terms: 'Terms',
+  contact: 'Support',
+  refund: 'Refund',
+};
+
+const LEGAL_SIDEBAR_LINKS = LEGAL_PAGE_ORDER.map((doc) => ({
+  doc,
+  view: LEGAL_VIEW_FOR_DOC[doc],
+  label: LEGAL_SIDEBAR_LABEL[doc],
+}));
 
 interface NavItem {
   id: AppView;
@@ -659,29 +677,29 @@ export const Sidebar: React.FC = () => {
 
         {/* Legal links — real <a> elements: they ARE navigation, they open in a
             new tab / can be copied, and the legal pages are reachable while
-            signed out (App.tsx renders them for guests too). */}
-        <nav aria-label="Legal" className="flex items-center gap-1.5 pt-1">
-          <a
-            href="?view=tos"
-            onClick={(e) => {
-              e.preventDefault();
-              setCurrentView('tos');
-            }}
-            className="rounded-md px-1.5 py-1 text-xs text-slate-400 transition-colors hover:text-blue-300"
-          >
-            Terms
-          </a>
-          <span aria-hidden="true" className="text-[10px] text-slate-400">•</span>
-          <a
-            href="?view=privacy"
-            onClick={(e) => {
-              e.preventDefault();
-              setCurrentView('privacy');
-            }}
-            className="rounded-md px-1.5 py-1 text-xs text-slate-400 transition-colors hover:text-blue-300"
-          >
-            Privacy
-          </a>
+            signed out (App.tsx renders them for guests too).
+            All four pages come from LEGAL_PAGE_ORDER, so the sidebar can never
+            list a page that does not exist — or miss one that does. */}
+        <nav aria-label="Legal" className="flex flex-wrap items-center gap-x-1 gap-y-0.5 pt-1">
+          {LEGAL_SIDEBAR_LINKS.map((link, index) => (
+            <React.Fragment key={link.doc}>
+              {index > 0 && (
+                <span aria-hidden="true" className="text-[10px] text-slate-600">
+                  •
+                </span>
+              )}
+              <a
+                href={`?view=${link.view}`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  setCurrentView(link.view as AppView);
+                }}
+                className="rounded-md px-1.5 py-1 text-xs text-slate-400 transition-colors hover:text-blue-300"
+              >
+                {link.label}
+              </a>
+            </React.Fragment>
+          ))}
         </nav>
       </div>
     </aside>
