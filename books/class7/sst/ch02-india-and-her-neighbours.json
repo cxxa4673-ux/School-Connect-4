@@ -15,6 +15,219 @@
    "text": "Bharat ke padosi - saat desh, ek parivaar jaisa rishta!"
   },
   {
+   "type": "h2",
+   "text": "1. Bharat ke padosi - parichay",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Bharat ke saath zameen ki seema (land border) par saat desh hain - Pakistan, Afghanistan, China, Nepal, Bhutan, Myanmar aur Bangladesh. Samundri padosi (sea neighbours) do hain - Sri Lanka aur Maldives. Saaton ke saath rishta kyunki-nahi \"parivaar jaisa\" kaha jaata hai - kyunki khana, kapda, tyohar, bhasha aur logo ka aana-jaana hamesha se chalta raha hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Padosi",
+    "Seema ki khaas baat"
+   ],
+   "rows": [
+    [
+     "Pakistan",
+     "Paschim me; Punjab, Rajasthan, Gujarat sirah"
+    ],
+    [
+     "Afghanistan",
+     "Sirf PoK ke zariye juda (kuchh maante hain)"
+    ],
+    [
+     "China",
+     "Uttar me Himalaya; Aksai Chin aur Tawang ke vivaad"
+    ],
+    [
+     "Nepal",
+     "Uttar me khula border - bina visa aana-jaana"
+    ],
+    [
+     "Bhutan",
+     "Uttar-poorv me chhota pahadi desh"
+    ],
+    [
+     "Myanmar",
+     "Poorv me; Purvanchal parvat"
+    ],
+    [
+     "Bangladesh",
+     "Poorv me; Bangla bhasha-bhaasha ka rishta"
+    ],
+    [
+     "Sri Lanka",
+     "Samundri padosi; Ram Setu ki kahani"
+    ],
+    [
+     "Maldives",
+     "Samundri padosi; tourism ke liye mashhoor"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Padosiyon ke saath rishta - sabhyata aur vyapar",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Bharat aur uske padosiyon ke beech bhasha, dharm aur khane ki samanta hai. Nepal ke log Shiva-Parvati ki kahaniyaan maante hain, Sri Lanka me Ramayan se jude sthal hain, Bangladesh me Bangla bhasha bolne wale log hain. Vyapar aur safar se ye rishta aur gehra hua - Himalaya ke darre (passes) se raasta bana - jaise Nathu La, Shipki La, Rohtang.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kshetra",
+    "Bharat ka saath"
+   ],
+   "rows": [
+    [
+     "Shiksha",
+     "Foreign students ke liye scholarship, Nalanda-type seekh"
+    ],
+    [
+     "Vyapar",
+     "SAARC, SAFTA, BIMSTEC ke zariye"
+    ],
+    [
+     "Culture",
+     "Films, music, tyohar ka aadan-pradan"
+    ],
+    [
+     "Suraksha",
+     "Seema par BSF/army, shanti ki koshish"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Seema ki chunautiyaan",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Padosi hone se sirf achhai nahi aati - kuchh chunautiyaan bhi hain: seema ke vivaad (China ke saath), ghuspaith (infiltration), smuggling aur aatankwad. Inse nipatne ke liye Bharat kadi nigrani, kootniti (diplomacy) aur seema-par vaarta (talks) karta hai. Achhe padosi se vyapar aur suraksha dono banti hai, isliye \"padosi pehla dost\" ki soch zaroori hai.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Bharat ke saat zameeni padosiyon ke naam likho aur kisi ek ke saath rishta samjhao.",
+     ""
+    ],
+    [
+     "(1) Pakistan,",
+     ""
+    ],
+    [
+     "(2) Afghanistan,",
+     ""
+    ],
+    [
+     "(3) China,",
+     ""
+    ],
+    [
+     "(4) Nepal,",
+     ""
+    ],
+    [
+     "(5) Bhutan,",
+     ""
+    ],
+    [
+     "(6) Myanmar,",
+     ""
+    ],
+    [
+     "(7) Bangladesh.",
+     ""
+    ],
+    [
+     "(8) Ab ek ke baare me: Nepal ke saath khula border hai - bina visa log aate-jaate hain, Nepal ke log Ramayan-Gita padhte hain aur mandir me jaate hain.",
+     ""
+    ],
+    [
+     "(9) Paani aur bijli ke samjhauta bhi hua hai.",
+     ""
+    ],
+    [
+     "(10) Aakhir me likho: isliye Nepal \"sabse kareebi padosi\" kaha jata hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: samundri padosi (Sri Lanka, Maldives) ko bhool jaana. Zameen ki seema aur samudri seema dono poochhi ja sakti hai - dono alag likho."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: Bharat ka sabse lamba zameeni border Bangladesh ke saath hai (~4096 km) - isliye 2015 me LBA (Land Boundary Agreement) se seema ka badha hissa saaf hua. Nepal ke saath ~1751 km ka border hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Bharat ke kitne zameeni padosi hain?   (Uttar: Saat - Pakistan, Afghanistan, China, Nepal, Bhutan, Myanmar, Bangladesh.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Samundri padosi kaun-kaun hain?   (Uttar: Sri Lanka aur Maldives.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Padosi ka postcard",
+   "text": "Kisi ek padosi desh ka postcard banao - jhandha/map ka chitra, wahan ki ek bhasha, ek tyohar, ek khana. Neeche 5 line likho: hum dono desh kaise ek jaise hain.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Bharat ke padosi desh: Pakistan, Afghanistan, China (Tibet), Nepal, Bhutan, Bangladesh, Myanmar aur samundar ke paar Sri Lanka aur Maldives.",
+    "Bharat ki seema lagbhag 15,200 km lambi hai aur samudri seema 7,500 km.",
+    "Padosiyon ke saath sanbandh: vyapaar, safar, sanskritik aadan-pradan aur safalta ke samjhaute.",
+    "Bharat ke maarg (routes): Himalaya ke darre (Khyber, Nathu La), samudri bandargah (Kandla, Chennai, Vizag).",
+    "SAARC aur BIMSTEC jaise sangathan padosiyon ke saath mil kar kaam karte hain."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -35,14 +248,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Bharat ke padosi desh: Pakistan, Afghanistan, China (Tibet), Nepal, Bhutan, Bangladesh, Myanmar aur samundar ke paar Sri Lanka aur Maldives."
-  },
-  {
-   "type": "p",
-   "text": "Bharat ki seema lagbhag 15,200 km lambi hai aur samudri seema 7,500 km."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -57,18 +262,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Padosiyon ke saath sanbandh: vyapaar, safar, sanskritik aadan-pradan aur safalta ke samjhaute."
-  },
-  {
-   "type": "p",
-   "text": "Bharat ke maarg (routes): Himalaya ke darre (Khyber, Nathu La), samudri bandargah (Kandla, Chennai, Vizag)."
-  },
-  {
-   "type": "p",
-   "text": "SAARC aur BIMSTEC jaise sangathan padosiyon ke saath mil kar kaam karte hain."
   },
   {
    "type": "table",
@@ -184,6 +377,68 @@
        "a": "Apne shabdon me likho: Bharat ke padosi desh: Pakistan, Afghanistan, China (Tibet), Nepal, Bhutan, Bangladesh, Myanmar aur samundar ke paar Sri Lanka aur Maldives. Bharat ki seema lagbhag 15,200 km lambi hai aur samudri seema 7,500 km."
       }
      ]
+    },
+    {
+     "name": "Exercise (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Nepal ke saath border kaisa hai?",
+       "a": "Khula - bina visa log aana-jaana karte hain."
+      },
+      {
+       "q": "Bharat ka sabse lamba border kis desh se lagta hai?",
+       "a": "Bangladesh se."
+      },
+      {
+       "q": "Pahadi darre (passes) kya kaam aate hain?",
+       "a": "Vyapar aur safar ke raaste banti hain - jaise Nathu La."
+      },
+      {
+       "q": "SAARC kya hai?",
+       "a": "South Asian Association for Regional Cooperation - padosi deshon ka sangathan."
+      },
+      {
+       "q": "Seema par kaun-kaun si chunautiyaan hain?",
+       "a": "Ghuspaith, smuggling, smuggled maal, aatankwad, vivaad."
+      },
+      {
+       "q": "\"Padosi pehla dost\" ka matlab kya hai?",
+       "a": "Achhe rishte se vyapar aur suraksha dono banti hai."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Map par Pakistan aur Bangladesh kin dishaon me hain?",
+       "a": "Paschim aur Poorv me."
+      },
+      {
+       "q": "Sri Lanka ke saath Bharat ka kya jod hai?",
+       "a": "Ram Setu ki kahani aur Tamil-Buddha sanskriti ka rishta."
+      },
+      {
+       "q": "BIMSTEC ka poora naam likho.",
+       "a": "Bay of Bengal Initiative for Multi-Sectoral Technical and Economic Cooperation."
+      },
+      {
+       "q": "Himalaya Bharat ke liye kya hai?",
+       "a": "Suraksha ki deewar, barish laane wala, nadiyon ka srot."
+      },
+      {
+       "q": "Ek padosi desh ki bhasha likho.",
+       "a": "Nepali (Nepal), Bangla (Bangladesh), Sinhala (Sri Lanka)."
+      },
+      {
+       "q": "Kya sab padosiyon se rishta achha hai?",
+       "a": "Zyadatar haan, par kuchh vivaad bhi hain - unhe baat-cheet se suljhaya jaata hai."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -193,5 +448,14 @@
    "title": "Yaad rakho",
    "text": "Padosi se mil kar rehna hi samajhdari hai."
   }
- ]
+ ],
+ "deep_points": [
+  "Bharat ke padosi desh: Pakistan, Afghanistan, China (Tibet), Nepal, Bhutan, Bangladesh, Myanmar aur samundar ke paar Sri Lanka aur Maldives.",
+  "Bharat ki seema lagbhag 15,200 km lambi hai aur samudri seema 7,500 km.",
+  "Padosiyon ke saath sanbandh: vyapaar, safar, sanskritik aadan-pradan aur safalta ke samjhaute.",
+  "Bharat ke maarg (routes): Himalaya ke darre (Khyber, Nathu La), samudri bandargah (Kandla, Chennai, Vizag).",
+  "SAARC aur BIMSTEC jaise sangathan padosiyon ke saath mil kar kaam karte hain."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

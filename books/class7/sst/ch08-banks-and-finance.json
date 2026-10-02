@@ -15,6 +15,189 @@
    "text": "Bank - paisa rakhne aur badhane ki jagah!"
   },
   {
+   "type": "h2",
+   "text": "1. Bank kya karta hai?",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Bank paisa rakhne ki surakshit jagah hai. Wahan tum paisa jama (deposit) karte ho, zaroorat par nikaal (withdraw) lete ho, aur bank us paise par byaaj (interest) deta hai. Bank usi paisa ko doosron ko udhaar (loan) deta hai - vyapari, kisan, naye ghar ke liye - aur uspar byaaj leta hai. Isi tarah bank paisa \"chalata\" hai - yeh hai finance ka jaadu.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Bank ka kaam",
+    "Matlab"
+   ],
+   "rows": [
+    [
+     "Jama (Deposit)",
+     "Paisa rakhna - savings/current/FD"
+    ],
+    [
+     "Nikaal (Withdrawal)",
+     "Zaroorat par paisa nikalna"
+    ],
+    [
+     "Udhaar (Loan)",
+     "Ghar, kheti, padhai, karobar ke liye"
+    ],
+    [
+     "Byaaj (Interest)",
+     "Jama par milta, loan par dena padta"
+    ],
+    [
+     "Suvidha",
+     "Cheque, ATM, UPI, net-banking"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Aam aadmi aur udhaar - sasta vs mehanga",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Udhaar lena galat nahi - sahi kaam ke liye udhaar sahi hota hai. Par udhaar lene se pehle dekho: (1) byaaj dar kya hai, (2) kitne saal me chukana hai, (3) zamin ya gehne girvi rakhne hain ya nahi. Aam bank ka udhaar (bank loan) sasta hota hai kyunki RBI uspar nazar rakhti hai. Mahajan/sahukar ka udhaar mehanga aur khatarnak hota hai - zyada byaaj, chhoti mohalat aur kabhi zamin chali jaati hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Udhaar ka prakar",
+    "Byaaj",
+    "Khatra"
+   ],
+   "rows": [
+    [
+     "Bank loan",
+     "Kam",
+     "Kum - RBI ke niyam"
+    ],
+    [
+     "SHG/JLG loan",
+     "Bahut kam",
+     "Kum - samuh ka sahayog"
+    ],
+    [
+     "Micro-finance",
+     "Thoda zyada",
+     "Madhyam"
+    ],
+    [
+     "Sahukar/mahajan",
+     "Bahut zyada",
+     "Zyada - zamin-gehne ja sakte hain"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Paisa, kharch aur bachat",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Bank ke alawa bachat ke aur tarike hain - post office, SHG (self-help group), aur chhote bima. Ghar ka kharch do hisson me baanto - zaroorat (khana, school, dawa) aur ichchha (khel, cinema, mobile). Har mahine kam-se-kam thoda paisa bachao - chhota-bada fund aage kaam aata hai. Paisa bina kaam ke nahi badhta - bank us paisa ko loan ke roop me kaam par lagata hai, isliye byaaj milta hai.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Bank kaise kaam karta hai? Chain banakar samjhao.",
+     ""
+    ],
+    [
+     "(1) Mahima apna paisa bank me jama karti hai - bank uspar 4-7% byaaj deta hai.",
+     ""
+    ],
+    [
+     "(2) Ramesh kisan bank se udhaar leta hai - bank uspar 9-12% byaaj leta hai.",
+     ""
+    ],
+    [
+     "(3) Bank jama-par-byaaj aur loan-par-byaaj ka antar (spread) se chalti hai aur office-light ke kharch nikaal kar bachat rakhti hai.",
+     ""
+    ],
+    [
+     "(4) RBI dekhti hai ki bank paisa sahi jagah lagaye aur janta ka paisa surakshit rahe.",
+     ""
+    ],
+    [
+     "(5) Aakhir me likho: isliye bank tumhara paisa sambhalta bhi hai aur aage badhata bhi hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: \"Bank me paisa rakhna matlab paisa kahin nikal gaya\" samajhna. Paisa tumhara hi rehta hai - jama-khata ka record hota hai aur zaroorat par nikal sakte ho. Sawaal me \"surakshit\" shabd mat bhoolo."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: RBI (Reserve Bank of India, 1935) desh ki central bank hai - note chhapti hai, byaaj dar (repo rate) tay karti hai aur banks par nazar rakhti hai. UPI (Unified Payments Interface) 2016 me aayi - ek phone se paisa turant bhejna."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Bank jama par kya deta hai?   (Uttar: Byaaj (interest).)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "RBI ka poora naam kya hai?   (Uttar: Reserve Bank of India - 1935 me sthapit.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Ghar ka kharcha - do column",
+   "text": "Ek kaagaz par do column banao - \"Zaroorat\" aur \"Ichchha\". Apne ghar ke pichhle hafte ke 10 kharch inme likho. Neechhe likho: kya 2 kharch \"Ichchha\" se \"Bachat\" me badal sakte hain?",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Bank me log paisa jama (deposit) karte hain aur zarurat par nikalte hain. Bank us paise ka byaaj deti hai.",
+    "Bachat khate (savings account), chaalu khate (current account), FD aur RD jaise khate hote hain.",
+    "Bank karz (loan) bhi deti hai - kisan, dukan, ghar aur padhai ke liye. Karz par byaaj dena padta hai.",
+    "Bharat me bade bank: SBI, PNB, HDFC, ICICI. Reserve Bank of India (RBI) sab bankon ka prabandhan karti hai.",
+    "Bank bina: post office, self-help group (SHG), microfinance aur UPI wallet bhi paisa sambhalte hain.",
+    "Financial literacy: paise ki pehchaan, bachat, budget aur dhyan se kharch. ATM se paisa nikalta hai."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -31,14 +214,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Bank me log paisa jama (deposit) karte hain aur zarurat par nikalte hain. Bank us paise ka byaaj deti hai."
-  },
-  {
-   "type": "p",
-   "text": "Bachat khate (savings account), chaalu khate (current account), FD aur RD jaise khate hote hain."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -53,22 +228,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Bank karz (loan) bhi deti hai - kisan, dukan, ghar aur padhai ke liye. Karz par byaaj dena padta hai."
-  },
-  {
-   "type": "p",
-   "text": "Bharat me bade bank: SBI, PNB, HDFC, ICICI. Reserve Bank of India (RBI) sab bankon ka prabandhan karti hai."
-  },
-  {
-   "type": "p",
-   "text": "Bank bina: post office, self-help group (SHG), microfinance aur UPI wallet bhi paisa sambhalte hain."
-  },
-  {
-   "type": "p",
-   "text": "Financial literacy: paise ki pehchaan, bachat, budget aur dhyan se kharch. ATM se paisa nikalta hai."
   },
   {
    "type": "table",
@@ -184,6 +343,68 @@
        "a": "Apne shabdon me likho: Bank me log paisa jama (deposit) karte hain aur zarurat par nikalte hain. Bank us paise ka byaaj deti hai. Bachat khate (savings account), chaalu khate (current account), FD aur RD jaise khate hote hain."
       }
      ]
+    },
+    {
+     "name": "Exercise (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Bank ke teen kaam likho.",
+       "a": "Jama, nikaal, udhaar - aur byaaj/bank-suvidha."
+      },
+      {
+       "q": "Bank byaaj kaise deta hai?",
+       "a": "Jo paisa udhaar deta hai uspar byaaj leta hai; usme se kuchh jama-kartao ko deta hai."
+      },
+      {
+       "q": "Aam bank aur sahukar ke udhaar me antar likho.",
+       "a": "Bank sasta aur niyamit; sahukar mehanga, chhoti mohalat, khatarnak."
+      },
+      {
+       "q": "RBI ka kaam kya hai?",
+       "a": "Note chhapna, byaaj dar tay karna, banks par nazar rakhna."
+      },
+      {
+       "q": "Bachat kyun zaroori hai?",
+       "a": "Emergency, padhai, ghar aur aage ke kaam ke liye."
+      },
+      {
+       "q": "UPI kya hai?",
+       "a": "Ek phone-app se turant paisa bhejne-nikaalne ka tarika (2016 se)."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Cheque kya hota hai?",
+       "a": "Bank ko likhit aadesh - \"itna paisa isko do\"."
+      },
+      {
+       "q": "ATM ka poora naam likho.",
+       "a": "Automated Teller Machine - bina bank jaye paisa nikalna."
+      },
+      {
+       "q": "SHG kya hai?",
+       "a": "Self-Help Group - mahilaon samuh jo ek saath bachat karta aur udhaar deta hai."
+      },
+      {
+       "q": "FD aur savings account me kya antar hai?",
+       "a": "FD me paisa tay samay ke liye, byaaj zyada; savings me kabhi bhi nikaal sakte ho."
+      },
+      {
+       "q": "Bima kyun lete hain?",
+       "a": "Bade nuksan (dawa, durghatna, fasal) ke liye suraksha."
+      },
+      {
+       "q": "Ek line me likho: bank aam aadmi ka dost kaise?",
+       "a": "Paisa surakshit rakhta hai, byaaj deta hai aur zaroorat par udhaar deta hai."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -193,5 +414,15 @@
    "title": "Yaad rakho",
    "text": "Thoda-thoda bachao - bada fund banta hai."
   }
- ]
+ ],
+ "deep_points": [
+  "Bank me log paisa jama (deposit) karte hain aur zarurat par nikalte hain. Bank us paise ka byaaj deti hai.",
+  "Bachat khate (savings account), chaalu khate (current account), FD aur RD jaise khate hote hain.",
+  "Bank karz (loan) bhi deti hai - kisan, dukan, ghar aur padhai ke liye. Karz par byaaj dena padta hai.",
+  "Bharat me bade bank: SBI, PNB, HDFC, ICICI. Reserve Bank of India (RBI) sab bankon ka prabandhan karti hai.",
+  "Bank bina: post office, self-help group (SHG), microfinance aur UPI wallet bhi paisa sambhalte hain.",
+  "Financial literacy: paise ki pehchaan, bachat, budget aur dhyan se kharch. ATM se paisa nikalta hai."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

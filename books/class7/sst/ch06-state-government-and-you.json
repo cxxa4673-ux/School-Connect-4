@@ -15,6 +15,184 @@
    "text": "Sarkar kaam kaise karti hai - aur tumahara role kya hai!"
   },
   {
+   "type": "h2",
+   "text": "1. Sarkar ke teen star",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Bharat me sarkar teen star (levels) par kaam karti hai - Kendra (Union/central government), Rajya (state government) aur Sthaniya (local - panchayat/municipal). Har star ka apna kaam hota hai. Kendra desh ki suraksha, videsh-neeti aur currency dekhta hai; rajya shiksha, swasthya, sadak aur police dekhti hai; sthaniya star mohalle-gaon ki safai, paani, street-light dekhta hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Star",
+    "Mukhiya",
+    "Khaas kaam"
+   ],
+   "rows": [
+    [
+     "Kendra",
+     "Pradhan Mantri + Mantriparishad, Sansad",
+     "Suraksha, videsh, railway, currency"
+    ],
+    [
+     "Rajya",
+     "Mukhyamantri + Mantriparishad, Vidhan Sabha",
+     "Shiksha, swasthya, police, sadak"
+    ],
+    [
+     "Sthaniya",
+     "Sarpanch / Mayor + sabha",
+     "Paani, safai, light, chhote kaam"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Rajya sarkar ka dhancha - vidhayika, karyapalika, nyayapalika",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Rajya sarkar ke bhi teen ang hote hain - (1) Vidhayika (Legislature): Vidhan Sabha/Vidhan Parishad kanoon banati hai. (2) Karyapalika (Executive): Mukhyamantri aur mantri kanoon ko lagu karte hain. (3) Nyayapalika (Judiciary): High Court nyay karta hai. Kendra me yahi teen ang Sansad, PM-mantriparishad aur Supreme Court ke roop me hain.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Ang",
+    "Rajya me",
+    "Kendra me",
+    "Kaam"
+   ],
+   "rows": [
+    [
+     "Vidhayika",
+     "Vidhan Sabha",
+     "Sansad (Lok Sabha+Rajya Sabha)",
+     "Kanoon banana"
+    ],
+    [
+     "Karyapalika",
+     "Mukhyamantri",
+     "Pradhan Mantri",
+     "Kanoon lagu karna"
+    ],
+    [
+     "Nyayapalika",
+     "High Court",
+     "Supreme Court",
+     "Nyay dena"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Chunav aur tumhara role",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Sarkar chunav (election) se banti hai. 18 saal se badi umar ka har nagarik vote de sakta hai - yeh Samvidhan ke Article 326 ka adhikar hai. Vote ek adhikar (right) bhi hai aur duty bhi - kyunki tumhare vote se hi sarkar chunti hai. Iske alawa nagarik apni samasya - gali ka kachra, paani ki kami, toota street-light - apne nagar-nigam/panchayat aur Jan Sunwai me rakh sakta hai.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Rajya sarkar ke teen angon ka kaam samjhao.",
+     ""
+    ],
+    [
+     "(1) Vidhayika: Vidhan Sabha me MLAs kanoon banate hain - jaise shiksha ka kanoon.",
+     ""
+    ],
+    [
+     "(2) Karyapalika: Mukhyamantri aur unke mantri us kanoon ko lagu karte hain - school kholna, teacher bharti karna.",
+     ""
+    ],
+    [
+     "(3) Nyayapalika: High Court sunta hai ki kanoon sahi laga ya nahi - nyay deta hai.",
+     ""
+    ],
+    [
+     "(4) Teenon ek-doosre ko rok-te hain (checks and balances).",
+     ""
+    ],
+    [
+     "(5) Aakhir me likho: isliye koi ek ang akela sab kuchh nahi kar sakta.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: Kendra aur Rajya ke kaam mila dena. Railway, post aur videsh-neeti Kendra ka vishay hai; police, kheti aur shiksha zyadatar Rajya ka. Sawaal me \"kaun karta hai\" poocha jaaye to sambandh-theek se likho."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: Samvidhan ki \"sishu-bhasha me\" teen list hain - Union List (Kendra), State List (Rajya) aur Concurrent List (dono). Shiksha, jungle aur vivaah aaj Concurrent List me hain - matlab dono mil kar kaam karte hain."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Vote dene ki umar kitni hai?   (Uttar: 18 saal se zyada.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Rajya me kanoon kaun banata hai?   (Uttar: Vidhan Sabha (Vidhayika) - MLAs ke zariye.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Apne mohalle ki samasya",
+   "text": "Apne mohalle ki teen samasya likho (kachra, paani, sadak). Har samasya ke saamne likho: kaunsa star dekh sakta hai - panchayat, nagar nigam, rajya ya kendra.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Sarkar ke teen star: kendra (Union), rajya (State) aur sthanik (Local). Samvidhaan me adhikar baante hue hain.",
+    "Sarkar ke teen ang: vidhanika (kayde banati), kriyatmak (kayde laagu karti) aur nyaypalika (nyay karti).",
+    "Vidhanika me Sansad (Lok Sabha + Rajya Sabha) aur Vidhan Sabha hoti hai.",
+    "Chunav me 18 saal se upar ke nagrik vote de sakte hain. Vote hamara sabse bada adhikar hai.",
+    "Nagrik ke kartavya: kayde maanna, kar bharna, safai rakhna, sabka aadar karna, vaatavaran bachana.",
+    "Sarkar ki yojanayein - MGNREGA (rozgar), Swachh Bharat, Sudakshya/PM Awas, RTE (shiksha ka adhikar)."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -35,14 +213,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Sarkar ke teen star: kendra (Union), rajya (State) aur sthanik (Local). Samvidhaan me adhikar baante hue hain."
-  },
-  {
-   "type": "p",
-   "text": "Sarkar ke teen ang: vidhanika (kayde banati), kriyatmak (kayde laagu karti) aur nyaypalika (nyay karti)."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -57,22 +227,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Vidhanika me Sansad (Lok Sabha + Rajya Sabha) aur Vidhan Sabha hoti hai."
-  },
-  {
-   "type": "p",
-   "text": "Chunav me 18 saal se upar ke nagrik vote de sakte hain. Vote hamara sabse bada adhikar hai."
-  },
-  {
-   "type": "p",
-   "text": "Nagrik ke kartavya: kayde maanna, kar bharna, safai rakhna, sabka aadar karna, vaatavaran bachana."
-  },
-  {
-   "type": "p",
-   "text": "Sarkar ki yojanayein - MGNREGA (rozgar), Swachh Bharat, Sudakshya/PM Awas, RTE (shiksha ka adhikar)."
   },
   {
    "type": "table",
@@ -188,6 +342,68 @@
        "a": "Apne shabdon me likho: Sarkar ke teen star: kendra (Union), rajya (State) aur sthanik (Local). Samvidhaan me adhikar baante hue hain. Sarkar ke teen ang: vidhanika (kayde banati), kriyatmak (kayde laagu karti) aur nyaypalika (nyay karti)."
       }
      ]
+    },
+    {
+     "name": "Exercise (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Sarkar ke teen star kaun-kaun hain?",
+       "a": "Kendra, Rajya aur Sthaniya (local)."
+      },
+      {
+       "q": "Mukhyamantri kis star ka neta hai?",
+       "a": "Rajya sarkar ka."
+      },
+      {
+       "q": "Vidhayika ka kaam kya hai?",
+       "a": "Kanoon banana."
+      },
+      {
+       "q": "Nyayapalika ka kaam kya hai?",
+       "a": "Nyay dena - faisla karna ki kanoon sahi laga."
+      },
+      {
+       "q": "Chunav ka kya mahatva hai?",
+       "a": "Sarkar chunav se chunti hai - janta ka faisla sarkar ka mandate hota hai."
+      },
+      {
+       "q": "Nagarik apni samasya kahan rakh sakta hai?",
+       "a": "Panchayat/nagar nigam, Jan Sunwai aur apne janpratinidhi ke paas."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Sthaniya star ka mukhiya kaun hota hai?",
+       "a": "Sarpanch (gaon) / Mayor (shahar)."
+      },
+      {
+       "q": "Concurrent List me ek vishay likho.",
+       "a": "Shiksha / jungle / vivaah."
+      },
+      {
+       "q": "Lok Sabha aur Rajya Sabha me kya antar hai?",
+       "a": "Lok Sabha janta chunti hai; Rajya Sabha rajyon ke pratinidhi ki sabha hai."
+      },
+      {
+       "q": "Pradhan Mantri kaun banate hain?",
+       "a": "Lok Sabha me bahumat wale dal ka neta - Rashtrapati shapath dilate hain."
+      },
+      {
+       "q": "Ek kanoon ka udaharan likho jo tumhe madad deta hai.",
+       "a": "RTE - 14 saal tak shiksha ka muft adhikar."
+      },
+      {
+       "q": "Agar street-light kharab ho to kya karoge?",
+       "a": "Nagar nigam/panchayat ko likhit shikayat ya Jan Sunwai me rakhna."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -197,5 +413,15 @@
    "title": "Yaad rakho",
    "text": "Adhikar aur kartavya - dono ek saath chalte hain."
   }
- ]
+ ],
+ "deep_points": [
+  "Sarkar ke teen star: kendra (Union), rajya (State) aur sthanik (Local). Samvidhaan me adhikar baante hue hain.",
+  "Sarkar ke teen ang: vidhanika (kayde banati), kriyatmak (kayde laagu karti) aur nyaypalika (nyay karti).",
+  "Vidhanika me Sansad (Lok Sabha + Rajya Sabha) aur Vidhan Sabha hoti hai.",
+  "Chunav me 18 saal se upar ke nagrik vote de sakte hain. Vote hamara sabse bada adhikar hai.",
+  "Nagrik ke kartavya: kayde maanna, kar bharna, safai rakhna, sabka aadar karna, vaatavaran bachana.",
+  "Sarkar ki yojanayein - MGNREGA (rozgar), Swachh Bharat, Sudakshya/PM Awas, RTE (shiksha ka adhikar)."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

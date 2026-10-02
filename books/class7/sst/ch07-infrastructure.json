@@ -15,6 +15,190 @@
    "text": "Sadak, rail, bijli aur internet - desh ka engine!"
   },
   {
+   "type": "h2",
+   "text": "1. Infrastructure kya hai?",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Infrastructure ka matlab hai \"neev\" - woh saadhan jin par baaki sab kaam chalta hai: sadak, railway, bijli, paani, school, hospital, internet, bank. Jaise ghar ko neev chahiye, waise desh ke vikas ko infrastructure chahiye. Achhi sadak se anaaj mandi jaldi pahunchta hai, bijli se factory chalti hai, internet se padhai aur kaam hota hai. Isliye infrastructure ko \"vikas ka engine\" kehte hain.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Infrastructure ka prakar",
+    "Udaharan",
+    "Kya faayda"
+   ],
+   "rows": [
+    [
+     "Transport",
+     "Sadak, rail, hawai adda, bandargah",
+     "Log aur saaman ki aavajai"
+    ],
+    [
+     "Energy",
+     "Bijli, solar, pawan-urja",
+     "Factory, ghar, kheti"
+    ],
+    [
+     "Paani",
+     "Nahr, nalkoop, dam",
+     "Pine ka paani, sinchai"
+    ],
+    [
+     "Sanchar",
+     "Post, phone, internet",
+     "Baatchit, padhai, vyapar"
+    ],
+    [
+     "Samajik",
+     "School, hospital, bank",
+     "Shiksha, swasthya, paisa"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Transport ke saadhan",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Bharat me 4 tarah ka transport hai - pakka sadak (paved roads), railway (world ka chotha sabse bada network), jal-transport (nadi aur samudri) aur hawai. Golden Quadrilateral Delhi-Mumbai-Chennai-Kolkata ko jodta hai. Railway ko \"lifeline of India\" kehte hain. Gramin sadak (PMGSY) se gaon se mandi ka raasta bana - yahi poori arthvyavastha ka sabse bada jodne wala kaam hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Transport",
+    "Khaas baat"
+   ],
+   "rows": [
+    [
+     "Railway",
+     "166+ saal purani, roz crore yatra, Bharat ka girde"
+    ],
+    [
+     "Sadak (NH)",
+     "National Highway total ka chhota hissa, par 40% traffic"
+    ],
+    [
+     "Jal-marg",
+     "Nadi-par sinchai, sasta par dheema"
+    ],
+    [
+     "Hawai",
+     "Door ke shehron ko jodta hai, sasta nahi"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Vikas me infrastructure ka role",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Infrastructure se teen fayde hote hain - (1) Rozgaar: sadak/rail ke kaam me log kaam paate hain. (2) Bazaar: kisan apni fasal sadak se jaldi mandi bhej sakta hai, waste kam hota hai. (3) Bunkar kaamo me tez: internet se padhai, karobar aur sarkari seva ghar baithe. Nayi infrastructure me solar, metro, expressway aur 5G shamil hain. Kam infrastructure wale ilaake kam viksit rehte hain - yeh baat har survey batati hai.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Infrastructure ko \"vikas ka engine\" kyun kehte hain? Chaar baat likho.",
+     ""
+    ],
+    [
+     "(1) Sadak-rail se log aur saaman jaldi pahunchte hain - time aur paisa bachta hai.",
+     ""
+    ],
+    [
+     "(2) Bijli se factory aur school chalti hai.",
+     ""
+    ],
+    [
+     "(3) Internet se padhai aur vyapar ghar baithe hota hai.",
+     ""
+    ],
+    [
+     "(4) Naye kaam (rozgaar) paida hote hain.",
+     ""
+    ],
+    [
+     "(5) Aakhir me likho: isliye jahan infrastructure kam, wahan vikas bhi kam - isliye desh isme nivesh (investment) karta hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: infrastructure ko sirf \"sadak-bijli\" samajhna. School, hospital, bank aur internet bhi infrastructure hain. Sawaal me \"samajik infrastructure\" likhna zaroori hai agar poochha jaaye."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: \"Golden Quadrilateral\" Delhi-Mumbai-Chennai-Kolkata ko jodta hai aur uske andar ke corridor shehron ko. \"PMGSY\" (Pradhan Mantri Gram Sadak Yojana, 2000) gaon ko pakki sadak se jodta hai - isse kisan ko mandi ka sahi daam milta hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Infrastructure ka ek sadharan udaharan do.   (Uttar: Sadak / bijli / school / internet.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Golden Quadrilateral kin shehron ko jodta hai?   (Uttar: Delhi, Mumbai, Chennai, Kolkata - chaar mahanagaron ko.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Mera gaon/mohalla audit",
+   "text": "Apne gaon/mohalle ka \"infrastructure audit\" karo - school, hospital, paani, bijli, internet, sadak. Har ek ke saamne likho: hai () ya nahi (). Neeche likho sabse pehle kya sudhar chahiye.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Adhara-rachana (infrastructure) matlab desh ki wo suvidhaayein jin par vikas khada hota hai - sadak, rail, bandargah, bijli, paani, internet aur school-hospital.",
+    "Bharat me railways duniya ka chautha sabse bada network hai - 1853 me pehli train Mumbai se Thane chali thi.",
+    "Sadkein: Swarnim Chaturbhuj (Golden Quadrilateral), Rajmarg (National Highways), Pradhan Mantri Gram Sadak Yojana.",
+    "Bijli: therma, hydro, solar, wind aur nuclear. Aaj Bharat me solar bijli tezi se badh rahi hai.",
+    "Digital India se internet aur UPI se bade badlav aaye - gaon me bhi online bhugtan hota hai.",
+    "Achhi adhara-rachana se rozgar badhta hai, vyapaar tez hota hai, aur zindagi aasan hoti hai."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -35,14 +219,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Adhara-rachana (infrastructure) matlab desh ki wo suvidhaayein jin par vikas khada hota hai - sadak, rail, bandargah, bijli, paani, internet aur school-hospital."
-  },
-  {
-   "type": "p",
-   "text": "Bharat me railways duniya ka chautha sabse bada network hai - 1853 me pehli train Mumbai se Thane chali thi."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -57,22 +233,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Sadkein: Swarnim Chaturbhuj (Golden Quadrilateral), Rajmarg (National Highways), Pradhan Mantri Gram Sadak Yojana."
-  },
-  {
-   "type": "p",
-   "text": "Bijli: therma, hydro, solar, wind aur nuclear. Aaj Bharat me solar bijli tezi se badh rahi hai."
-  },
-  {
-   "type": "p",
-   "text": "Digital India se internet aur UPI se bade badlav aaye - gaon me bhi online bhugtan hota hai."
-  },
-  {
-   "type": "p",
-   "text": "Achhi adhara-rachana se rozgar badhta hai, vyapaar tez hota hai, aur zindagi aasan hoti hai."
   },
   {
    "type": "table",
@@ -188,6 +348,68 @@
        "a": "Apne shabdon me likho: Adhara-rachana (infrastructure) matlab desh ki wo suvidhaayein jin par vikas khada hota hai - sadak, rail, bandargah, bijli, paani, internet aur school-hospital. Bharat me railways duniya ka chautha sabse bada network hai - 1853 me pehli train Mumbai se Thane chali thi."
       }
      ]
+    },
+    {
+     "name": "Exercise (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Infrastructure ke paanch prakar likho.",
+       "a": "Transport, energy, paani, sanchar, samajik (school/hospital)."
+      },
+      {
+       "q": "Railway ko \"lifeline of India\" kyun kehte hain?",
+       "a": "Crore logo ko roz jodti hai - saaman aur yatri dono ke liye sabse badi seva."
+      },
+      {
+       "q": "PMGSY kya hai?",
+       "a": "Gaon ko pakki sadak se jodne wali yojana (2000)."
+      },
+      {
+       "q": "Solar urja ka kya fayda hai?",
+       "a": "Bijli saaf aur sasti; gaon-pahad me bhi pahunchti hai."
+      },
+      {
+       "q": "Infrastructure se rozgaar kaise badhta hai?",
+       "a": "Nirman aur seva ke kaam me logon ko kaam milta hai."
+      },
+      {
+       "q": "Kam infrastructure ka asar kya hota hai?",
+       "a": "Ilaaka kam viksit rehta hai - fasal kharab, padhai-kamai me rukaavat."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ek samajik infrastructure aur ek aarthik infrastructure ka naam likho.",
+       "a": "Samajik - school/hospital; aarthik - sadak/bijli."
+      },
+      {
+       "q": "Bharat ki sabse purani transport seva kaunsi hai?",
+       "a": "Railway (~1853 se)."
+      },
+      {
+       "q": "Internet se kisan ko kya fayda?",
+       "a": "Mandi-bhav, mausam ki jaankari, online beej/khad kharid."
+      },
+      {
+       "q": "Metro kya hai?",
+       "a": "Shehron me tez chalne wali rail - traffic aur pradushan kam karti hai."
+      },
+      {
+       "q": "Ek nadi-ghat (port) ka naam likho.",
+       "a": "Kandla, Mumbai (JNPT), Chennai, Kolkata/Haldia."
+      },
+      {
+       "q": "Emergency me kaunsa infrastructure sabse zaroori hai?",
+       "a": "Hospital, ambulance, phone - sangeetcharya (communication) aur swasthya."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -197,5 +419,15 @@
    "title": "Yaad rakho",
    "text": "Vikas ke liye sadak, bijli aur internet - teenon chahiye."
   }
- ]
+ ],
+ "deep_points": [
+  "Adhara-rachana (infrastructure) matlab desh ki wo suvidhaayein jin par vikas khada hota hai - sadak, rail, bandargah, bijli, paani, internet aur school-hospital.",
+  "Bharat me railways duniya ka chautha sabse bada network hai - 1853 me pehli train Mumbai se Thane chali thi.",
+  "Sadkein: Swarnim Chaturbhuj (Golden Quadrilateral), Rajmarg (National Highways), Pradhan Mantri Gram Sadak Yojana.",
+  "Bijli: therma, hydro, solar, wind aur nuclear. Aaj Bharat me solar bijli tezi se badh rahi hai.",
+  "Digital India se internet aur UPI se bade badlav aaye - gaon me bhi online bhugtan hota hai.",
+  "Achhi adhara-rachana se rozgar badhta hai, vyapaar tez hota hai, aur zindagi aasan hoti hai."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }
