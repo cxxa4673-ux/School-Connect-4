@@ -376,6 +376,21 @@ export async function sendSmsOtp(rawPhone: string): Promise<PhoneOtpSendResult> 
       // (Deliberately NOT triggered by rate limits: a `too-many-requests` must
       // not silently burn a paid send on another provider.)
       const providerDead =
+        // A reCAPTCHA / app-credential failure is the same kind of dead end as a
+        // switched-off provider: Firebase asks for the challenge BEFORE any SMS
+        // exists, so the error says nothing about delivery — it means THIS
+        // browser can never get a code from Firebase. Seen in the wild as a
+        // privacy extension blocking the challenge script, or a web API key that
+        // does not allow the reCAPTCHA check. It used to end the attempt on a
+        // Firebase-only error while a working server SMS sender (2Factor /
+        // Twilio) sat unused, which is the "number se login nahi ho raha" shape
+        // on a deployment that CAN text.
+        //
+        // Deliberately NOT widened to every error: `too-many-requests` (a rate
+        // limit) and plain network failures must not silently burn a paid send
+        // on another provider — the phone form offers that second channel as an
+        // explicit button instead.
+        /invalid-app-credential|missing-app-credential|invalid-site-key|recaptcha/i.test(msg) ||
         /operation-not-allowed|configuration-not-found|provider.*(disabled|not enabled)|not enabled.*provider|until this region enabled|api-key-not-valid|billing|quota-exceeded|quota exceeded|permission-denied/i.test(
           msg
         );

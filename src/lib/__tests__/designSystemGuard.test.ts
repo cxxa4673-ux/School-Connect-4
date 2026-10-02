@@ -144,9 +144,12 @@ describe('design system — button vocabulary', () => {
   const variants = pickMap(buttonFactory, 'VARIANT_CLASSES');
   const sizes = pickMap(buttonFactory, 'SIZE_CLASSES');
 
-  it('declares five colour-only variants and two geometry-only sizes', () => {
+  it('declares five colour-only variants and three geometry-only sizes', () => {
     expect(variants.map(([name]) => name)).toEqual(['primary', 'secondary', 'ghost', 'success', 'danger']);
-    expect(sizes.map(([name]) => name)).toEqual(['md', 'sm']);
+    // `cell` joined md/sm for the contribution heatmap (a 13px day square
+    // cannot carry md's tap-target padding) — Button.tsx documents it, and this
+    // guard pins the closed vocabulary to what the factory actually declares.
+    expect(sizes.map(([name]) => name)).toEqual(['md', 'sm', 'cell']);
   });
 
   it('keeps geometry out of variants and colour out of sizes', () => {
