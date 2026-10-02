@@ -1,10 +1,10 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { getStorageMode } from '../../lib/config';
 import { useApp } from '../../context/AppContext';
-import { SubjectName } from '../../types';
+import { SubjectName, SyllabusChapter, SyllabusTopic } from '../../types';
 import { examTargetLabel } from '../../lib/examSchedule';
 import { subjectsForExam } from '../../lib/subjectScope';
-import { BookOpen, CircleCheck as CheckCircle2, Sparkles, Layers, ChevronDown, ChevronUp, User, Users, Heart, GraduationCap, MessageSquare, ShieldAlert, ArrowRight, RefreshCw, Search } from 'lucide-react';
+import { BookOpen, CircleCheck as CheckCircle2, Sparkles, Layers, ChevronDown, ChevronUp, User, Users, Heart, GraduationCap, MessageSquare, ShieldAlert, ArrowRight, RefreshCw, Search, Plus, Trash2, Edit2, X } from 'lucide-react';
 import { ChapterLibraryStrip } from '../study/ChapterLibraryStrip';
 import { primarySubject } from '../../lib/teacherSubject';
 import { ChapterLinks } from '../study/ChapterLinks';
@@ -16,6 +16,9 @@ export const SyllabusTracker: React.FC = () => {
     currentExam,
     setCurrentExam,
     syllabus,
+    addSyllabusChapter,
+    updateSyllabusChapter,
+    deleteSyllabusChapter,
     childMirror,
     studentSyllabusRecords,
     toggleTopicCompletion,
@@ -29,6 +32,28 @@ export const SyllabusTracker: React.FC = () => {
     setCurrentView,
     childDisplayName,
   } = useApp();
+
+  // Teacher specific state
+  const [teacherTab, setTeacherTab] = useState<'roster' | 'curriculum'>('roster');
+  const [isChapterModalOpen, setIsChapterModalOpen] = useState(false);
+  const [editingChapterId, setEditingChapterId] = useState<string | null>(null);
+  const [chapterForm, setChapterForm] = useState<{
+    name: string;
+    standardClass: string;
+    targetExam: string;
+    weightagePercent: number;
+    expectedQuestions: number;
+    isHighYield: boolean;
+    topics: Array<{ id: string; name: string; difficulty: 'Easy' | 'Medium' | 'Hard'; syllabusStatus: 'in' | 'reduced' | 'out' }>;
+  }>({
+    name: '',
+    standardClass: 'Class 12',
+    targetExam: 'JEE Main',
+    weightagePercent: 5,
+    expectedQuestions: 1,
+    isHighYield: false,
+    topics: [{ id: `top_${Date.now()}_1`, name: '', difficulty: 'Medium', syllabusStatus: 'in' }],
+  });
 
   const [selectedSubject, setSelectedSubject] = useState<SubjectName | 'All'>('All');
   const [selectedClass, setSelectedClass] = useState<string>(() => {
@@ -572,6 +597,86 @@ export const SyllabusTracker: React.FC = () => {
     const subjectPercent =
       totalSubjectTopics > 0 ? Math.round((completedSubjectTopics / totalSubjectTopics) * 100) : 0;
 
+    const teacherChapters = syllabus.filter((c) => c.subject === teacherSubject);
+
+    const openAddChapterModal = () => {
+      setEditingChapterId(null);
+      setChapterForm({
+        name: '',
+        standardClass: currentUser.standardClass || 'Class 12',
+        targetExam: currentExam || 'JEE Main',
+        weightagePercent: 5,
+        expectedQuestions: 1,
+        isHighYield: false,
+        topics: [
+          { id: `top_${Date.now()}_1`, name: '', difficulty: 'Medium', syllabusStatus: 'in' },
+        ],
+      });
+      setIsChapterModalOpen(true);
+    };
+
+    const openEditChapterModal = (ch: SyllabusChapter) => {
+      setEditingChapterId(ch.id);
+      setChapterForm({
+        name: ch.name,
+        standardClass: ch.standardClass || 'Class 12',
+        targetExam: ch.targetExam || 'JEE Main',
+        weightagePercent: ch.weightagePercent || 5,
+        expectedQuestions: ch.expectedQuestions || 1,
+        isHighYield: ch.isHighYield || false,
+        topics: ch.topics.length > 0 ? ch.topics.map((t) => ({
+          id: t.id,
+          name: t.name,
+          difficulty: t.difficulty || 'Medium',
+          syllabusStatus: t.syllabusStatus || 'in',
+        })) : [{ id: `top_${Date.now()}_1`, name: '', difficulty: 'Medium', syllabusStatus: 'in' }],
+      });
+      setIsChapterModalOpen(true);
+    };
+
+    const handleSaveChapter = () => {
+      if (!chapterForm.name.trim()) return;
+      const validTopics: SyllabusTopic[] = chapterForm.topics
+        .filter((t) => t.name.trim().length > 0)
+        .map((t, idx) => ({
+          id: t.id || `top_${Date.now()}_${idx + 1}`,
+          name: t.name.trim(),
+          completed: false,
+          difficulty: t.difficulty,
+          weightageLevel: 'Medium',
+          syllabusStatus: t.syllabusStatus,
+        }));
+
+      if (editingChapterId) {
+        updateSyllabusChapter(editingChapterId, {
+          name: chapterForm.name.trim(),
+          standardClass: chapterForm.standardClass,
+          targetExam: chapterForm.targetExam,
+          weightagePercent: chapterForm.weightagePercent,
+          expectedQuestions: chapterForm.expectedQuestions,
+          isHighYield: chapterForm.isHighYield,
+          topics: validTopics,
+        });
+      } else {
+        const newChapterId = `ch_${teacherSubject.toLowerCase().slice(0, 3)}_${Date.now().toString(36)}`;
+        addSyllabusChapter({
+          id: newChapterId,
+          subject: teacherSubject,
+          name: chapterForm.name.trim(),
+          standardClass: chapterForm.standardClass,
+          targetExam: chapterForm.targetExam,
+          weightagePercent: chapterForm.weightagePercent,
+          expectedQuestions: chapterForm.expectedQuestions,
+          isHighYield: chapterForm.isHighYield,
+          formulaSheetAvailable: true,
+          status: 'Not Started',
+          topics: validTopics,
+        });
+      }
+      setIsChapterModalOpen(false);
+      setEditingChapterId(null);
+    };
+
     return (
       <div className="space-y-6 max-w-7xl mx-auto pb-12">
         {/* Teacher Banner */}
@@ -587,25 +692,24 @@ export const SyllabusTracker: React.FC = () => {
               </span>
             </div>
             <h1 className="text-xl sm:text-2xl font-black text-white mt-1">
-              Enrolled Students Syllabus Progress & Mastery Matrix
+              {teacherSubject} Curriculum, Chapter Studio &amp; Student Matrix
             </h1>
             <p className="text-xs text-slate-300">
-              Track {teacherSubject} syllabus completion for enrolled students and clear micro-topic doubts.
+              Add or edit {teacherSubject} chapters and micro-topics, track enrolled students&apos; completion, and clear topic doubts.
             </p>
           </div>
 
-          <div className="flex items-center gap-3">
-            <label className="flex items-center gap-2 text-xs text-slate-300">
+          <div className="flex items-center gap-2 flex-wrap">
+            <label className="flex items-center gap-1.5 text-xs text-slate-300 mr-2">
               <span className="font-semibold">Subject:</span>
               <select
                 value={teacherSubject}
                 onChange={(e) => {
                   const picked = e.target.value as SubjectName;
                   setTeacherSubjectPick(picked);
-                  // Persist so the portal opens on the right subject next time.
                   updateUserProfile({ department: picked });
                 }}
-                className="px-2.5 py-2 rounded-xl bg-slate-800 border border-slate-700 text-xs font-bold text-white focus:outline-none focus:border-blue-500"
+                className="px-2.5 py-1.5 rounded-xl bg-slate-800 border border-slate-700 text-xs font-bold text-white focus:outline-none focus:border-blue-500"
               >
                 {(['Physics', 'Chemistry', 'Mathematics', 'Biology'] as const).map((s) => (
                   <option key={s} value={s}>{s}</option>
@@ -614,209 +718,581 @@ export const SyllabusTracker: React.FC = () => {
             </label>
             <Button
               variant="primary"
+              onClick={openAddChapterModal}
+              title="Add a new chapter to the curriculum"
+              className="px-3.5 py-2 flex items-center gap-1.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-xs rounded-xl shadow-md"
+            >
+              <Plus className="w-4 h-4" />
+              <span>+ Add Chapter</span>
+            </Button>
+            <Button
+              variant="ghost"
               onClick={() => setCurrentView('teacher-doubts')}
               title="Open the teacher doubt-resolution queue"
-              className="px-4 py-2 flex items-center gap-2"
+              className="px-3.5 py-2 flex items-center gap-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs rounded-xl border border-slate-700"
             >
-              <MessageSquare className="w-4 h-4" />
-              <span>Open Doubt Resolution Queue</span>
+              <MessageSquare className="w-4 h-4 text-cyan-400" />
+              <span>Doubt Queue</span>
             </Button>
           </div>
         </div>
 
-        {/* Enrolled Students Row */}
-        <div className="space-y-3 bg-slate-900/90 p-4 rounded-2xl border border-slate-800">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div className="flex items-center gap-2">
-              <Users className="w-4 h-4 text-blue-400" />
-              <h3 className="text-xs font-bold uppercase tracking-wider text-white">
-                Enrolled Students in {teacherSubject} ({enrolledRecords.length})
-              </h3>
-            </div>
-            <div className="relative w-full sm:w-64">
-              <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
-              <input
-                type="text"
-                placeholder="Search enrolled student..."
-                value={teacherSearch}
-                onChange={(e) => setTeacherSearch(e.target.value)}
-                className="w-full pl-8 pr-3 py-1.5 bg-slate-950 border border-slate-700 rounded-lg text-xs text-white"
-              />
-            </div>
-          </div>
-
-          {enrolledRecords.length === 0 ? (
-            <p className="text-xs text-slate-400 pt-1">
-              No students in your batches yet. Records appear here once your institution enrolls students into your batches.
-            </p>
-          ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
-            {enrolledRecords.map((stu) => {
-              const isSelected = stu.studentId === activeStudent?.studentId;
-              const stuProgress = stu.subjectProgress[teacherSubject]?.percentage || 0;
-
-              return (
-                <div
-                  key={stu.studentId}
-                  onClick={() => setSelectedStudentForTeacher(stu.studentId)}
-                  className={`p-3.5 rounded-xl border cursor-pointer transition flex items-center justify-between gap-3 ${
-                    isSelected
-                      ? 'bg-blue-600/20 border-blue-500 shadow-md'
-                      : 'bg-slate-950/60 border-slate-800 hover:border-slate-700'
-                  }`}
-                >
-                  <div className="flex items-center gap-3 min-w-0">
-                    <div className="w-9 h-9 rounded-lg bg-blue-600/30 border border-blue-500/40 flex items-center justify-center font-bold text-xs text-blue-300 shrink-0">
-                      {stu.studentName.charAt(0)}
-                    </div>
-                    <div className="min-w-0">
-                      <h4 className="text-xs font-bold text-white truncate">{stu.studentName}</h4>
-                      <span className="text-[10px] text-slate-400 font-mono block">
-                        {stu.studentId} • {stu.enrolledBatchName || stu.standardClass}
-                      </span>
-                    </div>
-                  </div>
-
-                  <div className="text-right shrink-0">
-                    <span className="text-xs font-bold font-mono text-blue-300">{stuProgress}%</span>
-                    <span className="text-[9px] text-slate-500 block">Syllabus</span>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-          )}
+        {/* Tab Switcher for Teacher */}
+        <div className="flex items-center gap-2 border-b border-slate-800 pb-2">
+          <Button
+            variant="ghost"
+            onClick={() => setTeacherTab('roster')}
+            className={`px-4 py-2 rounded-xl text-xs font-bold transition ${
+              teacherTab === 'roster'
+                ? 'bg-blue-600 text-white shadow-md shadow-blue-500/20'
+                : 'bg-slate-900 text-slate-400 hover:text-slate-200 border border-slate-800'
+            }`}
+          >
+            <Users className="w-3.5 h-3.5 mr-1.5 inline" />
+            Enrolled Students Roster ({enrolledRecords.length})
+          </Button>
+          <Button
+            variant="ghost"
+            onClick={() => setTeacherTab('curriculum')}
+            className={`px-4 py-2 rounded-xl text-xs font-bold transition ${
+              teacherTab === 'curriculum'
+                ? 'bg-blue-600 text-white shadow-md shadow-blue-500/20'
+                : 'bg-slate-900 text-slate-400 hover:text-slate-200 border border-slate-800'
+            }`}
+          >
+            <BookOpen className="w-3.5 h-3.5 mr-1.5 inline" />
+            Manage {teacherSubject} Curriculum ({teacherChapters.length} Chapters)
+          </Button>
         </div>
 
-        {/* Selected Student Chapter Breakdown */}
-        {activeStudent && (
-          <div className="space-y-4 bg-slate-900/60 p-4 rounded-2xl border border-slate-800">
-            <div className="flex items-center justify-between border-b border-slate-800 pb-3">
-              <div>
-                <h3 className="text-sm font-bold text-white flex items-center gap-2">
-                  <span>{activeStudent.studentName}'s {teacherSubject} Checklist</span>
-                  <span className="text-xs font-mono text-blue-400 bg-blue-500/10 px-2 py-0.5 rounded border border-blue-500/30">
-                    {subjectPercent}% Complete
-                  </span>
-                </h3>
-                <p className="text-xs text-slate-400">
-                  You can inspect or toggle topics completed in class sessions.
+        {/* Tab 1: Enrolled Students Roster */}
+        {teacherTab === 'roster' && (
+          <div className="space-y-4">
+            {/* Enrolled Students Row */}
+            <div className="space-y-3 bg-slate-900/90 p-4 rounded-2xl border border-slate-800">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div className="flex items-center gap-2">
+                  <Users className="w-4 h-4 text-blue-400" />
+                  <h3 className="text-xs font-bold uppercase tracking-wider text-white">
+                    Enrolled Students in {teacherSubject} ({enrolledRecords.length})
+                  </h3>
+                </div>
+                <div className="relative w-full sm:w-64">
+                  <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                  <input
+                    type="text"
+                    placeholder="Search enrolled student..."
+                    value={teacherSearch}
+                    onChange={(e) => setTeacherSearch(e.target.value)}
+                    className="w-full pl-8 pr-3 py-1.5 bg-slate-950 border border-slate-700 rounded-lg text-xs text-white"
+                  />
+                </div>
+              </div>
+
+              {enrolledRecords.length === 0 ? (
+                <p className="text-xs text-slate-400 pt-1">
+                  No students in your batches yet. Records appear here once your institution enrolls students into your batches.
                 </p>
-              </div>
+              ) : (
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+                  {enrolledRecords.map((stu) => {
+                    const isSelected = stu.studentId === activeStudent?.studentId;
+                    const stuProgress = stu.subjectProgress[teacherSubject]?.percentage || 0;
 
-              <div className="flex flex-col items-end gap-1">
-                <Button variant="ghost"
-                  onClick={async () => {
-                    setChatError(null);
-                    if (!activeStudent) {
-                      setChatError('Pick a student first — there is nobody to message yet.');
-                      return;
-                    }
-                    const res = await openDirectChat(
-                      activeStudent.schoolConnectId,
-                      activeStudent.studentName,
-                      'Hello ' + activeStudent.studentName + ', I was reviewing your ' + teacherSubject + ' syllabus progress.'
-                    );
-                    if (!res.ok) setChatError(res.message);
-                  }}
-                  className="px-3 py-1.5 bg-blue-600 hover:bg-blue-500 text-white rounded-lg text-xs font-bold flex items-center gap-1.5 transition"
-                >
-                  <MessageSquare className="w-3.5 h-3.5" />
-                  <span>Message Student</span>
-                </Button>
-                {chatError && <span className="text-[11px] text-rose-300">{chatError}</span>}
-              </div>
-            </div>
-
-            <div className="space-y-3">
-              {studentChapters.map((ch) => {
-                const completedCount = ch.topics.filter((t) => t.completed).length;
-                const totalInChapter = ch.topics.length;
-                // A chapter with no topics would make this 0/0 and render "NaN%".
-                const pct = totalInChapter > 0 ? Math.round((completedCount / totalInChapter) * 100) : 0;
-                const isExpanded = expandedChapters[ch.id];
-
-                return (
-                  <div
-                    key={ch.id}
-                    className="rounded-xl bg-slate-950 border border-slate-800 overflow-hidden shadow-sm"
-                  >
-                    <div
-                      role="button"
-                      tabIndex={0}
-                      aria-expanded={!!expandedChapters[ch.id]}
-                      aria-label={`${expandedChapters[ch.id] ? 'Collapse' : 'Expand'} ${ch.name}`}
-                      onClick={() => toggleChapterExpand(ch.id)}
-                      onKeyDown={(e) => {
-                        if (e.key === 'Enter' || e.key === ' ') {
-                          e.preventDefault();
-                          toggleChapterExpand(ch.id);
-                        }
-                      }}
-                      className="p-3.5 flex items-center justify-between cursor-pointer hover:bg-slate-900/50 transition"
-                    >
-                      <div className="flex items-center gap-3">
-                        <div className="w-7 h-7 rounded-lg bg-blue-500/10 border border-blue-500/30 flex items-center justify-center text-blue-400 shrink-0">
-                          <BookOpen className="w-3.5 h-3.5" />
+                    return (
+                      <div
+                        key={stu.studentId}
+                        onClick={() => setSelectedStudentForTeacher(stu.studentId)}
+                        className={`p-3.5 rounded-xl border cursor-pointer transition flex items-center justify-between gap-3 ${
+                          isSelected
+                            ? 'bg-blue-600/20 border-blue-500 shadow-md'
+                            : 'bg-slate-950/60 border-slate-800 hover:border-slate-700'
+                        }`}
+                      >
+                        <div className="flex items-center gap-3 min-w-0">
+                          <div className="w-9 h-9 rounded-lg bg-blue-600/30 border border-blue-500/40 flex items-center justify-center font-bold text-xs text-blue-300 shrink-0">
+                            {stu.studentName.charAt(0)}
+                          </div>
+                          <div className="min-w-0">
+                            <h4 className="text-xs font-bold text-white truncate">{stu.studentName}</h4>
+                            <span className="text-[10px] text-slate-400 font-mono block">
+                              {stu.studentId} • {stu.enrolledBatchName || stu.standardClass}
+                            </span>
+                          </div>
                         </div>
-                        <div>
-                          <span className="text-xs font-bold text-white">{ch.name}</span>
-                          <span className="text-[11px] text-slate-400 ml-2 font-mono">
-                            ({completedCount}/{totalInChapter} completed)
-                          </span>
+
+                        <div className="text-right shrink-0">
+                          <span className="text-xs font-bold font-mono text-blue-300">{stuProgress}%</span>
+                          <span className="text-[9px] text-slate-500 block">Syllabus</span>
                         </div>
                       </div>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
 
-                      <div className="flex items-center gap-3">
-                        <span className="text-xs font-bold font-mono text-blue-400">{pct}%</span>
-                        {isExpanded ? (
-                          <ChevronUp className="w-4 h-4 text-slate-400" />
-                        ) : (
-                          <ChevronDown className="w-4 h-4 text-slate-400" />
+            {/* Selected Student Chapter Breakdown */}
+            {activeStudent && (
+              <div className="space-y-4 bg-slate-900/60 p-4 rounded-2xl border border-slate-800">
+                <div className="flex items-center justify-between border-b border-slate-800 pb-3">
+                  <div>
+                    <h3 className="text-sm font-bold text-white flex items-center gap-2">
+                      <span>{activeStudent.studentName}&apos;s {teacherSubject} Checklist</span>
+                      <span className="text-xs font-mono text-blue-400 bg-blue-500/10 px-2 py-0.5 rounded border border-blue-500/30">
+                        {subjectPercent}% Complete
+                      </span>
+                    </h3>
+                    <p className="text-xs text-slate-400">
+                      You can inspect or toggle topics completed in class sessions.
+                    </p>
+                  </div>
+
+                  <div className="flex flex-col items-end gap-1">
+                    <Button variant="ghost"
+                      onClick={async () => {
+                        setChatError(null);
+                        if (!activeStudent) {
+                          setChatError('Pick a student first — there is nobody to message yet.');
+                          return;
+                        }
+                        const res = await openDirectChat(
+                          activeStudent.schoolConnectId,
+                          activeStudent.studentName,
+                          'Hello ' + activeStudent.studentName + ', I was reviewing your ' + teacherSubject + ' syllabus progress.'
+                        );
+                        if (!res.ok) setChatError(res.message);
+                      }}
+                      className="px-3 py-1.5 bg-blue-600 hover:bg-blue-500 text-white rounded-lg text-xs font-bold flex items-center gap-1.5 transition"
+                    >
+                      <MessageSquare className="w-3.5 h-3.5" />
+                      <span>Message Student</span>
+                    </Button>
+                    {chatError && <span className="text-[11px] text-rose-300">{chatError}</span>}
+                  </div>
+                </div>
+
+                <div className="space-y-3">
+                  {studentChapters.map((ch) => {
+                    const completedCount = ch.topics.filter((t) => t.completed).length;
+                    const totalInChapter = ch.topics.length;
+                    const pct = totalInChapter > 0 ? Math.round((completedCount / totalInChapter) * 100) : 0;
+                    const isExpanded = expandedChapters[ch.id];
+
+                    return (
+                      <div
+                        key={ch.id}
+                        className="rounded-xl bg-slate-950 border border-slate-800 overflow-hidden shadow-sm"
+                      >
+                        <div
+                          role="button"
+                          tabIndex={0}
+                          aria-expanded={!!expandedChapters[ch.id]}
+                          aria-label={`${expandedChapters[ch.id] ? 'Collapse' : 'Expand'} ${ch.name}`}
+                          onClick={() => toggleChapterExpand(ch.id)}
+                          onKeyDown={(e) => {
+                            if (e.key === 'Enter' || e.key === ' ') {
+                              e.preventDefault();
+                              toggleChapterExpand(ch.id);
+                            }
+                          }}
+                          className="p-3.5 flex items-center justify-between cursor-pointer hover:bg-slate-900/50 transition"
+                        >
+                          <div className="flex items-center gap-3">
+                            <div className="w-7 h-7 rounded-lg bg-blue-500/10 border border-blue-500/30 flex items-center justify-center text-blue-400 shrink-0">
+                              <BookOpen className="w-3.5 h-3.5" />
+                            </div>
+                            <div>
+                              <span className="text-xs font-bold text-white">{ch.name}</span>
+                              <span className="text-[11px] text-slate-400 ml-2 font-mono">
+                                ({completedCount}/{totalInChapter} completed)
+                              </span>
+                            </div>
+                          </div>
+
+                          <div className="flex items-center gap-3">
+                            <span className="text-xs font-bold font-mono text-blue-400">{pct}%</span>
+                            {isExpanded ? (
+                              <ChevronUp className="w-4 h-4 text-slate-400" />
+                            ) : (
+                              <ChevronDown className="w-4 h-4 text-slate-400" />
+                            )}
+                          </div>
+                        </div>
+
+                        {isExpanded && (
+                          <div className="p-3.5 bg-slate-900/60 border-t border-slate-800 space-y-2">
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                              {ch.topics.map((topic) => (
+                                <div
+                                  key={topic.id}
+                                  onClick={() =>
+                                    updateStudentSyllabusTopic(activeStudent.studentId, ch.id, topic.id)
+                                  }
+                                  className={`p-2.5 rounded-lg border flex items-center justify-between cursor-pointer transition ${
+                                    topic.completed
+                                      ? 'bg-emerald-950/20 border-emerald-500/30 text-emerald-200'
+                                      : 'bg-slate-950 border-slate-800 text-slate-300 hover:border-slate-700'
+                                  }`}
+                                >
+                                  <div className="flex items-center gap-2">
+                                    <div
+                                      className={`w-3.5 h-3.5 rounded flex items-center justify-center border ${
+                                        topic.completed
+                                          ? 'bg-emerald-500 border-emerald-500 text-white'
+                                          : 'border-slate-600 bg-slate-800'
+                                      }`}
+                                    >
+                                      {topic.completed && <CheckCircle2 className="w-3 h-3" />}
+                                    </div>
+                                    <span className={topic.completed ? 'line-through opacity-80' : ''}>
+                                      {topic.name}
+                                    </span>
+                                  </div>
+                                  <span className="text-[9px] text-slate-500">
+                                    {topic.completed ? 'Mastered' : 'Pending'}
+                                  </span>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
                         )}
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* Tab 2: Manage Subject Curriculum */}
+        {teacherTab === 'curriculum' && (
+          <div className="space-y-4">
+            <div className="p-4 rounded-2xl bg-slate-900 border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h3 className="text-sm font-bold text-white flex items-center gap-2">
+                  <BookOpen className="w-4 h-4 text-blue-400" />
+                  <span>{teacherSubject} Chapters &amp; Micro-Topics Catalog</span>
+                </h3>
+                <p className="text-xs text-slate-400 mt-0.5">
+                  Manage the chapters and topics your enrolled students study. Changes sync live to student portals.
+                </p>
+              </div>
+              <Button
+                variant="primary"
+                onClick={openAddChapterModal}
+                className="px-4 py-2 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-xs rounded-xl shadow-md flex items-center gap-1.5"
+              >
+                <Plus className="w-4 h-4" />
+                <span>+ Add New Chapter</span>
+              </Button>
+            </div>
+
+            {teacherChapters.length === 0 ? (
+              <div className="p-8 text-center bg-slate-900 rounded-2xl border border-slate-800 space-y-3">
+                <BookOpen className="w-8 h-8 text-slate-600 mx-auto" />
+                <p className="text-sm font-bold text-slate-300">No chapters found for {teacherSubject}.</p>
+                <p className="text-xs text-slate-500 max-w-sm mx-auto">
+                  Click the &quot;+ Add New Chapter&quot; button above to create your first curriculum chapter with micro-topics.
+                </p>
+                <Button
+                  variant="primary"
+                  onClick={openAddChapterModal}
+                  className="px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold rounded-lg"
+                >
+                  Create Chapter Now
+                </Button>
+              </div>
+            ) : (
+              <div className="space-y-3">
+                {teacherChapters.map((ch) => (
+                  <div key={ch.id} className="p-4 rounded-xl bg-slate-900/90 border border-slate-800 space-y-3">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                      <div className="flex items-center gap-2 flex-wrap">
+                        <span className="text-xs font-bold text-white">{ch.name}</span>
+                        {ch.standardClass && (
+                          <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-blue-500/10 text-blue-300 border border-blue-500/30">
+                            {ch.standardClass}
+                          </span>
+                        )}
+                        {ch.targetExam && (
+                          <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">
+                            {ch.targetExam}
+                          </span>
+                        )}
+                        {ch.isHighYield && (
+                          <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-amber-500/10 text-amber-300 border border-amber-500/30">
+                            🔥 High-Yield
+                          </span>
+                        )}
+                        <span className="text-xs font-mono text-amber-300 font-semibold">
+                          {ch.weightagePercent}% wt ({ch.expectedQuestions || 1} Qs)
+                        </span>
+                      </div>
+
+                      <div className="flex items-center gap-2">
+                        <Button
+                          variant="ghost"
+                          onClick={() => openEditChapterModal(ch)}
+                          className="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold rounded-lg border border-slate-700 flex items-center gap-1.5"
+                        >
+                          <Edit2 className="w-3.5 h-3.5 text-blue-400" />
+                          <span>Edit</span>
+                        </Button>
+                        <Button
+                          variant="ghost"
+                          onClick={() => {
+                            if (window.confirm(`Delete "${ch.name}" from ${teacherSubject} curriculum?`)) {
+                              deleteSyllabusChapter(ch.id);
+                            }
+                          }}
+                          className="px-3 py-1.5 bg-rose-950/40 hover:bg-rose-900/60 text-rose-300 text-xs font-bold rounded-lg border border-rose-800/50 flex items-center gap-1.5"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" />
+                          <span>Delete</span>
+                        </Button>
                       </div>
                     </div>
 
-                    {isExpanded && (
-                      <div className="p-3.5 bg-slate-900/60 border-t border-slate-800 space-y-2">
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
-                          {ch.topics.map((topic) => (
-                            <div
-                              key={topic.id}
-                              onClick={() =>
-                                updateStudentSyllabusTopic(activeStudent.studentId, ch.id, topic.id)
-                              }
-                              className={`p-2.5 rounded-lg border flex items-center justify-between cursor-pointer transition ${
-                                topic.completed
-                                  ? 'bg-emerald-950/20 border-emerald-500/30 text-emerald-200'
-                                  : 'bg-slate-950 border-slate-800 text-slate-300 hover:border-slate-700'
-                              }`}
-                            >
-                              <div className="flex items-center gap-2">
-                                <div
-                                  className={`w-3.5 h-3.5 rounded flex items-center justify-center border ${
-                                    topic.completed
-                                      ? 'bg-emerald-500 border-emerald-500 text-white'
-                                      : 'border-slate-600 bg-slate-800'
-                                  }`}
-                                >
-                                  {topic.completed && <CheckCircle2 className="w-3 h-3" />}
-                                </div>
-                                <span className={topic.completed ? 'line-through opacity-80' : ''}>
-                                  {topic.name}
-                                </span>
-                              </div>
-                              <span className="text-[9px] text-slate-500">
-                                {topic.completed ? 'Mastered' : 'Pending'}
+                    {/* Micro-Topics Preview */}
+                    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2 pt-1 border-t border-slate-800/60">
+                      {ch.topics.map((tp) => (
+                        <div
+                          key={tp.id}
+                          className="p-2 rounded-lg bg-slate-950/80 border border-slate-800 text-xs flex items-center justify-between gap-2"
+                        >
+                          <span className="truncate text-slate-300">{tp.name}</span>
+                          <div className="flex items-center gap-1 shrink-0">
+                            {tp.syllabusStatus === 'reduced' && (
+                              <span className="text-[9px] font-mono px-1 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40">
+                                ⚠️ Reduced
                               </span>
-                            </div>
-                          ))}
+                            )}
+                            {tp.difficulty && (
+                              <span
+                                className={`text-[9px] font-mono px-1.5 py-0.5 rounded border ${
+                                  tp.difficulty === 'Hard'
+                                    ? 'bg-rose-950/60 text-rose-300 border-rose-800'
+                                    : tp.difficulty === 'Easy'
+                                    ? 'bg-emerald-950/60 text-emerald-300 border-emerald-800'
+                                    : 'bg-amber-950/60 text-amber-300 border-amber-800'
+                                }`}
+                              >
+                                {tp.difficulty}
+                              </span>
+                            )}
+                          </div>
                         </div>
-                      </div>
-                    )}
+                      ))}
+                    </div>
                   </div>
-                );
-              })}
+                ))}
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* Add / Edit Chapter Modal */}
+        {isChapterModalOpen && (
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm overflow-y-auto">
+            <div className="w-full max-w-2xl bg-slate-900 border border-slate-700 rounded-2xl p-6 space-y-4 shadow-2xl my-8">
+              <div className="flex items-center justify-between border-b border-slate-800 pb-3">
+                <div className="flex items-center gap-2">
+                  <BookOpen className="w-5 h-5 text-blue-400" />
+                  <h3 className="text-base font-bold text-white">
+                    {editingChapterId ? `Edit ${teacherSubject} Chapter` : `Add New ${teacherSubject} Chapter`}
+                  </h3>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setIsChapterModalOpen(false)}
+                  className="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-slate-800"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
+
+              <div className="space-y-4">
+                <div>
+                  <label className="text-xs font-semibold text-slate-300 block mb-1">Chapter Name *</label>
+                  <input
+                    type="text"
+                    value={chapterForm.name}
+                    onChange={(e) => setChapterForm({ ...chapterForm, name: e.target.value })}
+                    placeholder="e.g. Electromagnetic Induction & Alternating Current"
+                    className="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-700 rounded-xl text-sm text-white focus:outline-none focus:border-blue-500"
+                  />
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label className="text-xs font-semibold text-slate-300 block mb-1">Standard Class</label>
+                    <select
+                      value={chapterForm.standardClass}
+                      onChange={(e) => setChapterForm({ ...chapterForm, standardClass: e.target.value })}
+                      className="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-700 rounded-xl text-sm text-white focus:outline-none focus:border-blue-500"
+                    >
+                      {['Class 11', 'Class 12', 'Class 10', 'Class 9', 'Dropper'].map((c) => (
+                        <option key={c} value={c}>{c}</option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div>
+                    <label className="text-xs font-semibold text-slate-300 block mb-1">Target Exam</label>
+                    <select
+                      value={chapterForm.targetExam}
+                      onChange={(e) => setChapterForm({ ...chapterForm, targetExam: e.target.value })}
+                      className="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-700 rounded-xl text-sm text-white focus:outline-none focus:border-blue-500"
+                    >
+                      {['JEE Main', 'NEET UG', 'CBSE Class 12', 'CUET UG', 'WBJEE', 'BITSAT'].map((ex) => (
+                        <option key={ex} value={ex}>{ex}</option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <div>
+                    <label className="text-xs font-semibold text-slate-300 block mb-1">Weightage (%)</label>
+                    <input
+                      type="number"
+                      min="1"
+                      max="100"
+                      value={chapterForm.weightagePercent}
+                      onChange={(e) => setChapterForm({ ...chapterForm, weightagePercent: Number(e.target.value) || 0 })}
+                      className="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-700 rounded-xl text-sm text-white focus:outline-none focus:border-blue-500"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="text-xs font-semibold text-slate-300 block mb-1">Expected Questions</label>
+                    <input
+                      type="number"
+                      min="1"
+                      max="20"
+                      value={chapterForm.expectedQuestions}
+                      onChange={(e) => setChapterForm({ ...chapterForm, expectedQuestions: Number(e.target.value) || 1 })}
+                      className="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-700 rounded-xl text-sm text-white focus:outline-none focus:border-blue-500"
+                    />
+                  </div>
+
+                  <div className="flex items-center pt-6">
+                    <label className="flex items-center gap-2 cursor-pointer">
+                      <input
+                        type="checkbox"
+                        checked={chapterForm.isHighYield}
+                        onChange={(e) => setChapterForm({ ...chapterForm, isHighYield: e.target.checked })}
+                        className="w-4 h-4 rounded text-blue-600 focus:ring-blue-500"
+                      />
+                      <span className="text-xs font-bold text-amber-300">🔥 Mark as High-Yield</span>
+                    </label>
+                  </div>
+                </div>
+
+                {/* Micro-topics checklist builder */}
+                <div className="space-y-2 pt-2 border-t border-slate-800">
+                  <div className="flex items-center justify-between">
+                    <label className="text-xs font-bold text-slate-200 uppercase tracking-wide">
+                      Micro-Topics Checklist ({chapterForm.topics.length})
+                    </label>
+                    <Button
+                      variant="ghost"
+                      type="button"
+                      onClick={() =>
+                        setChapterForm({
+                          ...chapterForm,
+                          topics: [
+                            ...chapterForm.topics,
+                            { id: `top_${Date.now()}_${chapterForm.topics.length + 1}`, name: '', difficulty: 'Medium', syllabusStatus: 'in' },
+                          ],
+                        })
+                      }
+                      className="px-2.5 py-1 bg-slate-800 hover:bg-slate-700 text-blue-300 text-xs font-bold rounded-lg border border-slate-700 flex items-center gap-1"
+                    >
+                      <Plus className="w-3 h-3" />
+                      <span>Add Topic</span>
+                    </Button>
+                  </div>
+
+                  <div className="space-y-2 max-h-56 overflow-y-auto pr-1">
+                    {chapterForm.topics.map((tp, idx) => (
+                      <div key={tp.id} className="flex items-center gap-2 p-2 bg-slate-950 rounded-xl border border-slate-800">
+                        <span className="text-xs font-mono text-slate-500 w-5">{idx + 1}.</span>
+                        <input
+                          type="text"
+                          placeholder="Topic name (e.g. Faraday Law & Induced EMF)"
+                          value={tp.name}
+                          onChange={(e) => {
+                            const updated = [...chapterForm.topics];
+                            updated[idx].name = e.target.value;
+                            setChapterForm({ ...chapterForm, topics: updated });
+                          }}
+                          className="flex-1 px-2.5 py-1.5 bg-slate-900 border border-slate-700 rounded-lg text-xs text-white focus:outline-none focus:border-blue-500"
+                        />
+                        <select
+                          value={tp.difficulty}
+                          onChange={(e) => {
+                            const updated = [...chapterForm.topics];
+                            updated[idx].difficulty = e.target.value as 'Easy' | 'Medium' | 'Hard';
+                            setChapterForm({ ...chapterForm, topics: updated });
+                          }}
+                          className="px-2 py-1.5 bg-slate-900 border border-slate-700 rounded-lg text-[11px] font-mono text-slate-300"
+                        >
+                          <option value="Easy">Easy</option>
+                          <option value="Medium">Medium</option>
+                          <option value="Hard">Hard</option>
+                        </select>
+                        <select
+                          value={tp.syllabusStatus}
+                          onChange={(e) => {
+                            const updated = [...chapterForm.topics];
+                            updated[idx].syllabusStatus = e.target.value as 'in' | 'reduced' | 'out';
+                            setChapterForm({ ...chapterForm, topics: updated });
+                          }}
+                          className="px-2 py-1.5 bg-slate-900 border border-slate-700 rounded-lg text-[11px] font-mono text-slate-300"
+                        >
+                          <option value="in">Included</option>
+                          <option value="reduced">Reduced</option>
+                          <option value="out">Out of Syllabus</option>
+                        </select>
+                        {chapterForm.topics.length > 1 && (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              const updated = chapterForm.topics.filter((_, i) => i !== idx);
+                              setChapterForm({ ...chapterForm, topics: updated });
+                            }}
+                            className="text-slate-500 hover:text-rose-400 p-1"
+                          >
+                            <Trash2 className="w-3.5 h-3.5" />
+                          </button>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex justify-end gap-2 pt-3 border-t border-slate-800">
+                <Button
+                  variant="ghost"
+                  type="button"
+                  onClick={() => setIsChapterModalOpen(false)}
+                  className="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold rounded-xl"
+                >
+                  Cancel
+                </Button>
+                <Button
+                  variant="primary"
+                  type="button"
+                  onClick={handleSaveChapter}
+                  className="px-5 py-2 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white text-xs font-bold rounded-xl shadow-md"
+                >
+                  {editingChapterId ? 'Save Changes' : 'Publish Chapter'}
+                </Button>
+              </div>
             </div>
           </div>
         )}
