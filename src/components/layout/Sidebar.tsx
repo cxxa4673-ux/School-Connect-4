@@ -128,12 +128,11 @@ export const Sidebar: React.FC = () => {
       ? `₹${marketplaceEarnings >= 1000 ? `${(marketplaceEarnings / 1000).toFixed(1)}k` : marketplaceEarnings}`
       : undefined;
 
-  // FIX(m9): the badge counted distinct batch names across CHAT CHANNELS while
-  // the "My Batches & Students" page counts `institution.batches` — so the badge
-  // could read "1 Batch" while the page said "No batches assigned yet". Count
-  // the same array the page renders.
-  const teacherBatchCount = institution.batches.length;
-  const teacherBatchBadge = teacherBatchCount > 0 ? `${teacherBatchCount} Batch${teacherBatchCount === 1 ? '' : 'es'}` : undefined;
+  // FIX(m9) note: the old "My Batches & Students" sidebar badge counted
+  // distinct batch names across CHAT CHANNELS while the page counted
+  // `institution.batches`. That duplicate entry was consolidated into the
+  // single portal item (its overview card now shows the real roster), so the
+  // badge and its mismatched count are gone with it.
   // Real unread total across visible channels (tracked in AppContext, cleared
   // on open) — no badge at all when everything is read.
   const chatUnreadTotal = channels.reduce((sum, c) => sum + (c.unreadCount || 0), 0);
@@ -222,19 +221,22 @@ export const Sidebar: React.FC = () => {
   ];
 
   // Teacher Role Navigation Items
+  //
+  // Consolidation (2026-10-02): teacher-portal, teacher-batches,
+  // teacher-doubts, teacher-create-question, teacher-create-test aur
+  // teacher-marketplace — chhah alag sidebar entries asal me EK HI page
+  // (TeacherDashboard) ke tabs the. Page par pahunchte hi sab tabs upar hi
+  // milte hain, isliye ab sirf ek entry hai. Baaki views (deep links, role
+  // redirect) waise hi zinda hain — sidebar bas unhe dobara list nahi karta.
+  // Badge = asli open doubts (portal ke overview card se wahi count).
   const teacherMenuItems: NavItem[] = [
-    { id: 'teacher-portal', label: 'Faculty Overview', icon: GraduationCap },
+    { id: 'teacher-portal', label: 'Faculty & Content Creator Portal', icon: GraduationCap, badge: teacherDoubtBadge, badgeColor: 'bg-rose-500/20 text-rose-300 border-rose-500/30' },
     { id: 'doubt-chat', label: 'Chat', icon: HelpCircle, badge: chatUnreadBadge, badgeColor: 'bg-rose-500/20 text-rose-300 border-rose-500/30' },
     // Badge is the teacher's REAL subject (profile) — not a hardcoded "Physics".
     { id: 'syllabus', label: 'Student Syllabus Mastery Matrix', icon: MapPin, badge: primarySubject(currentUser), badgeColor: 'bg-purple-500/20 text-purple-300 border-purple-500/30' },
-    { id: 'teacher-batches', label: 'My Batches & Students', icon: Users, badge: teacherBatchBadge, badgeColor: 'bg-purple-500/20 text-purple-300 border-purple-500/30' },
-    { id: 'teacher-doubts', label: 'Doubt Resolution Queue', icon: HelpCircle, badge: teacherDoubtBadge, badgeColor: 'bg-rose-500/20 text-rose-300 border-rose-500/30' },
-    { id: 'teacher-create-question', label: '+ Add Question / PYQ', icon: FilePlus },
-    { id: 'teacher-create-test', label: '+ Compose Test', icon: Timer },
     { id: 'test-series', label: 'Classroom Tests', icon: ListChecks },
-    { id: 'teacher-marketplace', label: 'Content Marketplace', icon: ShoppingBag, badge: marketplaceBadge, badgeColor: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30' },
     { id: 'ncert', label: 'Library', icon: Library },
-    { id: 'seller-panel', label: 'Meri Books / Bikri', icon: BadgeIndianRupee },
+    { id: 'seller-panel', label: 'Meri Books / Bikri', icon: BadgeIndianRupee, badge: marketplaceBadge, badgeColor: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30' },
     { id: 'book-store', label: 'Book Store', icon: Store },
     { id: 'study-groups', label: 'Study Groups', icon: Users },
     { id: 'forum', label: 'Discussion Forum', icon: MessagesSquare },

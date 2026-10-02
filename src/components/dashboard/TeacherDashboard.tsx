@@ -9,6 +9,7 @@ import {
   resolveExamChoice,
 } from '../../lib/examCatalog';
 import { stripMarkup, hasMarkup } from '../../lib/plainText';
+import { setLibraryManageIntent } from '../../lib/libraryFocus';
 
 /** The four subjects the question form offers. */
 type SubjectChoice = 'Physics' | 'Chemistry' | 'Mathematics' | 'Biology';
@@ -35,6 +36,14 @@ import {
   CircleAlert as AlertCircle,
   Circle as HelpCircle,
   Award,
+  FilePlus,
+  Timer,
+  ShoppingBag,
+  Users,
+  Sparkles,
+  ArrowRight,
+  BookOpen,
+  ListChecks,
 } from 'lucide-react';
 import { avatarSrc } from '../../lib/avatar';
 import { QuestionBankManager } from '../admin/QuestionBankManager';
@@ -353,6 +362,17 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
     (q) => q.authorId === currentUser.id || q.teacherId === currentUser.id,
   );
   const myQuestions = myQuestionList.length;
+
+  // Overview ke metric cards — sab asli state se, koi hardcoded number nahi.
+  /** Meri marketplace listings (resource items jinke author main hoon). */
+  const myListings = marketplaceItems.filter((i) => i.authorId === currentUser.id);
+  /** Mere published tests par ab tak hue total attempts. */
+  const myTestIds = new Set(myTests.map((t) => t.id));
+  const myTotalAttempts = (testAttempts || []).filter((a) => myTestIds.has(a.testId)).length;
+  /** Batches jinka teacher main hoon (institution roster se — shared default nahi). */
+  const myBatches = isLinkedToInstitution
+    ? institution.batches.filter((b) => b.teacherId === currentUser.id)
+    : [];
 
   // FIX(m8): the faculty banner hardcoded a "New ★" badge and "0 Verified
   // Student Reviews" — a teacher with 500 reviews still showed New / 0.
@@ -1116,100 +1136,357 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
 
         {/* Tab 1: Overview */}
         {activeTab === 'overview' && (
-          // ✨ Animation: overview cards stagger in + lift on hover
-          <StaggerList className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <StaggerItem>
-              <AnimatedCard className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-3">
-                <h2 className="text-xs font-bold text-slate-300 uppercase tracking-wide flex items-center gap-2">
-                  <Award className="w-4 h-4 text-purple-400" />
-                  <span>Teaching Stats</span>
-                </h2>
-                <div className="space-y-2 text-xs">
-                  <div className="flex justify-between py-1 border-b border-slate-800">
-                    <span className="text-slate-400">
-                      Total Questions Curated:
-                    </span>
-                    <span className="font-bold text-white">{myQuestions}</span>
+          /* ✨ Student dashboard jaisa box layout: metric cards → quick tools →
+             main grid. Har number asli state se aata hai, khaali jagah par
+             imaandaar empty state. */
+          <div className="space-y-6">
+            {/* 4 Faculty Metric Cards — ek nazar me poora kaam */}
+            <StaggerList className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+              <StaggerItem className="h-full">
+                <AnimatedCard
+                  onClick={() => setActiveTab('my-questions')}
+                  className="h-full min-h-32 p-4 rounded-2xl bg-slate-900 border border-slate-800 shadow-sm flex flex-col justify-between cursor-pointer"
+                  title="My Question Bank kholo"
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-semibold text-slate-300">Questions Curated</span>
+                    <FilePlus className="w-4 h-4 text-purple-400" aria-hidden="true" />
                   </div>
-                  <div className="flex justify-between py-1 border-b border-slate-800">
-                    <span className="text-slate-400">Active Learners:</span>
-                    {/* MERGE (M3 resolved by main, m12 kept): our M3 fix replaced this with a
-                    count of the teacher's own channel roster. PR #67 independently fixed the
-                    harm M3 reported - `institution.totalStudents` came off the SHARED default
-                    institution record, so a brand-new independent teacher with zero students
-                    was told they had learners - by gating on isLinkedToInstitution and showing
-                    an honest em dash instead, which is what main's
-                    institutionViewCoverage suite now pins. Keeping main's semantics so that
-                    assertion stands, and keeping FIX(m12) on top of it: the template read
-                    "1 Students" for a single learner. */}
-                    <span className="font-bold text-emerald-400">
-                      {isLinkedToInstitution
-                        ? `${institution.totalStudents} ${institution.totalStudents === 1 ? 'Student' : 'Students'}`
-                        : '—'}
+                  <div className="mt-3 flex items-baseline gap-2">
+                    <span className="text-2xl font-black text-white">{myQuestions}</span>
+                    <span className="text-xs text-slate-400 font-mono">in My Question Bank</span>
+                  </div>
+                  <p className="text-xs text-slate-500 mt-1">
+                    {myQuestions > 0 ? 'Manage, edit ya withdraw karo' : 'Abhi koi question nahi bana'}
+                  </p>
+                </AnimatedCard>
+              </StaggerItem>
+
+              <StaggerItem className="h-full">
+                <AnimatedCard
+                  onClick={() => setActiveTab('create-test')}
+                  className="h-full min-h-32 p-4 rounded-2xl bg-slate-900 border border-slate-800 shadow-sm flex flex-col justify-between cursor-pointer"
+                  title="Mere published tests"
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-semibold text-slate-300">Tests Published</span>
+                    <Timer className="w-4 h-4 text-blue-400" aria-hidden="true" />
+                  </div>
+                  <div className="mt-3 flex items-baseline gap-2">
+                    <span className="text-2xl font-black text-white">{myTests.length}</span>
+                    <span className="text-xs text-slate-400 font-mono">
+                      {myTotalAttempts} attempt{myTotalAttempts === 1 ? '' : 's'}
                     </span>
                   </div>
-                  <div className="flex justify-between py-1 border-b border-slate-800">
-                    <span className="text-slate-400">
-                      Assigned Institution:
+                  <p className="text-xs text-slate-500 mt-1">
+                    {myTests.length > 0 ? 'Compose / withdraw yahi se' : 'Pehla test compose karo'}
+                  </p>
+                </AnimatedCard>
+              </StaggerItem>
+
+              <StaggerItem className="h-full">
+                <AnimatedCard
+                  onClick={() => setActiveTab('marketplace')}
+                  className="h-full min-h-32 p-4 rounded-2xl bg-slate-900 border border-slate-800 shadow-sm flex flex-col justify-between cursor-pointer"
+                  title="Content Marketplace kholo"
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-semibold text-slate-300">Marketplace Listings</span>
+                    <ShoppingBag className="w-4 h-4 text-emerald-400" aria-hidden="true" />
+                  </div>
+                  <div className="mt-3 flex items-baseline gap-2">
+                    <span className="text-2xl font-black text-white">{myListings.length}</span>
+                    <span className="text-xs text-slate-400 font-mono">
+                      {myReviewCount > 0 ? `${myAvgRating.toFixed(1)}★ avg` : 'New seller'}
                     </span>
-                    <span className="font-bold text-blue-400">
-                      {isLinkedToInstitution ? institution.name : '—'}
+                  </div>
+                  <p className="text-xs text-slate-500 mt-1">
+                    {myListings.length > 0 ? 'Students ko Marketplace me dikhta hai' : 'Pehli listing publish karo'}
+                  </p>
+                </AnimatedCard>
+              </StaggerItem>
+
+              <StaggerItem className="h-full">
+                <AnimatedCard
+                  onClick={() => setActiveTab('doubts')}
+                  className="h-full min-h-32 p-4 rounded-2xl bg-slate-900 border border-slate-800 shadow-sm flex flex-col justify-between cursor-pointer"
+                  title="Doubt Resolution Queue kholo"
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-semibold text-slate-300">Open Doubts</span>
+                    <HelpCircle className="w-4 h-4 text-amber-400" aria-hidden="true" />
+                  </div>
+                  <div className="mt-3 flex items-baseline gap-2">
+                    <span className={`text-2xl font-black ${openDoubts.length > 0 ? 'text-amber-300' : 'text-white'}`}>
+                      {openDoubts.length}
                     </span>
+                    <span className="text-xs text-slate-400 font-mono">resolve baaki</span>
+                  </div>
+                  <p className="text-xs text-slate-500 mt-1">
+                    {openDoubts.length > 0 ? 'Students intezaar me hain' : 'Sab doubts clear hain'}
+                  </p>
+                </AnimatedCard>
+              </StaggerItem>
+            </StaggerList>
+
+            {/* Quick tools box — ek tap me kaam shuru */}
+            <div className="p-4 rounded-2xl bg-slate-900 border border-slate-800 shadow-sm">
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <div className="flex items-center gap-2">
+                  <Sparkles className="w-4 h-4 text-purple-400" aria-hidden="true" />
+                  <h2 className="text-sm font-bold text-white">Teaching &amp; Content Tools</h2>
+                </div>
+                <span className="text-xs text-slate-500">Ek tap me kaam shuru</span>
+              </div>
+              <StaggerList className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                <StaggerItem className="h-full">
+                  <AnimatedCard
+                    onClick={() => setActiveTab('create-question')}
+                    className="h-full min-h-24 p-3 rounded-xl bg-slate-800/80 hover:bg-slate-800 border border-slate-700/60 cursor-pointer flex flex-col items-start justify-between gap-2"
+                    title="Naya question ya PYQ banao"
+                  >
+                    <FilePlus className="w-4 h-4 text-purple-300" aria-hidden="true" />
+                    <span className="text-xs font-bold text-white text-left">+ Add Question / PYQ</span>
+                    <span className="text-[11px] text-slate-400 text-left">Bank me jayega, tests me use hoga</span>
+                  </AnimatedCard>
+                </StaggerItem>
+                <StaggerItem className="h-full">
+                  <AnimatedCard
+                    onClick={() => setActiveTab('create-test')}
+                    className="h-full min-h-24 p-3 rounded-xl bg-slate-800/80 hover:bg-slate-800 border border-slate-700/60 cursor-pointer flex flex-col items-start justify-between gap-2"
+                    title="Question bank se test banao"
+                  >
+                    <Timer className="w-4 h-4 text-blue-300" aria-hidden="true" />
+                    <span className="text-xs font-bold text-white text-left">+ Compose Test</span>
+                    <span className="text-[11px] text-slate-400 text-left">CBT exam, Classroom Tests me jayega</span>
+                  </AnimatedCard>
+                </StaggerItem>
+                <StaggerItem className="h-full">
+                  <AnimatedCard
+                    onClick={() => {
+                      setLibraryManageIntent({ contentType: 'Book' });
+                      setCurrentView('ncert' as never);
+                    }}
+                    className="h-full min-h-24 p-3 rounded-xl bg-slate-800/80 hover:bg-slate-800 border border-slate-700/60 cursor-pointer flex flex-col items-start justify-between gap-2"
+                    title="Library ka publish panel khulega — Book type chuna hua"
+                  >
+                    <BookOpen className="w-4 h-4 text-emerald-300" aria-hidden="true" />
+                    <span className="text-xs font-bold text-white text-left">Nayi book publish karo</span>
+                    <span className="text-[11px] text-slate-400 text-left">Library + Store + Study, sab jagah dikhega</span>
+                  </AnimatedCard>
+                </StaggerItem>
+                <StaggerItem className="h-full">
+                  <AnimatedCard
+                    onClick={() => setCurrentView('test-series' as never)}
+                    className="h-full min-h-24 p-3 rounded-xl bg-slate-800/80 hover:bg-slate-800 border border-slate-700/60 cursor-pointer flex flex-col items-start justify-between gap-2"
+                    title="Classroom Tests page kholo"
+                  >
+                    <ListChecks className="w-4 h-4 text-amber-300" aria-hidden="true" />
+                    <span className="text-xs font-bold text-white text-left">Classroom Tests</span>
+                    <span className="text-[11px] text-slate-400 text-left">Published tests + student attempts</span>
+                  </AnimatedCard>
+                </StaggerItem>
+              </StaggerList>
+            </div>
+
+            {/* Main grid: doubts + mera content (left) | stats + batches (right) */}
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+              <div className="lg:col-span-2 space-y-4">
+                {/* Recent Student Doubts Queue */}
+                <div className="p-4 rounded-2xl bg-slate-900 border border-slate-800 shadow-sm">
+                  <div className="flex items-center justify-between mb-3">
+                    <div className="flex items-center gap-2">
+                      <HelpCircle className="w-4 h-4 text-amber-400" aria-hidden="true" />
+                      <h2 className="text-sm font-bold text-white">Recent Student Doubts Queue</h2>
+                    </div>
+                    {openDoubts.length > 0 && (
+                      <Button variant="ghost" onClick={() => setActiveTab('doubts')}>
+                        <span className="text-blue-400">View all</span>
+                        <ArrowRight className="w-3 h-3" aria-hidden="true" />
+                      </Button>
+                    )}
+                  </div>
+                  <StaggerList className="space-y-2.5">
+                    {openDoubts.length === 0 ? (
+                      <p className="text-xs text-slate-400">
+                        No open doubts right now. New student questions will
+                        appear here.
+                      </p>
+                    ) : (
+                      openDoubts.slice(0, 3).map((ch) => (
+                        <StaggerItem key={ch.id}>
+                          <div className="p-3 rounded-xl bg-slate-800/70 border border-slate-700/80 text-xs flex items-start justify-between gap-3">
+                            <div className="min-w-0">
+                              <div className="flex items-center gap-2">
+                                <span className="font-bold text-white truncate">{ch.studentName || ch.title}</span>
+                                {ch.subject && (
+                                  <span className="text-[10px] text-blue-400 font-semibold px-1.5 py-0.5 rounded bg-blue-500/10 shrink-0">
+                                    {ch.subject}
+                                  </span>
+                                )}
+                              </div>
+                              <p className="text-slate-300 mt-1 line-clamp-2">
+                                {ch.lastMessage || 'New doubt thread — open it to read the question.'}
+                              </p>
+                            </div>
+                            <Button
+                              variant="primary"
+                              className="shrink-0"
+                              onClick={() => {
+                                setActiveChannelId(ch.id);
+                                setCurrentView('doubt-chat');
+                              }}
+                            >
+                              Reply
+                            </Button>
+                          </div>
+                        </StaggerItem>
+                      ))
+                    )}
+                  </StaggerList>
+                </div>
+
+                {/* My Recent Tests — jo maine publish kiye */}
+                <div className="p-4 rounded-2xl bg-slate-900 border border-slate-800 shadow-sm">
+                  <div className="flex items-center justify-between mb-3">
+                    <div className="flex items-center gap-2">
+                      <Timer className="w-4 h-4 text-blue-400" aria-hidden="true" />
+                      <h2 className="text-sm font-bold text-white">My Recent Tests</h2>
+                    </div>
+                    {myTests.length > 0 && (
+                      <Button variant="ghost" onClick={() => setActiveTab('create-test')}>
+                        <span className="text-blue-400">Manage tests</span>
+                        <ArrowRight className="w-3 h-3" aria-hidden="true" />
+                      </Button>
+                    )}
+                  </div>
+                  {myTests.length === 0 ? (
+                    <div className="p-3 rounded-xl bg-slate-800/50 border border-slate-700/60 text-xs text-slate-400 flex items-center justify-between gap-3 flex-wrap">
+                      <span>Abhi koi test publish nahi kiya.</span>
+                      <Button variant="primary" onClick={() => setActiveTab('create-test')}>
+                        <Plus className="w-3.5 h-3.5" />
+                        <span>Compose your first test</span>
+                      </Button>
+                    </div>
+                  ) : (
+                    <StaggerList className="space-y-2.5">
+                      {[...myTests]
+                        .sort((a, b) => String(b.createdAt || '').localeCompare(String(a.createdAt || '')))
+                        .slice(0, 3)
+                        .map((t) => {
+                          const attempts = (testAttempts || []).filter((a) => a.testId === t.id).length;
+                          return (
+                            <StaggerItem key={t.id}>
+                              <div className="p-3 rounded-xl bg-slate-800/70 border border-slate-700/80 flex flex-wrap items-center justify-between gap-3">
+                                <div className="min-w-0">
+                                  <p className="text-xs font-bold text-white truncate">{t.title}</p>
+                                  <p className="text-[10px] text-slate-400 mt-0.5">
+                                    {t.testType} · {t.targetExam} · {t.questions?.length || t.questionCount || 0} Qs · {t.totalMarks} marks
+                                  </p>
+                                </div>
+                                <div className="flex items-center gap-2 shrink-0">
+                                  <span className="text-[10px] text-slate-400 font-mono">
+                                    {attempts} attempt{attempts === 1 ? '' : 's'}
+                                  </span>
+                                  <Button variant="secondary" onClick={() => startCBTTest(t)} title="Preview this test in the CBT engine">
+                                    Preview
+                                  </Button>
+                                </div>
+                              </div>
+                            </StaggerItem>
+                          );
+                        })}
+                    </StaggerList>
+                  )}
+                </div>
+              </div>
+
+              {/* Right column: profile stats + batches */}
+              <div className="space-y-4">
+                {/* Teaching Stats */}
+                <div className="p-4 rounded-2xl bg-slate-900 border border-slate-800 shadow-sm">
+                  <div className="flex items-center gap-2 mb-3">
+                    <Award className="w-4 h-4 text-purple-400" aria-hidden="true" />
+                    <h2 className="text-sm font-bold text-white">Teaching Stats</h2>
+                  </div>
+                  <div className="space-y-2 text-xs">
+                    <div className="flex justify-between py-1 border-b border-slate-800">
+                      <span className="text-slate-400">Total Questions Curated:</span>
+                      <span className="font-bold text-white">{myQuestions}</span>
+                    </div>
+                    <div className="flex justify-between py-1 border-b border-slate-800">
+                      <span className="text-slate-400">Active Learners:</span>
+                      {/* MERGE (M3 resolved by main, m12 kept): institution.totalStudents is the
+                          SHARED default institution record for an independent teacher — gate on
+                          isLinkedToInstitution and show an honest em dash instead. */}
+                      <span className="font-bold text-emerald-400">
+                        {isLinkedToInstitution
+                          ? `${institution.totalStudents} ${institution.totalStudents === 1 ? 'Student' : 'Students'}`
+                          : '—'}
+                      </span>
+                    </div>
+                    <div className="flex justify-between py-1 border-b border-slate-800">
+                      <span className="text-slate-400">Assigned Institution:</span>
+                      <span className="font-bold text-blue-400">
+                        {isLinkedToInstitution ? institution.name : '—'}
+                      </span>
+                    </div>
+                    <div className="flex justify-between py-1">
+                      <span className="text-slate-400">Student Rating:</span>
+                      <span className="font-bold text-amber-400">
+                        {myReviewCount ? `${myAvgRating.toFixed(1)}★ (${myReviewCount})` : 'New'}
+                      </span>
+                    </div>
                   </div>
                 </div>
-              </AnimatedCard>
-            </StaggerItem>
 
-            <StaggerItem className="md:col-span-2">
-              <AnimatedCard className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-3 h-full">
-                <h2 className="text-xs font-bold text-slate-300 uppercase tracking-wide flex items-center gap-2">
-                  <HelpCircle className="w-4 h-4 text-amber-400" />
-                  <span>Recent Student Doubts Queue</span>
-                </h2>
-                <div className="space-y-2.5">
-                  {openDoubts.length === 0 ? (
+                {/* My Batches — sirf mere naam wale, asli roster se */}
+                <div className="p-4 rounded-2xl bg-slate-900 border border-slate-800 shadow-sm">
+                  <div className="flex items-center justify-between mb-3">
+                    <div className="flex items-center gap-2">
+                      <Users className="w-4 h-4 text-blue-400" aria-hidden="true" />
+                      <h2 className="text-sm font-bold text-white">My Batches</h2>
+                    </div>
+                    <Button variant="ghost" onClick={() => setActiveTab('batches')}>
+                      <span className="text-blue-400">Roster</span>
+                      <ArrowRight className="w-3 h-3" aria-hidden="true" />
+                    </Button>
+                  </div>
+                  {!isLinkedToInstitution ? (
                     <p className="text-xs text-slate-400">
-                      No open doubts right now. New student questions will
-                      appear here.
+                      Independent (no institution) — jab admin aapko campus se
+                      jodega, batches yahan dikhenge.
+                    </p>
+                  ) : myBatches.length === 0 ? (
+                    <p className="text-xs text-slate-400">
+                      {institution.name} ne aapko abhi koi batch assign nahi kiya.
                     </p>
                   ) : (
-                    openDoubts.slice(0, 3).map((ch) => (
-                      <div
-                        key={ch.id}
-                        className="p-3 rounded-lg bg-slate-800/70 border border-slate-700/80 text-xs flex items-start justify-between gap-3"
-                      >
-                        <div className="min-w-0">
-                          <div className="flex items-center gap-2">
-                            <span className="font-bold text-white truncate">
-                              {ch.studentName || ch.title}
+                    <StaggerList className="space-y-2">
+                      {myBatches.slice(0, 4).map((b) => (
+                        <StaggerItem key={b.id}>
+                          <div className="p-2.5 rounded-lg bg-slate-800/70 border border-slate-700/80 flex items-center justify-between gap-2">
+                            <div className="min-w-0">
+                              <p className="text-xs font-bold text-white truncate">{b.name}</p>
+                              <p className="text-[10px] text-slate-400">{b.standardClass} · {b.targetExam}</p>
+                            </div>
+                            <span className="shrink-0 text-[10px] font-mono text-slate-300">
+                              {b.studentCount} student{b.studentCount === 1 ? '' : 's'}
                             </span>
-                            {ch.subject && (
-                              <span className="text-[10px] text-blue-400 font-semibold px-1.5 py-0.5 rounded bg-blue-500/10 shrink-0">
-                                {ch.subject}
-                              </span>
-                            )}
                           </div>
-                          <p className="text-slate-300 mt-1 line-clamp-2">
-                            {ch.lastMessage ||
-                              'New doubt thread — open it to read the question.'}
-                          </p>
-                        </div>
-                        {/* ✨ Animation: spring reply button (hover 1.05 / tap 0.95) */}
-                        <Button variant="primary" className="shrink-0" onClick={() => { setActiveChannelId(ch.id); setCurrentView('doubt-chat'); }}>
-                          Reply
-                        </Button>
-                      </div>
-                    ))
-                  )}
-                  {openDoubts.length > 3 && (
-                    <Button variant="ghost" onClick={() => setActiveTab('doubts')}>
-                      View all {openDoubts.length} open doubts →
-                    </Button>
+                        </StaggerItem>
+                      ))}
+                      {myBatches.length > 4 && (
+                        <p className="text-[10px] text-slate-500">
+                          +{myBatches.length - 4} more — poora roster &ldquo;Roster&rdquo; me.
+                        </p>
+                      )}
+                    </StaggerList>
                   )}
                 </div>
-              </AnimatedCard>
-            </StaggerItem>
-          </StaggerList>
+              </div>
+            </div>
+          </div>
         )}
 
         {/* Tab 2: Create Question Form */}
@@ -2366,8 +2643,19 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                 chapter ke saath publish karo — wahi listing Study, PYQ aur Store sab
                 jagah dikhegi, aur bikri/earning "Meri Books / Bikri" me.
               </span>
-              <Button variant="primary" className="ml-auto" type="button" onClick={() => setCurrentView('ncert' as never)}>
-                Library kholo
+              <Button
+                variant="primary"
+                className="ml-auto"
+                type="button"
+                onClick={() => {
+                  // Sirf Library kholna kaafi nahi tha — publish ka mauka andar
+                  // chhupe toggle ke peeche tha. Intent bhejte hain to publish
+                  // panel khula milega (Book type chuna hua).
+                  setLibraryManageIntent({ contentType: 'Book' });
+                  setCurrentView('ncert' as never);
+                }}
+              >
+                Nayi book publish karo
               </Button>
             </div>
 
