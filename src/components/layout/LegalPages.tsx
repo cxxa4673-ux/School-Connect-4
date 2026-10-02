@@ -1,117 +1,295 @@
-import React from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { useApp } from '../../context/AppContext';
-import { ArrowLeft, ShieldCheck, FileText } from 'lucide-react';
+import {
+  AlertTriangle,
+  ArrowLeft,
+  CheckCircle2,
+  FileText,
+  IndianRupee,
+  Languages,
+  Mail,
+  ShieldCheck,
+} from 'lucide-react';
 import { Button } from '../ui/Button';
+import {
+  LEGAL_CONTACT_EMAIL,
+  LEGAL_LANGS,
+  LEGAL_LANG_STORAGE_KEY,
+  getLegalDoc,
+  type LegalDocId,
+  type LegalLang,
+  type LegalSection,
+} from '../../data/legalContent';
 
 interface LegalProps {
-  kind: 'terms' | 'privacy';
+  kind: LegalDocId;
 }
 
 /**
- * Static Terms of Service and Privacy Policy pages.
- * These give the product basic legal coverage (no TOS / no privacy policy were
- * present before). They reference the real data practices of this app.
+ * Renders one legal page (Privacy, Terms, Contact, Refund) in English or Hindi.
+ *
+ * The copy itself lives in `src/data/legalContent*.ts` — this file only lays it
+ * out, so nobody has to touch JSX to change a sentence, and both languages
+ * always render the same sections in the same order.
+ *
+ * Pages are reachable while signed out too (App.tsx renders them for guests),
+ * which is why the back button falls back to the sign-in screen.
  */
+
+const ICONS: Record<LegalDocId, React.ElementType> = {
+  privacy: ShieldCheck,
+  terms: FileText,
+  contact: Mail,
+  refund: IndianRupee,
+};
+
+/** Shown under the heading to make the four pages easy to tell apart. */
+const KIND_LABEL: Record<LegalDocId, { en: string; hi: string }> = {
+  privacy: { en: 'Privacy', hi: 'गोपनीयता' },
+  terms: { en: 'Terms', hi: 'नियम' },
+  contact: { en: 'Support', hi: 'सहायता' },
+  refund: { en: 'Refunds', hi: 'रिफंड' },
+};
+
+function readStoredLang(): LegalLang {
+  try {
+    const raw = localStorage.getItem(LEGAL_LANG_STORAGE_KEY);
+    if (raw === 'hi' || raw === 'en') return raw;
+  } catch {
+    /* private mode / storage disabled — fall back to English */
+  }
+  return 'en';
+}
+
+const LegalSectionBlock: React.FC<{
+  docId: LegalDocId;
+  section: LegalSection;
+}> = ({ docId, section }) => {
+  const isDisclaimer = section.kind === 'disclaimer';
+  return (
+    <section
+      id={`legal-${docId}-${section.id}`}
+      className={
+        isDisclaimer
+          ? 'scroll-mt-24 rounded-xl border border-amber-500/30 bg-amber-950/20 p-4 sm:p-5'
+          : 'scroll-mt-24 rounded-xl border border-slate-800 bg-slate-900 p-4 sm:p-5'
+      }
+    >
+      <h2
+        className={
+          isDisclaimer
+            ? 'flex items-start gap-2 text-sm font-bold text-amber-200'
+            : 'text-sm font-bold text-white'
+        }
+      >
+        {isDisclaimer && <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" aria-hidden="true" />}
+        {section.h}
+      </h2>
+
+      {section.p?.map((para, i) => (
+        <p key={i} className="mt-2 text-xs leading-relaxed text-slate-300">
+          {para}
+        </p>
+      ))}
+
+      {section.b && (
+        <ul className="mt-2 space-y-1.5">
+          {section.b.map((item, i) => (
+            <li key={i} className="flex gap-2 text-xs leading-relaxed text-slate-300">
+              <CheckCircle2
+                className={
+                  isDisclaimer
+                    ? 'mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-400'
+                    : 'mt-0.5 h-3.5 w-3.5 shrink-0 text-blue-400'
+                }
+                aria-hidden="true"
+              />
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+
+      {section.note && (
+        <p
+          className={
+            isDisclaimer
+              ? 'mt-3 rounded-lg border border-amber-500/20 bg-amber-950/30 p-2.5 text-xs leading-relaxed text-amber-100'
+              : 'mt-3 rounded-lg border border-blue-500/20 bg-blue-950/30 p-2.5 text-xs leading-relaxed text-blue-100'
+          }
+        >
+          {section.note}
+        </p>
+      )}
+    </section>
+  );
+};
+
 export const LegalPage: React.FC<LegalProps> = ({ kind }) => {
   const { setCurrentView, isAuthenticated, currentUser } = useApp();
-  const isTerms = kind === 'terms';
+  const [lang, setLang] = useState<LegalLang>(readStoredLang);
 
-  const back = () => setCurrentView(!isAuthenticated ? 'dashboard' : currentUser.role === 'parent' ? 'parent-mirror' : currentUser.role === 'teacher' ? 'teacher-portal' : currentUser.role === 'institution_admin' ? 'institution-portal' : 'dashboard');
+  const doc = useMemo(() => getLegalDoc(kind, lang), [kind, lang]);
+  const Icon = ICONS[kind];
 
-  const heading = isTerms ? 'Terms of Service' : 'Privacy Policy';
-  const blurb = isTerms
-    ? 'Please read these terms carefully. By using School-Connect you agree to the following.'
-    : 'Your privacy matters. This page explains what data we collect and how we handle it.';
+  // Changing the page should start at the top — the previous page may have been
+  // scrolled halfway down when the next one opens.
+  useEffect(() => {
+    try {
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    } catch {
+      /* ignore — jsdom and very old browsers */
+    }
+  }, [kind]);
 
-  const sections: { title: string; body: string }[] = isTerms
-    ? [
-        {
-          title: '1. Acceptance of Terms',
-          body: 'By accessing or using School-Connect, you agree to be bound by these Terms of Service. If you do not agree, please do not use the platform.',
-        },
-        {
-          title: '2. Accounts & Eligibility',
-          body: 'You must provide accurate information when creating an account. Accounts are for personal, non-commercial educational use in preparing for exams.',
-        },
-        {
-          title: '3. User Content',
-          body: 'You retain ownership of content you create (e.g. questions, tests, notes). You grant School-Connect a license to host and display this content to enable the platform.',
-        },
-        {
-          title: '4. Acceptable Use',
-          body: 'You agree not to misuse the platform, attempt to access other users’ data, bypass security, or upload unlawful content.',
-        },
-        {
-          title: '5. AI-Generated Guidance',
-          body: 'AI mentor responses are guidance only and should be reviewed against official curricula and teachers. School-Connect is not liable for exam outcomes.',
-        },
-        {
-          title: '6. Termination',
-          body: 'We may suspend or terminate accounts that violate these terms. You may stop using the service at any time and request deletion of your data.',
-        },
-      ]
-    : [
-        {
-          title: '1. Information We Collect',
-          body: 'Account details (name, email, role), your school-connect ID, and the educational data you generate: test attempts, bookmarks, daily goals, syllabus progress, and chat messages.',
-        },
-        {
-          title: '2. How We Use It',
-          body: 'To provide the platform’s features — running mock tests, generating AI weakness analysis and revision plans, and enabling parent/teacher/institution views.',
-        },
-        {
-          title: '3. Data Storage & Security',
-          body: 'Data is stored on our secured backend with row-level access control, so only you and the people you link (family, teachers, institution) can see it. We never store your password in plain text.',
-        },
-        {
-          title: '4. Sharing',
-          body: 'We do not sell your personal data. Limited data is shared within a linked family/institution so parents, teachers, and admins can view relevant progress.',
-        },
-        {
-          title: '5. Your Rights',
-          body: 'You can access, correct, or delete your data. Use the delete-account flow or contact us to exercise these rights.',
-        },
-        {
-          title: '6. Cookies & Local Storage',
-          body: 'We use browser local storage to keep you signed in and to cache data. You can clear it at any time in your browser settings.',
-        },
-      ];
+  const chooseLang = (next: LegalLang) => {
+    setLang(next);
+    try {
+      localStorage.setItem(LEGAL_LANG_STORAGE_KEY, next);
+    } catch {
+      /* storage disabled — the choice simply does not persist */
+    }
+  };
+
+  const back = () =>
+    setCurrentView(
+      !isAuthenticated || !currentUser
+        ? 'dashboard'
+        : currentUser.role === 'parent'
+        ? 'parent-mirror'
+        : currentUser.role === 'teacher'
+        ? 'teacher-portal'
+        : currentUser.role === 'institution_admin'
+        ? 'institution-portal'
+        : 'dashboard'
+    );
+
+  const contentsLabel = lang === 'hi' ? 'इस page में क्या है' : 'On this page';
+  const updatedLabel = lang === 'hi' ? 'आखिरी बार अपडेट' : 'Last updated';
+  const contactLabel = lang === 'hi' ? 'कोई सवाल? हमें लिखें' : 'Questions? Write to us';
+  const toggleLabel = lang === 'hi' ? 'भाषा' : 'Language';
+  const backLabel =
+    lang === 'hi'
+      ? isAuthenticated
+        ? 'Dashboard पर वापस'
+        : 'Sign in पर वापस'
+      : isAuthenticated
+      ? 'Back to dashboard'
+      : 'Back to sign in';
 
   return (
-    <div className="max-w-3xl mx-auto space-y-6 pb-10">
-      <Button variant="ghost"
-        onClick={back}
-        className="flex items-center gap-2 text-xs text-slate-400 hover:text-white transition"
-      >
-        <ArrowLeft className="w-4 h-4" /> {isAuthenticated ? 'Back to dashboard' : 'Back to sign in'}
+    <div className="mx-auto max-w-3xl space-y-5 pb-12">
+      <Button variant="ghost" onClick={back} className="flex items-center gap-2 text-xs text-slate-400 transition hover:text-white">
+        <ArrowLeft className="h-4 w-4" aria-hidden="true" /> {backLabel}
       </Button>
 
-      <div className="flex items-center gap-3">
-        <div className="w-11 h-11 rounded-xl bg-blue-600/20 border border-blue-500/30 flex items-center justify-center">
-          {isTerms ? <FileText className="w-6 h-6 text-blue-400" /> : <ShieldCheck className="w-6 h-6 text-blue-400" />}
+      {/* Header ------------------------------------------------------------ */}
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div className="flex items-center gap-3">
+          <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-blue-500/30 bg-blue-600/20">
+            <Icon className="h-6 w-6 text-blue-400" aria-hidden="true" />
+          </div>
+          <div>
+            <h1 className="text-xl font-bold text-white">{doc.title}</h1>
+            <p className="text-xs text-slate-400">
+              School-Connect · {KIND_LABEL[kind][lang]}
+            </p>
+          </div>
         </div>
-        <div>
-          <h1 className="text-xl font-bold text-white">{heading}</h1>
-          <p className="text-xs text-slate-400">School-Connect</p>
+
+        {/* Language toggle: English | हिंदी. Uses the shared Button primitive
+            (stateful for the selected tab) — the button-vocabulary ratchet
+            forbids raw <button> outside the ui primitives. */}
+        <div role="group" aria-label={toggleLabel} className="flex items-center gap-1">
+          <Languages className="h-3.5 w-3.5 text-slate-500" aria-hidden="true" />
+          {LEGAL_LANGS.map((option) => {
+            const active = option.id === lang;
+            return (
+              <Button
+                key={option.id}
+                variant={active ? 'primary' : 'ghost'}
+                size="sm"
+                stateful={active}
+                onClick={() => chooseLang(option.id)}
+                aria-pressed={active}
+                aria-label={option.aria}
+              >
+                {option.label}
+              </Button>
+            );
+          })}
         </div>
       </div>
 
-      <div className="p-4 rounded-xl bg-blue-600/10 border border-blue-500/20 text-blue-200 text-xs">
-        {blurb}
+      {/* Tagline + intro ---------------------------------------------------- */}
+      <div className="rounded-xl border border-blue-500/20 bg-blue-600/10 p-4">
+        <p className="text-xs font-semibold text-blue-200">{doc.tagline}</p>
+        {doc.intro && <p className="mt-1.5 text-xs leading-relaxed text-blue-100/80">{doc.intro}</p>}
       </div>
 
-      <div className="space-y-4">
-        {sections.map((s) => (
-          <section key={s.title} className="p-4 rounded-xl bg-slate-900 border border-slate-800">
-            <h2 className="text-sm font-bold text-white">{s.title}</h2>
-            <p className="text-xs text-slate-400 mt-1.5 leading-relaxed">{s.body}</p>
-          </section>
+      {/* Contact page: make the one support address impossible to miss. ------- */}
+      {kind === 'contact' && (
+        <div className="rounded-xl border border-blue-500/20 bg-blue-600/10 p-4">
+          <p className="text-xs font-semibold uppercase tracking-wide text-blue-300">
+            {lang === 'hi' ? 'Support email' : 'Support email'}
+          </p>
+          <a
+            href={`mailto:${LEGAL_CONTACT_EMAIL}`}
+            className="mt-1 inline-block break-all text-lg font-bold text-white underline decoration-blue-500/40 underline-offset-4 transition hover:text-blue-200"
+          >
+            {LEGAL_CONTACT_EMAIL}
+          </a>
+          <p className="mt-1.5 text-xs leading-relaxed text-blue-100/80">
+            {lang === 'hi'
+              ? 'नीचे दिए subject line चुनें, ताकि आपका message सही team तक जल्दी पहुँचे।'
+              : 'Use one of the subject lines below so your message reaches the right team quickly.'}
+          </p>
+        </div>
+      )}
+
+      {/* Contents ----------------------------------------------------------- */}
+      <nav aria-label={contentsLabel} className="rounded-xl border border-slate-800 bg-slate-900/60 p-4">
+        <h2 className="text-xs font-bold uppercase tracking-wide text-slate-400">{contentsLabel}</h2>
+        <ul className="mt-2 grid gap-1.5 sm:grid-cols-2">
+          {doc.sections.map((section) => (
+            <li key={section.id}>
+              <a
+                href={`#legal-${doc.id}-${section.id}`}
+                className={
+                  section.kind === 'disclaimer'
+                    ? 'text-xs text-amber-300/90 transition hover:text-amber-200'
+                    : 'text-xs text-slate-400 transition hover:text-blue-300'
+                }
+              >
+                {section.h}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      {/* Sections ----------------------------------------------------------- */}
+      <div className="space-y-3">
+        {doc.sections.map((section) => (
+          <LegalSectionBlock key={section.id} docId={doc.id} section={section} />
         ))}
       </div>
 
-      <p className="text-[11px] text-slate-500 text-center">
-        Last updated: <time dateTime="2026-09-09">September 9, 2026</time> · School-Connect
-      </p>
+      {/* Footer ------------------------------------------------------------- */}
+      <div className="rounded-xl border border-slate-800 bg-slate-900 p-4 text-center">
+        <p className="text-[11px] text-slate-400">
+          {updatedLabel}: <time dateTime={doc.updatedISO}>{doc.updatedLabel}</time> · School-Connect
+        </p>
+        <p className="mt-1.5 text-[11px] text-slate-400">
+          {contactLabel}{' '}
+          <a
+            href={`mailto:${LEGAL_CONTACT_EMAIL}`}
+            className="font-semibold text-blue-300 underline decoration-blue-500/40 underline-offset-2 transition hover:text-blue-200"
+          >
+            {LEGAL_CONTACT_EMAIL}
+          </a>
+        </p>
+      </div>
     </div>
   );
 };

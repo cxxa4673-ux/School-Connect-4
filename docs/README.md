@@ -17,6 +17,13 @@ When a report and the code disagree, the code wins.
 | [DEPLOY_CHECKLIST.md](DEPLOY_CHECKLIST.md) | Production go-live checklist |
 | [../SECURITY.md](../SECURITY.md) | Threat model and rules that must not be weakened |
 
+## Legal, privacy & support pages
+
+| Doc | What it covers |
+| --- | --- |
+| [legal/README.md](legal/README.md) | The four public pages (Privacy, Terms, Contact & Support, Refund), how the bilingual content is structured, and the rules the copy must follow |
+| [legal/privacy-policy.md](legal/privacy-policy.md) · [legal/terms-and-conditions.md](legal/terms-and-conditions.md) · [legal/contact-and-support.md](legal/contact-and-support.md) · [legal/refund-and-cancellation.md](legal/refund-and-cancellation.md) | Generated Markdown copies (English + हिंदी) of `src/data/legalContent*.ts` — regenerate with `npm run legal:export` |
+
 ## Auth & login
 
 | Doc | What it covers |

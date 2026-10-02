@@ -746,6 +746,9 @@ const DEFAULT: PublicLandingContent = {
     { href: '/?view=test-series', label: 'CBT mock tests', note: 'NTA-standard full papers with chapter-level analysis.' },
     { href: '/?view=institutes', label: 'Institute directory', note: 'Browse verified coaching institutes and schools.' },
     { href: '/?view=privacy', label: 'Privacy Policy', note: 'What data is stored and how it is used.' },
+    { href: '/?view=tos', label: 'Terms and Conditions', note: 'The rules for using School-Connect, in plain language.' },
+    { href: '/?view=contact', label: 'Contact and Support', note: 'One support email, and what to write for each kind of issue.' },
+    { href: '/?view=refund', label: 'Refund and Cancellation Policy', note: 'When a Book Store purchase can and cannot be refunded.' },
   ],
   externalLinks: [
     { href: 'https://www.nta.ac.in/', label: 'National Testing Agency', note: 'Official JEE Main, NEET UG and CUET UG information.' },

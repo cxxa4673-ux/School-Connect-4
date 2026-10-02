@@ -24,7 +24,8 @@ import type { UserRole } from '../types';
 export const ALL_APP_VIEWS = [
   'dashboard', 'study', 'revise', 'pyq', 'test-series', 'cbt-engine', 'cbt-live',
   'test-result', 'ncert', 'syllabus', 'doubt-chat', 'chat', 'history', 'bookmarks',
-  'daily-goals', 'tos', 'privacy', 'parent-mirror', 'parent-reports', 'parent-link',
+  'daily-goals', 'tos', 'privacy', 'contact', 'refund',
+  'parent-mirror', 'parent-reports', 'parent-link',
   'parent-tests', 'teacher-portal', 'teacher-batches', 'teacher-create-question',
   'teacher-create-test', 'teacher-doubts', 'teacher-marketplace',
   'institution-portal', 'institution-batches', 'institution-students',
@@ -79,7 +80,7 @@ const STUDENT_ONLY: AppView[] = [
 ];
 const TEST_VIEWS: AppView[] = ['test-series', 'history', 'test-result', 'cbt-engine', 'cbt-live'];
 const SOCIAL_VIEWS: AppView[] = ['doubt-chat', 'chat', 'forum'];
-const LEGAL_VIEWS: AppView[] = ['tos', 'privacy'];
+const LEGAL_VIEWS: AppView[] = ['tos', 'privacy', 'contact', 'refund'];
 /**
  * Shared tools that every role's sidebar actually offers.
  *

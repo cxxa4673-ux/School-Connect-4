@@ -61,6 +61,7 @@ const DEVICE_WIDE: Record<string, string> = {
   sc_currentAttempt: 'in-progress attempt on this device, cleared on sign-out',
   sc_activeChannelId: 'last opened chat channel, cleared on sign-out',
   sc_currentExam: 'selected exam, cleared on sign-out',
+  sc_legal_lang: 'which language (English/हिंदी) the legal pages were last read in — a device reading preference, no personal data',
 };
 
 /**

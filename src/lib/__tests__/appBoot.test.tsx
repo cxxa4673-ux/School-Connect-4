@@ -121,14 +121,31 @@ describe('App boot (real session, real providers)', () => {
     });
     await waitFor(() => expect(document.body.textContent).toMatch(/Sign in|Log in|Welcome/i), { timeout: 12000 });
     expect(document.body.textContent).not.toMatch(/Bookmark Queue/i);
+
+    // The footer under the sign-in card carries ALL FOUR legal pages, each in a
+    // new tab (the sidebar lists the same four, so the two must not drift).
+    const legalLinks = ['tos', 'privacy', 'contact', 'refund'].map((view) =>
+      document.querySelector(`a[href="?view=${view}"]`)
+    );
+    legalLinks.forEach((link, i) => {
+      expect(link, `sign-in footer is missing the ?view=${['tos', 'privacy', 'contact', 'refund'][i]} link`).toBeTruthy();
+      expect(link?.getAttribute('target')).toBe('_blank');
+    });
   }, 25000);
-  it.each([['privacy', 'Privacy Policy'], ['tos', 'Terms of Service']])('opens public %s without authentication', async (view, title) => {
+  // Four public legal pages, reachable without an account (the sign-in screen
+  // links to all of them). `contact` and `refund` were added 2026-10-02.
+  it.each([
+    ['privacy', 'Privacy Policy'],
+    ['tos', 'Terms and Conditions'],
+    ['contact', 'Contact Us and Support'],
+    ['refund', 'Refund and Cancellation Policy'],
+  ])('opens public %s without authentication', async (view, title) => {
     go(view);
     const App = (await import('../../App')).default;
     await act(async () => { render(<ThemeProvider><App /></ThemeProvider>); });
     await waitFor(() => expect(screen.getByRole('heading', {name:title})).toBeTruthy(), {timeout:12000});
     expect(screen.getByRole('button', {name:'Back to sign in'})).toBeTruthy();
-    expect(document.querySelector('time')?.getAttribute('datetime')).toBe('2026-09-09');
+    expect(document.querySelector('time')?.getAttribute('datetime')).toBe('2026-10-02');
   }, 25000);
 
 });
