@@ -15,24 +15,172 @@
    "text": "Physical Education: Team Games and Rules (Health & PE) - padho, samjho, karo."
   },
   {
-   "type": "p",
-   "text": "Khel ke prakar - invasion, net, striking, target."
+   "type": "h2",
+   "text": "1. Khel ke prakar - chaar parivaar",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Cricket, hockey, football ke main rules."
+   "text": "Duniya ke saare khel ko chaar got me baant sakte hain. Invasion games me ek team doosre ke ilaake me jaakar goal/point karti hai - football, hockey, basketball. Net/wall games me ball ya shuttle net ke upar se aage-peechhe jaati hai - volleyball, badminton, tennis. Striking/fielding games me ek team maarti hai aur doosri field karti hai - cricket, rounders, baseball. Target games me nishana lagaana hota hai - archery, goli, bocce.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Khel",
+    "Parivaar",
+    "Kitne khiladi (ek team)",
+    "Scoring"
+   ],
+   "rows": [
+    [
+     "Football",
+     "Invasion",
+     "11",
+     "Goal - 1 point"
+    ],
+    [
+     "Hockey",
+     "Invasion",
+     "11",
+     "Field goal 1, penalty corner bhi 1"
+    ],
+    [
+     "Basketball",
+     "Invasion",
+     "5",
+     "Basket 2 ya 3, free throw 1"
+    ],
+    [
+     "Volleyball",
+     "Net",
+     "6",
+     "Rally point - 25 ka set"
+    ],
+    [
+     "Cricket",
+     "Striking/fielding",
+     "11",
+     "Run aur wicket"
+    ],
+    [
+     "Kabaddi",
+     "Invasion (tag)",
+     "7",
+     "Touch/kanth par point"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Niyam, rotation aur fair play",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Volleyball aur basketball me rotation aur scoring."
+   "text": "Har khel me niyam ka apna kaam hai: cricket me ek over me 6 ball, LBW ka niyam aur wicket ke prakar (bowled, caught, run out, stumped); hockey me 15 minute ke chauka hote hain aur penalty corner/corner ka tay tarika; football me 90 minute (45-45), offsides aur penalty kick. Niyam bina khel sirf bheed ban jaati hai - isliye umpire/referee ka faisla hamesha maanna, chahe ghalat lage.",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Fair play aur sportsmanship."
+   "text": "Volleyball aur basketball me rotation ka apna niyam hai: volleyball me point ke baad team ghoomti hai (clock-wise), taaki har khiladi sab jagah khele; basketball me dribble karte waqt 2 kadam se zyada nahi, aur 24 second ke andar shot lena zaroori hai. Team game ka asli sabak fair play hai - bina umpire ki aankh ka faayda uthaana (cheating) jeet nahi, haar hai.",
+   "deep": true
   },
   {
-   "type": "p",
-   "text": "Umpire/referee ka samman karna."
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Ek team football match ke aakhri 10 minute me 0-1 se peeche hai. Coach kya karega aur team ko kaun se niyam dhyan me rakhne hain?",
+     ""
+    ],
+    [
+     "(1) Pehle surakshit rakhne ke liye defenders ko samjhao - sab aage na jayein, warna counter attack.",
+     ""
+    ],
+    [
+     "(2) Ek striker aur ek winger aage bhejo, ball jaldi aage pass karo - lambi cross se pressure banao.",
+     ""
+    ],
+    [
+     "(3) Niyam yaad rakho: goal kick aur throw-in ka sahi tarika, offsides ki line, aur penalty area me foul na karein.",
+     ""
+    ],
+    [
+     "(4) Har free kick par samay barbaad na karo - 30 second me set ho kar khelo.",
+     ""
+    ],
+    [
+     "(5) Goal ho jaaye to turant jashn nahi, ball wapas center me - samay bacha hai.",
+     ""
+    ],
+    [
+     "(6) Aakhir tak sportsmanship - umpire ka faisla maano, rival ka apmaan nahi.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: jeetne ke liye niyam todna ya umpire se jhagda karna - isse team par badnaam aur penalty aati hai. Doosri galti: sirf star player par bharosa - team game me sabka role hota hai. Teesri galti: warm-up aur stretching chhod kar seedha match khelna - chot lagne ka khatra."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: chaar parivaar - invasion, net/wall, striking/fielding, target. Fair play ke teen sutra: niyam maano, umpire ka samman karo, rival team ko bhi khiladi maano."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Volleyball ke parivaar ka naam aur team size?   (Uttar: Net/wall game, 6 khiladi.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Fair play ka ek sutra likho.   (Uttar: Umpire ka faisla bina bahas maanna.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Court Banao",
+   "text": "Kisi ek khel (volleyball ya basketball) ka court kaagaz par naapo ke saath banao - net ki lambaai, baseline, centre line, aur ek-ek hisse ka naam likho.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Khel ke prakar - invasion, net, striking, target.",
+    "Cricket, hockey, football ke main rules.",
+    "Volleyball aur basketball me rotation aur scoring.",
+    "Fair play aur sportsmanship.",
+    "Umpire/referee ka samman karna."
+   ],
+   "deep": true
   },
   {
    "type": "table",
@@ -223,6 +371,45 @@
        "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
       }
      ]
+    },
+    {
+     "name": "Abhyas (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Invasion game kya hota hai? Do udaharan do.",
+       "a": "Doosri team ke ilaake me jaakar goal karne wala khel - football, hockey."
+      },
+      {
+       "q": "Cricket me ek over me kitni ball hoti hain?",
+       "a": "6 ball."
+      },
+      {
+       "q": "Football ka samay likho.",
+       "a": "90 minute - 45-45 minute ke do half."
+      },
+      {
+       "q": "Volleyball me rotation kaise hoti hai?",
+       "a": "Point ke baad team clock-wise ghoomti hai."
+      },
+      {
+       "q": "Basketball me 24 second ka niyam kya hai?",
+       "a": "Itne samay me shot lena zaroori."
+      },
+      {
+       "q": "Wicket nikalne ke teen prakar likho.",
+       "a": "Bowled, caught, run out."
+      },
+      {
+       "q": "Sportsmanship ka matlab kya hai?",
+       "a": "Jeet me vinamr, haar me shaant, niyam ka samman."
+      },
+      {
+       "q": "Hockey me 15 minute ka niyam kya hai?",
+       "a": "Ek chauka (quarter) 15 minute ka hota hai - chaar chauke."
+      }
+     ],
+     "deep": true
     }
    ],
    "tag": "board-enriched"
@@ -233,5 +420,14 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
   }
- ]
+ ],
+ "deep_points": [
+  "Khel ke prakar - invasion, net, striking, target.",
+  "Cricket, hockey, football ke main rules.",
+  "Volleyball aur basketball me rotation aur scoring.",
+  "Fair play aur sportsmanship.",
+  "Umpire/referee ka samman karna."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

@@ -15,24 +15,187 @@
    "text": "Web Basics: HTML and Web Design (Information Technology) - padho, samjho, karo."
   },
   {
-   "type": "p",
-   "text": "HTML web page likhne ki bhasha hai."
+   "type": "h2",
+   "text": "1. Web page kaise banta hai - HTML ki bhasha",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Tags - <h1>, <p>, <img>, <a>."
+   "text": "Website ek aisi jagah hai jahan pages internet par padhe jaate hain, aur har page ki bhasha HTML (HyperText Markup Language) hai. HTML ek \"markup\" bhasha hai - isme calculation nahi hoti, sirf yeh batate hain ki kaunsa hissa heading hai, kaunsa anuched, kahan image, kahan link. Browser HTML ko padhkar sundar page bana deta hai.",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Structure - html, head, body."
+   "text": "HTML me likhai \"tag\" ke andar hoti hai: <h1>Mera School</h1>. Tag aksar jode me hote hain - khulne wala <h1> aur band karne wala </h1>. Jo text in dono ke beech likha hai, usi par asar padta hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Tag",
+    "Kaam",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "<h1>",
+     "Sabse bada shirshak",
+     "<h1>Mera School</h1>"
+    ],
+    [
+     "<h2>",
+     "Chhota up-shirshak",
+     "<h2>Meri Class</h2>"
+    ],
+    [
+     "<p>",
+     "Anuched",
+     "<p>Main class 9 me padhta hoon.</p>"
+    ],
+    [
+     "<img>",
+     "Photo lagana",
+     "<img src=\"school.jpg\">"
+    ],
+    [
+     "<a>",
+     "Link banana",
+     "<a href=\"page2.html\">Aage</a>"
+    ],
+    [
+     "<ul><li>",
+     "Bullet list",
+     "<ul><li>Padhai</li></ul>"
+    ],
+    [
+     "<br>",
+     "Nayi line",
+     "Padhai<br>Khel"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Page ka dhancha aur pehla page",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Link <a href=\"...\"> se banta hai."
+   "text": "Har page ka ek tay dhancha hota hai: <html> ke andar <head> aur <body>. <head> me page ka title aur jaankari rehti hai - woh hissa screen par nahi dikhta. <body> me woh sab likha jaata hai jo dikhna chahiye: heading, anuched, image aur link. Website ka pehla page hamesha index.html hota hai - browser sabse pehle yahi file kholta hai.",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Website ka pehla page index.html hota hai."
+   "text": "Link do prakar ke hote hain: bhitari link (usi website ke doosre page par, jaise page2.html) aur bahari link (doosri website par, poora pata likhna padta hai - https://...). Image ke saath alt likhna zaroori hai: agar photo na khule to uski jagah woh likhaai dikhti hai, aur screen-reader se padhne wale ko bhi kaam aata hai.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Apne bare me ek page banao jisme shirshak, ek anuched, ek list aur ek link ho - poora code likho.",
+     ""
+    ],
+    [
+     "(1) Pehli line: <html> - page shuru.",
+     ""
+    ],
+    [
+     "(2) Uske andar <head><title>Mera Parichay</title></head> - tab par naam dikhega.",
+     ""
+    ],
+    [
+     "(3) Phir <body> kholo.",
+     ""
+    ],
+    [
+     "(4) <h1>Mera Parichay</h1> - bada shirshak.",
+     ""
+    ],
+    [
+     "(5) <p>Main class 9 ka student hoon...</p> - anuched.",
+     ""
+    ],
+    [
+     "(6) <ul><li>Khel</li><li>Sangeet</li></ul> - list.",
+     ""
+    ],
+    [
+     "(7) <a href=\"https://ncert.nic.in\">NCERT ki site</a> - link.",
+     ""
+    ],
+    [
+     "(8) Aakhir me </body> aur </html> band karo.",
+     ""
+    ],
+    [
+     "(9) File ko index.html naam se save karke browser me kholo.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: band karne wala tag bhool jaana (<h1> likhna par </h1> nahi) - phir poora page bada dikhta hai. Doosri galti: file ka naam Index.HTML ya index.txt rakhna; naam index.html hi chahiye. Teesri galti: link me sirf \"www.site.com\" likhna - bahari link me https:// lagana zaroori hai, warna browser usko apni file samajh sakta hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: HTML me teen cheezein hamesha yaad rakho - tag jode me, head me jaankari, body me dikhne wala saaman. Aur pehli file ka naam index.html."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "HTML ka poora naam kya hai?   (Uttar: HyperText Markup Language.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Page ka title kaunse tag me likha jaata hai?   (Uttar: <title> - aur woh <head> ke andar rehta hai.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Apna page banao",
+   "text": "Notepad me apne school ka ek page likho - heading, anuched, 3 bullet, ek image aur ek link; index.html naam se save karke browser me kholo aur doston ko dikhao.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "HTML web page likhne ki bhasha hai.",
+    "Tags - <h1>, <p>, <img>, <a>.",
+    "Structure - html, head, body.",
+    "Link <a href=\"...\"> se banta hai.",
+    "Website ka pehla page index.html hota hai."
+   ],
+   "deep": true
   },
   {
    "type": "table",
@@ -203,6 +366,45 @@
        "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
       }
      ]
+    },
+    {
+     "name": "Abhyas (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "HTML kya hai?",
+       "a": "Web page likhne ki markup bhasha - jaankari ko tag me dhaalti hai."
+      },
+      {
+       "q": "Tag ke khulne aur band hone ka udaharan likho.",
+       "a": "<p>namaste</p> - beech ka text anuched banta hai."
+      },
+      {
+       "q": "head aur body me farak batao.",
+       "a": "head me title/jaankari (dikhta nahi); body me dikhne wala saaman."
+      },
+      {
+       "q": "Link ka tag likho.",
+       "a": "<a href=\"page2.html\">Aage chalo</a>"
+      },
+      {
+       "q": "Image ka tag aur usme zaroori gun likho.",
+       "a": "<img src=\"photo.jpg\" alt=\"school\">"
+      },
+      {
+       "q": "index.html naam kyun khaas hai?",
+       "a": "Browser website ka pehla page isi naam se kholta hai."
+      },
+      {
+       "q": "alt text kyun lagate hain?",
+       "a": "Image na khule to likhaai dikhti hai; screen-reader bhi padh leta hai."
+      },
+      {
+       "q": "List ke do tag likho.",
+       "a": "<ul> bullet list aur <li> list ka item."
+      }
+     ],
+     "deep": true
     }
    ],
    "tag": "board-enriched"
@@ -213,5 +415,14 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
   }
- ]
+ ],
+ "deep_points": [
+  "HTML web page likhne ki bhasha hai.",
+  "Tags - <h1>, <p>, <img>, <a>.",
+  "Structure - html, head, body.",
+  "Link <a href=\"...\"> se banta hai.",
+  "Website ka pehla page index.html hota hai."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

@@ -15,24 +15,169 @@
    "text": "Art: Drawing from Observation (Art Education) - padho, samjho, karo."
   },
   {
-   "type": "p",
-   "text": "Observation - aankh se dekh kar banana."
+   "type": "h2",
+   "text": "1. Dekhkar banana - observation ka hunar",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Negative space - khaali jagah bhi zaroori."
+   "text": "Drawing do tarah ki hoti hai: yaad se (imagination) aur dekhkar (observation). Dekhkar banane me aankh pehli pencil hi hoti hai - pehle 2 minute sirf dekho: ang ka jhukav, kaun sa hissa chhota-bada, roshni kahan se aa rahi hai. Phir pencil uthao. Jo bachcha \"jo dikhta hai wahi banata hai, jo yaad hai woh nahi\" - uski drawing vaastavik dikhti hai.",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Anupat (proportion) naapo aur banao."
+   "text": "Shuruaat hamesha halki lines se karo: pehle poora aakar (outline) hawa me, phir bade hisse, phir chhoti detail. Ek hi baar me gehra nahi karna - dark lines baad me aati hain, kyunki galti sudhaarne ke liye halki line zaroori hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Abhyas",
+    "Samay",
+    "Kya seekhate hain"
+   ],
+   "rows": [
+    [
+     "Gesture drawing",
+     "30 second se 2 minute",
+     "Chalne-daudne ki chaal (movement)"
+    ],
+    [
+     "Blind contour",
+     "5 minute",
+     "Bina kaagaz dekhe sirf kinara dekhna"
+    ],
+    [
+     "Proportion study",
+     "10-15 minute",
+     "Kis hisse ka kitna naap"
+    ],
+    [
+     "Shading study",
+     "20 minute",
+     "Roshni aur parchhaayi"
+    ],
+    [
+     "Still life",
+     "30 minute",
+     "Ek jagah rakhi cheezon ka poora banao"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Negative space, anupat aur roshni",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Gesture drawing - 30 second ki tez sketch."
+   "text": "Negative space woh khaali jagah hai jo cheez ke aas-paas bachti hai - jaise kursi ke pairon ke beech ka khaali hissa. Naubadiyan drawing me aksar hum cheez par dhyan dete hain, aur wahi khaali jagah ka ghalat naap poori tasveer bigaad deta hai. Isliye ek accha tarika hai: khaali jagah ko dekho aur banao, cheez khud apne aap ban jaayegi.",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Roz sketchbook me 1 sketch - aadat banao."
+   "text": "Anupat (proportion) naapne ka aasan tarika pencil trick hai: pencil ko haath me seedha pakdo, uski nok se patthe tak ke tukde ko naapo, aur wahi tukda baar-baar gino - \"sir do naap, dhad teen naap\". Roshni ke liye teen cheezein dekhni hoti hain: ujala hissa (highlight), beech ka (mid-tone) aur sabse gehra (shadow). Sabse gehra hissa aankh me ek safed nishkul (white dot) chhodne se drawing jaan se bhar jaati hai.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Ghadi (table clock) dekhi nahi girne wali - usko dekhkar banane ka poora tarika likho.",
+     ""
+    ],
+    [
+     "(1) Pehle 1 minute sirf dekho: woh gol hai, beech me chhote haath, aur neeche pair.",
+     ""
+    ],
+    [
+     "(2) Halke pencil se poora gol aakar banao - halka kyunki pehla naap galat ho sakta hai.",
+     ""
+    ],
+    [
+     "(3) Beech ka bindu dhoondho aur usse dono haath ka naap nikaalo.",
+     ""
+    ],
+    [
+     "(4) Pencil se check karo: gol ka diameter kitne naap, aur haath uska kitna hissa.",
+     ""
+    ],
+    [
+     "(5) Ab detail - ank, number.",
+     ""
+    ],
+    [
+     "(6) Sabse aakhir me shading: roshni ki dishaa dekhkar ek taraf halka aur doosri taraf gehra.",
+     ""
+    ],
+    [
+     "(7) Aakhir me negative space jaancho - clock ke aas-paas ki khaali jagah ka aakar sahi hai ya nahi.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: pehli line hi gehri (dark) laga dena - phir galti mitaana mushkil ho jaata hai. Doosri galti: aankh se dekhe bina yaad se banaate jaana (symbol drawing) - har cheez ko \"jaisa lagta hai\" nahi, \"jaisa hai\" banana seekho. Teesri galti: kaagaz ke kinare tak naapo; drawing ko beech me rakhne se naap aasan hota hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: dekho 2 minute, banao 2 minute. Halki line - bada aakar - chhoti detail - phir shading. Roz sketchbook me 1 sketch - 30 din me sabki drawing badal jaayegi."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Gesture drawing ka samay kitna hota hai?   (Uttar: 30 second se 2 minute - sirf chaal pakadni hoti hai.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Negative space kya hai?   (Uttar: Cheez ke aas-paas ki khaali jagah - usko sahi banane se cheez bhi sahi banti hai.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "5-din sketch challenge",
+   "text": "Roz 5 minute - 1 din joota, 1 din kursi, 1 din apna haath, 1 din ped ka patta, 1 din paani ki bottle. Har sketch ke neeche tithi aur ek line likho ki kya sudharna hai.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Observation - aankh se dekh kar banana.",
+    "Negative space - khaali jagah bhi zaroori.",
+    "Anupat (proportion) naapo aur banao.",
+    "Gesture drawing - 30 second ki tez sketch.",
+    "Roz sketchbook me 1 sketch - aadat banao."
+   ],
+   "deep": true
   },
   {
    "type": "table",
@@ -199,6 +344,45 @@
        "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
       }
      ]
+    },
+    {
+     "name": "Abhyas (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Observation drawing me pehla kaam kya hota hai?",
+       "a": "Dekhna - 1-2 minute cheez ko dhyan se dekhna, phir banane baithna."
+      },
+      {
+       "q": "Halki line se shuru kyun karte hain?",
+       "a": "Galti sudhaarne ke liye - gehri line baad me."
+      },
+      {
+       "q": "Gesture drawing aur still life me farak batao.",
+       "a": "Gesture me chaal (30 sec-2 min); still life me rakhi cheezon ka poora banao (30 min)."
+      },
+      {
+       "q": "Anupat naapne ki pencil trick likho.",
+       "a": "Pencil ke ek tukde se naapo aur wahi tukda baar-baar gin kar hissa tay karo."
+      },
+      {
+       "q": "Shading ke teen hisse likho.",
+       "a": "Highlight (ujala), mid-tone (beech), shadow (gehra)."
+      },
+      {
+       "q": "Highlight ke saath white dot kyun chhodte hain?",
+       "a": "Aankh ki chamak - drawing jaan se bhar jaati hai."
+      },
+      {
+       "q": "Blind contour kya hota hai?",
+       "a": "Bina kaagaz dekhe sirf kinara dekhkar banana."
+      },
+      {
+       "q": "Roz sketchbook kyun zaroori hai?",
+       "a": "Roz thoda-thoda abhyas se haath aur aankh dono train hote hain."
+      }
+     ],
+     "deep": true
     }
    ],
    "tag": "board-enriched"
@@ -209,5 +393,14 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
   }
- ]
+ ],
+ "deep_points": [
+  "Observation - aankh se dekh kar banana.",
+  "Negative space - khaali jagah bhi zaroori.",
+  "Anupat (proportion) naapo aur banao.",
+  "Gesture drawing - 30 second ki tez sketch.",
+  "Roz sketchbook me 1 sketch - aadat banao."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

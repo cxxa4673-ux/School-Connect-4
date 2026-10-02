@@ -15,24 +15,171 @@
    "text": "Employability Skills: Self-management and Entrepreneurship (Information Technology) - padho, samjho, karo."
   },
   {
-   "type": "p",
-   "text": "Atma-prabandhan - samay aur kaam manage karna."
+   "type": "h2",
+   "text": "1. Atma-prabandhan - apne aap ko chalana",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Lakshya (goal) SMART hona chahiye."
+   "text": "Self-management ka matlab hai apne samay, kaam aur bhaavnaon ko khud chalaana - koi upar wala dekh raha ho ya na ho, phir bhi sahi kaam karna. Iske teen stambh hain: samay-prabandhan (time management), lakshya (goal) aur anushasan (discipline). Ek student jo roz 10 minute pehle baithkar padhai shuru karta hai, woh exam ke din doosron se aage nikal jaata hai - kyunki usne har din thoda-thoda joda.",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Udyamita (entrepreneurship) - naya kaam shuru karna."
+   "text": "Lakshya likhne ka tarika SMART hai: Specific (saaf), Measurable (naapne layak), Achievable (kar sakne layak), Relevant (kaam ka) aur Time-bound (samay se bandha). \"Mujhe maths me achha hona hai\" SMART nahi hai; \"Main 30 November tak maths me 10 sawal roz hal karunga aur next test me 75+ marks laaunga\" SMART hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Matlab",
+    "Kamzor lakshya",
+    "SMART lakshya"
+   ],
+   "rows": [
+    [
+     "S",
+     "Specific - saaf",
+     "Padhai karni hai",
+     "Maths me 10 sawal roz"
+    ],
+    [
+     "M",
+     "Measurable - naapne layak",
+     "Achha karna hai",
+     "Test me 75+ marks"
+    ],
+    [
+     "A",
+     "Achievable - mumkin",
+     "Poore saal me topper banna",
+     "Har hafte 70 sawal"
+    ],
+    [
+     "R",
+     "Relevant - kaam ka",
+     "Sab kuch karunga",
+     "Board wale 4 chapter pehle"
+    ],
+    [
+     "T",
+     "Time-bound - samay se",
+     "Jaldi karunga",
+     "30 November tak"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Udyamita - naya kaam shuru karna",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Risk aur mehnat entrepreneur ke saathi."
+   "text": "Entrepreneur woh hota hai jo mauka dekhkar naya kaam shuru karta hai aur uska risk khud uthaata hai. Udyamita ke chaar kadam: zaroorat pehchaano, vichaar chuno, chhote paayle par aazmaao, aur seekh kar aage badho. Jaise ghar ki aachar-badi banakar mohalle me bechna ek chhota business hai; pehle 10 customer se shuru hota hai, phir order badhne par kachcha maal aur packing sudhri jaati hai.",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Kaushal (skill) + vichaar = rojgar."
+   "text": "Ek achha entrepreneur in kaam me aage hota hai: jaanch (market research) karna, hisaab-likhakh rakhna, customer ki baat sunna aur nuksaan se ghabrakar kaam band na karna. Kaushal (skill) + vichaar = rozgar - isiliye pehle koi ek kaushal saaf (dohraao) karke seekho: silaai, computer, mithai banana, ya mobile repair.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Ek student ko school ke baad computer seekhkar garmi ki chhutti me mobile repair ka kaam shuru karna hai. Uska plan banao.",
+     ""
+    ],
+    [
+     "(1) Abhi se ek kaushal pakka karo - 3 mahine me screen aur battery badalna seekho (SMART: 90 din, 20 abhyas set).",
+     ""
+    ],
+    [
+     "(2) Kachcha saaman ek jagah kharido aur hisaab ki diary shuru karo.",
+     ""
+    ],
+    [
+     "(3) Mohalle me 10 ghar ke 5 kaam sasta rate le kar karo - naam bane.",
+     ""
+    ],
+    [
+     "(4) Har kaam ke baad 2 line ka feedback maango: kahan dikkat aayi.",
+     ""
+    ],
+    [
+     "(5) Jitna kamaao, uska aadha aage ke saaman me lagao.",
+     ""
+    ],
+    [
+     "(6) Ghar ke badon ko hisaab har hafte dikhao - bharosa banta hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: lakshya bahut bada rakhna aur pehle hafte hi thak kar chhod dena - chhote kadam zyada tikte hain. Doosri galti: hisaab na rakhna; income dikhti hai, kharach chhupa rehta hai. Teesri galti: bina jaanch ke udhaar lekar bada saaman kharid lena."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: self-management = samay + lakshya + anushasan. SMART lakshya yaad rakho, aur ek kaam par poori taakat lagao - \"bahaana chhodo, kaam karo\". Roz ki 10 minute ki aadat saal bhar me saikdon ghante ban jaati hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "SMART ka poora naam?   (Uttar: Specific, Measurable, Achievable, Relevant, Time-bound.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Entrepreneur ka ek zaroori gun?   (Uttar: Risk uthana aur haar se seekh kar aage badhna.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Mera SMART plan",
+   "text": "Apna ek SMART lakshya likho - kis mahine tak, kitna, kaise. Phir 7 din ka chhota calendar banao jisme roz ka 20 minute ka kaam likha ho.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Atma-prabandhan - samay aur kaam manage karna.",
+    "Lakshya (goal) SMART hona chahiye.",
+    "Udyamita (entrepreneurship) - naya kaam shuru karna.",
+    "Risk aur mehnat entrepreneur ke saathi.",
+    "Kaushal (skill) + vichaar = rojgar."
+   ],
+   "deep": true
   },
   {
    "type": "table",
@@ -223,6 +370,45 @@
        "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
       }
      ]
+    },
+    {
+     "name": "Abhyas (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Self-management ke teen stambh likho.",
+       "a": "Samay-prabandhan, lakshya aur anushasan."
+      },
+      {
+       "q": "SMART ke paanch shabd likho.",
+       "a": "Specific, Measurable, Achievable, Relevant, Time-bound."
+      },
+      {
+       "q": "Ek SMART lakshya ka udaharan do.",
+       "a": "Main 30 November tak 300 maths sawal karunga."
+      },
+      {
+       "q": "Entrepreneur aur naukri me farak batao.",
+       "a": "Entrepreneur apna kaam aur risk leta hai; naukri me kaam kisi aur ka hota hai."
+      },
+      {
+       "q": "Udyamita ke chaar kadam likho.",
+       "a": "Zaroorat pehchaano, vichaar chuno, chhote paayle par aazmaao, seekho."
+      },
+      {
+       "q": "Business me hisaab-likhakh kyun zaroori hai?",
+       "a": "Kharach aur munafa pata chalta hai; nuksaan samay par rukta hai."
+      },
+      {
+       "q": "Time-table ka ek faayda likho.",
+       "a": "Kaam ka waqt saaf ho jaata hai - padhai aur khel dono milte hain."
+      },
+      {
+       "q": "Bahaana aur samay-prabandhan me kya rishta hai?",
+       "a": "Bahaana samay khaata hai; isliye kaam ki shuruaat chhote, pakke kadam se karo."
+      }
+     ],
+     "deep": true
     }
    ],
    "tag": "board-enriched"
@@ -233,5 +419,14 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
   }
- ]
+ ],
+ "deep_points": [
+  "Atma-prabandhan - samay aur kaam manage karna.",
+  "Lakshya (goal) SMART hona chahiye.",
+  "Udyamita (entrepreneurship) - naya kaam shuru karna.",
+  "Risk aur mehnat entrepreneur ke saathi.",
+  "Kaushal (skill) + vichaar = rojgar."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

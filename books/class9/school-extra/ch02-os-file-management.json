@@ -15,24 +15,197 @@
    "text": "Operating System and File Management (Information Technology) - padho, samjho, karo."
   },
   {
-   "type": "p",
-   "text": "OS user aur hardware ke beech setu (bridge) hai."
+   "type": "h2",
+   "text": "1. Operating System - user aur hardware ka setu",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "File extension - .docx, .jpg, .mp3."
+   "text": "Operating System (OS) woh software hai jo user aur hardware ke beech setu (bridge) ka kaam karta hai. Jab tum file kholte ho, OS hi hard disk se data laata hai, RAM me jagah deta hai aur monitor par dikhaata hai. Windows, Linux, macOS aur Android - yeh sab OS hain. OS ke bina computer sirf metal ka dher hai: koi bhi program hardware se seedha baat nahi kar sakta.",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Folder tree aur path (C:/Users/Name/Docs)."
+   "text": "OS ke mukhya kaam: process manage karna, memory baantna, file system sambhalna aur device (printer, mouse) ko chalana. Isi liye ek hi computer par gaana chal raha ho, browser khula ho aur printer chhap raha ho - OS yeh sab baari-baari sambhalta hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "OS ka kaam",
+    "Matlab",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Process management",
+     "Kaun sa program kab chalega",
+     "Ek saath browser + song + print"
+    ],
+    [
+     "Memory management",
+     "Ram kis program ko kitni milegi",
+     "Bade game ke liye zyada RAM"
+    ],
+    [
+     "File management",
+     "File ka naam, jagah aur suraksha",
+     "Folder banana, rename karna"
+    ],
+    [
+     "Device management",
+     "Hardware ko nirdesh pahunchana",
+     "Driver ki madad se printer"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. File, extension aur folder tree",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Copy, move, rename, delete - file operations."
+   "text": "File computer me data rakhne ka dabba hai. File ke naam ka aakhri hissa \"extension\" uska prakaar batata hai: .docx document, .jpg photo, .mp3 gaana, .mp4 video, .xlsx spreadsheet, .html web page. Extension badalne se file ka asli prakaar nahi badalta - sirf usko kholne wala program badal jaata hai, isliye extension ki shart lagana galti hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Extension",
+    "Prakaar",
+    "Kaun kholta hai"
+   ],
+   "rows": [
+    [
+     ".docx",
+     "Document",
+     "Word"
+    ],
+    [
+     ".xlsx",
+     "Spreadsheet",
+     "Excel / Calc"
+    ],
+    [
+     ".jpg / .png",
+     "Image",
+     "Photo viewer"
+    ],
+    [
+     ".mp3",
+     "Audio",
+     "Music player"
+    ],
+    [
+     ".html",
+     "Web page",
+     "Browser"
+    ],
+    [
+     ".pdf",
+     "Chhapne layak document",
+     "PDF reader"
+    ]
+   ],
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Backup aur restore - data suraksha."
+   "text": "Folder tree ek ulta ped hai: root (C:) se shuru hokar branch banti hain. Path do tarah ka hota hai - absolute (C:/Users/Name/Docs) aur relative (Docs/notes.docx). School ke kaam ke liye subject-wise folder banao: 9/Science, 9/Maths, aur har file ka naam saaf rakho jaise 9-science-ch04-notes.docx.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: \"Project.docx.bak\" naam ki file ka extension kya hai aur kya ise Word me kholna chahiye?",
+     ""
+    ],
+    [
+     "(1) Naam me do bindu hain, isliye aakhri hissa extension hai - .bak.",
+     ""
+    ],
+    [
+     "(2) .bak backup file ka sanket hai; yeh Word ki file nahi.",
+     ""
+    ],
+    [
+     "(3) Kholne ki koshish karne par message aayega ki prakaar support nahi.",
+     ""
+    ],
+    [
+     "(4) Isliye pehle extension dekh kar sahi program chuno - yahaan file ka asli prakaar .docx tha, isliye sahi raasta: Backup folder se original .docx wapas laao.",
+     ""
+    ],
+    [
+     "(5) Sabak: file ka naam dete waqt ek hi sahi extension rakho.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: file ko \"Copy\" karke original jagah se \"Move\" samajh lena. Copy me do prapatiyan (copies) ban jaati hain, Move me file ek hi jagah rehti hai. Doosri galti: recycle bin me bheji file ko hamesha ke liye gaya maan lena - bin khaali karne se pehle jaanch lo."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: Copy = duplicate banana (Ctrl+C, Ctrl+V), Move = jagah badalna (Ctrl+X, Ctrl+V), Rename = naam badalna (F2). Backup ek alag jagah rakho - usi computer ki doosri drive me nahi, warna dono ek saath doob sakti hain."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "OS ka user aur hardware ke beech kya kaam hai?   (Uttar: Setu (bridge) - dono ki baat samjhata hai.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Relative path aur absolute path me kya farak hai?   (Uttar: Absolute poora pata root se deta hai; relative apni current jagah se.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "File tree banao",
+   "text": "Apne pen drive me 9/ ke andar 4 subject folder banao, har folder me 2 file padho, phir ek file ki copy, ek ka move aur ek ka rename karke farak likho.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "OS user aur hardware ke beech setu (bridge) hai.",
+    "File extension - .docx, .jpg, .mp3.",
+    "Folder tree aur path (C:/Users/Name/Docs).",
+    "Copy, move, rename, delete - file operations.",
+    "Backup aur restore - data suraksha."
+   ],
+   "deep": true
   },
   {
    "type": "table",
@@ -223,6 +396,45 @@
        "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
       }
      ]
+    },
+    {
+     "name": "Abhyas (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "OS ke chaar mukhya kaam likho.",
+       "a": "Process, memory, file aur device management."
+      },
+      {
+       "q": "File extension ka kya kaam hai? Do udaharan do.",
+       "a": "File ka prakaar batata hai - .docx document, .mp3 audio."
+      },
+      {
+       "q": "Copy aur move me farak batao.",
+       "a": "Copy se do copies; move se file sirf nayi jagah chali jaati hai."
+      },
+      {
+       "q": "Backup kyun zaroori hai?",
+       "a": "File kho jaane ya virus ke hamle me data wapas mil jaata hai - information dobara nahi banti."
+      },
+      {
+       "q": "Absolute path ka udaharan likho.",
+       "a": "C:/Users/Name/Documents/9-maths.docx"
+      },
+      {
+       "q": "Folder tree kya dikhaata hai?",
+       "a": "Root se branch tak file ki jagah ka naksha."
+      },
+      {
+       "q": "Ek achhe file naam ke do gun likho.",
+       "a": "Saaf naam, tithi/version ho, aur ek hi sahi extension."
+      },
+      {
+       "q": "Ctrl+X, Ctrl+V, F2 - kin kaamon ke liye?",
+       "a": "Cut, paste, rename."
+      }
+     ],
+     "deep": true
     }
    ],
    "tag": "board-enriched"
@@ -233,5 +445,14 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
   }
- ]
+ ],
+ "deep_points": [
+  "OS user aur hardware ke beech setu (bridge) hai.",
+  "File extension - .docx, .jpg, .mp3.",
+  "Folder tree aur path (C:/Users/Name/Docs).",
+  "Copy, move, rename, delete - file operations.",
+  "Backup aur restore - data suraksha."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

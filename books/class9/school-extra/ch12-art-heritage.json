@@ -15,24 +15,174 @@
    "text": "Art: Indian Art Heritage and Appreciation (Art Education) - padho, samjho, karo."
   },
   {
-   "type": "p",
-   "text": "Ajanta-Ellora ki chitrakala - jataka kathayein."
+   "type": "h2",
+   "text": "1. Prachin chitrakala - Ajanta aur uske rahasya",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Mughal, Rajput aur Pahadi shaili."
+   "text": "Ajanta ki gufaayein (Maharashtra) Bharat ki sabse purani bachi hui bhitti-chitra (wall painting) kala hai. Yahan ke chitr Jataka kathayein - Buddha ke poorv janmon ki kahaniyan - dikhate hain. Unme rang patthar se banate the, isliye saikdon saalaan baad bhi jeeta hain. Ellora ke chitr usse aage badhakar Shilpa aur Vishnu ki kathayein dikhate hain.",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Tanjore aur Mysore painting."
+   "text": "Ajanta ki khaas baat \"raudra\" bhaav nahi, balki jeevan ki sundarta hai: khelte bachche, saaj-shringaar karti striyan, aur ped-paudhe. Isi se pata chalta hai ki sadiyon pehle bhi artist dhyan se dekhta tha aur asli chehre banaata tha.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shaili",
+    "Sthaan/Kaal",
+    "Khaas baat"
+   ],
+   "rows": [
+    [
+     "Ajanta",
+     "Maharashtra, 2nd sadi",
+     "Jataka kathayein, bhitti-chitra, natural rang"
+    ],
+    [
+     "Mughal",
+     "Delhi/Agra, 16th sadi",
+     "Sookshm (miniyatur) chhavi, darbar aur shikaar"
+    ],
+    [
+     "Rajput",
+     "Rajasthan, 17th sadi",
+     "Krishna-leela aur kaavya ke drishya"
+    ],
+    [
+     "Pahadi (Kangra)",
+     "Himachal, 18th sadi",
+     "Kangra ka naazuk, prakruti ke rang"
+    ],
+    [
+     "Tanjore",
+     "Tamil Nadu",
+     "Sunehri pat, mandir ke devi-devta"
+    ],
+    [
+     "Mysore",
+     "Karnataka",
+     "Halke rang, maharaja ke bhavan ki shaili"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Lok-kala aur sanrakshan",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Bharat ke lok-kala roop."
+   "text": "Lok-kala (folk art) gaon-ghar se aati hai aur peedhiyon se aage badhti hai: Madhubani (Bihar, wall art), Warli (Maharashtra, safed lines), Pichwai (Nathdwara), Phad (Rajasthan ki katha-vachan patta), Kalamkari (Andhra), Patachitra (Odisha). Inme har cheez ka matlab hota hai - Warli me ghera mandir ya mela, Madhubani me machhli-paanch (jodi) sukh-samriddhi ka chinh.",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Kala ka samman aur sanrakshan (conservation)."
+   "text": "Sanrakshan (conservation) kyun zaroori hai? Kaagaz dhool, dhoop, nami aur keede se bigadta hai; rang uD jaate hain; purani painting ki layer chhatakti hai. Isliye museum me taapmaan aur nami niyantrit rehti hai, chitr ko kaanch ke peeche rakha jaata hai, aur asli ki jagah nakal (replica) aam logon ke liye rakhi jaati hai. Digital photo aur scan se bhi kala bachi rehti hai.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Ek purani haveli ki deewar par Madhubani chitr mile hain - report kaise likhoge aur sanrakshan ke liye kya karo?",
+     ""
+    ],
+    [
+     "(1) Pehle photo khinchon - poori deewar, phir kisi ek naksh ka saaf chitra.",
+     ""
+    ],
+    [
+     "(2) Likho: kahan hai, kaise mile, kis rang se bane hain, kya kathayein dikhai deti hain.",
+     ""
+    ],
+    [
+     "(3) Aas-paas ki nami, dhoop aur keede ka naazara dekho.",
+     ""
+    ],
+    [
+     "(4) Nami ka ilaaj: deewar ke aage-paas paani na aane do, sooraj ki seedhi roshni rok do.",
+     ""
+    ],
+    [
+     "(5) ASI ya local museum ki salah lo; khud se rang na chadhao.",
+     ""
+    ],
+    [
+     "(6) Nakal (replica) banakar aam logon ko dikhao - asli ko bacha kar rakho.",
+     ""
+    ],
+    [
+     "(7) Aakhir me suchi banao ki kis hafte kaun kaam hoga.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: purane chitr par shampoo ya saabun se safai karna - rang aur layer chala jaata hai. Doosri galti: gili deewar par naya rang chadha dena. Teesri galti: sirf photo khinchein aur likhne ki jaankari bhool jaana - report adhoori reh jaati hai (sthaan, tithi, kaal aur shaili likhna zaroori hai)."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: Ajanta-Jataka, Mughal-miniyatur, Rajput-Krishnaleela, Pahadi-Kangra, Tanjore-sunehri pat, Mysore-halke rang. Kala ko bachane ke teen haathi: roshni kam, nami kam, keede door."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Ajanta ki chitrakala me kiski kathayein milti hain?   (Uttar: Jataka - Buddha ke poorv janm ki kahaniyan.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Warli kala kis rajya ki hai aur rang kaise hote hain?   (Uttar: Maharashtra - safed lines, geeli mitti ke rang wali deewar par.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Kala report",
+   "text": "Apne ilaake ki kisi mandir, purani haveli ya kisi bhi cheez par 1 page report likho - photo chipkao, shaili batao, ek baat jo aapko chakit kar gayi woh likho, aur ek line sanrakshan par likho.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Ajanta-Ellora ki chitrakala - jataka kathayein.",
+    "Mughal, Rajput aur Pahadi shaili.",
+    "Tanjore aur Mysore painting.",
+    "Bharat ke lok-kala roop.",
+    "Kala ka samman aur sanrakshan (conservation)."
+   ],
+   "deep": true
   },
   {
    "type": "table",
@@ -199,6 +349,45 @@
        "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
       }
      ]
+    },
+    {
+     "name": "Abhyas (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ajanta ki chitrakala kya dikhati hai?",
+       "a": "Jataka kathayein - Buddha ke poorv janm aur unka samay."
+      },
+      {
+       "q": "Mughal aur Rajput shaili me farak batao.",
+       "a": "Mughal me darbar aur miniyatur sookshm; Rajput me Krishna-leela aur kaavya ke drishya."
+      },
+      {
+       "q": "Pahadi shaili ka doosra naam kya hai?",
+       "a": "Kangra shaili - Himachal ki pahadiyon ki kala."
+      },
+      {
+       "q": "Tanjore painting ki khaas baat likho.",
+       "a": "Sunehri pat (gold foil) aur devi-devta ke chitr."
+      },
+      {
+       "q": "Lok-kala ke teen udaharan do.",
+       "a": "Madhubani (Bihar), Warli (Maharashtra), Kalamkari (Andhra)."
+      },
+      {
+       "q": "Sanrakshan kyun zaroori hai - do kaaran likho.",
+       "a": "Dhoop/roshni se rang uD jaate hain; dhool-keede-nami se kaagaz aur deewar kharab hoti hai."
+      },
+      {
+       "q": "Nami se cheez kaise bachate hain?",
+       "a": "Taapmaan-umi niyantrit rakhna, paani ka rista rokna, sooraj ki seedhi roshni rokna."
+      },
+      {
+       "q": "Kala ke sanrakshan me digital photo ka kya faayda hai?",
+       "a": "Nakal (scan) hamesha ke liye bach jaati hai, chahe asli cheez na bache."
+      }
+     ],
+     "deep": true
     }
    ],
    "tag": "board-enriched"
@@ -209,5 +398,14 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
   }
- ]
+ ],
+ "deep_points": [
+  "Ajanta-Ellora ki chitrakala - jataka kathayein.",
+  "Mughal, Rajput aur Pahadi shaili.",
+  "Tanjore aur Mysore painting.",
+  "Bharat ke lok-kala roop.",
+  "Kala ka samman aur sanrakshan (conservation)."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

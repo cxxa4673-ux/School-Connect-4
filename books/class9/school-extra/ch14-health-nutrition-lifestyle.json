@@ -15,24 +15,174 @@
    "text": "Health: Nutrition and Lifestyle Diseases (Health & PE) - padho, samjho, karo."
   },
   {
-   "type": "p",
-   "text": "Macro aur micro nutrient ka farak."
+   "type": "h2",
+   "text": "1. Poshan ke bunte - macro aur micro nutrient",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Santulit thali - aadha sabzi-fal, chauthai anaj, chauthai protein."
+   "text": "Khaane me do tarah ke nutrient hote hain. Macro nutrient woh hain jinhe body badi matra me chahti hai: carbohydrate (energy - roti, chawal), protein (banawat aur marammat - dal, andaa, chana), aur fat (energy ka bhandaar - ghee, tel, mungfali). Micro nutrient kam matra me chahiye, lekin unke bina kaam nahi chalta: vitamin (phhal, sabzi) aur khanij (doodh-dahi me calcium, dal-bhaji me iron).",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Asantulit aahar se diabetes, obesity, hypertension."
+   "text": "Santulit thali ka aasan naap: aadha hissa sabzi-phhal, chauthai anaj (roti/chawal), aur chauthai protein (dal, chana, andaa, dahi). Iske saath ek glass doodh aur 8-10 glass paani - bas poori thali tayyar. Fiber (chokar wala anaj, salad, chhilke wali sabzi) pet saaf rakhti hai aur sugar ko dheere chadhaati hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Nutrient",
+    "Kaam",
+    "Kahan milega"
+   ],
+   "rows": [
+    [
+     "Carbohydrate",
+     "Turant energy",
+     "Roti, chawal, alu, oats"
+    ],
+    [
+     "Protein",
+     "Ang banawat aur marammat",
+     "Dal, chana, andaa, murgi, paneer"
+    ],
+    [
+     "Fat",
+     "Energy bhandaar, vitamin ghulna",
+     "Ghee, tel, mungfali, badam"
+    ],
+    [
+     "Vitamin",
+     "Bimari se bachav",
+     "Gajar, santra, palak, amla"
+    ],
+    [
+     "Khanij (iron, calcium)",
+     "Khoon aur haddi",
+     "Palak, gud, doodh, til"
+    ],
+    [
+     "Fiber + paani",
+     "Pachan aur safai",
+     "Salad, chhilke wali sabzi, 8 glass paani"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Lifestyle bimariyan aur jaanch",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Pani (hydration) aur fibre ka mahatva."
+   "text": "Lifestyle diseases woh hain jo hamari aadat se aati hain, kisi keede se nahi: motapa (obesity), madhumeh (diabetes), uchch raktachaap (hypertension) aur dil ki bimari. Kaaran lagbhag ek hi hain - zyada tel-chini-ghee wala khaana, bina vyayam baithna, neend kam hona aur stress. Inme se koi bhi bimari ek din me nahi aati; saalon tak aadat banti hai.",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Screening (jaanch) se bimari pehle pakdi jaati hai."
+   "text": "Bachav ka tarika: chini aur samose-jalebi par lagaam, roz 30-40 minute chalna-daudna, neend 8 ghante, aur regular jaanch (screening) - blood sugar, BP aur wajan. Jaanch ka faayda yahi hai ki bimari lakshan dikhne se pehle pakdi jaati hai. Ghar me kisi ko diabetes ho to apna sugar saal me ek baar zaroor jaancho.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Ek student subah bhookha school jaata hai, dopahar me sirf samosa aur kold drink leta hai, aur raat 1 baje tak phone chalata hai. Uski sehat ka kya hoga aur sudhaar kaise?",
+     ""
+    ],
+    [
+     "(1) Samasya saaf hai: subah khali pet (energy nahi), dopahar tel-chini (turant energy par poshan nahi), raat ko neend kam.",
+     ""
+    ],
+    [
+     "(2) Subah: dahi-poha, ya paratha + doodh - bhookh aur dhyan dono sudhrenge.",
+     ""
+    ],
+    [
+     "(3) Dopahar: roti-sabzi-dal ya chawal-dal-sabzi; samosa chhod do.",
+     ""
+    ],
+    [
+     "(4) Sandhya: bhuni chana + phhal - pet bhi rahega aur tel bhi nahi.",
+     ""
+    ],
+    [
+     "(5) Raat 10 baje phone door, 8 ghante neend.",
+     ""
+    ],
+    [
+     "(6) Roz 30 minute khel ya chalna.",
+     ""
+    ],
+    [
+     "(7) 3 mahine baad wazan, kamar ka naap aur khud ki urjaa-jaanch - farak saaf dikhega.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: \"mota hona matlab sehatmand\" ya \"patla hona matlab kamzor\" maan lena - asli naap thali ka santulan aur fitness hai. Doosri galti: thak kar ek din bharpur khaana aur phir bhookh ki dawa se sudhaarna. Teesri galti: 5 ghante neend ko shaana-pan samajhna - isse wajan aur mood dono bigadte hain."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: thali ka niyam - aadha sabzi-phal, chauthai anaj, chauthai protein. Jaanch (screening) se bimari pehle pakdi jaati hai - isliye saal me ek baar sugar, BP aur wajan jaancho."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Macro aur micro nutrient me farak bataao.   (Uttar: Macro badi matra me (carb, protein, fat); micro chhoti matra me (vitamin, khanij).)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Fiber ka ek faayda?   (Uttar: Pachan saaf rakhti hai aur sugar dheere chadhaati hai.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Diet plan",
+   "text": "Apna 1 din ka santulit diet plan likho - subah, dopahar, sandhya, raat. Neeche likho ki aaj kya khaaya aur kya chhodna hai (jaise cold drink).",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Macro aur micro nutrient ka farak.",
+    "Santulit thali - aadha sabzi-fal, chauthai anaj, chauthai protein.",
+    "Asantulit aahar se diabetes, obesity, hypertension.",
+    "Pani (hydration) aur fibre ka mahatva.",
+    "Screening (jaanch) se bimari pehle pakdi jaati hai."
+   ],
+   "deep": true
   },
   {
    "type": "table",
@@ -223,6 +373,45 @@
        "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
       }
      ]
+    },
+    {
+     "name": "Abhyas (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Macro nutrient ke teen naam likho.",
+       "a": "Carbohydrate, protein, fat."
+      },
+      {
+       "q": "Santulit thali ka naap likho.",
+       "a": "Aadha sabzi-phal, chauthai anaj, chauthai protein."
+      },
+      {
+       "q": "Vitamin ka kaam kya hai?",
+       "a": "Bimari se bachav aur sharir ki suraksha."
+      },
+      {
+       "q": "Iron ki kami se kya hota hai?",
+       "a": "Khoon ki kami (anaemia) - thakan aur kamzori."
+      },
+      {
+       "q": "Lifestyle bimari ke chaar naam likho.",
+       "a": "Obesity, diabetes, hypertension, dil ki bimari."
+      },
+      {
+       "q": "Diabetes se bachav ke do tarike?",
+       "a": "Chini kam, roz vyayam, vazan santulit."
+      },
+      {
+       "q": "Screening ka faayda likho.",
+       "a": "Bimari lakshan dikhne se pehle pakdi jaati hai."
+      },
+      {
+       "q": "Paani kitna peena chahiye aur kyun?",
+       "a": "8-10 glass - pachan, shareer ka taapmaan aur kamzori se bachav."
+      }
+     ],
+     "deep": true
     }
    ],
    "tag": "board-enriched"
@@ -233,5 +422,14 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
   }
- ]
+ ],
+ "deep_points": [
+  "Macro aur micro nutrient ka farak.",
+  "Santulit thali - aadha sabzi-fal, chauthai anaj, chauthai protein.",
+  "Asantulit aahar se diabetes, obesity, hypertension.",
+  "Pani (hydration) aur fibre ka mahatva.",
+  "Screening (jaanch) se bimari pehle pakdi jaati hai."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

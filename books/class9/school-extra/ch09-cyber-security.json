@@ -15,24 +15,170 @@
    "text": "Cyber Security and Digital Wellbeing (Information Technology) - padho, samjho, karo."
   },
   {
-   "type": "p",
-   "text": "Malware, virus, phishing aur ransomware."
+   "type": "h2",
+   "text": "1. Digital khatre - malware se phishing tak",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Antivirus aur regular update kyun zaroori."
+   "text": "Internet par suvidha ke saath khatra bhi hai. Malware (malicious software) kisi bhi file, pen drive ya link ke saath computer me ghus sakta hai: virus file ko bigadta hai, worm apne aap phailta hai, trojan apna kaam dikhaakar andar ghusaata hai, spyware tumhari typing chura leta hai, aur ransomware tumhari file ko taala lagakar paisa maangta hai.",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Strong password aur 2-factor authentication."
+   "text": "Phishing sabse chalaak khatra hai - email ya message me koi asli bank/company ki tarah dikhta hai aur kehta hai \"yeh link kholo, OTP daalo\". Asli company kabhi message se password ya OTP nahi maangti. Isi tarah \"free recharge\" ya abhi inaam jeet liya wale link lotto jaise jaal hote hain.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Khatra",
+    "Karta kya hai",
+    "Bachav"
+   ],
+   "rows": [
+    [
+     "Virus",
+     "File ko kharab karta hai",
+     "Antivirus + scan"
+    ],
+    [
+     "Worm",
+     "Network me apne aap phailta hai",
+     "Firewall + update"
+    ],
+    [
+     "Trojan",
+     "Asli program bankar andar ghusaata hai",
+     "Sirf trusted site se software"
+    ],
+    [
+     "Spyware",
+     "Typing/password chura leta hai",
+     "Suspicious app turant delete"
+    ],
+    [
+     "Ransomware",
+     "File bandhak rakhkar paisa maangta hai",
+     "Alag backup rakho"
+    ],
+    [
+     "Phishing",
+     "Nakli link/mail se jaal",
+     "Link par kabhi OTP/password nahi"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Password, 2FA aur digital wellbeing",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Screen time aur digital detox."
+   "text": "Mazboot password ka matlab: 8 se zyada akshar, bade-chhote akshar, ank aur chinh - aur har account ka alag. Naam, tithi ya 123456 sabse pehle tootne wale password hain. Two-Factor Authentication (2FA) me password ke saath doosri jaanch (OTP ya app) lagti hai - ek jaal bhi nahi kaam karta, kyunki chor ke paas OTP nahi hota. Antivirus aur regular update zaroori hain: purane software me aise darwaaze khule rehte hain jinme hacker sidha ghus jaata hai.",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Cyber crime report - cybercrime.gov.in, helpline 1930."
+   "text": "Digital wellbeing ka matlab hai screen ko sahi matra me use karna. Roz 1-2 ghante ki gair-zaroori scrolling neend, aankhon aur padhai par asar daalti hai. Isliye: screen time ka nishaan dekho, raat ko sone se 1 ghanta pehle phone door rakho, aur hafte me ek din \"digital detox\" karo. Cyber crime ho jaaye to turant report karo - cybercrime.gov.in ya helpline 1930, aur school ke teacher ko batao.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Ek class 9 student ko \"aapka Instagram band ho jayega, turant is link par password daalo\" message aata hai. Woh kya kare?",
+     ""
+    ],
+    [
+     "(1) Ghabrao mat aur link bilkul na kholo - yeh phishing ka jaal hai.",
+     ""
+    ],
+    [
+     "(2) Message ko delete karo aur us sender ko block karo.",
+     ""
+    ],
+    [
+     "(3) Apna password aaj hi badlo, agar kabhi kisi se share hua ho.",
+     ""
+    ],
+    [
+     "(4) Account me 2FA on karo - aage se OTP ke bina koi login nahi kar payega.",
+     ""
+    ],
+    [
+     "(5) Ghar ke badon ya teacher ko batao; sharm nahi karni.",
+     ""
+    ],
+    [
+     "(6) Paisa ya dhamki jaisa kuch ho to cybercrime.gov.in par report karo ya 1930 par call karo.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: public Wi-Fi par bank kaam karna - wahi network par baithe chorkaam ka data padh sakte hain. Doosri galti: har site par ek hi password rakhna - ek site se leak hua to sab account khul jaate hain. Teesri galti: OTP kisi ko batana, chahe woh khud ko bank karmchari bataye."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: teen aasan niyam - (1) OTP/password kisi ko nahi, (2) link par click karne se pehle socho, (3) zaroori file ka backup alag rakho. Cyber helpline 1930 aur site cybercrime.gov.in yaad rakho."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Phishing me chor kya maangta hai?   (Uttar: OTP ya password - nakli link/mail ke zariye.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "2FA password se zyada surakshit kyun hai?   (Uttar: Doosri jaanch (OTP) bhi chahiye, jo chor ke paas nahi hoti.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Security check",
+   "text": "Apne phone me jaakar 5 setting dekho - screen lock, 2FA, antivirus, app permission aur update - aur ek suchi banao ki kya badalna hai.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Malware, virus, phishing aur ransomware.",
+    "Antivirus aur regular update kyun zaroori.",
+    "Strong password aur 2-factor authentication.",
+    "Screen time aur digital detox.",
+    "Cyber crime report - cybercrime.gov.in, helpline 1930."
+   ],
+   "deep": true
   },
   {
    "type": "table",
@@ -223,6 +369,45 @@
        "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
       }
      ]
+    },
+    {
+     "name": "Abhyas (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Malware ke chaar prakar likho.",
+       "a": "Virus, worm, trojan, spyware (ransomware bhi)."
+      },
+      {
+       "q": "Phishing pehchaanne ka ek tarika batao.",
+       "a": "Achanak OTP/password maangne wala link ya message - asli company aisa nahi karti."
+      },
+      {
+       "q": "Ransomware se bachav kya hai?",
+       "a": "Alag jagah (external drive/cloud) regular backup."
+      },
+      {
+       "q": "Mazboot password ke do gun likho.",
+       "a": "Lamba (8+), bade-chhote akshar + ank + chinh, har account ka alag."
+      },
+      {
+       "q": "2FA ka poora naam aur faayda likho.",
+       "a": "Two-Factor Authentication - password bhi chori ho to account safe."
+      },
+      {
+       "q": "Antivirus update kyun zaroori hai?",
+       "a": "Naye virus ke liye naya update chahiye - purana antivirus naye khatre nahi pehchaan paata."
+      },
+      {
+       "q": "Digital detox ka matlab kya hai?",
+       "a": "Thoda samay screen se door - neend aur dhyan sudharta hai."
+      },
+      {
+       "q": "Cyber crime ki report kahan karte hain?",
+       "a": "cybercrime.gov.in ya helpline 1930."
+      }
+     ],
+     "deep": true
     }
    ],
    "tag": "board-enriched"
@@ -233,5 +418,14 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
   }
- ]
+ ],
+ "deep_points": [
+  "Malware, virus, phishing aur ransomware.",
+  "Antivirus aur regular update kyun zaroori.",
+  "Strong password aur 2-factor authentication.",
+  "Screen time aur digital detox.",
+  "Cyber crime report - cybercrime.gov.in, helpline 1930."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

@@ -15,24 +15,192 @@
    "text": "Word Processing: Professional Documents (Information Technology) - padho, samjho, karo."
   },
   {
-   "type": "p",
-   "text": "Letter, report, resume aur notice banana."
+   "type": "h2",
+   "text": "1. Document ke prakar - professional likhai",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Styles aur theme se ek jaisa format."
+   "text": "Word processor sirf sundar typing ka naam nahi hai. Usse aap aise document banate ho jinhe duniya padhe aur samjhe: application letter, report, resume, notice aur certificate. Professional document ki pehchaan saaf sabse upar hoti hai - sahi heading, sahi anuched, sahi sapati, aur ek jaisa format har page par.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Document",
+    "Kab likha jaata hai",
+    "Zaroori hisse"
+   ],
+   "rows": [
+    [
+     "Letter",
+     "Sikayat ya anumati maangne ke liye",
+     "Pata, vishay, mukhya text, signature"
+    ],
+    [
+     "Report",
+     "Kaam ya trip ka vivaran",
+     "Title, tithi, tathya, nishkarsh"
+    ],
+    [
+     "Resume",
+     "Naukri ya internship ke liye",
+     "Contact, padhai, kaushal, experience"
+    ],
+    [
+     "Notice",
+     "Sabhi ko ek jaankari dena",
+     "Tithi, samay, sthaan, khaas nirdesh"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Styles, theme aur table of contents",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Table of contents (TOC) automatic banti hai."
+   "text": "Styles sirf \"mota ya tirchha\" karne ka naam nahi - yeh heading ka darja batate hain. Heading 1 level ka shirshak, Heading 2 up-shirshak, aur Body Text aam anuched. Jab styles sahi lagte hain to Table of Contents (TOC) ek click me ban jaata hai, aur page number khud badalne lagte hain. Theme document ke rang aur font ka poora set ek saath badal deta hai, isliye poora document ek jaisa dikhta hai.",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Track changes aur comments se sudhaar."
+   "text": "Kam ki report me aksar aage \"Track Changes\" aur \"Comments\" chahiye: track changes se har badlaav dikhta hai ki kisi ne kya hataya aur kya joda; comments se padhne wala sawaal likh sakta hai. Aakhir me \"Save as PDF\" karke bhejo - PDF har computer par waisa hi khulta hai, font ya layout nahi bigadta.",
+   "deep": true
   },
   {
-   "type": "p",
-   "text": "Save as PDF aur print layout."
+   "type": "table",
+   "head": [
+    "Feature",
+    "Kaam",
+    "Kahan kaam aata hai"
+   ],
+   "rows": [
+    [
+     "Styles",
+     "Heading/body ka darja",
+     "TOC aur ek jaisa format"
+    ],
+    [
+     "Theme",
+     "Rang + font ka set",
+     "Poori report ka look"
+    ],
+    [
+     "TOC",
+     "Page number sahit suchi",
+     "Report aur project"
+    ],
+    [
+     "Track changes",
+     "Badlaav dikhana",
+     "Teacher ke sudhaar"
+    ],
+    [
+     "Comments",
+     "Sawaal/note chhodna",
+     "Group project"
+    ],
+    [
+     "Save as PDF",
+     "Layout fix karna",
+     "Bhejne aur print ke liye"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Class 9 ka project (20 page) do students mil kar likh rahe hain. batao kaise format ek jaisa rahega aur TOC automatic kaise baneqa.",
+     ""
+    ],
+    [
+     "(1) Pehle ek template file banao: Heading 1 project ka naam, Heading 2 har chapter, Body Text anuched.",
+     ""
+    ],
+    [
+     "(2) Ek theme chuno taaki rang aur font dono students ke computer par ek jaise rahein.",
+     ""
+    ],
+    [
+     "(3) Har chapter ke shirshak par Heading 2 style lagao - usi se TOC automatic ban jaata hai.",
+     ""
+    ],
+    [
+     "(4) Ek student draft likhe, doosra Track Changes on karke sudhaar kare aur Comments me sawaal chhode.",
+     ""
+    ],
+    [
+     "(5) Aakhir me Save as PDF karo taaki school ke computer par layout na bigde.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: shirshak ko space dabaakar ya sirf \"bold\" karke bada kar dena. Aisa karne par TOC khali dikhega aur navigation nahi chalega. Doosri galti: page number haath se likhna - page jodte hi poora hisaab bigad jaata hai, isliye footer me automatic page number lagao."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: Ctrl+B mota, Ctrl+I tirchha, Ctrl+U rekha, Ctrl+S save, Ctrl+P print. Aur ek achhi aadat: file ka naam 9-report-science-final.docx - prakar, vishay aur version saaf dikhe."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Heading style ka ek bada faayda?   (Uttar: TOC aur navigation apne aap ban jaati hai.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "PDF bhejna kyun better hai?   (Uttar: Har computer par layout aur font ek jaisa dikhta hai.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Ek page ka resume",
+   "text": "Apna ek page ka resume banao - Headings me Education, Skills, Hobbies; 3-3 mudde likho; aakhir me Save as PDF karke file ka naam rakho 9-resume-apna-naam.pdf.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Letter, report, resume aur notice banana.",
+    "Styles aur theme se ek jaisa format.",
+    "Table of contents (TOC) automatic banti hai.",
+    "Track changes aur comments se sudhaar.",
+    "Save as PDF aur print layout."
+   ],
+   "deep": true
   },
   {
    "type": "table",
@@ -223,6 +391,45 @@
        "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
       }
      ]
+    },
+    {
+     "name": "Abhyas (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Professional document ke teen gun likho.",
+       "a": "Saaf shirshak, sahi anuched-vibhaajan, ek jaisa format."
+      },
+      {
+       "q": "Styles aur theme me farak batao.",
+       "a": "Style ek anuched ka darja tay karta hai; theme poore document ke rang aur font badalta hai."
+      },
+      {
+       "q": "TOC kaise automatic banti hai?",
+       "a": "Headings par style lagane se - Word/TOC unhe padhkar suchi aur page number khud banata hai."
+      },
+      {
+       "q": "Track changes kyun kaam aata hai?",
+       "a": "Sudhaar dikhata hai ki kya joda/hataya gaya - teacher review ke liye."
+      },
+      {
+       "q": "Save as PDF kab karna chahiye?",
+       "a": "Bhejne ya print karne se pehle - layout fix karne ke liye."
+      },
+      {
+       "q": "Notice me kya-kya likhna zaroori hai?",
+       "a": "Tithi, samay, sthaan aur khaas nirdesh."
+      },
+      {
+       "q": "Resume me kaun-kaun se sections hote hain?",
+       "a": "Contact, Education, Skills, Hobbies/Experience."
+      },
+      {
+       "q": "Page number haath se likhna galat kyun hai?",
+       "a": "Page jodne ya hatane par hisaab bigad jaata hai - automatic footer better hai."
+      }
+     ],
+     "deep": true
     }
    ],
    "tag": "board-enriched"
@@ -233,5 +440,14 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
   }
- ]
+ ],
+ "deep_points": [
+  "Letter, report, resume aur notice banana.",
+  "Styles aur theme se ek jaisa format.",
+  "Table of contents (TOC) automatic banti hai.",
+  "Track changes aur comments se sudhaar.",
+  "Save as PDF aur print layout."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

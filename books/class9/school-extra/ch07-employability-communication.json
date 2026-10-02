@@ -15,24 +15,155 @@
    "text": "Employability Skills: Communication (Information Technology) - padho, samjho, karo."
   },
   {
-   "type": "p",
-   "text": "Sambhashan (communication) - bhejna aur samajhna."
+   "type": "h2",
+   "text": "1. Communication kya hai - bhejna aur samajhna",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Bhaashik (verbal), abhaashik (non-verbal) aur likhit."
+   "text": "Communication sirf bol dena nahi hai. Poora chakra aisa hai: bhejne wala (sender) vichaar ko sandesh (message) me badalta hai, usko sahi madhyam (channel) se bhejta hai, sunne wala usko samajhta hai, aur phir feedback deta hai. Jis pal feedback milta hai, tab pata chalta hai ki samajh sahi hui ya nahi. Isliye communication ka aadha kaam bolna aur aadha sunna hai.",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Sunna (active listening) aadha kaam hai."
+   "text": "Teen prakar ke communication roz kaam aate hain: bhaashik (verbal) - bolna ya likhna; abhaashik (non-verbal) - chehra, aankhen, haath aur khade hone ka tarika; aur likhit (written) - email, notice, report. Interview me 7 percent shabd, 38 percent awaaz ka lehra aur 55 percent shareer ki bhasha ka asar maana jaata hai - isliye seedha khade hona aur aankh milaakar baat karna itna zaroori hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Prakaar",
+    "Udaharan",
+    "Dhyan rakho"
+   ],
+   "rows": [
+    [
+     "Bhaashik (verbal)",
+     "Baat karna, phone, presentation",
+     "Saaf, dheere aur sahi shabd"
+    ],
+    [
+     "Abhaashik",
+     "Muskan, aankh, haath, mudra",
+     "Shareer ka sandesh shabdon se na takraye"
+    ],
+    [
+     "Likhit",
+     "Email, notice, report, resume",
+     "Sahi bhasha, spelling, vishay line"
+    ],
+    [
+     "Sunna (listening)",
+     "Dhyan se sunna aur dohrna",
+     "Beech me tokna nahi, note banana"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Active listening aur feedback",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Feedback se sandesh saaf hota hai."
+   "text": "Active listening ka matlab hai poora dhyan dena - sunte waqt phone door rakho, sir hilakar haan kaho, aur aakhir me dohraakar confirm karo: \"Aap keh rahe hain ki kal 5 baje milna hai, sahi?\" Isse galtfehmi ka khatra khatam ho jaata hai. Feedback do tarah ka hota hai: sakaratmak (jo achha laga) aur sudhaar wala (kya behtar ho sakta hai). Feedback dete waqt kaam ki baat karo, vyakti par hamla nahi.",
+   "deep": true
   },
   {
-   "type": "p",
-   "text": "Resume, email aur interview me saaf bhasha."
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Naye student ko class ke saamne parichay dena hai. 2 minute ka bhaashan kaise tayyar karega aur kya galtiyan bachega?",
+     ""
+    ],
+    [
+     "(1) Pehle dhancha likho: Namaste + naam + gaon/school + shauk + aage ka lakshya.",
+     ""
+    ],
+    [
+     "(2) Har mudde ke liye ek line - zyada lamba na karo.",
+     ""
+    ],
+    [
+     "(3) Aaina dekhkar ya phone me record karke abhyas karo; speed aur awaaz jaancho.",
+     ""
+    ],
+    [
+     "(4) Bolte waqt seedha khade raho, haath hilao, sabki taraf dekho.",
+     ""
+    ],
+    [
+     "(5) Aakhir me \"dhanyavaad\" kaho aur muskurao.",
+     ""
+    ],
+    [
+     "(6) Galtiyan: ek hi baat dohrana, bahut jaldi bolna, kaagaz me muh daal kar padhna, aur galti hone par ghabrakar ruk jaana.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: bolte waqt doosre ki baat kaatna - isse sandesh toota jaata hai aur saamne wala bolna band kar deta hai. Doosri galti: feedback ko \"aalochna\" samajhkar naraz ho jaana; feedback seekhne ka mauka hai. Teesri galti: email me bina vishay (subject) line ke likhna - aise mail aksar anadekhe reh jaate hain."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: 7-38-55 ka niyam - shabd 7%, awaaz 38%, shareer ki bhasha 55%. Achhe sambhashak ki teen nishaniyan: dhyan se sunna, saaf bolna, aur samay par sahi feedback dena."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Communication chakra ke chaar hisse?   (Uttar: Sender, message, receiver, feedback.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Non-verbal communication ke do udaharan do.   (Uttar: Muskaan aur aankh milaakar baat karna.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Parichay aur feedback",
+   "text": "Do dost jodi banao. Ek minute me apna parichay do; doosra sirf sunkar dohraaye ki kya samjha, phir ek achhi baat aur ek sudhaar bataaye.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Sambhashan (communication) - bhejna aur samajhna.",
+    "Bhaashik (verbal), abhaashik (non-verbal) aur likhit.",
+    "Sunna (active listening) aadha kaam hai.",
+    "Feedback se sandesh saaf hota hai.",
+    "Resume, email aur interview me saaf bhasha."
+   ],
+   "deep": true
   },
   {
    "type": "table",
@@ -223,6 +354,45 @@
        "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
       }
      ]
+    },
+    {
+     "name": "Abhyas (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Communication ka poora chakra likho.",
+       "a": "Sender - message - channel - receiver - feedback."
+      },
+      {
+       "q": "Verbal aur non-verbal me farak batao.",
+       "a": "Verbal shabdon se (bolna/likhna); non-verbal shareer, chehre aur awaaz ke leh se."
+      },
+      {
+       "q": "Active listening ka ek tarika likho.",
+       "a": "Sunne ke baad dohraakar confirm karna."
+      },
+      {
+       "q": "Feedback ke do prakar likho.",
+       "a": "Sakaratmak (achhi baat) aur sudhaar wala (kya behtar ho sakta hai)."
+      },
+      {
+       "q": "Email me subject line kyun zaroori hai?",
+       "a": "Isse padhne wale ko pata chalta hai mail kis bare me hai - jaldi jawab milta hai."
+      },
+      {
+       "q": "Interview me sabse zyada asar kis cheez ka hota hai?",
+       "a": "Shareer ki bhasha (55%)."
+      },
+      {
+       "q": "Sunne wale ki galti likho.",
+       "a": "Beech me tokna, dhyan bhatakna, pehle se nishkarsh nikalna."
+      },
+      {
+       "q": "Communication sudharne ke do tarike likho.",
+       "a": "Record karke sunna aur aaine ke saamne abhyas karna."
+      }
+     ],
+     "deep": true
     }
    ],
    "tag": "board-enriched"
@@ -233,5 +403,14 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
   }
- ]
+ ],
+ "deep_points": [
+  "Sambhashan (communication) - bhejna aur samajhna.",
+  "Bhaashik (verbal), abhaashik (non-verbal) aur likhit.",
+  "Sunna (active listening) aadha kaam hai.",
+  "Feedback se sandesh saaf hota hai.",
+  "Resume, email aur interview me saaf bhasha."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

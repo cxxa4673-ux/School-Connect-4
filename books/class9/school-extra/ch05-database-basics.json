@@ -15,24 +15,196 @@
    "text": "Database Basics and DBMS (Information Technology) - padho, samjho, karo."
   },
   {
-   "type": "p",
-   "text": "Database - organised data ka sangrah."
+   "type": "h2",
+   "text": "1. Database - sangathit data ka bhandaar",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Table - row (record) aur column (field)."
+   "text": "Database ek aisa bhandaar hai jahan data is tarah rakha jaata hai ki usko dhondhna, badalna aur surakshit rakhna aasan ho. Library ka udaharan lo: agar kitaabein is tarah rakhi jaayein ki naam, lekhak aur vishay se turant mil jaayein - wahi database hai. Kagaz ke register se database ka farak yahi hai ki computer record ko seconds me dhoondh leta hai.",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Primary key - har record ki alag pehchaan."
+   "text": "Database me data table ke roop me rehta hai. Table ke column ko field kehte hain aur row ko record. Har record kisi ek vyakti ya cheez ke bare me hota hoon - jaise ek student ka roll number, naam, class aur marks. DBMS woh software hai jo yeh tables banata, unme data daalta aur query chalata hai: MySQL, MS Access, PostgreSQL.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Matlab",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Database",
+     "Sangathit data ka sangrah",
+     "School ka poora record"
+    ],
+    [
+     "Table",
+     "Ek hi vishay ka data",
+     "students table"
+    ],
+    [
+     "Field (column)",
+     "Ek khoobi/gun",
+     "naam, class, marks"
+    ],
+    [
+     "Record (row)",
+     "Ek vyakti ka poora vivaran",
+     "Roll 12, Aisha, 9-A, 78"
+    ],
+    [
+     "Primary key",
+     "Har record ki alag pehchaan",
+     "roll_no"
+    ],
+    [
+     "Query",
+     "Database se sawaal",
+     "SELECT * FROM students WHERE marks>60"
+    ],
+    [
+     "DBMS",
+     "Database chalane wala software",
+     "MySQL, MS Access"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Primary key, query aur DBMS ke faayde",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Query se sawaal puchhte hain - SQL."
+   "text": "Primary key woh field hai jiski value table me kabhi dohraai nahi jaati - jaise roll number ya aadhaar number. Isi se pata chalta hai ki kaun sa record kiska hai. Query puchne ki bhasha SQL hai: SELECT (kya dikhana hai), FROM (kis table se), WHERE (kis shart par). SQL ek hi line me saikdon record chhaant deti hai, jo register se namumkin tha.",
+   "deep": true
   },
   {
-   "type": "p",
-   "text": "DBMS ke fayde - suraksha, speed, sharing."
+   "type": "table",
+   "head": [
+    "Faayda",
+    "Matlab"
+   ],
+   "rows": [
+    [
+     "Speed",
+     "Seconds me record mil jaata hai"
+    ],
+    [
+     "Sharing",
+     "Ek hi data par kai log kaam kar sakte hain"
+    ],
+    [
+     "Suraksha",
+     "Password aur permission se data safe"
+    ],
+    [
+     "Kam duplicate",
+     "Ek jagah badlao, sab jagah dikhta hai"
+    ],
+    [
+     "Backup",
+     "Ek command me poora data surakshit"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: School ko aisa table chahiye jisme students ka record, aur ek aur table jisme unke marks ho. Fields socho aur primary key chuno.",
+     ""
+    ],
+    [
+     "(1) Pehla table students: roll_no (primary key), naam, class, section, phone.",
+     ""
+    ],
+    [
+     "(2) Doosra table marks: roll_no, subject, term, marks.",
+     ""
+    ],
+    [
+     "(3) Yahan roll_no students ka primary key hai; marks table me woh \"foreign key\" ban jaata hai - isi se dono table jude rehte hain.",
+     ""
+    ],
+    [
+     "(4) Naam ko primary key na banao, kyunki do bachchon ka naam same ho sakta hai - lekin roll number kabhi nahi dohraata.",
+     ""
+    ],
+    [
+     "(5) Query se ek hi line me answer: SELECT naam, marks FROM students, marks WHERE students.roll_no = marks.roll_no AND marks.marks > 60.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: ek hi bade table me sab kuch thoos dena - naam, subject, teacher, marks - jisse data baar-baar dohrata hai. Doosri galti: bina primary key ke table banana; phir do sau records me pata nahi chalega ki kaun kiska hai. Teesri galti: query me WHERE bhool jaana - bina shart ki SELECT poori table dikha degi."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: table = vishay, row = record (ek vyakti), column = field (ek gun), primary key = alag pehchaan. SQL ke teen shabd yaad rakho: SELECT ... FROM ... WHERE."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Record aur field me farak bataao.   (Uttar: Record ek row (ek vyakti ka poora vivaran); field ek column (ek khoobi).)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Primary key kaisi value honi chahiye?   (Uttar: Alag-alag (unique) aur khaali nahi.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Apna table banao",
+   "text": "Kagaz par \"mera school bag\" ka table banao: item, prakaar, kitne hain, kahan rakha hai - 8 record likho aur ek field ko primary key chuno.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Database - organised data ka sangrah.",
+    "Table - row (record) aur column (field).",
+    "Primary key - har record ki alag pehchaan.",
+    "Query se sawaal puchhte hain - SQL.",
+    "DBMS ke fayde - suraksha, speed, sharing."
+   ],
+   "deep": true
   },
   {
    "type": "table",
@@ -223,6 +395,45 @@
        "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
       }
      ]
+    },
+    {
+     "name": "Abhyas (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Database kya hai? Ek udaharan do.",
+       "a": "Sangathit data ka bhandaar jahan dhondhna-badalna aasan ho - school ka student record."
+      },
+      {
+       "q": "Table, record aur field ko ek-ek line me samjhao.",
+       "a": "Table ek vishay ka data; record Ek vyakti ka vivaran (row); field ek khoobi (column)."
+      },
+      {
+       "q": "Primary key kab kaam nahi aayegi?",
+       "a": "Jab uski value dohraane lage - jaise naam."
+      },
+      {
+       "q": "DBMS ke teen faayde likho.",
+       "a": "Speed, sharing, suraksha."
+      },
+      {
+       "q": "SQL me SELECT, FROM, WHERE ka kya kaam hai?",
+       "a": "Kya dikhana hai, kis table se, kis shart par."
+      },
+      {
+       "q": "Query se kya hota hai?",
+       "a": "Data se sawaal puchhne par turant sahi record milta hai."
+      },
+      {
+       "q": "Foreign key kya batati hai?",
+       "a": "Do table ke record ka rishta - jaise marks wala roll_no students table se juda hai."
+      },
+      {
+       "q": "Kagaz ke register se database kahan behtar hai?",
+       "a": "Dhoondhna, badalna, backup aur duplicate rokna - sab aasan aur surakshit."
+      }
+     ],
+     "deep": true
     }
    ],
    "tag": "board-enriched"
@@ -233,5 +444,14 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
   }
- ]
+ ],
+ "deep_points": [
+  "Database - organised data ka sangrah.",
+  "Table - row (record) aur column (field).",
+  "Primary key - har record ki alag pehchaan.",
+  "Query se sawaal puchhte hain - SQL.",
+  "DBMS ke fayde - suraksha, speed, sharing."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }
