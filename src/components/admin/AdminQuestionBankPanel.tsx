@@ -530,21 +530,21 @@ export const AdminQuestionBankPanel: React.FC = () => {
               chapter/topic from the list, or type a brand-new one. Picking keeps
               the bank's tags consistent, which is what makes filtering work. */}
           <div className="grid sm:grid-cols-3 gap-2">
-            <select value={draft.examType} onChange={(e) => setDraft((d) => ({ ...d, examType: e.target.value }))} className={inputCls}>
+            <select aria-label="Question exam" value={draft.examType} onChange={(e) => setDraft((d) => ({ ...d, examType: e.target.value }))} className={inputCls}>
               {examChoices.map((x) => <option key={x}>{x}</option>)}
             </select>
-            <input list="qb-subjects" value={draft.subject} onChange={(e) => setDraft((d) => ({ ...d, subject: e.target.value }))} placeholder="Subject" className={inputCls} />
-            <input list="qb-chapters" value={draft.chapter} onChange={(e) => setDraft((d) => ({ ...d, chapter: e.target.value }))} placeholder="Chapter *" className={inputCls} />
-            <input list="qb-topics" value={draft.topic} onChange={(e) => setDraft((d) => ({ ...d, topic: e.target.value }))} placeholder="Topic" className={inputCls} />
+            <input aria-label="Question subject" list="qb-subjects" value={draft.subject} onChange={(e) => setDraft((d) => ({ ...d, subject: e.target.value }))} placeholder="Subject" className={inputCls} />
+            <input aria-label="Question chapter" list="qb-chapters" value={draft.chapter} onChange={(e) => setDraft((d) => ({ ...d, chapter: e.target.value }))} placeholder="Chapter *" className={inputCls} />
+            <input aria-label="Question topic" list="qb-topics" value={draft.topic} onChange={(e) => setDraft((d) => ({ ...d, topic: e.target.value }))} placeholder="Topic" className={inputCls} />
             {/* A free-text year accepted "20233" and the row then matched no
                 filter. A picker cannot produce a year that does not exist. */}
-            <select value={draft.year ?? ''} onChange={(e) => setDraft((d) => ({ ...d, year: Number(e.target.value) || undefined }))} className={inputCls}>
+            <select aria-label="Question year" value={draft.year ?? ''} onChange={(e) => setDraft((d) => ({ ...d, year: Number(e.target.value) || undefined }))} className={inputCls}>
               <option value="">Year (optional)</option>
               {yearChoices.map((y) => <option key={y} value={y}>{y}</option>)}
             </select>
             {/* Easy/Medium/Hard — the scale the student PYQ UI actually reads. */}
-            <input value={draft.shiftOrSet || ''} onChange={(e) => setDraft((d) => ({ ...d, shiftOrSet: e.target.value }))} maxLength={120} placeholder="Paper/sitting (catalog ka shiftOrSet)" className={inputCls} />
-            <select value={draft.difficulty} onChange={(e) => setDraft((d) => ({ ...d, difficulty: e.target.value }))} className={inputCls}>
+            <input aria-label="Question paper or sitting" value={draft.shiftOrSet || ''} onChange={(e) => setDraft((d) => ({ ...d, shiftOrSet: e.target.value }))} maxLength={120} placeholder="Paper/sitting (catalog ka shiftOrSet)" className={inputCls} />
+            <select aria-label="Question difficulty" value={draft.difficulty} onChange={(e) => setDraft((d) => ({ ...d, difficulty: e.target.value }))} className={inputCls}>
               {QUESTION_DIFFICULTIES.map((x) => <option key={x}>{x}</option>)}
             </select>
           </div>
