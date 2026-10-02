@@ -44,6 +44,19 @@ export const ExamClassManager: React.FC = () => {
 
   const flash = (ok: boolean, text: string) => setMsg({ ok, text });
 
+  /**
+   * An add/remove is only half-done when React state changes — the row still
+   * has to land in the database. Wait for that answer and correct the toast if
+   * the backend refused, instead of letting the entry quietly disappear on the
+   * next reload.
+   */
+  const trackSync = (res: { sync?: Promise<{ ok: boolean; message?: string }> }, label: string) => {
+    if (!res.sync) return;
+    void res.sync.then((out) => {
+      if (!out.ok) flash(false, out.message || `"${label}" database me save nahi hua — reload par wapas chala jayega.`);
+    });
+  };
+
   // Clear the toast on a timer, and never after unmount.
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   useEffect(() => {
@@ -75,7 +88,8 @@ export const ExamClassManager: React.FC = () => {
       return;
     }
     setExamInput('');
-    flash(true, `Exam "${value}" added and synced to database.`);
+    flash(true, `Exam "${value}" added.`);
+    trackSync(res, value);
   };
 
   const submitClass = () => {
@@ -98,7 +112,8 @@ export const ExamClassManager: React.FC = () => {
       return;
     }
     setClassInput('');
-    flash(true, `Class "${value}" added and synced to database.`);
+    flash(true, `Class "${value}" added.`);
+    trackSync(res, value);
   };
 
   const confirmRemove = () => {
@@ -111,10 +126,9 @@ export const ExamClassManager: React.FC = () => {
     }
     flash(
       true,
-      pending.kind === 'exam'
-        ? `Exam "${pending.value}" removed from database and code.`
-        : `Class "${pending.value}" removed from database and code.`
+      pending.kind === 'exam' ? `Exam "${pending.value}" removed.` : `Class "${pending.value}" removed.`
     );
+    trackSync(res, pending.value);
     setPending(null);
   };
 
@@ -125,7 +139,7 @@ export const ExamClassManager: React.FC = () => {
           <BookOpen className="w-4 h-4 text-blue-400" /> Manage Exams &amp; Classes (Dynamic Master Catalog)
         </h2>
         <p className="text-[11px] text-slate-400 mt-1">
-          Add or remove the exams and classes available across the platform. Changes persist in Supabase and sync instantly to all student and teacher dropdowns.
+          Add or remove the exams and classes available across the platform. Saved entries sync to every student and teacher dropdown; if a save is refused you will see it here.
         </p>
       </div>
 

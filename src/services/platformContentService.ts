@@ -235,6 +235,23 @@ export function publishPlatformNotes(
   return send('POST', '/api/platform-content/notes', item, profile);
 }
 
+/* ── Exam / class catalog ───────────────────────────────────────────────── */
+
+/**
+ * Add or remove a shared exam/class option as the PLATFORM admin.
+ *
+ * The browser cannot write `exam_options` / `class_options` from a
+ * platform-admin account: RLS allows institution_admin only (migrations 029 +
+ * 036). This route does it with the service-role key after re-checking the
+ * admin email, so the entry actually survives a reload.
+ */
+export function savePlatformCatalogEntry(
+  entry: { kind: 'exam' | 'class'; action: 'add' | 'remove'; label: string },
+  profile?: Record<string, unknown> | null
+): Promise<ContentResult> {
+  return send('POST', '/api/platform-content/catalog', entry, profile);
+}
+
 /* ── Analytics ──────────────────────────────────────────────────────────── */
 
 export function fetchPlatformAnalytics(

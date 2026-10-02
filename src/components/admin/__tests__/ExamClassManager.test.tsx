@@ -19,8 +19,12 @@ const state: {
   canManageCatalog: boolean;
 } = { exams: ['JEE Main'], classes: ['Class 10'], canManageCatalog: true };
 
+let examSync: Promise<{ ok: boolean; message?: string }> | undefined;
+
 const addExam = vi.fn((v: string) =>
-  state.canManageCatalog ? (state.exams.push(v), { ok: true }) : { ok: false, message: 'Only an institution admin or the platform admin can change the shared exam/class catalog.' }
+  state.canManageCatalog
+    ? (state.exams.push(v), { ok: true, sync: examSync })
+    : { ok: false, message: 'Only an institution admin or the platform admin can change the shared exam/class catalog.' }
 );
 const addClass = vi.fn((v: string) =>
   state.canManageCatalog ? (state.classes.push(v), { ok: true }) : { ok: false, message: 'Not allowed.' }
@@ -48,6 +52,16 @@ describe('ExamClassManager', () => {
     fireEvent.click(screen.getByRole('button', { name: /add exam/i }));
     expect(addExam).toHaveBeenCalledWith('IIT JAM');
     expect(screen.getByRole('status').textContent).toMatch(/IIT JAM/);
+  });
+
+  it('replaces the optimistic toast when the database refuses the row', async () => {
+    state.canManageCatalog = true;
+    examSync = Promise.resolve({ ok: false, message: 'Database ne ye entry reject kar di.' });
+    render(<ExamClassManager />);
+    fireEvent.change(screen.getByLabelText('New exam name'), { target: { value: 'IAT' } });
+    fireEvent.click(screen.getByRole('button', { name: /add exam/i }));
+    await screen.findByText(/reject kar di/i);
+    examSync = undefined;
   });
 
   it('never claims success when the account cannot edit the catalog', () => {

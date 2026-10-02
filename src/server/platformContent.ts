@@ -683,6 +683,43 @@ export function registerPlatformContent(
     res.json({ ok: true, message: `"${title}" publish ho gaya — Study Repository me sabko dikhega.` });
   });
 
+  /* ── Exam / class catalog — platform admin only ─────────────────────── */
+  //
+  // POST /api/platform-content/catalog  { kind:'exam'|'class', action:'add'|'remove', label }
+  //
+  // WHY A SERVER ROUTE: `exam_options` / `class_options` RLS is
+  // institution_admin-only (migrations 029 + 036). The platform admin is an
+  // ORDINARY account (capability = PLATFORM_ADMIN_EMAIL(S)), so its browser
+  // write is rejected by RLS — the exam appeared in the UI and vanished on the
+  // next reload. The service-role client writes it here, after the same
+  // server-side email check every other route in this file performs.
+  app.post('/api/platform-content/catalog', auth, limiter, async (req: Request, res) => {
+    const uid = await requirePlatformAdmin(req);
+    if (!uid) return nope(res);
+    const db = getDb();
+    if (!db) return bad(res, 'BACKEND_NOT_CONFIGURED', 'Backend available nahi hai.', 503);
+
+    const kind = sanitizeString(req.body?.kind, 10).trim();
+    const action = sanitizeString(req.body?.action, 10).trim();
+    const label = sanitizeString(req.body?.label, 60).trim().replace(/\s+/g, ' ');
+    if (kind !== 'exam' && kind !== 'class') return bad(res, 'BAD_REQUEST', "kind 'exam' ya 'class' hona chahiye.");
+    if (action !== 'add' && action !== 'remove') return bad(res, 'BAD_REQUEST', "action 'add' ya 'remove' hona chahiye.");
+    if (!label) return bad(res, 'BAD_REQUEST', 'Label khali nahi ho sakta.');
+
+    const table = kind === 'exam' ? 'exam_options' : 'class_options';
+    const id = label.toLowerCase().replace(/[^a-z0-9]+/g, '_');
+
+    if (action === 'remove') {
+      const { error } = await db.from(table).delete().eq('id', id);
+      if (error) return bad(res, 'DB_ERROR', `"${label}" remove nahi hua: ${error.message}`, 500);
+      return res.json({ ok: true, message: `"${label}" catalog se hata diya gaya.` });
+    }
+
+    const { error } = await db.from(table).upsert({ id, label }, { onConflict: 'id' });
+    if (error) return bad(res, 'DB_ERROR', `"${label}" save nahi hua: ${error.message}`, 500);
+    res.json({ ok: true, message: `"${label}" catalog me save ho gaya — sabke dropdown me dikhega.` });
+  });
+
   /* ── Purge ALL fake/demo data — platform admin only ─────────────────── */
   // POST /api/platform-admin/purge  body: { confirm: 'PURGE_ALL_FAKE', tables: [...] }
   // Deletes ALL rows from selected tables to get to honest zero state.

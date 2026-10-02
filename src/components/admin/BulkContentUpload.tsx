@@ -44,10 +44,17 @@ const inputCls = 'bg-slate-950/60 border border-slate-700 rounded-lg px-3 py-2 t
  */
 export const BulkContentUpload: React.FC = () => {
   const app = useApp();
-  const { currentUser, currentExam, importQuestionBank, addMarketplaceItem, importSyllabusBatch } = app;
+  const { currentUser, currentExam, importQuestionBank, addMarketplaceItem, importSyllabusBatch, platformAdmin } = app;
   const availableExams: string[] = Array.isArray(app.availableExams) ? app.availableExams : [];
   const questions = Array.isArray(app.questions) ? app.questions : [];
-  const isStaff = currentUser?.role === 'teacher' || currentUser?.role === 'institution_admin';
+  /**
+   * Who may bulk-upload. BUGFIX: this was role-only, so inside the Platform
+   * Admin Console ("Curriculum & Exams" tab) the whole panel rendered `null`
+   * for the owner account — the capability comes from PLATFORM_ADMIN_EMAIL(S),
+   * not from the role, so the uploader simply was not on screen.
+   */
+  const isStaff =
+    currentUser?.role === 'teacher' || currentUser?.role === 'institution_admin' || platformAdmin;
   const localMode = getStorageMode() !== 'supabase';
 
   const [tab, setTab] = useState<'questions' | 'material' | 'syllabus'>('questions');

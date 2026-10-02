@@ -55,6 +55,7 @@ import { adoptServerSessionFor } from '../services/authService';
 import { moveStudentOnServer, unenrollStudentOnServer } from '../services/institutionService';
 import { institutionLinkPost, requestInstitutionJoinOnServer, respondInstitutionJoinOnServer, inviteStudentOnServer, respondInstitutionInviteOnServer } from '../services/institutionLinkService';
 import { DEFAULT_EXAM_CATALOG, DEFAULT_CLASS_CATALOG, mergeCatalogWithDefaults } from '../lib/examCatalog';
+import { savePlatformCatalogEntry } from '../services/platformContentService';
 import {
   canAccessView,
   isViewAllowedForRole,
@@ -227,8 +228,19 @@ export type DeleteVerification =
   | { kind: 'password'; password: string }
   | { kind: 'otp'; channel: 'email' | 'phone'; contact: string; code: string };
 
-/** Outcome of an exam/class catalog write (add or remove). */
-export type CatalogWriteResult = { ok: boolean; message?: string };
+/**
+ * Outcome of an exam/class catalog write (add or remove).
+ *
+ * `ok` is the IMMEDIATE, local outcome (permission + duplicate checks, state
+ * updated). `sync` resolves with what the DATABASE said, so the panel can
+ * replace an optimistic "added" with the truth if the row was rejected
+ * instead of letting it quietly vanish on the next reload.
+ */
+export type CatalogWriteResult = {
+  ok: boolean;
+  message?: string;
+  sync?: Promise<{ ok: boolean; message?: string }>;
+};
 
 interface AppContextType {
   // Navigation & View
@@ -1212,6 +1224,38 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     message: 'Only an institution admin or the platform admin can change the shared exam/class catalog.',
   };
 
+  /**
+   * Persist one catalog entry and report what the backend said.
+   *
+   * Two paths, because the two admin kinds have different database rights:
+   *  - institution_admin writes directly (RLS allows it, migrations 029/036);
+   *  - the platform admin goes through /api/platform-content/catalog, whose
+   *    service-role client is the only way its write can pass that RLS.
+   * Local/demo mode has no backend: the localStorage cache is the store, so
+   * the write is reported as saved locally.
+   */
+  const persistCatalogEntry = async (
+    kind: 'exam' | 'class',
+    action: 'add' | 'remove',
+    label: string
+  ): Promise<{ ok: boolean; message?: string }> => {
+    const collection = kind === 'exam' ? 'exams' : 'classes';
+    const rowId = label.toLowerCase().replace(/[^a-z0-9]+/g, '_');
+    if (getStorageModeFromConfig() !== 'supabase') {
+      return { ok: true, message: 'Saved on this device (no backend configured).' };
+    }
+    if (currentUser.role !== 'institution_admin' && platformAdmin) {
+      const res = await savePlatformCatalogEntry({ kind, action, label }, { id: currentUser.id, email: currentUser.email, role: currentUser.role });
+      return { ok: res.ok, message: res.message };
+    }
+    if (action === 'remove') {
+      await deleteRow(collection, rowId);
+      return { ok: true };
+    }
+    const res = await upsertCollectionResult(collection, [{ id: rowId, label }]);
+    return { ok: res.ok, message: res.ok ? undefined : res.error || 'Database ne ye entry reject kar di.' };
+  };
+
   const addExam = (exam: string): CatalogWriteResult => {
     const trimmed = exam.trim();
     if (!trimmed) return { ok: false, message: 'Type an exam name first.' };
@@ -1221,18 +1265,16 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     setExams((prev) =>
       prev.some((e) => e.toLowerCase() === trimmed.toLowerCase()) ? prev : [...prev, trimmed as ExamType]
     );
-    const examId = trimmed.toLowerCase().replace(/[^a-z0-9]+/g, '_');
-    upsertCollection('exams', [{ id: examId, label: trimmed }]);
+    const sync = persistCatalogEntry('exam', 'add', trimmed);
     logAdminAction('add_exam', 'exam_options', trimmed, undefined, { label: trimmed }, currentUser.id, currentUser.role);
-    return { ok: true };
+    return { ok: true, sync };
   };
   const removeExam = (exam: string): CatalogWriteResult => {
     if (!canManageCatalog) return DENIED;
     setExams((prev) => prev.filter((e) => e !== exam));
-    const examId = exam.toLowerCase().replace(/[^a-z0-9]+/g, '_');
-    void deleteRow('exams', examId);
+    const sync = persistCatalogEntry('exam', 'remove', exam);
     logAdminAction('remove_exam', 'exam_options', exam, { label: exam }, undefined, currentUser.id, currentUser.role);
-    return { ok: true };
+    return { ok: true, sync };
   };
   const addClass = (cls: string): CatalogWriteResult => {
     const trimmed = cls.trim();
@@ -1243,18 +1285,16 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     setClasses((prev) =>
       prev.some((c) => c.toLowerCase() === trimmed.toLowerCase()) ? prev : [...prev, trimmed]
     );
-    const classId = trimmed.toLowerCase().replace(/[^a-z0-9]+/g, '_');
-    upsertCollection('classes', [{ id: classId, label: trimmed }]);
+    const sync = persistCatalogEntry('class', 'add', trimmed);
     logAdminAction('add_class', 'class_options', trimmed, undefined, { label: trimmed }, currentUser.id, currentUser.role);
-    return { ok: true };
+    return { ok: true, sync };
   };
   const removeClass = (cls: string): CatalogWriteResult => {
     if (!canManageCatalog) return DENIED;
     setClasses((prev) => prev.filter((c) => c !== cls));
-    const classId = cls.toLowerCase().replace(/[^a-z0-9]+/g, '_');
-    void deleteRow('classes', classId);
+    const sync = persistCatalogEntry('class', 'remove', cls);
     logAdminAction('remove_class', 'class_options', cls, { label: cls }, undefined, currentUser.id, currentUser.role);
-    return { ok: true };
+    return { ok: true, sync };
   };
 
   // 3-Line Hamburger Menu Sidebar Toggle
