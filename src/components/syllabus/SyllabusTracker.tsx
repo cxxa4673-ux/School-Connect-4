@@ -1,8 +1,9 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { getStorageMode } from '../../lib/config';
 import { useApp } from '../../context/AppContext';
 import { SubjectName } from '../../types';
 import { examTargetLabel } from '../../lib/examSchedule';
+import { subjectsForExam } from '../../lib/subjectScope';
 import { BookOpen, CircleCheck as CheckCircle2, Sparkles, Layers, ChevronDown, ChevronUp, User, Users, Heart, GraduationCap, MessageSquare, ShieldAlert, ArrowRight, RefreshCw, Search } from 'lucide-react';
 import { ChapterLibraryStrip } from '../study/ChapterLibraryStrip';
 import { primarySubject } from '../../lib/teacherSubject';
@@ -13,6 +14,7 @@ export const SyllabusTracker: React.FC = () => {
   const {
     currentUser,
     currentExam,
+    setCurrentExam,
     syllabus,
     childMirror,
     studentSyllabusRecords,
@@ -29,6 +31,25 @@ export const SyllabusTracker: React.FC = () => {
   } = useApp();
 
   const [selectedSubject, setSelectedSubject] = useState<SubjectName | 'All'>('All');
+  const [selectedClass, setSelectedClass] = useState<string>(() => {
+    const cls = currentUser.standardClass || '';
+    if (cls.includes('11')) return 'Class 11';
+    if (cls.includes('12')) return 'Class 12';
+    if (cls.includes('10')) return 'Class 10';
+    if (cls.includes('9')) return 'Class 9';
+    return 'All';
+  });
+
+  useEffect(() => {
+    if (currentUser.role === 'student' && currentUser.standardClass) {
+      const cls = currentUser.standardClass;
+      if (cls.includes('11')) setSelectedClass('Class 11');
+      else if (cls.includes('12')) setSelectedClass('Class 12');
+      else if (cls.includes('10')) setSelectedClass('Class 10');
+      else if (cls.includes('9')) setSelectedClass('Class 9');
+    }
+  }, [currentUser.role, currentUser.standardClass]);
+
   const [expandedChapters, setExpandedChapters] = useState<{ [chId: string]: boolean }>({
     ch_phy_1: true,
     ch_chem_1: true,
@@ -369,10 +390,20 @@ export const SyllabusTracker: React.FC = () => {
                       <BookOpen className="w-4 h-4" />
                     </div>
                     <div>
-                      <div className="flex items-center gap-2">
+                      <div className="flex items-center gap-2 flex-wrap">
                         <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono">
                           {ch.subject}
                         </span>
+                        {ch.standardClass && (
+                          <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-300 border border-emerald-500/30 font-mono">
+                            {ch.standardClass}
+                          </span>
+                        )}
+                        {ch.isHighYield && (
+                          <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-500/10 text-amber-300 border border-amber-500/30 font-mono flex items-center gap-1">
+                            🔥 High-Yield
+                          </span>
+                        )}
                         <span className="text-xs font-bold text-white">{ch.name}</span>
                       </div>
                       <div className="flex items-center gap-2 text-[11px] text-slate-400 mt-0.5">
@@ -812,13 +843,37 @@ export const SyllabusTracker: React.FC = () => {
     );
   }
 
+  const examSubjects = useMemo(() => {
+    return subjectsForExam(currentExam);
+  }, [currentExam]);
+
+  const availableClasses = useMemo(() => {
+    const set = new Set<string>();
+    syllabus.forEach((ch) => {
+      if (ch.standardClass) set.add(ch.standardClass);
+    });
+    if (currentUser.standardClass) {
+      if (currentUser.standardClass.includes('11')) set.add('Class 11');
+      if (currentUser.standardClass.includes('12')) set.add('Class 12');
+    }
+    const list = Array.from(set).sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+    return ['All', ...list];
+  }, [syllabus, currentUser.standardClass]);
+
   const filteredChapters = syllabus.filter((ch) => {
     if (selectedSubject !== 'All' && ch.subject !== selectedSubject) return false;
+    if (selectedClass !== 'All') {
+      const chClass = (ch.standardClass || '').toLowerCase().replace(/\s+/g, '');
+      const targetClass = selectedClass.toLowerCase().replace(/\s+/g, '');
+      if (chClass && targetClass && !chClass.includes(targetClass) && !targetClass.includes(chClass)) {
+        return false;
+      }
+    }
     return true;
   });
 
-  const totalTopics = syllabus.reduce((acc, ch) => acc + ch.topics.length, 0);
-  const completedTopics = syllabus.reduce(
+  const totalTopics = filteredChapters.reduce((acc, ch) => acc + ch.topics.length, 0);
+  const completedTopics = filteredChapters.reduce(
     (acc, ch) => acc + ch.topics.filter((t) => t.completed).length,
     0
   );
@@ -829,24 +884,46 @@ export const SyllabusTracker: React.FC = () => {
       {/* Banner */}
       <div className="p-5 rounded-2xl bg-gradient-to-r from-indigo-950/70 via-slate-900 to-slate-900 border border-indigo-500/30 text-white shadow-lg flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 flex-wrap">
             <span className="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
               Personal Syllabus Tracker
             </span>
-            <span className="text-xs text-slate-400 font-mono">{examTargetLabel(currentExam)}</span>
+            <div className="flex items-center gap-1.5 bg-slate-800 px-2 py-0.5 rounded border border-slate-700">
+              <span className="text-xs text-slate-400 font-mono">Exam:</span>
+              <select
+                aria-label="Target Exam"
+                value={currentExam}
+                onChange={(e) => {
+                  setCurrentExam(e.target.value as any);
+                  setSelectedSubject('All');
+                }}
+                className="text-xs bg-transparent text-indigo-300 font-mono font-bold cursor-pointer focus:outline-none"
+              >
+                {['JEE Main', 'NEET UG', 'CBSE Class 12', 'CBSE Class 10', 'CUET UG'].map((ex) => (
+                  <option key={ex} value={ex} className="bg-slate-900 text-slate-200">{ex}</option>
+                ))}
+              </select>
+            </div>
+            {currentUser.standardClass && (
+              <span className="text-xs text-indigo-300 font-mono font-bold bg-slate-800 px-2 py-0.5 rounded border border-slate-700">
+                {currentUser.standardClass}
+              </span>
+            )}
           </div>
           <h1 className="text-xl sm:text-2xl font-black text-white mt-1">
             Complete Syllabus & Topic Completion Tracker
           </h1>
           <p className="text-xs text-slate-300">
-            Track micro-topic coverage, high-yield exam weightage, and spaced revision statuses.
+            Track micro-topic coverage, high-yield exam weightage, and spaced revision statuses customized to your class & exam.
           </p>
         </div>
 
         {/* Big Percentage Widget */}
         <div className="flex items-center gap-4 bg-slate-800/80 p-3.5 rounded-xl border border-slate-700">
           <div className="text-right">
-            <span className="text-xs text-slate-400 block">Overall Preparedness</span>
+            <span className="text-xs text-slate-400 block">
+              {selectedClass !== 'All' || selectedSubject !== 'All' ? 'Filtered Preparedness' : 'Overall Preparedness'}
+            </span>
             <span className="text-2xl font-black text-indigo-300">{syllabusPercent}%</span>
           </div>
           <div className="w-12 h-12 rounded-full border-4 border-indigo-500 flex items-center justify-center font-bold text-xs text-white">
@@ -855,22 +932,69 @@ export const SyllabusTracker: React.FC = () => {
         </div>
       </div>
 
-      {/* Subject filters wrap on narrow screens instead of creating a sideways scroller. */}
+      {/* Class & Level Selector Filter Bar */}
+      <div className="flex flex-wrap items-center justify-between gap-3 bg-slate-900/80 p-3.5 rounded-xl border border-slate-800">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="text-xs font-bold text-slate-400">Class Scope:</span>
+          <div className="flex flex-wrap items-center gap-1.5">
+            {availableClasses.map((cls) => (
+              <Button
+                variant="ghost"
+                key={cls}
+                onClick={() => setSelectedClass(cls)}
+                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition ${
+                  selectedClass === cls
+                    ? 'bg-indigo-600 text-white shadow-sm shadow-indigo-600/30'
+                    : 'bg-slate-800 text-slate-400 hover:text-slate-200'
+                }`}
+                stateful
+              >
+                {cls === 'All' ? '🌐 All Classes' : `📚 ${cls}`}
+              </Button>
+            ))}
+          </div>
+        </div>
+        <div className="text-xs text-slate-500">
+          Showing {filteredChapters.length} chapters
+        </div>
+      </div>
+
+      {/* Subject filters dynamically scoped to active exam */}
       <div className="flex flex-wrap items-center gap-2 pb-2 pt-1 border-b border-slate-800 text-xs font-semibold">
-        {(['All', 'Physics', 'Chemistry', 'Mathematics', 'Biology'] as const).map((sub) => (
+        {(['All', ...examSubjects] as const).map((sub) => (
           <Button variant="ghost"
             key={sub}
             wrap
-            onClick={() => setSelectedSubject(sub)}
+            onClick={() => setSelectedSubject(sub as SubjectName | 'All')}
             className={`max-w-full px-4 py-2 rounded-xl transition-all active:scale-95 min-h-[38px] ${
               selectedSubject === sub
                 ? 'bg-gradient-to-r from-indigo-600 to-blue-600 text-white font-bold shadow-md shadow-indigo-500/30'
                 : 'bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-slate-200 border border-slate-800'
             }`} stateful>
-            {sub === 'All' ? '✨ All Subjects' : sub === 'Physics' ? '⚡ Physics' : sub === 'Chemistry' ? '🧪 Chemistry' : '📐 Mathematics'}
+            {sub === 'All' ? '✨ All Subjects' : sub === 'Physics' ? '⚡ Physics' : sub === 'Chemistry' ? '🧪 Chemistry' : sub === 'Mathematics' ? '📐 Mathematics' : '🧬 Biology'}
           </Button>
         ))}
       </div>
+
+      {/* Empty State when no chapters match filter */}
+      {filteredChapters.length === 0 && (
+        <div className="p-8 rounded-2xl bg-slate-900 border border-slate-800 text-center space-y-3">
+          <BookOpen className="w-8 h-8 text-slate-600 mx-auto" />
+          <h3 className="text-sm font-bold text-slate-200">
+            No chapters match {selectedSubject !== 'All' ? selectedSubject : ''} {selectedClass !== 'All' ? `(${selectedClass})` : ''}
+          </h3>
+          <p className="text-xs text-slate-400 max-w-md mx-auto">
+            Try switching class or subject filters to view other available curriculum chapters.
+          </p>
+          <Button
+            variant="ghost"
+            onClick={() => { setSelectedSubject('All'); setSelectedClass('All'); }}
+            className="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold rounded-lg"
+          >
+            Reset Filters
+          </Button>
+        </div>
+      )}
 
       {/* Chapters Accordion List - Compact on Mobile */}
       <div className="space-y-3">
@@ -912,6 +1036,16 @@ export const SyllabusTracker: React.FC = () => {
                       <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono">
                         {ch.subject}
                       </span>
+                      {ch.standardClass && (
+                        <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-indigo-500/10 text-indigo-300 border border-indigo-500/30 font-mono">
+                          {ch.standardClass}
+                        </span>
+                      )}
+                      {ch.isHighYield && (
+                        <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-500/10 text-amber-300 border border-amber-500/30 font-mono flex items-center gap-1">
+                          🔥 High-Yield
+                        </span>
+                      )}
                       <span className="text-xs sm:text-sm font-bold text-white truncate">{ch.name}</span>
                     </div>
                     <div className="flex items-center gap-2 text-[11px] text-slate-400 mt-1">
@@ -988,9 +1122,9 @@ export const SyllabusTracker: React.FC = () => {
                             : 'bg-slate-900 border-slate-800 text-slate-300 hover:border-slate-700'
                         }`}
                       >
-                        <div className="flex items-center gap-2.5">
+                        <div className="flex items-center gap-2.5 min-w-0">
                           <div
-                            className={`w-4 h-4 rounded flex items-center justify-center border ${
+                            className={`w-4 h-4 rounded flex items-center justify-center border shrink-0 ${
                               topic.completed
                                 ? 'bg-emerald-500 border-emerald-500 text-white'
                                 : 'border-slate-600 bg-slate-800'
@@ -998,16 +1132,41 @@ export const SyllabusTracker: React.FC = () => {
                           >
                             {topic.completed && <CheckCircle2 className="w-3.5 h-3.5" />}
                           </div>
-                          <span className={topic.completed ? 'line-through opacity-80' : ''}>
+                          <span className={`truncate ${topic.completed ? 'line-through opacity-80' : ''}`}>
                             {topic.name}
                           </span>
                         </div>
 
-                        {topic.confidenceLevel && (
-                          <span className="text-[10px] text-slate-500 font-mono">
-                            {topic.confidenceLevel}
-                          </span>
-                        )}
+                        <div className="flex items-center gap-1.5 shrink-0 ml-2 flex-wrap">
+                          {topic.syllabusStatus === 'reduced' && (
+                            <span className="text-[9px] font-bold px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40 font-mono" title="Reduced from latest exam syllabus">
+                              ⚠️ Reduced
+                            </span>
+                          )}
+                          {topic.syllabusStatus === 'out' && (
+                            <span className="text-[9px] font-bold px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/40 font-mono" title="Out of exam syllabus">
+                              ⚠️ Out of Syllabus
+                            </span>
+                          )}
+                          {topic.difficulty && (
+                            <span
+                              className={`text-[9px] font-bold px-1.5 py-0.5 rounded border font-mono ${
+                                topic.difficulty === 'Hard'
+                                  ? 'bg-rose-950/60 text-rose-300 border-rose-800'
+                                  : topic.difficulty === 'Easy'
+                                  ? 'bg-emerald-950/60 text-emerald-300 border-emerald-800'
+                                  : 'bg-amber-950/60 text-amber-300 border-amber-800'
+                              }`}
+                            >
+                              {topic.difficulty}
+                            </span>
+                          )}
+                          {topic.confidenceLevel && (
+                            <span className="text-[10px] text-slate-500 font-mono">
+                              {topic.confidenceLevel}
+                            </span>
+                          )}
+                        </div>
                       </div>
                     ))}
                   </div>

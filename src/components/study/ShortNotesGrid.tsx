@@ -38,18 +38,34 @@ export const ShortNotesGrid: React.FC<ShortNotesGridProps> = ({ focusKnowledgeId
   const packNotes = useMemo(() => (readWeakPack(prepRows)?.items || []).filter((it) => it.notes), [prepRows]);
   const [openPackNote, setOpenPackNote] = useState<string | null>(null);
 
-  const scope = useMemo(() => subjectScope(currentUser, institution, currentExam), [currentUser, institution, currentExam]);
-  const scopedSubjects: SubjectName[] = scope.subjects.length ? scope.subjects : ['Physics', 'Chemistry', 'Mathematics', 'Biology'];
-  const chapters = useMemo(
-    () => items.filter((k) => scopedSubjects.includes(k.subject)),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [items, scopedSubjects.join('|')]
-  );
+  const defaultClass = useMemo(() => {
+    const cls = currentUser.standardClass || '';
+    if (cls.includes('11')) return 'Class 11';
+    if (cls.includes('12')) return 'Class 12';
+    return 'All';
+  }, [currentUser.standardClass]);
 
+  const [classFilter, setClassFilter] = useState<string>(defaultClass);
   const [subject, setSubject] = useState<SubjectName | 'All'>('All');
   const [query, setQuery] = useState('');
   const [open, setOpen] = useState<string | null>(focusKnowledgeId || null);
   const [flash, setFlash] = useState<string | null>(null);
+
+  useEffect(() => {
+    setClassFilter(defaultClass);
+  }, [defaultClass]);
+
+  const scope = useMemo(() => subjectScope(currentUser, institution, currentExam), [currentUser, institution, currentExam]);
+  const scopedSubjects: SubjectName[] = scope.subjects.length ? scope.subjects : ['Physics', 'Chemistry', 'Mathematics', 'Biology'];
+
+  const chapters = useMemo(
+    () => items.filter((k) => {
+      if (!scopedSubjects.includes(k.subject)) return false;
+      if (classFilter !== 'All' && k.classLevel !== classFilter) return false;
+      return true;
+    }),
+    [items, scopedSubjects, classFilter]
+  );
 
   useEffect(() => {
     if (!focusKnowledgeId) return;
@@ -94,6 +110,26 @@ export const ShortNotesGrid: React.FC<ShortNotesGridProps> = ({ focusKnowledgeId
           <h3 className="text-sm font-bold text-white flex items-center gap-2"><Sparkles className="w-4 h-4 text-amber-300" /> High-yield short notes — {chapters.length} chapters</h3>
           <p className="text-xs text-slate-400 mt-0.5">Condensed from the chapter guides: key points, traps and exam strategy for every {currentExam} chapter. Open one, or add it to your flashcards as recall cards.</p>
         </div>
+
+        {/* Class Filter Toggle */}
+        <div className="flex items-center gap-1 bg-slate-800/80 border border-slate-700 rounded-lg p-1">
+          {['All', 'Class 11', 'Class 12'].map((cls) => (
+            <Button
+              variant="ghost"
+              key={cls}
+              type="button"
+              onClick={() => setClassFilter(cls)}
+              className={`px-2.5 py-1 rounded-md text-[11px] font-bold transition ${
+                classFilter === cls ? 'bg-cyan-600 text-white shadow-sm' : 'text-slate-400 hover:text-slate-200'
+              }`}
+              stateful
+            >
+              {cls === 'All' ? 'All Classes' : cls}
+            </Button>
+          ))}
+        </div>
+
+        {/* Subject Filter Toggle */}
         <div className="flex items-center gap-1 bg-slate-800/80 border border-slate-700 rounded-lg p-1">
           {(['All', ...scopedSubjects] as (SubjectName | 'All')[]).map((s) => (
             <Button variant="ghost" key={s} type="button" onClick={() => setSubject(s)} className={`px-2.5 py-1 rounded-md text-[11px] font-bold transition ${subject === s ? 'bg-cyan-600 text-white' : 'text-slate-400 hover:text-slate-200'}`} stateful>
@@ -162,7 +198,14 @@ export const ShortNotesGrid: React.FC<ShortNotesGridProps> = ({ focusKnowledgeId
               className={`p-4 rounded-2xl bg-slate-900 border flex flex-col gap-3 transition ${expanded ? 'border-cyan-500/60 md:col-span-2 xl:col-span-3' : 'border-slate-800 hover:border-cyan-500/40'}`}
             >
               <div className="flex items-center justify-between gap-2">
-                <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${SUBJECT_TONE[k.subject] || 'bg-slate-800 text-slate-300 border-slate-700'}`}>{k.subject}</span>
+                <div className="flex items-center gap-1.5 flex-wrap">
+                  <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${SUBJECT_TONE[k.subject] || 'bg-slate-800 text-slate-300 border-slate-700'}`}>{k.subject}</span>
+                  {k.classLevel && (
+                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full border bg-slate-800 text-slate-300 border-slate-700 font-mono">
+                      {k.classLevel}
+                    </span>
+                  )}
+                </div>
                 <span className="text-[10px] text-slate-400">{readMinutes(k)} min read{k.weightage ? ` · ${k.weightage}` : ''}</span>
               </div>
               <Button variant="ghost" type="button" fullWidth wrap onClick={() => setOpen(expanded ? null : k.id)} className="flex-col items-stretch text-left">

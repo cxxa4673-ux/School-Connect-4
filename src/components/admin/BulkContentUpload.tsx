@@ -1,13 +1,16 @@
 import React, { useMemo, useRef, useState } from 'react';
-import { AlertTriangle, BookOpen, CheckCircle2, Download, FileSpreadsheet, FileText, Upload } from 'lucide-react';
+import { AlertTriangle, BookOpen, CheckCircle2, Download, FileSpreadsheet, FileText, Upload, Layers } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { getStorageMode } from '../../lib/config';
 import {
   NOTES_MARKDOWN_TEMPLATE,
   QUESTION_CSV_TEMPLATE,
+  SYLLABUS_CSV_TEMPLATE,
   parseNotesUpload,
   parseQuestionUpload,
+  parseSyllabusUpload,
   type QuestionUploadResult,
+  type SyllabusUploadResult,
 } from '../../lib/bulkUpload';
 import type { ResourceItem, SubjectName } from '../../types';
 import { displayError } from '../../lib/userFacingError';
@@ -36,19 +39,18 @@ function download(name: string, content: string, type = 'text/plain') {
 const inputCls = 'bg-slate-950/60 border border-slate-700 rounded-lg px-3 py-2 text-xs text-slate-200 focus:outline-none focus:ring-2 focus:ring-cyan-500';
 
 /**
- * Staff bulk upload: questions from a CSV / JSON sheet and study material from
- * Markdown / text / JSON. Everything is validated in the browser and previewed
- * before it is published, so a bad row never reaches students.
+ * Staff bulk upload: questions from a CSV / JSON sheet, study material from
+ * Markdown / text / JSON, and Syllabus chapters/topics from CSV / JSON.
  */
 export const BulkContentUpload: React.FC = () => {
   const app = useApp();
-  const { currentUser, currentExam, importQuestionBank, addMarketplaceItem } = app;
+  const { currentUser, currentExam, importQuestionBank, addMarketplaceItem, importSyllabusBatch } = app;
   const availableExams: string[] = Array.isArray(app.availableExams) ? app.availableExams : [];
   const questions = Array.isArray(app.questions) ? app.questions : [];
   const isStaff = currentUser?.role === 'teacher' || currentUser?.role === 'institution_admin';
   const localMode = getStorageMode() !== 'supabase';
 
-  const [tab, setTab] = useState<'questions' | 'material'>('questions');
+  const [tab, setTab] = useState<'questions' | 'material' | 'syllabus'>('questions');
   const [downloadNotice, setDownloadNotice] = useState<string | null>(null);
   const downloadTemplate = (name: string, content: string, type: string, label: string) => {
     download(name, content, type);
@@ -67,6 +69,16 @@ export const BulkContentUpload: React.FC = () => {
 
   const existingIds = useMemo(() => new Set(questions.map((q) => q.id)), [questions]);
   const alreadyPublished = preview ? preview.questions.filter((q) => existingIds.has(q.id)).length : 0;
+
+  // ---- syllabus
+  const [sylClass, setSylClass] = useState<string>('Class 11');
+  const [sylSubject, setSylSubject] = useState<SubjectName>('Physics');
+  const [sylExam, setSylExam] = useState<string>(currentExam || 'JEE Main');
+  const [sylFileName, setSylFileName] = useState('');
+  const [sylPreview, setSylPreview] = useState<SyllabusUploadResult | null>(null);
+  const [sylPublished, setSylPublished] = useState<string | null>(null);
+  const [sylError, setSylError] = useState<string | null>(null);
+  const sylFileRef = useRef<HTMLInputElement | null>(null);
 
   const readFile = (file: File): Promise<string> =>
     new Promise((resolve, reject) => {
@@ -107,11 +119,46 @@ export const BulkContentUpload: React.FC = () => {
     importQuestionBank({ tests: [], questions: preview.questions });
     const fresh = preview.questions.length - alreadyPublished;
     setPublished(
-      `${preview.questions.length} questions published (${fresh} new, ${alreadyPublished} updated). Students see them in the PYQ Explorer, rapid drills and revision decks${localMode ? ' on this device' : ''}.`
+      `Published ${preview.questions.length} question${preview.questions.length === 1 ? '' : 's'}${alreadyPublished ? ` (${alreadyPublished} updated, ${fresh} new)` : ''} for ${exam}. Practice mode and tests can use them right away.`
     );
     setPreview(null);
     setFileName('');
     if (fileRef.current) fileRef.current.value = '';
+  };
+
+  // ---- syllabus upload
+  const onSyllabusFile = async (file: File | null) => {
+    setSylPublished(null);
+    setSylError(null);
+    setSylPreview(null);
+    if (!file) return;
+    setSylFileName(file.name);
+    try {
+      const text = await readFile(file);
+      const isJson = file.name.endsWith('.json');
+      const result = parseSyllabusUpload(text, isJson ? 'json' : 'csv', {
+        standardClass: sylClass,
+        subject: sylSubject,
+        targetExam: sylExam,
+      });
+      setSylPreview(result);
+      if (result.chapters.length === 0) {
+        setSylError(result.errors[0] || 'No valid chapters or topics found in the file.');
+      }
+    } catch (e) {
+      setSylError(displayError(e instanceof Error ? e.message : '', 'Could not read the file.'));
+    }
+  };
+
+  const publishSyllabus = () => {
+    if (!sylPreview || !sylPreview.chapters.length) return;
+    importSyllabusBatch(sylPreview.chapters);
+    setSylPublished(
+      `Successfully published ${sylPreview.chapters.length} chapters (${sylPreview.totalTopics} micro-topics) to the live syllabus tracker!`
+    );
+    setSylPreview(null);
+    setSylFileName('');
+    if (sylFileRef.current) sylFileRef.current.value = '';
   };
 
   // ---- material
@@ -134,7 +181,6 @@ export const BulkContentUpload: React.FC = () => {
     try {
       const text = await readFile(file);
       const fallbackTitle = file.name.replace(/\.[a-z0-9]+$/i, '').replace(/[-_]+/g, ' ');
-      // Typed title wins; otherwise the file's own "# Title" line; else the file name.
       const { item, error: err, detectedTitle } = parseNotesUpload(text, file.name, {
         title: matTitle.trim(),
         subject: matSubject,
@@ -187,7 +233,7 @@ export const BulkContentUpload: React.FC = () => {
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h3 className="text-sm font-bold text-white flex items-center gap-2">
           <Upload className="w-4 h-4 text-cyan-400" /> Upload your own content
-          <span className="hidden sm:inline text-[11px] font-medium text-slate-400">questions (CSV / JSON) · study material (Markdown / text / JSON)</span>
+          <span className="hidden sm:inline text-[11px] font-medium text-slate-400">questions (CSV / JSON) · study material (Markdown / text / JSON) · syllabus (CSV / JSON)</span>
         </h3>
         <div className="flex items-center gap-1 bg-slate-800/80 border border-slate-700 rounded-lg p-1">
           <Button variant="ghost" type="button" aria-pressed={tab === 'questions'} onClick={() => setTab('questions')} className={`px-2.5 py-1 rounded-md text-[11px] font-bold transition ${tab === 'questions' ? 'bg-cyan-600 text-white' : 'text-slate-400 hover:text-slate-200'}`} stateful>
@@ -195,6 +241,9 @@ export const BulkContentUpload: React.FC = () => {
           </Button>
           <Button variant="ghost" type="button" aria-pressed={tab === 'material'} onClick={() => setTab('material')} className={`px-2.5 py-1 rounded-md text-[11px] font-bold transition ${tab === 'material' ? 'bg-cyan-600 text-white' : 'text-slate-400 hover:text-slate-200'}`} stateful>
             <BookOpen className="w-3 h-3 inline mr-1" /> Study material
+          </Button>
+          <Button variant="ghost" type="button" aria-pressed={tab === 'syllabus'} onClick={() => setTab('syllabus')} className={`px-2.5 py-1 rounded-md text-[11px] font-bold transition ${tab === 'syllabus' ? 'bg-cyan-600 text-white' : 'text-slate-400 hover:text-slate-200'}`} stateful>
+            <Layers className="w-3 h-3 inline mr-1" /> Syllabus
           </Button>
         </div>
       </div>
@@ -212,25 +261,25 @@ export const BulkContentUpload: React.FC = () => {
           </p>
           <div className="grid sm:grid-cols-3 gap-2">
             <label className="text-[11px] text-slate-400">
-              Exam (used when a row has none)
+              Exam
               <select className={`${inputCls} w-full mt-1`} value={exam} onChange={(e) => setExam(e.target.value)}>
-                {Array.from(new Set([exam, ...availableExams])).map((ex) => (
+                {availableExams.map((ex) => (
                   <option key={ex} value={ex}>{ex}</option>
                 ))}
               </select>
             </label>
             <label className="text-[11px] text-slate-400">
-              Default subject (optional)
+              Default subject (if empty in CSV)
               <select className={`${inputCls} w-full mt-1`} value={defaultSubject} onChange={(e) => setDefaultSubject(e.target.value as SubjectName | '')}>
-                <option value="">— from each row —</option>
+                <option value="">(Read from sheet)</option>
                 {SUBJECTS.map((s) => (
                   <option key={s} value={s}>{s}</option>
                 ))}
               </select>
             </label>
             <label className="text-[11px] text-slate-400">
-              Default chapter (optional)
-              <input className={`${inputCls} w-full mt-1`} value={defaultChapter} onChange={(e) => setDefaultChapter(e.target.value)} placeholder="e.g. Laws of Motion" />
+              Default chapter (if empty in CSV)
+              <input className={`${inputCls} w-full mt-1`} value={defaultChapter} onChange={(e) => setDefaultChapter(e.target.value)} placeholder="e.g. Thermodynamics" />
             </label>
           </div>
           <div className="flex flex-wrap items-center gap-2">
@@ -239,14 +288,14 @@ export const BulkContentUpload: React.FC = () => {
               <input
                 ref={fileRef}
                 type="file"
-                accept=".csv,.json,text/csv,application/json,text/plain"
+                accept=".csv,.json,text/csv,application/json"
                 className="sr-only"
-                aria-label="Upload questions file"
+                aria-label="Upload question file"
                 onChange={(e) => void onQuestionFile(e.target.files?.[0] || null)}
               />
             </label>
-            <Button variant="ghost" type="button" onClick={() => downloadTemplate('school-connect-questions-template.csv', QUESTION_CSV_TEMPLATE, 'text/csv', 'CSV template')} className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-bold">
-              <Download className="w-3.5 h-3.5" /> CSV template
+            <Button variant="ghost" type="button" onClick={() => downloadTemplate('school-connect-questions-template.csv', QUESTION_CSV_TEMPLATE, 'text/csv', 'Question CSV template')} className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-bold">
+              <Download className="w-3.5 h-3.5" /> Blank CSV template
             </Button>
             {fileName && <span className="text-[11px] text-slate-400 font-mono truncate max-w-[220px]">{fileName}</span>}
           </div>
@@ -263,42 +312,33 @@ export const BulkContentUpload: React.FC = () => {
           )}
 
           {preview && (
-            <div className="rounded-lg border border-slate-800 bg-slate-950/60 p-3 space-y-2" data-testid="upload-preview">
-              <div className="flex flex-wrap items-center gap-3 text-xs">
-                <span className="text-emerald-300 font-bold">{preview.questions.length} ready</span>
-                {alreadyPublished > 0 && <span className="text-slate-400">({alreadyPublished} already published — will be updated)</span>}
-                {preview.issues.length > 0 && <span className="text-amber-300 font-bold">{preview.issues.length} skipped</span>}
-                {preview.duplicates > 0 && <span className="text-slate-400">{preview.duplicates} duplicate rows ignored</span>}
-                <span className="text-slate-500">of {preview.total} rows</span>
+            <div className="rounded-lg border border-slate-800 bg-slate-950/60 p-3 space-y-2">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                <span className="font-semibold text-slate-200">
+                  {preview.questions.length} question{preview.questions.length === 1 ? '' : 's'} ready to publish
+                  {alreadyPublished ? <span className="text-amber-300"> ({alreadyPublished} already in the bank)</span> : null}
+                </span>
+                <span className="text-[11px] text-slate-400">Total rows: {preview.total}</span>
               </div>
-              {preview.questions.length > 0 && (
-                <ul className="text-[11px] text-slate-300 space-y-1 max-h-40 overflow-y-auto custom-scrollbar">
-                  {preview.questions.slice(0, 8).map((q) => (
-                    <li key={q.id} className="flex gap-2">
-                      <span className="text-slate-500 shrink-0">{q.subject} · {q.chapter}</span>
-                      <span className="truncate">{q.questionText}</span>
-                      <span className="text-emerald-300 shrink-0">{q.questionType === 'numerical' ? `= ${q.numericalAnswer}` : `(${String.fromCharCode(97 + q.correctOptionIndex)})`}</span>
-                    </li>
-                  ))}
-                  {preview.questions.length > 8 && <li className="text-slate-500">… and {preview.questions.length - 8} more</li>}
-                </ul>
-              )}
               {preview.issues.length > 0 && (
-                <ul className="text-[11px] text-amber-200 space-y-0.5 max-h-32 overflow-y-auto custom-scrollbar">
-                  {preview.issues.slice(0, 12).map((i) => (
-                    <li key={`${i.row}-${i.message}`}>Row {i.row}: {i.message}</li>
+                <div className="text-[11px] text-amber-200 bg-amber-500/10 border border-amber-500/30 rounded p-2 space-y-0.5 max-h-32 overflow-y-auto custom-scrollbar">
+                  <div className="font-semibold">{preview.issues.length} row{preview.issues.length === 1 ? '' : 's'} skipped:</div>
+                  {preview.issues.slice(0, 10).map((issue, idx) => (
+                    <div key={idx}>Row {issue.row}: {issue.message}</div>
                   ))}
-                  {preview.issues.length > 12 && <li className="text-amber-300/70">… {preview.issues.length - 12} more rows skipped</li>}
-                </ul>
+                  {preview.issues.length > 10 && <div>…and {preview.issues.length - 10} more.</div>}
+                </div>
               )}
-              <div className="flex items-center gap-2 pt-1">
-                <Button variant="ghost" type="button" disabled={preview.questions.length === 0} onClick={publishQuestions} className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-white text-xs font-bold">
-                  <CheckCircle2 className="w-3.5 h-3.5" /> Publish {preview.questions.length} questions
-                </Button>
-                <Button variant="ghost" type="button" onClick={() => { setPreview(null); setFileName(''); if (fileRef.current) fileRef.current.value = ''; }} className="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-bold">
-                  Cancel
-                </Button>
-              </div>
+              {preview.questions.length > 0 && (
+                <div className="flex items-center gap-2 pt-1">
+                  <Button variant="ghost" type="button" onClick={publishQuestions} className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">
+                    <CheckCircle2 className="w-3.5 h-3.5" /> Publish to Question Bank
+                  </Button>
+                  <Button variant="ghost" type="button" onClick={() => { setPreview(null); setFileName(''); if (fileRef.current) fileRef.current.value = ''; }} className="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-bold">
+                    Cancel
+                  </Button>
+                </div>
+              )}
             </div>
           )}
         </div>
@@ -312,7 +352,7 @@ export const BulkContentUpload: React.FC = () => {
           <div className="grid sm:grid-cols-4 gap-2">
             <label className="text-[11px] text-slate-400 sm:col-span-2">
               Title
-              <input className={`${inputCls} w-full mt-1`} value={matTitle} onChange={(e) => setMatTitle(e.target.value)} placeholder="e.g. Thermodynamics — class notes" />
+              <input className={`${inputCls} w-full mt-1`} value={matTitle} onChange={(e) => setMatTitle(e.target.value)} placeholder="e.g. Thermodynamics complete revision guide" />
             </label>
             <label className="text-[11px] text-slate-400">
               Subject
@@ -381,6 +421,116 @@ export const BulkContentUpload: React.FC = () => {
                   <CheckCircle2 className="w-3.5 h-3.5" /> Publish to Study Hub
                 </Button>
                 <Button variant="ghost" type="button" onClick={() => { setMatItem(null); setMatFileName(''); if (matFileRef.current) matFileRef.current.value = ''; }} className="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-bold">
+                  Cancel
+                </Button>
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+
+      {tab === 'syllabus' && (
+        <div className="space-y-3" data-testid="bulk-syllabus-upload">
+          <p className="text-[11px] text-slate-400 leading-relaxed">
+            Upload full class curriculum & micro-topics in bulk via CSV or JSON. Columns: <span className="font-mono text-slate-300">standardClass, subject, chapter, topic, weightagePercent, difficulty, isHighYield, targetExam</span>. Chapters are automatically grouped and synced to the Syllabus Tracker.
+          </p>
+
+          <div className="grid sm:grid-cols-3 gap-2">
+            <label className="text-[11px] text-slate-400">
+              Default Class
+              <select className={`${inputCls} w-full mt-1`} value={sylClass} onChange={(e) => setSylClass(e.target.value)}>
+                {['Class 9', 'Class 10', 'Class 11', 'Class 12', 'Dropper'].map((c) => (
+                  <option key={c} value={c}>{c}</option>
+                ))}
+              </select>
+            </label>
+            <label className="text-[11px] text-slate-400">
+              Default Subject
+              <select className={`${inputCls} w-full mt-1`} value={sylSubject} onChange={(e) => setSylSubject(e.target.value as SubjectName)}>
+                {SUBJECTS.map((s) => (
+                  <option key={s} value={s}>{s}</option>
+                ))}
+              </select>
+            </label>
+            <label className="text-[11px] text-slate-400">
+              Target Exam
+              <select className={`${inputCls} w-full mt-1`} value={sylExam} onChange={(e) => setSylExam(e.target.value)}>
+                {['JEE Main', 'NEET UG', 'CBSE Class 12', 'CBSE Class 10', 'CUET UG'].map((ex) => (
+                  <option key={ex} value={ex}>{ex}</option>
+                ))}
+              </select>
+            </label>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2">
+            <label className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-bold cursor-pointer">
+              <Upload className="w-3.5 h-3.5" /> Choose Syllabus CSV / JSON
+              <input
+                ref={sylFileRef}
+                type="file"
+                accept=".csv,.json,text/csv,application/json"
+                className="sr-only"
+                aria-label="Upload syllabus sheet"
+                onChange={(e) => void onSyllabusFile(e.target.files?.[0] || null)}
+              />
+            </label>
+            <Button
+              variant="ghost"
+              type="button"
+              onClick={() => downloadTemplate('school-connect-syllabus-template.csv', SYLLABUS_CSV_TEMPLATE, 'text/csv', 'Syllabus CSV template')}
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-bold"
+            >
+              <Download className="w-3.5 h-3.5" /> Download CSV template
+            </Button>
+            {sylFileName && <span className="text-[11px] text-slate-400 font-mono truncate max-w-[220px]">{sylFileName}</span>}
+          </div>
+
+          {sylError && (
+            <div role="alert" className="flex items-start gap-2 text-[11px] text-rose-200 bg-rose-500/10 border border-rose-500/40 rounded-lg p-2.5">
+              <AlertTriangle className="w-3.5 h-3.5 mt-0.5 shrink-0" /> {sylError}
+            </div>
+          )}
+
+          {sylPublished && (
+            <div role="status" className="flex items-start gap-2 text-[11px] text-emerald-200 bg-emerald-500/10 border border-emerald-500/40 rounded-lg p-2.5">
+              <CheckCircle2 className="w-3.5 h-3.5 mt-0.5 shrink-0" /> {sylPublished}
+            </div>
+          )}
+
+          {sylPreview && sylPreview.chapters.length > 0 && (
+            <div className="rounded-lg border border-slate-800 bg-slate-950/60 p-3 space-y-3">
+              <div className="flex items-center justify-between text-xs text-slate-300">
+                <span className="font-bold text-cyan-300">
+                  <Layers className="w-3.5 h-3.5 inline mr-1" />
+                  {sylPreview.chapters.length} chapters · {sylPreview.totalTopics} micro-topics detected
+                </span>
+              </div>
+
+              <div className="max-h-52 overflow-y-auto custom-scrollbar space-y-1.5 border-t border-slate-800 pt-2 text-[11px]">
+                {sylPreview.chapters.map((ch) => (
+                  <div key={ch.id} className="p-2 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-between gap-2">
+                    <div className="min-w-0">
+                      <span className="font-semibold text-white">{ch.name}</span>
+                      <span className="text-slate-400 ml-2">({ch.standardClass} · {ch.subject})</span>
+                    </div>
+                    <div className="text-right shrink-0">
+                      <span className="font-mono text-cyan-300">{ch.topics.length} topics</span>
+                      {ch.weightagePercent ? <span className="text-amber-300 ml-2">{ch.weightagePercent}% wt</span> : null}
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <div className="flex items-center gap-2 pt-1">
+                <Button variant="ghost" type="button" onClick={publishSyllabus} className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">
+                  <CheckCircle2 className="w-3.5 h-3.5" /> Publish Syllabus
+                </Button>
+                <Button
+                  variant="ghost"
+                  type="button"
+                  onClick={() => { setSylPreview(null); setSylFileName(''); if (sylFileRef.current) sylFileRef.current.value = ''; }}
+                  className="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-bold"
+                >
                   Cancel
                 </Button>
               </div>

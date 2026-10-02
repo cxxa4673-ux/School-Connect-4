@@ -143,7 +143,25 @@ npm start        # serve production build
 - `Cache-Control: no-store` on `/api/*`.
 - Global `ErrorBoundary` prevents blank white screens.
 
-See `docs/ARCHITECTURE.md`, `docs/INFRASTRUCTURE.md`, `SECURITY.md`, `docs/AI_DEVELOPMENT_WORKFLOW.md`, `docs/AI_CHANGE_TEMPLATE.md`, and `docs/PROJECT_ACCEPTANCE_CRITERIA.md` for depth. The workflow document defines the 16-phase review-safe process for AI-assisted changes; use the change template and project acceptance criteria before implementing a feature or fix.
+## Multi-Class & Multi-Exam Syllabus Engine (Architecture Guidelines)
+
+- Detailed guide is in `docs/SYLLABUS_MULTI_EXAM_ARCHITECTURE.md`.
+- **4-Layer Architecture:**
+  1. Master DB Catalog (`syllabus_chapters` table, migration 046). Topics are stored with micro-topic IDs, difficulty, and `syllabusStatus` (`in` | `reduced` | `out`).
+  2. Scoping Engine (`src/lib/subjectScope.ts` & `src/context/AppContext.tsx`): JEE (PCM), NEET (PCB), CBSE/CUET (All).
+  3. Student & Parent UI (`src/components/syllabus/SyllabusTracker.tsx`, `RevisionHub.tsx`, `FormulaBrowser.tsx`): 1-tap class and exam filters with 0% progress loss on switching.
+  4. Admin Bulk Uploader (`src/components/admin/BulkContentUpload.tsx` & `src/lib/bulkUpload.ts`): No-code CSV/JSON syllabus publishing.
+
+## Compulsory PR & Merging Rules (Change Notes Required)
+
+- Every PR merged into `main` or release branches **MUST** use the mandatory PR template (`.github/pull_request_template.md`).
+- A PR cannot be merged without:
+  1. Clear Summary of Changes (Kya badlav kiya gaya hai).
+  2. Motivation & Context (Kyu kiya gaya).
+  3. Affected Components and Database Migrations checked.
+  4. Verification results: `npm test` passing and `npm run build` passing with 0 errors.
+
+See `docs/ARCHITECTURE.md`, `docs/INFRASTRUCTURE.md`, `docs/SYLLABUS_MULTI_EXAM_ARCHITECTURE.md`, `SECURITY.md`, `docs/AI_DEVELOPMENT_WORKFLOW.md`, `docs/AI_CHANGE_TEMPLATE.md`, and `docs/PROJECT_ACCEPTANCE_CRITERIA.md` for depth. The workflow document defines the 16-phase review-safe process for AI-assisted changes; use the change template and project acceptance criteria before implementing a feature or fix.
 
 ## Mandatory instruction for every AI coding agent
 

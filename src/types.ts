@@ -535,8 +535,10 @@ export interface SyllabusTopic {
   id: string;
   name: string;
   completed: boolean;
-  difficulty: 'Easy' | 'Medium' | 'Hard';
-  weightageLevel: 'High' | 'Medium' | 'Low';
+  difficulty?: 'Easy' | 'Medium' | 'Hard';
+  weightageLevel?: 'High' | 'Medium' | 'Low';
+  syllabusStatus?: 'in' | 'out' | 'reduced';
+  exams?: string[];
   lastRevisedDate?: string;
   confidenceLevel?: string;
 }
@@ -552,6 +554,8 @@ export interface SyllabusChapter {
   isHighYield: boolean;
   formulaSheetAvailable: boolean;
   expectedQuestions?: number;
+  targetExam?: string;
+  exams?: string[];
 }
 
 export interface DailyGoal {

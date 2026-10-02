@@ -31,12 +31,31 @@ export const FormulaBrowser: React.FC<FormulaBrowserProps> = ({ focusKnowledgeId
   const { items, ready } = useChapterKnowledge();
   const uid = currentUser.id;
 
+  const defaultClass = useMemo(() => {
+    const cls = currentUser.standardClass || '';
+    if (cls.includes('11')) return 'Class 11';
+    if (cls.includes('12')) return 'Class 12';
+    return 'All';
+  }, [currentUser.standardClass]);
+
+  const [classFilter, setClassFilter] = useState<string>(defaultClass);
+  const [subjectFilter, setSubjectFilter] = useState<SubjectName | 'All'>('All');
+
+  useEffect(() => {
+    setClassFilter(defaultClass);
+  }, [defaultClass]);
+
   const scope = useMemo(() => subjectScope(currentUser, institution, currentExam), [currentUser, institution, currentExam]);
   const scopedSubjects: SubjectName[] = scope.subjects.length ? scope.subjects : ['Physics', 'Chemistry', 'Mathematics', 'Biology'];
+
   const chapters = useMemo(
-    () => items.filter((k) => scopedSubjects.includes(k.subject)),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [items, scopedSubjects.join('|')]
+    () => items.filter((k) => {
+      if (!scopedSubjects.includes(k.subject)) return false;
+      if (subjectFilter !== 'All' && k.subject !== subjectFilter) return false;
+      if (classFilter !== 'All' && k.classLevel !== classFilter) return false;
+      return true;
+    }),
+    [items, scopedSubjects, subjectFilter, classFilter]
   );
 
   const [selectedId, setSelectedId] = useState<string | null>(focusKnowledgeId || null);
@@ -48,6 +67,9 @@ export const FormulaBrowser: React.FC<FormulaBrowserProps> = ({ focusKnowledgeId
   }, [focusKnowledgeId]);
   useEffect(() => {
     if (!selectedId && chapters.length) setSelectedId(chapters[0].id);
+    else if (selectedId && !chapters.some((c) => c.id === selectedId) && chapters.length) {
+      setSelectedId(chapters[0].id);
+    }
   }, [chapters, selectedId]);
   useEffect(() => {
     if (!flash) return;
@@ -96,16 +118,53 @@ export const FormulaBrowser: React.FC<FormulaBrowserProps> = ({ focusKnowledgeId
       <div className="p-4 rounded-2xl bg-slate-900 border border-slate-800 flex flex-wrap items-center gap-3">
         <div className="flex-1 min-w-[200px]">
           <h3 className="text-sm font-bold text-white flex items-center gap-2">
-            <Sigma className="w-4 h-4 text-cyan-300" /> Formula sheets — every chapter, {currentExam}
+            <Sigma className="w-4 h-4 text-cyan-300" /> Formula sheets — {currentExam} {classFilter !== 'All' ? `(${classFilter})` : ''}
           </h3>
           <p className="text-xs text-slate-400 mt-0.5">
-            {chapters.length} chapters · {chapters.reduce((n, k) => n + k.formulas.length, 0)} relations with when-to-use notes. Search across all of them or open a chapter.
+            {chapters.length} chapters · {chapters.reduce((n, k) => n + k.formulas.length, 0)} relations with when-to-use notes. Filter by class or subject, search or open a chapter.
           </p>
         </div>
-        <div className="relative flex-1 min-w-[200px]">
+
+        {/* Class Filter Toggle */}
+        <div className="flex items-center gap-1 bg-slate-800/80 border border-slate-700 rounded-lg p-1">
+          {['All', 'Class 11', 'Class 12'].map((cls) => (
+            <Button
+              variant="ghost"
+              key={cls}
+              type="button"
+              onClick={() => setClassFilter(cls)}
+              className={`px-2.5 py-1 rounded-md text-[11px] font-bold transition ${
+                classFilter === cls ? 'bg-cyan-600 text-white shadow-sm' : 'text-slate-400 hover:text-slate-200'
+              }`}
+              stateful
+            >
+              {cls === 'All' ? 'All Classes' : cls}
+            </Button>
+          ))}
+        </div>
+
+        {/* Subject Filter Toggle */}
+        <div className="flex items-center gap-1 bg-slate-800/80 border border-slate-700 rounded-lg p-1">
+          {(['All', ...scopedSubjects] as (SubjectName | 'All')[]).map((s) => (
+            <Button
+              variant="ghost"
+              key={s}
+              type="button"
+              onClick={() => setSubjectFilter(s)}
+              className={`px-2.5 py-1 rounded-md text-[11px] font-bold transition ${
+                subjectFilter === s ? 'bg-cyan-600 text-white shadow-sm' : 'text-slate-400 hover:text-slate-200'
+              }`}
+              stateful
+            >
+              {s}
+            </Button>
+          ))}
+        </div>
+
+        <div className="relative min-w-[180px]">
           <Search className="w-3.5 h-3.5 text-slate-500 absolute left-2.5 top-1/2 -translate-y-1/2" />
           <input
-            className="w-full bg-slate-950/60 border border-slate-700 rounded-lg pl-8 pr-3 py-2 text-xs text-slate-200 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-500"
+            className="w-full bg-slate-950/60 border border-slate-700 rounded-lg pl-8 pr-3 py-1.5 text-xs text-slate-200 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-500"
             placeholder="Search a formula, e.g. Nernst, torque, King's property…"
             value={query}
             onChange={(e) => setQuery(e.target.value)}

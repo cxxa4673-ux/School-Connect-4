@@ -482,6 +482,10 @@ interface AppContextType {
   toggleTopicCompletion: (chapterId: string, topicId: string) => void;
   updateChapterStatus: (chapterId: string, status: SyllabusChapter['status']) => void;
   updateStudentSyllabusTopic: (studentId: string, chapterId: string, topicId: string) => void;
+  addSyllabusChapter: (chapter: SyllabusChapter) => void;
+  updateSyllabusChapter: (chapterId: string, updates: Partial<SyllabusChapter>) => void;
+  deleteSyllabusChapter: (chapterId: string) => void;
+  importSyllabusBatch: (chapters: SyllabusChapter[]) => void;
 
   // Doubt Chat System & Communication Routing
   channels: ChatChannel[];
@@ -5720,6 +5724,54 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     );
   };
 
+  const addSyllabusChapter = (chapter: SyllabusChapter) => {
+    setSyllabus((prev) => {
+      const idx = prev.findIndex((c) => c.id === chapter.id);
+      if (idx !== -1) {
+        const next = [...prev];
+        next[idx] = { ...next[idx], ...chapter };
+        return next;
+      }
+      return [...prev, chapter];
+    });
+  };
+
+  const updateSyllabusChapter = (chapterId: string, updates: Partial<SyllabusChapter>) => {
+    setSyllabus((prev) =>
+      prev.map((ch) => (ch.id === chapterId ? { ...ch, ...updates } : ch))
+    );
+  };
+
+  const deleteSyllabusChapter = (chapterId: string) => {
+    setSyllabus((prev) => prev.filter((ch) => ch.id !== chapterId));
+  };
+
+  const importSyllabusBatch = (incoming: SyllabusChapter[]) => {
+    setSyllabus((prev) => {
+      const map = new Map(prev.map((c) => [c.id, c]));
+      for (const ch of incoming) {
+        const existing = map.get(ch.id);
+        if (existing) {
+          const existingTopics = new Map(existing.topics.map((t) => [t.name.toLowerCase(), t]));
+          const mergedTopics = [...existing.topics];
+          for (const tp of ch.topics) {
+            if (!existingTopics.has(tp.name.toLowerCase())) {
+              mergedTopics.push(tp);
+            }
+          }
+          map.set(ch.id, {
+            ...existing,
+            ...ch,
+            topics: mergedTopics,
+          });
+        } else {
+          map.set(ch.id, ch);
+        }
+      }
+      return Array.from(map.values());
+    });
+  };
+
   // ---------------------------------------------------------------------------
   // Live-chat transport.
   //
@@ -7431,6 +7483,10 @@ id: uniqueLocalId('msg_ai'),
         toggleTopicCompletion,
         updateChapterStatus,
         updateStudentSyllabusTopic,
+        addSyllabusChapter,
+        updateSyllabusChapter,
+        deleteSyllabusChapter,
+        importSyllabusBatch,
         channels: accountDataReady ? channels : [],
         activeChannelId,
         setActiveChannelId,
