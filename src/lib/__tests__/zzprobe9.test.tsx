@@ -36,7 +36,7 @@ describe('Probe 9 — teacher Connect AI composer', () => {
     fireEvent.change(screen.getByLabelText('Experience'), { target: { value: '5 yrs' } });
     fireEvent.click(screen.getByRole('button', { name: /Next/ }));
     fireEvent.click(await screen.findByRole('button', { name: /Continue to/i }, { timeout: 20000 }));
-    await waitFor(() => expect(document.body.textContent).toMatch(/Faculty Overview|My Batches/i), { timeout: 60000 });
+    await waitFor(() => expect(document.body.textContent).toMatch(/Faculty Dashboard|Faculty Overview|My Batches/i), { timeout: 60000 });
     await act(async () => { await new Promise((r) => setTimeout(r, 800)); });
 
     const aiBtn = Array.from(document.querySelectorAll('button')).find((b) => /^Connect AI$/.test((b.textContent || '').trim()));

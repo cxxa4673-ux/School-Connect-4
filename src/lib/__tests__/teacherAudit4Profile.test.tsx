@@ -57,7 +57,7 @@ async function asTeacher(subject = 'Physics') {
   fireEvent.change(screen.getByLabelText('Experience'), { target: { value: '6 years teaching ' + subject } });
   fireEvent.click(screen.getByRole('button', { name: /Next/ }));
   fireEvent.click(await screen.findByRole('button', { name: /Continue to/i }, { timeout: 20000 }));
-  await waitFor(() => expect(document.body.textContent).toMatch(/Faculty Overview|My Batches|Faculty & Content Creator Portal|Compose Test/i), { timeout: 60000 });
+  await waitFor(() => expect(document.body.textContent).toMatch(/Faculty Dashboard|Faculty Overview|My Batches|Faculty & Content Creator Portal|Compose Test/i), { timeout: 60000 });
   await act(async () => { await new Promise((r) => setTimeout(r, 700)); });
 }
 
@@ -416,7 +416,7 @@ describe('Teacher account — Phase 4: profile, preferences, sign-out, deletion'
     fireEvent.click(so);
     await act(async () => { await new Promise((r) => setTimeout(r, 1500)); });
     const t = (document.body.textContent || '').replace(/\s+/g, ' ');
-    if (/Faculty Overview|My Batches|Faculty & Content Creator Portal/i.test(t)) {
+    if (/Faculty Dashboard|Faculty Overview|My Batches|Faculty & Content Creator Portal/i.test(t)) {
       record({ severity: 'critical', area: 'signout', title: 'Sign Out did NOT sign the teacher out — the Faculty portal is still on screen', detail: t.slice(0, 300) });
     } else count('signout:ok', 1);
     if (localStorage.getItem('sc_auth_session')) {
@@ -426,7 +426,7 @@ describe('Teacher account — Phase 4: profile, preferences, sign-out, deletion'
     await goTo('teacher-portal');
     await act(async () => { await new Promise((r) => setTimeout(r, 900)); });
     const t2 = (document.body.textContent || '').replace(/\s+/g, ' ');
-    if (/Faculty Overview|My Batches & Students|Faculty & Content Creator Portal/i.test(t2)) {
+    if (/Faculty Dashboard|Faculty Overview|My Batches & Students|Faculty & Content Creator Portal/i.test(t2)) {
       record({ severity: 'critical', area: 'authz', view: 'teacher-portal', title: 'A signed-OUT user can open /?view=teacher-portal and see the Faculty portal', detail: t2.slice(0, 300), evidence: '/?view=teacher-portal' });
     } else count('authz:signed-out-blocked', 1);
   }, 400000);
@@ -511,7 +511,7 @@ describe('Teacher account — Phase 4: profile, preferences, sign-out, deletion'
     }
 
     const t2 = (document.body.textContent || '').replace(/\s+/g, ' ');
-    if (/Faculty Overview|My Batches & Students|Faculty & Content Creator Portal/i.test(t2)) {
+    if (/Faculty Dashboard|Faculty Overview|My Batches & Students|Faculty & Content Creator Portal/i.test(t2)) {
       record({ severity: 'critical', area: 'delete-account', title: 'After deletion the app still shows the Faculty portal', detail: 'It must land on the login page.', evidence: t2.slice(0, 250) });
     } else count('delete:landed-on-login', 1);
 
@@ -528,7 +528,7 @@ describe('Teacher account — Phase 4: profile, preferences, sign-out, deletion'
     await goTo('teacher-portal');
     await act(async () => { await new Promise((r) => setTimeout(r, 1200)); });
     const t3 = (document.body.textContent || '').replace(/\s+/g, ' ');
-    if (/Faculty Overview|My Batches & Students|Faculty & Content Creator Portal/i.test(t3)) {
+    if (/Faculty Dashboard|Faculty Overview|My Batches & Students|Faculty & Content Creator Portal/i.test(t3)) {
       record({ severity: 'critical', area: 'authz', view: 'teacher-portal', title: 'A deleted/signed-out teacher can still open /?view=teacher-portal', detail: t3.slice(0, 300) });
     } else count('authz:deleted-blocked', 1);
   }, 600000);
