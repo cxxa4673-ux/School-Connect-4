@@ -24,6 +24,231 @@
    "tag": "board-extra"
   },
   {
+   "type": "h2",
+   "text": "1. Gati, doori aur visthapan",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Gati (motion) tab hoti hai jab cheez ka sthan samay ke saath badalta hai. Do cheezein alag samajhna zaroori hai: doori (distance) kitna chal chuki, aur visthapan (displacement) shuru se ant tak sidha antar. Ghar se school 400 m chal kar jaao aur wapas aa jao - doori 800 m hui par visthapan 0. Isliye doori scalar hai (sirf value) aur visthapan vector (value + disha). Cheez dhoomti bhi hai - gati ke saath disha bhi ghoomti hai. Samaanya (uniform) gati me barabar samay me barabar chal, vishama (non-uniform) me badalti chal.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Rashi",
+    "Scalar / vector",
+    "SI unit"
+   ],
+   "rows": [
+    [
+     "Doori (distance)",
+     "Scalar",
+     "metre (m)"
+    ],
+    [
+     "Visthapan (displacement)",
+     "Vector",
+     "metre (m)"
+    ],
+    [
+     "Chaal (speed)",
+     "Scalar",
+     "m/s"
+    ],
+    [
+     "Veg (velocity)",
+     "Vector",
+     "m/s"
+    ],
+    [
+     "Tvaran (acceleration)",
+     "Vector",
+     "m/s2"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Chaal, veg, tvaran aur gati ke samikaran",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Chaal = kul doori / kul samay. Veg = visthapan / samay (disha ke saath). Aussat chal me kul doori aur kul samay ka hi bhag dete hain - beech me kahan ruke the, woh hisab me nahi aata. Tvaran (acceleration) = veg me badlav / samay; agar veg ghat rahi hai to tvaran rinaatm (negative) hota hai, use mandan (retardation) kehte hain. Samaan tvaran ke teen samikaran yaad rakho: (1) v = u + at (2) s = ut + (1/2)at^2 (3) v^2 = u^2 + 2as. Yahan u = shuruaati veg, v = ant veg, a = tvaran, t = samay aur s = chal. Numerical me pehle diya hua likho, phir jo chahiye uska samikaran chuno.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Samikaran",
+    "Kab lagta hai",
+    "Kya deta hai"
+   ],
+   "rows": [
+    [
+     "v = u + at",
+     "Jab samay aur tvaran diya ho",
+     "Ant veg"
+    ],
+    [
+     "s = ut + (1/2)at^2",
+     "Jab samay diya ho",
+     "Chal (doori)"
+    ],
+    [
+     "v^2 = u^2 + 2as",
+     "Jab samay na diya ho",
+     "Veg aur chal ka rishta"
+    ],
+    [
+     "Chaal = doori / samay",
+     "Roz ke sawaal",
+     "Aussat chaal"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Graaf aur vrtti gati",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Graaf padhna seekho to poora adhyay aasan ho jaata hai. Samay-doori graaf ka dhalan (slope) chaal deta hai; samaanya chaal me yeh seedhi line hoti hai. Samay-veg graaf ka dhalan tvaran deta hai, aur graaf ke niche ka kshetrafal (area) chal (doori) deta hai. Ruka hua (stationary) cheez ki samay-doori line samay ke saath seedhi chalti hai - dhalan zero. Ab ek khaas gati: vrtti (circular) gati me cheez barabar samay me barabar chakkar lagati hai - chaal samaanya rehti hai par disha badalti hai, isliye yeh tvrit gati (accelerated motion) hai. Is tvaran ko abhikendriy (centripetal) tvaran kehte hain jo kendra ki taraf hota hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Graaf",
+    "Dhalan (slope)",
+    "Kshetrafal (area)"
+   ],
+   "rows": [
+    [
+     "Samay - Doori",
+     "Chaal",
+     "Ka koi seedha matlab nahi"
+    ],
+    [
+     "Samay - Veg",
+     "Tvaran",
+     "Chal (doori)"
+    ],
+    [
+     "Samay - Tvaran",
+     "Tvaran me barabar badlav",
+     "Veg me badlav"
+    ],
+    [
+     "Samaanya chaal",
+     "Seedhi line, dhalan zero",
+     "Aayat (rectangle)"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Ek car 20 m/s ki chaal se chal rahi hai. Driver dhire karke 5 second me gadi rok deta hai. (a) Tvaran nikaalo (b) rukne se pehle kitni doori chali?",
+     ""
+    ],
+    [
+     "(1) Diya hua: u = 20 m/s, v = 0 m/s, t = 5 s.",
+     ""
+    ],
+    [
+     "(2) Samikaran: v = u + at se 0 = 20 + 5a, isliye a = -4 m/s2 (mandan 4 m/s2).",
+     ""
+    ],
+    [
+     "(3) Chal nikalne ke liye s = ut + (1/2)at^2 = (20 x 5) + (1/2)(-4)",
+     ""
+    ],
+    [
+     "(4) = 100 - 50 = 50 m.",
+     ""
+    ],
+    [
+     "(5) Jaanch karo: v^2 = u^2 + 2as se 0 = 400 + 2(-4)s, isliye s = 50 m - jawab milta hai.",
+     ""
+    ],
+    [
+     "(6) Kahani ka matlab: gadi 50 m me ruki aur tvaran rinaatm tha kyunki chaal ghut rahi thi.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: doori aur visthapan ko ek hi maan lena. Mela ghoom kar wapas aa gaye to doori bahut par visthapan zero - dono alag hai. Aur numerical me unit ka dhyaan rakho: km/h ko m/s me badalna ho to 5/18 se guna karo, aur samay ko second me likho, warna jawab galat aayega."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: 1 km/h = 5/18 m/s (aur 1 m/s = 18/5 km/h). Samaanya vrtti gati me chaal badalti nahi, phir bhi tvaran hota hai kyunki disha badalti hai. Samay-veg graaf ke niche ka area doori deta hai - isi liye graaf ko chhote aayat me baanto."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Tvaran ka SI unit?   (Uttar: metre per second squared (m/s2).)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Visthapan kab zero ho sakta hai?   (Uttar: Jab cheez wapas shuru ki jagah aa jaaye.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Meri daud ka data",
+   "text": "School ke 50 m track par apni daud ka samay naapo (do dost - ek time-keeper). Chaal = 50 m / samay. Teen baar dohrao, ausat chaal nikalo aur samay-doori graaf banao. Apni chaal m/s aur km/h dono me likho.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Gati (motion) tab hoti hai jab cheez ka sthan samay ke saath badalta hai; visham aur samaan gati bhi hoti hai.",
+    "Doori (distance) aur visthapan (displacement) me farak: doori kul chal, visthapan seedha antar.",
+    "Chaal (speed) = doori/samay; veg (velocity) = visthapan/samay (disha ke saath).",
+    "Tvaran (acceleration) = veg me badlav/samay - unit m/s^2.",
+    "Samaan tvaran ke samikaran: v = u + at; s = ut + (1/2)at^2; v^2 = u^2 + 2as.",
+    "Graph: samay-chaal graaf ka dhalan tvaran deta hai; samay-sthan graaf ka kshetrafal doori.",
+    "Numerical tip: pehle u, v, a, t, s likho - phir jo chahiye uska samikaran chuno."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -44,18 +269,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Gati (motion) tab hoti hai jab cheez ka sthan samay ke saath badalta hai; visham aur samaan gati bhi hoti hai."
-  },
-  {
-   "type": "p",
-   "text": "Doori (distance) aur visthapan (displacement) me farak: doori kul chal, visthapan seedha antar."
-  },
-  {
-   "type": "p",
-   "text": "Chaal (speed) = doori/samay; veg (velocity) = visthapan/samay (disha ke saath)."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -70,22 +283,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Tvaran (acceleration) = veg me badlav/samay - unit m/s^2."
-  },
-  {
-   "type": "p",
-   "text": "Samaan tvaran ke samikaran: v = u + at; s = ut + (1/2)at^2; v^2 = u^2 + 2as."
-  },
-  {
-   "type": "p",
-   "text": "Graph: samay-chaal graaf ka dhalan tvaran deta hai; samay-sthan graaf ka kshetrafal doori."
-  },
-  {
-   "type": "p",
-   "text": "Numerical tip: pehle u, v, a, t, s likho - phir jo chahiye uska samikaran chuno."
   },
   {
    "type": "h2",
@@ -339,6 +536,60 @@
        "a": "Graaf se pattern dikhta hai aur ganit se nateeja nikalna aasan hota hai."
       }
      ]
+    },
+    {
+     "name": "Exercise (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Doori aur visthapan me do farak likho.",
+       "a": "Doori kul chal (scalar); visthapan sidha antar (vector)."
+      },
+      {
+       "q": "Samaanya tvaran ke teen samikaran likho.",
+       "a": "v = u + at; s = ut + (1/2)at^2; v^2 = u^2 + 2as."
+      },
+      {
+       "q": "Chaal aur veg me kya antar hai?",
+       "a": "Chaal scalar hai; veg vector hai - disha ke saath."
+      },
+      {
+       "q": "Mandan kya hai?",
+       "a": "Rinaatm tvaran - jab veg ghat rahi ho."
+      },
+      {
+       "q": "Samay-veg graaf ka area kya deta hai?",
+       "a": "Chal (doori) deta hai."
+      },
+      {
+       "q": "Vrtti gati tvrit gati kyun hai?",
+       "a": "Chaal constant rehti hai par disha badalti rehti hai, isliye tvaran hota hai."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas",
+     "type": "extra",
+     "items": [
+      {
+       "q": "36 km/h ko m/s me badlo.",
+       "a": "36 x 5/18 = 10 m/s."
+      },
+      {
+       "q": "Ek bus 5 s me 0 se 20 m/s ki chaal pakde - tvaran?",
+       "a": "(20 - 0)/5 = 4 m/s2."
+      },
+      {
+       "q": "Samay-doori graaf me rukne ka matlab?",
+       "a": "Line samay ke saath seedhi, dhalan zero."
+      },
+      {
+       "q": "Centripetal tvaran kis taraf hota hai?",
+       "a": "Kendra ki taraf."
+      }
+     ],
+     "deep": true
     }
    ],
    "tag": "board-enriched"
@@ -349,5 +600,16 @@
    "title": "Yaad rakho",
    "text": "Numerical me pehle diya hua likho - aadha answer wahin mil jaata hai."
   }
- ]
+ ],
+ "deep_points": [
+  "Gati (motion) tab hoti hai jab cheez ka sthan samay ke saath badalta hai; visham aur samaan gati bhi hoti hai.",
+  "Doori (distance) aur visthapan (displacement) me farak: doori kul chal, visthapan seedha antar.",
+  "Chaal (speed) = doori/samay; veg (velocity) = visthapan/samay (disha ke saath).",
+  "Tvaran (acceleration) = veg me badlav/samay - unit m/s^2.",
+  "Samaan tvaran ke samikaran: v = u + at; s = ut + (1/2)at^2; v^2 = u^2 + 2as.",
+  "Graph: samay-chaal graaf ka dhalan tvaran deta hai; samay-sthan graaf ka kshetrafal doori.",
+  "Numerical tip: pehle u, v, a, t, s likho - phir jo chahiye uska samikaran chuno."
+ ],
+ "deepened": true,
+ "deep_prefix": 2
 }

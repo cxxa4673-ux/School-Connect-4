@@ -24,6 +24,228 @@
    "tag": "board-extra"
   },
   {
+   "type": "h2",
+   "text": "1. Prithvi ke chaar mandal (spheres)",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Prithvi ek tantra (system) hai jisme chaar bade mandal ek doosre se jude hain: vayumandal (atmosphere - hawa ka aavaran), jalmandal (hydrosphere - paani), bhoomandal (lithosphere - patthar aur mitti ki bahari parat) aur jeevmandal (biosphere - jahan jeevan hai). Ye chaar mandal mil kar ek doosre ko chalate hain - paani bhaap ban kar hawa me jaata hai, hawa se baarish hoti hai, mitti paani soakti hai aur paudhe-pashu usi par jeete hain. Sooraj is poori system ki oorja ka mool hai; isi se mausam, hawa ke jhonke aur samudra ki dhaarayen banti hain.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Mandal",
+    "Kya hai",
+    "Roz ka udaharan"
+   ],
+   "rows": [
+    [
+     "Vayumandal",
+     "Hawa ka aavaran (gases)",
+     "Saans lena, baadal, hawa"
+    ],
+    [
+     "Jalmandal",
+     "Samudra, nadi, talab, bhoojal",
+     "Baarish, nadi, kuan"
+    ],
+    [
+     "Bhoomandal",
+     "Patthar, mitti, parvat",
+     "Mitti, khet, khanij"
+    ],
+    [
+     "Jeevmandal",
+     "Jeevan wala patla bhaag",
+     "Ped, pashu, insaan"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Vayumandal ki parat aur paani ka chakra",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Vayumandal kai parat me bata hua hai: kshobhmandal (troposphere - yahan mausam banta hai, lagbhag 13 km tak), samtal (stratosphere - 50 km tak, isme ozon parat sooraj ki hani-karak kirnon se bachati hai), madhyamandal (mesosphere), tapanmandal (thermosphere - yahan raktabindu aur gas ke kan milte hain) aur bahirmandal (exosphere). Hawa me lagbhag 78% nitrogen, 21% oxygen aur 1% anya gases (carbon dioxide, argon, bhaap) hain. Paani ka chakra (water cycle) poore jalmandal ko chalata hai: samudra se vapnan (evaporation) se bhaap banti hai, bhaap ghanibhoot (condense) ho kar baadal banti hai, baarish hoti hai, paani nadiyon me laut kar samudra me chala jaata hai. Isi chakra se pathri (barish, mitti) paani taza rehta hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Parat",
+    "Unchai (lagbhag)",
+    "Khaas baat"
+   ],
+   "rows": [
+    [
+     "Kshobhmandal (Troposphere)",
+     "0 - 13 km",
+     "Mausam, baadal, hawa - yahan rehte hain"
+    ],
+    [
+     "Sammtal (Stratosphere)",
+     "13 - 50 km",
+     "Ozon parat se hani-karak kirnein rokti hai"
+    ],
+    [
+     "Madhyamandal (Mesosphere)",
+     "50 - 85 km",
+     "Ulkaayen (meteors) yahan jalkar nasht hoti hain"
+    ],
+    [
+     "Tapanmandal (Thermosphere)",
+     "85 - 600 km",
+     "Bada taapman, raktabindu (aurora)"
+    ],
+    [
+     "Bahirmandal (Exosphere)",
+     "600 km se upar",
+     "Antarish (space) me milta hai"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Sansadhan, pradushan aur suraksha",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Prithvi hamme hawa, paani, mitti, khanij, khana aur oorja deti hai - inhe natural sansadhan kehte hain. Kuchh punah-prapt (renewable) hain (sooraj, hawa, paani, paudhe) aur kuchh simit ya anavkarni (non-renewable) - koyla, petrol, gas, khanij. Pradushan ke prakar: vayu pradushan (gaadi-dhuaan, factory), jal pradushan (sewage, rasayan, plastic), bhoomi pradushan (kachra, keetnashak) aur dhwani pradushan. Carbon dioxide aur methane badhne se hari-ghar prabhav (greenhouse effect) badhta hai, isliye global taapman badh raha hai aur jal-satah uth rahi hai; ozon parat ke chhidra se hani-karak prabhav badhta hai. Samadhan: 3R (Reduce-Reuse-Recycle), paani-bijli ki bachat, ped lagana, saaf oorja (solar, hawa), plastic kam karna aur samvahalit vikas (sustainable development) - yani aaj ki zaroorat aise poori karo ki aane wali peedhi ka hissa na kate.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sansadhan",
+    "Prakar",
+    "Bachat ka upaay"
+   ],
+   "rows": [
+    [
+     "Sooraj ki oorja",
+     "Punah-prapt",
+     "Solar panel, sooraj me sukhana"
+    ],
+    [
+     "Paani",
+     "Punah-prapt (par seemit)",
+     "Baarish ka sangrah, leak theek, drip sinchai"
+    ],
+    [
+     "Koyla-petrol",
+     "Anavkarni",
+     "Kam upyog, public transport, bijli bachao"
+    ],
+    [
+     "Ped aur jeev",
+     "Punah-prapt",
+     "Van lagao, shikar-band, kachra alag"
+    ],
+    [
+     "Khanij",
+     "Anavkarni",
+     "Recycle, kam upyog, naye tarike"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: \"Prithvi ek bandh tantra nahi, par uska santulan nazuk hai\" - udaharan ke saath samjhao (char bindu).",
+     ""
+    ],
+    [
+     "(1) Prithvi ke mandal ek chhote par bandh ghar jaisa bhi nahi hain, kyunki uspar sooraj se oorja aati rehti hai aur thodi bahar bhi jaati hai; isliye garmi badalne se hawa aur paani ka poora chakra hilti hai.",
+     ""
+    ],
+    [
+     "(2) Koyla-petrol jalane se diyun mein carbon dioxide badhta hai jo garmi rokta hai aur global taapman badhata hai.",
+     ""
+    ],
+    [
+     "(3) Ped katne se tapti hawa ka carbon soakne wala aur chhaya dene wala kam ho jaata hai.",
+     ""
+    ],
+    [
+     "(4) Isliye chhote kadmon ka bada asar hota hai - bijli bachana, ped lagana, plastic kam karna aur paani sambhal kar use karna. Yahi \"sustainable development\" hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: sochna ki paani aur hawa \"infinite\" hain. Paani ka 97% samudra me khara hai aur taza paani bahut kam - wo bhi pradushan se ganda ho raha hai. Aur ozon parat ko paudhon ki patti se jodna - ozon parat aur badal alag cheezein hain; ozon sooraj ki hani-karak parayi kirnon ko rokti hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: hawa me 78% nitrogen aur 21% oxygen hoti hai; paani ka chakra sooraj ki oorja se chalta hai; \"global warming\" ka bada kaaran carbon dioxide aur methane; plastik mitti me sadne me 450+ saal lagte hain - isliye 3R apnao."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Vayumandal ki kaunsi parat me mausam banta hai?   (Uttar: Kshobhmandal (troposphere).)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Paani ka chakra kis oorja se chalta hai?   (Uttar: Sooraj ki oorja (garmi) se.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Mera jal-chakra chitr",
+   "text": "Ek A4 page par jal-chakra ka chitr banao aur usme paanch cheezein likho: samudra, vapnan, baadal, baarish aur nadi. Neeche likho - tumhare ghar me ek din me kitna paani bach sakta hai? Teen upaay likho.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Prithvi ke 4 bade bhaag: vayumandal (atmosphere), jalmandal (hydrosphere), bhumandal (lithosphere), jeevmandal (biosphere).",
+    "Ye chaaron ek doosre se jude hain - paani bhaap banta hai, badal barasta hai, mitti banti hai, jeev badhte hain.",
+    "Oorja ka srot sooraj hai - photosynthesis se khana, hawa ka chalna, aur paani ka chakra sab sooraj se.",
+    "Kaarbon chakra, nitrogen chakra aur jal chakra prithvi ko santulit rakhte hain.",
+    "Manav ke kaam: jangal kaatna, pradushan, plastic, greenhouse gas - santulan bigadta hai.",
+    "Sanrakshan ke upay: 3R, safai, ped lagana, urja bachat, jal sanchay.",
+    "Aur isi system ka mahatvapoorn hissa hamare paas bhi hai: hum bhi prithvi ke ek bhaag hain."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -44,18 +266,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Prithvi ke 4 bade bhaag: vayumandal (atmosphere), jalmandal (hydrosphere), bhumandal (lithosphere), jeevmandal (biosphere)."
-  },
-  {
-   "type": "p",
-   "text": "Ye chaaron ek doosre se jude hain - paani bhaap banta hai, badal barasta hai, mitti banti hai, jeev badhte hain."
-  },
-  {
-   "type": "p",
-   "text": "Oorja ka srot sooraj hai - photosynthesis se khana, hawa ka chalna, aur paani ka chakra sab sooraj se."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -70,22 +280,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Kaarbon chakra, nitrogen chakra aur jal chakra prithvi ko santulit rakhte hain."
-  },
-  {
-   "type": "p",
-   "text": "Manav ke kaam: jangal kaatna, pradushan, plastic, greenhouse gas - santulan bigadta hai."
-  },
-  {
-   "type": "p",
-   "text": "Sanrakshan ke upay: 3R, safai, ped lagana, urja bachat, jal sanchay."
-  },
-  {
-   "type": "p",
-   "text": "Aur isi system ka mahatvapoorn hissa hamare paas bhi hai: hum bhi prithvi ke ek bhaag hain."
   },
   {
    "type": "table",
@@ -329,6 +523,60 @@
        "a": "Apne shabdon me likho: Prithvi ke 4 bade bhaag: vayumandal (atmosphere), jalmandal (hydrosphere), bhumandal (lithosphere), jeevmandal (biosphere). Ye chaaron ek doosre se jude hain - paani bhaap banta hai, badal barasta hai, mitti banti hai, jeev badhte hain."
       }
      ]
+    },
+    {
+     "name": "Exercise (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Prithvi ke chaar mandal ke naam likho.",
+       "a": "Vayumandal, jalmandal, bhoomandal, jeevmandal."
+      },
+      {
+       "q": "Hawa me nitrogen aur oxygen ka kitna hissa?",
+       "a": "Nitrogen lagbhag 78%, oxygen lagbhag 21%."
+      },
+      {
+       "q": "Ozon parat kahan hai aur kya karti hai?",
+       "a": "Sammtal (stratosphere) me - hani-karak parayi kirne rokti hai."
+      },
+      {
+       "q": "Punah-prapt aur anavkarni sansadhan me farak?",
+       "a": "Punah-prapt (sooraj, paani) dobara milte hain; anavkarni (koyla, petrol) ek din khatam."
+      },
+      {
+       "q": "Paani ka chakra chaar bindu me likho.",
+       "a": "Vapnan, ghanibhavan, baarish, nadiyon se wapas samudra."
+      },
+      {
+       "q": "Global warming ka bada kaaran?",
+       "a": "Carbon dioxide aur methane jaise hari-ghar gas badhna."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Sustainable development ka matlab?",
+       "a": "Aaj ki zaroorat poori karo par aane wali peedhi ka hissa na kato."
+      },
+      {
+       "q": "Teen prakar ke pradushan likho.",
+       "a": "Vayu, jal aur bhoomi pradushan (dhwani bhi)."
+      },
+      {
+       "q": "Baarish ka paani sangrah kyun zaroori?",
+       "a": "Bhoojal badhta hai, paani bachta hai aur baadh kam hoti hai."
+      },
+      {
+       "q": "3R ka poora matlab?",
+       "a": "Reduce, Reuse, Recycle - kachra kam karne ka kram."
+      }
+     ],
+     "deep": true
     }
    ],
    "tag": "board-enriched"
@@ -339,5 +587,16 @@
    "title": "Yaad rakho",
    "text": "Prithvi ek system hai - har kaam ka asar poore system par padta hai."
   }
- ]
+ ],
+ "deep_points": [
+  "Prithvi ke 4 bade bhaag: vayumandal (atmosphere), jalmandal (hydrosphere), bhumandal (lithosphere), jeevmandal (biosphere).",
+  "Ye chaaron ek doosre se jude hain - paani bhaap banta hai, badal barasta hai, mitti banti hai, jeev badhte hain.",
+  "Oorja ka srot sooraj hai - photosynthesis se khana, hawa ka chalna, aur paani ka chakra sab sooraj se.",
+  "Kaarbon chakra, nitrogen chakra aur jal chakra prithvi ko santulit rakhte hain.",
+  "Manav ke kaam: jangal kaatna, pradushan, plastic, greenhouse gas - santulan bigadta hai.",
+  "Sanrakshan ke upay: 3R, safai, ped lagana, urja bachat, jal sanchay.",
+  "Aur isi system ka mahatvapoorn hissa hamare paas bhi hai: hum bhi prithvi ke ek bhaag hain."
+ ],
+ "deepened": true,
+ "deep_prefix": 2
 }

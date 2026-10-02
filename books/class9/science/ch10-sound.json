@@ -24,8 +24,221 @@
    "tag": "board-extra"
   },
   {
+   "type": "h2",
+   "text": "1. Dhwani kaise banti hai aur chalti hai",
+   "deep": true
+  },
+  {
    "type": "p",
-   "text": "Sound ek yantrik tarang (mechanical wave) hai jo madhyam (hawa, paani, thos) me chalti hai; nirvayat (vacuum) me nahi."
+   "text": "Dhwani (sound) eak yantrik tarang (mechanical wave) hai jo madhyam ke kanon ke kampan se banti aur chalti hai - kan hile to dhwani, kan ruken to chup. Dhwani ke chalti ke liye madhyam (thos, drav ya gas) zaroori hai; chookhi jagah (nirvaat) me dhwani nahi chalti - isliye ghan (bell) ko glass ke neeche rakh kar hawa nikalne par usi ki ghanti dikhti hai par sunai nahi deti. Dhwani anudhaiv (longitudinal) tarang hai - hawa me sankohan (compression) aur virahan (rarefaction) ke roop me aage badhti hai. Dhwani ki chalti thos me sabse tez, drav me usse kam aur gas me sabse kam hoti hai; hawa me aam taapman par dhwani ki chalti lagbhag 343 m/s hai (phone ka \"speed of sound\" yaad rakho: 330-344 m/s).",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Madhyam",
+    "Chalti (lagbhag)",
+    "Kaaran"
+   ],
+   "rows": [
+    [
+     "Thos (loha, lakdi)",
+     "5000 m/s se zyada",
+     "Kan kas kar jude - kampan jaldi aage"
+    ],
+    [
+     "Drav (paani)",
+     "1500 m/s",
+     "Kan thos se dhil par gas se kas"
+    ],
+    [
+     "Gas (hawa)",
+     "343 m/s (20 C par)",
+     "Kan bahut door - kampan dheere pahunchta hai"
+    ],
+    [
+     "Nirvaat (chookhi jagah)",
+     "0 - chalta nahi",
+     "Kampan karne wale kan hi nahi"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Aavriti, taarun aur swar ke gun",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Aavriti (frequency) batati hai ek second me kitne kampan hue; iska unit hertz (Hz) hai. Maanav kaan 20 Hz se 20000 Hz (20 kHz) tak sunta hai - isse kam infrasonic aur isse zyada ultrasonic kehlati hai. Ultrasonic dhwani (20 kHz se zyada) chamgadar, dolphin use karte hain aur insaan sonar, sonography aur sapphai me. Amplitude se dhwani ki taarun (loudness) tay hoti hai - zyada amplitude, zyada taarun (decibel, dB me naapte hain). Aavriti se swar ki pitch tay hoti hai - patli (high) aawaz ki aavriti zyada, bhaari (low) aawaz ki kam. Aur gunvatta (quality/timbre) se hum pehchaante hain ki yeh sitar hai ya been - ek hi pitch par do saaz alag sunte hain.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Gun",
+    "Kis par nirbhar",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Taarun (loudness)",
+     "Amplitude",
+     "Dhol zor se - amplitude zyada"
+    ],
+    [
+     "Pitch (swar)",
+     "Aavriti",
+     "Mahila ki aawaz patli - aavriti zyada"
+    ],
+    [
+     "Gunvatta (quality)",
+     "Tarangen ka roop",
+     "Been aur sitar ek swar par alag"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Dhwani ka pravartan aur upyog",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Dhwani chikni satah se pravrttit (reflect) hoti hai; pravartan ke wahi niyam hain jo prakaash ke hain - aapatan kon = pravartan kon. Ek se zyada baar pravartan se pratidhwani (echo) banti hai; chhoti jagah par baar-baar pravartan se goonj (reverberation) hoti hai, isliye chaabal aur hall me dhwani ki pattiyan lagti hain. Dhwani ki chalti ke saath samay ka hisaab laga kar gahrai naapne me sonar (SOund NAvigation And Ranging) kaam aata hai - jahaz se ultrasonic tarangen bhej kar samudra ki gahrai aur machhliyon ki toliyan dhoondhi jaati hain. Ultrasound ka upyog sonography, saaf-safai aur dhatu ki jaanch me hota hai. Kaan teen hisson se bana hai : bahari kaan (patti aur nal), madhyam kaan (kaan ki pardi, teen haddiyan) aur antrik kaan (kakhtya jaisa bhaag jo kampan ko signal me badalta hai).",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Parighaat",
+    "Matlab",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Pratidhwani (echo)",
+     "Dhwani wapas sunai de",
+     "Pahad ke paas sabaash dena"
+    ],
+    [
+     "Goonj (reverberation)",
+     "Kai pravartan milkar lambi dhwani",
+     "Khaali hall, chaabal"
+    ],
+    [
+     "Sonar",
+     "Ultrasonic se doori/gahrai",
+     "Samudra ki gahrai, machhli ki toli"
+    ],
+    [
+     "Ultrasound",
+     "20 kHz se zyada",
+     "Sonography, safai, dhatu jaanch"
+    ],
+    [
+     "Dhwani rodhak",
+     "Dhwani soakne wala",
+     "Chaabal ki deewar, recording studio"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Ek ladka pahad ke saamne 2 second baad apni aawaz ki pratidhwani sunta hai. Dhwani ki chalti 340 m/s hai. Pahad kitni door hai?",
+     ""
+    ],
+    [
+     "(1) Diya hua: samay = 2 s, chalti = 340 m/s.",
+     ""
+    ],
+    [
+     "(2) Dhwani ne jaane-aane ka kul rasta tay kiya, isliye doori = chalti x samay / 2.",
+     ""
+    ],
+    [
+     "(3) Doori = 340 x 2 / 2 = 340 m.",
+     ""
+    ],
+    [
+     "(4) Agar pratidhwani 1.5 s me sunai de to doori = 340 x 1.5 / 2 = 255 m.",
+     ""
+    ],
+    [
+     "(5) Yahi tareeka sonar me lagta hai - samay naapo, 2 se baanto, chalti se guna karo.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: dhwani ko nirvaat me bhi \"chalne\" wala maan lena. Dhwani ko madhyam chahiye - chaand par (jahan hawa nahi) dhwani nahi chalti. Aur samay ko 2 se baanto bhoolna pratidhwani ke sawaalon me sabse aam galti hai, kyunki dhwani wapas bhi aati hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: dhwani ki chalti thos me sabse zyada aur gas me sabse kam; 20 Hz se 20000 Hz ke beech ki dhwani hi manushya sun sakta hai; dB me 80 dB se upar ki dhwani shor pradushan hai. Kakhtya (pinna) dhwani ko ikattha karta hai aur kaan ki pardi kampan ko andar bhejti hai - isliye kaan me ungli karna dhuaan-dhuaan me nuksaandeh hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Dhwani kis prakar ki tarang hai?   (Uttar: Anudhaiv (longitudinal) yantrik tarang.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Manushya kis aavriti ki dhwani sunta hai?   (Uttar: 20 Hz se 20000 Hz tak.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Mera dhwani prayog",
+   "text": "Do glass lo - ek me paani bhara, doosre me kam. Ek chammach se dono par halke se thoko. Kis glass ki aawaz patli (high) thi aur kyun? Apna jawab likho. Ab rubber band ko khinch kar chhedo - jab zyada khincha to aawaz patli aayi ya bhaari?",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Sound ek yantrik tarang (mechanical wave) hai jo madhyam (hawa, paani, thos) me chalti hai; nirvayat (vacuum) me nahi.",
+    "Aavritti (frequency) Hz me - shruti (audible) range 20 Hz se 20,000 Hz.",
+    "Infrasonic (< 20 Hz) aur ultrasonic (> 20,000 Hz) - bat ke bachche ultrasonic sunte hain.",
+    "Sound ki chaal hawa me ~343 m/s, paani me ~1500 m/s, loha me ~5000 m/s.",
+    "Pratidhwani (echo): sound ko ja kar wapas aane me 0.1 s se zyada lage - isliye 17 m se zyada doori chahiye.",
+    "Awaaz ke gun: uchchata (pitch - aavritti se), pravartan (loudness - aamplitude se), gunvatta (timbre).",
+    "Upyog: sonar (samundar ki gehrai), chaikitsik ultravigyan (ultrasound), aur bat ka navigation.",
+    "Pradushan: 80 dB se zyada awaaz kaan ke liye hanikarak."
+   ],
+   "deep": true
   },
   {
    "type": "qbox",
@@ -44,18 +257,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Aavritti (frequency) Hz me - shruti (audible) range 20 Hz se 20,000 Hz."
-  },
-  {
-   "type": "p",
-   "text": "Infrasonic (< 20 Hz) aur ultrasonic (> 20,000 Hz) - bat ke bachche ultrasonic sunte hain."
-  },
-  {
-   "type": "p",
-   "text": "Sound ki chaal hawa me ~343 m/s, paani me ~1500 m/s, loha me ~5000 m/s."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -70,22 +271,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Pratidhwani (echo): sound ko ja kar wapas aane me 0.1 s se zyada lage - isliye 17 m se zyada doori chahiye."
-  },
-  {
-   "type": "p",
-   "text": "Awaaz ke gun: uchchata (pitch - aavritti se), pravartan (loudness - aamplitude se), gunvatta (timbre)."
-  },
-  {
-   "type": "p",
-   "text": "Upyog: sonar (samundar ki gehrai), chaikitsik ultravigyan (ultrasound), aur bat ka navigation."
-  },
-  {
-   "type": "p",
-   "text": "Pradushan: 80 dB se zyada awaaz kaan ke liye hanikarak."
   },
   {
    "type": "table",
@@ -323,6 +508,60 @@
        "a": "Ultrasonic tarang geeli gandagi ko hila kar alag kar deti hai - jaise jewellery cleaning."
       }
      ]
+    },
+    {
+     "name": "Exercise (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Dhwani kaise paida hoti hai?",
+       "a": "Vastu ke kampan (vibration) se - kan hile to dhwani."
+      },
+      {
+       "q": "Dhwani ko madhyam kyun chahiye?",
+       "a": "Kan mil kar kampan aage badhate hain; nirvaat me kan nahi, isliye dhwani nahi."
+      },
+      {
+       "q": "Aavriti ka unit aur paribhasha?",
+       "a": "hertz (Hz) - ek second me kitne kampan."
+      },
+      {
+       "q": "Amplitude se kya tay hota hai?",
+       "a": "Taarun (loudness) - zyada amplitude, zyada aawaz."
+      },
+      {
+       "q": "Pratidhwani ke liye kam se kam doori?",
+       "a": "Kam se kam 17 m (0.1 s me dhwani jaane-aane ke liye)."
+      },
+      {
+       "q": "Sonar ka poora naam aur upyog?",
+       "a": "SOund Navigation And Ranging - samudra ki gahrai aur machhli dhoondhna."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas",
+     "type": "extra",
+     "items": [
+      {
+       "q": "20 kHz se upar ki dhwani?",
+       "a": "Ultrasonic - chamgadar aur dolphin sunte hain."
+      },
+      {
+       "q": "Kaan ke teen hisse likho.",
+       "a": "Bahari kaan, madhyam kaan (pardi + haddiyan), antrik kaan (kakhtya)."
+      },
+      {
+       "q": "Chaabal me dhwani ki pattiyan kyun?",
+       "a": "Goonj (reverberation) kam karne ke liye - pravartan soak jaata hai."
+      },
+      {
+       "q": "Shor pradushan ke do upaay?",
+       "a": "Silencer, ghan/upkaran ki sahi dekh-rekh, ped lagana, samay ka niyam."
+      }
+     ],
+     "deep": true
     }
    ],
    "tag": "board-enriched"
@@ -333,5 +572,17 @@
    "title": "Yaad rakho",
    "text": "Sound ke liye madhyam zaroori hai - nirvayat me khamoshi."
   }
- ]
+ ],
+ "deep_points": [
+  "Sound ek yantrik tarang (mechanical wave) hai jo madhyam (hawa, paani, thos) me chalti hai; nirvayat (vacuum) me nahi.",
+  "Aavritti (frequency) Hz me - shruti (audible) range 20 Hz se 20,000 Hz.",
+  "Infrasonic (< 20 Hz) aur ultrasonic (> 20,000 Hz) - bat ke bachche ultrasonic sunte hain.",
+  "Sound ki chaal hawa me ~343 m/s, paani me ~1500 m/s, loha me ~5000 m/s.",
+  "Pratidhwani (echo): sound ko ja kar wapas aane me 0.1 s se zyada lage - isliye 17 m se zyada doori chahiye.",
+  "Awaaz ke gun: uchchata (pitch - aavritti se), pravartan (loudness - aamplitude se), gunvatta (timbre).",
+  "Upyog: sonar (samundar ki gehrai), chaikitsik ultravigyan (ultrasound), aur bat ka navigation.",
+  "Pradushan: 80 dB se zyada awaaz kaan ke liye hanikarak."
+ ],
+ "deepened": true,
+ "deep_prefix": 2
 }

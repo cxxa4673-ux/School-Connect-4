@@ -24,6 +24,236 @@
    "tag": "board-extra"
   },
   {
+   "type": "h2",
+   "text": "1. Shudh padarth aur mishran",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Shudh padarth (pure substance) me ek hi prakar ke kan hote hain - woh element ya compound hota hai. Mishran (mixture) me do ya zyada padarth bina rasayanik bandhan ke mil jaate hain. Hawa ek mishran hai (oxygen + nitrogen + argon...), jabki paani ek compound hai jisme hydrogen aur oxygen ka mass anupat hamesha 1:8 rehta hai. Mishran do prakar ke hote hain - samaivisham (homogeneous) me poore drav me ek jaisi sangh rachana hoti hai (namak-paani, hawa), aur visham (heterogeneous) me hisse alag dikhte hain (mitti-paani, salad). Mishran ko bina rasayanik abhikriya se hi alag karna aasan hai; compound ko todne ke liye abhikriya chahiye.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Aadhar",
+    "Shudh padarth",
+    "Mishran"
+   ],
+   "rows": [
+    [
+     "Banaavat",
+     "Ek hi prakar ke kan",
+     "Do ya zyada padarth"
+    ],
+    [
+     "Ghatak",
+     "Element ya compound",
+     "Element + element ya compound bhi"
+    ],
+    [
+     "Galti",
+     "Bina abhikriya se alag nahi",
+     "Bhauteek tarike se afalag"
+    ],
+    [
+     "Galti ka guna",
+     "Hamesha ek jaisi",
+     "Badalta rahta hai"
+    ],
+    [
+     "Udaharan",
+     "Paani, loha, namak",
+     "Hawa, dudh, namak-paani"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Vilayan, kolloid aur nilamban",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Vilayan (solution) ek samaivisham mishran hai: usme vilayak (solute) dravak (solvent) me ghul jaata hai, uske kan aankh se dikhte nahi aur woh roshni ki kirn ko nahi bikharthe. Vilayan kam-sandrat (dilute) ya adhik-sandrat (concentrated) ho sakta hai; santuapt (saturated) me aage nahi ghulta, aur atisantuapt (supersaturated) me garam karke zyada ghulaya gaya hota hai. Kolloid ke kan bade hote hain (1 se 1000 nm) - unse roshni ka rasta dikhta hai (Tyndall prabhav), jaise sun ki kirn me dhuaan. Nilamban (suspension) ke kan sabse bade hote hain - woh beithe hain aur filter paper par ruk jaate hain. Dudh, makkhan, dhuaan aur rubber ka latex kolloid ke udaharan hain.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Prakar",
+    "Kan ka aakar",
+    "Tyndall prabhav",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Vilayan",
+     "1 nm se chhota",
+     "Nahi",
+     "Namak-paani, cheeni-paani"
+    ],
+    [
+     "Kolloid",
+     "1 - 1000 nm",
+     "Haan",
+     "Dudh, ande ka safed, dhuaan"
+    ],
+    [
+     "Nilamban",
+     "1000 nm se bada",
+     "Haan (kan dikhte bhi)",
+     "Mitti-paani, chalk-paani"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Mishran alag karne ke tareeke",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Alag karne ka tarika is baat par nirbhar karta hai ki mishran ke ghatak me kya antar hai - kan ka aakar, ghulanshilta, kvathankan (boiling point) ya chumbkiyata. Haath se chunna (handpicking) - patthar-chawal; chhalni (sieving) - aata-chokar; nishpavn (winnowing) - bhoosa-dhan; avsheshan (filtration) - nilamban se theos; vapnan (evaporation) - namak-paani se namak; sphatikikaran (crystallisation) - shudh kachchan; sambhav (sedimentation/decatation) - geela-chikna paani; utpadan (distillation) - alag kvathankan ke drav (paani-alcohol); pralai (sublimation) - naphthalene, camphor; aur unmad ki sahayta se ranjit padarthon ko alag karna (chromatography) - syahi, rang.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Tarika",
+    "Kis liye",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Avsheshan (filtration)",
+     "Theos ko drav se alag",
+     "Chai chhan-na, chalk-paani"
+    ],
+    [
+     "Vapnan",
+     "Ghule theos ko paani se",
+     "Namak-paani se namak"
+    ],
+    [
+     "Utpadan",
+     "Do drav - alag kvathankan",
+     "Paani aur alcohol, kachche tel ke hisse"
+    ],
+    [
+     "Sublimation",
+     "Seedha gas ban-ne wale theos",
+     "Camphor, naphthalene balls"
+    ],
+    [
+     "Chromatography",
+     "Rang (dyes) alag karna",
+     "Ink ke rang kaagaz par chadhna"
+    ],
+    [
+     "Magnet",
+     "Chumbak wale se",
+     "Loha-chook se lohe ka bhura"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Samudra ke paani se saaf aur shudh namak kaise banoge? Panch kadam likho.",
+     ""
+    ],
+    [
+     "(1) Samudra ka paani ek bade anokhe (shallow) tank me lo aur dhoop me rakho;",
+     ""
+    ],
+    [
+     "(2) dhoop se paani bhaap banta hai aur namak peeche bacha rehta hai (vapnan);",
+     ""
+    ],
+    [
+     "(3) tank ke tal me bache namak aur raet ko halke paani me ghulao aur chhan lo (avsheshan);",
+     ""
+    ],
+    [
+     "(4) chhane hue namak-paani ko phir se dhoop me sookho - ab namak milta hai;",
+     ""
+    ],
+    [
+     "(5) sabse shudh namak chahiye to dohrao (sphatikikaran) - ghrann ban kar tumhe shudh kachchan (namak ke crystal) milega. Yahi samudra se namak banane ka kaam hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: yeh maan lena ki \"filter paper sab kuchh alag kar deta hai\". Ghule hue padarth (namak, cheeni) filter paper ke chhote chhidron se nikal jaate hain - avsheshan sirf avilet (insoluble) theos ko rokta hai. Ghule theos ke liye vapnan ya sphatikikaran chahiye. Isi tarah Tyndall prabhav se vilayan aur kolloid me faisla hota hai - yeh pehchan ka aasan test hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: khushi se bhaap ud jaye par namak nahi - isi liye vipnan se namak milta hai; aur jale hue tel me paani ka kvathankan alag hone se aag tez hoti hai. Chromatography ka asli naam \"rang likhna\" hai - ek boond kali syahi bhi do-teen rang dikha deti hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Kolloid ka pehchan test kaunsa hai?   (Uttar: Tyndall prabhav - roshni ka rasta dikhta hai.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Namak-paani se namak nikalne ka tarika?   (Uttar: Vapnan (evaporation) - paani bhaap ban jaata hai.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Chromatography ka jaadu",
+   "text": "Ek kaagaz ki patti lo aur ek boond (kaale ya bhure) inkh ki patti me 2 cm oopar lagao. Patti ka neeche wala sira thode paani me rakho (inkh paani me nahi doobna chahiye). 15 minute baad dekho - kitne rang alag dikhe? Chitr banao aur likho: inkh ek mishran kyun hai?",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Shudh padarth (pure substance) ek hi prakar ka hota hai - element ya compound; mixture me do ya zyada alag-alag.",
+    "Bhanjan (solution) ek saman mixture hota hai; nilanjan (suspension) me kan bade hote hain.",
+    "Alag karne ke tarike: vapnan (evaporation), avsheshan (filtration), utpadan (distillation), prinodhan (chromatography), magnat (magnetic separation), talpan (sedimentation) aur apkat (decantation).",
+    "Utpadan se do dravoin ko alag karte hain jab unke kvathankan alag hon - jaise paani aur alcohol.",
+    "Chromatography se rang (dye) alag karte hain - kaagaz par inkn ka chadhna.",
+    "Sankalan (distillation of air) se oxygen, nitrogen alag nikaalte hain.",
+    "Rozana me: paani ka shodhan, doodh se makkhan, chai chhanna - sab separation hai."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -44,18 +274,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Shudh padarth (pure substance) ek hi prakar ka hota hai - element ya compound; mixture me do ya zyada alag-alag."
-  },
-  {
-   "type": "p",
-   "text": "Bhanjan (solution) ek saman mixture hota hai; nilanjan (suspension) me kan bade hote hain."
-  },
-  {
-   "type": "p",
-   "text": "Alag karne ke tarike: vapnan (evaporation), avsheshan (filtration), utpadan (distillation), prinodhan (chromatography), magnat (magnetic separation), talpan (sedimentation) aur apkat (decantation)."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -70,22 +288,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Utpadan se do dravoin ko alag karte hain jab unke kvathankan alag hon - jaise paani aur alcohol."
-  },
-  {
-   "type": "p",
-   "text": "Chromatography se rang (dye) alag karte hain - kaagaz par inkn ka chadhna."
-  },
-  {
-   "type": "p",
-   "text": "Sankalan (distillation of air) se oxygen, nitrogen alag nikaalte hain."
-  },
-  {
-   "type": "p",
-   "text": "Rozana me: paani ka shodhan, doodh se makkhan, chai chhanna - sab separation hai."
   },
   {
    "type": "table",
@@ -329,6 +531,60 @@
        "a": "Nahi - doodh ek mixture hai (paani, fat, protein, sugar)."
       }
      ]
+    },
+    {
+     "name": "Exercise (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Shudh padarth aur mishran me teen farak likho.",
+       "a": "Banaavat alag; ghatak alag; alag karne ka tarika alag."
+      },
+      {
+       "q": "Vilayan, kolloid aur nilamban ke kan ka aakar likho.",
+       "a": "Vilayan 1 nm se chhota; kolloid 1-1000 nm; nilamban 1000 nm se bada."
+      },
+      {
+       "q": "Tyndall prabhav kya hai?",
+       "a": "Kolloid ke kan roshni ko bikharte hain - raasta dikhta hai."
+      },
+      {
+       "q": "Utpadan aur chhanna me kya farak?",
+       "a": "Utpadan do dravo ke kvathankan se; chhanna avilet theos ke liye."
+      },
+      {
+       "q": "Dudh kis prakar ka mishran hai?",
+       "a": "Kolloid (taranhar, Tyndall dikhata hai) - pani me charbi aur protein."
+      },
+      {
+       "q": "Sphatikikaran kya deta hai?",
+       "a": "Shudh ghrann (crystals) - jaise namak ya alum."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Alloy kaisa mishran hai?",
+       "a": "Samaivisham theos mishran (solid solution) - pital, chumani."
+      },
+      {
+       "q": "Sublimation se do theos alag karne ka udaharan?",
+       "a": "Camphor + namak - camphor bhaap ban kar alag ho jaata hai."
+      },
+      {
+       "q": "Kaun si mishran se lohe ko magnet se alag karenge?",
+       "a": "Loha + raet (chumbak wala theos) - bhauteek tarika."
+      },
+      {
+       "q": "Atisantuapt vilayan kya hai?",
+       "a": "Garam karke zyada ghula diya gaya; thanda hone par crystal bankar alag ho jaata hai."
+      }
+     ],
+     "deep": true
     }
    ],
    "tag": "board-enriched"
@@ -339,5 +595,16 @@
    "title": "Yaad rakho",
    "text": "Mixture ko alag karna hi chemistry ka pehla kaam hai."
   }
- ]
+ ],
+ "deep_points": [
+  "Shudh padarth (pure substance) ek hi prakar ka hota hai - element ya compound; mixture me do ya zyada alag-alag.",
+  "Bhanjan (solution) ek saman mixture hota hai; nilanjan (suspension) me kan bade hote hain.",
+  "Alag karne ke tarike: vapnan (evaporation), avsheshan (filtration), utpadan (distillation), prinodhan (chromatography), magnat (magnetic separation), talpan (sedimentation) aur apkat (decantation).",
+  "Utpadan se do dravoin ko alag karte hain jab unke kvathankan alag hon - jaise paani aur alcohol.",
+  "Chromatography se rang (dye) alag karte hain - kaagaz par inkn ka chadhna.",
+  "Sankalan (distillation of air) se oxygen, nitrogen alag nikaalte hain.",
+  "Rozana me: paani ka shodhan, doodh se makkhan, chai chhanna - sab separation hai."
+ ],
+ "deepened": true,
+ "deep_prefix": 2
 }

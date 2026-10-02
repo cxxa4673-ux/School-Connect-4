@@ -24,8 +24,262 @@
    "tag": "board-extra"
   },
   {
+   "type": "h2",
+   "text": "1. Jeev vividhta aur vargikaran ki zaroorat",
+   "deep": true
+  },
+  {
    "type": "p",
-   "text": "Jeev vividhta (biodiversity) ka matlab - duniya me jeevon ke prakar bahut zyada hain."
+   "text": "Duniya me karoron prakar ke jeev hain - isi ko jeev vividhta (biodiversity) kehte hain. Itne jeevon ko padhna aasan karne ke liye unhe unke gun ke hisaab se samuhon me baantte hain - isi ko vargikaran (classification) kehte hain. Vargikaran se aadhaar gun ke saath-saath ve gun bhi pakde jaate hain jo dikhte nahi (jaise khoon ka rang, haddi ka dhancha, bachcha paida karna). Ek hi jaisi prajatiyan milkar varg (genus) banati hain, varg milkar kutumb (family), phir gana (order), phir varg (class), phir sangh (phylum/division) aur sabse upar rajya (kingdom). Jeev ko naam dene ka do-naami (binomial) tarika Carolus Linnaeus ne diya - jaise Homo sapiens (manushya), Panthera leo (sher); pehla shabd varg (genus, capital se) aur doosra prajati (species, chhote se).",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Pad",
+    "Matlab",
+    "Udaharan (manushya)"
+   ],
+   "rows": [
+    [
+     "Rajya (kingdom)",
+     "Sabse bada samuh",
+     "Animalia"
+    ],
+    [
+     "Sangh (phylum)",
+     "Sharir ki banaavat",
+     "Chordata"
+    ],
+    [
+     "Varg (class)",
+     "Badhiya gun",
+     "Mammalia"
+    ],
+    [
+     "Gana (order)",
+     "Aage ke gun",
+     "Primates"
+    ],
+    [
+     "Kutumb (family)",
+     "Najdiki samuh",
+     "Hominidae"
+    ],
+    [
+     "Varg (genus) + prajati",
+     "Binomial naam",
+     "Homo sapiens"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Paanch rajya aur paudhon ka vargikaran",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "R. H. Whittaker ne jeevon ko paanch rajya me baanta: Monera (nucleus nahi - bacteria, blue-green algae), Protista (ek cell, nucleus hai - amoeba, paramecium, euglena), Fungi (kavak - yeast, mushroom; khana khud nahi banate, sadin khate hain), Plantae (paudhe - khana banate hain) aur Animalia (jantu - khana khate hain, chalte hain). Paudhon ko paanch bhaag me baantte hain: shaiwal (algae - paani me, simple), bryophyta (moss - paani ke kinare, nami me), pteridophyta (fern - ek hi naali tissue, beej nahi bindu), anavritabeeji (gymnosperms - naye beej jaise deodar, cycas; beej fal ke andar nahi) aur aavritabeeji (angiosperms - phool aur fal wale; beej fal ke andar). Aavritabeeji do prakar ke: ekbeeji (monocot - ek patti, jaise gehun) aur dveebeeji (dicot - do patti, jaise chana).",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Rajya",
+    "Nucleus",
+    "Khana",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Monera",
+     "Nahi",
+     "Kai tarike",
+     "Bacteria, cyanobacteria"
+    ],
+    [
+     "Protista",
+     "Haan",
+     "Kai tarike",
+     "Amoeba, paramecium"
+    ],
+    [
+     "Fungi",
+     "Haan",
+     "Sadin (ghule padarth)",
+     "Yeast, mushroom, mold"
+    ],
+    [
+     "Plantae",
+     "Haan",
+     "Khud banate (photosynthesis)",
+     "Moss, fern, ped"
+    ],
+    [
+     "Animalia",
+     "Haan",
+     "Khate hain",
+     "Keede se manushya tak"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Jantuyon ka vargikaran - rajdandhi se stanpayi tak",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Jantuyon me rajdandhi (vertebrates - jinke rajdand hoti hai) do bada samuh hai. Nirdandhi (invertebrates): sponj (Porifera - chhidron wale, jaise bath sponge), hijdhara (Coelenterata - hydra, jellyfish), chapte keede (Platyhelminthes - planaria, liver fluke), beln (Nematoda - giraya ke keede), valay (Annelida - earthworm, leech), sanghipadi (Arthropoda - sabse bada samuh: keede, makhi, jhinga), molusk (Mollusca - ghongha, squid) aur kantak-twach (Echinodermata - starfish, samudra urchen). Rajdandhi paanch: machhli (Pisces - paani me, gill se saans), ubhaychar (Amphibia - paani aur zameen dono, jaise mendhak), sarisrip (Reptilia - sushk twacha, ande, jaise saap, chipkali), pakshi (Aves - pankh, ande, garam-khoon) aur stanpayi (Mammalia - doodh pilate hain, baal, jaise manushya, gaay, whale).",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Samuh",
+    "Khaas gun",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Porifera",
+     "Sharir me chhed, sadin chhanta",
+     "Sponj"
+    ],
+    [
+     "Coelenterata",
+     "Ek chhed, dang (sting) ki koshikayein",
+     "Hydra, jellyfish"
+    ],
+    [
+     "Annelida",
+     "Valaydar bant gaya sharir",
+     "Earthworm, leech"
+    ],
+    [
+     "Arthropoda",
+     "Jode hue pair, bahari kavach",
+     "Keede, makhi, jhinga, makdi"
+    ],
+    [
+     "Mollusca",
+     "Mulayam sharir, kathor kavach",
+     "Ghongha, squid"
+    ],
+    [
+     "Pisces",
+     "Gill, pankh ke bina",
+     "Rohu, shark"
+    ],
+    [
+     "Aves",
+     "Pankh, chanchu, ande",
+     "Kabutar, mor, murga"
+    ],
+    [
+     "Mammalia",
+     "Doodh, baal, garam-khoon",
+     "Manushya, gaay, whale"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Mendhak ko ubhaychar (amphibian) kyun kehte hain? Chaar bindu likho.",
+     ""
+    ],
+    [
+     "(1) Mendhak zindagi ke do hisso me paani aur zameen dono par rehta hai - pehle jalchar tadpole ki tarah paani me, phir adult bankar zameen par.",
+     ""
+    ],
+    [
+     "(2) Bade mendhak gill ki jagah phephde aur twacha se saans lete hain, par ande paani me dete hain.",
+     ""
+    ],
+    [
+     "(3) Iski twacha nami rehti hai, isliye woh poora sookha sthan nahi reh sakta.",
+     ""
+    ],
+    [
+     "(4) In teenon karan se yeh Pisces (machhli) aur Reptilia (sarisrip) ke beech ka jeev hai - isliye \"ubhaychar\" naam mila.",
+     ""
+    ],
+    [
+     "(5) Udaharan: mendhak, toad, salamander.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: vargikaran ko sirf dikhne wale gun (rang, aakar) par tay karna. Whale paani me rehti hai par machhli nahi - woh stanpayi hai kyunki doodh pilati hai aur phephde se saans leti hai. Isi karan vargikaran me andar ke gun (doodh, khoon, dhancha) zyada bharosemand hote hain."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: do-naami naam ke pehle shabd ka pehla akshar capital aur poora naam tirchha (italic) likha jaata hai; Fungi ko pehle paudha maana jaata tha, par khana khud nahi banate isliye alag rajya diya gaya. Sabse bada jantu samuh sanghipadi (Arthropoda) hai - sab jeevon ka 80% se zyada."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Do-naami naamkaran ke pita kaun?   (Uttar: Carolus Linnaeus - genus + species.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Sanghipadi samuh ka ek udaharan?   (Uttar: Jhinga, makdi, titli ya makhi - koi bhi ek.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Mera jeev-gun chart",
+   "text": "Apne aas-paas ke 8 jeev chuno - gaay, kabutar, keera, mendhak, paudha, mushroom, machhli, manushya. Ek table me likho: naam, rajdandhi ya nirdandhi, khoon thanda ya garam, khana, paidaish (ande/doodh/beej). Ant me batao - kis samuh me sabse zyada jeev aaye?",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Jeev vividhta (biodiversity) ka matlab - duniya me jeevon ke prakar bahut zyada hain.",
+    "Vargikaran (classification) se padhna aasan hota hai - saman gun wale ek saath.",
+    "Aaj ka vargikaran: kingdom, phylum, class, order, family, genus, species.",
+    "Paanch kingdom (Whittaker): Monera, Protista, Fungi, Plantae, Animalia.",
+    "Paanch rajya ke udaharan: bacteria (Monera), Amoeba (Protista), mushroom (Fungi), paudhe (Plantae), jantu (Animalia).",
+    "Kul naamon ka tarika: do-naam paddhati (binomial nomenclature) - Homo sapiens, Mangifera indica.",
+    "Sanrakshan (conservation): forest, wildlife sanctuary, national park aur biosphere reserve - jeev vividhta bachane ke liye.",
+    "Bharat duniya ke 17 \"mega-diverse\" deshon me shamil hai - isliye sanrakshan zaroori."
+   ],
+   "deep": true
   },
   {
    "type": "qbox",
@@ -48,18 +302,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Vargikaran (classification) se padhna aasan hota hai - saman gun wale ek saath."
-  },
-  {
-   "type": "p",
-   "text": "Aaj ka vargikaran: kingdom, phylum, class, order, family, genus, species."
-  },
-  {
-   "type": "p",
-   "text": "Paanch kingdom (Whittaker): Monera, Protista, Fungi, Plantae, Animalia."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -74,22 +316,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Paanch rajya ke udaharan: bacteria (Monera), Amoeba (Protista), mushroom (Fungi), paudhe (Plantae), jantu (Animalia)."
-  },
-  {
-   "type": "p",
-   "text": "Kul naamon ka tarika: do-naam paddhati (binomial nomenclature) - Homo sapiens, Mangifera indica."
-  },
-  {
-   "type": "p",
-   "text": "Sanrakshan (conservation): forest, wildlife sanctuary, national park aur biosphere reserve - jeev vividhta bachane ke liye."
-  },
-  {
-   "type": "p",
-   "text": "Bharat duniya ke 17 \"mega-diverse\" deshon me shamil hai - isliye sanrakshan zaroori."
   },
   {
    "type": "table",
@@ -333,6 +559,60 @@
        "a": "Laakhon prajatiyaan hain; naam aur gun ke hisaab se baant kar padhna aasan hota hai."
       }
      ]
+    },
+    {
+     "name": "Exercise (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Vargikaran ki zaroorat kyun?",
+       "a": "Karoron jeevon ko naam, samuh aur padhne me aasani ke liye."
+      },
+      {
+       "q": "Paanch rajya ke naam likho.",
+       "a": "Monera, Protista, Fungi, Plantae, Animalia."
+      },
+      {
+       "q": "Aavritabeeji aur anavritabeeji me farak?",
+       "a": "Aavritabeeji me phool-fal, beej fal ke andar; anavritabeeji me beej khule (deodar)."
+      },
+      {
+       "q": "Sanghipadi (Arthropoda) ka do udaharan?",
+       "a": "Jhinga aur makdi (keede, makhi bhi)."
+      },
+      {
+       "q": "Stanpayi ke teen gun likho.",
+       "a": "Doodh pilana, baal, garam khoon + phephde se saans."
+      },
+      {
+       "q": "Monera me nucleus hota hai?",
+       "a": "Nahi - prokaryotic hai (bacteria, cyanobacteria)."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Whale machhli kyun nahi?",
+       "a": "Doodh pilati hai, phephde se saans leti hai - stanpayi hai."
+      },
+      {
+       "q": "Bryophyta ka udaharan aur jagah?",
+       "a": "Moss - nami wale sthan, paani ke kinare."
+      },
+      {
+       "q": "Pteridophyta me beej hota hai?",
+       "a": "Nahi - bindu (spore) se failta hai; fern udaharan."
+      },
+      {
+       "q": "Ekbeeji aur dveebeeji me farak?",
+       "a": "Ekbeeji me beej ki ek patti (gehun); dveebeeji me do patti (chana)."
+      }
+     ],
+     "deep": true
     }
    ],
    "tag": "board-enriched"
@@ -343,5 +623,17 @@
    "title": "Yaad rakho",
    "text": "Vividhta hi zindagi ki khoobsurti hai - bachao."
   }
- ]
+ ],
+ "deep_points": [
+  "Jeev vividhta (biodiversity) ka matlab - duniya me jeevon ke prakar bahut zyada hain.",
+  "Vargikaran (classification) se padhna aasan hota hai - saman gun wale ek saath.",
+  "Aaj ka vargikaran: kingdom, phylum, class, order, family, genus, species.",
+  "Paanch kingdom (Whittaker): Monera, Protista, Fungi, Plantae, Animalia.",
+  "Paanch rajya ke udaharan: bacteria (Monera), Amoeba (Protista), mushroom (Fungi), paudhe (Plantae), jantu (Animalia).",
+  "Kul naamon ka tarika: do-naam paddhati (binomial nomenclature) - Homo sapiens, Mangifera indica.",
+  "Sanrakshan (conservation): forest, wildlife sanctuary, national park aur biosphere reserve - jeev vividhta bachane ke liye.",
+  "Bharat duniya ke 17 \"mega-diverse\" deshon me shamil hai - isliye sanrakshan zaroori."
+ ],
+ "deepened": true,
+ "deep_prefix": 2
 }

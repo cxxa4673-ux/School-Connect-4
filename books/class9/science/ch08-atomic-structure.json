@@ -24,8 +24,230 @@
    "tag": "board-extra"
   },
   {
+   "type": "h2",
+   "text": "1. Atom ke kan aur unke khojak",
+   "deep": true
+  },
+  {
    "type": "p",
-   "text": "Atom padarth ki sabse chhoti ikai hai jo rasayanik abhikriya me bhaag leta hai."
+   "text": "Atom padarth ki sabse chhoti ikai hai jo rasayanik abhikriya me bhaag leti hai. Atom ke andar teen mool kan hote hain: electron (rinaatm chutka, bahut halka), proton (dhanatm chutka, electron se 1837 guna bhaari) aur neutron (udasin - koi chutka nahi, bhaari). Electron ki khoj J. J. Thomson ne, proton ki E. Goldstein ne aur neutron ki James Chadwick ne ki. Nucleus me proton aur neutron hote hain (unhe nukliyon kehte hain), aur electron bahar harek chaar (shell) me ghoomte hain - atom ka zyadatar khaali sthan hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kan",
+    "Chutka",
+    "Dar (proton ke mukaable)",
+    "Khojak"
+   ],
+   "rows": [
+    [
+     "Electron (e-)",
+     "-1",
+     "1/1837",
+     "J. J. Thomson"
+    ],
+    [
+     "Proton (p+)",
+     "+1",
+     "1",
+     "E. Goldstein"
+    ],
+    [
+     "Neutron (n0)",
+     "0 (udasin)",
+     "lagbhag 1",
+     "James Chadwick"
+    ],
+    [
+     "Nukliyon",
+     "-",
+     "proton + neutron",
+     "Nucleus ke andar"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Atom model - Thomson se Bohr tak",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Atom ka pehla prastaav Thomson ne diya - \"kishmish ki pudding\" model, jisme dhanatm gola me electron dhase the. Rutherford ne sona ki patli parat par alpha-kan girane ka prayog kiya: kuchh kan seedha nikal gaye, kuchh bade konno par mudne - isse pata chala ki atom ke kendra me bahut chhota aur bhara nucleus hai, aur bahar zyadatar khaali jagah. Rutherford ka model yeh nahi bata paaya ki electron nucleus me gir jaate hain kyunki ghoomte electron ki oorja ghatni chahiye. Isliye Neils Bohr ne kaha - electron sirf kuchh nishchit chaaron (shells) me hi ghoomte hain aur unke chakkar lagane me oorja nahi ghati; ek chaar se doosri me jaane par oorja leni ya deni padti hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Model",
+    "Vaigyanik",
+    "Khaas baat",
+    "Kamzori"
+   ],
+   "rows": [
+    [
+     "Pudding model",
+     "J. J. Thomson",
+     "Dhanatm gola + electron dhase",
+     "Kendra ka pata nahi"
+    ],
+    [
+     "Nuclear model",
+     "Ernest Rutherford",
+     "Chhota bhara nucleus, bahar khaali jagah",
+     "Electron ke girne ka jawab nahi"
+    ],
+    [
+     "Shell model",
+     "Neils Bohr",
+     "Electron nishchit chaaron me, oorja chhoot me",
+     "Bade atom me chhote-kamzor"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Paramanu sankhya, dar sankhya aur samsthani",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Kisi element ki pehchaan uske proton ki sankhya se hoti hai - ise paramanu sankhya (atomic number, Z) kehte hain. Nucleus me proton + neutron ka jod dar sankhya (mass number, A) kehlata hai; electron aur proton barabar hone se atom udasin hota hai. Ek hi element ke atom jinme neutron ki sankhya alag ho, unhe samsthani (isotopes) kehte hain - jaise hydrogen ke teen: protium (0 neutron), deuterium (1) aur tritium (2); aur carbon-12, carbon-14. Alag-alag element ke atom jinme dar sankhya ek ho, unhe samdar (isobars) kehte hain - jaise argon aur calcium (dono 40). Vidyut sanyojakta (valency) = sabse bahar wale chaar (valence) me kitne electron hain; atom paas ke noble gas jaisa banna chahta hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Pad",
+    "Matlab",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Paramanu sankhya (Z)",
+     "Proton = electron",
+     "Sodium Z = 11 (2, 8, 1)"
+    ],
+    [
+     "Dar sankhya (A)",
+     "Proton + neutron",
+     "Sodium A = 23 (11 + 12)"
+    ],
+    [
+     "Samsthani",
+     "Same Z, alag neutron",
+     "Carbon-12 aur carbon-14; chlorine-35, 37"
+    ],
+    [
+     "Samdar",
+     "Same A, alag element",
+     "Argon-40 aur Calcium-40"
+    ],
+    [
+     "Sanyojakta",
+     "Bahar wale electron",
+     "Sodium 1, Oxygen 2, Carbon 4"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Ek atom me proton 17, neutron 18 aur electron 17 hain. (a) Paramanu sankhya (b) Dar sankhya (c) Electron ka vitaran (d) Sanyojakta likho.",
+     ""
+    ],
+    [
+     "(1) Z = proton = 17, isliye element chlorine (Cl) hai.",
+     ""
+    ],
+    [
+     "(2) A = proton + neutron = 17 + 18 = 35.",
+     ""
+    ],
+    [
+     "(3) Electron bhi 17, isliye udasin atom hai.",
+     ""
+    ],
+    [
+     "(4) Vitaran: pehla chaar 2, doosra 8, teesra 7 - yani 2, 8, 7 (chlorine).",
+     ""
+    ],
+    [
+     "(5) Bahar wale chaar me 7 electron hain, isliye sanyojakta = 1 (8 me se ek kam).",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: paramanu sankhya aur dar sankhya ko ulat dena. Z = proton (aur udasin atom me electron bhi), A = proton + neutron. Aur yeh maan lena ki atom me sirf nucleus ka bhaar hai par electron ka koi kaam nahi - rasayanik abhikriya me sirf bahar wale electron (valence) hi bhaag lete hain, isliye unhi se sanyojakta tay hoti hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: samsthani ke rasayanik gun ek jaise hote hain (electron barabar) par bhaar alag - carbon-14 ka upyog purani cheezon ki umra jaanne me hota hai. Chlorine ke do samsthani (35 aur 37) mil kar ausat 35.5 banate hain, isliye periodic table me uska bhaar 35.5 likha milta hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Nucleus me kaunse kan hote hain?   (Uttar: Proton aur neutron (nukliyon).)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Samsthani kise kehte hain?   (Uttar: Ek hi element ke atom jinme neutron alag - dar sankhya alag.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Atom ka chart",
+   "text": "Hydrogen, helium, carbon aur sodium ke atom ka chart banao - proton, neutron, electron likho aur electron ka vitaran (jaise 2, 8, 1) dikhao. Har atom ki sanyojakta bhi likho. Char atom ke naam aur sanket bhi likho.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Atom padarth ki sabse chhoti ikai hai jo rasayanik abhikriya me bhaag leta hai.",
+    "Atom ke andar: proton (dhan), neutron (udaseen) nucleus me aur electron (rin) bahar chakkar lagate hain.",
+    "Parmanu sankhya (Z) = protonon ki sankhya; dravyaman sankhya (A) = proton + neutron.",
+    "Bohr ka model: electron nishchit kakshaon (shells) me chalte hain - K, L, M, N.",
+    "Valence electron sabse bahari kaksha ke electron hote hain - inhi se bond banta hai.",
+    "Isotope: same proton, alag neutron (H, D, T); isobar: same dravyaman sankhya.",
+    "Rutherford ka gold foil experiment se nucleus ki khoj hui; Chadwick ne neutron khoja.",
+    "Board favourite: electron distribution likhna, valence electron nikaalna, isotope ke upyog."
+   ],
+   "deep": true
   },
   {
    "type": "qbox",
@@ -48,18 +270,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Atom ke andar: proton (dhan), neutron (udaseen) nucleus me aur electron (rin) bahar chakkar lagate hain."
-  },
-  {
-   "type": "p",
-   "text": "Parmanu sankhya (Z) = protonon ki sankhya; dravyaman sankhya (A) = proton + neutron."
-  },
-  {
-   "type": "p",
-   "text": "Bohr ka model: electron nishchit kakshaon (shells) me chalte hain - K, L, M, N."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -74,22 +284,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Valence electron sabse bahari kaksha ke electron hote hain - inhi se bond banta hai."
-  },
-  {
-   "type": "p",
-   "text": "Isotope: same proton, alag neutron (H, D, T); isobar: same dravyaman sankhya."
-  },
-  {
-   "type": "p",
-   "text": "Rutherford ka gold foil experiment se nucleus ki khoj hui; Chadwick ne neutron khoja."
-  },
-  {
-   "type": "p",
-   "text": "Board favourite: electron distribution likhna, valence electron nikaalna, isotope ke upyog."
   },
   {
    "type": "table",
@@ -329,6 +523,60 @@
        "a": "Unki valence kaksha poori hoti hai - isliye sthir rehte hain."
       }
      ]
+    },
+    {
+     "name": "Exercise (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Electron, proton aur neutron ke chutka aur dar likho.",
+       "a": "e- = -1, 1/1837; p+ = +1, 1; n0 = 0, lagbhag 1 (proton ke)."
+      },
+      {
+       "q": "Rutherford ke prayog se kya pata chala?",
+       "a": "Nucleus chhota aur bhara hai; atom me bahut khaali jagah."
+      },
+      {
+       "q": "Bohr ka model Rutherford se kaise aage tha?",
+       "a": "Electron nishchit chaaron me ghoomte hain - oorja chhoot me; girne ka sawaal hal hua."
+      },
+      {
+       "q": "Paramanu sankhya 11 wala element kaunsa?",
+       "a": "Sodium (Na) - vitaran 2, 8, 1."
+      },
+      {
+       "q": "Samdar (isobar) ka udaharan?",
+       "a": "Argon-40 aur Calcium-40 (ek hi dar sankhya, alag element)."
+      },
+      {
+       "q": "Valence electron kya hote hain?",
+       "a": "Sabse bahar wale chaar ke electron - rasayanik gun tay karte hain."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Atom udasin kab hota hai?",
+       "a": "Jab electron aur proton ki sankhya barabar ho."
+      },
+      {
+       "q": "Nucleus ka kul chutka kaise nikaaloge?",
+       "a": "Proton ka chutka + neutron ka chutka = (Z x +1) + (n x 0) = Z."
+      },
+      {
+       "q": "Carbon-12 aur carbon-14 me kitne neutron?",
+       "a": "6 aur 8 (proton 6 dono me)."
+      },
+      {
+       "q": "Neutron udasin kyun kehlata hai?",
+       "a": "Uska koi vidyut chutka nahi hota."
+      }
+     ],
+     "deep": true
     }
    ],
    "tag": "board-enriched"
@@ -339,5 +587,17 @@
    "title": "Yaad rakho",
    "text": "Atom ka chhota pura structure - kakshaon me likhna seekho."
   }
- ]
+ ],
+ "deep_points": [
+  "Atom padarth ki sabse chhoti ikai hai jo rasayanik abhikriya me bhaag leta hai.",
+  "Atom ke andar: proton (dhan), neutron (udaseen) nucleus me aur electron (rin) bahar chakkar lagate hain.",
+  "Parmanu sankhya (Z) = protonon ki sankhya; dravyaman sankhya (A) = proton + neutron.",
+  "Bohr ka model: electron nishchit kakshaon (shells) me chalte hain - K, L, M, N.",
+  "Valence electron sabse bahari kaksha ke electron hote hain - inhi se bond banta hai.",
+  "Isotope: same proton, alag neutron (H, D, T); isobar: same dravyaman sankhya.",
+  "Rutherford ka gold foil experiment se nucleus ki khoj hui; Chadwick ne neutron khoja.",
+  "Board favourite: electron distribution likhna, valence electron nikaalna, isotope ke upyog."
+ ],
+ "deepened": true,
+ "deep_prefix": 2
 }

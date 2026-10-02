@@ -24,8 +24,241 @@
    "tag": "board-extra"
   },
   {
+   "type": "h2",
+   "text": "1. Prajanan kya hai aur alaingik (asexual) prajanan",
+   "deep": true
+  },
+  {
    "type": "p",
-   "text": "Prajanan (reproduction) se jeev apni santaan banate hain - isse prajatiyaan (species) zinda rehti hain."
+   "text": "Prajanan (reproduction) se jeev apni santaan banate hain - isse peedhi aage badhti hai aur prajatiyan zinda rehti hain. Prajanan do prakar ka hota hai: alaingik (asexual) me ek hi jeev se santaan banti hai aur santaan maa-baap ki barkh (clone) hoti hai; laingik (sexual) me nar aur maada ke yugmak (gamete) milte hain, isliye santaan me dono ke gun milte hain. Alaingik prajanan ke tarike: dvikhndn (binary fission) - amoeba, bacteria; budding - yeast, hydra; khandan (fragmentation) - spirogyra; bindu nirman (spore formation) - rhizopus; punarjanan (regeneration) - planaria; aur paudhon me kayanik prajanan (vegetative propagation) - aalu ka aankh, gudhal ki katai (cutting), layering aur grafting; tissue culture se bhi naye paudhe banate hain.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Tarika",
+    "Kaise",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Dvikhndn",
+     "Ek cell do me bant jaata hai",
+     "Amoeba, bacteria, leishmania"
+    ],
+    [
+     "Budding",
+     "Chhota ubhaar alag ho jaata hai",
+     "Yeast, hydra"
+    ],
+    [
+     "Khandan",
+     "Dhaage tukdon me toot kar badhte hain",
+     "Spirogyra"
+    ],
+    [
+     "Bindu nirman",
+     "Bindu se naya jeev",
+     "Rhizopus (khaali roti)"
+    ],
+    [
+     "Punarjanan",
+     "Kata hua hissa poor bana leta hai",
+     "Planaria, hydra"
+    ],
+    [
+     "Kayanik prajanan",
+     "Paudha ke hisse se naya paudha",
+     "Aalu, ganna, gudhal"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Laingik prajanan - phool aur paudhon me",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Phool paudha ka prajanan ang hai. Iske nar hisse ko pumkesar (stamen) kehte hain jinme parag-kosh (anther) se parag-kan (pollen) banta hai; maada hisse ko strikesar (pistil/carpel) kehte hain jinme andashay (ovary) ke andkosh (ovule) me maada yugmak hota hai. Paragankan (pollination) hawa, paani, keede ya pakshiyon se hota hai; parag-kan andashay tak pahunchta hai aur nishchit (fertilisation) hota hai - isse yugmak (zygote) banta hai jo beej (seed) aur fal me badalta hai. Andashay fal ban jaata hai. Beej ko hawa-paani ke saath door tak jane ke liye fal aur beej ke baal ya patte-kapas madad karte hain.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Bhaag",
+    "Nar/maada",
+    "Kaam"
+   ],
+   "rows": [
+    [
+     "Pumkesar (stamen)",
+     "Nar",
+     "Parag-kan banana"
+    ],
+    [
+     "Strikesar (pistil)",
+     "Maada",
+     "Maada yugmak aur beej banana"
+    ],
+    [
+     "Paragankan",
+     "-",
+     "Parag-kan ko strikesar tak pahunchana"
+    ],
+    [
+     "Nishchit",
+     "-",
+     "Nar + maada yugmak milna"
+    ],
+    [
+     "Fal (fruit)",
+     "-",
+     "Beej ki raksha aur failav"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Manushya me prajanan aur swasthya",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Manushya me prajanan ang laingik hote hain. Purush ke prajanan ang: shukra granthi (testes) - shukranu (sperm) aur hormone testosterone banate hain; shukra-vahika (vas deferens) aur shishn (penis). Mahila ke prajanan ang: andashay (ovary) - andu (egg) aur hormone oestrogen; garbhashay (uterus) jahan bachcha palta hai; andvahika (fallopian tube) jahan nishchit hota hai. Kishoravastha (puberty) me yeh ang sakriya hote hain aur sharir me badlav aate hain - ladkon me aawaz bhaari, moochh-dadi; ladkiyon me stanon ka ubhaar aur maasik chakra (menstrual cycle) shuru hota hai (pehli baar use menarche kehte hain, 10-15 saal ke beech). Ling nirdharan XX/XY se hota hai - XX ladki, XY ladka; pita hi ling nirdharit karta hai. Swasth rahne ke liye safai, sahi khaana aur sahi jaankari zaroori hai; HIV/AIDS jaisi bimariyan asan bhagidari aur ek hi saathi se bachti hain - kisi bhi darr se chhupana nahi, sahi salah lena chahiye.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Ang",
+    "Nar/Maada",
+    "Kaam"
+   ],
+   "rows": [
+    [
+     "Shukra granthi",
+     "Nar",
+     "Shukranu aur testosterone"
+    ],
+    [
+     "Andashay (ovary)",
+     "Maada",
+     "Andu aur oestrogen"
+    ],
+    [
+     "Andvahika",
+     "Maada",
+     "Nishchit ka sthan - garbhashay tak"
+    ],
+    [
+     "Garbhashay",
+     "Maada",
+     "Bachche ka vikas"
+    ],
+    [
+     "Sthayi daant/haddi",
+     "-",
+     "Puberty me badlav ka udaharan"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Phool ke pumkesar aur strikesar ke kaam aur nishchit ke baad kya hota hai? Paanch bindu likho.",
+     ""
+    ],
+    [
+     "(1) Pumkesar (stamen) me parag-kosh hota hai jo parag-kan (pollen) banata hai - yahi nar yugmak rakhta hai.",
+     ""
+    ],
+    [
+     "(2) Strikesar me andashay aur andkosh (ovule) hote hain - yahi maada yugmak.",
+     ""
+    ],
+    [
+     "(3) Paragankan ke baad parag-kan andashay tak pahunchta hai aur nishchit hota hai.",
+     ""
+    ],
+    [
+     "(4) Nishchit se yugmak banta hai jo beej ban jaata hai.",
+     ""
+    ],
+    [
+     "(5) Andashay badal kar fal ban jaata hai jo beej ki raksha karta hai aur failav me madad karta hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: samajhna ki laingik prajanan me santaan maa-baap ki barkh hoti hai. Alaingik prajanan me santaan barkh (clone) hoti hai; laingik me dono ke gun milte hain, isliye santaan me antar dikhta hai. Aur kishoravastha ke badlaav ko \"bimari\" samajhna - yeh saamanya vikas hai, is par hasi nahi, sahi jaankari chahiye."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: andashay (ovary) sirf maada me hota hai aur fal banana iska kaam hai; purush me koi andashay nahi hota. Menstrual cycle lagbhag 28 din ka hota hai - pehla 10-15 saal ki umra me; swachhta, sahi khaana aur aaram is samay zaroori hota hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Alaingik prajanan ka ek udaharan?   (Uttar: Amoeba me dvikhndn (ya yeast me budding).)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Fal kis ang se banta hai?   (Uttar: Andashay (ovary) se - nishchit ke baad.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Beej ka vikas",
+   "text": "Ek urad ya chana ke beej ko bhigo kar 2-3 din geela rakho. Roz apne chitr banao - beej ka phoolna, chhoti jad (radicle) nikalna aur phir patli patti (plumule). Ant me likho: beej ko ugane ke liye kya-kya chahiye (paani, hawa, taapman)?",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Prajanan (reproduction) se jeev apni santaan banate hain - isse prajatiyaan (species) zinda rehti hain.",
+    "Asexual: binary fission (Amoeba), budding (yeast), fragmentation, spore formation, vegetative propagation.",
+    "Sexual: do gamete milte hain - sperm aur egg; fertilisation ke baad zygote banta hai.",
+    "Paudhon me: pushp (flower) prajanan ka ang hai - stamen (purush), pistil (stri), pollination, fertilisation, phal aur beej.",
+    "Manav me: purush janan tantra (testis, vas deferens) aur stree janan tantra (ovary, fallopian tube, uterus).",
+    "Antahsrav (puberty) me sharir me badlav - hormones se; yeh samay safai aur samman ka hai.",
+    "Family planning aur reproductive health - jab chhota parivar ho to maa ki sehat bhi achhi rehti hai.",
+    "Board favourite: asexual ke prakar, flower ka diagram, aur pollination ke prakar."
+   ],
+   "deep": true
   },
   {
    "type": "qbox",
@@ -48,18 +281,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Asexual: binary fission (Amoeba), budding (yeast), fragmentation, spore formation, vegetative propagation."
-  },
-  {
-   "type": "p",
-   "text": "Sexual: do gamete milte hain - sperm aur egg; fertilisation ke baad zygote banta hai."
-  },
-  {
-   "type": "p",
-   "text": "Paudhon me: pushp (flower) prajanan ka ang hai - stamen (purush), pistil (stri), pollination, fertilisation, phal aur beej."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -74,22 +295,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Manav me: purush janan tantra (testis, vas deferens) aur stree janan tantra (ovary, fallopian tube, uterus)."
-  },
-  {
-   "type": "p",
-   "text": "Antahsrav (puberty) me sharir me badlav - hormones se; yeh samay safai aur samman ka hai."
-  },
-  {
-   "type": "p",
-   "text": "Family planning aur reproductive health - jab chhota parivar ho to maa ki sehat bhi achhi rehti hai."
-  },
-  {
-   "type": "p",
-   "text": "Board favourite: asexual ke prakar, flower ka diagram, aur pollination ke prakar."
   },
   {
    "type": "table",
@@ -333,6 +538,60 @@
        "a": "Sexual reproduction me do maa-baap ke gun milte hain - variation se rog se ladne ki shakti badhti hai."
       }
      ]
+    },
+    {
+     "name": "Exercise (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Prajanan ke do prakar likho.",
+       "a": "Alaingik (ek jeev se, barkh) aur laingik (do yugmak se, dono ke gun)."
+      },
+      {
+       "q": "Kayanik prajanan ke do udaharan?",
+       "a": "Aalu ki aankh se naya paudha; gudhal ki katai se."
+      },
+      {
+       "q": "Paragankan kya hai?",
+       "a": "Parag-kan ka parag-kosh se strikesar ke vardhak (stigma) tak pahunchana."
+      },
+      {
+       "q": "Nishchit se kya banta hai?",
+       "a": "Yugmak (zygote) - jo beej me badalta hai."
+      },
+      {
+       "q": "Puberty me ladkon me do badlav?",
+       "a": "Aawaz bhaari hona, moochh-dadi aana."
+      },
+      {
+       "q": "Ling (sex) kaise tay hota hai?",
+       "a": "Pita ke gudashaay se - XX ladki, XY ladka."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Menarche kya hai?",
+       "a": "Ladkiyon me pehli baar maasik chakra shuru hona (10-15 saal me)."
+      },
+      {
+       "q": "Testosterone kahan banta hai?",
+       "a": "Purush ki shukra granthi (testes) me."
+      },
+      {
+       "q": "Beej ko fal kyun chahiye?",
+       "a": "Raksha aur failav (dispersal) ke liye."
+      },
+      {
+       "q": "Swasth rahne ke liye kishor ko kya dhyan rakhna chahiye?",
+       "a": "Safai, santulit khaana, neend aur sahi jaankari."
+      }
+     ],
+     "deep": true
     }
    ],
    "tag": "board-enriched"
@@ -343,5 +602,17 @@
    "title": "Yaad rakho",
    "text": "Prajanan se prajati zinda rehti hai - aur variation se mazboot hoti hai."
   }
- ]
+ ],
+ "deep_points": [
+  "Prajanan (reproduction) se jeev apni santaan banate hain - isse prajatiyaan (species) zinda rehti hain.",
+  "Asexual: binary fission (Amoeba), budding (yeast), fragmentation, spore formation, vegetative propagation.",
+  "Sexual: do gamete milte hain - sperm aur egg; fertilisation ke baad zygote banta hai.",
+  "Paudhon me: pushp (flower) prajanan ka ang hai - stamen (purush), pistil (stri), pollination, fertilisation, phal aur beej.",
+  "Manav me: purush janan tantra (testis, vas deferens) aur stree janan tantra (ovary, fallopian tube, uterus).",
+  "Antahsrav (puberty) me sharir me badlav - hormones se; yeh samay safai aur samman ka hai.",
+  "Family planning aur reproductive health - jab chhota parivar ho to maa ki sehat bhi achhi rehti hai.",
+  "Board favourite: asexual ke prakar, flower ka diagram, aur pollination ke prakar."
+ ],
+ "deepened": true,
+ "deep_prefix": 2
 }
