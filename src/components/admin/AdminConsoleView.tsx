@@ -21,7 +21,7 @@
  *   bina upload ke bhi dikhega.
  */
 import React from 'react';
-import { ShieldCheck, RefreshCw, Check, X, MapPin, Phone, CalendarDays, Inbox, BookOpen, FlaskConical, BookMarked, Tags, BarChart3, Info } from 'lucide-react';
+import { ShieldCheck, RefreshCw, Check, X, MapPin, Phone, CalendarDays, Inbox, BookOpen, FlaskConical, BookMarked, Tags, BarChart3, Info, GraduationCap, UploadCloud } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { Button } from '../ui/Button';
 import { fetchAdminListings, reviewAdminListing, type AdminListingRow } from '../../services/discoveryService';
@@ -30,11 +30,14 @@ import { AdminTestComposerPanel } from './AdminTestComposerPanel';
 import { AdminNotesPublisherPanel } from './AdminNotesPublisherPanel';
 import { AdminBadgesPanel } from './AdminBadgesPanel';
 import { AdminAnalyticsPanel } from './AdminAnalyticsPanel';
+import { ExamClassManager } from './ExamClassManager';
+import { BulkContentUpload } from './BulkContentUpload';
 
-type TabId = 'approvals' | 'bank' | 'composer' | 'notes' | 'badges' | 'analytics';
+type TabId = 'approvals' | 'curriculum' | 'bank' | 'composer' | 'notes' | 'badges' | 'analytics';
 
 const TABS: { id: TabId; label: string; icon: React.ReactNode }[] = [
   { id: 'approvals', label: 'Approvals', icon: <Inbox className="w-3.5 h-3.5" /> },
+  { id: 'curriculum', label: 'Curriculum & Exams', icon: <GraduationCap className="w-3.5 h-3.5" /> },
   { id: 'bank', label: 'Question Bank', icon: <BookOpen className="w-3.5 h-3.5" /> },
   { id: 'composer', label: 'Test Composer', icon: <FlaskConical className="w-3.5 h-3.5" /> },
   { id: 'notes', label: 'Notes Publisher', icon: <BookMarked className="w-3.5 h-3.5" /> },
@@ -335,6 +338,14 @@ export const AdminConsoleView: React.FC = () => {
       </div>
 
       {tab === 'approvals' && <AdminApprovalsPanel />}
+      {tab === 'curriculum' && (
+        <div className="space-y-8">
+          <ExamClassManager />
+          <div className="pt-4 border-t border-slate-800">
+            <BulkContentUpload />
+          </div>
+        </div>
+      )}
       {tab === 'bank' && <AdminQuestionBankPanel />}
       {tab === 'composer' && <AdminTestComposerPanel />}
       {tab === 'notes' && <AdminNotesPublisherPanel />}
