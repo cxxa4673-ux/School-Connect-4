@@ -15,6 +15,192 @@
    "text": "Unit 3 - Mystery and Magic"
   },
   {
+   "type": "h2",
+   "text": "1. Paath ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Yeh adhyay duniya ke anokhe aashcharyon ki sair karata hai - jo prakriti aur manushya ne mil kar banaye. Kuchh purane hain, kuchh naye; kuchh patthar ke, kuchh soch ke. Padhte waqt har aashcharya ke liye teen cheezein yaad rakho: kahan hai, kitna purana hai, aur uski khaas baat kya hai. Isi se map aur itihaas dono saath judte hain.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Aashcharya",
+    "Khaas baat"
+   ],
+   "rows": [
+    [
+     "Great Wall of China",
+     "21,000 km lambi - pahadon par bani hui"
+    ],
+    [
+     "Taj Mahal (Agra)",
+     "Safed marmar ka kamaal - Yamuna ke kinare"
+    ],
+    [
+     "Machu Picchu (Peru)",
+     "Badlon ke upar pathar ka shehar - Inca"
+    ],
+    [
+     "Petra (Jordan)",
+     "Gulaabi pathar me taraasha hua shehar"
+    ],
+    [
+     "Chichen Itza (Mexico)",
+     "Maya ka piramid - sooraj-gyaan ka kaamaal"
+    ],
+    [
+     "Colosseum (Rome)",
+     "50,000 logon ka stadium - Roman itihaas"
+    ],
+    [
+     "Space + internet",
+     "Aaj ke aashcharya - takniki ke kamaal"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Naye shabd",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth (Hinglish)"
+   ],
+   "rows": [
+    [
+     "wonder",
+     "aashcharya, kamaal"
+    ],
+    [
+     "spectacular",
+     "shaandaar, dekhne layak"
+    ],
+    [
+     "ancient",
+     "pracheen, bahut purana"
+    ],
+    [
+     "heritage",
+     "virasat - jo purvajon se mili"
+    ],
+    [
+     "astronomy",
+     "khagol-vigyan - sooraj-taaron ka gyaan"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Comprehension - sawaal aur jawab",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Saath hi sikhaya jaata hai: yeh \"wonders\" sirf dekne ki cheezein nahi - yeh logon ke sangathan, vigyan aur shram ke saboot hain. Great Wall ko lakhon mazdooron ne saikdon saal me banaya; Petra patthar kaat kar bana; Chichen Itza me Maya log sooraj ki chal se tyohar tay karte the. Aur aaj ke samay ke aashcharya - space station aur internet - batate hain ki \"wonder\" sirf purana nahi hota: naya gyaan bhi kamaal banata hai.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: \"Wonder\" ko heritage kehte kyun hain - teen kaaran likho.",
+     ""
+    ],
+    [
+     "(1) Yeh hamari virasat hain - purvajon ke haath se bane, yani hamari dharohar.",
+     ""
+    ],
+    [
+     "(2) Inse itihaas, vigyan aur sangathan ka pata chalta hai - jaise Maya kalendar, Roman engineering.",
+     ""
+    ],
+    [
+     "(3) Yeh poore desh-duniya ke liye hain - isliye inki raksha, safai aur niyam sabka kaam hai.",
+     ""
+    ],
+    [
+     "(4) Aaj turant-kharch tourism se inka rakh-rakhav hota hai - isliye yeh \"jeeta jaagta itihaas\" hain.",
+     ""
+    ],
+    [
+     "(5) Aakhir me: heritage bachao, warna kal ke log ek badi seekh se vanchit rehenge.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: aashcharya ko sirf \"photo spot\" samajhna. In par likhna, koodna ya kachra phenkna - yeh heritage ko todta hai. Dekhne ke saath niyam maanna bhi zaroori hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: \"New Seven Wonders\" ki list 2007 me voting se bani thi - usme Taj Mahal, Great Wall, Machu Picchu, Petra, Chichen Itza, Colosseum aur Christ the Redeemer shaamil the. Aur \"wonder\" ka bhaav sirf badi cheez nahi - chhote kamaal bhi wonder ho sakte hain, jaise makdi ka jaala."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Great Wall kitni lambi hai?   (Uttar: Lagbhag 21,000 km.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Petra kis desh me hai?   (Uttar: Jordan - gulaabi pathar me taraasha hua sheher.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Poster banao",
+   "text": "Kisi ek aashcharya ka poster banao - naam, desh, 3 khaas baatein aur ek chitra.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Yeh adhyay hamein duniya ke anokhe aashcharyon ki sair karata hai - jo prakriti aur manushya ne mil kar banaye.",
+    "Great Wall of China - 21,000 km lambi, pahadon par bani hui.",
+    "Taj Mahal - safed marmar ka kamaal, jo Yamuna ke kinare dhoop ke saath rang badalta dikhta hai.",
+    "Machu Picchu (Peru) - badlon ke upar pathar ka sheher; Petra (Jordan) - gulaabi pathar me taraasha hua.",
+    "Chichen Itza (Mexico) - prachin Maya ka piramid, jahan sooraj-gyaan (astronomy) ka kaamaal dikhta hai.",
+    "Colosseum (Rome) - 50,000 logon ka stadium, jahan se aaj bhi itihaas bolta hai.",
+    "Aaj ke aashcharya: space station aur internet jaise achhe examples jo hamare samay ki kaanti (wonder) hain."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -35,18 +221,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Yeh adhyay hamein duniya ke anokhe aashcharyon ki sair karata hai - jo prakriti aur manushya ne mil kar banaye."
-  },
-  {
-   "type": "p",
-   "text": "Great Wall of China - 21,000 km lambi, pahadon par bani hui."
-  },
-  {
-   "type": "p",
-   "text": "Taj Mahal - safed marmar ka kamaal, jo Yamuna ke kinare dhoop ke saath rang badalta dikhta hai."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -61,22 +235,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Machu Picchu (Peru) - badlon ke upar pathar ka sheher; Petra (Jordan) - gulaabi pathar me taraasha hua."
-  },
-  {
-   "type": "p",
-   "text": "Chichen Itza (Mexico) - prachin Maya ka piramid, jahan sooraj-gyaan (astronomy) ka kaamaal dikhta hai."
-  },
-  {
-   "type": "p",
-   "text": "Colosseum (Rome) - 50,000 logon ka stadium, jahan se aaj bhi itihaas bolta hai."
-  },
-  {
-   "type": "p",
-   "text": "Aaj ke aashcharya: space station aur internet jaise achhe examples jo hamare samay ki kaanti (wonder) hain."
   },
   {
    "type": "table",
@@ -202,6 +360,68 @@
        "a": "Apne shabdon me likho: Yeh adhyay hamein duniya ke anokhe aashcharyon ki sair karata hai - jo prakriti aur manushya ne mil kar banaye. Great Wall of China - 21,000 km lambi, pahadon par bani hui."
       }
      ]
+    },
+    {
+     "name": "Aage ke prashn (jawab ke saath)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Taj Mahal kisi nadi ke kinare hai?",
+       "a": "Yamuna - Agra me."
+      },
+      {
+       "q": "Machu Picchu kis sabhyata ka hai?",
+       "a": "Inca - Peru, badlon ke upar."
+      },
+      {
+       "q": "Chichen Itza me kis cheez ka gyaan?",
+       "a": "Khagol-vigyan - sooraj ki chaal ka."
+      },
+      {
+       "q": "Colosseum me kitne log baith sakte the?",
+       "a": "Lagbhag 50,000."
+      },
+      {
+       "q": "Aaj ke do aashcharya likho.",
+       "a": "Space station aur internet."
+      },
+      {
+       "q": "Heritage bachane ke do tarike.",
+       "a": "Niyam maanna, safai rakhna, tourism se rakh-rakhav."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur bhasha - grammar ka kaam",
+     "type": "extra",
+     "items": [
+      {
+       "q": "\"The Great Wall was built by workers.\" - passive ya active?",
+       "a": "Passive (was built)."
+      },
+      {
+       "q": "Sangya banao: \"spectacular\" se.",
+       "a": "Spectacle."
+      },
+      {
+       "q": "Uchit preposition: \"Petra is carved ___ rock.\"",
+       "a": "out of / in."
+      },
+      {
+       "q": "\"kamaal\" ka English shabd.",
+       "a": "Wonder / marvel."
+      },
+      {
+       "q": "Vilom: \"ancient\"",
+       "a": "Modern (adhunik)."
+      },
+      {
+       "q": "Ek vaakya me \"heritage\" use karo.",
+       "a": "We must protect our heritage for the future."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -211,5 +431,16 @@
    "title": "Yaad rakho",
    "text": "Duniya ke aashcharya hamari virasat hain - bachao."
   }
- ]
+ ],
+ "deep_points": [
+  "Yeh adhyay hamein duniya ke anokhe aashcharyon ki sair karata hai - jo prakriti aur manushya ne mil kar banaye.",
+  "Great Wall of China - 21,000 km lambi, pahadon par bani hui.",
+  "Taj Mahal - safed marmar ka kamaal, jo Yamuna ke kinare dhoop ke saath rang badalta dikhta hai.",
+  "Machu Picchu (Peru) - badlon ke upar pathar ka sheher; Petra (Jordan) - gulaabi pathar me taraasha hua.",
+  "Chichen Itza (Mexico) - prachin Maya ka piramid, jahan sooraj-gyaan (astronomy) ka kaamaal dikhta hai.",
+  "Colosseum (Rome) - 50,000 logon ka stadium, jahan se aaj bhi itihaas bolta hai.",
+  "Aaj ke aashcharya: space station aur internet jaise achhe examples jo hamare samay ki kaanti (wonder) hain."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

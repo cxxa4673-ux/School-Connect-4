@@ -15,6 +15,176 @@
    "text": "Unit 1 - Wit and Wisdom"
   },
   {
+   "type": "h2",
+   "text": "1. Kahani ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Yeh kahani ek naye engineer aur ek purane mazdoor ke rishte ki hai - jahan kitaabi padhai aur zameeni tajurba dono bolte hain. Engineer sheher ke pul ka kaam dekhne aaya aur sabko bataya - \"Mere design ke hisaab se yeh pul sabse mazboot banega.\" Boodhe mazdoor Rahim chacha ne kaam karte waqt dheere se kaha - \"Babuji, poora din dhoop me kaam karo, ek baar cement ka hisaab bagal me dekh lo.\"",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Chinh (sign)",
+    "Kya dikhata hai"
+   ],
+   "rows": [
+    [
+     "Naya engineer",
+     "Kitaabi gyaan - design par ghuroor"
+    ],
+    [
+     "Rahim chacha",
+     "Tajurba - chhoti si baat par pakdi"
+    ],
+    [
+     "Geela cement bag",
+     "Asli problem - jaanch se pakdi jaati hai"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Naye shabd",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth (Hinglish)"
+   ],
+   "rows": [
+    [
+     "engineer",
+     "abhiyanta"
+    ],
+    [
+     "concrete",
+     "simaid, thos"
+    ],
+    [
+     "tajurba",
+     "experience"
+    ],
+    [
+     "khaamosh",
+     "silent, chup"
+    ],
+    [
+     "hisaab",
+     "account, calculation"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Comprehension - sawaal aur jawab",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Kuch dinon baad dekha gaya ki cement ki ek bag nami (seelan) se kharab ho gaya tha - use galti se geela rakha gaya tha, aur usi se banaya hua kaam kamzor pad raha tha. Engineer ne jaanch ki, apni galti maani aur Rahim chacha se maafi maangi. Usne chacha ko apne team me rakha. Usne seekha - design aur hisaab zaroori hain, par zameeni tajurba bina padhai adhoori rehti hai. Yahi sabak aage chalkar uski pehchaan ban gaya.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Engineer ne Rahim chacha se kya seekha?",
+     ""
+    ],
+    [
+     "(1) Pehla sabak: mazdoor ki baat chhoti na samjho - chacha ne cement ki nami par dhyaan diya.",
+     ""
+    ],
+    [
+     "(2) Doosra: \"concrete example\" sirf kitaabi hisaab nahi hota - maidan ka anubhav zaroori hai.",
+     ""
+    ],
+    [
+     "(3) Teesra: galti maanna kamzori nahi, samajhdari hai - usne maafi maangi.",
+     ""
+    ],
+    [
+     "(4) Chautha: chacha ko team me jodkar usne setu (bridge) bana diya - padhai + tajurba.",
+     ""
+    ],
+    [
+     "(5) Isi se naya engineer \"achy engineer\" bana.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: chhoti aawaaz ko an-suni kar dena. Chacha ne pehle naram tarike se kaha; agar engineer sunta nahi, to pul kamzor banta - aur bade nuksan ka khatra hota."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: \"concrete\" do matlab rakhta hai - (1) simaid (construction material), (2) thos/asli (jaise \"concrete example\" = asli udaharan). Dono matlab kahani me saath aate hain - yahi shabd ka khel hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Rahim chacha ne kya bataya?   (Uttar: Cement ka bag geela ho gaya hai - isliye kaam kamzor hai.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Engineer ne kya kiya?   (Uttar: Apni galti maani aur chacha ko apni team me rakha.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Tajurba poochho",
+   "text": "Apne ghar ke kisi bade se unke kaam ka ek tajurba poochho aur 6 line me likho - kitaabi baat se alag kya tha.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Yeh kahani ek engineer aur ek mazdoor ke rishte ki hai - jahan sirf padhai nahi, tajurba bhi bolta hai.",
+    "Ek naya engineer sheher ke pul ka kaam dekhte aaya. Usne sabko bataya - \"Mere design ke hisaab se yeh pul sabse mazboot banega.\"",
+    "Ek boodha mazdoor Rahim chacha kaam karte waqt bola - \"Babuji, poora din dhoop me kaam karo, ek baar cement ka hisaab bagal me dekho.\"",
+    "Kuch dinon baad dekha gaya ki cement ki ek bag ki nami se kaam kamzor pad raha tha - bag geela ho gaya tha.",
+    "Engineer ne maafi maangi aur Rahim chacha ko apne saath tarikh (team) me rakha.",
+    "Usne seekha - \"Khaooshta hisaab (concrete example)\" sab kuch nahi hota; zameeni tajurba bhi zaroori hai.",
+    "Yehi sabak aage chalkar us engineer ki pehchaan ban gaya."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -31,18 +201,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Yeh kahani ek engineer aur ek mazdoor ke rishte ki hai - jahan sirf padhai nahi, tajurba bhi bolta hai."
-  },
-  {
-   "type": "p",
-   "text": "Ek naya engineer sheher ke pul ka kaam dekhte aaya. Usne sabko bataya - \"Mere design ke hisaab se yeh pul sabse mazboot banega.\""
-  },
-  {
-   "type": "p",
-   "text": "Ek boodha mazdoor Rahim chacha kaam karte waqt bola - \"Babuji, poora din dhoop me kaam karo, ek baar cement ka hisaab bagal me dekho.\""
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -57,22 +215,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Kuch dinon baad dekha gaya ki cement ki ek bag ki nami se kaam kamzor pad raha tha - bag geela ho gaya tha."
-  },
-  {
-   "type": "p",
-   "text": "Engineer ne maafi maangi aur Rahim chacha ko apne saath tarikh (team) me rakha."
-  },
-  {
-   "type": "p",
-   "text": "Usne seekha - \"Khaooshta hisaab (concrete example)\" sab kuch nahi hota; zameeni tajurba bhi zaroori hai."
-  },
-  {
-   "type": "p",
-   "text": "Yehi sabak aage chalkar us engineer ki pehchaan ban gaya."
   },
   {
    "type": "table",
@@ -192,6 +334,68 @@
        "a": "Apne shabdon me likho: Yeh kahani ek engineer aur ek mazdoor ke rishte ki hai - jahan sirf padhai nahi, tajurba bhi bolta hai. Ek naya engineer sheher ke pul ka kaam dekhte aaya. Usne sabko bataya - \"Mere design ke hisaab se yeh pul sabse mazboot banega.\""
       }
      ]
+    },
+    {
+     "name": "Aage ke prashn (jawab ke saath)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Engineer sabko kya batata tha?",
+       "a": "Uske design ke hisaab se pul sabse mazboot banega."
+      },
+      {
+       "q": "Chacha ne kya kehte hue kaha?",
+       "a": "\"Babuji, poora din dhoop me kaam karo, cement ka hisaab dekh lo.\""
+      },
+      {
+       "q": "Kaam kamzor kyun pad raha tha?",
+       "a": "Ek cement bag nami se kharab ho gaya tha."
+      },
+      {
+       "q": "Engineer ne chacha ko kahan rakha?",
+       "a": "Apni team me - saath kaam karne ke liye."
+      },
+      {
+       "q": "Kahani ka sabak likho.",
+       "a": "Padhai + tajurba = kaamyaabi."
+      },
+      {
+       "q": "Engineer ki do galti batao.",
+       "a": "Bina jaanch design par ghuroor; chache ki baat ignore karna."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur bhasha - grammar ka kaam",
+     "type": "extra",
+     "items": [
+      {
+       "q": "\"The engineer checked the cement.\" - verb kaun?",
+       "a": "checked - kriyapad."
+      },
+      {
+       "q": "\"concrete\" ka vilom bhaav?",
+       "a": "Adhoora/zaka (weak, hollow) - yahan \"kamzor\" kaam."
+      },
+      {
+       "q": "Uchit preposition: \"He apologised ___ his mistake.\"",
+       "a": "for."
+      },
+      {
+       "q": "\"Rahim chacha\" ka samman-suchak shabd?",
+       "a": "Chacha - rishtedari ka aadar."
+      },
+      {
+       "q": "\"design\" ka Hindi shabd?",
+       "a": "Rachna, naksha, aarakh."
+      },
+      {
+       "q": "Ek vaakya me \"tajurba\" use karo.",
+       "a": "Purana mazdoor apne tajurbe se naye engineer ki madad karta hai."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -201,5 +405,16 @@
    "title": "Yaad rakho",
    "text": "Padhai + tajurba = kaamyaabi."
   }
- ]
+ ],
+ "deep_points": [
+  "Yeh kahani ek engineer aur ek mazdoor ke rishte ki hai - jahan sirf padhai nahi, tajurba bhi bolta hai.",
+  "Ek naya engineer sheher ke pul ka kaam dekhte aaya. Usne sabko bataya - \"Mere design ke hisaab se yeh pul sabse mazboot banega.\"",
+  "Ek boodha mazdoor Rahim chacha kaam karte waqt bola - \"Babuji, poora din dhoop me kaam karo, ek baar cement ka hisaab bagal me dekho.\"",
+  "Kuch dinon baad dekha gaya ki cement ki ek bag ki nami se kaam kamzor pad raha tha - bag geela ho gaya tha.",
+  "Engineer ne maafi maangi aur Rahim chacha ko apne saath tarikh (team) me rakha.",
+  "Usne seekha - \"Khaooshta hisaab (concrete example)\" sab kuch nahi hota; zameeni tajurba bhi zaroori hai.",
+  "Yehi sabak aage chalkar us engineer ki pehchaan ban gaya."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }
