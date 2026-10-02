@@ -15,6 +15,207 @@
    "text": "Insaaf ka rakshak - adalat ka kaam!"
   },
   {
+   "type": "h2",
+   "text": "1. Nyaypalika ka kaam",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Nyaypalika kanoon ki vyakhya karti hai aur vivad ka nirnay deti hai - usse koi dhan-bald ka na ho, sabko insaf mile. Do paksh - vivaadi (jo shikayat karta hai) aur prativadi (jiske khilaf shikayat hai) - dono ko suna jaata hai, gavaah aur saboot dekhe jaate hain, phir faisla hota hai. \"Nirpeksh nyay\" loktantra ka stambh hai - isliye nyayadhishon ka vip-veer aur unki suraksha ka khaas intzam hota hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kaam",
+    "Matlab"
+   ],
+   "rows": [
+    [
+     "Vivad ka nirnay",
+     "Do pakshon ke jhagde ka faisla"
+    ],
+    [
+     "Kanoon ki vyakhya",
+     "Kanoon ka matlab saaf karna - samvidhan sabse upar"
+    ],
+    [
+     "Mool adhikaron ki raksha",
+     "Kanoon tod ho to adalat rok lagati hai"
+    ],
+    [
+     "Nirnay ka nyayik punarvalokan",
+     "Nichi adalat ke faisle ki upar jaanch"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Bharat ki ekal nyaypalika",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Bharat me ek \"ekal nyaypalika (integrated judiciary)\" chalti hai - Supreme Court sabse upar, phir High Court, phir jila (district) aur taluqa-adaltein. Yani ek hi vyavastha kendra aur rajya dono ke liye - kanoon ek, vyakhya ek. Mukhya nyayadhish (Chief Justice) Supreme Court ke pramukh hote hain; nyayadhishon ki niyukti rashtrapati karte hain (kanoon-salah ke aadhar par). Supreme Court ke faisle poore desh par lagu hote hain - isi liye use \"samvidhan ka rakhwala\" kehte hain.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Adalat",
+    "Kshetra"
+   ],
+   "rows": [
+    [
+     "Supreme Court",
+     "Poora desh - sabse upar, mool adhikaron ka rakhwala"
+    ],
+    [
+     "High Court",
+     "Rajya - Supreme Court ke niche"
+    ],
+    [
+     "District/Taluqa adalat",
+     "Jila-taluqa - aam logon ke mukadme"
+    ],
+    [
+     "Tribunal/Family/Mobile",
+     "Khaas vivad - tax, parivar, maha-nagar"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Faisle kaise hote hain?",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Mukadme ka safar: (1) shikayat (FIR/application) aur sunevai; (2) dono pakshon ko sunna - vakil ke zariye bahas; (3) gavaah (gavah) aur saboot (document, forensic); (4) nyayadhish ka faisla - sunne, saboot aur kanoon ke aadhar par; (5) appeal ka adhikar - faisla na mile to upar wali adalat ja sakte hain. Nyay ki teen buniyaadi baatein: (1) \"sabhi sandeh se pareh (beyond reasonable doubt)\" - criminal case me, (2) nishpaksh sunwai, (3) samaybaddh sunwai - bina wajah mukadma chalta nahi.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sidhanta",
+    "Matlab"
+   ],
+   "rows": [
+    [
+     "Nishpaksh sunwai",
+     "Dono paksh ko barabar sunna - bina pakshapaat"
+    ],
+    [
+     "Bina sandeh sabit",
+     "Criminal case me shak na bache - tabhi saza"
+    ],
+    [
+     "Vakil ka adhikar",
+     "Har aaropi ko vakil lene ka adhikar - adalat muft vakil bhi deti hai"
+    ],
+    [
+     "Appeal",
+     "Faisle se naash hua to upar wali adalat me jaa sakte hain"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Nyaypalika loktantra me kitni zaroori hai? Do kaam likho aur ek udaharan do.",
+     ""
+    ],
+    [
+     "(1) Kaam 1: kanoon ki vyakhya aur vivad ka nirnay - bina iske shaktishali kamzor ko dabata rahega.",
+     ""
+    ],
+    [
+     "(2) Kaam 2: mool adhikaaron ki raksha - jab adhikar ka hanan ho to adalat rok lagati hai.",
+     ""
+    ],
+    [
+     "(3) Udaharan: agar police kisi nagrik ko bina mukadme kaid kare, to adalat habeas corpus ke zariye uski rihai ka aadesh de sakti hai.",
+     ""
+    ],
+    [
+     "(4) Isi tarah adalat sarkar ke faisle bhi samvidhan ke saanche me paimti hai.",
+     ""
+    ],
+    [
+     "(5) Aakhir me likho: isliye nyaypalika \"loktantra ka sabse mazboot stambh\" hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: adalat ke faisle ko \"sarkar ka faisla\" samajhna. Nyaypalika sarkar se alag, swatantra aur svayam-prayojan (autonomous) hai - isi liye woh sarkar ke khilaf bhi faisla de sakti hai. Isi swatantrata ko bachana sabka kaam hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: \"Judicial Review\" - adalat dekh sakti hai ki kanoon samvidhan ke vidhaan se mel khaata hai ya nahi. Aur \"PIL (Public Interest Litigation)\" - koi bhi nagrik kisi bhi vyakti ke liye adalat ka darwaza khatkhat sakta hai - aam aadmi ki sunwai ka hathiyaar."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Sabse badi adalat kaun?   (Uttar: Supreme Court - samvidhan ka rakhwala.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Appeal kya hai?   (Uttar: Faisle se naash ho to upar wali adalat me jaane ka adhikar.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Nyay ka chitra",
+   "text": "Ek adalat ka chitra banao - nyayadhish, vakil, gavaah, munshi aur alaam. Neeche likho: kis-kis ka kaam kya hai.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Nyaypalika kanoon ki vyakhya karti hai aur vivad ka nirnay deti hai - usse koi dhan-baldab ka asar nahi hona chahiye.",
+    "Bharat me ek ekal nyaypalika (integrated judiciary): Supreme Court sabse upar, phir High Court, phir District aur nichli adalatein.",
+    "Mukhya nyayadhish (Chief Justice) Supreme Court ke pramukh hote hain; nyayadhishon ki niyukti rashtrapati karte hain.",
+    "Adalat ke kaam: vivad suljhana, mool adhikaaron ki raksha, kanoon ko samvidhan ke anukul batana.",
+    "Judicial review: koi kanoon samvidhan ke viruddh ho to adalat usse radh (cancel) kar sakti hai.",
+    "PIL (janhit yachika) se aam nagrik bhi adalat ka darwaza khatkha sakta hai - jaise pradushan ya sadak ka case.",
+    "Sabke liye insaaf: nishpakshata, nirbhikta aur bina pakshpaat - yahi adalat ki pehchaan."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -35,18 +236,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Nyaypalika kanoon ki vyakhya karti hai aur vivad ka nirnay deti hai - usse koi dhan-baldab ka asar nahi hona chahiye."
-  },
-  {
-   "type": "p",
-   "text": "Bharat me ek ekal nyaypalika (integrated judiciary): Supreme Court sabse upar, phir High Court, phir District aur nichli adalatein."
-  },
-  {
-   "type": "p",
-   "text": "Mukhya nyayadhish (Chief Justice) Supreme Court ke pramukh hote hain; nyayadhishon ki niyukti rashtrapati karte hain."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -61,22 +250,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Adalat ke kaam: vivad suljhana, mool adhikaaron ki raksha, kanoon ko samvidhan ke anukul batana."
-  },
-  {
-   "type": "p",
-   "text": "Judicial review: koi kanoon samvidhan ke viruddh ho to adalat usse radh (cancel) kar sakti hai."
-  },
-  {
-   "type": "p",
-   "text": "PIL (janhit yachika) se aam nagrik bhi adalat ka darwaza khatkha sakta hai - jaise pradushan ya sadak ka case."
-  },
-  {
-   "type": "p",
-   "text": "Sabke liye insaaf: nishpakshata, nirbhikta aur bina pakshpaat - yahi adalat ki pehchaan."
   },
   {
    "type": "table",
@@ -198,6 +371,68 @@
        "a": "Apne shabdon me likho: Nyaypalika kanoon ki vyakhya karti hai aur vivad ka nirnay deti hai - usse koi dhan-baldab ka asar nahi hona chahiye. Bharat me ek ekal nyaypalika (integrated judiciary): Supreme Court sabse upar, phir High Court, phir District aur nichli adalatein."
       }
      ]
+    },
+    {
+     "name": "Exercise (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Nyaypalika ke do kaam likho.",
+       "a": "Kanoon ki vyakhya; mool adhikaaron ki raksha - aur vivad ka nirnay."
+      },
+      {
+       "q": "Ekal nyaypalika ka matlab?",
+       "a": "Ek hi vyavastha - Supreme Court se jila adalat tak, kendra aur rajya dono ke liye."
+      },
+      {
+       "q": "Nyayadhishon ki niyukti kaun karta hai?",
+       "a": "Rashtrapati - kanoon-salah ke aadhar par."
+      },
+      {
+       "q": "Hamare adalat ka sauraksh-kaam kya?",
+       "a": "Nirnay ki jaanch - apil, appeal sunwai."
+      },
+      {
+       "q": "Sajaa kab dene ki avastha?",
+       "a": "Jab sandeh se pareh sabit ho jaaye - Criminal case me."
+      },
+      {
+       "q": "Supreme Court ko kya kehte hain?",
+       "a": "Samvidhan ka rakhwala (guardian of the Constitution)."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Public Interest Litigation ka matlab?",
+       "a": "Aam janta ke hit me adalat me jaanay ka rasta - koi bhi nagrik."
+      },
+      {
+       "q": "High Court kis liye hai?",
+       "a": "Rajya ke adalat - Supreme Court ke niche."
+      },
+      {
+       "q": "Nishpaksh sunwai ka matlab?",
+       "a": "Dono paksh ko barabar sunna - bina pakshapaat."
+      },
+      {
+       "q": "Bina vakil sunwai ho sakti hai?",
+       "a": "Haan - adalat muft vakil bhi deti hai."
+      },
+      {
+       "q": "Ek line: nyay ki speed kyun zaroori?",
+       "a": "Der se insaf bhi ek tarah ka anyay hai - samay me faisla zaroori hai."
+      },
+      {
+       "q": "Ek line: nyaypalika ka sabse bada hathiyaar?",
+       "a": "Samvidhan aur kanoon - nirpeksh vyakhya."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -207,5 +442,16 @@
    "title": "Yaad rakho",
    "text": "Insaaf ke bina loktantra adhura hai."
   }
- ]
+ ],
+ "deep_points": [
+  "Nyaypalika kanoon ki vyakhya karti hai aur vivad ka nirnay deti hai - usse koi dhan-baldab ka asar nahi hona chahiye.",
+  "Bharat me ek ekal nyaypalika (integrated judiciary): Supreme Court sabse upar, phir High Court, phir District aur nichli adalatein.",
+  "Mukhya nyayadhish (Chief Justice) Supreme Court ke pramukh hote hain; nyayadhishon ki niyukti rashtrapati karte hain.",
+  "Adalat ke kaam: vivad suljhana, mool adhikaaron ki raksha, kanoon ko samvidhan ke anukul batana.",
+  "Judicial review: koi kanoon samvidhan ke viruddh ho to adalat usse radh (cancel) kar sakti hai.",
+  "PIL (janhit yachika) se aam nagrik bhi adalat ka darwaza khatkha sakta hai - jaise pradushan ya sadak ka case.",
+  "Sabke liye insaaf: nishpakshata, nirbhikta aur bina pakshpaat - yahi adalat ki pehchaan."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

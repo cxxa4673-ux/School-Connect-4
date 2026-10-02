@@ -15,6 +15,197 @@
    "text": "Duniya ka chhota tour - mahadeep, mahasagar aur mausam!"
   },
   {
+   "type": "h2",
+   "text": "1. Mahadeep aur mahasagar",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Duniya me 7 mahadeep hain: Asia (sabse bada - 30% zameen), Africa (doosra bada), North America, South America, Antarctica (bina sthaayi vaasi - sirf research station), Europe aur Australia (sabse chhota). 5 mahasagar: Pacific (sabse bada aur gahra - 36% paani), Atlantic, Indian (Teen mahadeep se ghira - isliye iska naam \"Bharat\"), Arctic aur Southern Ocean. Bhugol me \"strait (samudra-jodne wala sankra marg)\", \"isthmus (do thalthali ko jodne wala patri rasta)\" aur \"khand (plateau)\" ke naam yaad rakhna zaroori hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Mahadeep",
+    "Khaas baat"
+   ],
+   "rows": [
+    [
+     "Asia",
+     "Sabse bada - Himalaya, Ganga-Brahmaputra, sabse zyada jansankhya"
+    ],
+    [
+     "Africa",
+     "Beech se Equator - Sahara (sabse bada registan)"
+    ],
+    [
+     "North America",
+     "USA-Canada-Mexico - Rocky, Greenland"
+    ],
+    [
+     "South America",
+     "Amazon nadi aur rainforest - Andes"
+    ],
+    [
+     "Antarctica",
+     "Bina vaasi - bahut thanda, research station"
+    ],
+    [
+     "Europe",
+     "Chhota par ghana - Alps, vyapar-purana"
+    ],
+    [
+     "Australia",
+     "Sabse chhota - kangaroo, Great Barrier Reef"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Grid - akhshaansh-deshaantar",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Prithvi par jagah batane ke liye grid kaam aata hai: akhshaansh (latitude) - Equator (0) se dakshin-uttar; deshaantar (longitude) - Prime Meridian (0) se purva-paschim. Equator ke paas garam - isliye \"torrid zone\"; donon ke beech \"temperate zone\"; dhaurvon par thanda - \"frigid zone\". Deshaantar se samay: har 15 deshaantar = 1 ghanta; Bharat 82.5 purva (85 se adhiktar) me - isliye IST GMT se 5 ghante 30 minute aage. Isi grid se map par har jagah ka pata milta hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Rekha",
+    "Matlab"
+   ],
+   "rows": [
+    [
+     "Equator (0 akhshaansh)",
+     "Prithvi ko do hisson me baantti hai"
+    ],
+    [
+     "Kark rekha / Makar rekha",
+     "23.5 uttar / 23.5 dakshin"
+    ],
+    [
+     "Prime Meridian (0 deshaantar)",
+     "Greenwich, London - samay ka base"
+    ],
+    [
+     "IST (82.5 E)",
+     "Bharat ka manak samay - GMT + 5:30"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Duniya ke khaas aakar-landforms",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Landforms: parvat (mountain), pathar (plateau), maidan (plain) aur registan (desert). Nadi, jheel, talab - jal-forms. Khaas: Sahara (Africa - sabse bada garam registan), Amazon (South America - sabse bada rainforest aur nadi), Himalaya (Asia - sabse uncha parvath), Andes (South America - sabse lamba parvath-shreni, Africa me Kilimanjaro), Great Barrier Reef (Australia - samudri jeev), Nile (Africa - duniya ki sabse lambi nadi me se). Inhe samajhne ka tarika: map par pehle mahadeep, phir landform, phir jeev.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Bharat ka samay London se 5 ghante 30 minute aage kyun hai?",
+     ""
+    ],
+    [
+     "(1) Samay deshaantar (longitude) se tay hota hai - 15 deshaantar = 1 ghanta.",
+     ""
+    ],
+    [
+     "(2) London Greenwich",
+     ""
+    ],
+    [
+     "(3) par hai; Bharat 82.5 purva par.",
+     ""
+    ],
+    [
+     "(4) 82.5 / 15 = 5.5 ghante matlab 5 ghante 30 minute.",
+     ""
+    ],
+    [
+     "(5) Purva (left side) ka samay aage hota hai - isliye IST = GMT + 5:30.",
+     ""
+    ],
+    [
+     "(6) Jaanch: jab London me subah 7 bajte hain to Delhi me 12:30 - sahi. Isliye yeh antar hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: akhshaansh (latitude) aur deshaantar (longitude) ko ulte laga dena. Akhshaansh se \"tap\" (garam-thanda) pata chalta hai; deshaantar se \"samay\" aur jagah - yaad rakho: aksh-chaudar (upar-neeche)=tap, desh-lamba (left-right)=samay."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: Bharat ka ek adhikarik ek \"manak samay (IST)\" hai - isliye purva me surya pehle ugta hai par ghadi sabki ek jaisi. Isi tarah duniya me 24 samay-khand (time zones) hain - yahi grid ka kamaal hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Sabse bada mahadeep kaun?   (Uttar: Asia.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Sabse bada aur gahra mahasagar?   (Uttar: Pacific Ocean.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Mera samay",
+   "text": "Neeche diye deshon ke samay nikalo: jab IST 4 baje hai to Tokyo (9 ghante aage), London (5:30 peeche) aur New York (9:30 peeche) me kitna hoga?",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Duniya me 7 mahadeep hain: Asia, Africa, North America, South America, Antarctica, Europe, Australia.",
+    "5 mahasagar: Pacific, Atlantic, Indian, Arctic, Southern.",
+    "Prithvi par grid: akhshaansh (latitude) aur deshaantar (longitude) se jagah pata chalti hai.",
+    "Bharat ka vistar: 8°4' N se 37°6' N akhshaansh aur 68°7' E se 97°25' E deshaantar.",
+    "Bharat ke padosi: Pakistan, Afghanistan, Nepal, Bhutan, Bangladesh, Myanmar, China; samudri padosi Sri Lanka, Maldives.",
+    "Mausam aur jalvayu: tiksi (tropic) ke paas garam, dhruvon ke paas thanda; pahad aur samundar se jalvayu badalta hai.",
+    "Prakritik parivesh (landform): pahad, plateau (pathar), maidan, registan, sundarban jaise delta."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -35,18 +226,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Duniya me 7 mahadeep hain: Asia, Africa, North America, South America, Antarctica, Europe, Australia."
-  },
-  {
-   "type": "p",
-   "text": "5 mahasagar: Pacific, Atlantic, Indian, Arctic, Southern."
-  },
-  {
-   "type": "p",
-   "text": "Prithvi par grid: akhshaansh (latitude) aur deshaantar (longitude) se jagah pata chalti hai."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -61,22 +240,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Bharat ka vistar: 8°4' N se 37°6' N akhshaansh aur 68°7' E se 97°25' E deshaantar."
-  },
-  {
-   "type": "p",
-   "text": "Bharat ke padosi: Pakistan, Afghanistan, Nepal, Bhutan, Bangladesh, Myanmar, China; samudri padosi Sri Lanka, Maldives."
-  },
-  {
-   "type": "p",
-   "text": "Mausam aur jalvayu: tiksi (tropic) ke paas garam, dhruvon ke paas thanda; pahad aur samundar se jalvayu badalta hai."
-  },
-  {
-   "type": "p",
-   "text": "Prakritik parivesh (landform): pahad, plateau (pathar), maidan, registan, sundarban jaise delta."
   },
   {
    "type": "table",
@@ -193,6 +356,68 @@
        "a": "Apne shabdon me likho: Duniya me 7 mahadeep hain: Asia, Africa, North America, South America, Antarctica, Europe, Australia. 5 mahasagar: Pacific, Atlantic, Indian, Arctic, Southern."
       }
      ]
+    },
+    {
+     "name": "Exercise (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "7 mahadeep ke naam likho.",
+       "a": "Asia, Africa, North America, South America, Antarctica, Europe, Australia."
+      },
+      {
+       "q": "5 mahasagar ke naam likho.",
+       "a": "Pacific, Atlantic, Indian, Arctic, Southern."
+      },
+      {
+       "q": "Equator kya hai?",
+       "a": "0 akhshaansh - prithvi ko do hisson me baantta hai."
+      },
+      {
+       "q": "Time zone kitne deshaantar ka?",
+       "a": "15 deshaantar = 1 ghanta."
+      },
+      {
+       "q": "Sahara kahan aur kaisa?",
+       "a": "Africa me - sabse bada garam registan."
+      },
+      {
+       "q": "IST ka poora naam?",
+       "a": "Indian Standard Time (82.5 E)."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Kilimanjaro kahan hai?",
+       "a": "Africa - sabse uncha shikhar vahaan ka."
+      },
+      {
+       "q": "Amazon kahan hai?",
+       "a": "South America - rainforest aur nadi."
+      },
+      {
+       "q": "Antarctica par koi sthaayi vaasi kyun nahi?",
+       "a": "Bahut thanda - sirf research station."
+      },
+      {
+       "q": "Strait kya hota hai?",
+       "a": "Do samudron ko jodne wala sankra jal-marg."
+      },
+      {
+       "q": "Bharat ka deshaantar?",
+       "a": "82.5 purva."
+      },
+      {
+       "q": "Ek line: grid ka faayda?",
+       "a": "Map par har jagah ka pata aur samay - ek hi zariye se."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -202,5 +427,16 @@
    "title": "Yaad rakho",
    "text": "Naksha padhna seekho - duniya samajhna aasan ho jaayega."
   }
- ]
+ ],
+ "deep_points": [
+  "Duniya me 7 mahadeep hain: Asia, Africa, North America, South America, Antarctica, Europe, Australia.",
+  "5 mahasagar: Pacific, Atlantic, Indian, Arctic, Southern.",
+  "Prithvi par grid: akhshaansh (latitude) aur deshaantar (longitude) se jagah pata chalti hai.",
+  "Bharat ka vistar: 8°4' N se 37°6' N akhshaansh aur 68°7' E se 97°25' E deshaantar.",
+  "Bharat ke padosi: Pakistan, Afghanistan, Nepal, Bhutan, Bangladesh, Myanmar, China; samudri padosi Sri Lanka, Maldives.",
+  "Mausam aur jalvayu: tiksi (tropic) ke paas garam, dhruvon ke paas thanda; pahad aur samundar se jalvayu badalta hai.",
+  "Prakritik parivesh (landform): pahad, plateau (pathar), maidan, registan, sundarban jaise delta."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

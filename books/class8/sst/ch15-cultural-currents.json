@@ -15,6 +15,196 @@
    "text": "Bhasha, kala aur bhakti - sab milkar bani saanjhi sanskriti!"
   },
   {
+   "type": "h2",
+   "text": "1. Sanskriti ki dhaaraayein",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "13ve se 17ve sadi tak Bharat me sanskriti ki kai dhaaraayein chali - rajnitik (Saltanat-Mughal), bhakti, sufi, sikh, lok-bhasha aur kala-sangeet. Yeh daur \"mel-milaap\" ka daur tha: masjid-mandir dono ke naksh ek doosre se kuchh lete rahe; Farsi-Sanskrit shabd ek doosre me aaye; sangeet me dhrupad, qawwali aur khayal bane. Sanskriti sirf rajaon ki nahi hoti - woh lok-bhasha, bhakti-kavya aur kisan-mazdoor ke geeton se bhi banti hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Dhara",
+    "Khaas baat",
+    "Naam"
+   ],
+   "rows": [
+    [
+     "Bhakti andolan",
+     "Bhagwan tak pyaar se - lok-bhasha me",
+     "Kabir, Mirabai, Tulsidas, Surdas"
+    ],
+    [
+     "Sufi andolan",
+     "Ishq aur khuda ke saath rishta - qawwali, langar",
+     "Khwaja Moinuddin, Baba Farid, Amir Khusrau"
+    ],
+    [
+     "Sikh panth",
+     "Ek onkar, seva aur sangat",
+     "Guru Nanak se Guru Gobind Singh tak"
+    ],
+    [
+     "Kala-sangeet",
+     "Raga, miniature painting, sangeet",
+     "Tansen, kabir-panthi, Dara Shikoh"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Bhakti aur Sufi andolan",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Bhakti andolan ka sandesh: pyaar aur samarpan se Bhagwan ko paaya ja sakta hai - bina jaati-varn ke, apni bhasha me. Kabir ne \"nirgun\" Brahm ki baat ki aur Hindu-Muslim ke bhedbhav par kadi aawaaz uthai (kabir ke dohe aaj bhi ghoomte hain). Mirabai ne Krishna ke liye sab chhod diya; Surdas ne \"Sursagar\"; Tulsidas ne \"Ramcharitmanas\" Awadhi me likha - \"Ramayan\" logon ki bhasha me. Sufi sant bhi poore Bharat me faile - unke \"dargah-chaddar-qawwali-langar\" ka mel bhakti se hua. Dono dhara ke geeton me \"pyaar\", \"shraddha\" aur \"chardhakram\" ek jaisa hai - isi liye ise \"bhakti-sufi samavesh\" kehte hain.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sant",
+    "Bhasha",
+    "Khaas rachna"
+   ],
+   "rows": [
+    [
+     "Kabir",
+     "Bhojpuri-mel-Hindi",
+     "Dohas - nirgun bhakti, samaj-par-sawaal"
+    ],
+    [
+     "Mirabai",
+     "Rajasthani (Braj-mel)",
+     "Bhajan - Krishna-prem"
+    ],
+    [
+     "Tulsidas",
+     "Awadhi",
+     "Ramcharitmanas"
+    ],
+    [
+     "Surdas",
+     "Braj",
+     "Sursagar - Krishna leela"
+    ],
+    [
+     "Guru Nanak",
+     "Punjabi",
+     "Shabad - ek ishwar, seva, sangat"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Kala, bhasha aur mel-milaap",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Is daur ki aur khaas baatein: (1) Bhasha - Sanskrit se aage badhkar Hindi, Awadhi, Braj, Bengali, Marathi, Tamil, Telugu jaise lok-bhashaayein saahitya ki bhasha bani. (2) Kala - miniature chitrkala, calligraphy, sangeet-kavya, nakkashi-hasta-shilp. (3) Sangeet - \"Tansen\" aur Amir Khusrau ne raga ke dhaache bane - dhrupad, khayal, qawwali, tarana. (4) Bhavan-kala - Fatehpur Sikri, mandir-masjid ke mixed naksh, gumbad-mehrab-shikhra saath. (5) Bhakti-Sufi dono ne \"bhaagidari aur prema-purna aastha\" ka sandesh sab tu ka diya - naye vichar chale. Isi virasat me \"Hindustani sangeet\" aur \"Hindustani sanskriti\" ke beej pade.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Bhakti andolan ne samaj par kya asar daala? Teen baat likho.",
+     ""
+    ],
+    [
+     "(1) Bhagwan ki bhakti aam aadmi ki bhasha me mili - bhasha-jaati-pandit ki zaroorat khatam hui.",
+     ""
+    ],
+    [
+     "(2) Jaati-bhed aur chhua-chhoot par chot padi - sabhi bhakton ko barabar jagah mili.",
+     ""
+    ],
+    [
+     "(3) Kavya-sangeet ki nayi bhashaayein bani - Hindi-Awadhi-Braj-Bengali me bada saahitya.",
+     ""
+    ],
+    [
+     "(4) Lok-katha aur lok-geet rojmarra me aaye - mandir-mela me log jodte rahe.",
+     ""
+    ],
+    [
+     "(5) Aakhir me likho: bhakti ne \"andar se badlaav\" ka rasta dikhaya - isliye woh aaj tak logon ki bhasha me zinda hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: bhakti aur sufi ko alag-alag deewar samajhna. Dono me \"pyaar aur samarpan\" ka saajha tha - aur dono ne \"shuddh-purush (brahmin/padha-likha)\" ke rakhwale ko challenge kiya. Isliye ise \"mel-milaap ki dhaara\" kehte hain."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: is daur ki do bhashaayein - \"Braj\" Krishna-bhakti ki bhasha aur \"Awadhi\" Ram-bhakti ki - aur \"Punjabi\" Guru-rachna ki. Aur Amir Khusrau ko \"Hindustani sangeet ka pitamaha\" kaha jaata hai - unke geet aaj bhi gae jaate hain."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Bhakti andolan ke do kavi ka naam?   (Uttar: Kabir aur Mirabai (Tulsidas, Surdas bhi).)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Sufi santon ka khaas sthaan kya kehlata hai?   (Uttar: Dargah - jahan qawwali aur langar hota hai.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Ek bhajan-doha suno",
+   "text": "Koi ek doha (Kabir) ya bhajan (Mira) suno aur uska aarth apne shabdon me likho. Neeche likho: woh aaj bhi logon ko kyun pasand hai?",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "13ve se 17ve sadi tak Bharat me sanskriti ke kaee dhaaraayein chali - razni, bhakti, sundar saahitya aur naye vichaar.",
+    "Bhasha: Sanskrit se aage badhkar Hindi, Awadhi, Braj, Bengali, Marathi, Tamil, Telugu jaise lok-bhashaayein ubhri.",
+    "Bhakti andolan: Kabir, Mirabai, Tulsidas, Surdas, Namdev, Guru Nanak - bhakti ko lok-bhasha me gaate.",
+    "Sufi anhdolan: Khwaja Moinuddin Chishti, Baba Farid, Amir Khusrau - prem aur insaniyat ki baatein.",
+    "Saahitya: Tulsidas ki Ramcharitmanas, Surdas ka Sur Sagar, Mirabai ke pad, Tukaram ke abhang.",
+    "Kala-sangeet: Kathak, Odissi jaise nritya; Dhrupad, Khayal jaise sangeet; miniature painting; sanjhi bhasha ka vikas (Urdu).",
+    "Saanjhi sanskriti: mandir-masjid ki kala, lok geet, tyohaar - sab ek doosre se milkar bani."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -35,18 +225,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "13ve se 17ve sadi tak Bharat me sanskriti ke kaee dhaaraayein chali - razni, bhakti, sundar saahitya aur naye vichaar."
-  },
-  {
-   "type": "p",
-   "text": "Bhasha: Sanskrit se aage badhkar Hindi, Awadhi, Braj, Bengali, Marathi, Tamil, Telugu jaise lok-bhashaayein ubhri."
-  },
-  {
-   "type": "p",
-   "text": "Bhakti andolan: Kabir, Mirabai, Tulsidas, Surdas, Namdev, Guru Nanak - bhakti ko lok-bhasha me gaate."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -61,22 +239,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Sufi anhdolan: Khwaja Moinuddin Chishti, Baba Farid, Amir Khusrau - prem aur insaniyat ki baatein."
-  },
-  {
-   "type": "p",
-   "text": "Saahitya: Tulsidas ki Ramcharitmanas, Surdas ka Sur Sagar, Mirabai ke pad, Tukaram ke abhang."
-  },
-  {
-   "type": "p",
-   "text": "Kala-sangeet: Kathak, Odissi jaise nritya; Dhrupad, Khayal jaise sangeet; miniature painting; sanjhi bhasha ka vikas (Urdu)."
-  },
-  {
-   "type": "p",
-   "text": "Saanjhi sanskriti: mandir-masjid ki kala, lok geet, tyohaar - sab ek doosre se milkar bani."
   },
   {
    "type": "table",
@@ -198,6 +360,68 @@
        "a": "Apne shabdon me likho: 13ve se 17ve sadi tak Bharat me sanskriti ke kaee dhaaraayein chali - razni, bhakti, sundar saahitya aur naye vichaar. Bhasha: Sanskrit se aage badhkar Hindi, Awadhi, Braj, Bengali, Marathi, Tamil, Telugu jaise lok-bhashaayein ubhri."
       }
      ]
+    },
+    {
+     "name": "Exercise (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Bhakti andolan ki mukhya baat?",
+       "a": "Pyaar-samarpan se bhakti, lok-bhasha me, bina jaati-bhed."
+      },
+      {
+       "q": "Kabir ke dohe kya sikhate hain?",
+       "a": "Jaati-bhed aur dhong ka virodh - saaf-sachchi bhakti."
+      },
+      {
+       "q": "Ramcharitmanas kis bhasha me aur kisne?",
+       "a": "Awadhi me Tulsidas ne."
+      },
+      {
+       "q": "Sufi andolan ka ek udaharan?",
+       "a": "Khwaja Moinuddin Chishti (Ajmer), Baba Farid, qawwali-langar."
+      },
+      {
+       "q": "Hindustani sangeet me kaun khaas?",
+       "a": "Amir Khusrau - unhe sangeet ka pitamaha kehte hain."
+      },
+      {
+       "q": "Is daur ka sabse bada sabak?",
+       "a": "Mel-milaap - bhasha-bhakti-kala sabne milkar sanskriti banayi."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Guru Nanak ka sandesh?",
+       "a": "Ek ishwar, seva aur sangat - bhedbhav nahi."
+      },
+      {
+       "q": "Mirabai kis dev ke bhakta?",
+       "a": "Krishna."
+      },
+      {
+       "q": "Surdas ki rachna ka naam?",
+       "a": "Sursagar."
+      },
+      {
+       "q": "Miniature painting kya?",
+       "a": "Chhoti-chitrakala - darbar, prakruti aur bhakti ke chitra."
+      },
+      {
+       "q": "Lok-bhasha ka faayda?",
+       "a": "Bhakti-sahitya aam log tak pahuncha."
+      },
+      {
+       "q": "Ek line: 13th-17th sadi ko \"mel-milaap ka daur\" kyun kehte hain?",
+       "a": "Kyunki dharma-bhasha-kala sabne ek doosre se liya aur milkar nayi sanskriti banayi."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -207,5 +431,16 @@
    "title": "Yaad rakho",
    "text": "Saanjhi sanskriti hi Bharat ki asli pehchaan hai."
   }
- ]
+ ],
+ "deep_points": [
+  "13ve se 17ve sadi tak Bharat me sanskriti ke kaee dhaaraayein chali - razni, bhakti, sundar saahitya aur naye vichaar.",
+  "Bhasha: Sanskrit se aage badhkar Hindi, Awadhi, Braj, Bengali, Marathi, Tamil, Telugu jaise lok-bhashaayein ubhri.",
+  "Bhakti andolan: Kabir, Mirabai, Tulsidas, Surdas, Namdev, Guru Nanak - bhakti ko lok-bhasha me gaate.",
+  "Sufi anhdolan: Khwaja Moinuddin Chishti, Baba Farid, Amir Khusrau - prem aur insaniyat ki baatein.",
+  "Saahitya: Tulsidas ki Ramcharitmanas, Surdas ka Sur Sagar, Mirabai ke pad, Tukaram ke abhang.",
+  "Kala-sangeet: Kathak, Odissi jaise nritya; Dhrupad, Khayal jaise sangeet; miniature painting; sanjhi bhasha ka vikas (Urdu).",
+  "Saanjhi sanskriti: mandir-masjid ki kala, lok geet, tyohaar - sab ek doosre se milkar bani."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

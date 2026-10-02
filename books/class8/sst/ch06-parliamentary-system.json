@@ -15,6 +15,191 @@
    "text": "Sansad aur sarkar kaise kaam karte hain!"
   },
   {
+   "type": "h2",
+   "text": "1. Loktantra ke teen ang",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Loktantra ke teen ang hote hain: vidhayika (legislature) jo kanoon banati hai, karyapalika (executive) jo kanoon lagu karti hai, aur nyaypalika (judiciary) jo kanoon ki vyakhya karti hai aur insaf deti hai. Teeno alag-alag kaam karte hain par ek doosre par nazar bhi rakhte hain - isi ko \"shaktiyon ka bantwara (separation of powers)\" kehte hain. Bharat me teeno ang ek doosre se jude hain - isliye humein \"sansadiya loktantra\" kehte hain.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Ang",
+    "Kaam",
+    "Bharat me kaun"
+   ],
+   "rows": [
+    [
+     "Vidhayika",
+     "Kanoon banana",
+     "Sansad (Lok Sabha + Rajya Sabha)"
+    ],
+    [
+     "Karyapalika",
+     "Kanoon lagu karna, raj chalana",
+     "PM + mantriparishad, rashtrapati"
+    ],
+    [
+     "Nyaypalika",
+     "Vyakhya aur insaf",
+     "Supreme Court se niche tak nyayalaya"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Sansad - do sadan",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Bharat ki Sansad ke do sadan hain. Lok Sabha (lower house) - logon dwara seedha chuni jaati hai; iski sthaniye sankhya jansankhya ke aadhar par hai (abhi 543 seat). Lok Sabha ka kaam: kanoon banana, sarkar banane-hilane, paisa (budget) pass karna, prashn kaal me sawaal. Rajya Sabha (upper house) - rajya vidhan sabhaon ke chune pratinidhi aate hain (abhi 245 tak). Rajya Sabha sthayi sadan hai - ise bhanga nahi jaata; ek-tihai saadasya har do saal retire hote hain.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Baat",
+    "Lok Sabha",
+    "Rajya Sabha"
+   ],
+   "rows": [
+    [
+     "Sadasya kaise chunein",
+     "Janta seedha vote se",
+     "Vidhayak (MLA) chunte hain"
+    ],
+    [
+     "Sankhya",
+     "543 (jansankhya ke aadhar par)",
+     "245 tak (rajya ke aadhar par)"
+    ],
+    [
+     "Kaarykal",
+     "5 saal",
+     "Sthayi - 1/3 har 2 saal"
+    ],
+    [
+     "Vishesh shakti",
+     "Paisa-bill pe pehla haq",
+     "Rajya ke adhikar, videh na sauda"
+    ],
+    [
+     "Adhyaksh",
+     "Speaker",
+     "Sabhaapati (Vice President)"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Kanoon kaise banta hai?",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Kanoon banane ka rasta: (1) koi bhi sadasya \"vidheyak (bill)\" pesh karta hai, (2) dono sadan me bhasana-hot Debate hota hai, (3) samiti me vivaran (clause) ki jaanch, (4) sanshodhan (amendment) aur vote, (5) dono sadan pass karein, (6) Rashtrapati ki svikriti (sign) - ab kanoon pakka. Paisa-bill sirf Lok Sabha me shuru ho sakta hai aur Rajya Sabha use 14 din me vapas karti hai. \"Vartaman prashn (Question Hour)\" me sarkar se jawab maanga jaata hai.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Sansad ke dono sadan me ek-ek antar likho aur batao kaunsa zyada \"janata ka sadan\" hai?",
+     ""
+    ],
+    [
+     "(1) Antar 1: Lok Sabha ke sadasya janta seedha chunti hai; Rajya Sabha ke sadasya vidhayak chunte hain.",
+     ""
+    ],
+    [
+     "(2) Antar 2: Lok Sabha 5 saal me bhang hoti hai; Rajya Sabha sthayi hai - ek tihai har 2 saal badalti hai.",
+     ""
+    ],
+    [
+     "(3) Paisa-bill sirf Lok Sabha me - yahi sabse bada adhikar.",
+     ""
+    ],
+    [
+     "(4) Lok Sabha vyavasthapika ke khilaav-vishwas (no-confidence) se sarkar gira sakti hai.",
+     ""
+    ],
+    [
+     "(5) Isliye Lok Sabha \"janata ka sadan\" hai - wahi seedha logon ki awaaz hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: Rashtrapati ko sirf \"naam ka\" samajhna. Rashtrapati kanoon par svikriti deti hai, aapatkaal (emergency) laga sakti hai aur sena ka sarvochh adhyaksh hoti hai - rajneetik haalato me bada adhikar banta hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: Bharat me \"sansadiya karyapalika\" hai - matlab mantriparishad Sansad ke prati jawabdeh hoti hai. PM Sansad ka sadasya hona zaroori nahi, par mantri banna hai to 6 mahine me kisi sadan ka sadasya banna padta hai - yahi rajniti ka mool sidhanta."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Kanoon banane wali sanstha ka naam?   (Uttar: Vidhayika - Bharat me Sansad.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Lok Sabha ka kaarykal kitna?   (Uttar: 5 saal.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Mere kshetra ke sansad",
+   "text": "Apne lok sabha kshetra ke sadasya (MP) ka naam likho aur pata karo unhone kaunse kaam kiye. 3 line me likho.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Loktantra me kanoon banane wali sanstha vidhayika (legislature) hai - Bharat me Sansad.",
+    "Sansad ke do sadan: Lok Sabha (lower house - janta se chune) aur Rajya Sabha (upper house - state vidhayakon se chune).",
+    "Karyapalika (executive) kanoon lagu karti hai: rashtrapati, pradhanmantri aur mantriparishad.",
+    "Bharat me sansadiya shasan hai - PM aur mantri Lok Sabha/Vidhan Sabha ke sadasy hote hain aur vidhayika ke prati jawabdeh hote hain.",
+    "Kanoon kaise banta hai: bill laya jaata hai -> dono sadan me charcha aur mat -> rashtrapati ki anumati -> adhiniyam.",
+    "Vipaksh (opposition) sarkar se sawaal poochta hai - yeh loktantra ki achhi nishani hai.",
+    "Sansad ke kaam: kanoon, budget, sawaal kaal (Question Hour), avishwas prastav, samitiyan."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -35,18 +220,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Loktantra me kanoon banane wali sanstha vidhayika (legislature) hai - Bharat me Sansad."
-  },
-  {
-   "type": "p",
-   "text": "Sansad ke do sadan: Lok Sabha (lower house - janta se chune) aur Rajya Sabha (upper house - state vidhayakon se chune)."
-  },
-  {
-   "type": "p",
-   "text": "Karyapalika (executive) kanoon lagu karti hai: rashtrapati, pradhanmantri aur mantriparishad."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -61,22 +234,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Bharat me sansadiya shasan hai - PM aur mantri Lok Sabha/Vidhan Sabha ke sadasy hote hain aur vidhayika ke prati jawabdeh hote hain."
-  },
-  {
-   "type": "p",
-   "text": "Kanoon kaise banta hai: bill laya jaata hai -> dono sadan me charcha aur mat -> rashtrapati ki anumati -> adhiniyam."
-  },
-  {
-   "type": "p",
-   "text": "Vipaksh (opposition) sarkar se sawaal poochta hai - yeh loktantra ki achhi nishani hai."
-  },
-  {
-   "type": "p",
-   "text": "Sansad ke kaam: kanoon, budget, sawaal kaal (Question Hour), avishwas prastav, samitiyan."
   },
   {
    "type": "table",
@@ -194,6 +351,68 @@
        "a": "Kanoon, budget, sawaal, samiti, avishwas prastav."
       }
      ]
+    },
+    {
+     "name": "Exercise (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Sansad ke dono sadan ke naam?",
+       "a": "Lok Sabha aur Rajya Sabha."
+      },
+      {
+       "q": "Paisa-bill kahan shuru hota hai?",
+       "a": "Sirf Lok Sabha me."
+      },
+      {
+       "q": "Rashtrapati ke kaam do likho.",
+       "a": "Kanoon par svikriti; aapatkaal ki ghoshna - aur sena ke sarvochh adhyaksh."
+      },
+      {
+       "q": "Vidhayika aur karyapalika me antar?",
+       "a": "Vidhayika kanoon banati; karyapalika lagu karti - aur rajbhavan chalati."
+      },
+      {
+       "q": "Rajya Sabha sthayi kyun?",
+       "a": "Ise bhanga nahi jaata; ek tihai sadasya har 2 saal badalte hain."
+      },
+      {
+       "q": "Question Hour kya hai?",
+       "a": "Sansad me sarkar se sawaal poochne ka samay."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Lok Sabha ke adhyaksh kaun kehlate hain?",
+       "a": "Speaker."
+      },
+      {
+       "q": "Rajya Sabha ke adhyaksh kaun?",
+       "a": "Up-rashtrapati (Vice President)."
+      },
+      {
+       "q": "Sansad ka ek khaas kaam likho.",
+       "a": "Budget pass karna / kanoon banana / sarkar se sawaal."
+      },
+      {
+       "q": "Ek line: loktantra ke teen ang ka faayda?",
+       "a": "Ek ang akela na ho jaaye - dusre ang usse rokte bhi hain."
+      },
+      {
+       "q": "MP aur MLA me antar?",
+       "a": "MP Sansad me - kendra ke liye; MLA vidhan sabha me - rajya ke liye."
+      },
+      {
+       "q": "No-confidence motion kya?",
+       "a": "Lok Sabha me sarkar ke khilaf vote - isse sarkar gir sakti hai."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -203,5 +422,16 @@
    "title": "Yaad rakho",
    "text": "Vidhayika kanoon banati hai, karyapalika chalti hai - dono kaam milkar."
   }
- ]
+ ],
+ "deep_points": [
+  "Loktantra me kanoon banane wali sanstha vidhayika (legislature) hai - Bharat me Sansad.",
+  "Sansad ke do sadan: Lok Sabha (lower house - janta se chune) aur Rajya Sabha (upper house - state vidhayakon se chune).",
+  "Karyapalika (executive) kanoon lagu karti hai: rashtrapati, pradhanmantri aur mantriparishad.",
+  "Bharat me sansadiya shasan hai - PM aur mantri Lok Sabha/Vidhan Sabha ke sadasy hote hain aur vidhayika ke prati jawabdeh hote hain.",
+  "Kanoon kaise banta hai: bill laya jaata hai -> dono sadan me charcha aur mat -> rashtrapati ki anumati -> adhiniyam.",
+  "Vipaksh (opposition) sarkar se sawaal poochta hai - yeh loktantra ki achhi nishani hai.",
+  "Sansad ke kaam: kanoon, budget, sawaal kaal (Question Hour), avishwas prastav, samitiyan."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

@@ -15,6 +15,189 @@
    "text": "Har vayask ka vote - duniya ka sabse bada loktantra!"
   },
   {
+   "type": "h2",
+   "text": "1. Universal adult franchise kya hai?",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Universal adult franchise ka matlab: 18 saal ya usse badi umar ka har nagrik vote daal sakta hai - chahe woh kaunsi bhi jaati, dharm, linga ya aay ka ho. Bhartiya samvidhan me Article 326 yahi adhikar deta hai. Yani \"ek vyakti, ek vote, ek daam\" - sabka vote barabar. Pehle sirf ameer-mard ko vote ka haq tha; Bharat ne 1950 se hi sabko vote de diya - bahut deshon ne saal laga diye.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Desh",
+    "Mahilaon ko vote kab"
+   ],
+   "rows": [
+    [
+     "New Zealand",
+     "1893 - sabse pehle"
+    ],
+    [
+     "Australia",
+     "1902"
+    ],
+    [
+     "Bharat",
+     "1950 (sabko - samvidhan lagu hone ke saath)"
+    ],
+    [
+     "USA",
+     "1920 (mahilaon ko)"
+    ],
+    [
+     "Switzerland",
+     "1971 - kaafi der se"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Chunav ka sanchalan",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Chunav ka sanchalan \"Election Commission of India\" (ECI) karta hai - mukhya chunav aayukt ke netritva me. ECI ke kaam: matdan suchi (voter list) banana, nirvachan ghoshit karna, namankan patra dekhna, booth lagana, \"aachar sanhita (Model Code of Conduct)\" lagu karna aur natija announce karna. Iske alawa VVPAT aur EVM se matdan hoti hai; NOTA ka vikalp bhi hota hai - \"ina me se koi nahi\". Do nipaat (duplicate) matdan rokne ke liye \"indelible ink\" lagta hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Matlab"
+   ],
+   "rows": [
+    [
+     "Nirvachan kshetra",
+     "Chunav ka ilaaka - jahan se pratinidhi chunte hain"
+    ],
+    [
+     "EVM",
+     "Electronic Voting Machine - button dabao"
+    ],
+    [
+     "VVPAT",
+     "Matdan ki parchi - 7 second me dikhti hai"
+    ],
+    [
+     "NOTA",
+     "Koi bhi pasand nahi"
+    ],
+    [
+     "Aachar sanhita",
+     "Chunav me niyam - kharch, prachaar, batwara"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Matdan ka mahatva aur zimedari",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Vote ek adhikar bhi hai aur duty bhi - kyunki sarkar tumhare vote se chunti hai. Achha nagrik: (1) matdan se pehle unke kaam-vaade padhe, (2) khokhle vaade-jhoothi khabar pehchan kar sawaal kare, (3) vote de zaroor - \"kuchh nahi badlega\" keh kar na baithe. (4) Matdan ke din mall-matdan ke cheezon se hosh me rakhe aur pehchan patra le kar jaye. Chunav ke baad bhi saal-bhar pratinidhi se hisaab poochna ek nagarik ka kaam hai.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Election Commission ka kya kaam hai? Paanch baat likho.",
+     ""
+    ],
+    [
+     "(1) Voter list banana - har nagrik ko suchi me jodna.",
+     ""
+    ],
+    [
+     "(2) Nirvachan ghoshit karna aur samay-tay karna.",
+     ""
+    ],
+    [
+     "(3) Namankan patra (nomination) dekhna - uchit ummidwar hi chune jaayein.",
+     ""
+    ],
+    [
+     "(4) Booth-EVM-VVPAT ka intzam aur matdan karana.",
+     ""
+    ],
+    [
+     "(5) Aachar sanhita lagu karna aur natija ghoshit karna - sabko barabar mauka. Aakhir me likho: isliye ECI ko \"chunav ka rakhwala\" kehte hain - swatantra aur nishpaksh.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: matdan ke baad \"sab kuchh ho gaya\" sochna. Chunav ke baad bhi pratinidhi se sawaal poochna, uska kaam dekhna aur agle chunav me hisaab maangna - yahi sachcha loktantra hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: ECI ke paas is samay bhi \"Rajya Sabha\" chunav alag tarike se hota hai - MLAs vote dete hain. Aur loktantra me \"matdan ki raksha\" ke liye ECI ko vidhi-sammat shaktiyan mili hain - chunav rad karne tak ki power."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Vote dene ki umar?   (Uttar: 18 saal.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "NOTA kya hai?   (Uttar: \"None of the Above\" - in me se koi nahi.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Mera matdan sarnamaa",
+   "text": "Apne gharaane ke 5 logon se poochho - vote kyun zaroori hai? Unke jawab likho aur apni raay jodo.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Universal adult franchise ka matlab: 18 saal ya usse badi umar ka har nagrik vote daal sakta hai - jati, dharm, ling, dhan ke bina.",
+    "Vote ka adhikaar sadharan taur par 1893 ke New Zealand me pehli baar mila; Bharat me 1950 me sarvajanik matadhikar mila.",
+    "Chunav ka sanchalan Election Commission of India karta hai - mukhya chunav aayukt ke netritva me.",
+    "Chunav ke prakar: Lok Sabha, Vidhan Sabha, Panchayat/Municipal aur Rajya Sabha (vidhayakon dwara).",
+    "EVM aur VVPAT se vote daalte hain; NOTA ka option bhi hai.",
+    "Chunav achar sanhita (Model code of conduct) lagti hai - jhuthe vade, prachar, kharch par niyam.",
+    "Har vote ki keemat hai - apne adhikaar ko samjho aur aaram se vote karo."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -35,18 +218,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Universal adult franchise ka matlab: 18 saal ya usse badi umar ka har nagrik vote daal sakta hai - jati, dharm, ling, dhan ke bina."
-  },
-  {
-   "type": "p",
-   "text": "Vote ka adhikaar sadharan taur par 1893 ke New Zealand me pehli baar mila; Bharat me 1950 me sarvajanik matadhikar mila."
-  },
-  {
-   "type": "p",
-   "text": "Chunav ka sanchalan Election Commission of India karta hai - mukhya chunav aayukt ke netritva me."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -61,22 +232,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Chunav ke prakar: Lok Sabha, Vidhan Sabha, Panchayat/Municipal aur Rajya Sabha (vidhayakon dwara)."
-  },
-  {
-   "type": "p",
-   "text": "EVM aur VVPAT se vote daalte hain; NOTA ka option bhi hai."
-  },
-  {
-   "type": "p",
-   "text": "Chunav achar sanhita (Model code of conduct) lagti hai - jhuthe vade, prachar, kharch par niyam."
-  },
-  {
-   "type": "p",
-   "text": "Har vote ki keemat hai - apne adhikaar ko samjho aur aaram se vote karo."
   },
   {
    "type": "table",
@@ -198,6 +353,68 @@
        "a": "Apne shabdon me likho: Universal adult franchise ka matlab: 18 saal ya usse badi umar ka har nagrik vote daal sakta hai - jati, dharm, ling, dhan ke bina. Vote ka adhikaar sadharan taur par 1893 ke New Zealand me pehli baar mila; Bharat me 1950 me sarvajanik matadhikar mila."
       }
      ]
+    },
+    {
+     "name": "Exercise (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Universal adult franchise ka matlab?",
+       "a": "18 saal se upar har nagrik ko barabar vote ka adhikar."
+      },
+      {
+       "q": "Article 326 kya kehta hai?",
+       "a": "Lok Sabha-Rajya Sabha chunav me sab nagrikon ko vote ka adhikar."
+      },
+      {
+       "q": "EVM aur VVPAT me antar?",
+       "a": "EVM me button dabao; VVPAT 7 second parchi dikhata hai."
+      },
+      {
+       "q": "Aachar sanhita kya hai?",
+       "a": "Chunav ke dauran kharch-prachaar ke niyam."
+      },
+      {
+       "q": "Bharat me sabko vote kab mila?",
+       "a": "1950 se - samvidhan lagu hone ke saath."
+      },
+      {
+       "q": "Matdan ke din kya le kar jayein?",
+       "a": "Pehchan patra (voter ID) - aur hosh me."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Mahilaon ko sabse pehle vote kis desh me?",
+       "a": "New Zealand (1893)."
+      },
+      {
+       "q": "EVM ka poora naam?",
+       "a": "Electronic Voting Machine."
+      },
+      {
+       "q": "Chunav aayog ka mukhiya?",
+       "a": "Mukhya Chunav Aayukt (Chief Election Commissioner)."
+      },
+      {
+       "q": "Kya vote lena majboori hai?",
+       "a": "Nahi - adhikar hai, kanoon se zaroori nahi; par nagrik dharm hai."
+      },
+      {
+       "q": "Ek line: vote ki taakat?",
+       "a": "Aam aadmi ki raay - ek button se sarkar badalti hai."
+      },
+      {
+       "q": "Ek line: NOTA ka faayda?",
+       "a": "Manpasand na ho to \"koi nahi\" likh kar apni naaraazgi dikhana."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -207,5 +424,16 @@
    "title": "Yaad rakho",
    "text": "Vote sirf kagaz nahi - badlav ka hathiyar hai."
   }
- ]
+ ],
+ "deep_points": [
+  "Universal adult franchise ka matlab: 18 saal ya usse badi umar ka har nagrik vote daal sakta hai - jati, dharm, ling, dhan ke bina.",
+  "Vote ka adhikaar sadharan taur par 1893 ke New Zealand me pehli baar mila; Bharat me 1950 me sarvajanik matadhikar mila.",
+  "Chunav ka sanchalan Election Commission of India karta hai - mukhya chunav aayukt ke netritva me.",
+  "Chunav ke prakar: Lok Sabha, Vidhan Sabha, Panchayat/Municipal aur Rajya Sabha (vidhayakon dwara).",
+  "EVM aur VVPAT se vote daalte hain; NOTA ka option bhi hai.",
+  "Chunav achar sanhita (Model code of conduct) lagti hai - jhuthe vade, prachar, kharch par niyam.",
+  "Har vote ki keemat hai - apne adhikaar ko samjho aur aaram se vote karo."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

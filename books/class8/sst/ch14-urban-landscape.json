@@ -15,6 +15,190 @@
    "text": "Gaon se sheher tak - sheher kaise banta hai!"
   },
   {
+   "type": "h2",
+   "text": "1. Shehar aur gaon",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Nagar (urban) wo jagah hai jahan zyada log, sadkein, dukaan, school, hospital aur kaam ke mauke hote hain. Gaon (rural) me kheti-pashu-palayan pramukh rojgaar hota hai - ghar bikhre hote hain aur khet ke paas. 2011 ki ganana ke anusaar Bharat ki 31% jansankhya shehron me rehti thi; 40 bade sheher \"million-plus\" (10 lakh se zyada) the - Mumbai, Delhi, Kolkata, Chennai, Bengaluru, Hyderabad, Pune wagairah. Bharat me shehar-badhti \"shahari-karan (urbanisation)\" ki raftaar ab tez hai - har saal lakhon log gaon se shehar aate hain.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Baat",
+    "Gaon",
+    "Shehar"
+   ],
+   "rows": [
+    [
+     "Rojgaar",
+     "Kheti, pashu-palayan",
+     "Factory, dukaan, office, service"
+    ],
+    [
+     "Ghar",
+     "Bikhre - khet ke paas",
+     "Ghan - flat-makan, colony"
+    ],
+    [
+     "Suvidha",
+     "Kam - school-hospital door",
+     "Zyada - sadak-bijli-paani-network"
+    ],
+    [
+     "Safai",
+     "Khula - kachra khet me",
+     "Nagar-safai - garbage system"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Shehar kaise bante hain?",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Shehar banne ke kaaran: (1) nadi ke kinare - paani aur kheti (Patna, Varanasi); (2) bandargah ke paas - vyapar (Mumbai, Kolkata, Chennai); (3) vyapar-maarg ke chorhe par - mandi (Delhi, Kanpur, Nagpur); (4) karkhane-khanij ke paas - udyog (Jamshedpur, Bhilai); (5) rajdhani-administrative kendra - raj-kaj (Delhi, Bhopal). Shehar ke bhaag: madhya vyapari ilaaka, aavaasi colony, karkhana area, slum-basti, aur naye \"satellite town\" - bade shehar ke aas-paas chhote shehar.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kaaran",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Nadi ke kinare",
+     "Patna, Varanasi, Nashik"
+    ],
+    [
+     "Bandargah",
+     "Mumbai, Kolkata, Kochi"
+    ],
+    [
+     "Vyapar chorha",
+     "Kanpur, Nagpur, Indore"
+    ],
+    [
+     "Khanij-udyog",
+     "Jamshedpur, Bhilai, Dhanbad"
+    ],
+    [
+     "Rajdhani",
+     "Delhi, Bhopal, Jaipur"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Shehar ki samasyayein aur samadhaan",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Shehar ki samasyayein: ghar ki kami (slum), bheed-bhari sadakein (traffic), pradushan (hawa-paani-dhwani), kachra, paani-bijli ki kami, aur suvidhaon ka barabar na milna. Samadhaan: nagar-yojana (master plan), public transport (metro-bus), kachra-prabandhan (segregation-compost), hari-bhari (parks), rainwater harvesting, cheap housing aur \"smart city\" - takniki se suvidha behtar karna. Shehar sabka hai - safai, niyam (parking, kachra) aur masoom kar sabka dharm.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Shehar me traffic-bheed ki samasya ke teen samadhaan sujhaao.",
+     ""
+    ],
+    [
+     "(1) Public transport - metro, bus, cycle - jisse kam gaadiyan chalein.",
+     ""
+    ],
+    [
+     "(2) Car-pool aur office-samay alag-alag - peak hour ki bheed kam ho.",
+     ""
+    ],
+    [
+     "(3) Road-rule-parking ka sakhti se paalan aur congestion-tax - kam gaadi.",
+     ""
+    ],
+    [
+     "(4) Cycle-track aur paidal raaste - chhoti doori ke liye.",
+     ""
+    ],
+    [
+     "(5) Aakhir me likho: samadhaan ek nahi - transport + niyam + yojana teenon mil kar chalenge tab bheed ghatti hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: shehar badhne ko sirf \"problem\" samajhna. Shehar kaam, shiksha, ilaaj aur sanskriti ka kendra hota hai - isliye badhna swabhavik hai. Sawaal \"band karna\" nahi \"yojana se saath chalna\" hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: \"Census\" har 10 saal me hota hai - aakhri 2011 me tha. 2011 me 53 \"million-plus\" cities thi aur \"urban\" ki paribhasha: nagar-palika/notified area ya 5000+ jansankhya-75% purush kasarat-wale. Shehar ki jansankhya ka aadha se zyada \"kaam-wale\" - isliye shehar desh ki kamai ka engine hote hain."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Shehar ke teen kinare-kaaran likho.   (Uttar: Nadi-kinara, bandargah, karkhane/khanij.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Urbanisation kya hai?   (Uttar: Gaon se shehar ki taraf badhta paimaana - shehar ka badhna.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Mera shehar",
+   "text": "Apne shehar-mohalle ke bare me likho: 5 achhi chezein aur 3 samasyayein . Har samasya ka ek samadhaan sujhaao.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Nagar (urban) wo jagah hai jahan zyada log, sadkein, dukaan, school, hospital aur kaam ke moka hote hain.",
+    "Bharat me 2011 me 31% log shehron me rehte the; 40 bade sheher \"million-plus\" hain - Mumbai, Delhi, Kolkata, Chennai, Bengaluru.",
+    "Sheher kaise banta hai: vyapar ke raste par, nadi ke kinare, bandargah ke paas, ya karkhane ke paas.",
+    "Nagar ki vyavastha: nagar nigam/municipal corporation - pramukh aur sabhapati; paani, sadak, kachra, street light inka kaam.",
+    "Sheher ki samasyaein: bheed, traffic, pradushan, slums (bastiyan), paani, kachra aur suraksha.",
+    "Smart city aur metro rail jaise kadam aaj ke shehron me sudhaar laa rahe hain.",
+    "Achhe nagrik: public transport, kachra dustbin me, paani-bijli bachat, paas-padosi ka khayal."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -35,18 +219,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Nagar (urban) wo jagah hai jahan zyada log, sadkein, dukaan, school, hospital aur kaam ke moka hote hain."
-  },
-  {
-   "type": "p",
-   "text": "Bharat me 2011 me 31% log shehron me rehte the; 40 bade sheher \"million-plus\" hain - Mumbai, Delhi, Kolkata, Chennai, Bengaluru."
-  },
-  {
-   "type": "p",
-   "text": "Sheher kaise banta hai: vyapar ke raste par, nadi ke kinare, bandargah ke paas, ya karkhane ke paas."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -61,22 +233,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Nagar ki vyavastha: nagar nigam/municipal corporation - pramukh aur sabhapati; paani, sadak, kachra, street light inka kaam."
-  },
-  {
-   "type": "p",
-   "text": "Sheher ki samasyaein: bheed, traffic, pradushan, slums (bastiyan), paani, kachra aur suraksha."
-  },
-  {
-   "type": "p",
-   "text": "Smart city aur metro rail jaise kadam aaj ke shehron me sudhaar laa rahe hain."
-  },
-  {
-   "type": "p",
-   "text": "Achhe nagrik: public transport, kachra dustbin me, paani-bijli bachat, paas-padosi ka khayal."
   },
   {
    "type": "table",
@@ -192,6 +348,68 @@
        "a": "Apne shabdon me likho: Nagar (urban) wo jagah hai jahan zyada log, sadkein, dukaan, school, hospital aur kaam ke moka hote hain. Bharat me 2011 me 31% log shehron me rehte the; 40 bade sheher \"million-plus\" hain - Mumbai, Delhi, Kolkata, Chennai, Bengaluru."
       }
      ]
+    },
+    {
+     "name": "Exercise (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Gaon aur shehar me ek-ek antar?",
+       "a": "Rojgaar - gaon me kheti-pashu, shehar me factory-office."
+      },
+      {
+       "q": "Shehar banne ke paanch kaaran likho.",
+       "a": "Nadi-kinara, bandargah, vyapar-chorha, khanij-udyog, rajdhani."
+      },
+      {
+       "q": "Nagar-yojana kya hai?",
+       "a": "Shehar ke vikas ka master plan - sadak-ghar-paani-har-bhari."
+      },
+      {
+       "q": "Slum kya hai?",
+       "a": "Shehar me ghar ki kami se bani ghan-abadi - kam suvidha."
+      },
+      {
+       "q": "Kachra-prabandhan ka sahi tarika?",
+       "a": "Ghar me alag - geela-sukha - compost aur recycle."
+      },
+      {
+       "q": "Smart city kya?",
+       "a": "Takniki se shehar ki suvidha behtar - traffic, paani, kachra sab monitor."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Million-plus city ka matlab?",
+       "a": "10 lakh se zyada abadi wala shehar."
+      },
+      {
+       "q": "2011 me nagar me kitne % log?",
+       "a": "31%."
+      },
+      {
+       "q": "Public transport ka faayda?",
+       "a": "Kam gaadiyan - kam bheed aur kam pradushan."
+      },
+      {
+       "q": "Rainwater harvesting se kya bachta?",
+       "a": "Paani - barish ka jal zameen me jama."
+      },
+      {
+       "q": "Ek line: shehar ka engine kya?",
+       "a": "Kaam aur vyapar - yahi shehar ko chalata hai."
+      },
+      {
+       "q": "Ek line: shehar sabka - matlab?",
+       "a": "Safai-niyam-suveidha me sabki bhaagidari - nagar ek team."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -201,5 +419,16 @@
    "title": "Yaad rakho",
    "text": "Sheher sabka - sab mil kar sudhaarein."
   }
- ]
+ ],
+ "deep_points": [
+  "Nagar (urban) wo jagah hai jahan zyada log, sadkein, dukaan, school, hospital aur kaam ke moka hote hain.",
+  "Bharat me 2011 me 31% log shehron me rehte the; 40 bade sheher \"million-plus\" hain - Mumbai, Delhi, Kolkata, Chennai, Bengaluru.",
+  "Sheher kaise banta hai: vyapar ke raste par, nadi ke kinare, bandargah ke paas, ya karkhane ke paas.",
+  "Nagar ki vyavastha: nagar nigam/municipal corporation - pramukh aur sabhapati; paani, sadak, kachra, street light inka kaam.",
+  "Sheher ki samasyaein: bheed, traffic, pradushan, slums (bastiyan), paani, kachra aur suraksha.",
+  "Smart city aur metro rail jaise kadam aaj ke shehron me sudhaar laa rahe hain.",
+  "Achhe nagrik: public transport, kachra dustbin me, paani-bijli bachat, paas-padosi ka khayal."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }
