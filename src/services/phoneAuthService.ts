@@ -256,7 +256,6 @@ export async function initRecaptcha(containerId = 'recaptcha-container'): Promis
     if (typeof document !== 'undefined' && !document.getElementById(containerId)) {
       const el = document.createElement('div');
       el.id = containerId;
-      el.setAttribute('aria-hidden', 'true');
       document.body.appendChild(el);
     }
     verifier = new fb.RecaptchaVerifierCtor(
@@ -313,8 +312,11 @@ export function phoneOtpPendingFor(): string | null {
 // ---------------------------------------------------------------------------
 
 /** Ask the active provider for an SMS code. */
-export async function sendSmsOtp(rawPhone: string): Promise<PhoneOtpSendResult> {
-  const phone = normalizePhoneE164(rawPhone);
+export async function sendSmsOtp(
+  rawPhone: string,
+  defaultCountryCode = '+91'
+): Promise<PhoneOtpSendResult> {
+  const phone = normalizePhoneE164(rawPhone, defaultCountryCode);
   if (!phone.ok) return { ok: false, error: phone.error };
 
   const provider = resolvePhoneProvider();

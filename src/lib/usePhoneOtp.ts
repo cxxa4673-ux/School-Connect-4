@@ -79,6 +79,9 @@ const RESEND_SECONDS = 30;
 
 export function usePhoneOtp(opts: UsePhoneOtpOptions = {}): PhoneOtpController {
   const resendAfter = opts.resendAfterSec ?? RESEND_SECONDS;
+  const defaultCountryCode = opts.defaultCountryCode || '+91';
+  const configuredProvider =
+    resolvePhoneProvider() ?? (getStorageMode() === 'local' ? 'local' : null);
 
   // A code may already be on its way for THIS tab (see lib/phoneOtpPending):
   // on a phone the visitor leaves the browser to read the SMS, Android reclaims
@@ -90,7 +93,7 @@ export function usePhoneOtp(opts: UsePhoneOtpOptions = {}): PhoneOtpController {
     if (!found) return null;
     const typed = String(opts.initialPhone || '').trim();
     if (typed) {
-      const wanted = normalizePhoneE164(typed);
+      const wanted = normalizePhoneE164(typed, defaultCountryCode);
       if (wanted.ok && wanted.value !== found.phone) return null;
     }
     return found;
@@ -109,17 +112,12 @@ export function usePhoneOtp(opts: UsePhoneOtpOptions = {}): PhoneOtpController {
   const [sentTo, setSentTo] = useState(restored?.phone || '');
   const [sendUnavailable, setSendUnavailable] = useState(false);
   const [devOtp, setDevOtp] = useState('');
-
-  // `resolvePhoneProvider`, not `activePhoneProvider`: when the deployment pins
-  // the SMS channel (PHONE_OTP_PROVIDER=sms) the flow must not initialise a
-  // reCAPTCHA verifier or label itself "Firebase SMS" — that provider is not
-  // being used, and a stale label is how "SMS kyun nahi aaya" becomes a
-  // half-hour of reading Firebase logs.
-  // A restored challenge names the channel that ACTUALLY sent — keep the label
-  // honest rather than re-deriving it from current settings (that mismatch is
-  // how "Firebase SMS" appears over a code that Supabase sent).
-  const provider =
-    restored?.provider ?? resolvePhoneProvider() ?? (getStorageMode() === 'local' ? 'local' : null);
+  // The configured provider is only a prediction before Send. A send can fall
+  // through (Firebase → Supabase/server), so keep the provider that actually
+  // delivered the current code for the chip and rescue controls.
+  const [provider, setProvider] = useState<PhoneOtpProvider | null>(
+    restored?.provider ?? configuredProvider
+  );
   const busy = status === 'sending' || status === 'verifying';
 
   // Latest values for callbacks that outlive a render (the interval, the
@@ -194,20 +192,41 @@ export function usePhoneOtp(opts: UsePhoneOtpOptions = {}): PhoneOtpController {
   }, [safeSet]);
 
   const send = useCallback(async () => {
-    // Concurrent guard: the button is disabled while busy, so this is belt-and-
-    // braces — answer with a no-op failure rather than `undefined`.
+    // Concurrent guard: the button is disabled while a request is in flight.
     if (statusRef.current === 'sending') return { ok: false, error: 'A send is already in progress.' };
     setError('');
     setMessage('');
     safeSet(setSendUnavailable, false);
+
+    // Apply the country selector before the provider sees the number. Previously
+    // the dropdown changed only the displayed label while bare numbers always
+    // normalised as +91, which sent international OTPs to the wrong country.
+    const normalized = normalizePhoneE164(phoneRef.current, defaultCountryCode);
+    if (!normalized.ok) {
+      safeSet(setStatus, 'error');
+      safeSet(setError, normalized.error);
+      safeSet(setDevOtp, '');
+      safeSet(setCooldownSec, 0);
+      return { ok: false, error: normalized.error };
+    }
+
     safeSet(setStatus, 'sending');
-    const res = await sendPhoneOTP(phoneRef.current);
+    let res: PhoneOtpSendResult;
+    try {
+      res = await sendPhoneOTP(normalized.value);
+    } catch (err) {
+      res = {
+        ok: false,
+        error: err instanceof Error ? err.message : 'Could not send the code. Please try again.',
+      };
+    }
     if (res.ok) {
       safeSet(setStatus, 'sent');
       safeSet(setMessage, res.message || 'Code sent.');
-      // Echo the number the provider was actually given (E.164), not whatever
-      // spacing the user typed.
-      safeSet(setSentTo, res.sentTo || '');
+      // Echo the number and provider actually used, not the raw input or the
+      // deployment's original provider if the send chain fell through.
+      safeSet(setSentTo, res.sentTo || normalized.value);
+      if (res.provider) safeSet(setProvider, res.provider);
       safeSet(setDevOtp, res.devOtp || '');
       safeSet(setCooldownSec, resendAfter);
       return res;
@@ -220,7 +239,7 @@ export function usePhoneOtp(opts: UsePhoneOtpOptions = {}): PhoneOtpController {
     safeSet(setDevOtp, '');
     safeSet(setCooldownSec, 0);
     return res;
-  }, [resendAfter, safeSet]);
+  }, [defaultCountryCode, resendAfter, safeSet]);
 
   const verify = useCallback(async () => {
     if (statusRef.current === 'verifying') return;
@@ -248,8 +267,9 @@ export function usePhoneOtp(opts: UsePhoneOtpOptions = {}): PhoneOtpController {
     safeSet(setSentTo, '');
     safeSet(setSendUnavailable, false);
     safeSet(setDevOtp, '');
+    safeSet(setProvider, configuredProvider);
     safeSet(setCooldownSec, 0);
-  }, [safeSet]);
+  }, [configuredProvider, safeSet]);
 
   return {
     status,

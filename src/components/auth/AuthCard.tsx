@@ -25,9 +25,11 @@ import { getStorageMode, isFirebaseConfigured, getSupabaseUrl } from '../../lib/
 import { validatePassword, validateLinkedId } from '../../lib/validate';
 import {
   confirmPasswordReset,
+  requestLoginOtp,
   requestPasswordReset,
   resendVerificationEmail,
   verifyEmailOtp,
+  verifyLoginOtp,
 } from '../../services/authService';
 import { getExpectedSupabaseCallbackUrl, googleOriginChecklist, googleRedirectUriChecklist } from '../../lib/oauthErrors';
 import { GOOGLE_UNAVAILABLE, displayError, userFacingMessage } from '../../lib/userFacingError';
@@ -56,7 +58,7 @@ import { Chip, ChipChoice } from '../ui/Chip';
  */
 
 type Mode = 'signin' | 'signup';
-type View = 'form' | 'forgot' | 'confirm';
+type View = 'form' | 'forgot' | 'confirm' | 'login-otp';
 type Kind = 'email' | 'phone' | null;
 
 const ROLES: { value: UserRole; label: string }[] = [
@@ -125,6 +127,13 @@ export const AuthCard: React.FC = () => {
   const [confirmCode, setConfirmCode] = useState('');
   const [devCode, setDevCode] = useState('');
 
+  // Passwordless email login. The delivery provider can differ by deployment,
+  // but authService remembers which provider sent the code so verification uses
+  // the matching backend even after a page re-render.
+  const [loginOtpCode, setLoginOtpCode] = useState('');
+  const [loginOtpDevCode, setLoginOtpDevCode] = useState('');
+  const [loginOtpCooldown, setLoginOtpCooldown] = useState(0);
+
   // forgot password step
   const [resetSent, setResetSent] = useState(false);
   const [resetCode, setResetCode] = useState('');
@@ -164,6 +173,17 @@ export const AuthCard: React.FC = () => {
     }
   }, []);
 
+  // Keep resend polite across rapid taps while the mail provider applies its
+  // own per-address rate limit. A fresh page reload still has the backend's
+  // authoritative limit; this is only a small in-form affordance.
+  useEffect(() => {
+    if (view !== 'login-otp' || loginOtpCooldown <= 0) return;
+    const timer = window.setTimeout(() => {
+      setLoginOtpCooldown((remaining) => Math.max(0, remaining - 1));
+    }, 1000);
+    return () => window.clearTimeout(timer);
+  }, [view, loginOtpCooldown]);
+
   const strength = validatePassword(password);
   const effectiveRole: UserRole = entryType === 'institution' ? 'institution_admin' : role;
 
@@ -175,6 +195,9 @@ export const AuthCard: React.FC = () => {
   const switchMode = (next: Mode) => {
     setMode(next);
     setView('form');
+    setLoginOtpCode('');
+    setLoginOtpDevCode('');
+    setLoginOtpCooldown(0);
     clearMessages();
   };
 
@@ -183,27 +206,95 @@ export const AuthCard: React.FC = () => {
     e.preventDefault();
     clearMessages();
     setBusy('form');
-    const res = await loginAccount(identifier.trim(), password);
-    setBusy('');
-    if (res.ok) {
+    try {
+      const res = await loginAccount(identifier.trim(), password);
+      if (res.ok) {
+        setNotice('Signed in — opening your dashboard…');
+        return;
+      }
+      if (res.needsConfirmation) {
+        setNotice('That email is registered but not confirmed yet. Enter the 6-digit code we sent.');
+        setDevCode('');
+        setView('confirm');
+        return;
+      }
+      setError(res.error || 'Sign in failed.');
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Sign in failed. Please try again.');
+    } finally {
+      setBusy('');
+    }
+  };
+
+  const sendEmailLoginCode = async () => {
+    const email = identifier.trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      setError('Enter a valid email address first.');
+      return;
+    }
+
+    clearMessages();
+    setBusy('form');
+    try {
+      const res = await requestLoginOtp(email, 'email');
+      if (!res.ok) {
+        setError(res.error || 'Could not send the login code. Please try again.');
+        return;
+      }
+      setLoginOtpCode('');
+      setLoginOtpDevCode(res.devOtp || '');
+      setLoginOtpCooldown(45);
+      setView('login-otp');
+      setNotice(
+        displayError(
+          res.message || `A 6-digit sign-in code is on its way to ${email}.`,
+          'A 6-digit sign-in code is on its way to your email.'
+        )
+      );
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Could not send the login code. Please try again.');
+    } finally {
+      setBusy('');
+    }
+  };
+
+  const handleVerifyEmailLoginCode = async (e: React.FormEvent) => {
+    e.preventDefault();
+    clearMessages();
+    const email = identifier.trim().toLowerCase();
+    const code = loginOtpCode.trim();
+    if (!/^\d{6}$/.test(code)) {
+      setError('Enter the full 6-digit code from your email.');
+      return;
+    }
+
+    setBusy('form');
+    try {
+      const res = await verifyLoginOtp(email, code, 'email');
+      if (!res.ok) {
+        setError(res.error || 'That code was not accepted. Request a new one and try again.');
+        return;
+      }
+      applyAuthResult(res);
       setNotice('Signed in — opening your dashboard…');
-      return;
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Could not verify the code. Please try again.');
+    } finally {
+      setBusy('');
     }
-    if (res.needsConfirmation) {
-      setNotice('That email is registered but not confirmed yet. Enter the 6-digit code we sent.');
-      setDevCode('');
-      setView('confirm');
-      return;
-    }
-    setError(res.error || 'Sign in failed.');
   };
 
   const handleGoogle = async () => {
     clearMessages();
     setBusy('google');
-    const res = await loginWithGoogle();
-    setBusy('');
-    if (!res.ok && res.error) setError(res.error);
+    try {
+      const res = await loginWithGoogle();
+      if (!res.ok && res.error) setError(res.error);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Google sign-in could not be completed. Please try again.');
+    } finally {
+      setBusy('');
+    }
   };
 
   const handleCopy = async (text: string) => {
@@ -880,7 +971,101 @@ export const AuthCard: React.FC = () => {
             {busy === 'form' ? <Loader2 className="w-4 h-4 animate-spin" /> : <User className="w-4 h-4" />}
             {mode === 'signup' ? 'Create Account' : 'Sign In'}
           </Button>
+          {mode === 'signin' && kind === 'email' && (
+            <Button
+              variant="ghost"
+              fullWidth
+              onClick={() => void sendEmailLoginCode()}
+              disabled={busy !== ''}
+            >
+              <Mail className="w-3.5 h-3.5" />
+              Sign in with an email code instead
+            </Button>
+          )}
         </form>
+      )}
+
+      {/* ------------------------------------------------------ email OTP login ----- */}
+      {view === 'login-otp' && (
+        <>
+          {loginOtpDevCode && (
+            <div className="p-3 rounded-lg bg-amber-500/10 border border-amber-500/25 text-amber-200 text-xs flex items-center justify-between gap-2">
+              <span>
+                {isDevPanelEnabled()
+                  ? 'Demo inbox — no real email is sent here. Your code:'
+                  : 'No email could be delivered in this session. Your code:'}
+              </span>
+              <Button
+                variant="ghost"
+                onClick={() => setLoginOtpCode(loginOtpDevCode)}
+                aria-label={`Fill in the code ${loginOtpDevCode}`}
+              >
+                {loginOtpDevCode}
+              </Button>
+            </div>
+          )}
+          <form onSubmit={handleVerifyEmailLoginCode} className="space-y-4">
+            <div className="flex items-center justify-between gap-2 rounded-lg bg-slate-800/80 border border-slate-700/60 p-2 text-xs text-slate-300">
+              <span className="truncate">Code sent to <strong>{identifier.trim()}</strong></span>
+              <Button
+                variant="ghost"
+                onClick={() => {
+                  setView('form');
+                  setLoginOtpCode('');
+                  clearMessages();
+                }}
+              >
+                Change
+              </Button>
+            </div>
+            <p className="text-xs text-slate-500 leading-relaxed">
+              Not in your inbox within a minute? Check the <strong>Spam / Junk</strong> folder.
+            </p>
+            <div>
+              <label className={labelCls} htmlFor="ac-login-otp-code">6-digit email sign-in code</label>
+              <div className="relative">
+                <KeyRound className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
+                <input
+                  id="ac-login-otp-code"
+                  aria-label="6-digit email sign-in code"
+                  type="text"
+                  inputMode="numeric"
+                  autoComplete="one-time-code"
+                  maxLength={6}
+                  placeholder="123456"
+                  value={loginOtpCode}
+                  onChange={(e) => setLoginOtpCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
+                  className={`${inputCls} font-mono tracking-[0.4em] text-center font-bold`}
+                  required
+                />
+              </div>
+            </div>
+            <Button variant="primary" fullWidth type="submit" disabled={busy !== '' || loginOtpCode.length !== 6}>
+              {busy === 'form' ? <Loader2 className="w-4 h-4 animate-spin" /> : null}
+              Verify code &amp; sign in
+            </Button>
+            <div className="flex items-center justify-between gap-2">
+              <Button
+                variant="ghost"
+                onClick={() => void sendEmailLoginCode()}
+                disabled={busy !== '' || loginOtpCooldown > 0}
+              >
+                <RotateCcw className="w-3.5 h-3.5" />
+                {loginOtpCooldown > 0 ? `Resend code in ${loginOtpCooldown}s` : 'Resend code'}
+              </Button>
+              <Button
+                variant="ghost"
+                onClick={() => {
+                  setView('form');
+                  setLoginOtpCode('');
+                  clearMessages();
+                }}
+              >
+                Use password instead
+              </Button>
+            </div>
+          </form>
+        </>
       )}
 
       {/* ------------------------------------------------------ confirm ----- */}

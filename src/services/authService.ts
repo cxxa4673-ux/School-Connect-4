@@ -54,7 +54,6 @@ import {
 import { upsertCollection } from './dataService';
 import { googleRedirectUriChecklist } from '../lib/oauthErrors';
 import {
-  fetchGoogleLoginCheck,
   getCachedGoogleLoginCheck,
   googleRouteAdvice,
   rememberBrokenGoogleRoute,
@@ -1373,18 +1372,14 @@ export function googleMismatchError(detail?: string): string {
 }
 
 /**
- * Which route should the Google button take?
+ * Read the route verdict that the login screen prefetched before the click.
  *
- * Cheap first (a cached verdict / a remembered failure), then one short server
- * round-trip. The deadline is deliberately small: this runs inside the click
- * handler, and a popup opened long after the gesture gets blocked by the
- * browser. LoginPage/AuthCard warm the cache on mount, so in practice this
- * resolves immediately.
+ * Never wait on the network from this function: Firebase opens a browser popup,
+ * and doing a fetch first consumes the click's transient user activation. If
+ * the check has not finished yet, keep the Firebase-first default and let its
+ * normal redirect/fallback path handle an unavailable popup.
  */
-async function resolveGoogleRouteAdvice(): Promise<'supabase' | 'firebase' | null> {
-  const cached = googleRouteAdvice();
-  if (cached) return cached;
-  await fetchGoogleLoginCheck({ timeoutMs: 1500 });
+function resolveGoogleRouteAdvice(): 'supabase' | 'firebase' | null {
   return googleRouteAdvice();
 }
 
@@ -1507,11 +1502,12 @@ export async function signInWithGoogle(): Promise<AuthResult> {
     return signInWithGoogleViaSupabase();
   }
 
-  // (0) Pre-flight: if a cached/server verdict explicitly says the Firebase
-  //     route is mismatched AND the Supabase route is OK, take Supabase instead.
-  //     This is deliberately narrow — an unknown or equal verdict keeps
-  //     Firebase-first (the owner's chosen default).
-  const advice = await resolveGoogleRouteAdvice();
+  // (0) The login page prefetches a server verdict before this click. If it
+  //     explicitly says Firebase is mismatched AND Supabase is OK, take
+  //     Supabase instead. This stays synchronous so Firebase retains the
+  //     browser's click activation for its popup; an unknown verdict keeps the
+  //     Firebase-first default.
+  const advice = resolveGoogleRouteAdvice();
   if (advice === 'supabase') {
     const supaRes = await signInWithGoogleViaSupabase();
     // Only a config-class failure of the advised route should retry Firebase;

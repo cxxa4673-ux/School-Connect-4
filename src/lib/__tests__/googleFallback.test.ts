@@ -276,6 +276,8 @@ describe('signInWithGoogle → Firebase-first with Supabase fallback', () => {
         return settingsResponse(true);
       })
     );
+    const { fetchGoogleLoginCheck } = await import('../../lib/googleLoginCheck');
+    await fetchGoogleLoginCheck(); // the login page does this before the click
     const { signInWithGoogle } = await auth();
 
     const res = await signInWithGoogle();
@@ -285,6 +287,44 @@ describe('signInWithGoogle → Firebase-first with Supabase fallback', () => {
       'https://project.supabase.co/auth/v1/authorize?provider=google'
     );
     expect(firebasePopup).not.toHaveBeenCalled();
+  });
+
+  it('does not wait for a route-check network request before opening Firebase', async () => {
+    let releaseCheck!: (value: Response) => void;
+    const pendingCheck = new Promise<Response>((resolve) => {
+      releaseCheck = resolve;
+    });
+    const fetchSpy = vi.fn(async (url: unknown) => {
+      const target = String(url);
+      if (target.includes('/api/auth/google-check')) return pendingCheck;
+      if (target.includes('/api/auth/google-session')) {
+        return {
+          ok: true,
+          status: 200,
+          json: async () => ({
+            ok: true,
+            provider: 'firebase',
+            user: { id: 'u1', email: 'riya@gmail.com', name: 'Riya Nair', role: 'student' },
+            supabaseTokenHash: null,
+          }),
+        } as unknown as Response;
+      }
+      return settingsResponse(true);
+    });
+    vi.stubGlobal('fetch', fetchSpy);
+
+    // Simulate the page's background prefetch still being in flight at the
+    // precise moment the user clicks; the click must remain popup-safe.
+    const { prefetchGoogleLoginCheck } = await import('../../lib/googleLoginCheck');
+    void prefetchGoogleLoginCheck();
+    const { signInWithGoogle } = await auth();
+    const res = await signInWithGoogle();
+
+    expect(res.ok).toBe(true);
+    expect(firebasePopup).toHaveBeenCalledTimes(1);
+    expect(fetchSpy.mock.calls.some(([url]) => String(url).includes('/api/auth/google-check'))).toBe(true);
+    // Settle the background request to avoid leaving a dangling promise.
+    releaseCheck(settingsResponse(true) as unknown as Response);
   });
 
   it('still uses Firebase when both routes verify OK (Firebase wins ties)', async () => {
@@ -368,6 +408,8 @@ describe('signInWithGoogle → Firebase-first with Supabase fallback', () => {
         return settingsResponse(true);
       })
     );
+    const { fetchGoogleLoginCheck } = await import('../../lib/googleLoginCheck');
+    await fetchGoogleLoginCheck(); // mirrors the login page's pre-click diagnosis
     firebasePopup.mockRejectedValue(new Error('auth/popup-closed-by-user'));
     const { signInWithGoogle } = await auth();
 

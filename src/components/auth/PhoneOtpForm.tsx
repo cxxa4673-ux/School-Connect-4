@@ -84,10 +84,13 @@ export const PhoneOtpForm: React.FC<{
 }> = ({ onSuccess, onBack, initialPhone, compact, variant = 'dark' }) => {
   const c = classesFor(variant);
   const { applyAuthResult } = useApp();
+  const [country, setCountry] = React.useState('+91');
+  const [touched, setTouched] = React.useState(false);
 
   // The hook owns the state machine; this component only maps it to controls.
   const otp = usePhoneOtp({
     initialPhone,
+    defaultCountryCode: country,
     onSuccess: async (result: PhoneOtpVerifyResult) => {
       if (result.ok && result.user) {
         // Same entry point a password login uses, so profile hydration,
@@ -97,9 +100,6 @@ export const PhoneOtpForm: React.FC<{
       }
     },
   });
-
-  const [country, setCountry] = React.useState('+91');
-  const [touched, setTouched] = React.useState(false);
 
   /**
    * "SMS nahi aaya" rescue: the pending code went out via the browser-side
@@ -157,8 +157,10 @@ export const PhoneOtpForm: React.FC<{
 
   return (
     <div className="space-y-4">
-      {/* Invisible reCAPTCHA host — required by firebase/auth RecaptchaVerifier. */}
-      <div id="recaptcha-container" aria-hidden="true" className="hidden" />
+      {/* Firebase needs a real, accessible host for its invisible reCAPTCHA.
+          Do not apply display:none/aria-hidden here: some browsers then cannot
+          open Google's fallback challenge when the risk check needs it. */}
+      <div id="recaptcha-container" />
 
       <div className="flex items-center justify-between gap-2">
         <span className={c.chip}>

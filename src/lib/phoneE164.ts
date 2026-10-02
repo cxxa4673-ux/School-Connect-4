@@ -12,23 +12,70 @@
 
 export type NormalizedPhone = { ok: true; value: string } | { ok: false; error: string };
 
+/** National digit counts for the country codes offered by the phone login UI. */
+const NATIONAL_NUMBER_LENGTHS: Record<string, number> = {
+  '+1': 10,
+  '+44': 10,
+  '+61': 9,
+  '+65': 8,
+  '+91': 10,
+  '+971': 9,
+};
+
 /**
  * Normalise to E.164 (`+919876543210`). Firebase, Supabase and Twilio all
- * reject anything else, and the two failure modes users actually hit are a bare
- * 10-digit Indian number and spaces/dashes copied from a contact card.
+ * reject anything else. A bare national number is interpreted using the
+ * selected/default country code; this covers the 10-digit Indian flow as well
+ * as the 8/9-digit numbers in the country selector. Fully international numbers
+ * should normally include `+` (or the international `00` prefix); a bare full
+ * international number is also recognised when it starts with the selected code.
  */
 export function normalizePhoneE164(raw: string, defaultCountryCode = '+91'): NormalizedPhone {
   const cleaned = String(raw || '').replace(/[\s\-().]/g, '');
   if (!cleaned) return { ok: false, error: 'Enter your mobile number.' };
 
+  let countryPrefix = String(defaultCountryCode || '+91').trim().replace(/[\s\-().]/g, '');
+  if (!countryPrefix.startsWith('+')) countryPrefix = `+${countryPrefix}`;
+  if (!/^\+\d{1,3}$/.test(countryPrefix)) countryPrefix = '+91';
+
   let candidate = cleaned;
   if (candidate.startsWith('00')) candidate = `+${candidate.slice(2)}`;
   if (!candidate.startsWith('+')) {
-    // Bare national digits: assume the default country, never a silent guess
-    // when the user already typed a '+'-less international form with a country
-    // code that does not match (they must type '+', that is the only safe rule).
-    if (/^\d{10}$/.test(candidate)) candidate = `${defaultCountryCode}${candidate}`;
-    else return { ok: false, error: 'Include the country code, e.g. +91 98765 43210.' };
+    if (!/^\d+$/.test(candidate)) {
+      return { ok: false, error: 'Include a valid mobile number for the selected country code.' };
+    }
+
+    const expectedNationalLength = NATIONAL_NUMBER_LENGTHS[countryPrefix];
+    const countryDigits = countryPrefix.slice(1);
+    // Accept a complete international number without '+' rather than prefixing
+    // the selected country a second time (e.g. 919876543210 with +91 selected).
+    if (
+      expectedNationalLength &&
+      candidate.length === expectedNationalLength + countryDigits.length &&
+      candidate.startsWith(countryDigits)
+    ) {
+      candidate = `+${candidate}`;
+    } else {
+      // UK, Australian and UAE national dialling formats include a trunk zero
+      // which must not be sent as part of the E.164 number.
+      const allowsTrunkZero = ['+44', '+61', '+971'].includes(countryPrefix);
+      if (
+        expectedNationalLength &&
+        allowsTrunkZero &&
+        candidate.length === expectedNationalLength + 1 &&
+        candidate.startsWith('0')
+      ) {
+        candidate = candidate.slice(1);
+      }
+
+      const hasExpectedLength = expectedNationalLength
+        ? candidate.length === expectedNationalLength
+        : candidate.length >= 6 && candidate.length <= 15 - countryPrefix.length + 1;
+      if (!hasExpectedLength) {
+        return { ok: false, error: 'Include a valid mobile number for the selected country code.' };
+      }
+      candidate = `${countryPrefix}${candidate}`;
+    }
   }
 
   if (!/^\+\d{8,15}$/.test(candidate)) {
