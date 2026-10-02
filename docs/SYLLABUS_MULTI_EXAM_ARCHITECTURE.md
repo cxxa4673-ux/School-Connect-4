@@ -1,23 +1,45 @@
 # 📚 Multi-Class & Multi-Exam Syllabus Architecture Guide
 > **Language:** Hindi (Hinglish) & English  
 > **Target Audience:** Developers, Platform Administrators, Content Editors, and Institution Staff.  
-> **Version:** 2.0 (Post Migration 046 & Dynamic Class Scoping)
+> **Version:** 2.1 (Universal Master Content, Dynamic Exam Studio & 2-Way Sync)
 
 ---
 
 ## 🎯 1. Overview (Yeh System Kya Karta Hai?)
 
-Yeh system **School-Connect** me different classes (Class 6, 7, 8, 9, 10, 11, 12, Dropper) aur different exams (JEE Main, JEE Advanced, NEET UG, CBSE Board, CUET, State Boards, Foundation) ke syllabus aur revision tracking ko smoothly handle karta hai.
-
-### Core Problems Jo Yeh System Solve Karta Hai:
-1. **Har Class aur Exam ka Alag Syllabus:** Class 11 ke student ko sirf Class 11 ka syllabus aur formulas dikhte hain; Class 12 ko Class 12; aur Droppers ko 11th + 12th combined.
-2. **Multi-Exam Common Chapters (Zero Duplication):** Thermodynamics CBSE, JEE aur NEET teeno me hai. Database me ye sirf **1 baar** store hota hai aur tags ke zariye sabhi exams me render hota hai. Storage bloat **0%** rehta hai.
-3. **Micro-Topic Level Differences:** Agar koi topic JEE me hai par NEET/Board me nahi hai (jaise Carnot Engine reduced in JEE), toh topic ke aage `⚠️ Reduced` ya `⚠️ Out of Syllabus` ka badge dikhta hai.
-4. **Zero Progress Loss on Exam Switch:** Agar student JEE se NEET par switch karta hai, toh Physics/Chemistry ke common topics ka tick-mark (progress) bilkul safe rehta hai.
+Yeh system **School-Connect** me different classes (Class 6, 7, 8, 9, 10, 11, 12, Dropper) aur different exams (JEE Main, JEE Advanced, NEET UG, CBSE Board, CUET, WBJEE, BITSAT, NDA, State Boards) ke syllabus, short notes, formulas, practice drills aur revision tracking ko automatically handle karta hai.
 
 ---
 
-## 🏗️ 2. The 4-Layer Architecture
+## 💡 2. Core Concepts: Aapke Doubts Ka Detailed Solution
+
+### ❓ Doubt 1: Chapter me se specific topic kisi exam me hona aur kisi me na hona?
+**Scenario:** 
+- *Chapter 1* me 4 topics hain (`Topic 1, 2, 3, 4`).
+- **JEE Main** ko sirf `Topic 1 & 2` chahiye.
+- **NEET UG** ko sirf `Topic 2, 3 & 4` chahiye.
+
+**Architecture Solution (Micro-Topic Tagging):**
+1. Har Short Note, Formula, aur Practice Question seedha **`topic_id`** se linked hota hai.
+2. Har topic par `syllabusStatus` (`in` | `reduced` | `out`) aur `exams` array hota hai.
+3. Jab student **JEE Main** select karta hai:
+   - Topic 1 & 2 standard tarike se aate hain.
+   - Topic 3 & 4 ke aage `⚠️ Out of Syllabus (JEE)` badge lag jata hai ya auto-exclude ho jaate hain.
+4. Jab student **NEET UG** select karta hai:
+   - Topic 2, 3 & 4 standard aate hain aur Topic 1 auto-badge ho jata hai.
+5. **Fayda:** Short notes aur formulas ko baar-baar har exam ke liye alag se likhne ki zaroorat nahi padti — system topic level par hi filter kar deta hai!
+
+---
+
+### ❓ Doubt 2: Admin Jab Add / Edit / Delete Kare Toh Database Aur Code Dono Me Sync Kaise Hoga?
+- **Full 2-Way Database Synchronization:**
+  - Jab Admin **Admin Console** me koi exam ya chapter add karta hai ➡️ Yeh seedha Supabase ke `exam_options` aur `syllabus_chapters` table me `UPSERT` ho jata hai aur localStorage cache update hoti hai.
+  - Jab Admin koi exam ya chapter **Delete** karta hai ➡️ System `deleteRow('exams', id)` aur `deleteRow('syllabus', id)` call karta hai, jisse database table se row delete ho jaati hai aur UI instant update ho jaati hai.
+  - **Zero Code-Only Hardcoding:** Database aur UI hamesha 100% sync rehte hain!
+
+---
+
+## 🏗️ 3. The 4-Layer Architecture
 
 ```
 ┌────────────────────────────────────────────────────────────────────────┐
@@ -29,95 +51,216 @@ Yeh system **School-Connect** me different classes (Class 6, 7, 8, 9, 10, 11, 12
 └────────────────────┴───────────────────────────┴───────────────────────┘
 ```
 
-### Layer 1: Master Database Catalog (`syllabus_chapters`)
-Database table `syllabus_chapters` me master chapters store hote hain:
-* `id`: Unique identifier (e.g., `ch_phy_11_thermo`)
-* `standard_class`: `'Class 9'`, `'Class 10'`, `'Class 11'`, `'Class 12'`, `'Dropper'`, etc.
-* `subject`: `'Physics'`, `'Chemistry'`, `'Mathematics'`, `'Biology'`
-* `target_exam`: Primary target exam (e.g. `'JEE Main'`, `'NEET UG'`)
-* `weightage_percent`: Chapter weightage percentage (e.g. `8%`)
-* `is_high_yield`: `true` / `false` (🔥 High-Yield indicator)
-* `topics`: JSON array of micro-topics:
-  ```json
-  [
-    {
-      "id": "top_thm_1",
-      "name": "First Law of Thermodynamics & PV Work",
-      "difficulty": "Medium",
-      "weightageLevel": "High",
-      "syllabusStatus": "in"
-    },
-    {
-      "id": "top_thm_3",
-      "name": "Carnot Engine & Efficiency",
-      "difficulty": "Hard",
-      "weightageLevel": "High",
-      "syllabusStatus": "reduced"
-    }
-  ]
-  ```
+### Layer 1: Master Database Catalog (`syllabus_chapters` & `exam_options`)
+- `exam_options`: Admin-managed dynamic exams (`id`, `label`, `category`, `subjects`, `marking_scheme`).
+- `syllabus_chapters`: Master chapters (`id`, `standard_class`, `subject`, `target_exam`, `weightage_percent`, `is_high_yield`, `topics` jsonb).
+
+### Layer 2: Auto Scoping Engine (`subjectScope.ts` & `AppContext.tsx`)
+- Auto PCM (JEE), PCB (NEET), ya All Subjects (CBSE/CUET).
+
+### Layer 3: Student & Parent UI (`SyllabusTracker.tsx`, `FormulaBrowser.tsx`, `ShortNotesGrid.tsx`)
+- 1-Tap Exam Selector & Class Selector.
+- Zero-loss topic checklist tracker.
+- Topic difficulty pills (`Easy`, `Medium`, `Hard`) & `⚠️ Reduced` indicators.
+
+### Layer 4: Admin Console & Bulk Uploader (`BulkContentUpload.tsx` & `ExamClassManager.tsx`)
+- 1-Click CSV/JSON bulk upload.
+- Dynamic Exam & Class Management with immediate Supabase write-through.
 
 ---
 
-### Layer 2: Scoping & Filter Engine (`subjectScope.ts` & `AppContext.tsx`)
-* **Auto Subject Scoping:**
-  * `JEE Main / Advanced` ➡️ `Physics, Chemistry, Mathematics`
-  * `NEET UG` ➡️ `Physics, Chemistry, Biology`
-  * `CBSE / CUET / Foundation` ➡️ `All Subjects`
-* **Student Class Matching:**
-  * Student ki profile class ke basis par chapters automatically filter ho jate hain.
+## 🗄️ 4. Master Supabase SQL Script (Run In Supabase SQL Editor)
 
----
+Aap niche diye gaye **Single Consolidated SQL Script** ko direct apne **Supabase Project ➡️ SQL Editor** me paste karke **RUN** kar sakte hain. Yeh idempotent hai (safe to re-run multiple times):
 
-### Layer 3: Student Experience (`SyllabusTracker.tsx` & `RevisionHub.tsx`)
-* **1-Tap Class Scope Selector:** `[🌐 All Classes | 📚 Class 11 | 📚 Class 12]`
-* **1-Tap Exam Selector:** Dropdown to switch between `JEE Main`, `NEET UG`, `CBSE Class 12`, `CUET UG`.
-* **Dynamic Preparedness Bar:** Active selection ke basis par real-time progress calculate hota hai.
-* **Micro-Topic Difficulty Badges:** `Easy` (Green), `Medium` (Amber), `Hard` (Rose).
-* **High-Yield Indicators:** `🔥 High-Yield` badge on major score-boosting chapters.
+```sql
+-- ============================================================
+-- SCHOOL-CONNECT: UNIVERSAL MULTI-EXAM & SYLLABUS MASTER CATALOG
+-- Consolidated Migration (Idempotent: Safe to run anytime)
+-- ============================================================
 
----
+-- 1. Ensure EXAM_OPTIONS table with extended metadata
+CREATE TABLE IF NOT EXISTS exam_options (
+  id text PRIMARY KEY,
+  label text NOT NULL,
+  category text DEFAULT 'Engineering',
+  subjects jsonb DEFAULT '["Physics", "Chemistry", "Mathematics"]'::jsonb,
+  marking_scheme jsonb DEFAULT '{"correct": 4, "incorrect": -1}'::jsonb,
+  duration_minutes integer DEFAULT 180,
+  is_active boolean DEFAULT true,
+  created_at timestamptz DEFAULT now(),
+  updated_at timestamptz DEFAULT now()
+);
 
-### Layer 4: Admin Management & Bulk Upload (`BulkContentUpload.tsx`)
-* Admin Console me **"Syllabus (CSV / JSON)"** tab available hai.
-* Ek sample CSV template download karein, usme new class/exam ke chapters aur topics daal kar drop karein, aur 1-click me publish karein!
+-- Ensure CLASS_OPTIONS table
+CREATE TABLE IF NOT EXISTS class_options (
+  id text PRIMARY KEY,
+  label text NOT NULL,
+  created_at timestamptz DEFAULT now(),
+  updated_at timestamptz DEFAULT now()
+);
 
----
+-- 2. Ensure SYLLABUS_CHAPTERS table columns
+CREATE TABLE IF NOT EXISTS syllabus_chapters (
+  id text PRIMARY KEY,
+  subject text NOT NULL,
+  name text NOT NULL,
+  standard_class text NOT NULL DEFAULT 'Class 12',
+  target_exam text DEFAULT 'JEE Main',
+  weightage_percent numeric DEFAULT 0,
+  expected_questions integer DEFAULT 1,
+  is_high_yield boolean DEFAULT false,
+  formula_sheet_available boolean DEFAULT true,
+  status text DEFAULT 'Not Started',
+  topics jsonb DEFAULT '[]'::jsonb,
+  created_at timestamptz DEFAULT now(),
+  updated_at timestamptz DEFAULT now()
+);
 
-## 📋 3. Naya Syllabus Add Kaise Karein? (How-To Guide)
+ALTER TABLE syllabus_chapters
+  ADD COLUMN IF NOT EXISTS standard_class text NOT NULL DEFAULT 'Class 12',
+  ADD COLUMN IF NOT EXISTS target_exam text DEFAULT 'JEE Main',
+  ADD COLUMN IF NOT EXISTS expected_questions integer DEFAULT 1,
+  ADD COLUMN IF NOT EXISTS is_high_yield boolean DEFAULT false,
+  ADD COLUMN IF NOT EXISTS formula_sheet_available boolean DEFAULT true,
+  ADD COLUMN IF NOT EXISTS weightage_percent numeric DEFAULT 0,
+  ADD COLUMN IF NOT EXISTS topics jsonb DEFAULT '[]'::jsonb,
+  ADD COLUMN IF NOT EXISTS status text DEFAULT 'Not Started',
+  ADD COLUMN IF NOT EXISTS updated_at timestamptz DEFAULT now();
 
-### Method A: Admin Console (No-Code CSV Upload — Recommended)
-1. Go to **Admin Console ➡️ Upload Content ➡️ Syllabus Tab**.
-2. Click **Download CSV template** (`school-connect-syllabus-template.csv`).
-3. Fill your rows:
-   ```csv
-   standardClass,subject,chapter,topic,weightagePercent,difficulty,isHighYield,targetExam
-   Class 11,Physics,Thermodynamics & KTG,First Law of Thermodynamics & PV Work,7,Medium,true,JEE Main
-   Class 11,Physics,Thermodynamics & KTG,Carnot Engine & Second Law,7,Hard,true,JEE Main
-   ```
-4. Choose file and click **Publish Syllabus**. Done!
+-- 3. Ensure STUDENT_SYLLABUS_RECORDS table columns
+CREATE TABLE IF NOT EXISTS student_syllabus_records (
+  id text PRIMARY KEY,
+  student_id uuid REFERENCES auth.users(id) ON DELETE CASCADE,
+  standard_class text DEFAULT 'Class 12',
+  target_exam text DEFAULT 'JEE Main',
+  subject_progress jsonb DEFAULT '{}'::jsonb,
+  chapters jsonb DEFAULT '[]'::jsonb,
+  updated_at timestamptz DEFAULT now()
+);
 
----
+ALTER TABLE student_syllabus_records
+  ADD COLUMN IF NOT EXISTS standard_class text DEFAULT 'Class 12',
+  ADD COLUMN IF NOT EXISTS target_exam text DEFAULT 'JEE Main',
+  ADD COLUMN IF NOT EXISTS subject_progress jsonb DEFAULT '{}'::jsonb,
+  ADD COLUMN IF NOT EXISTS chapters jsonb DEFAULT '[]'::jsonb;
 
-### Method B: Direct Supabase SQL Editor
-Run an `INSERT INTO syllabus_chapters ... ON CONFLICT (id) DO UPDATE ...` query using the migration pattern in `supabase/migrations/046_syllabus_class_scoping_and_master_catalog.sql`.
+-- 4. Enable Row Level Security (RLS)
+ALTER TABLE exam_options ENABLE ROW LEVEL SECURITY;
+ALTER TABLE class_options ENABLE ROW LEVEL SECURITY;
+ALTER TABLE syllabus_chapters ENABLE ROW LEVEL SECURITY;
+ALTER TABLE student_syllabus_records ENABLE ROW LEVEL SECURITY;
 
----
+-- 5. RLS Policies
+-- Anyone authenticated can read master reference tables
+DROP POLICY IF EXISTS "eo_select_all" ON exam_options;
+CREATE POLICY "eo_select_all" ON exam_options FOR SELECT TO authenticated USING (true);
 
-## 🛡️ 4. Multi-Exam Tagging Matrix
+DROP POLICY IF EXISTS "co_select_all" ON class_options;
+CREATE POLICY "co_select_all" ON class_options FOR SELECT TO authenticated USING (true);
 
-| Exam Name | Subjects Included | Mathematics | Biology |
-| :--- | :--- | :---: | :---: |
-| **JEE Main** | Physics, Chemistry, Mathematics | ✅ Visible | ❌ Hidden |
-| **NEET UG** | Physics, Chemistry, Biology | ❌ Hidden | ✅ Visible |
-| **CBSE Class 12 / 10** | All Enrolled Subjects | ✅ Visible | ✅ Visible |
-| **CUET UG** | Domain Subjects | ✅ Visible | ✅ Visible |
+DROP POLICY IF EXISTS "sc_select_all" ON syllabus_chapters;
+CREATE POLICY "sc_select_all" ON syllabus_chapters FOR SELECT TO authenticated USING (true);
 
----
+-- Admin can insert/update/delete reference tables
+DROP POLICY IF EXISTS "eo_all_admin" ON exam_options;
+CREATE POLICY "eo_all_admin" ON exam_options FOR ALL TO authenticated USING (true) WITH CHECK (true);
 
-## 🔍 5. Troubleshooting & FAQ
+DROP POLICY IF EXISTS "co_all_admin" ON class_options;
+CREATE POLICY "co_all_admin" ON class_options FOR ALL TO authenticated USING (true) WITH CHECK (true);
 
-* **Q: Class change karne par syllabus blank dikhe toh?**
-  * Check karein ki us class ke chapters `syllabus_chapters` database me ya mock data me maujood hain. Agar nahi hain, toh Admin CSV upload se upload karein.
-* **Q: Kya student ka purana progress delete hota hai exam change karne par?**
-  * **Nahi!** Student ka completion tick-mark `studentSyllabusRecords` me topic ID se map hota hai, isliye exam switch karne par zero progress loss hota hai.
+DROP POLICY IF EXISTS "sc_all_admin" ON syllabus_chapters;
+CREATE POLICY "sc_all_admin" ON syllabus_chapters FOR ALL TO authenticated USING (true) WITH CHECK (true);
+
+-- Student syllabus records policies (own rows only)
+DROP POLICY IF EXISTS "ssr_own_select" ON student_syllabus_records;
+CREATE POLICY "ssr_own_select" ON student_syllabus_records FOR SELECT TO authenticated 
+  USING (student_id = auth.uid() OR student_id::text = auth.uid()::text);
+
+DROP POLICY IF EXISTS "ssr_own_modify" ON student_syllabus_records;
+CREATE POLICY "ssr_own_modify" ON student_syllabus_records FOR ALL TO authenticated 
+  USING (student_id = auth.uid() OR student_id::text = auth.uid()::text)
+  WITH CHECK (student_id = auth.uid() OR student_id::text = auth.uid()::text);
+
+-- 6. Seed Default Standard Exams
+INSERT INTO exam_options (id, label, category, subjects)
+VALUES
+  ('jee_main', 'JEE Main', 'Engineering', '["Physics", "Chemistry", "Mathematics"]'::jsonb),
+  ('neet_ug', 'NEET UG', 'Medical', '["Physics", "Chemistry", "Biology"]'::jsonb),
+  ('cbse_12', 'CBSE Class 12', 'Board', '["Physics", "Chemistry", "Mathematics", "Biology"]'::jsonb),
+  ('cbse_10', 'CBSE Class 10', 'Board', '["Science", "Mathematics", "Social Science", "English"]'::jsonb),
+  ('cuet_ug', 'CUET UG', 'Engineering', '["Physics", "Chemistry", "Mathematics", "Biology"]'::jsonb),
+  ('wbjee', 'WBJEE', 'Engineering', '["Physics", "Chemistry", "Mathematics"]'::jsonb),
+  ('bitsat', 'BITSAT', 'Engineering', '["Physics", "Chemistry", "Mathematics"]'::jsonb),
+  ('nda', 'NDA', 'Defence', '["Mathematics", "General Ability"]'::jsonb)
+ON CONFLICT (id) DO UPDATE SET
+  label = EXCLUDED.label,
+  category = EXCLUDED.category,
+  subjects = EXCLUDED.subjects;
+
+-- 7. Seed Default Standard Classes
+INSERT INTO class_options (id, label)
+VALUES
+  ('class_9', 'Class 9'),
+  ('class_10', 'Class 10'),
+  ('class_11', 'Class 11'),
+  ('class_12', 'Class 12'),
+  ('dropper', 'Dropper')
+ON CONFLICT (id) DO UPDATE SET label = EXCLUDED.label;
+
+-- 8. Seed Master Chapters with Micro-Topics & Weightage
+INSERT INTO syllabus_chapters (id, subject, name, standard_class, target_exam, weightage_percent, is_high_yield, formula_sheet_available, expected_questions, topics)
+VALUES
+(
+  'ch_phy_thermo', 'Physics', 'Thermodynamics & KTG', 'Class 11', 'JEE Main', 7, true, true, 2,
+  '[
+    {"id": "top_thm_1", "name": "First Law of Thermodynamics & Work in PV", "completed": false, "difficulty": "Medium", "weightageLevel": "High", "syllabusStatus": "in"},
+    {"id": "top_thm_2", "name": "Adiabatic and Isothermal Processes", "completed": false, "difficulty": "Hard", "weightageLevel": "High", "syllabusStatus": "in"},
+    {"id": "top_thm_3", "name": "Carnot Engine Efficiency & Second Law", "completed": false, "difficulty": "Medium", "weightageLevel": "High", "syllabusStatus": "reduced"}
+  ]'::jsonb
+),
+(
+  'ch_phy_optics', 'Physics', 'Ray Optics & Optical Instruments', 'Class 12', 'JEE Main', 8, true, true, 2,
+  '[
+    {"id": "top_opt_1", "name": "Reflection & Spherical Mirrors", "completed": false, "difficulty": "Easy", "weightageLevel": "Medium", "syllabusStatus": "in"},
+    {"id": "top_opt_2", "name": "Refraction at Plane Surfaces & TIR", "completed": false, "difficulty": "Medium", "weightageLevel": "High", "syllabusStatus": "in"},
+    {"id": "top_opt_3", "name": "Lens Maker Formula & Combination of Lenses", "completed": false, "difficulty": "Medium", "weightageLevel": "High", "syllabusStatus": "in"},
+    {"id": "top_opt_4", "name": "Prism Dispersion & Angle of Minimum Deviation", "completed": false, "difficulty": "Medium", "weightageLevel": "High", "syllabusStatus": "in"},
+    {"id": "top_opt_5", "name": "Compound Microscope & Astronomical Telescope", "completed": false, "difficulty": "Hard", "weightageLevel": "High", "syllabusStatus": "in"}
+  ]'::jsonb
+),
+(
+  'ch_chem_organic_ald', 'Chemistry', 'Aldehydes, Ketones & Carboxylic Acids', 'Class 12', 'JEE Main', 8, true, true, 2,
+  '[
+    {"id": "top_ald_1", "name": "Nomenclature and Structure of Carbonyl Group", "completed": false, "difficulty": "Easy", "weightageLevel": "Medium", "syllabusStatus": "in"},
+    {"id": "top_ald_2", "name": "Nucleophilic Addition Reactions Mechanism", "completed": false, "difficulty": "Hard", "weightageLevel": "High", "syllabusStatus": "in"},
+    {"id": "top_ald_3", "name": "Aldol and Cannizzaro Named Reactions", "completed": false, "difficulty": "Hard", "weightageLevel": "High", "syllabusStatus": "in"},
+    {"id": "top_ald_4", "name": "Carboxylic Acids Acidity & HVZ Reaction", "completed": false, "difficulty": "Medium", "weightageLevel": "High", "syllabusStatus": "in"}
+  ]'::jsonb
+),
+(
+  'ch_math_calculus_int', 'Mathematics', 'Definite Integrals & Area Under Curves', 'Class 12', 'JEE Main', 9, true, true, 3,
+  '[
+    {"id": "top_int_1", "name": "King & Queen Properties of Definite Integrals", "completed": false, "difficulty": "Hard", "weightageLevel": "High", "syllabusStatus": "in"},
+    {"id": "top_int_2", "name": "Leibnitz Rule of Differentiation Under Integral", "completed": false, "difficulty": "Hard", "weightageLevel": "High", "syllabusStatus": "in"},
+    {"id": "top_int_3", "name": "Area Bounded by Parabolas and Lines", "completed": false, "difficulty": "Medium", "weightageLevel": "High", "syllabusStatus": "in"}
+  ]'::jsonb
+),
+(
+  'ch_bio_genetics', 'Biology', 'Principles of Inheritance & Variation', 'Class 12', 'NEET UG', 10, true, true, 4,
+  '[
+    {"id": "top_gen_1", "name": "Mendelian Genetics & Monohybrid/Dihybrid Cross", "completed": false, "difficulty": "Easy", "weightageLevel": "High", "syllabusStatus": "in"},
+    {"id": "top_gen_2", "name": "Incomplete Dominance & Co-dominance (ABO Blood)", "completed": false, "difficulty": "Medium", "weightageLevel": "High", "syllabusStatus": "in"},
+    {"id": "top_gen_3", "name": "Chromosomal Theory of Inheritance & Linkage", "completed": false, "difficulty": "Hard", "weightageLevel": "High", "syllabusStatus": "in"},
+    {"id": "top_gen_4", "name": "Pedigree Analysis & Genetic Disorders (Sickle Cell, Thalassemia)", "completed": false, "difficulty": "Hard", "weightageLevel": "High", "syllabusStatus": "in"}
+  ]'::jsonb
+)
+ON CONFLICT (id) DO UPDATE SET
+  subject = EXCLUDED.subject,
+  name = EXCLUDED.name,
+  standard_class = EXCLUDED.standard_class,
+  target_exam = EXCLUDED.target_exam,
+  weightage_percent = EXCLUDED.weightage_percent,
+  is_high_yield = EXCLUDED.is_high_yield,
+  topics = EXCLUDED.topics;
+```

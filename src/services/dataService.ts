@@ -225,8 +225,8 @@ export const WRITABLE_COLUMNS: Record<CollectionKey, string[]> = {
     'subjectScores', 'questionResponses', 'aiAnalysis', 'createdAt',
   ],
   syllabus: [
-    'id', 'subject', 'name', 'standardClass', 'weightagePercent', 'topics',
-    'status', 'isHighYield', 'formulaSheetAvailable', 'createdAt',
+    'id', 'subject', 'name', 'standardClass', 'targetExam', 'exams', 'weightagePercent',
+    'expectedQuestions', 'topics', 'status', 'isHighYield', 'formulaSheetAvailable', 'createdAt',
   ],
   preparation: ['id', 'userId', 'kind', 'data', 'updatedAt'],
   dailyGoals: [
@@ -262,7 +262,7 @@ export const WRITABLE_COLUMNS: Record<CollectionKey, string[]> = {
     // Real marketplace (migration 033): official/featured rows + institute stamp
     'institutionId', 'isOfficial', 'featured',
   ],
-  exams: ['id', 'label', 'createdAt'],
+  exams: ['id', 'label', 'category', 'subjects', 'markingScheme', 'durationMinutes', 'isActive', 'createdAt'],
   classes: ['id', 'label', 'createdAt'],
   institution: [
     'id', 'name', 'type', 'schoolConnectId', 'logo', 'banner', 'city',

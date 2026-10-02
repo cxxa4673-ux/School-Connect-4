@@ -531,6 +531,17 @@ export interface TestAttempt {
   isSample?: boolean;
 }
 
+export interface MasterExamOption {
+  id: string;
+  label: string;
+  category?: 'Engineering' | 'Medical' | 'Defence' | 'Civil Services' | 'Board' | 'Other';
+  subjects?: SubjectName[];
+  markingScheme?: { correct: number; incorrect: number };
+  durationMinutes?: number;
+  isActive?: boolean;
+  createdAt?: string;
+}
+
 export interface SyllabusTopic {
   id: string;
   name: string;

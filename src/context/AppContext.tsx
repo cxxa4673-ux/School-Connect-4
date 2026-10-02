@@ -85,7 +85,7 @@ import { mergeRemoteMessages } from '../lib/chatMerge';
 import { canWriteChannelRow, rowFingerprint } from '../lib/chatWriteScope';
 import { uniqueLocalId } from '../lib/localId';
 import { nextBookmarkSavedAt } from '../lib/bookmarkRecency';
-import { fetchCollection, fetchTestPaper, fetchQuestionsSafe, getCollectionErrors, clearAllCollectionErrors, upsertCollection, upsertCollectionResult, logAdminAction, softDeleteRow, supportsSoftDelete, deleteOwnedRows, fetchMyChannels, fetchChannelById, fetchRecentChannelMessages, findProfileBySchoolConnectId, findTeacherDirectory, toggleChatReaction } from '../services/dataService';
+import { fetchCollection, fetchTestPaper, fetchQuestionsSafe, getCollectionErrors, clearAllCollectionErrors, upsertCollection, upsertCollectionResult, logAdminAction, softDeleteRow, supportsSoftDelete, deleteRow, deleteOwnedRows, fetchMyChannels, fetchChannelById, fetchRecentChannelMessages, findProfileBySchoolConnectId, findTeacherDirectory, toggleChatReaction } from '../services/dataService';
 import { clearAllLocalCodes } from '../lib/localOtp';
 import { getSupabase, subscribeToChatMessages, subscribeAuth, createTypingPresence, createOnlinePresence, subscribeToNewChannels } from '../lib/supabase';
 import { getStorageMode as getStorageModeFromConfig, canSwitchRoles, clearDemoArtifacts } from '../lib/config';
@@ -1188,35 +1188,33 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const addExam = (exam: string) => {
     const trimmed = exam.trim();
     if (!trimmed) return;
-    // `exam_options` is a GLOBAL reference table: every account reads it in the
-    // sign-up and onboarding dropdowns, and migration 029 only lets an
-    // institution admin write to it. `removeExam` was gated but the ADD path
-    // was not — a student who reached this function (or a stale bundle) could
-    // inject an option into every school's dropdown.
     if (currentUser.role !== 'institution_admin') return;
     setExams((prev) => (prev.includes(trimmed as ExamType) ? prev : [...prev, trimmed as ExamType]));
+    const examId = trimmed.toLowerCase().replace(/[^a-z0-9]+/g, '_');
+    upsertCollection('exams', [{ id: examId, label: trimmed }]);
     logAdminAction('add_exam', 'exam_options', trimmed, undefined, { label: trimmed }, currentUser.id, currentUser.role);
   };
   const removeExam = (exam: string) => {
-    // `exam_options` is a GLOBAL reference table (migration 006): every account
-    // on the platform reads it in the sign-up and onboarding dropdowns. Only an
-    // institution admin may delete from it, and the UI confirms first.
     if (currentUser.role !== 'institution_admin') return;
     setExams((prev) => prev.filter((e) => e !== exam));
+    const examId = exam.toLowerCase().replace(/[^a-z0-9]+/g, '_');
+    void deleteRow('exams', examId);
     logAdminAction('remove_exam', 'exam_options', exam, { label: exam }, undefined, currentUser.id, currentUser.role);
   };
   const addClass = (cls: string) => {
     const trimmed = cls.trim();
     if (!trimmed) return;
-    // Global reference table — see addExam. Same missing role gate, same fix.
     if (currentUser.role !== 'institution_admin') return;
     setClasses((prev) => (prev.includes(trimmed) ? prev : [...prev, trimmed]));
+    const classId = trimmed.toLowerCase().replace(/[^a-z0-9]+/g, '_');
+    upsertCollection('classes', [{ id: classId, label: trimmed }]);
     logAdminAction('add_class', 'class_options', trimmed, undefined, { label: trimmed }, currentUser.id, currentUser.role);
   };
   const removeClass = (cls: string) => {
-    // Global reference table — see removeExam.
     if (currentUser.role !== 'institution_admin') return;
     setClasses((prev) => prev.filter((c) => c !== cls));
+    const classId = cls.toLowerCase().replace(/[^a-z0-9]+/g, '_');
+    void deleteRow('classes', classId);
     logAdminAction('remove_class', 'class_options', cls, { label: cls }, undefined, currentUser.id, currentUser.role);
   };
 
@@ -5744,6 +5742,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   const deleteSyllabusChapter = (chapterId: string) => {
     setSyllabus((prev) => prev.filter((ch) => ch.id !== chapterId));
+    void deleteRow('syllabus', chapterId);
   };
 
   const importSyllabusBatch = (incoming: SyllabusChapter[]) => {

@@ -253,12 +253,24 @@ export const FormulaBrowser: React.FC<FormulaBrowserProps> = ({ focusKnowledgeId
                 const inDeck = ownIds.has(libraryCardId(uid, `lib_${selected.id}`, `f${i}`));
                 return (
                   <li key={i} className="p-3 rounded-xl bg-slate-950 border border-slate-800">
-                    <div className="flex items-start justify-between gap-2">
-                      <div className="text-xs text-slate-200 font-semibold">{i + 1}. {f.name}</div>
+                    <div className="flex items-start justify-between gap-2 flex-wrap">
+                      <div className="text-xs text-slate-200 font-semibold flex items-center gap-2 flex-wrap">
+                        <span>{i + 1}. {f.name}</span>
+                        {f.examTag && (
+                          <span className="text-[9px] font-bold px-1.5 py-0.5 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 font-mono">
+                            {f.examTag}
+                          </span>
+                        )}
+                        {f.syllabusStatus === 'reduced' && (
+                          <span className="text-[9px] font-bold px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40 font-mono">
+                            ⚠️ Reduced
+                          </span>
+                        )}
+                      </div>
                       {inDeck && <span className="text-[10px] text-emerald-300">in your deck</span>}
                     </div>
                     <div className="mt-1 font-mono text-sm text-cyan-200 break-words">{f.expr}</div>
-                    <div className="mt-1 text-[11px] text-slate-400 leading-relaxed">{f.note}</div>
+                    {f.note && <div className="mt-1 text-[11px] text-slate-400 leading-relaxed">{f.note}</div>}
                   </li>
                 );
               })}
