@@ -580,19 +580,14 @@ export const SyllabusTracker: React.FC = () => {
                 ))}
               </select>
             </label>
-            <Button variant="ghost"
-              onClick={async () => {
-                // FIX(C5): awaited — the helper now creates the faculty channel
-                // when there is none instead of telling a teacher/student to ask
-                // an institution that had no way to create it either.
-                setChatError(null);
-                const res = await openChatWithTeacher(teacherSubject);
-                if (!res.ok) setChatError(res.message);
-              }}
-              className="px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white rounded-xl text-xs font-bold flex items-center gap-2 shadow transition"
+            <Button
+              variant="primary"
+              onClick={() => setCurrentView('teacher-doubts')}
+              title="Open the teacher doubt-resolution queue"
+              className="px-4 py-2 flex items-center gap-2"
             >
               <MessageSquare className="w-4 h-4" />
-              <span>Open 1-on-1 Doubt Clearing</span>
+              <span>Open Doubt Resolution Queue</span>
             </Button>
           </div>
         </div>

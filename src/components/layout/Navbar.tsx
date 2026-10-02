@@ -532,6 +532,7 @@ export const Navbar: React.FC = () => {
                         switchRole(role);
                         setIsRoleDropdownOpen(false);
                         }}
+                        aria-label={`Preview ${item.label} persona`}
                         aria-current={isCurrent ? 'true' : undefined}
                       >
                         <Icon className="w-3.5 h-3.5 text-slate-400" aria-hidden="true" />

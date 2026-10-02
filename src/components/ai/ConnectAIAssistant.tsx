@@ -81,7 +81,7 @@ const AI_SEND_ICON =
   'shadow-cyan-500/30 transition hover:bg-cyan-700 disabled:bg-slate-200 disabled:text-slate-400 ' +
   'disabled:shadow-none dark:disabled:bg-slate-800';
 const AI_LAUNCHER =
-  'group relative grid place-items-center rounded-full border-2 border-white/40 bg-gradient-to-r from-teal-500 via-cyan-600 to-blue-600 p-3 text-white shadow-2xl shadow-cyan-600/50 transition-all duration-200 hover:scale-110 hover:from-teal-400 hover:via-cyan-500 hover:to-blue-500 active:scale-95 sm:p-3.5 lg:px-4 lg:py-3';
+  'group relative grid h-14 w-14 shrink-0 place-items-center rounded-full border border-white/50 bg-gradient-to-br from-teal-400 via-cyan-500 to-blue-600 p-0 text-white shadow-2xl shadow-cyan-600/50 transition-all duration-200 hover:-translate-y-1 hover:scale-105 hover:from-teal-300 hover:via-cyan-400 hover:to-blue-500 hover:shadow-cyan-500/70 active:scale-95 focus-visible:ring-4 focus-visible:ring-cyan-300/70';
 const AI_IMAGE_CLOSE =
   'absolute right-3 top-3 z-10 grid h-10 w-10 place-items-center rounded-full bg-black/60 text-white transition hover:bg-black/80';
 
@@ -886,21 +886,33 @@ export const ConnectAIAssistant: React.FC = () => {
       {/* 1. PERSISTENT FLOATING TRIGGER BUTTON (VISIBLE IN ALL NON-CHAT MODES) */}
       {showFloatingButton && (
         <div className="fixed bottom-20 lg:bottom-6 right-4 sm:right-6 z-50 flex items-center gap-3 select-none pointer-events-auto">
-          <Button variant="ghost" type="button" data-glyph-cell="" id="floating-gemini-ai-button" onClick={() => setIsAIAssistantOpen(true)} title="Open AI Mentor" aria-label="Open AI Mentor" className={AI_LAUNCHER}>
-            {/* Glowing Pulse Ring */}
-            <span className="absolute -inset-1 rounded-full bg-gradient-to-r from-teal-400 via-cyan-500 to-blue-500 opacity-60 blur-md group-hover:opacity-100 animate-pulse" />
-
-            <div className="relative flex items-center gap-2">
-              <div className="w-6 h-6 rounded-full bg-white/20 flex items-center justify-center shrink-0">
-                <Sparkles className="w-4 h-4 text-amber-300 animate-pulse" />
-              </div>
-              <span className="hidden sm:inline font-bold tracking-tight text-xs text-white drop-shadow-sm">
-                AI Mentor
-              </span>
-              <span className="hidden md:inline text-[10px] px-1.5 py-0.5 rounded-full bg-black/30 border border-white/20 text-cyan-300 font-mono">
-                {currentExam}
-              </span>
-            </div>
+          <Button
+            variant="ghost"
+            type="button"
+            data-glyph-cell=""
+            id="floating-gemini-ai-button"
+            onClick={() => setIsAIAssistantOpen(true)}
+            title="Open AI Mentor"
+            aria-label="Open AI Mentor"
+            className={AI_LAUNCHER}
+          >
+            {/* A true circular launcher: no desktop label/pill, so it reads as a
+                friendly chat icon instead of a floating rectangular CTA. */}
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute -inset-1 rounded-full bg-gradient-to-r from-teal-300 via-cyan-400 to-blue-500 opacity-70 blur-md transition-opacity duration-200 group-hover:opacity-100 motion-reduce:animate-none animate-pulse"
+            />
+            <span
+              aria-hidden="true"
+              className="relative grid h-10 w-10 place-items-center rounded-full border border-white/35 bg-slate-950/15 shadow-inner shadow-slate-950/20"
+            >
+              <Bot className="h-6 w-6 drop-shadow-sm" strokeWidth={2.2} />
+              <Sparkles className="absolute -right-1 -top-1 h-3.5 w-3.5 text-amber-200 drop-shadow-sm" />
+            </span>
+            <span
+              aria-hidden="true"
+              className="absolute bottom-1.5 right-1.5 h-2.5 w-2.5 rounded-full border-2 border-cyan-600 bg-emerald-300 shadow-sm"
+            />
           </Button>
         </div>
       )}

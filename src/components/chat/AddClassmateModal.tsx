@@ -121,12 +121,13 @@ export const AddClassmateModal: React.FC<AddClassmateModalProps> = ({ onClose, v
 
         {/* Input by Custom Unique ID */}
         <div className="space-y-2">
-          <label className="block text-xs font-bold text-slate-300">
+          <label htmlFor="student-school-connect-id" className="block text-xs font-bold text-slate-300">
             Enter the student&apos;s School-Connect Unique ID (e.g., SC-STU-4822):
           </label>
           <div className="flex gap-2">
             <div className="relative flex-1">
               <input
+                id="student-school-connect-id"
                 type="text"
                 placeholder="SC-STU-XXXX"
                 value={uniqueIdInput}
@@ -141,12 +142,18 @@ export const AddClassmateModal: React.FC<AddClassmateModalProps> = ({ onClose, v
               variant="primary"
               onClick={() => handleAddById(uniqueIdInput)}
               disabled={!uniqueIdInput.trim()}
+              aria-describedby={!uniqueIdInput.trim() ? 'add-chat-requirement' : undefined}
               className="shrink-0"
             >
               <span>Add &amp; Chat</span>
               <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
             </Button>
           </div>
+          <p id="add-chat-requirement" className="text-[11px] text-slate-500">
+            {uniqueIdInput.trim()
+              ? 'ID verify karke chat shuru karein.'
+              : 'Pehle School-Connect ID daalein — tab Add & Chat active hoga.'}
+          </p>
 
           {feedback && (
             <div

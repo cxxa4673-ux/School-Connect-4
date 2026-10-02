@@ -248,10 +248,16 @@ export const ForumView: React.FC = () => {
       {/* Compose */}
       {isComposing && (
         <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4" onClick={() => setIsComposing(false)}>
-          <div className="w-full max-w-2xl bg-slate-900 border border-slate-700 rounded-2xl p-5 space-y-4 shadow-2xl max-h-[90vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="forum-compose-title"
+            className="w-full max-w-2xl bg-slate-900 border border-slate-700 rounded-2xl p-5 space-y-4 shadow-2xl max-h-[90vh] overflow-y-auto"
+            onClick={(e) => e.stopPropagation()}
+          >
             <div className="flex items-center justify-between border-b border-slate-800 pb-3">
-              <h2 className="text-base font-bold text-white">Start a discussion</h2>
-              <Button variant="ghost" onClick={() => setIsComposing(false)}>
+              <h2 id="forum-compose-title" className="text-base font-bold text-white">Start a discussion</h2>
+              <Button variant="ghost" aria-label="Close" onClick={() => setIsComposing(false)}>
                 <X className="w-5 h-5" />
               </Button>
             </div>
@@ -300,10 +306,18 @@ export const ForumView: React.FC = () => {
                 <Sparkles className="w-3.5 h-3.5" /> Ask the AI tutor first
               </Button>
               <div className="flex gap-2">
+                <p id="forum-title-requirement" className="self-center text-[11px] text-slate-500">
+                  {draft.title.trim().length < 8 ? 'Title me kam se kam 8 characters likhein to post active hoga.' : ''}
+                </p>
                 <Button variant="secondary" onClick={() => setIsComposing(false)}>
                   Cancel
                 </Button>
-                <Button variant="primary" onClick={publish} disabled={draft.title.trim().length < 8}>
+                <Button
+                  variant="primary"
+                  onClick={publish}
+                  disabled={draft.title.trim().length < 8}
+                  aria-describedby={draft.title.trim().length < 8 ? 'forum-title-requirement' : undefined}
+                >
                   Post thread
                 </Button>
               </div>

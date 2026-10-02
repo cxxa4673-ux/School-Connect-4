@@ -130,8 +130,9 @@ function auditControlInventory(view: string, root: ParentNode = document) {
         // control EXPLAINS ITSELF to the person staring at a greyed-out button.
         // One that does is counted and dropped; a silent one is still reported,
         // so this refinement cannot hide a genuinely dead control.
+        const disabledExplanation = `${c.name} ${c.description}`;
         const explainsItself =
-          /\bdisabled\b|not selectable yet|future date|\bno\b[^.]*\byet\b/i.test(c.name);
+          /\bdisabled\b|not selectable yet|future date|\bno\b[^.]*\byet\b|payout ke liye kuch pending nahi|pehle .+(?:daalein|likhein).+(?:active|enable)|kam se kam \d+ characters/i.test(disabledExplanation);
         if (explainsItself) {
           count('buttons:disabled-explained', 1);
         } else {
@@ -224,7 +225,17 @@ async function clickSweep(view: string, budget = 220) {
   // findings were the same two controls reported once per view — not dead
   // buttons on the teacher's screens at all. Skip them by name, with the reason
   // recorded here, and keep the check live for everything else.
-  const OUT_OF_SCOPE_CONTROLS = /^(Send reset code|Re-check)$/i;
+  // Persona-switching controls deliberately replace the whole demo session.
+  // This sweep is auditing a TEACHER session, not the preview switcher itself;
+  // clicking one of these controls changed the acting user mid-sweep and then
+  // produced false “teacher view not found” reports for the next route. The
+  // dedicated profile audit verifies that preview flow separately.
+  const OUT_OF_SCOPE_CONTROLS =
+    /^(Send reset code|Re-check|Switch to .+ (role|persona)|Preview .+ persona)$/i;
+  // A refresh can legitimately re-fetch identical data. It remains covered for
+  // exceptions/console errors, but unlike a navigation or modal action it is
+  // not required to alter the rendered DOM when the server state is unchanged.
+  const DOM_OPTIONAL_ACTIONS = /^Refresh status$/i;
 
   // The Navbar's home/logo control ("Go to Teacher Faculty Portal" and its
   // per-role siblings) calls setCurrentView(roleHomeView). When the view under
@@ -239,13 +250,24 @@ async function clickSweep(view: string, budget = 220) {
   const homeTitleHere =
     view === homeViewForRole(AUDIT_ROLE) ? roleHomeTitle[AUDIT_ROLE] : null;
 
+  // The shell is persistent and has its own dedicated inventory/navigation
+  // coverage below (2.4/2.5). Re-clicking every navbar/sidebar control for
+  // every content screen both bloated this run past its 15-minute budget and
+  // let a demo persona preview replace the teacher under audit. Sweep only the
+  // current view's <main>; dialogs opened by those controls are still checked.
+  const viewRoot = document.querySelector('main') || document;
+
   let guard = 0;
   while (guard++ < budget) {
-    const btns = Array.from(document.querySelectorAll('button')).filter((b) => {
+    const btns = Array.from(viewRoot.querySelectorAll('button')).filter((b) => {
       if ((b as HTMLButtonElement).disabled) return false;
       const nm = (b.getAttribute('aria-label') || b.getAttribute('title') || b.textContent?.trim() || '').trim();
       if (OUT_OF_SCOPE_CONTROLS.test(nm)) return false;
       if (homeTitleHere && nm === homeTitleHere) return false; // already home
+      // Re-clicking an active tab/filter is supposed to be idempotent. The
+      // inactive peers still receive coverage below, and their aria state is
+      // included in domFingerprint(), so a real state transition is observed.
+      if (b.getAttribute('aria-pressed') === 'true' || b.getAttribute('aria-current') === 'page') return false;
       return true;
     });
     const next = btns.find((b) => {
@@ -279,7 +301,7 @@ async function clickSweep(view: string, budget = 220) {
       if (/not wrapped in act|The current testing environment|Not implemented: (navigation|window\.scrollTo)|Error: Could not parse CSS|downloadable font/i.test(e.message)) continue;
       record({ severity: 'major', area: 'console-error', view, title: `Console error after clicking "${key}"`, detail: e.message, evidence: `${view}/${e.action}` });
     }
-    if (before === after) noopButtons.push(key);
+    if (before === after && !DOM_OPTIONAL_ACTIONS.test(key)) noopButtons.push(key);
 
     // Whatever the click OPENED is part of the screen under test — inventory it
     // (the marketplace "+ Add New Resource" form, ProfileModal, role sheet…).

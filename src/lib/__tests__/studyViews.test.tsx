@@ -369,6 +369,14 @@ describe('ForumView', () => {
     expect(study.registerThreadView).toHaveBeenCalledWith('th1');
   });
 
+  it('opens the empty-forum CTA in a named modal composer', () => {
+    render(<ForumView />);
+    fireEvent.click(screen.getByRole('button', { name: /Start the first thread/i }));
+    const dialog = screen.getByRole('dialog', { name: 'Start a discussion' });
+    expect(dialog).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Close' })).toBeTruthy();
+  });
+
   it('validates a new question before calling the store', () => {
     render(<ForumView />);
     fireEvent.click(screen.getByRole('button', { name: /New discussion/i }));

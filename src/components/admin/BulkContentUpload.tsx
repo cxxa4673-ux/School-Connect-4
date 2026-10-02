@@ -49,6 +49,11 @@ export const BulkContentUpload: React.FC = () => {
   const localMode = getStorageMode() !== 'supabase';
 
   const [tab, setTab] = useState<'questions' | 'material'>('questions');
+  const [downloadNotice, setDownloadNotice] = useState<string | null>(null);
+  const downloadTemplate = (name: string, content: string, type: string, label: string) => {
+    download(name, content, type);
+    setDownloadNotice(`${label} download started. If your browser blocks downloads, allow downloads for this site and try again.`);
+  };
 
   // ---- questions
   const [exam, setExam] = useState<string>(currentExam || availableExams[0] || 'JEE Main');
@@ -185,14 +190,19 @@ export const BulkContentUpload: React.FC = () => {
           <span className="hidden sm:inline text-[11px] font-medium text-slate-400">questions (CSV / JSON) · study material (Markdown / text / JSON)</span>
         </h3>
         <div className="flex items-center gap-1 bg-slate-800/80 border border-slate-700 rounded-lg p-1">
-          <Button variant="ghost" type="button" onClick={() => setTab('questions')} className={`px-2.5 py-1 rounded-md text-[11px] font-bold transition ${tab === 'questions' ? 'bg-cyan-600 text-white' : 'text-slate-400 hover:text-slate-200'}`} stateful>
+          <Button variant="ghost" type="button" aria-pressed={tab === 'questions'} onClick={() => setTab('questions')} className={`px-2.5 py-1 rounded-md text-[11px] font-bold transition ${tab === 'questions' ? 'bg-cyan-600 text-white' : 'text-slate-400 hover:text-slate-200'}`} stateful>
             <FileSpreadsheet className="w-3 h-3 inline mr-1" /> Questions
           </Button>
-          <Button variant="ghost" type="button" onClick={() => setTab('material')} className={`px-2.5 py-1 rounded-md text-[11px] font-bold transition ${tab === 'material' ? 'bg-cyan-600 text-white' : 'text-slate-400 hover:text-slate-200'}`} stateful>
+          <Button variant="ghost" type="button" aria-pressed={tab === 'material'} onClick={() => setTab('material')} className={`px-2.5 py-1 rounded-md text-[11px] font-bold transition ${tab === 'material' ? 'bg-cyan-600 text-white' : 'text-slate-400 hover:text-slate-200'}`} stateful>
             <BookOpen className="w-3 h-3 inline mr-1" /> Study material
           </Button>
         </div>
       </div>
+      {downloadNotice && (
+        <p role="status" className="text-[11px] text-emerald-200">
+          {downloadNotice}
+        </p>
+      )}
 
       {tab === 'questions' && (
         <div className="space-y-3" data-testid="bulk-question-upload">
@@ -235,7 +245,7 @@ export const BulkContentUpload: React.FC = () => {
                 onChange={(e) => void onQuestionFile(e.target.files?.[0] || null)}
               />
             </label>
-            <Button variant="ghost" type="button" onClick={() => download('school-connect-questions-template.csv', QUESTION_CSV_TEMPLATE, 'text/csv')} className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-bold">
+            <Button variant="ghost" type="button" onClick={() => downloadTemplate('school-connect-questions-template.csv', QUESTION_CSV_TEMPLATE, 'text/csv', 'CSV template')} className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-bold">
               <Download className="w-3.5 h-3.5" /> CSV template
             </Button>
             {fileName && <span className="text-[11px] text-slate-400 font-mono truncate max-w-[220px]">{fileName}</span>}
@@ -337,7 +347,7 @@ export const BulkContentUpload: React.FC = () => {
                 onChange={(e) => void onMaterialFile(e.target.files?.[0] || null)}
               />
             </label>
-            <Button variant="ghost" type="button" onClick={() => download('school-connect-notes-template.md', NOTES_MARKDOWN_TEMPLATE, 'text/markdown')} className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-bold">
+            <Button variant="ghost" type="button" onClick={() => downloadTemplate('school-connect-notes-template.md', NOTES_MARKDOWN_TEMPLATE, 'text/markdown', 'Markdown template')} className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-bold">
               <Download className="w-3.5 h-3.5" /> Markdown template
             </Button>
             {matFileName && <span className="text-[11px] text-slate-400 font-mono truncate max-w-[220px]">{matFileName}</span>}
