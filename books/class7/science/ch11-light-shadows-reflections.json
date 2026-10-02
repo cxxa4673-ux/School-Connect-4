@@ -15,6 +15,185 @@
    "text": "Roshni seedhi chalti hai - chhaya aur pratibimb bana deti hai!"
   },
   {
+   "type": "h2",
+   "text": "1. Prakash ka seedha chalna",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Prakash seedhi line me chalta hai - isi liye hum dekh sakte hain aur chhaya banti hai. Jab koi cheez prakash ke raste me aati hai to uske peeche ka hissa ujla nahi hota - wahan chhaya (shadow) ban jaati hai. Chhaya har cheez ke peeche banti hai jahan prakash pahunch nahi paata.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Matlab"
+   ],
+   "rows": [
+    [
+     "Prakash (light)",
+     "jo cheezein dekhne me madad kare"
+    ],
+    [
+     "Chhaya (shadow)",
+     "prakash na pahunchne ka gehra hissa"
+    ],
+    [
+     "Parchhaai (umbra)",
+     "chhaya ka sabse gehra hissa"
+    ],
+    [
+     "Aadhi-chhaya (penumbra)",
+     "chhaya ka halka kinara"
+    ],
+    [
+     "Pradip (source)",
+     "prakash dene wali cheez - suraj, bulb"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Chhaya ka size aur rang",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Chhaya ka aakaar object ke aakaar par nirbhar karta hai. Object source ke paas ho to chhaya badi banti hai; door ho to chhoti. Bees (pin-hole) camera me chhaya ulti banti hai - kyunki prakash seedha chal kar cross karta hai. Chhaya ka rang hamesha gehra (kaala/grey) hota hai - cheez ka rang nahi.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Stithi",
+    "Chhaya"
+   ],
+   "rows": [
+    [
+     "Object source ke paas",
+     "badi aur dhundhli"
+    ],
+    [
+     "Object door",
+     "chhoti aur gehra"
+    ],
+    [
+     "Do roshni source",
+     "do chhayaayein"
+    ],
+    [
+     "Pin-hole camera",
+     "ulti chhaya"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Pratibimb (reflection)",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Jab prakash sheeshe ya chamakdar saah par padta hai to wapas laut aata hai - ise pratibimb (reflection) kehte hain. Sheeshe me hum apna ulta (left-right badal) roop dekhte hain. Samtal sheeshe me aap aur pratibimb barabar door hote hain.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Chamakdar cheezein (chammach, chaab, saaf paani, chashma) bhi reflection karti hain. Isi reflection se periscope, kaleidoscope, aur ghar ke sheeshe kaam karte hain. Phoolon ke rang bhi reflection se hi dikhte hain - laal phool laal roshni ko reflect karta hai.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Dopahar me chhaya chhoti aur shaam ko lambi kyun hoti hai?",
+     ""
+    ],
+    [
+     "(1) Dopahar me suraj seedha oopar hota hai - isliye chhaya seedhi neeche aur chhoti banti hai.",
+     ""
+    ],
+    [
+     "(2) Shaam ko suraj jhuk jaata hai - prakash tirchhaa aata hai.",
+     ""
+    ],
+    [
+     "(3) Tirchhe prakash se chhaya lambi khinchi jaati hai.",
+     ""
+    ],
+    [
+     "(4) Ant me likho: suraj ki oonchai aur chhaya ki lambai ka seedha rishta hai - yahi gnomon ghadi ka siddhant hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: chhaya ka rang \"cheez ka rang\" samajhna. Chhaya hamesha gehra hota hai - laal gubbare ki chhaya bhi kaali. Aur ek galti: sooraj ko seedha dekhna - aankh kharab ho sakti hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: chhaya banne ke liye roshni ki zaroorat hai - andhere me koi chhaya nahi hoti. Aur chhaya se hum samay bhi bata sakte the - purane log isi tarah \"ghadi\" banate the."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Chhaya kya hai?   (Uttar: Woh gehra hissa jahan prakash pahunch nahi paata.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Prakash kaise chalta hai?   (Uttar: Seedhi line me.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Chhaya ka khilauna",
+   "text": "Ek torch aur apna haath lekar deewar par chhaya banao. Haath aage-peeche karke dekho: chhaya kab badi aur kab chhoti hoti hai. Natija likho.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Roshni seedhi rekha me chalti hai (rectilinear propagation) - isliye chhaya banti hai.",
+    "Chhaya ke prakar: sanku-chhaya (umbra, bilkul kaali) aur upachhaya (penumbra, halki).",
+    "Pratibimb (reflection) ke niyam: aapatti kona = paravartan kona; aapatti kiran, paravartan kiran aur abhilamb ek hi tal me hote hain.",
+    "Samtal darpan (plane mirror) me pratibimb seedha, barabar aur paschim-rasta (lateral inversion) hota hai.",
+    "Gol darpan: avatal (concave) - andar dhansaa hua; uttal (convex) - bahar ubhaa hua. Avatal darpan bada aur asli pratibimb bana sakta hai.",
+    "Safed roshni 7 rangon se banti hai - prism se alag dikhte hain; rainbow isi ka udaharan hai."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -35,14 +214,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Roshni seedhi rekha me chalti hai (rectilinear propagation) - isliye chhaya banti hai."
-  },
-  {
-   "type": "p",
-   "text": "Chhaya ke prakar: sanku-chhaya (umbra, bilkul kaali) aur upachhaya (penumbra, halki)."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -61,22 +232,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Pratibimb (reflection) ke niyam: aapatti kona = paravartan kona; aapatti kiran, paravartan kiran aur abhilamb ek hi tal me hote hain."
-  },
-  {
-   "type": "p",
-   "text": "Samtal darpan (plane mirror) me pratibimb seedha, barabar aur paschim-rasta (lateral inversion) hota hai."
-  },
-  {
-   "type": "p",
-   "text": "Gol darpan: avatal (concave) - andar dhansaa hua; uttal (convex) - bahar ubhaa hua. Avatal darpan bada aur asli pratibimb bana sakta hai."
-  },
-  {
-   "type": "p",
-   "text": "Safed roshni 7 rangon se banti hai - prism se alag dikhte hain; rainbow isi ka udaharan hai."
   },
   {
    "type": "diagram",
@@ -168,6 +323,68 @@
        "a": "Torch paas laane par chhaya badi, door le jaane par chhoti."
       }
      ]
+    },
+    {
+     "name": "Aage ke prashn (jawab ke saath)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Chhaya kaise banti hai?",
+       "a": "Jab koi cheez prakash ke raste me aa jaati hai - peeche ka hissa gehra ho jaata hai."
+      },
+      {
+       "q": "Chhaya ka rang kaisa hota hai?",
+       "a": "Hamesha gehra - kaala/grey."
+      },
+      {
+       "q": "Beees camera me chhaya ulti kyun?",
+       "a": "Kyunki prakash seedha chal kar upar-neeche cross karta hai."
+      },
+      {
+       "q": "Soorya ka chhaya dopahar me chhoti kyun?",
+       "a": "Suraj seedha oopar hota hai - prakash seedha padta hai."
+      },
+      {
+       "q": "Reflection kya hai?",
+       "a": "Prakash ka chamakdar saah se wapas lautna - sheeshe me pratibimb."
+      },
+      {
+       "q": "Sheeshe me apna roop kaisa dikhta hai?",
+       "a": "Ulta - left-right badal jaata hai."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas: roshni ke khel",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Periscope kya kaam karta hai?",
+       "a": "Sheeshe ke reflection se door ki cheez dekhna."
+      },
+      {
+       "q": "Safed cheez roshni ka kya karti hai?",
+       "a": "Poora reflect karti hai - isliye chamakdar lagti hai."
+      },
+      {
+       "q": "Kaali cheez roshni ka kya karti hai?",
+       "a": "Sokh leti hai - isliye kaali dikhti hai aur garam hoti hai."
+      },
+      {
+       "q": "Ek line likho: chhaya se kya pata chalta hai?",
+       "a": "Cheez ka aakaar, source ki disha aur samay."
+      },
+      {
+       "q": "Do cheezein likho jo reflection karti hain.",
+       "a": "Sheesha aur saaf paani (ya chammach)."
+      },
+      {
+       "q": "Sooraj ko seedha kyun nahi dekhna chahiye?",
+       "a": "Tez roshni aankh ke retina ko nuksaan pahuncha sakti hai."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -177,5 +394,15 @@
    "title": "Yaad rakho",
    "text": "Roshni seedhi chalti hai - isi se chhaya aur pratibimb bante hain."
   }
- ]
+ ],
+ "deep_points": [
+  "Roshni seedhi rekha me chalti hai (rectilinear propagation) - isliye chhaya banti hai.",
+  "Chhaya ke prakar: sanku-chhaya (umbra, bilkul kaali) aur upachhaya (penumbra, halki).",
+  "Pratibimb (reflection) ke niyam: aapatti kona = paravartan kona; aapatti kiran, paravartan kiran aur abhilamb ek hi tal me hote hain.",
+  "Samtal darpan (plane mirror) me pratibimb seedha, barabar aur paschim-rasta (lateral inversion) hota hai.",
+  "Gol darpan: avatal (concave) - andar dhansaa hua; uttal (convex) - bahar ubhaa hua. Avatal darpan bada aur asli pratibimb bana sakta hai.",
+  "Safed roshni 7 rangon se banti hai - prism se alag dikhte hain; rainbow isi ka udaharan hai."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

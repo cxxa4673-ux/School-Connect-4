@@ -15,6 +15,175 @@
    "text": "Bade hone ka samay - sharir aur mann dono badalte hain!"
   },
   {
+   "type": "h2",
+   "text": "1. Adolescence kya hai?",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Bachpan aur javani ke beech ke samay ko adolescence (kishoravastha) kehte hain - lgbhag 10 se 19 saal. Is samay shareer tezi se badhta hai, awaz badalti hai, chehre par roayen aate hain, mann me naye vichaar aate hain. Ye badlav hormons (shareer ke ras) ke karan hote hain.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Balavastha (puberty) me ladke-ladkiyon me alag-alag badlav aate hain. Yahi kishor (teenager) banne ka samay hai - isme koi sharm ki baat nahi; har insaan is daur se guzarta hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Badlav",
+    "Ladkiyon me",
+    "Ladkon me"
+   ],
+   "rows": [
+    [
+     "Lambai",
+     "tez badhti hai",
+     "tez badhti hai"
+    ],
+    [
+     "Awaaz",
+     "halki badalti hai",
+     "bhaari aur gehari hoti hai"
+    ],
+    [
+     "Shareer ka dhaal",
+     "kamar-kulin badhti hai",
+     "kandhe chaudhe hote hain"
+    ],
+    [
+     "Roayen",
+     "sharm ke sthaanon par",
+     "chehra, jangha, baghal me"
+    ],
+    [
+     "Pasina/danne",
+     "badh jaate hain",
+     "badh jaate hain"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Mann ka badlav aur bhaavnaayein",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Is umar me mann bhi badalta hai - khushi-gussa-dar udaasi jaldi aate-jaate hain. Dostee aham hoti jaati hai, apni pehchaan ke sawaal aate hain. Ye sab swabhavik hai. Achhi aadat - vyayam, neend, khel, kala - is daur ko aasan bana deti hai.",
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Safai aur swasthya",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Pasina badhne se shareer ki safai zaroori ho jaati hai: roz nahana, saaf kapde, daant saaf, antim sthaanon ki safai, aur ladkiyon ko maasik dharm ke samay saaf-safai aur aaram. Har din poshak-khana aur 7-8 ghante neend zaroori hai - kam neend se chehre par dane aur thakan badhti hai.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Adolescence me dhyaan rakhne wali baatein: nasha (tambaku, gutkha, sharab) se door rehna, saheli/dost ke dabaav me galat kaam nahi karna, aur kisi bhi sawaal par maa-paapa ya teacher se khul kar baat karna.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Adolescence me \"hormons\" ka kya kaam hai?",
+     ""
+    ],
+    [
+     "(1) Hormons shareer me bante hain aur badlav ka signal dete hain.",
+     ""
+    ],
+    [
+     "(2) Ladkiyon me oestrogen aur progesterone, ladkon me testosterone.",
+     ""
+    ],
+    [
+     "(3) Ye lambai, avaaz, roayen aur prjanan taantra ko chalu karte hain.",
+     ""
+    ],
+    [
+     "(4) Mann par bhi asar daalte hain - mood badalna.",
+     ""
+    ],
+    [
+     "(5) Ant me likho: isliye ye samay badlav ka natural samay hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: is daur ke badlav ko lekar sharm ya mazak banana. Har bachche ka samay alag hota hai - koi jaldi badhta hai, koi dheere. Yahi swabhavik hai, isliye kisi ka mazak nahi banana."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: 10-19 saal ko WHO kishoravastha maanta hai. Is umar me poshak-khana aur neend haddi-dimag ke vikas ke liye sabse zaroori hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Adolescence ka samay kitna hota hai?   (Uttar: Lgbhag 10 se 19 saal.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Ladkon me kaunsa hormon mukhya hai?   (Uttar: Testosterone.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Mera badlav chart",
+   "text": "Ek page par likho: pichle do saal me tumme kya-kya badlav aaye (lambai, swaad, pasand, dostee). Ant me likho: kaunsi aadat tumhe is samay sabse zyada madad kar rahi hai.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Adolescence wo samay hai jab bachpan se yuvaavastha ki taraf badhte hain - lagbhag 10 se 19 saal.",
+    "Is samay lambai tezi se badhti hai, awaaz badalti hai, aur sharir naye tarike se badalna shuru karta hai.",
+    "Ladkiyon me lagbhag 10-12 saal aur ladkon me 12-14 saal ki umar me ye badlav dikhne lagte hain - par har bachche ka samay alag hota hai.",
+    "Is samay poshan aur safai bahut zaroori hai: santulit khana, 8 ghante neend, roz nahi-na, aur saaf sharir.",
+    "Mann bhi badalta hai - mood badalna, doston ka asar, nayi cheezein seekhne ka mann. Bade se baat karna chahiye.",
+    "Nasha (tambaku, guthka, alcohol) sharir ko bahut nuksan pahunchata hai - isse door raho.",
+    "Is samay hormones kaam karte hain - ye sharir ke control aur growth ke rasayanik sandesh hain."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -35,18 +204,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Adolescence wo samay hai jab bachpan se yuvaavastha ki taraf badhte hain - lagbhag 10 se 19 saal."
-  },
-  {
-   "type": "p",
-   "text": "Is samay lambai tezi se badhti hai, awaaz badalti hai, aur sharir naye tarike se badalna shuru karta hai."
-  },
-  {
-   "type": "p",
-   "text": "Ladkiyon me lagbhag 10-12 saal aur ladkon me 12-14 saal ki umar me ye badlav dikhne lagte hain - par har bachche ka samay alag hota hai."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -61,22 +218,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Is samay poshan aur safai bahut zaroori hai: santulit khana, 8 ghante neend, roz nahi-na, aur saaf sharir."
-  },
-  {
-   "type": "p",
-   "text": "Mann bhi badalta hai - mood badalna, doston ka asar, nayi cheezein seekhne ka mann. Bade se baat karna chahiye."
-  },
-  {
-   "type": "p",
-   "text": "Nasha (tambaku, guthka, alcohol) sharir ko bahut nuksan pahunchata hai - isse door raho."
-  },
-  {
-   "type": "p",
-   "text": "Is samay hormones kaam karte hain - ye sharir ke control aur growth ke rasayanik sandesh hain."
   },
   {
    "type": "table",
@@ -193,6 +334,68 @@
        "a": "Apne shabdon me likho: Adolescence wo samay hai jab bachpan se yuvaavastha ki taraf badhte hain - lagbhag 10 se 19 saal. Is samay lambai tezi se badhti hai, awaaz badalti hai, aur sharir naye tarike se badalna shuru karta hai."
       }
      ]
+    },
+    {
+     "name": "Aage ke prashn (jawab ke saath)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Adolescence kya hai?",
+       "a": "Bachpan aur javani ke beech ka samay - 10 se 19 saal."
+      },
+      {
+       "q": "Badlav kiske karan hote hain?",
+       "a": "Hormons ke karan."
+      },
+      {
+       "q": "Ladkiyon me ek badlav likho.",
+       "a": "Kamar-kulin ka badhna / maasik dharm shuru hona."
+      },
+      {
+       "q": "Ladkon me ek badlav likho.",
+       "a": "Awaaz gehari hona / chehre par roayen aana."
+      },
+      {
+       "q": "Is samay safai kyun zaroori hai?",
+       "a": "Pasina aur daane badhne se infection aur badbu se bachne ke liye."
+      },
+      {
+       "q": "Nasha se door rehna kyun zaroori hai?",
+       "a": "Isse shareer-dimag kharab hote hain aur padhai-rishite bigadte hain."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas: mann aur aadat",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Mood badalna is umar me kyun hota hai?",
+       "a": "Hormons aur naye anubhavon ke karan - swabhavik hai."
+      },
+      {
+       "q": "Kam neend ka kya asar hota hai?",
+       "a": "Thakan, chidchidapan aur chehre par dane."
+      },
+      {
+       "q": "Kis se baat karni chahiye agar kuch samajh na aaye?",
+       "a": "Maa-paapa, teacher ya doctor se."
+      },
+      {
+       "q": "Ek line likho: is umar ki sabse badi taakat?",
+       "a": "Naye kaam seekhne ki tez shakti aur bhaavna."
+      },
+      {
+       "q": "Vyayam ka kya fayda?",
+       "a": "Mann shaant, shareer majboot aur neend achhi."
+      },
+      {
+       "q": "Dost galat kaam ke liye kahein to?",
+       "a": "Saaf manaa karo - achha dost kabhi galat kaam nahi kehta."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -202,5 +405,16 @@
    "title": "Yaad rakho",
    "text": "Bade hona normal hai - safai, poshan aur aaram ka dhyaan rakho."
   }
- ]
+ ],
+ "deep_points": [
+  "Adolescence wo samay hai jab bachpan se yuvaavastha ki taraf badhte hain - lagbhag 10 se 19 saal.",
+  "Is samay lambai tezi se badhti hai, awaaz badalti hai, aur sharir naye tarike se badalna shuru karta hai.",
+  "Ladkiyon me lagbhag 10-12 saal aur ladkon me 12-14 saal ki umar me ye badlav dikhne lagte hain - par har bachche ka samay alag hota hai.",
+  "Is samay poshan aur safai bahut zaroori hai: santulit khana, 8 ghante neend, roz nahi-na, aur saaf sharir.",
+  "Mann bhi badalta hai - mood badalna, doston ka asar, nayi cheezein seekhne ka mann. Bade se baat karna chahiye.",
+  "Nasha (tambaku, guthka, alcohol) sharir ko bahut nuksan pahunchata hai - isse door raho.",
+  "Is samay hormones kaam karte hain - ye sharir ke control aur growth ke rasayanik sandesh hain."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

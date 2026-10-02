@@ -15,6 +15,168 @@
    "text": "Vigyan rukta nahi - roz naye sawaal, naye jawaab!"
   },
   {
+   "type": "h2",
+   "text": "1. Science ek tarika hai, sirf kitaab nahi",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Science ka matlab hai duniya ko samajhne ka tarika - dekhna, sawaal poochhna, sochna, prayog karna aur natija likhna. Isi kram ko \"scientific method\" kehte hain. Jo aaj sach maana jaata hai, kal naye prayog usse badal sakte hain - isi liye science kabhi rukti nahi.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kadam",
+    "Kya karte hain",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Nirikshan",
+     "dhyan se dekhna aur likhna",
+     "paudhe ka din-bhar suraj ki taraf mudna"
+    ],
+    [
+     "Sawaal",
+     "kyun/how poochhna",
+     "paudha suraj ki taraf kyun mudta hai?"
+    ],
+    [
+     "Anuman (hypothesis)",
+     "ek samajh banana",
+     "roshni ki taraf badhta hai"
+    ],
+    [
+     "Prayog",
+     "jaanch karna",
+     "ek paudhe ko andhere me rakho"
+    ],
+    [
+     "Natija",
+     "dekhe hue ko likhna",
+     "andhere me paudha nahi muda -> roshni ka asar"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Scientific method - ek asli udaharan",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Maanao tumne dekha ki chai ki patti garm paani me jaldi rang chhodti hai. (1) Sawaal: garmi ka asar kya hai? (2) Hypothesis: garm paani me rang jaldi nikalta hai. (3) Prayog: teen glass lo - ek thanda, ek normal, ek garm. Teenon me barabar patti aur barabar samay. (4) Natija: garm paani ka rang sabse gehra. (5) Niskarsh: garmi se rang jaldi nikalta hai.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Dhyan do: prayog me sirf ek cheez badalni chahiye (yahan paani ka taapman), baaki sab (pati ki maatra, samay, glass) wahi rehna chahiye. Aise prayog ko \"controlled experiment\" kehte hain.",
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Science roz-marra me",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Subah ka alarm, mobile ki battery, doctor ka injection, bijli ka meter, kheti ki khad, mausam ki bhabhkhawal - sab science hai. Insaan ne science se dawa, machine, sadak, internet aur aakash-yatra tak ki hai. Par science ke saath zimmedari bhi chahiye - plastic, pradushan aur land ka galat use hamare hi banaye hue hain.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Ek \"controlled experiment\" ka udaharan likho jisme tum batao konsi cheez badal rahi hai aur konsi same hai.",
+     ""
+    ],
+    [
+     "(1) Sawaal: kaagaz ka tukda kitni jaldi geela hota hai - chashni me ya saade paani me?",
+     ""
+    ],
+    [
+     "(2) Badalti cheez: drav (paani/ chashni).",
+     ""
+    ],
+    [
+     "(3) Same cheezein: kaagaz ke tukde ka size, taapman aur samay.",
+     ""
+    ],
+    [
+     "(4) Natija: jo jaldi geela hota hai wo likho.",
+     ""
+    ],
+    [
+     "(5) Ant me likho: ek-ek cheez badalne se hi saaf natija milta hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: ek saath do cheezein badal dena (paani garm bhi karna aur namak bhi daalna) - phir pata nahi chalta kaunsi cheez ne asar kiya. Isi liye ek baar me ek hi cheez badlo."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: science me \"mujhe lagta hai\" kaafi nahi - \"prayog se pata chala\" chahiye. Sabse badhiya scientist wah hai jo apni hi baat ko galat sabit karne ki koshish karta hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Scientific method ke pachh kadam likho.   (Uttar: Nirikshan, sawaal, anuman, prayog, natija.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Controlled experiment me kitni cheezein badalti hain?   (Uttar: Ek.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Meri jaanch",
+   "text": "Apne ghar me ek chhota experiment socho (jaise: gud ka paani me ghulne ka samay, ya bulb kitni der me garam hota hai). 5 line me likho - sawaal, anuman, saman, prayog, natija.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Vigyan ek tarika hai sochne ka: dekho, sawaal karo, parkho aur seekho.",
+    "Purane vaigyanikon ne jo kaha, aaj ke vaigyanik use aage badhate hain - kabhi sudharate bhi hain.",
+    "Scientific method ke kadam: prashna, parikalpana (hypothesis), prayog, data, nishkarsh.",
+    "Vigyan ke kaee kshetra hain: bhautiki, rasayan, jeev-vigyan, khagol aur paryavaran vigyan.",
+    "Bharat ke vaigyanik - C.V. Raman (Raman effect), Homi Bhabha (nuclear), Janaki Ammal (botany) - sabne duniya ko badla."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -31,14 +193,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Vigyan ek tarika hai sochne ka: dekho, sawaal karo, parkho aur seekho."
-  },
-  {
-   "type": "p",
-   "text": "Purane vaigyanikon ne jo kaha, aaj ke vaigyanik use aage badhate hain - kabhi sudharate bhi hain."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -53,18 +207,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Scientific method ke kadam: prashna, parikalpana (hypothesis), prayog, data, nishkarsh."
-  },
-  {
-   "type": "p",
-   "text": "Vigyan ke kaee kshetra hain: bhautiki, rasayan, jeev-vigyan, khagol aur paryavaran vigyan."
-  },
-  {
-   "type": "p",
-   "text": "Bharat ke vaigyanik - C.V. Raman (Raman effect), Homi Bhabha (nuclear), Janaki Ammal (botany) - sabne duniya ko badla."
   },
   {
    "type": "bullets",
@@ -161,6 +303,68 @@
        "a": "Apne shabdon me likho: Vigyan ek tarika hai sochne ka: dekho, sawaal karo, parkho aur seekho. Purane vaigyanikon ne jo kaha, aaj ke vaigyanik use aage badhate hain - kabhi sudharate bhi hain."
       }
      ]
+    },
+    {
+     "name": "Aage ke prashn (jawab ke saath)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Scientific method kya hai?",
+       "a": "Dekhne-sawaal-jaanch-likhne ka tarika jisse hum sach tak pahuchte hain."
+      },
+      {
+       "q": "Hypothesis kya hota hai?",
+       "a": "Ek samajh/andaaza jo prayog se jaanchta hai."
+      },
+      {
+       "q": "Prayog me saman cheezein kyun rakhni chahiye?",
+       "a": "Taaki pata chale asar kis cheez ka tha."
+      },
+      {
+       "q": "Science kabhi ruk-ti kyun nahi?",
+       "a": "Kyunki naye prayog purane vichaar badalte rehte hain."
+      },
+      {
+       "q": "Ek line likho: science ka fayda?",
+       "a": "Dawa, machine, bijli aur jaankari se zindagi aasan aur surakshit banti hai."
+      },
+      {
+       "q": "Natija kaise likhna chahiye?",
+       "a": "Jo dekha wahi saaf-shaf likhna - apni pasand ka nahi."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas: roshni ke saath",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Nirikshan aur natija me farak likho.",
+       "a": "Nirikshan me dekte hain; natija me likhte hain ki kya nikla."
+      },
+      {
+       "q": "Ek sawaal likho jo tum science se poochhna chahoge.",
+       "a": "Jaise \"barish ka paani meetha kyun hota hai?\""
+      },
+      {
+       "q": "Science padhne se kya aadat banti hai?",
+       "a": "Sawaal poochhna aur saboot maangna."
+      },
+      {
+       "q": "Ek line likho: andha vishwas aur science me farak?",
+       "a": "Andha vishwas bina jaanch maanta hai; science jaanch kar maanta hai."
+      },
+      {
+       "q": "Aaj ka ek invention likho jise tum sabse zaroori maante ho.",
+       "a": "Bijli, dawa, mobile, ya safai ka system - koi bhi, karan ke saath."
+      },
+      {
+       "q": "Scientist ka kya kaam hota hai?",
+       "a": "Sawaal poochhna, prayog karna aur sach batana."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -170,5 +374,14 @@
    "title": "Yaad rakho",
    "text": "Vigyan sawaalon se aage badhta hai - poochhna band mat karo."
   }
- ]
+ ],
+ "deep_points": [
+  "Vigyan ek tarika hai sochne ka: dekho, sawaal karo, parkho aur seekho.",
+  "Purane vaigyanikon ne jo kaha, aaj ke vaigyanik use aage badhate hain - kabhi sudharate bhi hain.",
+  "Scientific method ke kadam: prashna, parikalpana (hypothesis), prayog, data, nishkarsh.",
+  "Vigyan ke kaee kshetra hain: bhautiki, rasayan, jeev-vigyan, khagol aur paryavaran vigyan.",
+  "Bharat ke vaigyanik - C.V. Raman (Raman effect), Homi Bhabha (nuclear), Janaki Ammal (botany) - sabne duniya ko badla."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

@@ -15,6 +15,163 @@
    "text": "Khaana, saans aur khun ka safar - jaanwar kaise zinda rehta hai!"
   },
   {
+   "type": "h2",
+   "text": "1. Jeevan-kriyaayein kya hain?",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Jeevit jeevon me kuch zaroori kaam hamesha chalte rehte hain - khana lena (nutrition), saans lena (respiration), khoon-pahunchana (transport), kachra bahar karna (excretion) aur badhna. Inhe jeevan-kriyaayein kehte hain. Inke bina jeevan nahi chalta.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kriya",
+    "Kaam",
+    "Ang (janvar me)"
+   ],
+   "rows": [
+    [
+     "Poshan (nutrition)",
+     "khana pachana aur urja lena",
+     "muh, aamashay, aant"
+    ],
+    [
+     "Shwasan (respiration)",
+     "oxygen lena, CO2 chhodna",
+     "naak, phuffus, seetis"
+    ],
+    [
+     "Parivahan",
+     "khana-oxygen shareer tak",
+     "hriday, khoon-naali"
+    ],
+    [
+     "Utsarjan",
+     "kachra bahar",
+     "gurda, paseena, peshab"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Khana aur pachan",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Janvar apna khana alag-alag tarikon se lete hain - kuch sirf ghaas (herbivore: gaay, bakri), kuch sirf gosht (carnivore: sher, kutta-billi), kuch dono (omnivore: insaan, suar). Khana muh se pachne ki nali me jaata hai, jahan enzymes usse todte hain aur chhote-bade chhote hisse khoon me mil jaate hain.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Insaan ke pachan taantr ka safar: muh (laar) -> anna-nali (food pipe) -> aamashay (pet - acid) -> chhoti aant (pachan + sokhan) -> badi aant (paani sokhan) -> gut. Iske saath jigar, pittashay (pancreas) aur pitt-nikaas jugaade hote hain.",
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Shwasan aur hriday",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Saans lene par oxygen phuffus me jaati hai aur wahin se khoon me - phir poore shareer me. Shwasan do prakar ka: aerobic (oxygen ke saath - zyada urja) aur anaerobic (bina oxygen - kam urja, daudne me musal me dard isi se). Hriday ek pump hai jo khoon ko poore shareer me bhejta hai - din-raat bina rukhe.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Daurna shuru karne par saans tez kyun ho jaati hai?",
+     ""
+    ],
+    [
+     "(1) Musal ko tez kaam ke liye zyada urja chahiye.",
+     ""
+    ],
+    [
+     "(2) Urja ke liye zyada oxygen aur glucose chahiye.",
+     ""
+    ],
+    [
+     "(3) Isliye saans tezi se - zyada oxygen lene ke liye.",
+     ""
+    ],
+    [
+     "(4) Aur hriday tez dhadakta hai - khoon tezi se pahunchane ke liye.",
+     ""
+    ],
+    [
+     "(5) Ant me likho: yahi kaaran hai ki vyayam ke baad saans phoolti hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: saans lene aur shwasan (cellular respiration) ko ek samajhna. Saans ek bahari kaam hai, asli shwasan cells me hota hai jahan glucose + oxygen se urja banti hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: amlaashay (stomach) me hydrochloric acid hota hai - jo khana todta hai aur keetanu maarta hai. Insaan ki chhoti aant lgbhag 6-7 metre lambi hoti hai - pachan ka mukhya adda."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Jeevan-kriyaayein ke chaar naam likho.   (Uttar: Poshan, shwasan, parivahan, utsarjan (aur prajanan).)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Herbivore, carnivore aur omnivore ka ek-ek udaharan do.   (Uttar: Gaay, sher, insaan.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Pachan ka safar",
+   "text": "Ek kaagaz par khane ka rasta banao: muh se gut tak. Har ang ke saamne likho uska kaam. Ant me likho: kaunsa ang sabse zaroori lagta hai.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Pachan (digestion): khana mooh se pet tak jaata hai, wahan ras usse todte hain aur poshan khoon me jaata hai.",
+    "Shwasan (respiration): oxygen lekar carbon dioxide chhodna. Kuch jaanwar phephde se saans lete hain (insaan, machhli - gills se), kuch twacha se.",
+    "Rakt-pravaah (circulation): dil khoon pump karta hai. Insaan me chaar-kakshiya (4-chambered) dil hota hai.",
+    "Utsejan (excretion): gurda khoon saaf karta hai aur peshab banata hai. Pasina bhi ek tarika hai.",
+    "Jaanwar me poshan ke prakar: shakahari, mansahari, sarvahari aur parjeevi (parasite)."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -35,14 +192,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Pachan (digestion): khana mooh se pet tak jaata hai, wahan ras usse todte hain aur poshan khoon me jaata hai."
-  },
-  {
-   "type": "p",
-   "text": "Shwasan (respiration): oxygen lekar carbon dioxide chhodna. Kuch jaanwar phephde se saans lete hain (insaan, machhli - gills se), kuch twacha se."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -57,18 +206,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Rakt-pravaah (circulation): dil khoon pump karta hai. Insaan me chaar-kakshiya (4-chambered) dil hota hai."
-  },
-  {
-   "type": "p",
-   "text": "Utsejan (excretion): gurda khoon saaf karta hai aur peshab banata hai. Pasina bhi ek tarika hai."
-  },
-  {
-   "type": "p",
-   "text": "Jaanwar me poshan ke prakar: shakahari, mansahari, sarvahari aur parjeevi (parasite)."
   },
   {
    "type": "table",
@@ -190,6 +327,68 @@
        "a": "Muh -> food pipe -> pet -> ant -> gurda."
       }
      ]
+    },
+    {
+     "name": "Aage ke prashn (jawab ke saath)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Jeevan-kriyaayein kya hain?",
+       "a": "Woh zaroori kaam jo jeev sada karte hain - poshan, shwasan, parivahan, utsarjan."
+      },
+      {
+       "q": "Pachan kya hai?",
+       "a": "Khane ka chhote hisson me toot kar khoon me milna."
+      },
+      {
+       "q": "Shwasan ke liye kaunsi gas zaroori hai?",
+       "a": "Oxygen - aur CO2 bahar nikalti hai."
+      },
+      {
+       "q": "Hriday ka kya kaam hai?",
+       "a": "Poore shareer me khoon pump karna."
+      },
+      {
+       "q": "Utsarjan ka ek ang aur uska kaam likho.",
+       "a": "Gurda - khoon se kachra chhaan kar peshab banana."
+      },
+      {
+       "q": "Aerobic aur anaerobic shwasan me farak likho.",
+       "a": "Aerobic oxygen ke saath (zyada urja); anaerobic bina oxygen (kam urja)."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas: ang aur kaam",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Muh me laar ka kya kaam hai?",
+       "a": "Khana geela aur naram karna - pachan shuru karna."
+      },
+      {
+       "q": "Pet me acid kyun hota hai?",
+       "a": "Khana todne aur keetanu maarne ke liye."
+      },
+      {
+       "q": "Chhoti aant ka mukhya kaam?",
+       "a": "Pachan poora karna aur poshak sokhana."
+      },
+      {
+       "q": "Badi aant kya karti hai?",
+       "a": "Paani sokhti hai - kachra taiyar karti hai."
+      },
+      {
+       "q": "Ek line likho: khoon ka kaam?",
+       "a": "Khana-oxygen pahunchana aur kachra le jaana."
+      },
+      {
+       "q": "Jaanvaron me poshan ke do prakar likho.",
+       "a": "Shakahari (herbivore) aur mansahari (carnivore) - aur sarvahari (omnivore)."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -199,5 +398,14 @@
    "title": "Yaad rakho",
    "text": "Sehat ke liye khana achhe se chabao aur saans khul kar lo."
   }
- ]
+ ],
+ "deep_points": [
+  "Pachan (digestion): khana mooh se pet tak jaata hai, wahan ras usse todte hain aur poshan khoon me jaata hai.",
+  "Shwasan (respiration): oxygen lekar carbon dioxide chhodna. Kuch jaanwar phephde se saans lete hain (insaan, machhli - gills se), kuch twacha se.",
+  "Rakt-pravaah (circulation): dil khoon pump karta hai. Insaan me chaar-kakshiya (4-chambered) dil hota hai.",
+  "Utsejan (excretion): gurda khoon saaf karta hai aur peshab banata hai. Pasina bhi ek tarika hai.",
+  "Jaanwar me poshan ke prakar: shakahari, mansahari, sarvahari aur parjeevi (parasite)."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

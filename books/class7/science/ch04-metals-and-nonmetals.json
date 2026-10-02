@@ -15,6 +15,200 @@
    "text": "Loha mazboot, sulphur naram - dhaatu aur adhaatu ki duniya!"
   },
   {
+   "type": "h2",
+   "text": "1. Dhaatu aur adhaatu ki pehchaan",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Duniya ke sau se zyada tattva hain, unhe do bade hisson me baant sakte hain: dhaatu (metals) aur adhaatu (non-metals). Dhaatu chamakdar (shiny), kadiya (hard) hoti hain aur chot se ? chadar (sheet) ya taar (wire) ban jaati hain. Adhaatu aam taur par chamakdar nahi, narm ya bhaurbhuri hoti hain aur bijli nahi guzaarti.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Gun",
+    "Dhaatu",
+    "Adhaatu"
+   ],
+   "rows": [
+    [
+     "Chamak",
+     "chamakdar (shiny)",
+     "chamak bhuri/halka"
+    ],
+    [
+     "Kadha/",
+     "kadi",
+     "naram/ bhaurbhuri"
+    ],
+    [
+     "Taar/Sheet",
+     "ban jaate hain",
+     "toot jaate hain"
+    ],
+    [
+     "Bijli",
+     "achhi chalak (conductor)",
+     "insulator (graphite?)"
+    ],
+    [
+     "Sanget",
+     "bajte hain (ghanti)",
+     "nahi bajte (sulphur)"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Acid-base test ke saath dhaatu",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Dhaatu acid se mil kar gas banati hain - ye hydrogen gas hoti hai jo jalte mombatti se \"pop\" ki aawaz karti hai. Metro me acid daalne par zinc ki chloride banti hai. Adhaatu aam taur par acid se aise react nahi karti.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Dhaatu aur oxygen mil kar \"oxide\" banate hain - jaise loha me jang (rust) - ye loha ka oxide hai. Aise metal oxide aam taur par base hote hain; adhaatu ke oxide (jaise carbon dioxide) acid hote hain - isliye CO2 paani me daalne par amla banata hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Padarth",
+    "Kaam",
+    "Pehchaan"
+   ],
+   "rows": [
+    [
+     "Loha (iron)",
+     "ghar, pul, machine",
+     "jang lagta hai - nami se"
+    ],
+    [
+     "Aluminium",
+     "bartan, foil, khidki",
+     "halka hai - hawa me nahi jangta"
+    ],
+    [
+     "Copper",
+     "taar, bartan",
+     "brown-red rang"
+    ],
+    [
+     "Sona (gold)",
+     "gehne",
+     "kabhi jang nahi lagta - mehnga"
+    ],
+    [
+     "Chandi (silver)",
+     "gehne, samaan",
+     "safed chamak"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Milaap (alloys)",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Do ya zyada dhaatu milaakar \"alloy\" banate hain - jaise loha + carbon = steel (majboot), copper + zinc = brass (peela), copper + tin = bronze, aur loha + carbon + nichrome = stainless steel (jang nahi lagta). Alloy se dhaatu ke gun behtar ho jaate hain.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Loha, copper aur sona - teeno dhaatu hain, phir bhi sona gehne me kyun use hota hai?",
+     ""
+    ],
+    [
+     "(1) Sona bahut kam react karta hai - hawa-paani se mil kar kharab nahi hota.",
+     ""
+    ],
+    [
+     "(2) Isliye wo sadiyon tak chamakta rehta hai (jang nahi lagta).",
+     ""
+    ],
+    [
+     "(3) Loha nami me jaldi jang lagata hai; copper par hari parat (verdigris) aa jaati hai.",
+     ""
+    ],
+    [
+     "(4) Ant me likho: isliye sona mehnga bhi hai aur gehne ke liye behtar.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: sone ko \"dhaatu nahi\" samajhna ya graphite (pencil ka black) ko dhaatu kehna. Graphite ek adhaatu hai par bijli guzaarti hai - yahi sabse bada exception hai, ise yaad rakho."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: mercury ek aisi dhaatu hai jo kamre ke taapman par drav (liquid) rehti hai - thermometer me isi ki istemal hoti thi."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Dhaatu ke do gun likho.   (Uttar: Chamakdar aur taar/sheet ban jaati hai (aur bijli guzaarti hai).)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Jang kis dhaatu par lagta hai?   (Uttar: Loha - hawa aur nami ke saath mil kar loha ka oxide banta hai.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Ghar ke dhaatu-nonmetal",
+   "text": "Ghar se 10 cheezein chuno (chaab, taar, khidki, bartan, pencil, mombatti) aur table banao: naam | dhaatu/ adhaatu | kyun laga.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Dhaatu (metals) ke gun: chamakdar, taar kheenche jaa sake (ductile), chadar ban sake (malleable), achhe conductor, khatakti awaaz.",
+    "Adhaatu (non-metals) ke gun: chamak kam, bhaurbhur (brittle), kharab conductor - jaise sulphur, carbon, oxygen.",
+    "Har dhaatu ka apna ghatnaank (melting point) hota hai - mercury kamre ke taapman par bhi drav rehta hai.",
+    "Dhaatu aur adhaatu ke mishran ko mishradhatu (alloy) kehte hain - peetal (copper + zinc), kansa (copper + tin).",
+    "Dhaatuon ka istemaal: bijli ke taar (copper), bartan (aluminium), zevraat (sona). Adhaatuon ka istemaal: oxygen (saans), carbon (pencil), chlorine (paani saaf)."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -35,14 +229,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Dhaatu (metals) ke gun: chamakdar, taar kheenche jaa sake (ductile), chadar ban sake (malleable), achhe conductor, khatakti awaaz."
-  },
-  {
-   "type": "p",
-   "text": "Adhaatu (non-metals) ke gun: chamak kam, bhaurbhur (brittle), kharab conductor - jaise sulphur, carbon, oxygen."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -57,18 +243,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Har dhaatu ka apna ghatnaank (melting point) hota hai - mercury kamre ke taapman par bhi drav rehta hai."
-  },
-  {
-   "type": "p",
-   "text": "Dhaatu aur adhaatu ke mishran ko mishradhatu (alloy) kehte hain - peetal (copper + zinc), kansa (copper + tin)."
-  },
-  {
-   "type": "p",
-   "text": "Dhaatuon ka istemaal: bijli ke taar (copper), bartan (aluminium), zevraat (sona). Adhaatuon ka istemaal: oxygen (saans), carbon (pencil), chlorine (paani saaf)."
   },
   {
    "type": "table",
@@ -190,6 +364,68 @@
        "a": "Apne shabdon me likho: Dhaatu (metals) ke gun: chamakdar, taar kheenche jaa sake (ductile), chadar ban sake (malleable), achhe conductor, khatakti awaaz. Adhaatu (non-metals) ke gun: chamak kam, bhaurbhur (brittle), kharab conductor - jaise sulphur, carbon, oxygen."
       }
      ]
+    },
+    {
+     "name": "Aage ke prashn (jawab ke saath)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Dhaatu ke chaar gun likho.",
+       "a": "Chamakdar, kadi, taar/sheet banane wale, bijli ka conductor."
+      },
+      {
+       "q": "Adhaatu ke do udaharan do.",
+       "a": "Sulphur aur carbon (ya oxygen, chlorine)."
+      },
+      {
+       "q": "Jang kya hai?",
+       "a": "Loha par hawa-paani se bana loha ka oxide - laal-bhoora parat."
+      },
+      {
+       "q": "Alloy kya hai? Do udaharan do.",
+       "a": "Do ya zyada dhaatu ka mel; steel, brass, bronze."
+      },
+      {
+       "q": "Dhaatu acid se mil kar kaunsi gas deti hai?",
+       "a": "Hydrogen gas - jalti mombatti se \"pop\" aawaz."
+      },
+      {
+       "q": "Khana pakane ke bartan dhaatu ke kyun hote hain?",
+       "a": "Kyunki dhaatu garmi achhe se le jaati hai."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas: gun pehchano",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Sona kis liye mashhoor hai?",
+       "a": "Kabhi jang nahi lagta - chamak bani rehti hai."
+      },
+      {
+       "q": "Enamel ya paint loha par kyun lagate hain?",
+       "a": "Hawa-paani se rok kar jang rokne ke liye."
+      },
+      {
+       "q": "Ek dhaatu jo hawa me halki hai?",
+       "a": "Aluminium."
+      },
+      {
+       "q": "Ek adhaatu jo bijli guzaarta hai?",
+       "a": "Graphite (pencil me)."
+      },
+      {
+       "q": "Ek line likho: khanan (mining) kya hai?",
+       "a": "Zameen se dhaatu-koyla nikalne ka kaam."
+      },
+      {
+       "q": "Bartan dhone ke baad sukhane ka fayda?",
+       "a": "Paani se bachav - jang aur kharabi kam."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -199,5 +435,14 @@
    "title": "Yaad rakho",
    "text": "Dhaatu mazboot, adhaatu halka - dono ka apna kaam hai."
   }
- ]
+ ],
+ "deep_points": [
+  "Dhaatu (metals) ke gun: chamakdar, taar kheenche jaa sake (ductile), chadar ban sake (malleable), achhe conductor, khatakti awaaz.",
+  "Adhaatu (non-metals) ke gun: chamak kam, bhaurbhur (brittle), kharab conductor - jaise sulphur, carbon, oxygen.",
+  "Har dhaatu ka apna ghatnaank (melting point) hota hai - mercury kamre ke taapman par bhi drav rehta hai.",
+  "Dhaatu aur adhaatu ke mishran ko mishradhatu (alloy) kehte hain - peetal (copper + zinc), kansa (copper + tin).",
+  "Dhaatuon ka istemaal: bijli ke taar (copper), bartan (aluminium), zevraat (sona). Adhaatuon ka istemaal: oxygen (saans), carbon (pencil), chlorine (paani saaf)."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

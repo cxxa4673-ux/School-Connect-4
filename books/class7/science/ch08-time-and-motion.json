@@ -15,6 +15,197 @@
    "text": "Ghadi ka tik-tik aur gaadi ki chaal - samay aur gati!"
   },
   {
+   "type": "h2",
+   "text": "1. Samay aur motion",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Samay (time) batata hai ki ek ghatna kitni der chali. Motion ka matlab hai jagah badalna - jab koi cheez ek jagah se doosri jagah jaati hai. Har motion ke saath samay jura hota hai. Isi liye gaadi ki gati (speed) naapne ke liye doori aur samay dono chahiye.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Matlab",
+    "Formula"
+   ],
+   "rows": [
+    [
+     "Gati (speed)",
+     "kitni doori ek samay me",
+     "speed = doori / samay"
+    ],
+    [
+     "Doori (distance)",
+     "chali gayi duri",
+     "distance = speed x time"
+    ],
+    [
+     "Samay (time)",
+     "kitni der lagi",
+     "time = doori / speed"
+    ],
+    [
+     "Average speed",
+     "kul doori / kul samay",
+     "dono ka anupat"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Gati ke prakar",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Gati kai prakar ki hoti hai: ek samaan gati (constant speed - koi badlav nahi), badalti gati (speeding up/down), aur ghoomna (circular - pankha, wheel). Kabhi-kabhi kisi cheez ki doori zero hoti hai par uska samay laga hota hai - jaise ghar se school jaana aur wapas aana.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Aur ek zaroori baat: motion \"kiske saapeksh\" dekhi ja rahi hai. Train me baitha aadmi doosre yatrion ke saapeksh ruka hai, par zameen ke saapeksh chal raha hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Gati ka prakar",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Sama-dhaar (uniform)",
+     "train ka ek hi raftaar se chalna"
+    ],
+    [
+     "Badalti dhaar",
+     "bus ka rukna-chalna"
+    ],
+    [
+     "Ghoomti",
+     "pankha, chamakte sitare"
+    ],
+    [
+     "Aaya-paya (periodic)",
+     "jhoola, pasina chhodta"
+    ],
+    [
+     "Zigzag",
+     "bhaagti billi, basketball"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Ugh-ghadi aur samay ki ikaiyan",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Pehle log suraj, chhaya (gnomon) aur paani/ret ki ghadiyon se samay dekhte the. Aaj ghadi ake second, minute, hour me naapti hai. Samay ki ikaiyan: 1 minute = 60 second, 1 hour = 60 minute, 1 din = 24 ghante, 1 saal = 365 din (leap year 366).",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Ek bus 15 minute me 9 km chalti hai. Uski average speed km/h me kitni hogi?",
+     ""
+    ],
+    [
+     "(1) Samay = 15 minute = 15/60 ghanta = 0.25 ghanta.",
+     ""
+    ],
+    [
+     "(2) Doori = 9 km.",
+     ""
+    ],
+    [
+     "(3) Speed = doori / samay = 9 / 0.25.",
+     ""
+    ],
+    [
+     "(4) 9 / 0.25 = 36.",
+     ""
+    ],
+    [
+     "(5) Ant me likho: bus ki average speed 36 km/h hai.",
+     ""
+    ],
+    [
+     "(6) Yaad rakho: unit sahi badlo, warna javab galat aata hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: minute ko ghante me badle bina formula lagana - isse javab 100 gunaa bada aa jaata hai. Hamesha pehle samay ko ghanta (ya speed ko m/minute) me badlo, phir hisaab karo."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: distance-time graph me seedhi line uniform speed dikhati hai, aur jhuki/ tedi line badalti speed. Graph padhna science me bahut kaam aata hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Speed ka formula likho.   (Uttar: Speed = doori / samay.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "1 ghante me kitne second hote hain?   (Uttar: 3600 second.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Meri gati",
+   "text": "Apne ghar se school ki doori aur lagne wala samay likho. Phir apni walking speed nikaalo (m/min aur km/h me). Ant me likho: agar tum tez chalo to kitna samay lagega.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Purane log samay naapne ke liye sooraj, chhaya, paani-ghadi (water clock) aur ret-ghadi ka istemaal karte the.",
+    "Aaj pendulum clock, quartz clock aur atomic clock use hoti hain - atomic clock sabse sashakt (accurate) hai.",
+    "Gati (motion) me doori aur samay ka rishta hota hai: chaal (speed) = doori / samay.",
+    "Uniform motion me chaal barabar rehti hai; non-uniform me badalti hai.",
+    "Doori ke grap (distance-time graph) se chaal nikal sakte hain - tez gaadi ki grap tezi se upar jaati hai."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -35,14 +226,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Purane log samay naapne ke liye sooraj, chhaya, paani-ghadi (water clock) aur ret-ghadi ka istemaal karte the."
-  },
-  {
-   "type": "p",
-   "text": "Aaj pendulum clock, quartz clock aur atomic clock use hoti hain - atomic clock sabse sashakt (accurate) hai."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -57,18 +240,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Gati (motion) me doori aur samay ka rishta hota hai: chaal (speed) = doori / samay."
-  },
-  {
-   "type": "p",
-   "text": "Uniform motion me chaal barabar rehti hai; non-uniform me badalti hai."
-  },
-  {
-   "type": "p",
-   "text": "Doori ke grap (distance-time graph) se chaal nikal sakte hain - tez gaadi ki grap tezi se upar jaati hai."
   },
   {
    "type": "table",
@@ -180,6 +351,68 @@
        "a": "45 km/h = 12.5 m/s."
       }
      ]
+    },
+    {
+     "name": "Aage ke prashn (jawab ke saath)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Speed kya hai?",
+       "a": "Ek samay me tay ki gayi doori - doori/samay."
+      },
+      {
+       "q": "Uniform gati ka udaharan do.",
+       "a": "Train ka ek hi raftaar se chalna."
+      },
+      {
+       "q": "Circular motion ka udaharan do.",
+       "a": "Pankhe ke blades ka ghoomna."
+      },
+      {
+       "q": "1 din me kitne ghante hote hain?",
+       "a": "24 ghante."
+      },
+      {
+       "q": "Aaya-paya motion kya hai?",
+       "a": "Baar-baar ek hi rasta par aana-jaana - jaise jhoola."
+      },
+      {
+       "q": "Samay naapne ke purane do tarike likho.",
+       "a": "Suraj ki chhaya (gnomon) aur jal/ret ghadi."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas: hisaab karo",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ek cycle 2 ghante me 20 km chali. Speed?",
+       "a": "10 km/h."
+      },
+      {
+       "q": "60 km/h par 3 ghante me kitni doori?",
+       "a": "180 km."
+      },
+      {
+       "q": "100 m 20 second me daudi - speed?",
+       "a": "5 m/s."
+      },
+      {
+       "q": "Ek line likho: samay aur gati ka rishta?",
+       "a": "Doori tay karne me jitni tez gati, utna kam samay."
+      },
+      {
+       "q": "Ghadi ke 2 minute me kitne second?",
+       "a": "120 second."
+      },
+      {
+       "q": "Train 90 km/h par 30 minute me kitni doori?",
+       "a": "45 km."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -189,5 +422,14 @@
    "title": "Yaad rakho",
    "text": "Doori aur samay pata ho to chaal khud nikal aati hai."
   }
- ]
+ ],
+ "deep_points": [
+  "Purane log samay naapne ke liye sooraj, chhaya, paani-ghadi (water clock) aur ret-ghadi ka istemaal karte the.",
+  "Aaj pendulum clock, quartz clock aur atomic clock use hoti hain - atomic clock sabse sashakt (accurate) hai.",
+  "Gati (motion) me doori aur samay ka rishta hota hai: chaal (speed) = doori / samay.",
+  "Uniform motion me chaal barabar rehti hai; non-uniform me badalti hai.",
+  "Doori ke grap (distance-time graph) se chaal nikal sakte hain - tez gaadi ki grap tezi se upar jaati hai."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

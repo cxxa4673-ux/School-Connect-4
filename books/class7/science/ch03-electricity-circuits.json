@@ -15,6 +15,193 @@
    "text": "Bijli ka rasta - circuit banate hain!"
   },
   {
+   "type": "h2",
+   "text": "1. Circuit kya hai?",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Bijli ek jagah se doosri jagah taar ke andar bahti hai. Jab taar, battery, bulb aur switch milakar ek band ghera (loop) banate hain, use circuit kehte hain. Circuit band ho to bijli behti hai (bulb jalta hai), khula ho to nahi.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Hissa",
+    "Kaam"
+   ],
+   "rows": [
+    [
+     "Battery/cell",
+     "bijli ki shakti deti hai"
+    ],
+    [
+     "Taar (copper)",
+     "bijli ko le jaata hai"
+    ],
+    [
+     "Bulb",
+     "bijli ka asar dikhata hai - roshni"
+    ],
+    [
+     "Switch",
+     "circuit band/tod karta hai"
+    ],
+    [
+     "Fuse",
+     "zyada bijli se bachaata hai"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Change hona aur na hona",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Circuit me bijli ke \"behne\" ke liye sab hisse sahi tarah jude hone chahiye. Agar taar kahi se kati ho ya switch khula ho, to bijli nahi behti aur bulb nahi jalta. Isi liye ghar me bijli jane par pehle main switch check karte hain.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Battery ke do sire hote hain: dhan (+ve) aur rinn (-ve). Circuit me bijli dhan se rinn ki taraf bahti hai (asal me electrons rinn se dhan ki taraf). Bulb jal raha hai to circuit band hai - yahi pakka saboot hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Stithi",
+    "Bulb",
+    "Kyun"
+   ],
+   "rows": [
+    [
+     "Taar sahi se juda",
+     "jalta hai",
+     "circuit band hai - bijli beh rahi hai"
+    ],
+    [
+     "Switch khula",
+     "nahi jalta",
+     "circuit toota hua hai"
+    ],
+    [
+     "Taar katin",
+     "nahi jalta",
+     "loop pura nahi hai"
+    ],
+    [
+     "Battery ulta lagi",
+     "jalta hai (kuch me nahi)",
+     "circuit band hai, sirf dhaar ulta"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Suvidha aur suraksha",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Bijli hamare ghar, school, aspatal sab chalati hai - bulb, pankha, TV, fridge. Par usse suraksha zaroori hai: bhige haath se switch nahi chhuna, taar khatkhati (loose) na chhodna, ek socket me zyada plug nahi ghusaana, aur kharab taar bade ko dikhana.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Tumhari torch nahi jala rahi. Kya-kya karan ho sakte hain aur kaise pata karoge?",
+     ""
+    ],
+    [
+     "(1) Cell khatam: naya cell lagakar dekho.",
+     ""
+    ],
+    [
+     "(2) Cell ulti: sahi tarike se lagao (+ se +).",
+     ""
+    ],
+    [
+     "(3) Bulb dhila ya jal gaya: bulb ko ghumao, ya doosra bulb lagao.",
+     ""
+    ],
+    [
+     "(4) Connection ka dhila: taar bulb ke base se sahi lagao.",
+     ""
+    ],
+    [
+     "(5) Ant me likho: ek-ek karan badal kar hi pakka karo - kahin ek hi baar me sab na badlo.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: ghar ki mains bijli (socket) se apne haath se prayog karna. Ye bahut khatarnak hai - school me sirf battery/cell wale circuit se prayog karo. Aur ek galti: switch ON rakhte hue taar jodna."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: bijli ke achhe conductor (taar - copper, aluminium) aur badhe kharab conductor (rubber, wood, plastic) hote hain. Isliye taar ke oopar rubber/plastic chadha hota hai - usse current nahi lagti."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Circuit band hone ka kya matlab hai?   (Uttar: Bijli ka pura ghera poora hai - bijli beh rahi hai.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Bulb jal raha hai to kya nishkarsh nikalta hai?   (Uttar: Circuit band hai aur bijli beh rahi hai.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Circuit banao",
+   "text": "Ek cell, do taare, ek bulb aur switch lo (school kit se). Phir switch se circuit khol-band karke dekho. Ek table banao: switch OFF me bulb, switch ON me bulb - aur likho kyun.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Bijli ke liye cell (battery), taar, switch aur bulb chahiye - inhe jodne par bandh paripath (circuit) banta hai.",
+    "Paripath bandh ho to bijli behti hai; khula ho to nahi. Switch isi liye lagta hai.",
+    "Bijli ka behta hai - ise dhara (current) kehte hain. Cell ka dhan-atmak (+) aur rin-atmak (-) sira hota hai.",
+    "Bijli ke conductor: copper, aluminium - inme bijli behti hai. Insulator: plastic, lakdi - inme nahi behti (safety ke liye).",
+    "Ghar me sambandh (series) aur samantar (parallel) jod ka farak hota hai - ghar me parallel jod hota hai taaki ek kharab ho to doosra chale."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -35,14 +222,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Bijli ke liye cell (battery), taar, switch aur bulb chahiye - inhe jodne par bandh paripath (circuit) banta hai."
-  },
-  {
-   "type": "p",
-   "text": "Paripath bandh ho to bijli behti hai; khula ho to nahi. Switch isi liye lagta hai."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -57,18 +236,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Bijli ka behta hai - ise dhara (current) kehte hain. Cell ka dhan-atmak (+) aur rin-atmak (-) sira hota hai."
-  },
-  {
-   "type": "p",
-   "text": "Bijli ke conductor: copper, aluminium - inme bijli behti hai. Insulator: plastic, lakdi - inme nahi behti (safety ke liye)."
-  },
-  {
-   "type": "p",
-   "text": "Ghar me sambandh (series) aur samantar (parallel) jod ka farak hota hai - ghar me parallel jod hota hai taaki ek kharab ho to doosra chale."
   },
   {
    "type": "table",
@@ -184,6 +351,68 @@
        "a": "Bulb ka arth: bijli se roshni."
       }
      ]
+    },
+    {
+     "name": "Aage ke prashn (jawab ke saath)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Circuit kya hai?",
+       "a": "Taar-battery-bulb ka band ghera jisme bijli behti hai."
+      },
+      {
+       "q": "Circuit khula honay par bulb kyun nahi jalta?",
+       "a": "Kyunki bijli ka rasta poora nahi hota."
+      },
+      {
+       "q": "Battery ke do sire kaun-kaun?",
+       "a": "Dhan (+) aur rinn (-)."
+      },
+      {
+       "q": "Switch ka kaam kya hai?",
+       "a": "Circuit band/tod karna - bijli ko rokna ya chalana."
+      },
+      {
+       "q": "Bahut zyada bijli se bachane wala hissa kaunsa hai?",
+       "a": "Fuse."
+      },
+      {
+       "q": "Bijli suraksha ke do niyam likho.",
+       "a": "Bhige haath se switch na chhuna; khatkhati taar bade ko dikhana."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas: conductor aur insulator",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Do conductor likho.",
+       "a": "Copper aur aluminium (ya loha)."
+      },
+      {
+       "q": "Do insulator likho.",
+       "a": "Rubber aur plastic (ya lakdi, kaanch)."
+      },
+      {
+       "q": "Ek line likho: taar par plastic kyun hota hai?",
+       "a": "Taaki current humare haath na lage - suraksha."
+      },
+      {
+       "q": "Kya lakdi se bijli guzar sakti hai?",
+       "a": "Nahi - wo insulator hai (geela ho to khatra)."
+      },
+      {
+       "q": "Bijli bachane ke do tarika likho.",
+       "a": "Bina zaroorat light-fan band karna; LED bulb aur 5-star samaan use karna."
+      },
+      {
+       "q": "Ek line likho: bijli kahan-kahan se milti hai?",
+       "a": "Koyla, paani (dam), suraj (solar) aur hawa (windmill) se."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -193,5 +422,14 @@
    "title": "Yaad rakho",
    "text": "Bijli se khelo mat - taar, paani aur chhu na - ye khatarnak hai."
   }
- ]
+ ],
+ "deep_points": [
+  "Bijli ke liye cell (battery), taar, switch aur bulb chahiye - inhe jodne par bandh paripath (circuit) banta hai.",
+  "Paripath bandh ho to bijli behti hai; khula ho to nahi. Switch isi liye lagta hai.",
+  "Bijli ka behta hai - ise dhara (current) kehte hain. Cell ka dhan-atmak (+) aur rin-atmak (-) sira hota hai.",
+  "Bijli ke conductor: copper, aluminium - inme bijli behti hai. Insulator: plastic, lakdi - inme nahi behti (safety ke liye).",
+  "Ghar me sambandh (series) aur samantar (parallel) jod ka farak hota hai - ghar me parallel jod hota hai taaki ek kharab ho to doosra chale."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }
