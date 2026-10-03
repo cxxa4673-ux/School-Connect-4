@@ -11,12 +11,17 @@
  *   2. Our original NEET practice set `data/question-banks/sources/neet_original_bank.json`.
  *   3. (optional) the 64 community sample questions embedded in
  *      https://github.com/AkashPriyadarshii/neet-cbt (index.html, `BUILTIN_BANK`).
+ *   4. Dated NEET-UG previous-year papers imported by
+ *      `scripts/import-neet-pyq-paper.mjs` into
+ *      `data/question-banks/sources/neet_pyq_<date>_<sitting>.json`, plus our
+ *      corrections in the matching `*_patches.json`.
  *
  * Output (all in the exact shape of the `Question` / `Test` TypeScript interfaces
  * of src/types.ts, camelCase):
  *
  *   data/question-banks/jee-main-pyq.json   Question[]  (JEE Main PYQ + solutions)
  *   data/question-banks/neet.json           Question[]  (NEET practice questions)
+ *   data/question-banks/neet-pyq.json       Question[]  (dated NEET-UG previous-year papers)
  *   data/question-banks/tests.json          Test[]      (one 'PYQ Paper' per JEE shift + NEET practice tests)
  *   data/question-banks/manifest.json       counts, licences, exclusions, corrections
  *   data/question-banks/supabase/seed_question_banks.sql   INSERTs for the `tests` + `questions` tables
@@ -54,6 +59,8 @@ const LICENCE_EXAMOVEN =
   'ExamOven Non-Commercial licence (github.com/Samkarya/online-exam-questions) – free for personal/educational use, commercial use requires permission from ExamOven.';
 const LICENCE_NEET_CBT = 'MIT licence (github.com/AkashPriyadarshii/neet-cbt) – community sample, verify against NCERT.';
 const LICENCE_SC = 'School-Connect original content – free to use inside School-Connect.';
+const LICENCE_NEET_PYQ =
+  'Questions: NTA NEET-UG official papers (public examination documents). Text extraction + worked solutions: community repo credited in the source file (no licence published) – used with attribution for non-commercial educational use, removed on request.';
 
 // --------------------------------------------------------------------------- paper config
 const JEE_PAPERS = [
@@ -458,6 +465,136 @@ function buildNeetBank({ name, source, questions }, { idPrefix, shiftOrSet, year
   return { questions: out, test, report: { bank: name, source, total: questions.length, kept: out.length } };
 }
 
+// --------------------------------------------------------------------------- NEET PYQ (dated papers)
+/**
+ * Dated NEET-UG papers imported by scripts/import-neet-pyq-paper.mjs. Unlike the
+ * practice sets these carry a catalog sitting label ("2024-05-05 | NEET-UG |
+ * Main"), which opts every row into the stricter contract enforced by
+ * src/lib/neetPyqQuestionFormat.ts: real year, Physics/Chemistry/Biology,
+ * chapter + topic, four options, a verified key and a worked explanation.
+ */
+const NEET_PYQ_PAPERS = [
+  {
+    source: 'neet_pyq_2024_05_05_main.json',
+    patch: 'neet_pyq_2024_05_05_main_patches.json',
+    slug: '2024-05-05-main',
+    title: 'NEET UG 2024 – 5 May (Official PYQ)',
+  },
+];
+
+const SUBJECT_KEY = { Physics: 'phy', Chemistry: 'che', Biology: 'bio' };
+/** Same shape src/lib/neetPyqQuestionFormat.ts recognises. */
+const DATED_SITTING_RE = /^(\d{4})-\d{2}-\d{2} \| (?:NEET-UG|AIPMT) \| /;
+
+function buildNeetPyqPaper(cfg) {
+  const src = readJson(path.join(PATCH_DIR, cfg.source));
+  const patchFile = path.join(PATCH_DIR, cfg.patch || '');
+  const patch = cfg.patch && fs.existsSync(patchFile) ? readJson(patchFile) : {};
+  const report = {
+    paper: src.name,
+    paperId: src.paperId,
+    source: `${cfg.source} (${src.source?.extraction || 'imported'})`,
+    total: src.questions.length,
+    kept: 0,
+    corrections: [],
+    figures: [],
+  };
+  const questions = [];
+
+  for (const q of src.questions) {
+    const patchKey = `${q.paperSubject} ${q.n}`;
+    const p = patch[patchKey] || {};
+    if (p.exclude) {
+      report.corrections.push({ q: patchKey, excluded: p.exclude });
+      continue;
+    }
+    const fix = p.fix || {};
+    const letters = ['a', 'b', 'c', 'd'];
+    const rawOptions = q.opts.map((o, i) => fix.options?.[letters[i]] ?? o);
+    const correctOptionIndex = fix.correct_answer ? letterIndex(fix.correct_answer) : q.ans;
+    const key = SUBJECT_KEY[q.subject] || 'bio';
+
+    const question = {
+      id: `neet-ug-${cfg.slug}-${key}-${String(q.n).padStart(3, '0')}`,
+      testId: `pyq-neet-ug-${cfg.slug}`,
+      subject: q.subject,
+      chapter: canonicalChapter(p.chapter || q.chapter),
+      topic: p.topic || q.topic || q.chapter,
+      examType: 'NEET UG',
+      year: src.year,
+      // The dated catalog label — do not shorten it, the PYQ validator parses it.
+      shiftOrSet: src.shiftOrSet,
+      questionText: cleanText(fix.question_text ?? q.q).text,
+      questionType: 'single_correct',
+      options: rawOptions.map((o) => cleanText(o).text),
+      correctOptionIndex,
+      explanation: cleanText(p.explanation || q.expl || '').text,
+      difficulty: normaliseDifficulty(p.difficulty || q.difficulty),
+      tags: [
+        'PYQ',
+        `NEET UG ${src.year}`,
+        q.section ? `${q.section} (${q.paperSubject})` : q.paperSubject,
+        `Source: NTA ${src.historicalExam} ${src.year} official paper (${src.examDate})`,
+        'Extraction + solutions: community repo, attribution / non-commercial',
+        ...(q.figureDescribed ? ['Figure described in text'] : []),
+        ...(p.tags || []).map((t) => PATCH_TAGS[t] || t),
+      ],
+      authorName: 'School-Connect PYQ Bank',
+    };
+    validateQuestion(question, `${src.paperId} ${patchKey}`);
+    // The dated-PYQ contract itself (src/lib/neetPyqQuestionFormat.ts) is
+    // re-checked against the generated file by
+    // src/lib/__tests__/neetPyqBankData.test.ts — that test imports the real
+    // validator, so this build stays dependency-free without the rules drifting.
+    // Here we only guard the two things the generator could get wrong.
+    if (!DATED_SITTING_RE.test(question.shiftOrSet)) {
+      problems.push(`${src.paperId} ${patchKey}: shiftOrSet "${question.shiftOrSet}" is not a dated NEET sitting label`);
+    }
+    if (Number(question.year) !== Number(String(src.shiftOrSet).slice(0, 4))) {
+      problems.push(`${src.paperId} ${patchKey}: year ${question.year} does not match the sitting label`);
+    }
+    if (q.figureDescribed) report.figures.push(patchKey);
+    if (p.tags?.length || fix.question_text || fix.options || fix.correct_answer) {
+      report.corrections.push({
+        q: patchKey,
+        tags: p.tags || [],
+        keyChanged: fix.correct_answer ? `${letters[q.ans]}→${fix.correct_answer}` : undefined,
+      });
+    }
+    questions.push(question);
+  }
+  report.kept = questions.length;
+
+  const test = {
+    id: `pyq-neet-ug-${cfg.slug}`,
+    title: cfg.title,
+    durationMinutes: 200,
+    totalMarks: questions.length * 4,
+    targetExam: 'NEET UG',
+    testType: 'PYQ Paper',
+    seriesTitle: 'NEET UG Previous Year Papers',
+    subject: 'All',
+    year: src.year,
+    questions,
+    instructions: [
+      `Official ${src.historicalExam} ${src.year} paper – ${src.sitting} sitting (${src.examDate}). ${questions.length} questions: Physics, Chemistry, Botany and Zoology.`,
+      'All questions are single-correct MCQs. Marking: +4 correct, −1 wrong, 0 unattempted.',
+      'Duration: 3 hours 20 minutes. You may move between subjects freely.',
+      'Figure-based questions carry the figure described in words — the original diagrams are not reproduced here.',
+      'Questions belong to the NTA; solutions are community-sourced and verified by School-Connect spot-checks. Report any key you disagree with.',
+    ],
+    authorName: 'School-Connect PYQ Bank',
+    isPublic: true,
+    difficulty: 'Moderate',
+    marksPerQuestion: 4,
+    negativeMarks: 1,
+    attemptsCount: 0,
+    avgScore: 0,
+    createdAt: new Date().toISOString(),
+  };
+  return { questions, test, report };
+}
+
 /** Extract `const BUILTIN_BANK = {...};` from neet-cbt/index.html without executing the page. */
 function loadNeetCbtBank(dir) {
   const html = fs.readFileSync(path.join(dir, 'index.html'), 'utf8');
@@ -554,7 +691,7 @@ function main() {
   fs.mkdirSync(path.join(OUT_DIR, 'supabase'), { recursive: true });
 
   const jee = JEE_PAPERS.map(buildJeePaper);
-  const jeeQuestions = jee.flatMap((p) => p.questions);
+  let jeeQuestions = jee.flatMap((p) => p.questions);
 
   const neetOriginal = buildNeetBank(readJson(path.join(PATCH_DIR, 'neet_original_bank.json')), {
     idPrefix: 'neet-sc',
@@ -569,6 +706,13 @@ function main() {
       'Written by the School-Connect team; verify facts against the latest NCERT edition before official use.',
     ],
   });
+
+  const neetPyq = NEET_PYQ_PAPERS.filter((cfg) => {
+    const exists = fs.existsSync(path.join(PATCH_DIR, cfg.source));
+    if (!exists) console.warn(`NEET PYQ source missing, skipping: sources/${cfg.source} (run scripts/import-neet-pyq-paper.mjs)`);
+    return exists;
+  }).map(buildNeetPyqPaper);
+  let neetPyqQuestions = neetPyq.flatMap((p) => p.questions);
 
   let neetCbt = null;
   if (fs.existsSync(path.join(NEET_CBT_DIR, 'index.html'))) {
@@ -596,8 +740,14 @@ function main() {
     process.exit(2);
   }
 
-  const neetQuestions = [...neetOriginal.questions, ...(neetCbt ? neetCbt.questions : [])];
-  const tests = [...jee.map((p) => p.test), neetOriginal.test, ...(neetCbt ? [neetCbt.test] : [])];
+  let neetQuestions = [...neetOriginal.questions, ...(neetCbt ? neetCbt.questions : [])];
+  const tests = [
+    ...jee.map((p) => p.test),
+    ...neetPyq.map((p) => p.test),
+    neetOriginal.test,
+    ...(neetCbt ? [neetCbt.test] : []),
+  ];
+
 
   const write = (name, data) => {
     const p = path.join(OUT_DIR, name);
@@ -605,8 +755,47 @@ function main() {
     console.log(`wrote ${path.relative(REPO_ROOT, p)} (${(fs.statSync(p).size / 1024).toFixed(0)} KB)`);
   };
 
+  /**
+   * `jee-main-pyq.json` / `neet.json` are the CANONICAL question files: after
+   * this generator first produced them, the structured solutions (`### Concept`
+   * → `### Solution` → `**Final answer:**`, scripts/solutions/*) and a batch of
+   * chapter fixes were written into them in place — that is the workflow
+   * data/question-banks/README.md documents. A naive rebuild would silently
+   * throw all of that away (and break
+   * src/lib/__tests__/questionBankSolutions.test.ts), so questions that already
+   * exist are carried forward verbatim and only genuinely new ids come from the
+   * raw sources. Pass --reset-solutions for a clean rebuild from the sources.
+   */
+  const carryForward = (name, generated) => {
+    const file = path.join(OUT_DIR, name);
+    if (args.includes('--reset-solutions') || !fs.existsSync(file)) return generated;
+    const committed = new Map(readJson(file).map((q) => [q.id, q]));
+    let kept = 0;
+    const merged = generated.map((q) => {
+      const prev = committed.get(q.id);
+      if (!prev) return q;
+      kept += 1;
+      // keep the generator's linkage fields, keep the committed content
+      return { ...q, ...prev, id: q.id, testId: q.testId };
+    });
+    const added = merged.length - kept;
+    console.log(
+      `${name}: kept ${kept} committed question(s) (solutions/chapter fixes preserved), ${added} new from sources` +
+        (added || kept ? ' — use --reset-solutions to rebuild them from the raw sources' : ''),
+    );
+    return merged;
+  };
+
+  jeeQuestions = carryForward('jee-main-pyq.json', jeeQuestions);
+  neetQuestions = carryForward('neet.json', neetQuestions);
+  neetPyqQuestions = carryForward('neet-pyq.json', neetPyqQuestions);
+  // tests embed the question objects by reference — re-point them at the merged ones
+  const mergedById = new Map([...jeeQuestions, ...neetQuestions, ...neetPyqQuestions].map((q) => [q.id, q]));
+  for (const t of tests) t.questions = t.questions.map((q) => mergedById.get(q.id) ?? q);
+
   write('jee-main-pyq.json', jeeQuestions);
   write('neet.json', neetQuestions);
+  if (neetPyqQuestions.length) write('neet-pyq.json', neetPyqQuestions);
   write('tests.json', tests);
   write('supabase/seed_question_banks.sql', buildSql(tests, []));
 
@@ -642,6 +831,18 @@ function main() {
         LICENCE_EXAMOVEN,
         jeeTests.filter((t) => t.year === 2026),
       ),
+      ...(neetPyq.length
+        ? [
+            bankOf(
+              'neet-ug-pyq',
+              `NEET UG PYQ – ${neetPyq.map((p) => `${p.test.year} ${p.report.paper.split('|')[2]?.trim() || ''}`.trim()).join(', ')}`,
+              'NEET UG',
+              'Official NEET-UG previous-year papers (NTA), chapter- and topic-tagged, with worked solutions. Figure-based questions carry the figure described in words.',
+              LICENCE_NEET_PYQ,
+              neetPyq.map((p) => p.test),
+            ),
+          ]
+        : []),
       bankOf(
         'neet-ug-practice',
         'NEET UG Practice – NCERT sets',
@@ -661,21 +862,37 @@ function main() {
     files: {
       'jee-main-pyq.json': { questions: jeeQuestions.length, bySubject: count(jeeQuestions, 'subject'), byPaper: count(jeeQuestions, 'shiftOrSet'), byDifficulty: count(jeeQuestions, 'difficulty'), numerical: jeeQuestions.filter((q) => q.questionType === 'numerical').length },
       'neet.json': { questions: neetQuestions.length, bySubject: count(neetQuestions, 'subject'), bySet: count(neetQuestions, 'shiftOrSet'), byDifficulty: count(neetQuestions, 'difficulty') },
+      ...(neetPyqQuestions.length
+        ? {
+            'neet-pyq.json': {
+              questions: neetPyqQuestions.length,
+              bySubject: count(neetPyqQuestions, 'subject'),
+              byPaper: count(neetPyqQuestions, 'shiftOrSet'),
+              figureDescribed: neetPyqQuestions.filter((q) => q.tags.includes('Figure described in text')).length,
+              note: 'Dated NEET-UG papers; every row satisfies the stricter PYQ contract in src/lib/neetPyqQuestionFormat.ts.',
+            },
+          }
+        : {}),
       'tests.json': { tests: tests.length, ids: tests.map((t) => t.id) },
       'supabase/seed_question_banks.sql': { rows: { tests: tests.length, questions: tests.reduce((n, t) => n + t.questions.length, 0) } },
-      'install-bundle.json': { banks: ['jee-main-pyq-2025', 'jee-main-pyq-2026', 'neet-ug-practice'], note: 'Consumed by the in-app "Question banks" installer (src/server/questionBanks.ts).' },
+      'install-bundle.json': { banks: ['jee-main-pyq-2025', 'jee-main-pyq-2026', ...(neetPyq.length ? ['neet-ug-pyq'] : []), 'neet-ug-practice'], note: 'Consumed by the in-app "Question banks" installer (src/server/questionBanks.ts).' },
     },
     licences: {
       'JEE Main PYQ (questions)': LICENCE_EXAMOVEN,
       'JEE Main 2025 solutions + corrections': LICENCE_SC,
       'NEET School-Connect set': LICENCE_SC,
       'NEET community sample set': LICENCE_NEET_CBT,
+      ...(neetPyq.length ? { 'NEET UG previous-year papers': LICENCE_NEET_PYQ } : {}),
     },
     papers: jee.map((p) => p.report),
+    neetPyqPapers: neetPyq.map((p) => p.report),
     neet: [neetOriginal.report, ...(neetCbt ? [neetCbt.report] : [])],
   });
 
-  console.log(`\nJEE Main PYQ: ${jeeQuestions.length} questions in ${jee.length} papers | NEET: ${neetQuestions.length} questions | tests: ${tests.length}`);
+  console.log(
+    `\nJEE Main PYQ: ${jeeQuestions.length} questions in ${jee.length} papers | NEET PYQ: ${neetPyqQuestions.length} questions in ${neetPyq.length} paper(s) | NEET practice: ${neetQuestions.length} questions | tests: ${tests.length}`,
+  );
+  for (const p of neetPyq) console.log(`  ${p.report.paper}: ${p.report.kept}/${p.report.total} kept, ${p.report.corrections.length} corrected, ${p.report.figures.length} figure-described`);
   for (const p of jee) console.log(`  ${p.report.paper}: ${p.report.kept}/${p.report.total} kept, ${p.report.corrections.length} corrected, ${p.report.figures.length} figure-based, excluded ${p.report.excluded.map((e) => 'Q' + e.q).join(' ') || '-'}`);
 }
 

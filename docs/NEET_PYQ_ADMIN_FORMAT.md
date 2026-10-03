@@ -5,7 +5,19 @@
 - [`data/neet-pyq/paper-catalog-2013-2026.csv`](../data/neet-pyq/paper-catalog-2013-2026.csv): **23 date-wise paper/sitting records** (20 NEET-UG, 3 historically AIPMT). Ye **research/reference catalog** hai, question import file nahi. Question Bank tab mein yahi list dekhi aur CSV download ki ja sakti hai.
 - [`data/neet-pyq/question-import-template.csv`](../data/neet-pyq/question-import-template.csv): **sirf header**, bina kisi banaye hue PYQ ke. Verified questions milne par ismein **ek row per actual question + answer + detailed explanation + chapter/topic** bharein.
 
-**Abhi zero verified PYQ questions/answers is catalog ke through upload hue hain.** 23 entries ko `tests` ya `questions` table mein placeholder bank/test ke roop mein insert nahi kiya gaya. Single SQL [`supabase/NEET_PYQ_ONE_SHOT.sql`](../supabase/NEET_PYQ_ONE_SHOT.sql) chalane par ye 23 **metadata-only** entries `neet_pyq_papers` table mein aati hain; ye actual question rows nahin. Existing Question Bank ka CSV/JSON importer sirf *real questions* leta hai; paper-catalog CSV ko wahan paste karne par import nahi hoga. Official Test Composer ko publish karne ke liye kam se kam ek actual question chahiye; **adhure paper ko poore PYQ Paper ke naam se publish na karein**.
+## Update (Oct 2026): pehla asli NEET-UG paper ab repo ke andar hai
+
+**NEET-UG 2024 (5 May, Main sitting) ka poora paper — 200 questions (Physics 50, Chemistry 50, Biology 100) — ab bundled question bank mein hai**, har question par chapter/topic tag, verified-style answer key aur worked solution ke saath:
+
+- Data: [`data/question-banks/neet-pyq.json`](../data/question-banks/neet-pyq.json), source + provenance [`data/question-banks/sources/neet_pyq_2024_05_05_main.json`](../data/question-banks/sources/neet_pyq_2024_05_05_main.json).
+- Install (do raaste): Faculty Desk → **Compose Test → Question banks** panel mein bank **“NEET UG PYQ”** par *Install*; ya `data/question-banks/supabase/seed_question_banks.sql` Supabase SQL Editor (service role) mein paste karke Run.
+- Har row ka `shiftOrSet` catalog label `2024-05-05 | NEET-UG | Main` hai, isliye ye wahi strict PYQ contract follow karti hai jo admin upload form lagata hai (`src/lib/neetPyqQuestionFormat.ts`).
+- Naya paper add karna ho to: `node scripts/import-neet-pyq-paper.mjs --in <extraction-dir> --paper <catalog paperId>` → `scripts/build-question-banks.mjs` ke `NEET_PYQ_PAPERS` mein register → rebuild → review checklist (`data/question-banks/README.md`).
+- Licence: questions NTA ke official paper se hain (public exam document, attribution har row ke tags mein); text-extraction + solutions ek community repo se, jiska koi licence publish nahi hai — isliye **non-commercial educational use** ke liye attribution ke saath, aur maangne par hata diya jayega. Paid tier par bhejne se pehle NTA PDF se apna transcription + apne solutions banayein.
+
+Niche ka text catalog-only workflow ke liye hai (baaki 22 sittings ke liye abhi bhi yahi process hai).
+
+**Catalog ke through (yaani manual CSV import se) abhi zero verified PYQ questions upload hue hain.** 23 entries ko `tests` ya `questions` table mein placeholder bank/test ke roop mein insert nahi kiya gaya. Single SQL [`supabase/NEET_PYQ_ONE_SHOT.sql`](../supabase/NEET_PYQ_ONE_SHOT.sql) chalane par ye 23 **metadata-only** entries `neet_pyq_papers` table mein aati hain; ye actual question rows nahin. Existing Question Bank ka CSV/JSON importer sirf *real questions* leta hai; paper-catalog CSV ko wahan paste karne par import nahi hoga. Official Test Composer ko publish karne ke liye kam se kam ek actual question chahiye; **adhure paper ko poore PYQ Paper ke naam se publish na karein**.
 
 ## Ek SQL se Supabase setup (phir code merge/deploy)
 

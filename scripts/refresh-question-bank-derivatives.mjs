@@ -3,7 +3,8 @@
  * Re-sync the derived question-bank artifacts after editing questions in place
  * (e.g. rewriting explanations with scripts/solutions/*).
  *
- * Canonical inputs:  data/question-banks/jee-main-pyq.json, data/question-banks/neet.json
+ * Canonical inputs:  data/question-banks/jee-main-pyq.json, data/question-banks/neet.json,
+ *                    data/question-banks/neet-pyq.json (dated NEET-UG papers, optional)
  * Refreshed outputs: data/question-banks/tests.json               (tests embed full question objects)
  *                    data/question-banks/install-bundle.json      (server-side installer / local seed)
  *                    data/question-banks/supabase/seed_question_banks.sql
@@ -24,8 +25,9 @@ const write = (name, data) => {
   console.log(`wrote ${path.relative(ROOT, p)} (${(fs.statSync(p).size / 1024).toFixed(0)} KB)`);
 };
 
+const optional = (name) => (fs.existsSync(path.join(DIR, name)) ? read(name) : []);
 const canonical = new Map();
-for (const q of [...read('jee-main-pyq.json'), ...read('neet.json')]) canonical.set(q.id, q);
+for (const q of [...read('jee-main-pyq.json'), ...read('neet.json'), ...optional('neet-pyq.json')]) canonical.set(q.id, q);
 
 let replaced = 0;
 const sync = (q) => {

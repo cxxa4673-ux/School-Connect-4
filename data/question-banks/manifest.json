@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-09-20T15:31:27.618Z",
+  "generatedAt": "2026-10-03T10:49:53.819Z",
   "generator": "scripts/build-question-banks.mjs",
   "format": "School-Connect `Question` / `Test` interfaces (src/types.ts), camelCase. SQL seed uses the snake_case Supabase columns.",
   "files": {
@@ -40,28 +40,43 @@
         "Medium": 83
       }
     },
+    "neet-pyq.json": {
+      "questions": 200,
+      "bySubject": {
+        "Physics": 50,
+        "Chemistry": 50,
+        "Biology": 100
+      },
+      "byPaper": {
+        "2024-05-05 | NEET-UG | Main": 200
+      },
+      "figureDescribed": 23,
+      "note": "Dated NEET-UG papers; every row satisfies the stricter PYQ contract in src/lib/neetPyqQuestionFormat.ts."
+    },
     "tests.json": {
-      "tests": 7,
+      "tests": 8,
       "ids": [
         "pyq-jee-main-2025-01-22-s1",
         "pyq-jee-main-2025-01-22-s2",
         "pyq-jee-main-2026-04-02-s1",
         "pyq-jee-main-2026-04-02-s2",
         "pyq-jee-main-2026-04-04-s1",
+        "pyq-neet-ug-2024-05-05-main",
         "neet-practice-sc-set-1",
         "neet-practice-community-sample"
       ]
     },
     "supabase/seed_question_banks.sql": {
       "rows": {
-        "tests": 7,
-        "questions": 514
+        "tests": 8,
+        "questions": 714
       }
     },
     "install-bundle.json": {
       "banks": [
         "jee-main-pyq-2025",
         "jee-main-pyq-2026",
+        "neet-ug-pyq",
         "neet-ug-practice"
       ],
       "note": "Consumed by the in-app \"Question banks\" installer (src/server/questionBanks.ts)."
@@ -71,7 +86,8 @@
     "JEE Main PYQ (questions)": "ExamOven Non-Commercial licence (github.com/Samkarya/online-exam-questions) – free for personal/educational use, commercial use requires permission from ExamOven.",
     "JEE Main 2025 solutions + corrections": "School-Connect original content – free to use inside School-Connect.",
     "NEET School-Connect set": "School-Connect original content – free to use inside School-Connect.",
-    "NEET community sample set": "MIT licence (github.com/AkashPriyadarshii/neet-cbt) – community sample, verify against NCERT."
+    "NEET community sample set": "MIT licence (github.com/AkashPriyadarshii/neet-cbt) – community sample, verify against NCERT.",
+    "NEET UG previous-year papers": "Questions: NTA NEET-UG official papers (public examination documents). Text extraction + worked solutions: community repo credited in the source file (no licence published) – used with attribution for non-commercial educational use, removed on request."
   },
   "papers": [
     {
@@ -417,6 +433,48 @@
         42,
         43,
         45
+      ]
+    }
+  ],
+  "neetPyqPapers": [
+    {
+      "paper": "NEET-UG 2024 | 2024-05-05 | Main",
+      "paperId": "neet-ug-2024-05-05-main",
+      "source": "neet_pyq_2024_05_05_main.json (Text extraction, chapter/topic tags and worked solutions from github.com/ravishori/i-neet-exam-web @ 745ed7d3bf0327c7d8433e51b21ae134453a30c0 (PYExamPapers/2024/extracted).)",
+      "total": 200,
+      "kept": 200,
+      "corrections": [
+        {
+          "q": "Physics 25",
+          "tags": [
+            "text_corrected"
+          ]
+        }
+      ],
+      "figures": [
+        "Physics 3",
+        "Physics 9",
+        "Physics 13",
+        "Physics 16",
+        "Physics 17",
+        "Physics 19",
+        "Physics 22",
+        "Physics 23",
+        "Physics 25",
+        "Physics 28",
+        "Physics 33",
+        "Physics 34",
+        "Physics 35",
+        "Physics 37",
+        "Physics 40",
+        "Physics 43",
+        "Physics 47",
+        "Physics 49",
+        "Botany 3",
+        "Botany 7",
+        "Botany 45",
+        "Zoology 82",
+        "Zoology 95"
       ]
     }
   ],

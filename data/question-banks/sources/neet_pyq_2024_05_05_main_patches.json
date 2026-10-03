@@ -1,0 +1,15 @@
+{
+  "_meta": {
+    "paper": "NEET-UG 2024 | 2024-05-05 | Main",
+    "note": "School-Connect corrections on top of the imported extraction (data/question-banks/sources/neet_pyq_2024_05_05_main.json). Keyed by \"<printed subject> <printed question number>\" because NEET numbers restart per subject. Answer keys were re-derived before any correction was recorded."
+  },
+  "Physics 25": {
+    "fix": {
+      "options": {
+        "d": "$\\dfrac{\\sqrt{5}}{2}$"
+      }
+    },
+    "explanation": "### Concept\nRefraction at the two faces of a right-angled prism. At the first face use Snell's law, inside the prism the ray runs parallel to the base, and at the second face it just grazes out (angle of emergence 90°).\n\n### Solution\n1. At face AB: $1\\cdot\\sin 30^\\circ = \\mu\\sin r \\Rightarrow \\sin r = \\dfrac{1}{2\\mu}$.\n2. The refracted ray travels parallel to the base, so at face AC the angle of incidence is $90^\\circ - r$ and the ray emerges grazing along the surface: $\\mu\\sin(90^\\circ - r) = 1 \\Rightarrow \\cos r = \\dfrac{1}{\\mu}$.\n3. Use $\\sin^2 r + \\cos^2 r = 1$: $\\dfrac{1}{4\\mu^2} + \\dfrac{1}{\\mu^2} = 1$.\n4. $\\dfrac{1 + 4}{4\\mu^2} = 1 \\Rightarrow \\mu^2 = \\dfrac{5}{4} \\Rightarrow \\mu = \\dfrac{\\sqrt{5}}{2}$.\n\n**Final answer:** (d) $\\dfrac{\\sqrt{5}}{2}$\n\nNote: the imported extraction printed option (d) as \"5/2\" — the square-root sign was lost when the PDF was converted to text. The option has been restored to $\\sqrt{5}/2$, which is what the official paper and answer key carry.",
+    "tags": ["text_corrected"]
+  }
+}
