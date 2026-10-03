@@ -318,6 +318,15 @@ export const CBTTestEngine: React.FC = () => {
   // Subject sections
   const subjectList: SubjectName[] = Array.from(new Set(questions.map((q) => q.subject)));
   const currentSubject = currentQ.subject;
+  // Marking scheme for this paper. Prefer the explicit per-question value,
+  // otherwise derive it from totalMarks so teacher-authored 2/5-mark papers do
+  // not silently fall back to JEE's +4 pattern. Negative marking defaults to
+  // -1 only when the paper did not specify it; `0` remains a real no-negative
+  // scheme.
+  const marksPerQuestion =
+    activeTest.marksPerQuestion ??
+    (activeTest.totalMarks > 0 && questions.length > 0 ? activeTest.totalMarks / questions.length : 4);
+  const negativeMarks = activeTest.negativeMarks ?? 1;
 
   const formatTimer = (secs: number) => {
     const hrs = Math.floor(secs / 3600);
@@ -340,12 +349,13 @@ export const CBTTestEngine: React.FC = () => {
 
   // Numeric input for 'numerical' type questions (JEE Advanced / NEET numerical).
   const handleNumericalInput = (value: string) => {
-    const parsed = value.trim() === '' ? undefined : Number(value);
+    const raw = value.trim();
+    const parsed = raw === '' ? undefined : Number(raw);
     setResponses((prev) => ({
       ...prev,
       [currentQ.id]: {
         ...prev[currentQ.id],
-        numericalAnswer: parsed,
+        numericalAnswer: parsed === undefined || Number.isFinite(parsed) ? parsed : undefined,
       },
     }));
   };
@@ -356,17 +366,19 @@ export const CBTTestEngine: React.FC = () => {
       [currentQ.id]: {
         ...prev[currentQ.id],
         selectedOption: undefined,
+        numericalAnswer: undefined,
         status: 'not_answered',
       },
     }));
   };
 
   const handleSaveAndNext = () => {
+    const nextIdx = currentIdx < questions.length - 1 ? currentIdx + 1 : null;
     setResponses((prev) => {
       const hasAnswer =
         prev[currentQ.id]?.selectedOption !== undefined ||
         prev[currentQ.id]?.numericalAnswer !== undefined;
-      return {
+      const next: { [qId: string]: QuestionResponse } = {
         ...prev,
         [currentQ.id]: {
           ...prev[currentQ.id],
@@ -374,28 +386,27 @@ export const CBTTestEngine: React.FC = () => {
           status: hasAnswer ? 'answered' : 'not_answered',
         },
       };
+      // `setResponses` is async; read the target status from this same
+      // functional snapshot, not the render's stale `responses` closure.
+      if (nextIdx !== null) {
+        const nextQ = questions[nextIdx];
+        if (nextQ && next[nextQ.id]?.status === 'not_visited') {
+          next[nextQ.id] = { ...next[nextQ.id], status: 'not_answered' };
+        }
+      }
+      return next;
     });
 
-    if (currentIdx < questions.length - 1) {
-      const nextIdx = currentIdx + 1;
-      setCurrentIdx(nextIdx);
-      // Update next question to not_answered if it was not_visited
-      const nextQ = questions[nextIdx];
-      if (responses[nextQ.id]?.status === 'not_visited') {
-        setResponses((prev) => ({
-          ...prev,
-          [nextQ.id]: { ...prev[nextQ.id], status: 'not_answered' },
-        }));
-      }
-    }
+    if (nextIdx !== null) setCurrentIdx(nextIdx);
   };
 
   const handleMarkForReviewAndNext = () => {
+    const nextIdx = currentIdx < questions.length - 1 ? currentIdx + 1 : null;
     setResponses((prev) => {
       const hasAnswer =
         prev[currentQ.id]?.selectedOption !== undefined ||
         prev[currentQ.id]?.numericalAnswer !== undefined;
-      return {
+      const next: { [qId: string]: QuestionResponse } = {
         ...prev,
         [currentQ.id]: {
           ...prev[currentQ.id],
@@ -403,30 +414,28 @@ export const CBTTestEngine: React.FC = () => {
           status: hasAnswer ? 'answered_and_marked' : 'marked_for_review',
         },
       };
+      if (nextIdx !== null) {
+        const nextQ = questions[nextIdx];
+        if (nextQ && next[nextQ.id]?.status === 'not_visited') {
+          next[nextQ.id] = { ...next[nextQ.id], status: 'not_answered' };
+        }
+      }
+      return next;
     });
 
-    if (currentIdx < questions.length - 1) {
-      const nextIdx = currentIdx + 1;
-      setCurrentIdx(nextIdx);
-      const nextQ = questions[nextIdx];
-      if (responses[nextQ.id]?.status === 'not_visited') {
-        setResponses((prev) => ({
-          ...prev,
-          [nextQ.id]: { ...prev[nextQ.id], status: 'not_answered' },
-        }));
-      }
-    }
+    if (nextIdx !== null) setCurrentIdx(nextIdx);
   };
 
   const handleJumpToQuestion = (idx: number) => {
     if (!Number.isInteger(idx) || idx < 0 || idx >= questions.length) return;
     const targetQ = questions[idx];
-    if (responses[targetQ.id]?.status === 'not_visited') {
-      setResponses((prev) => ({
+    setResponses((prev) => {
+      if (prev[targetQ.id]?.status !== 'not_visited') return prev;
+      return {
         ...prev,
         [targetQ.id]: { ...prev[targetQ.id], status: 'not_answered' },
-      }));
-    }
+      };
+    });
     setCurrentIdx(idx);
   };
 
@@ -478,8 +487,8 @@ export const CBTTestEngine: React.FC = () => {
             questionIds: activeTest.practiceQuestionIds,
             practiceTitle: activeTest.practiceQuestionIds ? activeTest.title : undefined,
             startedAt: new Date(startTsRef.current).toISOString(),
-            marksPerQuestion: activeTest.marksPerQuestion ?? 4,
-            negativeMarks: activeTest.negativeMarks ?? 1,
+            marksPerQuestion,
+            negativeMarks,
           }),
         },
         { profile: currentUser as unknown as Record<string, unknown> }
@@ -576,8 +585,8 @@ export const CBTTestEngine: React.FC = () => {
 
     // Marking scheme comes from the test (JEE +4/-1 default); teacher-
     // composed papers carry negativeMarks: 0, matching their instructions.
-    const plus = activeTest.marksPerQuestion ?? 4;
-    const minus = activeTest.negativeMarks ?? 1;
+    const plus = marksPerQuestion;
+    const minus = negativeMarks;
     questions.forEach((q) => {
       const resp = responses[q.id];
       if (!subjectScores[q.subject]) {
@@ -782,10 +791,10 @@ export const CBTTestEngine: React.FC = () => {
                     carry negativeMarks: 0) — the old hardcoded +4.0/-1.0 lied
                     on every non-default paper. */}
                 <span className="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 font-mono font-bold">
-                  +{(activeTest.marksPerQuestion ?? 4).toFixed(1)}
+                  +{marksPerQuestion.toFixed(1)}
                 </span>
                 <span className="px-2 py-0.5 rounded bg-rose-500/10 text-rose-300 border border-rose-500/20 font-mono font-bold">
-                  -{(activeTest.negativeMarks ?? 1).toFixed(1)}
+                  -{negativeMarks.toFixed(1)}
                 </span>
               </div>
             </div>

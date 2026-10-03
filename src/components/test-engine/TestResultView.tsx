@@ -107,6 +107,15 @@ export const TestResultView: React.FC = () => {
   const snapshots = Object.values(latestAttempt.questionResponses || {})
     .map((response) => response.questionSnapshot).filter((q): q is NonNullable<typeof q> => Boolean(q));
   const questions = snapshots.length ? snapshots : testConfig?.questions || [];
+  const resultMarksPerQuestion =
+    testConfig?.marksPerQuestion ??
+    (latestAttempt.totalQuestions > 0 ? latestAttempt.maxScore / latestAttempt.totalQuestions : 4);
+  const resultNegativeMarks =
+    testConfig?.negativeMarks ??
+    (latestAttempt.incorrectAnswers > 0
+      ? Math.max(0, (latestAttempt.correctAnswers * resultMarksPerQuestion - latestAttempt.score) / latestAttempt.incorrectAnswers)
+      : 0);
+  const formatMark = (n: number) => Number.isInteger(n) ? String(n) : n.toFixed(2).replace(/0+$/, '').replace(/\.$/, '');
   const insights = deriveScorecardInsights(latestAttempt);
   const targetedPractice = testConfig
     ? buildTargetedPracticeTest(
@@ -502,6 +511,7 @@ export const TestResultView: React.FC = () => {
           {filteredQuestions.map((q, idx) => {
             const resp = latestAttempt.questionResponses?.[q.id];
             const isNumerical = q.questionType === 'numerical';
+            const options = Array.isArray(q.options) ? q.options : [];
             // Answer-key sources: the server's post-submit snapshot (Supabase
             // mode) wins; the local question copy is the fallback.
             const correctIdx = resp?.correctOptionIndex ?? q.correctOptionIndex;
@@ -539,11 +549,11 @@ export const TestResultView: React.FC = () => {
                     {hasAnswered ? (
                       isCorrect ? (
                         <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold flex items-center gap-1">
-                          <CheckCircle2 className="w-3.5 h-3.5" /> Correct (+4)
+                          <CheckCircle2 className="w-3.5 h-3.5" /> Correct (+{formatMark(resultMarksPerQuestion)})
                         </span>
                       ) : (
                         <span className="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 font-bold flex items-center gap-1">
-                          <XCircle className="w-3.5 h-3.5" /> Incorrect (-1)
+                          <XCircle className="w-3.5 h-3.5" /> Incorrect {resultNegativeMarks > 0 ? `(-${formatMark(resultNegativeMarks)})` : '(0)'}
                         </span>
                       )
                     ) : (
@@ -560,8 +570,13 @@ export const TestResultView: React.FC = () => {
                 </p>
 
                 {/* Options */}
+                {!isNumerical && options.length === 0 && (
+                  <div className="rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs text-amber-200">
+                    Options were not saved with this question, so only the solution is shown.
+                  </div>
+                )}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
-                  {q.options.map((opt, optIdx) => {
+                  {(!isNumerical ? options : []).map((opt, optIdx) => {
                     // NH5: highlight from the snapshot-first key (Supabase mode
                     // strips answer keys from the question bank, so the local
                     // key alone left the right option unmarked forever).
@@ -593,7 +608,7 @@ export const TestResultView: React.FC = () => {
                     <p className="text-[10px] font-semibold text-slate-500 uppercase tracking-wider">
                       📊 {optionStats.attempts} attempts — kaunsa option kitne % logo ne chuna
                     </p>
-                    {q.options.map((opt, i) => {
+                    {options.map((opt, i) => {
                       const counts: Record<string, number> = optionStats.distribution[q.id] || {};
                       const totalChoices = Object.values(counts).reduce((a, b) => a + b, 0) || 1;
                       const c = counts[String(i)] || 0;
@@ -712,8 +727,8 @@ export const TestResultView: React.FC = () => {
                           ? correctNum !== undefined
                             ? String(correctNum)
                             : undefined
-                          : correctIdx !== undefined && q.options?.[correctIdx] !== undefined
-                            ? `Option ${String.fromCharCode(65 + correctIdx)} — ${q.options[correctIdx]}`
+                          : correctIdx !== undefined && options[correctIdx] !== undefined
+                            ? `Option ${String.fromCharCode(65 + correctIdx)} — ${options[correctIdx]}`
                             : undefined
                       }
                       tone="dark"

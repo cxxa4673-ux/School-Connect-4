@@ -44,6 +44,32 @@ const PYQ_CARD_TONE: Record<string, { text: string; badge: string; hover: string
   Biology: { text: 'text-rose-300', badge: 'bg-rose-500/20 text-rose-300', hover: 'group-hover:text-rose-400' },
 };
 
+type DashboardSubjectTab = 'All' | SubjectName;
+
+const dashboardExamSubjects = (exam: string | null | undefined): SubjectName[] => {
+  const e = String(exam || '').toLowerCase();
+  if (/neet|medical|mbbs|bds|nursing/.test(e)) return ['Physics', 'Chemistry', 'Biology'];
+  if (/jee|iit|engineering|bitsat|viteee|comedk|mht[- ]?cet|wbjee|kcet|eamcet/.test(e)) return ['Physics', 'Chemistry', 'Mathematics'];
+  return ['Physics', 'Chemistry', 'Mathematics', 'Biology'];
+};
+
+const subjectTabLabel = (subj: DashboardSubjectTab): string => {
+  switch (subj) {
+    case 'All':
+      return '🌟 All Subjects';
+    case 'Physics':
+      return '⚡ Physics';
+    case 'Chemistry':
+      return '🧪 Chemistry';
+    case 'Mathematics':
+      return '📐 Mathematics';
+    case 'Biology':
+      return '🌿 Biology';
+    default:
+      return subj;
+  }
+};
+
 export const StudentDashboard: React.FC = () => {
   const {
     currentUser,
@@ -178,7 +204,7 @@ export const StudentDashboard: React.FC = () => {
     )
   );
 
-  const [activeSubjectTab, setActiveSubjectTab] = useState<'All' | 'Physics' | 'Chemistry' | 'Mathematics'>('All');
+  const [activeSubjectTab, setActiveSubjectTab] = useState<DashboardSubjectTab>('All');
 
   const latestAttempt = testAttempts[0];
   // An independent aspirant may still choose to take a test, but their home
@@ -245,8 +271,30 @@ export const StudentDashboard: React.FC = () => {
   }, [examQuestions]);
   const pyqSubjects = useMemo(() => {
     const scoped = subjectScope(currentUser, institution, currentExam).subjects;
-    return (scoped.length ? scoped : (['Physics', 'Chemistry', 'Mathematics'] as SubjectName[])).slice(0, 3);
+    const examSubjects = dashboardExamSubjects(currentExam);
+    // Institution accounts with no faculty roster used to fall back to
+    // ALL_SUBJECTS and then `slice(0, 3)`, which reintroduced Mathematics on a
+    // NEET dashboard. Intersect with the selected exam first.
+    const examScoped = scoped.filter((s) => examSubjects.includes(s));
+    const isExamSpecific = examSubjects.length < 4;
+    const preferred = examScoped.length
+      ? examScoped
+      : isExamSpecific
+        ? examSubjects
+        : scoped.length
+          ? scoped
+          : examSubjects;
+    return preferred.slice(0, 3);
   }, [currentUser, institution, currentExam]);
+  const dashboardSubjectTabs = useMemo<DashboardSubjectTab[]>(
+    () => ['All', ...pyqSubjects],
+    [pyqSubjects],
+  );
+  useEffect(() => {
+    if (activeSubjectTab !== 'All' && !dashboardSubjectTabs.includes(activeSubjectTab)) {
+      setActiveSubjectTab('All');
+    }
+  }, [activeSubjectTab, dashboardSubjectTabs]);
   const pyqSubjectCards = useMemo(() => {
     const bySubj = new Map<string, { count: number; chapters: Map<string, number>; maxYear: number | null }>();
     for (const q of examQuestions) {
@@ -262,6 +310,20 @@ export const StudentDashboard: React.FC = () => {
       return { subj, count: e?.count || 0, topChapter, maxYear: e?.maxYear ?? null };
     });
   }, [examQuestions, pyqSubjects]);
+  const displayedPyqSubjectCards = useMemo(
+    () =>
+      activeSubjectTab === 'All'
+        ? pyqSubjectCards
+        : pyqSubjectCards.filter((card) => card.subj === activeSubjectTab),
+    [activeSubjectTab, pyqSubjectCards],
+  );
+  const displayedSyllabus = useMemo(
+    () =>
+      activeSubjectTab === 'All'
+        ? scopedSyllabus
+        : scopedSyllabus.filter((ch) => ch.subject === activeSubjectTab),
+    [activeSubjectTab, scopedSyllabus],
+  );
   const openPyqSubject = (subj: string, chapter: string | null) => {
     requestPyqOpen({ subject: subj, chapter: chapter || undefined });
     setCurrentView('pyq');
@@ -814,14 +876,14 @@ export const StudentDashboard: React.FC = () => {
       {/* Horizontal Scrolling Chips for Quick Subject Focus */}
       {/* ✨ Animation: chip row staggers in 0.1s apart; each chip springs on hover/tap */}
       <StaggerList className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 pt-1 -mx-1 px-1">
-        {(['All', 'Physics', 'Chemistry', 'Mathematics'] as const).map((subj) => (
+        {dashboardSubjectTabs.map((subj) => (
           <StaggerItem key={subj}>
           {/* ✨ Animation: spring chip button (hover 1.05 / tap 0.95, stiffness 400) */}
           <Chip
             selected={activeSubjectTab === subj}
             onClick={() => setActiveSubjectTab(subj)}
           >
-            <span>{subj === 'All' ? '🌟 All Subjects' : subj === 'Physics' ? '⚡ Physics' : subj === 'Chemistry' ? '🧪 Chemistry' : '📐 Mathematics'}</span>
+            <span>{subjectTabLabel(subj)}</span>
           </Chip>
           </StaggerItem>
         ))}
@@ -869,7 +931,7 @@ export const StudentDashboard: React.FC = () => {
 
             {/* ✨ Animation: PYQ exam cards stagger in + lift on hover (y:-8, spring 300) */}
             <StaggerList className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              {pyqSubjectCards.map((card) => {
+              {displayedPyqSubjectCards.map((card) => {
                 const tone = PYQ_CARD_TONE[card.subj] || PYQ_CARD_TONE.Physics;
                 return (
                   <StaggerItem key={card.subj} className="h-full">
@@ -984,7 +1046,7 @@ export const StudentDashboard: React.FC = () => {
             </div>
 
             <div className="space-y-3">
-              {scopedSyllabus.slice(0, 4).map((ch) => {
+              {displayedSyllabus.slice(0, 4).map((ch) => {
                 const comp = ch.topics.filter((t) => t.completed).length;
                 const total = ch.topics.length;
                 // A chapter with no topics (or a corrupt persisted row) would make
@@ -1023,6 +1085,13 @@ export const StudentDashboard: React.FC = () => {
                   </div>
                 );
               })}
+              {displayedSyllabus.length === 0 && (
+                <p className="rounded-lg border border-slate-800 bg-slate-950/40 px-3 py-2 text-xs text-slate-400">
+                  {activeSubjectTab === 'All'
+                    ? 'No syllabus chapters added yet.'
+                    : `No ${activeSubjectTab} syllabus chapters added yet.`}
+                </p>
+              )}
             </div>
           </div>
 

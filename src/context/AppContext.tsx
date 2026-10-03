@@ -7029,9 +7029,14 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     }
 
     const newChanId = uniqueLocalId('chan_tch_par');
-    // The teacher's own subject when known (never a hardcoded 'Physics').
-    const ownDept = currentUser.department as SubjectName | undefined;
-    const ownSubject = ownDept === 'Physics' || ownDept === 'Chemistry' || ownDept === 'Mathematics' || ownDept === 'Biology' ? ownDept : undefined;
+    // The teacher's own subject/profile institution when known — never a
+    // hardcoded "Physics Faculty at Apex Academy".
+    const ownSubject = primarySubject(currentUser);
+    const rawInstitutionName = currentUser.institutionName || (!isDemoRecord(institution) ? institution?.name : '') || '';
+    const teacherInstitutionName = rawInstitutionName.trim();
+    const facultyLabel = [ownSubject ? `${ownSubject} Faculty` : 'Faculty', teacherInstitutionName ? `at ${teacherInstitutionName}` : '']
+      .filter(Boolean)
+      .join(' ');
     const newChannel: ChatChannel = {
       id: newChanId,
       type: 'parent_teacher',
@@ -7063,7 +7068,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       senderName: currentUser.name,
       senderRole: 'teacher',
       senderAvatar: currentUser.avatar,
-      text: `Namaste ${item.parentName}, I am ${currentUser.name}${institution?.name ? ` (Faculty at ${institution.name})` : ' (Faculty)'}. Reaching out regarding ${item.studentName}’s test performance and syllabus progress.`,
+      text: `Namaste ${item.parentName}, I am ${currentUser.name}${facultyLabel ? ` (${facultyLabel})` : ''}. Reaching out regarding ${item.studentName}’s test performance and syllabus progress${ownSubject ? ` in ${ownSubject}` : ''}.`,
       timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
       sentAtIso: new Date().toISOString(),
     };
