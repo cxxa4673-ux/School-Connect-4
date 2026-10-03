@@ -19,7 +19,9 @@
  *             danger    destructive / negative (decline, delete, reset)
  *
  *   size      md        default — 36px minimum height, 12px label
- *             sm        dense toolbars — 32px minimum height, 12px label
+ *             sm        compatibility alias for dense call-sites; it now uses
+ *                       the same geometry so one action vocabulary cannot
+ *                       silently become several visual styles
  *             cell      fixed-pixel data-viz squares (contribution heatmap):
  *                       a 13px day cell cannot carry the 36px tap target +
  *                       padding of md, so this size strips geometry to zero
@@ -67,7 +69,10 @@ const VARIANT_CLASSES: Record<ButtonVariant, string> = {
 /** Size = geometry only. `min-h` (not `h`) so wrapped labels and tiles grow. */
 const SIZE_CLASSES: Record<ButtonSize, string> = {
   md: 'min-h-9 px-3.5 py-2 gap-2 text-xs',
-  sm: 'min-h-8 px-3 py-1.5 gap-1.5 text-xs',
+  // Keep the prop for API compatibility, but resolve it to the same visual
+  // geometry. Five colour variants must produce five styles—not a second set
+  // solely because one toolbar asked for a slightly shorter control.
+  sm: 'min-h-9 px-3.5 py-2 gap-2 text-xs',
   // Contribution-grid cells: exact fixed-pixel squares, geometry stripped.
   // Without this, md's padding + min-h-9 inflated every 13px heatmap day to
   // ~41×36px and the 26-week grid grew a page-wide horizontal scroller.

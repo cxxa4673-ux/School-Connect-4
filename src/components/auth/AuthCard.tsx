@@ -688,7 +688,7 @@ export const AuthCard: React.FC = () => {
               {entryType === 'independent' ? (
                 <div>
                   <span className={labelCls}>Your Role</span>
-                  <div className="grid grid-cols-3 gap-2" role="radiogroup" aria-label="Your role">
+                  <div className="grid grid-cols-1 min-[360px]:grid-cols-3 gap-2" role="radiogroup" aria-label="Your role">
                     {ROLES.map((r) => (
                       <ChipChoice selected={role === r.value} className="w-full" key={r.value} role="radio" aria-checked={role === r.value} onClick={() => setRole(r.value)}>
                         {r.label}

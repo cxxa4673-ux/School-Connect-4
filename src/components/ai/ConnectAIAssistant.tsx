@@ -885,7 +885,7 @@ export const ConnectAIAssistant: React.FC = () => {
 
       {/* 1. PERSISTENT FLOATING TRIGGER BUTTON (VISIBLE IN ALL NON-CHAT MODES) */}
       {showFloatingButton && (
-        <div className="fixed bottom-20 lg:bottom-6 right-4 sm:right-6 z-50 flex items-center gap-3 select-none pointer-events-auto">
+        <div className="fixed bottom-20 right-4 z-50 hidden items-center gap-3 select-none pointer-events-auto md:flex lg:bottom-6 sm:right-6">
           <Button
             variant="ghost"
             type="button"

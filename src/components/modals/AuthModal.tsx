@@ -18,8 +18,9 @@ export const AuthModal: React.FC = () => {
   if (!isAuthModalOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 select-none overflow-y-auto">
-      <AccessibleDialog aria-label="School-Connect Account" onClose={() => setIsAuthModalOpen(false)} dismissible={!(false)} className="w-full max-w-lg bg-slate-900 border border-slate-700 rounded-2xl p-6 space-y-5 shadow-2xl animate-scaleUp my-auto">
+    <div className="fixed inset-0 z-50 flex items-end justify-center overflow-hidden bg-black/80 p-0 backdrop-blur-sm select-none sm:items-center sm:overflow-y-auto sm:p-4">
+      <AccessibleDialog aria-label="School-Connect Account" onClose={() => setIsAuthModalOpen(false)} dismissible className="safe-area-pb max-h-[92dvh] w-full max-w-lg overflow-y-auto rounded-t-2xl border border-slate-700 bg-slate-900 p-4 space-y-5 shadow-2xl animate-scaleUp sm:my-auto sm:max-h-none sm:rounded-2xl sm:p-6">
+        <div className="mx-auto -mt-1 h-1 w-10 rounded-full bg-slate-600 sm:hidden" aria-hidden="true" />
         {/* Header */}
         <div className="flex items-center justify-between border-b border-slate-800 pb-3">
           <div className="flex items-center gap-2.5">

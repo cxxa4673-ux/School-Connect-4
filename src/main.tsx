@@ -1,6 +1,5 @@
 import {StrictMode} from 'react';
 import {createRoot} from 'react-dom/client';
-import * as Sentry from '@sentry/react';
 import {SpeedInsights} from '@vercel/speed-insights/react';
 import App from './App.tsx';
 import {ErrorBoundary} from './components/layout/ErrorBoundary.tsx';
@@ -68,17 +67,38 @@ const sentryDsn =
   configuredValue(import.meta.env.VITE_SENTRY_DSN as string | undefined) ||
   'https://f9474384e51d2c47f584c48325f39fba@o4512032504741888.ingest.us.sentry.io/4512032535805952';
 
-Sentry.init({
-  dsn: sentryDsn,
-  dataCollection: {
-    // To disable sending user data and HTTP bodies, uncomment the lines below.
-    // userInfo: false,
-    // httpBodies: [],
+// Monitoring is useful, but it is not part of the first interaction. Loading it
+// after the page is painted removes the sizeable SDK/replay code from the
+// critical path on slower phones while preserving production diagnostics.
+const initMonitoring = () => {
+  void import('@sentry/react')
+    .then((Sentry) => {
+      Sentry.init({
+        dsn: sentryDsn,
+        dataCollection: {
+          // To disable sending user data and HTTP bodies, uncomment the lines below.
+          // userInfo: false,
+          // httpBodies: [],
+        },
+        tracesSampleRate: 0.2,
+        replaysSessionSampleRate: 0.1,
+        replaysOnErrorSampleRate: 1.0,
+      });
+    })
+    .catch(() => {
+      /* Monitoring must never block the product. */
+    });
+};
+
+window.addEventListener(
+  'load',
+  () => {
+    // A short post-load delay gives the browser a clean first interaction even
+    // where requestIdleCallback is unavailable or aggressively throttled.
+    globalThis.setTimeout(initMonitoring, 1500);
   },
-  tracesSampleRate: 0.2,
-  replaysSessionSampleRate: 0.1,
-  replaysOnErrorSampleRate: 1.0,
-});
+  { once: true }
+);
 
 // Remove the static HTML boot loader once React is ready to paint.
 const bootLoader = document.getElementById('boot-loader');

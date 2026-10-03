@@ -503,7 +503,7 @@ const AppShell: React.FC = () => {
                 // screens, 32px from `sm`, 40px from `lg` — enough that a page
                 // title never crowds the sidebar divider. `max-w-7xl mx-auto`
                 // inside the views keeps the extra space from stretching text.
-                'flex-1 min-w-0 min-h-0 overflow-y-auto custom-scrollbar px-4 sm:px-6 lg:px-10 py-6 pb-24 lg:pb-10'
+                'flex-1 min-w-0 min-h-0 overflow-y-auto custom-scrollbar px-3 sm:px-6 lg:px-10 py-4 sm:py-6 pb-24 lg:pb-10'
           }
         >
           {/* ✨ Animation: AnimatePresence cross-fades between dashboards/views; Suspense is inside the keyed transition so a loading chunk always shows a spinner, never a blank area.

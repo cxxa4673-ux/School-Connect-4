@@ -51,7 +51,7 @@ export const MobileBottomNavigation: React.FC = () => {
     <nav
       id="mobile-bottom-navigation-bar"
       aria-label="Mobile Navigation"
-      className="fixed bottom-0 inset-x-0 z-40 md:hidden bg-slate-950/90 backdrop-blur-xl border-t border-slate-800/80 px-2 py-1.5 flex items-center justify-around shadow-2xl safe-area-pb select-none transition-all duration-300"
+      className="fixed bottom-0 inset-x-0 z-40 md:hidden bg-slate-950/95 backdrop-blur-xl border-t border-slate-800/80 px-1 py-1 flex items-end justify-stretch gap-0.5 shadow-2xl safe-area-pb select-none transition-all duration-300"
     >
       {/* 1. HOME TAB */}
       {/* Audit #11/#14 (mobile): the bar's own tabs are the same Button
@@ -63,7 +63,8 @@ export const MobileBottomNavigation: React.FC = () => {
         variant={isHomeActive ? 'primary' : 'ghost'}
         onClick={() => setCurrentView(homeView)}
         aria-current={isHomeActive ? 'page' : undefined}
-        className="flex-col gap-0.5 min-w-14 py-1"
+        size="sm"
+        className="min-w-0 flex-1 flex-col gap-0.5"
       >
         <div className="relative flex items-center justify-center">
           {currentUser.role === 'parent' ? (
@@ -75,12 +76,9 @@ export const MobileBottomNavigation: React.FC = () => {
           ) : (
             <LayoutDashboard className="w-5 h-5" />
           )}
-          {isHomeActive && (
-            <span className="absolute -bottom-1 w-1.5 h-1.5 rounded-full bg-cyan-400 shadow-sm shadow-cyan-400 animate-pulse" />
-          )}
         </div>
         <span className="text-xs tracking-tight mt-1">
-          {currentUser.role === 'parent' ? 'Child Live' : currentUser.role === 'teacher' ? 'Faculty' : currentUser.role === 'institution_admin' ? 'Campus' : 'Home'}
+          {currentUser.role === 'parent' ? 'Child' : currentUser.role === 'teacher' ? 'Faculty' : currentUser.role === 'institution_admin' ? 'Campus' : 'Home'}
         </span>
       </Button>
 
@@ -94,16 +92,14 @@ export const MobileBottomNavigation: React.FC = () => {
         variant={isStudyActive ? 'primary' : 'ghost'}
         onClick={() => setCurrentView(currentUser.role === 'student' ? (currentUser.targetExam ? 'pyq' : 'syllabus') : currentUser.role === 'institution_admin' ? 'pyq' : 'syllabus')}
         aria-current={isStudyActive ? 'page' : undefined}
-        className="flex-col gap-0.5 min-w-14 py-1"
+        size="sm"
+        className="min-w-0 flex-1 flex-col gap-0.5"
       >
         <div className="relative flex items-center justify-center">
           <BookOpen className="w-5 h-5" />
-          {isStudyActive && (
-            <span className="absolute -bottom-1 w-1.5 h-1.5 rounded-full bg-cyan-400 shadow-sm shadow-cyan-400 animate-pulse" />
-          )}
         </div>
         <span className="text-xs tracking-tight mt-1">
-          {currentUser.role === 'student' ? 'Study & PYQ' : currentUser.role === 'institution_admin' ? 'Tests' : 'Syllabus'}
+          {currentUser.role === 'student' ? 'Study' : currentUser.role === 'institution_admin' ? 'Tests' : 'Syllabus'}
         </span>
       </Button>
 
@@ -116,16 +112,16 @@ export const MobileBottomNavigation: React.FC = () => {
         type="button"
         data-glyph-cell=""
         onClick={() => setIsAIAssistantOpen(true)}
-        className="group relative -mt-5 flex min-h-11 min-w-14 flex-col items-center justify-center active:scale-95"
+        className="group relative -mt-4 flex min-h-11 min-w-0 flex-1 flex-col items-center justify-center active:scale-95"
         title="Open Connect AI Mentor"
         aria-label="Open Connect AI Mentor"
       >
         {/* Glow Ring */}
-        <div className="w-12 h-12 rounded-full bg-gradient-to-tr from-teal-500 via-cyan-500 to-blue-600 flex items-center justify-center text-white shadow-lg shadow-cyan-500/40 ring-4 ring-slate-950 group-hover:scale-105 transition-all duration-200 border border-white/40">
-          <Sparkles className="w-6 h-6 animate-pulse text-amber-300" />
+        <div className="w-12 h-12 rounded-full bg-gradient-to-tr from-teal-500 via-cyan-500 to-blue-600 flex items-center justify-center text-white shadow-md shadow-cyan-500/25 ring-2 ring-slate-950 group-hover:scale-105 transition-all duration-200 border border-white/40">
+          <Sparkles className="w-6 h-6 text-amber-300" />
         </div>
         <span className="mt-0.5 text-xs font-bold tracking-tight text-cyan-300">
-          AI Mentor
+          AI
         </span>
       </Button>
       )}
@@ -136,13 +132,11 @@ export const MobileBottomNavigation: React.FC = () => {
         variant={isChatActive ? 'primary' : 'ghost'}
         onClick={() => setCurrentView('doubt-chat')}
         aria-current={isChatActive ? 'page' : undefined}
-        className="flex-col gap-0.5 min-w-14 py-1"
+        size="sm"
+        className="min-w-0 flex-1 flex-col gap-0.5"
       >
         <div className="relative flex items-center justify-center">
           <MessageCircle className="w-5 h-5" />
-          {isChatActive && (
-            <span className="absolute -bottom-1 w-1.5 h-1.5 rounded-full bg-cyan-400 shadow-sm shadow-cyan-400 animate-pulse" />
-          )}
         </div>
         <span className="text-xs tracking-tight mt-1">Chat</span>
       </Button>
@@ -160,13 +154,11 @@ export const MobileBottomNavigation: React.FC = () => {
           variant={isLibraryActive ? 'primary' : 'ghost'}
           onClick={() => setCurrentView('ncert')}
           aria-current={isLibraryActive ? 'page' : undefined}
-          className="flex-col gap-0.5 min-w-14 py-1"
+          size="sm"
+          className="min-w-0 flex-1 flex-col gap-0.5"
         >
           <div className="relative flex items-center justify-center">
             <Library className="w-5 h-5" />
-            {isLibraryActive && (
-              <span className="absolute -bottom-1 w-1.5 h-1.5 rounded-full bg-cyan-400 shadow-sm shadow-cyan-400 animate-pulse" />
-            )}
           </div>
           <span className="text-xs tracking-tight mt-1">Library</span>
         </Button>

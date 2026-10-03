@@ -59,12 +59,15 @@ import {
   LogOut,
   Sparkles,
   ChevronRight,
+  Sun,
+  Moon,
 } from 'lucide-react';
 import { avatarSrc } from '../../lib/avatar';
 import { uploadImageFile } from '../../services/uploadService';
 import { displayError } from '../../lib/userFacingError';
 import { copyText } from '../../lib/clipboard';
 import { forViewer } from '../../lib/userFacingError';
+import { useOptionalTheme } from '../../context/ThemeContext';
 
 const SUBJECT_OPTIONS: SubjectName[] = [
   'Physics',
@@ -106,6 +109,9 @@ const inputCls =
   'w-full py-2 px-3 rounded-lg bg-slate-900 border border-slate-700 text-white text-xs placeholder-slate-500 focus:outline-none focus:border-blue-500';
 
 export const ProfileModal: React.FC = () => {
+  const themeContext = useOptionalTheme();
+  const theme = themeContext?.theme || 'dark';
+  const setTheme = themeContext?.setTheme || (() => {});
   const {
     isProfileModalOpen,
     setIsProfileModalOpen,
@@ -748,13 +754,14 @@ export const ProfileModal: React.FC = () => {
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 select-none overflow-y-auto">
+    <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-end justify-center p-0 select-none overflow-hidden sm:items-center sm:p-4 sm:overflow-y-auto">
       <AccessibleDialog
         aria-label="My School-Connect Profile"
         onClose={() => setIsProfileModalOpen(false)}
         dismissible={!(deleteLoading || deleteSending || pwLoading || linkBusy)}
-        className="w-full max-w-md bg-slate-900 border border-slate-700 rounded-2xl p-6 space-y-5 shadow-2xl animate-scaleUp my-auto"
+        className="safe-area-pb max-h-[92dvh] w-full max-w-md overflow-y-auto rounded-t-2xl border border-slate-700 bg-slate-900 p-4 space-y-5 shadow-2xl animate-scaleUp sm:my-auto sm:max-h-none sm:rounded-2xl sm:p-6"
       >
+        <div className="mx-auto -mt-1 h-1 w-10 rounded-full bg-slate-600 sm:hidden" aria-hidden="true" />
         {/* Header */}
         <div className="flex items-center justify-between border-b border-slate-800 pb-3">
           <div className="flex items-center gap-2">
@@ -810,6 +817,24 @@ export const ProfileModal: React.FC = () => {
             </Button>
           )}
         </div>
+
+        {/* The mobile header intentionally carries only navigation + account.
+            Theme selection lives here, where it does not compete for 320px of
+            top-bar width. Desktop keeps its one-click navbar toggle. */}
+        <section className="rounded-xl bg-slate-950 p-3 md:hidden" aria-labelledby="mobile-appearance-heading">
+          <div className="mb-2 flex items-center justify-between gap-3">
+            <h3 id="mobile-appearance-heading" className="text-sm font-bold text-slate-200">Appearance</h3>
+            <span className="text-sm capitalize text-slate-400">{theme}</span>
+          </div>
+          <div className="grid grid-cols-2 gap-2">
+            <Button variant={theme === 'dark' ? 'primary' : 'secondary'} fullWidth aria-pressed={theme === 'dark'} onClick={() => setTheme('dark')}>
+              <Moon className="h-4 w-4" aria-hidden="true" /> Dark
+            </Button>
+            <Button variant={theme === 'light' ? 'primary' : 'secondary'} fullWidth aria-pressed={theme === 'light'} onClick={() => setTheme('light')}>
+              <Sun className="h-4 w-4" aria-hidden="true" /> Light
+            </Button>
+          </div>
+        </section>
 
         {/* Demo Mode Role Switcher Bar (Gated exclusively to demo sessions so real users never see it) */}
         {canSwitchRoles() && isDemoUser(currentUser) && (
