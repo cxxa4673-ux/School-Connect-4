@@ -128,6 +128,19 @@ export const StudyAnalyticsView: React.FC = () => {
   const maxHour = Math.max(1, ...hourTotals);
   const maxWeekday = Math.max(1, ...weekdayTotals);
   const gridMax = Math.max(1, ...patterns.grid.flat());
+  // A 24-column heatmap is useful on a wide screen but becomes a blind
+  // horizontal pan on a phone. Collapse the same data into four meaningful
+  // day-parts for the mobile summary; the detailed grid remains on tablet+
+  // and no information is fabricated or discarded.
+  const mobileDayParts = useMemo(
+    () => [
+      { label: 'Morning', hours: '6–11', minutes: hourTotals.slice(6, 12).reduce((a, b) => a + b, 0) },
+      { label: 'Afternoon', hours: '12–16', minutes: hourTotals.slice(12, 17).reduce((a, b) => a + b, 0) },
+      { label: 'Evening', hours: '17–21', minutes: hourTotals.slice(17, 22).reduce((a, b) => a + b, 0) },
+      { label: 'Night', hours: '22–5', minutes: [...hourTotals.slice(22), ...hourTotals.slice(0, 6)].reduce((a, b) => a + b, 0) },
+    ],
+    [hourTotals]
+  );
 
   const statTiles = [
     { label: 'Today', value: formatMinutes(todayMinutes), icon: Sun, tone: 'text-cyan-300', hint: 'logged on this device + finished tests' },
@@ -585,7 +598,19 @@ export const StudyAnalyticsView: React.FC = () => {
             </h2>
             <p className="text-[11px] text-slate-400 mt-1">Rows are weekdays, columns are hours. Darker means more minutes.</p>
 
-            <div className="mt-4 overflow-x-auto custom-scrollbar">
+            <div className="mt-4 grid grid-cols-2 gap-2 sm:hidden" aria-label="Study time by part of day">
+              {mobileDayParts.map((part) => (
+                <div key={part.label} className="rounded-xl bg-slate-900/70 p-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-sm font-bold text-slate-200">{part.label}</span>
+                    <span className="text-xs text-slate-400">{part.hours}</span>
+                  </div>
+                  <p className="mt-2 text-lg font-black text-indigo-300">{formatMinutes(part.minutes)}</p>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-4 hidden overflow-x-auto custom-scrollbar sm:block">
               <div className="min-w-[560px]">
                 <div className="flex gap-1 mb-1 pl-12">
                   {Array.from({ length: 24 }).map((_, h) => (

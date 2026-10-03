@@ -200,9 +200,9 @@ export const Navbar: React.FC = () => {
       initial={{ y: -80, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: navbarSlideDuration, ease: [0.22, 1, 0.36, 1] }}
-      className="sticky top-0 z-40 shrink-0 bg-slate-900 border-b border-slate-800 text-slate-100 shadow-md"
+      className="safe-area-pt sticky top-0 z-40 shrink-0 bg-slate-900 border-b border-slate-800 text-slate-100 shadow-md"
     >
-      <div className="max-w-7xl mx-auto px-3 sm:px-4 lg:px-6 h-14 flex items-center justify-between gap-2">
+      <div className="max-w-7xl mx-auto px-2 min-[390px]:px-3 sm:px-4 lg:px-6 h-14 flex items-center justify-between gap-1.5 sm:gap-2">
         {/* Brand & 3-Line Menu Toggle */}
         <div className="flex items-center gap-2.5 sm:gap-3">
           {/* 3-Line Hamburger Menu Button */}
@@ -252,8 +252,11 @@ export const Navbar: React.FC = () => {
               />
             </div>
 
-            {/* Brand Text */}
-            <div className="flex flex-col">
+            {/* Keep the icon but collapse the wordmark on very narrow phones.
+                Four padded header controls plus the full wordmark exceeded a
+                320–360px viewport and the global overflow guard clipped the
+                profile action. The wordmark returns as soon as there is room. */}
+            <div className="hidden min-[390px]:flex flex-col">
               <div className="flex items-center gap-1.5 leading-none">
                 <span className="text-white font-black text-base sm:text-lg tracking-tight group-hover:text-slate-100 transition-colors">
                   School

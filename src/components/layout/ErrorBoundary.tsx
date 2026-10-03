@@ -1,5 +1,4 @@
 import { Component, ReactNode } from 'react';
-import * as Sentry from '@sentry/react';
 import { isDevPanelEnabled } from '../../lib/devPanel';
 import { Button } from '../ui/Button';
 
@@ -31,12 +30,18 @@ export class ErrorBoundary extends Component<Props, State> {
 
   componentDidCatch(error: Error, info: { componentStack?: string | null }) {
     console.error('[ErrorBoundary]', error, info?.componentStack);
-    // Forward unhandled errors to Sentry when a DSN is configured.
-    try {
-      Sentry.captureException(error, { contexts: { react: { componentStack: info?.componentStack || '' } } });
-    } catch {
-      // ignore Sentry failures — never let tracking break recovery
-    }
+    // Error reporting is deliberately loaded only on the exceptional path.
+    // Shipping the whole monitoring SDK in the first-screen bundle made every
+    // visitor pay for recovery code they almost never use.
+    void import('@sentry/react')
+      .then((Sentry) =>
+        Sentry.captureException(error, {
+          contexts: { react: { componentStack: info?.componentStack || '' } },
+        })
+      )
+      .catch(() => {
+        // ignore Sentry/network failures — never let tracking break recovery
+      });
   }
 
   private handleReload = () => {

@@ -351,7 +351,9 @@ export const StudentDashboard: React.FC = () => {
    * reminder scheduler and this card read from one implementation. */
   const currentStreakDays = computeStreak(dailyGoals);
   // Named "today" but previously counted every goal ever completed.
-  const activeGoalsToday = todaysGoals(dailyGoals).filter((g) => g.isDone).length;
+  const goalsToday = todaysGoals(dailyGoals);
+  const activeGoalsToday = goalsToday.filter((g) => g.isDone).length;
+  const nextOpenGoal = goalsToday.find((g) => !g.isDone);
 
   // Scheduled local reminders (20:00 goal reminder, 22:00 streak warning,
   // 09:00 daily challenge): the minute-tick now lives in AppShell (see
@@ -579,6 +581,43 @@ export const StudentDashboard: React.FC = () => {
           <ExportButton />
         </div>
       </div>
+
+      {/* Mobile-first decision card: the full dashboard has rich analytics, but
+          a phone user should not have to scan every panel to discover the next
+          useful action. This summary stays deliberately compact and hands off
+          to the complete goals screen when more detail is needed. */}
+      <section className="rounded-2xl bg-slate-900 p-4 shadow-sm sm:hidden" aria-labelledby="mobile-next-step-heading">
+        <div className="flex items-start justify-between gap-3">
+          <div className="min-w-0">
+            <p className="text-sm font-semibold text-cyan-300">Your next step</p>
+            <h2 id="mobile-next-step-heading" className="mt-1 text-base font-black text-white">
+              {nextOpenGoal?.title || (goalsToday.length ? 'Today’s goals are complete' : 'Start a focused practice session')}
+            </h2>
+            <p className="mt-1 text-sm text-slate-400">
+              {goalsToday.length
+                ? `${activeGoalsToday} of ${goalsToday.length} goals completed today`
+                : 'Choose one short task now; detailed analytics can wait.'}
+            </p>
+          </div>
+          <span className="shrink-0 rounded-full bg-emerald-500/15 px-2.5 py-1 text-sm font-bold text-emerald-300">
+            {goalsToday.length ? `${Math.round((activeGoalsToday / goalsToday.length) * 100)}%` : 'Ready'}
+          </span>
+        </div>
+        <div className="mt-3 grid grid-cols-2 gap-2">
+          {nextOpenGoal ? (
+            <Button variant="primary" fullWidth onClick={() => handleToggleGoal(nextOpenGoal.id)}>
+              <CheckCircle2 className="h-4 w-4" aria-hidden="true" /> Mark done
+            </Button>
+          ) : (
+            <Button variant="primary" fullWidth onClick={handleLaunchMock}>
+              <Play className="h-4 w-4" aria-hidden="true" /> {mockTest ? 'Start practice' : 'Find a test'}
+            </Button>
+          )}
+          <Button variant="secondary" fullWidth onClick={() => setCurrentView('daily-goals')}>
+            All goals <ChevronRight className="h-4 w-4" aria-hidden="true" />
+          </Button>
+        </div>
+      </section>
 
       {/* Proactive Connect AI Weakness Diagnostic Card — only with real attempts */}
       {showWeaknessCard && (
@@ -869,11 +908,24 @@ export const StudentDashboard: React.FC = () => {
         </StaggerItem>
       </StaggerList>
 
-      {/* Recharts-Powered Performance Trends Analytics (Supabase-integrated) */}
-      <PerformanceTrendsAnalytics />
+      {/* Deep analytics are one tap away on phones instead of occupying several
+          screens before the student's actionable goals. Tablet/desktop CSS
+          expands this wrapper permanently and hides the disclosure summary. */}
+      <details className="mobile-dashboard-disclosure rounded-2xl bg-slate-900/70 sm:bg-transparent">
+        <summary className="cursor-pointer list-none px-4 py-3 text-sm font-bold text-slate-200 sm:hidden">
+          <span className="flex items-center justify-between gap-3">
+            <span className="flex items-center gap-2"><TrendingUp className="h-4 w-4 text-cyan-400" /> Performance &amp; study patterns</span>
+            <span className="text-cyan-300">View details</span>
+          </span>
+        </summary>
+        <div className="space-y-4 pt-2 sm:pt-0">
+          {/* Recharts-Powered Performance Trends Analytics (Supabase-integrated) */}
+          <PerformanceTrendsAnalytics />
 
-      {/* Study-consistency heatmap built from the student's real goals + test activity */}
-      <HeatmapCalendar dailyGoals={dailyGoals} testAttempts={testAttempts} weeks={20} />
+          {/* Study-consistency heatmap built from the student's real goals + test activity */}
+          <HeatmapCalendar dailyGoals={dailyGoals} testAttempts={testAttempts} weeks={20} />
+        </div>
+      </details>
 
       {/* Horizontal Scrolling Chips for Quick Subject Focus */}
       {/* ✨ Animation: chip row staggers in 0.1s apart; each chip springs on hover/tap */}

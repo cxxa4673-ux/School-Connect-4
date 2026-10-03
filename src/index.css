@@ -517,6 +517,45 @@ button:not([data-glyph-cell]):not([data-structural])[class*="border-slate-"] {
   border-color: var(--sc-border-control);
 }
 
+/* Phone ergonomics ------------------------------------------------------- *
+ * A 32–36px desktop control is efficient with a pointer but too easy to miss
+ * with a thumb. On phone-sized viewports every ordinary action gets a 44px
+ * minimum target, while compact chart cells and deliberately shaped launchers
+ * keep their own geometry. Small/helper copy also steps up to 14px on phones;
+ * 12px remains available for dense desktop metadata only. */
+@media (max-width: 767px) {
+  button:not([data-glyph-cell]):not([data-structural]),
+  input:not([type="hidden"]),
+  select {
+    min-height: 2.75rem;
+  }
+
+  .text-xs,
+  .text-\[9px\],
+  .text-\[10px\],
+  .text-\[11px\] {
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+  }
+
+  /* A clipped edge is an affordance: unlike a completely hidden scrollbar it
+     makes horizontally scrollable filters/tables visibly continue off-screen. */
+  :is(.overflow-x-auto, .no-scrollbar) {
+    -webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 22px), transparent 100%);
+    mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 22px), transparent 100%);
+    overscroll-behavior-inline: contain;
+  }
+}
+
+/* Native <details> keeps secondary dashboard analytics collapsed on a phone.
+   From tablet upward it becomes a transparent layout wrapper, even when the
+   user did not open it at the smaller breakpoint. */
+@media (min-width: 640px) {
+  .mobile-dashboard-disclosure:not([open]) > :not(summary) {
+    display: block;
+  }
+}
+
 /* Smooth theme switching — colour/background only, never transforms (so the
    motion/react animations are unaffected). */
 html.theme-ready,
@@ -558,7 +597,9 @@ html.theme-ready * {
     padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
   }
   .safe-area-pt {
-    padding-top: max(0.5rem, env(safe-area-inset-top));
+    /* Do not add a permanent spacer in ordinary browsers; only reserve the
+       actual notch/status-bar inset in standalone/full-screen mode. */
+    padding-top: env(safe-area-inset-top, 0px);
   }
   
   /* Hide scrollbars for clean horizontal chip carousels */
