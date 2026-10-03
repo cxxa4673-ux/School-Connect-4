@@ -621,11 +621,22 @@ const sqlStr = (v) => (v === undefined || v === null ? 'NULL' : `'${String(v).re
 const sqlArr = (a) => `ARRAY[${a.map(sqlStr).join(',')}]::text[]`;
 const sqlNum = (v) => (typeof v === 'number' && Number.isFinite(v) ? String(v) : 'NULL');
 
+/**
+ * The sentinel owner of bundled platform content (mirrors
+ * PLATFORM_CONTENT_OWNER_ID in src/lib/platformContentOwnership.ts). Seeded
+ * rows must NOT be unowned: the dated-NEET guard installed by
+ * supabase/NEET_PYQ_ONE_SHOT.sql rejects a date-labelled NEET row whose
+ * author_id is empty, and an owned-by-platform row stays manageable by every
+ * platform admin even after the account that pasted this file is deleted.
+ */
+const PLATFORM_OWNER = 'platform';
+
 function questionRowSql(q, testId) {
   return `(${[
     sqlStr(q.id), sqlStr(testId), sqlStr(q.subject), sqlStr(q.chapter), sqlStr(q.topic), sqlStr(q.examType), sqlNum(q.year),
     sqlStr(q.shiftOrSet), sqlStr(q.questionText), sqlStr(q.questionType), sqlArr(q.options), sqlNum(q.correctOptionIndex),
     sqlNum(q.numericalAnswer), sqlNum(q.numericalTolerance), sqlStr(q.explanation), sqlStr(q.difficulty), sqlArr(q.tags),
+    sqlStr(PLATFORM_OWNER),
   ].join(', ')})`;
 }
 /** Mirror of dataService.stripEmbeddedAnswers: the world-readable `tests.questions`
@@ -639,6 +650,7 @@ function testRowSql(t) {
     sqlStr(t.id), sqlStr(t.title), sqlNum(t.durationMinutes), sqlNum(t.totalMarks), sqlStr(t.targetExam), sqlStr(t.testType),
     sqlStr(t.subject), sqlNum(t.year), sqlArr(t.instructions), sqlStr(t.authorName), sqlStr(t.difficulty),
     `${sqlStr(ids)}::jsonb`, t.isPublic ? 'true' : 'false', sqlNum(t.marksPerQuestion), sqlNum(t.negativeMarks),
+    sqlStr(PLATFORM_OWNER),
   ].join(', ')})`;
 }
 function buildSql(tests, standalone) {
@@ -652,15 +664,20 @@ function buildSql(tests, standalone) {
     '-- tests.is_public, tests.marks_per_question / negative_marks).',
     '-- Run with the service role (Supabase SQL editor) — the anon/authenticated roles',
     '-- cannot write answer columns.',
+    "-- Rows are owned by the 'platform' sentinel (src/lib/platformContentOwnership.ts):",
+    '-- every platform admin can manage them, they survive an admin account being',
+    '-- deleted, and the dated-NEET guard (supabase/NEET_PYQ_ONE_SHOT.sql), which',
+    '-- rejects an unowned date-labelled NEET row, accepts them. An existing owner',
+    '-- is never overwritten on re-run (COALESCE in the DO UPDATE).',
     'BEGIN;',
     '',
   ];
   lines.push(
-    'INSERT INTO tests (id, title, duration_minutes, total_marks, target_exam, test_type, subject, year, instructions, author_name, difficulty, questions, is_public, marks_per_question, negative_marks) VALUES',
+    'INSERT INTO tests (id, title, duration_minutes, total_marks, target_exam, test_type, subject, year, instructions, author_name, difficulty, questions, is_public, marks_per_question, negative_marks, author_id) VALUES',
   );
   lines.push(tests.map(testRowSql).join(',\n'));
   lines.push(
-    'ON CONFLICT (id) DO UPDATE SET title = EXCLUDED.title, duration_minutes = EXCLUDED.duration_minutes, total_marks = EXCLUDED.total_marks, target_exam = EXCLUDED.target_exam, test_type = EXCLUDED.test_type, subject = EXCLUDED.subject, year = EXCLUDED.year, instructions = EXCLUDED.instructions, author_name = EXCLUDED.author_name, difficulty = EXCLUDED.difficulty, questions = EXCLUDED.questions, is_public = EXCLUDED.is_public, marks_per_question = EXCLUDED.marks_per_question, negative_marks = EXCLUDED.negative_marks;',
+    'ON CONFLICT (id) DO UPDATE SET title = EXCLUDED.title, duration_minutes = EXCLUDED.duration_minutes, total_marks = EXCLUDED.total_marks, target_exam = EXCLUDED.target_exam, test_type = EXCLUDED.test_type, subject = EXCLUDED.subject, year = EXCLUDED.year, instructions = EXCLUDED.instructions, author_name = EXCLUDED.author_name, difficulty = EXCLUDED.difficulty, questions = EXCLUDED.questions, is_public = EXCLUDED.is_public, marks_per_question = EXCLUDED.marks_per_question, negative_marks = EXCLUDED.negative_marks, author_id = COALESCE(tests.author_id, EXCLUDED.author_id);',
     '',
   );
   const rows = [];
@@ -670,11 +687,11 @@ function buildSql(tests, standalone) {
   const CHUNK = 100;
   for (let i = 0; i < rows.length; i += CHUNK) {
     lines.push(
-      'INSERT INTO questions (id, test_id, subject, chapter, topic, exam_type, year, shift_or_set, question_text, question_type, options, correct_option_index, numerical_answer, numerical_tolerance, explanation, difficulty, tags) VALUES',
+      'INSERT INTO questions (id, test_id, subject, chapter, topic, exam_type, year, shift_or_set, question_text, question_type, options, correct_option_index, numerical_answer, numerical_tolerance, explanation, difficulty, tags, author_id) VALUES',
     );
     lines.push(rows.slice(i, i + CHUNK).join(',\n'));
     lines.push(
-      'ON CONFLICT (id) DO UPDATE SET test_id = EXCLUDED.test_id, subject = EXCLUDED.subject, chapter = EXCLUDED.chapter, topic = EXCLUDED.topic, exam_type = EXCLUDED.exam_type, year = EXCLUDED.year, shift_or_set = EXCLUDED.shift_or_set, question_text = EXCLUDED.question_text, question_type = EXCLUDED.question_type, options = EXCLUDED.options, correct_option_index = EXCLUDED.correct_option_index, numerical_answer = EXCLUDED.numerical_answer, numerical_tolerance = EXCLUDED.numerical_tolerance, explanation = EXCLUDED.explanation, difficulty = EXCLUDED.difficulty, tags = EXCLUDED.tags;',
+      'ON CONFLICT (id) DO UPDATE SET test_id = EXCLUDED.test_id, subject = EXCLUDED.subject, chapter = EXCLUDED.chapter, topic = EXCLUDED.topic, exam_type = EXCLUDED.exam_type, year = EXCLUDED.year, shift_or_set = EXCLUDED.shift_or_set, question_text = EXCLUDED.question_text, question_type = EXCLUDED.question_type, options = EXCLUDED.options, correct_option_index = EXCLUDED.correct_option_index, numerical_answer = EXCLUDED.numerical_answer, numerical_tolerance = EXCLUDED.numerical_tolerance, explanation = EXCLUDED.explanation, difficulty = EXCLUDED.difficulty, tags = EXCLUDED.tags, author_id = COALESCE(questions.author_id, EXCLUDED.author_id);',
       '',
     );
   }

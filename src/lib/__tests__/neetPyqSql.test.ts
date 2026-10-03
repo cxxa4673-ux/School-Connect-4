@@ -116,4 +116,35 @@ describe('single Supabase NEET SQL paste', () => {
       expect(rows[0]).toMatchObject({ author_id: 'real-admin-id', correct_option_index: 1 });
     } finally { await db.close(); }
   }, 30_000);
+
+  /**
+   * The bundled question banks are owned by the 'platform' sentinel, not by a
+   * profile row: that is what keeps them manageable after the admin account
+   * that installed them is deleted. Before this case the guard demanded a real
+   * profile, so installing the NEET-UG PYQ bank — through the in-app installer
+   * OR by pasting data/question-banks/supabase/seed_question_banks.sql — died
+   * with "Incomplete dated NEET PYQ" on every project that had run this script.
+   */
+  it('accepts platform-owned bundled bank rows while still refusing unowned ones', async () => {
+    const db = await database();
+    try {
+      await db.exec(sql);
+      const insert = (id: string, authorId: string | null) => db.query(`
+        INSERT INTO public.questions (id, exam_type, subject, chapter, topic, year,
+          shift_or_set, question_text, question_type, options, correct_option_index,
+          explanation, author_id)
+        VALUES ($1, 'NEET UG', 'Physics', 'Laws of Motion', 'Connected bodies', 2024,
+          '2024-05-05 | NEET-UG | Main', 'Bundled bank fixture?', 'single_correct',
+          ARRAY['one','two','three','four'], 2, 'Worked solution with steps.', $2)
+      `, [id, authorId]);
+
+      await expect(insert('unowned-row', null)).rejects.toThrow(/Incomplete dated NEET PYQ/);
+      await expect(insert('blank-owner-row', '  ')).rejects.toThrow(/Incomplete dated NEET PYQ/);
+      await expect(insert('stranger-row', 'not-a-profile')).rejects.toThrow(/Incomplete dated NEET PYQ/);
+
+      await insert('platform-row', 'platform');
+      const { rows } = await db.query<{ id: string; author_id: string }>('SELECT id, author_id FROM public.questions');
+      expect(rows).toEqual([{ id: 'platform-row', author_id: 'platform' }]);
+    } finally { await db.close(); }
+  }, 30_000);
 });

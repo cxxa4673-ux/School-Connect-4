@@ -19,7 +19,11 @@
  * wrong.
  *
  * WHAT IT CHECKS (isolated in-memory Postgres, never touches a real project)
- *   A. the real schema is built first (public/dashboard_setup.sql),
+ *   A. the real schema is built first (public/dashboard_setup.sql), plus the
+ *      dated-NEET guard trigger from supabase/NEET_PYQ_ONE_SHOT.sql — owners
+ *      are told to run that script, and it REJECTS a date-labelled NEET row
+ *      that has no owner, so the seed has to satisfy it (it does: every row
+ *      carries the 'platform' sentinel owner),
  *   B. the seed applies cleanly,
  *   C. it is re-runnable (ON CONFLICT … DO UPDATE) — apply twice, same counts,
  *   D. the content is actually usable: every question has an answer key, an
@@ -36,6 +40,7 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 
 const SETUP = path.join('public', 'dashboard_setup.sql');
+const NEET_GUARD = path.join('supabase', 'NEET_PYQ_ONE_SHOT.sql');
 const SEED = path.join('data', 'question-banks', 'supabase', 'seed_question_banks.sql');
 const BUNDLE = path.join('data', 'question-banks', 'install-bundle.json');
 
@@ -95,6 +100,24 @@ async function main() {
     process.exit(1);
   }
 
+  // A2. the dated-NEET guard the owner may already have installed. Extracted
+  // from the real one-shot script so this check can never drift from it.
+  const oneShot = readFileSync(NEET_GUARD, 'utf8');
+  const guardStart = oneShot.indexOf('CREATE OR REPLACE FUNCTION public.require_dated_neet_pyq_details');
+  const guardEnd = oneShot.indexOf('EXECUTE FUNCTION public.require_dated_neet_pyq_details();');
+  if (guardStart < 0 || guardEnd < 0) {
+    note(false, `dated-NEET guard not found in ${NEET_GUARD}`);
+    problems.push('guard-missing');
+  } else {
+    try {
+      await db.exec(oneShot.slice(guardStart, guardEnd + 'EXECUTE FUNCTION public.require_dated_neet_pyq_details();'.length));
+      note(true, 'dated-NEET guard trigger installed (as the owner would have it)');
+    } catch (err) {
+      note(false, 'dated-NEET guard trigger failed to install', err.message);
+      problems.push('guard-install');
+    }
+  }
+
   // B + C. the seed applies, twice
   const seedSql = readFileSync(SEED, 'utf8');
   const counts = [];
@@ -142,6 +165,8 @@ async function main() {
     ['no question points at a missing paper', `SELECT count(*)::int AS n FROM questions q WHERE q.test_id IS NOT NULL AND NOT EXISTS (SELECT 1 FROM tests t WHERE t.id = q.test_id)`],
     ['no paper is left private', `SELECT count(*)::int AS n FROM tests WHERE is_public IS DISTINCT FROM true`],
     ['no row lands pre-withdrawn', `SELECT count(*)::int AS n FROM questions WHERE deleted_at IS NOT NULL`],
+    ["every row is owned by the 'platform' sentinel (manageable by any admin, survives account deletion)", `SELECT count(*)::int AS n FROM questions WHERE coalesce(btrim(author_id), '') <> 'platform'`],
+    ["every paper is owned by the 'platform' sentinel", `SELECT count(*)::int AS n FROM tests WHERE coalesce(btrim(author_id), '') <> 'platform'`],
   ];
   for (const [label, sql] of checks) {
     const bad = (await db.query(sql)).rows[0].n;

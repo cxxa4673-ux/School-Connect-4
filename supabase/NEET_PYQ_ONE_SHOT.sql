@@ -131,7 +131,8 @@ CREATE INDEX IF NOT EXISTS idx_questions_neet_year_subject_active
   WHERE exam_type = 'NEET UG' AND deleted_at IS NULL;
 
 -- Admin API performs the same checks. A DB trigger also rejects incomplete
--- date-labelled NEET rows written directly in SQL, without changing or
+-- date-labelled NEET rows written directly in SQL (the bundled platform banks
+-- pass it: they carry author_id = 'platform', the sentinel owner), without changing or
 -- inventing any existing question/answer. Ordinary practice rows unaffected.
 -- IMPORTANT: the legacy questions table defaults correct_option_index to 0.
 -- A raw SQL INSERT must ALWAYS explicitly supply the verified index; a trigger
@@ -156,7 +157,13 @@ BEGIN
        OR NEW.correct_option_index IS NULL OR NEW.correct_option_index NOT BETWEEN 0 AND 3
        OR nullif(btrim(NEW.explanation), '') IS NULL OR char_length(NEW.explanation) > 10000
        OR nullif(btrim(NEW.author_id), '') IS NULL
-       OR NOT EXISTS (SELECT 1 FROM public.profiles p WHERE p.id = NEW.author_id) THEN
+       -- 'platform' is the sentinel owner used by the bundled question banks
+       -- (src/lib/platformContentOwnership.ts). It is deliberately NOT a
+       -- profile row: platform-owned content must survive the deletion of the
+       -- admin account that installed it, and every platform admin can manage
+       -- it. Any other id must still be a real, living profile.
+       OR (lower(btrim(NEW.author_id)) <> 'platform'
+           AND NOT EXISTS (SELECT 1 FROM public.profiles p WHERE p.id = NEW.author_id)) THEN
       RAISE EXCEPTION 'Incomplete dated NEET PYQ: verify year, subject/chapter/topic, question, all 4 options, correct key, detailed explanation and real author profile.'
         USING ERRCODE = '23514';
     END IF;

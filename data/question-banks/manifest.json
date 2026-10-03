@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-10-03T10:49:53.819Z",
+  "generatedAt": "2026-10-03T13:06:58.953Z",
   "generator": "scripts/build-question-banks.mjs",
   "format": "School-Connect `Question` / `Test` interfaces (src/types.ts), camelCase. SQL seed uses the snake_case Supabase columns.",
   "files": {

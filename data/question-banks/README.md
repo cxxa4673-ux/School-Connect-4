@@ -78,6 +78,21 @@ git clone https://github.com/AkashPriyadarshii/neet-cbt /tmp/neet-cbt   # option
 node scripts/build-question-banks.mjs --source /tmp/online-exam-questions --neet-cbt /tmp/neet-cbt
 ```
 
+### Ownership of seeded rows
+
+Everything the seed/installer writes is owned by the `platform` sentinel
+(`PLATFORM_CONTENT_OWNER_ID`, `src/lib/platformContentOwnership.ts`) instead of
+a person. That keeps the bank manageable by whoever holds platform-admin access
+today — it does not disappear or lock up when the account that installed it is
+deleted — and it satisfies the dated-NEET guard in
+`supabase/NEET_PYQ_ONE_SHOT.sql`, which rejects a date-labelled NEET row that
+has no owner. Re-running the seed never overwrites an existing owner
+(`author_id = COALESCE(<table>.author_id, EXCLUDED.author_id)`).
+
+**If you already ran `supabase/NEET_PYQ_ONE_SHOT.sql` on your project, run it
+again once** (it is re-runnable): the older version of its trigger demanded a
+real profile id and would reject the NEET PYQ rows.
+
 Verify the result actually loads into a database (isolated in-memory Postgres,
 applies the real schema, then the seed twice):
 

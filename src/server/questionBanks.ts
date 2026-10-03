@@ -30,6 +30,7 @@
  * fake.
  */
 import bundle from '../../data/question-banks/install-bundle.json';
+import { PLATFORM_CONTENT_OWNER_ID } from '../lib/platformContentOwnership';
 
 // --------------------------------------------------------------------------- types
 
@@ -217,8 +218,17 @@ export function bankAsClientPayload(bank: QuestionBank): {
 /**
  * Database rows for one bank. `installedBy` is recorded as author_id on the
  * tests so the installing staff account can manage (delete / republish) them
- * from the Test Series like any paper it authored; questions stay unattributed
- * (authorless bank content is filtered as "platform" content by the client).
+ * from the Test Series like any paper it authored.
+ *
+ * Questions are owned by the PLATFORM sentinel, not by the installer and not
+ * by nobody. Two reasons:
+ *   1. the bank must survive the installer's account being deleted — exactly
+ *      the failure this console shipped a recovery flow for;
+ *   2. the dated-NEET guard (supabase/NEET_PYQ_ONE_SHOT.sql) rejects a
+ *      date-labelled NEET row with an empty author_id, so an unattributed
+ *      insert would make installing the NEET PYQ bank fail outright on any
+ *      project that ran that script.
+ * The client already renders a sentinel-owned row with the PLATFORM badge.
  */
 export function bankToRows(bank: QuestionBank, installedBy: string | null): { tests: TestRow[]; questions: QuestionRow[] } {
   const byId = new Map(bank.questions.map((q) => [q.id, q]));
@@ -266,7 +276,7 @@ export function bankToRows(bank: QuestionBank, installedBy: string | null): { te
     key_concept: q.keyConcept ?? null,
     difficulty: q.difficulty,
     tags: q.tags || [],
-    author_id: null,
+    author_id: PLATFORM_CONTENT_OWNER_ID,
   }));
   return { tests, questions };
 }
