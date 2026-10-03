@@ -72,6 +72,10 @@ ALTER TABLE IF EXISTS public.exam_options
 --    up with the documented rule. The platform owner goes through the server
 --    route, which re-checks the capability and needs no policy of its own.
 -- ----------------------------------------------------------------------------
+-- Remove 046's legacy permissive ALL policy: PostgreSQL combines permissive
+-- policies with OR, so leaving it in place would bypass the staff checks below.
+DROP POLICY IF EXISTS "Staff manage syllabus chapters" ON public.syllabus_chapters;
+
 DROP POLICY IF EXISTS "syllabus_insert_auth" ON public.syllabus_chapters;
 DROP POLICY IF EXISTS "syllabus_write_auth" ON public.syllabus_chapters;
 DROP POLICY IF EXISTS "syllabus_delete_auth" ON public.syllabus_chapters;
