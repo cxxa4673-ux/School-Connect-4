@@ -1631,11 +1631,41 @@ export async function upgradeLocalSessionToSupabase(
   const supabase = getSupabase();
   if (!supabase) return { ok: false, reason: 'no-supabase-client' };
 
-  // Already server-backed? Nothing to repair — and re-running the bridge would
-  // rotate a perfectly good session (and its refresh token) for no reason.
+  // Already server-backed? Nothing to repair — PROVIDED the session belongs to
+  // the account this device session is showing. A JWT left behind by a
+  // different sign-in on this device is worse than no session at all: every
+  // write is stamped with the device profile's id while `auth.uid()` resolves
+  // to the OTHER account, so owner-scoped RLS rejects every batch
+  // ("new row violates row-level security policy for table …") and the
+  // sync-issue banner pins on a state the app otherwise never repairs — this
+  // exact short-circuit hid the mismatch forever. Detach the stale session
+  // (LOCAL scope only: the other account stays signed in on its own devices),
+  // then fall through and mint the correct one from the Firebase identity.
   try {
     const { data } = await supabase.auth.getSession();
-    if (data.session) return { ok: true, alreadySignedIn: true };
+    if (data.session) {
+      const localProfile = restoreLocalSession();
+      const sessionUserId = data.session.user?.id;
+      if (!localProfile?.id || !sessionUserId || localProfile.id === sessionUserId) {
+        return { ok: true, alreadySignedIn: true };
+      }
+      console.warn(
+        '[auth] the stored Supabase session belongs to a different account than the active ' +
+          'device session — detaching it (writes were failing RLS) and re-minting.'
+      );
+      try {
+        // `scope: 'local'` clears ONLY this browser — no server sign-out, so
+        // the other account's sessions elsewhere are untouched. supabase-js
+        // emits SIGNED_OUT; the shell is local-backed, so the subscriber
+        // restores the device profile and re-enters this repair via
+        // `attemptSessionUpgrade` (which the in-flight ref dedupes).
+        await supabase.auth.signOut({ scope: 'local' });
+      } catch {
+        // Could not clear the stored session — do NOT mint another identity on
+        // top of it (that would re-arm the same mismatch). Report and stop.
+        return { ok: false, reason: 'stale-session-detach-failed' };
+      }
+    }
   } catch {
     return { ok: false, reason: 'session-read-failed' };
   }

@@ -85,6 +85,26 @@ const SOFT_DELETE_TABLES: ReadonlySet<string> = new Set([
 ]);
 
 /**
+ * Collections whose table RLS is strictly owner-scoped — the policy is
+ * `user_id = auth.uid()::text` (migrations 003 and 014: personal study data).
+ * For these, a row stamped with any user id other than the session's is a
+ * guaranteed row-level-security rejection, so `upsertCollectionResult` holds
+ * it back pre-flight instead of firing a doomed write (and pinning the
+ * sync-issue banner on a state retry cannot fix).
+ *
+ * Deliberately narrow: shared tables (chat, study_friends, study_groups,
+ * forum_threads) legitimately carry rows whose `userId` is the counterpart's,
+ * so they must NOT be filtered by this check.
+ */
+const OWNER_SCOPED_COLLECTIONS: ReadonlySet<CollectionKey> = new Set([
+  'studySessions',
+  'flashcards',
+  'mindMaps',
+  'dailyGoals',
+  'bookmarks',
+]);
+
+/**
  * Read sources that were discovered at runtime NOT to expose `deleted_at`.
  *
  * Reads can come from a VIEW instead of the base table (see READ_VIEW_MAP), and
@@ -1155,21 +1175,61 @@ export async function upsertCollectionResult<RowType extends Record<string, unkn
   // sync once a real session exists (e.g. after sign-in, when ensureProfile /
   // the write-through effects re-run).
   let hasSession = false;
+  let authUserId: string | null = null;
   try {
     const { data } = await supabase.auth.getSession();
     hasSession = Boolean(data.session);
+    authUserId = data.session?.user?.id ?? null;
   } catch {
     // Storage unavailable (private mode) or no auth handle — cannot confirm a
     // session; skip safely rather than fire a guaranteed-rejected write.
     hasSession = false;
+    authUserId = null;
   }
   if (!hasSession) {
     completeAll('error');
     return { ok: false, skipped: true, error: 'Not signed in.' };
   }
 
+  // A session EXISTS but belongs to a different account than the app profile
+  // (a Google/phone/OTP fallback sign-in on a device that still holds a JWT
+  // from a previous sign-in). Owner-scoped tables — RLS is strictly
+  // `user_id = auth.uid()` — can NEVER accept those rows: every fire is a
+  // guaranteed "new row violates row-level security policy", pinning the
+  // sync-issue banner on a state the retry button cannot repair. Hold those
+  // rows back pre-flight instead; the localStorage cache stays authoritative,
+  // the write-through effects re-send on the next change, and the
+  // session-repair loop (upgradeLocalSessionToSupabase) realigns the two
+  // identities — after which the held rows sync on their own.
+  let writable = rows;
+  if (authUserId && OWNER_SCOPED_COLLECTIONS.has(collection)) {
+    const held = rows.filter(
+      (row) => typeof row.userId === 'string' && row.userId !== authUserId
+    );
+    if (held.length > 0) {
+      console.warn(
+        `[dataService] Holding ${held.length} ${collection} row(s) on this device: they belong to ` +
+          'a different account than the active Supabase session. They sync automatically once ' +
+          'the session is repaired.'
+      );
+      const heldSet = new Set(held);
+      writable = rows.filter((row) => !heldSet.has(row)) as RowType[];
+      if (writable.length === 0) {
+        // Nothing in this batch can land — same contract as the 'Not signed
+        // in.' skip above: not a sync ERROR (nothing was lost), so the banner
+        // stays quiet.
+        completeAll('error');
+        return {
+          ok: false,
+          skipped: true,
+          error: 'Account mismatch — keeping changes on this device until the session is repaired.',
+        };
+      }
+    }
+  }
+
   const table = TABLE_MAP[collection];
-  const outcome = await upsertWithIsolation(collection, rows, supabase, table);
+  const outcome = await upsertWithIsolation(collection, writable, supabase, table);
 
   if (outcome.ok) {
     clearCollectionError(table);
