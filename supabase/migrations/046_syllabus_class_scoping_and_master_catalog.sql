@@ -97,6 +97,8 @@ CREATE TABLE IF NOT EXISTS public.syllabus_chapters (
 
 ALTER TABLE public.syllabus_chapters ADD COLUMN IF NOT EXISTS label TEXT;
 ALTER TABLE public.syllabus_chapters ADD COLUMN IF NOT EXISTS name TEXT;
+ALTER TABLE public.syllabus_chapters ADD COLUMN IF NOT EXISTS target_exam TEXT DEFAULT 'JEE Main';
+ALTER TABLE public.syllabus_chapters ADD COLUMN IF NOT EXISTS expected_questions INTEGER DEFAULT 1;
 
 -- 5. STUDENT PROGRESS & TRACKING TABLE
 CREATE TABLE IF NOT EXISTS public.student_syllabus_progress (

@@ -892,7 +892,7 @@ CREATE POLICY "message_update_own" ON chat_messages FOR UPDATE
 --   * = policy created here or in 003; legacy anon-* write policies removed.
 --
 --   PROFILES
---     SELECT  anon_select_profiles (open — needed to link/mirror) 
+--     SELECT  anon_select_profiles (open — needed to link/mirror)
 --     INSERT  profile_insert_own  (authenticated, id = auth.uid()::text)        ✓
 --     UPDATE  profile_update_own  (authenticated, id = auth.uid()::text)        ✓
 --     DELETE  profile_delete_own  (authenticated, id = auth.uid()::text)        ✓
@@ -923,7 +923,7 @@ CREATE POLICY "message_update_own" ON chat_messages FOR UPDATE
 --     SELECT  channel_member_select (authenticated member/moderator)      ✓
 --     INSERT  channel_member_insert (authenticated member/moderator)      ✓
 --     UPDATE  channel_member_update (authenticated member/moderator)      ✓
---     DELETE  — none (channel deletion not needed; no anon delete remains) 
+--     DELETE  — none (channel deletion not needed; no anon delete remains)
 --
 --   CHAT_MESSAGES
 --     SELECT  message_member_select (authenticated, in channel)           ✓
