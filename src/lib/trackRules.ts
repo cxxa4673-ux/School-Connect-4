@@ -15,12 +15,14 @@ const EXAM_ELIGIBLE_CLASS = /(Class (9|10|11|12)|Dropper)/i;
 export const canSelectExam = (standardClass?: string) =>
   !!standardClass && EXAM_ELIGIBLE_CLASS.test(standardClass);
 
-export const seesPYQ = (u: Pick<UserProfile, 'role' | 'targetExam'>) =>
+export const seesPYQ = (
+  u: Pick<UserProfile, 'role' | 'targetExam' | 'standardClass'>,
+) =>
   u.role === 'institution_admin'
     ? true
     : u.role === 'teacher'
       ? false
-      : !!u.targetExam;
+      : Boolean(u.targetExam || u.standardClass || u.role === 'student');
 
 export const seesClassroomTests = (
   u: Pick<UserProfile, 'role' | 'institutionId'>,
@@ -34,7 +36,7 @@ export const seesClassroomTests = (
 /** Profile-level gate for the two track views; every other view passes. */
 export const trackViewAllowed = (
   view: string,
-  u: Pick<UserProfile, 'role' | 'targetExam' | 'institutionId'>,
+  u: Pick<UserProfile, 'role' | 'targetExam' | 'institutionId' | 'standardClass'>,
 ) =>
   view === 'pyq'
     ? seesPYQ(u)

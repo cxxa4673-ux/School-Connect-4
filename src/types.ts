@@ -376,6 +376,9 @@ export interface Question {
   /** Display name of the author, mirroring Test/ResourceItem. Added with the
    *  fix for M2 — teacher questions were stored with no attribution at all. */
   authorName?: string;
+  /** Optional class level tag (e.g. 'Class 10', 'Class 12') for class-scoped filtering. */
+  standardClass?: string;
+  classLevel?: string;
 }
 
 /** An image attached to an AI chat message (base64 data + MIME type). */
@@ -411,6 +414,10 @@ export interface Test {
   authorId?: string; // who created the test (teacher / institution admin)
   institutionId?: string; // which institution owns it (scoping)
   isPublic?: boolean; // public tests are visible across institutions
+  /** Optional class / batch scoping for school & practice papers. */
+  standardClass?: string;
+  classLevel?: string;
+  batchId?: string;
   difficulty: 'Easy' | 'Moderate' | 'Challenging';
   /** Marks for a correct answer (default 4, JEE pattern). */
   marksPerQuestion?: number;

@@ -79,7 +79,7 @@ const TYPE_CHIP: Record<string, string> = {
  * hai: ek jagah badlo to poore app me badalta hai.
  */
 export const Library: React.FC = () => {
-  const { currentUser, marketplaceItems, setCurrentView } = useApp();
+  const { currentUser, platformAdmin = false, marketplaceItems, setCurrentView } = useApp();
   // PYQ/syllabus se "Library me kholo" aaya ho to seedha usi chapter par khulo.
   const focus = useMemo(() => takeLibraryFocus(), []);
   // "Nayi book publish karo" jaise buttons ka publish-intent: School Library
@@ -156,7 +156,7 @@ export const Library: React.FC = () => {
       ) : (
         <SchoolLibrary
           items={allItems}
-          user={currentUser}
+          user={{ ...currentUser, platformAdmin }}
           initial={focus}
           manageIntent={manageIntent}
         />
@@ -167,7 +167,7 @@ export const Library: React.FC = () => {
 
 type SchoolLibraryProps = {
   items: ResourceItem[];
-  user: { role?: string; standardClass?: string; targetExam?: string; institutionId?: string };
+  user: { id?: string; role?: string; standardClass?: string; targetExam?: string; institutionId?: string; platformAdmin?: boolean };
   /** PYQ/syllabus se aaya hua focus (class/subject/chapter). */
   initial?: { classLevel: number; subject: string; chapter: string } | null;
   /** "Nayi book publish karo" jaise buttons ka intent — publish panel khula mile. */
@@ -177,14 +177,19 @@ type SchoolLibraryProps = {
 const SchoolLibrary: React.FC<SchoolLibraryProps> = ({ items, user, initial, manageIntent }) => {
   // `user` yahan sirf role/class ka slice hai — usage ka hisaab poore account
   // (id) par hota hai, isliye context se lete hain.
-  const { currentUser } = useApp();
+  const { currentUser, syllabus = [] } = useApp();
   const accountId = currentUser?.id;
   const classOptions = useMemo(() => libraryClassesFor(user), [user]);
-  const [classLevel, setClassLevel] = useState<number>(
-    initial && classOptions.some((c) => c.value === initial.classLevel)
-      ? initial.classLevel
-      : (classOptions[0]?.value ?? 11),
-  );
+  const [classLevel, setClassLevel] = useState<number>(() => {
+    if (initial && classOptions.some((c) => c.value === initial.classLevel)) {
+      return initial.classLevel;
+    }
+    const ownNum = parseInt(String(user.standardClass || '').replace(/\D/g, ''), 10);
+    if (Number.isFinite(ownNum) && classOptions.some((c) => c.value === ownNum)) {
+      return ownNum;
+    }
+    return classOptions[0]?.value ?? 11;
+  });
   const allowed = useMemo(() => visibleLibraryItems(items, user), [items, user]);
 
   /**
@@ -226,10 +231,22 @@ const SchoolLibrary: React.FC<SchoolLibraryProps> = ({ items, user, initial, man
   const [usageTick, setUsageTick] = useState(0);
   const [selected, setSelected] = useState<ResourceItem | null>(null);
 
-  const chapters = useMemo(
-    () => libraryChaptersFor(allowed, classLevel, subject),
-    [allowed, classLevel, subject],
-  );
+  const chapters = useMemo(() => {
+    const base = libraryChaptersFor(allowed, classLevel, subject);
+    const seen = new Set(base.map((c) => c.title.trim().toLowerCase()));
+    let next = (base[base.length - 1]?.no || 0) + 1;
+    const merged = [...base];
+    for (const ch of syllabus) {
+      if (ch.standardClass === `Class ${classLevel}` && ch.subject === subject) {
+        const title = (ch.name || '').trim();
+        if (title && !seen.has(title.toLowerCase())) {
+          seen.add(title.toLowerCase());
+          merged.push({ no: next++, title });
+        }
+      }
+    }
+    return merged;
+  }, [allowed, classLevel, subject, syllabus]);
 
   const forScope = useMemo(() => {
     const cls = itemsForClass(allowed, classLevel).filter((i) => i.subject === subject);

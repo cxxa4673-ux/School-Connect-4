@@ -108,6 +108,20 @@ describe('normalizeChapterPayload', () => {
     expect(parsed.ok && parsed.row.exams).toEqual(['JEE Main', 'WBJEE', 'Boards']);
   });
 
+  it('accepts Science subject for Class 6–10 chapters', () => {
+    const parsed = normalizeChapterPayload({
+      ...chapter,
+      subject: 'Science',
+      standardClass: 'Class 10',
+      targetExam: 'CBSE Class 10',
+    });
+    expect(parsed.ok).toBe(true);
+    if (parsed.ok) {
+      expect(parsed.row.subject).toBe('Science');
+      expect(parsed.row.standard_class).toBe('Class 10');
+    }
+  });
+
   it('never marks a published topic as completed (that is the student\'s own progress)', () => {
     const parsed = normalizeChapterPayload({
       ...chapter,

@@ -18,7 +18,7 @@
  */
 import type { SubjectName, SyllabusChapter, SyllabusTopic } from '../types';
 
-const SUBJECTS: SubjectName[] = ['Physics', 'Chemistry', 'Mathematics', 'Biology'];
+const SUBJECTS: SubjectName[] = ['Physics', 'Chemistry', 'Mathematics', 'Biology', 'Science'];
 const STATUSES: SyllabusChapter['status'][] = ['Not Started', 'In Progress', 'Completed', 'Needs Revision'];
 
 export function hydrateSyllabusChapter(row: unknown): SyllabusChapter | null {

@@ -391,16 +391,30 @@ export function filterScopedSyllabusRecords(
 
 /**
  * Scope and filter Marketplace Resources.
+ *
+ * Enforces both demo stripping and school/institution audience isolation:
+ * items scoped to a school (`audience: 'school' | 'institution'` or carrying
+ * `schoolId`/`institutionId` without `audience: 'global' | 'all'`) are visible
+ * only to members of that school (or the item's own author).
  */
 export function filterScopedMarketplace(items: ResourceItem[], user: UserProfile): ResourceItem[] {
   if (!user || !user.id) return [];
   const isDemo = isDemoUser(user);
+  const mySchool = (user.institutionId || '').trim();
   return items.filter((it) => {
     if (!isDemo && it.authorId && DEMO_USER_IDS.has(it.authorId)) {
       // Filter out demo teacher items for real production users
       return false;
     }
-    return true;
+    if (it.authorId && it.authorId === user.id) return true;
+    const itemSchool = (it.schoolId || it.institutionId || '').trim();
+    const isSchoolScoped =
+      it.audience === 'school' ||
+      it.audience === 'institution' ||
+      (Boolean(itemSchool) && it.audience !== 'global' && it.audience !== 'all');
+    if (!isSchoolScoped) return true;
+    if (!mySchool) return false;
+    return itemSchool === mySchool;
   });
 }
 

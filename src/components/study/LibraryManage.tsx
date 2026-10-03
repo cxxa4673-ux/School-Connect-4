@@ -30,7 +30,7 @@ import { Button } from '../ui/Button';
  * vocabulary par Library ka class → subject → chapter browse chalta hai, warna
  * Class 10 ka Science material kahin fit nahi hota.
  */
-const CLASSES = [6, 7, 8, 9, 10, 11, 12];
+const CLASSES = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
 
 const MATERIAL_TYPES: ResourceItem['contentType'][] = [
   'Book',
@@ -97,6 +97,8 @@ export const LibraryManage: React.FC<{
 }> = ({ initialContentType, initialPublishToStore = false }) => {
   const {
     currentUser,
+    platformAdmin = false,
+    syllabus = [],
     marketplaceItems,
     addMarketplaceItem,
     updateMarketplaceItem,
@@ -104,11 +106,13 @@ export const LibraryManage: React.FC<{
     setCurrentView,
   } = useApp();
 
-  const staff = isLibraryStaff(currentUser);
-  const isAdmin = currentUser.role === 'institution_admin';
+  const staff = isLibraryStaff({ ...currentUser, platformAdmin });
+  const hasSchool = Boolean((currentUser.institutionId || '').trim());
+  const isAdmin = currentUser.role === 'institution_admin' || Boolean(platformAdmin);
+  const canChooseAudience = isAdmin || (currentUser.role === 'teacher' && hasSchool);
   const defaultClass = useMemo(() => {
     const n = parseInt(String(currentUser.standardClass || '').replace(/\D/g, ''), 10);
-    return Number.isFinite(n) && n >= 6 && n <= 12 ? n : 11;
+    return Number.isFinite(n) && n >= 1 && n <= 12 ? n : 11;
   }, [currentUser.standardClass]);
 
   /** Aakhri publish — confirmation me "kahan gayi" ke asli links dikhane ke liye. */
@@ -128,10 +132,28 @@ export const LibraryManage: React.FC<{
   const [msg, setMsg] = useState<{ kind: 'ok' | 'err'; text: string } | null>(null);
   const [uploading, setUploading] = useState(false);
 
-  const chapters = useMemo(
-    () => ncertChaptersFor(draft.classLevel, draft.subject),
-    [draft.classLevel, draft.subject],
-  );
+  const chapters = useMemo(() => {
+    const base = [...ncertChaptersFor(draft.classLevel, draft.subject)];
+    const seen = new Set(base.map((c) => c.title.trim().toLowerCase()));
+    let nextNo = (base[base.length - 1]?.globalNo || 0) + 1;
+    for (const ch of syllabus) {
+      if (ch.standardClass === `Class ${draft.classLevel}` && ch.subject === draft.subject) {
+        const title = (ch.name || '').trim();
+        if (title && !seen.has(title.toLowerCase())) {
+          seen.add(title.toLowerCase());
+          base.push({
+            bookId: `syl_${ch.id}`,
+            bookName: `${draft.subject} Class ${draft.classLevel}`,
+            globalNo: nextNo,
+            fileNo: nextNo,
+            title,
+          });
+          nextNo += 1;
+        }
+      }
+    }
+    return base;
+  }, [draft.classLevel, draft.subject, syllabus]);
 
   // A Concept Map (mind map) is usually a single-page image OR a PDF, so its
   // upload accepts both; every other material type stays PDF-only.
@@ -179,16 +201,19 @@ export const LibraryManage: React.FC<{
     }
     const chapter = (draft.chapter === '__custom' ? draft.customChapter : draft.chapter).trim();
 
+    const effectiveAudience: 'school' | 'global' =
+      draft.publishToStore || !hasSchool
+        ? 'global'
+        : canChooseAudience
+          ? draft.audience
+          : 'school';
+
     // Paid/school material ka file URL listing me nahi rakhte (warna bina
     // kharide bhi link mil jata) — wo private table me jata hai, jahan RLS
     // sirf kharidne wale/author/usi school ko deta hai.
     const privateContent = usesPrivateContent({
       price: draft.price,
-      audience: draft.publishToStore
-        ? 'global'
-        : isAdmin
-          ? draft.audience
-          : 'school',
+      audience: effectiveAudience,
     });
     const fileUrl = draft.url.trim();
 
@@ -211,6 +236,9 @@ export const LibraryManage: React.FC<{
       return;
     }
 
+    const schoolScopeId =
+      effectiveAudience === 'school' ? currentUser.institutionId : undefined;
+
     const payload = {
       title,
       contentType: draft.contentType,
@@ -221,11 +249,9 @@ export const LibraryManage: React.FC<{
       // Private content ka link row me nahi — neeche saveItemContent se jata hai.
       url: privateContent ? undefined : fileUrl || undefined,
       // Store global hota hai — publish karne par audience khud 'global' ho jati hai.
-      audience: draft.publishToStore ? ('global' as const) : isAdmin ? draft.audience : ('school' as const),
-      schoolId:
-        draft.publishToStore || (isAdmin && draft.audience === 'global')
-          ? undefined
-          : currentUser.institutionId,
+      audience: effectiveAudience,
+      schoolId: schoolScopeId,
+      institutionId: schoolScopeId,
       price: draft.price.trim() || 'Free',
       storeVisible: draft.publishToStore,
       approvalStatus: draft.publishToStore ? ('approved' as const) : ('draft' as const),
@@ -460,7 +486,7 @@ export const LibraryManage: React.FC<{
         className="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:ring-1 focus:ring-emerald-500"
       />
 
-      {isAdmin && (
+      {canChooseAudience && hasSchool && (
         <div className="flex flex-wrap items-center gap-3 text-[11px]">
           <span className="text-slate-400">Kaun dekhega:</span>
           {(

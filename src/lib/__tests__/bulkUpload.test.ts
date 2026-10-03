@@ -120,6 +120,22 @@ describe('parseNotesUpload', () => {
     expect(parseNotesUpload('   ', 'e.md', base).error).toMatch(/empty/);
   });
 
+  it('stamps classLevel, chapter and school/global audience metadata on uploaded notes', () => {
+    const res = parseNotesUpload(NOTES_MARKDOWN_TEMPLATE, 'notes.md', {
+      ...base,
+      classLevel: 'Class 10',
+      chapter: 'Light — Reflection and Refraction',
+      audience: 'school',
+      schoolId: 'inst_dps',
+      institutionId: 'inst_dps',
+    });
+    expect(res.item?.classLevel).toBe('Class 10');
+    expect(res.item?.chapter).toBe('Light — Reflection and Refraction');
+    expect(res.item?.audience).toBe('school');
+    expect(res.item?.schoolId).toBe('inst_dps');
+    expect(res.item?.institutionId).toBe('inst_dps');
+  });
+
   it('takes the title from a leading # heading or JSON title when none is typed', () => {
     const untitled = { ...base, title: '' };
     const md = parseNotesUpload(NOTES_MARKDOWN_TEMPLATE, 'notes.md', untitled);

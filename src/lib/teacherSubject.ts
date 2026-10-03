@@ -24,7 +24,7 @@ import type { SubjectName } from '../types';
  *   5. `fallback` — and callers must NOT invent a subject when the teacher never
  *      gave one; prefer an explicit "not set" state.
  */
-const VALID_SUBJECTS: SubjectName[] = ['Physics', 'Chemistry', 'Mathematics', 'Biology'];
+const VALID_SUBJECTS: SubjectName[] = ['Physics', 'Chemistry', 'Mathematics', 'Biology', 'Science'];
 
 function asSubject(value: unknown): SubjectName | undefined {
   return typeof value === 'string' && (VALID_SUBJECTS as string[]).includes(value)

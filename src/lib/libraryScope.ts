@@ -20,32 +20,34 @@ import { ncertClassesFor } from './ncertScope';
 
 export type LibraryClassOption = { value: number; label: string };
 
-const ALL_CLASSES: LibraryClassOption[] = [6, 7, 8, 9, 10, 11, 12].map((c) => ({
+const ALL_CLASSES: LibraryClassOption[] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map((c) => ({
   value: c,
   label: `Class ${c}`,
 }));
 
 export type LibraryViewer = {
+  id?: string;
   role?: string;
   standardClass?: string;
   targetExam?: string;
   institutionId?: string;
+  platformAdmin?: boolean;
 };
 
 /** Student apni (ya exam scope ki) class dekhta hai; teacher/admin sab. */
 export const libraryClassesFor = (u: LibraryViewer): LibraryClassOption[] => {
-  const isStaff = u.role === 'teacher' || u.role === 'institution_admin';
-  if (isStaff) return ALL_CLASSES;
+  if (isLibraryStaff(u)) return ALL_CLASSES;
   const levels = ncertClassesFor(u as never);
   return levels.map((c) => ({ value: c, label: `Class ${c}` }));
 };
 
 export const isLibraryStaff = (u: LibraryViewer): boolean =>
-  u.role === 'teacher' || u.role === 'institution_admin';
+  u.role === 'teacher' || u.role === 'institution_admin' || Boolean(u.platformAdmin);
 
 /**
  * Viewer ke liye kaunsa material dikhana chahiye:
- * school uploads sirf usi school ko, global sabko.
+ * school uploads ('school' / 'institution' ya schoolId/institutionId) sirf usi
+ * school ko, global ('global' / 'all') sabko.
  */
 export const visibleLibraryItems = (
   items: ResourceItem[],
@@ -53,9 +55,15 @@ export const visibleLibraryItems = (
 ): ResourceItem[] => {
   const mySchool = (u.institutionId || '').trim();
   return items.filter((item) => {
-    if (!item.schoolId && item.audience !== 'school') return true; // global
+    const itemSchool = (item.schoolId || item.institutionId || '').trim();
+    const isSchoolScoped =
+      item.audience === 'school' ||
+      item.audience === 'institution' ||
+      (Boolean(itemSchool) && item.audience !== 'global' && item.audience !== 'all');
+    if (!isSchoolScoped) return true; // global
+    if (u.id && item.authorId && item.authorId === u.id) return true; // own upload
     if (!mySchool) return false; // independent → school ka material nahi
-    return item.schoolId === mySchool;
+    return itemSchool === mySchool;
   });
 };
 

@@ -22,14 +22,22 @@ const inputCls =
 
 type Section = { heading: string; body: string; points: string };
 
+const ADMIN_NOTE_CLASSES = [
+  'Class 1', 'Class 2', 'Class 3', 'Class 4', 'Class 5',
+  'Class 6', 'Class 7', 'Class 8', 'Class 9', 'Class 10',
+  'Class 11', 'Class 12',
+];
+
 export const AdminNotesPublisherPanel: React.FC = () => {
-  const { currentUser } = useApp();
+  const { currentUser, addMarketplaceItem } = useApp();
   const me = React.useMemo(() => ({ id: currentUser.id, email: currentUser.email, role: currentUser.role }), [currentUser.id, currentUser.email, currentUser.role]);
 
   const [title, setTitle] = React.useState('');
   const [contentType, setContentType] = React.useState('Notes');
   const [tag, setTag] = React.useState('JEE Main');
+  const [classLevel, setClassLevel] = React.useState('Class 12');
   const [subject, setSubject] = React.useState('');
+  const [chapter, setChapter] = React.useState('');
   const [description, setDescription] = React.useState('');
   const [url, setUrl] = React.useState('');
   const [sections, setSections] = React.useState<Section[]>([]);
@@ -42,13 +50,15 @@ export const AdminNotesPublisherPanel: React.FC = () => {
   // filters had. Both now offer the taxonomy the bank really uses.
   const [bankExams, setBankExams] = React.useState<string[]>([]);
   const [bankSubjects, setBankSubjects] = React.useState<string[]>([]);
+  const [bankChapters, setBankChapters] = React.useState<string[]>([]);
   React.useEffect(() => {
     let alive = true;
     fetchQuestionFacets({}, me).then((res) => {
       if (!alive || !res.ok || !res.data) return;
       const combos = res.data.combos || [];
       setBankExams(Array.from(new Set(combos.map((c) => c.exam).filter(Boolean))).sort());
-      setBankSubjects(Array.from(new Set(combos.map((c) => c.subject).filter(Boolean))).sort());
+      setBankSubjects(Array.from(new Set(['Physics', 'Chemistry', 'Mathematics', 'Biology', 'Science', ...combos.map((c) => c.subject).filter(Boolean)])).sort());
+      setBankChapters(Array.from(new Set(combos.map((c) => c.chapter).filter(Boolean))).sort());
     });
     return () => { alive = false; };
   }, [me]);
@@ -77,7 +87,9 @@ export const AdminNotesPublisherPanel: React.FC = () => {
         title: title.trim(),
         contentType,
         tag: tag.trim(),
+        classLevel: classLevel || undefined,
         subject: subject.trim() || undefined,
+        chapter: chapter.trim() || undefined,
         description: description.trim() || undefined,
         url: url.trim() || undefined,
         sections: cleaned,
@@ -86,8 +98,31 @@ export const AdminNotesPublisherPanel: React.FC = () => {
     );
     setBusy(false);
     if (res.ok) {
+      if (typeof addMarketplaceItem === 'function') {
+        addMarketplaceItem({
+          id: `res_pf_${Date.now()}`,
+          title: title.trim(),
+          tag: tag.trim() || `${classLevel} • ${subject.trim() || contentType}`,
+          price: 'Free',
+          downloads: 0,
+          rating: 0,
+          authorName: 'School-Connect Official',
+          authorId: currentUser.id,
+          createdAt: new Date().toISOString(),
+          contentType: contentType as never,
+          classLevel: classLevel || undefined,
+          subject: (subject.trim() || undefined) as never,
+          chapter: chapter.trim() || undefined,
+          description: description.trim() || undefined,
+          url: url.trim() || undefined,
+          sections: cleaned,
+          audience: 'global',
+          isOfficial: true,
+        });
+      }
       flash(true, res.message || 'Publish ho gaya!');
       setTitle('');
+      setChapter('');
       setDescription('');
       setUrl('');
       setSections([]);
@@ -121,14 +156,25 @@ export const AdminNotesPublisherPanel: React.FC = () => {
       <div className="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2.5">
         <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Title — jaise 'Ray Optics: Complete Chapter Notes'" className={inputCls} />
         <div className="grid sm:grid-cols-3 gap-2">
-          <select value={contentType} onChange={(e) => setContentType(e.target.value)} className={inputCls}>
-            {['Notes', 'Guide', 'Formula Sheet', 'Concept Map', 'Practice Set', 'Course'].map((x) => <option key={x}>{x}</option>)}
+          <select value={contentType} onChange={(e) => setContentType(e.target.value)} aria-label="Material type" className={inputCls}>
+            {['Notes', 'Guide', 'Formula Sheet', 'Concept Map', 'Practice Set', 'Book', 'Revision Paper', 'Course'].map((x) => <option key={x}>{x}</option>)}
           </select>
           <select value={tag} onChange={(e) => setTag(e.target.value)} aria-label="Exam tag" className={inputCls}>
             {examChoices.map((x) => <option key={x}>{x}</option>)}
           </select>
-          <input list="notes-subjects" value={subject} onChange={(e) => setSubject(e.target.value)} placeholder="Subject (optional)" className={inputCls} />
-          <datalist id="notes-subjects">{bankSubjects.map((v) => <option key={v} value={v} />)}</datalist>
+          <select value={classLevel} onChange={(e) => setClassLevel(e.target.value)} aria-label="Class level" className={inputCls}>
+            {ADMIN_NOTE_CLASSES.map((c) => <option key={c} value={c}>{c}</option>)}
+          </select>
+        </div>
+        <div className="grid sm:grid-cols-2 gap-2">
+          <div>
+            <input list="notes-subjects" value={subject} onChange={(e) => setSubject(e.target.value)} placeholder="Subject (jaise Physics, Science, Mathematics)" className={inputCls} />
+            <datalist id="notes-subjects">{bankSubjects.map((v) => <option key={v} value={v} />)}</datalist>
+          </div>
+          <div>
+            <input list="notes-chapters" value={chapter} onChange={(e) => setChapter(e.target.value)} placeholder="Chapter (optional — Library chapter filter ke liye)" className={inputCls} />
+            <datalist id="notes-chapters">{bankChapters.map((v) => <option key={v} value={v} />)}</datalist>
+          </div>
         </div>
         <textarea value={description} onChange={(e) => setDescription(e.target.value)} rows={2} placeholder="Short description — kya milega is material me?" className={inputCls} />
         <input value={url} onChange={(e) => setUrl(e.target.value)} placeholder="Link (optional — PDF/hosted content ka URL)" className={inputCls} />

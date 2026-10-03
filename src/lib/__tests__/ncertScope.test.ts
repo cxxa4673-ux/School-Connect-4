@@ -4,7 +4,9 @@ import {
   ncertSubjectsFor,
   ncertSubjectsForClass,
   ncertProxySrc,
-  ncertArchiveSrc, } from '../ncertScope';
+  ncertArchiveSrc,
+  parseClassNumber,
+} from '../ncertScope';
 
 /** Syllabus scope rules: every learner sees exactly the NCERT class levels
  *  their exam (or own class) needs — JEE/NEET span 11+12, boards their own. */
@@ -73,5 +75,20 @@ describe('NCERT syllabus scope', () => {
       'Mathematics',
       'Biology',
     ]);
+  });
+  it('Class 9/10 foundation student who selects JEE or NEET keeps own class alongside 11 and 12', () => {
+    expect(
+      ncertClassesFor({ standardClass: 'Class 9', targetExam: 'JEE Main' }),
+    ).toEqual([9, 11, 12]);
+    expect(
+      ncertClassesFor({ standardClass: 'Class 10', targetExam: 'NEET UG' }),
+    ).toEqual([10, 11, 12]);
+  });
+  it('parses Class 1 through Class 12 numbers accurately without matching Class 1 to Class 10/11/12', () => {
+    expect(parseClassNumber('Class 1')).toBe(1);
+    expect(parseClassNumber('Class 5')).toBe(5);
+    expect(parseClassNumber('Class 10')).toBe(10);
+    expect(parseClassNumber('Class 12')).toBe(12);
+    expect(parseClassNumber('Dropper')).toBeNull();
   });
 });

@@ -37,26 +37,35 @@ describe('Library — kaun kya dekhta hai', () => {
     ).toEqual([11, 12]);
   });
 
-  it('teacher/admin sab classes browse kar sakta hai', () => {
+  it('teacher/admin/platformAdmin sab classes (1..12) browse kar sakta hai', () => {
     expect(isLibraryStaff({ role: 'teacher' })).toBe(true);
-    expect(libraryClassesFor({ role: 'teacher' }).length).toBeGreaterThan(4);
+    expect(isLibraryStaff({ role: 'student', platformAdmin: true })).toBe(true);
+    expect(libraryClassesFor({ role: 'teacher' }).map((c) => c.value)).toEqual([
+      1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12,
+    ]);
+    expect(
+      libraryClassesFor({ role: 'student', platformAdmin: true }).map((c) => c.value),
+    ).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
   });
 
-  it('school se juda student: apne school + global material', () => {
+  it('school se juda student: apne school + global material (audience school ya institution dono)', () => {
     const items = [
       item({ id: 'a', schoolId: 'sch-1', audience: 'school' }),
+      item({ id: 'a_inst', institutionId: 'sch-1', audience: 'institution' }),
       item({ id: 'b', schoolId: 'sch-2', audience: 'school' }),
+      item({ id: 'b_inst', institutionId: 'sch-2', audience: 'institution' }),
       item({ id: 'c', audience: 'global' }),
     ];
     const seen = visibleLibraryItems(items, { role: 'student', institutionId: 'sch-1' }).map(
       (i) => i.id,
     );
-    expect(seen).toEqual(['a', 'c']);
+    expect(seen).toEqual(['a', 'a_inst', 'c']);
   });
 
   it('independent student ko kisi school ka private material nahi dikhta', () => {
     const items = [
       item({ id: 'a', schoolId: 'sch-1', audience: 'school' }),
+      item({ id: 'b', institutionId: 'sch-1', audience: 'institution' }),
       item({ id: 'c', audience: 'global' }),
     ];
     expect(visibleLibraryItems(items, { role: 'student' }).map((i) => i.id)).toEqual(['c']);

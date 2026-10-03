@@ -28,9 +28,18 @@ export const TestSeriesList: React.FC<{
   const [searchQuery, setSearchQuery] = useState('');
 
   const filteredTests = tests.filter((t) => {
-    if (t.id.startsWith('practice_') || t.targetExam !== currentExam) return false;
+    if (t.id.startsWith('practice_')) return false;
+    const isOwnInstitutionTest =
+      affiliated && Boolean(t.institutionId) && t.institutionId === currentUser.institutionId;
+    const matchesClass =
+      Boolean(t.standardClass && currentUser.standardClass && t.standardClass === currentUser.standardClass);
+    const matchesExamOrSchool =
+      t.targetExam === currentExam ||
+      (context === 'classroom' && isOwnInstitutionTest) ||
+      matchesClass;
+    if (!matchesExamOrSchool) return false;
     if (affiliated && visibility === 'My Institution' && t.institutionId !== currentUser.institutionId) return false;
-    if (affiliated && visibility === 'Public' && t.isPublic !== true) return false;
+    if (affiliated && visibility === 'Public' && t.isPublic !== true && Boolean(t.institutionId)) return false;
     if (selectedType !== 'All' && t.testType !== selectedType) return false;
     if (searchQuery) {
       const text = (t.title + ' ' + t.targetExam).toLowerCase();

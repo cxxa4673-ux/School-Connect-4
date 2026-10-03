@@ -16,8 +16,13 @@ import type { ResourceItem, SubjectName } from '../../types';
 import { displayError } from '../../lib/userFacingError';
 import { Button } from '../ui/Button';
 
-const SUBJECTS: SubjectName[] = ['Physics', 'Chemistry', 'Mathematics', 'Biology'];
-const MATERIAL_TYPES: ResourceItem['contentType'][] = ['Notes', 'Guide', 'Formula Sheet', 'Concept Map', 'Practice Set'];
+const SUBJECTS: SubjectName[] = ['Physics', 'Chemistry', 'Mathematics', 'Biology', 'Science'];
+const DEFAULT_SYLLABUS_CLASSES = [
+  'Class 1', 'Class 2', 'Class 3', 'Class 4', 'Class 5',
+  'Class 6', 'Class 7', 'Class 8', 'Class 9', 'Class 10',
+  'Class 11', 'Class 12', 'Dropper',
+];
+const MATERIAL_TYPES: ResourceItem['contentType'][] = ['Notes', 'Guide', 'Formula Sheet', 'Concept Map', 'Practice Set', 'Book', 'Revision Paper'];
 const MAX_FILE_BYTES = 4 * 1024 * 1024;
 
 function download(name: string, content: string, type = 'text/plain') {
@@ -46,8 +51,15 @@ export const BulkContentUpload: React.FC = () => {
   const app = useApp();
   const { currentUser, currentExam, importQuestionBank, addMarketplaceItem, importSyllabusBatch } = app;
   const availableExams: string[] = Array.isArray(app.availableExams) ? app.availableExams : [];
+  const availableClasses: string[] = useMemo(() => {
+    const raw = Array.isArray(app.classes) ? app.classes : [];
+    return Array.from(new Set([...DEFAULT_SYLLABUS_CLASSES, ...raw]));
+  }, [app.classes]);
   const questions = Array.isArray(app.questions) ? app.questions : [];
-  const isStaff = currentUser?.role === 'teacher' || currentUser?.role === 'institution_admin';
+  const isStaff =
+    currentUser?.role === 'teacher' ||
+    currentUser?.role === 'institution_admin' ||
+    Boolean(app.platformAdmin);
   const localMode = getStorageMode() !== 'supabase';
 
   const [tab, setTab] = useState<'questions' | 'material' | 'syllabus'>('questions');
@@ -179,6 +191,11 @@ export const BulkContentUpload: React.FC = () => {
   const [matTitle, setMatTitle] = useState('');
   const [matSubject, setMatSubject] = useState<SubjectName>('Physics');
   const [matType, setMatType] = useState<ResourceItem['contentType']>('Notes');
+  const [matClass, setMatClass] = useState<string>('Class 12');
+  const [matChapter, setMatChapter] = useState<string>('');
+  const [matAudience, setMatAudience] = useState<'school' | 'global'>(
+    currentUser?.institutionId ? 'school' : 'global',
+  );
   const [matTopics, setMatTopics] = useState('');
   const [matItem, setMatItem] = useState<ResourceItem | null>(null);
   const [matError, setMatError] = useState<string | null>(null);
@@ -192,6 +209,10 @@ export const BulkContentUpload: React.FC = () => {
     setMatItem(null);
     if (!file) return;
     setMatFileName(file.name);
+    const effectiveAudience: 'school' | 'global' =
+      currentUser?.institutionId ? matAudience : 'global';
+    const schoolScopeId =
+      effectiveAudience === 'school' ? currentUser?.institutionId : undefined;
     try {
       const text = await readFile(file);
       const fallbackTitle = file.name.replace(/\.[a-z0-9]+$/i, '').replace(/[-_]+/g, ' ');
@@ -202,6 +223,11 @@ export const BulkContentUpload: React.FC = () => {
         authorId: currentUser.id,
         authorName: currentUser.name,
         topics: matTopics.split(',').map((t) => t.trim()).filter(Boolean),
+        classLevel: matClass,
+        chapter: matChapter.trim() || undefined,
+        audience: effectiveAudience,
+        schoolId: schoolScopeId,
+        institutionId: schoolScopeId,
       });
       if (!matTitle.trim()) setMatTitle(detectedTitle || fallbackTitle);
       if (!item) {
@@ -213,6 +239,11 @@ export const BulkContentUpload: React.FC = () => {
             authorId: currentUser.id,
             authorName: currentUser.name,
             topics: matTopics.split(',').map((t) => t.trim()).filter(Boolean),
+            classLevel: matClass,
+            chapter: matChapter.trim() || undefined,
+            audience: effectiveAudience,
+            schoolId: schoolScopeId,
+            institutionId: schoolScopeId,
           });
           if (retry.item) setMatItem(retry.item);
           else setMatError(retry.error || 'Could not read the file.');
@@ -225,16 +256,25 @@ export const BulkContentUpload: React.FC = () => {
 
   const publishMaterial = () => {
     if (!matItem) return;
+    const effectiveAudience: 'school' | 'global' =
+      currentUser?.institutionId ? matAudience : 'global';
+    const schoolScopeId =
+      effectiveAudience === 'school' ? currentUser?.institutionId : undefined;
     const item: ResourceItem = {
       ...matItem,
       title: matTitle.trim() || matItem.title,
       subject: matSubject,
       contentType: matType,
-      tag: `${matSubject} · ${matType}`,
+      classLevel: matClass,
+      chapter: matChapter.trim() || matItem.chapter || undefined,
+      audience: effectiveAudience,
+      schoolId: schoolScopeId,
+      institutionId: schoolScopeId,
+      tag: `${matClass} · ${matSubject} · ${matType}`,
       topics: matTopics.trim() ? matTopics.split(',').map((t) => t.trim()).filter(Boolean) : matItem.topics,
     };
     addMarketplaceItem(item);
-    setMatPublished(`“${item.title}” is live in the Study Hub / Resource Library with ${item.sections?.length || 0} sections.`);
+    setMatPublished(`“${item.title}” is live in the Study Hub / Resource Library (${matClass}) with ${item.sections?.length || 0} sections.`);
     setMatItem(null);
     setMatFileName('');
     if (matFileRef.current) matFileRef.current.value = '';
@@ -384,6 +424,27 @@ export const BulkContentUpload: React.FC = () => {
                 ))}
               </select>
             </label>
+            <label className="text-[11px] text-slate-400">
+              Class
+              <select className={`${inputCls} w-full mt-1`} value={matClass} onChange={(e) => setMatClass(e.target.value)}>
+                {availableClasses.filter((c) => c.startsWith('Class ')).map((c) => (
+                  <option key={c} value={c}>{c}</option>
+                ))}
+              </select>
+            </label>
+            <label className="text-[11px] text-slate-400 sm:col-span-2">
+              Chapter (optional, for Library browse)
+              <input className={`${inputCls} w-full mt-1`} value={matChapter} onChange={(e) => setMatChapter(e.target.value)} placeholder="e.g. Thermodynamics" />
+            </label>
+            {currentUser?.institutionId && (
+              <label className="text-[11px] text-slate-400">
+                Audience
+                <select className={`${inputCls} w-full mt-1`} value={matAudience} onChange={(e) => setMatAudience(e.target.value as 'school' | 'global')}>
+                  <option value="school">My School Only</option>
+                  <option value="global">Global (All Students)</option>
+                </select>
+              </label>
+            )}
             <label className="text-[11px] text-slate-400 sm:col-span-4">
               Topics (comma separated, optional)
               <input className={`${inputCls} w-full mt-1`} value={matTopics} onChange={(e) => setMatTopics(e.target.value)} placeholder="First law, Entropy, Carnot cycle" />
@@ -453,7 +514,7 @@ export const BulkContentUpload: React.FC = () => {
             <label className="text-[11px] text-slate-400">
               Default Class
               <select className={`${inputCls} w-full mt-1`} value={sylClass} onChange={(e) => setSylClass(e.target.value)}>
-                {['Class 9', 'Class 10', 'Class 11', 'Class 12', 'Dropper'].map((c) => (
+                {availableClasses.map((c) => (
                   <option key={c} value={c}>{c}</option>
                 ))}
               </select>
@@ -469,7 +530,7 @@ export const BulkContentUpload: React.FC = () => {
             <label className="text-[11px] text-slate-400">
               Target Exam
               <select className={`${inputCls} w-full mt-1`} value={sylExam} onChange={(e) => setSylExam(e.target.value)}>
-                {['JEE Main', 'NEET UG', 'CBSE Class 12', 'CBSE Class 10', 'CUET UG'].map((ex) => (
+                {Array.from(new Set([...availableExams, 'JEE Main', 'NEET UG', 'CBSE Class 12', 'CBSE Class 10', 'CUET UG', 'Boards'])).map((ex) => (
                   <option key={ex} value={ex}>{ex}</option>
                 ))}
               </select>

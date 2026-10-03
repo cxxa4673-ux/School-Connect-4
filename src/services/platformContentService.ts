@@ -226,6 +226,8 @@ export function publishPlatformNotes(
     description?: string;
     url?: string;
     subject?: string;
+    classLevel?: string;
+    chapter?: string;
     topics?: string[];
     sections?: Array<{ heading: string; body?: string; points?: string[] }>;
     price?: string;

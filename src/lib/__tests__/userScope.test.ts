@@ -4,6 +4,7 @@ import {
   isDemoRecord,
   stripDemoRecords,
   filterScopedChannels,
+  filterScopedMarketplace,
   DEMO_USER_IDS,
   DEMO_RECORD_IDS,
   resetSyllabusProgress,
@@ -249,5 +250,22 @@ describe('a brand-new real account sees an empty chat', () => {
   it('still shows demo channels to the demo user (dev only)', () => {
     const demoUser = { id: 'user_stu_1', role: 'student' } as any;
     expect(filterScopedChannels([demoChannel], demoUser)).toHaveLength(1);
+  });
+
+  it('scopes school and institution marketplace items to the matching institution only', () => {
+    const items: any[] = [
+      { id: 'res_sch_1', title: 'School 1 Notes', audience: 'school', schoolId: 'inst_1' },
+      { id: 'res_inst_1', title: 'Inst 1 Notes', audience: 'institution', institutionId: 'inst_1' },
+      { id: 'res_sch_2', title: 'School 2 Notes', audience: 'school', schoolId: 'inst_2' },
+      { id: 'res_glob', title: 'Global Notes', audience: 'global' },
+    ];
+    const stuSchool1: any = { id: 'stu_1', role: 'student', institutionId: 'inst_1' };
+    const stuIndep: any = { id: 'stu_2', role: 'student' };
+    expect(filterScopedMarketplace(items, stuSchool1).map((i) => i.id)).toEqual([
+      'res_sch_1',
+      'res_inst_1',
+      'res_glob',
+    ]);
+    expect(filterScopedMarketplace(items, stuIndep).map((i) => i.id)).toEqual(['res_glob']);
   });
 });

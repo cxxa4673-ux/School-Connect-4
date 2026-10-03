@@ -729,8 +729,12 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
   const [customTestExam, setCustomTestExam] = useState('');
   const [testType, setTestType] = useState<Test['testType']>('Chapter Test');
   const [testSubject, setTestSubject] = useState<
-    'Physics' | 'Chemistry' | 'Mathematics' | 'Biology' | 'All'
+    'Physics' | 'Chemistry' | 'Mathematics' | 'Biology' | 'Science' | 'All'
   >('Physics');
+  const [testClass, setTestClass] = useState<string>('Class 12');
+  const [testVisibility, setTestVisibility] = useState<'school' | 'public'>(
+    currentUser.institutionId ? 'school' : 'public',
+  );
   const [selectedQuestionIds, setSelectedQuestionIds] = useState<string[]>([]);
   const [createTestMsg, setCreateTestMsg] = useState<string | null>(null);
   const [createTestMsgKind, setCreateTestMsgKind] = useState<
@@ -750,6 +754,12 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
   const [resType, setResType] = useState<
     'Notes' | 'Guide' | 'Course' | 'Test Series' | 'Formula Sheet' | 'Practice Set' | 'Concept Map'
   >('Notes');
+  const [resClass, setResClass] = useState<string>('Class 12');
+  const [resSubject, setResSubject] = useState<string>(ownSubject);
+  const [resChapter, setResChapter] = useState<string>('');
+  const [resAudience, setResAudience] = useState<'school' | 'global'>(
+    currentUser.institutionId ? 'school' : 'global',
+  );
   const [showAddResource, setShowAddResource] = useState(false);
   // F11: submitting-guard — bina iske tez double-click par do paper bante the.
   const [isPublishing, setIsPublishing] = useState(false);
@@ -840,6 +850,8 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
     // would stay disabled and the only recovery would be a reload.
     setIsPublishing(true);
 
+    const schoolScopedTest =
+      Boolean(currentUser.institutionId) && testVisibility === 'school';
     const test: Test = {
       // F11: random suffix — same-ms double submit par bhi id kabhi collide na ho.
       id: `test_fac_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`,
@@ -853,6 +865,9 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
       targetExam: examChoice.exam,
       testType,
       subject: testSubject,
+      standardClass: testClass || undefined,
+      classLevel: testClass || undefined,
+      institutionId: schoolScopedTest ? currentUser.institutionId : undefined,
       questions: chosen,
       // FIX(m7): the instruction list was the same three sentences for every
       // exam, always claiming there is no negative marking.
@@ -959,19 +974,34 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
       createdAt: new Date().toISOString(),
       contentType: resType,
       url: resUrl.trim() || undefined,
-      // Teacher-authored material is scoped to THEIR institute's students.
-      // Platform-authored items (audience 'all') are the ones that reach
-      // everyone — teachers ke content school ke bahar nahi jaata.
-      audience: 'institution',
-      institutionId: currentUser.institutionId || '',
+      classLevel: resClass || 'Class 12',
+      subject: (resSubject || undefined) as never,
+      chapter: resChapter.trim() || undefined,
+      audience:
+        currentUser.institutionId && resAudience === 'school'
+          ? 'school'
+          : 'global',
+      schoolId:
+        currentUser.institutionId && resAudience === 'school'
+          ? currentUser.institutionId
+          : undefined,
+      institutionId:
+        currentUser.institutionId && resAudience === 'school'
+          ? currentUser.institutionId
+          : undefined,
     };
     addMarketplaceItem(item);
     sayResource(
       'success',
-      `✅ "${item.title}" published — aapke institute ke students ko Content Marketplace me dikhega.`,
+      `✅ "${item.title}" published — ${
+        currentUser.institutionId && resAudience === 'school'
+          ? 'aapke school ke students ko'
+          : 'sabhi students ko'
+      } Library & Marketplace me dikhega.`,
     );
     setResTitle('');
     setResUrl('');
+    setResChapter('');
     setShowAddResource(false);
   };
 
@@ -1975,6 +2005,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                     <option value="Chemistry">Chemistry</option>
                     <option value="Mathematics">Mathematics</option>
                     <option value="Biology">Biology</option>
+                    <option value="Science">Science</option>
                   </select>
                 </div>
 
@@ -2796,9 +2827,55 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                     <option>Chemistry</option>
                     <option>Mathematics</option>
                     <option>Biology</option>
+                    <option>Science</option>
                     <option>All</option>
                   </select>
                 </div>
+                <div>
+                  <label
+                    htmlFor="ct-target-class"
+                    className={FIELD_LABEL}
+                  >
+                    Target Class
+                  </label>
+                  <select
+                    id="ct-target-class"
+                    value={testClass}
+                    onChange={(e) => setTestClass(e.target.value)}
+                    className={FIELD}
+                  >
+                    {[
+                      'Class 1', 'Class 2', 'Class 3', 'Class 4', 'Class 5',
+                      'Class 6', 'Class 7', 'Class 8', 'Class 9', 'Class 10',
+                      'Class 11', 'Class 12', 'Dropper',
+                    ].map((cls) => (
+                      <option key={cls} value={cls}>
+                        {cls}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+                {currentUser.institutionId && (
+                  <div>
+                    <label
+                      htmlFor="ct-visibility"
+                      className={FIELD_LABEL}
+                    >
+                      Visibility
+                    </label>
+                    <select
+                      id="ct-visibility"
+                      value={testVisibility}
+                      onChange={(e) =>
+                        setTestVisibility(e.target.value as 'school' | 'public')
+                      }
+                      className={FIELD}
+                    >
+                      <option value="school">My School / Batches</option>
+                      <option value="public">Public Test Series</option>
+                    </select>
+                  </div>
+                )}
               </div>
 
               <div className="grid sm:grid-cols-2 gap-3 mb-4 [&>*]:min-w-0">
@@ -3273,6 +3350,88 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                       <option>Test Series</option>
                     </select>
                   </div>
+                  <div>
+                    <label
+                      htmlFor="res-class"
+                      className={FIELD_LABEL}
+                    >
+                      Class
+                    </label>
+                    <select
+                      id="res-class"
+                      value={resClass}
+                      onChange={(e) => setResClass(e.target.value)}
+                      className={FIELD}
+                    >
+                      {[
+                        'Class 1', 'Class 2', 'Class 3', 'Class 4', 'Class 5',
+                        'Class 6', 'Class 7', 'Class 8', 'Class 9', 'Class 10',
+                        'Class 11', 'Class 12',
+                      ].map((cls) => (
+                        <option key={cls} value={cls}>
+                          {cls}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                  <div>
+                    <label
+                      htmlFor="res-subject"
+                      className={FIELD_LABEL}
+                    >
+                      Subject
+                    </label>
+                    <select
+                      id="res-subject"
+                      value={resSubject}
+                      onChange={(e) => setResSubject(e.target.value)}
+                      className={FIELD}
+                    >
+                      <option value="Physics">Physics</option>
+                      <option value="Chemistry">Chemistry</option>
+                      <option value="Mathematics">Mathematics</option>
+                      <option value="Biology">Biology</option>
+                      <option value="Science">Science</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label
+                      htmlFor="res-chapter"
+                      className={FIELD_LABEL}
+                    >
+                      Chapter (optional)
+                    </label>
+                    <input
+                      id="res-chapter"
+                      type="text"
+                      maxLength={120}
+                      value={resChapter}
+                      onChange={(e) => setResChapter(e.target.value)}
+                      placeholder="e.g. Ray Optics"
+                      className={FIELD}
+                    />
+                  </div>
+                  {currentUser.institutionId && (
+                    <div>
+                      <label
+                        htmlFor="res-audience"
+                        className={FIELD_LABEL}
+                      >
+                        Audience
+                      </label>
+                      <select
+                        id="res-audience"
+                        value={resAudience}
+                        onChange={(e) =>
+                          setResAudience(e.target.value as 'school' | 'global')
+                        }
+                        className={FIELD}
+                      >
+                        <option value="school">My School Only</option>
+                        <option value="global">Global (All Students)</option>
+                      </select>
+                    </div>
+                  )}
                 </div>
                 {/* ✨ Animation: spring submit button (hover 1.05 / tap 0.95) */}
                 <Button variant="primary" type="submit">
