@@ -728,6 +728,23 @@ export interface AIChatMessage {
   weaknessTag?: string;
 }
 
+/**
+ * A saved-and-closed AI conversation. Created when the student starts a fresh
+ * chat (`startNewAiChat`) while the one they were in had real turns in it —
+ * the old conversation is archived here instead of being silently dropped OR
+ * kept open forever as "context" for an unrelated new question. Capped to
+ * `AI_CHAT_HISTORY_LIMIT` entries (oldest dropped first) so this list cannot
+ * grow without bound in localStorage.
+ */
+export interface AIChatThread {
+  id: string;
+  /** First user message in the thread, trimmed — shown in the history list. */
+  title: string;
+  messages: AIChatMessage[];
+  createdAt: number;
+  updatedAt: number;
+}
+
 export type ChatChannelType = 'student_parent' | 'student_teacher' | 'parent_teacher' | 'class_group' | 'peer_student';
 
 export interface ChatAttachment {

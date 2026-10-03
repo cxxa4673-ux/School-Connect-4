@@ -68,22 +68,22 @@ import {
  * even though the shape stays.
  */
 const AI_GLASS_ICON =
-  'grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white/20 text-white backdrop-blur-md transition hover:bg-white/30 focus-visible:bg-white/30';
+  'grid h-10 w-10 shrink-0 place-items-center rounded-full bg-white/20 text-white backdrop-blur-md transition hover:bg-white/30 focus-visible:bg-white/30';
 /** Same, but the caller appends its own state classes (e.g. the confirm-clear red). */
 const AI_GLASS_ICON_STATE =
-  'grid h-9 w-9 shrink-0 place-items-center rounded-full text-white backdrop-blur-md transition focus-visible:bg-white/20';
+  'grid h-10 w-10 shrink-0 place-items-center rounded-full text-white backdrop-blur-md transition focus-visible:bg-white/20';
 const AI_COMPOSER_ICON =
-  'grid h-10 w-10 shrink-0 place-items-center rounded-full border border-slate-200 bg-slate-100 text-slate-300 transition hover:bg-cyan-50 hover:text-cyan-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700/80 dark:hover:text-cyan-400';
+  'grid h-11 w-11 shrink-0 place-items-center rounded-full border border-slate-200 bg-slate-100 text-slate-300 transition hover:bg-cyan-50 hover:text-cyan-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700/80 dark:hover:text-cyan-400';
 const AI_VOICE_ICON =
-  'grid h-10 w-10 shrink-0 place-items-center rounded-full text-slate-400 transition hover:text-cyan-600 dark:hover:text-cyan-400';
+  'grid h-11 w-11 shrink-0 place-items-center rounded-full text-slate-400 transition hover:text-cyan-600 dark:hover:text-cyan-400';
 const AI_SEND_ICON =
-  'grid h-10 w-10 shrink-0 place-items-center rounded-full bg-cyan-600 text-white shadow-md ' +
+  'grid h-11 w-11 shrink-0 place-items-center rounded-full bg-cyan-600 text-white shadow-md ' +
   'shadow-cyan-500/30 transition hover:bg-cyan-700 disabled:bg-slate-200 disabled:text-slate-400 ' +
   'disabled:shadow-none dark:disabled:bg-slate-800';
 const AI_LAUNCHER =
-  'group relative grid h-14 w-14 shrink-0 place-items-center rounded-full border border-white/50 bg-gradient-to-br from-teal-400 via-cyan-500 to-blue-600 p-0 text-white shadow-2xl shadow-cyan-600/50 transition-all duration-200 hover:-translate-y-1 hover:scale-105 hover:from-teal-300 hover:via-cyan-400 hover:to-blue-500 hover:shadow-cyan-500/70 active:scale-95 focus-visible:ring-4 focus-visible:ring-cyan-300/70';
+  'group relative grid h-16 w-16 shrink-0 place-items-center rounded-full border border-white/50 bg-gradient-to-br from-teal-400 via-cyan-500 to-blue-600 p-0 text-white shadow-2xl shadow-cyan-600/50 transition-all duration-200 hover:-translate-y-1 hover:scale-105 hover:from-teal-300 hover:via-cyan-400 hover:to-blue-500 hover:shadow-cyan-500/70 active:scale-95 focus-visible:ring-4 focus-visible:ring-cyan-300/70';
 const AI_IMAGE_CLOSE =
-  'absolute right-3 top-3 z-10 grid h-10 w-10 place-items-center rounded-full bg-black/60 text-white transition hover:bg-black/80';
+  'absolute right-3 top-3 z-10 grid h-11 w-11 place-items-center rounded-full bg-black/60 text-white transition hover:bg-black/80';
 
 export const ConnectAIAssistant: React.FC = () => {
   const {
@@ -103,6 +103,10 @@ export const ConnectAIAssistant: React.FC = () => {
     launchAIBoosterPractice,
     launchAIFormulaSheet,
     clearAiChat,
+    startNewAiChat,
+    aiChatHistory,
+    openAiChatThread,
+    deleteAiChatThread,
     childDisplayName,
     childMirror,
   } = useApp();
@@ -124,9 +128,11 @@ export const ConnectAIAssistant: React.FC = () => {
       : testAttempts || [];
 
   /**
-   * "New Topic" only hides earlier turns; this actually wipes the stored AI
-   * history (context + localStorage) so nothing is replayed as memory on the
-   * next login. Two-step confirm because it is destructive and irreversible.
+   * This is the destructive one: wipes the active conversation AND every
+   * archived thread in the History list (context + localStorage), so nothing
+   * is replayed as memory on the next login. Two-step confirm because it is
+   * irreversible — "New chat" (`startNewAiChat`, below) is the non-destructive
+   * everyday action that keeps old conversations instead of deleting them.
    */
   const [confirmClear, setConfirmClear] = useState(false);
   const handleClearHistory = () => {
@@ -136,7 +142,6 @@ export const ConnectAIAssistant: React.FC = () => {
       return;
     }
     clearAiChat();
-    setThreadStartCount(0);
     setIsFullChatView(false);
     setInputMessage('');
     setAttachedImage(null);
@@ -176,12 +181,17 @@ export const ConnectAIAssistant: React.FC = () => {
   const [selectedPreviewImage, setSelectedPreviewImage] = useState<
     string | null
   >(null);
-  // "New Topic" resets the VISIBLE conversation. aiMessages lives in the shared
-  // context (used for AI memory), so we record how many messages were present at
-  // the last reset and render only the messages added since.
-  const [threadStartCount, setThreadStartCount] = useState(0);
+  // FIX: "New Topic" used to only hide earlier turns from view (a
+  // `threadStartCount` cut point held in component state) while the full
+  // conversation stayed in `aiMessages` underneath — still sent to the model
+  // as context on the next question, and the "hidden" turns came right back
+  // the next time the assistant panel was opened, because the cut point was
+  // never persisted. That is the bug this component kept getting reported as
+  // "it always opens in my old chat". `startNewAiChat()` (context) actually
+  // archives the old conversation into History and starts an empty one, so
+  // there is nothing left to leak back in.
   const startNewTopic = () => {
-    setThreadStartCount(aiMessages.length);
+    startNewAiChat();
     setIsFullChatView(false); // back to the hub with a fresh greeting
     setInputMessage('');
     setAttachedImage(null);
@@ -196,8 +206,10 @@ export const ConnectAIAssistant: React.FC = () => {
 
   const effectiveLoading = isLoading || isAILoading;
 
-  // Only the messages from the current topic (after the last "New Topic").
-  const visibleMessages = aiMessages.slice(Math.max(0, threadStartCount));
+  // The active conversation IS the visible one now — `startNewAiChat` already
+  // moved anything earlier into `aiChatHistory`, so there is no separate cut
+  // point to track here any more.
+  const visibleMessages = aiMessages;
 
   // Auto-switch to full chat view when a reply is being generated or this topic
   // already has an exchange (a user message beyond the initial greeting).
@@ -205,7 +217,7 @@ export const ConnectAIAssistant: React.FC = () => {
     if (isAILoading || visibleMessages.some((m) => m.sender === 'user')) {
       setIsFullChatView(true);
     }
-  }, [isAILoading, visibleMessages.length, threadStartCount]);
+  }, [isAILoading, visibleMessages.length]);
 
   // Greeting based on time
   const getGreeting = () => {
@@ -869,7 +881,7 @@ export const ConnectAIAssistant: React.FC = () => {
                           aria-label="Close image"
                           className={AI_IMAGE_CLOSE}
                         >
-              <X className="w-5 h-5" />
+              <X className="w-6 h-6" />
             </Button>
             <img
               src={selectedPreviewImage}
@@ -949,7 +961,7 @@ export const ConnectAIAssistant: React.FC = () => {
               >
                 <span>{notice}</span>
                 <Button variant="ghost" type="button" data-glyph-cell="" onClick={() => setNotice(null)} aria-label="Dismiss notice" className={AI_GLASS_ICON}>
-                  <X className="w-3.5 h-3.5" />
+                  <X className="w-4 h-4" />
                 </Button>
               </div>
             )}
@@ -1129,7 +1141,7 @@ export const ConnectAIAssistant: React.FC = () => {
                   {/* Right: Search + Calendar with Red Dot + Close */}
                   <div className="flex items-center gap-1.5">
                     <Button variant="ghost" type="button" data-glyph-cell="" onClick={() => setIsSearchOpen(!isSearchOpen)} title="Search doubts" aria-label="Search doubts" className={AI_GLASS_ICON}>
-                      <Search className="w-4 h-4" />
+                      <Search className="w-5 h-5" />
                     </Button>
 
                     <div className="relative">
@@ -1155,7 +1167,7 @@ export const ConnectAIAssistant: React.FC = () => {
                         aria-label="Daily Study Calendar"
                         className={AI_GLASS_ICON}
                       >
-                        <Calendar className="w-4 h-4" />
+                        <Calendar className="w-5 h-5" />
                       </Button>
                       {/* M1: the old always-on red dot faked an unread notification — there
                           is no calendar event source, so no dot is shown. */}
@@ -1166,14 +1178,14 @@ export const ConnectAIAssistant: React.FC = () => {
                         isExpandedWidth ? 'Standard width' : 'Expand width'
                       } aria-label={isExpandedWidth ? 'Standard width' : 'Expand width'} className={AI_GLASS_ICON}>
                       {isExpandedWidth ? (
-                        <Minimize2 className="w-4 h-4" />
+                        <Minimize2 className="w-5 h-5" />
                       ) : (
                         <Maximize2 className="w-4 h-4" />
                       )}
                     </Button>
 
                     <Button variant="ghost" type="button" data-glyph-cell="" onClick={() => setIsAIAssistantOpen(false)} title="Close" aria-label="Close" className={AI_GLASS_ICON}>
-                      <X className="w-4 h-4" />
+                      <X className="w-5 h-5" />
                     </Button>
                   </div>
                 </div>
@@ -1488,18 +1500,18 @@ export const ConnectAIAssistant: React.FC = () => {
                   {/* Expand / Minimize Width Toggle (desktop) */}
                   <Button variant="ghost" type="button" data-glyph-cell="" onClick={() => setIsExpandedWidth(!isExpandedWidth)} title={isExpandedWidth ? 'Standard width' : 'Expand width'} aria-label={isExpandedWidth ? 'Standard width' : 'Expand width'} className={AI_GLASS_ICON}>
                     {isExpandedWidth ? (
-                      <Minimize2 className="w-3.5 h-3.5" />
+                      <Minimize2 className="w-4 h-4" />
                     ) : (
                       <Maximize2 className="w-3.5 h-3.5" />
                     )}
                   </Button>
 
-                  <Button variant="ghost" type="button" data-glyph-cell="" onClick={startNewTopic} title="New topic (hide earlier turns, keep them in memory)" aria-label="New topic" className={AI_GLASS_ICON}>
-                    <RotateCcw className="w-3.5 h-3.5" />
+                  <Button variant="ghost" type="button" data-glyph-cell="" onClick={startNewTopic} title="New chat (saves this conversation to History and starts a fresh one)" aria-label="New chat" className={AI_GLASS_ICON}>
+                    <RotateCcw className="w-4 h-4" />
                   </Button>
 
                   {/* Real "clear history": deletes the stored AI conversation. */}
-                  <Button variant="ghost" type="button" data-glyph-cell="" onClick={handleClearHistory} disabled={aiMessages.length <= 1} title={
+                  <Button variant="ghost" type="button" data-glyph-cell="" onClick={handleClearHistory} disabled={aiMessages.length <= 1 && aiChatHistory.length === 0} title={
                       confirmClear
                         ? 'Click again to permanently erase the stored AI history'
                         : 'Clear stored AI history'
@@ -1511,11 +1523,11 @@ export const ConnectAIAssistant: React.FC = () => {
                     className={`${AI_GLASS_ICON_STATE} ${
                       confirmClear ? 'bg-rose-500' : 'bg-white/20 hover:bg-rose-500/60'
                     }`} stateful>
-                    <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
+                    <Trash2 className="w-4 h-4" aria-hidden="true" />
                   </Button>
 
                   <Button variant="ghost" type="button" data-glyph-cell="" onClick={() => setIsAIAssistantOpen(false)} title="Close" aria-label="Close" className={AI_GLASS_ICON}>
-                    <X className="w-4 h-4" />
+                    <X className="w-5 h-5" />
                   </Button>
                 </div>
               </div>
@@ -1760,18 +1772,18 @@ export const ConnectAIAssistant: React.FC = () => {
                                     handleSpeakMessage(msg.id, msg.text)
                                   } title="Listen with voice">
                                   {isSpeaking ? (
-                                    <VolumeX className="w-3.5 h-3.5 text-cyan-300" />
+                                    <VolumeX className="w-4 h-4 text-cyan-300" />
                                   ) : (
-                                    <Volume2 className="w-3.5 h-3.5" />
+                                    <Volume2 className="w-4 h-4" />
                                   )}
                                 </Button>
                                 <Button variant="ghost" onClick={() =>
                                     handleCopyMessage(msg.id, msg.text)
                                   } title="Copy text">
                                   {isCopied ? (
-                                    <Check className="w-3.5 h-3.5 text-emerald-300" />
+                                    <Check className="w-4 h-4 text-emerald-300" />
                                   ) : (
-                                    <Copy className="w-3.5 h-3.5" />
+                                    <Copy className="w-4 h-4" />
                                   )}
                                 </Button>
                               </div>
@@ -1899,7 +1911,10 @@ export const ConnectAIAssistant: React.FC = () => {
                     </div>
                   </div>
 
-                  {/* CHAT HISTORY SECTION (Exact Cyan Vertical Bar + View All + Empty State) */}
+                  {/* CHAT HISTORY SECTION — the active conversation's own last few
+                      turns (resume where you left off), plus every PAST chat
+                      `startNewAiChat` archived (click to reopen it as the active
+                      chat; it never gets silently reused for an unrelated question). */}
                   <div className="space-y-2.5">
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2">
@@ -1920,25 +1935,73 @@ export const ConnectAIAssistant: React.FC = () => {
 
                     {/* Chat History Container Card */}
                     <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-100 dark:border-slate-800 shadow-sm text-center">
-                      {visibleMessages.length > 0 ? (
-                        <div className="space-y-2 text-left">
-                          {visibleMessages.slice(-3).map((msg) => (
-                            <div
-                              key={msg.id}
-                              onClick={() => setIsFullChatView(true)}
-                              className="p-2.5 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800/60 cursor-pointer transition flex items-center justify-between border-b border-slate-100 dark:border-slate-800/80 last:border-none"
-                            >
-                              <div className="flex items-center gap-2 overflow-hidden">
-                                <MessageSquare className="w-3.5 h-3.5 text-cyan-300 shrink-0" />
-                                <span className="text-xs text-slate-300 truncate font-medium max-w-[260px]">
-                                  {plainMath(msg.text)}
-                                </span>
-                              </div>
-                              <span className="text-[10px] text-slate-400 shrink-0 font-mono">
-                                {msg.timestamp}
-                              </span>
+                      {visibleMessages.length > 0 || aiChatHistory.length > 0 ? (
+                        <div className="space-y-3 text-left">
+                          {visibleMessages.length > 0 && (
+                            <div className="space-y-2">
+                              {aiChatHistory.length > 0 && (
+                                <p className="text-[10px] font-bold uppercase tracking-wide text-cyan-500">
+                                  Continue this chat
+                                </p>
+                              )}
+                              {visibleMessages.slice(-3).map((msg) => (
+                                <div
+                                  key={msg.id}
+                                  onClick={() => setIsFullChatView(true)}
+                                  className="p-2.5 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800/60 cursor-pointer transition flex items-center justify-between border-b border-slate-100 dark:border-slate-800/80 last:border-none"
+                                >
+                                  <div className="flex items-center gap-2 overflow-hidden">
+                                    <MessageSquare className="w-3.5 h-3.5 text-cyan-300 shrink-0" />
+                                    <span className="text-xs text-slate-300 truncate font-medium max-w-[260px]">
+                                      {plainMath(msg.text)}
+                                    </span>
+                                  </div>
+                                  <span className="text-[10px] text-slate-400 shrink-0 font-mono">
+                                    {msg.timestamp}
+                                  </span>
+                                </div>
+                              ))}
                             </div>
-                          ))}
+                          )}
+
+                          {aiChatHistory.length > 0 && (
+                            <div className="space-y-2">
+                              <p className="text-[10px] font-bold uppercase tracking-wide text-slate-400">
+                                Previous chats ({aiChatHistory.length}/10)
+                              </p>
+                              {aiChatHistory.map((thread) => (
+                                <div
+                                  key={thread.id}
+                                  onClick={() => {
+                                    openAiChatThread(thread.id);
+                                    setIsFullChatView(true);
+                                  }}
+                                  className="group p-2.5 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800/60 cursor-pointer transition flex items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800/80 last:border-none"
+                                >
+                                  <div className="flex items-center gap-2 overflow-hidden">
+                                    <MessageSquare className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+                                    <span className="text-xs text-slate-300 truncate font-medium max-w-[220px]">
+                                      {plainMath(thread.title)}
+                                    </span>
+                                  </div>
+                                  <Button
+                                    variant="ghost"
+                                    type="button"
+                                    data-glyph-cell=""
+                                    title="Delete this chat from history"
+                                    aria-label="Delete this chat from history"
+                                    className="grid h-8 w-8 shrink-0 place-items-center rounded-full text-slate-400 opacity-0 transition hover:bg-rose-500/10 hover:text-rose-500 group-hover:opacity-100 focus-visible:opacity-100"
+                                    onClick={(e) => {
+                                      e.stopPropagation();
+                                      deleteAiChatThread(thread.id);
+                                    }}
+                                  >
+                                    <X className="w-4 h-4" />
+                                  </Button>
+                                </div>
+                              ))}
+                            </div>
+                          )}
                         </div>
                       ) : (
                         <div className="py-4 flex flex-col items-center justify-center space-y-2 text-slate-400">
@@ -2004,7 +2067,7 @@ export const ConnectAIAssistant: React.FC = () => {
                     aria-label="Remove image"
                     className={AI_COMPOSER_ICON}
                   >
-                    <X className="w-4 h-4" />
+                    <X className="w-5 h-5" />
                   </Button>
                 </div>
               )}
@@ -2012,12 +2075,12 @@ export const ConnectAIAssistant: React.FC = () => {
               <div className="bg-white dark:bg-slate-900 rounded-3xl p-1.5 sm:p-2 px-2.5 sm:px-3 shadow-xl border border-slate-200/80 dark:border-slate-800 flex items-center gap-1.5 sm:gap-2">
                 {/* Photo Upload from Gallery / Files */}
                 <Button variant="ghost" type="button" data-glyph-cell="" onClick={() => fileInputRef.current?.click()} title="Upload Question Photo (Gallery/Files)" aria-label="Upload a question photo" className={AI_COMPOSER_ICON}>
-                  <ImageIcon className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-cyan-300" />
+                  <ImageIcon className="w-5 h-5 text-cyan-300" />
                 </Button>
 
                 {/* Camera Snap directly on mobile / tablet */}
                 <Button variant="ghost" type="button" data-glyph-cell="" onClick={() => cameraInputRef.current?.click()} title="Snap Question with Camera" aria-label="Snap a question photo" className={AI_COMPOSER_ICON}>
-                  <Camera className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-emerald-300" />
+                  <Camera className="w-5 h-5 text-emerald-300" />
                 </Button>
 
                 {/* Text Input Field */}
@@ -2059,9 +2122,9 @@ export const ConnectAIAssistant: React.FC = () => {
                     isListening ? 'bg-rose-500 text-white animate-pulse motion-reduce:animate-none' : ''
                   }`} stateful>
                   {isListening ? (
-                    <MicOff className="w-4 h-4" />
+                    <MicOff className="w-5 h-5" />
                   ) : (
-                    <Mic className="w-4 h-4" />
+                    <Mic className="w-5 h-5" />
                   )}
                 </Button>
 
@@ -2069,7 +2132,7 @@ export const ConnectAIAssistant: React.FC = () => {
                 <Button variant="ghost" type="button" data-glyph-cell="" onClick={() => handleSendMessage()} disabled={
                     (!inputMessage.trim() && !attachedImage) || isLoading
                   } title="Send" aria-label="Send message" className={AI_SEND_ICON}>
-                  <ArrowUp className="w-4 h-4 stroke-[2.5]" />
+                  <ArrowUp className="w-5 h-5 stroke-[2.5]" />
                 </Button>
               </div>
 

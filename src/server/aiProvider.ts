@@ -247,10 +247,57 @@ export function aiImageProviderOrder(configuredOrder: AiProviderName[] = aiProvi
   return IMAGE_PROVIDER_ORDER.filter((name) => configuredOrder.includes(name));
 }
 
-/** The applicable chain for this particular request. */
-export function aiProviderOrderForRequest(req: Pick<AiRequest, 'image'>, configuredOrder: AiProviderName[] = aiProviderOrder()): AiProviderName[] {
-  return req.image?.data ? aiImageProviderOrder(configuredOrder) : configuredOrder;
+/**
+ * Detects a "who holds this office / position RIGHT NOW" question — a Chief
+ * Minister, PM, President, captain, chairman, etc. — as opposed to a clearly
+ * historical one ("who WAS the first CM of Bihar").
+ *
+ * This exists because of a real, reported miss: a student asked for Bihar's
+ * CM on a deployment with BOTH a Groq key (first in the default
+ * `AI_PROVIDER_ORDER`) and a Gemini key (which gets Google Search grounding,
+ * see `enableSearch` above). Groq answered first — confidently, and from its
+ * training cutoff — with "Nitish Kumar", who had already left the post months
+ * earlier. The Gemini key the operator added for exactly this reason was
+ * never even tried, because `AI_PROVIDER_ORDER` ranks providers by cost/speed,
+ * not by "can this one check". `aiProviderOrderForRequest()` below uses this
+ * to try the search-grounded provider FIRST for this one shape of question,
+ * regardless of the configured order.
+ */
+export function looksLikeCurrentAffairsQuery(text?: string | null): boolean {
+  if (!text) return false;
+  const t = text.toLowerCase();
+  // Plainly historical phrasing ("who WAS...", "the FIRST CM...", "FORMER
+  // president") — training data is fine here, do not force a reorder.
+  if (/\b(was|were|former|previous|first|last|used to be|history of|कौन था|पहले)\b/.test(t)) return false;
+  const office =
+    /(chief minister|\bcm\b|prime minister|\bpm\b|\bpresident\b|governor|captain of|chairman|\bceo\b|chief justice|speaker of|mukhyamantri|मुख्यमंत्री|प्रधानमंत्री|राष्ट्रपति)/;
+  if (!office.test(t)) return false;
+  const asksWhoIs = /\bwho\s+is\b|\bkaun\s+hai\b|कौन\s*है/;
+  const saysCurrent = /\b(current|present-day|right now|as of (today|now)|latest|abhi|vartaman|वर्तमान|अभी)\b/;
+  return asksWhoIs.test(t) || saysCurrent.test(t);
 }
+
+/**
+ * The applicable chain for this particular request.
+ *
+ * Two reorderings happen here, both for the same reason — the default order
+ * is tuned for cost/speed, not for which provider can actually be RIGHT about
+ * this specific question:
+ *  - an attached image always needs a vision path first (unchanged);
+ *  - a "who holds this office right now" question needs the search-grounded
+ *    provider first, see `looksLikeCurrentAffairsQuery` above.
+ */
+export function aiProviderOrderForRequest(
+  req: Pick<AiRequest, 'image' | 'prompt'>,
+  configuredOrder: AiProviderName[] = aiProviderOrder(),
+): AiProviderName[] {
+  if (req.image?.data) return aiImageProviderOrder(configuredOrder);
+  if (configuredOrder.includes('gemini') && looksLikeCurrentAffairsQuery(req.prompt)) {
+    return ['gemini', ...configuredOrder.filter((name) => name !== 'gemini')];
+  }
+  return configuredOrder;
+}
+
 
 /** True when this provider has a usable key in the current configuration. */
 export function isProviderConfigured(name: AiProviderName, cfg: ProviderConfig = aiProviderConfig()): boolean {

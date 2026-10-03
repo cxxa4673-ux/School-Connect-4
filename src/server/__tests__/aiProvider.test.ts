@@ -726,3 +726,78 @@ describe('Gemini search grounding', () => {
     expect(state.geminiCalls).toHaveLength(1);
   });
 });
+
+/**
+ * Regression for the reported "my AI has a key, but it says Nitish Kumar is
+ * Bihar's CM" bug: Groq (first in the default order) answered a "who holds
+ * this office right now" question from its training cutoff, so the Gemini
+ * key the operator had ALSO configured — the one with live Google Search
+ * grounding — was never even tried. `aiProviderOrderForRequest` now puts the
+ * search-grounded provider first for exactly this shape of question.
+ */
+describe('current-affairs routing (the "who is the current CM" bug)', () => {
+  it('tries the search-grounded provider FIRST for a "who holds this office now" question', () => {
+    const configured: Array<'groq' | 'nvidia' | 'gemini' | 'freeai'> = ['groq', 'nvidia', 'gemini', 'freeai'];
+    expect(aiProviderOrderForRequest({ prompt: 'Who is the current CM of Bihar?' }, configured)).toEqual([
+      'gemini',
+      'groq',
+      'nvidia',
+      'freeai',
+    ]);
+    // Hinglish phrasing, no literal "current" — still an implicit "right now" ask.
+    expect(aiProviderOrderForRequest({ prompt: 'abhi Bihar ka CM kaun hai' }, configured)).toEqual([
+      'gemini',
+      'groq',
+      'nvidia',
+      'freeai',
+    ]);
+  });
+
+  it('leaves a clearly historical question on the configured (cost/speed) order', () => {
+    const configured: Array<'groq' | 'nvidia' | 'gemini' | 'freeai'> = ['groq', 'nvidia', 'gemini', 'freeai'];
+    expect(aiProviderOrderForRequest({ prompt: 'Who was the first CM of Bihar?' }, configured)).toEqual(configured);
+    expect(aiProviderOrderForRequest({ prompt: 'Who was the former CM before Nitish Kumar?' }, configured)).toEqual(
+      configured,
+    );
+  });
+
+  it('leaves an ordinary doubt-solving question untouched', () => {
+    const configured: Array<'groq' | 'nvidia' | 'gemini' | 'freeai'> = ['groq', 'nvidia', 'gemini', 'freeai'];
+    expect(aiProviderOrderForRequest({ prompt: 'Solve x^2 + 2x + 1 = 0' }, configured)).toEqual(configured);
+  });
+
+  it('does nothing when Gemini is not even in the configured chain', () => {
+    const configured: Array<'groq' | 'nvidia'> = ['groq', 'nvidia'];
+    expect(aiProviderOrderForRequest({ prompt: 'Who is the current CM of Bihar?' }, configured)).toEqual(configured);
+  });
+
+  it('end-to-end: Gemini answers (with search) even though Groq is configured and would have succeeded', async () => {
+    process.env.GROQ_API_KEY = 'gsk_test-key';
+    process.env.GEMINI_API_KEY = 'gemini-test-key';
+    state.geminiReply = 'Samrat Choudhary is the current CM of Bihar.';
+    const calls = stubFetch(() =>
+      fakeResponse(200, { choices: [{ message: { content: 'Nitish Kumar (stale training data)' } }] })
+    );
+
+    const result = await generateWithFallback({ prompt: 'Who is the current CM of Bihar?', label: 'test' });
+
+    expect(result?.provider).toBe('gemini');
+    expect(result?.text).toBe('Samrat Choudhary is the current CM of Bihar.');
+    // Groq — first in AI_PROVIDER_ORDER — must never even be called for this question.
+    expect(calls).toHaveLength(0);
+    expect(state.geminiCalls).toHaveLength(1);
+    expect(state.geminiCalls[0].config.tools).toEqual([{ googleSearch: {} }]);
+  });
+
+  it('still falls back to Groq for this same question when no Gemini key is configured', async () => {
+    process.env.GROQ_API_KEY = 'gsk_test-key';
+    const calls = stubFetch(() =>
+      fakeResponse(200, { choices: [{ message: { content: 'from groq' } }] })
+    );
+
+    const result = await generateWithFallback({ prompt: 'Who is the current CM of Bihar?', label: 'test' });
+
+    expect(result?.provider).toBe('groq');
+    expect(calls).toHaveLength(1);
+  });
+});

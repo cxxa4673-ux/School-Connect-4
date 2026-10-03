@@ -15,6 +15,7 @@ import {
   BookmarkItem,
   NCERTResource,
   AIChatMessage,
+  AIChatThread,
   ChatChannel,
   ChatMessage,
   ChatAttachment,
@@ -620,8 +621,22 @@ interface AppContextType {
   setIsAIAssistantOpen: (open: boolean) => void;
   aiMessages: AIChatMessage[];
   addAIMessage: (msg: Omit<AIChatMessage, 'id' | 'timestamp'>) => void;
-  /** Forget the persisted conversation and start from the greeting again. */
+  /** Forget the persisted conversation AND every archived thread — start from the greeting again. */
   clearAiChat: () => void;
+  /**
+   * Archive the conversation that is open right now (if it has any real turns)
+   * into `aiChatHistory`, then start a blank one. This is what makes "ask a new
+   * thing" actually open a new chat instead of silently continuing yesterday's
+   * — the old bug this fixes is that every question kept landing in the same
+   * ever-growing thread, which was also replayed as context to the model.
+   */
+  startNewAiChat: () => void;
+  /** Up to `AI_CHAT_HISTORY_LIMIT` past conversations, most recently archived first. */
+  aiChatHistory: AIChatThread[];
+  /** Archives the current conversation (if non-empty) and reopens a past one as the active chat. */
+  openAiChatThread: (threadId: string) => void;
+  /** Deletes one archived thread without touching the active conversation. */
+  deleteAiChatThread: (threadId: string) => void;
   triggerAIQuickPrompt: (promptText: string) => void;
   isAILoading: boolean;
   setIsAILoading: (loading: boolean) => void;
@@ -1417,6 +1432,14 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   });
 
   const aiHistoryKey = `aiChat_${currentUser.id}`;
+  const aiChatHistoryKey = `aiChatHistory_${currentUser.id}`;
+  /** Past-chat shelf is capped here — the 11th archived thread pushes the oldest out. */
+  const AI_CHAT_HISTORY_LIMIT = 10;
+
+  const dropDeadImages = (m: AIChatMessage): AIChatMessage => ({
+    ...m,
+    image: m.image && m.image.data && !String(m.image.data).startsWith('blob:') ? m.image : undefined,
+  });
 
   // Conversation history used to be pure component state: closing the drawer was
   // fine, but a refresh wiped everything. It is now persisted per user (never
@@ -1426,8 +1449,22 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     const restored = (Array.isArray(saved) ? saved : [])
       .filter((m) => m && typeof m.text === 'string' && (m.sender === 'user' || m.sender === 'ai'))
       .slice(-60)
-      .map((m) => ({ ...m, image: m.image && m.image.data && !String(m.image.data).startsWith('blob:') ? m.image : undefined }));
+      .map(dropDeadImages);
     return [makeAiGreeting(), ...restored];
+  });
+
+  // Archived conversations (FIX: a new question used to always land in the same
+  // ever-growing thread — "New topic" only hid old turns on screen, it never
+  // actually started a fresh conversation, and the hidden turns reappeared as
+  // soon as the assistant panel was reopened because nothing persisted the cut
+  // point). `startNewAiChat` below moves the current thread here and opens a
+  // genuinely empty one; this list is what "chat history" means now.
+  const [aiChatHistory, setAiChatHistory] = useState<AIChatThread[]>(() => {
+    const saved = loadLocal<AIChatThread[]>(aiChatHistoryKey, []);
+    return (Array.isArray(saved) ? saved : [])
+      .filter((t) => t && typeof t.id === 'string' && Array.isArray(t.messages))
+      .map((t) => ({ ...t, messages: t.messages.map(dropDeadImages) }))
+      .slice(0, AI_CHAT_HISTORY_LIMIT);
   });
 
   useEffect(() => {
@@ -1440,14 +1477,64 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       aiMessages
         .slice(1)
         .slice(-60)
-        .map((m) => ({ ...m, image: m.image && m.image.data && !String(m.image.data).startsWith('blob:') ? m.image : undefined }))
+        .map(dropDeadImages)
     );
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [aiMessages, aiHistoryKey]);
 
+  useEffect(() => {
+    saveLocal(aiChatHistoryKey, aiChatHistory);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [aiChatHistory, aiChatHistoryKey]);
+
   const clearAiChat = () => {
     setAiMessages([makeAiGreeting()]);
     saveLocal(aiHistoryKey, []);
+    // "Clear" is the destructive one (two-step confirm in the UI) — it wipes the
+    // archived shelf too, unlike `startNewAiChat` which only ever adds to it.
+    setAiChatHistory([]);
+    saveLocal(aiChatHistoryKey, []);
+  };
+
+  /** Builds an archive entry from the conversation open right now, or null if it has no real turns yet. */
+  const archiveActiveThreadIfAny = (): AIChatThread | null => {
+    const realTurns = aiMessages.slice(1); // drop the rebuilt-every-boot greeting
+    if (realTurns.length === 0) return null;
+    const firstUserTurn = realTurns.find((m) => m.sender === 'user');
+    const titleSource = (firstUserTurn || realTurns[0]).text || 'Chat';
+    const now = Date.now();
+    return {
+      id: uniqueLocalId('aithread'),
+      title: titleSource.trim().slice(0, 60) || 'Chat',
+      messages: realTurns,
+      createdAt: now,
+      updatedAt: now,
+    };
+  };
+
+  const startNewAiChat = () => {
+    const archived = archiveActiveThreadIfAny();
+    if (archived) {
+      setAiChatHistory((prev) => [archived, ...prev].slice(0, AI_CHAT_HISTORY_LIMIT));
+    }
+    setAiMessages([makeAiGreeting()]);
+    saveLocal(aiHistoryKey, []);
+  };
+
+  const openAiChatThread = (threadId: string) => {
+    const thread = aiChatHistory.find((t) => t.id === threadId);
+    if (!thread) return;
+    const archived = archiveActiveThreadIfAny();
+    setAiChatHistory((prev) => {
+      const withoutOpened = prev.filter((t) => t.id !== threadId);
+      const next = archived ? [archived, ...withoutOpened] : withoutOpened;
+      return next.slice(0, AI_CHAT_HISTORY_LIMIT);
+    });
+    setAiMessages([makeAiGreeting(), ...thread.messages]);
+  };
+
+  const deleteAiChatThread = (threadId: string) => {
+    setAiChatHistory((prev) => prev.filter((t) => t.id !== threadId));
   };
 
   const userDataScope = `${currentUser.id}:${currentUser.role}:${currentUser.accountType}`;
@@ -7767,6 +7854,10 @@ id: uniqueLocalId('msg_ai'),
         setIsAIAssistantOpen,
         aiMessages,
         clearAiChat,
+        startNewAiChat,
+        aiChatHistory,
+        openAiChatThread,
+        deleteAiChatThread,
         addAIMessage,
         triggerAIQuickPrompt,
         isAILoading,
