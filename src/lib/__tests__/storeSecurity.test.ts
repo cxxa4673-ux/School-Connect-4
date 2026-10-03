@@ -74,7 +74,7 @@ describe('store RLS — paisa browser se nahi ban sakta', () => {
       payout.indexOf('SUM(p.amount_paise)'),
       payout.indexOf('SUM(p.amount_paise)') + 200,
     );
-    expect(subtractClause).toMatch(/WHERE p\.seller_id = auth\.uid\(\)::text\)/);
+    expect(subtractClause).toMatch(/WHERE p\.seller_id = (?:auth\.uid\(\)|\(\s*select\s+auth\.uid\(\)\s*\))::text\)/);
     expect(subtractClause).not.toMatch(/p\.status\s*=\s*'pending'/);
   });
 
