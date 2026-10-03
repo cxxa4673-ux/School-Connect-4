@@ -25,8 +25,12 @@ import { useQuestionFilters } from './questionFilters';
 import {
   listPlatformQuestions,
   publishPlatformTest,
+  fetchQuestionBankHealth,
+  restoreWithdrawnQuestions,
   type PlatformQuestion,
+  type QuestionBankHealth,
 } from '../../services/platformContentService';
+import { BankHealthNotice } from './BankHealthNotice';
 import {
   TEST_DIFFICULTIES,
   markingFor,
@@ -62,6 +66,9 @@ export const AdminTestComposerPanel: React.FC = () => {
    *  silently. */
   const [missingWarning, setMissingWarning] = React.useState('');
   const [showWhy, setShowWhy] = React.useState(false);
+  /** Raw table counts, so "bank khali hai" can say WHY (see BankHealthNotice). */
+  const [health, setHealth] = React.useState<QuestionBankHealth | null>(null);
+  const [restoring, setRestoring] = React.useState(false);
 
   const resetPage = React.useCallback(() => setPage(0), []);
   const f = useQuestionFilters(me, { onChange: resetPage });
@@ -131,10 +138,36 @@ export const AdminTestComposerPanel: React.FC = () => {
 
   React.useEffect(() => { load(); }, [load]);
 
+  const loadHealth = React.useCallback(async () => {
+    // A partially-mocked module (older tests, older bundles) throws while an
+    // absent named export is read — the console must still render.
+    let fn: typeof fetchQuestionBankHealth | undefined;
+    try { fn = fetchQuestionBankHealth; } catch { fn = undefined; }
+    if (typeof fn !== 'function') { setHealth(null); return; }
+    const res = await fn(me);
+    setHealth(res.ok && res.data ? res.data : null);
+  }, [me]);
+
+  React.useEffect(() => { loadHealth(); }, [loadHealth]);
+
   const refresh = React.useCallback(() => {
     load();
+    loadHealth();
     reloadFacets();
-  }, [load, reloadFacets]);
+  }, [load, loadHealth, reloadFacets]);
+
+  const handleRestore = React.useCallback(async () => {
+    let fn: typeof restoreWithdrawnQuestions | undefined;
+    try { fn = restoreWithdrawnQuestions; } catch { fn = undefined; }
+    if (typeof fn !== 'function') return;
+    setRestoring(true);
+    const res = await fn({ scope: 'all' }, me);
+    setRestoring(false);
+    if (res.ok) {
+      flash(true, res.message || `${res.data?.restored ?? 0} questions restore ho gaye.`);
+      refresh();
+    } else flash(false, res.message || 'Restore fail hua.');
+  }, [me, refresh]);
 
   const toggle = (q: PlatformQuestion) =>
     setSelected((s) => {
@@ -407,13 +440,21 @@ export const AdminTestComposerPanel: React.FC = () => {
         ) : loading ? (
           <div className="space-y-2">{[0, 1].map((i) => <div key={i} className="h-12 rounded-xl bg-slate-800/60 animate-pulse" />)}</div>
         ) : visible.length === 0 ? (
-          <p className="text-xs text-slate-500 py-4 text-center">
-            {f.activeCount > 0
-              ? 'In filters pe koi question nahi mila — Clear dabayein ya dusra chapter/topic chunein.'
-              : f.onlyMine
-                ? 'Aapne abhi koi question upload nahi kiya — ye normal hai. "All" pe jayein to platform ke questions dikhenge.'
-                : 'Bank khali hai — pehle Question Bank tab se questions import karein.'}
-          </p>
+          <div className="py-3">
+            <p className="text-xs text-slate-400 text-center">
+              {health && health.live === 0
+                ? 'Bank me abhi koi question nahi hai.'
+                : 'In filters pe koi question nahi mila.'}
+            </p>
+            {/* Same explanation the Question Bank gives: counts, not guesses. */}
+            <BankHealthNotice
+              health={health}
+              activeFilters={f.activeCount}
+              onlyMine={f.onlyMine}
+              onRestore={handleRestore}
+              restoring={restoring}
+            />
+          </div>
         ) : (
           <div className="space-y-2 max-h-80 overflow-y-auto custom-scrollbar">
             {visible.map((q) => (
