@@ -49,12 +49,13 @@ import {
 import { signup, signin, signout, signInWithGoogle, restoreLocalSession, clearSession, ensureProfile, buildProfileHydrationFallback, revalidateSession, completeFirebaseGoogleRedirect, verifyDeleteAccountCode, verifyDeleteAccountPassword, deleteAccountOnServer, purgeLocalAccountRecords, purgeLinkCounterparts, clearPendingSignup, findLocalProfileBySchoolConnectId, findLocalProfileById, listLocalProfilesByRole, patchLocalProfileById, hasLocalFallbackSession, markSessionSupabaseBacked, upgradeLocalSessionToSupabase, SignupPayload, AuthResult } from '../services/authService';
 import { requestParentLink, respondParentLink, cancelParentLink, unlinkParentLink } from '../services/parentLinkService';
 import { fetchPlatformAdminStatus } from '../services/discoveryService';
+import { mutatePlatformCatalog, mutatePlatformSyllabus } from '../services/platformContentService';
 import { readLinkedChildLocalSnapshot } from '../lib/linkedChildMirror';
 import { notificationService, setNotificationScope } from '../services/notificationService';
 import { adoptServerSessionFor } from '../services/authService';
 import { moveStudentOnServer, unenrollStudentOnServer } from '../services/institutionService';
 import { institutionLinkPost, requestInstitutionJoinOnServer, respondInstitutionJoinOnServer, inviteStudentOnServer, respondInstitutionInviteOnServer } from '../services/institutionLinkService';
-import { DEFAULT_EXAM_CATALOG, DEFAULT_CLASS_CATALOG, mergeCatalogWithDefaults } from '../lib/examCatalog';
+import { DEFAULT_EXAM_CATALOG, DEFAULT_CLASS_CATALOG, MAX_EXAM_NAME_LENGTH, catalogEntryId, mergeCatalogWithDefaults, normalizeExamName } from '../lib/examCatalog';
 import {
   canAccessView,
   isViewAllowedForRole,
@@ -80,12 +81,13 @@ import {
   getScopedQueryFilter,
 } from '../lib/userScope';
 import { deriveAvailableExams } from '../lib/examCatalog';
+import { hydrateSyllabusChapter, mergePublishedSyllabus } from '../lib/syllabusHydration';
 import { UpsertResult } from '../services/dataService';
 import { mergeRemoteMessages } from '../lib/chatMerge';
 import { canWriteChannelRow, rowFingerprint } from '../lib/chatWriteScope';
 import { uniqueLocalId } from '../lib/localId';
 import { nextBookmarkSavedAt } from '../lib/bookmarkRecency';
-import { fetchCollection, fetchTestPaper, fetchQuestionsSafe, getCollectionErrors, clearAllCollectionErrors, upsertCollection, upsertCollectionResult, logAdminAction, softDeleteRow, supportsSoftDelete, deleteRow, deleteOwnedRows, fetchMyChannels, fetchChannelById, fetchRecentChannelMessages, findProfileBySchoolConnectId, findTeacherDirectory, toggleChatReaction } from '../services/dataService';
+import { fetchCollection, fetchTestPaper, fetchQuestionsSafe, getCollectionErrors, clearAllCollectionErrors, upsertCollection, upsertCollectionResult, logAdminAction, softDeleteRow, supportsSoftDelete, deleteRow, deleteRowResult, deleteOwnedRows, fetchMyChannels, fetchChannelById, fetchRecentChannelMessages, findProfileBySchoolConnectId, findTeacherDirectory, toggleChatReaction } from '../services/dataService';
 import { clearAllLocalCodes } from '../lib/localOtp';
 import { getSupabase, subscribeToChatMessages, subscribeAuth, createTypingPresence, createOnlinePresence, subscribeToNewChannels } from '../lib/supabase';
 import { getStorageMode as getStorageModeFromConfig, canSwitchRoles, clearDemoArtifacts } from '../lib/config';
@@ -226,6 +228,19 @@ export { ROLE_HOME, VIEW_ROLES, isViewAllowedForRole };
 export type DeleteVerification =
   | { kind: 'password'; password: string }
   | { kind: 'otp'; channel: 'email' | 'phone'; contact: string; code: string };
+
+/**
+ * Outcome of an admin catalog edit (add/remove exam or class).
+ *
+ * `ok: false` means "nothing changed" — the gate refused it, the entry was a
+ * duplicate, or the database write failed. The UI must show `message` instead
+ * of a success toast; that mismatch (successful-looking toast, unchanged list)
+ * is what made this screen look broken.
+ */
+export interface CatalogMutationResult {
+  ok: boolean;
+  message: string;
+}
 
 interface AppContextType {
   // Navigation & View
@@ -471,10 +486,15 @@ interface AppContextType {
   /** Admin-configured exams PLUS every exam that actually has questions or published papers. Derived — new content exams appear everywhere automatically. */
   availableExams: ExamType[];
   classes: string[];
-  addExam: (exam: string) => void;
-  removeExam: (exam: string) => void;
-  addClass: (cls: string) => void;
-  removeClass: (cls: string) => void;
+  /**
+   * Catalog edits REPORT their outcome. They used to return void while the
+   * role gate below silently dropped the call, so the manager showed a
+   * success toast for a write that never happened.
+   */
+  addExam: (exam: string) => Promise<CatalogMutationResult>;
+  removeExam: (exam: string) => Promise<CatalogMutationResult>;
+  addClass: (cls: string) => Promise<CatalogMutationResult>;
+  removeClass: (cls: string) => Promise<CatalogMutationResult>;
 
   // Syllabus Tracker & Student Records
   syllabus: SyllabusChapter[];
@@ -482,10 +502,12 @@ interface AppContextType {
   toggleTopicCompletion: (chapterId: string, topicId: string) => void;
   updateChapterStatus: (chapterId: string, status: SyllabusChapter['status']) => void;
   updateStudentSyllabusTopic: (studentId: string, chapterId: string, topicId: string) => void;
-  addSyllabusChapter: (chapter: SyllabusChapter) => void;
-  updateSyllabusChapter: (chapterId: string, updates: Partial<SyllabusChapter>) => void;
-  deleteSyllabusChapter: (chapterId: string) => void;
-  importSyllabusBatch: (chapters: SyllabusChapter[]) => void;
+  /** Curriculum authoring reports its outcome — see CatalogMutationResult. */
+  addSyllabusChapter: (chapter: SyllabusChapter) => Promise<CatalogMutationResult>;
+  updateSyllabusChapter: (chapterId: string, updates: Partial<SyllabusChapter>) => Promise<CatalogMutationResult>;
+  deleteSyllabusChapter: (chapterId: string) => Promise<CatalogMutationResult>;
+  /** Batch import (CSV/JSON upload): publishes every chapter, returns how many landed. */
+  importSyllabusBatch: (chapters: SyllabusChapter[]) => Promise<CatalogMutationResult>;
 
   // Doubt Chat System & Communication Routing
   channels: ChatChannel[];
@@ -1185,37 +1207,174 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     mergeCatalogWithDefaults(loadLocal<string[]>('classes', DEFAULT_CLASSES), DEFAULT_CLASSES)
   );
 
-  const addExam = (exam: string) => {
-    const trimmed = exam.trim();
-    if (!trimmed) return;
-    if (currentUser.role !== 'institution_admin') return;
-    setExams((prev) => (prev.includes(trimmed as ExamType) ? prev : [...prev, trimmed as ExamType]));
-    const examId = trimmed.toLowerCase().replace(/[^a-z0-9]+/g, '_');
-    upsertCollection('exams', [{ id: examId, label: trimmed }]);
+  /**
+   * Who may edit the GLOBAL exam/class catalog?
+   *
+   * Institution admins own it — their portal is where the manager originally
+   * lived. The platform owner runs the same studio from the Admin Console, and
+   * their capability comes from PLATFORM_ADMIN_EMAIL(S), NOT from a profile
+   * role: an owner whose own profile says "student" was silently refused by the
+   * old `role !== 'institution_admin'` gate while the UI still flashed success.
+   * Both are allowed here; the server re-checks the caller, so this gate is UX
+   * only.
+   */
+  const canManageCatalog = currentUser.role === 'institution_admin' || platformAdmin;
+
+  /**
+   * Persist one catalog change.
+   *
+   * Supabase mode goes through the server route first (service-role write,
+   * capability re-verified) because RLS only accepts catalog writes from an
+   * `institution_admin` profile. An institution admin falls back to the direct
+   * client write if the route is missing (older deploy) — the one case RLS
+   * accepts anyway. Local/demo mode has no backend: localStorage IS the store.
+   */
+  const persistCatalogChange = async (
+    kind: 'exam' | 'class',
+    action: 'add' | 'remove',
+    value: string
+  ): Promise<CatalogMutationResult> => {
+    if (getStorageModeFromConfig() !== 'supabase') return { ok: true, message: '' };
+    const collection = kind === 'exam' ? ('exams' as const) : ('classes' as const);
+    const id = catalogEntryId(value);
+
+    const remote = await mutatePlatformCatalog(kind, action, value, currentUser as unknown as Record<string, unknown>);
+    if (remote.ok) return { ok: true, message: '' };
+    // The direct client write is the institution admin's own RLS-allowed path.
+    // Use it only when the server route itself could not answer (older deploy,
+    // missing service key, stale API session) — never to override its verdict.
+    const routeUnavailable =
+      remote.code === 'NETWORK_ERROR' ||
+      remote.code === 'FAILED' ||
+      remote.code === 'BACKEND_NOT_CONFIGURED' ||
+      remote.code === 'SESSION_EXPIRED';
+    if (currentUser.role !== 'institution_admin' || !routeUnavailable) {
+      return { ok: false, message: remote.message || 'Database me save nahi hua. Retry karein.' };
+    }
+    if (action === 'add') {
+      const direct = await upsertCollectionResult(collection, [{ id, label: value }]);
+      if (direct.ok) return { ok: true, message: '' };
+      return { ok: false, message: direct.error || 'Database ne write reject kar diya.' };
+    }
+    const direct = await deleteRowResult(collection, id);
+    if (direct.ok) return { ok: true, message: '' };
+    return { ok: false, message: direct.error || 'Database se delete nahi hua.' };
+  };
+
+  /**
+   * Persist one curriculum chapter (publish/edit/remove).
+   *
+   * Supabase mode: the server route re-verifies the caller (platform owner by
+   * email, teacher, or institution admin) and writes with the service role.
+   * Local/demo mode has no backend — localStorage IS the store, so the local
+   * state update is the whole operation.
+   */
+  const persistSyllabusChapter = async (
+    action: 'publish' | 'remove',
+    payload: SyllabusChapter | string
+  ): Promise<CatalogMutationResult> => {
+    if (getStorageModeFromConfig() !== 'supabase') {
+      return {
+        ok: true,
+        message:
+          action === 'remove'
+            ? 'Chapter delete ho gaya.'
+            : `"${typeof payload === 'string' ? payload : payload.name}" publish ho gaya.`,
+      };
+    }
+    const res = await mutatePlatformSyllabus(action, payload, currentUser as unknown as Record<string, unknown>);
+    if (res.ok) {
+      const authored = typeof payload === 'string' ? '' : payload.name;
+      return {
+        ok: true,
+        message:
+          action === 'remove'
+            ? 'Chapter delete ho gaya — ab kisi student ko nahi dikhega.'
+            : `"${authored}" publish ho gaya — students ko dikhne lagega.`,
+      };
+    }
+    return { ok: false, message: res.message || 'Syllabus save nahi hua. Retry karein.' };
+  };
+
+  const addExam = async (exam: string): Promise<CatalogMutationResult> => {
+    const trimmed = normalizeExamName(exam);
+    if (!trimmed) return { ok: false, message: 'Type an exam name first (e.g. IIT JAM, GATE, Olympiad).' };
+    if (trimmed.length > MAX_EXAM_NAME_LENGTH) {
+      return { ok: false, message: `Keep the exam name under ${MAX_EXAM_NAME_LENGTH} characters.` };
+    }
+    if (!canManageCatalog) {
+      return { ok: false, message: 'Only an institution admin or the platform admin can change the shared exam list.' };
+    }
+    if (exams.some((e) => normalizeExamName(e).toLowerCase() === trimmed.toLowerCase())) {
+      return { ok: false, message: `"${trimmed}" is already in the list.` };
+    }
+
+    setExams((prev) => (prev.some((e) => normalizeExamName(e).toLowerCase() === trimmed.toLowerCase()) ? prev : [...prev, trimmed as ExamType]));
+    const saved = await persistCatalogChange('exam', 'add', trimmed);
+    if (!saved.ok) {
+      // Never leave a row on screen that the database refused.
+      setExams((prev) => prev.filter((e) => normalizeExamName(e).toLowerCase() !== trimmed.toLowerCase()));
+      return saved;
+    }
     logAdminAction('add_exam', 'exam_options', trimmed, undefined, { label: trimmed }, currentUser.id, currentUser.role);
+    return { ok: true, message: `Exam "${trimmed}" added — sabhi dropdowns me live hai.` };
   };
-  const removeExam = (exam: string) => {
-    if (currentUser.role !== 'institution_admin') return;
-    setExams((prev) => prev.filter((e) => e !== exam));
-    const examId = exam.toLowerCase().replace(/[^a-z0-9]+/g, '_');
-    void deleteRow('exams', examId);
-    logAdminAction('remove_exam', 'exam_options', exam, { label: exam }, undefined, currentUser.id, currentUser.role);
+
+  const removeExam = async (exam: string): Promise<CatalogMutationResult> => {
+    const value = normalizeExamName(exam);
+    if (!value) return { ok: false, message: 'That exam name is empty.' };
+    if (!canManageCatalog) {
+      return { ok: false, message: 'Only an institution admin or the platform admin can change the shared exam list.' };
+    }
+    const before = exams;
+    setExams((prev) => prev.filter((e) => normalizeExamName(e).toLowerCase() !== value.toLowerCase()));
+    const saved = await persistCatalogChange('exam', 'remove', value);
+    if (!saved.ok) {
+      setExams(before);
+      return saved;
+    }
+    logAdminAction('remove_exam', 'exam_options', value, { label: value }, undefined, currentUser.id, currentUser.role);
+    return { ok: true, message: `Exam "${value}" removed — every account's dropdown loses it.` };
   };
-  const addClass = (cls: string) => {
-    const trimmed = cls.trim();
-    if (!trimmed) return;
-    if (currentUser.role !== 'institution_admin') return;
-    setClasses((prev) => (prev.includes(trimmed) ? prev : [...prev, trimmed]));
-    const classId = trimmed.toLowerCase().replace(/[^a-z0-9]+/g, '_');
-    upsertCollection('classes', [{ id: classId, label: trimmed }]);
+
+  const addClass = async (cls: string): Promise<CatalogMutationResult> => {
+    const trimmed = normalizeExamName(cls);
+    if (!trimmed) return { ok: false, message: 'Type a class name first (e.g. Class 9, Pre-University).' };
+    if (trimmed.length > MAX_EXAM_NAME_LENGTH) {
+      return { ok: false, message: `Keep the class name under ${MAX_EXAM_NAME_LENGTH} characters.` };
+    }
+    if (!canManageCatalog) {
+      return { ok: false, message: 'Only an institution admin or the platform admin can change the shared class list.' };
+    }
+    if (classes.some((c) => normalizeExamName(c).toLowerCase() === trimmed.toLowerCase())) {
+      return { ok: false, message: `"${trimmed}" is already in the list.` };
+    }
+
+    setClasses((prev) => (prev.some((c) => normalizeExamName(c).toLowerCase() === trimmed.toLowerCase()) ? prev : [...prev, trimmed]));
+    const saved = await persistCatalogChange('class', 'add', trimmed);
+    if (!saved.ok) {
+      setClasses((prev) => prev.filter((c) => normalizeExamName(c).toLowerCase() !== trimmed.toLowerCase()));
+      return saved;
+    }
     logAdminAction('add_class', 'class_options', trimmed, undefined, { label: trimmed }, currentUser.id, currentUser.role);
+    return { ok: true, message: `Class "${trimmed}" added — sabhi dropdowns me live hai.` };
   };
-  const removeClass = (cls: string) => {
-    if (currentUser.role !== 'institution_admin') return;
-    setClasses((prev) => prev.filter((c) => c !== cls));
-    const classId = cls.toLowerCase().replace(/[^a-z0-9]+/g, '_');
-    void deleteRow('classes', classId);
-    logAdminAction('remove_class', 'class_options', cls, { label: cls }, undefined, currentUser.id, currentUser.role);
+
+  const removeClass = async (cls: string): Promise<CatalogMutationResult> => {
+    const value = normalizeExamName(cls);
+    if (!value) return { ok: false, message: 'That class name is empty.' };
+    if (!canManageCatalog) {
+      return { ok: false, message: 'Only an institution admin or the platform admin can change the shared class list.' };
+    }
+    const before = classes;
+    setClasses((prev) => prev.filter((c) => normalizeExamName(c).toLowerCase() !== value.toLowerCase()));
+    const saved = await persistCatalogChange('class', 'remove', value);
+    if (!saved.ok) {
+      setClasses(before);
+      return saved;
+    }
+    logAdminAction('remove_class', 'class_options', value, { label: value }, undefined, currentUser.id, currentUser.role);
+    return { ok: true, message: `Class "${value}" removed — every account's dropdown loses it.` };
   };
 
   // 3-Line Hamburger Menu Sidebar Toggle
@@ -2340,7 +2499,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         const testFilter = getScopedQueryFilter('tests', currentUser);
         const ssrFilter = getScopedQueryFilter('studentSyllabusRecords', currentUser);
 
-        const [testsDb, questionsDb, marketplaceDb, examsDb, classesDb, institutionDb, ssrDb] = await Promise.all([
+        const [testsDb, questionsDb, marketplaceDb, examsDb, classesDb, institutionDb, ssrDb, syllabusDb] = await Promise.all([
           fetchCollection('tests', testFilter),
           fetchQuestionsSafe(),
           fetchCollection('marketplaceItems'),
@@ -2352,6 +2511,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           // an empty list and the admin's saved institution never came back.
           fetchCollection('institution', !isDemo ? { id: currentUser.id } : undefined),
           fetchCollection('studentSyllabusRecords', ssrFilter),
+          // The published curriculum is SHARED content. Pull it in here so a
+          // chapter a teacher/admin published actually appears for students —
+          // local state alone could never carry it across devices.
+          fetchCollection('syllabus'),
         ]);
         if (cancelled) return;
 
@@ -2394,6 +2557,19 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
           const scopedSsr = filterScopedSyllabusRecords(ssrDb as StudentSyllabusProgress[], currentUser);
           setStudentSyllabusRecords(scopedSsr);
+
+          // Curriculum merge rules (deliberately conservative):
+          //  • published chapters win over anything only in this browser;
+          //  • a student's OWN topic completions are preserved — course content
+          //    must never reset a tick the student already made.
+          if (syllabusDb.length) {
+            const published = (syllabusDb as unknown as Record<string, unknown>[])
+              .map((row) => hydrateSyllabusChapter(row))
+              .filter((ch): ch is SyllabusChapter => ch !== null);
+            if (published.length) {
+              setSyllabus((prev) => mergePublishedSyllabus(prev, published));
+            }
+          }
         }
         // M16: surface backend failures instead of showing fake-empty screens.
         if (!cancelled) setDataSyncErrors({ ...getCollectionErrors() });
@@ -5722,7 +5898,23 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     );
   };
 
-  const addSyllabusChapter = (chapter: SyllabusChapter) => {
+  /**
+   * Publish (or edit) one curriculum chapter.
+   *
+   * The curriculum is SHARED content — what a teacher or admin publishes has to
+   * reach every student of that class/exam. Two things used to stop that: the
+   * write was state+localStorage only (so it stayed on the author's device),
+   * and RLS on `syllabus_chapters` accepts only teacher/institution_admin
+   * profiles, which silently refused the platform owner. Both are fixed by
+   * sending the row through POST /api/syllabus/chapters, which re-verifies the
+   * caller and writes with the service role.
+   *
+   * The local state is updated FIRST so the studio reacts instantly, then
+   * rolled back if the server refuses — a chapter that only exists on one
+   * screen is worse than an honest error.
+   */
+  const addSyllabusChapter = async (chapter: SyllabusChapter): Promise<CatalogMutationResult> => {
+    const previous = syllabus;
     setSyllabus((prev) => {
       const idx = prev.findIndex((c) => c.id === chapter.id);
       if (idx !== -1) {
@@ -5732,20 +5924,42 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       }
       return [...prev, chapter];
     });
+    const saved = await persistSyllabusChapter('publish', chapter);
+    if (!saved.ok) setSyllabus(previous);
+    return saved;
   };
 
-  const updateSyllabusChapter = (chapterId: string, updates: Partial<SyllabusChapter>) => {
-    setSyllabus((prev) =>
-      prev.map((ch) => (ch.id === chapterId ? { ...ch, ...updates } : ch))
-    );
+  const updateSyllabusChapter = async (
+    chapterId: string,
+    updates: Partial<SyllabusChapter>
+  ): Promise<CatalogMutationResult> => {
+    const previous = syllabus;
+    const merged = (() => {
+      const existing = previous.find((c) => c.id === chapterId);
+      return existing ? { ...existing, ...updates } : null;
+    })();
+    setSyllabus((prev) => prev.map((ch) => (ch.id === chapterId ? { ...ch, ...updates } : ch)));
+    if (!merged) return { ok: true, message: '' };
+    const saved = await persistSyllabusChapter('publish', merged);
+    if (!saved.ok) setSyllabus(previous);
+    return saved;
   };
 
-  const deleteSyllabusChapter = (chapterId: string) => {
+  const deleteSyllabusChapter = async (chapterId: string): Promise<CatalogMutationResult> => {
+    const previous = syllabus;
     setSyllabus((prev) => prev.filter((ch) => ch.id !== chapterId));
-    void deleteRow('syllabus', chapterId);
+    const saved = await persistSyllabusChapter('remove', chapterId);
+    if (!saved.ok) setSyllabus(previous);
+    return saved;
   };
 
-  const importSyllabusBatch = (incoming: SyllabusChapter[]) => {
+  /**
+   * CSV/JSON bulk import (the admin uploader). Publishes every chapter to the
+   * shared curriculum and reports how many actually reached the server, so a
+   * partially-refused upload cannot be announced as a full success.
+   */
+  const importSyllabusBatch = async (incoming: SyllabusChapter[]): Promise<CatalogMutationResult> => {
+    if (!incoming.length) return { ok: false, message: 'File me koi valid chapter nahi mila.' };
     setSyllabus((prev) => {
       const map = new Map(prev.map((c) => [c.id, c]));
       for (const ch of incoming) {
@@ -5769,6 +5983,24 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       }
       return Array.from(map.values());
     });
+
+    if (getStorageModeFromConfig() !== 'supabase') {
+      return { ok: true, message: `${incoming.length} chapters publish ho gaye (is device par).` };
+    }
+    const results = await Promise.all(
+      incoming.map((ch) => mutatePlatformSyllabus('publish', ch, currentUser as unknown as Record<string, unknown>))
+    );
+    const failed = results.filter((r) => !r.ok);
+    if (failed.length === incoming.length) {
+      return { ok: false, message: failed[0]?.message || 'Syllabus upload save nahi hua.' };
+    }
+    return {
+      ok: true,
+      message:
+        failed.length === 0
+          ? `${incoming.length} chapters (${incoming.reduce((n, c) => n + c.topics.length, 0)} micro-topics) publish ho gaye — sabhi students ko dikhenge.`
+          : `${incoming.length - failed.length}/${incoming.length} chapters publish hue, ${failed.length} fail hue — dobara try karein.`,
+    };
   };
 
   // ---------------------------------------------------------------------------

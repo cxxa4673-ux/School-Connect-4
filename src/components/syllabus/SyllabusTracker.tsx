@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { getStorageMode } from '../../lib/config';
 import { useApp } from '../../context/AppContext';
-import { SubjectName, SyllabusChapter, SyllabusTopic } from '../../types';
+import { ExamType, SubjectName, SyllabusChapter, SyllabusTopic } from '../../types';
 import { examTargetLabel } from '../../lib/examSchedule';
 import { subjectsForExam } from '../../lib/subjectScope';
 import { BookOpen, CircleCheck as CheckCircle2, Sparkles, Layers, ChevronDown, ChevronUp, User, Users, Heart, GraduationCap, MessageSquare, ShieldAlert, ArrowRight, RefreshCw, Search, Plus, Trash2, Edit2, X } from 'lucide-react';
@@ -31,11 +31,18 @@ export const SyllabusTracker: React.FC = () => {
     institution,
     setCurrentView,
     childDisplayName,
+    // The studio's class + exam pickers come from the live catalogs, so a
+    // chapter can be authored for ANY class/exam an admin has configured.
+    classes,
+    availableExams,
   } = useApp();
 
   // Teacher specific state
   const [teacherTab, setTeacherTab] = useState<'roster' | 'curriculum'>('roster');
   const [isChapterModalOpen, setIsChapterModalOpen] = useState(false);
+  /** In-flight publish + its real outcome (see subscribeMessages in the modal). */
+  const [chapterBusy, setChapterBusy] = useState(false);
+  const [chapterMsg, setChapterMsg] = useState<{ ok: boolean; text: string } | null>(null);
   const [editingChapterId, setEditingChapterId] = useState<string | null>(null);
   const [chapterForm, setChapterForm] = useState<{
     name: string;
@@ -106,6 +113,34 @@ export const SyllabusTracker: React.FC = () => {
   const [teacherSubjectPick, setTeacherSubjectPick] = useState<SubjectName | ''>('');
   const [teacherSearch, setTeacherSearch] = useState('');
 
+  /**
+   * Hooks must stay ABOVE every early return in this component.
+   *
+   * These two memos used to live down in the student view, after the
+   * `role === 'teacher'` / `role === 'parent'` / empty-syllabus returns. A
+   * render that took a different branch therefore called a different number of
+   * hooks than the one before it — React aborts the whole screen with
+   * "Rendered fewer hooks than expected" the moment the role arrives from the
+   * profile hydration, a teacher switches subject, or a student's syllabus goes
+   * from empty to published.
+   */
+  const examSubjects = useMemo(() => {
+    return subjectsForExam(currentExam);
+  }, [currentExam]);
+
+  const availableClasses = useMemo(() => {
+    const set = new Set<string>();
+    syllabus.forEach((ch) => {
+      if (ch.standardClass) set.add(ch.standardClass);
+    });
+    if (currentUser.standardClass) {
+      if (currentUser.standardClass.includes('11')) set.add('Class 11');
+      if (currentUser.standardClass.includes('12')) set.add('Class 12');
+    }
+    const list = Array.from(set).sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+    return ['All', ...list];
+  }, [syllabus, currentUser.standardClass]);
+
   const toggleChapterExpand = (id: string) => {
     setExpandedChapters((prev) => ({ ...prev, [id]: !prev[id] }));
   };
@@ -137,6 +172,11 @@ export const SyllabusTracker: React.FC = () => {
             </div>
             <p>
               School Administrators can view cohort-level analytics, batch pass rates, and teacher syllabus completion milestones from the main Institution Portal.
+            </p>
+            <p className="pt-1 text-slate-300">
+              Naya chapter publish karne ke liye Institution Portal ke <strong>Curriculum &amp; Exams</strong>{' '}
+              tab me <strong>Syllabus Studio</strong> use karein — wahan se kisi bhi class/exam ka syllabus
+              add hota hai.
             </p>
           </div>
 
@@ -601,6 +641,7 @@ export const SyllabusTracker: React.FC = () => {
 
     const openAddChapterModal = () => {
       setEditingChapterId(null);
+      setChapterMsg(null);
       setChapterForm({
         name: '',
         standardClass: currentUser.standardClass || 'Class 12',
@@ -617,6 +658,7 @@ export const SyllabusTracker: React.FC = () => {
 
     const openEditChapterModal = (ch: SyllabusChapter) => {
       setEditingChapterId(ch.id);
+      setChapterMsg(null);
       setChapterForm({
         name: ch.name,
         standardClass: ch.standardClass || 'Class 12',
@@ -634,8 +676,18 @@ export const SyllabusTracker: React.FC = () => {
       setIsChapterModalOpen(true);
     };
 
-    const handleSaveChapter = () => {
-      if (!chapterForm.name.trim()) return;
+    const handleSaveChapter = async () => {
+      if (chapterBusy) return;
+      if (!chapterForm.name.trim()) {
+        setChapterMsg({ ok: false, text: 'Chapter ka naam likhein.' });
+        return;
+      }
+      const validTopicCount = chapterForm.topics.filter((t) => t.name.trim().length > 0).length;
+      if (validTopicCount === 0) {
+        setChapterMsg({ ok: false, text: 'Kam se kam ek micro-topic likhein.' });
+        return;
+      }
+      setChapterBusy(true);
       const validTopics: SyllabusTopic[] = chapterForm.topics
         .filter((t) => t.name.trim().length > 0)
         .map((t, idx) => ({
@@ -647,11 +699,13 @@ export const SyllabusTracker: React.FC = () => {
           syllabusStatus: t.syllabusStatus,
         }));
 
+      let result;
       if (editingChapterId) {
-        updateSyllabusChapter(editingChapterId, {
+        result = await updateSyllabusChapter(editingChapterId, {
           name: chapterForm.name.trim(),
           standardClass: chapterForm.standardClass,
           targetExam: chapterForm.targetExam,
+          exams: [chapterForm.targetExam],
           weightagePercent: chapterForm.weightagePercent,
           expectedQuestions: chapterForm.expectedQuestions,
           isHighYield: chapterForm.isHighYield,
@@ -659,12 +713,13 @@ export const SyllabusTracker: React.FC = () => {
         });
       } else {
         const newChapterId = `ch_${teacherSubject.toLowerCase().slice(0, 3)}_${Date.now().toString(36)}`;
-        addSyllabusChapter({
+        result = await addSyllabusChapter({
           id: newChapterId,
           subject: teacherSubject,
           name: chapterForm.name.trim(),
           standardClass: chapterForm.standardClass,
           targetExam: chapterForm.targetExam,
+          exams: [chapterForm.targetExam],
           weightagePercent: chapterForm.weightagePercent,
           expectedQuestions: chapterForm.expectedQuestions,
           isHighYield: chapterForm.isHighYield,
@@ -673,6 +728,15 @@ export const SyllabusTracker: React.FC = () => {
           topics: validTopics,
         });
       }
+      setChapterBusy(false);
+      // Honest outcome: the modal stays OPEN on a failure (so the typed chapter
+      // is not lost) and shows why, instead of closing on a save that never
+      // reached the database.
+      if (!result.ok) {
+        setChapterMsg({ ok: false, text: result.message });
+        return;
+      }
+      setChapterMsg({ ok: true, text: result.message });
       setIsChapterModalOpen(false);
       setEditingChapterId(null);
     };
@@ -976,7 +1040,8 @@ export const SyllabusTracker: React.FC = () => {
                   <span>{teacherSubject} Chapters &amp; Micro-Topics Catalog</span>
                 </h3>
                 <p className="text-xs text-slate-400 mt-0.5">
-                  Manage the chapters and topics your enrolled students study. Changes sync live to student portals.
+                  Manage the chapters and topics your enrolled students study. Publish karte hi chapter sabhi
+                  students ke syllabus me chala jata hai.
                 </p>
               </div>
               <Button
@@ -1104,13 +1169,18 @@ export const SyllabusTracker: React.FC = () => {
                     {editingChapterId ? `Edit ${teacherSubject} Chapter` : `Add New ${teacherSubject} Chapter`}
                   </h3>
                 </div>
-                <button
+                {/* A raw button element here failed the zero-budget button
+                    ratchet and had no accessible name; the shared Button fixes
+                    both. */}
+                <Button
+                  variant="ghost"
+                  size="sm"
                   type="button"
                   onClick={() => setIsChapterModalOpen(false)}
-                  className="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-slate-800"
+                  aria-label="Close chapter dialog"
                 >
                   <X className="w-5 h-5" />
-                </button>
+                </Button>
               </div>
 
               <div className="space-y-4">
@@ -1128,12 +1198,19 @@ export const SyllabusTracker: React.FC = () => {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
                     <label className="text-xs font-semibold text-slate-300 block mb-1">Standard Class</label>
+                    {/* Class list comes from the LIVE catalog (admin-managed +
+                        Class 1…12 defaults) instead of a hardcoded five, and
+                        never loses a value a chapter was authored with. */}
                     <select
                       value={chapterForm.standardClass}
                       onChange={(e) => setChapterForm({ ...chapterForm, standardClass: e.target.value })}
                       className="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-700 rounded-xl text-sm text-white focus:outline-none focus:border-blue-500"
                     >
-                      {['Class 11', 'Class 12', 'Class 10', 'Class 9', 'Dropper'].map((c) => (
+                      {(
+                        chapterForm.standardClass && !classes.includes(chapterForm.standardClass)
+                          ? [chapterForm.standardClass, ...classes]
+                          : classes
+                      ).map((c) => (
                         <option key={c} value={c}>{c}</option>
                       ))}
                     </select>
@@ -1146,7 +1223,11 @@ export const SyllabusTracker: React.FC = () => {
                       onChange={(e) => setChapterForm({ ...chapterForm, targetExam: e.target.value })}
                       className="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-700 rounded-xl text-sm text-white focus:outline-none focus:border-blue-500"
                     >
-                      {['JEE Main', 'NEET UG', 'CBSE Class 12', 'CUET UG', 'WBJEE', 'BITSAT'].map((ex) => (
+                      {(
+                        chapterForm.targetExam && !availableExams.includes(chapterForm.targetExam as ExamType)
+                          ? [chapterForm.targetExam, ...availableExams]
+                          : availableExams
+                      ).map((ex) => (
                         <option key={ex} value={ex}>{ex}</option>
                       ))}
                     </select>
@@ -1258,16 +1339,18 @@ export const SyllabusTracker: React.FC = () => {
                           <option value="out">Out of Syllabus</option>
                         </select>
                         {chapterForm.topics.length > 1 && (
-                          <button
+                          <Button
+                            variant="ghost"
+                            size="sm"
                             type="button"
                             onClick={() => {
                               const updated = chapterForm.topics.filter((_, i) => i !== idx);
                               setChapterForm({ ...chapterForm, topics: updated });
                             }}
-                            className="text-slate-500 hover:text-rose-400 p-1"
+                            aria-label={`Remove topic ${idx + 1}`}
                           >
                             <Trash2 className="w-3.5 h-3.5" />
-                          </button>
+                          </Button>
                         )}
                       </div>
                     ))}
@@ -1275,6 +1358,18 @@ export const SyllabusTracker: React.FC = () => {
                 </div>
               </div>
 
+              {chapterMsg && (
+                <p
+                  role="status"
+                  className={`text-xs rounded-lg px-3 py-2 border ${
+                    chapterMsg.ok
+                      ? 'bg-emerald-500/10 border-emerald-500/40 text-emerald-300'
+                      : 'bg-amber-500/10 border-amber-500/40 text-amber-200'
+                  }`}
+                >
+                  {chapterMsg.text}
+                </p>
+              )}
               <div className="flex justify-end gap-2 pt-3 border-t border-slate-800">
                 <Button
                   variant="ghost"
@@ -1287,10 +1382,11 @@ export const SyllabusTracker: React.FC = () => {
                 <Button
                   variant="primary"
                   type="button"
+                  disabled={chapterBusy}
                   onClick={handleSaveChapter}
                   className="px-5 py-2 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white text-xs font-bold rounded-xl shadow-md"
                 >
-                  {editingChapterId ? 'Save Changes' : 'Publish Chapter'}
+                  {chapterBusy ? 'Publishing…' : editingChapterId ? 'Save Changes' : 'Publish Chapter'}
                 </Button>
               </div>
             </div>
@@ -1318,23 +1414,6 @@ export const SyllabusTracker: React.FC = () => {
       </div>
     );
   }
-
-  const examSubjects = useMemo(() => {
-    return subjectsForExam(currentExam);
-  }, [currentExam]);
-
-  const availableClasses = useMemo(() => {
-    const set = new Set<string>();
-    syllabus.forEach((ch) => {
-      if (ch.standardClass) set.add(ch.standardClass);
-    });
-    if (currentUser.standardClass) {
-      if (currentUser.standardClass.includes('11')) set.add('Class 11');
-      if (currentUser.standardClass.includes('12')) set.add('Class 12');
-    }
-    const list = Array.from(set).sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
-    return ['All', ...list];
-  }, [syllabus, currentUser.standardClass]);
 
   const filteredChapters = syllabus.filter((ch) => {
     if (selectedSubject !== 'All' && ch.subject !== selectedSubject) return false;

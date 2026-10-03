@@ -31,6 +31,7 @@ import { AdminNotesPublisherPanel } from './AdminNotesPublisherPanel';
 import { AdminBadgesPanel } from './AdminBadgesPanel';
 import { AdminAnalyticsPanel } from './AdminAnalyticsPanel';
 import { ExamClassManager } from './ExamClassManager';
+import { SyllabusStudio } from './SyllabusStudio';
 import { BulkContentUpload } from './BulkContentUpload';
 
 type TabId = 'approvals' | 'curriculum' | 'bank' | 'composer' | 'notes' | 'badges' | 'analytics';
@@ -341,7 +342,13 @@ export const AdminConsoleView: React.FC = () => {
       {tab === 'curriculum' && (
         <div className="space-y-8">
           <ExamClassManager />
-          <div className="pt-4 border-t border-slate-800">
+          {/* The curriculum itself: chapters + micro-topics for ANY class and
+              ANY exam. Before this, the only studio lived inside a role-gated
+              tracker, so the platform owner had no way to publish a syllabus. */}
+          <div className="pt-6 border-t border-slate-800">
+            <SyllabusStudio />
+          </div>
+          <div className="pt-6 border-t border-slate-800">
             <BulkContentUpload />
           </div>
         </div>

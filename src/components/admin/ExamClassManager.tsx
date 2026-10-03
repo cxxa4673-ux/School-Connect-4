@@ -41,6 +41,14 @@ export const ExamClassManager: React.FC = () => {
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
   /** Row awaiting delete confirmation (global reference data — ask first). */
   const [pending, setPending] = useState<{ kind: 'exam' | 'class'; value: string } | null>(null);
+  /** A write is in flight — the buttons must not double-submit. */
+  const [busy, setBusy] = useState(false);
+  /**
+   * The entry just saved, highlighted in the chip list below its box.
+   * "Added" + a silent list looked identical to "nothing happened", which is
+   * exactly how this screen was reported as broken.
+   */
+  const [justAdded, setJustAdded] = useState<{ kind: 'exam' | 'class'; value: string } | null>(null);
 
   const flash = (ok: boolean, text: string) => setMsg({ ok, text });
 
@@ -55,54 +63,64 @@ export const ExamClassManager: React.FC = () => {
     };
   }, [msg]);
 
-  const submitExam = (val?: string) => {
+  /**
+   * Add an exam and report what actually happened.
+   *
+   * The old handler called `addExam()` and then ALWAYS flashed "added and
+   * synced to database." — while the context silently dropped the call for any
+   * account that was not an institution_admin (the platform owner's account,
+   * for one). The exam never appeared and the copy lied about it. Now the
+   * result comes from the write itself, the entry is highlighted once it is in
+   * the list, and a failure keeps the typed text so it can be retried.
+   */
+  const submitExam = async (val?: string) => {
+    if (busy) return;
     const value = (val || examInput).trim();
-    if (!value) {
-      flash(false, 'Type an exam name first (e.g. IIT JAM, GATE, Olympiad).');
-      return;
+    setBusy(true);
+    try {
+      const result = await addExam(value);
+      if (!result.ok) {
+        flash(false, result.message);
+        return;
+      }
+      setExamInput('');
+      setJustAdded({ kind: 'exam', value });
+      flash(true, result.message || `Exam "${value}" added.`);
+    } finally {
+      setBusy(false);
     }
-    if (value.length > ENTRY_MAX) {
-      flash(false, `Keep the exam name under ${ENTRY_MAX} characters.`);
-      return;
-    }
-    if ((exams as string[]).some((e) => e.toLowerCase() === value.toLowerCase())) {
-      flash(false, `"${value}" is already in the list.`);
-      return;
-    }
-    addExam(value);
-    setExamInput('');
-    flash(true, `Exam "${value}" added and synced to database.`);
   };
 
-  const submitClass = () => {
+  const submitClass = async () => {
+    if (busy) return;
     const value = classInput.trim();
-    if (!value) {
-      flash(false, 'Type a class name first (e.g. Class 9, Pre-University).');
-      return;
+    setBusy(true);
+    try {
+      const result = await addClass(value);
+      if (!result.ok) {
+        flash(false, result.message);
+        return;
+      }
+      setClassInput('');
+      setJustAdded({ kind: 'class', value });
+      flash(true, result.message || `Class "${value}" added.`);
+    } finally {
+      setBusy(false);
     }
-    if (value.length > ENTRY_MAX) {
-      flash(false, `Keep the class name under ${ENTRY_MAX} characters.`);
-      return;
-    }
-    if (classes.some((c) => c.toLowerCase() === value.toLowerCase())) {
-      flash(false, `"${value}" is already in the list.`);
-      return;
-    }
-    addClass(value);
-    setClassInput('');
-    flash(true, `Class "${value}" added and synced to database.`);
   };
 
-  const confirmRemove = () => {
-    if (!pending) return;
-    if (pending.kind === 'exam') {
-      removeExam(pending.value);
-      flash(true, `Exam "${pending.value}" removed from database and code.`);
-    } else {
-      removeClass(pending.value);
-      flash(true, `Class "${pending.value}" removed from database and code.`);
-    }
+  const confirmRemove = async () => {
+    if (!pending || busy) return;
+    const target = pending;
     setPending(null);
+    setBusy(true);
+    try {
+      const result =
+        target.kind === 'exam' ? await removeExam(target.value) : await removeClass(target.value);
+      flash(result.ok, result.message || 'Kuch nahi hua — dobara try karein.');
+    } finally {
+      setBusy(false);
+    }
   };
 
   return (
@@ -112,7 +130,7 @@ export const ExamClassManager: React.FC = () => {
           <BookOpen className="w-4 h-4 text-blue-400" /> Manage Exams &amp; Classes (Dynamic Master Catalog)
         </h2>
         <p className="text-[11px] text-slate-400 mt-1">
-          Add or remove the exams and classes available across the platform. Changes persist in Supabase and sync instantly to all student and teacher dropdowns.
+          Add or remove the exams and classes available across the platform. Changes save to the shared catalog and reach every student and teacher dropdown.
         </p>
       </div>
 
@@ -169,7 +187,7 @@ export const ExamClassManager: React.FC = () => {
                 variant="ghost"
                 key={p.name}
                 type="button"
-                disabled={exists}
+                disabled={exists || busy}
                 onClick={() => submitExam(p.name)}
                 className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 border ${
                   exists
@@ -209,16 +227,17 @@ export const ExamClassManager: React.FC = () => {
               }
             }}
             placeholder="e.g. IIT JAM, GATE, Olympiad, IAT..."
-            maxLength={60}
+            maxLength={ENTRY_MAX}
             aria-label="New exam name"
             className="flex-1 py-2.5 px-3.5 rounded-xl bg-slate-800 border border-slate-700 text-white text-sm placeholder-slate-500 focus:outline-none focus:border-blue-500"
           />
           <Button variant="ghost"
             type="button"
+            disabled={busy}
             onClick={() => submitExam()}
             className="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-sm font-bold flex items-center gap-1.5"
           >
-            <Plus className="w-4 h-4" /> Add Exam
+            <Plus className="w-4 h-4" /> {busy ? 'Saving…' : 'Add Exam'}
           </Button>
         </div>
 
@@ -226,7 +245,11 @@ export const ExamClassManager: React.FC = () => {
           {exams.map((ex) => (
             <span
               key={ex}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800 border border-slate-700 text-slate-200 text-xs font-bold"
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800 border text-slate-200 text-xs font-bold ${
+                justAdded?.kind === 'exam' && justAdded.value.toLowerCase() === ex.toLowerCase()
+                  ? 'border-emerald-400 ring-1 ring-emerald-400/60'
+                  : 'border-slate-700'
+              }`}
             >
               <span>{ex}</span>
               <Button variant="ghost"
@@ -263,16 +286,17 @@ export const ExamClassManager: React.FC = () => {
               }
             }}
             placeholder="e.g. Class 9, Pre-University, Foundation..."
-            maxLength={60}
+            maxLength={ENTRY_MAX}
             aria-label="New class name"
             className="flex-1 py-2.5 px-3.5 rounded-xl bg-slate-800 border border-slate-700 text-white text-sm placeholder-slate-500 focus:outline-none focus:border-indigo-500"
           />
           <Button variant="ghost"
             type="button"
+            disabled={busy}
             onClick={submitClass}
             className="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-bold flex items-center gap-1.5"
           >
-            <Plus className="w-4 h-4" /> Add Class
+            <Plus className="w-4 h-4" /> {busy ? 'Saving…' : 'Add Class'}
           </Button>
         </div>
 
@@ -280,7 +304,11 @@ export const ExamClassManager: React.FC = () => {
           {classes.map((c) => (
             <span
               key={c}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800 border border-slate-700 text-slate-200 text-xs font-bold"
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800 border text-slate-200 text-xs font-bold ${
+                justAdded?.kind === 'class' && justAdded.value.toLowerCase() === c.toLowerCase()
+                  ? 'border-emerald-400 ring-1 ring-emerald-400/60'
+                  : 'border-slate-700'
+              }`}
             >
               <span>{c}</span>
               <Button variant="ghost"

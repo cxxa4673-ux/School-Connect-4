@@ -1,5 +1,6 @@
 import { registerInstitutionLinks } from './src/server/institutionLinks';
 import { registerPlatformContent } from './src/server/platformContent';
+import { registerSyllabusAuthoring } from './src/server/syllabusAuthoring';
 import { loadScorablePaper, storedQuestionIds, PaperError } from './src/server/preparationPaper';
 import { listQuestionBanks, getQuestionBank, allBankTestIds, bankAsClientPayload, installBank } from './src/server/questionBanks';
 import express, { Request, Response, NextFunction } from 'express';
@@ -6011,6 +6012,9 @@ const isPlatformAdminEmail = (email: unknown): boolean => {
 // (ExamGoal-model — the PLATFORM itself authors content for every student,
 // independent candidates included).
 registerPlatformContent(app, requireAppAuth, institutionLimiter, getSupabaseRest, isPlatformAdminEmail);
+// Shared curriculum authoring (teacher / institution admin / platform owner) —
+// see src/server/syllabusAuthoring.ts for why this cannot be a client write.
+registerSyllabusAuthoring(app, requireAppAuth, institutionLimiter, getSupabaseRest, isPlatformAdminEmail);
 
 const sessionUser = (req: Request): { id: string; email: string } => {
   const u = (req as Request & { user?: { id?: string; email?: string } }).user;

@@ -120,8 +120,28 @@ CREATE POLICY "mi_delete_own" ON marketplace_items FOR DELETE
 CREATE TABLE IF NOT EXISTS exam_options (
   id text PRIMARY KEY,
   label text NOT NULL,
+  name text,
+  category text NOT NULL DEFAULT 'Engineering',
+  subjects jsonb NOT NULL DEFAULT '[]',
+  marking_scheme jsonb,
+  duration_minutes integer,
+  standard_classes jsonb DEFAULT '["Class 11", "Class 12"]',
+  is_active boolean DEFAULT true,
+  sort_order integer DEFAULT 0,
   created_at timestamptz DEFAULT now()
 );
+
+-- 033/046/047: columns the app writes that the original table lacked. PostgREST
+-- refuses a whole write whose payload names an unknown column, so these MUST
+-- exist or "Add Exam" silently stored nothing on a fresh project.
+ALTER TABLE exam_options ADD COLUMN IF NOT EXISTS name text;
+ALTER TABLE exam_options ADD COLUMN IF NOT EXISTS category text NOT NULL DEFAULT 'Engineering';
+ALTER TABLE exam_options ADD COLUMN IF NOT EXISTS subjects jsonb NOT NULL DEFAULT '[]';
+ALTER TABLE exam_options ADD COLUMN IF NOT EXISTS marking_scheme jsonb;
+ALTER TABLE exam_options ADD COLUMN IF NOT EXISTS duration_minutes integer;
+ALTER TABLE exam_options ADD COLUMN IF NOT EXISTS standard_classes jsonb DEFAULT '["Class 11", "Class 12"]';
+ALTER TABLE exam_options ADD COLUMN IF NOT EXISTS is_active boolean DEFAULT true;
+ALTER TABLE exam_options ADD COLUMN IF NOT EXISTS sort_order integer DEFAULT 0;
 
 ALTER TABLE exam_options ENABLE ROW LEVEL SECURITY;
 

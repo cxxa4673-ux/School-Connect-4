@@ -22,6 +22,19 @@ export function normalizeExamName(value: unknown): string {
     .replace(/\s+/g, " ");
 }
 
+/**
+ * Stable row id for a catalogue entry ("IIT JAM" → "iit_jam").
+ *
+ * Shared by the browser (optimistic write) and the server (service-role write)
+ * so one label can never map to two ids — a mismatch there would leave a
+ * "removed" exam sitting in the table under a different key. Normalising first
+ * also means "IIT  JAM" and "IIT JAM" are recognised as the same entry instead
+ * of becoming two chips.
+ */
+export function catalogEntryId(value: unknown): string {
+  return normalizeExamName(value).toLowerCase().replace(/[^a-z0-9]+/g, '_');
+}
+
 export function deriveAvailableExams(
   base: readonly string[],
   questions: readonly { examType?: string }[],

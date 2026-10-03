@@ -311,6 +311,46 @@ export function purgeQuestionBank(
   return send('DELETE', `/api/platform-content/questions?${params.toString()}`, undefined, profile);
 }
 
+/* ── Exam & class catalog (Curriculum & Exams studio) ───────────────────── */
+
+/**
+ * Add/remove one GLOBAL exam or class option (the Curriculum & Exams studio).
+ *
+ * Needed because `exam_options` / `class_options` are RLS-writable only by an
+ * `institution_admin` profile, while the platform owner is identified by
+ * email. The server re-verifies and writes with the service role, so an add
+ * from the Console is real for every student, not just on this device.
+ */
+export function mutatePlatformCatalog(
+  kind: 'exam' | 'class',
+  action: 'add' | 'remove',
+  value: string,
+  profile?: Record<string, unknown> | null
+): Promise<ContentResult<{ id: string; label: string }>> {
+  return send('POST', '/api/platform-admin/catalog', { kind, action, value }, profile);
+}
+
+/**
+ * Publish / edit / remove one curriculum chapter (shared content).
+ *
+ * Teachers and institution admins author the curriculum; the platform owner
+ * runs the same studio from the Admin Console but is identified by email, not
+ * by a profile role — RLS on `syllabus_chapters` accepts neither an unknown
+ * role nor a client-side owner, so the row goes through the server, which
+ * re-verifies the caller and writes with the service role.
+ */
+export function mutatePlatformSyllabus(
+  action: 'publish' | 'remove',
+  payload: unknown,
+  profile?: Record<string, unknown> | null
+): Promise<ContentResult<{ id: string; label?: string }>> {
+  const body =
+    action === 'remove'
+      ? { action, id: String(payload ?? '') }
+      : { action, chapter: payload as Record<string, unknown> };
+  return send('POST', '/api/syllabus/chapters', body, profile);
+}
+
 /* ── Featured (directory pinning) ───────────────────────────────────────── */
 
 export function toggleInstituteFeatured(
