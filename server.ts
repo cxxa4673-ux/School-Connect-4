@@ -66,6 +66,13 @@ import { planLinkRequest, planLinkResponse, planLinkCancel, planUnlink } from '.
 import { validatePassword } from './src/lib/validate';
 import { envValue } from './src/lib/envValue';
 import {
+  OFFICIAL_AUTHOR_NAME,
+  PLATFORM_CONTENT_OWNER_ID,
+  PLATFORM_NOTE_ID_PREFIX,
+  PLATFORM_QUESTION_ID_PREFIX,
+  PLATFORM_TEST_ID_PREFIX,
+} from './src/lib/platformContentOwnership';
+import {
   sanitizeMathText,
   deMangleModelNote,
   detectGarbledMath,
@@ -5300,6 +5307,8 @@ app.delete('/api/auth/account', accountDeleteLimiter, async (req: Request, res: 
 
     const uid = user.id;
     const wiped: Record<string, number> = {};
+    /** Platform content moved to the platform owner instead of being deleted. */
+    const handedOver: Record<string, number> = {};
     const failures: string[] = [];
 
     /** Best-effort `DELETE FROM <table> WHERE <column> = <uid>`. */
@@ -5318,12 +5327,101 @@ app.delete('/api/auth/account', accountDeleteLimiter, async (req: Request, res: 
       }
     };
 
+    /** Best-effort `UPDATE <table> SET <column> = 'platform' WHERE <column> = <uid>`.
+     *  `narrow` adds the filters that identify PLATFORM content inside a table
+     *  that also holds personal rows. */
+    const handover = async (
+      table: string,
+      column: string,
+      label: string,
+      narrow?: (q: any) => any
+    ) => {
+      try {
+        let q: any = admin
+          .from(table)
+          .update({ [column]: PLATFORM_CONTENT_OWNER_ID }, { count: 'exact' })
+          .eq(column, uid);
+        if (narrow) q = narrow(q);
+        const { error, count } = await q;
+        if (error) {
+          // An older deploy may not have the column the narrow filter names
+          // (is_official / author_name). That is a schema gap, not a failed
+          // handover: the rule simply does not apply there, and the broader
+          // admin-scoped handover below still catches the rows.
+          const missingColumn = /column .* does not exist|42703/i.test(String(error.message || ''));
+          console.warn(`[delete-account] handover ${label} ${missingColumn ? 'skipped' : 'failed'}:`, error.message);
+          if (!missingColumn && !failures.includes(label)) failures.push(label);
+        } else if (count) {
+          handedOver[label] = (handedOver[label] ?? 0) + count;
+        }
+      } catch (err: any) {
+        console.warn(`[delete-account] handover ${label} threw:`, err?.message || err);
+        if (!failures.includes(label)) failures.push(label);
+      }
+    };
+
+    /* --- PLATFORM CONTENT IS NOT PERSONAL PROPERTY ------------------------
+     * BUG (reported live): the owner deleted the Gmail that held platform-admin
+     * access, signed up again with the same address, got admin access back —
+     * and found 📚 Question Bank and 🧪 Test Composer EMPTY. The wipe below
+     * deletes "rows this uid authored", and the platform's own question bank /
+     * official tests / official notes are authored BY the admin account. So a
+     * personal account deletion silently destroyed the content the whole
+     * student base reads, for every future admin too.
+     *
+     * The bank belongs to the DEPLOYMENT, not to a Gmail. Those rows are
+     * therefore handed over to the stable `platform` owner id before the wipe
+     * runs: the rows stay, students keep their papers, and whoever holds admin
+     * access next inherits them (any platform admin can manage
+     * platform-owned rows — see src/lib/platformContentOwnership.ts).
+     * Handover also anonymises: the departing uid stops being attached.
+     *
+     * Two passes, so content survives even if the email was dropped from
+     * PLATFORM_ADMIN_EMAILS before the account was deleted:
+     *   1. rows that are self-evidently platform content (console-minted ids,
+     *      the official author name, is_official) — ALWAYS kept;
+     *   2. everything this account authored in those tables — kept only when
+     *      the departing account is a platform admin.
+     * A normal teacher/student still has their own content deleted with them.
+     */
+    const departingIsPlatformAdmin = isPlatformAdminEmail(user.email);
+    await handover('questions', 'author_id', 'platformQuestions', (q) =>
+      q.like('id', `${PLATFORM_QUESTION_ID_PREFIX}%`)
+    );
+    // One narrow per rule, never an OR: a deploy missing `author_name` or
+    // `is_official` must still get the id-prefix handover instead of failing
+    // the whole statement.
+    await handover('tests', 'author_id', 'platformTests', (q) =>
+      q.like('id', `${PLATFORM_TEST_ID_PREFIX}%`)
+    );
+    await handover('tests', 'author_id', 'platformTests', (q) =>
+      q.eq('author_name', OFFICIAL_AUTHOR_NAME)
+    );
+    await handover('marketplace_items', 'author_id', 'platformMaterials', (q) =>
+      q.like('id', `${PLATFORM_NOTE_ID_PREFIX}%`)
+    );
+    await handover('marketplace_items', 'author_id', 'platformMaterials', (q) =>
+      q.eq('is_official', true)
+    );
+    if (departingIsPlatformAdmin) {
+      // Bulk imports, bundled bank installs and anything else this admin
+      // authored on behalf of the platform — including rows minted before the
+      // console used its own id prefixes.
+      await handover('questions', 'author_id', 'platformQuestions');
+      await handover('questions', 'teacher_id', 'platformQuestionsByTeacher');
+      await handover('tests', 'author_id', 'platformTests');
+      await handover('marketplace_items', 'author_id', 'platformMaterials');
+    }
+
     // --- Everything the account owns (service role bypasses RLS) ---
     // Shared reference data (exam_options, class_options, syllabus_chapters) and
     // the audit trail (audit_logs) are deliberately NOT touched: they belong to
     // the platform, not to the departing account. Chat channels are shared
     // between participants, so they stay — but every message the user sent is
     // removed, leaving no authored content behind.
+    //
+    // The handover above already moved platform content out of `uid`, so these
+    // wipes can only reach what is genuinely personal.
     await wipe('test_attempts', 'user_id', 'testAttempts');
     await wipe('daily_goals', 'user_id', 'dailyGoals');
     await wipe('bookmarks', 'user_id', 'bookmarks');
@@ -5584,10 +5682,13 @@ app.delete('/api/auth/account', accountDeleteLimiter, async (req: Request, res: 
 
     console.info(
       `[delete-account] wiped ${uid} (rows=${JSON.stringify(wiped)}` +
+        (Object.keys(handedOver).length
+          ? `, handedOverToPlatform=${JSON.stringify(handedOver)}`
+          : '') +
         (failures.length ? `, failures=${failures.join(',')}` : ', clean') +
         ')'
     );
-    res.json({ ok: true, wiped, failures });
+    res.json({ ok: true, wiped, handedOver, failures });
   } catch (err: any) {
     console.error('[delete-account] Error:', err);
     res.status(500).json({ ok: false, error: 'Account deletion failed. Please try again.' });

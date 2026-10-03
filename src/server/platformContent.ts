@@ -18,6 +18,11 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import { datedNeetPyqError } from '../lib/neetPyqQuestionFormat';
 import { MAX_EXAM_NAME_LENGTH, catalogEntryId, normalizeExamName } from '../lib/examCatalog';
 import {
+  PLATFORM_CONTENT_OWNER_ID,
+  canPlatformAdminManage,
+  isPlatformOwnedAuthorId,
+} from '../lib/platformContentOwnership';
+import {
   clampMarking,
   markingSchemeLine,
   normalizeQuestionDifficulty,
@@ -253,6 +258,200 @@ export function registerPlatformContent(
     });
   });
 
+  /**
+   * Which author ids on `table` no longer belong to a real account?
+   *
+   * After an admin account is deleted, the rows it authored (on a deploy that
+   * ran the OLD wipe, or whose wipe partially failed) keep pointing at a uid
+   * that resolves to nobody. Those rows are still visible — the bank is
+   * platform-wide — but the console labelled them "DUSRE ADMIN KA" and asked
+   * for a confirmation before every edit, on behalf of an account that does
+   * not exist. They are orphans, and orphaned platform content belongs to the
+   * platform.
+   *
+   * Returns `null` when the deploy cannot answer (missing column, read error)
+   * so callers can degrade instead of inventing a number.
+   */
+  const orphanAuthors = async (
+    db: SupabaseClient,
+    table: string
+  ): Promise<{ counts: Map<string, number>; total: number } | null> => {
+    try {
+      const SCAN = 5000;
+      let q: any = db.from(table).select('author_id').range(0, SCAN - 1);
+      if (table === 'questions') q = q.is('deleted_at', null);
+      const { data, error } = await q;
+      if (error) return null;
+      const counts = new Map<string, number>();
+      for (const r of ((data as Record<string, unknown>[]) || [])) {
+        const id = String(r.author_id ?? '').trim();
+        // Unowned rows and platform-owned rows are already fine.
+        if (!id || isPlatformOwnedAuthorId(id)) continue;
+        counts.set(id, (counts.get(id) || 0) + 1);
+      }
+      if (!counts.size) return { counts: new Map(), total: 0 };
+      const ids = Array.from(counts.keys());
+      const { data: alive, error: pErr } = await db.from('profiles').select('id').in('id', ids);
+      if (pErr) return null;
+      const living = new Set(((alive as Record<string, unknown>[]) || []).map((r) => String(r.id || '')));
+      const orphans = new Map<string, number>();
+      let total = 0;
+      for (const [id, n] of counts) {
+        if (living.has(id)) continue;
+        orphans.set(id, n);
+        total += n;
+      }
+      return { counts: orphans, total };
+    } catch {
+      return null;
+    }
+  };
+
+  /**
+   * GET /api/platform-content/bank-health — "bank khali kyun dikh raha hai?"
+   *
+   * WHY: an empty Question Bank / Test Composer has four very different
+   * causes and the screen used to look identical for all of them —
+   *   (a) the table really holds 0 rows,
+   *   (b) every row is withdrawn (soft-deleted) and therefore hidden,
+   *   (c) the filters/"My uploads" are hiding them,
+   *   (d) the read failed.
+   * The worst case was (a) after an admin's Gmail account was deleted: the
+   * old delete-account wipe removed every question that account had uploaded,
+   * and the console just said "koi question nahi". This route reports the raw
+   * truth straight from the table — including rows this admin does NOT own —
+   * so the console can say WHICH of the four it is.
+   *
+   * Counts are head-only (no rows transferred) and every one of them degrades
+   * on a deploy without `deleted_at`/`author_id` instead of failing.
+   */
+  app.get('/api/platform-content/bank-health', auth, limiter, async (req: Request, res) => {
+    const uid = await requirePlatformAdmin(req);
+    if (!uid) return nope(res);
+    const db = getDb();
+    if (!db) return bad(res, 'BACKEND_NOT_CONFIGURED', 'Question bank backend available nahi hai.', 503);
+
+    /** head-only count; `null` means the deploy cannot answer that question. */
+    const countRows = async (table: string, apply?: (q: any) => any): Promise<number | null> => {
+      try {
+        const base: any = db.from(table).select('id', { count: 'exact', head: true });
+        const { count, error } = await (apply ? apply(base) : base);
+        if (error) return null;
+        return count ?? 0;
+      } catch {
+        return null;
+      }
+    };
+
+    const total = await countRows('questions');
+    const live = await countRows('questions', (q) => q.is('deleted_at', null));
+    const withdrawn = await countRows('questions', (q) => q.not('deleted_at', 'is', null));
+    const mine = await countRows('questions', (q) => q.is('deleted_at', null).eq('author_id', uid));
+    const platformOwned = await countRows('questions', (q) =>
+      q.is('deleted_at', null).eq('author_id', PLATFORM_CONTENT_OWNER_ID)
+    );
+    const officialTests = await countRows('tests', (q) => q.eq('author_name', OFFICIAL_AUTHOR));
+    // Rows still stamped with a uid that resolves to no account — typically an
+    // admin account that was deleted before the handover fix existed.
+    const orphans = await orphanAuthors(db, 'questions');
+
+    res.json({
+      ok: true,
+      // `total` is every row in the table, withdrawn ones included.
+      total: total ?? 0,
+      live: live ?? total ?? 0,
+      withdrawn: withdrawn ?? 0,
+      mine: mine ?? 0,
+      // Inherited from a deleted admin account — still fully yours to manage.
+      platformOwned: platformOwned ?? 0,
+      // Rows someone else's live admin account owns.
+      others: Math.max(0, (live ?? total ?? 0) - (mine ?? 0) - (platformOwned ?? 0)),
+      officialTests: officialTests ?? 0,
+      orphaned: orphans?.total ?? 0,
+      orphanAuthors: orphans ? orphans.counts.size : 0,
+      ownerId: PLATFORM_CONTENT_OWNER_ID,
+    });
+  });
+
+  /**
+   * POST /api/platform-content/reclaim-orphans — adopt content whose author
+   * account is gone.
+   *
+   * Explicit admin action (nothing is rewritten behind anyone's back) and
+   * strictly narrower than it looks: only rows whose `author_id` resolves to
+   * NO profile are touched, and for tests/material only the official ones.
+   * A living admin's rows are never re-owned.
+   */
+  app.post('/api/platform-content/reclaim-orphans', auth, limiter, async (req: Request, res) => {
+    const uid = await requirePlatformAdmin(req);
+    if (!uid) return nope(res);
+    const db = getDb();
+    if (!db) return bad(res, 'BACKEND_NOT_CONFIGURED', 'Backend available nahi hai.', 503);
+
+    const reclaimed: Record<string, number> = { questions: 0, tests: 0, materials: 0 };
+    const adopt = async (table: string, key: 'questions' | 'tests' | 'materials', narrow?: (q: any) => any) => {
+      const found = await orphanAuthors(db, table);
+      if (!found || !found.counts.size) return;
+      for (const authorId of found.counts.keys()) {
+        let q: any = db
+          .from(table)
+          .update({ author_id: PLATFORM_CONTENT_OWNER_ID }, { count: 'exact' })
+          .eq('author_id', authorId);
+        if (narrow) q = narrow(q);
+        const { error, count } = await q;
+        if (!error) reclaimed[key] += count || 0;
+      }
+    };
+
+    // The bank is platform content by definition; tests/material only when
+    // they were published AS official.
+    await adopt('questions', 'questions');
+    await adopt('tests', 'tests', (q) => q.eq('author_name', OFFICIAL_AUTHOR));
+    await adopt('marketplace_items', 'materials', (q) => q.eq('is_official', true));
+
+    const total = reclaimed.questions + reclaimed.tests + reclaimed.materials;
+    res.json({
+      ok: true,
+      reclaimed,
+      total,
+      message: total
+        ? `${total} rows ab platform ke naam par hain (${reclaimed.questions} questions, ${reclaimed.tests} tests, ${reclaimed.materials} material) — inhe koi bhi admin manage kar sakta hai.`
+        : 'Koi orphan content nahi mila — sab rows ka author account maujood hai.',
+    });
+  });
+
+  /**
+   * POST /api/platform-content/questions/restore — un-withdraw soft-deleted rows.
+   *
+   * Withdrawing writes `deleted_at` (never a row DELETE), so a bank that looks
+   * empty because everything was withdrawn is fully recoverable — but there
+   * was no way to actually do it, which made "withdraw" behave like a delete.
+   * body: { scope: 'mine' | 'all' } (default 'all' — the bank is shared and
+   * an inherited row has no live owner to restore it).
+   */
+  app.post('/api/platform-content/questions/restore', auth, limiter, async (req: Request, res) => {
+    const uid = await requirePlatformAdmin(req);
+    if (!uid) return nope(res);
+    const db = getDb();
+    if (!db) return bad(res, 'BACKEND_NOT_CONFIGURED', 'Backend available nahi hai.', 503);
+    const scope = String((req.body as any)?.scope || 'all').trim().toLowerCase();
+    if (scope !== 'mine' && scope !== 'all') return bad(res, 'BAD_REQUEST', "scope 'mine' ya 'all' hona chahiye.");
+    let q: any = db
+      .from('questions')
+      .update({ deleted_at: null }, { count: 'exact' })
+      .not('deleted_at', 'is', null);
+    if (scope === 'mine') q = q.eq('author_id', uid);
+    const { error, count } = await q;
+    if (error) return bad(res, 'DB_ERROR', `Restore fail hua: ${String(error.message || '').slice(0, 160)}`, 500);
+    res.json({
+      ok: true,
+      restored: count || 0,
+      message: count
+        ? `${count} withdrawn question wapas bank me aa gaye.`
+        : 'Koi withdrawn question nahi mila — bank me restore karne ko kuch nahi tha.',
+    });
+  });
+
   // DELETE ALL — bulk purge (platform admin only, confirm + scope required).
   //
   // This is the most destructive button in the product: it HARD deletes, so
@@ -428,7 +627,11 @@ export function registerPlatformContent(
     const { data: ownerRow } = await db.from('questions').select('author_id').eq('id', id).maybeSingle();
     if (!ownerRow) return bad(res, 'NOT_FOUND', 'Ye question bank me nahi mila.', 404);
     const ownerId = String((ownerRow as Record<string, unknown>).author_id || '');
-    if (ownerId && ownerId !== uid && req.body?.confirmOther !== true) {
+    // A row owned by the PLATFORM (inherited after an admin account was
+    // deleted — see src/lib/platformContentOwnership.ts) is this admin's to
+    // manage: demanding "another admin ka hai" confirmation for the bank the
+    // deployment itself owns protects nobody.
+    if (!canPlatformAdminManage(ownerId, uid) && req.body?.confirmOther !== true) {
       return bad(res, 'NOT_YOUR_QUESTION', 'Ye question kisi aur admin ka hai — edit karne ke liye confirm karna hoga.');
     }
 
@@ -506,7 +709,7 @@ export function registerPlatformContent(
     if (!ownerRow) return bad(res, 'NOT_FOUND', 'Ye question bank me nahi mila.', 404);
     const ownerId = String((ownerRow as Record<string, unknown>).author_id || '');
     const confirmedOther = req.query?.confirmOther === '1' || (req.body as any)?.confirmOther === true;
-    if (ownerId && ownerId !== uid && !confirmedOther) {
+    if (!canPlatformAdminManage(ownerId, uid) && !confirmedOther) {
       return bad(res, 'NOT_YOUR_QUESTION', 'Ye question kisi aur admin ka hai — withdraw karne ke liye confirm karna hoga.');
     }
     const { error } = await db.from('questions').update({ deleted_at: new Date().toISOString() }).eq('id', id);

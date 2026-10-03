@@ -40,9 +40,15 @@ import {
   withdrawPlatformQuestion,
   parseBulkImport,
   purgeQuestionBank,
+  fetchQuestionBankHealth,
+  restoreWithdrawnQuestions,
+  reclaimOrphanContent,
   type PlatformQuestion,
+  type QuestionBankHealth,
   type QuestionDraft,
 } from '../../services/platformContentService';
+import { BankHealthNotice, OrphanContentNotice } from './BankHealthNotice';
+import { canPlatformAdminManage, isPlatformOwnedAuthorId } from '../../lib/platformContentOwnership';
 
 const inputCls =
   'w-full px-3 py-2 rounded-lg bg-slate-800 border border-slate-700 text-slate-100 text-sm focus:outline-none focus:border-indigo-500';
@@ -101,6 +107,11 @@ export const AdminQuestionBankPanel: React.FC = () => {
   const pageSize = 100;
   const [myTotal, setMyTotal] = React.useState(0);
   const [showWhy, setShowWhy] = React.useState(false);
+  // Raw table counts (withdrawn rows and other admins' rows included) — the
+  // only way an empty list can explain itself honestly.
+  const [health, setHealth] = React.useState<QuestionBankHealth | null>(null);
+  const [restoring, setRestoring] = React.useState(false);
+  const [reclaiming, setReclaiming] = React.useState(false);
   const loadRequestRef = React.useRef(0);
 
   const resetPage = React.useCallback(() => setPage(0), []);
@@ -193,10 +204,47 @@ export const AdminQuestionBankPanel: React.FC = () => {
     setLoading(false);
   }, [apiFilters, filterPaper, page, onlyMine, currentUser.id, me, ingestQuestions]);
 
+  const loadHealth = React.useCallback(async () => {
+    // A partially-mocked module (older tests, older bundles) throws while an
+    // absent named export is read — the console must still render.
+    let fn: typeof fetchQuestionBankHealth | undefined;
+    try { fn = fetchQuestionBankHealth; } catch { fn = undefined; }
+    if (typeof fn !== 'function') { setHealth(null); return; }
+    const res = await fn(me);
+    setHealth(res.ok && res.data ? res.data : null);
+  }, [me]);
+
   const refresh = React.useCallback(() => {
     load();
+    loadHealth();
     reloadFacets();
-  }, [load, reloadFacets]);
+  }, [load, loadHealth, reloadFacets]);
+
+  const handleReclaim = React.useCallback(async () => {
+    let fn: typeof reclaimOrphanContent | undefined;
+    try { fn = reclaimOrphanContent; } catch { fn = undefined; }
+    if (typeof fn !== 'function') return;
+    setReclaiming(true);
+    const res = await fn(me);
+    setReclaiming(false);
+    if (res.ok) {
+      flash(true, res.message || 'Orphan content platform ke naam ho gaya.');
+      refresh();
+    } else flash(false, res.message || 'Transfer fail hua.');
+  }, [me, refresh]);
+
+  const handleRestore = React.useCallback(async () => {
+    let fn: typeof restoreWithdrawnQuestions | undefined;
+    try { fn = restoreWithdrawnQuestions; } catch { fn = undefined; }
+    if (typeof fn !== 'function') return;
+    setRestoring(true);
+    const res = await fn({ scope: 'all' }, me);
+    setRestoring(false);
+    if (res.ok) {
+      flash(true, res.message || `${res.data?.restored ?? 0} questions restore ho gaye.`);
+      refresh();
+    } else flash(false, res.message || 'Restore fail hua.');
+  }, [me, refresh]);
 
   const purgePhrase = purgeScope === 'all' ? 'PURGE ALL' : 'PURGE';
   const purgeArmed = purgeTyped.trim().toUpperCase() === purgePhrase;
@@ -219,6 +267,8 @@ export const AdminQuestionBankPanel: React.FC = () => {
     load();
     return () => { loadRequestRef.current++; };
   }, [load]);
+
+  React.useEffect(() => { loadHealth(); }, [loadHealth]);
 
   React.useEffect(() => {
     if (f.filters.exam !== 'NEET UG' && filterPaper) setFilterPaper('');
@@ -325,7 +375,9 @@ export const AdminQuestionBankPanel: React.FC = () => {
         correctOptionIndex: Math.min(editDraft.correctOptionIndex, options.length - 1),
         // The row's owner is visible on screen; sending this says the admin
         // saw the warning and still means to rewrite someone else's question.
-        ...(q.authorId && q.authorId !== currentUser.id ? { confirmOther: true } : {}),
+        // Platform-owned rows (inherited when an admin account was deleted)
+        // need no such confirmation — they are this admin's to manage.
+        ...(canPlatformAdminManage(q.authorId, currentUser.id) ? {} : { confirmOther: true }),
       },
       me,
     );
@@ -339,7 +391,7 @@ export const AdminQuestionBankPanel: React.FC = () => {
   };
 
   const withdraw = async (q: PlatformQuestion) => {
-    const isOthers = Boolean(q.authorId) && q.authorId !== currentUser.id;
+    const isOthers = !canPlatformAdminManage(q.authorId, currentUser.id);
     // Withdrawing your own upload is a normal undo; withdrawing another
     // admin's is not, and the list gives no other signal before it happens.
     if (isOthers && confirmWithdrawId !== q.id) {
@@ -496,6 +548,9 @@ export const AdminQuestionBankPanel: React.FC = () => {
         </p>
       )}
 
+      {/* Content whose author account was deleted — adopt it in one click. */}
+      <OrphanContentNotice health={health} onReclaim={handleReclaim} reclaiming={reclaiming} />
+
       <AdminNeetPaperCatalog onSelectPaper={choosePaper} />
 
       {/* SINGLE ADD */}
@@ -634,15 +689,20 @@ export const AdminQuestionBankPanel: React.FC = () => {
       {loading ? (
         <div className="space-y-2">{[0, 1, 2].map((i) => <div key={i} className="h-16 rounded-xl bg-slate-900 border border-slate-800 animate-pulse" />)}</div>
       ) : loadError ? null : questions.length === 0 && total === 0 ? (
-        <div className="rounded-2xl bg-slate-900 border border-slate-800 p-8 text-center">
-          <p className="text-slate-200 font-semibold text-sm">Is filter mein abhi questions nahi hain.</p>
-          <p className="text-xs text-slate-500 mt-1">
-            {f.activeCount > 0
-              ? 'Filters thode dheele karein ya Clear dabayein — dropdown me sirf wahi values aati hain jo bank me hain.'
-              : f.onlyMine
-                ? 'Ye normal hai — aap naye admin hain. "All" pe jayein to platform ka total data dikhega, ya Bulk Import se shuruaat karein.'
-                : 'Bulk Import se shuruaat karein — ek baar me 50-100 questions aa sakte hain.'}
+        <div className="rounded-2xl bg-slate-900 border border-slate-800 p-6">
+          <p className="text-slate-200 font-semibold text-sm text-center">
+            {/* Without health counts we cannot claim the BANK is empty — only
+                that this filter found nothing. */}
+            {health && health.live === 0 ? 'Is bank mein abhi questions nahi hain.' : 'Is filter mein abhi questions nahi hain.'}
           </p>
+          {/* Why it is empty — table counts, not a guess. */}
+          <BankHealthNotice
+            health={health}
+            activeFilters={f.activeCount}
+            onlyMine={f.onlyMine}
+            onRestore={handleRestore}
+            restoring={restoring}
+          />
         </div>
       ) : (
         <div className="space-y-2">
@@ -664,7 +724,9 @@ export const AdminQuestionBankPanel: React.FC = () => {
                     <span>{q.explanation?.trim() ? 'Detailed solution added' : '⚠ Solution missing'}</span>
                     {q.authorId === currentUser.id
                       ? <span className="px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 text-[10px]">MY UPLOAD</span>
-                      : <span className="px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300 text-[10px]" title="Dusre admin ka upload — edit/withdraw karne se pehle confirm karna hoga">DUSRE ADMIN KA</span>}
+                      : isPlatformOwnedAuthorId(q.authorId) || !q.authorId
+                        ? <span className="px-1.5 py-0.5 rounded bg-indigo-500/15 text-indigo-300 text-[10px]" title="Platform ka apna content — har admin ise manage kar sakta hai (purane admin account se inherit hua)">PLATFORM</span>
+                        : <span className="px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300 text-[10px]" title="Dusre admin ka upload — edit/withdraw karne se pehle confirm karna hoga">DUSRE ADMIN KA</span>}
                   </p>
                 </div>
                 <div className="flex gap-1.5">
@@ -690,7 +752,7 @@ export const AdminQuestionBankPanel: React.FC = () => {
               </div>
               {editId === q.id && (
                 <div className="mt-2.5 space-y-2">
-                  {q.authorId && q.authorId !== currentUser.id && (
+                  {!canPlatformAdminManage(q.authorId, currentUser.id) && (
                     <p className="text-[11px] text-amber-300 bg-amber-500/10 border border-amber-500/30 rounded-lg px-2.5 py-1.5">
                       ⚠ Ye question kisi aur admin ka hai. Save karne pe unka original badal jayega.
                     </p>

@@ -164,6 +164,54 @@ export function fetchQuestionFacets(
   return send('GET', `/api/platform-content/question-facets?${params.toString()}`, undefined, profile);
 }
 
+/**
+ * Why the bank looks the way it does — raw counts straight from the table,
+ * including rows this admin does not own and rows that are withdrawn.
+ *
+ * The console needs this to tell apart "0 rows in the database" (e.g. a
+ * previous admin account was deleted and took its uploads with it) from
+ * "everything is withdrawn" and from "your filters are hiding them".
+ */
+export interface QuestionBankHealth {
+  total: number;
+  live: number;
+  withdrawn: number;
+  mine: number;
+  /** Inherited rows now owned by the platform itself — manageable by any admin. */
+  platformOwned: number;
+  others: number;
+  officialTests: number;
+  /** Live rows whose author_id resolves to no account (deleted admin). */
+  orphaned: number;
+  /** How many distinct dead accounts those rows point at. */
+  orphanAuthors: number;
+  ownerId: string;
+}
+
+export function fetchQuestionBankHealth(
+  profile?: Record<string, unknown> | null
+): Promise<ContentResult<QuestionBankHealth>> {
+  return send('GET', '/api/platform-content/bank-health', undefined, profile);
+}
+
+/**
+ * Adopt content whose author account no longer exists, so the current admin
+ * can manage it without a confirmation meant for a living colleague.
+ */
+export function reclaimOrphanContent(
+  profile?: Record<string, unknown> | null
+): Promise<ContentResult<{ total: number; reclaimed: { questions: number; tests: number; materials: number } }>> {
+  return send('POST', '/api/platform-content/reclaim-orphans', {}, profile);
+}
+
+/** Un-withdraw soft-deleted questions (withdraw never deletes a row). */
+export function restoreWithdrawnQuestions(
+  opts: { scope?: 'mine' | 'all' } = {},
+  profile?: Record<string, unknown> | null
+): Promise<ContentResult<{ restored: number }>> {
+  return send('POST', '/api/platform-content/questions/restore', { scope: opts.scope || 'all' }, profile);
+}
+
 /** Single question ya poori bulk list — server har row dobara validate karta hai. */
 export function uploadPlatformQuestions(
   items: QuestionDraft[] | QuestionDraft,
