@@ -61,6 +61,7 @@ import { runGoogleLoginCheck } from './src/server/googleLoginCheck';
 import type { GoogleRouteName, GoogleVerdict } from './src/lib/googleCheckTypes';
 import { runAuthDiagnostics } from './src/server/authDiagnostics';
 import { runChatDeliveryHealth } from './src/server/chatDeliveryHealth';
+import { normalizeSupabaseProjectUrl } from './src/server/supabaseUrl';
 import { smsSendingAvailable, sendSmsText, selectSmsProvider } from './src/server/smsSender';
 import { planLinkRequest, planLinkResponse, planLinkCancel, planUnlink } from './src/server/parentLink';
 import { validatePassword } from './src/lib/validate';
@@ -2103,10 +2104,9 @@ app.get('/api/ncert/book', ncertBookLimiter, async (req: Request, res: Response)
 });
 
 app.get('/api/public-config', (_req: Request, res: Response) => {
-  const supabaseUrl = (envValue('SUPABASE_URL') || envValue('VITE_SUPABASE_URL') || '')
-    .trim()
-    .replace(/\/rest\/v1\/?$/, '')
-    .replace(/\/+$/, '');
+  const supabaseUrl = normalizeSupabaseProjectUrl(
+    envValue('SUPABASE_URL') || envValue('VITE_SUPABASE_URL')
+  );
   const supabaseAnonKey = (envValue('SUPABASE_ANON_KEY') || envValue('VITE_SUPABASE_ANON_KEY') || '').trim();
 
   const firebaseKeys: Array<'apiKey' | 'authDomain' | 'projectId' | 'storageBucket' | 'messagingSenderId' | 'appId'> = [
@@ -3030,10 +3030,9 @@ async function fetchWithTimeout(url: string, init: globalThis.RequestInit, timeo
 
 /** Supabase Auth REST credentials for the fallback calls above. */
 function supabaseAuthEndpoint(path: string): { url: string; key: string } | null {
-  const raw = (envValue('SUPABASE_URL') || envValue('VITE_SUPABASE_URL') || '')
-    .trim()
-    .replace(/\/rest\/v1\/?$/, '')
-    .replace(/\/+$/, '');
+  const raw = normalizeSupabaseProjectUrl(
+    envValue('SUPABASE_URL') || envValue('VITE_SUPABASE_URL')
+  );
   const key = (envValue('SUPABASE_ANON_KEY') || envValue('VITE_SUPABASE_ANON_KEY') || '').trim();
   if (!raw || !key) return null;
   return { url: `${raw}/auth/v1${path}`, key };
@@ -7329,7 +7328,7 @@ export function getSupabaseRest(): SupabaseClient | null {
   // data into someone else's database using this tenant's service key. An unset URL
   // now means null, which every caller already reports as an explicit 503.
   const rawUrl = envValue('SUPABASE_URL') || envValue('VITE_SUPABASE_URL');
-  const url = rawUrl.trim().replace(/\/rest\/v1\/?$/, '').replace(/\/+$/, '');
+  const url = normalizeSupabaseProjectUrl(rawUrl);
   if (!url) return null;
 
   return createSupabaseClient(url, serviceKey, { auth: { persistSession: false } });
@@ -7361,7 +7360,7 @@ export function getSupabaseAnonRest(): SupabaseClient | null {
   const anonKey = envValue('SUPABASE_ANON_KEY') || envValue('VITE_SUPABASE_ANON_KEY');
   if (!anonKey) return null;
   const rawUrl = envValue('SUPABASE_URL') || envValue('VITE_SUPABASE_URL');
-  const url = rawUrl.trim().replace(/\/rest\/v1\/?$/, '').replace(/\/+$/, '');
+  const url = normalizeSupabaseProjectUrl(rawUrl);
   if (!url) return null;
   return createSupabaseClient(url, anonKey, { auth: { persistSession: false } });
 }
@@ -7406,8 +7405,8 @@ if (REDIS_URL) {
 const authUserCache = new MemoryKVStore(1000);
 
 function supabaseAuthBase(): string {
-  const raw = envValue('SUPABASE_URL') || envValue('VITE_SUPABASE_URL') || '';
-  return raw.trim().replace(/\/rest\/v1\/?$/, '').replace(/\/+$/, '');
+  const raw = envValue('SUPABASE_URL') || envValue('VITE_SUPABASE_URL');
+  return normalizeSupabaseProjectUrl(raw);
 }
 
 function supabaseAnonKeyForAuth(): string {
@@ -7840,7 +7839,9 @@ app.post(
 
       // Same precedence as `getSupabaseRest()`: a deployment that only set the
       // VITE_ var should not find uploads mysteriously disabled.
-      const url = (envValue('SUPABASE_URL') || envValue('VITE_SUPABASE_URL')).replace(/\/+$/, '');
+      const url = normalizeSupabaseProjectUrl(
+        envValue('SUPABASE_URL') || envValue('VITE_SUPABASE_URL')
+      );
       const key = envValue('SUPABASE_SERVICE_ROLE_KEY');
       const bucket = process.env.SUPABASE_STORAGE_BUCKET || 'uploads';
       if (!url || !key) {
@@ -7865,7 +7866,11 @@ app.post(
       });
       if (!resp.ok) {
         const detail = (await resp.text().catch(() => '')).slice(0, 200);
-        throw new ApiError(resp.status === 400 ? 400 : 502, `Storage upload failed: ${detail}`);
+        // Keep the upstream diagnostic in server logs, not in the student's
+        // chat UI. In particular, a misrouted /rest/v1 request returns a raw
+        // PGRST125 JSON error that is useful to operators but not to visitors.
+        console.warn('[uploads] Supabase Storage rejected upload:', resp.status, detail);
+        throw new ApiError(502, 'The file could not be uploaded right now. Please try again later.');
       }
 
       // Only the URL is persisted by callers — the binary itself lives in
@@ -7924,7 +7929,9 @@ app.get('/api/uploads/signed', requireAppAuth, async (req: Request, res: Respons
     if (!objectPath || objectPath.includes('..') || objectPath.length > 300) {
       return res.status(400).json({ ok: false, error: 'A valid object path is required.' });
     }
-    const url = (envValue('SUPABASE_URL') || envValue('VITE_SUPABASE_URL')).replace(/\/+$/, '');
+    const url = normalizeSupabaseProjectUrl(
+      envValue('SUPABASE_URL') || envValue('VITE_SUPABASE_URL')
+    );
     const key = envValue('SUPABASE_SERVICE_ROLE_KEY');
     const bucket = process.env.SUPABASE_STORAGE_BUCKET || 'uploads';
     if (!url || !key) {
