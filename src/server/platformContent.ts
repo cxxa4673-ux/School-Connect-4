@@ -16,6 +16,7 @@
 import type { Express, Request } from 'express';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { datedNeetPyqError } from '../lib/neetPyqQuestionFormat';
+import { MAX_EXAM_NAME_LENGTH, catalogEntryId, normalizeExamName } from '../lib/examCatalog';
 import {
   clampMarking,
   markingSchemeLine,
@@ -681,6 +682,72 @@ export function registerPlatformContent(
     const { error } = await db.from('marketplace_items').insert(item);
     if (error) return bad(res, 'DB_ERROR', 'Material save nahi hua.', 500);
     res.json({ ok: true, message: `"${title}" publish ho gaya — Study Repository me sabko dikhega.` });
+  });
+
+  /* ── Exam & class catalog — the Curriculum & Exams studio ───────────── */
+
+  /**
+   * POST /api/platform-admin/catalog
+   * body: { kind: 'exam' | 'class', action: 'add' | 'remove', value: string }
+   *
+   * WHY THIS ROUTE EXISTS
+   * `exam_options` / `class_options` are GLOBAL reference tables, and RLS
+   * (migrations 029 / 036) only lets a profile whose role is
+   * `institution_admin` write them. The platform owner is identified by EMAIL
+   * (PLATFORM_ADMIN_EMAILS), not by a role, so an owner whose own profile says
+   * "student" or "teacher" could open the console, press "Add Exam", get a
+   * success toast from the UI, and have the write silently refused — the exam
+   * never appeared, for them or for anyone else.
+   *
+   * The caller is verified server-side (platform-admin email, or an
+   * institution_admin profile) and the row is written with the service-role
+   * client, exactly like the rest of the console's cross-account writes.
+   */
+  app.post('/api/platform-admin/catalog', auth, limiter, async (req: Request, res) => {
+    const db = getDb();
+    if (!db) return bad(res, 'BACKEND_NOT_CONFIGURED', 'Catalog backend available nahi hai. Thodi der baad try karein.', 503);
+
+    const uid = String((req as any).user?.id || '');
+    const email = String((req as any).user?.email || '');
+    let allowed = isPlatformAdminEmail(email);
+    if (!allowed && uid) {
+      const { data } = await db.from('profiles').select('role').eq('id', uid).maybeSingle();
+      allowed = (data as { role?: string } | null)?.role === 'institution_admin';
+    }
+    if (!allowed) return nope(res);
+
+    const kind = req.body?.kind === 'exam' ? 'exam' : req.body?.kind === 'class' ? 'class' : '';
+    const action = req.body?.action === 'add' ? 'add' : req.body?.action === 'remove' ? 'remove' : '';
+    const value = normalizeExamName(req.body?.value);
+    if (!kind || !action) return bad(res, 'BAD_REQUEST', 'kind (exam|class) aur action (add|remove) zaroori hain.');
+    if (!value) return bad(res, 'BAD_REQUEST', kind === 'exam' ? 'Exam ka naam likhein.' : 'Class ka naam likhein.');
+    if (value.length > MAX_EXAM_NAME_LENGTH) {
+      return bad(res, 'BAD_REQUEST', `Naam ${MAX_EXAM_NAME_LENGTH} characters se chhota rakhein.`);
+    }
+
+    const table = kind === 'exam' ? 'exam_options' : 'class_options';
+    const id = catalogEntryId(value);
+
+    if (action === 'remove') {
+      const { error } = await db.from(table).delete().eq('id', id);
+      if (error) return bad(res, 'DB_ERROR', 'Catalog se hata nahi paye. Thodi der baad try karein.', 500);
+      return res.json({ ok: true, id, label: value, message: `"${value}" list se hata diya.` });
+    }
+
+    // `name` only exists on projects that ran migration 046; older deploys have
+    // `label` alone. Try the richer row first, then fall back — never fail the
+    // admin's add because a legacy schema lacks one optional column.
+    let { error } = await db.from(table).upsert({ id, label: value, name: value }, { onConflict: 'id' });
+    if (error && (String(error.code) === '42703' || /column .*name.* does not exist/i.test(String(error.message || '')))) {
+      ({ error } = await db.from(table).upsert({ id, label: value }, { onConflict: 'id' }));
+    }
+    if (error) return bad(res, 'DB_ERROR', 'Catalog me save nahi hua. Thodi der baad try karein.', 500);
+    return res.json({
+      ok: true,
+      id,
+      label: value,
+      message: `"${value}" ab sabhi student aur teacher dropdowns me live hai.`,
+    });
   });
 
   /* ── Purge ALL fake/demo data — platform admin only ─────────────────── */

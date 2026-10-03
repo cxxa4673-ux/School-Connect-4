@@ -213,7 +213,8 @@ Messenger look (own bubbles indigo, incoming slate, pinned to the viewport like 
 
 ```bash
 npm install
-npm run dev        # http://localhost:3000  (binds 0.0.0.0)
+npm run preview    # http://localhost:3000  (binds 0.0.0.0) — resilient wrapper
+npm run dev        # http://localhost:3000  — plain server, no supervision
 npm run lint       # tsc --noEmit
 npm test           # vitest unit tests
 npm run build      # production build → dist/
@@ -221,6 +222,21 @@ npm start          # NODE_ENV=production, reads PORT
 ```
 
 Copy `.env.example` → `.env` / `.env.local`. Annotated, grouped. The app **runs with zero backend configured** (localStorage-only). Set Supabase vars to get real accounts and cross-device sync.
+
+### `npm run preview` vs `npm run dev`
+
+`npm run preview` wraps the same dev server and is the one to use on a hosted
+workspace, a container, or any sandbox where `node_modules` may not survive
+between sessions:
+
+- installs dependencies only when they are genuinely missing or stale
+  (`node_modules/.bin/tsx` absent, or `package-lock.json` newer than the tree);
+- restarts the server if it dies, so the preview link does not go dark;
+- stops after 5 fast failures instead of spinning in a crash loop;
+- refuses to start a second copy when the port is already serving the app.
+
+Plain `npm run dev` remains the right command when you manage the process
+yourself. Neither is a production server — see the deployment section.
 
 ### Two storage modes
 

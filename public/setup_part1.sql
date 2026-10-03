@@ -237,13 +237,25 @@ CREATE TABLE IF NOT EXISTS syllabus_chapters (
   subject text NOT NULL,
   name text NOT NULL,
   standard_class text NOT NULL,
+  target_exam text,
+  exams jsonb NOT NULL DEFAULT '[]',
   weightage_percent numeric DEFAULT 0,
+  expected_questions integer DEFAULT 1,
   topics jsonb DEFAULT '[]',
   status text DEFAULT 'Not Started',
   is_high_yield boolean DEFAULT false,
   formula_sheet_available boolean DEFAULT false,
   created_at timestamptz DEFAULT now()
 );
+
+-- 046/047: a chapter is authored FOR a class and a set of exams. Without these
+-- columns the publish write was rejected as a whole (unknown column), which is
+-- why teacher/admin syllabus adds never appeared for students.
+ALTER TABLE syllabus_chapters ADD COLUMN IF NOT EXISTS label text;
+ALTER TABLE syllabus_chapters ADD COLUMN IF NOT EXISTS target_exam text;
+ALTER TABLE syllabus_chapters ADD COLUMN IF NOT EXISTS exams jsonb NOT NULL DEFAULT '[]';
+ALTER TABLE syllabus_chapters ADD COLUMN IF NOT EXISTS expected_questions integer DEFAULT 1;
+ALTER TABLE syllabus_chapters ADD COLUMN IF NOT EXISTS updated_at timestamptz DEFAULT now();
 
 ALTER TABLE syllabus_chapters ENABLE ROW LEVEL SECURITY;
 

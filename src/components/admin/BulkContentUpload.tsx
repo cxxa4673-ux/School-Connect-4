@@ -76,6 +76,8 @@ export const BulkContentUpload: React.FC = () => {
   const [sylExam, setSylExam] = useState<string>(currentExam || 'JEE Main');
   const [sylFileName, setSylFileName] = useState('');
   const [sylPreview, setSylPreview] = useState<SyllabusUploadResult | null>(null);
+  /** In-flight publish — the button must not double-submit. */
+  const [sylPublishing, setSylPublishing] = useState(false);
   const [sylPublished, setSylPublished] = useState<string | null>(null);
   const [sylError, setSylError] = useState<string | null>(null);
   const sylFileRef = useRef<HTMLInputElement | null>(null);
@@ -150,12 +152,24 @@ export const BulkContentUpload: React.FC = () => {
     }
   };
 
-  const publishSyllabus = () => {
-    if (!sylPreview || !sylPreview.chapters.length) return;
-    importSyllabusBatch(sylPreview.chapters);
-    setSylPublished(
-      `Successfully published ${sylPreview.chapters.length} chapters (${sylPreview.totalTopics} micro-topics) to the live syllabus tracker!`
-    );
+  /**
+   * Publish the parsed chapters and report the REAL outcome.
+   *
+   * This used to call `importSyllabusBatch()` and then immediately claim
+   * "Successfully published N chapters" — while the context only touched local
+   * state, so nothing reached the database and no student ever saw the upload.
+   */
+  const publishSyllabus = async () => {
+    if (!sylPreview || !sylPreview.chapters.length || sylPublishing) return;
+    setSylPublishing(true);
+    const res = await importSyllabusBatch(sylPreview.chapters);
+    setSylPublishing(false);
+    if (!res.ok) {
+      setSylError(res.message);
+      return;
+    }
+    setSylError(null);
+    setSylPublished(res.message);
     setSylPreview(null);
     setSylFileName('');
     if (sylFileRef.current) sylFileRef.current.value = '';
@@ -522,8 +536,8 @@ export const BulkContentUpload: React.FC = () => {
               </div>
 
               <div className="flex items-center gap-2 pt-1">
-                <Button variant="ghost" type="button" onClick={publishSyllabus} className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">
-                  <CheckCircle2 className="w-3.5 h-3.5" /> Publish Syllabus
+                <Button variant="ghost" type="button" disabled={sylPublishing} onClick={publishSyllabus} className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">
+                  <CheckCircle2 className="w-3.5 h-3.5" /> {sylPublishing ? 'Publishing…' : 'Publish Syllabus'}
                 </Button>
                 <Button
                   variant="ghost"

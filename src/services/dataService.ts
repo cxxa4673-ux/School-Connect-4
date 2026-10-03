@@ -1506,6 +1506,33 @@ export async function deleteRow(collection: CollectionKey, rowId: string): Promi
 }
 
 /**
+ * `deleteRow`, but it REPORTS the outcome.
+ *
+ * The fire-and-forget version is right for background cleanup; it is wrong for
+ * a destructive button, where "nothing happened" and "deleted" must not look
+ * the same to the admin who pressed it. Local mode reports success (the
+ * localStorage cache is the store there) and a skipped offline delete is
+ * reported as skipped rather than silently swallowing the row.
+ */
+export async function deleteRowResult(
+  collection: CollectionKey,
+  rowId: string
+): Promise<{ ok: boolean; skipped?: boolean; error?: string }> {
+  if (getStorageMode() !== 'supabase' || !rowId) return { ok: true, skipped: true };
+  if (!isBrowserOnline()) return { ok: false, skipped: true, error: 'Offline — the delete did not run. Retry once you are back online.' };
+  const supabase = getSupabase();
+  if (!supabase) return { ok: true, skipped: true };
+  const table = TABLE_MAP[collection];
+  try {
+    const { error } = await supabase.from(table).delete().eq(rowKeyColumn(collection), rowId);
+    if (error) return { ok: false, error: error.message };
+    return { ok: true };
+  } catch (err) {
+    return { ok: false, error: err instanceof Error ? err.message : String(err) };
+  }
+}
+
+/**
  * Best-effort client-side wipe of every row one account owns in a table
  * (`DELETE … WHERE <ownerColumn> = <userId>`).
  *

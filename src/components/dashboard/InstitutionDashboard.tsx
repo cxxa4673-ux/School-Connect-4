@@ -14,6 +14,7 @@ import {
 import { isDemoUser } from '../../lib/userScope';
 import { avatarSrc } from '../../lib/avatar';
 import { ExamClassManager } from '../admin/ExamClassManager';
+import { SyllabusStudio } from '../admin/SyllabusStudio';
 import { BulkContentUpload } from '../admin/BulkContentUpload';
 import { QuestionBankManager } from '../admin/QuestionBankManager';
 import { fetchCollection } from '../../services/dataService';
@@ -1291,7 +1292,13 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
       {activeTab === 'settings' && (
         <div className="space-y-8">
           <ExamClassManager />
-          <div className="pt-4 border-t border-slate-800">
+          {/* Curriculum authoring: the admin portal could configure which
+              classes/exams EXIST but had no way to publish a syllabus for
+              them — the tracker shows admins a privacy notice instead. */}
+          <div className="pt-6 border-t border-slate-800">
+            <SyllabusStudio />
+          </div>
+          <div className="pt-6 border-t border-slate-800">
             <BulkContentUpload />
           </div>
         </div>
