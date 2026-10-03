@@ -1,5 +1,5 @@
 -- ============================================================================
--- Migration 048: Clear Supabase Database Linter Performance Warnings
+-- Migration 049: Clear Supabase Database Linter Performance Warnings
 -- ============================================================================
 -- Resolves all three categories of Supabase database linter WARN findings:
 --   1. 0003_auth_rls_initplan (30 warnings) — wrap every bare auth.uid() call
@@ -273,9 +273,9 @@ CREATE POLICY "syllabus_catalog_delete_staff"
 DROP POLICY IF EXISTS "Students manage own progress" ON public.student_syllabus_progress;
 CREATE POLICY "Students manage own progress"
   ON public.student_syllabus_progress FOR ALL
-  TO anon, authenticated
-  USING (student_id = (select auth.uid())::text OR (select auth.uid()) IS NULL)
-  WITH CHECK (student_id = (select auth.uid())::text OR (select auth.uid()) IS NULL);
+  TO authenticated
+  USING (student_id::text = (select auth.uid())::text)
+  WITH CHECK (student_id::text = (select auth.uid())::text);
 
 DROP POLICY IF EXISTS "Students manage own records" ON public.student_syllabus_records;
 DROP POLICY IF EXISTS "ssr_own_modify" ON public.student_syllabus_records;
