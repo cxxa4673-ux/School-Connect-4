@@ -38,7 +38,7 @@ type TabId = 'approvals' | 'curriculum' | 'bank' | 'composer' | 'notes' | 'badge
 
 const TABS: { id: TabId; label: string; icon: React.ReactNode }[] = [
   { id: 'approvals', label: 'Approvals', icon: <Inbox className="w-3.5 h-3.5" /> },
-  { id: 'curriculum', label: 'Curriculum & Exams', icon: <GraduationCap className="w-3.5 h-3.5" /> },
+  { id: 'curriculum', label: 'Curriculum', icon: <GraduationCap className="w-3.5 h-3.5" /> },
   { id: 'bank', label: 'Question Bank', icon: <BookOpen className="w-3.5 h-3.5" /> },
   { id: 'composer', label: 'Test Composer', icon: <FlaskConical className="w-3.5 h-3.5" /> },
   { id: 'notes', label: 'Notes Publisher', icon: <BookMarked className="w-3.5 h-3.5" /> },
