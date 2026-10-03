@@ -111,6 +111,7 @@ export const PerformanceTrendsAnalytics: React.FC = () => {
       const physicsScore = att.subjectScores?.Physics?.score ?? 0;
       const chemistryScore = att.subjectScores?.Chemistry?.score ?? 0;
       const mathScore = att.subjectScores?.Mathematics?.score ?? 0;
+      const biologyScore = att.subjectScores?.Biology?.score ?? 0;
 
       return {
         id: att.id,
@@ -129,6 +130,7 @@ export const PerformanceTrendsAnalytics: React.FC = () => {
         physicsScore,
         chemistryScore,
         mathScore,
+        biologyScore,
         rawAttempt: att,
       };
     });
@@ -284,6 +286,10 @@ export const PerformanceTrendsAnalytics: React.FC = () => {
               <div className="flex justify-between">
                 <span className="text-purple-400">Mathematics:</span>
                 <span className="font-mono font-bold text-white">{data.mathScore} pts</span>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-lime-400">Biology:</span>
+                <span className="font-mono font-bold text-white">{data.biologyScore} pts</span>
               </div>
             </div>
           )}
@@ -602,6 +608,7 @@ export const PerformanceTrendsAnalytics: React.FC = () => {
                 <Bar dataKey="physicsScore" name="Physics" fill="#06b6d4" radius={[4, 4, 0, 0]} />
                 <Bar dataKey="chemistryScore" name="Chemistry" fill="#10b981" radius={[4, 4, 0, 0]} />
                 <Bar dataKey="mathScore" name="Mathematics" fill="#a855f7" radius={[4, 4, 0, 0]} />
+                <Bar dataKey="biologyScore" name="Biology" fill="#84cc16" radius={[4, 4, 0, 0]} />
               </BarChart>
             )}
           </ResponsiveContainer>
