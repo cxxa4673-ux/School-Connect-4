@@ -344,6 +344,94 @@ if (setupOk) {
   }
 }
 
+// ---------------------------------------------------------------------------
+// E. Supabase Database Linter performance rules (0003, 0006, 0009).
+// ---------------------------------------------------------------------------
+if (setupOk && migOk) {
+  const policies = (
+    await setupDb.query(
+      `SELECT tablename, policyname, permissive, roles, cmd, qual, with_check
+         FROM pg_policies
+        WHERE schemaname = 'public'
+        ORDER BY tablename, policyname`
+    )
+  ).rows;
+
+  const initPlanFindings = [];
+  for (const p of policies) {
+    for (const expr of [p.qual, p.with_check]) {
+      if (!expr) continue;
+      const stripped = expr.replace(
+        /\(\s*SELECT\s+(?:auth\.(?:uid|role|jwt)\(\)|current_setting\([^)]+\))(?:\s+AS\s+\w+)?\s*\)/gi,
+        '__WRAPPED__'
+      );
+      if (/auth\.(uid|role|jwt)\(\)|current_setting\(/i.test(stripped)) {
+        initPlanFindings.push(`${p.tablename}.${p.policyname}`);
+      }
+    }
+  }
+  if (initPlanFindings.length) {
+    for (const f of [...new Set(initPlanFindings)]) {
+      fail(`0003_auth_rls_initplan: ${f} calls auth.<fn>()/current_setting() without (select ...)`);
+    }
+  }
+
+  const lintRoles = [
+    'anon',
+    'authenticated',
+    'service_role',
+    'authenticator',
+    'dashboard_user',
+    'supabase_privileged_role',
+  ];
+  const lintCmds = ['SELECT', 'INSERT', 'UPDATE', 'DELETE'];
+  const multiPermFindings = [];
+  for (const t of [...new Set(policies.map((p) => p.tablename))]) {
+    for (const r of lintRoles) {
+      for (const c of lintCmds) {
+        const matching = policies.filter(
+          (p) =>
+            p.tablename === t &&
+            p.permissive === 'PERMISSIVE' &&
+            (p.roles.includes('public') || p.roles.includes(r)) &&
+            (p.cmd === 'ALL' || p.cmd === c)
+        );
+        if (matching.length > 1) {
+          multiPermFindings.push(`${t} (${r} ${c}): ${matching.map((m) => m.policyname).join(', ')}`);
+        }
+      }
+    }
+  }
+  if (multiPermFindings.length) {
+    for (const f of multiPermFindings) {
+      fail(`0006_multiple_permissive_policies: ${f}`);
+    }
+  }
+
+  const dupIdxRows = (
+    await setupDb.query(
+      `SELECT c.relname AS tablename, array_agg(i.relname ORDER BY i.relname) AS index_names
+         FROM pg_index x
+         JOIN pg_class c ON c.oid = x.indrelid
+         JOIN pg_class i ON i.oid = x.indexrelid
+         JOIN pg_namespace n ON n.oid = c.relnamespace
+        WHERE n.nspname = 'public'
+        GROUP BY n.nspname, c.relname, x.indkey, x.indclass, x.indoption,
+                 pg_get_expr(x.indexprs, x.indrelid), pg_get_expr(x.indpred, x.indrelid)
+       HAVING count(*) > 1`
+    )
+  ).rows;
+  if (dupIdxRows.length) {
+    for (const d of dupIdxRows) {
+      fail(`0009_duplicate_index: ${d.tablename} has identical indexes {${d.index_names.join(', ')}}`);
+    }
+  }
+
+  if (!initPlanFindings.length && !multiPermFindings.length && !dupIdxRows.length) {
+    console.log('✅ Supabase database linter clean (0 auth_rls_initplan, 0 multiple_permissive_policies, 0 duplicate_index)');
+  }
+}
+
 await setupDb.close();
 await migDb.close();
 

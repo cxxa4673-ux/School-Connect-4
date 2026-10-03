@@ -161,7 +161,7 @@ $$;
 -- Orders: sirf apne (buyer) ya apni bikri (seller) dikhte hain.
 DROP POLICY IF EXISTS "so_select_own" ON store_orders;
 CREATE POLICY "so_select_own" ON store_orders FOR SELECT
-  TO authenticated USING (buyer_id = auth.uid()::text OR seller_id = auth.uid()::text);
+  TO authenticated USING (buyer_id = (select auth.uid())::text OR seller_id = (select auth.uid())::text);
 
 -- SECURITY (2026-09-25): buyer join kar sakta hai, par **paid khud nahi bana
 -- sakta**. Pehle insert me sirf buyer_id check hota tha aur update me buyer ko
@@ -174,7 +174,7 @@ DROP POLICY IF EXISTS "so_insert_buyer" ON store_orders;
 CREATE POLICY "so_insert_buyer" ON store_orders FOR INSERT
   TO authenticated
   WITH CHECK (
-    buyer_id = auth.uid()::text
+    buyer_id = (select auth.uid())::text
     AND (
       status IN ('pending', 'created')
       OR (
@@ -195,8 +195,8 @@ CREATE POLICY "so_insert_buyer" ON store_orders FOR INSERT
 DROP POLICY IF EXISTS "so_update_parties" ON store_orders;
 DROP POLICY IF EXISTS "so_update_seller" ON store_orders;
 CREATE POLICY "so_update_seller" ON store_orders FOR UPDATE
-  TO authenticated USING (seller_id = auth.uid()::text)
-  WITH CHECK (seller_id = auth.uid()::text);
+  TO authenticated USING (seller_id = (select auth.uid())::text)
+  WITH CHECK (seller_id = (select auth.uid())::text);
 
 -- Reviews: sab padh sakte hain (store par rating dikhti hai), par likhne ke
 -- liye us item ka **paid order** hona chahiye — warna koi bhi kisi bhi book par
@@ -209,11 +209,11 @@ DROP POLICY IF EXISTS "sr_insert_own" ON store_reviews;
 CREATE POLICY "sr_insert_own" ON store_reviews FOR INSERT
   TO authenticated
   WITH CHECK (
-    user_id = auth.uid()::text
+    user_id = (select auth.uid())::text
     AND EXISTS (
       SELECT 1 FROM store_orders o
       WHERE o.item_id = store_reviews.item_id
-        AND o.buyer_id = auth.uid()::text
+        AND o.buyer_id = (select auth.uid())::text
         AND o.status = 'paid'
     )
   );
@@ -266,14 +266,14 @@ CREATE POLICY "sc_select_entitled" ON store_content FOR SELECT
     EXISTS (
       SELECT 1 FROM store_orders o
       WHERE o.item_id = store_content.item_id
-        AND o.buyer_id = auth.uid()::text
+        AND o.buyer_id = (select auth.uid())::text
         AND o.status = 'paid'
     )
     -- Ya material jiska hai (author / seller)
     OR EXISTS (
       SELECT 1 FROM marketplace_items m
       WHERE m.id = store_content.item_id
-        AND (m.author_id = auth.uid()::text OR m.seller_id = auth.uid()::text)
+        AND (m.author_id = (select auth.uid())::text OR m.seller_id = (select auth.uid())::text)
     )
     -- Ya us school ka (school-scoped material)
     OR EXISTS (
@@ -281,7 +281,7 @@ CREATE POLICY "sc_select_entitled" ON store_content FOR SELECT
       WHERE m.id = store_content.item_id
         AND m.audience = 'school'
         AND m.school_id IS NOT NULL
-        AND m.school_id = (SELECT p.institution_id FROM profiles p WHERE p.id = auth.uid()::text)
+        AND m.school_id = (SELECT p.institution_id FROM profiles p WHERE p.id = (select auth.uid())::text)
     )
   );
 
@@ -291,7 +291,7 @@ CREATE POLICY "sc_insert_author" ON store_content FOR INSERT
     EXISTS (
       SELECT 1 FROM marketplace_items m
       WHERE m.id = store_content.item_id
-        AND (m.author_id = auth.uid()::text OR m.seller_id = auth.uid()::text)
+        AND (m.author_id = (select auth.uid())::text OR m.seller_id = (select auth.uid())::text)
     )
   );
 
@@ -301,13 +301,13 @@ CREATE POLICY "sc_update_author" ON store_content FOR UPDATE
     EXISTS (
       SELECT 1 FROM marketplace_items m
       WHERE m.id = store_content.item_id
-        AND (m.author_id = auth.uid()::text OR m.seller_id = auth.uid()::text)
+        AND (m.author_id = (select auth.uid())::text OR m.seller_id = (select auth.uid())::text)
     )
   ) WITH CHECK (
     EXISTS (
       SELECT 1 FROM marketplace_items m
       WHERE m.id = store_content.item_id
-        AND (m.author_id = auth.uid()::text OR m.seller_id = auth.uid()::text)
+        AND (m.author_id = (select auth.uid())::text OR m.seller_id = (select auth.uid())::text)
     )
   );
 
@@ -317,14 +317,14 @@ CREATE POLICY "sc_delete_author" ON store_content FOR DELETE
     EXISTS (
       SELECT 1 FROM marketplace_items m
       WHERE m.id = store_content.item_id
-        AND (m.author_id = auth.uid()::text OR m.seller_id = auth.uid()::text)
+        AND (m.author_id = (select auth.uid())::text OR m.seller_id = (select auth.uid())::text)
     )
   );
 
 -- Payouts: seller apna record dekh sakta hai; banata admin/payout process hai.
 DROP POLICY IF EXISTS "sp_select_own" ON store_payouts;
 CREATE POLICY "sp_select_own" ON store_payouts FOR SELECT
-  TO authenticated USING (seller_id = auth.uid()::text);
+  TO authenticated USING (seller_id = (select auth.uid())::text);
 
 -- Claim sirf apni asli kamai tak: paid orders ki earning minus jo pending
 -- claims ho chuki hain. Pehle koi bhi seller manmaani rakam claim kar sakta tha
@@ -333,12 +333,12 @@ DROP POLICY IF EXISTS "sp_insert_own" ON store_payouts;
 CREATE POLICY "sp_insert_own" ON store_payouts FOR INSERT
   TO authenticated
   WITH CHECK (
-    seller_id = auth.uid()::text
+    seller_id = (select auth.uid())::text
     AND amount_paise > 0
     AND amount_paise <= GREATEST(
       COALESCE(
         (SELECT SUM(o.seller_earning_paise) FROM store_orders o
-          WHERE o.seller_id = auth.uid()::text AND o.status = 'paid'),
+          WHERE o.seller_id = (select auth.uid())::text AND o.status = 'paid'),
         0
       )
       - COALESCE(
@@ -347,7 +347,7 @@ CREATE POLICY "sp_insert_own" ON store_payouts FOR INSERT
         -- wahi kamai dobara claim kar sakta tha (double-payout). Ab har
         -- status ka apna payout row count hota hai.
         (SELECT SUM(p.amount_paise) FROM store_payouts p
-          WHERE p.seller_id = auth.uid()::text),
+          WHERE p.seller_id = (select auth.uid())::text),
         0
       ),
       0

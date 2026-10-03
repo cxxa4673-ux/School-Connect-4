@@ -212,11 +212,11 @@ DROP POLICY IF EXISTS "call_member_select" ON calls;
 CREATE POLICY "call_member_select" ON calls FOR SELECT
   TO authenticated
   USING (
-    caller_id = auth.uid()::text
+    caller_id = (select auth.uid())::text
     OR EXISTS (
       SELECT 1 FROM call_participants p
        WHERE p.call_id = calls.id
-         AND p.user_id = auth.uid()::text
+         AND p.user_id = (select auth.uid())::text
     )
   );
 
@@ -224,7 +224,7 @@ CREATE POLICY "call_member_select" ON calls FOR SELECT
 DROP POLICY IF EXISTS "call_insert_as_caller" ON calls;
 CREATE POLICY "call_insert_as_caller" ON calls FOR INSERT
   TO authenticated
-  WITH CHECK (caller_id = auth.uid()::text);
+  WITH CHECK (caller_id = (select auth.uid())::text);
 
 -- Only participants may change a call (accepting, ending, renaming).
 -- WITH CHECK mirrors USING so a participant cannot hand the call to someone else.
@@ -232,19 +232,19 @@ DROP POLICY IF EXISTS "call_member_update" ON calls;
 CREATE POLICY "call_member_update" ON calls FOR UPDATE
   TO authenticated
   USING (
-    caller_id = auth.uid()::text
+    caller_id = (select auth.uid())::text
     OR EXISTS (
       SELECT 1 FROM call_participants p
        WHERE p.call_id = calls.id
-         AND p.user_id = auth.uid()::text
+         AND p.user_id = (select auth.uid())::text
     )
   )
   WITH CHECK (
-    caller_id = auth.uid()::text
+    caller_id = (select auth.uid())::text
     OR EXISTS (
       SELECT 1 FROM call_participants p
        WHERE p.call_id = calls.id
-         AND p.user_id = auth.uid()::text
+         AND p.user_id = (select auth.uid())::text
     )
   );
 
@@ -259,11 +259,11 @@ DROP POLICY IF EXISTS "call_participant_select" ON call_participants;
 CREATE POLICY "call_participant_select" ON call_participants FOR SELECT
   TO authenticated
   USING (
-    user_id = auth.uid()::text
+    user_id = (select auth.uid())::text
     OR EXISTS (
       SELECT 1 FROM call_participants p
        WHERE p.call_id = call_participants.call_id
-         AND p.user_id = auth.uid()::text
+         AND p.user_id = (select auth.uid())::text
     )
   );
 
@@ -273,11 +273,11 @@ DROP POLICY IF EXISTS "call_participant_insert" ON call_participants;
 CREATE POLICY "call_participant_insert" ON call_participants FOR INSERT
   TO authenticated
   WITH CHECK (
-    user_id = auth.uid()::text
+    user_id = (select auth.uid())::text
     OR EXISTS (
       SELECT 1 FROM calls c
        WHERE c.id = call_participants.call_id
-         AND c.caller_id = auth.uid()::text
+         AND c.caller_id = (select auth.uid())::text
     )
   );
 
@@ -287,8 +287,8 @@ CREATE POLICY "call_participant_insert" ON call_participants FOR INSERT
 DROP POLICY IF EXISTS "call_participant_update_own" ON call_participants;
 CREATE POLICY "call_participant_update_own" ON call_participants FOR UPDATE
   TO authenticated
-  USING (user_id = auth.uid()::text)
-  WITH CHECK (user_id = auth.uid()::text);
+  USING (user_id = (select auth.uid())::text)
+  WITH CHECK (user_id = (select auth.uid())::text);
 
 -- ----------------------------------------------------------------------------
 -- call_signals
@@ -298,16 +298,16 @@ CREATE POLICY "call_signal_select" ON call_signals FOR SELECT
   TO authenticated
   USING (
     -- signals I sent…
-    from_user_id = auth.uid()::text
+    from_user_id = (select auth.uid())::text
     -- …signals addressed to me…
-    OR to_user_id = auth.uid()::text
+    OR to_user_id = (select auth.uid())::text
     -- …or broadcast signals inside a call I belong to.
     OR (
       to_user_id IS NULL
       AND EXISTS (
         SELECT 1 FROM call_participants p
          WHERE p.call_id = call_signals.call_id
-           AND p.user_id = auth.uid()::text
+           AND p.user_id = (select auth.uid())::text
       )
     )
   );
@@ -317,11 +317,11 @@ DROP POLICY IF EXISTS "call_signal_insert" ON call_signals;
 CREATE POLICY "call_signal_insert" ON call_signals FOR INSERT
   TO authenticated
   WITH CHECK (
-    from_user_id = auth.uid()::text
+    from_user_id = (select auth.uid())::text
     AND EXISTS (
       SELECT 1 FROM call_participants p
        WHERE p.call_id = call_signals.call_id
-         AND p.user_id = auth.uid()::text
+         AND p.user_id = (select auth.uid())::text
     )
   );
 
