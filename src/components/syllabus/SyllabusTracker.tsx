@@ -4,7 +4,7 @@ import { useApp } from '../../context/AppContext';
 import { ExamType, SubjectName, SyllabusChapter, SyllabusTopic } from '../../types';
 import { examTargetLabel } from '../../lib/examSchedule';
 import { subjectsForExam } from '../../lib/subjectScope';
-import { BookOpen, CircleCheck as CheckCircle2, Sparkles, Layers, ChevronDown, ChevronUp, User, Users, Heart, GraduationCap, MessageSquare, ShieldAlert, ArrowRight, RefreshCw, Search, Plus, Trash2, Edit2, X } from 'lucide-react';
+import { BookOpen, CircleCheck as CheckCircle2, Sparkles, Layers, ChevronDown, ChevronUp, User, Users, Heart, GraduationCap, MessageSquare, ShieldAlert, ArrowRight, RefreshCw, Search, Plus, Trash2, Edit2, X, FileText, Check } from 'lucide-react';
 import { ChapterLibraryStrip } from '../study/ChapterLibraryStrip';
 import { primarySubject } from '../../lib/teacherSubject';
 import { ChapterLinks } from '../study/ChapterLinks';
@@ -44,6 +44,11 @@ export const SyllabusTracker: React.FC = () => {
   const [chapterBusy, setChapterBusy] = useState(false);
   const [chapterMsg, setChapterMsg] = useState<{ ok: boolean; text: string } | null>(null);
   const [editingChapterId, setEditingChapterId] = useState<string | null>(null);
+  const [teacherShowBulkPaste, setTeacherShowBulkPaste] = useState(false);
+  const [teacherBulkPasteText, setTeacherBulkPasteText] = useState('');
+  const [teacherQuickTopics, setTeacherQuickTopics] = useState<{
+    [chapterId: string]: { name: string; difficulty: SyllabusTopic['difficulty']; status: 'in' | 'reduced' | 'out' };
+  }>({});
   const [chapterForm, setChapterForm] = useState<{
     name: string;
     standardClass: string;
@@ -647,6 +652,8 @@ export const SyllabusTracker: React.FC = () => {
     const openAddChapterModal = () => {
       setEditingChapterId(null);
       setChapterMsg(null);
+      setTeacherShowBulkPaste(false);
+      setTeacherBulkPasteText('');
       setChapterForm({
         name: '',
         standardClass: currentUser.standardClass || 'Class 12',
@@ -664,6 +671,8 @@ export const SyllabusTracker: React.FC = () => {
     const openEditChapterModal = (ch: SyllabusChapter) => {
       setEditingChapterId(ch.id);
       setChapterMsg(null);
+      setTeacherShowBulkPaste(false);
+      setTeacherBulkPasteText('');
       setChapterForm({
         name: ch.name,
         standardClass: ch.standardClass || 'Class 12',
@@ -744,6 +753,79 @@ export const SyllabusTracker: React.FC = () => {
       setChapterMsg({ ok: true, text: result.message });
       setIsChapterModalOpen(false);
       setEditingChapterId(null);
+    };
+
+    const handleTeacherBulkPaste = () => {
+      if (!teacherBulkPasteText.trim()) return;
+      const lines = teacherBulkPasteText
+        .split(/\r?\n/)
+        .map((l) => l.replace(/^(\d+[\.\)\-:]|\([a-z0-9]+\)|[ivxIVX]+[\.\)\-:]|[•\*\-\–\—\>])\s*/i, '').trim())
+        .filter((l) => l.length > 0);
+
+      if (lines.length === 0) return;
+
+      const newTopics = lines.map((name, i) => {
+        const lower = name.toLowerCase();
+        const status: 'in' | 'reduced' | 'out' =
+          lower.includes('(reduced)') || lower.includes('[reduced]') || lower.includes('reduced')
+            ? 'reduced'
+            : lower.includes('(deleted)') || lower.includes('out of syllabus')
+            ? 'out'
+            : 'in';
+        return {
+          id: `top_${Date.now()}_${i + 1}`,
+          name,
+          difficulty: 'Medium' as const,
+          syllabusStatus: status,
+        };
+      });
+
+      setChapterForm({
+        ...chapterForm,
+        topics: [...chapterForm.topics.filter((t) => t.name.trim().length > 0), ...newTopics],
+      });
+      setTeacherBulkPasteText('');
+      setTeacherShowBulkPaste(false);
+    };
+
+    const handleTeacherInlineQuickAddTopic = async (chapter: SyllabusChapter) => {
+      const input = teacherQuickTopics[chapter.id] || { name: '', difficulty: 'Medium', status: 'in' };
+      const name = input.name.trim();
+      if (!name) return;
+
+      const newTopic: SyllabusTopic = {
+        id: `top_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+        name,
+        completed: false,
+        difficulty: input.difficulty || 'Medium',
+        weightageLevel: 'Medium',
+        syllabusStatus: input.status || 'in',
+        exams: chapter.exams || (chapter.targetExam ? [chapter.targetExam] : []),
+      };
+
+      const updatedTopics = [...chapter.topics, newTopic];
+      await updateSyllabusChapter(chapter.id, { topics: updatedTopics });
+      setTeacherQuickTopics((prev) => ({
+        ...prev,
+        [chapter.id]: { name: '', difficulty: 'Medium', status: 'in' },
+      }));
+    };
+
+    const handleTeacherInlineDeleteTopic = async (chapter: SyllabusChapter, topicId: string) => {
+      const updatedTopics = chapter.topics.filter((t) => t.id !== topicId);
+      await updateSyllabusChapter(chapter.id, { topics: updatedTopics });
+    };
+
+    const handleTeacherInlineToggleStatus = async (chapter: SyllabusChapter, topicId: string) => {
+      const updatedTopics = chapter.topics.map((t) => {
+        if (t.id === topicId) {
+          const nextStatus: 'in' | 'reduced' | 'out' =
+            t.syllabusStatus === 'reduced' ? 'in' : t.syllabusStatus === 'in' ? 'reduced' : 'in';
+          return { ...t, syllabusStatus: nextStatus };
+        }
+        return t;
+      });
+      await updateSyllabusChapter(chapter.id, { topics: updatedTopics });
     };
 
     return (
@@ -1134,11 +1216,23 @@ export const SyllabusTracker: React.FC = () => {
                         >
                           <span className="truncate text-slate-300">{tp.name}</span>
                           <div className="flex items-center gap-1 shrink-0">
-                            {tp.syllabusStatus === 'reduced' && (
-                              <span className="text-[9px] font-mono px-1 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40">
-                                ⚠️ Reduced
-                              </span>
-                            )}
+                            <Button
+                              variant="ghost"
+                              size="sm"
+                              type="button"
+                              stateful
+                              onClick={() => handleTeacherInlineToggleStatus(ch, tp.id)}
+                              title="Click to toggle status"
+                              className={`text-[9px] font-mono px-1 py-0.5 rounded border min-h-0 h-auto ${
+                                tp.syllabusStatus === 'reduced'
+                                  ? 'bg-amber-500/20 text-amber-300 border-amber-500/40'
+                                  : tp.syllabusStatus === 'out'
+                                  ? 'bg-rose-500/20 text-rose-300 border-rose-500/40'
+                                  : 'bg-emerald-950/60 text-emerald-300 border-emerald-800'
+                              }`}
+                            >
+                              {tp.syllabusStatus === 'reduced' ? '⚠️ Red' : tp.syllabusStatus === 'out' ? '🚫 Out' : '✓ In'}
+                            </Button>
                             {tp.difficulty && (
                               <span
                                 className={`text-[9px] font-mono px-1.5 py-0.5 rounded border ${
@@ -1152,9 +1246,74 @@ export const SyllabusTracker: React.FC = () => {
                                 {tp.difficulty}
                               </span>
                             )}
+                            <Button
+                              variant="ghost"
+                              size="sm"
+                              type="button"
+                              onClick={() => handleTeacherInlineDeleteTopic(ch, tp.id)}
+                              aria-label={`Remove topic ${tp.name}`}
+                              className="p-0.5 text-slate-500 hover:text-rose-400 min-h-0 h-auto"
+                            >
+                              <Trash2 className="w-3 h-3" />
+                            </Button>
                           </div>
                         </div>
                       ))}
+                    </div>
+
+                    {/* Inline Quick-Add Topic for Teachers */}
+                    <div className="pt-2 border-t border-slate-800/40 flex items-center gap-1.5 flex-wrap sm:flex-nowrap">
+                      <input
+                        type="text"
+                        placeholder="Quick add topic (e.g. Lenz's Law)..."
+                        value={teacherQuickTopics[ch.id]?.name || ''}
+                        onChange={(e) =>
+                          setTeacherQuickTopics((prev) => ({
+                            ...prev,
+                            [ch.id]: {
+                              name: e.target.value,
+                              difficulty: prev[ch.id]?.difficulty || 'Medium',
+                              status: prev[ch.id]?.status || 'in',
+                            },
+                          }))
+                        }
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter') {
+                            e.preventDefault();
+                            handleTeacherInlineQuickAddTopic(ch);
+                          }
+                        }}
+                        className="flex-1 min-w-[160px] py-1 px-2.5 bg-slate-950 border border-slate-700 rounded-lg text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-blue-500"
+                      />
+                      <select
+                        value={teacherQuickTopics[ch.id]?.difficulty || 'Medium'}
+                        onChange={(e) =>
+                          setTeacherQuickTopics((prev) => ({
+                            ...prev,
+                            [ch.id]: {
+                              name: prev[ch.id]?.name || '',
+                              difficulty: e.target.value as SyllabusTopic['difficulty'],
+                              status: prev[ch.id]?.status || 'in',
+                            },
+                          }))
+                        }
+                        className="py-1 px-2 bg-slate-950 border border-slate-700 rounded-lg text-xs text-white shrink-0"
+                      >
+                        <option value="Easy">Easy</option>
+                        <option value="Medium">Medium</option>
+                        <option value="Hard">Hard</option>
+                      </select>
+                      <Button
+                        variant="primary"
+                        size="sm"
+                        type="button"
+                        onClick={() => handleTeacherInlineQuickAddTopic(ch)}
+                        disabled={!teacherQuickTopics[ch.id]?.name?.trim()}
+                        className="text-xs px-2.5 py-1 shrink-0"
+                      >
+                        <Plus className="w-3.5 h-3.5" />
+                        <span>Add</span>
+                      </Button>
                     </div>
                   </div>
                 ))}
@@ -1279,28 +1438,62 @@ export const SyllabusTracker: React.FC = () => {
 
                 {/* Micro-topics checklist builder */}
                 <div className="space-y-2 pt-2 border-t border-slate-800">
-                  <div className="flex items-center justify-between">
+                  <div className="flex items-center justify-between flex-wrap gap-2">
                     <label className="text-xs font-bold text-slate-200 uppercase tracking-wide">
                       Micro-Topics Checklist ({chapterForm.topics.length})
                     </label>
-                    <Button
-                      variant="ghost"
-                      type="button"
-                      onClick={() =>
-                        setChapterForm({
-                          ...chapterForm,
-                          topics: [
-                            ...chapterForm.topics,
-                            { id: `top_${Date.now()}_${chapterForm.topics.length + 1}`, name: '', difficulty: 'Medium', syllabusStatus: 'in' },
-                          ],
-                        })
-                      }
-                      className="px-2.5 py-1 bg-slate-800 hover:bg-slate-700 text-blue-300 text-xs font-bold rounded-lg border border-slate-700 flex items-center gap-1"
-                    >
-                      <Plus className="w-3 h-3" />
-                      <span>Add Topic</span>
-                    </Button>
+                    <div className="flex items-center gap-2">
+                      <Button
+                        variant="ghost"
+                        type="button"
+                        onClick={() => setTeacherShowBulkPaste(!teacherShowBulkPaste)}
+                        className="px-2.5 py-1 text-xs text-indigo-300 hover:text-indigo-200 border border-indigo-500/30 rounded-lg"
+                      >
+                        <FileText className="w-3.5 h-3.5 inline mr-1" />
+                        <span>{teacherShowBulkPaste ? 'Hide Bulk Paste' : '📋 Bulk Paste'}</span>
+                      </Button>
+                      <Button
+                        variant="ghost"
+                        type="button"
+                        onClick={() =>
+                          setChapterForm({
+                            ...chapterForm,
+                            topics: [
+                              ...chapterForm.topics,
+                              { id: `top_${Date.now()}_${chapterForm.topics.length + 1}`, name: '', difficulty: 'Medium', syllabusStatus: 'in' },
+                            ],
+                          })
+                        }
+                        className="px-2.5 py-1 bg-slate-800 hover:bg-slate-700 text-blue-300 text-xs font-bold rounded-lg border border-slate-700 flex items-center gap-1"
+                      >
+                        <Plus className="w-3 h-3" />
+                        <span>Add Topic</span>
+                      </Button>
+                    </div>
                   </div>
+
+                  {teacherShowBulkPaste && (
+                    <div className="p-3 rounded-lg bg-slate-950 border border-indigo-500/30 space-y-2">
+                      <p className="text-[11px] text-slate-400">
+                        Book ya notes se topics copy karke yahan paste karein (har line me ek topic):
+                      </p>
+                      <textarea
+                        value={teacherBulkPasteText}
+                        onChange={(e) => setTeacherBulkPasteText(e.target.value)}
+                        rows={3}
+                        placeholder={`1. Magnetic Flux and Faraday's Law\n2. Lenz's Law and Energy Conservation\n3. Eddy Currents (Reduced)`}
+                        className="w-full p-2 rounded-lg bg-slate-900 border border-slate-700 text-xs text-slate-200 font-mono"
+                      />
+                      <div className="flex justify-end gap-2">
+                        <Button variant="secondary" size="sm" type="button" onClick={() => setTeacherShowBulkPaste(false)}>
+                          Cancel
+                        </Button>
+                        <Button variant="primary" size="sm" type="button" onClick={handleTeacherBulkPaste}>
+                          <Check className="w-3.5 h-3.5" /> Convert to Topics
+                        </Button>
+                      </div>
+                    </div>
+                  )}
 
                   <div className="space-y-2 max-h-56 overflow-y-auto pr-1">
                     {chapterForm.topics.map((tp, idx) => (
