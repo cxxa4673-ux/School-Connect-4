@@ -5801,6 +5801,29 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     );
   };
 
+  /**
+   * Persist curriculum chapters to the shared `syllabus_chapters` table.
+   *
+   * BUGFIX: nothing in this file ever WROTE that table — `deleteSyllabusChapter`
+   * called deleteRow on rows that had never been inserted. A teacher who added
+   * a chapter (SyllabusTracker) or an admin who uploaded a curriculum CSV saw
+   * it only in their own localStorage: it never reached students and was gone
+   * on another device.
+   *
+   * Deliberately NOT a blanket write-through effect on `syllabus`: those rows
+   * also carry the viewer's personal `status`/topic progress, so pushing every
+   * state change would broadcast one user's progress as shared curriculum.
+   * Only explicit authoring actions publish, and only for the staff roles
+   * `syllabus_chapters` RLS accepts (migration 016).
+   */
+  const publishSyllabusChapters = (chapters: SyllabusChapter[]) => {
+    if (!chapters.length) return;
+    if (isDemoUser(currentUser)) return;
+    const isStaff = currentUser.role === 'teacher' || currentUser.role === 'institution_admin';
+    if (!isStaff) return;
+    upsertCollection('syllabus', chapters as unknown as Record<string, unknown>[]);
+  };
+
   const addSyllabusChapter = (chapter: SyllabusChapter) => {
     setSyllabus((prev) => {
       const idx = prev.findIndex((c) => c.id === chapter.id);
@@ -5811,12 +5834,15 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       }
       return [...prev, chapter];
     });
+    publishSyllabusChapters([chapter]);
   };
 
   const updateSyllabusChapter = (chapterId: string, updates: Partial<SyllabusChapter>) => {
-    setSyllabus((prev) =>
-      prev.map((ch) => (ch.id === chapterId ? { ...ch, ...updates } : ch))
-    );
+    setSyllabus((prev) => prev.map((ch) => (ch.id === chapterId ? { ...ch, ...updates } : ch)));
+    // Publish from the committed state + the patch — never from inside the
+    // updater, which React may run twice.
+    const current = syllabus.find((ch) => ch.id === chapterId);
+    if (current) publishSyllabusChapters([{ ...current, ...updates }]);
   };
 
   const deleteSyllabusChapter = (chapterId: string) => {
@@ -5848,6 +5874,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       }
       return Array.from(map.values());
     });
+    publishSyllabusChapters(incoming);
   };
 
   // ---------------------------------------------------------------------------

@@ -15,6 +15,7 @@ import {
 import type { ResourceItem, SubjectName } from '../../types';
 import { displayError } from '../../lib/userFacingError';
 import { Button } from '../ui/Button';
+import { uploadPlatformQuestions } from '../../services/platformContentService';
 
 const SUBJECTS: SubjectName[] = ['Physics', 'Chemistry', 'Mathematics', 'Biology'];
 const MATERIAL_TYPES: ResourceItem['contentType'][] = ['Notes', 'Guide', 'Formula Sheet', 'Concept Map', 'Practice Set'];
@@ -121,12 +122,67 @@ export const BulkContentUpload: React.FC = () => {
     }
   };
 
-  const publishQuestions = () => {
-    if (!preview || !preview.questions.length) return;
+  const [publishing, setPublishing] = useState(false);
+
+  /**
+   * Publish the parsed sheet.
+   *
+   * BUGFIX: this only ever called `importQuestionBank`, which updates local
+   * state — and AppContext's write-through effect skips the Supabase write for
+   * anyone who is not a teacher/institution_admin (migration 005 RLS). A
+   * PLATFORM admin (an ordinary account + PLATFORM_ADMIN_EMAIL) therefore
+   * uploaded a whole CSV that never left the device and silently disappeared
+   * on the next reload. Platform admins now publish through the service-role
+   * route that the rest of this console uses, and the real server answer is
+   * reported — inserted/duplicate/rejected counts included.
+   */
+  const publishQuestions = async () => {
+    if (!preview || !preview.questions.length || publishing) return;
+    const isRoleStaff = currentUser?.role === 'teacher' || currentUser?.role === 'institution_admin';
+    const total = preview.questions.length;
+    const fresh = total - alreadyPublished;
+
+    if (platformAdmin && !isRoleStaff) {
+      setPublishing(true);
+      setError(null);
+      const res = await uploadPlatformQuestions(
+        preview.questions.map((q) => ({
+          questionText: q.questionText,
+          options: q.options,
+          correctOptionIndex: q.correctOptionIndex,
+          examType: String(q.examType || exam),
+          subject: String(q.subject || ''),
+          chapter: String(q.chapter || ''),
+          topic: q.topic || undefined,
+          year: q.year || undefined,
+          shiftOrSet: q.shiftOrSet || undefined,
+          difficulty: q.difficulty || undefined,
+          explanation: q.explanation || undefined,
+        })),
+        { id: currentUser.id, email: currentUser.email, role: currentUser.role }
+      );
+      setPublishing(false);
+      if (!res.ok) {
+        setError(res.message || 'Questions publish nahi hue — kuch bhi save nahi hua.');
+        return;
+      }
+      const inserted = res.data?.inserted ?? 0;
+      const skipped = res.data?.skipped?.length ?? 0;
+      importQuestionBank({ tests: [], questions: preview.questions });
+      setPublished(
+        `${inserted} question${inserted === 1 ? '' : 's'} published to the platform bank for ${exam}` +
+          (skipped ? ` · ${skipped} row${skipped === 1 ? '' : 's'} skipped (duplicate or invalid)` : '') +
+          '.'
+      );
+      setPreview(null);
+      setFileName('');
+      if (fileRef.current) fileRef.current.value = '';
+      return;
+    }
+
     importQuestionBank({ tests: [], questions: preview.questions });
-    const fresh = preview.questions.length - alreadyPublished;
     setPublished(
-      `Published ${preview.questions.length} question${preview.questions.length === 1 ? '' : 's'}${alreadyPublished ? ` (${alreadyPublished} updated, ${fresh} new)` : ''} for ${exam}. Practice mode and tests can use them right away.`
+      `Published ${total} question${total === 1 ? '' : 's'}${alreadyPublished ? ` (${alreadyPublished} updated, ${fresh} new)` : ''} for ${exam}. Practice mode and tests can use them right away.`
     );
     setPreview(null);
     setFileName('');
@@ -338,7 +394,7 @@ export const BulkContentUpload: React.FC = () => {
               )}
               {preview.questions.length > 0 && (
                 <div className="flex items-center gap-2 pt-1">
-                  <Button variant="ghost" type="button" onClick={publishQuestions} className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">
+                  <Button variant="ghost" type="button" onClick={publishQuestions} disabled={publishing} className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 disabled:opacity-60 text-white text-xs font-bold">
                     <CheckCircle2 className="w-3.5 h-3.5" /> Publish to Question Bank
                   </Button>
                   <Button variant="ghost" type="button" onClick={() => { setPreview(null); setFileName(''); if (fileRef.current) fileRef.current.value = ''; }} className="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-bold">
