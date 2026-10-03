@@ -9,12 +9,15 @@ import { SubjectName, UserProfile } from '../types';
 const EXAM_CLASSES: Record<string, number[]> = {
   'JEE Main': [11, 12],
   'JEE Advanced': [11, 12],
+  'NEET': [11, 12],
   'NEET UG': [11, 12],
+  'CUET UG': [12],
   'CBSE Class 12': [12],
   'CBSE Class 11': [11],
   'CBSE Class 10': [10],
   'SSC CGL': [11, 12],
   'UPSC CSE': [11, 12],
+  'NDA': [11, 12],
   'NDA / CDS': [11, 12],
 };
 
@@ -22,7 +25,10 @@ const EXAM_CLASSES: Record<string, number[]> = {
 const EXAM_SUBJECTS: Record<string, SubjectName[]> = {
   'JEE Main': ['Physics', 'Chemistry', 'Mathematics'],
   'JEE Advanced': ['Physics', 'Chemistry', 'Mathematics'],
+  'NEET': ['Physics', 'Chemistry', 'Biology'],
   'NEET UG': ['Physics', 'Chemistry', 'Biology'],
+  'NDA': ['Physics', 'Chemistry', 'Mathematics'],
+  'NDA / CDS': ['Physics', 'Chemistry', 'Mathematics'],
 };
 
 const ALL_NCERT_SUBJECTS: SubjectName[] = [
@@ -33,19 +39,37 @@ const ALL_NCERT_SUBJECTS: SubjectName[] = [
 ];
 
 /**
- * Class 6–10 me NCERT ke paas Physics/Chemistry/Biology alag books nahi hain —
+ * Class 1–10 me NCERT ke paas Physics/Chemistry/Biology alag books nahi hain —
  * ek hi "Science" book hai, aur Mathematics. Isliye junior classes ka subject
  * set alag hai: 'Science' + 'Mathematics'.
  */
 const JUNIOR_SUBJECTS: SubjectName[] = ['Science', 'Mathematics'];
 
+export const parseClassNumber = (raw?: string | number | null): number | null => {
+  if (raw == null || raw === '') return null;
+  const m = String(raw).match(/\b(1[0-2]|[1-9])\b/);
+  if (m) return Number(m[1]);
+  const n = parseInt(String(raw).replace(/\D/g, ''), 10);
+  return Number.isFinite(n) && n >= 1 && n <= 12 ? n : null;
+};
+
 export const ncertClassesFor = (
-  u: Pick<UserProfile, 'targetExam' | 'standardClass'>,
+  u?: Pick<UserProfile, 'targetExam' | 'standardClass'> | null,
 ): number[] => {
-  if (u.targetExam && EXAM_CLASSES[u.targetExam])
-    return EXAM_CLASSES[u.targetExam];
-  const own = parseInt(String(u.standardClass || '').replace(/\D/g, ''), 10);
-  if (Number.isFinite(own) && own >= 1 && own <= 12) return [own];
+  if (!u) return [11, 12];
+  const own = parseClassNumber(u.standardClass);
+  if (u.targetExam && EXAM_CLASSES[u.targetExam]) {
+    const examClasses = [...EXAM_CLASSES[u.targetExam]];
+    // Foundation students (Class 1–10) who also picked a senior exam (e.g. JEE/NEET)
+    // keep their own class first so their own class NCERT/Library never disappears.
+    if (own && !examClasses.includes(own)) {
+      return [own, ...examClasses];
+    }
+    return examClasses;
+  }
+  const examOwn = parseClassNumber(u.targetExam);
+  if (own) return [own];
+  if (examOwn) return [examOwn];
   return [11, 12];
 };
 

@@ -28,7 +28,7 @@ import type { SubjectName, SyllabusChapter, SyllabusTopic } from '../../types';
  * offers. Every button reports what really happened.
  */
 
-const SUBJECTS: SubjectName[] = ['Physics', 'Chemistry', 'Mathematics', 'Biology'];
+const SUBJECTS: SubjectName[] = ['Physics', 'Chemistry', 'Mathematics', 'Biology', 'Science'];
 const DIFFICULTIES: SyllabusTopic['difficulty'][] = ['Easy', 'Medium', 'Hard'];
 
 const field =

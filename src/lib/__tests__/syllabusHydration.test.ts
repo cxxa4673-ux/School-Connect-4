@@ -80,6 +80,19 @@ describe('hydrateSyllabusChapter', () => {
     expect(hydrateSyllabusChapter({ id: 'x', subject: 'Economics', name: 'Demand', topics: [{ name: 'a' }] })).toBeNull();
     expect(hydrateSyllabusChapter({ id: 'x', subject: 'Physics', name: 'Optics', topics: [] })).toBeNull();
   });
+
+  it('hydrates junior/middle class Science chapters', () => {
+    const chapter = hydrateSyllabusChapter({
+      id: 'ch_sci_light',
+      subject: 'Science',
+      name: 'Light — Reflection and Refraction',
+      standard_class: 'Class 10',
+      target_exam: 'CBSE Class 10',
+      topics: [{ id: 't1', name: 'Spherical Mirrors' }],
+    });
+    expect(chapter?.subject).toBe('Science');
+    expect(chapter?.standardClass).toBe('Class 10');
+  });
 });
 
 describe('mergePublishedSyllabus', () => {

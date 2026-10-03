@@ -642,6 +642,8 @@ export function registerPlatformContent(
     const description = sanitizeString(req.body?.description, 4000).trim();
     const url = sanitizeString(req.body?.url, 600).trim();
     const subject = sanitizeString(req.body?.subject, 60).trim();
+    const classLevel = sanitizeString(req.body?.classLevel, 40).trim();
+    const chapter = sanitizeString(req.body?.chapter, 200).trim();
     const topics: string[] = Array.isArray(req.body?.topics) ? (req.body.topics as unknown[]).map((t) => sanitizeString(t, 80)) : [];
     const sections = Array.isArray(req.body?.sections)
       ? (req.body.sections as unknown[]).slice(0, 40).map((s) => {
@@ -675,7 +677,9 @@ export function registerPlatformContent(
       topics,
       sections,
       subject: subject || undefined,
-      audience: 'all',
+      class_level: classLevel || undefined,
+      chapter: chapter || undefined,
+      audience: 'global',
       institution_id: '',
       is_official: true,
     };

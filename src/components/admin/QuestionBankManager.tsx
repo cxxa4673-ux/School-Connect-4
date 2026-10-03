@@ -23,8 +23,11 @@ import { Button } from '../ui/Button';
  * device through AppContext.importQuestionBank.
  */
 export const QuestionBankManager: React.FC = () => {
-  const { importQuestionBank, refreshSyncErrors, currentUser } = useApp();
-  const isStaff = currentUser?.role === 'teacher' || currentUser?.role === 'institution_admin';
+  const { importQuestionBank, refreshSyncErrors, currentUser, platformAdmin = false } = useApp();
+  const isStaff =
+    currentUser?.role === 'teacher' ||
+    currentUser?.role === 'institution_admin' ||
+    Boolean(platformAdmin);
 
   const [open, setOpen] = useState(false);
   const [loading, setLoading] = useState(false);

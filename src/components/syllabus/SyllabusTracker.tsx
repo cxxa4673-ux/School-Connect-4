@@ -64,21 +64,17 @@ export const SyllabusTracker: React.FC = () => {
 
   const [selectedSubject, setSelectedSubject] = useState<SubjectName | 'All'>('All');
   const [selectedClass, setSelectedClass] = useState<string>(() => {
-    const cls = currentUser.standardClass || '';
-    if (cls.includes('11')) return 'Class 11';
-    if (cls.includes('12')) return 'Class 12';
-    if (cls.includes('10')) return 'Class 10';
-    if (cls.includes('9')) return 'Class 9';
+    const num = parseInt(String(currentUser.standardClass || '').replace(/\D/g, ''), 10);
+    if (Number.isFinite(num) && num >= 1 && num <= 12) return `Class ${num}`;
     return 'All';
   });
 
   useEffect(() => {
     if (currentUser.role === 'student' && currentUser.standardClass) {
-      const cls = currentUser.standardClass;
-      if (cls.includes('11')) setSelectedClass('Class 11');
-      else if (cls.includes('12')) setSelectedClass('Class 12');
-      else if (cls.includes('10')) setSelectedClass('Class 10');
-      else if (cls.includes('9')) setSelectedClass('Class 9');
+      const num = parseInt(String(currentUser.standardClass).replace(/\D/g, ''), 10);
+      if (Number.isFinite(num) && num >= 1 && num <= 12) {
+        setSelectedClass(`Class ${num}`);
+      }
     }
   }, [currentUser.role, currentUser.standardClass]);
 
@@ -125,8 +121,15 @@ export const SyllabusTracker: React.FC = () => {
    * from empty to published.
    */
   const examSubjects = useMemo(() => {
-    return subjectsForExam(currentExam);
-  }, [currentExam]);
+    const base = subjectsForExam(currentExam);
+    const hasScience = syllabus.some((ch) => ch.subject === 'Science');
+    const selectedNum = parseInt(String(selectedClass).replace(/\D/g, ''), 10);
+    const isJunior = Number.isFinite(selectedNum) && selectedNum >= 1 && selectedNum <= 10;
+    if ((hasScience || isJunior) && !base.includes('Science')) {
+      return [...base, 'Science' as SubjectName];
+    }
+    return base;
+  }, [currentExam, syllabus, selectedClass]);
 
   const availableClasses = useMemo(() => {
     const set = new Set<string>();
@@ -134,8 +137,10 @@ export const SyllabusTracker: React.FC = () => {
       if (ch.standardClass) set.add(ch.standardClass);
     });
     if (currentUser.standardClass) {
-      if (currentUser.standardClass.includes('11')) set.add('Class 11');
-      if (currentUser.standardClass.includes('12')) set.add('Class 12');
+      const num = parseInt(String(currentUser.standardClass).replace(/\D/g, ''), 10);
+      if (Number.isFinite(num) && num >= 1 && num <= 12) {
+        set.add(`Class ${num}`);
+      }
     }
     const list = Array.from(set).sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
     return ['All', ...list];
@@ -775,7 +780,7 @@ export const SyllabusTracker: React.FC = () => {
                 }}
                 className="px-2.5 py-1.5 rounded-xl bg-slate-800 border border-slate-700 text-xs font-bold text-white focus:outline-none focus:border-blue-500"
               >
-                {(['Physics', 'Chemistry', 'Mathematics', 'Biology'] as const).map((s) => (
+                {(['Physics', 'Chemistry', 'Mathematics', 'Biology', 'Science'] as const).map((s) => (
                   <option key={s} value={s}>{s}</option>
                 ))}
               </select>
@@ -1418,10 +1423,16 @@ export const SyllabusTracker: React.FC = () => {
   const filteredChapters = syllabus.filter((ch) => {
     if (selectedSubject !== 'All' && ch.subject !== selectedSubject) return false;
     if (selectedClass !== 'All') {
-      const chClass = (ch.standardClass || '').toLowerCase().replace(/\s+/g, '');
-      const targetClass = selectedClass.toLowerCase().replace(/\s+/g, '');
-      if (chClass && targetClass && !chClass.includes(targetClass) && !targetClass.includes(chClass)) {
-        return false;
+      const chNum = parseInt(String(ch.standardClass || '').replace(/\D/g, ''), 10);
+      const targetNum = parseInt(String(selectedClass).replace(/\D/g, ''), 10);
+      if (Number.isFinite(chNum) && Number.isFinite(targetNum)) {
+        if (chNum !== targetNum) return false;
+      } else {
+        const chClass = (ch.standardClass || '').toLowerCase().replace(/\s+/g, '');
+        const targetClass = selectedClass.toLowerCase().replace(/\s+/g, '');
+        if (chClass && targetClass && chClass !== targetClass) {
+          return false;
+        }
       }
     }
     return true;
@@ -1526,7 +1537,7 @@ export const SyllabusTracker: React.FC = () => {
                 ? 'bg-gradient-to-r from-indigo-600 to-blue-600 text-white font-bold shadow-md shadow-indigo-500/30'
                 : 'bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-slate-200 border border-slate-800'
             }`} stateful>
-            {sub === 'All' ? '✨ All Subjects' : sub === 'Physics' ? '⚡ Physics' : sub === 'Chemistry' ? '🧪 Chemistry' : sub === 'Mathematics' ? '📐 Mathematics' : '🧬 Biology'}
+            {sub === 'All' ? '✨ All Subjects' : sub === 'Physics' ? '⚡ Physics' : sub === 'Chemistry' ? '🧪 Chemistry' : sub === 'Mathematics' ? '📐 Mathematics' : sub === 'Science' ? '🔬 Science' : '🧬 Biology'}
           </Button>
         ))}
       </div>

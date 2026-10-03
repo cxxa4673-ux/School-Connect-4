@@ -28,7 +28,7 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import { MAX_EXAM_NAME_LENGTH, normalizeExamName } from '../lib/examCatalog';
 
 /** Every subject the studio offers. Mirrors SubjectName in the app types. */
-const SUBJECTS = ['Physics', 'Chemistry', 'Mathematics', 'Biology'] as const;
+const SUBJECTS = ['Physics', 'Chemistry', 'Mathematics', 'Biology', 'Science'] as const;
 const CHAPTER_STATUSES = ['Not Started', 'In Progress', 'Completed', 'Needs Revision'] as const;
 const MAX_TOPICS = 60;
 

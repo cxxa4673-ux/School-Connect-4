@@ -241,13 +241,15 @@ export const StudentDashboard: React.FC = () => {
     if (!currentUser?.standardClass || currentUser.standardClass.toLowerCase().includes('dropper')) {
       return syllabus;
     }
-    const cls = currentUser.standardClass.toLowerCase();
-    const is11 = cls.includes('11');
-    const is12 = cls.includes('12');
-    if (!is11 && !is12) return syllabus;
-    const match = is11 ? 'class 11' : 'class 12';
-    const filtered = syllabus.filter((ch) => !ch.standardClass || ch.standardClass.toLowerCase().includes(match));
-    return filtered.length > 0 ? filtered : syllabus;
+    const num = parseInt(String(currentUser.standardClass).replace(/\D/g, ''), 10);
+    if (!Number.isFinite(num) || num < 1 || num > 12) return syllabus;
+    const match = `class ${num}`;
+    const filtered = syllabus.filter((ch) => {
+      if (!ch.standardClass) return true;
+      const chNum = parseInt(String(ch.standardClass).replace(/\D/g, ''), 10);
+      return chNum === num || ch.standardClass.toLowerCase() === match;
+    });
+    return filtered.length > 0 ? filtered : num >= 11 ? syllabus : [];
   }, [syllabus, currentUser?.standardClass]);
 
   const totalTopics = scopedSyllabus.reduce((acc, ch) => acc + ch.topics.length, 0);

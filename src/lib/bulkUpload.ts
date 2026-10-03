@@ -72,6 +72,7 @@ const SUBJECT_ALIASES: Record<string, SubjectName> = {
   physics: 'Physics', phy: 'Physics', chemistry: 'Chemistry', chem: 'Chemistry',
   mathematics: 'Mathematics', maths: 'Mathematics', math: 'Mathematics',
   biology: 'Biology', bio: 'Biology', botany: 'Biology', zoology: 'Biology',
+  science: 'Science', sci: 'Science',
 };
 
 function normalizeSubject(v: unknown): SubjectName | null {
@@ -298,6 +299,11 @@ export interface NotesUploadDefaults {
   authorName: string;
   topics?: string[];
   description?: string;
+  classLevel?: string;
+  chapter?: string;
+  audience?: ResourceItem['audience'];
+  schoolId?: string;
+  institutionId?: string;
 }
 
 /**
@@ -381,6 +387,11 @@ export function parseNotesUpload(text: string, fileName: string, defaults: Notes
     description: (defaults.description || sections[0].body || sections[0].points?.slice(0, 2).join(' · ') || '').slice(0, 300),
     topics: defaults.topics && defaults.topics.length ? defaults.topics : sections.slice(0, 8).map((s) => s.heading),
     sections,
+    ...(defaults.classLevel ? { classLevel: defaults.classLevel } : {}),
+    ...(defaults.chapter ? { chapter: defaults.chapter } : {}),
+    ...(defaults.audience ? { audience: defaults.audience } : {}),
+    ...(defaults.schoolId ? { schoolId: defaults.schoolId } : {}),
+    ...(defaults.institutionId ? { institutionId: defaults.institutionId } : {}),
   };
   return { item, detectedTitle };
 }

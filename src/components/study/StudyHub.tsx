@@ -4,7 +4,7 @@ import { useApp } from '../../context/AppContext';
 import type { ResourceItem, SubjectName } from '../../types';
 import { STUDY_REPOSITORY_ITEMS } from '../../data/studyRepository';
 import { contentUrlFor } from '../../services/storeService';
-import { itemMatchesShelf, LIBRARY_SHELVES, visibleLibraryItems, type LibraryShelf } from '../../lib/libraryScope';
+import { itemMatchesShelf, libraryClassesFor, LIBRARY_SHELVES, visibleLibraryItems, type LibraryShelf } from '../../lib/libraryScope';
 import { useChapterKnowledge } from '../../data/chapterKnowledge';
 import { buildAllChapterResources } from '../../lib/chapterContent';
 import { consumeStudyOpen } from '../../lib/studyHandoff';
@@ -97,6 +97,7 @@ export const StudyHub: React.FC = () => {
   const [tab, setTab] = useState<'explore' | 'mine'>('explore');
   const [shelf, setShelf] = useState<string>('All');
   const [subject, setSubject] = useState<SubjectName | 'All'>('All');
+  const [classFilter, setClassFilter] = useState<string>('All');
   const [query, setQuery] = useState('');
   // Shelf chips ka apna hisaab: jo zyada use hota hai wo pehle (per account).
   const [usageTick, setUsageTick] = useState(0);
@@ -180,9 +181,19 @@ export const StudyHub: React.FC = () => {
     return [...found].sort();
   }, [allItems]);
 
+  const classFilterOptions = useMemo(() => {
+    const nums = new Set<number>(libraryClassesFor(currentUser || {}).map((c) => c.value));
+    allItems.forEach((i) => {
+      const n = parseInt(String(i.classLevel || '').replace(/\D/g, ''), 10);
+      if (Number.isFinite(n) && n >= 1 && n <= 12) nums.add(n);
+    });
+    return [...nums].sort((a, b) => a - b).map((n) => `Class ${n}`);
+  }, [allItems, currentUser]);
+
   const matches = (item: StudyItem) => {
     if (shelf !== 'All' && !itemMatchesShelf(item, shelf as never)) return false;
     if (subject !== 'All' && item.subject !== subject) return false;
+    if (classFilter !== 'All' && item.classLevel && item.classLevel !== classFilter) return false;
     if (query.trim()) {
       const q = query.trim().toLowerCase();
       const hay = [
@@ -199,7 +210,7 @@ export const StudyHub: React.FC = () => {
     return true;
   };
 
-  const exploreItems = useMemo(() => allItems.filter(matches), [allItems, shelf, subject, query]);
+  const exploreItems = useMemo(() => allItems.filter(matches), [allItems, shelf, subject, classFilter, query]);
   const myItems = useMemo(
     () => allItems.filter((i) => ownedIds.includes(i.id)),
     [allItems, ownedIds],
@@ -342,6 +353,28 @@ export const StudyHub: React.FC = () => {
                 })}
               </div>
 
+              {classFilterOptions.length > 0 && (
+                <div className="flex items-center gap-1.5 overflow-x-auto rounded-lg bg-slate-800/60 p-1 custom-scrollbar" aria-label="Class filters">
+                  <Chip
+                    selected={classFilter === 'All'}
+                    onClick={() => setClassFilter('All')}
+                    aria-pressed={classFilter === 'All'}
+                  >
+                    All Classes
+                  </Chip>
+                  {classFilterOptions.map((cls) => (
+                    <Chip
+                      selected={classFilter === cls}
+                      key={cls}
+                      onClick={() => setClassFilter(cls)}
+                      aria-pressed={classFilter === cls}
+                    >
+                      {cls}
+                    </Chip>
+                  ))}
+                </div>
+              )}
+
               {subjects.length > 0 && (
                 <div className="flex items-center gap-1.5 overflow-x-auto rounded-lg bg-slate-800/60 p-1 custom-scrollbar" aria-label="Subject filters">
                   {(['All', ...subjects] as const).map((sub) => (
@@ -357,7 +390,7 @@ export const StudyHub: React.FC = () => {
                 </div>
               )}
 
-              {(query || shelf !== 'All' || subject !== 'All') && (
+              {(query || shelf !== 'All' || subject !== 'All' || classFilter !== 'All') && (
                 <div className="flex justify-end">
                   <Button
                     variant="ghost"
@@ -366,6 +399,7 @@ export const StudyHub: React.FC = () => {
                       setQuery('');
                       setShelf('All');
                       setSubject('All');
+                      setClassFilter('All');
                     }}
                     className="text-slate-400 hover:text-slate-100"
                   >
