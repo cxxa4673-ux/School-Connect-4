@@ -14,7 +14,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { buildSql } from './build-question-banks.mjs';
+import { buildSql, buildPaperSql } from './build-question-banks.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIR = path.join(ROOT, 'data', 'question-banks');
@@ -46,4 +46,8 @@ bundle.banks = bundle.banks.map((b) => ({ ...b, questions: b.questions.map(sync)
 write('install-bundle.json', bundle);
 
 write('supabase/seed_question_banks.sql', buildSql(tests, []));
+// the per-paper pastes (small enough for the Supabase SQL editor) follow the same content
+for (const t of tests.filter((x) => String(x.id).startsWith('pyq-neet-ug-'))) {
+  write(`supabase/seed_${t.id}.sql`, buildPaperSql(t));
+}
 console.log(`synced ${replaced} embedded question copies from ${canonical.size} canonical questions`);

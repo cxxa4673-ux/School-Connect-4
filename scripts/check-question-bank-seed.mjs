@@ -36,7 +36,7 @@
  */
 
 import { PGlite } from '@electric-sql/pglite';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 
 const SETUP = path.join('public', 'dashboard_setup.sql');
@@ -172,6 +172,32 @@ async function main() {
     const bad = (await db.query(sql)).rows[0].n;
     note(bad === 0, label, bad === 0 ? '' : `${bad} bad row(s)`);
     if (bad !== 0) problems.push(label);
+  }
+
+  // E. the small single-paper pastes apply on their own, on a fresh database —
+  // that is the file an owner is told to use when they only want one paper and
+  // do not want to push 1.6 MB through the SQL editor.
+  for (const file of readdirSync(path.join('data', 'question-banks', 'supabase')).filter((f) => f !== 'seed_question_banks.sql' && f.endsWith('.sql'))) {
+    const solo = new PGlite();
+    try {
+      await solo.exec(SUPABASE_SHIM);
+      await solo.exec(readFileSync(SETUP, 'utf8'));
+      if (guardStart >= 0 && guardEnd >= 0) {
+        await solo.exec(oneShot.slice(guardStart, guardEnd + 'EXECUTE FUNCTION public.require_dated_neet_pyq_details();'.length));
+      }
+      const sqlText = readFileSync(path.join('data', 'question-banks', 'supabase', file), 'utf8');
+      await solo.exec(sqlText);
+      await solo.exec(sqlText);
+      const t = (await solo.query('SELECT count(*)::int AS n FROM tests')).rows[0].n;
+      const q = (await solo.query('SELECT count(*)::int AS n FROM questions')).rows[0].n;
+      note(t === 1, `single-paper paste applies alone: ${file}`, `${t} test, ${q} questions`);
+      if (t !== 1) problems.push(file);
+    } catch (err) {
+      note(false, `single-paper paste failed: ${file}`, err.message);
+      problems.push(file);
+    } finally {
+      await solo.close();
+    }
   }
 
   // What the owner actually gets, per exam.

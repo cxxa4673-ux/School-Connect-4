@@ -10,7 +10,11 @@
 **NEET-UG 2024 (5 May, Main sitting) ka poora paper — 200 questions (Physics 50, Chemistry 50, Biology 100) — ab bundled question bank mein hai**, har question par chapter/topic tag, verified-style answer key aur worked solution ke saath:
 
 - Data: [`data/question-banks/neet-pyq.json`](../data/question-banks/neet-pyq.json), source + provenance [`data/question-banks/sources/neet_pyq_2024_05_05_main.json`](../data/question-banks/sources/neet_pyq_2024_05_05_main.json).
-- Install (do raaste): Faculty Desk → **Compose Test → Question banks** panel mein bank **“NEET UG PYQ”** par *Install*; ya `data/question-banks/supabase/seed_question_banks.sql` Supabase SQL Editor (service role) mein paste karke Run.
+- Install (teen raaste):
+  1. **Sirf ye paper (sabse aasaan):** [`data/question-banks/supabase/seed_pyq-neet-ug-2024-05-05-main.sql`](../data/question-banks/supabase/seed_pyq-neet-ug-2024-05-05-main.sql) — 385 KB, Supabase SQL Editor (service role) mein paste karke Run. Code deploy ki zaroorat nahi.
+  2. **Poora bank:** `data/question-banks/supabase/seed_question_banks.sql` (1.6 MB — browser SQL editor mein bhaari padta hai, par chalti hai).
+  3. **App se:** Faculty Desk → Compose Test → *Question banks* → bank **“NEET UG PYQ”** → Install (iske liye branch ka code deploy hona chahiye + `SUPABASE_SERVICE_ROLE_KEY` set ho).
+  Dono SQL files re-run safe hain (duplicate nahi banti).
 - Har row ka `shiftOrSet` catalog label `2024-05-05 | NEET-UG | Main` hai, isliye ye wahi strict PYQ contract follow karti hai jo admin upload form lagata hai (`src/lib/neetPyqQuestionFormat.ts`).
 - Naya paper add karna ho to: `node scripts/import-neet-pyq-paper.mjs --in <extraction-dir> --paper <catalog paperId>` → `scripts/build-question-banks.mjs` ke `NEET_PYQ_PAPERS` mein register → rebuild → review checklist (`data/question-banks/README.md`).
 - **Pehle ek baar `supabase/NEET_PYQ_ONE_SHOT.sql` dobara run karein** (re-run safe hai). Us script ka dated-NEET guard trigger pehle har date-labelled NEET row se *real profile id* maangta tha, isliye bundled bank ki rows (jo `author_id = 'platform'` sentinel se aati hain) reject ho jaati — ab trigger sentinel ko accept karta hai. Guard ke bina bhi install chalega, par agar aapne wo script pehle chalayi hai to ye step zaroori hai.

@@ -10,6 +10,7 @@ interfaces in `src/types.ts`, plus a SQL seed for the Supabase tables.
 | `neet.json` | `Question[]` – NEET UG practice: School-Connect original set (80, NCERT-based, with explanations) + community sample set from *neet-cbt* (64) | 144 |
 | `tests.json` | `Test[]` – one `'PYQ Paper'` per JEE shift (5), one per NEET-UG sitting (1) + two NEET practice tests; questions embedded | 8 |
 | `install-bundle.json` | what the **in-app installer** ships: the same content grouped into 4 banks (`jee-main-pyq-2025`, `jee-main-pyq-2026`, `neet-ug-pyq`, `neet-ug-practice`); bundled into the server by esbuild via `src/server/questionBanks.ts` | 4 banks / 8 tests / 714 questions |
+| `supabase/seed_pyq-neet-ug-2024-05-05-main.sql` | **one-paper paste** (385 KB): just the NEET-UG 2024 sitting, for owners who do not want to push the full 1.6 MB seed through the Supabase SQL editor. Same rows, same `ON CONFLICT` behaviour | 1 test / 200 questions |
 | `supabase/seed_question_banks.sql` | `INSERT … ON CONFLICT DO UPDATE` for the `tests` and `questions` tables (snake_case columns) – manual fallback | 8 tests / 714 questions |
 | `manifest.json` | counts, licences, per-paper exclusions and corrections | – |
 | `sources/` | inputs: hand-written 2025 solution/correction patches, the original NEET set, and imported NEET-UG papers (`neet_pyq_*.json` + `*_patches.json`) | – |
