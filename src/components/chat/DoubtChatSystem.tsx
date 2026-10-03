@@ -9,6 +9,7 @@ import { MediaLightboxModal } from './MediaLightboxModal';
 import { refreshUploadUrl, uploadChatFile, validateUploadFile } from '../../services/uploadService';
 import { PLACEHOLDER_IMAGE } from '../../lib/remoteImageFallback';
 import { displayError } from '../../lib/userFacingError';
+import { chatAttachmentFileKind } from '../../lib/chatAttachmentFiles';
 import { AddClassmateModal } from './AddClassmateModal';
 import { AddTeacherModal } from './AddTeacherModal';
 import { AddParentModal } from './AddParentModal';
@@ -767,11 +768,16 @@ export const DoubtChatSystem: React.FC = () => {
         setIsVoiceRecording(false);
         setRecordingSeconds(0);
 
-        let mediaUrl = '';
-        if (blob.size > 0) {
-          const file = new File([blob], 'voice_note.webm', { type: blob.type || 'audio/webm' });
-          const up = await uploadChatFile(file);
-          if (up && up.url) mediaUrl = up.url;
+        if (!blob.size) {
+          setMicError('No audio was captured. Please record again before sending.');
+          return;
+        }
+
+        const file = new File([blob], 'voice_note.webm', { type: blob.type || 'audio/webm' });
+        const up = await uploadChatFile(file);
+        if (!up.ok || !up.url) {
+          setMicError(displayError(up.error, 'Voice note could not be uploaded. Please record again.'));
+          return;
         }
 
         const audioAttachment: ChatAttachment = {
@@ -779,8 +785,8 @@ export const DoubtChatSystem: React.FC = () => {
           type: 'audio',
           title: 'Voice Note Explanation',
           duration,
-          mediaUrl: mediaUrl || undefined,
-          fileSize: blob.size ? formatBytes(blob.size) : undefined,
+          mediaUrl: up.url,
+          fileSize: formatBytes(blob.size),
         };
 
         sendMessage(
@@ -793,6 +799,7 @@ export const DoubtChatSystem: React.FC = () => {
         console.warn('[voice] send failed:', err);
         setIsVoiceRecording(false);
         setRecordingSeconds(0);
+        setMicError(displayError((err as Error)?.message, 'Voice note could not be sent. Please record again.'));
       }
     };
     recorder.stop();
@@ -803,6 +810,13 @@ export const DoubtChatSystem: React.FC = () => {
     setIsUploadingAttachment(true);
     let attachments: ChatAttachment[] = [];
     let messageText = inputText.trim();
+
+    const fileKind = selectedFile ? chatAttachmentFileKind(selectedFile) : null;
+    if (selectedFile && fileKind !== selectedAttachType) {
+      setIsUploadingAttachment(false);
+      setFileError('That file does not match the selected attachment. Choose a matching image, video clip or PDF.');
+      return;
+    }
 
     // Real file selected by the user? Upload it (Supabase Storage, or local
     // object URL fallback) and use the real name/size/url — no fake placeholders.
@@ -818,18 +832,14 @@ export const DoubtChatSystem: React.FC = () => {
     const realUrl = uploaded?.url || '';
     const realName = selectedFile?.name || '';
     const realSize = selectedFile ? formatBytes(selectedFile.size) : '';
-    // Derive the true attachment type from the file when one is chosen, so a
-    // mismatched mime can't mislabel an image as a PDF etc.
-    const effectiveType = selectedFile
-      ? (selectedFile.type.startsWith('image/') ? 'image'
-        : selectedFile.type.startsWith('video/') ? 'video'
-        : 'file')
-      : selectedAttachType;
+    // Use the selected file's verified category; mismatched picker selections
+    // are rejected above so a PDF can never be sent as an image or video.
+    const effectiveType = selectedFile ? fileKind! : selectedAttachType;
 
-    if (effectiveType === 'image' || selectedAttachType === 'image') {
+    if (effectiveType === 'image') {
       if (!realUrl && !customMediaUrl) {
         setIsUploadingAttachment(false);
-        setFileError('Attach a photo or paste an image link first — nothing to send yet.');
+        setFileError('Attach a photo file first — nothing to send yet.');
         return;
       }
       const imgUrl = realUrl || customMediaUrl;
@@ -843,10 +853,10 @@ export const DoubtChatSystem: React.FC = () => {
         fileSize: realSize || undefined,
       });
       if (!messageText) messageText = '📷 Shared diagram for discussion';
-    } else if (effectiveType === 'video' || selectedAttachType === 'video') {
+    } else if (effectiveType === 'video') {
       if (!realUrl && !customMediaUrl) {
         setIsUploadingAttachment(false);
-        setFileError('Attach a video file or paste a video link first — nothing to send yet.');
+        setFileError('Attach a video file first — nothing to send yet.');
         return;
       }
       const vidUrl = realUrl || customMediaUrl;
@@ -861,7 +871,7 @@ export const DoubtChatSystem: React.FC = () => {
         fileSize: realSize || undefined,
       });
       if (!messageText) messageText = '🎥 Attached video explanation clip';
-    } else if (effectiveType === 'file' || selectedAttachType === 'file') {
+    } else if (effectiveType === 'file') {
       if (!selectedFile || !realUrl) {
         setIsUploadingAttachment(false);
         setFileError('Choose a document file first — nothing to send yet.');
@@ -875,7 +885,7 @@ export const DoubtChatSystem: React.FC = () => {
         fileSize: realSize || undefined,
       });
       if (!messageText) messageText = `📄 Shared document: ${realName || customTitle || 'Shared document'}`;
-    } else if (selectedAttachType === 'formula') {
+    } else if (effectiveType === 'formula') {
       if (!(customContent || '').trim()) {
         setIsUploadingAttachment(false);
         setFileError('Type the equation first — nothing to send yet.');
@@ -888,7 +898,7 @@ export const DoubtChatSystem: React.FC = () => {
         content: (customContent || '').trim(),
       });
       if (!messageText) messageText = `📐 Shared equation: ${(customTitle || '').trim() || 'Shared equation'}`;
-    } else if (selectedAttachType === 'question') {
+    } else if (effectiveType === 'question') {
       const q = questions.find((item) => item.id === selectedQuestionId) || questions[0];
       // F6: fresh accounts have an empty bank — without this the reference was
       // silently dropped (or, with no typed text, a BLANK bubble was posted).
@@ -2558,7 +2568,14 @@ export const DoubtChatSystem: React.FC = () => {
                     fullWidth
                     wrap
                     aria-pressed={isSel}
-                    onClick={() => setSelectedAttachType(item.type)}
+                    onClick={() => {
+                      if (selectedAttachType !== item.type) {
+                        setSelectedFile(null);
+                        setFileError('');
+                        if (fileInputRef.current) fileInputRef.current.value = '';
+                      }
+                      setSelectedAttachType(item.type);
+                    }}
                     className="flex-col gap-1.5 px-2"
                   >
                     <span className={`w-8 h-8 rounded-xl flex items-center justify-center ${item.color}`}>
@@ -2623,7 +2640,7 @@ export const DoubtChatSystem: React.FC = () => {
                     onChange={(e) => setCustomTitle(e.target.value)}
                     className="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-xl text-white placeholder-slate-500"
                   />
-                  {renderFilePicker('.pdf,.doc,.docx,.txt,.ppt,.pptx', 'a document')}
+                  {renderFilePicker('.pdf,application/pdf', 'a PDF document')}
                 </div>
               </div>
             )}
