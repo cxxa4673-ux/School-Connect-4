@@ -45,11 +45,29 @@ ALTER TABLE public.syllabus_chapters
 -- Backfill: a row authored with a single `target_exam` also belongs to that
 -- exam as a list entry, so the new class+exam filter finds the existing rows
 -- instead of showing "no chapters" for content that is clearly there.
-UPDATE public.syllabus_chapters
-   SET exams = jsonb_build_array(target_exam)
- WHERE (exams IS NULL OR exams = '[]'::jsonb)
-   AND target_exam IS NOT NULL
-   AND btrim(target_exam) <> '';
+--
+-- GUARDED: `target_exam` is created by 20261003090000, which applies AFTER
+-- this file in the documented order (and after it in filename order too). On
+-- a project that upgrades by migrations this UPDATE would otherwise die with
+-- `column "target_exam" does not exist` — verified by check-sql-applies —
+-- so it only runs where the column actually exists. Nothing is lost by
+-- skipping: without the column there is no single-exam data to backfill from.
+DO $$
+BEGIN
+  IF EXISTS (
+    SELECT 1 FROM information_schema.columns
+     WHERE table_schema = 'public'
+       AND table_name   = 'syllabus_chapters'
+       AND column_name  = 'target_exam'
+  ) THEN
+    UPDATE public.syllabus_chapters
+       SET exams = jsonb_build_array(target_exam)
+     WHERE (exams IS NULL OR exams = '[]'::jsonb)
+       AND target_exam IS NOT NULL
+       AND btrim(target_exam) <> '';
+  END IF;
+END;
+$$;
 
 -- Same column on the master catalog introduced by 046 — the studio writes one
 -- shape, whichever table the deployment uses.

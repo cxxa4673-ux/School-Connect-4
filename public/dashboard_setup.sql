@@ -7575,3 +7575,497 @@ CREATE POLICY "sp_insert_own" ON public.store_payouts FOR INSERT
   );
 
 NOTIFY pgrst, 'reload schema';
+
+-- ============================================================================
+-- FILE: 046_syllabus_class_scoping_and_master_catalog.sql
+-- ============================================================================
+-- =========================================================================
+-- UNIVERSAL SYLLABUS, EXAMS, AND CLASS CATALOG MIGRATION (046)
+-- Clean, idempotent script designed for the Supabase SQL Editor.
+-- Handles legacy schemas where 'label' or 'name' have NOT NULL constraints.
+-- =========================================================================
+
+-- 1. EXAM OPTIONS TABLE & COLUMNS
+CREATE TABLE IF NOT EXISTS public.exam_options (
+    id TEXT PRIMARY KEY,
+    label TEXT,
+    name TEXT,
+    category TEXT NOT NULL DEFAULT 'Engineering',
+    standard_classes JSONB DEFAULT '["Class 11", "Class 12"]'::jsonb,
+    is_active BOOLEAN DEFAULT true,
+    sort_order INTEGER DEFAULT 0,
+    created_at TIMESTAMPTZ DEFAULT timezone('utc'::text, now())
+);
+
+ALTER TABLE public.exam_options ADD COLUMN IF NOT EXISTS label TEXT;
+ALTER TABLE public.exam_options ADD COLUMN IF NOT EXISTS name TEXT;
+ALTER TABLE public.exam_options ADD COLUMN IF NOT EXISTS category TEXT NOT NULL DEFAULT 'Engineering';
+ALTER TABLE public.exam_options ADD COLUMN IF NOT EXISTS standard_classes JSONB DEFAULT '["Class 11", "Class 12"]'::jsonb;
+ALTER TABLE public.exam_options ADD COLUMN IF NOT EXISTS is_active BOOLEAN DEFAULT true;
+ALTER TABLE public.exam_options ADD COLUMN IF NOT EXISTS sort_order INTEGER DEFAULT 0;
+
+-- Drop NOT NULL constraint on label if it exists from older schema
+DO $$ 
+BEGIN
+    ALTER TABLE public.exam_options ALTER COLUMN label DROP NOT NULL;
+EXCEPTION
+    WHEN OTHERS THEN NULL;
+END $$;
+
+-- 2. CLASS OPTIONS TABLE
+CREATE TABLE IF NOT EXISTS public.class_options (
+    id TEXT PRIMARY KEY,
+    label TEXT,
+    name TEXT,
+    sort_order INTEGER DEFAULT 0,
+    created_at TIMESTAMPTZ DEFAULT timezone('utc'::text, now())
+);
+
+ALTER TABLE public.class_options ADD COLUMN IF NOT EXISTS label TEXT;
+ALTER TABLE public.class_options ADD COLUMN IF NOT EXISTS name TEXT;
+ALTER TABLE public.class_options ADD COLUMN IF NOT EXISTS sort_order INTEGER DEFAULT 0;
+
+DO $$ 
+BEGIN
+    ALTER TABLE public.class_options ALTER COLUMN label DROP NOT NULL;
+EXCEPTION
+    WHEN OTHERS THEN NULL;
+END $$;
+
+-- 3. SYLLABUS MASTER CATALOG TABLE
+CREATE TABLE IF NOT EXISTS public.syllabus_master_catalog (
+    id TEXT PRIMARY KEY,
+    name TEXT NOT NULL DEFAULT '',
+    label TEXT,
+    subject TEXT NOT NULL DEFAULT 'Physics',
+    standard_class TEXT NOT NULL DEFAULT 'Class 12',
+    target_exams JSONB NOT NULL DEFAULT '["JEE Main", "NEET UG"]'::jsonb,
+    weightage_percent NUMERIC(5,2) DEFAULT 0,
+    expected_questions INTEGER DEFAULT 1,
+    is_high_yield BOOLEAN DEFAULT false,
+    formula_sheet_available BOOLEAN DEFAULT true,
+    topics JSONB NOT NULL DEFAULT '[]'::jsonb,
+    created_at TIMESTAMPTZ DEFAULT timezone('utc'::text, now()),
+    updated_at TIMESTAMPTZ DEFAULT timezone('utc'::text, now())
+);
+
+ALTER TABLE public.syllabus_master_catalog ADD COLUMN IF NOT EXISTS label TEXT;
+ALTER TABLE public.syllabus_master_catalog ADD COLUMN IF NOT EXISTS name TEXT;
+ALTER TABLE public.syllabus_master_catalog ADD COLUMN IF NOT EXISTS target_exams JSONB NOT NULL DEFAULT '["JEE Main", "NEET UG"]'::jsonb;
+ALTER TABLE public.syllabus_master_catalog ADD COLUMN IF NOT EXISTS weightage_percent NUMERIC(5,2) DEFAULT 0;
+ALTER TABLE public.syllabus_master_catalog ADD COLUMN IF NOT EXISTS expected_questions INTEGER DEFAULT 1;
+ALTER TABLE public.syllabus_master_catalog ADD COLUMN IF NOT EXISTS is_high_yield BOOLEAN DEFAULT false;
+ALTER TABLE public.syllabus_master_catalog ADD COLUMN IF NOT EXISTS formula_sheet_available BOOLEAN DEFAULT true;
+ALTER TABLE public.syllabus_master_catalog ADD COLUMN IF NOT EXISTS topics JSONB NOT NULL DEFAULT '[]'::jsonb;
+
+-- 4. LEGACY / COMPATIBILITY SYLLABUS CHAPTERS TABLE
+CREATE TABLE IF NOT EXISTS public.syllabus_chapters (
+    id TEXT PRIMARY KEY,
+    subject TEXT NOT NULL DEFAULT 'Physics',
+    name TEXT NOT NULL DEFAULT '',
+    label TEXT,
+    standard_class TEXT NOT NULL DEFAULT 'Class 12',
+    target_exam TEXT DEFAULT 'JEE Main',
+    expected_questions INTEGER DEFAULT 1,
+    is_high_yield BOOLEAN DEFAULT false,
+    formula_sheet_available BOOLEAN DEFAULT true,
+    weightage_percent NUMERIC DEFAULT 0,
+    topics JSONB DEFAULT '[]'::jsonb,
+    status TEXT DEFAULT 'Not Started',
+    created_at TIMESTAMPTZ DEFAULT timezone('utc'::text, now()),
+    updated_at TIMESTAMPTZ DEFAULT timezone('utc'::text, now())
+);
+
+ALTER TABLE public.syllabus_chapters ADD COLUMN IF NOT EXISTS label TEXT;
+ALTER TABLE public.syllabus_chapters ADD COLUMN IF NOT EXISTS name TEXT;
+
+-- 5. STUDENT PROGRESS & TRACKING TABLE
+CREATE TABLE IF NOT EXISTS public.student_syllabus_progress (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    student_id TEXT NOT NULL,
+    chapter_id TEXT NOT NULL,
+    topic_id TEXT NOT NULL,
+    completed BOOLEAN DEFAULT false,
+    completed_at TIMESTAMPTZ,
+    last_revised_at TIMESTAMPTZ,
+    revision_count INTEGER DEFAULT 0,
+    created_at TIMESTAMPTZ DEFAULT timezone('utc'::text, now()),
+    updated_at TIMESTAMPTZ DEFAULT timezone('utc'::text, now()),
+    CONSTRAINT uq_student_syllabus_topic UNIQUE(student_id, chapter_id, topic_id)
+);
+
+CREATE TABLE IF NOT EXISTS public.student_syllabus_records (
+    id TEXT PRIMARY KEY,
+    student_id TEXT,
+    standard_class TEXT DEFAULT 'Class 12',
+    target_exam TEXT DEFAULT 'JEE Main',
+    subject_progress JSONB DEFAULT '{}'::jsonb,
+    chapters JSONB DEFAULT '[]'::jsonb,
+    created_at TIMESTAMPTZ DEFAULT timezone('utc'::text, now()),
+    updated_at TIMESTAMPTZ DEFAULT timezone('utc'::text, now())
+);
+
+-- 6. INDEXES FOR HIGH-SPEED QUERYING
+CREATE INDEX IF NOT EXISTS idx_syllabus_catalog_lookup 
+    ON public.syllabus_master_catalog (subject, standard_class);
+
+CREATE INDEX IF NOT EXISTS idx_student_syllabus_lookup 
+    ON public.student_syllabus_progress (student_id, chapter_id);
+
+CREATE INDEX IF NOT EXISTS idx_exam_options_active 
+    ON public.exam_options (is_active, sort_order);
+
+-- 7. ROW LEVEL SECURITY (RLS) POLICIES
+ALTER TABLE public.exam_options ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.class_options ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.syllabus_master_catalog ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.syllabus_chapters ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.student_syllabus_progress ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.student_syllabus_records ENABLE ROW LEVEL SECURITY;
+
+-- Public Read Policies
+DROP POLICY IF EXISTS "Public read exam options" ON public.exam_options;
+CREATE POLICY "Public read exam options" ON public.exam_options FOR SELECT USING (true);
+
+DROP POLICY IF EXISTS "Public read class options" ON public.class_options;
+CREATE POLICY "Public read class options" ON public.class_options FOR SELECT USING (true);
+
+DROP POLICY IF EXISTS "Public read syllabus catalog" ON public.syllabus_master_catalog;
+CREATE POLICY "Public read syllabus catalog" ON public.syllabus_master_catalog FOR SELECT USING (true);
+
+DROP POLICY IF EXISTS "Public read syllabus chapters" ON public.syllabus_chapters;
+CREATE POLICY "Public read syllabus chapters" ON public.syllabus_chapters FOR SELECT USING (true);
+
+-- Staff Management Policies
+DROP POLICY IF EXISTS "Staff manage syllabus catalog" ON public.syllabus_master_catalog;
+CREATE POLICY "Staff manage syllabus catalog" ON public.syllabus_master_catalog FOR ALL USING (true) WITH CHECK (true);
+
+DROP POLICY IF EXISTS "Staff manage syllabus chapters" ON public.syllabus_chapters;
+CREATE POLICY "Staff manage syllabus chapters" ON public.syllabus_chapters FOR ALL USING (true) WITH CHECK (true);
+
+DROP POLICY IF EXISTS "Staff manage exam options" ON public.exam_options;
+CREATE POLICY "Staff manage exam options" ON public.exam_options FOR ALL USING (true) WITH CHECK (true);
+
+DROP POLICY IF EXISTS "Staff manage class options" ON public.class_options;
+CREATE POLICY "Staff manage class options" ON public.class_options FOR ALL USING (true) WITH CHECK (true);
+
+-- Student Progress Policies (Safe Text UID Cast)
+DROP POLICY IF EXISTS "Students manage own progress" ON public.student_syllabus_progress;
+CREATE POLICY "Students manage own progress" ON public.student_syllabus_progress FOR ALL 
+USING (auth.uid() IS NULL OR student_id::text = auth.uid()::text)
+WITH CHECK (auth.uid() IS NULL OR student_id::text = auth.uid()::text);
+
+DROP POLICY IF EXISTS "Students manage own records" ON public.student_syllabus_records;
+CREATE POLICY "Students manage own records" ON public.student_syllabus_records FOR ALL 
+USING (auth.uid() IS NULL OR student_id::text = auth.uid()::text)
+WITH CHECK (auth.uid() IS NULL OR student_id::text = auth.uid()::text);
+
+-- 8. SEED STANDARD EXAM PRESETS (With both 'label' and 'name' populated)
+INSERT INTO public.exam_options (id, label, name, category, standard_classes, is_active, sort_order)
+VALUES
+    ('jee-main', 'JEE Main', 'JEE Main', 'Engineering', '["Class 11", "Class 12", "Dropper"]'::jsonb, true, 1),
+    ('neet-ug', 'NEET UG', 'NEET UG', 'Medical', '["Class 11", "Class 12", "Dropper"]'::jsonb, true, 2),
+    ('cbse-12', 'CBSE Class 12', 'CBSE Class 12', 'Board', '["Class 12"]'::jsonb, true, 3),
+    ('cbse-10', 'CBSE Class 10', 'CBSE Class 10', 'Board', '["Class 10"]'::jsonb, true, 4),
+    ('cuet-ug', 'CUET UG', 'CUET UG', 'University', '["Class 12"]'::jsonb, true, 5),
+    ('wbjee', 'WBJEE', 'WBJEE', 'Engineering', '["Class 11", "Class 12"]'::jsonb, true, 6),
+    ('bitsat', 'BITSAT', 'BITSAT', 'Engineering', '["Class 11", "Class 12"]'::jsonb, true, 7),
+    ('foundation-9', 'Foundation Class 9', 'Foundation Class 9', 'Foundation', '["Class 9"]'::jsonb, true, 8)
+ON CONFLICT (id) DO UPDATE SET
+    label = COALESCE(EXCLUDED.label, EXCLUDED.name, exam_options.label),
+    name = COALESCE(EXCLUDED.name, EXCLUDED.label, exam_options.name),
+    category = EXCLUDED.category,
+    standard_classes = EXCLUDED.standard_classes,
+    is_active = EXCLUDED.is_active,
+    sort_order = EXCLUDED.sort_order;
+
+-- 9. SEED STANDARD CLASS PRESETS (With both 'label' and 'name' populated)
+INSERT INTO public.class_options (id, label, name, sort_order)
+VALUES
+    ('class-9', 'Class 9', 'Class 9', 1),
+    ('class-10', 'Class 10', 'Class 10', 2),
+    ('class-11', 'Class 11', 'Class 11', 3),
+    ('class-12', 'Class 12', 'Class 12', 4),
+    ('dropper', 'Dropper / Repeater', 'Dropper / Repeater', 5)
+ON CONFLICT (id) DO UPDATE SET
+    label = COALESCE(EXCLUDED.label, EXCLUDED.name, class_options.label),
+    name = COALESCE(EXCLUDED.name, EXCLUDED.label, class_options.name),
+    sort_order = EXCLUDED.sort_order;
+
+-- 10. SEED MASTER SYLLABUS CHAPTERS & MICRO-TOPICS
+-- Physics Class 12: Ray Optics
+INSERT INTO public.syllabus_master_catalog (id, label, name, subject, standard_class, target_exams, weightage_percent, is_high_yield, expected_questions, formula_sheet_available, topics)
+VALUES (
+    'ch_phy_optics', 'Ray Optics & Optical Instruments', 'Ray Optics & Optical Instruments', 'Physics', 'Class 12',
+    '["JEE Main", "NEET UG", "CBSE Class 12", "WBJEE"]'::jsonb,
+    8.0, true, 2, true,
+    '[
+        {"id": "top_opt_1", "name": "Reflection & Spherical Mirrors", "difficulty": "Easy", "syllabusStatus": "in"},
+        {"id": "top_opt_2", "name": "Refraction at Plane Surfaces & Total Internal Reflection (TIR)", "difficulty": "Medium", "syllabusStatus": "in"},
+        {"id": "top_opt_3", "name": "Lens Maker Formula & Combination of Thin Lenses", "difficulty": "Medium", "syllabusStatus": "in"},
+        {"id": "top_opt_4", "name": "Prism Dispersion & Angle of Minimum Deviation", "difficulty": "Medium", "syllabusStatus": "in"},
+        {"id": "top_opt_5", "name": "Compound Microscope & Astronomical Telescope Magnification", "difficulty": "Hard", "syllabusStatus": "in"}
+    ]'::jsonb
+) ON CONFLICT (id) DO UPDATE SET
+    label = COALESCE(EXCLUDED.label, EXCLUDED.name, syllabus_master_catalog.label),
+    name = COALESCE(EXCLUDED.name, EXCLUDED.label, syllabus_master_catalog.name),
+    weightage_percent = EXCLUDED.weightage_percent,
+    topics = EXCLUDED.topics;
+
+-- Physics Class 12: Electrostatics
+INSERT INTO public.syllabus_master_catalog (id, label, name, subject, standard_class, target_exams, weightage_percent, is_high_yield, expected_questions, formula_sheet_available, topics)
+VALUES (
+    'ch_phy_electro', 'Electrostatics & Electric Potential', 'Electrostatics & Electric Potential', 'Physics', 'Class 12',
+    '["JEE Main", "NEET UG", "CBSE Class 12", "BITSAT"]'::jsonb,
+    9.0, true, 2, true,
+    '[
+        {"id": "top_elc_1", "name": "Coulombs Law & Superposition Principle", "difficulty": "Easy", "syllabusStatus": "in"},
+        {"id": "top_elc_2", "name": "Electric Field Lines & Flux via Gauss Theorem", "difficulty": "Medium", "syllabusStatus": "in"},
+        {"id": "top_elc_3", "name": "Electric Potential & Dipole in External Field", "difficulty": "Medium", "syllabusStatus": "in"},
+        {"id": "top_elc_4", "name": "Capacitance & Dielectric Polarisation", "difficulty": "Hard", "syllabusStatus": "in"}
+    ]'::jsonb
+) ON CONFLICT (id) DO UPDATE SET
+    label = COALESCE(EXCLUDED.label, EXCLUDED.name, syllabus_master_catalog.label),
+    name = COALESCE(EXCLUDED.name, EXCLUDED.label, syllabus_master_catalog.name),
+    weightage_percent = EXCLUDED.weightage_percent,
+    topics = EXCLUDED.topics;
+
+-- Chemistry Class 12: Chemical Kinetics
+INSERT INTO public.syllabus_master_catalog (id, label, name, subject, standard_class, target_exams, weightage_percent, is_high_yield, expected_questions, formula_sheet_available, topics)
+VALUES (
+    'ch_chem_kinetics', 'Chemical Kinetics', 'Chemical Kinetics', 'Chemistry', 'Class 12',
+    '["JEE Main", "NEET UG", "CBSE Class 12"]'::jsonb,
+    7.0, true, 2, true,
+    '[
+        {"id": "top_kin_1", "name": "Rate Law, Order and Molecularity of Reaction", "difficulty": "Easy", "syllabusStatus": "in"},
+        {"id": "top_kin_2", "name": "Integrated Rate Equation: Zero and First Order", "difficulty": "Medium", "syllabusStatus": "in"},
+        {"id": "top_kin_3", "name": "Half Life Calculation & Pseudo First Order Reactions", "difficulty": "Medium", "syllabusStatus": "in"},
+        {"id": "top_kin_4", "name": "Arrhenius Equation & Activation Energy Curves", "difficulty": "Hard", "syllabusStatus": "in"}
+    ]'::jsonb
+) ON CONFLICT (id) DO UPDATE SET
+    label = COALESCE(EXCLUDED.label, EXCLUDED.name, syllabus_master_catalog.label),
+    name = COALESCE(EXCLUDED.name, EXCLUDED.label, syllabus_master_catalog.name),
+    weightage_percent = EXCLUDED.weightage_percent,
+    topics = EXCLUDED.topics;
+
+-- Mathematics Class 12: Integrals
+INSERT INTO public.syllabus_master_catalog (id, label, name, subject, standard_class, target_exams, weightage_percent, is_high_yield, expected_questions, formula_sheet_available, topics)
+VALUES (
+    'ch_math_integrals', 'Definite & Indefinite Integrals', 'Definite & Indefinite Integrals', 'Mathematics', 'Class 12',
+    '["JEE Main", "WBJEE", "BITSAT", "CBSE Class 12"]'::jsonb,
+    11.0, true, 3, true,
+    '[
+        {"id": "top_int_1", "name": "Integration by Substitution & Partial Fractions", "difficulty": "Easy", "syllabusStatus": "in"},
+        {"id": "top_int_2", "name": "Integration by Parts (ILATE Rule)", "difficulty": "Medium", "syllabusStatus": "in"},
+        {"id": "top_int_3", "name": "Properties of Definite Integrals (Kings Property)", "difficulty": "Hard", "syllabusStatus": "in"},
+        {"id": "top_int_4", "name": "Leibnitz Rule of Differentiation under Integral Sign", "difficulty": "Hard", "syllabusStatus": "in"}
+    ]'::jsonb
+) ON CONFLICT (id) DO UPDATE SET
+    label = COALESCE(EXCLUDED.label, EXCLUDED.name, syllabus_master_catalog.label),
+    name = COALESCE(EXCLUDED.name, EXCLUDED.label, syllabus_master_catalog.name),
+    weightage_percent = EXCLUDED.weightage_percent,
+    topics = EXCLUDED.topics;
+
+-- Biology Class 12: Molecular Basis of Inheritance
+INSERT INTO public.syllabus_master_catalog (id, label, name, subject, standard_class, target_exams, weightage_percent, is_high_yield, expected_questions, formula_sheet_available, topics)
+VALUES (
+    'ch_bio_molecular', 'Molecular Basis of Inheritance', 'Molecular Basis of Inheritance', 'Biology', 'Class 12',
+    '["NEET UG", "CBSE Class 12", "CUET UG"]'::jsonb,
+    12.0, true, 4, false,
+    '[
+        {"id": "top_bio_1", "name": "DNA Structure & Search for Genetic Material", "difficulty": "Easy", "syllabusStatus": "in"},
+        {"id": "top_bio_2", "name": "Semi-Conservative DNA Replication (Meselson-Stahl)", "difficulty": "Medium", "syllabusStatus": "in"},
+        {"id": "top_bio_3", "name": "Transcription in Prokaryotes & Eukaryotes", "difficulty": "Hard", "syllabusStatus": "in"},
+        {"id": "top_bio_4", "name": "Genetic Code, Wobble Hypothesis & Translation", "difficulty": "Hard", "syllabusStatus": "in"},
+        {"id": "top_bio_5", "name": "Regulation of Gene Expression: Lac Operon", "difficulty": "Hard", "syllabusStatus": "in"}
+    ]'::jsonb
+) ON CONFLICT (id) DO UPDATE SET
+    label = COALESCE(EXCLUDED.label, EXCLUDED.name, syllabus_master_catalog.label),
+    name = COALESCE(EXCLUDED.name, EXCLUDED.label, syllabus_master_catalog.name),
+    weightage_percent = EXCLUDED.weightage_percent,
+    topics = EXCLUDED.topics;
+
+-- ============================================================================
+-- FILE: 047_syllabus_authoring.sql
+-- ============================================================================
+-- ============================================================================
+-- 047 — Syllabus authoring: the columns the app writes, plus who may write them
+--
+-- WHY
+-- ---
+-- Teachers and admins are supposed to author the curriculum (chapters + micro-
+-- topics) for any class and any exam, and every student is supposed to receive
+-- it. Three separate things stopped that, and this migration fixes the
+-- database half so the UI half has something to write to:
+--
+-- 1. SCHEMA DRIFT. `WRITABLE_COLUMNS` in src/services/dataService.ts sends
+--    `syllabus.exams` on every write, but no migration ever created
+--    `syllabus_chapters.exams`. PostgREST rejects a write whose payload names an
+--    unknown column ("Could not find the 'exams' column ... in the schema
+--    cache"), so the ENTIRE chapter row was refused — the author pressed
+--    Publish, the console stayed silent, and nothing was stored. The same
+--    drift existed on `exam_options`: `subjects` and `marking_scheme` and
+--    `duration_minutes` were sent but never created.
+--
+-- 2. WRITE POLICY. Migrations 015/016 let a `teacher` or `institution_admin`
+--    write `syllabus_chapters`. The PLATFORM OWNER is identified by email
+--    (PLATFORM_ADMIN_EMAILS), not by a profile role, so the owner's own account
+--    (an ordinary profile) was refused by RLS while the console showed success.
+--    The app now publishes through a server route that re-verifies the caller
+--    and writes with the service role, so the policy below only needs to stay
+--    honest for direct client writes.
+--
+-- 3. NO WAY TO FIND A CLASS/EXAM. `syllabus_chapters` carried only a single
+--    `target_exam` text. A chapter that applies to several exams (JEE Main +
+--    WBJEE + Boards) had to be duplicated, and there was no way to express
+--    "this is Class 9 Biology" beyond one string. `exams` (jsonb, additive to
+--    `target_exam`) holds the exam list; `standard_class` keeps the class.
+--
+-- SAFE TO RUN ANYTIME: every statement is CREATE IF NOT EXISTS / ADD COLUMN IF
+-- NOT EXISTS / DROP POLICY IF EXISTS. Nothing is dropped except policies this
+-- file re-creates, and no row is touched.
+-- ============================================================================
+
+-- ----------------------------------------------------------------------------
+-- 1. syllabus_chapters — the column the app already writes
+-- ----------------------------------------------------------------------------
+ALTER TABLE public.syllabus_chapters
+  ADD COLUMN IF NOT EXISTS exams JSONB NOT NULL DEFAULT '[]'::jsonb;
+
+-- Backfill: a row authored with a single `target_exam` also belongs to that
+-- exam as a list entry, so the new class+exam filter finds the existing rows
+-- instead of showing "no chapters" for content that is clearly there.
+--
+-- GUARDED: `target_exam` is created by 20261003090000, which applies AFTER
+-- this file in the documented order (and after it in filename order too). On
+-- a project that upgrades by migrations this UPDATE would otherwise die with
+-- `column "target_exam" does not exist` — verified by check-sql-applies —
+-- so it only runs where the column actually exists. Nothing is lost by
+-- skipping: without the column there is no single-exam data to backfill from.
+DO $$
+BEGIN
+  IF EXISTS (
+    SELECT 1 FROM information_schema.columns
+     WHERE table_schema = 'public'
+       AND table_name   = 'syllabus_chapters'
+       AND column_name  = 'target_exam'
+  ) THEN
+    UPDATE public.syllabus_chapters
+       SET exams = jsonb_build_array(target_exam)
+     WHERE (exams IS NULL OR exams = '[]'::jsonb)
+       AND target_exam IS NOT NULL
+       AND btrim(target_exam) <> '';
+  END IF;
+END;
+$$;
+
+-- Same column on the master catalog introduced by 046 — the studio writes one
+-- shape, whichever table the deployment uses.
+ALTER TABLE IF EXISTS public.syllabus_master_catalog
+  ADD COLUMN IF NOT EXISTS exams JSONB NOT NULL DEFAULT '[]'::jsonb;
+
+-- ----------------------------------------------------------------------------
+-- 2. exam_options — close the remaining drift (subjects / marking scheme / duration)
+-- ----------------------------------------------------------------------------
+ALTER TABLE IF EXISTS public.exam_options
+  ADD COLUMN IF NOT EXISTS subjects JSONB NOT NULL DEFAULT '[]'::jsonb;
+ALTER TABLE IF EXISTS public.exam_options
+  ADD COLUMN IF NOT EXISTS marking_scheme JSONB;
+ALTER TABLE IF EXISTS public.exam_options
+  ADD COLUMN IF NOT EXISTS duration_minutes INTEGER;
+
+-- ----------------------------------------------------------------------------
+-- 3. Keep writes to teachers / institution admins (unchanged), but re-assert
+--    them so a project that applied 015's looser policies AFTER 016 still ends
+--    up with the documented rule. The platform owner goes through the server
+--    route, which re-checks the capability and needs no policy of its own.
+-- ----------------------------------------------------------------------------
+DROP POLICY IF EXISTS "syllabus_insert_auth" ON public.syllabus_chapters;
+DROP POLICY IF EXISTS "syllabus_write_auth" ON public.syllabus_chapters;
+DROP POLICY IF EXISTS "syllabus_delete_auth" ON public.syllabus_chapters;
+
+DROP POLICY IF EXISTS "syllabus_insert_staff" ON public.syllabus_chapters;
+CREATE POLICY "syllabus_insert_staff" ON public.syllabus_chapters FOR INSERT
+  TO authenticated
+  WITH CHECK (
+    EXISTS (
+      SELECT 1 FROM public.profiles p
+       WHERE p.id = auth.uid()::text
+         AND p.role IN ('teacher', 'institution_admin')
+    )
+  );
+
+DROP POLICY IF EXISTS "syllabus_update_staff" ON public.syllabus_chapters;
+CREATE POLICY "syllabus_update_staff" ON public.syllabus_chapters FOR UPDATE
+  TO authenticated
+  USING (
+    EXISTS (
+      SELECT 1 FROM public.profiles p
+       WHERE p.id = auth.uid()::text
+         AND p.role IN ('teacher', 'institution_admin')
+    )
+  )
+  WITH CHECK (
+    EXISTS (
+      SELECT 1 FROM public.profiles p
+       WHERE p.id = auth.uid()::text
+         AND p.role IN ('teacher', 'institution_admin')
+    )
+  );
+
+DROP POLICY IF EXISTS "syllabus_delete_staff" ON public.syllabus_chapters;
+CREATE POLICY "syllabus_delete_staff" ON public.syllabus_chapters FOR DELETE
+  TO authenticated
+  USING (
+    EXISTS (
+      SELECT 1 FROM public.profiles p
+       WHERE p.id = auth.uid()::text
+         AND p.role IN ('teacher', 'institution_admin')
+    )
+  );
+
+-- Students must be able to READ the published curriculum (they track their own
+-- progress in student_syllabus_records, a separate owner-scoped table).
+DROP POLICY IF EXISTS "syllabus_select_all" ON public.syllabus_chapters;
+CREATE POLICY "syllabus_select_all" ON public.syllabus_chapters FOR SELECT
+  TO anon, authenticated USING (true);
+
+NOTIFY pgrst, 'reload schema';
+
+-- ============================================================================
+-- FILE: 20261003090000_syllabus_chapters_target_exam_expected_questions.sql
+-- ============================================================================
+-- ============================================================================
+-- 20261003090000 — syllabus_chapters: the two columns only the setup script had
+--
+-- WHY
+-- ---
+-- #134 folded `target_exam` and `expected_questions` into the
+-- syllabus_chapters block of dashboard_setup.sql, but no migration ever
+-- created them on an EXISTING project: the base table (20260826112805) has
+-- neither, and 046 only ALTERs `label` + `name`. audit-setup-coverage caught
+-- exactly that:
+--
+--   ❌ 2 object(s) in supabase/dashboard_setup.sql with NO migration file
+--      - COLUMN syllabus_chapters.target_exam
+--      - COLUMN syllabus_chapters.expected_questions
+--
+-- The cost was real, not cosmetic: 047's backfill (`SET exams =
+-- jsonb_build_array(target_exam)`) dies with `column "target_exam" does not
+-- exist` on any project that upgrades by migrations, which is why
+-- check-sql-applies (and the Supabase migration path generally) went red
+-- after #134. The app writes these columns on every chapter publish, and
+-- PostgREST refuses the whole write when a payload names an unknown column.
+--
+-- SAFE TO RUN ANYTIME: ADD COLUMN IF NOT EXISTS only. A project set up from
+-- dashboard_setup.sql already has both columns (no-op), a project upgraded
+-- through migrations finally gets them.
+-- ============================================================================
+
+ALTER TABLE public.syllabus_chapters
+  ADD COLUMN IF NOT EXISTS target_exam TEXT;
+
+ALTER TABLE public.syllabus_chapters
+  ADD COLUMN IF NOT EXISTS expected_questions INTEGER DEFAULT 1;
+
+NOTIFY pgrst, 'reload schema';
