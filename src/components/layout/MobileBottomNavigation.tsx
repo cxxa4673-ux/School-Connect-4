@@ -76,9 +76,6 @@ export const MobileBottomNavigation: React.FC = () => {
           ) : (
             <LayoutDashboard className="w-5 h-5" />
           )}
-          {isHomeActive && (
-            <span className="absolute -bottom-1 w-1.5 h-1.5 rounded-full bg-cyan-400 shadow-sm shadow-cyan-400 animate-pulse" />
-          )}
         </div>
         <span className="text-xs tracking-tight mt-1">
           {currentUser.role === 'parent' ? 'Child' : currentUser.role === 'teacher' ? 'Faculty' : currentUser.role === 'institution_admin' ? 'Campus' : 'Home'}
@@ -100,9 +97,6 @@ export const MobileBottomNavigation: React.FC = () => {
       >
         <div className="relative flex items-center justify-center">
           <BookOpen className="w-5 h-5" />
-          {isStudyActive && (
-            <span className="absolute -bottom-1 w-1.5 h-1.5 rounded-full bg-cyan-400 shadow-sm shadow-cyan-400 animate-pulse" />
-          )}
         </div>
         <span className="text-xs tracking-tight mt-1">
           {currentUser.role === 'student' ? 'Study' : currentUser.role === 'institution_admin' ? 'Tests' : 'Syllabus'}
@@ -123,8 +117,8 @@ export const MobileBottomNavigation: React.FC = () => {
         aria-label="Open Connect AI Mentor"
       >
         {/* Glow Ring */}
-        <div className="w-12 h-12 rounded-full bg-gradient-to-tr from-teal-500 via-cyan-500 to-blue-600 flex items-center justify-center text-white shadow-lg shadow-cyan-500/40 ring-4 ring-slate-950 group-hover:scale-105 transition-all duration-200 border border-white/40">
-          <Sparkles className="w-6 h-6 animate-pulse text-amber-300" />
+        <div className="w-12 h-12 rounded-full bg-gradient-to-tr from-teal-500 via-cyan-500 to-blue-600 flex items-center justify-center text-white shadow-md shadow-cyan-500/25 ring-2 ring-slate-950 group-hover:scale-105 transition-all duration-200 border border-white/40">
+          <Sparkles className="w-6 h-6 text-amber-300" />
         </div>
         <span className="mt-0.5 text-xs font-bold tracking-tight text-cyan-300">
           AI
@@ -143,9 +137,6 @@ export const MobileBottomNavigation: React.FC = () => {
       >
         <div className="relative flex items-center justify-center">
           <MessageCircle className="w-5 h-5" />
-          {isChatActive && (
-            <span className="absolute -bottom-1 w-1.5 h-1.5 rounded-full bg-cyan-400 shadow-sm shadow-cyan-400 animate-pulse" />
-          )}
         </div>
         <span className="text-xs tracking-tight mt-1">Chat</span>
       </Button>
@@ -168,9 +159,6 @@ export const MobileBottomNavigation: React.FC = () => {
         >
           <div className="relative flex items-center justify-center">
             <Library className="w-5 h-5" />
-            {isLibraryActive && (
-              <span className="absolute -bottom-1 w-1.5 h-1.5 rounded-full bg-cyan-400 shadow-sm shadow-cyan-400 animate-pulse" />
-            )}
           </div>
           <span className="text-xs tracking-tight mt-1">Library</span>
         </Button>

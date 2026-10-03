@@ -530,6 +530,24 @@ button:not([data-glyph-cell]):not([data-structural])[class*="border-slate-"] {
     min-height: 2.75rem;
   }
 
+  /* Long Hindi/English labels and generated IDs must stay inside cards rather
+     than pushing a grid/flex row wider than the phone. Buttons may grow to a
+     second line; icon-only glyphs and data visualisation cells are exempt. */
+  button:not([data-glyph-cell]):not([data-structural]) {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  :is(h1, h2, h3, p, label, dd, [role="status"], [role="alert"]) {
+    overflow-wrap: anywhere;
+  }
+  :is(input, select, textarea) {
+    max-width: 100%;
+    min-width: 0;
+  }
+  [class*="grid-cols-"] > * {
+    min-width: 0;
+  }
+
   .text-xs,
   .text-\[9px\],
   .text-\[10px\],

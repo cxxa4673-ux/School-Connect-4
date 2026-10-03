@@ -418,7 +418,7 @@ export const StudentDashboard: React.FC = () => {
   return (
     // ✨ Animation: page load — fade in + slide up (0.5s)
     <PageLoadFade>
-    <div className="space-y-4 max-w-7xl mx-auto pb-8">
+    <div className="space-y-3 sm:space-y-4 max-w-7xl mx-auto pb-8">
       {/* Aaj ka test — the student's next classroom test, top of dashboard */}
       {currentUser.role === 'student' && currentUser.institutionId && (() => {
         const mine = tests.filter(
@@ -558,7 +558,7 @@ export const StudentDashboard: React.FC = () => {
           </Button>
           {/* WhatsApp share progress */}
           <Button
-            variant="success"
+            variant="secondary"
             onClick={() =>
               shareToWhatsApp({
                 type: 'progress',

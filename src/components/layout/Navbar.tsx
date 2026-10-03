@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { useApp } from '../../context/AppContext';
+import { useApp, type AppView } from '../../context/AppContext';
 import { canSwitchRoles } from '../../lib/config';
 import { isDemoUser } from '../../lib/userScope';
 import { daysUntilExam, nextExamDate } from '../../lib/examSchedule';
@@ -29,6 +29,51 @@ import { motion, AnimatePresence } from 'motion/react';
 import { navbarSlideDuration } from '../ui/animations';
 import { Button } from '../ui/Button';
 import { useTheme } from '../../context/ThemeContext';
+
+/** Short, contextual labels for the compact signed-in mobile header. */
+const MOBILE_VIEW_TITLES: Partial<Record<AppView, string>> = {
+  dashboard: 'Dashboard',
+  study: 'Study',
+  revise: 'Revision',
+  ncert: 'Library',
+  pyq: 'PYQ Explorer',
+  'test-series': 'Tests',
+  'cbt-engine': 'Live Test',
+  'cbt-live': 'Live Test',
+  'test-result': 'Test Result',
+  syllabus: 'Syllabus',
+  'doubt-chat': 'Chat',
+  chat: 'Chat',
+  history: 'History',
+  bookmarks: 'Bookmarks',
+  'daily-goals': 'Daily Goals',
+  'ai-tools': 'AI Tools',
+  'mind-maps': 'Mind Maps',
+  analytics: 'Analytics',
+  friends: 'Friends',
+  'study-groups': 'Study Groups',
+  forum: 'Forum',
+  'book-store': 'Book Store',
+  'seller-panel': 'Seller Panel',
+  'parent-mirror': 'Child Overview',
+  'parent-reports': 'Reports',
+  'parent-link': 'Linked Children',
+  'parent-tests': 'Tests',
+  'teacher-portal': 'Faculty Desk',
+  'teacher-batches': 'Batches',
+  'teacher-doubts': 'Student Doubts',
+  'institution-portal': 'Campus',
+  'institution-batches': 'Batches',
+  'institution-students': 'Students',
+  'institution-faculty': 'Faculty',
+  'institution-tests': 'Tests',
+  'institution-settings': 'Settings',
+  'admin-console': 'Admin Console',
+  contact: 'Support',
+  privacy: 'Privacy',
+  tos: 'Terms',
+  refund: 'Refunds',
+};
 
 export const Navbar: React.FC = () => {
   const { theme, toggleTheme } = useTheme();
@@ -202,9 +247,11 @@ export const Navbar: React.FC = () => {
       transition={{ duration: navbarSlideDuration, ease: [0.22, 1, 0.36, 1] }}
       className="safe-area-pt sticky top-0 z-40 shrink-0 bg-slate-900 border-b border-slate-800 text-slate-100 shadow-md"
     >
-      <div className="max-w-7xl mx-auto px-2 min-[390px]:px-3 sm:px-4 lg:px-6 h-14 flex items-center justify-between gap-1.5 sm:gap-2">
-        {/* Brand & 3-Line Menu Toggle */}
-        <div className="flex items-center gap-2.5 sm:gap-3">
+      <div className="relative max-w-7xl mx-auto px-2 sm:px-4 lg:px-6 h-[52px] md:h-14 flex items-center justify-between gap-1.5 sm:gap-2">
+        {/* On phones the brand lockup is redundant after sign-in. Keep the
+            navigation trigger, show the current location in the visual centre,
+            and reserve the right edge for the account avatar. */}
+        <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
           {/* 3-Line Hamburger Menu Button */}
           <Button
             id="sidebar-hamburger-toggle-button"
@@ -228,7 +275,7 @@ export const Navbar: React.FC = () => {
             variant="ghost"
             align="left"
             onClick={handleLogoClick}
-            className="group gap-2.5 tracking-tight"
+            className="hidden md:inline-flex group gap-2.5 tracking-tight"
             title={getRoleHomeTitle()}
             aria-label={getRoleHomeTitle()}
           >
@@ -416,12 +463,16 @@ export const Navbar: React.FC = () => {
           )}
         </div>
 
+        <div className="pointer-events-none absolute left-1/2 top-1/2 w-[46vw] -translate-x-1/2 -translate-y-1/2 truncate text-center text-sm font-bold text-slate-100 md:hidden" aria-live="polite">
+          {MOBILE_VIEW_TITLES[currentView] || 'School-Connect'}
+        </div>
+
         {/* Right: Unique School-Connect ID, AI Assistant, Role Switcher, Profile.
             Audit #13: five controls sat in one row with 8px between them, so a
             mis-tap could land on your profile (or sign out) instead of the ID
             pill. 12px + the components' own min-h-9 keeps the strip tight but
             separates the targets. */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-1.5 md:gap-3">
           {/* Unique School-Connect ID Pill */}
           {/* ✨ Animation: spring ID pill button (hover 1.05 / tap 0.95, stiffness 400) */}
           {/* All right-cluster controls share the same h-9 + rounded-lg metric so
@@ -429,7 +480,7 @@ export const Navbar: React.FC = () => {
           <Button
             variant="secondary"
             onClick={copyConnectId}
-            className="hidden sm:inline-flex"
+            className="hidden md:inline-flex"
             title="Click to copy your unique School-Connect ID for Parents or Institutions"
           >
             <span className="text-xs text-slate-400 font-mono">ID:</span>
@@ -466,7 +517,7 @@ export const Navbar: React.FC = () => {
             title={
               theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'
             }
-            className="relative overflow-hidden"
+            className="hidden md:inline-flex relative overflow-hidden"
           >
             <AnimatePresence mode="wait" initial={false}>
               {theme === 'dark' ? (
