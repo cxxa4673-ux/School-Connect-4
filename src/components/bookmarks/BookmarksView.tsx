@@ -325,6 +325,8 @@ export const BookmarksView: React.FC = () => {
           {filtered.map(({ id: bookmarkId, question: q, note, tag, savedAt }) => {
             const isExp = showSolution[q.id];
             const isMarked = Boolean(checked[bookmarkId]);
+            const isNumerical = q.questionType === 'numerical';
+            const options = Array.isArray(q.options) ? q.options : [];
             return (
               <div
                 key={bookmarkId}
@@ -370,8 +372,18 @@ export const BookmarksView: React.FC = () => {
 
                 <p className="text-xs sm:text-sm text-slate-100 font-medium leading-relaxed whitespace-pre-line"><RichText text={q.questionText} /></p>
 
+                {!isNumerical && options.length === 0 && (
+                  <div className="rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs text-amber-200">
+                    Options were not saved with this bookmark. The solution is still available.
+                  </div>
+                )}
+                {isNumerical && q.numericalAnswer !== undefined && (
+                  <div className="rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-3 py-2 text-xs font-mono text-emerald-200">
+                    Correct numerical answer: {String(q.numericalAnswer)}
+                  </div>
+                )}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
-                  {q.options.map((opt, idx) => (
+                  {(!isNumerical ? options : []).map((opt, idx) => (
                     <div
                       key={idx}
                       className={`p-2.5 rounded-lg border flex items-center gap-2 ${
@@ -456,8 +468,8 @@ export const BookmarksView: React.FC = () => {
                       questionText={q.questionText}
                       explanation={q.explanation}
                       finalAnswer={
-                        q.correctOptionIndex !== undefined && q.options?.[q.correctOptionIndex] !== undefined
-                          ? `Option ${String.fromCharCode(65 + q.correctOptionIndex)} — ${q.options[q.correctOptionIndex]}`
+                        q.correctOptionIndex !== undefined && options[q.correctOptionIndex] !== undefined
+                          ? `Option ${String.fromCharCode(65 + q.correctOptionIndex)} — ${options[q.correctOptionIndex]}`
                           : q.numericalAnswer !== undefined
                             ? String(q.numericalAnswer)
                             : undefined

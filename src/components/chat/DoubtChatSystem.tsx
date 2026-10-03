@@ -550,6 +550,12 @@ export const DoubtChatSystem: React.FC = () => {
   const handleStartCall = (kind: 'audio' | 'video') => {
     clearCallError();
     if (!activeChannel) return;
+    if (activeChannel.type === 'class_group') {
+      setCallNotice(
+        'Class group me abhi group calling enabled nahi hai. Voice/video call ke liye 1-on-1 teacher, parent ya peer chat kholien.'
+      );
+      return;
+    }
 
     if (!callsAvailable) {
       setCallNotice(
@@ -676,6 +682,13 @@ export const DoubtChatSystem: React.FC = () => {
       // do about it; the old copy called the whole app "Demo Mode", which reads
       // like the product is fake.
       console.warn('[voice] mic unavailable:', err);
+      mediaStreamRef.current?.getTracks().forEach((t) => t.stop());
+      mediaStreamRef.current = null;
+      mediaRecorderRef.current = null;
+      audioChunksRef.current = [];
+      recordingStartedAtRef.current = 0;
+      setIsVoiceRecording(false);
+      setRecordingSeconds(0);
       setMicError(
         'Could not start recording. Please allow microphone access for this site (or check that a microphone is connected) and try again.'
       );
@@ -724,23 +737,17 @@ export const DoubtChatSystem: React.FC = () => {
     if (!activeChannel) return;
     const recorder = mediaRecorderRef.current;
 
-    // No active MediaRecorder (e.g. mic was denied) → clearly-labeled demo note.
+    // No active MediaRecorder (e.g. mic was denied) → do NOT send a fake
+    // voice note. Reset the recorder state and tell the user how to recover.
     if (!recorder || recorder.state === 'inactive') {
+      mediaStreamRef.current?.getTracks().forEach((t) => t.stop());
+      mediaStreamRef.current = null;
+      mediaRecorderRef.current = null;
+      audioChunksRef.current = [];
+      recordingStartedAtRef.current = 0;
       setIsVoiceRecording(false);
       setRecordingSeconds(0);
-      const duration = '0:00';
-      const audioAttachment: ChatAttachment = {
-        id: `att_voice_${Date.now()}`,
-        type: 'audio',
-        title: 'Voice Note',
-        duration,
-      };
-      sendMessage(
-        activeChannel.id,
-        `🎙️ Voice Note`,
-        [audioAttachment],
-        { isDoubt: activeChannel.type === 'student_teacher', subject: activeChannel.subject }
-      );
+      setMicError('No active recording to send. Please allow microphone access and record again.');
       return;
     }
 
@@ -1722,25 +1729,36 @@ export const DoubtChatSystem: React.FC = () => {
                     <History className="w-4 h-4" aria-hidden="true" />
                   </Button>
 
-                  {/* Audio Call — real WebRTC (see src/lib/webrtc.ts) */}
-                  <Button
-                    variant="secondary"
-                    onClick={() => handleStartCall('audio')}
-                    title="Start an audio call"
-                    aria-label="Start an audio call"
-                  >
-                    <Phone className="w-4 h-4" aria-hidden="true" />
-                  </Button>
+                  {activeChannel.type !== 'class_group' ? (
+                    <>
+                      {/* Audio Call — real WebRTC (see src/lib/webrtc.ts) */}
+                      <Button
+                        variant="secondary"
+                        onClick={() => handleStartCall('audio')}
+                        title="Start an audio call"
+                        aria-label="Start an audio call"
+                      >
+                        <Phone className="w-4 h-4" aria-hidden="true" />
+                      </Button>
 
-                  {/* Video Call — real WebRTC */}
-                  <Button
-                    variant="secondary"
-                    onClick={() => handleStartCall('video')}
-                    title="Start a video call"
-                    aria-label="Start a video call"
-                  >
-                    <Video className="w-4 h-4" aria-hidden="true" />
-                  </Button>
+                      {/* Video Call — real WebRTC */}
+                      <Button
+                        variant="secondary"
+                        onClick={() => handleStartCall('video')}
+                        title="Start a video call"
+                        aria-label="Start a video call"
+                      >
+                        <Video className="w-4 h-4" aria-hidden="true" />
+                      </Button>
+                    </>
+                  ) : (
+                    <span
+                      className="hidden sm:inline-flex rounded-md border border-slate-700 bg-slate-800 px-2.5 py-1.5 text-[11px] font-semibold text-slate-400"
+                      title="Group calling is not enabled for class groups"
+                    >
+                      Group calls off
+                    </span>
+                  )}
 
                   {/* Resolve Doubt button for teachers */}
                   {activeChannel.type === 'student_teacher' && (

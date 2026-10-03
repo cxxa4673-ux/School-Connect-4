@@ -58,6 +58,8 @@ export const QuestionCard: React.FC<{ q: Question; index: number }> = ({
   const [aiError, setAiError] = useState('');
 
   const hasAnswered = userChoice !== undefined;
+  const options = Array.isArray(q.options) ? q.options : [];
+  const isNumerical = q.questionType === 'numerical';
   const keyKnown = questionHasKey(q);
   // Official-paper explanations must come from the admin-verified upload,
   // never from a generated guess (especially when the safe list hides the key).
@@ -181,7 +183,7 @@ export const QuestionCard: React.FC<{ q: Question; index: number }> = ({
     try {
       const res = await explainQuestionAI(
         q.questionText,
-        q.options,
+        options,
         q.correctOptionIndex,
         q.subject,
         q.chapter,
@@ -245,7 +247,7 @@ export const QuestionCard: React.FC<{ q: Question; index: number }> = ({
         <RichText text={q.questionText} />
       </div>
 
-      {q.questionType === 'numerical' && (
+      {isNumerical && (
         <form
           className="flex flex-wrap items-end gap-2"
           onSubmit={(e) => {
@@ -271,8 +273,13 @@ export const QuestionCard: React.FC<{ q: Question; index: number }> = ({
         </form>
       )}
       {/* Options Grid */}
+      {!isNumerical && options.length === 0 && (
+        <div className="rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs text-amber-200">
+          Options for this question are not available. Try another PYQ or ask your teacher to re-upload this row.
+        </div>
+      )}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
-        {(q.questionType === 'numerical' ? [] : q.options).map(
+        {(!isNumerical ? options : []).map(
           (opt, optIdx) => {
             let optStyle =
               'bg-slate-800/70 border-slate-700 text-slate-200 hover:bg-slate-800 hover:border-slate-600';
