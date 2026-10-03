@@ -191,7 +191,14 @@ export const TestSeriesList: React.FC<{
                 {affiliated && <div className="flex gap-2 text-[10px] mt-1">{test.institutionId === currentUser.institutionId && <span className="rounded bg-amber-950 text-amber-200 px-2 py-1">🏫 Your Institution</span>}{test.isPublic === true && <span className="rounded bg-slate-700 text-slate-200 px-2 py-1">Public</span>}</div>}
 
                 <p className="text-xs text-slate-400 line-clamp-2">
-                  {test.instructions || 'Standard examination format with real-time timer countdown.'}
+                  {/* `instructions` is a string[] (e.g. ['Read carefully', 'Equal
+                      marks']) — rendering the array directly glued the items
+                      together with no separator, and an empty array is truthy
+                      so the fallback text never showed either. Join with a
+                      separator and fall back only when there's nothing to show. */}
+                  {Array.isArray(test.instructions) && test.instructions.length > 0
+                    ? test.instructions.join(' • ')
+                    : 'Standard examination format with real-time timer countdown.'}
                 </p>
               </div>
 

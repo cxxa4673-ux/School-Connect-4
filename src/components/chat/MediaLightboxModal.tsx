@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { X, ZoomIn, ZoomOut, Play, Pause } from 'lucide-react';
+import { X, ZoomIn, ZoomOut } from 'lucide-react';
 import { Button } from '../ui/Button';
 import { ChatAttachment } from '../../types';
 import { PLACEHOLDER_IMAGE } from '../../lib/remoteImageFallback';
@@ -11,7 +11,7 @@ interface MediaLightboxModalProps {
 
 export const MediaLightboxModal: React.FC<MediaLightboxModalProps> = ({ attachment, onClose }) => {
   const [zoomLevel, setZoomLevel] = useState(1);
-  const [isPlaying, setIsPlaying] = useState(true);
+  const [isPlaying, setIsPlaying] = useState(false);
 
   // Escape closes the lightbox; click on the dark backdrop closes it too.
   useEffect(() => {
@@ -85,46 +85,38 @@ export const MediaLightboxModal: React.FC<MediaLightboxModalProps> = ({ attachme
         )}
 
         {attachment.type === 'video' && (
-          <div className="relative w-full max-w-2xl aspect-video rounded-xl overflow-hidden bg-black shadow-2xl flex flex-col items-center justify-center group">
-            <img
-              src={attachment.previewUrl || PLACEHOLDER_IMAGE}
-              alt={attachment.title}
-              className="w-full h-full object-cover opacity-80"
-              referrerPolicy="no-referrer"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/30" />
-
-            {/* Play/Pause Centre Button — a 64px circular media control: its
-                geometry IS the control, so it stays a marked glyph cell rather
-                than being crushed into the rectangular Button grid. */}
-            <Button variant="ghost"
-              type="button"
-              data-glyph-cell=""
-              onClick={() => setIsPlaying(!isPlaying)}
-              aria-label={isPlaying ? 'Pause video' : 'Play video'}
-              className="absolute grid h-16 w-16 place-items-center rounded-full bg-indigo-600/90 text-white shadow-2xl transition hover:bg-indigo-500 active:scale-95"
+          attachment.mediaUrl ? (
+            // Real playable element: the old markup drew a static <img> with a
+            // play icon glued on top that only toggled local state — nothing
+            // ever actually played. The native <video> element with controls
+            // gives real playback, seeking, volume and fullscreen for free.
+            <video
+              key={attachment.id}
+              src={attachment.mediaUrl}
+              poster={attachment.previewUrl || PLACEHOLDER_IMAGE}
+              controls
+              autoPlay={isPlaying}
+              className="w-full max-w-2xl max-h-[70vh] rounded-xl bg-black shadow-2xl"
+              onPlay={() => setIsPlaying(true)}
+              onPause={() => setIsPlaying(false)}
             >
-              {isPlaying ? (
-                <Pause className="w-8 h-8 fill-current" aria-hidden="true" />
-              ) : (
-                <Play className="w-8 h-8 fill-current ml-1" aria-hidden="true" />
-              )}
-            </Button>
-
-            {/* Video Controls Bar */}
-            <div className="absolute bottom-0 inset-x-0 p-3 bg-slate-950/80 flex items-center justify-between text-xs text-white">
-              <div className="flex items-center gap-2">
-                <span className="font-mono text-indigo-400 font-bold">{isPlaying ? '00:45' : '00:00'}</span>
-                <span className="text-slate-400">/</span>
-                <span className="font-mono text-slate-400">{attachment.duration || '02:45'}</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <span className="text-xs bg-indigo-500/20 text-indigo-300 px-2 py-0.5 rounded font-bold">
-                  HD 1080p
-                </span>
+              Your browser does not support embedded video playback.
+            </video>
+          ) : (
+            // No real media URL was attached to this message — be honest about
+            // it instead of faking a player that can never actually play.
+            <div className="relative w-full max-w-2xl aspect-video rounded-xl overflow-hidden bg-black shadow-2xl flex flex-col items-center justify-center text-center p-6">
+              <img
+                src={attachment.previewUrl || PLACEHOLDER_IMAGE}
+                alt={attachment.title}
+                className="absolute inset-0 w-full h-full object-cover opacity-40"
+                referrerPolicy="no-referrer"
+              />
+              <div className="relative text-slate-300 text-sm font-medium">
+                Video source unavailable — this attachment has no playable media URL.
               </div>
             </div>
-          </div>
+          )
         )}
       </div>
 
