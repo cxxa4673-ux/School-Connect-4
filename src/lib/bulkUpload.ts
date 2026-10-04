@@ -3,8 +3,9 @@
  * (Markdown / plain text / JSON). Pure functions — the UI decides what to do
  * with the result, AppContext persists it.
  */
-import type { ExamType, Question, ResourceItem, SubjectName } from '../types';
+import type { ExamType, Question, ResourceItem, SubjectName, SyllabusChapter, SyllabusTopic } from '../types';
 import { validateQuestion } from './validate';
+import { detectReducedStatus } from './syllabusAiExtractor';
 
 /* ------------------------------------------------------------------ */
 /* CSV                                                                 */
@@ -417,24 +418,73 @@ Static friction adjusts itself up to the limiting value f_max = μs N; kinetic f
 /* Syllabus CSV / JSON                                                */
 /* ------------------------------------------------------------------ */
 
-export const SYLLABUS_CSV_TEMPLATE = `standardClass,subject,chapter,topic,weightagePercent,difficulty,isHighYield,targetExam
-Class 11,Physics,Units & Measurements,Dimensional Analysis & Error Propagation,8,Easy,true,JEE Main
-Class 11,Physics,Units & Measurements,Significant Figures & Vernier Calipers,8,Medium,true,JEE Main
-Class 11,Physics,Thermodynamics & KTG,First Law of Thermodynamics & PV Work,7,Medium,true,JEE Main
-Class 11,Physics,Thermodynamics & KTG,Carnot Engine & Second Law,7,Hard,true,JEE Main
-Class 12,Physics,Ray Optics & Optical Instruments,Reflection & Spherical Mirrors,8,Easy,true,JEE Main
-Class 12,Physics,Ray Optics & Optical Instruments,Prism Dispersion & Angle of Minimum Deviation,8,Medium,true,JEE Main
-Class 11,Chemistry,Chemical Bonding & Molecular Structure,VSEPR Theory & Molecular Geometry,8,Medium,true,JEE Main
-Class 11,Chemistry,Chemical Bonding & Molecular Structure,Hybridisation & Bond Order,8,Hard,true,JEE Main
-Class 12,Chemistry,Aldehydes Ketones & Carboxylic Acids,Nucleophilic Addition Reactions,8,Medium,true,JEE Main
-Class 11,Mathematics,Quadratic Equations & Sequences,Location of Roots & Common Roots,7,Hard,true,JEE Main
-Class 12,Mathematics,Definite Integrals & Differential Equations,King Property & Standard Forms,12,Medium,true,JEE Main
-Class 11,Biology,Cell Biology & Biomolecules,Cell Organelles & Mitosis Meiosis,9,Medium,true,NEET UG
-Class 12,Biology,Principles of Inheritance & Variation,Mendelian Genetics & Pedigree Analysis,10,Easy,true,NEET UG
+export const SYLLABUS_CSV_TEMPLATE = `standardClass,subject,chapter,topic,weightagePercent,expectedQuestions,difficulty,isHighYield,syllabusStatus,targetExam,exams
+Class 11,Physics,Units & Measurements,Dimensional Analysis & Error Propagation,8,2,Easy,true,in,JEE Main,JEE Main|NEET UG
+Class 11,Physics,Units & Measurements,Significant Figures & Vernier Calipers,8,2,Medium,true,in,JEE Main,JEE Main|NEET UG
+Class 11,Physics,Thermodynamics & KTG,First Law of Thermodynamics & PV Work,7,2,Medium,true,in,JEE Main,JEE Main|NEET UG
+Class 11,Physics,Thermodynamics & KTG,Carnot Engine & Second Law,7,1,Hard,true,reduced,JEE Main,JEE Main
+Class 12,Physics,Ray Optics & Optical Instruments,Reflection & Spherical Mirrors,8,2,Easy,true,in,JEE Main,JEE Main|NEET UG
+Class 12,Physics,Ray Optics & Optical Instruments,Prism Dispersion & Angle of Minimum Deviation,8,1,Medium,true,in,JEE Main,JEE Main
+Class 12,Physics,Ray Optics & Optical Instruments,Van de Graaff Generator,8,0,Easy,false,out,JEE Main,JEE Main
+Class 11,Chemistry,Chemical Bonding & Molecular Structure,VSEPR Theory & Molecular Geometry,8,2,Medium,true,in,JEE Main,JEE Main|NEET UG
+Class 11,Chemistry,Chemical Bonding & Molecular Structure,Hybridisation & Bond Order,8,1,Hard,true,in,JEE Main,JEE Main
+Class 12,Chemistry,Aldehydes Ketones & Carboxylic Acids,Nucleophilic Addition Reactions,8,2,Medium,true,in,JEE Main,JEE Main|NEET UG
+Class 11,Mathematics,Quadratic Equations & Sequences,Location of Roots & Common Roots,7,2,Hard,true,in,JEE Main,JEE Main
+Class 12,Mathematics,Definite Integrals & Differential Equations,King Property & Standard Forms,12,2,Medium,true,in,JEE Main,JEE Main|WBJEE
+Class 11,Biology,Cell Biology & Biomolecules,Cell Organelles & Mitosis Meiosis,9,2,Medium,true,in,NEET UG,NEET UG
+Class 12,Biology,Principles of Inheritance & Variation,Mendelian Genetics & Pedigree Analysis,10,3,Easy,true,in,NEET UG,NEET UG|Boards
 `;
 
+/** 'JEE Main|NEET UG' / 'JEE Main, NEET UG' / ['JEE Main'] → trimmed exam list. */
+function toExamList(raw: unknown): string[] {
+  if (Array.isArray(raw)) return raw.map((e) => String(e).trim()).filter(Boolean);
+  return String(raw ?? '')
+    .split(/[,;|]/)
+    .map((e) => e.trim())
+    .filter(Boolean);
+}
+
+/**
+ * Exams for one chapter row: the row's own exam cells win, otherwise the
+ * "Default Exam" picked in the upload box applies. That default used to be
+ * ignored completely, so every bulk upload landed with no exam at all.
+ */
+function resolveExamList(raw: unknown, fallback?: string): string[] {
+  const own = toExamList(raw);
+  const list = own.length ? own : fallback ? [String(fallback).trim()] : [];
+  return Array.from(new Set(list.filter(Boolean)));
+}
+
+/** Union a later row's exams into the chapter already collected (multi-exam tagging). */
+function mergeChapterExams(chapter: SyllabusChapter, exams: string[]): void {
+  if (!exams.length) return;
+  const merged = Array.from(new Set([...(chapter.exams || []), ...exams]));
+  chapter.exams = merged;
+  chapter.targetExam = chapter.targetExam || merged[0];
+}
+
+/** 0 / blank → undefined (server default 1); otherwise 1–200. */
+function clampExpectedQuestions(raw: unknown): number | undefined {
+  const n = Math.round(Number(raw));
+  if (!Number.isFinite(n) || n <= 0) return undefined;
+  return Math.max(1, Math.min(200, n));
+}
+
+/**
+ * Topic syllabus status: the explicit column wins, otherwise the topic text is
+ * read the same way the studio's bulk-paste and AI extractor do it
+ * ("Van de Graaff Generator (Deleted in CBSE)" → out).
+ */
+function parseSyllabusStatus(raw: unknown, topicName: string): SyllabusTopic['syllabusStatus'] {
+  const key = norm(String(raw ?? ''));
+  if (['out', 'outsyllabus', 'outofsyllabus', 'deleted', 'removed', 'dropped', 'notinsyllabus', 'excluded', 'no', 'false'].includes(key)) return 'out';
+  if (['reduced', 'partial', 'qualitative', 'reducedsyllabus'].includes(key)) return 'reduced';
+  if (['in', 'included', 'insyllabus', 'yes', 'true', 'kept', 'full'].includes(key)) return 'in';
+  return detectReducedStatus(`${topicName} ${String(raw ?? '')}`);
+}
+
 export interface SyllabusUploadResult {
-  chapters: import('../types').SyllabusChapter[];
+  chapters: SyllabusChapter[];
   errors: string[];
   totalTopics: number;
 }
@@ -445,7 +495,7 @@ export function parseSyllabusUpload(
   defaults?: { standardClass?: string; subject?: SubjectName; targetExam?: string }
 ): SyllabusUploadResult {
   const errors: string[] = [];
-  const chaptersMap = new Map<string, import('../types').SyllabusChapter>();
+  const chaptersMap = new Map<string, SyllabusChapter>();
   let totalTopics = 0;
 
   if (format === 'json') {
@@ -471,6 +521,8 @@ export function parseSyllabusUpload(
       }
       const chKey = `${sClass}|${subj}|${chName}`.toLowerCase();
       const chId = it.id || `ch_${subj.slice(0, 3).toLowerCase()}_${hash(chKey)}`;
+      const rowExams = resolveExamList(it.exams ?? it.targetExam ?? it.target_exam, defaults?.targetExam);
+      const expectedQuestions = clampExpectedQuestions(it.expectedQuestions ?? it.expected_questions);
       let existing = chaptersMap.get(chKey);
       if (!existing) {
         existing = {
@@ -483,8 +535,15 @@ export function parseSyllabusUpload(
           formulaSheetAvailable: true,
           status: 'Not Started',
           topics: [],
+          ...(expectedQuestions ? { expectedQuestions } : {}),
+          ...(rowExams.length ? { targetExam: rowExams[0], exams: rowExams } : {}),
         };
         chaptersMap.set(chKey, existing);
+      } else {
+        mergeChapterExams(existing, rowExams);
+        // Pehli row ka value jeetta hai (weightage ki tarah) — kisi row me
+        // column khali chhoot gaya to chapter apna value na khoye.
+        if (expectedQuestions && !existing.expectedQuestions) existing.expectedQuestions = expectedQuestions;
       }
       const rawTopics = Array.isArray(it.topics) ? it.topics : (it.topic ? [it.topic] : []);
       rawTopics.forEach((tp: any, tIdx: number) => {
@@ -492,11 +551,15 @@ export function parseSyllabusUpload(
         if (!tpName) return;
         totalTopics += 1;
         existing!.topics.push({
-          id: tp.id || `top_${hash(`${chKey}|${tpName}|${tIdx}`)}`,
+          id: (typeof tp === 'object' && tp.id) || `top_${hash(`${chKey}|${tpName}|${tIdx}`)}`,
           name: tpName,
           completed: false,
           difficulty: tp.difficulty === 'Hard' ? 'Hard' : tp.difficulty === 'Easy' ? 'Easy' : 'Medium',
           weightageLevel: tp.weightageLevel === 'Low' ? 'Low' : tp.weightageLevel === 'Medium' ? 'Medium' : 'High',
+          syllabusStatus: parseSyllabusStatus(
+            typeof tp === 'object' ? tp.syllabusStatus ?? tp.syllabus_status ?? tp.status : '',
+            tpName
+          ),
         });
       });
     });
@@ -521,8 +584,11 @@ export function parseSyllabusUpload(
   const chIdx = colIndex(['chapter', 'chaptername', 'name', 'unit']);
   const topicIdx = colIndex(['topic', 'topicname', 'subtopic']);
   const wtIdx = colIndex(['weightagepercent', 'weightage', 'weightage_percent', 'marks']);
+  const expectedQIdx = colIndex(['expectedquestions', 'expected_questions', 'expectedqs', 'questions']);
   const diffIdx = colIndex(['difficulty', 'diff', 'level']);
   const highYieldIdx = colIndex(['ishighyield', 'highyield', 'is_high_yield']);
+  const topicStatusIdx = colIndex(['syllabusstatus', 'syllabus_status', 'topicstatus', 'topic_status', 'inclusion']);
+  const examIdx = colIndex(['exams', 'targetexam', 'target_exam', 'exam']);
 
   for (let r = 1; r < rows.length; r += 1) {
     const row = rows[r];
@@ -534,8 +600,10 @@ export function parseSyllabusUpload(
     const chName = (chIdx !== -1 ? row[chIdx] : '').trim();
     const tpName = (topicIdx !== -1 ? row[topicIdx] : '').trim();
     const wt = wtIdx !== -1 ? Number(row[wtIdx]) || 0 : 0;
+    const expectedQ = expectedQIdx !== -1 ? clampExpectedQuestions(row[expectedQIdx]) : undefined;
     const diff = diffIdx !== -1 ? row[diffIdx].trim() : 'Medium';
     const isHY = highYieldIdx !== -1 ? /true|yes|1|high/i.test(row[highYieldIdx]) : false;
+    const rowExams = resolveExamList(examIdx !== -1 ? row[examIdx] : '', defaults?.targetExam);
 
     if (!chName) {
       errors.push(`Row ${r + 1}: Chapter name is empty.`);
@@ -555,11 +623,16 @@ export function parseSyllabusUpload(
         formulaSheetAvailable: true,
         status: 'Not Started',
         topics: [],
+        ...(expectedQ ? { expectedQuestions: expectedQ } : {}),
+        ...(rowExams.length ? { targetExam: rowExams[0], exams: rowExams } : {}),
       };
       chaptersMap.set(chKey, existing);
     }
     if (wt > 0 && !existing.weightagePercent) existing.weightagePercent = wt;
     if (isHY) existing.isHighYield = true;
+    if (expectedQ && !existing.expectedQuestions) existing.expectedQuestions = expectedQ;
+    // Same chapter repeated in later rows (one row per topic) keeps every exam it was tagged for.
+    mergeChapterExams(existing, rowExams);
 
     if (tpName) {
       totalTopics += 1;
@@ -569,6 +642,7 @@ export function parseSyllabusUpload(
         completed: false,
         difficulty: /hard/i.test(diff) ? 'Hard' : /easy/i.test(diff) ? 'Easy' : 'Medium',
         weightageLevel: isHY ? 'High' : 'Medium',
+        syllabusStatus: parseSyllabusStatus(topicStatusIdx !== -1 ? row[topicStatusIdx] : '', tpName),
       });
     }
   }

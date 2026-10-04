@@ -133,6 +133,21 @@ describe('normalizeChapterPayload', () => {
     expect(parsed.row.topics[0].completed).toBe(false);
   });
 
+  it('keeps each topic\'s in/reduced/out syllabus status (Add Chapter ka pill)', () => {
+    const parsed = normalizeChapterPayload({
+      ...chapter,
+      topics: [
+        { id: 't1', name: 'Prokaryotic Cells', syllabusStatus: 'reduced' },
+        { id: 't2', name: 'Eukaryotic Cells', syllabusStatus: 'out' },
+        { id: 't3', name: 'Cell Theory' },
+        { id: 't4', name: 'Cell Wall', syllabusStatus: 'nonsense' },
+      ],
+    });
+    expect(parsed.ok).toBe(true);
+    if (!parsed.ok) return;
+    expect(parsed.row.topics.map((t) => t.syllabusStatus)).toEqual(['reduced', 'out', 'in', 'in']);
+  });
+
   it('rejects a chapter with no name, no class, or no topics', () => {
     expect(normalizeChapterPayload({ ...chapter, name: '  ' }).ok).toBe(false);
     expect(normalizeChapterPayload({ ...chapter, standardClass: '' }).ok).toBe(false);

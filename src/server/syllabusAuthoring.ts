@@ -43,7 +43,15 @@ export interface SyllabusChapterRow {
   exams: string[];
   weightage_percent: number;
   expected_questions: number;
-  topics: { id: string; name: string; completed: boolean; difficulty: string; weightageLevel: string }[];
+  topics: {
+    id: string;
+    name: string;
+    completed: boolean;
+    difficulty: string;
+    weightageLevel: string;
+    /** Syllabus pill shown to students: in / reduced / out (CBSE-style updates). */
+    syllabusStatus: string;
+  }[];
   status: string;
   is_high_yield: boolean;
   formula_sheet_available: boolean;
@@ -86,6 +94,11 @@ export function normalizeChapterPayload(
       const difficulty = ['Easy', 'Medium', 'Hard'].includes(String(topic.difficulty))
         ? String(topic.difficulty)
         : 'Medium';
+      // The "Reduced / Out of syllabus" pill the studio offers. Without this the
+      // field round-tripped through jsonb as nothing: the author saw the pill on
+      // their screen, the student never did.
+      const topicStatus = String(topic.syllabusStatus ?? topic.syllabus_status ?? '');
+      const syllabusStatus = ['in', 'reduced', 'out'].includes(topicStatus) ? topicStatus : 'in';
       return {
         id: sanitize(topic.id, 120) || `top_${id}_${i + 1}`,
         name: topicName,
@@ -99,6 +112,7 @@ export function normalizeChapterPayload(
         weightageLevel: ['Low', 'Medium', 'High'].includes(String(topic.weightageLevel))
           ? String(topic.weightageLevel)
           : 'Medium',
+        syllabusStatus,
       };
     })
     .filter((t): t is NonNullable<typeof t> => t !== null);

@@ -52,6 +52,21 @@ describe('hydrateSyllabusChapter', () => {
     });
   });
 
+  it('reads the in/reduced/out pill back for every topic', () => {
+    const chapter = hydrateSyllabusChapter({
+      id: 'ch_phy_optics',
+      subject: 'Physics',
+      name: 'Ray Optics',
+      standard_class: 'Class 12',
+      topics: [
+        { id: 't1', name: 'Reflection', syllabusStatus: 'reduced' },
+        { id: 't2', name: 'Van de Graaff Generator', syllabusStatus: 'out' },
+        { id: 't3', name: 'Lenses' },
+      ],
+    });
+    expect(chapter?.topics.map((t) => t.syllabusStatus)).toEqual(['reduced', 'out', 'in']);
+  });
+
   it('still reads a pre-047 row that has only target_exam', () => {
     const chapter = hydrateSyllabusChapter({
       id: 'ch_x',
