@@ -47,6 +47,29 @@ describe('admin question answer and solution editor', () => {
     }), expect.objectContaining({ id: 'owner' })));
   });
 
+  it('renders LaTeX in the question/options/explanation as KaTeX, not raw $...$ text', async () => {
+    const mathRow = {
+      ...row,
+      id: 'q-math',
+      questionText: 'Which set of quantum numbers is correct for the $19^{\\text{th}}$ electron?',
+      options: ['$n = 3, l = 2$', 'option two', 'option three', 'option four'],
+      explanation: 'Because $n = 4, l = 0$ follows the Aufbau principle.',
+    };
+    vi.mocked(listPlatformQuestions).mockResolvedValue({ ok: true, data: { questions: [mathRow], total: 1 } });
+    const { container } = render(<AdminQuestionBankPanel />);
+    await screen.findByText(/Which set of quantum numbers/);
+    // The raw LaTeX delimiters must not leak into the rendered DOM text — they
+    // should have been turned into KaTeX markup instead.
+    expect(container.textContent).not.toContain('$19^{\\text{th}}$');
+    expect(container.querySelectorAll('.katex').length).toBeGreaterThan(0);
+
+    fireEvent.click(screen.getByTitle('Edit'));
+    // The edit drawer's live preview renders the same raw textarea content
+    // through KaTeX so admins can see what students will actually see.
+    expect(screen.getByText(/Preview — student ko aisa dikhega/)).toBeTruthy();
+    expect(container.querySelectorAll('.katex').length).toBeGreaterThan(1);
+  });
+
   it('does not disguise a failed bank read as a genuine 0-question bank', async () => {
     vi.mocked(listPlatformQuestions).mockResolvedValueOnce({ ok: false, code: 'DB_ERROR', message: 'Bank load nahi hua: permission denied' });
     render(<AdminQuestionBankPanel />);

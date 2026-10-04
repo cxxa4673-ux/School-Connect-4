@@ -23,6 +23,7 @@ import React from 'react';
 import { Upload, Plus, RefreshCw, Trash2, Pencil, FileUp, CheckCircle2, AlertCircle, Info, Trash } from 'lucide-react';
 import { Button } from '../ui/Button';
 import { Chip } from '../ui/Chip';
+import { RichText } from '../../utils/mathRenderer';
 import { useApp } from '../../context/AppContext';
 import { AdminNeetPaperCatalog, neetPaperReferences } from './AdminNeetPaperCatalog';
 import { QuestionFilterBar } from './QuestionFilterBar';
@@ -87,6 +88,49 @@ const OptionsEditor: React.FC<{
     ))}
   </div>
 );
+
+/**
+ * The textareas above store raw LaTeX source (`$n = 3$`, `$$...$$` etc.) —
+ * that's intentional, admins need to edit the exact text that gets saved.
+ * But raw `$...$` is unreadable, so this renders the same text through the
+ * student-facing KaTeX pipeline (`RichText`, used by QuestionCard/
+ * SolutionPanel) right below the inputs — "yahi dikhega student ko".
+ */
+const QuestionPreview: React.FC<{
+  questionText: string;
+  options: string[];
+  correctIndex: number;
+  explanation?: string;
+}> = ({ questionText, options, correctIndex, explanation }) => {
+  const hasContent = questionText.trim() || options.some((o) => o.trim()) || explanation?.trim();
+  if (!hasContent) return null;
+  return (
+    <div className="rounded-xl bg-slate-950 border border-dashed border-indigo-500/40 p-3 space-y-2">
+      <p className="text-[10px] font-bold uppercase tracking-wide text-indigo-300">👁 Preview — student ko aisa dikhega</p>
+      {questionText.trim() && (
+        <p className="text-sm text-slate-100"><RichText text={questionText} /></p>
+      )}
+      {options.some((o) => o.trim()) && (
+        <div className="grid sm:grid-cols-2 gap-1.5 text-xs">
+          {options.map((o, i) => o.trim() ? (
+            <div
+              key={i}
+              className={`rounded-lg px-2 py-1 border ${correctIndex === i ? 'border-emerald-500/50 bg-emerald-500/10 text-emerald-200' : 'border-slate-800 bg-slate-900 text-slate-300'}`}
+            >
+              <span className="font-bold mr-1">{String.fromCharCode(65 + i)}.</span>
+              <RichText text={o} />
+            </div>
+          ) : null)}
+        </div>
+      )}
+      {explanation?.trim() && (
+        <div className="text-xs text-slate-300 border-t border-slate-800 pt-2">
+          <RichText text={explanation} />
+        </div>
+      )}
+    </div>
+  );
+};
 
 export const AdminQuestionBankPanel: React.FC = () => {
   const { currentUser } = useApp();
@@ -552,6 +596,7 @@ export const AdminQuestionBankPanel: React.FC = () => {
             Sahi answer: {draft.correctOptionIndex < 0 ? <span className="text-amber-300">A/B/C/D mein se ek option select karein</span> : <span className="text-emerald-300">{String.fromCharCode(65 + draft.correctOptionIndex)} — {draft.options[draft.correctOptionIndex]}</span>}
           </div>
           <textarea value={draft.explanation} onChange={(e) => setDraft((d) => ({ ...d, explanation: e.target.value }))} rows={8} maxLength={10000} placeholder="Detailed solution / explanation (dated NEET PYQ ke liye zaroori)" className={inputCls} />
+          <QuestionPreview questionText={draft.questionText} options={draft.options} correctIndex={draft.correctOptionIndex} explanation={draft.explanation} />
           <Button variant="ghost" onClick={submitSingle} disabled={uploading} className="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white text-xs font-bold">
             {uploading ? 'Save ho raha…' : 'Bank me add karein'}
           </Button>
@@ -650,7 +695,7 @@ export const AdminQuestionBankPanel: React.FC = () => {
             <div key={q.id} className="rounded-xl bg-slate-900 border border-slate-800 p-3.5">
               <div className="flex items-start justify-between gap-2 flex-wrap">
                 <div className="flex-1 min-w-[220px]">
-                  <p className="text-sm text-slate-100">{q.questionText.slice(0, 140)}{q.questionText.length > 140 ? '…' : ''}</p>
+                  <p className="text-sm text-slate-100 line-clamp-2"><RichText text={q.questionText} /></p>
                   <p className="text-[11px] text-slate-500 mt-1 flex flex-wrap gap-x-2">
                     <span className="px-1.5 py-0.5 rounded bg-indigo-500/15 text-indigo-300">{q.examType}</span>
                     <span>{q.subject}</span><span>· {q.chapter}</span>
@@ -659,7 +704,7 @@ export const AdminQuestionBankPanel: React.FC = () => {
                     {q.shiftOrSet ? <span>· {q.shiftOrSet}</span> : null}
                     {q.difficulty ? <span>· {q.difficulty}</span> : null}
                     {q.correctOptionIndex >= 0 && q.correctOptionIndex < q.options.length
-                      ? <span className="text-emerald-300">✓ {String.fromCharCode(65 + q.correctOptionIndex)}: {q.options[q.correctOptionIndex]}</span>
+                      ? <span className="text-emerald-300">✓ {String.fromCharCode(65 + q.correctOptionIndex)}: <RichText text={q.options[q.correctOptionIndex]} /></span>
                       : <span className="text-rose-300">⚠ Correct key missing</span>}
                     <span>{q.explanation?.trim() ? 'Detailed solution added' : '⚠ Solution missing'}</span>
                     {q.authorId === currentUser.id
@@ -724,6 +769,7 @@ export const AdminQuestionBankPanel: React.FC = () => {
                     </select>
                   </div>
                   <textarea value={editDraft.explanation} onChange={(e) => setEditDraft((d) => ({ ...d, explanation: e.target.value }))} rows={8} maxLength={10000} aria-label="Edit detailed explanation" placeholder="Detailed step-by-step solution" className={inputCls} />
+                  <QuestionPreview questionText={editDraft.questionText} options={editDraft.options} correctIndex={editDraft.correctOptionIndex} explanation={editDraft.explanation} />
                 </div>
               )}
             </div>
