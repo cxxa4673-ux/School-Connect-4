@@ -1,7 +1,9 @@
 import React, { useMemo, useRef, useState } from 'react';
-import { AlertTriangle, BookOpen, CheckCircle2, Download, FileSpreadsheet, FileText, Upload, Layers } from 'lucide-react';
+import { AlertTriangle, BookOpen, CheckCircle2, Download, FileSpreadsheet, FileText, Link2, Loader2, Upload, Layers } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { getStorageMode } from '../../lib/config';
+import { uploadBookFile } from '../../services/uploadService';
+import { saveItemContent, usesPrivateContent } from '../../services/storeService';
 import {
   NOTES_MARKDOWN_TEMPLATE,
   QUESTION_CSV_TEMPLATE,
@@ -22,7 +24,7 @@ const DEFAULT_SYLLABUS_CLASSES = [
   'Class 6', 'Class 7', 'Class 8', 'Class 9', 'Class 10',
   'Class 11', 'Class 12', 'Dropper',
 ];
-const MATERIAL_TYPES: ResourceItem['contentType'][] = ['Notes', 'Guide', 'Formula Sheet', 'Concept Map', 'Practice Set', 'Book', 'Revision Paper'];
+const MATERIAL_TYPES: ResourceItem['contentType'][] = ['Notes', 'Guide', 'Formula Sheet', 'Concept Map', 'Practice Set', 'Book', 'Revision Paper', 'Course', 'Test Series'];
 const MAX_FILE_BYTES = 4 * 1024 * 1024;
 
 function download(name: string, content: string, type = 'text/plain') {
@@ -189,6 +191,7 @@ export const BulkContentUpload: React.FC = () => {
 
   // ---- material
   const [matTitle, setMatTitle] = useState('');
+  const [matDescription, setMatDescription] = useState('');
   const [matSubject, setMatSubject] = useState<SubjectName>('Physics');
   const [matType, setMatType] = useState<ResourceItem['contentType']>('Notes');
   const [matClass, setMatClass] = useState<string>('Class 12');
@@ -202,12 +205,27 @@ export const BulkContentUpload: React.FC = () => {
   const [matPublished, setMatPublished] = useState<string | null>(null);
   const [matFileName, setMatFileName] = useState('');
   const matFileRef = useRef<HTMLInputElement | null>(null);
+  /**
+   * PDF / book upload. Plain text goes through the Markdown parser, but a real
+   * book, revision paper or mind map is a PDF — the Library's own panel always
+   * accepted one and this bulk box silently could not ("Choose .md / .txt /
+   * .json" was the only input). Same storage route as the Library so a school
+   * upload keeps its link private.
+   */
+  const [matPdfUrl, setMatPdfUrl] = useState('');
+  const [matPdfName, setMatPdfName] = useState('');
+  const [matUploading, setMatUploading] = useState(false);
+  const matPdfRef = useRef<HTMLInputElement | null>(null);
 
   const onMaterialFile = async (file: File | null) => {
     setMatPublished(null);
     setMatError(null);
     setMatItem(null);
     if (!file) return;
+    // One material per publish — a text file replaces a PDF that was attached.
+    setMatPdfUrl('');
+    setMatPdfName('');
+    if (matPdfRef.current) matPdfRef.current.value = '';
     setMatFileName(file.name);
     const effectiveAudience: 'school' | 'global' =
       currentUser?.institutionId ? matAudience : 'global';
@@ -220,6 +238,7 @@ export const BulkContentUpload: React.FC = () => {
         title: matTitle.trim(),
         subject: matSubject,
         contentType: matType,
+        description: matDescription.trim() || undefined,
         authorId: currentUser.id,
         authorName: currentUser.name,
         topics: matTopics.split(',').map((t) => t.trim()).filter(Boolean),
@@ -236,6 +255,7 @@ export const BulkContentUpload: React.FC = () => {
             title: fallbackTitle,
             subject: matSubject,
             contentType: matType,
+            description: matDescription.trim() || undefined,
             authorId: currentUser.id,
             authorName: currentUser.name,
             topics: matTopics.split(',').map((t) => t.trim()).filter(Boolean),
@@ -254,6 +274,73 @@ export const BulkContentUpload: React.FC = () => {
     }
   };
 
+  const onMaterialPdf = async (file: File | null) => {
+    setMatPublished(null);
+    setMatError(null);
+    if (!file) return;
+    setMatUploading(true);
+    const res = await uploadBookFile(file);
+    setMatUploading(false);
+    if (!res.ok || !res.url) {
+      setMatError(res.error || 'PDF upload nahi hua — chhoti file chuno ya link paste kar do.');
+      return;
+    }
+    setMatItem(null);
+    setMatFileName('');
+    if (matFileRef.current) matFileRef.current.value = '';
+    setMatPdfUrl(res.url);
+    setMatPdfName(file.name);
+    if (!matTitle.trim()) setMatTitle(file.name.replace(/\.[a-z0-9]+$/i, '').replace(/[-_]+/g, ' '));
+  };
+
+  /** Audience + school scope shared by the text and PDF publish paths. */
+  const materialScope = () => {
+    const effectiveAudience: 'school' | 'global' = currentUser?.institutionId ? matAudience : 'global';
+    const schoolScopeId = effectiveAudience === 'school' ? currentUser?.institutionId : undefined;
+    return { effectiveAudience, schoolScopeId };
+  };
+
+  const publishPdfMaterial = () => {
+    if (!matPdfUrl) return;
+    const title = matTitle.trim();
+    if (!title) {
+      setMatError('Give the material a title.');
+      return;
+    }
+    const { effectiveAudience, schoolScopeId } = materialScope();
+    const privateContent = usesPrivateContent({ price: 'Free', audience: effectiveAudience });
+    const id = `res_up_${Date.now().toString(36)}`;
+    const item: ResourceItem = {
+      id,
+      title,
+      tag: `${matClass} · ${matSubject} · ${matType}`,
+      price: 'Free',
+      downloads: 0,
+      rating: 0,
+      authorName: currentUser.name,
+      authorId: currentUser.id,
+      createdAt: new Date().toISOString(),
+      contentType: matType,
+      subject: matSubject,
+      description: matDescription.trim() || undefined,
+      topics: matTopics.trim() ? matTopics.split(',').map((t) => t.trim()).filter(Boolean) : undefined,
+      classLevel: matClass,
+      chapter: matChapter.trim() || undefined,
+      audience: effectiveAudience,
+      schoolId: schoolScopeId,
+      institutionId: schoolScopeId,
+      // School material ka link listing row me nahi jata (warna school ke bahar
+      // bhi khul jata) — private content table me save hota hai.
+      url: privateContent ? undefined : matPdfUrl,
+    };
+    addMarketplaceItem(item);
+    if (privateContent) void saveItemContent(id, matPdfUrl);
+    setMatPublished(`“${title}” (PDF) is live in the Study Hub / Resource Library (${matClass}).`);
+    setMatPdfUrl('');
+    setMatPdfName('');
+    if (matPdfRef.current) matPdfRef.current.value = '';
+  };
+
   const publishMaterial = () => {
     if (!matItem) return;
     const effectiveAudience: 'school' | 'global' =
@@ -263,6 +350,7 @@ export const BulkContentUpload: React.FC = () => {
     const item: ResourceItem = {
       ...matItem,
       title: matTitle.trim() || matItem.title,
+      description: matDescription.trim() || matItem.description,
       subject: matSubject,
       contentType: matType,
       classLevel: matClass,
@@ -401,7 +489,7 @@ export const BulkContentUpload: React.FC = () => {
       {tab === 'material' && (
         <div className="space-y-3" data-testid="bulk-material-upload">
           <p className="text-[11px] text-slate-400 leading-relaxed">
-            Upload notes, a guide, a formula sheet or a concept outline as Markdown / plain text: every <span className="font-mono text-slate-300">## heading</span> becomes a section and bullet lines become points. Students read it in the Study Hub and the Resource Library next to the bundled chapter material.
+            Upload notes, a guide, a formula sheet or a concept outline as Markdown / plain text: every <span className="font-mono text-slate-300">## heading</span> becomes a section and bullet lines become points. Book, revision paper ya mind map ke liye PDF attach karein (text file max 4 MB, PDF max 10 MB) ya Drive ka link paste karein. Students read it in the Study Hub and the Resource Library next to the bundled chapter material.
           </p>
           <div className="grid sm:grid-cols-4 gap-2">
             <label className="text-[11px] text-slate-400 sm:col-span-2">
@@ -446,6 +534,16 @@ export const BulkContentUpload: React.FC = () => {
               </label>
             )}
             <label className="text-[11px] text-slate-400 sm:col-span-4">
+              Description (optional — students ko list me dikhta hai)
+              <textarea
+                className={`${inputCls} w-full mt-1`}
+                rows={2}
+                value={matDescription}
+                onChange={(e) => setMatDescription(e.target.value)}
+                placeholder="e.g. Thermodynamics ke saare formulae + 12 solved PYQs, ek hi sheet me."
+              />
+            </label>
+            <label className="text-[11px] text-slate-400 sm:col-span-4">
               Topics (comma separated, optional)
               <input className={`${inputCls} w-full mt-1`} value={matTopics} onChange={(e) => setMatTopics(e.target.value)} placeholder="First law, Entropy, Carnot cycle" />
             </label>
@@ -466,6 +564,33 @@ export const BulkContentUpload: React.FC = () => {
               <Download className="w-3.5 h-3.5" /> Markdown template
             </Button>
             {matFileName && <span className="text-[11px] text-slate-400 font-mono truncate max-w-[220px]">{matFileName}</span>}
+          </div>
+
+          {/* PDF / book upload + Drive link — Library ke same storage route par. */}
+          <div className="flex flex-wrap items-center gap-2">
+            <label className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-bold cursor-pointer">
+              {matUploading ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Upload className="w-3.5 h-3.5" />}
+              {matUploading ? 'Upload ho rahi hai…' : 'Choose PDF / book'}
+              <input
+                ref={matPdfRef}
+                type="file"
+                accept="application/pdf,.pdf"
+                className="sr-only"
+                aria-label="Upload PDF study material"
+                onChange={(e) => void onMaterialPdf(e.target.files?.[0] || null)}
+              />
+            </label>
+            <div className="flex items-center gap-1.5 flex-1 min-w-[240px]">
+              <Link2 className="w-3.5 h-3.5 text-slate-500 shrink-0" />
+              <input
+                className={`${inputCls} flex-1`}
+                value={matPdfUrl}
+                onChange={(e) => setMatPdfUrl(e.target.value)}
+                aria-label="PDF ya Drive link"
+                placeholder="ya PDF / Drive ka link paste karo (https://…)"
+              />
+            </div>
+            {matPdfName && <span className="text-[11px] text-emerald-300 font-mono truncate max-w-[200px]">{matPdfName}</span>}
           </div>
 
           {matError && (
@@ -501,13 +626,30 @@ export const BulkContentUpload: React.FC = () => {
               </div>
             </div>
           )}
+
+          {!matItem && matPdfUrl && (
+            <div className="rounded-lg border border-slate-800 bg-slate-950/60 p-3 space-y-2">
+              <div className="text-xs text-slate-300">
+                <FileText className="w-3.5 h-3.5 inline mr-1 text-cyan-300" />
+                {matPdfName ? `PDF ready: ${matPdfName}` : 'Link ready — is material ke saath publish hoga.'}
+              </div>
+              <div className="flex items-center gap-2 pt-1">
+                <Button variant="ghost" type="button" onClick={publishPdfMaterial} className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">
+                  <CheckCircle2 className="w-3.5 h-3.5" /> Publish to Study Hub
+                </Button>
+                <Button variant="ghost" type="button" onClick={() => { setMatPdfUrl(''); setMatPdfName(''); if (matPdfRef.current) matPdfRef.current.value = ''; }} className="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-bold">
+                  Cancel
+                </Button>
+              </div>
+            </div>
+          )}
         </div>
       )}
 
       {tab === 'syllabus' && (
         <div className="space-y-3" data-testid="bulk-syllabus-upload">
           <p className="text-[11px] text-slate-400 leading-relaxed">
-            Upload full class curriculum & micro-topics in bulk via CSV or JSON. Columns: <span className="font-mono text-slate-300">standardClass, subject, chapter, topic, weightagePercent, difficulty, isHighYield, targetExam</span>. Chapters are automatically grouped and synced to the Syllabus Tracker.
+            Upload full class curriculum & micro-topics in bulk via CSV or JSON. Columns: <span className="font-mono text-slate-300">standardClass, subject, chapter, topic, difficulty, syllabusStatus (in / reduced / out), weightagePercent, expectedQuestions, isHighYield, targetExam, exams</span>. <span className="font-mono text-slate-300">exams</span> me <span className="font-mono text-slate-300">JEE Main|NEET UG</span> jaisa list de sakte hain (Add Chapter ke multi-exam tags ki tarah). Chapters are automatically grouped and synced to the Syllabus Tracker.
           </p>
 
           <div className="grid sm:grid-cols-3 gap-2">
@@ -528,7 +670,7 @@ export const BulkContentUpload: React.FC = () => {
               </select>
             </label>
             <label className="text-[11px] text-slate-400">
-              Target Exam
+              Default Exam (if empty in CSV)
               <select className={`${inputCls} w-full mt-1`} value={sylExam} onChange={(e) => setSylExam(e.target.value)}>
                 {Array.from(new Set([...availableExams, 'JEE Main', 'NEET UG', 'CBSE Class 12', 'CBSE Class 10', 'CUET UG', 'Boards'])).map((ex) => (
                   <option key={ex} value={ex}>{ex}</option>
@@ -582,18 +724,37 @@ export const BulkContentUpload: React.FC = () => {
               </div>
 
               <div className="max-h-52 overflow-y-auto custom-scrollbar space-y-1.5 border-t border-slate-800 pt-2 text-[11px]">
-                {sylPreview.chapters.map((ch) => (
-                  <div key={ch.id} className="p-2 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-between gap-2">
-                    <div className="min-w-0">
-                      <span className="font-semibold text-white">{ch.name}</span>
-                      <span className="text-slate-400 ml-2">({ch.standardClass} · {ch.subject})</span>
+                {sylPreview.chapters.map((ch) => {
+                  const reduced = ch.topics.filter((t) => t.syllabusStatus === 'reduced').length;
+                  const out = ch.topics.filter((t) => t.syllabusStatus === 'out').length;
+                  return (
+                    <div key={ch.id} className="p-2 rounded-lg bg-slate-900 border border-slate-800 space-y-1">
+                      <div className="flex items-center justify-between gap-2">
+                        <div className="min-w-0">
+                          <span className="font-semibold text-white">{ch.name}</span>
+                          <span className="text-slate-400 ml-2">({ch.standardClass} · {ch.subject})</span>
+                        </div>
+                        <div className="text-right shrink-0">
+                          <span className="font-mono text-cyan-300">{ch.topics.length} topics</span>
+                          {ch.weightagePercent ? <span className="text-amber-300 ml-2">{ch.weightagePercent}% wt</span> : null}
+                          {ch.expectedQuestions ? <span className="text-violet-300 ml-2">{ch.expectedQuestions} Qs</span> : null}
+                        </div>
+                      </div>
+                      {(ch.exams?.length || reduced || out) && (
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          {(ch.exams?.length ? ch.exams : ch.targetExam ? [ch.targetExam] : []).map((ex) => (
+                            <span key={ex} className="px-1.5 py-0.5 rounded bg-indigo-500/15 border border-indigo-500/30 text-indigo-200 text-[10px] font-semibold">
+                              {ex}
+                            </span>
+                          ))}
+                          {ch.isHighYield ? <span className="px-1.5 py-0.5 rounded bg-amber-500/15 border border-amber-500/30 text-amber-200 text-[10px] font-semibold">🔥 High-yield</span> : null}
+                          {reduced ? <span className="px-1.5 py-0.5 rounded bg-amber-500/10 border border-amber-500/30 text-amber-200 text-[10px] font-semibold">⚠️ {reduced} reduced</span> : null}
+                          {out ? <span className="px-1.5 py-0.5 rounded bg-rose-500/10 border border-rose-500/30 text-rose-200 text-[10px] font-semibold">🚫 {out} out of syllabus</span> : null}
+                        </div>
+                      )}
                     </div>
-                    <div className="text-right shrink-0">
-                      <span className="font-mono text-cyan-300">{ch.topics.length} topics</span>
-                      {ch.weightagePercent ? <span className="text-amber-300 ml-2">{ch.weightagePercent}% wt</span> : null}
-                    </div>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
 
               <div className="flex items-center gap-2 pt-1">

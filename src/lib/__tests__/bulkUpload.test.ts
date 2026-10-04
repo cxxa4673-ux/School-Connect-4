@@ -162,7 +162,68 @@ describe('parseSyllabusUpload (CSV & JSON)', () => {
     expect(optics).toBeDefined();
     expect(optics?.standardClass).toBe('Class 12');
     expect(optics?.subject).toBe('Physics');
-    expect(optics?.topics.length).toBe(2);
+    expect(optics?.topics.length).toBe(3);
+    // Add Chapter ke jo fields hain wahi CSV se aate hain: multi-exam tags,
+    // expected questions aur topic ka syllabus status.
+    expect(optics?.exams).toEqual(['JEE Main', 'NEET UG']);
+    expect(optics?.targetExam).toBe('JEE Main');
+    expect(optics?.expectedQuestions).toBe(2);
+    expect(optics?.topics.find((t) => t.name.includes('Van de Graaff'))?.syllabusStatus).toBe('out');
+  });
+
+  it('reads expectedQuestions, multi-exam lists and the in/reduced/out topic status', () => {
+    const csv = [
+      'Class,Subject,Chapter,Topic,Difficulty,syllabusStatus,Weightage,Expected Questions,High Yield,Target Exam,Exams',
+      'Class 12,Physics,Thermodynamics,Carnot Engine (Reduced in NEET),Hard,reduced,7,2,yes,JEE Main,"JEE Main|NEET UG"',
+      'Class 12,Physics,Thermodynamics,Van de Graaff Generator (Deleted),Easy,out,7,2,no,JEE Main,JEE Main',
+      'Class 12,Physics,Thermodynamics,Second Law,Medium,,7,2,,JEE Main,JEE Main',
+      'Class 12,Physics,Thermodynamics,,Medium,,7,,,WBJEE,WBJEE',
+    ].join('\n');
+    const r = parseSyllabusUpload(csv, 'csv');
+    expect(r.errors).toEqual([]);
+    const ch = r.chapters.find((c) => c.name === 'Thermodynamics');
+    expect(ch?.expectedQuestions).toBe(2);
+    expect(ch?.isHighYield).toBe(true);
+    // Har row ke apne exams union hote hain (multi-exam tagging).
+    expect(ch?.exams).toEqual(['JEE Main', 'NEET UG', 'WBJEE']);
+    expect(ch?.targetExam).toBe('JEE Main');
+    expect(ch?.topics.map((t) => [t.name, t.syllabusStatus])).toEqual([
+      ['Carnot Engine (Reduced in NEET)', 'reduced'],
+      ['Van de Graaff Generator (Deleted)', 'out'],
+      ['Second Law', 'in'],
+    ]);
+  });
+
+  it('falls back to the Default Exam picked in the upload box and auto-detects status from the topic text', () => {
+    const csv = [
+      'Class,Subject,Chapter,Topic',
+      'Class 11,Chemistry,Mole Concept,Deleted: Percentage Yield',
+      'Class 11,Chemistry,Mole Concept,Stoichiometry',
+    ].join('\n');
+    const r = parseSyllabusUpload(csv, 'csv', { targetExam: 'NEET UG' });
+    const ch = r.chapters[0];
+    expect(ch.exams).toEqual(['NEET UG']);
+    expect(ch.targetExam).toBe('NEET UG');
+    expect(ch.expectedQuestions).toBeUndefined();
+    expect(ch.topics.map((t) => t.syllabusStatus)).toEqual(['out', 'in']);
+  });
+
+  it('keeps exams + expectedQuestions from a JSON syllabus payload too', () => {
+    const json = JSON.stringify([
+      {
+        standardClass: 'Class 11',
+        subject: 'Physics',
+        chapter: 'Kinematics',
+        expectedQuestions: 3,
+        exams: ['JEE Main', 'WBJEE'],
+        topics: [{ name: 'Motion in 1D', syllabusStatus: 'reduced' }],
+      },
+    ]);
+    const r = parseSyllabusUpload(json, 'json');
+    expect(r.chapters[0].expectedQuestions).toBe(3);
+    expect(r.chapters[0].exams).toEqual(['JEE Main', 'WBJEE']);
+    expect(r.chapters[0].targetExam).toBe('JEE Main');
+    expect(r.chapters[0].topics[0].syllabusStatus).toBe('reduced');
   });
 
   it('accepts JSON syllabus structures', () => {

@@ -36,6 +36,7 @@ export function hydrateSyllabusChapter(row: unknown): SyllabusChapter | null {
       const topic = (t && typeof t === 'object' ? t : {}) as Record<string, unknown>;
       const topicName = String(topic.name ?? '').trim();
       if (!topicName) return null;
+      const topicStatus = String(topic.syllabusStatus ?? topic.syllabus_status ?? '');
       return {
         id: String(topic.id ?? `${id}_top_${i + 1}`),
         name: topicName,
@@ -47,6 +48,9 @@ export function hydrateSyllabusChapter(row: unknown): SyllabusChapter | null {
         weightageLevel: (['Low', 'Medium', 'High'].includes(String(topic.weightageLevel))
           ? String(topic.weightageLevel)
           : 'Medium') as SyllabusTopic['weightageLevel'],
+        syllabusStatus: (['in', 'reduced', 'out'].includes(topicStatus)
+          ? topicStatus
+          : 'in') as SyllabusTopic['syllabusStatus'],
       };
     })
     .filter((t): t is SyllabusTopic => t !== null);
