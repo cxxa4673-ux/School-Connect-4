@@ -208,3 +208,103 @@ describe('platform question bank listing', () => {
     });
   });
 });
+
+/**
+ * The write path for the optional diagram/graph link (`questions.image_url`).
+ *
+ * Pinned here rather than in a UI test because the stored value is what every
+ * reader depends on: the server normalizes a pasted Google Drive Share link
+ * once, on write, so the admin console, the practice cards and the live test
+ * engine all get a URL an `<img src>` can load. An unsafe scheme is rejected
+ * with the rest of the row, matching this route's "never store half a paper"
+ * rule — and an absent link stays NULL instead of an empty string, so
+ * "has a diagram" stays one honest check downstream.
+ */
+describe('question diagram link on the write path', () => {
+  const SHARE = 'https://drive.google.com/file/d/1SBo3mOGndj9QIbwcEwp7Ckv0SFnXian5/view?usp=sharing';
+  const DIRECT = 'https://drive.google.com/uc?export=view&id=1SBo3mOGndj9QIbwcEwp7Ckv0SFnXian5';
+
+  function fakeWriteDb() {
+    let inserted: Record<string, unknown>[] | null = null;
+    const db = {
+      from: () => ({
+        // the pre-insert duplicate check against what is already banked
+        select: () => ({ in: () => ({ limit: () => Promise.resolve({ data: [] }) }) }),
+        insert: (rows: Record<string, unknown>[]) => {
+          inserted = Array.isArray(rows) ? rows : [rows as unknown as Record<string, unknown>];
+          return Promise.resolve({ error: null });
+        },
+      }),
+    };
+    return { db: db as any, getInserted: () => inserted };
+  }
+
+  const draft = (extra: Record<string, unknown> = {}) => ({
+    questionText: 'A particle moves on a curve shown in the figure. Its speed is?',
+    options: ['2 m/s', '4 m/s', '6 m/s', '8 m/s'],
+    correctOptionIndex: 1,
+    examType: 'JEE Main',
+    subject: 'Physics',
+    chapter: 'Kinematics',
+    ...extra,
+  });
+
+  async function postOne(body: Record<string, unknown>) {
+    const { app, routes } = fakeApp();
+    const { db, getInserted } = fakeWriteDb();
+    registerPlatformContent(app, vi.fn(), vi.fn(), () => db, () => true);
+    const { res, out } = fakeRes();
+    await routes.get('POST /api/platform-content/questions')!(
+      { user: { email: 'owner@example.com', id: 'u1' }, body: { items: [body] } }, res
+    );
+    return { out, getInserted };
+  }
+
+  it('stores a pasted Drive Share link in the direct-view form', async () => {
+    const { out, getInserted } = await postOne(draft({ imageUrl: SHARE }));
+    expect(out.status).toBe(200);
+    expect(out.body.ok).toBe(true);
+    expect(getInserted()![0].image_url).toBe(DIRECT);
+  });
+
+  it('accepts any other http(s) image host unchanged', async () => {
+    const { getInserted } = await postOne(draft({ imageUrl: 'https://img.example.com/fig/circuit-7.png' }));
+    expect(getInserted()![0].image_url).toBe('https://img.example.com/fig/circuit-7.png');
+  });
+
+  it('stores NULL, not an empty string, when the question has no figure', async () => {
+    const { getInserted } = await postOne(draft());
+    expect(getInserted()![0].image_url).toBeNull();
+  });
+
+  it('rejects a javascript: or data: link instead of storing it', async () => {
+    for (const bad of ['javascript:fetch("//evil")', 'data:image/svg+xml;base64,AAAA']) {
+      const { out, getInserted } = await postOne(draft({ imageUrl: bad }));
+      expect(out.body.code).toBe('INVALID_ROWS');
+      expect(out.body.message).toContain('http(s)');
+      // One invalid row rejects the whole batch — nothing may be written.
+      expect(getInserted()).toBeNull();
+    }
+  });
+
+  it('clears the link on PUT when the admin empties the field', async () => {
+    const { app, routes } = fakeApp();
+    let patch: Record<string, unknown> | null = null;
+    const db = {
+      from: () => ({
+        select: () => ({ eq: () => ({ maybeSingle: () => Promise.resolve({ data: { author_id: 'u1' }, error: null }) }) }),
+        update: (p: Record<string, unknown>) => {
+          patch = p;
+          return { eq: () => Promise.resolve({ error: null }) };
+        },
+      }),
+    };
+    registerPlatformContent(app, vi.fn(), vi.fn(), () => db as any, () => true);
+    const { res, out } = fakeRes();
+    await routes.get('PUT /api/platform-content/questions/:id')!(
+      { user: { email: 'owner@example.com', id: 'u1' }, params: { id: 'q1' }, body: { imageUrl: '' } }, res
+    );
+    expect(out.status).toBe(200);
+    expect(patch).toEqual({ image_url: null });
+  });
+});
