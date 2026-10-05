@@ -1,0 +1,1141 @@
+{
+  "generatedOn": "2026-10-05",
+  "examType": "JEE Main",
+  "year": 2023,
+  "source": {
+    "repository": "https://github.com/AnujKumarKushwaha795/question-bank-push",
+    "sourceRoot": "/tmp/qbank/data/questions/jee-main/2023",
+    "note": "Converted from the restored 24-file 2023 source corpus; this is not a claim that the source is an official NTA export."
+  },
+  "output": {
+    "directory": "data/question-banks/jee-pyq-full-2023",
+    "fileCount": 24,
+    "questionCount": 2160,
+    "subjectCounts": {
+      "Physics": 720,
+      "Chemistry": 718,
+      "Mathematics": 722
+    },
+    "ordering": [
+      "Physics",
+      "Chemistry",
+      "Mathematics"
+    ]
+  },
+  "answerVerification": {
+    "counts": {
+      "verified-source-key": 1319,
+      "source-key-conflict": 73,
+      "numerical-source-answer": 720,
+      "derived-from-explanation": 22,
+      "unresolved-answer-key": 24,
+      "derived-from-option-value": 2
+    },
+    "conflictCount": 73,
+    "conflicts": [
+      {
+        "file": "2023-apr-10-shift-2.json",
+        "sourceId": "1lgvr89zh",
+        "sourceAnswer": "C",
+        "answerVerificationStatus": "source-key-conflict",
+        "sourceImageUrls": [],
+        "sourceQuestionImageUrls": [],
+        "sourceOptionImageUrls": [],
+        "sourceExplanationImageUrls": []
+      },
+      {
+        "file": "2023-apr-10-shift-2.json",
+        "sourceId": "1lgvu0oop",
+        "sourceAnswer": "D",
+        "answerVerificationStatus": "source-key-conflict",
+        "sourceImageUrls": [],
+        "sourceQuestionImageUrls": [],
+        "sourceOptionImageUrls": [],
+        "sourceExplanationImageUrls": []
+      },
+      {
+        "file": "2023-apr-10-shift-2.json",
+        "sourceId": "1lgvul4xb",
+        "sourceAnswer": "C",
+        "answerVerificationStatus": "source-key-conflict",
+        "sourceImageUrls": [],
+        "sourceQuestionImageUrls": [],
+        "sourceOptionImageUrls": [],
+        "sourceExplanationImageUrls": []
+      },
+      {
+        "file": "2023-apr-10-shift-2.json",
+        "sourceId": "1lgvtv38n",
+        "sourceAnswer": "C",
+        "answerVerificationStatus": "source-key-conflict",
+        "sourceImageUrls": [],
+        "sourceQuestionImageUrls": [],
+        "sourceOptionImageUrls": [],
+        "sourceExplanationImageUrls": []
+      },
+      {
+        "file": "2023-apr-10-shift-2.json",
+        "sourceId": "1lgvum52e",
+        "sourceAnswer": "C",
+        "answerVerificationStatus": "source-key-conflict",
+        "sourceImageUrls": [],
+        "sourceQuestionImageUrls": [],
+        "sourceOptionImageUrls": [],
+        "sourceExplanationImageUrls": []
+      },
+      {
+        "file": "2023-apr-10-shift-1.json",
+        "sourceId": "1lgyfbw5p",
+        "sourceAnswer": "B",
+        "answerVerificationStatus": "source-key-conflict",
+        "sourceImageUrls": [],
+        "sourceQuestionImageUrls": [],
+        "sourceOptionImageUrls": [],
+        "sourceExplanationImageUrls": []
+      },
+      {
+        "file": "2023-apr-10-shift-1.json",
+        "sourceId": "1lgygw4e4",
+        "sourceAnswer": "C",
+        "answerVerificationStatus": "source-key-conflict",
+        "sourceImageUrls": [],
+        "sourceQuestionImageUrls": [],
+        "sourceOptionImageUrls": [],
+        "sourceExplanationImageUrls": []
+      },
+      {
+        "file": "2023-apr-10-shift-1.json",
+        "sourceId": "1lgyh4w33",
+        "sourceAnswer": "C",
+        "answerVerificationStatus": "source-key-conflict",
+        "sourceImageUrls": [],
+        "sourceQuestionImageUrls": [],
+        "sourceOptionImageUrls": [],
+        "sourceExplanationImageUrls": []
+      },
+      {
+        "file": "2023-apr-10-shift-1.json",
+        "sourceId": "1lgyg5fos",
+        "sourceAnswer": "C",
+        "answerVerificationStatus": "source-key-conflict",
+        "sourceImageUrls": [],
+        "sourceQuestionImageUrls": [],
+        "sourceOptionImageUrls": [],
+        "sourceExplanationImageUrls": []
+      },
+      {
+        "file": "2023-apr-11-shift-2.json",
+        "sourceId": "1lgswj9wf",
+        "sourceAnswer": "C",
+        "answerVerificationStatus": "source-key-conflict",
+        "sourceImageUrls": [],
+        "sourceQuestionImageUrls": [],
+        "sourceOptionImageUrls": [],
+        "sourceExplanationImageUrls": []
+      },
+      {
+        "file": "2023-apr-11-shift-2.json",
+        "sourceId": "1lgsxv5u7",
+        "sourceAnswer": "A",
+        "answerVerificationStatus": "source-key-conflict",
+        "sourceImageUrls": [],
+        "sourceQuestionImageUrls": [],
+        "sourceOptionImageUrls": [],
+        "sourceExplanationImageUrls": []
+      },
+      {
+        "file": "2023-apr-11-shift-2.json",
+        "sourceId": "1lgsy97rh",
+        "sourceAnswer": "D",
+        "answerVerificationStatus": "source-key-conflict",
+        "sourceImageUrls": [],
+        "sourceQuestionImageUrls": [],
+        "sourceOptionImageUrls": [],
+        "sourceExplanationImageUrls": []
+      },
+      {
+        "file": "2023-apr-11-shift-2.json",
+        "sourceId": "1lgsygi7r",
+        "sourceAnswer": "B",
+        "answerVerificationStatus": "source-key-conflict",
+        "sourceImageUrls": [],
+        "sourceQuestionImageUrls": [],
+        "sourceOptionImageUrls": [],
+        "sourceExplanationImageUrls": []
+      },
+      {
+        "file": "2023-apr-11-shift-2.json",
+        "sourceId": "1lgsvg819",
+        "sourceAnswer": "C",
+        "answerVerificationStatus": "source-key-conflict",
+        "sourceImageUrls": [],
+        "sourceQuestionImageUrls": [],
+        "sourceOptionImageUrls": [],
+        "sourceExplanationImageUrls": []
+      },
+      {
+        "file": "2023-apr-11-shift-2.json",
+        "sourceId": "1lgsvy5it",
+        "sourceAnswer": "B",
+        "answerVerificationStatus": "source-key-conflict",
+        "sourceImageUrls": [],
+        "sourceQuestionImageUrls": [],
+        "sourceOptionImageUrls": [],
+        "sourceExplanationImageUrls": []
+      },
+      {
+        "file": "2023-apr-11-shift-1.json",
+        "sourceId": "1lguzqkuf",
+        "sourceAnswer": "A",
+        "answerVerificationStatus": "source-key-conflict",
+        "sourceImageUrls": [],
+        "sourceQuestionImageUrls": [],
+        "sourceOptionImageUrls": [],
+        "sourceExplanationImageUrls": []
+      },
+      {
+        "file": "2023-apr-11-shift-1.json",
+        "sourceId": "1lguz6w0o",
+        "sourceAnswer": "D",
+        "answerVerificationStatus": "source-key-conflict",
+        "sourceImageUrls": [],
+        "sourceQuestionImageUrls": [],
+        "sourceOptionImageUrls": [],
+        "sourceExplanationImageUrls": []
+      },
+      {
+        "file": "2023-apr-11-shift-1.json",
+        "sourceId": "1lguzwndi",
+        "sourceAnswer": "A",
+        "answerVerificationStatus": "source-key-conflict",
+        "sourceImageUrls": [],
+        "sourceQuestionImageUrls": [],
+        "sourceOptionImageUrls": [],
+        "sourceExplanationImageUrls": []
+      },
+      {
+        "file": "2023-apr-12-shift-1.json",
+        "sourceId": "1lgrjkmq5",
+        "sourceAnswer": "C",
+        "answerVerificationStatus": "source-key-conflict",
+        "sourceImageUrls": [],
+        "sourceQuestionImageUrls": [],
+        "sourceOptionImageUrls": [],
+        "sourceExplanationImageUrls": []
+      },
+      {
+        "file": "2023-apr-12-shift-1.json",
+        "sourceId": "1lgrl0m11",
+        "sourceAnswer": "D",
+        "answerVerificationStatus": "source-key-conflict",
+        "sourceImageUrls": [],
+        "sourceQuestionImageUrls": [],
+        "sourceOptionImageUrls": [],
+        "sourceExplanationImageUrls": []
+      },
+      {
+        "file": "2023-apr-12-shift-1.json",
+        "sourceId": "1lgrkw6du",
+        "sourceAnswer": "B",
+        "answerVerificationStatus": "source-key-conflict",
+        "sourceImageUrls": [],
+        "sourceQuestionImageUrls": [],
+        "sourceOptionImageUrls": [],
+        "sourceExplanationImageUrls": []
+      },
+      {
+        "file": "2023-apr-13-shift-2.json",
+        "sourceId": "1lgp35q1o",
+        "sourceAnswer": "A",
+        "answerVerificationStatus": "source-key-conflict",
+        "sourceImageUrls": [],
+        "sourceQuestionImageUrls": [],
+        "sourceOptionImageUrls": [],
+        "sourceExplanationImageUrls": []
+      },
+      {
+        "file": "2023-apr-13-shift-2.json",
+        "sourceId": "1lgow1w1l",
+        "sourceAnswer": "A",
+        "answerVerificationStatus": "source-key-conflict",
+        "sourceImageUrls": [],
+        "sourceQuestionImageUrls": [],
+        "sourceOptionImageUrls": [],
+        "sourceExplanationImageUrls": []
+      },
+      {
+        "file": "2023-apr-15-shift-1.json",
+        "sourceId": "lgnyljm0",
+        "sourceAnswer": "A",
+        "answerVerificationStatus": "source-key-conflict",
+        "sourceImageUrls": [],
+        "sourceQuestionImageUrls": [],
+        "sourceOptionImageUrls": [],
+        "sourceExplanationImageUrls": []
+      },
+      {
+        "file": "2023-apr-15-shift-1.json",
+        "sourceId": "lgnzt580",
+        "sourceAnswer": "D",
+        "answerVerificationStatus": "source-key-conflict",
+        "sourceImageUrls": [],
+        "sourceQuestionImageUrls": [],
+        "sourceOptionImageUrls": [],
+        "sourceExplanationImageUrls": []
+      },
+      {
+        "file": "2023-apr-15-shift-1.json",
+        "sourceId": "lgnzloa4",
+        "sourceAnswer": "D",
+        "answerVerificationStatus": "source-key-conflict",
+        "sourceImageUrls": [],
+        "sourceQuestionImageUrls": [],
+        "sourceOptionImageUrls": [],
+        "sourceExplanationImageUrls": []
+      },
+      {
+        "file": "2023-apr-15-shift-1.json",
+        "sourceId": "lgnzajcc",
+        "sourceAnswer": "B",
+        "answerVerificationStatus": "source-key-conflict",
+        "sourceImageUrls": [],
+        "sourceQuestionImageUrls": [],
+        "sourceOptionImageUrls": [],
+        "sourceExplanationImageUrls": []
+      },
+      {
+        "file": "2023-apr-15-shift-1.json",
+        "sourceId": "lgnw7ha3",
+        "sourceAnswer": "C",
+        "answerVerificationStatus": "source-key-conflict",
+        "sourceImageUrls": [],
+        "sourceQuestionImageUrls": [],
+        "sourceOptionImageUrls": [],
+        "sourceExplanationImageUrls": []
+      },
+      {
+        "file": "2023-feb-01-shift-2.json",
+        "sourceId": "1ldnwcxts",
+        "sourceAnswer": "C",
+        "answerVerificationStatus": "source-key-conflict",
+        "sourceImageUrls": [],
+        "sourceQuestionImageUrls": [],
+        "sourceOptionImageUrls": [],
+        "sourceExplanationImageUrls": []
+      },
+      {
+        "file": "2023-feb-01-shift-2.json",
+        "sourceId": "1ldo2veix",
+        "sourceAnswer": "A",
+        "answerVerificationStatus": "source-key-conflict",
+        "sourceImageUrls": [],
+        "sourceQuestionImageUrls": [],
+        "sourceOptionImageUrls": [],
+        "sourceExplanationImageUrls": []
+      },
+      {
+        "file": "2023-feb-01-shift-1.json",
+        "sourceId": "1ldofpzui",
+        "sourceAnswer": "B",
+        "answerVerificationStatus": "source-key-conflict",
+        "sourceImageUrls": [
+          "https://app-content.cdn.examgoal.net/fly/@width/image/1le6y9k62/70351e9e-3f9d-4e71-8216-f71dc416f83d/59697ba0-ade3-11ed-88ce-eb0402d729eb/file-1le6y9k63.png?format=png"
+        ],
+        "sourceQuestionImageUrls": [],
+        "sourceOptionImageUrls": [],
+        "sourceExplanationImageUrls": [
+          "https://app-content.cdn.examgoal.net/fly/@width/image/1le6y9k62/70351e9e-3f9d-4e71-8216-f71dc416f83d/59697ba0-ade3-11ed-88ce-eb0402d729eb/file-1le6y9k63.png?format=png"
+        ]
+      },
+      {
+        "file": "2023-feb-01-shift-1.json",
+        "sourceId": "1ldoiprbs",
+        "sourceAnswer": "B",
+        "answerVerificationStatus": "source-key-conflict",
+        "sourceImageUrls": [],
+        "sourceQuestionImageUrls": [],
+        "sourceOptionImageUrls": [],
+        "sourceExplanationImageUrls": []
+      },
+      {
+        "file": "2023-feb-01-shift-1.json",
+        "sourceId": "1ldojeb80",
+        "sourceAnswer": "C",
+        "answerVerificationStatus": "source-key-conflict",
+        "sourceImageUrls": [],
+        "sourceQuestionImageUrls": [],
+        "sourceOptionImageUrls": [],
+        "sourceExplanationImageUrls": []
+      },
+      {
+        "file": "2023-feb-01-shift-1.json",
+        "sourceId": "1ldom652p",
+        "sourceAnswer": "B",
+        "answerVerificationStatus": "source-key-conflict",
+        "sourceImageUrls": [],
+        "sourceQuestionImageUrls": [],
+        "sourceOptionImageUrls": [],
+        "sourceExplanationImageUrls": []
+      },
+      {
+        "file": "2023-jan-24-shift-2.json",
+        "sourceId": "1ldwrer3c",
+        "sourceAnswer": "A",
+        "answerVerificationStatus": "source-key-conflict",
+        "sourceImageUrls": [],
+        "sourceQuestionImageUrls": [],
+        "sourceOptionImageUrls": [],
+        "sourceExplanationImageUrls": []
+      },
+      {
+        "file": "2023-jan-25-shift-2.json",
+        "sourceId": "1ldu0t1mv",
+        "sourceAnswer": "B",
+        "answerVerificationStatus": "source-key-conflict",
+        "sourceImageUrls": [
+          "https://app-content.cdn.examgoal.net/fly/@width/image/1ledtqgv2/bdcd6c28-0f60-4bef-9003-046012f5ac72/1e83c6f0-b1ab-11ed-afb4-c9dda1bdb882/file-1ledtqgv3.png?format=png",
+          "https://app-content.cdn.examgoal.net/fly/@width/image/1ledtsuec/5e890023-8f57-4c47-99dc-b6b3f6641214/60969a40-b1ab-11ed-8e7a-cdae5879fb93/file-1ledtsued.png?format=png",
+          "https://app-content.cdn.examgoal.net/fly/@width/image/1ledtwkvv/dd03c611-7273-46bb-8a7e-6f6a85350be9/c879e8b0-b1ab-11ed-8e7a-cdae5879fb93/file-1ledtwkvw.png?format=png",
+          "https://app-content.cdn.examgoal.net/fly/@width/image/1ledtyu4e/2d5dee9b-1d89-42af-9139-cf31b2735441/073ad1e0-b1ac-11ed-8e7a-cdae5879fb93/file-1ledtyu4f.png?format=png"
+        ],
+        "sourceQuestionImageUrls": [],
+        "sourceOptionImageUrls": [],
+        "sourceExplanationImageUrls": [
+          "https://app-content.cdn.examgoal.net/fly/@width/image/1ledtqgv2/bdcd6c28-0f60-4bef-9003-046012f5ac72/1e83c6f0-b1ab-11ed-afb4-c9dda1bdb882/file-1ledtqgv3.png?format=png",
+          "https://app-content.cdn.examgoal.net/fly/@width/image/1ledtsuec/5e890023-8f57-4c47-99dc-b6b3f6641214/60969a40-b1ab-11ed-8e7a-cdae5879fb93/file-1ledtsued.png?format=png",
+          "https://app-content.cdn.examgoal.net/fly/@width/image/1ledtwkvv/dd03c611-7273-46bb-8a7e-6f6a85350be9/c879e8b0-b1ab-11ed-8e7a-cdae5879fb93/file-1ledtwkvw.png?format=png",
+          "https://app-content.cdn.examgoal.net/fly/@width/image/1ledtyu4e/2d5dee9b-1d89-42af-9139-cf31b2735441/073ad1e0-b1ac-11ed-8e7a-cdae5879fb93/file-1ledtyu4f.png?format=png"
+        ]
+      },
+      {
+        "file": "2023-jan-25-shift-1.json",
+        "sourceId": "1lduhfwgx",
+        "sourceAnswer": "B",
+        "answerVerificationStatus": "source-key-conflict",
+        "sourceImageUrls": [],
+        "sourceQuestionImageUrls": [],
+        "sourceOptionImageUrls": [],
+        "sourceExplanationImageUrls": []
+      },
+      {
+        "file": "2023-jan-25-shift-1.json",
+        "sourceId": "1lduhmrk0",
+        "sourceAnswer": "A",
+        "answerVerificationStatus": "source-key-conflict",
+        "sourceImageUrls": [],
+        "sourceQuestionImageUrls": [],
+        "sourceOptionImageUrls": [],
+        "sourceExplanationImageUrls": []
+      },
+      {
+        "file": "2023-jan-25-shift-1.json",
+        "sourceId": "1lduhhs4l",
+        "sourceAnswer": "A",
+        "answerVerificationStatus": "source-key-conflict",
+        "sourceImageUrls": [],
+        "sourceQuestionImageUrls": [],
+        "sourceOptionImageUrls": [],
+        "sourceExplanationImageUrls": []
+      },
+      {
+        "file": "2023-jan-25-shift-1.json",
+        "sourceId": "1lduhnwsf",
+        "sourceAnswer": "A",
+        "answerVerificationStatus": "source-key-conflict",
+        "sourceImageUrls": [],
+        "sourceQuestionImageUrls": [],
+        "sourceOptionImageUrls": [],
+        "sourceExplanationImageUrls": []
+      },
+      {
+        "file": "2023-jan-25-shift-1.json",
+        "sourceId": "1ldukhi7m",
+        "sourceAnswer": "C",
+        "answerVerificationStatus": "source-key-conflict",
+        "sourceImageUrls": [
+          "https://cracku.in/media/uploads/image_jAJVu1j.png",
+          "https://cracku.in/media/uploads/image_S0XRC3f.png",
+          "https://cracku.in/media/uploads/image_DQbkenT.png",
+          "https://cracku.in/media/uploads/image_rmMrbjo.png"
+        ],
+        "sourceQuestionImageUrls": [],
+        "sourceOptionImageUrls": [
+          "https://cracku.in/media/uploads/image_jAJVu1j.png",
+          "https://cracku.in/media/uploads/image_S0XRC3f.png",
+          "https://cracku.in/media/uploads/image_DQbkenT.png",
+          "https://cracku.in/media/uploads/image_rmMrbjo.png"
+        ],
+        "sourceExplanationImageUrls": []
+      },
+      {
+        "file": "2023-jan-25-shift-1.json",
+        "sourceId": "1ldv1kqtg",
+        "sourceAnswer": "A",
+        "answerVerificationStatus": "source-key-conflict",
+        "sourceImageUrls": [],
+        "sourceQuestionImageUrls": [],
+        "sourceOptionImageUrls": [],
+        "sourceExplanationImageUrls": []
+      },
+      {
+        "file": "2023-jan-29-shift-2.json",
+        "sourceId": "1lds9clec",
+        "sourceAnswer": "B",
+        "answerVerificationStatus": "source-key-conflict",
+        "sourceImageUrls": [],
+        "sourceQuestionImageUrls": [],
+        "sourceOptionImageUrls": [],
+        "sourceExplanationImageUrls": []
+      },
+      {
+        "file": "2023-jan-29-shift-2.json",
+        "sourceId": "1ldscohtd",
+        "sourceAnswer": "D",
+        "answerVerificationStatus": "source-key-conflict",
+        "sourceImageUrls": [],
+        "sourceQuestionImageUrls": [],
+        "sourceOptionImageUrls": [],
+        "sourceExplanationImageUrls": []
+      },
+      {
+        "file": "2023-jan-29-shift-2.json",
+        "sourceId": "1ldsc9ica",
+        "sourceAnswer": "D",
+        "answerVerificationStatus": "source-key-conflict",
+        "sourceImageUrls": [],
+        "sourceQuestionImageUrls": [],
+        "sourceOptionImageUrls": [],
+        "sourceExplanationImageUrls": []
+      },
+      {
+        "file": "2023-jan-30-shift-1.json",
+        "sourceId": "1ldr3f16z",
+        "sourceAnswer": "A",
+        "answerVerificationStatus": "source-key-conflict",
+        "sourceImageUrls": [],
+        "sourceQuestionImageUrls": [],
+        "sourceOptionImageUrls": [],
+        "sourceExplanationImageUrls": []
+      },
+      {
+        "file": "2023-jan-31-shift-2.json",
+        "sourceId": "ldo6n798",
+        "sourceAnswer": "B",
+        "answerVerificationStatus": "source-key-conflict",
+        "sourceImageUrls": [],
+        "sourceQuestionImageUrls": [],
+        "sourceOptionImageUrls": [],
+        "sourceExplanationImageUrls": []
+      },
+      {
+        "file": "2023-jan-31-shift-2.json",
+        "sourceId": "ldo9dqg6",
+        "sourceAnswer": "D",
+        "answerVerificationStatus": "source-key-conflict",
+        "sourceImageUrls": [],
+        "sourceQuestionImageUrls": [],
+        "sourceOptionImageUrls": [],
+        "sourceExplanationImageUrls": []
+      },
+      {
+        "file": "2023-jan-31-shift-2.json",
+        "sourceId": "ldo8l1qg",
+        "sourceAnswer": "D",
+        "answerVerificationStatus": "source-key-conflict",
+        "sourceImageUrls": [
+          "https://cracku.in/media/uploads/image_fQAalXB.png",
+          "https://cracku.in/media/uploads/image_9YfCSVZ.png",
+          "https://cracku.in/media/uploads/image_RCGPHLz.png",
+          "https://cracku.in/media/uploads/image_sM1WsCG.png"
+        ],
+        "sourceQuestionImageUrls": [],
+        "sourceOptionImageUrls": [
+          "https://cracku.in/media/uploads/image_fQAalXB.png",
+          "https://cracku.in/media/uploads/image_9YfCSVZ.png",
+          "https://cracku.in/media/uploads/image_RCGPHLz.png",
+          "https://cracku.in/media/uploads/image_sM1WsCG.png"
+        ],
+        "sourceExplanationImageUrls": []
+      },
+      {
+        "file": "2023-jan-31-shift-1.json",
+        "sourceId": "1ldpjqlnt",
+        "sourceAnswer": "B",
+        "answerVerificationStatus": "source-key-conflict",
+        "sourceImageUrls": [],
+        "sourceQuestionImageUrls": [],
+        "sourceOptionImageUrls": [],
+        "sourceExplanationImageUrls": []
+      },
+      {
+        "file": "2023-jan-31-shift-1.json",
+        "sourceId": "1ldpora9b",
+        "sourceAnswer": "B",
+        "answerVerificationStatus": "source-key-conflict",
+        "sourceImageUrls": [
+          "https://cracku.in/media/uploads/image_IcLQuhs.png",
+          "https://cracku.in/media/uploads/image_69MVg8G.png",
+          "https://cracku.in/media/uploads/image_0T96FRh.png",
+          "https://cracku.in/media/uploads/image_BBBiQx5.png"
+        ],
+        "sourceQuestionImageUrls": [],
+        "sourceOptionImageUrls": [
+          "https://cracku.in/media/uploads/image_IcLQuhs.png",
+          "https://cracku.in/media/uploads/image_69MVg8G.png",
+          "https://cracku.in/media/uploads/image_0T96FRh.png",
+          "https://cracku.in/media/uploads/image_BBBiQx5.png"
+        ],
+        "sourceExplanationImageUrls": []
+      },
+      {
+        "file": "2023-apr-06-shift-2.json",
+        "sourceId": "1lh2zv88f",
+        "sourceAnswer": "D",
+        "answerVerificationStatus": "source-key-conflict",
+        "sourceImageUrls": [],
+        "sourceQuestionImageUrls": [],
+        "sourceOptionImageUrls": [],
+        "sourceExplanationImageUrls": []
+      },
+      {
+        "file": "2023-apr-06-shift-2.json",
+        "sourceId": "1lh2zozli",
+        "sourceAnswer": "D",
+        "answerVerificationStatus": "source-key-conflict",
+        "sourceImageUrls": [],
+        "sourceQuestionImageUrls": [],
+        "sourceOptionImageUrls": [],
+        "sourceExplanationImageUrls": []
+      },
+      {
+        "file": "2023-apr-06-shift-2.json",
+        "sourceId": "1lh30tspu",
+        "sourceAnswer": "C",
+        "answerVerificationStatus": "source-key-conflict",
+        "sourceImageUrls": [],
+        "sourceQuestionImageUrls": [],
+        "sourceOptionImageUrls": [],
+        "sourceExplanationImageUrls": []
+      },
+      {
+        "file": "2023-apr-06-shift-2.json",
+        "sourceId": "1lh327e1j",
+        "sourceAnswer": "B",
+        "answerVerificationStatus": "source-key-conflict",
+        "sourceImageUrls": [],
+        "sourceQuestionImageUrls": [],
+        "sourceOptionImageUrls": [],
+        "sourceExplanationImageUrls": []
+      },
+      {
+        "file": "2023-apr-06-shift-2.json",
+        "sourceId": "1lh32iw9g",
+        "sourceAnswer": "A",
+        "answerVerificationStatus": "source-key-conflict",
+        "sourceImageUrls": [],
+        "sourceQuestionImageUrls": [],
+        "sourceOptionImageUrls": [],
+        "sourceExplanationImageUrls": []
+      },
+      {
+        "file": "2023-apr-06-shift-2.json",
+        "sourceId": "1lh329qjt",
+        "sourceAnswer": "D",
+        "answerVerificationStatus": "source-key-conflict",
+        "sourceImageUrls": [],
+        "sourceQuestionImageUrls": [],
+        "sourceOptionImageUrls": [],
+        "sourceExplanationImageUrls": []
+      },
+      {
+        "file": "2023-apr-06-shift-2.json",
+        "sourceId": "1lh31sl33",
+        "sourceAnswer": "B",
+        "answerVerificationStatus": "source-key-conflict",
+        "sourceImageUrls": [],
+        "sourceQuestionImageUrls": [],
+        "sourceOptionImageUrls": [],
+        "sourceExplanationImageUrls": []
+      },
+      {
+        "file": "2023-apr-06-shift-1.json",
+        "sourceId": "1lh24ku0k",
+        "sourceAnswer": "C",
+        "answerVerificationStatus": "source-key-conflict",
+        "sourceImageUrls": [],
+        "sourceQuestionImageUrls": [],
+        "sourceOptionImageUrls": [],
+        "sourceExplanationImageUrls": []
+      },
+      {
+        "file": "2023-apr-06-shift-1.json",
+        "sourceId": "1lh27pci2",
+        "sourceAnswer": "C",
+        "answerVerificationStatus": "source-key-conflict",
+        "sourceImageUrls": [],
+        "sourceQuestionImageUrls": [],
+        "sourceOptionImageUrls": [],
+        "sourceExplanationImageUrls": []
+      },
+      {
+        "file": "2023-apr-06-shift-1.json",
+        "sourceId": "1lh27my4y",
+        "sourceAnswer": "D",
+        "answerVerificationStatus": "source-key-conflict",
+        "sourceImageUrls": [],
+        "sourceQuestionImageUrls": [],
+        "sourceOptionImageUrls": [],
+        "sourceExplanationImageUrls": []
+      },
+      {
+        "file": "2023-apr-06-shift-1.json",
+        "sourceId": "1lh2991g2",
+        "sourceAnswer": "A",
+        "answerVerificationStatus": "source-key-conflict",
+        "sourceImageUrls": [],
+        "sourceQuestionImageUrls": [],
+        "sourceOptionImageUrls": [],
+        "sourceExplanationImageUrls": []
+      },
+      {
+        "file": "2023-apr-06-shift-1.json",
+        "sourceId": "1lh27ear9",
+        "sourceAnswer": "C",
+        "answerVerificationStatus": "source-key-conflict",
+        "sourceImageUrls": [
+          "https://app-content.cdn.examgoal.net/fly/@width/image/6y3zli1llm8rj7c/a9a7510c-15f6-46a4-bc58-652933d8e6f5/adea8070-40e1-11ee-8358-1796f8234e47/file-6y3zli1llm8rj7d.png?format=png"
+        ],
+        "sourceQuestionImageUrls": [],
+        "sourceOptionImageUrls": [],
+        "sourceExplanationImageUrls": [
+          "https://app-content.cdn.examgoal.net/fly/@width/image/6y3zli1llm8rj7c/a9a7510c-15f6-46a4-bc58-652933d8e6f5/adea8070-40e1-11ee-8358-1796f8234e47/file-6y3zli1llm8rj7d.png?format=png"
+        ]
+      },
+      {
+        "file": "2023-apr-06-shift-1.json",
+        "sourceId": "1lh200ul0",
+        "sourceAnswer": "A",
+        "answerVerificationStatus": "source-key-conflict",
+        "sourceImageUrls": [],
+        "sourceQuestionImageUrls": [],
+        "sourceOptionImageUrls": [],
+        "sourceExplanationImageUrls": []
+      },
+      {
+        "file": "2023-apr-06-shift-1.json",
+        "sourceId": "1lh22m2xj",
+        "sourceAnswer": "C",
+        "answerVerificationStatus": "source-key-conflict",
+        "sourceImageUrls": [],
+        "sourceQuestionImageUrls": [],
+        "sourceOptionImageUrls": [],
+        "sourceExplanationImageUrls": []
+      },
+      {
+        "file": "2023-apr-06-shift-1.json",
+        "sourceId": "1lh21bstu",
+        "sourceAnswer": "A",
+        "answerVerificationStatus": "source-key-conflict",
+        "sourceImageUrls": [],
+        "sourceQuestionImageUrls": [],
+        "sourceOptionImageUrls": [],
+        "sourceExplanationImageUrls": []
+      },
+      {
+        "file": "2023-apr-06-shift-1.json",
+        "sourceId": "1lh216te7",
+        "sourceAnswer": "B",
+        "answerVerificationStatus": "source-key-conflict",
+        "sourceImageUrls": [],
+        "sourceQuestionImageUrls": [],
+        "sourceOptionImageUrls": [],
+        "sourceExplanationImageUrls": []
+      },
+      {
+        "file": "2023-apr-08-shift-2.json",
+        "sourceId": "1lgysk2xy",
+        "sourceAnswer": "C",
+        "answerVerificationStatus": "source-key-conflict",
+        "sourceImageUrls": [],
+        "sourceQuestionImageUrls": [],
+        "sourceOptionImageUrls": [],
+        "sourceExplanationImageUrls": []
+      },
+      {
+        "file": "2023-apr-08-shift-2.json",
+        "sourceId": "1lgys8ty2",
+        "sourceAnswer": "B",
+        "answerVerificationStatus": "source-key-conflict",
+        "sourceImageUrls": [],
+        "sourceQuestionImageUrls": [],
+        "sourceOptionImageUrls": [],
+        "sourceExplanationImageUrls": []
+      },
+      {
+        "file": "2023-apr-08-shift-2.json",
+        "sourceId": "1lgyrpygh",
+        "sourceAnswer": "A",
+        "answerVerificationStatus": "source-key-conflict",
+        "sourceImageUrls": [],
+        "sourceQuestionImageUrls": [],
+        "sourceOptionImageUrls": [],
+        "sourceExplanationImageUrls": []
+      },
+      {
+        "file": "2023-apr-08-shift-1.json",
+        "sourceId": "1lh01di29",
+        "sourceAnswer": "A",
+        "answerVerificationStatus": "source-key-conflict",
+        "sourceImageUrls": [],
+        "sourceQuestionImageUrls": [],
+        "sourceOptionImageUrls": [],
+        "sourceExplanationImageUrls": []
+      },
+      {
+        "file": "2023-apr-08-shift-1.json",
+        "sourceId": "1lh022hep",
+        "sourceAnswer": "B",
+        "answerVerificationStatus": "source-key-conflict",
+        "sourceImageUrls": [],
+        "sourceQuestionImageUrls": [],
+        "sourceOptionImageUrls": [],
+        "sourceExplanationImageUrls": []
+      },
+      {
+        "file": "2023-apr-08-shift-1.json",
+        "sourceId": "1lh02wxn8",
+        "sourceAnswer": "C",
+        "answerVerificationStatus": "source-key-conflict",
+        "sourceImageUrls": [],
+        "sourceQuestionImageUrls": [],
+        "sourceOptionImageUrls": [],
+        "sourceExplanationImageUrls": []
+      }
+    ],
+    "policy": "No option index is invented. Numerical or unresolved source answers remain in correctAnswer with correctOptionIndex null."
+  },
+  "images": {
+    "driveFolder": "https://drive.google.com/drive/folders/1euhXlfZCHM-hU3Hn3cN73GaaiYrNXsyQ",
+    "uniqueSourceImageUrlCount": 1137,
+    "uniqueQuestionImageUrlCount": 607,
+    "uniqueOptionImageUrlCount": 286,
+    "uniqueExplanationImageUrlCount": 533,
+    "questionCountWithSourceImages": 527,
+    "driveAssetsUploaded": 0,
+    "policy": "imageUrl is null for source figures until the image is fetched, verified, uploaded to Drive, and its Drive view URL is known."
+  },
+  "files": [
+    {
+      "file": "2023-apr-10-shift-2.json",
+      "sourceFile": "jee-main-2023-online-10th-april-evening-shift.json",
+      "shiftOrSet": "April 10, 2023 Shift 2",
+      "session": "evening",
+      "questionCount": 90,
+      "subjectCounts": {
+        "Physics": 30,
+        "Chemistry": 30,
+        "Mathematics": 30
+      },
+      "sourceImages": 23
+    },
+    {
+      "file": "2023-apr-10-shift-1.json",
+      "sourceFile": "jee-main-2023-online-10th-april-morning-shift.json",
+      "shiftOrSet": "April 10, 2023 Shift 1",
+      "session": "morning",
+      "questionCount": 90,
+      "subjectCounts": {
+        "Physics": 30,
+        "Chemistry": 30,
+        "Mathematics": 30
+      },
+      "sourceImages": 21
+    },
+    {
+      "file": "2023-apr-11-shift-2.json",
+      "sourceFile": "jee-main-2023-online-11th-april-evening-shift.json",
+      "shiftOrSet": "April 11, 2023 Shift 2",
+      "session": "evening",
+      "questionCount": 90,
+      "subjectCounts": {
+        "Physics": 30,
+        "Chemistry": 30,
+        "Mathematics": 30
+      },
+      "sourceImages": 19
+    },
+    {
+      "file": "2023-apr-11-shift-1.json",
+      "sourceFile": "jee-main-2023-online-11th-april-morning-shift.json",
+      "shiftOrSet": "April 11, 2023 Shift 1",
+      "session": "morning",
+      "questionCount": 90,
+      "subjectCounts": {
+        "Physics": 30,
+        "Chemistry": 30,
+        "Mathematics": 30
+      },
+      "sourceImages": 22
+    },
+    {
+      "file": "2023-apr-12-shift-1.json",
+      "sourceFile": "jee-main-2023-online-12th-april-morning-shift.json",
+      "shiftOrSet": "April 12, 2023 Shift 1",
+      "session": "morning",
+      "questionCount": 90,
+      "subjectCounts": {
+        "Physics": 30,
+        "Chemistry": 30,
+        "Mathematics": 30
+      },
+      "sourceImages": 15
+    },
+    {
+      "file": "2023-apr-13-shift-2.json",
+      "sourceFile": "jee-main-2023-online-13th-april-evening-shift.json",
+      "shiftOrSet": "April 13, 2023 Shift 2",
+      "session": "evening",
+      "questionCount": 90,
+      "subjectCounts": {
+        "Physics": 30,
+        "Chemistry": 30,
+        "Mathematics": 30
+      },
+      "sourceImages": 16
+    },
+    {
+      "file": "2023-apr-13-shift-1.json",
+      "sourceFile": "jee-main-2023-online-13th-april-morning-shift.json",
+      "shiftOrSet": "April 13, 2023 Shift 1",
+      "session": "morning",
+      "questionCount": 90,
+      "subjectCounts": {
+        "Physics": 30,
+        "Chemistry": 30,
+        "Mathematics": 30
+      },
+      "sourceImages": 18
+    },
+    {
+      "file": "2023-apr-15-shift-1.json",
+      "sourceFile": "jee-main-2023-online-15th-april-morning-shift.json",
+      "shiftOrSet": "April 15, 2023 Shift 1",
+      "session": "morning",
+      "questionCount": 90,
+      "subjectCounts": {
+        "Physics": 30,
+        "Chemistry": 30,
+        "Mathematics": 30
+      },
+      "sourceImages": 23
+    },
+    {
+      "file": "2023-feb-01-shift-2.json",
+      "sourceFile": "jee-main-2023-online-1st-february-evening-shift.json",
+      "shiftOrSet": "February 1, 2023 Shift 2",
+      "session": "evening",
+      "questionCount": 90,
+      "subjectCounts": {
+        "Physics": 30,
+        "Chemistry": 30,
+        "Mathematics": 30
+      },
+      "sourceImages": 25
+    },
+    {
+      "file": "2023-feb-01-shift-1.json",
+      "sourceFile": "jee-main-2023-online-1st-february-morning-shift.json",
+      "shiftOrSet": "February 1, 2023 Shift 1",
+      "session": "morning",
+      "questionCount": 90,
+      "subjectCounts": {
+        "Physics": 30,
+        "Chemistry": 30,
+        "Mathematics": 30
+      },
+      "sourceImages": 26
+    },
+    {
+      "file": "2023-jan-24-shift-2.json",
+      "sourceFile": "jee-main-2023-online-24th-january-evening-shift.json",
+      "shiftOrSet": "January 24, 2023 Shift 2",
+      "session": "evening",
+      "questionCount": 90,
+      "subjectCounts": {
+        "Physics": 30,
+        "Chemistry": 30,
+        "Mathematics": 30
+      },
+      "sourceImages": 26
+    },
+    {
+      "file": "2023-jan-24-shift-1.json",
+      "sourceFile": "jee-main-2023-online-24th-january-morning-shift.json",
+      "shiftOrSet": "January 24, 2023 Shift 1",
+      "session": "morning",
+      "questionCount": 90,
+      "subjectCounts": {
+        "Physics": 30,
+        "Chemistry": 30,
+        "Mathematics": 30
+      },
+      "sourceImages": 30
+    },
+    {
+      "file": "2023-jan-25-shift-2.json",
+      "sourceFile": "jee-main-2023-online-25th-january-evening-shift.json",
+      "shiftOrSet": "January 25, 2023 Shift 2",
+      "session": "evening",
+      "questionCount": 90,
+      "subjectCounts": {
+        "Physics": 30,
+        "Chemistry": 30,
+        "Mathematics": 30
+      },
+      "sourceImages": 29
+    },
+    {
+      "file": "2023-jan-25-shift-1.json",
+      "sourceFile": "jee-main-2023-online-25th-january-morning-shift.json",
+      "shiftOrSet": "January 25, 2023 Shift 1",
+      "session": "morning",
+      "questionCount": 90,
+      "subjectCounts": {
+        "Physics": 30,
+        "Chemistry": 30,
+        "Mathematics": 30
+      },
+      "sourceImages": 24
+    },
+    {
+      "file": "2023-jan-29-shift-2.json",
+      "sourceFile": "jee-main-2023-online-29th-january-evening-shift.json",
+      "shiftOrSet": "January 29, 2023 Shift 2",
+      "session": "evening",
+      "questionCount": 90,
+      "subjectCounts": {
+        "Physics": 30,
+        "Chemistry": 30,
+        "Mathematics": 30
+      },
+      "sourceImages": 16
+    },
+    {
+      "file": "2023-jan-29-shift-1.json",
+      "sourceFile": "jee-main-2023-online-29th-january-morning-shift.json",
+      "shiftOrSet": "January 29, 2023 Shift 1",
+      "session": "morning",
+      "questionCount": 90,
+      "subjectCounts": {
+        "Physics": 30,
+        "Chemistry": 30,
+        "Mathematics": 30
+      },
+      "sourceImages": 27
+    },
+    {
+      "file": "2023-jan-30-shift-2.json",
+      "sourceFile": "jee-main-2023-online-30th-january-evening-shift.json",
+      "shiftOrSet": "January 30, 2023 Shift 2",
+      "session": "evening",
+      "questionCount": 90,
+      "subjectCounts": {
+        "Physics": 30,
+        "Chemistry": 30,
+        "Mathematics": 30
+      },
+      "sourceImages": 22
+    },
+    {
+      "file": "2023-jan-30-shift-1.json",
+      "sourceFile": "jee-main-2023-online-30th-january-morning-shift.json",
+      "shiftOrSet": "January 30, 2023 Shift 1",
+      "session": "morning",
+      "questionCount": 90,
+      "subjectCounts": {
+        "Physics": 30,
+        "Chemistry": 30,
+        "Mathematics": 30
+      },
+      "sourceImages": 22
+    },
+    {
+      "file": "2023-jan-31-shift-2.json",
+      "sourceFile": "jee-main-2023-online-31st-january-evening-shift.json",
+      "shiftOrSet": "January 31, 2023 Shift 2",
+      "session": "evening",
+      "questionCount": 90,
+      "subjectCounts": {
+        "Physics": 30,
+        "Chemistry": 30,
+        "Mathematics": 30
+      },
+      "sourceImages": 20
+    },
+    {
+      "file": "2023-jan-31-shift-1.json",
+      "sourceFile": "jee-main-2023-online-31st-january-morning-shift.json",
+      "shiftOrSet": "January 31, 2023 Shift 1",
+      "session": "morning",
+      "questionCount": 90,
+      "subjectCounts": {
+        "Physics": 30,
+        "Chemistry": 29,
+        "Mathematics": 31
+      },
+      "sourceImages": 25
+    },
+    {
+      "file": "2023-apr-06-shift-2.json",
+      "sourceFile": "jee-main-2023-online-6th-april-evening-shift.json",
+      "shiftOrSet": "April 6, 2023 Shift 2",
+      "session": "evening",
+      "questionCount": 90,
+      "subjectCounts": {
+        "Physics": 30,
+        "Chemistry": 29,
+        "Mathematics": 31
+      },
+      "sourceImages": 19
+    },
+    {
+      "file": "2023-apr-06-shift-1.json",
+      "sourceFile": "jee-main-2023-online-6th-april-morning-shift.json",
+      "shiftOrSet": "April 6, 2023 Shift 1",
+      "session": "morning",
+      "questionCount": 90,
+      "subjectCounts": {
+        "Physics": 30,
+        "Chemistry": 30,
+        "Mathematics": 30
+      },
+      "sourceImages": 23
+    },
+    {
+      "file": "2023-apr-08-shift-2.json",
+      "sourceFile": "jee-main-2023-online-8th-april-evening-shift.json",
+      "shiftOrSet": "April 8, 2023 Shift 2",
+      "session": "evening",
+      "questionCount": 90,
+      "subjectCounts": {
+        "Physics": 30,
+        "Chemistry": 30,
+        "Mathematics": 30
+      },
+      "sourceImages": 17
+    },
+    {
+      "file": "2023-apr-08-shift-1.json",
+      "sourceFile": "jee-main-2023-online-8th-april-morning-shift.json",
+      "shiftOrSet": "April 8, 2023 Shift 1",
+      "session": "morning",
+      "questionCount": 90,
+      "subjectCounts": {
+        "Physics": 30,
+        "Chemistry": 30,
+        "Mathematics": 30
+      },
+      "sourceImages": 19
+    }
+  ]
+}

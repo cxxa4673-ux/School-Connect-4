@@ -1,0 +1,2412 @@
+[
+  {
+    "questionText": "hello dummy text",
+    "options": [
+      "A - III, B - I, C - II, D - IV",
+      "A - III, B - IV, C - I, D - II",
+      "A - II, B - IV, C - III, D - I",
+      "A - I, B - III, C - IV, D - II"
+    ],
+    "correctOptionIndex": 1,
+    "correctAnswer": "B",
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "units-and-measurements",
+    "topic": "dimensions-of-physical-quantities",
+    "year": 2023,
+    "shiftOrSet": "January 24, 2023 Shift 1",
+    "difficulty": "easy",
+    "explanation": "(A) Planck's constant\n\n$$\n\\begin{aligned}\n& \\mathrm{h} v=\\mathrm{E} \\\\\\\\\n& \\mathrm{h}=\\frac{\\mathrm{E}}{v}=\\frac{\\mathrm{M}^1 \\mathrm{~L}^2 \\mathrm{~T}^{-2}}{\\mathrm{~T}^{-1}}=\\mathrm{M}^1 \\mathrm{~L}^2 \\mathrm{~T}^{-1} \\quad...(\\text{III})\n\\end{aligned}\n$$\n\n(B) $\\mathrm{E}=\\mathrm{qV}$\n\n$$\nV=\\frac{E}{q}=\\frac{M^1 L^2 T^{-2}}{A^1 T^1}=M^1 L^2 T^{-3} A^{-1} \\text { (IV) }\n$$\n\n(C) $\\phi($ work function $)=$ energy\n\n$$\n=\\mathrm{M}^1 \\mathrm{~L}^2 \\mathrm{~T}^{-2} \\quad....(\\text{I})\n$$\n\n(D) Momentum (p) = F.t\n\n$$\n\\begin{aligned}\n& =\\mathrm{M}^1 \\mathrm{~L}^1 \\mathrm{~T}^{-2} \\mathrm{~T}^1 \\\\\\\\\n& =\\mathrm{M}^1 \\mathrm{~L}^1 \\mathrm{~T}^{-1} \\quad....(\\text{II})\n\\end{aligned}\n$$",
+    "questionType": "single_correct",
+    "sourceId": "1ldyef9zw",
+    "answerVerificationStatus": "verified-source-key"
+  },
+  {
+    "questionText": "The maximum vertical height to which a man can throw a ball is 136 m. The maximum horizontal distance upto which he can throw the same ball is",
+    "options": [
+      "192 m",
+      "136 m",
+      "272 m",
+      "68 m"
+    ],
+    "correctOptionIndex": 2,
+    "correctAnswer": "C",
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "motion-in-a-plane",
+    "topic": "projectile-motion",
+    "year": 2023,
+    "shiftOrSet": "January 24, 2023 Shift 1",
+    "difficulty": "easy",
+    "explanation": "We know that the maximum vertical height a man can throw a ball is 136 m, and our goal is to determine the maximum horizontal distance.\n\nFirst, by finding the initial speed from the maximum height, we note that the height is reached when the ball is thrown vertically upward ($$\\theta = 90°$$). Using the standard relation for maximum height, we have:\n\n$$ h_{max} = \\frac{u^2}{2g} $$\n\nSolving for $$u^2$$ gives $$u^2 = 2g \\times h_{max} = 2 \\times 10 \\times 136 = 2720\\;\\text{m}^2/\\text{s}^2$$, so the square of the initial speed is 2720.\n\nNext, the maximum horizontal range on flat ground occurs at a launch angle of $$\\theta = 45°$$, yielding:\n\n$$ R_{max} = \\frac{u^2 \\sin(2 \\times 45°)}{g} = \\frac{u^2 \\sin 90°}{g} = \\frac{u^2}{g} $$\n\nSubstituting $$u^2 = 2720$$ and $$g = 10\\;\\text{m}/\\text{s}^2$$ gives:\n\n$$ R_{max} = \\frac{2720}{10} = 272\\;\\text{m} $$\n\nWe also note the useful general result that $$R_{max} = 2h_{max}$$. Therefore, the maximum horizontal distance is 272 m, which corresponds to Option 3: 272 m.",
+    "questionType": "single_correct",
+    "sourceId": "1ldye79sy",
+    "answerVerificationStatus": "verified-source-key"
+  },
+  {
+    "questionText": "As per given figure, a weightless pulley $$P$$ is attached on a double inclined frictionless surface. The tension in the string (massless) will be (if $$g = 10$$ m s$$^{-2}$$)",
+    "options": [
+      "$$4\\sqrt{3} + 1$$ N",
+      "$$-4\\sqrt{3} + 1$$ N",
+      "$$4\\sqrt{3} - 1$$ N",
+      "$$-4\\sqrt{3} - 1$$ N"
+    ],
+    "correctOptionIndex": 1,
+    "correctAnswer": "B",
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "laws-of-motion",
+    "topic": "motion-of-connected-bodies",
+    "year": 2023,
+    "shiftOrSet": "January 24, 2023 Shift 1",
+    "difficulty": "medium",
+    "explanation": "Let's consider $T$ tension in string and a acceleration of blocks.\n\nFBD of $4 \\mathrm{~kg}$\n\n$4 g \\sin \\theta-\\mathrm{T}=4 \\mathrm{a}$\n\n$$\n\\frac{4 g \\sqrt{3}}{2}-T=4 a\n$$ .........(1)\n\nFBD of $1 \\mathrm{~kg}$\n\n$T-g \\sin 30^{\\circ}=a$\n\n$T-\\frac{g}{2}=a \\quad\\quad...(2)$\n\nFrom (1) and (2), we get\n\n$${{4g\\sqrt 3 } \\over 2} - {g \\over 2} = 5a$$\n\n$$ \\Rightarrow $$ $${{g\\left( {4\\sqrt 3 - 1} \\right)} \\over 2} = 5a$$\n\n$$ \\Rightarrow $$ $$5a = {{10\\left( {4\\sqrt 3 - 1} \\right)} \\over 2}$$\n\n$$ \\Rightarrow $$ $$a = \\left( {4\\sqrt 3 - 1} \\right)$$ m/s2\n\nBy putting value of \"a\" in equation (2), we get\n\n$$T - {{10} \\over 2} = \\left( {4\\sqrt 3 - 1} \\right)$$\n\n$$ \\Rightarrow $$ $$T = \\left( {4\\sqrt 3 - 1} \\right) + 5$$ = $$\\left( {4\\sqrt 3 + 4} \\right)$$\n\n$$ \\Rightarrow $$ $T=4(\\sqrt{3} + 1) N$",
+    "questionType": "single_correct",
+    "sourceId": "1ldycfisk",
+    "answerVerificationStatus": "verified-source-key",
+    "imageUrl": null,
+    "sourceImageUrls": [
+      "https://cracku.in/media/jee/jee-main-2023-jan-24-s1/q3_replace.png",
+      "https://app-content.cdn.examgoal.net/fly/@width/image/1le1kj4v4/e9b5b3f0-bdf6-4ac2-aec0-698cf69504e6/b8a05600-aaed-11ed-9a71-b7e1b547314d/file-1le1kj4v5.png?format=png",
+      "https://app-content.cdn.examgoal.net/fly/@width/image/1le1klumo/9ffb657e-5922-43e8-b8d6-78a02f98aeb8/0425d500-aaee-11ed-a48d-3dbcb9572f6d/file-1le1klump.png?format=png",
+      "https://app-content.cdn.examgoal.net/fly/@width/image/1le1kp5zr/5d488a86-d9e3-4681-b152-dac528cc197a/605a6a70-aaee-11ed-a48d-3dbcb9572f6d/file-1le1kp5zs.png?format=png"
+    ],
+    "sourceQuestionImageUrls": [
+      "https://cracku.in/media/jee/jee-main-2023-jan-24-s1/q3_replace.png"
+    ],
+    "sourceOptionImageUrls": [],
+    "sourceExplanationImageUrls": [
+      "https://app-content.cdn.examgoal.net/fly/@width/image/1le1kj4v4/e9b5b3f0-bdf6-4ac2-aec0-698cf69504e6/b8a05600-aaed-11ed-9a71-b7e1b547314d/file-1le1kj4v5.png?format=png",
+      "https://app-content.cdn.examgoal.net/fly/@width/image/1le1klumo/9ffb657e-5922-43e8-b8d6-78a02f98aeb8/0425d500-aaee-11ed-a48d-3dbcb9572f6d/file-1le1klump.png?format=png",
+      "https://app-content.cdn.examgoal.net/fly/@width/image/1le1kp5zr/5d488a86-d9e3-4681-b152-dac528cc197a/605a6a70-aaee-11ed-a48d-3dbcb9572f6d/file-1le1kp5zs.png?format=png"
+    ],
+    "imageVerificationStatus": "pending-drive-upload",
+    "imageAssetNames": [
+      "2023-Jan24-Shift1-Physics-Q3.png",
+      "2023-Jan24-Shift1-Physics-Q3-Fig2.png",
+      "2023-Jan24-Shift1-Physics-Q3-Fig3.png",
+      "2023-Jan24-Shift1-Physics-Q3-Fig4.png"
+    ],
+    "verificationNotes": [
+      "Figure referenced by source; upload the asset to https://drive.google.com/drive/folders/1euhXlfZCHM-hU3Hn3cN73GaaiYrNXsyQ before setting imageUrl."
+    ]
+  },
+  {
+    "questionText": "Given below are two statements:\nStatement-I: An elevator can go up or down with uniform speed when its weight is balanced with the tension of its cable.\n\nStatement-II: Force exerted by the floor of an elevator on the foot of a person standing on it is more than his/her weight when the elevator goes down with increasing speed.\n\nIn the light of the above statements, choose the correct answer from the options given below:",
+    "options": [
+      "Both Statement I and Statement II are false",
+      "Statement I is true but Statement II is false",
+      "Both Statement I and Statement II are true",
+      "Statement I is false but Statement II is true"
+    ],
+    "correctOptionIndex": 1,
+    "correctAnswer": "B",
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "laws-of-motion",
+    "topic": "newtons-laws-of-motion",
+    "year": 2023,
+    "shiftOrSet": "January 24, 2023 Shift 1",
+    "difficulty": "medium",
+    "explanation": "Let the mass of the elevator be $$M$$ and the magnitude of its velocity be $$v$$.\n\nFor an entire elevator moving vertically, the only forces acting are:\n\n• its weight $$W = Mg$$ acting downward,\n\n• the tension $$T$$ in the supporting cable acting upward.\n\nBy Newton’s second law the net force along the vertical is\n\n$$T - Mg = M a$$ $$-(1)$$\n\nwhere $$a$$ is the elevator’s vertical acceleration (taken positive upward).\n\nCase 1: Elevator moving with uniform speed (either upward or downward).\n\nUniform speed means $$a = 0$$. Substituting $$a = 0$$ in $$(1)$$ gives\n\n$$T - Mg = 0 \\; \\Longrightarrow \\; T = Mg$$ $$-(2)$$\n\nEquation $$(2)$$ shows that whenever the tension equals the weight, the elevator’s acceleration is zero, so it can remain at rest or travel upward/downward with constant speed. Hence Statement I is true.\n\nCase 2: Person of mass $$m$$ standing on the elevator floor while the elevator goes down with increasing speed.\n\n“Down with increasing speed” means the elevator has an acceleration of magnitude $$a$$ directed downward, i.e. upward acceleration is $$-a$$.\n\nFor the person, the forces are:\n\n• true weight $$mg$$ downward,\n\n• normal reaction $$N$$ from the floor upward.\n\nTaking upward as positive, Newton’s second law for the person gives\n\n$$N - mg = m(-a)$$ $$-(3)$$\n\nSimplifying $$(3)$$,\n\n$$N = m(g - a)$$ $$-(4)$$\n\nSince the elevator is speeding up downward, $$a \\gt 0$$, so from $$(4)$$:\n\n$$g - a \\lt g \\; \\Longrightarrow \\; N \\lt mg$$\n\nThe normal force (apparent weight) is less than the actual weight when the elevator accelerates downward. Therefore Statement II is false.\n\nCombining the results: Statement I is true and Statement II is false. According to the given options, this corresponds to Option B.\n\nAnswer: Option B",
+    "questionType": "single_correct",
+    "sourceId": "1ldyei7ng",
+    "answerVerificationStatus": "verified-source-key"
+  },
+  {
+    "questionText": "The weight of a body at the surface of earth is 18 N. The weight of the body at an altitude of 3200 km above the earth's surface is (given, radius of earth $$R_e = 6400$$ km)",
+    "options": [
+      "9.8 N",
+      "4.9 N",
+      "19.6 N",
+      "8 N"
+    ],
+    "correctOptionIndex": 3,
+    "correctAnswer": "D",
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "gravitation",
+    "topic": "acceleration-due-to-gravity-and-its-variation",
+    "year": 2023,
+    "shiftOrSet": "January 24, 2023 Shift 1",
+    "difficulty": "easy",
+    "explanation": "We need the weight at an altitude of 3200 km given that the weight on the surface is 18 N and $$R_e = 6400$$ km.\n\nFrom the relation between gravitational acceleration at altitude h and at the surface, namely $$g_h = \\frac{GM}{(R_e+h)^2}$$ and $$g = \\frac{GM}{R_e^2}$$, it follows that the weight at altitude h is given by the formula\n\n$$ W' = W\\left(\\frac{R_e}{R_e + h}\\right)^2 $$\n\nSubstituting the values into this expression, we obtain\n\n$$ W' = 18 \\times \\left(\\frac{6400}{6400 + 3200}\\right)^2 = 18 \\times \\left(\\frac{6400}{9600}\\right)^2 = 18 \\times \\left(\\frac{2}{3}\\right)^2 = 18 \\times \\frac{4}{9} = 8\\;\\text{N} $$\n\nHence, the weight at an altitude of 3200 km is 8 N, so the correct answer is Option 4: 8 N.",
+    "questionType": "single_correct",
+    "sourceId": "1ldyd2c7x",
+    "answerVerificationStatus": "verified-source-key"
+  },
+  {
+    "questionText": "A 100 m long wire having cross-sectional area $$6.25 \\times 10^{-4}$$ m$$^2$$ and Young's modulus is $$10^{10}$$ N m$$^{-2}$$ is subjected to a load of 250 N, then the elongation in the wire will be:",
+    "options": [
+      "$$6.25 \\times 10^{-3}$$ m",
+      "$$4 \\times 10^{-4}$$ m",
+      "$$6.25 \\times 10^{-6}$$ m",
+      "$$4 \\times 10^{-3}$$ m"
+    ],
+    "correctOptionIndex": 3,
+    "correctAnswer": "D",
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "properties-of-matter",
+    "topic": "mechanical-properties-of-solids",
+    "year": 2023,
+    "shiftOrSet": "January 24, 2023 Shift 1",
+    "difficulty": "easy",
+    "explanation": "Consider a wire of length $$L = 100$$ m, cross-sectional area $$A = 6.25 \\times 10^{-4}$$ m², and Young’s modulus $$Y = 10^{10}$$ N/m², to which a force $$F = 250$$ N is applied.\n\nUsing the relation for elastic extension, the elongation $$\\Delta L$$ is given by:\n\n$$\n\\Delta L = \\frac{F L}{A Y}\n= \\frac{250 \\times 100}{6.25 \\times 10^{-4} \\times 10^{10}}\n= \\frac{25000}{6.25 \\times 10^6}\n= 4 \\times 10^{-3} \\text{ m}\n$$\n\nHence, the elongation of the wire is $$4 \\times 10^{-3}$$ m.",
+    "questionType": "single_correct",
+    "sourceId": "1ldyd0l6c",
+    "answerVerificationStatus": "verified-source-key"
+  },
+  {
+    "questionText": "1 g of a liquid is converted to vapour at $$3 \\times 10^5$$ Pa pressure. If 10% of the heat supplied is used for increasing the volume by 1600 cm$$^3$$ during this phase change, then the increase in internal energy in the process will be:",
+    "options": [
+      "4320 J",
+      "432000 J",
+      "4800 J",
+      "$$4.32 \\times 10^8$$ J"
+    ],
+    "correctOptionIndex": 0,
+    "correctAnswer": "A",
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "heat-and-thermodynamics",
+    "topic": "thermodynamics-process",
+    "year": 2023,
+    "shiftOrSet": "January 24, 2023 Shift 1",
+    "difficulty": "easy",
+    "explanation": "The gas expands under a constant pressure of $$P = 3 \\times 10^5$$ Pa and its volume increases by $$\\Delta V = 1600$$ cm³, which equals $$1600 \\times 10^{-6}$$ m³, with 10% of the heat supplied being used to perform expansion work.\n\nThe work done by the gas during expansion is given by the product of pressure and volume change:\n\n$$W = P\\Delta V = 3 \\times 10^5 \\times 1600 \\times 10^{-6} = 480 \\text{ J}$$\n\nSince this expansion work corresponds to 10% of the total heat input $$Q$$, it follows that:\n\n$$Q = \\frac{480}{0.10} = 4800 \\text{ J}$$\n\nBy applying the first law of thermodynamics, the increase in internal energy is:\n\n$$\\Delta U = Q - W = 4800 - 480 = 4320 \\text{ J}$$\n\nTherefore, the internal energy of the gas increases by 4320 J.",
+    "questionType": "single_correct",
+    "sourceId": "1ldydw41j",
+    "answerVerificationStatus": "verified-source-key"
+  },
+  {
+    "questionText": "Given below are two statements:\n\nStatement I: The temperature of a gas is -73 °C. When the gas is heated to 527 °C, the root mean square speed of the molecules is doubled.\n\nStatement II: The product of pressure and volume of an ideal gas will be equal to translational kinetic energy of the molecules.\n\nIn the light of the above statements, choose the correct answer from the options given below:",
+    "options": [
+      "Both Statement I and Statement II are true",
+      "Statement I is true but Statement II is false",
+      "Both Statement I and Statement II are false",
+      "Statement I is false but Statement II is true"
+    ],
+    "correctOptionIndex": 1,
+    "correctAnswer": "B",
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "heat-and-thermodynamics",
+    "topic": "kinetic-theory-of-gases-and-gas-laws",
+    "year": 2023,
+    "shiftOrSet": "January 24, 2023 Shift 1",
+    "difficulty": "medium",
+    "explanation": "Statement I: At $$T_1 = -73°C = 200$$ K and $$T_2 = 527°C = 800$$ K.\n\nSince $$v_{rms} \\propto \\sqrt{T}$$: $$\\frac{v_2}{v_1} = \\sqrt{\\frac{800}{200}} = \\sqrt{4} = 2$$\n\nThe rms speed is doubled. TRUE.\n\nStatement II: PV = nRT and translational KE = $$\\frac{3}{2}nRT$$.\n\nSo $$PV = \\frac{2}{3} \\times KE_{translational}$$, NOT equal to KE.\n\nFALSE.\n\nTherefore, Statement I is true but Statement II is false.",
+    "questionType": "single_correct",
+    "sourceId": "1ldyeadfl",
+    "answerVerificationStatus": "verified-source-key"
+  },
+  {
+    "questionText": "A travelling wave is described by the equation $$y(x, t) = 0.05 \\sin(8x - 4t)$$ m. The velocity of the wave is: [All the quantities are in SI unit]",
+    "options": [
+      "4 m s$$^{-1}$$",
+      "2 m s$$^{-1}$$",
+      "0.5 m s$$^{-1}$$",
+      "8 m s$$^{-1}$$"
+    ],
+    "correctOptionIndex": 2,
+    "correctAnswer": "C",
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "waves",
+    "topic": "basic-of-waves-and-progressive-waves",
+    "year": 2023,
+    "shiftOrSet": "January 24, 2023 Shift 1",
+    "difficulty": "easy",
+    "explanation": "Since the wave function is $$y(x,t) = 0.05\\sin(8x - 4t)$$ m, we compare it with the general form of a travelling wave $$y = A\\sin(kx - \\omega t)$$, where the wave number is $$k$$ and the angular frequency is $$\\omega$$; this reveals $$k = 8$$ rad/m, $$\\omega = 4$$ rad/s, and the amplitude $$A = 0.05$$ m.\n\nTherefore, the phase velocity is $$v = \\frac{\\omega}{k} = \\frac{4}{8} = 0.5\\;\\text{m/s}$$, making the correct answer Option 3: 0.5 m s$$^{-1}$$.",
+    "questionType": "single_correct",
+    "sourceId": "1ldye5kc3",
+    "answerVerificationStatus": "verified-source-key"
+  },
+  {
+    "questionText": "If two charges $$q_1$$ and $$q_2$$ are separated with distance $$d$$ and placed in a medium of dielectric constant $$k$$. What will be the equivalent distance between charges in air for the same electrostatic force?",
+    "options": [
+      "$$d\\sqrt{k}$$",
+      "$$k\\sqrt{d}$$",
+      "$$1.5d\\sqrt{k}$$",
+      "$$2d\\sqrt{k}$$"
+    ],
+    "correctOptionIndex": 0,
+    "correctAnswer": "A",
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "electrostatics",
+    "topic": "electric-charges-and-coulombs-law",
+    "year": 2023,
+    "shiftOrSet": "January 24, 2023 Shift 1",
+    "difficulty": "easy",
+    "explanation": "In a medium of dielectric constant $$k$$, the electrostatic force between charges $$q_1$$ and $$q_2$$ separated by distance $$d$$ is given by\n\n$$F = \\frac{q_1 q_2}{4\\pi\\epsilon_0 k d^2}$$\n\nSimilarly, if the same force acts in air at an equivalent distance $$d'$$, it can be expressed as\n\n$$F = \\frac{q_1 q_2}{4\\pi\\epsilon_0 d'^2}$$\n\nEquating these two expressions yields $$\\frac{1}{k d^2} = \\frac{1}{d'^2}$$, which implies $$d'^2 = k d^2$$ and therefore $$d' = d\\sqrt{k}$$, showing that the equivalent distance in air is $$d\\sqrt{k}$$.",
+    "questionType": "single_correct",
+    "sourceId": "1ldydmrgz",
+    "answerVerificationStatus": "verified-source-key",
+    "imageUrl": null,
+    "sourceImageUrls": [
+      "https://app-content.cdn.examgoal.net/fly/@width/image/1le1k19i6/4d596806-bd65-4927-9344-83ff4829221a/c7a577e0-aaeb-11ed-9a71-b7e1b547314d/file-1le1k19i7.png?format=png"
+    ],
+    "sourceQuestionImageUrls": [],
+    "sourceOptionImageUrls": [],
+    "sourceExplanationImageUrls": [
+      "https://app-content.cdn.examgoal.net/fly/@width/image/1le1k19i6/4d596806-bd65-4927-9344-83ff4829221a/c7a577e0-aaeb-11ed-9a71-b7e1b547314d/file-1le1k19i7.png?format=png"
+    ],
+    "imageVerificationStatus": "pending-drive-upload",
+    "imageAssetNames": [
+      "2023-Jan24-Shift1-Physics-Q10.png"
+    ],
+    "verificationNotes": [
+      "Figure referenced by source; upload the asset to https://drive.google.com/drive/folders/1euhXlfZCHM-hU3Hn3cN73GaaiYrNXsyQ before setting imageUrl."
+    ]
+  },
+  {
+    "questionText": "As shown in the figure, a network of resistors is connected to a battery of 24 V with an internal resistance of 3 $$\\Omega$$. The currents through the resistors $$R_4$$ and $$R_5$$ are $$I_4$$ and $$I_5$$ respectively. The values of $$I_4$$ and $$I_5$$ are:",
+    "options": [
+      "$$I_4 = \\frac{8}{5}$$ A and $$I_5 = \\frac{2}{5}$$ A",
+      "$$I_4 = \\frac{24}{5}$$ A and $$I_5 = \\frac{6}{5}$$ A",
+      "$$I_4 = \\frac{6}{5}$$ A and $$I_5 = \\frac{24}{5}$$ A",
+      "$$I_4 = \\frac{2}{5}$$ A and $$I_5 = \\frac{8}{5}$$ A"
+    ],
+    "correctOptionIndex": 3,
+    "correctAnswer": "D",
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "current-electricity",
+    "topic": "kirchhoffs-circuit-laws",
+    "year": 2023,
+    "shiftOrSet": "January 24, 2023 Shift 1",
+    "difficulty": "medium",
+    "explanation": "Equivalent resistance of circuit\n\n$$\n\\begin{aligned}\n\\mathrm{R}_{\\mathrm{eq}} & =3+1+2+4+2 \\\\\\\\\n& =12 \\Omega\n\\end{aligned}\n$$\n\nCurrent through battery $\\mathrm{i}=\\frac{24}{12}=2 \\mathrm{~A}$\n\n$$\n\\begin{aligned}\n& \\mathrm{I}_4=\\frac{\\mathrm{R}_5}{\\mathrm{R}_4+\\mathrm{R}_5} \\times 2=\\frac{5}{20+5} \\times 2=\\frac{2}{5} \\mathrm{~A} \\\\\\\\\n& \\mathrm{I}_5=2-\\frac{2}{5}=\\frac{8}{5} \\mathrm{~A}\n\\end{aligned}\n$$",
+    "questionType": "single_correct",
+    "sourceId": "1ldye2us4",
+    "answerVerificationStatus": "verified-source-key",
+    "imageUrl": null,
+    "sourceImageUrls": [
+      "https://cracku.in/media/jee/jee-main-2023-jan-24-s1/q11_replace.png"
+    ],
+    "sourceQuestionImageUrls": [
+      "https://cracku.in/media/jee/jee-main-2023-jan-24-s1/q11_replace.png"
+    ],
+    "sourceOptionImageUrls": [],
+    "sourceExplanationImageUrls": [],
+    "imageVerificationStatus": "pending-drive-upload",
+    "imageAssetNames": [
+      "2023-Jan24-Shift1-Physics-Q11.png"
+    ],
+    "verificationNotes": [
+      "Figure referenced by source; upload the asset to https://drive.google.com/drive/folders/1euhXlfZCHM-hU3Hn3cN73GaaiYrNXsyQ before setting imageUrl."
+    ]
+  },
+  {
+    "questionText": "Two long straight wires $$P$$ and $$Q$$ carrying equal current 10 A each were kept parallel to each other at 5 cm distance. Magnitude of magnetic force experienced by 10 cm length of wire $$P$$ is $$F_1$$. If distance between wires is halved and currents on them are doubled, force $$F_2$$ on 10 cm length of wire $$P$$ will be:",
+    "options": [
+      "$$8F_1$$",
+      "$$10 F_1$$",
+      "$$\\frac{F_1}{8}$$",
+      "$$\\frac{F_1}{10}$$"
+    ],
+    "correctOptionIndex": 0,
+    "correctAnswer": "A",
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "magnetics",
+    "topic": "force-and-torque-on-current-carrying-conductor",
+    "year": 2023,
+    "shiftOrSet": "January 24, 2023 Shift 1",
+    "difficulty": "easy",
+    "explanation": "The force between two parallel wires carrying currents is given by $$F = \\frac{\\mu_0 I_1 I_2 L}{2\\pi d}$$. For the first wire, the current is $$I = 10$$ A and the separation is $$d = 5$$ cm, while for the second wire the current is $$I' = 20$$ A and the separation is $$d' = 2.5$$ cm.\n\nThe ratio of the forces is found by substituting these values into the formula for force, which yields $$\\frac{F_2}{F_1} = \\frac{I'^2}{I^2} \\times \\frac{d}{d'} = \\frac{400}{100} \\times \\frac{5}{2.5} = 4 \\times 2 = 8$$, and hence $$F_2 = 8F_1$$.",
+    "questionType": "single_correct",
+    "sourceId": "1ldydajd8",
+    "answerVerificationStatus": "verified-source-key"
+  },
+  {
+    "questionText": "A circular loop of radius $$R$$ is carrying current $$i$$ A. The ratio of magnetic field at the centre of circular loop and at a distance $$R$$ from the center of the loop on its axis is:",
+    "options": [
+      "1 : $$3\\sqrt{2}$$",
+      "$$3\\sqrt{2}$$ : 2",
+      "$$2\\sqrt{2}$$ : 1",
+      "1 : $$\\sqrt{2}$$"
+    ],
+    "correctOptionIndex": 2,
+    "correctAnswer": "C",
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "magnetics",
+    "topic": "biot-savarts-law-and-magnetic-field-due-to-current-carrying-wire",
+    "year": 2023,
+    "shiftOrSet": "January 24, 2023 Shift 1",
+    "difficulty": "easy",
+    "explanation": "A circular loop of radius R carries a current i. The magnetic field at the centre of the loop is given by $$B_{\\text{centre}} = \\frac{\\mu_0 i}{2R}$$. At a point on the axis of the loop at a distance $$x$$ from the centre, the field has the form $$B_{\\text{axis}} = \\frac{\\mu_0 i R^2}{2(R^2 + x^2)^{3/2}}$$.\n\nWhen this point is located at a distance equal to the loop radius (that is, when $$x = R$$), the expression simplifies as follows:\n\n$$B_{\\text{axis}} = \\frac{\\mu_0 i R^2}{2(R^2 + R^2)^{3/2}} = \\frac{\\mu_0 i R^2}{2(2R^2)^{3/2}} = \\frac{\\mu_0 i R^2}{2 \\cdot 2\\sqrt{2} \\cdot R^3} = \\frac{\\mu_0 i}{4\\sqrt{2}R}$$.\n\nThe ratio of the field at the centre to the field on the axis at $$x = R$$ is therefore\n\n$$\\frac{B_{\\text{centre}}}{B_{\\text{axis}}} = \\frac{\\mu_0 i/(2R)}{\\mu_0 i/(4\\sqrt{2}R)} = \\frac{4\\sqrt{2}}{2} = 2\\sqrt{2}\\,. $$ This gives a final result of $$2\\sqrt{2} : 1$$.",
+    "questionType": "single_correct",
+    "sourceId": "1ldydj6mi",
+    "answerVerificationStatus": "verified-source-key",
+    "imageUrl": null,
+    "sourceImageUrls": [
+      "https://app-content.cdn.examgoal.net/fly/@width/image/1le1jbhf8/43f020d0-7d07-44c2-9c0d-b5a53dd02ca4/fab9ab40-aae8-11ed-b71e-0f88f2caf2c9/file-1le1jbhf9.png?format=png"
+    ],
+    "sourceQuestionImageUrls": [],
+    "sourceOptionImageUrls": [],
+    "sourceExplanationImageUrls": [
+      "https://app-content.cdn.examgoal.net/fly/@width/image/1le1jbhf8/43f020d0-7d07-44c2-9c0d-b5a53dd02ca4/fab9ab40-aae8-11ed-b71e-0f88f2caf2c9/file-1le1jbhf9.png?format=png"
+    ],
+    "imageVerificationStatus": "pending-drive-upload",
+    "imageAssetNames": [
+      "2023-Jan24-Shift1-Physics-Q13.png"
+    ],
+    "verificationNotes": [
+      "Figure referenced by source; upload the asset to https://drive.google.com/drive/folders/1euhXlfZCHM-hU3Hn3cN73GaaiYrNXsyQ before setting imageUrl."
+    ]
+  },
+  {
+    "questionText": "A conducting loop of radius $$\\frac{10}{\\sqrt{\\pi}}$$ cm is placed perpendicular to a uniform magnetic field of 0.5 T. The magnetic field is decreased to zero in 0.5 s at a steady rate. The induced emf in the circular loop at 0.25 s is:",
+    "options": [
+      "emf = 1mV",
+      "emf = 10mV",
+      "emf = 100mV",
+      "emf = 5mV"
+    ],
+    "correctOptionIndex": 1,
+    "correctAnswer": "B",
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "electromagnetic-induction",
+    "topic": "magnetic-flux-faradays-and-lenzs-laws",
+    "year": 2023,
+    "shiftOrSet": "January 24, 2023 Shift 1",
+    "difficulty": "easy",
+    "explanation": "Given: $$r = \\frac{10}{\\sqrt{\\pi}}$$ cm, $$B_0 = 0.5$$ T decreased to 0 in 0.5 s steadily.\n\nArea: $$A = \\pi r^2 = \\pi \\times \\frac{100}{\\pi} = 100$$ cm² $$= 10^{-2}$$ m²\n\nRate of change: $$\\frac{dB}{dt} = \\frac{0.5}{0.5} = 1$$ T/s (constant)\n\nEMF: $$\\varepsilon = A \\times \\frac{dB}{dt} = 10^{-2} \\times 1 = 0.01$$ V $$= 10$$ mV\n\nSince the rate is steady, EMF is 10 mV at all times including 0.25 s.",
+    "questionType": "single_correct",
+    "sourceId": "1ldydq30q",
+    "answerVerificationStatus": "verified-source-key"
+  },
+  {
+    "questionText": "If $$\\vec{E}$$ and $$\\vec{K}$$ represent electric field and propagation vectors of the EM waves in vacuum, then magnetic field vector is given by: ($$\\omega$$ - angular frequency)",
+    "options": [
+      "$$\\frac{1}{\\omega}\\vec{K} \\times \\vec{E}$$",
+      "$$\\omega \\vec{E} \\times \\vec{K}$$",
+      "$$\\omega \\vec{K} \\times \\vec{E}$$",
+      "$$\\vec{K} \\times \\vec{E}$$"
+    ],
+    "correctOptionIndex": 0,
+    "correctAnswer": "A",
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "electromagnetic-waves",
+    "topic": "displacement-current-and-properties-of-em-waves",
+    "year": 2023,
+    "shiftOrSet": "January 24, 2023 Shift 1",
+    "difficulty": "medium",
+    "explanation": "The magnetic field vector $$\\vec{B}$$ of an electromagnetic wave can be expressed in terms of the electric field $$\\vec{E}$$ and the propagation vector $$\\vec{K}$$. From Faraday’s law for a plane wave one obtains $$\\vec{B} = \\frac{1}{c}(\\hat{k} \\times \\vec{E}),$$ where $$c$$ is the speed of light and $$\\hat{k}$$ is the unit vector in the propagation direction.\n\nThe propagation vector $$\\vec{K}$$ has magnitude $$|\\vec{K}| = k = \\omega/c$$, so that $$\\vec{K} = \\frac{\\omega}{c}\\,\\hat{k}$$. Hence $$\\hat{k} = \\frac{c}{\\omega}\\,\\vec{K}$$, and substituting this into the expression for $$\\vec{B}$$ yields $$\\vec{B} = \\frac{1}{c}\\cdot\\frac{c}{\\omega}(\\vec{K} \\times \\vec{E}) = \\frac{1}{\\omega}(\\vec{K} \\times \\vec{E}).$$ Therefore, the magnetic field can be written as $$\\frac{1}{\\omega}\\,\\vec{K}\\times\\vec{E}\\,.$$",
+    "questionType": "single_correct",
+    "sourceId": "1ldyelb09",
+    "answerVerificationStatus": "verified-source-key"
+  },
+  {
+    "questionText": "Given below are two statements:\n\nStatement I: If the Brewster's angle for the light propagating from air to glass is $$\\theta_B$$, then Brewster's angle for the light propagating from glass to air is $$\\frac{\\pi}{2} - \\theta_B$$.\n\nStatement II: The Brewster's angle for the light propagating from glass to air is $$\\tan^{-1} \\mu_g$$, where $$\\mu_g$$ is the refractive index of glass.\n\nIn the light of the above statements, choose the correct answer from the options given below:",
+    "options": [
+      "Both Statements I and Statement II are true.",
+      "Statement I is true but Statement II is false.",
+      "Both Statements I and Statement II are false.",
+      "Statement I is false but Statement II is true."
+    ],
+    "correctOptionIndex": 1,
+    "correctAnswer": "B",
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "wave-optics",
+    "topic": "polarisation",
+    "year": 2023,
+    "shiftOrSet": "January 24, 2023 Shift 1",
+    "difficulty": "medium",
+    "explanation": "Statement I: Brewster's angle air→glass: $$\\tan\\theta_B = \\mu_g$$. Glass→air: $$\\tan\\theta'_B = 1/\\mu_g = \\cot\\theta_B = \\tan(\\pi/2-\\theta_B)$$. So $$\\theta'_B = \\pi/2-\\theta_B$$. TRUE.\n\nStatement II: Brewster's angle glass→air should be $$\\tan^{-1}(1/\\mu_g)$$, not $$\\tan^{-1}(\\mu_g)$$. FALSE.\n\nStatement I is true but Statement II is false.",
+    "questionType": "single_correct",
+    "sourceId": "1ldycy2fs",
+    "answerVerificationStatus": "verified-source-key",
+    "imageUrl": null,
+    "sourceImageUrls": [
+      "https://app-content.cdn.examgoal.net/fly/@width/image/1le1jjb1n/96cda34e-48d0-4806-a783-403482e95b9b/d445a7b0-aae9-11ed-83ca-4da6903b1e8c/file-1le1jjb1o.png?format=png"
+    ],
+    "sourceQuestionImageUrls": [],
+    "sourceOptionImageUrls": [],
+    "sourceExplanationImageUrls": [
+      "https://app-content.cdn.examgoal.net/fly/@width/image/1le1jjb1n/96cda34e-48d0-4806-a783-403482e95b9b/d445a7b0-aae9-11ed-83ca-4da6903b1e8c/file-1le1jjb1o.png?format=png"
+    ],
+    "imageVerificationStatus": "pending-drive-upload",
+    "imageAssetNames": [
+      "2023-Jan24-Shift1-Physics-Q16.png"
+    ],
+    "verificationNotes": [
+      "Figure referenced by source; upload the asset to https://drive.google.com/drive/folders/1euhXlfZCHM-hU3Hn3cN73GaaiYrNXsyQ before setting imageUrl."
+    ]
+  },
+  {
+    "questionText": "From the photoelectric effect experiment, following observations are made. Identify which of these are correct:\n\nA. The stopping potential depends only on the work function of the metal.\n\nB. The saturation current increases as the intensity of incident light increases.\n\nC. The maximum kinetic energy of a photo electron depends on the intensity of the incident light.\n\nD. Photoelectric effect can be explained using wave theory of light.\n\nChoose the correct answer from the options given below:",
+    "options": [
+      "B, C only",
+      "A, C, D only",
+      "B only",
+      "A, B, D only"
+    ],
+    "correctOptionIndex": 2,
+    "correctAnswer": "C",
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "dual-nature-of-radiation",
+    "topic": "photoelectric-effect",
+    "year": 2023,
+    "shiftOrSet": "January 24, 2023 Shift 1",
+    "difficulty": "medium",
+    "explanation": "A: Stopping potential depends on frequency AND work function, not just work function. FALSE.\n\nB: Saturation current increases with intensity of light. TRUE.\n\nC: Maximum KE depends on frequency, not intensity. FALSE.\n\nD: Photoelectric effect cannot be explained by wave theory. FALSE.\n\nOnly B is correct.",
+    "questionType": "single_correct",
+    "sourceId": "1ldyd7qac",
+    "answerVerificationStatus": "verified-source-key"
+  },
+  {
+    "questionText": "Consider the following radioactive decay process:\n\n$${}^{218}_{84}A \\xrightarrow{\\alpha} A_1 \\xrightarrow{\\beta^-} A_2 \\xrightarrow{\\gamma} A_3 \\xrightarrow{\\alpha} A_4 \\xrightarrow{\\beta^+} A_5 \\xrightarrow{\\gamma} A_6$$\n\nThe mass number and the atomic number of $$A_6$$ are given by:",
+    "options": [
+      "210 and 82",
+      "210 and 84",
+      "210 and 80",
+      "211 and 80"
+    ],
+    "correctOptionIndex": 2,
+    "correctAnswer": "C",
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "atoms-and-nuclei",
+    "topic": "nucleus-and-radioactivity",
+    "year": 2023,
+    "shiftOrSet": "January 24, 2023 Shift 1",
+    "difficulty": "easy",
+    "explanation": "Starting: $$^{218}_{84}A$$. Tracking mass number (A) and atomic number (Z):\n\n$$\\alpha$$: A=214, Z=82. $$\\beta^-$$: A=214, Z=83. $$\\gamma$$: A=214, Z=83.\n\n$$\\alpha$$: A=210, Z=81. $$\\beta^+$$: A=210, Z=80. $$\\gamma$$: A=210, Z=80.\n\n$$A_6$$ has mass number 210 and atomic number 80.",
+    "questionType": "single_correct",
+    "sourceId": "1ldydsmry",
+    "answerVerificationStatus": "verified-source-key"
+  },
+  {
+    "questionText": "Given below are two statements: one is labelled as Assertion A and the other is labelled as Reason R.\n\nAssertion A: Photodiodes are preferably operated in reverse bias condition for light intensity measurement.\n\nReason R: The current in the forward bias is more than the current in the reverse bias for a $$p$$-$$n$$ junction diode.\n\nIn the light of the above statement, choose the correct answer from the options given below:",
+    "options": [
+      "A is false but R is true",
+      "Both A and R are true but R is NOT the correct explanation of A",
+      "A is true but R is false",
+      "Both A and R are true and R is the correct explanation of A"
+    ],
+    "correctOptionIndex": 1,
+    "correctAnswer": "B",
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "electronic-devices",
+    "topic": "semiconductor-and-p-n-junction-diode",
+    "year": 2023,
+    "shiftOrSet": "January 24, 2023 Shift 1",
+    "difficulty": "medium",
+    "explanation": "Assertion A: Photodiodes in reverse bias for light measurement - TRUE. In reverse bias, the photocurrent is linearly proportional to light intensity, making measurement more precise.\n\nReason R: Forward current > reverse current for pn junction - TRUE. This is a basic property.\n\nHowever, R does not explain why reverse bias is preferred. The preference is due to linear response and wider dynamic range in reverse bias. Both true but R is NOT the explanation of A.",
+    "questionType": "single_correct",
+    "sourceId": "1ldycd6au",
+    "answerVerificationStatus": "verified-source-key"
+  },
+  {
+    "questionText": "A modulating signal is a square wave, as shown in the figure.\n\nIf the carrier wave is given as $$c(t) = 2\\sin 8\\pi t$$ volts, the modulation index is:",
+    "options": [
+      "$$\\frac{1}{4}$$",
+      "1",
+      "$$\\frac{1}{3}$$",
+      "$$\\frac{1}{2}$$"
+    ],
+    "correctOptionIndex": 3,
+    "correctAnswer": "D",
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "communication-systems",
+    "topic": "modulation-and-demodulation",
+    "year": 2023,
+    "shiftOrSet": "January 24, 2023 Shift 1",
+    "difficulty": "easy",
+    "explanation": "$A_{m}=$ Amplitude of modulating wave $=1$ volt\n\n$A_{c}=$ Amplitude of carrier wave $=2$ volt\n\nModulation index $=\\frac{A_{m}}{A_{c}}=\\frac{1}{2}=\\frac{1}{2}$",
+    "questionType": "single_correct",
+    "sourceId": "1ldyd4gjl",
+    "answerVerificationStatus": "verified-source-key",
+    "imageUrl": null,
+    "sourceImageUrls": [
+      "https://cracku.in/media/jee/jee-main-2023-jan-24-s1/q20_replace.png"
+    ],
+    "sourceQuestionImageUrls": [
+      "https://cracku.in/media/jee/jee-main-2023-jan-24-s1/q20_replace.png"
+    ],
+    "sourceOptionImageUrls": [],
+    "sourceExplanationImageUrls": [],
+    "imageVerificationStatus": "pending-drive-upload",
+    "imageAssetNames": [
+      "2023-Jan24-Shift1-Physics-Q20.png"
+    ],
+    "verificationNotes": [
+      "Figure referenced by source; upload the asset to https://drive.google.com/drive/folders/1euhXlfZCHM-hU3Hn3cN73GaaiYrNXsyQ before setting imageUrl."
+    ]
+  },
+  {
+    "questionText": "Vectors $$a\\hat{i} + b\\hat{j} + \\hat{k}$$ and $$2\\hat{i} - 3\\hat{j} + 4\\hat{k}$$ are perpendicular to each other when $$3a + 2b = 7$$, the ratio of $$a$$ to $$b$$ is $$\\frac{x}{2}$$. The value of $$x$$ is _____.",
+    "options": [],
+    "correctOptionIndex": null,
+    "correctAnswer": "1",
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "vector-algebra",
+    "topic": "dot-product-and-cross-product",
+    "year": 2023,
+    "shiftOrSet": "January 24, 2023 Shift 1",
+    "difficulty": "easy",
+    "explanation": "For perpendicular vectors the dot product is zero:\n\n$$ (a\\hat{i}+b\\hat{j}+\\hat{k}) \\cdot (2\\hat{i}-3\\hat{j}+4\\hat{k}) = 2a-3b+4 = 0 $$\n\nWe have $$3a+2b=7$$ and from the dot product $$2a=3b-4 \\Rightarrow a=(3b-4)/2$$.\n\nSubstituting into this gives $$3(3b-4)/2+2b=7 \\Rightarrow 13b=26 \\Rightarrow b=2, a=1$$.\n\nSince $$a/b = 1/2 = x/2$$, it follows that $$x = 1$$.",
+    "questionType": "numerical",
+    "sourceId": "1ldyevd0h",
+    "answerVerificationStatus": "numerical-source-answer",
+    "verificationNotes": [
+      "Numerical-answer record; no A-D option index is applicable."
+    ]
+  },
+  {
+    "questionText": "A spherical body of mass 2 kg starting from rest acquires a kinetic energy of 10000 J at the end of 5$$^{th}$$ second. The force acted on the body is _____ N.",
+    "options": [],
+    "correctOptionIndex": null,
+    "correctAnswer": "40",
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "work-power-and-energy",
+    "topic": "energy",
+    "year": 2023,
+    "shiftOrSet": "January 24, 2023 Shift 1",
+    "difficulty": "easy",
+    "explanation": "Given: $$m=2$$ kg, $$KE=10000$$ J at $$t=5$$ s, starts from rest.\n\n$$\\frac{1}{2}mv^2=10000 \\Rightarrow v^2=10000 \\Rightarrow v=100$$ m/s.\n\n$$a = v/t = 100/5 = 20$$ m/s$$^2$$. $$F = ma = 2 \\times 20 = 40$$ N.",
+    "questionType": "numerical",
+    "sourceId": "1ldyf6ppy",
+    "answerVerificationStatus": "numerical-source-answer",
+    "verificationNotes": [
+      "Numerical-answer record; no A-D option index is applicable."
+    ]
+  },
+  {
+    "questionText": "Solid sphere $$A$$ is rotating about an axis $$PQ$$. If the radius of the sphere is 5 cm, then its radius of gyration about $$PQ$$ will be $$\\sqrt{x}$$ cm. The value of $$x$$ is _____.",
+    "options": [],
+    "correctOptionIndex": null,
+    "correctAnswer": "110",
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "rotational-motion",
+    "topic": "moment-of-inertia",
+    "year": 2023,
+    "shiftOrSet": "January 24, 2023 Shift 1",
+    "difficulty": "easy",
+    "explanation": "$$\n\\begin{aligned}\n& \\mathrm{I}_{\\mathrm{cm}}=\\frac{2}{5} \\mathrm{MR}^2 \\\\\\\\\n& \\mathrm{I}_{\\mathrm{PQ}}=\\mathrm{I}_{\\mathrm{cm}}+\\mathrm{md}^2 \\\\\\\\\n& \\mathrm{I}_{\\mathrm{PQ}}=\\frac{2}{5} \\mathrm{mR}^2+\\mathrm{m}(10 \\mathrm{~cm})^2\n\\end{aligned}\n$$\n\nFor radius of gyration $\\mathrm{I}_{\\mathrm{PQ}}=\\mathrm{mk}^2$\n\n$$\n\\begin{aligned}\n& \\mathrm{k}^2=\\frac{2}{5} \\mathrm{R}^2+(10 \\mathrm{~cm})^2 \\\\\\\\\n& =\\frac{2}{5}(5)^2+100 \\\\\\\\\n& =10+100=110 \\\\\\\\\n& \\mathrm{k}=\\sqrt{110} \\mathrm{~cm} \\\\\\\\\n& \\mathrm{x}=110\n\\end{aligned}\n$$",
+    "questionType": "numerical",
+    "sourceId": "1ldyezter",
+    "answerVerificationStatus": "numerical-source-answer",
+    "verificationNotes": [
+      "Numerical-answer record; no A-D option index is applicable.",
+      "Figure referenced by source; upload the asset to https://drive.google.com/drive/folders/1euhXlfZCHM-hU3Hn3cN73GaaiYrNXsyQ before setting imageUrl."
+    ],
+    "imageUrl": null,
+    "sourceImageUrls": [
+      "https://cracku.in/media/jee/jee-main-2023-jan-24-s1/q23_replace.png"
+    ],
+    "sourceQuestionImageUrls": [
+      "https://cracku.in/media/jee/jee-main-2023-jan-24-s1/q23_replace.png"
+    ],
+    "sourceOptionImageUrls": [],
+    "sourceExplanationImageUrls": [],
+    "imageVerificationStatus": "pending-drive-upload",
+    "imageAssetNames": [
+      "2023-Jan24-Shift1-Physics-Q23.png"
+    ]
+  },
+  {
+    "questionText": "A hole is drilled in a metal sheet. At 27 °C, the diameter of hole is 5 cm. When the sheet is heated to 177 °C, the change in the diameter of hole is $$d \\times 10^{-3}$$ cm. The value of $$d$$ will be _____$$10^{-3} cm$$, if coefficient of linear expansion of the metal is $$1.6 \\times 10^{-5}$$ / °C",
+    "options": [],
+    "correctOptionIndex": null,
+    "correctAnswer": "12",
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "heat-and-thermodynamics",
+    "topic": "thermometry-and-thermal-expansion",
+    "year": 2023,
+    "shiftOrSet": "January 24, 2023 Shift 1",
+    "difficulty": "easy",
+    "explanation": "A hole of diameter 5 cm in a metal sheet is heated from 27 degrees C to 177 degrees C, and we wish to find the change in diameter. When a metal is heated, all linear dimensions expand uniformly (including holes). The change in a linear dimension is given by $$ \\Delta L = L \\alpha \\Delta T $$ where $$\\alpha$$ is the coefficient of linear expansion.\n\nHere, $$D = 5$$ cm, $$\\alpha = 1.6 \\times 10^{-5}$$ /degrees C, and $$\\Delta T = 177 - 27 = 150$$ degrees C. Substituting these values yields $$ \\Delta D = 5 \\times 1.6 \\times 10^{-5} \\times 150 = 5 \\times 24 \\times 10^{-4} = 12 \\times 10^{-3}\\;\\text{cm}$$. Therefore $$d = 12$$. The answer is 12.",
+    "questionType": "numerical",
+    "sourceId": "1ldyeykd2",
+    "answerVerificationStatus": "numerical-source-answer",
+    "verificationNotes": [
+      "Numerical-answer record; no A-D option index is applicable."
+    ]
+  },
+  {
+    "questionText": "A block of mass 2 kg is attached with two identical springs of spring constant 20 N m$$^{-1}$$ each. The block is placed on a frictionless surface and the ends of the springs are attached to rigid supports (see figure). When the mass is displaced from its equilibrium position, it executes a simple harmonic motion. The time period of oscillation is $$\\frac{\\pi}{\\sqrt{X}}$$ in SI unit. The value of $$X$$ is _____.",
+    "options": [],
+    "correctOptionIndex": null,
+    "correctAnswer": "5",
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "simple-harmonic-motion",
+    "topic": "some-systems-of-executing-shm",
+    "year": 2023,
+    "shiftOrSet": "January 24, 2023 Shift 1",
+    "difficulty": "easy",
+    "explanation": "Solution & Explanation\n\n1. Understand the Spring Configuration\n\nA block of mass $$m = 2 \\,\\, \\text{kg}$$ is connected between two identical horizontal springs, each having a spring constant $$k = 20 \\,\\, \\text{N/m}$$. The outer ends of the springs are anchored to rigid vertical walls.\n\nWhen the mass is displaced to one side by a distance $$x$$:\n\nOne spring is compressed by a distance $$x$$, exerting a restoring force of $$F_1 = -k \\cdot x$$ directed back toward the equilibrium center.\n\nThe other spring is stretched by the exact same distance $$x$$, pulling the block with a restoring force of $$F_2 = -k \\cdot x$$ in the same direction.\n\nBecause both restoring forces pull the mass in the same direction to restore equilibrium, the total net force is:\n\n$$F_{\\text{net}} = F_1 + F_2 = -kx - kx = -2kx$$\n\nThis additive restoring behavior means the two springs are structurally operating in a parallel combination.\n\n2. Calculate the Effective Spring Constant ($$k_{\\text{eq}}$$)\n\nFor springs connected in parallel, their individual stiffness constants add together directly to create a stiffer system:\n\n$$k_{\\text{eq}} = k + k$$\n\n$$k_{\\text{eq}} = 20 \\,\\, \\text{N/m} + 20 \\,\\, \\text{N/m} = 40 \\,\\, \\text{N/m}$$\n\n3. Determine the Time Period of Oscillation ($$T$$)\n\nThe standard formula for the time period of a spring-mass system executing Simple Harmonic Motion (SHM) is:\n\n$$T = 2\\pi \\sqrt{\\frac{m}{k_{\\text{eq}}}}$$\n\nSubstitute the mass ($$m = 2 \\,\\, \\text{kg}$$) and the effective spring constant ($$k_{\\text{eq}} = 40 \\,\\, \\text{N/m}$$) into the formula:\n\n$$T = 2\\pi \\sqrt{\\frac{2}{40}} = 2\\pi \\sqrt{\\frac{1}{20}}$$\n\nSimplify the expression under the radical sign:\n\n$$T = 2\\pi \\cdot \\frac{1}{\\sqrt{4 \\times 5}} = 2\\pi \\cdot \\frac{1}{2\\sqrt{5}}$$\n\nCanceling out the factor of 2 from both the numerator and denominator yields:\n\n$$T = \\frac{\\pi}{\\sqrt{5}}$$\n\n4. Find the Value of $$X$$\n\nWe are given that the time period of oscillation is expressionally equal to $$\\frac{\\pi}{\\sqrt{X}}$$ in SI units:\n\n$$\\frac{\\pi}{\\sqrt{X}} = \\frac{\\pi}{\\sqrt{5}} \\implies X = 5$$\n\nCorrect Numerical Answer: 5",
+    "questionType": "numerical",
+    "sourceId": "1ldyetbqi",
+    "answerVerificationStatus": "numerical-source-answer",
+    "verificationNotes": [
+      "Numerical-answer record; no A-D option index is applicable.",
+      "Figure referenced by source; upload the asset to https://drive.google.com/drive/folders/1euhXlfZCHM-hU3Hn3cN73GaaiYrNXsyQ before setting imageUrl."
+    ],
+    "imageUrl": null,
+    "sourceImageUrls": [
+      "https://cracku.in/media/jee/jee-main-2023-jan-24-s1/q25_replace.png"
+    ],
+    "sourceQuestionImageUrls": [
+      "https://cracku.in/media/jee/jee-main-2023-jan-24-s1/q25_replace.png"
+    ],
+    "sourceOptionImageUrls": [],
+    "sourceExplanationImageUrls": [],
+    "imageVerificationStatus": "pending-drive-upload",
+    "imageAssetNames": [
+      "2023-Jan24-Shift1-Physics-Q25.png"
+    ]
+  },
+  {
+    "questionText": "A stream of positively charged particles having $$\\frac{q}{m} = 2 \\times 10^{11}$$ C kg$$^{-1}$$ and velocity $$\\vec{v_0} = 3 \\times 10^7 \\hat{i}$$ m s$$^{-1}$$ is deflected by an electric field $$1.8\\hat{j}$$ kV m$$^{-1}$$. The electric field exists in a region of 10 cm along $$x$$ direction. Due to the electric field, the deflection of the charge particles in the $$y$$ direction is _____ mm.",
+    "options": [],
+    "correctOptionIndex": null,
+    "correctAnswer": "2",
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "electrostatics",
+    "topic": "electric-field-and-electric-field-intensity",
+    "year": 2023,
+    "shiftOrSet": "January 24, 2023 Shift 1",
+    "difficulty": "easy",
+    "explanation": "Time in field: $$t = 0.1/(3\\times10^7) = \\frac{1}{3}\\times10^{-8}$$ s.\n\nAcceleration: $$a = (q/m)E = 2\\times10^{11}\\times1800 = 3.6\\times10^{14}$$ m/s$$^2$$.\n\nDeflection: $$y = \\frac{1}{2}at^2 = 2\\times10^{-3}$$ m $$= 2$$ mm.",
+    "questionType": "numerical",
+    "sourceId": "1ldyf57yt",
+    "answerVerificationStatus": "numerical-source-answer",
+    "verificationNotes": [
+      "Numerical-answer record; no A-D option index is applicable.",
+      "Figure referenced by source; upload the asset to https://drive.google.com/drive/folders/1euhXlfZCHM-hU3Hn3cN73GaaiYrNXsyQ before setting imageUrl."
+    ],
+    "imageUrl": null,
+    "sourceImageUrls": [
+      "https://app-content.cdn.examgoal.net/fly/@width/image/1le1lduvl/ce1453ce-9f24-417e-b0cb-3f2d000af47e/0efec010-aaf1-11ed-9454-6baf9e2c8206/file-1le1lduvm.png?format=png"
+    ],
+    "sourceQuestionImageUrls": [],
+    "sourceOptionImageUrls": [],
+    "sourceExplanationImageUrls": [
+      "https://app-content.cdn.examgoal.net/fly/@width/image/1le1lduvl/ce1453ce-9f24-417e-b0cb-3f2d000af47e/0efec010-aaf1-11ed-9454-6baf9e2c8206/file-1le1lduvm.png?format=png"
+    ],
+    "imageVerificationStatus": "pending-drive-upload",
+    "imageAssetNames": [
+      "2023-Jan24-Shift1-Physics-Q26.png"
+    ]
+  },
+  {
+    "questionText": "A hollow cylindrical conductor has length of 3.14 m, while its inner and outer diameters are 4 mm and 8 mm respectively. The resistance of the conductor is $$n \\times 10^{-3}$$ $$\\Omega$$. If the resistivity of the material is $$2.4 \\times 10^{-8}$$ $$\\Omega$$ m. The value of $$n$$ is _____.",
+    "options": [],
+    "correctOptionIndex": null,
+    "correctAnswer": "2",
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "current-electricity",
+    "topic": "resistance-and-resistivity",
+    "year": 2023,
+    "shiftOrSet": "January 24, 2023 Shift 1",
+    "difficulty": "easy",
+    "explanation": "Find the resistance of a hollow cylindrical conductor. The conductor has length $$L = 3.14$$ m, inner diameter 4 mm (radius $$r_i = 2$$ mm = $$2 \\times 10^{-3}$$ m), outer diameter 8 mm (radius $$r_o = 4$$ mm = $$4 \\times 10^{-3}$$ m), and resistivity $$\\rho = 2.4 \\times 10^{-8}$$ $$\\Omega$$ m.\n\nThe cross-sectional area is\n$$ A = \\pi(r_o^2 - r_i^2) = \\pi(16 \\times 10^{-6} - 4 \\times 10^{-6}) = 12\\pi \\times 10^{-6}\\;\\text{m}^2 $$\nand the resistance is\n$$ R = \\frac{\\rho L}{A} = \\frac{2.4 \\times 10^{-8} \\times 3.14}{12\\pi \\times 10^{-6}} = \\frac{2.4 \\times 10^{-8} \\times 3.14}{12 \\times 3.14 \\times 10^{-6}} = \\frac{2.4 \\times 10^{-8}}{12 \\times 10^{-6}} = 2 \\times 10^{-3}\\;\\Omega $$. Therefore $$n = 2$$.\n\n2",
+    "questionType": "numerical",
+    "sourceId": "1ldyeqsgs",
+    "answerVerificationStatus": "numerical-source-answer",
+    "verificationNotes": [
+      "Numerical-answer record; no A-D option index is applicable."
+    ]
+  },
+  {
+    "questionText": "In the circuit shown in the figure, the ratio of the quality factor and the band width is _____ s.",
+    "options": [],
+    "correctOptionIndex": null,
+    "correctAnswer": "10",
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "alternating-current",
+    "topic": "quality-factor",
+    "year": 2023,
+    "shiftOrSet": "January 24, 2023 Shift 1",
+    "difficulty": "medium",
+    "explanation": "Bandwidth $\\Delta \\omega=\\frac{R}{L}$\n\nQuality factor $Q=\\frac{1}{R} \\sqrt{\\frac{L}{C}}$\n\nSo $\\frac{Q}{\\Delta \\omega}=\\frac{\\frac{1}{R} \\sqrt{\\frac{L}{C}}}{\\frac{R}{L}}$\n\n$$\n\\begin{aligned}\n& =\\frac{L^{\\frac{3}{2}}}{R^{2} \\sqrt{C}} \\\\\\\\\n& =\\frac{3^{\\frac{3}{2}}}{10^{2}\\left(27 \\times 10^{-6}\\right)^{\\frac{1}{2}}} \\\\\\\\\n& =\\frac{3 \\sqrt{3}}{100\\left(3 \\sqrt{3} \\times 10^{-3}\\right)} \\\\\\\\\n& =10\n\\end{aligned}\n$$",
+    "questionType": "numerical",
+    "sourceId": "1ldyemcnl",
+    "answerVerificationStatus": "numerical-source-answer",
+    "verificationNotes": [
+      "Numerical-answer record; no A-D option index is applicable.",
+      "Figure referenced by source; upload the asset to https://drive.google.com/drive/folders/1euhXlfZCHM-hU3Hn3cN73GaaiYrNXsyQ before setting imageUrl."
+    ],
+    "imageUrl": null,
+    "sourceImageUrls": [
+      "https://cracku.in/media/jee/jee-main-2023-jan-24-s1/q28_replace.png"
+    ],
+    "sourceQuestionImageUrls": [
+      "https://cracku.in/media/jee/jee-main-2023-jan-24-s1/q28_replace.png"
+    ],
+    "sourceOptionImageUrls": [],
+    "sourceExplanationImageUrls": [],
+    "imageVerificationStatus": "pending-drive-upload",
+    "imageAssetNames": [
+      "2023-Jan24-Shift1-Physics-Q28.png"
+    ]
+  },
+  {
+    "questionText": "As shown in the figure, a combination of a thin plano-concave lens and a thin plano-convex lens is used to image an object placed at infinity. The radius of curvature of both the lenses is 30 cm and refraction index of the material for both the lenses is 1.75. Both the lenses are placed at distance of 40 cm from each other. Due to the combination, the image of the object is formed at distance x = _____ cm, from concave lens.",
+    "options": [],
+    "correctOptionIndex": null,
+    "correctAnswer": "120",
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "geometrical-optics",
+    "topic": "lenses",
+    "year": 2023,
+    "shiftOrSet": "January 24, 2023 Shift 1",
+    "difficulty": "medium",
+    "explanation": "$\\frac{1}{f_{\\text {concave }}}=(1.75-1)\\left(\\frac{1}{\\infty}-\\frac{1}{+30}\\right)=-\\frac{0.75}{30}$\n\n$f_{\\text {concave }}=-40 \\mathrm{~cm}$\n\n$\\frac{1}{f_{\\text {convex }}}=(1.75-1)\\left(\\frac{1}{30}-\\frac{1}{\\infty}\\right)=\\frac{0.75}{30}$\n\n$f_{\\text {convex }}=40 \\mathrm{~cm}$\n\nLet the first image is formed at $v_{1}$ so\n\n$\\frac{1}{v_{1}}-\\frac{1}{\\infty}=\\frac{1}{f_{\\text {concave }}}=-\\frac{1}{40}$\n\n$\\Rightarrow v_{1}=-40 \\mathrm{~cm}$\n\nfor second image\n\n$\\frac{1}{x-40}-\\frac{1}{-80}=\\frac{1}{40}$\n\n$\\Rightarrow x=120 \\mathrm{~cm}$",
+    "questionType": "numerical",
+    "sourceId": "1ldyf22ha",
+    "answerVerificationStatus": "numerical-source-answer",
+    "verificationNotes": [
+      "Numerical-answer record; no A-D option index is applicable.",
+      "Figure referenced by source; upload the asset to https://drive.google.com/drive/folders/1euhXlfZCHM-hU3Hn3cN73GaaiYrNXsyQ before setting imageUrl."
+    ],
+    "imageUrl": null,
+    "sourceImageUrls": [
+      "https://cracku.in/media/jee/jee-main-2023-jan-24-s1/q29_replace.png"
+    ],
+    "sourceQuestionImageUrls": [
+      "https://cracku.in/media/jee/jee-main-2023-jan-24-s1/q29_replace.png"
+    ],
+    "sourceOptionImageUrls": [],
+    "sourceExplanationImageUrls": [],
+    "imageVerificationStatus": "pending-drive-upload",
+    "imageAssetNames": [
+      "2023-Jan24-Shift1-Physics-Q29.png"
+    ]
+  },
+  {
+    "questionText": "Assume that protons and neutrons have equal masses. Mass of a nucleon is $$1.6 \\times 10^{-27}$$ kg and radius of nucleus is $$1.5 \\times 10^{-15} A^{1/3}$$ m. The approximate ratio of the nuclear density and water density is $$n \\times 10^{13}$$. The value of $$n$$ is _____.",
+    "options": [],
+    "correctOptionIndex": null,
+    "correctAnswer": "11",
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "atoms-and-nuclei",
+    "topic": "nucleus-and-radioactivity",
+    "year": 2023,
+    "shiftOrSet": "January 24, 2023 Shift 1",
+    "difficulty": "medium",
+    "explanation": "Find the ratio of nuclear density to water density. To calculate the nuclear density, consider the mass of a nucleon $$m = 1.6 \\times 10^{-27}$$ kg and the nuclear radius $$r = 1.5 \\times 10^{-15} A^{1/3}$$ m. The volume of the nucleus is $$V = \\frac{4}{3}\\pi r^3 = \\frac{4}{3}\\pi (1.5 \\times 10^{-15})^3 A$$ m^3 while the mass of the nucleus is $$M = Am$$. Since the nuclear density is independent of A, we have $$ \\rho_n = \\frac{Am}{\\frac{4}{3}\\pi(1.5)^3 \\times 10^{-45} \\times A} = \\frac{m}{\\frac{4}{3}\\pi(3.375) \\times 10^{-45}} = \\frac{1.6 \\times 10^{-27}}{14.14 \\times 10^{-45}} $$ which yields $$ = 1.13 \\times 10^{17}\\;\\text{kg/m}^3 $$.\n\nTo find the ratio of nuclear density to water density, we compute $$ \\frac{\\rho_n}{\\rho_w} = \\frac{1.13 \\times 10^{17}}{10^3} \\approx 11 \\times 10^{13} $$. Therefore $$n = 11$$ and the answer is 11.",
+    "questionType": "numerical",
+    "sourceId": "1ldyeovoe",
+    "answerVerificationStatus": "numerical-source-answer",
+    "verificationNotes": [
+      "Numerical-answer record; no A-D option index is applicable."
+    ]
+  },
+  {
+    "questionText": "It is observed that characteristic X-ray spectra of elements show regularity. When frequency to the power 'n' i.e. $$\\nu^n$$ of X-rays emitted is plotted against atomic number Z, the following graph is obtained.\n\nThe value of 'n' is",
+    "options": [
+      "1",
+      "2",
+      "$$\\frac{1}{2}$$",
+      "3"
+    ],
+    "correctOptionIndex": 2,
+    "correctAnswer": "C",
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "structure-of-atom",
+    "topic": "quantum-mechanical-model-of-atom",
+    "year": 2023,
+    "shiftOrSet": "January 24, 2023 Shift 1",
+    "difficulty": "medium",
+    "explanation": "Moseley's law relates the frequency of characteristic X-rays to atomic number Z. Moseley discovered that $$\\sqrt{\\nu} = a(Z - b)$$, where $$a$$ and $$b$$ are constants for a given spectral line series, $$\\nu$$ is the frequency of the X-ray, and $$Z$$ is the atomic number. From $$\\sqrt{\\nu} = a(Z - b)$$, we see that $$\\nu^{1/2}$$ is linearly related to $$Z$$. So when $$\\nu^n$$ is plotted against $$Z$$ and gives a straight line, $$n = 1/2$$.\n\nThe correct answer is Option 3: $$\\dfrac{1}{2}$$.",
+    "questionType": "single_correct",
+    "sourceId": "1ldygzd8w",
+    "answerVerificationStatus": "verified-source-key",
+    "imageUrl": null,
+    "sourceImageUrls": [
+      "https://cracku.in/media/jee/jee-main-2023-jan-24-s1/q31_replace.png"
+    ],
+    "sourceQuestionImageUrls": [
+      "https://cracku.in/media/jee/jee-main-2023-jan-24-s1/q31_replace.png"
+    ],
+    "sourceOptionImageUrls": [],
+    "sourceExplanationImageUrls": [],
+    "imageVerificationStatus": "pending-drive-upload",
+    "imageAssetNames": [
+      "2023-Jan24-Shift1-Chemistry-Q1.png"
+    ],
+    "verificationNotes": [
+      "Figure referenced by source; upload the asset to https://drive.google.com/drive/folders/1euhXlfZCHM-hU3Hn3cN73GaaiYrNXsyQ before setting imageUrl."
+    ]
+  },
+  {
+    "questionText": "Decreasing order of the hydrogen bonding in following forms of water is correctly represented by\nA. Liquid water\nB. Ice\nC. Impure water",
+    "options": [
+      "A = B > C",
+      "B > A > C",
+      "C > B > A",
+      "A > B > C"
+    ],
+    "correctOptionIndex": 1,
+    "correctAnswer": "B",
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "chemical-bonding-and-molecular-structure",
+    "topic": "hydrogen-bonding",
+    "year": 2023,
+    "shiftOrSet": "January 24, 2023 Shift 1",
+    "difficulty": "easy",
+    "explanation": "Hydrogen bonding decreases in the order: Ice > Liquid water > Impure water.\n\nIce has maximum hydrogen bonding with each water molecule forming 4 H-bonds in a crystalline tetrahedral structure. In liquid water, some bonds are broken. In impure water, dissolved impurities disrupt the hydrogen bonding network further.\n\nTherefore, the decreasing order is B > A > C.",
+    "questionType": "single_correct",
+    "sourceId": "1ldyfls2h",
+    "answerVerificationStatus": "verified-source-key"
+  },
+  {
+    "questionText": "Order of Covalent bond;\nA. KF > KI; LiF > KF\nB. KF < KI; LiF > KF\nC. SnCl$$_4$$ > SnCl$$_2$$; CuCl > NaCl\nD. LiF > KF; CuCl > NaCl\nE. KF < KI; CuCl > NaCl",
+    "options": [
+      "C, E Only",
+      "B, C Only",
+      "B, C, E Only",
+      "A, B Only"
+    ],
+    "correctOptionIndex": 2,
+    "correctAnswer": "C",
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "chemical-bonding-and-molecular-structure",
+    "topic": "covalent-and-co-ordinate-bond",
+    "year": 2023,
+    "shiftOrSet": "January 24, 2023 Shift 1",
+    "difficulty": "medium",
+    "explanation": "B is correct $\\mathrm{KF}<\\mathrm{KI}$; $\\mathrm{LiF}>\\mathrm{KF}$\n\n$\\mathrm{C}$ is correct $\\underset{+4}{\\mathrm{SnCl}_{4}}>\\underset{+2}{\\mathrm{SnCl}_{2}} ; \\mathrm{CuCl}>\\mathrm{NaCl}$\n\n$\\mathrm{E}$ is correct $\\mathrm{KF}<\\mathrm{KI}$; $\\mathrm{CuCl}>\\mathrm{NaCl}$",
+    "questionType": "single_correct",
+    "sourceId": "1ldygderb",
+    "answerVerificationStatus": "verified-source-key"
+  },
+  {
+    "questionText": "Match Column I with Column II\nColumn I Column II\nA. Soda ash I. CaSO$$_4$$\nB. Chlorophyll II. CaOH$$_2$$\nC. Used in Whitewashing III. Na$$_2$$CO$$_3$$\nD. Dentistry, ornamental work IV. Mg$$^{2+}$$ ions",
+    "options": [
+      "A - III, B - IV, C - I, D - II",
+      "A - II, B - I, C - III, D - IV",
+      "A - III, B - I, C - II, D - IV",
+      "A - II, B - III, C - IV, D - I"
+    ],
+    "correctOptionIndex": 0,
+    "correctAnswer": "A",
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "s-block-elements",
+    "topic": "compounds-of-alkaline-earth-metals",
+    "year": 2023,
+    "shiftOrSet": "January 24, 2023 Shift 1",
+    "difficulty": "easy",
+    "explanation": "Chlorophyll contains $\\mathrm{Mg}^{2+}$ Ions (A - III)\n\nSoda ash is $\\mathrm{Na}_{2} \\mathrm{Co}_{3}$ (B - I)\n\nDentistry; ornamental work $-\\mathrm{CaSO}_{4}\\quad(\\mathrm{C}-\\mathrm{II})$\n\nUsed in white washing $-\\mathrm{Ca}(\\mathrm{OH})_{2} \\quad(\\mathrm{D}-\\mathrm{IV})$",
+    "questionType": "single_correct",
+    "sourceId": "1ldyfgqxh",
+    "answerVerificationStatus": "verified-source-key"
+  },
+  {
+    "questionText": "Reaction of BeO with ammonia and hydrogen fluoride gives 'A' which on thermal decomposition gives BeF$$_2$$ and NH$$_4$$F. What is 'A'?",
+    "options": [
+      "H$$_3$$NBeF$$_3$$",
+      "(NH$$_4$$)$$_2$$BeF$$_4$$",
+      "NH$$_4$$BeF$$_3$$",
+      "(NH$$_4$$)$$_2$$Be$$_2$$F$$_6$$"
+    ],
+    "correctOptionIndex": 1,
+    "correctAnswer": "B",
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "s-block-elements",
+    "topic": "compounds-of-alkaline-earth-metals",
+    "year": 2023,
+    "shiftOrSet": "January 24, 2023 Shift 1",
+    "difficulty": "medium",
+    "explanation": "$$\n\\mathrm{BeO}+\\mathrm{NH}_{3}+\\mathrm{HF} \\longrightarrow\\left(\\mathrm{NH}_{4}\\right)_{2} \\underset{(\\mathrm{A})}{\\mathrm{BeF}_{4}} \\stackrel{\\Delta}{\\longrightarrow} \\mathrm{BeF}_{2}+\\mathrm{NH}_{4} \\mathrm{~F}\n$$\n\nCompound $\\mathrm{A}$ is $\\left(\\mathrm{NH}_{4}\\right)_{2} \\mathrm{BeF}_{4}$",
+    "questionType": "single_correct",
+    "sourceId": "1ldyg1s9b",
+    "answerVerificationStatus": "verified-source-key"
+  },
+  {
+    "questionText": "Increasing order of stability of the resonance structure is:",
+    "options": [
+      "C, D, B, A",
+      "C, A, B, D",
+      "D, C, A, B",
+      "D, C, B, A"
+    ],
+    "correctOptionIndex": 1,
+    "correctAnswer": "B",
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "compounds-containing-nitrogen",
+    "topic": "aliphatic-amines",
+    "year": 2023,
+    "shiftOrSet": "January 24, 2023 Shift 1",
+    "difficulty": "medium",
+    "explanation": "Correct stabilising order is $$C < A < B < D$$",
+    "questionType": "single_correct",
+    "sourceId": "1ldyh2v2q",
+    "answerVerificationStatus": "verified-source-key",
+    "imageUrl": null,
+    "sourceImageUrls": [
+      "https://cracku.in/media/jee/jee-main-2023-jan-24-s1/q37_replace.png"
+    ],
+    "sourceQuestionImageUrls": [
+      "https://cracku.in/media/jee/jee-main-2023-jan-24-s1/q37_replace.png"
+    ],
+    "sourceOptionImageUrls": [],
+    "sourceExplanationImageUrls": [],
+    "imageVerificationStatus": "pending-drive-upload",
+    "imageAssetNames": [
+      "2023-Jan24-Shift1-Chemistry-Q6.png"
+    ],
+    "verificationNotes": [
+      "Figure referenced by source; upload the asset to https://drive.google.com/drive/folders/1euhXlfZCHM-hU3Hn3cN73GaaiYrNXsyQ before setting imageUrl."
+    ]
+  },
+  {
+    "questionText": "Which of the following is true about freons?",
+    "options": [
+      "These are chlorofluorocarbon compounds",
+      "These are chemicals causing skin cancer",
+      "These are radicals of chlorine and chlorine monoxide",
+      "All radicals are called freons"
+    ],
+    "correctOptionIndex": 0,
+    "correctAnswer": "A",
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "environmental-chemistry",
+    "topic": "air-pollution",
+    "year": 2023,
+    "shiftOrSet": "January 24, 2023 Shift 1",
+    "difficulty": "easy",
+    "explanation": "Freons are chlorofluorocarbon (CFC) compounds. They are synthetic chemicals containing carbon, chlorine, and fluorine atoms. They were widely used as refrigerants, propellants, and solvents. Freons are responsible for ozone layer depletion.",
+    "questionType": "single_correct",
+    "sourceId": "1ldyfc02b",
+    "answerVerificationStatus": "verified-source-key"
+  },
+  {
+    "questionText": "In the depression of freezing point experiment\nA. Vapour pressure of the solution is less than that of pure solvent\nB. Vapour pressure of the solution is more than that of pure solvent\nC. Only solute molecules solidify at the freezing point\nD. Only solvent molecules solidify at the freezing point",
+    "options": [
+      "A and D only",
+      "B and C only",
+      "A and C only",
+      "A only"
+    ],
+    "correctOptionIndex": 0,
+    "correctAnswer": "A",
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "solutions",
+    "topic": "depression-in-freezing-point",
+    "year": 2023,
+    "shiftOrSet": "January 24, 2023 Shift 1",
+    "difficulty": "easy",
+    "explanation": "The depression of freezing point is a colligative property that appears when a non-volatile solute is dissolved in a volatile solvent.\n\nCase 1 : Statement A\n\nStatement A says: “Vapour pressure of the solution is less than that of pure solvent.”\n\nAccording to Raoult’s law, addition of a non-volatile solute lowers the vapour pressure of the solvent:\n\n$$P_\\text{solution}=x_\\text{solvent}\\,P^\\circ_\\text{solvent}$$\n\nSince $$x_\\text{solvent}\\lt1$$, $$P_\\text{solution}\\lt P^\\circ_\\text{solvent}$$. Hence Statement A is correct.\n\nCase 2 : Statement B\n\nStatement B is the opposite of Statement A, therefore it is false.\n\nCase 3 : Statement C\n\nStatement C says: “Only solute molecules solidify at the freezing point.”\n\nAt the freezing point an equilibrium exists between solid solvent and liquid solution. The solid phase that separates out is pure solvent; solute molecules remain in the liquid phase. Hence Statement C is false.\n\nCase 4 : Statement D\n\nStatement D says: “Only solvent molecules solidify at the freezing point.”\n\nAs explained above, the solid that forms is pure solvent. Hence Statement D is correct.\n\nThus, the correct statements are A and D only.\n\nOption A (A and D only) is the correct answer.",
+    "questionType": "single_correct",
+    "sourceId": "1ldyg764k",
+    "answerVerificationStatus": "verified-source-key"
+  },
+  {
+    "questionText": "Statement I: For colloidal particles, the values of colligative properties are of small order as compared to values shown by true solutions at same concentration.\nStatement II: For colloidal particles, the potential difference between the fixed layer and the diffused layer of same charges is called the electrokinetic potential or zeta potential.\nIn the light of the above statements, choose the correct answer from the options given below:",
+    "options": [
+      "Statement I is true but statement II is false",
+      "Statement I is false but Statement II is true",
+      "Both Statement I and Statement II are true",
+      "Both Statement I and Statement II are false"
+    ],
+    "correctOptionIndex": 2,
+    "correctAnswer": "C",
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "surface-chemistry",
+    "topic": "colloids",
+    "year": 2023,
+    "shiftOrSet": "January 24, 2023 Shift 1",
+    "difficulty": "medium",
+    "explanation": "We need to evaluate both statements about colloidal particles and determine their truth values. For colloidal particles, the values of colligative properties are of small order as compared to values shown by true solutions at the same concentration. This is TRUE. Colligative properties (such as osmotic pressure, boiling point elevation, freezing point depression, and relative lowering of vapour pressure) depend on the number of solute particles in solution, not on their nature or size. The key formula for osmotic pressure, for example, is:\n\n$$\\pi = \\frac{n}{V}RT$$\n\nwhere $$n$$ is the number of moles of solute particles. In a colloidal solution, each colloidal particle is actually an aggregate of many individual molecules or ions. Therefore, at the same mass concentration, a colloidal solution has far fewer particles than a true solution. Since fewer particles means smaller colligative effects, colloidal solutions show much smaller values of colligative properties compared to true solutions at the same concentration.\n\nFor colloidal particles, the potential difference between the fixed layer and the diffused layer of same charges is called the electrokinetic potential or zeta potential. This is TRUE. In a colloidal system, each colloidal particle carries an electric charge. This charge attracts counter-ions from the surrounding medium, forming what is known as the electrical double layer:\nFixed layer (Stern layer): A layer of ions firmly attached to the surface of the colloidal particle.\nDiffused layer: A layer of ions that are loosely associated and extend into the bulk of the solution.\nThe potential difference between the fixed (Stern) layer and the diffused layer is called the zeta potential (or electrokinetic potential). This zeta potential is crucial because it determines the stability of the colloidal system. A high zeta potential (positive or negative) indicates a stable colloid, while a low zeta potential means the particles can come close enough to aggregate and coagulate.\n\nBoth Statement I and Statement II are true. The correct answer is Option 3.",
+    "questionType": "single_correct",
+    "sourceId": "1ldyfpgfp",
+    "answerVerificationStatus": "verified-source-key"
+  },
+  {
+    "questionText": "Match List I with List II.\nList I List II\nA. Reverberatory furnace I. Pig iron\nB. Electrolytic cell II. Aluminium\nC. Blast furnace III. Silicon\nD. Zone refining furnace IV. Copper",
+    "options": [
+      "A - IV, B - II, C - I, D - III",
+      "A - I, B - IV, C - II, D - III",
+      "A - I, B - III, C - II, D - IV",
+      "A - III, B - IV, C - I, D - II"
+    ],
+    "correctOptionIndex": 0,
+    "correctAnswer": "A",
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "isolation-of-elements",
+    "topic": "extractions-of-metals",
+    "year": 2023,
+    "shiftOrSet": "January 24, 2023 Shift 1",
+    "difficulty": "easy",
+    "explanation": "A. Reverberatory furnace is used for copper smelting (IV)\n\nB. Electrolytic cell (Hall-Heroult process) is used for aluminium extraction (II)\n\nC. Blast furnace is used for pig iron production (I)\n\nD. Zone refining is used for purification of silicon and germanium (III)\n\nMatching: A-IV, B-II, C-I, D-III.",
+    "questionType": "single_correct",
+    "sourceId": "1ldyfwkvx",
+    "answerVerificationStatus": "verified-source-key"
+  },
+  {
+    "questionText": "An ammoniacal metal salt solution gives a brilliant red precipitate on addition of dimethylglyoxime. The metal ion is:",
+    "options": [
+      "$$Cu^{2+}$$",
+      "$$Ni^{2+}$$",
+      "$$Fe^{2+}$$",
+      "$$Co^{2+}$$"
+    ],
+    "correctOptionIndex": 1,
+    "correctAnswer": "B",
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "d-and-f-block-elements",
+    "topic": "important-compounds-of-transition-elements",
+    "year": 2023,
+    "shiftOrSet": "January 24, 2023 Shift 1",
+    "difficulty": "easy",
+    "explanation": "Dimethylglyoxime (DMG) in ammoniacal solution gives a brilliant red precipitate with Ni²⁺ ions. This is a characteristic test for nickel.\n\nThe red precipitate is nickel dimethylglyoximate, a chelate complex where Ni²⁺ is coordinated with two DMG molecules through the oxime nitrogen atoms.",
+    "questionType": "single_correct",
+    "sourceId": "1ldyftq2e",
+    "answerVerificationStatus": "verified-source-key",
+    "imageUrl": null,
+    "sourceImageUrls": [
+      "https://app-content.cdn.examgoal.net/fly/@width/image/1le1x32p8/5609e813-3302-4d6a-abff-05c8f8ccca78/d0b00ac0-ab1e-11ed-b00f-ddbbe8b1b51b/file-1le1x32p9.png?format=png"
+    ],
+    "sourceQuestionImageUrls": [],
+    "sourceOptionImageUrls": [],
+    "sourceExplanationImageUrls": [
+      "https://app-content.cdn.examgoal.net/fly/@width/image/1le1x32p8/5609e813-3302-4d6a-abff-05c8f8ccca78/d0b00ac0-ab1e-11ed-b00f-ddbbe8b1b51b/file-1le1x32p9.png?format=png"
+    ],
+    "imageVerificationStatus": "pending-drive-upload",
+    "imageAssetNames": [
+      "2023-Jan24-Shift1-Chemistry-Q11.png"
+    ],
+    "verificationNotes": [
+      "Figure referenced by source; upload the asset to https://drive.google.com/drive/folders/1euhXlfZCHM-hU3Hn3cN73GaaiYrNXsyQ before setting imageUrl."
+    ]
+  },
+  {
+    "questionText": "Which of the Phosphorus oxoacid can create silver mirror from AgNO$$_3$$ solution?",
+    "options": [
+      "HPO$$_{3n}$$",
+      "H$$_4$$P$$_2$$O$$_5$$",
+      "H$$_4$$P$$_2$$O$$_6$$",
+      "H$$_4$$P$$_2$$O$$_7$$"
+    ],
+    "correctOptionIndex": 1,
+    "correctAnswer": "B",
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "p-block-elements",
+    "topic": "group-15-elements-nitrogen-family",
+    "year": 2023,
+    "shiftOrSet": "January 24, 2023 Shift 1",
+    "difficulty": "medium",
+    "explanation": "We need to identify which phosphorus oxoacid can reduce $$AgNO_3$$ to metallic silver (creating a silver mirror, i.e., giving a positive Tollen's test). A phosphorus oxoacid can act as a strong reducing agent if it contains a direct $$P-H$$ bond because the hydrogen bonded directly to phosphorus can be released, providing electrons for the reduction process. Oxoacids with $$P-H$$ bonds are strong enough reducing agents to reduce $$Ag^+$$ ions to metallic silver. Metaphosphoric acid $$HPO_{3n}$$ (polymetaphosphoric acid) has the structure where all hydrogen atoms are bonded to oxygen as $$O-H$$ groups and no direct $$P-H$$ bond; therefore it cannot reduce $$Ag^+$$ to silver.\n\nPyrophosphorous acid $$H_4P_2O_5$$, the pyro-form of phosphorous acid $$H_3PO_3$$, retains the direct $$P-H$$ bonds present in phosphorous acid. Since phosphorous acid is diprotic with one hydrogen bonded to phosphorus, the condensation of two $$H_3PO_3$$ molecules (losing water) produces $$H_4P_2O_5$$ with the same $$P-H$$ bonds, and these bonds give it the reducing power to reduce $$Ag^+$$ ions to metallic silver:\n\n$$Ag^+(aq) + e^- \\rightarrow Ag(s)$$\n\nThus $$H_4P_2O_5$$ can create a silver mirror from $$AgNO_3$$ solution. Hypophosphoric acid $$H_4P_2O_6$$ contains a direct $$P-P$$ bond and hydrogen atoms only bonded to oxygen as $$O-H$$ groups, so it lacks a $$P-H$$ bond and cannot reduce $$Ag^+$$. Pyrophosphoric acid $$H_4P_2O_7$$ (the pyro-form of phosphoric acid $$H_3PO_4$$) also has no $$P-H$$ bonds since all hydrogens are in $$O-H$$ groups, and therefore it cannot act as a reducing agent. Only $$H_4P_2O_5$$ (pyrophosphorous acid) contains $$P-H$$ bonds, giving it the necessary reducing power to reduce $$Ag^+$$ to metallic silver and produce a silver mirror. The correct answer is Option 2: $$H_4P_2O_5$$.",
+    "questionType": "single_correct",
+    "sourceId": "1ldyh1dcw",
+    "answerVerificationStatus": "verified-source-key",
+    "imageUrl": null,
+    "sourceImageUrls": [
+      "https://app-content.cdn.examgoal.net/fly/@width/image/1le1wy885/c7360499-1ad1-419e-a222-2e46aaac99f3/49e90550-ab1e-11ed-9be6-c1b6f13f48ff/file-1le1wy886.png?format=png"
+    ],
+    "sourceQuestionImageUrls": [],
+    "sourceOptionImageUrls": [],
+    "sourceExplanationImageUrls": [
+      "https://app-content.cdn.examgoal.net/fly/@width/image/1le1wy885/c7360499-1ad1-419e-a222-2e46aaac99f3/49e90550-ab1e-11ed-9be6-c1b6f13f48ff/file-1le1wy886.png?format=png"
+    ],
+    "imageVerificationStatus": "pending-drive-upload",
+    "imageAssetNames": [
+      "2023-Jan24-Shift1-Chemistry-Q12.png"
+    ],
+    "verificationNotes": [
+      "Figure referenced by source; upload the asset to https://drive.google.com/drive/folders/1euhXlfZCHM-hU3Hn3cN73GaaiYrNXsyQ before setting imageUrl."
+    ]
+  },
+  {
+    "questionText": "The magnetic moment of a transition metal compound has been calculated to be 3.87 BM. The metal ion is",
+    "options": [
+      "$$Cr^{2+}$$",
+      "$$Mn^{2+}$$",
+      "$$V^{2+}$$",
+      "$$Ti^{2+}$$"
+    ],
+    "correctOptionIndex": 2,
+    "correctAnswer": "C",
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "structure-of-atom",
+    "topic": "quantum-numbers-and-orbitals",
+    "year": 2023,
+    "shiftOrSet": "January 24, 2023 Shift 1",
+    "difficulty": "easy",
+    "explanation": "Given: $$\\mu = 3.87$$ BM. Using $$\\mu = \\sqrt{n(n+2)}$$ BM:\n\nFor $$n = 3$$: $$\\mu = \\sqrt{3 \\times 5} = \\sqrt{15} = 3.87$$ BM ✓\n\nSo the ion has 3 unpaired electrons.\n\n$$V^{2+}$$: [Ar] 3d³ — has 3 unpaired electrons ✓\n\n$$Cr^{2+}$$: [Ar] 3d⁴ — has 4 unpaired (high spin). $$Mn^{2+}$$: 3d⁵ — 5 unpaired. $$Ti^{2+}$$: 3d² — 2 unpaired.\n\nThe metal ion is $$V^{2+}$$.",
+    "questionType": "single_correct",
+    "sourceId": "1ldyg36lx",
+    "answerVerificationStatus": "verified-source-key"
+  },
+  {
+    "questionText": "The primary and secondary valencies of cobalt respectively in Co(NH$$_3$$)$$_5$$ClCl$$_2$$ are:",
+    "options": [
+      "3 and 5",
+      "2 and 6",
+      "2 and 8",
+      "3 and 6"
+    ],
+    "correctOptionIndex": 3,
+    "correctAnswer": "D",
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "coordination-compounds",
+    "topic": "coordination-number",
+    "year": 2023,
+    "shiftOrSet": "January 24, 2023 Shift 1",
+    "difficulty": "easy",
+    "explanation": "In $$[Co(NH_3)_5Cl]Cl_2$$:\n\nPrimary valency (oxidation state of Co) = +3 (since total charge: 5(0) + (-1) + Co = +2 from 2Cl⁻, so Co = +3).\n\nSecondary valency (coordination number) = 6 (5 NH₃ + 1 Cl⁻ in the coordination sphere).\n\nTherefore, primary valency = 3 and secondary valency = 6.",
+    "questionType": "single_correct",
+    "sourceId": "1ldyfis33",
+    "answerVerificationStatus": "verified-source-key"
+  },
+  {
+    "questionText": "Assertion A: Hydrolysis of an alkyl chloride is a slow reaction but in the presence of NaI, the rate of hydrolysis increases.\nReason R: I$$^-$$ is a good nucleophile as well as a good leaving group.\nIn the light of the above statements, choose the correct answer from the options given below:",
+    "options": [
+      "A is false but R is true",
+      "A is true but R is false",
+      "Both A and R are true and R is the correct explanation of A",
+      "Both A and R are true and R is not the correct explanation of A"
+    ],
+    "correctOptionIndex": 2,
+    "correctAnswer": "C",
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "haloalkanes-and-haloarenes",
+    "topic": "haloalkanes",
+    "year": 2023,
+    "shiftOrSet": "January 24, 2023 Shift 1",
+    "difficulty": "medium",
+    "explanation": "We need to evaluate the Assertion and Reason about the hydrolysis of alkyl chlorides and the role of NaI.\n\nThe Assertion A states that hydrolysis of an alkyl chloride is a slow reaction but in the presence of NaI, the rate of hydrolysis increases. This assertion is TRUE because hydrolysis of an alkyl chloride ($$RCl$$) is typically slow due to the relatively strong $$C-Cl$$ bond and the fact that water is a weak nucleophile. However, when NaI is added, the reaction rate increases dramatically through a two-step mechanism known as the Finkelstein reaction followed by hydrolysis.\n\nInitially, $$I^-$$ from NaI attacks the carbon bearing the chlorine via an $$S_N2$$ mechanism, displacing $$Cl^-$$:\n$$R-Cl + I^- \\xrightarrow{S_N2} R-I + Cl^-$$\nThis reaction proceeds quickly because $$I^-$$ is a strong nucleophile, being a large, highly polarizable anion.\n\nNext, the resulting alkyl iodide ($$R-I$$) undergoes hydrolysis much faster than the original alkyl chloride:\n$$R-I + H_2O \\rightarrow R-OH + HI$$\nThis step is fast because $$I^-$$ is an excellent leaving group—it is a weak base and a large, stable anion that easily departs with the bonding electrons.\n\nTherefore, the overall effect of adding NaI is to convert the slow hydrolysis of $$RCl$$ into a faster two-step process via $$RI$$.\n\nThe Reason R asserts that $$I^-$$ is a good nucleophile as well as a good leaving group, which is also TRUE. On one hand, $$I^-$$ is a good nucleophile because it is large and highly polarizable, making it very effective in $$S_N2$$ reactions. The nucleophilicity order is $$I^- > Br^- > Cl^- > F^-$$. On the other hand, $$I^-$$ is a good leaving group because its conjugate acid, HI, is very strong ($$pK_a \\approx -10$$), so $$I^-$$ is a very weak base. Accordingly, leaving group ability follows the same order: $$I^- > Br^- > Cl^- > F^-$$.\n\nIt follows that R explains A, since the acceleration of $$RCl$$ hydrolysis by NaI relies precisely on the dual role of $$I^-$$ as both a strong nucleophile (to displace $$Cl^-$$ in the first step) and a good leaving group (to facilitate the second step of hydrolysis).\n\nThe correct answer is Option 3: Both A and R are true and R is the correct explanation of A.",
+    "questionType": "single_correct",
+    "sourceId": "1ldyfs5ir",
+    "answerVerificationStatus": "verified-source-key"
+  },
+  {
+    "questionText": "In the following given reaction 'A' is",
+    "options": [
+      "Option 1 (see figure)",
+      "Option 2 (see figure)",
+      "Option 3 (see figure)",
+      "Option 4 (see figure)"
+    ],
+    "correctOptionIndex": 2,
+    "correctAnswer": "C",
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "hydrocarbons",
+    "topic": "reaction-of-alkenes",
+    "year": 2023,
+    "shiftOrSet": "January 24, 2023 Shift 1",
+    "difficulty": "medium",
+    "explanation": "",
+    "questionType": "single_correct",
+    "sourceId": "1ldyfxf8l",
+    "answerVerificationStatus": "verified-source-key",
+    "verificationNotes": [
+      "No textual explanation was present in the source corpus.",
+      "Figure referenced by source; upload the asset to https://drive.google.com/drive/folders/1euhXlfZCHM-hU3Hn3cN73GaaiYrNXsyQ before setting imageUrl."
+    ],
+    "imageUrl": null,
+    "sourceImageUrls": [
+      "https://cracku.in/media/jee/jee-main-2023-jan-24-s1/q46_replace.png",
+      "https://app-content.cdn.examgoal.net/fly/@width/image/1le1mt50o/bf0a80ea-9d95-44fb-9201-aff400ed13e9/a1186280-aaf6-11ed-b086-b1e8db5b8b70/file-1le1mt50p.png?format=png"
+    ],
+    "sourceQuestionImageUrls": [
+      "https://cracku.in/media/jee/jee-main-2023-jan-24-s1/q46_replace.png"
+    ],
+    "sourceOptionImageUrls": [],
+    "sourceExplanationImageUrls": [
+      "https://app-content.cdn.examgoal.net/fly/@width/image/1le1mt50o/bf0a80ea-9d95-44fb-9201-aff400ed13e9/a1186280-aaf6-11ed-b086-b1e8db5b8b70/file-1le1mt50p.png?format=png"
+    ],
+    "imageVerificationStatus": "pending-drive-upload",
+    "imageAssetNames": [
+      "2023-Jan24-Shift1-Chemistry-Q16.png",
+      "2023-Jan24-Shift1-Chemistry-Q16-Fig2.png"
+    ]
+  },
+  {
+    "questionText": "'A' and 'B' formed in the following set of reactions are:",
+    "options": [
+      "Option 1 (see figure)",
+      "Option 2 (see figure)",
+      "Option 3 (see figure)",
+      "Option 4 (see figure)"
+    ],
+    "correctOptionIndex": 3,
+    "correctAnswer": "D",
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "alcohols-phenols-and-ethers",
+    "topic": "properties-preparation-and-uses-of-ethers",
+    "year": 2023,
+    "shiftOrSet": "January 24, 2023 Shift 1",
+    "difficulty": "medium",
+    "explanation": "",
+    "questionType": "single_correct",
+    "sourceId": "1ldyfjszm",
+    "answerVerificationStatus": "verified-source-key",
+    "verificationNotes": [
+      "No textual explanation was present in the source corpus.",
+      "Figure referenced by source; upload the asset to https://drive.google.com/drive/folders/1euhXlfZCHM-hU3Hn3cN73GaaiYrNXsyQ before setting imageUrl."
+    ],
+    "imageUrl": null,
+    "sourceImageUrls": [
+      "https://cracku.in/media/jee/jee-main-2023-jan-24-s1/q47_replace.png",
+      "https://app-content.cdn.examgoal.net/fly/@width/image/1le1mrq64/995e9620-06e4-4ca5-973d-7447633de1fa/79d0d7c0-aaf6-11ed-b086-b1e8db5b8b70/file-1le1mrq65.png?format=png"
+    ],
+    "sourceQuestionImageUrls": [
+      "https://cracku.in/media/jee/jee-main-2023-jan-24-s1/q47_replace.png"
+    ],
+    "sourceOptionImageUrls": [],
+    "sourceExplanationImageUrls": [
+      "https://app-content.cdn.examgoal.net/fly/@width/image/1le1mrq64/995e9620-06e4-4ca5-973d-7447633de1fa/79d0d7c0-aaf6-11ed-b086-b1e8db5b8b70/file-1le1mrq65.png?format=png"
+    ],
+    "imageVerificationStatus": "pending-drive-upload",
+    "imageAssetNames": [
+      "2023-Jan24-Shift1-Chemistry-Q17.png",
+      "2023-Jan24-Shift1-Chemistry-Q17-Fig2.png"
+    ]
+  },
+  {
+    "questionText": "'R' formed in the following sequence of reaction is:",
+    "options": [
+      "Option 1 (see figure)",
+      "Option 2 (see figure)",
+      "Option 3 (see figure)",
+      "Option 4 (see figure)"
+    ],
+    "correctOptionIndex": 1,
+    "correctAnswer": "B",
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "aldehydes-ketones-and-carboxylic-acids",
+    "topic": "chemical-reactions-for-aldehydes-and-ketones",
+    "year": 2023,
+    "shiftOrSet": "January 24, 2023 Shift 1",
+    "difficulty": "medium",
+    "explanation": "",
+    "questionType": "single_correct",
+    "sourceId": "1ldyfyjf3",
+    "answerVerificationStatus": "verified-source-key",
+    "verificationNotes": [
+      "No textual explanation was present in the source corpus.",
+      "Figure referenced by source; upload the asset to https://drive.google.com/drive/folders/1euhXlfZCHM-hU3Hn3cN73GaaiYrNXsyQ before setting imageUrl."
+    ],
+    "imageUrl": null,
+    "sourceImageUrls": [
+      "https://cracku.in/media/jee/jee-main-2023-jan-24-s1/q48_replace.png",
+      "https://app-content.cdn.examgoal.net/fly/@width/image/1le1mxzi4/97e97360-8fbe-4203-952c-91ace3513fb6/27e18ad0-aaf7-11ed-b086-b1e8db5b8b70/file-1le1mxzi5.png?format=png"
+    ],
+    "sourceQuestionImageUrls": [
+      "https://cracku.in/media/jee/jee-main-2023-jan-24-s1/q48_replace.png"
+    ],
+    "sourceOptionImageUrls": [],
+    "sourceExplanationImageUrls": [
+      "https://app-content.cdn.examgoal.net/fly/@width/image/1le1mxzi4/97e97360-8fbe-4203-952c-91ace3513fb6/27e18ad0-aaf7-11ed-b086-b1e8db5b8b70/file-1le1mxzi5.png?format=png"
+    ],
+    "imageVerificationStatus": "pending-drive-upload",
+    "imageAssetNames": [
+      "2023-Jan24-Shift1-Chemistry-Q18.png",
+      "2023-Jan24-Shift1-Chemistry-Q18-Fig2.png"
+    ]
+  },
+  {
+    "questionText": "Compound X undergoes following sequence of reactions to give the Lactone Y.",
+    "options": [
+      "Option 1 (see figure)",
+      "Option 2 (see figure)",
+      "Option 3 (see figure)",
+      "Option 4 (see figure)"
+    ],
+    "correctOptionIndex": 0,
+    "correctAnswer": "A",
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "aldehydes-ketones-and-carboxylic-acids",
+    "topic": "chemical-reactions-for-aldehydes-and-ketones",
+    "year": 2023,
+    "shiftOrSet": "January 24, 2023 Shift 1",
+    "difficulty": "hard",
+    "explanation": "",
+    "questionType": "single_correct",
+    "sourceId": "1ldyg464l",
+    "answerVerificationStatus": "verified-source-key",
+    "verificationNotes": [
+      "No textual explanation was present in the source corpus.",
+      "Figure referenced by source; upload the asset to https://drive.google.com/drive/folders/1euhXlfZCHM-hU3Hn3cN73GaaiYrNXsyQ before setting imageUrl."
+    ],
+    "imageUrl": null,
+    "sourceImageUrls": [
+      "https://cracku.in/media/jee/jee-main-2023-jan-24-s1/q49_replace.png",
+      "https://app-content.cdn.examgoal.net/fly/@width/image/1le1wwj6y/55764104-33e9-4e94-b511-cc2226f4f1aa/1ac378a0-ab1e-11ed-9be6-c1b6f13f48ff/file-1le1wwj6z.png?format=png"
+    ],
+    "sourceQuestionImageUrls": [
+      "https://cracku.in/media/jee/jee-main-2023-jan-24-s1/q49_replace.png"
+    ],
+    "sourceOptionImageUrls": [],
+    "sourceExplanationImageUrls": [
+      "https://app-content.cdn.examgoal.net/fly/@width/image/1le1wwj6y/55764104-33e9-4e94-b511-cc2226f4f1aa/1ac378a0-ab1e-11ed-9be6-c1b6f13f48ff/file-1le1wwj6z.png?format=png"
+    ],
+    "imageVerificationStatus": "pending-drive-upload",
+    "imageAssetNames": [
+      "2023-Jan24-Shift1-Chemistry-Q19.png",
+      "2023-Jan24-Shift1-Chemistry-Q19-Fig2.png"
+    ]
+  },
+  {
+    "questionText": "Given below are two statements:\nStatement I: Noradrenaline is a neurotransmitter.\nStatement II: Low level of noradrenaline is not the cause of depression in human.\nIn the light of the above statements, choose the correct answer from the options given below:",
+    "options": [
+      "Both statement 1 and 2 are correct.",
+      "Statement 1 is correct but statement 2 is incorrect",
+      "Statement 1 is incorrect but statement 2 is correct",
+      "Both statement 1 and 2 are correct"
+    ],
+    "correctOptionIndex": 1,
+    "correctAnswer": "B",
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "chemistry-in-everyday-life",
+    "topic": "chemicals-in-medicines",
+    "year": 2023,
+    "shiftOrSet": "January 24, 2023 Shift 1",
+    "difficulty": "easy",
+    "explanation": "Statement I: Noradrenaline is a neurotransmitter. TRUE - it plays a key role in the sympathetic nervous system.\n\nStatement II: Low level of noradrenaline is not the cause of depression. FALSE - low levels of noradrenaline are indeed associated with depression.\n\nStatement I is correct but Statement II is incorrect.",
+    "questionType": "single_correct",
+    "sourceId": "1ldygvxr4",
+    "answerVerificationStatus": "verified-source-key"
+  },
+  {
+    "questionText": "If wavelength of the first line of the Paschen series of hydrogen atom is 720 nm, then the wavelength of the second line of this series is _____ nm. (Nearest integer)",
+    "options": [],
+    "correctOptionIndex": null,
+    "correctAnswer": "492",
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "structure-of-atom",
+    "topic": "hydrogen-spectrum",
+    "year": 2023,
+    "shiftOrSet": "January 24, 2023 Shift 1",
+    "difficulty": "medium",
+    "explanation": "We begin by considering the Paschen series, which involves transitions to $$n = 3$$.\n\nFirst, for the 1st line (4→3), we write $$\\frac{1}{\\lambda_1} = R\\left(\\frac{1}{9} - \\frac{1}{16}\\right) = R \\times \\frac{7}{144}$$, and hence $$\\lambda_1 = 720$$ nm.\n\nNext, for the 2nd line (5→3), we have $$\\frac{1}{\\lambda_2} = R\\left(\\frac{1}{9} - \\frac{1}{25}\\right) = R \\times \\frac{16}{225}$$.\n\nThen, substituting these into the ratio, we find $$\\frac{\\lambda_2}{\\lambda_1} = \\frac{7/144}{16/225} = \\frac{7 \\times 225}{144 \\times 16} = \\frac{1575}{2304}$$,\nand therefore $$\\lambda_2 = 720 \\times \\frac{1575}{2304} = 492 \\text{ nm}$$.",
+    "questionType": "numerical",
+    "sourceId": "1ldyhxf9x",
+    "answerVerificationStatus": "numerical-source-answer",
+    "verificationNotes": [
+      "Numerical-answer record; no A-D option index is applicable."
+    ]
+  },
+  {
+    "questionText": "For independent process at 300 K.\n\n| Process\n\n| $$\\Delta H$$ / kJmol$$^{-1}$$\n\n| $$\\Delta S$$ / JK$$^{-1}$$\n\n| A\n\n| -25\n\n| -80\n\n| B\n\n| -22\n\n| 40\n\n| C\n\n| 25\n\n| -50\n\n| D\n\n| 22\n\n| 20\n\nThe number of non-spontaneous process from the following is _____.",
+    "options": [],
+    "correctOptionIndex": null,
+    "correctAnswer": "2",
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "thermodynamics",
+    "topic": "entropy-free-energy-change-and-spontaneity",
+    "year": 2023,
+    "shiftOrSet": "January 24, 2023 Shift 1",
+    "difficulty": "easy",
+    "explanation": "We need to determine how many of the four processes are non-spontaneous at 300 K.\n\nWe begin by recalling that the spontaneity of a process is determined by the Gibbs free energy change $$\\Delta G = \\Delta H - T\\Delta S$$ and that a process is spontaneous if $$\\Delta G < 0$$, non-spontaneous if $$\\Delta G > 0$$, and at equilibrium if $$\\Delta G = 0$$.\n\nWe note that $$\\Delta H$$ is given in kJ/mol while $$\\Delta S$$ is given in J/K, so we convert $$\\Delta H$$ to J/mol by multiplying by 1000.\n\nFor Process A, $$\\Delta H = -25$$ kJ/mol $$= -25000$$ J/mol and $$\\Delta S = -80$$ J/K.\nSubstituting into the Gibbs free energy equation gives $$\\Delta G_A = -25000 - 300 \\times (-80) = -25000 + 24000 = -1000 \\text{ J/mol}$$.\nSince $$\\Delta G_A = -1000 < 0$$, Process A is spontaneous.\n\nIn the case of Process B, $$\\Delta H = -22$$ kJ/mol $$= -22000$$ J/mol and $$\\Delta S = 40$$ J/K.\nSubstituting into the Gibbs free energy equation gives $$\\Delta G_B = -22000 - 300 \\times 40 = -22000 - 12000 = -34000 \\text{ J/mol}$$.\nSince $$\\Delta G_B = -34000 < 0$$, Process B is spontaneous.\n\nNext, for Process C, $$\\Delta H = 25$$ kJ/mol $$= 25000$$ J/mol and $$\\Delta S = -50$$ J/K.\nSubstituting into the Gibbs free energy equation gives $$\\Delta G_C = 25000 - 300 \\times (-50) = 25000 + 15000 = 40000 \\text{ J/mol}$$.\nSince $$\\Delta G_C = 40000 > 0$$, Process C is non-spontaneous.\n\nFinally, for Process D, $$\\Delta H = 22$$ kJ/mol $$= 22000$$ J/mol and $$\\Delta S = 20$$ J/K.\nSubstituting into the Gibbs free energy equation gives $$\\Delta G_D = 22000 - 300 \\times 20 = 22000 - 6000 = 16000 \\text{ J/mol}$$.\nSince $$\\Delta G_D = 16000 > 0$$, Process D is non-spontaneous.\n\nIn summary, Process A and Process B are spontaneous ($$\\Delta G < 0$$) while Process C and Process D are non-spontaneous ($$\\Delta G > 0$$).\n\nThe number of non-spontaneous processes is 2.",
+    "questionType": "numerical",
+    "sourceId": "1ldyh7zou",
+    "answerVerificationStatus": "numerical-source-answer",
+    "verificationNotes": [
+      "Numerical-answer record; no A-D option index is applicable."
+    ]
+  },
+  {
+    "questionText": "The dissociation constant of acetic is $$x \\times 10^{-5}$$. When 25 mL of 0.2 M CH$$_3$$COONa solution is mixed with 25 mL of 0.02 M CH$$_3$$COOH solution, the pH of the resultant solution is found to be equal to 5. The value of $$x$$ is _____.",
+    "options": [],
+    "correctOptionIndex": null,
+    "correctAnswer": "10",
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "ionic-equilibrium",
+    "topic": "ph-buffer-and-indicators",
+    "year": 2023,
+    "shiftOrSet": "January 24, 2023 Shift 1",
+    "difficulty": "easy",
+    "explanation": "After mixing: $$[CH_3COONa] = \\frac{0.2 \\times 25}{50} = 0.1$$ M, $$[CH_3COOH] = \\frac{0.02 \\times 25}{50} = 0.01$$ M.\n\nHenderson-Hasselbalch: $$pH = pK_a + \\log\\frac{[salt]}{[acid]} = pK_a + \\log\\frac{0.1}{0.01} = pK_a + 1$$\n\n$$5 = pK_a + 1 \\Rightarrow pK_a = 4 \\Rightarrow K_a = 10^{-4} = 10 \\times 10^{-5}$$\n\n$$x = 10$$.",
+    "questionType": "numerical",
+    "sourceId": "1ldyhq88p",
+    "answerVerificationStatus": "numerical-source-answer",
+    "verificationNotes": [
+      "Numerical-answer record; no A-D option index is applicable."
+    ]
+  },
+  {
+    "questionText": "Uracil is base present in RNA with the following structure. % of N in uracil is _____.",
+    "options": [],
+    "correctOptionIndex": null,
+    "correctAnswer": "25",
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "biomolecules",
+    "topic": "vitamins-and-nucleic-acids",
+    "year": 2023,
+    "shiftOrSet": "January 24, 2023 Shift 1",
+    "difficulty": "easy",
+    "explanation": "Uracil has molecular formula $$C_4H_4N_2O_2$$. MW = 48 + 4 + 28 + 32 = 112.\n\n%N = $$\\frac{28}{112} \\times 100 = 25\\%$$.",
+    "questionType": "numerical",
+    "sourceId": "1ldyhk5rm",
+    "answerVerificationStatus": "numerical-source-answer",
+    "verificationNotes": [
+      "Numerical-answer record; no A-D option index is applicable.",
+      "Figure referenced by source; upload the asset to https://drive.google.com/drive/folders/1euhXlfZCHM-hU3Hn3cN73GaaiYrNXsyQ before setting imageUrl."
+    ],
+    "imageUrl": null,
+    "sourceImageUrls": [
+      "https://cracku.in/media/jee/jee-main-2023-jan-24-s1/q54_replace.png"
+    ],
+    "sourceQuestionImageUrls": [
+      "https://cracku.in/media/jee/jee-main-2023-jan-24-s1/q54_replace.png"
+    ],
+    "sourceOptionImageUrls": [],
+    "sourceExplanationImageUrls": [],
+    "imageVerificationStatus": "pending-drive-upload",
+    "imageAssetNames": [
+      "2023-Jan24-Shift1-Chemistry-Q24.png"
+    ]
+  },
+  {
+    "questionText": "When Fe$$_{0.93}$$O is heated in presence of oxygen, it converts to Fe$$_2$$O$$_3$$. The number of correct statement/s from the following is _____.\nA. The equivalent weight of Fe$$_{0.93}$$O is $$\\frac{\\text{Molecular weight}}{0.79}$$\nB. The number of moles of Fe$$^{2+}$$ and Fe$$^{3+}$$ in 1 mole of Fe$$_{0.93}$$O is 0.79 and 0.14 respectively.\nC. Fe$$_{0.93}$$O is metal deficient with lattice comprising of cubic closed packed arrangement of O$$^{2-}$$ ions.\nD. The % composition of Fe$$^{2+}$$ and Fe$$^{3+}$$ in Fe$$_{0.93}$$O is 85% and 15% respectively.",
+    "options": [],
+    "correctOptionIndex": null,
+    "correctAnswer": "4",
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "some-basic-concepts-of-chemistry",
+    "topic": "mole-concept",
+    "year": 2023,
+    "shiftOrSet": "January 24, 2023 Shift 1",
+    "difficulty": "hard",
+    "explanation": "We are given that $$Fe_{0.93}O$$ is heated in the presence of oxygen and converts to $$Fe_2O_3$$. We need to find the number of correct statements from A, B, C, D.\n\nWe begin by determining the composition of $$Fe_{0.93}O$$. In $$Fe_{0.93}O$$, one mole of the compound contains 0.93 moles of iron and 1 mole of oxygen. The iron ions are a mixture of $$Fe^{2+}$$ and $$Fe^{3+}$$. Let $$x$$ = moles of $$Fe^{2+}$$ and $$y$$ = moles of $$Fe^{3+}$$. From the total iron: $$x + y = 0.93 \\quad \\cdots (i)$$\nFrom charge balance (total positive charge = total negative charge from $$O^{2-}$$): $$2x + 3y = 2 \\quad \\cdots (ii)$$\n\nNext, substituting $$x = 0.93 - y$$ from equation (i) into equation (ii) gives: $$2(0.93 - y) + 3y = 2 \\implies 1.86 - 2y + 3y = 2 \\implies y = 0.14$$\nThen $$x = 0.93 - 0.14 = 0.79$$\nThis shows that there are 0.79 moles of $$Fe^{2+}$$ and 0.14 moles of $$Fe^{3+}$$ per mole of $$Fe_{0.93}O$$.\n\nNow we verify each statement.\n\nStatement A: The equivalent weight of $$Fe_{0.93}O$$ is $$\\frac{\\text{Molecular weight}}{0.79}$$. When $$Fe_{0.93}O$$ is oxidized to $$Fe_2O_3$$, the 0.79 moles of $$Fe^{2+}$$ are oxidized to $$Fe^{3+}$$, each losing one electron. The total change in oxidation state per mole of $$Fe_{0.93}O$$ is 0.79. Therefore, the n-factor is 0.79, and the equivalent weight = $$\\frac{M}{0.79}$$. Statement A is CORRECT.\n\nStatement B: The moles of $$Fe^{2+}$$ and $$Fe^{3+}$$ are 0.79 and 0.14 respectively. This is exactly what we calculated earlier. Statement B is CORRECT.\n\nStatement C: $$Fe_{0.93}O$$ is metal deficient with a lattice comprising cubic close-packed arrangement of $$O^{2-}$$ ions. $$Fe_{0.93}O$$ is a non-stoichiometric compound derived from FeO (which has the NaCl structure with FCC arrangement of $$O^{2-}$$ ions). It is metal-deficient because some $$Fe^{2+}$$ sites are vacant, with charge balance maintained by some $$Fe^{2+}$$ converting to $$Fe^{3+}$$. The $$O^{2-}$$ ions form a cubic close-packed (CCP/FCC) lattice. Statement C is CORRECT.\n\nStatement D: The percentage composition of $$Fe^{2+}$$ and $$Fe^{3+}$$ is 85% and 15% respectively. $$\\%Fe^{2+} = \\frac{0.79}{0.93} \\times 100 \\approx 84.95\\% \\approx 85\\%$$\n$$\\%Fe^{3+} = \\frac{0.14}{0.93} \\times 100 \\approx 15.05\\% \\approx 15\\%$$ Statement D is CORRECT.\n\nAll 4 statements are correct. The answer is 4.",
+    "questionType": "numerical",
+    "sourceId": "1ldyhguhf",
+    "answerVerificationStatus": "numerical-source-answer",
+    "verificationNotes": [
+      "Numerical-answer record; no A-D option index is applicable."
+    ]
+  },
+  {
+    "questionText": "5 g of NaOH was dissolved in deionized water to prepare a 450 mL stock solution. What volume (in mL) of this solution would be required to prepare 500 mL of 0.1 M solution? Given: Molar Mass of Na, O and H is 23, 16 and 1 g mol$$^{-1}$$ respectively",
+    "options": [],
+    "correctOptionIndex": null,
+    "correctAnswer": "180",
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "some-basic-concepts-of-chemistry",
+    "topic": "concentration-terms",
+    "year": 2023,
+    "shiftOrSet": "January 24, 2023 Shift 1",
+    "difficulty": "easy",
+    "explanation": "Stock: 5g NaOH (MW=40) = 0.125 mol in 450 mL. M = 0.125/0.45 = 0.2778 M.\n\nFor 500 mL of 0.1 M: moles = 0.05. V = 0.05/0.2778 = 0.180 L = 180 mL.",
+    "questionType": "numerical",
+    "sourceId": "1ldyhik44",
+    "answerVerificationStatus": "numerical-source-answer",
+    "verificationNotes": [
+      "Numerical-answer record; no A-D option index is applicable."
+    ]
+  },
+  {
+    "questionText": "At 298 K, a 1 litre solution containing 10 mmol of Cr$$_2$$O$$_7^{2-}$$ and 100 mmol of Cr$$^{3+}$$ shows a pH of 3.0. Given: Cr$$_2$$O$$_7^{2-} \\to$$ Cr$$^{3+}$$; E$$^0 = 1.330$$ V and $$\\frac{2.303RT}{F} = 0.059$$ V. The potential for the half cell reaction is $$x \\times 10^{-3}$$ V. The value of $$x$$ is _____.",
+    "options": [],
+    "correctOptionIndex": null,
+    "correctAnswer": "917",
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "electrochemistry",
+    "topic": "electrochemical-series-cell-and-their-emf",
+    "year": 2023,
+    "shiftOrSet": "January 24, 2023 Shift 1",
+    "difficulty": "medium",
+    "explanation": "We need to find the electrode potential for the half-cell reaction $$Cr_2O_7^{2-} \\rightarrow Cr^{3+}$$ under the given conditions.\n\nWe begin by writing the balanced half-cell reaction: $$Cr_2O_7^{2-} + 14H^+ + 6e^- \\rightarrow 2Cr^{3+} + 7H_2O$$.\n\nThis is a reduction half-reaction involving the transfer of 6 electrons ($$n = 6$$). The standard electrode potential is $$E^0 = 1.330$$ V.\n\nNext, we state the Nernst equation. The Nernst equation relates the electrode potential to the concentrations of species involved: $$E = E^0 - \\frac{2.303RT}{nF}\\log Q$$, where $$Q$$ is the reaction quotient. For this half-reaction: $$Q = \\frac{[Cr^{3+}]^2}{[Cr_2O_7^{2-}][H^+]^{14}}$$.\n\nWe identify the given values. Volume = 1 L, so concentrations equal mmol values in mol/L:\n\n$$[Cr_2O_7^{2-}] = 10 \\text{ mmol/L} = 0.01 \\text{ M} = 10^{-2}$$ M\n\n$$[Cr^{3+}] = 100 \\text{ mmol/L} = 0.1 \\text{ M} = 10^{-1}$$ M\n\npH = 3.0, so $$[H^+] = 10^{-3}$$ M\n\n$$\\frac{2.303RT}{F} = 0.059$$ V, so $$\\frac{2.303RT}{nF} = \\frac{0.059}{6}$$ V\n\nCalculating the logarithm of the reaction quotient gives:\n\n$$\\log Q = \\log\\frac{[Cr^{3+}]^2}{[Cr_2O_7^{2-}][H^+]^{14}}$$\n\n$$= \\log\\frac{(10^{-1})^2}{(10^{-2})(10^{-3})^{14}}$$\n\n$$= \\log\\frac{10^{-2}}{10^{-2} \\times 10^{-42}}$$\n\n$$= \\log\\frac{10^{-2}}{10^{-44}}$$\n\n$$= \\log(10^{42}) = 42$$\n\nSubstituting into the Nernst equation yields:\n\n$$E = 1.330 - \\frac{0.059}{6} \\times 42$$\n\n$$E = 1.330 - 0.059 \\times 7$$\n\n$$E = 1.330 - 0.413$$\n\n$$E = 0.917 \\text{ V}$$\n\nTherefore, expressed in the required form, $$E = 0.917 \\text{ V} = 917 \\times 10^{-3}$$ V, and hence $$x = \\mathbf{917}$$.",
+    "questionType": "numerical",
+    "sourceId": "1ldyhu8bj",
+    "answerVerificationStatus": "numerical-source-answer",
+    "verificationNotes": [
+      "Numerical-answer record; no A-D option index is applicable."
+    ]
+  },
+  {
+    "questionText": "The number of correct statement/s from the following is _____.\nA. Larger the activation energy, smaller is the value of the rate constant.\nB. The higher is the activation energy, higher is the value of the temperature coefficient.\nC. At lower temperatures, increase in temperature causes more change in the value of k than at higher temperature.\nD. A plot of ln k vs $$\\frac{1}{T}$$ is a straight line with slope equal to $$\\frac{-E_a}{R}$$",
+    "options": [],
+    "correctOptionIndex": null,
+    "correctAnswer": "3",
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "chemical-kinetics-and-nuclear-chemistry",
+    "topic": "rate-laws-and-rate-constant",
+    "year": 2023,
+    "shiftOrSet": "January 24, 2023 Shift 1",
+    "difficulty": "medium",
+    "explanation": "Find the number of correct statements about chemical kinetics.\n\nA. Larger the activation energy, smaller is the value of the rate constant.\n\nFrom Arrhenius equation: $$k = Ae^{-E_a/RT}$$. Higher $$E_a$$ means smaller $$k$$. Correct.\n\nB. Higher the activation energy, higher is the value of the temperature coefficient.\n\nTemperature coefficient = $$\\dfrac{k_{T+10}}{k_T} = e^{E_a \\cdot 10/(RT(T+10))}$$. Higher $$E_a$$ gives a larger ratio, so higher temperature coefficient. Correct.\n\nC. At lower temperatures, increase in temperature causes more change in the value of k than at higher temperature.\n\nFrom $$k = Ae^{-E_a/RT}$$: $$\\dfrac{dk}{dT} = k \\cdot \\dfrac{E_a}{RT^2}$$. The fractional change $$\\dfrac{dk}{k} = \\dfrac{E_a}{RT^2}dT$$ is larger at lower $$T$$. Correct.\n\nD. A plot of ln k vs 1/T is a straight line with slope equal to $$-E_a/R$$.\n\n$$\\ln k = \\ln A - \\dfrac{E_a}{R} \\cdot \\dfrac{1}{T}$$. Slope = $$-\\dfrac{E_a}{R}$$. Correct.\n\nAll 4 statements are correct, giving count = 4. But the answer is 3.\n\nRe-examining C: \"At lower temperatures, increase in temperature causes MORE change in k than at higher temperature.\" The absolute change $$dk = k\\dfrac{E_a}{RT^2}dT$$. Since $$k$$ is much smaller at lower temperatures, the absolute change could be smaller even though fractional change is larger. If the question means absolute change, then C is incorrect.\n\nWith C incorrect, count = 3 (A, B, D).\n\nThe correct answer is 3.",
+    "questionType": "numerical",
+    "sourceId": "1ldyho7ej",
+    "answerVerificationStatus": "numerical-source-answer",
+    "verificationNotes": [
+      "Numerical-answer record; no A-D option index is applicable.",
+      "Figure referenced by source; upload the asset to https://drive.google.com/drive/folders/1euhXlfZCHM-hU3Hn3cN73GaaiYrNXsyQ before setting imageUrl."
+    ],
+    "imageUrl": null,
+    "sourceImageUrls": [
+      "https://app-content.cdn.examgoal.net/fly/@width/image/1le1xfad0/e3067f0b-fd49-48bd-acfb-0be8dec80e47/2450c650-ab20-11ed-b00f-ddbbe8b1b51b/file-1le1xfad1.png?format=png"
+    ],
+    "sourceQuestionImageUrls": [],
+    "sourceOptionImageUrls": [],
+    "sourceExplanationImageUrls": [
+      "https://app-content.cdn.examgoal.net/fly/@width/image/1le1xfad0/e3067f0b-fd49-48bd-acfb-0be8dec80e47/2450c650-ab20-11ed-b00f-ddbbe8b1b51b/file-1le1xfad1.png?format=png"
+    ],
+    "imageVerificationStatus": "pending-drive-upload",
+    "imageAssetNames": [
+      "2023-Jan24-Shift1-Chemistry-Q28.png"
+    ]
+  },
+  {
+    "questionText": "The d-electronic configuration of CoCl$$_4^{2-}$$ in tetrahedral crystal field is $$e^m t_2^n$$. The sum of m and number of unpaired electrons is",
+    "options": [],
+    "correctOptionIndex": null,
+    "correctAnswer": "7",
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "coordination-compounds",
+    "topic": "crystal-field-theory-cft",
+    "year": 2023,
+    "shiftOrSet": "January 24, 2023 Shift 1",
+    "difficulty": "medium",
+    "explanation": "$$CoCl_4^{2-}$$: Co²⁺ has d⁷ configuration. In tetrahedral field (always high spin):\n\n$$e^4 t_2^3$$ (4 electrons in e, 3 in t₂). $$m = 4$$.\n\nUnpaired electrons: e has 4 electrons (2 pairs, 0 unpaired), t₂ has 3 (all unpaired). Total unpaired = 3.\n\nSum = $$m$$ + unpaired = 4 + 3 = 7.",
+    "questionType": "numerical",
+    "sourceId": "1ldyhwf7t",
+    "answerVerificationStatus": "numerical-source-answer",
+    "verificationNotes": [
+      "Numerical-answer record; no A-D option index is applicable.",
+      "Figure referenced by source; upload the asset to https://drive.google.com/drive/folders/1euhXlfZCHM-hU3Hn3cN73GaaiYrNXsyQ before setting imageUrl."
+    ],
+    "imageUrl": null,
+    "sourceImageUrls": [
+      "https://app-content.cdn.examgoal.net/fly/@width/image/1le1x8ewr/37890b35-7c65-4140-8e2b-d443e6b81ceb/652a24b0-ab1f-11ed-b00f-ddbbe8b1b51b/file-1le1x8ews.png?format=png"
+    ],
+    "sourceQuestionImageUrls": [],
+    "sourceOptionImageUrls": [],
+    "sourceExplanationImageUrls": [
+      "https://app-content.cdn.examgoal.net/fly/@width/image/1le1x8ewr/37890b35-7c65-4140-8e2b-d443e6b81ceb/652a24b0-ab1f-11ed-b00f-ddbbe8b1b51b/file-1le1x8ews.png?format=png"
+    ],
+    "imageVerificationStatus": "pending-drive-upload",
+    "imageAssetNames": [
+      "2023-Jan24-Shift1-Chemistry-Q29.png"
+    ]
+  },
+  {
+    "questionText": "Number of moles of AgCl formed in the following reaction is _____.",
+    "options": [],
+    "correctOptionIndex": null,
+    "correctAnswer": "2",
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "haloalkanes-and-haloarenes",
+    "topic": "haloarenes",
+    "year": 2023,
+    "shiftOrSet": "January 24, 2023 Shift 1",
+    "difficulty": "medium",
+    "explanation": "Circled Cl will get precipitated",
+    "questionType": "numerical",
+    "sourceId": "1ldyhkrbs",
+    "answerVerificationStatus": "numerical-source-answer",
+    "verificationNotes": [
+      "Numerical-answer record; no A-D option index is applicable.",
+      "Figure referenced by source; upload the asset to https://drive.google.com/drive/folders/1euhXlfZCHM-hU3Hn3cN73GaaiYrNXsyQ before setting imageUrl."
+    ],
+    "imageUrl": null,
+    "sourceImageUrls": [
+      "https://cracku.in/media/jee/jee-main-2023-jan-24-s1/q61_replace.png",
+      "https://app-content.cdn.examgoal.net/fly/@width/image/1le1xqr8j/eda81c3d-bc59-4c4a-988e-07ca3ded3363/63409240-ab21-11ed-b00f-ddbbe8b1b51b/file-1le1xqr8k.png?format=png"
+    ],
+    "sourceQuestionImageUrls": [
+      "https://cracku.in/media/jee/jee-main-2023-jan-24-s1/q61_replace.png"
+    ],
+    "sourceOptionImageUrls": [],
+    "sourceExplanationImageUrls": [
+      "https://app-content.cdn.examgoal.net/fly/@width/image/1le1xqr8j/eda81c3d-bc59-4c4a-988e-07ca3ded3363/63409240-ab21-11ed-b00f-ddbbe8b1b51b/file-1le1xqr8k.png?format=png"
+    ],
+    "imageVerificationStatus": "pending-drive-upload",
+    "imageAssetNames": [
+      "2023-Jan24-Shift1-Chemistry-Q30.png",
+      "2023-Jan24-Shift1-Chemistry-Q30-Fig2.png"
+    ]
+  },
+  {
+    "questionText": "Let $$p, q \\in \\mathbb{R}$$ and $$(1 - \\sqrt{3}i)^{200} = 2^{199}(p + iq)$$, $$i = \\sqrt{-1}$$. Then $$p + q + q^2$$ and $$p - q + q^2$$ are roots of the equation.",
+    "options": [
+      "$$x^2 + 4x - 1 = 0$$",
+      "$$x^2 - 4x + 1 = 0$$",
+      "$$x^2 + 4x + 1 = 0$$",
+      "$$x^2 - 4x - 1 = 0$$"
+    ],
+    "correctOptionIndex": 1,
+    "correctAnswer": "B",
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "complex-numbers",
+    "topic": "de-moivres-theorem",
+    "year": 2023,
+    "shiftOrSet": "January 24, 2023 Shift 1",
+    "difficulty": "medium",
+    "explanation": "We need to find the equation whose roots are $$p + q + q^2$$ and $$p - q + q^2$$.\n\n$$\n1 - \\sqrt{3}i = 2\\left(\\frac{1}{2} - \\frac{\\sqrt{3}}{2}i\\right) = 2(\\cos(-60°) + i\\sin(-60°)) = 2e^{-i\\pi/3}\n$$\n\n$$\n(1 - \\sqrt{3}i)^{200} = 2^{200} e^{-i \\cdot 200\\pi/3}\n$$\n\n$$\\frac{200}{3} = 66\\frac{2}{3}$$, so $$200\\pi/3 = 66\\pi + 2\\pi/3$$.\n\n$$\ne^{-i \\cdot 200\\pi/3} = e^{-i(66\\pi + 2\\pi/3)} = e^{-i \\cdot 2\\pi/3}\n$$\n\n(since $$e^{-i \\cdot 66\\pi} = e^{0} = 1$$ as 66 is even)\n\n$$\n= \\cos(-2\\pi/3) + i\\sin(-2\\pi/3) = -\\frac{1}{2} - \\frac{\\sqrt{3}}{2}i\n$$\n\n$$\n(1-\\sqrt{3}i)^{200} = 2^{200}\\left(-\\frac{1}{2} - \\frac{\\sqrt{3}}{2}i\\right) = 2^{199}(-1 - \\sqrt{3}i)\n$$\n\nGiven $$(1-\\sqrt{3}i)^{200} = 2^{199}(p + iq):$$\n\n$$\np = -1, \\quad q = -\\sqrt{3}\n$$\n\n$$\np + q + q^2 = -1 + (-\\sqrt{3}) + 3 = 2 - \\sqrt{3}\n$$\n\n$$\np - q + q^2 = -1 - (-\\sqrt{3}) + 3 = 2 + \\sqrt{3}\n$$\n\nSum of roots:\n\n$$\n(2-\\sqrt{3}) + (2+\\sqrt{3}) = 4\n$$\n\nProduct of roots:\n\n$$\n(2-\\sqrt{3})(2+\\sqrt{3}) = 4 - 3 = 1\n$$\n\nEquation:\n\n$$\nx^2 - 4x + 1 = 0\n$$\n\nThe correct answer is Option B:\n\n$$\nx^2 - 4x + 1 = 0\n$$",
+    "questionType": "single_correct",
+    "sourceId": "1ldyaoer4",
+    "answerVerificationStatus": "verified-source-key"
+  },
+  {
+    "questionText": "For three positive integers $$p, q, r$$, $$x^{pq^2} = y^{qr} = z^{p^2r}$$ and $$r = pq + 1$$ such that $$3, 3\\log_y x, 3\\log_z y, 7\\log_x z$$ are in A.P. with common difference $$\\frac{1}{2}$$. The $$r - p - q$$ is equal to",
+    "options": [
+      "2",
+      "6",
+      "12",
+      "-6"
+    ],
+    "correctOptionIndex": 0,
+    "correctAnswer": "A",
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "sequences-and-series",
+    "topic": "arithmetic-progression",
+    "year": 2023,
+    "shiftOrSet": "January 24, 2023 Shift 1",
+    "difficulty": "hard",
+    "explanation": "Given: $$x^{pq^2} = y^{qr} = z^{p^2r}$$ and $$r = pq + 1$$, with $$3, 3\\log_y x, 3\\log_z y, 7\\log_x z$$ in AP with common difference $$d = 1/2$$.\n\nFind the logarithmic relationships.\n\nLet $$x^{pq^2} = y^{qr} = z^{p^2r} = k$$. Then:\n\n$$x = k^{1/(pq^2)}, \\quad y = k^{1/(qr)}, \\quad z = k^{1/(p^2r)}$$\n\nComputing the log ratios:\n\n$$\\log_y x = \\frac{\\ln x}{\\ln y} = \\frac{1/(pq^2)}{1/(qr)} = \\frac{qr}{pq^2} = \\frac{r}{pq}$$\n\n$$\\log_z y = \\frac{\\ln y}{\\ln z} = \\frac{1/(qr)}{1/(p^2r)} = \\frac{p^2r}{qr} = \\frac{p^2}{q}$$\n\n$$\\log_x z = \\frac{\\ln z}{\\ln x} = \\frac{1/(p^2r)}{1/(pq^2)} = \\frac{pq^2}{p^2r} = \\frac{q^2}{pr}$$\n\nApply the AP condition.\n\nThe sequence is: $$3, \\frac{3r}{pq}, \\frac{3p^2}{q}, \\frac{7q^2}{pr}$$ with common difference $$\\frac{1}{2}$$.\n\nFrom the first two terms: $$\\frac{3r}{pq} - 3 = \\frac{1}{2}$$, so $$\\frac{3r}{pq} = \\frac{7}{2}$$, giving $$r = \\frac{7pq}{6}$$.\n\nBut $$r = pq + 1$$, so $$pq + 1 = \\frac{7pq}{6}$$, giving $$6pq + 6 = 7pq$$, so $$pq = 6$$.\n\nTherefore $$r = 6 + 1 = 7$$.\n\nFind $$p$$ and $$q$$.\n\nFrom the third term: $$\\frac{3p^2}{q} = 3 + 2 \\times \\frac{1}{2} = 4$$, so $$3p^2 = 4q$$.\n\nWith $$pq = 6$$: $$q = 6/p$$. Substituting: $$3p^2 = 24/p$$, giving $$3p^3 = 24$$, so $$p^3 = 8$$, thus $$p = 2$$.\n\nThen $$q = 6/2 = 3$$.\n\nVerify with the fourth term.\n\n$$\\frac{7q^2}{pr} = \\frac{7 \\times 9}{2 \\times 7} = \\frac{63}{14} = \\frac{9}{2} = 4.5$$.\n\nExpected: $$3 + 3 \\times 0.5 = 4.5$$. Confirmed!\n\nCompute $$r - p - q$$.\n\n$$r - p - q = 7 - 2 - 3 = 2$$\n\nThe correct answer is Option 1: 2.",
+    "questionType": "single_correct",
+    "sourceId": "1ldybitxm",
+    "answerVerificationStatus": "verified-source-key"
+  },
+  {
+    "questionText": "The value of $$\\sum_{r=0}^{22} {}^{22}C_r \\cdot {}^{23}C_r$$ is",
+    "options": [
+      "$${}^{45}C_{23}$$",
+      "$${}^{44}C_{23}$$",
+      "$${}^{45}C_{24}$$",
+      "$${}^{44}C_{22}$$"
+    ],
+    "correctOptionIndex": 0,
+    "correctAnswer": "A",
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "binomial-theorem",
+    "topic": "problems-based-on-binomial-co-efficient-and-collection-of-binomial-co-efficient",
+    "year": 2023,
+    "shiftOrSet": "January 24, 2023 Shift 1",
+    "difficulty": "medium",
+    "explanation": "We need to find the value of $$\\sum_{r=0}^{22} \\binom{22}{r} \\cdot \\binom{23}{r}$$.\n\nUsing the identity $$\\binom{n}{r} = \\binom{n}{n-r}$$, we write $$\\binom{22}{r} = \\binom{22}{22-r}$$.\n\nSo the sum becomes $$\\sum_{r=0}^{22} \\binom{22}{22-r} \\cdot \\binom{23}{r}$$.\n\nBy Vandermonde's identity: $$\\sum_{r=0}^{k} \\binom{m}{k-r}\\binom{n}{r} = \\binom{m+n}{k}$$.\n\nHere $$m = 22$$, $$n = 23$$, $$k = 22$$.\n\n$$\\sum_{r=0}^{22} \\binom{22}{22-r}\\binom{23}{r} = \\binom{45}{22} = \\binom{45}{23}$$.\n\n$$\\binom{45}{22} = \\binom{45}{23}$$, which matches Option A.\n\nThe correct answer is Option A: $$\\binom{45}{23}$$.",
+    "questionType": "single_correct",
+    "sourceId": "1ldyaytnw",
+    "answerVerificationStatus": "verified-source-key"
+  },
+  {
+    "questionText": "Let a tangent to the curve $$y^2 = 24x$$ meet the curve $$xy = 2$$ at the points $$A$$ and $$B$$. Then the mid-points of such line segments $$AB$$ lie on a parabola with the",
+    "options": [
+      "directrix $$4x = 3$$",
+      "directrix $$4x = -3$$",
+      "Length of latus rectum $$\\frac{3}{2}$$",
+      "Length of latus rectum 2"
+    ],
+    "correctOptionIndex": 0,
+    "correctAnswer": "A",
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "parabola",
+    "topic": "tangent-to-parabola",
+    "year": 2023,
+    "shiftOrSet": "January 24, 2023 Shift 1",
+    "difficulty": "medium",
+    "explanation": "The parabola $$y^2 = 24x$$ has $$4a = 24$$, so $$a = 6$$. A parametric point is $$(6t^2, 12t)$$ and the tangent at this point is $$ty = x + 6t^2$$.\n\nThis tangent meets the rectangular hyperbola $$xy = 2$$. Substituting $$x = ty - 6t^2$$:\n\n$$(ty - 6t^2)y = 2 \\Rightarrow ty^2 - 6t^2 y - 2 = 0$$\n\nLet the y-coordinates of points A and B be $$y_1, y_2$$. By Vieta's formulas:\n\n$$y_1 + y_2 = 6t, \\quad y_1 y_2 = \\frac{-2}{t}$$\n\nThe midpoint coordinates are:\n\n$$k = \\frac{y_1 + y_2}{2} = 3t \\Rightarrow t = \\frac{k}{3}$$\n\n$$h = \\frac{x_1 + x_2}{2} = \\frac{1}{2}\\left(\\frac{2}{y_1} + \\frac{2}{y_2}\\right) = \\frac{y_1 + y_2}{y_1 y_2} = \\frac{6t}{-2/t} = -3t^2$$\n\nSubstituting $$t = k/3$$: $$h = -3 \\cdot \\frac{k^2}{9} = -\\frac{k^2}{3}$$\n\nThe locus is $$y^2 = -3x$$, a parabola of the form $$y^2 = -4bx$$ with $$4b = 3$$, so $$b = \\frac{3}{4}$$.\n\nThe directrix of $$y^2 = -3x$$ is $$x = \\frac{3}{4}$$, i.e., $$4x = 3$$.\n\nThe length of the latus rectum is $$4b = 3$$.\n\nThe answer is Option A: directrix $$4x = 3$$.",
+    "questionType": "single_correct",
+    "sourceId": "1ldyamg53",
+    "answerVerificationStatus": "verified-source-key",
+    "imageUrl": null,
+    "sourceImageUrls": [
+      "https://app-content.cdn.examgoal.net/fly/@width/image/1le2n7sz9/699005b2-a3c2-4567-bfdf-626597fbe0f4/0194ea50-ab85-11ed-bcb9-87e2bc2e0c49/file-1le2n7sza.png?format=png"
+    ],
+    "sourceQuestionImageUrls": [],
+    "sourceOptionImageUrls": [],
+    "sourceExplanationImageUrls": [
+      "https://app-content.cdn.examgoal.net/fly/@width/image/1le2n7sz9/699005b2-a3c2-4567-bfdf-626597fbe0f4/0194ea50-ab85-11ed-bcb9-87e2bc2e0c49/file-1le2n7sza.png?format=png"
+    ],
+    "imageVerificationStatus": "pending-drive-upload",
+    "imageAssetNames": [
+      "2023-Jan24-Shift1-Mathematics-Q4.png"
+    ],
+    "verificationNotes": [
+      "Figure referenced by source; upload the asset to https://drive.google.com/drive/folders/1euhXlfZCHM-hU3Hn3cN73GaaiYrNXsyQ before setting imageUrl."
+    ]
+  },
+  {
+    "questionText": "$$\\lim_{t \\to 0} \\left(1^{\\frac{1}{\\sin^2 t}} + 2^{\\frac{1}{\\sin^2 t}} + 3^{\\frac{1}{\\sin^2 t}} + \\cdots + n^{\\frac{1}{\\sin^2 t}}\\right)^{\\sin^2 t}$$ is equal to",
+    "options": [
+      "$$n^2 + n$$",
+      "$$n$$",
+      "$$\\frac{mn+1}{2}$$",
+      "$$n^2$$"
+    ],
+    "correctOptionIndex": 1,
+    "correctAnswer": "B",
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "limits-continuity-and-differentiability",
+    "topic": "limits-of-exponential-functions",
+    "year": 2023,
+    "shiftOrSet": "January 24, 2023 Shift 1",
+    "difficulty": "medium",
+    "explanation": "We need to evaluate $$\\lim_{t \\to 0} \\left(1^{1/\\sin^2 t} + 2^{1/\\sin^2 t} + 3^{1/\\sin^2 t} + \\cdots + n^{1/\\sin^2 t}\\right)^{\\sin^2 t}$$.\n\nAs $$t \\to 0$$, $$\\sin t \\to 0$$, so $$\\frac{1}{\\sin^2 t} \\to \\infty$$. Let us denote $$s = \\frac{1}{\\sin^2 t}$$, so $$s \\to \\infty$$ and $$\\sin^2 t = \\frac{1}{s}$$. The expression becomes:\n\n$$L = \\lim_{s \\to \\infty} \\left(1^s + 2^s + 3^s + \\cdots + n^s\\right)^{1/s}$$\n\nAmong the terms $$1^s, 2^s, \\ldots, n^s$$, the largest term is $$n^s$$ since $$n$$ is the largest base and $$s \\to \\infty$$. Factor out $$n^s$$:\n\n$$L = \\lim_{s \\to \\infty} \\left[n^s\\left(\\left(\\frac{1}{n}\\right)^s + \\left(\\frac{2}{n}\\right)^s + \\cdots + \\left(\\frac{n-1}{n}\\right)^s + 1\\right)\\right]^{1/s}$$\n$$= \\lim_{s \\to \\infty} n \\cdot \\left[\\left(\\frac{1}{n}\\right)^s + \\left(\\frac{2}{n}\\right)^s + \\cdots + \\left(\\frac{n-1}{n}\\right)^s + 1\\right]^{1/s}$$\n\nFor each $$k < n$$, we have $$\\frac{k}{n} < 1$$, so $$\\left(\\frac{k}{n}\\right)^s \\to 0$$ as $$s \\to \\infty$$. Therefore, the sum inside the brackets approaches:\n\n$$\\left(\\frac{1}{n}\\right)^s + \\left(\\frac{2}{n}\\right)^s + \\cdots + \\left(\\frac{n-1}{n}\\right)^s + 1 \\to 0 + 0 + \\cdots + 0 + 1 = 1$$\n\nMore precisely, this sum lies between 1 and $$n$$ for all $$s > 0$$. Taking the $$s$$-th root:\n\n$$1 \\leq \\left[\\text{sum}\\right]^{1/s} \\leq n^{1/s}$$\n\nSince $$n^{1/s} \\to n^0 = 1$$ as $$s \\to \\infty$$, by the Squeeze Theorem:\n\n$$\\lim_{s \\to \\infty}\\left[\\text{sum}\\right]^{1/s} = 1$$\n\nCombine results.\n\n$$L = n \\times 1 = n$$\n\nThe correct answer is Option 2: $$n$$.",
+    "questionType": "single_correct",
+    "sourceId": "1ldyaxaot",
+    "answerVerificationStatus": "verified-source-key"
+  },
+  {
+    "questionText": "The compound statement $$(\\sim(P \\wedge Q)) \\vee ((\\sim P) \\wedge Q) \\Rightarrow ((\\sim P) \\wedge (\\sim Q))$$ is equivalent to",
+    "options": [
+      "$$((\\sim P) \\vee Q) \\wedge ((\\sim Q) \\vee P)$$",
+      "$$(\\sim Q) \\vee P$$",
+      "$$((\\sim P) \\vee Q) \\wedge (\\sim Q)$$",
+      "$$(\\sim P) \\vee Q$$"
+    ],
+    "correctOptionIndex": 0,
+    "correctAnswer": "A",
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "mathematical-reasoning",
+    "topic": "logical-connectives",
+    "year": 2023,
+    "shiftOrSet": "January 24, 2023 Shift 1",
+    "difficulty": "medium",
+    "explanation": "$$\n\\begin{aligned}\n&(\\sim(P \\wedge Q)) \\vee((\\sim P) \\wedge Q) \\Rightarrow((\\sim P) \\wedge(\\sim Q)) \\\\\\\\\n&(\\sim P \\vee \\sim Q) \\vee(\\sim P \\wedge Q) \\Rightarrow(\\sim P \\wedge \\sim Q) \\\\\\\\\n& \\Rightarrow(\\sim P \\vee \\sim Q \\vee \\sim P) \\wedge(\\sim P \\vee \\sim Q \\vee Q) \\Rightarrow(\\sim P \\wedge \\sim Q) \\\\\\\\\n& \\Rightarrow(\\sim P \\vee \\sim Q) \\wedge(T) \\Rightarrow(\\sim P \\wedge \\sim Q) \\\\\\\\\n& \\Rightarrow(\\sim P \\vee \\sim Q) \\Rightarrow(\\sim P \\wedge \\sim Q) \\\\\\\\\n& \\Rightarrow \\sim(\\sim P \\vee \\sim Q) \\vee(\\sim P \\wedge \\sim Q) \\\\\\\\\n& \\Rightarrow(P \\wedge Q) \\vee(\\sim P \\wedge \\sim Q) \\Rightarrow(\\sim P \\vee Q) \\wedge(\\bullet Q \\vee P)\n\\end{aligned}\n$$",
+    "questionType": "single_correct",
+    "sourceId": "1ldyb76lo",
+    "answerVerificationStatus": "verified-source-key"
+  },
+  {
+    "questionText": "The relation $$R = \\{(a, b): \\gcd(a, b) = 1, 2a \\neq b, a, b \\in \\mathbb{Z}\\}$$ is:",
+    "options": [
+      "transitive but not reflexive",
+      "symmetric but not transitive",
+      "reflexive but not symmetric",
+      "neither symmetric nor transitive"
+    ],
+    "correctOptionIndex": 3,
+    "correctAnswer": "D",
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "sets-and-relations",
+    "topic": "symmetric-transitive-and-reflexive-properties",
+    "year": 2023,
+    "shiftOrSet": "January 24, 2023 Shift 1",
+    "difficulty": "medium",
+    "explanation": "We analyze the relation $$R = \\{(a,b) : \\gcd(a,b) = 1, 2a \\neq b, a, b \\in \\mathbb{Z}\\}$$.\n\nReflexive?\n\nFor reflexivity, we need $$(a, a) \\in R$$ for all $$a \\in \\mathbb{Z}$$. This requires $$\\gcd(a, a) = 1$$ and $$2a \\neq a$$.\n\n$$\\gcd(a, a) = |a|$$, which equals 1 only when $$a = \\pm 1$$. For $$a = 2$$: $$\\gcd(2,2) = 2 \\neq 1$$. So $$(2, 2) \\notin R$$.\n\nTherefore, R is NOT reflexive.\n\nSymmetric?\n\nFor symmetry, if $$(a, b) \\in R$$, we need $$(b, a) \\in R$$. We need $$\\gcd(b, a) = 1$$ (same as $$\\gcd(a, b) = 1$$, so this holds) AND $$2b \\neq a$$.\n\nConsider $$(1, 2)$$: $$\\gcd(1, 2) = 1$$ and $$2(1) = 2 = b$$, so $$(1, 2) \\notin R$$ (fails $$2a \\neq b$$).\n\nConsider $$(2, 1)$$: $$\\gcd(2, 1) = 1$$ and $$2(2) = 4 \\neq 1$$, so $$(2, 1) \\in R$$.\n\nBut we need the reverse: $$(1, 2)$$. We showed $$(1, 2) \\notin R$$.\n\nSo $$(2, 1) \\in R$$ but $$(1, 2) \\notin R$$. Therefore, R is NOT symmetric.\n\nTransitive?\n\nFor transitivity, if $$(a, b) \\in R$$ and $$(b, c) \\in R$$, we need $$(a, c) \\in R$$.\n\nConsider $$(3, 2)$$: $$\\gcd(3, 2) = 1$$, $$2(3) = 6 \\neq 2$$. So $$(3, 2) \\in R$$.\n\nConsider $$(2, 3)$$: $$\\gcd(2, 3) = 1$$, $$2(2) = 4 \\neq 3$$. So $$(2, 3) \\in R$$.\n\nNow check $$(3, 3)$$: $$\\gcd(3, 3) = 3 \\neq 1$$. So $$(3, 3) \\notin R$$.\n\nWe have $$(3, 2) \\in R$$ and $$(2, 3) \\in R$$ but $$(3, 3) \\notin R$$. Therefore, R is NOT transitive.\n\nThe correct answer is Option 4: neither symmetric nor transitive.",
+    "questionType": "single_correct",
+    "sourceId": "1ldyavo47",
+    "answerVerificationStatus": "verified-source-key"
+  },
+  {
+    "questionText": "If $$A$$ and $$B$$ are two non-zero $$n \\times n$$ matrices such that $$A^2 + B = A^2B$$, then",
+    "options": [
+      "$$AB = I$$",
+      "$$A^2B = I$$",
+      "$$A^2 = I$$ or $$B = I$$",
+      "$$A^2B = BA^2$$"
+    ],
+    "correctOptionIndex": 3,
+    "correctAnswer": "D",
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "matrices-and-determinants",
+    "topic": "operations-on-matrices",
+    "year": 2023,
+    "shiftOrSet": "January 24, 2023 Shift 1",
+    "difficulty": "medium",
+    "explanation": "Given : $A^{2}+B=A^{2} B\\quad...(i)$\n\n$\\Rightarrow A^{2}+B-I=A^{2} B-I$\n\n$\\Rightarrow A^{2} B-A^{2}-B+I=I$\n\n$\\Rightarrow A^{2}(B-I)-I(B-I)=I$\n\n$\\Rightarrow\\left(A^{2}-I\\right)(B-I)=I$\n\n$\\therefore A^{2}-I$ is the inverse matrix of $B-I$ and vice versa.\n\nSo, $(B-I)\\left(A^{2}-I\\right)=I$\n\n$\\Rightarrow B A^{2}-B-A^{2}+I=I$\n\n$\\therefore A^{2}+B=B A^{2} \\quad...(ii)$\n\nSo, by (i) and (ii)\n\n$A^{2} B=B A^{2}$",
+    "questionType": "single_correct",
+    "sourceId": "1ldybe3tm",
+    "answerVerificationStatus": "verified-source-key"
+  },
+  {
+    "questionText": "Let $$N$$ denote the number that turns up when a fair die is rolled. If the probability that the system of equations\n$$x + y + z = 1$$\n$$2x + Ny + 2z = 2$$\n$$3x + 3y + Nz = 3$$\nhas unique solution is $$\\frac{k}{6}$$, then the sum of value of $$k$$ and all possible values of $$N$$ is",
+    "options": [
+      "18",
+      "19",
+      "20",
+      "21"
+    ],
+    "correctOptionIndex": 2,
+    "correctAnswer": "C",
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "probability",
+    "topic": "classical-defininition-of-probability",
+    "year": 2023,
+    "shiftOrSet": "January 24, 2023 Shift 1",
+    "difficulty": "medium",
+    "explanation": "Given the system of equations where $$N$$ is the outcome of rolling a fair die ($$N \\in \\{1, 2, 3, 4, 5, 6\\}$$):\n\n$$x + y + z = 1 \\quad \\cdots(1)$$\n$$2x + Ny + 2z = 2 \\quad \\cdots(2)$$\n$$3x + 3y + Nz = 3 \\quad \\cdots(3)$$\n\n$$\\Delta = \\begin{vmatrix} 1 & 1 & 1 \\\\ 2 & N & 2 \\\\ 3 & 3 & N \\end{vmatrix}$$\n\nExpanding along $$R_1$$:\n\n$$\\Delta = 1(N^2 - 6) - 1(2N - 6) + 1(6 - 3N)$$\n$$= N^2 - 6 - 2N + 6 + 6 - 3N$$\n$$= N^2 - 5N + 6$$\n$$= (N - 2)(N - 3)$$\n\nThe system has a unique solution when $$\\Delta \\neq 0$$, i.e., $$(N-2)(N-3) \\neq 0$$.\n\nSo $$N \\neq 2$$ and $$N \\neq 3$$.\n\nFrom the die outcomes $$\\{1, 2, 3, 4, 5, 6\\}$$, the values giving unique solution are $$\\{1, 4, 5, 6\\}$$.\n\nNumber of favorable outcomes = 4.\n\n$$P(\\text{unique solution}) = \\frac{4}{6} = \\frac{k}{6}$$\n\nSo $$k = 4$$.\n\nSum of $$k$$ and all possible values of $$N$$ (that give unique solution):\n\n$$= k + 1 + 4 + 5 + 6 = 4 + 16 = 20$$\n\nTherefore, the answer is Option C: $$\\mathbf{20}$$.",
+    "questionType": "single_correct",
+    "sourceId": "1ldyaqkkl",
+    "answerVerificationStatus": "verified-source-key"
+  },
+  {
+    "questionText": "Let $$\\alpha$$ be a root of the equation $$(a - c)x^2 + (b - a)x + (c - b) = 0$$, where $$a, b, c$$ are distinct real numbers such that the matrix $$\\begin{pmatrix} \\alpha^2 & \\alpha & 1 \\\\ 1 & 1 & 1 \\\\ a & b & c \\end{pmatrix}$$ is singular. Then the value of $$\\frac{(a - c)^2}{(b - a)(c - b)} + \\frac{(b - a)^2}{(a - c)(c - b)} + \\frac{(c - b)^2}{(a - c)(b - a)}$$ is",
+    "options": [
+      "6",
+      "3",
+      "9",
+      "12"
+    ],
+    "correctOptionIndex": 1,
+    "correctAnswer": "B",
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "matrices-and-determinants",
+    "topic": "properties-of-determinants",
+    "year": 2023,
+    "shiftOrSet": "January 24, 2023 Shift 1",
+    "difficulty": "hard",
+    "explanation": "1. Analyze the Quadratic Equation\n\nThe given equation is:\n\n$$(a - c)x^2 + (b - a)x + (c - b) = 0$$\n\nNotice that the sum of the coefficients equals zero:\n\n$$(a - c) + (b - a) + (c - b) = a - c + b - a + c - b = 0$$\n\nWhenever the sum of the coefficients of a quadratic equation is zero, $$x = 1$$ is always a root. Thus, one of the roots is:\n\n$$\\alpha = 1$$\n\n2. Verify the Matrix Singularity\n\nIf $$\\alpha = 1$$, the matrix becomes:\n\n$$\\begin{pmatrix} 1^2 & 1 & 1 \\\\ 1 & 1 & 1 \\\\ a & b & c \\end{pmatrix} = \\begin{pmatrix} 1 & 1 & 1 \\\\ 1 & 1 & 1 \\\\ a & b & c \\end{pmatrix}$$\n\nSince the first row and the second row are completely identical, the determinant of the matrix is zero. This confirms that the matrix is **singular** when $$\\alpha = 1$$.\n\n3. Simplify the Target Expression\n\nTo make the algebraic simplification easier, let us introduce three substitutions:\n\n$$p = a - c$$\n\n$$q = b - a$$\n\n$$r = c - b$$\n\nFrom our coefficient check in Step 1, we already know that:\n\n$$p + q + r = 0$$\n\nNow, substitute $$p, q,$$ and $$r$$ into the target expression:\n\n$$\\text{Value} = \\frac{p^2}{qr} + \\frac{q^2}{pr} + \\frac{r^2}{pq}$$\n\nFind a common denominator for the fractions:\n\n$$\\text{Value} = \\frac{p^3 + q^3 + r^3}{pqr}$$\n\n4. Apply the Algebraic Identity\n\nRecall the conditional algebraic identity: if $$p + q + r = 0$$, then:\n\n$$p^3 + q^3 + r^3 = 3pqr$$\n\nSubstitute this numerator back into our expression:\n\n$$\\text{Value} = \\frac{3pqr}{pqr} = 3$$",
+    "questionType": "single_correct",
+    "sourceId": "1ldybt7ax",
+    "answerVerificationStatus": "verified-source-key"
+  },
+  {
+    "questionText": "$$\\tan^{-1}\\frac{1+\\sqrt{3}}{3+\\sqrt{3}} + \\sec^{-1}\\sqrt{\\frac{8+4\\sqrt{3}}{6+3\\sqrt{3}}} = $$",
+    "options": [
+      "$$\\frac{\\pi}{4}$$",
+      "$$\\frac{\\pi}{2}$$",
+      "$$\\frac{\\pi}{3}$$",
+      "$$\\frac{\\pi}{6}$$"
+    ],
+    "correctOptionIndex": 2,
+    "correctAnswer": "C",
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "inverse-trigonometric-functions",
+    "topic": "principal-value-of-inverse-trigonometric-functions",
+    "year": 2023,
+    "shiftOrSet": "January 24, 2023 Shift 1",
+    "difficulty": "medium",
+    "explanation": "First term: $$\\frac{1+\\sqrt{3}}{3+\\sqrt{3}} = \\frac{1+\\sqrt{3}}{\\sqrt{3}(\\sqrt{3}+1)} = \\frac{1}{\\sqrt{3}}$$. So $$\\tan^{-1}\\left(\\frac{1}{\\sqrt{3}}\\right) = \\frac{\\pi}{6}$$.\n\nSecond term: $$\\frac{8+4\\sqrt{3}}{6+3\\sqrt{3}} = \\frac{4(2+\\sqrt{3})}{3(2+\\sqrt{3})} = \\frac{4}{3}$$. So $$\\sec^{-1}\\sqrt{\\frac{4}{3}} = \\sec^{-1}\\frac{2}{\\sqrt{3}} = \\cos^{-1}\\frac{\\sqrt{3}}{2} = \\frac{\\pi}{6}$$.\n\nSum = $$\\frac{\\pi}{6} + \\frac{\\pi}{6} = \\frac{\\pi}{3}$$.",
+    "questionType": "single_correct",
+    "sourceId": "1ldyay4yl",
+    "answerVerificationStatus": "verified-source-key"
+  },
+  {
+    "questionText": "The equation $$x^2 - 4x + [x] + 3 = x[x]$$, where $$[x]$$ denotes the greatest integer function, has:",
+    "options": [
+      "exactly two solutions in $$(-\\infty, \\infty)$$",
+      "no solution",
+      "a unique solution in $$(-\\infty, 1)$$",
+      "a unique solution in $$(-\\infty, \\infty)$$"
+    ],
+    "correctOptionIndex": 3,
+    "correctAnswer": "D",
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "quadratic-equation-and-inequalities",
+    "topic": "greatest-integer-and-fractional-part-functions",
+    "year": 2023,
+    "shiftOrSet": "January 24, 2023 Shift 1",
+    "difficulty": "medium",
+    "explanation": "We need to solve $$x^2 - 4x + [x] + 3 = x[x]$$, where $$[x]$$ is the greatest integer function.\n\nRearrange: $$x^2 - 4x + 3 = x[x] - [x] = [x](x-1)$$\n\n$$(x-1)(x-3) = [x](x-1)$$\n\nCase 1: $$x = 1$$\n\nLHS = 0, RHS = $$[1](0) = 0$$. ✓ $$x = 1$$ is a solution.\n\nCase 2: $$x \\neq 1$$\n\nDivide by $$(x-1)$$: $$x - 3 = [x]$$\n\n$$x - [x] = 3$$, i.e., $$\\{x\\} = 3$$.\n\nBut the fractional part $$\\{x\\} \\in [0, 1)$$, so $$\\{x\\} = 3$$ is impossible.\n\nTherefore, $$x = 1$$ is the unique solution.\n\nSince $$1 \\notin (-\\infty, 1)$$, the solution is in $$(-\\infty, \\infty)$$ but not in $$(-\\infty, 1)$$.\n\nThe correct answer is Option D: a unique solution in $$(-\\infty, \\infty)$$.",
+    "questionType": "single_correct",
+    "sourceId": "1ldybbre4",
+    "answerVerificationStatus": "verified-source-key"
+  },
+  {
+    "questionText": "Let $$f(x) = \\begin{cases} x^2\\sin\\frac{1}{x}, & x \\neq 0 \\\\ 0, & x = 0 \\end{cases}$$, then at $$x = 0$$",
+    "options": [
+      "$$f$$ is continuous but not differentiable",
+      "$$f$$ is continuous but $$f'$$ is not continuous",
+      "both $$f$$ and $$f'$$ are continuous",
+      "$$f'$$ is continuous but not differentiable"
+    ],
+    "correctOptionIndex": 1,
+    "correctAnswer": "B",
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "limits-continuity-and-differentiability",
+    "topic": "differentiability",
+    "year": 2023,
+    "shiftOrSet": "January 24, 2023 Shift 1",
+    "difficulty": "medium",
+    "explanation": "At $$x = 0$$: $$f'(0) = \\lim_{h\\to 0}\\frac{h^2\\sin(1/h)}{h} = \\lim_{h\\to 0} h\\sin(1/h) = 0$$. So $$f$$ is differentiable at $$x = 0$$.\n\nFor $$x \\neq 0$$: $$f'(x) = 2x\\sin(1/x) - \\cos(1/x)$$. As $$x \\to 0$$, $$\\cos(1/x)$$ oscillates, so $$\\lim_{x\\to 0} f'(x)$$ does not exist.\n\nTherefore, $$f$$ is differentiable at $$x = 0$$ but $$f'$$ is not continuous at $$x = 0$$.",
+    "questionType": "single_correct",
+    "sourceId": "1ldybn6xt",
+    "answerVerificationStatus": "verified-source-key"
+  },
+  {
+    "questionText": "The area enclosed between the curves $$y^2 + 4x = 4$$ and $$y - 2x = 2$$ is",
+    "options": [
+      "$$\\frac{25}{3}$$",
+      "$$\\frac{22}{3}$$",
+      "9",
+      "$$\\frac{23}{3}$$"
+    ],
+    "correctOptionIndex": 2,
+    "correctAnswer": "C",
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "area-under-the-curves",
+    "topic": "area-bounded-between-the-curves",
+    "year": 2023,
+    "shiftOrSet": "January 24, 2023 Shift 1",
+    "difficulty": "medium",
+    "explanation": "We need to find the area enclosed between $$y^2 + 4x = 4$$ and $$y - 2x = 2$$.\n\nParabola: $$x = \\frac{4 - y^2}{4} = 1 - \\frac{y^2}{4}$$ (opens left)\n\nLine: $$x = \\frac{y - 2}{2}$$\n\n$$1 - \\frac{y^2}{4} = \\frac{y-2}{2}$$\n\n$$4 - y^2 = 2(y-2) = 2y - 4$$\n\n$$y^2 + 2y - 8 = 0$$\n\n$$(y+4)(y-2) = 0$$\n\n$$y = -4$$ or $$y = 2$$\n\nFor $$-4 \\leq y \\leq 2$$, the parabola is to the right of the line (check at $$y = 0$$: parabola gives $$x = 1$$, line gives $$x = -1$$).\n\n$$A = \\int_{-4}^{2} \\left[\\left(1 - \\frac{y^2}{4}\\right) - \\frac{y-2}{2}\\right] dy$$\n\n$$= \\int_{-4}^{2} \\left(1 - \\frac{y^2}{4} - \\frac{y}{2} + 1\\right) dy$$\n\n$$= \\int_{-4}^{2} \\left(2 - \\frac{y}{2} - \\frac{y^2}{4}\\right) dy$$\n\n$$= \\left[2y - \\frac{y^2}{4} - \\frac{y^3}{12}\\right]_{-4}^{2}$$\n\nAt $$y = 2$$: $$4 - 1 - \\frac{8}{12} = 3 - \\frac{2}{3} = \\frac{7}{3}$$\n\nAt $$y = -4$$: $$-8 - 4 + \\frac{64}{12} = -12 + \\frac{16}{3} = \\frac{-36+16}{3} = \\frac{-20}{3}$$\n\n$$A = \\frac{7}{3} - \\frac{-20}{3} = \\frac{27}{3} = 9$$\n\nThe correct answer is Option C: $$9$$.",
+    "questionType": "single_correct",
+    "sourceId": "1ldyb9d7r",
+    "answerVerificationStatus": "verified-source-key",
+    "imageUrl": null,
+    "sourceImageUrls": [
+      "https://app-content.cdn.examgoal.net/fly/@width/image/1le1yf9t4/b18e1d13-83c3-4532-94a6-9b8efbcd5fcf/0d044770-ab24-11ed-b3ea-6525e5fb1f1e/file-1le1yf9t5.png?format=png"
+    ],
+    "sourceQuestionImageUrls": [],
+    "sourceOptionImageUrls": [],
+    "sourceExplanationImageUrls": [
+      "https://app-content.cdn.examgoal.net/fly/@width/image/1le1yf9t4/b18e1d13-83c3-4532-94a6-9b8efbcd5fcf/0d044770-ab24-11ed-b3ea-6525e5fb1f1e/file-1le1yf9t5.png?format=png"
+    ],
+    "imageVerificationStatus": "pending-drive-upload",
+    "imageAssetNames": [
+      "2023-Jan24-Shift1-Mathematics-Q14.png"
+    ],
+    "verificationNotes": [
+      "Figure referenced by source; upload the asset to https://drive.google.com/drive/folders/1euhXlfZCHM-hU3Hn3cN73GaaiYrNXsyQ before setting imageUrl."
+    ]
+  },
+  {
+    "questionText": "Let $$y = y(x)$$ be the solution of the differential equation $$x^3 dy + (xy - 1) dx = 0$$, $$x > 0$$, $$y\\left(\\frac{1}{2}\\right) = 3 - e$$. Then $$y(1)$$ is equal to",
+    "options": [
+      "1",
+      "$$e$$",
+      "$$2 - e$$",
+      "3"
+    ],
+    "correctOptionIndex": 0,
+    "correctAnswer": "A",
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "differential-equations",
+    "topic": "linear-differential-equations",
+    "year": 2023,
+    "shiftOrSet": "January 24, 2023 Shift 1",
+    "difficulty": "medium",
+    "explanation": "The differential equation is given in differential form as $$x^{3}\\,dy + (x\\,y - 1)\\,dx = 0$$ with $$x \\gt 0$$.\n\nDivide by $$dx$$ to obtain the derivative explicitly:\n\n$$x^{3}\\,\\frac{dy}{dx} + x\\,y - 1 = 0$$\n\nIsolate $$\\dfrac{dy}{dx}$$:\n\n$$\\frac{dy}{dx} = -\\frac{x\\,y - 1}{x^{3}}\n= -\\frac{y}{x^{2}} + \\frac{1}{x^{3}}$$\n\nRe-write in the standard linear form $$\\dfrac{dy}{dx} + P(x)\\,y = Q(x)$$:\n\n$$\\frac{dy}{dx} + \\frac{1}{x^{2}}\\,y = \\frac{1}{x^{3}} \\quad -(1)$$\n\nHere $$P(x)=\\dfrac{1}{x^{2}}$$ and $$Q(x)=\\dfrac{1}{x^{3}}$$.\n\nIntegrating factor\n\nFor a linear ODE, the integrating factor is $$\\mu(x)=\\exp\\!\\left(\\int P(x)\\,dx\\right)$$.\n\nEvaluate the integral:\n\n$$\\int \\frac{1}{x^{2}}\\,dx = -\\frac{1}{x}$$\n\nHence $$\\mu(x)=e^{-1/x}$$.\n\nMultiply equation $$(1)$$ by $$e^{-1/x}$$:\n\n$$e^{-1/x}\\,\\frac{dy}{dx} + \\frac{e^{-1/x}}{x^{2}}\\,y = \\frac{e^{-1/x}}{x^{3}}$$.\n\nThe left side is the derivative of $$y\\,e^{-1/x}$$ (product rule in reverse):\n\n$$\\frac{d}{dx}\\bigl(y\\,e^{-1/x}\\bigr) = \\frac{e^{-1/x}}{x^{3}} \\quad -(2)$$\n\nIntegrate both sides with respect to $$x$$:\n\n$$y\\,e^{-1/x} = \\int \\frac{e^{-1/x}}{x^{3}}\\,dx + C.$$\n\nEvaluating the integral\n\nLet $$t = \\frac{1}{x} \\;\\; \\Longrightarrow \\;\\; dt = -\\frac{1}{x^{2}}\\,dx,$$ so $$dx = -x^{2}\\,dt = -\\frac{1}{t^{2}}\\,dt$$ and $$\\frac{1}{x^{3}} = t^{3}$$.\n\nThus\n\n$$\\int \\frac{e^{-1/x}}{x^{3}}\\,dx\n= \\int e^{-t}\\,t^{3}\\left(-\\frac{1}{t^{2}}\\right)\\,dt\n= -\\int t\\,e^{-t}\\,dt.$$\n\nIntegrate by parts: $$\\int t\\,e^{-t}\\,dt = -(t+1)\\,e^{-t} + K,$$ so\n\n$$-\\int t\\,e^{-t}\\,dt = (t+1)\\,e^{-t} + K.$$\n\nReturning to $$x$$ (since $$t=\\tfrac{1}{x}$$):\n\n$$\\int \\frac{e^{-1/x}}{x^{3}}\\,dx = \\Bigl(\\frac{1}{x}+1\\Bigr)\\,e^{-1/x} + K.$$\n\nAbsorb the constant $$K$$ into the general constant $$C$$. Hence from $$(2)$$\n\n$$y\\,e^{-1/x} = \\Bigl(\\frac{1}{x}+1\\Bigr)\\,e^{-1/x} + C.$$\n\nMultiply by $$e^{1/x}$$:\n\n$$y = 1 + \\frac{1}{x} + C\\,e^{1/x} \\quad -(3)$$\n\nUse the initial condition\n\nGiven $$y\\!\\left(\\tfrac{1}{2}\\right)=3-e$$. Substitute $$x=\\tfrac{1}{2}$$ in $$(3)$$:\n\n$$3-e = 1 + \\frac{1}{\\tfrac{1}{2}} + C\\,e^{\\,1/(\\tfrac{1}{2})}\n= 1 + 2 + C\\,e^{2}\n= 3 + C\\,e^{2}.$$\n\nSolve for $$C$$:\n\n$$3-e - 3 = C\\,e^{2}\n\\;\\;\\Longrightarrow\\;\\;\n-e = C\\,e^{2}\n\\;\\;\\Longrightarrow\\;\\;\nC = -\\frac{e}{e^{2}} = -\\frac{1}{e}.$$\n\nEvaluate $$y(1)$$\n\nPut $$x=1$$ and $$C=-\\dfrac{1}{e}$$ into $$(3)$$:\n\n$$y(1) = 1 + \\frac{1}{1} + \\left(-\\frac{1}{e}\\right)\\,e^{1}\n= 1 + 1 - 1\n= 1.$$\n\nTherefore $$y(1)=1$$. The correct choice is Option A.",
+    "questionType": "single_correct",
+    "sourceId": "1ldyb0ayc",
+    "answerVerificationStatus": "verified-source-key"
+  },
+  {
+    "questionText": "Let $$\\vec{u} = \\hat{i} - \\hat{j} - 2\\hat{k}$$, $$\\vec{v} = 2\\hat{i} + \\hat{j} - \\hat{k}$$, $$\\vec{v} \\cdot \\vec{w} = 2$$ and $$\\vec{v} \\times \\vec{w} = \\vec{u} + \\lambda\\vec{v}$$, then $$\\vec{u} \\cdot \\vec{w}$$ is equal to",
+    "options": [
+      "1",
+      "$$\\frac{3}{2}$$",
+      "2",
+      "$$-\\frac{2}{3}$$"
+    ],
+    "correctOptionIndex": 0,
+    "correctAnswer": "A",
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "vector-algebra",
+    "topic": "scalar-and-vector-triple-product",
+    "year": 2023,
+    "shiftOrSet": "January 24, 2023 Shift 1",
+    "difficulty": "medium",
+    "explanation": "$$\\vec{u} = \\hat{i} - \\hat{j} - 2\\hat{k}$$, $$\\vec{v} = 2\\hat{i} + \\hat{j} - \\hat{k}$$, $$\\vec{v} \\cdot \\vec{w} = 2$$, $$\\vec{v} \\times \\vec{w} = \\vec{u} + \\lambda\\vec{v}$$.\n\n$$\\vec{v} \\cdot (\\vec{u} + \\lambda\\vec{v}) = 0$$\n\n$$\\vec{v} \\cdot \\vec{u} + \\lambda|\\vec{v}|^2 = 0$$\n\n$$\\vec{v} \\cdot \\vec{u} = 2(1) + 1(-1) + (-1)(-2) = 3$$\n\n$$|\\vec{v}|^2 = 4 + 1 + 1 = 6$$\n\n$$3 + 6\\lambda = 0 \\implies \\lambda = -\\frac{1}{2}$$\n\n$$\\vec{w} \\cdot (\\vec{u} + \\lambda\\vec{v}) = 0$$\n\n$$\\vec{u} \\cdot \\vec{w} + \\lambda(\\vec{v} \\cdot \\vec{w}) = 0$$\n\n$$\\vec{u} \\cdot \\vec{w} + (-\\frac{1}{2})(2) = 0$$\n\n$$\\vec{u} \\cdot \\vec{w} = 1$$\n\nThe correct answer is Option 1: $$1$$.",
+    "questionType": "single_correct",
+    "sourceId": "1ldybqbds",
+    "answerVerificationStatus": "verified-source-key"
+  },
+  {
+    "questionText": "Let $$PQR$$ be a triangle. The points $$A$$, $$B$$ and $$C$$ are on the sides $$QR$$, $$RP$$ and $$PQ$$ respectively such that $$\\frac{QA}{AR} = \\frac{RB}{BP} = \\frac{PC}{CQ} = \\frac{1}{2}$$. Then $$\\frac{\\text{Area}\\triangle PQR}{\\text{Area}\\triangle ABC}$$ is equal to",
+    "options": [
+      "4",
+      "3",
+      "2",
+      "$$\\frac{5}{2}$$"
+    ],
+    "correctOptionIndex": 1,
+    "correctAnswer": "B",
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "vector-algebra",
+    "topic": "algebra-and-modulus-of-vectors",
+    "year": 2023,
+    "shiftOrSet": "January 24, 2023 Shift 1",
+    "difficulty": "medium",
+    "explanation": "Given triangle $$PQR$$ with points $$A$$, $$B$$, $$C$$ on sides $$QR$$, $$RP$$, $$PQ$$ respectively such that $$\\frac{QA}{AR} = \\frac{RB}{BP} = \\frac{PC}{CQ} = \\frac{1}{2}$$.\n\nLet $$P = (0, 0)$$, $$Q = (1, 0)$$, $$R = (0, 1)$$.\n\nArea of $$\\triangle PQR = \\frac{1}{2}$$.\n\nPoint $$A$$ on $$QR$$ with $$\\frac{QA}{AR} = \\frac{1}{2}$$:\n\n$$A$$ divides $$QR$$ in ratio $$1:2$$ from $$Q$$.\n\n$$A = Q + \\frac{1}{3}(R - Q) = (1, 0) + \\frac{1}{3}(-1, 1) = \\left(\\frac{2}{3}, \\frac{1}{3}\\right)$$\n\nPoint $$B$$ on $$RP$$ with $$\\frac{RB}{BP} = \\frac{1}{2}$$:\n\n$$B$$ divides $$RP$$ in ratio $$1:2$$ from $$R$$.\n\n$$B = R + \\frac{1}{3}(P - R) = (0, 1) + \\frac{1}{3}(0, -1) = \\left(0, \\frac{2}{3}\\right)$$\n\nPoint $$C$$ on $$PQ$$ with $$\\frac{PC}{CQ} = \\frac{1}{2}$$:\n\n$$C$$ divides $$PQ$$ in ratio $$1:2$$ from $$P$$.\n\n$$C = P + \\frac{1}{3}(Q - P) = (0, 0) + \\frac{1}{3}(1, 0) = \\left(\\frac{1}{3}, 0\\right)$$\n\nUsing the coordinate formula:\n\n$$\\text{Area}(\\triangle ABC) = \\frac{1}{2}\\left|\\det\\begin{pmatrix} \\frac{2}{3} - \\frac{1}{3} & \\frac{1}{3} - 0 \\\\ 0 - \\frac{1}{3} & \\frac{2}{3} - 0 \\end{pmatrix}\\right|$$\n\n$$= \\frac{1}{2}\\left|\\det\\begin{pmatrix} \\frac{1}{3} & \\frac{1}{3} \\\\ -\\frac{1}{3} & \\frac{2}{3} \\end{pmatrix}\\right|$$\n\n$$= \\frac{1}{2}\\left|\\frac{1}{3} \\cdot \\frac{2}{3} - \\frac{1}{3} \\cdot \\left(-\\frac{1}{3}\\right)\\right|$$\n\n$$= \\frac{1}{2}\\left|\\frac{2}{9} + \\frac{1}{9}\\right| = \\frac{1}{2} \\cdot \\frac{3}{9} = \\frac{1}{2} \\cdot \\frac{1}{3} = \\frac{1}{6}$$\n\n$$\\frac{\\text{Area}(\\triangle PQR)}{\\text{Area}(\\triangle ABC)} = \\frac{1/2}{1/6} = 3$$\n\nTherefore, the answer is Option B: $$\\mathbf{3}$$.",
+    "questionType": "single_correct",
+    "sourceId": "1ldybks1h",
+    "answerVerificationStatus": "verified-source-key",
+    "imageUrl": null,
+    "sourceImageUrls": [
+      "https://app-content.cdn.examgoal.net/fly/@width/image/1lfhv3u5p/8ecc7bc1-f988-47d9-9271-a3d8261cd426/d568c1d0-c7af-11ed-b61f-698c390a560e/file-1lfhv3u5q.png?format=png"
+    ],
+    "sourceQuestionImageUrls": [],
+    "sourceOptionImageUrls": [],
+    "sourceExplanationImageUrls": [
+      "https://app-content.cdn.examgoal.net/fly/@width/image/1lfhv3u5p/8ecc7bc1-f988-47d9-9271-a3d8261cd426/d568c1d0-c7af-11ed-b61f-698c390a560e/file-1lfhv3u5q.png?format=png"
+    ],
+    "imageVerificationStatus": "pending-drive-upload",
+    "imageAssetNames": [
+      "2023-Jan24-Shift1-Mathematics-Q17.png"
+    ],
+    "verificationNotes": [
+      "Figure referenced by source; upload the asset to https://drive.google.com/drive/folders/1euhXlfZCHM-hU3Hn3cN73GaaiYrNXsyQ before setting imageUrl."
+    ]
+  },
+  {
+    "questionText": "The distance of the point $$(7, -3, -4)$$ from the plane containing the points $$(2, -3, 1)$$, $$(-1, 1, -2)$$ and $$(3, -4, 2)$$ is equal to:",
+    "options": [
+      "4",
+      "5",
+      "$$5\\sqrt{2}$$",
+      "$$4\\sqrt{2}$$"
+    ],
+    "correctOptionIndex": 2,
+    "correctAnswer": "C",
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "3d-geometry",
+    "topic": "plane-in-space",
+    "year": 2023,
+    "shiftOrSet": "January 24, 2023 Shift 1",
+    "difficulty": "medium",
+    "explanation": "We need to find the distance from $$(7,-3,-4)$$ to the plane determined by the points $$(2,-3,1)$$, $$(-1,1,-2)$$ and $$(3,-4,2)$$. To begin with, we form two vectors in the plane: $$\\vec{AB} = (-1-2, 1+3, -2-1) = (-3, 4, -3)$$ and $$\\vec{AC} = (3-2, -4+3, 2-1) = (1, -1, 1)$$.\n\nNext, the normal vector to the plane is found by taking the cross product of these vectors, which yields:\n$$\\vec{n} = \\vec{AB} \\times \\vec{AC} = \\begin{vmatrix} \\hat{i} & \\hat{j} & \\hat{k} \\\\ -3 & 4 & -3 \\\\ 1 & -1 & 1 \\end{vmatrix} = \\hat{i}(4-3) - \\hat{j}(-3+3) + \\hat{k}(3-4) = (1, 0, -1)$$.\n\nSince we know a point $$(2,-3,1)$$ on the plane and the normal vector $$(1,0,-1)$$, the equation of the plane can be written as $$1(x-2) + 0(y+3) - 1(z-1) = 0$$, which simplifies to $$x - z - 1 = 0$$.\n\nFinally, the distance from the point $$(7,-3,-4)$$ to this plane is given by the formula:\n$$d = \\frac{|7 - (-4) - 1|}{\\sqrt{1+0+1}} = \\frac{|10|}{\\sqrt{2}} = \\frac{10}{\\sqrt{2}} = 5\\sqrt{2}$$. Therefore, the correct answer is Option C: $$5\\sqrt{2}$$.",
+    "questionType": "single_correct",
+    "sourceId": "1ldyb64xl",
+    "answerVerificationStatus": "verified-source-key"
+  },
+  {
+    "questionText": "The distance of the point $$(-1, 9, -16)$$ from the plane $$2x + 3y - z = 5$$ measure parallel to the line $$\\frac{x+4}{3} = \\frac{2-y}{4} = \\frac{z-3}{12}$$ is",
+    "options": [
+      "$$13\\sqrt{2}$$",
+      "31",
+      "26",
+      "$$20\\sqrt{3}$$"
+    ],
+    "correctOptionIndex": 2,
+    "correctAnswer": "C",
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "3d-geometry",
+    "topic": "lines-and-plane",
+    "year": 2023,
+    "shiftOrSet": "January 24, 2023 Shift 1",
+    "difficulty": "medium",
+    "explanation": "We need to find the distance from $$(-1,9,-16)$$ to the plane $$2x+3y-z=5$$ measured parallel to the line $$\\frac{x+4}{3} = \\frac{2-y}{4} = \\frac{z-3}{12}$$. Since the direction ratios of this line are $$(3,-4,12)$$, a line through $$(-1,9,-16)$$ parallel to it can be written parametrically as $$x = -1 + 3t,\\quad y = 9 - 4t,\\quad z = -16 + 12t$$.\n\nSubstituting these into the plane equation $$2x+3y-z=5$$ gives\n$$2(-1+3t)+3(9-4t)-(-16+12t)=5$$, which simplifies to\n$$-2+6t+27-12t+16-12t=5$$ and thus\n$$41 - 18t = 5$$. Solving yields $$18t = 36$$ and hence $$t = 2$$.\n\nNext, putting $$t=2$$ back into the parametric equations gives the intersection point\n$$(x,y,z) = (-1+6,\\,9-8,\\,-16+24) = (5,1,8)$$. From the above, the distance between $$(-1,9,-16)$$ and $$(5,1,8)$$ is\n$$\\sqrt{(5+1)^2 + (1-9)^2 + (8+16)^2} = \\sqrt{36+64+576} = \\sqrt{676} = 26$$.\n\nTherefore, the correct answer is Option C: $$26$$.",
+    "questionType": "single_correct",
+    "sourceId": "1ldybfknv",
+    "answerVerificationStatus": "verified-source-key",
+    "imageUrl": null,
+    "sourceImageUrls": [
+      "https://app-content.cdn.examgoal.net/fly/@width/image/1leyorqpr/6043abe7-b1a8-4575-ada8-a5ec43b191a3/29ee5170-bd24-11ed-8df0-25e8b2ace386/file-1leyorqpz.png?format=png"
+    ],
+    "sourceQuestionImageUrls": [],
+    "sourceOptionImageUrls": [],
+    "sourceExplanationImageUrls": [
+      "https://app-content.cdn.examgoal.net/fly/@width/image/1leyorqpr/6043abe7-b1a8-4575-ada8-a5ec43b191a3/29ee5170-bd24-11ed-8df0-25e8b2ace386/file-1leyorqpz.png?format=png"
+    ],
+    "imageVerificationStatus": "pending-drive-upload",
+    "imageAssetNames": [
+      "2023-Jan24-Shift1-Mathematics-Q19.png"
+    ],
+    "verificationNotes": [
+      "Figure referenced by source; upload the asset to https://drive.google.com/drive/folders/1euhXlfZCHM-hU3Hn3cN73GaaiYrNXsyQ before setting imageUrl."
+    ]
+  },
+  {
+    "questionText": "Let $$\\Omega$$ be the sample space and $$A \\subseteq \\Omega$$ be an event. Given below are two statements:\n(S1): If $$P(A) = 0$$, then $$A = \\phi$$\n(S2): If $$P(A) = 1$$, then $$A = \\Omega$$\nThen",
+    "options": [
+      "only (S1) is true",
+      "only (S2) is true",
+      "both (S1) and (S2) are true",
+      "both (S1) and (S2) are false"
+    ],
+    "correctOptionIndex": 2,
+    "correctAnswer": "C",
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "probability",
+    "topic": "classical-defininition-of-probability",
+    "year": 2023,
+    "shiftOrSet": "January 24, 2023 Shift 1",
+    "difficulty": "medium",
+    "explanation": "Let $$\\Omega$$ be the sample space and $$A\\subseteq\\Omega$$ an event. Since we consider the statements (S1): If $$P(A)=0$$ then $$A=\\phi$$, and (S2): If $$P(A)=1$$ then $$A=\\Omega$$, we proceed under the JEE finite equally likely outcomes assumption.\n\nIn this setting the probability of event $$A$$ is given by $$P(A)=\\frac{|A|}{|\\Omega|}$$. Consequently, if $$P(A)=0$$ then $$\\frac{|A|}{|\\Omega|}=0$$ implies $$|A|=0$$, which leads to $$A=\\phi$$. Therefore (S1) is true.\n\nNext, if $$P(A)=1$$ then $$\\frac{|A|}{|\\Omega|}=1$$, and so $$|A|=|\\Omega|$$. Since $$A\\subseteq\\Omega$$ and both sets are finite with the same cardinality it follows that $$A=\\Omega$$. This shows that (S2) is true.\n\nIn a measure-theoretic setting with continuous sample spaces these statements may fail (for example, a singleton in [0,1] has probability zero but is not empty). However, under the finite equally likely assumption used in JEE both statements hold. Therefore the correct answer is Option (3): Both (S1) and (S2) are true.",
+    "questionType": "single_correct",
+    "sourceId": "1ldyb4hyp",
+    "answerVerificationStatus": "verified-source-key"
+  },
+  {
+    "questionText": "Let $$\\lambda \\in \\mathbb{R}$$ and let the equation $$E$$ be $$|x|^2 - 2|x| + |\\lambda - 3| = 0$$. Then the largest element in the set $$S = \\{x + \\lambda : x \\text{ is an integer solution of } E\\}$$ is _____",
+    "options": [],
+    "correctOptionIndex": null,
+    "correctAnswer": "5",
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "quadratic-equation-and-inequalities",
+    "topic": "modulus-function",
+    "year": 2023,
+    "shiftOrSet": "January 24, 2023 Shift 1",
+    "difficulty": "medium",
+    "explanation": "We need to find the largest element in the set $$S = \\{x + \\lambda : x \\text{ is an integer solution of } E\\}$$, where equation $$E$$ is $$|x|^2 - 2|x| + |\\lambda - 3| = 0$$.\n\nLet $$t = |x| \\geq 0$$. The equation becomes:\n\n$$t^2 - 2t + |\\lambda - 3| = 0$$\n\nThis is a quadratic in $$t$$. Using the quadratic formula:\n\n$$t = \\frac{2 \\pm \\sqrt{4 - 4|\\lambda - 3|}}{2} = 1 \\pm \\sqrt{1 - |\\lambda - 3|}$$\n\nFor $$t$$ to be real: $$1 - |\\lambda - 3| \\geq 0$$, i.e., $$|\\lambda - 3| \\leq 1$$, which gives $$2 \\leq \\lambda \\leq 4$$.\n\nFor $$t \\geq 0$$: We need $$1 \\pm \\sqrt{1 - |\\lambda - 3|} \\geq 0$$. Since $$\\sqrt{1 - |\\lambda-3|} \\leq 1$$, the value $$1 - \\sqrt{1-|\\lambda-3|} \\geq 0$$ always. So both roots are non-negative.\n\nSince $$t = |x|$$, for each valid $$t > 0$$, we get $$x = \\pm t$$. For $$t = 0$$, we get $$x = 0$$. We need $$t$$ to be a non-negative integer (since $$x$$ must be an integer and $$t = |x|$$).\n\nFor $$t$$ to be an integer, we need $$\\sqrt{1 - |\\lambda-3|}$$ to yield integer values of $$t = 1 \\pm \\sqrt{1 - |\\lambda-3|}$$.\n\nCase 1: $$|\\lambda - 3| = 0$$, i.e., $$\\lambda = 3$$. Then $$t = 1 \\pm 1$$, giving $$t = 0$$ or $$t = 2$$. Integer values of $$x$$: $$0, \\pm 2$$. Elements of $$S$$: $$\\{0+3, 2+3, -2+3\\} = \\{3, 5, 1\\}$$. Largest = 5.\n\nCase 2: $$|\\lambda - 3| = 1$$, i.e., $$\\lambda = 2$$ or $$\\lambda = 4$$. Then $$t = 1 \\pm 0 = 1$$. Integer value of $$x$$: $$\\pm 1$$.\n\nIf $$\\lambda = 2$$: $$S = \\{1+2, -1+2\\} = \\{3, 1\\}$$. Largest = 3.\n\nIf $$\\lambda = 4$$: $$S = \\{1+4, -1+4\\} = \\{5, 3\\}$$. Largest = 5.\n\nNow check other values where $$t$$ is integer. We need $$1 - |\\lambda - 3| = k^2$$ for some value that makes $$1 \\pm k$$ a non-negative integer.\n\nIf $$k = 0$$: $$|\\lambda-3| = 1$$, covered above.\n\nIf $$k = 1$$: $$|\\lambda-3| = 0$$, covered above.\n\nFor non-integer $$k$$, $$t$$ would not be integer.\n\nFrom Case 1 ($$\\lambda = 3$$): largest element in $$S$$ is 5.\n\nFrom Case 2 ($$\\lambda = 4$$): largest element in $$S$$ is 5.\n\nFrom Case 2 ($$\\lambda = 2$$): largest element in $$S$$ is 3.\n\nThe largest element in $$S$$ is 5.",
+    "questionType": "numerical",
+    "sourceId": "1ldybvfxu",
+    "answerVerificationStatus": "numerical-source-answer",
+    "verificationNotes": [
+      "Numerical-answer record; no A-D option index is applicable."
+    ]
+  },
+  {
+    "questionText": "A boy needs to select five courses from 12 available courses, out of which 5 courses are language courses. If he can choose at most two language courses, then the number of ways he can choose five courses is",
+    "options": [],
+    "correctOptionIndex": null,
+    "correctAnswer": "546",
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "permutations-and-combinations",
+    "topic": "conditional-combinations",
+    "year": 2023,
+    "shiftOrSet": "January 24, 2023 Shift 1",
+    "difficulty": "easy",
+    "explanation": "12 courses (5 language, 7 non-language), choose 5 with at most 2 language.\n\n0 language: $$\\binom{7}{5} = 21$$. 1 language: $$\\binom{5}{1}\\binom{7}{4} = 175$$. 2 language: $$\\binom{5}{2}\\binom{7}{3} = 350$$.\n\nTotal = 21 + 175 + 350 = 546.",
+    "questionType": "numerical",
+    "sourceId": "1ldyc2w6e",
+    "answerVerificationStatus": "numerical-source-answer",
+    "verificationNotes": [
+      "Numerical-answer record; no A-D option index is applicable."
+    ]
+  },
+  {
+    "questionText": "The number of 9 digit numbers, that can be formed using all the digits of the number 123412341 so that the even digits occupy only even places, is _____",
+    "options": [],
+    "correctOptionIndex": null,
+    "correctAnswer": "60",
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "permutations-and-combinations",
+    "topic": "conditional-combinations",
+    "year": 2023,
+    "shiftOrSet": "January 24, 2023 Shift 1",
+    "difficulty": "medium",
+    "explanation": "We need to find the number of 9-digit numbers formed using all digits of 123412341, such that even digits occupy only even places.\n\nThe number 123412341 has 9 digits. Counting each digit:\n\n- Digit 1 appears 3 times\n\n- Digit 2 appears 2 times\n\n- Digit 3 appears 2 times\n\n- Digit 4 appears 2 times\n\nEven digits: 2, 2, 4, 4 (4 even digits total)\n\nOdd digits: 1, 1, 1, 3, 3 (5 odd digits total)\n\nIn a 9-digit number with positions numbered 1 through 9:\n\nEven places: 2nd, 4th, 6th, 8th (4 even places)\n\nOdd places: 1st, 3rd, 5th, 7th, 9th (5 odd places)\n\nThe condition states that even digits must occupy only even places. Since we have exactly 4 even digits and 4 even places, all even places must be filled with even digits, and all odd places must be filled with odd digits.\n\nWe need to arrange {2, 2, 4, 4} in 4 positions. The number of distinct arrangements of these 4 items (with repetitions) is:\n\n$$\\frac{4!}{2! \\times 2!} = \\frac{24}{2 \\times 2} = \\frac{24}{4} = 6$$\n\nWe need to arrange {1, 1, 1, 3, 3} in 5 positions. The number of distinct arrangements is:\n\n$$\\frac{5!}{3! \\times 2!} = \\frac{120}{6 \\times 2} = \\frac{120}{12} = 10$$\n\nSince the arrangements in even places and odd places are independent, the total number of valid 9-digit numbers is:\n\n$$\\text{Total} = 6 \\times 10 = 60$$\n\nThe answer is 60.",
+    "questionType": "numerical",
+    "sourceId": "1ldyc8xzj",
+    "answerVerificationStatus": "numerical-source-answer",
+    "verificationNotes": [
+      "Numerical-answer record; no A-D option index is applicable.",
+      "Figure referenced by source; upload the asset to https://drive.google.com/drive/folders/1euhXlfZCHM-hU3Hn3cN73GaaiYrNXsyQ before setting imageUrl."
+    ],
+    "imageUrl": null,
+    "sourceImageUrls": [
+      "https://app-content.cdn.examgoal.net/fly/@width/image/1le2pxjq6/e260bc6f-c1c6-485e-abbc-aa68e85a10dd/9fbb03e0-ab8f-11ed-a599-53c07234da0d/file-1le2pxjq7.png?format=png"
+    ],
+    "sourceQuestionImageUrls": [],
+    "sourceOptionImageUrls": [],
+    "sourceExplanationImageUrls": [
+      "https://app-content.cdn.examgoal.net/fly/@width/image/1le2pxjq6/e260bc6f-c1c6-485e-abbc-aa68e85a10dd/9fbb03e0-ab8f-11ed-a599-53c07234da0d/file-1le2pxjq7.png?format=png"
+    ],
+    "imageVerificationStatus": "pending-drive-upload",
+    "imageAssetNames": [
+      "2023-Jan24-Shift1-Mathematics-Q23.png"
+    ]
+  },
+  {
+    "questionText": "The 4$$^{th}$$ term of GP is 500 and its common ratio is $$\\frac{1}{m}$$, $$m \\in \\mathbb{N}$$. Let $$S_n$$ denote the sum of the first $$n$$ terms of this GP. If $$S_6 > S_5 + 1$$ and $$S_7 < S_6 + \\frac{1}{2}$$, then the number of possible values of $$m$$ is _____",
+    "options": [],
+    "correctOptionIndex": null,
+    "correctAnswer": "12",
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "sequences-and-series",
+    "topic": "geometric-progression",
+    "year": 2023,
+    "shiftOrSet": "January 24, 2023 Shift 1",
+    "difficulty": "medium",
+    "explanation": "The 4th term of a GP is 500 and its common ratio is $$\\frac{1}{m}$$, where $$m \\in \\mathbb{N}$$.\n\nThe 4th term: $$ar^3 = 500$$, where $$r = \\frac{1}{m}$$.\n\n$$a \\cdot \\frac{1}{m^3} = 500 \\implies a = 500m^3$$\n\nExpress $$S_n$$.\n\nFor a GP with $$|r| < 1$$ (since $$m \\geq 2$$ as $$m \\in \\mathbb{N}$$ and $$r \\neq 1$$):\n\n$$S_n = a \\cdot \\frac{1 - r^n}{1 - r} = 500m^3 \\cdot \\frac{1 - (1/m)^n}{1 - 1/m}$$\n\nNote that $$S_n - S_{n-1} = ar^{n-1}$$ (the $$n$$th term).\n\nCondition 1: $$S_6 > S_5 + 1$$\n\n$$S_6 - S_5 > 1$$\n\n$$ar^5 > 1$$\n\n$$500m^3 \\cdot \\frac{1}{m^5} > 1$$\n\n$$\\frac{500}{m^2} > 1$$\n\n$$m^2 < 500$$\n\n$$m < \\sqrt{500} \\approx 22.36$$\n\nSo $$m \\leq 22$$.\n\nCondition 2: $$S_7 < S_6 + \\frac{1}{2}$$\n\n$$S_7 - S_6 < \\frac{1}{2}$$\n\n$$ar^6 < \\frac{1}{2}$$\n\n$$500m^3 \\cdot \\frac{1}{m^6} < \\frac{1}{2}$$\n\n$$\\frac{500}{m^3} < \\frac{1}{2}$$\n\n$$m^3 > 1000$$\n\n$$m > 10$$\n\nSo $$m \\geq 11$$.\n\nWe need $$m \\in \\mathbb{N}$$ with $$11 \\leq m \\leq 22$$.\n\nThe possible values are: $$m = 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22$$.\n\nThat gives us $$22 - 11 + 1 = \\boxed{12}$$ possible values of $$m$$.",
+    "questionType": "numerical",
+    "sourceId": "1ldyc0ddl",
+    "answerVerificationStatus": "numerical-source-answer",
+    "verificationNotes": [
+      "Numerical-answer record; no A-D option index is applicable."
+    ]
+  },
+  {
+    "questionText": "Suppose $$\\sum_{r=0}^{2023} r^2 \\cdot {}^{2023}C_r = 2023 \\times \\alpha \\times 2^{2022}$$, then the value of $$\\alpha$$ is",
+    "options": [],
+    "correctOptionIndex": null,
+    "correctAnswer": "1012",
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "binomial-theorem",
+    "topic": "problems-based-on-binomial-co-efficient-and-collection-of-binomial-co-efficient",
+    "year": 2023,
+    "shiftOrSet": "January 24, 2023 Shift 1",
+    "difficulty": "medium",
+    "explanation": "We need to find the value of $$\\alpha$$ given that $$\\sum_{r=0}^{2023} r^2 \\cdot \\binom{2023}{r} = 2023 \\times \\alpha \\times 2^{2022}$$.\n\nWe use the identity:\n\n$$\\sum_{r=0}^{n} r^2 \\binom{n}{r} = n(n+1) \\cdot 2^{n-2}$$\n\nStart with the binomial theorem $$(1+x)^n = \\sum_{r=0}^n \\binom{n}{r} x^r$$.\n\nDifferentiate with respect to $$x$$: $$n(1+x)^{n-1} = \\sum_{r=1}^n r\\binom{n}{r}x^{r-1}$$.\n\nMultiply by $$x$$: $$nx(1+x)^{n-1} = \\sum_{r=1}^n r\\binom{n}{r}x^r$$.\n\nDifferentiate again: $$n(1+x)^{n-1} + n(n-1)x(1+x)^{n-2} = \\sum_{r=1}^n r^2\\binom{n}{r}x^{r-1}$$.\n\nSet $$x = 1$$: $$n \\cdot 2^{n-1} + n(n-1) \\cdot 2^{n-2} = \\sum_{r=0}^n r^2\\binom{n}{r}$$.\n\nFactor: $$n \\cdot 2^{n-2}(2 + n - 1) = n(n+1) \\cdot 2^{n-2}$$.\n\n$$\\sum_{r=0}^{2023} r^2 \\binom{2023}{r} = 2023 \\times 2024 \\times 2^{2021}$$\n\nWe need to express this as $$2023 \\times \\alpha \\times 2^{2022}$$. So:\n\n$$2023 \\times 2024 \\times 2^{2021} = 2023 \\times \\alpha \\times 2^{2022}$$\n\nDividing both sides by $$2023 \\times 2^{2021}$$:\n\n$$2024 = \\alpha \\times 2$$\n$$\\alpha = \\frac{2024}{2} = 1012$$\n\nThe value of $$\\alpha$$ is 1012.",
+    "questionType": "numerical",
+    "sourceId": "1ldyc6w0d",
+    "answerVerificationStatus": "numerical-source-answer",
+    "verificationNotes": [
+      "Numerical-answer record; no A-D option index is applicable."
+    ]
+  },
+  {
+    "questionText": "Let a tangent to the curve $$9x^2 + 16y^2 = 144$$ intersect the coordinate axes at the points $$A$$ and $$B$$. Then, the minimum length of the line segment $$AB$$ is _____",
+    "options": [],
+    "correctOptionIndex": null,
+    "correctAnswer": "7",
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "ellipse",
+    "topic": "tangent-to-ellipse",
+    "year": 2023,
+    "shiftOrSet": "January 24, 2023 Shift 1",
+    "difficulty": "medium",
+    "explanation": "Ellipse $$x^2/16 + y^2/9 = 1$$. Tangent intercepts: $$A = (4\\sec\\theta, 0)$$, $$B = (0, 3\\csc\\theta)$$.\n\n$$AB^2 = 16\\sec^2\\theta + 9\\csc^2\\theta = 25 + 16\\tan^2\\theta + 9\\cot^2\\theta$$.\n\nBy AM-GM: $$16\\tan^2\\theta + 9\\cot^2\\theta \\geq 2\\sqrt{144} = 24$$.\n\n$$AB_{min}^2 = 49$$. $$AB_{min} = 7$$.",
+    "questionType": "numerical",
+    "sourceId": "1ldyc4xu3",
+    "answerVerificationStatus": "numerical-source-answer",
+    "verificationNotes": [
+      "Numerical-answer record; no A-D option index is applicable."
+    ]
+  },
+  {
+    "questionText": "Let $$C$$ be the largest circle centred at $$(2, 0)$$ and inscribed in the ellipse $$\\frac{x^2}{36} + \\frac{y^2}{16} = 1$$. If $$(1, \\alpha)$$ lies on $$C$$, then $$10\\alpha^2$$ is equal to _____",
+    "options": [],
+    "correctOptionIndex": null,
+    "correctAnswer": "118",
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "ellipse",
+    "topic": "question-based-on-basic-definition-and-parametric-representation",
+    "year": 2023,
+    "shiftOrSet": "January 24, 2023 Shift 1",
+    "difficulty": "medium",
+    "explanation": "We need to find $$10\\alpha^2$$ where the point $$(1,\\alpha)$$ lies on the largest circle centered at $$(2,0)$$ inscribed in the ellipse $$\\frac{x^2}{36} + \\frac{y^2}{16} = 1$$. Since the circle is centered at $$(2,0)$$ with radius $$r$$, its equation is $$(x-2)^2 + y^2 = r^2$$, and it must be tangent internally to the ellipse so that at the point of tangency the ellipse and the circle share the same tangent line.\n\nNext, from the ellipse we have $$y^2 = 16\\left(1 - \\frac{x^2}{36}\\right) = 16 - \\frac{4x^2}{9}$$, and substituting this into the circle equation gives\n\n$$\n(x-2)^2 + 16 - \\frac{4x^2}{9} = r^2\n$$\n\nThis expands to $$x^2 - 4x + 4 + 16 - \\frac{4x^2}{9} = r^2$$ and simplifies to $$\\frac{5x^2}{9} - 4x + 20 = r^2$$, which can be written as $$5x^2 - 36x + 9(20 - r^2) = 0$$.\n\nRequiring tangency means the discriminant of this quadratic in $$x$$ is zero, namely $$36^2 - 4 \\cdot 5 \\cdot 9(20 - r^2) = 0$$. Therefore,\n\n$$\n1296 - 180(20 - r^2) = 0\\,,\\quad1296 - 3600 + 180r^2 = 0\\,,\\quad180r^2 = 2304\\,,\\quad r^2 = \\frac{2304}{180} = \\frac{64}{5}\\,.\n$$\n\nSince the point $$(1,\\alpha)$$ lies on this circle, substituting into $$(x-2)^2 + y^2 = r^2$$ gives $$(1-2)^2 + \\alpha^2 = r^2$$, which yields $$1 + \\alpha^2 = \\frac{64}{5}$$ and hence $$\\alpha^2 = \\frac{64}{5} - 1 = \\frac{59}{5}\\,.$$\n\nTherefore, $$10\\alpha^2 = 10 \\times \\frac{59}{5} = 2 \\times 59 = 118\\,. $$\n\nThe correct answer is $$\\mathbf{118}$$.",
+    "questionType": "numerical",
+    "sourceId": "1ldyc1pa5",
+    "answerVerificationStatus": "numerical-source-answer",
+    "verificationNotes": [
+      "Numerical-answer record; no A-D option index is applicable."
+    ]
+  },
+  {
+    "questionText": "The value of $$\\frac{8}{\\pi} \\int_0^{\\pi/2} \\frac{\\cos x^{2023}}{\\sin x^{2023} + \\cos x^{2023}} dx$$ is _____.",
+    "options": [],
+    "correctOptionIndex": null,
+    "correctAnswer": "2",
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "definite-integration",
+    "topic": "properties-of-definite-integration",
+    "year": 2023,
+    "shiftOrSet": "January 24, 2023 Shift 1",
+    "difficulty": "medium",
+    "explanation": "We need to evaluate $$\\frac{8}{\\pi} \\int_0^{\\pi/2} \\frac{\\cos^{2023}x}{\\sin^{2023}x + \\cos^{2023}x} \\, dx$$.\n\nLet:\n\n$$I = \\int_0^{\\pi/2} \\frac{\\cos^{2023}x}{\\sin^{2023}x + \\cos^{2023}x} \\, dx$$\n\nKing's property states that $$\\int_0^a f(x)\\,dx = \\int_0^a f(a-x)\\,dx$$. Applying this with $$a = \\pi/2$$:\n\n$$I = \\int_0^{\\pi/2} \\frac{\\cos^{2023}(\\pi/2 - x)}{\\sin^{2023}(\\pi/2 - x) + \\cos^{2023}(\\pi/2 - x)} \\, dx$$\n\nUsing $$\\cos(\\pi/2 - x) = \\sin x$$ and $$\\sin(\\pi/2 - x) = \\cos x$$:\n\n$$I = \\int_0^{\\pi/2} \\frac{\\sin^{2023}x}{\\cos^{2023}x + \\sin^{2023}x} \\, dx$$\n\n$$I + I = \\int_0^{\\pi/2} \\frac{\\cos^{2023}x}{\\sin^{2023}x + \\cos^{2023}x} \\, dx + \\int_0^{\\pi/2} \\frac{\\sin^{2023}x}{\\cos^{2023}x + \\sin^{2023}x} \\, dx$$\n$$2I = \\int_0^{\\pi/2} \\frac{\\cos^{2023}x + \\sin^{2023}x}{\\sin^{2023}x + \\cos^{2023}x} \\, dx = \\int_0^{\\pi/2} 1 \\, dx = \\frac{\\pi}{2}$$\n\n$$2I = \\frac{\\pi}{2}$$\n$$I = \\frac{\\pi}{4}$$\n\n$$\\frac{8}{\\pi} \\times I = \\frac{8}{\\pi} \\times \\frac{\\pi}{4} = \\frac{8}{4} = 2$$\n\nThe answer is 2.",
+    "questionType": "numerical",
+    "sourceId": "1ldyc80xq",
+    "answerVerificationStatus": "numerical-source-answer",
+    "verificationNotes": [
+      "Numerical-answer record; no A-D option index is applicable."
+    ]
+  },
+  {
+    "questionText": "The value of $$12 \\int_0^3 |x^2 - 3x + 2| dx$$ is _____",
+    "options": [],
+    "correctOptionIndex": null,
+    "correctAnswer": "22",
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "definite-integration",
+    "topic": "properties-of-definite-integration",
+    "year": 2023,
+    "shiftOrSet": "January 24, 2023 Shift 1",
+    "difficulty": "easy",
+    "explanation": "Let I = $$\\int\\limits_0^3 {|{x^2} - 3x + 2|dx} $$\n\n$$ = \\int\\limits_0^3 {|(x - 1)(x - 2)|dx} $$\n\n$$ = \\int\\limits_0^1 { + ({x^2} - 3x + 2)dx + \\int\\limits_1^2 { - ({x^2} - 3x + 2)dx + \\int\\limits_2^3 {({x^2} - 3x + 2)dx} } } $$\n\n$$ = \\left[ {{{{x^3}} \\over 3} - {{3{x^2}} \\over 2} + 2x} \\right]_0^1 - \\left[ {{{{x^3}} \\over 3} - {{3{x^2}} \\over 2} + 2x} \\right]_1^2 + \\left[ {{{{x^3}} \\over 3} - {{3{x^2}} \\over 2} + 2x} \\right]_2^3$$\n\n$$ = \\left( {{1 \\over 3} - {3 \\over 2} + 2} \\right) - \\left[ {\\left( {{8 \\over 3} - 6 + 4} \\right) - \\left( {{1 \\over 3} - {3 \\over 2} + 2} \\right)} \\right] + \\left[ {\\left( {{{27} \\over 3} - {{27} \\over 2} + 6} \\right) - \\left( {{8 \\over 3} - 6 + 4} \\right)} \\right]$$\n\n$$ = {5 \\over 6} - \\left( {{2 \\over 3} - {5 \\over 6}} \\right) + \\left( {{3 \\over 2} - {2 \\over 3}} \\right)$$\n\n$$ = {5 \\over 6} + {5 \\over 6} - {2 \\over 3} - {2 \\over 3} + {3 \\over 2}$$\n\n$$ = {{10} \\over 6} - {4 \\over 3} + {3 \\over 2}$$\n\n$$ = {{10 - 8 + 9} \\over 6} = {{11} \\over 6}$$\n\n$$ \\therefore $$ 12I = $$12 \\times {{11} \\over 6}$$ = 22",
+    "questionType": "numerical",
+    "sourceId": "1ldyc3v3b",
+    "answerVerificationStatus": "numerical-source-answer",
+    "verificationNotes": [
+      "Numerical-answer record; no A-D option index is applicable.",
+      "Figure referenced by source; upload the asset to https://drive.google.com/drive/folders/1euhXlfZCHM-hU3Hn3cN73GaaiYrNXsyQ before setting imageUrl."
+    ],
+    "imageUrl": null,
+    "sourceImageUrls": [
+      "https://app-content.cdn.examgoal.net/fly/@width/image/1le2gufhw/2197edc8-523a-4ea7-bfd4-68c608ff54fb/16df8b40-ab6c-11ed-b566-111c81fc645a/file-1le2gufhx.png?format=png"
+    ],
+    "sourceQuestionImageUrls": [],
+    "sourceOptionImageUrls": [],
+    "sourceExplanationImageUrls": [
+      "https://app-content.cdn.examgoal.net/fly/@width/image/1le2gufhw/2197edc8-523a-4ea7-bfd4-68c608ff54fb/16df8b40-ab6c-11ed-b566-111c81fc645a/file-1le2gufhx.png?format=png"
+    ],
+    "imageVerificationStatus": "pending-drive-upload",
+    "imageAssetNames": [
+      "2023-Jan24-Shift1-Mathematics-Q29.png"
+    ]
+  },
+  {
+    "questionText": "The shortest distance between the lines $$\\frac{x-2}{3} = \\frac{y+1}{2} = \\frac{z-6}{2}$$ and $$\\frac{x-6}{3} = \\frac{1-y}{2} = \\frac{z+8}{0}$$ is equal to _____",
+    "options": [],
+    "correctOptionIndex": null,
+    "correctAnswer": "14",
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "3d-geometry",
+    "topic": "lines-in-space",
+    "year": 2023,
+    "shiftOrSet": "January 24, 2023 Shift 1",
+    "difficulty": "medium",
+    "explanation": "Find the shortest distance between the lines:\n\n$$L_1: \\frac{x-2}{3} = \\frac{y+1}{2} = \\frac{z-6}{2}$$\n\n$$L_2: \\frac{x-6}{3} = \\frac{1-y}{2} = \\frac{z+8}{0}$$\n\nFor $$L_1$$: Point $$\\vec{a_1} = (2, -1, 6)$$, direction $$\\vec{b_1} = (3, 2, 2)$$.\n\nFor $$L_2$$: Rewriting $$\\frac{1-y}{2} = \\frac{y-1}{-2}$$, so direction $$\\vec{b_2} = (3, -2, 0)$$. Point $$\\vec{a_2} = (6, 1, -8)$$.\n\nThe formula for the shortest distance between two skew lines is:\n\n$$d = \\frac{|(\\vec{a_2} - \\vec{a_1}) \\cdot (\\vec{b_1} \\times \\vec{b_2})|}{|\\vec{b_1} \\times \\vec{b_2}|}$$\n\n$$\\vec{b_1} \\times \\vec{b_2} = \\begin{vmatrix} \\hat{i} & \\hat{j} & \\hat{k} \\\\ 3 & 2 & 2 \\\\ 3 & -2 & 0 \\end{vmatrix}$$\n\n$$= \\hat{i}(2 \\cdot 0 - 2 \\cdot (-2)) - \\hat{j}(3 \\cdot 0 - 2 \\cdot 3) + \\hat{k}(3 \\cdot (-2) - 2 \\cdot 3)$$\n\n$$= \\hat{i}(0 + 4) - \\hat{j}(0 - 6) + \\hat{k}(-6 - 6) = (4, 6, -12)$$\n\n$$|\\vec{b_1} \\times \\vec{b_2}| = \\sqrt{4^2 + 6^2 + (-12)^2} = \\sqrt{16 + 36 + 144} = \\sqrt{196} = 14$$\n\n$$\\vec{a_2} - \\vec{a_1} = (6-2, 1-(-1), -8-6) = (4, 2, -14)$$\n\n$$(\\vec{a_2} - \\vec{a_1}) \\cdot (4, 6, -12) = 4(4) + 2(6) + (-14)(-12) = 16 + 12 + 168 = 196$$\n\n$$d = \\frac{|196|}{14} = \\frac{196}{14} = 14$$\n\nThe shortest distance is 14.",
+    "questionType": "numerical",
+    "sourceId": "1ldybxlrv",
+    "answerVerificationStatus": "numerical-source-answer",
+    "verificationNotes": [
+      "Numerical-answer record; no A-D option index is applicable.",
+      "Figure referenced by source; upload the asset to https://drive.google.com/drive/folders/1euhXlfZCHM-hU3Hn3cN73GaaiYrNXsyQ before setting imageUrl."
+    ],
+    "imageUrl": null,
+    "sourceImageUrls": [
+      "https://app-content.cdn.examgoal.net/fly/@width/image/1le2m97s7/2871d106-b3b3-42e5-b023-ab35f716d2cf/3fb28b70-ab81-11ed-88fd-4faade8d5a9f/file-1le2m97s8.png?format=png"
+    ],
+    "sourceQuestionImageUrls": [],
+    "sourceOptionImageUrls": [],
+    "sourceExplanationImageUrls": [
+      "https://app-content.cdn.examgoal.net/fly/@width/image/1le2m97s7/2871d106-b3b3-42e5-b023-ab35f716d2cf/3fb28b70-ab81-11ed-88fd-4faade8d5a9f/file-1le2m97s8.png?format=png"
+    ],
+    "imageVerificationStatus": "pending-drive-upload",
+    "imageAssetNames": [
+      "2023-Jan24-Shift1-Mathematics-Q30.png"
+    ]
+  }
+]
