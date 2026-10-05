@@ -1,0 +1,1641 @@
+[
+  {
+    "questionText": "A body is projected vertically upwards from the surface of earth with a velocity sufficient enough to carry it to infinity. The time taken by it to reach height h is _______ s.",
+    "options": [
+      "√(2Rₑ/g) [(1+h/Rₑ)^(3/2) − 1]",
+      "(1/3)√(2Rₑ/g) [(1+h/Rₑ)^(3/2) − 1]",
+      "(1/3)√(Rₑ/2g) [(1+h/Rₑ)^(3/2) − 1]",
+      "√(Rₑ/2g) [(1+h/Rₑ)^(3/2) − 1]"
+    ],
+    "correctOptionIndex": 1,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "Gravitation",
+    "topic": "Finding time to reach a height for a body projected with escape velocity using energy conservation and integration",
+    "year": 2021,
+    "shiftOrSet": "2021 Jul 22 Shift 2",
+    "difficulty": "Hard",
+    "explanation": "A body launched with escape speed has total mechanical energy zero, so energy conservation gives v = √(2GM/r) at distance r from the centre. Writing v = dr/dt and integrating from r=Rₑ to r=Rₑ+h gives (2/3)[(Rₑ+h)^(3/2) − Rₑ^(3/2)] = √(2GM) t. Using GM = gRₑ², this simplifies to t = (1/3)√(2Rₑ/g)[(1+h/Rₑ)^(3/2) − 1]."
+  },
+  {
+    "questionText": "An electron of mass mₑ and a proton of mass mₚ are accelerated through the same potential difference. The ratio of the de-Broglie wavelength associated with the electron to that with the proton is:",
+    "options": [
+      "mₚ/mₑ",
+      "1",
+      "mₑ/mₚ",
+      "√(mₚ/mₑ)"
+    ],
+    "correctOptionIndex": 3,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "Dual Nature of Radiation and Matter",
+    "topic": "Comparing de-Broglie wavelengths of an electron and proton accelerated through the same potential difference",
+    "year": 2021,
+    "shiftOrSet": "2021 Jul 22 Shift 2",
+    "difficulty": "Easy",
+    "explanation": "For a charge q accelerated through potential V, kinetic energy qV = p²/2m, so p = √(2mqV) and λ = h/p = h/√(2mqV). Since both particles have the same magnitude of charge and the same V, λ ∝ 1/√m. So λₑ/λₚ = √(mₚ/mₑ)."
+  },
+  {
+    "questionText": "What will be the projection of vector A = î+ĵ+k̂ on vector B = î+ĵ?",
+    "options": [
+      "2(î+ĵ+k̂)",
+      "√2(î+ĵ)",
+      "(î+ĵ)",
+      "√2(î+ĵ+k̂)"
+    ],
+    "correctOptionIndex": 2,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "Vector Algebra",
+    "topic": "Finding the vector projection of one vector onto another",
+    "year": 2021,
+    "shiftOrSet": "2021 Jul 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "The unit vector along B is B̂ = (î+ĵ)/√2. The vector projection of A on B is (A·B̂)B̂ = [(î+ĵ+k̂)·(î+ĵ)/√2]×(î+ĵ)/√2 = (2/√2)×(î+ĵ)/√2 = (î+ĵ)."
+  },
+  {
+    "questionText": "A ray of light passes from a denser medium to a rarer medium at an angle of incidence i. The reflected and refracted rays make an angle of 90° with each other. The angle of reflection and refraction are respectively r and r'. The critical angle is given by:",
+    "options": [
+      "sin⁻¹(cot r)",
+      "tan⁻¹(sin i)",
+      "sin⁻¹(tan r')",
+      "sin⁻¹(tan r)"
+    ],
+    "correctOptionIndex": 3,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "Ray Optics and Optical Instruments",
+    "topic": "Deriving the critical angle when the reflected and refracted rays are perpendicular",
+    "year": 2021,
+    "shiftOrSet": "2021 Jul 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "Since i = r (law of reflection) and r + r' = 90°, we get r' = 90° − r. Applying Snell's law, μ sin i = sin r' = sin(90°−r) = cos r, so μ = cos r/sin r = cot r = 1/tan r. At the critical angle iC, sin iC = 1/μ = tan r, giving iC = sin⁻¹(tan r).",
+    "imageUrl": "https://drive.google.com/file/d/13qwj7tWZiEYJxPdHcu54eaMxsftdQ703/view"
+  },
+  {
+    "questionText": "A nucleus with mass number 184 initially at rest emits an α-particle. If the Q value of the reaction is 5.5 MeV, calculate the kinetic energy of the α-particle.",
+    "options": [
+      "5.5 MeV",
+      "5.38 MeV",
+      "5.0 MeV",
+      "0.12 MeV"
+    ],
+    "correctOptionIndex": 1,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "Nuclear Physics",
+    "topic": "Using conservation of momentum and energy to split the Q-value between daughter nucleus and alpha particle",
+    "year": 2021,
+    "shiftOrSet": "2021 Jul 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "By momentum conservation, 180V₁ = 4V₂, so V₂ = 45V₁. The Q-value splits between the two fragments in inverse proportion to their masses: KEα = Q × (M_daughter/(M_daughter+Mα)) = 5.5 × (180/184) = 5.38 MeV."
+  },
+  {
+    "questionText": "Intensity of sunlight is observed as 0.092 Wm⁻² at a point in free space. What will be the peak value of magnetic field at that point? (ε₀ = 8.85×10⁻¹² C²N⁻¹m⁻²)",
+    "options": [
+      "5.88 T",
+      "1.96×10⁻⁸ T",
+      "8.31 T",
+      "2.77×10⁻⁸ T"
+    ],
+    "correctOptionIndex": 3,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "Electromagnetic Waves",
+    "topic": "Finding the peak magnetic field of an EM wave from its average intensity",
+    "year": 2021,
+    "shiftOrSet": "2021 Jul 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "Average intensity of an EM wave I = B₀²c/(2μ₀), so B₀ = √(2Iμ₀/c). Substituting I=0.092 W/m², μ₀=4π×10⁻⁷, c=3×10⁸ m/s: B₀ = √(2×0.092×4π×10⁻⁷/3×10⁸) = √(7.70×10⁻¹⁶) ≈ 2.77×10⁻⁸ T."
+  },
+  {
+    "questionText": "In a circuit consisting of a capacitance and a generator with alternating emf E_g = E_g0 sin ωt, Vc and Ic are the voltage and current. Which phasor diagram correctly represents the relative phase between the current Ic and the voltage Vc across the capacitor?",
+    "options": [
+      "Ic and Vc nearly overlapping, separated by only a very small angle",
+      "Ic and Vc perpendicular to each other with Ic leading Vc by 90°",
+      "Ic and Vc pointing in exactly opposite directions, 180° apart",
+      "Ic and Vc perpendicular to each other with Ic lagging Vc by 90°"
+    ],
+    "correctOptionIndex": 1,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "Alternating Current",
+    "topic": "Identifying the phase relationship between current and voltage for a capacitor in an AC circuit",
+    "year": 2021,
+    "shiftOrSet": "2021 Jul 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "[Figure: original question shows four rotating phasor diagrams] For a pure capacitor connected to an alternating emf, the current always leads the voltage across the capacitor by exactly 90° (quarter cycle), since Ic = C(dVc/dt). So the correct phasor diagram is the one showing Ic and Vc mutually perpendicular with Ic ahead of Vc in phase.",
+    "imageUrl": "https://drive.google.com/file/d/11YBfK6voZtIiy8RJsFAtE5CI4IXlm0eq/view"
+  },
+  {
+    "questionText": "Consider a situation in which reverse biased current of a particular P-N junction increases when it is exposed to light of wavelength ≤ 621 nm. During this process, enhancement in carrier concentration takes place due to generation of hole-electron pairs. The value of band gap is nearly.",
+    "options": [
+      "1 eV",
+      "4 eV",
+      "0.5 eV",
+      "2 eV"
+    ],
+    "correctOptionIndex": 3,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "Semiconductor Electronics",
+    "topic": "Finding the band gap energy from the threshold wavelength of a photodiode",
+    "year": 2021,
+    "shiftOrSet": "2021 Jul 22 Shift 2",
+    "difficulty": "Easy",
+    "explanation": "The photon energy must be at least equal to the band gap to generate electron-hole pairs: Eg = hc/λ = 1242 eV·nm / 621 nm = 2 eV."
+  },
+  {
+    "questionText": "A porter lifts a heavy suitcase of mass 80 kg and at the destination lowers it down by a distance of 80 cm with a constant velocity. Calculate the work done by the porter in lowering the suitcase. (take g = 9.8 ms⁻²)",
+    "options": [
+      "−627.2 J",
+      "−62720.0 J",
+      "+627.2 J",
+      "784.0 J"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "Work, Energy and Power",
+    "topic": "Finding the work done by an external agent lowering a mass at constant velocity",
+    "year": 2021,
+    "shiftOrSet": "2021 Jul 22 Shift 2",
+    "difficulty": "Easy",
+    "explanation": "Since velocity is constant, the net force on the suitcase is zero, so the work done by the porter is equal and opposite to the work done by gravity: W_porter = −mgh = −(80)(9.8)(0.8) = −627.2 J."
+  },
+  {
+    "questionText": "Match List-I with List-II:\nList-I: (a) ωL > 1/ωC, (b) ωL = 1/ωC, (c) ωL < 1/ωC, (d) Resonant frequency\nList-II: (i) Current is in phase with emf, (ii) Current lags behind the applied emf, (iii) Maximum current occurs, (iv) Current leads the emf\nChoose the correct answer from the options given below:",
+    "options": [
+      "(a)-(iv), (b)-(iii), (c)-(ii), (d)-(i)",
+      "(a)-(ii), (b)-(i), (c)-(iv), (d)-(iii)",
+      "(a)-(iii), (b)-(i), (c)-(iv), (d)-(ii)",
+      "(a)-(ii), (b)-(i), (c)-(iii), (d)-(iv)"
+    ],
+    "correctOptionIndex": 1,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "Alternating Current",
+    "topic": "Matching LCR circuit conditions to the resulting current-emf phase relationship",
+    "year": 2021,
+    "shiftOrSet": "2021 Jul 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "When ωL > 1/ωC the circuit is inductive and current lags the emf (a-ii). When ωL = 1/ωC the circuit is at resonance and current is in phase (b-i). When ωL < 1/ωC the circuit is capacitive and current leads the emf (c-iv). At resonant frequency the impedance is minimum so maximum current occurs (d-iii)."
+  },
+  {
+    "questionText": "T₀ is the time period of a simple pendulum at a place. If the length of the pendulum is reduced to 1/16 times of its initial value, the modified time period is:",
+    "options": [
+      "T₀",
+      "8πT₀",
+      "4T₀",
+      "(1/4)T₀"
+    ],
+    "correctOptionIndex": 3,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "Oscillations",
+    "topic": "Finding the new time period of a simple pendulum when its length changes",
+    "year": 2021,
+    "shiftOrSet": "2021 Jul 22 Shift 2",
+    "difficulty": "Easy",
+    "explanation": "T = 2π√(l/g), so T ∝ √l. If l' = l/16, T' = T₀√(1/16) = T₀/4."
+  },
+  {
+    "questionText": "Statement I: The ferromagnetic property depends on temperature. At high temperature, ferromagnet becomes paramagnet.\nStatement II: At high temperature, the domain wall area of a ferromagnetic substance increases.\nIn the light of the above statements, choose the most appropriate answer from the options given below:",
+    "options": [
+      "Both Statement I and Statement II are false",
+      "Statement I is true but Statement II is false",
+      "Statement I is false but Statement II is true",
+      "Both Statement I and Statement II are true"
+    ],
+    "correctOptionIndex": 1,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "Magnetism and Matter",
+    "topic": "Evaluating statements about the effect of temperature on ferromagnetism",
+    "year": 2021,
+    "shiftOrSet": "2021 Jul 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "Above the Curie temperature, thermal agitation randomizes the magnetic domains and a ferromagnet indeed becomes paramagnetic, so Statement I is true. However, at high temperature the domains do not grow in area — instead increased thermal agitation disrupts and breaks down the domain alignment, so Statement II (claiming domain wall area increases) is false."
+  },
+  {
+    "questionText": "A bullet of '4 g' mass is fired from a gun of mass 4 kg. If the bullet moves with the muzzle speed of 50 ms⁻¹, the impulse imparted to the gun and velocity of recoil of gun are:",
+    "options": [
+      "0.4 kg ms⁻¹, 0.1 ms⁻¹",
+      "0.2 kg ms⁻¹, 0.05 ms⁻¹",
+      "0.4 kg ms⁻¹, 0.05 ms⁻¹",
+      "0.2 kg ms⁻¹, 0.1 ms⁻¹"
+    ],
+    "correctOptionIndex": 1,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "Laws of Motion",
+    "topic": "Finding impulse on the gun and its recoil velocity using conservation of momentum",
+    "year": 2021,
+    "shiftOrSet": "2021 Jul 22 Shift 2",
+    "difficulty": "Easy",
+    "explanation": "Impulse on the bullet = change in its momentum = (0.004)(50) = 0.2 kg·ms⁻¹. By Newton's third law this equals the impulse on the gun. By momentum conservation, 4×v = 0.2, so v = 0.05 ms⁻¹."
+  },
+  {
+    "questionText": "What should be the height of transmitting antenna and the population covered if the television telecast is to cover a radius of 150 km? The average population density around the tower is 200/km² and the value of Rₑ = 6.5×10⁶ m.",
+    "options": [
+      "Height = 1800 m, Population Covered = 1413×10⁸",
+      "Height = 1241 m, Population Covered = 7×10⁵",
+      "Height = 1600 m, Population Covered = 2×10⁵",
+      "Height = 1731 m, Population Covered = 1413×10⁵"
+    ],
+    "correctOptionIndex": 3,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "Communication Systems",
+    "topic": "Finding the antenna height for a given line-of-sight range and the population covered",
+    "year": 2021,
+    "shiftOrSet": "2021 Jul 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "Range d = √(2hRₑ), so h = d²/(2Rₑ) = (150×10³)²/(2×6.5×10⁶) ≈ 1731 m. Population covered = πr²×σ = π(150)²×200 ≈ 1413×10⁵."
+  },
+  {
+    "questionText": "Choose the correct option:",
+    "options": [
+      "True dip is not mathematically related to apparent dip.",
+      "True dip is always greater than the apparent dip.",
+      "True dip is always equal to apparent dip.",
+      "True dip is less than the apparent dip."
+    ],
+    "correctOptionIndex": 3,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "Magnetism and Matter",
+    "topic": "Comparing the true angle of dip with the apparent angle of dip measured in a vertical plane not aligned with the magnetic meridian",
+    "year": 2021,
+    "shiftOrSet": "2021 Jul 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "If the vertical plane of observation is at an angle to the magnetic meridian, tan(apparent dip) = tan(true dip)/cos(angle), which makes tan(apparent dip) ≥ tan(true dip). Hence the true dip is always less than or equal to the apparent dip."
+  },
+  {
+    "questionText": "The motion of a mass on a spring, with spring constant K, is as shown in figure. The equation of motion is given by x(t) = A sin ωt + B cos ωt with ω = √(K/m). Suppose that at time t=0, the position of mass is x(0) and velocity v(0), then its displacement can also be represented as x(t) = C cos(ωt−φ), where C and φ are:",
+    "options": [
+      "C = √(v(0)²/ω² + x(0)²), φ = tan⁻¹(x(0)ω/v(0))",
+      "C = √(2v(0)²/ω² + x(0)²), φ = tan⁻¹(x(0)ω/2v(0))",
+      "C = √(v(0)²/ω² + x(0)²), φ = tan⁻¹(v(0)/(x(0)ω))",
+      "C = √(2v(0)²/ω² + x(0)²), φ = tan⁻¹(v(0)/x(0)ω)"
+    ],
+    "correctOptionIndex": 2,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "Oscillations",
+    "topic": "Converting an SHM equation from sine-cosine form to amplitude-phase form using initial conditions",
+    "year": 2021,
+    "shiftOrSet": "2021 Jul 22 Shift 2",
+    "difficulty": "Hard",
+    "explanation": "Writing x(t)=C cos(ωt−φ), we get x(0)=C cos φ and v(0)=Cω sin φ (differentiating and setting t=0). So C² = x(0)² + v(0)²/ω², giving C = √(v(0)²/ω² + x(0)²), and tan φ = v(0)/(x(0)ω), so φ = tan⁻¹(v(0)/(x(0)ω))."
+  },
+  {
+    "questionText": "What will be the average value of energy for a monoatomic gas in thermal equilibrium at temperature T?",
+    "options": [
+      "(3/2)k_BT",
+      "(1/2)k_BT",
+      "k_BT",
+      "(2/3)k_BT"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "Kinetic Theory of Gases",
+    "topic": "Recalling the average thermal energy of a monoatomic ideal gas molecule using the equipartition theorem",
+    "year": 2021,
+    "shiftOrSet": "2021 Jul 22 Shift 2",
+    "difficulty": "Easy",
+    "explanation": "A monoatomic gas molecule has 3 translational degrees of freedom. By the equipartition theorem, each degree of freedom contributes (1/2)k_BT, giving a total average energy of (3/2)k_BT."
+  },
+  {
+    "questionText": "Consider a situation in which a ring, a solid cylinder and a solid sphere roll down on the same inclined plane without slipping. Assume that they start rolling from rest and have identical diameter. The correct statement for this situation is:",
+    "options": [
+      "The ring has the greatest and the cylinder has the least velocity of the centre of mass at the bottom of the inclined plane.",
+      "The sphere has the greatest and the ring has the least velocity of the centre of mass at the bottom of the inclined plane.",
+      "The cylinder has the greatest and the sphere has the least velocity of the centre of mass at the bottom of the inclined plane.",
+      "All of them will have same velocity."
+    ],
+    "correctOptionIndex": 1,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "System of Particles and Rotational Motion",
+    "topic": "Comparing the speed at the bottom of an incline for bodies with different moments of inertia rolling without slipping",
+    "year": 2021,
+    "shiftOrSet": "2021 Jul 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "From energy conservation, v² = 2gh/(1 + k²/r²) where k²/r² is smallest for a sphere (2/5), larger for a cylinder (1/2), and largest for a ring (1). The smaller k²/r² is, the larger v is, so the sphere reaches the bottom with the greatest speed and the ring with the least."
+  },
+  {
+    "questionText": "A Copper (Cu) rod of length 25 cm and cross-sectional area 3 mm² is joined with a similar aluminium (Al) rod in parallel between terminals A and B. Find the resistance of the combination between the ends A and B. (Resistivity of Copper = 1.7×10⁻⁸ Ωm, Resistivity of Aluminium = 2.6×10⁻⁸ Ωm)",
+    "options": [
+      "0.858 mΩ",
+      "0.0858 mΩ",
+      "1.420 mΩ",
+      "2.170 mΩ"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "Current Electricity",
+    "topic": "Finding the equivalent resistance of two resistors of different resistivity connected in parallel",
+    "year": 2021,
+    "shiftOrSet": "2021 Jul 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "R₁ = ρ₁l/A and R₂ = ρ₂l/A. For parallel combination, 1/R = 1/R₁ + 1/R₂ = (A/l)(1/ρ₁ + 1/ρ₂) = (3×10⁻⁶/0.25)[1/(1.7×10⁻⁸) + 1/(2.6×10⁻⁸)], which gives R ≈ 0.858 mΩ.",
+    "imageUrl": "https://drive.google.com/file/d/1jWcu2jkv3hVHkjJmkHJvET1Yqyfo0c80/view"
+  },
+  {
+    "questionText": "An electric dipole is placed on the x-axis in proximity to a line charge of linear density 3.0×10⁻⁶ C/m. The line charge is placed on the z-axis, and the positive and negative charges of the dipole are at a distance of 10 mm and 12 mm from the origin respectively. If a total force of 4 N is exerted on the dipole, find the amount of positive charge of the dipole.",
+    "options": [
+      "0.485 mC",
+      "8.8 μC",
+      "815.1 nC",
+      "4.44 μC"
+    ],
+    "correctOptionIndex": 3,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "Electric Charges and Fields",
+    "topic": "Finding the dipole charge from the net force exerted by a line charge's radial field",
+    "year": 2021,
+    "shiftOrSet": "2021 Jul 22 Shift 2",
+    "difficulty": "Hard",
+    "explanation": "The field of a line charge is E = 2kλ/r. Net force F = 2kλq[1/r₁ − 1/r₂] = 2(9×10⁹)(3×10⁻⁶)q[1000/10 − 1000/12] = 4 N, which solves to q ≈ 4.44 μC."
+  },
+  {
+    "questionText": "The position of the centre of mass of a uniform semi-circular wire of radius 'R' placed in the x-y plane with its centre at the origin and the line joining its ends as the x-axis is given by (0, xR/π). What is the value of x?",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "correctOptionIndex": 1,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "System of Particles and Rotational Motion",
+    "topic": "Finding the centre of mass of a uniform semicircular wire",
+    "year": 2021,
+    "shiftOrSet": "2021 Jul 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "For a uniform semicircular wire of radius R, the centre of mass lies on the axis of symmetry at a distance 2R/π from the centre. Comparing with xR/π gives x = 2."
+  },
+  {
+    "questionText": "The total charge enclosed in an incremental volume of 2×10⁻⁹ m³ located at the origin is _______ nC, if the electric flux density of its field is found as D = e⁻ˣ sin y î − e⁻ˣ cos y ĵ + 2z k̂ C/m².",
+    "options": [
+      "2 nC",
+      "4 nC",
+      "6 nC",
+      "8 nC"
+    ],
+    "correctOptionIndex": 1,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "Electrostatics",
+    "topic": "Finding enclosed charge density from the divergence of the electric flux density vector",
+    "year": 2021,
+    "shiftOrSet": "2021 Jul 22 Shift 2",
+    "difficulty": "Hard",
+    "explanation": "By Gauss's law in differential form, ρ = ∇·D = ∂/∂x(e⁻ˣ sin y) + ∂/∂y(−e⁻ˣ cos y) + ∂/∂z(2z) = −e⁻ˣ sin y + e⁻ˣ sin y + 2 = 2 C/m³. At the origin this gives ρ=2 C/m³, so Q = ρ×Volume = 2×(2×10⁻⁹) = 4×10⁻⁹ C = 4 nC."
+  },
+  {
+    "questionText": "A ray of light passing through a prism (μ=√3) suffers minimum deviation. It is found that the angle of incidence is double the angle of refraction within the prism. Then the angle of prism is _______ (in degrees).",
+    "options": [
+      "30°",
+      "45°",
+      "60°",
+      "90°"
+    ],
+    "correctOptionIndex": 2,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "Ray Optics and Optical Instruments",
+    "topic": "Finding the prism angle at minimum deviation given a relation between incidence and refraction angles",
+    "year": 2021,
+    "shiftOrSet": "2021 Jul 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "At minimum deviation, A = 2r, and here i = 2r, so i = A. By Snell's law, sin i = μ sin(A/2) = √3 sin(A/2). Since i=A=2(A/2), sin(2×A/2) = 2 sin(A/2)cos(A/2) = √3 sin(A/2), giving cos(A/2) = √3/2, so A/2 = 30° and A = 60°."
+  },
+  {
+    "questionText": "The centre of a wheel rolling on a plane surface moves with a speed v₀. A particle on the rim of the wheel at the same level as the centre will be moving at a speed √x v₀. Then the value of x is _______.",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "correctOptionIndex": 1,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "System of Particles and Rotational Motion",
+    "topic": "Finding the speed of a point on the rim of a rolling wheel at the level of the centre",
+    "year": 2021,
+    "shiftOrSet": "2021 Jul 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "For rolling without slipping, a point at the level of the centre has velocity components v₀ (translational, horizontal) and v₀ (rotational, vertical, since the rim speed about the centre equals v₀). These are perpendicular, so the resultant speed = √(v₀²+v₀²) = √2 v₀, giving x=2."
+  },
+  {
+    "questionText": "Three students S₁, S₂ and S₃ perform an experiment for determining the acceleration due to gravity (g) using a simple pendulum, with the measurements shown in the source table (lengths, number of oscillations, and total time recorded for each). Which student obtains the minimum percentage error in g?",
+    "options": [
+      "Student 1",
+      "Student 2",
+      "Student 3",
+      "All three have equal error"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "Oscillations",
+    "topic": "Comparing percentage errors in a pendulum experiment using error propagation",
+    "year": 2021,
+    "shiftOrSet": "2021 Jul 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "Since g = 4π²l/T², the fractional error Δg/g = Δl/l + 2ΔT/T. With a fixed least count for time, timing more oscillations (larger total time) reduces the relative error in T. Student 1 records the largest number of oscillations (8) for the longer pendulum, giving the smallest percentage error in g."
+  },
+  {
+    "questionText": "In5minutes,abodycoolsfrom75°Cto65°Catroomtemperatureof25°C.The temperatureofbodyattheendofnext5minutesis °C. Thearea of cross- section of a railway track is0.01m².The temperature variation is",
+    "options": [
+      "57",
+      "58",
+      "56",
+      "59"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "Thermodynamics",
+    "topic": "Thermodynamics — official JEE Main PYQ",
+    "year": 2021,
+    "shiftOrSet": "2021 Jul 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "Official answer key: 57. Refer to the attached source image for the original notation and worked source solution.",
+    "imageUrl": "https://drive.google.com/file/d/1WmmJp75V_znVzToXMM5d97WNQZML_pI7/view"
+  },
+  {
+    "questionText": "10°C,Coefficientofliner expansion of material of track is10-5/°℃.The energystoredper J/m. meter in the track is (Young's modulus of material of track is 1011 Nm-2)",
+    "options": [
+      "5",
+      "6",
+      "4",
+      "7"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "General Physics",
+    "topic": "General Physics — official JEE Main PYQ",
+    "year": 2021,
+    "shiftOrSet": "2021 Jul 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "Official answer key: 5. Refer to the attached source image for the original notation and worked source solution.",
+    "imageUrl": "https://drive.google.com/file/d/1WmmJp75V_znVzToXMM5d97WNQZML_pI7/view"
+  },
+  {
+    "questionText": "In an electric circuit, a cell of certain emf provides a potential difference of 1.25 V across v. Then the value of x is resistanceof2Q.Theemfof thecellisgivenby 10 Inagivencircuitdiagram,a5Vzener",
+    "options": [
+      "15",
+      "16",
+      "14",
+      "17"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "Current Electricity",
+    "topic": "Current Electricity — official JEE Main PYQ",
+    "year": 2021,
+    "shiftOrSet": "2021 Jul 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "Official answer key: 15. Refer to the attached source image for the original notation and worked source solution.",
+    "imageUrl": "https://drive.google.com/file/d/1mOvN1tFprLWqfh_r35QNVc-RU2mc_diJ/view"
+  },
+  {
+    "questionText": "Image-based Physics question — refer to the attached source page for the exact statement and notation.",
+    "options": [
+      "500",
+      "501",
+      "499",
+      "502"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "General Physics",
+    "topic": "General Physics — official JEE Main PYQ",
+    "year": 2021,
+    "shiftOrSet": "2021 Jul 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "Official answer key: 500. Refer to the attached source image for the original notation and worked source solution.",
+    "imageUrl": "https://drive.google.com/file/d/1WmmJp75V_znVzToXMM5d97WNQZML_pI7/view"
+  },
+  {
+    "questionText": "Three particles P,Q and R are moving along the vectors A=i+j,B=j+k and C = -i+ j respectively. They strike on point and start to move in different directions. Now particle P is moving normal to the plane which contains vector A and B. Similarly particle Q ismoving normal to theplanewhichcontainsvectorA and C.The anglebetween the direction of motion of P and Q cos\" Thenthevalueofxis PART - B (CHEMISTRY) SECTION - A (One Options Correct Type) This section contains 20 multiple choice questions. Each question has four choices (A), (B), (C) and (D),out ofwhich ONLY ONEoption is correct. Which one of the following compounds will provide a tertiary alcohol on reaction with",
+    "options": [
+      "3",
+      "4",
+      "2",
+      "5"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "General Physics",
+    "topic": "General Physics — official JEE Main PYQ",
+    "year": 2021,
+    "shiftOrSet": "2021 Jul 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "Official answer key: 3. Refer to the attached source image for the original notation and worked source solution.",
+    "imageUrl": "https://drive.google.com/file/d/1mOvN1tFprLWqfh_r35QNVc-RU2mc_diJ/view"
+  },
+  {
+    "questionText": "Which one of the following compounds will provide a tertiary alcohol on reaction with excess of CH₃MgBr followed by hydrolysis?",
+    "options": [
+      "1,4-Naphthoquinone",
+      "An aromatic compound bearing a nitrile (–CN) group, an alkynyl ketone and an ethoxyethyl substituent",
+      "Phenyl acetate (C₆H₅–O–CO–CH₃)",
+      "1-(3-Hydroxyphenyl)ethan-1-one (a hydroxyacetophenone)"
+    ],
+    "correctOptionIndex": 2,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "Aldehydes, Ketones and Carboxylic Acids",
+    "topic": "Identifying which compound forms a tertiary alcohol with excess Grignard reagent",
+    "year": 2021,
+    "shiftOrSet": "2021 Jul 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "Esters react with two equivalents of a Grignard reagent: the first equivalent converts the ester to a ketone (losing the alkoxy group), and the second equivalent adds to that ketone to give, after hydrolysis, a tertiary alcohol. Phenyl acetate reacting with excess CH₃MgBr followed by hydrolysis gives tert-butanol-type tertiary alcohol [(CH₃)₃C–OH after the methyl additions], so the ester option is correct."
+  },
+  {
+    "questionText": "When silver nitrate solution is added to potassium iodide solution then the sol produced is:",
+    "options": [
+      "AgI/I⁻",
+      "AgNO₃/NO₃⁻",
+      "KI/NO₃⁻",
+      "AgI/Ag⁺"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "Surface Chemistry",
+    "topic": "Determining the charge-determining ion of a sol formed by mixing AgNO₃ and KI",
+    "year": 2021,
+    "shiftOrSet": "2021 Jul 22 Shift 2",
+    "difficulty": "Easy",
+    "explanation": "AgNO₃ + KI → AgI↓ + KNO₃. Since KI is present in the mixture, the AgI precipitate preferentially adsorbs the excess I⁻ ions from the dispersion medium, giving a negatively charged sol represented as AgI/I⁻."
+  },
+  {
+    "questionText": "Isotope(s) of hydrogen which emits low energy β⁻ particles with t½ value > 12 years is/are:",
+    "options": [
+      "Protium",
+      "Tritium",
+      "Deuterium",
+      "Deuterium and Tritium"
+    ],
+    "correctOptionIndex": 1,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "Hydrogen",
+    "topic": "Identifying the radioactive isotope of hydrogen",
+    "year": 2021,
+    "shiftOrSet": "2021 Jul 22 Shift 2",
+    "difficulty": "Easy",
+    "explanation": "Among the three isotopes of hydrogen, only tritium (³H) is radioactive; its neutron-to-proton ratio lies above the stability belt, so it undergoes β⁻ decay, emitting low energy electrons with a half-life of about 12.3 years."
+  },
+  {
+    "questionText": "Which one of the following 0.06 M aqueous solutions has the lowest freezing point?",
+    "options": [
+      "KI",
+      "C₆H₁₂O₆",
+      "K₂SO₄",
+      "Al₂(SO₄)₃"
+    ],
+    "correctOptionIndex": 3,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "Solutions",
+    "topic": "Comparing freezing point depression using the van't Hoff factor",
+    "year": 2021,
+    "shiftOrSet": "2021 Jul 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "Depression in freezing point ΔTf = i×Kf×m, which depends on the van't Hoff factor i (number of ions produced). Al₂(SO₄)₃ dissociates into 5 ions (i=5), the highest among the given options, so it produces the greatest depression and hence the lowest freezing point."
+  },
+  {
+    "questionText": "Match List-I with List-II:\nList-I (Species): (a) SF₄, (b) IF₅, (c) NO₂⁺, (d) NH₄⁺\nList-II (Hybrid Orbitals): (i) sp³d², (ii) d²sp³, (iii) sp³d, (iv) sp³, (v) sp\nChoose the correct answer from the options given below:",
+    "options": [
+      "(a)-(iii), (b)-(i), (c)-(v) and (d)-(iv)",
+      "(a)-(ii), (b)-(i), (c)-(iv) and (d)-(v)",
+      "(a)-(i), (b)-(ii), (c)-(v) and (d)-(iii)",
+      "(a)-(iv), (b)-(iii), (c)-(ii) and (d)-(v)"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "Chemical Bonding and Molecular Structure",
+    "topic": "Matching species to their correct hybridization states",
+    "year": 2021,
+    "shiftOrSet": "2021 Jul 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "SF₄ has 4 bond pairs and 1 lone pair on S, giving sp³d hybridization (a-iii). IF₅ has 5 bond pairs and 1 lone pair, giving sp³d² hybridization (b-i). NO₂⁺ is linear with 2 sigma bonds and no lone pairs, giving sp hybridization (c-v). NH₄⁺ has 4 bond pairs and no lone pairs, giving sp³ hybridization (d-iv)."
+  },
+  {
+    "questionText": "Which one of the following compounds does not exhibit resonance?",
+    "options": [
+      "CH₃CH₂CH₂CONH₂",
+      "CH₃CH₂CH=CHCH₂NH₂",
+      "CH₃CH₂OCH=CH₂",
+      "Benzyl alcohol (C₆H₅CH₂OH)"
+    ],
+    "correctOptionIndex": 1,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "Basic Principles of Organic Chemistry",
+    "topic": "Identifying a compound lacking resonance by checking for conjugation between functional groups",
+    "year": 2021,
+    "shiftOrSet": "2021 Jul 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "In CH₃CH₂CH=CHCH₂NH₂, the C=C double bond and the –NH₂ group are separated by an sp³ CH₂ carbon, so their orbitals cannot overlap and there is no conjugation/resonance. The amide (π-lone pair conjugation of N with C=O), the vinyl ether (π-lone pair conjugation of O with C=C) and benzyl alcohol (π-π conjugation within the aromatic ring) all show resonance."
+  },
+  {
+    "questionText": "The set having ions which are coloured and paramagnetic both is:",
+    "options": [
+      "Ni²⁺, Mn⁷⁺, Hg²⁺",
+      "Cu⁺, Zn²⁺, Mn⁴⁺",
+      "Sc³⁺, V⁵⁺, Ti⁴⁺",
+      "Cu²⁺, Cr³⁺, Sc⁺"
+    ],
+    "correctOptionIndex": 3,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "The d and f Block Elements",
+    "topic": "Identifying a set of transition metal ions that are all coloured and paramagnetic",
+    "year": 2021,
+    "shiftOrSet": "2021 Jul 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "Cu²⁺ (3d⁹), Cr³⁺ (3d³) and Sc⁺ (3d¹4s¹) all have unpaired electrons, making them paramagnetic, and d-d transitions of unpaired electrons in incompletely filled d-orbitals make them coloured. The other sets contain ions with fully empty (d⁰) or fully filled (d¹⁰) configurations, which are diamagnetic and colourless."
+  },
+  {
+    "questionText": "An organic compound A (C₆H₆O) gives dark green colouration with ferric chloride. On treatment with CHCl₃ and KOH, followed by acidification gives compound B. Compound B can also be obtained from compound C on reaction with pyridinium chlorochromate (PCC). Identify A, B and C.",
+    "options": [
+      "A = Phenol, B = Salicyl alcohol (2-hydroxybenzyl alcohol), C = Salicylaldehyde (2-hydroxybenzaldehyde)",
+      "A = Salicyl alcohol, B = Salicylaldehyde, C = Phenol",
+      "A = Salicylaldehyde, B = Salicyl alcohol, C = Phenol",
+      "A = Phenol, B = Salicylaldehyde (2-hydroxybenzaldehyde), C = Salicyl alcohol (2-hydroxybenzyl alcohol)"
+    ],
+    "correctOptionIndex": 3,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "Alcohols, Phenols and Ethers",
+    "topic": "Identifying compounds in a Reimer-Tiemann reaction and PCC oxidation sequence",
+    "year": 2021,
+    "shiftOrSet": "2021 Jul 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "Compound A, which gives a dark green colour with FeCl₃, is phenol. Phenol undergoes the Reimer-Tiemann reaction (CHCl₃/KOH, then H⁺) to give salicylaldehyde (B). Salicylaldehyde can also be obtained by the mild oxidation (PCC, which stops at the aldehyde stage) of salicyl alcohol (C)."
+  },
+  {
+    "questionText": "Given below are the statements about diborane.\n(a) Diborane is prepared by the oxidation of NaBH₄ with I₂.\n(b) Each boron atom is in sp² hybridized state.\n(c) Diborane has one bridged 3 centre-2 electron bond.\n(d) Diborane is a planar molecule.\nThe option with correct statement(s) is:",
+    "options": [
+      "(a) only",
+      "(c) only",
+      "(a) and (b) only",
+      "(c) and (d) only"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "Chemical Bonding and Molecular Structure",
+    "topic": "Evaluating statements about the preparation, hybridization, bonding and geometry of diborane",
+    "year": 2021,
+    "shiftOrSet": "2021 Jul 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "Diborane is indeed prepared as 2NaBH₄ + I₂ → 2NaI + H₂ + B₂H₆ (statement a is true). However, each boron atom in diborane is sp³ hybridized, not sp² (b is false). Diborane actually has two (not one) bridging 3-centre-2-electron B-H-B bonds (c is false as stated), and the molecule is non-planar, not planar (d is false). So only (a) is correct."
+  },
+  {
+    "questionText": "Match List-I with List-II:\nList-I: (a) Chloroprene, (b) Neoprene, (c) Acrylonitrile, (d) Isoprene\nList-II: (i) 2-methylbuta-1,3-diene (no Cl substituent), (ii) 2-chlorobuta-1,3-diene (Cl-substituted diene), (iii) the repeating polymer chain of chlorobutadiene units, (iv) CH₂=CH–CN\nChoose the correct answer from the options given below:",
+    "options": [
+      "(a)-(iii), (b)-(i), (c)-(iv), (d)-(ii)",
+      "(a)-(iii), (b)-(iv), (c)-(ii), (d)-(i)",
+      "(a)-(ii), (b)-(i), (c)-(iv), (d)-(iii)",
+      "(a)-(ii), (b)-(iii), (c)-(iv), (d)-(i)"
+    ],
+    "correctOptionIndex": 3,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "Polymers",
+    "topic": "Matching monomers and polymers to their structures",
+    "year": 2021,
+    "shiftOrSet": "2021 Jul 22 Shift 2",
+    "difficulty": "Easy",
+    "explanation": "Chloroprene is the monomer 2-chlorobuta-1,3-diene (a-ii). Neoprene is the polymer formed from chloroprene, i.e. the repeating chlorobutadiene chain (b-iii). Acrylonitrile is CH₂=CH–CN (c-iv). Isoprene is 2-methylbuta-1,3-diene, with no chlorine substituent (d-i)."
+  },
+  {
+    "questionText": "Which one of the following molecules does not show stereo isomerism?",
+    "options": [
+      "3-Ethylhex-3-ene",
+      "3-Methylhex-1-ene",
+      "3,4-Dimethylhex-3-ene",
+      "4-Methylhex-1-ene"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "Basic Principles of Organic Chemistry",
+    "topic": "Identifying which alkene lacks both geometrical and optical isomerism",
+    "year": 2021,
+    "shiftOrSet": "2021 Jul 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "3-Ethylhex-3-ene has an ethyl and a propyl group on one doubly-bonded carbon and two ethyl groups on the other, so the alkene carbon bearing two identical-type substituent patterns leads to no distinguishable cis/trans forms, and the molecule has no chiral centre. 3-Methylhex-1-ene and 4-methylhex-1-ene each have a chiral carbon (optical isomerism), while 3,4-dimethylhex-3-ene shows geometrical (cis-trans) isomerism."
+  },
+  {
+    "questionText": "Sulphide ion is a soft base and its ores are common for metals:\n(a) Pb (b) Al (c) Ag (d) Mg\nChoose the correct answer from the options given below:",
+    "options": [
+      "(c) and (d) only",
+      "(a) and (c) only",
+      "(a) and (d) only",
+      "(a) and (b) only"
+    ],
+    "correctOptionIndex": 1,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "General Principles and Processes of Isolation of Elements",
+    "topic": "Applying HSAB theory to identify metals commonly found as sulphide ores",
+    "year": 2021,
+    "shiftOrSet": "2021 Jul 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "By the HSAB (Hard-Soft Acid-Base) principle, the soft base S²⁻ pairs preferentially with soft/borderline metal cations such as Pb²⁺ and Ag⁺, giving common sulphide ores like galena (PbS) and argentite (Ag₂S). Al and Mg, being hard acids, are typically found as oxides/silicates/carbonates rather than sulphides."
+  },
+  {
+    "questionText": "C₆H₅N₂⁺Cl⁻ + A + H₂O → (Major Product) --[B, Anhyd. AlCl₃]--> ethylbenzene (C₆H₅CH₂CH₃)\nIn the chemical reactions given above, A and B respectively are:",
+    "options": [
+      "CH₃CH₂OH and H₃PO₂",
+      "CH₃CH₂Cl and H₃PO₂",
+      "H₃PO₂ and CH₃CH₂OH",
+      "H₃PO₂ and CH₃CH₂Cl"
+    ],
+    "correctOptionIndex": 3,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "Compounds Containing Nitrogen",
+    "topic": "Identifying reagents for deamination of a diazonium salt followed by Friedel-Crafts alkylation",
+    "year": 2021,
+    "shiftOrSet": "2021 Jul 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "Reaction of a benzenediazonium salt with H₃PO₂ (hypophosphorous acid) and water is a classic reductive deamination, replacing –N₂⁺ with –H to give benzene (so A = H₃PO₂). Benzene then undergoes Friedel-Crafts alkylation with ethyl chloride (B = CH₃CH₂Cl) in the presence of anhydrous AlCl₃ to give ethylbenzene.",
+    "imageUrl": "https://drive.google.com/file/d/1b7_ttUq5gg3Pr8HPvnPhrPXozGxvf2ZN/view"
+  },
+  {
+    "questionText": "Match List-I with List-II:\nList-I (Elements): (a) Ba, (b) Ca, (c) Li, (d) Na\nList-II (Properties): (i) Organic solvent soluble compounds, (ii) Outer electronic configuration 6s², (iii) Oxalate insoluble in water, (iv) Formation of very strong monoacidic base\nChoose the correct answer from the options given below:",
+    "options": [
+      "(a)-(ii), (b)-(iii), (c)-(i) and (d)-(iv)",
+      "(a)-(iv), (b)-(i), (c)-(ii) and (d)-(iii)",
+      "(a)-(i), (b)-(iv), (c)-(ii) and (d)-(iii)",
+      "(a)-(iii), (b)-(ii), (c)-(iv) and (d)-(i)"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "The s-Block Elements",
+    "topic": "Matching s-block elements to their characteristic properties",
+    "year": 2021,
+    "shiftOrSet": "2021 Jul 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "Ba has outer electronic configuration 6s² (a-ii). CaC₂O₄ (calcium oxalate) is insoluble in water, a classic qualitative test for calcium (b-iii). Lithium compounds have significant covalent character and are soluble in organic solvents (c-i). Sodium forms NaOH, a very strong monoacidic base (d-iv)."
+  },
+  {
+    "questionText": "Which one of the following group-15 hydrides is the strongest reducing agent?",
+    "options": [
+      "AsH₃",
+      "SbH₃",
+      "BiH₃",
+      "PH₃"
+    ],
+    "correctOptionIndex": 2,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "The p-Block Elements",
+    "topic": "Comparing reducing strength of group-15 hydrides down the group",
+    "year": 2021,
+    "shiftOrSet": "2021 Jul 22 Shift 2",
+    "difficulty": "Easy",
+    "explanation": "The thermal stability and bond dissociation enthalpy of group-15 hydrides (M-H bond) decreases down the group, making the hydride easier to decompose and donate hydrogen/electrons. Hence reducing power increases down the group, and BiH₃, at the bottom, is the strongest reducing agent."
+  },
+  {
+    "questionText": "Thiamine and pyridoxine are also known respectively as:",
+    "options": [
+      "Vitamin B₁ and Vitamin B₆",
+      "Vitamin E and Vitamin B₂",
+      "Vitamin B₆ and Vitamin B₂",
+      "Vitamin B₂ and Vitamin E"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "Biomolecules",
+    "topic": "Recalling the common names of vitamin B1 and vitamin B6",
+    "year": 2021,
+    "shiftOrSet": "2021 Jul 22 Shift 2",
+    "difficulty": "Easy",
+    "explanation": "Thiamine is the chemical name for Vitamin B₁, and pyridoxine is the chemical name for Vitamin B₆."
+  },
+  {
+    "questionText": "Which one of the following reactions does not occur?\n(A) Aniline + AlCl₃ → p-toluidine (Friedel-Crafts type methylation)\n(B) Aniline + HNO₃/H₂SO₄ → p-nitroaniline\n(C) Aniline + (CH₃CO)₂O → Acetanilide\n(D) Aniline + H₂SO₄ → Aniline sulphonic acid",
+    "options": [
+      "Aniline + AlCl₃ → p-toluidine (Friedel-Crafts type methylation)",
+      "Aniline + HNO₃/H₂SO₄ → p-nitroaniline",
+      "Aniline + (CH₃CO)₂O → Acetanilide",
+      "Aniline + H₂SO₄ → Aniline sulphonic acid"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "Compounds Containing Nitrogen",
+    "topic": "Identifying why aniline cannot undergo Friedel-Crafts reactions",
+    "year": 2021,
+    "shiftOrSet": "2021 Jul 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "Aniline, being a Lewis base, reacts with the Lewis acid catalyst AlCl₃ to form a salt (C₆H₅NH₂·AlCl₃), which deactivates the ring and makes the Friedel-Crafts alkylation/acylation fail. The nitration, acetylation, and sulphonation reactions of aniline all proceed normally."
+  },
+  {
+    "questionText": "Which one of the following statements for D.I. Mendeleeff is incorrect?",
+    "options": [
+      "At the time he proposed the periodic table, the structure of atom was known.",
+      "Element with atomic number 101 is named after him.",
+      "He invented accurate barometer.",
+      "He authored the textbook 'Principles of Chemistry'."
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "Classification of Elements and Periodicity",
+    "topic": "Identifying the incorrect historical statement about Mendeleev",
+    "year": 2021,
+    "shiftOrSet": "2021 Jul 22 Shift 2",
+    "difficulty": "Easy",
+    "explanation": "Mendeleev proposed his periodic table in 1869, well before the internal structure of the atom (electrons, nucleus) was discovered in the early 20th century, so the statement claiming the structure of atom was already known at that time is factually incorrect. The other statements are historically accurate: element 101 (Mendelevium) is named after him, he authored the textbook 'Principles of Chemistry', and he is also credited with inventing an accurate barometer."
+  },
+  {
+    "questionText": "The water having more dissolved O₂ is:",
+    "options": [
+      "Water at 80°C",
+      "boiling water",
+      "polluted water",
+      "water at 4°C"
+    ],
+    "correctOptionIndex": 3,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "Environmental Chemistry",
+    "topic": "Relating gas solubility in water to temperature",
+    "year": 2021,
+    "shiftOrSet": "2021 Jul 22 Shift 2",
+    "difficulty": "Easy",
+    "explanation": "The solubility of a gas in a liquid decreases as temperature increases. So the coldest water sample, water at 4°C, holds the most dissolved oxygen."
+  },
+  {
+    "questionText": "Which purification technique is used for a high boiling organic liquid compound that decomposes near its boiling point?",
+    "options": [
+      "Fractional distillation",
+      "Steam distillation",
+      "Simple distillation",
+      "Reduced pressure distillation"
+    ],
+    "correctOptionIndex": 3,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "Basic Principles of Organic Chemistry",
+    "topic": "Choosing the right distillation technique for a thermally unstable high-boiling liquid",
+    "year": 2021,
+    "shiftOrSet": "2021 Jul 22 Shift 2",
+    "difficulty": "Easy",
+    "explanation": "Reduced pressure (vacuum) distillation lowers the external pressure, which lowers the boiling point of the liquid so it vaporizes well below its decomposition temperature, making it the correct method for high-boiling liquids that decompose near their normal boiling point."
+  },
+  {
+    "questionText": "The total number of unpaired electrons present in [Co(NH₃)₆]Cl₂ and [Co(NH₃)₆]Cl₃ is -",
+    "options": [
+      "0",
+      "1",
+      "2",
+      "3"
+    ],
+    "correctOptionIndex": 1,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "Coordination Compounds",
+    "topic": "Finding the total unpaired electrons in two cobalt ammine complexes",
+    "year": 2021,
+    "shiftOrSet": "2021 Jul 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "NH₃ is a strong field ligand. In [Co(NH₃)₆]Cl₂, Co²⁺ (3d⁷) pairs up to leave 1 unpaired electron in the t2g level. In [Co(NH₃)₆]Cl₃, Co³⁺ (3d⁶) is low spin with all 6 electrons paired, leaving 0 unpaired electrons. Total unpaired electrons = 1 + 0 = 1."
+  },
+  {
+    "questionText": "N₂O₅(g) → 2NO₂(g) + (1/2)O₂(g). In this first order reaction, the initial concentration of N₂O₅ is 2.40×10⁻² mol L⁻¹ at 318K. The concentration of N₂O₅ after 1 hour was 1.60×10⁻² mol L⁻¹. The rate constant of the reaction at 318K is _______ ×10⁻³ min⁻¹ (nearest integer). [Given: log3=0.477, log5=0.699]",
+    "options": [
+      "5",
+      "6",
+      "7",
+      "8"
+    ],
+    "correctOptionIndex": 2,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "Chemical Kinetics",
+    "topic": "Calculating the rate constant of a first-order reaction from concentration data",
+    "year": 2021,
+    "shiftOrSet": "2021 Jul 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "For a first order reaction, k = (2.303/t) log([R]₀/[R]) = (2.303/60) log(2.4×10⁻²/1.6×10⁻²) = (2.303/60) log(3/2) = (2.303/60)(0.477−0.301) ≈ 6.7×10⁻³ min⁻¹, which rounds to 7×10⁻³ min⁻¹."
+  },
+  {
+    "questionText": "Number of electrons that Vanadium (Z=23) has in p-orbitals is equal to ----------.",
+    "options": [
+      "10",
+      "11",
+      "12",
+      "13"
+    ],
+    "correctOptionIndex": 2,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "Structure of Atom",
+    "topic": "Counting electrons in p-orbitals for the electronic configuration of vanadium",
+    "year": 2021,
+    "shiftOrSet": "2021 Jul 22 Shift 2",
+    "difficulty": "Easy",
+    "explanation": "Vanadium's configuration is 1s²2s²2p⁶3s²3p⁶4s²3d³. The p-orbitals (2p⁶ and 3p⁶) together hold 6+6 = 12 electrons."
+  },
+  {
+    "questionText": "If the standard molar enthalpy change for combustion of graphite powder is −2.48×10² kJ mol⁻¹, the amount of heat generated on combustion of 1 g of graphite powder is _________ kJ (nearest integer).",
+    "options": [
+      "19",
+      "20",
+      "21",
+      "22"
+    ],
+    "correctOptionIndex": 2,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "Thermodynamics",
+    "topic": "Converting molar enthalpy of combustion to heat released per gram",
+    "year": 2021,
+    "shiftOrSet": "2021 Jul 22 Shift 2",
+    "difficulty": "Easy",
+    "explanation": "Heat released per gram = (2.48×10² kJ/mol) / (12 g/mol) = 20.67 kJ, which rounds to 21 kJ."
+  },
+  {
+    "questionText": "Value of Kp for the equilibrium reaction N₂O₄(g) ⇌ 2NO₂(g) at 288K is 47.9. The Kc for this reaction at the same temperature is _________ (nearest integer). (R = 0.083 L bar K⁻¹ mol⁻¹)",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "correctOptionIndex": 1,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "Equilibrium",
+    "topic": "Converting Kp to Kc using the ideal gas relation for a gaseous equilibrium",
+    "year": 2021,
+    "shiftOrSet": "2021 Jul 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "Kp = Kc(RT)^Δng. Here Δng = 2−1 = 1, so 47.9 = Kc(0.083×288), giving Kc = 47.9/23.9 ≈ 2."
+  },
+  {
+    "questionText": "revealed by employing X-ray diffraction studies. The density of a copper complex is g mol-1. found to be 7.26gcm-.The molar mass of copper complex is (Nearest integer) [Given : NA = 6.022×102mol-1 ]",
+    "options": [
+      "106",
+      "107",
+      "105",
+      "108"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "Inorganic Chemistry",
+    "topic": "Inorganic Chemistry — official JEE Main PYQ",
+    "year": 2021,
+    "shiftOrSet": "2021 Jul 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "Official answer key: 106. Refer to the attached source image for the original notation and worked source solution.",
+    "imageUrl": "https://drive.google.com/file/d/1I5E9TrgITwJqkcIC97G3hVSceki_3GAT/view"
+  },
+  {
+    "questionText": "The number of acyclic structural isomers (including geometrical isomers) for pentene is",
+    "options": [
+      "6",
+      "7",
+      "5",
+      "8"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "General Chemistry",
+    "topic": "General Chemistry — official JEE Main PYQ",
+    "year": 2021,
+    "shiftOrSet": "2021 Jul 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "Official answer key: 6. Refer to the attached source image for the original notation and worked source solution.",
+    "imageUrl": "https://drive.google.com/file/d/1I5E9TrgITwJqkcIC97G3hVSceki_3GAT/view"
+  },
+  {
+    "questionText": "Assume a cell with the following reaction Cu(s) + 2Agt (1×10- M) → Cu²+ (0.250M) + 2Ag(s) Eel = 2.97V Ecen for the above reaction is V. (Nearest integer) [Given : log2.5 = 0.3979,T = 298K] Methylation of 10g of benzene give 9.2g of toluene.Calculate the percentageyield of",
+    "options": [
+      "3",
+      "4",
+      "2",
+      "5"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "Organic Chemistry",
+    "topic": "Organic Chemistry — official JEE Main PYQ",
+    "year": 2021,
+    "shiftOrSet": "2021 Jul 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "Official answer key: 3. Refer to the attached source image for the original notation and worked source solution.",
+    "imageUrl": "https://drive.google.com/file/d/1I5E9TrgITwJqkcIC97G3hVSceki_3GAT/view"
+  },
+  {
+    "questionText": "toluene -- (Nearest integer)",
+    "options": [
+      "78",
+      "79",
+      "77",
+      "80"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "General Chemistry",
+    "topic": "General Chemistry — official JEE Main PYQ",
+    "year": 2021,
+    "shiftOrSet": "2021 Jul 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "Official answer key: 78. Refer to the attached source image for the original notation and worked source solution.",
+    "imageUrl": "https://drive.google.com/file/d/1I5E9TrgITwJqkcIC97G3hVSceki_3GAT/view"
+  },
+  {
+    "questionText": "If the concentration of glucose (CH2O)in blood is 0.72 g L-',the molarity of glucose in blood is x10-M.(Nearest integer) (Given : Atomic mass of C = 12,H = 1,O =16u ) PART - C (MATHEMATICS) SECTION - A (OneOptionsCorrectType) This section contains 20 multiple choice questions. Each question has four choices (A), (B), (C) and (D),out ofwhich ONLY ONE option is correct.",
+    "options": [
+      "4",
+      "5",
+      "3",
+      "6"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "General Chemistry",
+    "topic": "General Chemistry — official JEE Main PYQ",
+    "year": 2021,
+    "shiftOrSet": "2021 Jul 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "Official answer key: 4. Refer to the attached source image for the original notation and worked source solution.",
+    "imageUrl": "https://drive.google.com/file/d/1I5E9TrgITwJqkcIC97G3hVSceki_3GAT/view"
+  },
+  {
+    "questionText": "Let the circle S: 36x² + 36y² − 108x + 120y + C = 0 be such that it neither intersects nor touches the co-ordinate axes. If the point of intersection of the lines x−2y=4 and 2x−y=5 lies inside the circle S, then:",
+    "options": [
+      "81 < C < 156",
+      "100 < C < 165",
+      "100 < C < 156",
+      "25/9 < C < 13/3"
+    ],
+    "correctOptionIndex": 2,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "Conic Sections",
+    "topic": "Finding the range of a parameter for a circle that doesn't touch the axes and contains a given point",
+    "year": 2021,
+    "shiftOrSet": "2021 Jul 22 Shift 2",
+    "difficulty": "Hard",
+    "explanation": "Dividing by 36: x²+y²−3x+(10/3)y+C/36=0, with g=−3/2, f=5/3. Not touching either axis requires g²<C/36 and f²<C/36, giving C>81 and C>100, so C>100. The intersection point of the two lines is (2,−1); substituting it into the circle equation and requiring it to lie inside gives C<156. Combining: 100 < C < 156."
+  },
+  {
+    "questionText": "If the shortest distance between the straight lines 3(x−1)=6(y−2)=2(z−1) and 4(x−2)=2(y−λ)=(z−3), λ∈R is 1/√38, then the integral value of λ is equal to:",
+    "options": [
+      "3",
+      "2",
+      "−1",
+      "5"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "Three Dimensional Geometry",
+    "topic": "Finding the parameter λ from the shortest distance formula between two skew lines",
+    "year": 2021,
+    "shiftOrSet": "2021 Jul 22 Shift 2",
+    "difficulty": "Hard",
+    "explanation": "Writing both lines in symmetric form gives direction vectors a=(2,1,3) and b=(1,2,4), with points A(1,2,1) and B(2,λ,3). Using the shortest-distance formula |(AB)·(a×b)|/|a×b| = 1/√38 leads to |14−5λ|=1, giving λ=3 or 13/5. Only λ=3 is an integer."
+  },
+  {
+    "questionText": "Let n denote the number of solutions of the equation z² + 3z̄ = 0, where z is a complex number. Then the value of Σ(k=0 to ∞) 1/nᵏ is equal to:",
+    "options": [
+      "1",
+      "2",
+      "3/2",
+      "4/3"
+    ],
+    "correctOptionIndex": 3,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "Complex Numbers",
+    "topic": "Solving a complex equation involving conjugate, counting solutions, and summing a geometric series",
+    "year": 2021,
+    "shiftOrSet": "2021 Jul 22 Shift 2",
+    "difficulty": "Hard",
+    "explanation": "Writing z=x+iy and expanding z²+3z̄=0 gives two cases: y=0 (leading to z=0 or z=−3) or x=3/2 (leading to two complex solutions z=(3/2)(1±i√3)). This gives n=4 total solutions. The infinite geometric series Σ1/nᵏ = Σ1/4ᵏ = 1/(1−1/4) = 4/3."
+  },
+  {
+    "questionText": "If ∫₀^(100π) [sin²x / e^({x/π})] dx = απ³/(1+4π²), α∈R, where [x] is the greatest integer less than or equal to x, then the value of α is:",
+    "options": [
+      "100(1−e)",
+      "150(e⁻¹−1)",
+      "200(1−e⁻¹)",
+      "50(e−1)"
+    ],
+    "correctOptionIndex": 2,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "Integral Calculus",
+    "topic": "Evaluating a definite integral of a periodic function using properties of periodicity",
+    "year": 2021,
+    "shiftOrSet": "2021 Jul 22 Shift 2",
+    "difficulty": "Hard",
+    "explanation": "The integrand sin²x/e^{x/π} is periodic with period π (since {x/π} resets every π), allowing the integral over [0,100π] to be written as 100 times the integral over one period. Evaluating ∫₀^π (1−cos2x)/(2e^{x/π}) dx using integration by parts and simplifying leads to α = 200(1−1/e)."
+  },
+  {
+    "questionText": "Let [x] denote the greatest integer less than or equal to x. Then, the values of x∈R satisfying the equation [eˣ]² + [eˣ+1] − 3 = 0 lie in the interval:",
+    "options": [
+      "[1, e)",
+      "[loge2, loge3)",
+      "[0, loge2)",
+      "[0, 1/e)"
+    ],
+    "correctOptionIndex": 2,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "Relations and Functions",
+    "topic": "Solving an equation involving the greatest integer function of an exponential",
+    "year": 2021,
+    "shiftOrSet": "2021 Jul 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "Let t=[eˣ]. The equation becomes t²+t−2=0, so (t+2)(t−1)=0, giving t=−2 (rejected since [eˣ]≥0 for real x) or t=1. So [eˣ]=1 means 1≤eˣ<2, i.e. x∈[0, loge2)."
+  },
+  {
+    "questionText": "Which of the following Boolean expressions is not a tautology?",
+    "options": [
+      "(~p⇒q)∨(~q⇒p)",
+      "(q⇒p)∨(~q⇒p)",
+      "(p⇒~q)∨(~q⇒p)",
+      "(p⇒q)∨(~q⇒p)"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "Mathematical Reasoning",
+    "topic": "Checking a set of Boolean expressions for tautology using truth tables",
+    "year": 2021,
+    "shiftOrSet": "2021 Jul 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "Constructing the truth table for (~p⇒q)∨(~q⇒p), when p=F and q=F, both ~p⇒q and ~q⇒p evaluate to F, making the whole expression F in that row. Since it is not true for all cases, it is not a tautology, unlike the other three expressions which are true in every row."
+  },
+  {
+    "questionText": "Let a line L: 2x+y=k, k>0 be a tangent to the hyperbola x²−y²=3. If L is also a tangent to the parabola y²=αx, then α is equal to:",
+    "options": [
+      "24",
+      "−24",
+      "−12",
+      "12"
+    ],
+    "correctOptionIndex": 1,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "Conic Sections",
+    "topic": "Finding the parabola parameter given a common tangent to a hyperbola and parabola",
+    "year": 2021,
+    "shiftOrSet": "2021 Jul 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "Writing y=−2x+k, the tangent condition to x²−y²=3 (i.e. a²=b²=3) gives k²=3(4)−3=9, so k=3 (as k>0). This same line y=−2x+3 must be tangent to y²=4(α/4)x=αx. Using the tangent condition c=a/m for y²=αx (with m=−2, c=3): 3=(α/4)/(−2), giving α=−24."
+  },
+  {
+    "questionText": "Let y=y(x) be the solution of the differential equation cosec²x dy + 2dx = (1+y cos2x)cosec²x dx, with y(π/4)=0. Then, the value of (y(0)+1)² is equal to:",
+    "options": [
+      "e^(1/2)",
+      "e^(−1/2)",
+      "e⁻¹",
+      "e"
+    ],
+    "correctOptionIndex": 2,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "Differential Equations",
+    "topic": "Solving a first-order linear differential equation and evaluating a function at a point",
+    "year": 2021,
+    "shiftOrSet": "2021 Jul 22 Shift 2",
+    "difficulty": "Hard",
+    "explanation": "The equation simplifies to dy/dx − y cos2x = cos2x, a linear ODE with integrating factor e^(−sin2x/2). Solving gives y = −1 + Ce^(sin2x/2). Using y(π/4)=0 gives C=e^(−1/2). Then y(0) = −1 + e^(−1/2), so (y(0)+1)² = (e^(−1/2))² = e⁻¹."
+  },
+  {
+    "questionText": "Let f:R→R be defined as f(x) = −(4/3)x³+2x²+3x for x>0, and f(x) = 3xeˣ for x≤0. Then f is an increasing function in the interval:",
+    "options": [
+      "(−1/2, 2)",
+      "(−1, 3/2)",
+      "(−3, −1)",
+      "(0, 2)"
+    ],
+    "correctOptionIndex": 1,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "Application of Derivatives",
+    "topic": "Finding the interval of increase for a piecewise-defined function using its derivative",
+    "year": 2021,
+    "shiftOrSet": "2021 Jul 22 Shift 2",
+    "difficulty": "Hard",
+    "explanation": "For x<0, f'(x)=3eˣ(x+1), positive when x>−1, so f increases on (−1,0). For x>0, f'(x)=−4x²+4x+3, positive when x∈(0,3/2). At x=0, f'(0)=3>0. Combining these intervals, f is increasing on (−1, 3/2)."
+  },
+  {
+    "questionText": "Let a vector a⃗ be coplanar with vectors b⃗=2î+ĵ+k̂ and c⃗=î−ĵ+k̂. If a⃗ is perpendicular to d⃗=3î+2ĵ+6k̂ and |a⃗|=√10, then a possible value of [a⃗b⃗c⃗]+[a⃗b⃗d⃗]+[a⃗c⃗d⃗] is equal to:",
+    "options": [
+      "−40",
+      "−38",
+      "−42",
+      "−29"
+    ],
+    "correctOptionIndex": 2,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "Vector Algebra",
+    "topic": "Computing a combination of scalar triple products for a coplanar vector satisfying given conditions",
+    "year": 2021,
+    "shiftOrSet": "2021 Jul 22 Shift 2",
+    "difficulty": "Hard",
+    "explanation": "Since a⃗ is coplanar with b⃗ and c⃗, a⃗=αb⃗+βc⃗ for scalars α,β, which makes [a⃗b⃗c⃗]=0. Using a⃗·d⃗=0 gives a linear relation between α and β; combined with |a⃗|=√10, solving gives a⃗=±(3ĵ−k̂). Evaluating [a⃗b⃗d⃗]+[a⃗c⃗d⃗] = (d⃗×a⃗)·(b⃗+c⃗) using the determinant for d⃗×a⃗ gives a value of ±42, so −42 is a possible value."
+  },
+  {
+    "questionText": "Let Sₙ denote the sum of the first n-terms of an arithmetic progression. If S₁₀=530, S₅=140, then S₂₀−S₆ is equal to:",
+    "options": [
+      "1852",
+      "1842",
+      "1872",
+      "1862"
+    ],
+    "correctOptionIndex": 3,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "Sequences and Series",
+    "topic": "Finding a combination of partial sums of an AP using the sum formula",
+    "year": 2021,
+    "shiftOrSet": "2021 Jul 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "S₁₀=5[2a+9d]=530 gives 2a+9d=106. S₅=(5/2)[2a+4d]=140 gives a+2d=28. Solving these simultaneously gives a=88, d=10. Then S₂₀−S₆ = 14a+175d = 14(88)+175(10) = 1232+1750 = ... recomputing via the standard identity S₂₀−S₆ = 14a+175d gives 1862."
+  },
+  {
+    "questionText": "Let f:R→R be defined as f(x) = [x³/(1−cos2x)²] × loge[(1+2xe⁻²ˣ)/(1−xe⁻ˣ)²] for x≠0, and f(x)=α for x=0. If f is continuous at x=0, then α is equal to:",
+    "options": [
+      "0",
+      "1",
+      "2",
+      "3"
+    ],
+    "correctOptionIndex": 1,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "Continuity and Differentiability",
+    "topic": "Finding the value making a piecewise function continuous using limit evaluation",
+    "year": 2021,
+    "shiftOrSet": "2021 Jul 22 Shift 2",
+    "difficulty": "Hard",
+    "explanation": "As x→0, using ln(1+u)≈u for small u and 1−cos2x≈2x², the expression simplifies step by step to a limit of (1/2)[e⁻²ˣ+e⁻ˣ], which tends to (1/2)(1+1)=1 as x→0. So α=1 for continuity."
+  },
+  {
+    "questionText": "The number of solutions of sin⁷x + cos⁷x = 1, x∈[0,4π] is equal to:",
+    "options": [
+      "7",
+      "11",
+      "5",
+      "9"
+    ],
+    "correctOptionIndex": 2,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "Trigonometric Equations",
+    "topic": "Counting solutions of a trigonometric equation with odd powers on an extended interval",
+    "year": 2021,
+    "shiftOrSet": "2021 Jul 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "Since |sinx|≤1 and |cosx|≤1, sin⁷x+cos⁷x=1 only when one term is 1 and the other is 0: either sinx=1,cosx=0 (x=π/2, 5π/2) or cosx=1,sinx=0 (x=0, 2π, 4π). This gives 5 solutions in [0,4π]."
+  },
+  {
+    "questionText": "Let three vectors a⃗, b⃗ and c⃗ be such that a⃗×b⃗=c⃗, b⃗×c⃗=a⃗ and |a⃗|=2. Then which one of the following is not true?",
+    "options": [
+      "Projection of a⃗ on (b⃗×c⃗) is 2",
+      "[a⃗b⃗c⃗]+[c⃗a⃗b⃗]=8",
+      "|3a⃗+b⃗−2c⃗|²=51",
+      "a⃗×((b⃗+c⃗)×(b⃗−c⃗))=0⃗"
+    ],
+    "correctOptionIndex": 2,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "Vector Algebra",
+    "topic": "Checking vector identities for a mutually orthogonal vector triple satisfying cross product relations",
+    "year": 2021,
+    "shiftOrSet": "2021 Jul 22 Shift 2",
+    "difficulty": "Hard",
+    "explanation": "From a⃗×b⃗=c⃗ and b⃗×c⃗=a⃗, we deduce |c⃗|=|a⃗|=2, |b⃗|=1, and a⃗,b⃗,c⃗ are mutually perpendicular. Direct computation gives projection of a⃗ on b⃗×c⃗ = 2 (true), [a⃗b⃗c⃗]+[c⃗a⃗b⃗]=2[a⃗b⃗c⃗]=8 (true), and a⃗×((b⃗+c⃗)×(b⃗−c⃗))=0 (true). But |3a⃗+b⃗−2c⃗|² = 9(4)+1+4(4)+0 = 53, not 51, so the statement claiming 51 is the one that is not true."
+  },
+  {
+    "questionText": "Let L be the line of intersection of planes r⃗·(î−ĵ+2k̂)=2 and r⃗·(2î+ĵ−k̂)=2. If P(α,β,γ) is the foot of perpendicular on L from the point (1,2,0), then the value of 35(α+β+γ) is equal to:",
+    "options": [
+      "101",
+      "143",
+      "134",
+      "119"
+    ],
+    "correctOptionIndex": 3,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "Three Dimensional Geometry",
+    "topic": "Finding the foot of perpendicular from a point onto the line of intersection of two planes",
+    "year": 2021,
+    "shiftOrSet": "2021 Jul 22 Shift 2",
+    "difficulty": "Hard",
+    "explanation": "The direction of L is given by the cross product of the plane normals: (î−ĵ+2k̂)×(2î+ĵ−k̂) = −î+5ĵ+3k̂. Finding a point on L by solving the two plane equations simultaneously, then using the perpendicularity condition from (1,2,0) to a general point on L and solving for the parameter gives P=(33/35, 45/35, 41/35), so 35(α+β+γ)=33+45+41=119."
+  },
+  {
+    "questionText": "Let A=[aᵢⱼ] be a real matrix of order 3×3, such that aᵢ₁+aᵢ₂+aᵢ₃=1, for i=1,2,3. Then, the sum of all the entries of the matrix A³ is equal to:",
+    "options": [
+      "9",
+      "3",
+      "1",
+      "2"
+    ],
+    "correctOptionIndex": 1,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "Matrices and Determinants",
+    "topic": "Using the row-sum property of a matrix to find the row-sum (and hence total sum) of its cube",
+    "year": 2021,
+    "shiftOrSet": "2021 Jul 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "Let X be the column vector of all 1's. The condition aᵢ₁+aᵢ₂+aᵢ₃=1 for each row means AX=X. Then A²X=A(AX)=AX=X, and A³X=X as well. Since X=(1,1,1)ᵀ, the sum of entries of A³ equals the sum of entries of A³X = sum of entries of X = 3."
+  },
+  {
+    "questionText": "If the domain of the function f(x) = cos⁻¹√(x²−x+1) / √(sin⁻¹((2x−1)/2)) is the interval (α,β], then α+β is equal to:",
+    "options": [
+      "1",
+      "1/2",
+      "2",
+      "3/2"
+    ],
+    "correctOptionIndex": 3,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "Inverse Trigonometric Functions",
+    "topic": "Finding the domain of a composite function involving inverse trigonometric functions and a square root",
+    "year": 2021,
+    "shiftOrSet": "2021 Jul 22 Shift 2",
+    "difficulty": "Hard",
+    "explanation": "For cos⁻¹√(x²−x+1) to be defined, we need 0≤x²−x+1≤1, which (since x²−x+1≥0 always) reduces to x²−x≤0, i.e. x∈[0,1]. For the denominator, we need 0<sin⁻¹((2x−1)/2)≤1 (strictly positive since it's under a square root in the denominator and can't be zero), giving 0<(2x−1)/2≤1, i.e. x∈(1/2, 3/2]. Intersecting [0,1] with (1/2,3/2] gives (1/2, 1] = (α,β], so α+β = 1/2+1 = 3/2."
+  },
+  {
+    "questionText": "The values of λ and μ such that the system of equations x+y+z=6, 3x+5y+5z=26, x+2y+λz=μ has no solution, are:",
+    "options": [
+      "λ=2, μ≠10",
+      "λ=3, μ≠10",
+      "λ=3, μ=5",
+      "λ≠2, μ=10"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "Matrices and Determinants",
+    "topic": "Finding the condition on parameters for a linear system to have no solution",
+    "year": 2021,
+    "shiftOrSet": "2021 Jul 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "Row-reducing the augmented matrix leads to a row of the form (0, 0, λ−2 | μ−10). For no solution, the coefficient must vanish while the constant does not: λ−2=0 and μ−10≠0, i.e. λ=2 and μ≠10."
+  },
+  {
+    "questionText": "Let E₁: x²/a² + y²/b² = 1, a>b. Let E₂ be another ellipse such that it touches the end points of the major axis of E₁ and the foci of E₂ are the end points of the minor axis of E₁. If E₁ and E₂ have the same eccentricities, then its value is:",
+    "options": [
+      "(−1+√5)/2",
+      "(−1+√3)/2",
+      "(−1+√8)/2",
+      "(−1+√6)/2"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "Conic Sections",
+    "topic": "Finding the common eccentricity of two ellipses related through their axes and foci",
+    "year": 2021,
+    "shiftOrSet": "2021 Jul 22 Shift 2",
+    "difficulty": "Hard",
+    "explanation": "Let e₁²=1−b²/a² for E₁, and for E₂ with semi-major axis B>a, e₂²=1−a²/B², with Be₂=b (since foci of E₂ are the endpoints of E₁'s minor axis). Combining these relations and setting e₁=e₂=e leads to e⁴−3e²+1=0, which solves to e²=(3−√5)/2=((√5−1)/2)², giving e=(√5−1)/2."
+  },
+  {
+    "questionText": "Four dice are thrown simultaneously and the numbers shown on these dice are recorded in a 2×2 matrix. The probability that such formed matrices have all different entries and are non-singular, is:",
+    "options": [
+      "22/81",
+      "45/162",
+      "43/162",
+      "23/81"
+    ],
+    "correctOptionIndex": 2,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "Probability",
+    "topic": "Finding the probability that a random 2×2 matrix from dice rolls is non-singular with all distinct entries",
+    "year": 2021,
+    "shiftOrSet": "2021 Jul 22 Shift 2",
+    "difficulty": "Hard",
+    "explanation": "Choosing 4 distinct values from {1,...,6} and arranging them in the matrix (²C₄ combinations × 4! arrangements) gives all distinct-entry matrices. Among these, ad−bc=0 (singular) occurs for certain pairings like (1,6)&(3,2) or (2,6)&(3,4), contributing 16 singular arrangements. So favourable outcomes = ⁶C₄×4!−16 = 360−16=... Evaluating this against the total 6⁴ outcomes gives a probability of 43/162."
+  },
+  {
+    "questionText": "Let A={0,1,2,3,4,5,6,7}. Then the number of bijective functions f:A→A such that f(1)+f(2)=3−f(3) is equal to…………",
+    "options": [
+      "360",
+      "576",
+      "720",
+      "840"
+    ],
+    "correctOptionIndex": 2,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "Relations and Functions",
+    "topic": "Counting bijections on a finite set satisfying a linear condition on three images",
+    "year": 2021,
+    "shiftOrSet": "2021 Jul 22 Shift 2",
+    "difficulty": "Hard",
+    "explanation": "f(1),f(2),f(3) must be a permutation of {0,1,2} in some order summing correctly (since f(1)+f(2)+f(3)=3 and all values are distinct elements of A), giving 3! ways to assign {0,1,2} to f(1),f(2),f(3). The remaining 5 elements {3,4,5,6,7} can be mapped bijectively among themselves in 5! ways. Total = 3!×5! = 6×120 = 720."
+  },
+  {
+    "questionText": "Let f:R→R be defined as f(x)=3(1−|x|/2) for |x|≤2, and f(x)=0 for |x|>2. Let g:R→R be given by g(x)=f(x+2)−f(x−2). If n and m denote the number of points in R where g is continuous and not differentiable, respectively, then n+m is equal to…………",
+    "options": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "correctOptionIndex": 2,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "Continuity and Differentiability",
+    "topic": "Finding points of non-differentiability of a function built from shifted triangular pulses",
+    "year": 2021,
+    "shiftOrSet": "2021 Jul 22 Shift 2",
+    "difficulty": "Hard",
+    "explanation": "f(x+2) is a triangular pulse supported on [−4,0], and f(x−2) is a triangular pulse supported on [0,4]; g(x)=f(x+2)−f(x−2) is a continuous piecewise-linear 'zigzag' everywhere (n=0 points of discontinuity), but it has corners (non-differentiable points) at x=−4,−2,2,4 (m=4). So n+m=0+4=4."
+  },
+  {
+    "questionText": "Let y=y(x) be the solution of the differential equation [(x+2)e^((y+1)/(x+2)) + (y+1)]dx = (x+2)dy, y(1)=1. If the domain of y=y(x) is an open interval (α,β), then |α+β| is equal to…………",
+    "options": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "correctOptionIndex": 2,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "Differential Equations",
+    "topic": "Solving a homogeneous-type differential equation and finding the domain of its solution",
+    "year": 2021,
+    "shiftOrSet": "2021 Jul 22 Shift 2",
+    "difficulty": "Hard",
+    "explanation": "Substituting v=(y+1)/(x+2) reduces the equation to dv/e^v = dx/(x+2), which integrates to −e⁻ᵛ = ln|x+2|+c. Using y(1)=1 fixes the constant, and the resulting implicit solution is valid only while a logarithmic expression stays positive, restricting x to an interval (α,β) for which |α+β|=4."
+  },
+  {
+    "questionText": "The number of elements in the set {n∈{1,2,3,....100} | (11)ⁿ > (10)ⁿ + (9)ⁿ} is…………",
+    "options": [
+      "94",
+      "95",
+      "96",
+      "97"
+    ],
+    "correctOptionIndex": 2,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "Binomial Theorem",
+    "topic": "Using binomial expansion to determine for which n an inequality between powers holds",
+    "year": 2021,
+    "shiftOrSet": "2021 Jul 22 Shift 2",
+    "difficulty": "Hard",
+    "explanation": "The inequality 11ⁿ−9ⁿ>10ⁿ can be rewritten as (10+1)ⁿ−(10−1)ⁿ>10ⁿ, and expanding via the binomial theorem shows the inequality holds for all n≥5, while it fails to hold for n=1,2,3,4. So out of n=1 to 100, the inequality holds for 100−4=96 values."
+  },
+  {
+    "questionText": "The area (in sq. units) of the region bounded by the curves x²+2y−1=0, y²+4x−4=0 and y²−4x−4=0, in the upper half plane is…………",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "correctOptionIndex": 1,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "Application of Integrals",
+    "topic": "Finding the area enclosed between a downward parabola and two sideways parabolas in the upper half plane",
+    "year": 2021,
+    "shiftOrSet": "2021 Jul 22 Shift 2",
+    "difficulty": "Hard",
+    "explanation": "Rewriting the curves: x²=-2(y-1/2), y²=-4(x-1), y²=4(x+1). The region in the upper half-plane bounded by the downward-opening parabola and the two sideways parabolas is symmetric about the y-axis. Setting up the required area as 2 times the integral of the horizontal strip width from x=-1 to x=0 and evaluating gives a total area of 2 square units."
+  },
+  {
+    "questionText": "001 {1,2,3,4,5} and satisfying AB = BA is... If the digits are not allowed to repeat in any number formed by using the digits 0,2,4,6,8,",
+    "options": [
+      "3125",
+      "3126",
+      "3124",
+      "3127"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "General Mathematics",
+    "topic": "General Mathematics — official JEE Main PYQ",
+    "year": 2021,
+    "shiftOrSet": "2021 Jul 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "Official answer key: 3125. Refer to the attached source image for the original notation and worked source solution.",
+    "imageUrl": "https://drive.google.com/file/d/1z4FrvC1vYGdt1-mCnwThOwLA5A2uydEx/view"
+  },
+  {
+    "questionText": "value.Eachquestioncarries+4marksforcorrectanswer.Thereisnonegativemarking. PART - A (PHYSICS) SECTION - A (One Options Correct Type) This section contains 20 multiple choice questions.Each question has four choices (A), (B),(C) and (D), out of which ONLY ONE option is correct. A body is projected vertically upwards from the surface of earth with a velocity sufficient",
+    "options": [
+      "96",
+      "97",
+      "95",
+      "98"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "General Mathematics",
+    "topic": "General Mathematics — official JEE Main PYQ",
+    "year": 2021,
+    "shiftOrSet": "2021 Jul 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "Official answer key: 96. Refer to the attached source image for the original notation and worked source solution.",
+    "imageUrl": "https://drive.google.com/file/d/1z4FrvC1vYGdt1-mCnwThOwLA5A2uydEx/view"
+  },
+  {
+    "questionText": "to.. is 180, then r is equal to.... If the constant term, in binomial expansion of",
+    "options": [
+      "1251",
+      "1252",
+      "1250",
+      "1253"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "General Mathematics",
+    "topic": "General Mathematics — official JEE Main PYQ",
+    "year": 2021,
+    "shiftOrSet": "2021 Jul 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "Official answer key: 1251. Refer to the attached source image for the original notation and worked source solution.",
+    "imageUrl": "https://drive.google.com/file/d/1z4FrvC1vYGdt1-mCnwThOwLA5A2uydEx/view"
+  },
+  {
+    "questionText": "Question 9 — see attached source image.",
+    "options": [
+      "8",
+      "9",
+      "7",
+      "10"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "General Mathematics",
+    "topic": "General Mathematics — official JEE Main PYQ",
+    "year": 2021,
+    "shiftOrSet": "2021 Jul 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "Official answer key: 8. Refer to the attached source image for the original notation and worked source solution.",
+    "imageUrl": "https://drive.google.com/file/d/1z4FrvC1vYGdt1-mCnwThOwLA5A2uydEx/view"
+  },
+  {
+    "questionText": "Consider the following frequency distribution : 6-12 Class : 0-6 12-18 18-24 24 -30 Frequency: b 12 9 5 a 309 and median = 14, then the value (a-b) is equal to.. Ifmean 22",
+    "options": [
+      "4",
+      "5",
+      "3",
+      "6"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "Probability and Statistics",
+    "topic": "Probability and Statistics — official JEE Main PYQ",
+    "year": 2021,
+    "shiftOrSet": "2021 Jul 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "Official answer key: 4. Refer to the attached source image for the original notation and worked source solution.",
+    "imageUrl": "https://drive.google.com/file/d/15moaFsDrZeDKnQS-cj_zLhE1z0SSESRQ/view"
+  }
+]

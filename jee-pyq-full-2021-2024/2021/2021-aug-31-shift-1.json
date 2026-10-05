@@ -1,0 +1,1624 @@
+[
+  {
+    "questionText": "A helicopter is flying horizontally with a speed 'v' at an altitude 'h' has to drop a food packet for a man on the ground. What is the distance of helicopter from the man when the food packet is dropped?",
+    "options": [
+      "2 2 2ghv 1 h",
+      "2 2 2ghv h",
+      "2 2 2v h h g",
+      "2 2 2gh h v"
+    ],
+    "correctOptionIndex": 2,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "General Physics",
+    "topic": "General Physics — official JEE Main PYQ",
+    "year": 2021,
+    "shiftOrSet": "2021 Aug 31 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "v helicopter h D Man R 2h R v g =  2 2 D R h =  2 2 2h v h g   =         2 2 2hv D h g =  Option (3) is correct"
+  },
+  {
+    "questionText": "In the following logic circuit the sequence of the inputs A, B are (0, 0), (0,1), (1, 0) and (1, 1). The output Y for this sequence will be : A B P Q Y",
+    "options": [
+      "1, 0, 1, 0",
+      "0, 1, 0, 1",
+      "1, 1, 1, 0",
+      "0, 0, 1, 1"
+    ],
+    "correctOptionIndex": 2,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "General Physics",
+    "topic": "General Physics — official JEE Main PYQ",
+    "year": 2021,
+    "shiftOrSet": "2021 Aug 31 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "A B Y A·B A+B    Y A B A B =      0,0 Y 1 =   0,1 Y 1 =   1,0 Y 1 =   1,1 Y 0 = Option (3) is correct"
+  },
+  {
+    "questionText": "Two particles A and B having charges 20 μC and –5 μC respectively are held fixed with a separation of 5 cm. At what position a third charged particle should be placed so that it does not experience a net electric force? –5μC B 5 cm A 20μC",
+    "options": [
+      "At 5 cm from 20 μC on the left side of system",
+      "At 5 cm from – 5 μC on the right side",
+      "At 1.25 cm from – 5 μC between two charges",
+      "At midpoint between two charges"
+    ],
+    "correctOptionIndex": 1,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "General Physics",
+    "topic": "General Physics — official JEE Main PYQ",
+    "year": 2021,
+    "shiftOrSet": "2021 Aug 31 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "5μC 20μC Null point is possible only right side of –5µC N x 20µC –5µC       N 2 2 k 5 C k 20 C E 0 x 5 x −μ μ =  =  x = 5 cm  option (2) is correct 2 4. A reversible engine has an efficiency of 1"
+  },
+  {
+    "questionText": "If the temperature of the sink is reduced by 58°C, its efficiency becomes double. Calculate the temperature of the sink :",
+    "options": [
+      "174°C",
+      "280°C",
+      "180.4°C",
+      "382°C"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "Thermodynamics",
+    "topic": "Thermodynamics — official JEE Main PYQ",
+    "year": 2021,
+    "shiftOrSet": "2021 Aug 31 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "T2 = sink temperature 2 1 T 1 T η=− 2 1 T 1 1 4 T =− 2 1 T 3 T 4 = … (i) 2 1 T 58 1 1 2 T − =− 2 1 1 T 58 1 T T 2 − = 1 3 58 1 4 T 2 =  1 1 1 58 T 232 4 T = ⇒ = 2 3 T 232 4 = × T2 = 174 K"
+  },
+  {
+    "questionText": "An object is placed at the focus of concave lens having focal length f. What is the magnification and distance of the image from the optical centre of the lens?",
+    "options": [
+      "1, ∞",
+      "Very high, ∞",
+      "1 , 2 2 f",
+      "1 , 4 4 f"
+    ],
+    "correctOptionIndex": 2,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "Optics",
+    "topic": "Optics — official JEE Main PYQ",
+    "year": 2021,
+    "shiftOrSet": "2021 Aug 31 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "f U = – f 1 1 1 1 2 V U f V f − = ⇒ =− − f V 2 − = V 1 m U 2 = = distance = f 2 Option (3)",
+    "imageUrl": "https://drive.google.com/file/d/171de3JXWaxC3oQnDDtt7uD8isBXeYFGU/view"
+  },
+  {
+    "questionText": "A sample of a radioactive nucleus A disintegrates to another radioactive nucleus B, which in turn disintegrates to some other stable nucleus C. Plot of a graph showing the variation of number of atoms of nucleus B vesus time is : (Assume that at t = 0, there are no B atoms in the sample)",
+    "options": [
+      "time No. of atoms",
+      "time No. of atoms",
+      "time No. of atoms",
+      "time No. of atoms"
+    ],
+    "correctOptionIndex": 1,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "Modern Physics",
+    "topic": "Modern Physics — official JEE Main PYQ",
+    "year": 2021,
+    "shiftOrSet": "2021 Aug 31 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "A B C (stable) Initially no. of atoms of B = 0 after t = 0, no. of atoms of B will starts increasing & reaches maximum value when rate of decay of B = rate of formation of B. After that maximum value, no. of atoms will starts decreasing as growth & decay both are exponential functions, so best possible graph is (2) Option (2) 3"
+  },
+  {
+    "questionText": "A coil having N turns is wound tightly in the form of a spiral with inner and outer radii 'a' and 'b' respectively. Find the magnetic field at centre, when a current I passes through coil :",
+    "options": [
+      "μ     −   0 e IN b log 2(b a) a",
+      "μ      −   0I a b 8 a b",
+      "μ   −   −   0I 1 1 4(a b) a b",
+      "μ −        0I a b 8 a b"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "Current Electricity",
+    "topic": "Current Electricity — official JEE Main PYQ",
+    "year": 2021,
+    "shiftOrSet": "2021 Aug 31 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "i a b No. of turns in dx width = N dx b a − b 0 a i N dB dx b a 2x μ   =  −   ∫ ∫   0 N i b B n 2 b a a μ   =   −   Option (1)"
+  },
+  {
+    "questionText": "A body of mass M moving at speed V0 collides elastically with a mass 'm' at rest. After the collision, the two masses move at angles θ1 and θ2 with respect to the initial direction of motion of the body of mass M. The largest possible value of the ratio M/m, for which the angles θ1 and θ2 will be equal, is :",
+    "options": [
+      "4",
+      "1",
+      "3",
+      "2"
+    ],
+    "correctOptionIndex": 2,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "Mechanics",
+    "topic": "Mechanics — official JEE Main PYQ",
+    "year": 2021,
+    "shiftOrSet": "2021 Aug 31 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "M m V=0 M θ1  m θ2 V2 V1 V0 given θ1 = θ2 = θ from momentum conservation in x-direction 0 1 2 MV MV cos mV cos = θ θ in y-direction 1 2 0 MV sin mV sin = θ− θ Solving above equations 1 2 0 1 MV V ,V 2V cos m = = θ From energy conservation 2 2 2 0 1 2 1 1 1 MV MV MV 2 2 2 =  Substituting value of V2 & V0, we will get 2 M 1 4cos 4 m = θ≤ M 3 m ≤ Option (3)"
+  },
+  {
+    "questionText": "The masses and radii of the earth and moon are (M1, R1) and (M2, R2) respectively. Their centres are at a distance 'r' apart. Find the minimum escape velocity for a particle of mass 'm' to be projected from the middle of these two masses:",
+    "options": [
+      "= 1 2 4G(M M ) 1 V 2 r",
+      "= 1 2 4G(M M ) V r",
+      "= 1 2 2G(M M ) 1 V 2 r",
+      "= 1 2 2G (M M ) V r"
+    ],
+    "correctOptionIndex": 1,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "Mechanics",
+    "topic": "Mechanics — official JEE Main PYQ",
+    "year": 2021,
+    "shiftOrSet": "2021 Aug 31 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "M1R1 M2R2 r/2 r 2 1 2 GM m GM m 1 mV 0 2 r / 2 r / 2 − − =   2 1 2 1 2Gm mV M M 2 r =    1 2 4G M M V r  = Option (2) 4"
+  },
+  {
+    "questionText": "A small square loop of side 'a' and one turn is placed inside a larger square loop of side b and one turn (b >> a). The two loops are coplanar with their centres coinciding. If a current I is passed in the square loop of side 'b', then the coefficient of mutual inductance between the two loops is :",
+    "options": [
+      "μ π 2 0 a 8 2 4 b",
+      "μ π 0 8 2 4 a",
+      "μ π 2 0 b 8 2 4 a",
+      "μ π 0 8 2 4 b"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "Current Electricity",
+    "topic": "Current Electricity — official JEE Main PYQ",
+    "year": 2021,
+    "shiftOrSet": "2021 Aug 31 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "I a b 0 I B 2sin 45 4 4 b / 2 μ   = × ×   π   2 0 I 2 2 a b μ ϕ= × π 2 2 0 0 2 2 a a M 8 2 I b 4 b μ μ ϕ  = = = π π Option (1)"
+  },
+  {
+    "questionText": "Choose the correct waveform that can represent the voltage across R of the following circuit, assuming the diode is ideal one: R D 3V + – Vi=10 sinωt ~",
+    "options": [
+      "V +3 –3 t",
+      "V +3 –3 t",
+      "V +3 –3 t",
+      "V +3 –3 t"
+    ],
+    "correctOptionIndex": 2,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "General Physics",
+    "topic": "General Physics — official JEE Main PYQ",
+    "year": 2021,
+    "shiftOrSet": "2021 Aug 31 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "When Vi > 3 volt, VR > 0 Because diode will be in forward biased state When i V 3volt ≤ ; VR = 0 Because diode will be in reverse biased state."
+  },
+  {
+    "questionText": "A uniform heavy rod of weight 10 kg ms–2, cross- sectional area 100 cm2 and length 20 cm is hanging from a fixed support. Young modulus of the material of the rod is 2 × 1011 Nm–2. Neglecting the lateral contraction, find the elongation of rod due to its own weight.",
+    "options": [
+      "2 × 10–9 m",
+      "5 × 10–8 m",
+      "4 × 10–8 m",
+      "5 × 10–10 m"
+    ],
+    "correctOptionIndex": 3,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "General Physics",
+    "topic": "General Physics — official JEE Main PYQ",
+    "year": 2021,
+    "shiftOrSet": "2021 Aug 31 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "We know, WL 2AY Δ= 4 11 10 1 100 10 2 10 2 5 − × Δ= × × ×× × 9 10 1 10 5 10 m 2 − − Δ= × =× Option (4) 5"
+  },
+  {
+    "questionText": "Two plane mirrors M1 and M2 are at right angle to each other shown. A point source 'P' is placed at 'a' and '2a' meter away from M1 and M2 respectively. The shortest distance between the images thus formed is : (Take 5 = 2.3) a P 2a M2 M1",
+    "options": [
+      "3a",
+      "4.6 a",
+      "2.3 a",
+      "2 10 a"
+    ],
+    "correctOptionIndex": 1,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "Optics",
+    "topic": "Optics — official JEE Main PYQ",
+    "year": 2021,
+    "shiftOrSet": "2021 Aug 31 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "a 2a M2 I2 2a 2a a I1 2a I3 a a Shortest distance is 2a between I1 & I3 But answer given is for I1 & I2     2 2 4a 2a  a 20 4.47 a Option (2)",
+    "imageUrl": "https://drive.google.com/file/d/1P86ECyyp4aQZQ7A2EEk0Daw-dPvIsjSS/view"
+  },
+  {
+    "questionText": "Match List-I with List-II. List-I List-II (a) Torque (i) MLT–1 (b) Impulse (ii) MT–2 (c) Tension (iii) ML2T–2 (d) Surface Tension (iv) MLT–2 Choose the most appropriate answer from the option given below :",
+    "options": [
+      "(a)–(iii), (b)–(i), (c)–(iv), (d)–(ii)",
+      "(a)–(ii), (b)–(i), (c)–(iv), (d)–(iii)",
+      "(a)–(i), (b)–(iii), (c)–(iv), (d)–(ii)",
+      "(a)–(iii), (b)–(iv), (c)–(i), (d)–(ii)"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "General Physics",
+    "topic": "General Physics — official JEE Main PYQ",
+    "year": 2021,
+    "shiftOrSet": "2021 Aug 31 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "torque 2 2 ML T− → (III) Impulse 1 I MLT− ⇒ (I) Tension force 2 MLT− ⇒ (IV) Surface tension 2 MT− ⇒ (II) Option (1)"
+  },
+  {
+    "questionText": "For an ideal gas the instantaneous change in pressure 'p' with volume 'v' is given by the equation dp dv = –ap. If p = p0 at v = 0 is the given boundary condition, then the maximum temperature one mole of gas can attain is : (Here R is the gas constant)",
+    "options": [
+      "0 p aeR",
+      "0 ap e R",
+      "infinity",
+      "0ºC"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "Thermodynamics",
+    "topic": "Thermodynamics — official JEE Main PYQ",
+    "year": 2021,
+    "shiftOrSet": "2021 Aug 31 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "0 p v p 0 dp a dv P =− ∫ ∫ 0 p n av p  =−     av 0 p p e− = For temperature maximum p-v product should be maximum av 0 p ve pv T nR R − = =     av av 0 p dT 0 e ve a dv R − − = ⇒  −   av 0 p e 1 av 0 R − − = 1 v , a = ∞ 0 0 p 1 p T Rae Rae = = at v = ∞ T = 0 Option (1) 6"
+  },
+  {
+    "questionText": "Which of the following equations is dimensionally incorrect ? Where t = time, h = height, s = surface tension, θ = angle, ρ = density, a, r = radius, g = acceleration due to gravity, v = volume , p = pressure, W = work done,  = torque, ∈= permittivity, E = electric field, J = current density, L = length.",
+    "options": [
+      "v = 4 pa 8 L π η",
+      "h = 2scos r g θ ρ",
+      "J = E t  ∈",
+      "W = θ"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "Current Electricity",
+    "topic": "Current Electricity — official JEE Main PYQ",
+    "year": 2021,
+    "shiftOrSet": "2021 Aug 31 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "(i) 4 pa dv 8 L dt π = η = Volumetric flow rate (poiseuille’s law) (ii) 2s h g cos r ρ= θ (iii) RHS ⇒ 2 0 1 a 1 4 r ε× × πε ε 2 q 1 t r = × 2 2 I IL L − = = LHS 2 I T IL A − = = (iv) W = θ Option (1)"
+  },
+  {
+    "questionText": "Angular momentum of a single particle moving with constant speed along circular path :",
+    "options": [
+      "changes in magnitude but remains same in the direction",
+      "remains same in magnitude and direction",
+      "remains same in magnitude but changes in the direction",
+      "is zero"
+    ],
+    "correctOptionIndex": 1,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "Mechanics",
+    "topic": "Mechanics — official JEE Main PYQ",
+    "year": 2021,
+    "shiftOrSet": "2021 Aug 31 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "v L mvr = And direction will be upward & remain constant Option (2)"
+  },
+  {
+    "questionText": "In an ac circuit, an inductor, a capacitor and a resistor are connected in series with XL = R = XC. Impedance of this circuit is :",
+    "options": [
+      "2R2",
+      "Zero",
+      "R",
+      "R 2"
+    ],
+    "correctOptionIndex": 2,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "Current Electricity",
+    "topic": "Current Electricity — official JEE Main PYQ",
+    "year": 2021,
+    "shiftOrSet": "2021 Aug 31 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "2 2 L C Z X X R = −  = R L C X X = Option (3)"
+  },
+  {
+    "questionText": "A moving proton and electron have the same de- Broglie wavelength. If K and P denote the K.E. and momentum respectively. Then choose the correct option :",
+    "options": [
+      "Kp < Ke and Pp = Pe",
+      "Kp = Ke and Pp = Pe",
+      "Kp < Ke and Pp < Pe",
+      "Kp > Ke and Pp = Pe"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "Mechanics",
+    "topic": "Mechanics — official JEE Main PYQ",
+    "year": 2021,
+    "shiftOrSet": "2021 Aug 31 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "P P h P λ= e e h P λ= P e λ=λ P e P P ⇒ =  2 P P P P K 2m =   2 e e e P K 2m = KP < Ke as mP > me Option (1) 7"
+  },
+  {
+    "questionText": "Consider a galvanometer shunted with 5Ω resistance and 2% of current passes through it. What is the resistance of the given galvanometer ?",
+    "options": [
+      "300 Ω",
+      "344 Ω",
+      "245 Ω",
+      "226 Ω"
+    ],
+    "correctOptionIndex": 2,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "Current Electricity",
+    "topic": "Current Electricity — official JEE Main PYQ",
+    "year": 2021,
+    "shiftOrSet": "2021 Aug 31 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "5Ω G i 0.02i 0.98i 0.02i Rg = 0.98i × 5 Rg = 245 Ω Option (3) SECTION-B"
+  },
+  {
+    "questionText": "When a rubber ball is taken to a depth of __________m in deep sea, its volume decreases by 0.5%. (The bulk modulus of rubber = 9.8 × 108 Nm–2 Density of sea water = 103 kgm–3 g = 9.8 m/s2)",
+    "options": [
+      "500",
+      "501",
+      "499",
+      "502"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "General Physics",
+    "topic": "General Physics — official JEE Main PYQ",
+    "year": 2021,
+    "shiftOrSet": "2021 Aug 31 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "P gh B V V V V Δ ρ =− =− Δ Δ             V B V h g Δ − = ρ 8 3 9.8 10 0.5 h 100 10 9.8 × × = × × h = 500"
+  },
+  {
+    "questionText": "A particle of mass 1 kg is hanging from a spring of force constant 100 Nm–1. The mass is pulled slightly downward and released so that it executes free simple harmonic motion with time period T. The time when the kinetic energy and potential energy of the system will become equal, is T x .The value of x is ________.",
+    "options": [
+      "8",
+      "9",
+      "7",
+      "10"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "General Physics",
+    "topic": "General Physics — official JEE Main PYQ",
+    "year": 2021,
+    "shiftOrSet": "2021 Aug 31 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "1kg k=100N/m KE = PE A y Asin t 2 = = ω 45° A° T T t 8 x = = x = 8"
+  },
+  {
+    "questionText": "If the sum of the heights of transmitting and receiving antennas in the line of sight of communication is fixed at 160 m, then the maximum range of LOS communication is _____km. (Take radius of Earth = 6400 km)",
+    "options": [
+      "64",
+      "65",
+      "63",
+      "66"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "General Physics",
+    "topic": "General Physics — official JEE Main PYQ",
+    "year": 2021,
+    "shiftOrSet": "2021 Aug 31 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "hT = hR = 160 … (i) T R d 2Rh 2Rh =  T R d 2R h h   =    d 2R x 160 x   =  −   8  d d 0 dx =   1 1 1 0 2 x 2 160 x −  = − 1 1 x 160 x = − x = 80 m max 80 20 d 2 6400 1000 1000   = ×      80 2 2 80 10 10 × = 8 2 2 2 2 =×× × = 64 km"
+  },
+  {
+    "questionText": "A square shaped wire with resistance of each side 3Ω is bent to form a complete circle. The resistance between two diametrically opposite points of the circle in unit of Ω will be ______.",
+    "options": [
+      "3",
+      "4",
+      "2",
+      "5"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "Current Electricity",
+    "topic": "Current Electricity — official JEE Main PYQ",
+    "year": 2021,
+    "shiftOrSet": "2021 Aug 31 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "3Ω 3Ω 3Ω 3Ω 6Ω 6Ω Req = 3Ω"
+  },
+  {
+    "questionText": "A wire having a linear mass density 9.0 × 10–4 kg/m is stretched between two rigid supports with a tension of 900 N. The wire resonates at a frequency of 500 Hz. The next higher frequency at which the same wire resonates is 550 Hz. The length of the wire is ______m.",
+    "options": [
+      "10",
+      "11",
+      "9",
+      "12"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "General Physics",
+    "topic": "General Physics — official JEE Main PYQ",
+    "year": 2021,
+    "shiftOrSet": "2021 Aug 31 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "4 kg 9.0 10 m − μ= × T = 900 N 4 T 900 V 1000m / s 9 10− = = = μ × f1 = 500 Hz f = 550 nV 500 2 = …. (i)   n 1 V 500 2  = … (ii) (ii) (i) V 50 2 = 1000 10 2 50 = = ×"
+  },
+  {
+    "questionText": "The voltage drop across 15Ω resistance in the given figure will be______V. 4Ω 4Ω 2Ω 15Ω 10Ω 12Ω 12Ω 8Ω 8Ω 12 V 1Ω",
+    "options": [
+      "6",
+      "7",
+      "5",
+      "8"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "Current Electricity",
+    "topic": "Current Electricity — official JEE Main PYQ",
+    "year": 2021,
+    "shiftOrSet": "2021 Aug 31 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "4Ω 4Ω 2Ω 15Ω 10Ω 12Ω 12Ω 8Ω 8Ω 12 V 1Ω 2Ω ⇒ effective circuit diagram will be 4Ω 6Ω i=1A i=1A i0=2 12V 1Ω 10Ω 9 4Ω 6Ω 1Ω 10Ω A ⇒ 4Ω 1Ω 10Ω A 15Ω 10Ω A B B Point drop across 6Ω = 1 × 6 = 6 = VAB ⇒ Hence point drop across 15Ω = 6 volt = VAB"
+  },
+  {
+    "questionText": "A block moving horizontally on a smooth surface with a speed of 40 ms–1 splits into two equal parts. If one of the parts moves at 60 ms–1 in the same direction, then the fractional change in the kinetic energy will be x : 4 where x =__________.",
+    "options": [
+      "1",
+      "2",
+      "0",
+      "3"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "General Physics",
+    "topic": "General Physics — official JEE Main PYQ",
+    "year": 2021,
+    "shiftOrSet": "2021 Aug 31 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "40m/s m v m/2 60m/s m/2 ⇒ Pi = Pf m × 40 = ×  × m m v 60 2 2 =  v 40 30 2 ⇒ v = 20 (K.E.)I =   × = 2 1 m 40 800m 2 (K.E.)f =      2 2 1 m 1 m . 20 . 60 2 2 2 2 = 1000 m Δ = − = K.E. 1000m 800m 200m   Δ = = = i K.E 200m 1 x K.E. 800m 4 4 x = 1"
+  },
+  {
+    "questionText": "The electric field in an electromagnetic wave is given by E = (50 NC–1) sinω (t–x/c) The energy contained in a cylinder of volume V is 5.5 × 10–12 J. The value of V is __________cm3.   –12 2 –1 –2 0 given 8.8 10 C N m ∈= ×",
+    "options": [
+      "500",
+      "501",
+      "499",
+      "502"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "General Physics",
+    "topic": "General Physics — official JEE Main PYQ",
+    "year": 2021,
+    "shiftOrSet": "2021 Aug 31 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "ω   = ω−     E 50sin t .x c Energy density = ∈ 2 0 0 1 E 2 Energy for volume V = ∈ 2 0 0 1 E .V 2 = 5.5 × 10–12 − − × × = × 12 12 18.8 10 2500V 5.5 10 2 × = = × 3 5.5 2 V .0005m 2500 8.8 = .0005 × 106 (c.m)3 = 500 (c.m)3"
+  },
+  {
+    "questionText": "A capacitor of 50 μF is connected in a circuit as shown in figure. The charge on the upper plate of the capacitor is__________μC. 2 kΩ 2 kΩ 2 kΩ 6V C = 50 μF",
+    "options": [
+      "100",
+      "101",
+      "99",
+      "102"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "General Physics",
+    "topic": "General Physics — official JEE Main PYQ",
+    "year": 2021,
+    "shiftOrSet": "2021 Aug 31 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "2kΩ i0 2kΩ 2kΩ C 6V i0= 1 mA Pot. Diff. across each resistor = 2V q = CV = 50 × 10–6 × 2 = 100 × 10–6 = 100 µC 10"
+  },
+  {
+    "questionText": "A car is moving on a plane inclined at 30º to the horizontal with an acceleration of 10 ms–2 parallel to the plane upward. A bob is suspended by a string from the roof of the car.The angle in degrees which the string makes with the vertical is______. (Take g = 10 ms–2)",
+    "options": [
+      "30",
+      "31",
+      "29",
+      "32"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "Mechanics",
+    "topic": "Mechanics — official JEE Main PYQ",
+    "year": 2021,
+    "shiftOrSet": "2021 Aug 31 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "30° a = 10 30° mgsin30° ma mgcos30° θ   ° θ= ° mgsin30 ma tan 30 mgcos30     θ= = 5 10 1 2 tan 30 5 3 3 θ = − θ 1 tan 3 3 1 1 tan 3 θ= − θ 3tan 1 3 3tan θ= 2 3 tan 2 θ=1 tan 3 θ = 30° 1 FINAL JEE–MAIN EXAMINATION – AUGUST, 2021 (Held On Tuesday 31st August, 2021) TIME : 9 : 00 AM to 12 : 00 NOON"
+  },
+  {
+    "questionText": "The correct order of reactivity of the given chlorides with acetate in acetic acid is :",
+    "options": [
+      "Cl CH3 Cl CH3 Cl CH3 CH2Cl > > >",
+      "CH2Cl Cl CH3 Cl CH3 > > > CH3 Cl",
+      "Cl CH3 CH2Cl CH3 Cl CH Cl > > >",
+      "Cl CH3 Cl CH3 Cl CH3 CH2Cl > > >"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "General Chemistry",
+    "topic": "General Chemistry — official JEE Main PYQ",
+    "year": 2021,
+    "shiftOrSet": "2021 Aug 31 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "As it is example of SN 1. so carbocation stability , reaction rate  Cl Cl CH3 Cl CH3 CH2 – Cl > > > + + + > > >"
+  },
+  {
+    "questionText": "Select the graph that correctly describes the adsorption isotherms at two temperatures T1 and T2 (T1 > T2) for a gas : (x – mass of the gas adsorbed ; m – mass of adsorbent ; P – pressure)",
+    "options": [
+      "T2 T1 P",
+      "T1 T2 P",
+      "T1 T2 P",
+      "T2 T1 P"
+    ],
+    "correctOptionIndex": 3,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "General Chemistry",
+    "topic": "General Chemistry — official JEE Main PYQ",
+    "year": 2021,
+    "shiftOrSet": "2021 Aug 31 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "1/n x 1 P 0 1 m n   α       On Increasing temperature x m decreases.  adsorption is generally exothermic T2 T1 P x/m (T1 > T2)"
+  },
+  {
+    "questionText": "The major component/ingredient of Portland Cement is :",
+    "options": [
+      "tricalcium aluminate",
+      "tricalcium silicate",
+      "dicalcium aluminate",
+      "dicalcium silicate"
+    ],
+    "correctOptionIndex": 1,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "General Chemistry",
+    "topic": "General Chemistry — official JEE Main PYQ",
+    "year": 2021,
+    "shiftOrSet": "2021 Aug 31 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "Major component of portland cement is \"Tricalcium silicate (51% , 3CaO.SiO2)"
+  },
+  {
+    "questionText": "In the structure of the dichromate ion, there is a :",
+    "options": [
+      "linear symmetrical Cr–O–Cr bond.",
+      "non-linear symmetrical Cr–O–Cr bond.",
+      "linear unsymmetrical Cr–O–Cr bond.",
+      "non-linear unsymmetrical Cr–O–Cr bond."
+    ],
+    "correctOptionIndex": 1,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "General Chemistry",
+    "topic": "General Chemistry — official JEE Main PYQ",
+    "year": 2021,
+    "shiftOrSet": "2021 Aug 31 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "Cr –O O O O Cr O O O– dichromate ion contain non-linear symmetrical Cr–O–Cr Bond"
+  },
+  {
+    "questionText": "Which one of the following compounds contains β-C1-C4 glycosidic linkage ?",
+    "options": [
+      "Lactose",
+      "Sucrose",
+      "Maltose",
+      "Amylose"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "Inorganic Chemistry",
+    "topic": "Inorganic Chemistry — official JEE Main PYQ",
+    "year": 2021,
+    "shiftOrSet": "2021 Aug 31 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "In Lactose it is β C1 – C4 glycosidic linkage. In Maltose, Amylose α C1 – C4 glycosidic linkage is present"
+  },
+  {
+    "questionText": "The major products A and B in the following set of reactions are :   4 3 LiAlH H O A OH CN  → 3 2 4 H O H SO B",
+    "options": [
+      "A = OH OH , B = OH CHO",
+      "A = OH CHO , B = OH CO2H",
+      "A = OH NH2 , B = COOH",
+      "A = OH NH2 , B = OH CHO"
+    ],
+    "correctOptionIndex": 2,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "Organic Chemistry",
+    "topic": "Organic Chemistry — official JEE Main PYQ",
+    "year": 2021,
+    "shiftOrSet": "2021 Aug 31 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "OH CH2 – NH2 H3O+ OH C  N H3O+ OH C–OH H2SO4 O LiAlH4 CO2H"
+  },
+  {
+    "questionText": "Which one of the following lanthanides exhibits +2 oxidation state with diamagnetic nature ? (Given Z for Nd = 60, Yb = 70, La = 57, Ce =58)",
+    "options": [
+      "Nd",
+      "Yb",
+      "La",
+      "Ce"
+    ],
+    "correctOptionIndex": 1,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "Inorganic Chemistry",
+    "topic": "Inorganic Chemistry — official JEE Main PYQ",
+    "year": 2021,
+    "shiftOrSet": "2021 Aug 31 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "Ytterbium shows +2 oxidation state with diamagnetic nature So ans is 2"
+  },
+  {
+    "questionText": "Given below are two statements : one is labelled as Assertion (A) and the other is labelled as Reason (R). Assertion (A) : Aluminium is extracted from bauxite by the electrolysis of molten mixture of Al2O3 with cryolite. Reason (R) : The oxidation state of Al in cryolite is +3. In the light of the above statements, choose the most appropriate answer from the options given below :",
+    "options": [
+      "(A) is true but (R) is false",
+      "(A) is false but (R) is true.",
+      "Both (A) and (R) are correct and (R) is the correct explanation of (A)",
+      "Both (A) and (R) are correct but (R) is not the correct explanation of (A)"
+    ],
+    "correctOptionIndex": 3,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "Inorganic Chemistry",
+    "topic": "Inorganic Chemistry — official JEE Main PYQ",
+    "year": 2021,
+    "shiftOrSet": "2021 Aug 31 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "(A) Aluminium is reactive metal so Aluminium is extracted by electrolysis of Alumina with molten mixture of Cryolite (B) Cryolite, Na3AlF6 Here Al is in +3 O.S. So Answer is 4"
+  },
+  {
+    "questionText": "The major product formed in the following reaction is : CH3—C——CH—CH3 CH3 CH3 OH → 2 4 conc.H SO a few drops Major product",
+    "options": [
+      "CH3—C==CH—CH2CH3 CH3",
+      "CH3 CH3 CH3 H3C 3",
+      "C==CH—CH3 CH3 CH3",
+      "CH3—C——CH==CH2 CH3 CH3"
+    ],
+    "correctOptionIndex": 1,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "Organic Chemistry",
+    "topic": "Organic Chemistry — official JEE Main PYQ",
+    "year": 2021,
+    "shiftOrSet": "2021 Aug 31 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "CH3—C——CH—CH3 CH3 CH3 OH H+ few drops H3C—C——CH+—CH3 CH3 CH3 1, 2, shift of CH3 H3C H3C C—CH CH3 CH3 –H+ C = C + CH3 CH3 H3C H3C"
+  },
+  {
+    "questionText": "Monomer of Novolac is :",
+    "options": [
+      "3-Hydroxybutanoic acid",
+      "phenol and melamine",
+      "o-Hydroxymethylphenol",
+      "1,3-Butadiene and styrene"
+    ],
+    "correctOptionIndex": 2,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "Organic Chemistry",
+    "topic": "Organic Chemistry — official JEE Main PYQ",
+    "year": 2021,
+    "shiftOrSet": "2021 Aug 31 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "Monomer of Novolac is CH2OH O-hydroxy methyl phenol"
+  },
+  {
+    "questionText": "Given below are two statements : Statement-I : The process of producing syn-gas is called gasification of coal. Statement-II : The composition of syn-gas is CO + CO2 + H2 (1 : 1 : 1) In the light of the above statements, choose the most appropriate answer from the options given below :",
+    "options": [
+      "Statement-I is false but Statement-II is true",
+      "Statement-I is true but Statement-II is false",
+      "Both Statement-I and Statement-II are false",
+      "Both Statement-I and Statement-II are true"
+    ],
+    "correctOptionIndex": 1,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "General Chemistry",
+    "topic": "General Chemistry — official JEE Main PYQ",
+    "year": 2021,
+    "shiftOrSet": "2021 Aug 31 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "The process of producing syn-gas from coal is called gasification of coal. Syn-gas having composition of CO & H2 in 1 : 1"
+  },
+  {
+    "questionText": "Given below are two statements : one is labelled as Assertion (A) and the other is labelled as Reason (R). Assertion (A) : Treatment of bromine water with propene yields 1-bromopropan-2-ol. Reason (R) : Attack of water on bromonium ion follows Markovnikov rule and results in 1-bromopropan-2-ol. In the light of the above statements, choose the most appropriate answer from the options given below :",
+    "options": [
+      "Both (A) and (R) are true but (R) is NOT the correct explanation of (A)",
+      "(A) is false but (R) is true.",
+      "Both (A) and (R) are true and (R) is the correct explanation of (A)",
+      "(A) is true but (R) is false"
+    ],
+    "correctOptionIndex": 2,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "General Chemistry",
+    "topic": "General Chemistry — official JEE Main PYQ",
+    "year": 2021,
+    "shiftOrSet": "2021 Aug 31 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "CH3–CH = CH2 Br2 CH3–CH–CH2 Br + H2O CH3–CH–CH2Br OH M. Rule Its IUPAC name 1-bromopropan–2-ol A and R are true and (R) is the correct explanation of (A)"
+  },
+  {
+    "questionText": "The denticity of an organic ligand, biuret is :",
+    "options": [
+      "2",
+      "4",
+      "3",
+      "6"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "Organic Chemistry",
+    "topic": "Organic Chemistry — official JEE Main PYQ",
+    "year": 2021,
+    "shiftOrSet": "2021 Aug 31 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "M NH2–C–NH–C–NH2 O O Biuret :- Bidentate ligand The denticity of organic ligand is 2."
+  },
+  {
+    "questionText": "Given below are two statements : one is labelled as Assertion (A) and the other is labelled as Reason (R). Assertion (A) : Metallic character decreases and non-metallic character increases on moving from left to right in a period. 4 Reason (R) : It is due to increase in ionisation enthalpy and decrease in electron gain enthalpy, when one moves from left to right in a period. In the light of the above statements, choose the most appropriate answer from the options given below :",
+    "options": [
+      "(A) is false but (R) is true.",
+      "(A) is true but (R) is false",
+      "Both (A) and (R) are correct and (R) is the correct explanation of (A)",
+      "Both (A) and (R) are correct but (R) is not the correct explanation of (A)"
+    ],
+    "correctOptionIndex": 1,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "Physical Chemistry",
+    "topic": "Physical Chemistry — official JEE Main PYQ",
+    "year": 2021,
+    "shiftOrSet": "2021 Aug 31 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "From left to right in periodic table :- Metallic character decreases Non-metallic character increases ⇒ It is due to increase in ionization enthalpy and increase in electron gain enthalpy."
+  },
+  {
+    "questionText": "Choose the correct name for compound given below : Br",
+    "options": [
+      "(4E)-5-Bromo-hex-4-en-2-yne",
+      "(2E)-2-Bromo-hex-4-yn-2-ene",
+      "(2E)-2-Bromo-hex-2-en-4-yne",
+      "(4E)-5-Bromo-hex-2-en-4-yne"
+    ],
+    "correctOptionIndex": 2,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "Inorganic Chemistry",
+    "topic": "Inorganic Chemistry — official JEE Main PYQ",
+    "year": 2021,
+    "shiftOrSet": "2021 Aug 31 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "Br (h.p) (II) (l.p) (h.p) 4 5 (l.p) 2 h.p. higher priority l.p. lower priority ⇒ ⇒ 2E –2- bromo hex –2- en–4-yne"
+  },
+  {
+    "questionText": "Which one of the following is the correct PV vs P plot at constant temperature for an ideal gas ? (P and V stand for pressure and volume of the gas respectively)",
+    "options": [
+      "PV P",
+      "PV P",
+      "PV P",
+      "PV P"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "General Chemistry",
+    "topic": "General Chemistry — official JEE Main PYQ",
+    "year": 2021,
+    "shiftOrSet": "2021 Aug 31 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "PV = nRT (n,T constant) PV = constant PV P"
+  },
+  {
+    "questionText": "Given below are two statements : one is labelled as Assertion (A) and the other is labelled as Reason (R) : Assertion (A) : A simple distillation can be used to separate a mixture of propanol and propanone. Reason (R) : Two liquids with a difference of more than 20°C in their boiling points can be separated by simple distillations. In the light of the above statements, choose the most appropriate answer from the options given below :",
+    "options": [
+      "(A) is false but (R) is true.",
+      "Both (A) and (R) are correct but (R) is not the correct explanation of (A)",
+      "(A) is true but (R) is false",
+      "Both (A) and (R) are correct and (R) is the correct explanation of (A)"
+    ],
+    "correctOptionIndex": 3,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "General Chemistry",
+    "topic": "General Chemistry — official JEE Main PYQ",
+    "year": 2021,
+    "shiftOrSet": "2021 Aug 31 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "Both assertion & reason are correct & (R) is the correct explanation of (A)"
+  },
+  {
+    "questionText": "Which one of the following 0.10 M aqueous solutions will exhibit the largest freezing point depression ?",
+    "options": [
+      "hydrazine",
+      "glucose",
+      "glycine",
+      "KHSO4"
+    ],
+    "correctOptionIndex": 3,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "Physical Chemistry",
+    "topic": "Physical Chemistry — official JEE Main PYQ",
+    "year": 2021,
+    "shiftOrSet": "2021 Aug 31 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "18.  Van't Hoff factor is highest for KHSO4  colligative property (ΔTf) will be highest for KHSO4"
+  },
+  {
+    "questionText": "BOD values (in ppm) for clean water (A) and polluted water (B) are expected respectively :",
+    "options": [
+      "A > 50, B < 27",
+      "A > 25, B < 17",
+      "A < 5, B > 17",
+      "A > 15, B > 47"
+    ],
+    "correctOptionIndex": 2,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "General Chemistry",
+    "topic": "General Chemistry — official JEE Main PYQ",
+    "year": 2021,
+    "shiftOrSet": "2021 Aug 31 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "BOD values of clean water (A) is less than 5 ppm So A < 5 BOD values of polluted water (B is greater than 17 ppm So B > 17 So Ans. is 3"
+  },
+  {
+    "questionText": "The structure of product C, formed by the following sequence of reactions is : CH3COOH+SOCl2 →A → 3 Benzene AlCl B −  → KCN OH C",
+    "options": [
+      "OH CH3 NC",
+      "CH3 O CN",
+      "C H CH3 COOH",
+      "CH2–CH2CN"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "Organic Chemistry",
+    "topic": "Organic Chemistry — official JEE Main PYQ",
+    "year": 2021,
+    "shiftOrSet": "2021 Aug 31 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "CH3–C–OH + SOCl2 O →CH3–C–Cl O C–CH3 O (A) (B) B + KCN +OH– C–CN OH CH3 SECTION-B"
+  },
+  {
+    "questionText": "Consider the following cell reaction : Cd(s)+Hg2SO4(s)+ 2 ( ) 9 H O 5 l  4 2 ( ) ( ) 9 CdSO . H O 2Hg 5 s l The value of 0 cell E is 4.315 V at 25°C. If ΔH° = –825.2 kJ mol –1, the standard entropy change ΔS° in J K –1 is ______. (Nearest integer) [Given : Faraday constant = 96487 C mol –1]",
+    "options": [
+      "25",
+      "26",
+      "24",
+      "27"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "Organic Chemistry",
+    "topic": "Organic Chemistry — official JEE Main PYQ",
+    "year": 2021,
+    "shiftOrSet": "2021 Aug 31 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "o o o o o o G nFE H T S H nFE T Δ =− =Δ −Δ Δ  =    3 825.2 10 2 96487 4.315 298 − ×  × × = 3 3 825.2 10 832.682 10 298 − ×  × = 3 1 1 7.483 10 25.11 JK mol 298 − − × = =  Nearest integer answer is 25"
+  },
+  {
+    "questionText": "The molarity of the solution prepared by dissolving 6.3 g of oxalic acid (H2C2O4.2H2O) in 250 mL of water in mol L –1 is x × 10 –2. The value of x is ________. (Nearest integer) [Atomic mass : H : 1.0, C : 12.0, O : 16.0]",
+    "options": [
+      "20",
+      "21",
+      "19",
+      "22"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "Physical Chemistry",
+    "topic": "Physical Chemistry — official JEE Main PYQ",
+    "year": 2021,
+    "shiftOrSet": "2021 Aug 31 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "[H2C2O4.2H2O] =  W weight/M V L ⇒ x × 10 –2 = 6.3 /126 250 /1000 x = 20 6"
+  },
+  {
+    "questionText": "Consider the sulphides HgS, PbS, CuS, Sb2S3, As2S3 and CdS. Number of these sulphides soluble in 50% HNO3 is ________.",
+    "options": [
+      "4",
+      "5",
+      "3",
+      "6"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "General Chemistry",
+    "topic": "General Chemistry — official JEE Main PYQ",
+    "year": 2021,
+    "shiftOrSet": "2021 Aug 31 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "Pbs, CuS, As2S3, CdS are soluble in 50% HNO3 HgS, Sb2S3 are insoluble in 50% HNO3 So Answer is 4."
+  },
+  {
+    "questionText": "The total number of reagents from those given below, that can convert nitrobenzene into aniline is ______. (Integer answer) I. Sn – HCl II. Sn – NH4OH III. Fe – HCl IV. Zn – HCl V. H2 – Pd VI. H2 – Raney Nickel",
+    "options": [
+      "5",
+      "6",
+      "4",
+      "7"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "Organic Chemistry",
+    "topic": "Organic Chemistry — official JEE Main PYQ",
+    "year": 2021,
+    "shiftOrSet": "2021 Aug 31 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "NO2 NH2 Reagents used can be (i) Sn + HCl (ii) Fe + HCl (iii) Zn + HCl (iv) H2 – Pd (v) H2 (Raney Ni)"
+  },
+  {
+    "questionText": "The number of halogen/(s) forming halic (V) acid is __________.",
+    "options": [
+      "3",
+      "4",
+      "2",
+      "5"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "General Chemistry",
+    "topic": "General Chemistry — official JEE Main PYQ",
+    "year": 2021,
+    "shiftOrSet": "2021 Aug 31 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "The number of halogen forming halic (V) acid HClO3 HBrO3 HIO3 So Answer is 3"
+  },
+  {
+    "questionText": "For a first order reaction, the ratio of the time for 75% completion of a reaction to the time for 50% completion is _______. (Integer answer)",
+    "options": [
+      "2",
+      "3",
+      "1",
+      "4"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "Organic Chemistry",
+    "topic": "Organic Chemistry — official JEE Main PYQ",
+    "year": 2021,
+    "shiftOrSet": "2021 Aug 31 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "2.303 a k log t a x = − 50% 75% 2.303 100 2.303 100 log log t 100 50 t 100 75 = − − t75% = 2 t50%"
+  },
+  {
+    "questionText": "The number of hydrogen bonded water molecule(s) associated with stoichiometry CuSO4.5H2O is _______.",
+    "options": [
+      "1",
+      "2",
+      "0",
+      "3"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "Physical Chemistry",
+    "topic": "Physical Chemistry — official JEE Main PYQ",
+    "year": 2021,
+    "shiftOrSet": "2021 Aug 31 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "O H H O H H O H H S O– O O O– O Cu2+ H O H H H One hydrogen bonded H2O molecule"
+  },
+  {
+    "questionText": "According to the following figure, the magnitude of the enthalpy change of the reaction A + B → M + N in kJ mol –1 is equal to _________. (Integer answer) x y z Reaction Coordinate Energy A+B x=20 kJ mol–1 y=45 kJ mol–1 z=15 kJ mol–1 M+N",
+    "options": [
+      "45",
+      "46",
+      "44",
+      "47"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "Organic Chemistry",
+    "topic": "Organic Chemistry — official JEE Main PYQ",
+    "year": 2021,
+    "shiftOrSet": "2021 Aug 31 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "x y z Reaction Coordinate Energy A+B x=20 kJ mol–1 y=45 kJ mol–1 z=15 kJ mol–1 M+N f b a a H E E Δ = − = 20 – 65 = – 45 KJ/ mol |ΔH| = 45 KJ/mol"
+  },
+  {
+    "questionText": "Ge(Z = 32) in its ground state electronic configuration has x completely filled orbitals with ml = 0. The value of x is _______.",
+    "options": [
+      "7",
+      "8",
+      "6",
+      "9"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "General Chemistry",
+    "topic": "General Chemistry — official JEE Main PYQ",
+    "year": 2021,
+    "shiftOrSet": "2021 Aug 31 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "1s2 2s2 2p6 3s 3p6 4s2 3d10 4p2 m = 0 0 –1 0 +1 0 –1 0 +1 0 –2 –1 0 (1) (1) (1) (1) (1) (1) (1) +1 +2 Completely filled orbital with mλ = 0 are = 1+1+1+1+1+1+1 = 7 So Answer is 7"
+  },
+  {
+    "questionText": "A3B2 is a sparingly soluble salt of molar mass M (g mol –1) and solubility x g L –1 . The solubility product satisfies Ksp =       5 x M a . The value of a is ________. (Integer answer)",
+    "options": [
+      "108",
+      "109",
+      "107",
+      "110"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "General Chemistry",
+    "topic": "General Chemistry — official JEE Main PYQ",
+    "year": 2021,
+    "shiftOrSet": "2021 Aug 31 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "A3B2 (s)  (aq ) 2 3A + (aq ) 3 2B− 3s 2s KSP = (3s) 3 (2s) 2 KSP = 108 S 5 & s = (X/M) 5 SP x K 108 m   =     given KSP = a 5 x m       comparing a = 108 1 FINAL JEE–MAIN EXAMINATION – AUGUST, 2021 (Held On Tuesday 31st August, 2021) TIME : 9 : 00 AM to 12 : 00 NOON"
+  },
+  {
+    "questionText": "Let *, { } , Î Ù Ú be such that the Boolean expression (p * ~q) Þ (p q) is a tautology. Then :",
+    "options": [
+      "* = Ú, = Ú",
+      "* = Ù, = Ù",
+      "* = Ù, = Ú",
+      "* = Ú, = Ù"
+    ],
+    "correctOptionIndex": 2,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "General Mathematics",
+    "topic": "General Mathematics — official JEE Main PYQ",
+    "year": 2021,
+    "shiftOrSet": "2021 Aug 31 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "(p Ù ~q) ® (p Ú q) is tautology ( ) ( ) p q ~ q p ~ q p q p ~ q p q T T F F T T T F T T T T F T F F T T F F T F F T Ù Ú Ù ® Ú"
+  },
+  {
+    "questionText": "The number of real roots of the equation e 4x + 2e 3x – e x – 6 = 0 is :",
+    "options": [
+      "2",
+      "4",
+      "1",
+      "0"
+    ],
+    "correctOptionIndex": 2,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "General Mathematics",
+    "topic": "General Mathematics — official JEE Main PYQ",
+    "year": 2021,
+    "shiftOrSet": "2021 Aug 31 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "Let e x = t > 0 ƒ(t) = t 4 + 2t 3 – t – 6 = 0 ƒ'(t) = 4t 3 + 6t 2 – 1 0 a 1 + – ƒ\"(t) = 12t 2 + 12t > 0 2 1 0 –4 –6 a ƒ(0) = –6, ƒ(1) = –4, ƒ(2) = 24 Þ Number of real roots = 1"
+  },
+  {
+    "questionText": "The sum of 10 terms of the series 2 2 2 2 2 2 3 5 7 .... 1 2 2 3 3 4 + + + ´ ´ ´ is :",
+    "options": [
+      "1",
+      "120 121",
+      "99 100",
+      "143 144"
+    ],
+    "correctOptionIndex": 1,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "General Mathematics",
+    "topic": "General Mathematics — official JEE Main PYQ",
+    "year": 2021,
+    "shiftOrSet": "2021 Aug 31 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "2 2 2 2 2 2 2 2 2 2 2 2 2 1 3 2 4 3 S ... 1 2 2 3 3 4 - - - = + + + ´ ´ ´ 2 2 2 2 2 2 2 2 1 1 1 1 1 1 1 1 ... 1 2 2 3 3 4 10 11 é ù é ù é ù é ù = - + - + - + + - ê ú ê ú ê ú ê ú ë û ë û ë û ë û 1 1 121 = - 120 121 ="
+  },
+  {
+    "questionText": "Let the equation of the plane, that passes through the point (1, 4, –3) and contains the line of intersection of the planes 3x – 2y + 4z – 7 = 0 and x + 5y – 2z + 9 = 0, be ax + by + gz + 3 = 0, then a + b + g is equal to :",
+    "options": [
+      "23",
+      "15",
+      "23",
+      "15"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "Coordinate Geometry",
+    "topic": "Coordinate Geometry — official JEE Main PYQ",
+    "year": 2021,
+    "shiftOrSet": "2021 Aug 31 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "Equation of plane is 3x – 2y + 4z – 7 + l(x + 5y – 2z + 9) = 0 (3 + l)x + (5l – 2)y + (4 – 2l)z + 9l – 7 = 0 passing through (1, 4, –3) Þ 3 + l + 20 l – 8 – 12 + 6 l + 9l – 7 = 0 2 3 Þ l = Þ equation of plane is –11x – 4y – 8z + 3 = 0 Þ a + b + g = –23 2 Final JEE-Main Exam August, 2021/31-08-2021/Morning Session"
+  },
+  {
+    "questionText": "Let f be a non–negative function in [0, 1] and twice differentiable in (0, 1). If ( ) ( ) ( ) x x 2 0 0 1 f ' t dt f t dt, - = ò ò 0 £ x £ 1 and f(0) = 0, then ( ) x 2 0 x 0 1 lim f t dt x ® ò :",
+    "options": [
+      "equals 0",
+      "equals 1",
+      "does not exist",
+      "equals 1 2"
+    ],
+    "correctOptionIndex": 3,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "Calculus",
+    "topic": "Calculus — official JEE Main PYQ",
+    "year": 2021,
+    "shiftOrSet": "2021 Aug 31 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "( ) ( ) ( ) x x 2 0 0 1 ƒ' t dt ƒ t dt - = ò ò 0 £ x £ 1 differentiating both the sides ( ) ( ) ( ) 2 1 ƒ' x ƒ x - = Þ 1 – (ƒ'(x)) 2 = ƒ 2(x) ( ) ( ) 2 ƒ' x 1 1 ƒ x = - sin –1 ƒ(x) = x + C Q ƒ(0) = 0 Þ C = 0 Þ ƒ(x) = sinx Now x 0 2 x 0 sint dt 0 1 lim 0 2 x ® æ ö = ç ÷ è ø ò"
+  },
+  {
+    "questionText": "Let ar and b r be two vectors such that 2a 3b 3a b + = + r r r r and the angle between ar and b r is 60°. If 1 a 8 r is a unit vector, then b r is equal to :",
+    "options": [
+      "4",
+      "6",
+      "5",
+      "8"
+    ],
+    "correctOptionIndex": 2,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "Vectors and 3D Geometry",
+    "topic": "Vectors and 3D Geometry — official JEE Main PYQ",
+    "year": 2021,
+    "shiftOrSet": "2021 Aug 31 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "2 2 3a b 2a 3b + = + r r r r ( ) ( ) ( ) ( ) 3a b . 3a b 2a 3b . 2a 3b + + = + + r r r r r r r r 9a.a 6a.b b.b 4a.a 12a.b 9.b.b + + = + + r r r r r r r r r r r r 2 2 5 a 6a.b 8 b - = r r r r 5(8) 2 – 6.8. b r cos60° = 8 2 b r 1 a 1 8 a 8 æ ö = ç ÷ ç ÷ ç ÷ Þ = è ø r Q r 2 40 3 b b - = r r 2 b 3 b 40 0 Þ + - = r r b 8 = - r , b 5 = r (rejected)"
+  },
+  {
+    "questionText": "The function 2 2 9x 12x 4 f(x) x 2x 3 · e - + = - - is not differentiable at exactly :",
+    "options": [
+      "four points",
+      "three points",
+      "two points",
+      "one point"
+    ],
+    "correctOptionIndex": 2,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "Calculus",
+    "topic": "Calculus — official JEE Main PYQ",
+    "year": 2021,
+    "shiftOrSet": "2021 Aug 31 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "ƒ(x) = |(x – 3) (x + 1)| . ( ) 2 3x 2 e - ( ) ( )( ) ( ) ( ) ( )( ) ( ) [ ] ( ) ( ) ( ) ( ) 2 2 2 3x 2 3x 2 3x 2 x 3 x 1 .e ; x 3, ƒ x x 3 x 1 .e ; x 1,3 x 3 . x 1 .e ; x – , 1 - - - ì - + Î ¥ ïï = - - + Î - í ï - + Î ¥ - ïî Clearly, non-differentiable at x = –1 & x = 3."
+  },
+  {
+    "questionText": "Three numbers are in an increasing geometric progression with common ratio r. If the middle number is doubled, then the new numbers are in an arithmetic progression with common difference d. If the fourth term of GP is 3 r 2, then r 2 – d is equal to :",
+    "options": [
+      "7 – 7 3",
+      "7 + 3",
+      "7 – 3",
+      "7 + 3 3"
+    ],
+    "correctOptionIndex": 1,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "General Mathematics",
+    "topic": "General Mathematics — official JEE Main PYQ",
+    "year": 2021,
+    "shiftOrSet": "2021 Aug 31 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "Let numbers be a r , a, ar ® G.P a r , 2a, ar ® A.P Þ 4a = a r + ar Þ 1 r 4 r + = r 2 3 = ± 4 th form of G.P = 3r 2 Þ ar 2 = 3r 2 Þ a = 3 r = 2 + 3 , a = 3, d = 2a – a r = 3 3 ( ) 2 2r d 2 3 3 3 - = + - 7 4 3 3 3 = + - 7 3 = + 3 Final JEE-Main Exam August, 2021/31-08-2021/Morning Session"
+  },
+  {
+    "questionText": "Which of the following is not correct for relation R on the set of real numbers ?",
+    "options": [
+      "(x, y) Î R Û 0 < x – y £ 1 is neither transitive nor symmetric.",
+      "(x, y) Î R Û 0 < x y - £ 1 is symmetric and transitive.",
+      "(x, y) Î R Û x – y £ 1 is reflexive but not symmetric.",
+      "(x, y) Î R Û x y - £ 1 is reflexive and symmetric."
+    ],
+    "correctOptionIndex": 1,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "General Mathematics",
+    "topic": "General Mathematics — official JEE Main PYQ",
+    "year": 2021,
+    "shiftOrSet": "2021 Aug 31 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "Note that (1,2) and (2,3) satisfy 0 < |x – y| £ 1 but (1,3) does not satisfy it so 0 £ |x – y| £ 1 is symmetric but not transitive So, (2) is correct."
+  },
+  {
+    "questionText": "The integral ( ) ( ) 3 5 4 1 dx x 1 x 2 - + ò is equal to : (where C is a constant of integration)",
+    "options": [
+      "1 4 3 x 2 4 x 1 + æ ö ç ÷ è ø - + C",
+      "5 4 3 x 2 4 x 1 + æ ö ç ÷ è ø - + C",
+      "1 4 4 x 1 3 x 2 - æ ö ç ÷ + è ø + C",
+      "5 4 4 x 1 3 x 2 - æ ö ç ÷ + è ø + C"
+    ],
+    "correctOptionIndex": 2,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "Calculus",
+    "topic": "Calculus — official JEE Main PYQ",
+    "year": 2021,
+    "shiftOrSet": "2021 Aug 31 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "( ) ( ) 3/4 5/4 dx x 1 x 2 - + ò ( ) 5/4 2 dx x 2 . x 1 x 1 = + æ ö - ç ÷ - è ø ò put x 2 t x 1 + = - 5/4 1 dt 3 t = - ò 1/4 4 1 . C 3 t = + 1/4 4 x 1 C 3 x 2 - æ ö = + ç ÷ + è ø"
+  },
+  {
+    "questionText": "If p and q are the lengths of the perpendiculars from the origin on the lines, x cosec a – y sec a = kcot 2a and x sin a + y cosa = k sin 2a respectively, then k 2 is equal to :",
+    "options": [
+      "4p 2 + q 2",
+      "2p 2 + q 2",
+      "p 2 + 2q 2",
+      "p 2 + 4q 2"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "Coordinate Geometry",
+    "topic": "Coordinate Geometry — official JEE Main PYQ",
+    "year": 2021,
+    "shiftOrSet": "2021 Aug 31 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "First line is x y kcos2 sin cos sin2 a - = a a a Þ xcosa – ysina = k 2 cos2a Þ p = k cos 2 a Þ 2p = |kcos2a| …(i) second line is xsina + ycosa = ksin2a Þ q = |ksin2a| …(ii) Hence 4p 2 + q 2 = k 2 (From (i) & (ii))"
+  },
+  {
+    "questionText": "cosec18° is a root of the equation :",
+    "options": [
+      "x 2 + 2x – 4 = 0",
+      "4x 2 + 2x – 1 = 0",
+      "x 2 – 2x + 4 = 0",
+      "x 2 – 2x – 4 = 0"
+    ],
+    "correctOptionIndex": 3,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "General Mathematics",
+    "topic": "General Mathematics — official JEE Main PYQ",
+    "year": 2021,
+    "shiftOrSet": "2021 Aug 31 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "1 4 cosec18 5 1 sin18 5 1 ° = = = + ° - Let cosec18° = x = 5 1 + x 1 5 Þ - = Squaring both sides, we get x 2 – 2x + 1 = 5 Þ x 2 – 2x – 4 = 0"
+  },
+  {
+    "questionText": "If the following system of linear equations 2x + y + z = 5 x – y + z = 3 x + y + az = b has no solution, then :",
+    "options": [
+      "a = – 1 3 , b ¹ 7 3",
+      "a ¹ 1 3 , b = 7 3",
+      "a ¹ – 1 3 , b = 7 3",
+      "a = 1 3 , b ¹ 7 3"
+    ],
+    "correctOptionIndex": 3,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "Coordinate Geometry",
+    "topic": "Coordinate Geometry — official JEE Main PYQ",
+    "year": 2021,
+    "shiftOrSet": "2021 Aug 31 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "Here ( ) ( ) 2 1 1 2 a 1 1 a 1 1 1 D 1 1 1 1 3a 1 1 a = - - - - + + = - = - ( ) ( ) ( ) 3 2 1 5 2 b 3 1 b 3 5 1 1 D 1 1 3 7 3b 1 1 b = - - - - + + = - = - for 1 a 3 = , 7 b 3 ¹ , system has no solutions"
+  },
+  {
+    "questionText": "The length of the latus rectum of a parabola, whose vertex and focus are on the positive x–axis at a distance R and S (>R) respectively from the origin, is :",
+    "options": [
+      "4(S + R)",
+      "2(S – R)",
+      "4(S – R)",
+      "2(S + R)"
+    ],
+    "correctOptionIndex": 2,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "Coordinate Geometry",
+    "topic": "Coordinate Geometry — official JEE Main PYQ",
+    "year": 2021,
+    "shiftOrSet": "2021 Aug 31 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "V F (R,0) (S,0) V ® Vertex F ® focus VF = S – R So latus rectum = 4(S – R)"
+  },
+  {
+    "questionText": "If the function ( ) x a e x b 2 2 2 1 1 log , x 0 x 1 f x k , x 0 cos x sin x 1 , x 0 x 1 1 ì æ ö + ï < ç ÷ ç ÷ - ï è ø ï = = í ï - - ï > ï + - î is continuous at x = 0, then 1 1 4 a b k + + is equal to :",
+    "options": [
+      "5",
+      "5",
+      "4",
+      "4"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "Calculus",
+    "topic": "Calculus — official JEE Main PYQ",
+    "year": 2021,
+    "shiftOrSet": "2021 Aug 31 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "If ƒ(x) is continuous at x = 0, RHL = LHL = ƒ(0) ( ) 2 2 2 2 2 x 0 x 0 cos x sin x 1 x 1 1 lim ƒ x lim . x 1 1 x 1 1 + + ® ® - - + + = + - + + (Rationalisation) ( ) 2 2 2 x 0 2sin x lim . x 1 1 4 x + ® - + + = - ( ) x 0 x 0 x 1 1 a lim ƒ x lim n x x 1 b - - ® ® æ ö + ç ÷ = ç ÷ ç ÷ - ç ÷ è ø l x 0 x x n 1 n 1 a b lim x x .a .b a b - ® æ ö æ ö + - ç ÷ ç ÷ è ø è ø + æ ö æ ö - ç ÷ ç ÷ è ø è ø l l 1 1 a b = + So 1 1 4 k a b + = - = 1 1 4 4 1 5 a b k Þ + + = - - ="
+  },
+  {
+    "questionText": "If x y x y dy 2 2 dx 2 + - = , y(0) = 1, then y",
+    "options": [
+      "is equal to : (1) log2(2 + e)",
+      "log2(1 + e)",
+      "log2(2e)",
+      "log2(1 + e 2)"
+    ],
+    "correctOptionIndex": 1,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "General Mathematics",
+    "topic": "General Mathematics — official JEE Main PYQ",
+    "year": 2021,
+    "shiftOrSet": "2021 Aug 31 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "x y x y dy 2 2 2 dx 2 - = ( ) y x y dy 2 2 2 1 dx = - y x y 2 dy 2 dx 2 1 = - ò ò ( ) y x n 2 1 2 C n 2 n 2 - = + l l l Þ log2(2 y – 1) = 2 xlog2e + C Q y(0) = 1 Þ 0 = log2e + C C = –log2e Þ log2(2 y – 1) = (2 x – 1) log2e put x = 1, log2(2 y – 1) = log2e 2 y = e + 1 y = log2(e + 1) Ans. 5 Final JEE-Main Exam August, 2021/31-08-2021/Morning Session"
+  },
+  {
+    "questionText": "( ) 2 4 4 x 0 sin cos x lim x ® p is equal to :",
+    "options": [
+      "p 2",
+      "2 p 2",
+      "4 p 2",
+      "4 p"
+    ],
+    "correctOptionIndex": 2,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "General Mathematics",
+    "topic": "General Mathematics — official JEE Main PYQ",
+    "year": 2021,
+    "shiftOrSet": "2021 Aug 31 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "( ) 2 4 4 x 0 sin cos x lim x ® p ( ) 4 4 x 0 1 cos 2 cos x lim 2x ® - p ( ) ( ) ( ) 4 4 2 2 2 2 4 x 0 4 1 cos 2 2 cos x sin x lim 4 . 1 cos x 2x 2 1 cos x ® - p - p p + é ù p - ë û ( ) 2 2 2 1 1 .4 . 2 4 2 2 = p = p"
+  },
+  {
+    "questionText": "A vertical pole fixed to the horizontal ground is divided in the ratio 3 : 7 by a mark on it with lower part shorter than the upper part. If the two parts subtend equal angles at a point on the ground 18 m away from the base of the pole, then the height of the pole (in meters) is :",
+    "options": [
+      "12 15",
+      "12 10",
+      "8 10",
+      "6 10"
+    ],
+    "correctOptionIndex": 1,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "General Mathematics",
+    "topic": "General Mathematics — official JEE Main PYQ",
+    "year": 2021,
+    "shiftOrSet": "2021 Aug 31 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "7l 3l 18 a a Let height of pole = 10l tana = 3 18 6 = l l tan2a = 10 18 l 2 2tan 10 18 1 tan a = - a l use tana = 6 l Þ l = 72 5 height of pole = 10l = 12 10"
+  },
+  {
+    "questionText": "If r 2r 2r a cos sin 9 9 p p = + i , r = 1, 2, 3,…, 1 = - i , then the determinant 1 2 3 4 5 6 7 8 9 a a a a a a a a a is equal to :",
+    "options": [
+      "2 6 4 8 a a a a",
+      "9 a",
+      "1 9 3 7 a a a a",
+      "5 a"
+    ],
+    "correctOptionIndex": 2,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "Algebra",
+    "topic": "Algebra — official JEE Main PYQ",
+    "year": 2021,
+    "shiftOrSet": "2021 Aug 31 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "ar = i 2 r 9 e p , r = 1, 2, 3, … a1, a2, a3, … are in G.P. 2 3 1 2 3 1 2 1 4 5 6 n 5 6 1 1 1 7 8 9 7 8 9 1 1 1 a a a a a a a a a a a a a a a a a a = = 2 1 1 4 7 2 1 1 1 1 1 2 1 1 1 a a a .a .a 1 a a 0 1 a a = Now a1a9 – a3a7 = a1 10 – a1 10 = 0"
+  },
+  {
+    "questionText": "The line 12x cosq + 5y sinq = 60 is tangent to which of the following curves?",
+    "options": [
+      "2 2 x y 169 + =",
+      "2 2 144x 25y 3600 + =",
+      "2 2 25x 12y 3600 + =",
+      "2 2 x y 60 + ="
+    ],
+    "correctOptionIndex": 1,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "Coordinate Geometry",
+    "topic": "Coordinate Geometry — official JEE Main PYQ",
+    "year": 2021,
+    "shiftOrSet": "2021 Aug 31 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "12xcosq + 5ysinq = 60 xcos ysin 1 5 12 q q + = is tangent to 2 2 x y 1 25 144 + = 144x 2 + 25y 2 = 3600 SECTION-B"
+  },
+  {
+    "questionText": "Let [t] denote the greatest integer £ t. Then the value of ( ) 1 1 2 8· [2x] | x | dx - + ò is _________.",
+    "options": [
+      "5",
+      "6",
+      "4",
+      "7"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "General Mathematics",
+    "topic": "General Mathematics — official JEE Main PYQ",
+    "year": 2021,
+    "shiftOrSet": "2021 Aug 31 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "[ ] ( ) 1 1/2 I 2x x dx - = + ò y=[2x] 1 –1/2 0 1/2 [ ] 1 1 1/2 1/2 2x dx x dx - - = + ò ò ( ) 0 1 1/2 0 0 x dx x dx - = + - + ò ò 0 1 2 2 1/2 0 x x 2 2 - æ ö æ ö = - + ç ÷ ç ÷ è ø è ø 1 1 0 8 2 æ ö = + + ç ÷ è ø 5 8 = 8I = 5"
+  },
+  {
+    "questionText": "A point z moves in the complex plane such that z 2 arg z 2 4 - p æ ö = ç ÷ + è ø , then the minimum value of 2 z 9 2 2 - - i is equal to _________.",
+    "options": [
+      "98",
+      "99",
+      "97",
+      "100"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "Algebra",
+    "topic": "Algebra — official JEE Main PYQ",
+    "year": 2021,
+    "shiftOrSet": "2021 Aug 31 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "Let z = x + iy x 2 iy arg x 2 iy 4 æ ö - + p = ç ÷ + + è ø arg (x – 2 + iy) – arg (x + 2 + iy) = 4 p 1 1 y y tan tan x 2 x 2 4 - - p æ ö æ ö - = ç ÷ ç ÷ - + è ø è ø y y x 2 x 2 tan 1 y y 4 1 . x 2 x 2 - p - + = = æ ö æ ö + ç ÷ ç ÷ - + è ø è ø 2 2 xy 2y xy 2y 1 x 4 y + - + = - + 4y = x 2 – 4 + y 2 x 2 + y 2 – 4y – 4 = 0 locus is a circle with center (0, 2) & radius = 2 2 minimum A P O (0,2) min. value = (AP) 2 = (OP – OA) 2 ( ) 2 9 2 2 2 = - ( ) 2 7 2 98 = ="
+  },
+  {
+    "questionText": "The square of the distance of the point of intersection of the line x 1 y 2 z 1 2 3 6 - - + = = and the plane 2x – y + z = 6 from the point (–1, –1, 2) is _________.",
+    "options": [
+      "61",
+      "62",
+      "60",
+      "63"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "Coordinate Geometry",
+    "topic": "Coordinate Geometry — official JEE Main PYQ",
+    "year": 2021,
+    "shiftOrSet": "2021 Aug 31 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "x 1 y 2 z 1 2 3 6 - - + = = = l x = 2l + 1, y = 3l + 2, z = 6l – 1 for point of intersection of line & plane 2(2l + 1) – (3l + 2) + (6l – 1) = 6 7l = 7 Þ l = 1 point : (3, 5, 5) (distance) 2 = (3 + 1) 2 + (5 + 1) 2 + (5 – 2) 2 = 16 + 36 + 9 = 61"
+  },
+  {
+    "questionText": "If 'R' is the least value of 'a' such that the function f(x) = x 2 + ax + 1 is increasing on [1, 2] and 'S' is the greatest value of 'a' such that the function f(x) = x 2 + ax + 1 is decreasing on [1, 2], then the value of R S - is _________. 7 Final JEE-Main Exam August, 2021/31-08-2021/Morning Session",
+    "options": [
+      "2",
+      "3",
+      "1",
+      "4"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "Calculus",
+    "topic": "Calculus — official JEE Main PYQ",
+    "year": 2021,
+    "shiftOrSet": "2021 Aug 31 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "ƒ(x) = x 2 + ax + 1 ƒ'(x) = 2x + a when ƒ(x) is increasing on [1, 2] 2x + a ³ 0 \" x Î [1, 2] a ³ – 2x \" x Î [1, 2] R = –4 when ƒ(x) is decreasing on [1, 2] 2x + a £ 0 \" x Î [1, 2] a £ –2 \" x Î [1, 2] S = –2 |R – S| = |–4 + 2| = 2"
+  },
+  {
+    "questionText": "The mean of 10 numbers 7 × 8, 10 × 10, 13 × 12, 16 × 14, …. is _________.",
+    "options": [
+      "398",
+      "399",
+      "397",
+      "400"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "Probability and Statistics",
+    "topic": "Probability and Statistics — official JEE Main PYQ",
+    "year": 2021,
+    "shiftOrSet": "2021 Aug 31 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "7 × 8, 10 × 10, 13 × 12, 16 × 14 …… Tn = (3n + 4) (2n + 6) = 2(3n + 4) (n + 3) = 2(3n 2 + 13n + 12) = 6n 2 + 26n + 24 10 10 10 10 2 10 n n 1 n 1 n 1 n 1 S T 6 n 26 n 24 1 = = = = = = + + å å å å ( ) 6 10 11 21 10 11 26 24 10 6 2 ´ ´ ´ = + ´ + ´ = 10 × 11 (21 + 13) + 240 = 3980 Mean = 10 S 10 = 3980 10 = 398"
+  },
+  {
+    "questionText": "If the variable line 3x + 4y = a lies between the two circles (x – 1) 2 + (y – 1) 2 = 1 and (x – 9) 2 + (y – 1) 2 = 4, without intercepting a chord on either circle, then the sum of all the integral values of a is _________.",
+    "options": [
+      "165",
+      "166",
+      "164",
+      "167"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "Calculus",
+    "topic": "Calculus — official JEE Main PYQ",
+    "year": 2021,
+    "shiftOrSet": "2021 Aug 31 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "(9,1 (1,1) r2=2 r1=1 3x+4y=a (x–1) 2+(y–1) 2=1 (x–9) 2+(y–1) 2=4 Both centres should lie on either side of the line as well as line can be tangent to circle. (3 + 4 – a) . (27 + 4 – a) < 0 (7 – a) . (31 – a) < 0 Þ a Î (7, 31) …(1) d1 = distance of (1, 1) from line d2 = distance of (9, 1) from line d1 ³ r1 Þ 7 5 - a 1 Þ a Î (–¥, 2] È [12, ¥) …(2) d2 ³ r2 Þ 31 2 5 - a ³ Þ a Î (–¥, 21] È [41, ¥) …(3) (1) Ç (2) Ç (3) Þ a Î [12, 21] Sum of integers = 165"
+  },
+  {
+    "questionText": "The number of six letter words (with or without meaning), formed using all the letters of the word 'VOWELS', so that all the consonants never come together, is _________.",
+    "options": [
+      "576",
+      "577",
+      "575",
+      "578"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "Probability and Statistics",
+    "topic": "Probability and Statistics — official JEE Main PYQ",
+    "year": 2021,
+    "shiftOrSet": "2021 Aug 31 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "VOWELS 2 Vowels 4 Consonants All Consonants should not be together = Total – All consonants together, = 6! – 3! 4! = 576"
+  },
+  {
+    "questionText": "If ( ) x 2 5 x x 3t 2 (t) dt ¢ f ( ) = - f ò , x > –2, and f(0) = 4, then f(2) is _________. 8 Final JEE-Main Exam August, 2021/31-08-2021/Morning Session",
+    "options": [
+      "4",
+      "5",
+      "3",
+      "6"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "General Mathematics",
+    "topic": "General Mathematics — official JEE Main PYQ",
+    "year": 2021,
+    "shiftOrSet": "2021 Aug 31 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "xf(x) = ( ) x 2 5 3t 2 ' t dt - f ò xf(x) = x 3 – 125 – 2[f(x) – f(5)] xf(x) = x 3 – 125 – 2f(x) – 2f(5) f(0) = 4 Þ f(5) = 133 2 - f(x) = 3 x 8 x 2 + + f(2) = 4"
+  },
+  {
+    "questionText": "If 6 4 3 k 4 æ ö ç ÷ è ø is the term, independent of x, in the binomial expansion of 12 2 x 12 4 x æ ö - ç ÷ è ø , then k is equal to _________.",
+    "options": [
+      "55",
+      "56",
+      "54",
+      "57"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "General Mathematics",
+    "topic": "General Mathematics — official JEE Main PYQ",
+    "year": 2021,
+    "shiftOrSet": "2021 Aug 31 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "12 2 x 12 4 x æ ö - ç ÷ è ø ( ) 12 r r r 12 r 1 r 2 x 12 T 1 . C 4 x - + æ ö æ ö = - ç ÷ ç ÷ è ø è ø ( ) ( ) ( ) 12 r r r 12 3r 12 r 1 r 1 T 1 . C 12 . x 4 - - + æ ö = - ç ÷ è ø Term independent of x Þ 12 – 3r = 0 Þ r = 4 ( ) ( ) 8 6 4 4 12 5 4 4 1 3 T 1 . C 12 .k 4 4 æ ö = - = ç ÷ è ø Þ k = 55"
+  },
+  {
+    "questionText": "An electric instrument consists of two units. Each unit must function independently for the instrument to operate. The probability that the first unit functions is 0.9 and that of the second unit is 0.8. The instrument is switched on and it fails to operate. If the probability that only the first unit failed and second unit is functioning is p, then 98 p is equal to _________.",
+    "options": [
+      "28",
+      "29",
+      "27",
+      "30"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "Calculus",
+    "topic": "Calculus — official JEE Main PYQ",
+    "year": 2021,
+    "shiftOrSet": "2021 Aug 31 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "I1 = first unit is functioning I2 = second unit is functioning P(I1) = 0.9, P(I2) = 0.8 ( ) 1 P I 0.1 = , ( ) 2 P I 0.2 = 0.8 0.1 8 P 0.1 0.2 0.9 0.2 0.1 0.8 28 ´ = = ´ + ´ + ´ 8 98P 98 28 28 = ´ ="
+  }
+]

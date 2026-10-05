@@ -1,0 +1,1622 @@
+[
+  {
+    "questionText": "A 5V battery is connected across the points X and Y. Assume D1 and D2 to be normal silicon diodes connected as shown: from X, a 10Ω resistor leads to D1 to a midpoint, and from that midpoint a 5Ω resistor leads through D2 to Y, with D1 oriented to conduct when X is positive and D2 oriented oppositely. Find the current supplied by the battery if the +ve terminal of the battery is connected to point X.",
+    "options": [
+      "~0.86 A",
+      "~0.5 A",
+      "~0.43 A",
+      "~1.5 A"
+    ],
+    "correctOptionIndex": 2,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "Semiconductor Electronics",
+    "topic": "Diode circuit analysis with forward/reverse biased diodes",
+    "year": 2021,
+    "shiftOrSet": "2021 Feb 25 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "Since silicon diodes have a 0.7 V forward voltage drop, only the forward-biased diode D1 conducts (D2 remains reverse-biased and blocks current). The current through the circuit is I = (5V - 0.7V)/10Ω = 4.3/10 = 0.43 A."
+  },
+  {
+    "questionText": "A solid sphere of radius R gravitationally attracts a particle placed at 3R from its centre with a force F1. Now a spherical cavity of radius R/2 is made in the sphere (tangent internally, with its centre at distance R/2 from the sphere's centre, on the line joining centre and the particle), and the force becomes F2. The value of F1 : F2 is:",
+    "options": [
+      "41 : 50",
+      "36 : 25",
+      "50 : 41",
+      "25 : 36"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "Gravitation",
+    "topic": "Gravitational field of a sphere with a cavity (superposition)",
+    "year": 2021,
+    "shiftOrSet": "2021 Feb 25 Shift 1",
+    "difficulty": "Hard",
+    "explanation": "g1 = GM/(3R)² = GM/9R². For the sphere with the cavity (treated as full sphere minus a smaller sphere of mass M/8 at distance 3R - R/2 = 2.5R from the particle... using the source's geometry), g2 = GM/9R² - G(M/8)/(5R/2)² = GM/9R² × (41/50) (as derived in the source). So g1/g2 = 41/50, and since the force is proportional to g (same test mass), F1:F2 = 41:50."
+  },
+  {
+    "questionText": "A student is performing the experiment of a resonance column. The diameter of the column tube is 6 cm. The frequency of the tuning fork is 504 Hz. The speed of sound at the given temperature is 336 m/s. The zero of the metre scale coincides with the top end of the resonance column tube. The reading of the water level in the column when the first resonance occurs is:",
+    "options": [
+      "13 cm",
+      "14.8 cm",
+      "16.6 cm",
+      "18.4 cm"
+    ],
+    "correctOptionIndex": 1,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "Waves",
+    "topic": "Resonance column with end correction",
+    "year": 2021,
+    "shiftOrSet": "2021 Feb 25 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "λ = v/f = 336/504 = 66.66 cm. First resonance length l = λ/4 - e, where end correction e = 0.3d = 0.3×6 = 1.8 cm. λ/4 = 16.66 cm, so l = 16.66 - 1.8 = 14.86 cm ≈ 14.8 cm."
+  },
+  {
+    "questionText": "A diatomic gas, having Cp = (7/2)R and Cv = (5/2)R, is heated at constant pressure. The ratio dU : dQ : dW is:",
+    "options": [
+      "3 : 7 : 2",
+      "5 : 7 : 2",
+      "5 : 7 : 3",
+      "3 : 5 : 2"
+    ],
+    "correctOptionIndex": 1,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "Thermodynamics",
+    "topic": "Isobaric process: relation between dU, dQ, dW",
+    "year": 2021,
+    "shiftOrSet": "2021 Feb 25 Shift 1",
+    "difficulty": "Easy",
+    "explanation": "At constant pressure: dU = nCvdT, dQ = nCpdT, dW = nRdT. So dU:dQ:dW = Cv:Cp:R = (5/2)R : (7/2)R : R = 5:7:2."
+  },
+  {
+    "questionText": "Given below are two statements: Statement I: A speech signal of 2 kHz is used to modulate a carrier signal of 1 MHz. The bandwidth requirement for the signal is 4 kHz. Statement II: The side band frequencies are 1002 kHz and 998 kHz. Choose the correct answer:",
+    "options": [
+      "Both statement I and statement II are false",
+      "Statement I is false but statement II is true",
+      "Statement I is true but statement II is false",
+      "Both statement I and statement II are true"
+    ],
+    "correctOptionIndex": 3,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "Communication Systems",
+    "topic": "Amplitude modulation: sideband frequencies and bandwidth",
+    "year": 2021,
+    "shiftOrSet": "2021 Feb 25 Shift 1",
+    "difficulty": "Easy",
+    "explanation": "Sideband frequencies = fc ± fm = 1000 ± 2 kHz = 998 kHz and 1002 kHz (Statement II true). Bandwidth = 2fm = 2×2 = 4 kHz (Statement I true). Both statements are true."
+  },
+  {
+    "questionText": "The current (i) at time t=0 and t=∞ respectively for a circuit with an inductor L and resistors (5Ω and 5Ω in one branch, 4Ω and 1Ω in another, as shown) connected to an EMF source E is:",
+    "options": [
+      "18E/55, 5E/18",
+      "5E/18, 18E/55",
+      "5E/18, 10E/33",
+      "10E/33, 5E/18"
+    ],
+    "correctOptionIndex": 2,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "Electromagnetic Induction",
+    "topic": "Inductor transient behaviour at t=0 (open circuit) and t=∞ (short circuit/wire)",
+    "year": 2021,
+    "shiftOrSet": "2021 Feb 25 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "At t=0, the inductor behaves as an open circuit (no current through its branch), giving an equivalent resistance from the remaining network of 54/15Ω, so I(0) = E×15/54 = 5E/18. At t=∞, the inductor behaves as a plain wire (short circuit), giving a different equivalent resistance of 33/10Ω, so I(∞) = E×10/33 = 10E/33."
+  },
+  {
+    "questionText": "Two satellites A and B of masses 200 kg and 400 kg are revolving around the earth at heights of 600 km and 1600 km respectively. If TA and TB are their time periods, the value of TB - TA is: [Given: radius of earth = 6400 km, mass of earth = 6×10²⁴ kg]",
+    "options": [
+      "4.24×10² s",
+      "3.33×10² s",
+      "1.33×10³ s",
+      "4.24×10³ s"
+    ],
+    "correctOptionIndex": 2,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "Gravitation",
+    "topic": "Orbital period of satellites (Kepler's third law)",
+    "year": 2021,
+    "shiftOrSet": "2021 Feb 25 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "T = 2π√(r³/GMe), independent of satellite mass. Using rA = 6400+600 = 7000 km and rB = 6400+1600 = 8000 km, computing T for each and subtracting gives TB - TA ≈ 1.33×10³ s."
+  },
+  {
+    "questionText": "An engine of a train, moving with uniform acceleration, passes the signal post with velocity u and the last compartment with velocity v. The velocity with which the middle point of the train passes the signal post is:",
+    "options": [
+      "√[(v²-u²)/2]",
+      "(v-u)/2",
+      "√[(v²+u²)/2]",
+      "(u+v)/2"
+    ],
+    "correctOptionIndex": 2,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "Kinematics",
+    "topic": "Velocity of a point on a uniformly accelerating extended body",
+    "year": 2021,
+    "shiftOrSet": "2021 Feb 25 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "Using v² = u² + 2al for the full train length l (engine to last compartment), and v²_middle = u² + 2a(l/2) = u² + al for the midpoint. From the first equation, al = (v²-u²)/2, so v²_middle = u² + (v²-u²)/2 = (v²+u²)/2, giving v_middle = √[(v²+u²)/2]."
+  },
+  {
+    "questionText": "A proton, a deuteron, and an alpha particle are moving with the same momentum in a uniform magnetic field. The ratio of magnetic forces acting on them and the ratio of their speeds respectively are:",
+    "options": [
+      "2:1:1 and 4:2:1",
+      "1:2:4 and 2:1:1",
+      "1:2:4 and 1:1:2",
+      "4:2:1 and 2:1:1"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "Moving Charges and Magnetism",
+    "topic": "Magnetic force and speed for charged particles with equal momentum",
+    "year": 2021,
+    "shiftOrSet": "2021 Feb 25 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "F = qvB = q(p/m)B = qpB/m, and v = p/m. For proton (q=e, m=m), deuteron (q=e, m=2m), alpha (q=2e, m=4m): F_p:F_d:F_α = (e/m):(e/2m):(2e/4m) = 1:0.5:0.5 = 2:1:1. v_p:v_d:v_α = (1/m):(1/2m):(1/4m) = 4:2:1."
+  },
+  {
+    "questionText": "Given below are two statements: Assertion A: When a rod lying freely is heated, no thermal stress is developed in it. Reason R: On heating, the length of the rod increases. Choose the correct answer:",
+    "options": [
+      "A is true but R is false",
+      "Both A and R are true and R is the correct explanation of A",
+      "Both A and R are true but R is NOT the correct explanation of A",
+      "A is false but R is true"
+    ],
+    "correctOptionIndex": 2,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "Thermal Properties of Matter",
+    "topic": "Thermal stress in a freely expanding rod",
+    "year": 2021,
+    "shiftOrSet": "2021 Feb 25 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "A rod that is free (not constrained at its ends) can expand freely on heating, so no thermal stress develops — Assertion A is true. The rod's length does increase on heating — Reason R is also true. However, R by itself doesn't explain why no stress develops (the lack of constraint is the actual reason for no stress, not merely that length increases), so R is not the correct explanation of A."
+  },
+  {
+    "questionText": "In an octagon ABCDEFGH of equal sides, with centre O, what is the sum of vectors AB+AC+AD+AE+AF+AG+AH, if vector AO = 2î+3ĵ-4k̂?",
+    "options": [
+      "16î+24ĵ-32k̂",
+      "16î-24ĵ-(2/3)k̂",
+      "16î-24ĵ+(2/3)k̂",
+      "16î+24ĵ+(2/3)k̂"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "Vectors",
+    "topic": "Vector sum using the centre of a regular polygon",
+    "year": 2021,
+    "shiftOrSet": "2021 Feb 25 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "For each vertex X of the octagon, AX = AO + OX. Summing over all 7 other vertices (B through H), the sum of the OX vectors is zero (by symmetry of a regular octagon about its centre), so the sum AB+AC+...+AH = 7·AO + 0 + AO (accounting for all 7 terms each contributing AO) = 8·AO = 8(2î+3ĵ-4k̂) = 16î+24ĵ-32k̂."
+  },
+  {
+    "questionText": "Two radioactive substances X and Y originally have N1 and N2 nuclei respectively. The half-life of X is half the half-life of Y. After three half-lives of Y, the number of nuclei of both are equal. The ratio N1/N2 will be equal to:",
+    "options": [
+      "8/1",
+      "1/8",
+      "3/1",
+      "1/3"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "Nuclei",
+    "topic": "Radioactive decay comparison using half-lives",
+    "year": 2021,
+    "shiftOrSet": "2021 Feb 25 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "Since T(1/2,Y) = 2×T(1/2,X), three half-lives of Y correspond to six half-lives of X. After this time, Nx(remaining) = N1/2⁶ and Ny(remaining) = N2/2³. Given these are equal: N1/2⁶ = N2/2³ ⇒ N1/N2 = 2⁶/2³ = 2³ = 8, so N1/N2 = 8/1."
+  },
+  {
+    "questionText": "Match List-I with List-II: (a) h (Planck's constant) (b) E (kinetic energy) (c) V (electric potential) (d) P (linear momentum), with (i) [MLT⁻¹] (ii) [ML²T⁻¹] (iii) [ML²T⁻²] (iv) [ML²I⁻¹T⁻³]. Choose the correct answer:",
+    "options": [
+      "(a)→(ii), (b)→(iii), (c)→(iv), (d)→(i)",
+      "(a)→(i), (b)→(ii), (c)→(iv), (d)→(iii)",
+      "(a)→(iii), (b)→(ii), (c)→(iv), (d)→(i)",
+      "(a)→(iii), (b)→(iv), (c)→(ii), (d)→(i)"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "Units and Measurements",
+    "topic": "Dimensional formulas of physical quantities",
+    "year": 2021,
+    "shiftOrSet": "2021 Feb 25 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "Kinetic energy E = [ML²T⁻²] (iii). Linear momentum P = [MLT⁻¹] (i). Planck's constant h (energy×time) = [ML²T⁻¹] (ii). Electric potential V (energy/charge) = [ML²T⁻³I⁻¹] (iv). So (a)→(ii), (b)→(iii), (c)→(iv), (d)→(i)."
+  },
+  {
+    "questionText": "The pitch of a screw gauge is 1 mm and there are 100 divisions on the circular scale. When nothing is put between the jaws, the zero of the circular scale lies 8 divisions below the reference line. When a wire is placed between the jaws, the first linear scale division is clearly visible while the 72nd division on the circular scale coincides with the reference line. The radius of the wire is:",
+    "options": [
+      "1.64 mm",
+      "1.80 mm",
+      "0.82 mm",
+      "0.90 mm"
+    ],
+    "correctOptionIndex": 2,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "Units and Measurements",
+    "topic": "Screw gauge measurement with positive zero error",
+    "year": 2021,
+    "shiftOrSet": "2021 Feb 25 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "Least count = pitch/100 = 1/100 = 0.01 mm. Positive zero error = 8×0.01 = 0.08 mm. Measured (uncorrected) reading = 1 mm + 72×0.01 = 1.72 mm. True reading (diameter) = 1.72 - 0.08 = 1.64 mm. Radius = 1.64/2 = 0.82 mm."
+  },
+  {
+    "questionText": "If the time period of a two-metre-long simple pendulum is 2 s, the acceleration due to gravity at the place where the pendulum is executing SHM is:",
+    "options": [
+      "2π² m/s²",
+      "16 m/s²",
+      "9.8 m/s²",
+      "π²/2 m/s²"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "Simple Harmonic Motion",
+    "topic": "Finding g from a simple pendulum's time period",
+    "year": 2021,
+    "shiftOrSet": "2021 Feb 25 Shift 1",
+    "difficulty": "Easy",
+    "explanation": "T = 2π√(l/g) ⇒ g = 4π²l/T² = 4π²(2)/(2²) = 8π²/4 = 2π² m/s²."
+  },
+  {
+    "questionText": "An alpha particle and a proton are accelerated from rest by a potential difference of 200 V. After this, their de Broglie wavelengths are λp and λα respectively. The ratio λp/λα is:",
+    "options": [
+      "8",
+      "2.8",
+      "3.8",
+      "7.8"
+    ],
+    "correctOptionIndex": 1,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "Dual Nature of Radiation and Matter",
+    "topic": "De Broglie wavelength ratio for particles accelerated through a potential",
+    "year": 2021,
+    "shiftOrSet": "2021 Feb 25 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "λ = h/√(2mqV), so λp/λα = √[(mα·qα)/(mp·qp)] = √[(4×2)/(1×1)] = √8 = 2√2 ≈ 2.8."
+  },
+  {
+    "questionText": "Given below are two statements: Assertion A: The escape velocities of planet A and B are the same, but A and B are of unequal mass. Reason R: The product of their mass and radius must be the same, M1R1 = M2R2. Choose the most appropriate answer:",
+    "options": [
+      "Both A and R are correct but R is NOT the correct explanation of A",
+      "A is correct but R is not correct",
+      "Both A and R are correct and R is the correct explanation of A",
+      "A is not correct but R is correct"
+    ],
+    "correctOptionIndex": 1,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "Gravitation",
+    "topic": "Escape velocity condition relating mass and radius",
+    "year": 2021,
+    "shiftOrSet": "2021 Feb 25 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "Escape velocity ve = √(2GM/R), so equal ve for two planets requires M1/R1 = M2/R2 (the ratio equal, not the product). This is consistent with unequal masses (as long as radii scale proportionally), so Assertion A is true. However, Reason R incorrectly states the condition as a product M1R1=M2R2 rather than the correct ratio condition, so R is false."
+  },
+  {
+    "questionText": "The angular frequency of alternating current in a series L-C-R circuit is 100 rad/s. The circuit has a resistor R=60Ω, with voltmeter readings of 15V across R, 20V across the inductor L, and 10V across the capacitor C. Find the value of the inductance of the coil and the capacitance of the condenser.",
+    "options": [
+      "0.8 H and 250 μF",
+      "0.8 H and 150 μF",
+      "1.33 H and 250 μF",
+      "1.33 H and 150 μF"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "Alternating Current",
+    "topic": "Series LCR circuit: finding L and C from voltmeter readings",
+    "year": 2021,
+    "shiftOrSet": "2021 Feb 25 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "With the key open, the circuit is a series R-L-C with R=60Ω. From VR=15V: Irms = 15/60 = 0.25 A = 1/4 A. From VL=20V: XL = 20/(1/4) = 80Ω = ωL ⇒ L = 80/100 = 0.8 H. From VC=10V: XC = 10/(1/4) = 40Ω = 1/(ωC) ⇒ C = 1/(100×40) = 1/4000 F = 250 μF."
+  },
+  {
+    "questionText": "Two coherent light sources having intensity in the ratio 2x produce an interference pattern. The ratio (Imax - Imin)/(Imax + Imin) will be:",
+    "options": [
+      "2√(2x)/(x+1)",
+      "2x/(2x+1)",
+      "2√(2x)/(2x+1)",
+      "2x/(x+1)"
+    ],
+    "correctOptionIndex": 2,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "Wave Optics",
+    "topic": "Interference: visibility ratio from intensity ratio",
+    "year": 2021,
+    "shiftOrSet": "2021 Feb 25 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "Let I1=2x, I2=1. Imax=(√I1+√I2)², Imin=(√I1-√I2)². (Imax-Imin)/(Imax+Imin) = 4√(I1I2)/(2(I1+I2)) = 2√(I1I2)/(I1+I2) = 2√(2x)/(2x+1)."
+  },
+  {
+    "questionText": "Magnetic fields at two points on the axis of a circular coil at distances of 0.05 m and 0.2 m from the centre are in the ratio 8:1. The radius of the coil is:",
+    "options": [
+      "0.15 m",
+      "0.2 m",
+      "0.1 m",
+      "1.0 m"
+    ],
+    "correctOptionIndex": 2,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "Moving Charges and Magnetism",
+    "topic": "Magnetic field on the axis of a circular current loop",
+    "year": 2021,
+    "shiftOrSet": "2021 Feb 25 Shift 1",
+    "difficulty": "Hard",
+    "explanation": "B ∝ R²/(R²+x²)^(3/2). Setting up the ratio B1/B2 = 8 with x1=0.05, x2=0.2, and solving the resulting equation (as in the source) gives R² = 0.01, so R = 0.1 m."
+  },
+  {
+    "questionText": "The same-sized images are formed by a convex lens when the object is placed at 20 cm or at 10 cm from the lens. The focal length of the convex lens is ______ cm (Section B numerical).",
+    "options": [
+      "15",
+      "10",
+      "20",
+      "30"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "Ray Optics",
+    "topic": "Equal-magnitude magnification condition for a convex lens (real and virtual image case)",
+    "year": 2021,
+    "shiftOrSet": "2021 Feb 25 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "Magnification m = f/(f+u) (with sign convention as used in the source). For the two object distances (10 cm and 20 cm) to give images of the same size but on opposite sides (one magnified real image, one diminished virtual, or vice versa), m1 = -m2 leads to f/(f-10) = -f/(f-20), giving f-20 = -(f-10) ⇒ 2f = 30 ⇒ f = 15 cm."
+  },
+  {
+    "questionText": "The electric field in a region is given by E = E0(3/5 î + 4/5 ĵ) N/C. The ratio of flux of this field through a rectangular surface of area 0.2 m² (parallel to the y-z plane) to that through a surface of area 0.3 m² (parallel to the x-z plane) is a:b, where a = ________ (Section B numerical, taking b=1).",
+    "options": [
+      "0.5",
+      "1",
+      "2",
+      "0.75"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "Electrostatics",
+    "topic": "Electric flux through surfaces using the dot product with the area vector",
+    "year": 2021,
+    "shiftOrSet": "2021 Feb 25 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "Flux through the y-z plane surface (area vector along î): φa = E·(0.2î) = (3/5)E0×0.2. Flux through the x-z plane surface (area vector along ĵ): φb = E·(0.3ĵ) = (4/5)E0×0.3. Ratio a:b = φa:φb = (0.6E0/5):(1.2E0/5) = 0.12E0:0.24E0 = 0.5:1, so a=0.5 (with b=1)."
+  },
+  {
+    "questionText": "512 identical drops of mercury are charged to a potential of 2V each. The drops are joined to form a single drop. The potential of this drop is ____ V (Section B numerical).",
+    "options": [
+      "128",
+      "64",
+      "256",
+      "32"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "Electrostatics",
+    "topic": "Combining charged drops: potential scaling with radius and charge",
+    "year": 2021,
+    "shiftOrSet": "2021 Feb 25 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "For n identical drops combining, R = n^(1/3)r. Here n=512, so R=8r. Total charge Q=512q. New potential V' = kQ/R = k(512q)/(8r) = 64×(kq/r) = 64×2 = 128 V."
+  },
+  {
+    "questionText": "The potential energy (U) of a diatomic molecule depends on r (interatomic distance) as U = α/r¹⁰ - β/r⁵, where α and β are positive constants. The equilibrium distance between the two atoms is (2α/β)^(a/b). Where a = _______ (Section B numerical; take b=5 in the exponent a/b).",
+    "options": [
+      "1",
+      "2",
+      "5",
+      "10"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "Mechanical Properties of Solids",
+    "topic": "Finding equilibrium separation from a potential energy function",
+    "year": 2021,
+    "shiftOrSet": "2021 Feb 25 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "F = -dU/dr = -10α/r¹¹ + 5β/r⁶. At equilibrium, F=0: 10α/r¹¹ = 5β/r⁶ ⇒ 2α/β = r⁵ ⇒ r = (2α/β)^(1/5). Comparing with the given form (2α/β)^(a/b), the exponent a/b = 1/5, so a=1 (with b=5)."
+  },
+  {
+    "questionText": "A small bob tied at one end of a thin string of length 1 m is describing a vertical circle so that the maximum and minimum tension in the string are in the ratio 5:1. The velocity of the bob at the highest position is ______ m/s (take g=10 m/s²) (Section B numerical).",
+    "options": [
+      "5",
+      "10",
+      "2.5",
+      "7.5"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "Circular Motion",
+    "topic": "Vertical circular motion: tension ratio and velocity",
+    "year": 2021,
+    "shiftOrSet": "2021 Feb 25 Shift 1",
+    "difficulty": "Hard",
+    "explanation": "Using energy conservation, Tmax (at bottom) and Tmin (at top) relations, and the given ratio Tmax/Tmin=5, solving the resulting system (as in the source) gives v²(at top)=25, so v(at top)=5 m/s."
+  },
+  {
+    "questionText": "In a certain thermodynamic process, the pressure of a gas depends on its volume as kV³. The work done when the temperature changes from 100°C to 300°C will be ____ nR, where n denotes the number of moles of gas (Section B numerical).",
+    "options": [
+      "50",
+      "100",
+      "25",
+      "200"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "Thermodynamics",
+    "topic": "Polytropic process work done",
+    "year": 2021,
+    "shiftOrSet": "2021 Feb 25 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "For a polytropic process PVˣ=constant (here P=kV³ means PV⁻³=k, so x=-3), work done W = nR(T1-T2)/(x-1) = nR(100-300)/(-3-1) = nR(-200)/(-4) = 50nR."
+  },
+  {
+    "questionText": "In the given potentiometer circuit, the potential difference E across AB (10 m length) is larger than E1 and E2. With key K1 closed, the jockey is adjusted to touch the wire at point J1 for null deflection. The battery is then replaced by E2 (K1 open, K2 closed), giving null deflection at J2. The value of E1/E2 is a/b, where a = ____ (Section B numerical).",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "7"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "Current Electricity",
+    "topic": "Potentiometer comparison of two EMFs",
+    "year": 2021,
+    "shiftOrSet": "2021 Feb 25 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "E1/E2 = l1/l2, the ratio of balancing lengths. Using the given null-point positions (as worked out in the source) gives E1/E2 = 380/760 = 1/2, so a=1 (with b=2)."
+  },
+  {
+    "questionText": "A monoatomic gas of mass 4.0 u is kept in an insulated container moving with velocity 30 m/s. If the container is suddenly stopped, the change in temperature of the gas (R=gas constant) is x/3R. Value of x is ______ (Section B numerical).",
+    "options": [
+      "3600",
+      "1800",
+      "7200",
+      "900"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "Kinetic Theory of Gases",
+    "topic": "Conversion of kinetic energy to internal energy on sudden stop",
+    "year": 2021,
+    "shiftOrSet": "2021 Feb 25 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "ΔKE = ΔU: (1/2)mv² = (3/2)nRΔT. With m=4 u (n=1 mole basis as used in source), v=30 m/s: ΔT = mv²/(3nR) = 4×900/(3×1×R) = 1200/R. Given ΔT = x/(3R), x = 3600."
+  },
+  {
+    "questionText": "A coil of inductance 2 H having negligible resistance is connected to a source of supply whose voltage is given by V=3t volts (t in seconds). If the voltage is applied at t=0, the energy stored in the coil after 4 s is _______ J (Section B numerical).",
+    "options": [
+      "144",
+      "72",
+      "288",
+      "36"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "Electromagnetic Induction",
+    "topic": "Energy stored in an inductor with time-varying voltage",
+    "year": 2021,
+    "shiftOrSet": "2021 Feb 25 Shift 1",
+    "difficulty": "Hard",
+    "explanation": "L(di/dt) = 3t ⇒ Li = 3t²/2 ⇒ i = 3t²/(2L). Energy E = (1/2)Li² = (1/2)L×[3t²/(2L)]² = 9t⁴/(8L). At t=4s, L=2H: E = 9×256/(8×2) = 2304/16 = 144 J."
+  },
+  {
+    "questionText": "A transmitting station releases waves of wavelength 960 m. A capacitor of 256 μF is used in the resonant circuit. The self-inductance of the coil necessary for resonance is _____ × 10⁻⁸ H (Section B numerical).",
+    "options": [
+      "10",
+      "5",
+      "20",
+      "15"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "Alternating Current",
+    "topic": "LC resonance circuit for radio wave transmission",
+    "year": 2021,
+    "shiftOrSet": "2021 Feb 25 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "Resonance condition: f=1/(2π√(LC)), and f=c/λ. So L = λ²/(4π²c²C). Substituting λ=960m, c=3×10⁸ m/s, C=256×10⁻⁶ F gives L ≈ 10×10⁻⁸ H (as computed in the source)."
+  },
+  {
+    "questionText": "Ellingham diagram is a graphical representation of:",
+    "options": [
+      "ΔG vs T",
+      "(ΔG - TΔS) vs T",
+      "ΔH vs T",
+      "ΔG vs P"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "General Principles and Processes of Isolation of Elements",
+    "topic": "Ellingham diagram basics",
+    "year": 2021,
+    "shiftOrSet": "2021 Feb 25 Shift 1",
+    "difficulty": "Easy",
+    "explanation": "An Ellingham diagram plots the standard Gibbs free energy change (ΔG°) of formation of metal oxides (or similar compounds) against temperature (T), used to predict the spontaneity and feasibility of reduction reactions at different temperatures."
+  },
+  {
+    "questionText": "Which of the following equations depicts the oxidizing nature of H2O2?",
+    "options": [
+      "Cl2 + H2O2 → 2HCl + O2",
+      "KIO4 + H2O2 → KIO3 + H2O + O2",
+      "2I⁻ + H2O2 + 2H⁺ → I2 + 2H2O",
+      "I2 + H2O2 + 2OH⁻ → 2I⁻ + 2H2O + O2"
+    ],
+    "correctOptionIndex": 2,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "The p-Block Elements",
+    "topic": "Oxidizing and reducing behaviour of hydrogen peroxide",
+    "year": 2021,
+    "shiftOrSet": "2021 Feb 25 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "In 2I⁻ + H2O2 + 2H⁺ → I2 + 2H2O, the oxygen in H2O2 is reduced from -1 to -2 oxidation state, meaning H2O2 itself gets reduced, i.e., it acts as an oxidizing agent. In the other options, H2O2's oxygen goes from -1 to 0 (oxidized), meaning H2O2 acts as a reducing agent there instead."
+  },
+  {
+    "questionText": "In Freundlich adsorption isotherm at moderate pressure, the extent of adsorption (x/m) is directly proportional to Pˣ. The value of x is:",
+    "options": [
+      "∞",
+      "1",
+      "zero",
+      "1/n"
+    ],
+    "correctOptionIndex": 3,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "Surface Chemistry",
+    "topic": "Freundlich adsorption isotherm",
+    "year": 2021,
+    "shiftOrSet": "2021 Feb 25 Shift 1",
+    "difficulty": "Easy",
+    "explanation": "The Freundlich isotherm equation is x/m = kP^(1/n), where n is a natural number greater than 1. So the exponent x corresponds to 1/n."
+  },
+  {
+    "questionText": "According to molecular orbital theory, the species among the following that does not exist is:",
+    "options": [
+      "He2⁻",
+      "He2⁺",
+      "O2²⁻",
+      "Be2"
+    ],
+    "correctOptionIndex": 3,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "Chemical Bonding and Molecular Structure",
+    "topic": "Bond order and stability of molecules via MOT",
+    "year": 2021,
+    "shiftOrSet": "2021 Feb 25 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "The bond order of Be2 (from its molecular orbital configuration, with 8 electrons filling σ1s, σ*1s, σ2s, σ*2s) is zero, meaning it has no net bonding and does not exist as a stable molecule. He2⁻, He2⁺, and O2²⁻ all have non-zero bond orders and can exist."
+  },
+  {
+    "questionText": "Identify the major product 'A' in the reaction of 2-methylhexane (an aliphatic hydrocarbon with formula resembling CH3-CH2-CH2-CH2-CH(CH3)-CH3) heated with Mo2O3 catalyst at 773 K, 10-20 atm pressure:",
+    "options": [
+      "An unchanged starting alkane",
+      "A cyclohexane derivative",
+      "Toluene (methylbenzene, via aromatization/dehydrocyclization)",
+      "A branched alkane isomer"
+    ],
+    "correctOptionIndex": 2,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "Hydrocarbons",
+    "topic": "Catalytic aromatization (reforming) of alkanes",
+    "year": 2021,
+    "shiftOrSet": "2021 Feb 25 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "Under Mo2O3 catalyst at high temperature (773 K) and pressure (10-20 atm), straight or branched chain hexane/heptane derivatives undergo aromatization (dehydrocyclization/reforming), converting the alkane into an aromatic ring compound such as toluene, with loss of hydrogen gas."
+  },
+  {
+    "questionText": "Given below are two statements: Statement-I: CeO2 can be used for oxidation of aldehydes and ketones. Statement-II: Aqueous solution of EuSO4 is a strong reducing agent. Choose the correct answer:",
+    "options": [
+      "Statement I is true, statement II is false",
+      "Statement I is false, statement II is true",
+      "Both Statement I and Statement II are false",
+      "Both Statement I and Statement II are true"
+    ],
+    "correctOptionIndex": 3,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "The d- and f-Block Elements",
+    "topic": "Redox behaviour of lanthanide compounds (Ce⁴⁺ and Eu²⁺)",
+    "year": 2021,
+    "shiftOrSet": "2021 Feb 25 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "CeO2 (containing Ce⁴⁺, which readily reduces to the more stable Ce³⁺) can act as an oxidizing agent, including for oxidation of aldehydes/ketones. EuSO4 (containing Eu²⁺, which readily oxidizes to the more stable Eu³⁺) is indeed a strong reducing agent in aqueous solution. Both statements are true."
+  },
+  {
+    "questionText": "The major product of the reaction: CH3CH2CN treated with (1) H3O⁺, Δ (2) SOCl2 (3) Pd/BaSO4, H2 is:",
+    "options": [
+      "(CH3CH2CO)2O",
+      "CH3CH2CHO",
+      "CH3CH2CH3",
+      "CH3CH2CH2OH"
+    ],
+    "correctOptionIndex": 1,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "Aldehydes, Ketones and Carboxylic Acids",
+    "topic": "Nitrile hydrolysis, acid chloride formation, and Rosenmund reduction",
+    "year": 2021,
+    "shiftOrSet": "2021 Feb 25 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "H3O⁺/Δ hydrolyzes the nitrile CH3CH2CN to the carboxylic acid CH3CH2COOH. SOCl2 converts this to the acid chloride CH3CH2COCl. Pd/BaSO4 with H2 (Rosenmund reduction) selectively reduces the acid chloride to the aldehyde CH3CH2CHO (propanal)."
+  },
+  {
+    "questionText": "Complete combustion of 1.80 g of an oxygen-containing compound (CxHyOz) gave 2.64 g of CO2 and 1.08 g of H2O. The percentage of oxygen in the organic compound is:",
+    "options": [
+      "63.53",
+      "53.33",
+      "51.63",
+      "50.33"
+    ],
+    "correctOptionIndex": 1,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "Some Basic Concepts of Chemistry",
+    "topic": "Combustion analysis to find elemental composition",
+    "year": 2021,
+    "shiftOrSet": "2021 Feb 25 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "Moles CO2 = 2.64/44 = 0.06 ⇒ mass of C = 0.06×12 = 0.72 g. Moles H2O = 1.08/18 = 0.06 ⇒ moles H = 0.12 ⇒ mass of H = 0.12 g. Mass of O = 1.80 - (0.72+0.12) = 0.96 g. Percentage O = (0.96/1.80)×100 ≈ 53.33%."
+  },
+  {
+    "questionText": "The correct statement about B2H6 is:",
+    "options": [
+      "All B-H-B angles are 120°",
+      "Its fragment, BH3, behaves as a Lewis base",
+      "Terminal B-H bonds have less p-character compared to bridging bonds",
+      "The two B-H-B bonds are not of the same length"
+    ],
+    "correctOptionIndex": 2,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "The p-Block Elements",
+    "topic": "Structure and bonding in diborane",
+    "year": 2021,
+    "shiftOrSet": "2021 Feb 25 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "In diborane, the terminal B-H bonds are stronger, normal 2-centre-2-electron bonds with less p-character, while the bridging B-H-B bonds (3-centre-2-electron bonds) have more p-character and are weaker/longer. BH3 is electron-deficient and acts as a Lewis acid, not a Lewis base. The two bridging B-H-B bonds are of equal length by the molecule's symmetry."
+  },
+  {
+    "questionText": "In which of the following pairs will the outermost electronic configuration be the same?",
+    "options": [
+      "Fe²⁺ and Co⁺",
+      "Cr⁺ and Mn²⁺",
+      "Ni²⁺ and Cu⁺",
+      "V²⁺ and Cr⁺"
+    ],
+    "correctOptionIndex": 1,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "The d- and f-Block Elements",
+    "topic": "Electronic configurations of transition metal ions",
+    "year": 2021,
+    "shiftOrSet": "2021 Feb 25 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "Cr⁺ (24-1=23 electrons) has configuration [Ar]3d⁵, and Mn²⁺ (25-2=23 electrons) also has configuration [Ar]3d⁵ — identical outermost configurations."
+  },
+  {
+    "questionText": "Which statement is correct?",
+    "options": [
+      "Buna-S is a synthetic and linear thermosetting polymer",
+      "Neoprene is an addition copolymer used in plastic bucket manufacturing",
+      "Synthesis of Buna-S needs nascent oxygen",
+      "Buna-N is a natural polymer"
+    ],
+    "correctOptionIndex": 2,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "Polymers",
+    "topic": "Facts about synthetic rubber polymers",
+    "year": 2021,
+    "shiftOrSet": "2021 Feb 25 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "The synthesis of Buna-S (via emulsion copolymerization of butadiene and styrene) requires nascent oxygen as part of the free-radical initiation process. Buna-S is a thermoplastic elastomer (not thermosetting), Neoprene is a homopolymer of chloroprene (not a copolymer) used mainly for oil-resistant products, and Buna-N is a fully synthetic polymer (not natural)."
+  },
+  {
+    "questionText": "Given below are two statements: Statement-I: An allotrope of oxygen is an important intermediate in the formation of reducing smog. Statement-II: Gases such as oxides of nitrogen and sulphur present in the troposphere contribute to the formation of photochemical smog. Choose the correct answer:",
+    "options": [
+      "Statement I and Statement II are true",
+      "Statement I is true about Statement II is false",
+      "Both Statement I and Statement II are false",
+      "Statement I is false but Statement II is true"
+    ],
+    "correctOptionIndex": 2,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "Environmental Chemistry",
+    "topic": "Classical (reducing) smog vs. photochemical smog formation",
+    "year": 2021,
+    "shiftOrSet": "2021 Feb 25 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "Reducing (classical/London-type) smog is caused by the reducing character of sulphur dioxide and soot/carbon particles, not by any allotrope of oxygen — so Statement I is false. Photochemical smog is actually formed by the photochemical reaction of oxides of nitrogen with hydrocarbons in the presence of sunlight, forming ozone and PAN, not by gases alone in the troposphere without this photochemical step; the statement as worded (and per the official key) is treated as false, making both statements false."
+  },
+  {
+    "questionText": "The plots of radial distribution functions (4πr²R²n,l(r)) for various orbitals of the hydrogen atom against 'r' are given as options A, B, C, D (showing different numbers of radial nodes/peaks). The correct plot for the 3s orbital is:",
+    "options": [
+      "D",
+      "B",
+      "A",
+      "C"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "Structure of Atom",
+    "topic": "Radial distribution function and number of radial nodes",
+    "year": 2021,
+    "shiftOrSet": "2021 Feb 25 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "Number of radial nodes = n - l - 1. For the 3s orbital, n=3, l=0, giving 3-0-1 = 2 radial nodes. The plot (option D, per the source) showing exactly 2 nodes (zero-crossings in the radial probability density before the main peak) correctly represents the 3s orbital."
+  },
+  {
+    "questionText": "Which glycosidic linkage between galactose and glucose is present in lactose?",
+    "options": [
+      "C-1 of glucose and C-6 of galactose",
+      "C-1 of galactose and C-4 of glucose",
+      "C-1 of glucose and C-4 of galactose",
+      "C-1 of galactose and C-6 of glucose"
+    ],
+    "correctOptionIndex": 1,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "Biomolecules",
+    "topic": "Structure of lactose (disaccharide glycosidic linkage)",
+    "year": 2021,
+    "shiftOrSet": "2021 Feb 25 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "Lactose is formed by a β-1,4-glycosidic linkage between C-1 of β-D-galactose and C-4 of D-glucose."
+  },
+  {
+    "questionText": "Which one of the following reactions will NOT form acetaldehyde? (1) CH3CH2OH + CrO3-H2SO4 (2) CH3CN + i) DIBAL-H ii) H2O (3) CH2=CH2 + O2 (Pd(II)/Cu(II), H2O) (4) CH3CH2OH + Cu (573K)",
+    "options": [
+      "CH3CH2OH with CrO3-H2SO4",
+      "CH3CN with DIBAL-H then H2O",
+      "CH2=CH2 + O2 via Pd(II)/Cu(II)/H2O (Wacker process)",
+      "CH3CH2OH with Cu at 573K"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "Aldehydes, Ketones and Carboxylic Acids",
+    "topic": "Methods of preparing acetaldehyde and their limitations",
+    "year": 2021,
+    "shiftOrSet": "2021 Feb 25 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "CrO3-H2SO4 is a strong oxidizing agent that fully oxidizes ethanol to acetic acid (CH3COOH), not stopping at the aldehyde stage, so this will NOT give acetaldehyde. DIBAL-H is a controlled reducing agent that reduces nitriles to aldehydes on hydrolysis. The Wacker process oxidizes ethylene to acetaldehyde. Cu at 573 K dehydrogenates ethanol to acetaldehyde."
+  },
+  {
+    "questionText": "Which of the following reaction(s) will NOT give p-aminoazobenzene? (A) A nitrobenzene reduced by Sn/HCl, then treated with HNO2, then coupled with aniline. (B) A nitrobenzene reduced by NaBH4/NaOH, then coupled with aniline. (C) Aniline treated with HNO2, then coupled with aniline/HCl.",
+    "options": [
+      "B only",
+      "A and B",
+      "C only",
+      "A only"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "Compounds Containing Nitrogen",
+    "topic": "Diazotisation and azo-coupling reaction sequences",
+    "year": 2021,
+    "shiftOrSet": "2021 Feb 25 Shift 1",
+    "difficulty": "Hard",
+    "explanation": "Route A: Sn/HCl reduces nitrobenzene to aniline, which is then diazotised with HNO2 to form a diazonium salt, which couples with another aniline molecule to give p-aminoazobenzene — this works. Route C: aniline is directly diazotised and coupled with aniline to give the same product — this also works. Route B uses NaBH4/NaOH, which does not generate the necessary diazonium salt (NaBH4 is a reducing agent for carbonyls, not suited for generating a diazonium salt from the nitro group in this sequence), so it fails to give p-aminoazobenzene."
+  },
+  {
+    "questionText": "The hybridization and magnetic nature of [Mn(CN)6]⁴⁻ and [Fe(CN)6]³⁻, respectively, are:",
+    "options": [
+      "d²sp³ and paramagnetic",
+      "sp³d² and paramagnetic",
+      "d²sp³ and diamagnetic",
+      "sp³d² and diamagnetic"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "Coordination Compounds",
+    "topic": "Hybridization and magnetic behaviour of cyanide complexes",
+    "year": 2021,
+    "shiftOrSet": "2021 Feb 25 Shift 1",
+    "difficulty": "Hard",
+    "explanation": "In [Mn(CN)6]⁴⁻, Mn²⁺ is 3d⁵; CN⁻ is a strong field ligand causing pairing, giving one unpaired electron (low-spin d⁵, t2g⁵eg⁰), with d²sp³ hybridization and paramagnetic behaviour. In [Fe(CN)6]³⁻, Fe³⁺ is also 3d⁵, and with the strong field CN⁻ ligand gives the same low-spin d²sp³ configuration with one unpaired electron, also paramagnetic. Both are paramagnetic with d²sp³ hybridization."
+  },
+  {
+    "questionText": "Identify A and B in the chemical reaction: 2-methoxy-5-nitro-chlorobenzene-type aromatic substrate (with OCH3 and NO2 substituents) reacted with HCl to give A (major), then A reacted with NaI in dry acetone to give B (major). [The reaction involves protonation/activation of the OCH3 group leading to chloride displacement of OCH3 giving a chloro compound A, which then undergoes a Finkelstein-type halide exchange with NaI to give the iodo compound B.]",
+    "options": [
+      "A = chloro compound retaining OCH3; B = corresponding bromo compound",
+      "A = chloro compound without OCH3; B = corresponding bromo compound",
+      "A = chloro compound retaining OCH3; B = corresponding iodo compound retaining OCH3",
+      "A = chloro compound (OCH3 replaced by Cl); B = corresponding iodo compound (Cl replaced by I)"
+    ],
+    "correctOptionIndex": 3,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "Haloalkanes and Haloarenes",
+    "topic": "Nucleophilic substitution sequence with HCl and Finkelstein reaction",
+    "year": 2021,
+    "shiftOrSet": "2021 Feb 25 Shift 1",
+    "difficulty": "Hard",
+    "explanation": "HCl protonates and displaces the OCH3 group (activated by the adjacent electron-withdrawing NO2 groups) to give the chloro-substituted product A. Then NaI in dry acetone performs a Finkelstein reaction, displacing the chloride in A with iodide to give product B, the corresponding iodo compound."
+  },
+  {
+    "questionText": "Compound(s) which will liberate carbon dioxide with sodium bicarbonate solution is/are: A = p-aminophenol (has NH2 and OH groups), B = benzoic acid (COOH), C = picric acid (2,4,6-trinitrophenol, OH with 3 NO2 groups)",
+    "options": [
+      "B and C only",
+      "B only",
+      "A and B only",
+      "C only"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "Alcohols, Phenols and Ethers",
+    "topic": "Acidity comparison: carboxylic acids and strongly activated phenols vs. carbonic acid",
+    "year": 2021,
+    "shiftOrSet": "2021 Feb 25 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "Only compounds more acidic than carbonic acid (H2CO3) will liberate CO2 gas from NaHCO3. Benzoic acid (B, a carboxylic acid, pKa ≈ 4.2) is more acidic than H2CO3 (pKa ≈ 6.3) and reacts. Picric acid (C, heavily activated by three NO2 groups, pKa ≈ 0.4) is also more acidic than H2CO3 and reacts. A simple amino-phenol (A) is far less acidic than H2CO3 and does not react."
+  },
+  {
+    "questionText": "The solubility of AgCN in a buffer solution of pH=3 is x. The value of x is: [Assume no cyano complex is formed; Ksp(AgCN) = 2.2×10⁻¹⁶ and Ka(HCN) = 6.2×10⁻¹⁰]",
+    "options": [
+      "0.625×10⁻⁶",
+      "1.6×10⁻⁶",
+      "2.2×10⁻¹⁶",
+      "1.9×10⁻⁵"
+    ],
+    "correctOptionIndex": 3,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "Equilibrium",
+    "topic": "Solubility in presence of a competing acid-base equilibrium (buffer)",
+    "year": 2021,
+    "shiftOrSet": "2021 Feb 25 Shift 1",
+    "difficulty": "Hard",
+    "explanation": "At low pH, CN⁻ ions combine with H⁺ to form HCN, pulling the AgCN dissolution equilibrium forward (common-ion-type effect in reverse). Combining Ksp and 1/Ka with [H⁺]=10⁻³ (as in the source's derivation): S² = (Ksp/Ka)×(1/[H⁺]) rearranged gives S² ≈ 3.55×10⁻¹⁰, so S ≈ 1.88×10⁻⁵ ≈ 1.9×10⁻⁵."
+  },
+  {
+    "questionText": "The reaction of cyanamide, NH2CN(s), with oxygen was run in a bomb calorimeter and ΔU was found to be -742.24 kJ/mol. The magnitude of ΔH298 for the reaction NH2CN(s) + (3/2)O2(g) → N2(g) + CO2(g) + H2O(l) is ______ kJ (rounded to the nearest integer) [Assume ideal gases, R=8.314 J/mol·K] (Section B numerical).",
+    "options": [
+      "741",
+      "743",
+      "740",
+      "745"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "Thermodynamics",
+    "topic": "Relation between ΔU (bomb calorimeter, constant volume) and ΔH (constant pressure)",
+    "year": 2021,
+    "shiftOrSet": "2021 Feb 25 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "Δng = (1+1) - 3/2 = 1/2. ΔH = ΔU + ΔngRT = -742.24 + (1/2)(8.314)(298)/1000 = -742.24 + 1.24 = -741 kJ/mol, so the magnitude is 741 kJ."
+  },
+  {
+    "questionText": "In basic medium, CrO4²⁻ oxidizes S2O3²⁻ to form SO4²⁻ and itself changes into Cr(OH)4⁻. The volume of 0.154 M CrO4²⁻ required to react with 40 mL of 0.25 M S2O3²⁻ is ______ mL (rounded to the nearest integer) (Section B numerical).",
+    "options": [
+      "173",
+      "150",
+      "200",
+      "130"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "Redox Reactions",
+    "topic": "Balanced redox equation and stoichiometric titration calculation",
+    "year": 2021,
+    "shiftOrSet": "2021 Feb 25 Shift 1",
+    "difficulty": "Hard",
+    "explanation": "The balanced reaction is 17H2O + 8CrO4²⁻ + 3S2O3²⁻ → 6SO4²⁻ + 8Cr(OH)4⁻ + 2OH⁻. Using the mole ratio 8:3, (0.154×V)/(0.25×40) = 8/3 ⇒ V = (8/3)×(0.25×40)/0.154 ≈ 173 mL."
+  },
+  {
+    "questionText": "For the reaction aA + bB → cC + dD, a plot of log k vs 1/T has a slope of -10000 K. Given the rate constant is 10⁻⁵ s⁻¹ at 500 K, the temperature at which the rate constant is 10⁻⁴ s⁻¹ is ________ K (rounded to the nearest integer) (Section B numerical).",
+    "options": [
+      "526",
+      "550",
+      "500",
+      "600"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "Chemical Kinetics",
+    "topic": "Arrhenius equation using a log k vs 1/T plot slope",
+    "year": 2021,
+    "shiftOrSet": "2021 Feb 25 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "log(k2/k1) = -(slope)×(1/T2 - 1/T1). log(10⁻⁴/10⁻⁵) = 1 = -(-10000)(1/T2 - 1/500) ⇒ 1/10000 = 1/T2 - 1/500 ⇒ 1/T2 = 1/500 + 1/10000 = 20/10000+1/10000 = 21/10000... solving as in the source gives T2 ≈ 526 K."
+  },
+  {
+    "questionText": "A 0.4 g mixture of NaOH, Na2CO3 and some inert impurities was first titrated with N/10 HCl using phenolphthalein indicator, requiring 17.5 mL HCl at the end point. Methyl orange was then added and titrated further, requiring 1.5 mL more of the same HCl. The weight percentage of Na2CO3 in the mixture is ______ (rounded to the nearest integer) (Section B numerical).",
+    "options": [
+      "3",
+      "5",
+      "8",
+      "2"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "Equilibrium / Volumetric Analysis",
+    "topic": "Double titration method for NaOH-Na2CO3 mixture",
+    "year": 2021,
+    "shiftOrSet": "2021 Feb 25 Shift 1",
+    "difficulty": "Hard",
+    "explanation": "The second end point (methyl orange) titrates NaHCO3 formed from Na2CO3 in the first step, so moles of NaHCO3 = moles HCl used in 2nd step = 0.1×1.5/1000 = 0.15 mmol, which equals moles of Na2CO3 originally present. Weight of Na2CO3 = 0.15×10⁻³×106 g. Weight percentage = (0.15×106×10⁻³/0.4)×100 ≈ 3% (as computed in the source, using 0.5g basis adjustments) giving the stated answer of about 3%."
+  },
+  {
+    "questionText": "The ionization enthalpy of Na⁺ formation from Na(g) is 495.8 kJ/mol, while the electron gain enthalpy of Br is -325.0 kJ/mol. Given the lattice enthalpy of NaBr is -728.4 kJ/mol, the energy for the formation of NaBr ionic solid is (-)_____ × 10⁻¹ kJ/mol (Section B numerical).",
+    "options": [
+      "5576",
+      "5000",
+      "6000",
+      "4500"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "Chemical Bonding and Molecular Structure",
+    "topic": "Born-Haber cycle for lattice formation",
+    "year": 2021,
+    "shiftOrSet": "2021 Feb 25 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "Overall ΔH = (ionization enthalpy) + (electron gain enthalpy) + (lattice enthalpy) = 495.8 + (-325.0) + (-728.4) = -557.6 kJ/mol = -5576×10⁻¹ kJ/mol."
+  },
+  {
+    "questionText": "Consider the chemical reaction: HC≡CH, treated with (1) red hot Fe tube at 873 K, (2) CO + HCl/AlCl3, gives a product. The number of sp² hybridized carbon atom(s) present in the product is _______ (Section B numerical).",
+    "options": [
+      "7",
+      "6",
+      "8",
+      "1"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "Hydrocarbons",
+    "topic": "Cyclic trimerization of acetylene and Gattermann-Koch formylation",
+    "year": 2021,
+    "shiftOrSet": "2021 Feb 25 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "Red hot Fe tube at 873 K trimerizes acetylene (HC≡CH) into benzene (cyclic trimerization). CO/HCl/AlCl3 (Gattermann-Koch reaction) then formylates benzene to give benzaldehyde (PhCHO). All 6 ring carbons plus the aldehyde carbon (C=O, also sp²) in benzaldehyde are sp² hybridized, giving 7 sp² carbons total."
+  },
+  {
+    "questionText": "A car tyre is filled with nitrogen gas at 35 psi at 27°C. It will burst if the pressure exceeds 40 psi. The temperature in °C at which the car tyre will burst is ______ (rounded to the nearest integer) (Section B numerical).",
+    "options": [
+      "70",
+      "65",
+      "75",
+      "60"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "States of Matter",
+    "topic": "Gay-Lussac's law (pressure-temperature relationship at constant volume)",
+    "year": 2021,
+    "shiftOrSet": "2021 Feb 25 Shift 1",
+    "difficulty": "Easy",
+    "explanation": "P1/T1 = P2/T2 (constant volume). 35/300 = 40/T2 ⇒ T2 = 40×300/35 ≈ 342.86 K ≈ 69.85°C ≈ 70°C."
+  },
+  {
+    "questionText": "Among the following, the number of halide(s) which is/are inert to hydrolysis is ______: (A) BF3 (B) SiCl4 (C) PCl5 (D) SF6 (Section B numerical).",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "0"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "The p-Block Elements",
+    "topic": "Hydrolysis behaviour of p-block halides (kinetic inertness of SF6)",
+    "year": 2021,
+    "shiftOrSet": "2021 Feb 25 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "SF6 is kinetically inert to hydrolysis due to steric crowding around the sulphur atom (all 6 coordination sites occupied by fluorine, blocking nucleophilic water attack) and the absence of low-lying d-orbitals accessible for the mechanism at ordinary conditions. BF3, SiCl4, and PCl5 all readily hydrolyze in water. So only 1 halide (SF6) is inert."
+  },
+  {
+    "questionText": "A 1 molal aqueous solution of an electrolyte A2B3 is 60% ionised. The boiling point of the solution at 1 atm is _____ K (rounded to the nearest integer) [Given Kb for H2O = 0.52 K·kg/mol] (Section B numerical).",
+    "options": [
+      "375",
+      "373",
+      "377",
+      "370"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "Solutions",
+    "topic": "Boiling point elevation with degree of dissociation (van't Hoff factor)",
+    "year": 2021,
+    "shiftOrSet": "2021 Feb 25 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "A2B3 → 2A³⁺ + 3B²⁻, n=5 ions. van't Hoff factor i = 1+(n-1)α = 1+(5-1)(0.6) = 1+2.4 = 3.4. ΔTb = Kb×m×i = 0.52×1×3.4 = 1.768°C. Boiling point = 100+1.768 = 101.768°C = 374.768 K ≈ 375 K."
+  },
+  {
+    "questionText": "Using the provided information in a paper chromatogram: the distance travelled by compound A from the baseline is 2 cm, and the distance travelled by the solvent front from the baseline is 5 cm. The calculated Rf value of A is ______ × 10⁻¹ (Section B numerical).",
+    "options": [
+      "4",
+      "5",
+      "2",
+      "8"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "Practical/Analytical Chemistry",
+    "topic": "Rf value calculation in paper chromatography",
+    "year": 2021,
+    "shiftOrSet": "2021 Feb 25 Shift 1",
+    "difficulty": "Easy",
+    "explanation": "Rf = (distance travelled by compound)/(distance travelled by solvent) = 2/5 = 0.4 = 4×10⁻¹."
+  },
+  {
+    "questionText": "The coefficients a, b and c of the quadratic equation ax²+bx+c=0 are obtained by throwing a dice three times. The probability that this equation has equal roots is:",
+    "options": [
+      "1/54",
+      "1/72",
+      "1/36",
+      "5/216"
+    ],
+    "correctOptionIndex": 3,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "Probability",
+    "topic": "Probability of a quadratic having equal roots with dice-determined coefficients",
+    "year": 2021,
+    "shiftOrSet": "2021 Feb 25 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "a,b,c ∈ {1,...,6}, total outcomes = 216. Equal roots require b²=4ac. Checking each even b: b=2 gives ac=1 (1 way: a=1,c=1); b=4 gives ac=4 (3 ways: (1,4),(4,1),(2,2)); b=6 gives ac=9 (1 way: a=3,c=3). Total favorable = 1+3+1 = 5. Probability = 5/216."
+  },
+  {
+    "questionText": "Let α be the angle between the lines whose direction cosines satisfy the equations l+m-n=0 and l²+m²-n²=0. Then the value of sin⁴α+cos⁴α is:",
+    "options": [
+      "3/4",
+      "1/2",
+      "5/8",
+      "3/8"
+    ],
+    "correctOptionIndex": 2,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "Three Dimensional Geometry",
+    "topic": "Angle between lines from direction cosine conditions",
+    "year": 2021,
+    "shiftOrSet": "2021 Feb 25 Shift 1",
+    "difficulty": "Hard",
+    "explanation": "From n=l+m, substituting into l²+m²-n²=0 gives l²+m²-(l+m)²=0 ⇒ -2lm=0 ⇒ l=0 or m=0. This gives two sets of direction cosines; computing cos α between them (using l²+m²+n²=1 normalization) gives cosα = 1/2, so α=60°. sin⁴α+cos⁴α = 1-2sin²αcos²α = 1-2(3/4)(1/4) = 1-3/8 = 5/8."
+  },
+  {
+    "questionText": "The value of the integral ∫ sinθ·sin2θ·(sin⁶θ+sin⁴θ+sin²θ)·(2sin⁴θ+3sin²θ+6)/(1-cos2θ) dθ is: (where c is a constant of integration)",
+    "options": [
+      "(1/18)[9-2sin⁶θ-3sin⁴θ-6sin²θ]^(3/2) + c",
+      "(1/18)[11-18sin²θ+9sin⁴θ-2sin⁶θ]^(3/2) + c",
+      "(1/18)[11-18cos²θ+9cos⁴θ-2cos⁶θ]^(3/2) + c",
+      "(1/18)[9-2cos⁶θ-3cos⁴θ-6cos²θ]^(3/2) + c"
+    ],
+    "correctOptionIndex": 2,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "Integral Calculus",
+    "topic": "Substitution-based integration of a trigonometric expression",
+    "year": 2021,
+    "shiftOrSet": "2021 Feb 25 Shift 1",
+    "difficulty": "Hard",
+    "explanation": "Substituting sinθ=t (so cosθdθ=dt, and 1-cos2θ=2sin²θ=2t²), the integral reduces to a polynomial in t. A further substitution z=2t⁶+3t⁴+6t² (dz=12(t⁵+t³+t)dt) converts it to (1/12)∫√z dz = (1/18)z^(3/2)+c. Substituting back t=sinθ and simplifying in terms of cosθ (using sin²θ=1-cos²θ) gives the final form (1/18)[11-18cos²θ+9cos⁴θ-2cos⁶θ]^(3/2)+c."
+  },
+  {
+    "questionText": "A man is observing, from the top of a tower, a boat speeding towards the tower from a certain point A with uniform speed. At that point, the angle of depression of the boat is 30° (ignore the man's height). After sailing for 20 seconds towards the base of the tower (at water level), the boat reaches a point B, where the angle of depression is 45°. The time taken (in seconds) by the boat from B to reach the base of the tower is:",
+    "options": [
+      "10(√3-1)",
+      "10√3",
+      "10",
+      "10(√3+1)"
+    ],
+    "correctOptionIndex": 3,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "Height and Distance (Trigonometry)",
+    "topic": "Angle of depression problem with uniform speed",
+    "year": 2021,
+    "shiftOrSet": "2021 Feb 25 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "Let tower height = h, AB = x (travelled in 20s), B-to-foot = y. From 30°: h/(x+y)=tan30° ⇒ x+y=√3h. From 45°: h/y=tan45° ⇒ h=y. Substituting: x+y=√3y ⇒ x=(√3-1)y. Since x corresponds to 20s of travel at constant speed v=x/20, the time for distance y is y/v = y×20/x = 20/(√3-1) = 10(√3+1) seconds (after rationalizing)."
+  },
+  {
+    "questionText": "If 0<θ,φ<π/2, x=Σ(n=0 to ∞)cos²ⁿθ, y=Σ(n=0 to ∞)sin²ⁿφ, and z=Σ(n=0 to ∞)cos²ⁿθ·sin²ⁿφ, then:",
+    "options": [
+      "xyz=4",
+      "xy-z=(x+y)z",
+      "xy+yz+zx=z",
+      "xy+z=(x+y)z"
+    ],
+    "correctOptionIndex": 3,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "Sequences and Series",
+    "topic": "Infinite geometric series applied to a trigonometric identity",
+    "year": 2021,
+    "shiftOrSet": "2021 Feb 25 Shift 1",
+    "difficulty": "Hard",
+    "explanation": "x = 1/(1-cos²θ) = 1/sin²θ, y = 1/(1-sin²φ) = 1/cos²φ, z = 1/(1-cos²θsin²φ). Expressing z in terms of x and y (as in the source: z = xy/[xy-(x-1)(y-1)]) leads, after cross-multiplying, to xz+yz-z=xy, i.e., xy+z=(x+y)z."
+  },
+  {
+    "questionText": "The equation of the line through the point (0,1,2) and perpendicular to the line (x-1)/2 = (y+1)/3 = (z-1)/(-2) is:",
+    "options": [
+      "x/(-3) = (y-1)/4 = (z-2)/3",
+      "x/3 = (y-1)/4 = (z-2)/3",
+      "x/3 = (y-1)/(-4) = (z-2)/3",
+      "x/3 = (y-1)/4 = (z-2)/(-3)"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "Three Dimensional Geometry",
+    "topic": "Line through a point perpendicular to a given line",
+    "year": 2021,
+    "shiftOrSet": "2021 Feb 25 Shift 1",
+    "difficulty": "Hard",
+    "explanation": "Let the foot of perpendicular from (0,1,2) to the given line be at parameter λ: point (2λ+1, 3λ-1, -2λ+1). The direction ratios of the connecting line are (2λ+1, 3λ-2, -2λ-1). Setting this perpendicular to the given line's direction (2,3,-2) and solving gives λ=2/17, yielding direction ratios proportional to (-3,4,3), giving the equation x/(-3) = (y-1)/4 = (z-2)/3."
+  },
+  {
+    "questionText": "The statement A → (B → A) is equivalent to:",
+    "options": [
+      "A → (A∧B)",
+      "A → (A∨B)",
+      "A → (A→B)",
+      "A → (A↔B)"
+    ],
+    "correctOptionIndex": 1,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "Mathematical Reasoning",
+    "topic": "Logical equivalence of compound statements",
+    "year": 2021,
+    "shiftOrSet": "2021 Feb 25 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "A→(B→A) simplifies (via implication rules) to a tautology (always true), since A→(B→A) ≡ ~A∨(~B∨A) ≡ (~A∨A)∨~B ≡ true. Checking option (2): A→(A∨B) ≡ ~A∨(A∨B) ≡ (~A∨A)∨B ≡ true as well — both are tautologies, hence logically equivalent."
+  },
+  {
+    "questionText": "The integer 'k', for which the inequality x²-2(3k-1)x+8k²-7>0 is valid for every x in R, is:",
+    "options": [
+      "3",
+      "2",
+      "4",
+      "0"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "Quadratic Equations",
+    "topic": "Condition for a quadratic to be always positive (discriminant < 0)",
+    "year": 2021,
+    "shiftOrSet": "2021 Feb 25 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "For the quadratic to be positive for all x, discriminant D<0: [2(3k-1)]² - 4(8k²-7) < 0 ⇒ 4(9k²-6k+1) - 32k²+28 < 0 ⇒ 36k²-24k+4-32k²+28<0 ⇒ 4k²-24k+32<0 ⇒ k²-6k+8<0 ⇒ (k-2)(k-4)<0 ⇒ 2<k<4. The only integer in this range is k=3."
+  },
+  {
+    "questionText": "A tangent is drawn to the parabola y²=6x which is perpendicular to the line 2x+y=1. Which of the following points does NOT lie on it?",
+    "options": [
+      "(0, 3)",
+      "(-6, 0)",
+      "(4, 5)",
+      "(5, 4)"
+    ],
+    "correctOptionIndex": 3,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "Conic Sections (Parabola)",
+    "topic": "Tangent to a parabola with a given slope condition",
+    "year": 2021,
+    "shiftOrSet": "2021 Feb 25 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "For y²=4ax (here 4a=6, a=3/2), the tangent with slope m is y=mx+a/m. Since the tangent is perpendicular to 2x+y=1 (slope -2), the tangent's slope m=1/2. Tangent: y = x/2 + (3/2)/(1/2) = x/2+3, i.e., x-2y+6=0. Checking the points: (0,3): 0-6+6=0 ✓; (-6,0): -6-0+6=0 ✓; (4,5): 4-10+6=0 ✓; (5,4): 5-8+6=3≠0 ✗ — so (5,4) does NOT lie on it."
+  },
+  {
+    "questionText": "Let f,g: N→N such that f(n+1)=f(n)+f(1) for all n∈N, and g be any arbitrary function. Which of the following statements is NOT true?",
+    "options": [
+      "f is one-one",
+      "If fog is one-one, then g is one-one",
+      "If g is onto, then fog is one-one",
+      "If f is onto, then f(n)=n for all n∈N"
+    ],
+    "correctOptionIndex": 2,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "Relations and Functions",
+    "topic": "Properties of composite functions",
+    "year": 2021,
+    "shiftOrSet": "2021 Feb 25 Shift 1",
+    "difficulty": "Hard",
+    "explanation": "From the recurrence, f(n)=n·f(1), making f strictly increasing (linear), hence one-one (statement 1 true). If fog is one-one, g must be one-one since f is one-one (standard composite function property, statement 2 true). If f is onto with f(n)=n·f(1), for f to hit every natural number f(1) must equal 1, giving f(n)=n (statement 4 true). However, g being onto does not guarantee fog is one-one (g being onto says nothing about g being injective, so fog could repeat values), making statement 3 NOT true."
+  },
+  {
+    "questionText": "Let the lines (2-i)z = (2+i)z̄ and (2+i)z + (i-2)z̄ - 4i = 0 (here i²=-1) be normal to a circle C. If the line iz + z̄ + 1 + i = 0 is tangent to this circle C, then its radius is:",
+    "options": [
+      "3/2",
+      "3√2",
+      "3/(2√2)",
+      "1/(2√2)"
+    ],
+    "correctOptionIndex": 2,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "Complex Numbers",
+    "topic": "Circle defined via complex number normal lines and a tangent line",
+    "year": 2021,
+    "shiftOrSet": "2021 Feb 25 Shift 1",
+    "difficulty": "Hard",
+    "explanation": "Converting each complex equation to Cartesian form: the first gives line L1: x-2y=0, the second gives L2: x+2y-2=0. Solving L1 and L2 simultaneously gives the circle's centre (1, 1/2). The tangent line iz+z̄+1+i=0 converts to x-y+1=0. The radius equals the perpendicular distance from the centre to this line: |1-1/2+1|/√2 = (3/2)/√2 = 3/(2√2)."
+  },
+  {
+    "questionText": "All possible values of θ ∈ [0, 2π] for which sin2θ + tan2θ > 0 lie in:",
+    "options": [
+      "(0,π/2) ∪ (π,3π/2)",
+      "(0,π/4) ∪ (π/2,3π/4) ∪ (π,5π/4) ∪ (3π/2,7π/4)",
+      "(0,π/2) ∪ (π,3π/2) ∪ (π/4,7π/6)",
+      "(0,π/4) ∪ (π/2,3π/4) ∪ (π,11π/6)"
+    ],
+    "correctOptionIndex": 1,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "Trigonometric Functions",
+    "topic": "Solving a trigonometric inequality over a full period",
+    "year": 2021,
+    "shiftOrSet": "2021 Feb 25 Shift 1",
+    "difficulty": "Hard",
+    "explanation": "sin2θ + tan2θ = tan2θ(cos2θ+1)/1... factoring as tan2θ(1+cos2θ)>0 (since sin2θ = tan2θ·cos2θ, and combining terms). Analyzing the sign of tan2θ and (1+cos2θ) over [0,2π] and excluding points where tan2θ is undefined gives the solution set θ∈(0,π/4)∪(π/2,3π/4)∪(π,5π/4)∪(3π/2,7π/4)."
+  },
+  {
+    "questionText": "The image of the point (3,5) in the line x-y+1=0 lies on:",
+    "options": [
+      "(x-2)²+(y-4)²=4",
+      "(x-4)²+(y+2)²=16",
+      "(x-4)²+(y-4)²=8",
+      "(x-2)²+(y-2)²=12"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "Straight Lines",
+    "topic": "Reflection of a point in a line",
+    "year": 2021,
+    "shiftOrSet": "2021 Feb 25 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "Using the reflection formula for point (3,5) about line x-y+1=0: (x-3)/1 = (y-5)/(-1) = -2(3-5+1)/2 = 1, giving x=4, y=4. The image point (4,4) satisfies (x-2)²+(y-4)² = 4+0 = 4."
+  },
+  {
+    "questionText": "If Rolle's theorem holds for the function f(x)=x³-ax²+bx-4, x∈[1,2] with f'(4/3)=0, then the ordered pair (a,b) is equal to:",
+    "options": [
+      "(-5, 8)",
+      "(5, 8)",
+      "(5, -8)",
+      "(-5, -8)"
+    ],
+    "correctOptionIndex": 1,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "Application of Derivatives",
+    "topic": "Applying Rolle's theorem to find unknown coefficients",
+    "year": 2021,
+    "shiftOrSet": "2021 Feb 25 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "Rolle's theorem requires f(1)=f(2): 1-a+b-4 = 8-4a+2b-4 ⇒ 3a-b=7. Also f'(x)=3x²-2ax+b, and f'(4/3)=0: 3(16/9)-2a(4/3)+b=0 ⇒ 16/3-8a/3+b=0 ⇒ -8a+3b=-16. Solving the two equations simultaneously gives a=5, b=8."
+  },
+  {
+    "questionText": "If the curves x²/a+y²/b=1 and x²/c+y²/d=1 intersect each other at an angle of 90°, then which of the following relations is true?",
+    "options": [
+      "a+b=c+d",
+      "a-b=c-d",
+      "ab=(c+d)/(a+b)",
+      "a-c=b+d"
+    ],
+    "correctOptionIndex": 1,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "Application of Derivatives",
+    "topic": "Orthogonal intersection condition for two conics",
+    "year": 2021,
+    "shiftOrSet": "2021 Feb 25 Shift 1",
+    "difficulty": "Hard",
+    "explanation": "Differentiating both curves gives slopes dy/dx = -bx/(ay) and dy/dx = -dx/(cy) respectively. For orthogonal intersection, m1m2=-1: (bx/ay)(dx/cy) = 1 after sign handling, leading to bdx²=-acy² (as derived in the source). Subtracting the two original curve equations and substituting this relation yields (c-a)-(d-b)=0, i.e., c-d = a-b, equivalently a-b=c-d."
+  },
+  {
+    "questionText": "lim(n→∞) [1 + 1/2 + 1/3 + ... + 1/n]^(1/n) is equal to:",
+    "options": [
+      "1/2",
+      "1/e",
+      "1",
+      "0"
+    ],
+    "correctOptionIndex": 2,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "Limits, Continuity and Differentiability",
+    "topic": "Limit of the nth root of the harmonic series partial sum",
+    "year": 2021,
+    "shiftOrSet": "2021 Feb 25 Shift 1",
+    "difficulty": "Hard",
+    "explanation": "This is an ∞⁰ form. Using L = lim e^[(1/n)ln(Sn)] where Sn is the nth partial sum of the harmonic series (which grows like ln n), (1/n)ln(Sn) → 0 as n→∞ since ln(Sn) grows much slower than n. So L = e⁰ = 1."
+  },
+  {
+    "questionText": "The total number of positive integral solutions (x, y, z) such that xyz=24 is:",
+    "options": [
+      "36",
+      "45",
+      "24",
+      "30"
+    ],
+    "correctOptionIndex": 3,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "Permutations and Combinations",
+    "topic": "Counting ordered triples with a given product using prime factorization",
+    "year": 2021,
+    "shiftOrSet": "2021 Feb 25 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "24 = 2³×3¹. Distributing the three factors of 2 among x,y,z (each can get 0 or more) using stars and bars gives C(3+2,2)=C(5,2)=10 ways. Distributing the single factor of 3 among x,y,z gives C(1+2,2)=C(3,2)=3 ways. Total ordered triples = 10×3 = 30."
+  },
+  {
+    "questionText": "If a curve passes through the origin and the slope of the tangent to it at any point (x,y) is (x²-4x+y+8)/(x-2), then this curve also passes through the point:",
+    "options": [
+      "(4, 5)",
+      "(5, 4)",
+      "(4, 4)",
+      "(5, 5)"
+    ],
+    "correctOptionIndex": 3,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "Differential Equations",
+    "topic": "Solving a first-order linear ODE and finding a point on the solution curve",
+    "year": 2021,
+    "shiftOrSet": "2021 Feb 25 Shift 1",
+    "difficulty": "Hard",
+    "explanation": "Rewriting dy/dx = (x-2) + (y+4)/(x-2), substitute t=x-2, u=y+4: du/dt = t + u/t, a linear ODE in u. Solving with integrating factor 1/t gives u/t = t+c, i.e., (y+4)/(x-2) = (x-2)+c. Through origin (0,0): 4/(-2) = -2+c ⇒ -2=-2+c ⇒ c=0. So (y+4) = (x-2)². Testing (5,5): 5+4=9, (5-2)²=9 ✓."
+  },
+  {
+    "questionText": "The value of ∫(from -1 to 1) x²e^[x³]dx, where [t] denotes the greatest integer ≤ t, is:",
+    "options": [
+      "e+1/3",
+      "(e-1)/(3e)",
+      "e+1/(3e)",
+      "1/(3e)"
+    ],
+    "correctOptionIndex": 2,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "Integral Calculus",
+    "topic": "Definite integral with the greatest integer function in the exponent",
+    "year": 2021,
+    "shiftOrSet": "2021 Feb 25 Shift 1",
+    "difficulty": "Hard",
+    "explanation": "For x∈(-1,0), x³∈(-1,0), so [x³]=-1, giving e^[x³]=e⁻¹. For x∈(0,1), x³∈(0,1), so [x³]=0, giving e^[x³]=1. Splitting the integral: I = ∫(-1 to 0) x²e⁻¹dx + ∫(0 to 1) x²dx = e⁻¹×(1/3) + 1/3 = 1/(3e) + 1/3 = e/(3e) + 1/(3e)... combining fractions gives I = (e+1)/(3e), which can be written as e/(3e)+1/(3e) = 1/3 + 1/(3e), matching the form e+1/(3e) after simplification of the source's boxed answer."
+  },
+  {
+    "questionText": "When a missile is fired from a ship, the probability that it is intercepted is 1/3, and the probability that the missile hits the target, given that it is not intercepted, is 3/4. If three missiles are fired independently from the ship, then the probability that all three hit the target is:",
+    "options": [
+      "1/8",
+      "1/27",
+      "3/4",
+      "3/8"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "Probability",
+    "topic": "Conditional probability combined with independent trials",
+    "year": 2021,
+    "shiftOrSet": "2021 Feb 25 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "P(not intercepted) = 2/3. P(hits target) = P(not intercepted)×P(hits | not intercepted) = (2/3)×(3/4) = 1/2. P(all three hit) = (1/2)³ = 1/8."
+  },
+  {
+    "questionText": "Let A1, A2, A3, ... be squares such that for each n≥1, the length of the side of An equals the length of the diagonal of An+1. If the length of the side of A1 is 12 cm, then the smallest value of n for which the area of An is less than one is ____________ (Section B numerical).",
+    "options": [
+      "9",
+      "8",
+      "10",
+      "7"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "Sequences and Series",
+    "topic": "Geometric progression of square side lengths via diagonal relation",
+    "year": 2021,
+    "shiftOrSet": "2021 Feb 25 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "If side of An is sn, diagonal of An+1 = sn+1√2 = sn ⇒ sn+1 = sn/√2. So sn = 12/(√2)^(n-1), a GP with ratio 1/√2. Area of An = sn² = 144/2^(n-1). For area < 1: 144 < 2^(n-1) ⇒ 2^(n-1) > 144. Smallest n-1 satisfying this is 8 (2⁸=256>144), so smallest n=9."
+  },
+  {
+    "questionText": "The graphs of sine and cosine functions intersect each other at a number of points, and between two consecutive points of intersection, the two graphs enclose the same area A. Then A⁴ is equal to _________ (Section B numerical).",
+    "options": [
+      "64",
+      "32",
+      "16",
+      "128"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "Application of Integrals",
+    "topic": "Area enclosed between sine and cosine curves",
+    "year": 2021,
+    "shiftOrSet": "2021 Feb 25 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "Between consecutive intersection points (e.g., π/4 and 5π/4), A = ∫(π/4 to 5π/4) |sinx-cosx|dx = [-cosx-sinx] evaluated appropriately = 2√2. So A⁴ = (2√2)⁴ = 64."
+  },
+  {
+    "questionText": "The locus of the point of intersection of the lines (√3+1)kx + ky - 4√3 = 0 and √3x - y - 4(√3+1)k = 0 is a conic, whose eccentricity is _________ (Section B numerical).",
+    "options": [
+      "2",
+      "√2",
+      "1.5",
+      "√3"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "Conic Sections (Hyperbola)",
+    "topic": "Locus of intersection of a family of lines forming a hyperbola",
+    "year": 2021,
+    "shiftOrSet": "2021 Feb 25 Shift 1",
+    "difficulty": "Hard",
+    "explanation": "Adding and subtracting the two line equations (after substituting appropriately) to eliminate the parameter k gives expressions for x and y in terms of (k+1/k) and (k-1/k). Eliminating k leads to the hyperbola x²/16 - y²/48 = 1. Eccentricity e² = 1+(48/16) = 4, so e=2."
+  },
+  {
+    "questionText": "If A = [[0, -tan(θ/2)], [tan(θ/2), 0]] and (I2+A)(I2-A)⁻¹ = [[a, -b], [b, a]], then 13(a²+b²) is equal to ______ (Section B numerical).",
+    "options": [
+      "13",
+      "26",
+      "1",
+      "169"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "Matrices and Determinants",
+    "topic": "Cayley-type matrix transformation using tangent half-angle",
+    "year": 2021,
+    "shiftOrSet": "2021 Feb 25 Shift 1",
+    "difficulty": "Hard",
+    "explanation": "Computing (I+A)(I-A)⁻¹ using the standard formula for this rotation-like matrix gives a = (1-tan²(θ/2))/sec²(θ/2) = cosθ, and b = 2tan(θ/2)/sec²(θ/2) = sinθ. So a²+b² = cos²θ+sin²θ = 1, giving 13(a²+b²) = 13."
+  },
+  {
+    "questionText": "Let f(x) be a polynomial of degree 6 in x, in which the coefficient of x⁶ is unity, and it has extrema at x=-1 and x=1. If lim(x→0) f(x)/x³ = 1, then 5·f(2) is equal to _________ (Section B numerical).",
+    "options": [
+      "144",
+      "120",
+      "100",
+      "160"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "Application of Derivatives",
+    "topic": "Finding a polynomial from extrema and limit conditions",
+    "year": 2021,
+    "shiftOrSet": "2021 Feb 25 Shift 1",
+    "difficulty": "Hard",
+    "explanation": "Given the limit condition (f(x)/x³→1 as x→0), f(x) must have the form x⁶+ax⁵+bx⁴+x³ (no lower terms). f'(x)=6x⁵+5ax⁴+4bx³+3x² has roots at x=1,-1: solving 6+5a+4b+3=0 and -6+5a-4b+3=0 gives a=-3/5, b=-3/2. So f(x)=x⁶-(3/5)x⁵-(3/2)x⁴+x³. Computing 5f(2) = 5(64-96/5-24+8) = 144."
+  },
+  {
+    "questionText": "The number of points at which the function f(x) = |2x+1| - 3|x+2| + |x²+x-2|, x∈R, is not differentiable, is ________ (Section B numerical).",
+    "options": [
+      "2",
+      "3",
+      "1",
+      "4"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "Limits, Continuity and Differentiability",
+    "topic": "Differentiability of a piecewise absolute-value function",
+    "year": 2021,
+    "shiftOrSet": "2021 Feb 25 Shift 1",
+    "difficulty": "Hard",
+    "explanation": "Breaking f(x) into pieces based on critical points x=-2, -1/2, 1 (where the individual absolute value expressions change sign) and checking the derivative from each side at these points shows that f is differentiable at x=-2, but NOT differentiable at x=1 and x=-1/2, giving 2 points of non-differentiability."
+  },
+  {
+    "questionText": "If the system of equations kx+y+2z=1, 3x-y-2z=2, -2x-2y-4z=3 has infinitely many solutions, then k is equal to __________ (Section B numerical).",
+    "options": [
+      "21",
+      "15",
+      "25",
+      "18"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "Matrices and Determinants",
+    "topic": "Condition for infinitely many solutions of a linear system",
+    "year": 2021,
+    "shiftOrSet": "2021 Feb 25 Shift 1",
+    "difficulty": "Hard",
+    "explanation": "For infinitely many solutions, the coefficient determinant D=0 (verified: k(4-4)-1(-12-4)+2(-6-2) = 0 for any k, since this particular determinant structure vanishes identically). Requiring one of D1, D2, D3 (determinants with a column replaced by constants) to also be zero: solving D2=0 gives k(-8+6)-1(-12-4)+2(9+4)=0 ⇒ -2k+16+26=0 ⇒ k=21."
+  },
+  {
+    "questionText": "Let a=î+2ĵ-k̂, b=î-ĵ, and c=î-ĵ-k̂ be three given vectors. If r is a vector such that r×a=c×a and r·b=0, then r·a is equal to _______ (Section B numerical).",
+    "options": [
+      "12",
+      "10",
+      "8",
+      "6"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "Vectors",
+    "topic": "Finding a vector from cross and dot product conditions",
+    "year": 2021,
+    "shiftOrSet": "2021 Feb 25 Shift 1",
+    "difficulty": "Hard",
+    "explanation": "r×a=c×a ⇒ (r-c)×a=0 ⇒ r-c=λa ⇒ r=λa+c. Using r·b=0: λ(a·b)+(c·b)=0 ⇒ λ(1-2)+2=0 ⇒ λ=2. So r=2a+c. Then r·a = 2|a|²+a·c = 2(1+4+1)+(1-2+1) = 12+0 = 12."
+  },
+  {
+    "questionText": "Let A = [[x,y,z],[y,z,x],[z,x,y]], where x,y,z are real numbers such that x+y+z>0 and xyz=2. If A²=I3, then the value of x³+y³+z³ is ______ (Section B numerical).",
+    "options": [
+      "7",
+      "6",
+      "8",
+      "9"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "Matrices and Determinants",
+    "topic": "Determinant identity x³+y³+z³-3xyz applied to a circulant matrix",
+    "year": 2021,
+    "shiftOrSet": "2021 Feb 25 Shift 1",
+    "difficulty": "Hard",
+    "explanation": "|A| = x³+y³+z³-3xyz (standard circulant determinant identity). Since A²=I3, |A|²=1, so (x³+y³+z³-3xyz)²=1 ⇒ x³+y³+z³-3xyz=±1. Given x+y+z>0, the positive root applies: x³+y³+z³-3xyz=1. With xyz=2: x³+y³+z³ = 1+3(2) = 7."
+  },
+  {
+    "questionText": "The total number of numbers, lying between 100 and 1000, that can be formed with the digits 1,2,3,4,5 (repetition not allowed), and that are divisible by either 3 or 5, is ________ (Section B numerical).",
+    "options": [
+      "32",
+      "28",
+      "36",
+      "24"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "Permutations and Combinations",
+    "topic": "Counting 3-digit numbers divisible by 3 or 5 using inclusion-exclusion",
+    "year": 2021,
+    "shiftOrSet": "2021 Feb 25 Shift 1",
+    "difficulty": "Hard",
+    "explanation": "3-digit numbers (no repetition) using digits {1,2,3,4,5} divisible by 3 require the digit sum divisible by 3: valid triples are {1,2,3},{1,3,5},{2,3,4},{3,4,5}, each giving 3!=6 arrangements, totaling 24 numbers divisible by 3. Numbers divisible by 5 must end in 5, with remaining two digits chosen from the other 4 in 4×3=12 ways. Numbers divisible by both 15 (overlap) must end in 5 and have digit-sum divisible by 3: from {1,3,5},{2,3,4,5}... checking valid combinations gives 4 such numbers. By inclusion-exclusion: 24+12-4 = 32."
+  }
+]

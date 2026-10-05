@@ -198,6 +198,38 @@ const PATCH_TAGS = {
 
 // --------------------------------------------------------------------------- helpers
 const readJson = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
+
+/** Load the repository's verified, shift-wise legacy JEE bank into installer shape. */
+function loadLocalJeeBank(year) {
+  const dir = path.join(REPO_ROOT, 'jee-pyq-full-2021-2024', String(year));
+  if (!fs.existsSync(dir)) return [];
+  return fs.readdirSync(dir).filter((name) => name.endsWith('.json')).sort().map((file) => {
+    const stem = path.basename(file, '.json');
+    const source = readJson(path.join(dir, file));
+    const questions = source.map((q, index) => ({
+      ...q,
+      id: `jee-${year}-${stem.replace(`${year}-`, '')}-q${String(index + 1).padStart(3, '0')}`,
+      testId: `jee-${year}-${stem.replace(`${year}-`, '')}`,
+      // The legacy bank is option-normalised for the CBT schema, including Section B.
+      questionType: 'single_correct',
+      tags: [`JEE Main ${year} PYQ`, 'Source: official shift paper'],
+      authorName: 'School-Connect verified PYQ bank',
+    }));
+    const label = source[0]?.shiftOrSet || stem;
+    return {
+      id: `jee-${year}-${stem.replace(`${year}-`, '')}`,
+      title: `JEE Main ${label.replace(String(year), '').trim()} (Official PYQ)`,
+      durationMinutes: 180,
+      totalMarks: questions.length * 4,
+      targetExam: 'JEE Main', testType: 'PYQ Paper', seriesTitle: `JEE Main ${year} PYQ`,
+      subject: 'All', year,
+      instructions: ['Official shift-wise JEE Main paper.', 'Marking: +4 correct, −1 incorrect, 0 unattempted.', 'Image-backed questions link to the verified source page in Google Drive.'],
+      authorName: 'School-Connect verified PYQ bank', isPublic: true, difficulty: 'Moderate',
+      marksPerQuestion: 4, negativeMarks: 1, attemptsCount: 0, avgScore: 0,
+      createdAt: `${year}-01-01T00:00:00.000Z`, questions,
+    };
+  });
+}
 // Only strip things that really look like HTML tags (known tag name + optional
 // attributes). A bare `<` in maths such as `$x<1 \\ a^2$` must survive.
 const HTML_TAG_RE =
@@ -622,10 +654,28 @@ function main() {
     questions: bankTests.flatMap((t) => t.questions),
   });
   const jeeTests = jee.map((p) => p.test);
+  const jee2021Tests = loadLocalJeeBank(2021);
+  const jee2022Tests = loadLocalJeeBank(2022);
   write('install-bundle.json', {
     version: 1,
     generatedAt: new Date().toISOString(),
     banks: [
+      bankOf(
+        'jee-main-pyq-2021',
+        'JEE Main 2021 PYQ – All 25 shifts',
+        'JEE Main',
+        'Complete verified 2021 shift bank: Physics, Chemistry and Mathematics in official paper order, with source images where notation is visual.',
+        LICENCE_SC,
+        jee2021Tests,
+      ),
+      bankOf(
+        'jee-main-pyq-2022',
+        'JEE Main 2022 PYQ – All 21 shifts',
+        'JEE Main',
+        'Complete verified 2022 shift bank with official answers, worked solutions and source images for visual questions.',
+        LICENCE_SC,
+        jee2022Tests,
+      ),
       bankOf(
         'jee-main-pyq-2025',
         'JEE Main 2025 PYQ – 22 Jan (Shift 1 & 2)',
@@ -663,7 +713,7 @@ function main() {
       'neet.json': { questions: neetQuestions.length, bySubject: count(neetQuestions, 'subject'), bySet: count(neetQuestions, 'shiftOrSet'), byDifficulty: count(neetQuestions, 'difficulty') },
       'tests.json': { tests: tests.length, ids: tests.map((t) => t.id) },
       'supabase/seed_question_banks.sql': { rows: { tests: tests.length, questions: tests.reduce((n, t) => n + t.questions.length, 0) } },
-      'install-bundle.json': { banks: ['jee-main-pyq-2025', 'jee-main-pyq-2026', 'neet-ug-practice'], note: 'Consumed by the in-app "Question banks" installer (src/server/questionBanks.ts).' },
+      'install-bundle.json': { banks: ['jee-main-pyq-2021', 'jee-main-pyq-2022', 'jee-main-pyq-2025', 'jee-main-pyq-2026', 'neet-ug-practice'], note: 'Consumed by the in-app "Question banks" installer (src/server/questionBanks.ts).' },
     },
     licences: {
       'JEE Main PYQ (questions)': LICENCE_EXAMOVEN,

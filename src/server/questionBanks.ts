@@ -44,6 +44,7 @@ export interface BankQuestion {
   year: number;
   shiftOrSet?: string;
   questionText: string;
+  imageUrl?: string;
   questionType: 'single_correct' | 'numerical' | 'assertion_reason';
   options: string[];
   correctOptionIndex: number;
@@ -137,6 +138,7 @@ export interface QuestionRow {
   year: number | null;
   shift_or_set: string | null;
   question_text: string;
+  image_url: string | null;
   question_type: string;
   options: string[];
   correct_option_index: number;
@@ -256,6 +258,7 @@ export function bankToRows(bank: QuestionBank, installedBy: string | null): { te
     year: q.year ?? null,
     shift_or_set: q.shiftOrSet ?? null,
     question_text: q.questionText,
+    image_url: q.imageUrl ?? null,
     question_type: q.questionType,
     options: q.options,
     correct_option_index: q.correctOptionIndex,

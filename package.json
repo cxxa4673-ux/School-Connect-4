@@ -32,7 +32,9 @@
     "check:preparation": "node scripts/check-preparation-deployment.mjs",
     "check:design": "node scripts/audit-design-tokens.mjs",
     "check:buttons": "node scripts/button-inventory.mjs --check",
-    "legal:export": "tsx scripts/export-legal-content.ts"
+    "legal:export": "tsx scripts/export-legal-content.ts",
+    "validate:jee-2021": "node scripts/validate-jee-2021-question-bank.mjs",
+    "validate:jee-2022": "node scripts/validate-jee-2022-question-bank.mjs"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",

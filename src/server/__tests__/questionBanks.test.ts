@@ -110,7 +110,7 @@ describe('bankToRows', () => {
     expect(Object.keys(q).sort()).toEqual(
       [
         'author_id', 'chapter', 'correct_option_index', 'difficulty', 'exam_type', 'explanation', 'formula_used',
-        'id', 'key_concept', 'numerical_answer', 'numerical_tolerance', 'options', 'question_text', 'question_type',
+        'id', 'image_url', 'key_concept', 'numerical_answer', 'numerical_tolerance', 'options', 'question_text', 'question_type',
         'shift_or_set', 'subject', 'tags', 'test_id', 'topic', 'year',
       ].sort()
     );
