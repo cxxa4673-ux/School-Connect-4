@@ -30,6 +30,7 @@
  * fake.
  */
 import bundle from '../../data/question-banks/install-bundle.json';
+import { isSafeImageUrl, normalizeQuestionImageUrl } from '../lib/imageUrl';
 
 // --------------------------------------------------------------------------- types
 
@@ -45,6 +46,9 @@ export interface BankQuestion {
   shiftOrSet?: string;
   questionText: string;
   questionType: 'single_correct' | 'numerical' | 'assertion_reason';
+  /** Optional hosted diagram/graph link (see `questions.image_url`). Banks
+   *  that carry figures keep them; every current bank leaves this out. */
+  imageUrl?: string;
   options: string[];
   correctOptionIndex: number;
   numericalAnswer?: number;
@@ -138,6 +142,10 @@ export interface QuestionRow {
   shift_or_set: string | null;
   question_text: string;
   question_type: string;
+  /** Deliberately OPTIONAL rather than `string | null`: PostgREST skips an
+   *  absent key, so a bank install on a project that has not applied
+   *  20261005120000 still succeeds instead of failing on an unknown column. */
+  image_url?: string;
   options: string[];
   correct_option_index: number;
   numerical_answer: number | null;
@@ -257,6 +265,12 @@ export function bankToRows(bank: QuestionBank, installedBy: string | null): { te
     shift_or_set: q.shiftOrSet ?? null,
     question_text: q.questionText,
     question_type: q.questionType,
+    // A bank figure is stored already normalized and only when it is a real
+    // http(s) link — exactly the rules the admin console's write path applies,
+    // so an installed bank and a hand-added question render identically.
+    ...(q.imageUrl && isSafeImageUrl(q.imageUrl)
+      ? { image_url: normalizeQuestionImageUrl(q.imageUrl) }
+      : {}),
     options: q.options,
     correct_option_index: q.correctOptionIndex,
     numerical_answer: typeof q.numericalAnswer === 'number' ? q.numericalAnswer : null,

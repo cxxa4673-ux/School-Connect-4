@@ -9,6 +9,10 @@ import {
   resolveExamChoice,
 } from '../../lib/examCatalog';
 import { stripMarkup, hasMarkup } from '../../lib/plainText';
+// Same normalizer + renderer the admin console and every student surface use,
+// so a figure a teacher attaches behaves exactly like one an admin attaches.
+import { isSafeImageUrl, normalizeQuestionImageUrl } from '../../lib/imageUrl';
+import { QuestionImage } from '../ui/QuestionImage';
 import { setLibraryManageIntent } from '../../lib/libraryFocus';
 
 /** The four subjects the question form offers. */
@@ -192,6 +196,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
   );
   const [editQ, setEditQ] = useState({
     questionText: '',
+    imageUrl: '',
     chapter: '',
     explanation: '',
     difficulty: 'Medium' as Question['difficulty'],
@@ -210,6 +215,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
     setEditingQuestionId(q.id);
     setEditQ({
       questionText: q.questionText || '',
+      imageUrl: q.imageUrl || '',
       chapter: q.chapter || '',
       explanation: q.explanation || '',
       difficulty: q.difficulty || 'Medium',
@@ -233,8 +239,23 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
       flashQuestionMsg('Every option needs text before you can save.', 'err');
       return;
     }
+    // The same rule the admin API enforces, checked here so a teacher is told
+    // instead of watching a diagram fail to load: http(s) only.
+    const figureLink = editQ.imageUrl.trim();
+    if (figureLink && !isSafeImageUrl(figureLink)) {
+      flashQuestionMsg(
+        'Diagram link ek http(s) URL hona chahiye (Drive ka Share link chalega).',
+        'err',
+      );
+      return;
+    }
     const ok = updateQuestion(editingQuestionId, {
       questionText: text,
+      // '' when the teacher empties the field, NOT undefined: `rowToDb` skips
+      // undefined keys (dataService.ts), so an undefined would leave the old
+      // link in the row while the local copy looked cleared. '' writes through
+      // and every reader treats it as absent.
+      imageUrl: figureLink ? normalizeQuestionImageUrl(figureLink) : '',
       chapter: editQ.chapter.trim(),
       explanation: editQ.explanation.trim(),
       difficulty: editQ.difficulty,
@@ -542,6 +563,10 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
   const [newExam, setNewExam] = useState<string>('JEE Main');
   const [customExam, setCustomExam] = useState('');
   const [newQuestionText, setNewQuestionText] = useState('');
+  // Optional diagram/graph link. Normalized on SAVE (not on typing), because
+  // this path writes through dataService rather than the admin API that would
+  // otherwise do it — so the stored value must already be an <img>-able URL.
+  const [newQuestionImage, setNewQuestionImage] = useState('');
   const [opt1, setOpt1] = useState('');
   const [opt2, setOpt2] = useState('');
   const [opt3, setOpt3] = useState('');
@@ -637,6 +662,15 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
       return;
     }
 
+    const figureLink = newQuestionImage.trim();
+    if (figureLink && !isSafeImageUrl(figureLink)) {
+      sayQuestion(
+        'error',
+        '⚠️ Diagram link ek http(s) URL hona chahiye — Drive Share link ya koi bhi public image link.',
+      );
+      return;
+    }
+
     const check = validateQuestion({
       questionText: newQuestionText,
       subject: newSubject,
@@ -664,6 +698,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
       shiftOrSet: `${yearNum} ${examChoice.exam} — Faculty Curated`,
       questionText: newQuestionText,
       questionType: newQuestionType,
+      imageUrl: figureLink ? normalizeQuestionImageUrl(figureLink) : undefined,
       options: isNumerical ? [] : [opt1, opt2, opt3, opt4],
       correctOptionIndex: isNumerical ? 0 : correctIdx,
       numericalAnswer: isNumerical ? Number(numericalAnswer) : undefined,
@@ -692,6 +727,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
       '✅ Question successfully published to School-Connect Practice Bank!',
     );
     setNewQuestionText('');
+    setNewQuestionImage('');
     setOpt1('');
     setOpt2('');
     setOpt3('');
@@ -2144,6 +2180,31 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
 
               <div>
                 <label
+                  htmlFor="question-diagram-link"
+                  className={FIELD_LABEL}
+                >
+                  Image / Diagram URL (optional)
+                </label>
+                <input
+                  id="question-diagram-link"
+                  maxLength={2000}
+                  value={newQuestionImage}
+                  onChange={(e) => setNewQuestionImage(e.target.value)}
+                  placeholder="Google Drive Share link, ya koi bhi public image link"
+                  className={FIELD}
+                />
+                {/* Live preview of what the student will see — a question whose
+                    figure is broken is unanswerable, so show it before publishing. */}
+                {newQuestionImage.trim() && (
+                  <QuestionImage
+                    src={newQuestionImage}
+                    className="mt-2 max-h-40"
+                  />
+                )}
+              </div>
+
+              <div>
+                <label
                   htmlFor="question-type"
                   className={FIELD_LABEL}
                 >
@@ -2420,6 +2481,12 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                           <p className="text-xs text-slate-400 mt-0.5 line-clamp-2">
                             {q.questionText}
                           </p>
+                          {q.imageUrl && (
+                            <QuestionImage
+                              src={q.imageUrl}
+                              className="mt-1.5 max-h-24"
+                            />
+                          )}
                           <p className="text-xs text-slate-500 mt-1">
                             {q.examType}
                             {q.year ? ` ${q.year}` : ''} · used in {usedInTests}{' '}
@@ -2478,6 +2545,31 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                               rows={3}
                               className={FIELD}
                             />
+                          </label>
+
+                          <label className="block" htmlFor={`eq-image-${q.id}`}>
+                            <span className={FIELD_LABEL}>
+                              Image / Diagram URL
+                            </span>
+                            <input
+                              id={`eq-image-${q.id}`}
+                              maxLength={2000}
+                              value={editQ.imageUrl}
+                              onChange={(e) =>
+                                setEditQ((p) => ({
+                                  ...p,
+                                  imageUrl: e.target.value,
+                                }))
+                              }
+                              placeholder="Khaali chhodne par diagram hat jaayega"
+                              className={FIELD}
+                            />
+                            {editQ.imageUrl.trim() && (
+                              <QuestionImage
+                                src={editQ.imageUrl}
+                                className="mt-2 max-h-40"
+                              />
+                            )}
                           </label>
 
                           <div className="grid grid-cols-2 gap-3 [&>*]:min-w-0">
@@ -2933,6 +3025,13 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                       <span className="flex-1">
                         <span className="text-xs text-slate-300 font-semibold">
                           {q.subject} · {q.chapter}
+                          {/* A figure question needs its image to be answerable —
+                              mark it while the teacher assembles the paper. */}
+                          {q.imageUrl ? (
+                            <span title="Has a diagram/graph" aria-label="Has a diagram">
+                              {' '}🖼
+                            </span>
+                          ) : null}
                         </span>
                         <span className="block text-xs text-slate-400 mt-0.5 line-clamp-2">
                           {q.questionText}
