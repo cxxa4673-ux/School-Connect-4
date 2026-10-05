@@ -347,6 +347,10 @@ export interface Question {
   shiftOrSet?: string; // e.g. "2024 Jan 27 Shift 1"
   questionText: string;
   questionType: 'single_correct' | 'numerical' | 'assertion_reason';
+  /** Optional link to a diagram/graph/figure the question depends on — a
+   *  hosted image URL (e.g. "anyone with the link" Google Drive file), never
+   *  a binary upload. Older rows simply omit it. */
+  imageUrl?: string;
   options: string[];
   correctOptionIndex: number;
   numericalAnswer?: number;

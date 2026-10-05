@@ -14,6 +14,7 @@ import { usePyqIndex } from './usePyqIndex';
 import type { Question, SubjectName } from '../../types';
 import { displayError } from '../../lib/userFacingError';
 import { Button } from '../ui/Button';
+import { QuestionImage } from '../ui/QuestionImage';
 
 const DRILL_SIZE = 5;
 
@@ -199,6 +200,7 @@ export const RapidDrill: React.FC<RapidDrillProps> = ({ onOpenDeck, focusKnowled
           <div className="text-sm sm:text-base font-semibold text-white leading-relaxed">
             <RichText text={current.questionText} />
           </div>
+          {current.imageUrl && <QuestionImage src={current.imageUrl} />}
 
           <div className="space-y-2">
             {current.options.map((opt, i) => {

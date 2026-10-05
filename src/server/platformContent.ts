@@ -16,6 +16,7 @@
 import type { Express, Request } from 'express';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { datedNeetPyqError } from '../lib/neetPyqQuestionFormat';
+import { isSafeImageUrl, normalizeQuestionImageUrl } from '../lib/imageUrl';
 import { MAX_EXAM_NAME_LENGTH, catalogEntryId, normalizeExamName } from '../lib/examCatalog';
 import {
   clampMarking,
@@ -111,7 +112,7 @@ export function registerPlatformContent(
     let count: number | null = null;
     let lastErr: any = null;
 
-    const CORE = 'id,exam_type,subject,chapter,topic,year,shift_or_set,difficulty,question_text,question_type,options,correct_option_index,explanation,author_id';
+    const CORE = 'id,exam_type,subject,chapter,topic,year,shift_or_set,difficulty,question_text,question_type,image_url,options,correct_option_index,explanation,author_id';
     const attempts = [
       { sel: `${CORE},created_at,deleted_at`, del: true, order: 'created_at' },
       { sel: `${CORE},created_at`, del: false, order: 'created_at' },
@@ -162,6 +163,7 @@ export function registerPlatformContent(
           difficulty: String(row.difficulty || ''),
           questionText: String(row.question_text || (row as any).questionText || ''),
           questionType: String(row.question_type || (row as any).questionType || 'mcq'),
+          imageUrl: String(row.image_url || (row as any).imageUrl || '') || undefined,
           options: Array.isArray(row.options) ? (row.options as string[]).map(String) : [],
           correctOptionIndex: (row.correct_option_index ?? (row as any).correctOptionIndex) == null
             ? -1 : Number(row.correct_option_index ?? (row as any).correctOptionIndex),
@@ -321,6 +323,12 @@ export function registerPlatformContent(
       const year = Number(b.year) || null;
       const shiftOrSet = sanitizeString(b.shiftOrSet ?? b.shift_or_set, 120).trim();
       const explanation = typeof b.explanation === 'string' ? b.explanation.trim() : '';
+      // Diagram/graph link is optional; when present it must be a real
+      // http(s) URL (never javascript:/data:), and a Google Drive "Share"
+      // link is rewritten to the direct-view form so it actually renders.
+      const imageUrlRaw = sanitizeString(b.imageUrl ?? b.image_url, 2000).trim();
+      if (imageUrlRaw && !isSafeImageUrl(imageUrlRaw)) { errors.push(`#${i + 1}: imageUrl ek http(s) link hona chahiye`); return; }
+      const imageUrl = imageUrlRaw ? normalizeQuestionImageUrl(imageUrlRaw) : '';
       if (!text) { errors.push(`#${i + 1}: questionText khali hai`); return; }
       if (options.length < 2 || options.length > 5 || options.some((o) => !o.trim())) { errors.push(`#${i + 1}: 2–5 nonempty options chahiye`); return; }
       if (typeof b.correctOptionIndex !== 'number' || !Number.isInteger(correct) || correct < 0 || correct >= options.length) { errors.push(`#${i + 1}: correctOptionIndex galat`); return; }
@@ -349,6 +357,7 @@ export function registerPlatformContent(
         // One scale for the whole product: the student UI reads Easy/Medium/Hard.
         difficulty: normalizeQuestionDifficulty(b.difficulty),
         question_text: text,
+        image_url: imageUrl || null,
         options,
         correct_option_index: correct,
         explanation,
@@ -452,6 +461,11 @@ export function registerPlatformContent(
       if (typeof req.body.explanation !== 'string' || req.body.explanation.length > 10000) return bad(res, 'BAD_REQUEST', 'explanation 10000 characters se chhota rakhein.');
       patch.explanation = req.body.explanation.trim();
     }
+    if (req.body?.imageUrl !== undefined) {
+      const imageUrlRaw = sanitizeString(req.body.imageUrl, 2000).trim();
+      if (imageUrlRaw && !isSafeImageUrl(imageUrlRaw)) return bad(res, 'BAD_REQUEST', 'imageUrl ek http(s) link hona chahiye.');
+      patch.image_url = imageUrlRaw ? normalizeQuestionImageUrl(imageUrlRaw) : null;
+    }
     // exam_type and subject are editable too, so a mis-tagged row can be re-filed.
     if (req.body?.examType !== undefined) patch.exam_type = sanitizeString(req.body.examType, 60).trim();
     if (req.body?.subject !== undefined) patch.subject = sanitizeString(req.body.subject, 60).trim();
@@ -544,7 +558,7 @@ export function registerPlatformContent(
 
     const { data: qRows, error } = await db
       .from('questions')
-      .select('id,exam_type,subject,chapter,topic,year,shift_or_set,difficulty,question_text,question_type,options,correct_option_index,numerical_answer,numerical_tolerance,explanation,formula_used,key_concept,tags')
+      .select('id,exam_type,subject,chapter,topic,year,shift_or_set,difficulty,question_text,question_type,image_url,options,correct_option_index,numerical_answer,numerical_tolerance,explanation,formula_used,key_concept,tags')
       .is('deleted_at', null)
       .in('id', ids);
     if (error) return bad(res, 'DB_ERROR', 'Questions load nahi hue.', 500);
@@ -589,6 +603,7 @@ export function registerPlatformContent(
         difficulty: String(row.difficulty || ''),
         questionType: String(row.question_type || 'mcq'),
         questionText: String(row.question_text || ''),
+        imageUrl: String(row.image_url || '') || undefined,
         options: Array.isArray(row.options) ? (row.options as string[]).map(String) : [],
         correctOptionIndex: Number(row.correct_option_index) || 0,
         numericalAnswer: row.numerical_answer === null || row.numerical_answer === undefined ? undefined : Number(row.numerical_answer),
