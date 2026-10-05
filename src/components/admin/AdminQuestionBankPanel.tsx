@@ -23,6 +23,7 @@ import React from 'react';
 import { Upload, Plus, RefreshCw, Trash2, Pencil, FileUp, CheckCircle2, AlertCircle, Info, Trash } from 'lucide-react';
 import { Button } from '../ui/Button';
 import { Chip } from '../ui/Chip';
+import { QuestionImage } from '../ui/QuestionImage';
 import { RichText } from '../../utils/mathRenderer';
 import { useApp } from '../../context/AppContext';
 import { AdminNeetPaperCatalog, neetPaperReferences } from './AdminNeetPaperCatalog';
@@ -98,11 +99,12 @@ const OptionsEditor: React.FC<{
  */
 const QuestionPreview: React.FC<{
   questionText: string;
+  imageUrl?: string;
   options: string[];
   correctIndex: number;
   explanation?: string;
-}> = ({ questionText, options, correctIndex, explanation }) => {
-  const hasContent = questionText.trim() || options.some((o) => o.trim()) || explanation?.trim();
+}> = ({ questionText, imageUrl, options, correctIndex, explanation }) => {
+  const hasContent = questionText.trim() || imageUrl?.trim() || options.some((o) => o.trim()) || explanation?.trim();
   if (!hasContent) return null;
   return (
     <div className="rounded-xl bg-slate-950 border border-dashed border-indigo-500/40 p-3 space-y-2">
@@ -110,6 +112,7 @@ const QuestionPreview: React.FC<{
       {questionText.trim() && (
         <p className="text-sm text-slate-100"><RichText text={questionText} /></p>
       )}
+      {imageUrl?.trim() && <QuestionImage src={imageUrl} />}
       {options.some((o) => o.trim()) && (
         <div className="grid sm:grid-cols-2 gap-1.5 text-xs">
           {options.map((o, i) => o.trim() ? (
@@ -156,7 +159,7 @@ export const AdminQuestionBankPanel: React.FC = () => {
   /** Set only when the admin begins a question from the dated NEET paper catalog. */
   const [selectedPaperLabel, setSelectedPaperLabel] = React.useState<string | null>(null);
   const [draft, setDraft] = React.useState<QuestionDraft>({
-    questionText: '', options: ['', '', '', ''], correctOptionIndex: -1,
+    questionText: '', imageUrl: '', options: ['', '', '', ''], correctOptionIndex: -1,
     examType: 'JEE Main', subject: 'Physics', chapter: '', topic: '', difficulty: 'Medium', explanation: '',
   });
 
@@ -173,7 +176,7 @@ export const AdminQuestionBankPanel: React.FC = () => {
   // re-filed — and those tags are exactly what every filter and the test
   // composer run on. Now it carries the whole row.
   const [editDraft, setEditDraft] = React.useState<QuestionDraft>({
-    questionText: '', options: ['', '', '', ''], correctOptionIndex: 0,
+    questionText: '', imageUrl: '', options: ['', '', '', ''], correctOptionIndex: 0,
     examType: '', subject: '', chapter: '', topic: '', difficulty: 'Medium', explanation: '',
   });
   const [savingEdit, setSavingEdit] = React.useState(false);
@@ -290,7 +293,7 @@ export const AdminQuestionBankPanel: React.FC = () => {
       flash(true, res.message || 'Question add ho gaya.');
       setShowAdd(false);
       setSelectedPaperLabel(null);
-      setDraft({ ...draft, questionText: '', options: ['', '', '', ''], correctOptionIndex: -1, chapter: '', topic: '', explanation: '' });
+      setDraft({ ...draft, questionText: '', imageUrl: '', options: ['', '', '', ''], correctOptionIndex: -1, chapter: '', topic: '', explanation: '' });
       refresh();
     } else flash(false, res.message || 'Add fail hua.');
   };
@@ -303,7 +306,7 @@ export const AdminQuestionBankPanel: React.FC = () => {
     setSelectedPaperLabel(paper.shiftOrSet);
     setPage(0);
     setDraft((d) => ({
-      ...d, questionText: '', options: ['', '', '', ''], correctOptionIndex: -1,
+      ...d, questionText: '', imageUrl: '', options: ['', '', '', ''], correctOptionIndex: -1,
       chapter: '', topic: '', explanation: '', examType: 'NEET UG',
       year: paper.year, shiftOrSet: paper.shiftOrSet,
     }));
@@ -335,6 +338,7 @@ export const AdminQuestionBankPanel: React.FC = () => {
     setEditId(q.id);
     setEditDraft({
       questionText: q.questionText,
+      imageUrl: q.imageUrl || '',
       options: q.options?.length ? [...q.options] : ['', '', '', ''],
       correctOptionIndex: q.correctOptionIndex >= 0 ? q.correctOptionIndex : -1,
       examType: q.examType || '',
@@ -564,6 +568,16 @@ export const AdminQuestionBankPanel: React.FC = () => {
             </div>
           )}
           <textarea value={draft.questionText} onChange={(e) => setDraft((d) => ({ ...d, questionText: e.target.value }))} rows={2} placeholder="Question ka text…" className={inputCls} />
+          <div>
+            <input
+              aria-label="Diagram/graph image link"
+              value={draft.imageUrl || ''}
+              onChange={(e) => setDraft((d) => ({ ...d, imageUrl: e.target.value }))}
+              placeholder="Diagram/graph image link (optional) — Google Drive 'Anyone with link' share URL ya koi bhi image link"
+              className={inputCls}
+            />
+            {draft.imageUrl?.trim() && <div className="mt-1.5"><QuestionImage src={draft.imageUrl} /></div>}
+          </div>
           <OptionsEditor
             options={draft.options}
             correctIndex={draft.correctOptionIndex}
@@ -596,7 +610,7 @@ export const AdminQuestionBankPanel: React.FC = () => {
             Sahi answer: {draft.correctOptionIndex < 0 ? <span className="text-amber-300">A/B/C/D mein se ek option select karein</span> : <span className="text-emerald-300">{String.fromCharCode(65 + draft.correctOptionIndex)} — {draft.options[draft.correctOptionIndex]}</span>}
           </div>
           <textarea value={draft.explanation} onChange={(e) => setDraft((d) => ({ ...d, explanation: e.target.value }))} rows={8} maxLength={10000} placeholder="Detailed solution / explanation (dated NEET PYQ ke liye zaroori)" className={inputCls} />
-          <QuestionPreview questionText={draft.questionText} options={draft.options} correctIndex={draft.correctOptionIndex} explanation={draft.explanation} />
+          <QuestionPreview questionText={draft.questionText} imageUrl={draft.imageUrl} options={draft.options} correctIndex={draft.correctOptionIndex} explanation={draft.explanation} />
           <Button variant="ghost" onClick={submitSingle} disabled={uploading} className="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white text-xs font-bold">
             {uploading ? 'Save ho raha…' : 'Bank me add karein'}
           </Button>
@@ -696,6 +710,11 @@ export const AdminQuestionBankPanel: React.FC = () => {
               <div className="flex items-start justify-between gap-2 flex-wrap">
                 <div className="flex-1 min-w-[220px]">
                   <p className="text-sm text-slate-100 line-clamp-2"><RichText text={q.questionText} /></p>
+                  {q.imageUrl && (
+                    <span className="inline-flex items-center gap-1 mt-1 text-[10px] font-bold text-sky-300 bg-sky-500/10 border border-sky-500/30 rounded px-1.5 py-0.5">
+                      🖼 Diagram attached
+                    </span>
+                  )}
                   <p className="text-[11px] text-slate-500 mt-1 flex flex-wrap gap-x-2">
                     <span className="px-1.5 py-0.5 rounded bg-indigo-500/15 text-indigo-300">{q.examType}</span>
                     <span>{q.subject}</span><span>· {q.chapter}</span>
@@ -741,6 +760,13 @@ export const AdminQuestionBankPanel: React.FC = () => {
                     </p>
                   )}
                   <textarea value={editDraft.questionText} onChange={(e) => setEditDraft((d) => ({ ...d, questionText: e.target.value }))} rows={2} placeholder="Question text" className={inputCls} />
+                  <input
+                    aria-label="Edit diagram/graph image link"
+                    value={editDraft.imageUrl || ''}
+                    onChange={(e) => setEditDraft((d) => ({ ...d, imageUrl: e.target.value }))}
+                    placeholder="Diagram/graph image link (optional)"
+                    className={inputCls}
+                  />
                   <OptionsEditor
                     options={editDraft.options}
                     correctIndex={editDraft.correctOptionIndex}
@@ -769,7 +795,7 @@ export const AdminQuestionBankPanel: React.FC = () => {
                     </select>
                   </div>
                   <textarea value={editDraft.explanation} onChange={(e) => setEditDraft((d) => ({ ...d, explanation: e.target.value }))} rows={8} maxLength={10000} aria-label="Edit detailed explanation" placeholder="Detailed step-by-step solution" className={inputCls} />
-                  <QuestionPreview questionText={editDraft.questionText} options={editDraft.options} correctIndex={editDraft.correctOptionIndex} explanation={editDraft.explanation} />
+                  <QuestionPreview questionText={editDraft.questionText} imageUrl={editDraft.imageUrl} options={editDraft.options} correctIndex={editDraft.correctOptionIndex} explanation={editDraft.explanation} />
                 </div>
               )}
             </div>

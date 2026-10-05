@@ -10,6 +10,7 @@ import { serverDataPlaneAvailable } from '../../lib/config';
 import confetti from 'canvas-confetti';
 import { Clock, ChevronLeft, ChevronRight, FileText, Send, Layers } from 'lucide-react';
 import { RichText } from '../../utils/mathRenderer';
+import { QuestionImage } from '../ui/QuestionImage';
 import { embargoCountdown, embargoOpensAt, formatEmbargoTime, isTestEmbargoed } from '../../lib/testEmbargo';
 
 // Helper to read/write the in-progress test from localStorage (crash/refresh safe).
@@ -803,6 +804,7 @@ export const CBTTestEngine: React.FC = () => {
             <div className="text-sm sm:text-base text-slate-100 font-medium leading-relaxed select-text whitespace-pre-line">
               <RichText text={currentQ.questionText} />
             </div>
+            {currentQ.imageUrl && <QuestionImage src={currentQ.imageUrl} />}
 
             {/* Answer Area: numerical input vs MCQ options */}
             {currentQ.questionType === 'numerical' ? (
@@ -1042,6 +1044,7 @@ export const CBTTestEngine: React.FC = () => {
                     <span>{q.difficulty}</span>
                   </div>
                   <p className="text-slate-100"><RichText text={q.questionText} /></p>
+                  {q.imageUrl && <QuestionImage src={q.imageUrl} className="max-h-40 mt-1" />}
                 </div>
               ))}
             </div>

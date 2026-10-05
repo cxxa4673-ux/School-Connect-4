@@ -26,6 +26,7 @@ import {
   Filter,
 } from 'lucide-react';
 import { RichText } from '../../utils/mathRenderer';
+import { QuestionImage } from '../ui/QuestionImage';
 
 /**
  * Bookmarks — from a flat list to a workable review queue.
@@ -371,6 +372,7 @@ export const BookmarksView: React.FC = () => {
                 </div>
 
                 <p className="text-xs sm:text-sm text-slate-100 font-medium leading-relaxed whitespace-pre-line"><RichText text={q.questionText} /></p>
+                {q.imageUrl && <QuestionImage src={q.imageUrl} />}
 
                 {!isNumerical && options.length === 0 && (
                   <div className="rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs text-amber-200">

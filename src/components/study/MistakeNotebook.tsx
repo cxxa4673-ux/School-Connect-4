@@ -13,6 +13,7 @@ import { answerLabel, latestWrongAnswers } from '../../lib/revisionContent';
 import { requestPyqOpen } from '../../lib/studyHandoff';
 import { RichText } from '../../utils/mathRenderer';
 import { SolutionPanel } from './SolutionPanel';
+import { QuestionImage } from '../ui/QuestionImage';
 import { displayError } from '../../lib/userFacingError';
 
 interface MistakeNotebookProps {
@@ -127,6 +128,7 @@ export const MistakeNotebook: React.FC<MistakeNotebookProps> = ({ onOpenDeck, on
                         <span>· wrong {new Date(at).toLocaleDateString()}{attempts > 1 ? ` · ${attempts} attempts` : ''}</span>
                       </div>
                       <div className={`text-xs sm:text-sm text-slate-200 ${open ? '' : 'line-clamp-2'}`}><RichText text={q.questionText} /></div>
+                      {open && q.imageUrl && <QuestionImage src={q.imageUrl} />}
                       <div className="text-[11px]"><span className="text-rose-300">Your answer: {yourAnswer}</span> <span className="text-slate-500">·</span> <span className="text-emerald-300">Correct: {answerLabel(q)}</span></div>
                     </div>
                     <Button variant="ghost" onClick={() => setOpenId(open ? null : q.id)} aria-label={open ? 'Hide solution' : 'Show solution'}>

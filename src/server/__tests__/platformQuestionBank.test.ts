@@ -78,7 +78,7 @@ function fakeDb(columns: string[], rows: Record<string, unknown>[]) {
 
 const BASE_COLUMNS = [
   'id', 'exam_type', 'subject', 'chapter', 'topic', 'year', 'shift_or_set', 'difficulty',
-  'question_text', 'question_type', 'options', 'correct_option_index',
+  'question_text', 'question_type', 'image_url', 'options', 'correct_option_index',
   'explanation', 'author_id', 'deleted_at', 'updated_at',
 ];
 

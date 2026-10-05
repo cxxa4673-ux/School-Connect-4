@@ -24,6 +24,9 @@ export interface PlatformQuestion {
   difficulty?: string;
   questionText: string;
   questionType: string;
+  /** Hosted link to a diagram/graph/figure (e.g. a "anyone with the link"
+   *  Google Drive file) — never a binary upload. Optional. */
+  imageUrl?: string;
   options: string[];
   correctOptionIndex: number;
   explanation?: string;
@@ -33,6 +36,10 @@ export interface PlatformQuestion {
 
 export interface QuestionDraft {
   questionText: string;
+  /** Hosted link to a diagram/graph/figure the question depends on. The
+   *  server normalizes a Google Drive "Share" link into its direct-view
+   *  form, so a plain share URL can be pasted here as-is. */
+  imageUrl?: string;
   options: string[];
   correctOptionIndex: number;
   examType: string;
@@ -423,8 +430,12 @@ export function parseBulkImport(raw: string): ParsedImport {
         if (typeof correct !== 'number' || !Number.isInteger(correct) || correct < 0 || correct >= options.length) {
           errors.push(`#${i + 1}: correctOptionIndex 0 se ${options.length - 1} tak chahiye`); return;
         }
+        // Accept a few common aliases so a sheet exported from elsewhere
+        // ("diagram", "figure", "figureUrl") still lands in the same field.
+        const imageUrlRaw = b.imageUrl ?? b.image_url ?? b.diagramUrl ?? b.figureUrl ?? b.image ?? b.figure;
         const draft: QuestionDraft = {
           questionText: String(b.questionText),
+          imageUrl: imageUrlRaw ? String(imageUrlRaw).trim() : undefined,
           options,
           correctOptionIndex: correct,
           examType: String(b.examType || ''),
@@ -470,6 +481,7 @@ export function parseBulkImport(raw: string): ParsedImport {
   const iShift = idxOf('shiftorset', 'sitting', 'paper');
   const iDiff = idxOf('difficulty');
   const iExp = idxOf('explanation', 'solution');
+  const iImg = idxOf('imageurl', 'image', 'diagramurl', 'diagram', 'figureurl', 'figure');
   if (iTxt < 0 || iOptStart < 0 || iCorrect < 0) {
     return { items: [], errors: ['Header me questionText, optionA..D aur correctOption chahiye.'], duplicates: 0 };
   }
@@ -493,6 +505,7 @@ export function parseBulkImport(raw: string): ParsedImport {
     if (correct < 0 || correct >= options.length) { errors.push(`Row ${l + 1}: correctOption A–D ya 1–4 chahiye`); continue; }
     const draft: QuestionDraft = {
       questionText: grab(iTxt),
+      imageUrl: grab(iImg) || undefined,
       options,
       correctOptionIndex: correct,
       examType: grab(iExam),
