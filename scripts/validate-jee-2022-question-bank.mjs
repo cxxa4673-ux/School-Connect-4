@@ -50,9 +50,9 @@ for (const file of expectedFiles) {
     errors.push(`${file}: root must be an array`);
     continue;
   }
-  const expectedCount = dropped.has(file) ? 89 : 90;
+  const expectedCount = 90;
   if (rows.length !== expectedCount) {
-    errors.push(`${file}: expected ${expectedCount} usable questions, got ${rows.length}`);
+    errors.push(`${file}: expected ${expectedCount} source questions, got ${rows.length}`);
   }
 
   const perSubject = { Physics: 0, Chemistry: 0, Mathematics: 0 };
@@ -71,8 +71,8 @@ for (const file of expectedFiles) {
     if (!Array.isArray(question.options) || question.options.length !== 4 || question.options.some((option) => typeof option !== 'string' || !option.trim())) {
       errors.push(`${where}: exactly four non-empty string options are required`);
     }
-    if (!Number.isInteger(question.correctOptionIndex) || question.correctOptionIndex < 0 || question.correctOptionIndex > 3) {
-      errors.push(`${where}: correctOptionIndex must be an integer from 0 to 3`);
+    if (question.answerStatus === 'DROP' ? question.correctOptionIndex !== -1 : (!Number.isInteger(question.correctOptionIndex) || question.correctOptionIndex < 0 || question.correctOptionIndex > 3)) {
+      errors.push(`${where}: correctOptionIndex must be -1 for DROP, otherwise an integer from 0 to 3`);
     }
     if (question.imageUrl !== undefined) {
       imageCount += 1;
@@ -92,7 +92,7 @@ for (const file of expectedFiles) {
   });
 
   for (const subject of subjects) {
-    const expectedSubjectCount = dropped.get(file)?.startsWith(subject) ? 29 : 30;
+    const expectedSubjectCount = 30;
     if (perSubject[subject] !== expectedSubjectCount) {
       errors.push(`${file}: expected ${expectedSubjectCount} ${subject} questions, got ${perSubject[subject]}`);
     }
@@ -100,8 +100,8 @@ for (const file of expectedFiles) {
   total += rows.length;
 }
 
-if (total !== 1887) errors.push(`Expected 1,887 total questions, got ${total}`);
-if (totalsBySubject.Physics !== 630 || totalsBySubject.Chemistry !== 630 || totalsBySubject.Mathematics !== 627) {
+if (total !== 1890) errors.push(`Expected 1,890 total questions, got ${total}`);
+if (totalsBySubject.Physics !== 630 || totalsBySubject.Chemistry !== 630 || totalsBySubject.Mathematics !== 630) {
   errors.push(`Unexpected subject totals: ${JSON.stringify(totalsBySubject)}`);
 }
 if (imageCount !== 69) errors.push(`Expected 69 image-backed questions, got ${imageCount}`);

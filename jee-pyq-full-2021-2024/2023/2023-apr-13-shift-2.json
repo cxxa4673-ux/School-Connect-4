@@ -1,0 +1,1629 @@
+[
+  {
+    "questionText": "If the system of equations 2x + y – z = 5 2x – 5y + λz = µ x + 2y – 5z = 7 has infinitely many solutions, then (λ + µ)2 + (λ – µ)2 is equal to",
+    "options": [
+      "916",
+      "912",
+      "920",
+      "904"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "General Mathematics",
+    "topic": "General Mathematics — official JEE Main PYQ",
+    "year": 2023,
+    "shiftOrSet": "2023 Apr 13 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "2 1 1 2 5 0 1 2 5 λ − − = − 2 (25 – 2λ) – (– 10 – λ) – (4 + 5) = 0 50 – 4 λ + 10 + λ − 9 = 0 51 = 3λ ⇒ λ = 17 2 1 5 2 5 0 1 2 7 µ − = ⇒ 2(− 35 − 2µ) − (14 − µ) + 5 (4 + 5) = 0 – 70 − 4µ − 14 + µ + 45 = 0 – 3µ = 39 – µ = 13 (λ + µ)2 + (λ − µ)2 = 2(λ2 + µ2) = 2 (172 + 132) = 916"
+  },
+  {
+    "questionText": "The coefficient of x5 in the expansion of 5 3 2 1 2 3 x x   −     is",
+    "options": [
+      "8",
+      "9",
+      "80 9",
+      "26 3"
+    ],
+    "correctOptionIndex": 2,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "General Mathematics",
+    "topic": "General Mathematics — official JEE Main PYQ",
+    "year": 2023,
+    "shiftOrSet": "2023 Apr 13 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "5 3 2 1 2 3 x x   −     5 3 5 1 2 1 (2 ) 3 − + −   =     r r r r T C x x = 5 5 15 5 (2) ( ) ( 3) r r r r C x − − − ∴15 – 5r = 5 ∴ r = 2 5 3 8 10 9   =     T x So, coefficient is 80 9"
+  },
+  {
+    "questionText": "The plane, passing through the points (0, –1, 2) and (–1, 2, 1) and parallel to the line passing through (5, 1, –7) and (1, –1, –1), also passes through the point.",
+    "options": [
+      "(1, –2, 1)",
+      "(0, 5, –2)",
+      "(–2, 5, 0)",
+      "(2, 0, 1)"
+    ],
+    "correctOptionIndex": 2,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "General Mathematics",
+    "topic": "General Mathematics — official JEE Main PYQ",
+    "year": 2023,
+    "shiftOrSet": "2023 Apr 13 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "Points (0, −1, 2) and (−1, 2, 1) parallel to the line of (5, 1, −7) and (1, −1, −1) 4 2 6 1 3 1 = − − − i j k Normal Vector ˆ ˆ ˆ 16 10 14 n i j k = + +  16x + 10y + 14z = d Point (0, −1, 2) 0 – 10 + 28 = d ⇒d = 18 8x + 5y + 7z = 9 is equation of plane. FINAL JEE–MAIN EXAMINATION – APRIL, 2023 TIME :3 : 00 PM to 6 : 00 PM (Held On Thursday 13thApril, 2023) 2"
+  },
+  {
+    "questionText": "Let α, β be the roots of the equation 2 2 2 0 − + = x x . Then α14 + β14 is equal to",
+    "options": [
+      "– 64 2",
+      "– 128 2",
+      "– 64",
+      "– 128"
+    ],
+    "correctOptionIndex": 3,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "General Mathematics",
+    "topic": "General Mathematics — official JEE Main PYQ",
+    "year": 2023,
+    "shiftOrSet": "2023 Apr 13 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "2 2 2 0 − + = x x 2 2 8 2 6 2 2 ± − ± = = i x 3 2 6 2 2 + = = i i e π α &β = 3 2 −i e π 14 2 14 7 3 3 2 128  = =     i i e e π π α 2 14 3 128 −   =     i e π β 14 14 2 128(2)cos 128 3   + = =−     π α β"
+  },
+  {
+    "questionText": "Let a1, a2, a3, …. be a G.P. of increasing positive numbers. Let the sum of its 6th and 8th terms be 2 and the product of its 3rd and 5th terms be 1 9 . Then 6 (a2 + a4) (a4 + a6) is equal to",
+    "options": [
+      "2 2",
+      "2",
+      "3 3",
+      "3"
+    ],
+    "correctOptionIndex": 3,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "General Mathematics",
+    "topic": "General Mathematics — official JEE Main PYQ",
+    "year": 2023,
+    "shiftOrSet": "2023 Apr 13 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "ar5 + ar7 = 2 (ar2) (ar4) = 1 9 a2 r6 = 1 9 Now, r > 0 ar5 (1 + r2) = 2 Now, ar3 = 1 3 or − 1 3 (rejected) r2 = 2 r = 2 a = 1 6 2 Now, 6 (a2 + a4) (a4 + a6) 6 (ar + ar3) (ar3 + ar5) 6 a2r4 (1 + r2) 1 6 36.2      (4) (9) = 3"
+  },
+  {
+    "questionText": "Let (α, β) be the centroid of the triangle formed by the lines 15x – y = 82, 6x – 5y = – 4 and 9x + 4y = 17. Then α + 2β and 2α − β are the roots of the equation",
+    "options": [
+      "x2 – 7x + 12 = 0",
+      "x2 – 13x + 42 = 0",
+      "x2 – 14x + 48 = 0",
+      "x2 – 10x + 25 = 0"
+    ],
+    "correctOptionIndex": 1,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "General Mathematics",
+    "topic": "General Mathematics — official JEE Main PYQ",
+    "year": 2023,
+    "shiftOrSet": "2023 Apr 13 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "upon solving we get coordinates as (6, 8), (1, 2) and (5, –7) So centroid : (α, β) is 6 1 5 4 3 α + + = = 8 2 7 1 3 β + − = = α + 2β = 6 2α – β = 7 Ans. x2 – 13x + 42 = 0 3"
+  },
+  {
+    "questionText": "Let 2, 3 a b = =   and the angle between the vectors a and b  be 4 π . Then ( ) ( ) 2 2 2 3 + × −     a b a b is equal to",
+    "options": [
+      "482",
+      "441",
+      "841",
+      "882"
+    ],
+    "correctOptionIndex": 3,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "General Mathematics",
+    "topic": "General Mathematics — official JEE Main PYQ",
+    "year": 2023,
+    "shiftOrSet": "2023 Apr 13 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "= =   | a | 2,| b | 3 ( ) + × −     2 a 2b (2a 3b) − × + ×    2 3a b 4b a − × − ×     2 3a b 4a b − ×   2 7a b   π   − ×           2 7 | a | | b | sin 4 49 × 4 × 9 × 1 2 = 882"
+  },
+  {
+    "questionText": "Let N be the foot of perpendicular from the point P (1, –2, 3) on the line passing through the points (4, 5, 8) and (1, –7, 5). Then the distance of N from the plane 2x – 2y + z + 5 = 0 is",
+    "options": [
+      "6",
+      "9",
+      "7",
+      "8"
+    ],
+    "correctOptionIndex": 2,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "General Mathematics",
+    "topic": "General Mathematics — official JEE Main PYQ",
+    "year": 2023,
+    "shiftOrSet": "2023 Apr 13 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "P(1, –2, 3) N (4, 5, 8) (1, –7, 5) Equation of line − − − = = − −− − x 4 y 5 z 8 4 1 5 ( 7) 8 5 − − − = = x 4 y 5 z 8 3 12 3 Let point N(3λ + 4, 12λ + 5, 3λ + 8) = λ + − + λ + −−  ˆ ˆ PN (3 4 1)i (12 5 ( 2))j + λ + − ˆ (3 8 3)k = λ + + λ + + λ +  ˆ ˆ ˆ PN (3 3)i (12 7)j (3 5)k And parallel vector to line (say = + +  ˆ ˆ ˆ a 3i 12j 3k ) Now, ⋅ =  PN a 0 (3λ + 3)3 + (12λ + 7)12 + (3λ + 5)3 = 0 162λ + 108 = 0 ⇒ λ = − − = 108 2 162 3 So point N is (2, –3, 6) Now distance is = − − + + + + 2(2) 2( 3) 6 5 4 4 1 = 7"
+  },
+  {
+    "questionText": "If lim 0 cos( ) 2 17 1 cos(2 ) cx ax x cxe e bx x − → − − = − , then 5a2 + b2 is equal to",
+    "options": [
+      "72",
+      "76",
+      "68",
+      "64"
+    ],
+    "correctOptionIndex": 2,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "General Mathematics",
+    "topic": "General Mathematics — official JEE Main PYQ",
+    "year": 2023,
+    "shiftOrSet": "2023 Apr 13 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "( ) 0 2 2 cos( ) 2 lim 17 1 cos2 4 4 − → − − = − × cx ax x cxe e bx x x x On expansion, 2 2 2 2 2 0 1 1 (1 ) 2 2 2 lim 17 2 →     + + − − − −         = x a x b x cx ax cx x 2 2 2 2 2 0 2 2 2 2 lim 17 2 →     − + + +        = x c a b c a x x x For limit to be exist a – 0 2 = c a = 2 c and 2 2 2 4 + + a b c = 17 a2 + b2 + 4a2 = 17 × 4 5a2 + b2 = 68"
+  },
+  {
+    "questionText": "Let the centre of a circle C be (α, β) and its radius r < 8. Let 3x + 4y = 24 and 3x – 4y = 32 be two tangents and 4x + 3y =1 be a normal to C. Then (α – β + r) is equal to",
+    "options": [
+      "7",
+      "9",
+      "5",
+      "6"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "General Mathematics",
+    "topic": "General Mathematics — official JEE Main PYQ",
+    "year": 2023,
+    "shiftOrSet": "2023 Apr 13 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "4x + 3y = 1 ( , ) α β 3x + 4y = 24 3x – 4y = 32 A C First find point A by solving 4x + 3y = 1 and 3x –4y = 32 After solving, point A is (4, –5) centre (α, β) lie on 4x + 3y = 1 4α + 3β = 1 ⇒ β = 1 4 3 −α Now distance from centre to line 3x – 4y – 32 = 0 and 3x + 4y – 24 = 0 are equal. 1 4 1 4 3 4 32 3 4 24 3 3 5 5 − −     − − + −         = α α α α after solving α = 1 and α = 28 3 For α = 1, centre (1, –1) ⇒ radius = 5 For α = 28 3 , centre 28 109 , 3 2 −       ⇒ radius ≈ 49.78 (rejected) Hence, α = 1, β = –1, r = 5 α – β + r = 7"
+  },
+  {
+    "questionText": "All words, with or without meaning, are made using all the letters of the word MONDAY. These words are written as in a dictionary with serial numbers. The serial number of the word MONDAY is",
+    "options": [
+      "327",
+      "326",
+      "328",
+      "324"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "General Mathematics",
+    "topic": "General Mathematics — official JEE Main PYQ",
+    "year": 2023,
+    "shiftOrSet": "2023 Apr 13 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "First arrange in alphabetical order i.e. ADMNOY A _ _ _ _ _ = 5! D _ _ _ _ _ = 5! M A _ _ _ _ = 4! M D _ _ _ _ = 4! M N _ _ _ _ = 4! M O A _ _ _ = 3! M O D _ _ _ = 3! M O N A _ _ = 2! M O N D A Y = 1 = 327"
+  },
+  {
+    "questionText": "The range of 2 1 2 ( ) 4sin 1 x f x x −  =   +   is",
+    "options": [
+      "[0, π]",
+      "[0, 2π)",
+      "[0, π)",
+      "[0, 2π]"
+    ],
+    "correctOptionIndex": 1,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "General Mathematics",
+    "topic": "General Mathematics — official JEE Main PYQ",
+    "year": 2023,
+    "shiftOrSet": "2023 Apr 13 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "f(x) = 4sin–1 2 2 1     +   x x 2 2 2 1 1 1 1 [0,1) 1 1 + −= − ⇒ + + x x x Range of f(x) = [0, 2π)"
+  },
+  {
+    "questionText": "The statement ( (~ ) ((~ ) ) ((~ ) (~ )) p q p q p q ∧ ∨ ∧ ∨ ∧ is equivalent to",
+    "options": [
+      "(~ ) (~ ) p q ∨",
+      "(~ ) p q ∨",
+      "(~ ) p q ∨",
+      "p q ∨"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "General Mathematics",
+    "topic": "General Mathematics — official JEE Main PYQ",
+    "year": 2023,
+    "shiftOrSet": "2023 Apr 13 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "( (~ ) ((~ ) ) ((~ ) (~ )) p q p q p q ∧ ∨ ∧ ∨ ∧ (p ^ (~q)) ∨ ((~p) ^ (q ∨ (∼q))) (p ^ (~q)) ∨ ((~p) ^ t) (p ^ (~q)) ∨ (~p) (~p) ∨ (p ^ ~q) (~p ∨ p) ^ (~p ∨ ~q) t ^ (~p ∨ ~q) = ~p ∨ ~q"
+  },
+  {
+    "questionText": "The random valuable X follows binomial distribution B (n, p) for which the difference of the mean and the variance is 1. If 2P(X = 2) = 3P(X = 1), then n2 P(X > 1) is equal to",
+    "options": [
+      "12",
+      "15",
+      "11",
+      "16"
+    ],
+    "correctOptionIndex": 2,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "General Mathematics",
+    "topic": "General Mathematics — official JEE Main PYQ",
+    "year": 2023,
+    "shiftOrSet": "2023 Apr 13 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "np – npq = 1 ⇒ np2 = 1 2nC2p2qn–2 = 3nC1pqn–1 ⇒ np – p = 3q (∴ q = 1 – p) ⇒ p = 1 2 Hence n = 4 P (x > 1) = 1 – (p(x = 0) + p(x = 1) =        − + =                 4 1 3 4 4 0 1 1 1 1 11 1 C C 2 2 2 16 6"
+  },
+  {
+    "questionText": "Let for 1 2 3 3 1 1 1 2 A a     =       , |A| = 2. If |2adj (2adj (2A))| = 32n, then 3n + α is equal to",
+    "options": [
+      "10",
+      "9",
+      "12",
+      "11"
+    ],
+    "correctOptionIndex": 3,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "General Mathematics",
+    "topic": "General Mathematics — official JEE Main PYQ",
+    "year": 2023,
+    "shiftOrSet": "2023 Apr 13 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "1 2 3 3 1 1 1 2 A a     =       |A| = 2, 1(6 – 1) – 2 (2α – 1) + 3(α – 3) = 2 5 – 4 α + 2 + 3 α – 9 = 2 – α – 4 = 0 α = –4 8|Adj(2Adj(2A))| 8|Adj(2×22 Adj (A))| 8|Adj(23AdjA)| 8|26Adj(AdjA)| 23(26)3|Adj(Adj)| 23 . 218 |A|4 221 . 24 = 225 = (25)5 = (32)5 n = 5 α = –4"
+  },
+  {
+    "questionText": "Let { } 2 : ( Re( )) S Z C z i z z = ∈ = + . Then 2 z S z ∈∑ is equal to",
+    "options": [
+      "7 2",
+      "4",
+      "5 2",
+      "3"
+    ],
+    "correctOptionIndex": 1,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "General Mathematics",
+    "topic": "General Mathematics — official JEE Main PYQ",
+    "year": 2023,
+    "shiftOrSet": "2023 Apr 13 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "Let Z = x + iy, x ∈ R, y ∈ R x –iy = i(x2 – y2 + (2xy)i + x) x = –2xy …..(1) –y = –y2 + x2 + x ..…(2) ⇒ x = 0, y = 1 2 − (from (1)) If x ≠ 0, then y = 0, 1 If y = 1 2 − , then x = 1 2 , – 3 2 Z = 0 + i0, 0 + i, 1 2 – i 2 , 3 2 − i 2 −"
+  },
+  {
+    "questionText": "The area of the region { } 2 2 ( , ): 4 , 1 x y x y x y ≤ ≤ − ≥ is",
+    "options": [
+      "( ) 3 4 2 1 4 −",
+      "( ) 4 4 2 1 3 −",
+      "( ) 4 4 2 1 3 +",
+      "( ) 3 4 2 1 4 +"
+    ],
+    "correctOptionIndex": 1,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "General Mathematics",
+    "topic": "General Mathematics — official JEE Main PYQ",
+    "year": 2023,
+    "shiftOrSet": "2023 Apr 13 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "y = 1 A A (0, 4) Required area = 2 4 1 2 4 2 y dy 4 y dy 4 2 1 3     + − = −       ∫ ∫"
+  },
+  {
+    "questionText": "Let for a triangle ABC, ˆ ˆ ˆ 2 3 ˆ ˆ ˆ ˆ ˆ ˆ 4 3 AB i j k CB i j k CA i j k α β γ δ = − + + = + + = + +    If δ > 0 and the area of the triangle ABC is 5 6 , then . CB CA  is equal to",
+    "options": [
+      "60",
+      "120",
+      "108",
+      "54"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "General Mathematics",
+    "topic": "General Mathematics — official JEE Main PYQ",
+    "year": 2023,
+    "shiftOrSet": "2023 Apr 13 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "AB BC CA + + = 0  α = 2, β = 4, γ – δ = 3 1 AB AC 5 6 2 × = (δ – 9)2 + (2δ + 12)2 + 100 = 600 ⇒ δ = 5, γ = 8 Hence CB CA 60 ⋅ ="
+  },
+  {
+    "questionText": "The line, that is coplanar to the line 3 1 5 3 1 5 x y z + − − = = − , is",
+    "options": [
+      "1 2 5 1 2 5 x y z + − − = =",
+      "1 2 5 1 2 5 x y z + − − = = −",
+      "1 2 5 1 2 4 x y z + − − = = −",
+      "1 2 5 1 2 5 x y z − − − = = −"
+    ],
+    "correctOptionIndex": 1,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "General Mathematics",
+    "topic": "General Mathematics — official JEE Main PYQ",
+    "year": 2023,
+    "shiftOrSet": "2023 Apr 13 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "Condition of co-planarity 2 1 1 2 2 1 1 2 2 1 1 2 x x a a y y b b z z c c − − − = 0 Where a1, b1, c1 are direction cosine of 1st line and a2, b2, c2 are direction cosine of 2nd line. Now, solving options Point (–3, 1, 5) & point (–1, 2, 5) (1) 3 1 5 1 2 5 2 1 0 − − − = –3(5) – (10) + 5(–1 + 4) = –15 – 10 + 15 = –10 (2) Point (–1, 2, 5) 3 1 5 1 2 5 2 1 0 − − − − = 3(5) – (10) + 5(1 + 4) –25 + 25 = 0 (3) Point (–1, 2, 5) 3 1 5 1 2 4 2 1 0 − − − − –3(4) – (8) + 5 (1 + 4) –12 – 8 + 25 = 5 (4) Point (–1, 2, 5) 3 1 5 1 2 5 4 1 0 − − –3 (–5) – (–20) + 5(–1 – 8) 15 + 20 – 45 = – 10 8"
+  },
+  {
+    "questionText": "The value of ( ) 4 50 4 0 4 49 51 0 tan tan tan x x e e x dx e x x dx π π π − − − + + ∫ ∫ is",
+    "options": [
+      "50",
+      "49",
+      "51",
+      "25"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "General Mathematics",
+    "topic": "General Mathematics — official JEE Main PYQ",
+    "year": 2023,
+    "shiftOrSet": "2023 Apr 13 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "/4 50 0 tan − ∫ x e xdx π /4 /4 50 0 0 (tan ) − −   − +   ∫ y x e x e π π (50) (tanx)49 sec2x = /4 /4 49 2 0 0 50 (tan ) (tan 1) − − − + + + ∫ x e e x x π π = /4 /4 51 49 0 50 (tan ) (tan ) − −   − + +     ∫ x e e x x dx π π Now, /4 /4 50 0 /4 49 51 0 (tan ) (tan tan ) − − − − + + ∫ ∫ x x e e x dx e x x dx π π π ( ) /4 51 49 0 /4 49 51 0 50 (tan ) (tan ) (tan tan ) − − + + ∫ ∫ x x e x x dx e x x dx π π = 50 SECTION-B"
+  },
+  {
+    "questionText": "The mean and standard deviation of the marks of 10 students were found to be 50 and 12 respectively. Later, it was observed that two marks 20 and 25 were wrongly read as 45 and 50 respectively. Then the correct variance is _______.",
+    "options": [
+      "269",
+      "Numerical response — no MCQ option",
+      "Numerical response — no MCQ option",
+      "Numerical response — no MCQ option"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "General Mathematics",
+    "topic": "General Mathematics — official JEE Main PYQ",
+    "year": 2023,
+    "shiftOrSet": "2023 Apr 13 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "x = 50 ∑ ix = 500 ∑ i correct x = 500+ 20 + 25 – 45 – 50 = 450 σ2 = 144 2 10 ∑ − ix (50)2 = 144 ( ) 2 2 2 2 2 2 144 (50) 10 (45) (50) (20) (25) = + × − − + + ∑ icorrect x = 22940 Correct variance = 2 2 ( ) 10 10 ∑ ∑   −    icorrect icorrect x x = 2294 – (45)2 = 2294 – 2025 = 269"
+  },
+  {
+    "questionText": "Let A= {–4, –3, –2, 0, 1, 3, 4} and R = {(a, b) ∈ A × A : b = |a| or b2 = a + 1} be a relation on A. Then the minimum number of elements, that must be added to the relation R so that it becomes reflexive and symmetric, is_____.",
+    "options": [
+      "7",
+      "Numerical response — no MCQ option",
+      "Numerical response — no MCQ option",
+      "Numerical response — no MCQ option"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "General Mathematics",
+    "topic": "General Mathematics — official JEE Main PYQ",
+    "year": 2023,
+    "shiftOrSet": "2023 Apr 13 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "R = [(–4, 4), (–3, 3), (3, –2), (0, 1), (0, 0), (1, 1), (4, 4), (3, 3)} For reflexive, add ⇒ (–2, –2), (–4, –4), (–3, –3) For symmetric, add ⇒ (4, –4), (3, –3), (–2, 3), (1, 0) 9"
+  },
+  {
+    "questionText": "Let 10 k k 1 f(x) kx = = ∑ , x ∈ R. If 2f(2) + f′(2) = 119(2)n + 1 then n is equal to ______.",
+    "options": [
+      "10",
+      "Numerical response — no MCQ option",
+      "Numerical response — no MCQ option",
+      "Numerical response — no MCQ option"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "General Mathematics",
+    "topic": "General Mathematics — official JEE Main PYQ",
+    "year": 2023,
+    "shiftOrSet": "2023 Apr 13 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "10 1 ( ) k k f x k x = = ∑ f (x) = x + 2x2 + ……… + 10 x 10 f (x). x = x2 + 2x3 + ……… + 9 x 10+ 10x11 f (x) (1 – x) = x + x 2 + x 3 + …….. + x 10 – 10 x 11 10 11 2 (1 ) 10 ( ) (1 ) (1 ) − = − − − x x x f x x x 11 11 12 12 11 2 2 10 10 10 11 ( ) (1 ) (1 ) − − + − + = ⇒ − − x x x x x x x f x x x Hence 2f(2) + f′(2) = 119.210 + 1 ⇒So, n = 10"
+  },
+  {
+    "questionText": "Total numbers of 3-digit numbers that are divisible by 6 and can be formed by using the digits 1, 2, 3, 4, 5 with repetition, is____.",
+    "options": [
+      "16",
+      "Numerical response — no MCQ option",
+      "Numerical response — no MCQ option",
+      "Numerical response — no MCQ option"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "General Mathematics",
+    "topic": "General Mathematics — official JEE Main PYQ",
+    "year": 2023,
+    "shiftOrSet": "2023 Apr 13 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "For number to be divisible by ‘6’ unit digit should be even and sum of digit is divisible by 3. (2, 1, 3), (2, 3, 4), (2, 5, 5), (2, 2, 5), (2, 2, 2), (4, 1, 1), (4, 4, 1), (4, 4, 4), (4, 3, 5) 2, 1, 3 ⇒ 312, 132 2, 3, 4 ⇒ 342, 432, 234, 324 2, 5, 5 ⇒ 552 2, 2, 5 ⇒ 252, 522 2, 2, 2 ⇒ 222 4, 1, 1 ⇒114 4, 4, 1 ⇒ 414, 144 4, 4, 4 ⇒ 444 4, 3, 5 ⇒354, 534 Total 16 numbers."
+  },
+  {
+    "questionText": "Let [α] denote the greatest integer ≤ α. Then 1 2 3 ..... 120         + + + +         is equal to.",
+    "options": [
+      "825",
+      "Numerical response — no MCQ option",
+      "Numerical response — no MCQ option",
+      "Numerical response — no MCQ option"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "General Mathematics",
+    "topic": "General Mathematics — official JEE Main PYQ",
+    "year": 2023,
+    "shiftOrSet": "2023 Apr 13 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "1 2 3 ....... 120         + + +         ⇒ 1 + 1 + 1 + 2 + 2 + 2 +2 + 2 + 3 + 3 + ……. + 3 = 7 times + 4 + 4 + …….. + 4 = 9 times + ……. 10 + 10 + ……. + 10 = 21 times ⇒ 10 1 (2 1) . = + ∑ r r r ⇒ 10 10 2 1 1 2 r r r r = = + ∑ ∑ ⇒ 10 11 21 10 11 2 6 2 × × × × + ⇒770 + 55 ⇒ 825"
+  },
+  {
+    "questionText": "For x ∈ (–1, 1], the number of solutions of the equation sin–1x = 2 tan–1 x is equal to",
+    "options": [
+      "2",
+      "Numerical response — no MCQ option",
+      "Numerical response — no MCQ option",
+      "Numerical response — no MCQ option"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "General Mathematics",
+    "topic": "General Mathematics — official JEE Main PYQ",
+    "year": 2023,
+    "shiftOrSet": "2023 Apr 13 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "sin x –1 2tan x –1 1 –1 π/2 – /2 π 10"
+  },
+  {
+    "questionText": "If y = y (x) is the solution of the differential equation 2 5 2 2 dy 4x x 2 y dx (x 1) (x 1) + + = − − , x > 1 such that ( ) e 2 y(2) log 2 3 9 = + and ( ) y 2 = ( ) e log , , , N α α + β + β − γ α β γ ∈ , then αβγ is equal to ____.",
+    "options": [
+      "6",
+      "Numerical response — no MCQ option",
+      "Numerical response — no MCQ option",
+      "Numerical response — no MCQ option"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "General Mathematics",
+    "topic": "General Mathematics — official JEE Main PYQ",
+    "year": 2023,
+    "shiftOrSet": "2023 Apr 13 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "5 2 2 2 4 2 , 1 ( 1) ( 1) + + = > − − dy x x y x dx x x I.F. = 2 4 1 x dx x e − ∫ I.F. = (x2 – 1)2 ⇒ ( ) ( ) ( ) 2 2 2 2 5 2 2 2 . 1 . 1 ( 1) x d y x x x + − = − − ⇒ ( ) ( ) 2 2 1 2 2 2 . 1 ( 1) x d y x dx x + − = − ∫ ∫ _______ (1) ( ) 2 2 2 2 ( 1) 1 2 ln 1 y x x x x C − = −+ + − + ⇒ C = 3 − So ( ) ( ) 2 2 2 2 1 1 2ln 1 3 x x x x − = −+ + − − ⇒αβγ = 6"
+  },
+  {
+    "questionText": "The foci of a hyperbola are (±2,0) and its eccentricity is 3 2 . A tangent, perpendicular to the line 2x + 3y = 6, is drawn at a point in the first quadrant on the hyperbola. If the intercepts made by the tangent on the x- and y-axes are a and b respectively, then |6a| + |5b| is equal to_____.",
+    "options": [
+      "12",
+      "Numerical response — no MCQ option",
+      "Numerical response — no MCQ option",
+      "Numerical response — no MCQ option"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "General Mathematics",
+    "topic": "General Mathematics — official JEE Main PYQ",
+    "year": 2023,
+    "shiftOrSet": "2023 Apr 13 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "2 2 2 2 1 x y a b − = ae = 2 & e = 3 2 ⇒ a = 4 3 also b2 = a2 e2 – a2⇒ 16 4 9 − ⇒ b2 = 20 9 Slope of tangent = 3 2 So tangent equation will be y = mx 2 2 2 a m b ± − ⇒ y = 3 16 9 20 . 2 9 4 9 x ± − ⇒ y = 3 4 2 3 ± x ⇒ |xintercept| = 8 9 |yintercept| = 4 3 ⇒ |6a| + |5b| = 48 60 109 12 9 9 9 + = ="
+  },
+  {
+    "questionText": "Let 2 n n k 1 k 1 n k 1 k 1 0 f sin x (2k 1)sin x π − − = =    = −       ∑ ∑ ∫ cosx dx, n ∈ N. Then f21 – f20 is equal to____.",
+    "options": [
+      "41",
+      "Numerical response — no MCQ option",
+      "Numerical response — no MCQ option",
+      "Numerical response — no MCQ option"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "General Mathematics",
+    "topic": "General Mathematics — official JEE Main PYQ",
+    "year": 2023,
+    "shiftOrSet": "2023 Apr 13 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "fn(x) = 2 3 1 2 0 (1 sin sin sin ... sin ( )) − + + + + + ∫ n x x x x π (1 + 3sinx + 5sin2x + ... + (2n–1))sinn–1 x.cosxdx Multiply & divide by sin x 1 3 5 7 2 1 2 2 2 2 2 2 0 (sin ) (sin ) (sin ) (sin ) ...(sin ) −   + + + +     ∫ n x x x x x π (1 + 3sinx + 5sin2x + ... + (2n – 1)sinn–1(x)) cos sin x x dx Put (sinx)1/2 + (sinx)3/2 + (sinx)5/2 + ... + (sinx)n–1/2 = t 2 1 1 (1 3sin 5sin ...(2 1)sin ) cos 2 sin − + + + − n x x n x xdx x = dt fn = 2 0∫ n tdt fn = n2 f21 – f20 = (21)2 – (20)2 = 441 – 400 = 41 11"
+  },
+  {
+    "questionText": "The remainder, when 7103 is divided by 17 is ___.",
+    "options": [
+      "12",
+      "Numerical response — no MCQ option",
+      "Numerical response — no MCQ option",
+      "Numerical response — no MCQ option"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "General Mathematics",
+    "topic": "General Mathematics — official JEE Main PYQ",
+    "year": 2023,
+    "shiftOrSet": "2023 Apr 13 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "7103= 7× 7102 = 7× (49)51 = 7 × (51 – 2)51 Remainder :- 7 × (– 2)51 ⇒− 7 (23 . (16)12) ⇒− 56 (17 – 1)12 Remainder = – 56 × (– 1)12 = − 56 + 68 = 12 1 PHYSICS TEST PAPER WITH SOLUTION SECTION-A"
+  },
+  {
+    "questionText": "Given below are two statements : one is labelled as Assertion A and the other is labelled as Reason R Assertion A : The binding energy per nucleon is practically independent of the atomic number for nuclei of mass number in the range 30 to 170. Reason R : Nuclear force is short ranged. In the light of the above statements, choose the correct answer from the options given below Option :",
+    "options": [
+      "Both A and R are true but R is NOT the correct explanation of A",
+      "A is true but R is false",
+      "A is false but R is true",
+      "Both A and R are true and R is the correct explanation of A"
+    ],
+    "correctOptionIndex": 3,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "General Physics",
+    "topic": "General Physics — official JEE Main PYQ",
+    "year": 2023,
+    "shiftOrSet": "2023 Apr 13 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "Binding energy per nucleon is almost same for nuclei of mass number ranging 30 to 170."
+  },
+  {
+    "questionText": "The output from a NAND gate having inputs A and B given below will be. A (Input) B (Input) 1 1 0 0 Option :",
+    "options": [
+      "Option A — see attached source page",
+      "Option B — see attached source page",
+      "Option C — see attached source page",
+      "Option D — see attached source page"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "General Physics",
+    "topic": "General Physics — official JEE Main PYQ",
+    "year": 2023,
+    "shiftOrSet": "2023 Apr 13 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "Truth table for NAND gate is A B Y =  A B 0 0 1 0 1 1 1 0 1 1 1 0 On the basis of given input A and B the truth table is A B Y 1 1 0 0 0 1 0 1 1 1 0 1 1 1 0 0 0 1 0 1 1 So the correct answer is Option 1.",
+    "imageUrl": "https://drive.google.com/uc?export=view&id=11cTaxQu7ho-jIR2RkAK66Ye0yc2fi_k6"
+  },
+  {
+    "questionText": "In the network shown below, the charge accumulated in the capacitor in steady state will be : 3V 4 6 6 + – 4 F  Option :",
+    "options": [
+      "7.2 C",
+      "4.8 C",
+      "10.3 C",
+      "12 C"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "General Physics",
+    "topic": "General Physics — official JEE Main PYQ",
+    "year": 2023,
+    "shiftOrSet": "2023 Apr 13 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "3V 4 6 6 + – 4 F  i No current will flow in capacitor in steady state, current flowing in the circuit in steady state I =   3 3 6 4 10 Potential difference on 6 resistance V = 6 × 3 10 = 1.8 volt Capacitor will have same potential so charge, q = CV = (4 F) (1.8 volt) = 7.2 C."
+  },
+  {
+    "questionText": "Given below are two statements : Statement I: For a planet, if the ratio of mass of the planet to its radius increases, the escape velocity from the planet also increases. Statement II: Escape velocity is independent of the radius of the planet. In the light of above statements, choose the most appropriate answer from the options given below Option :",
+    "options": [
+      "Both Statement I and Statement II are incorrect",
+      "Statement I is correct but statement II is incorrect",
+      "Statement I is incorrect but statement II is correct",
+      "Both Statement I and Statement II are correct"
+    ],
+    "correctOptionIndex": 1,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "General Physics",
+    "topic": "General Physics — official JEE Main PYQ",
+    "year": 2023,
+    "shiftOrSet": "2023 Apr 13 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "Ve = 2GM R Ve  M R As M R increases  Ve increases Statement (1) is correct Also Ve  1 R As Ve depends upon R Statement (2) is incorrect Option (2) is correct"
+  },
+  {
+    "questionText": "A particle executes SHM of amplitude A. The distance from the mean position when its's kinetic energy becomes equal to its potential energy is : Option :",
+    "options": [
+      "2A",
+      "2A",
+      "1 A 2",
+      "1 A 2"
+    ],
+    "correctOptionIndex": 2,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "General Physics",
+    "topic": "General Physics — official JEE Main PYQ",
+    "year": 2023,
+    "shiftOrSet": "2023 Apr 13 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "KE = PE 1 2 M2(A2 – x2) = 1 2 M2x2 A2 – x2 = x2  A2 = 2 × 2 x = ± A 2"
+  },
+  {
+    "questionText": "A passenger sitting in a train A moving at 90 km/h observes another train B moving in the opposite direction for 8 s. If the velocity of the train B is 54 km/h, then length of train B is : Option :",
+    "options": [
+      "80 m",
+      "200 m",
+      "120 m",
+      "320 m"
+    ],
+    "correctOptionIndex": 3,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "General Physics",
+    "topic": "General Physics — official JEE Main PYQ",
+    "year": 2023,
+    "shiftOrSet": "2023 Apr 13 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "Velocity of train A VA = 90 km hr = 90 × 5 18 = 25 m/s Velocity of train B VB = 54 km hr = 54 × 5 18 = 15 m/s Velocity of train B w.r.t. train A =  B A V V = 15 – (–25) m/s = 40 m/s Time of crossing = length of train relative velocity (8) = 40 = 8 × 40 = 320 meter. 3"
+  },
+  {
+    "questionText": "The initial pressure and volume of an ideal gas are P0 and V0. The final pressure of the gas when the gas is suddenly compressed to volume 0 V 4 will be : (Given  = ratio of specific heats at constant pressure and at constant volume) Option :",
+    "options": [
+      " 1 0 P (4)",
+      "P0(4)",
+      "P0",
+      "4P0"
+    ],
+    "correctOptionIndex": 1,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "General Physics",
+    "topic": "General Physics — official JEE Main PYQ",
+    "year": 2023,
+    "shiftOrSet": "2023 Apr 13 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "As gas is suddenly compressed, the processes is adiabatic. Equation of gas for adiabatic process is PV = constant.  P1V1  = P2V2   P0V0  =        0 2 V P 4  P2 = P0(4) Option (2) is correct"
+  },
+  {
+    "questionText": "Given below are two statements: one is labelled as Assertion A and the other is labelled as Reason R Assertion A : A spherical body of radius (5 ± 0.1) mm having a particular density is falling through a liquid of constant density. The percentage error in the calculation of its terminal velocity is 4%. Reason R : The terminal velocity of the spherical body falling through the liquid is inversely proportional to its radius. In the light of the above statements, choose the correct answer from the options given below Option :",
+    "options": [
+      "Both A and R are true but R is NOT the correct explanation of A",
+      "Both A and R are true and R is the correct explanation of A",
+      "A is false but R is true",
+      "A is true but R is false"
+    ],
+    "correctOptionIndex": 3,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "General Physics",
+    "topic": "General Physics — official JEE Main PYQ",
+    "year": 2023,
+    "shiftOrSet": "2023 Apr 13 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "Terminal velocity of a spherical body in liquid  Vt  r2      t t V r 2 V r    t t V 100 V % =  (0.1) 2 100 5 = 4 % Also Vt  r2 Reason R is false Option (4) is correct"
+  },
+  {
+    "questionText": "In an electromagnetic wave, at an instant and at a particular position, the electric field is along the negative z-axis and magnetic field is along the positive x-axis. Then the direction of propagation of electromagnetic wave is : Option :",
+    "options": [
+      "at 45º angle from positive y-axis",
+      "negative y-axis",
+      "positive z-axis",
+      "positive y-axis"
+    ],
+    "correctOptionIndex": 1,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "General Physics",
+    "topic": "General Physics — official JEE Main PYQ",
+    "year": 2023,
+    "shiftOrSet": "2023 Apr 13 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "Direction of propagation of EM wave will be in the direction of  E B."
+  },
+  {
+    "questionText": "The distance travelled by an object in time t is given by s = (25)t2. The instantaneous speed of the object at t = 5 s will be : Option :",
+    "options": [
+      "12.5 ms–1",
+      "62.5 ms–1",
+      "5 ms–1",
+      "25 ms–1"
+    ],
+    "correctOptionIndex": 3,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "General Physics",
+    "topic": "General Physics — official JEE Main PYQ",
+    "year": 2023,
+    "shiftOrSet": "2023 Apr 13 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "Distance (s) = (2.5)t2 Speed (v) =  ds d dt dt {(2.5)t2} v = 5t At t = 5, v = 5 × 5 = 25 m/s. Option (4) is correct 4"
+  },
+  {
+    "questionText": "An electron is moving along the positive x-axis. If the uniform magnetic field is applied parallel to the negative z-axis. then A. The electron will experience magnetic force along positive y-axis B. The electron will experience magnetic force along negative y-axis C. The electron will not experience any force in magnetic field D. The electron will continue to move along the positive x-axis E. The electron will move along circular path in magnetic field Choose the correct answer from the options given below : Option :",
+    "options": [
+      "B and E only",
+      "A and E only",
+      "C and D only",
+      "B and D only"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "General Physics",
+    "topic": "General Physics — official JEE Main PYQ",
+    "year": 2023,
+    "shiftOrSet": "2023 Apr 13 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "  F e(v B) Force will be along –ve y-axis. As magnetic force is  to velocity, path of electron must be a circle."
+  },
+  {
+    "questionText": "Two planets A and B of radii R and 1.5 R have densities  and /2 respectively. The ratio of acceleration due to gravity at the surface of B to A is : Option :",
+    "options": [
+      "2 : 3",
+      "2 : 1",
+      "3 : 4",
+      "4 : 3"
+    ],
+    "correctOptionIndex": 2,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "General Physics",
+    "topic": "General Physics — official JEE Main PYQ",
+    "year": 2023,
+    "shiftOrSet": "2023 Apr 13 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "g =  2 GM 4 3 R GR  2 2 2 1 1 1 g R 1 3 1.5 g R 2 4       "
+  },
+  {
+    "questionText": "Given below are two statements: Statement I : An AC circuit undergoes electrical resonance if it contains either a capacitor or an inductor. Statement II : An AC circuit containing a pure capacitor or a pure inductor consumes high power due to its non-zero power factor. In the light of above statements, choose the correct answer from the options given below : Option :",
+    "options": [
+      "Both Statement I and Statement II are false",
+      "Statement I is true but Statement II is false",
+      "Both Statement I and Statement II are true",
+      "Statement I is false but Statement II is true"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "General Physics",
+    "topic": "General Physics — official JEE Main PYQ",
+    "year": 2023,
+    "shiftOrSet": "2023 Apr 13 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "For resonance,  = 0, hence both inductor & capacitor must be present. Also power factor is zero for pure inductor or pure capacitor hence both the component consume zero average power."
+  },
+  {
+    "questionText": "A vehicle of mass 200 kg is moving along a levelled curved road of radius 70 m with angular velocity of 0.2 rad/s. The centripetal force acting on the vehicle is : Option :",
+    "options": [
+      "560 N",
+      "2800 N",
+      "14 N",
+      "2240 N"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "General Physics",
+    "topic": "General Physics — official JEE Main PYQ",
+    "year": 2023,
+    "shiftOrSet": "2023 Apr 13 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "Fc = m2r = 200 × (0.2)2 × 70 = 560 N"
+  },
+  {
+    "questionText": "To radiate EM signal of wavelength  with high efficiency, the antennas should have a minimum size equal to : Option :",
+    "options": [
+      " 2",
+      " 4",
+      "2",
+      ""
+    ],
+    "correctOptionIndex": 1,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "General Physics",
+    "topic": "General Physics — official JEE Main PYQ",
+    "year": 2023,
+    "shiftOrSet": "2023 Apr 13 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "Minimum length of antenna should be  4 ."
+  },
+  {
+    "questionText": "Given below are two statements: Statement I : Out of microwaves, infrared rays and ultraviolet rays, ultraviolet rays are the most effective for the emission of electrons from a metallic surface. Statement II : Above the threshold frequency, the maximum kinetic energy of photoelectrons is inversely proportional to the frequency of the incident light. 5 In the light of above statements, choose the correct answer from the options given below Option :",
+    "options": [
+      "Statement I is true but Statement II is false",
+      "Both Statement I and Statement II are true",
+      "Statement I is false but Statement II is true",
+      "Both Statement I and Statement II are false"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "General Physics",
+    "topic": "General Physics — official JEE Main PYQ",
+    "year": 2023,
+    "shiftOrSet": "2023 Apr 13 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "UV rays have maximum frequency hence are most effective for emission of electrons from a metallic surface. KEmax. = hf – hf0"
+  },
+  {
+    "questionText": "A 10 C charge is divided into two parts and placed at 1 cm distance so that the repulsive force between them is maximum. The charges of the two parts are : Option :",
+    "options": [
+      "9 C, 1 C",
+      "5 C, 5 C",
+      "7 C, 3 C",
+      "8 C, 2 C"
+    ],
+    "correctOptionIndex": 1,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "General Physics",
+    "topic": "General Physics — official JEE Main PYQ",
+    "year": 2023,
+    "shiftOrSet": "2023 Apr 13 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "Divide q = 10 C into two parts x & q – x. F =  2 Kx(q x) r For F to be maximum  2 dF K dx r (q – 2x) = 0 x = q 2"
+  },
+  {
+    "questionText": "In the equation       2 a X + Y [Y – b] = RT, X is pressure, Y is volume, R is universal gas constant and T is temperature. The physical quantity equivalent to the ratio a b is : Option :",
+    "options": [
+      "Energy",
+      "Impulse",
+      "Pressure gradient",
+      "Coefficient of viscosity"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "General Physics",
+    "topic": "General Physics — official JEE Main PYQ",
+    "year": 2023,
+    "shiftOrSet": "2023 Apr 13 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "X and 2 a Y have same dimensions Y and b have same dimensions  [a] = [ML5T–2] [b] = [L3] [a] [b] = [ML2T–2] has dimensions of energy"
+  },
+  {
+    "questionText": "In a Young's double slits experiment, the ratio of amplitude of light coming from slits is 2:1. The ratio of the maximum to minimum intensity in the interference pattern is : Option :",
+    "options": [
+      "9 : 4",
+      "9 : 1",
+      "2 : 1",
+      "25 : 9"
+    ],
+    "correctOptionIndex": 1,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "General Physics",
+    "topic": "General Physics — official JEE Main PYQ",
+    "year": 2023,
+    "shiftOrSet": "2023 Apr 13 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "Given that 1 2 A A = 2 1         2 max 1 2 min 1 2 I A A I A A = 9 1 = 9 : 1"
+  },
+  {
+    "questionText": "The mean free path of molecules of a certain gas at STP is 1500d, where d is the diameter of the gas molecules. While maintaining the standard pressure, the mean free path of the molecules at 373K is approximately : Option :",
+    "options": [
+      "1098d",
+      "2049d",
+      "750d",
+      "1500d"
+    ],
+    "correctOptionIndex": 1,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "General Physics",
+    "topic": "General Physics — official JEE Main PYQ",
+    "year": 2023,
+    "shiftOrSet": "2023 Apr 13 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "Mean free path  = 2 A RT 2 d N P  T   1500d 273 373  = 2049d 6 SECTION-B"
+  },
+  {
+    "questionText": "A bi convex lens of focal length 10 cm is cut in two identical parts along a plane perpendicular to the principal axis. The power of each lens after cut is _________ D.",
+    "options": [
+      "5",
+      "Numerical response — no MCQ option",
+      "Numerical response — no MCQ option",
+      "Numerical response — no MCQ option"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "General Physics",
+    "topic": "General Physics — official JEE Main PYQ",
+    "year": 2023,
+    "shiftOrSet": "2023 Apr 13 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "Let power of each part is P1, then P1 + P1 = P = 1 f 2P1 = 1 0.1 = 10 P1 = 5D"
+  },
+  {
+    "questionText": "An atom absorbs a photon of wavelength 500 nm and emits another photon of wavelength 600 nm. The net energy absorbed by the atom in this process is n × 10–4eV. The value of n is _______. [Assume the atom to be stationary during the absorption and emission process] (Take h = 6.6 × 10–34 Js and c = 3 × 108 m/s).",
+    "options": [
+      "4125",
+      "Numerical response — no MCQ option",
+      "Numerical response — no MCQ option",
+      "Numerical response — no MCQ option"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "General Physics",
+    "topic": "General Physics — official JEE Main PYQ",
+    "year": 2023,
+    "shiftOrSet": "2023 Apr 13 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "E = E1 – E2 =              1 2 1 2 hc hc 1 1 hc = 6.6 × 10–34 × 3 × 108            9 9 1 1 500 10 600 10 = 6.6 × 10–20 J =     20 19 6.6 10 1.6 10 eV = 4.125 × 10–1 eV = 4125 × 10–4 eV"
+  },
+  {
+    "questionText": "Three point charges q, –2q and 2q are placed on x-axis at a distance x = 0, x = 3 4 R and x = R respectively from origin as shown. If q = 2 × 10–6 C and R = 2 cm, the magnitude of net force experienced by the charge –2q is _________ N. q –2q 2q x = 0 x R R 3 4",
+    "options": [
+      "5440",
+      "Numerical response — no MCQ option",
+      "Numerical response — no MCQ option",
+      "Numerical response — no MCQ option"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "General Physics",
+    "topic": "General Physics — official JEE Main PYQ",
+    "year": 2023,
+    "shiftOrSet": "2023 Apr 13 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "q A –2q B FBA FBC 2q C FBA =        2 2 2 Kq(2q) 32Kq 9R 3 R 4 FBC =        2 2 2 K(2q)(2q) 64Kq R R 4 FB = FBC – FBA = 2 2 544Kq 9R =         9 6 2 2 2 544 9 10 (2 10 ) 9 (2 10 ) = 5440 N"
+  },
+  {
+    "questionText": "In the circuit shown, the energy stored in the capacitor is n J. The value of n is _________. 12V 9 2 4 3 6 F ",
+    "options": [
+      "75",
+      "Numerical response — no MCQ option",
+      "Numerical response — no MCQ option",
+      "Numerical response — no MCQ option"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "General Physics",
+    "topic": "General Physics — official JEE Main PYQ",
+    "year": 2023,
+    "shiftOrSet": "2023 Apr 13 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "I1 =   12 1A 3 9 I2 =   12 2A 4 2 12V 9 2 4 3 6 F  I2 I1 C D A B I1 I2 VA –VC = 3I1 = 3V ....(1) VA – VD = 2 × 4 = 8V ....(2) Subtracting eq. (1) from eq. (2) VC – VD = 5V  V = 5V U = 1 2 CV2 = 1 2 × 6 × 52 = 75 J"
+  },
+  {
+    "questionText": "An insulated copper wire of 100 turns is wrapped around a wooden cylindrical core of the cross- sectional area 24 cm2. The two ends of the wire are connected to a resistor. The total resistance in the circuit is 12. If an externally applied uniform magnetic field in the core along its axis changes from 1.5 T in one direction to 1.5 T in the opposite direction, the charge flowing through a point in the circuit during the change of magnetic field will be ____________ mC.",
+    "options": [
+      "60",
+      "Numerical response — no MCQ option",
+      "Numerical response — no MCQ option",
+      "Numerical response — no MCQ option"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "General Physics",
+    "topic": "General Physics — official JEE Main PYQ",
+    "year": 2023,
+    "shiftOrSet": "2023 Apr 13 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "Q = –         2 1 R R 1 = NBA 2 =–NBA Q =       4 2NBA 2 100 1.5 24 10 R 12 = 6 × 10–2 C = 60 mC"
+  },
+  {
+    "questionText": "In an experiment with sonometer when a mass of 180 g is attached to the string, it vibrates with fundamental frequency of 30 Hz. When a mass m is attached, the string vibrates with fundamental frequency of 50 Hz. The value of m is ________g.",
+    "options": [
+      "500",
+      "Numerical response — no MCQ option",
+      "Numerical response — no MCQ option",
+      "Numerical response — no MCQ option"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "General Physics",
+    "topic": "General Physics — official JEE Main PYQ",
+    "year": 2023,
+    "shiftOrSet": "2023 Apr 13 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "f =  1 T 2 (T : Tension)  2 2 1 1 f T f T        2 50 mg 30 180g  m = 25 9 × 180 = 500 gram"
+  },
+  {
+    "questionText": "A light rope is wound around a hollow cylinder of mass 5 kg and radius 70 cm. The rope is pulled with a force of 52.5 N. The angular acceleration of the cylinder will be ____________ rad s–2.",
+    "options": [
+      "15",
+      "Numerical response — no MCQ option",
+      "Numerical response — no MCQ option",
+      "Numerical response — no MCQ option"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "General Physics",
+    "topic": "General Physics — official JEE Main PYQ",
+    "year": 2023,
+    "shiftOrSet": "2023 Apr 13 Shift 2",
+    "difficulty": "Medium",
+    "explanation": " = I  FR = mR2  =   F 52.5 mR 5 0.7 = 15 rad s–2"
+  },
+  {
+    "questionText": "A car accelerates from rest to u m/s. The energy spent in this process is E J. The energy required to accelerate the car from u m/s to 2u m/s is nE J. The value of n is __________.",
+    "options": [
+      "3",
+      "Numerical response — no MCQ option",
+      "Numerical response — no MCQ option",
+      "Numerical response — no MCQ option"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "General Physics",
+    "topic": "General Physics — official JEE Main PYQ",
+    "year": 2023,
+    "shiftOrSet": "2023 Apr 13 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "E1 = 1 2 mu2 – 0 = 1 2 mu2 = E E2 = 1 2 m(2u)2 – 1 2 mu2 = 3 2 mu2 = 3E 8"
+  },
+  {
+    "questionText": "Two plates A and B have thermal conductivities 84 Wm–1K–1 and 126 Wm–1K–1 respectively. They have same surface area and same thickness. They are placed in contact along their surfaces. If the temperatures of the outer surfaces of A and B are kept at 100 °C and 0 ºC respectively, then the temperature of the surface of contact in steady state is ________°C.",
+    "options": [
+      "40",
+      "Numerical response — no MCQ option",
+      "Numerical response — no MCQ option",
+      "Numerical response — no MCQ option"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "General Physics",
+    "topic": "General Physics — official JEE Main PYQ",
+    "year": 2023,
+    "shiftOrSet": "2023 Apr 13 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "A B 100ºC 0ºC T Let the temperature of contact surface is T, then HA = HB    A A B B K A(T T) K A(T T ) L L 84(100 – T) = 126 (T – 0) 2(100 – T) = 3T 200 – 2T = 3T T = 40ºC"
+  },
+  {
+    "questionText": "A straight wire AB of mass 40 g and length 50 cm is suspended by a pair of flexible leads in uniform magnetic field of magnitude 0.40 T as shown in the figure. The magnitude of the current required in the wire to remove the tension in the supporting leads is ________A. (Take g = 10 ms–2). × × × × × × × × × × × × × × × × × × × × A B",
+    "options": [
+      "2",
+      "Numerical response — no MCQ option",
+      "Numerical response — no MCQ option",
+      "Numerical response — no MCQ option"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "General Physics",
+    "topic": "General Physics — official JEE Main PYQ",
+    "year": 2023,
+    "shiftOrSet": "2023 Apr 13 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "For equilibrium Mg = IB I =        3 2 mg 40 10 10 B 50 10 0.4 = 2A CHEMISTRY SECTION-A"
+  },
+  {
+    "questionText": "In the wet tests for detection of various cations by cations are detected by precipitation, Ba2+ obtaining precipitate of",
+    "options": [
+      "Ba(ox) : Barium oxalate",
+      "BaCO3",
+      "Ba(OAc)2",
+      "BaSO4"
+    ],
+    "correctOptionIndex": 1,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "General Chemistry",
+    "topic": "General Chemistry — official JEE Main PYQ",
+    "year": 2023,
+    "shiftOrSet": "2023 Apr 13 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "In wet testing, (NH4)2CO is used as group reagent for 5\"h group cations (Ba²+, Ca²+, Sr²+) Ba+2+(NH4)CO3→ BaCO↓ + NH (white precipitate)"
+  },
+  {
+    "questionText": "The naturally occurring amino acid that contains only one basic functional group in its chemical structure is",
+    "options": [
+      "arginine",
+      "lysine",
+      "asparagine",
+      "histidine"
+    ],
+    "correctOptionIndex": 2,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "General Chemistry",
+    "topic": "General Chemistry — official JEE Main PYQ",
+    "year": 2023,
+    "shiftOrSet": "2023 Apr 13 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "Asparagine has only one basic functional group in its chemical structure. ‘HN HO NH, Others are basic amino acidwith more than one basic functional group."
+  },
+  {
+    "questionText": "Given below are two statements related Ellingham diagram: Statement-I:Ellinghamdiagrams can constructed for formation of oxides,sulfides and halides of metals. Statement-II : It consists of plots of △H° vs T for formation of oxides of elements. In the light of the above statements,choose the most appropriate answer from the options given below: (1）Both Statement I and Statement Ⅱ are incorrect Statement I isincorrectbutStatementII is. (2)S correct BothStatementIandStatementIIarecorrect (3) (4） Statement I is correct but Statement II is incorrect TESTPAPERWITHSOLUTION",
+    "options": [
+      "Option A — see attached source page",
+      "Option B — see attached source page",
+      "Option C — see attached source page",
+      "Option D — see attached source page"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "General Chemistry",
+    "topic": "General Chemistry — official JEE Main PYQ",
+    "year": 2023,
+    "shiftOrSet": "2023 Apr 13 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "Statement Iis correct, Ellingham diagram can be constructed for formation of oxides, sulphides and halides of metals. (Ref: NCERT) Statement IIis incorrect because Ellingham diagram consists of △G° vs T for formation of oxides of elements.",
+    "imageUrl": "https://drive.google.com/uc?export=view&id=1k9IOlzU1yBpU2jXqMFJLzxO1iOfP486u"
+  },
+  {
+    "questionText": "Given below are two statements, one is labelled as AssertionAand theotherislabelledasReasonR. Assertion A:The diameter of colloidal particles insolutionshouldnotbemuchsmallerthan wavelength of light to show Tyndall effect. Reason R : The light scatters in all directions when the size of particles is large enough. In the light of the above statements,choose the correct answer from the options given below: (1）A is true but R is false (2)A is false but R is true (3) Both A and R are correct and R is the correct explanation of A (4) Both A and R are correct but R is NOT the correct explanation ofA",
+    "options": [
+      "Option A — see attached source page",
+      "Option B — see attached source page",
+      "Option C — see attached source page",
+      "Option D — see attached source page"
+    ],
+    "correctOptionIndex": 2,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "General Chemistry",
+    "topic": "General Chemistry — official JEE Main PYQ",
+    "year": 2023,
+    "shiftOrSet": "2023 Apr 13 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "Tyndall effect is observed only when the following two conditions are satisfied be (a) The diameter of the dispersed particle is not much smaller than the wave length of light used. (b) Refractive indices of dispersed phase and dispersion medium differ greatly in magnitude.",
+    "imageUrl": "https://drive.google.com/uc?export=view&id=1k9IOlzU1yBpU2jXqMFJLzxO1iOfP486u"
+  },
+  {
+    "questionText": "The total number of stereoisomers for the complex [Cr(ox)2 ClBr]²- (where ox = oxalate) is:",
+    "options": [
+      "2",
+      "3",
+      "1",
+      "4"
+    ],
+    "correctOptionIndex": 1,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "General Chemistry",
+    "topic": "General Chemistry — official JEE Main PYQ",
+    "year": 2023,
+    "shiftOrSet": "2023 Apr 13 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "[Cr(Ox)2 CIBr]-3 No.ofisomers- Br This structure has plane of symmetry, So no optical isomerism will be shown. OX ·This structure does not contain plane of symmetry, So two forms d as well as I will be shown."
+  },
+  {
+    "questionText": "Better method for preparation of BeF2, among the following is",
+    "options": [
+      "(NH)BeF4 → BeF2",
+      "BeH2 +F2 → BeF2",
+      "Be + F2 —→ BeF2",
+      "BeO +C+F2 —→ BeF2"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "General Chemistry",
+    "topic": "General Chemistry — official JEE Main PYQ",
+    "year": 2023,
+    "shiftOrSet": "2023 Apr 13 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "As per NCERT (s block), the better method of preparation of BeF2 is heating (NH4)BeF4 (NH4)BeF4 —→ BeF2 + NHF"
+  },
+  {
+    "questionText": "Given below are two statements, one is labelled as Assertion A and the other is labelled as Reason R. Assertion A :Isotopes of hydrogen have almost same chemical properties, but difference in their rates of reaction. Reason R : Isotopes of hydrogen have different enthalpy of bond dissociation. In the light of the above statements,choose the most appropriate answer from the options given below: (1）Both A and R are correct but R is NOT the correct explanation of A Both A and R are correct and R is the correct (2） explanationofA (3)A is not correct but R is correct (4)Ais correctbutRis not correct",
+    "options": [
+      "Option A — see attached source page",
+      "Option B — see attached source page",
+      "Option C — see attached source page",
+      "Option D — see attached source page"
+    ],
+    "correctOptionIndex": 1,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "General Chemistry",
+    "topic": "General Chemistry — official JEE Main PYQ",
+    "year": 2023,
+    "shiftOrSet": "2023 Apr 13 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "SourceNCERT Since the isotopes have the same electronic configuration,they have almost same chemical properties. The only difference is in their rates of reactions, mainly due to their different enthalpy of bond dissociation.",
+    "imageUrl": "https://drive.google.com/uc?export=view&id=1viGnMd6caJ7s6U3lPgdZrOBHABZS3XRA"
+  },
+  {
+    "questionText": "Givenbelow are two statements: Statement I: Tropolone is an aromatic compound and has 8π electrons. Statement II: π electrons of >C = O group in tropolone is involved in aromaticity. In the light of the above statements,choose the correct answer from the options given below:",
+    "options": [
+      "Both Statement I and Statement II are true",
+      "Statement Iis true but Statement IIis false",
+      "Statement Iis false but Statement IIis true",
+      "Both Statement Iand Statement I are false"
+    ],
+    "correctOptionIndex": 1,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "General Chemistry",
+    "topic": "General Chemistry — official JEE Main PYQ",
+    "year": 2023,
+    "shiftOrSet": "2023 Apr 13 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "Tropolone is an aromatic compound and has 8π electrons (6πe are endocyclic and 2πe) C = O group in are exocyclic) and π electrons of tropolone is not involved in aromaticity. 0H aromatic compound (6 πe)"
+  },
+  {
+    "questionText": "Compound A from the following reaction sequence is: Br Br,CSg HPO >B. NaNO,/HCI >C. A 0-5°℃ △ Br Br Benzoic Acid (1)1 Phenol (2） (3)Salicylic Acid (4)Aniline",
+    "options": [
+      "Option A — see attached source page",
+      "Option B — see attached source page",
+      "Option C — see attached source page",
+      "Option D — see attached source page"
+    ],
+    "correctOptionIndex": 3,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "General Chemistry",
+    "topic": "General Chemistry — official JEE Main PYQ",
+    "year": 2023,
+    "shiftOrSet": "2023 Apr 13 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "NH2 'HN Br B=Br Br N,C1 Br C = Br Br",
+    "imageUrl": "https://drive.google.com/uc?export=view&id=1viGnMd6caJ7s6U3lPgdZrOBHABZS3XRA"
+  },
+  {
+    "questionText": "The major product for the following reaction is: HOSH CN-",
+    "options": [
+      "HO CN",
+      "HS CN C=NH",
+      "S>OH C=NH",
+      "oS"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "General Chemistry",
+    "topic": "General Chemistry — official JEE Main PYQ",
+    "year": 2023,
+    "shiftOrSet": "2023 Apr 13 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "HO>SH HO H HO CN"
+  },
+  {
+    "questionText": "Which of the following are the Green house gases? A. Water vapour B.Ozone C. 12 D. Molecular hydrogen Choose the most appropriate answer from the options given",
+    "options": [
+      "B and C only",
+      "C and D only",
+      "A and D only",
+      "A and B only"
+    ],
+    "correctOptionIndex": 3,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "General Chemistry",
+    "topic": "General Chemistry — official JEE Main PYQ",
+    "year": 2023,
+    "shiftOrSet": "2023 Apr 13 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "Green house gases are CO2, CH4, water vapour, nitrous oxide, CFCs and ozone."
+  },
+  {
+    "questionText": "Match List I with List II LISTI LIST II Weak I. Hexamethylenedia A. intermolecular mine + adipic acid of forces attraction B. II. AIEt + TiCl4 Hydrogen bonding C. III. 2-chloro-1, Heavily branched 3-butadiene polymer IV. Phenol D. density High + formaldehyde polymer Choose the correct answer from the options given below:",
+    "options": [
+      "A-II, B-IV, C-I, D-III",
+      "A-III, B-I, C-IV, D-II",
+      "A-IV, B-I, C-III, D-II",
+      "A-IV, B-II, C-III, D-I"
+    ],
+    "correctOptionIndex": 1,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "General Chemistry",
+    "topic": "General Chemistry — official JEE Main PYQ",
+    "year": 2023,
+    "shiftOrSet": "2023 Apr 13 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "Hexamethylenediamine on reaction with adipic acid forms Nylon 6, 6 which shows H-bonding due to presence of amide group. AlEts + TiCl is Ziegler-Natta catalyst used to prepare high density polyethylene. 2-chloro-1， 3-butadiene (chloroprene) is monomer of neoprene which is a rubber (an elastomer) Phenol -formaldehyde forms Bakelite which is heavily branched (cross-linked) polymer"
+  },
+  {
+    "questionText": "Givenbelow aretwostatements: Statement I: SO2 and H2O both possess V-shaped structure. Statement II: The bond angle of SO2 is less than that of H2O. In the light of the above statements,choose the most appropriate answer from the options given below: (1）Both Statement I and Statement II are correct ）Statement I is correct but Statement ⅡI is (2) incorrect (3)Both Statement Iand Statement II are incorrect (4） Statement I is incorrect but Statement ⅡI is correct",
+    "options": [
+      "Option A — see attached source page",
+      "Option B — see attached source page",
+      "Option C — see attached source page",
+      "Option D — see attached source page"
+    ],
+    "correctOptionIndex": 1,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "General Chemistry",
+    "topic": "General Chemistry — official JEE Main PYQ",
+    "year": 2023,
+    "shiftOrSet": "2023 Apr 13 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "Official NTA answer: 2.",
+    "imageUrl": "https://drive.google.com/uc?export=view&id=108G0NmkIqRFrV_kTvfqjRWi_RRdm1TwL"
+  },
+  {
+    "questionText": "The correct group of halide ions which can be oxidised by oxygen in acidic medium is",
+    "options": [
+      "Br only",
+      "CI, Br and I only",
+      "Br and I only",
+      "I only"
+    ],
+    "correctOptionIndex": 3,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "General Chemistry",
+    "topic": "General Chemistry — official JEE Main PYQ",
+    "year": 2023,
+    "shiftOrSet": "2023 Apr 13 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "Only I among halides can be oxidised to Iodine by oxygen in acidic medium 4I(aq) + 4H+(aq) + O2 (g) → 2I2(s) + 2H2O(1)"
+  },
+  {
+    "questionText": "What when methane happens undergoes combustion in systems A and B respectively? Adiabatic Diathermic system container System A System B",
+    "options": [
+      "System A System B Temperature rises Temperature remains same",
+      "System B System A Temperature falls Temperature rises",
+      "SystemA SystemB Temperature remains same Temperature falls",
+      "System A System B Temperature rises Temperature remains same"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "General Chemistry",
+    "topic": "General Chemistry — official JEE Main PYQ",
+    "year": 2023,
+    "shiftOrSet": "2023 Apr 13 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "Adiabatic boundary does not allowheat exchange thus heat generated in container can't escape out therebyincreasing the temperature. In case of Diathermic container,heat flow can occur to maintain the constant temperature."
+  },
+  {
+    "questionText": "Given below are two statements, one is labelled as AssertionA and the otherislabelled asReasonR. Assertion A:Order of acidic nature of the following compounds is A>B > C. HO HO HO CH, B C A F Reason R: Fluoro is a stronger electron withdrawing group than Chloro group. In the light of the above statements,choose the correct answer from the options given below: (1）A is false but R is true BothA and R are correct and R is the correct (2)] explanationof A Both A and R are correct but R is NOT the (3) correct explanation of A (4）A is true but R is false",
+    "options": [
+      "Option A — see attached source page",
+      "Option B — see attached source page",
+      "Option C — see attached source page",
+      "Option D — see attached source page"
+    ],
+    "correctOptionIndex": 2,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "General Chemistry",
+    "topic": "General Chemistry — official JEE Main PYQ",
+    "year": 2023,
+    "shiftOrSet": "2023 Apr 13 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "Acidic strength α-Ieffect 1 effect α +I F, Cl exerts -I effect, Methyl exerts +I effect, C is least acidic. Among A and B; since inductive effect is distance dependent, Extent of -I effect is higher in A followed by B even though F is stronger electron withdrawing group than Cl. Thus, A is more acidic than B.",
+    "imageUrl": "https://drive.google.com/uc?export=view&id=108G0NmkIqRFrV_kTvfqjRWi_RRdm1TwL"
+  },
+  {
+    "questionText": "Identify the correct order of standard enthalpy of formation of sodium halides.",
+    "options": [
+      "Nal <NaBr<NaCl<NaF",
+      "NaF<NaCl<NaBr<NaI",
+      "NaCl<NaF<NaBr<NaI",
+      "NaI <NaBr<NaF<NaCl"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "General Chemistry",
+    "topic": "General Chemistry — official JEE Main PYQ",
+    "year": 2023,
+    "shiftOrSet": "2023 Apr 13 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "For a given metal △rH° always becomes less negative from fluoride to iodide."
+  },
+  {
+    "questionText": "Match List I with List II 1 - Bromopropane is reacted with reagents in List I to give product in List II LIST II-Product LIST I - Reagent Nitrile A. KOH (alc) I. B. II. Ester KCN (alc) IⅢI. C. Alkene AgNO2 Nitroalkane H;CCOOAg D. IV.",
+    "options": [
+      "A-IV, B-III, C-II, D-I",
+      "A-III, B-I, C-IV, D-II",
+      "A-I, B-II, C-III, D-IV",
+      "A-I, B-III, C-IV, D-ⅡI"
+    ],
+    "correctOptionIndex": 1,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "General Chemistry",
+    "topic": "General Chemistry — official JEE Main PYQ",
+    "year": 2023,
+    "shiftOrSet": "2023 Apr 13 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "CH -CH, -CH, -Br + KOH(Alc) →CH -CH=CH2 (Alkene) CH -CH, -CH, -Br + KCN (Alc)→CH -CH-CH -CN (Nitrile) CH-CH -CH -Br+AgNO →CH -CH -CH -NO+AgBr↓ (Nitroalkane) CH -CH -CH -Br+CH -COOAg →CH -COO-CH -CH -CH+AgBr ↓ (Eater)"
+  },
+  {
+    "questionText": "The covalency and oxidation state respectively of boron in [BF4], are",
+    "options": [
+      "4 and 3",
+      "4 and 4",
+      "3 and 4",
+      "3 and 5"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "General Chemistry",
+    "topic": "General Chemistry — official JEE Main PYQ",
+    "year": 2023,
+    "shiftOrSet": "2023 Apr 13 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "Number of covalent bond formed by Boron is 4 Oxidation number of fluorine is -1, Oxidation number of B + 4 × (-1) = -1, Thus,Oxidation number of B = +3"
+  },
+  {
+    "questionText": "Whichof the following complexes will exhibit maximum attraction to an applied magnetic field?",
+    "options": [
+      "[Zn(H2O)]2+",
+      "[Co(H2O)]2+",
+      "[Co(en)3]3+",
+      "[Ni(H2O]2+"
+    ],
+    "correctOptionIndex": 1,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "General Chemistry",
+    "topic": "General Chemistry — official JEE Main PYQ",
+    "year": 2023,
+    "shiftOrSet": "2023 Apr 13 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "Complex with maximum number of unpaired electron will exhibit maximumattraction toan applied magnetic field [Zn(H2O)o]+ →d'0 system → t\" eg*,0 unpaired e [Co(H20)d]?+ →d? system → t3 eg², 3 unpaired e [Co(en)s]3+ →d’ system → t8 eg, 0 unpaired e 8z [Ni(H2O]+ →d* system → t° eg², 2 unpaired e SECTION-B"
+  },
+  {
+    "questionText": "0.400 g of an organic compound (X) gave 0.376 g ofAgBr in Carius method for estimation of bromine.% of bromine in the compound (X) is (Given: Molar mass AgBr = 188 g mol-l Br = 80 g mol-'l)",
+    "options": [
+      "40",
+      "Numerical response — no MCQ option",
+      "Numerical response — no MCQ option",
+      "Numerical response — no MCQ option"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "General Chemistry",
+    "topic": "General Chemistry — official JEE Main PYQ",
+    "year": 2023,
+    "shiftOrSet": "2023 Apr 13 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "mole of AgBr = 188 0.376 mole of Br =mole of AgBr： 188 0.376 ×80 mass of Br： 188 0.376× 80 %of Br: × 100 = 40% 188x0.4"
+  },
+  {
+    "questionText": "1g of a carbonate (MzCOs) on treatment with excess HCl produces 0.01 mol of CO2 The molar g mol-'. (Nearest mass of MzCO is integer)",
+    "options": [
+      "100",
+      "Numerical response — no MCQ option",
+      "Numerical response — no MCQ option",
+      "Numerical response — no MCQ option"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "General Chemistry",
+    "topic": "General Chemistry — official JEE Main PYQ",
+    "year": 2023,
+    "shiftOrSet": "2023 Apr 13 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "M,CO+2HCl→2MCl+H,O+ CO Excess 0.02 mole 0.01 mole 1gm From principle of atomic conservation of carbon atom, Mole of M2CO3x1 =Mole of CO2×1 1gm =0.01 x 1 molar mass of M,CO3 Molar mass of M2CO3 = 100 gm/mole"
+  },
+  {
+    "questionText": "See the following chemical reaction: Cr,O²- + XH+ + 6Fe2+ → YCr3+ +6Fe3+ + ZHO The sum of X.Y and Zis",
+    "options": [
+      "23",
+      "Numerical response — no MCQ option",
+      "Numerical response — no MCQ option",
+      "Numerical response — no MCQ option"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "General Chemistry",
+    "topic": "General Chemistry — official JEE Main PYQ",
+    "year": 2023,
+    "shiftOrSet": "2023 Apr 13 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "Cr,O²- +14H+ +6Fe2+ →6Fe3+ + 2Cr3+ + 7HO X = 14 y=2 Z=7 Hence (x + y + z)= 14 + 2 + 7 = 23"
+  },
+  {
+    "questionText": "If the formula of Borax is Na2B4Ox (OH)y · zH2O, then x+y+z=",
+    "options": [
+      "17",
+      "Numerical response — no MCQ option",
+      "Numerical response — no MCQ option",
+      "Numerical response — no MCQ option"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "General Chemistry",
+    "topic": "General Chemistry — official JEE Main PYQ",
+    "year": 2023,
+    "shiftOrSet": "2023 Apr 13 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "Formula of borax is Na2B4Os (OH)4 · 8H2O"
+  },
+  {
+    "questionText": "At 298 K,the standard reduction potential for Cu2+ / Cu electrode is 0.34 V. Given : Ksp Cu(OH)2 = 1 x 10-20 2.303RT Take = 0.059V F The reduction potential at pH = 14 for the above couple is (-)x x 10-2 v. The value of x is",
+    "options": [
+      "25",
+      "Numerical response — no MCQ option",
+      "Numerical response — no MCQ option",
+      "Numerical response — no MCQ option"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "General Chemistry",
+    "topic": "General Chemistry — official JEE Main PYQ",
+    "year": 2023,
+    "shiftOrSet": "2023 Apr 13 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "Cu(OH)2(s) = Cu2+(aq) + 2OH-(aq) Ksp = [Cu2+] [OH-]² pH=14 ;pOH=0 ;[OH]= 1M Ksp = 10-20M [Cu2+] = [1]² Cu2t(aq) + 2e-→ Cu(s) 1 0.059 E=E°- log10 [Cu2+] 2 1 0.059 = 0.34 - 10g10 10-20 2 = -0.25 = -25 × 10-2"
+  },
+  {
+    "questionText": "20 mL of 0.1 M NaOH is added to 50 mL of 0.1 M acetic acid solution. The pH of the resulting _× 10-2 (Nearest integer) solution is Given : pKa (CH, COOH) = 4.76 log 2 = 0.30 log 3 = 0.48",
+    "options": [
+      "448",
+      "Numerical response — no MCQ option",
+      "Numerical response — no MCQ option",
+      "Numerical response — no MCQ option"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "General Chemistry",
+    "topic": "General Chemistry — official JEE Main PYQ",
+    "year": 2023,
+    "shiftOrSet": "2023 Apr 13 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "CH;COOH + NaOH → CH;COONa + H2O 0 2mmol 0 5mmol Initially 3mmol 2 mmole after Rxn 0 2 mmole [salt] pH = pKa + log10 [acid] 2 pH = 4.76 + l0g10 8 pH = 4.58 = 458 × 10-2"
+  },
+  {
+    "questionText": "A(g) → 2B (g) + C (g) is a first order reaction. The initial pressure of the system was found to be 800 mm Hg which increased to 1600 mm Hg after 10 min. The total pressure of the system after 30 min will be mm Hg. (Nearest integer)",
+    "options": [
+      "2200",
+      "Numerical response — no MCQ option",
+      "Numerical response — no MCQ option",
+      "Numerical response — no MCQ option"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "General Chemistry",
+    "topic": "General Chemistry — official JEE Main PYQ",
+    "year": 2023,
+    "shiftOrSet": "2023 Apr 13 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "t,=10 minutes 2 30/10 (Pa)aomin = (PA) = 100 mm Hg (PA)s0min A(g)→ 2B(g)+ C(g) 800mm 0 att=0 0 att=30 700mm 100mm 1400mm Total pressure after 30 minutes = 2200 mm Hg"
+  },
+  {
+    "questionText": "The orbital angular momentum of an electron in 3s xh orbital is The value of .x is 2π",
+    "options": [
+      "0",
+      "Numerical response — no MCQ option",
+      "Numerical response — no MCQ option",
+      "Numerical response — no MCQ option"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "General Chemistry",
+    "topic": "General Chemistry — official JEE Main PYQ",
+    "year": 2023,
+    "shiftOrSet": "2023 Apr 13 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "Orbital angular momentum = √1(1 + 1) 2π Value oflfor s = 0 6"
+  },
+  {
+    "questionText": "Sodium metal crystallizes in a body centred cubic lattice with unit cell edge length of 4 A. The radius × 10-′ A (Nearest integer) of sodium atom is",
+    "options": [
+      "17",
+      "Numerical response — no MCQ option",
+      "Numerical response — no MCQ option",
+      "Numerical response — no MCQ option"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "General Chemistry",
+    "topic": "General Chemistry — official JEE Main PYQ",
+    "year": 2023,
+    "shiftOrSet": "2023 Apr 13 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "√3a = 4r √3×4=4r r = 1.732A = 17.32 × 10-l"
+  },
+  {
+    "questionText": "Sea water contains 29.25% NaCl and 19% MgCl2 by weight of solution. The normal boiling point of the sea water is °C (Nearest integer) Assume 100% ionization for both NaCl and MgCl2 Given : Ks(H2O) = 0.52 K kg mol-1 Molar mass of NaCl and MgCl2 is 58.5 and 95 g mol'l respectively.",
+    "options": [
+      "116",
+      "Numerical response — no MCQ option",
+      "Numerical response — no MCQ option",
+      "Numerical response — no MCQ option"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "General Chemistry",
+    "topic": "General Chemistry — official JEE Main PYQ",
+    "year": 2023,
+    "shiftOrSet": "2023 Apr 13 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "Amount of solvent = 100 - (29.25 + 19) = 51.75g 2×29.25×1000 .3×19×1000 x0.52 △T 58.5x51.75 95x51.75 △Tb = 16.075 △Tb = (Tb)solution (T)solvent (Tb)solution = 100 + 16.07 =116.07°C"
+  }
+]

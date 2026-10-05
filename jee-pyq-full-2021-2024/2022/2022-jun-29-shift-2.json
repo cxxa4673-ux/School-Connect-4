@@ -1260,6 +1260,25 @@
     "explanation": "Lines making angle 4 π with y = 3x + 5 have slope –2 & 1/2. Which are perpendicular to each-other so, A, S, B are collinear for all a > 0. A S B"
   },
   {
+    "questionText": "Let a triangle ABC be inscribed in the circle x2 –   + + = 2 2 x y y 0 such that BAC = π 2 . If the length of side AB is 2 , then the area of the △ABC is equal to:",
+    "options": [
+      "  + 2 6 3",
+      "  + 6 3 2",
+      "  + 3 3 4",
+      "  + 6 2 3 4"
+    ],
+    "correctOptionIndex": -1,
+    "answerStatus": "DROP",
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "General Mathematics",
+    "topic": "General Mathematics — official JEE Main PYQ",
+    "year": 2022,
+    "shiftOrSet": "2022 Jun 29 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "Official NTA status: DROP — no correct answer is assigned."
+  },
+  {
     "questionText": "Let − + + = = − x 2 y 1 z 3 3 2 –1 lie on the plane px − qy + z = 5, for some p, q∈ . The shortest distance of the plane from the origin is:",
     "options": [
       "3 109",
@@ -1429,7 +1448,7 @@
       "1",
       "2"
     ],
-    "correctOptionIndex": 0,
+    "correctOptionIndex": -1,
     "examType": "JEE Main",
     "subject": "Mathematics",
     "chapter": "Vector Algebra",
@@ -1437,7 +1456,8 @@
     "year": 2022,
     "shiftOrSet": "2022 Jun 29 Shift 2",
     "difficulty": "Medium",
-    "explanation": "a b c 0 +×= 2 a b | b | c 5b 0 ×+ − = It gives 1 ˆ ˆ ˆ c (10i 3j 2k) 3 = + + so 3a.c 10 = But it does not satisfya b c 0 +×= . This question has data error. Alternate (Explanation) : According to given a & b a·b = 1 − 2 + 3 = 2 …. (i) but given equation a (b c) =− × ⇒ a b ⊥ ⇒ a·b = 0 which contradicts."
+    "explanation": "a b c 0 +×= 2 a b | b | c 5b 0 ×+ − = It gives 1 ˆ ˆ ˆ c (10i 3j 2k) 3 = + + so 3a.c 10 = But it does not satisfya b c 0 +×= . This question has data error. Alternate (Explanation) : According to given a & b a·b = 1 − 2 + 3 = 2 …. (i) but given equation a (b c) =− × ⇒ a b ⊥ ⇒ a·b = 0 which contradicts.",
+    "answerStatus": "DROP"
   },
   {
     "questionText": "Let y = y(x), x > 1, be the solution of the differential equation − + = dy 1 (x 1) 2xy , dx x –1 with + = 4 4 1 e y(2) . 2e If α α + = β e 1 y(3) . e then the value of α + β is equal to_____. (Section B numerical question.)",

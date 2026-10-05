@@ -1390,6 +1390,25 @@
     "explanation": "n = 33, let probability of success is p and q = 1 − p 3p(x 0) p(x 1) = = = 33 33 33 32 0 1 3. C (q) C pq = 1 11 q p , q , 11 12 12 p = = = p(x 15) p(x 16) p(x 18) p(x 17) = = − = = 3 33 15 18 33 16 17 15 16 33 18 15 33 17 16 18 17 C p q C p q q q p p C p q C p q ( ) ( ) − = − | | | | ( ) ( ) 3 (11) 11 = − = 1320"
   },
   {
+    "questionText": "The domain of the function 2 1 2 2 e x 5x 6 cos x 9 f(x) log (x 3x 2) −  − +   −   = − + is",
+    "options": [
+      "( ,1) (2, ) −∞ ∪ ∞",
+      "(2, ) ∞",
+      "1,1 (2, ) 2   − ∪ ∞   ",
+      "1 3 5 3 5 ,1 (2, ) , 2 2 2   + −     − ∪ ∞−        "
+    ],
+    "correctOptionIndex": -1,
+    "answerStatus": "DROP",
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "General Mathematics",
+    "topic": "General Mathematics — official JEE Main PYQ",
+    "year": 2022,
+    "shiftOrSet": "2022 Jun 24 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "Official NTA status: DROP — no correct answer is assigned."
+  },
+  {
     "questionText": "Let S [ , ] :sin tan tan sin2 . 2 { } π { } =θ∈−ππ−± θ θ+ θ= θ | | | | { } { } If S T cos2 , θ∈ = θ ∑ then T + n(S) is equal",
     "options": [
       "7 3 +",

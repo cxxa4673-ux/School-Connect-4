@@ -1566,21 +1566,58 @@
     "explanation": "If ƒ(x + y) = ƒ(x).ƒ(y) & ƒ'(0) = 3 then ƒ(x) = ax Þ ƒ'(x) = ax.lna Þ ƒ'(0) = lna = 3 Þ a = e3 Þ ƒ(x) = (e3)x = e3x ® ® æ ö - - = ´ = ´ = ç ÷ è ø 3x x 0 x 0 ƒ(x) 1 e 1 lim lim 3 1 3 3 x 3x"
   },
   {
-    "questionText": "Let P be a plane containing the line - + + = = x 1 y 6 z 5 3 4 2 and parallel to the line - - + = = - x 3 y 2 z 5 4 3 7 . If the point (1, –1, a) lies on the plane P, then the value of |5a| is equal to ______. Official Ans. by NTA (38)",
+    "questionText": "If ƒ(x) and g(x) are two polynomials such that the polynomial P(x) = ƒ(x3) + xg(x3) is divisible by x2 + x + 1, then P(l) is equal to______.",
     "options": [
-      "38",
-      "39",
-      "37",
-      "40"
+      "0",
+      "Numerical response — no MCQ option",
+      "Numerical response — no MCQ option",
+      "Numerical response — no MCQ option"
     ],
     "correctOptionIndex": 0,
     "examType": "JEE Main",
     "subject": "Mathematics",
-    "chapter": "Coordinate Geometry",
-    "topic": "Coordinate Geometry — official JEE Main PYQ",
+    "chapter": "General Mathematics",
+    "topic": "General Mathematics — official JEE Main PYQ",
     "year": 2021,
     "shiftOrSet": "2021 Mar 18 Shift 2",
     "difficulty": "Medium",
-    "explanation": "Equation of plane is - + + = - x 1 y 6 z 5 3 4 2 0 4 3 7 Now (1, –1, a) lies on it so a + = - 0 5 5 3 4 2 0 4 3 7 Þ 5a + 38 = 0 Þ |5a| = 38"
+    "explanation": "Official NTA answer: 0."
+  },
+  {
+    "questionText": "Let I be an identity matrix of order 2 × 2 and - é ù = ê ú - ë û 2 1 P 5 3 . Then the value of n Î N for which Pn = 5I – 8P is equal to _______.",
+    "options": [
+      "6",
+      "Numerical response — no MCQ option",
+      "Numerical response — no MCQ option",
+      "Numerical response — no MCQ option"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "General Mathematics",
+    "topic": "General Mathematics — official JEE Main PYQ",
+    "year": 2021,
+    "shiftOrSet": "2021 Mar 18 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "Official NTA answer: 6."
+  },
+  {
+    "questionText": "Let nCr denote the binomial coefficient of xr in the expansion of (1 + x)n. If ( ) = + = a +b å 10 2 n 10 10 k k 0 2 3k C .3 .2 , a, b Î R, then a + b is equal to ______.",
+    "options": [
+      "19",
+      "Numerical response — no MCQ option",
+      "Numerical response — no MCQ option",
+      "Numerical response — no MCQ option"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "General Mathematics",
+    "topic": "General Mathematics — official JEE Main PYQ",
+    "year": 2021,
+    "shiftOrSet": "2021 Mar 18 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "Official NTA answer: 19.",
+    "answerStatus": "BONUS"
   }
 ]

@@ -1242,6 +1242,25 @@
     "explanation": "n n x y 2 a b ( ) ( ) + = | | | | ( ) ( ) Slope of tangent at (a, b) n 1 n 1 x 1 x 1 dy n. . n . 0 a a b b dx − − ( ) ( ) + = | | | | ( ) ( ) ( ) a,b dy b dx a =− ∴ Equation of tangent y − b = b a − (x − a) x y 2 a b + = ∀ n ∈ N"
   },
   {
+    "questionText": "The area bounded by the curve y = |x2 – 9| and the line y = 3 is :",
+    "options": [
+      "  4 2 3 6 4 + −",
+      "  4 4 3 6 4 + −",
+      "  8 4 3 3 6 9 + −",
+      "  8 4 3 6 9 + −"
+    ],
+    "correctOptionIndex": -1,
+    "answerStatus": "DROP",
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "General Mathematics",
+    "topic": "General Mathematics — official JEE Main PYQ",
+    "year": 2022,
+    "shiftOrSet": "2022 Jun 26 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "Official NTA status: DROP — no correct answer is assigned."
+  },
+  {
     "questionText": "Let R be the point (3, 7) and let P and Q be two points on the line x + y = 5 such that PQR is an equilateral triangle. Then the area of ΔPQR is :",
     "options": [
       "25 4 3",

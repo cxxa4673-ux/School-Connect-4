@@ -70,8 +70,12 @@ describe('bundled question banks', () => {
           expect(typeof q.numericalAnswer).toBe('number');
         } else {
           expect(q.options.length).toBe(4);
-          expect(q.correctOptionIndex).toBeGreaterThanOrEqual(0);
-          expect(q.correctOptionIndex).toBeLessThan(q.options.length);
+          if (q.answerStatus === 'DROP') {
+            expect(q.correctOptionIndex).toBe(-1);
+          } else {
+            expect(q.correctOptionIndex).toBeGreaterThanOrEqual(0);
+            expect(q.correctOptionIndex).toBeLessThan(q.options.length);
+          }
         }
         expect(['Easy', 'Medium', 'Hard']).toContain(q.difficulty);
       }
@@ -142,7 +146,7 @@ describe('bankToRows', () => {
     const testIds = new Set(tests.map((t) => t.id));
     for (const q of questions) {
       expect(testIds.has(q.test_id || '')).toBe(true);
-      expect(typeof q.correct_option_index).toBe('number');
+      expect(q.correct_option_index === null || typeof q.correct_option_index === 'number').toBe(true);
       expect((q.explanation || '').length).toBeGreaterThan(0);
       if (q.question_type === 'numerical') expect(typeof q.numerical_answer).toBe('number');
     }

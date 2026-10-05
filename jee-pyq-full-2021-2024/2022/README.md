@@ -21,19 +21,19 @@ Section B numerical questions are represented with four options so they remain c
 ## Coverage
 
 - 21 source shifts
-- 1,887 usable questions
+- 1,890 source questions
 - 630 Physics questions
 - 630 Chemistry questions
-- 627 Mathematics questions
+- 630 Mathematics questions
 - 69 questions carry a Drive-hosted source image because a graph, circuit, chemical structure, or mathematical notation cannot be represented faithfully by extracted plain text alone
 
-The following three questions are explicitly marked `DROP` in the source/NTA key and are intentionally omitted rather than assigned a fabricated answer:
+The following three questions are explicitly preserved with `answerStatus: "DROP"` and `correctOptionIndex: -1`, so no correct answer is fabricated:
 
 - 24 June Shift 1 — Mathematics Q18
 - 26 June Shift 1 — Mathematics Q10
 - 29 June Shift 2 — Mathematics Q11
 
-All other shifts contain 90 questions. The three shifts above contain 89 usable questions.
+All 21 shifts contain all 90 source questions. The 29 June Shift 2 Section-B data-error question is likewise preserved as DROP.
 
 ## Image storage
 

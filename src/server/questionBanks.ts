@@ -48,6 +48,7 @@ export interface BankQuestion {
   questionType: 'single_correct' | 'numerical' | 'assertion_reason';
   options: string[];
   correctOptionIndex: number;
+  answerStatus?: 'DROP' | 'BONUS';
   numericalAnswer?: number;
   numericalTolerance?: number;
   explanation: string;
@@ -141,7 +142,7 @@ export interface QuestionRow {
   image_url: string | null;
   question_type: string;
   options: string[];
-  correct_option_index: number;
+  correct_option_index: number | null;
   numerical_answer: number | null;
   numerical_tolerance: number | null;
   explanation: string | null;
@@ -261,7 +262,7 @@ export function bankToRows(bank: QuestionBank, installedBy: string | null): { te
     image_url: q.imageUrl ?? null,
     question_type: q.questionType,
     options: q.options,
-    correct_option_index: q.correctOptionIndex,
+    correct_option_index: q.answerStatus === 'DROP' ? null : q.correctOptionIndex,
     numerical_answer: typeof q.numericalAnswer === 'number' ? q.numericalAnswer : null,
     numerical_tolerance: typeof q.numericalTolerance === 'number' ? q.numericalTolerance : null,
     explanation: q.explanation || null,

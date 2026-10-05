@@ -353,6 +353,8 @@ export interface Question {
   imageUrl?: string;
   options: string[];
   correctOptionIndex: number;
+  /** DROP has no correct answer; BONUS remains answerable but is explicitly flagged. */
+  answerStatus?: 'DROP' | 'BONUS';
   numericalAnswer?: number;
   numericalTolerance?: number;
   explanation: string;

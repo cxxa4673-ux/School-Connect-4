@@ -9,17 +9,11 @@ Each shift is one combined JSON file named `2021-<month>-<day>-shift-<1|2>.json`
 ## Coverage
 
 - 25 source shifts
-- 2,247 usable questions
-- 750 Physics, 750 Chemistry, and 747 Mathematics questions
+- 2,250 questions (90 per shift)
+- 750 questions each for Physics, Chemistry, and Mathematics
 - 216 image-backed questions
-- 23 shifts contain 90 usable questions
-- 18 March Shift 1 contains 89; 18 March Shift 2 contains 88
-
-Three source rows are intentionally absent rather than assigned an invented answer:
-
-- 18 March Shift 1 — Mathematics Section B Q10: the available source does not provide a recoverable keyed question/solution row.
-- 18 March Shift 2 — Mathematics Section B Q8: marked `BONUS` in the source solution, with no unique answer to key.
-- 18 March Shift 2 — Mathematics Section B Q10: the available source does not provide a recoverable keyed question/solution row.
+- The 18 March source rows previously lost to answer-anchor parsing are restored directly from the Drive PDFs.
+- 18 March Shift 2 Mathematics Section B Q8 is preserved with `answerStatus: "BONUS"` and the official NTA answer.
 
 ## Provenance and images
 
@@ -36,7 +30,7 @@ The public `/file/d/<id>/view` link is stored in `imageUrl`. Options that cannot
 ## Quality rules
 
 - One complete shift per file; subjects are never split into separate deliverables.
-- Officially bonus/unrecoverable rows are documented and omitted, not fabricated.
+- Officially BONUS rows are retained and explicitly marked; source rows are never silently omitted.
 - Required fields, option count, answer bounds, subject/year/shift consistency, duplicate text, private extraction fields, image URL shape, and placeholder/image consistency are validated.
 - PDF private-use glyphs and extraction-only fields are removed before shipping.
 - Worked-solution text is preserved from the source; visual notation is backed by the source image where plain-text extraction is incomplete.

@@ -7,10 +7,8 @@ const paired = { feb: [24, 25, 26], mar: [16, 17, 18], jul: [25, 27], aug: [26, 
 const expectedFiles = Object.entries(paired).flatMap(([month, dates]) => dates.flatMap((day) =>
   [1, 2].map((shift) => `2021-${month}-${String(day).padStart(2, '0')}-shift-${shift}.json`)
 )).concat(['2021-jul-20-shift-2.json', '2021-jul-22-shift-2.json', '2021-sep-01-shift-2.json']);
-const expectedCounts = new Map([
-  ['2021-mar-18-shift-1.json', { Physics: 30, Chemistry: 30, Mathematics: 29 }],
-  ['2021-mar-18-shift-2.json', { Physics: 30, Chemistry: 30, Mathematics: 28 }],
-]);
+const expectedCounts = new Map();
+
 const requiredStrings = ['questionText', 'examType', 'subject', 'chapter', 'topic', 'shiftOrSet', 'difficulty', 'explanation'];
 const subjects = new Set(['Physics', 'Chemistry', 'Mathematics']);
 const difficulties = new Set(['Easy', 'Medium', 'Hard']);
@@ -25,7 +23,7 @@ for (const file of expectedFiles) {
   try { rows = JSON.parse(fs.readFileSync(path.join(root, file), 'utf8')); } catch (error) { errors.push(`${file}: invalid JSON (${error.message})`); continue; }
   const expected = expectedCounts.get(file) || { Physics: 30, Chemistry: 30, Mathematics: 30 };
   const expectedTotal = Object.values(expected).reduce((a, b) => a + b, 0);
-  if (!Array.isArray(rows) || rows.length !== expectedTotal) errors.push(`${file}: expected ${expectedTotal} usable questions, got ${rows?.length ?? 'non-array'}`);
+  if (!Array.isArray(rows) || rows.length !== expectedTotal) errors.push(`${file}: expected ${expectedTotal} source questions, got ${rows?.length ?? 'non-array'}`);
   if (!Array.isArray(rows)) continue;
   const perSubject = { Physics: 0, Chemistry: 0, Mathematics: 0 }, seen = new Set();
   rows.forEach((q, index) => {
@@ -50,8 +48,8 @@ for (const file of expectedFiles) {
   for (const subject of subjects) if (perSubject[subject] !== expected[subject]) errors.push(`${file}: expected ${expected[subject]} ${subject}, got ${perSubject[subject]}`);
   total += rows.length;
 }
-if (total !== 2247) errors.push(`Expected 2,247 total usable questions, got ${total}`);
-if (JSON.stringify(totalsBySubject) !== JSON.stringify({ Physics: 750, Chemistry: 750, Mathematics: 747 })) errors.push(`Unexpected subject totals: ${JSON.stringify(totalsBySubject)}`);
+if (total !== 2250) errors.push(`Expected 2,250 total source questions, got ${total}`);
+if (JSON.stringify(totalsBySubject) !== JSON.stringify({ Physics: 750, Chemistry: 750, Mathematics: 750 })) errors.push(`Unexpected subject totals: ${JSON.stringify(totalsBySubject)}`);
 if (imageCount !== 216) errors.push(`Expected 216 image-backed questions, got ${imageCount}`);
 if (errors.length) { console.error(`JEE 2021 validation failed with ${errors.length} error(s):`); errors.forEach((e) => console.error(`- ${e}`)); process.exit(1); }
 console.log(`Validated ${expectedFiles.length} shifts, ${total} questions, and ${imageCount} image-backed questions.`);
