@@ -23,6 +23,20 @@ const BASE_CLASSES =
   'whitespace-nowrap px-3.5 py-2 min-h-9 gap-2 text-xs ' +
   'transition-colors select-none disabled:opacity-50 disabled:pointer-events-none hover:z-10';
 
+/**
+ * A caller's `hidden` must beat this base `inline-flex` — and in Tailwind v4 it
+ * cannot do that on its own: `.inline-flex` is emitted AFTER `.hidden`
+ * (verified against the built stylesheet), so with equal specificity the later
+ * rule wins and `class="inline-flex … hidden"` stays `display:inline-flex` at
+ * every breakpoint. That is the bug that left four desktop-only navbar buttons
+ * visible on a phone, squeezed into one-character-per-line labels. When the
+ * caller asks for `hidden`, the base display token is dropped instead of
+ * stacked; the responsive re-show (`md:inline-flex`) still wins from 768px up
+ * because breakpoint rules are emitted after every base utility.
+ * Button.tsx carries the full write-up.
+ */
+const CALLER_HIDES = /(?:^|\s)hidden(?=\s|$)/;
+
 const SELECTED_CLASSES = 'bg-blue-600 text-white border-transparent shadow-sm shadow-blue-600/30 hover:bg-blue-500';
 const UNSELECTED_CLASSES = 'bg-slate-800 text-slate-200 border-slate-700 hover:bg-slate-700';
 
@@ -35,6 +49,9 @@ export interface ChipProps extends Omit<HTMLMotionProps<'button'>, 'ref'> {
 
 export const Chip: React.FC<ChipProps> = ({ selected = false, className = '', children, ...rest }) => {
   const reduceMotion = useReducedMotion();
+  const base = CALLER_HIDES.test(className)
+    ? BASE_CLASSES.replace(/\binline-flex\s/, '')
+    : BASE_CLASSES;
   return (
     <motion.button
       type="button"
@@ -45,7 +62,7 @@ export const Chip: React.FC<ChipProps> = ({ selected = false, className = '', ch
       whileHover={reduceMotion ? undefined : { scale: 1.015 }}
       whileTap={reduceMotion ? undefined : { scale: 0.985 }}
       transition={buttonSpring}
-      className={[BASE_CLASSES, selected ? SELECTED_CLASSES : UNSELECTED_CLASSES, className]
+      className={[base, selected ? SELECTED_CLASSES : UNSELECTED_CLASSES, className]
         .filter(Boolean)
         .join(' ')}
       {...rest}

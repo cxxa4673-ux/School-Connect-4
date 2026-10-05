@@ -84,6 +84,35 @@ const BASE_CLASSES =
   'whitespace-nowrap transition-colors select-none disabled:opacity-50 disabled:pointer-events-none hover:z-10';
 
 /**
+ * A caller's `hidden` must beat this primitive's base `inline-flex` — and in
+ * Tailwind v4 it cannot do that on its own.
+ *
+ * v4 emits the display utilities in an order where `.inline-flex` lands AFTER
+ * `.hidden` (verified against the built stylesheet: `.hidden` ~19.2 kB,
+ * `.inline-flex` ~19.3 kB). Equal specificity means the LATER rule wins, so
+ * `class="inline-flex … hidden"` renders `display:inline-flex` at every
+ * breakpoint — stacking the caller's token on top never hides anything.
+ *
+ * That is exactly how the phone navbar broke. The brand lockup, the
+ * School-Connect ID pill, the Connect AI button and the theme toggle are all
+ * `className="hidden md:inline-flex"`, and on a 360–412px phone they stayed
+ * visible: the header's flex row squeezed them to a few pixels wide and every
+ * label wrapped one character per line, producing the overlapping garble in the
+ * bug report. The bottom tab bar (a plain `<nav>`, no base display class) hid
+ * correctly — so the page showed a desktop header AND a mobile tab bar at once.
+ *
+ * So when the caller asks for `hidden`, the base display token is DROPPED
+ * instead of stacked. The responsive re-show still works: breakpoint rules are
+ * emitted after every base utility, so `md:inline-flex` wins from 768px up. A
+ * `md:hidden`-only caller keeps the base (there is nothing to override below
+ * the breakpoint) and still hides from `md` up.
+ */
+const CALLER_HIDES = /(?:^|\s)hidden(?=\s|$)/;
+
+/** The base recipes minus their display token — for callers that own `display`. */
+const withoutBaseDisplay = (base: string): string => base.replace(/\binline-flex\s/, '');
+
+/**
  * A glyph cell supplies its own deliberate geometry, palette and hit target
  * (a circular launcher, call disc, emoji cell, etc.). It still gets the same
  * semantic button behaviour, but never inherits the rectangular default's
@@ -186,12 +215,17 @@ export const Button: React.FC<ButtonProps> = ({
   const isGlyphCell = Boolean(rest['data-glyph-cell']);
   const layoutClassName =
     stateful || isGlyphCell ? className : layoutOnlyClassName(className);
+  // Visibility is the caller's decision: `hidden` drops the base display token
+  // rather than losing to it (see CALLER_HIDES for why stacking cannot work).
+  const callerHidesControl = CALLER_HIDES.test(layoutClassName);
+  const baseClasses = isGlyphCell ? GLYPH_BASE_CLASSES : BASE_CLASSES;
+  const activeBaseClasses = callerHidesControl ? withoutBaseDisplay(baseClasses) : baseClasses;
 
   // A glyph cell owns its geometry and palette outright, so it takes the
   // stripped base recipe (no `rounded-md`/padding) and skips the variant and
   // size tokens entirely; every other button keeps the closed vocabulary.
   const classList = [
-    isGlyphCell ? GLYPH_BASE_CLASSES : BASE_CLASSES,
+    activeBaseClasses,
     isGlyphCell ? '' : VARIANT_CLASSES[resolvedVariant],
     isGlyphCell ? '' : SIZE_CLASSES[size],
     fullWidth ? 'w-full' : '',
