@@ -1,0 +1,1639 @@
+[
+  {
+    "questionText": "The dimension of mutual inductance is :",
+    "options": [
+      "[ML2 T–2 A–1]",
+      "[ML2T–3A–1]",
+      "[ML2T–2A–2]",
+      "[ML2T–3A–2]"
+    ],
+    "correctOptionIndex": 2,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "Units and Measurements",
+    "topic": "Units and Measurements — official JEE Main PYQ",
+    "year": 2022,
+    "shiftOrSet": "2022 Jun 26 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "e2 : induced emf in secondary coil i1 : Current in primary coil M : Mutual inductance = [ML2T–2A–2]"
+  },
+  {
+    "questionText": "In the arrangement shown in figure a1,a2, a3 and a4 are the accelerations of masses m1,m2,m3 and m4 respectively. Which of the following relation is true for this arrangement? m1 m2 m3 m4",
+    "options": [
+      "4a1 + 2a2 + a3 + a4 = 0",
+      "a1 + 4a2 + 3a3 + a4 = 0",
+      "a1 + 4a2 + 3a3 + 2a4 = 0",
+      "2a1 + 2a2 + 3a3 + a4 = 0"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "Mechanical Properties of Solids",
+    "topic": "Mechanical Properties of Solids — official JEE Main PYQ",
+    "year": 2022,
+    "shiftOrSet": "2022 Jun 26 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "Using costraint − 4Ta1 − 2Ta2 − Ta3 − Ta4 = 0 4a1 + 2a2 + a3 + a4 = 0"
+  },
+  {
+    "questionText": "Arrange the four graphs in descending order of total work done; where W1, W2, W3 and W4 are the work done corresponding to figure a, b, c and d respectively. Figure-c F F x –F x1 x2 x0 Figure-d F F x –F x1 x2 x0 x3",
+    "options": [
+      "W3 > W2 > W1 > W4",
+      "W3 > W2 > W4 > W1",
+      "W2 > W3 > W4 > W1",
+      "W2 > W3 > W1 > W4"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "Work, Energy and Power",
+    "topic": "Work, Energy and Power — official JEE Main PYQ",
+    "year": 2022,
+    "shiftOrSet": "2022 Jun 26 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "1 2 di e M dt =− 2 1 e M di dt =− [ ] [ ] 2 1 1 W e q M di di dt dt [ ] | | [ ] = = [ ] [ ] | | | | [ ] [ ] [ ] 2 2 1 ML T AT AT − − [ ] [ ] = [ ] [ ] T.a 0 = ∑ Sol. Work done = area under F − x curve. Area below x –axis is negative & area above x-axis is positive. so W3 > W2 > W1 > W4"
+  },
+  {
+    "questionText": "Solid spherical ball is rolling on a frictionless horizontal plane surface about its axis of symmetry. The ratio of rotational kinetic energy of the ball to its total kinetic energy is :-",
+    "options": [
+      "Option A — see attached question image",
+      "Option B — see attached question image",
+      "Option C — see attached question image",
+      "Option D — see attached question image"
+    ],
+    "correctOptionIndex": 1,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "Laws of Motion",
+    "topic": "Laws of Motion — official JEE Main PYQ",
+    "year": 2022,
+    "shiftOrSet": "2022 Jun 26 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "Ktotal = Krotational + KTranslational vcm = Rω for pure rolling KRot KTotal",
+    "imageUrl": "https://drive.google.com/file/d/1qZiHtTd1oz1tCx-CRn9A_xovvNdjqAl-/view"
+  },
+  {
+    "questionText": "Given below are two statements : One is labelled as Assertion A and the other is labelled as Reason R. Assertion A : If we move from poles to equator, the direction of acceleration due to gravity of earth always points towards the center of earth without any variation in its magnitude. Reason R : At equator, the direction of acceleration due to the gravity is towards the center of earth. In the light of above statements, choose the correct answer from the options given below :",
+    "options": [
+      "Both A and R are true and R is the correct explanation of A.",
+      "Both A and R are true but R is NOT the correct explanation of A.",
+      "A is true but R is false",
+      "A is false but R is true"
+    ],
+    "correctOptionIndex": 3,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "Gravitation",
+    "topic": "Gravitation — official JEE Main PYQ",
+    "year": 2022,
+    "shiftOrSet": "2022 Jun 26 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "r rw 2 θ R w g Effective acceleration due to gravity is the resultant of g & rw2 whose direction & magnitude depends upon θ. Hence assertion is false. When θ = 0° (at equator), effective acceleration is radially inward."
+  },
+  {
+    "questionText": "If ρ is the density and η is coefficient of viscosity of fluid which flows with a speed v in the pipe of diameter d, the correct formula for Reynolds number Re is :",
+    "options": [
+      "Option A — see attached question image",
+      "Option B — see attached question image",
+      "Option C — see attached question image",
+      "Option D — see attached question image"
+    ],
+    "correctOptionIndex": 2,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "Mechanical Properties of Fluids",
+    "topic": "Mechanical Properties of Fluids — official JEE Main PYQ",
+    "year": 2022,
+    "shiftOrSet": "2022 Jun 26 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "Reynold’s number is given by",
+    "imageUrl": "https://drive.google.com/file/d/1UzVaXwdxTaCTccOUDTVSZxIP7SasnB3l/view"
+  },
+  {
+    "questionText": "A flask contains argon and oxygen in the ratio of 3:2 in mass and the mixture is kept at 27°C. The ratio of their average kinetic energy per molecule respectively will be :",
+    "options": [
+      "3 : 2",
+      "9 : 4",
+      "2 : 3",
+      "1 : 1"
+    ],
+    "correctOptionIndex": 3,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "Work, Energy and Power",
+    "topic": "Work, Energy and Power — official JEE Main PYQ",
+    "year": 2022,
+    "shiftOrSet": "2022 Jun 26 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "Average K.E./molecule = So, 2 5 2 7 1 5 7 10 2 2 total cm cm 1 1 K I mV 2 2 = ω+ 2 cm 2 I mR 5 = 2 2 2 cm cm cm 1 1 7 mv mv mv 5 2 10 = + = 2 cm Rot 2 Total cm 1 mv K 2 5 7 K 7 mv 10 = e d R v η =ρ e v R d ρ =η e vd R ρ =η e R vd η =ρ 2 2 2 cm cm 2 v 1 1 2 I mR 2 2 5 R = ω= × × = 2 cm 1 mv 5"
+  },
+  {
+    "questionText": "The charge on capacitor of capacitance 15μF in the figure given below is : V − + 13V 10 F μ 15 F μ 20μF",
+    "options": [
+      "60μc",
+      "130μc",
+      "260 μc",
+      "585 μc"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "Electrostatic Potential and Capacitance",
+    "topic": "Electrostatic Potential and Capacitance — official JEE Main PYQ",
+    "year": 2022,
+    "shiftOrSet": "2022 Jun 26 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "V − + 13V 10 F μ 15 F μ 20μF Charge on each capacitor is same Θ they are in series."
+  },
+  {
+    "questionText": "A parallel plate capacitor with plate area A and plate separation d=2 m has a capacitance of 4 μF. The new capacitance of the system if half of the space between them is filled with a dielectric material of dielectric constant K=3 (as shown in figure) will be : K = 3 d",
+    "options": [
+      "2μF",
+      "32μF",
+      "6μF",
+      "8μF"
+    ],
+    "correctOptionIndex": 2,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "Electrostatic Potential and Capacitance",
+    "topic": "Electrostatic Potential and Capacitance — official JEE Main PYQ",
+    "year": 2022,
+    "shiftOrSet": "2022 Jun 26 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "C1 & C2 are in series"
+  },
+  {
+    "questionText": "Sixty four conducting drops each of radius 0.02 m and each carrying a charge of 5 μC are combined to form a bigger drop. The ratio of surface density of bigger drop to the smaller drop will be :",
+    "options": [
+      "1 : 4",
+      "4 : 1",
+      "1 : 8",
+      "8 : 1"
+    ],
+    "correctOptionIndex": 1,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "General Physics",
+    "topic": "General Physics — official JEE Main PYQ",
+    "year": 2022,
+    "shiftOrSet": "2022 Jun 26 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "Let R = radius of combined drop r = radius of smaller drop Volume will remain same R = 4r Q = 64q ; q : charge of smaller drop Q : Charge of combined drop eq 1 1 1 1 12 8 6 26 C 10 15 20 120 120 + + = + + = = eq 60 C F 13 = μ 13 60 Q 60 C 13 × = = μ 0 original A C d ε = K = 3 K d/2 d/2 = C2 C1 d/2 d/2 A A 0 0 1 A 2A C C d / 2 d ε ε = = = 0 0 0 2 KA 2KA 6A C 3C d / 2 d d ε ε ε = = = = 1 2 new 1 2 C C C 3C 3C C C C C 3C 4 × = = = + + 0 2A 3 4 d ε = × 0 A 3 2 d ε = × new original 3 C C 2 = 3 4 6 F 2 = × =μ 3 3 4 4 R 64 r 3 3 π = × π 2 2 bigger 2 smaller 2 Q Q r 4 R · q q R 4 r σ π = = σ π 2 2 r 64 4 16r = = bigger smaller 4 1 σ = σ"
+  },
+  {
+    "questionText": "The equivalent resistance between points A and B in the given network is : 5Ω 10Ω 5Ω 5Ω 5Ω 5Ω 10Ω 10Ω 10Ω A B",
+    "options": [
+      "65Ω",
+      "20Ω",
+      "5Ω",
+      "2Ω"
+    ],
+    "correctOptionIndex": 2,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "Current Electricity",
+    "topic": "Current Electricity — official JEE Main PYQ",
+    "year": 2022,
+    "shiftOrSet": "2022 Jun 26 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "10Ω 5Ω 5Ω 5Ω 5Ω 10Ω 10Ω A B 10Ω 5Ω 5Ω 10Ω 10Ω 10Ω B = A ⇓ 5Ω 10Ω 10Ω A 5Ω 5Ω ⇒ B B A 10Ω 10Ω 10Ω 5Ω ⇓ 5Ω 10Ω A 5Ω B ⇐ 10Ω 10Ω A B RAB = 5Ω"
+  },
+  {
+    "questionText": "A bar magnet having a magnetic moment of 2.0 × 105 JT–1, is placed along the direction of uniform magnetic field of magnitude B= 14 × 10–5 T. The work done in rotating the magnet slowly through 60° from the direction of field is :",
+    "options": [
+      "14 J",
+      "8.4 J",
+      "4 J",
+      "1.4 J"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "Work, Energy and Power",
+    "topic": "Work, Energy and Power — official JEE Main PYQ",
+    "year": 2022,
+    "shiftOrSet": "2022 Jun 26 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "Work done = MB (cos θ 1 − cos θ 2) θ 1 = 0°, θ2 = 60° = 2 × 105 × 14 × 10–5 (1 − 1/2) = 14 J"
+  },
+  {
+    "questionText": "Two coils of self inductance L1 and L2 are connected in series combination having mutual inductance of the coils as M. The equivalent self inductance of the combination will be :",
+    "options": [
+      "Option A — see attached question image",
+      "L1 + L2 + M",
+      "L1 + L2 + 2M",
+      "L1 + L2 − 2M"
+    ],
+    "correctOptionIndex": 3,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "General Physics",
+    "topic": "General Physics — official JEE Main PYQ",
+    "year": 2022,
+    "shiftOrSet": "2022 Jun 26 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "Current on both the inductor is in opposite direction. Hence : Leq = L1 + L2 − 2M",
+    "imageUrl": "https://drive.google.com/file/d/1WF4hsTTI2p8GuYB51-p_9BKiA-BAmUOt/view"
+  },
+  {
+    "questionText": "A metallic conductor of length 1m rotates in a vertical plane parallel to east-west direction about one of its end with angular velocity 5 rad/s. If the horizontal component of earth's magnetic field is 0.2 × 10–4 T, then emf induced between the two ends of the conductor is :",
+    "options": [
+      "5μV",
+      "50μV",
+      "5mV",
+      "50mV"
+    ],
+    "correctOptionIndex": 1,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "Moving Charges and Magnetism",
+    "topic": "Moving Charges and Magnetism — official JEE Main PYQ",
+    "year": 2022,
+    "shiftOrSet": "2022 Jun 26 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "emf induced between the two ends ="
+  },
+  {
+    "questionText": "Which is the correct ascending order of wavelengths?",
+    "options": [
+      "λvisible < λX –ray < λgamma-ray < λmicrowave",
+      "λgamma-ray < λX –ray < λvisible < λmicrowave",
+      "λX-ray < λgamma-ray < λvisible < λmicrowave",
+      "λmicrowave < λvisible < λgamma-ray < λX-ray"
+    ],
+    "correctOptionIndex": 1,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "Electromagnetic Waves",
+    "topic": "Electromagnetic Waves — official JEE Main PYQ",
+    "year": 2022,
+    "shiftOrSet": "2022 Jun 26 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "1 2 1 1 1 L L M + + 4 4 6 0.2 10 5 1 0.5 10 50 10 V 50 V 2 − − − × ××= × = × = μ Sol. From electromagnetic wave spectrum. λ increases ---→ γ-ray x-rays ultra violet visible infrared microwave Radio wave λgamma-ray < λX –ray < λvisible < λmicrowave"
+  },
+  {
+    "questionText": "For a specific wavelength 670 nm of light coming from a galaxy moving with velocity v, the observed wavelength is 670.7 nm. The value of v is :",
+    "options": [
+      "3 × 108 ms–1",
+      "3 × 1010 ms–1",
+      "3.13 × 105 ms–1",
+      "4.48 × 105 ms–1"
+    ],
+    "correctOptionIndex": 2,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "General Physics",
+    "topic": "General Physics — official JEE Main PYQ",
+    "year": 2022,
+    "shiftOrSet": "2022 Jun 26 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "λemitted = 670 nm λobs = 670.7 nm v = ? c = 3 × 108 m/s If v << c V = 3.13 × 105 m/s"
+  },
+  {
+    "questionText": "A metal surface is illuminated by a radiation of wavelength 4500 Å. The ejected photo-electron enters a constant magnetic field of 2 mT making an angle of 90° with the magnetic field. If it starts revolving in a circular path of radius 2 mm, the work function of the metal is approximately :",
+    "options": [
+      "1.36 eV",
+      "1.69 eV",
+      "2.78 eV",
+      "2.23 eV"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "Moving Charges and Magnetism",
+    "topic": "Moving Charges and Magnetism — official JEE Main PYQ",
+    "year": 2022,
+    "shiftOrSet": "2022 Jun 26 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "λ = 4500 Å B = 2mT, R = 2mm K = 2.25 × 10–19 J φ = E − K = (2.76 − 1.40) eV = 1.36 eV"
+  },
+  {
+    "questionText": "A radioactive nucleus can decay by two different processes. Half-life for the first process is 3.0 hours while it is 4.5 hours for the second process. The effective half- life of the nucleus will be :",
+    "options": [
+      "3.75 hours",
+      "0.56 hours",
+      "0.26 hours",
+      "1.80 hours"
+    ],
+    "correctOptionIndex": 3,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "Nuclei",
+    "topic": "Nuclei — official JEE Main PYQ",
+    "year": 2022,
+    "shiftOrSet": "2022 Jun 26 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "λeq = λ1 + λ2"
+  },
+  {
+    "questionText": "The positive feedback is required by an amplifier to act an oscillator. The feedback here means :",
+    "options": [
+      "External input is necessary to sustain ac signal in output.",
+      "A portion of the output power is returned back to the input.",
+      "Feedback can be achieved by LR network.",
+      "The base-collector junction must be forward biased."
+    ],
+    "correctOptionIndex": 1,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "Work, Energy and Power",
+    "topic": "Work, Energy and Power — official JEE Main PYQ",
+    "year": 2022,
+    "shiftOrSet": "2022 Jun 26 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "When the amplifier connects with positive feedback, it acts as the oscillator the feedback here is positive feedback which means some amount of voltage is given to the input. obs emitted emitted v c λ −λ = λ 670.7 670 v 670 c − = ( ) 2 2Km R qB qBR K 2m = = ( ) 2 19 3 3 31 1.6 10 2 10 2 10 K 2 9.1 10 − − − − × ×× ×× = × × ( ) 2 50 31 6.4 10 K 2 9.1 10 − − × = × 19 19 2.25 10 eV 1.40eV 1.6 10 − − × = = × 12400 E 2.76eV 4500 = = ( ) ( ) ( ) 1/2 1/2 1/2 eq 1 2 ln2 ln2 ln2 t t t = + ( ) ( ) ( ) ( ) ( ) 1/2 1/2 1 2 1/2 eq 1/2 1/2 1 2 t t t t t × = + 3 4.5 3 4.5 3 3 1.8 hr 3 4.5 7.5 5 × × × = = = = + m c A A μ="
+  },
+  {
+    "questionText": "A sinusoidal wave y(t) = 40sin(10 x 106 πt) is amplitude modulated by another sinusoidal wave x(t) = 20sin (1000πt). The amplitude of minimum frequency component of modulated signal is :",
+    "options": [
+      "0.5",
+      "0.25",
+      "20",
+      "10"
+    ],
+    "correctOptionIndex": 3,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "General Physics",
+    "topic": "General Physics — official JEE Main PYQ",
+    "year": 2022,
+    "shiftOrSet": "2022 Jun 26 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "y(t) = 40 sin (10 × 106 πt) x(t) = 20sin (1000πt) ⇒ ωc = 107 π ωm = 103 π AC = 40 Am = 20 Equation of modulated wave = (AC + Am sin ωmt) sin ωct = Ac (1 + μ sin ωmt) sin ωct, Amplitude of minimum frequency ="
+  },
+  {
+    "questionText": "A ball is projected vertically upward with an initial velocity of 50 ms–1 at t = 0s. At t = 2s. another ball is projected vertically upward with same velocity. At t =________s, second ball will meet the first ball (g =10 ms–2). (Section B numerical question.)",
+    "options": [
+      "6",
+      "7",
+      "5",
+      "12"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "General Physics",
+    "topic": "General Physics — official JEE Main PYQ",
+    "year": 2022,
+    "shiftOrSet": "2022 Jun 26 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "Let they meet at t = t So first ball gets t sec. & 2nd gets (t − 2) sec. & they will meet at same height h1 = h2 5 = t − 1 t = 6 sec."
+  },
+  {
+    "questionText": "A batsman hits back a ball of mass 0.4 kg straight in the direction of the bowler without changing its initial speed of 15 ms–1. The impulse imparted to the ball is _______________Ns. (Section B numerical question.)",
+    "options": [
+      "12",
+      "13",
+      "11",
+      "24"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "General Physics",
+    "topic": "General Physics — official JEE Main PYQ",
+    "year": 2022,
+    "shiftOrSet": "2022 Jun 26 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "Impulse = change in momentum = m[v − (–v)] = 2 mv = 2 × 0.4 × 15 = 12 Ns"
+  },
+  {
+    "questionText": "A system to 10 balls each of mass 2 kg are connected via massless and unstretchable string. The system is allowed to slip over the edge of a smooth table as shown in figure. Tension on the string between the 7th and 8th ball is_____________N when 6th ball just leaves the table. 1 ball st 10 ball th (Section B numerical question.)",
+    "options": [
+      "36",
+      "37",
+      "35",
+      "72"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "Waves",
+    "topic": "Waves — official JEE Main PYQ",
+    "year": 2022,
+    "shiftOrSet": "2022 Jun 26 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "m c m c c A A 1 sin t sin t A ( ) = + ω ω | | ( ) ( ) ( ) c c c c m c m A A sin t cos t cos t 2 μ [ ] = ω + ω−ω − ω+ω [ ] c c m m c A A A A 10 2 A 2 2 μ = × = = 2 1 1 h 50t gt 2 = − ( ) ( ) 2 2 1 h 50 t 2 g t 2 2 = − − − ( ) ( ) 2 2 1 1 50t gt 50 t 2 g t 2 2 2 − = − − − ( ) 2 2 1 100 g t t 2 2 [ ] = − − [ ] [ ] 10 100 4t 4 2 = − Sol. T taking 8,9,10 together T T = 3 ma = 36 N"
+  },
+  {
+    "questionText": "A geyser heats water flowing at a rate of 2.0 kg per minute from 30°C to 70°C. If geyser operates on a gas burner, the rate of combustion of fuel will be ____________g min–1 [Heat of combustion = 8 × 103 Jg–1 Specific heat of water = 4.2 Jg–1 °C–1] (Section B numerical question.)",
+    "options": [
+      "42",
+      "43",
+      "41",
+      "84"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "General Physics",
+    "topic": "General Physics — official JEE Main PYQ",
+    "year": 2022,
+    "shiftOrSet": "2022 Jun 26 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "m = 2000 gm/min Heat required by water/min = mSΔT = (2000) × 4.2 × 40 J/min = 336000 J/min The rate of combustion = = 42 gm/min"
+  },
+  {
+    "questionText": "A heat engine operates with the cold reservoir at temperature 324 K. The minimum temperature of the hot reservoir, if the heat engine takes 300 J heat from the hot reservoir and delivers 180 J heat to the cold reservoir per cycle, is ___________K. (Section B numerical question.)",
+    "options": [
+      "540",
+      "541",
+      "539",
+      "1080"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "Thermodynamics",
+    "topic": "Thermodynamics — official JEE Main PYQ",
+    "year": 2022,
+    "shiftOrSet": "2022 Jun 26 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "Tc = 324 k TH = ? QH = 300 J QL = 180 J"
+  },
+  {
+    "questionText": "A set of 20 tuning forks is arranged in a series of increasing frequencies. If each fork gives 4 beats with respect to the preceding fork and the frequency of the last fork is twice the frequency of the first, then the frequency of last fork is_____Hz. (Section B numerical question.)",
+    "options": [
+      "152",
+      "153",
+      "151",
+      "304"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "General Physics",
+    "topic": "General Physics — official JEE Main PYQ",
+    "year": 2022,
+    "shiftOrSet": "2022 Jun 26 Shift 2",
+    "difficulty": "Medium",
+    "explanation": ") Sol. f1 = f f2 = f + 4 f3 = f + 2 × 4 f4 = f + 3 × 4 f20 = f + 19 × 4 f + (19 × 4) = 2 × f f = 76 Hz. Frequency of last tuning forks = 2f = 152 Hz"
+  },
+  {
+    "questionText": "Two 10 cm long, straight wires, each carrying a current of 5A are kept parallel to each other. If each wire experienced a force of 10–5 N, then separation between the wires is _________cm. (Section B numerical question.)",
+    "options": [
+      "5",
+      "6",
+      "4",
+      "10"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "Units and Measurements",
+    "topic": "Units and Measurements — official JEE Main PYQ",
+    "year": 2022,
+    "shiftOrSet": "2022 Jun 26 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "6mg 6g 3g a 10m 10 5 = = = 3g 3m 5 = × dm L 336000J / min dt ( )= | | ( ) 3 dm 336000 g / min dt 8 10 = × TL Sink Source TH QH W QL L L H H Q T 1 1 Q T − =− L L H H Q T Q T = H H L L Q 300 T T 324 540K Q 180 = × = × = Sol. It should be mentioned, 10 cm wire is part of long wire. Force experienced by unit length of wire Force experienced by wires of length 10 cm d = 50 × 10–3 m d = 50 × 10–1 cm = 5 cm."
+  },
+  {
+    "questionText": "A small bulb is placed at the bottom of a tank containing water to a depth of m. The refractive index of water is . The area of the surface of water through which light from the bulb can emerge out is xπ m2. The value of x is_______. (Section B numerical question.)",
+    "options": [
+      "9",
+      "10",
+      "8",
+      "18"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "General Physics",
+    "topic": "General Physics — official JEE Main PYQ",
+    "year": 2022,
+    "shiftOrSet": "2022 Jun 26 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "C : Criticle angle h 7m = μ=4/3 C r C r = h tan C Area of surface = πr2 = 9πm2"
+  },
+  {
+    "questionText": "A travelling microscope is used to determine the refractive index of a glass slab. If 40 divisions are there in 1 cm on main scale and 50 Vernier scale divisions are equal to 49 main scale divisions, then least count of the travelling microscope is ______×10–6 m. (Section B numerical question.)",
+    "options": [
+      "5",
+      "6",
+      "4",
+      "10"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "General Physics",
+    "topic": "General Physics — official JEE Main PYQ",
+    "year": 2022,
+    "shiftOrSet": "2022 Jun 26 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "50 VSD = 49 MSD Least count = 1 MSD − 1 VSD = 0.5 × 10–5 m = 5 × 10–6 m"
+  },
+  {
+    "questionText": "The stopping potential for photoelectrons emitted from a surface illuminated by light of wavelength 6630 Å is 0.42 V. If the threshold frequency is x × 1013/s, where x is ______ (nearest integer). (Given, speed light = 3 × 108 m/s, Planck’s constant = 6.63 × 10–34 Js) (Section B numerical question.)",
+    "options": [
+      "35",
+      "36",
+      "34",
+      "70"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "Dual Nature of Radiation and Matter",
+    "topic": "Dual Nature of Radiation and Matter — official JEE Main PYQ",
+    "year": 2022,
+    "shiftOrSet": "2022 Jun 26 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "Stopping potential V0 = 0.42 V λ = 6630 Å E = φ + eV0 E : energy of incident photon V0 : Stopping potential φ = E − eV0 φ = (1.87 − 0.42) = 1.45 eV φ = hv0 ; v0 : threshold frequency 1.45 × 1.6 × 10–19 = 6.63 × 10–34 × v0 v0 = 0.35 × 1015 = 35 × 1013 sec–1 = 35 0 1 2 1 2 I I , I I 5A 2 d μ = = = π 5A d 5A 2 0 1 2 I I 10 10 2 d − μ = × × π 7 5 2 2 10 5 5 10 10 10 d − − − × ×× = × × 7 4 3 r tanC h = 1 3 sinC 4 = = μ 3 tanC 7 = 3 r 7 3 7 = × = 49 1VSD MSD 50 = 49 1 1 MSD MSD 50 50 ( ) = − = | | ( ) 1 1MSD cm 40 = 1 Least count = cm 50 40 × 5 1 1 cm= 10 m 2000 2 − = × 12400 E eV 1.87 eV 6630 = ="
+  },
+  {
+    "questionText": "The number of radial and angular nodes in 4d orbital are. respectively",
+    "options": [
+      "1 and 2",
+      "3 and 2",
+      "1 and 0",
+      "2 and 1"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "Structure of Atom",
+    "topic": "Structure of Atom — official JEE Main PYQ",
+    "year": 2022,
+    "shiftOrSet": "2022 Jun 26 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "Radial node = n − l − 1 = 4 − 2 − 1 = 1 Angular node (l) = 2"
+  },
+  {
+    "questionText": "Match List I with List II. List I Enzyme List II Conversion of A. Invertase I. Starch into maltose B. Zymase II. Maltose into glucose C. Diastase III. Glucose into ethanol D. Maltase IV. Cane sugar into glucose Choose the most appropriate answer from the options given below :",
+    "options": [
+      "A-III, B-IV. C-II. D-I",
+      "A-III. B-II. C-I. D-IV",
+      "A-IV, B-IIL C-I. D-II",
+      "A-IV, B-II. C-III. D-I"
+    ],
+    "correctOptionIndex": 2,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "General Chemistry",
+    "topic": "General Chemistry — official JEE Main PYQ",
+    "year": 2022,
+    "shiftOrSet": "2022 Jun 26 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "Invertase : Cane sugar → Glucose and fructose Zymase : Glucose → Ethanol and CO2 Diastase : Starch → Maltose Maltase : Maltose → Glucose"
+  },
+  {
+    "questionText": "Which of the following elements in considered as a metalloid?",
+    "options": [
+      "Sc",
+      "Pb",
+      "Bi",
+      "Te"
+    ],
+    "correctOptionIndex": 3,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "General Chemistry",
+    "topic": "General Chemistry — official JEE Main PYQ",
+    "year": 2022,
+    "shiftOrSet": "2022 Jun 26 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "Sc, Pb, Bi are metals Te is a metalloid"
+  },
+  {
+    "questionText": "The role of depressants in Froth Flotation method* is to",
+    "options": [
+      "selectively prevent one component of the ore from coming to the froth.",
+      "reduce the consumption of oil for froth formation.",
+      "stabilize the froth.",
+      "enhance non-wettability of the mineral particles."
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "General Principles and Processes of Isolation of Elements",
+    "topic": "General Principles and Processes of Isolation of Elements — official JEE Main PYQ",
+    "year": 2022,
+    "shiftOrSet": "2022 Jun 26 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "Depressant prevent one component from coming to the froth. For eg., in Galena ore, the depressant (NaCN) prevents impurity (ZnS) from coming to the froth."
+  },
+  {
+    "questionText": "Boiling of hard water is helpful in removing the temporary hardness by converting calcium hydrogen carbonate and magnesium hydrogen carbonate to",
+    "options": [
+      "CaCO3 and Mg(OH)2",
+      "CaCO3 and M2CO3",
+      "Ca(OH)2 and MgCO3",
+      "Ca(OH)2 and Mg(OH)2"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "General Chemistry",
+    "topic": "General Chemistry — official JEE Main PYQ",
+    "year": 2022,
+    "shiftOrSet": "2022 Jun 26 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "Mg(HCO3)2 Mg(OH)2 + 2CO2↑ Ca(HCO3)2 CaCO3 + H2O + CO2↑"
+  },
+  {
+    "questionText": "s-block element which cannot be qualitatively confirmed by the flame test is",
+    "options": [
+      "Li",
+      "Na",
+      "Rb",
+      "Be"
+    ],
+    "correctOptionIndex": 3,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "The s-Block Elements",
+    "topic": "The s-Block Elements — official JEE Main PYQ",
+    "year": 2022,
+    "shiftOrSet": "2022 Jun 26 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "Flame color Li Crimson Red Na Yellow Rb Red violet Be No color Boil --- → Boil --- →"
+  },
+  {
+    "questionText": "The oxide which contains an odd electron at the nitrogen atom is",
+    "options": [
+      "N2O",
+      "NO2",
+      "N2O3",
+      "N2O5"
+    ],
+    "correctOptionIndex": 1,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "General Chemistry",
+    "topic": "General Chemistry — official JEE Main PYQ",
+    "year": 2022,
+    "shiftOrSet": "2022 Jun 26 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "The official NTA answer key marks option B."
+  },
+  {
+    "questionText": "Which one of the following is an example of disproportionation reaction?",
+    "options": [
+      "Option A — see attached question image",
+      "Option B — see attached question image",
+      "Option C — see attached question image",
+      "Option D — see attached question image"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "General Chemistry",
+    "topic": "General Chemistry — official JEE Main PYQ",
+    "year": 2022,
+    "shiftOrSet": "2022 Jun 26 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "The official NTA answer key marks option A. The complete source notation, diagram/structure and all four options are preserved in the attached question image.",
+    "imageUrl": "https://drive.google.com/file/d/1kcFuOMhBOZ0GJ7xAr8Ai59LLSlFuX6Z8/view"
+  },
+  {
+    "questionText": "The most common oxidation state of Lanthanoid elements is +3. Which of the following is likely to deviate easily from +3 oxidation state?",
+    "options": [
+      "Ce (At. No. 58)",
+      "La (At. No. 57)",
+      "Lu (At. No. 71)",
+      "Gd (At. No. 64)"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "The d- and f-Block Elements",
+    "topic": "The d- and f-Block Elements — official JEE Main PYQ",
+    "year": 2022,
+    "shiftOrSet": "2022 Jun 26 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "Ce = [Xe] 4f1 5d1 6s2 Ce3+ = [Xe] 4f1 5d0 Ce+4 = [Xe] 4f0 5d0 (Noble gas configuration)"
+  },
+  {
+    "questionText": "The measured BOD values for four different water samples (A-D) are as follows: A = 3 ppm: B=18 ppm: C-21 ppm: D=4 ppm. The water samples which can be called as highly polluted with organic wastes, are",
+    "options": [
+      "A and B",
+      "A and D",
+      "B and C",
+      "B and D"
+    ],
+    "correctOptionIndex": 2,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "General Chemistry",
+    "topic": "General Chemistry — official JEE Main PYQ",
+    "year": 2022,
+    "shiftOrSet": "2022 Jun 26 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "Clean water -→ B.O.D. < 5 ppm Highly polluted water -→ B.O.D. > 17 ppm"
+  },
+  {
+    "questionText": "The correct order of nucleophilicity is",
+    "options": [
+      "Option A — see attached question image",
+      "Option B — see attached question image",
+      "Option C — see attached question image",
+      "Option D — see attached question image"
+    ],
+    "correctOptionIndex": 3,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "General Chemistry",
+    "topic": "General Chemistry — official JEE Main PYQ",
+    "year": 2022,
+    "shiftOrSet": "2022 Jun 26 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "Nucleophilicity ∝ electro density on donor atom ∝ size of donor atom (in gas) ∝ ( for period)",
+    "imageUrl": "https://drive.google.com/file/d/1fs4tHv3PtpOjHDXYsAHbYFMz_wEytZAK/view"
+  },
+  {
+    "questionText": "Oxidation of toluene to Benzaldehyde can be easily carried out with which of the following reagents?",
+    "options": [
+      "CrO3/acetic acid, H3O+",
+      "CrO3/acetic anhydride, H3O+",
+      "KMnO4/HCl, H3O+",
+      "CO/HCl, anhydrous AlCl3"
+    ],
+    "correctOptionIndex": 1,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "Aldehydes, Ketones and Carboxylic Acids",
+    "topic": "Aldehydes, Ketones and Carboxylic Acids — official JEE Main PYQ",
+    "year": 2022,
+    "shiftOrSet": "2022 Jun 26 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "CH3 CrO /Acetic anhydride 3 HC O − C − CH3 O − C − CH3 O O H O/H 2 + Hydrolysis CHO + 2 CH COOH 3"
+  },
+  {
+    "questionText": "The major product in the following reaction",
+    "options": [
+      "OH",
+      "O",
+      "OH",
+      "OH"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "General Chemistry",
+    "topic": "General Chemistry — official JEE Main PYQ",
+    "year": 2022,
+    "shiftOrSet": "2022 Jun 26 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "N N O → N O O N − N O O O N O O N O O O 2 4 4 2 2 3MnO 4H 2MnO MnO 2H O − + − + → + + 2 4 2 2 MnO 4H 4e MnO 2H O − + − + + → + 2 4 2 2 10I 2MnO 16H 2Mn 8H O 5I − − + + + + → + + 2 2 4 2 3 2 2 4 8MnO 3S O H O 8MnO 6SO 2OH − − − − + + → + + F OH − − > 2 H O OH− > ROH RO− > 2 3 NH NH −> 1 EN of atom () ( ) () 2 2 4 i Hg OAc ,H O ii NaBH ? ------→ Sol. (1) Hg (OAc) , H O 2 2 (2) NaBH4 H OH Oxymercuration − Demercuration Addition of H2O Markovnikov’s addition without rearrangement"
+  },
+  {
+    "questionText": "Halogenation of which one of the following will yield m-substituted product with respect to methyl group as a major product?",
+    "options": [
+      "CH3 CHO",
+      "CH3 NO2",
+      "CH3 OH",
+      "CH3 NO2"
+    ],
+    "correctOptionIndex": 2,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "The p-Block Elements",
+    "topic": "The p-Block Elements — official JEE Main PYQ",
+    "year": 2022,
+    "shiftOrSet": "2022 Jun 26 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "Electrophile will attack at ortho and para position with respect to better electron releasing group (ERG) ERG : − OH > − CH3 CH3 OH Para position with respect to − OH (+R) group and it will be meta position with respect to − CH3 group."
+  },
+  {
+    "questionText": "The reagent, from the following, which converts benzoic acid to benzaldehyde in one step is",
+    "options": [
+      "LiAlH4",
+      "KMnO4",
+      "MnO",
+      "NaBH4"
+    ],
+    "correctOptionIndex": 2,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "Aldehydes, Ketones and Carboxylic Acids",
+    "topic": "Aldehydes, Ketones and Carboxylic Acids — official JEE Main PYQ",
+    "year": 2022,
+    "shiftOrSet": "2022 Jun 26 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "C H − C − OH + HO − C − C H 6 5 6 5 O O MnO C H − C − C H 6 5 6 5 + CO + H O 2 2 O C H − C − OH + HO − C − H 6 5 O O MnO C H − C − H 6 5 + CO + H O 2 2 O"
+  },
+  {
+    "questionText": "The final product ‘A’ in the following reaction sequence",
+    "options": [
+      "CH − CH = C − COOH 3 CH3",
+      "CH − CH = C − CN 3 CH3",
+      "CH − CH − C − COOH 3 OH CH3",
+      "Option D — see attached question image"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "General Chemistry",
+    "topic": "General Chemistry — official JEE Main PYQ",
+    "year": 2022,
+    "shiftOrSet": "2022 Jun 26 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "CH CH − C − CH 3 2 3 HCN CH CH − C − CH 3 2 3 CN OH 95% H SO 2 4 Heat CH –CH = C − COOH 3 CH3 O",
+    "imageUrl": "https://drive.google.com/file/d/1fAPvyyBKFXXEkt1BKdJD1NM-OLI3I_wE/view"
+  },
+  {
+    "questionText": "Which statement is NOT correct for p-toluenesulphonyl chloride?",
+    "options": [
+      "It is known as Hinsberg’s reagent.",
+      "It is used to distinguish primary and secondary amines.",
+      "On treatment with secondary amine, it leads to a product, that is soluble in alkali.",
+      "It doesn’t react with tertiary amines."
+    ],
+    "correctOptionIndex": 2,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "The s-Block Elements",
+    "topic": "The s-Block Elements — official JEE Main PYQ",
+    "year": 2022,
+    "shiftOrSet": "2022 Jun 26 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "CH3 SO Cl 2 Hinsberg's reagent COOH CHO CH CH − C − CH 3 2 3 O HCN 95% H SO 2 4 Heat ? A CH − CH = C − CONH 3 2 CH3 H3C S − Cl + 1° Amine Soluble in alkali O O H3C S − Cl + 2° Amine insoluble in alkali O O H3C S − Cl + 3° Amine No reaction O O"
+  },
+  {
+    "questionText": "The final product ‘C’ is the following series series of reactions NO2 is",
+    "options": [
+      "N=N OH",
+      "OH N=N",
+      "N=N OH",
+      "N=N OH"
+    ],
+    "correctOptionIndex": 2,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "Amines",
+    "topic": "Amines — official JEE Main PYQ",
+    "year": 2022,
+    "shiftOrSet": "2022 Jun 26 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "NO2 Sn/HCl NH2 NaNO2 N Cl 2 HCl Diazonium salt N Cl 2 Diazonium salt β–napthol NaOH OH OH N N = –"
+  },
+  {
+    "questionText": "Which of the following is NOT an example of synthetic detergent?",
+    "options": [
+      "CH − (CH ) 3 2 11 SO Na 3 − +",
+      "CH3 − (CH2)16 –COO– Na+",
+      "Option C — see attached question image",
+      "CH3(CH2)16COO(CH2CH2O)nCH2CH2OH"
+    ],
+    "correctOptionIndex": 1,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "Chemistry in Everyday Life",
+    "topic": "Chemistry in Everyday Life — official JEE Main PYQ",
+    "year": 2022,
+    "shiftOrSet": "2022 Jun 26 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "Refer NCERT (Page No. 452)",
+    "imageUrl": "https://drive.google.com/file/d/1PFPQMIXRnqSprV_ty9Stdwm90OUR25u8/view"
+  },
+  {
+    "questionText": "Which one of the following is a water soluble vitamin, that is not excreted easily?",
+    "options": [
+      "Vitamin B2",
+      "Vitamin B1",
+      "Vitamin B6",
+      "Vitamin B12"
+    ],
+    "correctOptionIndex": 3,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "Biomolecules",
+    "topic": "Biomolecules — official JEE Main PYQ",
+    "year": 2022,
+    "shiftOrSet": "2022 Jun 26 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "Refer NCERT (Page No. 426)"
+  },
+  {
+    "questionText": "CNG is an important transportation fuel. When 100 g CNG is mixed with 208 oxygen in vehicles, it leads to the formation of CO2 and H2O and produces large quantity of heat during this combustion, then the amount of carbon dioxide, produced in grams is________. [nearest integer] [Assume CNG to be methane] (Section B numerical question.)",
+    "options": [
+      "143",
+      "144",
+      "142",
+      "286"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "Some Basic Concepts of Chemistry",
+    "topic": "Some Basic Concepts of Chemistry — official JEE Main PYQ",
+    "year": 2022,
+    "shiftOrSet": "2022 Jun 26 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "CH4 + 2O2 → CO2 + 2H2O Mole = 6.25 = 6.5 So, O2 is limiting reagent Mole − Mole analysis 2 NaNO Sn/HCl Naphthol HCl NaOH A B C β− ---→ ---→ ----→ CH − (CH ) − N − CH 3 2 15 3 CH3 CH3 + Br − 100 16 208 32 Mole 6.25 6.5 3.25 Stoi. Coeff. 1 2 = Mass of CO2 = × 44 = 143 gm"
+  },
+  {
+    "questionText": "In a solid AB. A atoms are in ccp arrangement and B atoms occupy all the octahedral sites. If two atoms from the opposite faces are removed, then the resultant stoichiometry of the compound is AxBy. The value of x is_______. [nearest integer] (Section B numerical question.)",
+    "options": [
+      "3",
+      "4",
+      "2",
+      "6"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "Some Basic Concepts of Chemistry",
+    "topic": "Some Basic Concepts of Chemistry — official JEE Main PYQ",
+    "year": 2022,
+    "shiftOrSet": "2022 Jun 26 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "A → 4 − = 3 B → 12 × + 1 × 1 = 4 So, Compound is A3B4 The value of x is 3."
+  },
+  {
+    "questionText": "Amongst SF4, XeF4, CF4 and H2O, the number of species with two lone pairs of electrons ______ . (Section B numerical question.)",
+    "options": [
+      "2",
+      "3",
+      "1",
+      "4"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "General Chemistry",
+    "topic": "General Chemistry — official JEE Main PYQ",
+    "year": 2022,
+    "shiftOrSet": "2022 Jun 26 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "The official NTA worked paper gives 2 as the numerical answer."
+  },
+  {
+    "questionText": "A fish swimming in water body when taken out from the water body is covered with a film of water of weight 36 g. When it is subjected to cooking at 100°C, then the internal energy for vaporization in kJ mol–1 is ________. [nearest integer] [Assume steam to be an ideal gas. Given AvapH! for water at 373 K and 1 bar is 41.1 kJ mol–1 ; R = 8.31 JK–1mol–1] (Section B numerical question.)",
+    "options": [
+      "38",
+      "39",
+      "37",
+      "76"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "Biomolecules",
+    "topic": "Biomolecules — official JEE Main PYQ",
+    "year": 2022,
+    "shiftOrSet": "2022 Jun 26 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "H2O (l) → H2O(g) n = = 2 mol ΔU = ΔH − Δng RT = 41.1 − = 38 kJ/mol"
+  },
+  {
+    "questionText": "The osmotic pressure exerted by a solution prepared by dissolving 2.0 g of protein of molar mass 60 kg mol–1 in 200 mL of water at 27°C is _______ Pa. [integer value] (use R = 0.083 L bar mol–1 K–1) (Section B numerical question.)",
+    "options": [
+      "415",
+      "416",
+      "414",
+      "830"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "Some Basic Concepts of Chemistry",
+    "topic": "Some Basic Concepts of Chemistry — official JEE Main PYQ",
+    "year": 2022,
+    "shiftOrSet": "2022 Jun 26 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "π = iCRT = = 0.00415 bar ( 1 bar = 105 Pa) So, 0.00415 × 105 Pa = 415 Pa"
+  },
+  {
+    "questionText": "40° of HI undergoes decomposition to H2 and I2 at 300 K. ΔG! for this decompostion reaction at one atmosphere pressure is________ J mol–1. [nearest integer] (Use R = 8.31 J K–1 mol–1; log 2 = 0.3010. In 10 = 2.3, log 3 = 0.477) (Section B numerical question.)",
+    "options": [
+      "2735",
+      "2736",
+      "2734",
+      "5470"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "General Chemistry",
+    "topic": "General Chemistry — official JEE Main PYQ",
+    "year": 2022,
+    "shiftOrSet": "2022 Jun 26 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "HI H2 + I2 ti 1 teq 1 − 0.4 Kp = 2 2 O co n n 2 1 = 2 co 6.5 n 2 = 6.5 2 1 2 2 ( ) × | | ( ) 1 4 36 18 1 8.31 373 kJ / mol 1000 × × 1 2 0.083 300 60000 0.2 × × × × 1 2 1 2 0.4 2 0.4 2 1 1 2 2 (0.2) (0.2) 0.2 1 1 0.4 0.6 3 = = −"
+  },
+  {
+    "questionText": "Cu(s) + Sn2+ (0.001M) → Cu2+ (0.01M) + Sn(s) The Gibbs free energy change for the above reaction at 298 K is x × 10–1 kJ mol–1; The value of x is______. [nearest integer] (Section B numerical question.)",
+    "options": [
+      "983",
+      "984",
+      "982",
+      "1966"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "Thermodynamics",
+    "topic": "Thermodynamics — official JEE Main PYQ",
+    "year": 2022,
+    "shiftOrSet": "2022 Jun 26 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "Cu(s) + Sn2+ (0.001 M) → Cu2+ (0.01 M) + Sn(s) E°cell = E°cathode − E°anode = − 0.14 − (0.34) = − 0.48 V ΔG = − nF Ecell = − 2 × 96500 × (–0.5095) = 98333.5 J/mol = 98.335 kJ/mol = 983.35 × 10–1 kJ/mol Nearest Integer : 983"
+  },
+  {
+    "questionText": "Catalyst A reduces the activation energy for a reaction by 10 kJ mol–1 at 300 K. The ratio of rate constants, is ex. The value of x is _______. [nearest integer] [Assume theat the pre-exponential factor is same in both the cases. Given R = 8.31 J K–1 mol–1] (Section B numerical question.)",
+    "options": [
+      "4",
+      "5",
+      "3",
+      "8"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "Chemical Kinetics",
+    "topic": "Chemical Kinetics — official JEE Main PYQ",
+    "year": 2022,
+    "shiftOrSet": "2022 Jun 26 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "The official NTA worked paper gives 4 as the numerical answer."
+  },
+  {
+    "questionText": "Reaction of [Co(H2O)6]2+ with excess ammonia and in the presence of oxygen results into a diamagnetic product. Number of electrons present in t2g–orbitals of the product is _______ . (Section B numerical question.)",
+    "options": [
+      "6",
+      "7",
+      "5",
+      "12"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "Structure of Atom",
+    "topic": "Structure of Atom — official JEE Main PYQ",
+    "year": 2022,
+    "shiftOrSet": "2022 Jun 26 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "[Co(H2O)6]2+ +NH3(excess) → [Co(NH3)6]3+ + 6H2O Diamagnetic ↓ Low spin complex Co3+ ⇒ 3d6 4s0 ⇒ t2g 6 eg 0 Total number electrons = 6"
+  },
+  {
+    "questionText": "The moles of methane required to produce 81 g of water after complete combustion is ______ × 10–2 mol. [nearest integer] (Section B numerical question.)",
+    "options": [
+      "225",
+      "226",
+      "224",
+      "450"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "Some Basic Concepts of Chemistry",
+    "topic": "Some Basic Concepts of Chemistry — official JEE Main PYQ",
+    "year": 2022,
+    "shiftOrSet": "2022 Jun 26 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "CH4 + 2O2 → CO2 + 2H2O POAC on H atom nCH4 × 4 = nH2O × 2 = 225 ×10–2 Nearest Integers = 225 G G RT lnK 0 1 G RT lnK 8.31 300 2.3 log 3 = 2735 J/mol Δ =Δ°+ = ( ) Δ°=− ⇒− × × × | | ( ) 2 2 –1 Cu /Cu Sn /Sn Given : E 0.34V;E 0.14V;F 96500C mol + + [ ] = =− = [ ] 2 cell cell 2 0.059 [Cu ] E E log 2 [Sn ] 0.059 0.01 0.48 − log 2 0.001 0.509 + + = ° − =− =− k k T,Catalysed T,Uncatalysed 1 a 1 a a Ea RT E Ea RT RT cat uncat. E E 10 1000 4.009 x cat 8.31 300 RT uncat. K Ae K Ae , K Ae K e e e e K x 4 − − − − × × = = = = = = = ∴ = 4 CH 81 1 81 n 2 18 4 36 = ×× = 4 CH n 2.25 ="
+  },
+  {
+    "questionText": "Let f : be defined as f(x) = x-1 and g : − {1, –1} be defined as . Then the function fog is :",
+    "options": [
+      "one-one but not onto function",
+      "onto but not one-one function",
+      "both one-one and onto function",
+      "neither one-one nor onto function"
+    ],
+    "correctOptionIndex": 3,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "Sets, Relations and Functions",
+    "topic": "Sets, Relations and Functions — official JEE Main PYQ",
+    "year": 2022,
+    "shiftOrSet": "2022 Jun 26 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "f(x) = x − 1 ; g(x) = ௫మ ௫మିଵ f(g(x)) = g(x) − 1 f(g(x)) = ଵ ௫మିଵ; x ¹ ±1, even function ® Hence f(g(x)) is many one function y · x 2 − y = 1 ݔଶ= ቀଵା௬ ௬ቁ Range:- y Î (–¥, –1] È (0, ¥) Hence, Range ¹ Co-domain Þ f(g(x)) is into function"
+  },
+  {
+    "questionText": "If the system of equations ax + y + z = 5, x + 2y + 3z = 4, x + 3y + 5z = b, has infinitely many solutions, then the ordered pair (a, b) is equal to :",
+    "options": [
+      "(1,–3)",
+      "(–1, 3)",
+      "(1, 3)",
+      "(–1, –3)"
+    ],
+    "correctOptionIndex": 2,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "General Mathematics",
+    "topic": "General Mathematics — official JEE Main PYQ",
+    "year": 2022,
+    "shiftOrSet": "2022 Jun 26 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "For infinitely many solutions, Sol. Þ a(10 − 9) − 1 (5 − 3) + 1 (3 − 2) = 0 Þ a − 2 + 1 = 0 Þ a = 1 Þ 5(10 − 9) − 1(20 − 3b) + 1(12 − 2b) Þ 5 − 20 + 3b + 12 − 2b Þ –3 + b = 0 Þ b = 3"
+  },
+  {
+    "questionText": "If and , then is equal to :",
+    "options": [
+      "Option A — see attached question image",
+      "1",
+      "Option C — see attached question image",
+      "Option D — see attached question image"
+    ],
+    "correctOptionIndex": 2,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "General Mathematics",
+    "topic": "General Mathematics — official JEE Main PYQ",
+    "year": 2022,
+    "shiftOrSet": "2022 Jun 26 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "Þ ® ¡ ¡ ¡ ® ¡ ( ) 2 2 x g x x 1 = − 2 2 x 1 x 1 = − - 2 2 2 x x 1 x 1 − + = − 2 1 y x 1 = − 1 y 0 y æ ö + ³ ç ÷ è ø + − + –1 0 x y z 0 D = = D = D = D 1 1 1 2 3 0 1 3 5 a D = = x 5 1 1 4 2 3 0 3 5 D = = b ( ) ( ) n n n 1 1 A 3 1 ¥ = = + − å ( ) ( ) ( ) n n n n 1 1 B 3 1 ¥ = − = + − å A B 11 9 11 9 − 11 3 − 2 3 4 1 1 1 1 A ...... 2 4 2 4 æ ö = + + + + ¥ ç ÷ è ø 3 2 4 1 1 1 1 A ..... ...... 2 2 4 4 æ ö æ ö = + + ¥ + + + ¥ ç ÷ ç ÷ è ø è ø 1 1 16 2 A 1 1 1 1 4 16 æ ö ç ÷ = + ç ÷ ç ÷ − - ç ÷ è ø 1 4 1 16 A 2 3 16 15 Þ = ´ + ´ 11 A 15 = 2 3 4 1 1 1 1 B ..... 2 4 2 4 − - = + + + + ¥ 3 2 1 1 1 1 B .... ..... 2 2 4 44 − - æ ö æ ö = + + ¥ + + + ¥ ç ÷ ç ÷ è ø è ø",
+    "imageUrl": "https://drive.google.com/file/d/1eciEQE7ct6n5VwpVJlaMfCBoeCGl38JC/view"
+  },
+  {
+    "questionText": "Evaluate the limit/expression shown in the attached question image.",
+    "options": [
+      "Option A — see attached question image",
+      "Option B — see attached question image",
+      "Option C — see attached question image",
+      "Option D — see attached question image"
+    ],
+    "correctOptionIndex": 2,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "Limits, Continuity and Differentiability",
+    "topic": "Limits, Continuity and Differentiability — official JEE Main PYQ",
+    "year": 2022,
+    "shiftOrSet": "2022 Jun 26 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "Apply L-Hopital Rule : : Again apply L-Hopital rule",
+    "imageUrl": "https://drive.google.com/file/d/10uhqMkAeDany64Z3ez2rvau_U3fMaomm/view"
+  },
+  {
+    "questionText": "Let f (x) = min {1, 1 + x sin x}, 0 £ x £ 2p. If m is the number of points, where f is not differentiable and n is the number of points, where f is not continuous, then the ordered pair (m, n) is equal to",
+    "options": [
+      "(2, 0)",
+      "(1, 0)",
+      "(1, 1)",
+      "(2, 1)"
+    ],
+    "correctOptionIndex": 1,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "Limits, Continuity and Differentiability",
+    "topic": "Limits, Continuity and Differentiability — official JEE Main PYQ",
+    "year": 2022,
+    "shiftOrSet": "2022 Jun 26 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "No. of non-differentiable points = 1 (m) No. of not continuous points = 0 (n) (m, n) = (1, 0)"
+  },
+  {
+    "questionText": "Consider a cuboid of sides 2x, 4x and 5x and a closed hemisphere of radius r. If the sum of their surface areas is a constant k, then the ratio x : r, for which the sum of their volumes is maximum, is :",
+    "options": [
+      "2 : 5",
+      "19:45",
+      "3 : 8",
+      "19 : 15"
+    ],
+    "correctOptionIndex": 1,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "Trigonometry",
+    "topic": "Trigonometry — official JEE Main PYQ",
+    "year": 2022,
+    "shiftOrSet": "2022 Jun 26 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "Surface area = 76 x 2 + 3pr 2 = constant (K) [76 x 2 + 3pr 2 = K] Put 1 1 16 2 B 1 1 1 1 4 16 − = + − - 1 4 1 16 B 2 3 16 15 Þ = − ´ + ´ 9 B 15 = − ( ) A 11 15 B 15 9 = ´ − A 11 B 9 = − ( ) 4 x 0 cos sinx cosx lim x ® − 1 3 1 4 1 6 1 12 ( ) 4 x 0 cos sinx cosx 0 lim ; 0 x ® − æ ö ç ÷ è ø 4 x 0 x sinx x sinx 2·sin ·sin 2 2 lim x ® æ ö + − æ ö æ ö ç ÷ ç ÷ ç ÷ è ø è ø ç ÷ ç ÷ ç ÷ è ø 4 x 0 x sinx x sinx x sinx sin sin x sinx 2 2 2 lim2 x sinx x sinx x 2 2 2 ® æ öæ ö + − + æ ö æ ö æ ö ç ÷ç ÷ ç ÷ ç ÷ ç ÷ − æ ö è ø è ø è ø ç ÷ç ÷ ç ÷ + − æ ö æ ö ç ÷ç ÷ è ø ç ÷ ç ÷ ç ÷ç ÷ è ø è ø è øè ø 2 2 4 x 0 x sin x 0 lim : 2x 0 ® æ ö − æ ö ç ÷ ç ÷ è ø è ø 3 x 0 2x 2sinxcosx lim 2.4.x ® − 3 x 0 2x sin2x 0 lim ; 0 8x ® − ( ) ( ) 2 x 0 2 2cos 2x lim 8 3 x ® − ( ) ( ) ( ) 2 x 0 2 1 cos 2x lim 4 24 4x ® − ´ 2 1 1 4 24 2 6 Þ ´ ´ Þ 3 3 2 V 40x r 3 = + p 2 2 K 76x r 3 − = p 1 2 2 K 76x r 3 æ ö − = ç ÷ p è ø 3 2 2 3 2 K 76x V 40x 3 3 æ ö − = + pç ÷ p è ø ( ) 1 2 2 2 76 2x dV 2 3 K 76x 120x . . dx 3 2 3 3 æ ö − æ ö − = + p ç ÷ ç ÷ p p è ø è ø ( ) 1 2 2 2 76 2x dV 2 3 K 76x 0 120x . . 0 dx 3 2 3 3 æ ö − æ ö − = Þ + p = ç ÷ ç ÷ p p è ø è ø 1 2 2 2 152x k 76x 120x 3 3 æ ö − Þ = ç ÷ p è ø 1 2 2 2 45 k 76x x x ; x 0 19 3 æ ö − Þ = ¹ ç ÷ p è ø 1 2 2 45 k 76x x 19 3 æ ö − Þ = ç ÷ p è ø 2 2 2 45 k 76x x 19 3 − æ ö Þ = ç ÷ p è ø 2 2 2 45 x r 19 æ ö Þ = ç ÷ è ø 2 2 2 x 19 r 45 æ ö Þ = ç ÷ è ø x 19 r 45 Þ ="
+  },
+  {
+    "questionText": "The area of the region bounded by y 2 = 8x and y 2 = 16 (3 − x) is equal to :-",
+    "options": [
+      "Option A — see attached question image",
+      "Option B — see attached question image",
+      "16",
+      "19"
+    ],
+    "correctOptionIndex": 2,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "Integral Calculus",
+    "topic": "Integral Calculus — official JEE Main PYQ",
+    "year": 2022,
+    "shiftOrSet": "2022 Jun 26 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "y 2 = 8x ; y 2 = 16(3 − x) y 2 = –16(x − 3) finding their intersection pts. y 2 = 8x & y 2 = –16(x − 3) 8x = –16x + 48 24x = 48 x = 2; y = ±4 # Required Area",
+    "imageUrl": "https://drive.google.com/file/d/1xhLYyn7Ietm481lUUIgdK6smv0Kbh_3U/view"
+  },
+  {
+    "questionText": "Evaluate the expression shown in the attached question image.",
+    "options": [
+      "Option A — see attached question image",
+      "Option B — see attached question image",
+      "Option C — see attached question image",
+      "Option D — see attached question image"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "Trigonometry",
+    "topic": "Trigonometry — official JEE Main PYQ",
+    "year": 2022,
+    "shiftOrSet": "2022 Jun 26 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "Put x = cos 2q dx = − 2sin2q · dq = ln |sec 2q − tan 2q| + 2q + c \\ g(1) = 0",
+    "imageUrl": "https://drive.google.com/file/d/1rV3HvGT9D5eQvfb6Bgsg_zPekKN6XUpw/view"
+  },
+  {
+    "questionText": "If y = y(x) is the solution of the differential equation , then the local maximum value of the function z(x) = x 2y(x)-e x, xÎR is :",
+    "options": [
+      "1 − e",
+      "0",
+      "Option C — see attached question image",
+      "Option D — see attached question image"
+    ],
+    "correctOptionIndex": 3,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "Sets, Relations and Functions",
+    "topic": "Sets, Relations and Functions — official JEE Main PYQ",
+    "year": 2022,
+    "shiftOrSet": "2022 Jun 26 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "I.F. = x 2 32 3 40 3 xR xL 4 –4 x = 2 dy ( ) 4 R L 0 A 2. x x dy = − ò { { R L 4 2 2 0 (x x ) y y 2. 3 dy 16 8 æ ö ç ÷ = − - ç ÷ ç ÷ è ø ò 4 3 3 0 y y 2 3y 3 16 3 8 æ ö = − - ç ÷ ´ ´ è ø 4 4 4 4 4 4 2 2 3 4 3 16 3 8 2 ´ ´ ´ ´ ´ æ ö = ´ − - ç ÷ ´ ´ ´ è ø 4 8 1 2 12 2 12 1 3 3 3 æ ö æ ö = − - = ´ − ç ÷ ç ÷ è ø è ø 2 2 12 16 3 = ´ ´ = ( ) ( ) 1 1 x 1 dx g x c,g 1 0, then g x 1 x 2 − æ ö = + = ç ÷ + è ø ò e 3 1 log 3 3 1 æ ö − p + ç ÷ ç ÷ + è ø e 3 1 log 3 3 1 æ ö + p + ç ÷ ç ÷ − è ø e 3 1 log 3 3 1 æ ö + p − ç ÷ ç ÷ − è ø e 1 3 1 log 2 6 3 1 æ ö − p − ç ÷ ç ÷ + è ø ( ) 1 1 x dx g x c x 1 x − = + + ò ( ) 1 tan 4sin ·cos d cos2 = q − q q q q ò ( ) 2 1 4sin d cos2 = − q q q ò 1 cos2 2 d cos2 − q = − q q ò 2 ln sec2 tan2 2 c 2 = − q + q + q + 1 1 sin2 ln cos x c cos2 − - q = + + q ( ) 2 1 g x 1 1 x ln cos x c x − - − = + + 14444244443 ( ) 2 1 1 1 x g x ln cos x x − - − = + 1 g ln 2 3 2 3 p æ ö = − + ç ÷ è ø 1 3 1 g ln 2 3 3 1 − p æ ö = + ç ÷ + è ø ( ) x dy x 2y xe ,y 1 0 dx + = = 1 2 4 e e − x dy x 2y xe dx + = x dy 2y e dx x + = 2 2 x y.x x e dx = ò yx 2 = e x (x 2 − 2x + 2) + c y(1) = 0 0 = e(1 + 0) + c c = –e z(x) = x 2 y(x) − e x = e x(x 2 − 2x + 2) − e − e x = e x (x − 1) 2 − e x x (x − 1) (2 + x − 1) = 0 e x (x − 1) (x + 1) = 0 x = -1,1 + − + –1 1 x = –1 local maxima. Then maximum value is",
+    "imageUrl": "https://drive.google.com/file/d/1gO4pxOHAg3IO_u0dYd859-HeQEoZhKpv/view"
+  },
+  {
+    "questionText": "If the solution of the differential equation satisfies y(0) = 0, then the value of y(2) is _______ .",
+    "options": [
+      "–1",
+      "1",
+      "0",
+      "e"
+    ],
+    "correctOptionIndex": 2,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "Differential Equations",
+    "topic": "Differential Equations — official JEE Main PYQ",
+    "year": 2022,
+    "shiftOrSet": "2022 Jun 26 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "ܫ. ܨ. = ∫ೣ൫௫మିଶ൯ௗ௫= ∫ೣ൫௫మିଶ௫ାଶ௫ିଶ൯݀ݔ = ݁ೣ൫௫మିଶ௫൯ ݕ. ೣ൫௫మିଶ௫൯= Let ௫(ݔଶ−2ݔ) = ݐ So, At x = 0, t = 0 x = 2, t = 0 = t·e t − e t + c x = 0 ; 0 · 1 = 0 − 1 + c Þ c = 1 for x = 2; y · 1 = 0 − 1 + 1 = 0 y(2) = 0"
+  },
+  {
+    "questionText": "If m is the slope of a common tangent to the curves and x 2+y 2 = 12, then 12m 2 is equal to :",
+    "options": [
+      "6",
+      "9",
+      "10",
+      "12"
+    ],
+    "correctOptionIndex": 1,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "Coordinate Geometry",
+    "topic": "Coordinate Geometry — official JEE Main PYQ",
+    "year": 2022,
+    "shiftOrSet": "2022 Jun 26 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "equation of tangent to the ellipse is ….(i) x 2 + y 2 = 12 equation of tangent to the circle is ….(ii) for common tangent equate eq. (i) and (ii) Þ 16m 2 + 9 = 12(1 + m 2) 16 m 2 − 12 m 2 = 3 4 m 2 = 3 12 m 2 = 9"
+  },
+  {
+    "questionText": "The locus of the mid point of the line segment joining the point (4, 3) and the points on the ellipse x 2 + 2y 2 = 4 is an ellipse with eccentricity :",
+    "options": [
+      "Option A — see attached question image",
+      "Option B — see attached question image",
+      "Option C — see attached question image",
+      "Option D — see attached question image"
+    ],
+    "correctOptionIndex": 2,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "Coordinate Geometry",
+    "topic": "Coordinate Geometry — official JEE Main PYQ",
+    "year": 2022,
+    "shiftOrSet": "2022 Jun 26 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "P(4,3) D Q Coordinate of D is º (h, k) ….(i) ….(ii) (i) 2 + (ii) 2, then we get ( ) x 2 e x 2x 2x 2 2 dx = + − - + ò ( ) ( ) 2 x x dz e .2 x 1 e x 1 0 dx = − + − = ( ) 4 z 1 e e − = − ( ) ( )( ) x 2 2 2 2x dy e x 2 y x 2x x 2 e dx + − = − - ( ) ( )( ) x 2 e x 2x x 2 2 x e e x 2x x 2 e dx − - − ò ( ) x 2 e x 2x t y.e e .t dt − = ò 2 2 x y 1 16 9 + = 2 2 x y 1 16 9 + = 2 2 2 y mx a m b = ± + 2 y mx 16m 9 = ± + 2 y mx 12 1 m = ± + 3 2 1 2 2 1 2 1 2 2 2 x y 1 4 2 + = ( ) 2cos , 2 sin q q 2cos 4 2 sin 3 , 2 2 æ ö q + q + ç ÷ ç ÷ è ø 2h 4 cos 2 − = q 2k 3 sin 2 − = q \\ Required eccentricity is",
+    "imageUrl": "https://drive.google.com/file/d/1XIeD5-Eh3qvb4s5nDWhzZze8v0Y4Xf1Z/view"
+  },
+  {
+    "questionText": "The normal to the hyperbola at the point on it passes through the point :",
+    "options": [
+      "Option A — see attached question image",
+      "Option B — see attached question image",
+      "Option C — see attached question image",
+      "Option D — see attached question image"
+    ],
+    "correctOptionIndex": 2,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "Coordinate Geometry",
+    "topic": "Coordinate Geometry — official JEE Main PYQ",
+    "year": 2022,
+    "shiftOrSet": "2022 Jun 26 Shift 2",
+    "difficulty": "Medium",
+    "explanation": ": lie on Hyperbola then equation of normal at : Check options.",
+    "imageUrl": "https://drive.google.com/file/d/1NAc-kNvZvpQOcLM6TeuDZiGm7BoYdvQ1/view"
+  },
+  {
+    "questionText": "If the plane 2x + y − 5z = 0 is rotated about its line of intersection with the plane 3x − y + 4z − 7 = 0 by an angle of , then the plane after the rotation passes through the point :",
+    "options": [
+      "(2, –2, 0)",
+      "(–2, 2, 0)",
+      "(1, 0, 2)",
+      "(–1, 0, –2)"
+    ],
+    "correctOptionIndex": 2,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "Three Dimensional Geometry",
+    "topic": "Three Dimensional Geometry — official JEE Main PYQ",
+    "year": 2022,
+    "shiftOrSet": "2022 Jun 26 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "(2x + y − 5z) + l(3x − y + 4z − 7) = 0 Rotated by p/2 (2 + 3 l)x + (1 − l)y + (–5 + 4l)z − 7l = 0 2x + y − 5z = 0 2(2 + 3 l) + (1 − l) − 5(–5 + 4 l) = 0 Þ 4 + 6 l + 1 − l + 25 − 20 l = 0 30 = 15 l l = 2 Required plane :- 8x − y + 3z − 14 = 0 Check options"
+  },
+  {
+    "questionText": "If the lines and are co-planar, then distance of the plane containing these two lines from the point (•, 0, 0) is :",
+    "options": [
+      "Option A — see attached question image",
+      "Option B — see attached question image",
+      "Option C — see attached question image",
+      "2"
+    ],
+    "correctOptionIndex": 1,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "Three Dimensional Geometry",
+    "topic": "Three Dimensional Geometry — official JEE Main PYQ",
+    "year": 2022,
+    "shiftOrSet": "2022 Jun 26 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "….. L1 ….. L2 • L1 and L2 are coplanar –3 (2 + 3 (1 − •)) = 0 2 + 3 − 3• = 0 • 3• = 5 Now, = (9, 2, 6) Equation of plane : 9 (x − 1) + 2(y + 1) + 6(z − 1) = 0 9x + 2y + 6z − 13 = 0 Perpendicular distance from (•, 0, 0) 2 2 2h 4 2k 3 1 2 2 − - æ ö æ ö + = ç ÷ ç ÷ è ø è ø ( ) 2 2 3 y x 2 2 1 1 1 2 æ ö − ç ÷ − è ø Þ + = æ ö ç ÷ è ø 1 1 e 1 2 2 = − = 2 2 2 x y 1 9 a − = ( ) 8,3 3 ( ) 15, 2 3 − ( ) 9,2 3 ( ) –1,9 3 ( ) –1,6 3 2 2 2 x y 1 9 a − = ( ) 8,3 3 2 64 27 1 a 9 − = 2 64 a 16 4 Þ = = ( ) 8,3 3 16x 9y 16 9 8 3 3 + = + 2x 3y 25 + = 2 p ( ) ( ) ˆ ˆ ˆ ˆ ˆ r i j k 3j k = − + + l − r ( ) ( ) ˆ ˆ ˆ ˆ r i j 2i 3k = a − + m − r 2 9 2 11 4 11 ( ) ( ) ˆ ˆ ˆ ˆ ˆ r i j k 3j k = − + + l − r ( ) ( ) ˆ ˆ ˆ ˆ r i j 2i 3k = a − + m − r ( ) 0 3 –1 2 0 –3 0 1 0 1 \\ = − a 5 3 Þ a = ( ) ( ) ( ) ˆ ˆ ˆ i j k ˆ ˆ n 0 3 1 i 9 j 2 k 6 2 0 3 = − = − - + − - r 5 9· 0 0 13 2 2 3 11 81 36 4 121 æ ö + + − ç ÷ è ø = = = + +",
+    "imageUrl": "https://drive.google.com/file/d/1NXdrX1gYuiQV5yz5k-b--FoT0QNcvQ35/view"
+  },
+  {
+    "questionText": "Let and be three given vectors. Let be a vector in the plane of whose projection on is . If , then is equal to :",
+    "options": [
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "correctOptionIndex": 3,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "Three Dimensional Geometry",
+    "topic": "Three Dimensional Geometry — official JEE Main PYQ",
+    "year": 2022,
+    "shiftOrSet": "2022 Jun 26 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "l − 3m = 7 l + 2m − l + 3 m + 2l + m = 2 2l + 6m = 2 2l = 8 l = 4 m = –1 We get"
+  },
+  {
+    "questionText": "The mean and standard deviation of 50 observations are 15 and 2 respectively. It was found that one incorrect observation was taken such that the sum of correct and incorrect observations is 70. If the correct mean is 16, then the correct variance is equal to :",
+    "options": [
+      "10",
+      "36",
+      "43",
+      "60"
+    ],
+    "correctOptionIndex": 2,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "Statistics and Probability",
+    "topic": "Statistics and Probability — official JEE Main PYQ",
+    "year": 2022,
+    "shiftOrSet": "2022 Jun 26 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "No. of observations: − 50 Standard deviation (s) = 2 Let incorrect observation is x1 & correct observation is (x’1) Given x1 + x’1 = 70 Þ x1 + x2 + …..x50 = 750 ….(i) Now Mean of correct observation is 16 x’1 + x2 + x3 + …. x50 = 16 × 50 ….(ii) eq. (ii) − eq. (i) Þ x’1 − x1 = 16 × 50 − 15 × 50 x’1 − x1 = 50 & x1 + x’1 = 70 x’1 = 60 x1 = 10 ….(iii) ....(iv) from (iii) From (iv) s 2 = s 2 ="
+  },
+  {
+    "questionText": "16sin(20°) sin(40°) sin(80°) is equal to :",
+    "options": [
+      "Option A — see attached question image",
+      "Option B — see attached question image",
+      "3",
+      "Option D — see attached question image"
+    ],
+    "correctOptionIndex": 1,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "Trigonometry",
+    "topic": "Trigonometry — official JEE Main PYQ",
+    "year": 2022,
+    "shiftOrSet": "2022 Jun 26 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "16 sin20° sin 40° sin 80° = 16 sin 40° sin 20° sin 80° = 4(4 sin (60 − 20) sin (20) sin (60 + 20)) = 4 × sin (3 × 20°) [Q sin 3q = 4 sin(60 − q) × sin q × sin (60 + q)] = 4 × sin 60° ˆ ˆ ˆ ˆ ˆ ˆ a i j 2k,b 2i 3j k = + + = − + r r ˆ ˆ ˆ c i j k = − + r vr a and b r r cr 2 3 ˆ v.j 7 = r ( ) ˆ ˆ v. i k + r v a b = l +m r r r ( ) ( ) v 1,1,2 2,–3,1 = l + m r ( ) v 2 , 3 ,2 = l + m l − m l + m r ˆ v.j 7 = r c 2 v. c 3 = r r r v.c 2 = r r 3 1 l + m = 3 7 l − m = ( ) v 2,7,7 = r ( ) mean x 15 = ( ) 1 2 50 x x .... x x 15 given 50 + + + = = 1 2 50 x' x .... x 16 50 + + + = 2 2 2 2 1 2 50 x x .... x 4 15 50 + + + Þ = − 2 2 2 2 2 1 2 50 x' x ....x 16 50 + + Þ s = − ( ) 2 2 2 2 2 3 50 10 x x .... x 4 225 50 50 + + + Þ = + − ( ) 2 2 2 2 3 50 x x .... x 4 2 225 50 + + + Þ = − + ( ) 2 2 2 2 3 50 x x ....x 227 50 + + Þ = ( ) ( ) 2 2 2 2 2 2 3 50 60 x x .... x 16 50 50 æ ö + + + + − ç ÷ è ø 60 60 227 256 50 ´ + − 2 72 227 256 s = + − 2 43 s = 3 2 3 4 3 3 4 2 3 2 = ´ =",
+    "imageUrl": "https://drive.google.com/file/d/1LAL0nTEUVArIE4jvvCJqSO6bdqtjE8qJ/view"
+  },
+  {
+    "questionText": "If the inverse trigonometric functions take principal values, then is equal to :",
+    "options": [
+      "0",
+      "Option B — see attached question image",
+      "Option C — see attached question image",
+      "Option D — see attached question image"
+    ],
+    "correctOptionIndex": 2,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "Sets, Relations and Functions",
+    "topic": "Sets, Relations and Functions — official JEE Main PYQ",
+    "year": 2022,
+    "shiftOrSet": "2022 Jun 26 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "Let 5 3 4 q",
+    "imageUrl": "https://drive.google.com/file/d/1qdrjJsWrq626j23IZu6SD_Lj5g23RGQs/view"
+  },
+  {
+    "questionText": "Let r Î {p, q, ~p, ~q} be such that the logical statement is a tautology. Then ‘r’ is equal to :",
+    "options": [
+      "p",
+      "q",
+      "~p",
+      "~q"
+    ],
+    "correctOptionIndex": 2,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "Mathematical Reasoning",
+    "topic": "Mathematical Reasoning — official JEE Main PYQ",
+    "year": 2022,
+    "shiftOrSet": "2022 Jun 26 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "By options (1) p=r q ~p Þ T F F T F T T F T T T F F F T T F T T T T F F T T F F F (2) p ~p q=r Þ T F T T T T T F T T T F T T T F F F F F T F T T F F F F (3) p q r = ~p Þ T T F F T T T F T T T F T T T F F F F F T F F T T F T T (4) ~p p q r=~q Þ F T T F F T T T F T F T T F T T T F T T F F F F T F F T T F T T Now final answer is option no. 3."
+  },
+  {
+    "questionText": "Let satisfy f(x + y) = 2 xf(y) + 4 yf(x),\"x, y Î . If f(2) = 3, then is equal to _____. (Section B numerical question.)",
+    "options": [
+      "248",
+      "249",
+      "247",
+      "496"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "Trigonometry",
+    "topic": "Trigonometry — official JEE Main PYQ",
+    "year": 2022,
+    "shiftOrSet": "2022 Jun 26 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "Put y = 2 f(x + y) = 2 x.f(y) + 4 y.f(x). f(x + 2) = 2 x.3 + 16f(x) f’(x + 2) = 16f’(x) + 3.2 x ln2 f’(4) = 16f’(2) + 12ln2 ….(i) f(y + 2) = 4f(y) + 3·4 y 1 1 1 3 4 2 4 cos cos tan sin tan 10 3 5 3 − - − æ ö æ ö æ ö æ ö æ ö + ç ÷ ç ÷ ç ÷ ç ÷ ç ÷ è ø è ø è ø è ø è ø 4 p 3 p 6 p 1 4 4 tan tan 3 3 − = q Þ q = 1 3 2 E cos cos sin 10 5 − æ ö = q + q ç ÷ è ø 1 3 3 2 4 cos · 10 5 5 5 − æ ö = ´ + ç ÷ è ø 1 1 1 9 8 25 1 cos cos cos 50 25 50 2 3 − - − p æ ö æ ö æ ö = + = = = ç ÷ ç ÷ ç ÷ è ø è ø è ø ( ) ( ) r ~ p p q r Ú Þ Ù Ú r (~ p) Ú ( ) p q Ù ( ) p q r Ù Ú r (~ p) Ú ( ) p q r Ù Ú r (~ p) Ú ( ) p q Ù ( ) p q r Ù Ú r (~ p) Ú ( ) p q r Ù Ú r (~ p) Ú ( ) p q Ù ( ) p q r Ù Ú r (~ p) Ú ( ) p q r Ù Ú r (~ p) Ú ( ) p q Ù ( ) p q r Ù Ú r (~ p) Ú ( ) p q r Ù Ú f : ® ¡ ¡ ¡ ( ) ( ) f ' 4 14. f ' 2 f¢ (y + 2) = 4f¢(y) + 3.4 y ln4 f¢(4) = 4f¢(2) + 96 ln2 ….(ii) solving eq. (i) and (ii), we get f¢(2) = 7 ln2 from equation (i), we get f’(4) = 124 ln2 Now, Þ 14. ᇱ(ସ) ᇱ(ଶ) 14 × ଵଶସ ଶ ଶ = 248."
+  },
+  {
+    "questionText": "Let p and q be two real numbers such that p + q = 3 and p 4 + q 4 = 369. Then is equal to _______. (Section B numerical question.)",
+    "options": [
+      "4",
+      "5",
+      "3",
+      "8"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "General Mathematics",
+    "topic": "General Mathematics — official JEE Main PYQ",
+    "year": 2022,
+    "shiftOrSet": "2022 Jun 26 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "p + q = 3 p 4 + q 4 = 369 (p + q) 2 = 9 p 2 + q 2 = 9 − 2pq p 4 + q 4 = (p 2 + q 2) 2 − 2p 2q 2 369 = (9 − 2pq) 2 − 2(pq) 2 369 = 81 + 4p 2q 2 − 36pq − 2p 2q 2 288 = 2p 2q 2 − 36pq 144 = p 2q 2 − 18pq (pq) 2 − 2 × 9 × pq + 9 2 = 144 + 9 2 (pq − 9) 2 = 225 pq − 9 = ± 15 pq = ± 15 + 9 pq = 24, − 6 (24 is rejected because p 2 + q 2 = 9 − 2pq is negative) 2 2 (qp) 1(–6) 4 9 9 = ="
+  },
+  {
+    "questionText": "If z 2 + z + 1 = 0, z Î , then is equal to ______ . (Section B numerical question.)",
+    "options": [
+      "2",
+      "3",
+      "1",
+      "4"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "General Mathematics",
+    "topic": "General Mathematics — official JEE Main PYQ",
+    "year": 2022,
+    "shiftOrSet": "2022 Jun 26 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "z 2 + z + 1 = 0 Þ z = w, w 2 = |0 + 0 − 2| = 2"
+  },
+  {
+    "questionText": "Let = 0 1 0 0 0 1 0 0 0 ൩, = ߙܫ+ ߚܺ + ߛܺ ଶ and . If Y –1 = , then (a − b + g) 2 is equal to _____ . (Section B numerical question.)",
+    "options": [
+      "100",
+      "101",
+      "99",
+      "200"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "General Mathematics",
+    "topic": "General Mathematics — official JEE Main PYQ",
+    "year": 2022,
+    "shiftOrSet": "2022 Jun 26 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "Y·Y –1 = I 2 1 1 p q − æ ö + ç ÷ è ø 2 1 1 p q − æ ö + ç ÷ è ø ( ) ( ) ( ) 2 2 2 2 qp qp 1 9 q p 1 1 p q = = + æ ö + ç ÷ è ø £ ( ) 2 15 n n n n 1 1 Z 1 Z = æ ö + − ç ÷ è ø å ( ) ( ) 2 15 15 n n 2n n 2n n 1 n 1 1 1 z 1 z 2 1 z z = = æ ö æ ö + − = + + − ç ÷ ç ÷ è ø è ø å å ( ) 15 n 2n 2n n 1 1 w 2 1 w = = + + − å ( ) ( ) 2 30 2 30 2 2 1 1 1 w 1 w w w 2 1 1 1 w 1 w æ ö − ç ÷ − è ø = + + − - − ( ) ( ) 2 2 2 2 1 1 1 w 1 1 w 2 1 1 w 1 w − - = + − - − ( ) 2 2 2 Z I X X , , , = a − ab + b − ag a b g Î ¡ 1 2 1 5 5 5 1 2 0 5 5 1 0 0 5 − é ù ê ú ê ú − ê ú ê ú ê ú ê ú ê ú ë û 2 0 1 0 0 0 1 X 0 0 1 , X 0 0 0 0 0 0 0 0 0 é ù é ù ê ú ê ú = = ê ú ê ú ê ú ê ú ë û ë û 2 2 2 2 Y 0 , Z 0 0 0 0 0 é ù a b g a -ab b − ag é ù ê ú ê ú = a b = a -ab ê ú ê ú ê ú ê ú a a ë û ë û 2 Þ (a − b + g) 2 = (5 − 10 + 15) 2 = 100"
+  },
+  {
+    "questionText": "The total number of 3–digit numbers, whose greatest common divisor with 36 is 2, is ______ . (Section B numerical question.)",
+    "options": [
+      "150",
+      "151",
+      "149",
+      "300"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "General Mathematics",
+    "topic": "General Mathematics — official JEE Main PYQ",
+    "year": 2022,
+    "shiftOrSet": "2022 Jun 26 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "36 = 2 × 2 × 3 × 3 Number should be odd multiple of 2 and does not having factor 3 and 9 Odd multiple of 2 are 102, 106, 110, 114 ……998 (225 no.) No. of multiples of 3 are 102, 114, 126 ……. 990 (75 no.) Which are also included multiple of 9 Hence, Required = 225 − 75 = 150"
+  },
+  {
+    "questionText": "If , m and n are coprime, then m + n is equal to ____ . (Section B numerical question.)",
+    "options": [
+      "102",
+      "103",
+      "101",
+      "204"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "General Mathematics",
+    "topic": "General Mathematics — official JEE Main PYQ",
+    "year": 2022,
+    "shiftOrSet": "2022 Jun 26 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "+……. +……. Similarly : Þ m = 61 ; n = 41 m + n = 102"
+  },
+  {
+    "questionText": "If a1(> 0), a2, a3, a4, a5 are in a G.P., a2 + a4 = 2a3 + 1 and 3a2 + a3 = 2a4, then a2 + a4 + 2a5 is equal to ____. (Section B numerical question.)",
+    "options": [
+      "40",
+      "41",
+      "39",
+      "80"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "Sequences and Series",
+    "topic": "Sequences and Series — official JEE Main PYQ",
+    "year": 2022,
+    "shiftOrSet": "2022 Jun 26 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "a1 > 0, a2, a3, a4, a5 ® G.P. 3a2 + a3 = 2a4 3ar + ar 2 = 2ar 3 3 + r = 2r 2 2r 2 − r − 3 = 0 r = − 1 & r = ଷ ଶ a2 + a4 = 2a3 + 1 ar + ar 3 = 2ar 2 + 1 a (r + r 3 − 2r 2) = 1 ቀଷ ଶ+ ଶ଼− ଵ଼ ସቁ= 1 =଼ଷ When r = –1, a = (rejected, a1 > 0) (selected) Now a2 + a4 + 2a5 =଼ଷ× ଷ ଶ+଼ଷ× ଶ଼+ 2 ×଼ଷ× ଵ ଵ = 4 + 9 + 27 = 40"
+  },
+  {
+    "questionText": "The integral is equal to ___. (Section B numerical question.)",
+    "options": [
+      "3",
+      "4",
+      "2",
+      "6"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "Integral Calculus",
+    "topic": "Integral Calculus — official JEE Main PYQ",
+    "year": 2022,
+    "shiftOrSet": "2022 Jun 26 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "1 –2 1 5 5 5 1 0 0 1 –2 0 0 0 1 0 5 5 0 0 0 0 1 1 0 0 5 é ù ê ú a b g é ù é ù ê ú ê ú ê ú ê ú a b = ê ú ê ú ê ú ê ú ê ú ê ú a ë û ë û ê ú ê ú ë û 1 5 5 a = Þ a = 2 0 10 5 5 b − a + = Þ b = 2 0 15 5 5 5 a b g − + = Þ g = ( ) ( ) ( ) ( ) 40 41 42 60 0 1 2 20 m C C C ... C n + + + + = 60 20 C 40 41 42 59 60 0 1 2 19 20 C C C ....... C C + + + + 41 42 1 2 1 1 C C ...... 41 æ ö + + + ç ÷ è ø 42 43 2 3 42 2 1 C C ..... 41 42 é ù æ ö + + + ç ÷ ê ú è ø ë û 42 43 2 3 2 1 C C ..... 41 æ ö + + + ç ÷ è ø 43 44 3 4 43 3 1 C C 41 43 æ ö ´ + + ç ÷ è ø 43 3 3 41· C 41 + 20 41 41 + 1 4 − 2 8 r ,a 3 3 = = ( ) ( ) 2 2 0 2 4 2 x dx 24 2 x 4 x − p + + ò ( ) ( ) 2 2 2 4 0 2 x 24 dx x 2 4 x − p + + ò 2 2 2 2 0 2 2 x 1 dx 24 x 2 4 x x x x x x æ ö − ç ÷ è ø p æ ö + ´ + ç ÷ è ø ò = = = = 3"
+  },
+  {
+    "questionText": "Let a line L1 be tangent to the hyperbola and let L2 be the line passing through the origin and perpendicular to L1. If the locus of the point of intersection of L1 and L2 is (x 2 + y 2) 2 = ax 2 + by 2, then a + b is equal to ______ . (Section B numerical question.)",
+    "options": [
+      "12",
+      "13",
+      "11",
+      "24"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "Coordinate Geometry",
+    "topic": "Coordinate Geometry — official JEE Main PYQ",
+    "year": 2022,
+    "shiftOrSet": "2022 Jun 26 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "(0,2) (0,0) (h,k) L2 (4,0) m1m2 = –1 also (x 2 + y 2) 2 = 4(4x 2 − y 2) (x 2 + y 2) 2 = 16x 2 − 4y 2 a = 16, b = –4 a + b = 16 − 4 = 12"
+  },
+  {
+    "questionText": "If the probability that a randomly chosen 6-digit number formed by using digits 1 and 8 only is a multiple of 21 is p, then 96 p is equal to _____ . (Section B numerical question.)",
+    "options": [
+      "33",
+      "34",
+      "32",
+      "66"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "Statistics and Probability",
+    "topic": "Statistics and Probability — official JEE Main PYQ",
+    "year": 2022,
+    "shiftOrSet": "2022 Jun 26 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "2 × 2 × 2 × 2 × 2 × 2 = 64 Divisible by 21 when divided by 3. Case − I : All 1 ® (1) Case − II : All 8 ® (1) Case − III : 3 ones & 3 eights Required probability 2 2 2 0 2 1 dx 24 x 2 2 x x 4 x x æ ö − ç ÷ è ø p æ ö æ ö + + − ç ÷ ç ÷ è ø è ø ò 2 x t x + = 2 2 dt 1 dx x æ ö = − ç ÷ è ø 2 24 dt I − t t 4 = p − ò 2 1 0 2 x 24 1 x sec 2 2 − æ ö + ç ÷ − ´ ç ÷ p ç ÷ ç ÷ è ø ( ) 1 1 12 2 2 sec sec 2 − - é ù æ ö − - ¥ ê ú ç ÷ ç ÷ p ê ú è ø ë û 12 2 12 4 2 2 4 p p p é ù é ù − - = − - ê ú ê ú p ´ p ë û ë û 2 2 x y 1 16 4 − = xsec y tan 1 4 2 q q − = ( ) 1 sec 2 sec m 4 tan 2tan q´ q = = q q 2 k m h = k sec · 1 h 2tan q = − q k 1 2h sin = − q 2 2 k 4h k sin cos 2h 2h − - q = q = h sec ktan 1 4 2 q q − = 2 2 2 2 h 2h k k 1 4 2 4h k 4h k æ ö − - = ç ÷ − - è ø 2 2 2 2 h k 2 4h k + = − 6! 20 3! 3! = ´ 22 p 64 \\ = 22 96p 96 33 64 = ´ ="
+  }
+]
