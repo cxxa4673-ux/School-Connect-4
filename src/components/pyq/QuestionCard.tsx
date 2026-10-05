@@ -7,6 +7,7 @@ import { field, button } from '../preparation/PrepUI';
 // Shared button vocabulary: five colour variants, one geometry (issue 3).
 import { Button } from '../ui/Button';
 import { Chip } from '../ui/Chip';
+import { QuestionImage } from '../ui/QuestionImage';
 import { Question } from '../../types';
 import {
   explainQuestionAI,
@@ -246,6 +247,7 @@ export const QuestionCard: React.FC<{ q: Question; index: number }> = ({
       <div className="text-xs sm:text-sm text-slate-100 font-medium leading-relaxed select-text whitespace-pre-line">
         <RichText text={q.questionText} />
       </div>
+      {q.imageUrl && <QuestionImage src={q.imageUrl} />}
 
       {isNumerical && (
         <form

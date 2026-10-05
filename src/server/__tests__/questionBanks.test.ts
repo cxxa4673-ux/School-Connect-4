@@ -240,3 +240,49 @@ describe('installBank', () => {
     expect(failedTests.calls.length).toBe(1);
   });
 });
+
+/**
+ * Figures inside an installed bank (`questions.image_url`).
+ *
+ * Nothing in the current bundle carries an image, so this is the seam the PYQ
+ * data work will use: a bank row's Share link must land normalized — the exact
+ * value the admin console would have stored — and a row without a figure must
+ * not send the key at all, so installing a bank on a project that has not
+ * applied 20261005120000 cannot fail on an unknown column.
+ */
+describe('bankToRows — diagram links', () => {
+  const figureBank = (imageUrl?: string): any => ({
+    id: 'fig-bank',
+    title: 'Figure bank',
+    licence: 'CC BY 4.0',
+    questions: [{
+      id: 'qf1', testId: 'tf1', subject: 'Physics', chapter: 'Optics', topic: 'Ray optics',
+      examType: 'JEE Main', year: 2022, questionText: 'As shown in the figure, find x.',
+      questionType: 'single_correct', options: ['1', '2'], correctOptionIndex: 0,
+      explanation: 'Similar triangles.', difficulty: 'Medium', tags: ['JEE Main'],
+      ...(imageUrl ? { imageUrl } : {}),
+    }],
+    tests: [{
+      id: 'tf1', title: 'Paper 1', durationMinutes: 60, totalMarks: 4, targetExam: 'JEE Main',
+      testType: 'PYQ', questionIds: ['qf1'], marksPerQuestion: 4, negativeMarks: 1,
+    }],
+  });
+
+  it('installs a Drive Share link in its normalized, renderable form', () => {
+    const { questions } = bankToRows(figureBank('https://drive.google.com/file/d/abc123/view?usp=sharing'), 'staff-1');
+    expect(questions[0].image_url).toBe('https://drive.google.com/uc?export=view&id=abc123');
+  });
+
+  it('sends no image_url key for a row without a figure, or with an unsafe one', () => {
+    expect(bankToRows(figureBank(), 'staff-1').questions[0]).not.toHaveProperty('image_url');
+    expect(bankToRows(figureBank('javascript:alert(1)'), 'staff-1').questions[0]).not.toHaveProperty('image_url');
+  });
+
+  it('keeps the figure in the answer-stripped embedded copy', () => {
+    const { tests } = bankToRows(figureBank('https://img.example/a.png'), 'staff-1');
+    const embedded = (JSON.parse(JSON.stringify(tests[0].questions)) as any[])[0];
+    expect(embedded.imageUrl).toBe('https://img.example/a.png');
+    expect(embedded).not.toHaveProperty('correctOptionIndex');
+    expect(embedded).not.toHaveProperty('explanation');
+  });
+});

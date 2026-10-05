@@ -9,6 +9,7 @@ import { buildTargetedPracticeTest, deriveScorecardInsights } from '../../lib/sc
 import { shareToWhatsApp } from '../../utils/whatsappShare';
 import { exportTestResults } from '../../utils/pdfExport';
 import { RichText } from '../../utils/mathRenderer';
+import { QuestionImage } from '../ui/QuestionImage';
 import { requestRevisionOpen } from '../../lib/studyHandoff';
 import { Button } from '../ui/Button';
 
@@ -568,6 +569,7 @@ export const TestResultView: React.FC = () => {
                 <p className="text-xs sm:text-sm text-slate-100 font-medium leading-relaxed select-text">
                   <RichText text={q.questionText} />
                 </p>
+                {q.imageUrl && <QuestionImage src={q.imageUrl} />}
 
                 {/* Options */}
                 {!isNumerical && options.length === 0 && (

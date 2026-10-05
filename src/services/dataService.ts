@@ -229,7 +229,7 @@ export const WRITABLE_COLUMNS: Record<CollectionKey, string[]> = {
   ],
   questions: [
     'id', 'testId', 'subject', 'chapter', 'topic', 'examType', 'year',
-    'shiftOrSet', 'questionText', 'questionType', 'options', 'correctOptionIndex',
+    'shiftOrSet', 'questionText', 'questionType', 'imageUrl', 'options', 'correctOptionIndex',
     'numericalAnswer', 'numericalTolerance', 'explanation', 'formulaUsed',
     'keyConcept', 'difficulty', 'tags', 'authorId', 'teacherId',
   ],

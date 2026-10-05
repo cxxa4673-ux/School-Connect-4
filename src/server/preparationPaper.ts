@@ -12,6 +12,26 @@ export class PaperError extends Error {
 }
 export const ANSWER_KEY_COLUMNS =
   "id,test_id,subject,chapter,topic,question_text,question_type,exam_type,year,options,correct_option_index,numerical_answer,numerical_tolerance,explanation,difficulty,formula_used,key_concept";
+/**
+ * The diagram/graph link, added by migration 20261005120000. It is spelled
+ * separately from ANSWER_KEY_COLUMNS because a deploy that has not run that
+ * migration yet must still be able to SCORE a paper: the figure is a
+ * nice-to-have for the review screen, a failed submit is not.
+ */
+export const FIGURE_COLUMN = "image_url";
+/**
+ * What the scorable read asks for first. ANSWER_KEY_COLUMNS stays the
+ * never-grows list this route falls back to, so a project without the figure
+ * column still scores; adding the column to ANSWER_KEY_COLUMNS itself would
+ * make every submission depend on 20261005120000 having been applied.
+ */
+export const ANSWER_KEY_COLUMNS_WITH_FIGURE = `${ANSWER_KEY_COLUMNS},${FIGURE_COLUMN}`;
+
+/** PostgREST names the missing column in its message (`column questions.image_url does not exist`). */
+export function isMissingFigureColumn(err: unknown): boolean {
+  const msg = String((err as { message?: string })?.message || err || "");
+  return /does not exist/i.test(msg) && new RegExp(FIGURE_COLUMN, "i").test(msg);
+}
 /** Stored teacher selections are authoritative. Never use browser-supplied IDs for official papers. */
 export function storedQuestionIds(value: unknown): string[] | null {
   if (!Array.isArray(value) || value.length === 0) return null; // legacy test_id relationship
@@ -152,13 +172,30 @@ export async function loadScorablePaper(
       );
     ids = storedQuestionIds(data.questions);
   }
-  const query = db
+  // The two selects differ by exactly the figure column, so the rows are read
+  // as the loose record set the submit route already consumes.
+  const withFigure = db
     .from("questions")
-    .select(ANSWER_KEY_COLUMNS)
+    .select(ANSWER_KEY_COLUMNS_WITH_FIGURE)
     .is("deleted_at", null);
-  const { data: rows, error } = ids
-    ? await query.in("id", ids)
-    : await query.eq("test_id", input.testId);
+  const first = ids
+    ? await withFigure.in("id", ids)
+    : await withFigure.eq("test_id", input.testId);
+  let rows = first.data as Record<string, any>[] | null;
+  let error = first.error as { message?: string } | null;
+  // A project that has not applied 20261005120000 yet must still get its paper
+  // SCORED: retry with exactly the columns it has, and review without figures.
+  if (error && isMissingFigureColumn(error)) {
+    const safeOnly = db
+      .from("questions")
+      .select(ANSWER_KEY_COLUMNS)
+      .is("deleted_at", null);
+    const retry = ids
+      ? await safeOnly.in("id", ids)
+      : await safeOnly.eq("test_id", input.testId);
+    rows = retry.data as Record<string, any>[] | null;
+    error = retry.error as { message?: string } | null;
+  }
   if (error)
     throw new PaperError(
       503,

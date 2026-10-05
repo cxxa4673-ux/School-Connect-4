@@ -1,7 +1,7 @@
 import { registerInstitutionLinks } from './src/server/institutionLinks';
 import { registerPlatformContent } from './src/server/platformContent';
 import { registerSyllabusAuthoring } from './src/server/syllabusAuthoring';
-import { loadScorablePaper, storedQuestionIds, PaperError } from './src/server/preparationPaper';
+import { loadScorablePaper, storedQuestionIds, PaperError, FIGURE_COLUMN, isMissingFigureColumn } from './src/server/preparationPaper';
 import { listQuestionBanks, getQuestionBank, allBankTestIds, bankAsClientPayload, installBank } from './src/server/questionBanks';
 import express, { Request, Response, NextFunction } from 'express';
 import path from 'path';
@@ -5957,7 +5957,18 @@ app.post(
 // Both endpoints require Supabase to be configured. In demo mode they return a
 // clear message so the frontend falls back gracefully.
 // ---------------------------------------------------------------------------
-const ANSWER_COLUMNS_REMOVED = 'id,test_id,subject,chapter,topic,exam_type,year,shift_or_set,question_text,question_type,options,difficulty,tags';
+// The columns migration 004 grants anon/authenticated SELECT on — i.e. the stem
+// and options, with every answer column taken away.
+const ANSWER_COLUMNS_SAFE_ONLY = 'id,test_id,subject,chapter,topic,exam_type,year,shift_or_set,question_text,question_type,options,difficulty,tags';
+/**
+ * What this route actually selects: the safe list PLUS the diagram/graph link.
+ * A figure is part of the stem a student has to see, never an answer, and
+ * 20261005120000 grants anon SELECT on exactly that one column — so the
+ * anon-key read stays inside the same permission envelope. `*_SAFE_ONLY` is the
+ * fallback for a project that has not applied that migration yet: without it a
+ * missing column would turn every paper-open into a 500.
+ */
+const ANSWER_COLUMNS_REMOVED = `${ANSWER_COLUMNS_SAFE_ONLY},${FIGURE_COLUMN}`;
 
 // ---------------------------------------------------------------------------
 // POST /api/institution/enroll
@@ -6891,8 +6902,17 @@ app.post('/api/tests/:testId/start', testStartLimiter, async (req: Request, res:
     // Fetch the questions WITHOUT answer columns.
     const { data: paperJson } = await supabase.rpc('test_paper', { p_test_id: testId });
     const selectedIds = storedQuestionIds(paperJson);
-    const publicQuestions = supabase.from('questions').select(ANSWER_COLUMNS_REMOVED).is('deleted_at', null);
-    const { data: qRows, error: qErr } = selectedIds ? await publicQuestions.in('id', selectedIds) : await publicQuestions.eq('test_id', testId);
+    const readPublicQuestions = (cols: string) => {
+      const base = supabase.from('questions').select(cols).is('deleted_at', null);
+      return selectedIds ? base.in('id', selectedIds) : base.eq('test_id', testId);
+    };
+    let { data: qRows, error: qErr } = await readPublicQuestions(ANSWER_COLUMNS_REMOVED);
+    if (qErr && isMissingFigureColumn(qErr)) {
+      // No 20261005120000 on this project yet — open the paper without figures
+      // rather than failing it. The retry replaces the error, so the checks
+      // below see the second attempt only.
+      ({ data: qRows, error: qErr } = await readPublicQuestions(ANSWER_COLUMNS_SAFE_ONLY));
+    }
     if (selectedIds && qRows?.length !== selectedIds.length) return res.status(409).json({error: 'INCOMPLETE_PAPER', message: 'Some test questions are unavailable.'});
     if (qErr) return res.status(500).json({ error: 'Server Error', message: 'Could not load questions.' });
 
@@ -6908,6 +6928,9 @@ app.post('/api/tests/:testId/start', testStartLimiter, async (req: Request, res:
         shiftOrSet: p.shift_or_set,
         questionText: p.question_text,
         questionType: p.question_type,
+        // The diagram, if the question has one. Nothing here reveals the answer:
+        // correct_option_index / numerical_answer / explanation are never read.
+        imageUrl: p.image_url || undefined,
         options: p.options || [],
         difficulty: p.difficulty,
         tags: p.tags || [],
@@ -7349,7 +7372,8 @@ export function hasPrivilegedBackend(): boolean {
  * reads is covered by a public RLS policy. /api/tests/:id/start is exactly that
  * case: `tests` has `anon_select_tests ... USING (true)`, and migration 004
  * grants anon SELECT on precisely the non-answer columns this route selects
- * (`ANSWER_COLUMNS_REMOVED`), keeping correct_option_index / numerical_answer /
+ * (`ANSWER_COLUMNS_SAFE_ONLY`, plus the `image_url` figure column granted by
+ * 20261005120000), keeping correct_option_index / numerical_answer /
  * explanation server-side only.
  *
  * Never use this for the answer key or any privileged write — use

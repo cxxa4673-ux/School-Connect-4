@@ -250,3 +250,40 @@ describe('parseBulkImport — value hygiene', () => {
     expect(out.items[0].year).toBe(2019);
   });
 });
+
+describe('parseBulkImport — diagram/graph link (image_url)', () => {
+  it('reads the JSON aliases a sheet exported from elsewhere is likely to use', () => {
+    const base = { questionText: 'Q?', options: ['a', 'b'], correctOptionIndex: 0 };
+    for (const key of ['imageUrl', 'image_url', 'diagramUrl', 'figureUrl', 'image', 'figure']) {
+      const { items, errors } = parseBulkImport(JSON.stringify([{ ...base, [key]: 'https://img.example/x.png' }]));
+      expect(errors).toEqual([]);
+      expect(items[0].imageUrl).toBe('https://img.example/x.png');
+    }
+  });
+
+  it('leaves the field undefined when a row has no figure — not an empty string', () => {
+    const { items } = parseBulkImport(JSON.stringify([{ questionText: 'Q?', options: ['a', 'b'], correctOptionIndex: 0 }]));
+    expect(items[0].imageUrl).toBeUndefined();
+  });
+
+  it('takes the link from a CSV column, whichever header spelling the sheet used', () => {
+    for (const headerName of ['imageUrl', 'image_url', 'diagramUrl']) {
+      const out = parseBulkImport([
+        `questionText,optionA,optionB,correctOption,${headerName}`,
+        `"Q1",A,B,A,https://img.example/fig.png`,
+      ].join('\n'));
+      expect(out.errors).toEqual([]);
+      expect(out.items[0].imageUrl).toBe('https://img.example/fig.png');
+    }
+  });
+
+  it('passes a raw Drive Share link through untouched — normalizing is the server job', () => {
+    const share = 'https://drive.google.com/file/d/abc123/view?usp=sharing';
+    const { items } = parseBulkImport(JSON.stringify([{
+      questionText: 'Q?', options: ['a', 'b'], correctOptionIndex: 0, imageUrl: share,
+    }]));
+    // The admin can paste the Share link anywhere (form, JSON, CSV); the server
+    // rewrites it once, on write. The parser must not half-do the same job.
+    expect(items[0].imageUrl).toBe(share);
+  });
+});

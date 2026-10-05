@@ -13,6 +13,10 @@ export function submittedResponses(
     const snapshot: Question = {
       id: q.id, tags: q.tags || [], subject: q.subject, chapter: q.chapter, topic: q.topic,
       questionText: q.question_text, questionType: q.question_type,
+      // The figure the student answered with — the review screen re-renders the
+      // same diagram, so a snapshot without it is a different question. Omitted
+      // (not '') when the deploy has not applied 20261005120000.
+      imageUrl: q.image_url || undefined,
       examType: q.exam_type, year: q.year, options: q.options || [],
       correctOptionIndex: q.correct_option_index, numericalAnswer: q.numerical_answer,
       numericalTolerance: q.numerical_tolerance, explanation: q.explanation,
