@@ -26,6 +26,7 @@ import { useApp } from '../../context/AppContext';
 import { Button } from '../ui/Button';
 import { fetchAdminListings, reviewAdminListing, type AdminListingRow } from '../../services/discoveryService';
 import { AdminQuestionBankPanel } from './AdminQuestionBankPanel';
+import { QuestionBankManager } from './QuestionBankManager';
 import { AdminTestComposerPanel } from './AdminTestComposerPanel';
 import { AdminNotesPublisherPanel } from './AdminNotesPublisherPanel';
 import { AdminBadgesPanel } from './AdminBadgesPanel';
@@ -353,7 +354,15 @@ export const AdminConsoleView: React.FC = () => {
           </div>
         </div>
       )}
-      {tab === 'bank' && <AdminQuestionBankPanel />}
+      {tab === 'bank' && (
+        <div className="space-y-6">
+          {/* Bundled question banks (JEE Main PYQ 2002–2025 from ExamGOAL, NEET
+              sets): one click installs them as platform content — the same
+              installer teachers see, but platform admins land here first. */}
+          <QuestionBankManager />
+          <AdminQuestionBankPanel />
+        </div>
+      )}
       {tab === 'composer' && <AdminTestComposerPanel />}
       {tab === 'notes' && <AdminNotesPublisherPanel />}
       {tab === 'badges' && <AdminBadgesPanel />}

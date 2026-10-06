@@ -30,6 +30,7 @@
  * fake.
  */
 import bundle from '../../data/question-banks/install-bundle.json';
+import examgoalManifest from '../../data/question-banks/jee-main-pyq-examgoal/manifest.json';
 
 // --------------------------------------------------------------------------- types
 
@@ -100,6 +101,13 @@ export interface QuestionBankSummary {
   licence: string;
   questionCount: number;
   tests: { id: string; title: string; questionCount: number }[];
+  /**
+   * True for the big ExamGOAL JEE Main PYQ banks (~5k questions each): they can
+   * only be installed into a Supabase backend — a local/demo browser cannot
+   * hold them, so the panel greys the button out in local mode and the
+   * local-seed route never ships them.
+   */
+  supabaseOnly?: boolean;
 }
 
 /** Rows in the `tests` table's column names. */
@@ -154,8 +162,33 @@ export interface QuestionRow {
 
 const BANKS: QuestionBank[] = (bundle as { banks: QuestionBank[] }).banks;
 
+/**
+ * The ExamGOAL JEE Main PYQ banks (15k+ questions, ~24 MB of JSON) are NOT part
+ * of install-bundle.json: their summaries come from a tiny committed manifest,
+ * and the full bank JSON is pulled in through a LAZY dynamic import only when
+ * someone actually installs one. esbuild still inlines the JSON into the server
+ * build (no runtime file reads — the Vercel function only ships
+ * `server-build/**`), but as a deferred CommonJS module: booting the server and
+ * listing the banks never pays the 24 MB parse.
+ */
+interface ExamgoalManifestBank extends QuestionBankSummary {
+  file: string;
+}
+const EXAMGOAL_BANKS: ExamgoalManifestBank[] = (
+  examgoalManifest as { banks: ExamgoalManifestBank[] }
+).banks;
+
+const EXAMGOAL_LOADERS: Record<string, () => Promise<{ default: QuestionBank }>> = {
+  'physics.json': () =>
+    import('../../data/question-banks/jee-main-pyq-examgoal/physics.json') as Promise<{ default: QuestionBank }>,
+  'chemistry.json': () =>
+    import('../../data/question-banks/jee-main-pyq-examgoal/chemistry.json') as Promise<{ default: QuestionBank }>,
+  'mathematics.json': () =>
+    import('../../data/question-banks/jee-main-pyq-examgoal/mathematics.json') as Promise<{ default: QuestionBank }>,
+};
+
 export function listQuestionBanks(): QuestionBankSummary[] {
-  return BANKS.map((b) => ({
+  const bundled: QuestionBankSummary[] = BANKS.map((b) => ({
     id: b.id,
     title: b.title,
     exam: b.exam,
@@ -164,16 +197,47 @@ export function listQuestionBanks(): QuestionBankSummary[] {
     questionCount: b.questions.length,
     tests: b.tests.map((t) => ({ id: t.id, title: t.title, questionCount: t.questionIds.length })),
   }));
+  const examgoal: QuestionBankSummary[] = EXAMGOAL_BANKS.map(({ file: _file, ...summary }) => ({
+    ...summary,
+    supabaseOnly: true,
+  }));
+  return [...bundled, ...examgoal];
 }
 
+/** Synchronous access to the SMALL bundled banks only (local-seed, tests). */
 export function getQuestionBank(bankId: string): QuestionBank | null {
   const clean = String(bankId || '').trim();
   return BANKS.find((b) => b.id === clean) || null;
 }
 
+/**
+ * Async access to EVERY bank, including the lazy ExamGOAL ones. This is what
+ * the install route uses.
+ */
+export async function loadQuestionBank(bankId: string): Promise<QuestionBank | null> {
+  const clean = String(bankId || '').trim();
+  const bundled = getQuestionBank(clean);
+  if (bundled) return bundled;
+  const entry = EXAMGOAL_BANKS.find((b) => b.id === clean);
+  if (!entry) return null;
+  const loader = EXAMGOAL_LOADERS[entry.file];
+  if (!loader) return null;
+  const mod = await loader();
+  return (mod as { default?: QuestionBank }).default ?? (mod as unknown as QuestionBank);
+}
+
+/** True when this bank is too large for on-device (local/demo) storage. */
+export function isSupabaseOnlyBank(bankId: string): boolean {
+  const clean = String(bankId || '').trim();
+  return EXAMGOAL_BANKS.some((b) => b.id === clean);
+}
+
 /** Every test id across all banks — used to report what is already installed. */
 export function allBankTestIds(): string[] {
-  return BANKS.flatMap((b) => b.tests.map((t) => t.id));
+  return [
+    ...BANKS.flatMap((b) => b.tests.map((t) => t.id)),
+    ...EXAMGOAL_BANKS.flatMap((b) => b.tests.map((t) => t.id)),
+  ];
 }
 
 // --------------------------------------------------------------------------- shaping

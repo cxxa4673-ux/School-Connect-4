@@ -21,6 +21,8 @@ export interface QuestionBankSummary {
   licence: string;
   questionCount: number;
   tests: { id: string; title: string; questionCount: number }[];
+  /** Large banks (ExamGOAL JEE Main PYQs) that cannot be stored on-device. */
+  supabaseOnly?: boolean;
   /** null when the server cannot look (no privileged backend access). */
   installed: { tests: number; questions: number } | null;
 }
