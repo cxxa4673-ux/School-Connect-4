@@ -77,6 +77,7 @@ vi.mock('../supabase', () => ({
 import {
   __resetNoUpsertProbeForTests,
   __resetUnsupportedColumnsForTests,
+  __resetSyncedSignaturesForTests,
   getTablesWithoutUpsert,
   isGrantRejection,
   isRowLevelRejection,
@@ -96,6 +97,8 @@ beforeEach(() => {
   mock.respond = null;
   __resetNoUpsertProbeForTests();
   __resetUnsupportedColumnsForTests();
+  // Forget what the changed-row tracker believes is already on the server.
+  __resetSyncedSignaturesForTests();
   vi.spyOn(console, 'warn').mockImplementation(() => {});
 });
 

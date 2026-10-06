@@ -10,7 +10,7 @@ import { SubjectPage } from './SubjectPage';
 import { ChapterPage } from './ChapterPage';
 import { NeetPyqQuestionFilters, type NeetQuestionSelection } from './NeetPyqQuestionFilters';
 import { NeetPaperReferences } from './NeetPaperReferences';
-import { fetchQuestionsSafe, getCollectionError } from '../../services/dataService';
+import { fetchQuestionsSafe, isCollectionTruncated } from '../../services/dataService';
 import { getStorageMode } from '../../lib/config';
 import { mergeDemoQuestions } from '../../lib/pyqEnrich';
 import { isDemoRecord, isDemoUser, stripDemoRecords } from '../../lib/userScope';
@@ -189,36 +189,43 @@ export const PYQExplorer: React.FC = () => {
   const selectedExam = currentExam;
   const [completeExamBank, setCompleteExamBank] = useState<{ exam: string; rows: Question[] } | null>(null);
   useEffect(() => {
-    // The shared context intentionally caps its all-exam snapshot at 5,000
-    // safe rows. If that cap is hit, re-read ONLY the selected exam so its
-    // older papers are not silently lost. JEE Main is special: the installed
-    // ExamGOAL PYQ bank alone is ~15k questions — a single exam-scoped read
-    // would be truncated too, so it is fetched one subject at a time
-    // (~5.1k/subject, inside the scoped 10k bound).
-    if (getStorageMode() !== 'supabase' || questions.length < 5000) {
+    // The shared context reads the bank with a bounded, paged query (5,000
+    // rows). Past that bound the snapshot is TRUNCATED — and the rows that fall
+    // off are the ones sorted last, which is exactly where freshly uploaded
+    // PYQs land. That is why a new upload showed in the admin panel (narrow,
+    // filtered reads) but never in this explorer. Whenever the bank is
+    // truncated, re-read the selected exam subject-by-subject so every paper is
+    // present regardless of how large the bank has grown.
+    if (getStorageMode() !== 'supabase') {
+      setCompleteExamBank(null);
+      return;
+    }
+    if (!isCollectionTruncated('questions') && questions.length < 5000) {
       setCompleteExamBank(null);
       return;
     }
     let active = true;
     const exam = selectedExam;
     const load = async (): Promise<Question[]> => {
-      if (exam === 'JEE Main' || exam === 'JEE Advanced') {
-        const perSubject = await Promise.all(
-          ['Physics', 'Chemistry', 'Mathematics'].map((s) => fetchQuestionsSafe(exam, s))
-        );
-        const merged = new Map<string, Question>();
-        for (const rows of perSubject) for (const q of rows) merged.set(q.id, q);
-        return [...merged.values()];
-      }
-      return fetchQuestionsSafe(exam);
+      // Subject-scoped reads get a 10,000-row bound each, so even the ~15k
+      // ExamGOAL JEE Main bank is covered. Done for every exam, not just JEE:
+      // any exam can outgrow one scoped read once enough PYQs are uploaded.
+      const perSubject = await Promise.all(
+        SUBJECTS.map((s) => fetchQuestionsSafe(exam, s)),
+      );
+      const merged = new Map<string, Question>();
+      for (const rows of perSubject) for (const q of rows) merged.set(q.id, q);
+      // A question with no subject (or a subject outside this list) would be
+      // invisible otherwise — pick those up with one unscoped exam read.
+      for (const q of await fetchQuestionsSafe(exam)) merged.set(q.id, q);
+      return [...merged.values()];
     };
     void load().then((rows) => {
-      if (active && rows.length && !getCollectionError('questions')) {
-        setCompleteExamBank({
-          exam,
-          rows: isDemoUser(currentUser) ? rows : stripDemoRecords(rows, currentUser),
-        });
-      }
+      if (!active || !rows.length) return;
+      setCompleteExamBank({
+        exam,
+        rows: isDemoUser(currentUser) ? rows : stripDemoRecords(rows, currentUser),
+      });
     });
     return () => { active = false; };
   }, [selectedExam, questions.length, currentUser.id, currentUser.email]);
@@ -229,9 +236,16 @@ export const PYQExplorer: React.FC = () => {
   );
 
   const directoryQuestions = useMemo(() => {
-    const rows = completeExamBank !== null && completeExamBank.exam === selectedExam
-      ? completeExamBank.rows
-      : bank.filter((q) => q.examType === selectedExam);
+    // Union, not replacement: the scoped re-read is the authoritative server
+    // copy, but the local bank can still hold rows that have not been read back
+    // yet (a question this device just uploaded). Dropping either one made
+    // questions disappear from this screen.
+    const merged = new Map<string, Question>();
+    for (const q of bank) if (q.examType === selectedExam) merged.set(q.id, q);
+    if (completeExamBank !== null && completeExamBank.exam === selectedExam) {
+      for (const q of completeExamBank.rows) merged.set(q.id, q);
+    }
+    const rows = [...merged.values()];
     // Even a demo account must not mistake the hardcoded q_bio_1 for a
     // verified 2024 NEET PYQ. Keep demo examples out of NEET paper/test views.
     return selectedExam === 'NEET UG' ? rows.filter((q) => !isDemoRecord(q)) : rows;
