@@ -206,15 +206,20 @@ function loadLocalJeeBank(year) {
   return fs.readdirSync(dir).filter((name) => name.endsWith('.json')).sort().map((file) => {
     const stem = path.basename(file, '.json');
     const source = readJson(path.join(dir, file));
-    const questions = source.map((q, index) => ({
-      ...q,
-      id: `jee-${year}-${stem.replace(`${year}-`, '')}-q${String(index + 1).padStart(3, '0')}`,
-      testId: `jee-${year}-${stem.replace(`${year}-`, '')}`,
-      // The legacy bank is option-normalised for the CBT schema, including Section B.
-      questionType: 'single_correct',
-      tags: [`JEE Main ${year} PYQ`, 'Source: official shift paper'],
-      authorName: 'School-Connect verified PYQ bank',
-    }));
+    const questions = source.map((q, index) => {
+      const inNumericalSection = index % (year >= 2025 ? 25 : 30) >= (year >= 2025 ? 20 : 20);
+      const parsedNumericalAnswer = Number.parseFloat(String(q.options?.[0] ?? '').replace(/,/g, ''));
+      const isNumerical = inNumericalSection && Number.isFinite(parsedNumericalAnswer);
+      return {
+        ...q,
+        id: `jee-${year}-${stem.replace(`${year}-`, '')}-q${String(index + 1).padStart(3, '0')}`,
+        testId: `jee-${year}-${stem.replace(`${year}-`, '')}`,
+        questionType: isNumerical ? 'numerical' : 'single_correct',
+        ...(isNumerical ? { numericalAnswer: parsedNumericalAnswer, numericalTolerance: 0 } : {}),
+        tags: [`JEE Main ${year} PYQ`, 'Source: official shift paper'],
+        authorName: 'School-Connect verified PYQ bank',
+      };
+    });
     const label = source[0]?.shiftOrSet || stem;
     return {
       id: `jee-${year}-${stem.replace(`${year}-`, '')}`,
@@ -658,6 +663,7 @@ function main() {
   const jee2022Tests = loadLocalJeeBank(2022);
   const jee2023Tests = loadLocalJeeBank(2023);
   const jee2024Tests = loadLocalJeeBank(2024);
+  const jee2025Tests = loadLocalJeeBank(2025);
   write('install-bundle.json', {
     version: 1,
     generatedAt: new Date().toISOString(),
@@ -696,11 +702,11 @@ function main() {
       ),
       bankOf(
         'jee-main-pyq-2025',
-        'JEE Main 2025 PYQ – 22 Jan (Shift 1 & 2)',
+        'JEE Main 2025 PYQ – All 19 available shifts',
         'JEE Main',
-        'Official JEE Main 2025 papers with step-by-step solutions written and verified by School-Connect (answer keys re-derived; source errors corrected).',
-        LICENCE_EXAMOVEN,
-        jeeTests.filter((t) => t.year === 2025),
+        'Complete 2025 shift bank from the source PDFs, including OCR-recovered image-only papers and Drive-hosted source references for visual notation.',
+        LICENCE_SC,
+        jee2025Tests,
       ),
       bankOf(
         'jee-main-pyq-2026',

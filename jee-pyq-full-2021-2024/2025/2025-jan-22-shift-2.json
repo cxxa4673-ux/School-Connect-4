@@ -1,0 +1,1360 @@
+[
+  {
+    "questionText": "Let α,β,and 8 be the coefficients of x,x,x²and of respectively expansion in the X x+ x²-1, x > 1. If u and v satisfy the equations αu+βv=18, yu+8v=20, then u + v equals :",
+    "options": [
+      "5",
+      "4",
+      "3",
+      "8"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "General Mathematics",
+    "topic": "Mathematics — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Jan 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "= 2{Cx²+C.x²(x²-1)+Cx(x²-1)²} =2{5x²+10x+x²-10x²-10x²+5x} =α=10,β=2,=-20,8=10 Now,10u+2v=18 -20u+10v=20 →u=1,v=4 u+v=5"
+  },
+  {
+    "questionText": "In a group of 3 girls and 4 boys, there are two boys B,and B.The number of ways, in which these girls and boys can stand in a queue such that all the girls stand together, all the boys stand together, but B, and B, are not adjacent to each other, is :",
+    "options": [
+      "144",
+      "72",
+      "120",
+      "96"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "General Mathematics",
+    "topic": "Mathematics — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Jan 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "Total -when B, and B, are together =2!(3!4!)-2!(3!(3!2!))=144"
+  },
+  {
+    "questionText": "be a point on the parabola y²= 4ax LetP4,4√3 and PQ be a focal chord of the parabola.If M and N are the foot of perpendiculars drawn from P and Qrespectivelyonthedirectrix oftheparabola, then theareaof thequadrilateralPQMNisequal to: 263√3",
+    "options": [
+      "17√3",
+      "8 343√3 34√3",
+      "",
+      "8 3"
+    ],
+    "correctOptionIndex": 2,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "General Mathematics",
+    "topic": "Mathematics — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Jan 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "M (4, 4√3 )lies on y² = 4ax => 48 = 4a.4 4a =12 y² = 12x is equation of parabola 2 Now,parameter of P is t, = ParametersofQ √3 √3 ist, 2 AreaoftrapeziumPQNM MN.(PM + QN) MN.(PS + QS) MN.PQ 2 3 49 (343) 4 8"
+  },
+  {
+    "questionText": "For a 3 × 3 matrix M, let trace (M) denote the sum of all the diagonal elements of M. Let A be a 3x3 matrix such that [A| = and trace (A) = 3. If B =adj(adj(2A)), then the value of |B|+ trace (B) equals:",
+    "options": [
+      "132",
+      "56",
+      "174",
+      "280"
+    ],
+    "correctOptionIndex": 3,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "General Mathematics",
+    "topic": "Mathematics — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Jan 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": ",trace(A)=3, B =adj(adj(2A))=|2A²(2A) [A|= 2 n=3, B=[2A|(2A)= 2².|A|(2A)=8A [B|=|8A|=8²|A|=2²=256 trace(B)= 8 trace(A)= 24 [B|+ trace(B)= 280"
+  },
+  {
+    "questionText": "Suppose that the number of terms in an A.P. is 2k, keN. If the sum of all odd terms of the A.P. is 40, the sum of all even terms is 55 and the last term of the A.P. exceeds the first term by 27, then k is equal to",
+    "options": [
+      "8",
+      "5",
+      "6",
+      "4"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "General Mathematics",
+    "topic": "Mathematics — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Jan 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "a,a,ay =40， a2=55,a2k-a=27 [2a,+(k-1)2d]=40, [2a,+(k-1)2d]=55, 27 2k -1 40 55 kd (k-1)d= k k 27 15 15 >9k=10k-5 2k k k k=5"
+  },
+  {
+    "questionText": "Let a line pass through two distinct points P(2,-1, 3) and Q, and be parallel to the vector 3i+2j+2k.If the distance of the pointQ from the point R(1,3,3)is 5,then the square of the area of △PQR is equal to:",
+    "options": [
+      "136",
+      "140",
+      "148",
+      "144"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "General Mathematics",
+    "topic": "Mathematics — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Jan 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "PQ parallel to 3i+2j+2k, R(1, 3,3) >Q(3-2,2-1,2+3),∈R-{0} QR|=5=√(3-3)²+(2-4)²+(2)² 17²-34+25=25→=2(≠0) . Q(4,3, 7), P(-2,1, 3),R(1, 3, 3) Area of △PQR=[PQR]= ↓|PQ×PR| k ijk [PQR]= [PQR]=|-8i+6j+6k｜=√136 [PQR]=136"
+  },
+  {
+    "questionText": "α, then the value of logα equals : 1+ logα",
+    "options": [
+      "e²",
+      "e",
+      "e²",
+      "e-"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "General Mathematics",
+    "topic": "Mathematics — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Jan 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "..α=e Where L= lim X00 L=1 =L 1+x ex- e X lim- 1 ex→∞ x + 1 e -1 L 1-e e 1-e .α=el-→loga.= 1-e e 1-e .Required value = e 1+ 1-e -8t+15"
+  },
+  {
+    "questionText": "dt,x ∈ R.Then the Let f(x) e' numbers oflocal maximum andlocalminimum points of f, respectively, are :",
+    "options": [
+      "2 and 3",
+      "3 and 2",
+      "1 and 3",
+      "2 and 2"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "General Mathematics",
+    "topic": "Mathematics — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Jan 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "f(x)= (x²-3)（x²-5)(2x) ex (x-√3)(x+√3)(x-√5)(x+√5)2x @t /3 Maxima at x ∈ {-√3, √3} Minima at x ∈ {-√5, 0, √5 } 2points of maxima and 3points of minima."
+  },
+  {
+    "questionText": "The line perpendicular distance, the x-1 Z+3 y+2 from the point P(2, -10,1), is: -1 2 2",
+    "options": [
+      "5√2",
+      "6",
+      "4√3",
+      "3√5"
+    ],
+    "correctOptionIndex": 2,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "General Mathematics",
+    "topic": "Mathematics — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Jan 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "n=2i-j+2k A X-1 y+2 Z+3 入(let) -1 2 2 (2+1,--2,2-3) PA.n=0 ≥(2-1)2+(-+8)(-1)+(2-4)2=0 4入-2+-8+4-8=0 →9-18=0→=2 . A(5, -4, 1) . AP=√3²+6²+0²=√45= 3√5"
+  },
+  {
+    "questionText": "If x = f(y) is the solution of the differential equation ππ =0,y∈ (1 +y²)+(x-2etany) dx with f(0)= 1,then is equal to : √3",
+    "options": [
+      "em/12",
+      "e7/4",
+      "eπ/3",
+      "erni6"
+    ],
+    "correctOptionIndex": 3,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "General Mathematics",
+    "topic": "Mathematics — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Jan 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "dy 1+y tan-'y I.F.= 2（e )dy xe dy Puttan'y= dt 1+y Ke xe -tan +ce x=e y=0,x=1 1=1+c=c=0 3 sin xsin X dx= g(x)+C, where C is the constant of integration, then equals : π 2 (1) (2) （4） (3) Ans. (3) d sin- xsin X Sol. dx sin xsin X X dx (1-x²) xsin-' +c=g(x)+C √1-x² xe*sin-> Note : assuming g(x) = √1-x² π 6 g(1/2) 2 Comment : In this question we will not get a unique function g(x), but in order to match the xe*sin- x answer we will have to assume g(x) = √1-x²"
+  },
+  {
+    "questionText": "Image-backed official JEE Main 2025 question 11 — refer to the attached source page for the complete statement.",
+    "options": [
+      "Option A — see attached source page",
+      "Option B — see attached source page",
+      "Option C — see attached source page",
+      "Option D — see attached source page"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "General Mathematics",
+    "topic": "Mathematics — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Jan 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "Refer to the attached official source page for the keyed answer and solution.",
+    "imageUrl": "https://drive.google.com/uc?export=view&id=1yE2NZJz4FVQy4TCcYCIIYVsWMMsCKE89"
+  },
+  {
+    "questionText": "Let Qo andβobe the distinct roots of 2x² + (cos0)x -1 = 0, 0 ∈ (0, 2π). If m and M are the minimum and the maximum values of α +β, then 16(M + m) equals :",
+    "options": [
+      "24",
+      "25",
+      "17",
+      "27"
+    ],
+    "correctOptionIndex": 1,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "General Mathematics",
+    "topic": "Mathematics — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Jan 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "(α²+β²)²-2 α²β² [(α +β)²-2αβ]-2(αxβ)² cos²0 25_1_17 M= 16216 1 ,16(M+m)= 25 m = 2"
+  },
+  {
+    "questionText": "Let A={1,2,3,4}and B={1,4,9,16}.Then the number of many-one functions f : A→B such that 1 e f(A) is equal to :",
+    "options": [
+      "151",
+      "127",
+      "139",
+      "163"
+    ],
+    "correctOptionIndex": 1,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "General Mathematics",
+    "topic": "Mathematics — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Jan 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "Total=4 One-one = 4! Many-one =256-24 =232 Many-one which 1 f(A) =3.3.3.3 =81 232-81=151"
+  },
+  {
+    "questionText": "If the system of linear equations : x+y+ 2z=6, 2x+3y+az=a+ 1, -x-3y + bz=2b, where a,b R,has infinitely many solutions, then 7a + 3b is equal to :",
+    "options": [
+      "12",
+      "9",
+      "16",
+      "22"
+    ],
+    "correctOptionIndex": 2,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "General Mathematics",
+    "topic": "Mathematics — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Jan 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "3 -1 2a+b-6=0 ..(1) 1 6 3 2 a+1 3 2b →a+b-8=0 ..(2) Solving (l) +(2) a=-2,b=10 =7a + 3b =16 Let a and b be two unit vectors such that the"
+  },
+  {
+    "questionText": "angle between them is .If a+2b and 3a-b 3 are perpendicular to each other, then the number of values of入 in[1, 3]is :",
+    "options": [
+      "3",
+      "2",
+      "1",
+      "0"
+    ],
+    "correctOptionIndex": 3,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "General Mathematics",
+    "topic": "Mathematics — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Jan 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "2 Now(2a+26).(3a-2b)=0 3na.a-2²a.6+6a.b-22b.6=0 入² 3入 +3-2=0 2 ²-2-6=0 =1±√ > number of values = 0 1,a>bandH LetE"
+  },
+  {
+    "questionText": "Let the distancebetween thefociofEand thefoci of H be 2√3. If a -A = 2, and the ratio of the eccentricities ofE and His then thesum ofthe 3 lengths of their latus rectums is equal to :",
+    "options": [
+      "10",
+      "7",
+      "9",
+      "8"
+    ],
+    "correctOptionIndex": 2,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "General Mathematics",
+    "topic": "Mathematics — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Jan 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "1 foci are (ae,0) and (-ae,0) X 1 foci are (Ae',0) and (-Ae',0) B A →2ac=2√3→ae=√3 and 2Ae'=2√3=Ae'=√3 A e →ae=Ae'= e B A a=3A 3 a a -2→a=3andA=1 Nowa-A=2→a 3 1 Ae=√3≥e= ande'=√3 √3 b² =a²(1 -e) b²=6 andB²=A²（e）)²-1)=(2)=B²=2 2B² 2b² 8 sum ofLR A a"
+  },
+  {
+    "questionText": "If A and B are two events such that P(AMB)= 0.1, and P(A|B)and P(B|A)are the roots of the equation 12x² - 7x + 1 = 0, then the value of P(AUB) is: P(ANB) 5",
+    "options": [
+      "",
+      "13 3 6 7",
+      "",
+      "4 4"
+    ],
+    "correctOptionIndex": 2,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "General Mathematics",
+    "topic": "Mathematics — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Jan 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "12x²-7x+1=0 1 X 4 Let B 3 1 P(AB) P(AB) 4 P(A) P(B) 3 →P(B)=0.3 &P(A)=0.4 P(AUB)=P(A)+P(B)-P(AB) =0.3+ 0.4-0.1=0.6 P(AUB) P(AB) Now P(AB) P(AUB) 9 1-P(AB) 1-0.1 4 1-P(AUB) 1-0.6"
+  },
+  {
+    "questionText": "The sum of all values of 0 ∈ [O, 2rπ] satisfying 2sin²0= cos20 and 2cos²0=3sin0is π",
+    "options": [
+      "",
+      "4π 2 5π",
+      "",
+      "π 6"
+    ],
+    "correctOptionIndex": 3,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "General Mathematics",
+    "topic": "Mathematics — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Jan 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "2sin²0 = cos20 2sin²0 =1-2sin²0 4sin²0 = 1 1 sin0= 4 1 sin0=± 2 2cos²0=3sin0 2-2sin²0+3sin0-2=0 (2sin0-1)(2sin0-2)=0 1 sin0 2 so commonequationwhichsatisfybothequations 1 is sin0 2 5π 元 (0 ∈ [0, 2π]) 6 6 Sum=π Let the curve z(1 + i) + z(1-i)= 4,z ∈ C, divide"
+  },
+  {
+    "questionText": "the region |z - 3|≤1 into two parts of areas α and β. Then |α -β| equals : 匹",
+    "options": [
+      "1+",
+      "1+ 2 3",
+      "1+",
+      "1+ 4 6"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "General Mathematics",
+    "topic": "Mathematics — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Jan 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "(3,1) 0) (3.0) Let z= x+ iy (x+iy)(1 +i)+(x-iy)(1 -i)=4 x + ix +iy-y +x-ix-iy-y=4 2x -2y = 4 x-y=2 [z- 3|≤ 1 (x-3)²+y²≤1 π.1² Area of shadedregion= 4 Area of unshaded region inside the circle 3π1 .1.1 4*2 4 2 .difference of area = (等+)-(等-) 2"
+  },
+  {
+    "questionText": "The area of the region enclosed by the curves y=x²-4x+4andy²=16-8x is: 4 8",
+    "options": [
+      "",
+      "3 3",
+      "5",
+      "8"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "General Mathematics",
+    "topic": "Mathematics — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Jan 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "y=(x-2),y²=8(x-2) y=x²,y²=-8x 16x 16ab 8 4 3 3 3 SECTION-B"
+  },
+  {
+    "questionText": "Let y = f(x) be the solution of the differential x° + 4x dy xy 1<x<1such equation xp x²-1 √1-x that f(0) = 0. If 6 [f(x)dx=2π-αthen α²is equalto",
+    "options": [
+      "27",
+      "Numerical response — no MCQ option",
+      "Numerical response — no MCQ option",
+      "Numerical response — no MCQ option"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "General Mathematics",
+    "topic": "Mathematics — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Jan 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "I.F.e yx√1-x²={（x+4x)dx= +2x²+c 7 Given y(0)= 0 =c= 0 X + 2x² +2x 2x Now, dx Put x = sinθ dx= cos0 d0 sin²0 24 cos0d0 cos0 sin20 cos20 2 =2π-3√3 α²=(3√3)²=27"
+  },
+  {
+    "questionText": "Let A(6, 8),B(10 cosα,-10 sinα) and C (-10 sinα,10 cosα),be the vertices of a triangle. If L(a, 9) and G(h, k) be its orthocenter and centroid respectively, then (5a - 3h + 6k + 100 sin2α) is equal to_",
+    "options": [
+      "145",
+      "Numerical response — no MCQ option",
+      "Numerical response — no MCQ option",
+      "Numerical response — no MCQ option"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "General Mathematics",
+    "topic": "Mathematics — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Jan 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "All the three points A,B, C lie on the circle x²+y²=100 so circumcentre is (0,0) 1 2 0(0,0) G(h,k) L(a,9) a+0 h =a=3h 3 9+0 k=k=3 and 3 6+10cosα-10sinα =h also centroid 3 =10（cosα-sinα)=3h-6 ...(i) 8+10cosα-10sinα =k and 3 =10(cosα-sinα)=3k-8=9-8=1...(ii) on squaring 100(1-sin2α)=1 =100sin2α=99 7 from equ.(i) and (ii) we get h 3 Now5a-3h+6k+100sin2α =15h-3h+6k+100 sin2α 7 + 18+ 99 =12× 3 =145"
+  },
+  {
+    "questionText": "Letthedistance betweentwoparallellinesbe 5units andapoint Pliebetween thelines at a unit distancefrom oneof them.An equilateral triangle PQR isformed such that Qliesononeof the parallel lines,while R lies on the other.Then (QR) is equal to",
+    "options": [
+      "28",
+      "Numerical response — no MCQ option",
+      "Numerical response — no MCQ option",
+      "Numerical response — no MCQ option"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "General Mathematics",
+    "topic": "Mathematics — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Jan 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "09 60° 10-。06 0 R PR =cosec0,PQ=4sec(30+0) For equilateral d=PR=PQ =cos(0+30°)=4sin0 √3 1 sin0=4sin0 cos0 2 2 1 →tanθ= 3√3 QR²=d²=cosec²θ=28"
+  },
+  {
+    "questionText": "α × 2², then α is equal to If r=1",
+    "options": [
+      "465",
+      "Numerical response — no MCQ option",
+      "Numerical response — no MCQ option",
+      "Numerical response — no MCQ option"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "General Mathematics",
+    "topic": "Mathematics — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Jan 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "30C r=1 30 30! > r!(30-r)! r=1 30C 31-1 30-r+1 r 30 (31-r)30! (r-1)!(30-r)! 30 (31-r)29! =30 台(r-1)!(30-r)! 30 = 30(30 -r+1) C30-r r=1 30 30 29C 30 ∑(31-r)2 C30-r 30-r r=1 r=1 = 30(29 × 228+ 2\")= 30(29 + 2)228 =15×31 × 229 = 465(2) α=465"
+  },
+  {
+    "questionText": "Let A = {1, 2, 3}. The number of relations on A, containing (1,2) and (2, 3),which are reflexive and transitivebut not symmetric,is",
+    "options": [
+      "3",
+      "Numerical response — no MCQ option",
+      "Numerical response — no MCQ option",
+      "Numerical response — no MCQ option"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "General Mathematics",
+    "topic": "Mathematics — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Jan 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "Transitivity (1,2) ∈R,(2,3)∈R=(1,3)∈R For reflexive (1,1),(2,2)(3,3)∈ R Now (2, 1), (3, 2), (3, 1) (3, 1) cannot be taken (1) (2, 1) taken and (3, 2) not taken (2) (3, 2) taken and (2, 1) not taken (3) Both not taken therefore3relations arepossible. PHYSI SECTION-A A symmetric thinbiconvexlens is cutinto four"
+  },
+  {
+    "questionText": "equal parts by two planes AB and CD as shown in figure.If thepower of original lens is 4D then the power of apart ofthedividedlensis B D",
+    "options": [
+      "8D",
+      "4D",
+      "2D",
+      "D"
+    ],
+    "correctOptionIndex": 3,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "General Physics",
+    "topic": "Physics — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Jan 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "2D"
+  },
+  {
+    "questionText": "A small rigid spherical ball of mass M is dropped in a long vertical tube containing glycerine. The velocityoftheballbecomesconstantafter some time. If the density of glycerine is half of the density of theball,then theviscousforce acting on theball willbe (consider g as acceleration due to gravity) Mg",
+    "options": [
+      "",
+      "2 2",
+      "2 Mg",
+      "Mg"
+    ],
+    "correctOptionIndex": -1,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "General Physics",
+    "topic": "Physics — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Jan 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "mg mg-F-f=0 mg f=0 →mg 2 mg f= 2",
+    "answerStatus": "DROP"
+  },
+  {
+    "questionText": "The maximum percentage error in the measurment of density of a wire is [Given, mass of wire = (0.60 ± 0.003)g radius ofwire=(0.50±0.01)cm length of wire (10.00 ± 0.05)cm]",
+    "options": [
+      "5",
+      "4",
+      "8",
+      "7"
+    ],
+    "correctOptionIndex": 1,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "General Physics",
+    "topic": "Physics — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Jan 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "+ πR²C vol. R m P 2x0.01 0.003 0.05 dp 100=5% 0.6 0.5 10 P"
+  },
+  {
+    "questionText": "A series LCR circuit is connected to an alternating source of emf E. The current amplitude at resonant frequency isI.If the value of resistance R becomes twice of its initial value then amplitude of current atresonancewill be (2) (1) I 2 (4) 21",
+    "options": [
+      "Option A — see attached source page",
+      "Option B — see attached source page",
+      "Option C — see attached source page",
+      "Option D — see attached source page"
+    ],
+    "correctOptionIndex": 1,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "General Physics",
+    "topic": "Physics — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Jan 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "Initially, Io R Em Finally, I 2R 2",
+    "imageUrl": "https://drive.google.com/uc?export=view&id=1HEvb2UuWcnEawD1s2dPxFPO4io0OVlgd"
+  },
+  {
+    "questionText": "For a short dipole placed at origin O, the dipole moment Pis along x-axis,as shown in the figure. If the electric potential and electric field at A are V。and E,respectively,then the correct combinationof theelectricpotentialandelectric field,respectively,at point B on they-axisis given by Eo E V。",
+    "options": [
+      "",
+      "zero and and 16 2 8 E。 Eo",
+      "zero and",
+      "V, and 16 4"
+    ],
+    "correctOptionIndex": 2,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "General Physics",
+    "topic": "Physics — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Jan 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "E r3 E kP.r kP 0 0 & E 16 2r"
+  },
+  {
+    "questionText": "Whichoneofthefollowingisthecorrect dimensional formulafor the capacitanceinF? M, L,Tand Cstand forunit ofmass,length,time and charge,",
+    "options": [
+      "[F]=[C²M²L²T']",
+      "[F]=[CM²L²T²]",
+      "[F]= [CM' L²T']",
+      "[F] = [C'M' L-² T’]"
+    ],
+    "correctOptionIndex": 3,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "General Physics",
+    "topic": "Physics — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Jan 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "ML²T-2 WD V.q"
+  },
+  {
+    "questionText": "Anelectron projectedperpendicular toauniform magnetic fieldBmoves ina circle.If Bohr's quantization is applicable, then the radius of the electronic orbit in thefirst excited stateis: 2h 4h",
+    "options": [
+      "",
+      "neB πeB h h",
+      "",
+      "√2πeB πeB"
+    ],
+    "correctOptionIndex": 3,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "General Physics",
+    "topic": "Physics — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Jan 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "&mvr >(eBr)r= eB 2π 2π nh r 2πeB h first excited state:n=2.r= πeB"
+  },
+  {
+    "questionText": "For adiatomic gas,if for rigid Y molecules and foranotherdiatomic molecules,but also having vibrational modes. Then, which one of the following options is correct? (Cp and Cv are specific heats of the gas at constant pressure and volume)",
+    "options": [
+      "y>Y",
+      "Y=Y",
+      "2Y=Y",
+      "Y<Y"
+    ],
+    "correctOptionIndex": 3,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "General Physics",
+    "topic": "Physics — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Jan 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "Y f without vibration:f=5:=1.4 without vibration : f=7 : = 1.14 .Y<"
+  },
+  {
+    "questionText": "A rectangular metallicloop ismoving out of a uniformmagneticfieldregionto afieldfreeregion with a constant speed. When the loop is partially inside the magnate field,the plot of magnitude of induced emf (t) with time (t) is given by",
+    "options": [
+      "e",
+      "e",
+      "",
+      "e"
+    ],
+    "correctOptionIndex": 3,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "General Physics",
+    "topic": "Physics — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Jan 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "× v=constant B=constant Motionalemf:=B(v=constant"
+  },
+  {
+    "questionText": "A light source ofwavelengthilluminates a metal surface and electrons are ejectedwith maximum kinetic energy of 2 eV. If the same surface is 入 illuminatedbyalightsourceofwavelength 2 then the maximum kinetic energy of ejected electrons will be(The workfunction of metalis1 eV)",
+    "options": [
+      "2eV",
+      "6eV",
+      "5eV",
+      "3eV"
+    ],
+    "correctOptionIndex": 2,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "General Physics",
+    "topic": "Physics — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Jan 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "=Φ+eV： 入 入 hc =6=1+kmax. kmx= 5eV 入/2 36.Givenbelow aretwostatements.Oneislabelled as Assertion (A) and the otheris labelled as Reason (R). Assertion (A):A simple pendulum is taken to a planet of mass and radius,4 times and 2 times, respectively, than the Earth.The time period ofthe pendulum remains same on earth and the planet. Reason (R):The mass ofthe pendulum remains unchanged at Earth and the other planet.In thelight ofthe above statements,choosethe correct answer from theoptionsgivenbelow: (1) Both (A) and (R) are true but (R) is NOT the correct explanation of (A) (2) (A) is true but(R)is false (3) (A) is false but (R) is true (4)Both (A)and (R) are true and (R)is the correct explanation of (A) Ans. (1) GM Sol. g R² G(4M) g (2R)² A is correct,Ris correct;but since T=2π doesn't depend on mass;R doesn't explain A."
+  },
+  {
+    "questionText": "Image-backed official JEE Main 2025 question 36 — refer to the attached source page for the complete statement.",
+    "options": [
+      "Option A — see attached source page",
+      "Option B — see attached source page",
+      "Option C — see attached source page",
+      "Option D — see attached source page"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "General Physics",
+    "topic": "Physics — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Jan 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "Refer to the attached official source page for the keyed answer and solution.",
+    "imageUrl": "https://drive.google.com/uc?export=view&id=1PkPBRx6k2zMt9D_leY0N0Mbnw_w7_vj8"
+  },
+  {
+    "questionText": "The torque due to the force (2i+ j+2k|about the origin, acting on a particle whose position vector is (i+j+k), would be",
+    "options": [
+      "i-j+k",
+      "i+k",
+      "j-k",
+      "i-k"
+    ],
+    "correctOptionIndex": 2,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "General Physics",
+    "topic": "Physics — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Jan 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "=rxF=1 1 A 38.B 0 0 To obtain the given truth table, following logic gate should beplaced at G: (1) NOR Gate (2) AND Gate (3)NAND Gate (4) OR Gate NTA Ans. (1) A AB A B· B B Sol. AB For NOR gate : AB=A+B A 1 0 0 . Truth table 0 1 1 0 0 1 1 1 1 . Bonus A force F=2i+bj+k is applied on a particle and",
+    "answerStatus": "BONUS"
+  },
+  {
+    "questionText": "Image-backed official JEE Main 2025 question 38 — refer to the attached source page for the complete statement.",
+    "options": [
+      "Option A — see attached source page",
+      "Option B — see attached source page",
+      "Option C — see attached source page",
+      "Option D — see attached source page"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "General Physics",
+    "topic": "Physics — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Jan 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "Refer to the attached official source page for the keyed answer and solution.",
+    "imageUrl": "https://drive.google.com/uc?export=view&id=1PkPBRx6k2zMt9D_leY0N0Mbnw_w7_vj8"
+  },
+  {
+    "questionText": "it undergoes a displacement i-2j-k. What will be the value of b, if work done on the particle is zero.",
+    "options": [
+      "0",
+      "2",
+      "",
+      "2"
+    ],
+    "correctOptionIndex": 1,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "General Physics",
+    "topic": "Physics — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Jan 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "WD=F.S=2-2b-1=0 1 b= 2"
+  },
+  {
+    "questionText": "Given below are two statements. On is labelled as Assertion (A) and the other is labelled as Reason (R). Assertion (A): In Young’s double slit experiment, the fringes produced by red light are closer as compared to those produced by blue light. Reason (R):The fringe width is directly proportional to the wavelength of light. In the light of above statements,choose the correct answer from the options given below:",
+    "options": [
+      "Both (A) and (R) are true and (R) is the correct explanation of (A)",
+      "(A) is false but (R) is true.",
+      "Both (A) and (R) are true but (R) is NOT the correct explanation of (A).",
+      "(A) is true but (R) is false."
+    ],
+    "correctOptionIndex": 1,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "General Physics",
+    "topic": "Physics — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Jan 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "&R> d : βR>β"
+  },
+  {
+    "questionText": "A ball of mass 100 g is projected with velocity 20 m/s at 60° with horizontal. The decrease in kinetic energy of the ball during the motion from point of projection to highest point is :",
+    "options": [
+      "20 J",
+      "15 J",
+      "5 J",
+      "zero"
+    ],
+    "correctOptionIndex": 1,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "General Physics",
+    "topic": "Physics — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Jan 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "60° LLI mv 2 mv 8 △k =k,-k x0.1×400=15J 8 8"
+  },
+  {
+    "questionText": "A transparent film of refractive index, 2.0 is coated on a glass slab of refractive index, 1.45. What is the minimum thickness of transparent film to be coated for the maximum transmission of Green light of wavelength 550 nm. [Assume that the light is incident nearly perpendicular to the glass surface.]",
+    "options": [
+      "94.8 nm",
+      "68.7 nm",
+      "137.5 nm",
+      "275 nm"
+    ],
+    "correctOptionIndex": 2,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "General Physics",
+    "topic": "Physics — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Jan 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "μ= 1.45 For transmitted green light to be maxima,reflected green should be minima. △P =2μt =n 入 550 n^ 137.5 min 2×2 2uo 2μo ①"
+  },
+  {
+    "questionText": "The tube of length L is shown in the figure. The radius of cross section at the point (1) is 2 cm and at the point (2) is 1 cm,respectively. If the velocity of water entering at point (1) is 2 m/s,then velocity of water leaving the point (2) will be :",
+    "options": [
+      "4 m/s",
+      "2 m/s",
+      "8 m/s",
+      "6 m/s"
+    ],
+    "correctOptionIndex": 3,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "General Physics",
+    "topic": "Physics — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Jan 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "A,V=AV= 2π(2R)²=VπR² . V =8 m/s"
+  },
+  {
+    "questionText": "Given are statements for certain thermodynamic variables, (A) Internal energy, volume (V) and mass (M) are extensive variables. (B)Pressure (P), temperature (T) and density (p) are intensive variables. (C) Volume (V), temperature (T) and density (p) are intensive variables. (D) Mass (M), temperature (T) and internal energy are extensive variables. Choose the correct answer from the points given below:",
+    "options": [
+      "(D) and (A) only",
+      "(C) and (D) only",
+      "(A) and (B) only",
+      "(B) and (C) only"
+    ],
+    "correctOptionIndex": 2,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "General Physics",
+    "topic": "Physics — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Jan 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": ".Extensive variables depends on size or mass of system ex : internal energy, volume,mass"
+  },
+  {
+    "questionText": "A body of mass 100 g is moving in circular path of radius 2 m on vertical plane as shown in figure. The velocity of the body at point A is 10 m/s. The ratio of its kinetic energies at point B and C is : D (Take acceleration due to gravity as 10 m/s)",
+    "options": [
+      "2+v3",
+      "2+2 3 3+√3",
+      "32",
+      "2 2"
+    ],
+    "correctOptionIndex": 2,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "General Physics",
+    "topic": "Physics — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Jan 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "10m/s A R√3 mx100+0 mV² R +mg 2 2 100=V2+2gR V²=100-20(2-√3) V² = 60+20√3) m mV2 K.E, (60+20√3） 2 m(100) mV 2 100=V²=60 V²=40 K.E m(40) 3+√3 60+20√3 √3 K.E 40 2 SECTION-B"
+  },
+  {
+    "questionText": "A proton is moving undeflected in a region of crossed electric and magnetic fields at a constant speed of 2 × 10” ms\". When the electric field is switched off, the proton moves along a circular path of radius 2 cm.The magnitude of electric field is x × 10 N/C. the value of x is Take the mass of the proton = 1.6 x 10- kg.",
+    "options": [
+      "2",
+      "Numerical response — no MCQ option",
+      "Numerical response — no MCQ option",
+      "Numerical response — no MCQ option"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "General Physics",
+    "topic": "Physics — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Jan 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "For uniform speed V = B eB mV2 eE >E=mV² eR 1.6×10-27×4×1010 1.6×10-19×2×10-2 = 2 x10N/C."
+  },
+  {
+    "questionText": "Two long parallel wires X and Y, separated by a distance of 6 cm, carry currents of 5A and 4A, respectively, in opposite directions as shown in the figure.Magnitude of the resultant magnetic field at point P at a distance of4 cm from wire Y is x x 10°T. Take permeability of The value of x is free space as μ = 4π x 10 SI units. Y X 4cm 5 A 4A ←9→",
+    "options": [
+      "1",
+      "Numerical response — no MCQ option",
+      "Numerical response — no MCQ option",
+      "Numerical response — no MCQ option"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "General Physics",
+    "topic": "Physics — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Jan 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "4cm 5 A 4A ←6cm→ μ(5) μ4 B= 2πx.01 2π×0.04 100μo 4π =-100×10- =-1 × 10^ T"
+  },
+  {
+    "questionText": "A parallel plate capacitor of area A = 16 cm²and separation between the plates 10 cm,is charged by a DC current.Consider a hypothetical plane surface of area A。 = 3.2 cm² inside the capacitor and parallel to the plates.At an instant, the current through the circuit is 6A.At the same instant the mA. displacement current through A, is",
+    "options": [
+      "1200",
+      "Numerical response — no MCQ option",
+      "Numerical response — no MCQ option",
+      "Numerical response — no MCQ option"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "General Physics",
+    "topic": "Physics — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Jan 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "A 6 ×3.2 = I through small area = J× A’ 16 1.2A =1200 mA"
+  },
+  {
+    "questionText": "A tube of length 1m is filled completely with an ideal liquid of mass 2M, and closed at both ends. The tube is rotated uniformly in horizontal plane about one of its ends. If the force exerted by the liquid at the other end is F then angular velocity of F the tube is in SI unit. The value of α is VaM",
+    "options": [
+      "1",
+      "Numerical response — no MCQ option",
+      "Numerical response — no MCQ option",
+      "Numerical response — no MCQ option"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "General Physics",
+    "topic": "Physics — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Jan 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "=Mw² F =2Mo² M"
+  },
+  {
+    "questionText": "The net current flowing in the given circuit is A. 2.5Q 1μF 20 1Ω W w 60 4Ω 4Ω 3Ω",
+    "options": [
+      "1",
+      "Numerical response — no MCQ option",
+      "Numerical response — no MCQ option",
+      "Numerical response — no MCQ option"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "General Physics",
+    "topic": "Physics — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Jan 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "R CHEMISTRY SECTION-A"
+  },
+  {
+    "questionText": "Arrange the following compounds in increasing order of their dipole moment : HBr,HS, NF and CHCl;",
+    "options": [
+      "NF<HBr<HS<CHCl;",
+      "HBr<HS<NF<CHCl",
+      "HS<HBr<NF<CHCI",
+      "CHCl<NF<HBr<HS"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "General Chemistry",
+    "topic": "Chemistry — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Jan 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "Increasing order of Dipole moment NF；<HBr<HS<CHCl μ=0.24D 0.79D 0.95D 1.04D It is NCERT Data Based"
+  },
+  {
+    "questionText": "Identify the number of structure/s from the following which can be correlated to D-glyceraldehyde. CHO OHO CHO HO OHHO- HO HO HO HO HO HO HO HO HO HO OH HO CHO (D) (B) (C) (A)",
+    "options": [
+      "three",
+      "two",
+      "four",
+      "one"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "General Chemistry",
+    "topic": "Chemistry — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Jan 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "OHO OHO H- H- HO OH HO- H H FOH H FOH CHOH CH2OH (A) (B) OHO OHO H- HO H- HO H HO- HO H H- OH HO H CHOH CHOH (D) (C) InA,B,D OH groupinrighthand side then D-configurationis assigned"
+  },
+  {
+    "questionText": "The maximum covalency of a non-metallic group 15 element ′E' with weakest E-E bond is :",
+    "options": [
+      "5",
+      "3",
+      "6",
+      "4"
+    ],
+    "correctOptionIndex": 3,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "General Chemistry",
+    "topic": "Chemistry — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Jan 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "N-N<P-P:single(o)bond strength Due to L.P.-L.P. replusion and maximum possible covalency of nitrogen is 4."
+  },
+  {
+    "questionText": "Consider the given figure and choose the correct option: Activatedcomplex E TE2 Product Energy Reactant Reactioncoordinate→",
+    "options": [
+      "Activation energy of backward reaction is E and product is more stable than reactant. is",
+      "Activationenergyof forwardreaction E+Eand productis more stable than reactant.",
+      "Activation energy of forward reactionis E,+Eand product is less stable than reactant. 1energyofbothforwardand",
+      "Activation backward reaction isE,+Eand reactant is more stablethan product."
+    ],
+    "correctOptionIndex": 2,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "General Chemistry",
+    "topic": "Chemistry — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Jan 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "Activation energy of forwardreaction=E+E2 Energy of product>Energy of reactant Stability Reactant>Product"
+  },
+  {
+    "questionText": "When sec-butylcyclohexane reactswithbrominein the presence of sunlight, the major product is : (2) Br Br Br Br (4) (3)",
+    "options": [
+      "Option A — see attached source page",
+      "Option B — see attached source page",
+      "Option C — see attached source page",
+      "Option D — see attached source page"
+    ],
+    "correctOptionIndex": 3,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "General Chemistry",
+    "topic": "Chemistry — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Jan 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "Formationofmorestable freeradicalintermediate",
+    "imageUrl": "https://drive.google.com/uc?export=view&id=1HEvb2UuWcnEawD1s2dPxFPO4io0OVlgd"
+  },
+  {
+    "questionText": "which does The species not undergo disproportionationreaction is:",
+    "options": [
+      "CIO2",
+      "CIO",
+      "CIO",
+      "CIO"
+    ],
+    "correctOptionIndex": 1,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "General Chemistry",
+    "topic": "Chemistry — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Jan 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "Official answer: 2."
+  },
+  {
+    "questionText": "Match the Compounds (List-I) withthe appropriate Catalyst/Reagents (List-Il) for their reductioninto corresponding amines. List-II List-I (Catalyst/Reagents) (Compounds) NaOH (aqueous) (A) (I = R-C-NH2 (B) NO2 H/Ni (I) LiAIH,HO (I) R-C=N (C) (IV) Sn, HCI (D) 0 Choose the correct answer from the options given below:",
+    "options": [
+      "(A)-(II), (B)-(II), (C)-(IV), (D)-(I)",
+      "(A)-(II), (B)-(IV), (C)-(III), (D)-(I)",
+      "(A)-(II), (B)-(I), (C)-(III), (D)-(IV)",
+      "(A)-(III), (B)-(IV), (C)-(II), (D)-(I)"
+    ],
+    "correctOptionIndex": 3,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "General Chemistry",
+    "topic": "Chemistry — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Jan 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "(A)R-C-NH2 HO (B) NO NH2 (C) R-C=NH/Ni→R -CH,NH, ONa* Aq.NaOHRNH D ONa* D (i) Mg, dry ether"
+  },
+  {
+    "questionText": "RBr (i)HO 2-Methylbutane nnumber of RBr producing The maximum 2-methylbutane by above sequence of reactions is (Consider the structural isomers only)",
+    "options": [
+      "5",
+      "4",
+      "3",
+      "1"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "General Chemistry",
+    "topic": "Chemistry — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Jan 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "Total number of possible structures of RBr= 4"
+  },
+  {
+    "questionText": "Match List-I with List-II. List-I List-II (Thermodynamic (Partial Derivatives) Quantity) (A) (1 () -S (B) (II) H (C) Cv (II) () V (D) (IV) () Choose the correct answer from the options given below:",
+    "options": [
+      "(A)-(II), (B)-(I), (C)-(II), (D)-(IV)",
+      "(A)-(II), (B)-(I), (C)-(IV), (D)-(II)",
+      "(A)-(I), (B)-(II), (C)-(IV), (D)-(III)",
+      "(A)-(II), (B)-(II), (C)-(D), (D)-(IV)"
+    ],
+    "correctOptionIndex": 1,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "General Chemistry",
+    "topic": "Chemistry — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Jan 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "(A) dG=VdP-SdT Constant pressure dG =-SdT (B)dH=(dq）p=nCpdT (C)dG=VdP-SdT At constant temperature dG =VdP (D) dU = nCvdT =(q)v"
+  },
+  {
+    "questionText": "The correct order of the following complexes in terms of their crystal field stabilization energies is:",
+    "options": [
+      "[Co(NH)]²+<[Co(NH)]²<[Co（en);]+<[Co(NH)]",
+      "[Co(NH;)]²<[Co(NH)]²<[Co(NH;)]+<[Co(en);]²",
+      "[Co(NH;)]²<[Co(NH)]²<[Co(NH;)]²<[Co（en）)]²",
+      "[Co（en)]²<[Co(NH;)]²<[Co(NH)]²<[Co(NH;)]²"
+    ],
+    "correctOptionIndex": 1,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "General Chemistry",
+    "topic": "Chemistry — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Jan 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "Order ofCFSE [Co(NH)]²<[Co(NH;)]²<[Co(NH)]²<[Co（en)]3 On increasing ChargeT strength CFSE↑ of ligand CFSE↑ SFL :NH;< en"
+  },
+  {
+    "questionText": "Density of 3 M NaCl solution is 1.25 g/mL.The molality of the solution is :",
+    "options": [
+      "1.79 m",
+      "2 m",
+      "2.79 m",
+      "3 m"
+    ],
+    "correctOptionIndex": 3,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "General Chemistry",
+    "topic": "Chemistry — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Jan 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "3M NaCl, dsol = 1.25 gm/mol M×1000 Molality= 1000d-MxMw 3000 =2.79 1250-175.5"
+  },
+  {
+    "questionText": "The molar solubility(s) of zirconium phosphate with molecular formula (Zr4+)s (PO² )。 is given by relation : K K",
+    "options": [
+      "",
+      "6912 5348",
+      "",
+      "8435 9612"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "General Chemistry",
+    "topic": "Chemistry — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Jan 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "Zr:(PO4)4(s) 3Zr*(aq) + 4PO4-²(aq) 3s 4s Ksp = (3s)² (4s)t = 6912 s? 1/7 K sp 6912"
+  },
+  {
+    "questionText": "The most stable carbocation from the following is : CH2 CH2 1) MeO OMe (3) CH H3C",
+    "options": [
+      "Option A — see attached source page",
+      "Option B — see attached source page",
+      "Option C — see attached source page",
+      "Option D — see attached source page"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "General Chemistry",
+    "topic": "Chemistry — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Jan 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "HC Meo +H OCH3 +M -I Due to+Meffect of-OMe atparaposition CH2 Willbemost stable among these CHO",
+    "imageUrl": "https://drive.google.com/uc?export=view&id=1OMgyxqdG2c3nCZyOG_bQ7KG-YnjO5iVR"
+  },
+  {
+    "questionText": "Givenbelow are twostatements: Statement(1):Anelementinthe extremeleftof theperiodictableforms acidicoxides. Statement(Il):Acid isformed during thereaction betweenwaterandoxideofareactiveelement present in the extreme right of the periodic table. Inthelightof the abovestatements,choose the correct answerfromthe optionsgivenbelow:",
+    "options": [
+      "Statement-IisfalsebutStatement-IIis true.",
+      "BothStatement-IandStatement-IIarefalse.",
+      "Statement-IistruebutStatement-IIisfalse.",
+      "BothStatement-IandStatement-IIaretrue."
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "General Chemistry",
+    "topic": "Chemistry — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Jan 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "Statement-I : False but Statement-II is true. On moving left to right in periodic table non- metallic characterincreases andweknow that non- metal oxides are acidc in nature. Non metallic character ↑ Acidic strength of oxide↑"
+  },
+  {
+    "questionText": "Givenbelowaretwostatements: Statement (I):A spectral linewill be observed for a 2px→2pytransition. Statement (ll):2px and 2py are degenerate orbitals. Inthelight of the above statements,choose the correct answer from the options given below:",
+    "options": [
+      "BothStatement-IandStatement-IIaretrue.",
+      "BothStatement-IandStatement-II arefalse.",
+      "Statement-Iis truebutStatement-IIisfalse.",
+      "Statement-IisfalsebutStatement-IIistrue."
+    ],
+    "correctOptionIndex": 3,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "General Chemistry",
+    "topic": "Chemistry — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Jan 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "No spectral line will be observed for a 2px → 2py transition because 2px and 2py orbitals are degenerate orbitals."
+  },
+  {
+    "questionText": "Given below are two statemht Statement (I) : Nitrogen, sulphur, halogen and phosphorus present in an organic compound are detected by Lassaigne's Test. Statement (Il) :The elements present in the compound are converted from covalent form into ionic form by fusing the compound with Magnesium in Lassaigne's test. In the light of the above statements, choose the correct answer from the options given below:",
+    "options": [
+      "Both Statement I andStatement II are true",
+      "Both Statement I and Statement II are false",
+      "Statement Iis true but Statement II is false",
+      "Statement Iis false but Statement IIis true"
+    ],
+    "correctOptionIndex": 2,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "General Chemistry",
+    "topic": "Chemistry — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Jan 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "The elements present in the compound are converted from covalent form into ionic form by fusing the compound with sodium in Lassigne’s test"
+  },
+  {
+    "questionText": "Identify the homoleptic complex(es)that is/are low spin. (A) [Fe(CN)sNO]² (B) [CoF&]3 (D) [Co(NH;)] (C) [Fe(CN)] (E) [Cr(HO)]+ Choose the correct answer from the options given below:",
+    "options": [
+      "(B) and (E) only",
+      "(A) and (C) only",
+      "(C) and (D) only",
+      "(C)only"
+    ],
+    "correctOptionIndex": 2,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "General Chemistry",
+    "topic": "Chemistry — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Jan 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "(A） [Fe(CN)sNO]² → Heteroleptic, Fe*, 3d’, t2geg, d’sp²,Low spin (3d series + SFL) (B）[CoF。]” → Homoleptic, sp²d²,High spin, Co+3, 3d° (3d series + WFL) (C) [Fe(CN)] → Homoleptic Fe*2, 3d, d’sp², t2g eg Low spin (3d series + SFL) (D）[Co(NHs)]”→Homoleptic,Co* 3d,d’sp², t2g eg, Low spin (3d series + SFL) (E)[Cr(HO)]*² →Homoleptic Cr23d,d’sp²，,High spin t2geg (3d series + WFL) (i) CrOCl, CS2"
+  },
+  {
+    "questionText": ">Filter-→Residue(A) (i) H;0* Toluene (i) NaHSO (excess) Residue (A)+HCl (dil.)→Compound (B) Structure of residue (A)and compound (B) Formed respectively is : [v] [B] H~C HO",
+    "options": [
+      "CH(OCrOHCl2)2",
+      "OHO",
+      "日 HO",
+      "SONa"
+    ],
+    "correctOptionIndex": 3,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "General Chemistry",
+    "topic": "Chemistry — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Jan 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "NaHSO; HO OHO SONa dil.HCl (Residue) (B) (A)"
+  },
+  {
+    "questionText": "Given below are two statements : Statement (I):Corrosion is an electrochemical phenomenon in which pure metal acts as an anode and impure metal as a cathode. Statement (Il) : The rate of corrosion is more in alkaline medium than in acidic medium. In the light of the above statements, choose the correct answer from the options given below:",
+    "options": [
+      "Both Statement Iand Statement II are false",
+      "Statement Iis false but Statement II is true",
+      "Both Statement I and Statement II are true",
+      "Statement Iis true but Statement I is false"
+    ],
+    "correctOptionIndex": 3,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "General Chemistry",
+    "topic": "Chemistry — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Jan 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "Statement I: Corrosion isan example of electrochemical phenomenon In which pure metal act as anode and impure metal (rusted metal) act as cathode. StatementII: Corrosion is more favourablein acid medium than alkaline so rate of corrosion is high is acid medium then alkaline."
+  },
+  {
+    "questionText": "The alkane from below having two secondary hydrogens is :",
+    "options": [
+      "4-Ethyl-3,4-dimethyloctane",
+      "2,2,4,4-Tetramethylhexane",
+      "2,2,3,3-Tetramethylpentane",
+      "2,2,4,5-Tetramethylheptane"
+    ],
+    "correctOptionIndex": 2,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "General Chemistry",
+    "topic": "Chemistry — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Jan 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "Alkane Ho7 10 2 SECTION-B"
+  },
+  {
+    "questionText": "The compound with molecular formula CoH6, which gives only one monobromo derivative and takes up four moles of hydrogen per mole for complete hydrogenation has πelectrons.",
+    "options": [
+      "8",
+      "Numerical response — no MCQ option",
+      "Numerical response — no MCQ option",
+      "Numerical response — no MCQ option"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "General Chemistry",
+    "topic": "Chemistry — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Jan 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "Br derivatives No.ofπe=8 CH CH-Br Monobromo derivatives CH CH2 CH N.ofπe²=6"
+  },
+  {
+    "questionText": "Niobium (Nb) and ruthenium (Ru) have “x” and \"y” number of electrons in their respective 4d orbitals.The value of x+y is",
+    "options": [
+      "11",
+      "Numerical response — no MCQ option",
+      "Numerical response — no MCQ option",
+      "Numerical response — no MCQ option"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "General Chemistry",
+    "topic": "Chemistry — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Jan 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "Z= 41 →Nb (Niobium) : [Kr]36 4d* 5sl Number of electron in 4d =4 =x Z = 44 → Ru (Ruthenium) [Kr]3s 4d² 5s Number of electron in 4d=7=y x+y=11 The complex of Nit ion and dimethyl glyoxime"
+  },
+  {
+    "questionText": "number of Hydrogen (H) atoms. contains",
+    "options": [
+      "14",
+      "Numerical response — no MCQ option",
+      "Numerical response — no MCQ option",
+      "Numerical response — no MCQ option"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "General Chemistry",
+    "topic": "Chemistry — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Jan 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "[Ni(dmg)2] O-H- Q CH, CH O H-O Number of H-atom = 14"
+  },
+  {
+    "questionText": "Consider the following cases of standard enthalpy of reaction (△H in kJ mol-t) 7 C,H(g)+O(g)→2CO(g)+3H,O(()△H²=-1550 2 C(graphite)+O2(g)→CO(g)△H2 =-393.5 O2(g)→H,O(C)△H²=-286 H(g)+ kJ mol- The magnitude of AH cHc(e) is (Nearest integer).",
+    "options": [
+      "95",
+      "Numerical response — no MCQ option",
+      "Numerical response — no MCQ option",
+      "Numerical response — no MCQ option"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "General Chemistry",
+    "topic": "Chemistry — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Jan 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "2C(crphi) +3H(g)→>CH(g △H =? 7 O2（g）→2CO（g）+3HO（) CH(g)+ 2 H =-1550 C(gnaphie)+O2(g)→CO2(g)△H=-393.5 O2（g)→HO()△H=-286 H(g)+ H=2△H +3△H △H = 95 kJ/mole."
+  },
+  {
+    "questionText": "20 mL of 2 M NaOH solution is added to 400 mL of 0.5 M NaOH",
+    "options": [
+      "57",
+      "Numerical response — no MCQ option",
+      "Numerical response — no MCQ option",
+      "Numerical response — no MCQ option"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "General Chemistry",
+    "topic": "Chemistry — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Jan 22 Shift 2",
+    "difficulty": "Medium",
+    "explanation": "The final concentration × 10-² M. (Nearest of the solution is integer). Ans. (57) M,V, + M,V2 Sol. M V, + V 2×20+0.5×400 = 0.571 M 420 = 57.1 × 10-² M = 57"
+  }
+]

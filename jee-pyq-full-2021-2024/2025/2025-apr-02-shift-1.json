@@ -1,0 +1,1360 @@
+[
+  {
+    "questionText": "The largest neN such that 3” divides 50! is:",
+    "options": [
+      "21",
+      "22",
+      "20",
+      "23"
+    ],
+    "correctOptionIndex": 1,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "General Mathematics",
+    "topic": "Mathematics — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Apr 2 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "23B.5 50 50 B ][][] 3 =16 + 5 + 1 =2 Maximum value ofn is 22"
+  },
+  {
+    "questionText": "Let one focus of the hyperbola H: be a (√i0,o） and the corresponding directrix be 9 Ifeandlrespectivelyarethe X= √10 eccentricity and the length of the latus rectum of H, then 9 (e²+ 1) is equal to:",
+    "options": [
+      "14",
+      "15",
+      "16",
+      "12"
+    ],
+    "correctOptionIndex": 2,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "General Mathematics",
+    "topic": "Mathematics — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Apr 2 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "ae=√10 and 10 √1o =a²=9 ande 3 (ae)²=a²+b² Now 10=9+b²=b²=1 2b2 21) 3 a 9(e²+) 10 = 10 + 6 = 16 TESTPAPERWTHSOLUTION"
+  },
+  {
+    "questionText": "The number of sequences of ten terms,whose terms are either 0or1or 2,that contain exactly five 1s and exactly three 2s,is equal to",
+    "options": [
+      "360",
+      "45",
+      "2520",
+      "1820"
+    ],
+    "correctOptionIndex": 2,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "General Mathematics",
+    "topic": "Mathematics — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Apr 2 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "1111122200 10! =2520 No.of sequences= 5!3!2! Note : Sequence can start with 0."
+  },
+  {
+    "questionText": "Letf:R→R be a twice differentiablefunction such that（sinx cosy)(f(2x+2y)-f(2x-2y))=（cosx siny)(f(2x+2y)+f(2x-2y)),for all x,y ∈ R. 5π ，then the value of24f If f(0)= is:",
+    "options": [
+      "2",
+      "3",
+      "3",
+      "2"
+    ],
+    "correctOptionIndex": 1,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "General Mathematics",
+    "topic": "Mathematics — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Apr 2 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "(sinx cosy) (f(2x+2y)-f(2x-2y))=(cosx siny) （f(2x+2y)+f(2x-2y)) f(2x+2y)(sin(x-y))=f(2x -2y)sin(x+y) f(2x+2y）_f(2x-2y) sin(x + y) sin(x-y) Put 2x + 2y =m,2x -2y =n f(m) f(n) =K m n sin sin 2 2 m >f(m)=K sin X .f(x) =K sin K f(x) coS 7 K Put x=0; >K=1 2 2 X f’(x) coS 2 2 f\"(x) sin 4 2 24 8 Let A"
+  },
+  {
+    "questionText": "α>0,such that det(A)=0 and α+β =1. If I denotes 2× 2 identity matrix, then the matrix (1 + A)²is: 4 [257 64 [1-",
+    "options": [
+      "",
+      "127 514 -1 6 1025 -255 511 ] 766",
+      "",
+      "2024 -1024 1530-509"
+    ],
+    "correctOptionIndex": 3,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "General Mathematics",
+    "topic": "Mathematics — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Apr 2 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "|A|=0 αβ+6=0 9-=go α +β = 1 α=3,β=-2 3 -1 6 2 A²=A A =A²=A²=A²=A (I + A) =I+C，A²+C,A++CA =I+A（C+C,+..+²C) = I + A(2* 1) 0 [765 -255 1530-510 -255 766 1530-509 The term independent of x in the expansion of"
+  },
+  {
+    "questionText": "10 (x +1) (x +1) ,x> 1 is:",
+    "options": [
+      "150",
+      "210",
+      "120",
+      "240"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "General Mathematics",
+    "topic": "Mathematics — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Apr 2 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "x²+1x 10r T = 0C,(x)3 (-1)(x)²2 10-r 3 2 (20-2r)-3r=0 r = 4 C(-1)²=210"
+  },
+  {
+    "questionText": "If 0∈[2π, 2nπ], then the number of solutions of 2√2cos²0+(2-√6)cos0-√3=0, is equal to:",
+    "options": [
+      "12",
+      "6",
+      "10",
+      "8"
+    ],
+    "correctOptionIndex": 2,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "General Mathematics",
+    "topic": "Mathematics — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Apr 2 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "2√2cos²0+2cos0-√6cos0-√3=0 (2cos0-√3)(√2cos0+1)=0 -1 cos0= 2√ Number of solution=8"
+  },
+  {
+    "questionText": "beinanA.P.suchthat Let a, a, 12 72 a,a ≠0.If ≥ak =0, then n is: a2k-1 5 k=1 k=1",
+    "options": [
+      "11",
+      "10",
+      "18",
+      "17"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "General Mathematics",
+    "topic": "Mathematics — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Apr 2 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "72 a,+a+a+ fa a 5 12 72 [2a+11×2d]= 5 72 12a+132d= a 5 132a+132×5d=0 a=-5d n (2a+(n-1)d)=0=-10d+nd-d=0 2 n=11"
+  },
+  {
+    "questionText": "If the function f(x)=2x²-9ax²+ 12a²x+ 1, where a>0,attains its local maximum and local minimum values at p and q,respectively,such that p²=q,then f(3) is equal to:",
+    "options": [
+      "55",
+      "10",
+      "23",
+      "37"
+    ],
+    "correctOptionIndex": 3,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "General Mathematics",
+    "topic": "Mathematics — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Apr 2 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "f(x)=6(x²-3ax+ 2a) roots are a,2a p²=q →a²=2a a=2 f(x)=2x²-18x²+48x+1 f(3)= 37"
+  },
+  {
+    "questionText": "Let z be a complex number such that zl=1. If 2+k²z = kz, k e R, then the maximum distance k+z ofk+ik²from the circle|z-(1 +2i)|=1 is:",
+    "options": [
+      "√5+1",
+      "2",
+      "√3+1",
+      "3"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "General Mathematics",
+    "topic": "Mathematics — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Apr 2 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "k+z |zl²k= 2 k=2 point p(2, 4); center (1, 2) distancefrom circle (x - 1)²+(y- 2)²= 1 is max. if(OP+r)=√1+4+1=√5+1"
+  },
+  {
+    "questionText": "Ifais nonzerovector such that itsprojections on the vectors 2i-j+2k,i+2j-2k and k are equal, then a unit vector along a is: （-7i+9j-5k (1) (-7i+9];+5k (2) 5( √155 (7i+9j+5k) (3) (4 Vis5(7i+9-5k) √155",
+    "options": [
+      "Option A — see attached source page",
+      "Option B — see attached source page",
+      "Option C — see attached source page",
+      "Option D — see attached source page"
+    ],
+    "correctOptionIndex": 2,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "General Mathematics",
+    "topic": "Mathematics — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Apr 2 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "Let a=a,i+a2j+a,k a²+a²+a²=1 Letb=2i-j+2k,=i-2j-2k d=k a.b p' a.c [b] |cl [d] 3 3 By solving 9 7 5 √155 √155 √155 Let Abe the setof all functionsf:Z→Zand Rbe",
+    "imageUrl": "https://drive.google.com/uc?export=view&id=1DSw_a9hA_a3hE29ZBvhAI49eUoFS0Klb"
+  },
+  {
+    "questionText": "a relation on A such that R = {(f, g) : f(0) = g(1) andf(1)=g(O)}.Then R is:",
+    "options": [
+      "Symmetric and transitive but not reflective",
+      "Symmetricbut neitherreflectivenor transitive",
+      "Reflexivebut neither symmetric nor transitive",
+      "Transitive but neither reflexive nor symmetric"
+    ],
+    "correctOptionIndex": 1,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "General Mathematics",
+    "topic": "Mathematics — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Apr 2 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "R={(f,g):f(0)=g(1)andf(1)=g(0)} Reflexive:(f, f) ∈ R =f(0)=f(1) and f(1)=f(0)→ must hold →but thisis not truefor all function sonotreflexive Symmetric:If(f,g)∈R=（g，f)∈R Now,g(0)=f(1) and g(1)=f(0)→true .symmetric Transitive :If(f, g) ∈ R and (g,h) ∈ R = (f, h) ∈ R Now (f,g)∈R=f(0)=g(1)and f(1)=g(0) (g,h) ∈ R=g(0)=h(1) and g(1)=h(0) For (f, h) ∈ R we need f(0) = h(1) and f(1) = h(0) Now f(0)=g(1)=h(0) and f(1)=g(0)=h(1) Hence not transitive x²sinαx+(y-1)ex2"
+  },
+  {
+    "questionText": "For α, β, , ∈ R, if lim 3 x→0 sin 2x βx then β + - α is equal to:",
+    "options": [
+      "7",
+      "4",
+      "-1",
+      "6"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "General Mathematics",
+    "topic": "Mathematics — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Apr 2 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "x→10 8x3 2x xg- 6 （y-1）+（y-1）x²+αx X-→0 4 3 -3α Y-1,β=2. = +3 0=-4 4 β+-α=7"
+  },
+  {
+    "questionText": "If the system of linear equations 3x + y + βz = 3 2x+αy-z=-3 x + 2y + z = 4 has infinitely many solutions,then the value of 22β-9o is :",
+    "options": [
+      "31",
+      "49",
+      "37",
+      "43"
+    ],
+    "correctOptionIndex": 1,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "General Mathematics",
+    "topic": "Mathematics — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Apr 2 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "△= 2 1 2 3α.+4β-αβ+3=0 1 3 3 =0 2 -3 △ a. 2 4 9α. + 19 = 0 19 6 9 22β-9α=31"
+  },
+  {
+    "questionText": "Let P=α+β”,n ∈ N.If P。=123,P。=76, P=47 and P,=1,then the quadratic equation 1 1 havingroots and 一 is : 一 β a.",
+    "options": [
+      "x²-x+1=0",
+      "x²+x-1=0",
+      "x²-x-1=0",
+      "x²+x+ 1 = 0"
+    ],
+    "correctOptionIndex": 1,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "General Mathematics",
+    "topic": "Mathematics — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Apr 2 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "α+β=123 α +β = 1 α+β= 76 α+β²= 47 P = P, + P x²= x + 1 = x²-x-1 = 0 α +β= 1, αβ =-1 1 1 α+β αβ β If S and S'are the foci of the ellipse"
+  },
+  {
+    "questionText": "18 and P be a point on the ellipse, then min(SP.S'P) + max(SP.S'P) is equal to :",
+    "options": [
+      "3(1+2)",
+      "3(6+√2)",
+      "9",
+      "27"
+    ],
+    "correctOptionIndex": 3,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "General Mathematics",
+    "topic": "Mathematics — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Apr 2 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "(0, 3) P(3√2cos0,3sin0) (3√2,0) x=6 PS+PS'=2x3√2 b²=a²（1-e²)= 9=18(1-e²) e 2 3√2 a Directrix 1 C √2 PS-PS' 18cos²0-36 (PS·PS)m=18;(PS·PS)= 9 sum=27"
+  },
+  {
+    "questionText": "Let the vertices Q and R of the triangle PQR lie on X +3 Z + 4 y-1 the line QR=5andthe 3 5 2 coordinates of the point Pbe（0,2,3）.If the area of 三 the triangle PQRis then: n",
+    "options": [
+      "m-5√21n=0",
+      "2m-5√21n=0",
+      "5m-2√21n=0",
+      "5m-21√2n=0"
+    ],
+    "correctOptionIndex": 1,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "General Mathematics",
+    "topic": "Mathematics — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Apr 2 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "P(0,2,3) R M QR=5 M(5-3,2+1,3-4) Drs ofPM5-3,2-1,3-7 Drs ofline L=5,2,3 PM ⊥ L (5-3)5+(2-1)2 +(3-7)3 =0 ≥=1 M(2, 3, 1) PM=√4+1+16=√21 1 x5x√21=m Area 2 2m-5√21n=0"
+  },
+  {
+    "questionText": "Let ABCD be a tetrahedron such that the edges AB,AC and AD are mutually perpendicular.Let the areas of the triangles ABC,ACD and ADB be 5,6 and 7 square units respectively. Then the area (in square units) of the △BCD is equal to :",
+    "options": [
+      "√340",
+      "12",
+      "√110",
+      "7√3"
+    ],
+    "correctOptionIndex": 2,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "General Mathematics",
+    "topic": "Mathematics — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Apr 2 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "Ar(△BCD) √(Ar(△ABC))² +(Ar(ACD))² +(Ar(△ADB)² =√5²+6²+ 7² √110"
+  },
+  {
+    "questionText": "Let a ∈R and A be a matrix of order 3x3such that 1 1 a 1 0,where Iis the det(A)=4 and A+I=2 2 1 a identity matrix oforder3x3. If det ((a + 1)adj(a-1)A)is 2\"3\"，m,n e {0,1,2....20}, then m + n is equal to :",
+    "options": [
+      "14",
+      "17",
+      "15",
+      "16"
+    ],
+    "correctOptionIndex": 3,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "General Mathematics",
+    "topic": "Mathematics — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Apr 2 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "2 2 a a [A|=-4 =2-2a=-4=→a=3 [(a + 1) adj (a- 1)A|=|4 adj 3A] = 4°ladj 3A] = 4² × |3A|'= 64|3A|² = 64 × (3²)² [A|² =2°×3×16 2\"×3²=2×36 m=10,n=6 =m +n=16"
+  },
+  {
+    "questionText": "Let the focal chord PQ of the parabola y²=4x make an angle of 60° with the positive x-axis, where P lies in the first quadrant.If the circle, whose one diameter is PS,S being the focus of the parabola, touches the y-axis at the point (O, α), then 5α² is equal to :",
+    "options": [
+      "15",
+      "25",
+      "30",
+      "20"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "General Mathematics",
+    "topic": "Mathematics — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Apr 2 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "P(²,2t) 60° S (1, 0) tan 60° = 2t-0 =√3=t=√3 t²-1 .P(3,2√3) Circle: （x-1)（x-3)+（y-0)（y-2√3)=0 at x =0 3+y²-2√3y=0 >y=√3=α 5α²=15 SECTION-B"
+  },
+  {
+    "questionText": "Let []denote the greatest integer function.If dx =α-log。2,then α²is equal to",
+    "options": [
+      "8",
+      "Numerical response — no MCQ option",
+      "Numerical response — no MCQ option",
+      "Numerical response — no MCQ option"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "General Mathematics",
+    "topic": "Mathematics — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Apr 2 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "f(x)= et-1 f(x)=2 f(x)=1 1 2 X =1 x=1-fn2 f(0) = e'= 2.71 f(e)= e'-² e(0,1) 2dx+{1dx+0dx I= =2(1-(n2-0)+1(1-1+(n2)+0 α-n2=2-n2 α=2 α²=8"
+  },
+  {
+    "questionText": "Let f:R→R be a thrice differentiable odd function satisfying f(x)≥0,f(x)=f(x),f(0)=0,f(0)=3.Then9f(log,3) is equal to",
+    "options": [
+      "36",
+      "Numerical response — no MCQ option",
+      "Numerical response — no MCQ option",
+      "Numerical response — no MCQ option"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "General Mathematics",
+    "topic": "Mathematics — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Apr 2 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "f\"(x)=f(x) f'（x).f\"(x)=f'（x)·f(x) (f(x)² (f'(x))² + C 2 2 (f（x))²=(f(x))²+C →C'=9 f(0)=0,f′(0)=3 (f（x))²=（f(x))²+9 f(x)=√(f(x))²+9 f(x)≥0 ²+9=x+C f(0)=0=C=(n3 →y+√y²+9=3ex atx=n3;y=4 9f（(n3)=36"
+  },
+  {
+    "questionText": "If the area of the region （x,y):|4-x²≤y≤x²,y≤4,x≥0） 80√2 is ，α,β ∈ N, then α.+β is equal to C.",
+    "options": [
+      "22",
+      "Numerical response — no MCQ option",
+      "Numerical response — no MCQ option",
+      "Numerical response — no MCQ option"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "General Mathematics",
+    "topic": "Mathematics — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Apr 2 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "V2 A={√4+ydy-{√4-ydy-{√ydy (4+ y)² (4-y)² 3 3 80√2 40√2 -16= -16 3 3 α=6,β=16 α. +β=22"
+  },
+  {
+    "questionText": "Three distinct numbers are selected randomly from the set{1,2,3....,40}. If the probability， that the m selected numbers are in an increasing G.P.is n gcd（m,n)= 1, then m + n is equal to",
+    "options": [
+      "4949",
+      "Numerical response — no MCQ option",
+      "Numerical response — no MCQ option",
+      "Numerical response — no MCQ option"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "General Mathematics",
+    "topic": "Mathematics — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Apr 2 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "1≤a<ar<ar²≤40 (If r ∈ N) Ifr=2 1 ≤a<2a<4a≤40 a ∈{1.,10} (10 GP) Ifr= 3 1 ≤a<3a<9a≤40 a ∈ {1,2,3,4} (4 GP) Ifr = 4 1≤a<4a<16a≤40 a ∈ {1,2} (2 GP) Ifr= 5 1≤a<5a<25a≤40 a∈ {1} (1 GP) Ifr= 6 1≤a<6a<36a≤40 (1 GP) a∈ {1} 18 6 as per NTA for r ∈ N 9880 4940 m + n = 4949 Ifr N (also possible) 3 2 9a (4,6,9) (8,12,18) 4GP (12,18,27) (16,24,36) 25a a=4k 2 4 ..(1) GP (4,10,25) 16a →a=9k 9 (9,12,16),(18,24,32).(2) GP 25a ar a=9k 9 ..(1)GP (9,15, 25) 25a ar? a=16k 16 ...(1) GP (16, 20, 25) 6 36a ar? a=25k 5 25 (25,30,36) ..(1) GP Total=18+10=28 7 28 28 P 40C 2470 9880 m + n =2477"
+  },
+  {
+    "questionText": "The absolute difference between the squares of the radiiof the two circlespassing throughthe point (-9,4) and touching thelines x+y=3 and x-y=3, is equal to",
+    "options": [
+      "768",
+      "Numerical response — no MCQ option",
+      "Numerical response — no MCQ option",
+      "Numerical response — no MCQ option"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Mathematics",
+    "chapter": "General Mathematics",
+    "topic": "Mathematics — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Apr 2 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "Centre (a, 0) a-0-3 √2 circle(x-a)²+） passes through (-9,4) 2(a²+18a+81+16)=(a²-6a+9) a²+42a+185=0 (a+37)(a+5)=0 →a=-37，-5 -37-3 20√2 √2 -5-3 4√2 |²-r²|=|800-32|=768 PHYSICS SECTION-A 26.A light wave is propagating with plane wave fronts of the type x + y + z = constant. The angle made by the direction of wave propagation with the x-axis is : (1) cos (2)co-() (3) 06() (4) 0-~) Ans. (1) Sol.Thedirectionof propagation of light is perpendicular to the wave front and is symmetric about x, y and z axis. Angle made by the light with x,y &z axis is same. cosα =cosβ=cosy（α,β&y are angle made by light with x, y & z axis respectively) Also cos²α+cos²β +cos²=1[Sum of direction cosines] a=cos √3"
+  },
+  {
+    "questionText": "Image-backed official JEE Main 2025 question 26 — refer to the attached source page for the complete statement.",
+    "options": [
+      "Option A — see attached source page",
+      "Option B — see attached source page",
+      "Option C — see attached source page",
+      "Option D — see attached source page"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "General Physics",
+    "topic": "Physics — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Apr 2 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "Refer to the attached official source page for the keyed answer and solution.",
+    "imageUrl": "https://drive.google.com/uc?export=view&id=1LyXN9QGEtiFA3yPNn0_2FqG9pIvHH1r6"
+  },
+  {
+    "questionText": "Theequationfor realgas isgiven by b)=RT，where P,V，T and R are the pressure, volume, temperature and gas constant, respectively.The dimension of abis equivalent to that of:",
+    "options": [
+      "Planck's constant",
+      "Compressibility",
+      "Strain",
+      "Energy density"
+    ],
+    "correctOptionIndex": 3,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "General Physics",
+    "topic": "Physics — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Apr 2 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "[a]=[P][V²]=ML-T²L²=ML²T² [b]=[V]=L² [ab²]=ML’T²L=ML-T² Dimension of energy density. TESTPAPERWTHSOLUTION"
+  },
+  {
+    "questionText": "A cord of negligible mass is wound around the rim of a wheel supported by spokes with negligible mass. The mass of wheel is 10 kg and radius is 10 cm and it can freely rotate without any friction.Initially the wheel is at rest. If a steady pull of 20 N is applied on the cord, the angular velocity of the wheel, after the cord is unwound by 1 m,would be : F = 20 N",
+    "options": [
+      "20 rad/s",
+      "30 rad/s",
+      "10 rad/s",
+      "0 rad/s"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "General Physics",
+    "topic": "Physics — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Apr 2 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "W=20x1=20J △KE=20J= 2 I=MR²=10x0.1²=0.1 kgm² x0.1×∞² 20 = 一 2 →=20rad/sec"
+  },
+  {
+    "questionText": "A slanted object AB is placedon one side of convex lens as shown in the diagram. The image is formed on the opposite side. Angle made by the image with principal axis is : 1cm -B ---30cmr- f=20cm",
+    "options": [
+      "-45°",
+      "2",
+      "+450",
+      "α"
+    ],
+    "correctOptionIndex": 1,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "General Physics",
+    "topic": "Physics — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Apr 2 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "cm B f=20cm Location ofimage ofA:- v=60cm 30 20 60 U m=2 Since size ofobjectis smallwrt thelocation hence =|x=p←npu=p h,=mh,=h（dy)=2 ×2=4 cm Angle made with principle axis =45°"
+  },
+  {
+    "questionText": "Consider two infinitely large plane parallel conducting plates as shown below.The plates are uniformlychargedwith a surfacecharge density +o and -2o.The force experienced by a point charge +q placed at the mid point between two plates will be : d/2 d/2 b+ +a -2o 3oq bo",
+    "options": [
+      "",
+      "4E 2Eo 3oq bo",
+      "",
+      "4 Eo 2Eo"
+    ],
+    "correctOptionIndex": 1,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "General Physics",
+    "topic": "Physics — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Apr 2 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "d/2 d/2 b Final charge distribution will be Plate 1 Plate 2 3o -3o 2 2 2 2 3o b 2E0"
+  },
+  {
+    "questionText": "A river is flowing from west to cast direction with speed of 9 km h'. If a boat capable of moving at a maximum speed of 27 km h in still water, crosses the river in half a minute,while moving with maximum speed at an angle of 150° to direction of river flow, then the width of the river is:",
+    "options": [
+      "300 m",
+      "112.5 m",
+      "112.5 × √3 m",
+      "75 m"
+    ],
+    "correctOptionIndex": 1,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "General Physics",
+    "topic": "Physics — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Apr 2 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "27km/hr >9km/hr 27 V=river flow=27×cos60°= km/hr. 2 Time taken =30sec. 5 27 x30m=112.5m S=Vt 2 18"
+  },
+  {
+    "questionText": "A point charge +q is placed at the origin.A second point charge +9q is placed at (d, 0, 0) in Cartesian coordinate system.The point in between them where the electric field vanishes is:",
+    "options": [
+      "(4d/3, 0, 0)",
+      "(d/4, 0, 0)",
+      "(3d/4, 0, 0)",
+      "(d/3,0,0)"
+    ],
+    "correctOptionIndex": 1,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "General Physics",
+    "topic": "Physics — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Apr 2 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "b6 b (0,0,0) (d, 0, 0) Let E,=0 k9q kq x² (d-x) d d-x =3=x 4 X P ,0,0 co-ordinate of Pis 4"
+  },
+  {
+    "questionText": "The battery of a mobile phone is rated as 4.2 V, 5800 mAh. How much energy is stored in it when fully charged ?",
+    "options": [
+      "43.8 kJ",
+      "48.7 kJ",
+      "87.7 kJ",
+      "24.4 kJ"
+    ],
+    "correctOptionIndex": 2,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "General Physics",
+    "topic": "Physics — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Apr 2 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "Given V=4.2volt Energy supplied by battery =vq=4.2×5800×3600×10²J=87.696kJ Energy stored in the battery when fully charged =87.696 kJ ≈ 87.7 kJ A particle is subjected two simple harmonic"
+  },
+  {
+    "questionText": "motions as : x =√7 sin5t cm and x,=2√7sin cm where x is displacement and t is time in seconds. The maximum acceleration of the particle is x x 10²ms². The value of x is :",
+    "options": [
+      "25√",
+      "175",
+      "5√",
+      "125"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "General Physics",
+    "topic": "Physics — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Apr 2 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "x,=√7sin5t x=2√7 sin 5t From phasor, 60° Amplitude of resultant SHM =7 Φ= tan-1 2√×√3/2 =tan-√21 =tan-1V3 2√ 2 √+2√x 2 X=7 sin (5t +Φ) a =7 × 25 sin (5t + Φ) .amx=175 cm/sec =175x10²m/sec"
+  },
+  {
+    "questionText": "The between the magnetic relationship susceptibility （x)and the magnetic permeability (μ) is given by : (μ。is the permeability of free space and μ, is relative permeability)",
+    "options": [
+      "x=-1",
+      "x=+1 Ho Ho",
+      "x=1-μ",
+      "=μ,+1 Ho"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "General Physics",
+    "topic": "Physics — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Apr 2 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "We have (1-)==(X+1)= μo"
+  },
+  {
+    "questionText": "A zener diode with 5Vzener voltage is used to regulate an unregulated dcvoltage input of 25 V. For a 400Qresistor connectedin series,the zener current is found to be 4 times load current.The load current (I) and load resistance (R) are :",
+    "options": [
+      "I =20 mA; R = 250 Ω",
+      "I = 10 A; R =0.5 Q",
+      "I = 0.02 mA; R,=250 Q",
+      "I=10mA;R,=500Ω"
+    ],
+    "correctOptionIndex": 3,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "General Physics",
+    "topic": "Physics — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Apr 2 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "25V From the circuit diagram, 20 1 5i： 20 400 1 A=10mA=Loadcurrent 100 Also, V, = 5 V 5 RL"
+  },
+  {
+    "questionText": "In an adiabatic process, which of the following statements is true?",
+    "options": [
+      "The molar heat capacityisinfinite",
+      "Work done by the gas equals the increase in internal energy",
+      "The molar heat capacity is zero",
+      "The internal energy of the gas decreases as the temperatureincreases"
+    ],
+    "correctOptionIndex": 2,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "General Physics",
+    "topic": "Physics — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Apr 2 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "For adiabatic process, dQ = 0 .Molar heat capacity = 0 dQ=0=dU=-dW f Also dU = nRdT 2 :. Only option (3) is correct."
+  },
+  {
+    "questionText": "A square Lamina OABC of length 10 cm is pivoted at 'O'. Forces act at Lamina as shown in figure.If Lamina remains stationary, then the magnitude ofF is: 10N 10N Bl →10N 10cm A →10N 10N",
+    "options": [
+      "20 N",
+      "0 (zero)",
+      "10√2N",
+      "10 N"
+    ],
+    "correctOptionIndex": 2,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "General Physics",
+    "topic": "Physics — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Apr 2 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "Since thelaminaisequilibrium. .F=0&=0 10N 1ON →10N 10N 10N T。=10-F(=F=10 N"
+  },
+  {
+    "questionText": "Let Bbe the magnitude of magnetic field at center of a circular coil of radius R carrying current I. Let Bbe themagnitude of magneticfield at an axial distance B2 is: 'x'from the center.For x:R=3:4, B",
+    "options": [
+      "16 : 25",
+      "4:5",
+      "64:125",
+      "25 : 16"
+    ],
+    "correctOptionIndex": 2,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "General Physics",
+    "topic": "Physics — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Apr 2 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "Hoi B, = B,sin²0 B 2R 64 B2 sin B 125"
+  },
+  {
+    "questionText": "Considering Bohr's atomic model for hydrogen atom: (A) the energy of H atom in ground state is same as energy of Heion in its first excited state. (B) the energy of H atom in ground state is same as that for Liion in its second excited state. （C) the energy of H atom inits ground state is same as that of He'ion forits ground state. (D)the energy of Heion in its first excited state is same as that forLiioninitsground state Choose the correct answer from the options given below:",
+    "options": [
+      "(B),(D) only",
+      "(A), (B) only",
+      "(A), (D) only",
+      "(A),(C) only"
+    ],
+    "correctOptionIndex": 1,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "General Physics",
+    "topic": "Physics — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Apr 2 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "OC n Z=1 Z2=3 1excited state=n=2 2excited state=n=3 From the given statements only A& B are correct. Moment of inertia of a rod of massM'and length"
+  },
+  {
+    "questionText": "'L'about an axis passing through its center and normal to its length is 'α'. Now the rod is cut into twoequalpartsandthesepartsarejoined symmetrically to form a cross shape.Moment of inertia of cross about an axis passing through its center and normal to plane containing cross is:",
+    "options": [
+      "α/4",
+      "α",
+      "α/8",
+      "α/2"
+    ],
+    "correctOptionIndex": 1,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "General Physics",
+    "topic": "Physics — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Apr 2 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "M, Me2 ... (i) 12 22 M 2 12 Me2 C. α' 48 4 Correct option is (2) C O"
+  },
+  {
+    "questionText": "R=0.4 m 0.2 m Medium-1 Medium-2 n=1.5 n=1 A spherical surface separates two media of refractive indices 1 and 1.5 as shown in figure. Distance of the image of an object'O,is: (C is the center of curvature of the spherical surface and R is the radius of curvature)",
+    "options": [
+      "0.24 m right to the spherical surface",
+      "0.4 m left to the spherical surface",
+      "0.24 m left to the spherical surface",
+      "0.4 m right to the spherical surface"
+    ],
+    "correctOptionIndex": 1,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "General Physics",
+    "topic": "Physics — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Apr 2 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "R V u 1.5 1 1.5 1 0.4 (0.2) V 1 1.5 0.5 0.2 0.4 V 1.5 1.5 0.4 V v = 0.4 m"
+  },
+  {
+    "questionText": "MatchList-Iwith List-II. List-I List-II (A) Coefficient of viscosity (I)[MLT*] (II) [ML-²T] (B) Intensity of wave (II) [M'LT] (C) Pressure gradient (IV) [ML'T'] (D) Compressibility Choose thecorrect answer from the optionsgiven below:",
+    "options": [
+      "(A)-(I), (B)-(IV), (C)-(III), (D)-(II)",
+      "(A)-(IV), (B)-(I), (C)-(II), (D)-(III)",
+      "(A)-(IV), (B)-(II), (C)-(I), (D)(III)",
+      "(A)-(II), (B)-(III), (C)-(IV), (D)-(I)"
+    ],
+    "correctOptionIndex": 1,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "General Physics",
+    "topic": "Physics — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Apr 2 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "(A) Coefficient of viscosity [m] = [M'L-'T'] (B) Intensity [] = [M'L°T] (C) Pressure gradient = [ML-²T²] (D) Compressibility [K] = [M'L'T]"
+  },
+  {
+    "questionText": "A small bob of mass 100mg andcharge+10μC is connected to an insulating string of length 1 m.It is brought near to an infinitely long non- conducting sheet of charge density'o'as shown in figure.If string subtends an angleof 45°with the sheet at equilibrium the charge density of sheet will be : F (Given, &。 = 8.85 × 10-12 andaccelerationdue m to gravity, g = 10 m/s) =1 m 459 +++++ +10μC",
+    "options": [
+      "17.7 nC/m²",
+      "0.885 nC/m²",
+      "885 nC/m²",
+      "1.77 nC/m²"
+    ],
+    "correctOptionIndex": 3,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "General Physics",
+    "topic": "Physics — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Apr 2 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "mg qE=mg mg 2eomg b 2×8.85×10-12×100×10-6×10 10×10-6 0= 17.7 × 10-°C/m² =1.77nC/m²"
+  },
+  {
+    "questionText": "A monochromatic light is incident on a metallic plate havingwork function Φ.An electron,emitted normallytothe plate from a point Awith maximum kinetic energy, enters a constant magneticfield,perpendicular to theinitialvelocity of electron.The electron passes through a curve and hits back the plate at a point B.The distance between A and B is: (Given:Themagnitude of charge of an electron is e and mass is m,h is Planck's constant and c is velocity of light.Take the magneticfieldexists throughout thepath ofelectron) hc hc eB /eB 2） LLI7 hc hc eB (4)2 8m /eB (3) 入",
+    "options": [
+      "Option A — see attached source page",
+      "Option B — see attached source page",
+      "Option C — see attached source page",
+      "Option D — see attached source page"
+    ],
+    "correctOptionIndex": 2,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "General Physics",
+    "topic": "Physics — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Apr 2 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "KE max 入 2mK p= max hc 2m 入 2R = hc hc 2m 8m 2 入 eB eB SECTION-B",
+    "imageUrl": "https://drive.google.com/uc?export=view&id=1DSw_a9hA_a3hE29ZBvhAI49eUoFS0Klb"
+  },
+  {
+    "questionText": "A vessel with square cross-section and height of 6 m is vertically partitioned. A small window of 100 cm² withhingeddoor isfittedatadepthof3min the partition wall. One part of the vessel is filled completelywithwater and theothersideisfilledwith theliquid having density 1.5x10²kg/m².What force one needs to apply on thehinged door so that it does notgetopened? (Acceleration due to gravity = 10 m/s²)",
+    "options": [
+      "150",
+      "Numerical response — no MCQ option",
+      "Numerical response — no MCQ option",
+      "Numerical response — no MCQ option"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "General Physics",
+    "topic": "Physics — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Apr 2 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "F in equilibrium Fx+F=F >Fx=F-F = (P。+ pgh)A -(P。+ pgh)A =(p-P)ghA =(1500-1000)×10×3×(100×10) = 150 m A steel wire of length 2 m and Young's modulus 2.0 x 10\" Nm is stretched by a force. If Poisson ratioandtransversestrainforthewire are0.2and 10-² respectively, then the elastic potential energy × 10² (in SI units) density ofthewireis Ans. (25) N Sol. C=2m;Y=2×10 m² △r △e u 1 x(10-3) 0.2 △ 5×10-3 ×2×10×[5×10-3]2 2 =25"
+  },
+  {
+    "questionText": "Image-backed official JEE Main 2025 question 47 — refer to the attached source page for the complete statement.",
+    "options": [
+      "Official numerical answer",
+      "Numerical response — no MCQ option",
+      "Numerical response — no MCQ option",
+      "Numerical response — no MCQ option"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "General Physics",
+    "topic": "Physics — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Apr 2 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "Refer to the attached official source page for the keyed answer and solution.",
+    "imageUrl": "https://drive.google.com/uc?export=view&id=1yksAONsQxTUCOWUTRzLKnuivkFvjUUCm"
+  },
+  {
+    "questionText": "If the measured angular separation between the 1minimumtotheleftofthecentral second maximum andthethirdminimum totherightof the centralmaximum is 30°in a single slit diffraction pattern recorded using 628 nm light, then thewidthoftheslit is μm.",
+    "options": [
+      "6",
+      "Numerical response — no MCQ option",
+      "Numerical response — no MCQ option",
+      "Numerical response — no MCQ option"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "General Physics",
+    "topic": "Physics — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Apr 2 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "0=sin 3入 02 = sin a 0,+0=300 21 32 sin sin 6 a 2入 3入 2入 3入 π 十 sin 6 Here入=628nm After solving A = 6.07 μm ApproximateMethod: 0=0,+02 22 3入 π 6 a a 5 π 628 6 a →a=6μm"
+  },
+  {
+    "questionText": "YA is the specific heat ratio of monoatomic gas A having 3 translational degrees of freedom. Y,is the specific heat ratio of polyatomicgasB having 3 translational,3rotational degrees of freedom and1 vibrational mode. If YA then the value YB ofn is",
+    "options": [
+      "3",
+      "Numerical response — no MCQ option",
+      "Numerical response — no MCQ option",
+      "Numerical response — no MCQ option"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "General Physics",
+    "topic": "Physics — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Apr 2 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "+2 fB fA YB 3+2 (6+2) (6+2)+2 3 40 5 8 X 3 10 30 40 30 n 40 30 n n=3"
+  },
+  {
+    "questionText": "A person travelling on a straight line moves with a uniform velocity v, for a distance x and with a 3 distance.The uniform velocity v,for the next X 2 50 averagevelocityin thismotionis m/s. Ifv, is 7 5 m/s then v2 = m/s.",
+    "options": [
+      "10",
+      "Numerical response — no MCQ option",
+      "Numerical response — no MCQ option",
+      "Numerical response — no MCQ option"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Physics",
+    "chapter": "General Physics",
+    "topic": "Physics — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Apr 2 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "Vavg 3x X 50 2 3x 7 X 5 2V2 50 5/2 7 5 7 3 20 2V 7 3 5 20 2V2 20 3 3 20 2V2 v=10m/s CHEMISTRY SECTION-A Designatewhethereachofthef"
+  },
+  {
+    "questionText": "following compounds is aromatic or not aromatic. ④ ① (d) a) (b) (c) (f) (h) (e) (g)",
+    "options": [
+      "e,g aromatic and a,b,c,d,f,hnot aromatic",
+      "b,e,f,garomatic and a,c,d,hnot aromatic",
+      "a,b,c,daromatic and e,f,g,h notaromatic",
+      "a,c,d,e,h aromatic and b,f,gnot aromatic"
+    ],
+    "correctOptionIndex": 3,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "General Chemistry",
+    "topic": "Chemistry — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Apr 2 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "Aromatic compounds (d) (h) (e) (c) O (a) a,c,d,e,h followHuckel’s rule (Not Aromatic) (#) (b) b,f, g, are not aromatic,these compounds do not followHuckel'srule"
+  },
+  {
+    "questionText": "Anopticallyactivealkylhalide CH,Br[A]reacts withhotKOHdissolvedinethanolandforms alkene[B]as major product which reacts with bromine togive dibromide[C].The compound [C] isconvertedintoagas[D] ]uponreactingwith alcoholic NaNH.During hydration 18 gram of water is added to1mole ofgas[D]onwarming withmercuric sulphate and dilute acidat333Kto formcompound[E].TheIUPACnameof compound [E] is :",
+    "options": [
+      "Butan-2-ol",
+      "But-2-yne",
+      "Butan-1-al",
+      "Butan-2-one TESTPAPERWTHSOLUTION"
+    ],
+    "correctOptionIndex": 2,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "General Chemistry",
+    "topic": "Chemistry — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Apr 2 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "Br KOH Ethanol,△ (B) Br Br (A) (C) NaNH, Alc. H+ (D) (E) Butan-2-one"
+  },
+  {
+    "questionText": "The property/properties that show irregularity in first four elements of group-17is/are : (A) Covalentradius (B) Electron affinity (C) Ionic radius (D)First ionization energy Choose the correct answer from the options given below:",
+    "options": [
+      "B and D only",
+      "A and C only",
+      "A,B,C and D",
+      "B only"
+    ],
+    "correctOptionIndex": 2,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "General Chemistry",
+    "topic": "Chemistry — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Apr 2 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "The order of first four elements of group-17 are as follows. F<Cl<Br<I(Covalentradius) Cl>F>Br>I(Electron affinity) F<CI<Br<I(lonicradius) F >Cl>Br >I (Iionization energy) Electron affinity order is irregular."
+  },
+  {
+    "questionText": "Which of thefollowinggraph correctlyrepresents 一 the plots of K at 1bar gases in water versus temperature? 02 (1) KH He GPa t°C一 (2) KH GPa t/°c- (3) KH GPa He t/°C He 4） N KH GPa CH4 t°C",
+    "options": [
+      "Option A — see attached source page",
+      "Option B — see attached source page",
+      "Option C — see attached source page",
+      "Option D — see attached source page"
+    ],
+    "correctOptionIndex": 3,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "General Chemistry",
+    "topic": "Chemistry — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Apr 2 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "As temperature increases solubility first decrease thenincrease henceKfirstincrease than decrease alsoatmoderate temperatureKvalueHe>N,> CH.",
+    "imageUrl": "https://drive.google.com/uc?export=view&id=1DSw_a9hA_a3hE29ZBvhAI49eUoFS0Klb"
+  },
+  {
+    "questionText": "According to Bohr's model of hydrogen atom, whichofthefollowingstatementisincorrect? (1）Radius of 3\" orbit is nine times larger than that of 1\"orbit. (2)Radius of 8\" orbit is four times larger than that of 4\" orbit. (3) Radius of 6\" orbit is three time larger than that of4\" orbit. (4) Radius of 4\" orbit is four times larger than that of 2\"d orbit.",
+    "options": [
+      "Option A — see attached source page",
+      "Option B — see attached source page",
+      "Option C — see attached source page",
+      "Option D — see attached source page"
+    ],
+    "correctOptionIndex": 2,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "General Chemistry",
+    "topic": "Chemistry — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Apr 2 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "rα n² 9 (1) 1 I 64 (2) 16 r4 I6 (3) 14 4 (4) r2 Thermometer",
+    "imageUrl": "https://drive.google.com/uc?export=view&id=1DSw_a9hA_a3hE29ZBvhAI49eUoFS0Klb"
+  },
+  {
+    "questionText": "Stirrer Twovessels A and B are connected via stopcock. The vessel A is filled with a gas at a certain pressure. The entire assembly is immersed in water andisallowedtocometothermalequilibriumwith water.After opening the stopcock the gas from vesselA expands intovesselBand no change in temperatureisobservedinthethermometer.Which ofthefollowingstatementistrue?",
+    "options": [
+      "dw≠0",
+      "dq≠0",
+      "dU ≠0",
+      "The pressure in the vessel B before opening the stopcockiszero."
+    ],
+    "correctOptionIndex": 3,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "General Chemistry",
+    "topic": "Chemistry — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Apr 2 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "It is free expansion of gas = Px = 0 Wherew=0,q=0and△U=0"
+  },
+  {
+    "questionText": "A solution is madeby mixing onemole of volatile liquid A with 3 moles of volatile liquid B. The vapour pressure of pure A is 200 mm Hg and that of the solution is500mmHg.The vapour pressure ofpureBandtheleastvolatilecomponentof the solution,respectively,are:",
+    "options": [
+      "1400 mm Hg, A",
+      "1400 mm Hg,B",
+      "600 mm Hg,B",
+      "600 mm Hg, A"
+    ],
+    "correctOptionIndex": 3,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "General Chemistry",
+    "topic": "Chemistry — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Apr 2 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "Ps=P.XA+Pg.XB 3 1 500=200x 4 4 P = 600 mm Hg As P<Pg→ A is least volatile."
+  },
+  {
+    "questionText": "CaCO,(s)+2HCI(aq)→ CaCl2(aq) +CO2(g) HO(I) Consider the above reaction,what mass of CaCl, willbeformedif 250mLof 0.76MHClreacts with1000gofCaCO？ (Given : Molar mass of Ca,C, O, H and Cl are 40, 12, 16, 1 and 35.5 g mol', respectively)",
+    "options": [
+      "3.908 g",
+      "2.636 g",
+      "10.545 g",
+      "5.272 g"
+    ],
+    "correctOptionIndex": 2,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "General Chemistry",
+    "topic": "Chemistry — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Apr 2 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "CaCO, + 2HCl → CaCl2 + CO2+ H2O 1000 =10 Moles of CaCO 100 250 Moles of HCl=0.76x = 0.19 (L.R.) 1000 0.19 Moles of CaCl, formed = 2 0.19 ×111 =10.545 gm Mass of CaCl 2"
+  },
+  {
+    "questionText": "If equal volumes of AB, and XY (both are salts) aqueous solutions are mixed, which of the following combination willgive a precipitate of AY, at 300 K? (Given K, (at 300 K) for AY, = 5.2 × 10-)",
+    "options": [
+      "3.6 × 10² M AB2, 5.0 × 10* M XY",
+      "2.0 × 10* M AB2, 0.8 × 10-² M XY",
+      "2.0 × 10² M AB2, 2.0 × 10² M XY",
+      "1.5 × 10* M AB, 1.5 × 10-² M XY"
+    ],
+    "correctOptionIndex": 2,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "General Chemistry",
+    "topic": "Chemistry — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Apr 2 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "When equal volumes aremixed molarity reduce to half. For precipitation Qsp = [A*] [Y ]² > Ks x10 K (1) Qsp =(1.8 × 10 2 (2) Qsp =(10)(0.4 × 10-²)²<Ksp (3) Qsp = (10²)(10²)²>Ksp 1.5 ×10 x10 (4) Qsp"
+  },
+  {
+    "questionText": "Among SO,NF,NH,XeF,CIF,and SF,the hybridization of the molecule with non-zero dipole moment and highest number of lone-pairs of electronsonthecentral atom is",
+    "options": [
+      "dsp²",
+      "sp²",
+      "sp²d²",
+      "sp'd"
+    ],
+    "correctOptionIndex": 3,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "General Chemistry",
+    "topic": "Chemistry — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Apr 2 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "Dipole Lone pair on the Molecule Hybridisation Moment central atom Non- SO2 sp² 1 zero Non- 1 NF, sp² zero Non- NH, sp² 1 zero XeF, sp'd 3 zero Non- CCF, sp'd 2 zero Non- sp'd 1 SF4 zero 61.Given below are two statements : Statement (l):Vanillin HO OCH will react with NaOH and also with Tollen’s reagent. Statement (Il):Vanillin HO OCH will undergo self aldol condensation very easily. In the light of the above statements, choose the most appropriate answer from the options given below: (1)Statement Iis incorrect but Statement II is correct （2)Statement Iis correct but Statement II is incorrect (3）Both Statement Iand Statement IIare incorrect (4)BothStatementIandStatementIIarecorrect Ans. (2) Phenolic group H soluble in NaOH OH Benzaldehyde OCH, Sol. derivative react with Tollen's reagent. Vanillin does not give self-aldol reaction due to lack of acidic H for condensation."
+  },
+  {
+    "questionText": "Image-backed official JEE Main 2025 question 61 — refer to the attached source page for the complete statement.",
+    "options": [
+      "Option A — see attached source page",
+      "Option B — see attached source page",
+      "Option C — see attached source page",
+      "Option D — see attached source page"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "General Chemistry",
+    "topic": "Chemistry — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Apr 2 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "Refer to the attached official source page for the keyed answer and solution.",
+    "imageUrl": "https://drive.google.com/uc?export=view&id=1_P8e-8DlJJn2doqdDZz7ZjFmYIeo77GF"
+  },
+  {
+    "questionText": "Identify the correct statement among the following:",
+    "options": [
+      "All naturally occurring amino acids except glycine contain one chiral centre.",
+      "All naturally occurring amino acids are optically active.",
+      "Glutamic acid is the only amino acid that contains a -COOH group at the side chain.",
+      "Amino acid, cysteine easily undergo dimerization due to the presence of free SH group."
+    ],
+    "correctOptionIndex": 3,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "General Chemistry",
+    "topic": "Chemistry — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Apr 2 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "* Isoleucine has 2 chiral centre * Glycine is optically inactive * Aspartic acid also contain COOH group at the side chain. * Cysteine easily dimmerise due to free SH group"
+  },
+  {
+    "questionText": "The correct order of basic nature on aqueous solution for the bases NH，HNNH,CHCH,NH, (CH,CH),NH and (CH,CH),N is :",
+    "options": [
+      "NH,<H,N-NH,<(CH,CH),N<CH,CH,NH< (CH,CH),NH",
+      "NH,<H,N-NH,<CH,CH,NH,<(CH,CH),NH< (CH,CH),N",
+      "H,N-NH,<NH,<(CH,CH,),N<CH,CH,NH< (CH,CH),NH",
+      "NH,-NH,<NH,<CH,CH,NH,<(CH,CH),N< (CH,CH),NH"
+    ],
+    "correctOptionIndex": 3,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "General Chemistry",
+    "topic": "Chemistry — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Apr 2 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "Basic strength of amine depends on hydrogen bonding and electronic inductive effect. NH(Et)>N(Et)>NHEt >NH>NH-NH2"
+  },
+  {
+    "questionText": "Givenbelow are two statements : Statement (I) : The metallic radius of Al is less than that of Ga. Statement (Il): The ionic radius of Alis less than that of Ga\". In the light of the above statements,choose the most appropriate answer from the options given below:",
+    "options": [
+      "Both Statement Iand Statement II are incorrect",
+      "StatementIis incorrect but Statement II is correct",
+      "StatementIis correct but Statement II is incorrect",
+      "BothStatementIandStatement IIare correct"
+    ],
+    "correctOptionIndex": 1,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "General Chemistry",
+    "topic": "Chemistry — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Apr 2 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "=Themetallic radius order of Al &Ga is B<Ga<Al<In<T (due to poor shielding of d-subshell electrons) The ionic radius order of Al”& Gais B<AI²<Ga<In+<T3"
+  },
+  {
+    "questionText": "Givenbelow are two statements: Statement (I) :In octahedral complexes,when 。< P high spin complexes are formed. When △> P low spin complexes are formed. Statement (Il):In tetrahedral complexes because of △<P, low spin complexes are rarely formed. In the light of the above statements, choose the below:",
+    "options": [
+      "StatementIis correct but Statement II is incorrect.",
+      "BothStatement IandStatement IIare incorrect",
+      "Statement Iis incorrect but Statement IIis correct",
+      "BothStatementIandStatement IIarecorrect"
+    ],
+    "correctOptionIndex": 3,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "General Chemistry",
+    "topic": "Chemistry — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Apr 2 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "In octahedral complex(CN=6) If <P.E., then high spin complexes are formed If > P.E., then low spin complexes are formed But in tetrahedral complex(CN = 4) < P.E., then mainly high spin complexes are formed and rarely low spin complexes are formed."
+  },
+  {
+    "questionText": "Choose the correct tests with respective observations. (A) CuSO,(acidified with acetic acid) K,[Fe(CN)。]→ Chocolate brown precipitate. (B)FeCl, + K[Fe(CN)] →Prussian blue precipitate (C)ZnCl, + K,[Fe(CN)。], neutralised with NHOH →White or bluish white precipitate. (D) MgCl,+K,[Fe(CN)。] →Blue precipitate. (E)BaCl, + K↓[Fe(CN)], neutralised with NaOH →White precipitate. Choose the correct answer from the options given below:",
+    "options": [
+      "A, D and E only",
+      "B, D and E only",
+      "A,B and C only",
+      "C,D and E only"
+    ],
+    "correctOptionIndex": 2,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "General Chemistry",
+    "topic": "Chemistry — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Apr 2 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "Cu,[Fe(CN)。]+2K,SO (Chocolate brown pt) 4FeCl,+3K4[Fe(CN)。]—→ Fe,[Fe(CN)。],+12KC1 (Prssian Blue ppt.) 3ZnCI, +2K,[Fe(CN)。]—NH.OH > K,Zn,[Fe(CN)。]+6KC] d"
+  },
+  {
+    "questionText": "On complete combustion 1.0g of an organic compound (X) gave 1.46 g of CO, and 0.567g of HO. The empirical formula mass of compound (X)is g. (Given molar mass in g mol' C : 12, H : 1, O : 16)",
+    "options": [
+      "45",
+      "15",
+      "30",
+      "60"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "General Chemistry",
+    "topic": "Chemistry — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Apr 2 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "Moles of *C' = nco2 44 Moles ofC'=W=0.033x12 0.567 =0.063 Moles of°H²=2 ×nH0 =2x 18 Mass of*H'=0.0063 Mass of Oxygen (O) = 1 -(W + W) = 1 -(0.033 ×12 + 0.063 × 1) =0.541 gm 0.541 Moles of‘O'= =0.033 16 Empirical formula=CHO Empirical formula mass = 30."
+  },
+  {
+    "questionText": "Consider the following compound (X) IV II H-C=C-CH2-CH-CH CH (X) The most stable and least stable carbon radicals, respectively, produced by homolytic cleavage of corresponding C-H bond are:",
+    "options": [
+      "II, II",
+      "II, IV",
+      "I, IV",
+      "II,1"
+    ],
+    "correctOptionIndex": 3,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "General Chemistry",
+    "topic": "Chemistry — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Apr 2 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "H CH, IImost stable carbonradical due to resonance stablise I leaststable carbonradicaldue tonostabilising factor."
+  },
+  {
+    "questionText": "Consider thefollowingmolecules: CH,-CH-C-CI (p) O CH-CH-C-O-C-CH, (q) =o CH,-CH-C-O-CH-CH",
+    "options": [
+      "0 CH-CH-C-NH2 (s) The correct order of rate of hydrolysis is:",
+      "q>p>r>s",
+      "r>q>p>s",
+      "p>r>q>s (4)p>q>r>s"
+    ],
+    "correctOptionIndex": 3,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "General Chemistry",
+    "topic": "Chemistry — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Apr 2 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "Rate of hydrolysis α Leaving group ability (s) (r) (@) (p)"
+  },
+  {
+    "questionText": "A molecule with the formula AXY has all it's elements from p-block.Element A is rarest, monoatomic,non-radioactive from its group and has thelowest ionization enthalpyvalue amongA, X and Y.Elements X and Y have first and second values highestelectronegativity respectively among all theknown elements.The shape of the molecule is :",
+    "options": [
+      "Square pyramidal",
+      "Octahedral",
+      "Pentagonal planar",
+      "Trigonal bipyramidal"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "General Chemistry",
+    "topic": "Chemistry — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Apr 2 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "Given A is rarest, monoatomic, non-radioactive p-block element and form AXY type of molecule. .Itis concluded that it isXe It is given the electronegativity of A is less than X &Y It isgiventheelectronegativityofX&Yishighest andsecond highest respectively amongall element. .X&YareF&O Compound is consider as XeOFwith square pyramidal shape. 0 SECTION-B 71.A transition metal (M) among Mn, Cr, Co and Fe has the highest standard electrode potential (M\"/M\"). It forms a metal complex of the type [M(CN)。]*. The number of electrons present in the e orbital of the complex is Ans. (1) Sol.Co has highest standard electrode potential (M*/M) among Mn,Cr,Co,Fe Complex is [Co(CN)] and its splitting is as follows. 化化111 1 electron in e orbital is one."
+  },
+  {
+    "questionText": "Image-backed official JEE Main 2025 question 71 — refer to the attached source page for the complete statement.",
+    "options": [
+      "Official numerical answer",
+      "Numerical response — no MCQ option",
+      "Numerical response — no MCQ option",
+      "Numerical response — no MCQ option"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "General Chemistry",
+    "topic": "Chemistry — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Apr 2 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "Refer to the attached official source page for the keyed answer and solution.",
+    "imageUrl": "https://drive.google.com/uc?export=view&id=1uOIkcE-mekiHMOJNtpn_3-mCaSKgq-63"
+  },
+  {
+    "questionText": "Consider the following electrochemical cell at standard condition. Au(s)|QH,Q|NHX(0.01M)||Ag’(1M)|Ag(s) Ee = +0.4V The couple represents quinhydrone QH/Q electrode,the half cell reaction is given below HO +0.7V O HO (Q) (QH2) 2.303RT = +0.8V and 0.06V Given:E Ag*/Ag F The pK, value of the ammonium halide salt (NHX) used here is (nearest integer)",
+    "options": [
+      "6",
+      "Numerical response — no MCQ option",
+      "Numerical response — no MCQ option",
+      "Numerical response — no MCQ option"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "General Chemistry",
+    "topic": "Chemistry — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Apr 2 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "QH+2Ag*→2Ag+Q+2H 0.06 E=E° log [H’]² 2 E=E°-0.06×log[H] 0.4-0.1 E-E° pH=-log (H’)= 0.06 0.06 0.3 0.06 pH+NHX 2 pK,= 6."
+  },
+  {
+    "questionText": "0.1 mol of the following given antiviral compound ×10'g (P) will weigh (P) (Given : molar mass in g mol' H: 1, C : 12, N : 14, O:16,F:19,I:127)",
+    "options": [
+      "372",
+      "Numerical response — no MCQ option",
+      "Numerical response — no MCQ option",
+      "Numerical response — no MCQ option"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "General Chemistry",
+    "topic": "Chemistry — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Apr 2 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "HO Molar mass = 372 gm . 0.1 mole has = 372 ×10' gm"
+  },
+  {
+    "questionText": "Consider the following equilibrium, CO(g)+2H(g)CH,OH(g) 0.1 mol of CO along with a catalyst is present in a 2 dm²flask maintained at 500 K.Hydrogen is introduced into the flask until the pressure is 5 bar and 0.04 mol of CH,OH is formed. The K is x 10²′(nearest integer). Given : R = 0.08 dm² bar K-' mol-1 Assume only methanol is formed as the product and the system follows ideal gas behaviour.",
+    "options": [
+      "74",
+      "Numerical response — no MCQ option",
+      "Numerical response — no MCQ option",
+      "Numerical response — no MCQ option"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "General Chemistry",
+    "topic": "Chemistry — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Apr 2 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "a mol t=0 0.1 mol x=0.04 0.1-x a-2x teq =a-0.08 = 0.06 =0.23-0.08 = 0.15 mole V=2L T =500 K Ptotal = 5 bar nTotal =0.25 mol. 4 RT V 0.08×500 5=(0.06+a-0.08+0.04)x 2 10=(0.02+a)×0.08×500 →a=0.25-0.02=0.23 mol. XCHOH 0.04 Kp= XcoxX(Pr)²0.06×(0.15)² 4 1 6x(0.15)²×1625 100×100 100×100 24×225×25 135000 = 0.074 = 74 ×10-"
+  },
+  {
+    "questionText": "For the reaction A → products. 2 Slope=76.92 min (appropriate units) 11ou/[v] The concentration of A at 10 minutes is × 10′ mol L' (nearest integer). The reaction was started with 2.5 mol L'of A.",
+    "options": [
+      "2435",
+      "Numerical response — no MCQ option",
+      "Numerical response — no MCQ option",
+      "Numerical response — no MCQ option"
+    ],
+    "correctOptionIndex": 0,
+    "examType": "JEE Main",
+    "subject": "Chemistry",
+    "chapter": "General Chemistry",
+    "topic": "Chemistry — official JEE Main PYQ",
+    "year": 2025,
+    "shiftOrSet": "2025 Apr 2 Shift 1",
+    "difficulty": "Medium",
+    "explanation": "tα[A]。=Order = zero Ao = 76.92 =Slope= 2K 2K K= 2× 76.92 x10+2.5=2.435 [A]。=-Kt + A。=- 2x76.92 =2435×10²mol/L"
+  }
+]
