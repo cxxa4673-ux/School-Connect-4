@@ -1512,7 +1512,7 @@
     "explanation": "Fe, Ni, Ag will be oxidized due to lower S.R.P."
   },
   {
-    "questionText": "When equal volume of 1M HCl and 1M H2SO4 are separately neutralised by excess volume of 1M NaOH solution. X and y kJ of heat is liberated respectively. The value of y/x is _________. of anhyd. CuSO4 in 500 mL solution at 32 °C is 2 × 10–1 M. Its molality will be _______ × 10–3 m. n n n sol sol sol M v d   500 1.25 625g    Mass of solute (x) = 0.2 × 0.5 × 159.5 = 15.95 nsolute = 0.1, Mass of solvent = Mass of solution – Mass of solute = 625 – 15.95 = 609.05 0.1 m 609.05 1000  3 m 0.164 164 10    NO2 (nearest integer). [Given density of the solution = 1.25 g/mL.] NTA Ans. (81) BONUS Sol.",
+    "questionText": "When equal volumes of 1 M HCl and 1 M H₂SO₄ are separately neutralised by excess 1 M NaOH solution, x kJ and y kJ of heat are liberated, respectively. The value of y/x is ______.",
     "options": [
       "2",
       "Numerical response — no MCQ option",
@@ -1527,7 +1527,7 @@
     "year": 2024,
     "shiftOrSet": "2024 Apr 9 Shift 1",
     "difficulty": "Medium",
-    "explanation": "Ans. (2) Sol. H+ + OH–  H2O  x 2H+ + 2OH–  2H2O  2x = y y/x = 2"
+    "explanation": "HCl provides one mole of H⁺ per mole, whereas H₂SO₄ provides two. Equal volumes at equal molarity therefore form water in the ratio 1:2, so y/x = 2."
   },
   {
     "questionText": "Image-based Chemistry numerical question 26 — refer to the attached official source page for the complete statement.",

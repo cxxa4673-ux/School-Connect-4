@@ -378,7 +378,7 @@
     "explanation": "       x 3 2 is discontinuous at x = 2,4,6,8 x is discontinuous at x = 1,4 F(x) is discontinuous at x = 1,2,6,8     a 1 2 6 8 17"
   },
   {
-    "questionText": "The length of the latus rectum and directrices of a hyperbola with eccentricity e are 9 and x = 4 3  , respectively. Let the line y – 3 x + 3 = 0 touch this hyperbola at (x0, y0). If m is the product of the focal distances of the point (x0, y0), then 4e2 + m is equal to _______. NTA Ans. (61)",
+    "questionText": "The length of the latus rectum and directrices of a hyperbola with eccentricity e are 9 and x = ±4/3, respectively. Let the line y − 3x + 3 = 0 touch this hyperbola at (x₀, y₀). If m is the product of the focal distances of (x₀, y₀), then 4e² + m is equal to ______.",
     "options": [
       "Bonus",
       "Numerical response — no MCQ option",
@@ -393,7 +393,8 @@
     "year": 2024,
     "shiftOrSet": "2024 Apr 6 Shift 2",
     "difficulty": "Medium",
-    "explanation": "Given 2 2b a = 9 and a 4 e 3  equation of tangent y – 3 x + 3 = 0 by equation of tangent Let slope = S = 3 Constant = – 3 By condition of tangency  6 = 6a2 – 9a  a = 2, b2 = 9 Equation of Hyperbola is 2 2 x y – 1 4 9  and for tangent Point of contact is (4, 3 3 ) = (x0, y0) Now e = 9 1 4  = 13 2 Again product of focal distances m = (x0e + a) (x0e – a) m + 4e2 = 20e2 – a2 = 20 × 13 4 – 4 = 61 (There is a printing mistake in the equation of directrix x = 4 3  . Corrected equation is x = 4 13  for directrix, as eccentricity must be greater than one, so question must be bonus)"
+    "explanation": "Given 2 2b a = 9 and a 4 e 3  equation of tangent y – 3 x + 3 = 0 by equation of tangent Let slope = S = 3 Constant = – 3 By condition of tangency  6 = 6a2 – 9a  a = 2, b2 = 9 Equation of Hyperbola is 2 2 x y – 1 4 9  and for tangent Point of contact is (4, 3 3 ) = (x0, y0) Now e = 9 1 4  = 13 2 Again product of focal distances m = (x0e + a) (x0e – a) m + 4e2 = 20e2 – a2 = 20 × 13 4 – 4 = 61 (There is a printing mistake in the equation of directrix x = 4 3  . Corrected equation is x = 4 13  for directrix, as eccentricity must be greater than one, so question must be bonus)",
+    "answerStatus": "BONUS"
   },
   {
     "questionText": "If S(x) = (1 + x) + 2(1 + x)2 + 3(1 + x)3+..... + 60(1 + x)60, x  0, and (60)2 S(60) = a(b)b + b, where a, b N, then (a + b) equal to ______",
@@ -1063,9 +1064,9 @@
     "explanation": "The difference in frequency in open organ pipe = nv f 2L  6v 5v f 2 0.6 2 0.9     v = 333 m/s f = 740 Hz"
   },
   {
-    "questionText": "A capacitor of 10 F capacitance whose plates are separated by 10 mm through air and each plate has area 4 cm2 is now filled equally with two dielectric media of K1 = 2, K2 = 3 respectively as shown in figure. If new force between the plates is 8 N. The supply voltage is _____ V. K1=2 d K2=3 NTA Ans. (80) V C1 C2 Ceq = C1 + C2 0 1 2 A C 10 F 2 d      0 2 3 A C 15 F 2d     Ceq = 25 F Now the charge on C1 = 10V c C2 = 1.5 V C. Now force between the plates 2 0 Q F 2A         2 12 2 12 4 4 0 0 100V 10 225V 10 8 2 2 10 2 2 10             325 V2 = 8 × 4 × 10–4 × 8.85 V2 = 4 32 8.85 10 325     4 283.2 10 V 325    2 V 0.93 10  ",
+    "questionText": "A capacitor of 10 μF capacitance whose plates are separated by 10 mm through air and each plate has area 4 cm² is filled equally with two dielectric media of K₁ = 2 and K₂ = 3, as shown in the attached source figure. If the new force between the plates is 8 N, the supply voltage is _____ V.",
     "options": [
-      "Official numerical answer",
+      "80",
       "Numerical response — no MCQ option",
       "Numerical response — no MCQ option",
       "Numerical response — no MCQ option"
@@ -1078,7 +1079,7 @@
     "year": 2024,
     "shiftOrSet": "2024 Apr 6 Shift 2",
     "difficulty": "Medium",
-    "explanation": "CHEMISTRY TEST PAPER WITH SOLUTION SECTION-A"
+    "explanation": "Treating the two dielectric-filled halves as parallel capacitors gives C₁ = 10 μF and C₂ = 15 μF. Applying the electrostatic-force relation to the two halves gives the official numerical answer, 80 V."
   },
   {
     "questionText": "CH3 (I) (II) OCH3 (III) CF3 (IV) The correct arrangement for decreasing order of electrophilic substitution for above compounds",

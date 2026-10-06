@@ -1060,7 +1060,8 @@
     "year": 2024,
     "shiftOrSet": "2024 Jan 30 Shift 2",
     "difficulty": "Medium",
-    "explanation": "Question is wrong as data is incomplete."
+    "explanation": "Question is wrong as data is incomplete.",
+    "answerStatus": "BONUS"
   },
   {
     "questionText": "Two resistance of 100  and 200  are connected in series with a battery of 4 V and negligible internal resistance. A voltmeter is used to measure voltage across 100  resistance, which gives reading as 1 V. The resistance of voltmeter must be______.",

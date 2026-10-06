@@ -1462,9 +1462,9 @@
     "explanation": "N H H H , Br F F F F F"
   },
   {
-    "questionText": "The mass of zinc produced by the electrolysis of zinc sulphate solution with a steady current of 0.015 A for 15 minutes is ____ × 10–4 g. (Atomic mass of zinc = 65.4 amu) Ans. (45.75) or (46)",
+    "questionText": "The mass of zinc produced by electrolysis of zinc sulphate solution with a steady current of 0.015 A for 15 minutes is ____ × 10⁻⁴ g. [Atomic mass of zinc = 65.4 u.]",
     "options": [
-      "Official numerical answer",
+      "45.75",
       "Numerical response — no MCQ option",
       "Numerical response — no MCQ option",
       "Numerical response — no MCQ option"
@@ -1477,7 +1477,7 @@
     "year": 2024,
     "shiftOrSet": "2024 Jan 29 Shift 1",
     "difficulty": "Medium",
-    "explanation": "     2 Zn 2e Zn W = Z × i × t      65.4 0.015 15 60 2 96500     4 45 75 10 gm"
+    "explanation": "For Zn²⁺ + 2e⁻ → Zn, W = (65.4 × 0.015 × 15 × 60)/(2 × 96500) = 45.75 × 10⁻⁴ g. The nearest-integer accepted value is 46."
   },
   {
     "questionText": "For a reaction taking place in three steps at same temperature, overall rate constant 1 2 3 K K K K  . If Ea1, Ea2 and Ea3 are 40, 50 and 60 kJ/mol respectively, the overall Ea is____kJ/mol.",
@@ -1534,9 +1534,9 @@
     "explanation": "  solute n M 1000 V               31.4 98 1000 100 1.25 4.005 4  "
   },
   {
-    "questionText": "The osmotic pressure of a dilute solution is 7 × 105 Pa at 273K. Osmotic pressure of the same solution at 283K is____× 104 Nm–2. Ans. (72.56) or (73)",
+    "questionText": "The osmotic pressure of a dilute solution is 7 × 10⁵ Pa at 273 K. The osmotic pressure of the same solution at 283 K is ____ × 10⁴ N m⁻².",
     "options": [
-      "Official numerical answer",
+      "72.56",
       "Numerical response — no MCQ option",
       "Numerical response — no MCQ option",
       "Numerical response — no MCQ option"
@@ -1549,7 +1549,7 @@
     "year": 2024,
     "shiftOrSet": "2024 Jan 29 Shift 1",
     "difficulty": "Medium",
-    "explanation": " = CRT 1 1 2 2 T T     5 1 2 2 1 T 7 10 283 T 273        4 2 72.56 10 Nm   Cl2 Cl + ClO  0 +1 1 +e  e "
+    "explanation": "At fixed concentration, π₂/π₁ = T₂/T₁. Thus π₂ = 7 × 10⁵ × 283/273 = 72.56 × 10⁴ N m⁻²; the nearest-integer accepted value is 73."
   },
   {
     "questionText": "Number of compounds among the following which contain sulphur as heteroatom is____. Furan,Thiophene, Pyridine, Pyrrole, Cysteine, Tyrosine",

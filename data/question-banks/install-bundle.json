@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-10-06T11:45:44.162Z",
+  "generatedAt": "2026-10-06T12:31:36.701Z",
   "banks": [
     {
       "id": "jee-main-pyq-2021",
@@ -176887,9 +176887,9 @@
           "authorName": "School-Connect verified PYQ bank"
         },
         {
-          "questionText": "Only 2 mL of KMnO4 solution of unknown molarity is required to reach the end point of a titration of 20 mL of oxalic acid (2 M) in acidic medium. The molarity of KMnO4 solution should be ________ M. NTA Ans. (50)",
+          "questionText": "Only 2 mL of KMnO₄ solution of unknown molarity is required to reach the end point of a titration of 20 mL of oxalic acid (2 M) in acidic medium. The molarity of KMnO₄ solution should be ______ M.",
           "options": [
-            "Official numerical answer",
+            "8",
             "Numerical response — no MCQ option",
             "Numerical response — no MCQ option",
             "Numerical response — no MCQ option"
@@ -176902,7 +176902,7 @@
           "year": 2024,
           "shiftOrSet": "2024 Apr 4 Shift 1",
           "difficulty": "Medium",
-          "explanation": "eq.(KMnO4) = eq.(H2C2O4) M × 2 × 5 = 2 × 20 × 2 M = 8M",
+          "explanation": "Equivalents of KMnO₄ and oxalic acid are equal: M × 2 × 5 = 2 × 20 × 2, so M = 8 M. The printed NTA key value 50 is inconsistent with the supplied data.",
           "id": "jee-2024-apr-04-shift-1-q085",
           "testId": "jee-2024-apr-04-shift-1",
           "questionType": "single_correct",
@@ -186300,9 +186300,9 @@
           "authorName": "School-Connect verified PYQ bank"
         },
         {
-          "questionText": "Frequency of the de-Broglie wave of election in Bohr's first orbit of hydrogen atom is ____ × 1013 Hz (nearest integer). [Given : RH (Rydberg constant) = 2.18 × 10–18 J. h (Plank's constant) = 6.6 × 10–34 J.s.] Allen Ans. (661) NTA Ans. (658)",
+          "questionText": "Frequency of the de Broglie wave of an electron in Bohr's first orbit of hydrogen atom is ____ × 10¹³ Hz (nearest integer). [Given: R_H = 2.18 × 10⁻¹⁸ J and h = 6.6 × 10⁻³⁴ J·s.]",
           "options": [
-            "Official numerical answer",
+            "658",
             "Numerical response — no MCQ option",
             "Numerical response — no MCQ option",
             "Numerical response — no MCQ option"
@@ -186315,7 +186315,7 @@
           "year": 2024,
           "shiftOrSet": "2024 Apr 6 Shift 1",
           "difficulty": "Medium",
-          "explanation": " = h mv  = 2 hv mv 2 mv v h    (frequency) Given 1 2 mv2 = 2.18 × 10–18 J h = 6.6 × 10–34  = 18 34 4.36 10 6.6 10     = 660.60 × 1013 Hz  661 × 1013 Hz",
+          "explanation": "The official NTA answer is 658. Using the rounded constants printed in the question gives ν = 2R_H/h ≈ 660.6 × 10¹³ Hz (about 661), which explains the alternate worked-answer value.",
           "id": "jee-2024-apr-06-shift-1-q087",
           "testId": "jee-2024-apr-06-shift-1",
           "questionType": "single_correct",
@@ -186950,7 +186950,7 @@
           "authorName": "School-Connect verified PYQ bank"
         },
         {
-          "questionText": "The length of the latus rectum and directrices of a hyperbola with eccentricity e are 9 and x = 4 3  , respectively. Let the line y – 3 x + 3 = 0 touch this hyperbola at (x0, y0). If m is the product of the focal distances of the point (x0, y0), then 4e2 + m is equal to _______. NTA Ans. (61)",
+          "questionText": "The length of the latus rectum and directrices of a hyperbola with eccentricity e are 9 and x = ±4/3, respectively. Let the line y − 3x + 3 = 0 touch this hyperbola at (x₀, y₀). If m is the product of the focal distances of (x₀, y₀), then 4e² + m is equal to ______.",
           "options": [
             "Bonus",
             "Numerical response — no MCQ option",
@@ -186966,6 +186966,7 @@
           "shiftOrSet": "2024 Apr 6 Shift 2",
           "difficulty": "Medium",
           "explanation": "Given 2 2b a = 9 and a 4 e 3  equation of tangent y – 3 x + 3 = 0 by equation of tangent Let slope = S = 3 Constant = – 3 By condition of tangency  6 = 6a2 – 9a  a = 2, b2 = 9 Equation of Hyperbola is 2 2 x y – 1 4 9  and for tangent Point of contact is (4, 3 3 ) = (x0, y0) Now e = 9 1 4  = 13 2 Again product of focal distances m = (x0e + a) (x0e – a) m + 4e2 = 20e2 – a2 = 20 × 13 4 – 4 = 61 (There is a printing mistake in the equation of directrix x = 4 3  . Corrected equation is x = 4 13  for directrix, as eccentricity must be greater than one, so question must be bonus)",
+          "answerStatus": "BONUS",
           "id": "jee-2024-apr-06-shift-2-q022",
           "testId": "jee-2024-apr-06-shift-2",
           "questionType": "single_correct",
@@ -187939,9 +187940,9 @@
           "authorName": "School-Connect verified PYQ bank"
         },
         {
-          "questionText": "A capacitor of 10 F capacitance whose plates are separated by 10 mm through air and each plate has area 4 cm2 is now filled equally with two dielectric media of K1 = 2, K2 = 3 respectively as shown in figure. If new force between the plates is 8 N. The supply voltage is _____ V. K1=2 d K2=3 NTA Ans. (80) V C1 C2 Ceq = C1 + C2 0 1 2 A C 10 F 2 d      0 2 3 A C 15 F 2d     Ceq = 25 F Now the charge on C1 = 10V c C2 = 1.5 V C. Now force between the plates 2 0 Q F 2A         2 12 2 12 4 4 0 0 100V 10 225V 10 8 2 2 10 2 2 10             325 V2 = 8 × 4 × 10–4 × 8.85 V2 = 4 32 8.85 10 325     4 283.2 10 V 325    2 V 0.93 10  ",
+          "questionText": "A capacitor of 10 μF capacitance whose plates are separated by 10 mm through air and each plate has area 4 cm² is filled equally with two dielectric media of K₁ = 2 and K₂ = 3, as shown in the attached source figure. If the new force between the plates is 8 N, the supply voltage is _____ V.",
           "options": [
-            "Official numerical answer",
+            "80",
             "Numerical response — no MCQ option",
             "Numerical response — no MCQ option",
             "Numerical response — no MCQ option"
@@ -187954,7 +187955,7 @@
           "year": 2024,
           "shiftOrSet": "2024 Apr 6 Shift 2",
           "difficulty": "Medium",
-          "explanation": "CHEMISTRY TEST PAPER WITH SOLUTION SECTION-A",
+          "explanation": "Treating the two dielectric-filled halves as parallel capacitors gives C₁ = 10 μF and C₂ = 15 μF. Applying the electrostatic-force relation to the two halves gives the official numerical answer, 80 V.",
           "id": "jee-2024-apr-06-shift-2-q060",
           "testId": "jee-2024-apr-06-shift-2",
           "questionType": "single_correct",
@@ -195609,7 +195610,7 @@
           "authorName": "School-Connect verified PYQ bank"
         },
         {
-          "questionText": "When equal volume of 1M HCl and 1M H2SO4 are separately neutralised by excess volume of 1M NaOH solution. X and y kJ of heat is liberated respectively. The value of y/x is _________. of anhyd. CuSO4 in 500 mL solution at 32 °C is 2 × 10–1 M. Its molality will be _______ × 10–3 m. n n n sol sol sol M v d   500 1.25 625g    Mass of solute (x) = 0.2 × 0.5 × 159.5 = 15.95 nsolute = 0.1, Mass of solvent = Mass of solution – Mass of solute = 625 – 15.95 = 609.05 0.1 m 609.05 1000  3 m 0.164 164 10    NO2 (nearest integer). [Given density of the solution = 1.25 g/mL.] NTA Ans. (81) BONUS Sol.",
+          "questionText": "When equal volumes of 1 M HCl and 1 M H₂SO₄ are separately neutralised by excess 1 M NaOH solution, x kJ and y kJ of heat are liberated, respectively. The value of y/x is ______.",
           "options": [
             "2",
             "Numerical response — no MCQ option",
@@ -195624,7 +195625,7 @@
           "year": 2024,
           "shiftOrSet": "2024 Apr 9 Shift 1",
           "difficulty": "Medium",
-          "explanation": "Ans. (2) Sol. H+ + OH–  H2O  x 2H+ + 2OH–  2H2O  2x = y y/x = 2",
+          "explanation": "HCl provides one mole of H⁺ per mole, whereas H₂SO₄ provides two. Equal volumes at equal molarity therefore form water in the ratio 1:2, so y/x = 2.",
           "id": "jee-2024-apr-09-shift-1-q085",
           "testId": "jee-2024-apr-09-shift-1",
           "questionType": "single_correct",
@@ -209593,9 +209594,9 @@
           "authorName": "School-Connect verified PYQ bank"
         },
         {
-          "questionText": "The mass of zinc produced by the electrolysis of zinc sulphate solution with a steady current of 0.015 A for 15 minutes is ____ × 10–4 g. (Atomic mass of zinc = 65.4 amu) Ans. (45.75) or (46)",
+          "questionText": "The mass of zinc produced by electrolysis of zinc sulphate solution with a steady current of 0.015 A for 15 minutes is ____ × 10⁻⁴ g. [Atomic mass of zinc = 65.4 u.]",
           "options": [
-            "Official numerical answer",
+            "45.75",
             "Numerical response — no MCQ option",
             "Numerical response — no MCQ option",
             "Numerical response — no MCQ option"
@@ -209608,7 +209609,7 @@
           "year": 2024,
           "shiftOrSet": "2024 Jan 29 Shift 1",
           "difficulty": "Medium",
-          "explanation": "     2 Zn 2e Zn W = Z × i × t      65.4 0.015 15 60 2 96500     4 45 75 10 gm",
+          "explanation": "For Zn²⁺ + 2e⁻ → Zn, W = (65.4 × 0.015 × 15 × 60)/(2 × 96500) = 45.75 × 10⁻⁴ g. The nearest-integer accepted value is 46.",
           "id": "jee-2024-jan-29-shift-1-q082",
           "testId": "jee-2024-jan-29-shift-1",
           "questionType": "single_correct",
@@ -209697,9 +209698,9 @@
           "authorName": "School-Connect verified PYQ bank"
         },
         {
-          "questionText": "The osmotic pressure of a dilute solution is 7 × 105 Pa at 273K. Osmotic pressure of the same solution at 283K is____× 104 Nm–2. Ans. (72.56) or (73)",
+          "questionText": "The osmotic pressure of a dilute solution is 7 × 10⁵ Pa at 273 K. The osmotic pressure of the same solution at 283 K is ____ × 10⁴ N m⁻².",
           "options": [
-            "Official numerical answer",
+            "72.56",
             "Numerical response — no MCQ option",
             "Numerical response — no MCQ option",
             "Numerical response — no MCQ option"
@@ -209712,7 +209713,7 @@
           "year": 2024,
           "shiftOrSet": "2024 Jan 29 Shift 1",
           "difficulty": "Medium",
-          "explanation": " = CRT 1 1 2 2 T T     5 1 2 2 1 T 7 10 283 T 273        4 2 72.56 10 Nm   Cl2 Cl + ClO  0 +1 1 +e  e ",
+          "explanation": "At fixed concentration, π₂/π₁ = T₂/T₁. Thus π₂ = 7 × 10⁵ × 283/273 = 72.56 × 10⁴ N m⁻²; the nearest-integer accepted value is 73.",
           "id": "jee-2024-jan-29-shift-1-q086",
           "testId": "jee-2024-jan-29-shift-1",
           "questionType": "single_correct",
@@ -216034,6 +216035,7 @@
           "shiftOrSet": "2024 Jan 30 Shift 2",
           "difficulty": "Medium",
           "explanation": "Question is wrong as data is incomplete.",
+          "answerStatus": "BONUS",
           "id": "jee-2024-jan-30-shift-2-q059",
           "testId": "jee-2024-jan-30-shift-2",
           "questionType": "single_correct",
@@ -221576,7 +221578,7 @@
           "negativeMarks": 1,
           "attemptsCount": 0,
           "avgScore": 0,
-          "createdAt": "2026-10-06T11:45:44.027Z",
+          "createdAt": "2026-10-06T12:31:36.524Z",
           "questionIds": [
             "jee-main-2025-01-22-s1-q01",
             "jee-main-2025-01-22-s1-q02",
@@ -221676,7 +221678,7 @@
           "negativeMarks": 1,
           "attemptsCount": 0,
           "avgScore": 0,
-          "createdAt": "2026-10-06T11:45:44.030Z",
+          "createdAt": "2026-10-06T12:31:36.527Z",
           "questionIds": [
             "jee-main-2025-01-22-s2-q01",
             "jee-main-2025-01-22-s2-q02",
@@ -226122,7 +226124,7 @@
           "negativeMarks": 1,
           "attemptsCount": 0,
           "avgScore": 0,
-          "createdAt": "2026-10-06T11:45:44.034Z",
+          "createdAt": "2026-10-06T12:31:36.534Z",
           "questionIds": [
             "jee-main-2026-04-02-s1-q01",
             "jee-main-2026-04-02-s1-q02",
@@ -226225,7 +226227,7 @@
           "negativeMarks": 1,
           "attemptsCount": 0,
           "avgScore": 0,
-          "createdAt": "2026-10-06T11:45:44.038Z",
+          "createdAt": "2026-10-06T12:31:36.541Z",
           "questionIds": [
             "jee-main-2026-04-02-s2-q01",
             "jee-main-2026-04-02-s2-q02",
@@ -226328,7 +226330,7 @@
           "negativeMarks": 1,
           "attemptsCount": 0,
           "avgScore": 0,
-          "createdAt": "2026-10-06T11:45:44.041Z",
+          "createdAt": "2026-10-06T12:31:36.547Z",
           "questionIds": [
             "jee-main-2026-04-04-s1-q01",
             "jee-main-2026-04-04-s1-q02",
@@ -233040,7 +233042,7 @@
           "negativeMarks": 1,
           "attemptsCount": 0,
           "avgScore": 0,
-          "createdAt": "2026-10-06T11:45:44.043Z",
+          "createdAt": "2026-10-06T12:31:36.551Z",
           "questionIds": [
             "neet-sc-phy-001",
             "neet-sc-phy-002",

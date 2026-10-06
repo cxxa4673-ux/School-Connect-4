@@ -1513,9 +1513,9 @@
     "explanation": "2rn = nd 2 0 d n 2 a n Z   2 0 d 4 2 a 4 1   d 0 8 a "
   },
   {
-    "questionText": "Only 2 mL of KMnO4 solution of unknown molarity is required to reach the end point of a titration of 20 mL of oxalic acid (2 M) in acidic medium. The molarity of KMnO4 solution should be ________ M. NTA Ans. (50)",
+    "questionText": "Only 2 mL of KMnO₄ solution of unknown molarity is required to reach the end point of a titration of 20 mL of oxalic acid (2 M) in acidic medium. The molarity of KMnO₄ solution should be ______ M.",
     "options": [
-      "Official numerical answer",
+      "8",
       "Numerical response — no MCQ option",
       "Numerical response — no MCQ option",
       "Numerical response — no MCQ option"
@@ -1528,7 +1528,7 @@
     "year": 2024,
     "shiftOrSet": "2024 Apr 4 Shift 1",
     "difficulty": "Medium",
-    "explanation": "eq.(KMnO4) = eq.(H2C2O4) M × 2 × 5 = 2 × 20 × 2 M = 8M"
+    "explanation": "Equivalents of KMnO₄ and oxalic acid are equal: M × 2 × 5 = 2 × 20 × 2, so M = 8 M. The printed NTA key value 50 is inconsistent with the supplied data."
   },
   {
     "questionText": "Consider the following reaction MnO2 + KOH + O2  A + H2O. Product ‘A’ in neutral or acidic medium disproportionate to give products ‘B’ and ‘C’ along with water. The sum of spin-only magnetic moment values of B and C is __________ BM. (nearest integer) (Given atomic number of Mn is 25)",

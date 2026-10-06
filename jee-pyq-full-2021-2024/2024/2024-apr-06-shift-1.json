@@ -1548,9 +1548,9 @@
     "explanation": "CH3 – C C–CH3 3 Na/liq.NH  H C=C CH3 CH3 H dil. KMnO4 C C CH3 CH3 OH OH H H (Product P)"
   },
   {
-    "questionText": "Frequency of the de-Broglie wave of election in Bohr's first orbit of hydrogen atom is ____ × 1013 Hz (nearest integer). [Given : RH (Rydberg constant) = 2.18 × 10–18 J. h (Plank's constant) = 6.6 × 10–34 J.s.] Allen Ans. (661) NTA Ans. (658)",
+    "questionText": "Frequency of the de Broglie wave of an electron in Bohr's first orbit of hydrogen atom is ____ × 10¹³ Hz (nearest integer). [Given: R_H = 2.18 × 10⁻¹⁸ J and h = 6.6 × 10⁻³⁴ J·s.]",
     "options": [
-      "Official numerical answer",
+      "658",
       "Numerical response — no MCQ option",
       "Numerical response — no MCQ option",
       "Numerical response — no MCQ option"
@@ -1563,7 +1563,7 @@
     "year": 2024,
     "shiftOrSet": "2024 Apr 6 Shift 1",
     "difficulty": "Medium",
-    "explanation": " = h mv  = 2 hv mv 2 mv v h    (frequency) Given 1 2 mv2 = 2.18 × 10–18 J h = 6.6 × 10–34  = 18 34 4.36 10 6.6 10     = 660.60 × 1013 Hz  661 × 1013 Hz"
+    "explanation": "The official NTA answer is 658. Using the rounded constants printed in the question gives ν = 2R_H/h ≈ 660.6 × 10¹³ Hz (about 661), which explains the alternate worked-answer value."
   },
   {
     "questionText": "The major products from the following reaction sequence are product A and product B. B (i) Br2 (ii) alc. KOH (3 eq.) (i) Br2 (ii) O– Na+ (1.0 eq.) A The total sum of  electrons in product A and product B are ______ (nearest integer)",
