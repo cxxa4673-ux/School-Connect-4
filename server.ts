@@ -2,7 +2,7 @@ import { registerInstitutionLinks } from './src/server/institutionLinks';
 import { registerPlatformContent } from './src/server/platformContent';
 import { registerSyllabusAuthoring } from './src/server/syllabusAuthoring';
 import { loadScorablePaper, storedQuestionIds, PaperError } from './src/server/preparationPaper';
-import { listQuestionBanks, getQuestionBank, allBankTestIds, bankAsClientPayload, installBank } from './src/server/questionBanks';
+import { listQuestionBanks, getQuestionBank, loadQuestionBank, isSupabaseOnlyBank, allBankTestIds, bankAsClientPayload, installBank } from './src/server/questionBanks';
 import express, { Request, Response, NextFunction } from 'express';
 import path from 'path';
 import fs from 'fs';
@@ -7254,14 +7254,31 @@ app.get('/api/question-banks', requireAppAuth, async (req: Request, res: Respons
   }
 });
 
+// Install is staff-only. Teachers and institution admins carry the right role;
+// the PLATFORM ADMIN (Admin Console → Question Bank) is recognised by email —
+// that account often signs in as a student/teacher but owns the deployment.
+const requireBankInstaller = (req: Request, res: Response, next: NextFunction): void => {
+  const user = (req as AuthedRequest).user as { role?: string; email?: string } | undefined;
+  const role = String(user?.role || '');
+  if (role === 'institution_admin' || role === 'teacher' || isPlatformAdminEmail(user?.email)) {
+    next();
+    return;
+  }
+  res.status(403).json({
+    ok: false,
+    code: 'FORBIDDEN',
+    message: 'Question banks can only be installed by a teacher, an institution admin, or the platform admin.',
+  });
+};
+
 app.post(
   '/api/question-banks/:bankId/install',
   requireAppAuth,
-  requireRole('institution_admin', 'teacher') as unknown as (req: Request, res: Response, next: NextFunction) => void,
+  requireBankInstaller,
   bankInstallLimiter,
   async (req: Request, res: Response) => {
     try {
-      const bank = getQuestionBank(sanitizeString(req.params?.bankId, 80));
+      const bank = await loadQuestionBank(sanitizeString(req.params?.bankId, 80));
       if (!bank) {
         return res.status(404).json({ ok: false, code: 'BANK_NOT_FOUND', message: 'That question bank does not exist.' });
       }
@@ -7271,6 +7288,13 @@ app.post(
       // stores them on-device (its own seeded questions already live there with
       // their keys, so this does not widen what that browser can see).
       if (req.body?.mode === 'local') {
+        if (isSupabaseOnlyBank(bank.id)) {
+          return res.status(413).json({
+            ok: false,
+            code: 'BANK_TOO_LARGE_FOR_LOCAL',
+            message: `${bank.title} has ${bank.questions.length.toLocaleString('en-IN')} questions — too large to store on this device. Connect a Supabase backend to install it.`,
+          });
+        }
         const payload = bankAsClientPayload(bank);
         return res.json({
           ok: true,

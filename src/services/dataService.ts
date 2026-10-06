@@ -1385,7 +1385,13 @@ const FETCH_MAX_PAGES = 5; // 5000 rows; beyond that the caller must filter
 export async function fetchCollection<RowType>(
   collection: CollectionKey,
   filter?: Record<string, unknown>,
-  signal?: AbortSignal
+  signal?: AbortSignal,
+  /**
+   * Page bound override for narrow, known-large reads (e.g. one subject of the
+   * 15k-question JEE Main PYQ bank). The 5,000-row default stays for everything
+   * else so a broad query can still never pull the whole database.
+   */
+  maxPages: number = FETCH_MAX_PAGES
 ): Promise<RowType[]> {
   // An offline read is a cache hit, not a backend/schema failure. AppContext
   // re-runs hydration on the browser's next online event.
@@ -1431,7 +1437,7 @@ export async function fetchCollection<RowType>(
       return signal ? query.abortSignal(signal) : query;
     };
 
-    for (let page = 0; page < FETCH_MAX_PAGES; page++) {
+    for (let page = 0; page < maxPages; page++) {
       let { data, error } = await runPage(page, wantSoftDeleteFilter);
 
       // The read source has no `deleted_at` column (a view created before
@@ -1457,9 +1463,9 @@ export async function fetchCollection<RowType>(
       const rows = (data as Record<string, unknown>[]) || [];
       out.push(...rows);
       if (rows.length < FETCH_PAGE_SIZE) break;
-      if (page === FETCH_MAX_PAGES - 1) {
-        recordCollectionError(table, `Response truncated at ${FETCH_MAX_PAGES * FETCH_PAGE_SIZE} rows — narrow the query.`);
-        console.warn(`[dataService] ${table}: hit the ${FETCH_MAX_PAGES * FETCH_PAGE_SIZE}-row fetch cap; results truncated.`);
+      if (page === maxPages - 1) {
+        recordCollectionError(table, `Response truncated at ${maxPages * FETCH_PAGE_SIZE} rows — narrow the query.`);
+        console.warn(`[dataService] ${table}: hit the ${maxPages * FETCH_PAGE_SIZE}-row fetch cap; results truncated.`);
       }
     }
     clearCollectionError(table);
@@ -1492,11 +1498,16 @@ export async function fetchQuestionsByTest(testId: string): Promise<Question[]> 
   }
 }
 
-export async function fetchQuestionsSafe(examType?: string): Promise<Question[]> {
+export async function fetchQuestionsSafe(examType?: string, subject?: string): Promise<Question[]> {
   try {
-    // At the 5,000-row global bank cap, the NEET explorer can repeat this safe
-    // read scoped to one exam so older date-wise papers are not silently lost.
-    const rows = await fetchCollection<Question>('questions', examType ? { exam_type: examType } : undefined);
+    // At the 5,000-row global bank cap, the PYQ explorer repeats this safe read
+    // scoped to one exam (and, for JEE Main's ~15k ExamGOAL PYQs, to one
+    // exam + subject) so older papers are not silently lost. Scoped reads get a
+    // higher page bound: a single JEE subject alone is ~5,100 questions.
+    const filter: Record<string, unknown> | undefined = examType
+      ? { exam_type: examType, ...(subject ? { subject } : {}) }
+      : undefined;
+    const rows = await fetchCollection<Question>('questions', filter, undefined, filter ? 10 : undefined);
     return Array.isArray(rows) ? rows.filter((q) => q && q.id && q.questionText) : [];
   } catch (err) {
     console.warn('[dataService] fetchQuestionsSafe failed:', err);

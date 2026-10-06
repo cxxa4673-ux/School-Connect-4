@@ -187,19 +187,37 @@ export const PYQExplorer: React.FC = () => {
   /** The home filter panel is gone — the chapter flow owns filtering now,
    *  so the exam scope simply follows the app-wide current exam. */
   const selectedExam = currentExam;
-  const [completeNeetBank, setCompleteNeetBank] = useState<Question[] | null>(null);
+  const [completeExamBank, setCompleteExamBank] = useState<{ exam: string; rows: Question[] } | null>(null);
   useEffect(() => {
     // The shared context intentionally caps its all-exam snapshot at 5,000
-    // safe rows. If that cap is hit, re-read only NEET; 23 dated paper patterns
-    // fit under 5,000 slots even when other exams fill the shared bank first.
-    if (selectedExam !== 'NEET UG' || getStorageMode() !== 'supabase' || questions.length < 5000) {
-      setCompleteNeetBank(null);
+    // safe rows. If that cap is hit, re-read ONLY the selected exam so its
+    // older papers are not silently lost. JEE Main is special: the installed
+    // ExamGOAL PYQ bank alone is ~15k questions — a single exam-scoped read
+    // would be truncated too, so it is fetched one subject at a time
+    // (~5.1k/subject, inside the scoped 10k bound).
+    if (getStorageMode() !== 'supabase' || questions.length < 5000) {
+      setCompleteExamBank(null);
       return;
     }
     let active = true;
-    fetchQuestionsSafe('NEET UG').then((rows) => {
-      if (active && !getCollectionError('questions')) {
-        setCompleteNeetBank(isDemoUser(currentUser) ? rows : stripDemoRecords(rows, currentUser));
+    const exam = selectedExam;
+    const load = async (): Promise<Question[]> => {
+      if (exam === 'JEE Main' || exam === 'JEE Advanced') {
+        const perSubject = await Promise.all(
+          ['Physics', 'Chemistry', 'Mathematics'].map((s) => fetchQuestionsSafe(exam, s))
+        );
+        const merged = new Map<string, Question>();
+        for (const rows of perSubject) for (const q of rows) merged.set(q.id, q);
+        return [...merged.values()];
+      }
+      return fetchQuestionsSafe(exam);
+    };
+    void load().then((rows) => {
+      if (active && rows.length && !getCollectionError('questions')) {
+        setCompleteExamBank({
+          exam,
+          rows: isDemoUser(currentUser) ? rows : stripDemoRecords(rows, currentUser),
+        });
       }
     });
     return () => { active = false; };
@@ -211,13 +229,13 @@ export const PYQExplorer: React.FC = () => {
   );
 
   const directoryQuestions = useMemo(() => {
-    const rows = selectedExam === 'NEET UG' && completeNeetBank !== null
-      ? completeNeetBank
+    const rows = completeExamBank !== null && completeExamBank.exam === selectedExam
+      ? completeExamBank.rows
       : bank.filter((q) => q.examType === selectedExam);
     // Even a demo account must not mistake the hardcoded q_bio_1 for a
     // verified 2024 NEET PYQ. Keep demo examples out of NEET paper/test views.
     return selectedExam === 'NEET UG' ? rows.filter((q) => !isDemoRecord(q)) : rows;
-  }, [bank, selectedExam, completeNeetBank]);
+  }, [bank, selectedExam, completeExamBank]);
 
   const buildFromNeetFilters = (filters: NeetQuestionSelection, matchingCount: number) => {
     const chapters = filters.chapter

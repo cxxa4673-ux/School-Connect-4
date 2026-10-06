@@ -1,0 +1,514 @@
+{
+  "generatedAt": "2026-10-06T18:09:34.727Z",
+  "generator": "scripts/build-jee-pyq-examgoal.mjs",
+  "source": "github.com/HostServer001/jee_mains_pyqs_data_base (exam_goal_db, commit da6d0b9)",
+  "licence": "Community dataset — HostServer001/jee_mains_pyqs_data_base (ExamGOAL-derived JEE Main PYQs, shared for personal/educational use; figures load from cdn.examgoal.net).",
+  "totals": {
+    "sourceQuestions": 15228,
+    "converted": 15194,
+    "skipped": {
+      "mcqm": 23,
+      "noAnswer": 8,
+      "badAnswer": 3,
+      "emptyText": 0
+    }
+  },
+  "banks": [
+    {
+      "id": "jee-main-pyq-eg-physics",
+      "file": "physics.json",
+      "title": "JEE Main PYQ 2002–2025 — Physics (ExamGOAL, 5,083 Qs)",
+      "exam": "JEE Main",
+      "description": "Every Physics previous-year question of JEE Main / AIEEE 2002–2025 from the community ExamGOAL dataset — 5,083 questions with solutions across 28 chapters, chapter-tagged for the PYQ Explorer plus one latest-25 CBT practice paper per chapter.",
+      "licence": "Community dataset — HostServer001/jee_mains_pyqs_data_base (ExamGOAL-derived JEE Main PYQs, shared for personal/educational use; figures load from cdn.examgoal.net).",
+      "questionCount": 5083,
+      "supabaseOnly": true,
+      "tests": [
+        {
+          "id": "jee-eg-physics-alternating-current",
+          "title": "Alternating Current — JEE Main PYQ Practice (Physics)",
+          "questionCount": 25
+        },
+        {
+          "id": "jee-eg-physics-atoms-and-nuclei",
+          "title": "Atoms and Nuclei — JEE Main PYQ Practice (Physics)",
+          "questionCount": 25
+        },
+        {
+          "id": "jee-eg-physics-capacitor",
+          "title": "Capacitor — JEE Main PYQ Practice (Physics)",
+          "questionCount": 25
+        },
+        {
+          "id": "jee-eg-physics-center-of-mass",
+          "title": "Center of Mass — JEE Main PYQ Practice (Physics)",
+          "questionCount": 25
+        },
+        {
+          "id": "jee-eg-physics-circular-motion",
+          "title": "Circular Motion — JEE Main PYQ Practice (Physics)",
+          "questionCount": 25
+        },
+        {
+          "id": "jee-eg-physics-communication-systems",
+          "title": "Communication Systems — JEE Main PYQ Practice (Physics)",
+          "questionCount": 25
+        },
+        {
+          "id": "jee-eg-physics-current-electricity",
+          "title": "Current Electricity — JEE Main PYQ Practice (Physics)",
+          "questionCount": 25
+        },
+        {
+          "id": "jee-eg-physics-dual-nature-of-radiation",
+          "title": "Dual Nature of Radiation — JEE Main PYQ Practice (Physics)",
+          "questionCount": 25
+        },
+        {
+          "id": "jee-eg-physics-electromagnetic-induction",
+          "title": "Electromagnetic Induction — JEE Main PYQ Practice (Physics)",
+          "questionCount": 25
+        },
+        {
+          "id": "jee-eg-physics-electromagnetic-waves",
+          "title": "Electromagnetic Waves — JEE Main PYQ Practice (Physics)",
+          "questionCount": 25
+        },
+        {
+          "id": "jee-eg-physics-electronic-devices",
+          "title": "Electronic Devices — JEE Main PYQ Practice (Physics)",
+          "questionCount": 25
+        },
+        {
+          "id": "jee-eg-physics-electrostatics",
+          "title": "Electrostatics — JEE Main PYQ Practice (Physics)",
+          "questionCount": 25
+        },
+        {
+          "id": "jee-eg-physics-geometrical-optics",
+          "title": "Geometrical Optics — JEE Main PYQ Practice (Physics)",
+          "questionCount": 25
+        },
+        {
+          "id": "jee-eg-physics-gravitation",
+          "title": "Gravitation — JEE Main PYQ Practice (Physics)",
+          "questionCount": 25
+        },
+        {
+          "id": "jee-eg-physics-heat-and-thermodynamics",
+          "title": "Heat and Thermodynamics — JEE Main PYQ Practice (Physics)",
+          "questionCount": 25
+        },
+        {
+          "id": "jee-eg-physics-laws-of-motion",
+          "title": "Laws of Motion — JEE Main PYQ Practice (Physics)",
+          "questionCount": 25
+        },
+        {
+          "id": "jee-eg-physics-magnetic-properties-of-matter",
+          "title": "Magnetic Properties of Matter — JEE Main PYQ Practice (Physics)",
+          "questionCount": 25
+        },
+        {
+          "id": "jee-eg-physics-magnetics",
+          "title": "Magnetics — JEE Main PYQ Practice (Physics)",
+          "questionCount": 25
+        },
+        {
+          "id": "jee-eg-physics-motion-in-a-plane",
+          "title": "Motion In A Plane — JEE Main PYQ Practice (Physics)",
+          "questionCount": 25
+        },
+        {
+          "id": "jee-eg-physics-motion-in-a-straight-line",
+          "title": "Motion In A Straight Line — JEE Main PYQ Practice (Physics)",
+          "questionCount": 25
+        },
+        {
+          "id": "jee-eg-physics-properties-of-matter",
+          "title": "Properties of Matter — JEE Main PYQ Practice (Physics)",
+          "questionCount": 25
+        },
+        {
+          "id": "jee-eg-physics-rotational-motion",
+          "title": "Rotational Motion — JEE Main PYQ Practice (Physics)",
+          "questionCount": 25
+        },
+        {
+          "id": "jee-eg-physics-simple-harmonic-motion",
+          "title": "Simple Harmonic Motion — JEE Main PYQ Practice (Physics)",
+          "questionCount": 25
+        },
+        {
+          "id": "jee-eg-physics-units-and-measurements",
+          "title": "Units and Measurements — JEE Main PYQ Practice (Physics)",
+          "questionCount": 25
+        },
+        {
+          "id": "jee-eg-physics-vector-algebra",
+          "title": "Vector Algebra — JEE Main PYQ Practice (Physics)",
+          "questionCount": 25
+        },
+        {
+          "id": "jee-eg-physics-wave-optics",
+          "title": "Wave Optics — JEE Main PYQ Practice (Physics)",
+          "questionCount": 25
+        },
+        {
+          "id": "jee-eg-physics-waves",
+          "title": "Waves — JEE Main PYQ Practice (Physics)",
+          "questionCount": 25
+        },
+        {
+          "id": "jee-eg-physics-work-power-and-energy",
+          "title": "Work Power and Energy — JEE Main PYQ Practice (Physics)",
+          "questionCount": 25
+        }
+      ]
+    },
+    {
+      "id": "jee-main-pyq-eg-chemistry",
+      "file": "chemistry.json",
+      "title": "JEE Main PYQ 2002–2025 — Chemistry (ExamGOAL, 5,074 Qs)",
+      "exam": "JEE Main",
+      "description": "Every Chemistry previous-year question of JEE Main / AIEEE 2002–2025 from the community ExamGOAL dataset — 5,074 questions with solutions across 32 chapters, chapter-tagged for the PYQ Explorer plus one latest-25 CBT practice paper per chapter.",
+      "licence": "Community dataset — HostServer001/jee_mains_pyqs_data_base (ExamGOAL-derived JEE Main PYQs, shared for personal/educational use; figures load from cdn.examgoal.net).",
+      "questionCount": 5074,
+      "supabaseOnly": true,
+      "tests": [
+        {
+          "id": "jee-eg-chemistry-alcohols-phenols-and-ethers",
+          "title": "Alcohols Phenols and Ethers — JEE Main PYQ Practice (Chemistry)",
+          "questionCount": 25
+        },
+        {
+          "id": "jee-eg-chemistry-aldehydes-ketones-and-carboxylic-acids",
+          "title": "Aldehydes Ketones and Carboxylic Acids — JEE Main PYQ Practice (Chemistry)",
+          "questionCount": 25
+        },
+        {
+          "id": "jee-eg-chemistry-basics-of-organic-chemistry",
+          "title": "Basics of Organic Chemistry — JEE Main PYQ Practice (Chemistry)",
+          "questionCount": 25
+        },
+        {
+          "id": "jee-eg-chemistry-biomolecules",
+          "title": "Biomolecules — JEE Main PYQ Practice (Chemistry)",
+          "questionCount": 25
+        },
+        {
+          "id": "jee-eg-chemistry-chemical-bonding-and-molecular-structure",
+          "title": "Chemical Bonding and Molecular Structure — JEE Main PYQ Practice (Chemistry)",
+          "questionCount": 25
+        },
+        {
+          "id": "jee-eg-chemistry-chemical-equilibrium",
+          "title": "Chemical Equilibrium — JEE Main PYQ Practice (Chemistry)",
+          "questionCount": 25
+        },
+        {
+          "id": "jee-eg-chemistry-chemical-kinetics-and-nuclear-chemistry",
+          "title": "Chemical Kinetics and Nuclear Chemistry — JEE Main PYQ Practice (Chemistry)",
+          "questionCount": 25
+        },
+        {
+          "id": "jee-eg-chemistry-chemistry-in-everyday-life",
+          "title": "Chemistry In Everyday Life — JEE Main PYQ Practice (Chemistry)",
+          "questionCount": 25
+        },
+        {
+          "id": "jee-eg-chemistry-compounds-containing-nitrogen",
+          "title": "Compounds Containing Nitrogen — JEE Main PYQ Practice (Chemistry)",
+          "questionCount": 25
+        },
+        {
+          "id": "jee-eg-chemistry-coordination-compounds",
+          "title": "Coordination Compounds — JEE Main PYQ Practice (Chemistry)",
+          "questionCount": 25
+        },
+        {
+          "id": "jee-eg-chemistry-d-and-f-block-elements",
+          "title": "D and F Block Elements — JEE Main PYQ Practice (Chemistry)",
+          "questionCount": 25
+        },
+        {
+          "id": "jee-eg-chemistry-electrochemistry",
+          "title": "Electrochemistry — JEE Main PYQ Practice (Chemistry)",
+          "questionCount": 25
+        },
+        {
+          "id": "jee-eg-chemistry-environmental-chemistry",
+          "title": "Environmental Chemistry — JEE Main PYQ Practice (Chemistry)",
+          "questionCount": 25
+        },
+        {
+          "id": "jee-eg-chemistry-gaseous-state",
+          "title": "Gaseous State — JEE Main PYQ Practice (Chemistry)",
+          "questionCount": 25
+        },
+        {
+          "id": "jee-eg-chemistry-haloalkanes-and-haloarenes",
+          "title": "Haloalkanes and Haloarenes — JEE Main PYQ Practice (Chemistry)",
+          "questionCount": 25
+        },
+        {
+          "id": "jee-eg-chemistry-hydrocarbons",
+          "title": "Hydrocarbons — JEE Main PYQ Practice (Chemistry)",
+          "questionCount": 25
+        },
+        {
+          "id": "jee-eg-chemistry-hydrogen",
+          "title": "Hydrogen — JEE Main PYQ Practice (Chemistry)",
+          "questionCount": 25
+        },
+        {
+          "id": "jee-eg-chemistry-ionic-equilibrium",
+          "title": "Ionic Equilibrium — JEE Main PYQ Practice (Chemistry)",
+          "questionCount": 25
+        },
+        {
+          "id": "jee-eg-chemistry-isolation-of-elements",
+          "title": "Isolation of Elements — JEE Main PYQ Practice (Chemistry)",
+          "questionCount": 25
+        },
+        {
+          "id": "jee-eg-chemistry-p-block-elements",
+          "title": "P Block Elements — JEE Main PYQ Practice (Chemistry)",
+          "questionCount": 25
+        },
+        {
+          "id": "jee-eg-chemistry-periodic-table-and-periodicity",
+          "title": "Periodic Table and Periodicity — JEE Main PYQ Practice (Chemistry)",
+          "questionCount": 25
+        },
+        {
+          "id": "jee-eg-chemistry-polymers",
+          "title": "Polymers — JEE Main PYQ Practice (Chemistry)",
+          "questionCount": 25
+        },
+        {
+          "id": "jee-eg-chemistry-practical-organic-chemistry",
+          "title": "Practical Organic Chemistry — JEE Main PYQ Practice (Chemistry)",
+          "questionCount": 25
+        },
+        {
+          "id": "jee-eg-chemistry-redox-reactions",
+          "title": "Redox Reactions — JEE Main PYQ Practice (Chemistry)",
+          "questionCount": 25
+        },
+        {
+          "id": "jee-eg-chemistry-s-block-elements",
+          "title": "S Block Elements — JEE Main PYQ Practice (Chemistry)",
+          "questionCount": 25
+        },
+        {
+          "id": "jee-eg-chemistry-salt-analysis",
+          "title": "Salt Analysis — JEE Main PYQ Practice (Chemistry)",
+          "questionCount": 25
+        },
+        {
+          "id": "jee-eg-chemistry-solid-state",
+          "title": "Solid State — JEE Main PYQ Practice (Chemistry)",
+          "questionCount": 25
+        },
+        {
+          "id": "jee-eg-chemistry-solutions",
+          "title": "Solutions — JEE Main PYQ Practice (Chemistry)",
+          "questionCount": 25
+        },
+        {
+          "id": "jee-eg-chemistry-some-basic-concepts-of-chemistry",
+          "title": "Some Basic Concepts of Chemistry — JEE Main PYQ Practice (Chemistry)",
+          "questionCount": 25
+        },
+        {
+          "id": "jee-eg-chemistry-structure-of-atom",
+          "title": "Structure of Atom — JEE Main PYQ Practice (Chemistry)",
+          "questionCount": 25
+        },
+        {
+          "id": "jee-eg-chemistry-surface-chemistry",
+          "title": "Surface Chemistry — JEE Main PYQ Practice (Chemistry)",
+          "questionCount": 25
+        },
+        {
+          "id": "jee-eg-chemistry-thermodynamics",
+          "title": "Thermodynamics — JEE Main PYQ Practice (Chemistry)",
+          "questionCount": 25
+        }
+      ]
+    },
+    {
+      "id": "jee-main-pyq-eg-mathematics",
+      "file": "mathematics.json",
+      "title": "JEE Main PYQ 2002–2025 — Mathematics (ExamGOAL, 5,037 Qs)",
+      "exam": "JEE Main",
+      "description": "Every Mathematics previous-year question of JEE Main / AIEEE 2002–2025 from the community ExamGOAL dataset — 5,037 questions with solutions across 32 chapters, chapter-tagged for the PYQ Explorer plus one latest-25 CBT practice paper per chapter.",
+      "licence": "Community dataset — HostServer001/jee_mains_pyqs_data_base (ExamGOAL-derived JEE Main PYQs, shared for personal/educational use; figures load from cdn.examgoal.net).",
+      "questionCount": 5037,
+      "supabaseOnly": true,
+      "tests": [
+        {
+          "id": "jee-eg-mathematics-3d-geometry",
+          "title": "3d Geometry — JEE Main PYQ Practice (Mathematics)",
+          "questionCount": 25
+        },
+        {
+          "id": "jee-eg-mathematics-application-of-derivatives",
+          "title": "Application of Derivatives — JEE Main PYQ Practice (Mathematics)",
+          "questionCount": 25
+        },
+        {
+          "id": "jee-eg-mathematics-area-under-the-curves",
+          "title": "Area Under The Curves — JEE Main PYQ Practice (Mathematics)",
+          "questionCount": 25
+        },
+        {
+          "id": "jee-eg-mathematics-binomial-theorem",
+          "title": "Binomial Theorem — JEE Main PYQ Practice (Mathematics)",
+          "questionCount": 25
+        },
+        {
+          "id": "jee-eg-mathematics-circle",
+          "title": "Circle — JEE Main PYQ Practice (Mathematics)",
+          "questionCount": 25
+        },
+        {
+          "id": "jee-eg-mathematics-complex-numbers",
+          "title": "Complex Numbers — JEE Main PYQ Practice (Mathematics)",
+          "questionCount": 25
+        },
+        {
+          "id": "jee-eg-mathematics-definite-integration",
+          "title": "Definite Integration — JEE Main PYQ Practice (Mathematics)",
+          "questionCount": 25
+        },
+        {
+          "id": "jee-eg-mathematics-differential-equations",
+          "title": "Differential Equations — JEE Main PYQ Practice (Mathematics)",
+          "questionCount": 25
+        },
+        {
+          "id": "jee-eg-mathematics-differentiation",
+          "title": "Differentiation — JEE Main PYQ Practice (Mathematics)",
+          "questionCount": 25
+        },
+        {
+          "id": "jee-eg-mathematics-ellipse",
+          "title": "Ellipse — JEE Main PYQ Practice (Mathematics)",
+          "questionCount": 25
+        },
+        {
+          "id": "jee-eg-mathematics-functions",
+          "title": "Functions — JEE Main PYQ Practice (Mathematics)",
+          "questionCount": 25
+        },
+        {
+          "id": "jee-eg-mathematics-height-and-distance",
+          "title": "Height and Distance — JEE Main PYQ Practice (Mathematics)",
+          "questionCount": 25
+        },
+        {
+          "id": "jee-eg-mathematics-hyperbola",
+          "title": "Hyperbola — JEE Main PYQ Practice (Mathematics)",
+          "questionCount": 25
+        },
+        {
+          "id": "jee-eg-mathematics-indefinite-integrals",
+          "title": "Indefinite Integrals — JEE Main PYQ Practice (Mathematics)",
+          "questionCount": 25
+        },
+        {
+          "id": "jee-eg-mathematics-inverse-trigonometric-functions",
+          "title": "Inverse Trigonometric Functions — JEE Main PYQ Practice (Mathematics)",
+          "questionCount": 25
+        },
+        {
+          "id": "jee-eg-mathematics-limits-continuity-and-differentiability",
+          "title": "Limits Continuity and Differentiability — JEE Main PYQ Practice (Mathematics)",
+          "questionCount": 25
+        },
+        {
+          "id": "jee-eg-mathematics-logarithm",
+          "title": "Logarithm — JEE Main PYQ Practice (Mathematics)",
+          "questionCount": 8
+        },
+        {
+          "id": "jee-eg-mathematics-mathematical-induction",
+          "title": "Mathematical Induction — JEE Main PYQ Practice (Mathematics)",
+          "questionCount": 3
+        },
+        {
+          "id": "jee-eg-mathematics-mathematical-reasoning",
+          "title": "Mathematical Reasoning — JEE Main PYQ Practice (Mathematics)",
+          "questionCount": 25
+        },
+        {
+          "id": "jee-eg-mathematics-matrices-and-determinants",
+          "title": "Matrices and Determinants — JEE Main PYQ Practice (Mathematics)",
+          "questionCount": 25
+        },
+        {
+          "id": "jee-eg-mathematics-parabola",
+          "title": "Parabola — JEE Main PYQ Practice (Mathematics)",
+          "questionCount": 25
+        },
+        {
+          "id": "jee-eg-mathematics-permutations-and-combinations",
+          "title": "Permutations and Combinations — JEE Main PYQ Practice (Mathematics)",
+          "questionCount": 25
+        },
+        {
+          "id": "jee-eg-mathematics-probability",
+          "title": "Probability — JEE Main PYQ Practice (Mathematics)",
+          "questionCount": 25
+        },
+        {
+          "id": "jee-eg-mathematics-properties-of-triangle",
+          "title": "Properties of Triangle — JEE Main PYQ Practice (Mathematics)",
+          "questionCount": 25
+        },
+        {
+          "id": "jee-eg-mathematics-quadratic-equation-and-inequalities",
+          "title": "Quadratic Equation and Inequalities — JEE Main PYQ Practice (Mathematics)",
+          "questionCount": 25
+        },
+        {
+          "id": "jee-eg-mathematics-sequences-and-series",
+          "title": "Sequences and Series — JEE Main PYQ Practice (Mathematics)",
+          "questionCount": 25
+        },
+        {
+          "id": "jee-eg-mathematics-sets-and-relations",
+          "title": "Sets and Relations — JEE Main PYQ Practice (Mathematics)",
+          "questionCount": 25
+        },
+        {
+          "id": "jee-eg-mathematics-statistics",
+          "title": "Statistics — JEE Main PYQ Practice (Mathematics)",
+          "questionCount": 25
+        },
+        {
+          "id": "jee-eg-mathematics-straight-lines-and-pair-of-straight-lines",
+          "title": "Straight Lines and Pair of Straight Lines — JEE Main PYQ Practice (Mathematics)",
+          "questionCount": 25
+        },
+        {
+          "id": "jee-eg-mathematics-trigonometric-functions-and-equations",
+          "title": "Trigonometric Functions and Equations — JEE Main PYQ Practice (Mathematics)",
+          "questionCount": 25
+        },
+        {
+          "id": "jee-eg-mathematics-trigonometric-ratio-and-identites",
+          "title": "Trigonometric Ratio and Identites — JEE Main PYQ Practice (Mathematics)",
+          "questionCount": 25
+        },
+        {
+          "id": "jee-eg-mathematics-vector-algebra",
+          "title": "Vector Algebra — JEE Main PYQ Practice (Mathematics)",
+          "questionCount": 25
+        }
+      ]
+    }
+  ]
+}

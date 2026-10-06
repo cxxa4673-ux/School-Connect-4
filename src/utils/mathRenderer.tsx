@@ -76,18 +76,59 @@ const INLINE_CLASSES: Record<InlineTone, { strong: string; em: string; code: str
   },
 };
 
+/**
+ * Question figures: the ExamGOAL JEE Main PYQ bank ships images as markdown
+ * `![fig](https://…cdn.examgoal.net/…)`. Only HTTPS images from these CDN
+ * hosts render as <img> — any other URL stays plain text, so AI output or a
+ * malicious question can never turn this into a tracking pixel / hotlink.
+ */
+const IMAGE_HOST_ALLOWLIST = /(^|\.)cdn\.examgoal\.net$/i;
+
+function allowedImageSrc(url: string): string | null {
+  try {
+    const parsed = new URL(url);
+    if (parsed.protocol !== 'https:') return null;
+    return IMAGE_HOST_ALLOWLIST.test(parsed.hostname) ? parsed.href : null;
+  } catch {
+    return null;
+  }
+}
+
 export function renderMarkdownInline(
   text: string,
   keyPrefix: string,
   tone: InlineTone = 'auto'
 ): React.ReactNode[] {
   const nodes: React.ReactNode[] = [];
-  const parts = text.split(/(\*\*[^*]+\*\*|\*[^*]+\*|`[^`]+`)/g);
+  const parts = text.split(/(!\[[^\]]*\]\([^)\s]+\)|\*\*[^*]+\*\*|\*[^*]+\*|`[^`]+`)/g);
   const classes = INLINE_CLASSES[tone] || INLINE_CLASSES.auto;
 
   parts.forEach((part, i) => {
     if (part === undefined || part === '') return;
     const key = `${keyPrefix}-${i}`;
+    const image = part.startsWith('![') ? part.match(/^!\[([^\]]*)\]\(([^)\s]+)\)$/) : null;
+    if (image) {
+      const src = allowedImageSrc(image[2]);
+      if (src) {
+        nodes.push(
+          // White backing on purpose: the figures are PNGs with dark strokes on
+          // a transparent background — invisible on the app's dark cards.
+          <img
+            key={key}
+            src={src}
+            alt={image[1] || 'Question figure'}
+            loading="lazy"
+            decoding="async"
+            referrerPolicy="no-referrer"
+            className="my-2 inline-block max-w-full rounded-lg bg-white p-1.5 align-middle"
+            style={{ maxHeight: '22rem' }}
+          />
+        );
+      } else {
+        nodes.push(part);
+      }
+      return;
+    }
     if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
       nodes.push(
         <strong key={key} className={classes.strong}>

@@ -15,6 +15,8 @@ import path from 'node:path';
 import {
   listQuestionBanks,
   getQuestionBank,
+  loadQuestionBank,
+  isSupabaseOnlyBank,
   allBankTestIds,
   bankToRows,
   bankAsClientPayload,
@@ -34,10 +36,21 @@ describe('bundled question banks', () => {
     expect(ids).toContain('jee-main-pyq-2025');
     expect(ids).toContain('jee-main-pyq-2026');
     expect(ids).toContain('neet-ug-practice');
+    // The chapterwise ExamGOAL JEE Main PYQ banks (2002–2025, ~15k questions).
+    expect(ids).toContain('jee-main-pyq-eg-physics');
+    expect(ids).toContain('jee-main-pyq-eg-chemistry');
+    expect(ids).toContain('jee-main-pyq-eg-mathematics');
     for (const b of banks) {
       expect(b.questionCount).toBeGreaterThan(0);
       expect(b.tests.length).toBeGreaterThan(0);
       expect(b.licence.length).toBeGreaterThan(0);
+    }
+  });
+
+  it('flags only the big ExamGOAL banks as supabase-only', () => {
+    for (const b of banks) {
+      expect(Boolean(b.supabaseOnly)).toBe(b.id.startsWith('jee-main-pyq-eg-'));
+      expect(isSupabaseOnlyBank(b.id)).toBe(b.id.startsWith('jee-main-pyq-eg-'));
     }
   });
 
@@ -47,10 +60,12 @@ describe('bundled question banks', () => {
     expect(json).not.toContain('correctOptionIndex');
   });
 
-  it('every paper resolves all of its questionIds and every question has a solution', () => {
+  it('every paper resolves all of its questionIds and every question has a solution', async () => {
     const seen = new Set<string>();
     for (const summary of banks) {
-      const bank = getQuestionBank(summary.id)!;
+      const bank = (await loadQuestionBank(summary.id))!;
+      expect(bank, `bank ${summary.id} failed to load`).toBeTruthy();
+      expect(bank.questions.length).toBe(summary.questionCount);
       const byId = new Map(bank.questions.map((q) => [q.id, q]));
       for (const t of bank.tests) {
         expect(t.questionIds.length).toBeGreaterThan(0);
@@ -82,7 +97,9 @@ describe('bundled question banks', () => {
     const file = path.resolve(__dirname, '../../../data/question-banks/install-bundle.json');
     const raw = JSON.parse(fs.readFileSync(file, 'utf8')) as { version: number; banks: { id: string }[] };
     expect(raw.version).toBe(1);
-    expect(raw.banks.map((b) => b.id)).toEqual(banks.map((b) => b.id));
+    // The small bundled banks come first; the lazy ExamGOAL banks follow.
+    const bundled = banks.filter((b) => !b.supabaseOnly);
+    expect(raw.banks.map((b) => b.id)).toEqual(bundled.map((b) => b.id));
     expect(allBankTestIds().length).toBe(banks.reduce((n, b) => n + b.tests.length, 0));
   });
 
@@ -90,6 +107,19 @@ describe('bundled question banks', () => {
     expect(getQuestionBank('nope')).toBeNull();
     expect(getQuestionBank('')).toBeNull();
     expect(getQuestionBank(' jee-main-pyq-2025 ')?.id).toBe('jee-main-pyq-2025');
+  });
+
+  it('the ExamGOAL banks stay OUT of the sync bundle (lazy load + no local-seed)', async () => {
+    // local-seed iterates getQuestionBank(), which must not resolve them…
+    expect(getQuestionBank('jee-main-pyq-eg-physics')).toBeNull();
+    // …but the install route's async loader must.
+    const bank = await loadQuestionBank('jee-main-pyq-eg-physics');
+    expect(bank?.id).toBe('jee-main-pyq-eg-physics');
+    expect(bank!.questions.length).toBeGreaterThan(4000);
+    expect(await loadQuestionBank('nope')).toBeNull();
+    // Every chapter question carries its chapter test's id so the installed
+    // counter (count of questions per test_id) reports the FULL bank.
+    for (const q of bank!.questions) expect(typeof q.testId).toBe('string');
   });
 });
 

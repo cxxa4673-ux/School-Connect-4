@@ -97,7 +97,9 @@ export const QuestionBankManager: React.FC = () => {
 
   const isInstalledAll = (bank: QuestionBankSummary) =>
     !!bank.installed && bank.installed.tests === bank.tests.length && bank.installed.questions >= bank.questionCount;
-  const pendingBanks = (banks || []).filter((b) => !isInstalledAll(b));
+  /** ~5k-question ExamGOAL banks cannot be stored on-device in local/demo mode. */
+  const isLocalBlocked = (bank: QuestionBankSummary) => localMode && Boolean(bank.supabaseOnly);
+  const pendingBanks = (banks || []).filter((b) => !isInstalledAll(b) && !isLocalBlocked(b));
   const [installingAll, setInstallingAll] = useState(false);
   const installAll = async () => {
     if (!pendingBanks.length) return;
@@ -214,6 +216,7 @@ export const QuestionBankManager: React.FC = () => {
               const installedAll = bank.installed && bank.installed.tests === bank.tests.length && bank.installed.questions >= bank.questionCount;
               const partly = bank.installed && !installedAll && bank.installed.tests > 0;
               const busy = installing === bank.id;
+              const localBlocked = isLocalBlocked(bank);
               return (
                 <li key={bank.id} className="rounded-lg border border-slate-800 bg-slate-950/60 p-3">
                   <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
@@ -239,17 +242,28 @@ export const QuestionBankManager: React.FC = () => {
                         {bank.tests.length} paper{bank.tests.length === 1 ? '' : 's'} · {bank.questionCount} questions, all with solutions
                       </p>
                       <ul className="mt-1 text-[11px] text-slate-500 space-y-0.5">
-                        {bank.tests.map((t) => (
+                        {bank.tests.slice(0, 6).map((t) => (
                           <li key={t.id}>
                             • {t.title} <span className="text-slate-600">({t.questionCount} Q)</span>
                           </li>
                         ))}
+                        {bank.tests.length > 6 && (
+                          <li className="text-slate-600">
+                            … + {bank.tests.length - 6} more chapter papers
+                          </li>
+                        )}
                       </ul>
+                      {localBlocked && (
+                        <p className="mt-1.5 flex items-start gap-1.5 text-[11px] text-amber-300">
+                          <AlertTriangle className="w-3 h-3 mt-0.5 shrink-0" />
+                          Too large for on-device storage — install needs this site's database backend.
+                        </p>
+                      )}
                       <p className="text-[10px] text-slate-500 mt-1.5">Licence: {bank.licence}</p>
                     </div>
                     <Button variant="ghost"
                       type="button"
-                      disabled={!isStaff || busy || installing !== null}
+                      disabled={!isStaff || busy || installing !== null || localBlocked}
                       onClick={() => install(bank)}
                       className="shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-cyan-600 hover:bg-cyan-500 disabled:opacity-50 disabled:cursor-not-allowed text-white text-xs font-bold transition"
                     >
