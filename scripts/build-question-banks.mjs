@@ -657,6 +657,7 @@ function main() {
   const jee2021Tests = loadLocalJeeBank(2021);
   const jee2022Tests = loadLocalJeeBank(2022);
   const jee2023Tests = loadLocalJeeBank(2023);
+  const jee2024Tests = loadLocalJeeBank(2024);
   write('install-bundle.json', {
     version: 1,
     generatedAt: new Date().toISOString(),
@@ -684,6 +685,14 @@ function main() {
         'Complete verified 2023 shift bank with all Physics, Chemistry and Mathematics source questions, including OCR-recovered scanned pages.',
         LICENCE_SC,
         jee2023Tests,
+      ),
+      bankOf(
+        'jee-main-pyq-2024',
+        'JEE Main 2024 PYQ – All 20 shifts',
+        'JEE Main',
+        'Complete verified 2024 shift bank with all Mathematics, Physics and Chemistry source questions and Drive-hosted visual source pages.',
+        LICENCE_SC,
+        jee2024Tests,
       ),
       bankOf(
         'jee-main-pyq-2025',
@@ -722,7 +731,7 @@ function main() {
       'neet.json': { questions: neetQuestions.length, bySubject: count(neetQuestions, 'subject'), bySet: count(neetQuestions, 'shiftOrSet'), byDifficulty: count(neetQuestions, 'difficulty') },
       'tests.json': { tests: tests.length, ids: tests.map((t) => t.id) },
       'supabase/seed_question_banks.sql': { rows: { tests: tests.length, questions: tests.reduce((n, t) => n + t.questions.length, 0) } },
-      'install-bundle.json': { banks: ['jee-main-pyq-2021', 'jee-main-pyq-2022', 'jee-main-pyq-2023', 'jee-main-pyq-2025', 'jee-main-pyq-2026', 'neet-ug-practice'], note: 'Consumed by the in-app "Question banks" installer (src/server/questionBanks.ts).' },
+      'install-bundle.json': { banks: ['jee-main-pyq-2021', 'jee-main-pyq-2022', 'jee-main-pyq-2023', 'jee-main-pyq-2024', 'jee-main-pyq-2025', 'jee-main-pyq-2026', 'neet-ug-practice'], note: 'Consumed by the in-app "Question banks" installer (src/server/questionBanks.ts).' },
     },
     licences: {
       'JEE Main PYQ (questions)': LICENCE_EXAMOVEN,
