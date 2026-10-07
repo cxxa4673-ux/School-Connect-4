@@ -179,5 +179,60 @@
     "stemContains": "forward bias diode",
     "drop": true,
     "reason": "Not in AIPMT 2007 (absent from complete paper text, slideshare Physics Q1-50 continuous). Same figure-options row exists under 2017-NEET (ans d) and a variant under 2006-AIPMT (ans d); the 2007 copy (ans c) is a year-mislabeled scrape row with corrupted key. Drop from 2007 (no info loss)."
+  },
+  {
+    "paper": "2001 | AIPMT | Main",
+    "stemContains": "which set is similar",
+    "keepCorrectOption": "a",
+    "keepOptionContains": "Corpus luteum - Graafian",
+    "reason": "Same Q twice with reordered options (Corpus luteum-Graafian pair = similar/gonadal in both; keys a/c point to same content). Keep the clean-text copy (other has Vita/graffian/macker typos)."
+  },
+  {
+    "paper": "2004 | AIPMT | Main",
+    "stemContains": "diversification in plant life appeared",
+    "keepCorrectOption": "a",
+    "reason": "Same Q twice with reordered options (long periods of evolutionary changes; keys a/c same content). AIPMT papers do not repeat a Q; keep one."
+  },
+  {
+    "paper": "2005 | AIPMT | Main",
+    "stemContains": "47 chromosomes due to three",
+    "keepCorrectOption": "d",
+    "reason": "Same Q (Down syndrome) twice with reordered options (keys d/b same content). Keep the ASCII-apostrophe copy."
+  },
+  {
+    "paper": "2005 | AIPMT | Main",
+    "stemContains": "is perpendicular to the vector",
+    "reason": "Byte-identical duplicate rows (same options, same key b). Keep one."
+  },
+  {
+    "paper": "2006 | AIPMT | Main",
+    "stemContains": "not in accordance with the property",
+    "keepCorrectOption": "a",
+    "reason": "Identical rows except '? ' vs '?' in stem (same options, same key a). Keep one."
+  },
+  {
+    "paper": "2006 | AIPMT | Main",
+    "stemContains": "homologous series of alkanols",
+    "keepCorrectOption": "c",
+    "keepOptionContains": "2n + 2",
+    "reason": "Same Q twice (alkanols CnH2n+2O; keys c/a same content); other copy has mangled LaTeX in option D. Keep the clean copy."
+  },
+  {
+    "paper": "2009 | AIPMT | Main",
+    "stemContains": "What is antisense technology",
+    "drop": true,
+    "reason": "Not in printed AIPMT-2009 paper (all 100 Bio Qs verified against askiitians text PDF + answer key; antisense Q belongs to another year)."
+  },
+  {
+    "paper": "2009 | AIPMT | Main",
+    "stemContains": "What is vital capacity of our lungs",
+    "drop": true,
+    "reason": "Not in printed AIPMT-2009 paper (paper has no vital-capacity Q; belongs to another year)."
+  },
+  {
+    "paper": "2009 | AIPMT | Main",
+    "stemContains": "The haemoglobin of a human foetus",
+    "drop": true,
+    "reason": "Not in printed AIPMT-2009 paper (belongs to another year)."
   }
 ]
