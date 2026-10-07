@@ -481,10 +481,11 @@ describe("connected preparation workflows", () => {
         <Probe />
       </>,
     );
-    // home → subject → chapter → expanded year accordion → question card
+    // home → subject → chapter. Years auto-expand on first render now so the
+    // numerical input is already on screen; the explicit year click used to
+    // toggle it open before auto-expand existed.
     fireEvent.click(screen.getAllByRole("button", { name: "Explore chapters" })[0]);
     fireEvent.click(screen.getByRole("button", { name: /Optics/ }));
-    fireEvent.click(screen.getByRole("button", { name: /2025/ }));
     fireEvent.change(screen.getByLabelText("Numerical answer"), {
       target: { value: "2" },
     });
