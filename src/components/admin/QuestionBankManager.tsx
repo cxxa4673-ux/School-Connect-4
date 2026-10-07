@@ -8,6 +8,7 @@ import {
   type QuestionBankSummary,
 } from '../../services/questionBankService';
 import { Button } from '../ui/Button';
+import { Chip } from '../ui/Chip';
 
 /**
  * Staff panel: install the question banks that ship with School-Connect
@@ -94,11 +95,29 @@ export const QuestionBankManager: React.FC = () => {
 
   const localMode = getStorageMode() !== 'supabase';
 
+  // Exam filter. The manager lists banks from several exams (5 JEE Main, 1
+  // NEET UG here), and "install/update the exam I am working on" is the normal
+  // job — scanning a mixed list for it was the papercut. The chips are built
+  // from the banks actually returned, so a new exam shows up with no code
+  // change; with a single exam in the list the row is noise and is not shown.
+  const [examFilter, setExamFilter] = useState('');
+  const examTabs = React.useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const bank of banks || []) counts.set(bank.exam, (counts.get(bank.exam) || 0) + 1);
+    return [...counts.entries()].sort((a, b) => a[0].localeCompare(b[0], 'en', { sensitivity: 'base' }));
+  }, [banks]);
+  // A reload can drop the filtered exam (bank removed from the bundle); fall
+  // back to All rather than leaving the list inexplicably empty.
+  React.useEffect(() => {
+    if (examFilter && !examTabs.some(([exam]) => exam === examFilter)) setExamFilter('');
+  }, [examFilter, examTabs]);
+  const visibleBanks = examFilter ? (banks || []).filter((b) => b.exam === examFilter) : banks || [];
+
   const isInstalledAll = (bank: QuestionBankSummary) =>
     !!bank.installed && bank.installed.tests === bank.tests.length && bank.installed.questions >= bank.questionCount;
   /** ~5k-question ExamGOAL banks cannot be stored on-device in local/demo mode. */
   const isLocalBlocked = (bank: QuestionBankSummary) => localMode && Boolean(bank.supabaseOnly);
-  const pendingBanks = (banks || []).filter((b) => !isInstalledAll(b) && !isLocalBlocked(b));
+  const pendingBanks = visibleBanks.filter((b) => !isInstalledAll(b) && !isLocalBlocked(b));
   const [installingAll, setInstallingAll] = useState(false);
   const installAll = async () => {
     if (!pendingBanks.length) return;
@@ -178,12 +197,27 @@ export const QuestionBankManager: React.FC = () => {
 
           {loading && <p className="text-xs text-slate-400">Loading available banks…</p>}
 
+          {!loading && banks && examTabs.length > 1 && (
+            <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter question banks by exam">
+              <Chip selected={!examFilter} onClick={() => setExamFilter('')}>
+                Sab ({banks.length})
+              </Chip>
+              {examTabs.map(([exam, count]) => (
+                <Chip key={exam} selected={examFilter === exam} onClick={() => setExamFilter(exam)}>
+                  {exam} ({count})
+                </Chip>
+              ))}
+            </div>
+          )}
+
           {!loading && banks && banks.length > 1 && (
             <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-cyan-500/30 bg-cyan-500/5 p-2.5">
               <span className="text-[11px] text-slate-300">
                 {pendingBanks.length === 0
-                  ? 'Every bundled bank is installed.'
-                  : `${pendingBanks.length} of ${banks.length} banks still to install — one click sets up everything students need.`}
+                  ? examFilter
+                    ? `${examFilter} ke sab banks installed hain.`
+                    : 'Every bundled bank is installed.'
+                  : `${pendingBanks.length} of ${visibleBanks.length} ${examFilter ? `${examFilter} ` : ''}bank${visibleBanks.length === 1 ? '' : 's'} still to install — one click sets up everything students need.`}
               </span>
               <Button variant="ghost"
                 type="button"
@@ -193,7 +227,7 @@ export const QuestionBankManager: React.FC = () => {
                 data-testid="install-all-banks"
               >
                 {installingAll ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Download className="w-3.5 h-3.5" />}
-                {installingAll ? 'Installing…' : pendingBanks.length === 0 ? 'All installed' : `Install / update all (${pendingBanks.reduce((n, b) => n + b.questionCount, 0)} questions)`}
+                {installingAll ? 'Installing…' : pendingBanks.length === 0 ? 'All installed' : `Install / update${examFilter ? ` ${examFilter}` : ' all'} (${pendingBanks.reduce((n, b) => n + b.questionCount, 0)} questions)`}
               </Button>
             </div>
           )}
@@ -209,8 +243,8 @@ export const QuestionBankManager: React.FC = () => {
             </div>
           )}
 
-          <ul className="space-y-2">
-            {(banks || []).map((bank) => {
+          <ul className="space-y-2" aria-label="Available question banks">
+            {visibleBanks.map((bank) => {
               const installedAll = bank.installed && bank.installed.tests === bank.tests.length && bank.installed.questions >= bank.questionCount;
               /** Every paper is already installed but the server carries MORE
                *  questions than what is installed (e.g. the ExamGOAL bank
