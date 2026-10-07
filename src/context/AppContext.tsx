@@ -2618,7 +2618,19 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           // Real user mode: strictly enforce role- and organization-scoped boundaries.
           // Real users NEVER see Aarav Sharma's mock scores or external school assessments.
           const scopedTests = filterScopedTests(testsDb as Test[], currentUser);
-          setTests(prev => [...prev.filter(t => t.authorId === currentUser.id && (t.localOnly || t.id.startsWith('practice_'))), ...scopedTests]);
+          // Keep this user's local-only/practice papers AND any paper they
+          // authored that the server has not sent back yet (created while
+          // offline, or still waiting for its write) — replacing the list
+          // outright silently lost freshly created papers on every reconnect.
+          setTests(prev => {
+            const serverIds = new Set(scopedTests.map(t => t.id));
+            const mine = prev.filter(
+              t =>
+                !serverIds.has(t.id) &&
+                t.authorId === currentUser.id
+            );
+            return [...mine, ...scopedTests];
+          });
 
           // For read-only students/parents a successful *empty* safe-bank read
           // is authoritative. The old length guard kept a stale local demo
@@ -2627,7 +2639,22 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           if (!getCollectionErrors().questions) {
             const safeBank = stripDemoRecords(questionsDb as Question[], currentUser);
             if (safeBank.length || currentUser.role === 'student' || currentUser.role === 'parent') {
-              setQuestions(safeBank);
+              // DATA-LOSS FIX: this used to REPLACE the bank outright. A
+              // re-hydration (reconnect, Retry, role switch) therefore wiped
+              // every question this device had just uploaded but not yet
+              // synced — the admin saw the upload vanish instead of appearing
+              // for students. The server copy still wins for anything it
+              // knows, and the bank read is still authoritative for students/
+              // parents; only THIS user's own un-synced rows survive.
+              setQuestions((prev) => {
+                const serverIds = new Set(safeBank.map((q) => q.id));
+                const ownUnsynced = prev.filter(
+                  (q) =>
+                    !serverIds.has(q.id) &&
+                    (q.authorId === currentUser.id || q.teacherId === currentUser.id)
+                );
+                return ownUnsynced.length ? [...ownUnsynced, ...safeBank] : safeBank;
+              });
             }
           }
 
