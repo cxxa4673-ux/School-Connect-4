@@ -747,6 +747,16 @@ function main() {
           movesApplied.push({ stem: m.stemContains.slice(0, 80), from: paper, to: m.move.toPaper, reason: m.reason });
           continue;
         }
+        if (m.drop) {
+          if (hits.length !== 1) {
+            console.error(`DROP FAILED (hits=${hits.length}): ${m.stemContains}`);
+            process.exitCode = 1;
+            continue;
+          }
+          drop.add(hits[0]);
+          movesApplied.push({ stem: m.stemContains.slice(0, 80), from: paper, to: '(dropped: not in printed paper)', reason: m.reason });
+          continue;
+        }
         if (hits.length < 2) {
           console.error(`MERGE FAILED (hits=${hits.length}): ${m.stemContains}`);
           process.exitCode = 1;
@@ -761,7 +771,11 @@ function main() {
           process.exitCode = 1;
           continue;
         }
-        for (const [a, b] of (m.fixText || [])) keeper.questionText = keeper.questionText.split(a).join(b);
+        for (const [a, b] of (m.fixText || [])) {
+          for (const f of ['questionText', 'optionA', 'optionB', 'optionC', 'optionD']) {
+            if (typeof keeper[f] === 'string') keeper[f] = keeper[f].split(a).join(b);
+          }
+        }
         if (m.fixCorrectOption && /^[abcd]$/.test(m.fixCorrectOption)) {
           keeper.correctOption = m.fixCorrectOption;
           keeper.tags += ' | Answer key hand-verified';
@@ -784,6 +798,42 @@ function main() {
     }
   } catch (e) {
     console.error(`Merge load failed: ${e.message}`);
+  }
+
+  // Hand-verified cross-paper clones (see scripts/neet-pyq-clones.json).
+  // Genuine repeats: the same Q asked in two papers, confirmed by an
+  // independent scrape. Global dedupe keeps one copy; each paper still
+  // needs its own row for paper-completeness, so clone the kept row.
+  const clonesApplied = [];
+  try {
+    const clonesPath = path.join(REPO_ROOT, 'scripts/neet-pyq-clones.json');
+    if (fs.existsSync(clonesPath)) {
+      const clones = JSON.parse(fs.readFileSync(clonesPath, 'utf8'));
+      for (const c of clones) {
+        const frag = c.keepStemContains.toLowerCase();
+        const hits = rows.filter((r) => r.shiftOrSet === c.keepPaper
+          && (!c.chapter || r.chapter === c.chapter)
+          && r.questionText.toLowerCase().includes(frag));
+        if (hits.length !== 1) {
+          console.error(`CLONE FAILED (hits=${hits.length}): ${c.keepStemContains}`);
+          process.exitCode = 1;
+          continue;
+        }
+        const src = hits[0];
+        const clone = { ...src };
+        clone.shiftOrSet = c.toPaper;
+        clone.year = Number(String(c.toPaper).slice(0, 4));
+        clone.tags = `${src.tags.replace(/ \| Repeated in: [^|]*/, '')} | Repeated question — also asked in ${c.keepPaper}`;
+        rows.push(clone);
+        clonesApplied.push({ stem: c.keepStemContains.slice(0, 80), from: c.keepPaper, to: c.toPaper, reason: c.reason });
+      }
+      rows.sort((a, b) => a.shiftOrSet.localeCompare(b.shiftOrSet));
+      for (const k of Object.keys(byPaper)) delete byPaper[k];
+      for (const r of rows) byPaper[r.shiftOrSet] = (byPaper[r.shiftOrSet] || 0) + 1;
+      stats.converted = rows.length;
+    }
+  } catch (e) {
+    console.error(`Clone load failed: ${e.message}`);
   }
 
   // Hand-verified answer-key overrides (see scripts/neet-pyq-overrides.json).
@@ -918,7 +968,7 @@ function main() {
   fs.writeFileSync(path.join(OUT_DIR, 'import-manifest.json'), `${JSON.stringify(manifest, null, 2)}\n`);
 
   console.log(`Papers: ${stats.papers} · source Qs: ${stats.total} · exported: ${stats.converted}`);
-  console.log(`Skipped: ${JSON.stringify(stats.skipped)} · rescued(single/positional/multi): ${stats.rescuedSingleKey}/${stats.rescuedPositional}/${stats.rescuedMulti} · dups: ${stats.duplicates} · conflicts: ${answerConflicts.length} · merges: ${mergesApplied.length} · moves: ${movesApplied.length} · expl filled: ${stats.noExplanation} · manual: ${stats.manualAdded || 0}`);
+  console.log(`Skipped: ${JSON.stringify(stats.skipped)} · rescued(single/positional/multi): ${stats.rescuedSingleKey}/${stats.rescuedPositional}/${stats.rescuedMulti} · dups: ${stats.duplicates} · conflicts: ${answerConflicts.length} · merges: ${mergesApplied.length} · moves: ${movesApplied.length} · clones: ${clonesApplied.length} · expl filled: ${stats.noExplanation} · manual: ${stats.manualAdded || 0}`);
   console.log(`By source: ${JSON.stringify(stats.bySource)}`);
   console.log(`Files (${files.length}):`);
   for (const f of files) console.log(`  ${f.file} — ${f.questions} Qs, ${(f.bytes / 1024 / 1024).toFixed(2)} MB`);

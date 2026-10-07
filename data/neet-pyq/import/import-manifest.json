@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-10-07T13:21:25.689Z",
+  "generatedAt": "2026-10-07T13:54:26.126Z",
   "generator": "scripts/build-neet-pyq-admin-csv.mjs",
   "sources": [
     {
@@ -22,7 +22,7 @@
   "totals": {
     "papers": 35,
     "sourceQuestions": 11573,
-    "exported": 6382
+    "exported": 6421
   },
   "skipped": {
     "mcqm": 3,
@@ -36,7 +36,7 @@
   "rescuedSingleKey": 2,
   "rescuedPositional": 0,
   "rescuedMulti": 30,
-  "manualAdded": 2,
+  "manualAdded": 29,
   "duplicatesDropped": 5165,
   "answerConflicts": [
     {
@@ -210,6 +210,12 @@
       "stem": "Which one of the following is not a correct statement?",
       "dropped": 1,
       "reason": "NEET 2013 Q92 twice, identical except 'taxonomic aid' vs 'taxonomic acid' (typo). Keep the correct spelling; key a = museum-photographs (official key 3 in Code-W order)."
+    },
+    {
+      "paper": "2007 | AIPMT | Main",
+      "stem": "unexceptionally distinguished",
+      "dropped": 1,
+      "reason": "Same Q filed twice with conflicting keys (a vs b). 2007-specific sources agree on reproduction: slideshare AIPMT-2007 deck Bio-Q23 choice (4)=reproduction, Tardigrade AIPMT-2007 page (same option order) solution=reproduction, mcqmate CBSE-2007=reproduction. Keep the cleaner-text copy, set key to b (reproduction), fix 'evoluation'/'intersection' typos."
     }
   ],
   "movesApplied": [
@@ -218,32 +224,44 @@
       "from": "2015-07-25 | AIPMT | Re-test",
       "to": "2015-05-03 | AIPMT | Original sitting | CANCELLED",
       "reason": "prj3/ExamSIDE mislabelled this Q as aipmt-2015 (retest). Ground truth: the official RE-AIPMT paper (Allen Code-A Q136-180) contains no organ-pipe Q; NEETLab tags it plain AIPMT2015 (May sitting). The cancelled paper is missing exactly 1 Physics Q; moving it lands both papers on exactly 180 with perfect 45/45/90 splits."
+    },
+    {
+      "stem": "gives its correct total number",
+      "from": "2007 | AIPMT | Main",
+      "to": "2008 | AIPMT | Main",
+      "reason": "Tardigrade tags this exact Q (diabetes-3/cervical-8/floating-ribs-4/amino-acids-16) as AIPMT 2008; it is absent from the complete AIPMT 2007 paper text (slideshare deck Bio Q1-100 continuous). Year misattribution in scrape; move to 2008."
+    },
+    {
+      "stem": "forward bias diode",
+      "from": "2007 | AIPMT | Main",
+      "to": "(dropped: not in printed paper)",
+      "reason": "Not in AIPMT 2007 (absent from complete paper text, slideshare Physics Q1-50 continuous). Same figure-options row exists under 2017-NEET (ans d) and a variant under 2006-AIPMT (ans d); the 2007 copy (ans c) is a year-mislabeled scrape row with corrupted key. Drop from 2007 (no info loss)."
     }
   ],
   "missingExplanationsFilled": 69,
   "bySubject": {
-    "Biology": 3160,
-    "Chemistry": 1616,
-    "Physics": 1606
+    "Biology": 3181,
+    "Chemistry": 1624,
+    "Physics": 1616
   },
   "byDifficulty": {
-    "Medium": 6015,
-    "Easy": 349,
+    "Medium": 6040,
+    "Easy": 363,
     "Hard": 18
   },
   "byYear": {
-    "2000": 185,
+    "2000": 186,
     "2001": 189,
     "2002": 189,
     "2003": 193,
-    "2004": 177,
-    "2005": 192,
-    "2006": 192,
-    "2007": 174,
-    "2008": 188,
-    "2009": 197,
-    "2010": 310,
-    "2011": 316,
+    "2004": 178,
+    "2005": 193,
+    "2006": 193,
+    "2007": 200,
+    "2008": 191,
+    "2009": 198,
+    "2010": 313,
+    "2011": 318,
     "2012": 320,
     "2013": 360,
     "2014": 180,
@@ -260,20 +278,20 @@
     "2025": 180
   },
   "byPaper": {
-    "2000 | AIPMT | Main": 185,
+    "2000 | AIPMT | Main": 186,
     "2001 | AIPMT | Main": 189,
     "2002 | AIPMT | Main": 189,
     "2003 | AIPMT | Main": 193,
-    "2004 | AIPMT | Main": 177,
-    "2005 | AIPMT | Main": 192,
-    "2006 | AIPMT | Main": 192,
-    "2007 | AIPMT | Main": 174,
-    "2008 | AIPMT | Main": 188,
-    "2009 | AIPMT | Main": 197,
+    "2004 | AIPMT | Main": 178,
+    "2005 | AIPMT | Main": 193,
+    "2006 | AIPMT | Main": 193,
+    "2007 | AIPMT | Main": 200,
+    "2008 | AIPMT | Main": 191,
+    "2009 | AIPMT | Main": 198,
     "2010 | AIPMT | Mains": 112,
-    "2010 | AIPMT | Prelims": 198,
+    "2010 | AIPMT | Prelims": 201,
     "2011 | AIPMT | Mains": 118,
-    "2011 | AIPMT | Prelims": 198,
+    "2011 | AIPMT | Prelims": 200,
     "2012 | AIPMT | Mains": 120,
     "2012 | AIPMT | Prelims": 200,
     "2013-05-05 | NEET-UG | Main": 180,
@@ -299,8 +317,8 @@
   "files": [
     {
       "file": "neet-pyq-2000-2008.csv",
-      "bytes": 1173271,
-      "questions": 1679,
+      "bytes": 1191313,
+      "questions": 1712,
       "years": [
         2000,
         2008
@@ -319,8 +337,8 @@
     },
     {
       "file": "neet-pyq-2009-2013.csv",
-      "bytes": 1134870,
-      "questions": 1503,
+      "bytes": 1140217,
+      "questions": 1509,
       "years": [
         2009,
         2013

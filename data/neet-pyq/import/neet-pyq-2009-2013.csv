@@ -1724,6 +1724,14 @@ d = $${{\sqrt 3 } \over 2}a$$
 Given d = 3.7 $$\mathop A\limits^ \circ $$
 
 $$ \therefore $$ $$a = {{3.7 \times 2} \over {\sqrt 3 }}$$ = 4.3 $$\mathop A\limits^ \circ $$",mcq,PYQ | AIPMT/NEET Previous Year | Unit: Modern Physics
+"The stability of +1 oxidation state among Al, Ga, In and Tl increases in the sequence",Al < Ga < In < Tl,Tl < In < Ga < Al,In < Tl < Ga < Al,Ga < In < Al < Tl,a,NEET UG,Chemistry,P Block Elements,Group 13 Elements Boron Family,2009,2009 | AIPMT | Main,Medium,"The given elements belong to 13th group.
+The elements mainly exhibit +3 and +1 oxidation
+states. As we know, the stability of lower oxidation
+state i.e., +1 state, increases on moving down the
+group due to inert pair effect. The, stability follows
+the order :
+
+Al < Ga < In < Tl",mcq,PYQ | AIPMT/NEET Previous Year | Unit: Inorganic Chemistry| AIPMT | Main | Repeated question — also asked in 2015-07-25 | AIPMT | Re-test
 "Transport of food material in higher plants takes
 place through -",Sieve elements,Transfusion tissue,Companion cells,Tracheids,a,NEET UG,Biology,Anatomy of Flowering Plants,The Tissue System,2010,2010 | AIPMT | Mains,Medium,Refer to the standard solution for this PYQ.,mcq,PYQ | AIPMT/NEET Previous Year | Unit: Botany
 "The Indian Rhinoceros is a natural inhabitant of
@@ -4916,6 +4924,32 @@ $$ \therefore $$ I' = I - $${I \over 4}$$ = $${{3I} \over 4}$$
 $$ \therefore $$ New focal length = f
 
 and intensity = $${{3I} \over 4}$$",mcq,PYQ | AIPMT/NEET Previous Year | Unit: Optics
+Charge q is uniformly spread on a thin ring of radius R. The ring rotates about its axis with a uniform frequency $$f$$ Hz. The magnitude of magnetic induction at the center of the ring is,$${{{\mu _0}qf} \over {2\pi R}}$$,$${{{\mu _0}qf} \over {2R}}$$,$${{{\mu _0}q} \over {2fR}}$$,$${{{\mu _0}q} \over {2\pi fR}}$$,b,NEET UG,Physics,Moving Charges and Magnetism,Magnetic Moment,2010,2010 | AIPMT | Prelims,Medium,"When the ring rotates about its axis with a uniform frequency f Hz, the current flowing in the ring is
+
+I = $${q \over T}$$ = qf
+
+Magnetic field at the centre of the ring is
+
+B = $${{{\mu _0}I} \over {2R}}$$ = $${{{\mu _0}qf} \over {2R}}$$",mcq,PYQ | AIPMT/NEET Previous Year | Unit: Electricity| AIPMT | Prelims | Repeated question — also asked in 2011 | AIPMT | Mains
+"A particle of mass M is situated at the centre of a spherical shell of same mass and radius a. The magnitude of the gravitational potential at a point sutuated at a/2 distance from the centre, will be :",$${{GM} \over a}$$,$${{2GM} \over a}$$,$${{3GM} \over a}$$,$${{4GM} \over a}$$,c,NEET UG,Physics,Gravitation,Gravitational Potential and Gravitational Potential Energy,2010,2010 | AIPMT | Prelims,Medium,"Here, Mass of a particle = M
+ Mass of a spherical shell = M
+ Radius of a spherical shell = a
+ Let O be centre of a spherical shell.
+ Gravitational potential at point P due to particle at O is
+
+$${V_1} = - {{GM} \over {a/2}}$$
+
+Gravitational potential at point P due to spherical shell is
+
+$${V_2} = - {{GM} \over a}$$
+
+Hence, total gravitational potential at point P is V = V$_{1}$ + V$_{2}$
+
+$$ = - {{GM} \over {a/2}} + \left( { - {{GM} \over a}} \right) = - {{2GM} \over a} - {{GM} \over a} = - {{3GM} \over a}$$
+
+$$\left| V \right| = {{3GM} \over a}$$",mcq,PYQ | AIPMT/NEET Previous Year | Unit: Mechanics| AIPMT | Prelims | Repeated question — also asked in 2011 | AIPMT | Mains
+Which one of the following is most reactive towards electrophilic reagent?,![fig](https://neetcare-image.cdn.examgoal.net/7kejek3gibytz/3a6a4e98-8940-49de-b5b2-7630c46b9fac/b5fa3270-10a6-11ea-a7bc-b7b08ce8d541/file-7kejek3gibyu0-373w.jpg),![fig](https://neetcare-image.cdn.examgoal.net/7kejek3giekdi/dedadf5b-3f3b-43bc-9198-8d0dbe4831a2/fe3c9460-10a6-11ea-a7bc-b7b08ce8d541/file-7kejek3giekdj-362w.jpg),![fig](https://neetcare-image.cdn.examgoal.net/7kejek3gihsll/72f13a18-1fc4-4b86-8242-8356d1c1ebea/58046f90-10a7-11ea-a7bc-b7b08ce8d541/file-7kejek3gihslm-461w.jpg),![fig](https://neetcare-image.cdn.examgoal.net/7kejek3gijj1n/38e1a233-1340-4469-b0f0-5c67b642071d/88415fb0-10a7-11ea-a7bc-b7b08ce8d541/file-7kejek3gijj1o-408w.jpg),b,NEET UG,Chemistry,Some Basic Concepts of Organic Chemistry,Electron Displacement Effect,2010,2010 | AIPMT | Prelims,Medium,"+R effect of -OH group is greater than of -OCH$_{3}$ group. That is why it is highly reactive towards electrophilic
+substitutions.",mcq,PYQ | AIPMT/NEET Previous Year | Unit: Organic Chemistry| AIPMT | Prelims | Repeated question — also asked in 2011 | AIPMT | Prelims
 "Some vascular bundles are described as open
 because these :","are capable of producing secondary xylem
 and phloem",are not surrounded by pericycle,"possess conjunctive tissue between xylem
@@ -7587,6 +7621,22 @@ $${I \over O} = m = {v \over u}$$ = $${{60} \over { - 30}}$$ = -2
 $$ \therefore $$ I = -2 $$ \times $$ (O) = -2 $$ \times $$ 2 = -4 cm
 
 So image will be real inverted and of size 4 cm.",mcq,PYQ | AIPMT/NEET Previous Year | Unit: Optics
+"A parallel plate capacitor has a uniform electric field E in the space between the plates. If the distance between the plates is d and area of each plate is A, the energy stored in the capacitor is",$${1 \over 2}{\varepsilon _0}{E^2}$$,$${{{E^2}Ad} \over {{\varepsilon _0}}}$$,$${1 \over 2}{\varepsilon _0}{E^2}Ad$$,$${\varepsilon _0}EAd$$,c,NEET UG,Physics,Capacitor,Parallel Plate Capacitor,2011,2011 | AIPMT | Prelims,Medium,"Capacitance of a parallel plate capacitor is
+
+$$C = {{{\varepsilon _0}A} \over d}$$ ...(i)
+
+Potential difference between the plates is
+
+V = Ed ...(ii)
+
+The energy stored in the capacitor is
+
+$$U = {1 \over 2}C{V^2} = {1 \over 2}\left( {{{{\varepsilon _0}A} \over d}} \right){\left( {Ed} \right)^2}$$ (Using (i) and (ii))
+
+$$ = {1 \over 2}{\varepsilon _0}{E^2}Ad$$",mcq,PYQ | AIPMT/NEET Previous Year | Unit: Electricity| AIPMT | Prelims; 2008 | AIPMT | Main | Repeated question — also asked in 2012 | AIPMT | Mains
+The dimensions of $${\left( {{\mu _0}{\varepsilon _0}} \right)^{ - 1/2}}$$ are,$$\left[ {{L^{1/2}}{T^{ - 1/2}}} \right]$$,$$\left[ {{L^{ - 1}}T} \right]$$,$$\left[ {L{T^{ - 1}}} \right]$$,$$\left[ {{L^{1/2}}{T^{1/2}}} \right]$$,c,NEET UG,Physics,Units and Measurement,Dimensions of Physical Quantities,2011,2011 | AIPMT | Prelims,Medium,"$${\left( {{\mu _0}{\varepsilon _0}} \right)^{ - 1/2}}$$ = $${1 \over {\sqrt {{\mu _0}{\varepsilon _0}} }}$$ = Speed of light in vacuum = c
+
+So the dimension of $${\left( {{\mu _0}{\varepsilon _0}} \right)^{ - 1/2}}$$ = [c] =[LT$^{-1}$]",mcq,PYQ | AIPMT/NEET Previous Year | Unit: Mechanics| AIPMT | Prelims | Repeated question — also asked in 2012 | AIPMT | Mains
 "As compared to a dicot root, a monocot root has",More abundant secondary xylem,Relatively thicker periderm,Many xylem bundles,Inconspicuous annual rings,c,NEET UG,Biology,Anatomy of Flowering Plants,Anatomy of Dicotyledonous and Monocotyledonous Plants,2012,2012 | AIPMT | Mains,Medium,"The vascular bundles are arranged in
 a loose circle inside the endodermis of a
 monocot root. In a monocot root, more than

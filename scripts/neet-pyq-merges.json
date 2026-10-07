@@ -90,7 +90,12 @@
     "stemContains": "emf of the cell",
     "keepOptionContains": "1.0385 V",
     "fixCorrectOption": "c",
-    "fixText": [["10.5 V", "1.05 V"]],
+    "fixText": [
+      [
+        "10.5 V",
+        "1.05 V"
+      ]
+    ],
     "reason": "Two scrape variants of the Ni/Ag cell Q. Keep the sane option set; fix the '10.5 V' decimal-point typo to the textbook E-cell 1.05 V (10.5 V for Ni-Ag is physically absurd); E = 1.05 - (0.059/2)log(1000) = 0.9615 V, i.e. option C (official key), not A."
   },
   {
@@ -105,7 +110,10 @@
     "fromPaper": "2015-07-25 | AIPMT | Re-test",
     "chapter": "Waves",
     "stemContains": "closed organ pipe of length 20 cm",
-    "move": { "toPaper": "2015-05-03 | AIPMT | Original sitting | CANCELLED", "toYear": 2015 },
+    "move": {
+      "toPaper": "2015-05-03 | AIPMT | Original sitting | CANCELLED",
+      "toYear": 2015
+    },
     "reason": "prj3/ExamSIDE mislabelled this Q as aipmt-2015 (retest). Ground truth: the official RE-AIPMT paper (Allen Code-A Q136-180) contains no organ-pipe Q; NEETLab tags it plain AIPMT2015 (May sitting). The cancelled paper is missing exactly 1 Physics Q; moving it lands both papers on exactly 180 with perfect 45/45/90 splits."
   },
   {
@@ -137,5 +145,39 @@
     "keepCorrectOption": "a",
     "keepOptionContains": "taxonomic aid for identification",
     "reason": "NEET 2013 Q92 twice, identical except 'taxonomic aid' vs 'taxonomic acid' (typo). Keep the correct spelling; key a = museum-photographs (official key 3 in Code-W order)."
+  },
+  {
+    "paper": "2007 | AIPMT | Main",
+    "chapter": "The Living World",
+    "stemContains": "unexceptionally distinguished",
+    "keepCorrectOption": "a",
+    "keepOptionContains": "interaction with the environment",
+    "fixCorrectOption": "b",
+    "fixText": [
+      [
+        "evoluation",
+        "evolution"
+      ],
+      [
+        "intersection with the environment",
+        "interaction with the environment"
+      ]
+    ],
+    "reason": "Same Q filed twice with conflicting keys (a vs b). 2007-specific sources agree on reproduction: slideshare AIPMT-2007 deck Bio-Q23 choice (4)=reproduction, Tardigrade AIPMT-2007 page (same option order) solution=reproduction, mcqmate CBSE-2007=reproduction. Keep the cleaner-text copy, set key to b (reproduction), fix 'evoluation'/'intersection' typos."
+  },
+  {
+    "paper": "2007 | AIPMT | Main",
+    "stemContains": "gives its correct total number",
+    "move": {
+      "toPaper": "2008 | AIPMT | Main",
+      "toYear": 2008
+    },
+    "reason": "Tardigrade tags this exact Q (diabetes-3/cervical-8/floating-ribs-4/amino-acids-16) as AIPMT 2008; it is absent from the complete AIPMT 2007 paper text (slideshare deck Bio Q1-100 continuous). Year misattribution in scrape; move to 2008."
+  },
+  {
+    "paper": "2007 | AIPMT | Main",
+    "stemContains": "forward bias diode",
+    "drop": true,
+    "reason": "Not in AIPMT 2007 (absent from complete paper text, slideshare Physics Q1-50 continuous). Same figure-options row exists under 2017-NEET (ans d) and a variant under 2006-AIPMT (ans d); the 2007 copy (ans c) is a year-mislabeled scrape row with corrupted key. Drop from 2007 (no info loss)."
   }
 ]
