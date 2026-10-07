@@ -200,6 +200,21 @@ export const ChapterPage: React.FC<{
     }
     return [...map.entries()].sort((a, b) => b[0] - a[0]);
   }, [ordered]);
+  // Auto-expand every year section the FIRST time this chapter renders with
+  // real questions, so students don't land on an "empty looking" list. After
+  // that, their manual open/collapse choices win — so clicking through years
+  // doesn't snap open again.
+  const autoOpened = React.useRef(false);
+  React.useEffect(() => {
+    if (autoOpened.current) return;
+    if (byYear.length === 0) return;
+    setOpenYears(byYear.map(([year]) => year));
+    autoOpened.current = true;
+  }, [byYear]);
+  const allYearsOpen = byYear.length > 0 && byYear.every(([year]) => openYears.includes(year));
+  const toggleAllYears = () => {
+    setOpenYears(allYearsOpen ? [] : byYear.map(([year]) => year));
+  };
 
   const mistakes = useMemo(
     () => questions.filter((q) => verdicts.get(q.id)?.correct === false),
@@ -272,17 +287,21 @@ export const ChapterPage: React.FC<{
   );
   const seriesEmpty = series.every((s) => s.count === 0);
 
+  // Send the FULL set the student asked for. startPractice now allows up to
+  // 1,000 questions — enough for any JEE Main chapter/year/topic — instead of
+  // silently slicing to 200, which is why large chapters looked "half-empty"
+  // inside the CBT even though the PYQ list had more rows.
   const runTest = (qs: Question[], label: string) => {
     if (!qs.length) return;
     startPractice(
-      qs.slice(0, 200),
+      qs,
       label,
-      Math.max(10, Math.min(qs.length, 200) * 2),
+      Math.max(10, Math.min(qs.length * 2, 360)),
     );
   };
   const runPractice = (qs: Question[], label: string) => {
     if (!qs.length) return;
-    startPractice(qs.slice(0, 200), label);
+    startPractice(qs, label);
   };
   const confirmSession = () => {
     const ids = ordered.map((q) => q.id);
@@ -649,6 +668,20 @@ export const ChapterPage: React.FC<{
                 <p className="text-[11px] font-bold uppercase tracking-wider text-blue-400 mr-auto">
                   Questions by Year
                 </p>
+                {byYear.length > 0 && (
+                  <Button
+                    variant="secondary"
+                    onClick={toggleAllYears}
+                    aria-label={allYearsOpen ? 'Collapse all years' : 'Expand all years'}
+                    title={allYearsOpen ? 'Hide every year’s questions' : 'Show every year’s questions'}
+                  >
+                    <ChevronDown
+                      className={`w-3.5 h-3.5 transition-transform ${allYearsOpen ? 'rotate-180' : ''}`}
+                      aria-hidden="true"
+                    />
+                    {allYearsOpen ? 'Collapse all' : `Expand all (${byYear.length} years)`}
+                  </Button>
+                )}
                 <FilterDrop
                   id="diff"
                   label="Difficulty"

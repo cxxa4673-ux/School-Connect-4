@@ -218,16 +218,27 @@ export const PYQExplorer: React.FC = () => {
       setCompleteExamBank(null);
       return;
     }
-    if (!isCollectionTruncated('questions') && questions.length < 5000) {
+    // The boot-time questions read is capped at 5,000 rows. For JEE Main the
+    // installed bank is ~15,000 rows, so the boot snapshot is ALWAYS short —
+    // and because of RLS / cold-start timing the length check can sit just
+    // below 5,000 while still being truncated. Always do a subject-scoped
+    // re-read (10,000 rows per subject, i.e. up to 30k) for JEE Main so every
+    // PYQ is loaded regardless of how the boot read landed. For other exams,
+    // fall back to the earlier heuristic: re-read when truncated OR the bank
+    // is already large enough to risk truncation.
+    const needsFullReread =
+      selectedExam === 'JEE Main' ||
+      isCollectionTruncated('questions') ||
+      questions.length >= 4000;
+    if (!needsFullReread) {
       setCompleteExamBank(null);
       return;
     }
     let active = true;
     const exam = effectiveExam;
     const load = async (): Promise<Question[]> => {
-      // Subject-scoped reads get a 10,000-row bound each, so even the ~15k
-      // ExamGOAL JEE Main bank is covered. Done for every exam, not just JEE:
-      // any exam can outgrow one scoped read once enough PYQs are uploaded.
+      // Subject-scoped reads get a 10,000-row bound each, which covers every
+      // subject in the 15k ExamGOAL bank and leaves headroom for more.
       const perSubject = await Promise.all(
         SUBJECTS.map((s) => fetchQuestionsSafe(exam, s)),
       );
@@ -345,7 +356,7 @@ export const PYQExplorer: React.FC = () => {
     const qs = paperQuestions(year, paper);
     if (!qs.length) return;
     try {
-      startPractice(qs.slice(0, 200), `${year} · ${paper.label}`);
+      startPractice(qs, `${year} · ${paper.label}`);
     } catch (e) {
       console.warn('practice start failed', e);
     }

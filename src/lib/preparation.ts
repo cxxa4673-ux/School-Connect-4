@@ -173,8 +173,8 @@ export function validateTemplate(
   available: number,
 ): string | null {
   if (!t.name.trim()) return "Give your test a name.";
-  if (!Number.isInteger(t.count) || t.count < 1 || t.count > 200)
-    return "Choose 1–200 questions.";
+  if (!Number.isInteger(t.count) || t.count < 1 || t.count > 1000)
+    return "Choose 1–1000 questions.";
   if (!Number.isInteger(t.minutes) || t.minutes < 1 || t.minutes > 360)
     return "Choose a duration of 1–360 minutes.";
   if (available < t.count)
