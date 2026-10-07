@@ -273,5 +273,61 @@
     "stemContains": "both antigens are present",
     "drop": true,
     "reason": "Not in printed AIPMT-2003 paper (belongs to another year)."
+  },
+  {
+    "paper": "2010 | AIPMT | Prelims",
+    "stemContains": "not expected to exhibit isomerism",
+    "drop": true,
+    "reason": "Not in printed AIPMT-2010-Screening paper (paper-Q82 is the [Co(NH3)4Cl2]+ two-colours Q; belongs to another year)."
+  },
+  {
+    "paper": "2010 | AIPMT | Prelims",
+    "chapter": "Alcohol Phenols and Ethers",
+    "stemContains": "Methyl phenol",
+    "drop": true,
+    "reason": "Not in printed AIPMT-2010-Screening paper (paper-Q57/Q60 are different acidity Qs; belongs to another year)."
+  },
+  {
+    "paper": "2010 | AIPMT | Prelims",
+    "stemContains": "hormone, its source and function",
+    "drop": true,
+    "reason": "Not in printed AIPMT-2010-Screening paper (paper-Q108 is a different hormone-matching Q; belongs to another year)."
+  },
+  {
+    "paper": "2010 | AIPMT | Prelims",
+    "stemContains": "certain part of a normal human skeleton",
+    "drop": true,
+    "reason": "Not in printed AIPMT-2010-Screening paper (no skeleton Q in paper; belongs to another year)."
+  },
+  {
+    "paper": "2010 | AIPMT | Prelims",
+    "stemContains": "are used in gene",
+    "drop": true,
+    "reason": "Not in printed AIPMT-2010-Screening paper (paper-Q118 is the vector-for-higher-organisms Q; belongs to another year).",
+    "chapter": "Biotechnology Principles and Processes"
+  },
+  {
+    "paper": "2011 | AIPMT | Prelims",
+    "stemContains": "magnetic behavior",
+    "drop": true,
+    "reason": "Not in printed AIPMT-2011-Screening paper (paper-Q5 is the O2 bond-length Q; belongs to another year)."
+  },
+  {
+    "paper": "2011 | AIPMT | Prelims",
+    "stemContains": "carbonyls will have the strongest",
+    "drop": true,
+    "reason": "Not in printed AIPMT-2011-Screening paper (no metal-carbonyl Q in paper; belongs to another year)."
+  },
+  {
+    "paper": "2011 | AIPMT | Prelims",
+    "stemContains": "highest paramagnetic",
+    "drop": true,
+    "reason": "Not in printed AIPMT-2011-Screening paper (paper-Q40 asks minimum paramagnetism of aqua complexes; belongs to another year)."
+  },
+  {
+    "paper": "2011 | AIPMT | Prelims",
+    "stemContains": "Three of the following pairs of the human skeletal parts",
+    "drop": true,
+    "reason": "Not in printed AIPMT-2011-Screening paper (no skeleton Q in paper; belongs to another year)."
   }
 ]

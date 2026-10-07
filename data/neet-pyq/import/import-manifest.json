@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-10-07T14:29:19.164Z",
+  "generatedAt": "2026-10-07T14:37:02.228Z",
   "generator": "scripts/build-neet-pyq-admin-csv.mjs",
   "sources": [
     {
@@ -36,7 +36,7 @@
   "rescuedSingleKey": 2,
   "rescuedPositional": 0,
   "rescuedMulti": 30,
-  "manualAdded": 56,
+  "manualAdded": 65,
   "duplicatesDropped": 5165,
   "answerConflicts": [
     {
@@ -326,17 +326,71 @@
       "from": "2003 | AIPMT | Main",
       "to": "(dropped: not in printed paper)",
       "reason": "Not in printed AIPMT-2003 paper (belongs to another year)."
+    },
+    {
+      "stem": "not expected to exhibit isomerism",
+      "from": "2010 | AIPMT | Prelims",
+      "to": "(dropped: not in printed paper)",
+      "reason": "Not in printed AIPMT-2010-Screening paper (paper-Q82 is the [Co(NH3)4Cl2]+ two-colours Q; belongs to another year)."
+    },
+    {
+      "stem": "Methyl phenol",
+      "from": "2010 | AIPMT | Prelims",
+      "to": "(dropped: not in printed paper)",
+      "reason": "Not in printed AIPMT-2010-Screening paper (paper-Q57/Q60 are different acidity Qs; belongs to another year)."
+    },
+    {
+      "stem": "hormone, its source and function",
+      "from": "2010 | AIPMT | Prelims",
+      "to": "(dropped: not in printed paper)",
+      "reason": "Not in printed AIPMT-2010-Screening paper (paper-Q108 is a different hormone-matching Q; belongs to another year)."
+    },
+    {
+      "stem": "certain part of a normal human skeleton",
+      "from": "2010 | AIPMT | Prelims",
+      "to": "(dropped: not in printed paper)",
+      "reason": "Not in printed AIPMT-2010-Screening paper (no skeleton Q in paper; belongs to another year)."
+    },
+    {
+      "stem": "are used in gene",
+      "from": "2010 | AIPMT | Prelims",
+      "to": "(dropped: not in printed paper)",
+      "reason": "Not in printed AIPMT-2010-Screening paper (paper-Q118 is the vector-for-higher-organisms Q; belongs to another year)."
+    },
+    {
+      "stem": "magnetic behavior",
+      "from": "2011 | AIPMT | Prelims",
+      "to": "(dropped: not in printed paper)",
+      "reason": "Not in printed AIPMT-2011-Screening paper (paper-Q5 is the O2 bond-length Q; belongs to another year)."
+    },
+    {
+      "stem": "carbonyls will have the strongest",
+      "from": "2011 | AIPMT | Prelims",
+      "to": "(dropped: not in printed paper)",
+      "reason": "Not in printed AIPMT-2011-Screening paper (no metal-carbonyl Q in paper; belongs to another year)."
+    },
+    {
+      "stem": "highest paramagnetic",
+      "from": "2011 | AIPMT | Prelims",
+      "to": "(dropped: not in printed paper)",
+      "reason": "Not in printed AIPMT-2011-Screening paper (paper-Q40 asks minimum paramagnetism of aqua complexes; belongs to another year)."
+    },
+    {
+      "stem": "Three of the following pairs of the human skeletal parts",
+      "from": "2011 | AIPMT | Prelims",
+      "to": "(dropped: not in printed paper)",
+      "reason": "Not in printed AIPMT-2011-Screening paper (no skeleton Q in paper; belongs to another year)."
     }
   ],
   "missingExplanationsFilled": 69,
   "bySubject": {
-    "Biology": 3194,
-    "Chemistry": 1623,
-    "Physics": 1615
+    "Biology": 3195,
+    "Chemistry": 1621,
+    "Physics": 1616
   },
   "byDifficulty": {
-    "Medium": 6033,
-    "Easy": 381,
+    "Medium": 6026,
+    "Easy": 388,
     "Hard": 18
   },
   "byYear": {
@@ -427,7 +481,7 @@
     },
     {
       "file": "neet-pyq-2009-2013.csv",
-      "bytes": 1139712,
+      "bytes": 1139448,
       "questions": 1510,
       "years": [
         2009,
