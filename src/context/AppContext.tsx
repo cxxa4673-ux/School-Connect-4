@@ -2586,7 +2586,13 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         const testFilter = getScopedQueryFilter('tests', currentUser);
         const ssrFilter = getScopedQueryFilter('studentSyllabusRecords', currentUser);
 
-        const [testsDb, questionsDb, marketplaceDb, examsDb, classesDb, institutionDb, ssrDb, syllabusDb] = await Promise.all([
+        // BUG: bookmarks and daily goals were WRITTEN to Supabase on every
+        // change but never read back, so they existed in the database and were
+        // invisible on any other device (and gone after a cache clear). Read
+        // them with the owner filter that getScopedQueryFilter already defined
+        // for exactly this purpose. Demo accounts keep their seeded rows.
+        const ownFilter = !isDemo ? { user_id: currentUser.id } : undefined;
+        const [testsDb, questionsDb, marketplaceDb, examsDb, classesDb, institutionDb, ssrDb, syllabusDb, bookmarksDb, dailyGoalsDb] = await Promise.all([
           fetchCollection('tests', testFilter),
           fetchQuestionsSafe(),
           fetchCollection('marketplaceItems'),
@@ -2602,6 +2608,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           // chapter a teacher/admin published actually appears for students —
           // local state alone could never carry it across devices.
           fetchCollection('syllabus'),
+          !isDemo ? fetchCollection<BookmarkItem>('bookmarks', ownFilter) : Promise.resolve([] as BookmarkItem[]),
+          !isDemo ? fetchCollection<DailyGoal>('dailyGoals', ownFilter) : Promise.resolve([] as DailyGoal[]),
         ]);
         if (cancelled) return;
 
@@ -2618,7 +2626,19 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           // Real user mode: strictly enforce role- and organization-scoped boundaries.
           // Real users NEVER see Aarav Sharma's mock scores or external school assessments.
           const scopedTests = filterScopedTests(testsDb as Test[], currentUser);
-          setTests(prev => [...prev.filter(t => t.authorId === currentUser.id && (t.localOnly || t.id.startsWith('practice_'))), ...scopedTests]);
+          // Keep this user's local-only/practice papers AND any paper they
+          // authored that the server has not sent back yet (created while
+          // offline, or still waiting for its write) — replacing the list
+          // outright silently lost freshly created papers on every reconnect.
+          setTests(prev => {
+            const serverIds = new Set(scopedTests.map(t => t.id));
+            const mine = prev.filter(
+              t =>
+                !serverIds.has(t.id) &&
+                t.authorId === currentUser.id
+            );
+            return [...mine, ...scopedTests];
+          });
 
           // For read-only students/parents a successful *empty* safe-bank read
           // is authoritative. The old length guard kept a stale local demo
@@ -2627,12 +2647,36 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           if (!getCollectionErrors().questions) {
             const safeBank = stripDemoRecords(questionsDb as Question[], currentUser);
             if (safeBank.length || currentUser.role === 'student' || currentUser.role === 'parent') {
-              setQuestions(safeBank);
+              // DATA-LOSS FIX: this used to REPLACE the bank outright. A
+              // re-hydration (reconnect, Retry, role switch) therefore wiped
+              // every question this device had just uploaded but not yet
+              // synced — the admin saw the upload vanish instead of appearing
+              // for students. The server copy still wins for anything it
+              // knows, and the bank read is still authoritative for students/
+              // parents; only THIS user's own un-synced rows survive.
+              setQuestions((prev) => {
+                const serverIds = new Set(safeBank.map((q) => q.id));
+                const ownUnsynced = prev.filter(
+                  (q) =>
+                    !serverIds.has(q.id) &&
+                    (q.authorId === currentUser.id || q.teacherId === currentUser.id)
+                );
+                return ownUnsynced.length ? [...ownUnsynced, ...safeBank] : safeBank;
+              });
             }
           }
 
+          // Same merge rule as questions/tests: the server copy wins for every
+          // id it returned, but a resource this user just listed (and whose
+          // write has not landed yet) must not be erased by a reconnect.
           const scopedMarketplace = filterScopedMarketplace(marketplaceDb as unknown as ResourceItem[], currentUser);
-          setMarketplaceItems(scopedMarketplace);
+          setMarketplaceItems((prev) => {
+            const serverIds = new Set(scopedMarketplace.map((item) => item.id));
+            const mine = prev.filter(
+              (item) => !serverIds.has(item.id) && item.authorId === currentUser.id
+            );
+            return mine.length ? [...mine, ...scopedMarketplace] : scopedMarketplace;
+          });
 
           if (examsDb.length) setExams(mergeCatalogWithDefaults(examsDb.map((r: unknown) => (r as { label: string }).label) as ExamType[], DEFAULT_EXAMS));
           if (classesDb.length) setClasses(mergeCatalogWithDefaults(classesDb.map((r: unknown) => (r as { label: string }).label), DEFAULT_CLASSES));
@@ -2642,8 +2686,37 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
             setInstitution(normalizeInstitution({ ...(institutionDb[0] as Record<string, unknown>), id: currentUser.institutionId || institution.id }, institution));
           }
 
+          // Syllabus progress is a student's OWN work (topic ticks, revision
+          // flags). Replacing the list with the server read wiped every tick
+          // made since the last successful write — on a reconnect, a Retry, or
+          // simply before the first write landed. Keep this student's record
+          // when the server did not send one back.
+          // Own rows only, merged with anything this device has not synced yet.
+          const ownBookmarks = (bookmarksDb as BookmarkItem[]).filter((b) => b.userId === currentUser.id);
+          if (ownBookmarks.length) {
+            setBookmarks((prev) => {
+              const serverIds = new Set(ownBookmarks.map((b) => b.id));
+              const local = prev.filter((b) => b.userId === currentUser.id && !serverIds.has(b.id));
+              return [...ownBookmarks, ...local];
+            });
+          }
+          const ownGoals = (dailyGoalsDb as DailyGoal[]).filter((g) => g.userId === currentUser.id);
+          if (ownGoals.length) {
+            setDailyGoals((prev) => {
+              const serverIds = new Set(ownGoals.map((g) => g.id));
+              const local = prev.filter((g) => g.userId === currentUser.id && !serverIds.has(g.id));
+              return [...ownGoals, ...local];
+            });
+          }
+
           const scopedSsr = filterScopedSyllabusRecords(ssrDb as StudentSyllabusProgress[], currentUser);
-          setStudentSyllabusRecords(scopedSsr);
+          setStudentSyllabusRecords((prev) => {
+            const serverStudents = new Set(scopedSsr.map((row) => row.studentId));
+            const mine = prev.filter(
+              (row) => !serverStudents.has(row.studentId) && row.studentId === currentUser.id
+            );
+            return mine.length ? [...mine, ...scopedSsr] : scopedSsr;
+          });
 
           // Curriculum merge rules (deliberately conservative):
           //  • published chapters win over anything only in this browser;
@@ -4056,6 +4129,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   const logoutAccount = async (): Promise<void> => {
     markIntentionalSignOut();
+    // Forget what the sync layer believes is already on the server — the next
+    // account must never inherit this one's write memory.
+    clearAllCollectionErrors();
     await signout();
     // Scrub any leftover demo flag from an older build so sign-out always
     // returns to the clean login page.

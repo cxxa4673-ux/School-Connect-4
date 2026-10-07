@@ -34,6 +34,7 @@ vi.mock('../supabase', () => ({
 
 import {
   __resetUnsupportedColumnsForTests,
+  __resetSyncedSignaturesForTests,
   getUnsupportedColumns,
   parseMissingColumn,
   upsertCollection,
@@ -47,6 +48,8 @@ beforeEach(() => {
   mock.options = [];
   mock.handler = null;
   __resetUnsupportedColumnsForTests();
+  // Forget what the changed-row tracker believes is already on the server.
+  __resetSyncedSignaturesForTests();
 });
 
 describe('parseMissingColumn', () => {

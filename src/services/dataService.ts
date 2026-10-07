@@ -821,17 +821,21 @@ export function getTablesWithoutUpsert(): string[] {
 }
 
 /**
- * Largest batch the row-by-row path will write.
+ * Largest batch the row-by-row path will write, and how many of those requests
+ * may be in flight at once.
  *
  * One statement per row is exactly right for `profiles` (always a single own
- * row) and fine for a small question bank, but AppContext re-pushes the WHOLE
- * collection on every change — a deployment with 800 questions would fire 800
- * PATCHes per edit. Trading a visible "cannot sync this" for an invisible
- * request storm is a bad trade, so past this size the write is refused with an
- * explanation instead. The rows stay in localStorage and the next change (or the
- * banner's Retry) tries again.
+ * row). For `tests`/`questions` AppContext re-pushes the WHOLE collection on
+ * every change, so this used to be capped at 50 rows and anything larger was
+ * REFUSED — which meant a deployment with 83 tests or a real question bank
+ * could never sync anything at all, forever ("83 rows would each need their own
+ * request"). Changed-row tracking (see changedRowsOnly) now keeps the usual
+ * batch tiny, so the cap only has to protect against a genuine first-time bulk
+ * write: allow it, run it a few requests at a time so the browser is not
+ * flooded, and only refuse something truly pathological.
  */
-const ROW_BY_ROW_MAX_ROWS = 50;
+const ROW_BY_ROW_MAX_ROWS = 500;
+const ROW_BY_ROW_CONCURRENCY = 6;
 
 /**
  * Write one row without `ON CONFLICT`: UPDATE it, and INSERT it when nothing
@@ -924,23 +928,148 @@ async function writeRowsWithoutUpsert(
   }
 
   const failed: { id: string; error: string }[] = [];
-  for (const row of payload) {
-    const outcome = await writeRowWithoutUpsert(table, row, supabase, keyColumn);
-    if (outcome.ok) continue;
+  let fatal: string | null = null;
+  // The first row is written ALONE as a probe. A GRANT or unknown-column
+  // rejection hits every row identically, so discovering it on row 1 costs one
+  // request instead of a parallel burst of doomed ones.
+  let cursor = 1;
+
+  const classify = (row: Record<string, unknown>, outcome: { error: string; grant: boolean }) => {
     if (outcome.grant) {
-      // Whole-table problem: report it, let the caller decide, do not keep going.
-      return { ok: false, error: outcome.error, rowLevel: false };
+      fatal = outcome.error;
+      return;
     }
     const missing = parseMissingColumn(outcome.error);
     if (missing !== null && payload.some((r) => Object.prototype.hasOwnProperty.call(r, missing))) {
       // Schema is behind the client — the retry loop drops the column and
       // re-sends the whole batch.
-      return { ok: false, error: outcome.error, rowLevel: false };
+      fatal = outcome.error;
+      return;
     }
     failed.push({ id: String(row[keyColumn] ?? ''), error: outcome.error });
-  }
+  };
+
+  const probe = await writeRowWithoutUpsert(table, payload[0], supabase, keyColumn);
+  if (!probe.ok) classify(payload[0], probe);
+  if (fatal !== null) return { ok: false, error: fatal, rowLevel: false };
+
+  const worker = async (): Promise<void> => {
+    for (;;) {
+      if (fatal !== null) return;
+      const index = cursor++;
+      if (index >= payload.length) return;
+      const row = payload[index];
+      const outcome = await writeRowWithoutUpsert(table, row, supabase, keyColumn);
+      if (outcome.ok) continue;
+      classify(row, outcome);
+      if (fatal !== null) return;
+    }
+  };
+
+  await Promise.all(
+    Array.from(
+      { length: Math.max(0, Math.min(ROW_BY_ROW_CONCURRENCY, payload.length - 1)) },
+      () => worker()
+    )
+  );
+
+  if (fatal !== null) return { ok: false, error: fatal, rowLevel: false };
   if (failed.length === 0) return { ok: true };
   return { ok: false, error: failed[0].error, rowLevel: false, failed };
+}
+
+/* --------------------------------------------------------------------------
+ * Changed-row tracking
+ *
+ * AppContext re-pushes a WHOLE collection on every change, so editing one test
+ * resent all 83 — which `tests` (ON CONFLICT refused, see UPSERT_BLOCKED_TABLES)
+ * can only write one request per row, so the batch was refused outright and
+ * NOTHING synced. We remember the exact payload last known to be on the server
+ * (every row we fetched, plus every row we wrote) and send only the rows that
+ * actually differ.
+ * ------------------------------------------------------------------------ */
+const syncedSignatures = new Map<CollectionKey, Map<string, string>>();
+
+function stableStringify(value: unknown): string {
+  if (value === null || typeof value !== 'object') return JSON.stringify(value) ?? 'null';
+  if (Array.isArray(value)) return `[${value.map(stableStringify).join(',')}]`;
+  const entries = Object.entries(value as Record<string, unknown>)
+    .filter(([, v]) => v !== undefined)
+    .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
+  return `{${entries.map(([k, v]) => `${JSON.stringify(k)}:${stableStringify(v)}`).join(',')}}`;
+}
+
+function rowSignature(collection: CollectionKey, row: Record<string, unknown>): string {
+  try {
+    return stableStringify(rowToDb(collection, row));
+  } catch {
+    // Unserialisable row (cycle) — treat it as always-dirty.
+    return `__dirty_${Math.random()}`;
+  }
+}
+
+function signatureStore(collection: CollectionKey): Map<string, string> {
+  let store = syncedSignatures.get(collection);
+  if (!store) {
+    store = new Map();
+    syncedSignatures.set(collection, store);
+  }
+  return store;
+}
+
+/** Remember these rows as "identical to the server copy". */
+function markRowsSynced(collection: CollectionKey, rows: Record<string, unknown>[]): void {
+  const keyField = rowKeyField(collection);
+  const store = signatureStore(collection);
+  for (const row of rows) {
+    const id = String(row[keyField] ?? '');
+    if (!id) continue;
+    store.set(id, rowSignature(collection, row));
+    // Cheap guard against unbounded growth on a huge bank.
+    if (store.size > 50_000) store.clear();
+  }
+}
+
+/**
+ * Forget a row's remembered server copy.
+ *
+ * Deletes MUST do this: otherwise re-creating the same id with the same content
+ * (undo, re-import of the same paper) looked "unchanged" and was never written
+ * back, so the row stayed deleted on the server while the UI showed it.
+ */
+function forgetSyncedRow(collection: CollectionKey, rowId: string): void {
+  syncedSignatures.get(collection)?.delete(rowId);
+}
+
+/** Test/diagnostic hook — forget what is believed to be on the server. */
+export function __resetSyncedSignaturesForTests(): void {
+  syncedSignatures.clear();
+}
+
+/** Drop rows whose payload already matches what the server last confirmed. */
+function changedRowsOnly<RowType extends Record<string, unknown>>(
+  collection: CollectionKey,
+  rows: RowType[]
+): RowType[] {
+  const keyField = rowKeyField(collection);
+  const store = syncedSignatures.get(collection);
+  if (!store || store.size === 0) return rows;
+  return rows.filter((row) => {
+    const id = String(row[keyField] ?? '');
+    if (!id) return true;
+    const known = store.get(id);
+    return known === undefined || known !== rowSignature(collection, row);
+  });
+}
+
+/** Throttle for the "held rows" notice (once a minute per collection). */
+const lastHoldLog = new Map<CollectionKey, number>();
+function shouldLogHold(collection: CollectionKey): boolean {
+  const now = Date.now();
+  const at = lastHoldLog.get(collection) ?? 0;
+  if (now - at < 60_000) return false;
+  lastHoldLog.set(collection, now);
+  return true;
 }
 
 /** One write attempt (bulk upsert, or row-by-row when ON CONFLICT is refused). */
@@ -1207,7 +1336,10 @@ export async function upsertCollectionResult<RowType extends Record<string, unkn
       (row) => typeof row.userId === 'string' && row.userId !== authUserId
     );
     if (held.length > 0) {
-      console.warn(
+      // Write-through effects re-fire on every state change, so this used to
+      // repeat in the console a dozen times a minute. Say it once per minute
+      // per collection — the condition is the same each time.
+      if (shouldLogHold(collection)) console.warn(
         `[dataService] Holding ${held.length} ${collection} row(s) on this device: they belong to ` +
           'a different account than the active Supabase session. They sync automatically once ' +
           'the session is repaired.'
@@ -1228,14 +1360,26 @@ export async function upsertCollectionResult<RowType extends Record<string, unkn
     }
   }
 
+  // Only send what actually changed. AppContext re-pushes entire collections on
+  // every edit; without this, one test edit resent all 83 rows and the
+  // row-by-row write path (tests/questions/profiles) refused the whole batch.
+  const dirty = changedRowsOnly(collection, writable);
+  if (dirty.length === 0) {
+    completeAll('synced');
+    return { ok: true, skipped: true };
+  }
+  writable = dirty;
+
   const table = TABLE_MAP[collection];
   const outcome = await upsertWithIsolation(collection, writable, supabase, table);
 
   if (outcome.ok) {
     clearCollectionError(table);
+    markRowsSynced(collection, writable);
     completeAll('synced');
     return { ok: true };
   }
+  if (outcome.landed.length) markRowsSynced(collection, outcome.landed);
 
   console.warn(`[dataService] Upsert to ${table} rejected:`, outcome.error);
   recordCollectionError(table, outcome.error || `Upsert to ${table} was rejected.`);
@@ -1377,10 +1521,30 @@ function clearCollectionError(table: string): void {
 /** Clear ALL tracked collection errors (used by the retry button). */
 export function clearAllCollectionErrors(): void {
   collectionErrors.clear();
+  truncatedCollections.clear();
+  // The retry button must mean "send everything again": a row that the server
+  // never actually stored (a write the user is retrying) must not be skipped
+  // because an earlier attempt optimistically remembered it.
+  syncedSignatures.clear();
 }
 
 const FETCH_PAGE_SIZE = 1000;
 const FETCH_MAX_PAGES = 5; // 5000 rows; beyond that the caller must filter
+
+/**
+ * Collections whose last read hit the page bound.
+ *
+ * This used to be reported through `collectionErrors`, but the record was wiped
+ * by the `clearCollectionError()` at the end of the very same read — so a
+ * truncated question bank looked like a complete one and the PYQ explorer never
+ * knew it had to re-read scoped. Truncation is tracked on its own now.
+ */
+const truncatedCollections = new Set<string>();
+
+/** True when the last read of this collection was cut off by the page bound. */
+export function isCollectionTruncated(collection: CollectionKey): boolean {
+  return truncatedCollections.has(TABLE_MAP[collection]);
+}
 
 export async function fetchCollection<RowType>(
   collection: CollectionKey,
@@ -1416,10 +1580,19 @@ export async function fetchCollection<RowType>(
     // bound still truncates.
     const out: Record<string, unknown>[] = [];
 
+    // Range paging without ORDER BY is undefined: PostgREST hands back whatever
+    // order the planner produced, so page 2 could repeat page 1's rows and the
+    // newest rows could be missing altogether. Ordering by the primary key makes
+    // the pages a stable partition of the table — this is why freshly uploaded
+    // PYQs showed in the admin panel (narrow, filtered reads) but never in the
+    // student PYQ explorer (a broad, paged read).
+    const orderColumn = rowKeyColumn(collection);
+
     const runPage = (page: number, includeSoftDeleteFilter: boolean) => {
       let query = supabase
         .from(readSource)
         .select('*')
+        .order(orderColumn, { ascending: true })
         .range(page * FETCH_PAGE_SIZE, (page + 1) * FETCH_PAGE_SIZE - 1);
 
       if (includeSoftDeleteFilter) {
@@ -1462,14 +1635,27 @@ export async function fetchCollection<RowType>(
       }
       const rows = (data as Record<string, unknown>[]) || [];
       out.push(...rows);
-      if (rows.length < FETCH_PAGE_SIZE) break;
+      if (rows.length < FETCH_PAGE_SIZE) {
+        // A complete, unfiltered read is the only thing that can prove the
+        // collection is NOT truncated (a scoped read only covers its slice).
+        if (!filter) truncatedCollections.delete(table);
+        break;
+      }
       if (page === maxPages - 1) {
-        recordCollectionError(table, `Response truncated at ${maxPages * FETCH_PAGE_SIZE} rows — narrow the query.`);
+        truncatedCollections.add(table);
         console.warn(`[dataService] ${table}: hit the ${maxPages * FETCH_PAGE_SIZE}-row fetch cap; results truncated.`);
       }
     }
     clearCollectionError(table);
-    return out.map((r) => dbToRow<RowType>(r));
+    const mapped = out.map((r) => dbToRow<RowType>(r));
+    // Rows that just came off the server are, by definition, in sync — seed the
+    // changed-row tracker with them so the first write-through after boot sends
+    // only genuinely new/edited rows. A narrowed read view (questions_safe,
+    // tests_readable) hides columns, so a local row carrying one of them simply
+    // reads as "changed" and is written — the tracker can only ever cause an
+    // extra write, never a lost one.
+    markRowsSynced(collection, mapped as unknown as Record<string, unknown>[]);
+    return mapped;
   } catch (err) {
     recordCollectionError(table, (err as Error)?.message || String(err));
     console.warn(`[dataService] Fetch from ${table} threw:`, err);
@@ -1569,6 +1755,7 @@ export async function deleteRow(collection: CollectionKey, rowId: string): Promi
   if (!supabase) return;
 
   const table = TABLE_MAP[collection];
+  forgetSyncedRow(collection, rowId);
   try {
     await supabase.from(table).delete().eq(rowKeyColumn(collection), rowId);
   } catch (err) {
@@ -1594,6 +1781,7 @@ export async function deleteRowResult(
   const supabase = getSupabase();
   if (!supabase) return { ok: true, skipped: true };
   const table = TABLE_MAP[collection];
+  forgetSyncedRow(collection, rowId);
   try {
     const { error } = await supabase.from(table).delete().eq(rowKeyColumn(collection), rowId);
     if (error) return { ok: false, error: error.message };
@@ -1624,6 +1812,9 @@ export async function deleteOwnedRows(
   if (!supabase) return;
 
   const table = TABLE_MAP[collection];
+  // Which rows these were is not known here — drop the whole collection's
+  // memory so nothing can be mistaken for "already on the server".
+  syncedSignatures.delete(collection);
   try {
     const { error } = await supabase.from(table).delete().eq(ownerColumn, userId);
     if (error) {
@@ -1642,6 +1833,7 @@ export async function softDeleteRow(collection: CollectionKey, rowId: string): P
 
   const table = TABLE_MAP[collection];
   if (!SOFT_DELETE_TABLES.has(table)) return;
+  forgetSyncedRow(collection, rowId);
 
   try {
     await supabase

@@ -447,8 +447,26 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         ]);
         if (cancelled) return;
         const scoped = (rows: any[]) => stripDemoRecords(Array.isArray(rows) ? rows : [], currentUser);
-        if (cardsDb.length) setFlashcards(scopeStarterCardIds(scoped(cardsDb), uid));
-        if (sessDb.length) setStudySessions(scoped(sessDb));
+        /**
+         * The server copy wins for every id it returned, but rows this device
+         * still holds (a session recorded offline, or one the account-mismatch
+         * guard is holding back — "Holding 5 studySessions row(s) on this
+         * device") must survive hydration. Replacing the list outright deleted
+         * exactly the rows that had not managed to sync yet.
+         */
+        const mergeById = <T extends { id?: string }>(prev: T[], server: T[]): T[] => {
+          const serverIds = new Set(server.map((row) => row?.id).filter(Boolean));
+          const keep = prev.filter((row) => row?.id && !serverIds.has(row.id));
+          return keep.length ? [...server, ...keep] : server;
+        };
+        // Written through the commit helpers so the refs those actions read
+        // inside the same tick stay in step with the state.
+        if (cardsDb.length) {
+          commitCards(mergeById(flashcardsRef.current, scopeStarterCardIds(scoped(cardsDb), uid)));
+        }
+        if (sessDb.length) {
+          commitSessions(mergeById(sessionsRef.current, scoped(sessDb)));
+        }
         // A friendship is one row per side: mine (user_id = me) plus any request
         // somebody else filed against me (friend_id = me).
         const merged = [...scoped(friendsA), ...scoped(friendsB).filter((r) => r.userId !== uid)];

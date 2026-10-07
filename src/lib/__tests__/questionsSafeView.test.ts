@@ -27,6 +27,7 @@ const mocks = vi.hoisted(() => ({
     columns: string;
     filters: Array<{ op: string; col: string; value: unknown }>;
     range: [number, number] | null;
+    order?: { col: string; ascending: boolean };
   }>,
   rows: [] as Record<string, unknown>[],
   missingColumnSources: [] as string[],
@@ -57,6 +58,10 @@ function makeBuilder(
   state: (typeof mocks.calls)[number],
 ): Record<string, (...args: any[]) => unknown> {
   const builder: Record<string, (...args: any[]) => unknown> = {};
+  builder.order = (col: string, opts?: Record<string, unknown>) => {
+    state.order = { col, ascending: opts?.ascending !== false };
+    return builder;
+  };
   builder.range = (from: number, to: number) => {
     state.range = [from, to];
     return builder;
@@ -219,11 +224,13 @@ describe('fetchCollection — soft-delete filter against read views', () => {
     mocks.client = {
       from: () => ({
         select: () => ({
+          order: () => ({
           range: () => ({
             is: () => ({
               then: (resolve: (v: unknown) => void) =>
                 resolve({ data: null, error: { message: 'permission denied for table tests' } }),
             }),
+          }),
           }),
         }),
       }),
