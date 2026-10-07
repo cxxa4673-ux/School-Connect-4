@@ -2586,7 +2586,13 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         const testFilter = getScopedQueryFilter('tests', currentUser);
         const ssrFilter = getScopedQueryFilter('studentSyllabusRecords', currentUser);
 
-        const [testsDb, questionsDb, marketplaceDb, examsDb, classesDb, institutionDb, ssrDb, syllabusDb] = await Promise.all([
+        // BUG: bookmarks and daily goals were WRITTEN to Supabase on every
+        // change but never read back, so they existed in the database and were
+        // invisible on any other device (and gone after a cache clear). Read
+        // them with the owner filter that getScopedQueryFilter already defined
+        // for exactly this purpose. Demo accounts keep their seeded rows.
+        const ownFilter = !isDemo ? { user_id: currentUser.id } : undefined;
+        const [testsDb, questionsDb, marketplaceDb, examsDb, classesDb, institutionDb, ssrDb, syllabusDb, bookmarksDb, dailyGoalsDb] = await Promise.all([
           fetchCollection('tests', testFilter),
           fetchQuestionsSafe(),
           fetchCollection('marketplaceItems'),
@@ -2602,6 +2608,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           // chapter a teacher/admin published actually appears for students —
           // local state alone could never carry it across devices.
           fetchCollection('syllabus'),
+          !isDemo ? fetchCollection<BookmarkItem>('bookmarks', ownFilter) : Promise.resolve([] as BookmarkItem[]),
+          !isDemo ? fetchCollection<DailyGoal>('dailyGoals', ownFilter) : Promise.resolve([] as DailyGoal[]),
         ]);
         if (cancelled) return;
 
@@ -2683,6 +2691,24 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           // made since the last successful write — on a reconnect, a Retry, or
           // simply before the first write landed. Keep this student's record
           // when the server did not send one back.
+          // Own rows only, merged with anything this device has not synced yet.
+          const ownBookmarks = (bookmarksDb as BookmarkItem[]).filter((b) => b.userId === currentUser.id);
+          if (ownBookmarks.length) {
+            setBookmarks((prev) => {
+              const serverIds = new Set(ownBookmarks.map((b) => b.id));
+              const local = prev.filter((b) => b.userId === currentUser.id && !serverIds.has(b.id));
+              return [...ownBookmarks, ...local];
+            });
+          }
+          const ownGoals = (dailyGoalsDb as DailyGoal[]).filter((g) => g.userId === currentUser.id);
+          if (ownGoals.length) {
+            setDailyGoals((prev) => {
+              const serverIds = new Set(ownGoals.map((g) => g.id));
+              const local = prev.filter((g) => g.userId === currentUser.id && !serverIds.has(g.id));
+              return [...ownGoals, ...local];
+            });
+          }
+
           const scopedSsr = filterScopedSyllabusRecords(ssrDb as StudentSyllabusProgress[], currentUser);
           setStudentSyllabusRecords((prev) => {
             const serverStudents = new Set(scopedSsr.map((row) => row.studentId));
