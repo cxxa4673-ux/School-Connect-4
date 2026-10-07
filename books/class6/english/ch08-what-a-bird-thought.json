@@ -21,6 +21,201 @@
    "frac": 0.74
   },
   {
+   "type": "h2",
+   "text": "1. Before you read",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "This is a poem about growing up. A bird looks at the world from inside its shell, then from its nest, then from a branch, and at last from the open sky. At every stage the bird thinks it knows the whole world - until it sees more.",
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. The poem, stage by stage",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Stage 1 - inside the shell: \"I lived first in a little house, / And lived there very well.\" The shell is the bird's whole world. It is small, warm and safe. The bird thinks this little house is all there is.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Stage 2 - in the nest: the bird pecks out and finds a nest of straw and twigs. It thinks the nest is the world - round, cosy and full of food brought by the mother bird.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Stage 3 - on the branch: the bird flutters out and finds leaves, wind and other birds. The world grows bigger again. \"What a bird thought\" was true only for a while, and now a bigger truth replaces it.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Stage 4 - in the sky: at last the bird flies and sees the great blue sky, hills, rivers and fields. It learns the poem's real lesson: the more you see, the less you know, and learning never ends.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Stage",
+    "What the bird sees",
+    "What it thinks"
+   ],
+   "rows": [
+    [
+     "In the shell",
+     "a small, warm dark space",
+     "this is the whole world"
+    ],
+    [
+     "In the nest",
+     "straw, twigs, mother's beak",
+     "the nest is the world"
+    ],
+    [
+     "On a branch",
+     "leaves, wind, other birds",
+     "the world is bigger than the nest"
+    ],
+    [
+     "In the sky",
+     "hills, rivers, fields, sky",
+     "I still have much to learn"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Poetic devices and message",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "The poem uses first person (\"I lived\"), so we hear the bird's own voice. Repetition of \"little house\" and the word \"thought\" makes the poem gentle and musical. The movement from dark to light (shell to sky) is a picture of learning.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Device",
+    "Example",
+    "Effect"
+   ],
+   "rows": [
+    [
+     "First person",
+     "\"I lived first in a little house\"",
+     "we feel like the bird"
+    ],
+    [
+     "Repetition",
+     "little / house / thought",
+     "gives a chant-like rhythm"
+    ],
+    [
+     "Imagery",
+     "warm shell, straw nest, blue sky",
+     "we see each stage"
+    ],
+    [
+     "Symbol",
+     "shell, nest, sky",
+     "stages of growing and learning"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Question: What does the poem tell us about learning?",
+     ""
+    ],
+    [
+     "(1) Start with the bird's mistake: at every stage it thought it knew everything.",
+     ""
+    ],
+    [
+     "(2) Show the change: each new step showed it a bigger world.",
+     ""
+    ],
+    [
+     "(3) Draw the lesson: knowledge grows by steps, and thinking you know all is the end of learning.",
+     ""
+    ],
+    [
+     "(4) Quote one line, e.g. \"the more I saw, the more I had to learn.\"",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "A common mistake: writing only the story of the bird without the message. The poem answers must give the lesson - learning is a journey, and there is always more to know."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Remember: a poem's \"I\" is the speaker, not always the poet. Here the speaker is a bird. This is called a dramatic monologue - the poem speaks in a character's voice."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "What was the bird's first home?   (Uttar: Its shell - \"a little house\".)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "What did the bird finally see?   (Uttar: The wide blue sky, hills, rivers and fields - a huge world.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "My growing world",
+   "text": "Draw four small boxes in a line. In box 1 write what you knew when you were small, and in each next box write something new you learned as you grew. Under the boxes write one line: what do you still want to learn?",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "\"I lived first in a little house,\nAnd lived there very well.\"",
+    "Chidiya apne ande se nikli - usne socha duniya ande jitni badi hai.",
+    "Phir ghosla dekha - \"Duniya ghosle jitni hai.\" Phir ud kar aakash dekha - \"Arre, duniya bahut badi hai!\"",
+    "Har baar uski soch badli - kyunki usne nayi cheez dekhi.",
+    "Kavita ka saar: jaise-jaise hum dekhte hain, hamari samajh badhti hai.",
+    "Padhai bhi aisi hi hai - jitna padho, utni duniya khulti hai."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -41,14 +236,6 @@
    "text": "Kavita - chhoti chidiya ki soch."
   },
   {
-   "type": "p",
-   "text": "\"I lived first in a little house,\nAnd lived there very well.\""
-  },
-  {
-   "type": "p",
-   "text": "Chidiya apne ande se nikli - usne socha duniya ande jitni badi hai."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -63,22 +250,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Phir ghosla dekha - \"Duniya ghosle jitni hai.\" Phir ud kar aakash dekha - \"Arre, duniya bahut badi hai!\""
-  },
-  {
-   "type": "p",
-   "text": "Har baar uski soch badli - kyunki usne nayi cheez dekhi."
-  },
-  {
-   "type": "p",
-   "text": "Kavita ka saar: jaise-jaise hum dekhte hain, hamari samajh badhti hai."
-  },
-  {
-   "type": "p",
-   "text": "Padhai bhi aisi hi hai - jitna padho, utni duniya khulti hai."
   },
   {
    "type": "table",
@@ -190,6 +361,68 @@
        "a": "Apne shabdon me likho: \"I lived first in a little house,\nAnd lived there very well.\" Chidiya apne ande se nikli - usne socha duniya ande jitni badi hai."
       }
      ]
+    },
+    {
+     "name": "More questions (with answers)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Where did the bird live first?",
+       "a": "Inside its shell - a little house it thought was the world."
+      },
+      {
+       "q": "What did the bird think of the nest?",
+       "a": "That the nest was the whole world."
+      },
+      {
+       "q": "What did the bird see from the branch?",
+       "a": "Leaves, the wind and other birds."
+      },
+      {
+       "q": "What is the message of the poem?",
+       "a": "Learning never ends; as we grow, our world grows too."
+      },
+      {
+       "q": "Name two things the bird saw in the sky stage.",
+       "a": "Hills and rivers (or fields, sky)."
+      },
+      {
+       "q": "Why does the poet use the bird's own voice?",
+       "a": "So we feel what it feels - we grow with the bird."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Extra practice: poetry and language",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Write a rhyming pair from the poem.",
+       "a": "house / (any rhyme); well / tell."
+      },
+      {
+       "q": "Write one line with a simile about the sky.",
+       "a": "The sky was as blue as a deep lake."
+      },
+      {
+       "q": "What does \"flutter\" mean? Use it in a sentence.",
+       "a": "To move wings quickly - The bird fluttered to the branch."
+      },
+      {
+       "q": "Give the opposite of \"little\".",
+       "a": "big / huge / large."
+      },
+      {
+       "q": "Which stage of the poem do you like best and why?",
+       "a": "Own answer - for example the sky stage, because it shows freedom."
+      },
+      {
+       "q": "Write two words that describe the bird's shell.",
+       "a": "warm, small (or dark, safe)."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -199,5 +432,15 @@
    "title": "Yaad rakho",
    "text": "Seekhna hi duniya ko bada karta hai."
   }
- ]
+ ],
+ "deep_points": [
+  "\"I lived first in a little house,\nAnd lived there very well.\"",
+  "Chidiya apne ande se nikli - usne socha duniya ande jitni badi hai.",
+  "Phir ghosla dekha - \"Duniya ghosle jitni hai.\" Phir ud kar aakash dekha - \"Arre, duniya bahut badi hai!\"",
+  "Har baar uski soch badli - kyunki usne nayi cheez dekhi.",
+  "Kavita ka saar: jaise-jaise hum dekhte hain, hamari samajh badhti hai.",
+  "Padhai bhi aisi hi hai - jitna padho, utni duniya khulti hai."
+ ],
+ "deepened": true,
+ "deep_prefix": 2
 }

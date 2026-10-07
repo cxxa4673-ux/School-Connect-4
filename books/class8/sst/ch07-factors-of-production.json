@@ -15,6 +15,212 @@
    "text": "Kaam, zameen, paisa aur dimaag - utpadan ke chaar stambh!"
   },
   {
+   "type": "h2",
+   "text": "1. Utpadan ke chaar sadhan",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Kisi bhi vastu ke utpadan ke liye chaar sadhan chahiye: zameen (land), shram (labour), punji (capital) aur udyami (entrepreneur). Har sadhan ka apna \"inaam\" hota hai - zameen ka lagaan/kirya, shram ka vetan-majduri, punji ka byaaj (interest) aur udyami ka labh (profit). Inhe \"chaar utpadan ke kharche\" bhi kehte hain - kyunki kharche ke bina kuch banta nahi.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sadhan",
+    "Matlab",
+    "Inaam"
+   ],
+   "rows": [
+    [
+     "Zameen",
+     "Mitti, paani, khanij, jungle",
+     "Kirya (rent) / lagaan"
+    ],
+    [
+     "Shram",
+     "Karmchari-mazdoor ka kaam",
+     "Vetan (wages) / majduri"
+    ],
+    [
+     "Punji",
+     "Machine, auzaar, paisa, bhawan",
+     "Byaaj (interest)"
+    ],
+    [
+     "Udyami",
+     "Sabko jod kar kaam shuru karne wala",
+     "Labh (profit)"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Shram ka vibhaajan",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Shram do tarah ka: sharirak shram (packing, kudai, chana bharna - shaareerik kaam) aur sahchik shram (teacher, doctor, engineer - dimaag ka kaam). Kaam ke aadhar par: swachh-shram (jaise clerk) aur ashuddh shram (safai). Uchch-shikshit shram zyada kamai karti hai, par \"shaareerik shram\" kam nahi - banner ke bina dhaan nahi pakta. Kanoon ke aadhar par: shram ka poora vyavastha - 8 ghante kaam, halka-majduri kanoon aur bachchon se kaam nahi (14 saal se kam).",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Vibhaajan",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Shaareerik shram",
+     "Kisan, mazdoor, driver, mistri"
+    ],
+    [
+     "Daimik shram",
+     "Adhyapak, chikitsak, abhiyanta"
+    ],
+    [
+     "Swachh shram",
+     "Lekhak, manager, shikshak"
+    ],
+    [
+     "Ashuddh shram",
+     "Safai karmchari, coolie, bhathi wala"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Punji, udyami aur nirmiti ka chakra",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Punji do tarah ki: sthaayi punji (machine, bhawan - ek baar lagti hai, baar-baar kaam aati) aur karak punji (kaccha maal, paisa, bijli - roz khatam hoti hai). Udyami ka kaam: mauka pehchanna, paisa zama karna, khatra uthana aur sabko jod kar kaam shuru karna - use kamyaabi-par-virodh ka labh milta hai. Ise \"nirmiti ka aaya-chakra (circular flow)\" kehte hain: ghar-pariwar shram deta hai, udyog vetan deta hai, aur ghar-pariwar wapas vastu kharidta hai - paisa ghoomta rehta hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Punji",
+    "Udaharan",
+    "Khaas baat"
+   ],
+   "rows": [
+    [
+     "Sthaayi punji",
+     "Machine, bhawan, sadak",
+     "Baar-baar kaam - ghisati dheere"
+    ],
+    [
+     "Karak punji",
+     "Kaccha maal, bijli, paisa",
+     "Ek baar - turant khatam"
+    ],
+    [
+     "Manav punji",
+     "Shiksha, kaushal, svaasthya",
+     "Nivesh se baanta - sabse kimti"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Ek bakery (bread ki dukaan) me utpadan ke chaar sadhan kaise dikhte hain?",
+     ""
+    ],
+    [
+     "(1) Zameen/bhawan: dukaan ki jagah - uske liye kirya di jaati hai.",
+     ""
+    ],
+    [
+     "(2) Shram: baker aur helper ka kaam - unhe vetan milta hai.",
+     ""
+    ],
+    [
+     "(3) Punji: oven, mixi, ata, chini - kharche ke saath.",
+     ""
+    ],
+    [
+     "(4) Udyami: dukaan ka maalik - jokhim uthata hai aur labh kamata hai.",
+     ""
+    ],
+    [
+     "(5) Aakhir me likho: chaaron mil kar hi bread banta hai - ek bhi kami ho to kaam nahi chalta.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: \"shram ka matlab sirf mazdoori\" samajhna. Teacher, doctor aur engineer ka kaam bhi shram hi hai - bas woh \"daimik shram\" hai. Shram ki keemat gyaan me badhne se badhti hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: \"manav punji (human capital)\" sabse badi daulat hai - kyunki shikshit-svasth insaan zyada utpadak hota hai. Isliye sarkar school, hospital aur kaushal training me paisa lagati hai - yeh \"kharch\" nahi, \"nivesh\" hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Utpadan ke chaar sadhan ke naam?   (Uttar: Zameen, shram, punji, udyami.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Udyami ko kya milta hai?   (Uttar: Labh (profit) - jokhim uthane ka inaam.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Mera gharelu utpadan",
+   "text": "Ghar me koi ek cheez chuniye (aam ka achar ya roti). Uske chaar sadhan likho - kahan-kahan se aaye.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Kisi bhi vastu ke utpadan ke liye chaar sadhan chahiye: zameen (land), shram (labour), punji (capital), ushmata (entrepreneurship).",
+    "Zameen me mitti, paani, khanij aur jungle sab aate hain - iske badle lagaan/kirya milti hai.",
+    "Shram = mazdooron ka kaam; iske badle vetan/majduri milti hai.",
+    "Punji = mashin, auzaar, paisa, bhawan; iske badle byaaj/labh milta hai.",
+    "Ushmata (entrepreneur) wo hai jo sab jod kar kaam shuru karta hai aur jokhim uthaata hai; iske badle labh (profit) milta hai.",
+    "Utpadan ke kaarak ek doosre par nirbhar hain - ek kam ho to kaam nahi chalta.",
+    "Uttpadan badhane ke tarike: achhi takneek, kaushal vikas, bijli-paani, sasti rinn (loan), bazaar ki jaankari."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -35,18 +241,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Kisi bhi vastu ke utpadan ke liye chaar sadhan chahiye: zameen (land), shram (labour), punji (capital), ushmata (entrepreneurship)."
-  },
-  {
-   "type": "p",
-   "text": "Zameen me mitti, paani, khanij aur jungle sab aate hain - iske badle lagaan/kirya milti hai."
-  },
-  {
-   "type": "p",
-   "text": "Shram = mazdooron ka kaam; iske badle vetan/majduri milti hai."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -61,22 +255,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Punji = mashin, auzaar, paisa, bhawan; iske badle byaaj/labh milta hai."
-  },
-  {
-   "type": "p",
-   "text": "Ushmata (entrepreneur) wo hai jo sab jod kar kaam shuru karta hai aur jokhim uthaata hai; iske badle labh (profit) milta hai."
-  },
-  {
-   "type": "p",
-   "text": "Utpadan ke kaarak ek doosre par nirbhar hain - ek kam ho to kaam nahi chalta."
-  },
-  {
-   "type": "p",
-   "text": "Uttpadan badhane ke tarike: achhi takneek, kaushal vikas, bijli-paani, sasti rinn (loan), bazaar ki jaankari."
   },
   {
    "type": "table",
@@ -199,6 +377,68 @@
        "a": "Apne shabdon me likho: Kisi bhi vastu ke utpadan ke liye chaar sadhan chahiye: zameen (land), shram (labour), punji (capital), ushmata (entrepreneurship). Zameen me mitti, paani, khanij aur jungle sab aate hain - iske badle lagaan/kirya milti hai."
       }
      ]
+    },
+    {
+     "name": "Exercise (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Zameen ka inaam kya?",
+       "a": "Kirya (rent) / lagaan."
+      },
+      {
+       "q": "Karak punji ke do udaharan?",
+       "a": "Kaccha maal (ata) aur paisa/bijli."
+      },
+      {
+       "q": "Shram ke char vibhaajan likho.",
+       "a": "Shaareerik, daimik, swachh, ashuddh."
+      },
+      {
+       "q": "Labh kise milta hai aur kyun?",
+       "a": "Udyami ko - kyunki woh jokhim uthata hai aur sabko jodta hai."
+      },
+      {
+       "q": "Bachchon se kaam kyun nahi karana chahiye?",
+       "a": "Kanoon (14 saal se kam), shiksha ka adhikar, aur swasthya par asar."
+      },
+      {
+       "q": "Nirmiti ka aaya-chakra kya?",
+       "a": "Ghar-pariwar shram, udyog vetan aur vastu-paisa ka ghoomna."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Machine kis punji me aati hai?",
+       "a": "Sthaayi punji."
+      },
+      {
+       "q": "Manav punji ka matlab?",
+       "a": "Shiksha-kaushal-svaasthya me nivesh."
+      },
+      {
+       "q": "Kisan kis shram me aata hai?",
+       "a": "Shaareerik shram."
+      },
+      {
+       "q": "Kaam ke ghante ka kanoon kya kehta hai?",
+       "a": "8 ghante kaam aur halka-majduri niyam."
+      },
+      {
+       "q": "Ek line: chaar sadhan ka sabse zaroori?",
+       "a": "Chaaron zaroori - par kaushal wala shram sabse bada engine hai."
+      },
+      {
+       "q": "Ek line: punji ka matlab?",
+       "a": "Kaam ka \"pichhla paisa\" - jo aage utpadan badhata hai."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -208,5 +448,16 @@
    "title": "Yaad rakho",
    "text": "Chaaron kaarak mil kar hi utpadan hota hai."
   }
- ]
+ ],
+ "deep_points": [
+  "Kisi bhi vastu ke utpadan ke liye chaar sadhan chahiye: zameen (land), shram (labour), punji (capital), ushmata (entrepreneurship).",
+  "Zameen me mitti, paani, khanij aur jungle sab aate hain - iske badle lagaan/kirya milti hai.",
+  "Shram = mazdooron ka kaam; iske badle vetan/majduri milti hai.",
+  "Punji = mashin, auzaar, paisa, bhawan; iske badle byaaj/labh milta hai.",
+  "Ushmata (entrepreneur) wo hai jo sab jod kar kaam shuru karta hai aur jokhim uthaata hai; iske badle labh (profit) milta hai.",
+  "Utpadan ke kaarak ek doosre par nirbhar hain - ek kam ho to kaam nahi chalta.",
+  "Uttpadan badhane ke tarike: achhi takneek, kaushal vikas, bijli-paani, sasti rinn (loan), bazaar ki jaankari."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

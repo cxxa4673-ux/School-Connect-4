@@ -19,6 +19,180 @@
    "text": "Kavita - barish ke intezaar me."
   },
   {
+   "type": "h2",
+   "text": "1. Kavita ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Yeh kavita sookhe ki udaasi ki hai - jab aasman kaali ghatayen aati hi nahi aur zameen tarasti reh jaati hai. Kavita ki panktiyan - \"The sky is grey, the earth is dry, We pray for clouds that pass us by\" - batati hain ki gaon wale aasman ko dekhte hain aur badal ki pratiksha karte hain. Kuan sookha hai, paudhe murjhaye hain, aur bacchon ki aankhon me sawaal hai - \"baarish kab aayegi?\"",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Pankti (line)",
+    "Bhaav (meaning)"
+   ],
+   "rows": [
+    [
+     "\"The sky is grey\"",
+     "Aasman me badal - umeed ka rang bhi bhura"
+    ],
+    [
+     "\"the earth is dry\"",
+     "Zameen ki pyaas - sookha, dararein"
+    ],
+    [
+     "\"we pray for clouds\"",
+     "Prarthana - kudrat ke aage vinamrta"
+    ],
+    [
+     "\"that pass us by\"",
+     "Badal nikamme guzar jaate hain - intezar"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Naye shabd",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth (Hinglish)"
+   ],
+   "rows": [
+    [
+     "grey",
+     "bhura, dhuanla"
+    ],
+    [
+     "dry",
+     "sookha"
+    ],
+    [
+     "pray",
+     "prarthana karna"
+    ],
+    [
+     "murjhaye",
+     "withered, murjha gaye"
+    ],
+    [
+     "tarsna",
+     "to long for, to thirst"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Kavita ka arth aur sandesh",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Kavita me gaon ki jindagi ke chhote-chhote chitra hain - bacche aakash ko dekhte hain, kheton me kaam ruk gaya hai, maa paani ke bartan le kar baithi hai. Sandesh do-teen hain: (1) paani jeevan hai - uske bina sab kuch tham jaata hai; (2) kudrat ke aage insaan gareeb-sah matr nahi, woh umeed rakhta hai aur prarthana karta hai; (3) baarish ki keemat woh jaanta hai jisne sookha dekha ho - isliye paani bachao.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: \"Waiting for the Rain\" kavita ka mukhya bhaav likho aur ek udaharan do.",
+     ""
+    ],
+    [
+     "(1) Mukhya bhaav: umeed aur majboori ka mila-jula bhav - sookhe me bhi prarthana.",
+     ""
+    ],
+    [
+     "(2) Udaharan 1: \"The sky is grey, the earth is dry\" - sookhe ka chitra.",
+     ""
+    ],
+    [
+     "(3) Udaharan 2: \"We pray for clouds\" - kudrat se guzarish, yani imaan aur umeed.",
+     ""
+    ],
+    [
+     "(4) Kavita dukhi nahi hai - woh hausla dikhati hai: barish aayegi, phir hariyali hogi.",
+     ""
+    ],
+    [
+     "(5) Aakhir me: isliye kavita sirf \"waiting\" nahi, \"believing\" bhi hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: kavita ko sirf \"dukh ka geet\" samajhna. Isme udaasi hai, par bharosa bhi - badal aayenge. Kavita padhte waqt khaas bhaav (mood) dhyan me rakho: dhiraj, prarthana aur ummeed."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: \"rainwater harvesting\", \"drip irrigation\" aur \"check dam\" - sookhe se ladne ke asli hathiyaar. Kavita ka sandesh aaj ke samay me bhi zinda hai: paani bachao, barish ka paani sanchay karo, paudhe lagao."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Aasman ka rang kaisa dikhaya gaya?   (Uttar: Grey - dhuanla, badal bhara.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Gaon wale kya karte hain?   (Uttar: Aasman ko dekhte hain aur badal ke liye prarthana karte hain.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Baarish ki diary",
+   "text": "Ek hafte tak mausam ka record likho - aasman (saaf/badal), garmi, aur barish aayi ya nahi. Ant me ek line likho: kis din tars sabse zyada thi?",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "\"The sky is grey, the earth is dry,\nWe pray for clouds that pass us by.\"",
+    "Gaon ki zameen tars rahi hai, kuan sookha hai, paudhe murjhaye hain.",
+    "Bachche aakash ko dekhte hain, kheton me kachre (kaam) ruk gaya hai.",
+    "Achanak kaali badal aayi - pehli boond giri, mitti ki khushbu uthi.",
+    "Sab bhaag kar bahar aa gaye, mor ne pankh phailaye, mendhak ne geet gaaya.",
+    "Kavita ka bhav: barish sirf mausam nahi, jeevan ka vaada hai.",
+    "Bharat me mansoon hamare aatma (jeevan) ka aadhar hai - isliye paani bachana zaroori hai."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -35,18 +209,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "\"The sky is grey, the earth is dry,\nWe pray for clouds that pass us by.\""
-  },
-  {
-   "type": "p",
-   "text": "Gaon ki zameen tars rahi hai, kuan sookha hai, paudhe murjhaye hain."
-  },
-  {
-   "type": "p",
-   "text": "Bachche aakash ko dekhte hain, kheton me kachre (kaam) ruk gaya hai."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -61,22 +223,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Achanak kaali badal aayi - pehli boond giri, mitti ki khushbu uthi."
-  },
-  {
-   "type": "p",
-   "text": "Sab bhaag kar bahar aa gaye, mor ne pankh phailaye, mendhak ne geet gaaya."
-  },
-  {
-   "type": "p",
-   "text": "Kavita ka bhav: barish sirf mausam nahi, jeevan ka vaada hai."
-  },
-  {
-   "type": "p",
-   "text": "Bharat me mansoon hamare aatma (jeevan) ka aadhar hai - isliye paani bachana zaroori hai."
   },
   {
    "type": "table",
@@ -196,6 +342,68 @@
        "a": "Talab, gaddha, chhajja (roof water), tanki, ped lagana."
       }
      ]
+    },
+    {
+     "name": "Aage ke prashn (jawab ke saath)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Kavita ka mausam-prakar kya hai?",
+       "a": "Sookha - barish ka intezar."
+      },
+      {
+       "q": "\"The earth is dry\" ka bhaav?",
+       "a": "Zameen taras rahi hai - paani ki kami."
+      },
+      {
+       "q": "Kuan-kuon ka kya haal tha?",
+       "a": "Sookhe - gaon me paani ka sankat tha."
+      },
+      {
+       "q": "Kavita ka sandesh do line me?",
+       "a": "Paani jeevan hai; kudrat se prarthana aur paani bacha kar hi sab bachega."
+      },
+      {
+       "q": "Yaad ki ek pankti likho.",
+       "a": "\"We pray for clouds that pass us by.\"."
+      },
+      {
+       "q": "Kavita ka mood (bhaav)?",
+       "a": "Udaas par ummeed-bhara - dhiraj ka."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur bhasha - grammar ka kaam",
+     "type": "extra",
+     "items": [
+      {
+       "q": "\"We pray for clouds.\" - subject kaun?",
+       "a": "We (hum log)."
+      },
+      {
+       "q": "Sangya banao: \"dry\" se.",
+       "a": "Drought / dryness (sookha)."
+      },
+      {
+       "q": "Uchit preposition: \"They waited ___ the rain.\"",
+       "a": "for."
+      },
+      {
+       "q": "\"pass us by\" ka matlab.",
+       "a": "Hamare paas se guzar jaana - bina barse nikal jaana."
+      },
+      {
+       "q": "Vilom: \"dry\"",
+       "a": "Wet (geela)."
+      },
+      {
+       "q": "Ek vaakya me \"pray\" use karo.",
+       "a": "The farmers pray for rain every morning."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -205,5 +413,16 @@
    "title": "Yaad rakho",
    "text": "Barish ka paani bachao - kal ki fasal bachaoge."
   }
- ]
+ ],
+ "deep_points": [
+  "\"The sky is grey, the earth is dry,\nWe pray for clouds that pass us by.\"",
+  "Gaon ki zameen tars rahi hai, kuan sookha hai, paudhe murjhaye hain.",
+  "Bachche aakash ko dekhte hain, kheton me kachre (kaam) ruk gaya hai.",
+  "Achanak kaali badal aayi - pehli boond giri, mitti ki khushbu uthi.",
+  "Sab bhaag kar bahar aa gaye, mor ne pankh phailaye, mendhak ne geet gaaya.",
+  "Kavita ka bhav: barish sirf mausam nahi, jeevan ka vaada hai.",
+  "Bharat me mansoon hamare aatma (jeevan) ka aadhar hai - isliye paani bachana zaroori hai."
+ ],
+ "deepened": true,
+ "deep_prefix": 2
 }

@@ -47,16 +47,220 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Sankhyaon ko alag-alag tarike se khela ja sakta hai - digit ka jod, palindrom, magic square."
+   "type": "h2",
+   "text": "1. Sthaan-man (place value) aur bade numbers",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Palindrom wahi number hota hai jo ulta padhne par bhi wahi rehta hai - jaise 121, 3443."
+   "text": "Har ank ka maan uski jagah par nirbhar karta hai. 45,678 me: 4 ka maan 40,000 (das hazaar), 5 ka 5,000 (hazaar), 6 ka 600 (sau), 7 ka 70 (das) aur 8 ka 8 (ikayi) hai. Isi ko sthaan-man kehte hain - ank wahi, par jagah badalne se maan badal jaata hai.",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Magic square me har row, column aur diagonal ka jod barabar hota hai."
+   "text": "Bharat me numbers ko is tarah likhte hain: ikayi, das, sau, hazaar, das hazaar, lakh, das lakh, crore. Alag-alag karne ke liye comma lagate hain: 45,678 (45 hazaar 678) aur 4,56,789 (4 lakh 56 hazaar 789). Dhyan do: hamare system me pehle teen ank (hazaar tak) alag hote hain, uske baad do-do ank (hazaar, lakh, crore).",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sankhya",
+    "Kaise padhein",
+    "Sabse bada ank ka sthaan"
+   ],
+   "rows": [
+    [
+     "6,543",
+     "Chhah hazaar paanch sau tentaalis",
+     "6 (hazaar)"
+    ],
+    [
+     "45,678",
+     "Paintalis hazaar chhah sau athhattar",
+     "4 (das hazaar)"
+    ],
+    [
+     "4,56,789",
+     "Chaar lakh chhapan hazaar saat sau navasi",
+     "4 (lakh)"
+    ],
+    [
+     "23,45,678",
+     "Teis lakh paintalis hazaar chhah sau athhattar",
+     "2 (das lakh)"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Tulna, kram aur bade-chhote ankon ka khel",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Do numbers me se bada kaun hai? Pehle ankhon (digits) ki ginti dekho - jis number me zyada ank hain wo bada hota hai. Agar ginti same ho, to left se pehla alag ank dekho: 45,678 aur 45,876 me pehle teen ank same (4, 5), chauthe par 6 aur 8 - isliye 45,876 bada hai.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Ankon ke khel me aksar poochha jaata hai: \"diye gaye ankh 3, 7, 0, 5, 8 se sabse bada aur sabse chhota paanch-ank ka number banao (har ank ek hi baar)\". Sabse bada: ankh ko ghatte kram me rakho - 87,530. Sabse chhota: ankh ko badhte kram me rakho - par 0 pehle nahi aa sakta, isliye 0 ke baad sabse chhota ank - 30,578.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Ankh 2, 9, 0, 4 se chaar-ank ka sabse bada aur sabse chhota number banao (har ank ek baar).",
+     ""
+    ],
+    [
+     "(1) Sabse bada: 9, 4, 2, 0 ghatte kram me = 9420.",
+     ""
+    ],
+    [
+     "(2) Sabse chhota: 0 pehle nahi aa sakta, isliye doosra sabse chhota ank pehle: 2049.",
+     ""
+    ],
+    [
+     "(3) Jaanch: 9420 > 2049, aur dono me 2, 9, 0, 4 - chaaron ank ek-ek baar.",
+     ""
+    ],
+    [
+     "(4) Agar 0249 likh dein to wo 249 ho jaata, chaar-ank ka number nahi rehta.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Rounding aur andaza (estimation)",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Rounding ka matlab: number ko nazdeeki gol number me badalna. Nearest 10 ke liye ikayi ka ank dekho - 5 ya usse zyada ho to upar, kam ho to neeche: 47 -> 50, 43 -> 40. Nearest 100 ke liye das ka ank dekho: 456 -> 500, 431 -> 400. Nearest 1000 ke liye sau ka ank: 4,700 -> 5,000.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Andaza (estimation) se jaldi jawaab mil jaata hai aur galti pakdi jaati hai. Jaise 198 + 203 ka andaza: 200 + 200 = 400 - asli jawaab 401 hai, bahut nazdeek. Bazaar me jab saat cheezein khareedte hain, to andaza kaam aata hai ki jeb me paisa kaafi hai ya nahi.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sankhya",
+    "Nearest 10",
+    "Nearest 100",
+    "Nearest 1000"
+   ],
+   "rows": [
+    [
+     "47",
+     "50",
+     "0",
+     "0"
+    ],
+    [
+     "456",
+     "460",
+     "500",
+     "0"
+    ],
+    [
+     "4,732",
+     "4,730",
+     "4,700",
+     "5,000"
+    ],
+    [
+     "38,268",
+     "38,270",
+     "38,300",
+     "38,000"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Sankhyatmak prashn",
+   "lines": [
+    [
+     "Ek dukaan me 1,248 pen aur 2,635 pencil hain. Andaza se total kitna hoga aur asli jod kitna?",
+     ""
+    ],
+    [
+     "(1) Andaza: 1,248 -> 1,000 aur 2,635 -> 3,000; total lagbhag 4,000.",
+     ""
+    ],
+    [
+     "(2) Asli jod: 1,248 + 2,635 = 3,883.",
+     ""
+    ],
+    [
+     "(3) Farak sirf 117 ka hai - matlab andaza kaam ka hai.",
+     ""
+    ],
+    [
+     "(4) Yaad rakho: andaza \"galat jawaab\" nahi hota, wo jaldi milne wala nazdeeki jawaab hota hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Rounding me sabse badi galti: \"nearest 100\" karte samay ikayi ka ank dekhna. Nearest 100 ke liye das ka ank dekhte hain - 4,732 me 3 (das) ke kaaran 4,700 banta hai, 4,800 nahi."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "7,865 ko nearest 100 me round karo.   (Uttar: 7,900 - kyunki das ka ank 6 hai, jo 5 se bada hai.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Place value: 5,94,236 me 9 ka maan kya hai?   (Uttar: 90,000 (nau hazaar) - wo das-hazaar wali jagah par hai.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Andaza ka khel",
+   "text": "Apne ghar ke bazaar ke 6 saamaan ke daam likho (jaise 42, 18, 105, 87, 9, 65). Sabse pehle har daam ko nearest 10 me round karke jod do - ye tumhara andaza. Phir asli jod nikalo. Dono me kitna farak aaya?",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Sankhyaon ko alag-alag tarike se khela ja sakta hai - digit ka jod, palindrom, magic square.",
+    "Palindrom wahi number hota hai jo ulta padhne par bhi wahi rehta hai - jaise 121, 3443.",
+    "Magic square me har row, column aur diagonal ka jod barabar hota hai."
+   ],
+   "deep": true
   },
   {
    "type": "table",
@@ -173,6 +377,64 @@
        "a": "45+54=99 (palindrom in 1 step)."
       }
      ]
+    },
+    {
+     "name": "Aage ke prashn (jawab ke saath)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "3,08,427 me 8 ka sthaan-man kya hai?",
+       "a": "8,000 (aath hazaar), kyunki wo hazaar wali jagah par hai."
+      },
+      {
+       "q": "Do numbers me bada kaun: 98,765 ya 9,876?",
+       "a": "98,765, kyunki usme 5 ank hain aur 9,876 me 4."
+      },
+      {
+       "q": "Ankh 5, 0, 3, 8 se sabse bada 4-ank number banao.",
+       "a": "8530 (ghatte kram me)."
+      },
+      {
+       "q": "Nearest 1000: 6,420 kya hoga?",
+       "a": "6,000 - sau ka ank 4 hai, jo 5 se chhota hai."
+      },
+      {
+       "q": "Andaza: 397 + 612 kitna hoga?",
+       "a": "400 + 600 = 1,000 (asli jawaab 1,009)."
+      },
+      {
+       "q": "\"Sabse chhota number\" banate samay 0 ko pehle kyun nahi rakhte?",
+       "a": "Kyunki tab wo number chhote ankon ka ho jaata (jaise 0249 = 249) aur chaar-ank ka nahi rehta."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas: number khel",
+     "type": "extra",
+     "items": [
+      {
+       "q": "1,23,456 me kitne hazaar hain (poore)?",
+       "a": "123 hazaar (1,23,456 / 1000 = 123.456, poore 123)."
+      },
+      {
+       "q": "Kya 0 ka koi sthaan-man hota hai?",
+       "a": "Haan, wo khali jagah bharta hai (jaise 405 me 0 das ke sthaan par hai)."
+      },
+      {
+       "q": "Ankh 4, 7, 2 se bane saare 3-ank numbers me sabse bada kaunsa?",
+       "a": "742."
+      },
+      {
+       "q": "Integer 43, 40, 45, 48 me se kaun 43 ke sabse nazdeek hai?",
+       "a": "43 khud - ya 40 (farak 3) aur 45 (farak 2) me 45 nazdeek hai."
+      },
+      {
+       "q": "Bazaar me 9 rupaye, 15 rupaye aur 22 rupaye ke saamaan ka andaza likho.",
+       "a": "Nearest 10: 10 + 20 + 20 = 50 rupaye (asli 46)."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -182,5 +444,12 @@
    "title": "Yaad rakho",
    "text": "Sankhyaon se khelna seekho - maths mazedaar ban jaati hai."
   }
- ]
+ ],
+ "deep_points": [
+  "Sankhyaon ko alag-alag tarike se khela ja sakta hai - digit ka jod, palindrom, magic square.",
+  "Palindrom wahi number hota hai jo ulta padhne par bhi wahi rehta hai - jaise 121, 3443.",
+  "Magic square me har row, column aur diagonal ka jod barabar hota hai."
+ ],
+ "deepened": true,
+ "deep_prefix": 3
 }

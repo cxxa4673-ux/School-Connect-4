@@ -15,24 +15,192 @@
    "text": "Physical Fitness (Health & PE) - padho, samjho, karo."
   },
   {
-   "type": "p",
-   "text": "Fitness - sharir achhi tarah kaam kare."
+   "type": "h2",
+   "text": "1. Physical fitness kya hai?",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Roz 60 minute chhalang-kood zaroori."
+   "text": "Physical fitness ka matlab hai - aisa shareer jo roz ke kaam aasani se aur bina thake kar sake. Isme taakat (strength), satah (stamina), loch (flexibility) aur santulan (balance) aate hain. Fit bachcha padhai me bhi tez chalta hai kyunki dimag ko khoon aur oxygen achhe se milta hai.",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Vyayam se shakti, lachilapan (flexibility)."
+   "text": "Fitness ke do bade hisse hote hain: health-related (bimari se door rehna) aur skill-related (khel me tez-dhaar hona). Dono ke liye rozana chalna-daurna, khel aur vyayam zaroori hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Fitness ka ang",
+    "Kya hota hai",
+    "Kaise badhe"
+   ],
+   "rows": [
+    [
+     "Taakat (strength)",
+     "muskal ka zor",
+     "push-up, rope skipping, badam"
+    ],
+    [
+     "Satah (stamina)",
+     "der tak kaam karne ki shakti",
+     "daudna, cycling, swimming"
+    ],
+    [
+     "Loch (flexibility)",
+     "angon ka khulna",
+     "stretching, yoga"
+    ],
+    [
+     "Santulan (balance)",
+     "girne se bachna",
+     "ek pair par khade hona, dance"
+    ],
+    [
+     "Gati (speed)",
+     "jaldi daurna",
+     "short sprint, khel-kud"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Roz ka routine",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Warm-up pehle, cool-down baad me."
+   "text": "Ek achha din aisa dikhta hai: subah uthte hi 5-10 minute stretching, phir kuch khushnuma kadam ya kud, phir naashta. Shaam ko ek ghanta khel - cricket, football, kabaddi, badminton ya cycling. Din me paani 6-8 glass, aur raat me poori neend.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Samay",
+    "Kya karein"
+   ],
+   "rows": [
+    [
+     "Subah",
+     "stretching, 15-20 min kasrat/daur"
+    ],
+    [
+     "Din me",
+     "khel, seedhiyan chadhna, chal kar school"
+    ],
+    [
+     "Shaam",
+     "outdoor game, cycling, skating"
+    ],
+    [
+     "Raat",
+     "halki stretching aur 7-8 ghante ki neend"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Kya-kya bachna hai",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Swasthya = saririk + mansik + samajik."
+   "text": "Fitness ke liye ye cheezein nuksaan karti hain: der tak mobile-TV (sedentary life), packaged chips-cold drink, bahut zyada mithai, kam neend aur bina warm-up khelna. Din me 60 minute hila-dulna zaroori hai - ye WHO (World Health Organization) ki bachchon ke liye salah hai.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Fitness ka chaar-ang ke naam likho aur har ek ka ek vyayam batao.",
+     ""
+    ],
+    [
+     "(1) Taakat: push-up ya rope skipping.",
+     ""
+    ],
+    [
+     "(2) Satah: daurna ya cycling.",
+     ""
+    ],
+    [
+     "(3) Loch: stretching ya forward bend.",
+     ""
+    ],
+    [
+     "(4) Santulan: ek pair par khade rehna ya aeroplane pose.",
+     ""
+    ],
+    [
+     "(5) Ant me likho: chaaron ang milkar shareer ko fit banate hain.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: bina warm-up seedha tez daurna ya khel shuru karna - musal me khich lag sakti hai. Pehle 5 minute halka chalna-stretch karo, phir khel (aur khel ke baad thanda karke stretch)."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: pasina aana achha hai - wo shareer ka AC hai. Pasine se shareer thanda rehta hai aur kachra bahar nikalta hai. Bas pasine ke baad paani aur namak (ORS) lena mat bhoolo."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "WHO ke hisaab se bachchon ko din me kitni hil-dul chahiye?   (Uttar: Kam se kam 60 minute.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Loch (flexibility) ke liye kya karte hain?   (Uttar: Stretching aur yoga.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Mera fitness week",
+   "text": "Ek hafta ka chart banao - har din ka ek khel/vyayam likho (30 min). Hafte ke ant me likho: kis din kya kiya aur kaisa laga. Ant me likho: kaunsa kaam main aage bhi karunga.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Fitness - sharir achhi tarah kaam kare.",
+    "Roz 60 minute chhalang-kood zaroori.",
+    "Vyayam se shakti, lachilapan (flexibility).",
+    "Warm-up pehle, cool-down baad me.",
+    "Swasthya = saririk + mansik + samajik."
+   ],
+   "deep": true
   },
   {
    "type": "table",
@@ -152,6 +320,68 @@
        "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
       }
      ]
+    },
+    {
+     "name": "Aage ke prashn (jawab ke saath)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Physical fitness kya hai?",
+       "a": "Aisa shareer jo roz ke kaam aasani se, bina thake kar sake."
+      },
+      {
+       "q": "Fitness ke chaar ang likho.",
+       "a": "Taakat, satah, loch aur santulan (gati bhi)."
+      },
+      {
+       "q": "Warm-up kyun zaroori hai?",
+       "a": "Muskal ko taiyar karta hai, chot se bachata hai."
+      },
+      {
+       "q": "Satah badhane ka ek tarika?",
+       "a": "Daurna, swimming ya cycling - der tak."
+      },
+      {
+       "q": "Kam neend ka kya nuksaan hai?",
+       "a": "Shareer thaka rehta hai, padhai me dhyan nahi lagta, bimari ka khatra badhta hai."
+      },
+      {
+       "q": "Fitness aur padhai ka rishta kya hai?",
+       "a": "Fit shareer me dimag tez chalta hai - padhai behtar hoti hai."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas: aadat banao",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Din me kitna paani peena chahiye?",
+       "a": "6-8 glass (garmi me zyada)."
+      },
+      {
+       "q": "Sedentary life kya hai?",
+       "a": "Der tak baith kar rehna - mobile-TV ke saath."
+      },
+      {
+       "q": "Ek indoor vyayam likho.",
+       "a": "Surya namaskar, rope skipping, dance."
+      },
+      {
+       "q": "Khel ke baad kya karna chahiye?",
+       "a": "Thanda karke stretching aur paani."
+      },
+      {
+       "q": "Ek line likho: \"fit raho, mast raho\" ka matlab?",
+       "a": "Roz vyayam-khel se shareer aur mann dono khush rehte hain."
+      },
+      {
+       "q": "Packaged chips-cold drink kyun kam karna chahiye?",
+       "a": "Inme cheeni-namak zyada hota hai, shareer par bhaari aur nuksaan karta hai."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -161,5 +391,14 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
   }
- ]
+ ],
+ "deep_points": [
+  "Fitness - sharir achhi tarah kaam kare.",
+  "Roz 60 minute chhalang-kood zaroori.",
+  "Vyayam se shakti, lachilapan (flexibility).",
+  "Warm-up pehle, cool-down baad me.",
+  "Swasthya = saririk + mansik + samajik."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

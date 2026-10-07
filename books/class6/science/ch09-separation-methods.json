@@ -15,8 +15,296 @@
    "text": "Mixture se saaf cheez - alag karne ke tarike!"
   },
   {
+   "type": "h2",
+   "text": "1. Mishran aur shudh padarth",
+   "deep": true
+  },
+  {
    "type": "p",
-   "text": "Rozana hum cheezein alag karte hain - chawal se kankar, chai se chaai-chhanni."
+   "text": "Jab do ya zyada padarth bina aapas me mil kar ek naya padarth banaye ek saath rakhe jaate hain, to use mishran (mixture) kehte hain - jaise ret aur paani, namak aur paani, ya chawal aur kankad. Mishran me har padarth ka apna gun bana rehta hai, isliye unhe alag kiya ja sakta hai.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Jab kisi mishran me ek padarth doosre me poori tarah ghul jaata hai, to wo ghol (solution) ban jaata hai - jaise cheeni ka paani. Ghulne wale padarth ko vilay (solute) aur jisme ghulta hai use vilayak (solvent) kehte hain. Namak-paani me namak vilay hai aur paani vilayak. Jo padarth nahi ghulta - jaise ret - use agalniya (insoluble) kehte hain.",
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Aasan tarike: haath, dhaan, soop, chhalni, chumbak",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Kuch alag karne ke tarike itne aasan hain ki hum unhe roz istemal karte hain: (1) Haath se chunna (handpicking) - chawal me se kankad nikalna; (2) Dhana (threshing) - gehu ke daane ko bhoose se alag karna (ya danda mar kar); (3) Soop se udana (winnowing) - halka bhoosa hawa me ud jaata hai aur bhaari daane neeche gir jaate hain; (4) Chhalni se channa (sieving) - aate me se chokar alag karna, ya ret me se kankad; (5) Chumbak se alag karna (magnetic separation) - loha ka burada ret se chipka kar nikalna.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Tarika",
+    "Kis liye",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Haath se chunna",
+     "Jab tukde bade aur alag-alag dikhein",
+     "Chawal me se kankad"
+    ],
+    [
+     "Dhana (threshing)",
+     "Anaj ko bhoose/sikka se alag",
+     "Gehu, chana"
+    ],
+    [
+     "Soop (winnowing)",
+     "Halka aur bhaari alag",
+     "Bhoosa aur daana"
+    ],
+    [
+     "Chhalni",
+     "Aakar ka farak",
+     "Aata aur chokar"
+    ],
+    [
+     "Chumbak",
+     "Chumbakiya padarth",
+     "Iron filings aur ret"
+    ],
+    [
+     "Sedimentation + decantation",
+     "Bhara padarth neeche baith jaaye",
+     "Geela paani saaf karna"
+    ],
+    [
+     "Filtration",
+     "Ghol na hone wala padarth",
+     "Chai channi, paani filter"
+    ],
+    [
+     "Vashpan (evaporation)",
+     "Ghula hua namak nikalna",
+     "Samudra se namak"
+    ],
+    [
+     "Mathan (churning)",
+     "Makhan alag karna",
+     "Dahi se makhan, lassi"
+    ],
+    [
+     "Utar (loading)",
+     "Halka padarth upar",
+     "Chai me patti baithna"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Geela paani saaf karna: sedimentation, decantation, filtration",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Talab ka geela paani saaf karne ke liye pehle usko kuchh der shanti se chhod dete hain - mitti ke bhaari kan neeche baith jaate hain, ise avsadan (sedimentation) kehte hain. Phir upar ka saaf paani dheere se doosre bartan me utar dete hain - ise nivad (decantation) kehte hain.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Jo paani aur saaf chahiye, use filter se guzaarte hain: filter kagaz (ya kapde/ret-kaanc ki teh) par ghulne wale kane ruk jaate hain. Filter par ruka hissa avshesh (residue) kehlata hai aur neeche gaya saaf paani filtrate kehlata hai. Ghar me chai ki channi, RO ka filter aur paani ke plant - sab isi sidhant par chalte hain.",
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "4. Ghule hue padarth ko alag karna: vashpan aur sanghanan",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Namak-paani ko filter karne se namak alag nahi hoga, kyunki namak ghul chuka hai aur filter se nikal jaayega. Iske liye paani ko bhaap banne dena padta hai: mishran ko garam karo, paani bhaap ban kar ud jaayega aur namak neeche reh jaayega - ise vashpan (evaporation) kehte hain. Isi tarike se samudra ke khaare paani se namak banate hain (kyaari/ salt pans).",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Agar bhaap ko thanda kar ke wapas paani banana hai, to uspar thanda bartan rakho ya usko nali me se guzaaro - bhaap thandi hokar boond ban jaayegi. Ise sanghanan (condensation) kehte hain. Yahi tarika paani ko saaf karne (distillation) me bhi lagta hai, jahan paani bhaap banta hai aur phir thanda hokar shudh paani milta hai.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Ret, namak aur paani ka mishran diya gaya hai. Saaf namak kaise nikaloge? Kadam likho.",
+     ""
+    ],
+    [
+     "(1) Pehle filter karo - ret filter par ruk jaayega, namak ka paani neeche nikal jaayega.",
+     ""
+    ],
+    [
+     "(2) Ab namak ke paani ko dhola se garam karo jab tak paani bhaap ban kar ud na jaaye.",
+     ""
+    ],
+    [
+     "(3) Neeche safed namak bach jaayega.",
+     ""
+    ],
+    [
+     "(4) Check: agar mishran me loha bhi hota, to sabse pehle chumbak se loha nikalte - phir filtration.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Filtration se ghula hua namak alag nahi hota - ye sabse badi galti hai. Filtration sirf un padarthon ko pakadta hai jo ghule nahi (ret, chokar, chai patti). Namak ke liye vashpan chahiye."
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "5. Ghol aur uske galtiyan: kaise tez ghule",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Cheeni ya namak ko paani me ghulne ki gati badhane ke liye: (1) hilaana (stir), (2) garam karna, aur (3) padarth ko chhote-chhote chURN kar daalna. Jab itna padarth ghul jaaye ki aur ghul hi na sake, to us ghol ko santrpt (saturated) ghol kehte hain.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Ghulne ke gun se hum kaam bhi letay hain: dawa ki goli, sherbet, aur detergent (sabun) sab ghul kar hi kaam karte hain. Aur isi gun se hum saaf karte hain - garam paani me sabun zyada jhaag deta hai, kyunki wo jaldi ghulta hai.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Apna filter banao",
+   "text": "Ek plastic botal ka upar ka hissa kaat lo, usme kram se halka kapda, ret aur kachra (charcoal) ki teh banao. Upar se geela paani dheere se daalo. Neeche jama paani dekho - wo pehle se saaf hai. Ab batao: kya is paani ko peena chahiye? (Nahi - isme sookshm jeev bache ho sakte hain; ubaalna zaroori hai.)",
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "6. Ghar-ghar aur khet-khet me alag karne ke tarike",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Rasoi me hum roz kai mishran alag karte hain: chawal me se patthar haath se chunte hain, chai ko channi se chhaante hain, besan ko chhalni se chhaante hain, dahi ka makkhan mathne se nikalta hai, aur doodh se malai upar aane par chamach se le lete hain. Kheti me bhoosa soop se aur anaj dhaan (threshing) se alag hota hai.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Paani saaf karne ke bade plant me bhi wahi purane sau paanch tarike bade roop me lagte hain: pehle chhalni (screening) se badi cheezein, phir hauda me thehr kar keechad neeche (sedimentation), phir ret-bajri ki paren se filter (filtration), aur ant me chlorine se keet-mar khatam. Isi saaf paani ko nal tak bheja jaata hai.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Kuch mishran alag karna bahut mushkil hota hai - jaise paani me ghuli hui cheeni ya namak. Iske liye vashpan (evaporation) hi tarika hai: paani ko bhaap banne do, cheeni/namak neeche reh jaayega. Samudra ke khaare paani se namak isi tarah kyaari (salt pan) me banate hain - sooraj aur hawa se paani uda jaata hai aur namak bach jaata hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Mishran",
+    "Alag karne ka tarika",
+    "Kyun"
+   ],
+   "rows": [
+    [
+     "Chawal + patthar",
+     "Haath se chunna",
+     "Bade aur alag dikhte hain"
+    ],
+    [
+     "Aata + chokar",
+     "Chhalni (sieving)",
+     "Kan ka aakar alag"
+    ],
+    [
+     "Geela paani + mitti",
+     "Sedimentation + filtration",
+     "Bhaari baith jaata hai, phir filter"
+    ],
+    [
+     "Namak + paani",
+     "Vashpan",
+     "Namak ghula hai, isliye filter nahi pakdega"
+    ],
+    [
+     "Dahi se makkhan",
+     "Mathan (churning)",
+     "Makkhan halka, upar aata hai"
+    ],
+    [
+     "Loha + ret",
+     "Chumbak",
+     "Loha chumbakiya hai"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Samudra ke paani se namak kaise banate hain? Char kadam likho.",
+     ""
+    ],
+    [
+     "(1) Khaare paani ko chhichle (kyaari) me bharo - paani kam gehri rakho.",
+     ""
+    ],
+    [
+     "(2) Sooraj aur hawa se paani bhaap ban kar udta rahega (evaporation).",
+     ""
+    ],
+    [
+     "(3) Jab paani poora sookh jaaye, to neeche safed namak bach jaata hai.",
+     ""
+    ],
+    [
+     "(4) Ise ikattha kar ke chhaan kar saaf kiya jaata hai (tatha namak me iodine milaakar khane layak banaya jaata hai).",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Doodh se malai kaise alag hoti hai?   (Uttar: Kuch der thehrne par halki malai upar aajaati hai (loading) aur chamach se alag ki jaati hai.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Apna saaf paani banao",
+   "text": "Ek glass me geela paani lo. Use 10 minute thehrne do (sedimentation), phir dhyaan se upar ka saaf paani doosre glass me utaaro (decantation). Ab kapde ke filter se guzaaro. Bolo: kis kadam me paani sabse zyada saaf hua?",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Rozana hum cheezein alag karte hain - chawal se kankar, chai se chaai-chhanni."
+   ],
+   "deep": true
   },
   {
    "type": "qbox",
@@ -39,18 +327,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Hatana (handpicking), chhalni (sieving), threshing, winnowing - anaj saaf karne ke tarike."
-  },
-  {
-   "type": "p",
-   "text": "Sedimentation aur decantation: bhaari kan neeche baithte hain, upar ka saaf paani dhalta hai."
-  },
-  {
-   "type": "p",
-   "text": "Filtration: chhanni/kapde se thos alag - jaise chai chhanna."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -65,22 +341,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Evaporation: garam karke paani udao, namak bach jaata hai - namak banana."
-  },
-  {
-   "type": "p",
-   "text": "Condensation se paani wapas - distillation (jal-shodhan) me dono kaam hote hain."
-  },
-  {
-   "type": "p",
-   "text": "Kuch cheezein aapas me ghul jaati hain aur kuch nahi - isliye tarika chunna padta hai."
-  },
-  {
-   "type": "p",
-   "text": "Mixture ko alag karna chemistry ka pehla kaam hai."
   },
   {
    "type": "table",
@@ -202,6 +462,64 @@
        "a": "Ghol banao, filtration, vapnan (dhoop), namak bacha, paani bhaap ban kar uda."
       }
      ]
+    },
+    {
+     "name": "Aage ke prashn (jawab ke saath)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Mishran aur ghol me kya farak hai?",
+       "a": "Mishran me saare padarth apne gun ke saath bikhre rehte hain (ret+paani); ghol me ek padarth doosre me poori tarah ghul jaata hai (namak+paani)."
+      },
+      {
+       "q": "Vilay aur vilayak ko udaharan se samjhao.",
+       "a": "Namak-paani me namak vilay (jo ghulta hai) aur paani vilayak (jisme ghulta hai)."
+      },
+      {
+       "q": "Soop se alag karna kab kaam aata hai?",
+       "a": "Jab ek padarth halka aur doosra bhaari ho - jaise bhoosa aur gehu ke daane."
+      },
+      {
+       "q": "Chai ki patti chai se kaise alag hoti hai?",
+       "a": "Channi (filtration) se - patti filter par ruk jaati hai aur saaf chai neeche chali jaati hai."
+      },
+      {
+       "q": "Ghule namak ko paani se kaise alag karenge?",
+       "a": "Vashpan se - paani bhaap ban kar ud jaayega, namak neeche reh jaayega."
+      },
+      {
+       "q": "Santrpt ghol kya hai?",
+       "a": "Wo ghol jisme utna padarth ghul chuka hai ki ab aage ghul nahi sakta - thoda aur daalne par neeche baith jaata hai."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas: alag karna",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Chawal me se kankad alag karne ka sabse aasan tarika kaunsa hai?",
+       "a": "Haath se chunna (handpicking), kyunki kankad bade aur alag dikhte hain."
+      },
+      {
+       "q": "Filtration kis mishran ke liye kaam aata hai?",
+       "a": "Jisme ek padarth paani me ghula na ho - jaise ret, chai patti, chokar."
+      },
+      {
+       "q": "Namak ko sandha (filter) karne se kyun nahi alag kar sakte?",
+       "a": "Kyunki namak paani me ghul chuka hai aur filter ke suraakh se nikal jaata hai."
+      },
+      {
+       "q": "Mathne (churning) se kya alag hota hai?",
+       "a": "Dahi se makkhan/butter aur lassi - halka hissa alag ho jaata hai."
+      },
+      {
+       "q": "Paani ke plant me sabse ant me kya daala jaata hai?",
+       "a": "Chlorine (keet-mar dawa), taaki bacteria khatam ho jaayein."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -211,5 +529,10 @@
    "title": "Yaad rakho",
    "text": "Sahi tarika chuno - mixture apne aap alag nahi hota."
   }
- ]
+ ],
+ "deep_points": [
+  "Rozana hum cheezein alag karte hain - chawal se kankar, chai se chaai-chhanni."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

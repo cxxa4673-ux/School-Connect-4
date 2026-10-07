@@ -15,24 +15,168 @@
    "text": "IT 402: Database Management (Information Technology (IT 402)) - padho, samjho, karo."
   },
   {
-   "type": "p",
-   "text": "Database - organised data."
+   "type": "h2",
+   "text": "1. Table se aage - data types aur validation",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Table, record, field aur primary key."
+   "text": "Pichhle saal humne table, record, field aur primary key seekha. Ab database ko mazboot banane ki baari hai. Har field ka ek data type hota hai - Text (naam), Number (marks), Date/Time (janm tithi), Yes/No ya boolean (pass hua ya nahi), aur Currency (fees). Data type galat chuna to aage na ganit hoga, na sorting sahi - aur report me galti dikhegi.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Field",
+    "Data type",
+    "Kyun"
+   ],
+   "rows": [
+    [
+     "Roll_no",
+     "Number (short)",
+     "Ganit aur sorting sahi chale"
+    ],
+    [
+     "Naam",
+     "Text (50)",
+     "Akshar aur space dono"
+    ],
+    [
+     "Janm_tithi",
+     "Date/Time",
+     "Umar nikalna, tithi se report"
+    ],
+    [
+     "Marks",
+     "Number (decimal)",
+     "Average aur total"
+    ],
+    [
+     "Pass",
+     "Yes/No",
+     "Sirf do jawab - hamesha tay"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Query, validation aur report",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Data types - text, number, date, boolean."
+   "text": "Query database se sawaal karne ka tarika hai - design view me table chuno, field chuno aur condition likho (jaise Marks > 75 aur Class = \"9B\"), ya SQL me seedha SELECT likho. Query me sirf dekha nahi jaata - update, delete aur append bhi ho sakta hai. Report query ka sundar print-ready roop hai: heading, grouping aur total ke saath.",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Query se data dhoondho aur report banao."
+   "text": "Data validation galat entry ka darwaza band karta hai. Validation Rule (jaise Marks >= 0 AND <= 100), Required field (khaali na chhodo), aur Input mask (pincode 6 ank) - teenon milkar data ko saaf rakhte hain. Yaad rakho: database ka asli moolya uske data ki shudhta me hai; ek bhi galat entry poori report ka bharosa tod deti hai.",
+   "deep": true
   },
   {
-   "type": "p",
-   "text": "Data validation se galat entry se bachav."
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: School ke liye students ka database banao jisme 5 field ho, aur query se sirf 9-A ke woh bachche dikhein jinke 75 se zyada marks hain.",
+     ""
+    ],
+    [
+     "(1) Table design karo: Roll_no (Number, primary key), Naam (Text 50), Class (Text 5), Marks (Number decimal), Janm_tithi (Date/Time).",
+     ""
+    ],
+    [
+     "(2) Validation: Marks par rule Marks >= 0 AND <= 100, Required = Yes.",
+     ""
+    ],
+    [
+     "(3) 20 record daalo - data type yahi Marks >= 0 AND <= 100, Required = Yes.",
+     ""
+    ],
+    [
+     "(4) 20 record daalo - data type yahi jaanchta rahega.",
+     ""
+    ],
+    [
+     "(5) Query design me fields chuno (Roll_no, Naam, Marks) aur condition likho: Class = \"9A\" AND Marks > 75.",
+     ""
+    ],
+    [
+     "(6) Query chalao - sirf wohi records aayenge.",
+     ""
+    ],
+    [
+     "(7) Isi query se Report banao: heading \"9-A ke 75+ bachche\", aur neeche total/average.",
+     ""
+    ],
+    [
+     "(8) Aage data badla to query dobara chalakar report turant tayyar.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: number wale field ko Text banana - phir \"100\" \"9\" se chhota lagega (akshar ke kram me). Doosri galti: validation bina data daalna - galat entry ghus jaati hai aur baad me sudhaarna mushkil hota hai. Teesri galti: primary key me aisi field chunna jiski value badal sakti hai - jaise naam."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: field ka data type uske kaam se tay karo; validation se galat entry roko; query se sawaal pucho; report se jawab chhapo. Yahi chaar kadam database ke hain."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Marks ke liye kaun sa data type sahi hai?   (Uttar: Number - tabhi ganit aur sorting sahi hoti hai.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Validation rule ka kya kaam hai?   (Uttar: Galat data ghusne se rokna - jaise marks 0 se 100 ke beech.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Design karo",
+   "text": "Apni class ke liye 6 field ka table design karo, 10 record likho aur ek query banao jo 80+ marks wale students dikhaye.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Database - organised data.",
+    "Table, record, field aur primary key.",
+    "Data types - text, number, date, boolean.",
+    "Query se data dhoondho aur report banao.",
+    "Data validation se galat entry se bachav."
+   ],
+   "deep": true
   },
   {
    "type": "table",
@@ -195,6 +339,45 @@
        "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
       }
      ]
+    },
+    {
+     "name": "Abhyas (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Data type ke paanch prakar likho.",
+       "a": "Text, Number, Date/Time, Yes/No (boolean), Currency."
+      },
+      {
+       "q": "Primary key kaisi field chunni chahiye?",
+       "a": "Unique aur na badalne wali - jaise Roll_no."
+      },
+      {
+       "q": "Query ka ek udaharan likho.",
+       "a": "Class = \"9A\" AND Marks > 75 wali criteria."
+      },
+      {
+       "q": "Validation ke do prakar likho.",
+       "a": "Validation rule (Marks 0-100) aur required field (khaali na chhodo)."
+      },
+      {
+       "q": "Report query se kaise alag hai?",
+       "a": "Query screen par jawab deti hai; report usi jawab ka chhapne layak roop."
+      },
+      {
+       "q": "Input mask kis kaam aata hai?",
+       "a": "Ek tay roop me entry karane - jaise 6 ank ka pincode."
+      },
+      {
+       "q": "Data shudhta kyun zaroori hai?",
+       "a": "Ek galat entry poori report aur faisle ko galat kar deti hai."
+      },
+      {
+       "q": "SQL me SELECT-FROM-WHERE ka kaam?",
+       "a": "Kya dikhana hai, kis table se, kis shart par."
+      }
+     ],
+     "deep": true
     }
    ],
    "tag": "board-enriched"
@@ -205,5 +388,14 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
   }
- ]
+ ],
+ "deep_points": [
+  "Database - organised data.",
+  "Table, record, field aur primary key.",
+  "Data types - text, number, date, boolean.",
+  "Query se data dhoondho aur report banao.",
+  "Data validation se galat entry se bachav."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

@@ -15,6 +15,225 @@
    "text": "Sankhyaganana Nanu Sarala (Ginti) - shabd-arth, vakya aur abhyas."
   },
   {
+   "type": "h2",
+   "text": "1. Sankhya kya hain?",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Sankhyaganana ka matlab hai ginti karna. Sanskrit me 1 se 20 tak ki ginti, phir dashak (das-das) ke hisaab se chalti hai - vimshah (20), trimshat (30), chatvarim (40), panchashat (50), shashtih (60), saptatih (70), asheetih (80), navatih (90), shatam (100).",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Sanskrit me sankhya ke saath ling ka bhi dhyan rakhna padta hai: ekah balakah (ek balak), eka balika (ek balika), ekam phalam (ek phal). Isi liye sankhya ke teen roop yaad karne padte hain.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sankhya",
+    "Pulling",
+    "Striling",
+    "Napunsak"
+   ],
+   "rows": [
+    [
+     "1",
+     "ekah",
+     "eka",
+     "ekam"
+    ],
+    [
+     "2",
+     "dvau",
+     "dve",
+     "dve"
+    ],
+    [
+     "3",
+     "trayah",
+     "tisrah",
+     "trini"
+    ],
+    [
+     "4",
+     "chatvarah",
+     "chatasrah",
+     "chatvari"
+    ],
+    [
+     "5",
+     "pancha",
+     "pancha",
+     "pancha"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sankhya",
+    "Shabd",
+    "Sankhya",
+    "Shabd"
+   ],
+   "rows": [
+    [
+     "6",
+     "shat",
+     "16",
+     "shodasha"
+    ],
+    [
+     "7",
+     "sapta",
+     "17",
+     "saptadasha"
+    ],
+    [
+     "8",
+     "ashtau",
+     "18",
+     "ashtadasha"
+    ],
+    [
+     "9",
+     "nava",
+     "19",
+     "navadasha"
+    ],
+    [
+     "10",
+     "dasha",
+     "20",
+     "vimshah"
+    ],
+    [
+     "11-15",
+     "ekadasha ... panchadasha",
+     "100",
+     "shatam"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Ginti ka prayog",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Ginti kaam aati hai ginti karne me, samay batane me aur mulya (daam) batane me. Jaise: mama kaksha me panchatrimshat (35) chhatrah santi. Dukaan me pancha rupakani deyaami.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Panch se aage sankhya aksar badalti nahi - pancha, shat, sapta sabhi ling-vachan me ek jaise rehte hain. Isse ginti yaad karna aasan ho jaata hai.",
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Ganana ke abhyas",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Ghar me roz ginti ka abhyas karo: seedhi ke kadam, thali me roti, ped par phool - sab gino aur Sanskrit me bolo. Ganana se dhyan aur yaaddasht dono tez hote hain.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Sanskrit me ganana ka ek aur fayda hai - arthshastra (hisaab) ki neev yahin se padti hai. Bina sankhya ke vyapaar aur vigyaan dono adhoore hain.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Prashn: 1 se 10 tak Sanskrit ginti likho aur teen vaakya banao.",
+     ""
+    ],
+    [
+     "(1) Ginti: ekah, dvau, trayah, chatvarah, pancha, shat, sapta, ashtau, nava, dasha.",
+     ""
+    ],
+    [
+     "(2) Vaakya banao: (a) mama dve chakshushi stah (mere do aankh hain), (b) pancha panthah santi (paanch raste hain), (c) shat modakah santi (chhah laddoo hain).",
+     ""
+    ],
+    [
+     "(3) Dhyan: sankhya ka roop sangya ke ling se milao.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: sankhya ka ling na badalna. \"ekah balika\" galat hai - sahi \"eka balika\" hai. Sangya striling ho to sankhya bhi striling me lagao."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: 1-4 me sankhya ke teen-teen roop badalte hain; 5 se aage ke sankhya sabhi ling me ek jaise rehte hain - isliye 5 ke baad ginti yaad karna aasan hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "\"Dasha\" ka arth kya hai?   (Uttar: Das (10).)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "15 ko Sanskrit me kaise likhte hain?   (Uttar: Panchadasha.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Ghar ki ganana",
+   "text": "Aaj ghar me 5 cheezein gino aur Sanskrit me likho - jaise trayah pankha, dve ghadiyan. Har vaakya me sankhya ka sakhi roop (ling) sahi lagao. Apne parivar ko bhi sikhao.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Sanskrit me ginti - ekah, dvau, trayah, chatvarah...",
+    "1-10 tak: eka, dvi, tri, chatur, pancha, shash, sapta, ashta, nava, dasha.",
+    "Ginti se vakyabhyas - \"mama dvau hastau\" (mere do haath).",
+    "Ginti khel-khel me yaad hoti hai.",
+    "Sankhyaganana saral hai - shabd ka arth \"ginti\".",
+    "Vishay: sankhya aur abhyas."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -31,14 +250,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Sanskrit me ginti - ekah, dvau, trayah, chatvarah..."
-  },
-  {
-   "type": "p",
-   "text": "1-10 tak: eka, dvi, tri, chatur, pancha, shash, sapta, ashta, nava, dasha."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -53,22 +264,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Ginti se vakyabhyas - \"mama dvau hastau\" (mere do haath)."
-  },
-  {
-   "type": "p",
-   "text": "Ginti khel-khel me yaad hoti hai."
-  },
-  {
-   "type": "p",
-   "text": "Sankhyaganana saral hai - shabd ka arth \"ginti\"."
-  },
-  {
-   "type": "p",
-   "text": "Vishay: sankhya aur abhyas."
   },
   {
    "type": "table",
@@ -193,6 +388,68 @@
        "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
       }
      ]
+    },
+    {
+     "name": "Aage ke prashn (jawab ke saath)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "1 se 5 tak ki ginti Sanskrit me likho.",
+       "a": "Ekah, dvau, trayah, chatvarah, pancha."
+      },
+      {
+       "q": "\"Saptadasha\" ka arth kya hai?",
+       "a": "Satrah (17)."
+      },
+      {
+       "q": "Pulling me \"do\" kaise likhte hain?",
+       "a": "Dvau (jaise dvau balakau)."
+      },
+      {
+       "q": "\"Shatam\" ka arth kya hai?",
+       "a": "Sau (100)."
+      },
+      {
+       "q": "Sankhya ke saath ling ka dhyan kyun rakhna chahiye?",
+       "a": "Kyunki 1-4 sankhya sangya ke ling ke hisaab se badalti hain."
+      },
+      {
+       "q": "Sankhya ka prayog kahan-kahan hota hai?",
+       "a": "Ginti, samay, mulya, hisaab aur vigyaan me."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas: ginti ka riyaaz",
+     "type": "extra",
+     "items": [
+      {
+       "q": "\"Eka balika\" aur \"ekah balakah\" me kya farak hai?",
+       "a": "Striling me eka, pulling me ekah."
+      },
+      {
+       "q": "\"Trini ratnani\" me sankhya kaunsi hai?",
+       "a": "Trini - napunsak ling me teen."
+      },
+      {
+       "q": "Rikta sthan bharo: ___ modakah santi.",
+       "a": "Shat (chhah laddoo hain)."
+      },
+      {
+       "q": "20 ko Sanskrit me likho.",
+       "a": "Vimshah."
+      },
+      {
+       "q": "Apni umar Sanskrit me likho (jaise ekadasha varshah).",
+       "a": "Jaise: mama ekadasha varshah santi."
+      },
+      {
+       "q": "Ginti yaad karne ka ek tarika likho.",
+       "a": "Chhand me gao - ekah dvau trayah chatvarah, aur roz pandrah tak ginti dohrao."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -202,5 +459,15 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: roz 1 se 10 tak Sanskrit ginti bolo."
   }
- ]
+ ],
+ "deep_points": [
+  "Sanskrit me ginti - ekah, dvau, trayah, chatvarah...",
+  "1-10 tak: eka, dvi, tri, chatur, pancha, shash, sapta, ashta, nava, dasha.",
+  "Ginti se vakyabhyas - \"mama dvau hastau\" (mere do haath).",
+  "Ginti khel-khel me yaad hoti hai.",
+  "Sankhyaganana saral hai - shabd ka arth \"ginti\".",
+  "Vishay: sankhya aur abhyas."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

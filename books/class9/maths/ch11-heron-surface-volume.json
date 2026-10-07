@@ -24,6 +24,234 @@
    "tag": "board-extra"
   },
   {
+   "type": "h2",
+   "text": "1. Heron ka sutra",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Heron ka sutra wahan kaam aata hai jahan tribhuj ki teen bhujaayein pata hon par unchai nahi. Pehle ardh-parimap nikaalo: s = (a + b + c)/2, phir area = sqrt(s(s-a) (s-b)(s-c)). Jaise 3, 4, 5 wale tribhuj me s = 6 aur area = sqrt(6 x 3 x 2 x 1) = 6 cm2. Yeh sutra kisan ke khet, naksha banaane wale (surveyor) aur zameen ki naap ke kaam me sabse zyada lagta hai - kyunki zameen ki bhujaayein naapna aasan hota hai, unchai nikalna mushkil.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sutra",
+    "Kab lagta hai",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Area = (1/2) x aadhar x unchai",
+     "Jab unchai pata ho",
+     "Aadhar 10, unchai 6 - area 30"
+    ],
+    [
+     "Heron: sqrt(s(s-a)(s-b)(s-c))",
+     "Teen bhujaayein pata hon",
+     "13, 14, 15 - area 84"
+    ],
+    [
+     "s = (a + b + c)/2",
+     "Heron se pehle",
+     "6, 8, 10 se s = 12"
+    ],
+    [
+     "Samkon tribhuj",
+     "a^2 + b^2 = c^2",
+     "3, 4, 5 - area 6"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Ghan, ghanabh aur belan (cube, cuboid, cylinder)",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Thos (solid) ke do naap hote hain - prishthiya kshetrafal (surface area, bahari chamdi) aur aayatan (volume, andar ki jagah). Ghan (cube) ki bhuja a ho to aayatan = a^3 aur kul prishth = 6a^2. Ghanabh (cuboid) ki lambai l, chaudai b aur unchai h ho to aayatan = l x b x h aur prishth = 2(lb + bh + hl). Belan (cylinder) ki trijya r aur unchai h ho to aayatan = pi r^2 h; vakr (curved) prishth = 2 pi r h aur kul prishth = 2 pi r (r + h). Aayatan ka unit cm3/m3 hota hai aur prishth ka cm2/m2 - dono me farak samajhna zaroori hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Thos",
+    "Aayatan (volume)",
+    "Vakr prishth",
+    "Kul prishth"
+   ],
+   "rows": [
+    [
+     "Ghan (cube)",
+     "a^3",
+     "4a^2",
+     "6a^2"
+    ],
+    [
+     "Ghanabh (cuboid)",
+     "l x b x h",
+     "2(l + b)h",
+     "2(lb + bh + hl)"
+    ],
+    [
+     "Belan (cylinder)",
+     "pi r^2 h",
+     "2 pi r h",
+     "2 pi r (r + h)"
+    ],
+    [
+     "Shanku (cone)",
+     "(1/3) pi r^2 h",
+     "pi r l",
+     "pi r (r + l)"
+    ],
+    [
+     "Gola (sphere)",
+     "(4/3) pi r^3",
+     "4 pi r^2",
+     "4 pi r^2"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Shanku, gola aur mishrit thos",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Shanku (cone) me unchai h, trijya r aur tirchhi unchai (slant height) l hoti hai; Pythagoras se l^2 = r^2 + h^2. Gola (sphere) ka aayatan = (4/3) pi r^3 aur prishth = 4 pi r^2. Mishrit thos (combined solid) - jaise capsule (belan + do ardh-gola), shanku-chhad wala belan ya hockey ball - ka hisaab karne ke liye uske tukdon ka alag-alag aayatan nikaal kar jod dete hain. Ek litre = 1000 cm3 aur 1 m3 = 1000 litre hota hai - isliye tanki ka paani litre me likhna ho to cm3 se 1000 se bhaag do.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Sankhyatmak prashn",
+   "lines": [
+    [
+     "Sawaal: 10 cm x 5 cm x 4 cm wale ghanabh (cuboid) ka aayatan aur kul prishth nikaalo.",
+     ""
+    ],
+    [
+     "(1) Aayatan = l x b x h = 10 x 5 x 4 = 200 cm3.",
+     ""
+    ],
+    [
+     "(2) lb = 50, bh = 20, hl = 40.",
+     ""
+    ],
+    [
+     "(3) Kul prishth = 2(lb + bh + hl) = 2(50 + 20 + 40) = 2 x 110 = 220 cm2.",
+     ""
+    ],
+    [
+     "(4) Jaanch: 200 cm3 = 0.2 litre - yani is dibbe me 200 mL paani aayega.",
+     ""
+    ],
+    [
+     "(5) Agar ise paani se bhar kar tanki me daalein to 200 cm3 paani uchlega.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: 7 cm trijya aur 10 cm unchai wale belan (cylinder) ka aayatan, vakr prishth aur paani litre me nikaalo (pi = 22/7).",
+     ""
+    ],
+    [
+     "(1) Aayatan = pi r^2 h = 22/7 x 7 x 7 x 10 = 22 x 70 = 1540 cm3.",
+     ""
+    ],
+    [
+     "(2) Vakr prishth = 2 pi r h = 2 x 22/7 x 7 x 10 = 440 cm2.",
+     ""
+    ],
+    [
+     "(3) Kul prishth = 2 pi r (r + h) = 440 + 2 x 22/7 x 7 x 7 = 440 + 308 = 748 cm2.",
+     ""
+    ],
+    [
+     "(4) Paani me badlo: 1540 cm3 = 1540/1000 = 1.54 litre.",
+     ""
+    ],
+    [
+     "(5) Jaanch: 1 litre = 1000 cm3, isliye 1.54 litre sahi hai - itna paani ek badi bottle me aata hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: trijya aur vyas me ulajh jaana - sawaal me \"vyas 14 cm\" ho to trijya 7 cm leni hai. Aayatan aur prishth ke unit mila dena bhi aam galti hai (cm3 vs cm2). Shanku me tirchhi unchai (l) aur lamb unchai (h) alag hote hain - l ke bina vakr prishth ka formula nahi lagta; pehle l^2 = r^2 + h^2 se l nikaalo."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: 1 m3 = 1000 litre, 1 litre = 1000 cm3 aur 1 cm3 = 1 mL. Ghan ka aayatan a^3 hota hai - isliye bhuja doguni karne par aayatan 8 guna badh jaata hai; khaana banane ke bartan aur tanki ka design isi hisaab se hota hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Heron ke sutra me s kya hai?   (Uttar: Ardh-parimap = (a + b + c)/2.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "1 litre me kitne cm3?   (Uttar: 1000 cm3.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Ghar ki naap",
+   "text": "Ghar ke ek dibbe (dabba) ki lambai-chaudai-unchai naapo aur uska aayatan cm3 aur litre me likho. Iske baad ek balti ki trijya naap kar belan ka aayatan nikaalo aur batao - dibba balti me kitni baar aayega (dono volume ko bhaag do)?",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Heron's formula: area = sqrt(s(s-a)(s-b)(s-c)), jahan s = (a+b+c)/2 (ardh-parimap).",
+    "Formula tab kaam aata hai jab teen bhujayein malum ho aur unchai nahi.",
+    "Ghan (cube): aayatan = a^3, prishth (surface) = 6a^2.",
+    "Ghanabh (cuboid): aayatan = l x b x h, prishth = 2(lb + bh + hl).",
+    "Belan (cylinder): aayatan = pi r^2 h, vakr prishth = 2 pi r h.",
+    "Shanku (cone): aayatan = (1/3) pi r^2 h, vakr prishth = pi r l (l = slant height).",
+    "Gola (sphere): aayatan = (4/3) pi r^3, prishth = 4 pi r^2."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -44,18 +272,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Heron's formula: area = sqrt(s(s-a)(s-b)(s-c)), jahan s = (a+b+c)/2 (ardh-parimap)."
-  },
-  {
-   "type": "p",
-   "text": "Formula tab kaam aata hai jab teen bhujayein malum ho aur unchai nahi."
-  },
-  {
-   "type": "p",
-   "text": "Ghan (cube): aayatan = a^3, prishth (surface) = 6a^2."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -70,22 +286,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Ghanabh (cuboid): aayatan = l x b x h, prishth = 2(lb + bh + hl)."
-  },
-  {
-   "type": "p",
-   "text": "Belan (cylinder): aayatan = pi r^2 h, vakr prishth = 2 pi r h."
-  },
-  {
-   "type": "p",
-   "text": "Shanku (cone): aayatan = (1/3) pi r^2 h, vakr prishth = pi r l (l = slant height)."
-  },
-  {
-   "type": "p",
-   "text": "Gola (sphere): aayatan = (4/3) pi r^3, prishth = 4 pi r^2."
   },
   {
    "type": "h2",
@@ -293,6 +493,60 @@
        "type": "case"
       }
      ]
+    },
+    {
+     "name": "Exercise (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Heron ka sutra likho.",
+       "a": "Area = sqrt(s(s-a)(s-b)(s-c)), jahan s = (a + b + c)/2."
+      },
+      {
+       "q": "Ghan ka aayatan aur kul prishth likho.",
+       "a": "Aayatan = a^3; kul prishth = 6a^2."
+      },
+      {
+       "q": "Ghanabh ka aayatan ka formula?",
+       "a": "l x b x h."
+      },
+      {
+       "q": "Shanku ka aayatan?",
+       "a": "(1/3) pi r^2 h."
+      },
+      {
+       "q": "10 cm trijya wale gola ka prishth (pi = 3.14)?",
+       "a": "4 pi r^2 = 4 x 3.14 x 100 = 1256 cm2."
+      },
+      {
+       "q": "1 m3 kitne litre?",
+       "a": "1000 litre."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Tribhuj ki bhujaayein 6, 8, 10 - Heron se area?",
+       "a": "s = 12, area = sqrt(12x6x4x2) = 24 cm2."
+      },
+      {
+       "q": "Ghan ki bhuja 3 cm - aayatan aur prishth?",
+       "a": "Aayatan 27 cm3; prishth 54 cm2."
+      },
+      {
+       "q": "Belan ka vakr prishth ka formula?",
+       "a": "2 pi r h."
+      },
+      {
+       "q": "Gola ka aayatan ka formula?",
+       "a": "(4/3) pi r^3."
+      }
+     ],
+     "deep": true
     }
    ],
    "tag": "board-enriched"
@@ -303,5 +557,16 @@
    "title": "Yaad rakho",
    "text": "Khet, tanki, pipe - sab me yahi formula lagte hain."
   }
- ]
+ ],
+ "deep_points": [
+  "Heron's formula: area = sqrt(s(s-a)(s-b)(s-c)), jahan s = (a+b+c)/2 (ardh-parimap).",
+  "Formula tab kaam aata hai jab teen bhujayein malum ho aur unchai nahi.",
+  "Ghan (cube): aayatan = a^3, prishth (surface) = 6a^2.",
+  "Ghanabh (cuboid): aayatan = l x b x h, prishth = 2(lb + bh + hl).",
+  "Belan (cylinder): aayatan = pi r^2 h, vakr prishth = 2 pi r h.",
+  "Shanku (cone): aayatan = (1/3) pi r^2 h, vakr prishth = pi r l (l = slant height).",
+  "Gola (sphere): aayatan = (4/3) pi r^3, prishth = 4 pi r^2."
+ ],
+ "deepened": true,
+ "deep_prefix": 2
 }

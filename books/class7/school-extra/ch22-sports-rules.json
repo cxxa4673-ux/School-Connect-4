@@ -15,24 +15,207 @@
    "text": "Sports and Its Rules (Health & PE) - padho, samjho, karo."
   },
   {
-   "type": "p",
-   "text": "Khel ke niyam sabke liye ek - samanata."
+   "type": "h2",
+   "text": "1. Khel ke niyam kyun zaroori hain?",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Cricket - 11 khiladi, umpire ka faisla."
+   "text": "Har khel me niyam (rules) hote hain - kaun kaise khelega, kitna samay, kaun jeeta. Niyam khel ko saaf-suthra, imandar aur mazedaar banate hain. Niyam ke bina khel jhagda ban jaata hai. Referee/umpire ka kaam niyam par nazar rakhna hai - uska faisla maanna khiladi ki sabse badi imandaari hai, chahe faisla apne khilaf ho.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Khel",
+    "Team",
+    "Samay",
+    "Khaas niyam"
+   ],
+   "rows": [
+    [
+     "Cricket",
+     "11 khiladi",
+     "Overs/innings",
+     "Ek over me 6 gend; LBW-out ke niyam"
+    ],
+    [
+     "Football",
+     "11 khiladi",
+     "90 minute (2 half)",
+     "Haath se nahi - sirf goalkeeper"
+    ],
+    [
+     "Kabaddi",
+     "7 khiladi",
+     "2 half",
+     "Ek saans me dhaav - \"kabaddi kabaddi\" bolna"
+    ],
+    [
+     "Kho-kho",
+     "9 ya 12",
+     "2 innings",
+     "Ek hi disha me bhaag - palti ok nahi"
+    ],
+    [
+     "Badminton",
+     "Ek/do",
+     "21 point game",
+     "Net par gend - 3 game tak match"
+    ],
+    [
+     "Volleyball",
+     "6 khiladi",
+     "25 point set",
+     "Gend zameen na chhue - 3 touch ke andar"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Khel kaise khelte hain - buniyadi baatein",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Basketball - 5 khiladi, 4 quarter."
+   "text": "Har khel me shuruat (kick-off/serve/coin), scoring, foul (galti) aur jeet ke niyam hote hain. Jaise football me sirf goalkeeper haath lagata hai, offside ka niyam hota hai; cricket me 6 gend ka over, no-ball aur wicket ke prakar; kabaddi me saans tootne par wapsi. Khel ki safai (fair play) - cheating nahi, doosre khiladi ko chot nahi, referee ka adar - yeh sab khel ko sundar banate hain.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Matlab"
+   ],
+   "rows": [
+    [
+     "Umpire/referee",
+     "Faisla karne wala"
+    ],
+    [
+     "Foul",
+     "Niyam todna"
+    ],
+    [
+     "Penalty",
+     "Galti ki sazaa - free kick/point"
+    ],
+    [
+     "Fair play",
+     "Imandaari se khelna"
+    ],
+    [
+     "Timeout",
+     "Khel beech me rukna - team ki baat-chit"
+    ],
+    [
+     "Trophy/medal",
+     "Jeet ka inaam"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Khel se jeevan me kya milta hai",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Kabaddi - 7 khiladi, 2 half."
+   "text": "Khel se sirf fitness nahi, kai zindagi ki seekh milti hai - team me kaam karna, haar ko sahna, jeet par ghuroor (arrogance) na karna, niyam ka adar, time ki pabandi aur saathi ki madad. Khel me chot lagne par turant batana aur ilaaj karana chahiye. Aaj Bharat me kai khel pratiyogitaayein hain - local, school, district se lekar Olympics tak; khiladi ko achhi khaan-paan, neend aur abhyas teeno chahiye.",
+   "deep": true
   },
   {
-   "type": "p",
-   "text": "Referee ka samman - khiladi ka dharma."
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Football aur cricket ke teen-ten niyam likho.",
+     ""
+    ],
+    [
+     "(1) Football: 11 khiladi, 90 minute (2 half), sirf goalkeeper haath lagata hai, aur galti par free kick/penalty.",
+     ""
+    ],
+    [
+     "(2) Cricket: 11 khiladi, 6 gend ka over, out ke prakar (bowled, catch, LBW) aur no-ball/wide par extra run.",
+     ""
+    ],
+    [
+     "(3) Dono me: umpire/referee ka faisla maanna aur fair play.",
+     ""
+    ],
+    [
+     "(4) Chot lagnpar khel rukta hai - khiladi ki suraksha pehle.",
+     ""
+    ],
+    [
+     "(5) Aakhir me likho: niyam khel ka \"saancha\" hai - isse hi khel khel lagta hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: haar kar referee ya saathi ko dosh dena. Faisla galat lage to captain ke zariye shaant tareeke se baat karo - gussa khel aur team dono bigadta hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: hockey Bharat ka rashtriya khel mana jaata hai - Major Dhyan Chand ki salana (birthday 29 August) \"National Sports Day\" hai. Olympics me Bharat ne hockey me sabse zyada medal jeete (8 gold). Khel ko khaas pehchaan dene ke liye \"Khel Ratna\" award milta hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Referee ka kaam kya hai?   (Uttar: Niyam par nazar rakhna aur faisla dena - imandaari se.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Fair play ka matlab kya?   (Uttar: Imandaari se khelna - cheating aur chot se bachna.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Khel ka scorecard",
+   "text": "Kisi ek khel ka scorecard banao (jaise cricket ke 5 over ka ya badminton ka 21-point). Uske niyam neeche likho - scoring kaise hoti hai.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Khel ke niyam sabke liye ek - samanata.",
+    "Cricket - 11 khiladi, umpire ka faisla.",
+    "Basketball - 5 khiladi, 4 quarter.",
+    "Kabaddi - 7 khiladi, 2 half.",
+    "Referee ka samman - khiladi ka dharma."
+   ],
+   "deep": true
   },
   {
    "type": "table",
@@ -152,6 +335,68 @@
        "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
       }
      ]
+    },
+    {
+     "name": "Exercise (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Har khel me niyam kyun zaroori hain?",
+       "a": "Khel saaf-imandar aur mazedaar rehta hai, jhagda nahi hota."
+      },
+      {
+       "q": "Football me kitne khiladi hote hain?",
+       "a": "11 - ek goalkeeper ke saath."
+      },
+      {
+       "q": "Kabaddi ka khaas niyam kya hai?",
+       "a": "Ek saans me dhaav - \"kabaddi kabaddi\" bolte hue."
+      },
+      {
+       "q": "Foul aur penalty me antar likho.",
+       "a": "Foul = galti; penalty = us galti ki sazaa."
+      },
+      {
+       "q": "Khel se kaunsi zindagi ki seekh milti hai?",
+       "a": "Teamwork, niyam, samay-pabandi, haar-jeet sahna."
+      },
+      {
+       "q": "National Sports Day kab hai?",
+       "a": "29 August - Major Dhyan Chand ka janmdin."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Cricket me ek over me kitni gend?",
+       "a": "6."
+      },
+      {
+       "q": "Kho-kho me khiladi kitne?",
+       "a": "9 ya 12."
+      },
+      {
+       "q": "Badminton match kitne game ka?",
+       "a": "3 game tak - har game 21 point ka."
+      },
+      {
+       "q": "Chot lagne par pehla kadam?",
+       "a": "Khel rokna, first aid, doctor/bado ko batana."
+      },
+      {
+       "q": "Volleyball me ek team me kitne khiladi?",
+       "a": "6."
+      },
+      {
+       "q": "Ek line: khel ka sabse bada inaam?",
+       "a": "Sikhna aur imandaari - trophy uske baad."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -161,5 +406,14 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
   }
- ]
+ ],
+ "deep_points": [
+  "Khel ke niyam sabke liye ek - samanata.",
+  "Cricket - 11 khiladi, umpire ka faisla.",
+  "Basketball - 5 khiladi, 4 quarter.",
+  "Kabaddi - 7 khiladi, 2 half.",
+  "Referee ka samman - khiladi ka dharma."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

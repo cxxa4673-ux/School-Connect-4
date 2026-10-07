@@ -21,6 +21,206 @@
    "frac": 0.74
   },
   {
+   "type": "h2",
+   "text": "1. Prithvi ka ghoomna aur din-raat",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Prithvi apne akash (axis) par ghoomti hai - ek chakkar lgbhag 24 ghante me. Isi se din-raat banti hai. Jis hisse par suraj ki roshni padti hai wahan din, doosri taraf raat. Prithvi suraj ke chaaron taraf bhi ghoomti hai - ek chakkar lgbhag 365 din me; isse saal banta hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Ghatna",
+    "Samay"
+   ],
+   "rows": [
+    [
+     "Prithvi ka apne akash par ghoomna",
+     "24 ghante = 1 din (din-raat)"
+    ],
+    [
+     "Prithvi ka suraj ke chaaron taraf ghoomna",
+     "365 din = 1 saal"
+    ],
+    [
+     "Chandrama ka Prithvi ke chaaron taraf",
+     "lgbhag 27-29 din = 1 mahina"
+    ],
+    [
+     "Prithvi ka jhukav (tilt)",
+     "23.5 degree - mausam"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Chandrama aur uske dasha (phases)",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Chandrama Prithvi ka qudrati upgrah hai - apni roshni nahi, suraj ki roshni reflect karta hai. Isi liye Chandrama ke aakaar badalte dikhte hain: amaavas (naya chand - nahi dikhta), poonam (poora chand), aur beech me aadha chand. Ye \"phases\" Prithvi-Chandrama-Suraj ki sthitiyon se bante hain.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Phase",
+    "Kaisa dikhta hai"
+   ],
+   "rows": [
+    [
+     "Amaavas",
+     "naya chand - aakash me nahi dikhta"
+    ],
+    [
+     "Shukla paksh",
+     "badhta chand - din-din bada"
+    ],
+    [
+     "Poonam",
+     "poora chand - sabse ujla"
+    ],
+    [
+     "Krishna paksh",
+     "ghatata chand - din-din chhota"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Grahan (eclipse)",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Kabhi-kabhi suraj, Prithvi aur Chandrama ek seedhi line me aa jaate hain - to grahan hota hai. Jab Chandrama Prithvi aur Suraj ke beech aata hai, to suraj ki roshni ruk jaati hai - surya-grahan. Jab Prithvi Chandrama aur Suraj ke beech aati hai, to Chandrama par Prithvi ki chhaya padti hai - chandra-grahan.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Grahan",
+    "Kaun beech me",
+    "Kya dikhta hai"
+   ],
+   "rows": [
+    [
+     "Surya-grahan",
+     "Chandrama",
+     "din me suraj kaat jata hai"
+    ],
+    [
+     "Chandra-grahan",
+     "Prithvi",
+     "raat me poora chand gehra ho jata hai"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Chandrama par koi hawa ya paani nahi hai, isliye wahan jeevan nahi hai. Us par gehre gaddhe (craters) hain. Prithvi par jeevan hai kyunki yahan hawa, paani, sahi tapman aur bhoomi hai.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Din-raat kaise hoti hai - Earth ke ghoomne se ya suraj ke? Samjhao.",
+     ""
+    ],
+    [
+     "(1) Prithvi apne akash par 24 ghante me ek chakkar ghoomti hai.",
+     ""
+    ],
+    [
+     "(2) Ek hi samay par aadha hissa suraj ki taraf hota hai - wahan din.",
+     ""
+    ],
+    [
+     "(3) Doosra aadha hissa andhere me - wahan raat.",
+     ""
+    ],
+    [
+     "(4) Ghoomne se din-raat badalte rehte hain.",
+     ""
+    ],
+    [
+     "(5) Ant me likho: isliye jab Bharat me din hai, tab America me raat hoti hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: ye kehna ki \"din-raat suraj ke ghoomne se hoti hai\". Suraj nahi ghoomta - Prithvi ghoomti hai. Aur ek galti: grahan ko \"rahu-ketu ka darr\" samajhna - ye sirf chhaya ka khel hai, science se samajhta hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: Prithvi ka ek chakkar 24 ghante ka nahi, lgbhag 23 ghante 56 minute ka hota hai. Chandrama suraj se nahi, aaine ki tarah sirf roshni ko reflect karta hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Din-raat kis se hoti hai?   (Uttar: Prithvi ke apne akash par ghoomne se (24 ghante).)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Surya-grahan me beech me kaun aata hai?   (Uttar: Chandrama - Prithvi aur Suraj ke beech.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Chandrama ki diary",
+   "text": "Ek hafte tak roz rat ko chand ka shape dekho aur likho - kaisa dikha (aadha, poora, tikona). Ant me likho: ye phase kyun badalte hain.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Prithvi apni dhuri (axis) par ghoomti hai - 24 ghante me ek chakkar. Isse din aur raat hote hain.",
+    "Prithvi sooraj ke chaaron taraf ghoomti hai - 365¼ din me ek chakkar. Isse saal banta hai.",
+    "Chaand prithvi ke chaaron taraf 27.3 din me ghoomta hai. Chaand ka apna roshni nahi - wo sooraj ki roshni palat kar dikhata hai.",
+    "Chaand ke kaalaon (phases): amavasya (naya chaand), pratipada, shukla paksh, poornima, krishna paksh.",
+    "Sooraj-gahan (solar eclipse) me chaand sooraj aur prithvi ke beech aa jaata hai; chandra-gahan me prithvi beech me.",
+    "Saur-mandla ke 8 grah sooraj ke chaaron taraf ghoomte hain - Budh, Shukra, Prithvi, Mangal, Brihaspati, Shani, Arun (Uranus), Varun (Neptune)."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -41,14 +241,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Prithvi apni dhuri (axis) par ghoomti hai - 24 ghante me ek chakkar. Isse din aur raat hote hain."
-  },
-  {
-   "type": "p",
-   "text": "Prithvi sooraj ke chaaron taraf ghoomti hai - 365¼ din me ek chakkar. Isse saal banta hai."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -63,22 +255,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Chaand prithvi ke chaaron taraf 27.3 din me ghoomta hai. Chaand ka apna roshni nahi - wo sooraj ki roshni palat kar dikhata hai."
-  },
-  {
-   "type": "p",
-   "text": "Chaand ke kaalaon (phases): amavasya (naya chaand), pratipada, shukla paksh, poornima, krishna paksh."
-  },
-  {
-   "type": "p",
-   "text": "Sooraj-gahan (solar eclipse) me chaand sooraj aur prithvi ke beech aa jaata hai; chandra-gahan me prithvi beech me."
-  },
-  {
-   "type": "p",
-   "text": "Saur-mandla ke 8 grah sooraj ke chaaron taraf ghoomte hain - Budh, Shukra, Prithvi, Mangal, Brihaspati, Shani, Arun (Uranus), Varun (Neptune)."
   },
   {
    "type": "table",
@@ -190,6 +366,68 @@
        "a": "Apne shabdon me likho: Prithvi apni dhuri (axis) par ghoomti hai - 24 ghante me ek chakkar. Isse din aur raat hote hain. Prithvi sooraj ke chaaron taraf ghoomti hai - 365¼ din me ek chakkar. Isse saal banta hai."
       }
      ]
+    },
+    {
+     "name": "Aage ke prashn (jawab ke saath)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Prithvi ke do ghoomne likho.",
+       "a": "Apne akash par (24 ghante) aur suraj ke chaaron taraf (365 din)."
+      },
+      {
+       "q": "Saal kaise banta hai?",
+       "a": "Prithvi ke suraj ke chaaron taraf ek chakkar se - 365 din."
+      },
+      {
+       "q": "Chandrama ki roshni kaisi hai?",
+       "a": "Apni nahi - suraj ki roshni ko reflect karta hai."
+      },
+      {
+       "q": "Amaavas aur poonam me farak likho.",
+       "a": "Amaavas me chand nahi dikhta; poonam me poora dikhta hai."
+      },
+      {
+       "q": "Chandra-grahan kaise hota hai?",
+       "a": "Prithvi Chandrama aur Suraj ke beech aati hai - Chandrama par Prithvi ki chhaya padti hai."
+      },
+      {
+       "q": "Chandrama par jeevan kyun nahi?",
+       "a": "Wahan hawa aur paani nahi - tapman bahut gehra/hot."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas: aakash ke sawaal",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Prithvi ka jhukav kitna hai?",
+       "a": "Lgbhag 23.5 degree - isse mausam banta hai."
+      },
+      {
+       "q": "Suraj kis prakar ka sitara hai?",
+       "a": "Madhya star ka sitara - bahut garm gas ka gola."
+      },
+      {
+       "q": "Saurabh suraj, prithvi, chandrama me sabse bada kaun?",
+       "a": "Suraj, phir Prithvi, phir Chandrama."
+      },
+      {
+       "q": "Ek line likho: Prithvi par jeevan kyun?",
+       "a": "Yahan hawa, paani, sahi tapman aur bhoomi hai - jeevan ke liye zaroori."
+      },
+      {
+       "q": "Grahan dekhna chahiye?",
+       "a": "Surya-grahan nangi aankh se nahi - dekhne ke chashme se ya pinhole se."
+      },
+      {
+       "q": "Ek mahine me kitne din hote hain?",
+       "a": "28, 29, 30 ya 31 - chandrama ke chakkar se jude."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -199,5 +437,15 @@
    "title": "Yaad rakho",
    "text": "Prithvi ghoomti hai - isliye samay chalta dikhta hai."
   }
- ]
+ ],
+ "deep_points": [
+  "Prithvi apni dhuri (axis) par ghoomti hai - 24 ghante me ek chakkar. Isse din aur raat hote hain.",
+  "Prithvi sooraj ke chaaron taraf ghoomti hai - 365¼ din me ek chakkar. Isse saal banta hai.",
+  "Chaand prithvi ke chaaron taraf 27.3 din me ghoomta hai. Chaand ka apna roshni nahi - wo sooraj ki roshni palat kar dikhata hai.",
+  "Chaand ke kaalaon (phases): amavasya (naya chaand), pratipada, shukla paksh, poornima, krishna paksh.",
+  "Sooraj-gahan (solar eclipse) me chaand sooraj aur prithvi ke beech aa jaata hai; chandra-gahan me prithvi beech me.",
+  "Saur-mandla ke 8 grah sooraj ke chaaron taraf ghoomte hain - Budh, Shukra, Prithvi, Mangal, Brihaspati, Shani, Arun (Uranus), Varun (Neptune)."
+ ],
+ "deepened": true,
+ "deep_prefix": 2
 }

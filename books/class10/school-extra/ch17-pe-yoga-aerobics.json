@@ -15,24 +15,164 @@
    "text": "Health & PE: Yoga, Aerobics and Lifestyle (Health & PE) - padho, samjho, karo."
   },
   {
-   "type": "p",
-   "text": "Yoga - asan, pranayama aur dhyan."
+   "type": "h2",
+   "text": "1. Yoga - santulan aur dhyan",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Aerobics - sangeet ke saath tez gatividhi."
+   "text": "Yoga sirf \"ang mudna\" nahi; yoga ka matlab hai jodna - shareer, saans aur mann ka santulan. Ashtanga ki seedhi me aasan (shareer), pranayam (saans) aur dhyan (mann) teen zaroori padaav hain. School ke liye aasan set: tadasan (khade hokar lambai), vrikshasan (santulan), bhujangasan (peeth), paschimottanasan (aage jhukna), aur savasan (poora aaram). Har aasan ke saath uski matra - kitni der ruku, kitni baar.",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Zumba aur dance fitness."
+   "text": "Pranayam me anulom-vilom (naak ke ek chhidra se baari-baari saans), kapalbhati (tez nikaas, khaali pet, savdhaani se) aur bhastrika aate hain. Sabse aasan aur sabke liye faydemand: anulom-vilom 5 minute roz. Aur dhyan ke liye 5 minute: seedhe baitho, aankh band, aur saans par dhyan - yahi \"mindfulness\" hai. Yoga khaali pet subah behtar, aur khaane ke 2 ghante baad kabhi nahi.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Abhyas",
+    "Kaam",
+    "Dhyan rakho"
+   ],
+   "rows": [
+    [
+     "Aasan",
+     "Loch, shakti, santulan",
+     "Dheere - saans ke saath, dard se pehle ruk jao"
+    ],
+    [
+     "Pranayam",
+     "Saans aur dimaag shaant",
+     "Khaali pet, khuli hawa"
+    ],
+    [
+     "Dhyan",
+     "Dhyan aur shanti",
+     "5-10 minute roz, aankh band, seedha baitho"
+    ],
+    [
+     "Savasan",
+     "Poora aaram",
+     "Aakhir me 2-3 minute zaroor"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Aerobics aur healthy lifestyle",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Dincharya (daily routine) me vyayam ka samay."
+   "text": "Aerobics woh vyayam hai jisme dil-dhadkan tez aur saans badhti hai - daud, cycling, dance workout, skipping, swimming. Iske teen niyam: warm-up se shuru, 20-40 minute mukhya kaam, aur cool-down + stretching aakhir me. Aerobics dil ko mazboot karta hai, khaali calorie jalata hai aur mood sudhaarta hai (khushi ke hormone nikalte hain) - isliye exam ke dabav me bhi yahi asli dawa hai.",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Neend 8-9 ghante - sharir ki repair."
+   "text": "Healthy lifestyle ke chaar stambh: aahar (santulit thali), vyayam (roz 60 minute khel/fitnes, bachchon ke liye), neend (8-9 ghante), aur paryavaran (saaf paani, saaf hawa). Aur ek paanchwa: mann (baat karna aur hasna). Inme se koi bhi stambh kamzor ho to sehat ka dhancha hilta hai - chahe baaki chaaron kitne bhi mazboot ho.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Board ke dabav me ek student ke liye 30 minute ka roz ka routine banao - yoga, pranayam aur aerobic ka mix.",
+     ""
+    ],
+    [
+     "(1) 0-3 minute: warm-up - gale aur kandhe ke ghoomna, halki stretching.",
+     ""
+    ],
+    [
+     "(2) 3-10 minute: aasan - tadasan (5 baar), vrikshasan (dono pair 30-30 second), bhujangasan (3 baar), paschimottanasan (3 baar), har aasan me saans normal.",
+     ""
+    ],
+    [
+     "(3) 10-18 minute: aerobic - skipping ya halki daud/jog 8 minute; saans phoolne par speed kam.",
+     ""
+    ],
+    [
+     "(4) 18-25 minute: anulom-vilom 5 minute + bhramari (aankh band, kaan band karke \"mmmm\" ki awaaz) 2 minute.",
+     ""
+    ],
+    [
+     "(5) 25-28 minute: dhyan - seedha baitho, saans par dhyan.",
+     ""
+    ],
+    [
+     "(6) 28-30 minute: savasan - poori tarah aaram.",
+     ""
+    ],
+    [
+     "(7) Har hafte ek din sirf yoga-dhyan - halka din, taaki sharir sudhaare.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: bina warm-up seedha bhaari aasan ya tez daud - muscle khinch sakti hai. Doosri galti: khaana khaakar turant yoga - pet ki takleef aur ulti ka khatra; 2 ghante ka antar rakho. Teesri galti: kapalbhati jaisa abhyas bina shikshak aur bina savdhaani karna - chakkar aa sakte hain."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: aasan - pranayam - dhyan ka kram, aur aakhir me savasan. Aerobic ke teen kadam - warm-up, mukhya kaam, cool-down. Lifestyle ke chaar stambh: aahar, vyayam, neend, mann."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Yoga ka matlab kya hai?   (Uttar: Jodna - shareer, saans aur mann ka santulan.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Anulom-vilom kaise karte hain?   (Uttar: Naak ke ek chhidra se saans, doosre se chhodo - baari-baari.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Mera 30-minute routine",
+   "text": "Apna 30 minute ka yoga-aerobic routine likho (warm-up se savasan tak) aur 7 din tak roz karo; har din ke baad 2 line likho ki kaisa laga.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Yoga - asan, pranayama aur dhyan.",
+    "Aerobics - sangeet ke saath tez gatividhi.",
+    "Zumba aur dance fitness.",
+    "Dincharya (daily routine) me vyayam ka samay.",
+    "Neend 8-9 ghante - sharir ki repair."
+   ],
+   "deep": true
   },
   {
    "type": "table",
@@ -223,6 +363,45 @@
        "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
       }
      ]
+    },
+    {
+     "name": "Abhyas (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Yoga ke teen padaav likho.",
+       "a": "Aasan, pranayam, dhyan."
+      },
+      {
+       "q": "Aerobics ke teen niyam likho.",
+       "a": "Warm-up, mukhya kaam (20-40 min), cool-down."
+      },
+      {
+       "q": "Khaane ke kitne samay baad yoga karein?",
+       "a": "2 ghante baad; khaali pet subah behtar."
+      },
+      {
+       "q": "Vrikshasan kis cheez me madad karta hai?",
+       "a": "Santulan aur dhyan."
+      },
+      {
+       "q": "Savasan kyun zaroori hai?",
+       "a": "Poora aaram - dhadkan aur saans normal hoti hai."
+      },
+      {
+       "q": "Aerobics se dil ko kya faayda hota hai?",
+       "a": "Dil mazboot, khoon ka daur sahi, khaali calorie jalna."
+      },
+      {
+       "q": "Healthy lifestyle ke chaar stambh likho.",
+       "a": "Aahar, vyayam, neend, mann."
+      },
+      {
+       "q": "Dhyan ka aasan tarika kya hai?",
+       "a": "Seedha baithkar aankh band, saans par dhyan - 5-10 minute roz."
+      }
+     ],
+     "deep": true
     }
    ],
    "tag": "board-enriched"
@@ -233,5 +412,14 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
   }
- ]
+ ],
+ "deep_points": [
+  "Yoga - asan, pranayama aur dhyan.",
+  "Aerobics - sangeet ke saath tez gatividhi.",
+  "Zumba aur dance fitness.",
+  "Dincharya (daily routine) me vyayam ka samay.",
+  "Neend 8-9 ghante - sharir ki repair."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

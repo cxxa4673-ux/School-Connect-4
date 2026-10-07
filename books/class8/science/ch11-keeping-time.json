@@ -15,6 +15,226 @@
    "text": "Suraj, chaand aur tare - samay kaise naapte hain!"
   },
   {
+   "type": "h2",
+   "text": "1. Samay kaise pata karte the?",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Pahle log suraj ki sthiti se samay jaanate the - subah, dopahar, shaam. Chhaya se pehle \"dhoop-ghadi\" (sundial) bani, phir paani-ghadi (water clock) aur baloo-ghadi (sand clock), aur aakhir me pendulam-ghadi (pendulum clock). Aaj hum atomic ghadi se samay naapte hain - duniya ki sabse sahi ghadi. Is safar me khagol (astronomy) ka bada haath raha - samay aur aakash dono jude hain.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Saadhan",
+    "Kaise",
+    "Kami"
+   ],
+   "rows": [
+    [
+     "Suraj/chhaya",
+     "Chhaya ki lambai-disha",
+     "Baadal-rat me nahi"
+    ],
+    [
+     "Dhoop-ghadi",
+     "Chhaya ki disha se samay",
+     "Raat-baadal me nahi"
+    ],
+    [
+     "Paani/baloo ghadi",
+     "Bahaav-bahav se samay",
+     "Barabar nahi"
+    ],
+    [
+     "Pendulam",
+     "Zoolte bal ki samay",
+     "Safar-lene me nahi"
+    ],
+    [
+     "Atomic ghadi",
+     "Atam ke kampan (vibration) se",
+     "Bahut mahenga - par sabse sahi"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Din, raat aur saal",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Prithvi apne aksh (axis) par 24 ghante me ek chakkar lagati hai - ise \"ghurnan (rotation)\" kehte hain, isse din-raat bante hain. Prithvi suraj ke charon taraf 365 din 6 ghante (lagbhag) me chakkar lagati hai - ise \"parikraman (revolution)\" kehte hain, isse saal banta hai. Woh 6 ghante har saal jodte jaate hain - char saal me 24 ghante bante hain, isliye leap year (366 din) aata hai. Ritu (seasons) bhi parikraman aur prithvi ke jhukav (tilt) se banti hain.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Ghatna",
+    "Samay",
+    "Natija"
+   ],
+   "rows": [
+    [
+     "Rotation",
+     "24 ghante",
+     "Din-raat"
+    ],
+    [
+     "Revolution",
+     "365 din 6 ghante",
+     "Saal, ritu"
+    ],
+    [
+     "Leap year",
+     "Har 4 saal",
+     "February me 29 din"
+    ],
+    [
+     "Chandramaas",
+     "29-30 din",
+     "Amavasya se purnima"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Chaand ke phases aur tithi",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Chaand prithvi ke charon taraf ghoomta hai - 29-30 din me poora chakkar. Uska prakash apna nahi - suraj ka roshni palat kar aata hai. Isliye chaand ka aakaar badalta dikhta hai: amavasya (bilkul nahi dikhta) se purnima (poora) tak aur phir ulta - inhe \"phases\" ya tithi kehte hain. Isi se mahina, tyohar aur kheti ka calendar banta hai - jaise Diwali amavasya par, Holi purnima ke aas-paas.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Tithi",
+    "Aakaar"
+   ],
+   "rows": [
+    [
+     "Amavasya",
+     "Nahi dikhta - suraj chaand ek taraf"
+    ],
+    [
+     "Purnima",
+     "Poora chaand - prithvi beech me"
+    ],
+    [
+     "Shukla paksh",
+     "Badhta chaand (amavasya se purnima)"
+    ],
+    [
+     "Krishna paksh",
+     "Ghatta chaand (purnima se amavasya)"
+    ],
+    [
+     "Grahan (eclipse)",
+     "Nirayan (solar) amavasya par, chandran (lunar) purnima par"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Din-raat aur saal kaise bante hain? Samjhao.",
+     ""
+    ],
+    [
+     "(1) Prithvi apne aksh par ghoomti hai - ek chakkar 24 ghante me.",
+     ""
+    ],
+    [
+     "(2) Jo hissa suraj ki taraf hoti hai wahan din, doosri taraf raat.",
+     ""
+    ],
+    [
+     "(3) Isi ghoomne se subah-dopahar-shaam hote hain.",
+     ""
+    ],
+    [
+     "(4) Prithvi suraj ke charon taraf 365 din 6 ghante me chakkar lagati hai - isse saal aur ritu bante hain.",
+     ""
+    ],
+    [
+     "(5) Aakhir me likho: isliye 4 saal me ek leap year aata hai - 6 ghante jodte jaate hain.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: chaand ka prakash apna samajhna. Chaand \"darpan\" jaisa hai - suraj ka roshni palat kar aata hai, isliye uske phases bante hain. Isi wajah se grahan bhi hote hain."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: prithvi ka aksh 23.5 degree jhuka hua hai - isi jhukav se ritu badalti hain. Dakshin golardh (southern hemisphere) me ritu ulti hoti hain - jab Bharat me garmi, wahan sardi. Aur \"Vishwa Yoga Diwas\" 21 June - sabse lamba din (Uttar golardh me)."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Rotation aur revolution me antar likho.   (Uttar: Rotation - aksh par ghoomna (24 gh, din-raat); revolution - suraj ke aas (365.25 din, saal).)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Chaand ke phases kyun bante hain?   (Uttar: Chaand prithvi ke charon taraf ghoomta hai - suraj roshni ka hissa alag-alag dikhta hai.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Chhaya-ghadi banao",
+   "text": "Ek kaagaz par ek keel (gnomon) gaadi aur din me har ghante uski chhaya ki lambai-disha likho. Suryast ke baad nishkarsh likho: chhaya kaise ghoomti hai?",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Pahle log suraj ki sthiti se samay jaanate the - subah, dopahar, shaam.",
+    "Day and night: prithvi apne aksh par 24 ghante me ghoomti hai (rotation).",
+    "Saal: prithvi suraj ke charon taraf 365 din 6 ghante me chakkar lagati hai (revolution).",
+    "Chaand ke phases: amavasya se purnima tak 29-30 din ka maheena - chaandramaas.",
+    "Sundial (soorya ghadi) ki chhaya se samay; aaj pendulum clock, quartz clock aur atomic clock.",
+    "Leap year: har 4 saal me ek din jodte hain (6 ghante x 4 = 24 ghante).",
+    "Time zone: prithvi 24 zones me bati; Bharat ka IST (UTC + 5:30)."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -35,18 +255,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Pahle log suraj ki sthiti se samay jaanate the - subah, dopahar, shaam."
-  },
-  {
-   "type": "p",
-   "text": "Day and night: prithvi apne aksh par 24 ghante me ghoomti hai (rotation)."
-  },
-  {
-   "type": "p",
-   "text": "Saal: prithvi suraj ke charon taraf 365 din 6 ghante me chakkar lagati hai (revolution)."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -61,22 +269,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Chaand ke phases: amavasya se purnima tak 29-30 din ka maheena - chaandramaas."
-  },
-  {
-   "type": "p",
-   "text": "Sundial (soorya ghadi) ki chhaya se samay; aaj pendulum clock, quartz clock aur atomic clock."
-  },
-  {
-   "type": "p",
-   "text": "Leap year: har 4 saal me ek din jodte hain (6 ghante x 4 = 24 ghante)."
-  },
-  {
-   "type": "p",
-   "text": "Time zone: prithvi 24 zones me bati; Bharat ka IST (UTC + 5:30)."
   },
   {
    "type": "table",
@@ -193,6 +385,68 @@
        "a": "Amavasya - shukla paksh - purnima - krishna paksh."
       }
      ]
+    },
+    {
+     "name": "Exercise (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Pendulam ghadi kaise kaam karti hai?",
+       "a": "Bal ka samay-samay par zoolna - har swing barabar samay leti hai."
+      },
+      {
+       "q": "Leap year har 4 saal kyun aata hai?",
+       "a": "365 din ke baad bachte 6 ghante x 4 = 24 ghante = ek din."
+      },
+      {
+       "q": "Aaj sabse sahi ghadi kaunsi hai?",
+       "a": "Atomic ghadi - atam ke kampan se."
+      },
+      {
+       "q": "Purnima kab hoti hai?",
+       "a": "Jab chaand poori tarah suraj ki roshni se chamakta hai - prithvi beech me."
+      },
+      {
+       "q": "Amavasya par chaand kyun nahi dikhta?",
+       "a": "Chaand suraj-prithvi ke beech hota hai - roshni wala hissa prithvi ki taraf nahi."
+      },
+      {
+       "q": "Grahan kab hote hain?",
+       "a": "Solar - amavasya par; lunar - purnima par; teenon ek seedh me aayein to."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ritu badalne ka kaaran kya hai?",
+       "a": "Prithvi ka aksh ka jhukav aur parikraman."
+      },
+      {
+       "q": "Ek din me kitne ghante?",
+       "a": "24."
+      },
+      {
+       "q": "Ek chandramaas kitne din ka?",
+       "a": "29-30 din."
+      },
+      {
+       "q": "Diwali kaunsi tithi par hoti hai?",
+       "a": "Amavasya."
+      },
+      {
+       "q": "Ek ghadi ka ek aur udaharan likho jo pahle thi.",
+       "a": "Paani-ghadi (water clock)."
+      },
+      {
+       "q": "Ek line: samay ka sabse bada srot?",
+       "a": "Aakash ki ghatnayein - suraj, prithvi aur chaand ki chal."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -202,5 +456,16 @@
    "title": "Yaad rakho",
    "text": "Aakash hi hamari pehli ghadi thi."
   }
- ]
+ ],
+ "deep_points": [
+  "Pahle log suraj ki sthiti se samay jaanate the - subah, dopahar, shaam.",
+  "Day and night: prithvi apne aksh par 24 ghante me ghoomti hai (rotation).",
+  "Saal: prithvi suraj ke charon taraf 365 din 6 ghante me chakkar lagati hai (revolution).",
+  "Chaand ke phases: amavasya se purnima tak 29-30 din ka maheena - chaandramaas.",
+  "Sundial (soorya ghadi) ki chhaya se samay; aaj pendulum clock, quartz clock aur atomic clock.",
+  "Leap year: har 4 saal me ek din jodte hain (6 ghante x 4 = 24 ghante).",
+  "Time zone: prithvi 24 zones me bati; Bharat ka IST (UTC + 5:30)."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

@@ -11,6 +11,191 @@
  "chapterTitle": "A Peek Beyond the Point",
  "blocks": [
   {
+   "type": "h2",
+   "text": "1. Dashamlav (decimal) kya hai?",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Jab hum kisi cheez ka poora hissa aur usse chhota hissa dono likhna chahte hain, to decimal use karte hain. Bindu (.) ke baad wale ankh sthan (place) batate hain: dasva (1/10), sauva (1/100), hazaarva (1/1000). Jaise 4.5 = 4 + 5/10.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Decimal",
+    "Bhinna me",
+    "Padhna"
+   ],
+   "rows": [
+    [
+     "0.1",
+     "1/10",
+     "dasva hissa"
+    ],
+    [
+     "0.01",
+     "1/100",
+     "sauva hissa"
+    ],
+    [
+     "0.001",
+     "1/1000",
+     "hazaarva hissa"
+    ],
+    [
+     "4.5",
+     "4 + 5/10",
+     "char point paanch"
+    ],
+    [
+     "2.75",
+     "2 + 7/10 + 5/100",
+     "do point saat paanch"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Decimal ko bhinn aur bhinn ko decimal",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Decimal ko bhinn banane ke liye: bindu ke baad jitne digit utne 10, 100, 1000 neeche likho - 0.25 = 25/100 = 1/4. Bhinn ko decimal banane ke liye ansh ko har se bhaag do - 3/4 = 0.75. Kuch bhinn \"khatam nahi hote\" - jaise 1/3 = 0.333... (repeat). Unhe 0.3 ke oopar bar lagakar likhte hain.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Bhinn",
+    "Decimal"
+   ],
+   "rows": [
+    [
+     "1/2",
+     "0.5"
+    ],
+    [
+     "1/4",
+     "0.25"
+    ],
+    [
+     "3/4",
+     "0.75"
+    ],
+    [
+     "2/5",
+     "0.4"
+    ],
+    [
+     "1/8",
+     "0.125"
+    ],
+    [
+     "1/3",
+     "0.333... (repeat)"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Decimal ka jod-ghatav aur tulana",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Jod-ghatav me bindu ek line me rakho - phir aam numbers ki tarah joro. Jaise 4.50 + 2.75 = 7.25. Tulana ke liye pehle poora hissa dekho, barabar ho to bindu ke baad wale digit ek-ek compare karo: 0.5 > 0.45 (kyunki 0.50 > 0.45).",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: 9.6 - 4.85 = ? aur 0.7 + 0.35 = ?",
+     ""
+    ],
+    [
+     "(1) 9.6 = 9.60 likho (barabar decimal places).",
+     ""
+    ],
+    [
+     "(2) 9.60 - 4.85: 0 se 5 nahi jayega, isliye 6 se udhar: 10-5=5, 5-8 nahi to 9 se udhar: 15-8=7, 8-4=4. Jawab 4.75.",
+     ""
+    ],
+    [
+     "(3) 0.7 + 0.35 = 0.70 + 0.35 = 1.05.",
+     ""
+    ],
+    [
+     "(4) Ant me likho: bindu line me rakhne se galti nahi hoti.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: decimal ke aage-peeche zero na lagana - 9.6 ko 9.60 likhna zaroori tha. Aur ek galti: 0.05 ko 0.5 samajh lena (0.05 bahut chhota hai)."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: 1 rupya = 100 paisa, 1 metre = 100 cm, 1 kg = 1000 g. Isi liye paise, lambai aur wazan ke tarazu me decimal itna aam hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "0.25 ko bhinn me likho.   (Uttar: 25/100 = 1/4.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "1/2 ko decimal me likho.   (Uttar: 0.5.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Ghar ka bazaar",
+   "text": "Bazaar ke 5 saaman ke daam likho (jaise 12.50, 8.75, 45.00) aur unka kul nikalo. Phir 100 rupye me se kitne bachenge - likho. Ant me likho: decimal ke bina hisaab mushkil kyun hota.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Dashamlav me bindu ke baad dashansh (tenths), shatansh (hundredths) aur sahastransh (thousandths) hote hain.",
+    "0.25 = 2 dashansh + 5 shatansh. 3.07 = 3 poorna + 0 dashansh + 7 shatansh.",
+    "Dashamlav jodte-ghatate samay bindu ke neeche bindu likho aur jagah khaali ho to 0 daalo."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -41,18 +226,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Dashamlav me bindu ke baad dashansh (tenths), shatansh (hundredths) aur sahastransh (thousandths) hote hain."
-  },
-  {
-   "type": "p",
-   "text": "0.25 = 2 dashansh + 5 shatansh. 3.07 = 3 poorna + 0 dashansh + 7 shatansh."
-  },
-  {
-   "type": "p",
-   "text": "Dashamlav jodte-ghatate samay bindu ke neeche bindu likho aur jagah khaali ho to 0 daalo."
   },
   {
    "type": "table",
@@ -164,6 +337,68 @@
        "a": "4.75 kg."
       }
      ]
+    },
+    {
+     "name": "Aage ke prashn (jawab ke saath)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "0.7 ka matlab kya hai?",
+       "a": "7/10 = bindu ke baad saat dasva hissa."
+      },
+      {
+       "q": "3.45 me 4 ka place value?",
+       "a": "4/10 (dasva hissa)."
+      },
+      {
+       "q": "5/8 ko decimal me likho.",
+       "a": "0.625."
+      },
+      {
+       "q": "2.5 + 3.75 = ?",
+       "a": "6.25."
+      },
+      {
+       "q": "7.2 - 0.85 = ?",
+       "a": "6.35."
+      },
+      {
+       "q": "0.6 aur 0.06 me kaun bada?",
+       "a": "0.6 (0.60 > 0.06 - dasso guna)."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas: chhote sawaal",
+     "type": "extra",
+     "items": [
+      {
+       "q": "1.5 me kitne 0.5 hote hain?",
+       "a": "3."
+      },
+      {
+       "q": "0.125 ko bhinna me?",
+       "a": "125/1000 = 1/8."
+      },
+      {
+       "q": "Ek line likho: decimal kahan dekhte ho?",
+       "a": "Paise, wazan, lambai, temperature - roj."
+      },
+      {
+       "q": "0.9 + 0.1 = ?",
+       "a": "1.0 = 1."
+      },
+      {
+       "q": "2.75 metro me kitne centimetre?",
+       "a": "275 cm."
+      },
+      {
+       "q": "0.05 ko shabdon me likho.",
+       "a": "Paanch sauva hissa (5/100)."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -173,5 +408,12 @@
    "title": "Yaad rakho",
    "text": "Bindu ke neeche bindu - tabhi jawaab sahi aayega."
   }
- ]
+ ],
+ "deep_points": [
+  "Dashamlav me bindu ke baad dashansh (tenths), shatansh (hundredths) aur sahastransh (thousandths) hote hain.",
+  "0.25 = 2 dashansh + 5 shatansh. 3.07 = 3 poorna + 0 dashansh + 7 shatansh.",
+  "Dashamlav jodte-ghatate samay bindu ke neeche bindu likho aur jagah khaali ho to 0 daalo."
+ ],
+ "deepened": true,
+ "deep_prefix": 0
 }

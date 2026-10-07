@@ -15,6 +15,174 @@
    "text": "Pahad, maidan, registan aur samudra-tat - har jagah ki zindagi alag!"
   },
   {
+   "type": "h2",
+   "text": "1. Bhoomi-aakar (landforms) kya hote hain?",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Dharti ki satah par tarah-tarah ke aakaar hote hain - oonche pahad, samtal maidan, pathri paathar ke oonche bhaag (plateau) aur registan. Inhe bhoomi-aakar (landforms) kehte hain. Ye kaise bante hain? Saalon tak nadiyon ka bahav, hawa, baarish, barf aur zameen ke andar ki hiljul inhe banati hai.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Har bhoomi-aakar par jeevan ka tarika alag hota hai - kaisi kheti hogi, kya kapde pehne jaayenge, kaunse pashu palenge aur kaise ghar banenge. Isliye kehte hain: bhoomi ka aakaar, logon ka jeevan banata hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Bhoomi-aakar",
+    "Pehchaan",
+    "Jeevan ka tarika"
+   ],
+   "rows": [
+    [
+     "Pahad (mountain)",
+     "bahut ooncha, thanda, tez dhalan",
+     "step kheti, bakri-yak palna, phal, tourist"
+    ],
+    [
+     "Maidan (plain)",
+     "samtal aur upjaau zameen",
+     "fasal kheti, bade sheher, sadak-rail"
+    ],
+    [
+     "Pathar (plateau)",
+     "ooncha par samtal upari bhaag",
+     "khanan, ganna-chana, charagah"
+    ],
+    [
+     "Registan (desert)",
+     "sookha, ret, kam barish",
+     "oont palna, date (khajoor), pathar-ghar"
+    ],
+    [
+     "Kinara (coast)",
+     "samundar ke paas",
+     "machhli pakadna, jahaz, bandargah"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Pahadi jeevan (mountain life)",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Pahadon me zameen tez dhalti hai, isliye kheti seedhi nahi hoti - log kinare-kinare seedhiyan jaisi (step) kheti karte hain. Ye \"tarrace kheti\" kehlati hai. Chai, seb, daal aur masale wahan achhe hote hain.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Bakri, yak, bhed aur kutta pahadon ke zaroori saathi hain - ye garm kapde (jaise pashmina oon) aur bhojan dete hain. Pahadi ghar pathar aur lakdi se bante hain - tez hawa aur thand se bachne ke liye.",
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Maidan, pathar aur registan",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Maidan sabse upjaau hote hain kyunki nadiyan wahan paani aur nayi mitti laati hain. Isliye duniya ke bahut se bade sheher aur khet maidan me hain (jaise Ganga ka maidan).",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Pathar par saree, kaali mitti aur khaniz (minerals) milte hain. Registan me paani kum hota hai, isliye log khajoor (date palm) aur oonton par nirbhar rehte hain; ghar pathar ke ya mitti ke bante hain taaki thand me garam aur garmi me thanda rahen.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Pahadi aur maidan ke jeevan me teen farak likho.",
+     ""
+    ],
+    [
+     "(1) Kheti: pahad me step kheti, maidan me khuli kheti.",
+     ""
+    ],
+    [
+     "(2) Zameen: pahad me tez dhalan, maidan me samtal.",
+     ""
+    ],
+    [
+     "(3) Pashu aur fasal: pahad me yak-bakri aur seb-chai, maidan me gaye-bhains aur gehun-dhan.",
+     ""
+    ],
+    [
+     "(4) Ant me likho: bhoomi-aakar hi jeevan ka tarika banata hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: ye samajhna ki sab pahad ek jaise hote hain ya sab maidanon me paani hota hai. Har bhoomi-aakar me sthaan ke hisaab se alagata hoti hai - isliye yaad rakhne ke liye udaharan ke saath likho."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: \"plateau\" ko pathar (pathaar) kehte hain - ye ek ucha samtal bhoomi hota hai, isliye wo pahad se alag hai. Registan me pahad bhi ho sakte hain, par barish bahut kam hoti hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Pahadon me kheti kaunsa tarika hota hai?   (Uttar: Step kheti (terrace farming).)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Registan me log/kisan kya ugate hain?   (Uttar: Khajoor (dates) aur kuch sookhe anaj (jaise jowar), jahan paani mile.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Ek pahadi din",
+   "text": "Socho tum ek pahadi gaon me rehte ho. Apna ek din likho - subah se raat tak kya karoge, kya khaoge, kaise school jaaoge. Phir likho: maidan wale gaon se kya-kya alag hoga.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Dharti ki satah par alag-alag bhoomi-aakar (landforms) hote hain: pahad, pallela (plateau), maidan (plain), marusthal (desert), tat (coast) aur ghati (valley).",
+    "Pahad unchale aur thande hote hain; wahan step kheti, pashupalan aur phal-bagiche hote hain.",
+    "Maidan samtal aur upjaau hote hain - isliye wahan zyada log rehte hain aur kheti hoti hai.",
+    "Marusthal me baal (sand) aur kam paani hota hai; wahan oont, cactus aur khaajur jaise jeev hain.",
+    "Samudra-tat par machhli-pakad, bandargah aur namak banaana hota hai."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -35,14 +203,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Dharti ki satah par alag-alag bhoomi-aakar (landforms) hote hain: pahad, pallela (plateau), maidan (plain), marusthal (desert), tat (coast) aur ghati (valley)."
-  },
-  {
-   "type": "p",
-   "text": "Pahad unchale aur thande hote hain; wahan step kheti, pashupalan aur phal-bagiche hote hain."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -57,18 +217,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Maidan samtal aur upjaau hote hain - isliye wahan zyada log rehte hain aur kheti hoti hai."
-  },
-  {
-   "type": "p",
-   "text": "Marusthal me baal (sand) aur kam paani hota hai; wahan oont, cactus aur khaajur jaise jeev hain."
-  },
-  {
-   "type": "p",
-   "text": "Samudra-tat par machhli-pakad, bandargah aur namak banaana hota hai."
   },
   {
    "type": "table",
@@ -190,6 +338,68 @@
        "a": "Apne shabdon me likho: Dharti ki satah par alag-alag bhoomi-aakar (landforms) hote hain: pahad, pallela (plateau), maidan (plain), marusthal (desert), tat (coast) aur ghati (valley). Pahad unchale aur thande hote hain; wahan step kheti, pashupalan aur phal-bagiche hote hain."
       }
      ]
+    },
+    {
+     "name": "Aage ke prashn (jawab ke saath)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Bhoomi-aakar kya hote hain?",
+       "a": "Dharti ki satah ke alag-alag aakaar - pahad, maidan, pathar, registan."
+      },
+      {
+       "q": "Pahadi log ghar kaise banate hain?",
+       "a": "Pathar aur lakdi se, taaki thand aur tez hawa se bachav ho."
+      },
+      {
+       "q": "Maidan upjaau kyun hote hain?",
+       "a": "Nadiyan paani aur nayi mitti laati hain, jisse fasal achhi hoti hai."
+      },
+      {
+       "q": "Plateau par kya paya jaata hai?",
+       "a": "Khaniz (minerals) jaise koyla, loha; charagah aur kuch fasal."
+      },
+      {
+       "q": "Registan ke log oont kyun paalte hain?",
+       "a": "Oont kam paani me bhi door tak safar kar sakta hai."
+      },
+      {
+       "q": "Bhoomi-aakar jeevan ko kaise badalta hai?",
+       "a": "Fasal, kapde, ghar, kaam aur bhojan - sab usi ke hisaab se hota hai."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas: bhoomi aur hum",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Pahad, maidan, pathar aur registan ka ek-ek udaharan likho.",
+       "a": "Himalaya (pahad), Ganga ka maidan, Deccan pathar, Thar registan."
+      },
+      {
+       "q": "Step kheti ka ek fayda likho.",
+       "a": "Tez dhalan par bhi mitti bahti nahi aur paani rukta hai."
+      },
+      {
+       "q": "Plateau ko \"pahad\" kyun nahi keh sakte?",
+       "a": "Kyunki uska upari bhaag samtal hota hai, teekha nahi."
+      },
+      {
+       "q": "Thar registan kin rajyon me phaila hai?",
+       "a": "Rajasthan aur Gujarat ke kuch hisson me."
+      },
+      {
+       "q": "Samudra-tat par kaun-kaun se kaam hote hain?",
+       "a": "Machhli pakadna, jahaz chalana, bandargah aur vyapaar."
+      },
+      {
+       "q": "Ek line me likho: parvat hamare liye kyun zaroori hain?",
+       "a": "Nadiyon ka janm-sthaan, mausam ka niyantrak aur virasat - isliye zaroori hain."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -199,5 +409,14 @@
    "title": "Yaad rakho",
    "text": "Bhoomi ka aakar batata hai ki wahan zindagi kaisi hogi."
   }
- ]
+ ],
+ "deep_points": [
+  "Dharti ki satah par alag-alag bhoomi-aakar (landforms) hote hain: pahad, pallela (plateau), maidan (plain), marusthal (desert), tat (coast) aur ghati (valley).",
+  "Pahad unchale aur thande hote hain; wahan step kheti, pashupalan aur phal-bagiche hote hain.",
+  "Maidan samtal aur upjaau hote hain - isliye wahan zyada log rehte hain aur kheti hoti hai.",
+  "Marusthal me baal (sand) aur kam paani hota hai; wahan oont, cactus aur khaajur jaise jeev hain.",
+  "Samudra-tat par machhli-pakad, bandargah aur namak banaana hota hai."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

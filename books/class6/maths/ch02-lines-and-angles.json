@@ -35,8 +35,186 @@
    "text": "Lakeerein aur kone - geometry ki pehli seedhi!"
   },
   {
+   "type": "h2",
+   "text": "1. Bindu, rekha, rekha-khand aur kiran",
+   "deep": true
+  },
+  {
    "type": "p",
-   "text": "Do binduon ko milane wali seedhi lakeer \"line segment\" kehlati hai. Ek bindu se nikalne wali lakeer \"ray\" hoti hai."
+   "text": "Bindu (point) ki koi lambai, chaudai ya motai nahi hoti - ye sirf ek jagah ka nishaan hai. Rekha (line) dono taraf be-intiha badhti hai (aakhir nahi hota). Rekha-khand (line segment) ke dono sira tay hote hain - jaise scale se khinchi hui 5 cm ki rekha. Kiran (ray) ek sira se shuru hoti hai aur doosri taraf be-intiha jaati hai - jaise sooraj se nikalne wali roshni.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Do rekhaayein ek bindu par milti hain to unhe katt-ti (intersecting) rekhaayein kehte hain. Agar do rekhaayein khinchne par bhi kabhi na milein, to wo samantar (parallel) hoti hain - jaise railway line ke dono patte. Jab do rekhaayein 90 degree par milein, to wo lambvat (perpendicular) hoti hain - jaise farsh aur deewar.",
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Kon (angle): do kiranon ka mel",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Jab ek hi bindu se do kiranayein nikalti hain, to unke beech bana jhaaj (opening) kon kehlata hai. Jis bindu par kiranayein milti hain use shirsh (vertex) aur dono kiranon ko kon ki bhujaayein (arms) kehte hain. Kon ko degree (degree) me naapte hain; ek poora chakkar 360 degree ka hota hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kon ka naam",
+    "Naap",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Shunya kon",
+     "0 degree",
+     "Do kiranayein ek hi disha me"
+    ],
+    [
+     "Nyoon (acute)",
+     "0 se 90 degree ke beech",
+     "30, 45, 60 degree"
+    ],
+    [
+     "Samkon (right)",
+     "Theek 90 degree",
+     "Kitab ka kona, deewar-farsh"
+    ],
+    [
+     "Adhikt (obtuse)",
+     "90 se 180 degree ke beech",
+     "120 degree"
+    ],
+    [
+     "Ritu (straight)",
+     "Theek 180 degree",
+     "Ek seedhi rekha"
+    ],
+    [
+     "Sampoorn (reflex)",
+     "180 se 360 degree ke beech",
+     "Ghoomte pankhe ka kon"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Kon naapna: protractor ke saath",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Protractor ek adhachandra (semicircle) hota hai jisme 0 se 180 tak nishaan hote hain. Kon naapne ke kadam: (1) protractor ka beech ka nishaan kon ke shirsh par rakho, (2) protractor ka 0 nishaan kon ki ek bhuja par rakho, (3) doosri bhuja jis nishaan par pade, wahi kon ka maap hai. Dhyan: protractor me do scale hote hain (andar aur bahar) - jo scale 0 se shuru hui ho, wahi padho.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Kabhi-kabhi kon ka maap diya hota hai aur doosra kon nikalna hota hai. Do niyam yaad rakho: (1) ek seedhi rekha par saare kone mil kar 180 degree banate hain - isliye agar ek kon 65 degree hai to doosra 180 - 65 = 115 degree hoga; (2) ek bindu ke chaaron taraf saare kone 360 degree ke hote hain.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Ek seedhi rekha par do kone hain - ek 47 degree ka hai. Doosra kitna hoga?",
+     ""
+    ],
+    [
+     "(1) Seedhi rekha = 180 degree.",
+     ""
+    ],
+    [
+     "(2) Doosra kon = 180 - 47 = 133 degree.",
+     ""
+    ],
+    [
+     "(3) Jaanch: 47 + 133 = 180 - sahi hai.",
+     ""
+    ],
+    [
+     "(4) Dekho 133 degree 90 se bada hai, isliye wo adhikt kon hai - yeh nazar se bhi theek lagta hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "4. Ghadi aur ghoom ke kon",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Ghadi ki sui ek chakkar me 360 degree ghoomti hai, aur ek chakkar 12 ghante ka hota hai. Isliye har ghante me ghante ki sui 360/12 = 30 degree chalti hai. 3 baje par minute wali sui 12 par aur ghante wali 3 par hoti hai - dono ke beech 3 x 30 = 90 degree ka kon hota hai.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Ghoomna bhi kon se naapte hain: 1/4 ghoom = 90 degree, 1/2 ghoom = 180 degree, 3/4 ghoom = 270 degree, poora ghoom = 360 degree. Tumne jo \"left turn\" liya, wo bhi 90 degree ka kon tha!",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Protractor par sabse aam galti: 0 nishaan ko bhool kar ulta scale padhna. Agar kon 60 degree ka hai aur tum 120 padh lo, to jawaab galat. Isliye pehle dekho ki kon chhota hai (90 se kam) ya bada - phir scale chuno."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Kon ki bhujaayein lambi ya chhoti karne se kon ka maap nahi badalta - kon sirf jhaaj (opening) par nirbhar karta hai, bhujaon ki lambai par nahi."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "180 degree ke kon ko kya kehte hain?   (Uttar: Ritu kon (straight angle) - ye ek seedhi rekha jaisa dikhta hai.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "2 baje ghadi ke dono suiyon ke beech ka kon kitna hai?   (Uttar: 60 degree - kyunki 2 x 30 = 60.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Apne naam ke kone naapo",
+   "text": "Apne naam ke pehle akshar ko moti rekha me likho. Uske har kone ko protractor se naapo aur likho ki kaun sa nyoon, kaun samkon aur kaun adhikt hai. Apne dost ke naam se mila kar dekho - kiske naam me sabse zyada samkon hain?",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Do binduon ko milane wali seedhi lakeer \"line segment\" kehlati hai. Ek bindu se nikalne wali lakeer \"ray\" hoti hai.",
+    "Jab do ray ek bindu par milti hain to kona (angle) banta hai. Kone ko degree me naapte hain.",
+    "Right angle = 90°, straight angle = 180°, pura chakkar = 360°.",
+    "90° se chhota kona acute, 90° se bada obtuse aur 180° se bada reflex kehlata hai."
+   ],
+   "deep": true
   },
   {
    "type": "qbox",
@@ -49,18 +227,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Jab do ray ek bindu par milti hain to kona (angle) banta hai. Kone ko degree me naapte hain."
-  },
-  {
-   "type": "p",
-   "text": "Right angle = 90°, straight angle = 180°, pura chakkar = 360°."
-  },
-  {
-   "type": "p",
-   "text": "90° se chhota kona acute, 90° se bada obtuse aur 180° se bada reflex kehlata hai."
   },
   {
    "type": "diagram",
@@ -182,6 +348,64 @@
        "a": "Right ka arth: 90°."
       }
      ]
+    },
+    {
+     "name": "Aage ke prashn (jawab ke saath)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Rekha aur rekha-khand me kya farak hai?",
+       "a": "Rekha dono taraf be-intiha jaati hai; rekha-khand ke dono sira tay hote hain."
+      },
+      {
+       "q": "Theek 90 degree ka kon kya kehlata hai?",
+       "a": "Samkon (right angle) - kitab ke kone jaise."
+      },
+      {
+       "q": "Ek kon 110 degree hai - wo kaunsa kon hai?",
+       "a": "Adhikt (obtuse) kon, kyunki 90 se bada aur 180 se chhota hai."
+      },
+      {
+       "q": "Seedhi rekha par teen kone 40, 60 aur x hain. x nikalo.",
+       "a": "x = 180 - (40 + 60) = 80 degree."
+      },
+      {
+       "q": "Samantar aur lambvat rekha ka ek-ek udaharan do.",
+       "a": "Samantar: railway line ke patte; Lambvat: farsh aur deewar."
+      },
+      {
+       "q": "Protoctor se kon naapne ka pehla kadam kya hai?",
+       "a": "Protractor ka beech ka nishaan kon ke shirsh (vertex) par rakhna."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas: kon aur ghoom",
+     "type": "extra",
+     "items": [
+      {
+       "q": "90 degree ka kon kitne hisson me 45 degree banega?",
+       "a": "Do hisson me (90/45 = 2)."
+      },
+      {
+       "q": "Ek adhikt kon ka maap 90 se 180 ke beech hota hai - ek udaharan likho.",
+       "a": "120 degree, 150 degree jaise koi bhi."
+      },
+      {
+       "q": "3/4 ghoom kitne degree ka hota hai?",
+       "a": "270 degree (3 x 90)."
+      },
+      {
+       "q": "Agar ek kon 15 degree hai to uska sampoorn (reflex) kon kitna hoga?",
+       "a": "360 - 15 = 345 degree."
+      },
+      {
+       "q": "Ghante ki sui 4 ghante me kitne degree ghoomti hai?",
+       "a": "4 x 30 = 120 degree."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -191,5 +415,13 @@
    "title": "Yaad rakho",
    "text": "Kone naapne ke liye protractor ya apna \"angle tester\" kaam aata hai."
   }
- ]
+ ],
+ "deep_points": [
+  "Do binduon ko milane wali seedhi lakeer \"line segment\" kehlati hai. Ek bindu se nikalne wali lakeer \"ray\" hoti hai.",
+  "Jab do ray ek bindu par milti hain to kona (angle) banta hai. Kone ko degree me naapte hain.",
+  "Right angle = 90°, straight angle = 180°, pura chakkar = 360°.",
+  "90° se chhota kona acute, 90° se bada obtuse aur 180° se bada reflex kehlata hai."
+ ],
+ "deepened": true,
+ "deep_prefix": 2
 }

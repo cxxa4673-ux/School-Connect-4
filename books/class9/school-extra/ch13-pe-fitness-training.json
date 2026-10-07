@@ -15,24 +15,170 @@
    "text": "Physical Education: Fitness and Training (Health & PE) - padho, samjho, karo."
   },
   {
-   "type": "p",
-   "text": "Fitness ke component - strength, endurance, flexibility, speed, coordination."
+   "type": "h2",
+   "text": "1. Fitness ke paanch component",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Training principle - overload, progression, recovery."
+   "text": "Fitness sirf \"dubla ya mota\" hone ka naam nahi hai. Iske paanch mukhya component hote hain: shakti (strength - kuch uthaana, dhakka dena), sahan-shakti (endurance - der tak daudna), loch (flexibility - ang ka mudna), gati (speed - tezi se daudna) aur tala-mel (coordination/balance - haath-pair ka saath). Ek accha khiladi inme se kaiya mein aage hota hai: kushti wale ki strength, khiladi ki speed aur yog karne wale ki flexibility.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Component",
+    "Matlab",
+    "Test",
+    "Sudhaar"
+   ],
+   "rows": [
+    [
+     "Strength",
+     "Shakti",
+     "Push-up, sit-up",
+     "Bodyweight abhyas, danda-baithak"
+    ],
+    [
+     "Endurance",
+     "Der tak tikna",
+     "800 m daud, 12 min run",
+     "Roz daud, cycling"
+    ],
+    [
+     "Flexibility",
+     "Loch",
+     "Sit and reach",
+     "Yog, stretching"
+    ],
+    [
+     "Speed",
+     "Gati",
+     "50 m sprint",
+     "Sprint, ladder drill"
+    ],
+    [
+     "Coordination",
+     "Tala-mel",
+     "Shuttle run",
+     "Zig-zag, ball drill"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Training ke niyam - overload, progression, recovery",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Roz warm-up aur cool-down."
+   "text": "Sharir aaram se zyada kaam karta hai to thoda mazboot hota hai - isi ko overload kehte hain. Lekin ek dam bhaari bojh uthana galti hai: har hafte thoda-thoda badhao, yeh progression hai. Aur sabse zaroori - recovery: abhyas ke baad sharir train hota hai, aur usko 24-48 ghante chahiye. Bina aaram ke sirf thakavat badhti hai, taakat nahi.",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Heart rate aur BMI ka basic idea."
+   "text": "Har training session ke teen hisse hote hain: warm-up (5-10 minute - halki daud aur stretching, jisse ang ke liye garam aur chot ka khatra kam), mukhya abhyas, aur cool-down (halki daud aur stretching, jisse dil ki dhadkan dheere hoti hai aur dard kam hota hai). Warm-up chhodna sportsperson me sabse badi galti hai.",
+   "deep": true
   },
   {
-   "type": "p",
-   "text": "Aahar, neend aur vyayam ka santulan."
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Ek student 100 metre 15 second me daudta hai, aur 3 mahine me 13.5 second karna chahta hai. Plan banao.",
+     ""
+    ],
+    [
+     "(1) Lakshya SMART banao: 90 din, 6 din abhyas, 50 metre sprint ka samay.",
+     ""
+    ],
+    [
+     "(2) Hafte 1-2: roz warm-up, 5 x 50 m sprint, beech me poora aaram - speed ke liye aaram zaroori hai.",
+     ""
+    ],
+    [
+     "(3) Hafte 3-6: 6 x 50 m, aur ek din bodyweight strength (squat, lunges, push-up).",
+     ""
+    ],
+    [
+     "(4) Hafte 7-10: 3 x 100 m time naapo.",
+     ""
+    ],
+    [
+     "(5) Har hafte ek din poora aaram (recovery day) - bina uske speed nahi badhta.",
+     ""
+    ],
+    [
+     "(6) Khaana: protein (dal, andaa, chana) + energy ke liye complex carb (roti, oats), 8-10 glass paani, 8 ghante neend.",
+     ""
+    ],
+    [
+     "(7) Aakhir me - har 2 hafte par record likho, khud dekho ki badlav aaraha hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: bina warm-up seedha sprint ya bhaari vajan - muscle khinch jaati hai. Doosri galti: roz ek hi abhyas karna aur aaram na dena - thakavat badhti hai, performance girta hai. Teesri galti: sirf protein powder par bharosa; poora khaana (anaj, dal, sabzi, doodh) hi asli fuel hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: BMI = vajan (kg) / [lambaai (m)]^2. Aaram ki dhadkan (resting pulse) acchi fitness ka nishaan hai: jitna kam, utna achha. Aur teesra niyam - warm-up, abhyas, cool-down, teenon zaroori."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Flexibility naapne ka ek test?   (Uttar: Sit and reach.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Overload aur progression me farak bataao.   (Uttar: Overload = thoda zyada kaam dena; progression = dheere-dheere badhaana.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Mera fitness card",
+   "text": "Apna BMI nikalo, 5 component me se kisi do ka test karo (sprint ka samay, push-up ginti, sit and reach), aur 4 hafte ka sudhaar plan likho.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Fitness ke component - strength, endurance, flexibility, speed, coordination.",
+    "Training principle - overload, progression, recovery.",
+    "Roz warm-up aur cool-down.",
+    "Heart rate aur BMI ka basic idea.",
+    "Aahar, neend aur vyayam ka santulan."
+   ],
+   "deep": true
   },
   {
    "type": "table",
@@ -223,6 +369,45 @@
        "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
       }
      ]
+    },
+    {
+     "name": "Abhyas (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Fitness ke paanch component likho.",
+       "a": "Strength, endurance, flexibility, speed, coordination."
+      },
+      {
+       "q": "Warm-up aur cool-down me farak batao.",
+       "a": "Warm-up pehle (ang garam, chot se bachav); cool-down baad me (dil aur muscle shaant)."
+      },
+      {
+       "q": "Overload ka matlab kya hai?",
+       "a": "Sharir ki aadat se thoda zyada kaam - isse sudhaar aata hai."
+      },
+      {
+       "q": "Recovery kyun zaroori hai?",
+       "a": "Abhyas ke baad hi sharir mazboot hota hai - 24-48 ghante aaram chahiye."
+      },
+      {
+       "q": "BMI ka formula likho.",
+       "a": "Vajan (kg) / lambaai (m) x lambaai (m)."
+      },
+      {
+       "q": "Endurance badhane ka ek tarika?",
+       "a": "Roz 12 minute ki halki daud ya cycling."
+      },
+      {
+       "q": "Training me protein ka kaam kya hai?",
+       "a": "Muscle ki marammat aur growth - dal, andaa, doodh, chana."
+      },
+      {
+       "q": "Sprint me aaram kyun zaroori hai?",
+       "a": "Gati ke liye muscle ko har run ke beech poora aaram chahiye."
+      }
+     ],
+     "deep": true
     }
    ],
    "tag": "board-enriched"
@@ -233,5 +418,14 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
   }
- ]
+ ],
+ "deep_points": [
+  "Fitness ke component - strength, endurance, flexibility, speed, coordination.",
+  "Training principle - overload, progression, recovery.",
+  "Roz warm-up aur cool-down.",
+  "Heart rate aur BMI ka basic idea.",
+  "Aahar, neend aur vyayam ka santulan."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

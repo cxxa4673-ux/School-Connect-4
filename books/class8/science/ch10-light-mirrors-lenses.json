@@ -15,6 +15,204 @@
    "text": "Parchhai se aage - mirror aur lens ka kamaal!"
   },
   {
+   "type": "h2",
+   "text": "1. Roshni ka safar - reflection",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Roshni seedhi line me chalti hai; kisi chamakdar satah se takra kar palat jaati hai - ise reflection (paravartan) kehte hain. Reflection ke do niyam: (1) aapatti kone (i) = paravartan kone (r); (2) aapatti kiran, paravartit kiran aur normal (lambvat rekha) - teenon ek hi tal (plane) me hote hain. Isi niyam se darpan kaam karte hain. Samtal darpan (plane mirror) me pratibimb seedha, barabar aakaar ka hota hai, par bayen-dahine palti hoti hai - isliye ambulance me ulta likha hota hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Darpan",
+    "Aakaar",
+    "Pratibimb",
+    "Upyog"
+   ],
+   "rows": [
+    [
+     "Samtal (plane)",
+     "Samtal",
+     "Seedha, barabar, virtual",
+     "Ghar, ambulance"
+    ],
+    [
+     "Avatal (concave)",
+     "Andar dhansa",
+     "Aakaar badal sakta - bada/chhota",
+     "Dentist, daadi/head light, telescope"
+    ],
+    [
+     "Uttal (convex)",
+     "Bahar ubha",
+     "Chhota, seedha, chaura",
+     "Gaadi ka rear-view, dukaan ka security mirror"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Gol darpan ka fokus aur upyog",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Gol darpan (spherical mirror) me \"fokus\" (focus) ek khaas bindu hota hai jahan door ki kiranen milti hain. Avatal darpan ke paas rakh kar dekho to cheez bada dikhti hai - isliye dentist aur make-up me use hota hai; door ki cheez ko chhota-ulta dikhata hai. Uttal darpan hamesha chhota-seedha dikhata hai par bada ilaaka dikhata hai - isliye gaadi ke rear-view aur dukaan ki chhat (security) me lagta hai. Isse \"blind spot\" (beech ka andha hissa) bhi kam hota hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Gol darpan",
+    "Pratibimb",
+    "Fayda"
+   ],
+   "rows": [
+    [
+     "Avatal",
+     "Paas me bada, khada; door me chhota, ula",
+     "Bada dekhta hai - make-up/dentist"
+    ],
+    [
+     "Uttal",
+     "Har haal me chhota, khada",
+     "Chaura ilaaka dikhta hai - rear-view"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Lense (lens) - roshni ka modna",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Lens ek paardarshi (transparent) saancha hai jo roshni ko modta (refract) hai. Do mukhya lens: uttal lens (convex - beech me mota) kiranon ko milata hai - isse door ki cheez ka ul to bada pratibimb banta hai; yahi aankh, chapen aur microskop me kaam aata hai. Avatal lens (concave - beech me patla) kiranon ko failata hai - isse chhota, seedha pratibimb banta hai; chashma aur doorbeen me use hota hai. Aankh bhi ek lens ka kam karti hai - retina par pratibimb banta hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Lens",
+    "Beech me",
+    "Kiranon ka kya",
+    "Upyog"
+   ],
+   "rows": [
+    [
+     "Uttal (convex)",
+     "Mota",
+     "Milati hain",
+     "Microskop, chapen, aankh"
+    ],
+    [
+     "Avatal (concave)",
+     "Patla",
+     "Failti hain",
+     "Chashma (nearsighted), doorbeen"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Gaadi ke rear-view mirror kaisa lagta hai aur kyun?",
+     ""
+    ],
+    [
+     "(1) Rear-view ke liye uttal (convex) darpan lagta hai.",
+     ""
+    ],
+    [
+     "(2) Uttal darpan chhota-seedha pratibimb banata hai.",
+     ""
+    ],
+    [
+     "(3) Chhota hone se bada ilaaka frame me aa jaata hai - peeche ka pura raasta dikhta hai.",
+     ""
+    ],
+    [
+     "(4) Isliye peechhe ki gaadiyan door lagti hain, par dikhti zyada hain - savdhani likhi jaati hai.",
+     ""
+    ],
+    [
+     "(5) Aakhir me likho: usme \"objects are closer than they appear\" likha hota hai - doori andaza kam lagna chahiye.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: surya-grahan (eclipse) ya suraj ko seedha darpan/lens se dekhna. Uttar (magnify) karke aankh ko jala sakta hai - kagaz par pratibimb banao, aankh par nahi."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: door ki cheez se aane wali kiranen samaanantar (parallel) hoti hain. Avatal darpan unhe fokus par milata hai, uttal darpan unhe khaanesh failata dikhata hai. Periscope do samtal darpan se banta hai - deewar ke peeche dekhne ke liye."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Reflection ke do niyam likho.   (Uttar: i = r; aapatti kiran, paravartit kiran aur normal ek hi tal me.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Uttal lens kiranon ka kya karta hai?   (Uttar: Milata hai (converge) - door ki cheez ka bada ulta pratibimb.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Chamach ke darpan",
+   "text": "Ek sada chamach lo - andar wali taraf (avatal) aur bahar wali taraf (uttal) me apna chehra dekho. Dono me kya antar dikhta hai? Likho.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Prakash seedhi line me chalta hai; kisi cheez se takra kar palat jaata hai - reflection.",
+    "Reflection ke 2 niyam: aapattan kone (i) = paravartan kone (r); aapatti kiran, paravartit kiran aur normal ek hi tal me hote hain.",
+    "Samtal darpan (plane mirror): seedha pratibimb, barabar aakar, par bayen-dahine palat jaate hain.",
+    "Gol darpan: avatal (concave) andar dhansa - aakar bada dikhata hai (dentist ka mirror); uttal (convex) bahar ubhra - chhota par zyada jagah dikhata hai (gadi ka side mirror).",
+    "Lens: avatal lens (convex) prakashein ek jagah jama karta hai - aag lagane wala lens; avatal (concave) phailaata hai.",
+    "Prakash paani me tede (refraction) - isliye paani me pada sikka upar uthta dikhta hai.",
+    "Aankh: lens ki tarah kaam karti hai; myopia (door nahi dikhta) aur hypermetropia (paas nahi dikhta) - chashme se theek."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -35,18 +233,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Prakash seedhi line me chalta hai; kisi cheez se takra kar palat jaata hai - reflection."
-  },
-  {
-   "type": "p",
-   "text": "Reflection ke 2 niyam: aapattan kone (i) = paravartan kone (r); aapatti kiran, paravartit kiran aur normal ek hi tal me hote hain."
-  },
-  {
-   "type": "p",
-   "text": "Samtal darpan (plane mirror): seedha pratibimb, barabar aakar, par bayen-dahine palat jaate hain."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -61,22 +247,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Gol darpan: avatal (concave) andar dhansa - aakar bada dikhata hai (dentist ka mirror); uttal (convex) bahar ubhra - chhota par zyada jagah dikhata hai (gadi ka side mirror)."
-  },
-  {
-   "type": "p",
-   "text": "Lens: avatal lens (convex) prakashein ek jagah jama karta hai - aag lagane wala lens; avatal (concave) phailaata hai."
-  },
-  {
-   "type": "p",
-   "text": "Prakash paani me tede (refraction) - isliye paani me pada sikka upar uthta dikhta hai."
-  },
-  {
-   "type": "p",
-   "text": "Aankh: lens ki tarah kaam karti hai; myopia (door nahi dikhta) aur hypermetropia (paas nahi dikhta) - chashme se theek."
   },
   {
    "type": "table",
@@ -199,6 +369,68 @@
        "a": "Aakar barabar, seedha, darpan ke peeche barabar doori par, bayen-dahina palta hua."
       }
      ]
+    },
+    {
+     "name": "Exercise (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Samtal darpan me pratibimb kaisa hota hai?",
+       "a": "Seedha, barabar aakaar, virtual; bayen-dahine palti."
+      },
+      {
+       "q": "Dentist kaun sa darpan use karta hai?",
+       "a": "Avatal - paas ki cheez bada dikhata hai."
+      },
+      {
+       "q": "Uttal darpan ka ek upyog likho.",
+       "a": "Gaadi ka rear-view mirror - chaura dikhata hai."
+      },
+      {
+       "q": "Convex lens kiranon ko kya karta hai?",
+       "a": "Milata hai - convergence."
+      },
+      {
+       "q": "Aankh kaunse tarah ka lens hai?",
+       "a": "Uttal (convex) jaisa - kiranen retina par milti hain."
+      },
+      {
+       "q": "Chashme me kaunsa lens kab lagta hai?",
+       "a": "Nearsighted - concave; farsighted - convex."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas",
+     "type": "extra",
+     "items": [
+      {
+       "q": "\"i = r\" ka matlab batao.",
+       "a": "Aapatti kone = paravartan kone."
+      },
+      {
+       "q": "Ambulance me ulta likha kyun hota hai?",
+       "a": "Gadi wale ke rear-view (samtal) me seedha padhne ke liye."
+      },
+      {
+       "q": "Lens aur darpan me ek antar likho.",
+       "a": "Darpan roshni palat-ta hai; lens roshni modta aur paar bhejta hai."
+      },
+      {
+       "q": "Periscope kaise kaam karta hai?",
+       "a": "Do samtal darpan 45 degree par - roshni do baar palat kar aankh tak."
+      },
+      {
+       "q": "Chashme ka lens aankh par kaam kaise karta hai?",
+       "a": "Roshni ko retina par theek jagah milata/failata hai."
+      },
+      {
+       "q": "Ek line: assi (image) real aur virtual me antar?",
+       "a": "Real - parde par ban jaye; virtual - parde par nahi banta."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -208,5 +440,16 @@
    "title": "Yaad rakho",
    "text": "Prakash seedhi chal kar mirror-lens par mudta hai."
   }
- ]
+ ],
+ "deep_points": [
+  "Prakash seedhi line me chalta hai; kisi cheez se takra kar palat jaata hai - reflection.",
+  "Reflection ke 2 niyam: aapattan kone (i) = paravartan kone (r); aapatti kiran, paravartit kiran aur normal ek hi tal me hote hain.",
+  "Samtal darpan (plane mirror): seedha pratibimb, barabar aakar, par bayen-dahine palat jaate hain.",
+  "Gol darpan: avatal (concave) andar dhansa - aakar bada dikhata hai (dentist ka mirror); uttal (convex) bahar ubhra - chhota par zyada jagah dikhata hai (gadi ka side mirror).",
+  "Lens: avatal lens (convex) prakashein ek jagah jama karta hai - aag lagane wala lens; avatal (concave) phailaata hai.",
+  "Prakash paani me tede (refraction) - isliye paani me pada sikka upar uthta dikhta hai.",
+  "Aankh: lens ki tarah kaam karti hai; myopia (door nahi dikhta) aur hypermetropia (paas nahi dikhta) - chashme se theek."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

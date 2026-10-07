@@ -15,24 +15,193 @@
    "text": "Word Processing: Advanced Features (Computer / IT) - padho, samjho, karo."
   },
   {
-   "type": "p",
-   "text": "Styles aur headings se document sundar banta hai."
+   "type": "h2",
+   "text": "1. Word processor ke buniyadi kaam",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Table insert karke data rakho."
+   "text": "Word processor (jaise MS Word / LibreOffice Writer) me hum patra, nibandh, project aur report likhte hain. Type karna, saaf-suthra dikhana (formatting), spelling jaanchna, print karna - yeh buniyadi kaam hain. Aage ke (advanced) features kaam ko tez aur professional banate hain - jaise styles, table of contents, mail merge aur track changes.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Feature",
+    "Kaam"
+   ],
+   "rows": [
+    [
+     "Font, size, colour",
+     "Akshar ka roop-swaroop badalna"
+    ],
+    [
+     "Bold / Italic / Underline",
+     "Khaas shabd ujagara"
+    ],
+    [
+     "Alignment",
+     "Left, centre, right, justify"
+    ],
+    [
+     "Bullets & numbering",
+     "List ko saaf dikhana"
+    ],
+    [
+     "Table",
+     "Data ko row-column me lagaana"
+    ],
+    [
+     "Spelling & Grammar",
+     "Galti pakadna-sudharna"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Advanced features",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Header aur footer har page par dikhte hain."
+   "text": "Jaise document lamba hota hai, kuchh kaam zaroori ho jaate hain: (1) Styles - heading ka fixed roop, taaki poori book ek jaisi lage. (2) Header/Footer - har page par naam aur page number. (3) Table of Contents - headings se apne aap suchi. (4) Mail Merge - ek hi patra kai logo ko, naam-apna address badal kar. (5) Track Changes - kisi ne kya badla, yeh dikhana. (6) Find & Replace - ek shabd ko sab jagah badalna.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Feature",
+    "Kahan kaam aata hai"
+   ],
+   "rows": [
+    [
+     "Styles",
+     "Lambi report/book ek jaisi dikhe"
+    ],
+    [
+     "Header/Footer",
+     "Har page par naam, page number, date"
+    ],
+    [
+     "Table of Contents",
+     "Report me chapter-page ki suchi"
+    ],
+    [
+     "Mail Merge",
+     "Ek hi invitation 100 logo ko"
+    ],
+    [
+     "Track Changes",
+     "Teacher/editor ke sudhaar dikhein"
+    ],
+    [
+     "Find & Replace",
+     "Galat spelling ya shabd ek saath badalna"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Achha document banane ke niyam",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Page setup se margin aur size set karo."
+   "text": "Achha document sirf sundar nahi, padhne me aasan hota hai. Heading aur body ke liye alag size rakho; ek page me 2-3 se zyada font style na ghusaao; paragraph ke beech thoda space chhodo; page margin theek rakho (1 inch); aur print se pehle \"Print Preview\" me dekho. Save karna mat bhoolo - naam chun kar (jaise \"project-final.docx\") aur Ctrl+S se.",
+   "deep": true
   },
   {
-   "type": "p",
-   "text": "Mail merge se ek hi patra kai logon ko."
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Mail Merge kaise karte hain? Kadam likho.",
+     ""
+    ],
+    [
+     "(1) Main document banao - jaise patra, jisme naam-address ki jagah khaali chhodo.",
+     ""
+    ],
+    [
+     "(2) Data source banao - Excel/Word me table: naam, address, city.",
+     ""
+    ],
+    [
+     "(3) Mailings menu me \"Start Mail Merge\" se main document aur data source jodo.",
+     ""
+    ],
+    [
+     "(4) Merge fields ko sahi jagah rakho (naam ki jagah <Name> field).",
+     ""
+    ],
+    [
+     "(5) \"Finish & Merge\" se poori file ek saath print ya save karo. Aakhir me likho: isliye mail merge se 100 patra 5 minute me taiyaar ho jaate hain.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: har line ko Enter/space se neeche khiskana. Formatting ke liye Enter ki jagah paragraph spacing aur styles use karo - warna sirf Word hi nahi, print bhi bigadta hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: Ctrl+B bold, Ctrl+I italic, Ctrl+U underline, Ctrl+S save, Ctrl+Z undo, Ctrl+Y redo, Ctrl+F find, Ctrl+P print. Ye shortcut kaam tez kar dete hain."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Mail Merge kis kaam aata hai?   (Uttar: Ek hi patra kai logo ke naam-address ke saath banane me.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Header aur Footer kya hote hain?   (Uttar: Page ke upar (header) aur neeche (footer) har page par dikhne wale hisse - naam, page number.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Apna project file",
+   "text": "Word me ek page ka \"Mera School\" project banao - heading, 2 paragraph, ek table, footer me page number. Phir usi file me Find & Replace se \"school\" ko \"vidyalaya\" karo.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Styles aur headings se document sundar banta hai.",
+    "Table insert karke data rakho.",
+    "Header aur footer har page par dikhte hain.",
+    "Page setup se margin aur size set karo.",
+    "Mail merge se ek hi patra kai logon ko."
+   ],
+   "deep": true
   },
   {
    "type": "table",
@@ -152,6 +321,68 @@
        "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
       }
      ]
+    },
+    {
+     "name": "Exercise (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Bold aur italic me antar likho.",
+       "a": "Bold = mota; Italic = tirchha - dono khaas dikhane ke liye."
+      },
+      {
+       "q": "Styles kyun use karte hain?",
+       "a": "Taaki poore document me heading/sabhi hisse ek jaise dikhein aur easy badle ja sakein."
+      },
+      {
+       "q": "Table of Contents apne aap kaise banta hai?",
+       "a": "Heading styles laga kar \"Table of Contents\" insert karne se."
+      },
+      {
+       "q": "Track Changes kya dikhata hai?",
+       "a": "Kisne kya joda, hataya ya badla - suggestion ke roop me."
+      },
+      {
+       "q": "Document save karne ka shortcut likho.",
+       "a": "Ctrl+S."
+      },
+      {
+       "q": "Print se pehle kya dekhna chahiye?",
+       "a": "Print Preview - page kaise chhapega."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Alignment ke chaar prakar likho.",
+       "a": "Left, centre, right, justify."
+      },
+      {
+       "q": "Bullets kab use karte hain?",
+       "a": "Jab points ki suchi ho to - padhne me aasan."
+      },
+      {
+       "q": "Find & Replace ka ek udaharan do.",
+       "a": "Poore page me \"2024\" ko \"2025\" badalna."
+      },
+      {
+       "q": "Header me kya-kya daal sakte hain?",
+       "a": "Naam, class, date, subject, page number."
+      },
+      {
+       "q": "Ek page me kitne font zyada?",
+       "a": "Zyada se zyada 2-3 - warna padhne me bhaari."
+      },
+      {
+       "q": "Ek line: mail merge ka faayda?",
+       "a": "Time bachta hai aur ek hi format me sau patra taiyaar."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -161,5 +392,14 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
   }
- ]
+ ],
+ "deep_points": [
+  "Styles aur headings se document sundar banta hai.",
+  "Table insert karke data rakho.",
+  "Header aur footer har page par dikhte hain.",
+  "Page setup se margin aur size set karo.",
+  "Mail merge se ek hi patra kai logon ko."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

@@ -11,6 +11,171 @@
  "chapterTitle": "Finding the Unknown",
  "blocks": [
   {
+   "type": "h2",
+   "text": "1. Samikaran kya hai?",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Samikaran (equation) ek taraju hai - dono taraf barabar. Jaise x + 5 = 12 ka matlab hai \"kuch number me 5 joro to 12 aata hai\". Is \"kuch\" ko x maana. Samikaran ka hal karne ka matlab hai x ki value nikaalna - taaki dono taraf barabar rahe.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Samikaran",
+    "Hal",
+    "Check"
+   ],
+   "rows": [
+    [
+     "x + 5 = 12",
+     "x = 7",
+     "7 + 5 = 12"
+    ],
+    [
+     "x - 3 = 8",
+     "x = 11",
+     "11 - 3 = 8"
+    ],
+    [
+     "3x = 21",
+     "x = 7",
+     "3 x 7 = 21"
+    ],
+    [
+     "x/2 = 6",
+     "x = 12",
+     "12/2 = 6"
+    ],
+    [
+     "2x - 3 = 9",
+     "x = 6",
+     "12 - 3 = 9"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Hal karne ka niyam - dono taraf barabar",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Samikaran me jo bhi karo, dono taraf karo. Jodne se chhutkara paane ke liye ghatav karo, guna se chhutkara ke liye bhaag karo - aur ulta bhi. Jaise 2x - 3 = 9: pehle +3 dono taraf: 2x = 12; phir /2 dono taraf: x = 6. Har kadam likho aur ant me check karo.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Ek aur misaal: 5x + 4 = 24. (1) -4 dono taraf: 5x = 20. (2) /5 dono taraf: x = 4. (3) Check: 5 x 4 + 4 = 24 - sahi. Yahi \"sandarbh ulatne\" ka tarika hai - pehle jod-ghatav, phir guna-bhaag.",
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Shabd se samikaran tak",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Sawaal ko padho aur x maan lo: \"Ek number ka 3 guna me 4 joro to 19 aata hai\" - x maan lo, samikaran: 3x + 4 = 19. Hal: 3x = 15, x = 5. Aise sawaal roz aate hain - umar, paisa, number ke khayaal. Isliye pehle samikaran banao, phir hal karo.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: \"Mere paas kuch rupye hain. Maa ne 50 rupye diye, ab 120 rupye hain. Pehle kitne the?\" - samikaran banao aur hal karo.",
+     ""
+    ],
+    [
+     "(1) Maan lo pehle x rupye the.",
+     ""
+    ],
+    [
+     "(2) Maa ne 50 diye: x + 50.",
+     ""
+    ],
+    [
+     "(3) Ab 120: x + 50 = 120.",
+     ""
+    ],
+    [
+     "(4) Dono taraf 50 ghato: x = 120 - 50.",
+     ""
+    ],
+    [
+     "(5) x = 70.",
+     ""
+    ],
+    [
+     "(6) Check: 70 + 50 = 120 - sahi. Ant me likho: jawab 70 rupye.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: sirf ek taraf jodna/ghatana - taaki taraju toot jaata hai. Aur ek galti: jawab ka check na karna. Har baar x ki value daal kar dekho - dono taraf barabar aaye to jawab sahi."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: samikaran ka \"=\" ka chinh barabari ka vaada hai. Isi liye \"2x = 10\" ka matlab hai 2x aur 10 barabar - x akela karne ke liye dono taraf 2 se bhaago."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "x + 9 = 15 - x?   (Uttar: 6.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "4x = 32 - x?   (Uttar: 8.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Apna samikaran banao",
+   "text": "Apni umar ko x maan kar teen samikaran banao - jaise \"x + 5 = 17\" (5 saal baad), \"2x = 24\" (do guna). Phir ek dost se hal karwao aur check karo.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Samikaran me barabar chinh (=) ke dono taraf barabar maan hota hai: x + 5 = 12.",
+    "Samikaran hal karte samay dono taraf ek hi sankriya karo - tabhi barabari bani rehti hai.",
+    "x + 5 = 12 -> x = 12 - 5 = 7. 3x = 21 -> x = 21 ÷ 3 = 7.",
+    "Shabd-samasya ko samikaran me badlo: \"ek sankhya me 4 jodne par 15 aata hai\" -> x + 4 = 15 -> x = 11."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -35,10 +200,6 @@
    "text": "Samikaran (equation) - chhupi hui sankhya dhoondhna!"
   },
   {
-   "type": "p",
-   "text": "Samikaran me barabar chinh (=) ke dono taraf barabar maan hota hai: x + 5 = 12."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -49,18 +210,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Samikaran hal karte samay dono taraf ek hi sankriya karo - tabhi barabari bani rehti hai."
-  },
-  {
-   "type": "p",
-   "text": "x + 5 = 12 -> x = 12 - 5 = 7. 3x = 21 -> x = 21 ÷ 3 = 7."
-  },
-  {
-   "type": "p",
-   "text": "Shabd-samasya ko samikaran me badlo: \"ek sankhya me 4 jodne par 15 aata hai\" -> x + 4 = 15 -> x = 11."
   },
   {
    "type": "table",
@@ -182,6 +331,68 @@
        "a": "x = 12 + 25 = 37 saal."
       }
      ]
+    },
+    {
+     "name": "Aage ke prashn (jawab ke saath)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Samikaran kya hai?",
+       "a": "Barabari ka vaada - dono taraf barabar, jisme anjaan number x hota hai."
+      },
+      {
+       "q": "x - 7 = 10 - x?",
+       "a": "17."
+      },
+      {
+       "q": "2x + 5 = 17 - x?",
+       "a": "6."
+      },
+      {
+       "q": "x/3 = 4 - x?",
+       "a": "12."
+      },
+      {
+       "q": "Dono taraf same kaam kyun karte hain?",
+       "a": "Taaki barabari bani rahe - warna samikaran toot jaata hai."
+      },
+      {
+       "q": "Hal ke baad kya karna?",
+       "a": "Check - x daal kar dono taraf barabar dekho."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas: shabd se samikaran",
+     "type": "extra",
+     "items": [
+      {
+       "q": "\"Number ka 5 guna 45 hai\" - samikaran?",
+       "a": "5x = 45, x = 9."
+      },
+      {
+       "q": "\"Number me 12 joro to 30\" - samikaran?",
+       "a": "x + 12 = 30, x = 18."
+      },
+      {
+       "q": "\"Aadha number 15 hai\" - x?",
+       "a": "x/2 = 15, x = 30."
+      },
+      {
+       "q": "\"3 guna se 6 kam 21 hai\" - x?",
+       "a": "3x - 6 = 21, x = 9."
+      },
+      {
+       "q": "Ek line likho: samikaran ka fayda?",
+       "a": "Anjaan cheez bhi hisaab se nikal aati hai."
+      },
+      {
+       "q": "Check ke bina galti kaise pakdein?",
+       "a": "Mushkil hai - isliye har hal ke baad check zaroor karo."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -191,5 +402,13 @@
    "title": "Yaad rakho",
    "text": "Dono taraf same kaam karo - samikaran santulan me rehta hai."
   }
- ]
+ ],
+ "deep_points": [
+  "Samikaran me barabar chinh (=) ke dono taraf barabar maan hota hai: x + 5 = 12.",
+  "Samikaran hal karte samay dono taraf ek hi sankriya karo - tabhi barabari bani rehti hai.",
+  "x + 5 = 12 -> x = 12 - 5 = 7. 3x = 21 -> x = 21 ÷ 3 = 7.",
+  "Shabd-samasya ko samikaran me badlo: \"ek sankhya me 4 jodne par 15 aata hai\" -> x + 4 = 15 -> x = 11."
+ ],
+ "deepened": true,
+ "deep_prefix": 0
 }

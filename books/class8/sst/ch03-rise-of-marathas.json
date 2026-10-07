@@ -15,6 +15,193 @@
    "text": "Shivaji Maharaj - himmat aur soojh-boojh ki kahani!"
   },
   {
+   "type": "h2",
+   "text": "1. Shivaji aur Maratha shakti",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "17ve sadi me Maharashtra me Maratha shakti ubhri - Shivaji Maharaj ne 1674 me Raigad me Chhatrapati ka rajyabhishek kiya. Unke paas chhoti par tez sena, pahadi kile aur ganimi yuddh (guerrilla) ki takneek thi - dushman se chhote-saamne na lad kar jhapatta maar kar bhaag jaana. Unka sapna tha \"Hindavi Swarajya\" - apne logon ka apna raj.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Pahlu",
+    "Shivaji ka kaam"
+   ],
+   "rows": [
+    [
+     "Sena",
+     "Chhota, tez, ghor-chadhi - pahad ke jaankaar"
+    ],
+    [
+     "Kile",
+     "Pahadi kile - Raigad, Rajgad, Pratapgad"
+    ],
+    [
+     "Takneek",
+     "Ganimi yuddh - jhapatta, ghera, talu"
+    ],
+    [
+     "Rajkaj",
+     "Asht-pradhan mandal - aath mantriyon ka darbar"
+    ],
+    [
+     "Niti",
+     "Dharma me sabko barabar, Marathi-lok bhasha ka rajkaj me istemal"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Asht-pradhan aur rajkaj",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Shivaji ke \"asht-pradhan\" (aath mantri) ek team jaisa tha: Peshwa (pradhan mantri), Amatya (vitta), Sachiv (patra-vyavahar), Senapati (sena), Sumant (videsh), Nyayadhish (nyay), Mantri (vyaktigat dekhlbh) aur Panditrao (dharmik vishay). Inke paas apne adhin aadesh nahi the - sab raja ke aadhin the. Isse faisle tez hote the aur har vibhaag ka kaam saaf tha.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Pad",
+    "Kaam"
+   ],
+   "rows": [
+    [
+     "Peshwa",
+     "Pradhan mantri - raj ka sanchalan"
+    ],
+    [
+     "Amatya",
+     "Khazana aur hisaab"
+    ],
+    [
+     "Sachiv",
+     "Patra-vyavahar"
+    ],
+    [
+     "Senapati",
+     "Sena ka netrutva"
+    ],
+    [
+     "Sumant",
+     "Videsh niti"
+    ],
+    [
+     "Nyayadhish",
+     "Nyay - faisle"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Maratha raj ka phailav aur virasat",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Shivaji ke baad Marathas ne Peshwa ke netritva me poore Bharat me apna prabhav badhaya - Dakshin, Malwa, Gujarat, Bengal tak. 18ve sadi me woh \"saamrajya\" ban gaye, par aapas ki ladai aur Angrej se takraav se kamzor pade - 1761 Panipat ki teesri ladai me bada jhatka laga. Phir bhi Marathas ki virasat rehti hai: swaraj ki soch, ganimi yuddh, lok-bhasha me rajkaj aur \"pahad ke kile\".",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Ganimi yuddh (guerrilla warfare) kya tha aur Shivaji ne ise kyun chuna?",
+     ""
+    ],
+    [
+     "(1) Ganimi yuddh me chhote sainya jhumke hamla karti hai, nuksan kar kar phir pahadi chhup jaati hai.",
+     ""
+    ],
+    [
+     "(2) Shivaji ke paas bade sainya ya bhari hathiyaar nahi the - Mughal sena bahut badi thi.",
+     ""
+    ],
+    [
+     "(3) Pahad-ghati ka ilaaka hone se chhote-sena ko faayda milta tha - dushman ke bhaari hathiyaar dheeme chalte.",
+     ""
+    ],
+    [
+     "(4) Isse Mughal sena thakti, pareshan hoti aur samarthan bigadta.",
+     ""
+    ],
+    [
+     "(5) Aakhir me likho: isliye ganimi yuddh \"kamzor ki samajhdari wali jeet\" thi.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: ganimi yuddh ko \"darpok\" samajhna. Uska matlab \"chhote sena se zyada asar\" hai - ayse sena ko \"shaktishali ke khilaf tarika\" kehte hain. Shivaji ne kile-te-hathiyaar bhi banaye, sena ko tayaari bhi di."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: Shivaji ki \"Agnani\" ka behtareen udaharan - Shah Jahan ke chhote putra Aurangzeb ke sena se jhagde, Afzal Khan jaisa bada sardar ko ganimi tarike se haraya. Unka rajyabhishek 1674 Raigad me hi \"Hindavi Swarajya\" ka elaan tha."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Shivaji ka rajyabhishek kab aur kahan?   (Uttar: 1674, Raigad me - Chhatrapati ban gaya.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Asht-pradhan me kitne mantri?   (Uttar: Aath - Peshwa, Amatya, Sachiv, Senapati, Sumant, Nyayadhish, Mantri, Panditrao.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Kile ka chitra",
+   "text": "Shivaji ke kisi ek kile ka chitra banao - pahad, deewar, dwar, pani ka jhak. Neeche likho: pahadi kila zyada mazboot kyun hota hai?",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "17ve sadi me Maharashtra me Maratha shakti ubhri - Shivaji Maharaj ne 1674 me Chhatrapati ka raajya sthapit kiya.",
+    "Shivaji ke paas chhota par tez sainya, pahadi kile aur ganimi yuddh (guerrilla) ki takneek thi.",
+    "Unke asht-pradhan (aath mantri) mandal me Peshwa, Amatya, Sachiv, Senapati shamil the.",
+    "Shivaji ki neetiyan: kisanon se insaaf, bhasha lok-bhasha (Marathi) me kaam, dharmik sahanubhuti.",
+    "Shivaji ke baad Peshwaon ka daur aaya - Bajirao I ne 1720 se 1740 tak Maratha shakti phailai.",
+    "Maratha raajya Gujarat, Malwa, Bundelkhand, Odisha tak phaila.",
+    "1761 me Panipat ke teesre yudh me Maratha haare, par unki rajkiya soch logon ke dil me rehti."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -35,18 +222,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "17ve sadi me Maharashtra me Maratha shakti ubhri - Shivaji Maharaj ne 1674 me Chhatrapati ka raajya sthapit kiya."
-  },
-  {
-   "type": "p",
-   "text": "Shivaji ke paas chhota par tez sainya, pahadi kile aur ganimi yuddh (guerrilla) ki takneek thi."
-  },
-  {
-   "type": "p",
-   "text": "Unke asht-pradhan (aath mantri) mandal me Peshwa, Amatya, Sachiv, Senapati shamil the."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -61,22 +236,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Shivaji ki neetiyan: kisanon se insaaf, bhasha lok-bhasha (Marathi) me kaam, dharmik sahanubhuti."
-  },
-  {
-   "type": "p",
-   "text": "Shivaji ke baad Peshwaon ka daur aaya - Bajirao I ne 1720 se 1740 tak Maratha shakti phailai."
-  },
-  {
-   "type": "p",
-   "text": "Maratha raajya Gujarat, Malwa, Bundelkhand, Odisha tak phaila."
-  },
-  {
-   "type": "p",
-   "text": "1761 me Panipat ke teesre yudh me Maratha haare, par unki rajkiya soch logon ke dil me rehti."
   },
   {
    "type": "table",
@@ -193,6 +352,68 @@
        "a": "Apne shabdon me likho: 17ve sadi me Maharashtra me Maratha shakti ubhri - Shivaji Maharaj ne 1674 me Chhatrapati ka raajya sthapit kiya. Shivaji ke paas chhota par tez sainya, pahadi kile aur ganimi yuddh (guerrilla) ki takneek thi."
       }
      ]
+    },
+    {
+     "name": "Exercise (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Hindavi Swarajya ka matlab?",
+       "a": "Apne logon ka apna raj - swadeshi rajya."
+      },
+      {
+       "q": "Maratha sena ki teen khaas baatein likho.",
+       "a": "Chhoti-tez sena, ganimi yuddh, pahadi kile."
+      },
+      {
+       "q": "Peshwa ka kaam kya tha?",
+       "a": "Pradhan mantri - raj ka sanchalan."
+      },
+      {
+       "q": "Shivaji ke baad Marathas ka prabhav kahan tak?",
+       "a": "Deccan se Malwa, Gujarat, Bengal tak."
+      },
+      {
+       "q": "1761 me kya hua?",
+       "a": "Panipat ki teesri ladai - Ahmad Shah Abdali se Marathas ko jhatka."
+      },
+      {
+       "q": "Marathas ki virasat ek line me?",
+       "a": "Swaraj ki soch, ganimi yuddh aur lok-bhasha me rajkaj."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ek kile ka naam likho.",
+       "a": "Raigad, Rajgad, Pratapgad (koi bhi)."
+      },
+      {
+       "q": "Sumant ka kaam?",
+       "a": "Videsh niti - doosre rajyon se rishte."
+      },
+      {
+       "q": "Shivaji ne rajkaj ki bhasha kya rakhi?",
+       "a": "Marathi - lok-bhasha."
+      },
+      {
+       "q": "Mughal sena bhaari thi to phir bhi Marathas kaise jite?",
+       "a": "Pahad-jaankari aur ganimi takneek se - jaldi hamla, jaldi wapsi."
+      },
+      {
+       "q": "Shivaji ke darbar me kisan-mazdoor ki kya sthiti?",
+       "a": "Raksha aur insaf - \"sabka raj\" ki soch."
+      },
+      {
+       "q": "Ek line: swaraj ka matlab?",
+       "a": "Apne desh ka raj apne logon ke haath - bahari ko nahi."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -202,5 +423,16 @@
    "title": "Yaad rakho",
    "text": "Chhota par sabal - himmat aur soojh-boojh se raajya banta hai."
   }
- ]
+ ],
+ "deep_points": [
+  "17ve sadi me Maharashtra me Maratha shakti ubhri - Shivaji Maharaj ne 1674 me Chhatrapati ka raajya sthapit kiya.",
+  "Shivaji ke paas chhota par tez sainya, pahadi kile aur ganimi yuddh (guerrilla) ki takneek thi.",
+  "Unke asht-pradhan (aath mantri) mandal me Peshwa, Amatya, Sachiv, Senapati shamil the.",
+  "Shivaji ki neetiyan: kisanon se insaaf, bhasha lok-bhasha (Marathi) me kaam, dharmik sahanubhuti.",
+  "Shivaji ke baad Peshwaon ka daur aaya - Bajirao I ne 1720 se 1740 tak Maratha shakti phailai.",
+  "Maratha raajya Gujarat, Malwa, Bundelkhand, Odisha tak phaila.",
+  "1761 me Panipat ke teesre yudh me Maratha haare, par unki rajkiya soch logon ke dil me rehti."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

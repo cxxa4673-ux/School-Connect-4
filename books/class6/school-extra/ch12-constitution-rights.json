@@ -15,24 +15,193 @@
    "text": "Our Constitution and Rights (GK) - padho, samjho, karo."
   },
   {
-   "type": "p",
-   "text": "Samvidhan (Constitution) desh ka sabse bada niyam hai."
+   "type": "h2",
+   "text": "1. Samvidhaan kya hai?",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "26 January 1950 ko lagu hua."
+   "text": "Samvidhaan desh ka sabse bada niyam-granth hai. Usme likha hota hai ki sarkaar kaise chalegi, kaun kya faisla lega, aur nagrikon ko kya adhikar milenge. Bharat ka samvidhaan duniya ka sabse lamba likhit samvidhaan hai.",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Dr. B.R. Ambedkar samvidhan ke shilpkar."
+   "text": "Ise 26 November 1949 ko apnaaya gaya aur 26 January 1950 se lagu hua. Isi liye 26 January ko Gantantra Diwas (Republic Day) manaate hain. Dr. B.R. Ambedkar samvidhaan samiti ke mukhya rachanakaar the.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Tareekh",
+    "Kya hua"
+   ],
+   "rows": [
+    [
+     "26 Nov 1949",
+     "samvidhaan apnaaya gaya (Constitution Day)"
+    ],
+    [
+     "26 Jan 1950",
+     "samvidhaan lagu hua - Bharat gantantra bana"
+    ],
+    [
+     "26 Jan",
+     "Gantantra Diwas - parade aur jhanda"
+    ],
+    [
+     "26 Nov",
+     "Samvidhaan Diwas - bachchon me jaankari failana"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Mool adhikar (Fundamental Rights)",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Mool adhikar (Fundamental Rights) - samanata, swatantrata."
+   "text": "Samvidhaan ne har nagrik ko chhah mool adhikar diye hain: samaanata ka adhikar, swatantrata ka adhikar, shoshan ke khilaf adhikar, dharm ki swatantrata, sanskritik-shiksha ka adhikar, aur samvidhaanik upay ka adhikar (court jaane ka).",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Adhikar",
+    "Matlab",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Samaanata",
+     "sab barabar - koi bhed nahi",
+     "sab bachche ek hi school me padh sakte hain"
+    ],
+    [
+     "Swatantrata",
+     "bolne, likhne, ghumne ki azaadi",
+     "apni baat kehna"
+    ],
+    [
+     "Shoshan ke khilaf",
+     "kaam karane ka galat fayda uthana rokna",
+     "chhote bachche se kaam na karana"
+    ],
+    [
+     "Dharm",
+     "apna dharm maanne ki azaadi",
+     "sab apna tyohaar mana sakte hain"
+    ],
+    [
+     "Sanskritik-shiksha",
+     "bhasha-sanskriti bachana, padhna",
+     "apni bhasha me padhne ka adhikar"
+    ],
+    [
+     "Samvidhaanik upay",
+     "court se nyay maangna",
+     "adhikar cheenne par court jaana"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Adhikar ke saath kartavya",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Adhikar ke saath kartavya (duty) bhi."
+   "text": "Har adhikar ke saath kartavya bhi hai. Hamara adhikar hai padhna, par kartavya hai school jaana aur niyam maanna. Adhikar hai saaf paani, par kartavya hai paani bachana. Adhikar hai kehna, par kartavya hai doosron ki baat sunna.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Samvidhaan ne humein kya-kya diya - do adhikar aur do kartavya likho.",
+     ""
+    ],
+    [
+     "(1) Adhikar: samaanata (sab barabar) aur swatantrata (bolne ki azaadi).",
+     ""
+    ],
+    [
+     "(2) Kartavya: niyam maanna aur sabka aadar karna.",
+     ""
+    ],
+    [
+     "(3) Kaam: school jaana aur safai rakhna.",
+     ""
+    ],
+    [
+     "(4) Ant me likho: adhikar aur kartavya dono milkar achha nagrik banate hain.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: adhikar se matlab \"jo chahe karo\" samajhna. Adhikar ke saath doosron ka adhikar bhi hai - tumhari azaadi kisi ke nuksaan ke liye nahi hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: samvidhaan ke shuruaati hisse ko \"Preamble\" kehte hain. Usme shabd aate hain - samman, swatantrata, samaanata aur bhaichara. Rashtra ke sab nagrik ek hain."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Bharat ka samvidhaan kab lagu hua?   (Uttar: 26 January 1950 ko.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Mool adhikar kitne hain?   (Uttar: Chhah.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Adhikar aur kartavya",
+   "text": "Ek page par do column banao - \"Mere Adhikar\" aur \"Mere Kartavya\". Har ek me 5 baatein likho apni zindagi se (school, ghar, mohalla). Ant me likho: kaunsa kartavya main abhi se nibhaunga.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Samvidhan (Constitution) desh ka sabse bada niyam hai.",
+    "26 January 1950 ko lagu hua.",
+    "Dr. B.R. Ambedkar samvidhan ke shilpkar.",
+    "Mool adhikar (Fundamental Rights) - samanata, swatantrata.",
+    "Adhikar ke saath kartavya (duty) bhi."
+   ],
+   "deep": true
   },
   {
    "type": "table",
@@ -152,6 +321,68 @@
        "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
       }
      ]
+    },
+    {
+     "name": "Aage ke prashn (jawab ke saath)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Samvidhaan kya hai?",
+       "a": "Desh ka sabse bada niyam-granth - sarkaar aur adhikar batata hai."
+      },
+      {
+       "q": "Preamble kya hai?",
+       "a": "Samvidhaan ka shuruaati hissa - desh ka saar aur aadarsh."
+      },
+      {
+       "q": "Mool adhikar kitne hain naam likho.",
+       "a": "Chhah - samaanata, swatantrata, shoshan ke khilaf, dharm, sanskritik-shiksha, samvidhaanik upay."
+      },
+      {
+       "q": "Kya adhikar aur kartavya alag hain?",
+       "a": "Nahi - dono saath chalte hain. Adhikar lena aur kartavya nibhana dono zaroori hai."
+      },
+      {
+       "q": "Samvidhaan Diwas kab manaate hain?",
+       "a": "26 November."
+      },
+      {
+       "q": "Dr. Ambedkar ka samvidhaan me kya yogdan tha?",
+       "a": "Wo samvidhaan samiti ke mukhya rachanakaar the."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas: nagrik ka kaam",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Samaanata ka adhikar ka ek udaharan do.",
+       "a": "Sab bachche ek hi school me padh sakte hain."
+      },
+      {
+       "q": "Shoshan ke khilaf adhikar bachchon ki kaise madad karta hai?",
+       "a": "Chhote bachchon se mehnat karana mana hai - wo padh sakte hain."
+      },
+      {
+       "q": "Dharm ki swatantrata ka matlab?",
+       "a": "Sab apna dharm maan sakte hain aur tyohaar mana sakte hain."
+      },
+      {
+       "q": "Court jaane ka adhikar kab kaam aata hai?",
+       "a": "Jab koi adhikar cheenta hai - nyay maangne ke liye."
+      },
+      {
+       "q": "Ek line likho: achha nagrik kaisa hota hai?",
+       "a": "Niyam maanta hai, adhikar ke saath kartavya bhi nibhata hai."
+      },
+      {
+       "q": "Ek kartavya likho jo safai se juda hai.",
+       "a": "Kooda daan me daalna, safai rakhna."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -161,5 +392,14 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
   }
- ]
+ ],
+ "deep_points": [
+  "Samvidhan (Constitution) desh ka sabse bada niyam hai.",
+  "26 January 1950 ko lagu hua.",
+  "Dr. B.R. Ambedkar samvidhan ke shilpkar.",
+  "Mool adhikar (Fundamental Rights) - samanata, swatantrata.",
+  "Adhikar ke saath kartavya (duty) bhi."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

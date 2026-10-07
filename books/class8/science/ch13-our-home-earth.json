@@ -15,6 +15,189 @@
    "text": "Hamari prithvi - sirf yahan hi zindagi hai, kyun?"
   },
   {
+   "type": "h2",
+   "text": "1. Prithvi kyun khaas hai?",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Prithvi suraj se teesre sthan par hai - na bahut garam, na bahut thandi - isliye yahan paani teeno avastha me milta hai aur zindagi sambhav hai. Is \"sahi doori\" ko \"goldilocks zone\" kehte hain. Prithvi ke paas hawa (atmosphere), chaand (jis se jwar-bhaata) aur chumbakiya kshetra (magnetic field) bhi hai - yeh teen chaand (shield) hain, isliye hawa bikharne aur harmful radiation se jaan bachti hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Khaas baat",
+    "Kyun zaroori"
+   ],
+   "rows": [
+    [
+     "Sahi doori",
+     "Na bahut garam na thandi - paani teen avastha me"
+    ],
+    [
+     "Vayumandal",
+     "Saans ki hawa, meter-jalna, UV se bachaav"
+    ],
+    [
+     "Magnetic field",
+     "Radiation aur solar hawa se bachaav"
+    ],
+    [
+     "Chaand",
+     "Jwar-bhaata, prithvi ka sthairya"
+    ],
+    [
+     "Paani",
+     "Jeevan ka aadhar - 71% satah par"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Vayumandal ki paratein",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Vayumandal ki kai paratein hain: troposphere (0-12 km - yahan baadal-mausam), stratosphere (12-50 km - yahan ozone parat jo UV rokti hai), mesosphere (50-85 km - meter jalte hain), thermosphere (85-600 km - ionosphere, radio tarangein palat-ti hain) aur exosphere (sabse bahar). Ozone parat hamari suraksha-kavach hai - isme chhed (hole) CFC gas se banta hai, isliye air conditioner-fridge aur spray me CFC kam ki gayi.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Parat",
+    "Kya khaas"
+   ],
+   "rows": [
+    [
+     "Troposphere",
+     "Mausam-baadal (aadhi hawa yahin)"
+    ],
+    [
+     "Stratosphere",
+     "Ozone parat - UV bachaav, vimaan udte hain"
+    ],
+    [
+     "Mesosphere",
+     "Meter jalte hain"
+    ],
+    [
+     "Thermosphere",
+     "Ionosphere - radio waves palat-ti hain"
+    ],
+    [
+     "Exosphere",
+     "Antariksh ka darwaza - satellite"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Paani-bhoomi aur unki suraksha",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Prithvi par 71% paani hai, par meetha paani sirf 3% - aur usme se bhi zyadatar barf (glacier) me. Bhoomi (land) 29% hai. Isliye paani aur mitti dono ko bachana zaroori hai - paani: rainwater harvesting, drip, talaab; mitti: fasal-badal, jai-vik khaad, paudhe lagana. Aur pradushan (plastic, kachra, karkhane ka dhuan) kam karna - yeh sab hamari hi jaan ke liye hai. Isi liye \"Vasudhaiva Kutumbakam\" - duniya ek parivaar - hamari soch hai.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Prithvi ko \"life sustaining planet\" kyun kehte hain? Paanch kaaran likho.",
+     ""
+    ],
+    [
+     "(1) Suraj se sahi doori - paani drav avastha me rehta hai.",
+     ""
+    ],
+    [
+     "(2) Vayumandal - saans ki hawa aur harmful radiation se bachaav.",
+     ""
+    ],
+    [
+     "(3) Paani hari jagah - jeevan ka aadhar.",
+     ""
+    ],
+    [
+     "(4) Chumbakiya kshetra aur ozone parat - solar-wind aur UV se suraksha.",
+     ""
+    ],
+    [
+     "(5) Upjau mitti aur sankhaan jeev - khana banane ka chakra. Aakhir me likho: inhi khaasaton se prithvi par jeevan hai - aur ise bachana hamari zimmedari hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: \"ozone hole\" aur \"greenhouse effect\" ko ek samajhna. Ozone hole UV-roshni ka masla hai (CFC se banta hai); greenhouse gases (CO2, methane) se duniya garam hoti hai (global warming). Dono alag hain - dono ko kam karna hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: prithvi ki 71% satah par paani hai par peene yogya meetha paani sirf 3% - aur usme bhi zyadatar glacier-barf me. Isliye ek boond bhi bachana zaroori hai. \"World Environment Day\" 5 June aur \"Earth Day\" 22 April ko manaate hain."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Prithvi suraj se kaunse sthan par hai?   (Uttar: Teesre sthan par - sahi doori wala goldilocks zone.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Ozone parat kis parat me hai?   (Uttar: Stratosphere me - UV radiation rokti hai.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Prithvi ka poster",
+   "text": "Ek poster banao - \"Prithvi - hamara ghar\". Usme paani, jungle, hawa, jeev aur insaan sab ka chitra lagao. Neeche 3 line likho: prithvi ko bachane ke liye main kya karunga.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Prithvi suraj se teesre sthan par hai - na bahut garam, na bahut thandi (goldilocks zone).",
+    "Vayumandal (atmosphere) ki parat: troposphere, stratosphere, mesosphere, thermosphere, exosphere.",
+    "Vayumandal humein UV kirranon se bachaata hai (ozone parat) aur meteor se bachaata hai.",
+    "Paani hi jeevan ka aadhar hai - 71% prithvi par paani, par meetha paani sirf 3%.",
+    "Greenhouse gases (CO2, methane) prithvi ko garam rakhte hain - par zyada hone se global warming.",
+    "Prithvi ka jhukkar (tilt) 23.5° hai - isi se mausam aur ritu badalte hain.",
+    "Bachav: plastic kam karo, paani bachao, ped lagao, bijli bachao - hamari prithvi hamari zimmedari."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -35,18 +218,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Prithvi suraj se teesre sthan par hai - na bahut garam, na bahut thandi (goldilocks zone)."
-  },
-  {
-   "type": "p",
-   "text": "Vayumandal (atmosphere) ki parat: troposphere, stratosphere, mesosphere, thermosphere, exosphere."
-  },
-  {
-   "type": "p",
-   "text": "Vayumandal humein UV kirranon se bachaata hai (ozone parat) aur meteor se bachaata hai."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -61,22 +232,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Paani hi jeevan ka aadhar hai - 71% prithvi par paani, par meetha paani sirf 3%."
-  },
-  {
-   "type": "p",
-   "text": "Greenhouse gases (CO2, methane) prithvi ko garam rakhte hain - par zyada hone se global warming."
-  },
-  {
-   "type": "p",
-   "text": "Prithvi ka jhukkar (tilt) 23.5° hai - isi se mausam aur ritu badalte hain."
-  },
-  {
-   "type": "p",
-   "text": "Bachav: plastic kam karo, paani bachao, ped lagao, bijli bachao - hamari prithvi hamari zimmedari."
   },
   {
    "type": "table",
@@ -193,6 +348,68 @@
        "a": "Plastic kam, paani bachao, ped lagao, bijli bachao, kachra alag karo."
       }
      ]
+    },
+    {
+     "name": "Exercise (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Prithvi khaas kyun hai?",
+       "a": "Sahi doori, hawa, paani, mitti aur suraksha kavach - jeevan ke liye theek."
+      },
+      {
+       "q": "Vayumandal ki paanch paratein likho.",
+       "a": "Troposphere, stratosphere, mesosphere, thermosphere, exosphere."
+      },
+      {
+       "q": "Mausam kaunsi parat me banta hai?",
+       "a": "Troposphere me (0-12 km)."
+      },
+      {
+       "q": "Ozone parat ka kya kaam?",
+       "a": "Ultraviolet (UV) kiranon se bachaav."
+      },
+      {
+       "q": "Meetha paani kitna hai?",
+       "a": "Sirf lagbhag 3% - usme bhi zyadatar barf/glacier me."
+      },
+      {
+       "q": "Global warming ke do kaaran likho.",
+       "a": "Greenhouse gases (CO2), jungle katna, pradushan."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Prithvi ka magnetic field kya karta hai?",
+       "a": "Solar hawa aur harmful radiation ko rokti hai."
+      },
+      {
+       "q": "Chaand prithvi par kya asar karta hai?",
+       "a": "Jwar-bhaata (tides) aur sthairya."
+      },
+      {
+       "q": "Jungle prithvi ke liye kya karte hain?",
+       "a": "O2 dete, CO2 lete, barish laate, mitti pakde."
+      },
+      {
+       "q": "Ek kaam: ghar me paani bachane ka.",
+       "a": "Nal band karna, bucket se nahana, rain water collect karna."
+      },
+      {
+       "q": "Ek shabd: duniya ek parivaar?",
+       "a": "Vasudhaiva Kutumbakam."
+      },
+      {
+       "q": "Ek line: prithvi ki sabse bada tohfa?",
+       "a": "Jeevan - aur uski suraksha hamari zimmedari."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -202,5 +419,16 @@
    "title": "Yaad rakho",
    "text": "Prithvi ek hi hai - ise sambhal kar rakho."
   }
- ]
+ ],
+ "deep_points": [
+  "Prithvi suraj se teesre sthan par hai - na bahut garam, na bahut thandi (goldilocks zone).",
+  "Vayumandal (atmosphere) ki parat: troposphere, stratosphere, mesosphere, thermosphere, exosphere.",
+  "Vayumandal humein UV kirranon se bachaata hai (ozone parat) aur meteor se bachaata hai.",
+  "Paani hi jeevan ka aadhar hai - 71% prithvi par paani, par meetha paani sirf 3%.",
+  "Greenhouse gases (CO2, methane) prithvi ko garam rakhte hain - par zyada hone se global warming.",
+  "Prithvi ka jhukkar (tilt) 23.5° hai - isi se mausam aur ritu badalte hain.",
+  "Bachav: plastic kam karo, paani bachao, ped lagao, bijli bachao - hamari prithvi hamari zimmedari."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

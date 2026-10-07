@@ -24,6 +24,334 @@
    "tag": "board-extra"
   },
   {
+   "type": "h2",
+   "text": "1. Sankhya paddhati - chhote se bade samuh tak",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Sankhyaon ke samuh ek doosre ke andar samaye (nested) hain. Prakritik sankhyayein (N): 1, 2, 3, ...; inme 0 jodne par poorn sankhyayein (W) banti hain; rin sankhyaon ke saath poornank (Z) bante hain; p/q roop (q = 0) wali sankhyayein parimey (Q) kehlati hain; aur jinke decimal na santa ho na aavritti, woh aparimey hote hain (jaise sqrt(2), sqrt(3), pi) - sab milkar vaastavik sankhyayein (R) banate hain. Decimal se pehchaan: santa (terminating) ya asanta-aavritti (non-terminating recurring) decimal hamesha parimey hote hain; asanta-anaavritti aparimey.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Samuh",
+    "Chinh",
+    "Udaharan",
+    "Decimal pehchaan"
+   ],
+   "rows": [
+    [
+     "Prakritik",
+     "N",
+     "1, 5, 100",
+     "poorn"
+    ],
+    [
+     "Poorn",
+     "W",
+     "0, 1, 2, ...",
+     "poorn"
+    ],
+    [
+     "Poornank",
+     "Z",
+     "-3, 0, 7",
+     "poorn"
+    ],
+    [
+     "Parimey",
+     "Q",
+     "3/4, -7/2, 0.25",
+     "santa ya aavritti"
+    ],
+    [
+     "Aparimey",
+     "R - Q",
+     "sqrt(2), pi",
+     "asanta-anaavritti"
+    ],
+    [
+     "Vaastavik",
+     "R",
+     "sabhi sankhyayein",
+     "number line poora"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Parimey sankhya ka p/q roop aur number line",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Har parimey sankhya ko p/q (p aur q purnank, q = 0, H.C.F 1) roop me likha ja sakta hai. Aavritti wale decimal ko p/q me badalne ki ek hi trick hai - x maano, 10 (ya 100, 1000) se guna karo taaki aavritti ka hissa pichhe chala jaaye, dono samikaran ghatao aur hal karo. Number line par bhi har sankhya ki jagah hai - kisi bhi do sankhyaon ke beech ki sankhya unka ausat (mean) hota hai, isliye do sankhyaon ke beech anant sankhyayein hoti hain. Aparimey sankhya bhi number line par lagti hai - sqrt(2) ko 1 unit bhuja wale varg ke karyak (diagonal) se dikhate hain.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Sankhyatmak prashn",
+   "lines": [
+    [
+     "Sawaal: 0.6666... (0.6 bar) ko p/q roop me likho.",
+     ""
+    ],
+    [
+     "(1) Maano x = 0.666...",
+     ""
+    ],
+    [
+     "(2) Dono taraf 10 se guna karo: 10x = 6.666...",
+     ""
+    ],
+    [
+     "(3) Dono samikaran ghatao: 10x - x = 6.666... - 0.666..., isliye 9x = 6.",
+     ""
+    ],
+    [
+     "(4) x = 6/9 = 2/3.",
+     ""
+    ],
+    [
+     "(5) Jaanch: 2 / 3 = 0.666... - sahi hai. Yahi tarika har aavritti wale decimal par lagta hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Ghaat ke niyam aur karna (surds)",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Ghaat (exponents) ke niyam: a^m x a^n = a^(m+n), a^m / a^n = a^(m-n), (a^m)^n = a^(m x n), a^0 = 1 (a = 0) aur a^(-n) = 1/a^n. Isi tarah a^(1/2) = sqrt(a) aur a^(1/n) = n-th root of a - isse ghaat ke niyam sankhyaon ke roots tak bhi chalti hain. Aparimey karna (sqrt ke roop) ko jodne-ghatane se pehle \"mitra\" (like) me badlo: sqrt(50) = 5 sqrt(2), sqrt(18) = 3 sqrt(2). Har (surd) ke har (denominator) me root ho to har ko uske sanyugmi (conjugate) se guna karke karna-mukt karte hain; (sqrt(a) + sqrt(b))(sqrt(a) - sqrt(b)) = a - b.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Niyam",
+    "Roop",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Ghat ka jod",
+     "a^m x a^n = a^(m+n)",
+     "2^3 x 2^2 = 2^5 = 32"
+    ],
+    [
+     "Ghat ka antar",
+     "a^m / a^n = a^(m-n)",
+     "5^6 / 5^3 = 5^3 = 125"
+    ],
+    [
+     "Ghat ka ghat",
+     "(a^m)^n = a^(m x n)",
+     "(3^2)^3 = 3^6 = 729"
+    ],
+    [
+     "Shunya ghat",
+     "a^0 = 1 (a = 0)",
+     "7^0 = 1"
+    ],
+    [
+     "Rinaatm ghat",
+     "a^(-n) = 1/a^n",
+     "2^(-3) = 1/8"
+    ],
+    [
+     "Har se karna-mukti",
+     "(sqrt(a)+sqrt(b))(sqrt(a)-sqrt(b)) = a - b",
+     "1/(sqrt(5)-2) = sqrt(5)+2"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Sankhyatmak prashn",
+   "lines": [
+    [
+     "Sawaal: Simplify karo - sqrt(50) + sqrt(18) - sqrt(8).",
+     ""
+    ],
+    [
+     "(1) Har karna ko uske sabse bade varg gunaank se todo: sqrt",
+     ""
+    ],
+    [
+     "(2) = sqrt(25 x 2) = 5 sqrt",
+     ""
+    ],
+    [
+     "(3) .",
+     ""
+    ],
+    [
+     "(4) sqrt",
+     ""
+    ],
+    [
+     "(5) = sqrt(9 x 2) = 3 sqrt",
+     ""
+    ],
+    [
+     "(6) .",
+     ""
+    ],
+    [
+     "(7) sqrt",
+     ""
+    ],
+    [
+     "(8) = sqrt(4 x 2) = 2 sqrt",
+     ""
+    ],
+    [
+     "(9) .",
+     ""
+    ],
+    [
+     "(10) Ab mitra jodo: 5 sqrt",
+     ""
+    ],
+    [
+     "(11) + 3 sqrt",
+     ""
+    ],
+    [
+     "(12) - 2 sqrt",
+     ""
+    ],
+    [
+     "(13) = (5 + 3 - 2) sqrt",
+     ""
+    ],
+    [
+     "(14) = 6 sqrt",
+     ""
+    ],
+    [
+     "(15) .",
+     ""
+    ],
+    [
+     "(16) Yahi jawab hai - kyunki sqrt",
+     ""
+    ],
+    [
+     "(17) sab me saman hai, isliye gunaank hi jod-ghata kar sakte hain.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Dikhao ki 1.272727... = 14/11.",
+     ""
+    ],
+    [
+     "(1) Maano x = 1.272727...",
+     ""
+    ],
+    [
+     "(2) Do akshar",
+     ""
+    ],
+    [
+     "(3) repeat ho rahe hain, isliye 100 se guna karo: 100x = 127.272727...",
+     ""
+    ],
+    [
+     "(4) Dono ghatao: 100x - x = 127.272727... - 1.272727... = 126.",
+     ""
+    ],
+    [
+     "(5) 99x = 126, isliye x = 126/99 = 14/11 (9 se bhaag do).",
+     ""
+    ],
+    [
+     "(6) Jaanch: 14 / 11 = 1.272727... - sahi hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: sqrt(a + b) ko sqrt(a) + sqrt(b) samajhna. sqrt(9 + 16) = sqrt(25) = 5, par sqrt(9) + sqrt(16) = 3 + 4 = 7 - dono barabar nahi. Isi tarah 0.1010010001... ko parimey samajhna - isme aavritti nahi hai, isliye yeh aparimey hai. Aur pi ko 22/7 ke barabar maan lena - 22/7 sirf ek nazdiki (approx) value hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: aparimey sankhyaon ka decimal na khatam hota hai na dohrata (jaise pi = 3.14159...). Do parimey sankhyaon ke beech ki ek aasan sankhya unka ausat hota hai: (a + b)/2; isi tarah aur ausat banate jaao to anant sankhyayein milti hain."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "0.25 kis prakar ki sankhya hai?   (Uttar: Parimey - santa decimal, 1/4 ke barabar.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "sqrt(2) parimey hai ya aparimey?   (Uttar: Aparimey - iska decimal asanta-anaavritti hai.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Number line par karna",
+   "text": "Ek 10 cm ki line par 0 aur 1 ke nishaan lagao. 1 unit bhuja ka varg banao aur uske karyak (diagonal) ko compass me lekar line par utaaro - yeh sqrt(2) hai. Isi tarah sqrt(3) aur sqrt(5) bhi banao aur apne nishanon ke saath chitr chipkao.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Sankhya paddhati: prakritik (N), poorn (W), poornank (Z), parimey (Q) aur aparimey.",
+    "HCF/LCM, abhajya gunankhandan aur Euclid lemma - sankhyaon ke bade tarike.",
+    "Vargmul (sqrt) aur ghanmul (cbrt) - sqrt ka matlab wo sankhya jiska varg diya ho.",
+    "Aparimey sankhya (irrational): sqrt2, sqrt3, pi - inhe p/q me nahi likh sakte.",
+    "Dashamlav (decimal) parimey ke sant ya aavarti hote hain; aparimey asanta aur apaunravarti.",
+    "Vigyanik sankhyankan (scientific notation): bade/small numbers - 3.4 x 10^5.",
+    "Sankhyaon par abhikriya: add, subtract, multiply, divide - aur inke niyam (sign rules)."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -44,18 +372,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Sankhya paddhati: prakritik (N), poorn (W), poornank (Z), parimey (Q) aur aparimey."
-  },
-  {
-   "type": "p",
-   "text": "HCF/LCM, abhajya gunankhandan aur Euclid lemma - sankhyaon ke bade tarike."
-  },
-  {
-   "type": "p",
-   "text": "Vargmul (sqrt) aur ghanmul (cbrt) - sqrt ka matlab wo sankhya jiska varg diya ho."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -70,22 +386,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Aparimey sankhya (irrational): sqrt2, sqrt3, pi - inhe p/q me nahi likh sakte."
-  },
-  {
-   "type": "p",
-   "text": "Dashamlav (decimal) parimey ke sant ya aavarti hote hain; aparimey asanta aur apaunravarti."
-  },
-  {
-   "type": "p",
-   "text": "Vigyanik sankhyankan (scientific notation): bade/small numbers - 3.4 x 10^5."
-  },
-  {
-   "type": "p",
-   "text": "Sankhyaon par abhikriya: add, subtract, multiply, divide - aur inke niyam (sign rules)."
   },
   {
    "type": "table",
@@ -328,6 +628,60 @@
        "a": "Iski dashamlav ginti khatam nahi hoti aur dohrai nahi jaati."
       }
      ]
+    },
+    {
+     "name": "Exercise (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Parimey aur aparimey me ek-ek udaharan likho.",
+       "a": "Parimey: 3/7; aparimey: sqrt(5)."
+      },
+      {
+       "q": "0.375 ko p/q roop me likho.",
+       "a": "375/1000 = 3/8."
+      },
+      {
+       "q": "Ghaat ke niyam likho (chaar).",
+       "a": "a^m x a^n = a^(m+n); a^m / a^n = a^(m-n); (a^m)^n = a^(mn); a^0 = 1."
+      },
+      {
+       "q": "1/(sqrt(3) - 1) ka har karna-mukt roop?",
+       "a": "(sqrt(3) + 1)/2 - sangyugmi se guna karke."
+      },
+      {
+       "q": "7^5 / 7^2 ka maan?",
+       "a": "7^3 = 343."
+      },
+      {
+       "q": "Do parimey sankhya 1/3 aur 1/2 ke beech ek sankhya likho.",
+       "a": "(1/3 + 1/2)/2 = 5/12."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas",
+     "type": "extra",
+     "items": [
+      {
+       "q": "0.999... = ?",
+       "a": "1 - kyunki 9x = 9 se x = 1."
+      },
+      {
+       "q": "sqrt(32) ko saadhe (simplify) karo.",
+       "a": "4 sqrt(2) - kyunki 32 = 16 x 2."
+      },
+      {
+       "q": "2^(-4) ka maan?",
+       "a": "1/16."
+      },
+      {
+       "q": "Kya 0 ek parimey sankhya hai?",
+       "a": "Haan - 0 = 0/1 roop me likha ja sakta hai."
+      }
+     ],
+     "deep": true
     }
    ],
    "tag": "board-enriched"
@@ -338,5 +692,16 @@
    "title": "Yaad rakho",
    "text": "Sankhyaon ke prakar alag pehchaano - tabhi sawaal aasan hote hain."
   }
- ]
+ ],
+ "deep_points": [
+  "Sankhya paddhati: prakritik (N), poorn (W), poornank (Z), parimey (Q) aur aparimey.",
+  "HCF/LCM, abhajya gunankhandan aur Euclid lemma - sankhyaon ke bade tarike.",
+  "Vargmul (sqrt) aur ghanmul (cbrt) - sqrt ka matlab wo sankhya jiska varg diya ho.",
+  "Aparimey sankhya (irrational): sqrt2, sqrt3, pi - inhe p/q me nahi likh sakte.",
+  "Dashamlav (decimal) parimey ke sant ya aavarti hote hain; aparimey asanta aur apaunravarti.",
+  "Vigyanik sankhyankan (scientific notation): bade/small numbers - 3.4 x 10^5.",
+  "Sankhyaon par abhikriya: add, subtract, multiply, divide - aur inke niyam (sign rules)."
+ ],
+ "deepened": true,
+ "deep_prefix": 2
 }

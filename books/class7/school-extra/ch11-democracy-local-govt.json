@@ -15,24 +15,194 @@
    "text": "Democracy and Local Government (GK) - padho, samjho, karo."
   },
   {
-   "type": "p",
-   "text": "Loktantra (democracy) me janta shasak chunti hai."
+   "type": "h2",
+   "text": "1. Loktantra (democracy) kya hai?",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "73rd samvidhan sanshodhan se panchayati raj aayi."
+   "text": "Loktantra me desh ka shasan janta ke haath me hota hai - janta apne pratinidhi (leader) chunti hai aur woh kanoon banate hain. Bharat duniya ka sabse bada loktantra hai. Loktantra ke kuchh zaroori hisse hain: har vyakti ka vote barabar, kanoon ke saamne sab barabar, bolne aur sochne ki swatantrata, aur samay-samay par chunav. Iska sabse chhota aur sabse kareebi roop hai \"sthaaniya swashasan\" - panchayat aur nagar-palika.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Matlab"
+   ],
+   "rows": [
+    [
+     "Loktantra",
+     "Janta ka shasan"
+    ],
+    [
+     "Chunav",
+     "Vote se pratinidhi chunna"
+    ],
+    [
+     "Pratinidhi",
+     "Janta ki taraf se chuna gaya vyakti"
+    ],
+    [
+     "Swashasan",
+     "Khud apne ilaake ka shasan"
+    ],
+    [
+     "Gram Sabha",
+     "Gaon ke sabhi voteron ki sabha"
+    ],
+    [
+     "Nagar Palika",
+     "Shahar ki sarkar"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Panchayati Raj - gaon ki sarkar",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Gram sabha me gaon ke log faisla lete hain."
+   "text": "Gaon ki sarkar teen star me chalti hai: (1) Gram Panchayat - sabse neeche, gaon ka chunav sarpanch aur ward-members ka; kaam - paani, safai, street light, chhoti sadak, school ki dekhbhal. (2) Panchayat Samiti (Block) - kai gaonon ka jod; kaam - block ke school, hospital, kheti ki salah. (3) Zila Parishad - poore zile ka plan aur paisa. Gram Sabha me gaon ke sabhi voters aate hain - wahi panchayat par nazar rakhti hai aur budget pass karti hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Star",
+    "Kya hai",
+    "Kaam"
+   ],
+   "rows": [
+    [
+     "Gram Sabha",
+     "Gaon ke sabhi voters",
+     "Budget pass, sevaon par najar"
+    ],
+    [
+     "Gram Panchayat",
+     "Sarpanch + ward member",
+     "Paani, safai, light, chhoti sadak"
+    ],
+    [
+     "Panchayat Samiti",
+     "Block ka star",
+     "School, hospital, kheti ka sahayata"
+    ],
+    [
+     "Zila Parishad",
+     "Zile ka star",
+     "Bada plan, paisa aur samanvay"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Shahar ki sarkar aur tumhara role",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Teen star - gram panchayat, panchayat samiti, zila parishad."
+   "text": "Shahar me teen tarah ki sarkarein hoti hain: Nagar Panchayat (chhota kasba), Nagar Palika (shehar) aur Nagar Nigam (bada shehar) - mukhiya \"Mayor\" aur \"Commissioner\". Yeh sadak, paani, safai, street-light aur park dekhti hain. Tumhara role: vote ke saath, safai aur talaab ki dekhbhal me, shikayat likhne me, aur apne area ki samasya bado ke saath sarkar tak pahunchane me. Achha nagarik woh hai jo sirf haq nahi, farz bhi yaad rakhta hai.",
+   "deep": true
   },
   {
-   "type": "p",
-   "text": "Shahar me nagar nigam/nagar palika."
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Panchayati Raj ke teen star aur unke kaam likho.",
+     ""
+    ],
+    [
+     "(1) Gram Panchayat - gaon me paani, safai, light aur chhote kaam.",
+     ""
+    ],
+    [
+     "(2) Panchayat Samiti (Block) - kai gaonon ke school, hospital aur kheti ke kaam.",
+     ""
+    ],
+    [
+     "(3) Zila Parishad - poore zile ka plan, paisa aur samanvay.",
+     ""
+    ],
+    [
+     "(4) In sab par Gram Sabha (gaon ke voters) nazar rakhti hai aur budget pass karti hai.",
+     ""
+    ],
+    [
+     "(5) Aakhir me likho: 73rd Samvidhan Sanshodhan",
+     ""
+    ],
+    [
+     "(6) se panchayaton ko samvaidhanik darja mila.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: Gram Sabha aur Gram Panchayat ko ek samajhna. Gram Sabha me saare voters hain (wo faIsla karti hai), Gram Panchayat chuna hua chhota group hai (wo kaam karta hai)."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: 73rd aur 74th Samvidhan Sanshodhan (1992-93) se panchayat aur nagar-palika ko samvaidhanik darja mila. Isme mahilaon aur SC/ST ke liye seat reserved hain - aur sabse badi baat, 18 saal ka har nagarik vote de sakta hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Gram Sabha me kaun-kaun hote hain?   (Uttar: Gaon ke sabhi voters.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Nagar Nigam kis tarah ke ilaake me hoti hai?   (Uttar: Bade shehar me - sadak, paani, safai ke liye.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Meri panchayat ka plan",
+   "text": "Socho tum sarpanch ho. Apne gaon/mohalle ki panch samasyaein likho aur har ek ka ek sasta-sahi hal likho. Neeche likho: sabse pehle kya karoge aur kyun.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Loktantra (democracy) me janta shasak chunti hai.",
+    "73rd samvidhan sanshodhan se panchayati raj aayi.",
+    "Gram sabha me gaon ke log faisla lete hain.",
+    "Teen star - gram panchayat, panchayat samiti, zila parishad.",
+    "Shahar me nagar nigam/nagar palika."
+   ],
+   "deep": true
   },
   {
    "type": "table",
@@ -152,6 +322,68 @@
        "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
       }
      ]
+    },
+    {
+     "name": "Exercise (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Loktantra ke do gun likho.",
+       "a": "Har vote barabar; kanoon ke saamne sab barabar."
+      },
+      {
+       "q": "Gram Panchayat ka mukhiya kaun hota hai?",
+       "a": "Sarpanch."
+      },
+      {
+       "q": "Panchayat Samiti ka kshetra kya hai?",
+       "a": "Block - kai gaonon ka jod."
+      },
+      {
+       "q": "Zila Parishad ka kaam batao.",
+       "a": "Poore zile ka plan, paisa aur samanvay."
+      },
+      {
+       "q": "Nagar Nigam ka mukhiya kaun kehlata hai?",
+       "a": "Mayor (aur prashasak Commissioner)."
+      },
+      {
+       "q": "73rd Sanshodhan kiske baare me hai?",
+       "a": "Panchayati Raj - gaon ki sarkar ko samvaidhanik darja."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Vote dene ki umar kitni hai?",
+       "a": "18 saal."
+      },
+      {
+       "q": "Shahar ki teen sarkarein likho.",
+       "a": "Nagar Panchayat, Nagar Palika, Nagar Nigam."
+      },
+      {
+       "q": "Gram Sabha ka ek kaam batao.",
+       "a": "Panchayat ka budget pass karna aur kaam par najar rakhna."
+      },
+      {
+       "q": "Mahilaon ke liye reservation kyun?",
+       "a": "Taaki faIsla lene me aadhi aabadi ki bhi aawaz rahe."
+      },
+      {
+       "q": "Ek nagarik ka ek farz likho.",
+       "a": "Safai, kanoon manna, vote dena, school bhejna."
+      },
+      {
+       "q": "Ek line: loktantra ka sabse bada hathiyar?",
+       "a": "Vote - janta ka faisla."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -161,5 +393,14 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
   }
- ]
+ ],
+ "deep_points": [
+  "Loktantra (democracy) me janta shasak chunti hai.",
+  "73rd samvidhan sanshodhan se panchayati raj aayi.",
+  "Gram sabha me gaon ke log faisla lete hain.",
+  "Teen star - gram panchayat, panchayat samiti, zila parishad.",
+  "Shahar me nagar nigam/nagar palika."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

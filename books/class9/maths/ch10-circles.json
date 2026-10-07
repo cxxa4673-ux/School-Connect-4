@@ -24,6 +24,230 @@
    "tag": "board-extra"
   },
   {
+   "type": "h2",
+   "text": "1. Vritt ke tatva aur jya ke gun",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Vritt ke khaas tatva: kendra (centre), trijya (radius), vyas (diameter), jya (chord), chhap (arc), ardh-vritt (semicircle), vritt-khand (segment) aur vritt-kshetr (sector). Jya ke do bade gun yaad rakho: (1) kendra se jya par daali gayi lamb (perpendicular) us jya ko samvi-bhaajit karti hai; (2) barabar jyaayein kendra se barabar doori par hoti hain - aur ulta bhi, barabar doori wali jyaayein barabar hoti hain. Vyas sabse badi jya hai aur woh kendra se hokar jaati hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Tatva",
+    "Paribhasha"
+   ],
+   "rows": [
+    [
+     "Kendra",
+     "Vritt ka madhya bindu - sabhi binduon se saman doori"
+    ],
+    [
+     "Trijya (r)",
+     "Kendra se vritt tak ki doori"
+    ],
+    [
+     "Vyas (d)",
+     "Kendra se hokar jaane wali jya - d = 2r"
+    ],
+    [
+     "Jya (chord)",
+     "Vritt ke do binduon ko jodne wali rekha"
+    ],
+    [
+     "Chhap (arc)",
+     "Vritt ki kinari ka ek hissa - chhoti ya badi"
+    ],
+    [
+     "Vritt-kshetr (sector)",
+     "Do trijyaon aur ek chhap se ghera bhaag"
+    ],
+    [
+     "Vritt-khand (segment)",
+     "Ek jya aur ek chhap se ghera bhaag"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Kendra ka kona aur chakriy chaturbhuj",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Ek chhap (arc) kendra par jo kona banati hai, woh vritt ke baaki bhaag par bane kone ka dugna hota hai: kendra ka kona = 2 x paridhi ka kona. Isi se milta hai ki ek hi vritt-khand (segment) ke kone barabar hote hain, aur ardh-vritt (semicircle) ka kona hamesha 90 degree hota hai (vyas us par samkon banata hai). Chakriy chaturbhuj (cyclic quadrilateral) woh chaturbhuj hai jiske chaaron shirsh ek hi vritt par hon - aise chaturbhuj ke samne wale kono ka jod 180 degree hota hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Gun",
+    "Kya kehta hai",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Kendra-paridhi sambandh",
+     "Kendra ka kona = 2 x baaki bhaag ka kona",
+     "Kendra 120 degree to paridhi 60 degree"
+    ],
+    [
+     "Ek hi khand",
+     "Ek hi segment ke kone barabar",
+     "Do kone 40 degree"
+    ],
+    [
+     "Ardh-vritt",
+     "Vyas par bana kona 90 degree",
+     "Samkon tribhuj ka hypotenuse vyas"
+    ],
+    [
+     "Chakriy chaturbhuj",
+     "Samne wale kono ka jod 180 degree",
+     "70 + 110 = 180"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Chhap ki lambai, vritt-kshetr aur sparsh rekha",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Vritt-kshetr (sector) ke liye kona ka istemal hota hai: chhap ki lambai = (kona/360) x 2 pi r aur vritt-kshetr ka kshetrafal = (kona/360) x pi r^2. Sparsh rekha (tangent) vritt ko ek hi bindu par chhooti hai aur sparsh bindu par trijya uspar lamb hoti hai; kisi bahari bindu se vritt par khinchi gayi dono sparsh rekhaayein barabar lambai ki hoti hain. In gunon se pull, pahiya aur ghumav wale machine parts ke design bante hain - taaki ghumav me koi jhatka na aaye.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Sankhyatmak prashn",
+   "lines": [
+    [
+     "Sawaal: 7 cm trijya wale vritt me 90 degree ke kendra-kone wala vritt-kshetr nikaalo - chhap ki lambai aur kshetrafal.",
+     ""
+    ],
+    [
+     "(1) Kona 90 degree hai, isliye hissa = 90/360 = 1/4.",
+     ""
+    ],
+    [
+     "(2) Chhap = (1/4) x 2 pi r = (1/4) x 2 x 22/7 x 7 = (1/4) x 44 = 11 cm.",
+     ""
+    ],
+    [
+     "(3) Puura vritt ka kshetrafal = 22/7 x 7 x 7 = 154 cm2.",
+     ""
+    ],
+    [
+     "(4) Vritt-kshetr ka kshetrafal = (1/4) x 154 = 38.5 cm2.",
+     ""
+    ],
+    [
+     "(5) Jaanch: chaar aise vritt-kshetr mil kar 4 x 38.5 = 154 cm2 - poora vritt ban jaata hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Chakriy chaturbhuj me samne wale kono ke naap x aur 2x hain. Chaaron kono nikaalo.",
+     ""
+    ],
+    [
+     "(1) Chakriy chaturbhuj me samne wale kono ka jod 180 degree hota hai: x + 2x = 180.",
+     ""
+    ],
+    [
+     "(2) 3x = 180 se x = 60 degree.",
+     ""
+    ],
+    [
+     "(3) Doosra kona = 2x = 120 degree.",
+     ""
+    ],
+    [
+     "(4) Chaaron kono ka jod 360 degree chahiye: 60 + 120 + 60 + 120 = 360 - sahi hai.",
+     ""
+    ],
+    [
+     "(5) Isliye kono ke naap 60, 120, 60 aur 120 degree hain.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: kendra ka kona aur paridhi ka kona barabar maan lena - kendra ka kona hamesha dugna hota hai. Chakriy chaturbhuj ka niyam sirf un chaturbhujon par lagta hai jinke chaaron shirsh ek hi vritt par hon; yeh shart check karna zaroori hai. Sparsh rekha vritt ko do binduon par nahi, sirf ek bindu par chhooti hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: ardh-vritt ka kona 90 degree hota hai - isliye vyas ko hypotenuse maan kar Thales ka samkon tribhuj banta hai. Sector ka formula aur chhap ka formula dono me (kona/360) ka hissa aata hai; pi ki jagah 22/7 ya 3.14 dono chalte hain, par ek hi baar chuno."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Kendra ka kona 90 degree ho to paridhi ka kona?   (Uttar: 45 degree - kendra ka kona aadha karke.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Chakriy chaturbhuj ke samne kono ka jod?   (Uttar: 180 degree.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Mera vritt-kshetr chart",
+   "text": "Chart paper par 6 cm trijya ka vritt banao. Usme 60, 120 aur 90 degree ke vritt-kshetr alag rang se bharo. Har ek ki chhap ki lambai aur kshetrafal nikaalo aur table banao. Ant me likho - teenon kshetrafal ka jod poora vritt banata hai ya nahi.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Kendra (centre) se saman doori par binduon ka path - vritt; trijya (radius) r.",
+    "Jya (chord): vritt ke do binduon ko jodne wala rekhakhand; sabse badi jya = vyas (diameter) = 2r.",
+    "Kendra se jya par khincha lamb (perpendicular) jya ko samdvibhajit karta hai.",
+    "Ek hi chhap (arc) ke kon kendra par dugne hote hain (central angle = 2 x inscribed angle).",
+    "Ardhvritt (semicircle) ka kon 90 degree hota hai.",
+    "Cyclic quadrilateral ke sammukh konon ka jod 180 degree.",
+    "Upyog: pahiya, ghoomta fan, khel ka maidan, aur architecture ke dome."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -40,18 +264,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Kendra (centre) se saman doori par binduon ka path - vritt; trijya (radius) r."
-  },
-  {
-   "type": "p",
-   "text": "Jya (chord): vritt ke do binduon ko jodne wala rekhakhand; sabse badi jya = vyas (diameter) = 2r."
-  },
-  {
-   "type": "p",
-   "text": "Kendra se jya par khincha lamb (perpendicular) jya ko samdvibhajit karta hai."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -66,22 +278,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Ek hi chhap (arc) ke kon kendra par dugne hote hain (central angle = 2 x inscribed angle)."
-  },
-  {
-   "type": "p",
-   "text": "Ardhvritt (semicircle) ka kon 90 degree hota hai."
-  },
-  {
-   "type": "p",
-   "text": "Cyclic quadrilateral ke sammukh konon ka jod 180 degree."
-  },
-  {
-   "type": "p",
-   "text": "Upyog: pahiya, ghoomta fan, khel ka maidan, aur architecture ke dome."
   },
   {
    "type": "h2",
@@ -289,6 +485,60 @@
        "type": "case"
       }
      ]
+    },
+    {
+     "name": "Exercise (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Kendra se jya par daali gayi lamb kya karti hai?",
+       "a": "Jya ko samvi-bhaajit karti hai (do barabar hisson me baantti hai)."
+      },
+      {
+       "q": "Ardh-vritt ka kona kitna hota hai?",
+       "a": "90 degree - vyas par bana kona."
+      },
+      {
+       "q": "Chakriy chaturbhuj ka niyam likho.",
+       "a": "Samne wale kono ka jod 180 degree hota hai."
+      },
+      {
+       "q": "Kendra ka kona 140 degree ho to baaki bhaag ka kona?",
+       "a": "70 degree."
+      },
+      {
+       "q": "14 cm trijya wala vritt - paridhi aur kshetrafal (pi = 22/7)?",
+       "a": "C = 88 cm; A = 616 cm2."
+      },
+      {
+       "q": "Kisi bahari bindu se khinchi dono sparsh rekhaayein kaisi hoti hain?",
+       "a": "Barabar lambai ki."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Barabar jyaayein kendra se kaisi doori par?",
+       "a": "Barabar doori par."
+      },
+      {
+       "q": "Vritt-kshetr ka kshetrafal ka formula?",
+       "a": "(kona/360) x pi r^2."
+      },
+      {
+       "q": "Vyas 10 cm - trijya aur sabse badi jya?",
+       "a": "Trijya 5 cm; sabse badi jya 10 cm (vyas)."
+      },
+      {
+       "q": "Ek hi segment ke do kone 35 aur x hain to x?",
+       "a": "35 degree - barabar hote hain."
+      }
+     ],
+     "deep": true
     }
    ],
    "tag": "board-enriched"
@@ -299,5 +549,16 @@
    "title": "Yaad rakho",
    "text": "Kendra se lamb jya ko aadha karta hai - yeh sabse zyada kaam aata hai."
   }
- ]
+ ],
+ "deep_points": [
+  "Kendra (centre) se saman doori par binduon ka path - vritt; trijya (radius) r.",
+  "Jya (chord): vritt ke do binduon ko jodne wala rekhakhand; sabse badi jya = vyas (diameter) = 2r.",
+  "Kendra se jya par khincha lamb (perpendicular) jya ko samdvibhajit karta hai.",
+  "Ek hi chhap (arc) ke kon kendra par dugne hote hain (central angle = 2 x inscribed angle).",
+  "Ardhvritt (semicircle) ka kon 90 degree hota hai.",
+  "Cyclic quadrilateral ke sammukh konon ka jod 180 degree.",
+  "Upyog: pahiya, ghoomta fan, khel ka maidan, aur architecture ke dome."
+ ],
+ "deepened": true,
+ "deep_prefix": 2
 }

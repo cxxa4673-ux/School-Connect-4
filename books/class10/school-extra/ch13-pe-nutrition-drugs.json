@@ -15,24 +15,160 @@
    "text": "Health & PE: Nutrition, Drugs and Substance Abuse (Health & PE) - padho, samjho, karo."
   },
   {
-   "type": "p",
-   "text": "Santulit aahar aur hydration."
+   "type": "h2",
+   "text": "1. Kishore avastha me poshan - badhta shareer",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Nasha (drugs, tobacco, alcohol) sharir aur dimaag ko nuksaan."
+   "text": "10-19 saal ki umar me shareer sabse tez badhta hai - haddiyan lambi hoti hain, muscle banti hai, khoon badhta hai. Is samay khaane me protein, iron, calcium aur vitamin ki maang zyada hoti hai. Isliye thali ka wahi niyam: aadha sabzi-phhal, chauthai anaj (roti-chawal), chauthai protein (dal, andaa, chana, dahi), aur ek glass doodh + 8-10 glass paani. Chini, cold drink, chips aur fast food me energy hoti hai par poshan nahi - inhe \"khaali calorie\" kehte hain.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Nutrient",
+    "Kishore me kaam",
+    "Kahan milega"
+   ],
+   "rows": [
+    [
+     "Protein",
+     "Muscle aur sharir ki banawat",
+     "Dal, andaa, chana, paneer, doodh"
+    ],
+    [
+     "Iron",
+     "Khoon badhana - anaemia se bachav",
+     "Palak, gud, khajoor, dal"
+    ],
+    [
+     "Calcium",
+     "Haddi aur daant",
+     "Doodh, dahi, til, hari sabzi"
+    ],
+    [
+     "Vitamin A/C",
+     "Aankh aur rog-pratiraksha",
+     "Gajar, papita, santra, amla"
+    ],
+    [
+     "Fibre + paani",
+     "Pachan aur energy",
+     "Salad, sabzi, 8-10 glass paani"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Drugs aur substance abuse - sach aur bachav",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Peer pressure me \"na\" kehna seekho."
+   "text": "Drugs aur nasha (tobacco, gutkha, sharaab, ganja, chitta, aur \"energy\" ke naam par milne wali goliyaan) sabse pehle dimaag aur faisla lene ki shamta ko kharab karte hain. Shuruat aksar \"sirf ek baar, dost ke kehne par\" hoti hai, aur phir aadat ban jaati hai - kyunki nasha dimaag me anand ka signal baar-baar maangta hai. Iske nuksaan: padhai-dhyan kam, neend kharab, gussa, paise ki barbaadi, ghar me tanav, aur lambi bimariyan (khoon, liver, phephde, dimaag).",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Nasha chhodne me madad - counsellor aur helpline."
+   "text": "Bachav ke teen sutra: (1) \"nahi\" kehna seekho - dost ke dabav me bhi saaf mana karo; mana karne wale ka dost nahi, woh dabav wala bura hai. (2) sahi sangat - jinke saath khel, padhai aur mehnat me josh ho. (3) kisi ko nasha karte dekho to chhupao mat - ghar ke badon, teacher ya counsellor ko batao; aur madad ka number yaad rakho (Nasha Mukti Helpline 14446). Nasha chor pan ki kami nahi hoti; sahi raasta dhoondhne ki himmat ki kami hoti hai.",
+   "deep": true
   },
   {
-   "type": "p",
-   "text": "Khel aur acchi sangat - sabse achha bachav."
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Ek dost exam ke dabav me \"dhyan badhane wali goli\" lene ki baat karta hai. Tum kya karoge?",
+     ""
+    ],
+    [
+     "(1) Pehle shaant hokar baat karo - uski takleef suno; doosra sahi nahi hai.",
+     ""
+    ],
+    [
+     "(2) Saaf batao: bina doctor ki salah koi bhi goli dimaag aur shareer ko nuksaan karti hai, aur aadat ban sakti hai.",
+     ""
+    ],
+    [
+     "(3) Uske saath padhai ka time-table banao - asli \"dhyan badhane\" wala upay: 8 ghante neend, 30 minute khel, 45-10 ki padhai routine.",
+     ""
+    ],
+    [
+     "(4) Use teacher ya counsellor se milvao; zaroori ho to ghar ke badon ko batao - dost ki jaan bachane ke liye yeh jasoosi nahi, madad hai.",
+     ""
+    ],
+    [
+     "(5) Uske saath raho - akela na chhodo; roz 10 minute baat karo.",
+     ""
+    ],
+    [
+     "(6) Agar woh phir bhi zid kare to kisi bharose wale bade ko saath me le jaakar samjhao.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: \"sirf ek baar se kuch nahi hota\" maan lena - aadat yahi ek baar se shuru hoti hai. Doosri galti: exam ke stress me bina doctor ki salah koi bhi goli/powder lena. Teesri galti: dost ke nasha karne ko chhupana - chhupane se cheez gahri hoti hai, madad dene se rukti hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: poshan ka niyam - aadha sabzi-phal, chauthai anaj, chauthai protein. Nasha ke teen sutra - saaf \"nahi\", sahi sangat, aur badon ko batana. Nasha Mukti Helpline: 14446."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Khaali calorie ka matlab kya hai?   (Uttar: Energy to hai par poshan nahi - chips, cold drink.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Iron ki kami se kya hota hai?   (Uttar: Anaemia - thakan aur kamzori.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Meri thali",
+   "text": "Apne ek din ke khaane ki suchi likho aur usko thali ke naap se milaao - kitna anaj, kitna protein, kitni sabzi-phhal. Ek sudhaar likho.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Santulit aahar aur hydration.",
+    "Nasha (drugs, tobacco, alcohol) sharir aur dimaag ko nuksaan.",
+    "Peer pressure me \"na\" kehna seekho.",
+    "Nasha chhodne me madad - counsellor aur helpline.",
+    "Khel aur acchi sangat - sabse achha bachav."
+   ],
+   "deep": true
   },
   {
    "type": "table",
@@ -223,6 +359,45 @@
        "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
       }
      ]
+    },
+    {
+     "name": "Abhyas (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Kishore avastha me kaun se nutrient ki maang zyada hoti hai?",
+       "a": "Protein, iron, calcium aur vitamin."
+      },
+      {
+       "q": "Anaemia se bachne ke liye kya khaana chahiye?",
+       "a": "Palak, gud, khajoor aur dal - iron wala khaana."
+      },
+      {
+       "q": "Nasha dimaag par kya karta hai?",
+       "a": "Faisla lene ki shamta aur dhyan kharab karta hai - phir aadat ban jaati hai."
+      },
+      {
+       "q": "\"Nahi\" kehna kyun zaroori hai?",
+       "a": "Dost ke dabav se nasha shuru hota hai - saaf mana karna bachav hai."
+      },
+      {
+       "q": "Nasha Mukti Helpline number likho.",
+       "a": "14446."
+      },
+      {
+       "q": "Nasha karne wale dost ko kya karna chahiye?",
+       "a": "Chhupana nahi - badon/teacher/counsellor ko batana aur uske saath rehna."
+      },
+      {
+       "q": "Exam ke stress ka sahi upay kya hai?",
+       "a": "8 ghante neend, 30 minute khel, sahi time-table - goli nahi."
+      },
+      {
+       "q": "Fast food aur ghar ke khaane me farak batao.",
+       "a": "Fast food me energy zyada, poshan kam; ghar ke khaane me dono santulit."
+      }
+     ],
+     "deep": true
     }
    ],
    "tag": "board-enriched"
@@ -233,5 +408,14 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
   }
- ]
+ ],
+ "deep_points": [
+  "Santulit aahar aur hydration.",
+  "Nasha (drugs, tobacco, alcohol) sharir aur dimaag ko nuksaan.",
+  "Peer pressure me \"na\" kehna seekho.",
+  "Nasha chhodne me madad - counsellor aur helpline.",
+  "Khel aur acchi sangat - sabse achha bachav."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

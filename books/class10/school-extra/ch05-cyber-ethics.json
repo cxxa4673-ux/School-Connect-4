@@ -15,24 +15,159 @@
    "text": "IT 402: Cyber Ethics and Safety (Information Technology (IT 402)) - padho, samjho, karo."
   },
   {
-   "type": "p",
-   "text": "Cyber ethics - online niyam aur samman."
+   "type": "h2",
+   "text": "1. Cyber ethics - online aachar",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Copyright aur licence ka palan."
+   "text": "Cyber ethics ka matlab hai internet par wahi aachar jo asli duniya me rakhte hain - dusre ki izzat, unki cheez ki izzat, aur imaandaari. Netiquette (online shishtachar) ke aasan niyam: sabha me puraani baat dohrao mat, CAPITAL LETTERS me mat likho (chillane jaisa lagta hai), kisi ki photo bina poochhe mat daalo, aur kisi ke bare me aisi baat mat likho jo saamne kaha nahi ja sake.",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Identity theft aur phishing se bachav."
+   "text": "Copyright aur licence ka palan bhi isi ka hissa hai. Kisi ke likhe gaane, photo, video ya code ko bina anumati use karna ya apne naam se pesh karna chori hai. Free cheezon me bhi licence hota hai: open source ka matlab \"credit do aur niyam maano\". Plagiarism - kisi ki likhi baat apne naam se likhna - school me marks aur aage career par bhari padta hai. Sahi tarika: source likho, link do, aur jitna copy kiya ho usko quote me rakho.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Galat (unethical)",
+    "Sahi (ethical)"
+   ],
+   "rows": [
+    [
+     "Kisi ka password ya OTP maangna/use karna",
+     "Apna password raaz rakhna, OTP share na karna"
+    ],
+    [
+     "Pirated software ya movie download",
+     "Open-source ya licence wala software use karna"
+    ],
+    [
+     "Photo/video bina poochhe daalna",
+     "Anumati lena, credit dena"
+    ],
+    [
+     "Kisi ko online gaali-dhamki dena",
+     "Report karna aur block karna"
+    ],
+    [
+     "Jhoothi khabar failana",
+     "Soch samajh kar bhejna, source jaanchna"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Identity theft, phishing aur bachav",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Strong password, 2FA aur update."
+   "text": "Identity theft ka matlab hai koi tumhari jaankari (naam, janm tithi, aadhaar, OTP) churakar tumhari tarah pesh aana - bank se paisa nikalna, ya tumhare naam par kuch kharidna. Iska sabse aam raasta phishing hai: nakli email/website jo asli jaisi dikhti hai aur \"password/OTP daalo\" kehti hai. Yahan ek sutra yaad rakho: koi bhi sarkari ya bank website message ke link se OTP nahi maangti.",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Report - cybercrime.gov.in, helpline 1930."
+   "text": "Bachav ke chaar hathiyaar: (1) strong password - 10+ akshar, bade-chhote, ank, chinh, aur har account ka alag; (2) 2FA (two-factor authentication) - password ke saath OTP ya app; (3) regular update aur antivirus; (4) public Wi-Fi par bank kaam nahi. Kuch ho jaaye to turant report karo: cybercrime.gov.in ya helpline 1930, aur bank/school ko batao. Der karne se paisa wapas milne ke mauke kam ho jaate hain.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Ek dost ne online game me \"free 500 rupees\" ka link khola aur apna UPI PIN daal diya; thodi der me account se paisa gaya. Ab kya karna chahiye?",
+     ""
+    ],
+    [
+     "(1) Sabse pehle ghabrakar baar-baar try na kare - UPI app se account block kare ya bank ka helpline 1900-... wali number par call kare.",
+     ""
+    ],
+    [
+     "(2) Bank ko turant phone karke transaction batalo aur likhit sikayat do - paisa wapas milne ka mauka wahi rehti hai.",
+     ""
+    ],
+    [
+     "(3) cybercrime.gov.in par complaint darj karo, ya helpline 1930 par call karo - screenshot, transaction ID aur samay saath rakho.",
+     ""
+    ],
+    [
+     "(4) UPI PIN aur password aaj hi badlo, 2FA on karo.",
+     ""
+    ],
+    [
+     "(5) Ghar ke badon aur dost ko batao taaki woh bhi us link se bache.",
+     ""
+    ],
+    [
+     "(6) Aage se: sirf app ke andar pay karo, bahari link se nahi.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: OTP kisi ko batana - bank karmchari, \"delivery wala\" ya \"police\" - koi bhi nahi maangta. Doosri galti: har site par ek hi password rakhna. Teesri galti: gusse me online dhamki ya gaali dena - iska screenshot ban jaata hai aur ye cyber crime hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: teen niyam - password raaz, OTP sabse raaz, link par click se pehle soch. Report: cybercrime.gov.in ya 1930. Aur upar wala sutra: samman pehla, suvidha baad me."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Netiquette ke do niyam likho.   (Uttar: CAPS me na likhna; bina poochhe photo na daalna.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Plagiarism se bachne ka tarika?   (Uttar: Source likhna, quote karna aur credit dena.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Safety audit",
+   "text": "Apni 5 digital aadatein likho (password, 2FA, screen lock, app permission, update) aur har ek ke aage \"sahi/galat\" likhkar sudhaar ka plan banao.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Cyber ethics - online niyam aur samman.",
+    "Copyright aur licence ka palan.",
+    "Identity theft aur phishing se bachav.",
+    "Strong password, 2FA aur update.",
+    "Report - cybercrime.gov.in, helpline 1930."
+   ],
+   "deep": true
   },
   {
    "type": "table",
@@ -223,6 +358,45 @@
        "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
       }
      ]
+    },
+    {
+     "name": "Abhyas (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Cyber ethics ka matlab batao.",
+       "a": "Online duniya me sahi aachar - samman, imaandaari aur kanoon ka palan."
+      },
+      {
+       "q": "Copyright aur plagiarism me farak likho.",
+       "a": "Copyright = kisi ki cheez ka adhikaar; plagiarism = usko apne naam se pesh karna."
+      },
+      {
+       "q": "Identity theft kya hai?",
+       "a": "Kisi aur ki jaankari lekar uski tarah kaam karna - jaise uske naam par paisa nikalna."
+      },
+      {
+       "q": "Phishing se bachne ka ek niyam likho.",
+       "a": "Message ke link se password/OTP kabhi nahi."
+      },
+      {
+       "q": "2FA ka poora naam aur faayda?",
+       "a": "Two-Factor Authentication - password chori ho to bhi account safe."
+      },
+      {
+       "q": "Cyber crime ki report kahan karte hain?",
+       "a": "cybercrime.gov.in ya helpline 1930."
+      },
+      {
+       "q": "Public Wi-Fi par kya nahi karna?",
+       "a": "Bank ya password wala kaam nahi - data chori ho sakta hai."
+      },
+      {
+       "q": "Sahi netiquette ke do udaharan do.",
+       "a": "Reply me shishtachar, aur doosron ki jaankari/photos ka samman."
+      }
+     ],
+     "deep": true
     }
    ],
    "tag": "board-enriched"
@@ -233,5 +407,14 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
   }
- ]
+ ],
+ "deep_points": [
+  "Cyber ethics - online niyam aur samman.",
+  "Copyright aur licence ka palan.",
+  "Identity theft aur phishing se bachav.",
+  "Strong password, 2FA aur update.",
+  "Report - cybercrime.gov.in, helpline 1930."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

@@ -11,6 +11,186 @@
  "chapterTitle": "Unity in Diversity, or 'Many in the One'",
  "blocks": [
   {
+   "type": "h2",
+   "text": "1. Vividhta (diversity) kya hai?",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Vividhta ka matlab hai \"alag-alag hona\". Bharat me log alag bhashayein bolte hain, alag dharm maante hain, alag khana khaate hain aur alag tyohaar manaate hain. Yahi vividhta hamari pehchaan hai.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Bharat me 22 se zyada bhashayein samvidhaan me darj hain aur hazaaron boliyaan hain. Uttar me Kashmiri, pashchim me Gujarati-Marathi, purva me Bangla-Odia-Assami, dakshin me Tamil-Telugu-Kannada-Malayalam, aur beech me Hindi. Phir bhi sab Bharat ki bhashayein hain.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Vividhta ka kshetra",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Bhasha",
+     "Tamil, Bangla, Hindi, Marathi, Assami"
+    ],
+    [
+     "Dharm",
+     "Hindu, Muslim, Sikh, Isai, Bauddh, Jain, Parsi"
+    ],
+    [
+     "Tyohaar",
+     "Diwali, Eid, Christmas, Baisakhi, Pongal, Bihu"
+    ],
+    [
+     "Khana",
+     "dakshin ka idli-dosa, Punjab ka makki-roti, Bengal ka machhli-chawal"
+    ],
+    [
+     "Kapde",
+     "saree, salwar-kameez, dhoti-kurta, pheran, mekhla-chadar"
+    ],
+    [
+     "Nritya-sangeet",
+     "Bharatanatyam, Kathak, Bhangra, Garba, Bihu"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Ekta kaise banti hai?",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Vividhta ke saath ekta kyunki humare paas kuch sajha cheezein hain: ek samvidhaan, ek tiranga, ek rashtrageet, ek rashtriya pashu-pakshi aur ek hi desh ka naam. In sab ne humein ek doosre se jod diya hai.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Ekta ka matlab \"sab ek jaise ho jaayein\" nahi hai. Ekta ka matlab hai alag hote hue bhi ek doosre ka aadar karna, ek doosre ki madad karna aur ek desh ke nagrik hone par garv karna.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sajhi cheez",
+    "Ekta kaise dikhati hai"
+   ],
+   "rows": [
+    [
+     "Samvidhaan",
+     "sab nagrikon ko samaan adhikar deta hai"
+    ],
+    [
+     "Tiranga",
+     "sab tyohaaron aur rajyon ka sajha pratik"
+    ],
+    [
+     "Rashtrageet",
+     "Jana Gana Mana - sab milkar gaate hain"
+    ],
+    [
+     "Loktantra",
+     "har vote barabar - chhote-bade ka bhed nahi"
+    ],
+    [
+     "Sangam-sanskriti",
+     "ek tyohaar doosre dharm ke log bhi manaate hain"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: \"Vividhta me ekta\" ke do udaharan likho aur samjhao.",
+     ""
+    ],
+    [
+     "(1) Udaharan 1: Kerala me Onam aur Punjab me Baisakhi - dono alag tyohaar, par dono Bharat ke.",
+     ""
+    ],
+    [
+     "(2) Udaharan 2: alag bhasha bolne wale log ek hi rashtrageet gaate hain.",
+     ""
+    ],
+    [
+     "(3) Samjhao: alagata kabhi doori nahi banati, kyunki samvidhaan aur tiranga sabko jodte hain.",
+     ""
+    ],
+    [
+     "(4) Ant me likho: vividhta hamari shakti hai, kamzori nahi.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: ye likhna ki \"sab log ek jaise hain\". Vividhta sach hai - ekta uske upar khadi hoti hai. Isliye \"alag-alag hote hue bhi ek\" likho."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: \"diversity\" ka ulta \"uniformity\" (sab ek jaisa) hota hai. Bharat me diversity ko chhoda nahi jaata, use khazana maana jaata hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Bharat me kitni bhashayein samvidhaan me darj hain?   (Uttar: 22 bhashayein.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Ekta ke do sajhe pratik likho.   (Uttar: Samvidhaan aur tiranga (ya rashtrageet).)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Class ki jhanki",
+   "text": "Apni class ke 10 bachchon se poochho: unki bhasha, pasandida tyohaar aur pasandida khana. Table banao. Ant me likho - kya hamare paas koi ek sajhi cheez hai?",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Bharat me 22 se zyada bhashayein aur sainkdon boliyan hain. Har rajya ka khana, kapda aur tyohaar alag hai.",
+    "Phir bhi sab ek desh ke nagrik hain - yahi \"vividhta me ekta\" hai.",
+    "Ekta ke prateek: tiranga, rashtragaan, samvidhaan, chunav aur mela-bazaar.",
+    "Tyohaaron me sab milkar shaamil hote hain - Diwali, Eid, Christmas, Onam, Bihu, Pongal."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -35,10 +215,6 @@
    "text": "Alag-alag bhasha, khana, kapde aur tyohaar - par ek rashtra!"
   },
   {
-   "type": "p",
-   "text": "Bharat me 22 se zyada bhashayein aur sainkdon boliyan hain. Har rajya ka khana, kapda aur tyohaar alag hai."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -53,18 +229,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Phir bhi sab ek desh ke nagrik hain - yahi \"vividhta me ekta\" hai."
-  },
-  {
-   "type": "p",
-   "text": "Ekta ke prateek: tiranga, rashtragaan, samvidhaan, chunav aur mela-bazaar."
-  },
-  {
-   "type": "p",
-   "text": "Tyohaaron me sab milkar shaamil hote hain - Diwali, Eid, Christmas, Onam, Bihu, Pongal."
   },
   {
    "type": "table",
@@ -180,6 +344,68 @@
        "a": "Tyohaar ka arth: Diwali, Onam, Bihu, Pongal."
       }
      ]
+    },
+    {
+     "name": "Aage ke prashn (jawab ke saath)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Vividhta ka matlab kya hai?",
+       "a": "Alag-alag hona - bhasha, dharm, khana, kapde aur tyohaaron me alagata."
+      },
+      {
+       "q": "Vividhta me ekta ka matlab kya hai?",
+       "a": "Alag hote hue bhi ek desh ke nagrik hone ka bhav."
+      },
+      {
+       "q": "Bharat ki ekta banane wale teen pratik likho.",
+       "a": "Samvidhaan, tiranga aur rashtrageet."
+      },
+      {
+       "q": "Kya \"ekta\" ka matlab ek jaise hona hai?",
+       "a": "Nahi - ekta ka matlab aadar aur saath rehna hai."
+      },
+      {
+       "q": "Samvidhaan sabko kya deta hai?",
+       "a": "Samaan adhikar aur samaan samman."
+      },
+      {
+       "q": "Ek udaharan do jisme do dharmon ke log mil kar tyohaar manaate hain.",
+       "a": "Diwali par padosi ka saath ho, ya Eid par sab kheer baant kar khaayein."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas: humari pehchaan",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ek tyohaar jo saare desh me manaaya jaata hai likho.",
+       "a": "Independence Day / Gandhi Jayanti / Diwali (alag-alag kshetron me)."
+      },
+      {
+       "q": "Bharat me kitni boliyaan bolne wale log hain?",
+       "a": "Sainkdon - 1000 se zyada boliyaan."
+      },
+      {
+       "q": "Ek rajya ka naam aur uska ek tyohaar likho.",
+       "a": "Punjab - Baisakhi; Assam - Bihu; Kerala - Onam."
+      },
+      {
+       "q": "Sangam-sanskriti kise kehte hain?",
+       "a": "Jab alag dharm-aghyan ki paramparaayein milkar apna rang badalti hain - aadar ke saath."
+      },
+      {
+       "q": "Ek line likho: vividhta hamari shakti kyun hai?",
+       "a": "Kyunki alag-alag vichaar aur kalaayein milkar desh ko ameer banati hain."
+      },
+      {
+       "q": "Apne bhaasha ke do shabd likho jo doosre rajya me bhi same hain.",
+       "a": "Jaise \"paani\" ya \"maa\" - do boli/wording likh)."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -189,5 +415,13 @@
    "title": "Yaad rakho",
    "text": "Alag-alag phoolon ka ek hi bagicha - yahi Bharat hai."
   }
- ]
+ ],
+ "deep_points": [
+  "Bharat me 22 se zyada bhashayein aur sainkdon boliyan hain. Har rajya ka khana, kapda aur tyohaar alag hai.",
+  "Phir bhi sab ek desh ke nagrik hain - yahi \"vividhta me ekta\" hai.",
+  "Ekta ke prateek: tiranga, rashtragaan, samvidhaan, chunav aur mela-bazaar.",
+  "Tyohaaron me sab milkar shaamil hote hain - Diwali, Eid, Christmas, Onam, Bihu, Pongal."
+ ],
+ "deepened": true,
+ "deep_prefix": 0
 }

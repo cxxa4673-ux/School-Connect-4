@@ -15,6 +15,200 @@
    "text": "Vyakaran: Varnamala aur Uchcharan - shabd-arth, vakya aur abhyas."
   },
   {
+   "type": "h2",
+   "text": "1. वर्णमाला - संस्कृत की नींव",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "संस्कृत वर्णमाला में स्वर, व्यंजन और अयोगवाह होते हैं। स्वर 13 हैं - अ आ इ ई उ ऊ ऋ ए ऐ ओ औ (तथा अं अः)। व्यंजन वर्गों में बाँटे जाते हैं - स्पर्श (क से म तक), अनुनासिक (ङ ञ ण न म), अन्तस्थ (य र ल व) और ऊष्म (श ष स ह)। संयुक्त व्यंजन - क्ष, त्र, ज्ञ।",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "वर्ग",
+    "वर्ण"
+   ],
+   "rows": [
+    [
+     "स्वर",
+     "अ आ इ ई उ ऊ ऋ ए ऐ ओ औ"
+    ],
+    [
+     "स्पर्श (पाँच वर्ग)",
+     "क-वर्ग, च-वर्ग, ट-वर्ग, त-वर्ग, प-वर्ग"
+    ],
+    [
+     "अनुनासिक",
+     "ङ ञ ण न म"
+    ],
+    [
+     "अन्तस्थ",
+     "य र ल व"
+    ],
+    [
+     "ऊष्म",
+     "श ष स ह"
+    ],
+    [
+     "संयुक्त",
+     "क्ष त्र ज्ञ"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. उच्चारण का स्थान",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "उच्चारण स्थान के अनुसार वर्ण बोले जाते हैं - क-वर्ग कंठ से, च-वर्ग तालु से, ट-वर्ग मूर्धा से, त-वर्ग दंत से, प-वर्ग ओष्ठ से। अनुनासिक ङ ञ ण न म नाक से और ऊष्म श ष स ह घर्षण की आवाज़ से। सही उच्चारण से ही मंत्र और श्लोक का प्रभाव बनता है।",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "स्थान",
+    "वर्ण"
+   ],
+   "rows": [
+    [
+     "कंठ",
+     "क ख ग घ ङ, अ"
+    ],
+    [
+     "तालु",
+     "च छ ज झ ञ, इ"
+    ],
+    [
+     "मूर्धा",
+     "ट ठ ड ढ ण, ऋ"
+    ],
+    [
+     "दंत",
+     "त थ द ध न, ल"
+    ],
+    [
+     "ओष्ठ",
+     "प फ ब भ म, उ"
+    ],
+    [
+     "नासिका",
+     "अनुनासिक वर्ण"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. गुण और वृद्धि",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "स्वरों में गुण: अ + इ = ए, अ + उ = ओ, अ + ऋ = अर्। वृद्धि: अ + ए = ऐ, अ + ओ = औ। इन्हीं से संधि बनती है - देव + इन्द्र = देवेन्द्र, सूर्य + उदय = सूर्योदय। वर्णमाला सही न आए तो संधि, समास और छंद कुछ नहीं सधते।",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "प्रश्न: स्पर्श व्यंजनों के पाँच वर्ग लिखो और हर वर्ग का उच्चारण-स्थान बताओ।",
+     ""
+    ],
+    [
+     "(1) क-वर्ग (क ख ग घ ङ) - कंठ से।",
+     ""
+    ],
+    [
+     "(2) च-वर्ग (च छ ज झ ञ) - तालु से।",
+     ""
+    ],
+    [
+     "(3) ट-वर्ग (ट ठ ड ढ ण) - मूर्धा से।",
+     ""
+    ],
+    [
+     "(4) त-वर्ग (त थ द ध न) - दंत से।",
+     ""
+    ],
+    [
+     "(5) प-वर्ग (प फ ब भ म) - ओष्ठ से।",
+     ""
+    ],
+    [
+     "(6) अंत में लिखो: इसी क्रम से वर्णमाला में व्यंजन रखे गए हैं।",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "गलती: \"त\" और \"ट\", \"द\" और \"ड\" का उच्चारण एक जैसा करना। \"त\" दंत से (जीभ दाँतों पर) और \"ट\" मूर्धा से (जीभ ऊपर तालु की ओर) बोला जाता है - अंतर साफ़ रखो।"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "याद रखो: संस्कृत वर्णमाला विश्व की सबसे वैज्ञानिक वर्णमालाओं में मानी जाती है - क्योंकि वर्ण उच्चारण-स्थान के क्रम में रखे गए हैं। इसे पढ़ते समय मुँह की मुद्रा भी बदलती जाती है।"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "संस्कृत में स्वर कितने हैं?   (Uttar: तेरह (अ से अः तक)।)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "\"ट-वर्ग\" का उच्चारण-स्थान क्या है?   (Uttar: मूर्धा।)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "उच्चारण का अभ्यास",
+   "text": "हर वर्ग के पाँच वर्ण ज़ोर से बोलो (क ख ग घ ङ...) और महसूस करो कि जीभ कहाँ लग रही है। अंत में लिखो: कौन-सा वर्ण सबसे कठिन लगा।",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Svar (vowels) aur vyanjan (consonants).",
+    "Uchcharan sthaan - kanthya, talavya, murdhanya, dantya, oshthya.",
+    "\"Ka\" kanth se, \"cha\" talav se, \"ta\" murdhanya se.",
+    "Uchcharan saaf karne se likhna bhi sudhrta hai.",
+    "Abhyas: 10 shabd zor se uchcharan karo.",
+    "Vishay: uchcharan shiksha."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -35,14 +229,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Svar (vowels) aur vyanjan (consonants)."
-  },
-  {
-   "type": "p",
-   "text": "Uchcharan sthaan - kanthya, talavya, murdhanya, dantya, oshthya."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -57,22 +243,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "\"Ka\" kanth se, \"cha\" talav se, \"ta\" murdhanya se."
-  },
-  {
-   "type": "p",
-   "text": "Uchcharan saaf karne se likhna bhi sudhrta hai."
-  },
-  {
-   "type": "p",
-   "text": "Abhyas: 10 shabd zor se uchcharan karo."
-  },
-  {
-   "type": "p",
-   "text": "Vishay: uchcharan shiksha."
   },
   {
    "type": "table",
@@ -193,6 +363,68 @@
        "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
       }
      ]
+    },
+    {
+     "name": "आगे के प्रश्न (उत्तर सहित)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "स्वर और व्यंजन में अंतर लिखो।",
+       "a": "स्वर स्वयं बोले जाते हैं; व्यंजन स्वर की सहायता से।"
+      },
+      {
+       "q": "अनुनासिक वर्ण कौन-से हैं?",
+       "a": "ङ ञ ण न म।"
+      },
+      {
+       "q": "ऊष्म वर्ण कौन-से हैं?",
+       "a": "श ष स ह।"
+      },
+      {
+       "q": "संयुक्त व्यंजन के तीन उदाहरण लिखो।",
+       "a": "क्ष, त्र, ज्ञ।"
+      },
+      {
+       "q": "\"अ + इ\" से क्या बनता है?",
+       "a": "ए (गुण)।"
+      },
+      {
+       "q": "उच्चारण स्थान के अनुसार वर्ण क्यों रखे गए?",
+       "a": "ताकि उच्चारण सही और वैज्ञानिक रहे।"
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "अभ्यास - वर्ण विचार",
+     "type": "extra",
+     "items": [
+      {
+       "q": "\"कं\" में कौन-सा अनुस्वार है?",
+       "a": "कं - अनुस्वार (ं) सहित।"
+      },
+      {
+       "q": "\"ह\" किस वर्ग का वर्ण है?",
+       "a": "ऊष्म वर्ग।"
+      },
+      {
+       "q": "\"य र ल व\" को क्या कहते हैं?",
+       "a": "अन्तस्थ व्यंजन।"
+      },
+      {
+       "q": "संस्कृत में \"अ\" का उच्चारण कहाँ से होता है?",
+       "a": "कंठ से।"
+      },
+      {
+       "q": "\"ऋ\" का उच्चारण-स्थान लिखो।",
+       "a": "मूर्धा।"
+      },
+      {
+       "q": "\"प\" और \"फ\" में अंतर बताओ।",
+       "a": "फ = प + महाप्राण (ह की ध्वनि) - दोनों ओष्ठ से।"
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -202,5 +434,15 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: roz 5 minute uchcharan abhyas karo."
   }
- ]
+ ],
+ "deep_points": [
+  "Svar (vowels) aur vyanjan (consonants).",
+  "Uchcharan sthaan - kanthya, talavya, murdhanya, dantya, oshthya.",
+  "\"Ka\" kanth se, \"cha\" talav se, \"ta\" murdhanya se.",
+  "Uchcharan saaf karne se likhna bhi sudhrta hai.",
+  "Abhyas: 10 shabd zor se uchcharan karo.",
+  "Vishay: uchcharan shiksha."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

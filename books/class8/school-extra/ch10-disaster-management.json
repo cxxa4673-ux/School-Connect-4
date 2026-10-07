@@ -15,24 +15,191 @@
    "text": "Disaster Management (GK) - padho, samjho, karo."
   },
   {
-   "type": "p",
-   "text": "Aapda - prakritik (bhookamp, baadh) ya manav (aag, pradushan)."
+   "type": "h2",
+   "text": "1. Aapda kya hai?",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Pehle, davaiya, aakhri (before, during, after) - 3 charan."
+   "text": "Aapda (disaster) wo chhoti ya badi ghatna hai jo achanak aanewali ho aur jaan-maan-dhan ka bada nuksaan kare. Do prakar: prakritik aapda - bhukamp (earthquake), baadh, sookha, toofan, tsunami, bhooskharan; aur manav-krit aapda - aag, rail-durghatna, rasayan-gas leak, sadein ka bhidbhad. Aapda se pehle ki taiyari ko \"aapda prabandhan\" kehte hain - ise teen hisson me baantte hain: pehle (taiyari), dauran (bachav) aur baad me (punarvasa aur madad)",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Aapda",
+    "Pehchaan",
+    "Kya karein"
+   ],
+   "rows": [
+    [
+     "Bhukamp",
+     "Zameen ka hilna",
+     "Mazboot mez ke neeche; lift se na chadhein"
+    ],
+    [
+     "Baadh",
+     "Nadi-talab ka bhar dena",
+     "Oonchi jagah jaayein; bijli chhuein nahi"
+    ],
+    [
+     "Aag",
+     "Dhuaan aur lau",
+     "Ruk kar, lipte kapde se dhak kar niklein; 101"
+    ],
+    [
+     "Toofan",
+     "Aandhi-tufaan",
+     "Ghar ke andar - khidki door; radio sunein"
+    ],
+    [
+     "Sookha",
+     "Baarish na hona",
+     "Paani bachao; fasal bima; drip"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Aapda ke dauran ke saat niyam",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Bhookamp me Drop-Cover-Hold."
+   "text": "Aapda ke dauran: (1) ghabrana nahi - shaant raho, suraj saans lo (2) pehle apni suraksha, phir doosron ki - warna dono fans jaate hain (3) bijli aur gas band karo (4) bade ki baat maano - school ki drill yaad karo (5) afwaah na phailao - sirf sarkari khabar par bharosa (6) emergency number yaad rakho - 112, 101 (fire), 108 (ambulance), 1078 (disaster) (7) doosron ki madad karo - paani, kamble, khoon.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Number",
+    "Kaam"
+   ],
+   "rows": [
+    [
+     "112",
+     "Sabhi aapda - ek number"
+    ],
+    [
+     "101",
+     "Fire brigade - aag"
+    ],
+    [
+     "108 / 102",
+     "Ambulance - ilaaj"
+    ],
+    [
+     "1078",
+     "Aapda prabandhan - baadh-bhukamp"
+    ],
+    [
+     "1098 / 1090",
+     "Bachcha / Mahila helpline"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Aapda ke baad aur taiyari",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Baadh me unchi jagah aur saaf paani."
+   "text": "Aapda ke baad: ghaayalon ki madad, paani ka intezam, jagah ki safai, aur \"punarnirman (reconstruction)\" Taiyari ke tarike: school me drill - \"bhukamp me bachav\", ghar me pehli madad (first-aid) ka dabba, khaana-paani ka reserve, torche-battery, zaroori dastavez ki copy aur paanch sadasya ke \"family plan\" - kahan milna hai, kaun kya laayega. Taiyari se bachav - yeh hi asli formula hai: \"Taiyari = 90% bachav\"",
+   "deep": true
   },
   {
-   "type": "p",
-   "text": "Aapda ke liye taiyari - mock drill."
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Bhukamp ke waqt school me hone wale chaar zaroori kadam likho",
+     ""
+    ],
+    [
+     "(1) Zameen hile to turant \"ruk kar, jhuk kar, pakad kar\" - mazboot bench/mez ke neeche jaao",
+     ""
+    ],
+    [
+     "(2) Khidki-shishe aur almari se door raho - doosri thok (aftershock) ke liye tayaar raho",
+     ""
+    ],
+    [
+     "(3) Hilti band hone par school ke khule maidan me jaao - building se door",
+     ""
+    ],
+    [
+     "(4) Bhaag-daud mat karo, lift ka istemal bilkul nahi - seedhiyan use karo",
+     ""
+    ],
+    [
+     "(5) Baad me teacher ke anusaar haazari-do, madad karo aur afwaah na phailao - dhiraj hi bachaata hai",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: bhukamp me bhaag kar seedhiyan/lift par jaana ya khidki par jhukna. Lift me phans jaana sabse khatarnak hai. Aur afwaahi khabar (jaise \"kaal teen baje bhukamp aayega\") sirf dar failati hai - aisi khabar ko kisi ko na bhejo"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: \"aapda\" ka doosra naam \"achanakparn (suddenness)\" hai - isliye jawab bhi achanak aur tayyar chahiye. Bharat me \"NDMA (National Disaster Management Authority)\". Aapda par kaam karti hai aur \"Aapatkaleen (emergency)\" me sena-NDRF madad ko pahunchti hai - NDRF ko \"rescue ke hero\" kehte hain"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Aapda ke teen daur?   (Uttar: Pehle (taiyari), dauran (bachav), baad (punarnirman))"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Aag ke liye emergency number?   (Uttar: 101 (aur 112 sabhi aapda ke liye))"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Family plan",
+   "text": "Apne ghar ka aapda-plan banao: nikalne ka rasta, milne ki jagah, emergency numbers, first-aid box aur ek torche 8 panktiyon me likho",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Aapda - prakritik (bhookamp, baadh) ya manav (aag, pradushan).",
+    "Pehle, davaiya, aakhri (before, during, after) - 3 charan.",
+    "Bhookamp me Drop-Cover-Hold.",
+    "Baadh me unchi jagah aur saaf paani.",
+    "Aapda ke liye taiyari - mock drill."
+   ],
+   "deep": true
   },
   {
    "type": "table",
@@ -152,6 +319,37 @@
        "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
       }
      ]
+    },
+    {
+     "name": "Abhyas (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Prakritik aur manav-krit aapda ke do-do udaharan?",
+       "a": "Prakritik - bhukamp, baadh; manav krit - aag, gas leak"
+      },
+      {
+       "q": "Aapda me sabse pehle kya karna?",
+       "a": "Ghabrana nahi - shaant reh kar suraj saans aur apni suraksha"
+      },
+      {
+       "q": "NDRF ka kaam kya hai?",
+       "a": "Aapda me logon ko bachana - rescue aur relief"
+      },
+      {
+       "q": "Taiyari me kya-kya rakhein?",
+       "a": "First-aid box, paani-khaana, torche, dastavez ki copy, emergency number"
+      },
+      {
+       "q": "Afwaah kyun khatarnak?",
+       "a": "Log galat faisla karte hain - bheed aur bhaag-daud se nuksaan badhta hai"
+      },
+      {
+       "q": "School drill ka faayda?",
+       "a": "Sahi abhyas - aapda me kya karna hai, yeh yaad rah jaata hai"
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -161,5 +359,14 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
   }
- ]
+ ],
+ "deep_points": [
+  "Aapda - prakritik (bhookamp, baadh) ya manav (aag, pradushan).",
+  "Pehle, davaiya, aakhri (before, during, after) - 3 charan.",
+  "Bhookamp me Drop-Cover-Hold.",
+  "Baadh me unchi jagah aur saaf paani.",
+  "Aapda ke liye taiyari - mock drill."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

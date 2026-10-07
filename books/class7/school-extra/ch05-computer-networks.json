@@ -15,24 +15,186 @@
    "text": "Computer Networks (Computer / IT) - padho, samjho, karo."
   },
   {
-   "type": "p",
-   "text": "Network - do ya adhik computer jude hue."
+   "type": "h2",
+   "text": "1. Network kya hai?",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "LAN - chhota area (school, ghar)."
+   "text": "Jab do ya do se zyada computer aapas me jod diye jaate hain - taaki woh file, printer aur internet shaamil kar sakein - to use \"network\" kehte hain. Network se faayda: file ek jagah rakho, sab use kar sakte hain; ek printer sabke kaam aata hai; aur baat-cheet (communication) turant hoti hai. Jaise ek class ke laptop ek hi Wi-Fi se jude ho, woh bhi network hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Network ka prakar",
+    "Kshetra",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "PAN",
+     "Ek aadmi ke paas",
+     "Phone + earbuds + smartwatch"
+    ],
+    [
+     "LAN",
+     "Ek building/school",
+     "School ka computer lab"
+    ],
+    [
+     "MAN",
+     "Ek shahar",
+     "Cable/internet ek shahar me"
+    ],
+    [
+     "WAN",
+     "Bade ilaake/desh",
+     "Internet, bank ke ATM network"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Network ke saadhan (devices)",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "WAN - bada area (desh, duniya) - Internet bhi."
+   "text": "Network me kaam aane wale saadhan - (1) NIC (Network Interface Card): computer me laga card jo network se jodta hai. (2) Switch: ek building ke andar computer jodta hai. (3) Router: do alag network jodta hai aur internet pahunchata hai. (4) Modem: line ka signal ko internet signal me badalta hai. (5) Wi-Fi (wireless): bina taar ke network. Har saadhan ka apna kaam hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Device",
+    "Kaam"
+   ],
+   "rows": [
+    [
+     "NIC",
+     "Computer ko network se jodna"
+    ],
+    [
+     "Switch / Hub",
+     "Ek hi network me computer jodna"
+    ],
+    [
+     "Router",
+     "Network ko network se jodna - internet dena"
+    ],
+    [
+     "Modem",
+     "Signal ko internet me badalna"
+    ],
+    [
+     "Access point",
+     "Wi-Fi ka signal dena"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Topology aur Wi-Fi",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Wireless network - Wi-Fi se bina taar."
+   "text": "Topology matlab computer jodne ka tarika. Star topology me sab ek central switch se jude hote hain - kharab ek computer se poora network nahi rukta, isliye aaj yahi sabse zyada chalta hai. Bus me ek hi tar (cable) sabke beech, ring me gol daayra - dono purane hain. Wi-Fi me taar ki jagah radio tarangen hoti hain; signal ki pahunch ke hisaab se password rakhna zaroori hai - khula Wi-Fi se data chori ho sakta hai.",
+   "deep": true
   },
   {
-   "type": "p",
-   "text": "Network se file, printer aur internet share hote hain."
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: School ke computer lab ka network banane ke kadam likho.",
+     ""
+    ],
+    [
+     "(1) Har computer me NIC hona chahiye (aaj kaal LAN card sab me built-in hota hai).",
+     ""
+    ],
+    [
+     "(2) Sab computer ko ek switch se cable se jodo - yeh star topology ban gayi.",
+     ""
+    ],
+    [
+     "(3) Switch ko router se jodo, router ko modem/internet line se.",
+     ""
+    ],
+    [
+     "(4) Har computer ko file-printer sharing ke liye settings me on karo.",
+     ""
+    ],
+    [
+     "(5) Server par teachers ka material rakho - sab padh sakein. Aakhir me likho: isse ek printer se poora lab chalta hai aur internet bhi sab ko milta hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: switch aur router ko ek samajhna. Switch ek hi network ke andar computer jodta hai; router do network ke beech pul (bridge) ka kaam karta hai aur internet pahunchata hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: internet khud \"network of networks\" hai. IP address computer ka pata hota hai (jaise 192.168.1.5), aur Wi-Fi ke liye password me bade-chhote akshar, number aur chinh rakho - \"123456\" jaise password 1 second me tut jaate hain."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "LAN aur WAN me antar likho.   (Uttar: LAN chhote ilaake ka (ek building), WAN bade ilaake ya desh-bhar ka network.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Router ka kaam kya hai?   (Uttar: Network ko doosre network se jodta hai - internet pahunchata hai.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Network ka naksha",
+   "text": "Apne school lab ka naksha banao - computer, switch, router, modem, printer. Neeche likho: kaunsa saadhan kis se juda hai.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Network - do ya adhik computer jude hue.",
+    "LAN - chhota area (school, ghar).",
+    "WAN - bada area (desh, duniya) - Internet bhi.",
+    "Wireless network - Wi-Fi se bina taar.",
+    "Network se file, printer aur internet share hote hain."
+   ],
+   "deep": true
   },
   {
    "type": "table",
@@ -152,6 +314,68 @@
        "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
       }
      ]
+    },
+    {
+     "name": "Exercise (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Network ke do faayde likho.",
+       "a": "File-printer sharing aur turant baat-cheet; internet sab ko."
+      },
+      {
+       "q": "NIC ka poora naam kya hai?",
+       "a": "Network Interface Card."
+      },
+      {
+       "q": "Modem ka kaam batao.",
+       "a": "Signal ko internet signal me badalna."
+      },
+      {
+       "q": "Star topology ka faayda kya hai?",
+       "a": "Ek computer kharab ho to poora network nahi rukta."
+      },
+      {
+       "q": "Wi-Fi me taar kyun nahi lagti?",
+       "a": "Radio tarangon se data jaata hai - wireless."
+      },
+      {
+       "q": "Khula Wi-Fi khatarnak kyun hai?",
+       "a": "Bina password wale network se data chori/dekhna aasan ho jata hai."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas",
+     "type": "extra",
+     "items": [
+      {
+       "q": "PAN aur LAN me antar likho.",
+       "a": "PAN ek aadmi ke paas ke gadgets; LAN ek building ka network."
+      },
+      {
+       "q": "Ek network ka ek udaharan apne ghar se do.",
+       "a": "Ghar ka Wi-Fi par phone + laptop + TV."
+      },
+      {
+       "q": "Switch aur hub me antar?",
+       "a": "Switch sahi computer ko data bhejta hai; hub sabko - isliye hub dheema."
+      },
+      {
+       "q": "IP address kya hai?",
+       "a": "Network me computer ka pata - jaise 192.168.1.5."
+      },
+      {
+       "q": "Internet kise kehte hain?",
+       "a": "Duniya-bhar ke networks ka jod - \"network of networks\"."
+      },
+      {
+       "q": "Ek line: network bina kya hota?",
+       "a": "Alag-alag computer - ek doosre se baat nahi kar sakte."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -161,5 +385,14 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
   }
- ]
+ ],
+ "deep_points": [
+  "Network - do ya adhik computer jude hue.",
+  "LAN - chhota area (school, ghar).",
+  "WAN - bada area (desh, duniya) - Internet bhi.",
+  "Wireless network - Wi-Fi se bina taar.",
+  "Network se file, printer aur internet share hote hain."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

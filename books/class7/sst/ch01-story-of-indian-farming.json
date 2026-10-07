@@ -15,6 +15,188 @@
    "text": "Bharat ki kheti - 10,000 saal purani kahani!"
   },
   {
+   "type": "h2",
+   "text": "1. Kheti ki shuruaat - 10,000 saal ki yatra",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Aaj se lagbhag 10,000 saal pehle insaan shikaar (hunting) aur phal-jamane se guzar-basar karta tha. Phir usne pakaya - ki beej boye jayein to paudhe ugte hain. Yahi \"farming\" ya kheti ka janm tha. Kheti ne insaan ko ek jagah ruk kar rehna sikhaya, gaon bane, anaaj (surplus) bacha, aur is bache hue anaaj se vyapar aur shahar bane. Isi liye kheti ko \"civilisation ki neev\" kehte hain.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Samay",
+    "Bharat me kya hua"
+   ],
+   "rows": [
+    [
+     "~7000-3000 BCE",
+     "Mehrgarh, Baluchistan me gehun-jau ki kheti"
+    ],
+    [
+     "~3000 BCE",
+     "Indus Valley (Harappa) - sinchai, hal, godown"
+    ],
+    [
+     "~1500-500 BCE",
+     "Vedic kaal - kheti ka vistaar, gau-palan"
+    ],
+    [
+     "~500 BCE-1200 CE",
+     "Loha ke auzaar, tank, nahr, anaaj-vyapar"
+    ],
+    [
+     "1947 ke baad",
+     "Hari Kranthi, MSP, Green Revolution"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Kheti ke liye kya chahiye",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Kheti ke paanch zaroori saadhan hote hain - (1) upjau mitti, (2) paani (barish ya sinchai), (3) dhoop/suitable mausam, (4) beej aur khad, (5) mehnat aur auzaar. Inme se koi ek kami ho to paidavar (yield) girti hai. Isliye kisan fasal chunte waqt mausam aur mitti dono dekhta hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Saadhan",
+    "Bharat me udaharan"
+   ],
+   "rows": [
+    [
+     "Upjau mitti",
+     "Ganga ka maidan - alluvial"
+    ],
+    [
+     "Paani",
+     "Nahr, kuwa, boring, barish"
+    ],
+    [
+     "Mausam",
+     "Kharif (monsoon), Rabi (sardi)"
+    ],
+    [
+     "Beej",
+     "Unnat beej - HYV"
+    ],
+    [
+     "Auzaar",
+     "Hal, tractor, combine, sprinkler"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Fasal ke prakar aur mausam",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Bharat me teen main fasal-kram hain - Kharif (June-July me boai, Oct-Nov me katai: dhan, makka, kapas, ganna), Rabi (Oct-Dec me boai, March-April me katai: gehun, chana, sarso) aur Zaid (March-April me boai, June me katai: tarbuz, kheera, moong). Barish ka pattern fasal ka sabse bada faisla karta hai.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Kheti ne insaan ke jeevan me kaun-se badlav laaye? Chaar baat likho.",
+     ""
+    ],
+    [
+     "(1) Insaan shikaar karne ke bajaye ek jagah ruk gaya (settled ho gaya).",
+     ""
+    ],
+    [
+     "(2) Gaon aur phir shahar basne lage.",
+     ""
+    ],
+    [
+     "(3) Anaaj bachne laga to vyapar aur naye kaam shuru hue.",
+     ""
+    ],
+    [
+     "(4) Mitti, paani aur mausam ka gyaan badha - vigyan ki shuruaat.",
+     ""
+    ],
+    [
+     "(5) Aakhir me likho: isliye kheti hi Bharat ki sabhyata aur arthvyavastha ki neev hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: ye sochna ki kheti sirf \"anaaj ugna\" hai. Kheti ek vyavastha hai - beej, paani, khad, auzaar, mandi, transport sab judte hain. Sawaal me \"kisan ki zindagi\" ya \"kheti ke kadam\" poocha jaaye to poora chain likho, sirf ek shabd nahi."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: \"Hari Kranthi\" (Green Revolution) 1960-70 ke dashak me aayi - unnat beej, khad aur sinchai se paidavar badhi. MS Swaminathan ko iska janak kehte hain. Punjab, Haryana aur Uttar Pradesh me iska sabse bada asar dikha."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Kheti ki shuruaat kahan aur kab hue?   (Uttar: Baluchistan ke Mehrgarh me, ~7000-3000 BCE ke aas-paas.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Kharif aur Rabi me main antar kya hai?   (Uttar: Kharif monsoon (June-July boai) ki fasal; Rabi sardi ki - Oct-Dec boai, March-April katai.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Apne khet ka naksha",
+   "text": "Apne area me koi khet dekho ya yaad karo. Kaagaz par naksha banao - well/tubewell, nahr, khet, mandi, sadak. Neeche likho: kaun-kaun se saadhan agaye wahan.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Kheti ki shuruaat Bharat me lagbhag 7000-9000 saal pehle hui - Mehrgarh (Balochistan) me gehun aur jau ugaaye gaye.",
+    "Fasal ka chunav mausam par nirbhar karta hai - kharif (monsoon), rabi (sardi), zaid (garmi).",
+    "Sinchai ke tarike badle - kuan, nahar, talaab, aur aaj drip/trickle sinchai aur sprinkler.",
+    "Hari kranti (1960-70) me M.S. Swaminathan aur Norman Borlaug ki madad se gehun-chawal ki paidavar badhi.",
+    "Aaj ke chunaute: kam zameen, zyada log, paani ki kami, mitti ka kharab hona aur jeev-vividhta ka nuksan.",
+    "Jaivik kheti (organic farming) phir se lokpriya ho rahi hai - bina rasayanik khad ke."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -35,14 +217,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Kheti ki shuruaat Bharat me lagbhag 7000-9000 saal pehle hui - Mehrgarh (Balochistan) me gehun aur jau ugaaye gaye."
-  },
-  {
-   "type": "p",
-   "text": "Fasal ka chunav mausam par nirbhar karta hai - kharif (monsoon), rabi (sardi), zaid (garmi)."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -57,22 +231,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Sinchai ke tarike badle - kuan, nahar, talaab, aur aaj drip/trickle sinchai aur sprinkler."
-  },
-  {
-   "type": "p",
-   "text": "Hari kranti (1960-70) me M.S. Swaminathan aur Norman Borlaug ki madad se gehun-chawal ki paidavar badhi."
-  },
-  {
-   "type": "p",
-   "text": "Aaj ke chunaute: kam zameen, zyada log, paani ki kami, mitti ka kharab hona aur jeev-vividhta ka nuksan."
-  },
-  {
-   "type": "p",
-   "text": "Jaivik kheti (organic farming) phir se lokpriya ho rahi hai - bina rasayanik khad ke."
   },
   {
    "type": "table",
@@ -190,6 +348,68 @@
        "a": "Apne shabdon me likho: Kheti ki shuruaat Bharat me lagbhag 7000-9000 saal pehle hui - Mehrgarh (Balochistan) me gehun aur jau ugaaye gaye. Fasal ka chunav mausam par nirbhar karta hai - kharif (monsoon), rabi (sardi), zaid (garmi)."
       }
      ]
+    },
+    {
+     "name": "Exercise (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Kheti ke liye zaroori paanch saadhan likho.",
+       "a": "Upjau mitti, paani, mausam, beej-khad aur auzaar-mehnat."
+      },
+      {
+       "q": "Indus Valley ke log sinchai ke liye kya karte the?",
+       "a": "Nahr aur tank banaate the - suni hui mitti me kheti."
+      },
+      {
+       "q": "Rabi fasal ke do udaharan do.",
+       "a": "Gehun aur chana."
+      },
+      {
+       "q": "Zaid fasal kis mausam ki hoti hai?",
+       "a": "Garmi (March-June) - tarbuz, kheera."
+      },
+      {
+       "q": "Green Revolution ka kya asar hua?",
+       "a": "Paidavar badha, khadyan-suraksha (food security) sudhri."
+      },
+      {
+       "q": "Kheti ko \"civilisation ki neev\" kyun kehte hain?",
+       "a": "Kyunki kheti se sthir jeevan, gaon-shahar aur vyapar shuru hua."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas",
+     "type": "extra",
+     "items": [
+      {
+       "q": "\"Surplus\" ka kya matlab hai?",
+       "a": "Zaroorat se zyada anaaj bachna."
+      },
+      {
+       "q": "Mitti aur fasal ka rishta batao.",
+       "a": "Upjau mitti (alluvial/kaali) me achhi fasal hoti hai."
+      },
+      {
+       "q": "Sinchai ke do saadhan likho.",
+       "a": "Kuwa/boring, nahr (canal)."
+      },
+      {
+       "q": "Kya kheti bina paani ho sakti hai?",
+       "a": "Bahut kam - barish pe nirbhar \"rain-fed\" kheti hoti hai, par risk zyada."
+      },
+      {
+       "q": "Tumhare ghar ka anaaj kahan se aata hai?",
+       "a": "Mandi/kisan se - transport se dukaan tak."
+      },
+      {
+       "q": "Ek line me likho: kisan ka sabse bada partner kaun?",
+       "a": "Mausam aur mitti - ya \"prakriti\"."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -199,5 +419,15 @@
    "title": "Yaad rakho",
    "text": "Kheti hamari sabhyata ki jad hai - kisan ka samman karo."
   }
- ]
+ ],
+ "deep_points": [
+  "Kheti ki shuruaat Bharat me lagbhag 7000-9000 saal pehle hui - Mehrgarh (Balochistan) me gehun aur jau ugaaye gaye.",
+  "Fasal ka chunav mausam par nirbhar karta hai - kharif (monsoon), rabi (sardi), zaid (garmi).",
+  "Sinchai ke tarike badle - kuan, nahar, talaab, aur aaj drip/trickle sinchai aur sprinkler.",
+  "Hari kranti (1960-70) me M.S. Swaminathan aur Norman Borlaug ki madad se gehun-chawal ki paidavar badhi.",
+  "Aaj ke chunaute: kam zameen, zyada log, paani ki kami, mitti ka kharab hona aur jeev-vividhta ka nuksan.",
+  "Jaivik kheti (organic farming) phir se lokpriya ho rahi hai - bina rasayanik khad ke."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

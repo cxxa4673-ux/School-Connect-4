@@ -15,24 +15,164 @@
    "text": "Art: Painting with Composition (Art Education) - padho, samjho, karo."
   },
   {
-   "type": "p",
-   "text": "Composition - chitr me cheezon ka sanyojan."
+   "type": "h2",
+   "text": "1. Sanyojan - tasveer ka dhancha",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Rule of thirds - chitr ko 3x3 me socho."
+   "text": "Composition ka matlab hai tasveer ke andar cheezein kahan rakhi gayi hain. Do student ek hi drishya banayein - ek me sundar composition ho aur doosre me sab kuch beech me thoos diya ho - to pehla hi sabko achha lagega. Achha composition aankh ko ghumata hai: koi cheez dekhne se pehle aankh ek raaste se doosri cheez tak jaati hai aur tasveer zinda lagti hai.",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Focus (mukhya bindu) ek rakho."
+   "text": "Rule of thirds (ek-tihai niyam) sabse aasan hai: tasveer ko 3x3 ka jaali (grid) maano; mukhya cheez ko kinare ke teesre hisse par rakho, bilkul beech me nahi. Aur sirf ek focus (mukhya bindu) rakho - jahan sabse gehri roshni aur sabse sookshm detail ho. Baaki sab focus ki or hi le jaana chahiye.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Bhaag",
+    "Kya hota hai",
+    "Kaise banate hain"
+   ],
+   "rows": [
+    [
+     "Foreground (aage)",
+     "Nazdeek ki cheez - gehri-dekhne wali",
+     "Gehre rang, bada aakar"
+    ],
+    [
+     "Middle ground",
+     "Mukhya drishya",
+     "Sabse saaf aur detail wala"
+    ],
+    [
+     "Background (peeche)",
+     "Door ki cheezein",
+     "Halke rang, dhundhla"
+    ],
+    [
+     "Focus",
+     "Aankh ka pehla thikana",
+     "Gehri roshni + sharp detail"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Composition banane ke chaar hathiyaar",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Foreground, middle ground, background."
+   "text": "Pehla: leading line - sadak, nadi, ya rekha jo aankh ko seedha focus tak le jaaye. Doosra: odd number - 3 phool 2 se zyada sundar lagte hain, kyunki aankh beech wale par ruk jaati hai. Teesra: contrast - gehre ke saamne halka, chhote se bade ka farak. Chautha: khaali jagah (negative space) - tasveer me saans lene ki jagah chhodo; har jagah bhar dena aankh ko thakta hai.",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Composition se chitr baat karta hai."
+   "text": "Aur sabse zaroori: roushan aur chhaya ka naap. Poori tasveer me roshni ek hi dishaa se aani chahiye, chahe tum kisi kapde ya patte par kaam kar rahe ho. Isi ek niyam se beginner ki tasveer bhi experienced lagti hai.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Ek drishya hai - nadi, us par pul, aur pul ke aage ek ped. Iska achha composition banao.",
+     ""
+    ],
+    [
+     "(1) Kaagaz ko 3x3 jaali me socho.",
+     ""
+    ],
+    [
+     "(2) Nadi ko neeche wale teesre hisse me left se right chalao - yahi leading line banegi, jo aankh ko pul tak le jaayegi.",
+     ""
+    ],
+    [
+     "(3) Pul ko 2/3 ki jagah (right third) rakho, beech me nahi.",
+     ""
+    ],
+    [
+     "(4) Ped ko pul ke peeche left me - background me halke rang me.",
+     ""
+    ],
+    [
+     "(5) Focus pul ka woh hissa ho jahan dhoop pad rahi hai; wahan sabse saaf detail.",
+     ""
+    ],
+    [
+     "(6) Aasmaan me thodi khaali jagah chhodo; ek chhota badal left top par, sab kuch na bharo.",
+     ""
+    ],
+    [
+     "(7) Aakhir me: roshni ka raasta ek - dhoop left se, to pul ke daaye nishaan gehre.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: mukhya cheez ko bilkul beech me rakhna - tasveer bina jaan lagti hai. Doosri galti: poori tasveer bhar dena; aankh ko rukne ki jagah nahi milti. Teesri galti: roshni ka raasta alag-alag - kuch cheezein left se roshan, kuch right se; isse tasveer \"galat\" dikhti hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: 3x3 jaali, ek focus, leading line, aur khaali jagah. Aage gehra, peeche halka - doors ki gehrai isi se banati hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Rule of thirds mein mukhya cheez kahan rakhte hain?   (Uttar: Teesre hisse wali line par - beech me nahi.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Background ke rang kaise rakhte hain?   (Uttar: Halke - door ki room/dhundh ka asar.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Ek drishya ke teen composition",
+   "text": "Apne ghar ke aangan ka ek hi drishya teen page par banao - teen alag-alag composition (beech me, third par, aur door se). Doston se poochho kaun sa sabse achha laga aur kyun.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Composition - chitr me cheezon ka sanyojan.",
+    "Rule of thirds - chitr ko 3x3 me socho.",
+    "Focus (mukhya bindu) ek rakho.",
+    "Foreground, middle ground, background.",
+    "Composition se chitr baat karta hai."
+   ],
+   "deep": true
   },
   {
    "type": "table",
@@ -199,6 +339,45 @@
        "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
       }
      ]
+    },
+    {
+     "name": "Abhyas (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Composition kya hai?",
+       "a": "Tasveer me cheezon ka sanyojan - kahan, kitna bada aur kaunsa saaf."
+      },
+      {
+       "q": "Rule of thirds samjhao.",
+       "a": "Tasveer ko 3x3 jaali me socho; mukhya cheez teesre hisse par."
+      },
+      {
+       "q": "Leading line ka ek udaharan do.",
+       "a": "Sadak ya nadi ki rekha jo aankh ko focus tak le jaati hai."
+      },
+      {
+       "q": "Focus ek kyun rakhte hain?",
+       "a": "Aankh ek jagah rukti hai - bikhri tasveer kamzor lagti hai."
+      },
+      {
+       "q": "Foreground, middle ground aur background samjhao.",
+       "a": "Aage nazdeek (gehra), beech ka drishya, peeche door (halka)."
+      },
+      {
+       "q": "Odd number ke phool sundar kyun lagte hain?",
+       "a": "Aankh beech wale par ruk jaati hai - santulan banta hai."
+      },
+      {
+       "q": "Negative space ka faayda?",
+       "a": "Tasveer ko saans milti hai - khaali jagah bhi kala hai."
+      },
+      {
+       "q": "Roshni ka raasta ek kyun rakhte hain?",
+       "a": "Warna tasveer galat aur asli nahi lagti."
+      }
+     ],
+     "deep": true
     }
    ],
    "tag": "board-enriched"
@@ -209,5 +388,14 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
   }
- ]
+ ],
+ "deep_points": [
+  "Composition - chitr me cheezon ka sanyojan.",
+  "Rule of thirds - chitr ko 3x3 me socho.",
+  "Focus (mukhya bindu) ek rakho.",
+  "Foreground, middle ground, background.",
+  "Composition se chitr baat karta hai."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

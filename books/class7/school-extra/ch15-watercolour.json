@@ -15,24 +15,197 @@
    "text": "Watercolour and Poster Colour (Art Education) - padho, samjho, karo."
   },
   {
-   "type": "p",
-   "text": "Watercolour paani se pighalta hai - halka aur paardarshi."
+   "type": "h2",
+   "text": "1. Rang ka saaz-o-samaan",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Poster colour gehra aur opaque hota hai."
+   "text": "Watercolour aur poster colour - dono paani me ghulne wale rang hain, par unka swabhav alag hai. Watercolour paani jaisa \"paardarshi\" (transparent) hota hai - halka lagaya to kagaz dikhta hai aur parat (layer) badhane par gehrai aati hai. Poster colour \"opaque\" (safed nahi dikhta) hota hai - gehri parat me chhapa jaata hai. Dono ke liye chitrakar (brush), paani ka pyala, rangdan (palette) aur mota-patla kagaz chahiye.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Saadhan",
+    "Kaam"
+   ],
+   "rows": [
+    [
+     "Chitrakar (brush)",
+     "Rang lagana - moti se patli tak"
+    ],
+    [
+     "Git (palette)",
+     "Rang milane ki jagah"
+    ],
+    [
+     "Paani ka pyala",
+     "Rang patla karna, brush saaf"
+    ],
+    [
+     "Kagaz",
+     "Moti quality - rang zyada na sookhe"
+    ],
+    [
+     "Kagaz tape/board",
+     "Kagaz kada rakhne ke liye"
+    ],
+    [
+     "Rag/cloth",
+     "Brush saaf aur haath saaf"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Watercolour ki saat takneek",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Brush saaf rakho - rang milte nahi."
+   "text": "Watercolour ke kuchh aasan tarike - (1) Wet-on-wet: kagaz geela, rang daala - phailta hai, naram badal aasman ke liye behtareen. (2) Wet-on-dry: kagaz sookha - saaf kinare wale patte-banate hain. (3) Wash: halka rang ek hi disha me phero - barabar. (4) Dry brush: sookhe brush se dhaari - ghaas-ghas ke liye. (5) Lifting: geele rang ko kapde se uthao - halka hissa banane ke liye. (6) Salt/bubble trick se texture. (7) Masking tape se safed jagah bachao.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Takneek",
+    "Kab use"
+   ],
+   "rows": [
+    [
+     "Wet-on-wet",
+     "Aasman, badal, samundar - narm kinare"
+    ],
+    [
+     "Wet-on-dry",
+     "Patte, ghar, saaf kinare"
+    ],
+    [
+     "Wash",
+     "Badi jagah barabar rang - aasman"
+    ],
+    [
+     "Dry brush",
+     "Ghaas, chattan, khaali dhaari"
+    ],
+    [
+     "Lifting",
+     "Roshni/safed hissa nikalna"
+    ],
+    [
+     "Masking tape",
+     "Seedhi lines aur safed border"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Rang ka pahiya aur poster colour",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Paani ki maatra se halka-gehra banta hai."
+   "text": "Rang ka pahiya (colour wheel) batata hai - primary (laal, peela, nila), secondary (santari, hara, baingani - do primary mila kar) aur tertiary (issse aage ghul kar). Jo rang pahiye me aamne-saamne hote hain, woh ek doosre ko \"chamka\" dete hain (complementary contrast); paas wale milte-julte hote hain. Poster colour me kaam ke liye: gehri parat do, rang milane ke liye safed ka intezaam, aur sapata (flat) rang bharne ke liye pehle kinare ka dhyaan - rang kyunkar-nahi kinare ke bahar na chale.",
+   "deep": true
   },
   {
-   "type": "p",
-   "text": "Kaagaz soak na ho - halke stroke lagao."
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Ek \"subah ka drishya\" watercolour me kaise banoge? Kadam likho.",
+     ""
+    ],
+    [
+     "(1) Kagaz tape se board par chipkao.",
+     ""
+    ],
+    [
+     "(2) Halke gehun rang (wash) se aasman banao - jahan-jahan gehri chahiye wahan rangeen layer.",
+     ""
+    ],
+    [
+     "(3) Doosri parat me suraj ki jagah chhodo ya lifting se ujagara.",
+     ""
+    ],
+    [
+     "(4) Badal wet-on-wet me - narm behhta asar.",
+     ""
+    ],
+    [
+     "(5) Zameen-hills wash/kuchh halki line me; patte sookhe kagaz par wet-on-dry.",
+     ""
+    ],
+    [
+     "(6) Sab sookhne ke baad tape hatana - kinare saaf. Aakhir me likho: watercolour me \"kam rang, sahi panni\" hi sabse sundar hota hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: safed (white) rang se safed banane ki koshish - watercolour me safed nahi hota; safed ke liye kagaz ko khaali chhodo ya lifting karo. Doori: poster colour me safed milta hai, watercolour me nahi."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: watercolour me rang \"aage se peeche\" nahi, \"halke se gehre\" jaata hai - matlab pehle halke rang, phir gehre. Aur ek hi jagah par baar-baar brush pherne se kagaz bigadta hai - isliye soch kar lagao."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Wet-on-wet takneek kab use karte hain?   (Uttar: Narm kinaron wali cheez ke liye - aasman, badal, samundar.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Watercolour me safed kaise laate hain?   (Uttar: Rang nahi lagao (kagaz safed) ya lifting karo - safed rang se nahi.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Rang ka pahiya banao",
+   "text": "Ek page par rang ka pahiya banao - 3 primary, 3 secondary, 6 tertiary. Phir aamne-saamne wale jode (complementary) ko dhyan se dekho aur likho: kaunsa joda sabse zyada chamakta hai.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Watercolour paani se pighalta hai - halka aur paardarshi.",
+    "Poster colour gehra aur opaque hota hai.",
+    "Brush saaf rakho - rang milte nahi.",
+    "Paani ki maatra se halka-gehra banta hai.",
+    "Kaagaz soak na ho - halke stroke lagao."
+   ],
+   "deep": true
   },
   {
    "type": "table",
@@ -148,6 +321,68 @@
        "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
       }
      ]
+    },
+    {
+     "name": "Exercise (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Primary rang kaun-kaun hain?",
+       "a": "Laal, peela, nila."
+      },
+      {
+       "q": "Secondary rang kaise bante hain?",
+       "a": "Do primary mila kar - santari, hara, baingani."
+      },
+      {
+       "q": "Watercolour aur poster colour me ek antar likho.",
+       "a": "Watercolour transparent; poster colour opaque (gehri parat)."
+      },
+      {
+       "q": "Wash takneek kya hai?",
+       "a": "Halka rang ek hi disha me barabar jama karna."
+      },
+      {
+       "q": "Lifting kya hai?",
+       "a": "Gele rang ko kapde se uthana - halka hissa banao."
+      },
+      {
+       "q": "Rang ka pahiya kis kaam aata hai?",
+       "a": "Rang milane aur contrast (jodi) samajhne ke liye."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Dry brush kab use karte hain?",
+       "a": "Sookhe brush se dhaari - ghaas, chattan, khaali jagah."
+      },
+      {
+       "q": "Kagaz geela kyun nahi rakhna chahiye hamesha?",
+       "a": "Bahut gehla rehne se rang kharab aur kagaz phat sakta hai - kinare sookhe rakho."
+      },
+      {
+       "q": "Complementary jodi ka ek udaharan?",
+       "a": "Nila-peela ya laal-hara - ek doosre ko ujagara dete hain."
+      },
+      {
+       "q": "Brush kaise saaf karte hain?",
+       "a": "Paani me dho kar kapde par - sab roz."
+      },
+      {
+       "q": "Roshni/suraj dikhane ka aasan tarika?",
+       "a": "Jagah khaali chhodo ya lifting se - safed rang se nahi."
+      },
+      {
+       "q": "Ek line: chitra me rang kitne?",
+       "a": "Kam - 3-4 basic rang, unse hi kai shade banao."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -157,5 +392,14 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
   }
- ]
+ ],
+ "deep_points": [
+  "Watercolour paani se pighalta hai - halka aur paardarshi.",
+  "Poster colour gehra aur opaque hota hai.",
+  "Brush saaf rakho - rang milte nahi.",
+  "Paani ki maatra se halka-gehra banta hai.",
+  "Kaagaz soak na ho - halke stroke lagao."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

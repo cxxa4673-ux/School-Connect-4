@@ -15,24 +15,181 @@
    "text": "Spreadsheet: Data Analysis (Computer / IT) - padho, samjho, karo."
   },
   {
-   "type": "p",
-   "text": "Formula aur function se ginti aasan."
+   "type": "h2",
+   "text": "1. Spreadsheet - hisaab ka jaadu",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Logical function - IF, AND, OR."
+   "text": "Spreadsheet aise software ko kehte hain jismein hisaab kitaab ki tarah rows (pedhi) aur columns (stambh) hote hain - jaise MS Excel ya Google Sheets. Har chhote dabbe ko \"cell\" kehte hain - aur cell ka pata column+row se banta hai (A1, B3). Formula likhne se hisaab apne aap hota hai - isliye 500 students ke marks bhi minute me calculate ho jaate hain.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Matlab"
+   ],
+   "rows": [
+    [
+     "Row / Column",
+     "Pedhi / Stambh - 1, 2, 3 / A, B, C"
+    ],
+    [
+     "Cell",
+     "Ek dabba - jaise B3"
+    ],
+    [
+     "Formula",
+     "Ganit ka aadesh - hamesha = se shuru"
+    ],
+    [
+     "Range",
+     "Cells ka jhund - jaise A1:A10"
+    ],
+    [
+     "Chart",
+     "Data ka chitr - bar, line, pie"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Sabse kaam ke function",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Filter se data me se chunna."
+   "text": "Paanch function sabse zyada kaam aate hain: SUM (jod), AVERAGE (ausat), MAX (sabse bada), MIN (sabse chhota) aur COUNT (ginti). Jaise =SUM(B2:B11) se B2 se B11 tak ka jod aata hai; =AVERAGE(B2:B11) se ausat. \"Sort\" se data kram me lagta hai aur \"Filter\" se sirf chahne wala data dikhta hai. Inse hisaab tez bhi hai aur galti ka khatra bhi kam.",
+   "deep": true
   },
   {
-   "type": "p",
-   "text": "Conditional formatting se rang badalna."
+   "type": "table",
+   "head": [
+    "Function",
+    "Kaam",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "=SUM(A1:A10)",
+     "Jod",
+     "Kul kharch"
+    ],
+    [
+     "=AVERAGE(A1:A10)",
+     "Ausat",
+     "Monthly average"
+    ],
+    [
+     "=MAX(A1:A10)",
+     "Sabse bada",
+     "Top score"
+    ],
+    [
+     "=MIN(A1:A10)",
+     "Sabse chhota",
+     "Lowest score"
+    ],
+    [
+     "=COUNT(A1:A10)",
+     "Ginti",
+     "Kitne aankde"
+    ]
+   ],
+   "deep": true
   },
   {
-   "type": "p",
-   "text": "Pivot table se summary banti hai."
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Ek mahine ke kharch ka hisaab spreadsheet me kaise karo ge?",
+     ""
+    ],
+    [
+     "(1) Column A me din (1-30) aur column B me kharch likho - yeh data ban gaya.",
+     ""
+    ],
+    [
+     "(2) B31 cell me =SUM(B2:B31) likho - mahine ka kul kharch aa gaya.",
+     ""
+    ],
+    [
+     "(3) C me =AVERAGE(B2:B31) se rozana ka ausat kharch pata chalega.",
+     ""
+    ],
+    [
+     "(4) =MAX / =MIN se sabse zyada aur kam kharch wala din pata chalega.",
+     ""
+    ],
+    [
+     "(5) Ab chart banao - line chart se dekho kis hafte kharch badha; isi se agle mahine ki planning karo.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: formula me \"=\" bhoolna ya galat range likhna. \"=SUM(B2:B11)\" sahi hai, \"SUM B2 B11\" nahi. Aur formula me cell ka pata galat ho gaya to jawab galat aayega - hamesha range ek baar dekh lo."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: cell me \"#####\" dikhe to column chhoti hai - sirf chaura kar do. Aur \"####\" wali galti se ghabrana nahi - woh data ka error nahi, sirf display ki dikkat hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Jod ka function kaun sa?   (Uttar: =SUM().)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Ausat nikaalne ka function?   (Uttar: =AVERAGE().)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Meri hisaab-kitaab",
+   "text": "Ek hafte ka apna kharch spreadsheet me likho aur SUM, AVERAGE, MAX nikaalo. Ek pie chart banao - kahan sabse zyada kharch hua.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Formula aur function se ginti aasan.",
+    "Logical function - IF, AND, OR.",
+    "Filter se data me se chunna.",
+    "Conditional formatting se rang badalna.",
+    "Pivot table se summary banti hai."
+   ],
+   "deep": true
   },
   {
    "type": "table",
@@ -152,6 +309,37 @@
        "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
       }
      ]
+    },
+    {
+     "name": "Abhyas (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Cell B3 ka matlab?",
+       "a": "Column B, row 3."
+      },
+      {
+       "q": "Formula kis chinh se shuru hota hai?",
+       "a": "= (barabar) se."
+      },
+      {
+       "q": "Range A1:A10 ka matlab?",
+       "a": "A1 se A10 tak ke cells - kul 10 cells."
+      },
+      {
+       "q": "MAX aur MIN ka kaam?",
+       "a": "Sabse bada aur sabse chhota aankda dhoondhna."
+      },
+      {
+       "q": "Sort ka faayda?",
+       "a": "Data kram me - chadhta ya ghatta."
+      },
+      {
+       "q": "Chart kyun banate hain?",
+       "a": "Data ko dekh kar samajhna aasan ho - tulna saaf dikhe."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -161,5 +349,14 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
   }
- ]
+ ],
+ "deep_points": [
+  "Formula aur function se ginti aasan.",
+  "Logical function - IF, AND, OR.",
+  "Filter se data me se chunna.",
+  "Conditional formatting se rang badalna.",
+  "Pivot table se summary banti hai."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

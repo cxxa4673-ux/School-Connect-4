@@ -24,6 +24,237 @@
    "tag": "board-extra"
   },
   {
+   "type": "h2",
+   "text": "1. Kaam, oorja aur shakti - teen pahechaan",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Kaam (work) tab hota hai jab bal se cheez bal ki disha me hile - W = F x s. Agar chaab (cheez) hilte hi nahi, to kitna bhi paseena bahao, vigyan ke hisaab se kaam zero hai; almari dhak kar bhi na hile to kaam = 0. Oorja (energy) kaam karne ki kshamta hai - yeh na banti hai na nasht hoti hai, sirf ek roop se doosre roop me badalti hai. Oorja ka SI unit joule (J) hai (1 J = 1 N x 1 m). Shakti (power) = kaam / samay - yani kaam kitni tezi se hua. Iska unit watt (W) hai: 1 W = 1 J/s. 1 kilowatt (kW) = 1000 W aur bijli ka 1 unit (kWh) = 3.6 x 10^6 J hota hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Rashi",
+    "Formula",
+    "SI unit",
+    "Khaas baat"
+   ],
+   "rows": [
+    [
+     "Kaam",
+     "W = F x s",
+     "joule (J)",
+     "Bal ki disha me halna zaroori"
+    ],
+    [
+     "Oorja",
+     "kaam karne ki kshamta",
+     "joule (J)",
+     "Roop badalti hai, nasht nahi hoti"
+    ],
+    [
+     "Shakti",
+     "P = W / t",
+     "watt (W)",
+     "Kaam ki raftaar"
+    ],
+    [
+     "Rinaatm kaam",
+     "W negative",
+     "joule (J)",
+     "Bal aur chal viprit disha me"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Gati aur sthiti ki oorja",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Gati ki oorja (kinetic energy) chalte cheez me hoti hai: KE = (1/2)mv^2. Isliye chaal doguni karne par gati-oorja chaar guna badh jaati hai - isi karan tez chalne wale wahan par bada dhamaka karte hain. Sthiti ki oorja (potential energy) oopsar hone par milti hai: PE = mgh (dar x guruutv x unchai). Jab ped se fal girta hai to PE ghatti hai aur KE badhti hai - kul oorja lagbhag ek hi rehti hai (gharshan ke karan thoda kam ho sakta hai). Isi ko oorja sanrakshan ka niyam kehte hain: oorja na banti hai na nasht hoti hai, sirf roop badalati hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Oorja ka roop",
+    "Formula",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Gati oorja (KE)",
+     "(1/2)mv^2",
+     "Chalti ball, hawa, bhagta khiladi"
+    ],
+    [
+     "Sthiti oorja (PE)",
+     "mgh",
+     "Unchi jagah rakhi cheez, bandh jhula"
+    ],
+    [
+     "Rasayanik oorja",
+     "bhandar",
+     "Khana, battery, petrol"
+    ],
+    [
+     "Prakaash oorja",
+     "-",
+     "Sooraj, bulb"
+    ],
+    [
+     "Dhwani oorja",
+     "-",
+     "Bolna, sangeet, horn"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Shakti aur vyavasayik unit",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Shakti se pata chalta hai kaam kitni tezi se hua. Ek hi kaam tez karne wala zyada shaktiwale kehlate hain - jaise 100 J ka kaam 1 second me karne wale ki shakti 100 W hai, aur wahi kaam 10 second me karne wale ki 10 W. Gharelu vidyut upkaran par shakti watt me likhi hoti hai - bulb 60 W, pankha 75 W. Bijli ka bill kilowatt-hour (kWh) se banta hai: 1 kWh = 1 unit. Bijli ke upkaran ki khamata uski shakti (watt) x samay (ghante) = watthour hoti hai - 1000 watthour = 1 unit.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Rashi",
+    "Naap",
+    "Formula",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Kaam",
+     "joule (J)",
+     "W = F s",
+     "100 N x 5 m = 500 J"
+    ],
+    [
+     "Shakti",
+     "watt (W)",
+     "P = W / t",
+     "60 W ka bulb"
+    ],
+    [
+     "Vidyut oorja",
+     "kWh (unit)",
+     "P (kW) x samay (h)",
+     "1 kW x 1 h = 1 unit"
+    ],
+    [
+     "Ek unit",
+     "3.6 x 10^6 J",
+     "-",
+     "Bijli ka bill ka aadhaar"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: 50 kg ka ladka 10 second me 20 seedhiyan (har seedhi 0.2 m) chadhta hai. (a) Kaam (b) Shakti nikaalo. (g = 10 m/s2)",
+     ""
+    ],
+    [
+     "(1) Kul unchai h = 20 x 0.2 = 4 m.",
+     ""
+    ],
+    [
+     "(2) Kaam W = mgh = 50 x 10 x 4 = 2000 J.",
+     ""
+    ],
+    [
+     "(3) Shakti P = W / t = 2000 / 10 = 200 W.",
+     ""
+    ],
+    [
+     "(4) Ispar swaal: agar wahi ladka 5 second me chadhe to kaam wahi 2000 J rahega, par shakti 400 W ho jaayegi - kaam se zyada shakti, kyunki kaam tezi se hua.",
+     ""
+    ],
+    [
+     "(5) Parinaam: shakti kaam ki \"speed\" batati hai, kaam ki matra nahi.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: kaam ke formula me bal aur halne ki disha ka rishta bhool jaana. Agar disha ulat ho (jaise gharshan chal ke viprit), to kaam rinaatm hota hai. Aur formula me lambai ko hamesha metre me aur dar ko kilogram me badlo - warna joule ki jagah galat unit me jawab aayega."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: KE me chaal ka varga aata hai, isliye chaal 2 guna karne par oorja 4 guna; isi liye gadiyan tez chalne par rokna mushkil aur khatarnak hota hai. Fal girne me PE ghatti hai aur KE badhti hai - kul oorja ka hisaab hamesha ek hi rehta hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Kaam ka SI unit?   (Uttar: joule (J) - 1 N x 1 m.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Chaal doguni karne par KE kitni?   (Uttar: Chaar guna - kyunki KE me v^2 aata hai.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Sikke ka kaam, ghar ka bill",
+   "text": "Ghar me ek bulb ki shakti (watt) likho. Maan lo woh din me 6 ghante chalta hai - 7 din ka kWh nikaalo. Ab bijli ke rate (per unit) se hafta ka kharcha nikaalo. Teen ghar ke bulb compare karo aur likho - kaunse ghar me oorja bach rahi hai.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Kaam (work) tab hota hai jab bal se vastu bal ki disha me hile - W = F x s; unit joule (J).",
+    "Agar bal aur visthapan lambavat (90°) hon to kaam shunya - jaise sir par bojh utha kar chalna.",
+    "Oorja (energy) kaam karne ki khamta hai; prakar - gatij (kinetic), sthitij (potential), rasayanik, taap, praksh, vidyut.",
+    "Gatij oorja KE = (1/2)mv^2; sthitij oorja PE = mgh.",
+    "Oorja sanrakshan niyam: oorja banti ya khatam nahi hoti, sirf roop badalti hai.",
+    "Shakti (power) = kaam/samay; unit watt (W), 1 W = 1 J/s.",
+    "Saral yantra: jhukav tal (inclined plane), lever, pulley, wedge aur wheel-axle - bal ya disha badalte hain, oorja nahi banate."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -44,18 +275,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Kaam (work) tab hota hai jab bal se vastu bal ki disha me hile - W = F x s; unit joule (J)."
-  },
-  {
-   "type": "p",
-   "text": "Agar bal aur visthapan lambavat (90°) hon to kaam shunya - jaise sir par bojh utha kar chalna."
-  },
-  {
-   "type": "p",
-   "text": "Oorja (energy) kaam karne ki khamta hai; prakar - gatij (kinetic), sthitij (potential), rasayanik, taap, praksh, vidyut."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -70,22 +289,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Gatij oorja KE = (1/2)mv^2; sthitij oorja PE = mgh."
-  },
-  {
-   "type": "p",
-   "text": "Oorja sanrakshan niyam: oorja banti ya khatam nahi hoti, sirf roop badalti hai."
-  },
-  {
-   "type": "p",
-   "text": "Shakti (power) = kaam/samay; unit watt (W), 1 W = 1 J/s."
-  },
-  {
-   "type": "p",
-   "text": "Saral yantra: jhukav tal (inclined plane), lever, pulley, wedge aur wheel-axle - bal ya disha badalte hain, oorja nahi banate."
   },
   {
    "type": "h2",
@@ -339,6 +542,60 @@
        "a": "Isse pata chalta hai ki oorja kahin se aati hai aur kahan jaati hai - engineering aur paryavaran me zaroori."
       }
      ]
+    },
+    {
+     "name": "Exercise (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Kaam ki paribhasha aur formula likho.",
+       "a": "Bal se bal ki disha me halne par hota hai: W = F x s."
+      },
+      {
+       "q": "KE aur PE ke formula likho.",
+       "a": "KE = (1/2)mv^2; PE = mgh."
+      },
+      {
+       "q": "Oorja sanrakshan ka niyam kya hai?",
+       "a": "Oorja na banti na nasht hoti; sirf roop badalti hai."
+      },
+      {
+       "q": "Shakti ka SI unit aur ek unit?",
+       "a": "watt (W); bijli ka 1 unit = 1 kWh."
+      },
+      {
+       "q": "1 kWh kitne joule?",
+       "a": "3.6 x 10^6 J."
+      },
+      {
+       "q": "Rinaatm kaam ka udaharan?",
+       "a": "Gharshan - bal chal ke viprit lagta hai, isliye kaam negative hota hai."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas",
+     "type": "extra",
+     "items": [
+      {
+       "q": "10 kg ki cheez 5 m ucchi utar do - kaam?",
+       "a": "W = mgh = 10 x 10 x 5 = 500 J (g = 10 le kar)."
+      },
+      {
+       "q": "500 J ka kaam 10 s me - shakti?",
+       "a": "P = 500/10 = 50 W."
+      },
+      {
+       "q": "60 W bulb 5 ghante - kitne unit?",
+       "a": "60 W x 5 h = 300 Wh = 0.3 kWh = 0.3 unit."
+      },
+      {
+       "q": "Kaam karne wale ke paseena ka aur vigyan ke kaam me antar?",
+       "a": "Vigyan me kaam = bal x chal ki disha; rukte-bhaari kaam ka natija zero."
+      }
+     ],
+     "deep": true
     }
    ],
    "tag": "board-enriched"
@@ -349,5 +606,16 @@
    "title": "Yaad rakho",
    "text": "Kaam aur oorja ek doosre se jude hain - bina oorja kaam nahi."
   }
- ]
+ ],
+ "deep_points": [
+  "Kaam (work) tab hota hai jab bal se vastu bal ki disha me hile - W = F x s; unit joule (J).",
+  "Agar bal aur visthapan lambavat (90°) hon to kaam shunya - jaise sir par bojh utha kar chalna.",
+  "Oorja (energy) kaam karne ki khamta hai; prakar - gatij (kinetic), sthitij (potential), rasayanik, taap, praksh, vidyut.",
+  "Gatij oorja KE = (1/2)mv^2; sthitij oorja PE = mgh.",
+  "Oorja sanrakshan niyam: oorja banti ya khatam nahi hoti, sirf roop badalti hai.",
+  "Shakti (power) = kaam/samay; unit watt (W), 1 W = 1 J/s.",
+  "Saral yantra: jhukav tal (inclined plane), lever, pulley, wedge aur wheel-axle - bal ya disha badalte hain, oorja nahi banate."
+ ],
+ "deepened": true,
+ "deep_prefix": 2
 }

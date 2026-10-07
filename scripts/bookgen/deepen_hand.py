@@ -60,8 +60,11 @@ def load_deep():
         data = getattr(mod, 'DEEP', {})
         for k, v in data.items():
             if k in out:
-                print('  !! duplicate deep key %s (%s)' % (k, name))
-            out[k] = v
+                # ek hi chapter ka content kai files me bant sakta hai (part 1/2/3) -
+                # kram se jod do, taaki poora pack ek hi jagah lage.
+                out[k] = list(out[k]) + list(v)
+            else:
+                out[k] = v
     return kit, out
 
 
@@ -126,9 +129,17 @@ def romanize_block(b):
     return out
 
 
-def blocks_for(kit, spec):
-    """DSL spec -> chapter blocks (build_book/bookgen ka block schema)."""
+# Jin kitaabon ka PDF Devanagari me chhapta hai (deva_books.py), unke deep
+# content me Devanagari likhna theek hai - wahan se use roman banane se matra
+# aur akshar bigad jaate hain (jaise ट -> ta). Baaki kitaabon me Devanagari ko
+# safety ke liye roman kar dete hain.
+DEVA_SUBJECTS = ('hindi', 'sanskrit', 'school-extra', 'extra')
+
+
+def blocks_for(kit, spec, keep_deva=False):
+    """DSL spec -> (chapter blocks, extra exercise sections)."""
     blocks = []
+    ex_sections = []
     for item in spec:
         if not item:
             continue
@@ -166,9 +177,20 @@ def blocks_for(kit, spec):
         elif kind == 'img':
             if os.path.exists(os.path.join(ROOT, item[1])):
                 blocks.append({'type': 'image', 'path': item[1], 'caption': item[2]})
+        elif kind == 'ex':
+            # ('ex', 'E. Aage ke sawaal', [(q, a), ...]) -> abhyas me naya section
+            items = []
+            for pair in item[2]:
+                q, a = (list(pair) + ['', ''])[:2]
+                items.append({'q': q, 'a': a})
+            if not keep_deva:
+                items = [{'q': romanize(i['q']), 'a': romanize(i['a'])} for i in items]
+            ex_sections.append({'name': item[1], 'type': 'extra', 'items': items, 'deep': True})
         else:
             raise ValueError('unknown deep kind: %r' % (kind,))
-    return [romanize_block(b) for b in blocks]
+    if not keep_deva:
+        blocks = [romanize_block(b) for b in blocks]
+    return blocks, ex_sections
 
 
 STEP_RE = re.compile(r'\s*\((\d+)\)\s*')
@@ -186,10 +208,24 @@ LEAD_KINDS = ('lead', 'board')
 
 
 def _strip_deep(ch):
-    """Pehle jo deep content daala gaya tha use hata do (dobara chalane par duplicate na ho)."""
+    """Pehle jo deep content daala gaya tha use hata do (dobara chalane par duplicate na ho).
+
+    Saath hi ye batata hai ki deep content se pehle kitne block the (`n_before`) -
+    isse dobara chalane par deep content bilkul wahi jagah lagta hai.
+    """
     blocks = []
+    n_before = None
     skip_recap = False
     for b in ch.get('blocks') or []:
+        if n_before is None and b.get('deep'):
+            n_before = len(blocks)
+        if b.get('type') == 'exercise':
+            # deep sections ko chhod do, chapter ke apne section rahne do
+            keep = [s for s in b.get('sections', []) if not s.get('deep')]
+            if keep:
+                b = dict(b, sections=keep)
+            elif b.get('deep'):
+                continue
         if b.get('deep'):
             skip_recap = True
             continue
@@ -202,32 +238,70 @@ def _strip_deep(ch):
         skip_recap = False
         blocks.append(b)
     ch['blocks'] = blocks
-    return ch
+    return ch, n_before
 
 
-def deepen_chapter(kit, ch, spec):
+# In blocks ke aage chapter ka apna content shuru hota hai (exercise, table, box).
+ANCHOR_TYPES = ('qbox', 'keywords', 'exercise', 'table', 'box', 'bullets', 'image', 'diagram', 'objects',
+                'numberline', 'clock', 'boardfocus', 'pyq', 'mistakes', 'formula', 'revision')
+
+
+def deepen_chapter(kit, ch, spec, keep_deva=False):
     """Chapter ke andar deep content daalo (ek hi baar)."""
-    ch = _strip_deep(ch)
+    ch, n_before = _strip_deep(ch)
     blocks = ch.get('blocks') or []
-    body_start = 0
+    points = [b['text'] for b in blocks if b.get('type') == 'p' and b.get('text')]
+    if points:
+        ch['deep_points'] = points          # asli chapter ke bindu, dobara chalane par bhi bache rahein
+    else:
+        points = ch.get('deep_points') or []
+
+    # deep content chapter ke prose ki jagah lagta hai (purane paragraphs recap me jaate hain).
+    # Agar chapter me ab apna prose nahi bacha (deep pehle hi lag chuka hai) to deep content
+    # lead ke turant baad, end-matter se pehle lagta hai - warna wo exercise ke baad chala jaata tha.
+    body_start = None
     for i, b in enumerate(blocks):
         if b.get('type') == 'p':
             body_start = i
             break
-    else:
+    # Kuch kitaabon (jaise Hindi) me pehla paragraph aane se pehle hi ek in-text
+    # qbox aata hai. Us haalat me deep content us qbox se bhi pehle lagta hai,
+    # warna sawaal theory se pehle chhap jaata hai.
+    first_q = next((i for i, b in enumerate(blocks) if b.get('type') == 'qbox'), None)
+    if first_q is not None and (body_start is None or first_q < body_start):
+        body_start = first_q
+    # Jab chapter me deep content pehle hi lag chuka ho (koi apna `p` nahi bacha),
+    # to wahi jagah Use dobara lagao jahan wo pehle tha - isse baar-baar chalane
+    # par block ka kram bilkul nahi badalta.
+    if isinstance(n_before, int) and 0 <= n_before <= len(blocks):
+        body_start = n_before
+    if body_start is None:
         body_start = len(blocks)
-
-    points = [b['text'] for b in blocks if b.get('type') == 'p' and b.get('text')]
+        for i, b in enumerate(blocks):
+            if b.get('type') in ANCHOR_TYPES:
+                body_start = i
+                break
     rest = [b for b in blocks[body_start:] if b.get('type') != 'p']
-    deep = blocks_for(kit, spec)
+    deep, ex_sections = blocks_for(kit, spec, keep_deva=keep_deva)
     if not deep:
         return 0
     new = [dict(b, deep=True) for b in deep]
     if points:
         new = new + [{'type': 'h3', 'text': 'Mukhya bindu - ek nazar me', 'deep': True},
                      {'type': 'bullets', 'items': points, 'deep': True}]
-    ch['blocks'] = blocks[:body_start] + new + rest
+    body = blocks[:body_start] + new + rest
+    if ex_sections:
+        last = None
+        for b in body:
+            if b.get('type') == 'exercise':
+                last = b
+        if last is not None:
+            last.setdefault('sections', []).extend(ex_sections)
+        else:
+            body.append({'type': 'exercise', 'title': 'Abhyas', 'sections': ex_sections, 'deep': True})
+    ch['blocks'] = body
     ch['deepened'] = True
+    ch['deep_prefix'] = body_start        # re-run par kram wahi rahe
     return len(deep)
 
 
@@ -248,7 +322,7 @@ def run(apply=False, only=None):
             continue
         if not spec:
             continue
-        n = deepen_chapter(kit, probe, spec)
+        n = deepen_chapter(kit, probe, spec, keep_deva=subject in DEVA_SUBJECTS)
         if n and apply:
             with open(f, 'w', encoding='utf-8') as fh:
                 json.dump(probe, fh, ensure_ascii=False, indent=1)

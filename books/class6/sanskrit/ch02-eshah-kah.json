@@ -15,6 +15,199 @@
    "text": "Eshah Kah? Esha Ka? Etat Kim? (Pronouns) - shabd-arth, vakya aur abhyas."
   },
   {
+   "type": "h2",
+   "text": "1. Sarvanam (pronoun) kya hota hai?",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Jo shabd sangya ke badle aata hai, use sarvanam kehte hain - jaise eshah (ye), sah (wo), aham (main), tvam (tum). Sanskrit me sarvanam ling (gender) ke hisaab se badalta hai - isliye ek hi shabd ke teen roop hote hain.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Ling teen prakar ke hote hain: pulling (masculine), striling (feminine) aur napunsak (neuter). Balak ke liye \"eshah\", balika ke liye \"esha\" aur phool ke liye \"etat\" prayog hota hai. Isi tarah sah / sa / tat (wo) bhi badalte hain.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Ling",
+    "Nikat (ye)",
+    "Door (wo)",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Pulling",
+     "eshah (एषः)",
+     "sah (सः)",
+     "eshah balakah"
+    ],
+    [
+     "Striling",
+     "esha (एषा)",
+     "sa (सा)",
+     "esha balika"
+    ],
+    [
+     "Napunsak",
+     "etat (एतत्)",
+     "tat (तत्)",
+     "etat pushpam"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Vachan ke roop",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Sanskrit me teen vachan hote hain: ek vachan (ek), dvi vachan (do) aur bahu vachan (do se zyada). Sarvanam ke roop vachan ke saath badalte hain - jaise sah (wo ek), tau (wo do), te (wo sab).",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Vachan",
+    "Pulling (sah)",
+    "Striling (sa)",
+    "Napunsak (tat)"
+   ],
+   "rows": [
+    [
+     "Ek vachan",
+     "sah",
+     "sa",
+     "tat"
+    ],
+    [
+     "Dvi vachan",
+     "tau",
+     "te",
+     "te"
+    ],
+    [
+     "Bahu vachan",
+     "te",
+     "tah",
+     "tani"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Prashn karne ke liye bhi yahi shabd kaam aate hain: kah (kaun - pulling), ka (kaun - striling), kim (kya - napunsak). Isi liye paath ka naam hai \"Eshah kah? Esha ka? Etat kim?\".",
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Prayog kaise karein",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Vaakya me sarvanam sangya ke saath ling aur vachan me mel khana chahiye. Jaise \"eshah chhatrah pathati\" (ye chhatra padhta hai) sahi hai; \"esha chhatrah\" galat hai.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Sarvanam ke saath kriya bhi milti hai - eshah pathati (ye padhta hai), esha pathati (ye padhti hai), etat hasati (ye hansata hai). Isi mel ko \"anvay\" kehte hain.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Prashn: \"Eshah kah?\" aur \"Esha ka?\" - dono ka uttar likho.",
+     ""
+    ],
+    [
+     "(1) \"Eshah kah?\" me pulling sangya aayegi: eshah balakah (ye balak hai).",
+     ""
+    ],
+    [
+     "(2) \"Esha ka?\" me striling sangya aayegi: esha balika (ye balika hai).",
+     ""
+    ],
+    [
+     "(3) Dono me ek hi arth \"ye kaun\" hai, par ling badalne se roop badal jaata hai.",
+     ""
+    ],
+    [
+     "(4) Yaad rakho: pullng = eshah, striling = esha.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: pulling sangya ke saath \"esha\" lagana. \"Esha balakah\" galat hai - sahi roop \"eshah balakah\" hai. Har baar sangya ka ling dekho, phir sarvanam chuno."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: kah - pulling, ka - striling, kim - napunsak. Yahi jodi prashn-vachak sarvanam me sabse zyada kaam aati hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "\"Etad pushpam\" ka arth kya hai?   (Uttar: Ye phool hai - napunsak ling.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Dvi vachan me \"wo do balak\" Sanskrit me kaise likhenge?   (Uttar: Tau balakau.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Kaksha me prashn",
+   "text": "Apni kaksha me 5 vastuein chuno (pustak, ghat, chhatrah, balika, phool) aur har ek ke liye sahi sarvanam ke saath vaakya banao - eshah / esha / etat. Phir ek mitra se poochho \"eshah kah?\" aur uttar likho.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "\"Eshah kah?\" - ye kaun? (pullng - masculine).",
+    "\"Esha ka?\" - ye kaun? (stri-ling - feminine).",
+    "\"Etat kim?\" - ye kya hai? (napunsak - neuter).",
+    "Sanskrit me ling (gender) ke hisaab se shabd badalte hain.",
+    "Udaharan: eshah balakah (ye ladka), esha balika (ye ladki).",
+    "Vishay: sarvanam (pronoun) aur ling."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -31,14 +224,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "\"Eshah kah?\" - ye kaun? (pullng - masculine)."
-  },
-  {
-   "type": "p",
-   "text": "\"Esha ka?\" - ye kaun? (stri-ling - feminine)."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -49,22 +234,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "\"Etat kim?\" - ye kya hai? (napunsak - neuter)."
-  },
-  {
-   "type": "p",
-   "text": "Sanskrit me ling (gender) ke hisaab se shabd badalte hain."
-  },
-  {
-   "type": "p",
-   "text": "Udaharan: eshah balakah (ye ladka), esha balika (ye ladki)."
-  },
-  {
-   "type": "p",
-   "text": "Vishay: sarvanam (pronoun) aur ling."
   },
   {
    "type": "table",
@@ -185,6 +354,68 @@
        "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
       }
      ]
+    },
+    {
+     "name": "Aage ke prashn (jawab ke saath)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Sarvanam kise kehte hain?",
+       "a": "Jo shabd sangya ke badle aaye - jaise eshah, sa, tat."
+      },
+      {
+       "q": "Ling ke teen bhed likho.",
+       "a": "Pulling, striling aur napunsak."
+      },
+      {
+       "q": "\"Esha balika\" me kaunsa ling hai?",
+       "a": "Striling, kyunki balika stri hai."
+      },
+      {
+       "q": "Napunsak ling me \"ye\" kaise likhte hain?",
+       "a": "Etat."
+      },
+      {
+       "q": "Vachan kitne prakar ke hote hain?",
+       "a": "Teen - ek, dvi aur bahu vachan."
+      },
+      {
+       "q": "\"Te pathanti\" ka arth likho.",
+       "a": "Wo sab padhte hain (bahu vachan)."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas: ling aur vachan",
+     "type": "extra",
+     "items": [
+      {
+       "q": "\"Nadi\" ka ling kya hai aur uske saath kaunsa sarvanam aayega?",
+       "a": "Striling; esha nadi."
+      },
+      {
+       "q": "\"Vrikshah\" ke saath sarvanam jodo.",
+       "a": "Eshah vrikshah (pulling)."
+      },
+      {
+       "q": "Rikta sthan bharo: ___ phalam madhuram asti.",
+       "a": "Etat (napunsak - phalam)."
+      },
+      {
+       "q": "Dvi vachan ke ek udaharan me vaakya banao.",
+       "a": "Tau balakau khelatah (wo do balak khelte hain)."
+      },
+      {
+       "q": "Sarvanam aur sangya me kya farak hai?",
+       "a": "Sangya naam batati hai; sarvanam us naam ke badle aata hai."
+      },
+      {
+       "q": "\"Aham\" ka arth kya hai aur kaunsa purush hai?",
+       "a": "Main - uttam purush."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -194,5 +425,15 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: ling ke hisaab se shabd jodo - galti kam hogi."
   }
- ]
+ ],
+ "deep_points": [
+  "\"Eshah kah?\" - ye kaun? (pullng - masculine).",
+  "\"Esha ka?\" - ye kaun? (stri-ling - feminine).",
+  "\"Etat kim?\" - ye kya hai? (napunsak - neuter).",
+  "Sanskrit me ling (gender) ke hisaab se shabd badalte hain.",
+  "Udaharan: eshah balakah (ye ladka), esha balika (ye ladki).",
+  "Vishay: sarvanam (pronoun) aur ling."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

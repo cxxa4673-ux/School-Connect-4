@@ -15,6 +15,224 @@
    "text": "Bhinn ke roop - dashamlav, pratishat aur anupat!"
   },
   {
+   "type": "h2",
+   "text": "1. Ek hi cheez - chaar roop",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Ek hi maan ko alag-alag tarike se likha ja sakta hai: 1/2 = 0.5 = 50% = 1:2. Bhinn (fraction), dashamlav (decimal), pratishat (percent) aur anupat (ratio) - chaaron ek hi baat ke \"bhes\" (disguise) hain. Isliye sawaal me jo roop diya ho use samajh kar doosre roop me badalna aana chahiye - isse hisaab aasan ho jaata hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Bhinn",
+    "Dashamlav",
+    "Pratishat"
+   ],
+   "rows": [
+    [
+     "1/2",
+     "0.5",
+     "50%"
+    ],
+    [
+     "1/4",
+     "0.25",
+     "25%"
+    ],
+    [
+     "3/4",
+     "0.75",
+     "75%"
+    ],
+    [
+     "1/5",
+     "0.2",
+     "20%"
+    ],
+    [
+     "3/8",
+     "0.375",
+     "37.5%"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Badalne ke niyam",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Bhinn se dashamlav: ansh (numerator) ko har (denominator) se bhaag do - 3/4 = 0.75. Dashamlav se bhinn: dashamlav ke ankon ko 10, 100, 1000 par likho aur chhota karo - 0.6 = 6/10 = 3/5. Bhinn se pratishat: 100 se guna karo - 2/5 x 100 = 40%. Pratishat se bhinn: 100 se bhaag do - 45% = 45/100 = 9/20. Anupat se bhinn: dono pado ko jod kar har banao - 2:3 = 2/5 aur 3/5.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Sankhyatmak prashn",
+   "lines": [
+    [
+     "Sawaal: 3/8 ko dashamlav aur pratishat me likho.",
+     ""
+    ],
+    [
+     "(1) Dashamlav: 3 / 8 = 0.375.",
+     ""
+    ],
+    [
+     "(2) Pratishat: 0.375 x 100 = 37.5%.",
+     ""
+    ],
+    [
+     "(3) Doosra tarika: 3/8 = 3/8 x 100% = 300/8% = 37.5%.",
+     ""
+    ],
+    [
+     "(4) Jaanch: 37.5% ka matlab 37.5/100 = 0.375 - sahi. Isliye 3/8 = 0.375 = 37.5%.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Bhinn ka jod-ghatav-guna-bhaag",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Jod-ghatav ke liye har (denominator) samaan karo - 1/2 + 1/3 = 3/6 + 2/6 = 5/6. Guna me seedha: ansh x ansh, har x har - 2/3 x 3/4 = 6/12 = 1/2. Bhaag me doosri bhinn ko palat kar guna karo - 2/3 / 4/5 = 2/3 x 5/4 = 10/12 = 5/6. Dashamlav ka guna-bhaag aasan hai - par dhyan do: 0.2 x 0.3 = 0.06 (do dashamlav sthaan).",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kriya",
+    "Tarika",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Jod",
+     "Har samaan karo",
+     "1/2 + 1/4 = 3/4"
+    ],
+    [
+     "Ghatav",
+     "Har samaan karo",
+     "5/6 - 1/3 = 1/2"
+    ],
+    [
+     "Guna",
+     "Ansh-ansh, har-har",
+     "2/5 x 5/8 = 1/4"
+    ],
+    [
+     "Bhaag",
+     "Doosri palat kar guna",
+     "3/4 / 1/2 = 3/2"
+    ],
+    [
+     "Dashamlav",
+     "Sthaan gino",
+     "0.5 x 0.2 = 0.10"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: 2/3 aur 3/4 me kaunsa bada hai? Do tarike se batao.",
+     ""
+    ],
+    [
+     "(1) Tarika 1 - har samaan karo: 2/3 = 8/12 aur 3/4 = 9/12. 9 > 8, isliye 3/4 bada.",
+     ""
+    ],
+    [
+     "(2) Tarika 2 - dashamlav: 2/3 = 0.666..., 3/4 = 0.75. 0.75 bada, isliye 3/4 bada.",
+     ""
+    ],
+    [
+     "(3) Tarika 3 - cross guna: 2 x 4 = 8 aur 3 x 3 = 9; jis taraf bada guna, wahi bhinn bada.",
+     ""
+    ],
+    [
+     "(4) Aakhir me likho: teenon tarike ek hi jawab dete hain - 3/4 bada.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: jod me har ko bhi jod dena - 1/2 + 1/2 = 2/4 likh dena (galat). Har wahi rehta hai: 1/2 + 1/2 = 1. Guna me alag tarika hai (har-har guna hota hai) - isliye jod aur guna ke niyam milao nahi."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: pratishat ka matlab hi \"sau me se\" hai - 25% = 25/100. Isliye pratishat wale sawaal me pehle bhinn banao, phir hisaab. Aur \"of\" ka matlab guna hota hai: 25% of 200 = 25/100 x 200 = 50."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "1/4 ko pratishat me likho.   (Uttar: 25%.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "0.75 ka bhinn roop kya?   (Uttar: 75/100 = 3/4.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Mera bhes-badal chart",
+   "text": "Apni pasand ke 5 bhinn lo aur unhe dashamlav-pratishat me badlo. Neeche likho: kaunsa bhinn baar-baar aata hai?",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Ek hi cheez alag roop me likhi ja sakti hai: 1/2 = 0.5 = 50% = 1:1...",
+    "Bhinn se dashamlav: ansh ko har se bhaag do. 3/4 = 0.75.",
+    "Dashamlav se bhinn: 0.6 = 6/10 = 3/5.",
+    "Pratishat se bhinn: 45% = 45/100 = 9/20.",
+    "Sanketik bhinn (mixed) ko visham bhinn me badlo: 2 1/2 = 5/2.",
+    "Bhinn ki tulna: har samaan karke ya dashamlav me badal kar."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -35,14 +253,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Ek hi cheez alag roop me likhi ja sakti hai: 1/2 = 0.5 = 50% = 1:1..."
-  },
-  {
-   "type": "p",
-   "text": "Bhinn se dashamlav: ansh ko har se bhaag do. 3/4 = 0.75."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -57,22 +267,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Dashamlav se bhinn: 0.6 = 6/10 = 3/5."
-  },
-  {
-   "type": "p",
-   "text": "Pratishat se bhinn: 45% = 45/100 = 9/20."
-  },
-  {
-   "type": "p",
-   "text": "Sanketik bhinn (mixed) ko visham bhinn me badlo: 2 1/2 = 5/2."
-  },
-  {
-   "type": "p",
-   "text": "Bhinn ki tulna: har samaan karke ya dashamlav me badal kar."
   },
   {
    "type": "table",
@@ -194,6 +388,68 @@
        "a": "24:16 = 3:2; 3/5; 0.6; 60%."
       }
      ]
+    },
+    {
+     "name": "Exercise (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "5/8 ko dashamlav me likho.",
+       "a": "0.625."
+      },
+      {
+       "q": "3/5 ko pratishat me likho.",
+       "a": "60%."
+      },
+      {
+       "q": "60% ko bhinn me likho (chhota roop).",
+       "a": "3/5."
+      },
+      {
+       "q": "2/3 + 1/6 = ?",
+       "a": "4/6 + 1/6 = 5/6."
+      },
+      {
+       "q": "3/4 / 3/8 = ?",
+       "a": "3/4 x 8/3 = 2."
+      },
+      {
+       "q": "Anupat 3:5 ko bhinn me likho.",
+       "a": "3/8 aur 5/8."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas",
+     "type": "extra",
+     "items": [
+      {
+       "q": "0.2 x 0.4 = ?",
+       "a": "0.08."
+      },
+      {
+       "q": "7/10 aur 2/3 me kaunsa bada?",
+       "a": "Cross guna: 21 > 20, isliye 7/10 bada."
+      },
+      {
+       "q": "1/2 + 1/3 - 1/6 = ?",
+       "a": "3/6 + 2/6 - 1/6 = 4/6 = 2/3."
+      },
+      {
+       "q": "12.5% ko bhinn me likho.",
+       "a": "1/8."
+      },
+      {
+       "q": "Kya 0.5 aur 50% barabar?",
+       "a": "Haan - dono 1/2 ke roop hain."
+      },
+      {
+       "q": "Ek line: bhinn ke mukhya teen roop?",
+       "a": "Bhinn, dashamlav, pratishat - ek hi maan ke bhes."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -203,5 +459,15 @@
    "title": "Yaad rakho",
    "text": "Bhinn, dashamlav, pratishat - teenon ek hi cheez bataate hain."
   }
- ]
+ ],
+ "deep_points": [
+  "Ek hi cheez alag roop me likhi ja sakti hai: 1/2 = 0.5 = 50% = 1:1...",
+  "Bhinn se dashamlav: ansh ko har se bhaag do. 3/4 = 0.75.",
+  "Dashamlav se bhinn: 0.6 = 6/10 = 3/5.",
+  "Pratishat se bhinn: 45% = 45/100 = 9/20.",
+  "Sanketik bhinn (mixed) ko visham bhinn me badlo: 2 1/2 = 5/2.",
+  "Bhinn ki tulna: har samaan karke ya dashamlav me badal kar."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

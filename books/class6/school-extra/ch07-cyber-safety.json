@@ -15,24 +15,192 @@
    "text": "Cyber Safety and Ethics (Computer / IT) - padho, samjho, karo."
   },
   {
-   "type": "p",
-   "text": "Strong password - bade-chhote akshar, number, symbol."
+   "type": "h2",
+   "text": "1. Cyber safety kya hai?",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Personal jaankari online share nahi karni."
+   "text": "Cyber safety ka matlab hai internet aur mobile ko safe tarike se use karna - apni nijji jaankari bachana, galat cheezon se door rehna aur doosron ka nuksaan na karna. Internet ka fayda tabhi hai jab hum samajhdari se chalte hain.",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Cyberbullying - kisi ko online pareshan karna, ye galat hai."
+   "text": "Sabse zaroori rule: apni nijji jaankari (password, address, phone, school ka naam, photo) kisi ajnabi ke saath share nahi karni. Online dost (jo tumne kabhi dekha nahi) asli dost nahi hota.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Khatra",
+    "Kaisa hota hai",
+    "Bachav"
+   ],
+   "rows": [
+    [
+     "Password chori",
+     "koi tumhara password dekh/kal karuse",
+     "mushkil password, kisi ke saath share nahi"
+    ],
+    [
+     "Cyber bullying",
+     "gandi baatein/photo bhej kar pareshan karna",
+     "block karo, teacher/parents ko batao"
+    ],
+    [
+     "Phishing",
+     "nakli message/link se paisa ya password lena",
+     "link par click na karo, check karo"
+    ],
+    [
+     "Virus",
+     "ganda software jo file ka nuksaan kare",
+     "antivirus, unknown file na kholo"
+    ],
+    [
+     "Nakli khabar",
+     "jhooti jaankari failana",
+     "check karo, aage na bhejo"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Achhe password ke niyam",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Anjaan link/attachment khatarnak ho sakte hain."
+   "text": "Password aisa hona chahiye: 8 akshar se lamba, badde-chhote akshar, number aur symbol ka mel. Apna naam, janmdin, ya phone number password nahi hona chahiye. Ek hi password sab jagah nahi rakhna - kyunki ek jagah chori hua to sab khatre me.",
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Internet ethics (achhe vyavhaar)",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Galat cheez ho to bado ko batao aur report karo."
+   "text": "Cyber ethics ka matlab hai online bhi wahi achhe vyavhaar jo asli zindagi me rakhte hain: kisi ko ganda nahi likhna, kisi ki photo bina poochhe nahi lagana, kisi ka kaam chura kar apna nahi batana (plagiarism) aur galat jaankari aage nahi bhejna.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Karo",
+    "Mat karo"
+   ],
+   "rows": [
+    [
+     "Sirf apni ya permission wali files use karo",
+     "Doosron ki photo/kaam chura kar na lagao"
+    ],
+    [
+     "Kisi buri baat par block/report karo",
+     "Gusse me ganda message na bhejo"
+    ],
+    [
+     "Parents/teacher ko batao",
+     "Kisi ajnabi se private milne na jao"
+    ],
+    [
+     "Password kisi ke saath share na karo",
+     "Apni location/photos sabke liye na kholo"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Koi ajnabi online game me tumhara naam, school aur photo maangta hai - kya karoge?",
+     ""
+    ],
+    [
+     "(1) Unheen kuch nahi deta - nijji jaankari kabhi share nahi.",
+     ""
+    ],
+    [
+     "(2) Game me usse block ya report karta hoon.",
+     ""
+    ],
+    [
+     "(3) Parents ya teacher ko bata deta hoon.",
+     ""
+    ],
+    [
+     "(4) Aur aage se dhyan rakhta hoon ki online dost asli dost nahi hota.",
+     ""
+    ],
+    [
+     "(5) Ant me likho: safe rehna sabse zaroori hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: kisi bhi link par click kar dena - chahe wo \"free prize\" ya \"free game\" keh raha ho. Aise link phishing ka jaal hote hain. Pehle pata karo kon bhej raha hai, phir soch kar click karo."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: internet par jo bhi lagta hai, hamesha rehta hai. Bura message ya photo kabhi mite nahi, isliye bhejne se pehle socho: \"Kya main isse kisi ke saamne bol bhi sakta hoon?\""
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Password kitna lamba hona chahiye?   (Uttar: Kam se kam 8 akshar, jinme number aur symbol bhi ho.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Cyber bullying par kya karna chahiye?   (Uttar: Block/report karna aur teacher/parents ko batana.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Cyber safety poster",
+   "text": "Ek poster banao - \"Internet Safe Rehne ke 5 Niyam\". Usme password, ajnabi, link, bullying aur screen time ke point likho. Class me lagao.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Strong password - bade-chhote akshar, number, symbol.",
+    "Personal jaankari online share nahi karni.",
+    "Cyberbullying - kisi ko online pareshan karna, ye galat hai.",
+    "Anjaan link/attachment khatarnak ho sakte hain.",
+    "Galat cheez ho to bado ko batao aur report karo."
+   ],
+   "deep": true
   },
   {
    "type": "table",
@@ -152,6 +320,68 @@
        "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
       }
      ]
+    },
+    {
+     "name": "Aage ke prashn (jawab ke saath)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Cyber safety kise kehte hain?",
+       "a": "Internet aur device ko safe tarike se use karna - apni jaankari bachana aur khatron se door rehna."
+      },
+      {
+       "q": "Phishing kya hai?",
+       "a": "Nakli message/link se tumhara password ya paisa lena."
+      },
+      {
+       "q": "Ek achhe password ke do niyam likho.",
+       "a": "8+ akshar, badde-chhote akshar-number-symbol ka mel; apna naam/janmdin nahi."
+      },
+      {
+       "q": "Cyber bullying se bachav kaise karein?",
+       "a": "Block/report karo aur bade ko batao."
+      },
+      {
+       "q": "Plagiarism kya hai?",
+       "a": "Kisi ka kaam chura kar apna batana - online bhi galat hai."
+      },
+      {
+       "q": "Antivirus ka kya kaam hai?",
+       "a": "Virus ko pakad kar computer ko bachana."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas: sahi ya galat",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Password kisi ke saath share karna chahiye - sahi ya galat?",
+       "a": "Galat."
+      },
+      {
+       "q": "Ajnabi se mulaqat ke liye jaana chahiye - sahi ya galat?",
+       "a": "Galat - parents ko batao aur na jao."
+      },
+      {
+       "q": "Galti se bheja gaya message turant delete kar dena chahiye - kya yeh sahi hai?",
+       "a": "Nahi - internet par bheji cheez aksar rehti hai, isliye bhejne se pehle sochna chahiye."
+      },
+      {
+       "q": "Ek line likho: netiquette ka matlab?",
+       "a": "Internet par achhe vyavhaar ke niyam."
+      },
+      {
+       "q": "Kisi ki photo lagane se pehle kya karna chahiye?",
+       "a": "Usse permission lena."
+      },
+      {
+       "q": "Do cheezein likho jo kabhi online share nahi karni.",
+       "a": "Password aur nijji address/phone number."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -161,5 +391,14 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
   }
- ]
+ ],
+ "deep_points": [
+  "Strong password - bade-chhote akshar, number, symbol.",
+  "Personal jaankari online share nahi karni.",
+  "Cyberbullying - kisi ko online pareshan karna, ye galat hai.",
+  "Anjaan link/attachment khatarnak ho sakte hain.",
+  "Galat cheez ho to bado ko batao aur report karo."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

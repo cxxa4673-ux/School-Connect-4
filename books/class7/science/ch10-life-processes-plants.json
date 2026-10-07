@@ -15,6 +15,188 @@
    "text": "Paudhe khana banate hain, paani pahunchate hain - chhooa nahi jaata!"
   },
   {
+   "type": "h2",
+   "text": "1. Paudhon ka khana - photosynthesis",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Paudhe apna khana khud banate hain. Patte me hara padarth chlorophyll hota hai jo suraj ki roshni pakadta hai. Paudha hawa se carbon dioxide aur jadon se paani leta hai, aur roshni ki urja se unhe glucose (khana) aur oxygen me badalta hai. Isi kriya ko prakaash-sanshleshan (photosynthesis) kehte hain.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kya chahiye",
+    "Kahan se",
+    "Kya banta hai"
+   ],
+   "rows": [
+    [
+     "Carbon dioxide",
+     "hawa se (phuffus - rashma)",
+     "glucose (khana)"
+    ],
+    [
+     "Paani",
+     "jadon se",
+     "oxygen (hawa me)"
+    ],
+    [
+     "Sunlight",
+     "suraj se",
+     "urja khana me"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Paudha raat me sirf shwasan karta hai; din me photosynthesis ke saath shwasan bhi. Isi liye din me paudhe oxygen zyada dete hain - aur humare liye zaroori hain.",
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Paani aur khana ka parivahan",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Paudhe me do tarah ki naliyaan (vaahikaayein) hoti hain: xylem jo paani aur namak jadon se patton tak le jaati hai, aur phloem jo patton me bana khana paudhe ke saare hisson tak pahunchati hai. Paani ke saath namak (minerals) bhi jaate hain - isi liye kheti me khad dalte hain.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Nali",
+    "Kya le jaati hai",
+    "Disha"
+   ],
+   "rows": [
+    [
+     "Xylem",
+     "paani + namak",
+     "jadd se patton ki taraf"
+    ],
+    [
+     "Phloem",
+     "khana (glucose)",
+     "patton se poore paudhe me"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Vashpotsarjan (transpiration) aur paudhon ki khaas baatein",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Paudhe patton ke chhote-chhote chhidron (stomata) se paani ka bhaap bahar nikalte hain - ise vashpotsarjan kehte hain. Isse paudha thanda rehta hai aur paani ka kheenchav banata hai jo jadon se oopar paani kheenchta hai. Stomata chhidra patton par hote hain - khana banane aur saans lene ka darwaza.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Paudhon me kuch aur kriyaayein: prajanan (beej, phool), khoon jaisa rang nahi par ras ka parivahan, aur utsarjan (gond, resin, patte jhadna). Paudhe mitti ko pakadte hain, barish ka paani rokte hain aur jeev-jantu ko oxygen aur khana dete hain - isliye inhe bachana zaroori hai.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Ek paudha se humein kya-kya milta hai - 5 cheezein likho aur batao kaise.",
+     ""
+    ],
+    [
+     "(1) Oxygen: photosynthesis se.",
+     ""
+    ],
+    [
+     "(2) Khana: anaj-fal-sabzi ke roop me.",
+     ""
+    ],
+    [
+     "(3) Lakdi: imaarat aur indhan ke liye.",
+     ""
+    ],
+    [
+     "(4) Kapas aur raber: kapde aur cheezein banane ke liye.",
+     ""
+    ],
+    [
+     "(5) Dawa (tulsi, ashwagandha) aur chhaya.",
+     ""
+    ],
+    [
+     "(6) Ant me likho: isliye paudhe hamare jeevan ka aadhaar hain - inhe katta nahi, lagana chahiye.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: ye kehna ki \"paudha khana mitti se leta hai\". Mitti se sirf paani aur namak milta hai; asli khana (glucose) patte me suraj ki roshni se banta hai. Mitti sirf pakadne ka kaam karti hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: paudhon ke patton par chhote chhidra (stomata) hote hain - jinse gas aur bhaap aati-jaati hai. Isi liye patte chatakenge to paudha sookh jaata hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Photosynthesis me kaunsi gas chahiye aur kaunsi banti hai?   (Uttar: CO2 chahiye; oxygen banti hai.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Xylem aur phloem me farak likho.   (Uttar: Xylem paani-namak le jaati hai; phloem khana.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Patte ka khana test",
+   "text": "Ek patte ko 2-3 ghante dhakkan/bottle me bandh kar rakho aur doosre khule patte se compare karo. Ya ek patte ko sookhne do. Ant me likho: patte ke chhidron se kya nikalta hai.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Prakaash-sanshleshan (photosynthesis): patte me chlorophyll, dhoop, paani aur carbon dioxide se glucose banta hai; oxygen bahar nikalta hai.",
+    "Vahan (transpiration): paudhe ke patton se paani bhaap bankar nikalta hai - isse paani ka kheenchav bana rehta hai.",
+    "Jal-parivahan (transport): jad paani aur khanij leti hai; zailm (xylem) upar pahunchata hai; phloem khana bantta hai.",
+    "Paudhon me poshan: autotroph (khud banana), parjeevi (jaise amarbel), keet-bhakshi (pitcher plant), mrit-bhakshi (mushroom).",
+    "Nishchetan (respiration) raat-din chalta rehta hai; photosynthesis sirf dhoop me hota hai."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -35,14 +217,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Prakaash-sanshleshan (photosynthesis): patte me chlorophyll, dhoop, paani aur carbon dioxide se glucose banta hai; oxygen bahar nikalta hai."
-  },
-  {
-   "type": "p",
-   "text": "Vahan (transpiration): paudhe ke patton se paani bhaap bankar nikalta hai - isse paani ka kheenchav bana rehta hai."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -57,18 +231,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Jal-parivahan (transport): jad paani aur khanij leti hai; zailm (xylem) upar pahunchata hai; phloem khana bantta hai."
-  },
-  {
-   "type": "p",
-   "text": "Paudhon me poshan: autotroph (khud banana), parjeevi (jaise amarbel), keet-bhakshi (pitcher plant), mrit-bhakshi (mushroom)."
-  },
-  {
-   "type": "p",
-   "text": "Nishchetan (respiration) raat-din chalta rehta hai; photosynthesis sirf dhoop me hota hai."
   },
   {
    "type": "table",
@@ -190,6 +352,68 @@
        "a": "Apne shabdon me likho: Prakaash-sanshleshan (photosynthesis): patte me chlorophyll, dhoop, paani aur carbon dioxide se glucose banta hai; oxygen bahar nikalta hai. Vahan (transpiration): paudhe ke patton se paani bhaap bankar nikalta hai - isse paani ka kheenchav bana rehta hai."
       }
      ]
+    },
+    {
+     "name": "Aage ke prashn (jawab ke saath)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Photosynthesis kya hai?",
+       "a": "Paudhon ka roshni se apna khana (glucose) banane ki kriya."
+      },
+      {
+       "q": "Paudhon ko khana banane ke liye kya-kya chahiye?",
+       "a": "CO2, paani, sunlight aur chlorophyll."
+      },
+      {
+       "q": "Xylem ka kaam kya hai?",
+       "a": "Jadd se paani aur namak patton tak pahunchana."
+      },
+      {
+       "q": "Phloem ka kaam kya hai?",
+       "a": "Patton me bana khana poore paudhe me pahunchana."
+      },
+      {
+       "q": "Vashpotsarjan kya hai?",
+       "a": "Paudhon ka patton se paani ka bhaap bahar nikalna."
+      },
+      {
+       "q": "Paudhe humein oxygen kaise dete hain?",
+       "a": "Photosynthesis ke waqt CO2 le kar oxygen chhodte hain."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas: paudhe ka dhaancha",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Jadon ka do kaam likho.",
+       "a": "Mitti se paani-namak lena aur paudhe ko pakadna."
+      },
+      {
+       "q": "Tana (stem) kya karta hai?",
+       "a": "Paudhe ko sahara deta hai aur paani-khana aage le jaata hai."
+      },
+      {
+       "q": "Patte ka mukhya kaam?",
+       "a": "Photosynthesis - khana banana."
+      },
+      {
+       "q": "Phool ka kya kaam hai?",
+       "a": "Beej banana - paudhe ka prajanan."
+      },
+      {
+       "q": "Ek line likho: paudhe kaatne ka nuksaan?",
+       "a": "Oxygen kam, mitti ka kataav, jaanvaron ka aashray khatam."
+      },
+      {
+       "q": "Ek paudha jo dawa me kaam aata hai?",
+       "a": "Tulsi, neem, aloe vera - koi bhi."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -199,5 +423,14 @@
    "title": "Yaad rakho",
    "text": "Paudhe duniya ke asli khana-banane wale hain - unhe bachao."
   }
- ]
+ ],
+ "deep_points": [
+  "Prakaash-sanshleshan (photosynthesis): patte me chlorophyll, dhoop, paani aur carbon dioxide se glucose banta hai; oxygen bahar nikalta hai.",
+  "Vahan (transpiration): paudhe ke patton se paani bhaap bankar nikalta hai - isse paani ka kheenchav bana rehta hai.",
+  "Jal-parivahan (transport): jad paani aur khanij leti hai; zailm (xylem) upar pahunchata hai; phloem khana bantta hai.",
+  "Paudhon me poshan: autotroph (khud banana), parjeevi (jaise amarbel), keet-bhakshi (pitcher plant), mrit-bhakshi (mushroom).",
+  "Nishchetan (respiration) raat-din chalta rehta hai; photosynthesis sirf dhoop me hota hai."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

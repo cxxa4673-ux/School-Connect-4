@@ -15,24 +15,159 @@
    "text": "Internet Services (Computer / IT) - padho, samjho, karo."
   },
   {
-   "type": "p",
-   "text": "WWW - website ka sangrah."
+   "type": "h2",
+   "text": "1. Internet aur WWW",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Email - patra bhejna."
+   "text": "Internet duniya-bhar ke networks ka bada jod hai; usme chalne wali sevaon me se ek hai WWW (World Wide Web) - websites ka jaal. Internet ke bina WWW nahi chalta, par internet sirf web hi nahi - usme email, chat, video call, cloud sab aata hai. Website dekhne ke liye browser (Chrome, Firefox, Edge) chahiye, aur har website ka pata URL hota hai - jaise https://www.example.com.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Internet service",
+    "Kaam"
+   ],
+   "rows": [
+    [
+     "WWW / Browser",
+     "Websites dekhna - search, padhai, khabar"
+    ],
+    [
+     "Email",
+     "Patra bhejna - file ke saath, kuchh second me"
+    ],
+    [
+     "Chat / Video call",
+     "Turant baat - WhatsApp, Meet, Zoom"
+    ],
+    [
+     "Cloud storage",
+     "File internet par rakhna - Drive, OneDrive"
+    ],
+    [
+     "E-commerce",
+     "Online kharid-farokht - Amazon, Flipkart"
+    ],
+    [
+     "E-governance",
+     "Sarkari seva online - DigiLocker, UPI, ticket"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Email aur search engine",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Search engine - jaankari dhoondhna."
+   "text": "Email address ka dhaancha hota hai: naam@domain.com - jaise rahul@example.com. Isme \"To\" (kisko), \"Cc\" (sabhi ko dikhta hua copy), \"Bcc\" (chhupi copy) aur \"Subject\" (vishay) hote hain. File jodne ke liye \"Attachment\" ka button. Search engine (Google, Bing) keywords se jaankari dhoondta hai - sahi keyword se sahi jawab milta hai. Jaankari lene ke baad yeh jaanchna bhi zaroori hai ki woh kitab/website bharosemand hai ya nahi.",
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Internet ke faayde aur savdhaniyan",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Cloud storage - file online rakhna."
+   "text": "Internet se padhai (online class, e-book), kaam (freelancing), dawa (telemedicine), paisa (UPI, net banking) aur manoranjan - sab hota hai. Par savdhani bhi zaroori hai: kisi se apna password/OTP na share karo; ajnabi link par click na karo; personal jaankari (address, school ka naam, photo) public na karo; aur har jankari ko 2-3 jagah se jaanch lo.",
+   "deep": true
   },
   {
-   "type": "p",
-   "text": "Video calling - door ke logon se baat."
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Online padhai ke liye internet services ka istemal kaise karte hain? Likho.",
+     ""
+    ],
+    [
+     "(1) Video class ke liye Google Meet/Zoom - teacher se live baat.",
+     ""
+    ],
+    [
+     "(2) Study material ke liye cloud (Google Drive) - notes-ebook sab jagah.",
+     ""
+    ],
+    [
+     "(3) Shanka (doubt) ke liye email/chat - teacher ko sawaal.",
+     ""
+    ],
+    [
+     "(4) Search engine se extra jaankari aur video.",
+     ""
+    ],
+    [
+     "(5) Assignment jama karne ke liye email/portal. Aakhir me likho: isliye internet padhai ka bada sahayak hai - bas sahi-aur-surakshit tarike se.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: internet par mili har baat ko sach maan lena. Har khabar ki do jagah jaanch karo - aur \"kya ishara kisi prabhavshali (influence) ka hai?\" bhi socho."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: HTTPS me \"S\" ka matlab secure - wahan data lock (encryption) ke saath jaata hai. Sirf \"http\" wali site par apni jaankari kabhi na daalo, khaas kar paisa-lena-dena ki jagah."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "URL kya hota hai?   (Uttar: Website ka pata - jaise https://www.example.com.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Cc aur Bcc me antar likho.   (Uttar: Cc me sabko email dikhta hai ki kis-kisko bheja; Bcc me chhupi copy - doosre nahi dekhte.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Email likho",
+   "text": "Apne teacher ko email likho - subject me \"Homework doubt\", body me 3 line, aur ek file attach karo. Cc me apne classmate ko rakho aur Bcc ke baare me yaad rakho ki kab use karna chahiye.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "WWW - website ka sangrah.",
+    "Email - patra bhejna.",
+    "Search engine - jaankari dhoondhna.",
+    "Cloud storage - file online rakhna.",
+    "Video calling - door ke logon se baat."
+   ],
+   "deep": true
   },
   {
    "type": "table",
@@ -152,6 +287,68 @@
        "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
       }
      ]
+    },
+    {
+     "name": "Exercise (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Internet aur WWW me antar likho.",
+       "a": "Internet network ka jod hai; WWW usme chalne wali websites ki seva."
+      },
+      {
+       "q": "Email address ka dhaancha likho.",
+       "a": "naam@domain.com - jaise rahul@example.com."
+      },
+      {
+       "q": "Search engine se sahi jawab kaise mile?",
+       "a": "Sahi keyword daalo aur bharosemand site chuno."
+      },
+      {
+       "q": "Cloud storage ka ek udaharan do.",
+       "a": "Google Drive / OneDrive."
+      },
+      {
+       "q": "E-governance ke do udaharan likho.",
+       "a": "DigiLocker, railway ticket booking, UPI."
+      },
+      {
+       "q": "Internet par do savdhaniyan likho.",
+       "a": "Password/OTP share na karna; ajnabi link par click na karna."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Browser aur search engine me antar?",
+       "a": "Browser site kholta hai; search engine jaankari dhoondta hai."
+      },
+      {
+       "q": "Ek email ke zaroori hisse likho.",
+       "a": "To, Subject, Body, Attachment, Cc/Bcc."
+      },
+      {
+       "q": "Video call ke liye kya chahiye?",
+       "a": "Internet, camera-mic, app (Meet/Zoom/WhatsApp) aur akount."
+      },
+      {
+       "q": "Online kharidari me kya dhyan rakhen?",
+       "a": "Sahi site, COD/secure payment, bill, review padhna."
+      },
+      {
+       "q": "Telemedicine kya hai?",
+       "a": "Internet par doctor se salah - video call se."
+      },
+      {
+       "q": "Ek line: internet ka sabse bada faayda?",
+       "a": "Door ki jaankari-log ek second me paas - padhai aur kaam aasan."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -161,5 +358,14 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
   }
- ]
+ ],
+ "deep_points": [
+  "WWW - website ka sangrah.",
+  "Email - patra bhejna.",
+  "Search engine - jaankari dhoondhna.",
+  "Cloud storage - file online rakhna.",
+  "Video calling - door ke logon se baat."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

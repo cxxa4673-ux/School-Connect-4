@@ -15,24 +15,205 @@
    "text": "Scratch: Block Programming (Computer / IT) - padho, samjho, karo."
   },
   {
-   "type": "p",
-   "text": "Scratch me drag-drop se program banta hai."
+   "type": "h2",
+   "text": "1. Scratch kya hai?",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Sprite - patra jo screen par hota hai."
+   "text": "Scratch ek block-based programming software hai - yahan code likhne ke liye akshar nahi, rang-birange blocks jodne padte hain. Ye bachchon ke liye bana hai. Scratch me hum apni kahani, game aur animation bana sakte hain.",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Block - jaise \"move 10 steps\", \"say Hello\"."
+   "text": "Scratch ki screen me teen bade hisse hote hain: block palette (left me saare block), scripts area (beech me - yahan blocks jodte hain) aur stage (right me - natija dikhta hai). Stage par ek Sprite (jaise cat) hota hai jo humare code se chalta, bolta, naachta hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Hissa",
+    "Kaam"
+   ],
+   "rows": [
+    [
+     "Block palette",
+     "rang ke hissaab se blocks - Motion, Looks, Sound, Events"
+    ],
+    [
+     "Scripts area",
+     "blocks ko jod kar program banana"
+    ],
+    [
+     "Stage",
+     "program ka natija - sprite aur background"
+    ],
+    [
+     "Sprite",
+     "screen ka character/cheez - cat, robot, ball"
+    ],
+    [
+     "Backdrop",
+     "stage ka background - shaher, jungle, samundar"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Block ke ghar (categories)",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Event block \"when green flag clicked\" se shuru."
+   "text": "Scratch ke blocks rang ke hisaab se alag-alag category me hote hain. Motion se sprite chalana, Looks se bolna/dikhna, Sound se gaana, Events se program shuru karna, Control se repeat aur wait lagana, aur Sensing se \"touching?\" jaisa check karna.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Category",
+    "Rang",
+    "Kaam"
+   ],
+   "rows": [
+    [
+     "Motion",
+     "neela",
+     "sprite ko chalaana, ghumana"
+    ],
+    [
+     "Looks",
+     "purple",
+     "bolna, avatar/pose badalna"
+    ],
+    [
+     "Sound",
+     "gulabi",
+     "awaaz bajana"
+    ],
+    [
+     "Events",
+     "peela",
+     "\"jab green flag daba\" - shuruaat"
+    ],
+    [
+     "Control",
+     "sunehri",
+     "repeat 10, forever, wait"
+    ],
+    [
+     "Sensing",
+     "halka neela",
+     "kya sprite chhoo rahi hai?"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Pehla program - step by step",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Loop block se kaam baar-baar dohrata hai."
+   "text": "Aao ek chhota program banayein jisme cat 4 baar bola \"Hello!\" aur hila. (1) Events se \"when green flag clicked\" block lagao. (2) Looks se \"say Hello!\" jodo. (3) Control se \"repeat 10\" lo aur uske andar Motion ka \"move 10 steps\" daalo. (4) Green flag dabao - cat chalega.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Aisa program banao jisme sprite 5 baar \"Namaste\" bole aur phir 2 second ruke.",
+     ""
+    ],
+    [
+     "(1) Events: \"when green flag clicked\".",
+     ""
+    ],
+    [
+     "(2) Control: \"repeat 5\".",
+     ""
+    ],
+    [
+     "(3) Uske andar Looks ka \"say Namaste for 1 seconds\" lagao.",
+     ""
+    ],
+    [
+     "(4) Repeat ke bahar Control ka \"wait 2 seconds\" lagao.",
+     ""
+    ],
+    [
+     "(5) Green flag dabao - sprite 5 baar Namaste bolega phir rukega.",
+     ""
+    ],
+    [
+     "(6) Zaroorat par save karo.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: bina event block lagaye code likhna - program kabhi nahi chalega. Aur \"repeat\" block ke bahar wale block sirf ek baar chalte hain, andar wale har baar. Isliye blocks ki jagah par dhyan do."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: programming ka mool mantra hai - \"sochein, likhein, chalao, sudharo\". Scratch me turant natija dikhta hai, isliye galti dhoondhna aasan hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Scratch me code likhne ki jagah kya kehlati hai?   (Uttar: Scripts area (blocks jod kar).)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Program shuru karne wala block kaunsa hai?   (Uttar: Events ka \"when green flag clicked\".)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Mera pehla game",
+   "text": "Scratch me cat ko 10 kadam aage-peeche chalane wala program banao. Phir usme \"when space key pressed\" lagao - space dabane par cat jump kare. Save karke dost ko dikhao.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Scratch me drag-drop se program banta hai.",
+    "Sprite - patra jo screen par hota hai.",
+    "Block - jaise \"move 10 steps\", \"say Hello\".",
+    "Event block \"when green flag clicked\" se shuru.",
+    "Loop block se kaam baar-baar dohrata hai."
+   ],
+   "deep": true
   },
   {
    "type": "table",
@@ -152,6 +333,68 @@
        "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
       }
      ]
+    },
+    {
+     "name": "Aage ke prashn (jawab ke saath)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Scratch kya hai?",
+       "a": "Block-based programming software - blocks jod kar program banate hain."
+      },
+      {
+       "q": "Sprite kya hota hai?",
+       "a": "Stage ka character/cheez jo program se chalta-bolta hai."
+      },
+      {
+       "q": "Events block ka kaam kya hai?",
+       "a": "Program ko shuru karna - green flag ya key dabane par."
+      },
+      {
+       "q": "Repeat block kis kaam aata hai?",
+       "a": "Ek hi kaam baar-baar karne ke liye."
+      },
+      {
+       "q": "Motion category ke block kya karte hain?",
+       "a": "Sprite ko chalate aur ghumate hain."
+      },
+      {
+       "q": "Program chalane ke liye kaunsa button dabate hain?",
+       "a": "Green flag."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas: socho aur banao",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Spright bole aur phir chale - kaunse blocks chahiye?",
+       "a": "Looks ka \"say\" aur Motion ka \"move\" block."
+      },
+      {
+       "q": "Wait block ka fayda kya hai?",
+       "a": "Do kaam ke beech rukna - timing theek karne ke liye."
+      },
+      {
+       "q": "Forever block kab use karoge?",
+       "a": "Jab kaam hamesha hota rahe - jaise sprite ghumta rahe."
+      },
+      {
+       "q": "Scratch me background ka naam kya hai?",
+       "a": "Backdrop."
+      },
+      {
+       "q": "Program me galti ho to kya karoge?",
+       "a": "Blocks ki jagah check karo, badal kar dobara chalao."
+      },
+      {
+       "q": "Ek line likho: coding seekhne ka fayda?",
+       "a": "Sochne-samajhne ki kaabiliyat badhti hai aur naye vichaar banane ki aadat."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -161,5 +404,14 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
   }
- ]
+ ],
+ "deep_points": [
+  "Scratch me drag-drop se program banta hai.",
+  "Sprite - patra jo screen par hota hai.",
+  "Block - jaise \"move 10 steps\", \"say Hello\".",
+  "Event block \"when green flag clicked\" se shuru.",
+  "Loop block se kaam baar-baar dohrata hai."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

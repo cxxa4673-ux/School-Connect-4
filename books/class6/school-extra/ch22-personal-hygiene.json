@@ -15,24 +15,171 @@
    "text": "Personal Hygiene (Health & PE) - padho, samjho, karo."
   },
   {
-   "type": "p",
-   "text": "Roz nahana aur saaf kapde pehnna."
+   "type": "h2",
+   "text": "1. Personal hygiene kya hai?",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Din me do baar daant saaf karna."
+   "text": "Personal hygiene ka matlab hai apne shareer ki safai - nahana, daant saaf karna, haath dhona, baal savarna, kapde badalna. Ye aadat nahi, aadat-bhar na bachne ka tarika hai: safai se bimariyan door rehti hain aur khud par bharosa badhta hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kaam",
+    "Kab-kab",
+    "Kyun"
+   ],
+   "rows": [
+    [
+     "Haath dhona",
+     "khane se pehle, toilet ke baad",
+     "bimari ke keetanu hataane ke liye"
+    ],
+    [
+     "Nahana",
+     "roz (garmi me 2 baar)",
+     "pasina-mittI hataana, taazgi"
+    ],
+    [
+     "Daant saaf",
+     "subah-shaam (2 min)",
+     "cavity aur saans se bachav"
+    ],
+    [
+     "Baal savarna",
+     "hafte me 2-3 baar",
+     "chhati-juein se bachav"
+    ],
+    [
+     "Nakhun ktna",
+     "hafte me ek baar",
+     "keetanu chhupte hain nakhun me"
+    ],
+    [
+     "Kapde badalna",
+     "roz (pasina ke baad)",
+     "badbu aur chhote danne se bachav"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Haath dhone ka sahi tarika",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Khaane se pehle aur toilet ke baad haath dhona."
+   "text": "Saabun lagao, 20 second tak joro-rubbing karo - ungliyon ke beech, nakhun ke neeche, kalai tak. Phir saaf paani se dhoyo aur saaf towel/cloth se sukhayo. Sirf paani se dhona kaafi nahi - saabun zaroori hai.",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Nakhoon chhote aur baal saaf."
+   "text": "Haath dhona kab zaroori: khane se pehle, toilet ke baad, kheenchne-chhune ke baad, chheenkh-khansi ke baad, jaal se aane ke baad, paiso ko chhune ke baad. Yahi ek aadat hazaron bimariyan rok deti hai.",
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Safai ka routine",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Ladkiyon ko maasik (menstrual) safai ka dhyan."
+   "text": "Roz subah: daant, muh dho kar paani; nahana; saaf kapde; baal sanwaarna. Shaam: khel ke baad nahana, haath-dhona, daant saaf karna. Hafta: nakhun ktne, bed sheet badalna, school bag-joote saaf karna. Mausam: barish me geele kapde na pehnna; garmi me pasina saaf karna.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Haath dhona ek \"chhoti aadat\" bahut badi bimari kaise rok deti hai?",
+     ""
+    ],
+    [
+     "(1) Bimari ke keetanu (germs) haath par chipak jaate hain - mitti, khel, chheenkh, paisa se.",
+     ""
+    ],
+    [
+     "(2) Wo haath khane ya muh chhune se shareer me jaate hain.",
+     ""
+    ],
+    [
+     "(3) Saabun se 20 second dhone par keetanu hat jaate hain.",
+     ""
+    ],
+    [
+     "(4) Isi liye diarrhoea aur sardi-jukam ke mamle kam hote hain.",
+     ""
+    ],
+    [
+     "(5) Ant me likho: saaf haath = swasth shareer.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: sirf ek second paani se haath dhona. Keetanu 20 second saabun se hi marta hai. Aur ek galti: kisi ka towel/brush share karna - chhati ya infection felaati hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: pasina khud badbu nahi karta - usme bacteria failne se badbu hoti hai. Isliye pasine ke baad nahana aur saaf-sukhe kapde pehnna zaroori hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Haath kitni der tak dhona chahiye?   (Uttar: Kam se kam 20 second, saabun ke saath.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Daant din me kitni baar saaf karni chahiye?   (Uttar: Do baar - subah aur raat soney se pehle.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Mera hygiene chart",
+   "text": "Ek hafta ka chart banao - subah, shaam, hafta. Har din tick lagao ki kya-kya kiya. Ant me likho: kaunsi aadat main hamesha rakhunga.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Roz nahana aur saaf kapde pehnna.",
+    "Din me do baar daant saaf karna.",
+    "Khaane se pehle aur toilet ke baad haath dhona.",
+    "Nakhoon chhote aur baal saaf.",
+    "Ladkiyon ko maasik (menstrual) safai ka dhyan."
+   ],
+   "deep": true
   },
   {
    "type": "table",
@@ -152,6 +299,68 @@
        "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
       }
      ]
+    },
+    {
+     "name": "Aage ke prashn (jawab ke saath)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Personal hygiene kya hai?",
+       "a": "Apne shareer ki safai aur uski roz ki aadat."
+      },
+      {
+       "q": "Safai se kya hota hai?",
+       "a": "Bimariyan door rehti hain, shareer taaza rahta hai, aatmvishwas badhta hai."
+      },
+      {
+       "q": "Haath dhona kab zaroori hai?",
+       "a": "Khane se pehle, toilet ke baad, khel ke baad, chheenkh-khansi ke baad."
+      },
+      {
+       "q": "Nakhun kyun katne chahiye?",
+       "a": "Lambe nakhun me keetanu chhupte hain - bimari failti hai."
+      },
+      {
+       "q": "Bimari ke keetanu kya hote hain?",
+       "a": "Bahut chhote jeev jo bimari failaate hain - virus, bacteria."
+      },
+      {
+       "q": "Safai ka ek fayda aur likho.",
+       "a": "Daant-cavity se bachav; baal saaf aur taaza lagte hain."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas: roz ke chhote niyam",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Muh dhona aur daant saaf karna kis samay?",
+       "a": "Subah uthte hi aur raat soney se pehle."
+      },
+      {
+       "q": "Kapde roz badalne ka kya fayda?",
+       "a": "Pasina-badbu aur chhote danne se bachav."
+      },
+      {
+       "q": "School me safai ke liye kya karna chahiye?",
+       "a": "Kooda daan me daalo, haath dhoyo, nail cutter use karo."
+      },
+      {
+       "q": "Barish me kya pehnna chahiye?",
+       "a": "Sukhe kapde - geele kapde se sardi lagti hai."
+      },
+      {
+       "q": "Ek line likho: safai aadat hai ya majboori?",
+       "a": "Aadat - jo roz ki zindagi asaan aur swasth banati hai."
+      },
+      {
+       "q": "Baal kitne din me dhone chahiye?",
+       "a": "Hafte me 2-3 baar (garmi me zyada)."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -161,5 +370,14 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
   }
- ]
+ ],
+ "deep_points": [
+  "Roz nahana aur saaf kapde pehnna.",
+  "Din me do baar daant saaf karna.",
+  "Khaane se pehle aur toilet ke baad haath dhona.",
+  "Nakhoon chhote aur baal saaf.",
+  "Ladkiyon ko maasik (menstrual) safai ka dhyan."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

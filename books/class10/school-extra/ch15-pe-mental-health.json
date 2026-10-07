@@ -15,24 +15,173 @@
    "text": "Health & PE: Mental Health and Wellbeing (Health & PE) - padho, samjho, karo."
   },
   {
-   "type": "p",
-   "text": "Mansik swasthya - bhaav, soch aur vyavhaar ka santulan."
+   "type": "h2",
+   "text": "1. Mansik swasthya - board saal ka saathi",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Stress ke sanket - neend, bhookh aur mood badalna."
+   "text": "Class 10 ka saal dabav ka saal hota hai: board exam, aage ki padhai ka faisla, ghar ki apeksha, aur doston se tulna. Is dabav ka asar teen jagah dikhta hai - shareer (neend, bhookh, sar dard), mann (ghabrahat, chidchidapan, udaasi) aur kaam (dhyan, yaad) me. Mansik swasthya ka matlab hai in bhaavnaon ko pehchaanna aur sambhalna - dabav ka hona kamzori nahi, usse sambhalna hunar hai.",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Upay - vyayam, journal, dhyan aur baat-cheet."
+   "text": "Stress ko pehchaanne ke chaar signal: neend ka bigadna (sone me der ya jaldi khulna), bhookh ka badalna, choti baat par gussa ya aansu, aur \"kuch bhi achha nahi lagna\". Yeh signal mile to turant teen cheezein karo: 4-7-8 deep breathing (4 ginti me saans, 7 rok, 8 me chhodo - 5 baar), 20-30 minute halki daud ya khel, aur kisi ek bharose wale vyakti se baat.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kaaran",
+    "Shanaakht",
+    "Upay"
+   ],
+   "rows": [
+    [
+     "Board exam ka dabav",
+     "Neend kharab, ghabrahat",
+     "Time-table, 45-10 routine, revision"
+    ],
+    [
+     "Ghar ki apeksha",
+     "Dar, \"kam pad raha hoon\"",
+     "Apne lakshya par dhyan, badon se baat"
+    ],
+    [
+     "Doston se tulna",
+     "Udaasi, chidchidapan",
+     "Apni raftaar maano - tulna band"
+    ],
+    [
+     "Social media",
+     "Mood kharab, samay gaya",
+     "Screen time kam, feed saaf"
+    ],
+    [
+     "Akelapan",
+     "Mann bhaari, kuch achha na lage",
+     "Hobby, khel, aur baat karna"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Madad maangna - himmat ka kaam",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Cyber-bullying se bachav aur report."
+   "text": "Achhi mansik swasthya ki aadat: 8 ghante neend, roz 30-40 minute khel ya daud, screen se aadha ghanta pehle door, aur roz aakhir me 3 line ka diary (kya achha hua, kya kharab, kal kya karna hai). Sangeet, drawing, cricket, cycling - koi bhi shauk dimaag ka \"aaram\" hai; usko padhai ka dushman na samjho, woh padhai ki taakat hai.",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Madad maangna kamzori nahi, samajhdari hai."
+   "text": "Aur agar 2 hafte se zyada udaasi, chidchidapan, neend-bhookh ka bigadna rahe, padhai me mann na lage, ya khud ko nuksaan pahunchane ka khyaal aaye - to turant madad lo: ghar ke badon ko batao, teacher/counsellor se milo, ya doctor se. Madad maangna bahaduri hai, kamzori nahi. India me Tele-MANAS helpline 14416 par bhi madad milti hai.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Board se 20 din pehle ek student raat ko 3 baje tak padhta hai, subah chidchida rehta hai aur padha hua yaad nahi rehta. Uska 20-din ka plan banao.",
+     ""
+    ],
+    [
+     "(1) Sabse pehle neend sudhaaro: 11 baje so jao, 6 baje utho - 7-8 ghante.",
+     ""
+    ],
+    [
+     "(2) Padhai ka routine 45 minute padhai + 10 minute aaram ke \"sits\" me baanto, din me 4 sits; phone doosre kamre me.",
+     ""
+    ],
+    [
+     "(3) Poora syllabus 3 hisson me baanto: jo aata hai (dohrao), jo aadha (padho + sawaal), jo nahi (sirf board wale sawaal).",
+     ""
+    ],
+    [
+     "(4) Roz 20 minute daud ya stretching - dimaag me oxygen.",
+     ""
+    ],
+    [
+     "(5) Khaana samay par: subah dahi-poha, dopahar poora khaana, shaam ko bhuni chana.",
+     ""
+    ],
+    [
+     "(6) Raat me sone se pehle 3 line likho aur 4-7-8 saans karo.",
+     ""
+    ],
+    [
+     "(7) Hafe me ek shaam khel/hobby, aur kisi se 10 minute baat - ghar me ya dost se.",
+     ""
+    ],
+    [
+     "(8) Har ravivaar ek chhota test khud lo - confidence badhega.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: raat bhar jaagkar padhna - neend hi yaad rakhne ka kaam karti hai, usko kaatne se padha hua nahi rukta. Doosri galti: dabav me ghanton social media scroll karna. Teesri galti: mann ki baat chhupana aur \"main theek hoon\" kehte rehna - baat karne se hi hal milta hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: 4-7-8 saans, 8 ghante neend, 30 minute khel, aur baat karna. Madad ke number: Tele-MANAS 14416. \"Kuch bhi achha nahi lag raha\" - yeh signal hai, sharm nahi."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Stress ke do signal likho.   (Uttar: Neend ka bigadna aur chhote par gussa/aansu.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "4-7-8 ka matlab kya hai?   (Uttar: 4 me saans lo, 7 rok do, 8 me chhodo - 5 baar.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Mood journal",
+   "text": "7 din tak raat ko 3 line likho: aaj ka achha lamha, mood ka kaaran, kal ka ek kaam. Aakhir me dekho ki kaun si cheez baar-baar mood bigaad rahi hai.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Mansik swasthya - bhaav, soch aur vyavhaar ka santulan.",
+    "Stress ke sanket - neend, bhookh aur mood badalna.",
+    "Upay - vyayam, journal, dhyan aur baat-cheet.",
+    "Cyber-bullying se bachav aur report.",
+    "Madad maangna kamzori nahi, samajhdari hai."
+   ],
+   "deep": true
   },
   {
    "type": "table",
@@ -223,6 +372,45 @@
        "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
       }
      ]
+    },
+    {
+     "name": "Abhyas (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Mansik swasthya kya hai?",
+       "a": "Bhaavnaon ko samajhna, sambhalna aur sahi tarah bahar laana."
+      },
+      {
+       "q": "Board saal ka dabav kahan se aata hai?",
+       "a": "Exam, aage ki padhai ka faisla, ghar ki apeksha, aur doston se tulna."
+      },
+      {
+       "q": "Stress ke do upay likho.",
+       "a": "Deep breathing aur roz 30 minute khel/daud."
+      },
+      {
+       "q": "Neend kitne ghante chahiye?",
+       "a": "8 ghante - yaad aur mood ke liye zaroori."
+      },
+      {
+       "q": "Journaling ka faayda?",
+       "a": "Mann ki baat likhne se bhaav saaf aur plan saaf hota hai."
+      },
+      {
+       "q": "Kis-se madad maangni chahiye?",
+       "a": "Ghar ke bade, teacher/counsellor, ya doctor - tele-MANAS 14416."
+      },
+      {
+       "q": "Screen ka samay kaise kam karein?",
+       "a": "Sone se 1 ghanta pehle phone door, feed saaf, timer lagao."
+      },
+      {
+       "q": "Madad maangna kamzori kyun nahi?",
+       "a": "Yeh samajhdaari aur himmat hai - ilaaj samay par milta hai."
+      }
+     ],
+     "deep": true
     }
    ],
    "tag": "board-enriched"
@@ -233,5 +421,14 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
   }
- ]
+ ],
+ "deep_points": [
+  "Mansik swasthya - bhaav, soch aur vyavhaar ka santulan.",
+  "Stress ke sanket - neend, bhookh aur mood badalna.",
+  "Upay - vyayam, journal, dhyan aur baat-cheet.",
+  "Cyber-bullying se bachav aur report.",
+  "Madad maangna kamzori nahi, samajhdari hai."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

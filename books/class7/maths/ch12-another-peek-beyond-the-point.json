@@ -11,6 +11,203 @@
  "chapterTitle": "Another Peek Beyond the Point",
  "blocks": [
   {
+   "type": "h2",
+   "text": "1. Dashamlav ka 10-100-1000 se guna",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Dashamlav ko 10 se guna karo to bindu ek jagah dayein khisak jaata hai. 100 se - do jagah, 1000 se - teen jagah. Bhaag me bindu baayin khisakta hai. Jaise 1.75 x 100 = 175; 250 / 100 = 2.5.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kriya",
+    "Bindu",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "x 10",
+     "1 jagah dayein",
+     "2.45 x 10 = 24.5"
+    ],
+    [
+     "x 100",
+     "2 jagah dayein",
+     "1.75 x 100 = 175"
+    ],
+    [
+     "x 1000",
+     "3 jagah dayein",
+     "0.4 x 1000 = 400"
+    ],
+    [
+     "/ 10",
+     "1 jagah baayin",
+     "36.5 / 10 = 3.65"
+    ],
+    [
+     "/ 100",
+     "2 jagah baayin",
+     "250 / 100 = 2.5"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Dashamlav ka aapas me guna",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Pehle bindu hata kar aam numbers ki tarah guna karo, phir dono numbers me bindu ke baad jitne digit the unhe joro aur utna hi bindu jawab me lagao. Jaise 0.5 x 0.2: 5 x 2 = 10; dono me kul 2 digit bindu ke baad - isliye 0.10 = 0.1.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Bhaag me: agar bhaajak dashamlav ho to dono numbers me bindu utni jagah dayein khiskao ki bhaajak poora number ban jaaye. Jaise 1.2 / 0.4 = 12 / 4 = 3.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sawaal",
+    "Kaise",
+    "Jawab"
+   ],
+   "rows": [
+    [
+     "0.5 x 0.2",
+     "5x2=10, 2 digit",
+     "0.10 = 0.1"
+    ],
+    [
+     "2.5 x 1.2",
+     "25x12=300, 2 digit",
+     "3.00 = 3"
+    ],
+    [
+     "1.2 / 0.4",
+     "12 / 4",
+     "3"
+    ],
+    [
+     "0.36 / 0.6",
+     "3.6 / 6",
+     "0.6"
+    ],
+    [
+     "4.5 x 0.1",
+     "45 x 1 = 45, 2 digit",
+     "0.45"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Roz ke hisaab me",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Rupya-paisa: 2.5 kg chawal x 42.50 rupye/kg = 106.25 rupye. Lambai: 0.25 m x 8 = 2 m. Bijli: 1200 unit x 0.45 rupye = 540 rupye. Decimal ka guna-bhaag rate, weight aur hisaab ka kaam hai.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: 1.5 kg seb ka daam 120 rupye hai. 1 kg ka daam? 2.5 kg ka daam?",
+     ""
+    ],
+    [
+     "(1) 1.5 kg = 120 rupye.",
+     ""
+    ],
+    [
+     "(2) 1 kg = 120 / 1.5 = 1200 / 15 = 80 rupye.",
+     ""
+    ],
+    [
+     "(3) 2.5 kg = 80 x 2.5 = 200 rupye.",
+     ""
+    ],
+    [
+     "(4) Check: 1.5 + 1 = 2.5 - 120 + 80 = 200.",
+     ""
+    ],
+    [
+     "(5) Ant me likho: pehle ikai ka rate nikaalo, phir kisi bhi maatra ka daam.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: bindu ki ginti bhool jaana - 0.5 x 0.2 ko 1.0 likh dena. Dono me total 2 digit bindu ke baad hain, isliye jawab 0.10 hai. Aur bhaag me bindu khiskana bhool jaana."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: 0.1 se guna karna matlab 10 se bhaagna - 45 x 0.1 = 4.5. Isi tarah 0.25 se guna = chauthai hissa. Rate ka hisaab isi se hota hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "3.6 x 10 = ?   (Uttar: 36.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "0.4 x 0.3 = ?   (Uttar: 0.12.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Bill ka hisaab",
+   "text": "Ek dukaan ka bill banao: 2.5 kg aalu (35.50/kg), 1.2 kg tamatar (42.00/kg), 0.5 kg chini (48.00/kg). Teenon ka daam nikaalo aur kul bill likho. Ant me likho: 500 rupye me se kitna bachega.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Dashamlav ko 10, 100, 1000 se guna karne par bindu daayein sarakta hai; bhaag karne par baayein.",
+    "0.25 x 100 = 25. 4.5 ÷ 10 = 0.45.",
+    "Dashamlav ka guna: pehle bina bindu guna karo, phir dono me bindu ke baad ke ank gin kar utne ank par bindu lagao.",
+    "0.3 x 0.4 = 0.12 (do ank bindu ke baad)."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -35,10 +232,6 @@
    "text": "Dashamlav ka guna-bhaag - bindu sarakta hai!"
   },
   {
-   "type": "p",
-   "text": "Dashamlav ko 10, 100, 1000 se guna karne par bindu daayein sarakta hai; bhaag karne par baayein."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -49,18 +242,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "0.25 x 100 = 25. 4.5 ÷ 10 = 0.45."
-  },
-  {
-   "type": "p",
-   "text": "Dashamlav ka guna: pehle bina bindu guna karo, phir dono me bindu ke baad ke ank gin kar utne ank par bindu lagao."
-  },
-  {
-   "type": "p",
-   "text": "0.3 x 0.4 = 0.12 (do ank bindu ke baad)."
   },
   {
    "type": "table",
@@ -182,6 +363,68 @@
        "a": "18 litre; 990 rupaye."
       }
      ]
+    },
+    {
+     "name": "Aage ke prashn (jawab ke saath)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "2.45 x 10 = ?",
+       "a": "24.5."
+      },
+      {
+       "q": "36.5 / 10 = ?",
+       "a": "3.65."
+      },
+      {
+       "q": "0.25 x 100 = ?",
+       "a": "25."
+      },
+      {
+       "q": "1.2 x 0.5 = ?",
+       "a": "0.6."
+      },
+      {
+       "q": "4.8 / 0.6 = ?",
+       "a": "8."
+      },
+      {
+       "q": "7.5 x 0.1 = ?",
+       "a": "0.75."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas: rate ke sawaal",
+     "type": "extra",
+     "items": [
+      {
+       "q": "1 m kapde ka daam 85.50 - 2.4 m ka?",
+       "a": "205.20 rupye."
+      },
+      {
+       "q": "0.75 kg ghee ka daam 450 - 1 kg ka?",
+       "a": "600 rupye."
+      },
+      {
+       "q": "Ek line likho: decimal guna-bhaag kahan kaam aata hai?",
+       "a": "Rate, bikri, bijli-paani bill aur naap-tol me."
+      },
+      {
+       "q": "3.75 x 4 = ?",
+       "a": "15."
+      },
+      {
+       "q": "9.6 / 0.8 = ?",
+       "a": "12."
+      },
+      {
+       "q": "0.05 x 200 = ?",
+       "a": "10."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -191,5 +434,13 @@
    "title": "Yaad rakho",
    "text": "Guna me bindu daayein, bhaag me bindu baayein."
   }
- ]
+ ],
+ "deep_points": [
+  "Dashamlav ko 10, 100, 1000 se guna karne par bindu daayein sarakta hai; bhaag karne par baayein.",
+  "0.25 x 100 = 25. 4.5 ÷ 10 = 0.45.",
+  "Dashamlav ka guna: pehle bina bindu guna karo, phir dono me bindu ke baad ke ank gin kar utne ank par bindu lagao.",
+  "0.3 x 0.4 = 0.12 (do ank bindu ke baad)."
+ ],
+ "deepened": true,
+ "deep_prefix": 0
 }

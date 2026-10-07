@@ -15,24 +15,169 @@
    "text": "IT 402: Digital Documentation (Advanced) (Information Technology (IT 402)) - padho, samjho, karo."
   },
   {
-   "type": "p",
-   "text": "Document ko style aur template se professional banao."
+   "type": "h2",
+   "text": "1. Professional document - template aur style",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Table of contents, index aur footnote lagao."
+   "text": "Class 9 me humne styles seekhe the; ab unko professional darje tak le jaate hain. Template ek tayyar dhaancha hai (letterhead, resume, invoice, marksheet) jisme sirf khaali jagah bharne ki zaroorat hoti hai. Style ek naam ke andar sadhe hue format ka poora set hai - font, size, rang, spacing aur alignment ek saath. Dono milkar waqt bachate hain aur galti kam karte hain: ek jagah badlao karo, poore document me lag jaata hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Feature",
+    "Kaam",
+    "Faayda"
+   ],
+   "rows": [
+    [
+     "Template",
+     "Tayyar dhaancha",
+     "Naya document minute me tayyar"
+    ],
+    [
+     "Style",
+     "Format ka set (font, size, rang)",
+     "Poora document ek jaisa"
+    ],
+    [
+     "Table of contents",
+     "Headings se automatic suchi",
+     "Page number khud badalte hain"
+    ],
+    [
+     "Index / footnote",
+     "Zaroori shabd aur sandarbh",
+     "Report research jaisi lagti hai"
+    ],
+    [
+     "Mail merge",
+     "Ek patra, kai log",
+     "50 letters 2 minute me"
+    ],
+    [
+     "Export to PDF",
+     "Layout fix karna",
+     "Har computer par waisa hi khulta hai"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Mail merge aur review ke tools",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Mail merge se ek hi patra kai logon ko."
+   "text": "Mail merge ka kaam yahi hai: ek hi patra likho, aur data source (Excel ya Access ki table) se naam-pata badalte raho. Iske teen hisse hote hain - main document (patra ka dhaancha), data source (naam, pata, marks ki table) aur merged document (final letters). School me admit card, mark sheet ya parents ko suchna bhejne me yahi tarika kaam aata hai.",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Track changes aur comments se review."
+   "text": "Aage review ke teen hathiyaar yaad rakho: Track changes (har badlao dikhta hai - kisne kya joda ya hataya), Comments (padhne wala apna sawaal chhodta hai) aur Compare/Combine (do logon ki file ek me milaao). Aakhir me document ko PDF me export karo, aur agar print karna hai to print preview me layout ek baar dekh lo - aadha kaam wahi ruk jaata hai.",
+   "deep": true
   },
   {
-   "type": "p",
-   "text": "Document ko PDF me export karo."
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: School ko 40 students ke admit card banane hain jinme naam, roll number, class aur exam centre print ho. Sabse tez tarika batao.",
+     ""
+    ],
+    [
+     "(1) Excel me ek data table banao: Roll_no, Naam, Class, Exam_centre - 40 rows.",
+     ""
+    ],
+    [
+     "(2) Word me admit card ka template banao (school ka naam, photo ka dabba, roll/naam/class/centre ki khaali jagah).",
+     ""
+    ],
+    [
+     "(3) \"Mailings > Start Mail Merge\" me Letters chuno aur data source Excel file ko jodo.",
+     ""
+    ],
+    [
+     "(4) \"Insert Merge Field\" se roll, naam, class aur centre ke dabbe table se jodo - yeh merge field ban gaye.",
+     ""
+    ],
+    [
+     "(5) \"Preview Results\" me 40 records check karo ki koi khaali ya galat nahi.",
+     ""
+    ],
+    [
+     "(6) \"Finish and Merge\" se 40 cards ek hi file me ban jaate hain; phir PDF me export kar do.",
+     ""
+    ],
+    [
+     "(7) Yahi kaam haath se karna ho to 3 din lagte; mail merge me 10 minute.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: mail merge me data source ke column ke naam aur merge field ka naam alag rakhna - phir khaali dabbe chhapte hain. Doosri galti: Track changes on chhod dena - teacher ko review karte waqt sab badlao ek saath dikhte hain aur original pata nahi chalta. Teesri galti: PDF ke bajaye seedha.docx bhejna, jisse doosre computer par font badal kar layout bigad jaata hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: mail merge ke teen hisse - main document, data source, merged output. Aur ek aadat: file ka naam do - 10-admitcard-2026-final.docx, taaki 10 saal baad bhi samajh aaye."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Mail merge me data source kya hota hai?   (Uttar: Woh table jisse naam-pata badalte hain - jaise Excel ki students sheet.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Track changes ka ek faayda likho.   (Uttar: Har badlao (joda/hataya) dikhta hai - review aur sudhaar aasan.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Ek mail merge banao",
+   "text": "Apne 5 doston ke naam ki table Excel me banao, Word me ek chhota nimantran patra likho, mail merge se 5 patra banao aur PDF me export karo.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Document ko style aur template se professional banao.",
+    "Table of contents, index aur footnote lagao.",
+    "Mail merge se ek hi patra kai logon ko.",
+    "Track changes aur comments se review.",
+    "Document ko PDF me export karo."
+   ],
+   "deep": true
   },
   {
    "type": "table",
@@ -199,6 +344,45 @@
        "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
       }
      ]
+    },
+    {
+     "name": "Abhyas (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Template aur style me farak batao.",
+       "a": "Template poora tayyar dhaancha hai; style ek naam me font-spacing ka set."
+      },
+      {
+       "q": "Mail merge ke teen hisse likho.",
+       "a": "Main document, data source, merged document."
+      },
+      {
+       "q": "TOC automatic kaise banegi?",
+       "a": "Headings par style lagane se - TOC khud suchi aur page number bana deta hai."
+      },
+      {
+       "q": "Footnote kahan kaam aata hai?",
+       "a": "Sandarbh/sandarbh ke liye - report aur project me."
+      },
+      {
+       "q": "Index aur TOC me farak batao.",
+       "a": "TOC chapter kram se, index zaroori shabd ke aage peeche se."
+      },
+      {
+       "q": "PDF export kyun karte hain?",
+       "a": "Layout aur font har jagah ek jaise dikhte hain."
+      },
+      {
+       "q": "Comments ka kya kaam hai?",
+       "a": "Padhne wala apna sawaal/note chhodta hai - review me kaam aata hai."
+      },
+      {
+       "q": "Print preview dekhna kyun zaroori hai?",
+       "a": "Chhapne se pehle pata chal jaata hai ki page break ya layout sahi hai ya nahi."
+      }
+     ],
+     "deep": true
     }
    ],
    "tag": "board-enriched"
@@ -209,5 +393,14 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
   }
- ]
+ ],
+ "deep_points": [
+  "Document ko style aur template se professional banao.",
+  "Table of contents, index aur footnote lagao.",
+  "Mail merge se ek hi patra kai logon ko.",
+  "Track changes aur comments se review.",
+  "Document ko PDF me export karo."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

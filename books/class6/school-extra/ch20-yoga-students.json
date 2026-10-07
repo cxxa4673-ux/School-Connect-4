@@ -15,24 +15,198 @@
    "text": "Yoga for Students (Health & PE) - padho, samjho, karo."
   },
   {
-   "type": "p",
-   "text": "Yoga se mansik shaanti aur dhyan badhta hai."
+   "type": "h2",
+   "text": "1. Yoga kya hai?",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Surya Namaskar - 12 kriyaon ka son."
+   "text": "Yoga ek purani Bhartiya vidya hai jisme shareer, saans aur mann - teeno ko ek saath sikhaya jaata hai. \"Yog\" ka matlab hai judna. Isme aasan (posture), pranayam (saans ka abhyas), dhyan (meditation) aur achhe khaan-paan ki baat aati hai.",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Tadasana - seedha khade hone ka abhyas."
+   "text": "Bachchon ke liye yoga ke fayde: dhyan lagta hai, thakan kam hoti hai, shareer lochadar banta hai, gussa-kamzori me santulan aata hai aur neend achhi hoti hai. Roz 15-20 minute kaafi hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Aasan",
+    "Kaise",
+    "Fayda"
+   ],
+   "rows": [
+    [
+     "Tadasana",
+     "seedhe khade ho kar baah oopar kheencho",
+     "kad aur santulan"
+    ],
+    [
+     "Vrikshasana",
+     "ek pair par khade, doosra ghutne par",
+     "santulan aur dhyan"
+    ],
+    [
+     "Bhujangasana",
+     "pet ke bal let kar sar uthao",
+     "kamar aur reedh ki shakti"
+    ],
+    [
+     "Vajrasana",
+     "ghutne mode kar baitho",
+     "pachan aur dhyan"
+    ],
+    [
+     "Shavasana",
+     "chit let kar aankh band",
+     "aaram aur stress kam"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Pranayam aur dhyan",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Anulom-vilom - saans ka abhyas."
+   "text": "Pranayam ka matlab hai saans ko dhire, gehre aur sahi tarike se lena. Anulom-vilom (ek naak se saans, doosri se chhodna), Bhramari (madhumakhi jaisi aawaz) aur Kapalbhati (tez dhakke) bachchon me aam hain - par tez wale abhyas bade ki salah se karein.",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Khaali pet, saaf jagah me yoga karo."
+   "text": "Dhyan 5 minute se shuru karo: aankh band, saans gino, khyal khota to saans par wapas laao. Yahi sabse aasan \"focus\" ki kasrat hai - exam se pehle bahut kaam aati hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Abhyas",
+    "Kitna samay",
+    "Kaisa asar"
+   ],
+   "rows": [
+    [
+     "Aasan",
+     "10-15 min",
+     "shareer khulta, thakan kam"
+    ],
+    [
+     "Pranayam",
+     "5 min",
+     "saans gehri, mann shaant"
+    ],
+    [
+     "Dhyan",
+     "5 min",
+     "dhyan aur itmenaan"
+    ],
+    [
+     "Surya namaskar",
+     "5-10 rounds",
+     "poora shareer, taakat"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Yoga ke niyam",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Yoga khali pet ya halka kha kar karo; chaubis kamre me aur mat (chatai) par karo; kapde dheele pehno; aasan dhire-dhire karo - takleef ho to ruk jaao; aur saans rok kar zor nahi lagana. Bimaari ya chot ho to pehle doctor/teacher se poocho.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Do aasan likho jo dhyan (focus) badhane me madad karte hain aur kaise.",
+     ""
+    ],
+    [
+     "(1) Vrikshasana: ek pair par santulan banane se dhyan turant aata hai - hilti ho to dhyan bhatka.",
+     ""
+    ],
+    [
+     "(2) Vajrasana: seedhe baith kar reedh seedhi rakhne se shaant rehna seekhte hain.",
+     ""
+    ],
+    [
+     "(3) Phir 5 minute dhyan: aankh band, saans ginna.",
+     ""
+    ],
+    [
+     "(4) Ant me likho: aise roz karo to padhai me baithne ka dhyan badhta hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: yoga ko \"daudne jaisa vyayam\" samajh kar tez kar dena. Yoga dhire aur dhyan se hota hai; saans roke zor lagana chot de sakta hai. Aur khana khane ke turant baad aasan nahi karna."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: 21 June ko International Yoga Day manaaya jaata hai - 2015 se, Bharat ke pramukh se shuru. Duniya bhar me log is din aasan karte hain."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Yoga me suraj ko pranaam kaise karte hain?   (Uttar: Surya namaskar - 10 aasan ka kram.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Dhyan me saans ke saath kya karte hain?   (Uttar: Saans ginna ya aawaz par dhyan dena - mann shaant karna.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "15 minute ka yoga plan",
+   "text": "Ek chart banao: 5 min aasan (tadasana, vrikshasana, bhujangasana), 5 min pranayam (anulom-vilom), 5 min dhyan. Ek hafta karo aur likho: kaisa mahsoos hua.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Yoga se mansik shaanti aur dhyan badhta hai.",
+    "Surya Namaskar - 12 kriyaon ka son.",
+    "Tadasana - seedha khade hone ka abhyas.",
+    "Anulom-vilom - saans ka abhyas.",
+    "Khaali pet, saaf jagah me yoga karo."
+   ],
+   "deep": true
   },
   {
    "type": "table",
@@ -152,6 +326,68 @@
        "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
       }
      ]
+    },
+    {
+     "name": "Aage ke prashn (jawab ke saath)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Yoga kya hai?",
+       "a": "Ek purani Bhartiya vidya - aasan, pranayam aur dhyan se shareer-mann sikhana."
+      },
+      {
+       "q": "Yoga ke fayde likho.",
+       "a": "Dhyan, loch, taakat, shaanti aur achhi neend."
+      },
+      {
+       "q": "Pranayam kya hai?",
+       "a": "Saans ko dhire, gehre aur niyam se lena."
+      },
+      {
+       "q": "Anulom-vilom kaise karte hain?",
+       "a": "Ek naak se saans le kar doosri se chhodna - palte hue."
+      },
+      {
+       "q": "Shavasana ka kya fayda hai?",
+       "a": "Poora aaram aur stress kam - abhyas ke ant me."
+      },
+      {
+       "q": "Yoga ke do niyam likho.",
+       "a": "Khali pet karo; dhire-dhire karo, saans na roko."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas: roz ka abhyas",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Yoga kis jagah karna chahiye?",
+       "a": "Shaant, khuli hawa wali jagah - mat par."
+      },
+      {
+       "q": "Kapde kaise pahne?",
+       "a": "Dheele aur aaramdayak."
+      },
+      {
+       "q": "Vrikshasana ka ek fayda likho.",
+       "a": "Santulan aur dhyan badhta hai."
+      },
+      {
+       "q": "Surya namaskar me kitne aasan hote hain?",
+       "a": "Lgbhag 10-12 - kram me."
+      },
+      {
+       "q": "Ek line likho: yoga aur khel me farak?",
+       "a": "Khel me tez-gati aur pratispardha; yoga me dhire-dhire dhyan aur shaanti."
+      },
+      {
+       "q": "Bimari me yoga kar sakte hain?",
+       "a": "Doctor/teacher ki salah ke bina nahi."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -161,5 +397,14 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
   }
- ]
+ ],
+ "deep_points": [
+  "Yoga se mansik shaanti aur dhyan badhta hai.",
+  "Surya Namaskar - 12 kriyaon ka son.",
+  "Tadasana - seedha khade hone ka abhyas.",
+  "Anulom-vilom - saans ka abhyas.",
+  "Khaali pet, saaf jagah me yoga karo."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

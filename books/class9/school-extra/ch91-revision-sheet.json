@@ -20,6 +20,210 @@
    "text": "Chapter-wise mudde"
   },
   {
+   "type": "h2",
+   "text": "1. Poori book - unit-wise yaad rakhne wali baatein",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Exam se pehle poori book dohraane ka sabse tez tarika yahi hai: har unit ka mukhya vichaar ek line me, aur uske liye ek zaroori shabd. Neeche ki suchi ko padho, phir kitab band karke khud likho - jo yaad na rahe, use us chapter me dhoondho. Yahi \"active revision\" hai, sirf padhte jaana nahi.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Unit",
+    "Ek line ka saar",
+    "Zaroori shabd"
+   ],
+   "rows": [
+    [
+     "1. Computer system",
+     "Input-process-output-storage ka chakra, CPU dimaag, driver setu",
+     "peripheral, IPO, RAM/ROM"
+    ],
+    [
+     "2. OS aur files",
+     "OS user-hardware ka setu; extension file ka prakaar batata hai",
+     "OS, extension, path, backup"
+    ],
+    [
+     "3. Word documents",
+     "Styles se TOC and ek jaisa format; PDF me layout fix",
+     "styles, TOC, track changes"
+    ],
+    [
+     "4. Spreadsheet",
+     "Relative khisakta hai, absolute ($) chipka rehta hai; SUM-IF-COUNTIF",
+     "reference, COUNTIF, chart"
+    ],
+    [
+     "5. Database",
+     "Table = vishay, row = record, column = field, primary key = pehchaan",
+     "record, field, SQL"
+    ],
+    [
+     "6. Web aur HTML",
+     "Tag jode me; head me jaankari, body me dikhne wala saaman",
+     "HTML, tag, index.html"
+    ],
+    [
+     "7. Communication",
+     "Sender-message-receiver-feedback; 7-38-55 ka niyam",
+     "verbal, listening, feedback"
+    ],
+    [
+     "8. Self-management",
+     "Samay + lakshya + anushasan; SMART lakshya",
+     "SMART, entrepreneur, skill"
+    ],
+    [
+     "9. Cyber security",
+     "OTP/password kisi ko nahi; 2FA; backup; helpline 1930",
+     "malware, phishing, 2FA"
+    ],
+    [
+     "10. Drawing",
+     "Dekho 2 minute, banao 2 minute; negative space aur anupat",
+     "observation, proportion, shading"
+    ],
+    [
+     "11. Painting",
+     "Patli se moti, sookhne ke baad layer; wash-dry brush-sgraffito",
+     "wash, layering, texture"
+    ],
+    [
+     "12. Art heritage",
+     "Ajanta-Jataka, Mughal-miniyatur, Rajput-Krishnaleela, Pahadi-Kangra",
+     "Tanjore, Madhubani, conservation"
+    ],
+    [
+     "13. Fitness",
+     "Strength-endurance-flexibility-speed-coordination; overload-progression-recovery",
+     "BMI, warm-up, recovery"
+    ],
+    [
+     "14. Nutrition",
+     "Aadha sabzi-phal, chauthai anaj, chauthai protein; lifestyle bimari",
+     "macro, micro, fiber, screening"
+    ],
+    [
+     "15. First aid",
+     "Teen P; RICE; jalne par thanda paani; 108/112",
+     "CPR, RICE, emergency"
+    ],
+    [
+     "16. Mental health",
+     "4-7-8 saans, 30 minute khel, 8 ghante neend, baat karo",
+     "stress, journaling, counsellor"
+    ],
+    [
+     "17. Team games",
+     "Invasion, net/wall, striking and fielding, target; fair play",
+     "rotation, scoring, sportsmanship"
+    ],
+    [
+     "18. Adventure",
+     "Gear, guide, mausam; akele nahi, raat me nahi",
+     "trekking, rafting, recreation"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Aakhri hafte ka revision plan",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Ek hafte me poori book dohraane ka plan: pehle 3 din sirf IT aur employability (unit 1-8), agle 2 din kala aur cyber (unit 9-12), aakhri 2 din fitness-health-khel (unit 13-18). Har din 4 sits: 45 minute padho, 10 minute aaram, phir usi unit ke sawaal bina dekhe likho. Raat me sirf \"zaroori shabd\" wali line dohrao.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Sirf 1 din bacha hai aur 18 unit hain - kaise padhoge?",
+     ""
+    ],
+    [
+     "(1) Panik chhodo; upar ki suchi se 18 line padho - yeh poora book ka nichod hai.",
+     ""
+    ],
+    [
+     "(2) Har unit ke \"zaroori shabd\" wali column ko dhak kar khud likho.",
+     ""
+    ],
+    [
+     "(3) Jo 5-6 unit kamzor lagein, unhi ke chapter kholo aur sirf unke \"Board ki drishti se\" wale box padho.",
+     ""
+    ],
+    [
+     "(4) Har chapter ke aakhir ke abhyas ke sawaal muh se bolo - likhne ka samay nahi hai to bolna kaafi hai.",
+     ""
+    ],
+    [
+     "(5) Raat ko 40 minute me IT ke saare formula/term dohrao.",
+     ""
+    ],
+    [
+     "(6) 8 ghante so jao - rat-jaga kar padha hua exam me bhool jaata hai.",
+     ""
+    ],
+    [
+     "(7) Subah sirf suchi aur ek apna summary page padho.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: revision me sirf padhte jaana aur likhkar jaanch na karna - exam me jawab yaad nahi aata. Doosri galti: poore din ek hi unit par baith jaana. Teesri galti: exam se pehle raat bhar jaagna; neend yaad rakhne ka kaam karti hai, isliye usko kaatna nuksaan hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: revision = padho, dhako, likho, jaancho. Exam ke din samay ka hisaab lagao (1 mark = 1.5 minute), pehle jaldi aane wale sawaal, aur diagram/tala yaad rakho - markers wahan aasani se number dete hain."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Revision ka sahi tarika kya hai?   (Uttar: Padho-chhupao-likho-jaancho, sirf padhna nahi.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Ek mark ke liye kitna samay?   (Uttar: Lagbhag 1.5 minute.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Mera summary page",
+   "text": "Ek A4 page par 18 unit ka apna summary banao - har unit ki ek line aur do zaroori shabd. Yahi page exam se pehle padhna.",
+   "deep": true
+  },
+  {
    "type": "bullets",
    "items": [
     "IT Basics: Computer System and Peripherals: poora paath",
@@ -121,6 +325,86 @@
     "Numerical me formula, substitution, unit - teeno likho.",
     "Answer ki bhasha saaf rakho; heading aur points me likhne se examiner ko marks dene me aasani hoti hai."
    ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "Abhyas (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "IPO chakra kya dikhata hai?",
+       "a": "Input - process - output - storage ka poora daura."
+      },
+      {
+       "q": "Extension file ke bare me kya batata hai?",
+       "a": "File ka prakaar - .docx document, .mp3 audio."
+      },
+      {
+       "q": "TOC automatic kaise banega?",
+       "a": "Headings par style lagao - TOC khud ban jaati hai."
+      },
+      {
+       "q": "Absolute reference ka chinh kya hai?",
+       "a": "$ - jaise $A$1."
+      },
+      {
+       "q": "Database me primary key kaisi hoti hai?",
+       "a": "Unique - do record me dohrai nahi jaati."
+      },
+      {
+       "q": "HTML me head aur body me farak?",
+       "a": "Head me jaankari (title), body me dikhne wala saaman."
+      },
+      {
+       "q": "7-38-55 ka niyam kya batata hai?",
+       "a": "Shabd 7%, awaaz 38%, shareer ki bhasha 55% - communication me asar."
+      },
+      {
+       "q": "SMART ke paanch shabd likho.",
+       "a": "Specific, Measurable, Achievable, Relevant, Time-bound."
+      },
+      {
+       "q": "Phishing se bachav ka ek tarika?",
+       "a": "Link par OTP/password kabhi nahi daalna."
+      },
+      {
+       "q": "Negative space kya hai?",
+       "a": "Cheez ke aas-paas ki khaali jagah - usko sahi banane se cheez sahi banti hai."
+      },
+      {
+       "q": "Sgraffito technique kya hai?",
+       "a": "Upar ka rang sookhne par kurak kar neeche ka rang dikhana."
+      },
+      {
+       "q": "Ajanta ki chitrakala kis katha par hai?",
+       "a": "Jataka kathayein - Buddha ke poorv janm."
+      },
+      {
+       "q": "Fitness ke paanch component?",
+       "a": "Strength, endurance, flexibility, speed, coordination."
+      },
+      {
+       "q": "RICE ke chaar shabd?",
+       "a": "Rest, Ice, Compression, Elevation."
+      },
+      {
+       "q": "4-7-8 ka matlab?",
+       "a": "Saans lene, rokne aur chhodne ki ginti - stress me shaant hone ke liye."
+      },
+      {
+       "q": "Fair play ka ek sutra?",
+       "a": "Umpire ka faisla bina bahas maanna."
+      }
+     ],
+     "deep": true
+    }
+   ],
+   "deep": true
   }
- ]
+ ],
+ "deepened": true,
+ "deep_prefix": 2
 }

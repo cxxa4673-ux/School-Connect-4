@@ -15,24 +15,171 @@
    "text": "Craft: Paper and Fabric (Art Education) - padho, samjho, karo."
   },
   {
-   "type": "p",
-   "text": "Kaagaz mod kar (origami) aakaar banate hain."
+   "type": "h2",
+   "text": "1. Craft kya hai?",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Fabric painting kapde par design."
+   "text": "Craft ka matlab hai haath se kaam - kagaz, kapda, dhaaga, mitti aur lakdi se sundar aur kaam ki cheezein banana. Craft me sirf sundarta nahi, sabr aur safai bhi sikhti hai - naap, katai, jod aur finishing. Bharat me craft ki purani parampara hai - kantha (Bengal), bandhani (Gujarat-Rajasthan), chikankari (Lucknow), pattachitra (Odisha) aur warli-paithkar (Maharashtra).",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Craft ka prakar",
+    "Saamagri",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Kagaz-craft",
+     "Kagaz, glue, kainchi",
+     "Origami, quilling, greeting card"
+    ],
+    [
+     "Kapda-craft",
+     "Kapda, dhaaga, sui",
+     "Kantha, silai, patchwork"
+    ],
+    [
+     "Rang-craft",
+     "Rang, brush",
+     "Block print, tie-dye"
+    ],
+    [
+     "Mitti-lakdi",
+     "Mitti, lakdi, taar",
+     "Khilone, murti, mask"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Kagaz ke kaam - naap aur takneek",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Tie and dye me baandh kar rang bharte hain."
+   "text": "Kagaz craft ke buniyadi kaam: (1) Origami - kagaz ko mod-mod kar cheezein banana (bina glue), jaise hawa ka jahaaz, mendhak, phool. (2) Quilling - patli kagaz ki patti (strip) ko ghuma kar aakaar banana. (3) Collage - purane kagaz/photo katar kar ek naya chitra banao. (4) Greeting card - mod kar likho sajao. Har kaam me pehle naap aur crease (silwat) sahi karo - ek galti mod ke poore aakaar badal deti hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kaam",
+    "Kya chahiye",
+    "Ek shabd seekh"
+   ],
+   "rows": [
+    [
+     "Origami",
+     "Chauko nahi kagaz",
+     "Sabr - step-by-step modna"
+    ],
+    [
+     "Quilling",
+     "Patli kagaz ki patti, sui",
+     "Barabar golai"
+    ],
+    [
+     "Collage",
+     "Purani tasveerein, kainchi",
+     "Soch - kaise jodna"
+    ],
+    [
+     "Card",
+     "Kagaz, glue, ribbon",
+     "Saaf finishing"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Kapde par kaam",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Block printing me chhapa (block) se chhapai."
+   "text": "Kapde par kaam ke aasan tarike: (1) Block printing - lakdi ke chhap (block) par rang lagakar kapde par thapna, phir dohrana. (2) Tie-dye - kapde ko baandh kar rang me daalna, khulne par nirale aakaar bante hain. (3) Kantha - purane kapde ki kai parat ko chhote tanke se jodna (Bengal ki parampara). (4) Patchwork - chhote kapde ke tukde jod kar bada kaam banane ke liye. Pehle kapda dho kar sookha lo, naap likho, aur sui se hosh kar - aanguli bachao.",
+   "deep": true
   },
   {
-   "type": "p",
-   "text": "Handmade craft ke liye sabra zaroori."
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Kagaz se phool banane ke kadam likho (origami style).",
+     ""
+    ],
+    [
+     "Step 1: Cheers-square kagaz lo (15x15 cm). Step 2: Tirchha (diagonal) ka jod do - dal (triangle) ban jaaye. Step 3: Aadha mod kar chhota triangle banao. Step 4: Kinare ko center tak mod kar pankhudi banao - charon traf dohrao. Step 5: Pankhuriyan bahar kholo - phool taiyaar. Aakhir me likho: ek galti par bhi mod dobara khole ja sakte hain - isliye sabr se karo.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: rang lagane se pehle kapde ko test na karna. Har rang har kapde par ek jaisa nahi chadhta - chhote tukde par pehle try karo; warna poora kaam bigadta hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: \"Kanthar\" ke tanke me sirf dhaaga nahi, purani cheez ko nayi zindagi dene ki soch hoti hai - yahi \"best from waste\" ka asli udaharan hai. Ek purani shart ko kaat kar naya banane se kachra bhi kam hota hai aur kala bhi nayi banati hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Origami me glue kyun nahi lagti?   (Uttar: Kyunki kagaz sirf mod kar aakaar banta hai - kate-bina.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Tie-dye me nirale aakaar kaise bante hain?   (Uttar: Kapde ko baandh kar rang me daalne se - bandhi jagah rang nahi lagta.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Apna craft banana",
+   "text": "Kagaz ki quilling/strip se ek sundar card banao - apne dost ke liye. Neeche likho: kaunsi takneek use ki (origami/quilling/collage) aur kaunsi mushkil aayi.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Kaagaz mod kar (origami) aakaar banate hain.",
+    "Fabric painting kapde par design.",
+    "Tie and dye me baandh kar rang bharte hain.",
+    "Block printing me chhapa (block) se chhapai.",
+    "Handmade craft ke liye sabra zaroori."
+   ],
+   "deep": true
   },
   {
    "type": "table",
@@ -152,6 +299,68 @@
        "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
       }
      ]
+    },
+    {
+     "name": "Exercise (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Craft se kya-kya sikhte hain?",
+       "a": "Sabr, safai, naap, jod aur finishing - haath ki safai."
+      },
+      {
+       "q": "Origami aur collage me antar likho.",
+       "a": "Origami me kagaz mod kar aakaar banta hai; collage me katar kar joda jaata hai."
+      },
+      {
+       "q": "Kantha kahan ki kala hai?",
+       "a": "Bengal (Bangladesh/Paschim Banga) ki."
+      },
+      {
+       "q": "Block printing kaise karte hain?",
+       "a": "Lakdi ke chhap par rang lagakar kapde par thapna - phir dohrana."
+      },
+      {
+       "q": "Kapda rangne se pehle kya karna chahiye?",
+       "a": "Kapda dhona-sookhana aur chhote tukde par rang test karna."
+      },
+      {
+       "q": "Craft me \"best from waste\" ka matlab?",
+       "a": "Purani/bekaar cheez se nayi sundar cheez banana."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ek purani parampara craft ka naam likho.",
+       "a": "Kantha, chikankari, pattachitra, warli."
+      },
+      {
+       "q": "Quilling me kya use hota hai?",
+       "a": "Patli kagaz ki patti - ghuma kar aakaar banta hai."
+      },
+      {
+       "q": "Sui kaam me savdhani kya?",
+       "a": "Ungli bachao - sui ka rukh bahar rakho."
+      },
+      {
+       "q": "Patchwork ka faayda?",
+       "a": "Chhote kapde ke tukde kaam ate hain - kachra kam."
+      },
+      {
+       "q": "Card me finishing kaise saaf karte hain?",
+       "a": "Kinare barabar kato, glue kam, ribbon sahi laga do."
+      },
+      {
+       "q": "Ek line: craft ka sabse bada sabak?",
+       "a": "Dhairya - thoda-thoda karke sundar kaam banta hai."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -161,5 +370,14 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
   }
- ]
+ ],
+ "deep_points": [
+  "Kaagaz mod kar (origami) aakaar banate hain.",
+  "Fabric painting kapde par design.",
+  "Tie and dye me baandh kar rang bharte hain.",
+  "Block printing me chhapa (block) se chhapai.",
+  "Handmade craft ke liye sabra zaroori."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

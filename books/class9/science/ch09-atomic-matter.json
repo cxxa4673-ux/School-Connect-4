@@ -24,6 +24,233 @@
    "tag": "board-extra"
   },
   {
+   "type": "h2",
+   "text": "1. Rasayanik sanyojan ke niyam",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Rasayanik abhikriya me padarth kahan se aate hain aur kahan jaate hain - iske do bade niyam hain. (1) Dar sanrakshan ka niyam (Lavoisier): abhikriya me na dar banti hai na nasht hoti hai; kriya-kand ka kul dar = utpad ka kul dar. (2) Nischit anupat ka niyam (Proust): ek hi compound me ghatak hamesha ek hi dar-anupat me milte hain - paani me hydrogen aur oxygen 1:8 ke dar se. Isliye rasayanik samikaran ko santulit karna padta hai - dono taraf har element ke atom barabar hone chahiye. Jaise 2H2 + O2 -> 2H2O me char hydrogen aur do oxygen dono taraf hain.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Niyam",
+    "Kya kehta hai",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Dar sanrakshan",
+     "Kul dar abhikriya se pehle = baad",
+     "12 g carbon + 32 g oxygen = 44 g CO2 (lagbhag)"
+    ],
+    [
+     "Nischit anupat",
+     "Ek compound me ghatak ka anupat fixed",
+     "Paani me H:O = 1:8 (dar se)"
+    ],
+    [
+     "Gunatmak anupat",
+     "Do element kai compound banate hain to anupat chhote purnank hote hain",
+     "CO me 3:4, CO2 me 3:8 (carbon:oxygen)"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Atom, molecule, ion aur raasayanik sutra",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Molecule do ya zyada atom ka samooh hai jo rasayanik bandhan se juda hota hai - uske ghatak atom ki paramanu sankhya uske rasayanik sutra me chhoti-sankhya (subscript) se likhi jaati hai, jaise H2O. Atom ki tarah molecule bhi mil kar padarth banata hai; ek-atmiya (monoatomic) molecule: helium (He), neon (Ne); dviatmiya: H2, O2, N2, Cl2; bahuatmiya: O3 (ozone), P4, S8. Ion woh kan hai jisme electron ki sankhya badal kar vidyut chutka aa jaata hai - dhanatm (cation, jaise Na+) aur rinaatm (anion, jaise Cl-). Inhi se aaynik yoga (ionic compound) jaise NaCl (khada namak) banta hai, jinme dhanatm-rinaatm ion ka aakarshan hota hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Matlab",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Atom",
+     "Element ki sabse chhoti ikai",
+     "Na, C, He"
+    ],
+    [
+     "Molecular atom",
+     "Ek hi tarah ke 2+ atom",
+     "O2, N2, O3, P4"
+    ],
+    [
+     "Yaugik molecule",
+     "Alag element ke atom",
+     "H2O, CO2, NaCl"
+    ],
+    [
+     "Ion (cation)",
+     "Electron kho kar dhanatm",
+     "Na+, Ca2+"
+    ],
+    [
+     "Ion (anion)",
+     "Electron paa kar rinaatm",
+     "Cl-, O2-"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Mole sankalp aur molar dar",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Atom itne chhote hain ki ginti me kaam nahi chalta, isliye rasayan me mole ka sankalp aata hai. Ek mole = 6.022 x 10^23 kan (Avogadro sanakhya, NA) - jitne 12 g carbon-12 me atom hote hain. Kisi padarth ke ek mole ka dar uske gram-anu-dar (molar mass) ke barabar hota hai; jaise paani ka molar dar 18 g/mol (H 1+1+O 16). Sankhya se mole nikalne ka formula: mole = diya hua dar / molar dar. Molar dar se sankhya: 1 mole O2 = 6.022 x 10^23 molecule = 32 g. Bade udaharan bhi aasan ho jaate hain: 36 g paani = 2 mole paani = 2 x 6.022 x 10^23 molecule.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Padarth",
+    "Sutra",
+    "Molar dar (g/mol)",
+    "1 mole me"
+   ],
+   "rows": [
+    [
+     "Paani",
+     "H2O",
+     "18",
+     "6.022 x 10^23 molecule"
+    ],
+    [
+     "Carbon dioxide",
+     "CO2",
+     "44",
+     "6.022 x 10^23 molecule"
+    ],
+    [
+     "Oxygen gas",
+     "O2",
+     "32",
+     "6.022 x 10^23 molecule"
+    ],
+    [
+     "Namak (khada)",
+     "NaCl",
+     "58.5",
+     "6.022 x 10^23 sutra ikai"
+    ],
+    [
+     "Hydrogen gas",
+     "H2",
+     "2",
+     "6.022 x 10^23 molecule"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: 11 g carbon dioxide (CO2) me kitne mole aur kitne molecule hote hain? (C = 12, O = 16)",
+     ""
+    ],
+    [
+     "(1) CO2 ka molar dar = 12 + (2 x 16) = 44 g/mol.",
+     ""
+    ],
+    [
+     "(2) Mole = diya dar / molar dar = 11/44 = 0.25 mole.",
+     ""
+    ],
+    [
+     "(3) Molecule = mole x Avogadro sanakhya = 0.25 x 6.022 x 10^23 = 1.5055 x 10^23 molecule.",
+     ""
+    ],
+    [
+     "(4) Isi tarah is 11 g me carbon ke atom = 0.25 x 6.022 x 10^23 = 1.5055 x 10^23 aur oxygen ke atom dugne = 3.011 x 10^23 honge.",
+     ""
+    ],
+    [
+     "(5) Jaanch karo: 0.25 mole x 44 g = 11 g - dar ka hisaab milta hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: rasayanik sutra ki chhoti-sankhya (subscript) ko guna karna bhool jaana. H2O me oxygen sirf 1 hai, H2 me 2 hydrogen; CO2 me 2 oxygen. Mole ke sawaalon me molar dar hamesha g/mol me likho aur dar ko gram me - warna 1000 guna ka galat jawab aayega. Ion ke sutra me chutka (charge) likhna bhoolna bhi aam galti hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: 1 mole = 6.022 x 10^23 (Avogadro sanakhya). 22.4 litre kisi bhi gas ka volume S.T.P. par 1 mole hota hai. Dar sanrakshan ka niyam hi samikaran santulan (balancing) ka aadhaar hai - isi liye samikaran ke dono taraf har atom ki ginti barabar ki jaati hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Avogadro sanakhya ki value?   (Uttar: 6.022 x 10^23 kan/mole.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "1 mole paani ka dar kitna?   (Uttar: 18 g (H 1+1 + O 16).)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Mole ka bazaar",
+   "text": "Ghar ke paanch padarth chuno (namak, cheeni, aata, urad dal, chawal). Har ek ke 100 g alag thaili me lo aur label par molar dar aur uske 100 g me mole likho (jaise namak NaCl = 58.5 g/mol, 100 g = 1.71 mole). Class me label ke saath thaili dikhao.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Padarth kan se bana hai; atom, molecule aur ion kan ke prakar hain.",
+    "Rasayanik samikaran me santulan zaroori hai - dravyaman sanrakshan niyam.",
+    "Mol: 6.022 x 10^23 kan (Avogadro sankhya) - ek mol = gram me dravyaman sankhya.",
+    "Mol sankhya = diya hua dravyaman / molar dravyaman.",
+    "Molar dravyaman = sabhi parmanuon ka dravyaman jod (unit g/mol).",
+    "Rasayanik sutra: aavesh aur dravyaman ko mila kar formula banao (jaise Al2O3).",
+    "Numerical tip: pehle molar mass nikaalo, phir mol, phir kan ki sankhya."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -44,18 +271,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Padarth kan se bana hai; atom, molecule aur ion kan ke prakar hain."
-  },
-  {
-   "type": "p",
-   "text": "Rasayanik samikaran me santulan zaroori hai - dravyaman sanrakshan niyam."
-  },
-  {
-   "type": "p",
-   "text": "Mol: 6.022 x 10^23 kan (Avogadro sankhya) - ek mol = gram me dravyaman sankhya."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -70,22 +285,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Mol sankhya = diya hua dravyaman / molar dravyaman."
-  },
-  {
-   "type": "p",
-   "text": "Molar dravyaman = sabhi parmanuon ka dravyaman jod (unit g/mol)."
-  },
-  {
-   "type": "p",
-   "text": "Rasayanik sutra: aavesh aur dravyaman ko mila kar formula banao (jaise Al2O3)."
-  },
-  {
-   "type": "p",
-   "text": "Numerical tip: pehle molar mass nikaalo, phir mol, phir kan ki sankhya."
   },
   {
    "type": "h2",
@@ -339,6 +538,60 @@
        "a": "Jab itne chhote kan hote hain to ginti mushkil hai; mol se ginti aur dravyaman jodna aasan hota hai."
       }
      ]
+    },
+    {
+     "name": "Exercise (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Dar sanrakshan ka niyam kaunse vaigyanik ne diya?",
+       "a": "Lavoisier - abhikriya me kul dar nahi badalta."
+      },
+      {
+       "q": "Nischit anupat ka niyam ek line me likho.",
+       "a": "Ek compound me ghatak hamesha ek hi dar-anupat me milte hain."
+      },
+      {
+       "q": "22.4 litre gas S.T.P. par kitne mole?",
+       "a": "1 mole."
+      },
+      {
+       "q": "NaCl me kaunse ion hote hain?",
+       "a": "Na+ (cation) aur Cl- (anion)."
+      },
+      {
+       "q": "Molar dar ka matlab?",
+       "a": "Padarth ke 1 mole ka dar gram me = formula mass in grams."
+      },
+      {
+       "q": "Samikaran santulan kyun karte hain?",
+       "a": "Har element ke atom dono taraf barabar karne ke liye."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas",
+     "type": "extra",
+     "items": [
+      {
+       "q": "1 mole O2 ka dar?",
+       "a": "32 g (16 x 2)."
+      },
+      {
+       "q": "18 g paani me kitne mole?",
+       "a": "18/18 = 1 mole."
+      },
+      {
+       "q": "Ozone ka sutra aur uske atom?",
+       "a": "O3 - 3 oxygen atom ka molecule."
+      },
+      {
+       "q": "Ion aur atom me ek farak?",
+       "a": "Ion me electron ki sankhya badal jaati hai, isliye chutka hota hai."
+      }
+     ],
+     "deep": true
     }
    ],
    "tag": "board-enriched"
@@ -349,5 +602,16 @@
    "title": "Yaad rakho",
    "text": "Mol concept - chemistry ka sabse bada shortcut."
   }
- ]
+ ],
+ "deep_points": [
+  "Padarth kan se bana hai; atom, molecule aur ion kan ke prakar hain.",
+  "Rasayanik samikaran me santulan zaroori hai - dravyaman sanrakshan niyam.",
+  "Mol: 6.022 x 10^23 kan (Avogadro sankhya) - ek mol = gram me dravyaman sankhya.",
+  "Mol sankhya = diya hua dravyaman / molar dravyaman.",
+  "Molar dravyaman = sabhi parmanuon ka dravyaman jod (unit g/mol).",
+  "Rasayanik sutra: aavesh aur dravyaman ko mila kar formula banao (jaise Al2O3).",
+  "Numerical tip: pehle molar mass nikaalo, phir mol, phir kan ki sankhya."
+ ],
+ "deepened": true,
+ "deep_prefix": 2
 }

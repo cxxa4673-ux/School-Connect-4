@@ -15,24 +15,191 @@
    "text": "Mental Health and Wellbeing (Health & PE) - padho, samjho, karo."
   },
   {
-   "type": "p",
-   "text": "Mansik swasthya utna hi zaroori hai jitna saririk."
+   "type": "h2",
+   "text": "1. Mental health kya hai?",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Bhaavnaon (emotions) ko pehchano aur naam do."
+   "text": "Mental health ka matlab hai mann ka swasth hona - khush, shaant aur mushkil se ladne ki taakat. Jaise shareer bimar hota hai, waise mann bhi thak sakta hai - udaas, dar ya gussa. Ismein sharm ki koi baat nahi - baat karna hi ilaaj ka pehla kadam hai.",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Gehri saans (deep breathing) se ghabrahat kam hoti."
+   "text": "Mental health aur physical health judde hue hain: kam neend, zyada mobile, tanav - inka asar padhai aur dostee dono par padta hai. Isliye mann ka khayal rakhna bhi padhai jitna zaroori hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Ehsaas",
+    "Kab aata hai",
+    "Kya karein"
+   ],
+   "rows": [
+    [
+     "Udaasi",
+     "haar, akelapan, jhagda",
+     "baat karo, khel-kood, likho"
+    ],
+    [
+     "Dar (anxiety)",
+     "exam, naya kaam, mazak",
+     "gehri saans, plan banao, madad maango"
+    ],
+    [
+     "Gussa",
+     "injustice lagey, thakawat",
+     "dhire gin, pehle shaant, phir baat"
+    ],
+    [
+     "Tanav (stress)",
+     "kaam ka bojh, time kam",
+     "todo kaam chhote hisson me, break lo"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Khush rehne ke upay",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Kisi se baat karo - akela mat raho."
+   "text": "Roz ki chhoti aadatein mann ko swasth rakhti hain: 7-8 ghante ki neend, roz ka vyayam/khel, dost-pariwar se baat, mobile ka time seemit, dhyan 5 minute, aur apni pasand ka kaam (drawing, gaana, gardening). Khush rehna \"sab kuch perfect\" hona nahi - mushkil ko samajh kar aage badhna hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Aadat",
+    "Fayda"
+   ],
+   "rows": [
+    [
+     "Achhi neend",
+     "dimag aur yaad tez"
+    ],
+    [
+     "Vyayam/khel",
+     "khushi ke hormone badhte hain"
+    ],
+    [
+     "Dost se baat",
+     "bojh batne se halka lagta hai"
+    ],
+    [
+     "Gratitude (shukriya likhna)",
+     "achhi cheezein dikhne lagti hain"
+    ],
+    [
+     "Deep breathing",
+     "ghabrahat kam, dhyan wapas"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Madad maangna shakti hai",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Neend poore 8-9 ghante - dimaag aaram."
+   "text": "Jab udaasi do hafte se zyada rahe, padhai me dhyan na lage, neend kharab ho ya chidchidapan badhe - to kisi bade se baat karo: maa-paapa, teacher, counsellor ya school ka helpline. Baat karna kamzori nahi, samajhdari hai.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Exam se pehle udaasi aur dar ho raha hai - 4 kaam likho jo mann ko shaant karein.",
+     ""
+    ],
+    [
+     "(1) Gehri saans: 4 gin kar lo, 6 gin kar chhodo - 5 baar.",
+     ""
+    ],
+    [
+     "(2) Padhai ko chhote hisson me baanto aur ek chhota target rakho.",
+     ""
+    ],
+    [
+     "(3) 10 minute khel/chalna aur paani peena.",
+     ""
+    ],
+    [
+     "(4) Kisi apne se baat karo - didi/bhai/teacher.",
+     ""
+    ],
+    [
+     "(5) Ant me likho: exam baad me zindagi bhar nahi rehta, mann ka khayal pehle.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: udaas dost ka mazak banana ya usse \"kamzor\" kehna. Kisi ke mann ki baat ko halke me lena galat hai - unki baat suno aur bade ki madad lo."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: 10 October ko \"World Mental Health Day\" manaaya jaata hai. Bharat me bachchon ke liye helpline number bhi hote hain - school waale unhe boards par likh kar rakhte hain."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Khush rehne ka ek aasan tarika likho.   (Uttar: Roz khel/vyayam aur 7-8 ghante ki neend.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Udaasi lambe samay tak rahe to kya karna chahiye?   (Uttar: Kisi bade/teacher/counsellor se baat karna.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Mera khush-hafta",
+   "text": "Ek hafta har din ek line likho: \"Aaj main kis cheez ke liye shukrguzar hoon\" aur \"Aaj maine kya karke mann halka kiya\". Ant me likho: kaunsi aadat sabse zyada madad karti hai.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Mansik swasthya utna hi zaroori hai jitna saririk.",
+    "Bhaavnaon (emotions) ko pehchano aur naam do.",
+    "Gehri saans (deep breathing) se ghabrahat kam hoti.",
+    "Kisi se baat karo - akela mat raho.",
+    "Neend poore 8-9 ghante - dimaag aaram."
+   ],
+   "deep": true
   },
   {
    "type": "table",
@@ -152,6 +319,68 @@
        "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
       }
      ]
+    },
+    {
+     "name": "Aage ke prashn (jawab ke saath)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Mental health kya hai?",
+       "a": "Mann ka swasth - khush, shaant aur mushkil se ladne ki taakat."
+      },
+      {
+       "q": "Tanav kam karne ke do upay likho.",
+       "a": "Gehri saans lena, khel/vyayam aur achhi neend."
+      },
+      {
+       "q": "Gussa aane par kya karna chahiye?",
+       "a": "Pehle shaant hona (dhire ginna), phir baat karna."
+      },
+      {
+       "q": "Kya udaasi par baat karna kamzori hai?",
+       "a": "Nahi - ye samajhdari aur pehla ilaaj hai."
+      },
+      {
+       "q": "Neend kam hone ka kya asar hota hai?",
+       "a": "Dhyan aur yaad kamzor hoti hai, chidchidapan badhta hai."
+      },
+      {
+       "q": "Dost udaas ho to hum kya kar sakte hain?",
+       "a": "Uski baat sunna, unke saath waqt bitana aur bade se madad lena."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas: mann ka khayal",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Mobile ka time seemit kyun karna chahiye?",
+       "a": "Zyada screen se neend aur dhyan kharab hota hai."
+      },
+      {
+       "q": "Deep breathing kaise hoti hai?",
+       "a": "Naak se 4 gin kar lo, muh se 6 gin kar chhodo."
+      },
+      {
+       "q": "Ek line likho: khushi chhoti chhoti cheezon me?",
+       "a": "Achhi subah, dost ka message, pasandida khana - chhoti khushiyan bade kaam karti hain."
+      },
+      {
+       "q": "Shukriya likhne ka kya fayda?",
+       "a": "Achhi cheezein nazar aane lagti hain, mann halka rehta hai."
+      },
+      {
+       "q": "Padhai me dhyan na lagey to kya karoge?",
+       "a": "Target chhota karo, break lo, aur gehri saans karo."
+      },
+      {
+       "q": "Ek line likho: swasth shareer, swasth mann?",
+       "a": "Dono ek doosre se jude hain - ek ka khayal doosre ko bachata hai."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -161,5 +390,14 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
   }
- ]
+ ],
+ "deep_points": [
+  "Mansik swasthya utna hi zaroori hai jitna saririk.",
+  "Bhaavnaon (emotions) ko pehchano aur naam do.",
+  "Gehri saans (deep breathing) se ghabrahat kam hoti.",
+  "Kisi se baat karo - akela mat raho.",
+  "Neend poore 8-9 ghante - dimaag aaram."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

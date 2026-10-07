@@ -15,6 +15,238 @@
    "text": "Akshar, pad aur saralikaran - algebra ka khel!"
   },
   {
+   "type": "h2",
+   "text": "1. Vyanyak (expression) aur pad (terms)",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Algebra me akshar (x, y, a, b) aise number ke liye hote hain jo badal sakte hain - unhe \"char\" (variable) kehte hain aur fixed number ko \"sthirank\" (constant). Expression me pad (terms) hote hain - 5x + 3y - 7 me teen pad: 5x, 3y, -7. Har pad ka \"gunaank (coefficient)\" hota hai (5 aur 3) aur har pad me char ki ghat (power) hoti hai. Samaan pad (same char, same ghat) ko jod-ghata sakte hain: 4x + 7x = 11x.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Matlab",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Char (variable)",
+     "Badalne wala akshar",
+     "x, y, a, b"
+    ],
+    [
+     "Sthirank",
+     "Fixed number",
+     "5, -3, 7"
+    ],
+    [
+     "Pad (term)",
+     "Gunaank + char ka jod",
+     "5x, 3y, -7"
+    ],
+    [
+     "Samaan pad",
+     "Same char aur ghat",
+     "4x aur 7x"
+    ],
+    [
+     "Vishm pad",
+     "Alag char ya ghat",
+     "4x aur 7y"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Padon ka jod-ghatav-guna",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Jod-ghatav sirf samaan pado me hota hai - 4x + 7x = 11x, par 4x + 7y waise hi rehta hai. Guna me char-char guna hote hain: 2x x 3y = 6xy; x x x = x^2. Bracket: 3(x + 2) = 3x + 6 aur (x + 2)(x + 3) = x^2 + 5x + 6. Ghat ka dhyaan rakho - x^2 aur x alag hain, unhe joda nahi ja sakta (jaise 2 seb aur 3 seb jod sakte ho, par 2 seb aur 3 aam nahi).",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Sankhyatmak prashn",
+   "lines": [
+    [
+     "Sawaal: Simplify karo - 3(x + 4) + 2(x - 1).",
+     ""
+    ],
+    [
+     "(1) Pehla bracket: 3(x + 4) = 3x + 12.",
+     ""
+    ],
+    [
+     "(2) Doosra bracket: 2(x - 1) = 2x - 2.",
+     ""
+    ],
+    [
+     "(3) Jod: 3x + 12 + 2x - 2.",
+     ""
+    ],
+    [
+     "(4) Samaan pad jodo: (3x + 2x) + (12 - 2) = 5x + 10.",
+     ""
+    ],
+    [
+     "(5) Jaanch: x = 1 rakho - 3",
+     ""
+    ],
+    [
+     "(6) + 2",
+     ""
+    ],
+    [
+     "(7) = 15; doosri taraf 5",
+     ""
+    ],
+    [
+     "(8) + 10 = 15 - sahi.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Sarvalikaran aur bhinn (factorisation)",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Teen zyada chalne wale identity: (a + b)^2 = a^2 + 2ab + b^2; (a - b)^2 = a^2 - 2ab + b^2; (a + b)(a - b) = a^2 - b^2. Ulta kaam - kisi expression ko gunankhand me todna (factorisation) - common pad bahar nikaal kar hota hai: 6x^2 + 9x = 3x(2x + 3). Identity se bhi tod sakte hain: x^2 + 6x + 9 = (x + 3)^2; x^2 - 25 = (x + 5)(x - 5).",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Expression",
+    "Gunankhand"
+   ],
+   "rows": [
+    [
+     "6x^2 + 9x",
+     "3x(2x + 3)"
+    ],
+    [
+     "x^2 + 6x + 9",
+     "(x + 3)^2"
+    ],
+    [
+     "x^2 - 25",
+     "(x + 5)(x - 5)"
+    ],
+    [
+     "4a^2 - 9b^2",
+     "(2a + 3b)(2a - 3b)"
+    ],
+    [
+     "x^2 + 5x + 6",
+     "(x + 2)(x + 3)"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: x^2 + 7x + 12 ko gunankhand me todo.",
+     ""
+    ],
+    [
+     "(1) Compare karo (x + a)(x + b) = x^2 + (a + b)x + ab se.",
+     ""
+    ],
+    [
+     "(2) Yahan a + b = 7 aur ab = 12.",
+     ""
+    ],
+    [
+     "(3) Aise do number dhoondho - 3 aur 4 (jod 7, guna 12).",
+     ""
+    ],
+    [
+     "(4) Isliye x^2 + 7x + 12 = (x + 3)(x + 4).",
+     ""
+    ],
+    [
+     "(5) Jaanch: expand karo - x^2 + 4x + 3x + 12 = x^2 + 7x + 12 - sahi.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: x^2 aur x ko jod dena - 3x^2 + 2x = 5x^3 likh dena. Ye alag pad hain, jod nahi hote; jod sirf samaan char aur samaan ghat me hota hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: \"2a\" aur \"a^2\" alag hain - 2a matlab a + a, aur a^2 matlab a x a. Chhote se lekar bade tak - algebra me har akshar ka apna \"naam\" hota hai; naam alag to jod nahi."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "5x + 3x = ?   (Uttar: 8x.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "(x + 2)^2 ka expansion?   (Uttar: x^2 + 4x + 4.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Apne expression banao",
+   "text": "Teen expression banao - jinme ek ka jawab 5x ho, ek ka 12 ho aur ek ko factorise kiya ja sake. Neeche likho: kaunsa aasan laga.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Expression me pad (terms) hote hain: 5x + 3y - 7 me teen pad hain.",
+    "Samaan pad jodte hain: 4x + 7x = 11x. Alag akshar wale jod nahi sakte: 4x + 7y waise hi rehta hai.",
+    "Guna: 2x x 3y = 6xy; (x + 2)(x + 3) = x^2 + 5x + 6.",
+    "Sarvalikaran (identities) yaad rakho: (a+b)^2 = a^2 + 2ab + b^2; (a-b)^2 = a^2 - 2ab + b^2; (a+b)(a-b) = a^2 - b^2.",
+    "Gunankhandan (factorisation) se expression todte hain: x^2 + 5x + 6 = (x+2)(x+3).",
+    "Algebra se geometry, bhautiki aur dhandha - sab me hisaab hota hai."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -35,14 +267,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Expression me pad (terms) hote hain: 5x + 3y - 7 me teen pad hain."
-  },
-  {
-   "type": "p",
-   "text": "Samaan pad jodte hain: 4x + 7x = 11x. Alag akshar wale jod nahi sakte: 4x + 7y waise hi rehta hai."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -57,22 +281,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Guna: 2x x 3y = 6xy; (x + 2)(x + 3) = x^2 + 5x + 6."
-  },
-  {
-   "type": "p",
-   "text": "Sarvalikaran (identities) yaad rakho: (a+b)^2 = a^2 + 2ab + b^2; (a-b)^2 = a^2 - 2ab + b^2; (a+b)(a-b) = a^2 - b^2."
-  },
-  {
-   "type": "p",
-   "text": "Gunankhandan (factorisation) se expression todte hain: x^2 + 5x + 6 = (x+2)(x+3)."
-  },
-  {
-   "type": "p",
-   "text": "Algebra se geometry, bhautiki aur dhandha - sab me hisaab hota hai."
   },
   {
    "type": "table",
@@ -188,6 +396,68 @@
        "a": "(x + 3)(x + 4)."
       }
      ]
+    },
+    {
+     "name": "Exercise (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "7a - 3a + 2a = ?",
+       "a": "6a."
+      },
+      {
+       "q": "2x x 3x = ?",
+       "a": "6x^2."
+      },
+      {
+       "q": "(x - 4)^2 likho.",
+       "a": "x^2 - 8x + 16."
+      },
+      {
+       "q": "x^2 - 36 ke gunankhand?",
+       "a": "(x + 6)(x - 6)."
+      },
+      {
+       "q": "4(x + 3) - 2(x + 1) simplify karo.",
+       "a": "4x + 12 - 2x - 2 = 2x + 10."
+      },
+      {
+       "q": "(a + b)(a - b) ka parinam kya?",
+       "a": "a^2 - b^2."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Kya 3x aur 3y jod sakte hain?",
+       "a": "Nahi - alag char hain."
+      },
+      {
+       "q": "8x^2 + 4x ka common factor?",
+       "a": "4x - isliye 4x(2x + 1)."
+      },
+      {
+       "q": "(x + 5)(x - 5) = ?",
+       "a": "x^2 - 25."
+      },
+      {
+       "q": "x^2 + 9x + 20 ka gunankhand?",
+       "a": "(x + 5)(x + 4) - 5 aur 4 se jod 9, guna 20."
+      },
+      {
+       "q": "Agar x = 2, to 3x^2 + 2x kitna?",
+       "a": "12 + 4 = 16 (yani 3 x 4 + 4)."
+      },
+      {
+       "q": "Ek line: algebra ka jaadu?",
+       "a": "Anjaan number ke liye naam le kar usi tarah hisaab - jaise jaan-pehchaan wale se."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -197,5 +467,15 @@
    "title": "Yaad rakho",
    "text": "Samaan pad hi jodte hain - akshar alag ho to alag rehta hai."
   }
- ]
+ ],
+ "deep_points": [
+  "Expression me pad (terms) hote hain: 5x + 3y - 7 me teen pad hain.",
+  "Samaan pad jodte hain: 4x + 7x = 11x. Alag akshar wale jod nahi sakte: 4x + 7y waise hi rehta hai.",
+  "Guna: 2x x 3y = 6xy; (x + 2)(x + 3) = x^2 + 5x + 6.",
+  "Sarvalikaran (identities) yaad rakho: (a+b)^2 = a^2 + 2ab + b^2; (a-b)^2 = a^2 - 2ab + b^2; (a+b)(a-b) = a^2 - b^2.",
+  "Gunankhandan (factorisation) se expression todte hain: x^2 + 5x + 6 = (x+2)(x+3).",
+  "Algebra se geometry, bhautiki aur dhandha - sab me hisaab hota hai."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

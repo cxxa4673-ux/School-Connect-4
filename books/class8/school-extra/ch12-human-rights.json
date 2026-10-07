@@ -15,24 +15,196 @@
    "text": "Human Rights and Duties (GK) - padho, samjho, karo."
   },
   {
-   "type": "p",
-   "text": "Manav adhikar - har vyakti ka janm-siddh adhikar."
+   "type": "h2",
+   "text": "1. Manav adhikaar kya hain?",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "UN ne 1948 me manav adhikar ka elaan kiya."
+   "text": "Manav adhikaar (human rights) wo adhikaar hain jo har insaan ko sirf insaan hone ke naate milte hain - janm se hi, bina kisi bhedbhaav ke. Inme shaamil hai: jeevan ka adhikaar, shiksha ka adhikaar, svaasthya, samanata, swatantrata, kaam aur samman \"Universal Declaration of Human Rights (UDHR)\" 10 December 1948 me United Nations ne banaya - isiliye 10 December ko \"Manav Adhikaar Divas\" manate hain",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Adhikaar",
+    "Matlab",
+    "Bharat me"
+   ],
+   "rows": [
+    [
+     "Jeevan ka adhikaar",
+     "Jaan ki suraksha",
+     "Article 21 - mool adhikaar"
+    ],
+    [
+     "Samanata",
+     "Bhedbhaav nahi",
+     "Article 14-18"
+    ],
+    [
+     "Shiksha",
+     "Muft aur anivarya shiksha",
+     "Article 21A, RTE 2009"
+    ],
+    [
+     "Swatantrata",
+     "Bolna-ghumnaa-kam karne ki azadi",
+     "Article 19"
+    ],
+    [
+     "Shoshan ke viruddh",
+     "Begar-bal-majduri nahi",
+     "Article 23-24"
+    ],
+    [
+     "Bhaasha-sanskriti",
+     "Apni bhaasha-dharm ki raksha",
+     "Article 29-30"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Adhikaar aur kartavya ka jodha",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Shiksha, swasthya aur samanata ke adhikar."
+   "text": "Adhikaar ke saath kartavya bhi juda hai - ek sikka do pehlu. Mool kartavya (Article 51A) me 11 kartavya hain: samvidhaan ka aadar, rashtriya dhwaj-gaan, ekta, prakruti-vaatavaran ki raksha, shiksha, manav adhikaar ka samman. Kartavya ke bina adhikaar \"shor\" ban jaate hain - jaise bolne ki azadi ke saath \"jhooth aur nafrat na failane\" ki zimmedari. Isi tarah doosron ke adhikaar ka aadar karna apna kartavya banta hai",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Adhikaar",
+    "Saath ka kartavya"
+   ],
+   "rows": [
+    [
+     "Bolne ki azadi",
+     "Jhooth-nafrat se bachna"
+    ],
+    [
+     "Shiksha ka adhikaar",
+     "Padhna aur doosron ko padhana"
+    ],
+    [
+     "Safai-svaasthya",
+     "Khud safai rakhna - kachra alag"
+    ],
+    [
+     "Vote ka adhikaar",
+     "Matdan karna, sahi chunna"
+    ],
+    [
+     "Vaatavaran",
+     "Paani-bijli bachana, paudhe lagana"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Adhikaron ki raksha kaun karta hai?",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Adhikar ke saath kartavya - paryavaran, niyam, samman."
+   "text": "Adhikaron ki raksha: (1) samvidhan aur mool adhikaar (bhaag 3) (2) adalat - Article 32 se sidha Supreme Court jaana (3) \"National Human Rights Commission (NHRC)\" - shikayat sun kar sarkar ko sujhaav deti hai (4) police aur prashasan - kanoon lagu karte hain (5) aam log aur media - jaagrukta se anyay par aawaaz uthti hai. Aur bachchon ke liye khaas: \"Bachchon ka Adhikaar (Child Rights) - shiksha, suraksha, khel, poashan aur bhedbhaav se mukt jeevan.",
+   "deep": true
   },
   {
-   "type": "p",
-   "text": "Bal adhikar - shiksha, khel aur suraksha."
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: \"Adhikaar aur kartavya ek sikka ke do pehlu hain\" - udaharan se samjhao",
+     ""
+    ],
+    [
+     "(1) Adhikaar hamein milta hai; kartavya hamein nibhana padta hai - dono ek doosre se jude hain",
+     ""
+    ],
+    [
+     "(2) Udaharan 1: mujhe shiksha ka adhikaar hai, aur mera kartavya hai ki main padhun aur imtihaan me mehnat karun",
+     ""
+    ],
+    [
+     "(3) Udaharan 2: mujhe bolne ki azadi hai, par jhooth ya kisi ke khilaf nafrat failane ka kartavya nahi",
+     ""
+    ],
+    [
+     "(4) Udaharan 3: mujhe safai ka adhikaar hai, par kachra sadak par phenkna mera kartavya nahi - safai rakhna hai",
+     ""
+    ],
+    [
+     "(5) Isliye jo sirf adhikaar maangta hai aur kartavya bhoolta hai, woh doosron ke adhikaar cheen leta hai - santulan hi loktantra chalata hai",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: \"adhikaar ka matlab manmaani\" samajhna. Adhikaar ki bhi seema hai - public order, morality aur doosron ke adhikaar. Azadi ka galat istemal karna apne adhikaar ko hi kamzor karta hai"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: UDHR (1948) ke 30 anuchhed hain aur usme \"sabhi insaan azad aur samman aur adhikaaron me barabar paida hote hain\" likha hai. Bharat ne ise apnay Samarpan (sacred pledge) me shamil kiya. Aur \"manav adhikaar divas\" 10 December ko manate hain"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Manav adhikaar divas kab manate hain?   (Uttar: 10 December - UDHR 1948 ki yaad me)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Mool kartavya kahan likhe hain?   (Uttar: Samvidhan ke bhaag 4A me - Article 51A (11 kartavya))"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Adhikaar-kartavya chart",
+   "text": "Ek chart banao - ek taraf tumhare 5 adhikaar aur doosri taraf unse jude 5 kartavya. Class me laga kar dikhao",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Manav adhikar - har vyakti ka janm-siddh adhikar.",
+    "UN ne 1948 me manav adhikar ka elaan kiya.",
+    "Shiksha, swasthya aur samanata ke adhikar.",
+    "Adhikar ke saath kartavya - paryavaran, niyam, samman.",
+    "Bal adhikar - shiksha, khel aur suraksha."
+   ],
+   "deep": true
   },
   {
    "type": "table",
@@ -152,6 +324,37 @@
        "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
       }
      ]
+    },
+    {
+     "name": "Abhyas (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Manav adhikaar kise kehte hain?",
+       "a": "Janm se milne wale adhikaar - jeevan, shiksha, samanata"
+      },
+      {
+       "q": "UDHR kab bana?",
+       "a": "1948 me - United Nations ne banaya"
+      },
+      {
+       "q": "Article 21 kya kehta hai?",
+       "a": "Jeevan aur vyaktigat swatantrata ka adhikaar"
+      },
+      {
+       "q": "NHRC kya hai?",
+       "a": "National Human Rights Commission - adhikaar ki raksha ki sanstha"
+      },
+      {
+       "q": "Bachchon ke do adhikaar likho",
+       "a": "Shiksha aur suraksha - khel aur poashan bhi"
+      },
+      {
+       "q": "Adhikaar ke saath kya zaroori?",
+       "a": "Kartavya aur doosron ke adhikaar ka aadar"
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -161,5 +364,14 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
   }
- ]
+ ],
+ "deep_points": [
+  "Manav adhikar - har vyakti ka janm-siddh adhikar.",
+  "UN ne 1948 me manav adhikar ka elaan kiya.",
+  "Shiksha, swasthya aur samanata ke adhikar.",
+  "Adhikar ke saath kartavya - paryavaran, niyam, samman.",
+  "Bal adhikar - shiksha, khel aur suraksha."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

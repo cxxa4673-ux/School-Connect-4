@@ -15,24 +15,203 @@
    "text": "Computer Fundamentals: Data and Information (Computer / IT) - padho, samjho, karo."
   },
   {
-   "type": "p",
-   "text": "Data - kachcha tathya (raw facts); information - matlab wala roop."
+   "type": "h2",
+   "text": "1. Data kya hai?",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Data ke prakar - text, number, image, audio, video."
+   "text": "Data kachche tathy (raw facts) hote hain - bina matlab ke tukde. Jaise \"45, 60, 38, 72\" likha ho to samajh nahi aata yeh kya hai. Jab unhe naam aur sandarbh (context) ke saath rakha jaata hai - \"Vivek ke Science marks: 45, 60, 38, 72\" - to wahi data \"information\" ban jaati hai. Isliye yaad rakho: data input hai, information output - aur beech me \"processing\" ka kamra hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Matlab",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Data",
+     "Kachcha tathya, bina matlab",
+     "45, 60, 38"
+    ],
+    [
+     "Information",
+     "Arth wala roop",
+     "Vivek ke Science marks"
+    ],
+    [
+     "Processing",
+     "Data se matlab nikalna",
+     "Jodna, average, chart"
+    ],
+    [
+     "Database",
+     "Sangathit data ka bhandaar",
+     "School ka record"
+    ],
+    [
+     "DBMS",
+     "Database manage karne wala software",
+     "MySQL, MS Access"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Data ke prakar aur unka sanyantra",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Data process karke information banti hai."
+   "text": "Data paanch tarah ka hota hai: text (naam), number (marks), image (photo), audio (awaaz) aur video (chalchitra). Computer inhe binary (0-1) me badal kar rakhta hai - isliye kaagaz ke record se computer ka record zyada surakshit aur dhondhne me aasan hota hai. Bada data jab sangathit ho jaata hai to use \"big data\" kehte hain. Isi se sahi \"information\" banti hai, aur sahi information se sahi faisla hota hai.",
+   "deep": true
   },
   {
-   "type": "p",
-   "text": "Database me data surakshit rakha jaata hai."
+   "type": "table",
+   "head": [
+    "Prakar",
+    "Udaharan",
+    "Kahan kaam aata hai"
+   ],
+   "rows": [
+    [
+     "Text",
+     "Naam, pata",
+     "Record, pata-vahak"
+    ],
+    [
+     "Number",
+     "Marks, daam",
+     "Hisaab, result"
+    ],
+    [
+     "Image",
+     "Photo, chitr",
+     "Aadhaar, poster"
+    ],
+    [
+     "Audio",
+     "Awaaz, gaana",
+     "Radio, bolne wala note"
+    ],
+    [
+     "Video",
+     "Chalchitra",
+     "CCTV, online class"
+    ]
+   ],
+   "deep": true
   },
   {
-   "type": "p",
-   "text": "Sahi information = sahi faisla."
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Class ke marks ke data se information kaise banaoge - ek udaharan do.",
+     ""
+    ],
+    [
+     "(1) Marks ko \"data\" maano - jaise 5 students ke numbers: 40, 55, 62, 70, 83.",
+     ""
+    ],
+    [
+     "(2) Ab ise process karo - jod",
+     ""
+    ],
+    [
+     "(3) , average",
+     ""
+    ],
+    [
+     "(4) , sabse zyada",
+     ""
+    ],
+    [
+     "(5) , sabse kam",
+     ""
+    ],
+    [
+     "(6) .",
+     ""
+    ],
+    [
+     "(7) Ab matlab nikla: \"class ka average 62 hai, sabse achha marks 83 hai\".",
+     ""
+    ],
+    [
+     "(8) Yeh ab \"information\" hai - isese decide hoga ki kaunse bachche ko extra help chahiye.",
+     ""
+    ],
+    [
+     "(9) Isliye formula: Data + Processing = Information.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: \"Data aur information ek hi cheez hai\" samajhna. Data bina arth ke rakha tathya hai; information me arth hota hai. Aur data ko delete kar diya to information dobara nahi ban sakti - isliye backup zaroori."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: computer ke andar sab kuch binary (0 aur 1) me hota hai - ek bit, aur 8 bit = 1 byte. Isliye 1 KB = 1024 byte, 1 MB = 1024 KB. Data ki suraksha ke liye backup, password aur antivirus - teenon chahiye."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Data aur information me antar?   (Uttar: Data kachcha tathya; information matlab wala roop.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "DBMS ka ek udaharan do.   (Uttar: MySQL / MS Access.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Data diary",
+   "text": "Apne gharke 10 din ke temperature (ya bijli ke units) likho. Phir unka average aur sabse zyada din nikaalo - yeh ban gayi information.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Data - kachcha tathya (raw facts); information - matlab wala roop.",
+    "Data ke prakar - text, number, image, audio, video.",
+    "Data process karke information banti hai.",
+    "Database me data surakshit rakha jaata hai.",
+    "Sahi information = sahi faisla."
+   ],
+   "deep": true
   },
   {
    "type": "table",
@@ -152,6 +331,37 @@
        "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
       }
      ]
+    },
+    {
+     "name": "Abhyas (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Data ke paanch prakar likho.",
+       "a": "Text, number, image, audio, video."
+      },
+      {
+       "q": "Information banti kaise hai?",
+       "a": "Data ko process karne se - jodna, sort karna, chart banana."
+      },
+      {
+       "q": "1 byte me kitne bit?",
+       "a": "8 bit."
+      },
+      {
+       "q": "Database ka faayda?",
+       "a": "Data ek jagah sangathit - dhondhna aur badalna aasan."
+      },
+      {
+       "q": "Sahi information ka faayda?",
+       "a": "Sahi faisla - jaise sahi result aur sahi planning."
+      },
+      {
+       "q": "Backup kyun zaroori?",
+       "a": "Data chala jaane par information wapas nahi ban sakti."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -161,5 +371,14 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
   }
- ]
+ ],
+ "deep_points": [
+  "Data - kachcha tathya (raw facts); information - matlab wala roop.",
+  "Data ke prakar - text, number, image, audio, video.",
+  "Data process karke information banti hai.",
+  "Database me data surakshit rakha jaata hai.",
+  "Sahi information = sahi faisla."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

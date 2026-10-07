@@ -15,6 +15,221 @@
    "text": "Anupat me baantna, pie chart aur vyutkram samanupat!"
   },
   {
+   "type": "h2",
+   "text": "1. Anupat me baantna",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Kisi cheez ya rakam ko anupat me baantne ke liye pehle kul hisse gino. 2:3 me kul 5 hisse (2 + 3). Iske baad ek hisse ka maan nikaalo, phir har hisse ko guna karo. Jaise 500 rupaye 2:3 me baantne hain - 1 hissa = 500 / 5 = 100; isliye pehla hissa 2 x 100 = 200 aur doosra 3 x 100 = 300. Jaanch: 200 + 300 = 500 - sahi.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Anupat",
+    "Kul hisse",
+    "500 ka baantwara"
+   ],
+   "rows": [
+    [
+     "2:3",
+     "5",
+     "200 + 300"
+    ],
+    [
+     "1:4",
+     "5",
+     "100 + 400"
+    ],
+    [
+     "3:7",
+     "10",
+     "150 + 350"
+    ],
+    [
+     "1:2:3",
+     "6",
+     "83.33 + 166.67 + 250 (approx)"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Teen ya zyada pad wala baantwara",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Do se zyada pad: 1:2:3 matlab kul 6 hisse. Agar 600 rupaye hain - 1 hissa = 100, isliye 100, 200, 300. Isi tarah \"labh-baantwara\" (profit sharing) me nivesh ke anupat me baantte hain: A ne 2000 aur B ne 3000 lagaya to anupat 2:3 hai - kul labh 500 me A ko 200 aur B ko 300. Isi anupat se mixture ke sawaal (doodh-paani) bhi hote hain.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Sankhyatmak prashn",
+   "lines": [
+    [
+     "Sawaal: 900 rupaye A, B, C me 2:3:4 ke anupat me baanto.",
+     ""
+    ],
+    [
+     "(1) Kul hisse: 2 + 3 + 4 = 9.",
+     ""
+    ],
+    [
+     "(2) 1 hissa = 900 / 9 = 100.",
+     ""
+    ],
+    [
+     "(3) A = 2 x 100 = 200.",
+     ""
+    ],
+    [
+     "(4) B = 3 x 100 = 300.",
+     ""
+    ],
+    [
+     "(5) C = 4 x 100 = 400. Jaanch: 200 + 300 + 400 = 900 - sahi.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Pie chart aur scale drawing",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Pie chart me poora gol 360 hota hai - isliye hisse ko degree me badalte hain: 25% = 90, 50% = 180, 10% = 36. Formula: kona = (hissa / kul) x 360. Scale drawing (map, naksha) me asli naap ka chhota roop use hota hai - jaise 1 cm = 5 km ka matlab scale 1:500000. Scale se doori nikaalna: naksha ki doori x scale. Isi tarah aakar bhi bade-chhote banate hain.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Pratishat",
+    "Degree (pie chart)"
+   ],
+   "rows": [
+    [
+     "10%",
+     "36"
+    ],
+    [
+     "25%",
+     "90"
+    ],
+    [
+     "33.3% (1/3)",
+     "120"
+    ],
+    [
+     "50%",
+     "180"
+    ],
+    [
+     "75%",
+     "270"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Ek class me 40 vidyarthi hain - 25% cricket, 35% football, 40% kabbadi khelte hain. Pie chart ke kone nikaalo.",
+     ""
+    ],
+    [
+     "(1) Cricket: 25% -> 25/100 x 360 = 90.",
+     ""
+    ],
+    [
+     "(2) Football: 35% -> 35/100 x 360 = 126.",
+     ""
+    ],
+    [
+     "(3) Kabbadi: 40% -> 40/100 x 360 = 144.",
+     ""
+    ],
+    [
+     "(4) Jaanch: 90 + 126 + 144 = 360 - poora gol.",
+     ""
+    ],
+    [
+     "(5) Sankhya me: cricket 10, football 14, kabbadi 16 (kul 40) - sahi. Aakhir me likho: pie chart hisse-dar-hisse ka sabse saaf chitra hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: pie chart me pratishat ko seedha degree likh dena - 25% ko 25 likh dena. Poora gol 360 hota hai, isliye 25% = 90. Har hisse ka jod 360 hona chahiye - yahi jaanch."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: map ka scale \"1:n\" ka matlab hai - naksha ki 1 unit, asli n unit. Agar naksha me 3 cm aur scale 1:100000 ho to asli doori 3 x 100000 = 300000 cm = 3 km. Anupat hi scale ka pitaji hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "2:3:5 me kul kitne hisse?   (Uttar: 10 (2 + 3 + 5).)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "40% ka pie chart kona kya?   (Uttar: 144 (40/100 x 360).)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Mere din ka pie chart",
+   "text": "Apne 24 ghante ko baanto - neend 8 gh, school 7 gh, padhai 3 gh, khel 2 gh, baaki 4 gh. Har hisse ka kona nikaalo aur chart banao.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Kisi sankhya ko anupat me baantne ke liye pehle kul hisse gino: 2:3 me kul 5 hisse.",
+    "Jaise 500 rupaye 2:3 me baanto - 200 aur 300.",
+    "Do se zyada pad wala anupat: 1:2:3 matlab 6 hisse.",
+    "Pie chart me 360° ko hisson me baantte hain: 25% = 90°, 50% = 180°.",
+    "Inverse proportion me: zyada naukar - kam din; zyada speed - kam samay (same doori).",
+    "Speed, time, distance ka rishta: doori = chaal x samay."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -35,14 +250,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Kisi sankhya ko anupat me baantne ke liye pehle kul hisse gino: 2:3 me kul 5 hisse."
-  },
-  {
-   "type": "p",
-   "text": "Jaise 500 rupaye 2:3 me baanto - 200 aur 300."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -57,22 +264,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Do se zyada pad wala anupat: 1:2:3 matlab 6 hisse."
-  },
-  {
-   "type": "p",
-   "text": "Pie chart me 360° ko hisson me baantte hain: 25% = 90°, 50% = 180°."
-  },
-  {
-   "type": "p",
-   "text": "Inverse proportion me: zyada naukar - kam din; zyada speed - kam samay (same doori)."
-  },
-  {
-   "type": "p",
-   "text": "Speed, time, distance ka rishta: doori = chaal x samay."
   },
   {
    "type": "table",
@@ -184,6 +375,68 @@
        "a": "200, 300, 500."
       }
      ]
+    },
+    {
+     "name": "Exercise (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "450 rupaye 2:7 me baanto.",
+       "a": "Kul 9: 100 aur 350."
+      },
+      {
+       "q": "1:2:3 me 1200 baanto.",
+       "a": "Kul 6: 200, 400, 600."
+      },
+      {
+       "q": "25% ka kona?",
+       "a": "90."
+      },
+      {
+       "q": "Scale 1:200000, naksha 4 cm - asli doori?",
+       "a": "4 x 200000 = 800000 cm = 8 km."
+      },
+      {
+       "q": "A ne 3000, B ne 6000 lagaya; labh 900 - A ka hissa?",
+       "a": "Anupat 1:2, kul 3: A = 300."
+      },
+      {
+       "q": "Pie chart ke kono ka jod kitna hota hai?",
+       "a": "360."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas",
+     "type": "extra",
+     "items": [
+      {
+       "q": "30% ka kona nikaalo.",
+       "a": "108 (30/100 x 360)."
+      },
+      {
+       "q": "Doodh-paani 3:2, kul 40 litre - doodh kitna?",
+       "a": "Kul 5: 1 hissa 8, doodh 24 litre."
+      },
+      {
+       "q": "1:1:1:1 ka matlab?",
+       "a": "Chaaron barabar - har ek 25%."
+      },
+      {
+       "q": "5 km = 500000 cm - scale?",
+       "a": "1:100000 (agar naksha 5 cm ho)."
+      },
+      {
+       "q": "Ek shabd: pie chart ka poora gol?",
+       "a": "360 degree."
+      },
+      {
+       "q": "Ek line: baantwara ka pehla kadam?",
+       "a": "Kul hisse gino - phir ek hissa nikaalo."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -193,5 +446,15 @@
    "title": "Yaad rakho",
    "text": "Anupat me pehle kul hisse gino - phir baanto."
   }
- ]
+ ],
+ "deep_points": [
+  "Kisi sankhya ko anupat me baantne ke liye pehle kul hisse gino: 2:3 me kul 5 hisse.",
+  "Jaise 500 rupaye 2:3 me baanto - 200 aur 300.",
+  "Do se zyada pad wala anupat: 1:2:3 matlab 6 hisse.",
+  "Pie chart me 360° ko hisson me baantte hain: 25% = 90°, 50% = 180°.",
+  "Inverse proportion me: zyada naukar - kam din; zyada speed - kam samay (same doori).",
+  "Speed, time, distance ka rishta: doori = chaal x samay."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

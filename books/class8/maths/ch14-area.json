@@ -15,6 +15,233 @@
    "text": "Farsh, khet aur deewar - kshetrafal nikaalna!"
   },
   {
+   "type": "h2",
+   "text": "1. Kshetrafal (area) aur parimap (perimeter)",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Area matlab kisi aakar ke andar ki jagah - varg-ikai me naapte hain (varg-m, varg-cm). Perimeter matlab aakar ke kinare ki lambai - usi ikai me (m, cm). Dono alag hain: chart ke chaaron taraf taar lagana \"perimeter\" hai, aur chart ke andar paint bharana \"area\" hai. Area ke sawaal me \"bhuja, lambai-chaurai, radius\" ka dhyaan rakho - ikai same hone chahiye.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Aakar",
+    "Area",
+    "Perimeter"
+   ],
+   "rows": [
+    [
+     "Varg (square)",
+     "bhuja x bhuja",
+     "4 x bhuja"
+    ],
+    [
+     "Aayat (rectangle)",
+     "lambai x chaurai",
+     "2 x (lambai + chaurai)"
+    ],
+    [
+     "Triangle",
+     "1/2 x aadhaar x unchai",
+     "teenon bhujaon ka jod"
+    ],
+    [
+     "Samantar chaturbhuj",
+     "aadhaar x unchai",
+     "2 x (a + b)"
+    ],
+    [
+     "Trapezium",
+     "1/2 x (a + b) x h",
+     "teenon/chaaron bhujaon ka jod"
+    ],
+    [
+     "Vritt (circle)",
+     "pi x r^2",
+     "2 x pi x r"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Har aakar ka formula samajhna",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Formula yaad karne ki jagah samjho: aayat ko chhote vargon me todo - lambai x chaurai varg bante hain. Triangle aayat ka aadha hota hai - isliye 1/2 x aadhaar x unchai. Parallelogram ko kaat kar aayat bana sakte hain - isliye aadhaar x unchai. Trapezium ko do triangle me tod kar: 1/2 x (a + b) x h. Circle: pi (lagbhag 3.14 ya 22/7) x r^2 - kyunki usme teen-teen radius wale varg lagte hain.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Sankhyatmak prashn",
+   "lines": [
+    [
+     "Sawaal: Ek triangle ka aadhaar 12 cm aur unchai 8 cm - area nikaalo.",
+     ""
+    ],
+    [
+     "(1) Formula: Area = 1/2 x aadhaar x unchai.",
+     ""
+    ],
+    [
+     "(2) Rakho: 1/2 x 12 x 8.",
+     ""
+    ],
+    [
+     "(3) 1/2 x 12 = 6.",
+     ""
+    ],
+    [
+     "(4) 6 x 8 = 48 varg-cm.",
+     ""
+    ],
+    [
+     "(5) Jaanch: aayat (12 x 8 = 96) ka aadha - 48 - sahi. Isliye area 48 varg-cm hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Milne wale aakar (composite) aur circle",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Asli jeevan me aakar milne wale hote hain - jaise L-shape ka room (do aayat), garden me flower bed (aayat + aadha circle). Aise aakar ko chhote-pehchane aakaron me todo, har ek ka area nikaalo aur jod do (ya ghatav karo agar beech me koi aakar khaali ho). Circle ke liye radius pehchaan? Diameter diya ho to r = d / 2. Isi tarah \"area of ring\" = pi x (R^2 - r^2) - bade circle ka area ghatao chhote ka.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sthiti",
+    "Todo aise",
+    "Hisaab"
+   ],
+   "rows": [
+    [
+     "L-shape",
+     "Do aayat",
+     "A1 + A2"
+    ],
+    [
+     "Flower bed",
+     "Aayat + adha vritt",
+     "l x b + (1/2) pi r^2"
+    ],
+    [
+     "Ring (challa)",
+     "Bada circle - chhota circle",
+     "pi (R^2 - r^2)"
+    ],
+    [
+     "Farsh me chamak",
+     "Bada aayat - chhota aayat",
+     "bada area - chhota area"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: 14 m vyas (diameter) wale gol bagiche ka area nikaalo.",
+     ""
+    ],
+    [
+     "(1) Diameter = 14 m, isliye radius r = 14 / 2 = 7 m.",
+     ""
+    ],
+    [
+     "(2) Formula: Area = pi x r^2.",
+     ""
+    ],
+    [
+     "(3) pi = 22/7 rakho (kyunki 7 se kaat jaayega).",
+     ""
+    ],
+    [
+     "(4) Area = 22/7 x 7 x 7 = 22 x 7 = 154 varg-m.",
+     ""
+    ],
+    [
+     "(5) Jaanch: lagbhag 3.14 x 49 = 153.86 ~ 154 - sahi. Isliye area 154 varg-m hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: diameter ko seedha formula me daal dena. Area me hamesha radius lagta hai - pehle d / 2 karo. Aur circle ka area \"2 x pi x r\" nahi - woh perimeter (paridhi) hai - dono formula ulte mat karo."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: 1 varg-m = 10000 varg-cm (100 x 100). Aur 1 hectare = 10000 varg-m - kheti ki zameen isi me naapte hain. Ghar-plot ke sawaal me area ke saath daam  per varg-foot ya per varg-yard bhi hota hai - bazaar me yahi chalta hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Triangle ka area formula likho.   (Uttar: 1/2 x aadhaar x unchai.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Circle ka perimeter kya kehlata hai?   (Uttar: Paridhi (circumference) = 2 x pi x r.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Apne kamre ka area",
+   "text": "Apne kamre ki lambai-chaurai naapo (foot/m me). Area aur perimeter nikaalo. Neeche likho: farsh par kitne varg foot ki dariya lagegi?",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Area matlab kisi aakar ke andar ki jagah, square unit me naapte hain.",
+    "Aayat (rectangle) ka area = lambai x chaurai; varg (square) ka = bhuja x bhuja.",
+    "Triangle ka area = 1/2 x aadhaar x unchai.",
+    "Samantar chaturbhuj (parallelogram) ka area = aadhaar x unchai; trapejaaium ka = 1/2 x (a+b) x h.",
+    "Vritt (circle) ka area = pi x r^2; paridhi (circumference) = 2pi r (pi lagbhag 3.14 ya 22/7).",
+    "Ghan (cube) ka aayatan = bhuja^3; dhanakaar (cuboid) ka = l x b x h.",
+    "Area ka istemaal: farsh par tiles, deewar par paint, khet me beej."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -35,18 +262,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Area matlab kisi aakar ke andar ki jagah, square unit me naapte hain."
-  },
-  {
-   "type": "p",
-   "text": "Aayat (rectangle) ka area = lambai x chaurai; varg (square) ka = bhuja x bhuja."
-  },
-  {
-   "type": "p",
-   "text": "Triangle ka area = 1/2 x aadhaar x unchai."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -61,22 +276,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Samantar chaturbhuj (parallelogram) ka area = aadhaar x unchai; trapejaaium ka = 1/2 x (a+b) x h."
-  },
-  {
-   "type": "p",
-   "text": "Vritt (circle) ka area = pi x r^2; paridhi (circumference) = 2pi r (pi lagbhag 3.14 ya 22/7)."
-  },
-  {
-   "type": "p",
-   "text": "Ghan (cube) ka aayatan = bhuja^3; dhanakaar (cuboid) ka = l x b x h."
-  },
-  {
-   "type": "p",
-   "text": "Area ka istemaal: farsh par tiles, deewar par paint, khet me beej."
   },
   {
    "type": "table",
@@ -196,6 +395,68 @@
        "a": "600 sq m / 4 sq m = 150 tiles."
       }
      ]
+    },
+    {
+     "name": "Exercise (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Aayat 8 m x 5 m - area aur perimeter?",
+       "a": "Area 40 varg-m; perimeter 26 m."
+      },
+      {
+       "q": "Varg ki bhuja 9 cm - area?",
+       "a": "81 varg-cm."
+      },
+      {
+       "q": "Triangle 10 cm, 6 cm - area?",
+       "a": "1/2 x 10 x 6 = 30 varg-cm."
+      },
+      {
+       "q": "Circle r = 5 cm - area (pi = 3.14)?",
+       "a": "78.5 varg-cm."
+      },
+      {
+       "q": "Parallelogram aadhaar 7, unchai 4 - area?",
+       "a": "28 varg-cm."
+      },
+      {
+       "q": "Trapezium a = 6, b = 10, h = 4 - area?",
+       "a": "1/2 x 16 x 4 = 32 varg-cm."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Circle ka diameter 20 m - area?",
+       "a": "r = 10, area = 314 varg-m (3.14 x 100)."
+      },
+      {
+       "q": "1 hectare me kitne varg-m?",
+       "a": "10000."
+      },
+      {
+       "q": "L-shape ke do aayat 4x3 aur 2x3 - kul area?",
+       "a": "12 + 6 = 18 varg-cm."
+      },
+      {
+       "q": "Ring R = 7, r = 4 - area?",
+       "a": "22/7 x (49 - 16) = 22/7 x 33 = 103.71 varg-cm (lagbhag)."
+      },
+      {
+       "q": "Perimeter aur area ki ikai alag kyun?",
+       "a": "Perimeter lambai (m, cm); area varg-ikai (varg-m, varg-cm)."
+      },
+      {
+       "q": "Ek line: area ka sabse bada faayda?",
+       "a": "Zameen-farsh-paint ka hisaab - kitna chahiye, kitna kharch."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -205,5 +466,16 @@
    "title": "Yaad rakho",
    "text": "Area = andar ki jagah; perimeter = ghere ki lambai."
   }
- ]
+ ],
+ "deep_points": [
+  "Area matlab kisi aakar ke andar ki jagah, square unit me naapte hain.",
+  "Aayat (rectangle) ka area = lambai x chaurai; varg (square) ka = bhuja x bhuja.",
+  "Triangle ka area = 1/2 x aadhaar x unchai.",
+  "Samantar chaturbhuj (parallelogram) ka area = aadhaar x unchai; trapejaaium ka = 1/2 x (a+b) x h.",
+  "Vritt (circle) ka area = pi x r^2; paridhi (circumference) = 2pi r (pi lagbhag 3.14 ya 22/7).",
+  "Ghan (cube) ka aayatan = bhuja^3; dhanakaar (cuboid) ka = l x b x h.",
+  "Area ka istemaal: farsh par tiles, deewar par paint, khet me beej."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

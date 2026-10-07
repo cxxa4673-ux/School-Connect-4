@@ -21,6 +21,195 @@
    "frac": 0.74
   },
   {
+   "type": "h2",
+   "text": "1. Kahani ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Dr Dolittle ek doctor hain jo insaanon ke saath-jaanwaron ka ilaaj karte hain - kyunki unhe jaanwaron ki bhasha samajh aati hai! Tota unhe bhasha sikhaata hai, aur isi liye doctor jaanwaron ke sawaal samajh paate hain. Kahani humour aur pyaar se bhari hai - aur sikhari hai ki jaanwar bhi bhaav rakhte hain, samajhte hain.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Patra",
+    "Khaas baat"
+   ],
+   "rows": [
+    [
+     "Dr Dolittle",
+     "jaanwaron ki bhasha jaanta hai"
+    ],
+    [
+     "Polynesia (tota)",
+     "bhasha sikhaane wala"
+    ],
+    [
+     "Chee-Chee",
+     "bandar dost"
+    ],
+    [
+     "Jip (kutta)",
+     "wafadar saathi"
+    ],
+    [
+     "Dab-Dab",
+     "batakh - khaana banana"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Naye shabd",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "veterinary",
+     "janwaron ka ilaaj karne wala"
+    ],
+    [
+     "language",
+     "bhasha"
+    ],
+    [
+     "patient",
+     "marij / sabr karne wala"
+    ],
+    [
+     "clever",
+     "chalaak, hosiyar"
+    ],
+    [
+     "cure",
+     "ilaaj"
+    ],
+    [
+     "companion",
+     "saathi"
+    ],
+    [
+     "parrot",
+     "tota"
+    ],
+    [
+     "prescribe",
+     "dawai likhna"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Comprehension - humur aur pyaar",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Kahani me hasi aati hai jab doctor jaanwaron se baat karte hain aur wo jawab dete hain. Par iskee aas-paas ek gehra bhaav bhi hai: doctor jaanwaron ko dost maante hain, naukar nahi. Isi liye humein bhi pashu-pakshi se prem karna chahiye - unhe satana nahi.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Dr Dolittle ko dusre doctoron se alag kaunsi baat banati hai?",
+     ""
+    ],
+    [
+     "(1) Wo jaanwaron ka bhi ilaaj karte hain.",
+     ""
+    ],
+    [
+     "(2) Unhe jaanwaron ki bhasha samajh aati hai - tota Polynesia se seekhi.",
+     ""
+    ],
+    [
+     "(3) Isliye jaanwar unse dar kar nahi, prem se aate hain.",
+     ""
+    ],
+    [
+     "(4) Wo unse baat kar kar bimari puchte hain.",
+     ""
+    ],
+    [
+     "(5) Ant me likho: unka asli ilaaj \"pyaar aur samajh\" hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: sirf hasi ke point yaad karna. Is paath me do cheezein chahiye - humour aur correctness. Jaanwaron ka aadar, unki bhasha samajhna - yehi theme hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: \"Dr Dolittle\" kitaab Hugh Lofting ne likhi thi. \"Veterinary doctor\" ka matlab hai jaanwaron ka doctor - hamare ghar ke pashu bhi unke paas jaate hain."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Dr Dolittle ko kya khaas kaam aata tha?   (Uttar: Jaanwaron ki bhasha samajhna.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Polynesia kaun thi?   (Uttar: Tota - jisne doctor ko jaanwaron ki bhasha sikhai.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Jaanwar ki bhasha",
+   "text": "Apne ghar ke pashu-pakshi (ya gali ke kutte-billi) ko 10 minute dekho aur likho: unki kuch aawazein/harkatein aur tumhara matlab. Ant me likho: kya unki bhaavnaayein tumhari jaisi lagti hain.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Dr Dolittle was a kind doctor in a small town. He kept many pets - a parrot, a duck, a dog and a cat.",
+    "His parrot Polynesia taught him the language of animals.",
+    "Soon animals from everywhere came to him: a horse with a loose shoe, a cow with a cough, a squirrel with a hurt tail.",
+    "People stopped coming because his house was full of animals. \"I will become an animal doctor,\" he said.",
+    "He travelled to far lands to help animals in trouble and had funny, wonderful adventures.",
+    "Children loved him because he listened - to people and to animals."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -37,14 +226,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Dr Dolittle was a kind doctor in a small town. He kept many pets - a parrot, a duck, a dog and a cat."
-  },
-  {
-   "type": "p",
-   "text": "His parrot Polynesia taught him the language of animals."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -59,22 +240,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Soon animals from everywhere came to him: a horse with a loose shoe, a cow with a cough, a squirrel with a hurt tail."
-  },
-  {
-   "type": "p",
-   "text": "People stopped coming because his house was full of animals. \"I will become an animal doctor,\" he said."
-  },
-  {
-   "type": "p",
-   "text": "He travelled to far lands to help animals in trouble and had funny, wonderful adventures."
-  },
-  {
-   "type": "p",
-   "text": "Children loved him because he listened - to people and to animals."
   },
   {
    "type": "qbox",
@@ -161,6 +326,68 @@
        "a": "Apne shabdon me likho: Dr Dolittle was a kind doctor in a small town. He kept many pets - a parrot, a duck, a dog and a cat. His parrot Polynesia taught him the language of animals."
       }
      ]
+    },
+    {
+     "name": "Aage ke prashn (jawab ke saath)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Dr Dolittle kaun the?",
+       "a": "Ek doctor jo jaanwaron ka ilaaj karte the aur unki bhasha samajhte the."
+      },
+      {
+       "q": "Unho ne bhasha kisse seekhi?",
+       "a": "Polynesia (tota) se."
+      },
+      {
+       "q": "Veterinary ka matlab kya?",
+       "a": "Jaanwaron ka doctor/ilaaj."
+      },
+      {
+       "q": "Kahani me humur kahan se aata hai?",
+       "a": "Jaanwaron ke jawab aur unki harkaton se."
+      },
+      {
+       "q": "Jaanwaron se humein kaisa vyavhaar karna chahiye?",
+       "a": "Prem aur aadar - unhe satana nahi."
+      },
+      {
+       "q": "\"Companion\" ka matlab kya hai?",
+       "a": "Saathi / dost."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur grammar - bhasha ke rang",
+     "type": "extra",
+     "items": [
+      {
+       "q": "\"Polynesia taught him\" - kaunsi kaal?",
+       "a": "Past tense."
+      },
+      {
+       "q": "\"He can talk to animals\" - kya khabiliyat dikhati hai?",
+       "a": "Ability - \"can\" se."
+      },
+      {
+       "q": "Jaanwaron ke liye do adjective likho.",
+       "a": "Clever parrot, faithful dog."
+      },
+      {
+       "q": "\"Cure\" aur \"medicine\" me farak?",
+       "a": "Cure = ilaaj karna; medicine = dawai."
+      },
+      {
+       "q": "Ek vaakya \"language\" se banao.",
+       "a": "I am learning English language."
+      },
+      {
+       "q": "Kahani ka pehla vaakya kaunsa mood dikhata hai?",
+       "a": "Kahani sunane wala mood - storytelling."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -170,5 +397,15 @@
    "title": "Yaad rakho",
    "text": "Sunna seekho - jaanwar bhi bolte hain, apni bhasha me."
   }
- ]
+ ],
+ "deep_points": [
+  "Dr Dolittle was a kind doctor in a small town. He kept many pets - a parrot, a duck, a dog and a cat.",
+  "His parrot Polynesia taught him the language of animals.",
+  "Soon animals from everywhere came to him: a horse with a loose shoe, a cow with a cough, a squirrel with a hurt tail.",
+  "People stopped coming because his house was full of animals. \"I will become an animal doctor,\" he said.",
+  "He travelled to far lands to help animals in trouble and had funny, wonderful adventures.",
+  "Children loved him because he listened - to people and to animals."
+ ],
+ "deepened": true,
+ "deep_prefix": 2
 }

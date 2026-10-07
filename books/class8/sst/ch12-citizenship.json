@@ -15,6 +15,211 @@
    "text": "Nagrik ke adhikaar aur kartavya - dono saath!"
   },
   {
+   "type": "h2",
+   "text": "1. Nagrik kaun?",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Nagrik (citizen) wo hota hai jo desh ka poora sadasya hai - uske paas adhikaar aur kartavya dono hote hain. Bharat ki nagrikta ke teen tarike: (1) janm se (janm chahe kahan hua ho, mata-pita Bharatiya), (2) mata-pita ke aadhar par (kuchh shartein), (3) naturalisation - kuchh saal rahne aur niyam maan kar. \"Overseas Citizen of India (OCI)\" alag cheez hai - unke paas kuchh adhikaar hote hain par vote ka nahi. Nagrikta aur nagrik-sambandhi kanoon - Nagrikta Adhiniyam 1955 - aur samvidhan ke bhaag 2 se chalta hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Tarika",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Janm se",
+     "Bharat me janm - mata-pita Bharatiya"
+    ],
+    [
+     "Mata-pita se",
+     "Bahar janm par bhi mata-pita Bharatiya - shart ke saath"
+    ],
+    [
+     "Naturalisation",
+     "Kuchh saal ke nivaas aur niyam ke baad"
+    ],
+    [
+     "Parityag/nyun-rup",
+     "Doosri nagrikta leni ho to Bharatiya nagrikta chhodni padti hai"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Mool adhikaar, mool kartavya",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Mool adhikaar (Fundamental Rights) samvidhan ke bhaag 3 me: (1) samanata (samana - Article 14-18), (2) swatantrata (19 - bolne, ghoomne, vyapar ki azadi), (3) shoshan ke viruddh (23-24 - begar aur bachchon se kaam nahi), (4) dharm ki swatantrata (25-28), (5) shiksha-sanskriti (29-30), (6) samvaidhanik upay (32) - jisme adalat jaane ka adhikar. Mool kartavya (bhaag 4A, Article 51A) - 11 kartavya: samvidhan ka aadar, rashtriya dhwaj-gaan, ekta, svaasthya-vaatavaran ki raksha, shiksha aur bandhu-bhav.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Mool adhikaar",
+    "Khaas baat"
+   ],
+   "rows": [
+    [
+     "Samanata (14-18)",
+     "Kanoon ke aage sab barabar - jaati-dharm bina bhedbhav"
+    ],
+    [
+     "Swatantrata (19)",
+     "Bhaashan, sabha, sangh, nagar, vyavsay-ajivika ki azadi"
+    ],
+    [
+     "Shoshan ke viruddh (23-24)",
+     "Begar, bal-majduri band - bachchon ka adhikar"
+    ],
+    [
+     "Dharm (25-28)",
+     "Apna dharm maanne-racaay rakhen - rashtriya aadarsh"
+    ],
+    [
+     "Shiksha (29-30)",
+     "Sanskriti aur shiksha ke adhikar - 6-14 saal muft shiksha (RTE)"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Adhikaar aur kartavya ka rishta",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Adhikaar aur kartavya do pahiye hain - ek ke bina gaadi nahi chalti. Adhikaar ke saath zimmedari bhi: bolne ki azadi ke saath \"jhooth aur nafrat na phailane\" ki zimmedari; sampatti ke adhikar ke saath \"kar bharna\" ki zimmedari; vote ke adhikar ke saath \"sahi chunav\" ki zimmedari. Achha nagrik: kanoon maanta hai, kar bharta hai, safai rakhta hai, paani-bijli bachata hai, doosron ke adhikaar ka aadar karta hai. Aur zaroorat pade to adhikar ke liye awaaz uthata hai - kyunki adhikaar maangne se hi milte hain.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Adhikaar",
+    "Saath ka kartavya"
+   ],
+   "rows": [
+    [
+     "Bolne ki azadi",
+     "Jhooth-nafrat se bachna, doosre ki raay sunna"
+    ],
+    [
+     "Safai ka adhikaar",
+     "Khud safai rakhna - ghar se bahar tak"
+    ],
+    [
+     "Shiksha ka adhikaar",
+     "Padhna aur bachchon ko padhana"
+    ],
+    [
+     "Vote ka adhikaar",
+     "Matdan karna - sahi ummidwar chunna"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Mool adhikaar aur mool kartavya me antar saaf karo - ek-ek udaharan do.",
+     ""
+    ],
+    [
+     "(1) Mool adhikaar nagrik ko milta hai - samvidhan se (Justiciable) - uski raksha adalat kar sakti hai.",
+     ""
+    ],
+    [
+     "(2) Mool kartavya nagrik ka farz hai - kanoon se; adalat se seedha lagu nahi hota par rashtra ke liye zaroori hai.",
+     ""
+    ],
+    [
+     "(3) Udaharan adhikaar: Article 19 - bolne ki azadi.",
+     ""
+    ],
+    [
+     "(4) Udaharan kartavya: Article 51A - rashtriya dhwaj-gaan ka aadar.",
+     ""
+    ],
+    [
+     "(5) Aakhir me likho: adhikaar aur kartavya ek sikkke ke do pehlu hain - dono mil kar nagrik banate hain.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: sirf adhikaar ki baat karna aur kartavya bhoolna. \"Mujhe azadi chahiye\" ka matlab \"doosron ki azadi chhinu\" nahi hota - har adhikaar ki ek seema hoti hai (public order, morality, doosron ke adhikaar)."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: Article 32 ko \"samvidhan ki aatma\" kaha gaya - kyunki yahi adalat jaane ka rasta deta hai. Aur 86th samvidhan sanshodhan se shiksha ka adhikaar (6-14 saal) mool adhikaar bana - RTE kanoon 2009 se lagu."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Bharat me nagrikta ke do tarike likho.   (Uttar: Janm se aur naturalisation se.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "RTE kis umar tak?   (Uttar: 6 se 14 saal - muft aur anivarya shiksha.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Mere adhikaar-kartavya",
+   "text": "Apne rozana ke 5 adhikaar aur 5 kartavya likho - jo tum school-ghar me use karte ho.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Nagrik (citizen) wo hota hai jo desh ka poora sadasya hai - uske paas adhikaar aur kartavya dono hote hain.",
+    "Bharat ka nagrikta: janm, mata-pita ke aadhar par ya naturalisation se - kuch shartein hoti hain.",
+    "Mool adhikaar (Fundamental Rights): samanata (14), swatantrata (19), shoshan ke viruddh (23-24), dharm ki swatantrata (25), sanskritik-shiksha (29-30), samvaidhanik upchar (32).",
+    "Mool kartavya (Fundamental Duties) 1976 me jode gaye - 11 kartavya (51A): samvidhan ka samman, rashtriya dhwaj-rashtragaan, samanata, paryavaran ki raksha.",
+    "Har adhikaar ke saath zimmedari aati hai - jaise bolne ki swatantrata par doosre ka samman.",
+    "Sakriya nagrik: vote dena, kanoon maanna, lagaan bharna, safai rakhna, paani-bijli bachaana, madad karna.",
+    "Nagrik ka sherni: neta banna, sawaal poochna, samajik kaam karna, jankari ka adhikaar (RTI) ka istemaal."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -35,18 +240,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Nagrik (citizen) wo hota hai jo desh ka poora sadasya hai - uske paas adhikaar aur kartavya dono hote hain."
-  },
-  {
-   "type": "p",
-   "text": "Bharat ka nagrikta: janm, mata-pita ke aadhar par ya naturalisation se - kuch shartein hoti hain."
-  },
-  {
-   "type": "p",
-   "text": "Mool adhikaar (Fundamental Rights): samanata (14), swatantrata (19), shoshan ke viruddh (23-24), dharm ki swatantrata (25), sanskritik-shiksha (29-30), samvaidhanik upchar (32)."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -61,22 +254,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Mool kartavya (Fundamental Duties) 1976 me jode gaye - 11 kartavya (51A): samvidhan ka samman, rashtriya dhwaj-rashtragaan, samanata, paryavaran ki raksha."
-  },
-  {
-   "type": "p",
-   "text": "Har adhikaar ke saath zimmedari aati hai - jaise bolne ki swatantrata par doosre ka samman."
-  },
-  {
-   "type": "p",
-   "text": "Sakriya nagrik: vote dena, kanoon maanna, lagaan bharna, safai rakhna, paani-bijli bachaana, madad karna."
-  },
-  {
-   "type": "p",
-   "text": "Nagrik ka sherni: neta banna, sawaal poochna, samajik kaam karna, jankari ka adhikaar (RTI) ka istemaal."
   },
   {
    "type": "table",
@@ -198,6 +375,68 @@
        "a": "Imandari, vote dena, safai, madad, kanoon ka samman."
       }
      ]
+    },
+    {
+     "name": "Exercise (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Nagrikta aur OCI me antar?",
+       "a": "Nagrik ko sab adhikaar; OCI ko kuchh adhikaar - vote nahi."
+      },
+      {
+       "q": "Mool adhikaar kitne aur kaun?",
+       "a": "Chhe - samanata, swatantrata, shoshan ke viruddh, dharm, shiksha-sanskriti, samvaidhanik upay;"
+      },
+      {
+       "q": "Article 51A kis bare me?",
+       "a": "Mool kartavya - 11 kartavya."
+      },
+      {
+       "q": "Bolne ki azadi ki seema kya?",
+       "a": "Jhooth, nafrat aur doosron ke adhikaar ka hanan nahi kar sakte - public order, morality ki seema."
+      },
+      {
+       "q": "Ek mool kartavya likho.",
+       "a": "Rashtriya dhwaj-gaan ka aadar / paryavaran ki raksha."
+      },
+      {
+       "q": "Samvaidhanik upay ka matlab?",
+       "a": "Adalat jaane ka adhikar - Article 32."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Nagrikta ka kanoon kaun sa?",
+       "a": "Nagrikta Adhiniyam 1955."
+      },
+      {
+       "q": "Kya do nagrikta rakh sakte hain?",
+       "a": "Nahi - doosri leni ho to Bharatiya chhodni padti hai."
+      },
+      {
+       "q": "Samana adhikaar ka udaharan?",
+       "a": "Kanoon ke aage sab barabar - jaati-dharm se bhedbhav nahi."
+      },
+      {
+       "q": "Bachchon ke adhikar ka Article?",
+       "a": "24 (14 saal se kam bachchon se kaam nahi)."
+      },
+      {
+       "q": "Ek line: adhikaar ka ghar?",
+       "a": "Samvidhan - aur uski raksha adalat aur janta dono karti hai."
+      },
+      {
+       "q": "Ek line: nagrik ka sabse bada kartavya?",
+       "a": "Kanoon maanna aur desh ke hit me kaam karna."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -207,5 +446,16 @@
    "title": "Yaad rakho",
    "text": "Adhikaar aur kartavya ek hi sikke ke do pehlu hain."
   }
- ]
+ ],
+ "deep_points": [
+  "Nagrik (citizen) wo hota hai jo desh ka poora sadasya hai - uske paas adhikaar aur kartavya dono hote hain.",
+  "Bharat ka nagrikta: janm, mata-pita ke aadhar par ya naturalisation se - kuch shartein hoti hain.",
+  "Mool adhikaar (Fundamental Rights): samanata (14), swatantrata (19), shoshan ke viruddh (23-24), dharm ki swatantrata (25), sanskritik-shiksha (29-30), samvaidhanik upchar (32).",
+  "Mool kartavya (Fundamental Duties) 1976 me jode gaye - 11 kartavya (51A): samvidhan ka samman, rashtriya dhwaj-rashtragaan, samanata, paryavaran ki raksha.",
+  "Har adhikaar ke saath zimmedari aati hai - jaise bolne ki swatantrata par doosre ka samman.",
+  "Sakriya nagrik: vote dena, kanoon maanna, lagaan bharna, safai rakhna, paani-bijli bachaana, madad karna.",
+  "Nagrik ka sherni: neta banna, sawaal poochna, samajik kaam karna, jankari ka adhikaar (RTI) ka istemaal."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

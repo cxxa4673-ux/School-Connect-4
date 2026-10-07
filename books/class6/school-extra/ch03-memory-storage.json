@@ -15,24 +15,227 @@
    "text": "Memory and Storage (Computer / IT) - padho, samjho, karo."
   },
   {
-   "type": "p",
-   "text": "Memory computer ka yaad rakhne wala hissa hai."
+   "type": "h2",
+   "text": "1. Memory aur storage me farak",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "RAM - karyakari (temporary) memory, bijli jate hi khaali."
+   "text": "Memory aur storage dono \"yaad rakhne\" ke liye hote hain, par kaam alag hai. Memory (RAM) computer ke kaam karte waqt ki aarzi jagah hai - tez hai, par bijli jate hi khali ho jaati hai. Storage (hard disk, pen drive) pakki jagah hai - bijli jane par bhi file wahin rehti hai.",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "ROM - sthayi (permanent) memory, boot karne ke liye."
+   "text": "Socho: RAM tumhari desk hai jahan tum abhi padh rahe ho; storage almari hai jahan books chiran rehti hain. Kaam ke liye kitaab desk par laani padti hai (RAM me aani), kaam khatam hone par wapis almari me rakhni padti hai (save karna).",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Adhaar",
+    "Memory (RAM)",
+    "Storage (hard disk/pen drive)"
+   ],
+   "rows": [
+    [
+     "Rafta (speed)",
+     "bahut tez",
+     "tez par RAM se dheemi"
+    ],
+    [
+     "Bijli jane par",
+     "data mit jaata hai",
+     "data bacha rehta hai"
+    ],
+    [
+     "Kaam",
+     "chal rahe programs ko rakhti hai",
+     "files aur software ko rakhta hai"
+    ],
+    [
+     "Udaharan",
+     "RAM chip",
+     "hard disk, SSD, pen drive, CD, memory card"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Storage ke prakar",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Storage - file rakha jaata hai (HDD, SSD, pen drive)."
+   "text": "Storage ke andar wale (internal) aur bahar wale (external) prakar hote hain. Internal hard disk computer ke andar hi hoti hai; pen drive, memory card aur external hard disk bahar se lagte hain aur ek computer se doosre me data le jaate hain.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Store",
+    "Kitna data",
+    "Khaas baat"
+   ],
+   "rows": [
+    [
+     "Hard disk",
+     "bahut zyada (GB/TB)",
+     "computer ke andar - pakka store"
+    ],
+    [
+     "SSD",
+     "bahut zyada",
+     "hard disk se tez, sasti nahi"
+    ],
+    [
+     "Pen drive",
+     "kaafi (GB)",
+     "jeb me - data ek jagah se doosri"
+    ],
+    [
+     "Memory card",
+     "kaafi",
+     "mobile/camera me"
+    ],
+    [
+     "CD/DVD",
+     "kam",
+     "purana tarika - aaj bahut kam use"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Memory ki naap",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Naap - KB, MB, GB, TB (1 GB = 1024 MB)."
+   "text": "Data ki jagah naapne ke liye units hote hain: bit (sabse chhoti - 0 ya 1), byte (8 bit), kilobyte (KB), megabyte (MB), gigabyte (GB) aur terabyte (TB). Aaj ki files badi hoti hain - ek film GB me, ek photo MB me, ek text file KB me.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Unit",
+    "Kitna"
+   ],
+   "rows": [
+    [
+     "1 byte",
+     "8 bits"
+    ],
+    [
+     "1 KB",
+     "1024 bytes"
+    ],
+    [
+     "1 MB",
+     "1024 KB"
+    ],
+    [
+     "1 GB",
+     "1024 MB"
+    ],
+    [
+     "1 TB",
+     "1024 GB"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Isliye kehte hain ki RAM \"volatile\" hai - ek udaharan se samjhao.",
+     ""
+    ],
+    [
+     "(1) Tumne 1 ghanta ka assignment likha.",
+     ""
+    ],
+    [
+     "(2) Save nahi kiya.",
+     ""
+    ],
+    [
+     "(3) Achanak bijli chali gayi ya computer band ho gaya.",
+     ""
+    ],
+    [
+     "(4) Kyunki kaam RAM me hi tha, sab mit gaya - isi ko volatile kehte hain.",
+     ""
+    ],
+    [
+     "(5) Sabak: har thodi der me Ctrl+S (save) karte raho.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: \"memory\" aur \"storage\" ko ek hi samajhna. RAM ki jagah file save nahi rehti - storage me rehti hai. Isliye computer ki speed RAM se badhti hai aur \"jagah\" storage se."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: 1 byte = 8 bits. \"Bit\" sabse chhota data hai aur sirf 0 ya 1 hota hai. Computer ki saari doodh - gaana, film, photo - inhi 0-1 me likhi hoti hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "RAM volatile kyun kehte hain?   (Uttar: Kyunki bijli jate hi uska data mit jaata hai.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "1 GB me kitne MB hote hain?   (Uttar: 1024 MB.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Mera storage plan",
+   "text": "Apne ghar ki 5 files likho (project, photo, gaana, film, notes) aur unke saamne likho: kitni jagah lagegi - KB, MB ya GB? Ant me likho: isse kam jagah wala pen drive kaunsa chahiye.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Memory computer ka yaad rakhne wala hissa hai.",
+    "RAM - karyakari (temporary) memory, bijli jate hi khaali.",
+    "ROM - sthayi (permanent) memory, boot karne ke liye.",
+    "Storage - file rakha jaata hai (HDD, SSD, pen drive).",
+    "Naap - KB, MB, GB, TB (1 GB = 1024 MB)."
+   ],
+   "deep": true
   },
   {
    "type": "table",
@@ -152,6 +355,68 @@
        "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
       }
      ]
+    },
+    {
+     "name": "Aage ke prashn (jawab ke saath)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Memory aur storage me farak likho.",
+       "a": "Memory aarzi aur tez hai (RAM), storage pakka aur bada hai (hard disk/pen drive)."
+      },
+      {
+       "q": "RAM ka kaam kya hai?",
+       "a": "Chalte waqt programs aur data ko rakhna - tez kaam ke liye."
+      },
+      {
+       "q": "Storage ke do prakar likho.",
+       "a": "Internal (hard disk, SSD) aur external (pen drive, memory card)."
+      },
+      {
+       "q": "Pen drive ka fayda kya hai?",
+       "a": "Jeb me data ek computer se doosre le jaana."
+      },
+      {
+       "q": "1 byte me kitne bits hote hain?",
+       "a": "8 bits."
+      },
+      {
+       "q": "Data ko save karne ke liye kaunsa button/key use karte hain?",
+       "a": "Control+S (Ctrl+S) ya Save icon."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas: choose karo sahi store",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Film computer se mobile me le jaani hai - kaunsa store?",
+       "a": "Memory card ya pen drive (adapter ke saath)."
+      },
+      {
+       "q": "Computer chalane ke liye kaunsi memory zaroori hai?",
+       "a": "RAM."
+      },
+      {
+       "q": "Photo camera se computer me laane ke liye?",
+       "a": "Memory card reader / USB cable."
+      },
+      {
+       "q": "8 GB ka 5MB wali kitni photos rakhega (approx)?",
+       "a": "Lgbhag 1600 - jo 8*1024/5 hota hai."
+      },
+      {
+       "q": "Ek line likho: backup ka matlab?",
+       "a": "Zaroori files ki doosri copy doosri jagah rakhna."
+      },
+      {
+       "q": "Bijli jane par kya bachta hai - RAM ya hard disk?",
+       "a": "Hard disk (storage) ka data bacha rehta hai."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -161,5 +426,14 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
   }
- ]
+ ],
+ "deep_points": [
+  "Memory computer ka yaad rakhne wala hissa hai.",
+  "RAM - karyakari (temporary) memory, bijli jate hi khaali.",
+  "ROM - sthayi (permanent) memory, boot karne ke liye.",
+  "Storage - file rakha jaata hai (HDD, SSD, pen drive).",
+  "Naap - KB, MB, GB, TB (1 GB = 1024 MB)."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

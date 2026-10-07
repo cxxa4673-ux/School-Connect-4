@@ -15,24 +15,174 @@
    "text": "Health: First Aid and Emergency Care (Health & PE) - padho, samjho, karo."
   },
   {
-   "type": "p",
-   "text": "First aid ke 3 P - Preserve life, Prevent injury, Promote recovery."
+   "type": "h2",
+   "text": "1. First aid ke teen P aur CPR",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "CPR ka basic idea."
+   "text": "Prathmik chikitsa (first aid) woh turant madad hai jo doctor ke aane se pehle kisi prashikshit vyakti se milti hai. Iske teen maksad hain - teen P: Preserve life (jaan bachaao), Prevent injury (chot badhne se roko), Promote recovery (jaldi sudhaar). First aid ka pehla kadam hamesha yahi hota hai: jagah surakshit karo, phir mareez ko dekho, phir madad bulao (108/112 ambulance).",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Chot me RICE - Rest, Ice, Compression, Elevation."
+   "text": "CPR (Cardiopulmonary Resuscitation) aise vyakti ke liye hai jo saans nahi le raha aur jiska dil ruk gaya ho. Uske seena ke beech me dono haath rakhkar tez aur gehra dabao (seena 5-6 cm andar jaaye, lagbhag 100-120 dabao har minute). Agar prashikshan ho to 30 dabao ke baad 2 baar artificial saans do; warna sirf dabao chalate raho jab tak madad na pahunche. CPR sirf prashikshit vyakti ko dena chahiye.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sthiti",
+    "Turant kya karo",
+    "Kya nahi karna"
+   ],
+   "rows": [
+    [
+     "Behoshi",
+     "Lita kar pair uthao, hawa kholo, 108 par call",
+     "Pani na pilao"
+    ],
+    [
+     "Saans rukna",
+     "CPR - tez, gehra dabao",
+     "Bina prashikshan CPR na karo"
+    ],
+    [
+     "Chot/moch",
+     "RICE - aaram, barf, patti, uthana",
+     "Chot par garam paani nahi"
+    ],
+    [
+     "Jalan (burn)",
+     "Thanda paani 15-20 min, saaf dhakna",
+     "Barf ya toothpaste nahi"
+    ],
+    [
+     "Kata (saanp)",
+     "Ang ko hilaao mat, saaf patti, hospital",
+     "Chira lagana ya muh na lagana"
+    ],
+    [
+     "Nakseer/katna",
+     "Seedha dabao, 5-10 min, aage jhukao",
+     "Sir peechhe na jhukao"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. RICE aur khaas soorat haal",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Burn (jalan) - thanda paani, patti."
+   "text": "Khelte waqt kabhi ang mud jaata hai. Us waqt RICE kaam aata hai: Rest (aaram - ang na hilao), Ice (barf 15 minute ke liye, kapde me lapet kar), Compression (halki patti - sujan kam), Elevation (ang ko dil se upar rakho). Garam paani ya maalish pehle 48 ghante me bilkul nahi - sujan badh jaati hai.",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Snake bite - kata hua ang na hilaao, doctor ke paas."
+   "text": "Kuch khaas soorat haal me samay hi jaan hai: saans rukna, dil rukna, bahut khoon behna, aag se jalan aur saanp ka katna. Inmein ek minute bhi nahi bigaadna - turant 108/112 par call karo aur jagah khaali karo. Aur yaad rakho: kisi ki chot ka photo social media par daalna ya taaksi lagaana madad nahi hai; usse pehle madad pahunchao.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Khel ke maidan me ek dost giro aur uski taang mud gayi, turant sujan aane lagi. Tum kya karoge?",
+     ""
+    ],
+    [
+     "(1) Uska ang hilao mat - aaram karne do.",
+     ""
+    ],
+    [
+     "(2) Turant teacher/coach ko bulao aur 108 par call karo agar woh bahut dard me ho.",
+     ""
+    ],
+    [
+     "(3) Kapde me lapet kar barf/halka thanda 15 minute ke liye lagao.",
+     ""
+    ],
+    [
+     "(4) Halki patti (crepe bandage) se sujan par dabaao, lekin itni kas ke nahi ki khoon ruke.",
+     ""
+    ],
+    [
+     "(5) Taang ko takiyon par dil se upar rakho.",
+     ""
+    ],
+    [
+     "(6) 48 ghante me bilkul maalish aur garam paani nahi.",
+     ""
+    ],
+    [
+     "(7) Doctor ko dikhao - fracture hai ya nahi, yeh X-ray se hi pata chalta hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: Jale hue ang par barf, toothpaste ya tel lagana - yeh chot badha deta hai; sirf thanda paani. Doosri galti: saanp katne wale ko saans dilana ya kaat ke nikalna - zeher tez phailta hai; ang seedha aur shaant rakho. Teesri galti: bina prashikshan CPR karna."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: teen P - Preserve life, Prevent injury, Promote recovery. RICE - Rest, Ice, Compression, Elevation. Emergency number 108 (ambulance), 112 (sabhi aapadaayen), 102 (maaein aur shishu)."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "RICE ke chaar shabd likho.   (Uttar: Rest, Ice, Compression, Elevation.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "First aid ka pehla kadam kya hai?   (Uttar: Jagah surakshit karo, phir mareez ko dekho, phir madad bulao.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "First aid kit",
+   "text": "Apne ghar ya school ke liye 12 cheezon ki first aid kit banao - list likho aur ek dabba sajaao (patti, cotton, antiseptic, bandage, scissors, thermometer...).",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "First aid ke 3 P - Preserve life, Prevent injury, Promote recovery.",
+    "CPR ka basic idea.",
+    "Chot me RICE - Rest, Ice, Compression, Elevation.",
+    "Burn (jalan) - thanda paani, patti.",
+    "Snake bite - kata hua ang na hilaao, doctor ke paas."
+   ],
+   "deep": true
   },
   {
    "type": "table",
@@ -223,6 +373,45 @@
        "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
       }
      ]
+    },
+    {
+     "name": "Abhyas (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "First aid ke teen P likho.",
+       "a": "Preserve life, Prevent injury, Promote recovery."
+      },
+      {
+       "q": "CPR kab dete hain?",
+       "a": "Jab saans ruk jaaye aur dil dhadakna band ho - prashikshit vyakti ke saath."
+      },
+      {
+       "q": "RICE ka poora naam likho.",
+       "a": "Rest, Ice, Compression, Elevation."
+      },
+      {
+       "q": "Jale hue ang par pehla kaam kya hai?",
+       "a": "Thanda paani 15-20 minute, phir saaf kapde se dhak do."
+      },
+      {
+       "q": "Barf ko seedha chot par kyun nahi lagate?",
+       "a": "Ang jal jaata hai - kapde me lapet kar lagao, 15 minute tak."
+      },
+      {
+       "q": "Saanp katne par kya nahi karna chahiye?",
+       "a": "Kaata hua ang hilana, chira lagana, zeher muh se nikalna."
+      },
+      {
+       "q": "Emergency number likho.",
+       "a": "108 ambulance, 112 (sabhi), 102 (maaein aur shishu)."
+      },
+      {
+       "q": "Nakseer (nose bleeding) me kya karte hain?",
+       "a": "Aage jhuk kar naak ka naram hissa 5-10 minute dabao."
+      }
+     ],
+     "deep": true
     }
    ],
    "tag": "board-enriched"
@@ -233,5 +422,14 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
   }
- ]
+ ],
+ "deep_points": [
+  "First aid ke 3 P - Preserve life, Prevent injury, Promote recovery.",
+  "CPR ka basic idea.",
+  "Chot me RICE - Rest, Ice, Compression, Elevation.",
+  "Burn (jalan) - thanda paani, patti.",
+  "Snake bite - kata hua ang na hilaao, doctor ke paas."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

@@ -24,6 +24,248 @@
    "tag": "board-extra"
   },
   {
+   "type": "h2",
+   "text": "1. Science ka tareeka - sochne ka riyaz",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Secondary class me science sirf aur jaankari nahi, ek tarika hai sochne ka. Isi ko vaigyanik vidhi (scientific method) kehte hain: pehle dhyan se dekho (observation), phir sawaal banao, uska ek test ho sakne wala andaaza (hypothesis) likho, prayog karke data lo, data se nishkarsh nikalo - aur agar nishkarsh andaaze se ulat ho to andaaza badlo, sach ko nahi. Jaise school ke aangan ke paudhe khidki ke paas tez badhte dikhein: sawaal bana - \"kya roshni se vruddhi hoti hai?\", hypothesis bana - \"zyada roshni wale paudhe tez badhenge\", aur phir do samuh bana kar test kiya.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kadam",
+    "Matlab",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Nirikshan",
+     "Dhyan se dekhna aur likhna",
+     "Paudha khidki ke paas tez badha"
+    ],
+    [
+     "Prashna",
+     "Sawaal banana",
+     "Roshni se badhne me farak padta hai?"
+    ],
+    [
+     "Anumaan (hypothesis)",
+     "Test ho sakne wala andaaza",
+     "Roshni badhne se vruddhi tez hogi"
+    ],
+    [
+     "Prayog",
+     "Fair test karna",
+     "Do samuh - roshni aur chhaya"
+    ],
+    [
+     "Data aur vishleshan",
+     "Naap kar table banana",
+     "Har hafte unchai (cm) likhna"
+    ],
+    [
+     "Nishkarsh",
+     "Natija aur dobara jaanch",
+     "Roshni wale paudhe aage nikle"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Maap - SI units aur yantra",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Science me \"laga\" se kaam nahi chalta; maap (measurement) chahiye. Duniya bhar me SI (Systeme International) units use hote hain. Saat mool (base) rashiyan hain: lambai - metre (m), dar - kilogram (kg), samay - second (s), taapman - kelvin (K), vidyut dhara - ampere (A), padarth ki matra - mole (mol) aur jyoti teevrata - candela (cd). Badi-chhoti value ke liye upasarg (prefix) lagte hain: kilo (x1000), centi (1/100), milli (1/1000) aur micro (1/1000000). Chhote upasarg me naap ka dhyan rakho - 1 km = 1000 m, par 1 cm = 0.01 m.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Rashi",
+    "SI unit",
+    "Chinh",
+    "Yantra"
+   ],
+   "rows": [
+    [
+     "Lambai",
+     "metre",
+     "m",
+     "Scale, tape, measuring rod"
+    ],
+    [
+     "Dar (mass)",
+     "kilogram",
+     "kg",
+     "Beam balance"
+    ],
+    [
+     "Samay",
+     "second",
+     "s",
+     "Stopwatch, ghadi"
+    ],
+    [
+     "Taapman",
+     "kelvin",
+     "K",
+     "Thermometer"
+    ],
+    [
+     "Aayatan (volume)",
+     "cubic metre",
+     "m3",
+     "Measuring cylinder (mL)"
+    ],
+    [
+     "Tvaran",
+     "metre per second squared",
+     "m/s2",
+     "Speedometer + stopwatch"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Lab me suraksha, shuddhata aur vaigyanik soch",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Prayog-shala me sabse pehla niyam hai - suraksha. Apron aur (jahan kaha jaaye) goggles pehno, khule baal band karo, kuchh bhi chakh kar na dekho, tezab (acid) ko paani me daalo - paani ko tezab me kabhi nahi, kyunki garam heat uthti hai. Test tube ko munh se door rakh kar halka ghumao. Maap me do baatein yaad rakho: shuddhata (accuracy) matlab asli value ke paas hona, aur sthairya (precision) matlab baar-baar ek hi jaisa naap milna. Ek hi reading se natija nahi nikalte - kam se kam teen reading lo aur ausat (mean) nikalo. Yantra ki sabse chhoti value (least count) padhna seekho; scale ki least count 1 mm hoti hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Karo",
+    "Mat karo"
+   ],
+   "rows": [
+    [
+     "Teacher ki dekh-rekh me hi prayog karo",
+     "Akela naya prayog try karna"
+    ],
+    [
+     "Tezab ko paani me daalo (halka se)",
+     "Paani ko tezab me daalna"
+    ],
+    [
+     "Test tube ko munh se door ghumao",
+     "Chemistry ka munh apni taraf rakhna"
+    ],
+    [
+     "Kaanch ki cheez tuti ho to batao",
+     "Haath se chamakdar tuti kaanch uthana"
+    ],
+    [
+     "Kam se kam 3 reading lo, ausat likho",
+     "Ek reading se nishkarsh nikalna"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Ek chhoti patthar ka aayatan (volume) measuring cylinder se kaise naapoge?",
+     ""
+    ],
+    [
+     "(1) Measuring cylinder me 50 mL paani lo aur uski reading likho (shuruaati level);",
+     ""
+    ],
+    [
+     "(2) patthar ko dhaage me bandh kar dhire-dhire paani me utaaro taaki paani na chhehke;",
+     ""
+    ],
+    [
+     "(3) ab naya level padho (aakhir level);",
+     ""
+    ],
+    [
+     "(4) patthar ka aayatan = aakhir level - shuruaati level (jaise 62 mL - 50 mL = 12 mL);",
+     ""
+    ],
+    [
+     "(5) 1 mL = 1 cubic centimetre, isliye aayatan 12 cm3. Patthar paani ko nigalta nahi, isliye yahi sahi tarika hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: gaya-guzaar paani nikalna bhi nahi. Kabhi patthar ko cylinder me upar se phekna mat - paani chhehkar gir sakta hai aur reading galat aayegi. Aur agar padarth paani me ghul jaaye (jaise namak) to displacement method kaam nahi karega, wahan dikhne wala ghanatva (density) ya geometry se aayatan nikaalo."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: SI system 1960 me apnaya gaya; kilogram hi ek aisa mool unit hai jisme prefix (kilo) pehle se hai. Paryavaran ka pehla data 10 dino tak likho - vaigyanik banna shuruaat me thoda bore lagta hai, par sach numbers se hi milta hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "SI me lambai ki unit kaunsi hai?   (Uttar: Metre (m) - iski chhoti unit cm aur mm hai.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Scale ki least count kya hai?   (Uttar: 1 mm (0.1 cm) - ek chhote khaane ki value.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Meri maap",
+   "text": "Apni kitaab ki lambai, chaudai aur motai ek hi scale se teen baar naapo. Har baar value likho aur ausat nikalo. Ab uska aayatan (lambai x chaudai x motai) cm3 me nikaalo. Tumhari teen readings me kitna farak aaya - least count se zyada ya kam?",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Science ka matlab hai: dekhna (observation), poochhna (question), pariksha karna (experiment), aur sabit karna (evidence).",
+    "Hypothesis wo andaaza hai jise test kiya ja sakta hai; theory wo explanation hai jo kaee baar test ho chuki ho; law wo niyam jo hamesha sahi paaya gaya ho.",
+    "Mapan (measurement) ke liye SI units aur yantra zaroori hain - scale, balance, thermometer, stopwatch.",
+    "Vaigyanik vidhi (scientific method): nirikshan -> sawaal -> hypothesis -> experiment -> data -> nateeja -> dobara jaanch.",
+    "Safety first: lab me goggles, apron, aur teacher ki anumati se hi koi prayog karo.",
+    "Science ki teen shakhaayein yahan juri hain: physics (gati, bal, oorja), chemistry (padarth, mixture, atam), biology (cell, jeevan, vividhta).",
+    "Aage ke chapters me hum in teenon ko alag-alag aur saath me padhenge."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -44,18 +286,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Science ka matlab hai: dekhna (observation), poochhna (question), pariksha karna (experiment), aur sabit karna (evidence)."
-  },
-  {
-   "type": "p",
-   "text": "Hypothesis wo andaaza hai jise test kiya ja sakta hai; theory wo explanation hai jo kaee baar test ho chuki ho; law wo niyam jo hamesha sahi paaya gaya ho."
-  },
-  {
-   "type": "p",
-   "text": "Mapan (measurement) ke liye SI units aur yantra zaroori hain - scale, balance, thermometer, stopwatch."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -70,22 +300,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Vaigyanik vidhi (scientific method): nirikshan -> sawaal -> hypothesis -> experiment -> data -> nateeja -> dobara jaanch."
-  },
-  {
-   "type": "p",
-   "text": "Safety first: lab me goggles, apron, aur teacher ki anumati se hi koi prayog karo."
-  },
-  {
-   "type": "p",
-   "text": "Science ki teen shakhaayein yahan juri hain: physics (gati, bal, oorja), chemistry (padarth, mixture, atam), biology (cell, jeevan, vividhta)."
-  },
-  {
-   "type": "p",
-   "text": "Aage ke chapters me hum in teenon ko alag-alag aur saath me padhenge."
   },
   {
    "type": "h2",
@@ -322,6 +536,60 @@
        "a": "Do paudhe - din aur raat me CO2/O2 naapo (ya patta test), baaki conditions same rakho."
       }
      ]
+    },
+    {
+     "name": "Exercise (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Vaigyanik vidhi ke chhah kadam likho.",
+       "a": "Nirikshan, prashna, hypothesis, prayog, data-vishleshan, nishkarsh."
+      },
+      {
+       "q": "Hypothesis aur theory me farak likho.",
+       "a": "Hypothesis ek testable andaaza hai; theory kai test ke baad banki vaigyanik vyakhya hai."
+      },
+      {
+       "q": "SI ke saat mool units ke naam likho.",
+       "a": "Metre, kilogram, second, kelvin, ampere, mole, candela."
+      },
+      {
+       "q": "Precision aur accuracy me farak?",
+       "a": "Precision = baar-baar ek jaisa naap; accuracy = asli value ke paas hona."
+      },
+      {
+       "q": "Acid ko paani me kyun daalte hain, ulta kyun nahi?",
+       "a": "Acid-paani milne me garmi nikalti hai; acid ko paani me daalne se garmi fail jaati hai, ulta karne se chheh (splash) hota hai."
+      },
+      {
+       "q": "Scientific method me hypothesis galat nikle to?",
+       "a": "Andaaza badlo aur naya prayog banao - galat hypothesis bhi gyaan deta hai."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Least count ka matlab?",
+       "a": "Yantra ki sabse chhoti naapne yogya value - jaise scale ka 1 mm."
+      },
+      {
+       "q": "1 km kitne metre?",
+       "a": "1000 m."
+      },
+      {
+       "q": "Kisi theos (solid) ka ghanatva kaise nikaaloge?",
+       "a": "Dar ko aayatan se baanto - d = m / V."
+      },
+      {
+       "q": "Lab me kaanch ka saman kaise uthana chahiye?",
+       "a": "Broom aur dustpan se - kabhi haath se nahi."
+      }
+     ],
+     "deep": true
     }
    ],
    "tag": "board-enriched"
@@ -332,5 +600,16 @@
    "title": "Yaad rakho",
    "text": "Science ka tareeka: dekho - poochho - test karo - sabit karo."
   }
- ]
+ ],
+ "deep_points": [
+  "Science ka matlab hai: dekhna (observation), poochhna (question), pariksha karna (experiment), aur sabit karna (evidence).",
+  "Hypothesis wo andaaza hai jise test kiya ja sakta hai; theory wo explanation hai jo kaee baar test ho chuki ho; law wo niyam jo hamesha sahi paaya gaya ho.",
+  "Mapan (measurement) ke liye SI units aur yantra zaroori hain - scale, balance, thermometer, stopwatch.",
+  "Vaigyanik vidhi (scientific method): nirikshan -> sawaal -> hypothesis -> experiment -> data -> nateeja -> dobara jaanch.",
+  "Safety first: lab me goggles, apron, aur teacher ki anumati se hi koi prayog karo.",
+  "Science ki teen shakhaayein yahan juri hain: physics (gati, bal, oorja), chemistry (padarth, mixture, atam), biology (cell, jeevan, vividhta).",
+  "Aage ke chapters me hum in teenon ko alag-alag aur saath me padhenge."
+ ],
+ "deepened": true,
+ "deep_prefix": 2
 }

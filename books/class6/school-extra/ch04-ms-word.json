@@ -15,24 +15,226 @@
    "text": "Word Processing: MS Word (Computer / IT) - padho, samjho, karo."
   },
   {
-   "type": "p",
-   "text": "Word me patra, project aur report likhte hain."
+   "type": "h2",
+   "text": "1. Word processing kya hai?",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Font, size, colour se likhai sundar banate hain."
+   "text": "Word processing ka matlab hai computer par likhna, sudharna aur sundar banana. MS Word ek application software hai jisme hum letter, story, notice, project report aur poster banaa sakte hain. Ye typewriter ka aadhunik roop hai - galti ho to mita do, line aage-peeche kar do, rang aur size badal do.",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Bold, Italic, Underline se akshar ubharte hain."
+   "text": "MS Word kholne par ek khali page (document) dikhta hai. Us par cursor (chamakti lakeer) hoti hai; wahin se likhna shuru karte hain. File ka naam dena \"Save\" karna kehlata hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kaam",
+    "Shortcut",
+    "Kaam kaise hota hai"
+   ],
+   "rows": [
+    [
+     "Naya document",
+     "Ctrl+N",
+     "khali page kholna"
+    ],
+    [
+     "Save",
+     "Ctrl+S",
+     "file ka naam dekar bachana"
+    ],
+    [
+     "Cut",
+     "Ctrl+X",
+     "text hata kar kahin aur chipkana"
+    ],
+    [
+     "Copy",
+     "Ctrl+C",
+     "mater ki copy banana"
+    ],
+    [
+     "Paste",
+     "Ctrl+V",
+     "copy ki hui cheez chipkana"
+    ],
+    [
+     "Undo",
+     "Ctrl+Z",
+     "galti wapas - undo"
+    ],
+    [
+     "Bold/Italic",
+     "Ctrl+B / Ctrl+I",
+     "moti / tirchhi likhna"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Formatting - text ko sundar banana",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Bullets, numbering aur table se sundar layout."
+   "text": "Font aur size badalna, bold-italic-underline lagana, rang dena, alignment (left, center, right, justify) karna - in sab ko formatting kehte hain. Word me \"Home\" tab par ye saare option milte hain. Heading bade akshron me, paragraph chhote akshron me - isse document padhne me aasan lagta hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Formatting",
+    "Kaam",
+    "Kahan"
+   ],
+   "rows": [
+    [
+     "Font aur Size",
+     "akshar ka roop aur bada-chhota",
+     "Home tab"
+    ],
+    [
+     "Bold/Italic/Underline",
+     "zaroori baat ujagar karna",
+     "Home tab"
+    ],
+    [
+     "Alignment",
+     "line ko left/center/right set karna",
+     "Home tab"
+    ],
+    [
+     "Bullets/Numbering",
+     "list banana",
+     "Home tab"
+    ],
+    [
+     "Insert Picture/Table",
+     "photo aur table jodna",
+     "Insert tab"
+    ],
+    [
+     "Print/Preview",
+     "kaagaz par chhapna - pehle dekho",
+     "File > Print"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Document sambhalna",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Spell check se galti sudharti hai - F7."
+   "text": "Kaam khatam hone par file ko naam dekar save karo (jaise \"mera-project.docx\" / .docx word file ka aam type hai). Ctrl+P se print kar sakte ho. Galat kuch ho jaye to Ctrl+Z se undo, aur Ctrl+Y se redo kar sakte ho.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Bade document ke liye spelling check (Review tab > Spelling) chalana chahiye. Word galat shabd ke neeche laal lakeer dikhata hai. Isse report theek aur saaf dikhti hai.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Notice banana hai jo center me heading aur neeche left-aligned points ke saath ho - steps likho.",
+     ""
+    ],
+    [
+     "(1) Ctrl+N se naya document kholo.",
+     ""
+    ],
+    [
+     "(2) Heading likho, select karo, Ctrl+B (bold) aur center alignment lagao.",
+     ""
+    ],
+    [
+     "(3) Agli line me date aur neeche heading likho.",
+     ""
+    ],
+    [
+     "(4) Points type karo aur unhe select kar kar bullet lagao.",
+     ""
+    ],
+    [
+     "(5) Sabko check kar kar Ctrl+S se save karo.",
+     ""
+    ],
+    [
+     "(6) Ctrl+P se print preview dekho.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: kaam khatam hone par sirf band kar dena - save na karna. Aur ek galti: poora text select karke formatting lagana, jisse sirf ek line moti karni thi. Isliye pehle text select karo, phir formatting."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: MS Word ki file ka extension .docx hota hai. Bahut purani file .doc me hoti thi. Extension se pata chalta hai file kaunse program ki hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "MS Word kya hai?   (Uttar: Ek word processing (application) software - likhne aur document banane ke liye.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Undo ka shortcut kya hai?   (Uttar: Ctrl+Z.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Mera pehla document",
+   "text": "MS Word kholo aur ek \"Safai Abhiyan\" notice banao: heading bold aur center me, 3-4 points bullet me, neeche apna naam aur class. Save karke print preview dekho.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Word me patra, project aur report likhte hain.",
+    "Font, size, colour se likhai sundar banate hain.",
+    "Bold, Italic, Underline se akshar ubharte hain.",
+    "Bullets, numbering aur table se sundar layout.",
+    "Spell check se galti sudharti hai - F7."
+   ],
+   "deep": true
   },
   {
    "type": "table",
@@ -156,6 +358,68 @@
        "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
       }
      ]
+    },
+    {
+     "name": "Aage ke prashn (jawab ke saath)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Word processing ka matlab kya hai?",
+       "a": "Computer par likhna, sudharna aur document ko sundar banana."
+      },
+      {
+       "q": "Save aur Save As me farak likho.",
+       "a": "Save usi jagah bachata hai; Save As naye naam/jagah se copy banata hai."
+      },
+      {
+       "q": "Bold, Italic aur Underline ka kaam likho.",
+       "a": "Bold moti, italic tirchhi, underline ke neeche line - zaroori baat ujagar karne ke liye."
+      },
+      {
+       "q": "Alignment ke chaar prakar likho.",
+       "a": "Left, center, right aur justify."
+      },
+      {
+       "q": "Word me photo kaise daalte hain?",
+       "a": "Insert tab > Pictures se."
+      },
+      {
+       "q": "Document ka extension kya hota hai?",
+       "a": ".docx (naya Word format)."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas: shortcut yaad karo",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Copy ka shortcut?",
+       "a": "Ctrl+C."
+      },
+      {
+       "q": "Paste ka shortcut?",
+       "a": "Ctrl+V."
+      },
+      {
+       "q": "Naya document kholne ka shortcut?",
+       "a": "Ctrl+N."
+      },
+      {
+       "q": "Print ka shortcut?",
+       "a": "Ctrl+P."
+      },
+      {
+       "q": "Cut aur Copy me farak likho.",
+       "a": "Cut me text hata jaata hai, Copy me original wahin rehta hai."
+      },
+      {
+       "q": "Ek line likho: spelling check ka fayda?",
+       "a": "Galat spelling pakad kar document saaf aur theek banata hai."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -165,5 +429,14 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
   }
- ]
+ ],
+ "deep_points": [
+  "Word me patra, project aur report likhte hain.",
+  "Font, size, colour se likhai sundar banate hain.",
+  "Bold, Italic, Underline se akshar ubharte hain.",
+  "Bullets, numbering aur table se sundar layout.",
+  "Spell check se galti sudharti hai - F7."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

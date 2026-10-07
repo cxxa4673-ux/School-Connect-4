@@ -15,24 +15,186 @@
    "text": "Physical Fitness and Sports Skills (Health & PE) - padho, samjho, karo."
   },
   {
-   "type": "p",
-   "text": "Fitness ke 5 component - shakti, gati, lachilapan, sahan-shakti, santulan."
+   "type": "h2",
+   "text": "1. Sharirik swasthya aur fitness",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Warm-up se chot se bachav."
+   "text": "Fitness ka matlab hai - sharir mein itni shakti aur sthairya ho ki din-bhar ka kaam aasani se ho aur thakan na lage. Fitness ke chaar hisse hote hain: (1) shaardi taakat (strength), (2) sahanshakti (endurance), (3) loch (flexibility) aur (4) santulan-taal (balance-coordination). Achhi fitness se padhai me dhyan lagta hai, neend achhi aati hai aur bimaari door rehti hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Fitness ka hissa",
+    "Matlab",
+    "Kaise badhaye"
+   ],
+   "rows": [
+    [
+     "Taakat (strength)",
+     "Muscles ka bal",
+     "Push-up, squats, rope-skipping"
+    ],
+    [
+     "Sahanshakti",
+     "Der tak kaam kar paana",
+     "Daud, cycle, lambi walk"
+    ],
+    [
+     "Loch (flexibility)",
+     "Sharir ka mudna",
+     "Stretching, yoga"
+    ],
+    [
+     "Santulan-taal",
+     "Balan aur timing",
+     "Gymnastics, dance, sports"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Vyayam ke niyam - warm-up aur cool-down",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Drill aur vyayam roz karo."
+   "text": "Khelne se pehle 5-10 minute ka warm-up zaroori hai - halka daud, jogging-in-place, haath ghumaana, ankle rotate karna. Isse muscles garam hote hain aur chot lagne ka khatra kam hota hai. Khelne ke baad cool-down - dhima chalkar saans shaant karna aur stretching. Cool-down ke bina addh (sudden stop) se chakkar aate hain aur kal muscle dard hota hai. Sahi tarika: kam khane ke baad na khelna, paani peete rehna, aur apni shakti ke hisaab se hi mehnat badhana.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Samay",
+    "Kya karein"
+   ],
+   "rows": [
+    [
+     "Khel se pehle",
+     "Warm-up - jog, haath-panv ghumaana (5-10 min)"
+    ],
+    [
+     "Khel ke dauran",
+     "Paani thoda-thoda - ruk-ruk kar"
+    ],
+    [
+     "Khel ke baad",
+     "Cool-down - dhima chalna, stretching"
+    ],
+    [
+     "Raat",
+     "Achhi neend - 7-8 ghante"
+    ],
+    [
+     "Har din",
+     "Kam se kam 60 minute khel-khood"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Sports skills aur team bhavna",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Skill - daura, kood, phenk aur pakad."
+   "text": "Sports skill ka matlab hai - khel ki khaas kaabiliyat: cricket me batting-bowling, football me dribbling-passing, kabaddi me saans rok kar dhaav, kho-kho me tez bhaag aur palti. Skill ke saath team bhavna zaroori hai - saathi ko pass dena, uski galti par himmat badhana, referee ka adar karna. Haar-jeet khel ka hissa hai; sikhna aur imandaari sabse bada inaam hai.",
+   "deep": true
   },
   {
-   "type": "p",
-   "text": "Khel ka mahatva - team spirit aur anushasan."
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Khel se pehle warm-up kyun karte hain? Chaar baat likho.",
+     ""
+    ],
+    [
+     "(1) Muscles garam ho jaate hain aur lachile ban jaate hain.",
+     ""
+    ],
+    [
+     "(2) Chot lagna (moch, khinchav) kam hota hai.",
+     ""
+    ],
+    [
+     "(3) Dil ki dhadkan aur saans khel ke liye taiyaar ho jaate hain.",
+     ""
+    ],
+    [
+     "(4) Dhyan aur reflex tez hote hain - khel achha lagta hai.",
+     ""
+    ],
+    [
+     "(5) Aakhir me likho: warm-up sirf 5-10 minute ka hai, par risk bahut kam kar deta hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: khelne se pehle khoob bhaari khana kha lena ya bilkul paani na peena. Kam se kam 2 ghante ka antar rakho aur beech-beech me paani piyo - warna pet dard aur chakkar."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: \"60 minute roz khelein\" - WHO ki salah hai ki bachche har din itni sharirik harkat karein. Iska aadha hissa khel me, aadha daud-cyling-yoga me nikal jaata hai. Mobile ki screen time ke badle khel ka time badhao - dono kaam hote hain."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Fitness ke chaar hisse likho.   (Uttar: Strength, endurance, flexibility, balance-coordination.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Cool-down kyun karte hain?   (Uttar: Saans-dhadkan shaant karne aur muscle dard se bachne ke liye.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Mera 10-minute fitness plan",
+   "text": "Apne liye 10 minute ka plan banao - 3 min warm-up, 5 min kaam (squats/skipping), 2 min stretching. Ek hafta roz karo aur likho: pehle din aur saatve din me kya farak laga.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Fitness ke 5 component - shakti, gati, lachilapan, sahan-shakti, santulan.",
+    "Warm-up se chot se bachav.",
+    "Drill aur vyayam roz karo.",
+    "Skill - daura, kood, phenk aur pakad.",
+    "Khel ka mahatva - team spirit aur anushasan."
+   ],
+   "deep": true
   },
   {
    "type": "table",
@@ -152,6 +314,68 @@
        "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
       }
      ]
+    },
+    {
+     "name": "Exercise (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Strength aur endurance me antar likho.",
+       "a": "Strength - muscle ka bal; endurance - der tak kaam kar paana."
+      },
+      {
+       "q": "Warm-up me kya-kya karte hain?",
+       "a": "Halka daud/jogging, haath-panv ghumaana, ankle-rotate."
+      },
+      {
+       "q": "Flexibility badhane ka ek tarika?",
+       "a": "Roz stretching aur yoga."
+      },
+      {
+       "q": "Khel ke dauran paani kyun peena chahiye?",
+       "a": "Pasina se paani kam hota hai - thakan aur chakkar se bachne ke liye."
+      },
+      {
+       "q": "Sports skill ka do udaharan likho.",
+       "a": "Cricket me batting-bowling; football me passing-dribbling."
+      },
+      {
+       "q": "Team bhavna ka ek udaharan?",
+       "a": "Saathi ko pass dena aur galti par himmat badhana."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Roz kitni harkat chahiye?",
+       "a": "Kam se kam 60 minute - WHO ki salah."
+      },
+      {
+       "q": "Khel ke baad turant rukna kyun bura?",
+       "a": "Dhadkan-saans sabit nahi hoti - chakkar aa sakte hain."
+      },
+      {
+       "q": "Ek aisa khel jo santulan sikhaaye?",
+       "a": "Gymnastics, cycle, surya namaskar."
+      },
+      {
+       "q": "Bhaari khane ke baad khelne se kya hota?",
+       "a": "Pet dard, ulti, cramp ka khatra."
+      },
+      {
+       "q": "Imandaari ka ek udaharan khel se.",
+       "a": "Referee ka faisla maan lena - cheating na karna."
+      },
+      {
+       "q": "Ek line: fitness aur padhai ka rishta?",
+       "a": "Swasth sharir me hi dhyan tikta hai - fitness padhai me madad karta hai."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -161,5 +385,14 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
   }
- ]
+ ],
+ "deep_points": [
+  "Fitness ke 5 component - shakti, gati, lachilapan, sahan-shakti, santulan.",
+  "Warm-up se chot se bachav.",
+  "Drill aur vyayam roz karo.",
+  "Skill - daura, kood, phenk aur pakad.",
+  "Khel ka mahatva - team spirit aur anushasan."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

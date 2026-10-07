@@ -35,8 +35,231 @@
    "text": "Data ko jama karo, table banao, grap se sach dikhao!"
   },
   {
+   "type": "h2",
+   "text": "1. Aankde (data) kya hote hain?",
+   "deep": true
+  },
+  {
    "type": "p",
-   "text": "Data matlab jama ki hui jaankari - jaise class ke bachchon ki height, pasandida khel, mausam."
+   "text": "Jab hum kisi baat ke baare me jaankari ikattha karte hain, to us jaankari ko aankde (data) kehte hain. Jaise class ke bachchon ki pasand ke phal, mahine ki baarish, ya roz ka taapman. Aankde ikattha karne ka pehla kadam hota hai ek saaf sawaal - \"tumhe kaunsa phal pasand hai?\" - aur phir har bachche se poochhna.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Aankde ikattha karne ke liye hum talika (table) aur tally-chinh (tally marks) banate hain. Har jawab ke liye ek chhoti khadi rekha lagate hain, aur paanchvi rekha tirchhi (cross) hoti hai - isse paanch- paanch ki ginti aasan ho jaati hai. Jaise chaar jawab = |||| aur paanch = |||| (tirchhi rekha ke saath).",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Phal",
+    "Tally chinh",
+    "Kitne bachche"
+   ],
+   "rows": [
+    [
+     "Aam",
+     "|||",
+     "3"
+    ],
+    [
+     "Kela",
+     "||||",
+     "4"
+    ],
+    [
+     "Seb",
+     "|||| |",
+     "6"
+    ],
+    [
+     "Santara",
+     "||",
+     "2"
+    ],
+    [
+     "Kul",
+     "-",
+     "15"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Chitr aalekh (pictograph)",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Pictograph me aankde ko chhote chitr se dikhate hain. Sabse zaroori baat hoti hai \"scale\" - jaise ek kela = 2 bachche. Agar kela ke aage 3 kele ke chitr hain to matlab 3 x 2 = 6 bachchon ne kela chuna. Scale ka na likhna sabse badi galti hai - bina scale ke chitr ka matlab nahi pata chalta.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Pictograph padhne ke niyam: (1) poore chitr ginte hain, (2) aadha chitr = scale ka aadha, (3) scale hamesha likha ho, aur (4) har chitr ka matlab same ho.",
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Daand aalekh (bar graph)",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Bar graph me har aankde ke liye ek daand (bar) banate hain. Do aksh (axes) hote hain: kshetij (horizontal) me naam aur lambavat (vertical) me sankhya. Zaroori baatein: (1) saare daand ki chaudai same ho, (2) daandon ke beech barabar jagah ho, (3) akshon par scale likha ho, (4) har daand ke upar uski sankhya likhna achhi aadat hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Din",
+    "Baarish (mm)",
+    "Daand ki oonchai (matlab)"
+   ],
+   "rows": [
+    [
+     "Somvar",
+     "10",
+     "1 cm"
+    ],
+    [
+     "Mangalvar",
+     "30",
+     "3 cm"
+    ],
+    [
+     "Budhvar",
+     "20",
+     "2 cm"
+    ],
+    [
+     "Guruvar",
+     "40",
+     "4 cm"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Ek bar graph me 1 unit = 5 bachche ka scale hai. Kela wala daand 4 unit ooncha hai. Kitne bachchon ne kela chuna?",
+     ""
+    ],
+    [
+     "(1) Scale: 1 unit = 5 bachche.",
+     ""
+    ],
+    [
+     "(2) Daand 4 unit = 4 x 5 = 20 bachche.",
+     ""
+    ],
+    [
+     "(3) Tabhi tulna kar sakte ho: agar aam ka daand 3 unit hai to 15 bachche.",
+     ""
+    ],
+    [
+     "(4) Kela, aam se 1 unit - matlab 5 bachche - zyada pasand hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Sankhyatmak prashn",
+   "lines": [
+    [
+     "Bar graph padhne ke liye 4 baatein likho jo zaroor check karni chahiye.",
+     ""
+    ],
+    [
+     "(1) Dono aksh (axes) par kya likha hai - naam aur sankhya.",
+     ""
+    ],
+    [
+     "(2) Scale kitna hai (1 unit = kitna).",
+     ""
+    ],
+    [
+     "(3) Daand ki oonchai kis sankhya tak jaati hai.",
+     ""
+    ],
+    [
+     "(4) Sabse chhota aur sabse bada daand kaun hai - isse tulna saaf ho jaati hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "4. Aankde se jawaab nikalo",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Aankde ikattha karne ke baad unse sawaalon ke jawaab dhoondhne hote hain: sabse zyada kya pasand hai? sabse kam kya? kitne bachchon ne jawab diya? kitne bachchon ne aisa jawab diya jo list me nahi tha? In sab ke jawaab table ya graph se seedha nikalte hain - andaza nahi lagana padta.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Kabhi-kabhi hum do cheezein tulna karte hain, jaise ladke aur ladkiyon ki pasand. Iske liye do daandon wala bar graph kaam aata hai - ek hi sawaal ke do jawab saath-saath dikhte hain aur tulna ek nazar me ho jaati hai.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Aankde ka natija sirf usi sawaal ke liye hota hai jo poochha gaya tha. \"Class ke 20 bachchon me se 12 ko aam pasand hai\" ka matlab ye nahi ki poore school me bhi wahi hissa aise hi hoga - isliye kabhi apne natije ko badha-chadha kar mat likho."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Achhe table ki pehchaan: upar heading hoti hai, aakhir me kul (total) likha hota hai, aur har aankda apni jagah par hota hai - koi khali khana nahi chhodna."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Tally me paanchvi rekha tirchhi kyun lagate hain?   (Uttar: Kyunki paanch ki ginti ek nazar me pata chal jaati hai aur badi ginti aasan ho jaati hai.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Class ka survey",
+   "text": "Apni class ke 20 bachchon se poochho: \"tumhe kaunsa khel pasand hai - cricket, futbol, kabaddi, khokho?\" Tally table banao, phir bar graph banao. Ant me likho: kaunsa khel sabse zyada pasand hai aur kitne bachchon ne jawab diya.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Data matlab jama ki hui jaankari - jaise class ke bachchon ki height, pasandida khel, mausam.",
+    "Tally marks se ginti aasan hoti hai: 4 lakeerein aur 5th tirchi (iiii/).",
+    "Data ko dikhane ke tarike: table, pictograph (chitra se), bar graph, line graph.",
+    "Bar graph me har bar ki unchai sankhya batati hai."
+   ],
+   "deep": true
   },
   {
    "type": "qbox",
@@ -53,18 +276,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Tally marks se ginti aasan hoti hai: 4 lakeerein aur 5th tirchi (iiii/)."
-  },
-  {
-   "type": "p",
-   "text": "Data ko dikhane ke tarike: table, pictograph (chitra se), bar graph, line graph."
-  },
-  {
-   "type": "p",
-   "text": "Bar graph me har bar ki unchai sankhya batati hai."
   },
   {
    "type": "table",
@@ -186,6 +397,64 @@
        "a": "Apne shabdon me likho: Data matlab jama ki hui jaankari - jaise class ke bachchon ki height, pasandida khel, mausam. Tally marks se ginti aasan hoti hai: 4 lakeerein aur 5th tirchi (iiii/)."
       }
      ]
+    },
+    {
+     "name": "Aage ke prashn (jawab ke saath)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Data (aankde) kya hote hain?",
+       "a": "Kisi sawaal ke jawabon me ikattha ki gayi jaankari - jaise class ke bachchon ki pasand."
+      },
+      {
+       "q": "Pictograph me scale kyun likhna zaroori hai?",
+       "a": "Kyunki bina scale ke pata nahi chalta ki ek chitr kitne logon ko dikhaata hai."
+      },
+      {
+       "q": "Bar graph ke do aksh ke naam likho.",
+       "a": "Kshetij (horizontal) - naam, aur lambavat (vertical) - sankhya."
+      },
+      {
+       "q": "Agar 1 unit = 10 bachche aur daand 7 unit ka hai, to kitne bachche?",
+       "a": "7 x 10 = 70 bachche."
+      },
+      {
+       "q": "Bar graph me daand ki chaudai alag-alag ho to kya dikkat hogi?",
+       "a": "Tulna galat lagne lagegi - bada daand zyada dikhega chahe sankhya kam ho."
+      },
+      {
+       "q": "Table me \"kul\" (total) kyun likhte hain?",
+       "a": "Taaki poora hisaab ek jagah dikhe aur ginti check ho sake."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas: aankde se jawaab",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Aankde me sabse zyada aur sabse kam wala hissa kaise dhoondhenge?",
+       "a": "Table me sabse badi aur sabse chhoti sankhya dekh kar."
+      },
+      {
+       "q": "Pictograph me aadha chitr ka kya matlab hai?",
+       "a": "Scale ka aadha - jaise 1 chitr = 4 to aadha = 2."
+      },
+      {
+       "q": "Bar graph me kis aksh par sankhya likhte hain?",
+       "a": "Lambavat (vertical) aksh par."
+      },
+      {
+       "q": "Kya aankde se galti pakdi ja sakti hai?",
+       "a": "Haan - jaise total 15 likha ho par jod 16 bane, to turant galti pata chal jaati hai."
+      },
+      {
+       "q": "Do sawaal likho jo tum apni class se poochh kar graph bana sakte ho.",
+       "a": "Udaharan: pasandida ritu (season), aur school aane ka sadhan (paidal/cycle/bus)."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -195,5 +464,13 @@
    "title": "Yaad rakho",
    "text": "Data bolta hai - graph se sach turant dikh jaata hai."
   }
- ]
+ ],
+ "deep_points": [
+  "Data matlab jama ki hui jaankari - jaise class ke bachchon ki height, pasandida khel, mausam.",
+  "Tally marks se ginti aasan hoti hai: 4 lakeerein aur 5th tirchi (iiii/).",
+  "Data ko dikhane ke tarike: table, pictograph (chitra se), bar graph, line graph.",
+  "Bar graph me har bar ki unchai sankhya batati hai."
+ ],
+ "deepened": true,
+ "deep_prefix": 2
 }

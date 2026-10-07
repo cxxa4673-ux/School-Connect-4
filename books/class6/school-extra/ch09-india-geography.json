@@ -15,24 +15,192 @@
    "text": "India: Physical and Political Divisions (GK) - padho, samjho, karo."
   },
   {
-   "type": "p",
-   "text": "Bharat uttar me Himalaya, dakshin me samudra se ghira hai."
+   "type": "h2",
+   "text": "1. Bharat ka bhoogolik (physical) bantwar",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "6 pramukh bhaugolik vibhajan - pahad, maidan, plateau, registan, tat, dweep."
+   "text": "Bharat ka dhaancha teen bade bhaagon me baanta jaata hai: uttar me pahad (Himalaya), beech me maidan (Ganga-Sindhu ke maidan) aur dakshin me pathar (Deccan ka plateau). Isi tarah pashchim me registan (Thar) aur dono taraf samudra hain.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Bhaag",
+    "Kahan",
+    "Khaas baat"
+   ],
+   "rows": [
+    [
+     "Himalaya (pahad)",
+     "uttar me",
+     "sabse ooncha, barf, nadiyon ka janm"
+    ],
+    [
+     "Maidan (plain)",
+     "uttar-beech me",
+     "upjaau zameen - kheti, ghani aabadi"
+    ],
+    [
+     "Deccan (plateau)",
+     "dakshin me",
+     "patthar, kaali mitti, kheti-khanan"
+    ],
+    [
+     "Registan (Thar)",
+     "pashchim me",
+     "ret, oont, kam baarish"
+    ],
+    [
+     "SamudrataT",
+     "purva-dakshin-pashchim",
+     "bandargah, machhli, namak"
+    ]
+   ],
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Bharat me 28 rajya aur 8 UT."
+   "text": "Himalaya barf se dhaka hai; wahin se Ganga, Yamuna, Brahmaputra jaise saal-bhar chalne wali nadiyan nikalta hain. Deccan ke plateau me loha-koyla jaise khaniz milte hain, aur wahan ki kaali mitti kapas ke liye mashhoor hai.",
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Rajnitik bantwar - rajya aur rajdhani",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Nadiyan - Ganga, Yamuna, Godavari, Kaveri."
+   "text": "Rajnitik bantwar ka matlab hai desh ka rajyon, kendrashasit pradeshon aur rajdhani me baantna. Bharat me 28 rajya aur 8 kendrashasit pradesh hain. Delhi rashtriya rajdhani hai. Har rajya ka apna mukhya mantri, vidhan sabha aur rajdhani hoti hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kshetra",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Rajya",
+     "Rajasthan, Kerala, Assam, Bihar, Uttar Pradesh"
+    ],
+    [
+     "Kendrashasit pradesh",
+     "Delhi, Ladakh, Puducherry, Chandigarh"
+    ],
+    [
+     "Rajdhani",
+     "nayi Dilli (Delhi) - rashtriya rajdhani"
+    ],
+    [
+     "Sabse bada rajya (kshetra)",
+     "Rajasthan"
+    ],
+    [
+     "Sabse chhota rajya (kshetra)",
+     "Goa (abhijit - Sikkim/GOA jaise batate hain)"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Seemaayein aur padosi",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Mausam (monsoon) kheti ka aadhar hai."
+   "text": "Bharat ki seema 7 padosi deshon se milti hai: Pakistan, Afghanistan, China, Nepal, Bhutan, Bangladesh aur Myanmar. Samundri padosi Sri Lanka aur Maldives hain. Uttar me Himalaya ek qudrati deewar jaisa hai; dakshin me Hindu Mahasagar.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Bharat ka bhoogolik bantwar likho aur har bhaag ka ek fayda batao.",
+     ""
+    ],
+    [
+     "(1) Utttar me Himalaya: barf se nadiyan, mausam sanyantrit aur suraksha.",
+     ""
+    ],
+    [
+     "(2) Beech ke maidan: upjaau zameen - kheti aur badi aabadi.",
+     ""
+    ],
+    [
+     "(3) Dakshin ka Deccan: khaniz aur mitti; aur samundri seema se vyapar.",
+     ""
+    ],
+    [
+     "(4) Ant me likho: teen bhaag milkar Bharat ko vibhinnta - hara, pahadi aur samundri - dete hain.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: rajya (state) aur kendrashasit pradesh (union territory) ko ek samajhna. UTs ka prabandh kendra seedha karta hai - jaise Delhi, Ladakh, Puducherry - par unke paas apni vidhan sabha bhi ho sakti hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: Bharat ka kshetrafal lgbhag 32.8 lakh varg km hai - duniya ka saatva sabse bada desh. Tropic of Cancer (23.5 degree uttar) Bharat ke beech se guzarti hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Bharat me kitne rajya hain?   (Uttar: 28 rajya.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Bharat ki rajdhani kahan hai?   (Uttar: Nayi Dilli (Delhi).)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Bharat ka naksha",
+   "text": "Bharat ka outline naksha lo aur usme Rang - Himalaya ko bhura, maidan ko hara, Deccan ko peela, Thar ko peela, samudra ko neela. 5 rajya aur 3 padosi desh bhi likho.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Bharat uttar me Himalaya, dakshin me samudra se ghira hai.",
+    "6 pramukh bhaugolik vibhajan - pahad, maidan, plateau, registan, tat, dweep.",
+    "Bharat me 28 rajya aur 8 UT.",
+    "Nadiyan - Ganga, Yamuna, Godavari, Kaveri.",
+    "Mausam (monsoon) kheti ka aadhar hai."
+   ],
+   "deep": true
   },
   {
    "type": "table",
@@ -152,6 +320,68 @@
        "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
       }
      ]
+    },
+    {
+     "name": "Aage ke prashn (jawab ke saath)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Bharat ke teen bhoogolik bhaag likho.",
+       "a": "Himalaya (pahad), maidan aur Deccan ka plateau."
+      },
+      {
+       "q": "Rajnitik bantwar kise kehte hain?",
+       "a": "Desh ka rajyon, kendrashasit pradeshon aur rajdhani me baantna."
+      },
+      {
+       "q": "Bharat ke padosi desh kitne hain?",
+       "a": "Saat - Pakistan, Afghanistan, China, Nepal, Bhutan, Bangladesh, Myanmar (aur samundri: Sri Lanka, Maldives)."
+      },
+      {
+       "q": "Sabse bada rajya (kshetra) kaunsa hai?",
+       "a": "Rajasthan."
+      },
+      {
+       "q": "Kendrashasit pradesh kise kehte hain?",
+       "a": "Wo kshetra jo seedha kendra sarkaar chalati hai - jaise Delhi, Ladakh."
+      },
+      {
+       "q": "Deccan ka plateau kya deta hai?",
+       "a": "Khaniz (loha, koyla) aur kaali mitti wali kheti."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas: naksha par dhoondho",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ganga ka janm kahan se hota hai?",
+       "a": "Himalaya (Gangotri) se."
+      },
+      {
+       "q": "Thar registan kis rajya me hai?",
+       "a": "Rajasthan (pashchim)."
+      },
+      {
+       "q": "Sabse lamba samudrataT wala rajya?",
+       "a": "Gujarat (lgbhag 1600 km)."
+      },
+      {
+       "q": "Konkan aur Coromandel kis taraf hain?",
+       "a": "Konkan - pashchim (Maharashtra-Goa), Coromandel - purva (Tamil Nadu)."
+      },
+      {
+       "q": "Ek line likho: Bharat ke bhoogol ka fayda?",
+       "a": "Pahad, maidan, plateau aur samundri seema milkar har tarah ki kheti aur vyapar dete hain."
+      },
+      {
+       "q": "Bharat ki sabse badi nadi kaunsi hai?",
+       "a": "Ganga (saal bhar chalti hai, Brahmaputra bhi bada)."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -161,5 +391,14 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
   }
- ]
+ ],
+ "deep_points": [
+  "Bharat uttar me Himalaya, dakshin me samudra se ghira hai.",
+  "6 pramukh bhaugolik vibhajan - pahad, maidan, plateau, registan, tat, dweep.",
+  "Bharat me 28 rajya aur 8 UT.",
+  "Nadiyan - Ganga, Yamuna, Godavari, Kaveri.",
+  "Mausam (monsoon) kheti ka aadhar hai."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

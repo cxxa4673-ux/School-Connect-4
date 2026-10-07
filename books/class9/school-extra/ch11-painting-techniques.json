@@ -15,24 +15,171 @@
    "text": "Art: Painting Techniques (Art Education) - padho, samjho, karo."
   },
   {
-   "type": "p",
-   "text": "Wash technique - halka rang ka patal."
+   "type": "h2",
+   "text": "1. Rangon ki bhasha - teen buniyaadi tarike",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Dry brush - khurakdar (textured) prabhav."
+   "text": "Painting me rang kaise chadhaana hai - yeh technique tay karti hai. Wash ek halka paani wala patal hai; isse aakash aur door ki cheezein saaf dikhti hain. Dry brush me brush ki nok par rang ka thoda rang chadhaate hain, jisse khurakdar (textured) prabhav aata hai - jaise purani deewar ya ped ki chhaal. Sgraffito me upar ka rang sookhne ke baad nok se kurak kar neeche ka rang dikhate hain - jaise lakdi ya patthar ka naqsha.",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Sgraffito - upar ki part kurak kar neeche ka rang dikhana."
+   "text": "Inke saath layering hoti hai: ek rang sookhne par doosra uske upar. Layering se rang gahra aur asli lagta hai. Sabse zaroori niyam: patli se moti taraf - pehle halke rang, phir gehre. Ek halka rang upar se neeche ki or (gradient) chalaya jaaye to aakash aur paani ki gehraai apne aap ban jaati hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Technique",
+    "Kaise karte hain",
+    "Prabhav",
+    "Kahan use"
+   ],
+   "rows": [
+    [
+     "Wash",
+     "Brush bhigo kar halka rang",
+     "Saaf, paani wala",
+     "Aakash, samundar, dhoop"
+    ],
+    [
+     "Dry brush",
+     "Sookha brush, kam rang",
+     "Khurakdar/khas-khas",
+     "Ped, deewar, mitti"
+    ],
+    [
+     "Sgraffito",
+     "Upar ki part kurakna",
+     "neeche ka rang ubharta",
+     "Mitti ke bartan, patthar"
+    ],
+    [
+     "Layering",
+     "Ek par ek rang",
+     "Gahra aur jaan chhaant",
+     "kapde, phal"
+    ],
+    [
+     "Splatter",
+     "Brush se chheente",
+     "Bikhri boondein",
+     "Ghaas, ret, bhaav"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Sanyojan aur rang-chakra",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Layering - rang par rang chadhana."
+   "text": "Sanyojan (composition) ka matlab hai tasveer me cheezein kahan rakhi jaayein. Aasan niyam: mukhya cheez ko beech me theek nahi rakhna - usko \"one-third\" line par rakho, taaki aankh ghoome aur tasveer zinda lage. Roz ka praksh (light) bhi sochna hota hai: dhoop se aane wali roshni ki taraf cheezein halki, aur ulti taraf parchhaayi.",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Palette aur brush ki safai - zaroori aadat."
+   "text": "Rang-chakra teen rangon ka khel hai: laal-peela-neela (mukhya rang), inhe milane se hijau, jamuni aur santri (doosra rang), aur kaale-safed se halke-gehre (teesra). Aapas me ulte rang (laal ke saamne hara) ek doosre ko roushan karte hain - isliye hari ghaas par laal phool khilta hua zyada sundar lagta hai.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Sunset ka drishya - aakash, suraj, ped aur paani - kaise banao? Batao kaun sa technique kahan lagega.",
+     ""
+    ],
+    [
+     "(1) Kaagaz par pehla step: aakash ke liye upar halka peela, beech me santri, aur niche halka laal - teen wash.",
+     ""
+    ],
+    [
+     "(2) Suraj ke liye safed-peela gol chhod do; chaaro taraf thoda gehra rang.",
+     ""
+    ],
+    [
+     "(3) Paani ke liye upar se niche halka wash chalao, aur suraj ki tip ki roshni banaye rakho.",
+     ""
+    ],
+    [
+     "(4) Ped ke liye dry brush se gehre bhure ka andhaar.",
+     ""
+    ],
+    [
+     "(5) Neeche mitti me sgraffito se patti ka naqsha.",
+     ""
+    ],
+    [
+     "(6) Sabse aakhir me - poori tasveer ko 5 minute door se dekho aur jahan zaroori lage, halka rang chadhao.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: bina sookhe upar naya rang chadha dena - rang aapas me mil kar keechad ban jaate hain (muddy). Doosri galti: safed rang bina soche bahut chadhana - tasveer bujhi-bujhi lagti hai. Teesri galti: brush ko saaf kar ke doosre rang me na daalna - rang aapas me mil jaate hain."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: patli se moti, halke se gehre, aur sookhne ke baad hi agli layer. Brush ko baad me turant saaf karo warna baal sakht ho jaate hain."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Wash technique ka prabhav kaisa hota hai?   (Uttar: Halka, paani wala aur saaf - door ki cheezon ke liye.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Sgraffito kya hai?   (Uttar: Upar ka rang sookhne ke baad kurak kar neeche ka rang dikhaana.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Technique sample sheet",
+   "text": "Ek A4 page ko 5 hisson me baanto aur paanch teknik (wash, dry brush, sgraffito, layering, splatter) ka sample banao. Neeche unka naam likho.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Wash technique - halka rang ka patal.",
+    "Dry brush - khurakdar (textured) prabhav.",
+    "Sgraffito - upar ki part kurak kar neeche ka rang dikhana.",
+    "Layering - rang par rang chadhana.",
+    "Palette aur brush ki safai - zaroori aadat."
+   ],
+   "deep": true
   },
   {
    "type": "table",
@@ -223,6 +370,45 @@
        "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
       }
      ]
+    },
+    {
+     "name": "Abhyas (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Patli se moti taraf rang kyun chadhaate hain?",
+       "a": "Pehle halke rang asaan hota hai; phir gehre rang se gehrai aati hai."
+      },
+      {
+       "q": "Wash kis cheez ke liye best hai?",
+       "a": "Aakash, paani aur dhoop."
+      },
+      {
+       "q": "Dry brush se kaunsa prabhav aata hai?",
+       "a": "Khurakdar/textured - jaise ped ki chhaal ya purani deewar."
+      },
+      {
+       "q": "Layering me dhyan rakhne wali baat?",
+       "a": "Ek layer sookhne ke baad hi agla rang chadhao."
+      },
+      {
+       "q": "Rang-chakra ke teen mukhya rang likho.",
+       "a": "Laal, peela, neela."
+      },
+      {
+       "q": "Mukhya rang milane se kaunse rang bante hain?",
+       "a": "Hijau, jamuni, santri (doosra rang)."
+      },
+      {
+       "q": "One-third niyam kyun lagate hain?",
+       "a": "Tasveer ko jaan daalne ke liye - aankh ghoomti hai, niraas nahi hoti."
+      },
+      {
+       "q": "Brush ki safai ke baare me ek niyam likho.",
+       "a": "Kaam khatam hote hi turant dho lo; warna baal sakht ho jaate hain."
+      }
+     ],
+     "deep": true
     }
    ],
    "tag": "board-enriched"
@@ -233,5 +419,14 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
   }
- ]
+ ],
+ "deep_points": [
+  "Wash technique - halka rang ka patal.",
+  "Dry brush - khurakdar (textured) prabhav.",
+  "Sgraffito - upar ki part kurak kar neeche ka rang dikhana.",
+  "Layering - rang par rang chadhana.",
+  "Palette aur brush ki safai - zaroori aadat."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

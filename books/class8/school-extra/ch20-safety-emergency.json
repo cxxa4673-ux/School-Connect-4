@@ -15,24 +15,238 @@
    "text": "Safety and Emergency Response (Health & PE) - padho, samjho, karo."
   },
   {
-   "type": "p",
-   "text": "Emergency number - 112 (sabhi aapda)."
+   "type": "h2",
+   "text": "1. Emergency numbers aur pehla kadam",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Aag se bachav - stoop low aur go (jhuk kar niklo)."
+   "text": "Aapda ya accident me ghabrahat sabse bada dushman hai. Sabse pehle apne aap ko sambhalo - ek lambi saans lo, aankh se dekho, kaan se suno, phir kaam karo. Bharat me ek hi emergency number 112 hai jo police, fire aur ambulance sabko jodta hai. Iske saath ambulance ke liye 102 ya 108, fire ke liye 101, police ke liye 100, bachchon ki madad ke liye 1098 aur mahilaon ki madad ke liye 181 hai. Phone par saaf bolo - kahan ho, kya hua, kitne log hain, aur naam. Phone kaatne se pehle operator ke kehne tak ruko.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Zaroorat",
+    "Number",
+    "Kya bolein"
+   ],
+   "rows": [
+    [
+     "Koi bhi aapda",
+     "112",
+     "Jagah, kya hua, kitne log"
+    ],
+    [
+     "Ambulance",
+     "102 / 108",
+     "Mareez ki halat aur pata"
+    ],
+    [
+     "Aag",
+     "101",
+     "Kahan lagi, koi phansa hai kya"
+    ],
+    [
+     "Police",
+     "100",
+     "Chori-jhagde ka pura pata"
+    ],
+    [
+     "Bachcha gum ya takleef me",
+     "1098 (Childline)",
+     "Bachche ka naam aur shakal"
+    ],
+    [
+     "Mahila ki madad",
+     "181",
+     "Jagah aur problem"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Aag, bijli aur chhoti chot",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Bijli ke jhatke se bachav - rubber/wood se bachao."
+   "text": "Aag lage to \"stoop low and go\" yaad rakho - jhuk kar, niche se niklo kyunki dhuaan upar jaata hai. Kapde me aag lage to bhaago nahi - \"stop, drop and roll\" karo. Kabhi lift use nahi karna. Bijli ke jhatke wale ko hath se nahi chhuna - pehle switch off karo, phir lakdi ya rubber ki cheez se hatayo. Gas ki smell aaye to burner band karo, khidkiyan kholo aur match ya light switch chhoona bilkul nahi. Chhoti chot par saaf paani se dhowo, jalne par 10-20 minute thanda paani, katne par saaf kapde se dabao.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Chot ya khatra",
+    "Turant kya karein",
+    "Kya bhoolkar bhi nahi"
+   ],
+   "rows": [
+    [
+     "Aag / dhuaan",
+     "Jhuk kar bahar niklo, 101 par call",
+     "Lift use karna, peeche lautna"
+    ],
+    [
+     "Kapde me aag",
+     "Stop, drop and roll",
+     "Bhaagna (aag tez bhadakti hai)"
+    ],
+    [
+     "Bijli ka jhatka",
+     "Switch off, lakdi se hatayo",
+     "Haath se chhuna, paani daalna"
+    ],
+    [
+     "Gas leak",
+     "Burner band, khidki kholo, bahar jaao",
+     "Match, light switch, phone ghar me chalana"
+    ],
+    [
+     "Katna ya khoon",
+     "Saaf paani se dhowo, saaf kapde se dabao",
+     "Mitti ya raakh lagana"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Baadh, bhukamp aur ORS",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Baadh me saaf paani aur ORS."
+   "text": "Aapda ke samay shanti rakho aur sunishchit karo ki sab log safe hain. Baadh me sabse bada khatra gande paani se bimari hai - paani ko ubaal kar ya filter kar ke piyo, ORS piyo, aur bijli ke taaron aur khambhon se door raho; bahte paani me kabhi nahi utarna. Bhukamp aaye to \"ruk-jhuk-pakdo\" - zameen hilti rahe to ruk jao, mazboot mez ke niche jhuk jao, aur mez ke pair pakde raho; kaanch-almari se door khule maidan me jaao. Har ghar me emergency kit rakho - torch, battery, first-aid box, ORS packet, saaf paani ki botal, zaroori dawaiyan, aur ek emergency card jispar numbers likhe hon.",
+   "deep": true
   },
   {
-   "type": "p",
-   "text": "Panic (ghabrahat) ke bina madad karo."
+   "type": "table",
+   "head": [
+    "Aapda",
+    "Pehla kadam",
+    "Paas me rakho"
+   ],
+   "rows": [
+    [
+     "Baadh",
+     "Oonchi jagah jaao, saaf paani piyo",
+     "ORS, torch, khana"
+    ],
+    [
+     "Bhukamp",
+     "Ruk-jhuk-pakdo, khule maidan me",
+     "Helmet ya mazboot mez"
+    ],
+    [
+     "Aag",
+     "Jhuk kar niklo, 101 par call",
+     "Geela kapda, torch"
+    ],
+    [
+     "Toofan",
+     "Kamre me raho, khidki door",
+     "Radio, battery, paani"
+    ],
+    [
+     "Kisi ki tabiyat kharab",
+     "112/102 par call, bade ko bolo",
+     "First-aid box, mareez ka pata"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: School ke rasoi-ghar me aag lag gayi - paanch kadam likho.",
+     ""
+    ],
+    [
+     "(1) Turant apne teacher ya kisi bade ko bolo aur 101 ya 112 par call karo - apne aap aag bujhaane ki koshish bade kaam ke baad hi;",
+     ""
+    ],
+    [
+     "(2) gas cylinder ka knob band karo agar bina khatre pahunch sako;",
+     ""
+    ],
+    [
+     "(3) sabse pehle bachchon aur chhote bachchon ko bahar khule maidan me le jao, lift kabhi nahi;",
+     ""
+    ],
+    [
+     "(4) jhuk kar (stoop low) niche se niklo kyunki dhuaan upar hota hai, geela kapda munh par rakho;",
+     ""
+    ],
+    [
+     "(5) kabhi wapas andar nahi - bahar hokar ginti karo aur teacher ki haazri do.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: aapda me bhaag-daud, dhakka aur afwaah failana. Ek galat afwaah se bheed me zyada log chot khate hain; isliye sirf wahi khabar aage do jo apni aankh se dekhi ho ya kisi zimmewar vyakti ne kahi ho. Shanti se kaam karne wala hi asli madadgaar hota hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: 112 par call karte hi jagah, kya hua, kitne log aur apna naam bolo. ORS ghar par aise banao - ek litre uble paani me 6 chammach cheeni aur aadha chammach namak. Bahut pyaas aur kamzori lage to ORS, sirf cold drink nahi."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Bharat ka sabhi aapda wala emergency number?   (Uttar: 112 - police, fire aur ambulance sab.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Dhuaan bhara kamra ho to kaise niklo?   (Uttar: Jhuk kar niche se - stoop low and go.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Ghar ka emergency card",
+   "text": "Ek card banao jispar 112, 101, 100, 102-108, 1098 aur ghar ke do bade logon ke number likhe hon. Card ko fridge par ya darwaze ke paas chipka do aur ghar ke sab logon ko padha kar yaad karwa do.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Emergency number - 112 (sabhi aapda).",
+    "Aag se bachav - stoop low aur go (jhuk kar niklo).",
+    "Bijli ke jhatke se bachav - rubber/wood se bachao.",
+    "Baadh me saaf paani aur ORS.",
+    "Panic (ghabrahat) ke bina madad karo."
+   ],
+   "deep": true
   },
   {
    "type": "table",
@@ -152,6 +366,37 @@
        "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
       }
      ]
+    },
+    {
+     "name": "Abhyas (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "112 kis kaam ka number hai?",
+       "a": "Sabhi aapda ke liye - police, fire, ambulance."
+      },
+      {
+       "q": "Aag me lift kyun nahi use karte?",
+       "a": "Bijli jaa sakti hai aur aap lift me phans sakte hain."
+      },
+      {
+       "q": "Bijli ke jhatke par pehla kadam?",
+       "a": "Main switch off karo, phir lakdi se hatayo."
+      },
+      {
+       "q": "Baadh me paani kaise peeye?",
+       "a": "Ubaal kar ya filter kar ke."
+      },
+      {
+       "q": "ORS ghar par kaise banayein?",
+       "a": "Ek litre uble paani + 6 chammach cheeni + aadha chammach namak."
+      },
+      {
+       "q": "Emergency kit me do cheezein?",
+       "a": "Torch aur first-aid box (ORS bhi sahi jawab)."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -161,5 +406,14 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
   }
- ]
+ ],
+ "deep_points": [
+  "Emergency number - 112 (sabhi aapda).",
+  "Aag se bachav - stoop low aur go (jhuk kar niklo).",
+  "Bijli ke jhatke se bachav - rubber/wood se bachao.",
+  "Baadh me saaf paani aur ORS.",
+  "Panic (ghabrahat) ke bina madad karo."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

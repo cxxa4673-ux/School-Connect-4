@@ -11,6 +11,186 @@
  "chapterTitle": "Numbers Tell Us Things (Number Play)",
  "blocks": [
   {
+   "type": "h2",
+   "text": "1. Data aakhir kya hai?",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Data ka matlab hai jaankari ke aankde - jaise tumhari class ke bachchon ki lambai, pasandida khel, mahine ki baarish ya bijli ka bill. Data ko sajaa kar dekhne se sawaalon ke jawab milte hain - ise \"data handling\" kehte hain.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Matlab"
+   ],
+   "rows": [
+    [
+     "Data",
+     "aankdon ki jaankari - jaise 12, 15, 10, 13"
+    ],
+    [
+     "Range",
+     "sabse bada - sabse chhota"
+    ],
+    [
+     "Ausat (mean)",
+     "kul jod / kitne hain"
+    ],
+    [
+     "Bahu (mode)",
+     "sabse zyada baar aane wala"
+    ],
+    [
+     "Madhyak (median)",
+     "sabko kram me lagane par beech wala"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Represent kaise karein?",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Data ko dikhane ke kai tarike: tabel (table), chhin (pictograph - tasveer se ginti), dand-chitra (bar graph), rekha-chitra (line graph) aur vritt-chitra (pie chart). Bar graph me sabse aam cheez pehchaan aati hai - sabse ooncha danda sabse bada number.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Graph",
+    "Kab use karte hain"
+   ],
+   "rows": [
+    [
+     "Bar graph",
+     "alag-alag cheezon ka muqabla"
+    ],
+    [
+     "Line graph",
+     "samay ke saath badlav - jaise taapman"
+    ],
+    [
+     "Pie chart",
+     "poora ka hissa - percentage"
+    ],
+    [
+     "Pictograph",
+     "chhote data ke liye - tasveer se"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Mean, mode aur median nikalna",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Maan lo numbers hain: 4, 7, 7, 9, 13. (1) Mean = (4+7+7+9+13)/5 = 40/5 = 8. (2) Mode = 7 (sabse zyada baar). (3) Median: kram me lagao - 4, 7, 7, 9, 13; beech wala 7. (4) Range = 13 - 4 = 9. Inhe \"measures of central tendency\" bhi kehte hain.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: 6 bachchon ke marks: 12, 15, 9, 12, 18, 14. Mean, mode, median aur range nikaalo.",
+     ""
+    ],
+    [
+     "(1) Jod: 12+15+9+12+18+14 = 80.",
+     ""
+    ],
+    [
+     "(2) Mean = 80/6 = 13.33 (lgbhag).",
+     ""
+    ],
+    [
+     "(3) Mode = 12 (do baar aaya).",
+     ""
+    ],
+    [
+     "(4) Kram: 9, 12, 12, 14, 15, 18 - beech ke do: 12 aur 14, median = (12+14)/2 = 13.",
+     ""
+    ],
+    [
+     "(5) Range = 18 - 9 = 9.",
+     ""
+    ],
+    [
+     "(6) Ant me likho: mean sabka barabar hissa, mode sabse aam, median beech wala.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: median nikaalte waqt data ko kram me na lagana. Pehle chhote se bade kram me lagao, phir beech wala dekho - warna galat aata hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: agar numbers ki ginti sam (even) ho, to median beech ke do numbers ka average hota hai. Mean sabse zyada use hota hai - jaise marks ka average."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Mean ka formula likho.   (Uttar: Mean = sabka jod / kitne hain.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Mode kya hota hai?   (Uttar: Sabse zyada baar aane wala number.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Class ka survey",
+   "text": "Apni class ke 15 bachchon se ek sawaal poochho - jaise pasandida fal. Table banao aur mode nikaalo. Ant me likho: kaunsa fal sabse zyada pasand aaya.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Data jama karne ke baad usse sawaalon ke jawaab milte hain.",
+    "Pictograph me chitra se sankhya dikhate hain; bar graph me patti ki unchai se.",
+    "Mean (ausat) = saare aankdon ka jod / aankdon ki sankhya. Median = beech wala aankda. Mode = sabse zyada baar aane wala.",
+    "Jeev-vividhta, vaayu tatha mausam ka data har jagah istemaal hota hai."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -35,10 +215,6 @@
    "text": "Aankde bolte hain - data ko padho, grap banao!"
   },
   {
-   "type": "p",
-   "text": "Data jama karne ke baad usse sawaalon ke jawaab milte hain."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -53,18 +229,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Pictograph me chitra se sankhya dikhate hain; bar graph me patti ki unchai se."
-  },
-  {
-   "type": "p",
-   "text": "Mean (ausat) = saare aankdon ka jod / aankdon ki sankhya. Median = beech wala aankda. Mode = sabse zyada baar aane wala."
-  },
-  {
-   "type": "p",
-   "text": "Jeev-vividhta, vaayu tatha mausam ka data har jagah istemaal hota hai."
   },
   {
    "type": "table",
@@ -181,6 +345,68 @@
        "a": "Apne shabdon me likho: Data jama karne ke baad usse sawaalon ke jawaab milte hain. Pictograph me chitra se sankhya dikhate hain; bar graph me patti ki unchai se."
       }
      ]
+    },
+    {
+     "name": "Aage ke prashn (jawab ke saath)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Data kya hai?",
+       "a": "Jaankari ke aankde - numbers ke roop me."
+      },
+      {
+       "q": "Range kaise nikalte hain?",
+       "a": "Sabse bada - sabse chhota."
+      },
+      {
+       "q": "2, 4, 4, 6 ka mean?",
+       "a": "16/4 = 4."
+      },
+      {
+       "q": "5, 5, 6, 7, 8 ka mode?",
+       "a": "5."
+      },
+      {
+       "q": "3, 8, 5 ka median?",
+       "a": "Pehle kram me lagao: 3, 5, 8 - median 5."
+      },
+      {
+       "q": "Line graph kahan use hota hai?",
+       "a": "Samay ke saath badlav dikhane me - jaise taapman ya barish."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas: graph padho",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Bar graph me sabse ooncha danda kya batata hai?",
+       "a": "Sabse zyada value."
+      },
+      {
+       "q": "Pie chart me poora gol kitna hota hai?",
+       "a": "360 degree (ya 100%)."
+      },
+      {
+       "q": "10, 20, 20, 30 ka mean?",
+       "a": "80/4 = 20."
+      },
+      {
+       "q": "Ek line likho: data se pehle kya hota tha?",
+       "a": "Andaza - ab sahi aankde se faisla hota hai."
+      },
+      {
+       "q": "Median ke liye data kaise lagana chahiye?",
+       "a": "Chhote se bade (ya bade se chhote) kram me."
+      },
+      {
+       "q": "Bahu aur mean ek hi ho sakte hain?",
+       "a": "Haan - kai baar ho sakta hai; dono alag cheezein hain."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -190,5 +416,13 @@
    "title": "Yaad rakho",
    "text": "Data jhooth nahi bolta - par use sahi tarike se padho."
   }
- ]
+ ],
+ "deep_points": [
+  "Data jama karne ke baad usse sawaalon ke jawaab milte hain.",
+  "Pictograph me chitra se sankhya dikhate hain; bar graph me patti ki unchai se.",
+  "Mean (ausat) = saare aankdon ka jod / aankdon ki sankhya. Median = beech wala aankda. Mode = sabse zyada baar aane wala.",
+  "Jeev-vividhta, vaayu tatha mausam ka data har jagah istemaal hota hai."
+ ],
+ "deepened": true,
+ "deep_prefix": 0
 }

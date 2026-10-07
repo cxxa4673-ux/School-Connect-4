@@ -15,24 +15,228 @@
    "text": "IT Basics: Computer System and Peripherals (Information Technology) - padho, samjho, karo."
   },
   {
-   "type": "p",
-   "text": "Computer system - input, process, output, storage."
+   "type": "h2",
+   "text": "1. Computer system ka dhancha - IPO chakra",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "CPU, memory aur storage ka sanyojan (combination)."
+   "text": "Computer ek machine hai jo \"input - process - output\" ke chakkar me kaam karti hai, aur yeh sab kuch \"storage\" ke sahare chalta hai. Keyboard ya mouse se data andar jaata hai (input), CPU usko process karta hai, aur monitor ya printer par result bahar aata hai (output). Beech me jo bhi data bacha, woh hard disk me storage me padha rehta hai - taaki bijli jaane par bhi kaam na doobey.",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Peripherals - printer, scanner, projector, speaker."
+   "text": "Yaad rakhne ka aasan tarika: Input = khaana, Process = pachna, Output = taakat, Storage = bhandaar. Inme se koi ek bhi kamzor ho to poora system dheema pad jaata hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Hisse",
+    "Kaam",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Input",
+     "Data aur command andar bhejna",
+     "Keyboard, mouse, scanner, mic"
+    ],
+    [
+     "Process",
+     "Data par kaam karna",
+     "CPU (ALU + CU + registers)"
+    ],
+    [
+     "Output",
+     "Result dikhana ya chhapna",
+     "Monitor, printer, speaker"
+    ],
+    [
+     "Storage",
+     "Data yaad rakhna",
+     "Hard disk, SSD, pen drive, cloud"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. CPU, memory aur storage ka sanyojan",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Plug and play device - seedha jur jaate hain."
+   "text": "CPU computer ka dimaag hai. Uske andar ALU (ganit aur tark karta hai), CU (saare hisson ko control karta hai) aur registers (sabse tez chhoti memory) hote hain. RAM aasthayi memory hai - jitni badi RAM, utne zyada program ek saath khul sakte hain. ROM aur hard disk sthayi hote hain: computer band hone par bhi unka data nahi mitta.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Memory",
+    "Prakar",
+    "Baat"
+   ],
+   "rows": [
+    [
+     "RAM",
+     "Aasthayi (volatile)",
+     "Bijli gayi to data gaya; tez, mehngi"
+    ],
+    [
+     "ROM",
+     "Sthayi (non-volatile)",
+     "Start-up ke nirdesh hamesha rehte hain"
+    ],
+    [
+     "Cache",
+     "Bahut tez, chhoti",
+     "CPU ke paas; baar-baar use hone wala data"
+    ],
+    [
+     "Hard disk / SSD",
+     "Storage",
+     "Sab kuch padha rehta hai; SSD HDD se tez"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Peripherals - bahari upkaran",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Device driver - hardware ko chalane wala software."
+   "text": "Computer se jude bahari device ko peripheral kehte hain. Do prakar hote hain: input peripheral (scanner, webcam, joystick) aur output peripheral (printer, projector, speaker). Plug and play device woh hote hain jinhe lagao aur seedha kaam shuru - jaise pen drive ya naya mouse. Lekin kuch device ko chalane ke liye driver software chahiye hota hai; driver ke bina printer ya scanner computer ki bhasha nahi samajhta.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Device",
+    "Prakaar",
+    "Kaam"
+   ],
+   "rows": [
+    [
+     "Scanner",
+     "Input",
+     "Kaagaz ko digital image me badalna"
+    ],
+    [
+     "Printer",
+     "Output",
+     "Document ko kaagaz par chhapna"
+    ],
+    [
+     "Projector",
+     "Output",
+     "Screen ko badi deewar par dikhana"
+    ],
+    [
+     "Microphone",
+     "Input",
+     "Awaaz ko recording me badalna"
+    ],
+    [
+     "Pendrive",
+     "Input + output (storage)",
+     "Ek computer se doosre me file le jaana"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Ek school ke naye computer lab me 20 computer, 1 printer aur 1 scanner aaye. Batao kaunsa hissa input hai, kaunsa output aur kyun ek printer ko driver chahiye.",
+     ""
+    ],
+    [
+     "(1) Keyboard aur mouse har computer ke saath input hain.",
+     ""
+    ],
+    [
+     "(2) Printer output hai - woh computer se bheja gaya document kaagaz par chhaptaa hai.",
+     ""
+    ],
+    [
+     "(3) Scanner input hai - kaagaz ka data computer ke andar bhejta hai.",
+     ""
+    ],
+    [
+     "(4) Printer ko computer \"print language\" me nirdesh bhejta hai, aur driver usko printer ke samajh me laata hai; isliye naya printer lagane par driver install karna padta hai.",
+     ""
+    ],
+    [
+     "(5) Scanner bhi plug and play nahi hota to uske driver ki zaroorat padti hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: RAM aur storage ko ek hi maan lena. RAM aasthayi hai (bijli gayi to khaali), storage sthayi (file salamat rehti hai). Isi tarah \"peripheral\" ko sirf \"bahari dikhne wali cheez\" samajhna bhi galat hai - andar laga sound card bhi peripheral hota hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: 1 bit = 0 ya 1, 8 bit = 1 byte, 1024 byte = 1 KB, 1024 KB = 1 MB, 1024 MB = 1 GB. IPO chakra (input-process-output-storage) poore computer vishay ki \"reedh ki haddi\" hai - har chapter me yahi chakra kisi naye roop me dikhega."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "CPU ke hamare shareer me kaunsa ang jaisa hissa hai?   (Uttar: Dimaag - sochna aur nirdesh dena.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Plug and play device ka ek udaharan?   (Uttar: Pen drive ya USB mouse - lagao aur seedha kaam.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Lab ki jaanch",
+   "text": "Apne school lab me jaakar 5 device chuno aur unka naam, input ya output, aur zaroori driver likho. Ek chart banao.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Computer system - input, process, output, storage.",
+    "CPU, memory aur storage ka sanyojan (combination).",
+    "Peripherals - printer, scanner, projector, speaker.",
+    "Plug and play device - seedha jur jaate hain.",
+    "Device driver - hardware ko chalane wala software."
+   ],
+   "deep": true
   },
   {
    "type": "table",
@@ -223,6 +427,45 @@
        "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
       }
      ]
+    },
+    {
+     "name": "Abhyas (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Input, process, output aur storage - chaaron ek chaatra ke saath samjhao.",
+       "a": "Seene me khaana daalna (input), pachna (process), taakat milna (output) aur shaam ka bhojan bhandaar (storage)."
+      },
+      {
+       "q": "RAM aur ROM me do antar likho.",
+       "a": "RAM aasthayi aur badalne layak; ROM sthayi aur sirf padhne layak (start-up nirdesh)."
+      },
+      {
+       "q": "Peripheral kya hai? Do udaharan do.",
+       "a": "Computer se juda bahari upkaran - printer, scanner."
+      },
+      {
+       "q": "Driver software kyun zaroori hai?",
+       "a": "Yeh OS aur hardware ke beech anuvaad karta hai; iske bina device kaam nahi karta."
+      },
+      {
+       "q": "Cache memory kahan rehti hai aur kyun?",
+       "a": "CPU ke paas; sabse zyada use hone wala data rakhkar speed badhane ke liye."
+      },
+      {
+       "q": "Storage aur memory me farak batao.",
+       "a": "Memory (RAM) aasthayi aur tez; storage (disk) sthayi aur bada."
+      },
+      {
+       "q": "Cloud storage ka ek faayda aur ek nuksaan likho.",
+       "a": "Faayda: kahin se bhi file mile. Nuksaan: internet bina access nahi, privacy ka dhyan rakhna padta hai."
+      },
+      {
+       "q": "CPU ke teen hisse likho.",
+       "a": "ALU, CU aur registers."
+      }
+     ],
+     "deep": true
     }
    ],
    "tag": "board-enriched"
@@ -233,5 +476,14 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
   }
- ]
+ ],
+ "deep_points": [
+  "Computer system - input, process, output, storage.",
+  "CPU, memory aur storage ka sanyojan (combination).",
+  "Peripherals - printer, scanner, projector, speaker.",
+  "Plug and play device - seedha jur jaate hain.",
+  "Device driver - hardware ko chalane wala software."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

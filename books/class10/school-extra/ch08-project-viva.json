@@ -15,24 +15,171 @@
    "text": "IT 402: Project Work and Viva Preparation (Information Technology (IT 402)) - padho, samjho, karo."
   },
   {
-   "type": "p",
-   "text": "Project me report, data aur output hote hain."
+   "type": "h2",
+   "text": "1. Project me kya-kya hota hai",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Problem statement saaf likho."
+   "text": "IT 402 ka project sirf \"kaam dikhana\" nahi, ek chhota riyaz hai - samasya likhna, data chunna, kaam karna, aur uska sach dikhana. Project ki report ke mukhya hisse: problem statement (kya banana hai aur kyun), zaroorat (kaun use karega), kaam ka tareeka (steps), output (screenshot, table, file), nishkarsh (kya seekha) aur bhavishya ke sujhav (aage kya behtar ho sakta hai).",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Screenshots aur table se kaam dikhao."
+   "text": "Report ki sabse badi taakat screenshot aur table hoti hai. Excel ka chart, database ka query result, HTML page ka print - inhe chipkao aur neeche ek line me likho ki isme kya dikh raha hai. Ratne wali badi line se ek sachcha screenshot behtar hai; examiner turant samajh jaata hai ki kaam khud hua hai ya nahi.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Hissa",
+    "Kya likho"
+   ],
+   "rows": [
+    [
+     "Problem statement",
+     "Kya problem hai, kis ke liye - 3-4 line"
+    ],
+    [
+     "Zaroorat aur upyog",
+     "Kaun use karega aur kya fayda hoga"
+    ],
+    [
+     "Tareeka (steps)",
+     "Kis tool se, kaun se steps - numbered"
+    ],
+    [
+     "Output",
+     "Screenshot, table, chart, query result"
+    ],
+    [
+     "Nishkarsh",
+     "Kya seekha - 3-4 line sach me"
+    ],
+    [
+     "Sujhav",
+     "Aage kya jodna/sudhaarna hai"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Viva - kaam samajhkar jaao",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Viva me kaam samajh kar jaao - ratna nahi."
+   "text": "Viva me examiner do cheezein dekhta hai: tumhe apna kaam samajh hai ya nahi, aur tumne khud kiya hai ya copy. Isliye sabse pehle poori file ek baar khud padho - har screenshot ka kaaran puchha ja sakta hai: \"yeh formula kya karta hai?\", \"yeh field kyun liya?\", \"spelling galat kyun hai?\" (uska sachha jawab bhi chalta hai - \"maine yahan galti ki thi, phir aise sudhaari\").",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Conclusion aur sudhaar ke sujhav likho."
+   "text": "Achhe jawab ki teen nishaniyan: chhota, seedha aur udaharan ke saath. Interview aur viva dono me yahi formula chalta hai - pehle sawaal ko dohrao, socho, phir 2-3 line me jawab do. Aur agar kuch sawaal ka jawab nahi aata to \"nahi jaanta\" kehlna behtar hai; banana se pakda jaana zyada bura hai.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Project ka topic hai \"class ke result ka analysis\". Report aur viva ki poori tayari ka plan likho.",
+     ""
+    ],
+    [
+     "(1) Problem: class 10 ke 4 section ka result analyse karna.",
+     ""
+    ],
+    [
+     "(2) Data: Excel me roll, naam, section, marks - 80 row.",
+     ""
+    ],
+    [
+     "(3) Kaam: total-average-max formulas, class-wise AVERAGEIF, conditional formatting (fail laal), bar chart, aur summary sheet.",
+     ""
+    ],
+    [
+     "(4) Output: 4 screenshot - data table, formula bar, chart, summary.",
+     ""
+    ],
+    [
+     "(5) Nishkarsh: \"9-B ka average sabse achha, 12 students 75 ke upar\".",
+     ""
+    ],
+    [
+     "(6) Sujhav: \"aage attendance bhi jodenge\".",
+     ""
+    ],
+    [
+     "(7) Viva ke liye 6 sawaal tayyar: AVERAGEIF kya karta hai, chart kaun sa aur kyun, conditional formatting ka rule, absolute reference kahan, fail list kaise nikli, aur data kahan se.",
+     ""
+    ],
+    [
+     "(8) File 2 baar padho, screenshot ka jawaab muh se bolo.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: poora project internet se copy karna - examiner ek-ek screenshot ka jawab maangta hai, wahi pakad leta hai. Doosri galti: nishkarsh me badi-badi line likhna bina data ke (\"yeh system world best hai\") - sach ke saath likho. Teesri galti: report me spelling aur numbering ki galti chhodna; viva se pehle ek baar poori file padhkar saaf kar lo."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: project ke chaar stambh - samasya, data, kaam, output. Aur viva ka mantra: apna kaam samjho, sach bolo, chhota jawab do."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Project report ka pehla hissa kya hota hai?   (Uttar: Problem statement - kya aur kyun banana hai.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Viva me screenshot kyun poochha jaata hai?   (Uttar: Ye dekhne ke liye ki kaam khud hua hai aur tum usko samajhte ho.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Apna project plan",
+   "text": "Apne IT project ka 6-step plan likho: topic, data, tool, kaam ke steps, output, nishkarsh. Usme 2 screenshot ka jagah banao.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Project me report, data aur output hote hain.",
+    "Problem statement saaf likho.",
+    "Screenshots aur table se kaam dikhao.",
+    "Viva me kaam samajh kar jaao - ratna nahi.",
+    "Conclusion aur sudhaar ke sujhav likho."
+   ],
+   "deep": true
   },
   {
    "type": "table",
@@ -152,6 +299,45 @@
        "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
       }
      ]
+    },
+    {
+     "name": "Abhyas (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Project plan (6 kadam) likho.",
+       "a": "Topic, data, tool, steps, output, nishkarsh."
+      },
+      {
+       "q": "Screenshot ka kya faayda hai?",
+       "a": "Kaam ka asli saboot - examiner turant samajh jaata hai."
+      },
+      {
+       "q": "Nishkarsh aur sujhav me farak batao.",
+       "a": "Nishkarsh = kya seekha/nikla; sujhav = aage kya behtar ho sakta hai."
+      },
+      {
+       "q": "Viva me jawab ke teen gun likho.",
+       "a": "Chhota, seedha, udaharan ke saath."
+      },
+      {
+       "q": "Jawab nahi aata to kya kehna chahiye?",
+       "a": "Saaf \"nahi jaanta\" - banana se pakda jaana bura hai."
+      },
+      {
+       "q": "Report me tool ka naam kyun likhte hain?",
+       "a": "Kaam ka tareeka saaf hota hai - Word, Excel ya HTML."
+      },
+      {
+       "q": "Copy-paste project se kaise bachein?",
+       "a": "Apna data khud banao aur har output ka kaaran samjho."
+      },
+      {
+       "q": "Ek achhe project ka ek gun likho.",
+       "a": "Sachha data aur saaf output - dikhne me simple par kaam ka pura."
+      }
+     ],
+     "deep": true
     }
    ],
    "tag": "board-enriched"
@@ -162,5 +348,14 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
   }
- ]
+ ],
+ "deep_points": [
+  "Project me report, data aur output hote hain.",
+  "Problem statement saaf likho.",
+  "Screenshots aur table se kaam dikhao.",
+  "Viva me kaam samajh kar jaao - ratna nahi.",
+  "Conclusion aur sudhaar ke sujhav likho."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

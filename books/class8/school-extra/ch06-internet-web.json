@@ -15,24 +15,180 @@
    "text": "Internet: Web, Search and Apps (Computer / IT) - padho, samjho, karo."
   },
   {
-   "type": "p",
-   "text": "WWW - website ka jaal; webpage - ek panna."
+   "type": "h2",
+   "text": "1. Internet aur web",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "URL ke hisse - protocol, domain, path."
+   "text": "Internet duniya bhar ke computer ka jaal (network) hai - isse email, video call, online class aur shopping sab chalti hai. Web (World Wide Web) internet par chalne wali \"kitaabein\" hain - har page ka pata URL hota hai (jaise school-connect ka address). Browser (Chrome, Firefox) woh khidki hai jisse hum web dekhte hain, aur search engine (Google, Bing) woh dost hai jo batata hai - kaunsi jagah kya hai",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Matlab"
+   ],
+   "rows": [
+    [
+     "Internet",
+     "Computer ka duniya-bhar ka jaal"
+    ],
+    [
+     "Web / Website",
+     "Internet par jaankari ke page"
+    ],
+    [
+     "Browser",
+     "Web dekhne ki khidki - Chrome, Firefox"
+    ],
+    [
+     "Search engine",
+     "Dhoondhne wala - Google, Bing"
+    ],
+    [
+     "URL",
+     "Page ka pata - https://..."
+    ],
+    [
+     "Email",
+     "Bijli ki tarah tez chitthi"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Sahi tarike se search karna",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Search engine me quote (\" \") se exact search."
+   "text": "Search achhi karne ke tarike: (1) saaf-shabd likho - \"Bharat ke rajya aur rajdhaani\", nahi ki \"bharat\" (2) zaroori shabd quotes me - \"jal sanrakshan ke upay\" (3) \"-\" se hatao, \"+\" se jodo (4) padhiye pehle 2-3 natije, kisi ek par bharosa nahi (5) sarkari ya shiksha wali website (.gov / .edu) ko zyada bharosa do Internet par sab kuch sach nahi hota - isliye \"soch kar bharosa karo\"",
+   "deep": true
   },
   {
-   "type": "p",
-   "text": "Cloud apps - Google Docs, Sheets online."
+   "type": "table",
+   "head": [
+    "Kaam",
+    "Kyun",
+    "Sahi tareeka"
+   ],
+   "rows": [
+    [
+     "Talash (search)",
+     "Sahi jaankari mile",
+     "Saaf shabd + quotes"
+    ],
+    [
+     "Natija padho",
+     "Ek jagah par bharosa nahi",
+     "2-3 website milao"
+    ],
+    [
+     "Website ka pata dekho",
+     ".gov/.edu zyada bharosemand",
+     "Address bar dekho"
+    ],
+    [
+     "Screenshot/note",
+     "Baad me kaam aaye",
+     "Copy karne ki jagah apne shabd"
+    ]
+   ],
+   "deep": true
   },
   {
-   "type": "p",
-   "text": "Online form bharna aur aadhar jaisi services."
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Internet se padhai karne ke laabhe aur ehtiyaat - dono likho",
+     ""
+    ],
+    [
+     "(1) Labh: kisi bhi vishay par video, jaankari aur e-pustak turant milti hain",
+     ""
+    ],
+    [
+     "(2) Labh: online class aur test se ghar baithe padhai - door ka mahsoos nahi",
+     ""
+    ],
+    [
+     "(3) Ehtiyaat: har jaankari sach nahi hoti - 2-3 jagah mila kar jaancho",
+     ""
+    ],
+    [
+     "(4) Ehtiyaat: samay ki seema rakho - warna padhai chhoot jaati hai",
+     ""
+    ],
+    [
+     "(5) Ehtiyaat: niji jaankari (pata, photo, password) kisi ajnabi website par kabhi nahi",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: kisi bhi website se seedha copy-paste karke apna kaam samarpit kar dena. Yeh \"copy-paste\" galti padhai ka nuksaan karti hai aur shikshak turant pakad leta hai - apne shabdon me likho aur \"source\" ka naam likho"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: \"https\" ka \"s\" surakshit (secure) ka matlab hai - isliye password wapas wali jagah par hamesha https dekho. Aur public Wi-Fi par bank ka kaam kabhi nahi - suraksha pehle"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Browser aur search engine me antar?   (Uttar: Browser web dekhne ki khidki; search engine dhoondhne wala)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "URL kya batata hai?   (Uttar: Page ka pata)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Search ke saant",
+   "text": "Ek vishay par 5 search karo - har baar thoda badal kar. Likh: kaunsi search se sabse achha natija mila aur kyun",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "WWW - website ka jaal; webpage - ek panna.",
+    "URL ke hisse - protocol, domain, path.",
+    "Search engine me quote (\" \") se exact search.",
+    "Cloud apps - Google Docs, Sheets online.",
+    "Online form bharna aur aadhar jaisi services."
+   ],
+   "deep": true
   },
   {
    "type": "table",
@@ -152,6 +308,37 @@
        "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
       }
      ]
+    },
+    {
+     "name": "Abhyas (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Web aur internet me antar?",
+       "a": "Internet jaal hai; web us jaal par chalne wale page"
+      },
+      {
+       "q": "Search me quotes (\" \") ka faayda?",
+       "a": "Poore vaakya ko waise hi dhoondhta hai - sahi natija"
+      },
+      {
+       "q": "Kis website par zyada bharosa?",
+       "a": "Sarkari/shiksha wali - .gov, .edu"
+      },
+      {
+       "q": ".gov kya batata hai?",
+       "a": "Sarkari website"
+      },
+      {
+       "q": "Public Wi-Fi par kya nahi karna?",
+       "a": "Bank ya password wala kaam"
+      },
+      {
+       "q": "Internet ke do labh likho",
+       "a": "Jaankari turant; online class - ghar baithe padhai"
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -161,5 +348,14 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
   }
- ]
+ ],
+ "deep_points": [
+  "WWW - website ka jaal; webpage - ek panna.",
+  "URL ke hisse - protocol, domain, path.",
+  "Search engine me quote (\" \") se exact search.",
+  "Cloud apps - Google Docs, Sheets online.",
+  "Online form bharna aur aadhar jaisi services."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

@@ -15,6 +15,186 @@
    "text": "Jeev aur prakriti ka sundar santulan!"
   },
   {
+   "type": "h2",
+   "text": "1. Paryavaran tantra (ecosystem)",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Ecosystem = jeev-jantu + paudhe + mitti + paani + hawa - sab milkar ek system. Isme har cheez ka apna kaam hai - paudhe khana banate hain (utpadak), jaanwar khate hain (upbhokta), aur bacteria-fungi mare hue jeevon ko mitti me badalte hain (sankhaan/decomposers). Yahi harmony (santulan) hai - ek bhi hissa kamzor hua to poora system bigadta hai. Ecosystem chhota bhi (talaab) aur bada bhi (jungle, samundar) ho sakta hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Hissa",
+    "Kaam",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Utpadak",
+     "Khana banate hain",
+     "Ghaas, ped, algae"
+    ],
+    [
+     "Upbhokta",
+     "Khana khate hain",
+     "Hiran, sher, machhli"
+    ],
+    [
+     "Sankhaan",
+     "Mare jeevon ko mitti me badalte",
+     "Bacteria, fungi"
+    ],
+    [
+     "Nirjeev",
+     "Adhaar dete hain",
+     "Mitti, paani, hawa, dhoop"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Khadyashreni (food chain) aur jaal (web)",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Khadyashreni: ghaas -> hiran -> sher. Har kadam par oorja ghatti hai - 10% niyam: jo khaya jaata hai us energy ka sirf lagbhag 10% agle kadam me pahunchti hai, baaki saans-garmi me nikal jaati hai. Isliye shreni chhoti (3-4 kadam) hoti hai. Bahut si chain mil kar \"food web\" banti hai; ek jeev ki sankhya girne se poora jaal hil jaata hai - jaise sher na ho to hiran badhenge aur ghaas khatam hogi.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kaam",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Khadyashreni",
+     "Ghaas -> tiddi -> mendhak -> saanp -> baaj"
+    ],
+    [
+     "Food web",
+     "Kai chain aapas me juri - ek jeev alag-alag kadam me"
+    ],
+    [
+     "Oorja ka 10% niyam",
+     "Har kadam par 90% oorja garmi me nikal"
+    ],
+    [
+     "Santulan",
+     "Sher, hiran aur ghaas - teenon sankhya me hon"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Prakriti ke chakra aur manushya ka asar",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Prakriti ke bade chakra: paani ka chakra (samundar -> bhaap -> baadal -> baarish -> nadi -> samundar), oxygen-carbondioxide ka chakra (paudhe CO2 lete, O2 dete; jeev ulta), aur khadya-chakra (sankhaan mitti upjau karte). Manushya ka asar: jungle katna, pradushan, plastic, shikaar - inse yeh chakra bigadte hain aur \"santulan\" tootta hai. Isliye suraksha zaroori - national park, paudhe lagana, 3R aur pradushan kam karna.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Khadyashreni me oorja 10% hi pahunchti hai - iska kya matlab?",
+     ""
+    ],
+    [
+     "(1) Jab ek jeev doosre ko khata hai to khane wale ki growth me sirf lagbhag 10% oorja pahunchti hai.",
+     ""
+    ],
+    [
+     "(2) Baaki 90% jeev ke saans, chalne aur garmi rakhne me kharch ho jaati hai.",
+     ""
+    ],
+    [
+     "(3) Isliye upar ke kadam (top predators) kam sankhya me hote hain - sher ke liye bahut hiran chahiye.",
+     ""
+    ],
+    [
+     "(4) Isliye bhi food chain 3-4 kadam se lambi nahi hoti.",
+     ""
+    ],
+    [
+     "(5) Aakhir me likho: insaan jo ghaas seedha khata hai (anaaj) usse zyada log pal sakte hain - yahi oorja ki samajh hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: \"Sher jungle ka raja hai, uske bina jungle kuchh nahi hota\" samajhna. Sher na ho to bhi jungle rahega, par hiran-ghaas ka santulan bigdega - har jeev ka role hota hai, bada-chhota nahi."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: \"sankhaan\" (decomposers) jungle ke safai-karmachari hain - inke bina mare hue ped-jeev padhe rahenge aur mitti ki upjau shakti gir jaayegi. Isliye \"mitti hi jeevan hai\" - compost banao."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Khadyashreni me utpadak kaun?   (Uttar: Paudhe (ghaas, ped) - khana banate hain.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Sankhaan ke do udaharan likho.   (Uttar: Bacteria aur fungi.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Talaab ka jaal banao",
+   "text": "Apne aas ke talaab/bagiche ka khadyashreni-jaal banao - ghaas, tiddi, mendhak, machhli, pakshi. Teer se dikhao: kaun kise khata hai.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Ecosystem = jeev-jantu + paudhe + mitti + paani + hawa - sab milkar ek system.",
+    "Khadyashreni (food chain): ghaas -> hiran -> sher. Har kadam par oorja ghatti hai (10% niyam).",
+    "Food web me kaee chain juri hoti hain - ek jeev gaya, poora jaal hil jaata hai.",
+    "Sankhaan (decomposers) - bacteria aur fungi - mare hue jeevon ko mitti me badal dete hain.",
+    "Santulan: ped oxygen dete hain, jeev carbon dioxide; keede paragrehen karte hain - sab ek doosre par nirbhar.",
+    "Insaan ke kaam se santulan bigadta hai: jungle kaatna, zyada shikar, pradushan, plastic.",
+    "Bachav: ped lagao, paani bachao, kachra alag karo, national parks ki raksha karo."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -35,18 +215,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Ecosystem = jeev-jantu + paudhe + mitti + paani + hawa - sab milkar ek system."
-  },
-  {
-   "type": "p",
-   "text": "Khadyashreni (food chain): ghaas -> hiran -> sher. Har kadam par oorja ghatti hai (10% niyam)."
-  },
-  {
-   "type": "p",
-   "text": "Food web me kaee chain juri hoti hain - ek jeev gaya, poora jaal hil jaata hai."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -61,22 +229,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Sankhaan (decomposers) - bacteria aur fungi - mare hue jeevon ko mitti me badal dete hain."
-  },
-  {
-   "type": "p",
-   "text": "Santulan: ped oxygen dete hain, jeev carbon dioxide; keede paragrehen karte hain - sab ek doosre par nirbhar."
-  },
-  {
-   "type": "p",
-   "text": "Insaan ke kaam se santulan bigadta hai: jungle kaatna, zyada shikar, pradushan, plastic."
-  },
-  {
-   "type": "p",
-   "text": "Bachav: ped lagao, paani bachao, kachra alag karo, national parks ki raksha karo."
   },
   {
    "type": "table",
@@ -193,6 +345,68 @@
        "a": "Keede badhenge, fasal kharab hogi, saanp bhookhe rahenge - santulan bigdega."
       }
      ]
+    },
+    {
+     "name": "Exercise (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ecosystem kise kehte hain?",
+       "a": "Jeev + paudhe + mitti-paani-hawa ka aapas me juda system."
+      },
+      {
+       "q": "Utpadak aur upbhokta me antar likho.",
+       "a": "Utpadak khana banate hain; upbhokta khate hain."
+      },
+      {
+       "q": "10% niyam kya hai?",
+       "a": "Har kadam par lagbhag 10% oorja agle jeev tak pahunchti hai."
+      },
+      {
+       "q": "Food web food chain se kaise alag?",
+       "a": "Web me kai chain juri hoti hain - ek jeev kai jagah."
+      },
+      {
+       "q": "Paani ka chakra chain me likho.",
+       "a": "Samundar -> bhaap -> baadal -> baarish -> nadi -> samundar."
+      },
+      {
+       "q": "Manushya ka ek kaisa nuksan hai?",
+       "a": "Jungle katna ya pradushan - chakra/santulan bigadta hai."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Oxygen ka chakra kaun chalta hai?",
+       "a": "Paudhe (O2 dete) aur jeev (CO2 dete) - aapas me."
+      },
+      {
+       "q": "Compost kya hai?",
+       "a": "Sankhaan se bani upjau khaad - kachre se."
+      },
+      {
+       "q": "Ek bada ecosystem ka naam likho.",
+       "a": "Jungle ya samundar."
+      },
+      {
+       "q": "Sher kam kyun hote hain?",
+       "a": "Oorja ka 10% niyam - upar ke kadam me kam jeev."
+      },
+      {
+       "q": "Jungle katne se kya-kya hota hai?",
+       "a": "Barish kam, mitti kat, jaanwar ghar kho, CO2 badhe."
+      },
+      {
+       "q": "Ek line: insaan aur prakriti ka rishta kaisa?",
+       "a": "Santulan ka - jo le, wapas de bhi."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -202,5 +416,16 @@
    "title": "Yaad rakho",
    "text": "Santulan tootta hai to sab par asar padta hai."
   }
- ]
+ ],
+ "deep_points": [
+  "Ecosystem = jeev-jantu + paudhe + mitti + paani + hawa - sab milkar ek system.",
+  "Khadyashreni (food chain): ghaas -> hiran -> sher. Har kadam par oorja ghatti hai (10% niyam).",
+  "Food web me kaee chain juri hoti hain - ek jeev gaya, poora jaal hil jaata hai.",
+  "Sankhaan (decomposers) - bacteria aur fungi - mare hue jeevon ko mitti me badal dete hain.",
+  "Santulan: ped oxygen dete hain, jeev carbon dioxide; keede paragrehen karte hain - sab ek doosre par nirbhar.",
+  "Insaan ke kaam se santulan bigadta hai: jungle kaatna, zyada shikar, pradushan, plastic.",
+  "Bachav: ped lagao, paani bachao, kachra alag karo, national parks ki raksha karo."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

@@ -24,6 +24,183 @@
    "tag": "board-extra"
   },
   {
+   "type": "h2",
+   "text": "1. Kahani ka saar (story summary)",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Vitamin-M ek bachche aur uski maa ki kahani hai. Maa roz subah sabse pehle uthti hai - khana banati, bag ready karti, aur bachche ko school bhejti hai; bachcha maangta hi rehta hai, par maa ki mehnat nahi dekhta. Ek din bachcha bimaar pad jaata hai. Maa poora din uske paas bitati hai - dawa, soup, patti aur kahaniyan; raat me bhi jaagti hai. Doctor aata hai aur check karne ke baad kehta hai - \"Iske liye sabse zaroori dawa Vitamin-M hai, M for Mother.\" Bachcha samajhta hai ki maa ki dekh-rekh, pyaar aur samay hi asli tonic hai. Kahani ka sandesh: seb, gajar aur santre me vitamin hote hain, par maa ke pyaar ka vitamin kisi bottle me nahi milta - woh suchna aur seva se milta hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Char",
+    "Kya hua"
+   ],
+   "rows": [
+    [
+     "Rozana",
+     "Maa subah uth kar sab kuch karti hai - bachcha maangta rehta hai"
+    ],
+    [
+     "Bimaari",
+     "Bachcha bimaar padta hai - bukhar, kamzori"
+    ],
+    [
+     "Maa ki seva",
+     "Poora din-pyaar, dawa, soup, kahaniyan, raat bhar jaagna"
+    ],
+    [
+     "Doctor ki baat",
+     "\"Vitamin-M - M for Mother\""
+    ],
+    [
+     "Sabak",
+     "Bachcha maa ki mehnat samajhta hai - pyaar ka mulya"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Patra aur parivar ka sandesh",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Maa - niswarth, dhairya wali, apne aaram ki parwah na karne wali; uska pyaar bina kharch ke sabse badi dawa hai. Bachcha - pehle laparvah, phir samajhdaar; uski tabiyat badalne ke saath uski soch bhi badalti hai - woh maa ki mehnat ka mulya jaan-leta hai. Doctor - samajhdaar aur hanse-mukhe wala; uski ek line kahani ka mool bhaav khol deti hai. Kahani ke vishay: (1) maa ka niswarth pyaar; (2) parivar me dekhbhal aur kadr; (3) chhoti-chhoti mehnaton ka mulya; (4) seva aur samay ka mahatva. Aaj ke samay me yeh sabak aur bhi zaroori hai - mobile me lage bachche ko apne ghar walon ka samay dena, aur buzurgon ki dekhbhal karna.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Vishay (theme)",
+    "Kahani me kaise"
+   ],
+   "rows": [
+    [
+     "Maa ka pyaar",
+     "Din-raat ki seva, bina shikayat"
+    ],
+    [
+     "Kadr karna",
+     "Bachcha bimaar hone par mehnat samajhta hai"
+    ],
+    [
+     "Seva aur samay",
+     "Dawa + soup + kahani + raat bhar jaagna"
+    ],
+    [
+     "Niswarthata",
+     "Maa apne aaram ki parwah nahi karti"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Kavita: I Cannot Remember My Mother aur exam tips",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Is unit ki kavita \"I Cannot Remember My Mother\" hai - kavi maa ko yaad karta hai par uska chehra yaad nahi aa pata; usse sirf soor (dhun), khushbu aur ehsaas yaad hain. Kavita dikhati hai ki yaadein chehre se nahi, ehsaas se bandhi hoti hain - maa ki lori (lullaby), uska sparsh aur uski khushbu, yeh sab dil me baste hain. Kavita ka mool bhaav - virah (longing) aur krtagyata ka mel. Exam me aise prashn aate hain: \"kavi ko maa ki kya-kya baatein yaad hain?\" - jawab me ek-ek chitr likho (lori, khushbu, ghar) aur ant me bhav likho. Kavita ke answer me line-by-line likhna zaroori nahi - bhaav pakad kar saaf likho.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Doctor ne maa ko \"Vitamin-M\" kyun kaha? Is vakya ka arth apne shabdon me likho (5-6 line).",
+     ""
+    ],
+    [
+     "(1) Vitamin sehat ke liye zaroori hai; M-letter se Maa ka pata chalta hai.",
+     ""
+    ],
+    [
+     "(2) Doctor kehta hai ki bachche ka asli ilaaj dawa se zyada maa ki dekh-rekh hai.",
+     ""
+    ],
+    [
+     "(3) Maa ne dawa ke saath soup, patti, kahaniyan aur pyaar diya - isse bachcha jaldi theek hua.",
+     ""
+    ],
+    [
+     "(4) Yeh baat dikhati hai ki pyaar, dhairya aur seva bhi ilaaj ka hissa hain.",
+     ""
+    ],
+    [
+     "(5) Nateeja: isliye \"Vitamin-M\" ka arth - Maa ka pyaar, jo har bottle se upar hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: kahani ko sirf \"bimaari ki kahani\" samajhna - yeh manovigyan aur rishte ki kahani hai. Exam me \"Vitamin-M ka matlab\" me sirf \"M for Mother\" likh dena kaafi nahi - us vakya ka bhaav (pyaar ka ilaaj) bhi likho. Aur kavita ka answer me \"maa ka chehra yaad nahi\" ko \"maa bura thi\" samajhna bilkul galat hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: Vitamin-M = Maa ka pyaar (M for Mother); maa ki seva - dawa, soup, kahani, raat bhar jaagna; sandesh - pyaar ka koi vikalp nahi. Kavita - maa ki soor, khushbu aur ehsaas ki yaadein."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Doctor ne kaun sa vitamin bataya?   (Uttar: Vitamin-M - M for Mother, yani maa ki dekh-rekh.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Maa ne bachche ki dekhbhal kaise ki?   (Uttar: Dawa, soup, patti, kahaniyan aur raat bhar jaag kar.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Mere ghar ka \"Thank You\" card",
+   "text": "Apne ghar ke kisi vyakti (maa, papa, dadi, chacha) ke liye ek Thank You card banao. Usme teen cheezein likho: woh roz kya karte hain, aapke liye kaun sa kaam sabse mushkil hai, aur aap use kaise madad de sakte ho. Card ko gharelu jagah par chipka do.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Ek bachche ki maa subah jaldi uthti hai - khana banati, bag ready karti, aur bachche ko school bhejti hai.",
+    "Ek din bachcha bimaar pad gaya. Maa ne poora din uske paas bitaya - dawa, soup aur kahaniyan.",
+    "Doctor ne kaha - \"Iske liye sabse zaroori dawa Vitamin-M hai - M for Mother.\"",
+    "Bachcha samjha - maa ki dekh-rekh, pyaar aur samay hi asli tonic hai.",
+    "POEM - \"I Cannot Remember My Mother\": Kabhi kabhi maa ki shakal yaad nahi rehti, par uski awaaz, uski khushbu aur uski mamta hamesha saath rehti hai. Kavita ka saar: maa yaadon me hamesha zinda rehti hai."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -40,14 +217,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Ek bachche ki maa subah jaldi uthti hai - khana banati, bag ready karti, aur bachche ko school bhejti hai."
-  },
-  {
-   "type": "p",
-   "text": "Ek din bachcha bimaar pad gaya. Maa ne poora din uske paas bitaya - dawa, soup aur kahaniyan."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -62,18 +231,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Doctor ne kaha - \"Iske liye sabse zaroori dawa Vitamin-M hai - M for Mother.\""
-  },
-  {
-   "type": "p",
-   "text": "Bachcha samjha - maa ki dekh-rekh, pyaar aur samay hi asli tonic hai."
-  },
-  {
-   "type": "p",
-   "text": "POEM - \"I Cannot Remember My Mother\": Kabhi kabhi maa ki shakal yaad nahi rehti, par uski awaaz, uski khushbu aur uski mamta hamesha saath rehti hai. Kavita ka saar: maa yaadon me hamesha zinda rehti hai."
   },
   {
    "type": "table",
@@ -260,6 +417,60 @@
        "type": "case"
       }
      ]
+    },
+    {
+     "name": "Exercise (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Kahani ka saar apne shabdon me likho.",
+       "a": "Bachcha bimaar hota hai; maa din-raat seva karti hai; doctor kehta hai asli dawa Vitamin-M (maa ka pyaar) hai."
+      },
+      {
+       "q": "Maa aur bachche ke do-do gun likho.",
+       "a": "Maa: niswarth aur dhairya; bachcha: pehle laparvah, phir samajhdaar aur krityagy."
+      },
+      {
+       "q": "\"Vitamin-M\" ka arth kya hai?",
+       "a": "Maa ka pyaar aur dekh-rekh - M for Mother, sabse bada tonic."
+      },
+      {
+       "q": "Kahani ke do vishay likho.",
+       "a": "Maa ka niswarth pyaar; parivar me kadr aur seva ka mahatva."
+      },
+      {
+       "q": "Kavita \"I Cannot Remember My Mother\" ka bhaav?",
+       "a": "Maa ki yaad aur virah - chehra yaad nahi, par uski soor, khushbu aur ehsaas yaad hai."
+      },
+      {
+       "q": "Aap apni maa ke liye kya kar sakte ho?",
+       "a": "Unki madad, samman, unka samay dena, chhoti-chhoti khushi dena (unmukt jawab)."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Bachche ko maa ki mehnat kab samajh aayi?",
+       "a": "Bimaari ke samay, jab maa ne din-raat uski seva ki."
+      },
+      {
+       "q": "Maa ki seva me \"time\" ka kya mahatva tha?",
+       "a": "Dawa ke saath samay dena - bina aaram ki dekh-rekh - hi sabse bada ilaaj bana."
+      },
+      {
+       "q": "Kavita me kavi ko maa ki kya-kya yaad hai?",
+       "a": "Lori ki soor, khushbu, sparsh aur ehsaas - chehra nahi."
+      },
+      {
+       "q": "Ek line me likho ki parivar ka mahatva kya hai.",
+       "a": "Parivar wahi hai jo bina keemat apna samay aur pyaar deta hai - sahara aur suraksha."
+      }
+     ],
+     "deep": true
     }
    ],
    "tag": "board-enriched"
@@ -270,5 +481,14 @@
    "title": "Yaad rakho",
    "text": "Maa ka pyaar - sabse badi dawa."
   }
- ]
+ ],
+ "deep_points": [
+  "Ek bachche ki maa subah jaldi uthti hai - khana banati, bag ready karti, aur bachche ko school bhejti hai.",
+  "Ek din bachcha bimaar pad gaya. Maa ne poora din uske paas bitaya - dawa, soup aur kahaniyan.",
+  "Doctor ne kaha - \"Iske liye sabse zaroori dawa Vitamin-M hai - M for Mother.\"",
+  "Bachcha samjha - maa ki dekh-rekh, pyaar aur samay hi asli tonic hai.",
+  "POEM - \"I Cannot Remember My Mother\": Kabhi kabhi maa ki shakal yaad nahi rehti, par uski awaaz, uski khushbu aur uski mamta hamesha saath rehti hai. Kavita ka saar: maa yaadon me hamesha zinda rehti hai."
+ ],
+ "deepened": true,
+ "deep_prefix": 2
 }

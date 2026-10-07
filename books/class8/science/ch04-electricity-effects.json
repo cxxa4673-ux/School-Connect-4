@@ -15,6 +15,194 @@
    "text": "Bijli se garmi bhi, magnet bhi - current ke do kaam!"
   },
   {
+   "type": "h2",
+   "text": "1. Vidyut dhara aur uske asar",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Bijli ke taar me charge ka bahav (current) hota hai - ampere me naapte hain. Kuchh padarth current ko aasani se jaane dete hain (conductors - taamba, aluminium) aur kuchh rok dete hain (insulators - rabber, lakdi, plastic). Jab current kisi taar se guzarta hai to teen main asar dikh sakte hain: garmi, chumbak (magnetic) aur prakash. Lamp, heater aur bulb garmi ke asar par chalte hain; motor, bell aur speaker chumbak ke asar par.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Asar",
+    "Kaise",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Heating effect",
+     "Current se taar garam",
+     "Heater, iron, bulb, fuse"
+    ],
+    [
+     "Magnetic effect",
+     "Current wale taar ke aas-paas chumbak-kshetra",
+     "Motor, bell, speaker"
+    ],
+    [
+     "Chemical effect",
+     "Current se rasayanik badlav",
+     "Battery charge, electroplating"
+    ],
+    [
+     "Lighting effect",
+     "Garmi se roshni",
+     "Bulb, CFL, LED"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Heating effect aur fuse",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Garmi (heating effect) ka asar: taar jitna patla aur lamba hoga, utni zyada garmi (resistance zyada). Isliye heater ke taar motti (nichrome) aur bulb ka filament patla hoti hai. Isi asar se \"fuse\" kaam karta hai - ghar ke bijli-taal me patla taar lagta hai; zyada current aaye to woh pighal kar circuit tod deta hai aur bade upkaran (appliances) bach jaate hain. Circuit me fuse hamesha \"live\" taar me lagta hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Upkaran",
+    "Kaunsa asar"
+   ],
+   "rows": [
+    [
+     "Bulb / LED",
+     "Heating-light"
+    ],
+    [
+     "Heater / iron",
+     "Heating"
+    ],
+    [
+     "Fuse",
+     "Heating - safety ke liye"
+    ],
+    [
+     "Electric bell",
+     "Magnetic"
+    ],
+    [
+     "Fan / motor",
+     "Magnetic"
+    ],
+    [
+     "Electromagnet (crane)",
+     "Magnetic - bhaari loha uthana"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Magnetic effect aur electromagnet",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Oersted ne 1820 me dekha - current wale taar ke paas rakhi compass sui hilti hai. Matlab current ke aas-paas \"chumbak-kshetra\" (magnetic field) banta hai. Isse \"electromagnet\" banta hai: loha ki keel par insulated taar lipte, current do - keel chumbak ban jaati hai; current band ho to chumbak-khatam. Isi tarah electric bell, motor, fan, crane aur speaker chalte hain. Chumbak ke do dhruv hote hain - north-south; same dhruv ek doosre ko dhakelte hain, alag-alag khinchte hain.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Ghar ke bijli circuit me fuse kyun lagta hai? Chain me samjhao.",
+     ""
+    ],
+    [
+     "(1) Zyada upkaranon se zyada current maang banta hai.",
+     ""
+    ],
+    [
+     "(2) Kharab upkaran ya short-circuit se current hadd se zyada ho jaata hai.",
+     ""
+    ],
+    [
+     "(3) Bina bachaav wale taar garam hokar aag pakad sakte hain.",
+     ""
+    ],
+    [
+     "(4) Fuse ka patla taar zyada current par pighal jaata hai - circuit turant toot jaata hai.",
+     ""
+    ],
+    [
+     "(5) Isliye upkaran aur ghar dono bach jaate hain. Aakhir me likho: fuse ek sasta guard hai - iski \"ampere\" rating sahi lagni chahiye.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: fuse ki jagah taar ya panni (coin) lagana. Usse bachaav khatam ho jaata hai - bijli ka jhatka lag sakta hai aur aag bhi lag sakti hai. Hamesha sahi rating ka fuse lagao."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: \"MCB\" (Miniature Circuit Breaker) aaj fuse ki jagah aata hai - current zyada hone par switch khud off ho jaata hai; usse dobara \"on\" kar sakte hain. Aur bijli ke kaam me \"live, neutral aur earth\" teen taar hote hain - geela haath aur kharab earth bilkul khatarnak hote hain."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Oersted ne kya khoja?   (Uttar: Current wale taar ke paas chumbak-kshetra hota hai - magnetic effect.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Electromagnet ko chumbak kaise banate hain?   (Uttar: Insulated taar ki kanghi (coil) me current dene se - current band hone par chumbakatv khatam.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Safety check",
+   "text": "Ghar ke bijli-taal dekho: fuse/MCB ki rating kya likhi hai? Koi taar jali hui dikhe to bado ko batao. Neeche likho: bijli ki do savdhaniyan.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Bijli ke taar me charge ka bahav (current) hota hai - ampere me naapte hain.",
+    "Heating effect: current taron se guzarte waqt garmi paida karta hai - heater, iron, bulb, toaster.",
+    "Fuse: patla taar jo zyada current par pighal kar circuit tod deta hai - ghar bachaata hai.",
+    "Magnetic effect: Oersted ne dekha ki current wale taar ke paas compass sui hilti hai.",
+    "Electromagnet: lohe ki keel par insulated taar lipto, current do - magnet ban gaya; current hatao - magnet khatam.",
+    "Electromagnet ke upyog: bell, crane (kabadi uthana), door lock, motor, speaker.",
+    "Bijli se bachav: sookhe haath, pura taar, MCB/fuse, bijli ke kaam me bade se madad."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -35,18 +223,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Bijli ke taar me charge ka bahav (current) hota hai - ampere me naapte hain."
-  },
-  {
-   "type": "p",
-   "text": "Heating effect: current taron se guzarte waqt garmi paida karta hai - heater, iron, bulb, toaster."
-  },
-  {
-   "type": "p",
-   "text": "Fuse: patla taar jo zyada current par pighal kar circuit tod deta hai - ghar bachaata hai."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -61,22 +237,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Magnetic effect: Oersted ne dekha ki current wale taar ke paas compass sui hilti hai."
-  },
-  {
-   "type": "p",
-   "text": "Electromagnet: lohe ki keel par insulated taar lipto, current do - magnet ban gaya; current hatao - magnet khatam."
-  },
-  {
-   "type": "p",
-   "text": "Electromagnet ke upyog: bell, crane (kabadi uthana), door lock, motor, speaker."
-  },
-  {
-   "type": "p",
-   "text": "Bijli se bachav: sookhe haath, pura taar, MCB/fuse, bijli ke kaam me bade se madad."
   },
   {
    "type": "table",
@@ -199,6 +359,68 @@
        "a": "Sookhe haath, kharab taar theek karna, MCB, bade ka sahara, geeli jagah se bachav."
       }
      ]
+    },
+    {
+     "name": "Exercise (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Conductor aur insulator me antar likho.",
+       "a": "Conductor current jaane deta hai (taamba); insulator rok deta hai (rabber)."
+      },
+      {
+       "q": "Heating effect ke do upyog likho.",
+       "a": "Heater/iron aur bulb - garmi/roshni ke liye."
+      },
+      {
+       "q": "Fuse kis dhaatu ka banate hain aur kyun?",
+       "a": "Sasta aur kam pighalne wala dhaatu - zyada current par turant pighal jaata hai."
+      },
+      {
+       "q": "Magnetic effect ke do upyog likho.",
+       "a": "Fan/motor, electric bell, crane ka electromagnet."
+      },
+      {
+       "q": "Electromagnet aur pakka chumbak me antar?",
+       "a": "Electromagnet current se on-off hota hai; pakka chumbak laak se."
+      },
+      {
+       "q": "Bijli ke circuit me earth taar kyun lagta hai?",
+       "a": "Jhatka/leak se bachaav ke liye - current zameen me chala jaata hai."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Resistance kya hai?",
+       "a": "Current ke raaste ka rukaavat - patla-lamba taar zyada."
+      },
+      {
+       "q": "Nichrome kis kaam aata hai?",
+       "a": "Heater/fuse ke taar ke liye - garmi pahanchane wala."
+      },
+      {
+       "q": "MCB kya hai?",
+       "a": "Auto switch that trips on overload - fuse ka naya roop."
+      },
+      {
+       "q": "Bijli ka jhatka lagna se kaise bachein?",
+       "a": "Geela haath nahi, switch se band, plastic-rabber insulated taar."
+      },
+      {
+       "q": "Motor me kya badalta hai?",
+       "a": "Bijli ki urja ko gati (motion) me - magnetic effect se."
+      },
+      {
+       "q": "Ek line: Oersted ka prayog ka kya matlab?",
+       "a": "Bijli aur chumbakatv juDe hain - ek se doosra banta hai."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -208,5 +430,16 @@
    "title": "Yaad rakho",
    "text": "Bijli bekar nahi jaati - ya garmi banti hai ya magnet."
   }
- ]
+ ],
+ "deep_points": [
+  "Bijli ke taar me charge ka bahav (current) hota hai - ampere me naapte hain.",
+  "Heating effect: current taron se guzarte waqt garmi paida karta hai - heater, iron, bulb, toaster.",
+  "Fuse: patla taar jo zyada current par pighal kar circuit tod deta hai - ghar bachaata hai.",
+  "Magnetic effect: Oersted ne dekha ki current wale taar ke paas compass sui hilti hai.",
+  "Electromagnet: lohe ki keel par insulated taar lipto, current do - magnet ban gaya; current hatao - magnet khatam.",
+  "Electromagnet ke upyog: bell, crane (kabadi uthana), door lock, motor, speaker.",
+  "Bijli se bachav: sookhe haath, pura taar, MCB/fuse, bijli ke kaam me bade se madad."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

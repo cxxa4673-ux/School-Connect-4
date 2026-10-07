@@ -15,6 +15,199 @@
    "text": "Paani Re Paani (Nibandh) - nibandh | bhav-arth, shabd aur abhyas."
   },
   {
+   "type": "h2",
+   "text": "1. निबंध का सार",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "यह निबंध पानी की महिमा और उसकी समस्या - दोनों पर है। पानी के बिना जीवन नहीं, बादल, नदी, तालाब, वर्षा सब पानी के रूप हैं। पर मनुष्य पानी को गंदा कर रहा है और बरबाद कर रहा है। लेखक चेतावनी देता है: आज पानी बचाओगे, तभी कल जीवन बचेगा।",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "जल के रूप",
+    "विवरण"
+   ],
+   "rows": [
+    [
+     "वर्षा",
+     "आकाश से गिरता जल"
+    ],
+    [
+     "नदी",
+     "बहता जल - जीवन की धारा"
+    ],
+    [
+     "तालाब/झील",
+     "ठहरा जल"
+    ],
+    [
+     "भूजल",
+     "जमीन के नीचे का जल"
+    ],
+    [
+     "बर्फ",
+     "ठंडे प्रदेशों में जल का ठोस रूप"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. शब्दार्थ",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "शब्द",
+    "अर्थ"
+   ],
+   "rows": [
+    [
+     "जल",
+     "पानी"
+    ],
+    [
+     "स्रोत",
+     "कहाँ से आता है - मूल"
+    ],
+    [
+     "संचय",
+     "इकट्ठा करना"
+    ],
+    [
+     "दूषित",
+     "गंदा - प्रदूषित"
+    ],
+    [
+     "वर्षा",
+     "बरसात"
+    ],
+    [
+     "भूमिगत",
+     "जमीन के नीचे"
+    ],
+    [
+     "संकट",
+     "मुसीबत"
+    ],
+    [
+     "संरक्षण",
+     "बचाना - सुरक्षा"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. पानी बचाने के उपाय",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "छोटी-छोटी आदतें बहुत पानी बचाती हैं: नल बंद करना, बरसात का पानी जमा करना (वाटर हार्वेस्टिंग), बाल्टी से नहाना, बर्तन नल के नीचे नहीं - टब में धोना, फ़्लश में पानी कम करना, पौधों को सुबह-शाम देना। \"बूंद-बूंद बचाओ, जीवन बचाओ।\"",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "प्रश्न: पानी बचाने के पाँच उपाय लिखो और बताओ क्यों ज़रूरी हैं।",
+     ""
+    ],
+    [
+     "(1) नल को खुला न छोड़ें - बरबादी रुकेगी।",
+     ""
+    ],
+    [
+     "(2) वर्षा का जल जमा करें - भूजल बढ़ेगा।",
+     ""
+    ],
+    [
+     "(3) बाल्टी से नहाएँ, शॉवर से नहीं।",
+     ""
+    ],
+    [
+     "(4) हानि (लीक) वाले नल-पाइप ठीक करवाएँ।",
+     ""
+    ],
+    [
+     "(5) पौधों को सुबह या शाम को पानी दें - भाप कम बनेगी।",
+     ""
+    ],
+    [
+     "(6) अंत में लिखो: पानी बचाना = जीवन बचाना।",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "गलती: \"पानी बरबाद करना\" को छोटी बात समझना। परीक्षा में कारण वाले प्रश्न आते हैं - \"भविष्य में पानी का संकट\" कैसे आएगा, यह भी लिखो।"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "याद रखो: धरती पर मात्र लगभग 3% पानी ताज़ा है, और उसमें भी काफ़ी हिस्सा बर्फ में बंधा है। इसलिए पानी की एक-एक बूंद कीमती है।"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "भूजल क्या है?   (Uttar: जमीन के नीचे इकट्ठा पानी।)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "वाटर हार्वेस्टिंग क्या है?   (Uttar: बरसात के पानी को इकट्ठा करना।)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "पानी का हिसाब",
+   "text": "एक दिन अपने घर में पानी के उपयोग का अनुमान लगाओ - नहाना, बर्तन, कपड़े, पीना। अंत में लिखो: कहाँ पानी बचाया जा सकता है।",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Paani ke bina jeevan sambhav nahi.",
+    "Paani ke srot - nadi, talab, kuan, barish.",
+    "Paani ki kami aur pradushan.",
+    "Rajasthan ke tanke - jal sangrah ki parampara.",
+    "Boond-boond bachao; drip sinchai se kam paani.",
+    "Vishay: jal sanrakshan aur samajik zimmedari."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -31,14 +224,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Paani ke bina jeevan sambhav nahi."
-  },
-  {
-   "type": "p",
-   "text": "Paani ke srot - nadi, talab, kuan, barish."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -53,22 +238,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Paani ki kami aur pradushan."
-  },
-  {
-   "type": "p",
-   "text": "Rajasthan ke tanke - jal sangrah ki parampara."
-  },
-  {
-   "type": "p",
-   "text": "Boond-boond bachao; drip sinchai se kam paani."
-  },
-  {
-   "type": "p",
-   "text": "Vishay: jal sanrakshan aur samajik zimmedari."
   },
   {
    "type": "table",
@@ -185,6 +354,68 @@
        "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
       }
      ]
+    },
+    {
+     "name": "आगे के प्रश्न (उत्तर सहित)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "पानी के बिना जीवन क्यों नहीं?",
+       "a": "क्योंकि जीव-जंतु, पेड़-पौधे और मनुष्य सब पानी पर निर्भर हैं।"
+      },
+      {
+       "q": "पानी प्रदूषित कैसे होता है?",
+       "a": "गंदगी, कारखानों के कचरे और नालियों से - दूषित जल से बीमारियाँ फैलती हैं।"
+      },
+      {
+       "q": "भूजल घट क्यों रहा है?",
+       "a": "ज़रूरत से ज़्यादा निकासी और वर्षा के पानी का जमीन में न जाने से।"
+      },
+      {
+       "q": "\"संरक्षण\" का अर्थ लिखो।",
+       "a": "बचाना - सुरक्षित रखना।"
+      },
+      {
+       "q": "पानी का सबसे बड़ा स्रोत क्या है?",
+       "a": "समुद्र और वर्षा - नदियाँ-तालाब पानी के घर हैं।"
+      },
+      {
+       "q": "बूंद-बूंद क्यों बचानी चाहिए?",
+       "a": "क्योंकि पानी की मात्रा सीमित है - हर बूंद जीवन है।"
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "व्याकरण और भाषा",
+     "type": "extra",
+     "items": [
+      {
+       "q": "\"जल\" के तीन पर्यायवाची लिखो।",
+       "a": "पानी, वारि, नीर।"
+      },
+      {
+       "q": "\"दूषित\" का विलोम लिखो।",
+       "a": "शुद्ध / स्वच्छ।"
+      },
+      {
+       "q": "\"वर्षा\" से बना एक शब्द लिखो।",
+       "a": "वर्षाकाल / बरसात।"
+      },
+      {
+       "q": "एक नारा लिखो जल बचाने का।",
+       "a": "\"एक बूंद बचाओ, एक जीवन बचाओ।\""
+      },
+      {
+       "q": "\"नदी\" शब्द का लिंग क्या है?",
+       "a": "स्त्रीलिंग।"
+      },
+      {
+       "q": "निबंध और कहानी में एक अंतर लिखो।",
+       "a": "निबंध में विचार और जानकारी होती है; कहानी में घटनाएँ और पात्र होते हैं।"
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -194,5 +425,15 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: ank (numbers) ke saath likho - answers prabhavi hote hain."
   }
- ]
+ ],
+ "deep_points": [
+  "Paani ke bina jeevan sambhav nahi.",
+  "Paani ke srot - nadi, talab, kuan, barish.",
+  "Paani ki kami aur pradushan.",
+  "Rajasthan ke tanke - jal sangrah ki parampara.",
+  "Boond-boond bachao; drip sinchai se kam paani.",
+  "Vishay: jal sanrakshan aur samajik zimmedari."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

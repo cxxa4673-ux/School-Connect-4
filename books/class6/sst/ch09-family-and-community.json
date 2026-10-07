@@ -15,6 +15,180 @@
    "text": "Parivaar chhota ho ya bada - sabse pehli paathshala!"
   },
   {
+   "type": "h2",
+   "text": "1. Parivaar kya hai?",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Parivaar samaj ki sabse chhoti ikai hai - kuch log jo ek doosre se prem, zimmedari aur sahyog se jude rehte hain. Parivaar me hum janm lete hain aur wahin sabse pehle bhasha, aadar, prem aur parampara seekhte hain.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Parivaar do mukhya prakar ke hote hain: ekal parivaar (nuclear - maa-baap aur bachche) aur sanyukt parivaar (joint - dada-dadi, chacha-chachi, bhai-behen sab ek saath). Kabhi-kabhi adhik bade parivaar bhi hote hain - sab ek hi chhat ke neeche.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Parivaar ka prakar",
+    "Kaun-kaun hote hain",
+    "Khaas baat"
+   ],
+   "rows": [
+    [
+     "Ekal (nuclear)",
+     "maa, pita, bachche",
+     "kam saadasya, zyada nijji jagah"
+    ],
+    [
+     "Sanyukt (joint)",
+     "dada-dadi, chacha-chachi, bhai-behen",
+     "sab kaam baant kar, bada aashray"
+    ],
+    [
+     "Purvaj (parivar ka ped)",
+     "pehle se aage tak ke rishte",
+     "vaansh aur virasat se judav"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Rishte kaise bante hain? Khoon se (jaise bhai-behen, maa-baap) ya shaadi se (jaise chachi, mausa, bahu). In sab rishton ka apna aadar hota hai aur unka apna kaam hota hai.",
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Samuday (community) kya hai?",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Jab kai parivaar ek hi jagah rehte hain aur milkar kaam karte hain, to wo samuday banate hain. Gaon ka samuday, mohalle ka samuday, school ka samuday - sab ke kuch sajha niyam aur sajha kaam hote hain (jaise mela, safai, tyohaar, madad).",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Samuday me hum sabse asli seekh paate hain: miljul kar rehna, aur niyamon ka aadar, dusre ke vichaaron ka samman aur zaroorat ke samay sahyog. Ek achha nagrik wahin banta hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Samuday",
+    "Sajha kaam"
+   ],
+   "rows": [
+    [
+     "Parivaar samuday",
+     "rishton ki dekhbhal, achhe sanskar"
+    ],
+    [
+     "Mohalla samuday",
+     "safai, suraksha, tyohaar miljul kar"
+    ],
+    [
+     "Gaon/samuday",
+     "panchayat, kuan/talab ki dekhbhal, mela"
+    ],
+    [
+     "School samuday",
+     "padhai, khel, anushasan aur sahyog"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Sanyukt parivaar ke do laabh likho.",
+     ""
+    ],
+    [
+     "(1) Sab kaam baant liya jaata hai - dekhbhal, khana, bachchon ki nigrani.",
+     ""
+    ],
+    [
+     "(2) Bade-buron ka anubhav aur unka prem sabko milta hai.",
+     ""
+    ],
+    [
+     "(3) Mushkil samay me madad turant milti hai (bimaari ya paisa).",
+     ""
+    ],
+    [
+     "(4) Bachche zyada rishte aur parampara seekhte hain. Isi tarah likho: ekal parivaar me zyada nijji jagah aur freedom milti hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: ek parivaar ke prakar ko doosre se achha/bura kehna. Har prakar ke apne fayde aur apni mushkilein hain. Pariksha me dono ke laabh likh lo - yahi santulit jawab hota hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: \"samuday\" shabd \"sam\" (saath) aur \"uday\" (uthna/badna) se juda hai - matlab milkar aage badhna. Isi liye samuday me sahyog sabse zaroori hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Ekal parivaar me kaun log hote hain?   (Uttar: Maa, pita aur unke bachche.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Samuday ko ek udaharan do.   (Uttar: Mohalla ya gaon - jahan log mil kar safai aur tyohaar karte hain.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Mera parivaar ka ped",
+   "text": "Ek kaagaz par apne parivaar ka ped banao - dada-dadi se lekar tum tak. Har naam ke neeche ek kaam likho jo wo ghar me karte hain. Ant me likho: sabse zaroori kaam kaun sa lagta hai aur kyun.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Parivaar ke prakar: ekal (nuclear - maa-baap-bachche) aur sanyukt (joint - dada-dadi, chacha-chachi ke saath).",
+    "Parivaar me hum bhasha, aadar, sahajog aur parampara seekhte hain.",
+    "Samuday (community) ek bade parivaar jaisa hota hai - padosi, mohalla, gaon, muhalla.",
+    "Samuday ki bhalai ke liye panchayat, mohalla samiti, samaroh aur sahyog kaam karte hain.",
+    "Migrating parivaar naye samuday me jaate hain - aur naye riti-riwaz seekhte hain."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -35,14 +209,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Parivaar ke prakar: ekal (nuclear - maa-baap-bachche) aur sanyukt (joint - dada-dadi, chacha-chachi ke saath)."
-  },
-  {
-   "type": "p",
-   "text": "Parivaar me hum bhasha, aadar, sahajog aur parampara seekhte hain."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -53,18 +219,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Samuday (community) ek bade parivaar jaisa hota hai - padosi, mohalla, gaon, muhalla."
-  },
-  {
-   "type": "p",
-   "text": "Samuday ki bhalai ke liye panchayat, mohalla samiti, samaroh aur sahyog kaam karte hain."
-  },
-  {
-   "type": "p",
-   "text": "Migrating parivaar naye samuday me jaate hain - aur naye riti-riwaz seekhte hain."
   },
   {
    "type": "table",
@@ -176,6 +330,68 @@
        "a": "Apne shabdon me likho: Parivaar ke prakar: ekal (nuclear - maa-baap-bachche) aur sanyukt (joint - dada-dadi, chacha-chachi ke saath). Parivaar me hum bhasha, aadar, sahajog aur parampara seekhte hain."
       }
      ]
+    },
+    {
+     "name": "Aage ke prashn (jawab ke saath)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Parivaar samaj ki sabse chhoti ikai kyun hai?",
+       "a": "Kyunki kuch log milkar sabse pehla samaj banate hain, jahan se seekh shuru hoti hai."
+      },
+      {
+       "q": "Sanyukt parivaar me kaun-kaun rehte hain?",
+       "a": "Dada-dadi, maa-baap, chacha-chachi, bhai-behen - sab ek saath."
+      },
+      {
+       "q": "Rishte do kaise bante hain?",
+       "a": "Khoon ke rishte (bhai-behen) aur shaadi ke rishte (chachi, mausa)."
+      },
+      {
+       "q": "Samuday me bachche kya seekhte hain?",
+       "a": "Miljul kar rehna, niyam maanna, aadar aur sahyog."
+      },
+      {
+       "q": "Gaon ke samuday ka ek sajha kaam likho.",
+       "a": "Talab/kuan ki dekhbhal, safai ya mela-milap."
+      },
+      {
+       "q": "Ekal parivaar ka ek laabh likho.",
+       "a": "Zyada nijji jagah aur faisle jaldi ho jaate hain."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas: rishte aur zimmedari",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ghar ke kaam baantne se kya fayda hota hai?",
+       "a": "Kaam jaldi hota hai aur sab ka bojh halka rehta hai."
+      },
+      {
+       "q": "Bade-buron se hum kya seekhte hain?",
+       "a": "Anubhav, kahaniyan, parampara aur dhairya."
+      },
+      {
+       "q": "Mohalle me safai kaunsi jagah dekhni chahiye?",
+       "a": "Gali, naali, kooda-daan, park - sab."
+      },
+      {
+       "q": "Ek line likho: achha padosi kaisa hota hai?",
+       "a": "Achha padosi madad karta hai aur jhagda nahi karta."
+      },
+      {
+       "q": "Samuday me tyohaar miljul kar manaane se kya hota hai?",
+       "a": "Prem aur ekta badhti hai."
+      },
+      {
+       "q": "Apne parivaar me tum kya zimmedari nibhaate ho?",
+       "a": "Jaise padhai, chhote bhai-behen ki dekhbhal, ghar ke kaam me madad."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -185,5 +401,14 @@
    "title": "Yaad rakho",
    "text": "Parivaar aur samuday - dono se hum seekhte hain."
   }
- ]
+ ],
+ "deep_points": [
+  "Parivaar ke prakar: ekal (nuclear - maa-baap-bachche) aur sanyukt (joint - dada-dadi, chacha-chachi ke saath).",
+  "Parivaar me hum bhasha, aadar, sahajog aur parampara seekhte hain.",
+  "Samuday (community) ek bade parivaar jaisa hota hai - padosi, mohalla, gaon, muhalla.",
+  "Samuday ki bhalai ke liye panchayat, mohalla samiti, samaroh aur sahyog kaam karte hain.",
+  "Migrating parivaar naye samuday me jaate hain - aur naye riti-riwaz seekhte hain."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

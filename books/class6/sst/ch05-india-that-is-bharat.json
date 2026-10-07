@@ -11,6 +11,163 @@
  "chapterTitle": "India, That Is Bharat",
  "blocks": [
   {
+   "type": "h2",
+   "text": "1. Bharat ke naam",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Hamare desh ke do naam hain - Bharat aur India. \"Bharat\" naam purane maharaja Bharat se juda hai, jinka zikr Ramayan aur Mahabharat me aata hai. Ek aur dhaarana hai - \"Bharat Vansh\" ke logon se, jo is desh me baste the.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "\"India\" naam Sindhu nadi se aaya. Purane yunani log Sindhu ko \"Indus\" kehte the aur us paar ke desh ko \"India\". Isi tarah hamara samvidhaan kehta hai - \"India, that is Bharat\". Dono naam sahi hain aur dono desh ki pehchaan hain.",
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Bharat ki bhoomi aur seemaayein",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Bharat uttar me Himalaya se lekar dakshin me samundar tak phaila hai. Pashchim me Thar registan, purva me hari-bhari pahadiyan aur dakshin me samundri tat hain. Himalaya desh ke liye praakritik deewar jaisa hai - wo thandi hawa rokta hai aur nadiyon ko janm deta hai.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Bharat ki seema Pakistan, Nepal, Bhutan, China, Bangladesh aur Myanmar se milti hai. Samundri padosi Sri Lanka aur Maldives hain. Bharat ke aas-paas teen mahasagar hain: purva me Bangal ki Khaai, pashchim me Arab ka Samundar aur dakshin me Hind Mahasagar.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Bharat ka hissa",
+    "Khaas baat"
+   ],
+   "rows": [
+    [
+     "Uttar",
+     "Himalaya - sabse oonche pahad, barf se dhake"
+    ],
+    [
+     "Pashchim",
+     "Thar registan, Rann of Kachchh"
+    ],
+    [
+     "Purva",
+     "Brahmaputra ka maidan, hari pahadiyan"
+    ],
+    [
+     "Dakshin",
+     "Deccan pathar, samudra-tat, Kerala ke backwaters"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Vividhta aur ekta ka desh",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Bharat me 22 se zyada bhashayein aur hzaaron boliyaan hain. Har rajya ka khana, kapda, tyohaar aur nritya alag hai - phir bhi sab ek hi tiranga ke neeche rehte hain. Isi ko \"vividhta me ekta\" kehte hain.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Bharat ke lok-tantra (democracy) me sab bade-chhote, aurat-mard, saare dharmon ke log ek hi samaan hain. Samvidhaan har nagrik ko samaan adhikar deta hai. Yahi humare desh ki sabse badi visheshata hai.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: \"India, that is Bharat\" ka matlab kya hai?",
+     ""
+    ],
+    [
+     "(1) Samvidhaan ki line likho: Article 1 me likha hai \"India, that is Bharat\".",
+     ""
+    ],
+    [
+     "(2) Arth likho: desh ka ek hi hai, dono naam use kaam me laaye jaate hain.",
+     ""
+    ],
+    [
+     "(3) Ithaas likho: Bharat naam raja Bharat se, India naam Sindhu (Indus) nadi se.",
+     ""
+    ],
+    [
+     "(4) Ant me likho: dono naam desh ki ekta aur virasat ke pratik hain.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: \"India\" naam ko galat ya kam kar ke dikhana. Dono naam samvidhaan me likhe hain aur dono sahi hain - aisa likho, warna uttar adhoora lagta hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: Article 1 (samvidhaan ka pehla anuchhed) kehta hai - \"India, that is Bharat, shall be a Union of States.\""
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Bharat naam kis maharaja se juda hai?   (Uttar: Raja Bharat se (Ramayan-Mahabharat ki parampara).)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "\"India\" naam kis nadi se aaya?   (Uttar: Sindhu (Indus) nadi se.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Mera Bharat",
+   "text": "Ek page par likho: tumhara rajya, tumhari bhasha, tumhara pasandida tyohaar, tumhara pasandida khana, aur ek pahad ya nadi ka naam. Neeche 2 line likho - in sab me \"Bharat\" kaunsa ek rang dikhta hai.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Hamare desh ke do naam hain: Bharat aur India. Bharat naam \"Bharat Vansh\" aur Raja Bharat se juda hai.",
+    "Bharat ek vishal desh hai - pahad, nadiyan, maidan, registan, jungle aur samudra-tat.",
+    "Yahan kaee bhashayein, tyohaar, khaan-peen aur kapde hain - isi vividhta me ekta hai.",
+    "Hamara jhanda tiranga hai - kesariya himmat, safed shanti, hara samriddhi aur neela chakra nyay ka prateek."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -35,10 +192,6 @@
    "text": "Hamara desh - naam Bharat, aur ek anokhi vividhta!"
   },
   {
-   "type": "p",
-   "text": "Hamare desh ke do naam hain: Bharat aur India. Bharat naam \"Bharat Vansh\" aur Raja Bharat se juda hai."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -53,18 +206,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Bharat ek vishal desh hai - pahad, nadiyan, maidan, registan, jungle aur samudra-tat."
-  },
-  {
-   "type": "p",
-   "text": "Yahan kaee bhashayein, tyohaar, khaan-peen aur kapde hain - isi vividhta me ekta hai."
-  },
-  {
-   "type": "p",
-   "text": "Hamara jhanda tiranga hai - kesariya himmat, safed shanti, hara samriddhi aur neela chakra nyay ka prateek."
   },
   {
    "type": "table",
@@ -184,6 +325,68 @@
        "a": "Apne shabdon me likho: Hamare desh ke do naam hain: Bharat aur India. Bharat naam \"Bharat Vansh\" aur Raja Bharat se juda hai. Bharat ek vishal desh hai - pahad, nadiyan, maidan, registan, jungle aur samudra-tat."
       }
      ]
+    },
+    {
+     "name": "Aage ke prashn (jawab ke saath)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Bharat ke do naam kya hain?",
+       "a": "Bharat aur India."
+      },
+      {
+       "q": "Bharat ki seema kin deshon se milti hai?",
+       "a": "Pakistan, Nepal, Bhutan, China, Bangladesh aur Myanmar."
+      },
+      {
+       "q": "Himalaya desh ke liye zaroori kyun hai?",
+       "a": "Thandi hawa rokta hai, nadiyon ko janm deta hai aur barish laata hai."
+      },
+      {
+       "q": "Bharat ke teen taraf kaunse jal-raashi hain?",
+       "a": "Purva me Bangal ki Khaai, pashchim me Arab ka Samundar, dakshin me Hind Mahasagar."
+      },
+      {
+       "q": "Vividhta me ekta ka matlab kya hai?",
+       "a": "Alag bhasha, dharm, khana aur tyohaar hone par bhi sab ek desh ke log hain."
+      },
+      {
+       "q": "Samvidhaan kaunsi bhaasha me desh ki ekta dikhata hai?",
+       "a": "Article 1 me \"India, that is Bharat\" likh kar."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas: humara desh",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Bharat ka sabse ooncha pahad kaun sa hai?",
+       "a": "Mount Everest (Himalaya me, Nepal ki seema par)."
+      },
+      {
+       "q": "Bharat ka rashtrapati bhavan kaun sa hai?",
+       "a": "Rashtrapati Bhavan, New Delhi."
+      },
+      {
+       "q": "Rashtriya pakshi aur rashtriya pashu likho.",
+       "a": "Mor (peacock) aur Bagh (tiger)."
+      },
+      {
+       "q": "Ek pahad, ek nadi aur ek samundar ka naam likho.",
+       "a": "Himalaya, Ganga, Hind Mahasagar."
+      },
+      {
+       "q": "Bharat me kitni bhashayein samvidhaan me darj hain?",
+       "a": "22 bhashayein."
+      },
+      {
+       "q": "Ek line likho: humein apne desh par garv kyun hai?",
+       "a": "Kyunki yahan ki vividhta, virasat aur ekta duniya me apna saani nahi rakhti."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -193,5 +396,13 @@
    "title": "Yaad rakho",
    "text": "Vividhta me ekta - yahi Bharat ki pehchaan hai."
   }
- ]
+ ],
+ "deep_points": [
+  "Hamare desh ke do naam hain: Bharat aur India. Bharat naam \"Bharat Vansh\" aur Raja Bharat se juda hai.",
+  "Bharat ek vishal desh hai - pahad, nadiyan, maidan, registan, jungle aur samudra-tat.",
+  "Yahan kaee bhashayein, tyohaar, khaan-peen aur kapde hain - isi vividhta me ekta hai.",
+  "Hamara jhanda tiranga hai - kesariya himmat, safed shanti, hara samriddhi aur neela chakra nyay ka prateek."
+ ],
+ "deepened": true,
+ "deep_prefix": 0
 }

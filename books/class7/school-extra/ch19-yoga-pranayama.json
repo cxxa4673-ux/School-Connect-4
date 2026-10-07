@@ -15,24 +15,192 @@
    "text": "Yoga and Pranayama (Health & PE) - padho, samjho, karo."
   },
   {
-   "type": "p",
-   "text": "Yoga se sharir aur mann dono swasth."
+   "type": "h2",
+   "text": "1. Yoga kya hai?",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Surya Namaskar - 12 steps, poora vyayam."
+   "text": "Yoga sirf vyayam nahi - sharir, saans aur mann ko jodne ki vidya hai. \"Yog\" ka matlab hai \"judna\". Yoga se loch badhti hai, muscles mazboot hote hain, pet ke ango ko aaram milta hai, dhyan aur neend sudhrti hai. Yoga ke chaar bade ang: aasan (posture), pranayama (saans), dhyan (meditation) aur saaf aadat (jaisa khana-jeena). Bharatiya parampara me yoga hazaaron saal purana hai - 21 June ko Vishwa Yoga Diwas manaya jaata hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Aasan",
+    "Kaise",
+    "Faayda"
+   ],
+   "rows": [
+    [
+     "Tadasana",
+     "Seedhe khade - haath upar kheench",
+     "Lamba aur balanced banna"
+    ],
+    [
+     "Vrikshasana",
+     "Ek panv par - doosra ghutne par",
+     "Santulan aur dhyan"
+    ],
+    [
+     "Bhujangasana",
+     "Pet ke bal - sir upar uthao",
+     "Kamr aur reedh ki loch"
+    ],
+    [
+     "Vajrasana",
+     "Ghutno par baith - kamar seedhi",
+     "Paachan me madad - khane ke baad"
+    ],
+    [
+     "Shavasana",
+     "Peeth ke bal - poora aaram",
+     "Thakan-mann shaant"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Pranayama - saans ka abhyas",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Anulom-vilom aur Kapalbhati - saans ka abhyas."
+   "text": "Pranayama ka matlab hai saans par dhyan. Aasan: (1) Anulom-vilom - ek naak se saans lo, doosri se chhodo; agli baar ulta. Isse dhyan shaant aur saans barabar hoti hai. (2) Kapalbhati - tez-tez saans chhodna (pet se), saaf-suthre pet ke liye. (3) Bhramari - kaan band kar \"mmmm\" ki gunjan ke saath saans chhodo - gussa aur ghabrahat kam. (4) Bhastrika - tez saans lena-chhodna. Hamesha khali pet, khuli hawa, saaf jagah me, aur aaram se karo.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Pranayama",
+    "Kaise",
+    "Kab"
+   ],
+   "rows": [
+    [
+     "Anulom-vilom",
+     "Ek naak se lo - doosri se chhodo",
+     "Subah, padhai se pehle"
+    ],
+    [
+     "Kapalbhati",
+     "Tez chhoti saans chhodo",
+     "Subah khali pet"
+    ],
+    [
+     "Bhramari",
+     "Gunjan ke saath saans chhodo",
+     "Gussa/ghabrahat me"
+    ],
+    [
+     "Bhastrika",
+     "Tez saans lo-chhodo",
+     "Subah, thoda samay"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Yoga ke niyam",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Dhyan (meditation) se ekagrata (concentration)."
+   "text": "Yoga ke zaroori niyam: khali pet karo (khane ke 2-3 ghante baad); saaf aur hawa-daar jagah; mat par bare panv; dhile kapde; aaram se - dard tak force nahi; aasan ke beech saans rukna nahi; aur jo cheez apni shakti se bahar lage usse bachna. Bimaari, chot ya shanka ho to teacher/doctor se poochh kar karo. Roz 15-20 minute ka yoga bhi bada badlav laata hai.",
+   "deep": true
   },
   {
-   "type": "p",
-   "text": "Khaali pet, saaf jagah, saaf mat par yoga."
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Anulom-vilom pranayama kaise karte hain? Kadam likho.",
+     ""
+    ],
+    [
+     "(1) Vajrasana ya sukhasana me aaram se baitho - kamar seedhi.",
+     ""
+    ],
+    [
+     "(2) Daaye haath ki ungliyan ghutne par - bayein naak ki taraf.",
+     ""
+    ],
+    [
+     "(3) Daaye naak ko anguthe se band karo, badi naak se dhima saans lo.",
+     ""
+    ],
+    [
+     "(4) Badi naak band karo, daaye naak se dhima chhodo.",
+     ""
+    ],
+    [
+     "(5) Ab ulta dohraao - yeh ek chakkar. Aakhir me likho: 5 minuti roz karne se dhyan aur mansik shaanti badhti hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: pranayama ko zor se ya rafafe me karna - isse chakkar aa sakte hain. Kabhi khane ke turant baad na karo; aur kapalbhati/bhastrika tez wale pranayama bade teacher ki dekh-rekh me hi karo."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: 21 June - Vishwa Yoga Diwas (United Nations ne 2014 me manao), kyunki yeh saal ka sabse lamba din hota hai (Uttar golardh me). \"Surya Namaskar\" 12 step ka poorna vyayam hai - poore sharir ko halchal deta hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Yoga ka matlab kya hai?   (Uttar: \"Judna\" - sharir, saans aur mann ka jod.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Shavasana ka faayda kya hai?   (Uttar: Poora aaram - thakan aur mansik tanav kam karta hai.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Yoga diary",
+   "text": "Ek hafta roz shuru me Tadasana-Vrikshasana, ant me Shavasana karo. Har din diary me likho: kitne minute, kaisa laga, saans kaisi rahi.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Yoga se sharir aur mann dono swasth.",
+    "Surya Namaskar - 12 steps, poora vyayam.",
+    "Anulom-vilom aur Kapalbhati - saans ka abhyas.",
+    "Dhyan (meditation) se ekagrata (concentration).",
+    "Khaali pet, saaf jagah, saaf mat par yoga."
+   ],
+   "deep": true
   },
   {
    "type": "table",
@@ -152,6 +320,68 @@
        "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
       }
      ]
+    },
+    {
+     "name": "Exercise (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Yoga ke chaar ang likho.",
+       "a": "Aasan, pranayama, dhyan aur saaf aadat (jeevan-shaili)."
+      },
+      {
+       "q": "Vajrasana kab karte hain?",
+       "a": "Khane ke baad aaram se - paachan me madad karta hai."
+      },
+      {
+       "q": "Anulom-vilom se kya faayda?",
+       "a": "Saans barabar, dhyan shaant aur stress kam."
+      },
+      {
+       "q": "Bhramari se kis cheez me aaram?",
+       "a": "Gussa aur ghabrahat me - gunjan ke saath saans chhodne se."
+      },
+      {
+       "q": "Yoga khali pet kyun karte hain?",
+       "a": "Paachan sahi rahe aur bhaari pet me discomfort na ho."
+      },
+      {
+       "q": "Vishwa Yoga Diwas kab manate hain?",
+       "a": "21 June."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Tadasana ka aakaar kaisa?",
+       "a": "Seedha khada - haath upar, sharir lamba."
+      },
+      {
+       "q": "Vrikshasana kis cheez ki practice hai?",
+       "a": "Santulan (balance) aur ekagrata ki."
+      },
+      {
+       "q": "Bhujangasana kis hisse ko laabh?",
+       "a": "Reedh (spine) aur kamar ko - loch badhti hai."
+      },
+      {
+       "q": "Yoga ke do niyam likho.",
+       "a": "Khali pet; saaf-hawadar jagah; dhile kapde; force na karna."
+      },
+      {
+       "q": "Surya Namaskar me kitne step?",
+       "a": "12."
+      },
+      {
+       "q": "Ek line: yoga kis liye sabse zaroori?",
+       "a": "Mann aur sharir dono ko shaant aur swasth rakhne ke liye."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -161,5 +391,14 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
   }
- ]
+ ],
+ "deep_points": [
+  "Yoga se sharir aur mann dono swasth.",
+  "Surya Namaskar - 12 steps, poora vyayam.",
+  "Anulom-vilom aur Kapalbhati - saans ka abhyas.",
+  "Dhyan (meditation) se ekagrata (concentration).",
+  "Khaali pet, saaf jagah, saaf mat par yoga."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

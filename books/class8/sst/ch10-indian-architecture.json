@@ -15,6 +15,191 @@
    "text": "Pathar me likhi kahani - mandir se mahal tak!"
   },
   {
+   "type": "h2",
+   "text": "1. Prachin sthapatya",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Bharatiya architecture me itihaas chhupa hai - prachin (Sindhu, Maurya, Gupta), madhyakaali (mandir, masjid, kila) aur adhunik (colonial, naya Bharat). Prachin nirman: Mohenjodaro ka snanagar (Great Bath), Harappa ka gudam, Sanchi ka stup, Mahabalipuram ke rath mandir (patthar ka naksha), Ellora-Ajanta ki len-gufaayein, aur \"stambh\" (Ashok stambh) - chakra-pashan ka behtareen naksha.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Nirman",
+    "Kaal",
+    "Khaas baat"
+   ],
+   "rows": [
+    [
+     "Mohenjodaro snanagar",
+     "Sindhu sabhyata",
+     "Nagar-yojana, nal-pani"
+    ],
+    [
+     "Sanchi stup",
+     "Maurya ke baad",
+     "Buddha ke avshesh - adha gol chhatra"
+    ],
+    [
+     "Ellora/Ajanta",
+     "Gupta ke baad",
+     "Patthar kati gufaayein, chitra"
+    ],
+    [
+     "Mahabalipuram",
+     "Pallav",
+     "Patthar ke rath - ek hi chattan se kate"
+    ],
+    [
+     "Ashok stambh",
+     "Maurya",
+     "Sinh-shirsh, dhamma-lipi"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Mandir shaili - nagara, dravida, vesara",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Mandir ke teen bade shaili: (1) Nagara (uttar Bharat) - shikhra upar-oncha, garbhagriha me murti, Khajuraho, Konark, Sun Mandir; (2) Dravida (dakshin Bharat) - gopuram bada dwar, viman upar, Brihadeshwara (Thanjavur), Meenakshi (Madurai); (3) Vesara (beech ka ilaaka - Deccan) - dono ka mel, jaise Belur-Halebidu ke mandir. Mandir ka naksha: pravesh dwar, mandap, antaral, garbhagriha, shikhra - aur bahar pravartan path.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shaili",
+    "Kshetra",
+    "Khaas"
+   ],
+   "rows": [
+    [
+     "Nagara",
+     "Uttar Bharat",
+     "Shikhra uncha - Khajuraho, Konark"
+    ],
+    [
+     "Dravida",
+     "Dakshin Bharat",
+     "Gopuram dwar - Brihadeshwara, Madurai"
+    ],
+    [
+     "Vesara",
+     "Deccan",
+     "Dono ka mel - Belur, Halebidu, Somnathpur"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Islami-kala aur colonial sthapatya",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Madhyakaali Islami sthapatya: gumbad (dome), mehrab (arch), minar, charbagh (bagicha) aur sangemarmar par naksh - jaise Qutub Minar, Alai Darwaza, Fatehpur Sikri, Taj Mahal, Red Fort, Jama Masjid. Colonial daur me: (1) Indo-Saracenic - gothic (Victoria Terminus, Bombay), (2) neoclassical - columns aur gumbad (Raj Bhavan), (3) naye shahar - Lutyens ki Delhi (India Gate, Parliament House). Azadi ke baad: Chandigarh (Le Corbusier), modern - lekin nirmaan me patthar ki purani kala phir se.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Mandir ke naksha ke mukhya bhaag likho (pravesh se garbhagriha tak).",
+     ""
+    ],
+    [
+     "(1) Pravesh dwar aur gopuram/shikhra - bahar se dikhne wala bhaag.",
+     ""
+    ],
+    [
+     "(2) Mandap - sabha-bhavan jahan log baithte hain.",
+     ""
+    ],
+    [
+     "(3) Antaral - mandap aur garbhagriha ke beech ka rasta.",
+     ""
+    ],
+    [
+     "(4) Garbhagriha - murti wala pavitr sthaan.",
+     ""
+    ],
+    [
+     "(5) Upar shikhra/viman aur bahar pravartan path. Aakhir me likho: yahi \"vastu-purush-mandal\" par bana - ek naksha par poora mandir.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: Nagara aur Dravida ko sirf \"taraf\" se pehchaanna. Antar hai shikhra aur gopuram me - uttar me uncha shikhra upar, dakshin me bada gopuram dwar ke upar."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: \"sthapati\" aur \"shilpi\" ke naam bhi itihaas me hain - jaise Mandan, Vishwakarma ke vanshaj, aur Chola ka Raja Raja Chola ne Brihadeshwara mandir banwaya. Stambh, gumbad, mehrab aur nakkaash - Bharatiya kala ka judta hua dhaara hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Nagara aur Dravida me ek-ek udaharan?   (Uttar: Nagara - Khajuraho/Konark; Dravida - Brihadeshwara/Madurai.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Indo-Saracenic kya hai?   (Uttar: Gothic + Islami kala ka mel - jaise Victoria Terminus, Bombay.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Mera nirman chitra",
+   "text": "Apne shahar ka koi purana nirman chuno (mandir/masjid/church/haweli). Uske gumbad/mehrab/shikhra ki 5 line me likho aur chitra banao.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Bharatiya architecture me sthapatya (architecture) ka itihaas chhupa hai - prachin, madhyakaalin aur aadhunik daur.",
+    "Prachin: Mohenjodaro ke snanagar aur kaun, Sanchi ka stup, Mahabalipuram ke rath mandir, Ellora-Ajanta ki gufaayein.",
+    "Mandir shaili: nagara (uttar - shikhra upar), dravida (dakshin - gopuram), aur vesara (donon ka mishran).",
+    "Madhyakaalin: Qutab Minar (indo-islamic), Taj Mahal (safed sangmarmar, Mughal), Fatehpur Sikri, Charminar.",
+    "Aadhunik: Lutyens ka New Delhi, Parliament House, aur aaj ke \"green buildings\".",
+    "Architecture sirf imarat nahi - samay, mausam, dharm, samaj aur takneek ki kahani.",
+    "Bharat ke 43 UNESCO World Heritage sites (jaise Taj, Konark, Hampi) - inki raksha hamari zimmedari."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -35,18 +220,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Bharatiya architecture me sthapatya (architecture) ka itihaas chhupa hai - prachin, madhyakaalin aur aadhunik daur."
-  },
-  {
-   "type": "p",
-   "text": "Prachin: Mohenjodaro ke snanagar aur kaun, Sanchi ka stup, Mahabalipuram ke rath mandir, Ellora-Ajanta ki gufaayein."
-  },
-  {
-   "type": "p",
-   "text": "Mandir shaili: nagara (uttar - shikhra upar), dravida (dakshin - gopuram), aur vesara (donon ka mishran)."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -61,22 +234,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Madhyakaalin: Qutab Minar (indo-islamic), Taj Mahal (safed sangmarmar, Mughal), Fatehpur Sikri, Charminar."
-  },
-  {
-   "type": "p",
-   "text": "Aadhunik: Lutyens ka New Delhi, Parliament House, aur aaj ke \"green buildings\"."
-  },
-  {
-   "type": "p",
-   "text": "Architecture sirf imarat nahi - samay, mausam, dharm, samaj aur takneek ki kahani."
-  },
-  {
-   "type": "p",
-   "text": "Bharat ke 43 UNESCO World Heritage sites (jaise Taj, Konark, Hampi) - inki raksha hamari zimmedari."
   },
   {
    "type": "table",
@@ -199,6 +356,68 @@
        "a": "Apne shabdon me likho: Bharatiya architecture me sthapatya (architecture) ka itihaas chhupa hai - prachin, madhyakaalin aur aadhunik daur. Prachin: Mohenjodaro ke snanagar aur kaun, Sanchi ka stup, Mahabalipuram ke rath mandir, Ellora-Ajanta ki gufaayein."
       }
      ]
+    },
+    {
+     "name": "Exercise (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Nagar-yojana ka sabse purana udaharan?",
+       "a": "Mohenjodaro-Harappa (Sindhu sabhyata)."
+      },
+      {
+       "q": "Sanchi stup kya hai?",
+       "a": "Buddha ka smarak-stup - adha gol, pradakshina path."
+      },
+      {
+       "q": "Mandir ke teen shaili likho.",
+       "a": "Nagara, Dravida, Vesara."
+      },
+      {
+       "q": "Gumbad-mehrab kis kala ke?",
+       "a": "Islami-Persian sthapatya."
+      },
+      {
+       "q": "Taj Mahal kab bana?",
+       "a": "Shah Jahan ne - 17ve sadi me, sangemarmar."
+      },
+      {
+       "q": "Lutyens ki Delhi kya?",
+       "a": "Colonial New Delhi - India Gate, Parliament House, wide roads."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Konark mandir kahan?",
+       "a": "Odisha me - Surya mandir, patthar ke rath."
+      },
+      {
+       "q": "Brihadeshwara mandir kisne banwaya?",
+       "a": "Raja Raja Chola ne - Thanjavur."
+      },
+      {
+       "q": "Ellora-Ajanta kya hain?",
+       "a": "Patthar me kati gufaayein aur chitra - Maharashtra."
+      },
+      {
+       "q": "Charbagh kya?",
+       "a": "Char-hisse wala bagicha - taj ke saamne."
+      },
+      {
+       "q": "Colonial shahar ke ek udaharan?",
+       "a": "Bombay/Madras/Calcutta - gothic nirman."
+      },
+      {
+       "q": "Ek line: sthapatya se kya pata chalta?",
+       "a": "Logon ki shraddha, kala aur samay - patthar me likha itihaas."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -208,5 +427,16 @@
    "title": "Yaad rakho",
    "text": "Imarat hi nahi, unke peeche ki soch ko samjho."
   }
- ]
+ ],
+ "deep_points": [
+  "Bharatiya architecture me sthapatya (architecture) ka itihaas chhupa hai - prachin, madhyakaalin aur aadhunik daur.",
+  "Prachin: Mohenjodaro ke snanagar aur kaun, Sanchi ka stup, Mahabalipuram ke rath mandir, Ellora-Ajanta ki gufaayein.",
+  "Mandir shaili: nagara (uttar - shikhra upar), dravida (dakshin - gopuram), aur vesara (donon ka mishran).",
+  "Madhyakaalin: Qutab Minar (indo-islamic), Taj Mahal (safed sangmarmar, Mughal), Fatehpur Sikri, Charminar.",
+  "Aadhunik: Lutyens ka New Delhi, Parliament House, aur aaj ke \"green buildings\".",
+  "Architecture sirf imarat nahi - samay, mausam, dharm, samaj aur takneek ki kahani.",
+  "Bharat ke 43 UNESCO World Heritage sites (jaise Taj, Konark, Hampi) - inki raksha hamari zimmedari."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

@@ -15,6 +15,224 @@
    "text": "Fractal, net aur 3D aakar - geometry ke naye kone!"
   },
   {
+   "type": "h2",
+   "text": "1. Fractal - dohrata hua aakar",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Fractal wo aakar hai jo har baar chhote paimane par wahi roop dohraata hai - ise \"self-similar\" kehte hain. Sierpinski triangle (triangle me chhote-chhote triangle), Koch snowflake (rekha se phool-jaisa aakar) aur prakriti me broccoli, fern ke patte, bijli ki chamak aur nadi ki dhaara - sab fractal jaisa hain. Fractal ki khaas baat: unka \"kshetrafal\" seemit hota hai par \"seema (perimeter)\" kitni bhi lambi ho sakti hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Fractal",
+    "Kaise banta hai"
+   ],
+   "rows": [
+    [
+     "Sierpinski triangle",
+     "Bada triangle lo - beech ka chhota katao, phir har bache me dohrao"
+    ],
+    [
+     "Koch snowflake",
+     "Har rekha ke beech me chhota triangle jodo - baar-baar"
+    ],
+    [
+     "Fern/paudhe",
+     "Prakriti me khud - har patta poore paudhe jaisa"
+    ],
+    [
+     "Nadi/lightning",
+     "Shakha (branch) baar-baar bantti hai"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. 3D thos aakar aur net (jaal)",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "3D (teen aayam) aakar: ghan (cube), dhanakaar (cuboid), belan (cylinder), shanku (cone), goom (sphere) aur peeramid (pyramid). Kisi bhi 3D aakar ke \"chehre (faces)\", \"kinaare (edges)\" aur \"shirsh (vertices)\" hote hain. Net (jaal) matlab 2D kaagaz par us aakar ka khula roop - jaise cube ka net 6 vargon ka \"cross\" hota hai; usse kaat-mod kar dabba banta hai. Isse samajh aata hai ki chehre kaise jude hain.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Aakar",
+    "Chehre",
+    "Kinaare",
+    "Shirsh"
+   ],
+   "rows": [
+    [
+     "Ghan (cube)",
+     "6",
+     "12",
+     "8"
+    ],
+    [
+     "Dhanakaar",
+     "6",
+     "12",
+     "8"
+    ],
+    [
+     "Peeramid (square)",
+     "5",
+     "8",
+     "5"
+    ],
+    [
+     "Belan",
+     "3 (2 chakra + 1 moda)",
+     "2",
+     "0"
+    ],
+    [
+     "Shanku",
+     "2 (1 chakra + 1 moda)",
+     "1",
+     "1"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Euler ka formula aur 3 drishya",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Har polyhedron ke liye Euler ka formula: F + V - E = 2 (chehre + shirsh - kinaare = 2). Jaise cube: 6 + 8 - 12 = 2 - sahi. Aur 3D aakar ko kaagaz par dikhane ke teen drishya (views) hote hain: sammukh (front), paksh (side) aur upari (top). Isi tarah \"isometric\" rawing me aakar tirachha dikhate hain. Engineering drawing me yeh teen views ka niyam chalta hai - naqsha banane se pehle aakar sochna aasan.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Sankhyatmak prashn",
+   "lines": [
+    [
+     "Sawaal: Ek aakar me 8 chehre aur 12 kinaare hain - kitne shirsh honge?",
+     ""
+    ],
+    [
+     "(1) Euler formula: F + V - E = 2.",
+     ""
+    ],
+    [
+     "(2) Rakho: 8 + V - 12 = 2.",
+     ""
+    ],
+    [
+     "(3) Simplify: V - 4 = 2.",
+     ""
+    ],
+    [
+     "(4) V = 6. Jaanch: 8 + 6 - 12 = 2 - sahi. Isliye 6 shirsh honge.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Cube ka net banane ke liye 6 varg kaise jode jaate hain?",
+     ""
+    ],
+    [
+     "(1) Cube ke 6 chehre hote hain - sab barabar varg.",
+     ""
+    ],
+    [
+     "(2) Net banao: ek varg ke charon taraf ek-ek varg, aur chauthi taraf wale varg ke aage ek aur varg (cross-jaisa).",
+     ""
+    ],
+    [
+     "(3) Ya do varg ki line lo, upar-neeche do-do varg.",
+     ""
+    ],
+    [
+     "(4) Kaagaz par katao, kinaron par glue lagao aur mod kar chipkao - cube ban gaya.",
+     ""
+    ],
+    [
+     "(5) Aakhir me likho: net se pata chalta hai ki kaunsa chehra kahan jodta hai - isliye dabbe ka naqsha net se banta hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: cube ke net me 6 varg kisi bhi tarah jod dena - sabhi 11 tarike valid nahi hote. Kuchh jodne se varg overlap ho jaate hain ya chehra khaali reh jaata hai. Isliye jodne se pehle socho ki modne par cube banega ya nahi."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: \"Platonic solids\" paanch hain - tetrahedron (4), cube (6), octahedron (8), dodecahedron (12) aur icosahedron (20) - sab par Euler ka F + V - E = 2 chalta hai. Yeh ganit ki sabse sundar khoj me maani jaati hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Cube me kitne shirsh aur kinaare?   (Uttar: 8 shirsh, 12 kinaare.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Euler formula likho.   (Uttar: F + V - E = 2.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Net banao",
+   "text": "Kaagaz par ek cube ka net banao (6 varg), katao aur chipka kar dabba banao. Neeche likho: kaunse chehre ek doosre ke saamne aaye?",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Fractal wo aakar hai jo har baar chhote paimane par wahi dohraata hai - jaise Sierpinski triangle aur Koch snowflake.",
+    "3D thos aakar ke prakar: ghan (cube), dhanakaar (cuboid), belan (cylinder), shanku (cone), goom (sphere), peeramid.",
+    "Net (jaal) matlab 2D kaagaz par 3D aakar ka khula roop - isse dabba banta hai.",
+    "3D aakar ki 3 drishya (views): sammukh (front), paksh (side) aur upari (top).",
+    "Fractal ka istemaal computer graphics, antenna aur chikitsa me hota hai.",
+    "Euler ka sutra: kono - kinare + chehre = 2 (jaise cube: 8 - 12 + 6 = 2)."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -35,14 +253,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Fractal wo aakar hai jo har baar chhote paimane par wahi dohraata hai - jaise Sierpinski triangle aur Koch snowflake."
-  },
-  {
-   "type": "p",
-   "text": "3D thos aakar ke prakar: ghan (cube), dhanakaar (cuboid), belan (cylinder), shanku (cone), goom (sphere), peeramid."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -57,22 +267,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Net (jaal) matlab 2D kaagaz par 3D aakar ka khula roop - isse dabba banta hai."
-  },
-  {
-   "type": "p",
-   "text": "3D aakar ki 3 drishya (views): sammukh (front), paksh (side) aur upari (top)."
-  },
-  {
-   "type": "p",
-   "text": "Fractal ka istemaal computer graphics, antenna aur chikitsa me hota hai."
-  },
-  {
-   "type": "p",
-   "text": "Euler ka sutra: kono - kinare + chehre = 2 (jaise cube: 8 - 12 + 6 = 2)."
   },
   {
    "type": "table",
@@ -200,6 +394,68 @@
        "a": "Apne shabdon me likho: Fractal wo aakar hai jo har baar chhote paimane par wahi dohraata hai - jaise Sierpinski triangle aur Koch snowflake. 3D thos aakar ke prakar: ghan (cube), dhanakaar (cuboid), belan (cylinder), shanku (cone), goom (sphere), peeramid."
       }
      ]
+    },
+    {
+     "name": "Exercise (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Fractal ka ek udaharan do.",
+       "a": "Sierpinski triangle ya Koch snowflake."
+      },
+      {
+       "q": "Cube ke kitne chehre?",
+       "a": "6 (sab varg)."
+      },
+      {
+       "q": "Belan me kitne chakra (circular) chehre?",
+       "a": "2 - upar aur neeche."
+      },
+      {
+       "q": "Shanku me kitne shirsh?",
+       "a": "1 (upar ki nok)."
+      },
+      {
+       "q": "3 views ke naam likho.",
+       "a": "Sammukh (front), paksh (side), upari (top)."
+      },
+      {
+       "q": "8 chehre, 6 shirsh - kitne kinaare?",
+       "a": "F + V - E = 2 se 8 + 6 - E = 2, E = 12."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Square pyramid me kitne chehre?",
+       "a": "5 (1 varg aadhaar + 4 triangle)."
+      },
+      {
+       "q": "Dhanakaar me kitne kinaare?",
+       "a": "12."
+      },
+      {
+       "q": "Prakriti me fractal ka ek udaharan?",
+       "a": "Fern ka patta / broccoli / bijli / nadi ki dhaara."
+      },
+      {
+       "q": "Shanku ka net kaisa?",
+       "a": "Ek chakra + ek tirchha (sector) hissa."
+      },
+      {
+       "q": "Kya Euler formula har aakar par chalta?",
+       "a": "Har \"polyhedron\" par - gole/belan par nahi (curved)."
+      },
+      {
+       "q": "Ek line: net kya sikhata hai?",
+       "a": "3D aakar ko 2D kaagaz se - jod-ghar ki samajh."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -209,5 +465,15 @@
    "title": "Yaad rakho",
    "text": "3D aakar ko samajhne ke liye net banao aur mod kar dekho."
   }
- ]
+ ],
+ "deep_points": [
+  "Fractal wo aakar hai jo har baar chhote paimane par wahi dohraata hai - jaise Sierpinski triangle aur Koch snowflake.",
+  "3D thos aakar ke prakar: ghan (cube), dhanakaar (cuboid), belan (cylinder), shanku (cone), goom (sphere), peeramid.",
+  "Net (jaal) matlab 2D kaagaz par 3D aakar ka khula roop - isse dabba banta hai.",
+  "3D aakar ki 3 drishya (views): sammukh (front), paksh (side) aur upari (top).",
+  "Fractal ka istemaal computer graphics, antenna aur chikitsa me hota hai.",
+  "Euler ka sutra: kono - kinare + chehre = 2 (jaise cube: 8 - 12 + 6 = 2)."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

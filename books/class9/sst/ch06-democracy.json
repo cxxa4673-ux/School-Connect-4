@@ -24,8 +24,196 @@
    "tag": "board-extra"
   },
   {
+   "type": "h2",
+   "text": "1. Loktantra kya hai aur uski khaas baatein",
+   "deep": true
+  },
+  {
    "type": "p",
-   "text": "Loktantra (democracy) me shasan janta ke chune hue pratinidhi karte hain."
+   "text": "Loktantra (democracy) ek aisi shasan-vyavastha hai jisme satta janta ke paas hoti hai aur log apne chune hue pratinidhiyon ke through shasan chalate hain. Iska mool lakshan yahi hai ki yahan \"janta\" sabse upar hai - raja ya satta sirf apni marzi se nahi, janta ki anumati se chalata hai. Loktantra ki khaas baatein: janata ki bhaagidari (vote, charcha, andolan), samanata (har vote ki keemat barabar), swatantrata (bolne, likhne, virodh ki), niyam ka shasan (kanoon sab par barabar) aur jawabdehi (sarkar ko janta ke saamne jawab dena padta hai). In paanch baaton se pata chalta hai ki koi vyavastha loktantrik hai ya nahi - sirf \"chunav hota hai\" kaafi nahi.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Khaas baat",
+    "Matlab",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Bhaagidari",
+     "Janta ka kaam",
+     "Vote, panchayat, andolan"
+    ],
+    [
+     "Samanata",
+     "Sab barabar",
+     "Ek vyakti, ek vote"
+    ],
+    [
+     "Swatantrata",
+     "Bolne aur virodh ki aazadi",
+     "Akhbaar, media, sabha"
+    ],
+    [
+     "Niyam ka shasan",
+     "Kanoon sab par barabar",
+     "Netaji bhi kanoon ke andar"
+    ],
+    [
+     "Jawabdehi",
+     "Sarkar janta ke saamne",
+     "Sadan me prashn, RTI, media"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Loktantra ke prakar aur Bharat ki jadein",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Loktantra do tarah ka hota hai: pratyakch (direct) - jisme log khud muddon par vote karte hain (jaise Switzerland me kuch shaharon ki jan-sabha); aur apratyakch (representative) - jisme log pratinidhi chunte hain jo unke liye faisla karte hain (Bharat, USA, India ki vyavastha). Bharat ki loktantrik jadein kaafi purani hain - Vajji gantantra ki sabha (Vaishali), Buddha aur Mahavir ke sangha, aur gaon ki panchayat parampara; in sab me milkar charcha aur faisla karne ki reet thi. Isi parampara ko aadhunik roop me samvidhan (1950) me rakha gaya - saman matadhikar, mool adhikaar, swatantra aur nishpaksh chunav, aur kanoon ke saamne sab barabar.",
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Loktantra ke stambh aur chunautiyaan",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Loktantra ke char stambh hain: swatantra chunav (janta ki awaaz), rajniti dal (vichaar aur vikalp), swatantra nyaypalika (kanoon ki raksha), aur swatantra media (jaankari ka pul). Inke saath nagrik ka samaj (civil society), panchayat aur shiksha bhi loktantra ko mazboot karte hain - kyunki jaankari aur jagrukta ke bina voting ka matlab nahi. Chunautiyaan bhi bade hain: amiri-garibi ka fark, jaati-dharm aur ling ka bhedbhav, bhrashtachar, paisa-shakti, aur fake news. Loktantra tab sudharta hai jab nagrik jage - theek se vote karein, sawaal poochhein, sabke samman se baat karein aur kanoon ka paalan karein.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Sankhyatmak prashn",
+   "lines": [
+    [
+     "Sawaal: Ek school me head-girl/head-boy chunne ka loktantrik tarika banao - paanch kadam likho.",
+     ""
+    ],
+    [
+     "(1) Sabhi bachchon ki matdata suchi (class-wise) banao aur ek vyakti ek vote ka niyam rakho.",
+     ""
+    ],
+    [
+     "(2) Naamnkan (nomination) kholo - jise bachche chahe wo khada ho; prachar ke liye ek din do.",
+     ""
+    ],
+    [
+     "(3) Charcha/sabha me candidate apna program batayen aur sawaalon ke jawab dein.",
+     ""
+    ],
+    [
+     "(4) Gupt matdan (secret ballot) karao aur counting ke baad nateeja elaan karo.",
+     ""
+    ],
+    [
+     "(5) Chune gaye bachche ko jawabdehi ka yaad dilao - mahine me ek baar \"kaam ka report\" panel ke saamne rakhe. Yahi loktantra ka chhota namuna hai - chunav, charcha, samanata aur jawabdehi.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: \"Loktantra me sirf vote dena kaafi hai?\" - apna paksha do tarkon ke saath likho.",
+     ""
+    ],
+    [
+     "(1) Do tark: vote dena zaroori hai, par uske baad bhi nagrik ka kaam chalta hai.",
+     ""
+    ],
+    [
+     "(2) Tark ek: vote se pratinidhi chun lete hain, par bhrashtachar aur galat kanoon ko rokne ke liye sawaal poochhna, RTI, aur andolan zaroori hai.",
+     ""
+    ],
+    [
+     "(3) Tark-do: kanoon ka paalan aur doosron ke adhikar ka aadar bhi loktantra ka hissa hai - warna aazadi ka doosra naam araajakta hai.",
+     ""
+    ],
+    [
+     "(4) Nateeja: loktantra sirf ek din (chunav wala din) ka kaam nahi, roz ka kaam hai - vote, jaankari, charcha aur jawabdehi.",
+     ""
+    ],
+    [
+     "(5) Isliye kaha jaata hai ki loktantra sirf shasan ka tarika nahi, jeevan jeene ka tarika hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: loktantra ko sirf chunav samajh lena - chunav zaroori hai par kaafi nahi. Aur \"bahumat ka matlab sahi\" maan lena - bahumat ka faisla chal sakta hai, par mool adhikaar aur kanoon ki seema sabko maanni padti hai; isliye samvidhan bahumat se upar hai. Bhedbhav, paisa-shakti ya dar ke saath karaya gaya chunav bhi loktantra ko kamzor karta hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: Bharat = apratyakch (representative) loktantra; Switzerland me kuch sthanon me pratyakch (direct) ka roop bhi hai. Char stambh: chunav, dal, nyaypalika, media - aur sabke liye zaroori: jagruk nagrik."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Loktantra ke teen lakshan likho.   (Uttar: Janta ki bhaagidari, samanata aur jawabdehi (ya niyam ka shasan).)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Bharat me kaun sa loktantra hai - pratyakch ya apratyakch?   (Uttar: Apratyakch (representative) - log pratinidhi chunte hain.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Class ka chunav",
+   "text": "Apni class me ek \"safai-minister\" chuno - nomination, do minute ka bhaashan, gupt matdan aur nateeja. Ek hafta baad jaancho: safai ke kaam me farak dikha? Minister ne report di? Is chhote prayog se loktantra ke char stambh kaun-kaun se dikhe, likho.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Loktantra (democracy) me shasan janta ke chune hue pratinidhi karte hain.",
+    "Khaas baatein: janata ki bhaagidari, samanata, swatantrata, niyam ka shasan aur jawabdehi.",
+    "Prakar: pratykch (direct - Switzerland me kuch) aur apratyakch (representative - Bharat).",
+    "Bharat ki loktantra ki jadein: prachin sabha (Vaishali), Buddha aur Jain vichar, panchayat parampara.",
+    "Samvidhan (1950) ne saman matadhikar, mool adhikaar aur swatantra chunav diye.",
+    "Chunav, dal (party), swatantra nyaypalika aur swatantra media - yeh char stambh hain.",
+    "Loktantra ki chunautiyaan: amiri-garibi ka antar, bhedbhav, bhrashtachar, aur fake news.",
+    "Loktantra sudharta hai jab nagrik jagne - vote, sawaal aur samman ke saath."
+   ],
+   "deep": true
   },
   {
    "type": "qbox",
@@ -48,18 +236,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Khaas baatein: janata ki bhaagidari, samanata, swatantrata, niyam ka shasan aur jawabdehi."
-  },
-  {
-   "type": "p",
-   "text": "Prakar: pratykch (direct - Switzerland me kuch) aur apratyakch (representative - Bharat)."
-  },
-  {
-   "type": "p",
-   "text": "Bharat ki loktantra ki jadein: prachin sabha (Vaishali), Buddha aur Jain vichar, panchayat parampara."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -74,22 +250,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Samvidhan (1950) ne saman matadhikar, mool adhikaar aur swatantra chunav diye."
-  },
-  {
-   "type": "p",
-   "text": "Chunav, dal (party), swatantra nyaypalika aur swatantra media - yeh char stambh hain."
-  },
-  {
-   "type": "p",
-   "text": "Loktantra ki chunautiyaan: amiri-garibi ka antar, bhedbhav, bhrashtachar, aur fake news."
-  },
-  {
-   "type": "p",
-   "text": "Loktantra sudharta hai jab nagrik jagne - vote, sawaal aur samman ke saath."
   },
   {
    "type": "table",
@@ -289,6 +449,60 @@
        "type": "case"
       }
      ]
+    },
+    {
+     "name": "Exercise (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Loktantra ki paribhasha simple shabdon me likho.",
+       "a": "Aisi vyavastha jisme satta janta ke paas hoti hai aur pratinidhi chun kar shasan chalta hai."
+      },
+      {
+       "q": "Loktantra ke char stambh likho.",
+       "a": "Swatantra chunav, rajniti dal, swatantra nyaypalika, swatantra media."
+      },
+      {
+       "q": "Pratyakch aur apratyakch loktantra me farak?",
+       "a": "Pratyakch me log khud vote karte hain; apratyakch me pratinidhi chunte hain."
+      },
+      {
+       "q": "Bharat ki loktantrik jadein kya hain?",
+       "a": "Vaishali ki sabha, Buddha-Mahavir ke sangha, panchayat parampara; samvidhan 1950."
+      },
+      {
+       "q": "Loktantra ki do chunautiyaan likho.",
+       "a": "Amiri-garibi ka fark aur bhrashtachar (ya bhedbhav, fake news)."
+      },
+      {
+       "q": "Niyam ka shasan ka matlab kya hai?",
+       "a": "Kanoon sab par barabar - raja, neta, aam nagrik, sab kanoon ke andar."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Kya \"ek vyakti ek vote\" samanata dikhata hai? Kaise?",
+       "a": "Haan - amir-gareeb sab ka vote barabar hota hai, isliye sabki awaaz barabar."
+      },
+      {
+       "q": "Loktantra me virodh karne ka adhikar kyun zaroori hai?",
+       "a": "Sarkar ko sudharna aur galat faisle rokna - jabtak virodh ka mauka mile."
+      },
+      {
+       "q": "Fake news loktantra ko kaise nuksaan karti hai?",
+       "a": "Galat jaankari se log galat vote karte hain aur dar/nafrat failti hai."
+      },
+      {
+       "q": "Ek kaam likho jo aap nagrik ke roop me kar sakte hain.",
+       "a": "Sahi jaankari lena, vote dena, sawaal poochhna, kanoon maanna, adhikar ka aadar."
+      }
+     ],
+     "deep": true
     }
    ],
    "tag": "board-enriched"
@@ -299,5 +513,17 @@
    "title": "Yaad rakho",
    "text": "Loktantra janta ki bhaagidari se hi zinda rehti hai."
   }
- ]
+ ],
+ "deep_points": [
+  "Loktantra (democracy) me shasan janta ke chune hue pratinidhi karte hain.",
+  "Khaas baatein: janata ki bhaagidari, samanata, swatantrata, niyam ka shasan aur jawabdehi.",
+  "Prakar: pratykch (direct - Switzerland me kuch) aur apratyakch (representative - Bharat).",
+  "Bharat ki loktantra ki jadein: prachin sabha (Vaishali), Buddha aur Jain vichar, panchayat parampara.",
+  "Samvidhan (1950) ne saman matadhikar, mool adhikaar aur swatantra chunav diye.",
+  "Chunav, dal (party), swatantra nyaypalika aur swatantra media - yeh char stambh hain.",
+  "Loktantra ki chunautiyaan: amiri-garibi ka antar, bhedbhav, bhrashtachar, aur fake news.",
+  "Loktantra sudharta hai jab nagrik jagne - vote, sawaal aur samman ke saath."
+ ],
+ "deepened": true,
+ "deep_prefix": 2
 }

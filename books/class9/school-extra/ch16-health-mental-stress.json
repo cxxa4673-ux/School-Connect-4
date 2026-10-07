@@ -15,24 +15,169 @@
    "text": "Health: Mental Health and Stress Management (Health & PE) - padho, samjho, karo."
   },
   {
-   "type": "p",
-   "text": "Mansik swasthya - bhaavna aur soch ka santulan."
+   "type": "h2",
+   "text": "1. Mansik swasthya - bhaavna aur soch ka santulan",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Stress ke kaaran - pariksha, apeksha, social media."
+   "text": "Mansik swasthya ka matlab hai - apni bhaavnaon ko samajhna, unhe sahi tarah se bahar laana, aur mushkil me bhi kaam kar paana. Iska matlab \"hamesha khush rehna\" nahi hai; dukh, dar aur gussa bhi swasth mann ka hissa hain. Swasth mann ki nishani yahi hai ki woh bhaavnaon ko dabata nahi, balki unhe pehchaankar baat karta hai.",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Tareeke - deep breathing, vyayam, journaling."
+   "text": "Stress sharir ka javaab hai jab kaam zyada aur samay kam lagta hai. Thoda stress achha hai - exam se pehle padhne ki pushti deta hai. Lekin lamba stress neend, bhookh, dhyan aur yaad par asar daalta hai. Iske aam kaaran school me hain: pariksha ka dar, apeksha (khud ki aur ghar ki), social media par tulna, aur dost-bangye-sabka rishta.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kaaran",
+    "Shanaakht (sign)",
+    "Upay"
+   ],
+   "rows": [
+    [
+     "Pariksha",
+     "Ghabrahat, neend na aana",
+     "Sahi time-table, chhote lakshya"
+    ],
+    [
+     "Apeksha",
+     "Har waqt \"kam pad raha hoon\" lagna",
+     "Khud se tulna band, tithi set karo"
+    ],
+    [
+     "Social media",
+     "Mood bigadna, tulna",
+     "Screen time kam, feed saaf karo"
+    ],
+    [
+     "Dost/rishta",
+     "Chidchidapan, mann bhaari",
+     "Baat karo - dost, teacher, maa-papa"
+    ],
+    [
+     "Sharirik thakavat",
+     "Sar dard, bhookh badalna",
+     "Neend 8 ghante, vyayam, paani"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Tareeke jo turant kaam aate hain",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Baat karna - dost, maa-papa, counsellor."
+   "text": "Deep breathing (4-7-8): 4 ginti me saans lo, 7 ginti rok lo, 8 ginti me chhodo - 5 baar. Isse dil ki dhadkan dheere hoti hai aur dimaag shaant. Iske saath: roz 30 minute vyayam ya khel, journaling (raat ko 3 line - aaj kya achha hua, kya bura, kya kal karunga), aur sangeet ya drawing jaise shauk. Jo cheez kaam karti hai, use roz karo - ek din ke mood se nahi, aadat se farak padta hai.",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Depression ke lakshan par turant madad lo."
+   "text": "Sabse badi dawa baat karna hai. Mann bhaari lage to kisi ek vyakti ko pakka banao: maa-papa, teacher, dost ya school counsellor. Agar 2 hafte se zyada udaasi, bhookh-neend me badlav, aur \"kuch nahi kar sakta\" jaisi soch rahe, ya khud ko nuksaan pahunchane ka khyaal aaye - to turant badon ko batao aur doctor/counsellor se milo. Ye kamzori nahi hai, ilaaj hai.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Exam se 5 din pehle ek student padhai me dhyan nahi laga pa raha, neend bhi nahi aa rahi. Uske 5 din ka plan banao.",
+     ""
+    ],
+    [
+     "(1) Panik ki jagah poora syllabus likho aur 3 hisson me baanto - jo aata hai (dohrao), jo aadha aata hai (padho), jo nahi aata (sirf board wale sawal).",
+     ""
+    ],
+    [
+     "(2) Har din 4 sits: 45 minute padhai + 10 minute aaram - phone doosre kamre me.",
+     ""
+    ],
+    [
+     "(3) Raat 10:30 baje screen band, 15 minute 4-7-8 saans aur kal ka plan likho.",
+     ""
+    ],
+    [
+     "(4) Subah 20 minute halki daud ya stretching.",
+     ""
+    ],
+    [
+     "(5) Roz 2 baje poora khaana aur 4 baje ek phhal.",
+     ""
+    ],
+    [
+     "(6) Ek din pehle sirf dohraayi aur so jao.",
+     ""
+    ],
+    [
+     "(7) Har din shaam ko 5 minute kisi se baat - ghar me ya dost se.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: udaasi ko \"nasamajhi\" samajhkar chhupa lena - isse cheez gahri hoti hai. Doosri galti: stress me ghanton reels dekhna - isse neend aur dhyan dono tootte hain. Teesri galti: doosron ki neend-padhai se tulna karna; tumhari raftaar tumhari hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: 4-7-8 saans, roz 30 minute khel, 8 ghante neend, aur baat karna. Counsellor ya teacher se milna bahaduri ka kaam hai. Koi bhi mushkil akeli nahi lagti jab koi sunta hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "4-7-8 ka matlab kya hai?   (Uttar: 4 ginti me saans lo, 7 rok do, 8 me chhodo - 5 baar.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Stress ka ek achha pehlu kya hai?   (Uttar: Thoda stress kaam ke liye pushti deta hai - par lamba stress nuksaan karta hai.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Mood journal",
+   "text": "5 din tak raat ko 3 line likho: aaj kya achha hua, kya mood bigaada, kal kya karunga. Last din dekho ki pattern kya nikla.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Mansik swasthya - bhaavna aur soch ka santulan.",
+    "Stress ke kaaran - pariksha, apeksha, social media.",
+    "Tareeke - deep breathing, vyayam, journaling.",
+    "Baat karna - dost, maa-papa, counsellor.",
+    "Depression ke lakshan par turant madad lo."
+   ],
+   "deep": true
   },
   {
    "type": "table",
@@ -223,6 +368,45 @@
        "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
       }
      ]
+    },
+    {
+     "name": "Abhyas (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Mansik swasthya kya hai - ek line me?",
+       "a": "Bhaavnaon ko samajhna, sambhalna aur sahi tarah bahar laana."
+      },
+      {
+       "q": "Stress ke do kaaran aur do upay likho.",
+       "a": "Pariksha aur social media; time-table aur screen time kam."
+      },
+      {
+       "q": "Deep breathing kaise karte hain?",
+       "a": "4-7-8 ginti ke saath, 5 baar - dhadkan dheere hoti hai."
+      },
+      {
+       "q": "Journaling se kya hota hai?",
+       "a": "Mann ki baat likhne se bhaav saaf hote hain aur kal ka plan saaf dikhta hai."
+      },
+      {
+       "q": "Kis-se baat karni chahiye?",
+       "a": "Maa-papa, teacher, dost ya school counsellor - kisi ek ko pakka banao."
+      },
+      {
+       "q": "Depression ke do lakshan likho.",
+       "a": "2 hafte se zyada udaasi; bhookh-neend me badlav."
+      },
+      {
+       "q": "Madad lene me sharm kyun nahi karni?",
+       "a": "Mann ki sehat bhi baaki sehat jaisi hai - ilaaj karne wala samajhdaar hota hai."
+      },
+      {
+       "q": "Ek shauk kyun zaroori hai?",
+       "a": "Shauk mann ko aaram deta hai - sangeet, drawing, khel, gaana."
+      }
+     ],
+     "deep": true
     }
    ],
    "tag": "board-enriched"
@@ -233,5 +417,14 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
   }
- ]
+ ],
+ "deep_points": [
+  "Mansik swasthya - bhaavna aur soch ka santulan.",
+  "Stress ke kaaran - pariksha, apeksha, social media.",
+  "Tareeke - deep breathing, vyayam, journaling.",
+  "Baat karna - dost, maa-papa, counsellor.",
+  "Depression ke lakshan par turant madad lo."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

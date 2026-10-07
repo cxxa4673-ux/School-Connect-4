@@ -15,24 +15,169 @@
    "text": "Physical Education: Adventure and Recreation (Health & PE) - padho, samjho, karo."
   },
   {
-   "type": "p",
-   "text": "Sahasi khel - trekking, rock climbing, rafting."
+   "type": "h2",
+   "text": "1. Sahasi khel aur unse kya milta hai",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Adventure se sahas aur atm-vishwas badhta hai."
+   "text": "Adventure sports woh hain jinme kuch anishchit hota hai aur sahasi ki zaroorat hoti hai: trekking (pahad par paidal chalna), rock climbing (patthar par chadhna), rafting (nadi me naav chalana), cycling-tours, camping, aur ziplining. Inme khel ka maqsad medal nahi, balki prakriti ke saath apne dar ko paar karna hota hai.",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Suraksha ke niyam - gear, guide aur weather."
+   "text": "Isse sirf maza nahi milta - teen badlav aate hain: sahas aur atm-vishwas (mushkil kaam khud karne ka bharosa), teamwork (roup me sab ek saath chalte hain), aur prakriti se jodna (parvat, nadi, jungle ko samajhna). Adventure ke baad padhai me bhi dhyan badhta hai, kyunki thakan ke baad neend gehri hoti hai aur mood khush.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Gatividhi",
+    "Saman (basic)",
+    "Suraksha ki baat"
+   ],
+   "rows": [
+    [
+     "Trekking",
+     "Sahi boot, bag, paani, topi",
+     "Guide ke saath, raasta bhatko mat"
+    ],
+    [
+     "Rock climbing",
+     "Helmet, harness, rope",
+     "Sirf prashikshit trainer ke saath"
+    ],
+    [
+     "Rafting",
+     "Helmet, life jacket, oar",
+     "Grade ke hisaab se - tez nadi shuru me nahi"
+    ],
+    [
+     "Camping",
+     "Tent, torch, khana, medicine",
+     "Aag aur jaanvar se door"
+    ],
+    [
+     "Cycling tour",
+     "Helmet, cycle light, patch kit",
+     "Trafik me kinare chalo, ishare do"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Suraksha ke niyam aur recreation",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Camping aur nature study."
+   "text": "Adventure me safalta se pehle suraksha aati hai. Teen cheezein kabhi na chhodo: gear (helmet, life jacket, sahi joote), guide/parichit raasta, aur mausam. Pahad me mausam minaton me badalta hai; baraish, aandhi ya andhera dekh kar lena chahiye. Akele kabhi na jao - kam se kam 4 log, aur ghar me batao ki kahan ja rahe ho, kab wapas aaoge.",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Recreation - khel, sangeet, naach se sukoon."
+   "text": "Recreation ka matlab hai aisa aaram jo mann ko taaza kare: khel, sangeet, naach, chitrakala, bageeche ka kaam, ya local jheel-talab ki sair. Screen ke bahar ka aaram asli aaram hai - isse dimaag ekdum aazaad ho jaata hai aur agli padhai ke liye urja mil jaati hai. Isliye achhe school aur gharon me \"khel ka samay\" bhi padhai jitna zaroori maana jaata hai.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: School 2 din ka trek kar raha hai. Ek student ka plan banao - saman aur suraksha ke saath.",
+     ""
+    ],
+    [
+     "(1) Raasta pehle pata karo: kitne kilometre, kitna chadhna, paani kahaan milega.",
+     ""
+    ],
+    [
+     "(2) Saman: aaramdayak joota (naya nahi!), capri/pant, halka bag, 2 litre paani, sukhi roti-biscuit, titar-phal, raincoat, torch, whistle, chhota first-aid, namak-nimbu ka ghol.",
+     ""
+    ],
+    [
+     "(3) Suraksha: teacher aur do guide, koi peeche na chhoote, aage-peeche ka naam tay.",
+     ""
+    ],
+    [
+     "(4) Bheegte raaste par daudna nahi - chhote kadam.",
+     ""
+    ],
+    [
+     "(5) Dhool aur keede se bacho; kuch bhi jaanvar ko chhuo nahi.",
+     ""
+    ],
+    [
+     "(6) Kachra wapas laao - pahad saaf rakho.",
+     ""
+    ],
+    [
+     "(7) Ghar me bata kar jao ki kab wapas aaoge.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: naye joote pehankar lamba trek - chhaale ban jaate hain. Doosri galti: bina guide andar ki taraf badhna ya raat me naav chalana. Teesri galti: life jacket, helmet chhod dena - \"hum tez tairna jaante hain\" par bharosa nahi karna."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: suraksha ke teen sutra - gear, guide, mausam. Akele nahi, raat me nahi, aur bina bataye nahi. Trek ka dil yahi hai: safar bhi suhaana ho aur wapsi bhi surakshit."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Adventure ke do faayde likho.   (Uttar: Sahas aur atm-vishwas badhta hai; teamwork aur prakriti se judaav.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Rafting me kaun si do cheezein zaroori hain?   (Uttar: Life jacket aur helmet - prashikshit guide ke saath.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Adventure plan",
+   "text": "Ek din ki trek ka plan banao - samay, saman ki suchi, raasta, suraksha ke niyam, aur emergency number. Ghar walon ko dikhaao.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Sahasi khel - trekking, rock climbing, rafting.",
+    "Adventure se sahas aur atm-vishwas badhta hai.",
+    "Suraksha ke niyam - gear, guide aur weather.",
+    "Camping aur nature study.",
+    "Recreation - khel, sangeet, naach se sukoon."
+   ],
+   "deep": true
   },
   {
    "type": "table",
@@ -211,6 +356,45 @@
        "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
       }
      ]
+    },
+    {
+     "name": "Abhyas (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Adventure sports ke chaar naam likho.",
+       "a": "Trekking, rock climbing, rafting, camping."
+      },
+      {
+       "q": "Adventure se kya seekh milti hai?",
+       "a": "Sahas, atm-vishwas, teamwork aur prakriti ki samajh."
+      },
+      {
+       "q": "Trek me kaun sa joota pehnna chahiye?",
+       "a": "Aaramdayak, pehna hua closed joota - naya joota nahi."
+      },
+      {
+       "q": "Suraksha ke teen sutra likho.",
+       "a": "Gear, guide aur mausam ka dhyan."
+      },
+      {
+       "q": "Bheegte raaste par chalne ka tarika?",
+       "a": "Chhote kadam, dheere - phisalne ka khatra kam."
+      },
+      {
+       "q": "Camping me aag se door kyun rehna chahiye?",
+       "a": "Aag se jangal jal sakta hai aur jaanvar aakarshit hote hain."
+      },
+      {
+       "q": "Recreation ka matlab kya hai?",
+       "a": "Aisa aaram jo mann ko taaza kare - khel, sangeet, drawing, sair."
+      },
+      {
+       "q": "Ghar me batakar jaana kyun zaroori hai?",
+       "a": "Kuch ho jaaye to log tumhe dhoondh paayein - suraksha ka pehla niyam."
+      }
+     ],
+     "deep": true
     }
    ],
    "tag": "board-enriched"
@@ -221,5 +405,14 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
   }
- ]
+ ],
+ "deep_points": [
+  "Sahasi khel - trekking, rock climbing, rafting.",
+  "Adventure se sahas aur atm-vishwas badhta hai.",
+  "Suraksha ke niyam - gear, guide aur weather.",
+  "Camping aur nature study.",
+  "Recreation - khel, sangeet, naach se sukoon."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

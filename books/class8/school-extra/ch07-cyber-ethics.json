@@ -15,24 +15,181 @@
    "text": "Cyber Ethics and Security (Computer / IT) - padho, samjho, karo."
   },
   {
-   "type": "p",
-   "text": "Cyber ethics - online sahi vyavhaar."
+   "type": "h2",
+   "text": "1. Cyber ethics kya hai?",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Software piracy - nakli copy, galat hai."
+   "text": "Cyber ethics aise niyam hain jo internet ke istemal me sahi aur galat ka farkh batate hain. Jaise asli duniya me chori karna galat hai, waise hi kisi ki photo bina ijazat daalna, jhoothi khabar (fake news) phailana, kisi ka account todna ya gaali dena (cyber bullying) - sab galat hai. Internet par bhi \"sanskar\" chalte hain - sammaan, sachchai aur doosre ke adhikaar ka aadar",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Galat kaam",
+    "Kyun galat"
+   ],
+   "rows": [
+    [
+     "Kisi ki photo bina ijazat",
+     "Niji zindagi ka ullanghan"
+    ],
+    [
+     "Jhoothi khabar phailana",
+     "Log dar-dar ke galat faisla karte hain"
+    ],
+    [
+     "Kisi ka account todna (hacking)",
+     "Kanoon ka ullanghan - jail"
+    ],
+    [
+     "Gaali-galoch / dhamki",
+     "Cyber bullying - doosre ko dukh"
+    ],
+    [
+     "Nakli website banana (phishing)",
+     "Chori-dhokha - paisa aur data chori"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Suraksha ke saat niyam",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Plagiarism - dusre ka kaam apna batana, galat."
+   "text": "Suraksha ke niyam: (1) majboot password - akshar, ankh aur chinh ka mel, kisi ko na batao (2) do-kadam pehchaan (2-step verification/Otp) chalu rakho (3) anjaan link aur attachment par click mat karo (4) public computer par \"logout\" karna na bhoolo (5) antivirus aur update chalu rakho (6) apni niji jaankari - pata, school, photo - kam share karo (7) kuchh galat ho (dhamki, chori) to turant badon ko batao - sharm nahi, sahi kadam",
+   "deep": true
   },
   {
-   "type": "p",
-   "text": "Firewall aur antivirus ki suraksha."
+   "type": "table",
+   "head": [
+    "Khatra",
+    "Pehchaan",
+    "Bachav"
+   ],
+   "rows": [
+    [
+     "Phishing",
+     "Nakli link/email - \"inaam jeeta\"",
+     "Link mat kholo, address dekho"
+    ],
+    [
+     "Bechna (spam)",
+     "Anjaan se offer, lakh rupaye",
+     "Delete - kisi ko paisa nahi"
+    ],
+    [
+     "Password chori",
+     "Burnt roop se login",
+     "Majboot password + 2-step"
+    ],
+    [
+     "Cyber bullying",
+     "Gaali, dhamki, badnaam",
+     "Badon ko batao, save karo proof"
+    ],
+    [
+     "Virus",
+     "File dheemi, ads jamkar aana",
+     "Antivirus + update"
+    ]
+   ],
+   "deep": true
   },
   {
-   "type": "p",
-   "text": "Cyber crime ki shaayata (report) zaroori."
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Achha password kaisa hota hai - chaar baatein likho aur ek udaharan do",
+     ""
+    ],
+    [
+     "(1) Lamba ho - kam se kam 8-10 akshar",
+     ""
+    ],
+    [
+     "(2) Akshar-mel - bade-chhote akshar, ankh aur chinh (&, #, @) ka mel",
+     ""
+    ],
+    [
+     "(3) Sadharan shabd na ho - \"123456\" ya \"password\" jaise aasan password turant toot jaate hain",
+     ""
+    ],
+    [
+     "(4) Har jagah alag - ek hi password sab jagah na lagao. Udaharan: \"Sky@#2024!blue\" aisa password aadha naam se bhi na milta ho",
+     ""
+    ],
+    [
+     "(5) Yaad rakhna: password kabhi kisi ko nahi - dost ko bhi nahi",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: kisi anjaan link par click karna aur apni jaankari bhar dena. Bank, school ya sarkar kabhi email/WhatsApp se password ya OTP nahi maangte - mangne wala dhokhebaaz hai"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: internet par jo bhej diya woh hamesha ke liye reh sakta hai - isliye socch kar bhejo. Aur kuchh galat ho to 1930 par cyber helpline ya police me shikayat - sharm nahi, sahi kadam"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Cyber bullying kya hai?   (Uttar: Internet par gaali-galoch ya dhamki - doosre ko dukhi karna)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Phishing se kya hota hai?   (Uttar: Nakli link se data/paisa chori)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Suraksha ki jaanc",
+   "text": "Apne taraf se ek majboot password banao (kisi ko na batao) aur apne phone me 2-step verification chalu karo. Likh: kya-kya badla",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Cyber ethics - online sahi vyavhaar.",
+    "Software piracy - nakli copy, galat hai.",
+    "Plagiarism - dusre ka kaam apna batana, galat.",
+    "Firewall aur antivirus ki suraksha.",
+    "Cyber crime ki shaayata (report) zaroori."
+   ],
+   "deep": true
   },
   {
    "type": "table",
@@ -152,6 +309,37 @@
        "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
       }
      ]
+    },
+    {
+     "name": "Abhyas (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Cyber ethics ke do niyam likho",
+       "a": "Bina ijazat photo na daalna; fake news na phailana"
+      },
+      {
+       "q": "Achha password kitna lamba ho?",
+       "a": "Kam se kam 8-10 akshar - akshar, ankh, chinh ka mel"
+      },
+      {
+       "q": "2-step verification kya hai?",
+       "a": "Password ke baad ek aur jaanch - OTP/fingerprint"
+      },
+      {
+       "q": "OTP maangne wale ke saath kya karo?",
+       "a": "Kabhi na dein - turant report karo"
+      },
+      {
+       "q": "Cyber crime ki shikayat kahan?",
+       "a": "Cyber helpline 1930 / police"
+      },
+      {
+       "q": "Public computer par kya bhoolna nahi?",
+       "a": "Logout karna"
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -161,5 +349,14 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
   }
- ]
+ ],
+ "deep_points": [
+  "Cyber ethics - online sahi vyavhaar.",
+  "Software piracy - nakli copy, galat hai.",
+  "Plagiarism - dusre ka kaam apna batana, galat.",
+  "Firewall aur antivirus ki suraksha.",
+  "Cyber crime ki shaayata (report) zaroori."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

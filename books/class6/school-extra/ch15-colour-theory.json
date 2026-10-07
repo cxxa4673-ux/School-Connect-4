@@ -15,24 +15,217 @@
    "text": "Colour Theory (Art Education) - padho, samjho, karo."
   },
   {
-   "type": "p",
-   "text": "Mool rang (primary) - laal, neela, peela."
+   "type": "h2",
+   "text": "1. Rang chakra (colour wheel)",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Do mool rang milne se secondary rang banta hai."
+   "text": "Rang chakra ek gola hai jisme saare rang unke rishton ke hisaab se sajaye jaate hain. Isse pata chalta hai konsa rang kisse mil kar banta hai aur konsa rang kiske saamne khubsurat lagta hai. Teen \"primary\" rang hote hain: laal, neela aur peela - inhe kisi ke milaap se nahi banaya ja sakta.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Rang ka prakar",
+    "Kya hai",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Primary",
+     "asal rang - mix nahi hote",
+     "laal, neela, peela"
+    ],
+    [
+     "Secondary",
+     "do primary ka milaap",
+     "narangi, hara, baingani"
+    ],
+    [
+     "Tertiary",
+     "primary + secondary",
+     "laal-narangi, neela-hara"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Milaap",
+    "Rang"
+   ],
+   "rows": [
+    [
+     "Laal + peela",
+     "narangi"
+    ],
+    [
+     "Neela + peela",
+     "hara"
+    ],
+    [
+     "Laal + neela",
+     "baingani"
+    ],
+    [
+     "Laal + safed",
+     "gulabi"
+    ],
+    [
+     "Kaala + safed",
+     "salla (grey)"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Garam aur thande rang",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Laal + peela = narangi; neela + peela = hara."
+   "text": "Rang do mehsoos karate hain - garam (laal, narangi, peela) aur thande (neela, hara, baingani). Garam rang josh aur garmi dikhate hain; thande rang shaanti aur thandak. Isi liye cricket team ka jershi laal-narangi ho sakta hai aur hospital ki deewar halki neeli.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Rang",
+    "Ehsaas",
+    "Kahan use hota hai"
+   ],
+   "rows": [
+    [
+     "Laal",
+     "josh, khatra, pyaar",
+     "traffic light, jhanda"
+    ],
+    [
+     "Peela",
+     "khushi, roshni",
+     "suraj, school bus"
+    ],
+    [
+     "Neela",
+     "shaanti, bharosa",
+     "aasman, bank logo"
+    ],
+    [
+     "Hara",
+     "taazgi, suraksha",
+     "ped, \"go\" signal"
+    ],
+    [
+     "Baingani",
+     "shahi, rahasyamay",
+     "design, shaadi ke card"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Rang ka mel (harmony)",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Garam (warm) aur thande (cool) rang."
+   "text": "Achhi tasveer ke liye rang ka mel zaroori hai. \"Complementary\" rang chakra me aamne-saamne hote hain - jaise laal-hara ya neela-narangi; ye saath rakhne par ek doosre ko chamkate hain. \"Analogous\" rang paas-paas hote hain - jaise neela, neela-hara, hara; ye shaant aur sundar lagte hain.",
+   "deep": true
   },
   {
-   "type": "p",
-   "text": "Contrast aur harmony se chitr sundar lagta hai."
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Narangi, hara aur baingani rang kaise bante hain?",
+     ""
+    ],
+    [
+     "(1) Narangi: laal + peela.",
+     ""
+    ],
+    [
+     "(2) Hara: neela + peela.",
+     ""
+    ],
+    [
+     "(3) Baingani: laal + neela.",
+     ""
+    ],
+    [
+     "(4) Inhe \"secondary\" rang kehte hain kyunki ye do primary se bane.",
+     ""
+    ],
+    [
+     "(5) Ant me likho: teeno primary ko barabar mila kar hum aur bhi rang bana sakte hain.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: ye sochna ki safed aur kaala \"rang\" hain. Inhe \"neutral\" kehte hain - ye rang nahi banate, sirf gaada-halka (value) badalte hain. Isi liye laal+safed se gulabi banta hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: TV aur mobile me laal-neela-hara (RGB) light mila kar rang bante hain; paint aur chhapaai me cyan-magenta-yellow-kaala (CMYK) use hota hai. Dono ka tarika alag hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Primary rang teen kaunse hain?   (Uttar: Laal, neela aur peela.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Laal + peela se kya banta hai?   (Uttar: Narangi.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Rang chakra banao",
+   "text": "Ek kaagaz par gola banao aur 6 hisse karo - laal, peela, narangi, hara, neela, baingani. Phir likho: kaunse rang tumhe garam lagte hain aur kaunse thande.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Mool rang (primary) - laal, neela, peela.",
+    "Do mool rang milne se secondary rang banta hai.",
+    "Laal + peela = narangi; neela + peela = hara.",
+    "Garam (warm) aur thande (cool) rang.",
+    "Contrast aur harmony se chitr sundar lagta hai."
+   ],
+   "deep": true
   },
   {
    "type": "table",
@@ -152,6 +345,68 @@
        "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
       }
      ]
+    },
+    {
+     "name": "Aage ke prashn (jawab ke saath)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Primary rang kya hote hain?",
+       "a": "Asal rang jinhe mila kar nahi banaya ja sakta - laal, neela, peela."
+      },
+      {
+       "q": "Secondary rang kaise bante hain?",
+       "a": "Do primary rang milane se - narangi, hara, baingani."
+      },
+      {
+       "q": "Garam aur thande rang likho.",
+       "a": "Garam - laal, narangi, peela; thande - neela, hara, baingani."
+      },
+      {
+       "q": "Complementary rang kise kehte hain?",
+       "a": "Rang chakra me aamne-saamne wale rang - laal-hara, neela-narangi."
+      },
+      {
+       "q": "Rang ka \"value\" kya hai?",
+       "a": "Rang ka gaada ya halka roop - safed milane par halka hota hai."
+      },
+      {
+       "q": "Hara rang kahan-kahan use hota hai?",
+       "a": "Ped-paudhe, \"go\" signal, safai aur suraksha ke nishaan me."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas: rang se khel",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Laal + neela se kya banta hai?",
+       "a": "Baingani."
+      },
+      {
+       "q": "Neela + peela se kya banta hai?",
+       "a": "Hara."
+      },
+      {
+       "q": "Kaala + safed se kya banta hai?",
+       "a": "Grey (salla rang)."
+      },
+      {
+       "q": "Ek line likho: rang ka ehsaas kyun badalta hai?",
+       "a": "Kyunki rang se hi garmi-thandak aur khushi-udaasi ka ehsaas judta hai."
+      },
+      {
+       "q": "Traffic light me laal ka matlab?",
+       "a": "Rukna - khatra."
+      },
+      {
+       "q": "Ek tasveer me kitne rang theek lagte hain?",
+       "a": "Koi niyam nahi - kam rang se shaant, zyada rang se rangeen dikhti hai; santulan zaroori hai."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -161,5 +416,14 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
   }
- ]
+ ],
+ "deep_points": [
+  "Mool rang (primary) - laal, neela, peela.",
+  "Do mool rang milne se secondary rang banta hai.",
+  "Laal + peela = narangi; neela + peela = hara.",
+  "Garam (warm) aur thande (cool) rang.",
+  "Contrast aur harmony se chitr sundar lagta hai."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

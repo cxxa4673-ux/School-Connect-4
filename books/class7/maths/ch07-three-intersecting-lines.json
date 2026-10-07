@@ -15,6 +15,192 @@
    "text": "Teen lakeerein milkar triangle banati hain - aur uske jaadu!"
   },
   {
+   "type": "h2",
+   "text": "1. Triangle ke prakar - bhuja se",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Teen rekhaayein milakar ek band aakaar banati hain - triangle (tribhuj). Bhujaon ke naap se teen prakar: samabahu (teenon barabar), samdvibahu (do barabar), vishambahu (teenon alag). Aur kono ke naap se: nyoon-kon (teenon 90 degree se kam), samkon (ek 90 degree), adhik-kon (ek 90 degree se zyada).",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Prakar",
+    "Khaas baat"
+   ],
+   "rows": [
+    [
+     "Samabahu",
+     "teenon bhuja barabar, har kona 60 degree"
+    ],
+    [
+     "Samdvibahu",
+     "do bhuja barabar, samne ke do kone barabar"
+    ],
+    [
+     "Vishambahu",
+     "teenon bhuja alag"
+    ],
+    [
+     "Samkon",
+     "ek kona 90 degree - karn sabse lamba"
+    ],
+    [
+     "Adhik-kon",
+     "ek kona 90 degree se bada"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Kono ka jod - 180 degree",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Har triangle ke teen kono ka jod hamesha 180 degree hota hai - jaise samkon triangle me 90 degree + 40 degree + 50 degree = 180 degree. Agar kono ka jod 180 degree na ho to triangle banega hi nahi. Isi niyam se anjaan kona nikalte hain.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Do zaroori niyam: (1) triangle ki do bhujaon ka jod teesri bhuja se bada hota hai (3, 4, 5 se banta hai; 1, 2, 5 se nahi). (2) Badi bhuja ke saamne bada kona hota hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sthiti",
+    "Triangle?"
+   ],
+   "rows": [
+    [
+     "3 cm, 4 cm, 5 cm",
+     "haan (3+4 > 5)"
+    ],
+    [
+     "2 cm, 3 cm, 5 cm",
+     "nahi (2+3 = 5, bada nahi)"
+    ],
+    [
+     "6 cm, 6 cm, 6 cm",
+     "haan - samabahu"
+    ],
+    [
+     "8 cm, 3 cm, 2 cm",
+     "nahi (3+2 < 8)"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Khaas rekhaayein",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Triangle me char khaas rekhaayein hoti hain: lamba (altitude - sheesh se samne wali bhuja par 90 degree), madhyika (median - sheesh se samne wali bhuja ke beech tak), kona-ardhak (angle bisector - kona aadha karta hai) aur lamba-ardhak (perpendicular bisector - bhuja ko aadha karta hai, 90 degree par).",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Triangle ke do kone 55 degree aur 70 degree hain. Teesra kona nikaalo aur triangle ka prakar batao.",
+     ""
+    ],
+    [
+     "(1) Kono ka jod 180 degree hota hai.",
+     ""
+    ],
+    [
+     "(2) 55 + 70 = 125.",
+     ""
+    ],
+    [
+     "(3) Teesra kona = 180 - 125 = 55.",
+     ""
+    ],
+    [
+     "(4) Do kone barabar (55 degree, 55 degree) - isliye ye samdvibahu triangle hai.",
+     ""
+    ],
+    [
+     "(5) Teesra kona 55 degree nyoon hai - isliye nyoon-kon triangle bhi hai.",
+     ""
+    ],
+    [
+     "(6) Ant me likho: kono ke jod ka niyam sabse kaam ka niyam hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: ye kehna ki ek triangle me do samkon (90 degree) ho sakte hain - nahi, kyunki 90 + 90 = 180 hi khatam, teesra kona bachega hi nahi. Isi tarah do adhik-kon (jaise 95 degree + 95 degree) bhi nahi."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: samabahu triangle ka har kona 60 degree hota hai. Aur \"badi bhuja ke saamne bada kona\" - isi niyam se pata chalta hai konsa kona sabse bada hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Triangle ke teen kono ka jod kitna?   (Uttar: 180 degree.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Samabahu triangle ke har kone ka naap?   (Uttar: 60 degree.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Triangle ka jaanch",
+   "text": "Kaagaz par cat (straws) ya matchstick se triangle banao: 3-4-5, 2-3-5 aur 4-4-6. Dekho kaunsa nahi banta. Ant me likho: do bhujaon ke jod ka niyam kya sikhata hai.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Teen rekha-khands mil kar triangle banate hain. Triangle ke teen kone aur teen bhujaayein hoti hain.",
+    "Kono ka khaas niyam: triangle ke teenon andar ke kono ka jod 180° hota hai (angle sum property).",
+    "Bahari kone (exterior angle) ka niyam: bahari kona apne door ke do andar ke kono ke jod ke barabar hota hai.",
+    "Triangle ke prakar: samabahu, samdvibahu, vishambahu; nyoonkon (acute), samkon (right), adhik kon (obtuse).",
+    "Triangle ki do bhujaon ka jod teesri bhuja se bada hota hai (triangle inequality)."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -35,14 +221,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Teen rekha-khands mil kar triangle banate hain. Triangle ke teen kone aur teen bhujaayein hoti hain."
-  },
-  {
-   "type": "p",
-   "text": "Kono ka khaas niyam: triangle ke teenon andar ke kono ka jod 180° hota hai (angle sum property)."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -61,18 +239,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Bahari kone (exterior angle) ka niyam: bahari kona apne door ke do andar ke kono ke jod ke barabar hota hai."
-  },
-  {
-   "type": "p",
-   "text": "Triangle ke prakar: samabahu, samdvibahu, vishambahu; nyoonkon (acute), samkon (right), adhik kon (obtuse)."
-  },
-  {
-   "type": "p",
-   "text": "Triangle ki do bhujaon ka jod teesri bhuja se bada hota hai (triangle inequality)."
   },
   {
    "type": "table",
@@ -188,6 +354,68 @@
        "a": "Teesra 70°, bahari 110°."
       }
      ]
+    },
+    {
+     "name": "Aage ke prashn (jawab ke saath)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Samkon triangle kya hai?",
+       "a": "Jisme ek kona 90 degree ka hota hai."
+      },
+      {
+       "q": "Do kone 90 degree aur 30 degree - teesra?",
+       "a": "180 - 120 = 60 degree."
+      },
+      {
+       "q": "Samdvibahu triangle ki khaas baat?",
+       "a": "Do bhuja barabar aur unke saamne ke do kone barabar."
+      },
+      {
+       "q": "3 cm, 5 cm, 7 cm se triangle banta hai?",
+       "a": "Haan - 3+5 > 7."
+      },
+      {
+       "q": "Adhik-kon triangle me ek kona kitna se zyada?",
+       "a": "90 degree se zyada."
+      },
+      {
+       "q": "Median kya hota hai?",
+       "a": "Sheesh se samne wali bhuja ke beech-bindu tak ki rekha."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas: kone nikaalo",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Samkon samdvibahu me kone?",
+       "a": "90 degree, 45 degree, 45 degree."
+      },
+      {
+       "q": "60 degree aur 60 degree ke saath teesra kona?",
+       "a": "60 degree - samabahu triangle."
+      },
+      {
+       "q": "Kya 2, 4, 6 se triangle banega?",
+       "a": "Nahi - 2+4 = 6, bada nahi."
+      },
+      {
+       "q": "Ek line likho: kono ka jod kyun kaam ka?",
+       "a": "Isse anjaan kona turant nikal jaata hai."
+      },
+      {
+       "q": "Lamba (altitude) kis par 90 degree hota hai?",
+       "a": "Samne wali bhuja par."
+      },
+      {
+       "q": "Triangle ka sabse bada kona kis bhuja ke saamne?",
+       "a": "Sabse lambi bhuja ke saamne."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -197,5 +425,14 @@
    "title": "Yaad rakho",
    "text": "180° - triangle ka jaadu number."
   }
- ]
+ ],
+ "deep_points": [
+  "Teen rekha-khands mil kar triangle banate hain. Triangle ke teen kone aur teen bhujaayein hoti hain.",
+  "Kono ka khaas niyam: triangle ke teenon andar ke kono ka jod 180° hota hai (angle sum property).",
+  "Bahari kone (exterior angle) ka niyam: bahari kona apne door ke do andar ke kono ke jod ke barabar hota hai.",
+  "Triangle ke prakar: samabahu, samdvibahu, vishambahu; nyoonkon (acute), samkon (right), adhik kon (obtuse).",
+  "Triangle ki do bhujaon ka jod teesri bhuja se bada hota hai (triangle inequality)."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

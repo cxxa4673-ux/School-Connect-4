@@ -11,6 +11,188 @@
  "chapterTitle": "Working with Fractions",
  "blocks": [
   {
+   "type": "h2",
+   "text": "1. Bhinn ki yaad",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Bhinn (fraction) poore ke hisse batate hain - 3/4 ka matlab poore ke 3 hisse, jab poora 4 barabar hisson me bata ho. Upar wale number ko ansh (numerator) aur neeche wale ko har (denominator) kehte hain.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Prakar",
+    "Udaharan",
+    "Khaas"
+   ],
+   "rows": [
+    [
+     "Uchit bhinn",
+     "3/4, 2/5",
+     "ansh < har - 1 se kam"
+    ],
+    [
+     "Visham bhinn",
+     "7/4, 9/2",
+     "ansh > har - 1 se zyada"
+    ],
+    [
+     "Misrit bhinn",
+     "1 3/4, 2 1/2",
+     "poora + bhinn"
+    ],
+    [
+     "Tulya bhinn",
+     "1/2, 2/4, 3/6",
+     "barabar value"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Jod-ghatav aur guna-bhaag",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Jod/ghatav ke liye har barabar karo (LCM), phir ansh jodo. Guna ke liye ansh x ansh aur har x har - barabar karne ki zaroorat nahi. Bhaag ke liye doosri bhinn ko ulta karke guna kar do (3/4 / 2/5 = 3/4 x 5/2).",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kriya",
+    "Niyam",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Jod",
+     "har barabar karo",
+     "1/2 + 1/3 = 3/6 + 2/6 = 5/6"
+    ],
+    [
+     "Ghatav",
+     "har barabar karo",
+     "3/4 - 1/2 = 3/4 - 2/4 = 1/4"
+    ],
+    [
+     "Guna",
+     "ansh x ansh, har x har",
+     "2/3 x 3/5 = 6/15 = 2/5"
+    ],
+    [
+     "Bhaag",
+     "doosri ko ulta karke guna",
+     "1/2 / 1/4 = 1/2 x 4/1 = 2"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Bhinn ka tulana",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Tulana ke liye har barabar karo - 2/3 aur 3/4 me 8/12 aur 9/12; isliye 3/4 bada. Trick: \"cross multiplication\" - 2x4 = 8 aur 3x3 = 9; 9 bada to 3/4 bada. Same ansh ho to chhota har bada hissa deta hai (1/3 > 1/4).",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: 2 1/2 + 1 3/4 = ? aur 3/4 x 2/3 = ?",
+     ""
+    ],
+    [
+     "(1) Misrit ko visham me badlo: 2 1/2 = 5/2, 1 3/4 = 7/4.",
+     ""
+    ],
+    [
+     "(2) Har barabar: 5/2 = 10/4.",
+     ""
+    ],
+    [
+     "(3) Jod: 10/4 + 7/4 = 17/4 = 4 1/4.",
+     ""
+    ],
+    [
+     "(4) Guna: 3/4 x 2/3 = (3x2)/(4x3) = 6/12 = 1/2.",
+     ""
+    ],
+    [
+     "(5) Ant me likho: jod me har barabar, guna me seedha ansh-har.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: jod me har bhi jod dena (1/2 + 1/3 = 2/5 likhna). Har same karke joda jaata hai - jawab 5/6 hai. Aur guna ke baad bhinn ko saral karna mat bhoolo."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: kisi bhi bhinn ka har 1 likhna (jaise 5 = 5/1) bhaag ke sawaalon me kaam aata hai. Aur multiplication me kram badalne se jawab nahi badalta."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Bhaag me doosri bhinn ka kya karte hain?   (Uttar: Ulta karke guna karte hain.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "1/2 + 1/4 = ?   (Uttar: 3/4.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Bhinn ki roti",
+   "text": "Ek roti (kaagaz ka gola) lo aur usse 1/2, 1/4 aur 1/8 me kaato. Phir 1/2 + 1/4 joro. Ant me likho: 3/4 ka hissa kitna bada hai.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Bhinn ke prakar: uchit, visham aur mishrit. 7/3 = 2 1/3.",
+    "Bhinnon ka guna: ansh x ansh, har x har. 2/3 x 4/5 = 8/15.",
+    "Bhinnon ka bhaag: pehli bhinn x doosri ka ulta. 2/3 ÷ 4/5 = 2/3 x 5/4 = 10/12 = 5/6.",
+    "Tulana ke liye har samaan karo: 2/3 aur 3/5 ko 15 har wali bhinn banao - 10/15 aur 9/15, yaani 2/3 bada."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -35,10 +217,6 @@
    "text": "Bhinn ka guna, bhaag aur tulana - sab aasan!"
   },
   {
-   "type": "p",
-   "text": "Bhinn ke prakar: uchit, visham aur mishrit. 7/3 = 2 1/3."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -53,18 +231,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Bhinnon ka guna: ansh x ansh, har x har. 2/3 x 4/5 = 8/15."
-  },
-  {
-   "type": "p",
-   "text": "Bhinnon ka bhaag: pehli bhinn x doosri ka ulta. 2/3 ÷ 4/5 = 2/3 x 5/4 = 10/12 = 5/6."
-  },
-  {
-   "type": "p",
-   "text": "Tulana ke liye har samaan karo: 2/3 aur 3/5 ko 15 har wali bhinn banao - 10/15 aur 9/15, yaani 2/3 bada."
   },
   {
    "type": "table",
@@ -176,6 +342,68 @@
        "a": "11/15 bhara, 4/15 bacha."
       }
      ]
+    },
+    {
+     "name": "Aage ke prashn (jawab ke saath)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "2/5 x 3/4 = ?",
+       "a": "6/20 = 3/10."
+      },
+      {
+       "q": "1/3 / 1/6 = ?",
+       "a": "1/3 x 6/1 = 2."
+      },
+      {
+       "q": "3/8 + 1/8 = ?",
+       "a": "4/8 = 1/2."
+      },
+      {
+       "q": "5/6 - 1/3 = ?",
+       "a": "5/6 - 2/6 = 3/6 = 1/2."
+      },
+      {
+       "q": "2/3 aur 4/5 me kaun bada?",
+       "a": "Cross: 2x5 = 10, 4x3 = 12 - isliye 4/5 bada."
+      },
+      {
+       "q": "3 1/3 ko visham bhinn me likho.",
+       "a": "10/3."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas: roz ke sawaal",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Aadha kilo aur paav kilo (1/4) ka jod?",
+       "a": "1/2 + 1/4 = 3/4 kilo."
+      },
+      {
+       "q": "2/3 me kitne 1/6 hote hain?",
+       "a": "4."
+      },
+      {
+       "q": "7/8 me se 3/8 ghatav?",
+       "a": "4/8 = 1/2."
+      },
+      {
+       "q": "Ek line likho: bhinn ka fayda?",
+       "a": "Hissa-batwara sahi hota hai - khana, paisa, zameen."
+      },
+      {
+       "q": "Bhinn ko saral kaise karte hain?",
+       "a": "Ansh-har ko kisi saman number (jaise 2, 3) se bhaag karo."
+      },
+      {
+       "q": "Kya 5/5 poora hai?",
+       "a": "Haan - 1 ke barabar."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -185,5 +413,13 @@
    "title": "Yaad rakho",
    "text": "Bhaag me doosri bhinn palat jaati hai - ye mat bhoolna."
   }
- ]
+ ],
+ "deep_points": [
+  "Bhinn ke prakar: uchit, visham aur mishrit. 7/3 = 2 1/3.",
+  "Bhinnon ka guna: ansh x ansh, har x har. 2/3 x 4/5 = 8/15.",
+  "Bhinnon ka bhaag: pehli bhinn x doosri ka ulta. 2/3 ÷ 4/5 = 2/3 x 5/4 = 10/12 = 5/6.",
+  "Tulana ke liye har samaan karo: 2/3 aur 3/5 ko 15 har wali bhinn banao - 10/15 aur 9/15, yaani 2/3 bada."
+ ],
+ "deepened": true,
+ "deep_prefix": 0
 }

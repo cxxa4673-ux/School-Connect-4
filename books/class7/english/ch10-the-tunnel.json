@@ -15,6 +15,195 @@
    "text": "Pahad ke andar se guzarta tunnel - andhera bhi, himmat bhi!"
   },
   {
+   "type": "h2",
+   "text": "1. Paath ka saar",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Ye ek adventure kahani hai - ek lamba tunnel jo pahad ke andar se guzarta hai. Andhere tunnel me safar karte waqt dar aur himmat dono saamne aate hain. Kahani ke patra milkar, himmat se aage badhte hain aur ghoom-phir kar bahar nikal aate hain. Sandesh: andhera dara deta hai, par rukna hi asli haar hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Hissa",
+    "Kya dikhata hai"
+   ],
+   "rows": [
+    [
+     "Tunnel ka andhera",
+     "dar aur anjaan"
+    ],
+    [
+     "Patra ka saath",
+     "teamwork aur bharosa"
+    ],
+    [
+     "Aage badhna",
+     "himmat"
+    ],
+    [
+     "Bahar ka roshni",
+     "umeed aur kaamyaabi"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Naye shabd",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "tunnel",
+     "pahad ke andar se guzarne wala raasta"
+    ],
+    [
+     "dark",
+     "andhera"
+    ],
+    [
+     "brave",
+     "bahadur"
+    ],
+    [
+     "adventure",
+     "romanch - naya-khatarnak kaam"
+    ],
+    [
+     "explore",
+     "khoj karna"
+    ],
+    [
+     "echo",
+     "goonj"
+    ],
+    [
+     "torch",
+     "batti"
+    ],
+    [
+     "journey",
+     "safar"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Comprehension - dar aur himmat",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Adventure kahani me aksar yahi hota hai: pehle dar (dark, aawazein, anjaan jagah), phir himmat (saath, torch, soch), phir kaamyaabi (bahar nikalna). Pariksha me aise paath ke sawaal \"kya hua\", \"kaise nikle\", \"kya seekha\" par hote hain - isliye krama (order) yaad rakho.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Andhere tunnel me nikalne ke liye patraon ne kya-kya kiya?",
+     ""
+    ],
+    [
+     "(1) Sab ek saath rahe - alag nahi huye.",
+     ""
+    ],
+    [
+     "(2) Torch/batti se raasta dekha.",
+     ""
+    ],
+    [
+     "(3) Dhire-dhire chal kar deewar ko chhua.",
+     ""
+    ],
+    [
+     "(4) Aawaz ka goonj sun kar raasta samjha.",
+     ""
+    ],
+    [
+     "(5) Ant me bahar ka roshni dikha aur sab bahar nikal aaye.",
+     ""
+    ],
+    [
+     "(6) Ant me likho: saath aur himmat se mushkil bhi asaan ho jaati hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: adventure paath me sirf ghatnayein yaad karna - \"kya seekh mili\" Wala point bhi pariksha me poochha jaata hai. Isliye sharers mein seekh zaroor likho."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: duniya ka sabse lamba railway tunnel abhi Switzerland ka Gotthard Base Tunnel hai (57 km). India me Atal Tunnel (Himachal) samundar tal se 3000 m oopar hai - afsaron ka kamaal."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Tunnel kya hota hai?   (Uttar: Pahad/zameen ke andar se guzarne wala band raasta.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Is paath ka sandesh kya hai?   (Uttar: Himmat aur saath se andhera bhi paar ho jaata hai.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Mera adventure",
+   "text": "Ek chhota adventure likho jo tumne kiya ho (ya sunna ho) - jahan dar laga ho par tumne himmat se kaam liya. 6 line me likho: jagah, darr, kya kiya, natija.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "A train was going through the mountains. Just before a long tunnel, the lights went out.",
+    "A little girl, Asha, began to cry. Her father held her hand and said, \"Look, we can still hear the wheels singing.\"",
+    "The boy next to them started counting: \"One, two, three...\" Soon the whole coach joined in.",
+    "Someone sang a folk song. Another told a funny story about a goat on a train.",
+    "When the train came out of the tunnel, bright sunlight filled the coach and everyone clapped.",
+    "Asha looked back at the dark mouth of the tunnel and said, \"It was not so long after all.\""
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -31,14 +220,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "A train was going through the mountains. Just before a long tunnel, the lights went out."
-  },
-  {
-   "type": "p",
-   "text": "A little girl, Asha, began to cry. Her father held her hand and said, \"Look, we can still hear the wheels singing.\""
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -53,22 +234,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "The boy next to them started counting: \"One, two, three...\" Soon the whole coach joined in."
-  },
-  {
-   "type": "p",
-   "text": "Someone sang a folk song. Another told a funny story about a goat on a train."
-  },
-  {
-   "type": "p",
-   "text": "When the train came out of the tunnel, bright sunlight filled the coach and everyone clapped."
-  },
-  {
-   "type": "p",
-   "text": "Asha looked back at the dark mouth of the tunnel and said, \"It was not so long after all.\""
   },
   {
    "type": "qbox",
@@ -155,6 +320,68 @@
        "a": "Apne shabdon me likho: A train was going through the mountains. Just before a long tunnel, the lights went out. A little girl, Asha, began to cry. Her father held her hand and said, \"Look, we can still hear the wheels singing.\""
       }
      ]
+    },
+    {
+     "name": "Aage ke prashn (jawab ke saath)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Kahani ka sthhal kahan hai?",
+       "a": "Pahad ke andar ka tunnel."
+      },
+      {
+       "q": "Patraon ko andhere me kya madad ki?",
+       "a": "Ek saath rehna, torch aur deewar ko chhoo kar chalna."
+      },
+      {
+       "q": "Explore ka matlab kya hai?",
+       "a": "Khoj karna - nayi jagah dekhna."
+      },
+      {
+       "q": "Echo kaise banta hai?",
+       "a": "Aawaz deewar se takra kar wapas aati hai - goonj."
+      },
+      {
+       "q": "Ant me patra bahar kaise nikle?",
+       "a": "Bahut mehnat, team work aur himmat se."
+      },
+      {
+       "q": "Adventure aur danger me farak?",
+       "a": "Adventure me dar ke saath seekh hoti hai; danger me khatra zyada hai - savdhani chahiye."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur grammar - bhasha ke rang",
+     "type": "extra",
+     "items": [
+      {
+       "q": "\"We walked slowly\" me adverb?",
+       "a": "Slowly - kaise chale, wahi batata hai."
+      },
+      {
+       "q": "\"Dark\" ka noun banao.",
+       "a": "Darkness."
+      },
+      {
+       "q": "Do words likho jo dar dikhate hain.",
+       "a": "Afraid, frightened (ya nervous)."
+      },
+      {
+       "q": "\"Brave\" ka synonym likho.",
+       "a": "Courageous."
+      },
+      {
+       "q": "Ek vaakya \"through\" se banao.",
+       "a": "We went through the tunnel."
+      },
+      {
+       "q": "Kahani ka \"setting\" kya hai?",
+       "a": "Tunnel aur uske paas ka pahadi ilaaka."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -164,5 +391,15 @@
    "title": "Yaad rakho",
    "text": "Andhere me saath ho to raasta chhota lagta hai."
   }
- ]
+ ],
+ "deep_points": [
+  "A train was going through the mountains. Just before a long tunnel, the lights went out.",
+  "A little girl, Asha, began to cry. Her father held her hand and said, \"Look, we can still hear the wheels singing.\"",
+  "The boy next to them started counting: \"One, two, three...\" Soon the whole coach joined in.",
+  "Someone sang a folk song. Another told a funny story about a goat on a train.",
+  "When the train came out of the tunnel, bright sunlight filled the coach and everyone clapped.",
+  "Asha looked back at the dark mouth of the tunnel and said, \"It was not so long after all.\""
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

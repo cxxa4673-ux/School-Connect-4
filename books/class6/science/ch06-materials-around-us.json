@@ -15,8 +15,357 @@
    "text": "Lakdi, loha, plastic, kapda - kis ka kya kaam?"
   },
   {
+   "type": "h2",
+   "text": "1. Aas-paas ke padarth (materials)",
+   "deep": true
+  },
+  {
    "type": "p",
-   "text": "Har samaan alag padarth (material) se banta hai - aur uska chunav kaam ke hisaab se hota hai."
+   "text": "Hamare aas-paas jo bhi cheezein hain - kursi, kapda, botal, kaanta, kitab - wo sab kisi padarth se bani hain. Lohe se kaanta, lakdi se mez, kaanch se khidki, mitti se ghada, aur kapas se kapda banta hai. Har padarth ke apne gun (properties) hote hain, aur inhi gunon ko dekh kar hum tay karte hain ki kis kaam ke liye kaunsa padarth theek rahega.",
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Padarth ke gun: tulna karne ke aadhaar",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Padarthon ki tulna karne ke liye hum ye baatein dekhte hain: (1) Roop aur chamak (appearance aur lustre) - loha chamakdar hai, lakdi nahi; (2) Kathorta (hardness) - loha kata nahi jaata, chalk aasaani se toot jaati hai; (3) Paardarsheeta (transparency) - kaanch saaf dikhaata hai, lakdi nahi; (4) Ghol hona (solubility) - cheeni paani me ghulti hai, ret nahi; (5) Ushma-chaalakta (conduction of heat) - loye ka chamcha garam ho jaata hai, lakdi ka nahi; (6) Vidyut-chaalakta - loha-taamba bijli chalate hain, plastic nahi; (7) Chumbakiyata (magnetism) - loha, nickel, cobalt chumbak se chipakte hain, taamba nahi.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "In gunon ke aadhaar par kuch padarthon ko hum \"dhaatu\" (metal) kehte hain aur kuch ko \"adhaatu\" (non-metal). Dhaatu aksar chamakdar, kathor, tap aur bijli ke achhe chaalak aur chumbakiya hote hain (chhoti-chhoti apawad bhi hain, jaise loha chumbak se chipakta hai par taamba nahi).",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Padarth",
+    "Chamak",
+    "Kathorta",
+    "Paardarsheeta",
+    "Paani me ghulta?",
+    "Bijli chalata hai?"
+   ],
+   "rows": [
+    [
+     "Loha",
+     "Haan",
+     "Bahut kathor",
+     "Nahi",
+     "Nahi",
+     "Haan"
+    ],
+    [
+     "Taamba",
+     "Haan",
+     "Kathor",
+     "Nahi",
+     "Nahi",
+     "Haan"
+    ],
+    [
+     "Lakdi",
+     "Nahi",
+     "Kam",
+     "Nahi",
+     "Nahi",
+     "Nahi"
+    ],
+    [
+     "Kaanch",
+     "Haan",
+     "Kathor (bhangur)",
+     "Haan",
+     "Nahi",
+     "Nahi"
+    ],
+    [
+     "Namak",
+     "Nahi",
+     "Narm",
+     "Nahi (dana)",
+     "Haan",
+     "Ghol me haan"
+    ],
+    [
+     "Cheeni",
+     "Haan",
+     "Narm",
+     "Nahi",
+     "Haan",
+     "Ghol me nahi"
+    ],
+    [
+     "Plastic",
+     "Kuch",
+     "Narm",
+     "Kuch haan",
+     "Nahi",
+     "Nahi"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Padarth ka chunav: kaam dekh kar saamaan",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Koi padarth apne aap me \"achha\" ya \"bura\" nahi hota - kaam tay karta hai. Bijli ke taare ke liye taamba ya aluminium chahiye kyunki wo bijli ke achhe chaalak hain aur sasta bhi. Pakane ke bartan ke liye aluminium ya steel, kyunki wo tap ke chaalak hain. Bartan ka hath pakadne wala hissa agar dhaatu ka ho to haath jal jaaye - isliye wahan lakdi ya plastic lagti hai, jo tap ka ku-chaalak hai.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Khidki ke liye kaanch chahiye taaki bahar dikhe; taala aur darwaza lakdi/loha ka banta hai kyunki mazbooti chahiye. Bijli ke switch aur plak (plug) plastic ke banaate hain, kyunki plastic vidyut ka ku-chaalak hai - isse jhatka nahi lagta. Ye hai padarth ka chunav: gun dekho, kaam samjho, phir chuno.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Bijli ke taare ke liye taamba chunte hain, par switch ke dhaanche ke liye plastic - kyun?",
+     ""
+    ],
+    [
+     "(1) Taamba vidyut ka achha chaalak hai, isliye dhara (current) bina rukaavat beh jaati hai - isse urja barbaad nahi hoti.",
+     ""
+    ],
+    [
+     "(2) Plastic vidyut ka ku-chaalak hai, isliye usse chhoone par dhara humare shareer me nahi aati.",
+     ""
+    ],
+    [
+     "(3) Har padarth ka chunav uske gun aur kaam se hota hai - na ki \"mehnga sasta\" se.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "4. Kapde (fibres): prakrutik aur karamchari",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Kapda soot (fibre) se banta hai. Prakrutik soot paudhon ya jaanwaron se milte hain - kapas (cotton) aur jute paudhon se, aur oon (wool) aur resham (silk) jaanwaron se. Karamchari soot (synthetic) factory me banate hain - jaise polyester, nylon aur rayon. Nylon majboot aur paani se bachaane wala hota hai isliye barish ke kapde aur rassi me kaam aata hai; cotton hawa aane deta hai isliye garmi me aaram deti hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Soot",
+    "Kahaan se",
+    "Khaas gun",
+    "Kahan use"
+   ],
+   "rows": [
+    [
+     "Kapas (cotton)",
+     "Kapas ke paudhe se",
+     "Hawa-jaan, paseena sokhta",
+     "Garmi ke kapde"
+    ],
+    [
+     "Oon (wool)",
+     "Bhed, bakri ke baal se",
+     "Garam rakhta hai",
+     "Sardi ke kapde, shaal"
+    ],
+    [
+     "Resham (silk)",
+     "Resham ke kit se",
+     "Chamakdar, halka",
+     "Saree, dupatta"
+    ],
+    [
+     "Jute",
+     "Jute ke paudhe se",
+     "Mazboot, sasta",
+     "Bora, rassi"
+    ],
+    [
+     "Nylon",
+     "Factory (synthetic)",
+     "Mazboot, paani-ruk",
+     "Raincoat, rassi, net"
+    ],
+    [
+     "Polyester",
+     "Factory (synthetic)",
+     "Jaldi sookh",
+     "Kameez, uniform"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "5. Safai aur recycling: kachra kam karo",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Kuch cheezein mitti me mil kar sad jaati hain - unhe jeev-viyojya (biodegradable) kehte hain, jaise chhilka, patta, kagaz, kapas ka kapda. Kuch cheezein nahi sadti - unhe a-viyojya (non-biodegradable) kehte hain, jaise plastic, polythene, kaanch aur dhaatu. Plastic ki thaili zameen me sau-sau saal tak padi rehti hai, kheti ki mitti kharab karti hai, naliyan block karti hai aur jaanwar use khaakar mar jaate hain.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Isliye teen aadat apnao: kachra alag-alag daalo (geela-sookha), plastic ki thaili ke bajaye kapde ka thaila use karo, aur cheezein dobara/kam se kam istemal karo - reuse, reduce, recycle. Kagaz, kaanch, dhaatu aur kuch plastic ko dobara kaam me laane se na sirf kachra kam hota hai, balki urja aur paani bhi bachta hai.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Plastic ko kabhi na jalaao - usse zehreeli gas nikalti hai jo phuphus aur aankh ko nuksan karti hai. Aur khaane ki cheez plastic me lambi der tak na rakho - khaas kar garam khana."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Do minute ka saamaan check",
+   "text": "Apne bag se 10 cheezein nikalo aur talika banao: naam, kiska padarth, aur kya wo paani me ghulta hai. Phir school ke bazaar me sabse zyada kachra kis padarth ka dikha - aur kyun? Charcha karo ki uske do vikalp kya ho sakte hain.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Padarth ka chunav hamesha kaam se hota hai: bijli ke liye chaalak (taamba), haath pakadne ke liye ku-chaalak (plastik/lakdi), khidki ke liye paardarshi (kaanch), aur pani rokne ke liye apaardarshi (loha/plastic)."
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "6. Padarth badalna: mitti se bartan, ret se kaanch",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Padarth ko garam karke, mila kar ya thanda karke naye kaam ke liye badla jaata hai. Mitti ko gundha kar, aakar de kar, aag me pakaya jaata hai - narm mitti patthar jaisi mazboot ho jaati hai. Ret (silica), soda aur chuna ko bahut zyada garam karne par kaanch banta hai. Aur loye me thoda carbon milane par steel banta hai, jo loye se zyada mazboot hota hai.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Kuch badlav wapas ho sakte hain (ulta kar sakte hain) - barf ka pighalna, cheeni ka paani me ghulna. Kuch badlav wapas nahi hote - mitti ka pakna, loye par zang lagana, doodh ka phatna. Vaigyanik inhe kram se ulat-palat (reversible) aur anulat-palat (irreversible) badlav kehte hain.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Loye ko zang se bachane ke liye uspar paint, tel ya grease ki parat chadhai jaati hai; kabhi-kabhi uspar zinc ki patli parat chadhai jaati hai (jise galvanization kehte hain). Dhaatu ke bartan ko chalane ke baad sookha rakho - paani aur hawa dono mil kar zang tez karte hain.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Badlav",
+    "Ulta ho sakta hai?",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Pighalna/jamna",
+     "Haan",
+     "Barf <-> paani"
+    ],
+    [
+     "Ghulna",
+     "Haan",
+     "Cheeni + paani (paani uda kar)"
+    ],
+    [
+     "Pakna",
+     "Nahi",
+     "Mitti ka katore"
+    ],
+    [
+     "Zang lagna",
+     "Nahi",
+     "Loye ki keel"
+    ],
+    [
+     "Doodh phatna",
+     "Nahi",
+     "Dahi/paneer galna"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Sankhyatmak prashn",
+   "lines": [
+    [
+     "Ek khalaasi ne loye ke taale ko baarish me chhod diya; kuchh dinon baad taala zang se jam gaya. Kaise bachata?",
+     ""
+    ],
+    [
+     "(1) Zang paani aur hawa (oxygen) se lagta hai.",
+     ""
+    ],
+    [
+     "(2) Bachaav: taale par tel ya grease ki parat lagao aur baahar rakhne se pehle sookha karo.",
+     ""
+    ],
+    [
+     "(3) Sabse achha: rangua (paint) kiya hua ya zinc chadha (galvanised) taala lo.",
+     ""
+    ],
+    [
+     "(4) Yaad rakho: zang wapas nahi hota - anulat-palat badlav hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "3R yaad rakho: Reduce (kam istemal), Reuse (dobara istemal), Recycle (naya saamaan banana). Kachra alag karo: geela (sadne wala) aur sookha (plastic, kaanch, dhaatu, kagaz)."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Zang lagna konsa badlav hai?   (Uttar: Anulat-palat (irreversible) - zang ko wapas loha nahi bana sakte.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Padarth ki pareeksha",
+   "text": "Apne bag se 8 cheezein lo aur talika banao: naam, padarth, paani me ghulta/ghulta nahi, aur chumbak chipakta/nahi. Ant me likho: in 8 me se kaunsi cheez sabse zyada paani rokne wali hai?",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Har samaan alag padarth (material) se banta hai - aur uska chunav kaam ke hisaab se hota hai."
+   ],
+   "deep": true
   },
   {
    "type": "qbox",
@@ -39,18 +388,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Padarthon ke gun: kathorta (hardness), lachilapan (flexibility), chalak (transparent) aur kuchh (opaque), chhiddar (porous)."
-  },
-  {
-   "type": "p",
-   "text": "Lakdi halki aur aasani se kaati ja sakti hai - isliye furniture banta hai."
-  },
-  {
-   "type": "p",
-   "text": "Loha mazboot hota hai - pula, chaku aur auzaar loha ke bante hain."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -65,22 +402,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Plastic paani se bachata hai, halka hai, par jalne par zeherila dhuan deta hai - isliye kam karna chahiye."
-  },
-  {
-   "type": "p",
-   "text": "Kapda halka, malleable aur hawa aane deta hai - hum ise pehnte hain."
-  },
-  {
-   "type": "p",
-   "text": "Kaanch, mitti aur dhaatu - sab ke alag-alag gun hain; sahi jagah sahi padarth ka istemaal karo."
-  },
-  {
-   "type": "p",
-   "text": "Ghar me plastic ki jagah mitti, jute aur steel ke bartan use karna paryavaran ke liye achha hai."
   },
   {
    "type": "table",
@@ -202,6 +523,64 @@
        "a": "Kapde ka thaila, steel bottle, kagaz ka lifafa, plastic recycle, kachra alag."
       }
      ]
+    },
+    {
+     "name": "Aage ke prashn (jawab ke saath)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Kathorta ka matlab kya hai? Do udaharan do.",
+       "a": "Padarth ko kharoch ya dabav sehne ki shakti; loha kathor hai, chalk narm-dhaar."
+      },
+      {
+       "q": "Paardarshi aur apaardarshi me farak likho.",
+       "a": "Paardarshi (kaanch) se saaf dikhta hai; apaardarshi (lakdi, loha) se nahi."
+      },
+      {
+       "q": "Khane ka taap-kuchaalak padarth kyun chunte hain?",
+       "a": "Taaki haath na jale; lakdi aur plastic tap ke ku-chaalak ya kharab chaalak hain."
+      },
+      {
+       "q": "Synthetic soot ke do udaharan aur unka ek gun likho.",
+       "a": "Nylon aur polyester - mazboot aur jaldi sookhne wale."
+      },
+      {
+       "q": "Biodegradable kya hai? Ek udaharan do.",
+       "a": "Wo kachra jo mitti me sad jaata hai (jaise chhilka, kagaz) - use geela kachra kaha jaata hai."
+      },
+      {
+       "q": "Bijli ke taare taambe ke kyun hote hain?",
+       "a": "Kyunki taamba vidyut ka achha chaalak hai aur sasta bhi - isse dhara bina rukaavat behti hai."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas: badlav aur material",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ulta hone wala (reversible) do udaharan likho.",
+       "a": "Barf ka pighal kar paani banna aur cheeni ka paani me ghulna."
+      },
+      {
+       "q": "Zang lagne se bachane ke do tarike likho.",
+       "a": "Paint/tel ki parat chadhana aur zinc ki parat (galvanization); saaman sookha rakhna."
+      },
+      {
+       "q": "Kaanch banana me kaunse padarth lagte hain?",
+       "a": "Ret (silica), soda aur chuna - inhe bahut zyada garam karke kaanch banta hai."
+      },
+      {
+       "q": "Ek padarth ka udaharan do jo achha vidyut chalak hai.",
+       "a": "Taamba (copper) - isliye bijli ke taare me lagta hai."
+      },
+      {
+       "q": "3R ka kya matlab hai?",
+       "a": "Reduce (kam karo), Reuse (dobara use karo), Recycle (naya banao) - kachra kam karne ke liye."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -211,5 +590,10 @@
    "title": "Yaad rakho",
    "text": "Sahi kaam ke liye sahi padarth chuno."
   }
- ]
+ ],
+ "deep_points": [
+  "Har samaan alag padarth (material) se banta hai - aur uska chunav kaam ke hisaab se hota hai."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

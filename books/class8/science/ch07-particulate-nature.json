@@ -15,6 +15,238 @@
    "text": "Cheezein chhote-chhote kanon se bani hain - dekho kaise!"
   },
   {
+   "type": "h2",
+   "text": "1. Padarth kanon (particles) se bana hai",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Padarth bahut chhote kanon se bana hai jo aankh se nahi dikhte. Inke beech khaali jagah (space) hoti hai - isliye paani me cheeni ghole to paani ka star (level) nahi badhta; cheeni ke kan paani ke kanon ke beech chale jaate hain. Kan lagaataar chalte rehte hain - garam hone par tez, thanda hone par dheeme. Isi gati se khushbu door tak pahunchti hai (diffusion) aur rang bina hilaye phailta hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Gun",
+    "Matlab",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Kanon ka aakar",
+     "Bahut chhota - micro-level",
+     "Ek boond paani me karodon kan"
+    ],
+    [
+     "Kanon ke beech jagah",
+     "Khaali space",
+     "Cheeni ghulne par level nahi badhta"
+    ],
+    [
+     "Kanon ki gati",
+     "Lagaatar chalte hain",
+     "Khushbu ka phailna - diffusion"
+    ],
+    [
+     "Kanon ka aakarshan",
+     "Ek doosre ko pakadte hain",
+     "Thos (solid) ka aakaar theek"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Teen avastha (states) - thos, drav, gas",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Thos (solid): kan kas kar lage, aakaar-nirnay pakka, sirf kam haja (vaibration). Drav (liquid): kan thode dhile, nishchit aakaar nahi par nishchit aayatan (volume), beh jaate hain. Gas: kan bahut dhile-door, na aakaar na aayatan, poore bartan me bhar jaati hai. Taapman badhne par kan tez chalte hain - thos pighal kar drav, drav khau kar gas banta hai. Thanda karne par ulta - gas se drav (sanghanan/condensation), drav se thos (jamna).",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Gun",
+    "Thos",
+    "Drav",
+    "Gas"
+   ],
+   "rows": [
+    [
+     "Kanon ki doori",
+     "Bahut kam",
+     "Kam",
+     "Bahut zyada"
+    ],
+    [
+     "Kanon ki gati",
+     "Sirf hilte hain",
+     "Beh jaate hain",
+     "Tez udte hain"
+    ],
+    [
+     "Aakaar",
+     "Pakka",
+     "Nahi pakka",
+     "Nahi"
+    ],
+    [
+     "Aayatan",
+     "Pakka",
+     "Pakka",
+     "Poore bartan me"
+    ],
+    [
+     "Dabaav se",
+     "Kam dabta hai (compress)",
+     "Thoda",
+     "Bahut dabti hai (compressible)"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Badlav aur unke naam",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Badlav ke naam: pighalna (melting - thos se drav), jamna (freezing - drav se thos), khau (evaporation/boiling - drav se gas), sanghanan (condensation - gas se drav), unmathan (sublimation - thos se seedha gas, jaise camphor, naphthalene, barf). In sab me taapman ka role hai - bhautik badlav (physical change) me padarth wahi rehta hai, sirf avastha badalti hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Badlav",
+    "Kya se kya",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Pighalna",
+     "Thos se drav",
+     "Barf ka paani banana"
+    ],
+    [
+     "Jamna",
+     "Drav se thos",
+     "Paani ka barf banana"
+    ],
+    [
+     "Khau",
+     "Drav se gas",
+     "Kapde sookhna, ubalna"
+    ],
+    [
+     "Sanghanan",
+     "Gas se drav",
+     "Baadal se baarish, thanda glass"
+    ],
+    [
+     "Unmathan",
+     "Thos se seedha gas",
+     "Camphor/naphthalene khatam"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Cheeni ghulne par paani ka star nahi badalta - kaise? Kanon ke siddhant se samjhao.",
+     ""
+    ],
+    [
+     "(1) Paani ke kanon ke beech khaali jagah hoti hai.",
+     ""
+    ],
+    [
+     "(2) Cheeni ke kan utni hi chhote hain ki un khaali jagahon me chale jaate hain.",
+     ""
+    ],
+    [
+     "(3) Woh jagah bhar jaati hai par star (level) nahi badhta.",
+     ""
+    ],
+    [
+     "(4) Saath hi cheeni ke kan paani ke kanon ke beech phail jaate hain - poore paani me madhur.",
+     ""
+    ],
+    [
+     "(5) Aakhir me likho: isse saabit hota hai ki padarth kanon se bana hai aur kanon ke beech jagah hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: \"khau\" aur \"ubalna\" ko alag-alag samajhna. Khau (evaporation) kisi bhi taapman par hoti hai - thanda paani bhi bhaap banta hai; ubalna ek nishchit taapman par hota hai. Kapde sookhne me khau hai, patile me ubalna."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: khau me padarth thanda hota hai - bhaap banne ke liye paani se garmi leti hai, isliye bahaav (cooling) hota hai. Yahi matke ka paani thanda rehne aur pasina ka science hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Padarth kis se bana hai?   (Uttar: Kanon (particles) se - bahut chhote, beech me khaali jagah.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Sublimation ka ek udaharan do.   (Uttar: Camphor ya naphthalene ka seedha gas banna.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Diffusion test",
+   "text": "Ek glass thanda paani aur ek glass garam paani lo. Dono me ek boond syahi (ink) daalo aur dekho kaunsa jaldi phailti hai. Likho: kyun? (Kanon ki gati ka rishta taapman se.)",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Padarth kan (particles) se bana hai - bahut chhote, aankh se na dikhne wale.",
+    "Kanon ke beech khali jagah (space) hoti hai; wahan aapse zyada khali jagah hai - kyunki wo hilte rehte hain.",
+    "Kanon ki gati (motion) se hi khushbu door tak pahunchti hai - diffusion.",
+    "Garam karne par kan tez chalte hain aur door-door chale jaate hain - isi se inkn (ink) paani me faileta hai.",
+    "Teen avastha: thos (kan kas kar), dravia (kan chhote paas-paas), gas (kan door-door aur bahut tez).",
+    "Avastha badalne par kan wahi rehte hain - sirf unka arrangement badalta hai (barf, paani, bhaapp).",
+    "Sublimation: kuch padarth seedha thos se gas bante hain - jaise camphor (kapoor), naphthalene ki goli."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -35,18 +267,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Padarth kan (particles) se bana hai - bahut chhote, aankh se na dikhne wale."
-  },
-  {
-   "type": "p",
-   "text": "Kanon ke beech khali jagah (space) hoti hai; wahan aapse zyada khali jagah hai - kyunki wo hilte rehte hain."
-  },
-  {
-   "type": "p",
-   "text": "Kanon ki gati (motion) se hi khushbu door tak pahunchti hai - diffusion."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -61,22 +281,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Garam karne par kan tez chalte hain aur door-door chale jaate hain - isi se inkn (ink) paani me faileta hai."
-  },
-  {
-   "type": "p",
-   "text": "Teen avastha: thos (kan kas kar), dravia (kan chhote paas-paas), gas (kan door-door aur bahut tez)."
-  },
-  {
-   "type": "p",
-   "text": "Avastha badalne par kan wahi rehte hain - sirf unka arrangement badalta hai (barf, paani, bhaapp)."
-  },
-  {
-   "type": "p",
-   "text": "Sublimation: kuch padarth seedha thos se gas bante hain - jaise camphor (kapoor), naphthalene ki goli."
   },
   {
    "type": "table",
@@ -193,6 +397,68 @@
        "a": "Namak ke kan paani ke kanon se door-door chale jaate hain aur ghul jaate hain."
       }
      ]
+    },
+    {
+     "name": "Exercise (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Kanon ke beech khaali jagah ka ek saakshya do.",
+       "a": "Cheeni ghulne par paani ka star nahi badalta."
+      },
+      {
+       "q": "Gas aur drav me aayatan ka kya antar?",
+       "a": "Gas poore bartan me phailti hai; drav nishchit aayatan leta hai."
+      },
+      {
+       "q": "Thos ko dabana mushkil kyun?",
+       "a": "Kan kas kar lage hote hain - beech me jagah bahut kam."
+      },
+      {
+       "q": "Sanghanan ka ek udaharan do.",
+       "a": "Thanda glass ke bahar paani ki boondein; baadal se baarish."
+      },
+      {
+       "q": "Physical change kise kehte hain?",
+       "a": "Jisme padarth wahi rehta hai - sirf avastha/aakaar badalta hai."
+      },
+      {
+       "q": "Garam paani me cheeni jaldi kyun ghulti hai?",
+       "a": "Garam me kanon ki gati tez - milna jaldi."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Barf, paani aur bhaap - teenon me kya same hai?",
+       "a": "Wahi padarth (H2O) - alag avastha me."
+      },
+      {
+       "q": "Matke ka paani thanda kyun?",
+       "a": "Khau me garmi leta hai - bahaav/cooling hota hai."
+      },
+      {
+       "q": "Kapde sookhna kaunsa badlav?",
+       "a": "Khau (evaporation) - drav se gas."
+      },
+      {
+       "q": "Dabaav se gas kyun dabti hai?",
+       "a": "Kan door-door hote hain - paas laa sakte hain."
+      },
+      {
+       "q": "Camphor kahan rakhte hain?",
+       "a": "Dhak kar - unmathan se khatam na ho jaaye."
+      },
+      {
+       "q": "Ek line: kanon ki gati ka rozana udaharan?",
+       "a": "Khushbu ka door tak pahunch-na - diffusion."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -202,5 +468,16 @@
    "title": "Yaad rakho",
    "text": "Har cheez kanon se bani hai - avastha badalti hai, kan nahi."
   }
- ]
+ ],
+ "deep_points": [
+  "Padarth kan (particles) se bana hai - bahut chhote, aankh se na dikhne wale.",
+  "Kanon ke beech khali jagah (space) hoti hai; wahan aapse zyada khali jagah hai - kyunki wo hilte rehte hain.",
+  "Kanon ki gati (motion) se hi khushbu door tak pahunchti hai - diffusion.",
+  "Garam karne par kan tez chalte hain aur door-door chale jaate hain - isi se inkn (ink) paani me faileta hai.",
+  "Teen avastha: thos (kan kas kar), dravia (kan chhote paas-paas), gas (kan door-door aur bahut tez).",
+  "Avastha badalne par kan wahi rehte hain - sirf unka arrangement badalta hai (barf, paani, bhaapp).",
+  "Sublimation: kuch padarth seedha thos se gas bante hain - jaise camphor (kapoor), naphthalene ki goli."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

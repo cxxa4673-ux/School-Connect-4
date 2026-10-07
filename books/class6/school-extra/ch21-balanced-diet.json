@@ -15,24 +15,201 @@
    "text": "Balanced Diet and Nutrition (Health & PE) - padho, samjho, karo."
   },
   {
-   "type": "p",
-   "text": "Santulit aahaar me sabhi poshak tatva hote hain."
+   "type": "h2",
+   "text": "1. Balanced diet kya hai?",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Energy - carbohydrate aur fat se."
+   "text": "Balanced diet wo hai jisme har poshak tatva (nutrient) sahi maatra me ho - anaj (carbohydrate), daal-doodh (protein), tel-ghI (fat), sabzi-fal (vitamin-mineral), paani aur fiber. Sirf pet bhar jaana kaafi nahi - sahi poshak milna zaroori hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Poshak tatva",
+    "Kaam",
+    "Khane ki cheezein"
+   ],
+   "rows": [
+    [
+     "Carbohydrate",
+     "takat aur garmi",
+     "chawal, roti, alu, makka"
+    ],
+    [
+     "Protein",
+     "shareer banana aur sudharna",
+     "daal, doodh, andA, machhli, soya"
+    ],
+    [
+     "Fat",
+     "takat ka store aur garmi",
+     "tel, ghEE, badam, mungfali"
+    ],
+    [
+     "Vitamin",
+     "bimari se bachav",
+     "fal, sabzi, dhoop (Vitamin D)"
+    ],
+    [
+     "Mineral (iron, calcium)",
+     "khoon aur haddi",
+     "palak, aap, doodh, gud"
+    ],
+    [
+     "Fiber",
+     "pachan sahi rahe",
+     "salad, chhilke ke saath fal, sabzi"
+    ],
+    [
+     "Paani",
+     "shareer saaf, thanda",
+     "6-8 glass roz"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Sahi thali - aahar chakra",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Sharir banana - protein se."
+   "text": "Achhi thali aisi dikhti hai: aadhi thali sabzi-salad-fal, chauthai anaj (roti/chawal) aur chauthai daal/doodh/protein. Iske saath ek glass paani. Chini-namak-tel kam, praakritik cheezein zyada - yahi \"aahar chakra\" ka saar hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Waqt",
+    "Kya khana achha hai"
+   ],
+   "rows": [
+    [
+     "Naashta",
+     "doodh+daliya/paratha+ek fal - din ki shuruaat"
+    ],
+    [
+     "Dopahar",
+     "roti-chawal, daal, sabzi, dahi (school lunch)"
+    ],
+    [
+     "Shaam",
+     "fal ya bhuna chana - junk nahi"
+    ],
+    [
+     "Raat",
+     "halka khana - roti, sabzi, doodh (soney se 2 ghante pehle)"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Kam poshak aur junk food",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Rog se bachav - vitamin aur mineral se."
+   "text": "Junk food (chips, cold drink, samosa-chowmein har din) me cheeni-namak-tel zyada hota hai aur poshak kam - isse motapa, daant kharab aur kamzori hoti hai. Kam poshak se bachche ka vikas ruk jaata hai - khoon ki kami (anemia) aur kamzori dikhti hai.",
+   "deep": true
   },
   {
-   "type": "p",
-   "text": "Paani aur fibre ko na bhoolo."
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Ek bachche ka lunch box \"balanced\" banane ke liye kya-kya rakho?",
+     ""
+    ],
+    [
+     "(1) Anaj: 2 roti ya chawal.",
+     ""
+    ],
+    [
+     "(2) Protein: daal, paneer ya anda.",
+     ""
+    ],
+    [
+     "(3) Sabzi: hara saag ya salad.",
+     ""
+    ],
+    [
+     "(4) Fal: seb/kelA/kakdi.",
+     ""
+    ],
+    [
+     "(5) Paani ki bottle.",
+     ""
+    ],
+    [
+     "(6) Ant me likho: chini wala juice aur chips nahi - ye poshak nahi dete.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: sirf \"pet bhar gaya\" ko pet-bhar-paushan samajhna. Bahut baar bachche chips se pet bhar lete hain aur asli poshak chhoot jaati hai. Isi liye thali me rang (hara, peela, laal) dekhna - rang jitne zyada, poshak utni zyada."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: hara sabzi-saag me iron aur fiber hota hai. Vitamin C (nimbu, santra) iron ko shareer me pahunchane me madad karta hai - isliye khane ke saath nimbu achha hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Balanced diet me kya hota hai?   (Uttar: Har poshak tatva sahi maatra me - anaj, protein, fat, vitamin-mineral, fiber, paani.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Protein wali do cheezein likho.   (Uttar: Daal aur doodh (ya anda, soya, machhli).)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Meri thali",
+   "text": "Ek din ka apna khana likho (subah se raat tak) aur dekho: kitni poshak thi. Phir likho: kya-kya badalna chahiye - jaise ek fal jodna ya cold drink hatana.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Santulit aahaar me sabhi poshak tatva hote hain.",
+    "Energy - carbohydrate aur fat se.",
+    "Sharir banana - protein se.",
+    "Rog se bachav - vitamin aur mineral se.",
+    "Paani aur fibre ko na bhoolo."
+   ],
+   "deep": true
   },
   {
    "type": "table",
@@ -152,6 +329,68 @@
        "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
       }
      ]
+    },
+    {
+     "name": "Aage ke prashn (jawab ke saath)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Poshak tatva kitne prakar ke hote hain?",
+       "a": "Carbohydrate, protein, fat, vitamin, mineral, fiber aur paani."
+      },
+      {
+       "q": "Carbohydrate ka kaam kya hai?",
+       "a": "Takat aur garmi dena - chawal, roti, alu se."
+      },
+      {
+       "q": "Vitamin se kya hota hai?",
+       "a": "Bimari se bachav - fal-sabzi aur dhoop se."
+      },
+      {
+       "q": "Iron ki kami se kya hota hai?",
+       "a": "Khoon ki kami (anemia) - thakan aur kamzori."
+      },
+      {
+       "q": "Fiber kahan milta hai aur kyun zaroori hai?",
+       "a": "Salad, sabzi, chhilke wale fal me - pachan sahi rakhne ke liye."
+      },
+      {
+       "q": "Junk food kyun kam karna chahiye?",
+       "a": "Cheeni-namak-tel zyada aur poshak kam - motapa aur bimari."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas: khaane ki aadat",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Din me kitna paani peena chahiye?",
+       "a": "6-8 glass - garmi me zyada."
+      },
+      {
+       "q": "Naashta kyun zaroori hai?",
+       "a": "Din ki shuruaat me takat deta hai aur dhyan badhata hai."
+      },
+      {
+       "q": "School lunch box me kya nahi rakho?",
+       "a": "Cold drink, chips aur zyada mithai."
+      },
+      {
+       "q": "Ek line likho: rang birangi thali kyun?",
+       "a": "Har rang me alag poshak hoti hai - rang jitne zyada, poshak utni zyada."
+      },
+      {
+       "q": "Kya sirf mithai se pet bharna sahi hai?",
+       "a": "Nahi - mithai se cheeni milti hai, poshak nahi."
+      },
+      {
+       "q": "Raat ka khana kaisa hona chahiye?",
+       "a": "Halka - soney se 2 ghante pehle."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -161,5 +400,14 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
   }
- ]
+ ],
+ "deep_points": [
+  "Santulit aahaar me sabhi poshak tatva hote hain.",
+  "Energy - carbohydrate aur fat se.",
+  "Sharir banana - protein se.",
+  "Rog se bachav - vitamin aur mineral se.",
+  "Paani aur fibre ko na bhoolo."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

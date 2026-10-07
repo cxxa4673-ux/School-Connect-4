@@ -15,24 +15,191 @@
    "text": "Cyber Safety and Digital Footprint (Computer / IT) - padho, samjho, karo."
   },
   {
-   "type": "p",
-   "text": "Digital footprint - online chhoda nishan."
+   "type": "h2",
+   "text": "1. Digital footprint kya hai?",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Strong password aur 2-step verification."
+   "text": "Internet par hum jo bhi karte hain - post, like, comment, search, photo - uska ek nishaan reh jaata hai. Isi nishaan ko \"digital footprint\" kehte hain. Yeh do tarah ka hota hai: active footprint (jo hum khud daalte hain - photo-post) aur passive footprint (jo apne aap record hota hai - kaunsi site kitni der dekhi, kya search kiya). Ye nishaan saal-bhar ya hamesha reh sakta hai - isliye sochne ke baad hi daalo.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Safe tarika",
+    "Khatarnak tarika"
+   ],
+   "rows": [
+    [
+     "Mazboot password (12+ akshar)",
+     "123456 ya apna janmdin"
+    ],
+    [
+     "2-step (OTP) on rakhna",
+     "Har jagah wahi password"
+    ],
+    [
+     "Privacy setting check karna",
+     "Sab kuchh public rakhna"
+    ],
+    [
+     "Ajnabi friend request ignore",
+     "Bina jaane milne jana"
+    ],
+    [
+     "Screen time seemit",
+     "Raat-bhar phone chalana"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Cyber chori aur dhokha",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Personal photo aur pata share na karo."
+   "text": "Aam cyber-khatre: (1) Phishing - nakli email/SMS \"account band ho jayega\" keh kar password maangna. (2) Malware/Virus - nakli app ya link se computer me ghusna. (3) Cyberbullying - kisi ko online tang karna, gande comment ya photo bhejna. (4) Identity theft - tumhari jaankari se galat kaam. (5) Online fraud - \"inaam jeeta hai\", \"paisa bhejo\" wale jaal. In sab me sabse bada hathiyar hai - raukiye, sochiye, jaanch kar.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Khatra",
+    "Pehchaan",
+    "Kya karein"
+   ],
+   "rows": [
+    [
+     "Phishing",
+     "Nakli link, galti wali language",
+     "Link na kholna - site khud kholna"
+    ],
+    [
+     "Malware",
+     "Nakli app/file",
+     "Antivirus aur sirf official store"
+    ],
+    [
+     "Cyberbullying",
+     "Gande message/photo",
+     "Block karo, screenshot rakho, bado ko batao"
+    ],
+    [
+     "Fraud call",
+     "\"OTP batao, inaam jeeta\"",
+     "Kabhi OTP na batana - call kat do"
+    ],
+    [
+     "Stalking",
+     "Baar-baar ajnabi message",
+     "Report karo - privacy kadi rakho"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Jaanchne-aur-batane ke niyam",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Url ke aage https aur lock dekho."
+   "text": "Agar kuchh galat lage to (1) rukiye - ghabra kar koi button na dabao; (2) screenshot lo - yeh sabse bada saakshya hai; (3) block aur report karo; (4) ghar me bado ko batao - maata-pita/teacher; (5) zaroorat ho to cyber crime helpline 1930 (Bharat) ya cybercrime.gov.in par shikayat karo. Sharmana nahi - galat unka hai, tumhara nahi.",
+   "deep": true
   },
   {
-   "type": "p",
-   "text": "Cyber crime ki report - cybercrime.gov.in."
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Tumhare saath koi online dhamka raha hai - kya-kya karoge? Kadam likho.",
+     ""
+    ],
+    [
+     "(1) Turant jawab dena band karo - ladna nahi, chup nahi, sirf rukna.",
+     ""
+    ],
+    [
+     "(2) screenshot ya record le lo - yeh saakshya banega.",
+     ""
+    ],
+    [
+     "(3) Us account ko block aur report karo.",
+     ""
+    ],
+    [
+     "(4) Ghar me bado aur teacher ko batao - akela mat raho.",
+     ""
+    ],
+    [
+     "(5) Zaroorat pade to 1930 par phone ya cybercrime.gov.in par shikayat likho. Aakhir me likho: galat unka hai - bata dena hi sabse bada step hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: dhamki wale se khud baat karte rehna ya uski baat maan lena. Aur sabse badi galti - bataa na dena. Chup rehne se badhta hi hai; bataa dene se yeh rukta hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: mazboot password me kam se kam 12 akshar, ek badi-small letter, ek number aur ek chinh ho. \"2-step verification\" on karo - kyunki password chori ho jaaye to bhi OTP ke bina koi andar nahi aa sakta. Har site ka alag password, warna ek toota, sab toote."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Digital footprint kya hai?   (Uttar: Internet par humare kaam ka nishaan - photo, post, search sab.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Phishing se kaise bachein?   (Uttar: Nakli link/email par click na karo; password-OTP kisi ko na batao.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Password audit",
+   "text": "Apne teen password ke \"score\" karo - kitne akshar, number, chinh. Phir ek naya mazboot password banao (kisi movie ki line se) aur likho: 5 saal me kaunsi site ka password badalna hai.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Digital footprint - online chhoda nishan.",
+    "Strong password aur 2-step verification.",
+    "Personal photo aur pata share na karo.",
+    "Url ke aage https aur lock dekho.",
+    "Cyber crime ki report - cybercrime.gov.in."
+   ],
+   "deep": true
   },
   {
    "type": "table",
@@ -152,6 +319,68 @@
        "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
       }
      ]
+    },
+    {
+     "name": "Exercise (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Active aur passive footprint me antar likho.",
+       "a": "Active hum khud daalte hain; passive apne aap record hota hai."
+      },
+      {
+       "q": "Cyberbullying kya hai?",
+       "a": "Internet par kisi ko tang karna, darana ya badnaam karna."
+      },
+      {
+       "q": "Cyber crime helpline number kya hai?",
+       "a": "1930 (Bharat) - cybercrime.gov.in par bhi shikayat."
+      },
+      {
+       "q": "Screenshot kyun lete hain?",
+       "a": "Sabse bada saakshya - baad me report/police me kaam aata hai."
+      },
+      {
+       "q": "2-step verification kya hai?",
+       "a": "Password ke saath OTP/doosri jaanch - extra suraksha."
+      },
+      {
+       "q": "Public Wi-Fi par kya na karein?",
+       "a": "Bank/paisa wala kaam aur password daalna - net chori ka khatra."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Kya footprint hamesha rehta hai?",
+       "a": "Zyadatar han - kuchh saal, kuchh hamesha."
+      },
+      {
+       "q": "Antivirus kyun?",
+       "a": "Virus/malware pakadne aur hatane ke liye."
+      },
+      {
+       "q": "Passwords har jagah alag kyun?",
+       "a": "Ek chori hone par sirf ek akount khatre me - nahi sab."
+      },
+      {
+       "q": "Privacy setting me kya dekhna hai?",
+       "a": "Kaun photo-post dekh sakta hai - sirf friends ya public."
+      },
+      {
+       "q": "Screen time seemit kyun?",
+       "a": "Aankh, neend, padhai aur health ke liye."
+      },
+      {
+       "q": "Ek line: internet ka sabse bada khatra?",
+       "a": "Apni jaankari ajnabiyon ko de dena."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -161,5 +390,14 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
   }
- ]
+ ],
+ "deep_points": [
+  "Digital footprint - online chhoda nishan.",
+  "Strong password aur 2-step verification.",
+  "Personal photo aur pata share na karo.",
+  "Url ke aage https aur lock dekho.",
+  "Cyber crime ki report - cybercrime.gov.in."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

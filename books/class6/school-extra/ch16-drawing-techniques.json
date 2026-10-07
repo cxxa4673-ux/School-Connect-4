@@ -15,24 +15,192 @@
    "text": "Drawing Techniques (Art Education) - padho, samjho, karo."
   },
   {
-   "type": "p",
-   "text": "Hatching - samanantar rekhaayein."
+   "type": "h2",
+   "text": "1. Drawing ke asaas",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Cross-hatching - rekhaon ka jaal."
+   "text": "Drawing ka matlab hai dekh kar ya soch kar kaagaz par roop banana. Iske liye pehle halke se \"outline\" (khaka) banate hain, phir usme gehrai (shading) daalte hain. Shading se tasveer 2D se 3D jaisi lagti hai.",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Stippling - bindu se shading."
+   "text": "Sabse pehle \"proportion\" sikhna zaroori hai - matlab kisi cheez ke hisse sahi naap me ho. Jaise chehra banate waqt aankh, naak, kaan ki jagah sahi honi chahiye.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shading ka tarika",
+    "Kaise hota hai",
+    "Kaisa lagta hai"
+   ],
+   "rows": [
+    [
+     "Hatching",
+     "ek hi taraf ki parallel lines",
+     "halka-gehra, jaldi"
+    ],
+    [
+     "Cross-hatching",
+     "do taraf ki lines ka jaal",
+     "gehra, purana look"
+    ],
+    [
+     "Stippling",
+     "chhote-chhote dots",
+     "mulayam, dhaana"
+    ],
+    [
+     "Scribbling",
+     "tez ghoomti lines",
+     "josh, loose look"
+    ],
+    [
+     "Smudging",
+     "pencil ko ungli se failana",
+     "smooth, soft"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Roshni aur chhaon (light and shade)",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Blending - ungli ya tissue se milana."
+   "text": "Tasveer me roshni ek taraf se aati hai - jis taraf roshni hoti hai wo halka, aur doosri taraf gehra (chhaon). Isi se gola (ball), ghana aur cheezein 3D dikhti hain. Ghere aur halke ka mel hi \"value\" kehlata hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Roshni ka hissa",
+    "Kaisa banate hain"
+   ],
+   "rows": [
+    [
+     "Highlight",
+     "sabse halka - roshni wali jagah"
+    ],
+    [
+     "Middle tone",
+     "halka-gehra - beech ka"
+    ],
+    [
+     "Chhaon (shadow)",
+     "gehra - doosri taraf"
+    ],
+    [
+     "Reflected light",
+     "thoda halka - farash se wapas aayi roshni"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Practice kaise karein",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Ek hi chitr me 2 technique mila sakte hain."
+   "text": "Roz 10-15 minute practice karo: gola, ghana, chai ka cup, seb ya apne jute ki drawing banao. Pehle halke se shape, phir shading, phir kala kinara. Rubber se galti mitao, par har baar \"kya sudharna hai\" socho - isi tarah haath aur aankh dono tez hote hain.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Ek gola (ball) ki drawing me 3D kaise dikhaoge? Chaar step likho.",
+     ""
+    ],
+    [
+     "(1) Halke se gola ka outline (khaka) banao.",
+     ""
+    ],
+    [
+     "(2) Maan lo roshni upar-baayi taraf se aati hai - us jagah ko halka chhodo.",
+     ""
+    ],
+    [
+     "(3) Neeche-dahini taraf cross-hatching ki dress - gehra chhaon.",
+     ""
+    ],
+    [
+     "(4) Chhaon ke beech ke hisse ko halka rakh kar unglI se smudge karo.",
+     ""
+    ],
+    [
+     "(5) Ant me neeche zameen ki chhoti chhaon banao - ball zameen par rakhi dikhegi.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: sab kuch barabar gehra (kaala) kar dena. Agar highlight nahi chhodogi to tasveer chapti aur maili lagegi. Roshni ki jagah halki hi rahni chahiye."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: pencil ko \"HB, 2B, 6B\" jaise grade me milte hain - B wali naram aur gehra, H wali kadi aur halka. Shading ke liye 2B-4B achha rehta hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Hatching kya hai?   (Uttar: Ek hi taraf ki parallel lines se shading karna.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Highlight kya hota hai?   (Uttar: Tasveer me sabse halka (roshni wala) hissa.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Shading ki practice",
+   "text": "Ek kaagaz par 4 chaukor banao. Har chaukor me ek tarika - hatching, cross-hatching, stippling, scribbling - se gehraai banao. Ant me likho: kaunsa tarika tumhe sabse aasan laga.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Hatching - samanantar rekhaayein.",
+    "Cross-hatching - rekhaon ka jaal.",
+    "Stippling - bindu se shading.",
+    "Blending - ungli ya tissue se milana.",
+    "Ek hi chitr me 2 technique mila sakte hain."
+   ],
+   "deep": true
   },
   {
    "type": "table",
@@ -152,6 +320,68 @@
        "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
       }
      ]
+    },
+    {
+     "name": "Aage ke prashn (jawab ke saath)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Drawing me outline kya hai?",
+       "a": "Halka khaka - pehla dhaancha jo pehle banate hain."
+      },
+      {
+       "q": "Shading kis kaam aati hai?",
+       "a": "Gehraai dikhane aur tasveer ko 3D jaisa banane me."
+      },
+      {
+       "q": "Cross-hatching aur hatching me farak likho.",
+       "a": "Hatching me ek taraf ki lines, cross-hatching me do taraf ki lines ka jaal."
+      },
+      {
+       "q": "Stippling me kya use hota hai?",
+       "a": "Chhote-chhote dots (bindu)."
+      },
+      {
+       "q": "Proportion kya hai?",
+       "a": "Cheezon ke hisson ka sahi naap - jaise chehre me aankh-naak ki jagah."
+      },
+      {
+       "q": "Roshni aur chhaon se kya banta hai?",
+       "a": "Value - ghere aur halke ka mel, jisse gehrai dikhti hai."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas: pencil aur kagaz",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Gola banane ke baad shading kis taraf?",
+       "a": "Roshni ke ulti taraf - chhaon me."
+      },
+      {
+       "q": "Smudging kya hai?",
+       "a": "Pencil ke nishaan ko unglI ya tissue se failana."
+      },
+      {
+       "q": "2B aur HB pencil me kya farak hai?",
+       "a": "2B naram aur gehra; HB beech ka."
+      },
+      {
+       "q": "Ek line likho: practice se kya hota hai?",
+       "a": "Haath sateek (control) hota hai aur dekhne ki nazar tez hoti hai."
+      },
+      {
+       "q": "Tasveer me \"reflected light\" kya hai?",
+       "a": "Farash/wastu se wapas aayi halki roshni - chhaon me bhi thoda ujala."
+      },
+      {
+       "q": "Galti mitaane ke liye kya use karte ho?",
+       "a": "Rubber (eraser) - halke haath se."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -161,5 +391,14 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
   }
- ]
+ ],
+ "deep_points": [
+  "Hatching - samanantar rekhaayein.",
+  "Cross-hatching - rekhaon ka jaal.",
+  "Stippling - bindu se shading.",
+  "Blending - ungli ya tissue se milana.",
+  "Ek hi chitr me 2 technique mila sakte hain."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

@@ -15,6 +15,195 @@
    "text": "Barf pighalna aur doodh khatta hona - dono change, par alag!"
   },
   {
+   "type": "h2",
+   "text": "1. Badlav har jagah",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Doodh se dahi, paani se barf, aate se roti, kaagaz jalana, loha par jang - sab badlav hain. Kuch badlav wapas ho jaate hain (reversible) aur kuch nahi hote (irreversible). Kuch me sirf roop badalta hai (physical) aur kuch me naya padarth banta hai (chemical).",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Badlav",
+    "Kya hota hai",
+    "Wapas?"
+   ],
+   "rows": [
+    [
+     "Paani - barf",
+     "sirf roop (physical)",
+     "haan - pighal kar paani"
+    ],
+    [
+     "Kaagaz phadna",
+     "sirf shape",
+     "nahi - jodne par bhi nishaan"
+    ],
+    [
+     "Kaagaz jalna",
+     "naya padarth (raakh, dhuaan)",
+     "nahi - chemical"
+    ],
+    [
+     "Doodh - dahi",
+     "naya padarth",
+     "nahi - chemical"
+    ],
+    [
+     "Mombatti pighalna",
+     "sirf roop",
+     "haan - jamne par"
+    ],
+    [
+     "Loha par jang",
+     "naya padarth",
+     "nahi - chemical"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Physical aur chemical badlav me farak",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Physical badlav me padarth wahi rehta hai - sirf uska aakaar, size ya avastha badalti hai (paani-baraf-bhaap). Chemical badlav me naya padarth banta hai - uske gun bhi badal jaate hain (jalna, jang, pachna). Chemical badlav aam taur par wapas nahi hota.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Adhaar",
+    "Physical badlav",
+    "Chemical badlav"
+   ],
+   "rows": [
+    [
+     "Naya padarth",
+     "nahi banta",
+     "banta hai"
+    ],
+    [
+     "Wapas karna",
+     "aasan",
+     "mushkil/namumkin"
+    ],
+    [
+     "Udaharan",
+     "pighalna, katna, ghulna",
+     "jalna, jang, dahi jamna"
+    ],
+    [
+     "Urja (energy)",
+     "aam taur par lagti nahi",
+     "garmi/roshni nikal sakti hai"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Badlav tez ya dheema",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Kuch badlav turant hote hain - kaagaz jalna, dhamaka. Kuch dheere-dheere - loha par jang, paudhon ka badhna. Kuch badlavon me garmi nikalta hai (jalna - exothermic) aur kuch me lagti hai (pakna, pighalna). Best example: khana banana - sabzi kaatna physical, pakna chemical badlav hai.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Roti banana ek hi kriya me dono badlav kaise hain?",
+     ""
+    ],
+    [
+     "(1) Aata godhna aur belna: physical badlav - sirf shape badalta hai.",
+     ""
+    ],
+    [
+     "(2) Roti sekna: chemical badlav - garmi se aata ka roop aur swad badalta hai, naya padarth banta hai.",
+     ""
+    ],
+    [
+     "(3) Roti ke thande hone par uska friable banna bhi badlav hai.",
+     ""
+    ],
+    [
+     "(4) Ant me likho: isliye ek hi kaam me dono badlav milte hain.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: har \"wapas na hone wale\" badlav ko chemical samajhna. Kaagaz ka phadna wapas nahi hota par wo physical hai - kyunki naya padarth nahi bana. Sabse pehla test \"naya padarth bana?\" yahi hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: garmi dene wale chemical badlav ko exothermic (jalna) aur garmi lene wale ko endothermic (khana pakna, ice pighalna) kehte hain."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Physical badlav ka ek test likho.   (Uttar: Naya padarth nahi banta - sirf roop/size/avastha badalti hai.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Ek irreversible badlav likho.   (Uttar: Kaagaz jalna / doodh se dahi / loha par jang.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Badlav ki jaanch",
+   "text": "Pa paanch kaam karo: kaagaz phadna, kaagaz jalana, cheeni ka ghulna, mombatti pighalna, aata godhna. Har ek ke saamne likho: physical ya chemical, aur kyun.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Bhautik parivartan (physical change) me padarth ka roop badalta hai, par uska banaavat nahi - barf pighalna, paani ubalna, kagaz phatna.",
+    "Rasayanik parivartan (chemical change) me naya padarth banta hai - doodh khatta hona, loha jang lagna, kagaz jalna.",
+    "Rasayanik parivartan ke sanket: roop, rang, gandh me badlav; gas nikalna; ushma/roshni milna.",
+    "Rasayanik parivartan aksar palat nahi sakta (irreversible); bhautik parivartan palat sakta hai.",
+    "Aam ka pakna, khana pachna, malaai se makkhan - sabhi changes ka apna mahatva hai."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -35,14 +224,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Bhautik parivartan (physical change) me padarth ka roop badalta hai, par uska banaavat nahi - barf pighalna, paani ubalna, kagaz phatna."
-  },
-  {
-   "type": "p",
-   "text": "Rasayanik parivartan (chemical change) me naya padarth banta hai - doodh khatta hona, loha jang lagna, kagaz jalna."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -57,18 +238,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Rasayanik parivartan ke sanket: roop, rang, gandh me badlav; gas nikalna; ushma/roshni milna."
-  },
-  {
-   "type": "p",
-   "text": "Rasayanik parivartan aksar palat nahi sakta (irreversible); bhautik parivartan palat sakta hai."
-  },
-  {
-   "type": "p",
-   "text": "Aam ka pakna, khana pachna, malaai se makkhan - sabhi changes ka apna mahatva hai."
   },
   {
    "type": "table",
@@ -180,6 +349,68 @@
        "a": "Rasayanik ka arth: aksar nahi."
       }
      ]
+    },
+    {
+     "name": "Aage ke prashn (jawab ke saath)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Physical badlav kya hai?",
+       "a": "Badlav jisme naya padarth nahi banta - sirf roop badalta hai."
+      },
+      {
+       "q": "Chemical badlav kya hai?",
+       "a": "Badlav jisme naya padarth banta hai (jalna, jang)."
+      },
+      {
+       "q": "Paani ka bhaap banna kaunsa badlav hai?",
+       "a": "Physical - sirf avastha badli, paani wahi hai."
+      },
+      {
+       "q": "Doodh se dahi jamna kaunsa badlav hai?",
+       "a": "Chemical - naya padarth (dahi) banta hai."
+      },
+      {
+       "q": "Exothermic badlav ka ek udaharan do.",
+       "a": "Kaagaz/mombatti jalna - garmi nikalta hai."
+      },
+      {
+       "q": "Endothermic badlav ka ek udaharan do.",
+       "a": "Barf pighalna ya khana pakna - garmi lagti hai."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas: socho aur likho",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Loha par jang dheema badlav hai ya tez?",
+       "a": "Dheema - hafton me hota hai."
+      },
+      {
+       "q": "Chai me cheeni ka ghulna kaunsa badlav?",
+       "a": "Physical - ghulne par cheeni wahi rehti hai."
+      },
+      {
+       "q": "Dhamaka kaunsa badlav hai?",
+       "a": "Chemical - bahut tez, naya padarth aur garmi."
+      },
+      {
+       "q": "Ek line likho: badlav pehchanne ka fayda?",
+       "a": "Isse pata chalta hai kya wapas ho sakta hai aur kya nahi - roz ke kaam me kaam aata hai."
+      },
+      {
+       "q": "Aam ka pakaana kaunsa badlav hai?",
+       "a": "Chemical - swad, rang aur narmi badalte hain."
+      },
+      {
+       "q": "Cutting vegetables is physical or chemical?",
+       "a": "Physical - sirf shape badalta hai."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -189,5 +420,14 @@
    "title": "Yaad rakho",
    "text": "Naya padarth bane to rasayanik; sirf roop badle to bhautik."
   }
- ]
+ ],
+ "deep_points": [
+  "Bhautik parivartan (physical change) me padarth ka roop badalta hai, par uska banaavat nahi - barf pighalna, paani ubalna, kagaz phatna.",
+  "Rasayanik parivartan (chemical change) me naya padarth banta hai - doodh khatta hona, loha jang lagna, kagaz jalna.",
+  "Rasayanik parivartan ke sanket: roop, rang, gandh me badlav; gas nikalna; ushma/roshni milna.",
+  "Rasayanik parivartan aksar palat nahi sakta (irreversible); bhautik parivartan palat sakta hai.",
+  "Aam ka pakna, khana pachna, malaai se makkhan - sabhi changes ka apna mahatva hai."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

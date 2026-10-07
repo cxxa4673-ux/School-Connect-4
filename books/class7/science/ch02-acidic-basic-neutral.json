@@ -15,6 +15,190 @@
    "text": "Nimbu khatta, sabun chikna, paani neutral - acid, base aur neutral!"
   },
   {
+   "type": "h2",
+   "text": "1. Teeno prakar ke padarth",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Kuch padarth khatte (sour) hote hain - nimbu, imli, sirka, dahi. Inhe acid kehte hain. Kuch padarth kadwe aur chhuone par saban-wale hote hain - saabun, baking soda, chuna. Inhe base kehte hain. Aur kuch padarth na khatte na kadwe - paani, namak ka paani. Ye neutral hote hain.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Prakar",
+    "Swad/Ehsas",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Acid (aml)",
+     "khatta",
+     "nimbu, sirka, imli, dahi, amrud"
+    ],
+    [
+     "Base (kshar)",
+     "kadwa, saban wala",
+     "saabun, baking soda, chuna, dentifrice"
+    ],
+    [
+     "Neutral",
+     "na khatta na kadwa",
+     "paani, namak ka paani, cheeni ka paani"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Indicator se pehchano",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Kha kar test karna khatarnak ho sakta hai - isliye \"indicator\" use karte hain. Indica-tor ek aisa padarth hai jo acid ya base ke saath milne par rang badalta hai. Litmus paper sabse aam hai: acid me neela litmus laal ho jaata hai, base me laal litmus neela.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Indicator",
+    "Acid me",
+    "Base me"
+   ],
+   "rows": [
+    [
+     "Neela litmus",
+     "laal ho jaata hai",
+     "neela hi rehta hai"
+    ],
+    [
+     "Laal litmus",
+     "laal hi rehta hai",
+     "neela ho jaata hai"
+    ],
+    [
+     "Haldi",
+     "peela hi rehta hai",
+     "laal-brown ho jaata hai"
+    ],
+    [
+     "Chinar ka phool (China rose)",
+     "gulabi/dark pink",
+     "hara ho jaata hai"
+    ],
+    [
+     "Phenolphthalein",
+     "rang nahi",
+     "gulabi ho jaata hai"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Natural indicators aur neutralisation",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Ghar me milne wale indicator: haldi, chukandar (beetroot) ka ras, chinar/petunia ka phool, nariyal ka tel. Inhe kaagaz par lagakar ya ras nikaal kar test kar sakte hain.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Acid aur base milane par dono ka asar khatam ho jaata hai aur namak + paani banta hai. Isi ko \"neutralisation\" kehte hain. Isi liye pet me acid badhne par doctor \"antacid\" deta hai (base), aur kheton me tez khatti mitti me chuna daalte hain.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Tumhare paas sirka hai. Batao wo acid hai ya base - teen tarikon se, aur likho har tarike me kya dikhega.",
+     ""
+    ],
+    [
+     "(1) Neela litmus: laal ho jayega - isse pata chala acid hai.",
+     ""
+    ],
+    [
+     "(2) Chinar ka phool ka ras: gulabi/dark ho jayega.",
+     ""
+    ],
+    [
+     "(3) Baking soda dalne par: bhaap (bubbles) banegi - acid-base ki re-ektshan.",
+     ""
+    ],
+    [
+     "(4) Ant me likho: teenon test milkar pakka kar dete hain ki sirka acid hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: acid ko kabhi chakhna ya ungli se chhuna nahi - wo jalan (burn) kar sakta hai. Test sirf indicator se karo. Aur tez acid par paani daalna khatarnak hota hai - acid ko paani me dhire daalte hain, paani ko acid me nahi."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: amlaashay (pet) me hydrochloric acid hota hai jo khana pachaata hai. Par zyada acid se \"acidity\" hoti hai - antacid (base) usse shaant karta hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Litmus paper acid me kaisa hota hai?   (Uttar: Neela litmus laal ho jaata hai.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Neutralisation me kya banta hai?   (Uttar: Namak aur paani (acid + base).)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Ghar ke padarth test karo",
+   "text": "Nimbu ka ras, dahi, saabun ka paani, baking soda ka paani aur saada paani - paanch cheezein lo. Chinar ka phool ka ras ya haldi-paani indicator banao aur table me likho: kaun acid, kaun base, kaun neutral.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Jin padarthon ka swaad khatta hota hai aur neela litmus ko laal karte hain, wo amliya (acid) hote hain - nimbu, imli, sirka.",
+    "Jin padarthon ka swaad kadwa hota hai, chhune par chikne lagte hain aur laal litmus ko neela karte hain, wo kshaariya (base) hote hain - sabun, chuna, baking soda.",
+    "Jo na amliya na kshaariya hon, wo udasin (neutral) hain - paani, namak ka ghol.",
+    "Acid aur base milne par lavan (salt) aur paani banta hai - ise udasinikaran kehte hain.",
+    "Natural indicators: haldi (base me laal), laal patta gobhi ka ras, gulab ki pankhudi."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -35,14 +219,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Jin padarthon ka swaad khatta hota hai aur neela litmus ko laal karte hain, wo amliya (acid) hote hain - nimbu, imli, sirka."
-  },
-  {
-   "type": "p",
-   "text": "Jin padarthon ka swaad kadwa hota hai, chhune par chikne lagte hain aur laal litmus ko neela karte hain, wo kshaariya (base) hote hain - sabun, chuna, baking soda."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -61,18 +237,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Jo na amliya na kshaariya hon, wo udasin (neutral) hain - paani, namak ka ghol."
-  },
-  {
-   "type": "p",
-   "text": "Acid aur base milne par lavan (salt) aur paani banta hai - ise udasinikaran kehte hain."
-  },
-  {
-   "type": "p",
-   "text": "Natural indicators: haldi (base me laal), laal patta gobhi ka ras, gulab ki pankhudi."
   },
   {
    "type": "table",
@@ -190,6 +354,68 @@
        "a": "Apne shabdon me likho: Jin padarthon ka swaad khatta hota hai aur neela litmus ko laal karte hain, wo amliya (acid) hote hain - nimbu, imli, sirka. Jin padarthon ka swaad kadwa hota hai, chhune par chikne lagte hain aur laal litmus ko neela karte hain, wo kshaariya (base) hote hain - sabun, chuna, baking soda."
       }
      ]
+    },
+    {
+     "name": "Aage ke prashn (jawab ke saath)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Acid ke do udaharan do.",
+       "a": "Nimbu aur sirka (ya imli, dahi)."
+      },
+      {
+       "q": "Base ke do udaharan do.",
+       "a": "Saabun aur baking soda (ya chuna)."
+      },
+      {
+       "q": "Indicator kya hota hai?",
+       "a": "Aisa padarth jo acid/base se milne par rang badalta hai."
+      },
+      {
+       "q": "Teen natural indicators ke naam likho.",
+       "a": "Haldi, chinar ka phool, chukandar."
+      },
+      {
+       "q": "Neutralisation ka ek roz-marra ka udaharan do.",
+       "a": "Acidity me antacid ya aag par baking soda."
+      },
+      {
+       "q": "Acid barish (acid rain) kis se banti hai?",
+       "a": "Hawa me pradushan ki gas acid me badal kar barish ke saath aati hai."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas: socho aur samjho",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Agar laal litmus base me daalein to kya hoga?",
+       "a": "Neela ho jayega."
+      },
+      {
+       "q": "Haldi base me kaisa ho jaata hai?",
+       "a": "Laal-brown."
+      },
+      {
+       "q": "Kya namak ka paani acid hai?",
+       "a": "Nahi - neutral hai."
+      },
+      {
+       "q": "Doodh kharab hone par khatta kyun ho jaata hai?",
+       "a": "Bacteria se lactic acid banta hai."
+      },
+      {
+       "q": "Ek line likho: indicator ka fayda?",
+       "a": "Bina chakhe aur bina khatre acid/base pata chalta hai."
+      },
+      {
+       "q": "Kheton me chuna kyun daalte hain?",
+       "a": "Khatti mitti ko neutral karne ke liye."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -199,5 +425,14 @@
    "title": "Yaad rakho",
    "text": "Tez acid/base ko haath mat lagao - safety pehle."
   }
- ]
+ ],
+ "deep_points": [
+  "Jin padarthon ka swaad khatta hota hai aur neela litmus ko laal karte hain, wo amliya (acid) hote hain - nimbu, imli, sirka.",
+  "Jin padarthon ka swaad kadwa hota hai, chhune par chikne lagte hain aur laal litmus ko neela karte hain, wo kshaariya (base) hote hain - sabun, chuna, baking soda.",
+  "Jo na amliya na kshaariya hon, wo udasin (neutral) hain - paani, namak ka ghol.",
+  "Acid aur base milne par lavan (salt) aur paani banta hai - ise udasinikaran kehte hain.",
+  "Natural indicators: haldi (base me laal), laal patta gobhi ka ras, gulab ki pankhudi."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

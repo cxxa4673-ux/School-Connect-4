@@ -15,24 +15,181 @@
    "text": "Indian Art: Mughal and Rajput Miniature (Art Education) - padho, samjho, karo."
   },
   {
-   "type": "p",
-   "text": "Mughal chitrakala - darbar, shikar aur prakriti."
+   "type": "h2",
+   "text": "1. Miniature chitrakala kya hai?",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Rajput chitrakala - radha-krishna aur ritiyan."
+   "text": "Miniature ka matlab \"bahut chhota chitra\" hai - aise chhote-o-mota chitra jo kagaz par baareek brush se banaate the aur unme poori kahani, darbar, shikaar aur mausam chhupa hota tha. Ye kala Bharat me Mughal daur me phooli, par iski jagah (root) pehle se thi - Pala kaal ke pothi chitra aur Jain pothi chitra. Miniature me chehre chhote-chhote, rang khaas (mineral se bane), aur detail behad baareek hoti thi.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Khaas baat",
+    "Vivaran"
+   ],
+   "rows": [
+    [
+     "Aakar",
+     "Chhota - haath ki hatheli jitna"
+    ],
+    [
+     "Rang",
+     "Khanij (mineral) aur paudhon se - gehre o chamakdar"
+    ],
+    [
+     "Brush",
+     "Gile ki ek-do baal wale baareek brush"
+    ],
+    [
+     "Vishay",
+     "Darbar, yudh, shikaar, ritu, prem, Ragamala"
+    ],
+    [
+     "Kagaz",
+     "Kagaz par likh kar sunahri border"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Mughal kala aur uski khaas baatein",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Miniature chhote aakaar me badi detail."
+   "text": "Mughal kaal (16th-17th shatabdi) me chitrakala darbar me badi shaan se phooli. Akbar ke daur me \"Hamzanama\" jaise bade project hue - isme kai kalaakar saal-bhar kaam karte the. Jahangir ke daur me chitra zyada asliyah (natural) bane - pakshi, phool aur badaulat ke chehre (portrait) badi safai se. Shah Jahan ke daur me shaan-shavkat aur sunehri rang zyada; Aurangzeb ke daur me kala kam ho gayi. Mughal chitra me darbar ke scene, shikaar aur kahaniyan saaf dikhti hain.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Raja",
+    "Kala me yogdan"
+   ],
+   "rows": [
+    [
+     "Akbar",
+     "Hamzanama - kai kalaakar, shuruati bada project"
+    ],
+    [
+     "Jahangir",
+     "Naturalism - chehre-pakshi-paudhe asli jaise"
+    ],
+    [
+     "Shah Jahan",
+     "Shan-shawk at, sunehri rang, bade darbar scene"
+    ],
+    [
+     "Aurangzeb",
+     "Kala kam, kalaakar rajyashray se door"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Rajput aur Pahadi chitra-shaili",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Pahad ki chitrakala - Basohli, Kangra."
+   "text": "Rajasthan ki Rajput shaili (Mewar, Marwar, Bikaner, Bundi, Kota) me rang chamakdar aur bhavna pradhan the - Krishn-lila, Ragamala, Barahmasa aur shikaar ke chitra. Pahadi shaili (Basohli, Kangra, Guler) Himalaya ke kinare phooli - Kangra me narm, madhur rang aur Radha-Krishna ke chitra; Basohli me chamakdar (bright) rang aur badi aankhein. Rajput chitra me Mughal se alag - chehre bhaav bhare, aankhein badi aur drishya kahani jaisa lagta hai.",
+   "deep": true
   },
   {
-   "type": "p",
-   "text": "Sone ka rang aur minute detail unki pehchaan."
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Mughal aur Rajput miniature me kya antar hai? Chaar baat likho.",
+     ""
+    ],
+    [
+     "(1) Mughal chitra darbar aur history par zyada - Rajput chitra bhakti-krishna-katha par zyada.",
+     ""
+    ],
+    [
+     "(2) Mughal me asliyah (natural) chehre aur safai; Rajput me bhavna aur chamakdar rang.",
+     ""
+    ],
+    [
+     "(3) Mughal me sunehri border o khula raasta; Rajput me rang bhare aur aankhein badi.",
+     ""
+    ],
+    [
+     "(4) Mughal darbar me raja ke saath; Rajput riyasaton me aur Hindu dharm-katha se jude.",
+     ""
+    ],
+    [
+     "(5) Aakhir me likho: dono me hi baareek kaam aur rang ki gehrai common hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: miniature ko \"chhota poster\" samajhna. Miniature me baareek detail, apna rang (mineral se), border aur ek hi drishya me poori kahani hoti hai - yeh alag kala hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: Nihal Chand (Kangra/Basohli se jude), ustad Mansur (Jahangir ke darbar me pakshi-phool ke chitrkar), Abul Hasan aur Bishandas (Jahangir ke darbar me portrait) - yeh Mughal chitra ke mashhoor naam hain. Aur \"Ragamala\" chitron me har raag ke saath ek chitra hota tha."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Miniature ka matlab kya hai?   (Uttar: Bahut chhota, baareek detail wala chitra.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Rajput chitra me zyada kya dikhta hai?   (Uttar: Krishn-lila, Ragamala, Barahmasa - bhakti aur rituo ki kahaniyan.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Miniature style ka ek chhota chitra",
+   "text": "Ek chhote kagaz par Rajput-sty le chitra banao - ek ped, ek aasman, ek aankhi jodi. Baareek brush/likh se kinare banao aur sunehri ya kale border se sajao.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Mughal chitrakala - darbar, shikar aur prakriti.",
+    "Rajput chitrakala - radha-krishna aur ritiyan.",
+    "Miniature chhote aakaar me badi detail.",
+    "Pahad ki chitrakala - Basohli, Kangra.",
+    "Sone ka rang aur minute detail unki pehchaan."
+   ],
+   "deep": true
   },
   {
    "type": "table",
@@ -152,6 +309,68 @@
        "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
       }
      ]
+    },
+    {
+     "name": "Exercise (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Miniature me rang kahan se aate the?",
+       "a": "Khanij (mineral) aur paudhon se - gehre aur chamakdar."
+      },
+      {
+       "q": "Akbar ke daur ka mashhoor project kaunsa tha?",
+       "a": "Hamzanama - kahani ka bada chitra-project."
+      },
+      {
+       "q": "Jahangir ki kala me kya khaas tha?",
+       "a": "Asliyah (naturalism) - pakshi-phool aur chehre asli jaise."
+      },
+      {
+       "q": "Kangra shaili kahan phooli?",
+       "a": "Himachal ke pahadi ilaake me (Pahadi shaili)."
+      },
+      {
+       "q": "Rajput shaili ke rang kaise the?",
+       "a": "Chamakdar aur bhavna bhare."
+      },
+      {
+       "q": "Miniature me border ka kya kaam?",
+       "a": "Chitra ko ghere rakhna aur sundar banana - sunehri/kale border."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Pahadi shaili ke do kendra likho.",
+       "a": "Basohli aur Kangra (Guler bhi)."
+      },
+      {
+       "q": "Ek chitrkar ka naam likho.",
+       "a": "Ustad Mansur, Nihal Chand, Abul Hasan."
+      },
+      {
+       "q": "Mughal chitra ka vishay kaun-kaun se?",
+       "a": "Darbar, shikaar, yudh, portrait."
+      },
+      {
+       "q": "Born kala aur bade aakar ka kya matlab?",
+       "a": "Kala ka chhota naap - hatheli jitna chitra."
+      },
+      {
+       "q": "Ragamala kya hai?",
+       "a": "Sangit ke raagon par bane chitra - har raag ka apna chitra."
+      },
+      {
+       "q": "Ek line: miniature kala aaj kahan dekhi jaa sakti hai?",
+       "a": "Sangrahalay (museum) aur purani kitabon me - aur uski seekh aaj ke design me."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -161,5 +380,14 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
   }
- ]
+ ],
+ "deep_points": [
+  "Mughal chitrakala - darbar, shikar aur prakriti.",
+  "Rajput chitrakala - radha-krishna aur ritiyan.",
+  "Miniature chhote aakaar me badi detail.",
+  "Pahad ki chitrakala - Basohli, Kangra.",
+  "Sone ka rang aur minute detail unki pehchaan."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

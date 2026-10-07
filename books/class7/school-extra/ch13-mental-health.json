@@ -15,24 +15,186 @@
    "text": "Mental Health and Stress Management (GK) - padho, samjho, karo."
   },
   {
-   "type": "p",
-   "text": "Mansik swasthya ka dhyan rakhna zaroori."
+   "type": "h2",
+   "text": "1. Mansik swasthya kya hai?",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Stress ke lakshan - ghabrahat, neend na aana."
+   "text": "Jaise sharir swasth rehna zaroori hai, waise hi mann ka swasth rehna bhi. Mansik swasthya ka matlab hai - apni bhavnaon (emotions) ko samajhna, unhe sahi tarike se jatana, doston-parivar se jude rehna aur mushkil se nipat paana. Udaas hona, gussa aana ya dar lagna bura nahi hai - yeh sab swabhavik hai. Bura tab hota hai jab yeh bhavnaayein lambe samay tak ghere rahein aur kaam-padhai band kar dein.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Bhavna",
+    "Kab swabhavik",
+    "Kab dhyan dena"
+   ],
+   "rows": [
+    [
+     "Udaas",
+     "Pariksha me kam number par",
+     "Hafte bhar se udaas - kuchh achha na lage"
+    ],
+    [
+     "Gussa",
+     "Kuchh galat hone par",
+     "Baar-baar ladai - koi baat maan na"
+    ],
+    [
+     "Dar",
+     "Naya kaam/pariksha",
+     "Raat me neend na aaye - dar har waqt"
+    ],
+    [
+     "Thakan",
+     "Padhai ke baad",
+     "Har waqt thaka - kaam me mann na lage"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Stress ke sanket aur kaaran",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Gehri saans (deep breathing) se shaanti."
+   "text": "Stress ka matlab hai - dimaag par zyada dabav. Iske sanket: sar dard, pet dard, neend na aana, chidhchna, dhyan bhatakna, khane me badlav. Kaaran aksar - pariksha ka dar, friendship ki dikkat, ghar ki baat, mobile/social media ka pressure, ya khud se bahut zyada ummeed. Stress kam karne ke aasan tarike: gehri saans (deep breathing), vyayam-khel, kaam ka time-table, achhi neend, aur mann ki baat kisi apne se kehna.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Stress ka sanket",
+    "Aasan upay"
+   ],
+   "rows": [
+    [
+     "Neend na aaye",
+     "Raat me screen band, fixed samay par sona"
+    ],
+    [
+     "Dhyan bhatke",
+     "25 minute padho, 5 minute break (Pomodoro)"
+    ],
+    [
+     "Chidhchinta",
+     "Gehri saans - 4 sec saans, 6 sec chhodo"
+    ],
+    [
+     "Padhai ka bojh",
+     "Kaam chhote hisson me baanto, likho aur tick karo"
+    ],
+    [
+     "Mann bhaari",
+     "Kisi apne se batao - maa-papa, teacher, dost"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Madad lena kamzori nahi",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Baat karo - dost, parivar ya teacher se."
+   "text": "Agar udaasi ya dar do hafte se zyada rahe ya padhai-kaam bandh ho jaaye, to madad lena zaroori hai - yahi samajhdari hai. Ghar me bado ko batao, teacher/counsellor se baat karo; zaroorat par doctor se. Aur yaad rakho: kisi ko \"paagal\" kehna ya unka mazaak udana galat hai - mann ka bimaar hona bhi sharir jaisa hi hai, ilaaj hota hai. Doosron ki bhawna ka aadar karo aur zaroorat par madad do.",
+   "deep": true
   },
   {
-   "type": "p",
-   "text": "Vyayam, dhyan aur acchi neend - teen hathiyar."
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Pariksha se pehle stress kam karne ke paanch tarike likho.",
+     ""
+    ],
+    [
+     "(1) Time-table banao - har subject ka hissa baanto, ek din pehle sab kuchh nahi.",
+     ""
+    ],
+    [
+     "(2) 25-5 ka niyam - 25 minute padhai, 5 minute aaram.",
+     ""
+    ],
+    [
+     "(3) Gehri saans aur halka vyayam - dimaag ko aaram.",
+     ""
+    ],
+    [
+     "(4) 7-8 ghante ki neend - yaad rakhne ka sabse bada hathiyar.",
+     ""
+    ],
+    [
+     "(5) Mann ki baat kisi apne se kaho aur khud se narmi (compassion) rakho. Aakhir me likho: mehnat karo, natija sab kuchh nahi - swasth rehna pehla.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: stress ko \"kamzori\" ya \"naatak\" samajhna - apne ya doosron ke. Aur badi galti: udaasi me mobile me dubte rehna. Screen zyada stress badhata hai, kam nahi karta."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: Yoga aur pranayama (anulom-vilom, bhramari) mann ko shaant karte hain. \"Gratitude journal\" - roz raat 3 achhi baatein likhna - khush rahne ki aadat daalta hai. Aur agar koi \"jeena nahi chahta\" jaisi baat kahe to turant bado/teacher ko batao - yeh bahut zaroori hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Stress ke do sanket likho.   (Uttar: Neend na aana, sar-pet dard, chidhchna, dhyan bhatakna.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Mann ki baat kisse karni chahiye?   (Uttar: Kisi apne se - maa-papa, teacher, counsellor, bharosemand dost.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Mera de-stress plan",
+   "text": "Apne liye 5 minute ka \"shaant plan\" likho - gehri saans, paani peena, aankh band karke apni pasand ki jagah yaad karna. Ek hafta roz karo aur likho: kaisa laga.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Mansik swasthya ka dhyan rakhna zaroori.",
+    "Stress ke lakshan - ghabrahat, neend na aana.",
+    "Gehri saans (deep breathing) se shaanti.",
+    "Baat karo - dost, parivar ya teacher se.",
+    "Vyayam, dhyan aur acchi neend - teen hathiyar."
+   ],
+   "deep": true
   },
   {
    "type": "table",
@@ -152,6 +314,68 @@
        "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
       }
      ]
+    },
+    {
+     "name": "Exercise (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Mansik swasthya ka matlab kya hai?",
+       "a": "Bhavnaon ko samajhna-jatana, rishte jodna aur mushkil se nipatna."
+      },
+      {
+       "q": "Stress ke teen kaaran likho.",
+       "a": "Pariksha ka dar, dosti-ghar ki dikkat, mobile/screen ka pressure."
+      },
+      {
+       "q": "Gehri saans kaise karte hain?",
+       "a": "4 second lagakar saans lo, 6 second me chhodo - 5 baar."
+      },
+      {
+       "q": "Neend kitne ghante chahiye?",
+       "a": "7-8 ghante - kam umar me thoda zyada."
+      },
+      {
+       "q": "Madad maangna kamzori kyun nahi?",
+       "a": "Kyunki mann ka rog bhi ilaaj wala hai - bataa dene se halat sudhrti hai."
+      },
+      {
+       "q": "Kisi udaas dost ki madad kaise karoge?",
+       "a": "Usse baat karo, suno, mazaak na udao, bado ko batao agar baat gambhir ho."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Udaas hona kab samasya ban jaata hai?",
+       "a": "Jab do hafte se zyada rahe ya padhai-kaam ruk jaaye."
+      },
+      {
+       "q": "Screen time aur neend ka rishta?",
+       "a": "Raat me screen se neend bigadti hai - dimaag so nahi paata."
+      },
+      {
+       "q": "Pomodoro kaise karte hain?",
+       "a": "25 minute padho, 5 minute aaram - 4 baar phir lamba break."
+      },
+      {
+       "q": "Apne ek achhe dost ka naam likho aur ek uski achhi baat likho.",
+       "a": "Uttar apne anusar."
+      },
+      {
+       "q": "Doosron ki bhavna ka aadar kaise karoge?",
+       "a": "Sunna, mazaak na banana, madad dena."
+      },
+      {
+       "q": "Ek line: sachcha swasth kya hai?",
+       "a": "Sharir aur mann dono ka swasth - dono ek saath."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -161,5 +385,14 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
   }
- ]
+ ],
+ "deep_points": [
+  "Mansik swasthya ka dhyan rakhna zaroori.",
+  "Stress ke lakshan - ghabrahat, neend na aana.",
+  "Gehri saans (deep breathing) se shaanti.",
+  "Baat karo - dost, parivar ya teacher se.",
+  "Vyayam, dhyan aur acchi neend - teen hathiyar."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

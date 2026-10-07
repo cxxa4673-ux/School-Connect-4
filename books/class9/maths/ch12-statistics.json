@@ -24,6 +24,206 @@
    "tag": "board-extra"
   },
   {
+   "type": "h2",
+   "text": "1. Aankde aur unka vargikaran",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Statistics me pehla kaam aankde (data) ikattha karna hai; jaise class ke 40 bachchon ke marks. Bina lagaye aankde ko kachcha (raw) data kehte hain; unhe chhote samuhon (class intervals) me lagane par baar-baar (frequency) table banti hai. Vistar (range) = adhiktam - nyuntam value - yeh batata hai ki data kitna faila hua hai. Bar graph alag-alag shreniyon ki tulna ke liye hota hai aur histogram lage class intervals ka chitr - isme khambhe (bars) bina khaali jagah ke chipke rehte hain. Data ko sambhalne se pehle hamesha table banao - isi se mean, median aur mode nikalna aasan hota hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Pad",
+    "Matlab",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Kachcha data",
+     "Bina lagaye aankde",
+     "45, 60, 38, 72, ..."
+    ],
+    [
+     "Range",
+     "Adhiktam - nyuntam",
+     "72 - 38 = 34"
+    ],
+    [
+     "Class interval",
+     "Samuh ka bhaag",
+     "40 - 50, 50 - 60"
+    ],
+    [
+     "Frequency",
+     "Har samuh me kitni baar",
+     "40-50 me 8 bachche"
+    ],
+    [
+     "Bar graph",
+     "Alag-alag shreniyon ki tulna",
+     "Har subject ke average marks"
+    ],
+    [
+     "Histogram",
+     "Lagatar intervals ka chitr",
+     "Marks ka vitaran"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Madhya (mean) nikaalna",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Madhya (mean) sabse zyada use hone wala ausat hai: mean = sab observation ka jod / total ginti. Jab data table me ho to mean = (har value x uski frequency) ka jod / kul frequency, yani (fixi ka jod)/(fi ka jod). Bade intervals ke liye \"kalpit madhya\" (assumed mean) tarika aata hai: mean = a + (fidi ka jod / fi ka jod), jahan di = xi - a; aur jab intervals ke beech ka antar samaan ho to step-deviation tarika. Madhya poore data ka santulan bindu hota hai, isliye isme har value ka yogdaan hota hai.",
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Madhyak (median), bahulak (mode) aur unka upyog",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Madhyak (median) data ko chhote se bade kram me lagane ke baad beech ki value hoti hai - agar ginti visham (odd) ho to beech wali value, aur sam (even) ho to beech ki do values ka ausat. Bahulak (mode) woh value hai jo sabse zyada baar aati hai - jaise shoe shop me sabse zyada bikne wala size. Teenon ka apna kaam hai: madhya har value se prabhavit hota hai (ek bahut badi value use kheench leti hai), madhyak nahi - isliye ghar ki aay (income) jaise data me madhyak zyada sahi tasveer deta hai; aur bahulak se pata chalta hai ki sabse \"popular\" value kaunsi hai. Ek andaza: 3 x madhyak = bahulak + 2 x madhya (lagbhag).",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Sankhyatmak prashn",
+   "lines": [
+    [
+     "Sawaal: 5 bachchon ke marks 8, 10, 12, 15, 15 hain. Madhya, madhyak aur bahulak nikaalo.",
+     ""
+    ],
+    [
+     "(1) Madhya = (8 + 10 + 12 + 15 + 15)/5 = 60/5 = 12.",
+     ""
+    ],
+    [
+     "(2) Kram me lagane par beech ki teesri value = 12, isliye madhyak = 12.",
+     ""
+    ],
+    [
+     "(3) 15 do baar aaya hai, isliye bahulak = 15.",
+     ""
+    ],
+    [
+     "(4) Range = 15 - 8 = 7.",
+     ""
+    ],
+    [
+     "(5) Jaanch (lagbhag sambandh): 3 x madhyak = 36 aur bahulak + 2 x madhya = 15 + 24 = 39 - nazdiki hai, kyunki yeh sambandh sirf andaza hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Ek class me 20 bachchon ke marks ka table hai: 10 marks - 3 bachche, 20 - 5, 30 - 7, 40 - 5. Madhya nikaalo.",
+     ""
+    ],
+    [
+     "(1) Table banao: fixi = 10x3 = 30, 20x5 = 100, 30x7 = 210, 40x5 = 200.",
+     ""
+    ],
+    [
+     "(2) fi ka jod = 3 + 5 + 7 + 5 = 20.",
+     ""
+    ],
+    [
+     "(3) fixi ka jod = 30 + 100 + 210 + 200 = 540.",
+     ""
+    ],
+    [
+     "(4) Mean = 540/20 = 27.",
+     ""
+    ],
+    [
+     "(5) Jaanch: 27 marks 20 aur 30 ke beech hai - kyunki 30 marks wale bachche sabse zyada",
+     ""
+    ],
+    [
+     "(6) hain, isliye ausat 30 ke thoda paas hai. Bahulak = 30 (sabse zyada frequency).",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: madhyak nikaalne se pehle data ko kram me lagana bhool jaana - bina kram kiye beech ki value galat aayegi. Frequency table me ginti (fi) ke bajaye sirf values ko jod kar bhaag dena bhi aam galti hai; hamesha fixi ka jod karke kul frequency se bhaag do. Aur ek bahut badi value wale data me madhya ko hi ekmatra sahi naap maan lena - aise data ke liye madhyak zyada bharosemand hota hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: mean har value ka khyal rakhta hai, median madhya ki value batata hai aur mode sabse zyada baar aane wali value. Histogram me khambhe chipke hote hain aur bar graph me alag - kyunki histogram lagatar intervals ke liye hota hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Range nikaalne ka formula?   (Uttar: Adhiktam - nyuntam value.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Data 2, 3, 3, 5, 7 ka bahulak?   (Uttar: 3 - kyunki do baar aaya hai.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Meri class ka survey",
+   "text": "Apni class ke 20 doston ka favourite fruit poochho aur frequency table banao. Bahulak (sabse pasandeeda fruit) nikaalo, phir sabse zyada aur kam ginti ka antar (range) likho. Bar graph banao aur class me lagaao.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Aankde (data) ko table me lagana hi pratham kadam hai.",
+    "Madhya (mean) = sab observation ka jod / total sankhya.",
+    "Madhyak (median) = kram me lagane par beech ka moolya (even ginti me do beech wale ka ausat).",
+    "Bahulak (mode) = sabse zyada baar aane wala moolya.",
+    "Bar graph aur histogram se tulna aasan hoti hai.",
+    "Range = adhiktam - nyuntam (spread ka pata).",
+    "Upyog: cricket average, mausam ka record, class ke marks ka vishleshan."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -44,18 +244,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Aankde (data) ko table me lagana hi pratham kadam hai."
-  },
-  {
-   "type": "p",
-   "text": "Madhya (mean) = sab observation ka jod / total sankhya."
-  },
-  {
-   "type": "p",
-   "text": "Madhyak (median) = kram me lagane par beech ka moolya (even ginti me do beech wale ka ausat)."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -70,22 +258,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Bahulak (mode) = sabse zyada baar aane wala moolya."
-  },
-  {
-   "type": "p",
-   "text": "Bar graph aur histogram se tulna aasan hoti hai."
-  },
-  {
-   "type": "p",
-   "text": "Range = adhiktam - nyuntam (spread ka pata)."
-  },
-  {
-   "type": "p",
-   "text": "Upyog: cricket average, mausam ka record, class ke marks ka vishleshan."
   },
   {
    "type": "h2",
@@ -287,6 +459,60 @@
        "type": "case"
       }
      ]
+    },
+    {
+     "name": "Exercise (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Madhya ka formula likho.",
+       "a": "Mean = sab observation ka jod / total ginti (ya fixi ka jod / fi ka jod)."
+      },
+      {
+       "q": "Madhyak nikaalne se pehle kya karna zaroori?",
+       "a": "Data ko chhote se bade kram me lagana."
+      },
+      {
+       "q": "Data 4, 6, 6, 8, 10 ka mean aur mode?",
+       "a": "Mean = 34/5 = 6.8; mode = 6."
+      },
+      {
+       "q": "Range 45-15 kitna?",
+       "a": "30."
+      },
+      {
+       "q": "Histogram aur bar graph me ek farak?",
+       "a": "Histogram me khambhe chipke (lagatar intervals); bar graph me alag."
+      },
+      {
+       "q": "Madhya kisi aur value se kab prabhavit hota hai?",
+       "a": "Jab koi value bahut badi ya bahut chhoti ho - aise data me madhyak behtar hai."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Data 1, 2, 3, 4 ka madhyak?",
+       "a": "(2 + 3)/2 = 2.5 - even ginti me beech ki do ka ausat."
+      },
+      {
+       "q": "Frequency table me kul frequency kaise nikaaloge?",
+       "a": "Sab fi ko jod do (fi ka jod)."
+      },
+      {
+       "q": "Ek dukaan ke sandal ke size 6, 7, 7, 8 - kaunsa size zyada banwana chahiye?",
+       "a": "Size 7 - bahulak."
+      },
+      {
+       "q": "Kya madhya data me hamesha mojood hota hai?",
+       "a": "Nahi - jab koi value na ho tab mean mojood hota hai, par mode kabhi nahi mil sakta."
+      }
+     ],
+     "deep": true
     }
    ],
    "tag": "board-enriched"
@@ -297,5 +523,16 @@
    "title": "Yaad rakho",
    "text": "Data ko pehle kram me lagao - aadhi galtiyan wahin ruk jaati hain."
   }
- ]
+ ],
+ "deep_points": [
+  "Aankde (data) ko table me lagana hi pratham kadam hai.",
+  "Madhya (mean) = sab observation ka jod / total sankhya.",
+  "Madhyak (median) = kram me lagane par beech ka moolya (even ginti me do beech wale ka ausat).",
+  "Bahulak (mode) = sabse zyada baar aane wala moolya.",
+  "Bar graph aur histogram se tulna aasan hoti hai.",
+  "Range = adhiktam - nyuntam (spread ka pata).",
+  "Upyog: cricket average, mausam ka record, class ke marks ka vishleshan."
+ ],
+ "deepened": true,
+ "deep_prefix": 2
 }

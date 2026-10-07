@@ -11,6 +11,201 @@
  "chapterTitle": "Arithmetic Expressions",
  "blocks": [
   {
+   "type": "h2",
+   "text": "1. Expression kya hai?",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Jab hum numbers aur chinh (+, -, x, /) milakar likhte hain to use arithmetic expression kehte hain - jaise 7 + 3 x 2. Ek hi expression ka jawab alag-alag tarike se nikalne par alag aata hai - isliye ek niyam chahiye. Isi niyam ko BODMAS kehte hain.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Akshar",
+    "Matlab",
+    "Kram"
+   ],
+   "rows": [
+    [
+     "B",
+     "Bracket ( )",
+     "sabse pehle"
+    ],
+    [
+     "O",
+     "Of (ka / guna)",
+     "dusra"
+    ],
+    [
+     "D",
+     "Division (/)",
+     "teesra"
+    ],
+    [
+     "M",
+     "Multiplication (x)",
+     "chautha"
+    ],
+    [
+     "A",
+     "Addition (+)",
+     "paanchva"
+    ],
+    [
+     "S",
+     "Subtraction (-)",
+     "sabse aant me"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. BODMAS kaam kaise karta hai",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Jab ek hi expression me kai chinh ho, to left se right BODMAS ke kram me kaam karo. Jaise 5 + 3 x 4 me pehle guna hoga: 3 x 4 = 12, phir 5 + 12 = 17. Agar hum galat tarike se 5 + 3 = 8 karke 8 x 4 = 32 kar dete, to jawab galat ho jata.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Bracket ke andar wala hamesha pehle. Bracket ke bhi prakar hote hain: gol ( ), chaukor [ ], aur curly (braces) - inhe bahar se andar kholte hain. Jaise {3 x (2 + 4)} = {3 x 6} = 18.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Expression",
+    "Sahi jawab",
+    "Pehla kadam"
+   ],
+   "rows": [
+    [
+     "10 + 2 x 5",
+     "20",
+     "2 x 5 = 10"
+    ],
+    [
+     "(10 + 2) x 5",
+     "60",
+     "10 + 2 = 12"
+    ],
+    [
+     "20 - 12 / 4",
+     "17",
+     "12 / 4 = 3"
+    ],
+    [
+     "3 x (4 + 6) - 5",
+     "25",
+     "4 + 6 = 10"
+    ],
+    [
+     "16 / 4 + 2 x 3",
+     "10",
+     "16 / 4 = 4, 2 x 3 = 6"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: 18 / 3 + (7 - 4) x 2 ka jawab nikaalo - har kadam likho.",
+     ""
+    ],
+    [
+     "(1) Bracket: 7 - 4 = 3.",
+     ""
+    ],
+    [
+     "(2) Ab expression: 18 / 3 + 3 x 2.",
+     ""
+    ],
+    [
+     "(3) Division: 18 / 3 = 6.",
+     ""
+    ],
+    [
+     "(4) Multiplication: 3 x 2 = 6.",
+     ""
+    ],
+    [
+     "(5) Addition: 6 + 6 = 12.",
+     ""
+    ],
+    [
+     "(6) Ant me likho: jawab 12 - BODMAS ke kram se.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: left se right sirf isaaf-chain ki tarah kaam kar dena (jaise 2 + 3 x 4 = 20 likhna). Division aur multiplication pehle, isliye dhyan se kram lagao."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: + aur - ek hi darje ke hain, aur x aur / bhi ek hi darje ke - aise me left se right chalo. Jaise 12 / 4 x 3 = 3 x 3 = 9."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "BODMAS me B ka kya matlab hai?   (Uttar: Bracket - sabse pehle.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "7 + 2 x 6 = ?   (Uttar: 19 (pehle 2 x 6 = 12, phir 7 + 12).)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Apna expression banao",
+   "text": "Teen numbers - 2, 3 aur 5 - aur chaar chinh use karke 3 alag expressions banao jo alag jawab dein. Har ek me BODMAS ke kram likho. Ant me likho: kaunse expression ka jawab sabse bada nikla.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Arithmetic expression me kaee sankriyayein (operations) hoti hain. Unhe sahi kram me karna zaroori hai.",
+    "BODMAS: Bracket, Of, Division, Multiplication, Addition, Subtraction.",
+    "Bina kram ke jawaab galat aa jaata hai: 2 + 3 x 4 = 14, na ki 20."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -49,18 +244,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Arithmetic expression me kaee sankriyayein (operations) hoti hain. Unhe sahi kram me karna zaroori hai."
-  },
-  {
-   "type": "p",
-   "text": "BODMAS: Bracket, Of, Division, Multiplication, Addition, Subtraction."
-  },
-  {
-   "type": "p",
-   "text": "Bina kram ke jawaab galat aa jaata hai: 2 + 3 x 4 = 14, na ki 20."
   },
   {
    "type": "table",
@@ -177,6 +360,68 @@
        "a": "Apne shabdon me likho: Arithmetic expression me kaee sankriyayein (operations) hoti hain. Unhe sahi kram me karna zaroori hai. BODMAS: Bracket, Of, Division, Multiplication, Addition, Subtraction."
       }
      ]
+    },
+    {
+     "name": "Aage ke prashn (jawab ke saath)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "BODMAS ka laga kram likho.",
+       "a": "Bracket, Of, Division, Multiplication, Addition, Subtraction."
+      },
+      {
+       "q": "(6 + 4) x 2 = ?",
+       "a": "20."
+      },
+      {
+       "q": "20 - 5 x 3 = ?",
+       "a": "5."
+      },
+      {
+       "q": "36 / 6 + 4 x 2 = ?",
+       "a": "14 (6 + 8)."
+      },
+      {
+       "q": "Bracket ke prakar likho.",
+       "a": "Gol ( ), chaukor [ ], phool { }."
+      },
+      {
+       "q": "Expression aur equation me farak likho.",
+       "a": "Expression me = nahi hota; equation me = hota hai - dono taraf barabar."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas: himmat wale sawaal",
+     "type": "extra",
+     "items": [
+      {
+       "q": "4 x (3 + 5) - 10 / 2 = ?",
+       "a": "27 (32 - 5)."
+      },
+      {
+       "q": "100 - [20 + (5 x 4)] = ?",
+       "a": "60."
+      },
+      {
+       "q": "(12 + 8) / (7 - 3) = ?",
+       "a": "5."
+      },
+      {
+       "q": "Bina bracket ke kaam karne se kya hota hai?",
+       "a": "Jawab galat aa jaata hai - isliye BODMAS zaroori hai."
+      },
+      {
+       "q": "Ek line likho: BODMAS kahan kaam aata hai?",
+       "a": "Har hisaab me - bill, dawai ki khurak, khel ke score."
+      },
+      {
+       "q": "15 / 3 x 2 = ?",
+       "a": "10 (left se right: 5 x 2)."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -186,5 +431,12 @@
    "title": "Yaad rakho",
    "text": "Pehle bracket, phir guna-bhaag, aakhir me jod-ghatav."
   }
- ]
+ ],
+ "deep_points": [
+  "Arithmetic expression me kaee sankriyayein (operations) hoti hain. Unhe sahi kram me karna zaroori hai.",
+  "BODMAS: Bracket, Of, Division, Multiplication, Addition, Subtraction.",
+  "Bina kram ke jawaab galat aa jaata hai: 2 + 3 x 4 = 14, na ki 20."
+ ],
+ "deepened": true,
+ "deep_prefix": 0
 }

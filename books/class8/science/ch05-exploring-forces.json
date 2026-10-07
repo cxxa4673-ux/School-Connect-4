@@ -15,6 +15,200 @@
    "text": "Dhakka aur khinchav - force ke bina kuch nahi hilta!"
   },
   {
+   "type": "h2",
+   "text": "1. Bal (force) kya hai?",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Force matlab dhakka (push) ya khinchav (pull) jo cheez ko hilata, rokta, modta ya aakar badalta hai. Force ke bina cheez apni halat me nahi badalti - kitaab rakhi rehti hai, gend chalti rehti hai. Force ka asar: gati shuru-khatam badalna, aakar ya dhaan badalna aur direction badalna. Force ki ikai newton (N) hai; yeh ek sadish (vector) hai - uski maatra (magnitude) aur disha (direction) dono hoti hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Force ka asar",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Sthir cheez hilna",
+     "Rakhi kitaab ko dhakka"
+    ],
+    [
+     "Chalti cheez rukna",
+     "Ball ko pakadna"
+    ],
+    [
+     "Gati (speed) badalna",
+     "Cycle par zor lagana"
+    ],
+    [
+     "Disha badalna",
+     "Bat se ball ka modna"
+    ],
+    [
+     "Aakar badalna",
+     "Aata (dough) ko dabana"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Contact aur non-contact force",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Contact force tab lagta hai jab cheezein ek doosre ko chhooti hain - jaise hath se dhakka (muscular), zameen ka fan (friction), deewar ka normal force. Non-contact force door se lagta hai - jaise gravity (prithvi ka khinchav), chumbakiya (magnet ka khinchav/dhakka) aur static bijli (electrostatic - baalon me kanghi se chipakna). Friction ek zaroori contact force hai - iske bina chalna-rukna namumkin hai; par ise tel/grease se kam aur ret (sandpaper) se zyada karte hain.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Force",
+    "Prakar",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Muscular",
+     "Contact",
+     "Bojh uthana, kheench-na"
+    ],
+    [
+     "Friction",
+     "Contact",
+     "Zameen par chalna, brake"
+    ],
+    [
+     "Normal",
+     "Contact",
+     "Mez ka kitaab ko sahara"
+    ],
+    [
+     "Gravitational",
+     "Non-contact",
+     "Seb ka girna, chaand ka prithvi ke aas"
+    ],
+    [
+     "Magnetic",
+     "Non-contact",
+     "Chumbak se pin khinch-na"
+    ],
+    [
+     "Electrostatic",
+     "Non-contact",
+     "Kanghi se kagaz ke tukde"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Gharshan (friction), gurutv (gravity) aur dabaav",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Friction: do cheezon ki satah (surface) ke beech rukaavat; gati ke viruddh lagti hai. Yeh kam karne ke liye tel/grease, ball-bearing aur \"smooth\" satah; badhane ke liye grooved soles, tyre ke daane aur ret. Gravity: prithvi har cheez ko apni taraf khinchti hai; isi se wazan (weight) hota hai. Wazan = dar x g (g ~ 9.8 m/s2, aas-paas 10 le lete hain). Dhruv (mass) har jagah same rehta hai, wazan chaand par kam ho jaata hai - kyunki chaand ki gravity kam hai.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Friction ke laabh aur nuksan likho, aur use ghatane-badhane ke tarike batao.",
+     ""
+    ],
+    [
+     "(1) Laabh: chalna-rukna, brake, likhna, kaapi-pencil pakadna, tyre ka grip.",
+     ""
+    ],
+    [
+     "(2) Nuksan: machine ke parts ghiste hain, urja barbad, garmi paida.",
+     ""
+    ],
+    [
+     "(3) Ghatane ke tarike: tel/grease lagana, ball-bearing, satah polish, paani/lehar (streamlined) aakar.",
+     ""
+    ],
+    [
+     "(4) Badhane ke tarike: tyre me daane, farash par groov, ret-farsh, jute ki rassi.",
+     ""
+    ],
+    [
+     "(5) Aakhir me likho: friction na ho to na chalein na rukein - isliye \"zaroori bura\" hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: wazan (weight) aur dhruv (mass) ko ek samajhna. Dhruv = padarth ki matra (kg), har jagah same. Wazan = gravity ka khinchav (newton), jagah ke saath badalta hai - chaand par 1/6."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: Newton ne bataya - jab tak koi bahari force na lage, cheez apni halat me rehti hai (sthir sthir, gati me gati). Isi liye bus achanak rukne par hum aage jhukte hain - yeh \"jadata\" (inertia) hai, hamari galti nahi."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Force ki ikai kya hai?   (Uttar: Newton (N).)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Non-contact force ke do udaharan likho.   (Uttar: Gravitational aur magnetic (electrostatic bhi).)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Friction ka test",
+   "text": "Ek kaagaz/mez par kitaab ko dhakka do - pehle saada, phir kapde ke tukde par. Kis par zyada force laga? Likho: kyun aisa hua.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Force matlab dhakka ya khinchav jo cheez ko hilata, rokta, modta ya aakar badalta hai.",
+    "Contact force: muscular, friction, normal - jab cheezein chhooti hain.",
+    "Non-contact force: gravitational, magnetic, electrostatic - door se bhi kaam karte hain.",
+    "Friction hamesha gati ke viruddh lagti hai; tel aur grease se kam hoti hai, gareeb (zameen) se badhti hai.",
+    "Gravity hi hai jo seb neeche girti hai - iska maan 9.8 m/s^2 hota hai.",
+    "Balanced force se cheez ruk jati hai ya chal rahi rehti hai; unbalanced force se speed ya direction badalti hai.",
+    "Force ki unit newton (N) hai - naam Galileo ke samakale scientist Isaac Newton ke naam par."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -35,18 +229,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Force matlab dhakka ya khinchav jo cheez ko hilata, rokta, modta ya aakar badalta hai."
-  },
-  {
-   "type": "p",
-   "text": "Contact force: muscular, friction, normal - jab cheezein chhooti hain."
-  },
-  {
-   "type": "p",
-   "text": "Non-contact force: gravitational, magnetic, electrostatic - door se bhi kaam karte hain."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -61,22 +243,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Friction hamesha gati ke viruddh lagti hai; tel aur grease se kam hoti hai, gareeb (zameen) se badhti hai."
-  },
-  {
-   "type": "p",
-   "text": "Gravity hi hai jo seb neeche girti hai - iska maan 9.8 m/s^2 hota hai."
-  },
-  {
-   "type": "p",
-   "text": "Balanced force se cheez ruk jati hai ya chal rahi rehti hai; unbalanced force se speed ya direction badalti hai."
-  },
-  {
-   "type": "p",
-   "text": "Force ki unit newton (N) hai - naam Galileo ke samakale scientist Isaac Newton ke naam par."
   },
   {
    "type": "table",
@@ -199,6 +365,68 @@
        "a": "E.g. bag uthana (muscular), joote aur zameen (friction), bag ka bhaar (gravity)."
       }
      ]
+    },
+    {
+     "name": "Exercise (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Force kise kehte hain?",
+       "a": "Dhakka ya khinchav jo cheez ki halat badalta hai - gati, aakar ya disha."
+      },
+      {
+       "q": "Contact aur non-contact force me antar likho.",
+       "a": "Contact me cheezein chhooti hain; non-contact door se kaam karta hai."
+      },
+      {
+       "q": "Friction hamesha kis disha me lagti hai?",
+       "a": "Gati ke viruddh (opposite)."
+      },
+      {
+       "q": "Gravity se wazan kaise banta hai?",
+       "a": "Prithvi ke khinchav se - wazan = mass x g."
+      },
+      {
+       "q": "Chaand par wazan kam kyun hota hai?",
+       "a": "Chaand ki gravity prithvi se kam hai (lagbhag 1/6)."
+      },
+      {
+       "q": "Friction badhane ke do tarike likho.",
+       "a": "Tyre me daane, farsh par groov/ret."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Muscular force ka ek udaharan likho.",
+       "a": "Bojh uthana ya rassi kheench-na."
+      },
+      {
+       "q": "Nadi me chalna mushkil kyun?",
+       "a": "Paani ka bahav (drag) viruddh force lagta hai."
+      },
+      {
+       "q": "Ball-bearing kya karta hai?",
+       "a": "Ghisat-ghisat ko rolling me badal kar friction kam karta hai."
+      },
+      {
+       "q": "Mass aur weight ki ikaiyan likho.",
+       "a": "Mass - kilogram; weight - newton."
+      },
+      {
+       "q": "Static bijli ka ek udaharan do.",
+       "a": "Kanghi se baal/kagaz ke tukde chipakna."
+      },
+      {
+       "q": "Ek line: force ke bina kya hota?",
+       "a": "Kuchh nahi badalta - sthir sthir, chalti chalti."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -208,5 +436,16 @@
    "title": "Yaad rakho",
    "text": "Force sab jagah hai - chalo pehchaanein."
   }
- ]
+ ],
+ "deep_points": [
+  "Force matlab dhakka ya khinchav jo cheez ko hilata, rokta, modta ya aakar badalta hai.",
+  "Contact force: muscular, friction, normal - jab cheezein chhooti hain.",
+  "Non-contact force: gravitational, magnetic, electrostatic - door se bhi kaam karte hain.",
+  "Friction hamesha gati ke viruddh lagti hai; tel aur grease se kam hoti hai, gareeb (zameen) se badhti hai.",
+  "Gravity hi hai jo seb neeche girti hai - iska maan 9.8 m/s^2 hota hai.",
+  "Balanced force se cheez ruk jati hai ya chal rahi rehti hai; unbalanced force se speed ya direction badalti hai.",
+  "Force ki unit newton (N) hai - naam Galileo ke samakale scientist Isaac Newton ke naam par."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

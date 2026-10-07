@@ -15,24 +15,187 @@
    "text": "Resources and Their Conservation (GK) - padho, samjho, karo."
   },
   {
-   "type": "p",
-   "text": "Sansadhan (resources) - prakriti ke uphaar."
+   "type": "h2",
+   "text": "1. Sansaadhan (resources) kya hain?",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Navikarniya (renewable) - suraj, hawa, paani."
+   "text": "Jo cheezein humare kaam aati hain aur jinke bina zindagi mushkil hoti hai, unhe \"sansaadhan\" kehte hain - mitti, paani, hawa, jungle, khanij (minerals), dhoop aur insaan ki mehnat. Kuchh sansaadhan aise hain jo khatam ho sakte hain (coal, petrol) aur kuchh aise jo baar-baar milte hain (dhoop, hawa, paani ka chakra). Isliye sansaadhan ka soch-samajh kar istemal hi \"conservation\" hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sansaadhan",
+    "Prakar",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Naveen-karaniya (renewable)",
+     "Khatam nahi hote",
+     "Dhoop, hawa, paani, biomass"
+    ],
+    [
+     "Anaveen-karaniya (non-renewable)",
+     "Khatam ho jaate hain",
+     "Coal, petrol, gas, khanij"
+    ],
+    [
+     "Jeevit (biotic)",
+     "Jeev se milte hain",
+     "Jungle, machhli, pashu, fasal"
+    ],
+    [
+     "Nirjeev (abiotic)",
+     "Bina jeev",
+     "Mitti, hawa, paani, dhaatu"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Mitti, paani aur jungle - teen bade khazane",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Anavikarniya (non-renewable) - koyla, petroleum."
+   "text": "Mitti upjau (fertile) rehni chahiye - iske liye fasal-badal (crop rotation), khaad aur kheti ke tarike sahi hone chahiye. Paani bachane ke liye barish ka paani (rainwater harvesting), talaab aur drip-sinchai kaam aate hain. Jungle sirf lakdi nahi deta - barish laata hai, mitti ko baandhta hai, hawa saaf karta hai aur jaanwaro ko ghar deta hai. Inme se ek bhi bigda to doosre par asar padta hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sansaadhan",
+    "Khatra",
+    "Bachav"
+   ],
+   "rows": [
+    [
+     "Mitti",
+     "Katav, rasayan se banjar",
+     "Fasal-badal, jai-vik khaad, contour jute"
+    ],
+    [
+     "Paani",
+     "Bhu-jal girna, pradushan",
+     "Rainwater harvesting, drip, talaab"
+    ],
+    [
+     "Jungle",
+     "Katav, aag",
+     "Paudhe lagana, aag rokna, niyam"
+    ],
+    [
+     "Khanij",
+     "Khatam, khadaan se pradushan",
+     "Recycle, kam istemal, naye tarike"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. 3R - Reduce, Reuse, Recycle",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Anavikarniya khatam ho sakte hain - bachat zaroori."
+   "text": "Bachane ka sabse aasan mantra hai 3R: (1) Reduce - kam use karo (plastic kg ka, kam kachra). (2) Reuse - dobara use karo (bottle, bag, kagaz ka doosri taraf). (3) Recycle - purani cheez ko naye roop me badlo (kagaz, kaanch, dhaatu). Iske alawa paudhe lagana, bijli-paani bachana aur plastic ki jagah kapde-thaila use karna - yeh chhote kadam bade badlav laate hain. Sansaadhan sabka hai, isliye ISI bachana sabka kaam hai.",
+   "deep": true
   },
   {
-   "type": "p",
-   "text": "3R aur navikarniya urja ka istemal."
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Naveen-karaniya aur anaveen-karaniya sansaadhan me antar udaharan sahit likho.",
+     ""
+    ],
+    [
+     "(1) Naveen-karaniya sansaadhan baar-baar milte hain ya aasani se bante hain; anaveen-karaniya ek baar khatam ho jaayein to nahi bante.",
+     ""
+    ],
+    [
+     "(2) Naveen-karaniya: dhoop, hawa, paani, biomass.",
+     ""
+    ],
+    [
+     "(3) Anaveen-karaniya: coal, petrol, gas, loha-tamba jaisi dhaatu.",
+     ""
+    ],
+    [
+     "(4) Coal-petrol lakho saal me bante hain, isliye unka istemal soch kar karna chahiye.",
+     ""
+    ],
+    [
+     "(5) Aakhir me likho: aaj solar aur pawan-urja isliye zaroori hain - yeh khatam nahi hote.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: \"renewable\" ka matlab \"jaldi milega\" samajhna. Dhoop-hawa to milega, par paani aur jungle bhi sahi tarike se use karo - warna paani sookh jaaye to renewable hone se faayda nahi."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: \"5 June\" ko Vishwa Paryavaran Diwas (World Environment Day) manaya jaata hai, aur \"22 April\" ko Prithvi Diwas (Earth Day). 3R ke saath chauthe R - \"Refuse\" (mana karna) bhi joda jaata hai - jaise polythene ka thaila lene se mana kar dena."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Renewable sansaadhan ke do udaharan likho.   (Uttar: Dhoop, hawa.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "3R ka poora matlab kya hai?   (Uttar: Reduce (kam karo), Reuse (dobara use), Recycle (naya banao).)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Ghar ka kachra audit",
+   "text": "Ek din ek thaila bhar apne ghar ka kachra dekho aur gino - kitna kagaz, kitna plastic, kitna khana. Neeche likho: kya-kya \"Reuse\" ya \"Recycle\" ho sakta tha?",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Sansadhan (resources) - prakriti ke uphaar.",
+    "Navikarniya (renewable) - suraj, hawa, paani.",
+    "Anavikarniya (non-renewable) - koyla, petroleum.",
+    "Anavikarniya khatam ho sakte hain - bachat zaroori.",
+    "3R aur navikarniya urja ka istemal."
+   ],
+   "deep": true
   },
   {
    "type": "table",
@@ -148,6 +311,68 @@
        "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
       }
      ]
+    },
+    {
+     "name": "Exercise (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Sansaadhan kise kehte hain?",
+       "a": "Jo cheezein zaroori hain aur jinke bina kaam nahi chalta - mitti, paani, jungle, khanij."
+      },
+      {
+       "q": "Coal kis prakar ka sansaadhan hai?",
+       "a": "Anaveen-karaniya - ek din khatam ho jaayega."
+      },
+      {
+       "q": "Jungle barish laane me kaise madad karta hai?",
+       "a": "Ped paani ko bhaap (vapour) ke roop me hawa me chhodte hain - badal-barsaat me madad."
+      },
+      {
+       "q": "Rainwater harvesting kaise karte hain?",
+       "a": "Chhat ya aangan ka paani talaab/kuye me pahunchana - zameen me utarna."
+      },
+      {
+       "q": "Khaad aur rasayan ka mitti par asar?",
+       "a": "Zyada rasayan se mitti banjar; jai-vik khaad se upjau."
+      },
+      {
+       "q": "Sansaadhan bachane me tumhara ek kaam?",
+       "a": "Plastic-thaila kam lena, bijli-paani ke nal band karna, paudhe lagana."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Abiotic sansaadhan ke do udaharan?",
+       "a": "Mitti aur hawa."
+      },
+      {
+       "q": "Crop rotation kya hai?",
+       "a": "Ek hi khet me har saal alag fasal - mitti ki upjau shakti bani rehti hai."
+      },
+      {
+       "q": "Drip sinchai kya hai?",
+       "a": "Boom-boom se paani seedha jad me - paani bachta hai."
+      },
+      {
+       "q": "Khanij ke do udaharan likho.",
+       "a": "Loha, bauxite, tamba, coal."
+      },
+      {
+       "q": "Paryavaran Diwas kab manaya jaata hai?",
+       "a": "5 June."
+      },
+      {
+       "q": "Ek line: sansaadhan kiska hai?",
+       "a": "Sabka - aaj ke aur aane wale samay ke logon ka."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -157,5 +382,14 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
   }
- ]
+ ],
+ "deep_points": [
+  "Sansadhan (resources) - prakriti ke uphaar.",
+  "Navikarniya (renewable) - suraj, hawa, paani.",
+  "Anavikarniya (non-renewable) - koyla, petroleum.",
+  "Anavikarniya khatam ho sakte hain - bachat zaroori.",
+  "3R aur navikarniya urja ka istemal."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

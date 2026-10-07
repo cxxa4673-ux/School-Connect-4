@@ -24,6 +24,227 @@
    "tag": "board-extra"
   },
   {
+   "type": "h2",
+   "text": "1. Bal (force) aur uske prakar",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Bal (force) dhakka ya khinchav hai - iska SI unit newton (N) hai, aur yahi gati ki disha ya chaal badal sakta hai. Bal se cheez ruk sakti hai, chal sakti hai, tez-dheemi ho sakti hai ya mud sakti hai. Bal ka ek aur asar bhi hota hai - cheez ka aakar badal jaana (gol dabbe ko dabao to dab jaata hai). Jab ek cheez par kai bal lagte hain to unka parinaami (net) bal dekha jaata hai. Santulit (balanced) bal me parinaami zero hota hai - cheez apni gati nahi badalti; aurasantulit (unbalanced) bal gati badal deta hai. Bal bahut chhota (contact) ho sakta hai - jaise push karna, ya door se (dhoomt bal, chumbakiya bal, sthir vidyut bal).",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Bal ka prakar",
+    "Kaise lagta hai",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Push ya Pull (contact)",
+     "Seedha chhoo kar",
+     "Almari dhakna, rassi khinchna"
+    ],
+    [
+     "Dhoomt (friction)",
+     "Satehon ke beech",
+     "Gadi ka rukna, chalte samay gripp"
+    ],
+    [
+     "Chumbakiya",
+     "Door se, chumbak se",
+     "Lohe ki kil chumbak se chipakna"
+    ],
+    [
+     "Sthir vidyut",
+     "Door se, chutka se",
+     "Baalon ka balon ke saath udna"
+    ],
+    [
+     "Guruutv (gravity)",
+     "Door se, darti ki taraf",
+     "Fal ka ped se girna"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Newton ke chalne ke teen niyam",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Newton ke teen niyam poori gati ke vigyan ki neev hain. Pehla niyam (jadata ka niyam): koi cheez apni chalta ya rukne ki avastha nahi badalti jab tak uspar parinaami bal na lage - bas me baithe yatri achanak rukne par aage jhukte hain kyunki unka sharir chalta rehna chahta hai. Doosra niyam: parinaami bal = dar x tvaran (F = ma); yani ek hi bal halki cheez me zyada tvaran paida karta hai. Teesra niyam: har kriya ka barabar aur viprit pratikriya hota hai - rakhi se ball phainkne par ball apni ungli par bhi bal lagati hai, aur rokat phainkne par badan peeche hota hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Niyam",
+    "Kya kehta hai",
+    "Roz ka udaharan"
+   ],
+   "rows": [
+    [
+     "Pehla (jadata)",
+     "Bal na lage to gati nahi badalti",
+     "Bus rukne par yatri aage jhukta hai"
+    ],
+    [
+     "Dusra (F = ma)",
+     "Parinaami bal = dar x tvaran",
+     "Khaali thela aasani se, bhara thela mushkil se"
+    ],
+    [
+     "Teesra (kriya-pratikriya)",
+     "Har kriya ka barabar-viprit pratikriya",
+     "Chalna, nadi me naav chalana, rocket udna"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Sanveg (momentum) aur uski suraksha",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Sanveg (momentum) = dar x veg (p = mv); iska SI unit kilogram metre per second (kg m/s) hai aur yahi cheez ki \"chal ki matra\" batata hai. Sanveg bhi vector hai. Sanveg sanrakshan ka niyam kehta hai: agar doosri cheezon se koi bahari bal na lage to kai cheezon ka kul sanveg badalta nahi - jaise gadi ki takkar me dono gadiyan milkar wahi kul sanveg rakhti hain, chahe alag-alag andaz me. Yahi niyam chalu vehicle ki suraksha ke liye kaam aata hai: safar ke samay seat belt aur helmet samay badhate hain, isliye sanveg badalne me zyada samay lagta hai aur sharir par kam bal lagta hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Rashi",
+    "Formula",
+    "SI unit",
+    "Vector?"
+   ],
+   "rows": [
+    [
+     "Bal",
+     "F = ma",
+     "newton (N)",
+     "Haan"
+    ],
+    [
+     "Sanveg",
+     "p = mv",
+     "kg m/s",
+     "Haan"
+    ],
+    [
+     "Tvaran",
+     "(v - u) / t",
+     "m/s2",
+     "Haan"
+    ],
+    [
+     "Dar",
+     "m",
+     "kilogram",
+     "Nahi"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Ek 1200 kg ki car 5 s me 0 se 20 m/s ki chaal pakadti hai. (a) Tvaran (b) parinaami bal (c) car ka badla sanveg nikaalo.",
+     ""
+    ],
+    [
+     "(1) Diya hua: m = 1200 kg, u = 0, v = 20 m/s, t = 5 s.",
+     ""
+    ],
+    [
+     "(2) Tvaran a = (v - u)/t = (20 - 0)/5 = 4 m/s2.",
+     ""
+    ],
+    [
+     "(3) Parinaami bal F = ma = 1200 x 4 = 4800 N (engine ki taraf).",
+     ""
+    ],
+    [
+     "(4) Sanveg me badlav = m(v - u) = 1200 x 20 = 24000 kg m/s.",
+     ""
+    ],
+    [
+     "(5) Jaanch karo: F = sanveg me badlav / samay = 24000 / 5 = 4800 N - dono tarike se ek hi jawab.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: bal aur sanveg ko ek hi samajhna. Bal se gati badalti hai (F = ma), par sanveg gati ki matra hai (p = mv). Aur dhyan do: Newton ka teesra niyam kehta hai ki kriya-pratikriya barabar hain, par woh ek hi cheez par nahi lagte - isliye kabhi bhi ek doosre ko \"cancel\" nahi karte."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: 1 N woh bal hai jo 1 kg ki cheez me 1 m/s2 ka tvaran paida kare. Jadata (inertia) kisi cheez ke chalne-rukne ki zid hai; bhare thele ko zyada bal chahiye kyunki uski jadata zyada hai. Safety belt aur helmet dono sanveg badalne ka samay badha kar sharir par bal kam karte hain."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "F = ma kis niyam se aata hai?   (Uttar: Newton ke doosre niyam se.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Ek hi bal halki aur bhari cheez par - kis me zyada tvaran?   (Uttar: Halki cheez me - kyunki F = ma.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Jadata ka test",
+   "text": "Ek glass me paani bhara rakho aur uspar ek mazboot card rakho. Card par ek sikka rakho aur card ko ungli se tez jhatka do. Kya hua? Sikka kyun glass me gira aur bahar nahi gaya? Ek line me kaaran likho.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Bal (force) dhakka ya khinchav hai - unit newton (N).",
+    "Newton ka pehla niyam (jadatva ka niyam): koi vastu apni avastha nahi badalti jab tak koi asantulit bal na lage.",
+    "Newton ka doosra niyam: F = ma - bal se tvaran paida hota hai.",
+    "Newton ka teesra niyam: har kriya ki barabar aur viprit pratikriya hoti hai.",
+    "Bal ke prakar: santulit (net bal 0) aur asantulit (net bal != 0).",
+    "Sanveg (momentum) p = mv; bal = sanveg me badlav / samay.",
+    "Ghar me: rassi kheench, geeda dhakka, cycle ka brake - sab Newton ke niyam."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -44,18 +265,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Bal (force) dhakka ya khinchav hai - unit newton (N)."
-  },
-  {
-   "type": "p",
-   "text": "Newton ka pehla niyam (jadatva ka niyam): koi vastu apni avastha nahi badalti jab tak koi asantulit bal na lage."
-  },
-  {
-   "type": "p",
-   "text": "Newton ka doosra niyam: F = ma - bal se tvaran paida hota hai."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -70,22 +279,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Newton ka teesra niyam: har kriya ki barabar aur viprit pratikriya hoti hai."
-  },
-  {
-   "type": "p",
-   "text": "Bal ke prakar: santulit (net bal 0) aur asantulit (net bal != 0)."
-  },
-  {
-   "type": "p",
-   "text": "Sanveg (momentum) p = mv; bal = sanveg me badlav / samay."
-  },
-  {
-   "type": "p",
-   "text": "Ghar me: rassi kheench, geeda dhakka, cycle ka brake - sab Newton ke niyam."
   },
   {
    "type": "h2",
@@ -334,6 +527,60 @@
        "a": "Achanak rukne par jadatva se sir aage jhukta hai; helmet samay badhakar bal kam karta hai."
       }
      ]
+    },
+    {
+     "name": "Exercise (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Bal ka SI unit aur uski paribhasha likho.",
+       "a": "Newton (N) - 1 kg dar ko 1 m/s2 ka tvaran dene wala bal."
+      },
+      {
+       "q": "Newton ke teen niyam likho.",
+       "a": "Jadata; F = ma; kriya-pratikriya barabar aur viprit."
+      },
+      {
+       "q": "Sanveg ka formula aur unit?",
+       "a": "p = mv; unit kg m/s."
+      },
+      {
+       "q": "Sanveg sanrakshan ka niyam kya kehta hai?",
+       "a": "Bahari bal na hone par kul sanveg nahi badalta."
+      },
+      {
+       "q": "Santulit bal ka gati par kya asar?",
+       "a": "Parinaami zero, isliye gati nahi badalti - cheez wahi chaal ya rukawat rakh ti hai."
+      },
+      {
+       "q": "Rokt (rocket) kis niyam se udta hai?",
+       "a": "Teesre niyam se - gais niche, rokat oopar."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas",
+     "type": "extra",
+     "items": [
+      {
+       "q": "10 kg ki cheez par 20 N bal - tvaran?",
+       "a": "a = F/m = 20/10 = 2 m/s2."
+      },
+      {
+       "q": "Jadata kya hai?",
+       "a": "Gati ki avastha na badalne ki \"zid\" - jitni dar zyada, utni jadata zyada."
+      },
+      {
+       "q": "Gadi rukne par yatri aage kyun jhukta hai?",
+       "a": "Jadata ke karan - sharir aage ki gati rakhta hai."
+      },
+      {
+       "q": "Seat belt sanveg se kaise bachata hai?",
+       "a": "Sanveg badalne ka samay badha deta hai, isliye sharir par bal kam lagta hai."
+      }
+     ],
+     "deep": true
     }
    ],
    "tag": "board-enriched"
@@ -344,5 +591,16 @@
    "title": "Yaad rakho",
    "text": "Newton ke 3 niyam - gati ke teen stambh."
   }
- ]
+ ],
+ "deep_points": [
+  "Bal (force) dhakka ya khinchav hai - unit newton (N).",
+  "Newton ka pehla niyam (jadatva ka niyam): koi vastu apni avastha nahi badalti jab tak koi asantulit bal na lage.",
+  "Newton ka doosra niyam: F = ma - bal se tvaran paida hota hai.",
+  "Newton ka teesra niyam: har kriya ki barabar aur viprit pratikriya hoti hai.",
+  "Bal ke prakar: santulit (net bal 0) aur asantulit (net bal != 0).",
+  "Sanveg (momentum) p = mv; bal = sanveg me badlav / samay.",
+  "Ghar me: rassi kheench, geeda dhakka, cycle ka brake - sab Newton ke niyam."
+ ],
+ "deepened": true,
+ "deep_prefix": 2
 }

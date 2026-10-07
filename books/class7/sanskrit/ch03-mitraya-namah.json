@@ -15,6 +15,191 @@
    "text": "Mitraya Namah (Mitrata) - shabd-arth, vakya aur abhyas."
   },
   {
+   "type": "h2",
+   "text": "1. पाठ-परिचय",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "यह पाठ सच्ची मित्रता पर है। संस्कृत में कहा गया है - मित्र वह है जो विपत्ति में साथ दे, सुख में नहीं। मित्र की पहचान धन से नहीं, स्वभाव से होती है। पाठ में मित्र के गुण, मित्रता के नियम और मित्र-भेद की बातें सरल संस्कृत में बताई गई हैं।",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "मित्र का प्रकार",
+    "लक्षण"
+   ],
+   "rows": [
+    [
+     "सच्चा मित्र",
+     "समान बुद्धि, विपत्ति में साथ"
+    ],
+    [
+     "छद्म मित्र",
+     "स्वार्थ पूरा होने पर छोड़ दे"
+    ],
+    [
+     "कुटिल मित्र",
+     "भीतर से बुरा - बाहर से मीठा"
+    ],
+    [
+     "ध्यान देने वाला",
+     "हमेशा सुधार की बात कहे"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. शब्दार्थ",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "शब्द",
+    "अर्थ"
+   ],
+   "rows": [
+    [
+     "मित्रम्",
+     "मित्र - दोस्त"
+    ],
+    [
+     "नमः",
+     "नमस्कार"
+    ],
+    [
+     "सुहृत्",
+     "अच्छे मन वाला मित्र"
+    ],
+    [
+     "विपत्तिः",
+     "मुसीबत"
+    ],
+    [
+     "सुखम्",
+     "सुख - खुशी"
+    ],
+    [
+     "स्वार्थः",
+     "अपना फायदा"
+    ],
+    [
+     "समानः",
+     "बराबर"
+    ],
+    [
+     "विश्वासः",
+     "भरोसा"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. व्याकरण - चतुर्थी विभक्ति",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "\"मित्राय नमः\" में \"मित्राय\" चतुर्थी विभक्ति है - \"मित्र को नमस्कार\"। संस्कृत में \"नमः\" शब्द के साथ चतुर्थी विभक्ति आती है - जैसे रामाय नमः, गुरवे नमः। यह पाठ चतुर्थी विभक्ति सिखाने का अच्छा उदाहरण है।",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "प्रश्न: सच्चे मित्र के चार गुण संस्कृत-हिंदी में लिखो।",
+     ""
+    ],
+    [
+     "(1) विपत्तौ सहायकः - मुसीबत में मदद करने वाला।",
+     ""
+    ],
+    [
+     "(2) समानबुद्धिः - बराबर की समझ रखने वाला।",
+     ""
+    ],
+    [
+     "(3) सत्यवादी - सच बोलने वाला।",
+     ""
+    ],
+    [
+     "(4) विश्वासपात्रः - भरोसेमंद।",
+     ""
+    ],
+    [
+     "(5) अंत में लिखो: ऐसा मित्र दुर्लभ होता है - उसका सम्मान करना चाहिए।",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "गलती: \"मित्राय\" को द्वितीया (मित्रम्) समझ लेना। \"नमः\" के साथ चतुर्थी विभक्ति आती है - इसलिए \"मित्राय नमः\" सही है, \"मित्रं नमः\" नहीं।"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "याद रखो: संस्कृत में नमः के साथ चतुर्थी - \"गुरवे नमः\", \"रामाय नमः\", \"शिवाय नमः\"। \"सुहृत्\" वह मित्र है जो बिना स्वार्थ भलाई चाहता है।"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "\"मित्राय\" किस विभक्ति में है?   (Uttar: चतुर्थी विभक्ति।)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "सच्चा मित्र विपत्ति में क्या करता है?   (Uttar: साथ देता है - मदद करता है।)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "मेरा मित्र",
+   "text": "अपने एक मित्र के बारे में पाँच संस्कृत वाक्य लिखो - \"मम मित्रस्य नाम ... अस्ति। सः ...।\" अंत में लिखो: वह कैसे सच्चा मित्र है।",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Mitra (friend) ko namaskar - mitrata ka paath.",
+    "Sachcha mitra mushkil me saath deta hai.",
+    "Mitra praapti (dost milna) bhagya ki baat.",
+    "Shabd - mitram (dost), snehah (pyaar), vishvasah (trust).",
+    "Samvad ke roop me paath.",
+    "Vishay: mitrata aur vishvas."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -31,14 +216,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Mitra (friend) ko namaskar - mitrata ka paath."
-  },
-  {
-   "type": "p",
-   "text": "Sachcha mitra mushkil me saath deta hai."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -53,22 +230,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Mitra praapti (dost milna) bhagya ki baat."
-  },
-  {
-   "type": "p",
-   "text": "Shabd - mitram (dost), snehah (pyaar), vishvasah (trust)."
-  },
-  {
-   "type": "p",
-   "text": "Samvad ke roop me paath."
-  },
-  {
-   "type": "p",
-   "text": "Vishay: mitrata aur vishvas."
   },
   {
    "type": "table",
@@ -189,6 +350,68 @@
        "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
       }
      ]
+    },
+    {
+     "name": "आगे के प्रश्न (उत्तर सहित)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "\"सुहृत्\" का अर्थ क्या है?",
+       "a": "स्वार्थरहित अच्छा मित्र।"
+      },
+      {
+       "q": "मित्र की पहचान किससे होती है?",
+       "a": "स्वभाव और विपत्ति के समय साथ देने से।"
+      },
+      {
+       "q": "छद्म मित्र क्या करता है?",
+       "a": "स्वार्थ पूरा होने पर छोड़ देता है।"
+      },
+      {
+       "q": "\"विपत्तिः\" का विलोम लिखो।",
+       "a": "सम्पत्तिः / सुखम्।"
+      },
+      {
+       "q": "नमः के साथ कौन-सी विभक्ति आती है?",
+       "a": "चतुर्थी।"
+      },
+      {
+       "q": "\"विश्वासः\" का अर्थ लिखो।",
+       "a": "भरोसा।"
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "अभ्यास - व्याकरण",
+     "type": "extra",
+     "items": [
+      {
+       "q": "\"गुरु\" का चतुर्थी एकवचन रूप लिखो।",
+       "a": "गुरवे।"
+      },
+      {
+       "q": "\"रामाय नमः\" का हिंदी अनुवाद लिखो।",
+       "a": "राम को नमस्कार।"
+      },
+      {
+       "q": "\"मित्रम्\" शब्द का बहुवचन लिखो।",
+       "a": "मित्राणि।"
+      },
+      {
+       "q": "संस्कृत में \"अहं मित्रं प्रेम्णा पश्यामि\" का अर्थ क्या है?",
+       "a": "मैं मित्र को प्रेम से देखता हूँ।"
+      },
+      {
+       "q": "एक वाक्य बनाओ \"सह\" के साथ।",
+       "a": "अहं मित्रेण सह पठामि - मैं मित्र के साथ पढ़ता हूँ।"
+      },
+      {
+       "q": "\"सुख\" और \"दुःख\" दोनों लिखो।",
+       "a": "सुखम् - दुःखम्।"
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -198,5 +421,15 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: mitra ko Sanskrit me namaskar likho."
   }
- ]
+ ],
+ "deep_points": [
+  "Mitra (friend) ko namaskar - mitrata ka paath.",
+  "Sachcha mitra mushkil me saath deta hai.",
+  "Mitra praapti (dost milna) bhagya ki baat.",
+  "Shabd - mitram (dost), snehah (pyaar), vishvasah (trust).",
+  "Samvad ke roop me paath.",
+  "Vishay: mitrata aur vishvas."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

@@ -15,6 +15,215 @@
    "text": "Shehar ki sarkar - Nagar Palika aur Mahanagar Nigam!"
   },
   {
+   "type": "h2",
+   "text": "1. Shehar ki sarkar: Nagar Palika",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Shehar me log zyada ghanatv me rehte hain, isliye wahan ki samasyaayein bhi alag hoti hain - sadak, traffic, paani, kooda, building aur park. Shehar ki sarkar ko Nagar Palika (Municipality) kehte hain, aur bade shehron me Mahanagar Nigam (Municipal Corporation).",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Nagar Palika ke pramukh ko Chairman/Mayor kehte hain. Chhote shehron me Nagar Panchayat bhi hoti hai. Shehar ke log apne pratinidhi chunte hain (ward se councillor), aur wahi milkar shehar ke kaam tay karte hain.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sanstha",
+    "Kahan",
+    "Pramukh"
+   ],
+   "rows": [
+    [
+     "Nagar Panchayat",
+     "chhota kasba",
+     "Adhyaksh"
+    ],
+    [
+     "Nagar Palika",
+     "chhota shehar",
+     "Chairman / Adhyaksh"
+    ],
+    [
+     "Mahanagar Nigam",
+     "bada shehar",
+     "Mayor"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Nagar Palika ke kaam",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Nagar Palika ke mukhya kaam: safai aur kooda uthana, paani ki suvidha, sadak aur naali, street light, park aur bagiche, market ki vyavastha, building ke naksha ki manzoori, aur janswasthya (aspatal, tika-karan). Bade shehron me metro/bus jaisi suvidha bhi isi tarah ki sansthaon se judti hai.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Shehar ke faisle logon ke vote se chune gaye neta lete hain, aur shehar ka budget (paise ka hisaab) unke saamne rakha jaata hai. Isi tarah shehar me bhi \"grassroots democracy\" kaam karti hai - faisle logon ke paas.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Samasya",
+    "Nagar Palika ka kaam"
+   ],
+   "rows": [
+    [
+     "Kooda-gandagi",
+     "roz kooda uthana, kooda alag karna"
+    ],
+    [
+     "Paani",
+     "pipeline, tanki, leak thik karna"
+    ],
+    [
+     "Traffic",
+     "signal, footpath, parking"
+    ],
+    [
+     "Bimari",
+     "aspatal, tika-karan, safai abhiyan"
+    ],
+    [
+     "Bina-manzoori nirmaan",
+     "naksha dekh kar rok aur kaarvai"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Gram Panchayat aur Nagar Palika me farak",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Adhaar",
+    "Gram Panchayat (gaon)",
+    "Nagar Palika (shehar)"
+   ],
+   "rows": [
+    [
+     "Kshetra",
+     "gaon",
+     "shehar/kasba"
+    ],
+    [
+     "Aabadi",
+     "kam ghanatv",
+     "zyada ghanatv"
+    ],
+    [
+     "Mukhya kaam",
+     "kheti-sadak-paani-safai",
+     "kooda-traffic-building-park"
+    ],
+    [
+     "Pramukh",
+     "Sarpanch",
+     "Chairman/Mayor"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Shehar me safai ka kaam kaise hota hai? Nagar Palika kya karti hai?",
+     ""
+    ],
+    [
+     "(1) Kooda: ghar-ghar se kooda uthana aur alag-alag (gila-sookha) karna.",
+     ""
+    ],
+    [
+     "(2) Safai karamchari: gali-naali ki safai aur cheetak-spray.",
+     ""
+    ],
+    [
+     "(3) Nagar Palika: kooda-daan lagana, plastic par rok, aur safai ka budget dena.",
+     ""
+    ],
+    [
+     "(4) Nagrik: kooda sadak par nahi, daan me - isse shehar saaf rehta hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: gaon aur shehar ki sarkar ke naam ulat dena. Gaon me Gram Panchayat aur shehar me Nagar Palika/Mahanagar Nigam - pramukh bhi alag (Sarpanch aur Mayor/Chairman)."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: 74vein samvidhan sanshodhan (1992) ne shehri local government (Nagar Palika) ko samvidhaanik darja diya. Isse shehar ki sarkaar aur zimmedar bani."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Bade shehar ki sarkar ko kya kehte hain?   (Uttar: Mahanagar Nigam (Municipal Corporation).)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Shehar me ward ka pratinidhi kya kehlata hai?   (Uttar: Councillor (paarshad).)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Shehar ki samasya",
+   "text": "Apne shehar/mohalle ki 3 samasyayein likho (jaise kooda, paani, traffic). Har samasya ke saamne likho: isse kaunsi sanstha nipat sakti hai - panchayat, nagar palika ya police?",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Shehar ki sarkar ko Nagar Palika (Municipality) aur bade shehron me Mahanagar Nigam (Municipal Corporation) kehte hain.",
+    "Iske kaam: safai, paani, sadak, naali, street light, park, market aur building ka permission.",
+    "Shehar ka pramukh Nagar Pramukh/Mayor hota hai aur prabandhan ke liye Commissioner (IAS) hota hai.",
+    "Shehar me waste management ka kaam bada hota hai - \"sudh kachra\" aur \"gila kachra\" alag-alag.",
+    "Nagar Nigam ko property tax aur sarkar se paisa milta hai."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -35,14 +244,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Shehar ki sarkar ko Nagar Palika (Municipality) aur bade shehron me Mahanagar Nigam (Municipal Corporation) kehte hain."
-  },
-  {
-   "type": "p",
-   "text": "Iske kaam: safai, paani, sadak, naali, street light, park, market aur building ka permission."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -53,18 +254,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Shehar ka pramukh Nagar Pramukh/Mayor hota hai aur prabandhan ke liye Commissioner (IAS) hota hai."
-  },
-  {
-   "type": "p",
-   "text": "Shehar me waste management ka kaam bada hota hai - \"sudh kachra\" aur \"gila kachra\" alag-alag."
-  },
-  {
-   "type": "p",
-   "text": "Nagar Nigam ko property tax aur sarkar se paisa milta hai."
   },
   {
    "type": "table",
@@ -180,6 +369,68 @@
        "a": "Apne shabdon me likho: Shehar ki sarkar ko Nagar Palika (Municipality) aur bade shehron me Mahanagar Nigam (Municipal Corporation) kehte hain. Iske kaam: safai, paani, sadak, naali, street light, park, market aur building ka permission."
       }
      ]
+    },
+    {
+     "name": "Aage ke prashn (jawab ke saath)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Shehar ki sarkar ke teen kaam likho.",
+       "a": "Safai, paani aur sadak-naali; ya park, market, building ki manzoori."
+      },
+      {
+       "q": "Mayor kaun hote hain?",
+       "a": "Bade shehar (Mahanagar Nigam) ke chune hue pramukh."
+      },
+      {
+       "q": "Nagar Palika ka paisa kahan se aata hai?",
+       "a": "Shehar ke kar/tax, sarkaar ke anudan aur fees se."
+      },
+      {
+       "q": "Shehar me kooda kahan daalna chahiye?",
+       "a": "Kooda-daan me, alag-alag (gila aur sookha) karke."
+      },
+      {
+       "q": "Gram Panchayat aur Nagar Palika me ek farak likho.",
+       "a": "Gram Panchayat gaon ke liye, Nagar Palika shehar ke liye."
+      },
+      {
+       "q": "Shehar me gandagi se kya nuksaan hota hai?",
+       "a": "Bimariyan failti hain, machhar-dengue, badbu aur safai ka kharch badhta hai."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas: shehar aur nagrik",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Shehar me footpath ka kya kaam hai?",
+       "a": "Paidal chalne walon ki suraksha."
+      },
+      {
+       "q": "Bina manzoori building banane se kya hota hai?",
+       "a": "Kanoon tod, khatra - palika rok lagati hai aur todi bhi ja sakti hai."
+      },
+      {
+       "q": "Nagar Panchayat kahan hoti hai?",
+       "a": "Chhote kasbon me."
+      },
+      {
+       "q": "Ek line likho: shehar saaf rakhne me main kaunsi cheez madad karti hai?",
+       "a": "Sahi jagah kooda daalna aur paani/drainage ki dekhbhal."
+      },
+      {
+       "q": "Traffic ke niyam kis liye hote hain?",
+       "a": "Suraksha aur vyavastha ke liye."
+      },
+      {
+       "q": "Ek nagrik ke do kartavya likho.",
+       "a": "Kar/tax samay par dena aur safai-paani ka dhyan rakhna."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -189,5 +440,14 @@
    "title": "Yaad rakho",
    "text": "Shehar saaf rakhna sirf sarkar ka kaam nahi - sabka kartavya hai."
   }
- ]
+ ],
+ "deep_points": [
+  "Shehar ki sarkar ko Nagar Palika (Municipality) aur bade shehron me Mahanagar Nigam (Municipal Corporation) kehte hain.",
+  "Iske kaam: safai, paani, sadak, naali, street light, park, market aur building ka permission.",
+  "Shehar ka pramukh Nagar Pramukh/Mayor hota hai aur prabandhan ke liye Commissioner (IAS) hota hai.",
+  "Shehar me waste management ka kaam bada hota hai - \"sudh kachra\" aur \"gila kachra\" alag-alag.",
+  "Nagar Nigam ko property tax aur sarkar se paisa milta hai."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

@@ -15,6 +15,308 @@
    "text": "Kya khaate hain, kaise khaate hain - sehat ka raaz!"
   },
   {
+   "type": "h2",
+   "text": "1. Khana kyun zaroori hai?",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Khana sirf bhookh ke liye nahi hai - wo shareer ka eendhan (fuel) hai. Khane se hamein urja milti hai chaine ke liye, badhne ke liye, ghaav bharne ke liye aur beemaari se ladne ke liye. Jab tak shareer ko sahi poshan (nutrition) milta hai, tab tak ye sahi tarike se kaam karta hai.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Isiliye kehte hain \"sahi khana khaao\" aur \"dheere-dheere khaao\". Mindful eating ka matlab hai khane par dhyan dena - kya kha rahe ho, kitna kha rahe ho, aur bhookh kitni hai. TV dekhte-dekhte ya jaldi-jaldi khana aksar zyada khane me badal jaata hai.",
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Poshan tatv (nutrients): khane ke khaas hisse",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Khane me kuch khaas tatv hote hain jinhe poshan tatv kehte hain. Carbohydrate (jaise chawal, gehu, aalu) shareer ko turant urja deta hai. Protein (dal, doodh, ande, soya) shareer banane aur theek karne me madad karta hai. Vasa (fat, ghee, tel, mungfali) urja ka bada bhandaar hai aur shareer ko thanda hone se bachaata hai. Vitamin aur khaniz (minerals) shareer ki suraksha aur kaam chalan waale hain - inki zaroorat chhoti hoti hai, par inke bina beemaari pakad leti hai. Roughage (resha, jaise salad aur chhilke wali sabzi) pachan sahi rakhta hai, aur paani shareer ko thanda rakhta hai aur gandagi bahar karta hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Poshan tatv",
+    "Kahan milta hai",
+    "Kaam",
+    "Kami se beemaari"
+   ],
+   "rows": [
+    [
+     "Carbohydrate",
+     "Chawal, gehu, aalu, meetha",
+     "Turant urja",
+     "Kamzori, patla lagna"
+    ],
+    [
+     "Protein",
+     "Dal, doodh, ande, soya, maans",
+     "Badhna aur theek karna",
+     "Bachhon me kadha (stunted) badhna"
+    ],
+    [
+     "Fat",
+     "Ghee, tel, mungfali, makkhan",
+     "Urja ka bhandaar",
+     "Sookhi twacha, thand lagna"
+    ],
+    [
+     "Vitamin A",
+     "Gajar, papita, doodh, hari sabzi",
+     "Aankh aur twacha",
+     "Raat me kam dikhna"
+    ],
+    [
+     "Vitamin C",
+     "Aamla, santara, neebu",
+     "Beemaari se bachaav",
+     "Skurvi (scurvy) - masoodhe"
+    ],
+    [
+     "Vitamin D",
+     "Dhoop, doodh, ande",
+     "Haddi mazboot",
+     "Rickets - haddi mudna"
+    ],
+    [
+     "Loh (iron)",
+     "Hari patti, gud, chana",
+     "Khoon me oxygen le jaana",
+     "Anaemia - kamzori, peela rang"
+    ],
+    [
+     "Iodine",
+     "Namak (iodised), samudri khana",
+     "Thyroid kaam",
+     "Ghaigha (goitre)"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Santulit aahaar (balanced diet)",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Santulit aahaar ka matlab hai wo khana jisme saare poshan tatv sahi matra me hon - zyada nahi, kam nahi. Ek asaan tarika hai \"thali model\": aadhi thali sabzi aur phal, chauthai hissa anaj (roti, chawal) aur chauthai hissa dal, dahi ya doodh wali cheez. Iske saath ek muthi bhar mewa (nuts) aur do-teen litre paani bhi.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Bachchon ke liye khaas baat: tumhara shareer badh raha hai, isliye protein, kailshiyam (calcium) aur loh wali cheezein roz-a-roz chahiye. Nashta chhodna bura tarika hai - khali pet school jaane se dhyan bhatakta hai aur chakkar aane ka khatra rehta hai.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Junk food (chips, cola, toffee) me urja to bahut hoti hai, par poshan bahut kam. Ise \"khali urja\" (empty calories) kehte hain. Kabhi-kabhi khana theek hai, par roz khane se motapa, daant kharab aur dhyan kam lagna shuru hota hai.",
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "4. Poshan tatv ki jaanch (tests)",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Khane me kya hai, ye hum bina dekh kar bhi jaan sakte hain. Ye teen asaan test yaad rakho: (1) Starch ke liye iodine ki do boond - agar khana blue-black ho jaaye to starch hai (jaise aalu ya chawal); (2) Protein ke liye khane me copper sulphate ki kuch boond aur caustic soda - violet rang aane par protein hai (jaise dal); (3) Vasa (fat) ke liye khaane ko kagaz par ragdo - kagaz par paara (translucent) daag chhod de to vasa hai (jaise mungfali ya ghee).",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Sankhyatmak prashn",
+   "lines": [
+    [
+     "Ek bachche ne nashte me chawal, dal aur ek santara khaya. Kaunse poshan tatv mile?",
+     ""
+    ],
+    [
+     "(1) Chawal = carbohydrate (starch) - iodine test se pakka hota hai.",
+     ""
+    ],
+    [
+     "(2) Dal = protein aur kuch vasa.",
+     ""
+    ],
+    [
+     "(3) Santara = vitamin C, fibre aur paani.",
+     ""
+    ],
+    [
+     "(4) Ye teenon milkar santulit nashta banate hain - par thoda doodh ya dahi mila dein to calcium bhi mil jaaye.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "5. Khana pakana, bachaana aur bina barbaad karna",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Khana pakate samay kuch poshan tatv nasht ho jaate hain, isliye tarike ka dhyan rakhna chahiye: sabzi zyada der tak na ubaalo, dhak kar pakao, aur chhilke wali sabzi ko chhilne ke bajaye achhe se dho kar hi pakao. Ankurit (sprouted) anaj jaise moong aur chana pehle se zyada poshak ho jaate hain. Dahi, idli aur dosa me khamir (fermentation) se vitamin B badh jaate hain.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Bache khane ko bachaane ke liye: sookh kar (dhoop me), namak/vinegar ke saath (achaar), cheeni ke sharbat me (murabba), thanda rakh kar (fridge) aur dhak kar. Khana khula chhodne se makkhi, dhool aur kofta (bacteria) lag jaate hain, aur khana kharab ho jaata hai.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Ek teesri baat: khana barbaad na karo. Thali me utna hi lo jitna kha sakte ho - \"jitna chahiye utna hi.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Do galtiyan aam hain: (1) sirf chips-colas ko khana aur paani kam peena - isse nashte ki jagah khali urja bhar jaati hai; (2) pakaya hua khana ghanton tak bahar khula chhod dena - isme bacteria tezi se badhte hain aur pet kharab ho jaata hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Apni thali ka naksha banao",
+   "text": "Ek din ke teenon khaane likho aur har khaane ke saamne haan/na likho: anaj tha? dal/protein tha? sabzi/phal thi? doodh/dahi tha? paani piya? Jo teen din me sabse zyada \"na\" aaye, usko agle hafte sudharne ki koshish karo.",
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "6. Bhojan ki samajhdari: kitna, kab aur kaise",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Sirf \"achi cheez\" khana hi kaafi nahi - kitna, kab aur kaise khaate ho, ye bhi utna hi zaroori hai. Subah nashta chhorna sabse aam galti hai: khali pet school jaane se dhyan nahi lagta, chakkar aate hain aur agla khana zyada khane se wazan badh jaata hai. Teenon samay ka khana samay par khaao, aur bich me hafaa-pe bhookh lage to phal ya mewa lo - chips/cola nahi.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Dheere-dheere khaao aur achhe se chabao. Jaldi khaane se pet bhar jata hai par pachan bigadta hai, aur dhyan bhi nahi rehta ki kitna kha liya. Thali me pehle salad aur sabzi lo, phir anaj aur dal - isse bhookh bhi poori hoti hai aur poshan bhi.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Khana kharab hone se bachao: khana dhak kar rakho, pakane se pehle haath dhoo, kadhai-chammach saaf, kaccha aur pakka alag rakho, aur katne wale phal/sabzi ko zyada der tak kata hua na chhodo. Baahar ke khule khane aur baraf wale sharbat se pet ki beemaari hoti hai, kyunki unme saaf paani aur safai ka pata nahi hota.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Aadat",
+    "Asar",
+    "Behtar tarika"
+   ],
+   "rows": [
+    [
+     "Nashta chhodna",
+     "Dhyan kam, chakkar",
+     "Subah kuch zaroor khaao"
+    ],
+    [
+     "Jaldi-jaldi khana",
+     "Pachan kharab, zyada khana",
+     "Dheere chabao"
+    ],
+    [
+     "TV dekh kar khana",
+     "Kitna khaya pata nahi",
+     "Sirf khane par dhyan"
+    ],
+    [
+     "Baar-baar cold drinks",
+     "Motapa, daant kharab",
+     "Neebu-paani, lassi"
+    ],
+    [
+     "Khula khana",
+     "Kofta, ulti-dast",
+     "Dhak kar rakho, taaza khaao"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Ek bachcha roz subah bina nashte school jaata hai aur 11 baje thak jaata hai. Do kaaran batao aur hal batao.",
+     ""
+    ],
+    [
+     "(1) Kaaran: raat ka khana 12 ghante purana ho jaata hai, isliye subah shareer ko urja nahi mili.",
+     ""
+    ],
+    [
+     "(2) Kaaran: khali pet dhyan nahi lagta aur khoon me shakar (sugar) kam ho jaati hai - isliye thakan aur chakkar.",
+     ""
+    ],
+    [
+     "(3) Hal: subah doodh-roti, poha, upma ya ek kela zaroor khaao; bhool jaao to kam se kam phal le lo.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Sirf \"diet\" ka naam lekar khana band kar dena sabse bura tareeka hai. Badhte bachchon ko roz urja, protein aur khaniz chahiye - kam khana se lambai ruk sakti hai aur beemaari se ladne ki shakti ghat jaati hai. Wazan kam karna ho to daktar se poochho."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Khana chabane se kya fayda hota hai?   (Uttar: Khana chhota-chhota hota hai, lal-ras me mil kar pachna asaan hota hai aur pet jaldi bharta nahi.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Nashta plan banao",
+   "text": "Apne ghar me teen din ka nashta plan likho - har din me ek anaj, ek protein aur ek phal zaroor ho (jaise poha + doodh + kela). Teen din baad dekho kaunsa nashta tumhe school me zyada urja deta hai.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Swasth rehne ke liye santulit aahar chahiye - anaj, dal, sabzi, phal, doodh aur paani.",
+    "Khaane me milte hain: oorja dene wale (carbohydrate, fat), badan banane wale (protein), bachav karne wale (vitamin, mineral) aur fibre (pachan ke liye).",
+    "Vitamin aur mineral ki kami se bimariyan hoti hain - jaise vitamin C ki kami se sarkari, iron se khoon ki kami.",
+    "Mindful eating: dhyan se, aaram se, chaba kar khaana; TV/mobile dekh kar nahi.",
+    "Din me kam se kam 8 glass paani piyo; junk food aur cold drink kam karo.",
+    "Nashta skip karna galat hai - nashta din ka sabse zaroori khaana hai.",
+    "Bharat me POSHAN abhiyaan aur midday meal jaise program bachchon ki sehat ke liye chalte hain."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -35,18 +337,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Swasth rehne ke liye santulit aahar chahiye - anaj, dal, sabzi, phal, doodh aur paani."
-  },
-  {
-   "type": "p",
-   "text": "Khaane me milte hain: oorja dene wale (carbohydrate, fat), badan banane wale (protein), bachav karne wale (vitamin, mineral) aur fibre (pachan ke liye)."
-  },
-  {
-   "type": "p",
-   "text": "Vitamin aur mineral ki kami se bimariyan hoti hain - jaise vitamin C ki kami se sarkari, iron se khoon ki kami."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -61,22 +351,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Mindful eating: dhyan se, aaram se, chaba kar khaana; TV/mobile dekh kar nahi."
-  },
-  {
-   "type": "p",
-   "text": "Din me kam se kam 8 glass paani piyo; junk food aur cold drink kam karo."
-  },
-  {
-   "type": "p",
-   "text": "Nashta skip karna galat hai - nashta din ka sabse zaroori khaana hai."
-  },
-  {
-   "type": "p",
-   "text": "Bharat me POSHAN abhiyaan aur midday meal jaise program bachchon ki sehat ke liye chalte hain."
   },
   {
    "type": "table",
@@ -198,6 +472,64 @@
        "a": "Apne shabdon me likho: Swasth rehne ke liye santulit aahar chahiye - anaj, dal, sabzi, phal, doodh aur paani. Khaane me milte hain: oorja dene wale (carbohydrate, fat), badan banane wale (protein), bachav karne wale (vitamin, mineral) aur fibre (pachan ke liye)."
       }
      ]
+    },
+    {
+     "name": "Aage ke prashn (jawab ke saath)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Santulit aahaar kya hota hai?",
+       "a": "Wo khana jisme carbohydrate, protein, vasa, vitamin, khaniz, roughage aur paani sab sahi matra me hon; zyada ya kam kuch bhi na ho."
+      },
+      {
+       "q": "Vitamin C ki kami se kaunsi beemaari hoti hai?",
+       "a": "Skurvi (scurvy) - isme masoodhe se khoon aata hai aur ghaav jaldi nahi bharte. Neebu, aamla, santara se theek hota hai."
+      },
+      {
+       "q": "Starch ka test kaise karte hain?",
+       "a": "Khane par iodine ki kuch boond daalo; blue-black rang aaya to starch hai (jaise aalu, chawal)."
+      },
+      {
+       "q": "Roughage (resha) ka kya kaam hai?",
+       "a": "Pachan sahi rakhta hai aur kabz (constipation) se bachaata hai; chhilke wali sabzi, salad aur sabut anaj se milta hai."
+      },
+      {
+       "q": "Junk food ko \"khali urja\" kyun kehte hain?",
+       "a": "Kyunki unmein urja (calorie) bahut hoti hai par vitamin, protein aur khaniz bahut kam - shareer bharta hai, poshan nahi deta."
+      },
+      {
+       "q": "Paani peena kyun zaroori hai?",
+       "a": "Paani shareer ka taapman sahi rakhta hai, poshan ko har hisse tak le jaata hai aur bekaar padarth peshaab-pakhana ke raaste bahar nikalta hai."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas: khaane ki aadatein",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Nashta chhodne se kya nuksan hota hai?",
+       "a": "Dhyan kam lagta hai, thakan aur chakkar aate hain, aur agla khana zyada khane se wazan badh jaata hai."
+      },
+      {
+       "q": "Khaana dhak kar kyun rakhna chahiye?",
+       "a": "Makkhi, dhool aur bacteria se bachane ke liye - isse khana jaldi kharab nahi hota."
+      },
+      {
+       "q": "Baahar ke khule sharbat me khatra kya hai?",
+       "a": "Paani saaf nahi hota aur baraf me bacteria ho sakte hain, isliye ulti-dast ho sakti hai."
+      },
+      {
+       "q": "Ek santulit nashta likho.",
+       "a": "Poha/upma + ek katori dahi ya doodh + kela - anaj, protein aur phal teenon."
+      },
+      {
+       "q": "Bhookh na lage to khana chhod dena kyun galat hai?",
+       "a": "Kyunki shareer ko roz urja chahiye; bhookh na lagne ka kaaran bhi beemaari ho sakti hai, isliye daktar se poochho, khana band na karo."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -207,5 +539,16 @@
    "title": "Yaad rakho",
    "text": "Dhyan se khao, achha khao - sehat apne aap aayegi."
   }
- ]
+ ],
+ "deep_points": [
+  "Swasth rehne ke liye santulit aahar chahiye - anaj, dal, sabzi, phal, doodh aur paani.",
+  "Khaane me milte hain: oorja dene wale (carbohydrate, fat), badan banane wale (protein), bachav karne wale (vitamin, mineral) aur fibre (pachan ke liye).",
+  "Vitamin aur mineral ki kami se bimariyan hoti hain - jaise vitamin C ki kami se sarkari, iron se khoon ki kami.",
+  "Mindful eating: dhyan se, aaram se, chaba kar khaana; TV/mobile dekh kar nahi.",
+  "Din me kam se kam 8 glass paani piyo; junk food aur cold drink kam karo.",
+  "Nashta skip karna galat hai - nashta din ka sabse zaroori khaana hai.",
+  "Bharat me POSHAN abhiyaan aur midday meal jaise program bachchon ki sehat ke liye chalte hain."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

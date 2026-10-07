@@ -24,6 +24,478 @@
    "tag": "board-extra"
   },
   {
+   "type": "h2",
+   "text": "1. Control aur coordination - do system, ek kaam",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Ek jacket pehnna, kaan me sangeet sunna, bhookh lagne par paani uthana - in sab me shareer ke andar kuch na kuch tay hota rehta hai. Isi ko control aur coordination kehte hain: control ka matlab hai ek cheez ki shuruat ya rukna tay karna, aur coordination ka matlab hai kai hisson ka aapas me mila-jula kaam. Jaise cricket me bowler ka haath, aankh aur pair sab ek saath kaam karte hain - wahi coordination hai.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Shareer me ye dono kaam do system karte hain: tantrika tantra (nervous system) barabar patle taaron aur bijli jaise signal se kaam karta hai - bahut tez, chhoti avadhi tak; aur antahsraavi tantra (endocrine system) khaas ras - hormone - khoon me daalta hai - dheema, lekin asar lamba aur poore shareer par. Dono milkar sab kuch sambhalte hain.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Bindu",
+    "Tantrika tantra",
+    "Antahsraavi tantra"
+   ],
+   "rows": [
+    [
+     "Signal",
+     "Nerve impulse (bijli jaisa)",
+     "Hormone (ras, khoon me)"
+    ],
+    [
+     "Gaadi dhak",
+     "Neuron se neuron tak",
+     "Ganthi se khoon me"
+    ],
+    [
+     "Raftaar",
+     "Bahut tez (millisecond)",
+     "Dheema (second se ghante)"
+    ],
+    [
+     "Asar",
+     "Chhota auramwa (target)",
+     "Poora shareer / lamba samay"
+    ],
+    [
+     "Udaharan",
+     "Chubhne par haath hatana",
+     "Insulin se sugar qabu me"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Neuron - signal ki gadi",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Nervous system ki sabse chhoti ikai neuron hai. Iske teen hisse: dendrite (chhoti shaakhein - signal lete hain), koshikaa-pind (cell body - signal ko aage bhejne ke liye taiyar karta hai) aur axon (lamba hissa - signal door pahunchata hai) jiske chhor par nerve ending hoti hai. Axon par myelin ka chhilkha (cover) hota hai, jo signal ko tez aur surakshit banata hai.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Signal ka safar ek taraf se hi hota hai: dendrite se cell body, phir axon, phir nerve ending, aur wahan se do nerve ke beech ki chhoti jagah (synapse) me rasaayanik padarth chhodkar agla neuron shuru ho jaata hai. Isi liye nervous system ki khabar kabhi ulti nahi chalti.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Hissa",
+    "Kaam",
+    "Aasan yaad"
+   ],
+   "rows": [
+    [
+     "Dendrite",
+     "Signal lena aur cell body tak pahunchana",
+     "Antenna"
+    ],
+    [
+     "Cell body",
+     "Signal ko aage bhejne layak banana",
+     "Station"
+    ],
+    [
+     "Axon",
+     "Signal door pahunchana",
+     "Long wire"
+    ],
+    [
+     "Myelin sheath",
+     "Axon ki raksha aur speed",
+     "Insulated cover"
+    ],
+    [
+     "Nerve ending",
+     "Signal doosre cell ko dena",
+     "Aakhri stop"
+    ],
+    [
+     "Synapse",
+     "Do neuron ke beech jod",
+     "Chhota gap"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Reflex action - bina soche bachav",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Agar haath kisi garam bartan ko chhu le to haath turant hat jaata hai - soche bina. Ise reflex action kehte hain, aur iska raasta reflex arc hai. Isme signal spinal cord tak jaata hai aur wahin se turant jawab wapas aata hai; dimaag tak jaane ka intezaar nahi hota, isliye samay bachta hai aur chot se bach jate hain. Dard ka ehsaas dimaag tak baad me pahunchta hai - isi liye chubhne ke baad hi dard mehsoos hota hai.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Reflex arc ke paanch hisse yaad rakho: receptor (twacha me - signal pakadta hai), sensory neuron (spinal cord tak), spinal cord (relay kendra), motor neuron (aage se muscle tak), aur effector (muscle - hat jaana).",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kadam",
+    "Kaam",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Receptor",
+     "Uucchi (stimulus) pakadna",
+     "Twacha ke uper garam ehsaas"
+    ],
+    [
+     "Sensory neuron",
+     "Signal spinal cord tak",
+     "Haath se kandha tak"
+    ],
+    [
+     "Spinal cord",
+     "Jawab tay karna",
+     "Turant nirdesh bhejna"
+    ],
+    [
+     "Motor neuron",
+     "Signal muscle tak",
+     "Bahuvahak nerve"
+    ],
+    [
+     "Effector",
+     "Kaam karna",
+     "Muscle sikudkar haath hata de"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Koi bachcha chalta-chalta kamre ke andhere me achanak ladkhada jaata hai aur turant seedha khada ho jaata hai. Uska reflex arc likho aur batao ye bachav me kaise kaam aaya.",
+     ""
+    ],
+    [
+     "(1) Kaan ke andar ka santulan kendra (inner ear) ladkhadane ka uucchi pakadta hai - receptor.",
+     ""
+    ],
+    [
+     "(2) Sensory neuron signal spinal cord aur dimaag ke santulan bhaag tak bhejta hai.",
+     ""
+    ],
+    [
+     "(3) Spinal cord aur cerebellum turant jawab tay karte hain - haath aage, pair aage.",
+     ""
+    ],
+    [
+     "(4) Motor neuron se signal pair aur peeth ki muscle tak jaata hai.",
+     ""
+    ],
+    [
+     "(5) Muscle turant sikudkar shareer ko seedha karti hai - effector.",
+     ""
+    ],
+    [
+     "(6) Poora chakra 1 second se kam me chalta hai, isliye girne se bachav ho jaata hai. Yahi reflex action ki taakat hai - sochne se pehle jawab.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "4. Manav mastishk ke hisse",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Dimaag (mastishk) teen badi hisson me baant sakte hain: agra-mastishk (cerebrum) - sabse bada hissa, sochna, yaad rakhna, bolna, sunna aur himmat. Madhya-mastishk (cerebellum) - shareer ka santulan aur chalne-firne ka control. Aksha-mastishk (medulla) - saans, dil ki dhadkan aur bhookh jaisa niyantran; ye kaam hamesha chalte rehte hain chahe hum so jaayein.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Dimaag ke bheetar aur spinal cord ke aas-paas taran-dravya (cerebrospinal fluid) hota hai, jo sujan aur chot se bachata hai. Aur dimaag me bahut saare gyru aur salka (folds) hote hain - inhi se chhoti jagah me bahut badi satah ka kaam ho paata hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Hissa",
+    "Kaam",
+    "Yaad rakhne ka tarika"
+   ],
+   "rows": [
+    [
+     "Cerebrum",
+     "Sochna, yaad, bolna, sunna",
+     "Dimaag ka \"saheb\""
+    ],
+    [
+     "Cerebellum",
+     "Santulan aur body control",
+     "Chalne-firne ka \"driver\""
+    ],
+    [
+     "Medulla",
+     "Saans, dhadkan, bhookh",
+     "Apne aap chalu \"machine room\""
+    ],
+    [
+     "Spinal cord",
+     "Reflex aur signal ki highway",
+     "Dimaag tak ki sadak"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "5. Hormones - dheema lekin lamba asar",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Hormone woh rasaayanik sandesh hain jo antahsraavi ganthiyan (endocrine glands) khoon me daalti hain. Inka asar dheere shuru hota hai, lekin lamba chalta hai - jaise insulin khane ke baad sugar ko qabu me rakhta hai, growth hormone bachpan me lambai badhata hai, aur thyroxine poore body ki metabolism ki raftaar set karta hai. Iodine ki kami se thyroid ganthi fail jaati hai - ise ghagher (goitre) kehte hain; isliye namak me iodine milaya jaata hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Ganthi",
+    "Hormone",
+    "Kaam",
+    "Kami/zyada se"
+   ],
+   "rows": [
+    [
+     "Pituitary",
+     "Growth hormone",
+     "Lambai aur growth",
+     "Kam: bauna; zyada: visalkay"
+    ],
+    [
+     "Thyroid",
+     "Thyroxine",
+     "Metabolism ki raftaar",
+     "Iodine kam: ghagher"
+    ],
+    [
+     "Pancreas",
+     "Insulin",
+     "Khoon ki sugar qabu me",
+     "Kam: diabetes"
+    ],
+    [
+     "Adrenal",
+     "Adrenaline",
+     "Emergency me taiyari",
+     "Dar/ghabrahat, dhadkan tez"
+    ],
+    [
+     "Testis/Ovary",
+     "Sex hormones",
+     "Prajnan aur sharirik badlav",
+     "Puberty me badlav"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "6. Feedback - shareer ka apna thermostat",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Shareer me har cheez santulan me rehti hai; isi ko homeostasis kehte hain. Iska raaz feedback hai. Jaise: khoon me sugar badhi, pancreas ne insulin chhoda, sugar kam hui, insulin banana band - ye \"negative feedback\" hai (ulta takkar), aur yahi sabse aam hai. Isi tarah garmi me pasina aata hai aur kapde chhote lagte hain; thand me kaanpta hai aur khoon ki naliyan sikudti hain - dono se taapmaan tay rehta hai. Isi tarah paani kam hone par gurda paani rokta hai aur pyaas lagti hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sthiti",
+    "Shareer ki pratikriya",
+    "Nateeja"
+   ],
+   "rows": [
+    [
+     "Rakt-shugar badhi",
+     "Insulin chhoda",
+     "Sugar ghati aur qabu me aayi"
+    ],
+    [
+     "Garmi",
+     "Pasina aur raktnadiyan faili",
+     "Thandak mili"
+    ],
+    [
+     "Thand",
+     "Kaanp aur nadiyan sikudi",
+     "Garam bachaya"
+    ],
+    [
+     "Paani kam",
+     "Gurda paani rokta, pyaas lagi",
+     "Paani bacha"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "7. Paudhon me coordination - hormones aur tropism",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Paudhon me nervous system nahi hota, lekin hormones hote hain - inhe phytohormone kehte hain. Roshni ki taraf tirchha badhna phototropism hai (ishaar: photo = roshni); jadein zameen ke andar aur gehraai me jaati hain - geotropism. Iske peechhe auxin hormone ka kaam hai: auxin tane ke chhaye wale hisse me zyada banta hai aur koonp ko khinchkar badhata hai, isliye tana roshni ki taraf mud jaata hai.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Cytokinin koshikaa vibhaajan badhata hai, gibberellin tane ki lambai, aur absisik acid (ABA) paani kam hone par stomata band karta hai. Paudhe me paani ka movement (xylem) aur khana banana (photosynthesis) bhi isi tarah set hota hai - isliye ek hi paudhe me kai hormones milkar coordination karte hain.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Hormone",
+    "Kaam",
+    "Asar"
+   ],
+   "rows": [
+    [
+     "Auxin",
+     "Koonp ke paas koshikaa badhana",
+     "Tana roshni ki taraf mudta hai"
+    ],
+    [
+     "Cytokinin",
+     "Koshikaa vibhaajan",
+     "Patte tez aur naye ankur"
+    ],
+    [
+     "Gibberellin",
+     "Tane ki lambai",
+     "Lamba dana-kaand"
+    ],
+    [
+     "Absisik acid (ABA)",
+     "Stomata band karna",
+     "Sukhe me paani bachana"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Pani se bhare katore me rakhi mung ki daal ke 5 din baad jadein neeche jaati hain. Kaaran aur hormone likho.",
+     ""
+    ],
+    [
+     "(1) Daal ne geotropism dikhaya - jadein zameen ki or, kyunki paani aur khanij neeche hote hain aur jadein wahan pakka sahara paati hain.",
+     ""
+    ],
+    [
+     "(2) Iska peechhe auxin hormone hai, jo jade ke joRne wale hisse me ikattha hota hai aur wahin jade ki vruddhi ko sambhalta hai.",
+     ""
+    ],
+    [
+     "(3) Tana ulta roshni ki or - phototropism.",
+     ""
+    ],
+    [
+     "(4) Paudhe ke liye ye dono faisle zindgi ka hisaab hai: jadein paani dhoondhti hain, tana roshni.",
+     ""
+    ],
+    [
+     "(5) Do din ke anter me katori ghumaakar rakho - tana phir bhi roshni ki or mudega; yeh prayog hormone ka saaf pramaan hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: reflex action ko \"dimaag ka kaam\" samajhna - reflex spinal cord se chalta hai, isliye bahut tez hota hai. Doosri galti: hormone aur nerve ko ek hi maan lena - hormone khoon me chalta hai aur dheere asar karta hai. Teesri galti: thyroid me iodine ki kami ko halka samajhna - isse ghagher hota hai, isliye iodine wala namak use karo."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: reflex arc = receptor - sensory neuron - spinal cord - motor neuron - effector. Brain ke hisse: cerebrum (sochna), cerebellum (santulan), medulla (saans-dhadkan). Hormone hormone dheere par lambe; glucose jyada to insulin. Paudhon me: auxin se phototropism, ABA se stomata band."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Neuron ka kaun sa hissa signal leta hai?   (Uttar: Dendrite.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Ghagher kis ki kami se hota hai aur kaun si ganthi?   (Uttar: Iodine ki kami se, thyroid ganthi.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Reflex test",
+   "text": "Dost ki khuli hatheli par 30 cm ka scale bina bataye girao aur jab tak woh pakde uske cm padho - 3 baar karke average nikaalo. Ye tumhare reflex time ka andaza hai; alag-alag doston ka compare karo.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Tantrika tantra (nervous system) ka main hissa: neuron, brain, spinal cord aur nerves.",
+    "Neuron ka sanrachna: dendrite (signal leta hai), cell body, axon (signal bhejta hai), nerve ending.",
+    "Reflex action: spinal cord ke through turant response - chubhne par haath hatana (reflex arc).",
+    "Manav mastaishk (brain) ke bhaag: agramastishk (cerebrum - sochna), madhyamastishk (cerebellum - santulan), medulla (saans, dil ki dhadkan).",
+    "Hormones (gaanthi se nikalne wale ras): pituitary - growth; thyroid - growth ka niyantran; insulin (pankreas) - sugar kam; adrenal - emergency; testis/ovary - prjanan.",
+    "Paudhon me coordination: tropism (phototropism - roshni ki taraf, geotropism - zameen ki taraf), auxin hormone ka kaam.",
+    "Iodine ki kami se ghagher (goitre) hota hai; insulin kam hone se diabetes."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -44,18 +516,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Tantrika tantra (nervous system) ka main hissa: neuron, brain, spinal cord aur nerves."
-  },
-  {
-   "type": "p",
-   "text": "Neuron ka sanrachna: dendrite (signal leta hai), cell body, axon (signal bhejta hai), nerve ending."
-  },
-  {
-   "type": "p",
-   "text": "Reflex action: spinal cord ke through turant response - chubhne par haath hatana (reflex arc)."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -70,22 +530,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Manav mastaishk (brain) ke bhaag: agramastishk (cerebrum - sochna), madhyamastishk (cerebellum - santulan), medulla (saans, dil ki dhadkan)."
-  },
-  {
-   "type": "p",
-   "text": "Hormones (gaanthi se nikalne wale ras): pituitary - growth; thyroid - growth ka niyantran; insulin (pankreas) - sugar kam; adrenal - emergency; testis/ovary - prjanan."
-  },
-  {
-   "type": "p",
-   "text": "Paudhon me coordination: tropism (phototropism - roshni ki taraf, geotropism - zameen ki taraf), auxin hormone ka kaam."
-  },
-  {
-   "type": "p",
-   "text": "Iodine ki kami se ghagher (goitre) hota hai; insulin kam hone se diabetes."
   },
   {
    "type": "table",
@@ -425,6 +869,61 @@
        "a": "Sugar badhega, diabetes hoga - insulin injection chahiye."
       }
      ]
+    },
+    {
+     "name": "Abhyas (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Control aur coordination ka matlab batao.",
+       "a": "Control = shuruat/rukna tay karna; coordination = kai hisson ka mila-jula kaam."
+      },
+      {
+       "q": "Nervous aur endocrine system me do antar likho.",
+       "a": "Nerve impulse bijli jaisa aur tez; hormone khoon me aur dheema par lamba asar."
+      },
+      {
+       "q": "Neuron ke hisse likho aur kaam batao.",
+       "a": "Dendrite signal leta, axon bhejta, synapse gap par rasayanik sandesh."
+      },
+      {
+       "q": "Reflex action kya hai? Ek udaharan do.",
+       "a": "Bina soche turant jawab - chubhne par haath hatana."
+      },
+      {
+       "q": "Reflex arc ke paanch hisse likho.",
+       "a": "Receptor, sensory neuron, spinal cord, motor neuron, effector."
+      },
+      {
+       "q": "Dimaag ke teen hisse likho.",
+       "a": "Cerebrum, cerebellum, medulla."
+      },
+      {
+       "q": "Insulin ka kaam kya hai?",
+       "a": "Khoon me sugar kam karna; kam hone par diabetes."
+      },
+      {
+       "q": "Growth hormone kis ganthi se nikalta hai aur kaam?",
+       "a": "Pituitary se - lambai aur shareer ki vruddhi."
+      },
+      {
+       "q": "Feedback loop ka ek udaharan likho.",
+       "a": "Sugar badhna - insulin chhodna - sugar kam hona - insulin kam."
+      },
+      {
+       "q": "Phototropism aur geotropism me farak batao.",
+       "a": "Tana roshni ki or (photo), jadein zameen ki or (geo)."
+      },
+      {
+       "q": "Auxin hormone kaam kaise karta hai?",
+       "a": "Chhaye wale hisse me zyada banta hai; koonp badhkar tana roshni ki or mudta hai."
+      },
+      {
+       "q": "Paudhon me paani ka coordination kaun karta hai?",
+       "a": "ABA (sukhe me stomata band) aur jade ki vruddhi - sab milkar paani bachate hain."
+      }
+     ],
+     "deep": true
     }
    ],
    "tag": "board-enriched"
@@ -435,5 +934,16 @@
    "title": "Yaad rakho",
    "text": "Board tip: hormone table + brain diagram - 5 mark question ka favourite."
   }
- ]
+ ],
+ "deep_points": [
+  "Tantrika tantra (nervous system) ka main hissa: neuron, brain, spinal cord aur nerves.",
+  "Neuron ka sanrachna: dendrite (signal leta hai), cell body, axon (signal bhejta hai), nerve ending.",
+  "Reflex action: spinal cord ke through turant response - chubhne par haath hatana (reflex arc).",
+  "Manav mastaishk (brain) ke bhaag: agramastishk (cerebrum - sochna), madhyamastishk (cerebellum - santulan), medulla (saans, dil ki dhadkan).",
+  "Hormones (gaanthi se nikalne wale ras): pituitary - growth; thyroid - growth ka niyantran; insulin (pankreas) - sugar kam; adrenal - emergency; testis/ovary - prjanan.",
+  "Paudhon me coordination: tropism (phototropism - roshni ki taraf, geotropism - zameen ki taraf), auxin hormone ka kaam.",
+  "Iodine ki kami se ghagher (goitre) hota hai; insulin kam hone se diabetes."
+ ],
+ "deepened": true,
+ "deep_prefix": 2
 }

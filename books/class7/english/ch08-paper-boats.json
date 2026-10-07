@@ -15,8 +15,195 @@
    "text": "Kagaz ki kashti - baarish ke paani me safar!"
   },
   {
+   "type": "h2",
+   "text": "1. Kavita ka bhav",
+   "deep": true
+  },
+  {
    "type": "p",
-   "text": "I fold a sheet and make a boat,"
+   "text": "Kavita me ek bachcha kaagaz ki kashtiyan (paper boats) banata hai aur unhe paani me chalata hai. Uska mann sapne dekhta hai ki kashti door-desh pahunch jaye. Kavita bachpan ki masoom khushi aur kalpana (imagination) ko dikhati hai - chhoti cheez bhi bade sapne le jaati hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Line ka bhav",
+    "Matlab"
+   ],
+   "rows": [
+    [
+     "Kaagaz ki kashti",
+     "chhota sapna, aasan khushi"
+    ],
+    [
+     "Har roz nayi kashti",
+     "kalpana ki tez shakti"
+    ],
+    [
+     "Kashti door jaaye",
+     "bade sapne dekhna"
+    ],
+    [
+     "Raat ko yaad",
+     "bachpan ki mithi yaadein"
+    ],
+    [
+     "Paani me behti",
+     "umeed ki dhaara"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Naye shabd",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "paper boat",
+     "kaagaz ki kashti"
+    ],
+    [
+     "float",
+     "tairna / behta rehna"
+    ],
+    [
+     "stream",
+     "chhoti nadi/ jharna"
+    ],
+    [
+     "sail",
+     "kashti chalana"
+    ],
+    [
+     "wander",
+     "bhatakna - ghoomna"
+    ],
+    [
+     "dream",
+     "sapna"
+    ],
+    [
+     "shade",
+     "chhaya"
+    ],
+    [
+     "harbour",
+     "bandargah - jahan kashti rukti hai"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Kalpana ki taakat",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Kavita ka bada vichaar hai - \"imagination\". Ek kaagaz ka tukda bhi bachche ke liye jahaaz ban jaata hai. Bade log bhi imagination se hi naye kaam karte hain: writer kahaani, engineer machine, doctor ilaaj - sab soch se shuru hota hai. Isi liye kalpana ko khatam nahi hone dena chahiye.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Kavita ke bachche ki kashti kaisi hai - aur uska sapna kya hai?",
+     ""
+    ],
+    [
+     "(1) Kashti kaagaz ki hai - halki aur rangeen.",
+     ""
+    ],
+    [
+     "(2) Wo paani ki dhaara me behti hai.",
+     ""
+    ],
+    [
+     "(3) Bachcha chahta hai ki kashti door chali jaaye.",
+     ""
+    ],
+    [
+     "(4) Kashti uske sapnon ki tarah hai - aage badhne ki umeed.",
+     ""
+    ],
+    [
+     "(5) Ant me likho: kaagaz ki kashti bachpan ka sabse aasan-khushi ka khazana hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: poem ka translation shabd-ba-shabd likhna. Pariksha me poem ka \"central idea\" aur \"feeling\" likhni hoti hai - warna jawab adhoora rehta hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: poem me \"imagery\" hoti hai - shabd aisi tasveer banate hain (kaagaz ki kashti, behta paani). Padhte waqt aankh band karke tasveer banao - asli maza wahin hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Bachcha kashti kis cheez se banata hai?   (Uttar: Kaagaz se.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Kavita ka bada vichaar kya hai?   (Uttar: Kalpana (imagination) bachpan ki sabse badi taakat hai.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Kashti ka safar",
+   "text": "Ek kaagaz ki kashti banao (ya kaagaz mukao) aur ek chhote tub/nal me chala do. Uske \"safar\" ki 6 line ki kahaani likho jaise kashti khud suna rahi ho.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "I fold a sheet and make a boat,",
+    "and send it down the street;",
+    "it sails through puddles, brave and small,",
+    "with paper flags so neat.",
+    "Come rain, come wind - it may go down,",
+    "I will fold another one.",
+    "For every stream, for every dream,",
+    "a new boat will be done."
+   ],
+   "deep": true
   },
   {
    "type": "qbox",
@@ -35,18 +222,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "and send it down the street;"
-  },
-  {
-   "type": "p",
-   "text": "it sails through puddles, brave and small,"
-  },
-  {
-   "type": "p",
-   "text": "with paper flags so neat."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -61,22 +236,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Come rain, come wind - it may go down,"
-  },
-  {
-   "type": "p",
-   "text": "I will fold another one."
-  },
-  {
-   "type": "p",
-   "text": "For every stream, for every dream,"
-  },
-  {
-   "type": "p",
-   "text": "a new boat will be done."
   },
   {
    "type": "bullets",
@@ -172,6 +331,68 @@
        "a": "Apne shabdon me likho: I fold a sheet and make a boat, and send it down the street;"
       }
      ]
+    },
+    {
+     "name": "Aage ke prashn (jawab ke saath)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Kavita ka naam kis cheez par hai?",
+       "a": "Kaagaz ki kashti par."
+      },
+      {
+       "q": "Kashti kahan behti hai?",
+       "a": "Paani ki dhaara/nadi/barsaat ke paani me."
+      },
+      {
+       "q": "Float ka matlab kya hai?",
+       "a": "Tairna - paani par rehna."
+      },
+      {
+       "q": "Bachcha kashti se kya chahta hai?",
+       "a": "Ki wo door tak jaaye - uske sapne saath le jaaye."
+      },
+      {
+       "q": "Imagination kya hai?",
+       "a": "Kalpana - mann me tasveer aur naye vichaar banana."
+      },
+      {
+       "q": "Kavita padhne se kya mehsoos hota hai?",
+       "a": "Khushi, masoomiyat aur umeed."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur grammar - bhasha ke rang",
+     "type": "extra",
+     "items": [
+      {
+       "q": "\"The boat floats\" - kaunsi kaal?",
+       "a": "Simple present."
+      },
+      {
+       "q": "\"Floating\" kaunsi form hai?",
+       "a": "Continuous/present participle."
+      },
+      {
+       "q": "Do rhyming words likho kavita jaise.",
+       "a": "Went/tent, play/day."
+      },
+      {
+       "q": "\"Shade\" aur \"shadow\" me farak?",
+       "a": "Shade - aaram ki chhaya; shadow - cheez ki parchhai."
+      },
+      {
+       "q": "Ek vaakya \"dream\" se banao.",
+       "a": "I dream of a big house."
+      },
+      {
+       "q": "Kavita me kya-sa adjective hai?",
+       "a": "Little, paper, sweet (jaise poet ne likha)."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -181,5 +402,17 @@
    "title": "Yaad rakho",
    "text": "Har girne ke baad nayi kashti banao - har sapne ke liye."
   }
- ]
+ ],
+ "deep_points": [
+  "I fold a sheet and make a boat,",
+  "and send it down the street;",
+  "it sails through puddles, brave and small,",
+  "with paper flags so neat.",
+  "Come rain, come wind - it may go down,",
+  "I will fold another one.",
+  "For every stream, for every dream,",
+  "a new boat will be done."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

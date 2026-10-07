@@ -31,8 +31,218 @@
    "text": "Aadha, chauthai, teen-chauthai - bhinn ki duniya!"
   },
   {
+   "type": "h2",
+   "text": "1. Bhinn (fraction) kya hai?",
+   "deep": true
+  },
+  {
    "type": "p",
-   "text": "Bhinn (fraction) ek poore ka hissa batati hai: 3/4 ka matlab 4 barabar hisson me se 3 hisse."
+   "text": "Bhinn poori cheez ka ek ya zyada barabar hissa dikhaata hai. Ek roti ko 4 barabar hisson me kaato aur ek hissa lo - tumne 1/4 hissa liya. Bhinn me upar wali sankhya ansh (numerator) hoti hai aur neeche wali har (denominator); ansh batata hai kitne hisse liye aur har batata hai poora kitne hisson me bataa.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Bhinn ka matlab bhaag (division) bhi hota hai: 3/4 = 3 / 4. Isliye 3 pizza ko 4 bachchon me barabar baantna ho to har ek ko 3/4 pizza milega.",
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Bhinn ke prakar",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Prakar",
+    "Pehchaan",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Uchit (proper)",
+     "ansh har se chhota",
+     "3/5, 7/9"
+    ],
+    [
+     "Auchit (improper)",
+     "ansh har ke barabar ya bada",
+     "7/5, 9/4"
+    ],
+    [
+     "Mishrit (mixed)",
+     "poora number + uchit bhinn",
+     "1 2/5, 3 1/4"
+    ],
+    [
+     "Tulya (equivalent)",
+     "alag likhe, barabar matlab",
+     "1/2 = 2/4 = 4/8"
+    ],
+    [
+     "Sam-anupat",
+     "alag-alag par ek hi hissa",
+     "2/3 aur 4/6"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Tulya bhinn banane ke liye ansh aur har dono ko ek hi sankhya se guna (ya bhaag) karte hain: 1/2 = (1x3)/(2x3) = 3/6. Isi tarah kisi bhinn ko sabse saral roop me laane ke liye dono ko unke M.S.G. (HCF) se bhaag dete hain: 12/18 = 12/6 / 18/6 = 2/3.",
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Bhinn ki tulna",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Same har (denominator) wali bhinno me jiska ansh bada, wo badi: 3/7 < 5/7. Same ansh wali bhinno me chhota har badi bhinn deta hai: 1/3 > 1/5 (kyunki 3 hisson ki ek jagah 5 hisson ka ek hissa chhota hota hai).",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Alag har wali bhinno ki tulna ke liye dono ko same har me lao (LCM se): 2/3 aur 3/4 - LCM 12, 2/3 = 8/12 aur 3/4 = 9/12; isliye 3/4 badi hai. Ek aur tarika: tirchha guna (cross multiply) - 2 x 4 = 8 aur 3 x 3 = 9; jis taraf bada guna-phal aaye, wo bhinn badi.",
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "4. Bhinn ka jod aur ghatav",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Same har ho to sirf ansh jodte/ghatate hain aur har wahi rehta hai: 2/7 + 3/7 = 5/7. Alag har ho to pehle LCM se same har banao, phir jod: 1/2 + 1/3 -> LCM 6 -> 3/6 + 2/6 = 5/6. Mishrit bhinn ko pehle auchit bhinn me badal lo: 1 1/2 + 1/2 = 3/2 + 1/2 = 4/2 = 2.",
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "5. Bhinn ka hissa nikalna",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Kisi sankhya ka bhinn nikalne ke liye pehle usse har se bhaag do, phir ansh se guna karo: 60 ka 2/3 = (60 / 3) x 2 = 20 x 2 = 40. Ya seedha 60 x 2 / 3 = 40. Ye tarika dukaan ke discount, samay aur recipes - sab jagah kaam aata hai.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "2/3 + 1/4 nikalo aur sabse saral roop me likho.",
+     ""
+    ],
+    [
+     "(1) Har 3 aur 4 ka LCM = 12.",
+     ""
+    ],
+    [
+     "(2) 2/3 = (2x4)/(3x4) = 8/12.",
+     ""
+    ],
+    [
+     "(3) 1/4 = (1x3)/(4x3) = 3/12.",
+     ""
+    ],
+    [
+     "(4) Jod: 8/12 + 3/12 = 11/12.",
+     ""
+    ],
+    [
+     "(5) 11 abhajya hai aur 12 ka guna-khand nahi, isliye yahi saral roop hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Sankhyatmak prashn",
+   "lines": [
+    [
+     "Ek class me 45 bachche hain. 2/5 bachche cricket khelte hain. Kitne bachche cricket khelte hain aur kitne nahi?",
+     ""
+    ],
+    [
+     "(1) Cricket = 45 x 2/5 = (45/5) x 2 = 9 x 2 = 18 bachche.",
+     ""
+    ],
+    [
+     "(2) Baaki = 45 - 18 = 27 bachche.",
+     ""
+    ],
+    [
+     "(3) Check bhi kar lo: 27/45 = 3/5 aur 1 - 2/5 = 3/5 - sahi hai.",
+     ""
+    ],
+    [
+     "(4) Isliye 27 bachche cricket nahi khelte.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Chaar sabse aam galtiyaan: (1) ansh aur har seedha jod dena - 1/2 + 1/3 ko 2/5 likhna galat hai; (2) denominator bhool kar sirf ansh jod dena; (3) bhinn ki tulna me sirf ansh dekhna (3/5 aur 3/4 barabar nahi); (4) mishrit bhinn ko change kiye bina jodna."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Bhinn <-> mishrit bhinn: 7/4 = 1 3/4 (7 me 4 ek baar chala, shesh 3, isliye 1 poora aur 3/4). Ulta: 2 1/3 = (2x3 + 1)/3 = 7/3."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "1/2 aur 2/5 me kaun badi hai?   (Uttar: 1/2 = 5/10 aur 2/5 = 4/10, isliye 1/2 badi hai.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "80 ka 3/4 kitna hoga?   (Uttar: (80/4) x 3 = 20 x 3 = 60.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Roti ka hisaab",
+   "text": "Ek roti ya ek chocolate lo. Use 4 barabar hisson me kaato aur 1 hissa kha lo. Ab likho: kitna hissa bacha? Usi ko 8 hisson me kaat kar dekho ki 2 hisse (2/8) wahi 1/4 hai. Apne parivar ke saath 3 rotiyan 4 logon me barabar baanto - har ek ko kitna milega?",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Bhinn (fraction) ek poore ka hissa batati hai: 3/4 ka matlab 4 barabar hisson me se 3 hisse.",
+    "Ansh (numerator) upar likha jaata hai, har (denominator) neeche.",
+    "Bhinn ke prakar: uchit bhinn (proper), visham bhinn (improper), mishrit bhinn (mixed) aur tulya bhinn (equivalent).",
+    "Tulya bhinn: 1/2 = 2/4 = 3/6 = 4/8. Inka maan barabar hota hai."
+   ],
+   "deep": true
   },
   {
    "type": "qbox",
@@ -45,18 +255,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Ansh (numerator) upar likha jaata hai, har (denominator) neeche."
-  },
-  {
-   "type": "p",
-   "text": "Bhinn ke prakar: uchit bhinn (proper), visham bhinn (improper), mishrit bhinn (mixed) aur tulya bhinn (equivalent)."
-  },
-  {
-   "type": "p",
-   "text": "Tulya bhinn: 1/2 = 2/4 = 3/6 = 4/8. Inka maan barabar hota hai."
   },
   {
    "type": "table",
@@ -178,6 +376,68 @@
        "a": "5/8 khaya, 3/8 bacha."
       }
      ]
+    },
+    {
+     "name": "Aage ke prashn (jawab ke saath)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "3/4 ka matlab ek vaakya me likho.",
+       "a": "Poori cheez ke 4 barabar hisson me se 3 hisse."
+      },
+      {
+       "q": "12/18 ka saral roop kya hai?",
+       "a": "2/3 (dono ko 6 se bhaag diya)."
+      },
+      {
+       "q": "Same har wali bhinno me badi kaun hoti hai?",
+       "a": "Jiska ansh bada ho - jaise 5/9 > 2/9."
+      },
+      {
+       "q": "1/3 + 1/6 nikalo.",
+       "a": "1/3 = 2/6, isliye 2/6 + 1/6 = 3/6 = 1/2."
+      },
+      {
+       "q": "150 ka 2/5 kitna hoga?",
+       "a": "150 x 2/5 = 60."
+      },
+      {
+       "q": "7/3 ko mishrit bhinn me badlo.",
+       "a": "2 1/3 (7 me 3 do baar chala, shesh 1)."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas: bhinn ka riyaaz",
+     "type": "extra",
+     "items": [
+      {
+       "q": "5/6 - 1/3 nikalo.",
+       "a": "1/3 = 2/6; 5/6 - 2/6 = 3/6 = 1/2."
+      },
+      {
+       "q": "Kya 4/6 aur 2/3 barabar hain?",
+       "a": "Haan - 4/6 ko 2 se bhaag do to 2/3 milta hai."
+      },
+      {
+       "q": "3/5 aur 5/8 me kaun badi hai?",
+       "a": "3/5 = 24/40 aur 5/8 = 25/40; isliye 5/8 badi hai."
+      },
+      {
+       "q": "1 2/5 ko auchit bhinn me badlo.",
+       "a": "(1 x 5 + 2)/5 = 7/5."
+      },
+      {
+       "q": "Ek ghante ka 1/4 kitne minute hota hai?",
+       "a": "60/4 = 15 minute."
+      },
+      {
+       "q": "Aadhi raat ka 1/3 hissa gaya - kitna bacha?",
+       "a": "1 - 1/3 = 2/3 hissa bacha."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -187,5 +447,13 @@
    "title": "Yaad rakho",
    "text": "Same har ho to bada ansh = bada bhinn; same ansh ho to chhota har = bada bhinn."
   }
- ]
+ ],
+ "deep_points": [
+  "Bhinn (fraction) ek poore ka hissa batati hai: 3/4 ka matlab 4 barabar hisson me se 3 hisse.",
+  "Ansh (numerator) upar likha jaata hai, har (denominator) neeche.",
+  "Bhinn ke prakar: uchit bhinn (proper), visham bhinn (improper), mishrit bhinn (mixed) aur tulya bhinn (equivalent).",
+  "Tulya bhinn: 1/2 = 2/4 = 3/6 = 4/8. Inka maan barabar hota hai."
+ ],
+ "deepened": true,
+ "deep_prefix": 2
 }

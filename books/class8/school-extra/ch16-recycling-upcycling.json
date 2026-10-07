@@ -15,24 +15,222 @@
    "text": "Craft: Recycling and Upcycling (Art Education) - padho, samjho, karo."
   },
   {
-   "type": "p",
-   "text": "Recycling - kachre ko naye roop me badalna."
+   "type": "h2",
+   "text": "1. Kachre ki samasya aur 4R",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Upcycling - purani cheez ko behtar banao."
+   "text": "Har ghar roz kachra banata hai - sabzi ke chhilke, kagaz, plastic ki botal, purane kapde, purani battery. Kabhi sara kachra ek hi dabbe me daal kar bahar phenk dete hain. Yeh kachra nadi me jaata hai, mitti kharab karta hai aur jalan se zehrilee gas banti hai. Sabse pehla ilaaj kachra karna kam karna hai - usko chaar R kehte hain: Reduce, Reuse, Recycle aur Rot. Yaad rakho - Reduce sabse upar hai, kyunki jo cheez hi nahi banegi woh kachra bhi nahi banegi.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "R",
+    "Matlab",
+    "Gharelu udaharan"
+   ],
+   "rows": [
+    [
+     "Reduce",
+     "Zaroorat se zyada na lo",
+     "Kapde ka thaile se shopping, polybag ko na"
+    ],
+    [
+     "Reuse",
+     "Doobara use karo",
+     "Botal, saman ka dibba, likhne ke liye kagaz ke pichhle hisse"
+    ],
+    [
+     "Recycle",
+     "Naya roop do",
+     "Kagaz, dhatu, kanch, plastic ke naye saman"
+    ],
+    [
+     "Rot",
+     "Geela kachra khaad banao",
+     "Sabzi ke chhilke se compost"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Recycling kaise hoti hai",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Plastic bottle se self-watering pot."
+   "text": "Recycling ka pehla kadam hai kachra alag-alag karna - geela (green dabba), sookha (blue dabba) aur khatarnaak kachra jaise battery, bulb, paint aur dawa (alag dabba). Kagaz 5-7 baar tak recycle ho sakta hai, kanch aur dhatu baar-baar, aur plastic kam - kyunki har baar quality girti hai. Plastic par bana number padho - 1 PET (paani ki botal) aur 2 HDPE, yeh aasani se recycle hote hain; 3 PVC se bacho. Geela kachra ghar me hi khaad (compost) ban sakta hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kachra",
+    "Mitti me ghulne me lagne wala andazan"
+   ],
+   "rows": [
+    [
+     "Sabzi ka chhilka, kagaz",
+     "2-4 hafte"
+    ],
+    [
+     "Kapde (sabut), lakdi",
+     "Kuchh mahine se saal"
+    ],
+    [
+     "Tin ke dibbe",
+     "50 saal tak"
+    ],
+    [
+     "Plastic ki botal aur bag",
+     "450 saal se bhi zyada"
+    ],
+    [
+     "Kanch aur thermocol",
+     "Sadapi - lagbhag kabhi nahi"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Upcycling - purani cheez, naya behtar roop",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Purane T-shirt se thaila (bag)."
+   "text": "Upcycling me hum purani cheez ko naya aur behtar roop dete hain - kachra ghatta hai aur cheez ki keemat badhti hai. Udaharan: paani ki botal se self-watering pot, purani T-shirt se bharosemand thaila, tin ke dibbe se pen-stand, purane tire se jhuula, aur tutey bartan se rangoli-sa paudha. Craft ka asli aanand yahi hai - kam saman se kaam ki cheez banane me. Ghar me ek \"craft kit\" rakho: kainchi, glue, dhaaga, rang, chhoti botalen aur purane kapde.",
+   "deep": true
   },
   {
-   "type": "p",
-   "text": "Kachra kam karna hi sabse bada kadam."
+   "type": "table",
+   "head": [
+    "Purani cheez",
+    "Naya roop",
+    "Faayda"
+   ],
+   "rows": [
+    [
+     "Plastic botal",
+     "Self-watering pot",
+     "Paani kam, paudha hara"
+    ],
+    [
+     "Purani T-shirt",
+     "Thaila (bag)",
+     "Polybag ka kachra kam"
+    ],
+    [
+     "Tin ka dibba",
+     "Pen-stand ya money-box",
+     "Bachcha khud banata hai"
+    ],
+    [
+     "Purana tire",
+     "Jhuula ya garden pot",
+     "Kachra se khel ka saadhan"
+    ],
+    [
+     "Akhbar",
+     "Origami, envelope, wrapping",
+     "Kagaz bachta hai"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Purani plastic botal se self-watering pot banane ke paanch kadam likho.",
+     ""
+    ],
+    [
+     "(1) Botal ko beech se kaato aur dhaaga se dono kinare saaf karo (taki haath na kate);",
+     ""
+    ],
+    [
+     "(2) dhakkan me chhota sa hole karo aur dhaage ka tukda daal do;",
+     ""
+    ],
+    [
+     "(3) botal ka ooper wala hissa upar raho aur niche wale hisse me paani bharo;",
+     ""
+    ],
+    [
+     "(4) ooper ke hisse me mitti daal kar paudha lagao - dhaaga paani khinch kar mitti tak pahunchayega;",
+     ""
+    ],
+    [
+     "(5) ek hafte tak paani ka level dekho aur mitti sookhi ho to paani badhao. Baas - kachra gaya, paudha aa gaya.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: \"recycle hota hai, isliye kuchh bhi use karte raho\" sochna. Recycling me bhi bijli-paani lagta hai aur plastic har baar kamzor hota hai. Pehle Reduce, phir Reuse, tab Recycle - isi kram se kachra sach me kam hota hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: khatarnaak kachra (battery, tube-light, dawa, paint) kabhi geela-sookha kachre me nahi daalna; e-waste ka alag sangrah hota hai. Geela kachra mitti me daba kar 4-6 hafte me kaala compost ban jaata hai - usme se badbu nahi aani chahiye, warna paani zyada hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "4R ka sabse pehla aur sabse zaroori R kaunsa hai?   (Uttar: Reduce - pehle zaroorat hi kam karo.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Plastic ki botal mitti me kitne saal rehti hai?   (Uttar: 450 saal se bhi zyada - isliye use har baar soch kar lo.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Mera upcycle project",
+   "text": "Ghar ki ek purani cheez chuno (botal, kapda, dibba, akhbar) aur usse kaam ki nayi cheez banao. Ek hafte tak roz 15 minute kaam karo, phir class me batao - kya banaya, kitna saman laga, aur kya faayda hua.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Recycling - kachre ko naye roop me badalna.",
+    "Upcycling - purani cheez ko behtar banao.",
+    "Plastic bottle se self-watering pot.",
+    "Purane T-shirt se thaila (bag).",
+    "Kachra kam karna hi sabse bada kadam."
+   ],
+   "deep": true
   },
   {
    "type": "table",
@@ -152,6 +350,37 @@
        "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
       }
      ]
+    },
+    {
+     "name": "Abhyas (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Kachra alag karne ke teen dabbe kaunse?",
+       "a": "Geela (green), sookha (blue), khatarnaak (alag)."
+      },
+      {
+       "q": "Compost kya hai?",
+       "a": "Geela kachra gal kar bana kaala khaad."
+      },
+      {
+       "q": "Upcycling aur recycling me antar?",
+       "a": "Upcycling me cheez ki keemat badhti hai; recycling me cheez tod kar naya saman banta hai."
+      },
+      {
+       "q": "Plastic par 1 aur 2 ka matlab?",
+       "a": "PET aur HDPE - aasani se recycle hone wale plastic."
+      },
+      {
+       "q": "E-waste ke do udaharan?",
+       "a": "Purana mobile, battery ya charger."
+      },
+      {
+       "q": "Kachra kam karne ka sabse aasan upaay?",
+       "a": "Thaile aur doobara use hone wali cheezein apnana."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -161,5 +390,14 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
   }
- ]
+ ],
+ "deep_points": [
+  "Recycling - kachre ko naye roop me badalna.",
+  "Upcycling - purani cheez ko behtar banao.",
+  "Plastic bottle se self-watering pot.",
+  "Purane T-shirt se thaila (bag).",
+  "Kachra kam karna hi sabse bada kadam."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

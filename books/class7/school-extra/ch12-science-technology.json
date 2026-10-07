@@ -15,24 +15,199 @@
    "text": "Science and Technology in Daily Life (GK) - padho, samjho, karo."
   },
   {
-   "type": "p",
-   "text": "Bijli, fridge, mixer, mobile - sab vigyan ke kamaal."
+   "type": "h2",
+   "text": "1. Vigyan aur praudyogiki me antar",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Satellite se mausam aur GPS."
+   "text": "Vigyan (science) prakriti ko samajhne ka tarika hai - \"yeh kaise hota hai?\" Praudyogiki (technology) us gyaan ko kaam me lagane ka tarika hai - \"iska fayda kaise le?\" Jaise vigyan batata hai ki bijli aur chumbak ka rishta kya hai, aur technology usi se pankha, bulb aur motor banati hai. Ghar, school, aspatal, kheti, transport - har jagah in dono ka jod dikhta hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kshetra",
+    "Vigyan ka gyaan",
+    "Technology ka saadhan"
+   ],
+   "rows": [
+    [
+     "Ghar",
+     "Bijli, tap, dhaatu",
+     "Bulb, pankha, fridge, mixer"
+    ],
+    [
+     "Kheti",
+     "Mausam, mitti, beej",
+     "Tractor, drip, HYV beej"
+    ],
+    [
+     "Swasthya",
+     "Sharir, rog, dawa",
+     "X-ray, vaccine, thermometer"
+    ],
+    [
+     "Sanchar",
+     "Tarang, signal",
+     "Mobile, TV, internet"
+    ],
+    [
+     "Transport",
+     "Bal, gati, engine",
+     "Cycle, rail, hawai jahaz"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Rozana ke aavishkar aur unke peeche ka vigyan",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Chikitsa (medical) me X-ray, ultrasound, vaccine."
+   "text": "Rozana ki kuchh cheezein aur unka vigyan: thermometer me pAra (mercury) failta-sikudta hai - tap naapne ke liye. Bijli ke bulb me taar garam hokar roshni deta hai. Pressure cooker me bhaap ke dabav se khana jaldi pakta hai. Fridge me gas ban kar thanda karta hai (thanda karke khana kharab nahi hota). Ganga-Sagar ka \"solar cell\" dhoop ko bijli me badalta hai. Yeh sab vigyan ke niyam par chalta hai - sirf jaadu nahi.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Saadhan",
+    "Vigyan ka niyam"
+   ],
+   "rows": [
+    [
+     "Thermometer",
+     "Garam hone par pAra failta hai"
+    ],
+    [
+     "Bulb",
+     "Bijli se taar garam - roshni"
+    ],
+    [
+     "Pressure cooker",
+     "Bhaap ka dabav - paak jaldi"
+    ],
+    [
+     "Fridge",
+     "Gas failte hi thanda karta hai"
+    ],
+    [
+     "Solar panel",
+     "Dhoop se bijli - photo-voltaic"
+    ],
+    [
+     "Cycle brake",
+     "Ragad (friction) se rokta hai"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Vigyan ke faayde aur savdhaniyan",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Kheti me HYV beej aur kisan drone."
+   "text": "Vigyan ne jeevan aasan kiya - dawa ne chechak-polio jaise rog kam kiye, anaaj badha, safar tez hua, sanchar turant hua. Par har cheez ke do pehlu hote hain: plastic ne kachra badhaya, mobile ne nazar-neend bigaadi, karkhane hawa-paani ganda karte hain. Isliye samajhdari se use karna zaroori hai - 3R, safai, seemit screen time aur pradushan kam karna. Vigyan ka sahi istemal hi sabse bada vigyan hai.",
+   "deep": true
   },
   {
-   "type": "p",
-   "text": "Taknik ka sahi upyog - naitikta (ethics)."
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Rozana ke jeevan me vigyan ke paanch upyog likho aur har ek me kaam wala niyam batao.",
+     ""
+    ],
+    [
+     "(1) Bijli ka bulb - taar garam hokar roshni deta hai.",
+     ""
+    ],
+    [
+     "(2) Pressure cooker - bhaap ka dabav khana jaldi pakata hai.",
+     ""
+    ],
+    [
+     "(3) Fridge - gas ka failav thanda karta hai, khana kharab nahi hota.",
+     ""
+    ],
+    [
+     "(4) Mobile/internet - radio tarangon se baat-cheet.",
+     ""
+    ],
+    [
+     "(5) Solar panel - dhoop se bijli.",
+     ""
+    ],
+    [
+     "(6) Aakhir me likho: har saadhan me vigyan ka niyam kaam kar raha hai - jaadu nahi.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: technology ko vigyan se alag bilkul samajhna. Technology vigyan ke gyaan se hi banti hai - jaise engine ke peeche gati-bala ke niyam. Dono ko jodkar likho."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: \"Bharat Ratna\" wale vaigyanik - CV Raman (Raman Effect), Homi Bhabha (pramanik urja), Vikram Sarabhai (space). ISRO ne Chandrayaan-3 (2023) se Chandra ke dakshin dhuw par safal landing ki - ye duniya ka pehla desh hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Vigyan aur praudyogiki me antar likho.   (Uttar: Vigyan samajhta hai \"kaise hota hai\"; praudyogiki use karti hai \"fayda kaise le\".)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Solar panel kis se bijli banata hai?   (Uttar: Dhoop (solar urja) se - photo-voltaic effect.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Ghar ke saadhan",
+   "text": "Ghar me paanch vigyan wale saadhan chuno (mixer, bulb, cooker...) aur har ek ke saamne likho: woh kaunsa kaam aasan karta hai aur kaunsa niyam kaam karta hai.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Bijli, fridge, mixer, mobile - sab vigyan ke kamaal.",
+    "Satellite se mausam aur GPS.",
+    "Chikitsa (medical) me X-ray, ultrasound, vaccine.",
+    "Kheti me HYV beej aur kisan drone.",
+    "Taknik ka sahi upyog - naitikta (ethics)."
+   ],
+   "deep": true
   },
   {
    "type": "table",
@@ -152,6 +327,68 @@
        "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
       }
      ]
+    },
+    {
+     "name": "Exercise (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Thermometer kis niyam par chalta hai?",
+       "a": "Garam hone par pAra failta hai - isliye tap naap sakte hain."
+      },
+      {
+       "q": "Pressure cooker me khana jaldi kyun pakta hai?",
+       "a": "Bhaap ke dabav se paani ka ubaal-bindu badhta hai - jaldi pakta hai."
+      },
+      {
+       "q": "Fridge khana kharab hone se kaise bachata hai?",
+       "a": "Thanda karke (bacteria dheeme chalte hain) - khana lambe samay tak theek."
+      },
+      {
+       "q": "Cycle ka brake kaam kaise karta hai?",
+       "a": "Ragad (friction) se pahiya rokta hai."
+      },
+      {
+       "q": "Vigyan se jeevan me ek bada faayda likho.",
+       "a": "Dawa-vaccine se rog kam; anaaj badha - khana aur swasthya."
+      },
+      {
+       "q": "Technology ka ek nuksan likho.",
+       "a": "Pradushan - plastic kachra, hawa-paani ganda."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Mobile me kaunsi tarangein kaam karti hain?",
+       "a": "Radio tarangein (electromagnetic)."
+      },
+      {
+       "q": "ISRO ka ek mission ka naam likho.",
+       "a": "Chandrayaan (chand par), Mangalyaan (Mangal par)."
+      },
+      {
+       "q": "Bijli ka ek surakshit upyog likho.",
+       "a": "Switch se band karna, geele haath se plug na chhuna."
+      },
+      {
+       "q": "X-ray ka kya kaam?",
+       "a": "Hadii-phupphus ke andar ki tasveer - ilaaj me madad."
+      },
+      {
+       "q": "Vaccine kya karti hai?",
+       "a": "Sharir me rog se ladne ki shakti banati hai."
+      },
+      {
+       "q": "Ek line: vigyan ka sahi istemal kaisy?",
+       "a": "Sahi jagah, sahi matra aur sabki bhalai ke liye."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -161,5 +398,14 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
   }
- ]
+ ],
+ "deep_points": [
+  "Bijli, fridge, mixer, mobile - sab vigyan ke kamaal.",
+  "Satellite se mausam aur GPS.",
+  "Chikitsa (medical) me X-ray, ultrasound, vaccine.",
+  "Kheti me HYV beej aur kisan drone.",
+  "Taknik ka sahi upyog - naitikta (ethics)."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

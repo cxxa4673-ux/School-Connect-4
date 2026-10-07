@@ -15,6 +15,159 @@
    "text": "Garmi ka safar - conduction, convection aur radiation!"
   },
   {
+   "type": "h2",
+   "text": "1. Ushma kaise chalti hai - teen tarike",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Garmi (ushma) hamesha garam cheez se thandi cheez ki taraf jaati hai - ulta nahi. Ushma ke chalne ke teen tarike hain: chaalan (conduction), vaahan (convection) aur vikiran (radiation).",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Tarika",
+    "Kaise",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Chaalan",
+     "sabse garam hissa aage - padarth ke andar",
+     "chamach garm, loha ki kadhai"
+    ],
+    [
+     "Vaahan",
+     "drav ya gas ka chalna",
+     "paani ubaalna, pankha, barf par AC"
+    ],
+    [
+     "Vikiran",
+     "bina madhyam, seedha roshni jaisa",
+     "suraj ki garmi zameen tak"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Chaalan aur vaahan ko samjho",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Chaalan me garmi padarth ke andar ek katman se doosri tak pahunchti hai - jaise loha ki kadhai me garmi neeche se upar. Metals chaalan me tez hote hain, isliye bartan dhaatu ke hote hain. Adhaatu (lakdi, plastic) chaalan me kharab hote hain - isliye unke haath (handle) lagte hain.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Vaahan me drav/gas ke garam hisse halke hokar upar jaate hain aur thande bhaag neeche - aisa ghera ban jaata hai. Isi liye paani neeche se garam karte hain, aur kamre me AC oopar, heater neeche lagta hai.",
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Vikiran aur ushma ke kuch gun",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Suraj ki garmi hum tak bina kisi madhyam ke pahunchti hai (aakash me kuch nahi) - ise vikiran kehte hain. Kaala rang garmi soakh leta hai, safed rang chhodta (reflect) hai - isliye garmi me safed kapde achhe lagte hain. Garam cheez failti hai aur thandi sikudti hai - isi liye garm paani bottle me oopar jagah chhodte hain.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Thandi raat me do kapde pehenna, ek se zyada garm kyun deta hai?",
+     ""
+    ],
+    [
+     "(1) Pehla kapda shareer ki garmi ko bahar jaane se roktA hai.",
+     ""
+    ],
+    [
+     "(2) Do kapdon ke beech hawa ki patli parat ban jaati hai.",
+     ""
+    ],
+    [
+     "(3) Hawa garmi ka kharab conductor hai - wo garmi ko bahar nahi jaane deta.",
+     ""
+    ],
+    [
+     "(4) Isliye garmi andar atak jaati hai aur tum garm rehte ho.",
+     ""
+    ],
+    [
+     "(5) Yahi kaaran hai ki chidiyon ka par (feathers) aur jaanvaron ka fur garmi rokte hain.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: ye samajhna ki \"thand\" andar aati hai. Asal me garmi bahar jaati hai - thandl \"kuch nahi\" hai, garmi ka kam hona hai. Kapde garmi nahi banate, wo sirf garmi rokte hain."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: thermometer se taapman naapte hain - Celsius me. Paani 0 degree par jamta hai aur 100 degree par ubalta hai. Human body ka normal temperature lgbhag 37 degree C hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Ushma ke teen tarike likho.   (Uttar: Chaalan (conduction), vaahan (convection), vikiran (radiation).)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Garmi me safed kapde kyun?   (Uttar: Safed rang garmi ko reflect karta hai - isliye thanda lagta hai.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Ushma ki jaanch",
+   "text": "Do chamach lo - ek loha, ek plastic. Dono ko garam paani me 2 minute rakho. Phir chhu kar dekho (savdhani se) konsa garm lagta hai aur kyun. Ant me likho: ye chaalan ka udaharan kaise hai.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Garam hota hamesha thande ki taraf jaata hai - ye vaigyanik niyam hai.",
+    "Chaalakta (conduction): thos padarth me ushma ka safar - chamach garam hona.",
+    "Sanvekshan (convection): drav/gas me garam hissa upar jaata hai, thanda neeche - paani ubalna, hawa ka chalna.",
+    "Vikiran (radiation): bina madhyam ke ushma ka safar - sooraj ki garmi dharti tak pahunchti hai.",
+    "Safed/chamakdar kapde garmi ko palat dete hain (garmi me aaram), kaale kapde sookh lete hain.",
+    "Thermos flask garmi ko rokne ke liye teen tarike rokta hai - khaali deewarein, chamakdar coating aur dhakkan."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -35,14 +188,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Garam hota hamesha thande ki taraf jaata hai - ye vaigyanik niyam hai."
-  },
-  {
-   "type": "p",
-   "text": "Chaalakta (conduction): thos padarth me ushma ka safar - chamach garam hona."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -57,22 +202,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Sanvekshan (convection): drav/gas me garam hissa upar jaata hai, thanda neeche - paani ubalna, hawa ka chalna."
-  },
-  {
-   "type": "p",
-   "text": "Vikiran (radiation): bina madhyam ke ushma ka safar - sooraj ki garmi dharti tak pahunchti hai."
-  },
-  {
-   "type": "p",
-   "text": "Safed/chamakdar kapde garmi ko palat dete hain (garmi me aaram), kaale kapde sookh lete hain."
-  },
-  {
-   "type": "p",
-   "text": "Thermos flask garmi ko rokne ke liye teen tarike rokta hai - khaali deewarein, chamakdar coating aur dhakkan."
   },
   {
    "type": "table",
@@ -189,6 +318,68 @@
        "a": "Khaali deewarein, chamakdar coating, dhakkan."
       }
      ]
+    },
+    {
+     "name": "Aage ke prashn (jawab ke saath)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Conduction kya hai?",
+       "a": "Garmi ka padarth ke andar ek katman se doosri tak pahunchna."
+      },
+      {
+       "q": "Convection kya hai?",
+       "a": "Garmi ka drav/gas ke chalne se pahunchna - garam upar, thanda neeche."
+      },
+      {
+       "q": "Radiation kya hai?",
+       "a": "Bina madhyam garmi ka seedha pahunchna - jaise suraj ki garmi."
+      },
+      {
+       "q": "Bartan me lakdi ka haath kyun lagta hai?",
+       "a": "Kyunki lakdi chaalan me kharab hai - garmi haath tak nahi pahunchti."
+      },
+      {
+       "q": "AC ko oopar kyun lagate hain?",
+       "a": "Thandi hawa bhaari hokar neeche aati hai - poore kamre ko thanda karti hai."
+      },
+      {
+       "q": "Kaale rang ke kapde garmi me kyun nahi?",
+       "a": "Kaala rang garmi soakh leta hai - shareer garam lagta hai."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas: roz ke udaharan",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Garmi me ghar ki chhat safed kyun rangte hain?",
+       "a": "Safed rang suraj ki garmi reflect karta hai - andar thanda rehta hai."
+      },
+      {
+       "q": "Chai ka cup chidiya ke par jaisa lagta hai kyun nahi?",
+       "a": "Cup garmi conductor nahi rokta - chidiya ke par hawa ko rokte hain."
+      },
+      {
+       "q": "Thermos flask kya kaam karta hai?",
+       "a": "Garmi/thand dono ko der tak banaye rakhta hai - teeno tarikon ko rokta hai."
+      },
+      {
+       "q": "Ek line likho: ushma ke bina duniya?",
+       "a": "Sab kuch thanda aur be-zinda - zindagi ke liye ushma zaroori hai."
+      },
+      {
+       "q": "Bhapki (pressure cooker) me khaana jaldi kyun pakta hai?",
+       "a": "Bhaap ka dabav taapman badha deta hai."
+      },
+      {
+       "q": "Barf ka gola uupar kyun tairta hai?",
+       "a": "Barf paani se halki hoti hai."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -198,5 +389,15 @@
    "title": "Yaad rakho",
    "text": "Ushma hamesha garam se thande ki taraf - ye niyam yaad rakho."
   }
- ]
+ ],
+ "deep_points": [
+  "Garam hota hamesha thande ki taraf jaata hai - ye vaigyanik niyam hai.",
+  "Chaalakta (conduction): thos padarth me ushma ka safar - chamach garam hona.",
+  "Sanvekshan (convection): drav/gas me garam hissa upar jaata hai, thanda neeche - paani ubalna, hawa ka chalna.",
+  "Vikiran (radiation): bina madhyam ke ushma ka safar - sooraj ki garmi dharti tak pahunchti hai.",
+  "Safed/chamakdar kapde garmi ko palat dete hain (garmi me aaram), kaale kapde sookh lete hain.",
+  "Thermos flask garmi ko rokne ke liye teen tarike rokta hai - khaali deewarein, chamakdar coating aur dhakkan."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

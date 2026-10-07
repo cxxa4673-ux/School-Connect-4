@@ -15,8 +15,274 @@
    "text": "Jeevit aur nirjeev - kaise pehchanein?"
   },
   {
+   "type": "h2",
+   "text": "1. Saajiv (living) aur nirjeev (non-living) me farak",
+   "deep": true
+  },
+  {
    "type": "p",
-   "text": "Jeevit (living) cheezein badhti hain, khaati hain, saans leti hain, hil-ti hain aur santaan banati hain."
+   "text": "Ek pathar aur ek chinti - dono dikhte hain, par dono ek jaise nahi hain. Saajiv jeevon me kuch khaas gun hote hain: wo badhte hain, saans lete hain, khana lete hain, gati karte hain, mahsoos karte hain, kachra bahar nikaalte hain aur naye jeev paida karte hain. Nirjeev cheezon me ye sab nahi hota.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "In gunon ko hum \"jeevan ki kriyayein\" (life processes) kehte hain: poshan (nutrition), shwasan (respiration), gati (movement), utsarg (excretion), samvedansheelta (sensitivity) aur janan (reproduction). Ek akela gun khali kaafi nahi hota - gaadi chalti hai par wo saajiv nahi; mobile bajta hai par wo saajiv nahi. Saare gun ek saath hone chahiye.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Jeevan ki kriya",
+    "Kya hota hai",
+    "Paudha",
+    "Jaanwar"
+   ],
+   "rows": [
+    [
+     "Poshan",
+     "Khana banana ya lena",
+     "Sooraj ki roshni se banate hain",
+     "Khana khaate hain"
+    ],
+    [
+     "Shwasan",
+     "Urja ke liye saans",
+     "Patton ke chhidra (stomata)",
+     "Phephde, gills ya twacha"
+    ],
+    [
+     "Gati",
+     "Jagah ya hissa hilna",
+     "Sooraj ki taraf mudna",
+     "Chalna-daudna, tairna"
+    ],
+    [
+     "Utsarg",
+     "Kachra bahar nikalna",
+     "Patte jhadna, latex",
+     "Peshaab, paseena"
+    ],
+    [
+     "Samvedansheelta",
+     "Chhoti par badlav dekhna",
+     "Chhui-mui ka murna",
+     "Aankh-kaan-naak se"
+    ],
+    [
+     "Janan",
+     "Naye jeev banana",
+     "Beej, kale, spores",
+     "Aande, bachche"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Badhna (growth)",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Badhna sirf aakaar bada hone ka naam nahi - ye naye koshikaon (cells) banne ka nateeja hai. Paudhe ziNdagi bhar badhte rehte hain, isliye purane ped aise mote ho jaate hain; jaanwar ek hadd tak badhte hain aur phir ruk jaate hain. Apne badhne ka hisaab rakhna seekho: mahine me apni lambai naapo (diwaar par pencil ka nishaan) aur germinating bean ka 5 din tak napaav karo.",
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Khaana banana aur lena (nutrition)",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Hare paudhe apna khana khud banate hain - sooraj ki roshni, paani aur carbon dioxide se, aur ise prakaash-sansleshan (photosynthesis) kehte hain. Chlorophyll (hara rang) is kaam me madad karta hai. Isliye padhon ko \"sva-poshi\" (autotroph) kehte hain. Jaanwar khana khud nahi bana sakte - ve paudhon ya doosre jaanwaron ko khaate hain, isliye unhe \"par-poshi\" (heterotroph) kehte hain.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Paudhon me shwasan bhi hota hai - din-raat, bina ruke. Patton ke chhote chhidra (stomata) se gason ka aana-jaana hota hai. Agar paudhe ko paani ki jagah tel do, to wo mar jaayega; isliye shwasan ke liye bhi sahi cheez chahiye.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Do paudhe same mitti aur same paani me rakhe gaye. Ek ko dhoop me rakha gaya, doosre ko ek band andhere kamre me. 7 din baad kya dikhega aur kyun?",
+     ""
+    ],
+    [
+     "(1) Dhoop wala paudha hara aur swasth rahega, kyunki usne prakaash-sansleshan se khana banaya.",
+     ""
+    ],
+    [
+     "(2) Andhere wala paudha peela padkar murjhaa jaayega - roshni ke bina khana nahi bana, isliye urja aur vikas dono ruk gaye.",
+     ""
+    ],
+    [
+     "(3) Yaad rakho: ye prayog \"ek samay par ek badlav\" ka udaharan hai - baaki sab same rakha gaya.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "4. Gati, samvedansheelta aur saans",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Saajiv gati karte hain - par gati ke maayane alag hote hain. Paudhe sooraj ki taraf mudte hain (phototropism), chhui-mui ko chhoone par uske patte band ho jaate hain, aur jaanwar chalte, daudte ya tairte hain. Jaanwaron me badlav ko samajhne ke liye aankh, kaan, naak, twacha aur zubaan hoti hai; paudhe prakaash, paani aur sparsh me farak samajh lete hain.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Saans lena aur shwasan alag baat hai: saans lena sirf hawa ka aana-jaana hai, par shwasan me khana toot kar urja banata hai aur carbon dioxide nikalta hai. Isliye jeev saans lete hain - jaanwar din-raat, paudhe bhi din-raat (din me prakaash-sansleshan bhijaayta hai, par shwasan to hamesha chalta rehta hai).",
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "5. Utsarg, janan aur jeevan-kaal",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Shareer me kaam karte rehne se kachra banta hai - use utsarg (excretion) ke zariye bahar nikalna zaroori hai. Jaanwar peshaab aur paseene se, paudhe patte jhaad kar aur kuch padarth chhodkar kachra nikalte hain.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Janan (reproduction) se naye jeev aate hain - paudhe beej banate hain (phool se), jaanwar aande ya bachche paida karte hain. Har jeev ka jeevan-kaal (lifespan) alag hota hai: kit 2-3 hafte, kutta 12-15 saal, aur kadamba ka ped sau saal se zyada. Insaan 70-80 saal.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Gati ko hi jeevan ka sabut na maan lo - cloud chalti hai, gaadi chalti hai, pankha ghoomta hai. Saajiv hone ke liye saare kriyaon ka hona chahiye: poshan, shwasan, janan, utsarg aur samvedansheelta."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Beej ka safar",
+   "text": "Ek chana le kar bheega hua kapde me lapeto aur ek rak men rakho. Hi din se 5 din tak har roz likho: lambai, rang, aur kuch naya dikha? Din 5 par batao ki beej ka kaunsa hissa pehle nikalta hai - jar (root) ya ankura (shoot)?",
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "6. Jeev ka safar: beej se poore jeev tak",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Kai jeev apne jeevan me aakar badalte hain - ise jeevan-chakra (life cycle) kehte hain. Titli ka safar: anda (egg) -> larva (caterpillar) -> pupa (koya) -> poora titli. Mendhak ka safar: paani me anda -> tadpole (jisme poonchh hoti hai) -> dheere-dheere pair bante hain -> poora mendhak. Isi tarah paudhe ka safar: beej -> ankur -> paudha -> phool -> phal -> naya beej.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Beej ko ugne ke liye teen cheezein chahiye: paani, hawa (oxygen) aur sahi taapman. Zyadatar beejon ko roshni ki zaroorat nahi hoti - isliye beej mitti ke andar hi ugta hai! Jab beej ko paani milta hai, wo phool jaata hai aur jad (root) pehle neeche nikalta hai, phir ankura (shoot) upar aata hai. Jad paani aur poshan leta hai aur paudhe ko pakad kar rakhta hai; patte khana banate hain.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Paudhe bhi ek jagah tike hote hue kai tarah se \"gati\" karte hain - jaise sooraj ki taraf jhukna (prakash-anuvarti gati) aur jad ka neeche-bhaav ki taraf jaana (gurutva-anuvarti gati). Chhui-mui ka patta chhoone par band hona samvedansheelta hai. Isse pata chalta hai ki paudhe saajiv hain, sirf \"sajawat\" nahi.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Jeev",
+    "Chakra ke kadam",
+    "Khaas baat"
+   ],
+   "rows": [
+    [
+     "Titli",
+     "Anda -> larva -> pupa -> titli",
+     "Larva bahut khata hai"
+    ],
+    [
+     "Mendhak",
+     "Anda -> tadpole -> mendhak",
+     "Tadpole paani me, baad me zameen par"
+    ],
+    [
+     "Paudha",
+     "Beej -> ankur -> paudha -> phool -> phal",
+     "Jad pehle nikalta hai"
+    ],
+    [
+     "Murgi",
+     "Anda -> chick -> murgi",
+     "Anda aur doodh dono nahi"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Sankhyatmak prashn",
+   "lines": [
+    [
+     "Do beej liye: ek ko paani diya aur dhoop me rakha, doosre ko paani diya par band andhere kamre me rakha. 5 din baad kya hoga?",
+     ""
+    ],
+    [
+     "(1) Dono me se ankur nikal sakta hai, kyunki beej ko ugne ke liye roshni zaroori nahi - paani aur hawa kaafi hai.",
+     ""
+    ],
+    [
+     "(2) Par andhere me rakha paudha hara nahi hoga (peela), kyunki patte khana nahi bana paayenge.",
+     ""
+    ],
+    [
+     "(3) Yaad rakho: beej ugne ke liye roshni nahi, par paudhe ke badhne aur khana banane ke liye roshni zaroori hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Beej ke teen dost: paani, hawa (oxygen) aur sahi garmi. Isliye beej gehri mitti me daba kar rakhna theek nahi - usme hawa nahi pahunchti."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Beej aura dheere-dheere kaunsa hissa pehle nikalta hai?   (Uttar: Jad (root) pehle neeche nikalta hai, phir ankura (shoot) upar aata hai.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "6 din ka jeevan-chakra",
+   "text": "Ek urad/chana ke beej ko geeli kapde me lapeto aur roz kann me snaan karte hue paani se geela rakho. Roz subah likho: lambai, rang, kitne patte. Din 6 par ek chart banao: din 1 se din 6 tak lambai ka graph.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Jeevit (living) cheezein badhti hain, khaati hain, saans leti hain, hil-ti hain aur santaan banati hain."
+   ],
+   "deep": true
   },
   {
    "type": "qbox",
@@ -39,18 +305,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Nirjeev (non-living) me ye gun nahi hote - jaise pathar, kursi, paani."
-  },
-  {
-   "type": "p",
-   "text": "Paudhe: khud khana banate hain (photosynthesis) - isliye utpadak kehlate hain."
-  },
-  {
-   "type": "p",
-   "text": "Jantu: khaana khojte hain - herbivore (ghaas), carnivore (maans), omnivore (dono), aur decomposer."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -65,22 +319,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Jeevon ke gun: vikas, shwasan, utsarjan, prajanan, gati, anukoolan."
-  },
-  {
-   "type": "p",
-   "text": "Kuch cheezein confusion paida karti hain: beej sota hai, sookha ped hai par phir bhi jeevit tha; bulb jal raha par nirjeev."
-  },
-  {
-   "type": "p",
-   "text": "Cell se hi jeevan chalta hai - jeevit cheezein cellon se bani hoti hain."
-  },
-  {
-   "type": "p",
-   "text": "Jeev aur unke aas-paas ka rishta - khadyashreni ka aadhar."
   },
   {
    "type": "table",
@@ -197,6 +435,64 @@
        "a": "Vikas, shwasan, prajanan, gati, anukoolan - jeevit me; nirjeev me nahi."
       }
      ]
+    },
+    {
+     "name": "Aage ke prashn (jawab ke saath)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Saajiv aur nirjeev me do farak likho.",
+       "a": "Saajiv: badhte, saans lete aur naye jeev banate hain. Nirjeev: aisa nahi karte (jaise pathar, kursi)."
+      },
+      {
+       "q": "Paudhe apna khana kaise banate hain?",
+       "a": "Prakaash-sansleshan - sooraj ki roshni, paani aur carbon dioxide se, chlorophyll ki madad se."
+      },
+      {
+       "q": "Sva-poshi aur par-poshi me farak likho.",
+       "a": "Sva-poshi (autotroph) khana khud banate hain (hare paudhe); par-poshi (heterotroph) khana khate hain (jaanwar)."
+      },
+      {
+       "q": "Chhui-mui ka patta chhoone par murna kis gun ko dikhaata hai?",
+       "a": "Samvedansheelta (irritability) - bahari badlav par pratikriya."
+      },
+      {
+       "q": "Beej se paudha banne me kaunsa hissa pehle nikalta hai?",
+       "a": "Jar (root) pehle neeche nikalta hai, phir ankura (shoot) upar aata hai."
+      },
+      {
+       "q": "Saans aur shwasan me kya farak hai?",
+       "a": "Saans: hawa ka aana-jaana. Shwasan: khana toot kar urja banana aur carbon dioxide nikalna - ye koshikaon me hota hai."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas: jeev aur unka safar",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Jeevan-chakra kya hota hai? Ek udaharan do.",
+       "a": "Ek jeev ke janm se lekar naye jeev banne tak ke kadam - jaise titli: anda, larva, pupa, titli."
+      },
+      {
+       "q": "Beej ko ugne ke liye kya-kya chahiye?",
+       "a": "Paani, hawa (oxygen) aur sahi taapman - roshni zaroori nahi."
+      },
+      {
+       "q": "Mendhak ka baccha aur poora mendhak me kya farak hota hai?",
+       "a": "Bacche (tadpole) me poonchh hoti hai aur wahan gills se saans leta hai; poore mendhak me pair hote hain aur phephde + twacha se saans leta hai."
+      },
+      {
+       "q": "Paudhe me gati ka ek udaharan do.",
+       "a": "Sooraj ki taraf jhukna ya chhui-mui ka patta chhoone par band hona."
+      },
+      {
+       "q": "Jad (root) ka kya kaam hai?",
+       "a": "Mitti me paudhe ko pakad kar rakhna, paani aur poshan lena."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -206,5 +502,10 @@
    "title": "Yaad rakho",
    "text": "Jeevan ke gun pehchaano - science ka pehla sabak."
   }
- ]
+ ],
+ "deep_points": [
+  "Jeevit (living) cheezein badhti hain, khaati hain, saans leti hain, hil-ti hain aur santaan banati hain."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

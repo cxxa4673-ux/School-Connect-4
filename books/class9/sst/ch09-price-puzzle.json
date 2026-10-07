@@ -24,8 +24,196 @@
    "tag": "board-extra"
   },
   {
+   "type": "h2",
+   "text": "1. Manga (demand) aur purti (supply)",
+   "deep": true
+  },
+  {
    "type": "p",
-   "text": "Bazaar me daam (price) manga (demand) aur purti (supply) se tay hota hai."
+   "text": "Bazaar me kisi cheez ka daam (price) do taakat se tay hota hai - manga (demand) aur purti (supply). Manga ka matlab hai: log us daam par kitni matra kharidne ko tayaar hain; purti ka matlab hai: vyapari us daam par kit na bechne ko tayaar hai. Jab kisi cheez ki manga badhti hai par purti wahi rahti hai, to daam badh jaata hai (jaise tyohaar me phal ya barish ke baad tamatar). Jab purti badhti hai par manga wahi rahti hai, to daam gir jaata hai (jaise fasal achhi hone par anaj sasta). Yahi \"daam ka puzzle\" hai - daam upar-neeche hota rehta hai kisi ek vyakti ki marzi se nahi, balki kharidne wale aur bechne wale, dono ke faisle se.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Halaat",
+    "Daam par asar",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Manga badhi, purti wahi",
+     "Daam badhta hai",
+     "Tyohaar me phal"
+    ],
+    [
+     "Purti badhi, manga wahi",
+     "Daam girta hai",
+     "Achhi fasal me anaj"
+    ],
+    [
+     "Manga aur purti dono badhe",
+     "Daam lagbhag wahi",
+     "Naya bazaar khulna"
+    ],
+    [
+     "Kharab mausam se purti kam",
+     "Daam tezi se badhta hai",
+     "Barish ke baad tamatar"
+    ],
+    [
+     "Sarkari subsidy",
+     "Lagat kam, daam kam",
+     "Khaad par subsidy"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Santulan daam aur badlav ke kaarak",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Jis daam par kharidne wale ki matra aur bechne wale ki matra bilkul barabar ho jaati hai, use santulan daam (equilibrium price) kehte hain - wahan na kami hoti hai na zyada mayaab. Manga badalne ke kaaran: aay (income) ka badhna-ghatna, ruchi aur fashion, doosri cheez ka daam (chai sasta ho to cheeni ki manga badhti hai), mausam aur tyohaar, aage badhne ki ummeed (price expectation), aur janasankhya. Purti badalne ke kaaran: utpadan ki lagat (cost of production) - khaad, bijli, mazdoori, kiraya; takneek (technology), kar (tax) aur subsidy, mausam-fasal, aur market me vyapariyon ki ginti. Vyapari apni lagat se neeche daam par lambhe samay tak nahi bech sakta - isliye lagat daam ki sabse badi niche wali seema hai.",
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Sarkar, mehngai aur upbhokta ke adhikaar",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Sarkar bazaar me zaroori cheezon par nazar rakhti hai: khaadya tel, chini, daal, aur anaj. Kisanon ko sahi daam dene ke liye MSP (Minimum Support Price) hoti hai - sarkar pehle se keemat batati hai aur fasal kharid leti hai; zaroorat se zyada mehngai hone par stock chhodkar ya import karke daam neeche laati hai. Mehngai (inflation) tab badhti hai jab bazaar me paisa zyada ho jaaye par cheezein wahi rahein - paisa ki keemat ghatti hai; isliye daam roz badhta lagta hai. Upbhokta (consumer) ke adhikaar: sahi daam, saaf jaankari (MRP, Hinglish/Lmbda weight), quality (ISI/Hallmark), chunav ki aazadi, aur shikayat ka mauka (consumer court, helpline 1915). Jaagruk upbhokta hi bazaar ko sahi rakhta hai - milawat, ghata taul ya jhuthe vijnyapan par awaaz uthana uska haq hai.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Sankhyatmak prashn",
+   "lines": [
+    [
+     "Sawaal: Ek bazaar me tamatar 40 rupee/kg tha; barish ne fasal kharab kar di. Manga wahi rahi par purti aadhi ho gayi. Naya daam kaise tay hoga? Samjhao.",
+     ""
+    ],
+    [
+     "(1) Purti aadhi hone se dukaanon me tamatar kam bacha - bechne wale zyada daam maang sakte hain.",
+     ""
+    ],
+    [
+     "(2) Manga wahi rahi to kharidne wale zyada daam dene ko tayaar honge.",
+     ""
+    ],
+    [
+     "(3) Isliye daam 40 se badh kar lagbhag 80 rupee/kg tak jaa sakta hai (matra aadhi, daam dugna - seedha anupat nahi, par rukh saaf hai).",
+     ""
+    ],
+    [
+     "(4) Kuchh log tamatar chhod kar doosri sabzi le lenge - isliye daam har hafte badalta rehta hai.",
+     ""
+    ],
+    [
+     "(5) Samadhan: sarkar zaroorat par stock ya import se daam kam karne ki koshish karti hai; kisan ke liye fasal bima madad karta hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: \"Sarkar ko zaroori cheezon ke daam par nazar rakhni chahiye\" - do tark likho aur MSP ka ek faayda batao.",
+     ""
+    ],
+    [
+     "(1) Paksha me tark ek: khaadya cheezein sabki zaroorat hain - mehngai se garib parivaron ka khaana-mitra kam ho jaata hai, isliye sarkar ka control zaroori hai.",
+     ""
+    ],
+    [
+     "(2) Tark-do: bina nigrani, jamaakhori (hoarding) aur kali bazaar (black market) badhta hai.",
+     ""
+    ],
+    [
+     "(3) MSP ka faayda: kisan ko pehle se pata hota hai ki fasal ka kam se kam daam milega, isliye woh agle saal beej dalne se darta nahi - anaj ki purti sthir rehti hai.",
+     ""
+    ],
+    [
+     "(4) Saath hi sarkar ko yeh bhi dekhna hota hai ki MSP se bazaar me vikriti na aaye aur upbhokta ko bahut mehnga na mile.",
+     ""
+    ],
+    [
+     "(5) Jaanch: sarkar ka lakshya - kisan ko sahi daam, upbhokta ko uchit daam, aur bazaar me paryapt purti.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: manga-purti ke niyam ko \"daam badha to manga badhi\" samajhna - aam taur par daam badhne se manga ghatti hai (mahngai me log kam kharidte hain); yeh ulta-sambandh yaad rakho. Aur vyapariyon ko sirf \"lalach\" maan lena - lambhe samay tak lagat se neeche daam par koi nahi bech sakta, isliye lagat ko samajhna zaroori hai. Free market me bhi sarkar ki nigrani ke bina upbhokta ka nuksaan ho sakta hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: manga-purti ke niyam: manga upar = daam upar, purti upar = daam neeche. Santulan daam wahan jahan manga = purti. Upbhokta helpline 1915 aur MRP ki jaanch aapke adhikaar hain."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Manga aur purti ka santulan kahan hota hai?   (Uttar: Santulan daam par - jahan manga = purti.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Khaad kisan ko sasti mile to purti par kya asar padega?   (Uttar: Lagat kam hone se purti badhegi, daam kam hoga.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Sabzi mandi ka survey",
+   "text": "Ek hafta apne mohalle ki sabzi mandi me do cheezon ke daam roz likho - jaise tamatar aur aalu. Ant me keval nap-nakal (graph) banao aur likho: kis din daam zyada tha, aur kya us din manga-purti me koi khaas baat thi (tyohaar, barish, band)?",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Bazaar me daam (price) manga (demand) aur purti (supply) se tay hota hai.",
+    "Manga badhne par daam badhta hai; purti badhne par daam ghatta hai.",
+    "Santulan daam (equilibrium price): jahan manga = purti.",
+    "Badlav ke kaarak: aay, ruchi, mausam, tech, kar, aur aas-paas ke bazaar.",
+    "Purti ki uchit lagat (cost of production) se neeche vyapari bechna nahi chahta.",
+    "Sarkar zaroori cheezon par najar rakhti hai - khaadya tel, chini, daal; MSP kisanon ko daam deta hai.",
+    "Mudra (money) badhne se mehngai (inflation) badhti hai - rupee ki keemat ghatti hai.",
+    "Upbhokta ka adhikaar: sahi daam, jaankari, aur shikayat ka mauka."
+   ],
+   "deep": true
   },
   {
    "type": "qbox",
@@ -48,18 +236,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Manga badhne par daam badhta hai; purti badhne par daam ghatta hai."
-  },
-  {
-   "type": "p",
-   "text": "Santulan daam (equilibrium price): jahan manga = purti."
-  },
-  {
-   "type": "p",
-   "text": "Badlav ke kaarak: aay, ruchi, mausam, tech, kar, aur aas-paas ke bazaar."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -74,22 +250,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Purti ki uchit lagat (cost of production) se neeche vyapari bechna nahi chahta."
-  },
-  {
-   "type": "p",
-   "text": "Sarkar zaroori cheezon par najar rakhti hai - khaadya tel, chini, daal; MSP kisanon ko daam deta hai."
-  },
-  {
-   "type": "p",
-   "text": "Mudra (money) badhne se mehngai (inflation) badhti hai - rupee ki keemat ghatti hai."
-  },
-  {
-   "type": "p",
-   "text": "Upbhokta ka adhikaar: sahi daam, jaankari, aur shikayat ka mauka."
   },
   {
    "type": "table",
@@ -296,6 +456,60 @@
        "type": "case"
       }
      ]
+    },
+    {
+     "name": "Exercise (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Daam kaise tay hota hai?",
+       "a": "Manga aur purti ke mel se - dono ke badlav se daam badalta hai."
+      },
+      {
+       "q": "Santulan daam kya hai?",
+       "a": "Woh daam jahan kharidne aur bechne ki matra barabar ho jaati hai."
+      },
+      {
+       "q": "Manga badalne ke do kaarak likho.",
+       "a": "Aay aur ruchi (ya doosri cheez ka daam, mausam, tyohaar)."
+      },
+      {
+       "q": "Purti badalne ke do kaarak likho.",
+       "a": "Utpadan ki lagat aur takneek (ya kar, subsidy, mausam)."
+      },
+      {
+       "q": "MSP kya hai?",
+       "a": "Minimum Support Price - kisan ko fasal ka kam se kam daam, sarkar kharid leti hai."
+      },
+      {
+       "q": "Upbhokta ke do adhikaar likho.",
+       "a": "Sahi daam aur saaf jaankari (MRP, weight); shikayat ka mauka (1915, consumer court)."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Mehngai kya hai aur kyun badhti hai?",
+       "a": "Cheezon ke daam ka lagatar badhna; bazaar me paisa zyada par maal kam hone se."
+      },
+      {
+       "q": "Vyapari lagat se neeche kyun nahi bech sakta?",
+       "a": "Lambhe samay tak nuksaan bardaasht nahi hota - lagat daam ki niche wali seema hai."
+      },
+      {
+       "q": "Subsidy aur kar me farak?",
+       "a": "Subsidy se cheez sasti hoti hai; kar se mehngi."
+      },
+      {
+       "q": "Chai sasta hone par cheeni ki manga kyun badhegi?",
+       "a": "Dono saath use hote hain - ek ki keemat kam hone se doosri ki manga badhti hai."
+      }
+     ],
+     "deep": true
     }
    ],
    "tag": "board-enriched"
@@ -306,5 +520,17 @@
    "title": "Yaad rakho",
    "text": "Daam hi bazaar ki bhasha hai - manga-purti se banti hai."
   }
- ]
+ ],
+ "deep_points": [
+  "Bazaar me daam (price) manga (demand) aur purti (supply) se tay hota hai.",
+  "Manga badhne par daam badhta hai; purti badhne par daam ghatta hai.",
+  "Santulan daam (equilibrium price): jahan manga = purti.",
+  "Badlav ke kaarak: aay, ruchi, mausam, tech, kar, aur aas-paas ke bazaar.",
+  "Purti ki uchit lagat (cost of production) se neeche vyapari bechna nahi chahta.",
+  "Sarkar zaroori cheezon par najar rakhti hai - khaadya tel, chini, daal; MSP kisanon ko daam deta hai.",
+  "Mudra (money) badhne se mehngai (inflation) badhti hai - rupee ki keemat ghatti hai.",
+  "Upbhokta ka adhikaar: sahi daam, jaankari, aur shikayat ka mauka."
+ ],
+ "deepened": true,
+ "deep_prefix": 2
 }

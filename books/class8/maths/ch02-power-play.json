@@ -15,6 +15,213 @@
    "text": "Ghaat (power) - bade guna ka chhota roop!"
   },
   {
+   "type": "h2",
+   "text": "1. Ghaat (exponent) ka matlab",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Bade-bade guna ko chhota likhne ka tarika hai \"ghaat\": 2 x 2 x 2 x 2 x 2 = 2^5. Yahan 2 \"adhaar (base)\" hai aur 5 \"ghaatank (exponent)\" - ise \"2 ki ghat 5\" padhte hain. Dhyaan do: 2^5 = 32, par 2 x 5 = 10 - ghaat guna nahi hai, baar-baar guna hai. Ghaat ki madad se bahut badi-bahut chhoti sankhyaein aasani se likhi jaati hain.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Roop",
+    "Matlab",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "2^5",
+     "2 paanch baar guna",
+     "32"
+    ],
+    [
+     "10^3",
+     "10 teen baar guna",
+     "1000"
+    ],
+    [
+     "a^0",
+     "a ki ghat shunya",
+     "1 (a = 0)"
+    ],
+    [
+     "a^(-n)",
+     "Ulta roop",
+     "1/a^n"
+    ],
+    [
+     "(2/3)^2",
+     "Bhinn ki ghat",
+     "4/9"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Ghaat ke niyam",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Ghaat ke main niyam yaad rakho: (1) a^m x a^n = a^(m+n) - same adhaar par ghat jodte hain. (2) a^m / a^n = a^(m-n). (3) (a^m)^n = a^(m x n). (4) (a x b)^m = a^m x b^m. (5) a^0 = 1 (jab a shunya na ho) - jaise 7^0 = 1. (6) a^(-n) = 1/a^n - negative ghat ulta roop deta hai; 2^(-3) = 1/8.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Sankhyatmak prashn",
+   "lines": [
+    [
+     "Sawaal: Simplify karo - (2^5 x 2^3) / 2^6.",
+     ""
+    ],
+    [
+     "(1) Aage ghat jodte hain: 2^5 x 2^3 = 2^(5+3) = 2^8.",
+     ""
+    ],
+    [
+     "(2) Ab bhaag me ghat ghatao: 2^8 / 2^6 = 2^(8-6) = 2^2.",
+     ""
+    ],
+    [
+     "(3) 2^2 = 4. Isliye jawab 4.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Scientific notation",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Bahut badi ya chhoti sankhya ko \"k x 10^n\" roop me likhte hain, jahan 1 <= k < 10 ho. Isse computer-vigyan aur khagol me hisaab aasan hota hai. Jaise: 4,50,000 = 4.5 x 10^5; 0.00072 = 7.2 x 10^(-4). 1 GB = 2^30 byte, 1 TB = 2^40 byte - computer bhi ghaat par chalta hai. Prithvi se suraj ki doori lagbhag 1.5 x 10^8 km likhi jaati hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sankhya",
+    "Scientific notation"
+   ],
+   "rows": [
+    [
+     "5,00,000",
+     "5 x 10^5"
+    ],
+    [
+     "32,00,000",
+     "3.2 x 10^6"
+    ],
+    [
+     "0.004",
+     "4 x 10^(-3)"
+    ],
+    [
+     "0.0000305",
+     "3.05 x 10^(-5)"
+    ],
+    [
+     "2,00,00,000",
+     "2 x 10^7"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: (3^2)^3 x 3^(-4) ko simplify karo.",
+     ""
+    ],
+    [
+     "(1) Pehle power of power: (3^2)^3 = 3^(2x3) = 3^6.",
+     ""
+    ],
+    [
+     "(2) Ab 3^6 x 3^(-4) = 3^(6 + (-4)) = 3^2.",
+     ""
+    ],
+    [
+     "(3) 3^2 = 9.",
+     ""
+    ],
+    [
+     "(4) Jaanch doosre tarike se: 3^6 = 729, 3^(-4) = 1/81, guna = 9 - sahi. Isliye jawab 9.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: 3^2 x 3^3 ko 9^5 ya 3^6 likh dena. Same adhaar par ghat jodi jaati hai - 3^2 x 3^3 = 3^(2+3) = 3^5 = 243. Jab adhaar alag ho (2^3 x 3^3), tab alag-alag hisaab karo."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: 2 ki ghaten roz kaam aati hain - 2^10 = 1024 (ek \"K\" isi se aaya: 1 KB = 1024 byte), 2^20 = 1048576 (1 MB), 2^30 = 1073741824 (1 GB). Aur \"shunya ki ghat\" (a^0 = 1) ko yaad rakho - yeh pariksha me kayi baar aata hai."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "a^m / a^n ka niyam likho.   (Uttar: a^(m-n).)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "2^(-3) ka maan kya hai?   (Uttar: 1/8.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Ghaat table",
+   "text": "2 ki ghat 1 se 10 tak ki table banao. Neeche likho: kaunsi ghat 1000 ke sabse paas hai?",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Ghaat me adhaar (base) aur ghaatank (exponent) hote hain: 2^5 = 2 x 2 x 2 x 2 x 2 = 32.",
+    "Ghaat ke niyam: a^m x a^n = a^(m+n); a^m ÷ a^n = a^(m-n); (a^m)^n = a^(m x n).",
+    "a^0 = 1 (a kabhi 0 na ho) aur a^(-n) = 1/a^n.",
+    "Bade numbers ko scientific notation me likhte hain: 4,50,000 = 4.5 x 10^5.",
+    "Computer aur vigyan me ghaat ka istemaal bahut hota hai - jaise 1 GB = 2^30 byte."
+   ],
+   "deep": true
+  },
+  {
    "type": "qbox",
    "kind": "intext",
    "title": "Ruko aur socho",
@@ -35,14 +242,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Ghaat me adhaar (base) aur ghaatank (exponent) hote hain: 2^5 = 2 x 2 x 2 x 2 x 2 = 32."
-  },
-  {
-   "type": "p",
-   "text": "Ghaat ke niyam: a^m x a^n = a^(m+n); a^m ÷ a^n = a^(m-n); (a^m)^n = a^(m x n)."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -57,18 +256,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "a^0 = 1 (a kabhi 0 na ho) aur a^(-n) = 1/a^n."
-  },
-  {
-   "type": "p",
-   "text": "Bade numbers ko scientific notation me likhte hain: 4,50,000 = 4.5 x 10^5."
-  },
-  {
-   "type": "p",
-   "text": "Computer aur vigyan me ghaat ka istemaal bahut hota hai - jaise 1 GB = 2^30 byte."
   },
   {
    "type": "table",
@@ -184,6 +371,68 @@
        "a": "140,00,00,000 (140 crore)."
       }
      ]
+    },
+    {
+     "name": "Exercise (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "5^3 x 5^4 ko ek ghat me likho.",
+       "a": "5^7."
+      },
+      {
+       "q": "(10^2)^3 kya hoga?",
+       "a": "10^6 = 10,00,000."
+      },
+      {
+       "q": "7^0 + 3^0 ka maan?",
+       "a": "1 + 1 = 2."
+      },
+      {
+       "q": "0.0009 ko scientific notation me likho.",
+       "a": "9 x 10^(-4)."
+      },
+      {
+       "q": "4,80,000 ko scientific notation me likho.",
+       "a": "4.8 x 10^5."
+      },
+      {
+       "q": "Kaunsa bada hai - 2^8 ya 8^2?",
+       "a": "2^8 = 256, 8^2 = 64 - isliye 2^8 bada."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas",
+     "type": "extra",
+     "items": [
+      {
+       "q": "a^5 / a^5 = ?",
+       "a": "a^0 = 1."
+      },
+      {
+       "q": "(2/5)^3 ka maan likho.",
+       "a": "8/125."
+      },
+      {
+       "q": "Ek GB me kitne byte?",
+       "a": "2^30 = 1073741824 byte (lagbhag 10^9)."
+      },
+      {
+       "q": "Simplify: 10^5 x 10^(-3).",
+       "a": "10^2 = 100."
+      },
+      {
+       "q": "Sankhya 3 x 10^4 ka normal roop?",
+       "a": "30,000."
+      },
+      {
+       "q": "Ek line: ghaat kya aasan karta hai?",
+       "a": "Bade-bahut chhote numbers ko chhota-saaf likhna aur guna-bhaag."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -193,5 +442,14 @@
    "title": "Yaad rakho",
    "text": "Ghaat likhna hi aasaan hai - par niyam yaad rakho."
   }
- ]
+ ],
+ "deep_points": [
+  "Ghaat me adhaar (base) aur ghaatank (exponent) hote hain: 2^5 = 2 x 2 x 2 x 2 x 2 = 32.",
+  "Ghaat ke niyam: a^m x a^n = a^(m+n); a^m ÷ a^n = a^(m-n); (a^m)^n = a^(m x n).",
+  "a^0 = 1 (a kabhi 0 na ho) aur a^(-n) = 1/a^n.",
+  "Bade numbers ko scientific notation me likhte hain: 4,50,000 = 4.5 x 10^5.",
+  "Computer aur vigyan me ghaat ka istemaal bahut hota hai - jaise 1 GB = 2^30 byte."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

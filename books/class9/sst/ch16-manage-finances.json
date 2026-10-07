@@ -24,8 +24,197 @@
    "tag": "board-extra"
   },
   {
+   "type": "h2",
+   "text": "1. Paisa, aay aur kharcha",
+   "deep": true
+  },
+  {
    "type": "p",
-   "text": "Paisa (money) hamare kaam ka madhyam hai - yahi se hamare paas khareedne ki taakat aati hai."
+   "text": "Paisa (money) hamare kaam ka madhyam hai - yeh khareedne ki taakat (purchasing power) deta hai aur cheezon ki keemat ka naap banta hai. Aay (income) ke teen mukhya srot hain: kaam ki tankhwah (salary/majdoori), vyapar ka labh (business profit), aur nivesh se mila return (interest, dividend). Khaarch (expense) ke do prakar hain: zaroorat (need) - khaana, kapda, ghar, dawa, padhaai; aur ichha (want) - manoranjan, naye gadget, fashion. Samajhdaar khaarch pehle zaroorat par karta hai, phir ichha par. Aay, kharcha aur bachat ke hisaab ko hi budget kehte hain - parivar ka budget aur desh ka budget, dono isi soch par chalte hain.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Rashi",
+    "Matlab",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Aay",
+     "Paisa aane ke srot",
+     "Tankhwah, mazdoori, labh, byaaj"
+    ],
+    [
+     "Zaroorat (need)",
+     "Zaroori kharch",
+     "Khaana, ghar, dawa, padhaai"
+    ],
+    [
+     "Ichha (want)",
+     "Man ka kharch",
+     "Cinema, naya mobile, fashion"
+    ],
+    [
+     "Bachat (saving)",
+     "Aay - khaarch",
+     "Gullak, bank khata, RD"
+    ],
+    [
+     "Budget",
+     "Aay ka baantwara",
+     "Mahine ka khaarch plan"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Bank, bachat aur nivesh",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Bank me khata kholne se paisa surakshit rahta hai aur byaaj (interest) bhi milta hai. Aam khate: bachat khata (roz-marra ke liye), recurring deposit (RD - har mahine thoda-thoda jama), fixed deposit (FD - ek baar paisa, tay samay ke liye zyada byaaj), aur current khata (dhandha ke liye). Nivesh (investment) me paisa laga kar aage badhaya jaata hai - FD, SIP (mutual fund me har mahine thoda), PPF (sarkari bachat yojna) aur sone/real estate. Nivesh ke do niyam yaad rakho: (1) jitna zyada labh ka lalach, utna zyada jokhim; (2) paisa wahan nahi lagao jise aap samajh nahi paate. \"Chhota-chhota paisa bada ban jaata hai\" - roz 20 rupee bachao to saal me 7300 rupee - samay ke saath byaaj jod kar yahi bada ban jaata hai.",
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Udhaar, digital suraksha aur sarkari yojnaayein",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Udhaar (loan) lena bura nahi - par byaaj (interest) dekh kar lena chahiye, kyunki paisa byaaj ke saath wapas karna padta hai. Ek udhaar jiski kist (EMI) aapki aay ke 40% se zyada kha jaaye, woh jaal ban jaata hai - isliye pehle byaaj dar, avadhi (tenure) aur kul bhugtan (total payment) likh kar dekho. Digital suraksha ke niyam: OTP kisi ko na batao (bank wale bhi nahi maangte), PIN gupt rakho, ajnabi link ya lottery ka message par click na karo, aur UPI app me limit check karo. Sarkar ki yojnaayein bachat ko badhati hain: Jan Dhan khata (bank-seva sabke liye), Atal Pension Yojana (budhape ki tay aay) aur Sukanya Samriddhi (beti ki padhaai-shaadi ke liye). Financially samajhdaar vyakti ke teen lakshan: kharcha aay se kam, bachat har mahine, aur surksha (bima/emergency fund).",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Sankhyatmak prashn",
+   "lines": [
+    [
+     "Sawaal: Arjun ki mausi 2000 rupee mahina bacha sakti hain. Woh RD me 5% saalana byaaj se jama karein to 2 saal me kitna paisa banega (byaaj aasan lagao)?",
+     ""
+    ],
+    [
+     "(1) Ek mahine ki bachat 2000 rupee; saal me 12 mahine = 24000 rupee.",
+     ""
+    ],
+    [
+     "(2) Do saal me jama = 24000 x 2 = 48000 rupee.",
+     ""
+    ],
+    [
+     "(3) Aasan byaaj ka hisaab: pehle saal ke 24000 par 1.5 saal ka byaaj = 24000 x 5/100 x 1.5 = 1800 rupee; doosre saal ke 24000 par 0.5 saal = 24000 x 5/100 x 0.5 = 600 rupee.",
+     ""
+    ],
+    [
+     "(4) Kul byaaj lagbhag 2400 rupee; kul paisa lagbhag 50400 rupee.",
+     ""
+    ],
+    [
+     "(5) Jaanch: RD me byaaj jama ke saath badhta hai - jitna lambha samay, utna zyada faayda; isliye bachat jaldi shuru karna behtar hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: \"Bachat kyun zaroori hai?\" - teen tark likho aur ek udaharan do.",
+     ""
+    ],
+    [
+     "(1) Tark ek: aapda (aapatkaleen) ke liye - bimaari, naukri jaana, ya ghar me zaroori kharcha; emergency fund 3-6 mahine ka kharcha hona chahiye.",
+     ""
+    ],
+    [
+     "(2) Tark-do: bade lakshya ke liye - padhaai, ghar, cycle ya computer; bina bachat ke udhaar ka bojh badhta hai.",
+     ""
+    ],
+    [
+     "(3) Tark-teen: aage badhne ke liye - bachat se nivesh, nivesh se byaaj/return; yani paisa aapke liye kaam karne lagta hai.",
+     ""
+    ],
+    [
+     "(4) Udaharan: 20 rupee roz bachao = 7300 rupee saal; ise RD/FD me daalo to byaaj bhi milega - chhoti bachat badi madad ban jaati hai.",
+     ""
+    ],
+    [
+     "(5) Jaanch: bachat = aay - kharcha; kharcha aay se kam rakho to bachat apne aap banti hai - yahi finance ka pehla niyam hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: bachat ko \"bacha hua paisa\" samajhna - bachat pehle alag rakhi jaati hai (pay yourself first), phir kharcha hota hai; warna mahine ke ant me kuchh nahi bachta. Investment me \"double paisa, koi jokhim nahi\" jaise vaade par bharosa karna sabse badi galti hai - asli nivesh me jokhim hota hai. Aur loan lene se pehle EMI ki tulana aay se karo - 40% se zyada EMI wala loan bojh ban jaata hai. OTP/PIN kisi ko batana - chahe woh \"bank officer\" hi kyun na kahe - kabhi nahi."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: aay ke teen srot - tankhwah, labh, nivesh ka return. Bachat ku formula: bachat = aay - kharcha. Bank ke khate - bachat khata, RD, FD, current. Yojnaayein - Jan Dhan, Atal Pension, Sukanya Samriddhi. Digital suraksha: OTP/PIN gupt, ajnabi link par click nahi."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Aay ke teen srot likho.   (Uttar: Tankhwah (kaam), vyapar ka labh, aur nivesh ka return (byaaj/dividend).)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Zaroorat aur ichha me farak batao ek udaharan se.   (Uttar: Zaroorat: khaana/dawa (bina nahi chalega); ichha: naya mobile/cinema (chal jayega).)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Mera mahine ka budget",
+   "text": "Ek mahine ke liye apna chhota budget banao: aay (pocket money + kaam), phir kharchon ki suchi. Har kharch ke aage zaroorat/ichha likho. Ant me likho: kitna bacha? Us bachat ko kahan rakhenge (gullak, bank, RD) aur agle mahine kya sudhaar karenge?",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Paisa (money) hamare kaam ka madhyam hai - yahi se hamare paas khareedne ki taakat aati hai.",
+    "Aay (income) ke teen srot: kaam ki tankhwah, vyapar ka labh aur nivesh se mila return.",
+    "Budget: aay ko khaarchon me baantna - zaroorat (need) pehle, phir ichha (want).",
+    "Bachat (saving) rozana thoda-thoda karke badi hoti hai - \"chhota chhota paisa bada ban jaata hai\".",
+    "Bank me khata (account): bachat khata, recurring deposit (RD), fixed deposit (FD).",
+    "Nivesh (investment): FD, SIP (mutual fund), sarkari yojana, aur PPF - jokhim aur labh dekho.",
+    "UDHAAR (loan) lete waqt byaaj (interest) dekho - byaaj ke saath paisa wapas karna padta hai.",
+    "Digital suraksha: OTP kisi ko na batao, ashleel link par click na karo, PIN gupt rakho.",
+    "Yojana: Jan Dhan khata, Atal Pension Yojana, aur sukanya samriddhi - sab ghar ki bachat ke liye."
+   ],
+   "deep": true
   },
   {
    "type": "qbox",
@@ -44,18 +233,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Aay (income) ke teen srot: kaam ki tankhwah, vyapar ka labh aur nivesh se mila return."
-  },
-  {
-   "type": "p",
-   "text": "Budget: aay ko khaarchon me baantna - zaroorat (need) pehle, phir ichha (want)."
-  },
-  {
-   "type": "p",
-   "text": "Bachat (saving) rozana thoda-thoda karke badi hoti hai - \"chhota chhota paisa bada ban jaata hai\"."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -70,26 +247,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Bank me khata (account): bachat khata, recurring deposit (RD), fixed deposit (FD)."
-  },
-  {
-   "type": "p",
-   "text": "Nivesh (investment): FD, SIP (mutual fund), sarkari yojana, aur PPF - jokhim aur labh dekho."
-  },
-  {
-   "type": "p",
-   "text": "UDHAAR (loan) lete waqt byaaj (interest) dekho - byaaj ke saath paisa wapas karna padta hai."
-  },
-  {
-   "type": "p",
-   "text": "Digital suraksha: OTP kisi ko na batao, ashleel link par click na karo, PIN gupt rakho."
-  },
-  {
-   "type": "p",
-   "text": "Yojana: Jan Dhan khata, Atal Pension Yojana, aur sukanya samriddhi - sab ghar ki bachat ke liye."
   },
   {
    "type": "table",
@@ -296,6 +453,60 @@
        "type": "case"
       }
      ]
+    },
+    {
+     "name": "Exercise (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Paisa kya karta hai? Do kaam likho.",
+       "a": "Khareedne ki taakat deta hai aur cheezon ki keemat ka naap banta hai (madhyam)."
+      },
+      {
+       "q": "Budget kya hai?",
+       "a": "Aay ka khaarchon aur bachat me baantne ka plan."
+      },
+      {
+       "q": "Bank ke do khaton ke naam likho.",
+       "a": "Bachat khata, RD, FD, current khata."
+      },
+      {
+       "q": "Nivesh ke do niyam likho.",
+       "a": "Zyada labh = zyada jokhim; jo samajh na aaye usme paisa na lagao."
+      },
+      {
+       "q": "Digital suraksha ke do niyam likho.",
+       "a": "OTP/PIN kisi ko na batao; ajnabi link/message par click na karo."
+      },
+      {
+       "q": "Sarkar ki do bachat yojnaayein likho.",
+       "a": "Jan Dhan khata, Atal Pension Yojana, Sukanya Samriddhi."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Roz 20 rupee bachane se saal me kitna banega?",
+       "a": "7300 rupee - 20 x 365 (byaaj lagne par aur zyada)."
+      },
+      {
+       "q": "EMI kya hai? Aur kitni aay se zyada nahi honi chahiye?",
+       "a": "Udhaar wapas karne ki mahine ki kist; kist aay ke 40% se zyada nahi honi chahiye."
+      },
+      {
+       "q": "Emergency fund kitne mahine ka hona chahiye?",
+       "a": "3 se 6 mahine ke kharch jitna - aapda me kaam aata hai."
+      },
+      {
+       "q": "SIP kya hai?",
+       "a": "Systematic Investment Plan - har mahine thoda-thoda paisa mutual fund me jama karna."
+      }
+     ],
+     "deep": true
     }
    ],
    "tag": "board-enriched"
@@ -306,5 +517,18 @@
    "title": "Yaad rakho",
    "text": "Chhoti bachat hi badi daulat banati hai."
   }
- ]
+ ],
+ "deep_points": [
+  "Paisa (money) hamare kaam ka madhyam hai - yahi se hamare paas khareedne ki taakat aati hai.",
+  "Aay (income) ke teen srot: kaam ki tankhwah, vyapar ka labh aur nivesh se mila return.",
+  "Budget: aay ko khaarchon me baantna - zaroorat (need) pehle, phir ichha (want).",
+  "Bachat (saving) rozana thoda-thoda karke badi hoti hai - \"chhota chhota paisa bada ban jaata hai\".",
+  "Bank me khata (account): bachat khata, recurring deposit (RD), fixed deposit (FD).",
+  "Nivesh (investment): FD, SIP (mutual fund), sarkari yojana, aur PPF - jokhim aur labh dekho.",
+  "UDHAAR (loan) lete waqt byaaj (interest) dekho - byaaj ke saath paisa wapas karna padta hai.",
+  "Digital suraksha: OTP kisi ko na batao, ashleel link par click na karo, PIN gupt rakho.",
+  "Yojana: Jan Dhan khata, Atal Pension Yojana, aur sukanya samriddhi - sab ghar ki bachat ke liye."
+ ],
+ "deepened": true,
+ "deep_prefix": 2
 }

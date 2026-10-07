@@ -24,8 +24,200 @@
    "tag": "board-extra"
   },
   {
+   "type": "h2",
+   "text": "1. Arthashastra aur simit sadhan (scarcity)",
+   "deep": true
+  },
+  {
    "type": "p",
-   "text": "Arthashastra wo vishay hai jo batata hai ki log simit srot se apni zarooratein kaise poori karte hain."
+   "text": "Arthashastra (economics) wo vishay hai jo batata hai ki log simit sadhanon se apni asimit zarooratein kaise poori karte hain. Hamari zarooratein bahut hain - khana, kapda, ghar, shiksha, mobile, ghumna - par paisa, samay, zameen aur mehnat simit hain. Isi simitata (scarcity) ki wajah se chunav karna padta hai: agar sab kuchh muft aur be-ant ho, to arthashastra ki zaroorat hi na ho. Simit sadhanon ke do khaas roop: praakritik sadhan (zameen, paani, khanij, urja) aur manav sadhan (shram, hunar, samay, punji). Chunav karte waqt har vyakti - ghar, dukaan, sarkar - yeh poochhta hai: mere paas jitna hai, usme se sabse zaroori cheez kaun si hai?",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Zaroorat",
+    "Simit sadhan",
+    "Chunav ka sawaal"
+   ],
+   "rows": [
+    [
+     "Khana",
+     "Zameen, paani, samay",
+     "Kaun si fasal boyein?"
+    ],
+    [
+     "Padhaai",
+     "Paisa, school, samay",
+     "School fees ya kitab?"
+    ],
+    [
+     "Safar",
+     "Paisa, fuel, samay",
+     "Bus ya cycle?"
+    ],
+    [
+     "Swasthya",
+     "Dawa, doctor, paisa",
+     "Bachat ya ilaaj?"
+    ],
+    [
+     "Manoranjan",
+     "Samay, paisa",
+     "Film ya khana?"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Avsar lagat aur teen bade sawaal",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Jab hum ek cheez chunte hain to doosri chhod dete hain - chhodi hui cheez ka jo mulya hota hai, use avsar lagat (opportunity cost) kehte hain. Jaise agar aap 100 rupee se pizza kharidte hain, to usi 100 se mil sakne wali doosri cheez (dost ke saath khana/pen) chhoot gayi - wahi aapki avsar lagat hai. Arthashastra ke teen mool sawaal har samaj ke saamne hote hain: (1) Kya utpadan karein? - kaun si cheezein zyada banayein (khana ya hathiyaar?). (2) Kaise utpadan karein? - kis takneek se (hath se ya machine se, zyada kaam karke ya zyada machine lagakar?). (3) Kiske liye utpadan karein? - banai hui cheez kaun paayega (sab, ya sirf kuchh log?). Yeh teen sawaal jharokhe ki tarah arthashastra ka poora ghar dikhate hain.",
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Arthik vyavastha ke prakar aur Bharat",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Teen tarah ki arthik vyavastha hoti hai: (1) Bazaar (market) vyavastha - yahan kya, kaise aur kiske liye utpadan ho, yeh bazaar (sawaal-purrti) tay karta hai; (2) Samajwadi/kendriya niyojit (planned) vyavastha - yahan sarkar tay karti hai ki kya kitna banana hai; (3) Mishrit (mixed) vyavastha - jisme sarkar aur niji kshetra dono saath kaam karte hain. Bharat mishrit vyavastha chunta hai: sarkar sadak, rail, school aur hospital chalati hai aur niji log dukaan, factory, hotel aur startup. Parivar bhi chhota arthashastra chalata hai - mahine ki aay (budget) me se khaana, kiraya, padhaai aur bachat baant-ta hai. Sarkar kar (tax) leti hai aur us paisa se saddak, school, raksha aur garib-yojnaon par kharch karti hai; subsidy ghareebon ko sahi daam par cheez dilati hai - isse samajik nyay badhta hai.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Sankhyatmak prashn",
+   "lines": [
+    [
+     "Sawaal: Meera ke paas mahine ke 5000 rupee hain. Use school fees (2000), khana (2000), aur ek naya mobile cover (500) chahiye. Woh kya kare? Avsar lagat batao.",
+     ""
+    ],
+    [
+     "(1) Zaroorat pehle: school fees aur khana = 2000 + 2000 = 4000 rupee - yeh tay karna hai.",
+     ""
+    ],
+    [
+     "(2) Bacha 1000 rupee; mobile cover ke 500 ke baad 500 bachega.",
+     ""
+    ],
+    [
+     "(3) Chunav: agar woh mobile cover",
+     ""
+    ],
+    [
+     "(4) leti hai, to avan lagat = woh 500 jo bachat me jaa sakte the.",
+     ""
+    ],
+    [
+     "(5) Behtar tarika: 500 bachat (bank) me dalna - aage kisi badi zaroorat (dawa/kitab) me kaam aayega.",
+     ""
+    ],
+    [
+     "(6) Jaanch: budget ke hisaab se zaroorat (need) pehle, ichha (want) baad me - yahi \"chunav ki samasya\" ka vyavaharik hal hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: \"Sarkar kar kyun leti hai? Do faayde likho aur ek udaharan do.\"",
+     ""
+    ],
+    [
+     "(1) Faayda ek: sarvajanik sevaon ke liye - sadak, pani, bijli, school, aspatal aur raksha bina kar ke nahi ban sakte.",
+     ""
+    ],
+    [
+     "(2) Faayda-do: samajik nyay ke liye - garibon ki madat, scholarship aur subsidy.",
+     ""
+    ],
+    [
+     "(3) Udaharan: GST aur aay-kar se milne wala paisa sadak aur yojnaon me jaata hai; kisan ko MSP aur urza (fertilizer) par subsidy milti hai.",
+     ""
+    ],
+    [
+     "(4) Sandarbh: Arthashastra me isi ko \"kiske liye utpadan karein\" ka jawab kehte hain - sarkar kar ke through paisa ghareebon ki taraf bhejti hai.",
+     ""
+    ],
+    [
+     "(5) Jaanch: kar dena sirf jabri nahi hai - woh samajik thekedari (social contract) hai: sab chandaa dete hain, sab ko suvidha milti hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: simitata aur \"zaroorat\" ko milana. Simitata sadhanon ki kami hai; zaroorat insaan ki ichha. Aur avsar lagat ko sirf \"chhoda hua paisa\" samajhna - avsar lagat woh sabse achha vikalp hai jo chhoot gaya, chahe woh paisa, samay ya suvidha ho. Yeh maanna ki ek hi \"sahi\" vyavastha hai (market ya planned) bhi galti hai - Bharat ne mishrit rasta chuna hai, jisme dono ke gun liye gaye hain."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: scarcity (simitata) se chunav, chunav se avsar lagat, aur avsar lagat se teen mool sawaal nikalte hain - kya, kaise, kiske liye utpadan? Bharat = mishrit arthik vyavastha (sarkar + niji)."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Arthashastra ki jad kya hai?   (Uttar: Simit sadhan (scarcity) - isliye chunav karna padta hai.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Avsar lagat ka matlab?   (Uttar: Ek cheez chunne par chhode gaye sabse achhe vikalp ka mulya.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Mera ghar ka budget",
+   "text": "Apne ghar ke ek mahine ka kharch likho: khaana, kiraya, bijli, padhaai, safar aur manoranjan. Har kharch ke aage \"zaroorat\" ya \"ichha\" likho. Ant me likho - kis ek kharch me 10% kam kar sakte hain aur woh bachat kahan jaayegi (ya kis kaam aayegi)?",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Arthashastra wo vishay hai jo batata hai ki log simit srot se apni zarooratein kaise poori karte hain.",
+    "Simit srot (scarcity) hi arthashastra ki jad hai - isliye har cheez nahi mil sakti.",
+    "Avsar lagat (opportunity cost): ek cheez chunne par doosri chhodni padti hai - us chhode hue ka maan.",
+    "Teen bade sawaal: kya utpadan karein? kaise utpadan karein? kiske liye utpadan karein?",
+    "Arthik vyavastha ke prakar: bazaar (market) vyavastha, kendriya niyojit (planned) aur mishrit (mixed) - Bharat mixed hai.",
+    "Bharat me mishrit vyavastha hai - sarkar aur niji kshetra dono kaam karte hain.",
+    "Sankalan (budget) se parivar apna paisa baantta hai - yahi chhota arthashastra hai.",
+    "Kar (tax), subsidy aur yojnaon se sarkar samajik nyay laati hai."
+   ],
+   "deep": true
   },
   {
    "type": "qbox",
@@ -48,18 +240,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Simit srot (scarcity) hi arthashastra ki jad hai - isliye har cheez nahi mil sakti."
-  },
-  {
-   "type": "p",
-   "text": "Avsar lagat (opportunity cost): ek cheez chunne par doosri chhodni padti hai - us chhode hue ka maan."
-  },
-  {
-   "type": "p",
-   "text": "Teen bade sawaal: kya utpadan karein? kaise utpadan karein? kiske liye utpadan karein?"
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -74,22 +254,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Arthik vyavastha ke prakar: bazaar (market) vyavastha, kendriya niyojit (planned) aur mishrit (mixed) - Bharat mixed hai."
-  },
-  {
-   "type": "p",
-   "text": "Bharat me mishrit vyavastha hai - sarkar aur niji kshetra dono kaam karte hain."
-  },
-  {
-   "type": "p",
-   "text": "Sankalan (budget) se parivar apna paisa baantta hai - yahi chhota arthashastra hai."
-  },
-  {
-   "type": "p",
-   "text": "Kar (tax), subsidy aur yojnaon se sarkar samajik nyay laati hai."
   },
   {
    "type": "table",
@@ -291,6 +455,60 @@
        "type": "case"
       }
      ]
+    },
+    {
+     "name": "Exercise (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Arthashastra kis baare me hai?",
+       "a": "Simit sadhanon se zarooratein poori karne ke adhyayan - kya, kaise, kiske liye utpadan."
+      },
+      {
+       "q": "Simitata aur chunav ka rishta batao.",
+       "a": "Sadhan simit hain isliye sab kuchh nahi mil sakta - chunav karna padta hai."
+      },
+      {
+       "q": "Avsar lagat ka ek udaharan do.",
+       "a": "Ek film dekhne ke do ghante me padhaai chhoot gayi - wahi avsar lagat."
+      },
+      {
+       "q": "Arthik vyavastha ke teen prakar likho.",
+       "a": "Bazaar (market), kendriya niyojit (planned), mishrit (mixed)."
+      },
+      {
+       "q": "Bharat me kaun sa prakar hai?",
+       "a": "Mishrit - sarkar aur niji kshetra dono kaam karte hain."
+      },
+      {
+       "q": "Kar aur subsidy me farak batao.",
+       "a": "Kar sarkar ko paisa deta hai; subsidy sarkar ki madat se kisi cheez ka daam ghatta hai."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Praakritik aur manav sadhan ke do-do udaharan.",
+       "a": "Praakritik: zameen, paani; manav: shram, hunar, samay, punji."
+      },
+      {
+       "q": "Sarkar kar ke paise se kya-kya karti hai?",
+       "a": "Sadak, rail, bijli, school, aspatal, raksha aur ghareeb-yojnaayein."
+      },
+      {
+       "q": "Parivar ka budget aur desh ka budget kaise milte hain?",
+       "a": "Dono aay ko khaarchon me baantte hain - zaroorat pehle, ichha baad me."
+      },
+      {
+       "q": "Teen mool sawaal apne shabdon me likho.",
+       "a": "Kya banana hai? Kaise banana hai (takneek)? Kis ke liye banana hai (baantwara)?"
+      }
+     ],
+     "deep": true
     }
    ],
    "tag": "board-enriched"
@@ -301,5 +519,17 @@
    "title": "Yaad rakho",
    "text": "Chunav karna hi economics hai - kyunki srot simit hai."
   }
- ]
+ ],
+ "deep_points": [
+  "Arthashastra wo vishay hai jo batata hai ki log simit srot se apni zarooratein kaise poori karte hain.",
+  "Simit srot (scarcity) hi arthashastra ki jad hai - isliye har cheez nahi mil sakti.",
+  "Avsar lagat (opportunity cost): ek cheez chunne par doosri chhodni padti hai - us chhode hue ka maan.",
+  "Teen bade sawaal: kya utpadan karein? kaise utpadan karein? kiske liye utpadan karein?",
+  "Arthik vyavastha ke prakar: bazaar (market) vyavastha, kendriya niyojit (planned) aur mishrit (mixed) - Bharat mixed hai.",
+  "Bharat me mishrit vyavastha hai - sarkar aur niji kshetra dono kaam karte hain.",
+  "Sankalan (budget) se parivar apna paisa baantta hai - yahi chhota arthashastra hai.",
+  "Kar (tax), subsidy aur yojnaon se sarkar samajik nyay laati hai."
+ ],
+ "deepened": true,
+ "deep_prefix": 2
 }

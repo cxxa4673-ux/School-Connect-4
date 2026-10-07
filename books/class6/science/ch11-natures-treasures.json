@@ -15,8 +15,298 @@
    "text": "Jungle, paani, khanij - prakriti ka khazana!"
   },
   {
+   "type": "h2",
+   "text": "1. Prakriti ke khazane (natural resources)",
+   "deep": true
+  },
+  {
    "type": "p",
-   "text": "Prakriti se humein milta hai: hawa, paani, mitti, khanij, jungle aur oorja."
+   "text": "Hawa, paani, mitti, jungle, jaanwar, dhoop aur khanij - ye sab woh khazane hain jo prakriti ne hume diye hain. Inhe prakritik sansadhan (natural resources) kehte hain. Hum in par zinda rehte hain: saans ke liye hawa, peene ke liye paani, khane ke liye mitti aur fasal, aur dhup se urja.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Ye sansadhan do tarah ke hote hain: navikarniya (renewable) - jo phir se ban sakte hain ya rukte nahi, jaise dhoop, hawa, paani aur paudhe; aur anavikarniya (non-renewable) - jo simit matra me hain aur khatam ho sakte hain, jaise koyle, petroleum (khaas tel), gas aur khanij. Anavikarniya sansadhan lakhon saalon me bante hain - matlab ek baar khatam, hamesha ke liye khatam.",
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Hawa (air): hamari pehli zaroorat",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Hawa me kai gason ka mishran hai: lagbhag 78% nitrogen (naitrojn), 21% oxygen (ksijn), thodi si carbon dioxide (0.04%) aur argon jaise doosri gas. Oxygen sabhi jeevon ke shwasan ke liye zaroori hai aur carbon dioxide paudhon ke khane banane ke liye.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Hawa ko saaf rakhna hamara kaam hai. Gaadiyon ka dhuan, karkhanon ka dhuan, kachra jalana aur patakhe - ye hawa me zehreeli gason aur chhoti-moti dhool (PM) milaate hain. Pradushit hawa se khansi, dama aur lambe samay me phephdon ki beemaariyan hoti hain. Hawa saaf karne ke liye: ped lagao, public transport ya cycle chalao, kachra na jalao, aur mask pehen kar safai karo.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Hawa me gas",
+    "Lagbhag matra",
+    "Kaam"
+   ],
+   "rows": [
+    [
+     "Nitrogen",
+     "78%",
+     "Protein aur khad me kaam aati hai"
+    ],
+    [
+     "Oxygen",
+     "21%",
+     "Shwasan aur jalne ke liye"
+    ],
+    [
+     "Carbon dioxide",
+     "0.04%",
+     "Paudhon ka khana banana"
+    ],
+    [
+     "Argon aur anya",
+     "0.93%",
+     "Kam matra me paida hoti hai"
+    ],
+    [
+     "Jal-bhaap",
+     "0-4% (badalta hai)",
+     "Baadal aur baarish"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Paani: zindagi ka aadhaar",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Hamare shareer ka lagbhag do-tihai (65-70%) hissa paani hai. Paani ke bina koi fasal nahi, koi janwar nahi, koi jeevan nahi. Phir bhi saaf paani bahut kam hai - 97% paani samundron ka khaara hai aur sirf 3% meetha, jisme se bhi zyada pol aur barf me jama hai.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Bhoomi ke andar jama paani ko bhoomigat jal (groundwater) kehte hain; uske upar ki satah ko jal-starr (water table) kehte hain. Agar hum bore-yayell se zyada paani nikaalein, to jal-star neeche chala jaata hai aur kuye sookhne lagte hain. Isliye baarish ka paani zameen me utaarna (rainwater harvesting) sabse zaroori kaam hai - yaad rakho: jitna paani hum nikaalte hain, utna hi wapas bhi jaana chahiye.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Paani bachaane ka tarika",
+    "Kya karte hain",
+    "Fayda"
+   ],
+   "rows": [
+    [
+     "Rainwater harvesting",
+     "Chhat ka paani tanki/ zameen me bhejna",
+     "Jal-star bhara rehta hai"
+    ],
+    [
+     "Drip sinchai",
+     "Boond-boond paani sinchai",
+     "Kheti me 50% paani bachta hai"
+    ],
+    [
+     "Nal band rakhna",
+     "Brush/nahate samay nal band",
+     "Roz sau litre tak bachta hai"
+    ],
+    [
+     "Leak theek karna",
+     "Toote nal/pipe turant theek",
+     "Bekaar ka nuksan rukta hai"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "4. Mitti: hamari kheti ki maa",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Mitti pattharon ke tutne-futne se banti hai - isme saikdon saal lagte hain! Mitti ki upar wali teh me sade hue patte aur jeev mil kar humus banate hain, jo mitti ko palmewan (fertile) banata hai. Mitti ke teen kaam hain: paudhon ko sahara, paani rok-na aur poshan dena.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Tez hawa, paani ka bahav aur ped kaatna mitti ko baha le jaate hain - ise mitti ka khatraav (soil erosion) kehte hain. Mitti bachaane ke liye: ped lagao, dhaan ke khet me seedhi dhalaan par seedhi (terrace) banao, kontur (contour) par hal chalao aur zameen ko khali na chhodo.",
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "5. Jungle, jaanwar aur khanij",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Jungle hawa saaf karte hain, baarish laate hain, mitti ko pakad kar rakhte hain aur hazaaron jeevon ko ghar dete hain. Jungle kaatne se baarish ka chakra bigadta hai, mitti bahti hai aur jaanwar beghar ho jaate hain. Isi liye rashtriya udyan (national parks), abhyaranya (sanctuaries) aur biosphere reserves banaye gaye hain, aur \"Project Tiger\" jaise karyakram chalte hain.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Mitti ke andar milne wale dhaatuon aur padarthon ko khanij (minerals) kehte hain - loha, aluminium, taamba, sona, koyla aur petroleum. Ye anavikarniya hain, isliye inka samajhdari se istemal karo: recycle karo, bijli bachao (koyle se hi bijli banti hai), aur solar-wind jaisi navikarniya urja apnao.",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Koyle, dhoop, paani aur petroleum me se kaun-kaun navikarniya hain aur kyun?",
+     ""
+    ],
+    [
+     "(1) Navikarniya: dhoop aur paani - ye prakriti me lagatar milte rehte hain aur khatam nahi hote.",
+     ""
+    ],
+    [
+     "(2) Anavikarniya: koyla aur petroleum - ye zameen ke andar lakhon saalon me bane hain aur simit hain.",
+     ""
+    ],
+    [
+     "(3) Inka jalna hawa me carbon dioxide badhaata hai, isliye solar aur wind urja behtar hai.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Do aam galtiyan: (1) \"paani to bahut hai, kabhi khatam nahi hoga\" - nahi, saaf paani bahut kam hai; (2) \"ped to har jagah ugte hain, kaatne se farak nahi\" - nahi, jungle ek bar khatam hua to uske jeev aur mitti phir nahi lautte."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Ek hafte ka paani audit",
+   "text": "Ek hafte tak apne ghar me dekho: kitni baar nal khula chhoot gaya, kitna paani bekaar baha, aur kitne ped tumhare aas-paas kaate gaye. Ek kopi me likho aur ghar walon ke saath milkar ek chhota lakshya banao - jaise \"saptah me 20 litre paani bachana\".",
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "6. Sanrakshan ke andolan: chhote kadam, bada badlav",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Bharat me prakriti bachaane ke kayee andolan huye hain. 1970 ke dashak me uttarakhand ke vanon ko bachane ke liye gaonwalon ne ped se lipat kar unhe kaatne nahi diya - ise Chipko Andolan kehte hain. 1980 me Project Tiger chala, jisse baagh ki ginti badhi. Van Mahotsav me har saal lakhon ped lagaye jaate hain. In sab ne dikhaya ki chhote-chhote kadam mil kar bada badlav laate hain.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Aaj sabse zaroori baat hai \"teen R\": Reduce (kam karo), Reuse (dobara use karo), Recycle (naya banao). Iske saath kachra alag karo - geela kachra khaad (compost) banta hai, sookha kachra recycle hota hai. Plastic ki bhasa me kam karo, kapde ka thaila rakho, bottle har baar dobara bharo.",
+   "deep": true
+  },
+  {
+   "type": "p",
+   "text": "Urja bachana bhi sanrakshan hai. Koyle aur petroleum se bijli banti hai, aur unka dhuaan hawa ko kharab karta hai. Bijli bachao: bina zaroorat pankha-light band karo, LED lagao, aur ghar me solar chulhe ya solar panel lagaao. Kheti me gobar ka gas plant (biogas) banaya jaata hai, jisse khaana banta hai aur khaad bhi milti hai.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Andolan/tarika",
+    "Kya tha",
+    "Natija"
+   ],
+   "rows": [
+    [
+     "Chipko Andolan",
+     "Ped se lipat kar bachaana",
+     "Jungle katna ruka"
+    ],
+    [
+     "Project Tiger",
+     "Baagh ke kshetr sanrakshit",
+     "Baagh ki ginti badhi"
+    ],
+    [
+     "Rainwater harvesting",
+     "Baarish ka paani zameen me bhejna",
+     "Jal-star bharta hai"
+    ],
+    [
+     "Van Mahotsav",
+     "Har saal ped lagana",
+     "Hariyali aur chhaya"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Ek gaon me kue ka paani neeche ja raha hai. Gaonwalon ko teen upay batao.",
+     ""
+    ],
+    [
+     "(1) Baarish ka paani chhat se tanki me ya zameen me bhejo (rainwater harvesting) - isse jal-star badhta hai.",
+     ""
+    ],
+    [
+     "(2) Sinchai me drip/spray lagao, flood sinchai band karo - yahi paani zyada kaam aayega.",
+     ""
+    ],
+    [
+     "(3) Khet ke kinare ped lagao aur jhadiyan rakho - isse paani zameen me soakh-ta hai aur mitti bhi nahi bahti.",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Sanrakshan ka asaan niyam: jitna le rahe ho, utna wapas bhi do - paani, mitti, jungle, sab ke liye. Isko sustainable istemal kehte hain."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Chipko Andolan ka mool sandesh kya tha?   (Uttar: Jungle hamein zinda rakhte hain, isliye unhe bachana sabki zimmedari hai - ped kaatne ke badle bachane chahiye.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Ghar ka kachra audit",
+   "text": "Ek saptaah tak roz dekho ki ghar me kaunsa kachra sabse zyada nikla - geela ya sookha? Plastic ke kitne tukde? Ant me do tarike likho jinse agle saptaah ye ghat sake.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Prakriti se humein milta hai: hawa, paani, mitti, khanij, jungle aur oorja."
+   ],
+   "deep": true
   },
   {
    "type": "qbox",
@@ -39,18 +329,6 @@
    "tag": "intext-mined"
   },
   {
-   "type": "p",
-   "text": "Jungle hamein lakdi, phal, dawa, oxygen aur jeevon ka ghar dete hain."
-  },
-  {
-   "type": "p",
-   "text": "Khanij (minerals): loha, taamba, koyal, abhrak - zameen ke andar milte hain."
-  },
-  {
-   "type": "p",
-   "text": "Nadiyaan, jhilein aur bhoomigat jal (ground water) - paani ke srot."
-  },
-  {
    "type": "qbox",
    "kind": "intext",
    "title": "Paath ke beech ke prashn",
@@ -65,22 +343,6 @@
     }
    ],
    "tag": "intext-mined"
-  },
-  {
-   "type": "p",
-   "text": "Ye srot anant nahi hain - kuch khatam ho jaate hain (koyal, petroleum)."
-  },
-  {
-   "type": "p",
-   "text": "Bachat ke tarike: 3R, jal sanchay, bijli bachat, ped lagana."
-  },
-  {
-   "type": "p",
-   "text": "Bharat me koyal, loha aur abhrak bahut milta hai - isliye yeh hamare liye keemti hain."
-  },
-  {
-   "type": "p",
-   "text": "Surakshit rakho, warna kal ke bachchon ko kuch nahi milega."
   },
   {
    "type": "table",
@@ -202,6 +464,64 @@
        "a": "3R, jal sanchay, bijli bachat, ped lagana - accept sensible."
       }
      ]
+    },
+    {
+     "name": "Aage ke prashn (jawab ke saath)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Prakritik sansadhan kya hain? Do naam likho.",
+       "a": "Prakriti se milne wale upyogi padarth - jaise hawa, paani, mitti, jungle, khanij."
+      },
+      {
+       "q": "Navikarniya aur anavikarniya me farak likho.",
+       "a": "Navikarniya phir ban jaate hain (dhoop, hawa, paani); anavikarniya simit hain aur khatam ho jaate hain (koyla, petroleum)."
+      },
+      {
+       "q": "Hawa me oxygen ki matra kitni hai aur uska kya kaam hai?",
+       "a": "Lagbhag 21% - ye shwasan (saans) ke liye zaroori hai."
+      },
+      {
+       "q": "Jal-star (water table) kya hai?",
+       "a": "Zameen ke andar paani ki upri satah, jiske neeche ki mitti paani se bhari hoti hai."
+      },
+      {
+       "q": "Mitti ka khatraav rokne ke do tarike likho.",
+       "a": "Ped lagana aur terrace/contour kheti - isse mitti bah kar nahi jaati."
+      },
+      {
+       "q": "Bijli bachana koyle bachaane se kaise juda hai?",
+       "a": "Bijli zyada tar koyle se banti hai; kam bijli = kam koyla = kam pradushan aur lambi umar."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas: sanrakshan",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Chipko Andolan kis liye hua tha?",
+       "a": "Vanon ko kaatne se bachane ke liye - logon ne ped se lipat kar unhe bachaya."
+      },
+      {
+       "q": "Teen R ka kya matlab hai?",
+       "a": "Reduce (kam karo), Reuse (dobara use karo), Recycle (naya banao)."
+      },
+      {
+       "q": "Geela kachra kaise kaam aata hai?",
+       "a": "Use khaad (compost) bana kar khet me daala jaata hai, jisse mitti ki upjau shakti badhti hai."
+      },
+      {
+       "q": "Bijli bachana sanrakshan kaise hai?",
+       "a": "Bijli koyle se banti hai; kam bijli ka matlab kam koyla jalna, kam pradushan."
+      },
+      {
+       "q": "Biogas ka ek fayda likho.",
+       "a": "Gobar se gas banti hai - ise khane pakane me use karte hain aur bachi khaad khet me."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -211,5 +531,10 @@
    "title": "Yaad rakho",
    "text": "Prakriti ka khazana anant nahi - sambhal kar use karo."
   }
- ]
+ ],
+ "deep_points": [
+  "Prakriti se humein milta hai: hawa, paani, mitti, khanij, jungle aur oorja."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

@@ -15,20 +15,194 @@
    "text": "Plus aur minus ka khel - integers!"
   },
   {
-   "type": "p",
-   "text": "Integers me poorna sankhyayein, unke negative aur zero shaamil hain: ..., -3, -2, -1, 0, 1, 2, 3, ..."
+   "type": "h2",
+   "text": "1. Integers kya hain?",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Jod ke niyam: same sign wale jodo aur sign rakho; alag sign wale ghatavo aur bade ka sign rakho."
+   "text": "Positive numbers (+1, +2, +3), negative numbers (-1, -2, -3) aur zero - sab milkar integers kehlate hain. Negative numbers hamare aas-paas hain: temperature -5 degreeC, bank me udhar -500 rupye, samundar ki gehrai -200 m, lift ka -2 floor.",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sthiti",
+    "Integer"
+   ],
+   "rows": [
+    [
+     "Subah 8 baje",
+     "+8 ya 8"
+    ],
+    [
+     "Jaisalmer me -5 degreeC",
+     "-5"
+    ],
+    [
+     "Bank se 500 rupye udhar",
+     "-500"
+    ],
+    [
+     "Lift ka doosra tala (basement)",
+     "-2"
+    ],
+    [
+     "Samudra tal se 200 m neeche",
+     "-200"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Jod-ghatav ke niyam",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Ghatav = ulta sankhya ka jod: 5 - (-3) = 5 + 3 = 8."
+   "text": "Number line par jod \"aage badhna\" (positive) aur ghatav \"peeche hatna\" (negative ki taraf) hai. Same chinh ho to joro aur chinh rakh do: (-4) + (-3) = -7. Alag chinh ho to bada ghatao aur bade ka chinh lagao: (-7) + 4 = -3 (kyunki 7 bada hai).",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kriya",
+    "Niyam",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Jod (same chinh)",
+     "joro, chinh wahi",
+     "(-4) + (-3) = -7"
+    ],
+    [
+     "Jod (alag chinh)",
+     "bada ghatao, bade ka chinh",
+     "(-7) + 3 = -4"
+    ],
+    [
+     "Ghatav",
+     "ghatane wale ka chinh badal kar joro",
+     "5 - (-3) = 5 + 3 = 8"
+    ],
+    [
+     "Guna",
+     "(-) x (+) = (-), (-) x (-) = (+)",
+     "(-2) x 4 = -8"
+    ],
+    [
+     "Bhaag",
+     "guna ke jaise chinh",
+     "(-12) / (-4) = +3"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Guna-bhaag ka chinh (sign)",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Guna-bhaag ke niyam: (-) x (-) = (+), (-) x (+) = (-)."
+   "text": "Guna/bhaag me sirf chinh ka khel hai: do same chinh ka jawab positive, do alag chinh ka jawab negative. Jaise (-3) x (-5) = +15, (-20) / 4 = -5, 6 x (-2) = -12. Yaad rakhne ka aasan tarika: \"dost ka dost dost, dushman ka dushman dost; dushman ka dost dushman\".",
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: (-35) / 7 + (-4) x 3 - (-2) ka jawab nikaalo.",
+     ""
+    ],
+    [
+     "(1) BODMAS: pehle bhaag aur guna.",
+     ""
+    ],
+    [
+     "(2) (-35) / 7 = -5.",
+     ""
+    ],
+    [
+     "(3) (-4) x 3 = -12.",
+     ""
+    ],
+    [
+     "(4) Ab: -5 + (-12) - (-2).",
+     ""
+    ],
+    [
+     "(5) -5 + (-12) = -17; phir -17 - (-2) = -17 + 2 = -15.",
+     ""
+    ],
+    [
+     "(6) Ant me likho: jawab -15. (Chinh ka dhyan har kadam par rakho.)",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: ghatav ke waqt chinh badalna bhool jaana - jaise 7 - (-2) ko 7 - 2 = 5 likh dena. Asal me 7 - (-2) = 7 + 2 = 9 hota hai (\"minus minus plus\")."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: kisi bhi integer ka opposite (aisa hi number ulta chinh) jodne par jawab 0 aata hai: 7 + (-7) = 0. Isi tarah 0 na positive hai na negative."
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "-8 + 5 = ?   (Uttar: -3.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "(-6) x (-7) = ?   (Uttar: +42.)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Number line par khel",
+   "text": "Ek number line banao (-10 se +10). Us par chalkar dikhao: (1) 3 + (-7), (2) -2 + 5, (3) -4 - 3. Ant me likho: kis kriya me number line kis taraf chali.",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Integers me poorna sankhyayein, unke negative aur zero shaamil hain: ..., -3, -2, -1, 0, 1, 2, 3, ...",
+    "Jod ke niyam: same sign wale jodo aur sign rakho; alag sign wale ghatavo aur bade ka sign rakho.",
+    "Ghatav = ulta sankhya ka jod: 5 - (-3) = 5 + 3 = 8.",
+    "Guna-bhaag ke niyam: (-) x (-) = (+), (-) x (+) = (-)."
+   ],
+   "deep": true
   },
   {
    "type": "numberline",
@@ -157,6 +331,68 @@
        "a": "-3 + 5 = +2; do manzil upar."
       }
      ]
+    },
+    {
+     "name": "Aage ke prashn (jawab ke saath)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Integer kya hai?",
+       "a": "Pos, neg numbers aur 0 - sab milkar."
+      },
+      {
+       "q": "(-9) + (-4) = ?",
+       "a": "-13."
+      },
+      {
+       "q": "6 - (-2) = ?",
+       "a": "8."
+      },
+      {
+       "q": "(-3) x 5 = ?",
+       "a": "-15."
+      },
+      {
+       "q": "(-24) / (-8) = ?",
+       "a": "3."
+      },
+      {
+       "q": "-10 + 10 = ?",
+       "a": "0."
+      }
+     ],
+     "deep": true
+    },
+    {
+     "name": "Aur abhyas: roz ke hisaab",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Ghar me 200 rupye bache, 350 kharch ho gaye - kitna?",
+       "a": "-150 (dar ke)."
+      },
+      {
+       "q": "Taapman -3 se 8 tak pahuncha - kitna badha?",
+       "a": "11 degree."
+      },
+      {
+       "q": "(-5) + 12 - 3 = ?",
+       "a": "4."
+      },
+      {
+       "q": "Ek line likho: integers ka fayda?",
+       "a": "Udhar, gehrai aur thand ke hisaab sahi dikhte hain."
+      },
+      {
+       "q": "(-2) x (-3) x (-1) = ?",
+       "a": "-6 (teen negative - jawab negative)."
+      },
+      {
+       "q": "Ek pankha 5 foot uupar aur -3 foot neeche - kul?",
+       "a": "2 foot uupar."
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -166,5 +402,13 @@
    "title": "Yaad rakho",
    "text": "Do minus milkar plus ban jaate hain."
   }
- ]
+ ],
+ "deep_points": [
+  "Integers me poorna sankhyayein, unke negative aur zero shaamil hain: ..., -3, -2, -1, 0, 1, 2, 3, ...",
+  "Jod ke niyam: same sign wale jodo aur sign rakho; alag sign wale ghatavo aur bade ka sign rakho.",
+  "Ghatav = ulta sankhya ka jod: 5 - (-3) = 5 + 3 = 8.",
+  "Guna-bhaag ke niyam: (-) x (-) = (+), (-) x (+) = (-)."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }

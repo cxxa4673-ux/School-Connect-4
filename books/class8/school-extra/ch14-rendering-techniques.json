@@ -15,24 +15,191 @@
    "text": "Drawing and Rendering Techniques (Art Education) - padho, samjho, karo."
   },
   {
-   "type": "p",
-   "text": "Rendering - chitr me 3D prabhav (effect)."
+   "type": "h2",
+   "text": "1. Rendering kya hai?",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Light source decide karo - uske hisaab se shade."
+   "text": "Rendering matlab chitr me gehrai (depth) aur 3D prabhav lana - jaise gola (sphere) ko kaagaz par \"thos\" dikhana. Iske teen bade saadhan: roshni (light), chhaya (shadow) aur tone (gehra-halka rang). Rendering ke bina chitr \"flat\" lagta hai - jaise chart par bana ghar surya ki taraf se hi dikhta hai. Isliye pehle tai karo ki roshni kahan se aa rahi hai - uske hisaab se har cheez par \"light side\" aur \"shadow side\" banegi",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Matlab"
+   ],
+   "rows": [
+    [
+     "Rendering",
+     "Chitr me 3D prabhav - gehrai lana"
+    ],
+    [
+     "Light source",
+     "Roshni ki disha - sooraj/bulb"
+    ],
+    [
+     "Highlight",
+     "Sabse roshni wala hissa"
+    ],
+    [
+     "Shadow",
+     "Chhaya - jahan roshni nahi pahunchti"
+    ],
+    [
+     "Tone",
+     "Ek hi rang ke gehra-halka roop"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "2. Techniques - kaam karne ke tarike",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Gehra-chhaya (shadow) se vastu ubharti hai."
+   "text": "Techniques: (1) Hatching - paas-paas seedhi rekhaon se gehraai (2) Cross-hatching - rekhaon ko cross karke zyada gehraai (3) Stippling - chhote binduyon (dots) se shading (4) Blending - pencil/kaagaz se mulayam (smooth) naam (5) Smudging - ragad kar phailana (6) Scribbling - tedhi-medhi rekhaon se texture. Aur \"tonal value\" - safed se kaale tak ek ladder, jisse pata chale kaunsi jagah kitni gehari hogi",
+   "deep": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Technique",
+    "Kaise",
+    "Kahan achha lage"
+   ],
+   "rows": [
+    [
+     "Hatching",
+     "Paas-paas lines",
+     "Patte, kapda, chhat"
+    ],
+    [
+     "Cross-hatching",
+     "Lines ko cross",
+     "Gehra chhaya - ped, deewar"
+    ],
+    [
+     "Stippling",
+     "Bindu se shading",
+     "Aasman, chehra"
+    ],
+    [
+     "Blending",
+     "Mulayam ragad",
+     "Gola, phal, gaal"
+    ],
+    [
+     "Smudging",
+     "Ungli/kaagaz se phailana",
+     "Dhuaan, badal"
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "h2",
+   "text": "3. Prakriti se seekho - practice",
+   "deep": true
   },
   {
    "type": "p",
-   "text": "Blending se mulayam (smooth) roop."
+   "text": "Prakriti sabse bada guru hai: seb ka gola, kelaa ka curve, patta ki naas - har cheez me light-shadow ka khel hai. Practice ke paanch step: (1) pehle halka outline banao (HB pencil), (2) light ki disha maano, (3) ek hi jagah se shading shuru - sabse gehra hissa pehle, (4) tone ladder banao (safed, halka, madhyam, gehra, kaala), (5) aakhir me highlight chhodo - roshni ka bindu kabhi mat bharna. Roz 15 minute ka abhyas saikdon trick se behtar hai",
+   "deep": true
   },
   {
-   "type": "p",
-   "text": "Ek chitr me 2-3 technique ka mel."
+   "type": "box",
+   "kind": "example",
+   "title": "Hal kiya hua prashn",
+   "lines": [
+    [
+     "Sawaal: Ek gola (sphere) ka rendering kaise karoge - paanch kadam likho",
+     ""
+    ],
+    [
+     "(1) Pehla kadam: halke haath se gola banao aur light source ki disha tay karo (jaise upar-dahine se)",
+     ""
+    ],
+    [
+     "(2) Doosra: jis taraf roshni hai wahan halka chhodo aur thoda urooj (high) - \"highlight\" chhodo",
+     ""
+    ],
+    [
+     "(3) Teesra: ulti taraf (neeche-baayein) me dheere-dheere cross-hatching se shading karo - sabse gehra kinare par",
+     ""
+    ],
+    [
+     "(4) Chautha: gola ke neeche \"chhaya (cast shadow)\" banao - yahi zameen par tikaata dikhata hai",
+     ""
+    ],
+    [
+     "(5) Paanchva: safed pencil/unghi se kinare mulayam karo (blend) - bas, gola ubhar aaya",
+     ""
+    ]
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "mistakes",
+   "title": "Yahan galti hoti hai",
+   "items": [
+    "Galti: pehle hi kaali pencil (6B) se shuru karna aur highlight bhi bhar dena. Hamesha 2H-2B se shuru karo aur \"kaala\" sabse aakhir me - warna chitr ganda aur flat lagta hai. Highlight ka chhoote rehna hi chitr me jaan daalta hai"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "items": [
+    "Yaad rakho: \"pencil grade\" - H (hard, halka), B (black, gehra), HB beech ka. Rendering me 2H outline ke liye, 2B shading ke liye aur 6B sabse gehra hisse ke liye - aur blending ke liye kaagaz ki \"stump\" ya ungli"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Rendering ka matlab?   (Uttar: Chitr me 3D prabhav - gehrai aur chhaya lana)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "intext",
+   "title": "Turant jaancho",
+   "items": [
+    "Hatching aur stippling me antar?   (Uttar: Hatching rekhaon se; stippling binduyon se)"
+   ],
+   "deep": true
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Tone ladder",
+   "text": "Ek halki pencil se 5 dabbe banao: safed, halka, madhyam, gehra, kaala Phir ek seb (ya gola) banao - isi ladder ke hisaab se shading karo",
+   "deep": true
+  },
+  {
+   "type": "h3",
+   "text": "Mukhya bindu - ek nazar me",
+   "deep": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Rendering - chitr me 3D prabhav (effect).",
+    "Light source decide karo - uske hisaab se shade.",
+    "Gehra-chhaya (shadow) se vastu ubharti hai.",
+    "Blending se mulayam (smooth) roop.",
+    "Ek chitr me 2-3 technique ka mel."
+   ],
+   "deep": true
   },
   {
    "type": "table",
@@ -152,6 +319,37 @@
        "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
       }
      ]
+    },
+    {
+     "name": "Abhyas (uttar sahit)",
+     "type": "extra",
+     "items": [
+      {
+       "q": "Highlight kya hai?",
+       "a": "Sabse roshni wala hissa - sabse pehle chhoda jaata hai"
+      },
+      {
+       "q": "Chhaya (shadow) kyun zaroori?",
+       "a": "Isse vastu zameen par tiki aur thos dikhti hai"
+      },
+      {
+       "q": "Kaunsi pencil outline ke liye?",
+       "a": "2H (hard, halki)"
+      },
+      {
+       "q": "Blending ka faayda?",
+       "a": "Shading mulayam - tokhe (smooth) roop"
+      },
+      {
+       "q": "Tone ladder kya hai?",
+       "a": "Safed se kaale tak gehraai ka kram"
+      },
+      {
+       "q": "Rendering me sabse aakhri kaam?",
+       "a": "Sabse gehra hissa aur ant me jaanch - highlight chhoda rahe"
+      }
+     ],
+     "deep": true
     }
    ]
   },
@@ -161,5 +359,14 @@
    "title": "Yaad rakho",
    "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
   }
- ]
+ ],
+ "deep_points": [
+  "Rendering - chitr me 3D prabhav (effect).",
+  "Light source decide karo - uske hisaab se shade.",
+  "Gehra-chhaya (shadow) se vastu ubharti hai.",
+  "Blending se mulayam (smooth) roop.",
+  "Ek chitr me 2-3 technique ka mel."
+ ],
+ "deepened": true,
+ "deep_prefix": 1
 }
