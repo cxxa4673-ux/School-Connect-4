@@ -56,13 +56,6 @@
     "reason": "Genuine repeat: jne-2010pre paper file independently contains this Q."
   },
   {
-    "keepPaper": "2011 | AIPMT | Prelims",
-    "chapter": "Some Basic Concepts of Organic Chemistry",
-    "keepStemContains": "most reactive towards electrophilic",
-    "toPaper": "2010 | AIPMT | Prelims",
-    "reason": "Genuine repeat: jne-2010pre paper file independently contains this Q."
-  },
-  {
     "keepPaper": "2012 | AIPMT | Mains",
     "chapter": "Chemical Bonding and Molecular Structure",
     "keepStemContains": "Four diatomic species",

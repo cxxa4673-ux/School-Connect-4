@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-10-07T14:11:58.449Z",
+  "generatedAt": "2026-10-07T14:29:19.164Z",
   "generator": "scripts/build-neet-pyq-admin-csv.mjs",
   "sources": [
     {
@@ -22,7 +22,7 @@
   "totals": {
     "papers": 35,
     "sourceQuestions": 11573,
-    "exported": 6417
+    "exported": 6432
   },
   "skipped": {
     "mcqm": 3,
@@ -36,7 +36,7 @@
   "rescuedSingleKey": 2,
   "rescuedPositional": 0,
   "rescuedMulti": 30,
-  "manualAdded": 34,
+  "manualAdded": 56,
   "duplicatesDropped": 5165,
   "answerConflicts": [
     {
@@ -290,31 +290,67 @@
       "from": "2009 | AIPMT | Main",
       "to": "(dropped: not in printed paper)",
       "reason": "Not in printed AIPMT-2009 paper (belongs to another year)."
+    },
+    {
+      "stem": "whirled in a vertical circle",
+      "from": "2003 | AIPMT | Main",
+      "to": "(dropped: not in printed paper)",
+      "reason": "Not in printed AIPMT-2003 paper (all 50 Phys Qs verified; belongs to another year)."
+    },
+    {
+      "stem": "true for the speed v and the acceleration a",
+      "from": "2003 | AIPMT | Main",
+      "to": "(dropped: not in printed paper)",
+      "reason": "Not in printed AIPMT-2003 paper (belongs to another year)."
+    },
+    {
+      "stem": "taken from earth surface to a height",
+      "from": "2003 | AIPMT | Main",
+      "to": "(dropped: not in printed paper)",
+      "reason": "Not in printed AIPMT-2003 paper (belongs to another year)."
+    },
+    {
+      "stem": "structure of H",
+      "from": "2003 | AIPMT | Main",
+      "to": "(dropped: not in printed paper)",
+      "reason": "Not in printed AIPMT-2003 paper (no H2O2-structure Q; belongs to another year)."
+    },
+    {
+      "stem": "artificial pacemaker",
+      "from": "2003 | AIPMT | Main",
+      "to": "(dropped: not in printed paper)",
+      "reason": "Not in printed AIPMT-2003 paper (belongs to another year)."
+    },
+    {
+      "stem": "both antigens are present",
+      "from": "2003 | AIPMT | Main",
+      "to": "(dropped: not in printed paper)",
+      "reason": "Not in printed AIPMT-2003 paper (belongs to another year)."
     }
   ],
   "missingExplanationsFilled": 69,
   "bySubject": {
-    "Biology": 3180,
-    "Chemistry": 1622,
+    "Biology": 3194,
+    "Chemistry": 1623,
     "Physics": 1615
   },
   "byDifficulty": {
-    "Medium": 6032,
-    "Easy": 367,
+    "Medium": 6033,
+    "Easy": 381,
     "Hard": 18
   },
   "byYear": {
     "2000": 186,
     "2001": 188,
     "2002": 189,
-    "2003": 193,
+    "2003": 200,
     "2004": 177,
     "2005": 191,
     "2006": 191,
     "2007": 200,
-    "2008": 191,
+    "2008": 200,
     "2009": 200,
-    "2010": 313,
+    "2010": 312,
     "2011": 318,
     "2012": 320,
     "2013": 360,
@@ -335,15 +371,15 @@
     "2000 | AIPMT | Main": 186,
     "2001 | AIPMT | Main": 188,
     "2002 | AIPMT | Main": 189,
-    "2003 | AIPMT | Main": 193,
+    "2003 | AIPMT | Main": 200,
     "2004 | AIPMT | Main": 177,
     "2005 | AIPMT | Main": 191,
     "2006 | AIPMT | Main": 191,
     "2007 | AIPMT | Main": 200,
-    "2008 | AIPMT | Main": 191,
+    "2008 | AIPMT | Main": 200,
     "2009 | AIPMT | Main": 200,
     "2010 | AIPMT | Mains": 112,
-    "2010 | AIPMT | Prelims": 201,
+    "2010 | AIPMT | Prelims": 200,
     "2011 | AIPMT | Mains": 118,
     "2011 | AIPMT | Prelims": 200,
     "2012 | AIPMT | Mains": 120,
@@ -371,8 +407,8 @@
   "files": [
     {
       "file": "neet-pyq-2000-2008.csv",
-      "bytes": 1187916,
-      "questions": 1706,
+      "bytes": 1196148,
+      "questions": 1722,
       "years": [
         2000,
         2008
@@ -391,8 +427,8 @@
     },
     {
       "file": "neet-pyq-2009-2013.csv",
-      "bytes": 1140840,
-      "questions": 1511,
+      "bytes": 1139712,
+      "questions": 1510,
       "years": [
         2009,
         2013

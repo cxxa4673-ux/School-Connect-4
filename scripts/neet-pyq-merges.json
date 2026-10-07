@@ -234,5 +234,44 @@
     "stemContains": "The haemoglobin of a human foetus",
     "drop": true,
     "reason": "Not in printed AIPMT-2009 paper (belongs to another year)."
+  },
+  {
+    "paper": "2003 | AIPMT | Main",
+    "stemContains": "whirled in a vertical circle",
+    "drop": true,
+    "reason": "Not in printed AIPMT-2003 paper (all 50 Phys Qs verified; belongs to another year)."
+  },
+  {
+    "paper": "2003 | AIPMT | Main",
+    "stemContains": "true for the speed v and the acceleration a",
+    "drop": true,
+    "reason": "Not in printed AIPMT-2003 paper (belongs to another year)."
+  },
+  {
+    "paper": "2003 | AIPMT | Main",
+    "stemContains": "taken from earth surface to a height",
+    "drop": true,
+    "reason": "Not in printed AIPMT-2003 paper (belongs to another year)."
+  },
+  {
+    "paper": "2003 | AIPMT | Main",
+    "chapter": "Hydrogen",
+    "stemContains": "structure of H",
+    "drop": true,
+    "reason": "Not in printed AIPMT-2003 paper (no H2O2-structure Q; belongs to another year)."
+  },
+  {
+    "paper": "2003 | AIPMT | Main",
+    "chapter": "Body Fluids and Its Circulation",
+    "stemContains": "artificial pacemaker",
+    "drop": true,
+    "reason": "Not in printed AIPMT-2003 paper (belongs to another year)."
+  },
+  {
+    "paper": "2003 | AIPMT | Main",
+    "chapter": "Body Fluids and Its Circulation",
+    "stemContains": "both antigens are present",
+    "drop": true,
+    "reason": "Not in printed AIPMT-2003 paper (belongs to another year)."
   }
 ]
