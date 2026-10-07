@@ -25,7 +25,7 @@ import { Button } from '../ui/Button';
 import { Chip } from '../ui/Chip';
 import { RichText } from '../../utils/mathRenderer';
 import { useApp } from '../../context/AppContext';
-import { AdminNeetPaperCatalog, neetPaperReferences } from './AdminNeetPaperCatalog';
+import { neetPaperReferences } from '../../lib/neetPaperCatalog';
 import { QuestionFilterBar } from './QuestionFilterBar';
 import { useQuestionFilters } from './questionFilters';
 import { datedNeetPyqError } from '../../lib/neetPyqQuestionFormat';
@@ -153,8 +153,6 @@ export const AdminQuestionBankPanel: React.FC = () => {
 
   // Single-add form
   const [showAdd, setShowAdd] = React.useState(false);
-  /** Set only when the admin begins a question from the dated NEET paper catalog. */
-  const [selectedPaperLabel, setSelectedPaperLabel] = React.useState<string | null>(null);
   const [draft, setDraft] = React.useState<QuestionDraft>({
     questionText: '', options: ['', '', '', ''], correctOptionIndex: -1,
     examType: 'JEE Main', subject: 'Physics', chapter: '', topic: '', difficulty: 'Medium', explanation: '',
@@ -289,26 +287,12 @@ export const AdminQuestionBankPanel: React.FC = () => {
     if (res.ok) {
       flash(true, res.message || 'Question add ho gaya.');
       setShowAdd(false);
-      setSelectedPaperLabel(null);
       setDraft({ ...draft, questionText: '', options: ['', '', '', ''], correctOptionIndex: -1, chapter: '', topic: '', explanation: '' });
       refresh();
     } else flash(false, res.message || 'Add fail hua.');
   };
 
   const runParse = () => setParsed(parseBulkImport(rawPaste));
-
-  const choosePaper = (paper: { year: number; shiftOrSet: string }) => {
-    f.setFilter('exam', 'NEET UG');
-    setFilterPaper(paper.shiftOrSet);
-    setSelectedPaperLabel(paper.shiftOrSet);
-    setPage(0);
-    setDraft((d) => ({
-      ...d, questionText: '', options: ['', '', '', ''], correctOptionIndex: -1,
-      chapter: '', topic: '', explanation: '', examType: 'NEET UG',
-      year: paper.year, shiftOrSet: paper.shiftOrSet,
-    }));
-    setShowAdd(true);
-  };
 
   const submitBulk = async () => {
     if (!parsed?.items.length || parsed.errors.length) return;
@@ -439,13 +423,7 @@ export const AdminQuestionBankPanel: React.FC = () => {
           </Button>
           <Button
             variant="ghost"
-            onClick={() => {
-              const opening = !showAdd;
-              setShowAdd(opening);
-              // “Single Add” starts a standalone question, unlike a paper
-              // catalog selection which deliberately locks in a paper label.
-              if (opening) setSelectedPaperLabel(null);
-            }}
+            onClick={() => setShowAdd(!showAdd)}
             className="h-8 px-3 rounded-lg bg-slate-800 border border-slate-700 text-slate-200 text-xs font-bold inline-flex items-center gap-1.5"
           >
             <Plus className="w-3.5 h-3.5" /> Single Add
@@ -540,29 +518,9 @@ export const AdminQuestionBankPanel: React.FC = () => {
         </p>
       )}
 
-      <AdminNeetPaperCatalog onSelectPaper={choosePaper} />
-
       {/* SINGLE ADD */}
       {showAdd && (
         <div className="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2.5">
-          {selectedPaperLabel && (
-            <div
-              role="status"
-              className="rounded-xl border border-sky-400/40 bg-sky-500/10 px-3 py-2 text-xs"
-            >
-              <p className="font-bold text-sky-200">✓ Paper tag auto-filled</p>
-              <p className="mt-0.5 break-words text-slate-200">
-                <span className="text-slate-400">Exam:</span> {draft.examType}
-                <span className="mx-1.5 text-slate-600">•</span>
-                <span className="text-slate-400">Year:</span> {draft.year}
-                <span className="mx-1.5 text-slate-600">•</span>
-                <span className="text-slate-400">Paper:</span> {selectedPaperLabel}
-              </p>
-              <p className="mt-1 text-[11px] leading-relaxed text-slate-400">
-                Sirf paper metadata auto-fill hota hai. Verified question, 4 options, correct answer, subject, chapter aur solution aapko source se add karne honge.
-              </p>
-            </div>
-          )}
           <textarea value={draft.questionText} onChange={(e) => setDraft((d) => ({ ...d, questionText: e.target.value }))} rows={2} placeholder="Question ka text…" className={inputCls} />
           <OptionsEditor
             options={draft.options}

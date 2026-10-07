@@ -7,8 +7,7 @@ import { listPlatformQuestions, updatePlatformQuestion } from '../../../services
 vi.mock('../../../context/AppContext', () => ({
   useApp: () => ({ currentUser: { id: 'owner', email: 'owner@example.com', role: 'admin' } }),
 }));
-vi.mock('../AdminNeetPaperCatalog', () => ({
-  AdminNeetPaperCatalog: () => <div>NEET paper metadata catalog</div>,
+vi.mock('../../../lib/neetPaperCatalog', () => ({
   neetPaperReferences: [{ shiftOrSet: '2015-07-25 | AIPMT | Re-test' }],
 }));
 vi.mock('../../../services/platformContentService', () => ({
