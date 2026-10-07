@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-10-07T14:48:07.051Z",
+  "generatedAt": "2026-10-07T14:50:56.848Z",
   "generator": "scripts/build-neet-pyq-admin-csv.mjs",
   "sources": [
     {
@@ -22,7 +22,7 @@
   "totals": {
     "papers": 35,
     "sourceQuestions": 11573,
-    "exported": 6476
+    "exported": 6487
   },
   "skipped": {
     "mcqm": 3,
@@ -36,7 +36,7 @@
   "rescuedSingleKey": 2,
   "rescuedPositional": 0,
   "rescuedMulti": 30,
-  "manualAdded": 119,
+  "manualAdded": 132,
   "duplicatesDropped": 5165,
   "answerConflicts": [
     {
@@ -446,23 +446,35 @@
       "from": "2001 | AIPMT | Main",
       "to": "2000 | AIPMT | Main",
       "reason": "Year misattribution in scrape: printed AIPMT-2001 Q111 is 'centre of origin of plant', NOT this family-pairing Q; it is AIPMT-2000 Q111 (Career-Point paper, key 2 = row key b). Move to 2000."
+    },
+    {
+      "stem": "fused sodium hydroxide is electrolysed",
+      "from": "2002 | AIPMT | Main",
+      "to": "(dropped: not in printed paper)",
+      "reason": "Not in printed AIPMT-2002 paper (2002's electrolysis Q is Q69 NaCl with Pt/Hg; belongs to another year)."
+    },
+    {
+      "stem": "Dwarfness can be controlled by treating the plant with",
+      "from": "2002 | AIPMT | Main",
+      "to": "(dropped: not in printed paper)",
+      "reason": "Not in printed AIPMT-2002 paper (no dwarfness-GA Q; belongs to another year)."
     }
   ],
   "missingExplanationsFilled": 69,
   "bySubject": {
-    "Biology": 3230,
-    "Chemistry": 1624,
-    "Physics": 1622
+    "Biology": 3238,
+    "Chemistry": 1625,
+    "Physics": 1624
   },
   "byDifficulty": {
-    "Medium": 6029,
-    "Easy": 429,
+    "Medium": 6030,
+    "Easy": 439,
     "Hard": 18
   },
   "byYear": {
     "2000": 200,
     "2001": 200,
-    "2002": 189,
+    "2002": 200,
     "2003": 200,
     "2004": 177,
     "2005": 200,
@@ -490,7 +502,7 @@
   "byPaper": {
     "2000 | AIPMT | Main": 200,
     "2001 | AIPMT | Main": 200,
-    "2002 | AIPMT | Main": 189,
+    "2002 | AIPMT | Main": 200,
     "2003 | AIPMT | Main": 200,
     "2004 | AIPMT | Main": 177,
     "2005 | AIPMT | Main": 200,
@@ -527,8 +539,8 @@
   "files": [
     {
       "file": "neet-pyq-2000-2008.csv",
-      "bytes": 1218755,
-      "questions": 1766,
+      "bytes": 1224389,
+      "questions": 1777,
       "years": [
         2000,
         2008

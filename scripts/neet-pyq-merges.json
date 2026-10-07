@@ -398,5 +398,17 @@
       "toYear": 2000
     },
     "reason": "Year misattribution in scrape: printed AIPMT-2001 Q111 is 'centre of origin of plant', NOT this family-pairing Q; it is AIPMT-2000 Q111 (Career-Point paper, key 2 = row key b). Move to 2000."
+  },
+  {
+    "paper": "2002 | AIPMT | Main",
+    "stemContains": "fused sodium hydroxide is electrolysed",
+    "drop": true,
+    "reason": "Not in printed AIPMT-2002 paper (2002's electrolysis Q is Q69 NaCl with Pt/Hg; belongs to another year)."
+  },
+  {
+    "paper": "2002 | AIPMT | Main",
+    "stemContains": "Dwarfness can be controlled by treating the plant with",
+    "drop": true,
+    "reason": "Not in printed AIPMT-2002 paper (no dwarfness-GA Q; belongs to another year)."
   }
 ]
