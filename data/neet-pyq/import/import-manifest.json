@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-10-07T14:37:02.228Z",
+  "generatedAt": "2026-10-07T14:39:18.609Z",
   "generator": "scripts/build-neet-pyq-admin-csv.mjs",
   "sources": [
     {
@@ -22,7 +22,7 @@
   "totals": {
     "papers": 35,
     "sourceQuestions": 11573,
-    "exported": 6432
+    "exported": 6441
   },
   "skipped": {
     "mcqm": 3,
@@ -36,7 +36,7 @@
   "rescuedSingleKey": 2,
   "rescuedPositional": 0,
   "rescuedMulti": 30,
-  "manualAdded": 65,
+  "manualAdded": 75,
   "duplicatesDropped": 5165,
   "answerConflicts": [
     {
@@ -380,17 +380,23 @@
       "from": "2011 | AIPMT | Prelims",
       "to": "(dropped: not in printed paper)",
       "reason": "Not in printed AIPMT-2011-Screening paper (no skeleton Q in paper; belongs to another year)."
+    },
+    {
+      "stem": "photo-electromotive",
+      "from": "2005 | AIPMT | Main",
+      "to": "(dropped: not in printed paper)",
+      "reason": "Not in printed AIPMT-2005 paper (paper's Semiconductor Qs are Q2/Q35/Q38/Q45; belongs to another year)."
     }
   ],
   "missingExplanationsFilled": 69,
   "bySubject": {
-    "Biology": 3195,
-    "Chemistry": 1621,
-    "Physics": 1616
+    "Biology": 3201,
+    "Chemistry": 1622,
+    "Physics": 1618
   },
   "byDifficulty": {
-    "Medium": 6026,
-    "Easy": 388,
+    "Medium": 6027,
+    "Easy": 396,
     "Hard": 18
   },
   "byYear": {
@@ -399,7 +405,7 @@
     "2002": 189,
     "2003": 200,
     "2004": 177,
-    "2005": 191,
+    "2005": 200,
     "2006": 191,
     "2007": 200,
     "2008": 200,
@@ -427,7 +433,7 @@
     "2002 | AIPMT | Main": 189,
     "2003 | AIPMT | Main": 200,
     "2004 | AIPMT | Main": 177,
-    "2005 | AIPMT | Main": 191,
+    "2005 | AIPMT | Main": 200,
     "2006 | AIPMT | Main": 191,
     "2007 | AIPMT | Main": 200,
     "2008 | AIPMT | Main": 200,
@@ -461,8 +467,8 @@
   "files": [
     {
       "file": "neet-pyq-2000-2008.csv",
-      "bytes": 1196148,
-      "questions": 1722,
+      "bytes": 1201379,
+      "questions": 1731,
       "years": [
         2000,
         2008
