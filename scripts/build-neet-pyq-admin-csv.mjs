@@ -38,7 +38,9 @@
  *         mislabelled them) with a tag noting the single kept key.
  *       * Non-letter answer identifiers (e.g. correct '1' with options
  *         1–4) resolve positionally, else against actual identifiers.
- *   - Genuinely multi-answer rows are SKIPPED — the app only supports
+ *   - Multi-key rows adjudicated in scripts/neet-pyq-multikey.json are
+ *     imported with their hand-verified official key. Other genuinely
+ *     multi-answer rows are SKIPPED — the app only supports
  *     single-correct, and guessing a key would corrupt the bank.
  *   - Dedupe key is NORMALISED (case/whitespace-insensitive) text + options,
  *     so the same question from both sources collapses to one row (prj3's
@@ -357,6 +359,7 @@ const stats = {
   skipped: { mcqm: 0, noAnswer: 0, badAnswer: 0, emptyText: 0, tooLong: 0, badSubject: 0, noChapter: 0 },
   rescuedSingleKey: 0,
   rescuedPositional: 0,
+  rescuedMulti: 0,
   duplicates: 0,
   noExplanation: 0,
 };
@@ -364,6 +367,22 @@ const seen = new Set();
 const keyToRow = new Map();
 const dupPapers = new Map(); // dedupe key → extra paper labels
 const answerConflicts = []; // same normalised key, different keys (kept: first source)
+
+// Hand-adjudicated multi-key rescues (see scripts/neet-pyq-multikey.json).
+// Both sources flag these rows with 2 keys; the file records the single
+// official/chapter-wise key after verifying against keys and solutions.
+let MULTIKEY = null;
+function multiKeyRescue(shiftOrSet, rawText) {
+  if (!MULTIKEY) {
+    try {
+      MULTIKEY = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'scripts/neet-pyq-multikey.json'), 'utf8'));
+    } catch {
+      MULTIKEY = [];
+    }
+  }
+  const nk = normKey(rawText || '');
+  return MULTIKEY.find((m) => m.paper === shiftOrSet && nk.startsWith(normKey(m.stemStartsWith)));
+}
 
 /**
  * Convert one source question. `tax` carries paper + taxonomy:
@@ -374,7 +393,7 @@ function convertQuestion(q, tax) {
   stats.total += 1;
   const typeRaw = String(q.type ?? tax.typeRaw ?? 'mcq');
   const options = asList(q.options);
-  const correct = asList(q.correct_options);
+  let correct = asList(q.correct_options);
   if (!options || options.length < 2 || !Array.isArray(correct) || correct.length === 0) {
     stats.skipped.noAnswer += 1;
     return null;
@@ -386,8 +405,15 @@ function convertQuestion(q, tax) {
       stats.rescuedSingleKey += 1;
       rescuedNote = 'Single key kept (source flagged multi-correct)';
     } else {
-      stats.skipped.mcqm += 1;
-      return null;
+      const rescue = multiKeyRescue(tax.paper.shiftOrSet, q.content);
+      if (rescue && /^[A-Da-d]$/.test(rescue.correctOption || '')) {
+        correct = [String(rescue.correctOption).toUpperCase()];
+        stats.rescuedMulti += 1;
+        rescuedNote = 'Multi-key resolved (hand-verified)';
+      } else {
+        stats.skipped.mcqm += 1;
+        return null;
+      }
     }
   }
   const subject = tax.subject;
@@ -803,6 +829,7 @@ function main() {
     skipped: stats.skipped,
     rescuedSingleKey: stats.rescuedSingleKey,
     rescuedPositional: stats.rescuedPositional,
+    rescuedMulti: stats.rescuedMulti,
     duplicatesDropped: stats.duplicates,
     answerConflicts,
     overridesApplied,
@@ -818,7 +845,7 @@ function main() {
   fs.writeFileSync(path.join(OUT_DIR, 'import-manifest.json'), `${JSON.stringify(manifest, null, 2)}\n`);
 
   console.log(`Papers: ${stats.papers} · source Qs: ${stats.total} · exported: ${stats.converted}`);
-  console.log(`Skipped: ${JSON.stringify(stats.skipped)} · rescued(single/positional): ${stats.rescuedSingleKey}/${stats.rescuedPositional} · dups: ${stats.duplicates} · conflicts: ${answerConflicts.length} · merges: ${mergesApplied.length} · moves: ${movesApplied.length} · expl filled: ${stats.noExplanation}`);
+  console.log(`Skipped: ${JSON.stringify(stats.skipped)} · rescued(single/positional/multi): ${stats.rescuedSingleKey}/${stats.rescuedPositional}/${stats.rescuedMulti} · dups: ${stats.duplicates} · conflicts: ${answerConflicts.length} · merges: ${mergesApplied.length} · moves: ${movesApplied.length} · expl filled: ${stats.noExplanation}`);
   console.log(`By source: ${JSON.stringify(stats.bySource)}`);
   console.log(`Files (${files.length}):`);
   for (const f of files) console.log(`  ${f.file} — ${f.questions} Qs, ${(f.bytes / 1024 / 1024).toFixed(2)} MB`);

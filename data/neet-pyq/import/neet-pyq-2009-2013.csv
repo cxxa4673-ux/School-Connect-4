@@ -8347,6 +8347,7 @@ What sort of reaction is it?",Electrophilic addition-elimination reaction,Free r
 Such reactions take place in slightly acidic
 medium and involve nucleophilic addition of the
 ammonia derivative.",mcq,PYQ | AIPMT/NEET Previous Year | Unit: Organic Chemistry
+Which of the following compounds will give a yellow precipitate with iodine and alkali?,Acetophenone,Methyl acetate,Acetamide,2-Hydroxypropane,a,NEET UG,Chemistry,Aldehydes Ketones and Carboxylic Acids,Tests for Aldehyde and Ketones,2012,2012 | AIPMT | Mains,Medium,![fig](https://neetcare-image.cdn.examgoal.net/7khtfk4jtek38/c964a827-27b1-4471-bfb2-71c7bafc37a7/93c38f40-2644-11ea-9e2f-733b46d80788/file-7khtfk4jtek39-320w.jpg),mcq,PYQ | AIPMT/NEET Previous Year | Unit: Organic Chemistry | Multi-key resolved (hand-verified)
 Chloroamphenicol is an,antifertility drug,antihistaminic,antiseptic and disinfectant,antibiotic-broad spectrum,d,NEET UG,Chemistry,Chemistry in Everyday Life,Chemicals in Medicines,2012,2012 | AIPMT | Mains,Medium,Chloramphenicol is an antibiotic broad spectrum.,mcq,PYQ | AIPMT/NEET Previous Year | Unit: Organic Chemistry
 "In the replacement reaction
 
@@ -8396,6 +8397,21 @@ SO$_{\text{3(g)}}$ $$\rightleftharpoons$$ SO$_{\text{2(g)}}$ + $${1 \over 2}$$ O
 SO$_{\text{3(g)}}$ $$\rightleftharpoons$$ SO$_{\text{2(g)}}$ + $${1 \over 2}$$ O$_{\text{2(g)}}$, K' = $$\sqrt {{1 \over K}} $$
 
 $$ \therefore $$ K' = $$\sqrt {{1 \over {278}}} = $$ 6.0 $$ \times $$ 10$$-$$2",mcq,PYQ | AIPMT/NEET Previous Year | Unit: Physical Chemistry
+Activation energy (E$$a$$) and rate constants (k$_{1}$ and k$_{2}$) of a chemical reaction at two different temperatures (T$_{1}$ and T$_{2}$) are related by,$$\ln {{{k_2}} \over {{k_1}}} = - {{{E_a}} \over R}\left( {{1 \over {{T_1}}} - {1 \over {{T_2}}}} \right)$$,$$\ln {{{k_2}} \over {{k_1}}} = - {{{E_a}} \over R}\left( {{1 \over {{T_2}}} - {1 \over {{T_1}}}} \right)$$,$$\ln {{{k_2}} \over {{k_1}}} = - {{{E_a}} \over R}\left( {{1 \over {{T_2}}} + {1 \over {{T_1}}}} \right)$$,$$\ln {{{k_2}} \over {{k_1}}} = {{{E_a}} \over R}\left( {{1 \over {{T_1}}} - {1 \over {{T_2}}}} \right)$$,b,NEET UG,Chemistry,Chemical Kinetics,Arrhenius Equation,2012,2012 | AIPMT | Mains,Medium,"Let $${k_1} = A{e^{ - {{{E_a}} \over {R{T_1}}}}}$$
+
+$$\ln {k_1} = \ln A - {{{E_a}} \over {R{T_1}}}$$ ......(1)
+
+$${k_2} = A{e^{ - {{{E_a}} \over {R{T_2}}}}}$$
+
+$$\ln {k_2} = \ln A - {{{E_a}} \over {R{T_2}}}$$ ....(2)
+
+From eq.(1) and (2), we have
+
+$$\ln {k_2} - \ln {k_1} = \ln A - {{{E_a}} \over {R{T_2}}} - \ln A + {{{E_a}} \over {R{T_1}}}$$
+
+$$ \Rightarrow $$ $$\ln {{{k_2}} \over {{k_1}}} = {{{E_a}} \over R}\left( {{1 \over {{T_1}}} - {1 \over {{T_2}}}} \right)$$
+
+$$ \Rightarrow $$ $$\ln {{{k_2}} \over {{k_1}}} = - {{{E_a}} \over R}\left( {{1 \over {{T_2}}} - {1 \over {{T_1}}}} \right)$$",mcq,PYQ | AIPMT/NEET Previous Year | Unit: Physical Chemistry | Multi-key resolved (hand-verified)
 "Standard reduction potentials of the half reactions are given below :
 
 F$_{\text{2(g)}}$ + 2e$$-$$ $$ \to $$ 2F$$-$$$_{\text{(aq)}}$ ; E$^{o}$ = + 2.85 V

@@ -107,5 +107,27 @@
     "stemContains": "closed organ pipe of length 20 cm",
     "move": { "toPaper": "2015-05-03 | AIPMT | Original sitting | CANCELLED", "toYear": 2015 },
     "reason": "prj3/ExamSIDE mislabelled this Q as aipmt-2015 (retest). Ground truth: the official RE-AIPMT paper (Allen Code-A Q136-180) contains no organ-pipe Q; NEETLab tags it plain AIPMT2015 (May sitting). The cancelled paper is missing exactly 1 Physics Q; moving it lands both papers on exactly 180 with perfect 45/45/90 splits."
+  },
+  {
+    "paper": "2014-05-04 | AIPMT | Main",
+    "chapter": "Animal Kingdom",
+    "stemContains": "possesses high capacity of",
+    "keepCorrectOption": "b",
+    "reason": "Same Q twice with reordered options; both copies internally consistent (key b = regeneration). Keep one."
+  },
+  {
+    "paper": "2014-05-04 | AIPMT | Main",
+    "chapter": "Thermodynamics",
+    "stemContains": "2.1 kcal",
+    "keepCorrectOption": "b",
+    "keepStemContains": "hence",
+    "reason": "Same Q twice; one copy's stem is truncated ('...at 300 K' with no question). Keep the complete stem ('Hence, G is'). Key b = -2.7 kcal verified: dH=2.1+2(0.6)=3.3, dG=3.3-6=-2.7."
+  },
+  {
+    "paper": "2017-05-07 | NEET-UG | Main",
+    "chapter": "Animal Kingdom",
+    "stemContains": "spongocoel is lined",
+    "keepStemContains": "poriferans, the spongocoel",
+    "reason": "Same Q twice ('poriferans' vs 'proiferans' typo) with reordered options; both keys point to choanocytes (official NEET 2017 key). Keep the correct spelling."
   }
 ]
