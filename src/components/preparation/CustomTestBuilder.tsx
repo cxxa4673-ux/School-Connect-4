@@ -9,6 +9,7 @@ import {
   validateTemplate,
   type TestTemplate,
 } from "../../lib/preparation";
+import { examMatches } from "../../lib/pyqExamMatch";
 import { Panel, button, field, secondary, PrepSyncNotice } from "./PrepUI";
 import { Button } from '../ui/Button';
 
@@ -43,8 +44,8 @@ function Builder({ questionBank, initialFilters, startExpanded = false }: Builde
     setConfig((c) => ({ ...c, ...p }));
     setMessage("");
   };
-  const bank = (questionBank ?? questions).filter((q) => q.examType === currentExam);
-  const isNeet = currentExam === 'NEET UG';
+  const bank = (questionBank ?? questions).filter((q) => examMatches(q.examType, currentExam));
+  const isNeet = examMatches(currentExam, 'NEET UG');
   const years = [...new Set(bank.map((q) => q.year).filter((y) => Number.isInteger(y) && y > 0))].sort((a, b) => b - a);
   const inYear = bank.filter((q) => !isNeet || !config.year || q.year === config.year);
   const papers = [...new Set(inYear.map((q) => q.shiftOrSet).filter((label): label is string => !!label?.trim()))].sort();
@@ -59,12 +60,14 @@ function Builder({ questionBank, initialFilters, startExpanded = false }: Builde
   ];
   const topics = [...new Set(inPaper
     .filter((q) => (!config.subjects.length || config.subjects.includes(q.subject)) &&
-      (!config.chapters.length || config.chapters.includes(chapterKey(q.examType, q.subject, q.chapter))))
+      (!config.chapters.length ||
+        config.chapters.includes(chapterKey(q.examType, q.subject, q.chapter)) ||
+        config.chapters.includes(chapterKey(currentExam, q.subject, q.chapter))))
     .map((q) => q.topic).filter((topic) => topic?.trim()))].sort();
   const matches = matchingQuestions(bank, config);
   const templates = rows.filter(
     (r) =>
-      r.kind === "template" && r.data.exam === currentExam && !r.data.deleted,
+      r.kind === "template" && examMatches(String(r.data.exam || ''), currentExam) && !r.data.deleted,
   );
   const run = () => {
     const problem = validateTemplate(config, matches.length);

@@ -542,6 +542,24 @@ describe("connected preparation workflows", () => {
     expect(screen.queryByRole('button', { name: 'Practice' })).toBeNull();
   });
 
+  it("shows admin-uploaded PYQs even when exam_type is 'NEET' or 'JEE Mains' while profile is 'NEET UG' or 'JEE Main'", () => {
+    state.currentExam = 'NEET UG';
+    state.questions = [{
+      ...question,
+      id: 'neet-alias-1',
+      examType: 'NEET' as any,
+      year: 2023,
+      subject: 'Biology',
+      chapter: 'Genetics',
+      topic: 'Mendel',
+      questionText: 'Pea plant cross?',
+    }];
+    mount(<PYQExplorer />);
+    expect(screen.queryByText('No questions available yet')).toBeNull();
+    expect(screen.getByText('1 questions')).toBeTruthy();
+    expect(screen.getByRole('heading', { name: 'Biology' })).toBeTruthy();
+  });
+
   it("paginates history and filters custom attempts", () => {
     state.testAttempts = Array.from({ length: 12 }, (_, i) => ({
       id: `a${i}`,

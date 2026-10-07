@@ -1587,13 +1587,16 @@ export async function fetchCollection<RowType>(
     // PYQs showed in the admin panel (narrow, filtered reads) but never in the
     // student PYQ explorer (a broad, paged read).
     const orderColumn = rowKeyColumn(collection);
+    let useOrder = true;
 
     const runPage = (page: number, includeSoftDeleteFilter: boolean) => {
       let query = supabase
         .from(readSource)
-        .select('*')
-        .order(orderColumn, { ascending: true })
-        .range(page * FETCH_PAGE_SIZE, (page + 1) * FETCH_PAGE_SIZE - 1);
+        .select('*');
+      if (useOrder) {
+        query = query.order(orderColumn, { ascending: true });
+      }
+      query = query.range(page * FETCH_PAGE_SIZE, (page + 1) * FETCH_PAGE_SIZE - 1);
 
       if (includeSoftDeleteFilter) {
         query = query.is('deleted_at', null);
@@ -1626,6 +1629,13 @@ export async function fetchCollection<RowType>(
           );
         }
         ({ data, error } = await runPage(page, false));
+      }
+
+      if (error && useOrder && isMissingColumnError(error.message, orderColumn)) {
+        // Read source me order column hi nahi (koi future id-less source) —
+        // bina order ke retry, taaki poora fetch fail na ho.
+        useOrder = false;
+        ({ data, error } = await runPage(page, wantSoftDeleteFilter));
       }
 
       if (error) {

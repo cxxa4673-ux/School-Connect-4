@@ -8,6 +8,7 @@
 import type { ChapterKnowledge } from '../data/chapterKnowledge';
 import type { Flashcard, Question, SubjectName } from '../types';
 import type { PracticeEvent } from './preparation';
+import { examMatches } from './pyqExamMatch';
 import { mulberry32, shuffled as shuffledCopy } from './shuffle';
 
 export interface LibraryCard {
@@ -123,7 +124,7 @@ export function pickDrillQuestions(questions: Question[], opts: DrillOptions = {
   const pool = questions.filter((q) => {
     if (q.questionType === 'numerical' || !q.options || q.options.length < 2) return false;
     if (typeof q.correctOptionIndex !== 'number') return false;
-    if (opts.exam && q.examType !== opts.exam) return false;
+    if (opts.exam && !examMatches(q.examType, opts.exam)) return false;
     if (opts.subjects && !opts.subjects.includes(q.subject)) return false;
     if (opts.subject && opts.subject !== 'All' && q.subject !== opts.subject) return false;
     if (opts.chapter && q.chapter !== opts.chapter) return false;
@@ -194,7 +195,7 @@ export interface ChapterQuestionGroup {
 export function chapterQuestionGroups(questions: Question[], exam: string | null | undefined, subjects: SubjectName[] | null): ChapterQuestionGroup[] {
   const map = new Map<string, ChapterQuestionGroup>();
   questions.forEach((q) => {
-    if (exam && q.examType !== exam) return;
+    if (exam && !examMatches(q.examType, exam)) return;
     if (subjects && !subjects.includes(q.subject)) return;
     const key = `${q.subject}|${q.chapter}`;
     const g = map.get(key) || { subject: q.subject, chapter: q.chapter, count: 0, years: [] };

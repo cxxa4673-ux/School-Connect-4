@@ -1,5 +1,6 @@
 import type { Question, Test, TestAttempt } from "../types";
 import { localDayKey } from "./dailyGoals";
+import { examMatches } from "./pyqExamMatch";
 
 export interface PracticeEvent {
   questionId: string;
@@ -75,7 +76,7 @@ export function ownAttempts(
   exam?: string,
 ) {
   return attempts.filter(
-    (a) => a.userId === uid && !a.isSample && (!exam || a.targetExam === exam),
+    (a) => a.userId === uid && !a.isSample && (!exam || examMatches(a.targetExam, exam)),
   );
 }
 /** One question counts once per day, including questions encountered in both practice and tests. */
@@ -87,12 +88,12 @@ export function dailyActivity(
 ) {
   const ids = new Set(
     events
-      .filter((e) => e.exam === exam && activityDay(e.at) === day)
+      .filter((e) => examMatches(e.exam, exam) && activityDay(e.at) === day)
       .map((e) => e.questionId),
   );
   const todayTests = attempts.filter(
     (a) =>
-      a.targetExam === exam &&
+      examMatches(a.targetExam, exam) &&
       activityDay(a.completedAt) === day &&
       !a.isSample,
   );
@@ -141,10 +142,11 @@ export function questionStats(
 export function matchingQuestions(questions: Question[], t: TestTemplate) {
   return questions.filter(
     (q) =>
-      q.examType === t.exam &&
+      examMatches(q.examType, t.exam) &&
       (!t.subjects.length || t.subjects.includes(q.subject)) &&
       (!t.chapters.length ||
-        t.chapters.includes(chapterKey(q.examType, q.subject, q.chapter))) &&
+        t.chapters.includes(chapterKey(q.examType, q.subject, q.chapter)) ||
+        t.chapters.includes(chapterKey(t.exam, q.subject, q.chapter))) &&
       (!t.year || q.year === t.year) &&
       (!t.paper || q.shiftOrSet === t.paper) &&
       (!t.topic || q.topic === t.topic) &&
