@@ -341,5 +341,41 @@
     "stemContains": "Two vibrating tuning forks produce waves given by",
     "drop": true,
     "reason": "Not in printed AIPMT-2006 paper (2006's beats Q is Q35 with wavelengths 5.0/5.5 m; this tuning-fork stem belongs to AIPMT-2005 Q13)."
+  },
+  {
+    "paper": "2000 | AIPMT | Main",
+    "stemContains": "black body has maximum wavelength",
+    "drop": true,
+    "reason": "Not in printed AIPMT-2000 paper (no black-body Q; belongs to another year)."
+  },
+  {
+    "paper": "2000 | AIPMT | Main",
+    "stemContains": "How enzymes increases the rate",
+    "drop": true,
+    "reason": "Not in printed AIPMT-2000 paper (no such enzyme-rate Q; belongs to another year)."
+  },
+  {
+    "paper": "2000 | AIPMT | Main",
+    "stemContains": "Cation and anion combines in a crystal",
+    "drop": true,
+    "reason": "Not in printed AIPMT-2000 Chemistry paper (paper's crystal Q is Q47 in Physics; belongs to another year)."
+  },
+  {
+    "paper": "2000 | AIPMT | Main",
+    "stemContains": "Differennce between pulmonary artery",
+    "drop": true,
+    "reason": "Duplicate of the paper-verbatim Q127 row ('In which point, pulmonary artery is different...'); keep one."
+  },
+  {
+    "paper": "2000 | AIPMT | Main",
+    "stemContains": "Sternum is connected to ribs by",
+    "drop": true,
+    "reason": "Duplicate of the paper-verbatim Q132 row ('What is the name of joint between ribs and sternum?'); keep one."
+  },
+  {
+    "paper": "2000 | AIPMT | Main",
+    "stemContains": "Mg is a component of",
+    "drop": true,
+    "reason": "Not in printed AIPMT-2000 Biology paper (no Mg Q; belongs to another year)."
   }
 ]

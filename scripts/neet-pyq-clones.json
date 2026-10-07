@@ -89,5 +89,12 @@
     "keepStemContains": "stability of +1 oxidation state",
     "toPaper": "2009 | AIPMT | Main",
     "reason": "Genuine repeat: jne-2009 paper file independently contains this Q."
+  },
+  {
+    "keepPaper": "2001 | AIPMT | Main",
+    "chapter": "Morphology of Flowering Plants",
+    "keepStemContains": "expressing right appropriate pairing",
+    "toPaper": "2000 | AIPMT | Main",
+    "reason": "Genuine repeat (pending 2001-paper check): Career-Point AIPMT-2000 paper Q111 (key 2) matches the kept 2001 row verbatim (key b). If the 2001 paper lacks it, convert to a move."
   }
 ]

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-10-07T14:41:47.181Z",
+  "generatedAt": "2026-10-07T14:45:46.213Z",
   "generator": "scripts/build-neet-pyq-admin-csv.mjs",
   "sources": [
     {
@@ -22,7 +22,7 @@
   "totals": {
     "papers": 35,
     "sourceQuestions": 11573,
-    "exported": 6450
+    "exported": 6464
   },
   "skipped": {
     "mcqm": 3,
@@ -36,7 +36,7 @@
   "rescuedSingleKey": 2,
   "rescuedPositional": 0,
   "rescuedMulti": 30,
-  "manualAdded": 85,
+  "manualAdded": 104,
   "duplicatesDropped": 5165,
   "answerConflicts": [
     {
@@ -392,21 +392,57 @@
       "from": "2006 | AIPMT | Main",
       "to": "(dropped: not in printed paper)",
       "reason": "Not in printed AIPMT-2006 paper (2006's beats Q is Q35 with wavelengths 5.0/5.5 m; this tuning-fork stem belongs to AIPMT-2005 Q13)."
+    },
+    {
+      "stem": "black body has maximum wavelength",
+      "from": "2000 | AIPMT | Main",
+      "to": "(dropped: not in printed paper)",
+      "reason": "Not in printed AIPMT-2000 paper (no black-body Q; belongs to another year)."
+    },
+    {
+      "stem": "How enzymes increases the rate",
+      "from": "2000 | AIPMT | Main",
+      "to": "(dropped: not in printed paper)",
+      "reason": "Not in printed AIPMT-2000 paper (no such enzyme-rate Q; belongs to another year)."
+    },
+    {
+      "stem": "Cation and anion combines in a crystal",
+      "from": "2000 | AIPMT | Main",
+      "to": "(dropped: not in printed paper)",
+      "reason": "Not in printed AIPMT-2000 Chemistry paper (paper's crystal Q is Q47 in Physics; belongs to another year)."
+    },
+    {
+      "stem": "Differennce between pulmonary artery",
+      "from": "2000 | AIPMT | Main",
+      "to": "(dropped: not in printed paper)",
+      "reason": "Duplicate of the paper-verbatim Q127 row ('In which point, pulmonary artery is different...'); keep one."
+    },
+    {
+      "stem": "Sternum is connected to ribs by",
+      "from": "2000 | AIPMT | Main",
+      "to": "(dropped: not in printed paper)",
+      "reason": "Duplicate of the paper-verbatim Q132 row ('What is the name of joint between ribs and sternum?'); keep one."
+    },
+    {
+      "stem": "Mg is a component of",
+      "from": "2000 | AIPMT | Main",
+      "to": "(dropped: not in printed paper)",
+      "reason": "Not in printed AIPMT-2000 Biology paper (no Mg Q; belongs to another year)."
     }
   ],
   "missingExplanationsFilled": 69,
   "bySubject": {
-    "Biology": 3208,
-    "Chemistry": 1624,
-    "Physics": 1618
+    "Biology": 3218,
+    "Chemistry": 1625,
+    "Physics": 1621
   },
   "byDifficulty": {
-    "Medium": 6028,
-    "Easy": 404,
+    "Medium": 6026,
+    "Easy": 420,
     "Hard": 18
   },
   "byYear": {
-    "2000": 186,
+    "2000": 200,
     "2001": 188,
     "2002": 189,
     "2003": 200,
@@ -434,7 +470,7 @@
     "2025": 180
   },
   "byPaper": {
-    "2000 | AIPMT | Main": 186,
+    "2000 | AIPMT | Main": 200,
     "2001 | AIPMT | Main": 188,
     "2002 | AIPMT | Main": 189,
     "2003 | AIPMT | Main": 200,
@@ -473,8 +509,8 @@
   "files": [
     {
       "file": "neet-pyq-2000-2008.csv",
-      "bytes": 1206012,
-      "questions": 1740,
+      "bytes": 1212533,
+      "questions": 1754,
       "years": [
         2000,
         2008
