@@ -13,6 +13,7 @@ import { NeetPaperReferences } from './NeetPaperReferences';
 import { fetchQuestionsSafe, isCollectionTruncated } from '../../services/dataService';
 import { getStorageMode } from '../../lib/config';
 import { mergeDemoQuestions } from '../../lib/pyqEnrich';
+import { examMatches, findBankExamLabel } from '../../lib/pyqExamMatch';
 import { isDemoRecord, isDemoUser, stripDemoRecords } from '../../lib/userScope';
 import {
   scopeKey,
@@ -185,8 +186,25 @@ export const PYQExplorer: React.FC = () => {
   const [builderPrefill, setBuilderPrefill] = useState<Partial<TestTemplate> | undefined>();
 
   /** The home filter panel is gone — the chapter flow owns filtering now,
-   *  so the exam scope simply follows the app-wide current exam. */
+   *  so the exam scope simply follows the app-wide current exam.
+   *  Student ka exam profile se lock hota hai, par admin bank me label thoda
+   *  alag ho sakta hai ('NEET' vs 'NEET UG', 'JEE Mains' vs 'JEE Main'). Pehle
+   *  EXACT match tha — us case me student ko EK bhi question nahi dikhta tha
+   *  (admin panel ko dikhta tha). Ab: exact label bank me ho to wahi, warna
+   *  tolerant match se bank ka asli label use karo. */
   const selectedExam = currentExam;
+  const isNeetExam = examMatches(selectedExam, 'NEET UG');
+  const effectiveExam = useMemo(() => {
+    if (String(selectedExam) === 'All') return 'All';
+    if (bank.some((q) => q.examType === selectedExam)) return selectedExam;
+    return (
+      findBankExamLabel(
+        bank.map((q) => q.examType).filter(Boolean) as string[],
+        selectedExam,
+      ) ?? selectedExam
+    );
+  }, [bank, selectedExam]);
+
   const [completeExamBank, setCompleteExamBank] = useState<{ exam: string; rows: Question[] } | null>(null);
   useEffect(() => {
     // The shared context reads the bank with a bounded, paged query (5,000
@@ -205,7 +223,7 @@ export const PYQExplorer: React.FC = () => {
       return;
     }
     let active = true;
-    const exam = selectedExam;
+    const exam = effectiveExam;
     const load = async (): Promise<Question[]> => {
       // Subject-scoped reads get a 10,000-row bound each, so even the ~15k
       // ExamGOAL JEE Main bank is covered. Done for every exam, not just JEE:
@@ -223,12 +241,12 @@ export const PYQExplorer: React.FC = () => {
     void load().then((rows) => {
       if (!active || !rows.length) return;
       setCompleteExamBank({
-        exam,
+        exam: selectedExam,
         rows: isDemoUser(currentUser) ? rows : stripDemoRecords(rows, currentUser),
       });
     });
     return () => { active = false; };
-  }, [selectedExam, questions.length, currentUser.id, currentUser.email]);
+  }, [selectedExam, effectiveExam, questions.length, currentUser.id, currentUser.email]);
 
   const attempts = useMemo(
     () => ownAttempts(testAttempts, currentUser.id),
@@ -241,15 +259,15 @@ export const PYQExplorer: React.FC = () => {
     // yet (a question this device just uploaded). Dropping either one made
     // questions disappear from this screen.
     const merged = new Map<string, Question>();
-    for (const q of bank) if (q.examType === selectedExam) merged.set(q.id, q);
-    if (completeExamBank !== null && completeExamBank.exam === selectedExam) {
+    for (const q of bank) if (examMatches(q.examType, effectiveExam)) merged.set(q.id, q);
+    if (completeExamBank !== null && examMatches(completeExamBank.exam, selectedExam)) {
       for (const q of completeExamBank.rows) merged.set(q.id, q);
     }
     const rows = [...merged.values()];
     // Even a demo account must not mistake the hardcoded q_bio_1 for a
     // verified 2024 NEET PYQ. Keep demo examples out of NEET paper/test views.
-    return selectedExam === 'NEET UG' ? rows.filter((q) => !isDemoRecord(q)) : rows;
-  }, [bank, selectedExam, completeExamBank]);
+    return isNeetExam ? rows.filter((q) => !isDemoRecord(q)) : rows;
+  }, [bank, selectedExam, effectiveExam, isNeetExam, completeExamBank]);
 
   const buildFromNeetFilters = (filters: NeetQuestionSelection, matchingCount: number) => {
     const chapters = filters.chapter
@@ -405,7 +423,7 @@ export const PYQExplorer: React.FC = () => {
         >
           <p className="font-bold text-white">No questions available yet</p>
           <p className="text-xs text-slate-300">
-            {selectedExam === 'NEET UG'
+            {isNeetExam
               ? 'NEET ke dated paper references neeche alag se dikhte hain; woh questions ya ready tests nahi hain. Verified questions, keys aur solutions admin upload karega tabhi practice aur filters mein milenge.'
               : isDemoUser(currentUser)
                 ? 'Bank khaali hai; sirf labelled Computer Science demo flow dikhaya ja raha hai.'
@@ -484,7 +502,7 @@ export const PYQExplorer: React.FC = () => {
             transition={{ duration: 0.22 }}
             className="space-y-3"
           >
-            {selectedExam === 'NEET UG' && (
+            {isNeetExam && (
               <>
                 <NeetPyqQuestionFilters questions={directoryQuestions} onBuildTest={currentUser.role === 'student' ? buildFromNeetFilters : undefined} />
                 <NeetPaperReferences questions={directoryQuestions} />
@@ -703,7 +721,7 @@ export const PYQExplorer: React.FC = () => {
               ))}
               {yearSections.length === 0 && (
                 <div className="p-6 rounded-xl border border-slate-800 bg-slate-900 text-center text-sm text-slate-400">
-                  {selectedExam === 'NEET UG'
+                  {isNeetExam
                     ? 'No question-backed practice papers yet. The dated references above are metadata, not uploaded PYQs. An admin must import verified questions.'
                     : 'No papers available yet — year-wise papers appear here as questions sync.'}
                 </div>
@@ -869,7 +887,7 @@ export const PYQExplorer: React.FC = () => {
                 </Button>
               </div>
               <CustomTestBuilder
-                questionBank={selectedExam === 'NEET UG' ? directoryQuestions : undefined}
+                questionBank={isNeetExam ? directoryQuestions : undefined}
                 initialFilters={builderPrefill}
                 startExpanded={Boolean(builderPrefill)}
               />

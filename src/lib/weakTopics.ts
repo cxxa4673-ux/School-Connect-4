@@ -15,6 +15,7 @@
 import type { ChapterKnowledge } from '../data/chapterKnowledge';
 import type { Question, SubjectName, TestAttempt } from '../types';
 import { findChapterKnowledge, normalizeChapterKey } from './chapterContent';
+import { examMatches } from './pyqExamMatch';
 import type { WrongAnswer } from './revisionContent';
 import { mulberry32, shuffled } from './shuffle';
 
@@ -276,7 +277,7 @@ export function pickBoosterQuestions(questions: Question[], weak: WeakTopic[], k
   const max = Math.max(1, Math.min(opts.max ?? 15, 60));
   const rand = mulberry32(opts.seed ?? 1);
   const shuffle = <T,>(arr: T[]): T[] => shuffled(arr, rand);
-  const pool = questions.filter((q) => q && q.examType === opts.exam && q.questionText);
+  const pool = questions.filter((q) => q && examMatches(q.examType, opts.exam) && q.questionText);
   const seen = new Set<string>();
   const buckets = weak.map((w) => {
     const mine = pool.filter((q) => !seen.has(q.id) && questionInWeakTopic(q, w, knowledge));

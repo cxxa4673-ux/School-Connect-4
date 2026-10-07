@@ -12,6 +12,7 @@
  */
 import type { Question, TestAttempt } from '../types';
 import { chapterKey, ownAttempts, questionStats, type PracticeEvent } from './preparation';
+import { examMatches } from './pyqExamMatch';
 
 export const READINESS_PERIODS = [7, 30, 90] as const;
 export type ReadinessPeriod = (typeof READINESS_PERIODS)[number];
@@ -67,8 +68,8 @@ export function computeReadiness(args: {
   const cutoff = new Date(Date.now() - days * 86_400_000).toISOString();
 
   const attempts = ownAttempts(args.attempts, userId, exam).filter((a) => a.completedAt >= cutoff);
-  const recent = events.filter((e) => e.exam === exam && e.at >= cutoff);
-  const bank = questions.filter((q) => q.examType === exam);
+  const recent = events.filter((e) => examMatches(e.exam, exam) && e.at >= cutoff);
+  const bank = questions.filter((q) => examMatches(q.examType, exam));
   const stats = questionStats(bank, recent, attempts);
 
   const attemptedQuestions = attempts.reduce((n, a) => n + (a.attemptedQuestions || 0), 0);
