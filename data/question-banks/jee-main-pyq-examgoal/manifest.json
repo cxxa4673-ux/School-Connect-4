@@ -1,27 +1,111 @@
 {
-  "generatedAt": "2026-10-06T18:09:34.727Z",
+  "generatedAt": "2026-10-07T14:31:32.818Z",
   "generator": "scripts/build-jee-pyq-examgoal.mjs",
   "source": "github.com/HostServer001/jee_mains_pyqs_data_base (exam_goal_db, commit da6d0b9)",
   "licence": "Community dataset — HostServer001/jee_mains_pyqs_data_base (ExamGOAL-derived JEE Main PYQs, shared for personal/educational use; figures load from cdn.examgoal.net).",
   "totals": {
     "sourceQuestions": 15228,
-    "converted": 15194,
+    "converted": 15221,
     "skipped": {
-      "mcqm": 23,
-      "noAnswer": 8,
+      "mcqm": 0,
+      "noAnswer": 4,
       "badAnswer": 3,
       "emptyText": 0
     }
+  },
+  "keyOverrides": {
+    "file": "data/question-banks/sources/examgoal-key-overrides.json",
+    "restored": 27,
+    "restoredQuestionIds": [
+      "GVbxj9WNrUvCGbJM",
+      "6sdOsvsLIgW18g66",
+      "zUWPh9e7UZjwhvpd",
+      "IVnAUloaajyf6Ciz",
+      "bRmQADP4kl0LLP1p",
+      "Lh0FdaHGDIWBQYlf",
+      "PFM8bWZXLyl55GVp",
+      "75ehPmtUXS2jAEDnNm3jF",
+      "dpTC7VlO8TZX66eCroaTp",
+      "JKiVgY5u6sdsLyeSDGYdB",
+      "r4vgBzotsUELxbYlYCbsq",
+      "4zEo0ZATAyymB5firmjgy2xukf2c0vub",
+      "jo1LfOJz8I06ykYcybjgy2xukf2bn9id",
+      "82B2YVVzXIqaGg6TZgjgy2xukfouh81z",
+      "1ktn0tthd",
+      "Q9ZnZCWSeC2CyGzOuJ1klrh6cbf",
+      "1l6i5gutf",
+      "1l6nweoow",
+      "1ldo2iyah",
+      "1ldsegiln",
+      "ldqv4ewv",
+      "1lsg5luua",
+      "m6rp6kwv",
+      "m6rkcgrp",
+      "m6rm1p9k",
+      "m6qtglqa",
+      "m6w9ofpv"
+    ],
+    "stillMissingBonusQuestions": [
+      {
+        "question_id": "m6srn3o2",
+        "year": 2025,
+        "paper": "JEE Main 2025 (Online) 23rd January Morning Shift",
+        "kind": "badAnswer",
+        "reason": "BONUS numerical — source answer is literally \"BONUS\". The printed charge 9.6×10⁻¹⁰ C is a misprint and the printed ratio 'P×10⁻¹³' is unreachable from the given data, so NTA dropped the question. No key exists to restore."
+      },
+      {
+        "question_id": "1l6dy94rt",
+        "year": 2022,
+        "paper": "JEE Main 2022 (Online) 25th July Morning Shift",
+        "kind": "noAnswer",
+        "reason": "BONUS — source's own explanation: no option is fully correct ((D) contradicts itself — pressure 'increases at constant pressure'); 'no answer correct (Bonus)'. No key exists to restore."
+      },
+      {
+        "question_id": "1lsg6q118",
+        "year": 2024,
+        "paper": "JEE Main 2024 (Online) 30th January Evening Shift",
+        "kind": "noAnswer",
+        "reason": "BONUS — source's own explanation: for projectiles at 45° and 60° with the vertical thrown from a 400 m tower, the same range AND time of flight are impossible, so 'above options are incorrect'. No key exists to restore."
+      },
+      {
+        "question_id": "1ktjv4lb6",
+        "year": 2021,
+        "paper": "JEE Main 2021 (Online) 31st August Evening Shift",
+        "kind": "noAnswer",
+        "reason": "BONUS — source's own explanation: 'No option contains all species that show disproportionation reaction. So question is bonus.' (MnO₄⁻/Cr₂O₇²⁻/ClO₄⁻ are already in their highest oxidation states.) No key exists to restore."
+      },
+      {
+        "question_id": "1lsg4gw8t",
+        "year": 2024,
+        "paper": "JEE Main 2024 (Online) 30th January Evening Shift",
+        "kind": "noAnswer",
+        "reason": "BONUS — source's own explanation ends with 'Data Inconsistent': (2−p)+p = 2 forces ⁿ⁺¹C_r₊₁ = 2, which has no valid solution for four consecutive binomial coefficients. No key exists to restore."
+      },
+      {
+        "question_id": "1ktgpapht",
+        "year": 2021,
+        "paper": "JEE Main 2021 (Online) 27th August Evening Shift",
+        "kind": "badAnswer",
+        "reason": "BONUS numerical — source answer is literally \"Bonus\" (NTA awarded marks to all). No key exists to restore."
+      },
+      {
+        "question_id": "1l54tqgwd",
+        "year": 2022,
+        "paper": "JEE Main 2022 (Online) 29th June Evening Shift",
+        "kind": "badAnswer",
+        "reason": "BONUS numerical — source answer is literally \"BONUS\" (NTA awarded marks to all). No key exists to restore."
+      }
+    ]
   },
   "banks": [
     {
       "id": "jee-main-pyq-eg-physics",
       "file": "physics.json",
-      "title": "JEE Main PYQ 2002–2025 — Physics (ExamGOAL, 5,083 Qs)",
+      "title": "JEE Main PYQ 2002–2025 — Physics (ExamGOAL, 5,094 Qs)",
       "exam": "JEE Main",
-      "description": "Every Physics previous-year question of JEE Main / AIEEE 2002–2025 from the community ExamGOAL dataset — 5,083 questions with solutions across 28 chapters, chapter-tagged for the PYQ Explorer plus one latest-25 CBT practice paper per chapter.",
+      "description": "Every Physics previous-year question of JEE Main / AIEEE 2002–2025 from the community ExamGOAL dataset — 5,094 questions with solutions across 28 chapters, chapter-tagged for the PYQ Explorer plus one latest-25 CBT practice paper per chapter.",
       "licence": "Community dataset — HostServer001/jee_mains_pyqs_data_base (ExamGOAL-derived JEE Main PYQs, shared for personal/educational use; figures load from cdn.examgoal.net).",
-      "questionCount": 5083,
+      "questionCount": 5094,
       "supabaseOnly": true,
       "tests": [
         {
@@ -169,11 +253,11 @@
     {
       "id": "jee-main-pyq-eg-chemistry",
       "file": "chemistry.json",
-      "title": "JEE Main PYQ 2002–2025 — Chemistry (ExamGOAL, 5,074 Qs)",
+      "title": "JEE Main PYQ 2002–2025 — Chemistry (ExamGOAL, 5,087 Qs)",
       "exam": "JEE Main",
-      "description": "Every Chemistry previous-year question of JEE Main / AIEEE 2002–2025 from the community ExamGOAL dataset — 5,074 questions with solutions across 32 chapters, chapter-tagged for the PYQ Explorer plus one latest-25 CBT practice paper per chapter.",
+      "description": "Every Chemistry previous-year question of JEE Main / AIEEE 2002–2025 from the community ExamGOAL dataset — 5,087 questions with solutions across 32 chapters, chapter-tagged for the PYQ Explorer plus one latest-25 CBT practice paper per chapter.",
       "licence": "Community dataset — HostServer001/jee_mains_pyqs_data_base (ExamGOAL-derived JEE Main PYQs, shared for personal/educational use; figures load from cdn.examgoal.net).",
-      "questionCount": 5074,
+      "questionCount": 5087,
       "supabaseOnly": true,
       "tests": [
         {
@@ -341,11 +425,11 @@
     {
       "id": "jee-main-pyq-eg-mathematics",
       "file": "mathematics.json",
-      "title": "JEE Main PYQ 2002–2025 — Mathematics (ExamGOAL, 5,037 Qs)",
+      "title": "JEE Main PYQ 2002–2025 — Mathematics (ExamGOAL, 5,040 Qs)",
       "exam": "JEE Main",
-      "description": "Every Mathematics previous-year question of JEE Main / AIEEE 2002–2025 from the community ExamGOAL dataset — 5,037 questions with solutions across 32 chapters, chapter-tagged for the PYQ Explorer plus one latest-25 CBT practice paper per chapter.",
+      "description": "Every Mathematics previous-year question of JEE Main / AIEEE 2002–2025 from the community ExamGOAL dataset — 5,040 questions with solutions across 32 chapters, chapter-tagged for the PYQ Explorer plus one latest-25 CBT practice paper per chapter.",
       "licence": "Community dataset — HostServer001/jee_mains_pyqs_data_base (ExamGOAL-derived JEE Main PYQs, shared for personal/educational use; figures load from cdn.examgoal.net).",
-      "questionCount": 5037,
+      "questionCount": 5040,
       "supabaseOnly": true,
       "tests": [
         {
