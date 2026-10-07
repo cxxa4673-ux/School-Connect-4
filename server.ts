@@ -6010,7 +6010,18 @@ const isPlatformAdminEmail = (email: unknown): boolean => {
 // Platform content: official question bank / tests / notes + analytics
 // (ExamGoal-model — the PLATFORM itself authors content for every student,
 // independent candidates included).
-registerPlatformContent(app, requireAppAuth, institutionLimiter, getSupabaseRest, isPlatformAdminEmail);
+//
+// The last argument feeds the Admin Console's Exam filter with the exams the
+// bundled banks cover (installed or not), so that filter lists the same exams
+// the "Question banks" panel right above it does.
+registerPlatformContent(
+  app,
+  requireAppAuth,
+  institutionLimiter,
+  getSupabaseRest,
+  isPlatformAdminEmail,
+  () => listQuestionBanks().map((bank) => bank.exam)
+);
 // Shared curriculum authoring (teacher / institution admin / platform owner) —
 // see src/server/syllabusAuthoring.ts for why this cannot be a client write.
 registerSyllabusAuthoring(app, requireAppAuth, institutionLimiter, getSupabaseRest, isPlatformAdminEmail);

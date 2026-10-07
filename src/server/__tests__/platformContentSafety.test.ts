@@ -50,6 +50,16 @@ function fakeDb(tables: Record<string, Record<string, unknown>[]>) {
     const apply = () => {
       let kept = [...rows];
       for (const f of state.filters) {
+        // Markers the double records but does not simulate: `IS NULL` (rows here
+        // are all "visible") and PostgREST `or(...)` search expressions.
+        if (f.endsWith(' IS NULL') || f.startsWith('OR(')) continue;
+        if (f.includes('~')) {
+          // ilike — the filter routes use it for chapter/topic.
+          const [col, val] = f.split('~');
+          const needle = String(val).replace(/%/g, '').toLowerCase();
+          kept = kept.filter((r) => String(r[col] ?? '').toLowerCase().includes(needle));
+          continue;
+        }
         const [col, val] = f.split('=');
         kept = kept.filter((r) => String(r[col] ?? '') === val);
       }
@@ -74,9 +84,11 @@ function fakeDb(tables: Record<string, Record<string, unknown>[]>) {
       order: () => builder,
       range: () => builder,
       limit: () => builder,
-      is: () => builder,
+      is: (c: string) => { state.filters.push(`${c} IS NULL`); return builder; },
       eq: (c: string, v: unknown) => { state.filters.push(`${c}=${String(v)}`); return builder; },
       neq: () => builder,
+      ilike: (c: string, v: unknown) => { state.filters.push(`${c}~${String(v)}`); return builder; },
+      or: (expr: string) => { state.filters.push(`OR(${expr})`); return builder; },
       in: (_c: string, ids: string[]) => { state.inIds = ids; return builder; },
       update: (p: unknown) => { state.op = 'update'; state.payload = p; return builder; },
       insert: (p: unknown) => { state.op = 'insert'; state.payload = p; log.push({ table, op: 'insert', filters: [], payload: p }); return Promise.resolve({ data: null, error: null }); },
@@ -328,5 +340,85 @@ describe('DELETE /questions — bulk purge scope', () => {
     );
     expect(strong.out.body.ok).toBe(true);
     expect(strong.out.body.scope).toBe('all');
+  });
+});
+
+/**
+ * "Ek chapter ka saara data delete karna hai to ek-ek question ka withdraw
+ * dabana padega?" — the purge route now takes the SAME filters as the listing,
+ * so it deletes exactly the rows the filtered list was showing.
+ */
+describe('DELETE /questions — purge honours the bank filters', () => {
+  const MIXED = [
+    { ...Q('q1', 'another-admin'), exam_type: 'NEET UG', subject: 'Biology' },
+    { ...Q('q2', 'another-admin'), exam_type: 'NEET UG', subject: 'Chemistry' },
+    { ...Q('q3', 'another-admin'), exam_type: 'JEE Main', subject: 'Biology' },
+  ];
+
+  it('deletes only the matching rows, and never more than the list showed', async () => {
+    const { out, log } = await call(
+      'DELETE /api/platform-content/questions',
+      { query: { confirm: 'PURGE ALL', scope: 'all', exam: 'NEET UG', subject: 'Biology' } },
+      { questions: MIXED.map((r) => ({ ...r })) },
+    );
+
+    expect(out.body.ok).toBe(true);
+    expect(out.body.deleted).toBe(1);
+    const del = log.find((l) => l.op === 'delete')!;
+    expect(del.filters).toContain('exam_type=NEET UG');
+    expect(del.filters).toContain('subject=Biology');
+    // Soft-deleted rows are invisible in the filtered list, so a filtered purge
+    // must not sweep them and then report a bigger number than the admin saw.
+    expect(del.filters).toContain('deleted_at IS NULL');
+    expect(out.body.filters).toContain('exam=NEET UG');
+    expect(out.body.message).toContain('exam=NEET UG');
+  });
+
+  it('scopes an ilike filter the same way the listing does', async () => {
+    const { out, log } = await call(
+      'DELETE /api/platform-content/questions',
+      { query: { confirm: 'PURGE ALL', scope: 'all', chapter: 'Kinematics' } },
+      { questions: [{ ...Q('q1'), chapter: 'Kinematics' }, { ...Q('q2'), chapter: 'Optics' }] },
+    );
+
+    expect(out.body.deleted).toBe(1);
+    expect(log.find((l) => l.op === 'delete')!.filters).toContain('chapter~%Kinematics%');
+  });
+
+  it('still keeps scope=mine to the caller, filters or not', async () => {
+    const { out, log } = await call(
+      'DELETE /api/platform-content/questions',
+      { query: { confirm: 'PURGE', scope: 'mine', chapter: 'Kinematics' } },
+      { questions: [Q('q1', 'owner'), Q('q2', 'another-admin')] },
+    );
+
+    expect(out.body.ok).toBe(true);
+    expect(out.body.deleted).toBe(1);
+    const del = log.find((l) => l.op === 'delete')!;
+    expect(del.filters).toContain('author_id=owner');
+    expect(del.filters).toContain('chapter~%Kinematics%');
+  });
+
+  it('is still the whole-table reset when no filter is given', async () => {
+    const { out, log } = await call(
+      'DELETE /api/platform-content/questions',
+      { query: { confirm: 'PURGE ALL', scope: 'all' } },
+      { questions: [Q('q1'), Q('q2')] },
+    );
+
+    expect(out.body.deleted).toBe(2);
+    expect(out.body.filters).toBeNull();
+    expect(log.find((l) => l.op === 'delete')!.filters).not.toContain('deleted_at IS NULL');
+  });
+
+  it('accepts the filters from the body too (older clients)', async () => {
+    const { out, log } = await call(
+      'DELETE /api/platform-content/questions',
+      { body: { confirm: 'PURGE ALL', scope: 'all', exam: 'NEET UG' } },
+      { questions: MIXED.map((r) => ({ ...r })) },
+    );
+
+    expect(out.body.deleted).toBe(2);
+    expect(log.find((l) => l.op === 'delete')!.filters).toContain('exam_type=NEET UG');
   });
 });

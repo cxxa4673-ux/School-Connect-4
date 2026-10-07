@@ -86,10 +86,15 @@ const ROWS = [
   { id: 'q4', exam_type: 'JEE Main', subject: 'Physics', chapter: 'Units and Measurements', topic: 'Screw Gauge', year: 2025, difficulty: 'Easy', author_id: 'owner' },
 ];
 
-async function loadFacets(columns: string[], query: Record<string, unknown> = {}, isAdmin = true) {
+async function loadFacets(
+  columns: string[],
+  query: Record<string, unknown> = {},
+  isAdmin = true,
+  platformExams?: () => string[],
+) {
   const { app, routes } = fakeApp();
   const { db, attempts } = fakeDb(columns, ROWS);
-  registerPlatformContent(app, vi.fn(), vi.fn(), () => db, () => isAdmin);
+  registerPlatformContent(app, vi.fn(), vi.fn(), () => db, () => isAdmin, platformExams);
   const handler = routes.get('GET /api/platform-content/question-facets')!;
   const { res, out } = fakeRes();
   await handler({ user: { email: 'owner@example.com', id: 'owner' }, query }, res);
@@ -136,5 +141,39 @@ describe('platform question-bank facets', () => {
 
     expect(out.status).toBe(403);
     expect(out.body.code).toBe('NOT_PLATFORM_ADMIN');
+  });
+
+  /**
+   * "Question manager me 3 exam dikh rahe hain, Question Bank ke filter me 2
+   * kyun?" — the banked rows only know about exams somebody already installed,
+   * so a fresh deploy's Exam dropdown disagreed with the "Question banks"
+   * installer panel right above it. Both now read the shipped catalogue.
+   */
+  it('carries the exams the platform ships banks for, deduped and sorted', async () => {
+    const { out } = await loadFacets(
+      [...BASE_COLUMNS, 'deleted_at'],
+      {},
+      true,
+      () => ['WBJEE', 'JEE Main', 'JEE Main', '', '  NEET UG  '],
+    );
+
+    expect(out.body.ok).toBe(true);
+    expect(out.body.platformExams).toEqual(['JEE Main', 'NEET UG', 'WBJEE']);
+  });
+
+  it('degrades to an empty catalogue when nothing is bundled/injected', async () => {
+    const { out } = await loadFacets([...BASE_COLUMNS, 'deleted_at']);
+
+    expect(out.body.platformExams).toEqual([]);
+  });
+
+  it('never fails the facet read because the catalogue provider blew up', async () => {
+    const { out } = await loadFacets([...BASE_COLUMNS, 'deleted_at'], {}, true, () => {
+      throw new Error('bundle missing');
+    });
+
+    expect(out.body.ok).toBe(true);
+    expect(out.body.platformExams).toEqual([]);
+    expect(out.body.combos.length).toBeGreaterThan(0);
   });
 });

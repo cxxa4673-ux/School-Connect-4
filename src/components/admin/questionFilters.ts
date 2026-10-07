@@ -13,6 +13,12 @@
  * locally — no round trip per keystroke, and every option shown is guaranteed
  * to return at least one row.
  *
+ * ONE exception, at the top of the cascade: the Exam list also carries the
+ * exams the platform ships banks for (`platformExams`), with 0 rows until that
+ * bank is installed. Without them this screen listed only the exams someone had
+ * already banked while the "Question banks" panel on the same screen listed
+ * three — two lists, same question, different answers.
+ *
  * Cascade rule: the fields form one top-down chain —
  *   exam → difficulty → subject → chapter → topic → year
  * and a field's options are computed from the fields ABOVE it only. So Exam
@@ -82,8 +88,22 @@ const sortOptions = (key: QuestionFilterKey, options: FacetOption[]): FacetOptio
     ? [...options].sort((a, b) => Number(b.value) - Number(a.value))
     : [...options].sort((a, b) => a.value.localeCompare(b.value, 'en', { sensitivity: 'base' }));
 
-/** Options for one field, given only the fields above it in the cascade. */
-export function optionsFor(combos: QuestionFacetCombo[], filters: QuestionFilterState, key: QuestionFilterKey): FacetOption[] {
+/**
+ * Options for one field, given only the fields above it in the cascade.
+ *
+ * `platformExams` are the exams the platform SHIPS banks for (installed or
+ * not). They join the Exam list with a 0 count instead of being hidden — on a
+ * fresh deploy the bank has no rows, so the Exam dropdown used to sit empty
+ * while the "Question banks" panel two rows above listed JEE Main, NEET UG and
+ * WBJEE. Zero-count options are only ever added at the TOP of the cascade, so
+ * the "every option returns rows" promise still holds for subject/chapter/…
+ */
+export function optionsFor(
+  combos: QuestionFacetCombo[],
+  filters: QuestionFilterState,
+  key: QuestionFilterKey,
+  platformExams: readonly string[] = []
+): FacetOption[] {
   const tally = new Map<string, number>();
   for (const combo of combos) {
     const value = comboValue(combo, key);
@@ -92,12 +112,22 @@ export function optionsFor(combos: QuestionFacetCombo[], filters: QuestionFilter
     if (!matchesUpstream(combo, filters, key)) continue;
     tally.set(value, (tally.get(value) || 0) + (combo.n || 1));
   }
+  if (key === 'exam') {
+    for (const exam of platformExams) {
+      const value = String(exam || '').trim();
+      if (value && !tally.has(value)) tally.set(value, 0);
+    }
+  }
   return sortOptions(key, Array.from(tally, ([value, count]) => ({ value, count })));
 }
 
-export function buildFacetOptions(combos: QuestionFacetCombo[], filters: QuestionFilterState): FacetOptions {
+export function buildFacetOptions(
+  combos: QuestionFacetCombo[],
+  filters: QuestionFilterState,
+  platformExams: readonly string[] = []
+): FacetOptions {
   return FILTER_ORDER.reduce((acc, key) => {
-    acc[key] = optionsFor(combos, filters, key);
+    acc[key] = optionsFor(combos, filters, key, platformExams);
     return acc;
   }, {} as FacetOptions);
 }
@@ -113,13 +143,22 @@ export function buildFacetOptions(combos: QuestionFacetCombo[], filters: Questio
  * A taxonomy we do not have yet prunes nothing: an unloaded list must never
  * look like "this value does not exist".
  */
-export function pruneFilters(combos: QuestionFacetCombo[], filters: QuestionFilterState): QuestionFilterState {
+export function pruneFilters(
+  combos: QuestionFacetCombo[],
+  filters: QuestionFilterState,
+  platformExams: readonly string[] = []
+): QuestionFilterState {
+  // Nothing loaded yet (facets still in flight, or a genuinely empty bank):
+  // prune nothing — an unloaded list must never look like "this value does not
+  // exist", and a catalogue exam is a legal choice all by itself.
   if (!combos.length) return filters;
   let next = filters;
   for (const key of FILTER_ORDER) {
     const value = next[key];
     if (!value) continue;
-    if (!optionsFor(combos, next, key).some((o) => o.value === value)) next = { ...next, [key]: '' };
+    // A catalogue exam the bank has no rows for yet is a legal choice — the
+    // admin picked it to see "install this bank", not to filter anything away.
+    if (!optionsFor(combos, next, key, platformExams).some((o) => o.value === value)) next = { ...next, [key]: '' };
   }
   return next;
 }
@@ -184,6 +223,12 @@ export interface UseQuestionFiltersResult {
   };
   /** Every subject/chapter/topic the bank knows — powers the add-form datalists. */
   knownValues: Record<'exam' | 'subject' | 'chapter' | 'topic', string[]>;
+  /**
+   * Exams the platform ships banks for (installed or not) — the Exam dropdown
+   * lists them even with 0 banked rows, so this screen's exam list matches the
+   * "Question banks" installer panel above it.
+   */
+  platformExams: string[];
 }
 
 /**
@@ -205,6 +250,7 @@ export function useQuestionFilters(
   const [debouncedSearch, setDebouncedSearch] = React.useState('');
   const [onlyMine, setOnlyMine] = React.useState(false);
   const [serverCombos, setServerCombos] = React.useState<QuestionFacetCombo[] | null>(null);
+  const [platformExams, setPlatformExams] = React.useState<string[]>([]);
   const [facetsLoading, setFacetsLoading] = React.useState(true);
   const [fallbackCombos, setFallbackCombos] = React.useState<QuestionFacetCombo[]>([]);
   const [truncated, setTruncated] = React.useState(false);
@@ -241,6 +287,7 @@ export function useQuestionFilters(
       setFacetsLoading(false);
       if (res.ok && res.data) {
         setServerCombos(Array.isArray(res.data.combos) ? res.data.combos : []);
+        setPlatformExams(Array.isArray(res.data.platformExams) ? res.data.platformExams.filter(Boolean) : []);
         setTruncated(Boolean(res.data.truncated));
       } else {
         // Keep whatever we had; the on-screen fallback takes over.
@@ -257,14 +304,17 @@ export function useQuestionFilters(
     [serverCombos, fallbackCombos]
   );
 
-  const facetOptions = React.useMemo(() => buildFacetOptions(combos, filters), [combos, filters]);
+  const facetOptions = React.useMemo(
+    () => buildFacetOptions(combos, filters, platformExams),
+    [combos, filters, platformExams]
+  );
 
   const setFilter = React.useCallback(
     (key: QuestionFilterKey, value: string) => {
-      setFilters((prev) => pruneFilters(combos, { ...prev, [key]: value }));
+      setFilters((prev) => pruneFilters(combos, { ...prev, [key]: value }, platformExams));
       onChange?.();
     },
-    [combos, onChange]
+    [combos, platformExams, onChange]
   );
 
   const setSearch = React.useCallback(
@@ -318,12 +368,14 @@ export function useQuestionFilters(
     () => ({
       // `exam` is here so the ADD/EDIT forms can offer every exam the bank
       // really contains — a CSV-imported exam used to be invisible to them.
-      exam: Array.from(new Set(combos.map((c) => c.exam).filter(Boolean))).sort((a, b) => a.localeCompare(b)),
+      // The platform's own catalogue is folded in too, so a question can be
+      // filed under an exam whose bank has not been installed yet.
+      exam: Array.from(new Set([...combos.map((c) => c.exam), ...platformExams].filter(Boolean))).sort((a, b) => a.localeCompare(b)),
       subject: Array.from(new Set(combos.map((c) => c.subject).filter(Boolean))).sort((a, b) => a.localeCompare(b)),
       chapter: Array.from(new Set(combos.map((c) => c.chapter).filter(Boolean))).sort((a, b) => a.localeCompare(b)),
       topic: Array.from(new Set(combos.map((c) => c.topic).filter(Boolean))).sort((a, b) => a.localeCompare(b)),
     }),
-    [combos]
+    [combos, platformExams]
   );
 
   const activeCount =
@@ -347,5 +399,6 @@ export function useQuestionFilters(
     reloadFacets,
     apiFilters,
     knownValues,
+    platformExams,
   };
 }

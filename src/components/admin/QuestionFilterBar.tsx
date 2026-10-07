@@ -12,7 +12,7 @@
  * not tell you what to type.
  */
 import React from 'react';
-import { Search, User, X, SlidersHorizontal } from 'lucide-react';
+import { Search, User, X, SlidersHorizontal, Download } from 'lucide-react';
 import { Button } from '../ui/Button';
 import { FILTER_ORDER, type FacetOptions, type QuestionFilterKey, type QuestionFilterState } from './questionFilters';
 
@@ -61,7 +61,14 @@ export const QuestionFilterBar: React.FC<Props> = ({
   myTotal,
   facetsLoading,
   truncated,
-}) => (
+}) => {
+  // An exam the platform ships a bank for but that nobody installed yet: the
+  // option exists (so this dropdown and the "Question banks" panel agree on the
+  // exam list) and the row below says what to do about it, instead of the
+  // admin picking it and staring at an unexplained empty bank.
+  const examOption = (options.exam || []).find((o) => o.value === filters.exam);
+  const examBankMissing = Boolean(filters.exam) && examOption?.count === 0;
+  return (
   <div className="rounded-xl bg-slate-900/70 border border-slate-800 p-2.5 space-y-2">
     <div className="flex gap-2 items-center flex-wrap">
       <div className="relative flex-1 min-w-[180px]">
@@ -112,7 +119,8 @@ export const QuestionFilterBar: React.FC<Props> = ({
               </option>
               {shown.map((o) => (
                 <option key={o.value} value={o.value}>
-                  {o.count ? `${o.value} (${o.count})` : o.value}
+                  {/* 0 is meaningful on Exam: the bank ships but is not installed. */}
+                  {`${o.value} (${o.count})`}
                 </option>
               ))}
             </select>
@@ -121,10 +129,21 @@ export const QuestionFilterBar: React.FC<Props> = ({
       })}
     </div>
 
+    {examBankMissing && (
+      <p className="text-[10px] text-amber-300/90 inline-flex items-start gap-1">
+        <Download className="w-3 h-3 mt-0.5 shrink-0" />
+        <span>
+          <b>{filters.exam}</b> ke questions platform ke saath ship hote hain, lekin abhi install nahi hue — isliye 0 dikh raha hai.
+          {' '}Admin Console ke <b>Question banks</b> panel se install karein (ya Bulk Import se add karein).
+        </span>
+      </p>
+    )}
+
     {truncated && (
       <p className="text-[10px] text-slate-500 inline-flex items-center gap-1">
         <SlidersHorizontal className="w-3 h-3" /> Bank bahut bada hai — dropdown me pehle 5000 questions ke tags hain. Baaki ke liye search use karein.
       </p>
     )}
   </div>
-);
+  );
+};

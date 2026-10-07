@@ -166,7 +166,19 @@ export interface QuestionFacetCombo {
 export function fetchQuestionFacets(
   opts: { authorId?: string } = {},
   profile?: Record<string, unknown> | null
-): Promise<ContentResult<{ combos: QuestionFacetCombo[]; scanned: number; truncated: boolean }>> {
+): Promise<
+  ContentResult<{
+    combos: QuestionFacetCombo[];
+    scanned: number;
+    truncated: boolean;
+    /**
+     * Exams the platform ships banks for (installed or not) — the same list the
+     * "Question banks" installer panel shows. The Exam filter offers these even
+     * with 0 banked rows, so the two panels on the screen agree.
+     */
+    platformExams?: string[];
+  }>
+> {
   const params = new URLSearchParams();
   if (opts.authorId) params.set('authorId', opts.authorId);
   return send('GET', `/api/platform-content/question-facets?${params.toString()}`, undefined, profile);
@@ -312,12 +324,44 @@ export function purgePlatformTables(
  * Hard delete. `scope` is explicit on purpose — the bank is platform-wide, so
  * 'all' wipes other admins' work too and the server demands the longer
  * confirmation phrase for it.
+ *
+ * `filters` are the SAME fields the bank list filters by (the Admin Console
+ * passes its live filter state straight through). Sending them makes the purge
+ * delete exactly the rows the filtered list was showing — the bulk version of
+ * clicking the withdraw button on every row when a whole chapter has to go.
+ * The server re-sanitises every value; nothing here is trusted.
  */
 export function purgeQuestionBank(
-  opts: { scope: 'mine' | 'all'; confirm: string },
+  opts: {
+    scope: 'mine' | 'all';
+    confirm: string;
+    filters?: {
+      exam?: string;
+      subject?: string;
+      chapter?: string;
+      topic?: string;
+      difficulty?: string;
+      year?: number;
+      search?: string;
+      paper?: string;
+    };
+  },
   profile?: Record<string, unknown> | null
-): Promise<ContentResult<{ deleted: number; scope: string }>> {
+): Promise<ContentResult<{ deleted: number; scope: string; filters?: string | null }>> {
   const params = new URLSearchParams({ scope: opts.scope, confirm: opts.confirm });
+  const f = opts.filters || {};
+  const put = (key: string, value: unknown) => {
+    const v = String(value ?? '').trim();
+    if (v) params.set(key, v);
+  };
+  put('exam', f.exam);
+  put('subject', f.subject);
+  put('chapter', f.chapter);
+  put('topic', f.topic);
+  put('difficulty', f.difficulty);
+  if (f.year) params.set('year', String(f.year));
+  put('search', f.search);
+  put('paper', f.paper);
   return send('DELETE', `/api/platform-content/questions?${params.toString()}`, undefined, profile);
 }
 
