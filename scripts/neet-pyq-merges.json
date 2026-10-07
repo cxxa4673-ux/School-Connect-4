@@ -416,5 +416,13 @@
     "stemContains": "Uricotelic mode of excreting nitrogenous wastes is found in",
     "drop": true,
     "reason": "Not in printed AIPMT-2011 Mains paper (paper's only 'uricotelic' is Q60's option C about the frog; belongs to another year)."
+  },
+  {
+    "paper": "2013-05-18 | NEET-UG | Karnataka sitting",
+    "chapter": "Body Fluids and Its Circulation",
+    "stemContains": "figure shows blood circulation",
+    "keepCorrectOption": "c",
+    "keepStemContains": "The figure shows blood",
+    "reason": "Same Q twice, identical options/key; one copy's stem dropped the leading 'T' ('he figure...') and has generic topic 'Zoology'. Keep the clean copy ('The figure...', topic Human Circulatory System)."
   }
 ]

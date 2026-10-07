@@ -7525,7 +7525,7 @@ So image will be real inverted and of size 4 cm.",mcq,PYQ | AIPMT/NEET Previous 
 Mole fraction of the solute in a 1.00 molal aqueous solution is :,0.1770,0.0177,0.0344,1.7700,b,NEET UG,Chemistry,Solutions,Solutions,2011,2011 | AIPMT | Prelims,Easy,"1.00 molal = 1 mol solute in 1000 g (55.56 mol) water. Mole fraction = 1/(1 + 55.56) = 1/56.56 = 0.0177. (AIPMT 2011 Screening Q31, official key 2)",mcq,PYQ | AIPMT/NEET Previous Year | Unit: Physical | Sourced manually (official paper)
 "If the E°cell for a given reaction has a negative value, then which of the following gives the correct relationships for the values of ΔG° and Keq?",ΔG° > 0 ; Keq > 1,ΔG° < 0 ; Keq > 1,ΔG° < 0 ; Keq < 1,ΔG° > 0 ; Keq < 1,d,NEET UG,Chemistry,Electrochemistry,Electrochemistry,2011,2011 | AIPMT | Prelims,Easy,"ΔG° = −nFE°cell, so a negative E°cell gives ΔG° > 0 (non-spontaneous). From ΔG° = −RT ln Keq, a positive ΔG° means ln Keq < 0, i.e. Keq < 1. (AIPMT 2011 Screening Q44, official key 4)",mcq,PYQ | AIPMT/NEET Previous Year | Unit: Physical | Sourced manually (official paper)
 The rate of increase of thermo-e.m.f. with temperature at the neutral temperature of a thermocouple :,is positive,is zero,depends upon the choice of the two materials of the thermocouple,is negative,b,NEET UG,Physics,Current Electricity,Current Electricity,2011,2011 | AIPMT | Prelims,Easy,"Thermo-e.m.f. e = at + bt² is maximum at the neutral temperature, so its rate of change de/dt = a + 2bt equals zero there (the e–t parabola peaks at Tn = −a/2b). (AIPMT 2011 Screening Q197, official key 2)",mcq,PYQ | AIPMT/NEET Previous Year | Unit: Physics | Sourced manually (official paper)
-Uricotelic mode of passing out nitrogenous wastes is found in :,Reptiles and Birds,Birds and Annelids,Amphibians and Reptiles,Insects and Amphibians,a,NEET UG,Biology,Excretory Products and Their Elimination,Excretory Products and Their Elimination,2011,2011 | AIPMT | Prelims,Easy,"Reptiles and birds excrete nitrogenous waste mainly as uric acid (uricotelic) to conserve water. Amphibians are ureotelic and annelids are mainly ureotelic/ammonotelic, so the mixed pairs are wrong. (AIPMT 2011 Screening Q129... official key 1)",mcq,PYQ | AIPMT/NEET Previous Year | Unit: Zoology | Sourced manually (official paper)
+Uricotelic mode of passing out nitrogenous wastes is found in :,Reptiles and Birds,Birds and Annelids,Amphibians and Reptiles,Insects and Amphibians,a,NEET UG,Biology,Excretory Products and Their Elimination,Excretory Products and Their Elimination,2011,2011 | AIPMT | Prelims,Easy,"Reptiles and birds excrete nitrogenous waste mainly as uric acid (uricotelic) to conserve water. Amphibians are ureotelic and annelids are mainly ureotelic/ammonotelic, so the mixed pairs are wrong. (AIPMT 2011 Prelims Q125, official key 1)",mcq,PYQ | AIPMT/NEET Previous Year | Unit: Zoology | Sourced manually (official paper)
 "A parallel plate capacitor has a uniform electric field E in the space between the plates. If the distance between the plates is d and area of each plate is A, the energy stored in the capacitor is",$${1 \over 2}{\varepsilon _0}{E^2}$$,$${{{E^2}Ad} \over {{\varepsilon _0}}}$$,$${1 \over 2}{\varepsilon _0}{E^2}Ad$$,$${\varepsilon _0}EAd$$,c,NEET UG,Physics,Capacitor,Parallel Plate Capacitor,2011,2011 | AIPMT | Prelims,Medium,"Capacitance of a parallel plate capacitor is
 
 $$C = {{{\varepsilon _0}A} \over d}$$ ...(i)
@@ -12724,7 +12724,7 @@ the heart. It is thin-walled and acts as low-resistance
 conduct for blood flow.
 
 D - Pulmonary vein : Two pulmonary veins from each
-lung transport the oxygenated blood to the left atrium.",mcq,PYQ | AIPMT/NEET Previous Year | Unit: Zoology
+lung transport the oxygenated blood to the left atrium.",mcq,PYQ | AIPMT/NEET Previous Year | Unit: Zoology | Merged duplicate scrape variants
 "The figure shows a human blood cell. Identify
 it and give its characteristics.
 
@@ -13694,27 +13694,4 @@ $$ \therefore $$ $$\beta $$' = $${{\lambda D'} \over {d'}}$$ = 4$$\beta $$",mcq,
 "A parallel beam of light of wavelength $$\lambda $$ is incident normally on a narrow slit. A diffraction pattern formed on a screen placed perpenficular to the direction of the incident beam. At the second minimum of the diffraction pattern, the phase difference between the rays coming from the two edges of slit is",2$$\pi $$,3$$\pi $$,4$$\pi $$,$$\pi $$$$\lambda $$,c,NEET UG,Physics,Wave Optics,Diffraction and Doppler Effect of Light,2013,2013-05-18 | NEET-UG | Karnataka sitting,Medium,"$$\Delta $$$$\phi $$ = $${{2\pi } \over \lambda } \times $$ Path Difference
 
 = $${{2\pi } \over \lambda } \times 2\lambda $$ = 4$$\pi $$",mcq,PYQ | AIPMT/NEET Previous Year | Unit: Optics
-"he figure shows blood circulation in humans with
-labels A to D. Select the option which gives correct
-identification of label and functions of the part.
-
-![fig](https://neetcare-image.cdn.examgoal.net/7kejek39sakmc/1125b227-38e9-435a-bf6d-0eee138d2911/2def6a40-0cf4-11ea-a7bc-b7b08ce8d541/file-7kejek39sakmd-378w.jpg)","A - Artery-Thick walled and blood flows
-evenly","C - Vein-Thin walled and blood flows in
-jerks/spurts","D - Pulmonary vein-Takes oxygenated
-blood to heart, pO$_{2}$
- = 95 mmHg","B - Capillary-Thin without muscle layer and
-wall two cell layers thick",c,NEET UG,Biology,Body Fluids and Its Circulation,Zoology,2013,2013-05-18 | NEET-UG | Karnataka sitting,Medium,"A- Artery : Carries blood from heart to
-different body parts. It is thick-walled and elastic. The
-flow of blood in it is intermittent.
-
-B - Capillary : Nutrients, hormones, gases etc. can
-diffuse into tissue cells through capillaries and vice
-versa. It is thin-walled, and only one layer thick resting
-on basement membrane.
-
-C - Vein : Brings blood from different body parts to
-the heart. It is thin-walled and acts as low-resistance
-conduct for blood flow.
-
-D - Pulmonary vein : Two pulmonary veins from each
-lung transport the oxygenated blood to the left atrium.",mcq,PYQ | AIPMT/NEET Previous Year | Unit: Zoology
+Phenol is distilled with Zn dust followed by Friedel-Crafts alkylation with propyl chloride in the presence of AlCl3 to give a compound (B). (B) is oxidized in the presence of air to form the compound (C). The structural formula of (C) is:,![fig](https://d1rhszi3q7ul2h.cloudfront.net/s3buckets/neetprep-static-assets/question-assets/key__2025-02-15%2014%3A55%3A59%20%2B0000image.png),![fig](https://d1rhszi3q7ul2h.cloudfront.net/s3buckets/neetprep-static-assets/question-assets/key__2025-02-15%2014%3A58%3A36%20%2B0000image.png),![fig](https://d1rhszi3q7ul2h.cloudfront.net/s3buckets/neetprep-static-assets/question-assets/key__2025-02-19%2007%3A50%3A21%20%2B0000image.png),![fig](https://d1rhszi3q7ul2h.cloudfront.net/s3buckets/neetprep-static-assets/question-assets/key__2025-02-15%2015%3A00%3A37%20%2B0000image.png),c,NEET UG,Chemistry,"Alcohols, Phenols and Ethers","Alcohols, Phenols and Ethers",2013,2013-05-18 | NEET-UG | Karnataka sitting,Medium,"Phenol --Zn dust--> benzene (A). Benzene + n-propyl chloride/AlCl3 undergoes Friedel-Crafts alkylation with rearrangement of the primary carbocation to give cumene, isopropylbenzene (B). Cumene is oxidised by air to cumene hydroperoxide, Ph-C(CH3)2-OOH (C). (NEET-UG Karnataka 2013 Q68, key 3)",mcq,PYQ | AIPMT/NEET Previous Year | Unit: Chemistry | Sourced manually (official paper)

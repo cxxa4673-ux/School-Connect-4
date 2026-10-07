@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-10-07T14:53:49.216Z",
+  "generatedAt": "2026-10-07T16:55:36.296Z",
   "generator": "scripts/build-neet-pyq-admin-csv.mjs",
   "sources": [
     {
@@ -22,7 +22,7 @@
   "totals": {
     "papers": 35,
     "sourceQuestions": 11573,
-    "exported": 6497
+    "exported": 6520
   },
   "skipped": {
     "mcqm": 3,
@@ -36,7 +36,7 @@
   "rescuedSingleKey": 2,
   "rescuedPositional": 0,
   "rescuedMulti": 30,
-  "manualAdded": 143,
+  "manualAdded": 167,
   "duplicatesDropped": 5165,
   "answerConflicts": [
     {
@@ -252,6 +252,12 @@
       "stem": "homologous series of alkanols",
       "dropped": 1,
       "reason": "Same Q twice (alkanols CnH2n+2O; keys c/a same content); other copy has mangled LaTeX in option D. Keep the clean copy."
+    },
+    {
+      "paper": "2013-05-18 | NEET-UG | Karnataka sitting",
+      "stem": "figure shows blood circulation",
+      "dropped": 1,
+      "reason": "Same Q twice, identical options/key; one copy's stem dropped the leading 'T' ('he figure...') and has generic topic 'Zoology'. Keep the clean copy ('The figure...', topic Human Circulatory System)."
     }
   ],
   "movesApplied": [
@@ -468,21 +474,21 @@
   ],
   "missingExplanationsFilled": 69,
   "bySubject": {
-    "Biology": 3245,
-    "Chemistry": 1627,
-    "Physics": 1625
+    "Biology": 3260,
+    "Chemistry": 1630,
+    "Physics": 1630
   },
   "byDifficulty": {
-    "Medium": 6036,
-    "Easy": 443,
-    "Hard": 18
+    "Medium": 6043,
+    "Easy": 458,
+    "Hard": 19
   },
   "byYear": {
     "2000": 200,
     "2001": 200,
     "2002": 200,
     "2003": 200,
-    "2004": 177,
+    "2004": 200,
     "2005": 200,
     "2006": 200,
     "2007": 200,
@@ -510,7 +516,7 @@
     "2001 | AIPMT | Main": 200,
     "2002 | AIPMT | Main": 200,
     "2003 | AIPMT | Main": 200,
-    "2004 | AIPMT | Main": 177,
+    "2004 | AIPMT | Main": 200,
     "2005 | AIPMT | Main": 200,
     "2006 | AIPMT | Main": 200,
     "2007 | AIPMT | Main": 200,
@@ -545,8 +551,8 @@
   "files": [
     {
       "file": "neet-pyq-2000-2008.csv",
-      "bytes": 1224389,
-      "questions": 1777,
+      "bytes": 1236049,
+      "questions": 1800,
       "years": [
         2000,
         2008
@@ -565,7 +571,7 @@
     },
     {
       "file": "neet-pyq-2009-2013.csv",
-      "bytes": 1146525,
+      "bytes": 1146595,
       "questions": 1520,
       "years": [
         2009,
