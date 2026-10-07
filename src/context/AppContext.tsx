@@ -2658,8 +2658,17 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
             }
           }
 
+          // Same merge rule as questions/tests: the server copy wins for every
+          // id it returned, but a resource this user just listed (and whose
+          // write has not landed yet) must not be erased by a reconnect.
           const scopedMarketplace = filterScopedMarketplace(marketplaceDb as unknown as ResourceItem[], currentUser);
-          setMarketplaceItems(scopedMarketplace);
+          setMarketplaceItems((prev) => {
+            const serverIds = new Set(scopedMarketplace.map((item) => item.id));
+            const mine = prev.filter(
+              (item) => !serverIds.has(item.id) && item.authorId === currentUser.id
+            );
+            return mine.length ? [...mine, ...scopedMarketplace] : scopedMarketplace;
+          });
 
           if (examsDb.length) setExams(mergeCatalogWithDefaults(examsDb.map((r: unknown) => (r as { label: string }).label) as ExamType[], DEFAULT_EXAMS));
           if (classesDb.length) setClasses(mergeCatalogWithDefaults(classesDb.map((r: unknown) => (r as { label: string }).label), DEFAULT_CLASSES));
@@ -2669,8 +2678,19 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
             setInstitution(normalizeInstitution({ ...(institutionDb[0] as Record<string, unknown>), id: currentUser.institutionId || institution.id }, institution));
           }
 
+          // Syllabus progress is a student's OWN work (topic ticks, revision
+          // flags). Replacing the list with the server read wiped every tick
+          // made since the last successful write — on a reconnect, a Retry, or
+          // simply before the first write landed. Keep this student's record
+          // when the server did not send one back.
           const scopedSsr = filterScopedSyllabusRecords(ssrDb as StudentSyllabusProgress[], currentUser);
-          setStudentSyllabusRecords(scopedSsr);
+          setStudentSyllabusRecords((prev) => {
+            const serverStudents = new Set(scopedSsr.map((row) => row.studentId));
+            const mine = prev.filter(
+              (row) => !serverStudents.has(row.studentId) && row.studentId === currentUser.id
+            );
+            return mine.length ? [...mine, ...scopedSsr] : scopedSsr;
+          });
 
           // Curriculum merge rules (deliberately conservative):
           //  • published chapters win over anything only in this browser;
