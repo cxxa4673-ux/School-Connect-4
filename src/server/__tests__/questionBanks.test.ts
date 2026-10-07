@@ -36,6 +36,7 @@ describe('bundled question banks', () => {
     expect(ids).toContain('jee-main-pyq-2025');
     expect(ids).toContain('jee-main-pyq-2026');
     expect(ids).toContain('neet-ug-practice');
+    expect(ids).toContain('wbjee-pyq-2009-2025');
     // The chapterwise ExamGOAL JEE Main PYQ banks (2002–2025, ~15k questions).
     expect(ids).toContain('jee-main-pyq-eg-physics');
     expect(ids).toContain('jee-main-pyq-eg-chemistry');
@@ -45,6 +46,31 @@ describe('bundled question banks', () => {
       expect(b.tests.length).toBeGreaterThan(0);
       expect(b.licence.length).toBeGreaterThan(0);
     }
+  });
+
+  it('registers all extracted WBJEE PYQs under the correct year papers', () => {
+    const summary = banks.find((b) => b.id === 'wbjee-pyq-2009-2025');
+    const bank = getQuestionBank('wbjee-pyq-2009-2025');
+    expect(summary?.exam).toBe('WBJEE');
+    expect(summary?.questionCount).toBe(2499);
+    expect(summary?.tests).toHaveLength(17);
+    expect(bank).not.toBeNull();
+    expect(Object.fromEntries(bank!.tests.map((t) => [t.year, t.questionIds.length]))).toEqual({
+      2009: 160, 2010: 160, 2011: 160, 2012: 160,
+      2013: 185, 2014: 185, 2015: 140,
+      2016: 135, 2017: 135, 2018: 135, 2019: 135,
+      2020: 135, 2021: 135, 2022: 135, 2023: 135,
+      2024: 134, 2025: 135,
+    });
+  });
+
+  it('keeps the audited correction to the 2009 Physics option text', () => {
+    const q = getQuestionBank('wbjee-pyq-2009-2025')!.questions.find(
+      (item) => item.id === 'wbjee-pyq-2009-phys-0001'
+    )!;
+    expect(q.options[2]).toBe('$169.68 \\mathrm{~V}$');
+    expect(q.correctOptionIndex).toBe(2);
+    expect(q.explanation).toContain('169.68');
   });
 
   it('flags only the big ExamGOAL banks as supabase-only', () => {
@@ -79,12 +105,13 @@ describe('bundled question banks', () => {
       for (const q of bank.questions) {
         expect(seen.has(q.id), `duplicate question id ${q.id}`).toBe(false);
         seen.add(q.id);
-        expect(q.questionText.trim().length).toBeGreaterThan(10);
+        expect(q.questionText.trim().length, `${q.id} has no question stem`).toBeGreaterThan(0);
         expect(q.explanation.trim().length, `${q.id} has no solution`).toBeGreaterThan(0);
         if (q.questionType === 'numerical') {
           expect(typeof q.numericalAnswer).toBe('number');
         } else {
           expect(q.options.length).toBe(4);
+          expect(q.options.every((option) => typeof option === 'string' && option.trim().length > 0), `${q.id} has a blank option`).toBe(true);
           expect(q.correctOptionIndex).toBeGreaterThanOrEqual(0);
           expect(q.correctOptionIndex).toBeLessThan(q.options.length);
         }

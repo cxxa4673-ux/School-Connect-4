@@ -11,7 +11,7 @@ import { Button } from '../ui/Button';
 
 /**
  * Staff panel: install the question banks that ship with School-Connect
- * (official JEE Main PYQ papers with solutions, NEET practice sets).
+ * (JEE Main and WBJEE PYQ papers, plus NEET practice sets).
  *
  * Nothing is fetched until the panel is opened — the dashboards render this on
  * every visit and the list is only interesting when someone wants to install.
@@ -145,7 +145,7 @@ export const QuestionBankManager: React.FC = () => {
           <Database className="w-4 h-4 text-cyan-400" />
           Question banks
           <span className="hidden sm:inline text-[11px] font-medium text-slate-400">
-            JEE Main PYQ papers with solutions · NEET practice sets
+            JEE Main + WBJEE PYQ papers · NEET practice sets
           </span>
         </span>
         <span className="text-[11px] font-semibold text-cyan-300">{open ? 'Hide' : 'Install / update'}</span>

@@ -5759,7 +5759,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     return true;
   };
 
-  // Backend-less deployments: pull the bundled papers (JEE Main PYQ, NEET) into
+  // Backend-less deployments: pull the bundled papers (JEE Main, WBJEE PYQ, NEET) into
   // this device once per session so the Test Series / PYQ Explorer are not
   // empty. The server only answers this route when it has no Supabase.
   const localSeedDoneRef = useRef<string | null>(null);

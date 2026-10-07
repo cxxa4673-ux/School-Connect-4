@@ -117,6 +117,7 @@ export const DEFAULT_EXAM_CATALOG: ExamType[] = [
   'Boards',
   'JEE Main',
   'JEE Advanced',
+  'WBJEE',
   'NEET UG',
   'CUET UG',
   'NDA / CDS',

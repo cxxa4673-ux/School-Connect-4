@@ -93,6 +93,7 @@ export const DEFAULT_EXAMS = [
   'JEE Main',
   'JEE Advanced',
   'NEET UG',
+  'WBJEE',
   'CBSE Class 12',
   'CBSE Class 11',
   'CBSE Class 10',
