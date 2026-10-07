@@ -2,7 +2,6 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Database, Download, RefreshCw, CheckCircle2, AlertTriangle, ShieldAlert } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { getStorageMode } from '../../lib/config';
-import { BulkContentUpload } from './BulkContentUpload';
 import {
   listQuestionBanks,
   installQuestionBank,
@@ -135,7 +134,6 @@ export const QuestionBankManager: React.FC = () => {
   };
 
   return (
-    <>
     <section className="rounded-xl border border-slate-800 bg-slate-900/70" aria-label="Question banks">
       <Button variant="ghost"
         type="button"
@@ -285,7 +283,5 @@ export const QuestionBankManager: React.FC = () => {
         </div>
       )}
     </section>
-    <BulkContentUpload />
-    </>
   );
 };

@@ -1,16 +1,16 @@
 // @vitest-environment jsdom
-import { describe, expect, it, vi } from 'vitest';
-import { act, fireEvent, render, screen } from '@testing-library/react';
-import { AdminQuestionBankPanel } from '../AdminQuestionBankPanel';
-import { listPlatformQuestions } from '../../../services/platformContentService';
+import { describe, expect, it, vi } from "vitest";
+import { act, fireEvent, render, screen } from "@testing-library/react";
+import { AdminQuestionBankPanel } from "../AdminQuestionBankPanel";
+import { listPlatformQuestions, uploadPlatformQuestions } from "../../../services/platformContentService";
 
-vi.mock('../../../context/AppContext', () => ({
+vi.mock("../../../context/AppContext", () => ({
   useApp: () => ({
-    currentUser: { id: 'owner', email: 'owner@example.com', role: 'admin' },
+    currentUser: { id: "owner", email: "owner@example.com", role: "admin" },
   }),
 }));
 
-vi.mock('../../../services/platformContentService', () => ({
+vi.mock("../../../services/platformContentService", () => ({
   listPlatformQuestions: vi.fn(),
   updatePlatformQuestion: vi.fn(),
   uploadPlatformQuestions: vi.fn(),
@@ -19,53 +19,50 @@ vi.mock('../../../services/platformContentService', () => ({
   purgeQuestionBank: vi.fn(),
 }));
 
-// The paper catalog is rendered for real in this test. Keep its optional
-// database refresh deterministic so we verify the exact interaction a new
-// admin takes: choose a catalog paper → inspect the form fields it prefills.
-vi.mock('../../../services/neetPyqCatalogService', () => ({
-  fetchNeetPaperReferences: vi.fn().mockResolvedValue(null),
-}));
-
-describe('admin NEET paper catalog → question form', () => {
-  it('visibly pre-fills the exam, year and exact sitting while leaving the verified question fields empty', async () => {
+describe("admin Single Add question form", () => {
+  it("opens single add form and creates a question with verified fields", async () => {
     vi.mocked(listPlatformQuestions).mockResolvedValue({
       ok: true,
       data: { questions: [], total: 0 },
     });
+    vi.mocked(uploadPlatformQuestions).mockResolvedValue({
+      ok: true,
+      message: "Question add ho gaya.",
+    });
 
     render(<AdminQuestionBankPanel />);
-    // Wait for the initial async bank read to finish before starting the
-    // catalog interaction; this is the same settled state an admin sees.
-    await screen.findByText('Is filter mein abhi questions nahi hain.');
+    await screen.findByText("Is filter mein abhi questions nahi hain.");
 
-    fireEvent.click(screen.getByRole('button', { name: 'Paper list dekhein' }));
-    fireEvent.click(
-      screen.getAllByRole('button', { name: 'Is paper ke liye Q add karein' })[0],
-    );
-    // The selection changes filters too, which starts a second async bank read.
-    // Let that harmless refresh settle before this user-flow assertion ends.
+    fireEvent.click(screen.getByRole("button", { name: "Single Add" }));
+    expect(screen.getByPlaceholderText("Question ka text…")).toBeTruthy();
+
+    fireEvent.change(screen.getByPlaceholderText("Question ka text…"), {
+      target: { value: "What is Ohm's law?" },
+    });
+    fireEvent.change(screen.getByLabelText("Edit option A"), {
+      target: { value: "V = IR" },
+    });
+    fireEvent.change(screen.getByLabelText("Edit option B"), {
+      target: { value: "V = I/R" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Set correct answer A" }));
+    fireEvent.change(screen.getByLabelText("Question chapter"), {
+      target: { value: "Current Electricity" },
+    });
+
+    fireEvent.click(screen.getByRole("button", { name: "Bank me add karein" }));
+
     await act(async () => {
       await Promise.resolve();
     });
 
-    const selectedPaperNotice = screen.getByRole('status');
-    expect(selectedPaperNotice.textContent).toContain('Paper tag auto-filled');
-    expect(selectedPaperNotice.textContent).toContain('2013-05-05 | NEET-UG | Main');
-    expect((screen.getByRole('combobox', { name: 'Question exam' }) as HTMLSelectElement).value).toBe(
-      'NEET UG',
+    expect(uploadPlatformQuestions).toHaveBeenCalledWith(
+      expect.objectContaining({
+        questionText: "What is Ohm's law?",
+        chapter: "Current Electricity",
+        correctOptionIndex: 0,
+      }),
+      expect.objectContaining({ id: "owner" })
     );
-    expect((screen.getByRole('combobox', { name: 'Question year' }) as HTMLSelectElement).value).toBe(
-      '2013',
-    );
-    expect(
-      (screen.getByRole('textbox', {
-        name: 'Question paper or sitting',
-      }) as HTMLInputElement).value,
-    ).toBe('2013-05-05 | NEET-UG | Main');
-
-    // The catalog only stores paper metadata. It must never invent a question,
-    // options, answer key or solution from that reference row.
-    expect((screen.getByPlaceholderText('Question ka text…') as HTMLTextAreaElement).value).toBe('');
-    expect((screen.getByLabelText('Edit option A') as HTMLInputElement).value).toBe('');
   });
 });
