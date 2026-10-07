@@ -28,6 +28,8 @@ import { useApp } from '../../context/AppContext';
 import { neetPaperReferences } from '../../lib/neetPaperCatalog';
 import { QuestionFilterBar } from './QuestionFilterBar';
 import { useQuestionFilters } from './questionFilters';
+import { Pager } from '../ui/Pager';
+import { usePagedList } from '../../lib/usePagedList';
 import { datedNeetPyqError } from '../../lib/neetPyqQuestionFormat';
 import {
   QUESTION_DIFFICULTIES,
@@ -136,19 +138,13 @@ export const AdminQuestionBankPanel: React.FC = () => {
   const { currentUser } = useApp();
   const me = React.useMemo(() => ({ id: currentUser.id, email: currentUser.email, role: currentUser.role }), [currentUser.id, currentUser.email, currentUser.role]);
 
-  const [questions, setQuestions] = React.useState<PlatformQuestion[]>([]);
-  const [total, setTotal] = React.useState(0);
-  const [loading, setLoading] = React.useState(false);
-  const [loadError, setLoadError] = React.useState<string | null>(null);
   const [msg, setMsg] = React.useState<{ ok: boolean; text: string } | null>(null);
-  const [page, setPage] = React.useState(0);
-  const pageSize = 100;
-  const [myTotal, setMyTotal] = React.useState(0);
   const [showWhy, setShowWhy] = React.useState(false);
-  const loadRequestRef = React.useRef(0);
 
-  const resetPage = React.useCallback(() => setPage(0), []);
-  const f = useQuestionFilters(me, { onChange: resetPage });
+  // Page resets are owned by the paged-list hook (its cache key carries every
+  // filter), so the filter hook's onChange is a no-op here.
+  const noop = React.useCallback(() => {}, []);
+  const f = useQuestionFilters(me, { onChange: noop });
   const [filterPaper, setFilterPaper] = React.useState('');
 
   // Single-add form
@@ -192,48 +188,57 @@ export const AdminQuestionBankPanel: React.FC = () => {
 
   const { apiFilters, onlyMine, ingestQuestions, reloadFacets } = f;
 
-  const load = React.useCallback(async () => {
-    const requestId = ++loadRequestRef.current;
-    setLoading(true);
-    const commonFilters = {
-      ...apiFilters,
-      paper: filterPaper || undefined,
-      limit: pageSize,
-      offset: page * pageSize,
-    };
-    // `mineOf` makes the server count the admin's own rows under the SAME
-    // filters and return both numbers in one response. This used to be a
-    // second, nearly identical request fired on every keystroke.
-    const res = await listPlatformQuestions(
-      { ...commonFilters, authorId: onlyMine ? currentUser.id : undefined, mineOf: currentUser.id },
-      me,
-    );
-    if (requestId !== loadRequestRef.current) return;
-    if (res.ok && res.data) {
-      setLoadError(null);
-      // A delete/withdraw can make the current page disappear. Move back to
-      // the last valid page instead of leaving an apparently broken empty list.
-      const lastPage = Math.max(0, Math.ceil(res.data.total / pageSize) - 1);
-      if (page > lastPage) {
-        setPage(lastPage);
-        setLoading(false);
-        return;
+  /**
+   * Server-paged bank: 25 rows a page (switchable), numbered pager, every
+   * filter + search sent to the server. The exact COUNT(*) is requested only on
+   * page 0 / after a filter change; later pages are a single range read. The
+   * hook also keeps the previous page on screen while the next loads, caches
+   * visited pages and prefetches the following one during idle time.
+   */
+  const listKey = React.useMemo(
+    () => JSON.stringify({ ...apiFilters, paper: filterPaper || undefined, onlyMine, uid: currentUser.id }),
+    [apiFilters, filterPaper, onlyMine, currentUser.id],
+  );
+  const paged = usePagedList<PlatformQuestion, { mineTotal: number }>({
+    key: listKey,
+    pageSize: 25,
+    urlParam: 'qbPage',
+    fetchPage: React.useCallback(async (_page, { withCount, signal, pageSize: limit, offset }) => {
+      const res = await listPlatformQuestions(
+        {
+          ...apiFilters,
+          paper: filterPaper || undefined,
+          limit,
+          offset,
+          authorId: onlyMine ? currentUser.id : undefined,
+          // `mineOf` makes the server count the admin's own rows under the SAME
+          // filters in the same response (only when counting at all).
+          mineOf: withCount ? currentUser.id : undefined,
+          withCount,
+          signal,
+        },
+        me,
+      );
+      if (!res.ok || !res.data) {
+        if (res.code === 'ABORTED') return { rows: [], error: null };
+        // A failed read is not an empty bank: surface an explicit error so the
+        // console never reports a fabricated zero count.
+        return { rows: [], error: res.message || 'Bank load nahi hua.' };
       }
-      setQuestions(res.data.questions);
-      setTotal(res.data.total);
-      setMyTotal(res.data.mineTotal ?? (onlyMine ? res.data.total : 0));
       // Keeps the dropdowns alive on a deploy whose facets endpoint is missing.
       ingestQuestions(res.data.questions);
-    } else {
-      // A failed read is not an empty bank: retain an explicit error state so
-      // the console never reports a fabricated zero count.
-      setLoadError(res.message || 'Bank load nahi hua.');
-      setQuestions([]);
-      setTotal(0);
-      setMyTotal(0);
-    }
-    setLoading(false);
-  }, [apiFilters, filterPaper, page, onlyMine, currentUser.id, me, ingestQuestions]);
+      return {
+        rows: res.data.questions,
+        total: typeof res.data.total === 'number' ? res.data.total : undefined,
+        extra: withCount
+          ? { mineTotal: res.data.mineTotal ?? (onlyMine && typeof res.data.total === 'number' ? res.data.total : 0) }
+          : undefined,
+      };
+    }, [apiFilters, filterPaper, onlyMine, currentUser.id, me, ingestQuestions]),
+  });
+  const { rows: questions, total, loading, stale, error: loadError, page, pageSize, setPage, setPageSize } = paged;
+  const myTotal = paged.extra?.mineTotal ?? 0;
+  const load = paged.refresh;
 
   const refresh = React.useCallback(() => {
     load();
@@ -256,11 +261,6 @@ export const AdminQuestionBankPanel: React.FC = () => {
       refresh();
     } else flash(false, res.message || 'Purge fail hua.');
   };
-
-  React.useEffect(() => {
-    load();
-    return () => { loadRequestRef.current++; };
-  }, [load]);
 
   React.useEffect(() => {
     if (f.filters.exam !== 'NEET UG' && filterPaper) setFilterPaper('');
@@ -383,7 +383,6 @@ export const AdminQuestionBankPanel: React.FC = () => {
     } else flash(false, res.message || 'Withdraw fail hua.');
   };
 
-  const totalPages = Math.max(1, Math.ceil(total / pageSize));
   const visible = questions;
   // Defaults PLUS whatever the bank actually holds: a CSV can introduce an
   // exam the hardcoded list never had, and that exam then had to be
@@ -627,16 +626,20 @@ export const AdminQuestionBankPanel: React.FC = () => {
         truncated={f.facetsTruncated}
       />
       {f.filters.exam === 'NEET UG' && (
-        <select value={filterPaper} aria-label="Filter bank by NEET paper" onChange={(e) => { setFilterPaper(e.target.value); setPage(0); }} className={`${inputCls} max-w-md text-xs`}>
+        <select value={filterPaper} aria-label="Filter bank by NEET paper" onChange={(e) => setFilterPaper(e.target.value)} className={`${inputCls} max-w-md text-xs`}>
           <option value="">Sab NEET papers & practice</option>
           {neetPaperReferences.map((paper) => <option key={paper.shiftOrSet} value={paper.shiftOrSet}>{paper.shiftOrSet}</option>)}
         </select>
       )}
 
-      {/* List */}
-      {loading ? (
-        <div className="space-y-2">{[0, 1, 2].map((i) => <div key={i} className="h-16 rounded-xl bg-slate-900 border border-slate-800 animate-pulse" />)}</div>
-      ) : loadError ? null : questions.length === 0 && total === 0 ? (
+      {/* List — skeleton rows only on the very first load; later page/filter
+          changes keep the previous rows visible (dimmed) until the next page
+          arrives, so the layout never jumps and the pager stays reachable. */}
+      {loading && questions.length === 0 ? (
+        <div className="space-y-2" aria-busy="true" aria-label="Loading questions">
+          {Array.from({ length: 6 }, (_, i) => <div key={i} className="h-16 rounded-xl bg-slate-900 border border-slate-800 animate-pulse" />)}
+        </div>
+      ) : loadError ? null : questions.length === 0 && total === 0 && !loading ? (
         <div className="rounded-2xl bg-slate-900 border border-slate-800 p-8 text-center">
           <p className="text-slate-200 font-semibold text-sm">Is filter mein abhi questions nahi hain.</p>
           <p className="text-xs text-slate-500 mt-1">
@@ -648,7 +651,7 @@ export const AdminQuestionBankPanel: React.FC = () => {
           </p>
         </div>
       ) : (
-        <div className="space-y-2">
+        <div className={`space-y-2 transition-opacity ${stale ? 'opacity-60 pointer-events-none' : ''}`} aria-busy={stale || undefined}>
           {visible.map((q) => (
             <div key={q.id} className="rounded-xl bg-slate-900 border border-slate-800 p-3.5">
               <div className="flex items-start justify-between gap-2 flex-wrap">
@@ -736,16 +739,16 @@ export const AdminQuestionBankPanel: React.FC = () => {
       )}
 
       {total > 0 && (
-        <div className="flex items-center justify-between gap-2 rounded-xl bg-slate-900 border border-slate-800 px-3 py-2">
-          <p className="text-[11px] text-slate-400">
-            {page * pageSize + 1}–{Math.min((page + 1) * pageSize, total)} of {total} questions
-          </p>
-          <div className="flex items-center gap-2">
-            <Button size="sm" variant="secondary" disabled={page === 0} onClick={() => setPage((p) => Math.max(0, p - 1))}>Previous 100</Button>
-            <span className="text-xs text-slate-400">Page {page + 1} / {totalPages}</span>
-            <Button size="sm" variant="secondary" disabled={page + 1 >= totalPages} onClick={() => setPage((p) => Math.min(totalPages - 1, p + 1))}>Next 100</Button>
-          </div>
-        </div>
+        <Pager
+          page={page}
+          pageSize={pageSize}
+          total={total}
+          loading={loading}
+          noun="questions"
+          onPageChange={setPage}
+          pageSizeOptions={[25, 50, 100]}
+          onPageSizeChange={setPageSize}
+        />
       )}
     </div>
   );

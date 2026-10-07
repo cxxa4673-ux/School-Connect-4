@@ -86,12 +86,19 @@ describe('admin question answer and solution editor', () => {
     vi.mocked(listPlatformQuestions).mockResolvedValue({ ok: true, data: { questions: [row], total: 201 } });
     render(<AdminQuestionBankPanel />);
     await screen.findByText('Verified question text');
-    fireEvent.click(screen.getByRole('button', { name: 'Next 100' }));
-    await waitFor(() => expect(listPlatformQuestions).toHaveBeenCalledWith(expect.objectContaining({ offset: 100 }), expect.anything()));
+    // 25 rows a page, numbered pager; page 1 is the only counted read.
+    expect(listPlatformQuestions).toHaveBeenCalledWith(expect.objectContaining({ limit: 25, offset: 0, withCount: true }), expect.anything());
+    expect(screen.getByRole('button', { name: 'Page 9' })).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Next page' }));
+    await waitFor(() => expect(listPlatformQuestions).toHaveBeenCalledWith(expect.objectContaining({ offset: 25, withCount: false }), expect.anything()));
+    // Jumping straight to a numbered page loads only that page.
+    fireEvent.click(screen.getByRole('button', { name: 'Page 4' }));
+    await waitFor(() => expect(listPlatformQuestions).toHaveBeenCalledWith(expect.objectContaining({ offset: 75, withCount: false }), expect.anything()));
+    // A filter change goes back to page 1 and re-counts.
     fireEvent.change(screen.getByLabelText('Filter bank by exam'), { target: { value: 'NEET UG' } });
     fireEvent.change(screen.getByLabelText('Filter bank by NEET paper'), { target: { value: row.shiftOrSet } });
     await waitFor(() => expect(listPlatformQuestions).toHaveBeenCalledWith(expect.objectContaining({
-      exam: 'NEET UG', paper: row.shiftOrSet, offset: 0,
+      exam: 'NEET UG', paper: row.shiftOrSet, offset: 0, withCount: true,
     }), expect.anything()));
   });
 

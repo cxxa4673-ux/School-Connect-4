@@ -5,6 +5,7 @@ import React, { useMemo, useState } from 'react';
 import { Brain, ChevronDown, ChevronRight, Circle as XCircle, Sigma, Sparkles, Target, TriangleAlert } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { usePreparation } from '../../context/PreparationContext';
+import { useHydratedQuestions } from '../../lib/useHydratedQuestions';
 import { useStudy } from '../../context/StudyContext';
 import { useChapterKnowledge } from '../../data/chapterKnowledge';
 import { findChapterKnowledge } from '../../lib/chapterContent';
@@ -37,6 +38,7 @@ export const MistakeNotebook: React.FC<MistakeNotebookProps> = ({ onOpenDeck, on
     return Array.from(map.entries()).sort((a, b) => b[1] - a[1]);
   }, [wrong]);
   const shown = chapterFilter === 'All' ? wrong : wrong.filter((w) => w.question.chapter === chapterFilter);
+  useHydratedQuestions(shown.map((w) => w.question));
 
   // Editorial "common traps" for every chapter in the student's stream — the
   // notebook is never blank on day one, and each trap links to the chapter's

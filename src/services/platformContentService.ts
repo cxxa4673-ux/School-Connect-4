@@ -74,7 +74,8 @@ async function send<T>(
   method: string,
   path: string,
   payload?: unknown,
-  profile?: Record<string, unknown> | null
+  profile?: Record<string, unknown> | null,
+  signal?: AbortSignal
 ): Promise<ContentResult<T>> {
   let res: Response;
   try {
@@ -84,10 +85,12 @@ async function send<T>(
         method,
         headers: { 'Content-Type': 'application/json', accept: 'application/json' },
         body: payload === undefined ? undefined : JSON.stringify(payload),
+        ...(signal ? { signal } : {}),
       },
       { profile }
     );
-  } catch {
+  } catch (err) {
+    if ((err as Error)?.name === 'AbortError') return { ok: false, code: 'ABORTED', message: 'Request cancelled.' };
     return { ok: false, code: 'NETWORK_ERROR', message: 'Server tak nahi pahunch paye. Connection check karein.' };
   }
   const body = (await res.json().catch(() => null)) as Record<string, unknown> | null;
@@ -120,9 +123,13 @@ export function listPlatformQuestions(
     mineOf?: string;
     limit?: number;
     offset?: number;
+    /** false → server skips the exact COUNT(*) and returns `total: null`
+     *  (page 2+ of a numbered pager; the caller already knows the total). */
+    withCount?: boolean;
+    signal?: AbortSignal;
   } = {},
   profile?: Record<string, unknown> | null
-): Promise<ContentResult<{ total: number; mineTotal?: number; questions: PlatformQuestion[] }>> {
+): Promise<ContentResult<{ total: number | null; counted?: boolean; mineTotal?: number; questions: PlatformQuestion[] }>> {
   const params = new URLSearchParams();
   if (opts.exam) params.set('exam', opts.exam);
   if (opts.subject) params.set('subject', opts.subject);
@@ -136,7 +143,8 @@ export function listPlatformQuestions(
   if (opts.mineOf) params.set('mineOf', opts.mineOf);
   params.set('limit', String(opts.limit ?? 100));
   params.set('offset', String(opts.offset ?? 0));
-  return send('GET', `/api/platform-content/questions?${params.toString()}`, undefined, profile);
+  if (opts.withCount === false) params.set('count', 'none');
+  return send('GET', `/api/platform-content/questions?${params.toString()}`, undefined, profile, opts.signal);
 }
 
 /**

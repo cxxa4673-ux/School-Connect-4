@@ -88,6 +88,8 @@ import { mergeRemoteMessages } from '../lib/chatMerge';
 import { canWriteChannelRow, rowFingerprint } from '../lib/chatWriteScope';
 import { uniqueLocalId } from '../lib/localId';
 import { nextBookmarkSavedAt } from '../lib/bookmarkRecency';
+import { loadPyqBankStubs, hydrateStubs, applyHydration, isQuestionStub } from '../services/pyqBank';
+import { idbDelete, idbGet, idbSet } from '../lib/idbCache';
 import { fetchCollection, fetchTestPaper, fetchQuestionsSafe, getCollectionErrors, clearAllCollectionErrors, upsertCollection, upsertCollectionResult, logAdminAction, softDeleteRow, supportsSoftDelete, deleteRow, deleteRowResult, deleteOwnedRows, fetchMyChannels, fetchChannelById, fetchRecentChannelMessages, findProfileBySchoolConnectId, findTeacherDirectory, toggleChatReaction } from '../services/dataService';
 import { clearAllLocalCodes } from '../lib/localOtp';
 import { getSupabase, subscribeToChatMessages, subscribeAuth, createTypingPresence, createOnlinePresence, subscribeToNewChannels } from '../lib/supabase';
@@ -429,6 +431,26 @@ interface AppContextType {
 
   // PYQs & Questions
   questions: Question[];
+  /**
+   * Cloud mode boots with a COMPACT bank: every question's id + tags
+   * (subject, chapter, topic, year, paper, type, difficulty) but no text and
+   * no options — see src/services/pyqBank.ts. Call this with the rows a screen
+   * is about to DISPLAY or PRACTISE; it fetches the missing text from
+   * `questions_safe` (never answers), merges it into `questions`, and resolves
+   * to the full rows in the same order. Already-complete rows cost nothing.
+   */
+  hydrateQuestions: (rows: readonly Question[]) => Promise<Question[]>;
+  /** 'ready' once the compact bank for the current exam is in state. */
+  questionBankStatus: 'idle' | 'loading' | 'ready' | 'fallback' | 'error';
+  /**
+   * A paper this account was sitting when the tab was refreshed / closed.
+   * The engine already keeps answers + timer in localStorage per test id; the
+   * paper itself (questions, no answers) is kept in IndexedDB so a reload can
+   * offer "Resume" without a second download. `null` when nothing is pending.
+   */
+  resumablePaper: { test: Test; savedAt: string; secondsRemaining: number | null } | null;
+  resumePaper: () => void;
+  discardResumablePaper: () => void;
   addNewQuestion: (question: Question) => void;
   /**
    * FIX(T-001): edit a question the current user owns.
@@ -1772,11 +1794,32 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       // User-scoped. This used to merge a real user's tests back into the
       // SHARED `sc_tests` key, which is the demo seed's key — so a real
       // user's papers became visible to the demo account and vice versa.
-      saveLocal(`tests_${currentUser.id}`, tests);
+      //
+      // Only THIS user's own papers are persisted (authored tests + practice
+      // drills); the platform catalogue (hundreds of PYQ papers) is re-read
+      // from the server on boot. Writing the whole list serialised megabytes
+      // on every change and silently failed past the ~5 MB localStorage cap.
+      const mine = tests.filter((t) => t.authorId === currentUser.id).slice(0, 200);
+      saveLocal(`tests_${currentUser.id}`, mine);
     }
   }, [tests, currentUser, accountDataReady]);
   useEffect(() => {
     if (!accountDataReady) return;
+    if (getStorageModeFromConfig() === 'supabase') {
+      // Cloud mode: the bank is the server's (compact feed cached in IndexedDB
+      // by src/services/pyqBank.ts). Keep only this device's own un-synced
+      // uploads so they survive a reload — never the 15k-row bank.
+      if (isDemoUser(currentUser)) {
+        // Demo keeps its seed (and a little hydrated text), never the stub feed.
+        saveLocal('questions', questions.filter((q) => !isQuestionStub(q)).slice(0, 300));
+      } else {
+        const own = questions
+          .filter((q) => !isQuestionStub(q) && (q.authorId === currentUser.id || q.teacherId === currentUser.id))
+          .slice(0, 500);
+        saveLocal(`questions_${currentUser.id}`, own);
+      }
+      return;
+    }
     if (isDemoUser(currentUser)) {
       saveLocal('questions', questions);
     } else {
@@ -2592,9 +2635,13 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         // them with the owner filter that getScopedQueryFilter already defined
         // for exactly this purpose. Demo accounts keep their seeded rows.
         const ownFilter = !isDemo ? { user_id: currentUser.id } : undefined;
-        const [testsDb, questionsDb, marketplaceDb, examsDb, classesDb, institutionDb, ssrDb, syllabusDb, bookmarksDb, dailyGoalsDb] = await Promise.all([
+        // The question bank is NOT read here any more. It used to be a 5,000-row
+        // full read on every boot (~4.5 MB after the JEE PYQ import, and still
+        // truncated). The compact bank effect below loads id + tags for the
+        // current exam once, caches it in IndexedDB under a server version, and
+        // screens hydrate text on demand (`hydrateQuestions`).
+        const [testsDb, marketplaceDb, examsDb, classesDb, institutionDb, ssrDb, syllabusDb, bookmarksDb, dailyGoalsDb] = await Promise.all([
           fetchCollection('tests', testFilter),
-          fetchQuestionsSafe(),
           fetchCollection('marketplaceItems'),
           fetchCollection('exams'),
           fetchCollection('classes'),
@@ -2616,7 +2663,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         if (isDemo) {
           // Demo mode: load records if DB populated, otherwise preserve demo seed data
           if (testsDb.length) setTests(testsDb as Test[]);
-          if (questionsDb.length) setQuestions(questionsDb as unknown as Question[]);
           if (marketplaceDb.length) setMarketplaceItems(marketplaceDb as unknown as ResourceItem[]);
           if (examsDb.length) setExams(mergeCatalogWithDefaults(examsDb.map((r: unknown) => (r as { label: string }).label) as ExamType[], DEFAULT_EXAMS));
           if (classesDb.length) setClasses(mergeCatalogWithDefaults(classesDb.map((r: unknown) => (r as { label: string }).label), DEFAULT_CLASSES));
@@ -2639,32 +2685,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
             );
             return [...mine, ...scopedTests];
           });
-
-          // For read-only students/parents a successful *empty* safe-bank read
-          // is authoritative. The old length guard kept a stale local demo
-          // question visible forever when public.questions was actually empty.
-          // Keep staff offline drafts only when the server has no rows yet.
-          if (!getCollectionErrors().questions) {
-            const safeBank = stripDemoRecords(questionsDb as Question[], currentUser);
-            if (safeBank.length || currentUser.role === 'student' || currentUser.role === 'parent') {
-              // DATA-LOSS FIX: this used to REPLACE the bank outright. A
-              // re-hydration (reconnect, Retry, role switch) therefore wiped
-              // every question this device had just uploaded but not yet
-              // synced — the admin saw the upload vanish instead of appearing
-              // for students. The server copy still wins for anything it
-              // knows, and the bank read is still authoritative for students/
-              // parents; only THIS user's own un-synced rows survive.
-              setQuestions((prev) => {
-                const serverIds = new Set(safeBank.map((q) => q.id));
-                const ownUnsynced = prev.filter(
-                  (q) =>
-                    !serverIds.has(q.id) &&
-                    (q.authorId === currentUser.id || q.teacherId === currentUser.id)
-                );
-                return ownUnsynced.length ? [...ownUnsynced, ...safeBank] : safeBank;
-              });
-            }
-          }
 
           // Same merge rule as questions/tests: the server copy wins for every
           // id it returned, but a resource this user just listed (and whose
@@ -2742,6 +2762,134 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [browserOnline, currentUser.id, currentUser.role, currentUser.institutionId, currentUser.accountType, isAuthenticated, syncRetryCount]);
+
+  // ── Compact question bank (cloud mode) ───────────────────────────────────
+  // id + tags for the current exam, from ONE `pyq_bank_stubs` RPC, cached in
+  // IndexedDB under the server's version string. A refresh with an unchanged
+  // bank costs ~100 bytes; a changed bank ~290 KB (all of JEE Main) instead of
+  // the 20–25 MB the old boot + explorer reads moved on every page load.
+  // Deploys without the RPC fall back to the bounded paged read.
+  const [questionBankStatus, setQuestionBankStatus] = useState<AppContextType['questionBankStatus']>('idle');
+  const bankLoadRef = useRef(0);
+  useEffect(() => {
+    const mode = getStorageModeFromConfig();
+    if (mode !== 'supabase' || !isAuthenticated || !browserOnline) return;
+    const seq = ++bankLoadRef.current;
+    let cancelled = false;
+    setQuestionBankStatus('loading');
+    (async () => {
+      const exam = String(currentExam || 'All');
+      const isDemo = isDemoUser(currentUser);
+      let serverRows: Question[] | null = null;
+      let status: AppContextType['questionBankStatus'] = 'ready';
+      try {
+        const stubs = await loadPyqBankStubs(exam);
+        if (cancelled || seq !== bankLoadRef.current) return;
+        if (stubs) {
+          serverRows = stubs.questions;
+        } else {
+          serverRows = (await fetchQuestionsSafe()) as Question[];
+          if (cancelled || seq !== bankLoadRef.current) return;
+          status = getCollectionErrors().questions ? 'error' : 'fallback';
+        }
+      } catch {
+        status = 'error';
+      }
+      if (cancelled || seq !== bankLoadRef.current) return;
+      setQuestionBankStatus(status);
+      if (status === 'error' || !serverRows) {
+        setDataSyncErrors({ ...getCollectionErrors() });
+        return;
+      }
+      const safeBank = isDemo ? serverRows : stripDemoRecords(serverRows, currentUser);
+      // Demo accounts keep their seeded questions when the database is empty.
+      if (isDemo && safeBank.length === 0) return;
+      setQuestions((prev) => {
+        const prevById = new Map(prev.map((q) => [q.id, q]));
+        const serverIds = new Set(safeBank.map((q) => q.id));
+        // The server copy wins for every id it returned — but text this device
+        // already hydrated is kept (a stub never overwrites a full row), and
+        // this user's own un-synced uploads survive a reconnect.
+        const merged = safeBank.map((q) => {
+          const old = prevById.get(q.id);
+          return old && isQuestionStub(q) && !isQuestionStub(old) ? { ...q, ...old } : q;
+        });
+        const ownUnsynced = prev.filter(
+          (q) => !serverIds.has(q.id) && (q.authorId === currentUser.id || q.teacherId === currentUser.id),
+        );
+        return ownUnsynced.length ? [...ownUnsynced, ...merged] : merged;
+      });
+    })();
+    return () => { cancelled = true; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [currentExam, browserOnline, currentUser.id, currentUser.role, isAuthenticated, syncRetryCount]);
+
+  const hydrateQuestions = useCallback(async (rows: readonly Question[]): Promise<Question[]> => {
+    if (getStorageModeFromConfig() !== 'supabase') return rows as Question[];
+    const stubs = rows.filter(isQuestionStub);
+    if (!stubs.length) return rows as Question[];
+    const full = await hydrateStubs(stubs);
+    if (full.size) setQuestions((prev) => applyHydration(prev, full));
+    return applyHydration(rows, full);
+  }, []);
+
+  // ── Resume an in-progress paper after a refresh ──────────────────────────
+  const activePaperKey = (uid: string) => `active-paper:${uid}`;
+  const [resumablePaper, setResumablePaper] = useState<AppContextType['resumablePaper']>(null);
+  /** Engine-side saved state (answers + clock) for a test id, if any. */
+  const readEngineState = (testId: string): { secondsRemaining?: number; startTimestamp?: number; responses?: Record<string, unknown> } | null => {
+    try {
+      const raw = localStorage.getItem(`sc_active_test_${testId}`);
+      return raw ? JSON.parse(raw) : null;
+    } catch {
+      return null;
+    }
+  };
+  // Keep the open paper in IndexedDB while a test is being sat.
+  useEffect(() => {
+    if (!activeTest || !currentUser?.id) return;
+    if (!Array.isArray(activeTest.questions) || activeTest.questions.length === 0) return;
+    if (currentView !== 'cbt-engine' && currentView !== 'cbt-live') return;
+    void idbSet(activePaperKey(currentUser.id), { test: activeTest, savedAt: new Date().toISOString() });
+  }, [activeTest, currentView, currentUser]);
+  // On boot: is there a paper to resume for this account?
+  useEffect(() => {
+    if (!isAuthenticated || !currentUser?.id) {
+      setResumablePaper(null);
+      return;
+    }
+    let cancelled = false;
+    void idbGet<{ test: Test; savedAt: string }>(activePaperKey(currentUser.id)).then((saved) => {
+      if (cancelled || !saved?.test?.id) return;
+      const engine = readEngineState(saved.test.id);
+      const started = engine?.startTimestamp;
+      const durationMs = (saved.test.durationMinutes || 0) * 60 * 1000;
+      // Expired (clock ran out while away) or already submitted → drop it.
+      const attempted = testAttempts.some((a) => a.testId === saved.test.id && a.userId === currentUser.id && new Date(a.completedAt).getTime() >= new Date(saved.savedAt).getTime() - 1000);
+      if (attempted || (started && durationMs && Date.now() > started + durationMs)) {
+        void idbDelete(activePaperKey(currentUser.id));
+        return;
+      }
+      const secondsRemaining = started && durationMs ? Math.max(0, Math.round((started + durationMs - Date.now()) / 1000)) : null;
+      setResumablePaper({ test: saved.test, savedAt: saved.savedAt, secondsRemaining });
+    });
+    return () => { cancelled = true; };
+    // Only re-evaluate on sign-in / account switch, not on every attempt change.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isAuthenticated, currentUser?.id]);
+  const resumePaper = useCallback(() => {
+    if (!resumablePaper) return;
+    setResumablePaper(null);
+    setTestPaperNotice(null);
+    setActiveTest(resumablePaper.test);
+    setCurrentView('cbt-engine');
+  }, [resumablePaper]);
+  const discardResumablePaper = useCallback(() => {
+    if (!resumablePaper) return;
+    try { localStorage.removeItem(`sc_active_test_${resumablePaper.test.id}`); } catch { /* ignore */ }
+    void idbDelete(activePaperKey(currentUser.id));
+    setResumablePaper(null);
+  }, [resumablePaper, currentUser.id]);
 
   // Warm Firebase before the user clicks Google, so the popup opens inside the
   // click's user activation (avoids auth/popup-blocked).
@@ -5670,6 +5818,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   const submitTestAttempt = (attempt: TestAttempt) => {
     if (attempt.userId !== currentUser.id || attempt.isSample) return;
+    void idbDelete(activePaperKey(currentUser.id));
+    setResumablePaper(null);
     const key = isDemoUser(currentUser) ? 'testAttempts' : `testAttempts_${currentUser.id}`;
     const cached = loadLocal<TestAttempt[]>(key, []);
     saveLocal(key, [attempt, ...cached.filter((row) => row.id !== attempt.id)]);
@@ -7859,6 +8009,11 @@ id: uniqueLocalId('msg_ai'),
         viewAttemptResult,
         testAttempts: accountDataReady ? testAttempts : [],
         questions: accountDataReady ? questions : [],
+        hydrateQuestions,
+        questionBankStatus,
+        resumablePaper,
+        resumePaper,
+        discardResumablePaper,
         addNewQuestion,
         updateQuestion,
         deleteQuestion,

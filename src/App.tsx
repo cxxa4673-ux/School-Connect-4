@@ -23,6 +23,7 @@ import { Navbar } from './components/layout/Navbar';
 import { SyncErrorBanner } from './components/layout/SyncErrorBanner';
 import { SessionNoticeBanner } from './components/layout/SessionNoticeBanner';
 import { BlockedViewNotice } from './components/layout/BlockedViewNotice';
+import { ResumeTestBanner } from './components/layout/ResumeTestBanner';
 import { Sidebar } from './components/layout/Sidebar';
 import { MobileBottomNavigation } from './components/layout/MobileBottomNavigation';
 import { notificationService } from './services/notificationService';
@@ -482,6 +483,8 @@ const AppShell: React.FC = () => {
       <SessionNoticeBanner />
       {/* QA-STU-01/17: says so when a ?view= link named another role's screen */}
       <BlockedViewNotice />
+      {/* A paper interrupted by a refresh / closed tab can be picked up again */}
+      <ResumeTestBanner />
       {/* Offline/Sync status indicator */}
       <OfflineIndicator />
 

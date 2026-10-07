@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useHydratedQuestions } from '../../lib/useHydratedQuestions';
 import { useApp } from '../../context/AppContext';
 import { Question, Test, ResourceItem } from '../../types';
 import { validateMarketplaceItem, validateQuestion } from '../../lib/validate';
@@ -128,6 +129,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
     // FIX(T-003): edit an authored test in place instead of delete-and-rebuild.
     updateTest,
     questions,
+    hydrateQuestions,
     institution,
     setCurrentView,
     setActiveChannelId,
@@ -736,6 +738,28 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
     currentUser.institutionId ? 'school' : 'public',
   );
   const [selectedQuestionIds, setSelectedQuestionIds] = useState<string[]>([]);
+  // Create-test picker: the bank can hold 15k+ rows, so never render them all.
+  // Search narrows; the first PICKER_LIMIT matches are listed and their text
+  // fetched on demand (cloud mode keeps a tags-only bank in context).
+  const PICKER_LIMIT = 60;
+  const [pickerSearch, setPickerSearch] = useState('');
+  const pickerRows = React.useMemo(() => {
+    const q = pickerSearch.trim().toLowerCase();
+    const selected = new Set(selectedQuestionIds);
+    const matches = q
+      ? questions.filter((row) =>
+          `${row.subject} ${row.chapter} ${row.topic || ''} ${row.year || ''} ${row.questionText || ''}`
+            .toLowerCase()
+            .includes(q),
+        )
+      : questions;
+    // Selected rows always stay visible so a pick can be reviewed and undone.
+    const pinned = matches.filter((row) => selected.has(row.id));
+    const rest = matches.filter((row) => !selected.has(row.id)).slice(0, Math.max(0, PICKER_LIMIT - pinned.length));
+    const rows = [...pinned, ...rest];
+    return { rows, total: matches.length, hidden: Math.max(0, matches.length - rows.length) };
+  }, [questions, pickerSearch, selectedQuestionIds]);
+  useHydratedQuestions(pickerRows.rows);
   const [createTestMsg, setCreateTestMsg] = useState<string | null>(null);
   const [createTestMsgKind, setCreateTestMsgKind] = useState<
     'success' | 'error'
@@ -799,6 +823,13 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
     const chosen = questions.filter((q) => selectedQuestionIds.includes(q.id));
     if (!testTitle.trim() || chosen.length === 0) {
       sayTest('error', '⚠️ Enter a title and select at least 1 question.');
+      return;
+    }
+    // Cloud mode's compact bank carries tags only; a paper must embed the real
+    // question text. Selection already triggers the fetch, so this is rare.
+    if (chosen.some((q) => !q.questionText)) {
+      if (typeof hydrateQuestions === 'function') void hydrateQuestions(chosen).catch(() => {});
+      sayTest('error', '⏳ Question text is still loading — press Publish again in a moment.');
       return;
     }
     // MERGE: kept ours. Our block is a strict superset of main's - it ends with the
@@ -2918,8 +2949,21 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                 >
                   Select questions to include ({questions.length} in bank)
                 </span>
+                <input
+                  type="search"
+                  value={pickerSearch}
+                  onChange={(e) => setPickerSearch(e.target.value)}
+                  placeholder="Search subject, chapter, topic or text…"
+                  aria-label="Search question bank"
+                  className="w-full mb-2 px-3 py-2 rounded-lg bg-slate-800 border border-slate-700 text-xs text-slate-200 focus:outline-none focus:border-blue-500"
+                />
+                {pickerRows.hidden > 0 && (
+                  <p className="text-[11px] text-slate-500 mb-1">
+                    Showing first {pickerRows.rows.length} of {pickerRows.total} — refine the search to find others.
+                  </p>
+                )}
                 <div className="max-h-72 overflow-y-auto round-lg border border-slate-800 rounded-lg divide-y divide-slate-800">
-                  {questions.map((q) => (
+                  {pickerRows.rows.map((q) => (
                     <label
                       key={q.id}
                       className={`flex items-start gap-3 p-3 cursor-pointer transition ${selectedQuestionIds.includes(q.id) ? 'bg-blue-600/10' : 'hover:bg-slate-800/50'}`}

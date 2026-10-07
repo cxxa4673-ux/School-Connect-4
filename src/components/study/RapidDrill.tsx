@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { Brain, ChevronRight, Circle as XCircle, CircleCheck as CheckCircle2, Flame, RotateCcw, Sparkles, Target, Timer, X } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { usePreparation } from '../../context/PreparationContext';
+import { useHydratedQuestions } from '../../lib/useHydratedQuestions';
 import { useStudy } from '../../context/StudyContext';
 import { useChapterKnowledge } from '../../data/chapterKnowledge';
 import { findChapterKnowledge } from '../../lib/chapterContent';
@@ -64,6 +65,8 @@ export const RapidDrill: React.FC<RapidDrillProps> = ({ onOpenDeck, focusKnowled
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [questions, currentExam, scopedSubjects.join('|')]
   );
+  // Cloud mode: the bank in context is tags-only; fetch text for the drill set.
+  useHydratedQuestions(drill);
 
   useEffect(() => {
     if (focusKnowledgeId === undefined) return;

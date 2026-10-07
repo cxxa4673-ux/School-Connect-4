@@ -7,6 +7,7 @@ import { SAMPLE_SCORECARD_ATTEMPT } from '../../data/sampleScorecard';
 // ✨ Animation: page fade, spring buttons, lift cards, stagger list
 import { PageLoadFade, AnimatedCard, StaggerList, StaggerItem } from '../ui/animations';
 import { Button } from '../ui/Button';
+import { Pager } from '../ui/Pager';
 
 export const TestHistoryView: React.FC = () => {
   const { tests, testAttempts, viewAttemptResult, setCurrentView, currentUser } = useApp();
@@ -159,7 +160,7 @@ export const TestHistoryView: React.FC = () => {
           ))}
         </StaggerList>
       )}
-      {!isParent && filtered.length > 0 && <nav aria-label="History pages" className="flex items-center justify-between gap-3 text-sm text-slate-300"><Button variant="ghost" className={secondary} disabled={safePage<=1} onClick={()=>setPage(safePage-1)}>Previous</Button><span>Page {safePage} of {pages}</span><Button variant="ghost" className={secondary} disabled={safePage>=pages} onClick={()=>setPage(safePage+1)}>Next</Button></nav>}
+      {!isParent && filtered.length > 0 && <Pager page={safePage - 1} pageSize={10} total={filtered.length} noun="attempts" onPageChange={(p) => setPage(p + 1)} />}
     </div>
     </PageLoadFade>
   );

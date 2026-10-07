@@ -63,7 +63,9 @@ export const SubjectPage: React.FC<{
   questions: Question[];
   onBack: () => void;
   onOpenChapter: (chapter: string) => void;
-}> = ({ subject, questions, onBack, onOpenChapter }) => {
+  /** Optional: warm a chapter's question text while the student hovers it. */
+  onPrefetchChapter?: (chapter: string) => void;
+}> = ({ subject, questions, onBack, onOpenChapter, onPrefetchChapter }) => {
   const { testAttempts, currentUser } = useApp();
   const { events, rows } = usePreparation();
   const [tab, setTab] = useState<'chapters' | 'analytics'>('chapters');
@@ -251,7 +253,7 @@ export const SubjectPage: React.FC<{
                 <StaggerList className="grid sm:grid-cols-2 gap-2.5">
                   {list.map((r) => (
                     <StaggerItem key={r.name} className="h-full">
-                      <Button variant="secondary" align="left" wrap className="w-full h-full" onClick={() => onOpenChapter(r.name)}>
+                      <Button variant="secondary" align="left" wrap className="w-full h-full" onClick={() => onOpenChapter(r.name)} onMouseEnter={() => onPrefetchChapter?.(r.name)} onFocus={() => onPrefetchChapter?.(r.name)}>
                         <div className="flex items-center gap-3">
                           <div className="min-w-0 flex-1">
                             <p className="text-sm font-bold text-slate-100 truncate">
