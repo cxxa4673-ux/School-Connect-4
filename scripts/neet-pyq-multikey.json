@@ -1,0 +1,110 @@
+[
+  {
+    "paper": "2014-05-04 | AIPMT | Main",
+    "stemStartsWith": "Which one of the following is wrongly matched?",
+    "correctOption": "A",
+    "reason": "Transcription copies DNA into all RNAs (not only t-RNA), so A is the wrongly matched pair. Official AIPMT 2014 key (1)."
+  },
+  {
+    "paper": "2003 | AIPMT | Main",
+    "stemStartsWith": "Which one of the following pairs is not correctly matched?",
+    "correctOption": "D",
+    "reason": "Official/chapter-wise pick (4): B6-beriberi. Note B2-pellagra is also mismatched in print; bank keeps the official pick."
+  },
+  {
+    "paper": "2014-05-04 | AIPMT | Main",
+    "stemStartsWith": "Which one of the following are analogous structures?",
+    "correctOption": "D",
+    "reason": "Prawn gills + human lungs: same function, different origin = analogous; the other pairs are homologous. Official AIPMT 2014 key (4)."
+  },
+  {
+    "paper": "2001 | AIPMT | Main",
+    "stemStartsWith": "Which statement is correct for muscle contraction?",
+    "correctOption": "B",
+    "reason": "A-band stays constant = classic official pick (2) in chapter-wise keys. Note H-zone narrowing (A) is also true; ambiguous in print."
+  },
+  {
+    "paper": "2017-05-07 | NEET-UG | Main",
+    "stemStartsWith": "In case of a couple where the male is having a very low sperm count",
+    "correctOption": "C",
+    "reason": "Very low sperm count is an ICSI indication. Official NEET 2017 key (3)."
+  },
+  {
+    "paper": "2000 | AIPMT | Main",
+    "stemStartsWith": "What is the work of copper T",
+    "correctOption": "C",
+    "reason": "Cu-T primarily prevents fertilisation (Cu ions suppress sperm motility/fertilising capacity — NCERT). Official AIPMT 2000 key (3)."
+  },
+  {
+    "paper": "2017-05-07 | NEET-UG | Main",
+    "stemStartsWith": "Which of the following pairs of compounds is isostructural",
+    "correctOption": "B",
+    "reason": "IBr2- and XeF2 are both linear triatomics. Official NEET 2017 key (2)."
+  },
+  {
+    "paper": "2025-05-04 | NEET-UG | Main",
+    "stemStartsWith": "<p>Out of the following complex compounds, which of the compound will be having the minimum conductance",
+    "correctOption": "C",
+    "reason": "Neutral [Co(NH3)3Cl3] releases no ions, so minimum conductance. Official NEET 2025 key (3)."
+  },
+  {
+    "paper": "2016-05-01 | NEET-UG | Phase I (AIPMT)",
+    "stemStartsWith": "Which of the following statements about hydrogen is incorrect?",
+    "correctOption": "C",
+    "reason": "Official NEET-I 2016 key (3): tritium is not the most common isotope (protium is). Note B is also incorrect in print (H2 is a reducing agent); bank keeps the official pick."
+  },
+  {
+    "paper": "2008 | AIPMT | Main",
+    "stemStartsWith": "Which one of the following arrangements does not give the correct picture",
+    "correctOption": "A",
+    "reason": "Bond-dissociation order is wrong (Cl2>Br2>F2>I2). Chapter-wise official pick (1). Note the EGE order (D) is also wrong in print."
+  },
+  {
+    "paper": "2012 | AIPMT | Mains",
+    "stemStartsWith": "Which of the following compounds will give a yellow precipitate with iodine and alkali?",
+    "correctOption": "A",
+    "reason": "Resonance/official key (1,4): both acetophenone and 2-hydroxypropane give iodoform; bank keeps the first correct."
+  },
+  {
+    "paper": "2018-05-06 | NEET-UG | Main",
+    "stemStartsWith": "Which of the following is correct with respect to",
+    "correctOption": "A",
+    "reason": "-I effect order F > OR > NH2. Official NEET 2018 key (1); the source explanation confirms A."
+  },
+  {
+    "paper": "2012 | AIPMT | Mains",
+    "stemStartsWith": "Activation energy",
+    "correctOption": "B",
+    "reason": "Resonance/official key (2 or 4): B and D are the same Arrhenius equation rearranged; bank keeps the first correct."
+  },
+  {
+    "paper": "2017-05-07 | NEET-UG | Main",
+    "stemStartsWith": "Which is the incorrect statement?",
+    "correctOption": "C",
+    "reason": "Frenkel defect needs a LARGE cation/anion size difference, so C (almost equal sizes) is the incorrect statement. Official NEET 2017 key (3)."
+  },
+  {
+    "paper": "2019-05-05 | NEET-UG | Main",
+    "stemStartsWith": "Which mixture of the solution will lead to the formation of negatively charged colloidal",
+    "correctOption": "C",
+    "reason": "KI in slight excess adsorbs I- on AgI giving [AgI]I-. Both C and D (KI-excess) were accepted by NTA; bank keeps the first correct."
+  },
+  {
+    "paper": "2016-05-01 | NEET-UG | Phase I (AIPMT)",
+    "stemStartsWith": "The correct thermodynamic conditions for the spontaneous reaction at all temperatures is",
+    "correctOption": "A",
+    "reason": "DeltaH<0 and DeltaS>0 makes DeltaG<0 at every temperature. Official NEET-I 2016 key (1)."
+  },
+  {
+    "paper": "2005 | AIPMT | Main",
+    "stemStartsWith": "A stone tied to the end of a string of 1 m long is whirled",
+    "correctOption": "A",
+    "reason": "ar = w^2 R = pi^2 directed toward the centre (centripetal). Official AIPMT 2005 key (1)."
+  },
+  {
+    "paper": "2017-05-07 | NEET-UG | Main",
+    "stemStartsWith": "The photoelectric threshold wavelength of silver is 3250",
+    "correctOption": "A",
+    "reason": "v approx 0.6x10^6 m/s; option D (6x10^5) is the same value. Official NEET 2017 key (1), confirmed by Tardigrade/BYJUS."
+  }
+]

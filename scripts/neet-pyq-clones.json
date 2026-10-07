@@ -1,0 +1,93 @@
+[
+  {
+    "keepPaper": "2002 | AIPMT | Main",
+    "chapter": "D and F Block Elements",
+    "keepStemContains": "maximum number of oxidation states",
+    "toPaper": "2000 | AIPMT | Main",
+    "reason": "Genuine repeat: jne-2000 paper file independently contains this Q. Kept row lives in 2002; 2000 needs its own copy."
+  },
+  {
+    "keepPaper": "2006 | AIPMT | Main",
+    "chapter": "D and F Block Elements",
+    "keepStemContains": "exhibited by the actinoids",
+    "toPaper": "2005 | AIPMT | Main",
+    "reason": "Genuine repeat: jne-2005 paper file independently contains this Q."
+  },
+  {
+    "keepPaper": "2008 | AIPMT | Main",
+    "chapter": "Organic Compounds Containing Nitrogen",
+    "keepStemContains": "coloured product C was obtained",
+    "toPaper": "2004 | AIPMT | Main",
+    "reason": "Genuine repeat: jne-2004 paper file independently contains this Q."
+  },
+  {
+    "keepPaper": "2008 | AIPMT | Main",
+    "chapter": "Magnetism and Matter",
+    "keepStemContains": "Curie temperature above which",
+    "toPaper": "2006 | AIPMT | Main",
+    "reason": "Genuine repeat: jne-2006 paper file independently contains this Q."
+  },
+  {
+    "keepPaper": "2009 | AIPMT | Main",
+    "chapter": "Moving Charges and Magnetism",
+    "keepStemContains": "uniform magnetic field, a charged particle",
+    "toPaper": "2007 | AIPMT | Main",
+    "reason": "Genuine repeat: jne-2007 paper file independently contains this Q."
+  },
+  {
+    "keepPaper": "2010 | AIPMT | Prelims",
+    "chapter": "Properties of Matter",
+    "keepStemContains": "spherical outer surface of radius",
+    "toPaper": "2007 | AIPMT | Main",
+    "reason": "Genuine repeat: jne-2007 paper file independently contains this Q."
+  },
+  {
+    "keepPaper": "2011 | AIPMT | Mains",
+    "chapter": "Moving Charges and Magnetism",
+    "keepStemContains": "uniformly spread on a thin ring",
+    "toPaper": "2010 | AIPMT | Prelims",
+    "reason": "Genuine repeat: jne-2010pre paper file independently contains this Q."
+  },
+  {
+    "keepPaper": "2011 | AIPMT | Mains",
+    "chapter": "Gravitation",
+    "keepStemContains": "centre of a spherical shell",
+    "toPaper": "2010 | AIPMT | Prelims",
+    "reason": "Genuine repeat: jne-2010pre paper file independently contains this Q."
+  },
+  {
+    "keepPaper": "2012 | AIPMT | Mains",
+    "chapter": "Chemical Bonding and Molecular Structure",
+    "keepStemContains": "Four diatomic species",
+    "toPaper": "2008 | AIPMT | Main",
+    "reason": "Genuine repeat: jne-2008 paper file independently contains this Q."
+  },
+  {
+    "keepPaper": "2012 | AIPMT | Mains",
+    "chapter": "Capacitor",
+    "keepStemContains": "uniform electric field E in the space",
+    "toPaper": "2011 | AIPMT | Prelims",
+    "reason": "Genuine repeat: jne-2011pre paper file independently contains this Q."
+  },
+  {
+    "keepPaper": "2012 | AIPMT | Mains",
+    "chapter": "Capacitor",
+    "keepStemContains": "uniform electric field E in the space",
+    "toPaper": "2008 | AIPMT | Main",
+    "reason": "Genuine repeat: jne-2008 paper file independently contains this Q."
+  },
+  {
+    "keepPaper": "2012 | AIPMT | Mains",
+    "chapter": "Units and Measurement",
+    "keepStemContains": "dimensions of",
+    "toPaper": "2011 | AIPMT | Prelims",
+    "reason": "Genuine repeat: jne-2011pre paper file independently contains this Q."
+  },
+  {
+    "keepPaper": "2015-07-25 | AIPMT | Re-test",
+    "chapter": "P Block Elements",
+    "keepStemContains": "stability of +1 oxidation state",
+    "toPaper": "2009 | AIPMT | Main",
+    "reason": "Genuine repeat: jne-2009 paper file independently contains this Q."
+  }
+]

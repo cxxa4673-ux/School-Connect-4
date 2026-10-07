@@ -1,0 +1,14 @@
+[
+  {
+    "paper": "2002 | AIPMT | Main",
+    "stemStartsWith": "in a p-n junction",
+    "correctOption": "a",
+    "reason": "Unbiased p-n junction in equilibrium: n-side (+ve donor ions) sits at HIGHER electrostatic potential than p-side (field points n->p, i.e. high->low). prj3 key (B) answers a forward-bias variant, not the printed question."
+  },
+  {
+    "paper": "2007 | AIPMT | Main",
+    "stemStartsWith": "which one of the following ions is the most stable in aqueous solution",
+    "correctOption": "d",
+    "reason": "Cr3+ (d3, t2g3, very high CFSE, kinetically inert) is the textbook most-stable aqua ion; Mn3+ disproportionates in water. prj3's own explanation is self-contradictory (wrong electron count). Matches the official AIPMT 2007 key."
+  }
+]

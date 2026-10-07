@@ -1,0 +1,428 @@
+[
+  {
+    "paper": "2013-05-18 | NEET-UG | Karnataka sitting",
+    "stemContains": "distinct microbial processes",
+    "keepCorrectOption": "d",
+    "keepOptionContains": "denitrification",
+    "reason": "Same Q filed under Ecosystem + Mineral Nutrition with reordered options ('denitrificatrion' typo in one copy). Both keys point to the same content (anammox + denitrification); keep the clean copy."
+  },
+  {
+    "paper": "2013-05-18 | NEET-UG | Karnataka sitting",
+    "chapter": "Plant Kingdom",
+    "stemContains": "wrongly matched",
+    "keepCorrectOption": "a",
+    "keepOptionContains": "Motile gametes",
+    "reason": "Identical copies except 'Motile' vs 'Morile' typo in a distractor. Keep the correct spelling."
+  },
+  {
+    "paper": "2015-05-03 | AIPMT | Original sitting | CANCELLED",
+    "chapter": "Cell Cycle and Cell Division",
+    "stemContains": "synapsis aligns homologous",
+    "reason": "Byte-identical duplicate rows (same options, same key). Keep one."
+  },
+  {
+    "paper": "2015-05-03 | AIPMT | Original sitting | CANCELLED",
+    "chapter": "Human Health and Diseases",
+    "stemContains": "entamoeba histolytica feeds upon",
+    "keepCorrectOption": "d",
+    "keepOptionContains": "erythrocytes",
+    "reason": "Identical copies except 'erythrocytes' vs 'crythocyles' typo in the keyed option. Keep the correct spelling."
+  },
+  {
+    "paper": "2015-05-03 | AIPMT | Original sitting | CANCELLED",
+    "chapter": "Solutions",
+    "stemContains": "boiling point of 0.2",
+    "keepCorrectOption": "c",
+    "keepOptionContains": "undergoing dissociation",
+    "reason": "Identical copies except 'undergoing' vs 'indergoing' typo in the keyed option. Keep the correct spelling."
+  },
+  {
+    "paper": "2015-07-25 | AIPMT | Re-test",
+    "chapter": "Cell the Unit of Life",
+    "stemContains": "Thylakoids",
+    "keepCorrectOption": "c",
+    "keepOptionContains": "(b) $$ \\to $$ (ii)",
+    "reason": "One copy has optionA == optionB (corrupted scrape). Keep the copy with 4 distinct options (official Q115, key C)."
+  },
+  {
+    "paper": "2016-07-24 | NEET-UG | Phase II",
+    "chapter": "Hydrocarbons",
+    "stemContains": "halide component for Friedel-Crafts",
+    "keepCorrectOption": "d",
+    "keepOptionContains": "Chloroethene",
+    "reason": "Copies differ only in distractor 'Chloroethene' (vinyl chloride, printed in the paper) vs 'Chloroethane'. Keep the paper-faithful copy."
+  },
+  {
+    "paper": "2020-09-13 | NEET-UG | Main",
+    "chapter": "Photosynthesis in Higher Plants",
+    "stemContains": "oxygenation activity of RuBisCo",
+    "keepCorrectOption": "a",
+    "keepOptionContains": "3-C compound and 1 molecule of 2-C",
+    "reason": "RuBP oxygenation yields one 3-C (3-PGA) + one 2-C (phosphoglycolate): option A is correct. The other copy's option set ('4-C and 2-C', key B) is a corrupted variant. Drop it."
+  },
+  {
+    "paper": "2020-09-13 | NEET-UG | Main",
+    "chapter": "Biomolecules",
+    "stemContains": "Sucrose on hydrolysis",
+    "keepCorrectOption": "b",
+    "keepOptionContains": "alpha $$-D-Fructose",
+    "reason": "One copy has optionD duplicated from optionB (corrupted). Keep the copy with 4 distinct options."
+  },
+  {
+    "paper": "2020-09-13 | NEET-UG | Main",
+    "chapter": "Hydrocarbons",
+    "stemContains": "on ozonolysis gives meth",
+    "keepCorrectOption": "b",
+    "keepStemContains": "methanal as one",
+    "reason": "Same Q with 'methanal' (formaldehyde, printed in the paper) vs 'methanol' typo in the stem. Identical figure options. Keep 'methanal'."
+  },
+  {
+    "paper": "2021-09-12 | NEET-UG | Main",
+    "chapter": "Chemical Bonding and Molecular Structure",
+    "stemContains": "planar and electron deficient",
+    "keepCorrectOption": "d",
+    "keepStemContains": "number of electrons around",
+    "reason": "Same Q with 'electrons' vs 'elements' typo in the stem. Identical options/key. Keep 'electrons'."
+  },
+  {
+    "paper": "2022-07-17 | NEET-UG | Main",
+    "chapter": "Electrochemistry",
+    "stemContains": "emf of the cell",
+    "keepOptionContains": "1.0385 V",
+    "fixCorrectOption": "c",
+    "fixText": [
+      [
+        "10.5 V",
+        "1.05 V"
+      ]
+    ],
+    "reason": "Two scrape variants of the Ni/Ag cell Q. Keep the sane option set; fix the '10.5 V' decimal-point typo to the textbook E-cell 1.05 V (10.5 V for Ni-Ag is physically absurd); E = 1.05 - (0.059/2)log(1000) = 0.9615 V, i.e. option C (official key), not A."
+  },
+  {
+    "paper": "2022-07-17 | NEET-UG | Main",
+    "chapter": "Biological Classification",
+    "stemContains": "which of the following is a correct statement?",
+    "keepCorrectOption": "a",
+    "keepOptionContains": "autotrophic organ",
+    "reason": "Same Q, both copies have a truncated optionA ('...are a group of autotrophic organ[isms]' vs '...are a group of'). Same key. Keep the less-damaged copy."
+  },
+  {
+    "fromPaper": "2015-07-25 | AIPMT | Re-test",
+    "chapter": "Waves",
+    "stemContains": "closed organ pipe of length 20 cm",
+    "move": {
+      "toPaper": "2015-05-03 | AIPMT | Original sitting | CANCELLED",
+      "toYear": 2015
+    },
+    "reason": "prj3/ExamSIDE mislabelled this Q as aipmt-2015 (retest). Ground truth: the official RE-AIPMT paper (Allen Code-A Q136-180) contains no organ-pipe Q; NEETLab tags it plain AIPMT2015 (May sitting). The cancelled paper is missing exactly 1 Physics Q; moving it lands both papers on exactly 180 with perfect 45/45/90 splits."
+  },
+  {
+    "paper": "2014-05-04 | AIPMT | Main",
+    "chapter": "Animal Kingdom",
+    "stemContains": "possesses high capacity of",
+    "keepCorrectOption": "b",
+    "reason": "Same Q twice with reordered options; both copies internally consistent (key b = regeneration). Keep one."
+  },
+  {
+    "paper": "2014-05-04 | AIPMT | Main",
+    "chapter": "Thermodynamics",
+    "stemContains": "2.1 kcal",
+    "keepCorrectOption": "b",
+    "keepStemContains": "hence",
+    "reason": "Same Q twice; one copy's stem is truncated ('...at 300 K' with no question). Keep the complete stem ('Hence, G is'). Key b = -2.7 kcal verified: dH=2.1+2(0.6)=3.3, dG=3.3-6=-2.7."
+  },
+  {
+    "paper": "2017-05-07 | NEET-UG | Main",
+    "chapter": "Animal Kingdom",
+    "stemContains": "spongocoel is lined",
+    "keepStemContains": "poriferans, the spongocoel",
+    "reason": "Same Q twice ('poriferans' vs 'proiferans' typo) with reordered options; both keys point to choanocytes (official NEET 2017 key). Keep the correct spelling."
+  },
+  {
+    "paper": "2013-05-05 | NEET-UG | Main",
+    "chapter": "The Living World",
+    "stemContains": "Which one of the following is not a correct statement?",
+    "keepCorrectOption": "a",
+    "keepOptionContains": "taxonomic aid for identification",
+    "reason": "NEET 2013 Q92 twice, identical except 'taxonomic aid' vs 'taxonomic acid' (typo). Keep the correct spelling; key a = museum-photographs (official key 3 in Code-W order)."
+  },
+  {
+    "paper": "2007 | AIPMT | Main",
+    "chapter": "The Living World",
+    "stemContains": "unexceptionally distinguished",
+    "keepCorrectOption": "a",
+    "keepOptionContains": "interaction with the environment",
+    "fixCorrectOption": "b",
+    "fixText": [
+      [
+        "evoluation",
+        "evolution"
+      ],
+      [
+        "intersection with the environment",
+        "interaction with the environment"
+      ]
+    ],
+    "reason": "Same Q filed twice with conflicting keys (a vs b). 2007-specific sources agree on reproduction: slideshare AIPMT-2007 deck Bio-Q23 choice (4)=reproduction, Tardigrade AIPMT-2007 page (same option order) solution=reproduction, mcqmate CBSE-2007=reproduction. Keep the cleaner-text copy, set key to b (reproduction), fix 'evoluation'/'intersection' typos."
+  },
+  {
+    "paper": "2007 | AIPMT | Main",
+    "stemContains": "gives its correct total number",
+    "move": {
+      "toPaper": "2008 | AIPMT | Main",
+      "toYear": 2008
+    },
+    "reason": "Tardigrade tags this exact Q (diabetes-3/cervical-8/floating-ribs-4/amino-acids-16) as AIPMT 2008; it is absent from the complete AIPMT 2007 paper text (slideshare deck Bio Q1-100 continuous). Year misattribution in scrape; move to 2008."
+  },
+  {
+    "paper": "2007 | AIPMT | Main",
+    "stemContains": "forward bias diode",
+    "drop": true,
+    "reason": "Not in AIPMT 2007 (absent from complete paper text, slideshare Physics Q1-50 continuous). Same figure-options row exists under 2017-NEET (ans d) and a variant under 2006-AIPMT (ans d); the 2007 copy (ans c) is a year-mislabeled scrape row with corrupted key. Drop from 2007 (no info loss)."
+  },
+  {
+    "paper": "2001 | AIPMT | Main",
+    "stemContains": "which set is similar",
+    "keepCorrectOption": "a",
+    "keepOptionContains": "Corpus luteum - Graafian",
+    "reason": "Same Q twice with reordered options (Corpus luteum-Graafian pair = similar/gonadal in both; keys a/c point to same content). Keep the clean-text copy (other has Vita/graffian/macker typos)."
+  },
+  {
+    "paper": "2004 | AIPMT | Main",
+    "stemContains": "diversification in plant life appeared",
+    "keepCorrectOption": "a",
+    "reason": "Same Q twice with reordered options (long periods of evolutionary changes; keys a/c same content). AIPMT papers do not repeat a Q; keep one."
+  },
+  {
+    "paper": "2005 | AIPMT | Main",
+    "stemContains": "47 chromosomes due to three",
+    "keepCorrectOption": "d",
+    "reason": "Same Q (Down syndrome) twice with reordered options (keys d/b same content). Keep the ASCII-apostrophe copy."
+  },
+  {
+    "paper": "2005 | AIPMT | Main",
+    "stemContains": "is perpendicular to the vector",
+    "reason": "Byte-identical duplicate rows (same options, same key b). Keep one."
+  },
+  {
+    "paper": "2006 | AIPMT | Main",
+    "stemContains": "not in accordance with the property",
+    "keepCorrectOption": "a",
+    "reason": "Identical rows except '? ' vs '?' in stem (same options, same key a). Keep one."
+  },
+  {
+    "paper": "2006 | AIPMT | Main",
+    "stemContains": "homologous series of alkanols",
+    "keepCorrectOption": "c",
+    "keepOptionContains": "2n + 2",
+    "reason": "Same Q twice (alkanols CnH2n+2O; keys c/a same content); other copy has mangled LaTeX in option D. Keep the clean copy."
+  },
+  {
+    "paper": "2009 | AIPMT | Main",
+    "stemContains": "What is antisense technology",
+    "drop": true,
+    "reason": "Not in printed AIPMT-2009 paper (all 100 Bio Qs verified against askiitians text PDF + answer key; antisense Q belongs to another year)."
+  },
+  {
+    "paper": "2009 | AIPMT | Main",
+    "stemContains": "What is vital capacity of our lungs",
+    "drop": true,
+    "reason": "Not in printed AIPMT-2009 paper (paper has no vital-capacity Q; belongs to another year)."
+  },
+  {
+    "paper": "2009 | AIPMT | Main",
+    "stemContains": "The haemoglobin of a human foetus",
+    "drop": true,
+    "reason": "Not in printed AIPMT-2009 paper (belongs to another year)."
+  },
+  {
+    "paper": "2003 | AIPMT | Main",
+    "stemContains": "whirled in a vertical circle",
+    "drop": true,
+    "reason": "Not in printed AIPMT-2003 paper (all 50 Phys Qs verified; belongs to another year)."
+  },
+  {
+    "paper": "2003 | AIPMT | Main",
+    "stemContains": "true for the speed v and the acceleration a",
+    "drop": true,
+    "reason": "Not in printed AIPMT-2003 paper (belongs to another year)."
+  },
+  {
+    "paper": "2003 | AIPMT | Main",
+    "stemContains": "taken from earth surface to a height",
+    "drop": true,
+    "reason": "Not in printed AIPMT-2003 paper (belongs to another year)."
+  },
+  {
+    "paper": "2003 | AIPMT | Main",
+    "chapter": "Hydrogen",
+    "stemContains": "structure of H",
+    "drop": true,
+    "reason": "Not in printed AIPMT-2003 paper (no H2O2-structure Q; belongs to another year)."
+  },
+  {
+    "paper": "2003 | AIPMT | Main",
+    "chapter": "Body Fluids and Its Circulation",
+    "stemContains": "artificial pacemaker",
+    "drop": true,
+    "reason": "Not in printed AIPMT-2003 paper (belongs to another year)."
+  },
+  {
+    "paper": "2003 | AIPMT | Main",
+    "chapter": "Body Fluids and Its Circulation",
+    "stemContains": "both antigens are present",
+    "drop": true,
+    "reason": "Not in printed AIPMT-2003 paper (belongs to another year)."
+  },
+  {
+    "paper": "2010 | AIPMT | Prelims",
+    "stemContains": "not expected to exhibit isomerism",
+    "drop": true,
+    "reason": "Not in printed AIPMT-2010-Screening paper (paper-Q82 is the [Co(NH3)4Cl2]+ two-colours Q; belongs to another year)."
+  },
+  {
+    "paper": "2010 | AIPMT | Prelims",
+    "chapter": "Alcohol Phenols and Ethers",
+    "stemContains": "Methyl phenol",
+    "drop": true,
+    "reason": "Not in printed AIPMT-2010-Screening paper (paper-Q57/Q60 are different acidity Qs; belongs to another year)."
+  },
+  {
+    "paper": "2010 | AIPMT | Prelims",
+    "stemContains": "hormone, its source and function",
+    "drop": true,
+    "reason": "Not in printed AIPMT-2010-Screening paper (paper-Q108 is a different hormone-matching Q; belongs to another year)."
+  },
+  {
+    "paper": "2010 | AIPMT | Prelims",
+    "stemContains": "certain part of a normal human skeleton",
+    "drop": true,
+    "reason": "Not in printed AIPMT-2010-Screening paper (no skeleton Q in paper; belongs to another year)."
+  },
+  {
+    "paper": "2010 | AIPMT | Prelims",
+    "stemContains": "are used in gene",
+    "drop": true,
+    "reason": "Not in printed AIPMT-2010-Screening paper (paper-Q118 is the vector-for-higher-organisms Q; belongs to another year).",
+    "chapter": "Biotechnology Principles and Processes"
+  },
+  {
+    "paper": "2011 | AIPMT | Prelims",
+    "stemContains": "magnetic behavior",
+    "drop": true,
+    "reason": "Not in printed AIPMT-2011-Screening paper (paper-Q5 is the O2 bond-length Q; belongs to another year)."
+  },
+  {
+    "paper": "2011 | AIPMT | Prelims",
+    "stemContains": "carbonyls will have the strongest",
+    "drop": true,
+    "reason": "Not in printed AIPMT-2011-Screening paper (no metal-carbonyl Q in paper; belongs to another year)."
+  },
+  {
+    "paper": "2011 | AIPMT | Prelims",
+    "stemContains": "highest paramagnetic",
+    "drop": true,
+    "reason": "Not in printed AIPMT-2011-Screening paper (paper-Q40 asks minimum paramagnetism of aqua complexes; belongs to another year)."
+  },
+  {
+    "paper": "2011 | AIPMT | Prelims",
+    "stemContains": "Three of the following pairs of the human skeletal parts",
+    "drop": true,
+    "reason": "Not in printed AIPMT-2011-Screening paper (no skeleton Q in paper; belongs to another year)."
+  },
+  {
+    "paper": "2005 | AIPMT | Main",
+    "stemContains": "photo-electromotive",
+    "drop": true,
+    "reason": "Not in printed AIPMT-2005 paper (paper's Semiconductor Qs are Q2/Q35/Q38/Q45; belongs to another year)."
+  },
+  {
+    "paper": "2006 | AIPMT | Main",
+    "stemContains": "Two vibrating tuning forks produce waves given by",
+    "drop": true,
+    "reason": "Not in printed AIPMT-2006 paper (2006's beats Q is Q35 with wavelengths 5.0/5.5 m; this tuning-fork stem belongs to AIPMT-2005 Q13)."
+  },
+  {
+    "paper": "2000 | AIPMT | Main",
+    "stemContains": "black body has maximum wavelength",
+    "drop": true,
+    "reason": "Not in printed AIPMT-2000 paper (no black-body Q; belongs to another year)."
+  },
+  {
+    "paper": "2000 | AIPMT | Main",
+    "stemContains": "How enzymes increases the rate",
+    "drop": true,
+    "reason": "Not in printed AIPMT-2000 paper (no such enzyme-rate Q; belongs to another year)."
+  },
+  {
+    "paper": "2000 | AIPMT | Main",
+    "stemContains": "Cation and anion combines in a crystal",
+    "drop": true,
+    "reason": "Not in printed AIPMT-2000 Chemistry paper (paper's crystal Q is Q47 in Physics; belongs to another year)."
+  },
+  {
+    "paper": "2000 | AIPMT | Main",
+    "stemContains": "Differennce between pulmonary artery",
+    "drop": true,
+    "reason": "Duplicate of the paper-verbatim Q127 row ('In which point, pulmonary artery is different...'); keep one."
+  },
+  {
+    "paper": "2000 | AIPMT | Main",
+    "stemContains": "Sternum is connected to ribs by",
+    "drop": true,
+    "reason": "Duplicate of the paper-verbatim Q132 row ('What is the name of joint between ribs and sternum?'); keep one."
+  },
+  {
+    "paper": "2000 | AIPMT | Main",
+    "stemContains": "Mg is a component of",
+    "drop": true,
+    "reason": "Not in printed AIPMT-2000 Biology paper (no Mg Q; belongs to another year)."
+  },
+  {
+    "paper": "2001 | AIPMT | Main",
+    "stemContains": "The value of quality factor is",
+    "drop": true,
+    "reason": "Not in printed AIPMT-2001 paper (no Q-factor Q; belongs to AIPMT-2000 Q25)."
+  },
+  {
+    "paper": "2001 | AIPMT | Main",
+    "stemContains": "dissociation constants of a dibasic acid",
+    "drop": true,
+    "reason": "Not in printed AIPMT-2001 paper (no dibasic Ka Q; belongs to AIPMT-2000 Q68)."
+  },
+  {
+    "paper": "2001 | AIPMT | Main",
+    "stemContains": "expressing right appropriate pairing",
+    "move": {
+      "toPaper": "2000 | AIPMT | Main",
+      "toYear": 2000
+    },
+    "reason": "Year misattribution in scrape: printed AIPMT-2001 Q111 is 'centre of origin of plant', NOT this family-pairing Q; it is AIPMT-2000 Q111 (Career-Point paper, key 2 = row key b). Move to 2000."
+  },
+  {
+    "paper": "2002 | AIPMT | Main",
+    "stemContains": "fused sodium hydroxide is electrolysed",
+    "drop": true,
+    "reason": "Not in printed AIPMT-2002 paper (2002's electrolysis Q is Q69 NaCl with Pt/Hg; belongs to another year)."
+  },
+  {
+    "paper": "2002 | AIPMT | Main",
+    "stemContains": "Dwarfness can be controlled by treating the plant with",
+    "drop": true,
+    "reason": "Not in printed AIPMT-2002 paper (no dwarfness-GA Q; belongs to another year)."
+  },
+  {
+    "paper": "2011 | AIPMT | Mains",
+    "stemContains": "Uricotelic mode of excreting nitrogenous wastes is found in",
+    "drop": true,
+    "reason": "Not in printed AIPMT-2011 Mains paper (paper's only 'uricotelic' is Q60's option C about the frog; belongs to another year)."
+  },
+  {
+    "paper": "2013-05-18 | NEET-UG | Karnataka sitting",
+    "chapter": "Body Fluids and Its Circulation",
+    "stemContains": "figure shows blood circulation",
+    "keepCorrectOption": "c",
+    "keepStemContains": "The figure shows blood",
+    "reason": "Same Q twice, identical options/key; one copy's stem dropped the leading 'T' ('he figure...') and has generic topic 'Zoology'. Keep the clean copy ('The figure...', topic Human Circulatory System)."
+  }
+]

@@ -1,0 +1,643 @@
+{
+  "generatedAt": "2026-10-07T16:55:36.296Z",
+  "generator": "scripts/build-neet-pyq-admin-csv.mjs",
+  "sources": [
+    {
+      "repo": "vaibhav25bcs10507-pixel/prj3 (public/examgroups/medical/neet)",
+      "role": "primary, all years 2000–2025",
+      "converted": 6379
+    },
+    {
+      "repo": "skndash96/jeeneetards",
+      "role": "gap-fill (only questions missing from prj3)",
+      "converted": 18
+    },
+    {
+      "repo": "firnweh/prajna-slm",
+      "role": "verification only — 2024/2025 answer keys 100% match"
+    }
+  ],
+  "licence": "Community datasets — vaibhav25bcs10507-pixel/prj3 (primary) + skndash96/jeeneetards (gap-fill): NEET/AIPMT PYQs via examsnet.com / questions.examside.com, shared for personal/educational use; figures load from cdn.examgoal.net. Verify against official NTA keys before publishing.",
+  "format": "Admin BulkContentUpload Questions CSV (see data/neet-pyq/question-import-template.csv + type,tags extras)",
+  "totals": {
+    "papers": 35,
+    "sourceQuestions": 11573,
+    "exported": 6520
+  },
+  "skipped": {
+    "mcqm": 3,
+    "noAnswer": 0,
+    "badAnswer": 0,
+    "emptyText": 8,
+    "tooLong": 0,
+    "badSubject": 0,
+    "noChapter": 0
+  },
+  "rescuedSingleKey": 2,
+  "rescuedPositional": 0,
+  "rescuedMulti": 30,
+  "manualAdded": 167,
+  "duplicatesDropped": 5165,
+  "answerConflicts": [
+    {
+      "keptPaper": "2002 | AIPMT | Main",
+      "droppedPaper": "2002 | AIPMT | Main",
+      "keptAnswer": "b",
+      "droppedAnswer": "a",
+      "question": "In a p-n junction"
+    },
+    {
+      "keptPaper": "2007 | AIPMT | Main",
+      "droppedPaper": "2007 | AIPMT | Main",
+      "keptAnswer": "c",
+      "droppedAnswer": "d",
+      "question": "Which one of the following ions is the most stable in aqueous solution?\n\n(At. No. Ti = 22, V = 23, Cr = 24, Mn = 25)"
+    },
+    {
+      "keptPaper": "2010 | AIPMT | Mains",
+      "droppedPaper": "2010 | AIPMT | Mains",
+      "keptAnswer": "d",
+      "droppedAnswer": "c",
+      "question": "A monatomic gas at pressure P$_{1}$ and volume V$_{1}$ is compressed adiabatically to $${{1 \\over 8}^{th}}$$ of its orig"
+    },
+    {
+      "keptPaper": "2011 | AIPMT | Prelims",
+      "droppedPaper": "2011 | AIPMT | Prelims",
+      "keptAnswer": "b",
+      "droppedAnswer": "a",
+      "question": "In which one of the following the genus name, its two characters and its class/phylun are correctly matched?"
+    },
+    {
+      "keptPaper": "2012 | AIPMT | Mains",
+      "droppedPaper": "2012 | AIPMT | Mains",
+      "keptAnswer": "a",
+      "droppedAnswer": "b",
+      "question": "In the five kingdom classification, *Chlamydomonas* and *Chlorella* have been included in"
+    },
+    {
+      "keptPaper": "2015-07-25 | AIPMT | Re-test",
+      "droppedPaper": "2015-07-25 | AIPMT | Re-test",
+      "keptAnswer": "d",
+      "droppedAnswer": "a",
+      "question": "The heat of combination of carbon to CO$_{2}$ is $$-$$393.5 kJ/mol. The heat released upon formation of 35.2 g of CO$_{2"
+    },
+    {
+      "keptPaper": "2021-09-12 | NEET-UG | Main",
+      "droppedPaper": "2021-09-12 | NEET-UG | Main",
+      "keptAnswer": "d",
+      "droppedAnswer": "c",
+      "question": "For effective treatment of the disease, early diagnosis and understanding its pathophysiology is very important. Which o"
+    },
+    {
+      "keptPaper": "2021-09-12 | NEET-UG | Main",
+      "droppedPaper": "2021-09-12 | NEET-UG | Main",
+      "keptAnswer": "c",
+      "droppedAnswer": "b",
+      "question": "A ball of mass 0.15 kg is dropped from a height 10m, strikes the ground and rebounds to the same height. The magnitude o"
+    }
+  ],
+  "overridesApplied": [
+    {
+      "paper": "2002 | AIPMT | Main",
+      "correctOption": "a",
+      "reason": "Unbiased p-n junction in equilibrium: n-side (+ve donor ions) sits at HIGHER electrostatic potential than p-side (field points n->p, i.e. high->low). prj3 key (B) answers a forward-bias variant, not the printed question."
+    },
+    {
+      "paper": "2007 | AIPMT | Main",
+      "correctOption": "d",
+      "reason": "Cr3+ (d3, t2g3, very high CFSE, kinetically inert) is the textbook most-stable aqua ion; Mn3+ disproportionates in water. prj3's own explanation is self-contradictory (wrong electron count). Matches the official AIPMT 2007 key."
+    }
+  ],
+  "mergesApplied": [
+    {
+      "paper": "2013-05-18 | NEET-UG | Karnataka sitting",
+      "stem": "distinct microbial processes",
+      "dropped": 1,
+      "reason": "Same Q filed under Ecosystem + Mineral Nutrition with reordered options ('denitrificatrion' typo in one copy). Both keys point to the same content (anammox + denitrification); keep the clean copy."
+    },
+    {
+      "paper": "2013-05-18 | NEET-UG | Karnataka sitting",
+      "stem": "wrongly matched",
+      "dropped": 1,
+      "reason": "Identical copies except 'Motile' vs 'Morile' typo in a distractor. Keep the correct spelling."
+    },
+    {
+      "paper": "2015-05-03 | AIPMT | Original sitting | CANCELLED",
+      "stem": "synapsis aligns homologous",
+      "dropped": 1,
+      "reason": "Byte-identical duplicate rows (same options, same key). Keep one."
+    },
+    {
+      "paper": "2015-05-03 | AIPMT | Original sitting | CANCELLED",
+      "stem": "entamoeba histolytica feeds upon",
+      "dropped": 1,
+      "reason": "Identical copies except 'erythrocytes' vs 'crythocyles' typo in the keyed option. Keep the correct spelling."
+    },
+    {
+      "paper": "2015-05-03 | AIPMT | Original sitting | CANCELLED",
+      "stem": "boiling point of 0.2",
+      "dropped": 1,
+      "reason": "Identical copies except 'undergoing' vs 'indergoing' typo in the keyed option. Keep the correct spelling."
+    },
+    {
+      "paper": "2015-07-25 | AIPMT | Re-test",
+      "stem": "Thylakoids",
+      "dropped": 1,
+      "reason": "One copy has optionA == optionB (corrupted scrape). Keep the copy with 4 distinct options (official Q115, key C)."
+    },
+    {
+      "paper": "2016-07-24 | NEET-UG | Phase II",
+      "stem": "halide component for Friedel-Crafts",
+      "dropped": 1,
+      "reason": "Copies differ only in distractor 'Chloroethene' (vinyl chloride, printed in the paper) vs 'Chloroethane'. Keep the paper-faithful copy."
+    },
+    {
+      "paper": "2020-09-13 | NEET-UG | Main",
+      "stem": "oxygenation activity of RuBisCo",
+      "dropped": 1,
+      "reason": "RuBP oxygenation yields one 3-C (3-PGA) + one 2-C (phosphoglycolate): option A is correct. The other copy's option set ('4-C and 2-C', key B) is a corrupted variant. Drop it."
+    },
+    {
+      "paper": "2020-09-13 | NEET-UG | Main",
+      "stem": "Sucrose on hydrolysis",
+      "dropped": 1,
+      "reason": "One copy has optionD duplicated from optionB (corrupted). Keep the copy with 4 distinct options."
+    },
+    {
+      "paper": "2020-09-13 | NEET-UG | Main",
+      "stem": "on ozonolysis gives meth",
+      "dropped": 1,
+      "reason": "Same Q with 'methanal' (formaldehyde, printed in the paper) vs 'methanol' typo in the stem. Identical figure options. Keep 'methanal'."
+    },
+    {
+      "paper": "2021-09-12 | NEET-UG | Main",
+      "stem": "planar and electron deficient",
+      "dropped": 1,
+      "reason": "Same Q with 'electrons' vs 'elements' typo in the stem. Identical options/key. Keep 'electrons'."
+    },
+    {
+      "paper": "2022-07-17 | NEET-UG | Main",
+      "stem": "emf of the cell",
+      "dropped": 1,
+      "reason": "Two scrape variants of the Ni/Ag cell Q. Keep the sane option set; fix the '10.5 V' decimal-point typo to the textbook E-cell 1.05 V (10.5 V for Ni-Ag is physically absurd); E = 1.05 - (0.059/2)log(1000) = 0.9615 V, i.e. option C (official key), not A."
+    },
+    {
+      "paper": "2022-07-17 | NEET-UG | Main",
+      "stem": "which of the following is a correct statement?",
+      "dropped": 1,
+      "reason": "Same Q, both copies have a truncated optionA ('...are a group of autotrophic organ[isms]' vs '...are a group of'). Same key. Keep the less-damaged copy."
+    },
+    {
+      "paper": "2014-05-04 | AIPMT | Main",
+      "stem": "possesses high capacity of",
+      "dropped": 1,
+      "reason": "Same Q twice with reordered options; both copies internally consistent (key b = regeneration). Keep one."
+    },
+    {
+      "paper": "2014-05-04 | AIPMT | Main",
+      "stem": "2.1 kcal",
+      "dropped": 1,
+      "reason": "Same Q twice; one copy's stem is truncated ('...at 300 K' with no question). Keep the complete stem ('Hence, G is'). Key b = -2.7 kcal verified: dH=2.1+2(0.6)=3.3, dG=3.3-6=-2.7."
+    },
+    {
+      "paper": "2017-05-07 | NEET-UG | Main",
+      "stem": "spongocoel is lined",
+      "dropped": 1,
+      "reason": "Same Q twice ('poriferans' vs 'proiferans' typo) with reordered options; both keys point to choanocytes (official NEET 2017 key). Keep the correct spelling."
+    },
+    {
+      "paper": "2013-05-05 | NEET-UG | Main",
+      "stem": "Which one of the following is not a correct statement?",
+      "dropped": 1,
+      "reason": "NEET 2013 Q92 twice, identical except 'taxonomic aid' vs 'taxonomic acid' (typo). Keep the correct spelling; key a = museum-photographs (official key 3 in Code-W order)."
+    },
+    {
+      "paper": "2007 | AIPMT | Main",
+      "stem": "unexceptionally distinguished",
+      "dropped": 1,
+      "reason": "Same Q filed twice with conflicting keys (a vs b). 2007-specific sources agree on reproduction: slideshare AIPMT-2007 deck Bio-Q23 choice (4)=reproduction, Tardigrade AIPMT-2007 page (same option order) solution=reproduction, mcqmate CBSE-2007=reproduction. Keep the cleaner-text copy, set key to b (reproduction), fix 'evoluation'/'intersection' typos."
+    },
+    {
+      "paper": "2001 | AIPMT | Main",
+      "stem": "which set is similar",
+      "dropped": 1,
+      "reason": "Same Q twice with reordered options (Corpus luteum-Graafian pair = similar/gonadal in both; keys a/c point to same content). Keep the clean-text copy (other has Vita/graffian/macker typos)."
+    },
+    {
+      "paper": "2004 | AIPMT | Main",
+      "stem": "diversification in plant life appeared",
+      "dropped": 1,
+      "reason": "Same Q twice with reordered options (long periods of evolutionary changes; keys a/c same content). AIPMT papers do not repeat a Q; keep one."
+    },
+    {
+      "paper": "2005 | AIPMT | Main",
+      "stem": "47 chromosomes due to three",
+      "dropped": 1,
+      "reason": "Same Q (Down syndrome) twice with reordered options (keys d/b same content). Keep the ASCII-apostrophe copy."
+    },
+    {
+      "paper": "2005 | AIPMT | Main",
+      "stem": "is perpendicular to the vector",
+      "dropped": 1,
+      "reason": "Byte-identical duplicate rows (same options, same key b). Keep one."
+    },
+    {
+      "paper": "2006 | AIPMT | Main",
+      "stem": "not in accordance with the property",
+      "dropped": 1,
+      "reason": "Identical rows except '? ' vs '?' in stem (same options, same key a). Keep one."
+    },
+    {
+      "paper": "2006 | AIPMT | Main",
+      "stem": "homologous series of alkanols",
+      "dropped": 1,
+      "reason": "Same Q twice (alkanols CnH2n+2O; keys c/a same content); other copy has mangled LaTeX in option D. Keep the clean copy."
+    },
+    {
+      "paper": "2013-05-18 | NEET-UG | Karnataka sitting",
+      "stem": "figure shows blood circulation",
+      "dropped": 1,
+      "reason": "Same Q twice, identical options/key; one copy's stem dropped the leading 'T' ('he figure...') and has generic topic 'Zoology'. Keep the clean copy ('The figure...', topic Human Circulatory System)."
+    }
+  ],
+  "movesApplied": [
+    {
+      "stem": "closed organ pipe of length 20 cm",
+      "from": "2015-07-25 | AIPMT | Re-test",
+      "to": "2015-05-03 | AIPMT | Original sitting | CANCELLED",
+      "reason": "prj3/ExamSIDE mislabelled this Q as aipmt-2015 (retest). Ground truth: the official RE-AIPMT paper (Allen Code-A Q136-180) contains no organ-pipe Q; NEETLab tags it plain AIPMT2015 (May sitting). The cancelled paper is missing exactly 1 Physics Q; moving it lands both papers on exactly 180 with perfect 45/45/90 splits."
+    },
+    {
+      "stem": "gives its correct total number",
+      "from": "2007 | AIPMT | Main",
+      "to": "2008 | AIPMT | Main",
+      "reason": "Tardigrade tags this exact Q (diabetes-3/cervical-8/floating-ribs-4/amino-acids-16) as AIPMT 2008; it is absent from the complete AIPMT 2007 paper text (slideshare deck Bio Q1-100 continuous). Year misattribution in scrape; move to 2008."
+    },
+    {
+      "stem": "forward bias diode",
+      "from": "2007 | AIPMT | Main",
+      "to": "(dropped: not in printed paper)",
+      "reason": "Not in AIPMT 2007 (absent from complete paper text, slideshare Physics Q1-50 continuous). Same figure-options row exists under 2017-NEET (ans d) and a variant under 2006-AIPMT (ans d); the 2007 copy (ans c) is a year-mislabeled scrape row with corrupted key. Drop from 2007 (no info loss)."
+    },
+    {
+      "stem": "What is antisense technology",
+      "from": "2009 | AIPMT | Main",
+      "to": "(dropped: not in printed paper)",
+      "reason": "Not in printed AIPMT-2009 paper (all 100 Bio Qs verified against askiitians text PDF + answer key; antisense Q belongs to another year)."
+    },
+    {
+      "stem": "What is vital capacity of our lungs",
+      "from": "2009 | AIPMT | Main",
+      "to": "(dropped: not in printed paper)",
+      "reason": "Not in printed AIPMT-2009 paper (paper has no vital-capacity Q; belongs to another year)."
+    },
+    {
+      "stem": "The haemoglobin of a human foetus",
+      "from": "2009 | AIPMT | Main",
+      "to": "(dropped: not in printed paper)",
+      "reason": "Not in printed AIPMT-2009 paper (belongs to another year)."
+    },
+    {
+      "stem": "whirled in a vertical circle",
+      "from": "2003 | AIPMT | Main",
+      "to": "(dropped: not in printed paper)",
+      "reason": "Not in printed AIPMT-2003 paper (all 50 Phys Qs verified; belongs to another year)."
+    },
+    {
+      "stem": "true for the speed v and the acceleration a",
+      "from": "2003 | AIPMT | Main",
+      "to": "(dropped: not in printed paper)",
+      "reason": "Not in printed AIPMT-2003 paper (belongs to another year)."
+    },
+    {
+      "stem": "taken from earth surface to a height",
+      "from": "2003 | AIPMT | Main",
+      "to": "(dropped: not in printed paper)",
+      "reason": "Not in printed AIPMT-2003 paper (belongs to another year)."
+    },
+    {
+      "stem": "structure of H",
+      "from": "2003 | AIPMT | Main",
+      "to": "(dropped: not in printed paper)",
+      "reason": "Not in printed AIPMT-2003 paper (no H2O2-structure Q; belongs to another year)."
+    },
+    {
+      "stem": "artificial pacemaker",
+      "from": "2003 | AIPMT | Main",
+      "to": "(dropped: not in printed paper)",
+      "reason": "Not in printed AIPMT-2003 paper (belongs to another year)."
+    },
+    {
+      "stem": "both antigens are present",
+      "from": "2003 | AIPMT | Main",
+      "to": "(dropped: not in printed paper)",
+      "reason": "Not in printed AIPMT-2003 paper (belongs to another year)."
+    },
+    {
+      "stem": "not expected to exhibit isomerism",
+      "from": "2010 | AIPMT | Prelims",
+      "to": "(dropped: not in printed paper)",
+      "reason": "Not in printed AIPMT-2010-Screening paper (paper-Q82 is the [Co(NH3)4Cl2]+ two-colours Q; belongs to another year)."
+    },
+    {
+      "stem": "Methyl phenol",
+      "from": "2010 | AIPMT | Prelims",
+      "to": "(dropped: not in printed paper)",
+      "reason": "Not in printed AIPMT-2010-Screening paper (paper-Q57/Q60 are different acidity Qs; belongs to another year)."
+    },
+    {
+      "stem": "hormone, its source and function",
+      "from": "2010 | AIPMT | Prelims",
+      "to": "(dropped: not in printed paper)",
+      "reason": "Not in printed AIPMT-2010-Screening paper (paper-Q108 is a different hormone-matching Q; belongs to another year)."
+    },
+    {
+      "stem": "certain part of a normal human skeleton",
+      "from": "2010 | AIPMT | Prelims",
+      "to": "(dropped: not in printed paper)",
+      "reason": "Not in printed AIPMT-2010-Screening paper (no skeleton Q in paper; belongs to another year)."
+    },
+    {
+      "stem": "are used in gene",
+      "from": "2010 | AIPMT | Prelims",
+      "to": "(dropped: not in printed paper)",
+      "reason": "Not in printed AIPMT-2010-Screening paper (paper-Q118 is the vector-for-higher-organisms Q; belongs to another year)."
+    },
+    {
+      "stem": "magnetic behavior",
+      "from": "2011 | AIPMT | Prelims",
+      "to": "(dropped: not in printed paper)",
+      "reason": "Not in printed AIPMT-2011-Screening paper (paper-Q5 is the O2 bond-length Q; belongs to another year)."
+    },
+    {
+      "stem": "carbonyls will have the strongest",
+      "from": "2011 | AIPMT | Prelims",
+      "to": "(dropped: not in printed paper)",
+      "reason": "Not in printed AIPMT-2011-Screening paper (no metal-carbonyl Q in paper; belongs to another year)."
+    },
+    {
+      "stem": "highest paramagnetic",
+      "from": "2011 | AIPMT | Prelims",
+      "to": "(dropped: not in printed paper)",
+      "reason": "Not in printed AIPMT-2011-Screening paper (paper-Q40 asks minimum paramagnetism of aqua complexes; belongs to another year)."
+    },
+    {
+      "stem": "Three of the following pairs of the human skeletal parts",
+      "from": "2011 | AIPMT | Prelims",
+      "to": "(dropped: not in printed paper)",
+      "reason": "Not in printed AIPMT-2011-Screening paper (no skeleton Q in paper; belongs to another year)."
+    },
+    {
+      "stem": "photo-electromotive",
+      "from": "2005 | AIPMT | Main",
+      "to": "(dropped: not in printed paper)",
+      "reason": "Not in printed AIPMT-2005 paper (paper's Semiconductor Qs are Q2/Q35/Q38/Q45; belongs to another year)."
+    },
+    {
+      "stem": "Two vibrating tuning forks produce waves given by",
+      "from": "2006 | AIPMT | Main",
+      "to": "(dropped: not in printed paper)",
+      "reason": "Not in printed AIPMT-2006 paper (2006's beats Q is Q35 with wavelengths 5.0/5.5 m; this tuning-fork stem belongs to AIPMT-2005 Q13)."
+    },
+    {
+      "stem": "black body has maximum wavelength",
+      "from": "2000 | AIPMT | Main",
+      "to": "(dropped: not in printed paper)",
+      "reason": "Not in printed AIPMT-2000 paper (no black-body Q; belongs to another year)."
+    },
+    {
+      "stem": "How enzymes increases the rate",
+      "from": "2000 | AIPMT | Main",
+      "to": "(dropped: not in printed paper)",
+      "reason": "Not in printed AIPMT-2000 paper (no such enzyme-rate Q; belongs to another year)."
+    },
+    {
+      "stem": "Cation and anion combines in a crystal",
+      "from": "2000 | AIPMT | Main",
+      "to": "(dropped: not in printed paper)",
+      "reason": "Not in printed AIPMT-2000 Chemistry paper (paper's crystal Q is Q47 in Physics; belongs to another year)."
+    },
+    {
+      "stem": "Differennce between pulmonary artery",
+      "from": "2000 | AIPMT | Main",
+      "to": "(dropped: not in printed paper)",
+      "reason": "Duplicate of the paper-verbatim Q127 row ('In which point, pulmonary artery is different...'); keep one."
+    },
+    {
+      "stem": "Sternum is connected to ribs by",
+      "from": "2000 | AIPMT | Main",
+      "to": "(dropped: not in printed paper)",
+      "reason": "Duplicate of the paper-verbatim Q132 row ('What is the name of joint between ribs and sternum?'); keep one."
+    },
+    {
+      "stem": "Mg is a component of",
+      "from": "2000 | AIPMT | Main",
+      "to": "(dropped: not in printed paper)",
+      "reason": "Not in printed AIPMT-2000 Biology paper (no Mg Q; belongs to another year)."
+    },
+    {
+      "stem": "The value of quality factor is",
+      "from": "2001 | AIPMT | Main",
+      "to": "(dropped: not in printed paper)",
+      "reason": "Not in printed AIPMT-2001 paper (no Q-factor Q; belongs to AIPMT-2000 Q25)."
+    },
+    {
+      "stem": "dissociation constants of a dibasic acid",
+      "from": "2001 | AIPMT | Main",
+      "to": "(dropped: not in printed paper)",
+      "reason": "Not in printed AIPMT-2001 paper (no dibasic Ka Q; belongs to AIPMT-2000 Q68)."
+    },
+    {
+      "stem": "expressing right appropriate pairing",
+      "from": "2001 | AIPMT | Main",
+      "to": "2000 | AIPMT | Main",
+      "reason": "Year misattribution in scrape: printed AIPMT-2001 Q111 is 'centre of origin of plant', NOT this family-pairing Q; it is AIPMT-2000 Q111 (Career-Point paper, key 2 = row key b). Move to 2000."
+    },
+    {
+      "stem": "fused sodium hydroxide is electrolysed",
+      "from": "2002 | AIPMT | Main",
+      "to": "(dropped: not in printed paper)",
+      "reason": "Not in printed AIPMT-2002 paper (2002's electrolysis Q is Q69 NaCl with Pt/Hg; belongs to another year)."
+    },
+    {
+      "stem": "Dwarfness can be controlled by treating the plant with",
+      "from": "2002 | AIPMT | Main",
+      "to": "(dropped: not in printed paper)",
+      "reason": "Not in printed AIPMT-2002 paper (no dwarfness-GA Q; belongs to another year)."
+    },
+    {
+      "stem": "Uricotelic mode of excreting nitrogenous wastes is found in",
+      "from": "2011 | AIPMT | Mains",
+      "to": "(dropped: not in printed paper)",
+      "reason": "Not in printed AIPMT-2011 Mains paper (paper's only 'uricotelic' is Q60's option C about the frog; belongs to another year)."
+    }
+  ],
+  "missingExplanationsFilled": 69,
+  "bySubject": {
+    "Biology": 3260,
+    "Chemistry": 1630,
+    "Physics": 1630
+  },
+  "byDifficulty": {
+    "Medium": 6043,
+    "Easy": 458,
+    "Hard": 19
+  },
+  "byYear": {
+    "2000": 200,
+    "2001": 200,
+    "2002": 200,
+    "2003": 200,
+    "2004": 200,
+    "2005": 200,
+    "2006": 200,
+    "2007": 200,
+    "2008": 200,
+    "2009": 200,
+    "2010": 320,
+    "2011": 320,
+    "2012": 320,
+    "2013": 360,
+    "2014": 180,
+    "2015": 360,
+    "2016": 360,
+    "2017": 180,
+    "2018": 180,
+    "2019": 180,
+    "2020": 180,
+    "2021": 200,
+    "2022": 400,
+    "2023": 400,
+    "2024": 400,
+    "2025": 180
+  },
+  "byPaper": {
+    "2000 | AIPMT | Main": 200,
+    "2001 | AIPMT | Main": 200,
+    "2002 | AIPMT | Main": 200,
+    "2003 | AIPMT | Main": 200,
+    "2004 | AIPMT | Main": 200,
+    "2005 | AIPMT | Main": 200,
+    "2006 | AIPMT | Main": 200,
+    "2007 | AIPMT | Main": 200,
+    "2008 | AIPMT | Main": 200,
+    "2009 | AIPMT | Main": 200,
+    "2010 | AIPMT | Mains": 120,
+    "2010 | AIPMT | Prelims": 200,
+    "2011 | AIPMT | Mains": 120,
+    "2011 | AIPMT | Prelims": 200,
+    "2012 | AIPMT | Mains": 120,
+    "2012 | AIPMT | Prelims": 200,
+    "2013-05-05 | NEET-UG | Main": 180,
+    "2013-05-18 | NEET-UG | Karnataka sitting": 180,
+    "2014-05-04 | AIPMT | Main": 180,
+    "2015-05-03 | AIPMT | Original sitting | CANCELLED": 180,
+    "2015-07-25 | AIPMT | Re-test": 180,
+    "2016-05-01 | NEET-UG | Phase I (AIPMT)": 180,
+    "2016-07-24 | NEET-UG | Phase II": 180,
+    "2017-05-07 | NEET-UG | Main": 180,
+    "2018-05-06 | NEET-UG | Main": 180,
+    "2019-05-05 | NEET-UG | Main": 180,
+    "2020-09-13 | NEET-UG | Main": 180,
+    "2021-09-12 | NEET-UG | Main": 200,
+    "2022-07-17 | NEET-UG | Main": 200,
+    "2022-09-04 | NEET-UG | Re-test": 200,
+    "2023-05-07 | NEET-UG | Main": 200,
+    "2023-06-06 | NEET-UG | Manipur sitting": 200,
+    "2024-05-05 | NEET-UG | Main": 200,
+    "2024-06-23 | NEET-UG | Re-test": 200,
+    "2025-05-04 | NEET-UG | Main": 180
+  },
+  "files": [
+    {
+      "file": "neet-pyq-2000-2008.csv",
+      "bytes": 1236049,
+      "questions": 1800,
+      "years": [
+        2000,
+        2008
+      ],
+      "papers": [
+        "2000 | AIPMT | Main",
+        "2001 | AIPMT | Main",
+        "2002 | AIPMT | Main",
+        "2003 | AIPMT | Main",
+        "2004 | AIPMT | Main",
+        "2005 | AIPMT | Main",
+        "2006 | AIPMT | Main",
+        "2007 | AIPMT | Main",
+        "2008 | AIPMT | Main"
+      ]
+    },
+    {
+      "file": "neet-pyq-2009-2013.csv",
+      "bytes": 1146595,
+      "questions": 1520,
+      "years": [
+        2009,
+        2013
+      ],
+      "papers": [
+        "2009 | AIPMT | Main",
+        "2010 | AIPMT | Mains",
+        "2010 | AIPMT | Prelims",
+        "2011 | AIPMT | Mains",
+        "2011 | AIPMT | Prelims",
+        "2012 | AIPMT | Mains",
+        "2012 | AIPMT | Prelims",
+        "2013-05-05 | NEET-UG | Main",
+        "2013-05-18 | NEET-UG | Karnataka sitting"
+      ]
+    },
+    {
+      "file": "neet-pyq-2014-2020.csv",
+      "bytes": 1182973,
+      "questions": 1620,
+      "years": [
+        2014,
+        2020
+      ],
+      "papers": [
+        "2014-05-04 | AIPMT | Main",
+        "2015-05-03 | AIPMT | Original sitting | CANCELLED",
+        "2015-07-25 | AIPMT | Re-test",
+        "2016-05-01 | NEET-UG | Phase I (AIPMT)",
+        "2016-07-24 | NEET-UG | Phase II",
+        "2017-05-07 | NEET-UG | Main",
+        "2018-05-06 | NEET-UG | Main",
+        "2019-05-05 | NEET-UG | Main",
+        "2020-09-13 | NEET-UG | Main"
+      ]
+    },
+    {
+      "file": "neet-pyq-2021-2023.csv",
+      "bytes": 931870,
+      "questions": 1000,
+      "years": [
+        2021,
+        2023
+      ],
+      "papers": [
+        "2021-09-12 | NEET-UG | Main",
+        "2022-07-17 | NEET-UG | Main",
+        "2022-09-04 | NEET-UG | Re-test",
+        "2023-05-07 | NEET-UG | Main",
+        "2023-06-06 | NEET-UG | Manipur sitting"
+      ]
+    },
+    {
+      "file": "neet-pyq-2024-2025.csv",
+      "bytes": 834551,
+      "questions": 580,
+      "years": [
+        2024,
+        2025
+      ],
+      "papers": [
+        "2024-05-05 | NEET-UG | Main",
+        "2024-06-23 | NEET-UG | Re-test",
+        "2025-05-04 | NEET-UG | Main"
+      ]
+    }
+  ]
+}
