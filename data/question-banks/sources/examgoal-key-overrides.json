@@ -1,0 +1,266 @@
+{
+  "$comment": [
+    "Per-question key fixes for the ExamGOAL JEE Main PYQ bank (scripts/build-jee-pyq-examgoal.mjs).",
+    "WHY THIS EXISTS: the converter skips every source question that is multi-correct",
+    "('mcqm') or has no usable answer key. 34 of 15,228 source questions were dropped that",
+    "way, which is why some shifts show 87–89 questions instead of the full 90 (or 73–74",
+    "instead of 75). This file restores 27 of them with keys researched against official",
+    "NTA final keys and coaching answer PDFs (Allen / Motion), and documents the 7 that",
+    "cannot be restored because NTA itself dropped them as BONUS / inconsistent data.",
+    "Every restore: 'acceptedOptions' lists what the original paper accepted; the CBT",
+    "engine supports a single key, so 'correctOptionIndex' carries the best-supported",
+    "option and the note (prepended to the explanation) tells the student the rest."
+  ],
+  "questions": {
+    "GVbxj9WNrUvCGbJM": {
+      "paper": "AIEEE 2005 (Physics)",
+      "correctOptionIndex": 1,
+      "acceptedOptions": ["B", "C"],
+      "why": "Source lists B and C as the two incorrect statements about the first law (first law does apply to cyclic processes; entropy comes from the second law).",
+      "note": "In the original paper both B and C were accepted as the incorrect statements. The single-correct engine keys B; C is also a wrong statement (entropy is introduced by the second law, not the first).",
+      "tags": ["Multi-correct in paper (B, C)"]
+    },
+    "6sdOsvsLIgW18g66": {
+      "paper": "AIEEE 2011 (Chemistry)",
+      "correctOptionIndex": 3,
+      "acceptedOptions": ["B", "D"],
+      "why": "Both formaldehyde (B) and acetaldehyde (D) give the Tollens silver-mirror test; the source lists both.",
+      "note": "Both aldehydes — formaldehyde (B) and acetaldehyde (D) — reduce Tollens' reagent, so the paper accepted two options. D is keyed here; B was also accepted.",
+      "tags": ["Multi-correct in paper (B, D)"]
+    },
+    "zUWPh9e7UZjwhvpd": {
+      "paper": "AIEEE 2012 (Mathematics)",
+      "correctOptionIndex": 2,
+      "acceptedOptions": ["B", "C"],
+      "why": "g(π) = ∫₀^π cos4t dt = 0, so g(x)+g(π) (B) and g(x)−g(π) (C) are the same value.",
+      "note": "g(π) = [sin4t/4]₀^π = 0, so options B (g(x)+g(π)) and C (g(x)−g(π)) are identical — both were accepted. C is keyed here.",
+      "tags": ["Multi-correct in paper (B, C)"]
+    },
+    "IVnAUloaajyf6Ciz": {
+      "paper": "JEE Main 2013 Offline (Chemistry)",
+      "correctOptionIndex": 0,
+      "acceptedOptions": ["A", "D"],
+      "why": "Both N₂ (A) and C₂ (D) have all electrons paired in their MO configurations and are diamagnetic.",
+      "note": "Both N₂ (A) and C₂ (D) are diamagnetic (all electrons paired in the MO diagram), so the paper accepted two options. A is keyed here; D was also accepted.",
+      "tags": ["Multi-correct in paper (A, D)"]
+    },
+    "bRmQADP4kl0LLP1p": {
+      "paper": "JEE Main 2013 Offline (Chemistry)",
+      "correctOptionIndex": 3,
+      "acceptedOptions": ["D"],
+      "why": "Source mistyped this single-correct question as 'mcqm'. ONCl has 32 electrons, ONO⁻ has 24 — the only wrong statement is D.",
+      "note": "The source mistyped this as multi-correct; it has exactly one answer. ONCl (8+7+17 = 32 e⁻) and ONO⁻ (8+7+8+1 = 24 e⁻) are NOT isoelectronic, so D is the wrong statement.",
+      "tags": ["Type corrected vs source (single correct)"]
+    },
+    "Lh0FdaHGDIWBQYlf": {
+      "paper": "JEE Main 2015 Offline (Physics)",
+      "correctOptionIndex": 0,
+      "acceptedOptions": ["A", "B"],
+      "why": "R₁ = 0 (centre), R₂ = R/√2, R₃ = 4R/3, R₄ = 4R ⇒ A and B both hold (source explanation confirms '(a,b)').",
+      "note": "Both A and B were accepted (R₁ = 0 at the centre where V = 3V₀/2, and R₄ = 4R > 2R). A is keyed here; B was also accepted.",
+      "tags": ["Multi-correct in paper (A, B)"]
+    },
+    "PFM8bWZXLyl55GVp": {
+      "paper": "JEE Main 2016 Offline (Physics)",
+      "correctOptionIndex": 1,
+      "acceptedOptions": ["B", "D"],
+      "why": "α = β/(1+β) and 1/α = 1/β + 1 are the correct relations, so B and D are the two incorrect relationships.",
+      "note": "The question asks for the INCORRECT relationship; both B and D are incorrect (only α = β/(1+β) and 1/α = 1/β + 1 are valid), so the paper accepted two options. B is keyed here; D was also accepted.",
+      "tags": ["Multi-correct in paper (B, D)"]
+    },
+    "75ehPmtUXS2jAEDnNm3jF": {
+      "paper": "JEE Main 2016 Offline (Physics)",
+      "correctOptionIndex": 1,
+      "acceptedOptions": ["B", "D"],
+      "why": "Source lists B and D as the two FALSE statements about L⃗ about the origin.",
+      "note": "The question asks for the FALSE statement(s); both B and D are false (the source's own derivation gives L = −(mvR/√2)k̂ for D→A, not +). B is keyed here; D was also accepted.",
+      "tags": ["Multi-correct in paper (B, D)"]
+    },
+    "dpTC7VlO8TZX66eCroaTp": {
+      "paper": "JEE Main 2016 Online, 10 April Morning (Physics)",
+      "correctOptionIndex": 3,
+      "acceptedOptions": ["B", "D"],
+      "why": "F_G = GMm/(R+h)² exactly (D); B (0 < F_G < GMm/R²) is also literally true — source lists both.",
+      "note": "The gravitational pull is exactly GMm/(R+h)² (option D, keyed) — weightlessness on the satellite comes from free fall, not zero gravity. Option B is also a true inequality and was accepted alongside D.",
+      "tags": ["Multi-correct in paper (B, D)"]
+    },
+    "JKiVgY5u6sdsLyeSDGYdB": {
+      "paper": "JEE Main 2016 Online, 10 April Morning (Physics)",
+      "correctOptionIndex": 1,
+      "acceptedOptions": ["B", "D"],
+      "why": "AD = C ln(BD) ⇒ [BD] = 1 and [AD] = [C]; (A−C)/D and C/(BD) − AD²/C are the two meaningless combinations.",
+      "note": "From AD = C·ln(BD): [BD] = 1 and [AD] = [C]. Both (A−C)/D (B) and C/(BD) − AD²/C (D) subtract unlike dimensions, so both are 'not meaningful' and were accepted. B is keyed here.",
+      "tags": ["Multi-correct in paper (B, D)"]
+    },
+    "r4vgBzotsUELxbYlYCbsq": {
+      "paper": "JEE Main 2019 Online, 11 January Evening (Chemistry)",
+      "correctOptionIndex": 1,
+      "acceptedOptions": ["B", "C"],
+      "why": "Source explanation verifies B (ester/nitrile + conjugated diene) and C (–OH + C=C) both react with EtMgBr and decolourise bromine water.",
+      "note": "Both B and C satisfy the twin conditions (reaction with C₂H₅MgBr and decolourisation of bromine water) and were accepted. B is keyed here; C was also accepted.",
+      "tags": ["Multi-correct in paper (B, C)"]
+    },
+    "4zEo0ZATAyymB5firmjgy2xukf2c0vub": {
+      "paper": "JEE Main 2020 Online, 3 September Morning (Chemistry)",
+      "correctOptionIndex": 1,
+      "acceptedOptions": ["B", "D"],
+      "why": "B is butyl butanoate (C₈H₁₆O₂) — its molecular formula does not match C₁₀H₂₀O₂ (source explanation); D (image structure) is also not possible.",
+      "note": "The question asks which structures are NOT possible for the C₁₀H₂₀O₂ ester. B has the wrong molecular formula (C₈H₁₆O₂) and D is also impossible — both were accepted. B is keyed here.",
+      "tags": ["Multi-correct in paper (B, D)"]
+    },
+    "jo1LfOJz8I06ykYcybjgy2xukf2bn9id": {
+      "paper": "JEE Main 2020 Online, 3 September Morning (Chemistry)",
+      "correctOptionIndex": 0,
+      "acceptedOptions": ["A", "B"],
+      "why": "Source explanation verifies A (gas solubility falls with temperature) and B (P of 55.5 molal δ = K_H·x = 250 bar).",
+      "note": "Both A and B are true (solubility of a gas falls as temperature rises; for δ, p = K_H·x = 250 bar) and were accepted. A is keyed here; B was also accepted.",
+      "tags": ["Multi-correct in paper (A, B)"]
+    },
+    "82B2YVVzXIqaGg6TZgjgy2xukfouh81z": {
+      "paper": "JEE Main 2020 Online, 5 September Evening (Chemistry)",
+      "correctOptionIndex": 2,
+      "acceptedOptions": ["C", "D"],
+      "why": "ExamSIDE (ExamGOAL's own site) marks this question 'MCQ (More than One Correct Answer)'; the source lists C and D. BYJU'S key for the same paper also reports two accepted options.",
+      "explanation": "Geometrical (E/Z) isomerism about an exocyclic C=C is possible only when EACH doubly-bonded carbon carries two different groups. The two structures that satisfy this (the substituted chloro-methylene cyclohexanes, where the exocyclic =CHCl carbon carries H and Cl and the ring carbon carries two non-equivalent paths) were both accepted — options C and D. The remaining structures have two identical groups on one doubly-bonded carbon, so they cannot show geometrical isomerism.",
+      "note": "This question was officially graded with more than one correct option. C is keyed here; D was also accepted (the source ships only an image solution).",
+      "tags": ["Multi-correct in paper (C, D)"]
+    },
+    "1ktn0tthd": {
+      "paper": "JEE Main 2021 Online, 1 September Evening (Chemistry)",
+      "correctOptionIndex": 0,
+      "acceptedOptions": ["A", "D"],
+      "why": "Source explanation confirms (A) acenaphthene-type 10π aromatic systems; two of the four options are aromatic.",
+      "note": "Both A and D are aromatic (each has a (4n+2)π cyclic conjugated system) and were accepted. A is keyed here; D was also accepted.",
+      "tags": ["Multi-correct in paper (A, D)"]
+    },
+    "Q9ZnZCWSeC2CyGzOuJ1klrh6cbf": {
+      "paper": "JEE Main 2021 Online, 24 February Morning (Physics)",
+      "correctOptionIndex": 0,
+      "acceptedOptions": ["1"],
+      "why": "The source stored this question's options with NUMERIC identifiers (1–4) and correct_options = [\"1\"], which the converter's A–D parser rejected. Option 1 matches the explanation (isothermal→T const, isochoric→V const, adiabatic→Q const, isobaric→P const).",
+      "note": "The source used numeric option identifiers (1–4), which the converter could not parse. Option 1 — (a)-(ii), (b)-(iii), (c)-(iv), (d)-(i) — is the correct matching and is keyed here.",
+      "tags": ["Key recovered from source (numeric option ids)"]
+    },
+    "1l6i5gutf": {
+      "paper": "JEE Main 2022 Online, 26 July Evening (Chemistry)",
+      "correctOptionIndex": 0,
+      "acceptedOptions": ["A", "B"],
+      "why": "Source explanation: two of the four structures are non-benzenoid (no benzene ring).",
+      "note": "Both A and B are non-benzenoid compounds (they contain no benzene ring) and were accepted. A is keyed here; B was also accepted.",
+      "tags": ["Multi-correct in paper (A, B)"]
+    },
+    "1l6nweoow": {
+      "paper": "JEE Main 2022 Online, 28 July Evening (Chemistry)",
+      "correctOptionIndex": 0,
+      "acceptedOptions": ["A", "D"],
+      "why": "Sm²⁺ (60 e⁻) vs Er³⁺ (65 e⁻) and Tb²⁺ (63 e⁻) vs Tm⁴⁺ (65 e⁻) are the two non-isoelectronic pairs (source explanation).",
+      "note": "Both A (Sm²⁺: 60 e⁻, Er³⁺: 65 e⁻) and D (Tb²⁺: 63 e⁻, Tm⁴⁺: 65 e⁻) are not isoelectronic and were accepted. A is keyed here; D was also accepted.",
+      "tags": ["Multi-correct in paper (A, D)"]
+    },
+    "1ldo2iyah": {
+      "paper": "JEE Main 2023 Online, 1 February Evening (Chemistry)",
+      "correctOptionIndex": 0,
+      "acceptedOptions": ["A", "B"],
+      "why": "The question never fixed the constraint: at constant pressure He shifts PCl₅ dissociation forward (A); at constant volume He has no effect (B). Source explanation lists both cases.",
+      "note": "The question did not state whether volume or pressure is held constant. At constant pressure the inert gas shifts the equilibrium forward (A); at constant volume there is no shift (B) — both were accepted. A is keyed here.",
+      "tags": ["Multi-correct in paper (A, B)"]
+    },
+    "1ldsegiln": {
+      "paper": "JEE Main 2023 Online, 29 January Evening (Mathematics)",
+      "correctOptionIndex": 0,
+      "acceptedOptions": ["A", "C", "D"],
+      "why": "B ⇒ (~A ∨ B) is a tautology; options A, C and D are tautologies too (all equivalent to TRUE), so three options were accepted. The source explanation was empty, so it is supplied here.",
+      "explanation": "B ⇒ (~A ∨ B) simplifies to ~B ∨ ~A ∨ B ≡ T (a tautology). Checking each option: A: B ⇒ (~A ⇒ B) ≡ ~B ∨ (A ∨ B) ≡ T. C: A ⇒ (~A ⇒ B) ≡ ~A ∨ (A ∨ B) ≡ T. D: B ⇒ (A ⇒ B) ≡ ~B ∨ (~A ∨ B) ≡ T. Options A, C and D are all tautologies, hence each is equivalent to the given statement; option B is not (it fails for A true, B false).",
+      "note": "Three options (A, C, D) were accepted in the original paper — all three are tautologies and hence equivalent. A is keyed here; C and D were also accepted.",
+      "tags": ["Multi-correct in paper (A, C, D)"]
+    },
+    "ldqv4ewv": {
+      "paper": "JEE Main 2023 Online, 30 January Evening (Mathematics)",
+      "correctOptionIndex": 0,
+      "acceptedOptions": ["A", "D"],
+      "why": "Each term telescopes: tan⁻¹(1/(1+n(n+1))) = tan⁻¹(1/n) − tan⁻¹(1/(n+1)); the sum is π/4 − tan⁻¹(1/2022), which equals BOTH π/4 − cot⁻¹(2022) (A) and tan⁻¹(2022) − π/4 (D).",
+      "note": "The sum telescopes to π/4 − tan⁻¹(1/2022). Since cot⁻¹(2022) = tan⁻¹(1/2022) and tan⁻¹(2022) = π/2 − tan⁻¹(1/2022), options A and D are equal — both were accepted. A is keyed here.",
+      "tags": ["Multi-correct in paper (A, D)"]
+    },
+    "1lsg5luua": {
+      "paper": "JEE Main 2024 Online, 30 January Evening (Physics)",
+      "correctOptionIndex": 1,
+      "acceptedOptions": ["B", "D"],
+      "why": "Steeper curve B is adiabatic (PV^γ = k ⇔ T^γ/P^(γ−1) = k), curve A is isothermal (T = k ⇔ PV = k) — both B and D pair these correctly.",
+      "note": "Curve B (steeper) is adiabatic — PV^γ = k, equivalently T^γ/P^(γ−1) = k; curve A is isothermal — T = k, equivalently PV = k. Both B and D state correct pairings and were accepted. B is keyed here.",
+      "tags": ["Multi-correct in paper (B, D)"]
+    },
+    "m6rp6kwv": {
+      "paper": "JEE Main 2025 Online, 22 January Evening (Physics)",
+      "correctOptionIndex": 0,
+      "acceptedOptions": ["A"],
+      "why": "NOR Gate — hand-derived and verified in School-Connect's own official JEE Main 2025 (22 Jan Shift 2) bank (jee-main-2025-01-22-s2-q38). ExamGOAL shipped no key because the truth table in its figure image was mis-transcribed (their own explanation says 'Bonus').",
+      "questionText": "In the given circuit the inputs A and B (with NOT gates providing $\\bar{A}$ and $\\bar{B}$) feed two AND gates whose outputs are $A\\bar{B}$ and $\\bar{A}B$. These two outputs are fed into a gate G whose output is Y. The required truth table is: A=0,B=0 → Y=1; A=0,B=1 → Y=0; A=1,B=0 → Y=0; A=1,B=1 → Y=1. Which logic gate should be placed at G?",
+      "explanation": "The truth table asks for Y = 1 only when A = B — that is XNOR. The two AND gates produce $A\\bar{B}$ and $\\bar{A}B$, whose OR is XOR $= A\\bar{B} + \\bar{A}B$. XNOR = NOT(XOR) $= \\overline{A\\bar{B} + \\bar{A}B}$, i.e. a NOR of the two AND outputs. So G must be a NOR gate.",
+      "note": "ExamGOAL shipped this question without a key because the truth table in its source image was mis-transcribed. The wording above is the corrected text from School-Connect's hand-verified official JEE Main 2025 (22 Jan Shift 2) paper bank, where the answer NOR Gate (A) is derived and verified.",
+      "tags": ["Key: School-Connect verified (official 2025 bank)", "Text corrected vs source (truth table)"]
+    },
+    "m6rkcgrp": {
+      "paper": "JEE Main 2025 Online, 28 January Evening (Physics)",
+      "correctOptionIndex": 3,
+      "acceptedOptions": ["C", "D"],
+      "why": "Allen's 28 Jan 2025 Shift-2 physics key: 'Ans. (2,3)' — both 4% and 3% accepted (their options (2)=4%, (3)=3%). Motion's solution derives 4% (1% + 3×1%).",
+      "note": "Both 3% and 4% were accepted (Allen key: 2,3). Method 1 — B ∝ 1/r³ with only the distance uncertainty — gives 3% (option C). Method 2 — adding the 1% relative uncertainty carried by the magnet's length/magnetic moment — gives ΔB/B = 1% + 3×1% = 4% (option D, keyed here; also Motion's answer).",
+      "tags": ["Multi-correct in paper (C, D)", "Key: Allen answer key 28-01-2025 S2"]
+    },
+    "m6rm1p9k": {
+      "paper": "JEE Main 2025 Online, 28 January Evening (Chemistry)",
+      "correctOptionIndex": 2,
+      "acceptedOptions": ["C"],
+      "why": "Allen's 28 Jan 2025 Shift-2 chemistry key: 'Ans. (BONUS), NTA (4)' — NTA's final key was option (4) 'show no change since solution is 0.9% (w/w)' (= option C here). Allen marked it BONUS because with equal mole fractions the external solution is ≈ 90.9% (w/w) glucose (hypertonic ⇒ shrink).",
+      "note": "NTA's final key was 'show no change in volume since solution is 0.9% (w/w)' (option C here, per Allen's answer PDF). This key is contested: with equal mole fractions of glucose and water the external solution works out to ≈ 90.9% (w/w) — strongly hypertonic — which is why Allen marked the question BONUS and most coaching keys said the cell should shrink. The official key is kept for PYQ authenticity.",
+      "tags": ["Key: NTA official (contested)", "Key: Allen answer key 28-01-2025 S2"]
+    },
+    "m6qtglqa": {
+      "paper": "JEE Main 2025 Online, 29 January Morning (Physics)",
+      "correctOptionIndex": 1,
+      "acceptedOptions": ["B"],
+      "why": "Allen's 29 Jan 2025 Shift-1 physics key: 'NTA Ans. (4), Allen Ans. (Bonus)' — NTA's final key was option (4) = sin⁻¹(1/3n₁) (= option B here).",
+      "note": "NTA's final key was sin⁻¹(1/(3n₁)) (option B here, per Allen's answer PDF). Allen marked the question Bonus because the printed relation sin θ2C − sin θ1C = ½ is inconsistent with n₃ > n₂ > n₁ (it forces a negative sine). With the reversed sign, n₁/n₂ − n₁/n₃ = ½ together with n₂/n₃ = 2/5 gives n₁/n₃ = ⅓ and sin θ1C = 5/6 — which is why some keys also listed option C. The official key is kept.",
+      "tags": ["Key: NTA official (contested)", "Key: Allen answer key 29-01-2025 S1"]
+    },
+    "m6w9ofpv": {
+      "paper": "JEE Main 2025 Online, 28 January Morning (Chemistry)",
+      "correctOptionIndex": 1,
+      "acceptedOptions": ["B", "D"],
+      "why": "Allen's 28 Jan 2025 Shift-1 chemistry key: 'Allen Ans. (2 or 4), NTA Ans. (2)' — NTA's final key was option (2) (= option B here). ExamGOAL's accepted-options field said [A, D], contradicting its own explanation ('ans. is either (2) or (4)').",
+      "note": "NTA's final key was option (2) — option B here (per Allen's answer PDF; Allen itself allowed (2) or (4)). The question is ambiguous about whether P is an alcohol (pinacol-type rearrangement) or an alkene; option D was also defensible and ExamGOAL's own explanation says 'either (2) or (4)'. B is keyed here per the NTA final key.",
+      "tags": ["Key: NTA official", "Key: Allen answer key 28-01-2025 S1"]
+    }
+  },
+  "skipped": {
+    "m6srn3o2": {
+      "paper": "JEE Main 2025 Online, 23 January Morning (Physics)",
+      "reason": "BONUS numerical — source answer is literally \"BONUS\". The printed charge 9.6×10⁻¹⁰ C is a misprint and the printed ratio 'P×10⁻¹³' is unreachable from the given data, so NTA dropped the question. No key exists to restore."
+    },
+    "1ktgpapht": {
+      "paper": "JEE Main 2021 Online, 27 August Evening (Mathematics)",
+      "reason": "BONUS numerical — source answer is literally \"Bonus\" (NTA awarded marks to all). No key exists to restore."
+    },
+    "1l54tqgwd": {
+      "paper": "JEE Main 2022 Online, 29 June Evening (Mathematics)",
+      "reason": "BONUS numerical — source answer is literally \"BONUS\" (NTA awarded marks to all). No key exists to restore."
+    },
+    "1ktjv4lb6": {
+      "paper": "JEE Main 2021 Online, 31 August Evening (Chemistry)",
+      "reason": "BONUS — source's own explanation: 'No option contains all species that show disproportionation reaction. So question is bonus.' (MnO₄⁻/Cr₂O₇²⁻/ClO₄⁻ are already in their highest oxidation states.) No key exists to restore."
+    },
+    "1l6dy94rt": {
+      "paper": "JEE Main 2022 Online, 25 July Morning (Physics)",
+      "reason": "BONUS — source's own explanation: no option is fully correct ((D) contradicts itself — pressure 'increases at constant pressure'); 'no answer correct (Bonus)'. No key exists to restore."
+    },
+    "1lsg6q118": {
+      "paper": "JEE Main 2024 Online, 30 January Evening (Physics)",
+      "reason": "BONUS — source's own explanation: for projectiles at 45° and 60° with the vertical thrown from a 400 m tower, the same range AND time of flight are impossible, so 'above options are incorrect'. No key exists to restore."
+    },
+    "1lsg4gw8t": {
+      "paper": "JEE Main 2024 Online, 30 January Evening (Mathematics)",
+      "reason": "BONUS — source's own explanation ends with 'Data Inconsistent': (2−p)+p = 2 forces ⁿ⁺¹C_r₊₁ = 2, which has no valid solution for four consecutive binomial coefficients. No key exists to restore."
+    }
+  }
+}

@@ -193,7 +193,7 @@ export const QuestionBankManager: React.FC = () => {
                 data-testid="install-all-banks"
               >
                 {installingAll ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Download className="w-3.5 h-3.5" />}
-                {installingAll ? 'Installing…' : pendingBanks.length === 0 ? 'All installed' : `Install all (${pendingBanks.reduce((n, b) => n + b.questionCount, 0)} questions)`}
+                {installingAll ? 'Installing…' : pendingBanks.length === 0 ? 'All installed' : `Install / update all (${pendingBanks.reduce((n, b) => n + b.questionCount, 0)} questions)`}
               </Button>
             </div>
           )}
@@ -212,7 +212,16 @@ export const QuestionBankManager: React.FC = () => {
           <ul className="space-y-2">
             {(banks || []).map((bank) => {
               const installedAll = bank.installed && bank.installed.tests === bank.tests.length && bank.installed.questions >= bank.questionCount;
-              const partly = bank.installed && !installedAll && bank.installed.tests > 0;
+              /** Every paper is already installed but the server carries MORE
+               *  questions than what is installed (e.g. the ExamGOAL bank
+               *  gained restored questions in a newer deploy) — this is an
+               *  in-place refresh, not a partial install. */
+              const updateAvailable =
+                bank.installed &&
+                bank.installed.tests === bank.tests.length &&
+                bank.installed.questions > 0 &&
+                bank.installed.questions < bank.questionCount;
+              const partly = bank.installed && !installedAll && !updateAvailable && bank.installed.tests > 0;
               const busy = installing === bank.id;
               const localBlocked = isLocalBlocked(bank);
               return (
@@ -227,6 +236,11 @@ export const QuestionBankManager: React.FC = () => {
                         {installedAll && (
                           <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-emerald-300">
                             <CheckCircle2 className="w-3 h-3" /> Installed
+                          </span>
+                        )}
+                        {updateAvailable && (
+                          <span className="text-[10px] font-semibold text-cyan-300">
+                            Update available — {bank.installed?.questions} → {bank.questionCount} questions
                           </span>
                         )}
                         {partly && (
@@ -266,7 +280,7 @@ export const QuestionBankManager: React.FC = () => {
                       className="shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-cyan-600 hover:bg-cyan-500 disabled:opacity-50 disabled:cursor-not-allowed text-white text-xs font-bold transition"
                     >
                       {busy ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Download className="w-3.5 h-3.5" />}
-                      {busy ? 'Installing…' : installedAll ? 'Reinstall / update' : 'Install'}
+                      {busy ? 'Installing…' : installedAll ? 'Reinstall / update' : updateAvailable ? 'Update' : 'Install'}
                     </Button>
                   </div>
                 </li>

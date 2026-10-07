@@ -57,6 +57,28 @@ function arg(name, fallback) {
 const SOURCE_DIR = arg('--source', '/tmp/examgoal/exam_goal_db');
 const OUT_DIR = path.resolve(REPO_ROOT, arg('--out', 'data/question-banks/jee-main-pyq-examgoal'));
 
+/* Key overrides ------------------------------------------------------------ *
+ * The ExamGOAL source drops 34 questions (multi-correct 'mcqm' rows, rows
+ * without an answer key). Most of them are real paper questions where NTA
+ * accepted more than one option or the final key is recoverable from official
+ * answer-key PDFs — leaving them out is why some shifts show 87–89 questions
+ * instead of the full 90 (73–74 instead of 75).
+ * `data/question-banks/sources/examgoal-key-overrides.json` carries one
+ * researched entry per restorable question (correctOptionIndex + note + tags,
+ * optionally a corrected questionText/explanation), plus the questions that
+ * must STAY skipped (NTA BONUS / inconsistent data) with the reason. */
+const OVERRIDES_FILE = path.resolve(
+  REPO_ROOT,
+  'data/question-banks/sources/examgoal-key-overrides.json'
+);
+let KEY_OVERRIDES = {};
+let DOCUMENTED_SKIPS = {};
+if (fs.existsSync(OVERRIDES_FILE)) {
+  const raw = JSON.parse(fs.readFileSync(OVERRIDES_FILE, 'utf8'));
+  KEY_OVERRIDES = raw.questions || {};
+  DOCUMENTED_SKIPS = raw.skipped || {};
+}
+
 const LICENCE =
   'Community dataset — HostServer001/jee_mains_pyqs_data_base (ExamGOAL-derived JEE Main PYQs, shared for personal/educational use; figures load from cdn.examgoal.net).';
 
@@ -261,32 +283,73 @@ const stats = {
   total: 0,
   converted: 0,
   skipped: { mcqm: 0, noAnswer: 0, badAnswer: 0, emptyText: 0 },
+  restoredFromOverrides: 0,
+  documentedSkips: [],
 };
+
+/** Remember WHY a dropped question is absent, when the overrides file
+ *  documents it (NTA bonus / inconsistent printed data) — lands in the
+ *  manifest so the gap is visible instead of silent. */
+function recordSkip(qid, q, kind) {
+  const doc = DOCUMENTED_SKIPS[qid];
+  if (doc) {
+    stats.documentedSkips.push({
+      question_id: qid,
+      year: q.year,
+      paper: q.paperTitle,
+      kind,
+      reason: doc.reason,
+    });
+  }
+}
 
 function convertQuestion(q, subject, chapterName, unitName) {
   stats.total += 1;
   const en = (q.question && q.question.en) || {};
   const type = String(q.type || 'mcq');
+  const qid = String(q.question_id || '').trim();
+  const override = KEY_OVERRIDES[qid] || null;
+  const forcedIdx =
+    override && Number.isInteger(override.correctOptionIndex)
+      ? override.correctOptionIndex
+      : null;
 
-  if (type === 'mcqm') {
+  if (type === 'mcqm' && forcedIdx === null) {
     stats.skipped.mcqm += 1;
+    recordSkip(qid, q, 'mcqm');
     return null;
   }
 
-  const questionText = htmlToText(en.content);
+  const questionText = override && override.questionText
+    ? String(override.questionText)
+    : htmlToText(en.content);
   if (!questionText || questionText.length < 4) {
     stats.skipped.emptyText += 1;
+    recordSkip(qid, q, 'emptyText');
     return null;
   }
 
   const tags = ['PYQ', 'Source: ExamGOAL community dataset (HostServer001/jee_mains_pyqs_data_base)'];
   if (unitName) tags.push(`Unit: ${unitName}`);
   if (q.isOutOfSyllabus) tags.push('Out of syllabus (current)');
-  if (q.isBonus) tags.push('Bonus question (marks to all)');
+  // An override means a researched key now EXISTS for this question, so the
+  // source's 'bonus' flag (handed down from the missing-key skip) is stale.
+  if (q.isBonus && !override) tags.push('Bonus question (marks to all)');
   if (q.paperTitle) tags.push(`Paper: ${q.paperTitle}`);
+  if (override) {
+    for (const t of override.tags || []) tags.push(t);
+    if (!tags.includes('Key restored vs source (see examgoal-key-overrides.json)')) {
+      tags.push('Key restored vs source (see examgoal-key-overrides.json)');
+    }
+  }
+
+  const explanation =
+    override && override.explanation
+      ? String(override.explanation)
+      : htmlToText(en.explanation) || 'Refer to the standard solution for this PYQ.';
 
   const base = {
-    id: `jee-eg-${String(q.question_id || '').trim()}`,
+    id: `jee-eg-${qid}`,
     subject,
     chapter: chapterName,
     topic: q.topicName || titleCaseSlug(q.topic) || chapterName,
@@ -294,15 +357,19 @@ function convertQuestion(q, subject, chapterName, unitName) {
     year: Number(q.year) || 0,
     shiftOrSet: q.paperTitle || undefined,
     questionText,
-    explanation: htmlToText(en.explanation) || 'Refer to the standard solution for this PYQ.',
+    explanation,
     difficulty: DIFFICULTY[String(q.difficulty || '').toLowerCase()] || 'Medium',
     tags,
   };
+  if (override && override.note) {
+    base.explanation = `**Note (School-Connect key fix):** ${override.note}\n\n${base.explanation}`;
+  }
 
   if (type === 'integer') {
     const parsed = parseNumericalAnswer(en.answer ?? q.answer);
     if (!parsed) {
       stats.skipped.badAnswer += 1;
+      recordSkip(qid, q, 'badAnswer');
       return null;
     }
     if (parsed.note) base.explanation = `${parsed.note}\n\n${base.explanation}`;
@@ -316,28 +383,27 @@ function convertQuestion(q, subject, chapterName, unitName) {
     };
   }
 
-  // mcq
+  // mcq (and an overridden 'mcqm' row, which becomes single-correct)
   const options = Array.isArray(en.options) ? en.options : [];
   const correct = Array.isArray(en.correct_options) ? en.correct_options : [];
-  if (options.length !== 4 || correct.length !== 1) {
+  const srcIdx = ['A', 'B', 'C', 'D'].indexOf(String(correct[0]).toUpperCase());
+  if (options.length !== 4 || (forcedIdx === null && (correct.length !== 1 || srcIdx < 0))) {
     stats.skipped.noAnswer += 1;
-    return null;
-  }
-  const idx = ['A', 'B', 'C', 'D'].indexOf(String(correct[0]).toUpperCase());
-  if (idx < 0) {
-    stats.skipped.noAnswer += 1;
+    recordSkip(qid, q, 'noAnswer');
     return null;
   }
   const optionTexts = options.map((o) => htmlToText(o && o.content));
   if (optionTexts.some((t) => !t)) {
     stats.skipped.emptyText += 1;
+    recordSkip(qid, q, 'emptyText');
     return null;
   }
+  if (forcedIdx !== null) stats.restoredFromOverrides += 1;
   return {
     ...base,
     questionType: 'single_correct',
     options: optionTexts,
-    correctOptionIndex: idx,
+    correctOptionIndex: forcedIdx !== null ? forcedIdx : srcIdx,
   };
 }
 
@@ -453,6 +519,17 @@ const manifest = {
     sourceQuestions: stats.total,
     converted: stats.converted,
     skipped: stats.skipped,
+  },
+  /* Key overrides applied to this build (see
+   * data/question-banks/sources/examgoal-key-overrides.json): questions the
+   * raw source dropped (multi-correct / no key) that were restored with a
+   * researched single-correct key, and the ones that must stay out because
+   * NTA itself dropped them (BONUS / inconsistent printed data). */
+  keyOverrides: {
+    file: 'data/question-banks/sources/examgoal-key-overrides.json',
+    restored: stats.restoredFromOverrides,
+    restoredQuestionIds: Object.keys(KEY_OVERRIDES),
+    stillMissingBonusQuestions: stats.documentedSkips,
   },
   banks: banks.map((b, i) => ({
     id: b.id,
