@@ -1,0 +1,111 @@
+[
+  {
+    "paper": "2013-05-18 | NEET-UG | Karnataka sitting",
+    "stemContains": "distinct microbial processes",
+    "keepCorrectOption": "d",
+    "keepOptionContains": "denitrification",
+    "reason": "Same Q filed under Ecosystem + Mineral Nutrition with reordered options ('denitrificatrion' typo in one copy). Both keys point to the same content (anammox + denitrification); keep the clean copy."
+  },
+  {
+    "paper": "2013-05-18 | NEET-UG | Karnataka sitting",
+    "chapter": "Plant Kingdom",
+    "stemContains": "wrongly matched",
+    "keepCorrectOption": "a",
+    "keepOptionContains": "Motile gametes",
+    "reason": "Identical copies except 'Motile' vs 'Morile' typo in a distractor. Keep the correct spelling."
+  },
+  {
+    "paper": "2015-05-03 | AIPMT | Original sitting | CANCELLED",
+    "chapter": "Cell Cycle and Cell Division",
+    "stemContains": "synapsis aligns homologous",
+    "reason": "Byte-identical duplicate rows (same options, same key). Keep one."
+  },
+  {
+    "paper": "2015-05-03 | AIPMT | Original sitting | CANCELLED",
+    "chapter": "Human Health and Diseases",
+    "stemContains": "entamoeba histolytica feeds upon",
+    "keepCorrectOption": "d",
+    "keepOptionContains": "erythrocytes",
+    "reason": "Identical copies except 'erythrocytes' vs 'crythocyles' typo in the keyed option. Keep the correct spelling."
+  },
+  {
+    "paper": "2015-05-03 | AIPMT | Original sitting | CANCELLED",
+    "chapter": "Solutions",
+    "stemContains": "boiling point of 0.2",
+    "keepCorrectOption": "c",
+    "keepOptionContains": "undergoing dissociation",
+    "reason": "Identical copies except 'undergoing' vs 'indergoing' typo in the keyed option. Keep the correct spelling."
+  },
+  {
+    "paper": "2015-07-25 | AIPMT | Re-test",
+    "chapter": "Cell the Unit of Life",
+    "stemContains": "Thylakoids",
+    "keepCorrectOption": "c",
+    "keepOptionContains": "(b) $$ \\to $$ (ii)",
+    "reason": "One copy has optionA == optionB (corrupted scrape). Keep the copy with 4 distinct options (official Q115, key C)."
+  },
+  {
+    "paper": "2016-07-24 | NEET-UG | Phase II",
+    "chapter": "Hydrocarbons",
+    "stemContains": "halide component for Friedel-Crafts",
+    "keepCorrectOption": "d",
+    "keepOptionContains": "Chloroethene",
+    "reason": "Copies differ only in distractor 'Chloroethene' (vinyl chloride, printed in the paper) vs 'Chloroethane'. Keep the paper-faithful copy."
+  },
+  {
+    "paper": "2020-09-13 | NEET-UG | Main",
+    "chapter": "Photosynthesis in Higher Plants",
+    "stemContains": "oxygenation activity of RuBisCo",
+    "keepCorrectOption": "a",
+    "keepOptionContains": "3-C compound and 1 molecule of 2-C",
+    "reason": "RuBP oxygenation yields one 3-C (3-PGA) + one 2-C (phosphoglycolate): option A is correct. The other copy's option set ('4-C and 2-C', key B) is a corrupted variant. Drop it."
+  },
+  {
+    "paper": "2020-09-13 | NEET-UG | Main",
+    "chapter": "Biomolecules",
+    "stemContains": "Sucrose on hydrolysis",
+    "keepCorrectOption": "b",
+    "keepOptionContains": "alpha $$-D-Fructose",
+    "reason": "One copy has optionD duplicated from optionB (corrupted). Keep the copy with 4 distinct options."
+  },
+  {
+    "paper": "2020-09-13 | NEET-UG | Main",
+    "chapter": "Hydrocarbons",
+    "stemContains": "on ozonolysis gives meth",
+    "keepCorrectOption": "b",
+    "keepStemContains": "methanal as one",
+    "reason": "Same Q with 'methanal' (formaldehyde, printed in the paper) vs 'methanol' typo in the stem. Identical figure options. Keep 'methanal'."
+  },
+  {
+    "paper": "2021-09-12 | NEET-UG | Main",
+    "chapter": "Chemical Bonding and Molecular Structure",
+    "stemContains": "planar and electron deficient",
+    "keepCorrectOption": "d",
+    "keepStemContains": "number of electrons around",
+    "reason": "Same Q with 'electrons' vs 'elements' typo in the stem. Identical options/key. Keep 'electrons'."
+  },
+  {
+    "paper": "2022-07-17 | NEET-UG | Main",
+    "chapter": "Electrochemistry",
+    "stemContains": "emf of the cell",
+    "keepOptionContains": "1.0385 V",
+    "fixCorrectOption": "c",
+    "fixText": [["10.5 V", "1.05 V"]],
+    "reason": "Two scrape variants of the Ni/Ag cell Q. Keep the sane option set; fix the '10.5 V' decimal-point typo to the textbook E-cell 1.05 V (10.5 V for Ni-Ag is physically absurd); E = 1.05 - (0.059/2)log(1000) = 0.9615 V, i.e. option C (official key), not A."
+  },
+  {
+    "paper": "2022-07-17 | NEET-UG | Main",
+    "chapter": "Biological Classification",
+    "stemContains": "which of the following is a correct statement?",
+    "keepCorrectOption": "a",
+    "keepOptionContains": "autotrophic organ",
+    "reason": "Same Q, both copies have a truncated optionA ('...are a group of autotrophic organ[isms]' vs '...are a group of'). Same key. Keep the less-damaged copy."
+  },
+  {
+    "fromPaper": "2015-07-25 | AIPMT | Re-test",
+    "chapter": "Waves",
+    "stemContains": "closed organ pipe of length 20 cm",
+    "move": { "toPaper": "2015-05-03 | AIPMT | Original sitting | CANCELLED", "toYear": 2015 },
+    "reason": "prj3/ExamSIDE mislabelled this Q as aipmt-2015 (retest). Ground truth: the official RE-AIPMT paper (Allen Code-A Q136-180) contains no organ-pipe Q; NEETLab tags it plain AIPMT2015 (May sitting). The cancelled paper is missing exactly 1 Physics Q; moving it lands both papers on exactly 180 with perfect 45/45/90 splits."
+  }
+]

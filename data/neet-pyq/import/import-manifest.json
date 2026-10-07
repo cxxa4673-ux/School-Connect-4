@@ -1,0 +1,365 @@
+{
+  "generatedAt": "2026-10-07T11:28:44.687Z",
+  "generator": "scripts/build-neet-pyq-admin-csv.mjs",
+  "sources": [
+    {
+      "repo": "vaibhav25bcs10507-pixel/prj3 (public/examgroups/medical/neet)",
+      "role": "primary, all years 2000–2025",
+      "converted": 6361
+    },
+    {
+      "repo": "skndash96/jeeneetards",
+      "role": "gap-fill (only questions missing from prj3)",
+      "converted": 18
+    },
+    {
+      "repo": "firnweh/prajna-slm",
+      "role": "verification only — 2024/2025 answer keys 100% match"
+    }
+  ],
+  "licence": "Community datasets — vaibhav25bcs10507-pixel/prj3 (primary) + skndash96/jeeneetards (gap-fill): NEET/AIPMT PYQs via examsnet.com / questions.examside.com, shared for personal/educational use; figures load from cdn.examgoal.net. Verify against official NTA keys before publishing.",
+  "format": "Admin BulkContentUpload Questions CSV (see data/neet-pyq/question-import-template.csv + type,tags extras)",
+  "totals": {
+    "papers": 35,
+    "sourceQuestions": 11573,
+    "exported": 6366
+  },
+  "skipped": {
+    "mcqm": 33,
+    "noAnswer": 0,
+    "badAnswer": 0,
+    "emptyText": 8,
+    "tooLong": 0,
+    "badSubject": 0,
+    "noChapter": 0
+  },
+  "rescuedSingleKey": 2,
+  "rescuedPositional": 0,
+  "duplicatesDropped": 5153,
+  "answerConflicts": [
+    {
+      "keptPaper": "2002 | AIPMT | Main",
+      "droppedPaper": "2002 | AIPMT | Main",
+      "keptAnswer": "b",
+      "droppedAnswer": "a",
+      "question": "In a p-n junction"
+    },
+    {
+      "keptPaper": "2007 | AIPMT | Main",
+      "droppedPaper": "2007 | AIPMT | Main",
+      "keptAnswer": "c",
+      "droppedAnswer": "d",
+      "question": "Which one of the following ions is the most stable in aqueous solution?\n\n(At. No. Ti = 22, V = 23, Cr = 24, Mn = 25)"
+    },
+    {
+      "keptPaper": "2010 | AIPMT | Mains",
+      "droppedPaper": "2010 | AIPMT | Mains",
+      "keptAnswer": "d",
+      "droppedAnswer": "c",
+      "question": "A monatomic gas at pressure P$_{1}$ and volume V$_{1}$ is compressed adiabatically to $${{1 \\over 8}^{th}}$$ of its orig"
+    },
+    {
+      "keptPaper": "2011 | AIPMT | Prelims",
+      "droppedPaper": "2011 | AIPMT | Prelims",
+      "keptAnswer": "b",
+      "droppedAnswer": "a",
+      "question": "In which one of the following the genus name, its two characters and its class/phylun are correctly matched?"
+    },
+    {
+      "keptPaper": "2012 | AIPMT | Mains",
+      "droppedPaper": "2012 | AIPMT | Mains",
+      "keptAnswer": "a",
+      "droppedAnswer": "b",
+      "question": "In the five kingdom classification, *Chlamydomonas* and *Chlorella* have been included in"
+    },
+    {
+      "keptPaper": "2015-07-25 | AIPMT | Re-test",
+      "droppedPaper": "2015-07-25 | AIPMT | Re-test",
+      "keptAnswer": "d",
+      "droppedAnswer": "a",
+      "question": "The heat of combination of carbon to CO$_{2}$ is $$-$$393.5 kJ/mol. The heat released upon formation of 35.2 g of CO$_{2"
+    },
+    {
+      "keptPaper": "2021-09-12 | NEET-UG | Main",
+      "droppedPaper": "2021-09-12 | NEET-UG | Main",
+      "keptAnswer": "d",
+      "droppedAnswer": "c",
+      "question": "For effective treatment of the disease, early diagnosis and understanding its pathophysiology is very important. Which o"
+    },
+    {
+      "keptPaper": "2021-09-12 | NEET-UG | Main",
+      "droppedPaper": "2021-09-12 | NEET-UG | Main",
+      "keptAnswer": "c",
+      "droppedAnswer": "b",
+      "question": "A ball of mass 0.15 kg is dropped from a height 10m, strikes the ground and rebounds to the same height. The magnitude o"
+    }
+  ],
+  "overridesApplied": [
+    {
+      "paper": "2002 | AIPMT | Main",
+      "correctOption": "a",
+      "reason": "Unbiased p-n junction in equilibrium: n-side (+ve donor ions) sits at HIGHER electrostatic potential than p-side (field points n->p, i.e. high->low). prj3 key (B) answers a forward-bias variant, not the printed question."
+    },
+    {
+      "paper": "2007 | AIPMT | Main",
+      "correctOption": "d",
+      "reason": "Cr3+ (d3, t2g3, very high CFSE, kinetically inert) is the textbook most-stable aqua ion; Mn3+ disproportionates in water. prj3's own explanation is self-contradictory (wrong electron count). Matches the official AIPMT 2007 key."
+    }
+  ],
+  "mergesApplied": [
+    {
+      "paper": "2013-05-18 | NEET-UG | Karnataka sitting",
+      "stem": "distinct microbial processes",
+      "dropped": 1,
+      "reason": "Same Q filed under Ecosystem + Mineral Nutrition with reordered options ('denitrificatrion' typo in one copy). Both keys point to the same content (anammox + denitrification); keep the clean copy."
+    },
+    {
+      "paper": "2013-05-18 | NEET-UG | Karnataka sitting",
+      "stem": "wrongly matched",
+      "dropped": 1,
+      "reason": "Identical copies except 'Motile' vs 'Morile' typo in a distractor. Keep the correct spelling."
+    },
+    {
+      "paper": "2015-05-03 | AIPMT | Original sitting | CANCELLED",
+      "stem": "synapsis aligns homologous",
+      "dropped": 1,
+      "reason": "Byte-identical duplicate rows (same options, same key). Keep one."
+    },
+    {
+      "paper": "2015-05-03 | AIPMT | Original sitting | CANCELLED",
+      "stem": "entamoeba histolytica feeds upon",
+      "dropped": 1,
+      "reason": "Identical copies except 'erythrocytes' vs 'crythocyles' typo in the keyed option. Keep the correct spelling."
+    },
+    {
+      "paper": "2015-05-03 | AIPMT | Original sitting | CANCELLED",
+      "stem": "boiling point of 0.2",
+      "dropped": 1,
+      "reason": "Identical copies except 'undergoing' vs 'indergoing' typo in the keyed option. Keep the correct spelling."
+    },
+    {
+      "paper": "2015-07-25 | AIPMT | Re-test",
+      "stem": "Thylakoids",
+      "dropped": 1,
+      "reason": "One copy has optionA == optionB (corrupted scrape). Keep the copy with 4 distinct options (official Q115, key C)."
+    },
+    {
+      "paper": "2016-07-24 | NEET-UG | Phase II",
+      "stem": "halide component for Friedel-Crafts",
+      "dropped": 1,
+      "reason": "Copies differ only in distractor 'Chloroethene' (vinyl chloride, printed in the paper) vs 'Chloroethane'. Keep the paper-faithful copy."
+    },
+    {
+      "paper": "2020-09-13 | NEET-UG | Main",
+      "stem": "oxygenation activity of RuBisCo",
+      "dropped": 1,
+      "reason": "RuBP oxygenation yields one 3-C (3-PGA) + one 2-C (phosphoglycolate): option A is correct. The other copy's option set ('4-C and 2-C', key B) is a corrupted variant. Drop it."
+    },
+    {
+      "paper": "2020-09-13 | NEET-UG | Main",
+      "stem": "Sucrose on hydrolysis",
+      "dropped": 1,
+      "reason": "One copy has optionD duplicated from optionB (corrupted). Keep the copy with 4 distinct options."
+    },
+    {
+      "paper": "2020-09-13 | NEET-UG | Main",
+      "stem": "on ozonolysis gives meth",
+      "dropped": 1,
+      "reason": "Same Q with 'methanal' (formaldehyde, printed in the paper) vs 'methanol' typo in the stem. Identical figure options. Keep 'methanal'."
+    },
+    {
+      "paper": "2021-09-12 | NEET-UG | Main",
+      "stem": "planar and electron deficient",
+      "dropped": 1,
+      "reason": "Same Q with 'electrons' vs 'elements' typo in the stem. Identical options/key. Keep 'electrons'."
+    },
+    {
+      "paper": "2022-07-17 | NEET-UG | Main",
+      "stem": "emf of the cell",
+      "dropped": 1,
+      "reason": "Two scrape variants of the Ni/Ag cell Q. Keep the sane option set; fix the '10.5 V' decimal-point typo to the textbook E-cell 1.05 V (10.5 V for Ni-Ag is physically absurd); E = 1.05 - (0.059/2)log(1000) = 0.9615 V, i.e. option C (official key), not A."
+    },
+    {
+      "paper": "2022-07-17 | NEET-UG | Main",
+      "stem": "which of the following is a correct statement?",
+      "dropped": 1,
+      "reason": "Same Q, both copies have a truncated optionA ('...are a group of autotrophic organ[isms]' vs '...are a group of'). Same key. Keep the less-damaged copy."
+    }
+  ],
+  "movesApplied": [
+    {
+      "stem": "closed organ pipe of length 20 cm",
+      "from": "2015-07-25 | AIPMT | Re-test",
+      "to": "2015-05-03 | AIPMT | Original sitting | CANCELLED",
+      "reason": "prj3/ExamSIDE mislabelled this Q as aipmt-2015 (retest). Ground truth: the official RE-AIPMT paper (Allen Code-A Q136-180) contains no organ-pipe Q; NEETLab tags it plain AIPMT2015 (May sitting). The cancelled paper is missing exactly 1 Physics Q; moving it lands both papers on exactly 180 with perfect 45/45/90 splits."
+    }
+  ],
+  "missingExplanationsFilled": 69,
+  "bySubject": {
+    "Biology": 3155,
+    "Chemistry": 1607,
+    "Physics": 1604
+  },
+  "byDifficulty": {
+    "Medium": 6003,
+    "Easy": 345,
+    "Hard": 18
+  },
+  "byYear": {
+    "2000": 184,
+    "2001": 188,
+    "2002": 189,
+    "2003": 192,
+    "2004": 177,
+    "2005": 191,
+    "2006": 192,
+    "2007": 174,
+    "2008": 187,
+    "2009": 197,
+    "2010": 310,
+    "2011": 316,
+    "2012": 318,
+    "2013": 359,
+    "2014": 180,
+    "2015": 360,
+    "2016": 358,
+    "2017": 177,
+    "2018": 179,
+    "2019": 179,
+    "2020": 180,
+    "2021": 200,
+    "2022": 400,
+    "2023": 400,
+    "2024": 400,
+    "2025": 179
+  },
+  "byPaper": {
+    "2000 | AIPMT | Main": 184,
+    "2001 | AIPMT | Main": 188,
+    "2002 | AIPMT | Main": 189,
+    "2003 | AIPMT | Main": 192,
+    "2004 | AIPMT | Main": 177,
+    "2005 | AIPMT | Main": 191,
+    "2006 | AIPMT | Main": 192,
+    "2007 | AIPMT | Main": 174,
+    "2008 | AIPMT | Main": 187,
+    "2009 | AIPMT | Main": 197,
+    "2010 | AIPMT | Mains": 112,
+    "2010 | AIPMT | Prelims": 198,
+    "2011 | AIPMT | Mains": 118,
+    "2011 | AIPMT | Prelims": 198,
+    "2012 | AIPMT | Mains": 118,
+    "2012 | AIPMT | Prelims": 200,
+    "2013-05-05 | NEET-UG | Main": 179,
+    "2013-05-18 | NEET-UG | Karnataka sitting": 180,
+    "2014-05-04 | AIPMT | Main": 180,
+    "2015-05-03 | AIPMT | Original sitting | CANCELLED": 180,
+    "2015-07-25 | AIPMT | Re-test": 180,
+    "2016-05-01 | NEET-UG | Phase I (AIPMT)": 178,
+    "2016-07-24 | NEET-UG | Phase II": 180,
+    "2017-05-07 | NEET-UG | Main": 177,
+    "2018-05-06 | NEET-UG | Main": 179,
+    "2019-05-05 | NEET-UG | Main": 179,
+    "2020-09-13 | NEET-UG | Main": 180,
+    "2021-09-12 | NEET-UG | Main": 200,
+    "2022-07-17 | NEET-UG | Main": 200,
+    "2022-09-04 | NEET-UG | Re-test": 200,
+    "2023-05-07 | NEET-UG | Main": 200,
+    "2023-06-06 | NEET-UG | Manipur sitting": 200,
+    "2024-05-05 | NEET-UG | Main": 200,
+    "2024-06-23 | NEET-UG | Re-test": 200,
+    "2025-05-04 | NEET-UG | Main": 179
+  },
+  "files": [
+    {
+      "file": "neet-pyq-2000-2008.csv",
+      "bytes": 1168102,
+      "questions": 1674,
+      "years": [
+        2000,
+        2008
+      ],
+      "papers": [
+        "2000 | AIPMT | Main",
+        "2001 | AIPMT | Main",
+        "2002 | AIPMT | Main",
+        "2003 | AIPMT | Main",
+        "2004 | AIPMT | Main",
+        "2005 | AIPMT | Main",
+        "2006 | AIPMT | Main",
+        "2007 | AIPMT | Main",
+        "2008 | AIPMT | Main"
+      ]
+    },
+    {
+      "file": "neet-pyq-2009-2013.csv",
+      "bytes": 1132322,
+      "questions": 1500,
+      "years": [
+        2009,
+        2013
+      ],
+      "papers": [
+        "2009 | AIPMT | Main",
+        "2010 | AIPMT | Mains",
+        "2010 | AIPMT | Prelims",
+        "2011 | AIPMT | Mains",
+        "2011 | AIPMT | Prelims",
+        "2012 | AIPMT | Mains",
+        "2012 | AIPMT | Prelims",
+        "2013-05-05 | NEET-UG | Main",
+        "2013-05-18 | NEET-UG | Karnataka sitting"
+      ]
+    },
+    {
+      "file": "neet-pyq-2014-2020.csv",
+      "bytes": 1176540,
+      "questions": 1613,
+      "years": [
+        2014,
+        2020
+      ],
+      "papers": [
+        "2014-05-04 | AIPMT | Main",
+        "2015-05-03 | AIPMT | Original sitting | CANCELLED",
+        "2015-07-25 | AIPMT | Re-test",
+        "2016-05-01 | NEET-UG | Phase I (AIPMT)",
+        "2016-07-24 | NEET-UG | Phase II",
+        "2017-05-07 | NEET-UG | Main",
+        "2018-05-06 | NEET-UG | Main",
+        "2019-05-05 | NEET-UG | Main",
+        "2020-09-13 | NEET-UG | Main"
+      ]
+    },
+    {
+      "file": "neet-pyq-2021-2023.csv",
+      "bytes": 931870,
+      "questions": 1000,
+      "years": [
+        2021,
+        2023
+      ],
+      "papers": [
+        "2021-09-12 | NEET-UG | Main",
+        "2022-07-17 | NEET-UG | Main",
+        "2022-09-04 | NEET-UG | Re-test",
+        "2023-05-07 | NEET-UG | Main",
+        "2023-06-06 | NEET-UG | Manipur sitting"
+      ]
+    },
+    {
+      "file": "neet-pyq-2024-2025.csv",
+      "bytes": 833107,
+      "questions": 579,
+      "years": [
+        2024,
+        2025
+      ],
+      "papers": [
+        "2024-05-05 | NEET-UG | Main",
+        "2024-06-23 | NEET-UG | Re-test",
+        "2025-05-04 | NEET-UG | Main"
+      ]
+    }
+  ]
+}
