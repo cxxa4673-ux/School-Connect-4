@@ -335,5 +335,11 @@
     "stemContains": "photo-electromotive",
     "drop": true,
     "reason": "Not in printed AIPMT-2005 paper (paper's Semiconductor Qs are Q2/Q35/Q38/Q45; belongs to another year)."
+  },
+  {
+    "paper": "2006 | AIPMT | Main",
+    "stemContains": "Two vibrating tuning forks produce waves given by",
+    "drop": true,
+    "reason": "Not in printed AIPMT-2006 paper (2006's beats Q is Q35 with wavelengths 5.0/5.5 m; this tuning-fork stem belongs to AIPMT-2005 Q13)."
   }
 ]
