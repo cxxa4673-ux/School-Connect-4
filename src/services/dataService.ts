@@ -821,17 +821,21 @@ export function getTablesWithoutUpsert(): string[] {
 }
 
 /**
- * Largest batch the row-by-row path will write.
+ * Largest batch the row-by-row path will write, and how many of those requests
+ * may be in flight at once.
  *
  * One statement per row is exactly right for `profiles` (always a single own
- * row) and fine for a small question bank, but AppContext re-pushes the WHOLE
- * collection on every change — a deployment with 800 questions would fire 800
- * PATCHes per edit. Trading a visible "cannot sync this" for an invisible
- * request storm is a bad trade, so past this size the write is refused with an
- * explanation instead. The rows stay in localStorage and the next change (or the
- * banner's Retry) tries again.
+ * row). For `tests`/`questions` AppContext re-pushes the WHOLE collection on
+ * every change, so this used to be capped at 50 rows and anything larger was
+ * REFUSED — which meant a deployment with 83 tests or a real question bank
+ * could never sync anything at all, forever ("83 rows would each need their own
+ * request"). Changed-row tracking (see changedRowsOnly) now keeps the usual
+ * batch tiny, so the cap only has to protect against a genuine first-time bulk
+ * write: allow it, run it a few requests at a time so the browser is not
+ * flooded, and only refuse something truly pathological.
  */
-const ROW_BY_ROW_MAX_ROWS = 50;
+const ROW_BY_ROW_MAX_ROWS = 500;
+const ROW_BY_ROW_CONCURRENCY = 6;
 
 /**
  * Write one row without `ON CONFLICT`: UPDATE it, and INSERT it when nothing
@@ -924,21 +928,52 @@ async function writeRowsWithoutUpsert(
   }
 
   const failed: { id: string; error: string }[] = [];
-  for (const row of payload) {
-    const outcome = await writeRowWithoutUpsert(table, row, supabase, keyColumn);
-    if (outcome.ok) continue;
+  let fatal: string | null = null;
+  // The first row is written ALONE as a probe. A GRANT or unknown-column
+  // rejection hits every row identically, so discovering it on row 1 costs one
+  // request instead of a parallel burst of doomed ones.
+  let cursor = 1;
+
+  const classify = (row: Record<string, unknown>, outcome: { error: string; grant: boolean }) => {
     if (outcome.grant) {
-      // Whole-table problem: report it, let the caller decide, do not keep going.
-      return { ok: false, error: outcome.error, rowLevel: false };
+      fatal = outcome.error;
+      return;
     }
     const missing = parseMissingColumn(outcome.error);
     if (missing !== null && payload.some((r) => Object.prototype.hasOwnProperty.call(r, missing))) {
       // Schema is behind the client — the retry loop drops the column and
       // re-sends the whole batch.
-      return { ok: false, error: outcome.error, rowLevel: false };
+      fatal = outcome.error;
+      return;
     }
     failed.push({ id: String(row[keyColumn] ?? ''), error: outcome.error });
-  }
+  };
+
+  const probe = await writeRowWithoutUpsert(table, payload[0], supabase, keyColumn);
+  if (!probe.ok) classify(payload[0], probe);
+  if (fatal !== null) return { ok: false, error: fatal, rowLevel: false };
+
+  const worker = async (): Promise<void> => {
+    for (;;) {
+      if (fatal !== null) return;
+      const index = cursor++;
+      if (index >= payload.length) return;
+      const row = payload[index];
+      const outcome = await writeRowWithoutUpsert(table, row, supabase, keyColumn);
+      if (outcome.ok) continue;
+      classify(row, outcome);
+      if (fatal !== null) return;
+    }
+  };
+
+  await Promise.all(
+    Array.from(
+      { length: Math.max(0, Math.min(ROW_BY_ROW_CONCURRENCY, payload.length - 1)) },
+      () => worker()
+    )
+  );
+
+  if (fatal !== null) return { ok: false, error: fatal, rowLevel: false };
   if (failed.length === 0) return { ok: true };
   return { ok: false, error: failed[0].error, rowLevel: false, failed };
 }
@@ -993,6 +1028,17 @@ function markRowsSynced(collection: CollectionKey, rows: Record<string, unknown>
     // Cheap guard against unbounded growth on a huge bank.
     if (store.size > 50_000) store.clear();
   }
+}
+
+/**
+ * Forget a row's remembered server copy.
+ *
+ * Deletes MUST do this: otherwise re-creating the same id with the same content
+ * (undo, re-import of the same paper) looked "unchanged" and was never written
+ * back, so the row stayed deleted on the server while the UI showed it.
+ */
+function forgetSyncedRow(collection: CollectionKey, rowId: string): void {
+  syncedSignatures.get(collection)?.delete(rowId);
 }
 
 /** Test/diagnostic hook — forget what is believed to be on the server. */
@@ -1475,6 +1521,11 @@ function clearCollectionError(table: string): void {
 /** Clear ALL tracked collection errors (used by the retry button). */
 export function clearAllCollectionErrors(): void {
   collectionErrors.clear();
+  truncatedCollections.clear();
+  // The retry button must mean "send everything again": a row that the server
+  // never actually stored (a write the user is retrying) must not be skipped
+  // because an earlier attempt optimistically remembered it.
+  syncedSignatures.clear();
 }
 
 const FETCH_PAGE_SIZE = 1000;
@@ -1704,6 +1755,7 @@ export async function deleteRow(collection: CollectionKey, rowId: string): Promi
   if (!supabase) return;
 
   const table = TABLE_MAP[collection];
+  forgetSyncedRow(collection, rowId);
   try {
     await supabase.from(table).delete().eq(rowKeyColumn(collection), rowId);
   } catch (err) {
@@ -1729,6 +1781,7 @@ export async function deleteRowResult(
   const supabase = getSupabase();
   if (!supabase) return { ok: true, skipped: true };
   const table = TABLE_MAP[collection];
+  forgetSyncedRow(collection, rowId);
   try {
     const { error } = await supabase.from(table).delete().eq(rowKeyColumn(collection), rowId);
     if (error) return { ok: false, error: error.message };
@@ -1759,6 +1812,9 @@ export async function deleteOwnedRows(
   if (!supabase) return;
 
   const table = TABLE_MAP[collection];
+  // Which rows these were is not known here — drop the whole collection's
+  // memory so nothing can be mistaken for "already on the server".
+  syncedSignatures.delete(collection);
   try {
     const { error } = await supabase.from(table).delete().eq(ownerColumn, userId);
     if (error) {
@@ -1777,6 +1833,7 @@ export async function softDeleteRow(collection: CollectionKey, rowId: string): P
 
   const table = TABLE_MAP[collection];
   if (!SOFT_DELETE_TABLES.has(table)) return;
+  forgetSyncedRow(collection, rowId);
 
   try {
     await supabase

@@ -257,10 +257,15 @@ describe('questions writes without ON CONFLICT', () => {
     expect(mock.calls[0].payload).toMatchObject({ correct_option_index: 2 });
   });
 
-  it('refuses a whole question bank instead of firing one request per row', async () => {
-    // AppContext re-pushes the ENTIRE bank on every change. Row-by-row that
-    // would be 120 PATCHes per keystroke — so nothing is sent and the failure is
-    // reported honestly (the rows stay in localStorage and retry later).
+  it('writes a whole question bank row-by-row instead of refusing it', async () => {
+    // AppContext re-pushes the ENTIRE bank on every change. This used to be
+    // capped at 50 rows and anything larger was REFUSED — so a real bank (and
+    // the 83-test collection that produced "83 rows would each need their own
+    // request") could never sync at all. Changed-row tracking keeps the normal
+    // batch tiny; a genuine first-time bulk write is now allowed through, a few
+    // requests at a time.
+    mock.respond = (call: Call) => (call.op === 'update' ? { error: null, count: 1 } : { error: null });
+
     const bank = Array.from({ length: 120 }, (_, i) => ({
       id: `q${i}`,
       testId: 't1',
@@ -269,8 +274,22 @@ describe('questions writes without ON CONFLICT', () => {
 
     const result = await upsertCollectionResult('questions', bank);
 
+    expect(result.ok).toBe(true);
+    expect(mock.calls).toHaveLength(120);
+    expect(new Set(mock.calls.map((c) => c.filter?.value)).size).toBe(120);
+  });
+
+  it('still refuses a pathological batch rather than firing thousands of requests', async () => {
+    const bank = Array.from({ length: 900 }, (_, i) => ({
+      id: `q${i}`,
+      testId: 't1',
+      questionText: `Question ${i}`,
+    }));
+
+    const result = await upsertCollectionResult('questions', bank);
+
     expect(result.ok).toBe(false);
-    expect(result.error).toMatch(/120 rows/);
+    expect(result.error).toMatch(/900 rows/);
     expect(mock.calls).toHaveLength(0);
   });
 });

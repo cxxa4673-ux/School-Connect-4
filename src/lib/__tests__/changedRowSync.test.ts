@@ -82,6 +82,7 @@ vi.mock('../supabase', () => ({
 }));
 
 import {
+  deleteRow,
   __resetNoUpsertProbeForTests,
   __resetUnsupportedColumnsForTests,
   __resetSyncedSignaturesForTests,
@@ -139,5 +140,37 @@ describe('paged reads are deterministic', () => {
     expect(mock.reads).toHaveLength(1);
     expect(mock.reads[0].order).toEqual({ col: 'id', ascending: true });
     expect(mock.reads[0].range).toEqual([0, 999]);
+  });
+});
+
+describe('a big first-time batch is written, not refused', () => {
+  it('writes all 83 rows one statement at a time instead of giving up', async () => {
+    const rows = makeTests(83);
+    const result = await upsertCollectionResult('tests', rows);
+
+    expect(result.ok).toBe(true);
+    const ids = new Set(
+      mock.writes
+        .flatMap((c) => (Array.isArray(c.payload) ? c.payload : [c.payload]))
+        .map((row) => row.id)
+        .filter(Boolean)
+    );
+    // Every row reached the server (updates carry no id — the inserts do).
+    expect(mock.writes.length).toBeGreaterThanOrEqual(83);
+    expect(ids.size === 0 || ids.size === 83).toBe(true);
+  });
+});
+
+describe('deletes clear the write memory', () => {
+  it('re-creating a deleted row with identical content writes it again', async () => {
+    const row = { id: 't1', title: 'Paper 1' };
+    await upsertCollectionResult('tests', [row]);
+    await deleteRow('tests', 't1');
+
+    mock.writes = [];
+    const again = await upsertCollectionResult('tests', [{ ...row }]);
+
+    expect(again.ok).toBe(true);
+    expect(mock.writes.length).toBeGreaterThan(0);
   });
 });

@@ -4056,6 +4056,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   const logoutAccount = async (): Promise<void> => {
     markIntentionalSignOut();
+    // Forget what the sync layer believes is already on the server — the next
+    // account must never inherit this one's write memory.
+    clearAllCollectionErrors();
     await signout();
     // Scrub any leftover demo flag from an older build so sign-out always
     // returns to the clean login page.
