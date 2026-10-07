@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-10-07T14:52:26.700Z",
+  "generatedAt": "2026-10-07T14:53:49.216Z",
   "generator": "scripts/build-neet-pyq-admin-csv.mjs",
   "sources": [
     {
@@ -22,7 +22,7 @@
   "totals": {
     "papers": 35,
     "sourceQuestions": 11573,
-    "exported": 6495
+    "exported": 6497
   },
   "skipped": {
     "mcqm": 3,
@@ -36,7 +36,7 @@
   "rescuedSingleKey": 2,
   "rescuedPositional": 0,
   "rescuedMulti": 30,
-  "manualAdded": 140,
+  "manualAdded": 143,
   "duplicatesDropped": 5165,
   "answerConflicts": [
     {
@@ -458,17 +458,23 @@
       "from": "2002 | AIPMT | Main",
       "to": "(dropped: not in printed paper)",
       "reason": "Not in printed AIPMT-2002 paper (no dwarfness-GA Q; belongs to another year)."
+    },
+    {
+      "stem": "Uricotelic mode of excreting nitrogenous wastes is found in",
+      "from": "2011 | AIPMT | Mains",
+      "to": "(dropped: not in printed paper)",
+      "reason": "Not in printed AIPMT-2011 Mains paper (paper's only 'uricotelic' is Q60's option C about the frog; belongs to another year)."
     }
   ],
   "missingExplanationsFilled": 69,
   "bySubject": {
-    "Biology": 3243,
+    "Biology": 3245,
     "Chemistry": 1627,
     "Physics": 1625
   },
   "byDifficulty": {
-    "Medium": 6035,
-    "Easy": 442,
+    "Medium": 6036,
+    "Easy": 443,
     "Hard": 18
   },
   "byYear": {
@@ -483,7 +489,7 @@
     "2008": 200,
     "2009": 200,
     "2010": 320,
-    "2011": 318,
+    "2011": 320,
     "2012": 320,
     "2013": 360,
     "2014": 180,
@@ -512,7 +518,7 @@
     "2009 | AIPMT | Main": 200,
     "2010 | AIPMT | Mains": 120,
     "2010 | AIPMT | Prelims": 200,
-    "2011 | AIPMT | Mains": 118,
+    "2011 | AIPMT | Mains": 120,
     "2011 | AIPMT | Prelims": 200,
     "2012 | AIPMT | Mains": 120,
     "2012 | AIPMT | Prelims": 200,
@@ -559,8 +565,8 @@
     },
     {
       "file": "neet-pyq-2009-2013.csv",
-      "bytes": 1144916,
-      "questions": 1518,
+      "bytes": 1146525,
+      "questions": 1520,
       "years": [
         2009,
         2013

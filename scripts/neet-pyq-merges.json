@@ -410,5 +410,11 @@
     "stemContains": "Dwarfness can be controlled by treating the plant with",
     "drop": true,
     "reason": "Not in printed AIPMT-2002 paper (no dwarfness-GA Q; belongs to another year)."
+  },
+  {
+    "paper": "2011 | AIPMT | Mains",
+    "stemContains": "Uricotelic mode of excreting nitrogenous wastes is found in",
+    "drop": true,
+    "reason": "Not in printed AIPMT-2011 Mains paper (paper's only 'uricotelic' is Q60's option C about the frog; belongs to another year)."
   }
 ]

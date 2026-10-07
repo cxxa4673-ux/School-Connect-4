@@ -1979,5 +1979,47 @@
     "optionD": "The 9th and 10th pairs of ribs are called the floating ribs",
     "correctOption": "b",
     "explanation": "Skull bones (parietal–temporal) meet at fibrous (suture) joints. Glenoid cavity takes the humerus (not femur); first vertebra is the atlas (axis is second); floating ribs are the 11th and 12th pairs. (AIPMT 2010 Mains Q111, official key 2)"
+  },
+  {
+    "paper": "2011 | AIPMT | Mains",
+    "subject": "Biology",
+    "chapter": "Human Health and Diseases",
+    "unit": "Zoology",
+    "difficulty": "Medium",
+    "questionText": "Select the correct statement with respect to diseases and immunisation : (1) If due to some reason B- and T-lymphocytes are damaged, the body will not produce antibodies against a pathogen (2) Injection of dead/inactivated pathogens causes passive immunity (3) Certain protozoans have been used to mass produce hepatitis B vaccine (4) Injection of snake antivenom against snake bite is an example of active immunisation",
+    "optionA": "1",
+    "optionB": "2",
+    "optionC": "3",
+    "optionD": "4",
+    "correctOption": "a",
+    "explanation": "Only (1) is correct: without B/T lymphocytes no antibodies form. Killed-pathogen injection gives ACTIVE immunity; hepatitis-B vaccine is yeast-produced; antivenom is PASSIVE immunisation. (AIPMT 2011 Mains Q74, official key 1)"
+  },
+  {
+    "paper": "2011 | AIPMT | Mains",
+    "subject": "Biology",
+    "chapter": "Molecular Basis of Inheritance",
+    "unit": "Zoology",
+    "difficulty": "Easy",
+    "questionText": "In history of biology, human genome project led to the development of :",
+    "optionA": "Biotechnology",
+    "optionB": "Biomonitoring",
+    "optionC": "Bioinformatics",
+    "optionD": "Biosystematics",
+    "correctOption": "c",
+    "explanation": "Managing and analysing the vast HGP sequence data led to the development of bioinformatics. (AIPMT 2011 Mains Q76, official key 3)"
+  },
+  {
+    "paper": "2011 | AIPMT | Mains",
+    "subject": "Biology",
+    "chapter": "Locomotion and Movement",
+    "unit": "Zoology",
+    "difficulty": "Medium",
+    "questionText": "Three of the following pairs of the human skeletal parts are correctly matched with their respective inclusive skeletal category and one pair is not matched. Identify the non-matching pair : (1) Sternum and Ribs – Axial skeleton (2) Clavicle and Glenoid Cavity – Pelvic girdle (3) Humerus and ulna – Appendicular skeleton (4) Malleus and stapes – Ear ossicles",
+    "optionA": "1",
+    "optionB": "2",
+    "optionC": "3",
+    "optionD": "4",
+    "correctOption": "b",
+    "explanation": "Pair (2) is wrong: the glenoid cavity belongs to the pectoral (shoulder) girdle, not the pelvic girdle. Sternum/ribs are axial, humerus/ulna appendicular, malleus/stapes ear ossicles. (AIPMT 2011 Mains Q86, official key 2)"
   }
 ]
