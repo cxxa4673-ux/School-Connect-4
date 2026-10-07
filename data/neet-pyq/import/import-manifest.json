@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-10-07T14:45:46.213Z",
+  "generatedAt": "2026-10-07T14:48:07.051Z",
   "generator": "scripts/build-neet-pyq-admin-csv.mjs",
   "sources": [
     {
@@ -22,7 +22,7 @@
   "totals": {
     "papers": 35,
     "sourceQuestions": 11573,
-    "exported": 6464
+    "exported": 6476
   },
   "skipped": {
     "mcqm": 3,
@@ -36,7 +36,7 @@
   "rescuedSingleKey": 2,
   "rescuedPositional": 0,
   "rescuedMulti": 30,
-  "manualAdded": 104,
+  "manualAdded": 119,
   "duplicatesDropped": 5165,
   "answerConflicts": [
     {
@@ -428,22 +428,40 @@
       "from": "2000 | AIPMT | Main",
       "to": "(dropped: not in printed paper)",
       "reason": "Not in printed AIPMT-2000 Biology paper (no Mg Q; belongs to another year)."
+    },
+    {
+      "stem": "The value of quality factor is",
+      "from": "2001 | AIPMT | Main",
+      "to": "(dropped: not in printed paper)",
+      "reason": "Not in printed AIPMT-2001 paper (no Q-factor Q; belongs to AIPMT-2000 Q25)."
+    },
+    {
+      "stem": "dissociation constants of a dibasic acid",
+      "from": "2001 | AIPMT | Main",
+      "to": "(dropped: not in printed paper)",
+      "reason": "Not in printed AIPMT-2001 paper (no dibasic Ka Q; belongs to AIPMT-2000 Q68)."
+    },
+    {
+      "stem": "expressing right appropriate pairing",
+      "from": "2001 | AIPMT | Main",
+      "to": "2000 | AIPMT | Main",
+      "reason": "Year misattribution in scrape: printed AIPMT-2001 Q111 is 'centre of origin of plant', NOT this family-pairing Q; it is AIPMT-2000 Q111 (Career-Point paper, key 2 = row key b). Move to 2000."
     }
   ],
   "missingExplanationsFilled": 69,
   "bySubject": {
-    "Biology": 3218,
-    "Chemistry": 1625,
-    "Physics": 1621
+    "Biology": 3230,
+    "Chemistry": 1624,
+    "Physics": 1622
   },
   "byDifficulty": {
-    "Medium": 6026,
-    "Easy": 420,
+    "Medium": 6029,
+    "Easy": 429,
     "Hard": 18
   },
   "byYear": {
     "2000": 200,
-    "2001": 188,
+    "2001": 200,
     "2002": 189,
     "2003": 200,
     "2004": 177,
@@ -471,7 +489,7 @@
   },
   "byPaper": {
     "2000 | AIPMT | Main": 200,
-    "2001 | AIPMT | Main": 188,
+    "2001 | AIPMT | Main": 200,
     "2002 | AIPMT | Main": 189,
     "2003 | AIPMT | Main": 200,
     "2004 | AIPMT | Main": 177,
@@ -509,8 +527,8 @@
   "files": [
     {
       "file": "neet-pyq-2000-2008.csv",
-      "bytes": 1212533,
-      "questions": 1754,
+      "bytes": 1218755,
+      "questions": 1766,
       "years": [
         2000,
         2008

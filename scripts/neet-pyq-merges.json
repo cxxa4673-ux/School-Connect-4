@@ -377,5 +377,26 @@
     "stemContains": "Mg is a component of",
     "drop": true,
     "reason": "Not in printed AIPMT-2000 Biology paper (no Mg Q; belongs to another year)."
+  },
+  {
+    "paper": "2001 | AIPMT | Main",
+    "stemContains": "The value of quality factor is",
+    "drop": true,
+    "reason": "Not in printed AIPMT-2001 paper (no Q-factor Q; belongs to AIPMT-2000 Q25)."
+  },
+  {
+    "paper": "2001 | AIPMT | Main",
+    "stemContains": "dissociation constants of a dibasic acid",
+    "drop": true,
+    "reason": "Not in printed AIPMT-2001 paper (no dibasic Ka Q; belongs to AIPMT-2000 Q68)."
+  },
+  {
+    "paper": "2001 | AIPMT | Main",
+    "stemContains": "expressing right appropriate pairing",
+    "move": {
+      "toPaper": "2000 | AIPMT | Main",
+      "toYear": 2000
+    },
+    "reason": "Year misattribution in scrape: printed AIPMT-2001 Q111 is 'centre of origin of plant', NOT this family-pairing Q; it is AIPMT-2000 Q111 (Career-Point paper, key 2 = row key b). Move to 2000."
   }
 ]
