@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-10-07T14:50:56.848Z",
+  "generatedAt": "2026-10-07T14:52:26.700Z",
   "generator": "scripts/build-neet-pyq-admin-csv.mjs",
   "sources": [
     {
@@ -22,7 +22,7 @@
   "totals": {
     "papers": 35,
     "sourceQuestions": 11573,
-    "exported": 6487
+    "exported": 6495
   },
   "skipped": {
     "mcqm": 3,
@@ -36,7 +36,7 @@
   "rescuedSingleKey": 2,
   "rescuedPositional": 0,
   "rescuedMulti": 30,
-  "manualAdded": 132,
+  "manualAdded": 140,
   "duplicatesDropped": 5165,
   "answerConflicts": [
     {
@@ -462,13 +462,13 @@
   ],
   "missingExplanationsFilled": 69,
   "bySubject": {
-    "Biology": 3238,
-    "Chemistry": 1625,
-    "Physics": 1624
+    "Biology": 3243,
+    "Chemistry": 1627,
+    "Physics": 1625
   },
   "byDifficulty": {
-    "Medium": 6030,
-    "Easy": 439,
+    "Medium": 6035,
+    "Easy": 442,
     "Hard": 18
   },
   "byYear": {
@@ -482,7 +482,7 @@
     "2007": 200,
     "2008": 200,
     "2009": 200,
-    "2010": 312,
+    "2010": 320,
     "2011": 318,
     "2012": 320,
     "2013": 360,
@@ -510,7 +510,7 @@
     "2007 | AIPMT | Main": 200,
     "2008 | AIPMT | Main": 200,
     "2009 | AIPMT | Main": 200,
-    "2010 | AIPMT | Mains": 112,
+    "2010 | AIPMT | Mains": 120,
     "2010 | AIPMT | Prelims": 200,
     "2011 | AIPMT | Mains": 118,
     "2011 | AIPMT | Prelims": 200,
@@ -559,8 +559,8 @@
     },
     {
       "file": "neet-pyq-2009-2013.csv",
-      "bytes": 1139448,
-      "questions": 1510,
+      "bytes": 1144916,
+      "questions": 1518,
       "years": [
         2009,
         2013
