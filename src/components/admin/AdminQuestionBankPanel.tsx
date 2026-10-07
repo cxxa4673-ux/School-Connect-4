@@ -42,6 +42,7 @@ import { useQuestionFilters } from './questionFilters';
 import { Pager } from '../ui/Pager';
 import { usePagedList } from '../../lib/usePagedList';
 import { datedNeetPyqError } from '../../lib/neetPyqQuestionFormat';
+import { QUESTION_BANK_CHANGED_EVENT } from '../../services/questionBankService';
 import {
   QUESTION_DIFFICULTIES,
   mergeExamChoices,
@@ -255,6 +256,19 @@ export const AdminQuestionBankPanel: React.FC = () => {
     load();
     reloadFacets();
   }, [load, reloadFacets]);
+
+  /**
+   * The "Question banks" installer sits on this same screen. Installing a bank
+   * changes what the Exam filter can find (a shipped exam sitting at 0 gains
+   * thousands of rows), so re-read both the list and the taxonomy the moment an
+   * install finishes — the admin should not have to guess that a manual refresh
+   * is what makes the new questions appear.
+   */
+  React.useEffect(() => {
+    const onBankChanged = () => refresh();
+    window.addEventListener(QUESTION_BANK_CHANGED_EVENT, onBankChanged);
+    return () => window.removeEventListener(QUESTION_BANK_CHANGED_EVENT, onBankChanged);
+  }, [refresh]);
 
   const purgePhrase = purgeScope === 'all' ? 'PURGE ALL' : 'PURGE';
   const purgeArmed = purgeTyped.trim().toUpperCase() === purgePhrase;

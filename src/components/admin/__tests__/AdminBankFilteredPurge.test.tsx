@@ -18,8 +18,9 @@
  *      says which set it will destroy, and re-arms (typed phrase cleared) if the
  *      filters move under an open panel.
  */
-import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { QUESTION_BANK_CHANGED_EVENT } from '../../../services/questionBankService';
 
 const listPlatformQuestions = vi.fn();
 const fetchQuestionFacets = vi.fn();
@@ -104,6 +105,19 @@ describe('Exam filter ↔ Question banks panel', () => {
 
     await waitFor(() => expect(optionTexts(exam)).toContain('WBJEE (0)'));
     expect(optionTexts(exam)).toEqual(['Sab exams', 'JEE Main (40)', 'NEET UG (12)', 'WBJEE (0)']);
+  });
+
+  it('re-reads the bank when the installer above it finishes a bank', async () => {
+    render(<AdminQuestionBankPanel />);
+    await waitFor(() => expect(fetchQuestionFacets).toHaveBeenCalled());
+
+    listPlatformQuestions.mockClear();
+    fetchQuestionFacets.mockClear();
+    act(() => { window.dispatchEvent(new Event(QUESTION_BANK_CHANGED_EVENT)); });
+
+    // Both halves move: the rows (list) and the taxonomy (exam counts).
+    await waitFor(() => expect(fetchQuestionFacets).toHaveBeenCalled());
+    expect(listPlatformQuestions).toHaveBeenCalled();
   });
 
   it('explains a shipped-but-not-installed exam instead of showing a silent empty bank', async () => {
