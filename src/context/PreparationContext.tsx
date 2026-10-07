@@ -235,8 +235,9 @@ function AccountPreparation({
     minutes = Math.min(360, Math.max(5, Math.ceil(questions.length * 1.5))),
     options: PracticeOptions = {},
   ) => {
-    if (!questions.length || questions.length > 1000)
-      throw new Error("Choose between 1 and 1000 questions. For a longer drill, split across topics.");
+    // 200 is the server's practice-paper ceiling (`parsePracticeQuestionIds`).
+    if (!questions.length || questions.length > 200)
+      throw new Error("Choose between 1 and 200 questions. For a longer drill, split across topics.");
     if (new Set(questions.map((q) => q.examType)).size !== 1)
       throw new Error("Choose questions from one exam at a time.");
     if (!Number.isInteger(minutes) || minutes < 1 || minutes > 360)

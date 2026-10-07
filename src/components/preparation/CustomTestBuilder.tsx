@@ -254,7 +254,7 @@ function Builder({ questionBank, initialFilters, startExpanded = false }: Builde
                   className={field}
                   type="number"
                   min="1"
-                  max="1000"
+                  max="200"
                   value={config.count}
                   onChange={(e) => patch({ count: Number(e.target.value) })}
                 />

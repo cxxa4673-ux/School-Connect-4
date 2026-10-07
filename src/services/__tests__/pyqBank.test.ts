@@ -55,12 +55,12 @@ describe('stubToQuestion / isQuestionStub', () => {
 
 describe('loadPyqBankStubs', () => {
   it('downloads once, then re-uses the cache when the server says unchanged', async () => {
-    vi.mocked(fetchPyqBankStubs).mockResolvedValueOnce({ version: 'v1', rows: [tuple('a'), tuple('b')] });
+    vi.mocked(fetchPyqBankStubs).mockResolvedValueOnce({ version: 'v1', rows: [tuple('a'), tuple('b')], unchanged: false });
     const first = await loadPyqBankStubs('JEE Main');
     expect(first?.source).toBe('network');
     expect(first?.questions.map((q) => q.id)).toEqual(['a', 'b']);
 
-    vi.mocked(fetchPyqBankStubs).mockResolvedValueOnce({ version: 'v1', rows: null });
+    vi.mocked(fetchPyqBankStubs).mockResolvedValueOnce({ version: 'v1', rows: null, unchanged: true });
     const second = await loadPyqBankStubs('JEE Main');
     expect(vi.mocked(fetchPyqBankStubs).mock.calls[1][1]).toBe('v1'); // sent the known version
     expect(second?.source).toBe('cache');
@@ -71,7 +71,7 @@ describe('loadPyqBankStubs', () => {
     vi.mocked(fetchPyqBankStubs).mockResolvedValueOnce(null);
     expect(await loadPyqBankStubs('JEE Main')).toBeNull();
 
-    vi.mocked(fetchPyqBankStubs).mockResolvedValueOnce({ version: 'v2', rows: [tuple('x')] });
+    vi.mocked(fetchPyqBankStubs).mockResolvedValueOnce({ version: 'v2', rows: [tuple('x')], unchanged: false });
     await loadPyqBankStubs('JEE Main');
     vi.mocked(fetchPyqBankStubs).mockResolvedValueOnce(null);
     const offline = await loadPyqBankStubs('JEE Main');
@@ -86,7 +86,7 @@ describe('hydrateStubs / applyHydration', () => {
     const rows = [stubToQuestion(tuple('s1')), full('h1'), stubToQuestion(tuple('s2'))];
     const [m1, m2] = await Promise.all([hydrateStubs(rows), hydrateStubs(rows)]);
     expect(fetchQuestionsByIds).toHaveBeenCalledTimes(1);
-    expect(vi.mocked(fetchQuestionsByIds).mock.calls[0][0].sort()).toEqual(['s1', 's2']);
+    expect([...vi.mocked(fetchQuestionsByIds).mock.calls[0][0]].sort()).toEqual(['s1', 's2']);
     expect([...m1.keys()].sort()).toEqual(['s1', 's2']);
     expect([...m2.keys()].sort()).toEqual(['s1', 's2']);
 
