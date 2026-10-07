@@ -152,6 +152,8 @@ export const PYQExplorer: React.FC = () => {
     currentUser,
     currentExam,
     testAttempts,
+    hydrateQuestions,
+    questionBankStatus,
   } = useApp();
   const { events, rows, put, startPractice } = usePreparation();
 
@@ -226,10 +228,16 @@ export const PYQExplorer: React.FC = () => {
     // PYQ is loaded regardless of how the boot read landed. For other exams,
     // fall back to the earlier heuristic: re-read when truncated OR the bank
     // is already large enough to risk truncation.
+    // With the compact bank feed (src/services/pyqBank.ts) the shared context
+    // already holds EVERY question's id + tags for the current exam, so no
+    // re-read is needed — and the old one moved ~15 MB per visit. The
+    // subject-by-subject re-read survives only as the fallback for a deploy
+    // that is behind migration 20261007090000 (no `pyq_bank_stubs` RPC).
     const needsFullReread =
-      selectedExam === 'JEE Main' ||
-      isCollectionTruncated('questions') ||
-      questions.length >= 4000;
+      questionBankStatus === 'fallback' &&
+      (selectedExam === 'JEE Main' ||
+        isCollectionTruncated('questions') ||
+        questions.length >= 4000);
     if (!needsFullReread) {
       setCompleteExamBank(null);
       return;
@@ -257,7 +265,7 @@ export const PYQExplorer: React.FC = () => {
       });
     });
     return () => { active = false; };
-  }, [selectedExam, effectiveExam, questions.length, currentUser.id, currentUser.email]);
+  }, [selectedExam, effectiveExam, questions.length, currentUser.id, currentUser.email, questionBankStatus]);
 
   const attempts = useMemo(
     () => ownAttempts(testAttempts, currentUser.id),
@@ -356,11 +364,36 @@ export const PYQExplorer: React.FC = () => {
     const qs = paperQuestions(year, paper);
     if (!qs.length) return;
     try {
+      // startPractice hydrates stub rows (text only, never answers) before
+      // the paper opens; the hover prefetch below usually makes that instant.
       startPractice(qs, `${year} · ${paper.label}`);
     } catch (e) {
       console.warn('practice start failed', e);
     }
   };
+  /** Warm the text for a paper the student is hovering / focusing — cheap after the stub feed. */
+  const prefetchPaper = (year: number, paper: PaperEntry) => {
+    if (typeof hydrateQuestions !== 'function') return;
+    const qs = paperQuestions(year, paper);
+    if (qs.length && qs.length <= 400) void hydrateQuestions(qs).catch(() => {});
+  };
+
+  /** Chapter page shows question text: hydrate that chapter's rows on entry. */
+  const [chapterHydrating, setChapterHydrating] = useState(false);
+  useEffect(() => {
+    if (level.t !== 'chapter' || typeof hydrateQuestions !== 'function') return;
+    const rows = directoryQuestions.filter(
+      (q) => q.subject === level.subject && q.chapter === level.chapter && !q.questionText,
+    );
+    if (!rows.length) return;
+    let active = true;
+    setChapterHydrating(true);
+    hydrateQuestions(rows)
+      .catch(() => {})
+      .finally(() => { if (active) setChapterHydrating(false); });
+    return () => { active = false; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [level.t, level.t === 'chapter' ? level.subject : '', level.t === 'chapter' ? level.chapter : '', directoryQuestions.length]);
 
 
   /** ExamGoal statistics popover payload (subject scope, reset-aware). */
@@ -401,6 +434,11 @@ export const PYQExplorer: React.FC = () => {
           onOpenChapter={(ch) =>
             setLevel({ t: 'chapter', subject: level.subject, chapter: ch })
           }
+          onPrefetchChapter={(ch) => {
+            if (typeof hydrateQuestions !== 'function') return;
+            const rows = subjectQs.filter((q) => q.chapter === ch && !q.questionText);
+            if (rows.length && rows.length <= 400) void hydrateQuestions(rows).catch(() => {});
+          }}
         />
       </div>
     );
@@ -412,6 +450,9 @@ export const PYQExplorer: React.FC = () => {
     return (
       <div className="max-w-7xl mx-auto pb-10">
         <PrepSyncNotice />
+        {chapterHydrating && (
+          <p role="status" className="mb-2 text-xs text-slate-400">Loading questions…</p>
+        )}
         <ChapterPage
           subject={level.subject}
           chapter={level.chapter}
@@ -720,7 +761,12 @@ export const PYQExplorer: React.FC = () => {
                             </span>
                           </div>
                           <div className="flex items-center gap-1.5">
-                            <Button variant="primary" onClick={() => runPaper(section.year, paper)}>
+                            <Button
+                              variant="primary"
+                              onClick={() => runPaper(section.year, paper)}
+                              onMouseEnter={() => prefetchPaper(section.year, paper)}
+                              onFocus={() => prefetchPaper(section.year, paper)}
+                            >
                               Practice
                             </Button>
                           </div>

@@ -1,5 +1,7 @@
 // Shared button vocabulary: five colour variants, one geometry (issue 3).
 import { Button } from '../ui/Button';
+import { Pager } from '../ui/Pager';
+import { useClientPage } from '../../lib/useClientPage';
 import { Chip } from '../ui/Chip';
 import { PrepSyncNotice } from '../preparation/PrepUI';
 import { SolutionPanel } from '../study/SolutionPanel';
@@ -95,6 +97,8 @@ export const BookmarksView: React.FC = () => {
     });
     return list;
   }, [bookmarks, selectedSubject, tagFilter, query, sort, collection, examFilter]);
+  // 20 cards a page — the list is already local; this only bounds the DOM.
+  const bookmarkPage = useClientPage(filtered, 20, `${selectedSubject}|${tagFilter}|${query}|${sort}|${examFilter}|${collection ? String(collection.id ?? '') : ''}`);
 
   const checkedIds = Object.keys(checked).filter((k) => checked[k]);
 
@@ -322,7 +326,7 @@ export const BookmarksView: React.FC = () => {
         </div>
       ) : (
         <div className="space-y-4">
-          {filtered.map(({ id: bookmarkId, question: q, note, tag, savedAt }) => {
+          {bookmarkPage.visible.map(({ id: bookmarkId, question: q, note, tag, savedAt }) => {
             const isExp = showSolution[q.id];
             const isMarked = Boolean(checked[bookmarkId]);
             const isNumerical = q.questionType === 'numerical';
@@ -491,6 +495,13 @@ export const BookmarksView: React.FC = () => {
               </div>
             );
           })}
+          <Pager
+            page={bookmarkPage.page}
+            pageSize={bookmarkPage.pageSize}
+            total={bookmarkPage.total}
+            noun="bookmarks"
+            onPageChange={bookmarkPage.setPage}
+          />
         </div>
       )}
     </div>

@@ -1694,6 +1694,109 @@ export async function fetchQuestionsByTest(testId: string): Promise<Question[]> 
   }
 }
 
+/**
+ * Full (answer-free) rows for a known set of question ids, straight from
+ * `questions_safe`. This is the on-demand half of the "stub bank" design: the
+ * app boots with a compact id/chapter/year feed (see `fetchPyqBankStubs`) and
+ * only pulls question text + options for the chapter / paper / bookmark list
+ * the student actually opens. Chunked to keep each URL comfortably short.
+ */
+export async function fetchQuestionsByIds(ids: readonly string[]): Promise<Question[]> {
+  const supabase = getSupabase();
+  const clean = [...new Set(ids.map((id) => String(id || '').trim()).filter(Boolean))];
+  if (!supabase || clean.length === 0) return [];
+  const readSource = READ_VIEW_MAP.questions || 'questions';
+  const CHUNK = 150;
+  const out: Question[] = [];
+  const chunks: string[][] = [];
+  for (let i = 0; i < clean.length; i += CHUNK) chunks.push(clean.slice(i, i + CHUNK));
+  // A few chunks in flight at once: fast for a 90-question paper, polite for a
+  // 1,000-question drill.
+  const CONCURRENCY = 4;
+  for (let i = 0; i < chunks.length; i += CONCURRENCY) {
+    const batch = chunks.slice(i, i + CONCURRENCY);
+    const results = await Promise.all(
+      batch.map(async (chunk) => {
+        try {
+          let query = supabase.from(readSource).select('*').in('id', chunk);
+          if (!readSourceLacksDeletedAt(readSource)) query = query.is('deleted_at', null);
+          let { data, error } = await query;
+          if (error && isMissingColumnError(error.message, 'deleted_at')) {
+            markReadSourceWithoutDeletedAt(readSource);
+            ({ data, error } = await supabase.from(readSource).select('*').in('id', chunk));
+          }
+          if (error) {
+            console.warn('[dataService] fetchQuestionsByIds failed:', error.message);
+            return [] as Question[];
+          }
+          return ((data as Record<string, unknown>[]) || []).map((r) => dbToRow<Question>(r));
+        } catch (err) {
+          console.warn('[dataService] fetchQuestionsByIds threw:', err);
+          return [] as Question[];
+        }
+      }),
+    );
+    for (const rows of results) out.push(...rows.filter((q) => q && q.id && q.questionText));
+  }
+  return out;
+}
+
+/** One row of the compact PYQ bank feed (`pyq_bank_stubs` RPC). */
+export type PyqStubTuple = [
+  id: string,
+  subject: string | null,
+  chapter: string | null,
+  topic: string | null,
+  year: number | null,
+  shiftOrSet: string | null,
+  questionType: string | null,
+  difficulty: string | null,
+  examType: string | null,
+];
+
+export interface PyqBankStubsResult {
+  version: string;
+  /** `null` when the server confirmed `knownVersion` is still current. */
+  rows: PyqStubTuple[] | null;
+  unchanged: boolean;
+}
+
+/**
+ * The compact bank feed for one exam (or every exam when `exam` is omitted /
+ * 'All'): ~100 bytes a question instead of ~900, no question text, no answers.
+ * Pass the version you already hold and the server answers with ~100 bytes
+ * when nothing changed. Returns `null` when the RPC is missing (deploy behind
+ * migration 20261007090000) so the caller can fall back to the paged read.
+ */
+export async function fetchPyqBankStubs(exam?: string, knownVersion?: string | null): Promise<PyqBankStubsResult | null> {
+  const supabase = getSupabase();
+  if (!supabase) return null;
+  try {
+    const { data, error } = await supabase.rpc('pyq_bank_stubs', {
+      p_exam: exam && exam !== 'All' ? exam : null,
+      p_known_version: knownVersion || null,
+    });
+    if (error) {
+      if (/does not exist|could not find|404|schema cache/i.test(error.message || '')) {
+        if (import.meta.env.DEV) console.warn('[dataService] pyq_bank_stubs RPC missing — apply migration 20261007090000.');
+        return null;
+      }
+      console.warn('[dataService] pyq_bank_stubs failed:', error.message);
+      return null;
+    }
+    const payload = (typeof data === 'string' ? JSON.parse(data) : data) as Partial<PyqBankStubsResult> | null;
+    if (!payload || typeof payload.version !== 'string') return null;
+    return {
+      version: payload.version,
+      rows: Array.isArray(payload.rows) ? (payload.rows as PyqStubTuple[]) : null,
+      unchanged: Boolean(payload.unchanged),
+    };
+  } catch (err) {
+    console.warn('[dataService] pyq_bank_stubs threw:', err);
+    return null;
+  }
+}
+
 export async function fetchQuestionsSafe(examType?: string, subject?: string): Promise<Question[]> {
   try {
     // At the 5,000-row global bank cap, the PYQ explorer repeats this safe read

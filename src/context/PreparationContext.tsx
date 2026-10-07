@@ -64,7 +64,7 @@ function AccountPreparation({
   uid: string;
   children: React.ReactNode;
 }) {
-  const { currentUser, createTest, startCBTTest, isAuthenticated } = useApp();
+  const { currentUser, createTest, startCBTTest, isAuthenticated, hydrateQuestions } = useApp();
   const [initial] = useState(() => loadPreparation(uid));
   const [rows, setRows] = useState(initial.rows);
   const rowsRef = useRef(rows);
@@ -241,6 +241,31 @@ function AccountPreparation({
       throw new Error("Choose questions from one exam at a time.");
     if (!Number.isInteger(minutes) || minutes < 1 || minutes > 360)
       throw new Error("Choose a duration of 1–360 minutes.");
+    // Cloud mode hands screens a COMPACT bank (tags only, no text). A drill
+    // built from such rows must fetch the question text first — never the
+    // answers, which still arrive only via submit / check. Validation above
+    // stays synchronous so callers keep their try/catch; the paper opens as
+    // soon as the text lands.
+    const stubs = questions.filter((q) => !q.questionText);
+    if (stubs.length && typeof hydrateQuestions === "function") {
+      void hydrateQuestions(questions)
+        .then((full) => {
+          const ready = full.filter((q) => q.questionText);
+          if (!ready.length) return;
+          launch(ready, title, minutes, options);
+        })
+        .catch((err) => console.warn("practice start failed", err));
+      return;
+    }
+    launch(questions, title, minutes, options);
+  };
+
+  const launch = (
+    questions: Question[],
+    title: string,
+    minutes: number,
+    options: PracticeOptions,
+  ) => {
     const localOnly = questions.every(questionHasKey);
     if (!localOnly && !serverDataPlaneAvailable())
       throw new Error(

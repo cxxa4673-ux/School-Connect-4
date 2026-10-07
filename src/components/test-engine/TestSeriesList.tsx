@@ -12,6 +12,8 @@ import {
 // ✨ Animation: page fade, spring buttons, lift cards, stagger list
 import { PageLoadFade, AnimatedCard, StaggerList, StaggerItem } from '../ui/animations';
 import { Button } from '../ui/Button';
+import { Pager } from '../ui/Pager';
+import { useClientPage } from '../../lib/useClientPage';
 
 export const TestSeriesList: React.FC<{
   /** 'classroom' = school-side scheduled tests; 'prep' = independent exam prep. */
@@ -47,6 +49,8 @@ export const TestSeriesList: React.FC<{
     }
     return true;
   });
+  // 24 cards a page: the catalogue now carries hundreds of PYQ papers.
+  const testPage = useClientPage(filteredTests, 24, `${currentExam}|${selectedType}|${visibility}|${searchQuery}`);
 
   return (
     // ✨ Animation: page load — fade in + slide up (0.5s)
@@ -166,8 +170,9 @@ export const TestSeriesList: React.FC<{
           <p className="text-slate-500 text-xs">Aapne koi test publish nahi kiya. Admin console → Test Composer se test publish hote hi yahan dikhega. Fresh deploy = 0.</p>
         </div>
       ) : (
+      <>
       <StaggerList className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-        {filteredTests.map((test) => {
+        {testPage.visible.map((test) => {
           const isAIBooster = test.testType === 'AI Booster';
           // A scheduled paper is announced but not openable until its time —
           // the author and staff preview it as before (see lib/testEmbargo).
@@ -256,6 +261,15 @@ export const TestSeriesList: React.FC<{
           );
         })}
       </StaggerList>
+      <Pager
+        page={testPage.page}
+        pageSize={testPage.pageSize}
+        total={testPage.total}
+        noun="tests"
+        onPageChange={(p) => { testPage.setPage(p); if (typeof window !== 'undefined') window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+        className="mt-4"
+      />
+      </>
       )}
     </div>
     </PageLoadFade>

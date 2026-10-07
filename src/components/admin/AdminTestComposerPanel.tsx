@@ -22,6 +22,8 @@ import { Button } from '../ui/Button';
 import { Chip } from '../ui/Chip';
 import { QuestionFilterBar } from './QuestionFilterBar';
 import { useQuestionFilters } from './questionFilters';
+import { Pager } from '../ui/Pager';
+import { usePagedList } from '../../lib/usePagedList';
 import {
   listPlatformQuestions,
   publishPlatformTest,
@@ -43,18 +45,11 @@ export const AdminTestComposerPanel: React.FC = () => {
   const { currentUser } = useApp();
   const me = React.useMemo(() => ({ id: currentUser.id, email: currentUser.email, role: currentUser.role }), [currentUser.id, currentUser.email, currentUser.role]);
 
-  const [bank, setBank] = React.useState<PlatformQuestion[]>([]);
-  const [total, setTotal] = React.useState(0);
-  const [myTotal, setMyTotal] = React.useState(0);
-  const [loading, setLoading] = React.useState(true);
   // The full ROW is kept, not just the id: selections have to survive paging
   // and filtering, and a selected question from page 1 is otherwise
   // unreviewable (and unremovable) once you move to page 2.
   const [selected, setSelected] = React.useState<Map<string, PlatformQuestion>>(new Map());
   const [showSelectedOnly, setShowSelectedOnly] = React.useState(false);
-  const [page, setPage] = React.useState(0);
-  const pageSize = 25;
-  const loadRequestRef = React.useRef(0);
   const [msg, setMsg] = React.useState<{ ok: boolean; text: string } | null>(null);
   const [publishing, setPublishing] = React.useState(false);
   /** Set when the server reports that some picked questions no longer exist,
@@ -63,8 +58,9 @@ export const AdminTestComposerPanel: React.FC = () => {
   const [missingWarning, setMissingWarning] = React.useState('');
   const [showWhy, setShowWhy] = React.useState(false);
 
-  const resetPage = React.useCallback(() => setPage(0), []);
-  const f = useQuestionFilters(me, { onChange: resetPage });
+  // Page resets are owned by the paged-list hook (its key carries every filter).
+  const noop = React.useCallback(() => {}, []);
+  const f = useQuestionFilters(me, { onChange: noop });
 
   const [title, setTitle] = React.useState('');
   const [exam, setExam] = React.useState('JEE Main');
@@ -95,41 +91,51 @@ export const AdminTestComposerPanel: React.FC = () => {
 
   const { apiFilters, onlyMine, ingestQuestions, reloadFacets } = f;
 
-  const load = React.useCallback(async () => {
-    const requestId = ++loadRequestRef.current;
-    setLoading(true);
-    const filters = {
-      ...apiFilters,
-      authorId: onlyMine ? currentUser.id : undefined,
-      limit: pageSize,
-      offset: page * pageSize,
-    };
-    // One request: the server returns the filtered page AND this admin's
-    // count under the same filters (`mineOf`).
-    const res = await listPlatformQuestions({ ...filters, mineOf: currentUser.id }, me);
-    if (requestId !== loadRequestRef.current) return;
-    if (res.ok && res.data) {
-      const lastPage = Math.max(0, Math.ceil(res.data.total / pageSize) - 1);
-      if (page > lastPage) {
-        setPage(lastPage);
-        setLoading(false);
-        return;
+  const listKey = React.useMemo(
+    () => JSON.stringify({ ...apiFilters, onlyMine, uid: currentUser.id }),
+    [apiFilters, onlyMine, currentUser.id],
+  );
+  const paged = usePagedList<PlatformQuestion, { mineTotal: number }>({
+    key: listKey,
+    pageSize: 25,
+    fetchPage: React.useCallback(async (_page, { withCount, signal, pageSize: limit, offset }) => {
+      // One request: the server returns the filtered page AND (on the counted
+      // page) this admin's count under the same filters (`mineOf`).
+      const res = await listPlatformQuestions(
+        {
+          ...apiFilters,
+          authorId: onlyMine ? currentUser.id : undefined,
+          limit,
+          offset,
+          mineOf: withCount ? currentUser.id : undefined,
+          withCount,
+          signal,
+        },
+        me,
+      );
+      if (!res.ok || !res.data) {
+        if (res.code === 'ABORTED') return { rows: [], error: null };
+        return { rows: [], error: res.message || 'Bank load nahi hua.' };
       }
-      setBank(res.data.questions);
-      setTotal(res.data.total);
-      setMyTotal(res.data.mineTotal ?? (onlyMine ? res.data.total : 0));
       ingestQuestions(res.data.questions);
-    } else {
-      const errorText = (res.message || '').toLowerCase();
-      if (!errorText.includes('bank load') && !errorText.includes('load nahi')) flash(false, res.message || 'Bank load nahi hua.');
-      setBank([]);
-      setTotal(0);
-      setMyTotal(0);
-    }
-    setLoading(false);
-  }, [apiFilters, onlyMine, page, currentUser.id, me, ingestQuestions]);
-
-  React.useEffect(() => { load(); }, [load]);
+      return {
+        rows: res.data.questions,
+        total: typeof res.data.total === 'number' ? res.data.total : undefined,
+        extra: withCount
+          ? { mineTotal: res.data.mineTotal ?? (onlyMine && typeof res.data.total === 'number' ? res.data.total : 0) }
+          : undefined,
+      };
+    }, [apiFilters, onlyMine, currentUser.id, me, ingestQuestions]),
+  });
+  const { rows: bank, total, loading, stale, page, pageSize, setPage } = paged;
+  const myTotal = paged.extra?.mineTotal ?? 0;
+  const load = paged.refresh;
+  React.useEffect(() => {
+    if (!paged.error) return;
+    const errorText = paged.error.toLowerCase();
+    if (!errorText.includes('bank load') && !errorText.includes('load nahi')) flash(false, paged.error);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [paged.error]);
 
   const refresh = React.useCallback(() => {
     load();
@@ -191,7 +197,6 @@ export const AdminTestComposerPanel: React.FC = () => {
 
   const selectedList = React.useMemo(() => Array.from(selected.values()), [selected]);
   const visible = showSelectedOnly ? selectedList : bank;
-  const totalPages = Math.max(1, Math.ceil(total / pageSize));
   const allVisibleAdded = visible.length > 0 && visible.every((q) => selected.has(q.id));
   const examChoices = React.useMemo(() => mergeExamChoices(f.knownValues.exam, exam), [f.knownValues.exam, exam]);
   const marking = React.useMemo(
@@ -404,8 +409,8 @@ export const AdminTestComposerPanel: React.FC = () => {
               </div>
             ))}
           </div>
-        ) : loading ? (
-          <div className="space-y-2">{[0, 1].map((i) => <div key={i} className="h-12 rounded-xl bg-slate-800/60 animate-pulse" />)}</div>
+        ) : loading && visible.length === 0 ? (
+          <div className="space-y-2" aria-busy="true">{[0, 1, 2].map((i) => <div key={i} className="h-12 rounded-xl bg-slate-800/60 animate-pulse" />)}</div>
         ) : visible.length === 0 ? (
           <p className="text-xs text-slate-500 py-4 text-center">
             {f.activeCount > 0
@@ -415,7 +420,7 @@ export const AdminTestComposerPanel: React.FC = () => {
                 : 'Bank khali hai — pehle Question Bank tab se questions import karein.'}
           </p>
         ) : (
-          <div className="space-y-2 max-h-80 overflow-y-auto custom-scrollbar">
+          <div className={`space-y-2 max-h-80 overflow-y-auto custom-scrollbar transition-opacity ${stale && !showSelectedOnly ? 'opacity-60' : ''}`} aria-busy={stale || undefined}>
             {visible.map((q) => (
               /* Rows render EXACTLY like the 📚 Question Bank cards (same
                  text size, 140-char preview, meta chips, ✓ answer marker) —
@@ -449,14 +454,7 @@ export const AdminTestComposerPanel: React.FC = () => {
           </div>
         )}
         {total > 0 && !showSelectedOnly && (
-          <div className="flex items-center justify-between gap-2 pt-2 border-t border-slate-800">
-            <span className="text-[10px] text-slate-500">{page * pageSize + 1}–{Math.min((page + 1) * pageSize, total)} of {total}</span>
-            <div className="flex items-center gap-2">
-              <Button size="sm" variant="secondary" disabled={page === 0} onClick={() => setPage((p) => Math.max(0, p - 1))}>Previous</Button>
-              <span className="text-[10px] text-slate-500">Page {page + 1} / {totalPages}</span>
-              <Button size="sm" variant="secondary" disabled={page + 1 >= totalPages} onClick={() => setPage((p) => Math.min(totalPages - 1, p + 1))}>Next</Button>
-            </div>
-          </div>
+          <Pager page={page} pageSize={pageSize} total={total} loading={loading} noun="questions" onPageChange={setPage} className="mt-2" />
         )}
       </div>
     </div>

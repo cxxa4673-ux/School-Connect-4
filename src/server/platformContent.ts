@@ -76,6 +76,11 @@ export function registerPlatformContent(
     const year = Number(req.query?.year) || 0;
     const limit = Math.min(200, Math.max(1, Number(req.query?.limit) || 100));
     const offset = Math.max(0, Number(req.query?.offset) || 0);
+    // `count=none` skips the exact COUNT(*) (and the `mineOf` badge count).
+    // A numbered pager only needs the total once per filter change — page 0 —
+    // so every later page click is a single cheap range read instead of a
+    // 15k-row count with ILIKE filters on top. The client keeps the last total.
+    const wantCount = String(req.query?.count || 'exact').toLowerCase() !== 'none';
 
     // The ORDER column is part of the fallback ladder, not a constant. It used
     // to be a hard-coded `created_at` applied to EVERY attempt (including the
@@ -87,7 +92,7 @@ export function registerPlatformContent(
     const buildQuery = (selectStr: string, withDeletedFilter: boolean, orderBy: string, countOnly = false, forAuthor = authorId) => {
       let q = countOnly
         ? db.from('questions').select(selectStr, { count: 'exact', head: true })
-        : db.from('questions').select(selectStr, { count: 'exact' }).order(orderBy, { ascending: false }).range(offset, offset + limit - 1);
+        : db.from('questions').select(selectStr, wantCount ? { count: 'exact' } : undefined).order(orderBy, { ascending: false }).range(offset, offset + limit - 1);
       if (withDeletedFilter) q = (q as any).is('deleted_at', null);
       if (exam) q = q.eq('exam_type', exam);
       if (subject) q = q.eq('subject', subject);
@@ -137,7 +142,7 @@ export function registerPlatformContent(
     // Same filters, same column ladder, counted head-only — so the badge can
     // never disagree with the list it sits next to.
     let mineTotal: number | null = null;
-    if (mineOf) {
+    if (mineOf && wantCount) {
       if (mineOf === authorId) mineTotal = count || 0;
       else {
         const { error: mErr, count: mCount } = await buildQuery('id', usedAttempt.del, usedAttempt.order, true, mineOf);
@@ -147,7 +152,9 @@ export function registerPlatformContent(
 
     res.json({
       ok: true,
-      total: count || (data as unknown[])?.length || 0,
+      // `null` = "not counted this time" (count=none); the client keeps its total.
+      total: wantCount ? (count || (data as unknown[])?.length || 0) : null,
+      counted: wantCount,
       ...(mineTotal === null ? {} : { mineTotal }),
       questions: ((data as unknown[]) || []).map((r) => {
         const row = r as Record<string, unknown>;
