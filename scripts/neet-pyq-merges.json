@@ -129,5 +129,13 @@
     "stemContains": "spongocoel is lined",
     "keepStemContains": "poriferans, the spongocoel",
     "reason": "Same Q twice ('poriferans' vs 'proiferans' typo) with reordered options; both keys point to choanocytes (official NEET 2017 key). Keep the correct spelling."
+  },
+  {
+    "paper": "2013-05-05 | NEET-UG | Main",
+    "chapter": "The Living World",
+    "stemContains": "Which one of the following is not a correct statement?",
+    "keepCorrectOption": "a",
+    "keepOptionContains": "taxonomic aid for identification",
+    "reason": "NEET 2013 Q92 twice, identical except 'taxonomic aid' vs 'taxonomic acid' (typo). Keep the correct spelling; key a = museum-photographs (official key 3 in Code-W order)."
   }
 ]

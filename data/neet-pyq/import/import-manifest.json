@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-10-07T13:06:03.242Z",
+  "generatedAt": "2026-10-07T13:21:25.689Z",
   "generator": "scripts/build-neet-pyq-admin-csv.mjs",
   "sources": [
     {
@@ -22,7 +22,7 @@
   "totals": {
     "papers": 35,
     "sourceQuestions": 11573,
-    "exported": 6381
+    "exported": 6382
   },
   "skipped": {
     "mcqm": 3,
@@ -36,6 +36,7 @@
   "rescuedSingleKey": 2,
   "rescuedPositional": 0,
   "rescuedMulti": 30,
+  "manualAdded": 2,
   "duplicatesDropped": 5165,
   "answerConflicts": [
     {
@@ -203,6 +204,12 @@
       "stem": "spongocoel is lined",
       "dropped": 1,
       "reason": "Same Q twice ('poriferans' vs 'proiferans' typo) with reordered options; both keys point to choanocytes (official NEET 2017 key). Keep the correct spelling."
+    },
+    {
+      "paper": "2013-05-05 | NEET-UG | Main",
+      "stem": "Which one of the following is not a correct statement?",
+      "dropped": 1,
+      "reason": "NEET 2013 Q92 twice, identical except 'taxonomic aid' vs 'taxonomic acid' (typo). Keep the correct spelling; key a = museum-photographs (official key 3 in Code-W order)."
     }
   ],
   "movesApplied": [
@@ -215,13 +222,13 @@
   ],
   "missingExplanationsFilled": 69,
   "bySubject": {
-    "Biology": 3159,
+    "Biology": 3160,
     "Chemistry": 1616,
     "Physics": 1606
   },
   "byDifficulty": {
-    "Medium": 6016,
-    "Easy": 347,
+    "Medium": 6015,
+    "Easy": 349,
     "Hard": 18
   },
   "byYear": {
@@ -238,7 +245,7 @@
     "2010": 310,
     "2011": 316,
     "2012": 320,
-    "2013": 359,
+    "2013": 360,
     "2014": 180,
     "2015": 360,
     "2016": 360,
@@ -269,7 +276,7 @@
     "2011 | AIPMT | Prelims": 198,
     "2012 | AIPMT | Mains": 120,
     "2012 | AIPMT | Prelims": 200,
-    "2013-05-05 | NEET-UG | Main": 179,
+    "2013-05-05 | NEET-UG | Main": 180,
     "2013-05-18 | NEET-UG | Karnataka sitting": 180,
     "2014-05-04 | AIPMT | Main": 180,
     "2015-05-03 | AIPMT | Original sitting | CANCELLED": 180,
@@ -312,8 +319,8 @@
     },
     {
       "file": "neet-pyq-2009-2013.csv",
-      "bytes": 1134225,
-      "questions": 1502,
+      "bytes": 1134870,
+      "questions": 1503,
       "years": [
         2009,
         2013

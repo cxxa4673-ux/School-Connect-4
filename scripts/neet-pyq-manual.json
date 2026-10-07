@@ -1,0 +1,32 @@
+[
+  {
+    "paper": "2013-05-05 | NEET-UG | Main",
+    "subject": "Biology",
+    "chapter": "Human Health and Diseases",
+    "unit": "Zoology",
+    "topic": "Immunity",
+    "difficulty": "Easy",
+    "questionText": "The cell-mediated immunity inside the human body is carried out by :",
+    "optionA": "T-lymphocytes",
+    "optionB": "B-lymphocytes",
+    "optionC": "Thrombocytes",
+    "optionD": "Erythrocytes",
+    "correctOption": "a",
+    "explanation": "Cell-mediated immunity (CMI) does not involve antibodies — it is carried out by T-lymphocytes, which mature in the thymus. Cytotoxic T-cells destroy virus-infected cells, grafts and tumours, while helper T-cells coordinate the response. B-lymphocytes drive humoral (antibody-mediated) immunity instead; thrombocytes (platelets) help blood clotting and erythrocytes (RBCs) carry oxygen. (NEET 2013 Q173, official key 1; NCERT Class 12, Human Health and Disease)"
+  },
+  {
+    "paper": "2013-05-05 | NEET-UG | Main",
+    "subject": "Biology",
+    "chapter": "Microbes in Human Welfare",
+    "unit": "Botany",
+    "topic": "Microbes in Sewage Treatment",
+    "difficulty": "Easy",
+    "questionText": "During sewage treatment, biogases are produced which include :",
+    "optionA": "Methane, hydrogensulphide, carbon dioxide",
+    "optionB": "Methane, oxygen, hydrogensulphide",
+    "optionC": "Hydrogensulphide, methane, sulphur dioxide",
+    "optionD": "Hydrogensulphide, nitrogen, methane",
+    "correctOption": "a",
+    "explanation": "During secondary (biological) treatment of sewage, activated sludge is pumped into anaerobic sludge digesters where anaerobic bacteria (methanogens) digest it and release biogas — a mixture of methane (CH4), hydrogen sulphide (H2S) and carbon dioxide (CO2), with some hydrogen. Oxygen and nitrogen are not part of this anaerobic product mix. (NEET 2013 Q175, official key 1; NCERT Class 12, Microbes in Human Welfare)"
+  }
+]

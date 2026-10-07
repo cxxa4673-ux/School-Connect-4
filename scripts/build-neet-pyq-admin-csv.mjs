@@ -627,6 +627,77 @@ function loadSource2(rows, byPaper) {
   stats.bySource.jeeneetards_gapfill = { converted: stats.converted - before };
 }
 
+/**
+ * Source 3 (manual): hand-sourced Qs missing from both scrapes.
+ * Each entry in scripts/neet-pyq-manual.json is a full verified row
+ * (official-paper stem + options + key + explanation). Fail-loud on
+ * malformed entries; normalised-dedupe still applies so a Q that later
+ * appears in a scrape collapses instead of doubling.
+ */
+function loadManual(rows, byPaper) {
+  stats.manualAdded = 0;
+  const manualPath = path.join(REPO_ROOT, 'scripts/neet-pyq-manual.json');
+  if (!fs.existsSync(manualPath)) return;
+  const items = JSON.parse(fs.readFileSync(manualPath, 'utf8'));
+  const need = ['paper', 'subject', 'chapter', 'questionText', 'optionA', 'optionB', 'optionC', 'optionD', 'correctOption'];
+  for (const m of items) {
+    const missing = need.filter((k) => !String(m[k] ?? '').trim());
+    if (missing.length || !/^[a-d]$/.test(String(m.correctOption || ''))) {
+      console.error(`Bad manual entry (missing ${missing.join(',') || 'nothing'} / key must be a-d): ${String(m.questionText || '').slice(0, 80)}`);
+      process.exit(1);
+    }
+    if (m.questionText.length > MAX_QUESTION_CHARS) {
+      console.error(`Manual entry too long: ${m.questionText.slice(0, 80)}`);
+      process.exit(1);
+    }
+    if (!['Physics', 'Chemistry', 'Biology'].includes(m.subject)) {
+      console.error(`Manual entry bad subject: ${m.subject}`);
+      process.exit(1);
+    }
+    const tags = ['PYQ', 'AIPMT/NEET Previous Year'];
+    if (m.unit) tags.push(`Unit: ${m.unit}`);
+    tags.push('Sourced manually (official paper)');
+    const row = {
+      questionText: m.questionText,
+      optionA: m.optionA,
+      optionB: m.optionB,
+      optionC: m.optionC,
+      optionD: m.optionD,
+      correctOption: m.correctOption,
+      examType: 'NEET UG',
+      subject: m.subject,
+      chapter: m.chapter,
+      topic: m.topic || m.chapter,
+      year: Number(String(m.paper).slice(0, 4)),
+      shiftOrSet: m.paper,
+      difficulty: m.difficulty || 'Medium',
+      explanation: m.explanation || 'Refer to the standard solution for this PYQ.',
+      type: 'mcq',
+      tags: tags.join(' | '),
+    };
+    const key = `${row.examType}|${normKey(row.questionText)}|${[row.optionA, row.optionB, row.optionC, row.optionD].map(normKey).join('|')}`;
+    if (seen.has(key)) {
+      stats.duplicates += 1;
+      const kept = keyToRow.get(key);
+      if (kept && kept.correctOption !== row.correctOption) {
+        answerConflicts.push({
+          keptPaper: kept.shiftOrSet,
+          droppedPaper: `${row.shiftOrSet} (manual)`,
+          keptAnswer: kept.correctOption,
+          droppedAnswer: row.correctOption,
+          question: row.questionText.slice(0, 120),
+        });
+      }
+      continue;
+    }
+    seen.add(key);
+    keyToRow.set(key, row);
+    rows.push(row);
+    byPaper[m.paper] = (byPaper[m.paper] || 0) + 1;
+    stats.manualAdded += 1;
+  }
+}
+
 // --------------------------------------------------------------------------- main
 
 function main() {
@@ -634,6 +705,7 @@ function main() {
   const byPaper = {}; // rebuilt after merges/moves; see below
   loadSource1(rows, byPaper);
   loadSource2(rows, byPaper);
+  loadManual(rows, byPaper);
 
   // Chronological row order (source files are chapter-wise, so re-sort).
   rows.sort((a, b) => a.shiftOrSet.localeCompare(b.shiftOrSet));
@@ -830,6 +902,7 @@ function main() {
     rescuedSingleKey: stats.rescuedSingleKey,
     rescuedPositional: stats.rescuedPositional,
     rescuedMulti: stats.rescuedMulti,
+    manualAdded: stats.manualAdded || 0,
     duplicatesDropped: stats.duplicates,
     answerConflicts,
     overridesApplied,
@@ -845,7 +918,7 @@ function main() {
   fs.writeFileSync(path.join(OUT_DIR, 'import-manifest.json'), `${JSON.stringify(manifest, null, 2)}\n`);
 
   console.log(`Papers: ${stats.papers} · source Qs: ${stats.total} · exported: ${stats.converted}`);
-  console.log(`Skipped: ${JSON.stringify(stats.skipped)} · rescued(single/positional/multi): ${stats.rescuedSingleKey}/${stats.rescuedPositional}/${stats.rescuedMulti} · dups: ${stats.duplicates} · conflicts: ${answerConflicts.length} · merges: ${mergesApplied.length} · moves: ${movesApplied.length} · expl filled: ${stats.noExplanation}`);
+  console.log(`Skipped: ${JSON.stringify(stats.skipped)} · rescued(single/positional/multi): ${stats.rescuedSingleKey}/${stats.rescuedPositional}/${stats.rescuedMulti} · dups: ${stats.duplicates} · conflicts: ${answerConflicts.length} · merges: ${mergesApplied.length} · moves: ${movesApplied.length} · expl filled: ${stats.noExplanation} · manual: ${stats.manualAdded || 0}`);
   console.log(`By source: ${JSON.stringify(stats.bySource)}`);
   console.log(`Files (${files.length}):`);
   for (const f of files) console.log(`  ${f.file} — ${f.questions} Qs, ${(f.bytes / 1024 / 1024).toFixed(2)} MB`);
