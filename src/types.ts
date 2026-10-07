@@ -6,6 +6,7 @@ export type ExamType =
   | 'Boards'
   | 'JEE Main'
   | 'JEE Advanced'
+  | 'WBJEE'
   | 'NEET UG'
   | 'CUET UG'
   | 'SSC CGL'

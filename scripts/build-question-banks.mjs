@@ -11,6 +11,8 @@
  *   2. Our original NEET practice set `data/question-banks/sources/neet_original_bank.json`.
  *   3. (optional) the 64 community sample questions embedded in
  *      https://github.com/AkashPriyadarshii/neet-cbt (index.html, `BUILTIN_BANK`).
+ *   4. the curated WBJEE single-correct archive in
+ *      `data/question-banks/wbjee-pyq.json` (included in the install bundle).
  *
  * Output (all in the exact shape of the `Question` / `Test` TypeScript interfaces
  * of src/types.ts, camelCase):
@@ -622,6 +624,70 @@ function main() {
     questions: bankTests.flatMap((t) => t.questions),
   });
   const jeeTests = jee.map((p) => p.test);
+
+  // WBJEE is curated as a separate, year-wise PYQ archive. Keep it in the
+  // generated installer bundle too: otherwise rebuilding the JEE/NEET banks
+  // would silently remove WBJEE from the Admin Question Bank Manager.
+  const wbjeePath = path.join(REPO_ROOT, 'data/question-banks/wbjee-pyq.json');
+  let wbjeeBank = null;
+  if (fs.existsSync(wbjeePath)) {
+    const sourceWbjeeQuestions = readJson(wbjeePath);
+    if (!Array.isArray(sourceWbjeeQuestions)) throw new Error(`${wbjeePath} must contain a question array.`);
+    const wbjeeQuestions = sourceWbjeeQuestions.map(({ source: _source, addedAt: _addedAt, ...q }) => ({
+      ...q,
+      authorName: 'School-Connect WBJEE Archive',
+    }));
+    const byYear = new Map();
+    for (const q of wbjeeQuestions) {
+      if (
+        !q || q.examType !== 'WBJEE' || q.questionType !== 'single_correct' ||
+        !Number.isInteger(q.year) || q.testId !== `wbjee-${q.year}-pyq` ||
+        !['Mathematics', 'Physics', 'Chemistry'].includes(q.subject) ||
+        typeof q.questionText !== 'string' || !q.questionText.trim() ||
+        typeof q.explanation !== 'string' || !q.explanation.trim() ||
+        !Array.isArray(q.options) || q.options.length !== 4 ||
+        q.options.some((option) => typeof option !== 'string' || !option.trim()) ||
+        !Number.isInteger(q.correctOptionIndex) || q.correctOptionIndex < 0 || q.correctOptionIndex >= q.options.length
+      ) {
+        throw new Error(`Invalid WBJEE question in ${wbjeePath}: ${q?.id || '(missing id)'}`);
+      }
+      if (!byYear.has(q.year)) byYear.set(q.year, []);
+      byYear.get(q.year).push(q);
+    }
+    const wbjeeTests = [...byYear.entries()].sort(([a], [b]) => a - b).map(([year, questions]) => ({
+      id: `wbjee-${year}-pyq`,
+      title: `WBJEE ${year} – Official PYQ (Single-correct)`,
+      durationMinutes: 240,
+      totalMarks: questions.length * 2,
+      targetExam: 'WBJEE',
+      testType: 'Previous Year Paper',
+      seriesTitle: 'WBJEE Previous Year Papers',
+      subject: 'All',
+      year,
+      instructions: [
+        'WBJEE Paper I (Mathematics) and Paper II (Physics & Chemistry).',
+        'Single-correct MCQs only. Multi-correct Category III questions are excluded from this bank.',
+        'An answer key and explanation are provided for every question.',
+      ],
+      authorName: 'School-Connect WBJEE Archive',
+      isPublic: true,
+      difficulty: 'Moderate',
+      marksPerQuestion: 2,
+      negativeMarks: 0.5,
+      attemptsCount: 0,
+      avgScore: 0,
+      questions,
+    }));
+    wbjeeBank = bankOf(
+      'wbjee-pyq-2009-2025',
+      'WBJEE PYQ 2009–2025 (Single-correct MCQs, with solutions)',
+      'WBJEE',
+      `Archive of ${wbjeeQuestions.length} single-correct WBJEE MCQs from 2009 to 2025, with explanations, chapter tags, and diagrams. Multi-correct Category III questions are excluded.`,
+      'Community-curated from public previous-year papers. Questions are © WBJEEB; solutions and tagging © contributors. Free for non-commercial educational use.',
+      wbjeeTests,
+    );
+  }
+
   write('install-bundle.json', {
     version: 1,
     generatedAt: new Date().toISOString(),
@@ -650,6 +716,7 @@ function main() {
         `${LICENCE_SC} / ${LICENCE_NEET_CBT}`,
         [neetOriginal.test, ...(neetCbt ? [neetCbt.test] : [])],
       ),
+      ...(wbjeeBank ? [wbjeeBank] : []),
     ],
   });
 
@@ -663,13 +730,14 @@ function main() {
       'neet.json': { questions: neetQuestions.length, bySubject: count(neetQuestions, 'subject'), bySet: count(neetQuestions, 'shiftOrSet'), byDifficulty: count(neetQuestions, 'difficulty') },
       'tests.json': { tests: tests.length, ids: tests.map((t) => t.id) },
       'supabase/seed_question_banks.sql': { rows: { tests: tests.length, questions: tests.reduce((n, t) => n + t.questions.length, 0) } },
-      'install-bundle.json': { banks: ['jee-main-pyq-2025', 'jee-main-pyq-2026', 'neet-ug-practice'], note: 'Consumed by the in-app "Question banks" installer (src/server/questionBanks.ts).' },
+      'install-bundle.json': { banks: ['jee-main-pyq-2025', 'jee-main-pyq-2026', 'neet-ug-practice', ...(wbjeeBank ? ['wbjee-pyq-2009-2025'] : [])], note: 'Consumed by the in-app "Question banks" installer (src/server/questionBanks.ts); WBJEE is included from data/question-banks/wbjee-pyq.json.' },
     },
     licences: {
       'JEE Main PYQ (questions)': LICENCE_EXAMOVEN,
       'JEE Main 2025 solutions + corrections': LICENCE_SC,
       'NEET School-Connect set': LICENCE_SC,
       'NEET community sample set': LICENCE_NEET_CBT,
+      'WBJEE PYQ archive': wbjeeBank?.licence,
     },
     papers: jee.map((p) => p.report),
     neet: [neetOriginal.report, ...(neetCbt ? [neetCbt.report] : [])],

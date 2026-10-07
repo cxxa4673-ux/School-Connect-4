@@ -107,8 +107,8 @@ describe('approval-gated institution links', () => {
   });
 });
 describe('curated catalog compatibility', () => {
-  it('has seven defaults, every class, and preserves custom and legacy exams', () => {
-    expect(DEFAULT_EXAM_CATALOG).toHaveLength(7); expect(DEFAULT_CLASS_CATALOG).toContain('Class 1'); expect(DEFAULT_CLASS_CATALOG).toContain('Class 12');
+  it('has eight defaults including WBJEE, every class, and preserves custom and legacy exams', () => {
+    expect(DEFAULT_EXAM_CATALOG).toHaveLength(8); expect(DEFAULT_EXAM_CATALOG).toContain('WBJEE'); expect(DEFAULT_CLASS_CATALOG).toContain('Class 1'); expect(DEFAULT_CLASS_CATALOG).toContain('Class 12');
     const merged = mergeCatalogWithDefaults(['CBSE Class 12', 'WBJEE', 'WBJEE'], DEFAULT_EXAM_CATALOG as string[]);
     expect(merged).toContain('CBSE Class 12'); expect(merged.filter(x => x === 'WBJEE')).toHaveLength(1);
     expect(deriveAvailableExams(merged, [{ examType: 'BITSAT' }], [])).toContain('BITSAT');

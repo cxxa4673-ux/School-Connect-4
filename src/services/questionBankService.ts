@@ -1,8 +1,8 @@
 /**
  * Question-bank installer API client.
  *
- * The app ships curated content (official JEE Main PYQ papers with solutions,
- * NEET practice sets) inside the server bundle. Staff install a bank from the
+ * The app ships curated content (JEE Main and WBJEE PYQ papers with solutions,
+ * plus NEET practice sets) inside the server bundle. Staff install a bank from the
  * dashboard; the server writes it with the service role (the browser cannot
  * bulk-write `questions`, and the answer key never originates client-side).
  *
