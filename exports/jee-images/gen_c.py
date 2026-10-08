@@ -26,6 +26,8 @@ if sys.argv[1] == 'commit':
 if sys.argv[1] == 'abort':
     state.pop('pending', None); save(); print("pending discarded"); sys.exit(0)
 if sys.argv[1] == 'newdoc':
+    if 'pending' in state:
+        save(); print("ERROR: pending chunk exists — run 'commit' or 'abort' first (newdoc would discard it)"); sys.exit(1)
     state['active_doc'] = sys.argv[2]; state['E'] = 2; state.pop('pending', None)
     save(); print(f"active_doc={sys.argv[2]} E=2"); sys.exit(0)
 
