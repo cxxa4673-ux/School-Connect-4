@@ -3,6 +3,12 @@
 Site: `https://school-connect-4-bvtv.vercel.app`
 Scope: "Google se login nahi ho raha", "Gmail par OTP nahi aata", "number par OTP nahi aata".
 
+> This is a point-in-time live check from **17 Sept 2026**. Its `prefer:"firebase"`
+> result records the deployed code at that time, not the current source policy.
+> The current code prefers the verified Supabase redirect and uses Firebase as
+> backup; see the 2026-10-08 note at the end. The phone OTP notes below are
+> separate and are unchanged by the Google sign-in update.
+
 Sabse pehle **asli sawaal**: is site ke teen channels ka *owner-side* setup kya hai.
 Server-side diagnosis live chalayi gayi (sirf public endpoints, koi key nahi churai
 gayi) — neeche har line ka source hai.
@@ -188,6 +194,26 @@ hota hai.
 | `src/components/auth/AuthCard.tsx` | Confirm-code screen par spam + "Continue with Google" hint |
 | `src/lib/__tests__/emailOtpDeliveryRouting.test.ts` | 10 naye tests: routing, fallback, verification-follows-delivery, wrong-code guard, TTL |
 
-Purana behaviour jahan badla nahi: phone ka Firebase-first order (owner ka rule),
-Supabase-mode signup confirmation (wo Supabase ke mailer par hi depend karta hai —
-isliye Custom SMTP wala step mandatory hai), aur Google ka Firebase-first route.
+Purana behaviour jahan badla nahi: phone ka Firebase-first order (owner ka rule)
+aur Supabase-mode signup confirmation (wo Supabase ke mailer par hi depend karta
+hai — isliye Custom SMTP wala step mandatory hai). Google ka Firebase-first
+route us waqt deployed tha; source policy ab neeche note ke mutabik Supabase-first hai.
+
+---
+
+## Current Google source policy — 2026-10-08
+
+- Google preflight chooses the confirmed-good Supabase route first. If it is
+  unavailable/rejected, Firebase is selected when it is configured and healthy.
+- Both healthy: Supabase top-level redirect wins, regardless of a stale older
+  `prefer:"firebase"` response. No report yet: use Supabase if configured.
+- If Supabase fails before navigation or returns a configuration error after
+  navigation, the same direct Google sign-in is completed through Firebase once.
+  Known-broken routes are not retried; user cancellation is respected.
+- These changes affect Google OAuth only. Phone Firebase/SMS OTP behavior above
+  is unchanged, and OTP is not offered as a Google sign-in workaround.
+
+Source changes in `src/server/googleLoginCheck.ts`,
+`src/lib/googleCheckTypes.ts`, `src/lib/googleLoginCheck.ts` and
+`src/services/authService.ts` are code-side protection; the deployed site still
+needs a redeploy and valid Google/Supabase/Firebase provider settings.

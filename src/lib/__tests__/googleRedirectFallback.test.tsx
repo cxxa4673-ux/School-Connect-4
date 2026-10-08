@@ -20,6 +20,9 @@ const viaFirebase = vi.fn();
 vi.mock('../../services/authService', () => ({
   signInWithGoogleViaFirebase: (...args: unknown[]) => viaFirebase(...args),
   clearGoogleRoute: vi.fn(),
+  googleFallbackAlreadyTried: () => sessionStorage.getItem('sc_google_fb_fallback') === '1',
+  markGoogleFallbackTried: () => sessionStorage.setItem('sc_google_fb_fallback', '1'),
+  clearGoogleFallbackTried: () => sessionStorage.removeItem('sc_google_fb_fallback'),
 }));
 
 vi.mock('../../lib/config', async () => {
@@ -101,6 +104,9 @@ describe('Google redirect failure → Firebase completes the sign-in', () => {
 
     await waitFor(() => expect(screen.getByText(/did not complete/i)).toBeTruthy());
     expect(viaFirebase).not.toHaveBeenCalled();
+    // The loop guard is cleared after this failed cycle so a manual retry can
+    // start a new Google attempt and receive its own one-time fallback.
+    expect(sessionStorage.getItem('sc_google_fb_fallback')).toBe(null);
   });
 
   it('surfaces both failures when Firebase cannot finish either', async () => {

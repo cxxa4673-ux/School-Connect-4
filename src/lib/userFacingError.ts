@@ -5,7 +5,7 @@
  * hi string me mil gaye the. Ek visitor ko "Error 400: redirect_uri_mismatch —
  * Google Cloud Console → Credentials → OAuth 2.0 Client ID → Authorized redirect
  * URIs me ye EXACT URL paste karo" dikhta tha, jabki uske liye sirf itna kaafi
- * tha: "Google se login abhi nahi ho paya, email ya mobile OTP use karo."
+ * tha: "Google sign-in abhi complete nahi hua; dobara try karo ya email/password se sign in karo."
  *
  * Isliye ab ek hi choke point hai:
  *
@@ -131,7 +131,7 @@ export function displayError(raw?: string | null, fallback?: string): string {
 
 /** Google OAuth config toota hua hai — user ki galti nahi. */
 export const GOOGLE_UNAVAILABLE =
-  'Google sign-in is temporarily unavailable. Please continue with your email and password, or with a mobile OTP.';
+  'Google sign-in could not complete. Please try again, or sign in with your email and password.';
 
 /** Email bhejne wala provider kaam nahi kar raha. */
 export const EMAIL_UNAVAILABLE =

@@ -60,8 +60,10 @@ export interface GoogleLoginCheckReport {
   appOrigin: string;
   routes: GoogleRouteCheck[];
   /**
-   * Which route the "Continue with Google" button should use, or null when the
-   * check could not decide (the caller then keeps its own default ordering).
+   * Which route the "Continue with Google" button should use, or null when no
+   * configured route is currently usable. A missing report is distinct from a
+   * complete report with `prefer: null`: the latter must not trigger a known-
+   * broken route.
    */
   prefer: GoogleRouteName | null;
   /** Copy-paste list for Google Cloud → Authorized redirect URIs. */
@@ -89,34 +91,37 @@ export function routeIsMismatched(
 }
 
 /**
- * Which route should the Google button take? — FIREBASE-FIRST.
+ * Which route should the Google button take? — Supabase redirect first, Firebase
+ * backup. Supabase creates the app's normal database-backed auth session and
+ * uses a top-level redirect instead of a popup (more reliable with mobile and
+ * privacy-restricted browsers).
  *
- * Kept as a pure function (no I/O) so the decision is unit-testable and so the
- * caller can fall back to its own default when the answer is `null`:
- *   1. the server's explicit `prefer` wins (it reflects the fresh probe);
- *   2. otherwise a route Google verifiably accepts wins — FIREBASE first, then
- *      Supabase (owner's rule: "pehle Firebase, agar na ho to Supabase");
- *   3. otherwise a route that is merely configured beats one Google has already
- *      rejected or that this build cannot use at all;
- *   4. if nothing can be said, answer null and let the caller decide (the
- *      caller's default is also Firebase-first).
+ * This stays pure so route selection can be tested independently of either SDK.
+ * A verified working route wins; Supabase wins when both work. When neither is
+ * verified, try the configured Supabase redirect before Firebase, but never
+ * choose a route the latest check marked as broken. The computed route is
+ * intentionally preferred over a stale `report.prefer` value from an older
+ * server deployment.
  */
 export function preferredGoogleRoute(
   report: GoogleLoginCheckReport | null | undefined
 ): GoogleRouteName | null {
   if (!report || !Array.isArray(report.routes)) return null;
-  if (report.prefer === 'supabase' || report.prefer === 'firebase') return report.prefer;
 
   const byRoute = (name: GoogleRouteName) => report.routes.find((r) => r.route === name);
   const supabase = byRoute('supabase');
   const firebase = byRoute('firebase');
+  const isViable = (route: GoogleRouteCheck | undefined): boolean =>
+    Boolean(
+      route?.configured &&
+        route.verdict !== 'mismatch' &&
+        route.verdict !== 'provider_disabled' &&
+        route.verdict !== 'not_configured'
+    );
 
-  // FIREBASE-FIRST: when both routes check out, Google goes through Firebase.
-  if (firebase?.verdict === 'ok') return 'firebase';
-  if (supabase?.verdict === 'ok') return 'supabase';
-  // Neither route is verified-good. Prefer the one that is at least configured
-  // (Firebase first) over one Google has rejected or this build cannot use.
-  if (firebase?.configured) return 'firebase';
-  if (supabase?.configured) return 'supabase';
+  if (supabase?.configured && supabase.verdict === 'ok') return 'supabase';
+  if (firebase?.configured && firebase.verdict === 'ok') return 'firebase';
+  if (isViable(supabase)) return 'supabase';
+  if (isViable(firebase)) return 'firebase';
   return null;
 }

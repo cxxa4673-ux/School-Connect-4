@@ -158,11 +158,25 @@ describe('fetchGoogleLoginCheck', () => {
 });
 
 describe('googleRouteAdvice', () => {
-  it('follows the server verdict', async () => {
+  it('follows the current provider verdict', async () => {
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue(jsonResponse(report())));
     await fetchGoogleLoginCheck();
 
     expect(googleRouteAdvice()).toBe('firebase');
+  });
+
+  it('prefers Supabase when both routes are healthy even if the cached preference is old', async () => {
+    const current = report({
+      routes: [
+        { ...report().routes[0], verdict: 'ok' },
+        { ...report().routes[1], verdict: 'ok' },
+      ],
+      prefer: 'firebase',
+    });
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(jsonResponse(current)));
+    await fetchGoogleLoginCheck();
+
+    expect(googleRouteAdvice()).toBe('supabase');
   });
 
   it('a route Google already rejected stays rejected without a report', () => {
@@ -171,9 +185,70 @@ describe('googleRouteAdvice', () => {
     expect(googleRouteAdvice()).toBe('firebase');
   });
 
-  it('a rejected Firebase route sends the button back to Supabase', () => {
+  it('a rejected Firebase route sends the button back to Supabase when no report exists', () => {
     rememberBrokenGoogleRoute('firebase');
     expect(googleRouteAdvice()).toBe('supabase');
+  });
+
+  it('keeps avoiding a remembered failure when a fresh report is only inconclusive', async () => {
+    rememberBrokenGoogleRoute('supabase');
+    const current = report({
+      routes: [
+        { ...report().routes[0], verdict: 'unknown' },
+        { ...report().routes[1], verdict: 'unknown' },
+      ],
+      prefer: 'supabase',
+    });
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(jsonResponse(current)));
+    await fetchGoogleLoginCheck();
+
+    expect(googleRouteAdvice()).toBe('firebase');
+    expect(rememberedBrokenRoute()).toBe('supabase');
+  });
+
+  it('uses the current server verdict instead of a stale remembered route', async () => {
+    rememberBrokenGoogleRoute('firebase');
+    const current = report({
+      routes: [
+        {
+          route: 'supabase',
+          configured: true,
+          verdict: 'mismatch',
+          clientId: '',
+          redirectUri: 'https://proj.supabase.co/auth/v1/callback',
+          detail: 'Supabase route now rejected.',
+        },
+        {
+          route: 'firebase',
+          configured: true,
+          verdict: 'ok',
+          clientId: '',
+          redirectUri: 'https://proj.firebaseapp.com/__/auth/handler',
+          detail: 'Firebase route is healthy now.',
+        },
+      ],
+      prefer: 'firebase',
+    });
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(jsonResponse(current)));
+    await fetchGoogleLoginCheck();
+
+    expect(googleRouteAdvice()).toBe('firebase');
+    expect(rememberedBrokenRoute()).toBe(null);
+  });
+
+  it('does not use an old preference when the current report says both routes are broken', async () => {
+    rememberBrokenGoogleRoute('firebase');
+    const current = report({
+      routes: [
+        { ...report().routes[0], verdict: 'provider_disabled' },
+        { ...report().routes[1], verdict: 'mismatch' },
+      ],
+      prefer: 'firebase',
+    });
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(jsonResponse(current)));
+    await fetchGoogleLoginCheck();
+
+    expect(googleRouteAdvice()).toBe(null);
   });
 
   it('clearing the memory restores "no opinion"', () => {

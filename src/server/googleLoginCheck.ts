@@ -454,32 +454,26 @@ function unique(list: string[]): string[] {
 /**
  * Which route should the button take, given what Google told us?
  *
- * FIREBASE-FIRST (owner's rule: "pehle Firebase, agar Firebase na ho to
- * Supabase"): when Google accepts the Firebase handler URI, Google sign-in goes
- * through Firebase. Supabase OAuth wins only when Firebase cannot be used for
- * this deployment — Firebase not configured, or Google has rejected the
- * Firebase handler while the Supabase callback is accepted. A dead button is
- * never preferred over a working route either way.
+ * SUPABASE REDIRECT FIRST: it is the same auth authority that owns app data and
+ * opens Google as a top-level redirect (no popup or third-party-cookie
+ * dependency). Firebase remains the automatic backup when Supabase is absent,
+ * disabled, or Google has rejected its callback. Prefer a route Google has
+ * actually accepted; when neither is verified, try Supabase first only if it
+ * is configured and not known to be broken.
  */
 export function choosePreferredRoute(routes: GoogleRouteCheck[]): GoogleRouteName | null {
   const byRoute = (name: GoogleRouteName) => routes.find((r) => r.route === name);
   const supabase = byRoute('supabase');
   const firebase = byRoute('firebase');
 
-  // Firebase is the primary route when Google verifiably accepts it.
-  if (firebase?.verdict === 'ok') return 'firebase';
-  if (supabase?.verdict === 'ok') return 'supabase';
-  // Firebase is the only Google route in this build → use it.
-  if (firebase?.configured && !supabase?.configured) return 'firebase';
-  // Supabase is the only route that could work (Firebase absent).
-  if (supabase?.configured && !firebase?.configured) return 'supabase';
-  // Google has already rejected one route: use the other configured one.
-  if (firebase?.verdict === 'mismatch' && supabase?.configured) return 'supabase';
-  if (supabase?.verdict === 'mismatch' && firebase?.configured) return 'firebase';
-  if (supabase?.verdict === 'provider_disabled' && firebase?.configured) return 'firebase';
-  // Firebase present but unverified + Supabase absent/disabled: still default
-  // to the owner's chosen primary (Firebase) rather than null.
-  if (firebase?.configured) return 'firebase';
+  // The direct redirect route is primary when it is confirmed to work.
+  if (supabase?.configured && supabase.verdict === 'ok') return 'supabase';
+  if (firebase?.configured && firebase.verdict === 'ok') return 'firebase';
+
+  // If neither is verified-good, use only a route that is configured and not
+  // already known to fail. Supabase redirect remains the tie-break for unknown.
+  if (supabase?.configured && supabase.verdict === 'unknown') return 'supabase';
+  if (firebase?.configured && firebase.verdict === 'unknown') return 'firebase';
   return null;
 }
 
@@ -511,7 +505,7 @@ export function buildSteps(input: {
       missing.some((r) => r.route === 'firebase')
         ? 'Firebase route: set the six VITE_FIREBASE_* values, then enable Google under Firebase → Authentication → Sign-in method.'
         : '',
-      'Email + Password and Mobile OTP work right now.',
+      'Email + Password sign-in is available while Google OAuth is fixed.',
     ].filter(Boolean);
   }
 
@@ -547,7 +541,7 @@ export function buildSteps(input: {
     );
   }
   steps.push(
-    `${n++}) Phir "Continue with Google" dobara dabao (ya is page par Re-check). Tab tak Email/Password ya Mobile OTP se login kar sakte ho.`
+    `${n++}) Phir "Continue with Google" dobara dabao (ya is page par Re-check). Tab tak Email/Password se sign in kar sakte ho.`
   );
   return steps;
 }

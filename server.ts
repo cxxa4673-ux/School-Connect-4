@@ -58,6 +58,7 @@ import { createPaymentRouter } from './src/server/paymentRoutes';
 import { screenUpload } from './src/lib/uploadGuard';
 import { fetchNcertPdf } from './src/server/ncertProxy';
 import { runGoogleLoginCheck } from './src/server/googleLoginCheck';
+import { resolveRequestOrigin } from './src/server/requestOrigin';
 import type { GoogleRouteName, GoogleVerdict } from './src/lib/googleCheckTypes';
 import { runAuthDiagnostics } from './src/server/authDiagnostics';
 import { runChatDeliveryHealth } from './src/server/chatDeliveryHealth';
@@ -1973,7 +1974,10 @@ app.get('/api/ai/status', (_req: Request, res: Response) => {
 // stay public (login routing depends on it), it answers with the routing half
 // only, and hands the deployer half to a caller holding AUTH_DIAGNOSTICS_KEY.
 const GOOGLE_CHECK_TTL_MS = 5 * 60 * 1000;
-let googleCheckCache: { at: number; value: Awaited<ReturnType<typeof runGoogleLoginCheck>> } | null = null;
+const googleCheckCache = new Map<
+  string,
+  { at: number; value: Awaited<ReturnType<typeof runGoogleLoginCheck>> }
+>();
 
 const googleCheckLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
@@ -2021,18 +2025,22 @@ app.get('/api/auth/google-check', googleCheckLimiter, async (req: Request, res: 
   // The dev panel asks with `x-dev-key` and gets the full report; everyone else
   // gets the routing decision only.
   const maySeeDetail = devKeyMatches(req);
-  if (!refresh && googleCheckCache && Date.now() - googleCheckCache.at < GOOGLE_CHECK_TTL_MS) {
-    const cached = { ...googleCheckCache.value, cached: true };
+  // Same-origin GET fetches commonly have no Origin header. Resolve the actual
+  // public request host before consulting cache; localhost must never be
+  // inherited from ALLOWED_ORIGIN[0] in a production login check.
+  const appOrigin = resolveRequestOrigin({
+    headerOrigin: req.headers.origin,
+    protocol: req.protocol,
+    host: req.get('host'),
+    configuredOrigins: ALLOWED_ORIGIN,
+    production: IS_PROD,
+  });
+  const cacheKey = appOrigin || 'no-public-origin';
+  const cachedEntry = googleCheckCache.get(cacheKey);
+  if (!refresh && cachedEntry && Date.now() - cachedEntry.at < GOOGLE_CHECK_TTL_MS) {
+    const cached = { ...cachedEntry.value, cached: true };
     return res.json(maySeeDetail ? cached : { ...publicGoogleCheck(cached), cached: true });
   }
-
-  // The origin the button is clicked from decides which JavaScript origins and
-  // which Firebase authorized domain matter.
-  const headerOrigin = String(req.headers.origin || '').trim();
-  const appOrigin =
-    headerOrigin ||
-    (ALLOWED_ORIGIN[0] ?? '') ||
-    `${req.protocol}://${req.get('host') || ''}`;
 
   try {
     const report = await runGoogleLoginCheck({
@@ -2043,7 +2051,12 @@ app.get('/api/auth/google-check', googleCheckLimiter, async (req: Request, res: 
       googleClientId: envValue('GOOGLE_OAUTH_CLIENT_ID') || envValue('VITE_GOOGLE_CLIENT_ID'),
       appOrigin: appOrigin.replace(/\/+$/, ''),
     });
-    googleCheckCache = { at: Date.now(), value: report };
+    // Bound the cache even when many preview/custom domains hit the endpoint.
+    if (googleCheckCache.size >= 20 && !googleCheckCache.has(cacheKey)) {
+      const oldestKey = googleCheckCache.keys().next().value;
+      if (oldestKey !== undefined) googleCheckCache.delete(oldestKey);
+    }
+    googleCheckCache.set(cacheKey, { at: Date.now(), value: report });
     return res.json(maySeeDetail ? report : publicGoogleCheck(report));
   } catch (err: any) {
     console.warn('[google-check] diagnosis failed:', err?.message || err);
@@ -2281,37 +2294,24 @@ app.get('/api/auth/diagnostics', devDiagnosticsGate, authDiagLimiter, async (req
     supabase: req.query.clientSupabase === undefined ? undefined : req.query.clientSupabase === '1',
     firebase: req.query.clientFirebase === undefined ? undefined : req.query.clientFirebase === '1',
   };
-  const cacheKey = JSON.stringify(client);
+  // Resolve before cache lookup: the same deployment may be reached through a
+  // production domain, a preview URL, or localhost, and each needs its own
+  // auth/redirect check.
+  const appOrigin = resolveRequestOrigin({
+    headerOrigin: req.headers.origin,
+    protocol: req.protocol,
+    host: req.get('host'),
+    configuredOrigins: ALLOWED_ORIGIN,
+    production: IS_PROD,
+  });
+  const cacheKey = JSON.stringify({ client, appOrigin });
 
   const hit = authDiagCache.get(cacheKey);
   if (!refresh && hit && Date.now() - hit.at < AUTH_DIAG_TTL_MS) {
     return res.json({ ...hit.value, cached: true });
   }
-  // One entry per client-shape is plenty; never let this grow without bound.
-  if (authDiagCache.size > 20) authDiagCache.clear();
-
-  /**
-   * Which origin the Google/Firebase checks should be run against.
-   *
-   * FIX: this used to take `ALLOWED_ORIGIN[0]`, and on this deployment that
-   * entry is `http://localhost:3000` — so the LIVE report told the owner to add
-   * "localhost:3000" to Firebase's authorized domains and probed Google with a
-   * redirect_to nobody will ever use. Order now: the caller's own Origin, then
-   * the public host this request arrived on (`trust proxy` is on, so on Vercel
-   * that is the real domain), then a configured origin that is not a loopback
-   * address. In production a loopback origin is never reported as the app origin.
-   */
-  const isLoopbackOrigin = (u: string) =>
-    /^https?:\/\/(localhost|127\.0\.0\.1|\[::1\])(:\d+)?(\/|$)/i.test(u);
-  const headerOrigin = String(req.headers.origin || '').trim();
-  const requestOrigin = `${req.protocol}://${req.get('host') || ''}`.replace(/\/+$/, '');
-  const configuredPublicOrigin = ALLOWED_ORIGIN.find((o) => !isLoopbackOrigin(o)) || '';
-  const originCandidates = [headerOrigin, requestOrigin, configuredPublicOrigin].filter(Boolean);
-  const appOrigin = (
-    (IS_PROD ? originCandidates.find((o) => !isLoopbackOrigin(o)) : originCandidates[0]) ||
-    originCandidates[0] ||
-    ''
-  ).replace(/\/+$/, '');
+  // One entry per client/origin shape is plenty; never let this grow without bound.
+  if (authDiagCache.size >= 20 && !authDiagCache.has(cacheKey)) authDiagCache.clear();
 
   try {
     const report = await runAuthDiagnostics({

@@ -180,8 +180,8 @@ describe('runGoogleLoginCheck', () => {
 
     expect(report.routes.find((r) => r.route === 'supabase')?.verdict).toBe('ok');
     expect(report.routes.find((r) => r.route === 'firebase')?.verdict).toBe('ok');
-    // FIREBASE-FIRST: when Google accepts both, the button takes Firebase.
-    expect(report.prefer).toBe('firebase');
+    // The first-party Supabase redirect wins when both routes are accepted.
+    expect(report.prefer).toBe('supabase');
     expect(report.addRedirectUris).toEqual([]);
     expect(report.steps.join(' ')).toMatch(/ready/i);
   });
@@ -332,8 +332,8 @@ describe('choosePreferredRoute / preferredGoogleRoute', () => {
     detail: '',
   });
 
-  it('FIREBASE-FIRST: prefers Firebase when Google accepts both routes', () => {
-    expect(choosePreferredRoute([route('supabase', 'ok'), route('firebase', 'ok')])).toBe('firebase');
+  it('prefers the Supabase redirect when Google accepts both routes', () => {
+    expect(choosePreferredRoute([route('supabase', 'ok'), route('firebase', 'ok')])).toBe('supabase');
   });
 
   it('prefers Firebase when Google rejects the Supabase callback', () => {
@@ -372,6 +372,71 @@ describe('choosePreferredRoute / preferredGoogleRoute', () => {
     expect(preferredGoogleRoute(undefined)).toBe(null);
     expect(preferredGoogleRoute({} as never)).toBe(null);
   });
+
+  it('prefers Supabase when both routes are healthy, even if a cached server preference is stale', () => {
+    const report = {
+      checkedAt: new Date().toISOString(),
+      appOrigin: 'https://app.example.com',
+      routes: [route('supabase', 'ok'), route('firebase', 'ok')],
+      prefer: 'firebase' as const,
+      addRedirectUris: [],
+      addOrigins: [],
+      steps: [],
+    };
+    expect(preferredGoogleRoute(report)).toBe('supabase');
+  });
+
+  it('uses the Supabase redirect as the default when both configured verdicts are unknown', () => {
+    const report = {
+      checkedAt: new Date().toISOString(),
+      appOrigin: 'https://app.example.com',
+      routes: [route('supabase', 'unknown'), route('firebase', 'unknown')],
+      prefer: 'firebase' as const,
+      addRedirectUris: [],
+      addOrigins: [],
+      steps: [],
+    };
+    expect(preferredGoogleRoute(report)).toBe('supabase');
+  });
+
+  it('does not obey an explicit preference when that route is currently rejected', () => {
+    const report = {
+      checkedAt: new Date().toISOString(),
+      appOrigin: 'https://app.example.com',
+      routes: [route('supabase', 'ok'), route('firebase', 'mismatch')],
+      prefer: 'firebase' as const,
+      addRedirectUris: [],
+      addOrigins: [],
+      steps: [],
+    };
+    expect(preferredGoogleRoute(report)).toBe('supabase');
+  });
+
+  it('uses a verified-good alternate route over an unverified preference', () => {
+    const report = {
+      checkedAt: new Date().toISOString(),
+      appOrigin: 'https://app.example.com',
+      routes: [route('supabase', 'ok'), route('firebase', 'unknown')],
+      prefer: 'firebase' as const,
+      addRedirectUris: [],
+      addOrigins: [],
+      steps: [],
+    };
+    expect(preferredGoogleRoute(report)).toBe('supabase');
+  });
+
+  it('returns no route when both configured providers are known to be unusable', () => {
+    const report = {
+      checkedAt: new Date().toISOString(),
+      appOrigin: 'https://app.example.com',
+      routes: [route('supabase', 'provider_disabled'), route('firebase', 'mismatch')],
+      prefer: 'firebase' as const,
+      addRedirectUris: [],
+      addOrigins: [],
+      steps: [],
+    };
+    expect(preferredGoogleRoute(report)).toBe(null);
+  });
 });
 
 describe('buildSteps', () => {
@@ -408,7 +473,8 @@ describe('buildSteps', () => {
     expect(text).toContain('console.cloud.google.com/apis/credentials');
     expect(text).toContain('https://proj.firebaseapp.com/__/auth/handler');
     expect(text).toContain('Authorized JavaScript origins');
-    expect(text).toMatch(/Email\/Password|Mobile OTP/);
+    expect(text).toMatch(/Email\/Password/);
+    expect(text).not.toMatch(/Mobile OTP/i);
   });
 
   it('does not claim "ready" while a route is still unverified', () => {

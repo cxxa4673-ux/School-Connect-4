@@ -15,9 +15,16 @@ import {
 import {
   clearRememberedBrokenRoute,
   prefetchGoogleLoginCheck,
+  rememberedBrokenRoute,
   rememberBrokenGoogleRoute,
 } from '../../lib/googleLoginCheck';
-import { signInWithGoogleViaFirebase, clearGoogleRoute } from '../../services/authService';
+import {
+  signInWithGoogleViaFirebase,
+  clearGoogleRoute,
+  googleFallbackAlreadyTried as fallbackAlreadyTried,
+  markGoogleFallbackTried as markFallbackTried,
+  clearGoogleFallbackTried as clearFallbackTried,
+} from '../../services/authService';
 import { GOOGLE_UNAVAILABLE, userFacingMessage } from '../../lib/userFacingError';
 import { isDevPanelEnabled } from '../../lib/devPanel';
 import { DevOnly, NotDev } from './DevOnly';
@@ -74,25 +81,6 @@ function clearOAuthUrl() {
  */
 type OauthPhase = 'idle' | 'processing' | 'switching' | 'error';
 
-/** Only ever fall back once per page load, so a broken loop cannot form. */
-const FALLBACK_TRIED_KEY = 'sc_google_fb_fallback';
-
-function fallbackAlreadyTried(): boolean {
-  try {
-    return sessionStorage.getItem(FALLBACK_TRIED_KEY) === '1';
-  } catch {
-    return false;
-  }
-}
-
-function markFallbackTried(): void {
-  try {
-    sessionStorage.setItem(FALLBACK_TRIED_KEY, '1');
-  } catch {
-    /* ignore */
-  }
-}
-
 /** Explicit opt-in to the old spec card; the dark card is the default. */
 function readStandaloneOptIn(): boolean {
   try {
@@ -137,19 +125,18 @@ export const LoginPage: React.FC<{ brandHeadingLevel?: 1 | 2; compact?: boolean 
 
   const app = useContext(AppContext);
 
-  // Google route diagnosis must finish BEFORE the button is clicked. A fetch
-  // inside the click handler can outlive the browser's popup activation, so
-  // warm the public routing-only verdict for both auth layouts (dark + legacy
-  // standalone) as soon as this page mounts. The full diagnostics panel remains
-  // developer-only.
+  // Warm the public route verdict on page load, never inside the click handler.
+  // This lets the button select a healthy route immediately, while a slow or
+  // unavailable check cannot block the direct redirect. Clear a remembered
+  // failure only when THAT route gets a positive healthy verdict; an unknown
+  // check must not send the next attempt back through a known-broken route.
   useEffect(() => {
     let alive = true;
     void prefetchGoogleLoginCheck().then((report) => {
       if (!alive || !report) return;
-      const stillBad = report.routes?.some(
-        (route) => route.verdict === 'mismatch' || route.verdict === 'provider_disabled'
-      );
-      if (!stillBad) clearRememberedBrokenRoute();
+      const remembered = rememberedBrokenRoute();
+      const rememberedCheck = report.routes?.find((route) => route.route === remembered);
+      if (remembered && rememberedCheck?.configured && rememberedCheck.verdict === 'ok') clearRememberedBrokenRoute();
     });
     return () => {
       alive = false;
@@ -181,12 +168,14 @@ export const LoginPage: React.FC<{ brandHeadingLevel?: 1 | 2; compact?: boolean 
       clearGoogleRoute();
 
       if (result.ok && result.user) {
+        clearFallbackTried();
         app?.applyAuthResult(result);
         setOauthPhase('idle');
         return;
       }
-      if (result.ok) return; // redirect flow in progress — keep the spinner up
+      if (result.ok) return; // redirect flow in progress — keep the marker through return
 
+      clearFallbackTried();
       setOauthError(
         `${why} We also tried Firebase and it could not finish: ${result.error || 'unknown error'}`
       );
@@ -211,16 +200,20 @@ export const LoginPage: React.FC<{ brandHeadingLevel?: 1 | 2; compact?: boolean 
         rememberBrokenGoogleRoute('supabase');
       }
       // A provider/config failure is the deployment's fault, not the visitor's:
-      // shift to Firebase instead of showing a dead end. A deliberate cancel is
-      // never retried.
-      if (shouldAutoFallbackToFirebase(code, description) && isFirebaseConfigured() && !fallbackAlreadyTried()) {
-        void finishWithFirebase(message);
-        return;
+      // remember Supabase as unavailable and finish the same Google sign-in via
+      // Firebase. A deliberate cancel is never remembered or retried.
+      if (shouldAutoFallbackToFirebase(code, description)) {
+        rememberBrokenGoogleRoute('supabase');
+        if (isFirebaseConfigured() && !fallbackAlreadyTried()) {
+          void finishWithFirebase(message);
+          return;
+        }
       }
       setOauthError(message);
       setOauthPhase('error');
       clearOAuthUrl();
       clearGoogleRoute();
+      clearFallbackTried();
       return;
     }
 
@@ -237,6 +230,7 @@ export const LoginPage: React.FC<{ brandHeadingLevel?: 1 | 2; compact?: boolean 
       setOauthErrorCode('timeout');
       setOauthPhase('error');
       clearOAuthUrl();
+      clearFallbackTried();
     }, OAUTH_TIMEOUT_MS);
 
     return () => clearTimeout(t);
@@ -336,8 +330,7 @@ export const LoginPage: React.FC<{ brandHeadingLevel?: 1 | 2; compact?: boolean 
                   nothing you typed was wrong.
                 </p>
                 <p className="text-xs leading-relaxed text-slate-300">
-                  You can sign in right now with <b className="text-slate-100">Email + Password</b> or{' '}
-                  <b className="text-slate-100">Mobile OTP</b>. Tap “Retry Login” to try Google once more.
+                  You can sign in right now with <b className="text-slate-100">Email + Password</b>. Tap “Retry Login” to try Google once more.
                 </p>
               </div>
             </NotDev>
@@ -428,7 +421,7 @@ export const LoginPage: React.FC<{ brandHeadingLevel?: 1 | 2; compact?: boolean 
                   <CheckCircle className="w-3.5 h-3.5" /> Temporary workaround:
                 </p>
                 <p className="text-xs leading-relaxed text-emerald-100/90">
-                  Jab tak redirect URI fix nahi hota, tum <b>Email + Password</b> ya <b>Mobile OTP</b> se turant login kar sakte ho.
+                  Jab tak Google route fix nahi hota, tum <b>Email + Password</b> se sign in kar sakte ho.
                   Ya phir Firebase backup se Google try kar sakte ho (agar Firebase me Google enabled hai, to app apne aap wahan se retry karega).
                 </p>
               </div>
