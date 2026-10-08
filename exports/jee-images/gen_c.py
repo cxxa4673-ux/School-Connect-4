@@ -1,43 +1,68 @@
 #!/usr/bin/env python3
-"""Pattern C generator: year ka next chunk (text blob + image URLs).
-Usage: python3 gen_c.py <year> <count>
-Prints: (1) TEXT blob for append_text, (2) image URL list (svg via wsrv).
-State: .doc-progress.json  {docs: {year: doc_id}, done: [files]}
-Flow per chunk: append_text(blob) -> get_document_end_index -> batch(images at end-1+i)
+"""Pattern C v2: era docs, computed indices (no get_document_end_index needed).
+Usage:
+  gen_c.py commit                    -> pending files -> done, E -> E_new
+  gen_c.py abort                     -> discard pending (E unchanged)
+  gen_c.py <years_csv> <n>           -> commit pending, print next chunk (TEXT, IMG_START, URLS)
+State (.doc-progress.json): active_doc, E, done[], pending{files, E_new}
 """
-import json, re, sys, urllib.parse
+import json, sys, urllib.parse
+
+state = json.load(open('.doc-progress.json'))
+
+def save():
+    json.dump(state, open('.doc-progress.json', 'w'), indent=1)
 
 if sys.argv[1] == 'commit':
-    s = json.load(open('.doc-progress.json'))
-    s['done'] = list(dict.fromkeys(s.get('done', []) + s.get('pending_c', [])))
-    s['pending_c'] = []
-    json.dump(s, open('.doc-progress.json', 'w'), indent=1)
-    print(f"committed: done={len(s['done'])}")
-    sys.exit(0)
-year, count = int(sys.argv[1]), int(sys.argv[2])
-state = json.load(open('.doc-progress.json'))
-wl = json.load(open('worklist_v2.json'))
-y = next(w for w in wl if w['year'] == year)
-done = set(state.get('done', []))
-remaining = [e for e in y['files'] if e['f'] not in done]
-chunk = remaining[:count]
+    p = state.pop('pending', None)
+    if p:
+        state['done'] = list(dict.fromkeys(state['done'] + p['files']))
+        state['E'] = p['E_new']
+    save(); print(f"committed done={len(state['done'])} E={state.get('E')}"); sys.exit(0)
+if sys.argv[1] == 'abort':
+    state.pop('pending', None); save(); print("pending discarded"); sys.exit(0)
+if sys.argv[1] == 'newdoc':
+    state['active_doc'] = sys.argv[2]; state['E'] = 2; state.pop('pending', None)
+    save(); print(f"active_doc={sys.argv[2]} E=2"); sys.exit(0)
 
-lines, urls, last_q = [], [], None
+years = [int(y) for y in sys.argv[1].split(',')]
+n = int(sys.argv[2])
+p = state.pop('pending', None)
+if p:  # commit previous chunk
+    state['done'] = list(dict.fromkeys(state['done'] + p['files']))
+    state['E'] = p['E_new']
+wl = json.load(open('worklist_v2.json'))
+by_year = {w['year']: w for w in wl}
+done = set(state['done'])
+files = [e for y in years for e in by_year[y]['files'] if e['f'] not in done]
+chunk = files[:n]
+
+lines = []
+last_q = last_shift = None
 for e in chunk:
+    if e['shift'] != last_shift:
+        lines.append(f"\n===== {e['shift']} =====")
+        last_shift = e['shift']; last_q = None
     if e['qid'] != last_q:
-        lines.append(f"\n■ {e['qid']} | {e['subject']} | {e['chapter']}")
+        lines.append(f"■ {e['qid']} | {e['subject']} | {e['chapter']}")
         last_q = e['qid']
     base = e['f'].split('/')[-1]
     tag = ' (svg to png)' if e['u'].endswith('.svg') else ''
     lines.append(f"▸ {base} [line {e['line']}]{tag}")
-    urls.append("https://wsrv.nl/?url=" + urllib.parse.quote(e['u'], safe='') + "&output=png"
-                if e['u'].lower().endswith('.svg') else e['u'])
-
-state['pending_c'] = [e['f'] for e in chunk]
-json.dump(state, open('.doc-progress.json', 'w'), indent=1)
+TEXT = "\n" + "\n".join(lines) + "\n"
+L = len(TEXT.encode('utf-16-le')) // 2
+E_before = state['E']
+E_after = E_before + L
+urls = []
+for e in chunk:
+    u = e['u']
+    if u.lower().endswith('.svg'):
+        u = "https://wsrv.nl/?url=" + urllib.parse.quote(u, safe='') + "&output=png&w=1200"
+    urls.append(u)
+state['pending'] = {'files': [e['f'] for e in chunk], 'E_new': E_after + len(chunk)}
+save()
 print("=== TEXT ===")
-print("\n".join(lines) + "\n")
-print("=== URLS ===")
-for u in urls:
-    print(u)
-print(f"=== INFO: year={year} chunk={len(chunk)} year_remaining={len(remaining)-len(chunk)} ===")
+print(TEXT)
+print(f"=== IMG_START {E_after - 1} COUNT {len(chunk)} ===")
+for u in urls: print(u)
+print(f"=== INFO doc={state['active_doc']} era_remaining={len(files)-len(chunk)} E_will_be={E_after + len(chunk)} ===")
