@@ -9,7 +9,7 @@ import { TestSeriesList } from '../test-engine/TestSeriesList';
 import { SubjectPage } from './SubjectPage';
 import { ChapterPage } from './ChapterPage';
 import { NeetPyqQuestionFilters, type NeetQuestionSelection } from './NeetPyqQuestionFilters';
-import { NeetPaperReferences } from './NeetPaperReferences';
+import { dropRetiredRecords } from '../../lib/retiredContent';
 import { fetchQuestionsSafe, isCollectionTruncated } from '../../services/dataService';
 import { getStorageMode } from '../../lib/config';
 import { mergeDemoQuestions } from '../../lib/pyqEnrich';
@@ -282,7 +282,8 @@ export const PYQExplorer: React.FC = () => {
     if (completeExamBank !== null && examMatches(completeExamBank.exam, selectedExam)) {
       for (const q of completeExamBank.rows) merged.set(q.id, q);
     }
-    const rows = [...merged.values()];
+    // Retired practice rows (see src/lib/retiredContent.ts) never reach any PYQ view.
+    const rows = dropRetiredRecords([...merged.values()]);
     // Even a demo account must not mistake the hardcoded q_bio_1 for a
     // verified 2024 NEET PYQ. Keep demo examples out of NEET paper/test views.
     return isNeetExam ? rows.filter((q) => !isDemoRecord(q)) : rows;
@@ -476,7 +477,7 @@ export const PYQExplorer: React.FC = () => {
           <p className="font-bold text-white">No questions available yet</p>
           <p className="text-xs text-slate-300">
             {isNeetExam
-              ? 'NEET ke dated paper references neeche alag se dikhte hain; woh questions ya ready tests nahi hain. Verified questions, keys aur solutions admin upload karega tabhi practice aur filters mein milenge.'
+              ? 'NEET-UG ke PYQ papers abhi live nahi hain. Admin verified question bank install karega, tab yahan year-wise papers, filters aur solutions dikhenge.'
               : isDemoUser(currentUser)
                 ? 'Bank khaali hai; sirf labelled Computer Science demo flow dikhaya ja raha hai.'
                 : 'Is exam ke liye bank mein abhi koi question nahi hai. Admin upload ke baad practice aur tests milenge.'}
@@ -554,11 +555,11 @@ export const PYQExplorer: React.FC = () => {
             transition={{ duration: 0.22 }}
             className="space-y-3"
           >
-            {isNeetExam && (
-              <>
-                <NeetPyqQuestionFilters questions={directoryQuestions} onBuildTest={currentUser.role === 'student' ? buildFromNeetFilters : undefined} />
-                <NeetPaperReferences questions={directoryQuestions} />
-              </>
+            {/* Filters only exist once real NEET questions are in the bank. The
+                dated paper list (catalog metadata, not questions) is an admin
+                reference in the Question Bank tab, not a student-facing section. */}
+            {isNeetExam && directoryQuestions.length > 0 && (
+              <NeetPyqQuestionFilters questions={directoryQuestions} onBuildTest={currentUser.role === 'student' ? buildFromNeetFilters : undefined} />
             )}
 
             {/* subject cards */}
@@ -779,7 +780,7 @@ export const PYQExplorer: React.FC = () => {
               {yearSections.length === 0 && (
                 <div className="p-6 rounded-xl border border-slate-800 bg-slate-900 text-center text-sm text-slate-400">
                   {isNeetExam
-                    ? 'No question-backed practice papers yet. The dated references above are metadata, not uploaded PYQs. An admin must import verified questions.'
+                    ? 'NEET-UG ke PYQ papers abhi live nahi hain. Admin verified question bank install karega, tab yahan year-wise papers dikhenge.'
                     : 'No papers available yet — year-wise papers appear here as questions sync.'}
                 </div>
               )}

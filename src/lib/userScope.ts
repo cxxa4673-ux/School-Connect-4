@@ -42,6 +42,7 @@ export function isDemoUser(user?: Partial<UserProfile> | null): boolean {
   return false;
 }
 
+import { dropRetiredRecords } from './retiredContent';
 import {
   SAMPLE_QUESTIONS,
   INITIAL_TESTS,
@@ -152,8 +153,11 @@ export function resetSyllabusProgress(chapters: SyllabusChapter[] | undefined | 
  */
 export function stripDemoRecords<T>(rows: T[] | undefined | null, user?: Partial<UserProfile> | null): T[] {
   if (!Array.isArray(rows) || rows.length === 0) return [];
-  if (isDemoUser(user)) return rows;
-  return rows.filter((row) => !isDemoRecord(row));
+  // Retired practice content (see src/lib/retiredContent.ts) is dropped for every
+  // account, demo logins included, so it is never shown or written back.
+  const live = dropRetiredRecords(rows);
+  if (isDemoUser(user)) return live;
+  return live.filter((row) => !isDemoRecord(row));
 }
 
 /**
