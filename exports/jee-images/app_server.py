@@ -103,7 +103,7 @@ class Handler(BaseHTTPRequestHandler):
             self._send(200, json.dumps({"ok": ok}))
             self.log(200, f"year={year} claim={'yes' if ok else 'no'}")
         elif p == "/ping":
-            self._send(200, {"ok": True})
+            self._send(200, json.dumps({"ok": True}))
         else:
             self._send(404, {"ok": False})
             self.log(404)
@@ -120,10 +120,10 @@ class Handler(BaseHTTPRequestHandler):
                 import json as _json
                 body = _json.loads(self.rfile.read(length) or b"{}")
                 print(f"[HB] {body}", flush=True)
-                self._send(200, {"ok": True})
+                self._send(200, json.dumps({"ok": True}))
                 self.log(200, "hb")
             except Exception as e:  # noqa: BLE001
-                self._send(400, {"ok": False, "error": str(e)})
+                self._send(400, json.dumps({"ok": False, "error": str(e)}))
             return
         if not self.path.startswith("/upload"):
             self._send(404, {"ok": False})
@@ -137,7 +137,7 @@ class Handler(BaseHTTPRequestHandler):
         name = unquote(os.path.basename(name))
         length = int(self.headers.get("Content-Length") or 0)
         if length <= 0:
-            self._send(400, {"ok": False, "error": "empty"})
+            self._send(400, json.dumps({"ok": False, "error": "empty"}))
             self.log(400)
             return
         dest = os.path.join(DEST, name)
@@ -155,7 +155,7 @@ class Handler(BaseHTTPRequestHandler):
                     received += len(chunk)
             if received != length:
                 os.unlink(tmp)
-                self._send(400, {"ok": False, "error": f"short {received}/{length}"})
+                self._send(400, json.dumps({"ok": False, "error": f"short {received}/{length}"}))
                 self.log(400, name)
                 return
             os.replace(tmp, dest)
