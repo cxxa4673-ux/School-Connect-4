@@ -185,6 +185,8 @@ export function validateQuestion(question: {
   questionType?: string;
   options?: string[];
   correctOptionIndex?: number;
+  /** `multi_correct` (WBJEE Category III) answer set; ignored for other types. */
+  correctOptionIndices?: number[];
   numericalAnswer?: number;
   numericalTolerance?: number;
 }): { valid: boolean; message: string } {
@@ -213,6 +215,21 @@ export function validateQuestion(question: {
   }
   const opts = question.options || [];
   if (opts.length < 2) return { valid: false, message: 'At least 2 options are required.' };
+  if (type === 'multi_correct') {
+    // WBJEE Category III: one or more correct options. Indices must be unique,
+    // in range, and never empty — an empty key would make the question
+    // unanswerable (every tick would grade wrong).
+    const key = Array.from(new Set(question.correctOptionIndices ?? []))
+      .filter((i) => Number.isInteger(i))
+      .sort((a, b) => a - b);
+    if (!key.length) {
+      return { valid: false, message: 'Tick at least one correct option (multi-correct questions can have several).' };
+    }
+    if (key.some((i) => i < 0 || i >= opts.length)) {
+      return { valid: false, message: 'Correct options must point at existing options.' };
+    }
+    return { valid: true, message: 'OK' };
+  }
   if (question.correctOptionIndex === undefined || question.correctOptionIndex < 0 || question.correctOptionIndex >= opts.length) {
     return { valid: false, message: 'A valid correct option is required.' };
   }

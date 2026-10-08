@@ -5,6 +5,7 @@
  * the Revise & Flashcards screen renders and that a student can turn into
  * their own flashcards with one click.
  */
+import { normalizeIndices } from './multiCorrect';
 import type { ChapterKnowledge } from '../data/chapterKnowledge';
 import type { Flashcard, Question, SubjectName } from '../types';
 import type { PracticeEvent } from './preparation';
@@ -123,7 +124,11 @@ export function pickDrillQuestions(questions: Question[], opts: DrillOptions = {
   const count = Math.max(1, Math.min(opts.count ?? 5, 25));
   const pool = questions.filter((q) => {
     if (q.questionType === 'numerical' || !q.options || q.options.length < 2) return false;
-    if (typeof q.correctOptionIndex !== 'number') return false;
+    // multi_correct (Category III) is drillable too — it needs an array key or
+    // the legacy scalar one.
+    if (q.questionType === 'multi_correct') {
+      if (!normalizeIndices(q.correctOptionIndices).length && typeof q.correctOptionIndex !== 'number') return false;
+    } else if (typeof q.correctOptionIndex !== 'number') return false;
     if (opts.exam && !examMatches(q.examType, opts.exam)) return false;
     if (opts.subjects && !opts.subjects.includes(q.subject)) return false;
     if (opts.subject && opts.subject !== 'All' && q.subject !== opts.subject) return false;
@@ -154,7 +159,7 @@ export function pickDrillQuestions(questions: Question[], opts: DrillOptions = {
 export interface WrongAnswer {
   question: Question;
   at: string;
-  answer: number;
+  answer: number | number[];
   attempts: number;
 }
 
@@ -208,9 +213,18 @@ export function chapterQuestionGroups(questions: Question[], exam: string | null
 
 /** Short, one-line answer for a question — used on quiz result rows and card backs. */
 export function answerLabel(q: Question): string {
-  if (q.questionType === 'numerical' || typeof q.correctOptionIndex !== 'number') {
+  if (q.questionType === 'numerical') {
     return q.numericalAnswer !== undefined && q.numericalAnswer !== null ? String(q.numericalAnswer) : '—';
   }
+  if (q.questionType === 'multi_correct') {
+    // WBJEE Category III: name every correct option, "(a) x (c) z".
+    const key = normalizeIndices(q.correctOptionIndices).length
+      ? normalizeIndices(q.correctOptionIndices)
+      : normalizeIndices(q.correctOptionIndex);
+    if (!key.length) return '—';
+    return key.map((i) => `(${String.fromCharCode(97 + i)}) ${q.options?.[i] ?? ''}`.trim()).join(' ');
+  }
+  if (typeof q.correctOptionIndex !== 'number') return '—';
   const opt = q.options?.[q.correctOptionIndex] ?? '';
   return `(${String.fromCharCode(97 + q.correctOptionIndex)}) ${opt}`;
 }

@@ -16,6 +16,7 @@
 import type { Express, Request } from 'express';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { datedNeetPyqError } from '../lib/neetPyqQuestionFormat';
+import { normalizeIndices } from '../lib/multiCorrect';
 import { MAX_EXAM_NAME_LENGTH, catalogEntryId, normalizeExamName } from '../lib/examCatalog';
 import {
   clampMarking,
@@ -188,7 +189,10 @@ export function registerPlatformContent(
     let count: number | null = null;
     let lastErr: any = null;
 
-    const CORE = 'id,exam_type,subject,chapter,topic,year,shift_or_set,difficulty,question_text,question_type,options,correct_option_index,explanation,author_id';
+    // `correct_option_indices` is appended by the multi-correct migration; the
+    // ladder below already retries without unknown columns, so a deploy that
+    // has not run it still lists the bank (without the multi keys).
+    const CORE = 'id,exam_type,subject,chapter,topic,year,shift_or_set,difficulty,question_text,question_type,options,correct_option_index,correct_option_indices,explanation,author_id';
     const attempts = [
       { sel: `${CORE},created_at,deleted_at`, del: true, order: 'created_at' },
       { sel: `${CORE},created_at`, del: false, order: 'created_at' },
@@ -244,6 +248,11 @@ export function registerPlatformContent(
           options: Array.isArray(row.options) ? (row.options as string[]).map(String) : [],
           correctOptionIndex: (row.correct_option_index ?? (row as any).correctOptionIndex) == null
             ? -1 : Number(row.correct_option_index ?? (row as any).correctOptionIndex),
+          // Non-empty only for multi_correct rows — the admin editor renders
+          // those as a checkbox set instead of a single-answer picker.
+          correctOptionIndices: normalizeIndices(
+            row.correct_option_indices ?? (row as any).correctOptionIndices,
+          ),
           explanation: String(row.explanation || ''),
           authorId: String(row.author_id || (row as any).authorId || ''),
           // `updated_at` is the best available stand-in on a deploy that has
@@ -432,6 +441,13 @@ export function registerPlatformContent(
         errors.push(`#${i + 1}: question 10000 aur har option 2000 characters ke andar rakhein`); return;
       }
       const correct = Number(b.correctOptionIndex);
+      // Multi-correct (WBJEE Category III) rows arrive with a SET of correct
+      // indices. Accept both spellings and both shapes (`[0,2]` and the legacy
+      // single number); `questionType` defaults to single_correct so every
+      // existing CSV/JSON import keeps its meaning.
+      const rawType = sanitizeString(b.questionType ?? b.question_type, 30).trim();
+      const isMulti = rawType === 'multi_correct' || Array.isArray(b.correctOptionIndices);
+      const multiKey = normalizeIndices(b.correctOptionIndices ?? b.correct_option_indices);
       const examType = sanitizeString(b.examType ?? b.exam_type, 60).trim();
       const subject = sanitizeString(b.subject, 60).trim();
       const chapter = sanitizeString(b.chapter, 120).trim();
@@ -441,10 +457,20 @@ export function registerPlatformContent(
       const explanation = typeof b.explanation === 'string' ? b.explanation.trim() : '';
       if (!text) { errors.push(`#${i + 1}: questionText khali hai`); return; }
       if (options.length < 2 || options.length > 5 || options.some((o) => !o.trim())) { errors.push(`#${i + 1}: 2–5 nonempty options chahiye`); return; }
-      if (typeof b.correctOptionIndex !== 'number' || !Number.isInteger(correct) || correct < 0 || correct >= options.length) { errors.push(`#${i + 1}: correctOptionIndex galat`); return; }
+      if (isMulti) {
+        // WBJEE Category III: one OR MORE correct options. At least one is
+        // required — a multi question with no key could never be scored.
+        if (!multiKey.length || multiKey.some((idx) => idx >= options.length)) {
+          errors.push(`#${i + 1}: correctOptionIndices galat (kam se kam 1, 0 se ${options.length - 1} ke beech)`);
+          return;
+        }
+      } else if (typeof b.correctOptionIndex !== 'number' || !Number.isInteger(correct) || correct < 0 || correct >= options.length) {
+        errors.push(`#${i + 1}: correctOptionIndex galat`);
+        return;
+      }
       if (!examType || !subject || !chapter) { errors.push(`#${i + 1}: exam/subject/chapter zaroori`); return; }
       if (explanation.length > 10000) { errors.push(`#${i + 1}: explanation 10000 characters se chhota rakhein`); return; }
-      const neetError = datedNeetPyqError({ examType, subject, chapter, topic, year, shiftOrSet, explanation, options, correctOptionIndex: correct });
+      const neetError = datedNeetPyqError({ examType, subject, chapter, topic, year, shiftOrSet, explanation, options, correctOptionIndex: isMulti ? multiKey[0] : correct });
       if (neetError) { errors.push(`#${i + 1}: ${neetError}`); return; }
       // Re-pasting the same sheet must not double the bank silently. Identity
       // ignores case/whitespace/punctuation drift between exports.
@@ -463,12 +489,16 @@ export function registerPlatformContent(
         topic,
         year: sanitizeQuestionYear(b.year),
         shift_or_set: shiftOrSet || null,
-        question_type: 'single_correct',
+        question_type: isMulti ? 'multi_correct' : 'single_correct',
         // One scale for the whole product: the student UI reads Easy/Medium/Hard.
         difficulty: normalizeQuestionDifficulty(b.difficulty),
         question_text: text,
         options,
-        correct_option_index: correct,
+        // The scalar column stays populated (= first correct option) so older
+        // readers and the NOT NULL column keep working; the array is the real
+        // key for multi_correct rows.
+        correct_option_index: isMulti ? multiKey[0] : correct,
+        correct_option_indices: isMulti ? multiKey : null,
         explanation,
         author_id: uid,
         formula_used: sanitizeString(b.formulaUsed, 500).trim(),
@@ -518,7 +548,17 @@ export function registerPlatformContent(
       });
     }
 
-    const { error } = await db.from('questions').insert(fresh);
+    let { error } = await db.from('questions').insert(fresh);
+    // A deploy that has not run the multi-correct migration has no
+    // `correct_option_indices` column. Rather than rejecting every upload (the
+    // single-correct ones would fail too, because PostgREST validates the whole
+    // batch), drop the column and retry — multi rows then keep their scalar
+    // key, which is exactly what the migration backfills from.
+    if (error && /correct_option_indices/i.test(error.message || '')) {
+      console.warn('[platform-content] correct_option_indices column missing — run the multi-correct migration.');
+      const legacyRows = (fresh as Record<string, unknown>[]).map(({ correct_option_indices: _drop, ...rest }) => rest);
+      ({ error } = await db.from('questions').insert(legacyRows));
+    }
     if (error) return bad(res, 'DB_ERROR', `Insert fail hua: ${error.message}`.slice(0, 200), 500);
     const dupTotal = alreadyBanked + duplicatesInBatch.length;
     res.json({
@@ -566,6 +606,27 @@ export function registerPlatformContent(
       }
       patch.correct_option_index = req.body.correctOptionIndex;
     }
+    // Multi-correct edit: the editor sends the whole set, or `null`/[] to turn a
+    // multi question back into a single-answer one.
+    let wantsMulti: boolean | undefined;
+    if (req.body?.questionType !== undefined) {
+      const type = sanitizeString(req.body.questionType, 30).trim();
+      if (!['single_correct', 'multi_correct', 'numerical', 'assertion_reason'].includes(type)) {
+        return bad(res, 'BAD_REQUEST', 'questionType single_correct / multi_correct / numerical / assertion_reason hona chahiye.');
+      }
+      patch.question_type = type;
+      wantsMulti = type === 'multi_correct';
+    }
+    let multiKey: number[] | undefined;
+    if (req.body?.correctOptionIndices !== undefined) {
+      const raw = req.body.correctOptionIndices;
+      if (raw !== null && !Array.isArray(raw)) {
+        return bad(res, 'BAD_REQUEST', 'correctOptionIndices array hona chahiye ([A–D indices]).');
+      }
+      multiKey = normalizeIndices(raw);
+      wantsMulti = multiKey.length ? true : wantsMulti;
+      patch.correct_option_indices = multiKey.length ? multiKey : null;
+    }
     if (req.body?.explanation !== undefined) {
       if (typeof req.body.explanation !== 'string' || req.body.explanation.length > 10000) return bad(res, 'BAD_REQUEST', 'explanation 10000 characters se chhota rakhein.');
       patch.explanation = req.body.explanation.trim();
@@ -587,27 +648,59 @@ export function registerPlatformContent(
     }
     // Validate the resulting *whole row*, not just submitted fields: a partial
     // edit must not turn a complete verified PYQ into a keyless/solutionless one.
-    const { data: existing, error: readError } = await db.from('questions')
-      .select('exam_type,subject,chapter,topic,year,shift_or_set,explanation,options,correct_option_index')
+    const READ_COLUMNS =
+      'exam_type,subject,chapter,topic,year,shift_or_set,explanation,options,correct_option_index,question_type,correct_option_indices';
+    let { data: existing, error: readError } = await db.from('questions')
+      .select(READ_COLUMNS)
       .eq('id', id).maybeSingle();
+    if (readError && /correct_option_indices/i.test(readError.message || '')) {
+      ({ data: existing, error: readError } = await db.from('questions')
+        .select(READ_COLUMNS.replace(',correct_option_indices', ''))
+        .eq('id', id).maybeSingle());
+    }
     if (readError) return bad(res, 'DB_ERROR', 'Validation ke liye question load nahi hua.', 500);
     if (!existing) return bad(res, 'NOT_FOUND', 'Question nahi mila.', 404);
     const merged = { ...existing, ...patch };
     const options = merged.options;
     const index = merged.correct_option_index;
-    if (('options' in patch || 'correct_option_index' in patch) &&
-      (!Array.isArray(options) || options.length < 2 || options.length > 5 ||
-        options.some((o: unknown) => !String(o || '').trim()) ||
-        !Number.isInteger(index) || index < 0 || index >= options.length)) {
+    const mergedType = String(merged.question_type || 'single_correct');
+    const mergedKey = normalizeIndices(merged.correct_option_indices);
+    const optionsTouched = 'options' in patch || 'correct_option_index' in patch || 'correct_option_indices' in patch || 'question_type' in patch;
+    if (optionsTouched && (!Array.isArray(options) || options.length < 2 || options.length > 5 ||
+      options.some((o: unknown) => !String(o || '').trim()))) {
+      return bad(res, 'BAD_REQUEST', 'Options check karein: 2–5 nonempty options chahiye.');
+    }
+    if (mergedType === 'multi_correct') {
+      // The array wins; a legacy row without it still has its scalar key.
+      const key = mergedKey.length ? mergedKey : normalizeIndices(index);
+      if (!key.length || key.some((i) => i < 0 || i >= (options?.length || 0))) {
+        return bad(res, 'BAD_REQUEST', 'Multi-correct question me kam se kam 1 sahi option chuno (A–D range me).');
+      }
+      // Keep the scalar column = first correct option so single-answer readers
+      // (and the pre-migration schema) never see a stale key.
+      if (key[0] !== index || mergedKey.length !== key.length) {
+        patch.correct_option_index = key[0];
+        patch.correct_option_indices = key;
+      }
+    } else if (optionsTouched &&
+      (!Number.isInteger(index) || index < 0 || index >= (options?.length || 0))) {
       return bad(res, 'BAD_REQUEST', 'Options aur sahi answer index check karein.');
     }
     const neetError = datedNeetPyqError({
       examType: merged.exam_type, subject: merged.subject, chapter: merged.chapter,
       topic: merged.topic, year: merged.year, shiftOrSet: merged.shift_or_set,
-      explanation: merged.explanation, options, correctOptionIndex: index,
+      explanation: merged.explanation, options,
+      correctOptionIndex: mergedType === 'multi_correct' ? normalizeIndices(patch.correct_option_index ?? index)[0] : index,
     });
     if (neetError) return bad(res, 'INVALID_PYQ', neetError);
-    const { error } = await db.from('questions').update(patch).eq('id', id);
+    let { error } = await db.from('questions').update(patch).eq('id', id);
+    if (error && /correct_option_indices/i.test(error.message || '')) {
+      // Pre-migration deploy: keep the scalar part of the multi edit, drop the
+      // array column so an otherwise valid edit is not rejected.
+      console.warn('[platform-content] correct_option_indices column missing — multi key not saved.');
+      const { correct_option_indices: _drop, ...legacyPatch } = patch;
+      ({ error } = await db.from('questions').update(legacyPatch).eq('id', id));
+    }
     if (error) return bad(res, 'DB_ERROR', 'Update fail hua.', 500);
     res.json({ ok: true, message: 'Question update ho gaya.' });
   });
@@ -709,6 +802,15 @@ export function registerPlatformContent(
         questionText: String(row.question_text || ''),
         options: Array.isArray(row.options) ? (row.options as string[]).map(String) : [],
         correctOptionIndex: Number(row.correct_option_index) || 0,
+        // Embedded paper jsonb: carry the multi key so a Category III question
+        // published inside a paper still grades as a set after a reload.
+        ...(String(row.question_type || '') === 'multi_correct'
+          ? {
+              correctOptionIndices: normalizeIndices(row.correct_option_indices).length
+                ? normalizeIndices(row.correct_option_indices)
+                : normalizeIndices(row.correct_option_index),
+            }
+          : {}),
         numericalAnswer: row.numerical_answer === null || row.numerical_answer === undefined ? undefined : Number(row.numerical_answer),
         numericalTolerance: row.numerical_tolerance === null || row.numerical_tolerance === undefined ? undefined : Number(row.numerical_tolerance),
         explanation: String(row.explanation || ''),

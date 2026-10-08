@@ -8,12 +8,14 @@ its question files enumerated question-by-question. I did NOT trust README star-
 
 ## 1. WBJEE format and inclusion rule
 
-WBJEE uses Paper I (Mathematics) and Paper II (Physics & Chemistry). The exam has single-correct categories and a multi-correct Category III; category mix and counts can vary by year. The current School-Connect question schema supports `single_correct`, not multi-select, so this installable bank includes only repository records classified as single-correct. The exact counts *found in the source repository* and the subset added to the app are shown below; the repository totals should not be read as an independent official-paper count.
+WBJEE uses Paper I (Mathematics) and Paper II (Physics & Chemistry). The exam has single-correct categories and a multi-correct Category III (one or more correct options); category mix and counts can vary by year. The School-Connect question schema now supports both — `single_correct` and, since the multi-select work, `multi_correct` with a `correctOptionIndices` answer set — so **every repository record is in the installable bank**. The exact counts *found in the source repository* and the subset added to the app are shown below; the repository totals should not be read as an independent official-paper count.
 
 | Category | Answer format | This bank |
 |---|---|---|
-| I / II | One correct option | Included when the source marks it single-correct |
-| III | One or more correct options | Excluded until multi-select is supported |
+| I / II | One correct option | Included (`questionType: "single_correct"`) |
+| III | One or more correct options | Included (`questionType: "multi_correct"`, `correctOptionIndices`) |
+
+Category III marking (WBJEEB pattern): full 2 marks for the complete correct set, partial `2 × (correct options ticked / total correct options)` for a correct subset, **0 and no negative marking** if a wrong option is ticked. Single-correct questions keep the paper's normal +2 / −0.5 scheme (`src/lib/multiCorrect.ts` is the one scorer both the client and the server call).
 
 ## 2. GitHub repos scanned (clone karke, har question file count karke)
 
@@ -33,9 +35,9 @@ WBJEE uses Paper I (Mathematics) and Paper II (Physics & Chemistry). The exam ha
 
 ## 3. medriid/pyq dataset — source counts vs imported counts
 
-Repo ke `pyq_export/wbjee__868013/` mein Physics, Chemistry aur Mathematics ke chapter folders hain. Har year-wise `payload.json` ko count karke source totals ko archive aur installer se reconcile kiya; the table distinguishes *all records found in the repo* from the *single-correct subset shipped to School-Connect*.
+Repo ke `pyq_export/wbjee__868013/` mein Physics, Chemistry aur Mathematics ke chapter folders hain. Har year-wise `payload.json` ko count karke source totals ko archive aur installer se reconcile kiya; the table now distinguishes the two question shapes the bank carries (both are imported — §5 and §7).
 
-| Year | Math found | Physics found | Chemistry found | **Total found in repo** | **Single-correct added** | **Multi-correct excluded** |
+| Year | Math found | Physics found | Chemistry found | **Total found in repo** | **Single-correct added** | **Category III added** |
 |---|---:|---:|---:|---:|---:|---:|
 | 2009 | 80 | 40 | 40 | **160** | 160 | 0 |
 | 2010 | 80 | 40 | 40 | **160** | 160 | 0 |
@@ -56,7 +58,7 @@ Repo ke `pyq_export/wbjee__868013/` mein Physics, Chemistry aur Mathematics ke c
 | 2025 | 75 | 40 | 40 | **155** | 135 | 20 |
 | **TOTAL** | **1310** | **720** | **720** | **2,750** | **2,499** | **251** |
 
-`Single-correct added` is the exact per-year question count in `data/question-banks/wbjee-pyq.json` and the install bundle; it is not a claim that the source repository contains every official question for each exam year.
+The two "added" columns sum to the exact per-year question count in `data/question-banks/wbjee-pyq.json` and the install bundle; this is not a claim that the source repository contains every official question for each exam year.
 
 ## 4. School-Connect-4 mein pehle se kya tha?
 
@@ -71,14 +73,15 @@ Repo ke `pyq_export/wbjee__868013/` mein Physics, Chemistry aur Mathematics ke c
 
 ## 5. Ab kya add kar diya hai
 
-### 📄 New file: `data/question-banks/wbjee-pyq.json` (about 3.2 MB)
-- **2,499 single-correct PYQs** — ye app directly render kar sakta hai (QuestionType `single_correct` already supported hai)
+### 📄 `data/question-banks/wbjee-pyq.json` (ab 2,750 questions)
+- **2,750 PYQs = 2,499 single-correct + 251 Category III multi-correct**
 - Year range: **2009 – 2025 (17 years)**
-- Subjects: Physics 655, Chemistry 654, Mathematics 1190
+- Subjects: Physics 720, Chemistry 720, Mathematics 1310
 - Schema existing `neet.json` / `jee-main-pyq.json` se match karta hai:
   `id`, `testId`, `subject`, `chapter`, `topic`, `examType: "WBJEE"`, `year`,
-  `shiftOrSet`, `questionText`, `questionType: "single_correct"`, `options[4]`,
-  `correctOptionIndex`, `explanation`, `difficulty`, `tags`, `source`, `addedAt`
+  `shiftOrSet`, `questionText`, `questionType: "single_correct" | "multi_correct"`,
+  `options[4]`, `correctOptionIndex`, `correctOptionIndices` (multi only),
+  `explanation`, `difficulty`, `tags`, `source`, `addedAt`
 
 ### 🖼️ Assets: `public/question-assets/wbjee/<year>/*.png`
 - 1,187 diagram/image files copy kar diye (17 MB total)
@@ -91,29 +94,63 @@ Repo ke `pyq_export/wbjee__868013/` mein Physics, Chemistry aur Mathematics ke c
 - WBJEE was also added to the default target-exam picker and the app's exam type so students can select it.
 
 ### QA checks and correction
-- The bank has 2,499 questions, 17 papers, four options per question, in-range answer indices, resolved paper references, and non-empty explanations. All 1,188 image references resolve to the 1,187 files on disk.
+- The bank has 2,750 questions, 17 papers, four options per question, in-range answer keys (single index or Category III set), resolved paper references, and non-empty explanations. All image references resolve to files on disk.
 - Final solution-consistency check caught a source-data typo: `wbjee-pyq-2009-phys-0001` keyed option C, while the source text said `1969.68 V` and the solution computed `169.68 V`. Corrected option C to `169.68 V` in both the question archive and install bundle; key remains C.
 - This validates the stored structure and the noted manual correction; repository-provided keys are not an independently certified WBJEEB answer key.
 
-### ⚠️ Skipped: 251 multiple-correct questions (Category III)
-App abhi multiple-select support nahi karta (`questionType` type-def mein sirf `'single_correct' | 'numerical' | 'assertion_reason'` allowed hai). Isliye 251 Category-III questions are excluded from the checked-in app bank because the app does not yet support multi-select. They are not included in `install-bundle.json`.
+### ✅ Category III (multiple-correct) questions — ab included
+Multi-select support ab end-to-end hai (`multi_correct` question type, `correctOptionIndices` answer set, admin editor, CBT engine + partial-credit scoring, `/api/pyq/check`, installer). Isliye saare **251 Category III** questions bank aur `install-bundle.json` mein add ho gaye hain:
+
+- Import script: `scripts/import-wbjee-multi-correct.mjs` (idempotent; `sourceFile` se re-run pe duplicate nahi banta)
+- Existing 2,499 question **IDs bilkul nahi badle** — sirf naye records append hue; naya id us saal ke sequence ko continue karta hai
+- Har record ke liye source ke `options[].is_correct` flags aur `correct_answer` letters cross-check hue — **251/251 match**, koi mismatch nahi
+- Answer-set sizes (source se verify): 1 correct option = 64, 2 = 143, 3 = 41, 4 = 3
+- Solution diagrams (128 references) `public/question-assets/wbjee/<year>/` mein copy hue aur single-correct jaisa hi `![fig](...)` markdown reference mila
 
 ---
 
-## 6. Coverage summary — source repository vs app-supported subset
+## 6. Coverage summary — source repository vs app
 
-| Years | Found in the source repo (all categories) | Added to the app (single-correct) | Excluded multi-correct |
+| Years | Found in the source repo (all categories) | Added to the app | Category III included |
 |---|---:|---:|---:|
 | 2009–2012 | 640 | 640 | 0 |
-| 2013–2014 | 400 | 370 | 30 |
-| 2015–2025 | 1,710 | 1,489 | 221 |
-| **2009–2025 total** | **2,750** | **2,499** | **251** |
+| 2013–2014 | 400 | 400 | 30 |
+| 2015–2025 | 1,710 | 1,710 | 221 |
+| **2009–2025 total** | **2,750** | **2,750** | **251** |
 
-**Important:** these are source-repository counts, not an independently verified census of every question printed in every official WBJEE paper. 2,499 single-correct records are in the installable bank; 251 multi-correct records are excluded because the current app question type does not support multiple selected answers.
+**Important:** these are source-repository counts, not an independently verified census of every question printed in every official WBJEE paper. Every record the repository classifies as `singleCorrect` or `multipleCorrect` is now in the installable bank.
 
 **Gaps in this source-backed bank:**
 - 2026 questions are not included in this extraction.
-- Multi-correct Category III questions are not installable until the app supports multi-select.
 - WBJEE 2008 and earlier were not found in the scanned source repository.
 
-**Conclusion:** `data/question-banks/wbjee-pyq.json` contains 2,499 single-correct questions from 2009–2025. Per-year counts above show exactly what was found in the source repo and what is included in the app. The Admin Question Bank Manager installs those same 2,499 questions across 17 year-wise papers; 1,187 diagram assets are included.
+**Conclusion:** `data/question-banks/wbjee-pyq.json` contains 2,750 questions from 2009–2025 — 2,499 single-correct and 251 Category III multiple-correct, each with a verified answer key (set), explanation and chapter tags. The Admin Question Bank Manager installs all 2,750 questions across 17 year-wise papers; 1,187+ diagram assets are included.
+
+## 7. Multi-correct re-import — per-year found vs added
+
+Source: `medriid/pyq` → `pyq_export/wbjee__868013/` (`git clone --filter=blob:none --sparse --depth 1`, sparse paths `pyq_export/wbjee__868013/**/*.json`, `pyq_export/wbjee__868013/*`, `pyq_export/wbjee__868013/**/assets/*`). Each question lives in `q_NNNN/payload.json`; the 251 records with `type: "multipleCorrect"` are the Category III set.
+
+| Year | Found `multipleCorrect` | Added to bank | Skipped (already present) |
+|---|---:|---:|---:|
+| 2009–2012 | 0 | 0 | 0 |
+| 2013 | 15 | 15 | 0 |
+| 2014 | 15 | 15 | 0 |
+| 2015 | 20 | 20 | 0 |
+| 2016 | 20 | 20 | 0 |
+| 2017 | 20 | 20 | 0 |
+| 2018 | 20 | 20 | 0 |
+| 2019 | 20 | 20 | 0 |
+| 2020 | 20 | 20 | 0 |
+| 2021 | 20 | 20 | 0 |
+| 2022 | 20 | 20 | 0 |
+| 2023 | 20 | 20 | 0 |
+| 2024 | 21 | 21 | 0 |
+| 2025 | 20 | 20 | 0 |
+| **TOTAL** | **251** | **251** | **0** |
+
+Reproduce with:
+```bash
+node scripts/import-wbjee-multi-correct.mjs --source /tmp/medriid/pyq_export/wbjee__868013 --dry-run
+node scripts/import-wbjee-multi-correct.mjs --source /tmp/medriid/pyq_export/wbjee__868013
+node scripts/build-question-banks.mjs --wbjee-only   # refresh just WBJEE inside install-bundle.json
+```

@@ -42,6 +42,7 @@ import { useQuestionFilters } from './questionFilters';
 import { Pager } from '../ui/Pager';
 import { usePagedList } from '../../lib/usePagedList';
 import { datedNeetPyqError } from '../../lib/neetPyqQuestionFormat';
+import { normalizeIndices, optionLetters } from '../../lib/multiCorrect';
 import { QUESTION_BANK_CHANGED_EVENT } from '../../services/questionBankService';
 import {
   QUESTION_DIFFICULTIES,
@@ -70,22 +71,32 @@ const NEET_QUESTION_CSV_HEADER = 'questionText,optionA,optionB,optionC,optionD,c
  * Single Add and the Edit drawer render the SAME control — the edit drawer
  * used to have no option editing at all, and duplicating the markup would
  * have been the next thing to drift apart.
+ *
+ * `multi` flips the picker into a TOGGLE (WBJEE Category III: one or more
+ * correct options). The letter buttons stay in the same place and keep the
+ * same aria contract; only the meaning of a click changes.
  */
 const OptionsEditor: React.FC<{
   options: string[];
   correctIndex: number;
+  /** Multi-correct mode: click toggles instead of replacing the answer. */
+  multi?: boolean;
+  /** Multi modes only: every ticked option. */
+  correctIndices?: number[];
   onEdit: (index: number, value: string) => void;
   onPickCorrect: (index: number) => void;
-}> = ({ options, correctIndex, onEdit, onPickCorrect }) => (
+}> = ({ options, correctIndex, multi = false, correctIndices = [], onEdit, onPickCorrect }) => {
+  const isPicked = (i: number) => (multi ? correctIndices.includes(i) : correctIndex === i);
+  return (
   <div className="grid sm:grid-cols-2 gap-2">
     {options.map((o, i) => (
       <div key={i} className="flex items-center gap-1.5">
         <Button
-          variant={correctIndex === i ? 'success' : 'secondary'}
+          variant={isPicked(i) ? 'success' : 'secondary'}
           size="sm"
-          aria-pressed={correctIndex === i}
-          aria-label={`Set correct answer ${String.fromCharCode(65 + i)}`}
-          title="Sahi option chuno"
+          aria-pressed={isPicked(i)}
+          aria-label={multi ? `Toggle correct answer ${String.fromCharCode(65 + i)}` : `Set correct answer ${String.fromCharCode(65 + i)}`}
+          title={multi ? 'Ek ya zyada sahi options chuno' : 'Sahi option chuno'}
           onClick={() => onPickCorrect(i)}
           className="flex-shrink-0"
         >
@@ -101,7 +112,8 @@ const OptionsEditor: React.FC<{
       </div>
     ))}
   </div>
-);
+  );
+};
 
 /**
  * The textareas above store raw LaTeX source (`$n = 3$`, `$$...$$` etc.) —
@@ -114,8 +126,10 @@ const QuestionPreview: React.FC<{
   questionText: string;
   options: string[];
   correctIndex: number;
+  /** Multi-correct: every ticked option is highlighted instead of one. */
+  correctIndices?: number[];
   explanation?: string;
-}> = ({ questionText, options, correctIndex, explanation }) => {
+}> = ({ questionText, options, correctIndex, correctIndices = [], explanation }) => {
   const hasContent = questionText.trim() || options.some((o) => o.trim()) || explanation?.trim();
   if (!hasContent) return null;
   return (
@@ -129,7 +143,7 @@ const QuestionPreview: React.FC<{
           {options.map((o, i) => o.trim() ? (
             <div
               key={i}
-              className={`rounded-lg px-2 py-1 border ${correctIndex === i ? 'border-emerald-500/50 bg-emerald-500/10 text-emerald-200' : 'border-slate-800 bg-slate-900 text-slate-300'}`}
+              className={`rounded-lg px-2 py-1 border ${(correctIndices.length ? correctIndices.includes(i) : correctIndex === i) ? 'border-emerald-500/50 bg-emerald-500/10 text-emerald-200' : 'border-slate-800 bg-slate-900 text-slate-300'}`}
             >
               <span className="font-bold mr-1">{String.fromCharCode(65 + i)}.</span>
               <RichText text={o} />
@@ -163,6 +177,7 @@ export const AdminQuestionBankPanel: React.FC = () => {
   const [showAdd, setShowAdd] = React.useState(false);
   const [draft, setDraft] = React.useState<QuestionDraft>({
     questionText: '', options: ['', '', '', ''], correctOptionIndex: -1,
+    questionType: 'single_correct', correctOptionIndices: [],
     examType: 'JEE Main', subject: 'Physics', chapter: '', topic: '', difficulty: 'Medium', explanation: '',
   });
 
@@ -180,6 +195,7 @@ export const AdminQuestionBankPanel: React.FC = () => {
   // composer run on. Now it carries the whole row.
   const [editDraft, setEditDraft] = React.useState<QuestionDraft>({
     questionText: '', options: ['', '', '', ''], correctOptionIndex: 0,
+    questionType: 'single_correct', correctOptionIndices: [],
     examType: '', subject: '', chapter: '', topic: '', difficulty: 'Medium', explanation: '',
   });
   const [savingEdit, setSavingEdit] = React.useState(false);
@@ -344,22 +360,33 @@ export const AdminQuestionBankPanel: React.FC = () => {
       flash(false, 'Question, kam se kam 2 options aur chapter zaroori hain.');
       return;
     }
-    if (!draft.options[draft.correctOptionIndex]?.trim() || !draft.options.slice(0, filledOptions.length).every((o) => o.trim())) {
-      flash(false, 'Options bina gap ke bharein aur sahi answer wala option chunen.');
+    const isMulti = draft.questionType === 'multi_correct';
+    const key = isMulti ? normalizeIndices(draft.correctOptionIndices) : [draft.correctOptionIndex];
+    if (!key.length || key.some((i) => !draft.options[i]?.trim()) || !draft.options.slice(0, filledOptions.length).every((o) => o.trim())) {
+      flash(false, isMulti
+        ? 'Options bina gap ke bharein aur kam se kam ek sahi option tick karein.'
+        : 'Options bina gap ke bharein aur sahi answer wala option chunen.');
       return;
     }
-    const neetError = datedNeetPyqError({ ...draft, options: filledOptions });
+    const neetError = datedNeetPyqError({ ...draft, options: filledOptions, correctOptionIndex: key[0] });
     if (neetError) { flash(false, neetError); return; }
     setUploading(true);
     const res = await uploadPlatformQuestions(
-      { ...draft, options: filledOptions },
+      {
+        ...draft,
+        options: filledOptions,
+        // The scalar key is the FIRST correct option — the server derives the
+        // same value, this keeps the pre-migration schema readable too.
+        correctOptionIndex: key[0],
+        correctOptionIndices: isMulti ? key : undefined,
+      },
       me
     );
     setUploading(false);
     if (res.ok) {
       flash(true, res.message || 'Question add ho gaya.');
       setShowAdd(false);
-      setDraft({ ...draft, questionText: '', options: ['', '', '', ''], correctOptionIndex: -1, chapter: '', topic: '', explanation: '' });
+      setDraft({ ...draft, questionText: '', options: ['', '', '', ''], correctOptionIndex: -1, correctOptionIndices: [], chapter: '', topic: '', explanation: '' });
       refresh();
     } else flash(false, res.message || 'Add fail hua.');
   };
@@ -393,6 +420,12 @@ export const AdminQuestionBankPanel: React.FC = () => {
       questionText: q.questionText,
       options: q.options?.length ? [...q.options] : ['', '', '', ''],
       correctOptionIndex: q.correctOptionIndex >= 0 ? q.correctOptionIndex : -1,
+      // A multi-correct row must open in multi mode even when the array is
+      // missing on a pre-migration deploy — the questionType says so.
+      questionType: q.questionType === 'multi_correct' ? 'multi_correct' : 'single_correct',
+      correctOptionIndices: q.questionType === 'multi_correct'
+        ? (normalizeIndices(q.correctOptionIndices).length ? normalizeIndices(q.correctOptionIndices) : normalizeIndices(q.correctOptionIndex))
+        : [],
       examType: q.examType || '',
       subject: q.subject || '',
       chapter: q.chapter || '',
@@ -410,11 +443,15 @@ export const AdminQuestionBankPanel: React.FC = () => {
       flash(false, 'Question, 2+ options, exam, subject aur chapter zaroori hain.');
       return;
     }
-    if (editDraft.correctOptionIndex < 0 || editDraft.correctOptionIndex >= options.length) {
-      flash(false, 'Options aur correct answer theek se bharein.');
+    const isMulti = editDraft.questionType === 'multi_correct';
+    const editKey = isMulti
+      ? normalizeIndices(editDraft.correctOptionIndices).filter((i) => i < options.length)
+      : [Math.min(editDraft.correctOptionIndex, options.length - 1)];
+    if (!editKey.length || editKey.some((i) => i < 0 || !options[i]?.trim())) {
+      flash(false, isMulti ? 'Kam se kam ek sahi option tick karein.' : 'Options aur correct answer theek se bharein.');
       return;
     }
-    const neetError = datedNeetPyqError({ ...editDraft, options });
+    const neetError = datedNeetPyqError({ ...editDraft, options, correctOptionIndex: editKey[0] });
     if (neetError) { flash(false, neetError); return; }
     setSavingEdit(true);
     const res = await updatePlatformQuestion(
@@ -422,7 +459,10 @@ export const AdminQuestionBankPanel: React.FC = () => {
       {
         ...editDraft,
         options,
-        correctOptionIndex: Math.min(editDraft.correctOptionIndex, options.length - 1),
+        correctOptionIndex: editKey[0],
+        // [] demotes a question back to single-answer on the server (the
+        // questionType sent alongside says single_correct).
+        correctOptionIndices: isMulti ? editKey : [],
         // The row's owner is visible on screen; sending this says the admin
         // saw the warning and still means to rewrite someone else's question.
         ...(q.authorId && q.authorId !== currentUser.id ? { confirmOther: true } : {}),
@@ -636,11 +676,47 @@ export const AdminQuestionBankPanel: React.FC = () => {
       {showAdd && (
         <div className="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2.5">
           <textarea value={draft.questionText} onChange={(e) => setDraft((d) => ({ ...d, questionText: e.target.value }))} rows={2} placeholder="Question ka text…" className={inputCls} />
+          {/* Question type: single answer (default) or WBJEE Category III
+              (one or more correct). Switching modes carries the key across so
+              picking a type never silently drops the answer you just chose. */}
+          <label className="text-[11px] text-slate-400 flex items-center gap-2 flex-wrap">
+            Question type:
+            <select
+              aria-label="Question type"
+              value={draft.questionType || 'single_correct'}
+              onChange={(e) => setDraft((d) => {
+                const next = e.target.value;
+                if (next === 'multi_correct') {
+                  const seed = normalizeIndices(d.correctOptionIndices).length
+                    ? normalizeIndices(d.correctOptionIndices)
+                    : normalizeIndices(d.correctOptionIndex);
+                  return { ...d, questionType: next, correctOptionIndices: seed, correctOptionIndex: seed[0] ?? -1 };
+                }
+                const seed = normalizeIndices(d.correctOptionIndices);
+                return { ...d, questionType: next, correctOptionIndices: [], correctOptionIndex: seed.length ? seed[0] : d.correctOptionIndex };
+              })}
+              className={`${inputCls} w-auto`}
+            >
+              <option value="single_correct">Single correct (MCQ)</option>
+              <option value="multi_correct">Multi-correct (WBJEE Category III)</option>
+            </select>
+            {draft.questionType === 'multi_correct' && (
+              <span className="text-amber-300">Aap ek se zyada option tick kar sakte hain — sab tick karne par full marks, adhoore par partial, galat par 0 (negative nahi).</span>
+            )}
+          </label>
           <OptionsEditor
             options={draft.options}
             correctIndex={draft.correctOptionIndex}
+            multi={draft.questionType === 'multi_correct'}
+            correctIndices={draft.correctOptionIndices}
             onEdit={(i, value) => setDraft((d) => { const options = [...d.options]; options[i] = value; return { ...d, options }; })}
-            onPickCorrect={(i) => setDraft((d) => ({ ...d, correctOptionIndex: i }))}
+            onPickCorrect={(i) => setDraft((d) => {
+              if (d.questionType !== 'multi_correct') return { ...d, correctOptionIndex: i };
+              const current = normalizeIndices(d.correctOptionIndices);
+              const next = current.includes(i) ? current.filter((x) => x !== i) : [...current, i];
+              const sorted = normalizeIndices(next);
+              return { ...d, correctOptionIndices: sorted, correctOptionIndex: sorted[0] ?? -1 };
+            })}
           />
           {/* The same vocabulary the filters use: pick an existing subject/
               chapter/topic from the list, or type a brand-new one. Picking keeps
@@ -665,10 +741,16 @@ export const AdminQuestionBankPanel: React.FC = () => {
             </select>
           </div>
           <div className="text-xs text-slate-400">
-            Sahi answer: {draft.correctOptionIndex < 0 ? <span className="text-amber-300">A/B/C/D mein se ek option select karein</span> : <span className="text-emerald-300">{String.fromCharCode(65 + draft.correctOptionIndex)} — {draft.options[draft.correctOptionIndex]}</span>}
+            {draft.questionType === 'multi_correct' ? (
+              <>Sahi answer (ek ya zyada): {normalizeIndices(draft.correctOptionIndices).length === 0
+                ? <span className="text-amber-300">kam se kam ek option tick karein</span>
+                : <span className="text-emerald-300">{optionLetters(draft.correctOptionIndices)} — {normalizeIndices(draft.correctOptionIndices).map((i) => draft.options[i]).filter(Boolean).join(' / ')}</span>}</>
+            ) : (
+              <>Sahi answer: {draft.correctOptionIndex < 0 ? <span className="text-amber-300">A/B/C/D mein se ek option select karein</span> : <span className="text-emerald-300">{String.fromCharCode(65 + draft.correctOptionIndex)} — {draft.options[draft.correctOptionIndex]}</span>}</>
+            )}
           </div>
           <textarea value={draft.explanation} onChange={(e) => setDraft((d) => ({ ...d, explanation: e.target.value }))} rows={8} maxLength={10000} placeholder="Detailed solution / explanation (dated NEET PYQ ke liye zaroori)" className={inputCls} />
-          <QuestionPreview questionText={draft.questionText} options={draft.options} correctIndex={draft.correctOptionIndex} explanation={draft.explanation} />
+          <QuestionPreview questionText={draft.questionText} options={draft.options} correctIndex={draft.correctOptionIndex} correctIndices={draft.questionType === 'multi_correct' ? normalizeIndices(draft.correctOptionIndices) : []} explanation={draft.explanation} />
           <Button variant="ghost" onClick={submitSingle} disabled={uploading} className="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white text-xs font-bold">
             {uploading ? 'Save ho raha…' : 'Bank me add karein'}
           </Button>
@@ -713,7 +795,12 @@ export const AdminQuestionBankPanel: React.FC = () => {
               {parsed.items.slice(0, 3).map((q, i) => (
                 <div key={i} className="text-slate-400 border-t border-slate-800 pt-1.5 space-y-0.5">
                   <p>• {q.questionText.slice(0, 120)} [{q.examType} · {q.subject} · {q.chapter} · {q.topic || 'topic missing'} · {q.year || 'year missing'}]</p>
-                  <p>Paper: {q.shiftOrSet || 'unspecified'} · Answer: {String.fromCharCode(65 + q.correctOptionIndex)} ({q.options[q.correctOptionIndex]})</p>
+                  <p>
+                    Paper: {q.shiftOrSet || 'unspecified'} · Answer:{' '}
+                    {q.questionType === 'multi_correct'
+                      ? `${optionLetters(q.correctOptionIndices)} (${normalizeIndices(q.correctOptionIndices).map((i) => q.options[i]).filter(Boolean).join(' / ')})`
+                      : `${String.fromCharCode(65 + q.correctOptionIndex)} (${q.options[q.correctOptionIndex]})`}
+                  </p>
                   <p>Solution: {q.explanation?.trim().slice(0, 140) || '⚠ Not provided'}</p>
                 </div>
               ))}
@@ -785,7 +872,12 @@ export const AdminQuestionBankPanel: React.FC = () => {
                     {q.year ? <span>· {q.year}</span> : null}
                     {q.shiftOrSet ? <span>· {q.shiftOrSet}</span> : null}
                     {q.difficulty ? <span>· {q.difficulty}</span> : null}
-                    {q.correctOptionIndex >= 0 && q.correctOptionIndex < q.options.length
+                    {q.questionType === 'multi_correct' && normalizeIndices(q.correctOptionIndices).length ? (
+                      <>
+                        <span className="px-1.5 py-0.5 rounded bg-purple-500/15 text-purple-300 text-[10px]">MULTI</span>
+                        <span className="text-emerald-300">✓ {optionLetters(q.correctOptionIndices)}: {normalizeIndices(q.correctOptionIndices).map((i) => q.options[i]).filter(Boolean).map((o, i2) => <RichText key={i2} text={String(o)} />).reduce<React.ReactNode[]>((acc, node, idx) => idx === 0 ? [node] : [...acc, ' / ', node], [])}</span>
+                      </>
+                    ) : q.correctOptionIndex >= 0 && q.correctOptionIndex < q.options.length
                       ? <span className="text-emerald-300">✓ {String.fromCharCode(65 + q.correctOptionIndex)}: <RichText text={q.options[q.correctOptionIndex]} /></span>
                       : <span className="text-rose-300">⚠ Correct key missing</span>}
                     <span>{q.explanation?.trim() ? 'Detailed solution added' : '⚠ Solution missing'}</span>
@@ -823,16 +915,48 @@ export const AdminQuestionBankPanel: React.FC = () => {
                     </p>
                   )}
                   <textarea value={editDraft.questionText} onChange={(e) => setEditDraft((d) => ({ ...d, questionText: e.target.value }))} rows={2} placeholder="Question text" className={inputCls} />
+                  <label className="text-[11px] text-slate-400 flex items-center gap-2 flex-wrap">
+                    Question type:
+                    <select
+                      aria-label="Edit question type"
+                      value={editDraft.questionType || 'single_correct'}
+                      onChange={(e) => setEditDraft((d) => {
+                        const next = e.target.value;
+                        if (next === 'multi_correct') {
+                          const seed = normalizeIndices(d.correctOptionIndices).length
+                            ? normalizeIndices(d.correctOptionIndices)
+                            : normalizeIndices(d.correctOptionIndex);
+                          return { ...d, questionType: next, correctOptionIndices: seed, correctOptionIndex: seed[0] ?? -1 };
+                        }
+                        const seed = normalizeIndices(d.correctOptionIndices);
+                        return { ...d, questionType: next, correctOptionIndices: [], correctOptionIndex: seed.length ? seed[0] : d.correctOptionIndex };
+                      })}
+                      className={`${inputCls} w-auto`}
+                    >
+                      <option value="single_correct">Single correct (MCQ)</option>
+                      <option value="multi_correct">Multi-correct (WBJEE Category III)</option>
+                    </select>
+                  </label>
                   <OptionsEditor
                     options={editDraft.options}
                     correctIndex={editDraft.correctOptionIndex}
+                    multi={editDraft.questionType === 'multi_correct'}
+                    correctIndices={editDraft.correctOptionIndices}
                     onEdit={(i, value) => setEditDraft((d) => { const options = [...d.options]; options[i] = value; return { ...d, options }; })}
-                    onPickCorrect={(i) => setEditDraft((d) => ({ ...d, correctOptionIndex: i }))}
+                    onPickCorrect={(i) => setEditDraft((d) => {
+                      if (d.questionType !== 'multi_correct') return { ...d, correctOptionIndex: i };
+                      const current = normalizeIndices(d.correctOptionIndices);
+                      const next = current.includes(i) ? current.filter((x) => x !== i) : [...current, i];
+                      const sorted = normalizeIndices(next);
+                      return { ...d, correctOptionIndices: sorted, correctOptionIndex: sorted[0] ?? -1 };
+                    })}
                   />
                   <p className="text-xs text-emerald-300">
-                    Correct answer: {editDraft.correctOptionIndex >= 0
-                      ? `${String.fromCharCode(65 + editDraft.correctOptionIndex)} — ${editDraft.options[editDraft.correctOptionIndex] || ''}`
-                      : 'not selected'}
+                    {editDraft.questionType === 'multi_correct'
+                      ? `Correct answers: ${normalizeIndices(editDraft.correctOptionIndices).length ? normalizeIndices(editDraft.correctOptionIndices).map((i) => String.fromCharCode(65 + i)).join(', ') : 'not selected'}`
+                      : `Correct answer: ${editDraft.correctOptionIndex >= 0
+                        ? `${String.fromCharCode(65 + editDraft.correctOptionIndex)} — ${editDraft.options[editDraft.correctOptionIndex] || ''}`
+                        : 'not selected'}`}
                   </p>
                   <div className="grid sm:grid-cols-3 gap-2">
                     <select value={editDraft.examType} onChange={(e) => setEditDraft((d) => ({ ...d, examType: e.target.value }))} className={inputCls}>
@@ -851,7 +975,7 @@ export const AdminQuestionBankPanel: React.FC = () => {
                     </select>
                   </div>
                   <textarea value={editDraft.explanation} onChange={(e) => setEditDraft((d) => ({ ...d, explanation: e.target.value }))} rows={8} maxLength={10000} aria-label="Edit detailed explanation" placeholder="Detailed step-by-step solution" className={inputCls} />
-                  <QuestionPreview questionText={editDraft.questionText} options={editDraft.options} correctIndex={editDraft.correctOptionIndex} explanation={editDraft.explanation} />
+                  <QuestionPreview questionText={editDraft.questionText} options={editDraft.options} correctIndex={editDraft.correctOptionIndex} correctIndices={editDraft.questionType === 'multi_correct' ? normalizeIndices(editDraft.correctOptionIndices) : []} explanation={editDraft.explanation} />
                 </div>
               )}
             </div>

@@ -78,7 +78,7 @@ function fakeDb(columns: string[], rows: Record<string, unknown>[]) {
 
 const BASE_COLUMNS = [
   'id', 'exam_type', 'subject', 'chapter', 'topic', 'year', 'shift_or_set', 'difficulty',
-  'question_text', 'question_type', 'options', 'correct_option_index',
+  'question_text', 'question_type', 'options', 'correct_option_index', 'correct_option_indices',
   'explanation', 'author_id', 'deleted_at', 'updated_at',
 ];
 
@@ -134,6 +134,19 @@ describe('platform question bank listing', () => {
   it('never presents a missing answer key as option A in the admin bank', async () => {
     const { out } = await loadBank([...BASE_COLUMNS, 'created_at'], [{ ...ROW, correct_option_index: null }]);
     expect(out.body.questions[0].correctOptionIndex).toBe(-1);
+  });
+
+  it('still lists the bank on a deploy that has not run the multi-correct migration', async () => {
+    // Pre-migration schema: the CORE select asks for correct_option_indices,
+    // PostgREST answers "column … does not exist", and the ladder below must
+    // fall through to an attempt that only selects columns that DO exist.
+    const { out, attempts } = await loadBank(BASE_COLUMNS.filter((c) => c !== 'correct_option_indices'));
+
+    expect(out.status).toBe(200);
+    expect(out.body.ok).toBe(true);
+    expect(out.body.questions).toHaveLength(1);
+    expect(out.body.questions[0].correctOptionIndices).toEqual([]);
+    expect(attempts.length).toBeGreaterThan(1);
   });
 
   it('never orders by a column it did not also select', async () => {

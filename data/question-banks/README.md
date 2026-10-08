@@ -8,7 +8,8 @@ interfaces in `src/types.ts`, plus a SQL seed for the Supabase tables.
 | `jee-main-pyq.json` | `Question[]` – official JEE Main papers **2025 (22 Jan S1, S2)** and **2026 (2 Apr S1, S2; 4 Apr S1)** with worked solutions | 370 |
 | `neet.json` | `Question[]` – NEET UG practice: School-Connect original set (80, NCERT-based, with explanations) + community sample set from *neet-cbt* (64) | 144 |
 | `tests.json` | `Test[]` – one `'PYQ Paper'` per JEE shift (5) + two NEET practice tests; questions embedded | 7 |
-| `install-bundle.json` | what the **in-app installer** ships: the same content grouped into 3 banks (`jee-main-pyq-2025`, `jee-main-pyq-2026`, `neet-ug-practice`); bundled into the server by esbuild via `src/server/questionBanks.ts` | 3 banks / 7 tests / 514 questions |
+| `install-bundle.json` | what the **in-app installer** ships: the content above plus the WBJEE archive, grouped into 4 banks (`jee-main-pyq-2025`, `jee-main-pyq-2026`, `neet-ug-practice`, `wbjee-pyq-2009-2025`); bundled into the server by esbuild via `src/server/questionBanks.ts` | 4 banks / 24 tests / 3,264 questions |
+| `wbjee-pyq.json` | `Question[]` – WBJEE PYQ archive 2009–2025 (see below) | 2,750 |
 | `supabase/seed_question_banks.sql` | `INSERT … ON CONFLICT DO UPDATE` for the `tests` and `questions` tables (snake_case columns) – manual fallback | 7 tests / 514 questions |
 | `manifest.json` | counts, licences, per-paper exclusions and corrections | – |
 | `sources/` | inputs: hand-written 2025 solution/correction patches and the original NEET set | – |
@@ -58,6 +59,39 @@ them. Install them from **Admin Console → Question Bank → Question banks**
 (platform admin) or the Faculty Desk / Campus console installer (teacher /
 institution admin): every question lands in the `questions` table for the PYQ
 Explorer, plus one latest-25 CBT practice paper per chapter in `tests`.
+
+## WBJEE PYQ archive (2009–2025)
+
+`wbjee-pyq.json` holds every record the curated WBJEE export provides: **2,499
+single-correct** and **251 Category III multiple-correct** questions, grouped
+into 17 year papers (`wbjee-<year>-pyq`). Diagrams live in
+`public/question-assets/wbjee/<year>/` and are referenced as
+`![fig](/question-assets/wbjee/<year>/<file>.png)`.
+
+Category III rows use the app's multi-select shape:
+
+| JSON | Meaning |
+| --- | --- |
+| `questionType: "multi_correct"` | one or more options are correct |
+| `correctOptionIndices: [0, 2]` | the full key (unique, 0-based, ascending) |
+| `correctOptionIndex` | mirrors the FIRST key index (legacy readers, `NOT NULL` column) |
+
+Scoring follows the WBJEE pattern and lives in ONE place
+(`src/lib/multiCorrect.ts`, shared by the CBT engine, the PYQ card, the review
+screen and the server): full marks for the complete set, partial
+`full × ticked / total` for a correct subset, **0 and no negative marking** if a
+wrong option is ticked. Single-correct rows keep the paper's +2 / −0.5 scheme.
+
+Regenerating (needs the upstream sparse clone — see
+`data/wbjee-pyq/AUDIT-REPORT.md` §7):
+
+```bash
+node scripts/import-wbjee-multi-correct.mjs --source /tmp/medriid/pyq_export/wbjee__868013
+node scripts/build-question-banks.mjs --wbjee-only   # refresh just WBJEE in install-bundle.json
+```
+
+`import-wbjee-multi-correct.mjs` is idempotent (a record is matched by
+`sourceFile`) and never renumbers existing ids.
 
 ## Field mapping
 

@@ -28,6 +28,7 @@ import {
   Filter,
 } from 'lucide-react';
 import { RichText } from '../../utils/mathRenderer';
+import { isMultiCorrectQuestion, optionLetters, resolveCorrectIndices } from '../../lib/multiCorrect';
 
 /**
  * Bookmarks — from a flat list to a workable review queue.
@@ -129,7 +130,15 @@ export const BookmarksView: React.FC = () => {
           b.question.examType,
           b.question.year,
           `"${b.question.questionText.replace(/"/g, '""')}"`,
-          `"${(b.question.options?.[b.question.correctOptionIndex] || '').replace(/"/g, '""')}"`,
+          `"${optionLetters(resolveCorrectIndices(b.question))
+            .split(', ')
+            .map((letter) => {
+              const idx = letter.charCodeAt(0) - 65;
+              return b.question.options?.[idx] || '';
+            })
+            .filter(Boolean)
+            .join(' | ')
+            .replace(/"/g, '""')}"`,
           `"${(b.note || '').replace(/"/g, '""')}"`,
           b.tag || '',
         ].join(',')
@@ -330,6 +339,8 @@ export const BookmarksView: React.FC = () => {
             const isExp = showSolution[q.id];
             const isMarked = Boolean(checked[bookmarkId]);
             const isNumerical = q.questionType === 'numerical';
+            const isMulti = isMultiCorrectQuestion(q);
+            const correctSet = isMulti ? resolveCorrectIndices(q) : [];
             const options = Array.isArray(q.options) ? q.options : [];
             return (
               <div
@@ -391,7 +402,7 @@ export const BookmarksView: React.FC = () => {
                     <div
                       key={idx}
                       className={`p-2.5 rounded-lg border flex items-center gap-2 ${
-                        idx === q.correctOptionIndex
+                        (isMulti ? correctSet.includes(idx) : idx === q.correctOptionIndex)
                           ? 'bg-emerald-950/40 border-emerald-500/50 text-emerald-200 font-bold'
                           : 'bg-slate-800/60 border-slate-700 text-slate-300'
                       }`}
@@ -472,11 +483,13 @@ export const BookmarksView: React.FC = () => {
                       questionText={q.questionText}
                       explanation={q.explanation}
                       finalAnswer={
-                        q.correctOptionIndex !== undefined && options[q.correctOptionIndex] !== undefined
-                          ? `Option ${String.fromCharCode(65 + q.correctOptionIndex)} — ${options[q.correctOptionIndex]}`
-                          : q.numericalAnswer !== undefined
-                            ? String(q.numericalAnswer)
-                            : undefined
+                        isMulti && correctSet.length
+                          ? `Option${correctSet.length > 1 ? 's' : ''} ${optionLetters(correctSet)} — ${correctSet.map((i) => options[i]).filter(Boolean).join(' / ')}`
+                          : q.correctOptionIndex !== undefined && options[q.correctOptionIndex] !== undefined
+                            ? `Option ${String.fromCharCode(65 + q.correctOptionIndex)} — ${options[q.correctOptionIndex]}`
+                            : q.numericalAnswer !== undefined
+                              ? String(q.numericalAnswer)
+                              : undefined
                       }
                       tone="dark"
                     />

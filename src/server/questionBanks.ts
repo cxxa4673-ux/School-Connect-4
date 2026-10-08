@@ -29,6 +29,7 @@
  * takes the Supabase client as an argument so it can be unit-tested with a
  * fake.
  */
+import { normalizeIndices } from '../lib/multiCorrect';
 import bundle from '../../data/question-banks/install-bundle.json';
 import examgoalManifest from '../../data/question-banks/jee-main-pyq-examgoal/manifest.json';
 
@@ -45,9 +46,11 @@ export interface BankQuestion {
   year: number;
   shiftOrSet?: string;
   questionText: string;
-  questionType: 'single_correct' | 'numerical' | 'assertion_reason';
+  questionType: 'single_correct' | 'multi_correct' | 'numerical' | 'assertion_reason';
   options: string[];
   correctOptionIndex: number;
+  /** `multi_correct` (WBJEE Category III) full answer key — see src/lib/multiCorrect.ts. */
+  correctOptionIndices?: number[];
   numericalAnswer?: number;
   numericalTolerance?: number;
   explanation: string;
@@ -148,6 +151,7 @@ export interface QuestionRow {
   question_type: string;
   options: string[];
   correct_option_index: number;
+  correct_option_indices: number[] | null;
   numerical_answer: number | null;
   numerical_tolerance: number | null;
   explanation: string | null;
@@ -248,6 +252,7 @@ export function allBankTestIds(): string[] {
  */
 const EMBEDDED_ANSWER_KEYS = new Set([
   'correctOptionIndex', 'correct_option_index',
+  'correctOptionIndices', 'correct_option_indices',
   'numericalAnswer', 'numerical_answer',
   'numericalTolerance', 'numerical_tolerance',
   'explanation', 'formulaUsed', 'formula_used', 'keyConcept', 'key_concept',
@@ -322,7 +327,15 @@ export function bankToRows(bank: QuestionBank, installedBy: string | null): { te
     question_text: q.questionText,
     question_type: q.questionType,
     options: q.options,
-    correct_option_index: q.correctOptionIndex,
+    // The scalar column stays = first correct option so single-answer readers
+    // and the NOT NULL constraint keep working; the array is the real key for
+    // multi_correct rows (WBJEE Category III).
+    correct_option_index: q.questionType === 'multi_correct' && q.correctOptionIndices?.length
+      ? Math.min(...q.correctOptionIndices)
+      : q.correctOptionIndex,
+    correct_option_indices: q.questionType === 'multi_correct' && q.correctOptionIndices?.length
+      ? normalizeIndices(q.correctOptionIndices)
+      : null,
     numerical_answer: typeof q.numericalAnswer === 'number' ? q.numericalAnswer : null,
     numerical_tolerance: typeof q.numericalTolerance === 'number' ? q.numericalTolerance : null,
     explanation: q.explanation || null,
@@ -358,12 +371,25 @@ export const INSTALL_CHUNK = 100;
  * with older schemas.
  */
 async function upsertReviving(client: UpsertClient, table: string, rows: Record<string, unknown>[]): Promise<{ message?: string } | null> {
+  // Two schema probes, tried in order of what a live deploy actually looks like:
+  //   1. full row + `deleted_at: null`   (current schema)
+  //   2. that minus the multi-correct array column (deploy predates the
+  //      multi-correct migration — installing a bank must not require it)
+  //   3. that minus `deleted_at`         (deploy predates migration 009)
+  //   4. plain rows                      (oldest schema)
   const reviving = rows.map((r) => ({ ...r, deleted_at: null }));
-  const first = await client.from(table).upsert(reviving, { onConflict: 'id' });
-  if (!first.error) return null;
-  if (!/deleted_at/i.test(first.error.message || '')) return first.error;
-  const second = await client.from(table).upsert(rows, { onConflict: 'id' });
-  return second.error;
+  let err = (await client.from(table).upsert(reviving, { onConflict: 'id' })).error;
+  if (!err) return null;
+  let payload: Record<string, unknown>[] = reviving;
+  if (/correct_option_indices/i.test(err.message || '')) {
+    // The scalar `correct_option_index` still carries the first correct option,
+    // so a Category III question stays checkable on the older schema.
+    payload = payload.map(({ correct_option_indices: _drop, ...rest }) => rest);
+    err = (await client.from(table).upsert(payload, { onConflict: 'id' })).error;
+    if (!err) return null;
+  }
+  if (!/deleted_at/i.test(err.message || '')) return err;
+  return (await client.from(table).upsert(payload.map(({ deleted_at: _drop, ...rest }) => rest), { onConflict: 'id' })).error;
 }
 
 /**

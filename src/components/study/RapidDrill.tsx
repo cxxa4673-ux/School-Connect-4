@@ -7,6 +7,13 @@ import { useStudy } from '../../context/StudyContext';
 import { useChapterKnowledge } from '../../data/chapterKnowledge';
 import { findChapterKnowledge } from '../../lib/chapterContent';
 import { answerLabel, correctlyAnsweredIds, pickDrillQuestions } from '../../lib/revisionContent';
+import {
+  evaluateObjectiveAnswer,
+  isMultiCorrectQuestion,
+  normalizeIndices,
+  optionLetters,
+  resolveCorrectIndices,
+} from '../../lib/multiCorrect';
 import { requestPyqOpen } from '../../lib/studyHandoff';
 import { subjectScope } from '../../lib/subjectScope';
 import { RichText } from '../../utils/mathRenderer';
@@ -40,7 +47,9 @@ export const RapidDrill: React.FC<RapidDrillProps> = ({ onOpenDeck, focusKnowled
   const [seed, setSeed] = useState(() => Date.now());
   const [index, setIndex] = useState(0);
   const [picked, setPicked] = useState<number | null>(null);
-  const [answers, setAnswers] = useState<{ q: Question; answer: number; correct: boolean }[]>([]);
+  /** multi_correct (WBJEE Category III) drill answers: options ticked so far. */
+  const [pickedSet, setPickedSet] = useState<number[]>([]);
+  const [answers, setAnswers] = useState<{ q: Question; answer: number | number[]; correct: boolean }[]>([]);
   const [done, setDone] = useState(false);
   const [startedAt, setStartedAt] = useState(() => Date.now());
   const [elapsed, setElapsed] = useState(0);
@@ -91,6 +100,7 @@ export const RapidDrill: React.FC<RapidDrillProps> = ({ onOpenDeck, focusKnowled
     setSeed(Date.now());
     setIndex(0);
     setPicked(null);
+    setPickedSet([]);
     setAnswers([]);
     setDone(false);
     setStartedAt(Date.now());
@@ -98,6 +108,9 @@ export const RapidDrill: React.FC<RapidDrillProps> = ({ onOpenDeck, focusKnowled
   };
 
   const current = drill[index];
+  const currentIsMulti = current ? isMultiCorrectQuestion(current) : false;
+  // Single-correct: one click is the answer. Multi (Category III): clicks toggle
+  // ticks and nothing is graded until "Check answer" submits the whole set.
   const answer = (optionIdx: number) => {
     if (picked !== null || !current) return;
     const correct = optionIdx === current.correctOptionIndex;
@@ -109,15 +122,44 @@ export const RapidDrill: React.FC<RapidDrillProps> = ({ onOpenDeck, focusKnowled
       /* practice log is best-effort */
     }
   };
+  const toggleOption = (optionIdx: number) => {
+    if (picked !== null || !current) return;
+    setPickedSet((prev) => (prev.includes(optionIdx)
+      ? prev.filter((i) => i !== optionIdx)
+      : normalizeIndices([...prev, optionIdx])));
+  };
+  const checkMulti = () => {
+    if (picked !== null || !current || !pickedSet.length) return;
+    const verdict = evaluateObjectiveAnswer(
+      current,
+      { selectedOptions: pickedSet },
+      { full: 1, negative: 0 }
+    );
+    const correct = verdict.outcome === 'correct';
+    setPicked(-1); // sentinel: the set is graded, the UI is read-only now
+    setAnswers((prev) => [...prev, { q: current, answer: normalizeIndices(pickedSet), correct }]);
+    try {
+      recordAnswer(current, normalizeIndices(pickedSet), correct);
+    } catch {
+      /* practice log is best-effort */
+    }
+  };
   const next = () => {
     if (index < drill.length - 1) {
       setIndex((i) => i + 1);
       setPicked(null);
+      setPickedSet([]);
     } else {
       setDone(true);
     }
   };
 
+  // Category III grades a SET: the verdict is recomputed from what was ticked
+  // so the result colours (green / amber partial / red) can also be asked for
+  // in the header before the answers array is read.
+  const multiVerdict = currentIsMulti && current && picked !== null
+    ? evaluateObjectiveAnswer(current, { selectedOptions: pickedSet }, { full: 1, negative: 0 })
+    : null;
   const score = answers.filter((a) => a.correct).length;
   const wrongChapters = Array.from(new Set(answers.filter((a) => !a.correct).map((a) => `${a.q.subject}|${a.q.chapter}`)));
 
@@ -206,25 +248,47 @@ export const RapidDrill: React.FC<RapidDrillProps> = ({ onOpenDeck, focusKnowled
           <div className="space-y-2">
             {current.options.map((opt, i) => {
               const showResult = picked !== null;
-              const isCorrect = i === current.correctOptionIndex;
-              const isPicked = picked === i;
+              const correctSet = currentIsMulti ? resolveCorrectIndices(current) : [];
+              const isCorrect = currentIsMulti ? correctSet.includes(i) : i === current.correctOptionIndex;
+              const isPicked = currentIsMulti ? pickedSet.includes(i) : picked === i;
               let cls = 'bg-slate-950 hover:bg-slate-800 border-slate-800 text-slate-200';
-              if (showResult && isCorrect) cls = 'bg-emerald-950 border-emerald-500 text-emerald-200 font-semibold';
+              if (currentIsMulti && !showResult && isPicked) cls = 'bg-cyan-950 border-cyan-500 text-cyan-100 font-semibold';
+              else if (showResult && isCorrect && isPicked && multiVerdict?.outcome === 'partial') cls = 'bg-amber-950 border-amber-500 text-amber-100 font-semibold';
+              else if (showResult && isCorrect) cls = 'bg-emerald-950 border-emerald-500 text-emerald-200 font-semibold';
               else if (showResult && isPicked) cls = 'bg-rose-950 border-rose-500 text-rose-200 font-semibold';
               return (
                 <Button variant="ghost"
                   key={i}
                   type="button"
                   disabled={showResult}
-                  onClick={() => answer(i)}
+                  onClick={() => (currentIsMulti ? toggleOption(i) : answer(i))}
                   className={`w-full p-3 rounded-xl border text-xs sm:text-sm text-left transition flex items-start justify-between gap-3 ${cls}`} stateful>
                   <span className="flex gap-2 min-w-0"><span className="font-mono text-slate-500">({String.fromCharCode(97 + i)})</span><span className="min-w-0"><RichText text={opt} /></span></span>
-                  {showResult && isCorrect && <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />}
+                  {currentIsMulti && !showResult && (isPicked
+                    ? <CheckCircle2 className="w-4 h-4 text-cyan-400 shrink-0 mt-0.5" />
+                    : <span className="w-4 h-4 rounded border border-slate-600 shrink-0 mt-0.5" />)}
+                  {showResult && isCorrect && <CheckCircle2 className={`w-4 h-4 shrink-0 mt-0.5 ${multiVerdict?.outcome === 'partial' && isPicked ? 'text-amber-400' : 'text-emerald-400'}`} />}
                   {showResult && isPicked && !isCorrect && <XCircle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />}
                 </Button>
               );
             })}
           </div>
+
+          {currentIsMulti && picked === null && (
+            <div className="flex flex-wrap items-center gap-2">
+              <Button
+                variant="primary"
+                type="button"
+                onClick={checkMulti}
+                disabled={!pickedSet.length}
+              >
+                Check answer
+              </Button>
+              <span className="text-[11px] text-slate-400">
+                Category III: ek ya zyada option tick karein — {pickedSet.length ? optionLetters(pickedSet) : 'kuch nahi chuna'}.
+              </span>
+            </div>
+          )}
 
           {picked !== null && (
             <div className="p-4 rounded-xl bg-slate-950 border border-cyan-500/30 space-y-3 animate-fadeIn">

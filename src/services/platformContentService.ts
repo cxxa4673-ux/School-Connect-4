@@ -11,6 +11,7 @@
 import { authorizedFetch, explainAuthFailure } from './serverAuth';
 import { parseCsv } from '../lib/bulkUpload';
 import { datedNeetPyqError } from '../lib/neetPyqQuestionFormat';
+import { normalizeIndices } from '../lib/multiCorrect';
 import { normalizeQuestionDifficulty, questionFingerprint, sanitizeQuestionYear } from '../lib/questionTaxonomy';
 
 export interface PlatformQuestion {
@@ -26,6 +27,8 @@ export interface PlatformQuestion {
   questionType: string;
   options: string[];
   correctOptionIndex: number;
+  /** `multi_correct` only: the full answer set the server returned. */
+  correctOptionIndices?: number[];
   explanation?: string;
   authorId?: string;
   createdAt?: string;
@@ -35,6 +38,17 @@ export interface QuestionDraft {
   questionText: string;
   options: string[];
   correctOptionIndex: number;
+  /**
+   * `single_correct` (default), `multi_correct` (WBJEE Category III: tick one or
+   * more), `numerical` or `assertion_reason`. Omitted = single_correct, so
+   * every existing CSV/JSON import keeps its meaning.
+   */
+  questionType?: string;
+  /**
+   * `multi_correct` answer set. The server keeps `correctOptionIndex` as the
+   * FIRST entry so single-answer readers and the NOT NULL column stay valid.
+   */
+  correctOptionIndices?: number[];
   examType: string;
   subject: string;
   chapter: string;
@@ -450,8 +464,12 @@ function dedupeDrafts(items: QuestionDraft[]): { items: QuestionDraft[]; duplica
 
 /**
  * CSV header (order-free, case-free):
- *   questionText,optionA,optionB,optionC,optionD,correctOption,examType,subject,chapter,topic,year,shiftOrSet,difficulty,explanation
- * correctOption: A/B/C/D (ya 1-based number). JSON: QuestionDraft[] shape.
+ *   questionText,optionA,optionB,optionC,optionD,correctOption,questionType,examType,subject,chapter,topic,year,shiftOrSet,difficulty,explanation
+ * correctOption: A/B/C/D (ya 1-based number). A multi-correct row lists several
+ * letters — "A,C", "A C", "AC" — and may name its type (`multi_correct`) in the
+ * optional questionType column; a bare multi-letter answer implies it.
+ * JSON: QuestionDraft[] shape, snake_case or camelCase keys
+ * (`correct_option_indices` / `correctOptionIndices` ⇒ multi_correct).
  * shiftOrSet groups date-wise papers in the PYQ directory; metadata-only catalog rows are NOT questions.
  */
 export function parseBulkImport(raw: string): ParsedImport {
@@ -469,16 +487,24 @@ export function parseBulkImport(raw: string): ParsedImport {
       arr.forEach((it, i) => {
         const b = it && typeof it === 'object' ? it as Record<string, unknown> : {};
         const options = Array.isArray(b.options) ? (b.options as unknown[]).map((o) => o === null || o === undefined ? '' : String(o)) : [];
+        const rawType = String(b.questionType ?? b.question_type ?? '').trim();
+        const isMulti = rawType === 'multi_correct' || Array.isArray(b.correctOptionIndices ?? b.correct_option_indices);
+        const multiKey = normalizeIndices(b.correctOptionIndices ?? b.correct_option_indices);
         const correct = b.correctOptionIndex;
         if (!String(b.questionText || '').trim()) { errors.push(`#${i + 1}: questionText khali`); return; }
         if (options.length < 2 || options.length > 5 || options.some((o) => !o.trim())) { errors.push(`#${i + 1}: 2–5 nonempty options chahiye`); return; }
-        if (typeof correct !== 'number' || !Number.isInteger(correct) || correct < 0 || correct >= options.length) {
+        if (isMulti) {
+          if (!multiKey.length || multiKey.some((k) => k >= options.length)) {
+            errors.push(`#${i + 1}: correctOptionIndices kam se kam 1 hona chahiye (0 se ${options.length - 1} tak)`); return;
+          }
+        } else if (typeof correct !== 'number' || !Number.isInteger(correct) || correct < 0 || correct >= options.length) {
           errors.push(`#${i + 1}: correctOptionIndex 0 se ${options.length - 1} tak chahiye`); return;
         }
         const draft: QuestionDraft = {
           questionText: String(b.questionText),
           options,
-          correctOptionIndex: correct,
+          correctOptionIndex: isMulti ? multiKey[0] : correct as number,
+          ...(isMulti ? { questionType: 'multi_correct', correctOptionIndices: multiKey } : {}),
           examType: String(b.examType || ''),
           subject: String(b.subject || ''),
           chapter: String(b.chapter || ''),
@@ -522,6 +548,7 @@ export function parseBulkImport(raw: string): ParsedImport {
   const iShift = idxOf('shiftorset', 'sitting', 'paper');
   const iDiff = idxOf('difficulty');
   const iExp = idxOf('explanation', 'solution');
+  const iType = idxOf('questiontype', 'type');
   if (iTxt < 0 || iOptStart < 0 || iCorrect < 0) {
     return { items: [], errors: ['Header me questionText, optionA..D aur correctOption chahiye.'], duplicates: 0 };
   }
@@ -536,17 +563,28 @@ export function parseBulkImport(raw: string): ParsedImport {
     }
     const options = rawOptions.filter(Boolean);
     const correctRaw = grab(iCorrect).toUpperCase();
+    // Category III CSV answer: more than one letter ("A,C" / "A C" / "A;C").
+    const letters = correctRaw.match(/[A-E]/g) || [];
+    const isMultiRow = letters.length > 1 || grab(iType).toLowerCase().includes('multi');
     const letterIdx = correctRaw.length === 1 ? 'ABCD'.indexOf(correctRaw) : -1;
     const correct = letterIdx >= 0 ? letterIdx : /^[1-4]$/.test(correctRaw) ? Number(correctRaw) - 1 : -1;
+    const multiKey = normalizeIndices([...new Set(letters.map((L) => 'ABCDE'.indexOf(L)))].filter((i) => i >= 0));
     if (!grab(iTxt)) { errors.push(`Row ${l + 1}: questionText khali`); continue; }
     if (options.length < 2 || options.length > 5) { errors.push(`Row ${l + 1}: 2–5 options chahiye`); continue; }
     if (rawOptions.slice(0, options.length).some((o) => !o)) { errors.push(`Row ${l + 1}: optionA se bina gap ke bharein`); continue; }
     // An absent/invalid answer is NOT A. Reject it rather than silently creating an incorrect PYQ key.
-    if (correct < 0 || correct >= options.length) { errors.push(`Row ${l + 1}: correctOption A–D ya 1–4 chahiye`); continue; }
+    if (isMultiRow) {
+      if (multiKey.length < 1 || multiKey.some((k) => k >= options.length)) {
+        errors.push(`Row ${l + 1}: multi-correct answer me A–D ke 1+ letters chahiye (jaise "A,C")`); continue;
+      }
+    } else if (correct < 0 || correct >= options.length) {
+      errors.push(`Row ${l + 1}: correctOption A–D ya 1–4 chahiye`); continue;
+    }
     const draft: QuestionDraft = {
       questionText: grab(iTxt),
       options,
-      correctOptionIndex: correct,
+      correctOptionIndex: isMultiRow ? multiKey[0] : correct,
+      ...(isMultiRow ? { questionType: 'multi_correct', correctOptionIndices: multiKey } : {}),
       examType: grab(iExam),
       subject: grab(iSub),
       chapter: grab(iChap),

@@ -347,9 +347,26 @@ export interface Question {
   year: number;
   shiftOrSet?: string; // e.g. "2024 Jan 27 Shift 1"
   questionText: string;
-  questionType: 'single_correct' | 'numerical' | 'assertion_reason';
+  /**
+   * `multi_correct` = WBJEE Category III: one OR MORE options are correct and
+   * the student ticks a set (see src/lib/multiCorrect.ts for the marking rule).
+   */
+  questionType: 'single_correct' | 'multi_correct' | 'numerical' | 'assertion_reason';
   options: string[];
+  /**
+   * The first correct option. Every single-answer reader, the
+   * `questions.correct_option_index NOT NULL` column and older clients keep
+   * working off this field, so it stays populated for `multi_correct` too.
+   */
   correctOptionIndex: number;
+  /**
+   * `multi_correct` only: the FULL answer key — unique, 0-based, ascending.
+   * Length 1 is legal (a Category III question whose key has one option).
+   * Stored in `questions.correct_option_indices`; never exposed by
+   * `questions_safe`, so the browser only receives it from /api/pyq/check or
+   * after a submission has been scored.
+   */
+  correctOptionIndices?: number[];
   numericalAnswer?: number;
   numericalTolerance?: number;
   explanation: string;
@@ -438,6 +455,12 @@ export interface QuestionResponse {
   /** Immutable submitted paper for history, including local-only practice sets. */
   questionSnapshot?: Question;
   selectedOption?: number;
+  /**
+   * `multi_correct` answers: every option the student ticked (unique, 0-based,
+   * ascending). Lives in the same `question_responses` jsonb as the rest of the
+   * response — no new column.
+   */
+  selectedOptions?: number[];
   numericalAnswer?: number;
   isMarkedForReview: boolean;
   status: 'not_visited' | 'not_answered' | 'answered' | 'marked_for_review' | 'answered_and_marked';
@@ -459,8 +482,18 @@ export interface QuestionResponse {
    * `question_responses` jsonb column — no new table column needed.
    */
   correctOptionIndex?: number;
+  /** `multi_correct`: the full key, returned only after the answer was checked. */
+  correctOptionIndices?: number[];
   correctNumericalAnswer?: number;
   explanation?: string;
+  /**
+   * Multi-correct review only. A partially-ticked Category III answer is not
+   * "wrong" (it earned partial credit) but it is not full credit either —
+   * `partial` lets the review screen say so, `awarded` is the marks it earned.
+   * jsonb-only: no `test_attempts` column was added for it.
+   */
+  partial?: boolean;
+  awarded?: number;
 }
 
 export interface TestAttempt {

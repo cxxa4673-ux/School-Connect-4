@@ -230,6 +230,10 @@ export const WRITABLE_COLUMNS: Record<CollectionKey, string[]> = {
   questions: [
     'id', 'testId', 'subject', 'chapter', 'topic', 'examType', 'year',
     'shiftOrSet', 'questionText', 'questionType', 'options', 'correctOptionIndex',
+    // `multi_correct` (WBJEE Category III) answer key — an answer-key column,
+    // absent from `questions_safe` on purpose. The client only ever receives it
+    // from /api/pyq/check or in local/demo mode where the browser IS the store.
+    'correctOptionIndices',
     'numericalAnswer', 'numericalTolerance', 'explanation', 'formulaUsed',
     'keyConcept', 'difficulty', 'tags', 'authorId', 'teacherId',
   ],
@@ -419,6 +423,7 @@ function rowKeyColumn(collection: CollectionKey): string {
 /** Convert an app collection row into a DB-safe snake_case object. */
 const EMBEDDED_ANSWER_KEYS = new Set([
   'correctOptionIndex', 'correct_option_index',
+  'correctOptionIndices', 'correct_option_indices',
   'numericalAnswer', 'numerical_answer',
   'numericalTolerance', 'numerical_tolerance',
   'explanation', 'formulaUsed', 'formula_used', 'keyConcept', 'key_concept',

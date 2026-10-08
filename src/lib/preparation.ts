@@ -9,7 +9,8 @@ export interface PracticeEvent {
   chapter: string;
   topic: string;
   correct: boolean;
-  answer: number;
+  /** The ticked answer: one option index, or a SET for multi_correct (WBJEE Category III). */
+  answer: number | number[];
   at: string;
 }
 export interface PrepRecord {
@@ -63,7 +64,12 @@ export const chapterKey = (exam: string, subject: string, chapter: string) =>
 export const questionHasKey = (q: Question) =>
   q.questionType === "numerical"
     ? Number.isFinite(q.numericalAnswer)
-    : Number.isInteger(q.correctOptionIndex);
+    // multi_correct (WBJEE Category III) keys arrive as an array; the scalar
+    // first-option index is the pre-migration fallback, so either one counts.
+    : q.questionType === "multi_correct"
+      ? (Array.isArray(q.correctOptionIndices) && q.correctOptionIndices.length > 0) ||
+        Number.isInteger(q.correctOptionIndex)
+      : Number.isInteger(q.correctOptionIndex);
 
 /** Local timestamps are converted to the same local day used by goals. */
 export function activityDay(at: string) {
@@ -101,6 +107,7 @@ export function dailyActivity(
     for (const [id, r] of Object.entries(a.questionResponses || {})) {
       if (
         typeof r.selectedOption === "number" ||
+        (Array.isArray(r.selectedOptions) && r.selectedOptions.length > 0) ||
         typeof r.numericalAnswer === "number"
       )
         ids.add(id);
@@ -127,6 +134,7 @@ export function questionStats(
       if (
         typeof r.isCorrect === "boolean" &&
         (typeof r.selectedOption === "number" ||
+          (Array.isArray(r.selectedOptions) && r.selectedOptions.length > 0) ||
           typeof r.numericalAnswer === "number")
       )
         put(id, r.isCorrect, a.completedAt);

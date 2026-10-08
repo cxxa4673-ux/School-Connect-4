@@ -72,6 +72,65 @@ describe('parseQuestionUpload (CSV)', () => {
   });
 });
 
+  it('imports a WBJEE Category III multi-correct row (several letters)', () => {
+    const csv = [
+      'questionText,optionA,optionB,optionC,optionD,correctOption,questionType,subject,chapter,examType',
+      'Which are vectors?,"displacement","speed","velocity","mass","A,C",multi_correct,Physics,Kinematics,WBJEE',
+      'Pick one,"one","two","three","four",B,single_correct,Physics,Kinematics,WBJEE',
+    ].join('\n');
+    const r = parseQuestionUpload(csv, 'multi.csv', defaults);
+    expect(r.issues).toEqual([]);
+    const [multi, single] = r.questions;
+    expect(multi.questionType).toBe('multi_correct');
+    expect(multi.correctOptionIndices).toEqual([0, 2]);
+    expect(multi.correctOptionIndex).toBe(0);
+    expect(single.questionType).toBe('single_correct');
+    expect(single.correctOptionIndices).toBeUndefined();
+  });
+
+  it('treats a multi-letter answer as multi when no type column says single_correct', () => {
+    const csv = [
+      'questionText,optionA,optionB,optionC,optionD,answer,subject,chapter,examType',
+      'Choose all correct ones,"1","2","3","4",AC,Chemistry,Equilibrium,WBJEE',
+    ].join('\n');
+    const r = parseQuestionUpload(csv, 'multi.csv', defaults);
+    expect(r.issues).toEqual([]);
+    expect(r.questions[0].questionType).toBe('multi_correct');
+    expect(r.questions[0].correctOptionIndices).toEqual([0, 2]);
+  });
+
+  it('keeps a single-correct row single when its answer names one option', () => {
+    const csv = [
+      'questionText,optionA,optionB,optionC,optionD,answer,subject,chapter,examType',
+      'Only one is right,"1","2","3","4",option b,Physics,Kinematics,WBJEE',
+    ].join('\n');
+    const r = parseQuestionUpload(csv, 'single.csv', defaults);
+    expect(r.issues).toEqual([]);
+    expect(r.questions[0].questionType).toBe('single_correct');
+    expect(r.questions[0].correctOptionIndex).toBe(1);
+  });
+
+  it('rejects several letters when the row explicitly says single_correct', () => {
+    const csv = [
+      'questionText,optionA,optionB,optionC,optionD,answer,questionType,subject,chapter,examType',
+      'Contradiction,"1","2","3","4",\"A,C\",single_correct,Physics,Kinematics,WBJEE',
+    ].join('\n');
+    const r = parseQuestionUpload(csv, 'contradiction.csv', defaults);
+    expect(r.questions).toHaveLength(0);
+    expect(r.issues[0].message).toMatch(/single-correct but the answer lists several/);
+  });
+
+  it('rejects a multi-correct row whose answer set is empty or out of range', () => {
+    const csv = [
+      'questionText,optionA,optionB,optionC,optionD,correctOption,questionType,subject,chapter,examType',
+      'Bad multi,"1","2","3","4",,multi_correct,Physics,Kinematics,WBJEE',
+    ].join('\n');
+    const r = parseQuestionUpload(csv, 'bad.csv', defaults);
+    expect(r.questions).toHaveLength(0);
+    expect(r.issues).toHaveLength(1);
+    expect(r.issues[0].message).toMatch(/multi-correct|answer/i);
+  });
+
 describe('parseQuestionUpload (JSON)', () => {
   it('accepts an array, a {questions:[…]} bundle and our bank shape (0-based correctOptionIndex)', () => {
     const arr = JSON.stringify([

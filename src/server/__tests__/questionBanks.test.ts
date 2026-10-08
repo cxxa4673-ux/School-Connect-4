@@ -26,7 +26,11 @@ import {
   type UpsertClient,
 } from '../questionBanks';
 
-const ANSWER_KEYS = ['correctOptionIndex', 'correct_option_index', 'numericalAnswer', 'numerical_answer', 'explanation'];
+const ANSWER_KEYS = [
+  'correctOptionIndex', 'correct_option_index',
+  'correctOptionIndices', 'correct_option_indices',
+  'numericalAnswer', 'numerical_answer', 'explanation',
+];
 
 describe('bundled question banks', () => {
   const banks = listQuestionBanks();
@@ -52,16 +56,40 @@ describe('bundled question banks', () => {
     const summary = banks.find((b) => b.id === 'wbjee-pyq-2009-2025');
     const bank = getQuestionBank('wbjee-pyq-2009-2025');
     expect(summary?.exam).toBe('WBJEE');
-    expect(summary?.questionCount).toBe(2499);
+    // 2,499 single-correct + the 251 Category III multiple-correct questions
+    // imported by scripts/import-wbjee-multi-correct.mjs.
+    expect(summary?.questionCount).toBe(2750);
     expect(summary?.tests).toHaveLength(17);
     expect(bank).not.toBeNull();
     expect(Object.fromEntries(bank!.tests.map((t) => [t.year, t.questionIds.length]))).toEqual({
       2009: 160, 2010: 160, 2011: 160, 2012: 160,
-      2013: 185, 2014: 185, 2015: 140,
-      2016: 135, 2017: 135, 2018: 135, 2019: 135,
-      2020: 135, 2021: 135, 2022: 135, 2023: 135,
-      2024: 134, 2025: 135,
+      2013: 200, 2014: 200, 2015: 160,
+      2016: 155, 2017: 155, 2018: 155, 2019: 155,
+      2020: 155, 2021: 155, 2022: 155, 2023: 155,
+      2024: 155, 2025: 155,
     });
+  });
+
+  it('carries every WBJEE Category III question with a valid multi-correct key', () => {
+    const bank = getQuestionBank('wbjee-pyq-2009-2025')!;
+    const multi = bank.questions.filter((q) => q.questionType === 'multi_correct');
+    expect(multi).toHaveLength(251);
+    for (const q of multi) {
+      const key = q.correctOptionIndices ?? [];
+      expect(key.length, q.id).toBeGreaterThanOrEqual(1);
+      expect(key.length, q.id).toBeLessThanOrEqual(q.options.length);
+      expect(new Set(key).size, q.id).toBe(key.length);
+      expect([...key].sort((a, b) => a - b), q.id).toEqual(key);
+      for (const i of key) expect(i, q.id).toBeGreaterThanOrEqual(0);
+      // The scalar column mirrors the first key so pre-multi readers still work.
+      expect(q.correctOptionIndex, q.id).toBe(key[0]);
+      expect(typeof q.explanation, q.id).toBe('string');
+      expect(q.explanation.trim().length, q.id).toBeGreaterThan(0);
+    }
+    // The imported rows live in the year papers the installer installs.
+    const paper2013 = bank.tests.find((t) => t.id === 'wbjee-2013-pyq')!;
+    const byId = new Map(bank.questions.map((q) => [q.id, q]));
+    expect(paper2013.questionIds.some((id) => byId.get(id)?.questionType === 'multi_correct')).toBe(true);
   });
 
   it('keeps the audited correction to the 2009 Physics option text', () => {
@@ -166,9 +194,9 @@ describe('bankToRows', () => {
     const q = questions[0];
     expect(Object.keys(q).sort()).toEqual(
       [
-        'author_id', 'chapter', 'correct_option_index', 'difficulty', 'exam_type', 'explanation', 'formula_used',
-        'id', 'key_concept', 'numerical_answer', 'numerical_tolerance', 'options', 'question_text', 'question_type',
-        'shift_or_set', 'subject', 'tags', 'test_id', 'topic', 'year',
+        'author_id', 'chapter', 'correct_option_index', 'correct_option_indices', 'difficulty', 'exam_type',
+        'explanation', 'formula_used', 'id', 'key_concept', 'numerical_answer', 'numerical_tolerance', 'options',
+        'question_text', 'question_type', 'shift_or_set', 'subject', 'tags', 'test_id', 'topic', 'year',
       ].sort()
     );
   });
@@ -205,12 +233,29 @@ describe('bankToRows', () => {
     }
   });
 
+  it('writes the Category III set to the array column and mirrors the first index', () => {
+    const wbjee = getQuestionBank('wbjee-pyq-2009-2025')!;
+    const { questions: rows } = bankToRows(wbjee, 'staff-1');
+    const multiRows = rows.filter((r) => r.question_type === 'multi_correct');
+    expect(multiRows).toHaveLength(251);
+    for (const row of multiRows) {
+      const key = row.correct_option_indices as number[];
+      expect(Array.isArray(key), String(row.id)).toBe(true);
+      expect(key.length, String(row.id)).toBeGreaterThanOrEqual(1);
+      expect(row.correct_option_index, String(row.id)).toBe(Math.min(...key));
+    }
+    // Every non-multi row keeps the array column NULL — the migration only
+    // populates it for Category III.
+    expect(rows.filter((r) => r.question_type !== 'multi_correct').every((r) => r.correct_option_indices === null)).toBe(true);
+  });
+
   it('stripAnswerKey drops every answer-bearing field and nothing else', () => {
     const q = bank.questions.find((x) => x.questionType === 'numerical')!;
     const clean = stripAnswerKey(q);
     expect(clean).not.toHaveProperty('numericalAnswer');
     expect(clean).not.toHaveProperty('numericalTolerance');
     expect(clean).not.toHaveProperty('correctOptionIndex');
+    expect(clean).not.toHaveProperty('correctOptionIndices');
     expect(clean).not.toHaveProperty('explanation');
     expect(clean.id).toBe(q.id);
     expect(clean.questionText).toBe(q.questionText);
@@ -229,6 +274,17 @@ describe('bankAsClientPayload (local/demo mode)', () => {
       expect(t.questions.map((q) => q.id)).toEqual(bank.tests[i].questionIds);
       expect(t.questions[0]).toHaveProperty('correctOptionIndex');
     });
+  });
+
+  it('local/demo mode receives the Category III answer set, not only the first option', () => {
+    const wbjee = getQuestionBank('wbjee-pyq-2009-2025')!;
+    const { questions } = bankAsClientPayload(wbjee);
+    const multi = questions.filter((q) => q.questionType === 'multi_correct');
+    expect(multi).toHaveLength(251);
+    for (const q of multi) {
+      expect(Array.isArray(q.correctOptionIndices), q.id).toBe(true);
+      expect(q.correctOptionIndices!.length, q.id).toBeGreaterThanOrEqual(1);
+    }
   });
 });
 

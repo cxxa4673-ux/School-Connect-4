@@ -281,14 +281,18 @@ export async function getProgressReport(
 export async function explainQuestionAI(
   questionText: string,
   options: string[],
-  correctOptionIndex: number,
+  correctOptionIndex: number | number[],
   subject: SubjectName,
   chapter: string
 ): Promise<QuestionExplanationResponse> {
   const data = await postJson<QuestionExplanationResponse>('/api/ai/explain-question', {
     questionText,
     options: Array.isArray(options) ? options : [],
-    correctOption: correctOptionIndex,
+    // Multi-correct (WBJEE Category III) sends the set; the server names all of
+    // them in the prompt instead of pretending only the first is right.
+    ...(Array.isArray(correctOptionIndex)
+      ? { correctOptions: correctOptionIndex }
+      : { correctOption: correctOptionIndex }),
     subject,
     chapter,
   });

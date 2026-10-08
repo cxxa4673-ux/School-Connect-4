@@ -37,6 +37,7 @@ export function latestVerdicts(
       if (
         typeof r.isCorrect === 'boolean' &&
         (typeof r.selectedOption === 'number' ||
+          (Array.isArray(r.selectedOptions) && r.selectedOptions.length > 0) ||
           typeof r.numericalAnswer === 'number')
       )
         put(id, r.isCorrect, a.completedAt);
@@ -58,6 +59,7 @@ export function timeSpentSeconds(
       if (!ids.has(id)) continue;
       if (
         typeof r.selectedOption === 'number' ||
+        (Array.isArray(r.selectedOptions) && r.selectedOptions.length > 0) ||
         typeof r.numericalAnswer === 'number'
       )
         total += r.timeSpentSeconds || 0;
@@ -126,6 +128,7 @@ export function bucketSeries(
       if (
         !ids.has(id) ||
         (typeof r.selectedOption !== 'number' &&
+          !(Array.isArray(r.selectedOptions) && r.selectedOptions.length > 0) &&
           typeof r.numericalAnswer !== 'number')
       )
         continue;

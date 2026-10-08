@@ -1,4 +1,5 @@
 import type { Question, SubjectName, Test, TestAttempt } from '../types';
+import { normalizeIndices, resolveCorrectIndices } from './multiCorrect';
 
 export interface ScorecardInsights {
   summary: string;
@@ -53,15 +54,20 @@ function withSolutionSnapshot(question: Question, attempt: TestAttempt): Questio
   return {
     ...question,
     correctOptionIndex: response?.correctOptionIndex ?? question.correctOptionIndex,
+    correctOptionIndices:
+      normalizeIndices(response?.correctOptionIndices).length
+        ? normalizeIndices(response?.correctOptionIndices)
+        : question.correctOptionIndices,
     numericalAnswer: response?.correctNumericalAnswer ?? question.numericalAnswer,
     explanation: response?.explanation ?? question.explanation,
   };
 }
 
 function hasLocalAnswerKey(question: Question): boolean {
-  return question.questionType === 'numerical'
-    ? Number.isFinite(question.numericalAnswer)
-    : Number.isInteger(question.correctOptionIndex) && question.correctOptionIndex >= 0;
+  if (question.questionType === 'numerical') return Number.isFinite(question.numericalAnswer);
+  // multi_correct (WBJEE Category III) needs a non-empty SET, not a scalar.
+  if (question.questionType === 'multi_correct') return resolveCorrectIndices(question).length > 0;
+  return Number.isInteger(question.correctOptionIndex) && question.correctOptionIndex >= 0;
 }
 
 /**
