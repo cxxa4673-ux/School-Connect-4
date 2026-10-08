@@ -19,6 +19,8 @@ const refreshSyncErrors = vi.fn();
 vi.mock('../../../services/questionBankService', () => ({
   listQuestionBanks: (...args: unknown[]) => listQuestionBanks(...(args as [])),
   installQuestionBank: (...args: unknown[]) => installQuestionBank(...(args as [])),
+  // The panel and this manager talk through this DOM event (no shared store).
+  QUESTION_BANK_CHANGED_EVENT: 'school-connect:question-bank-changed',
 }));
 
 vi.mock('../../../context/AppContext', () => ({

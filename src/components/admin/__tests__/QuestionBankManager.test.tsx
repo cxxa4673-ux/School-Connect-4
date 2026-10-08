@@ -8,9 +8,9 @@
  * — NOT the confusing "Partly installed (28/28 papers)" it fell back to
  * before, which read like a broken install instead of a refresh.
  */
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import type { QuestionBankSummary } from '../../../services/questionBankService';
+import { QUESTION_BANK_CHANGED_EVENT, type QuestionBankSummary } from '../../../services/questionBankService';
 import { QuestionBankManager } from '../QuestionBankManager';
 
 const listQuestionBanks = vi.fn();
@@ -19,6 +19,8 @@ const installQuestionBank = vi.fn();
 vi.mock('../../../services/questionBankService', () => ({
   listQuestionBanks: (...args: unknown[]) => listQuestionBanks(...(args as [])),
   installQuestionBank: (...args: unknown[]) => installQuestionBank(...(args as [])),
+  // The panel and this manager talk through this DOM event (no shared store).
+  QUESTION_BANK_CHANGED_EVENT: 'school-connect:question-bank-changed',
 }));
 
 vi.mock('../../../lib/config', () => ({ getStorageMode: () => 'supabase' }));
@@ -76,6 +78,33 @@ describe('QuestionBankManager update path', () => {
     expect(await screen.findByText(/Update available — 5083 → 5094 questions/i)).toBeTruthy();
     expect(screen.queryByText(/Partly installed/i)).toBeNull();
     expect(screen.getByRole('button', { name: /^Update$/i })).toBeTruthy();
+  });
+
+  it('announces a finished install so the Question Bank panel re-reads the bank', async () => {
+    listQuestionBanks.mockResolvedValue({
+      ok: true,
+      serverCanInstall: true,
+      banks: [bank({})],
+    });
+    installQuestionBank.mockResolvedValue({
+      ok: true,
+      message: 'Updated.',
+      mode: 'supabase',
+      installed: { tests: 28, questions: 5094 },
+    });
+    const heard = vi.fn();
+    window.addEventListener(QUESTION_BANK_CHANGED_EVENT, heard);
+
+    try {
+      render(<QuestionBankManager />);
+      openPanel();
+      fireEvent.click(await screen.findByRole('button', { name: /^Update$/i }));
+
+      // The exam filter next door shows a shipped exam at 0 until this lands.
+      await waitFor(() => expect(heard).toHaveBeenCalled());
+    } finally {
+      window.removeEventListener(QUESTION_BANK_CHANGED_EVENT, heard);
+    }
   });
 
   it('keeps "Partly installed" only for banks with missing papers', async () => {
