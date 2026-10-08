@@ -1,6 +1,6 @@
 # Detailed step-by-step solutions for the NEET Biology (Zoology) practice questions.
 S = {
-"neet-sc-zoo-001": """### Concept
+"q-0061": """### Concept
 Each animal phylum has a diagnostic feature. **Echinodermata** (starfish, sea urchin, sea cucumber) possess a unique **water vascular (ambulacral) system** — a network of canals filled with sea water that operates the tube feet for locomotion, capture and transport of food, and respiration. They also have a calcareous endoskeleton of ossicles, radial symmetry in adults (bilateral larvae) and marine habitat only.
 
 ### Solution
@@ -15,7 +15,7 @@ Each animal phylum has a diagnostic feature. **Echinodermata** (starfish, sea ur
 - (b) Cnidaria use tentacles with stinging cnidoblasts.
 - (d) Mollusca move on a muscular foot and feed with a radula.""",
 
-"neet-sc-zoo-002": """### Concept
+"q-0062": """### Concept
 **Simple squamous epithelium** consists of a single layer of thin, flat cells with irregular boundaries, forming a diffusion barrier. It lines the blood vessels (where it is called **endothelium**), the alveoli (air sacs) of the lungs and the Bowman's capsule.
 
 ### Solution
@@ -30,7 +30,7 @@ Each animal phylum has a diagnostic feature. **Echinodermata** (starfish, sea ur
 - (b) Columnar epithelium lines the stomach and intestine (absorption, mucus secretion).
 - (d) Ciliated epithelium lines the bronchioles and fallopian tubes to move mucus or the ovum.""",
 
-"neet-sc-zoo-003": """### Concept
+"q-0063": """### Concept
 **Collagen** is a fibrous structural protein of connective tissue (tendons, ligaments, bone matrix, skin, cartilage). It is the **most abundant protein in the animal world**, while **RuBisCO** (ribulose bisphosphate carboxylase-oxygenase) is the most abundant protein in the whole biosphere.
 
 ### Solution
@@ -45,7 +45,7 @@ Each animal phylum has a diagnostic feature. **Echinodermata** (starfish, sea ur
 - (c) Keratin is limited to skin, hair, nails, horns and feathers.
 - (d) Albumin is the most abundant *plasma* protein, not the most abundant protein of the body.""",
 
-"neet-sc-zoo-004": """### Concept
+"q-0064": """### Concept
 Digestion of **starch begins in the mouth**: saliva (pH ≈ 6.8) contains **salivary amylase (ptyalin)**, which hydrolyses about 30 % of starch into the disaccharide maltose. Saliva also contains lysozyme (antibacterial), mucus and electrolytes. Protein digestion starts only in the stomach (pepsin), and lipid digestion mainly in the small intestine (pancreatic lipase).
 
 ### Solution
@@ -60,7 +60,7 @@ Digestion of **starch begins in the mouth**: saliva (pH ≈ 6.8) contains **sali
 - (b) Trypsin is a pancreatic protease, active in the small intestine.
 - (d) Lipase digests fats; the lingual lipase in saliva is minor and does not act on starch.""",
 
-"neet-sc-zoo-005": """### Concept
+"q-0065": """### Concept
 The **oxygen–haemoglobin dissociation curve** is sigmoid. A **right shift** means reduced affinity of Hb for O₂ (more O₂ released) and is caused by **high pCO₂, high H⁺ concentration (low pH), high temperature** and high 2,3-BPG — exactly the conditions in metabolically active tissues (**Bohr effect**). The opposite conditions in the alveoli (high pO₂, low pCO₂, low H⁺, lower temperature) shift the curve left and favour O₂ loading.
 
 ### Solution
@@ -75,7 +75,7 @@ The **oxygen–haemoglobin dissociation curve** is sigmoid. A **right shift** me
 - (b) High pH means fewer H⁺ ions → left shift.
 - (d) Low H⁺ concentration is the same as high pH → left shift.""",
 
-"neet-sc-zoo-006": """### Concept
+"q-0066": """### Concept
 The human heart is **myogenic**: the impulse originates in specialised auto-excitable nodal tissue. The **sino-atrial (SA) node**, located in the right upper corner of the right atrium, generates the highest number of action potentials (70–75 per minute) and therefore sets the rhythm of the heart — it is the natural **pacemaker**.
 
 ### Solution
@@ -90,7 +90,7 @@ The human heart is **myogenic**: the impulse originates in specialised auto-exci
 - (c) The bundle of His conducts the impulse down the interventricular septum.
 - (d) Purkinje fibres distribute the impulse through the ventricular walls.""",
 
-"neet-sc-zoo-007": """### Concept
+"q-0067": """### Concept
 The **loop of Henle** runs a counter-current mechanism that concentrates urine. Its **descending limb is permeable to water but nearly impermeable to electrolytes**, so the filtrate becomes concentrated as it descends. Its **ascending limb is impermeable to water** but actively/passively transports Na⁺, K⁺ and Cl⁻ out, so the filtrate becomes dilute while the medullary interstitium becomes hypertonic.
 
 ### Solution
@@ -105,7 +105,7 @@ The **loop of Henle** runs a counter-current mechanism that concentrates urine. 
 - (b) The descending limb is freely permeable to water.
 - (d) The collecting duct becomes permeable to water in the presence of ADH (vasopressin).""",
 
-"neet-sc-zoo-008": """### Concept
+"q-0068": """### Concept
 The adult human skeleton has **206 bones**, grouped as the **axial skeleton (80 bones)** — skull 22 (8 cranial + 14 facial), ear ossicles 6, hyoid 1, vertebral column 26, sternum 1, ribs 24 — and the **appendicular skeleton (126 bones)** — limbs (30 × 4 = 120) plus pectoral girdle (4) and pelvic girdle (2).
 
 ### Solution
@@ -118,7 +118,7 @@ The adult human skeleton has **206 bones**, grouped as the **axial skeleton (80 
 ### Why the other options are wrong
 - (b) 212, (c) 200 and (d) 306 do not correspond to the adult count. (A new-born has ~270 bones, some of which fuse later, e.g. the sacrum and coccyx.)""",
 
-"neet-sc-zoo-009": """### Concept
+"q-0069": """### Concept
 A resting neuron is **polarised**: the inner surface of the axonal membrane is negative relative to the outside, at about **−70 mV**. Causes: (i) the membrane is more permeable to K⁺ (which leaks out) than to Na⁺; (ii) impermeant negatively charged proteins stay inside; (iii) the **Na⁺–K⁺ ATPase** pumps 3 Na⁺ out for every 2 K⁺ in.
 
 ### Solution
@@ -136,7 +136,7 @@ A resting neuron is **polarised**: the inner surface of the axonal membrane is n
 ### Remember
 During an action potential the membrane briefly reverses to about +30 mV (depolarisation) as Na⁺ rushes in.""",
 
-"neet-sc-zoo-010": """### Concept
+"q-0070": """### Concept
 **Antidiuretic hormone (ADH, vasopressin)** is made in the hypothalamus and released from the **posterior pituitary (neurohypophysis)**. It increases water reabsorption in the distal convoluted tubule and collecting duct, reducing urine volume. Deficiency → **diabetes insipidus**: excretion of large volumes of dilute urine with intense thirst, but with *normal* blood glucose.
 
 ### Solution
@@ -151,7 +151,7 @@ During an action potential the membrane briefly reverses to about +30 mV (depola
 - (c) Thyroxine deficiency causes cretinism (children) or myxoedema (adults) and goitre.
 - (d) Cortisol deficiency causes Addison's disease.""",
 
-"neet-sc-zoo-011": """### Concept
+"q-0071": """### Concept
 After ovulation the secondary oocyte is picked up by the fimbriae and enters the fallopian (uterine) tube. **Fertilisation** normally occurs at the **ampullary–isthmic junction** of the fallopian tube. The zygote undergoes cleavage while moving down the tube and the blastocyst **implants** in the uterine endometrium about 7 days later.
 
 ### Solution
@@ -166,7 +166,7 @@ After ovulation the secondary oocyte is picked up by the fimbriae and enters the
 - (b) Ovary releases the ovum; sperm do not reach inside it.
 - (d) Cervix is the passage between vagina and uterus.""",
 
-"neet-sc-zoo-012": """### Concept
+"q-0072": """### Concept
 Oral contraceptive pills are usually steroidal progestogen–oestrogen combinations taken daily for 21 days. **Saheli**, developed by the **Central Drug Research Institute (CDRI), Lucknow**, is a **non-steroidal**, **once-a-week** pill (centchroman/ormeloxifene) with high contraceptive value and very few side effects.
 
 ### Solution
@@ -181,7 +181,7 @@ Oral contraceptive pills are usually steroidal progestogen–oestrogen combinati
 - (c) Hormone-releasing implants/IUDs include Progestasert and LNG-20 — these are steroidal.
 - (d) Barrier methods are condoms, diaphragms, cervical caps and vaults.""",
 
-"neet-sc-zoo-013": """### Concept
+"q-0073": """### Concept
 **Haemophilia** is a sex-linked (X-linked) **recessive** disorder in which a clotting factor is defective, so a minor cut can cause non-stop bleeding. The gene lies on the X chromosome: a heterozygous female (XᴴXʰ) is a **carrier** and transmits the disease to about half her sons; males (XʰY) express it with a single copy. Affected females are extremely rare because the father would have to be haemophilic and the mother at least a carrier. Queen Victoria's pedigree is the famous example.
 
 ### Solution
@@ -196,7 +196,7 @@ Oral contraceptive pills are usually steroidal progestogen–oestrogen combinati
 - (b) Autosomal recessive disorders (sickle-cell anaemia, PKU) do not show the male bias seen in haemophilia.
 - (d) Y-linked traits pass only from father to son and never appear in females.""",
 
-"neet-sc-zoo-014": """### Concept
+"q-0074": """### Concept
 **Homologous organs** have the *same origin and basic structure* but perform *different functions* (forelimbs of whale, bat, cheetah and human: humerus, radius, ulna, carpals, metacarpals, phalanges). They indicate **divergent evolution** — descent from a common ancestor with adaptation to different environments. **Analogous organs** (wings of butterfly and bird, eye of octopus and mammal) have the same function but different origin → convergent evolution.
 
 ### Solution
@@ -211,7 +211,7 @@ Oral contraceptive pills are usually steroidal progestogen–oestrogen combinati
 - (c) Parallel evolution is similar evolution in related lineages; not the term used for homology.
 - (d) Adaptive radiation of birds (Darwin's finches) is a *specific example* of divergence, not the general principle illustrated here.""",
 
-"neet-sc-zoo-015": """### Concept
+"q-0075": """### Concept
 Malaria is caused by *Plasmodium* (vivax, malariae, falciparum). Life cycle: the female *Anopheles* mosquito injects **sporozoites** (infective stage) with its saliva → they multiply in liver cells → merozoites invade RBCs → rupture of RBCs releases **haemozoin**, the toxin causing chills and high fever every 3–4 days → some parasites form gametocytes → taken up by the mosquito, where fertilisation and development occur → sporozoites in the salivary glands.
 
 ### Solution
@@ -226,7 +226,7 @@ Malaria is caused by *Plasmodium* (vivax, malariae, falciparum). Life cycle: the
 - (b) Gametocytes form in RBCs and are picked up by the mosquito.
 - (d) Trophozoite is the feeding stage inside the RBC.""",
 
-"neet-sc-zoo-016": """### Concept
+"q-0076": """### Concept
 Immunity acquired by receiving ready-made antibodies is **passive immunity**. Two natural examples in NCERT: (i) **IgG** crosses the placenta to the foetus; (ii) **colostrum**, the yellowish fluid secreted by the mother in the first few days of lactation, is rich in **IgA**, protecting the newborn's gut.
 
 ### Solution
@@ -241,7 +241,7 @@ Immunity acquired by receiving ready-made antibodies is **passive immunity**. Tw
 - (c) IgM is the first antibody produced in a primary immune response (pentamer).
 - (d) IgE mediates allergic reactions by binding mast cells (histamine release).""",
 
-"neet-sc-zoo-017": """### Concept
+"q-0077": """### Concept
 Drugs of abuse and their plant sources (NCERT): **opioids** (morphine, heroin/smack) from the poppy *Papaver somniferum*; **cannabinoids** (marijuana, hashish, charas, ganja) from *Cannabis sativa*; **cocaine (coke/crack)** from the coca plant *Erythroxylum coca* of South America; hallucinogens such as atropine from *Atropa belladonna* and *Datura*.
 
 ### Solution
@@ -256,7 +256,7 @@ Drugs of abuse and their plant sources (NCERT): **opioids** (morphine, heroin/sm
 - (b) *Cannabis sativa* → marijuana, hashish (affect the cardiovascular system).
 - (d) *Atropa belladonna* → atropine (hallucinogenic).""",
 
-"neet-sc-zoo-018": """### Concept
+"q-0078": """### Concept
 *Bacillus thuringiensis* produces insecticidal crystal (**Cry**) proteins coded by ***cry* genes**. Different cry genes target different insects: **cryIAc and cryIIAb** control the **cotton bollworm**, while **cryIAb** controls the **corn borer**. The protoxin is inactive in the bacterium; in the alkaline insect gut it is solubilised and activated, binds midgut epithelial cells, creates pores and kills the insect.
 
 ### Solution
@@ -270,7 +270,7 @@ Drugs of abuse and their plant sources (NCERT): **opioids** (morphine, heroin/sm
 - (a) cryIAc and (b) cryIIAb control the cotton bollworm (used in Bt cotton).
 - (d) cryIIIA is not the NCERT example for the corn borer (it targets beetle larvae).""",
 
-"neet-sc-zoo-019": """### Concept
+"q-0079": """### Concept
 Population growth with limited resources follows the **logistic (Verhulst–Pearl) model**: dN/dt = rN[(K − N)/K], giving a sigmoid (S-shaped) curve. Here N = population density at time t, **r** = intrinsic rate of natural increase, and **K = carrying capacity** — the maximum number of individuals the habitat's resources can sustain. As N approaches K, (K − N)/K → 0 and growth stops.
 
 ### Solution
@@ -285,7 +285,7 @@ Population growth with limited resources follows the **logistic (Verhulst–Pear
 - (c) Intrinsic rate of natural increase is r (birth rate − death rate per capita).
 - (d) Death rate is a component of r, not of K.""",
 
-"neet-sc-zoo-020": """### Concept
+"q-0080": """### Concept
 Phylum Chordata has three subphyla. **Urochordata** (tunicates, *Ascidia*, *Salpa*): notochord present **only in the larval tail**. **Cephalochordata** (*Branchiostoma*/Amphioxus): notochord extends from head to tail and **persists throughout life**. **Vertebrata**: the notochord is present during embryonic development and is **replaced by the vertebral column** in the adult. (Hemichordata, e.g. *Balanoglossus*, is now a separate phylum with a stomochord, not a true notochord.)
 
 ### Solution
@@ -300,7 +300,7 @@ Phylum Chordata has three subphyla. **Urochordata** (tunicates, *Ascidia*, *Salp
 - (c) In Vertebrata the notochord is replaced by a cartilaginous or bony vertebral column.
 - (d) Hemichordata are non-chordates; the "stomochord" is not a notochord.""",
 
-"neet-cbt-zoo-001": """### Concept
+"q-0129": """### Concept
 The **cell theory** (Schleiden and Schwann, refined by Virchow's *omnis cellula-e cellula*) states that all living organisms are composed of cells and products of cells, and that all cells arise from pre-existing cells. The cell is therefore the **basic structural and functional unit of life** — the smallest unit that can carry out all life processes.
 
 ### Solution
@@ -315,7 +315,7 @@ The **cell theory** (Schleiden and Schwann, refined by Virchow's *omnis cellula-
 - (c) An organ is made of several tissues.
 - (d) An atom is a unit of matter, not of life; atoms and molecules are not alive.""",
 
-"neet-cbt-zoo-002": """### Concept
+"q-0130": """### Concept
 Formation of blood cells is **haematopoiesis**. In adults, red blood cells (erythrocytes) are produced in the **red bone marrow** (flat bones such as the sternum, ribs, vertebrae, pelvis and the ends of long bones) under the control of **erythropoietin** from the kidney. In the foetus the liver and spleen also make RBCs.
 
 ### Solution
@@ -330,7 +330,7 @@ Formation of blood cells is **haematopoiesis**. In adults, red blood cells (eryt
 - (c) Spleen filters blood and destroys worn-out RBCs.
 - (d) Kidney releases erythropoietin, the hormone that *stimulates* RBC formation in the marrow.""",
 
-"neet-cbt-zoo-003": """### Concept
+"q-0131": """### Concept
 **Haemoglobin** is the red, iron-containing respiratory pigment inside RBCs. Each molecule (4 haem groups + 4 globin chains) binds up to 4 O₂ molecules to form oxyhaemoglobin; about 97 % of O₂ is carried this way, and haemoglobin also carries ~20–25 % of CO₂ as carbamino-haemoglobin.
 
 ### Solution
@@ -345,7 +345,7 @@ Formation of blood cells is **haematopoiesis**. In adults, red blood cells (eryt
 - (c) Fibrinogen is a plasma protein needed for blood clotting (→ fibrin).
 - (d) Albumin maintains osmotic balance of plasma and transports substances.""",
 
-"neet-cbt-zoo-004": """### Concept
+"q-0132": """### Concept
 Glands are organs that secrete. The **liver** (≈ 1.2–1.5 kg in an adult) is the **largest gland** of the body; it secretes bile (stored in the gall bladder), detoxifies, stores glycogen and makes plasma proteins. The pancreas is the second-largest gland and is both exocrine (digestive juice) and endocrine (insulin, glucagon).
 
 ### Solution
@@ -360,7 +360,7 @@ Glands are organs that secrete. The **liver** (≈ 1.2–1.5 kg in an adult) is 
 - (c) Thyroid is the largest *endocrine* gland, not the largest gland overall.
 - (d) Pituitary is a pea-sized "master gland".""",
 
-"neet-cbt-zoo-005": """### Concept
+"q-0133": """### Concept
 Humans are **homeotherms** — the hypothalamus keeps core body temperature nearly constant at about **37 °C (98.6 °F)** regardless of the surroundings, through sweating, shivering and changes in skin blood flow.
 
 ### Solution
@@ -374,7 +374,7 @@ Humans are **homeotherms** — the hypothalamus keeps core body temperature near
 - (a) 40 °C and (d) 42 °C are high-fever/hyperthermia values; 42 °C is life-threatening because enzymes denature.
 - (c) 35 °C is the threshold of hypothermia.""",
 
-"neet-cbt-zoo-006": """### Concept
+"q-0134": """### Concept
 Respiratory organs vary with habitat and body organisation: **gills** in aquatic animals such as fish and prawns (branchial respiration), **lungs** in amphibians, reptiles, birds and mammals, **moist skin** in earthworms and partly in frogs (cutaneous), and a **tracheal system** in insects.
 
 ### Solution
@@ -389,7 +389,7 @@ Respiratory organs vary with habitat and body organisation: **gills** in aquatic
 - (b) Skin respiration is typical of earthworms and frogs, not the main organ of fish.
 - (d) Tracheae are the respiratory tubes of insects.""",
 
-"neet-cbt-zoo-007": """### Concept
+"q-0135": """### Concept
 The **pancreas** is a heterocrine gland. Its endocrine part, the **islets of Langerhans**, contains **β-cells** that secrete **insulin** (lowers blood glucose by promoting uptake into cells and glycogenesis) and **α-cells** that secrete **glucagon** (raises blood glucose by glycogenolysis and gluconeogenesis). Insulin deficiency or resistance causes diabetes mellitus.
 
 ### Solution
@@ -404,7 +404,7 @@ The **pancreas** is a heterocrine gland. Its endocrine part, the **islets of Lan
 - (b) Kidney secretes erythropoietin and renin.
 - (d) Stomach secretes gastrin (and HCl/pepsinogen), not insulin.""",
 
-"neet-cbt-zoo-008": """### Concept
+"q-0136": """### Concept
 Mammals and birds have a **four-chambered heart** — two atria and two ventricles — allowing complete separation of oxygenated and deoxygenated blood (**double circulation**). Fish have two chambers (one atrium, one ventricle); amphibians and most reptiles have three (two atria, one ventricle); crocodiles are the reptilian exception with four.
 
 ### Solution
@@ -419,7 +419,7 @@ Mammals and birds have a **four-chambered heart** — two atria and two ventricl
 - (c) 3 chambers — amphibians and most reptiles (incomplete separation).
 - (d) 5 chambers — no vertebrate heart has five chambers.""",
 
-"neet-cbt-zoo-009": """### Concept
+"q-0137": """### Concept
 **DNA = Deoxyribonucleic acid**, the double-helical polymer of deoxyribonucleotides (deoxyribose sugar + phosphate + a nitrogenous base A, T, G or C) that stores hereditary information in almost all organisms. **RNA (ribonucleic acid)** contains ribose sugar and uracil instead of thymine.
 
 ### Solution
@@ -433,7 +433,7 @@ Mammals and birds have a **four-chambered heart** — two atria and two ventricl
 - (b) Ribonucleic acid is RNA.
 - (c) "Dinucleic acid" and (d) "deoxyribose acid" are not real names — deoxyribose is only the sugar component.""",
 
-"neet-cbt-zoo-010": """### Concept
+"q-0138": """### Concept
 Coordination in animals is achieved by two systems working together: the **nervous system** (rapid, point-to-point control through electrical impulses along neurons) and the **endocrine system** (slower, widespread control through hormones in the blood). The nervous system detects stimuli, integrates them in the brain/spinal cord and produces coordinated responses.
 
 ### Solution
@@ -448,7 +448,7 @@ Coordination in animals is achieved by two systems working together: the **nervo
 - (c) Excretory system removes nitrogenous waste and balances water/ions.
 - (d) Respiratory system exchanges O₂ and CO₂.""",
 
-"neet-cbt-zoo-011": """### Concept
+"q-0139": """### Concept
 Deficiency diseases of vitamins: **Vitamin C (ascorbic acid)** → **scurvy** (bleeding gums, poor wound healing, because collagen synthesis needs vitamin C); Vitamin D → rickets (children)/osteomalacia (adults); Vitamin A → night blindness, xerophthalmia; Vitamin B₁₂ → pernicious anaemia; Vitamin B₁ → beri-beri; Vitamin K → delayed blood clotting.
 
 ### Solution
@@ -463,7 +463,7 @@ Deficiency diseases of vitamins: **Vitamin C (ascorbic acid)** → **scurvy** (b
 - (c) Vitamin A deficiency → night blindness.
 - (d) Vitamin B₁₂ deficiency → pernicious (megaloblastic) anaemia.""",
 
-"neet-cbt-zoo-012": """### Concept
+"q-0140": """### Concept
 The **small intestine** (duodenum, jejunum, ileum; about 6 m long) is where digestion is **completed** — by pancreatic juice, bile and intestinal (succus entericus) enzymes — and where nearly all **absorption** occurs. Its enormous surface area comes from circular folds, finger-like **villi** and the microvilli (brush border) of the epithelial cells.
 
 ### Solution
@@ -478,7 +478,7 @@ The **small intestine** (duodenum, jejunum, ileum; about 6 m long) is where dige
 - (c) Large intestine absorbs water, minerals and some drugs — no digestion.
 - (d) Mouth only begins starch digestion; absorption is negligible.""",
 
-"neet-cbt-zoo-013": """### Concept
+"q-0141": """### Concept
 **Vitamin D₃ (cholecalciferol)** is unique because the skin makes it: ultraviolet-B light converts **7-dehydrocholesterol** in the skin into cholecalciferol, which is then activated in the liver and kidney to calcitriol. Vitamin D promotes absorption of calcium and phosphate; deficiency causes rickets in children and osteomalacia in adults — hence the name "sunshine vitamin".
 
 ### Solution
@@ -493,7 +493,7 @@ The **small intestine** (duodenum, jejunum, ileum; about 6 m long) is where dige
 - (b) Vitamin K is made by intestinal bacteria, not by the skin.
 - (d) Vitamin B₁₂ comes only from animal sources/micro-organisms.""",
 
-"neet-cbt-zoo-014": """### Concept
+"q-0142": """### Concept
 The **hereditary (genetic) material** of all cells is **DNA** — proved by Griffith's transformation experiment, Avery–MacLeod–McCarty (the transforming principle is DNA) and the Hershey–Chase experiment (³²P-labelled phage DNA, not ³⁵S-labelled protein, enters the bacterium). Only in some viruses (e.g. TMV, HIV) is RNA the genetic material.
 
 ### Solution
@@ -508,7 +508,7 @@ The **hereditary (genetic) material** of all cells is **DNA** — proved by Grif
 - (c) Proteins are the *products* of genes (Hershey–Chase ruled them out).
 - (d) Lipids store energy and form membranes — no information storage.""",
 
-"neet-cbt-zoo-015": """### Concept
+"q-0143": """### Concept
 Blood pressure is written as **systolic/diastolic**. The **systolic** pressure (~120 mm Hg) is the arterial pressure during ventricular contraction; the **diastolic** (~80 mm Hg) is during ventricular relaxation. Normal adult BP ≈ **120/80 mm Hg**; persistent readings of 140/90 or above are hypertension.
 
 ### Solution
@@ -523,7 +523,7 @@ Blood pressure is written as **systolic/diastolic**. The **systolic** pressure (
 - (c) 100/60 is on the low side (hypotension range for many adults).
 - (d) 140/100 is hypertension.""",
 
-"neet-cbt-zoo-016": """### Concept
+"q-0144": """### Concept
 **Vitamin D** (calciferol, active form calcitriol) increases the **absorption of calcium and phosphate** from the intestine and their deposition in bone. Together with parathyroid hormone and calcitonin it maintains blood calcium. Deficiency → soft, deformed bones: **rickets** in children, **osteomalacia** in adults.
 
 ### Solution

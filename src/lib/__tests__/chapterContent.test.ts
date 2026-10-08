@@ -19,8 +19,17 @@ import {
 
 const ALL = [...physics, ...chemistry, ...mathematics, ...biology] as ChapterKnowledge[];
 
-const bankQuestions = (file: string): Array<{ id: string; subject: string; chapter: string; explanation: string; tags?: string[]; correctOptionIndex?: number | null }> =>
-  JSON.parse(readFileSync(resolve(__dirname, '../../../data/question-banks', file), 'utf8'));
+const bankQuestions = (file: string): Array<{
+  id: string;
+  subject?: string;
+  chapter?: string;
+  questionText?: string;
+  options?: string[];
+  explanation: string;
+  tags?: string[];
+  correctOptionIndex?: number | null;
+  [key: string]: unknown;
+}> => JSON.parse(readFileSync(resolve(__dirname, '../../../data/question-banks', file), 'utf8'));
 
 describe('chapter knowledge base (data/study-content)', () => {
   it('ships every subject with complete, well-formed chapter records', () => {
@@ -76,7 +85,6 @@ describe('chapter knowledge base (data/study-content)', () => {
       return hit / total;
     };
     expect(covered('jee-main-pyq.json')).toBeGreaterThan(0.45);
-    expect(covered('neet.json')).toBeGreaterThan(0.45);
   });
 });
 
@@ -153,9 +161,13 @@ describe('solution helpers', () => {
         expect(m[1].charCodeAt(0) - 97, q.id).toBe(q.correctOptionIndex);
       }
     }
-    expect(neet.every((q) => (q.tags || []).includes('Solution: detailed (School-Connect)'))).toBe(true);
     expect(jee.every((q) => (q.tags || []).includes('Solution: structured (School-Connect)'))).toBe(true);
-    // Every NEET question resolves to an NCERT-style chapter name (no "&" variants left from the community set).
-    neet.forEach((q) => expect(q.chapter, q.chapter).not.toMatch(/&/));
+    // NEET rows retain only question content, answer/explanation, and a stable id.
+    const contentFields = ['id', 'questionText', 'options', 'correctOptionIndex', 'explanation'].sort();
+    neet.forEach((q) => {
+      expect(Object.keys(q).sort(), q.id).toEqual(contentFields);
+      expect(q.questionText, q.id).toBeTruthy();
+      expect(q.options, q.id).toHaveLength(4);
+    });
   });
 });

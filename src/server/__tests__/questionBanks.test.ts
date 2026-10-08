@@ -35,11 +35,11 @@ const ANSWER_KEYS = [
 describe('bundled question banks', () => {
   const banks = listQuestionBanks();
 
-  it('ships the JEE Main PYQ and NEET banks', () => {
+  it('ships installable JEE Main and WBJEE banks, but not the metadata-free NEET archive', () => {
     const ids = banks.map((b) => b.id);
     expect(ids).toContain('jee-main-pyq-2025');
     expect(ids).toContain('jee-main-pyq-2026');
-    expect(ids).toContain('neet-ug-practice');
+    expect(ids).not.toContain('neet-ug-practice');
     expect(ids).toContain('wbjee-pyq-2009-2025');
     // The chapterwise ExamGOAL JEE Main PYQ banks (2002–2025, ~15k questions).
     expect(ids).toContain('jee-main-pyq-eg-physics');
@@ -49,6 +49,20 @@ describe('bundled question banks', () => {
       expect(b.questionCount).toBeGreaterThan(0);
       expect(b.tests.length).toBeGreaterThan(0);
       expect(b.licence.length).toBeGreaterThan(0);
+    }
+  });
+
+  it('keeps the NEET archive content-only and outside the install bundle', () => {
+    const archivePath = path.resolve(__dirname, '../../../data/question-banks/neet.json');
+    const archive = JSON.parse(fs.readFileSync(archivePath, 'utf8')) as Record<string, unknown>[];
+    expect(archive).toHaveLength(144);
+    expect(getQuestionBank('neet-ug-practice')).toBeNull();
+    for (const q of archive) {
+      expect(Object.keys(q).sort()).toEqual(['correctOptionIndex', 'explanation', 'id', 'options', 'questionText'].sort());
+      expect(typeof q.questionText).toBe('string');
+      expect(Array.isArray(q.options)).toBe(true);
+      expect(typeof q.correctOptionIndex).toBe('number');
+      expect(typeof q.explanation).toBe('string');
     }
   });
 
@@ -265,7 +279,7 @@ describe('bankToRows', () => {
 
 describe('bankAsClientPayload (local/demo mode)', () => {
   it('embeds full questions in paper order so the browser can store them', () => {
-    const bank = getQuestionBank('neet-ug-practice')!;
+    const bank = getQuestionBank('jee-main-pyq-2025')!;
     const { tests, questions } = bankAsClientPayload(bank);
     expect(questions).toBe(bank.questions);
     expect(tests.length).toBe(bank.tests.length);
@@ -310,14 +324,14 @@ describe('installBank', () => {
   }
 
   it('revives soft-deleted rows on reinstall (deleted_at: null travels with every row)', async () => {
-    const bank = getQuestionBank('neet-ug-practice')!;
+    const bank = getQuestionBank('jee-main-pyq-2025')!;
     const { client, calls } = fakeClient();
     await installBank(client, bank, null);
     for (const c of calls) for (const r of c.rows) expect(r.deleted_at).toBeNull();
   });
 
   it('falls back to plain rows when the schema predates soft delete', async () => {
-    const bank = getQuestionBank('neet-ug-practice')!;
+    const bank = getQuestionBank('jee-main-pyq-2025')!;
     const { client, calls } = fakeClient(undefined, { legacySchema: true });
     const counts = await installBank(client, bank, null);
     expect(counts.questions).toBe(bank.questions.length);

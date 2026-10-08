@@ -5,6 +5,8 @@
 - [`data/neet-pyq/paper-catalog-2013-2026.csv`](../data/neet-pyq/paper-catalog-2013-2026.csv): **23 date-wise paper/sitting records** (20 NEET-UG, 3 historically AIPMT). Ye **research/reference catalog** hai, question import file nahi. Question Bank tab mein yahi list dekhi aur CSV download ki ja sakti hai.
 - [`data/neet-pyq/question-import-template.csv`](../data/neet-pyq/question-import-template.csv): **sirf header**, bina kisi banaye hue PYQ ke. Verified questions milne par ismein **ek row per actual question + answer + detailed explanation + chapter/topic** bharein.
 
+**Important:** `data/neet-pyq/import/*.csv` ab content-only exports hain (question, options, answer, explanation). Unse NEET/year/subject/paper/chapter/topic/difficulty/tags metadata hata diya gaya hai; ye files BulkContentUpload ke liye directly ready nahi hain. Import se pehle metadata ko dobara verify karke add karna hoga.
+
 **Abhi zero verified PYQ questions/answers is catalog ke through upload hue hain.** 23 entries ko `tests` ya `questions` table mein placeholder bank/test ke roop mein insert nahi kiya gaya. Single SQL [`supabase/NEET_PYQ_ONE_SHOT.sql`](../supabase/NEET_PYQ_ONE_SHOT.sql) chalane par ye 23 **metadata-only** entries `neet_pyq_papers` table mein aati hain; ye actual question rows nahin. Existing Question Bank ka CSV/JSON importer sirf *real questions* leta hai; paper-catalog CSV ko wahan paste karne par import nahi hoga. Official Test Composer ko publish karne ke liye kam se kam ek actual question chahiye; **adhure paper ko poore PYQ Paper ke naam se publish na karein**.
 
 ## Ek SQL se Supabase setup (phir code merge/deploy)

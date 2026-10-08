@@ -4,9 +4,10 @@
  * (e.g. rewriting explanations with scripts/solutions/*).
  *
  * Canonical inputs:  data/question-banks/jee-main-pyq.json, data/question-banks/neet.json
- * Refreshed outputs: data/question-banks/tests.json               (tests embed full question objects)
- *                    data/question-banks/install-bundle.json      (server-side installer / local seed)
+ * Refreshed outputs: data/question-banks/tests.json               (JEE tests embed full question objects)
+ *                    data/question-banks/install-bundle.json      (JEE/WBJEE server installer / local seed)
  *                    data/question-banks/supabase/seed_question_banks.sql
+ * NEET rows are content-only and are intentionally not copied into installable tests/banks.
  *
  * Usage: node scripts/refresh-question-bank-derivatives.mjs
  */
@@ -30,17 +31,23 @@ for (const q of [...read('jee-main-pyq.json'), ...read('neet.json')]) canonical.
 let replaced = 0;
 const sync = (q) => {
   const c = canonical.get(q.id);
-  if (!c) throw new Error(`question ${q.id} missing from the canonical files`);
+  // Preserve non-JEE bundled rows (for example WBJEE), which are sourced from
+  // their own canonical archive; the NEET content-only archive is not embedded.
+  if (!c) return q;
   replaced += 1;
   return { ...q, ...c, testId: q.testId ?? c.testId };
 };
 
-const tests = read('tests.json').map((t) => ({ ...t, questions: t.questions.map(sync) }));
+const tests = read('tests.json')
+  .filter((t) => !String(t.id).startsWith('neet-practice-'))
+  .map((t) => ({ ...t, questions: t.questions.map(sync) }));
 write('tests.json', tests);
 
 const bundle = read('install-bundle.json');
 bundle.generatedAt = new Date().toISOString();
-bundle.banks = bundle.banks.map((b) => ({ ...b, questions: b.questions.map(sync) }));
+bundle.banks = bundle.banks
+  .filter((b) => b.id !== 'neet-ug-practice')
+  .map((b) => ({ ...b, questions: b.questions.map(sync) }));
 write('install-bundle.json', bundle);
 
 write('supabase/seed_question_banks.sql', buildSql(tests, []));

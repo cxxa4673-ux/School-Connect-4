@@ -1,16 +1,17 @@
 # School-Connect question banks (JEE Main PYQ + NEET)
 
-Ready-to-import question banks in the exact shape of the `Question` / `Test`
-interfaces in `src/types.ts`, plus a SQL seed for the Supabase tables.
+JEE/WBJEE installable banks in the exact shape of the `Question` / `Test`
+interfaces in `src/types.ts`, plus a SQL seed for Supabase. The NEET archive is
+a deliberate exception: its question rows are content-only and no longer app-installable.
 
 | File | What | Count |
 | --- | --- | --- |
 | `jee-main-pyq.json` | `Question[]` – official JEE Main papers **2025 (22 Jan S1, S2)** and **2026 (2 Apr S1, S2; 4 Apr S1)** with worked solutions | 370 |
-| `neet.json` | `Question[]` – NEET UG practice: School-Connect original set (80, NCERT-based, with explanations) + community sample set from *neet-cbt* (64) | 144 |
-| `tests.json` | `Test[]` – one `'PYQ Paper'` per JEE shift (5) + two NEET practice tests; questions embedded | 7 |
-| `install-bundle.json` | what the **in-app installer** ships: the content above plus the WBJEE archive, grouped into 4 banks (`jee-main-pyq-2025`, `jee-main-pyq-2026`, `neet-ug-practice`, `wbjee-pyq-2009-2025`); bundled into the server by esbuild via `src/server/questionBanks.ts` | 4 banks / 24 tests / 3,264 questions |
+| `neet.json` | Content-only NEET practice archive: question, options, answer, explanation + stable id; row classification metadata removed | 144 |
+| `tests.json` | `Test[]` – one `'PYQ Paper'` per JEE shift (5); questions embedded | 5 |
+| `install-bundle.json` | what the **in-app installer** ships: JEE banks plus the WBJEE archive, grouped into 3 banks (`jee-main-pyq-2025`, `jee-main-pyq-2026`, `wbjee-pyq-2009-2025`); NEET archive is intentionally excluded | 3 banks / 22 tests / 3,120 questions |
 | `wbjee-pyq.json` | `Question[]` – WBJEE PYQ archive 2009–2025 (see below) | 2,750 |
-| `supabase/seed_question_banks.sql` | `INSERT … ON CONFLICT DO UPDATE` for the `tests` and `questions` tables (snake_case columns) – manual fallback | 7 tests / 514 questions |
+| `supabase/seed_question_banks.sql` | `INSERT … ON CONFLICT DO UPDATE` for the `tests` and `questions` tables (snake_case columns) – manual JEE fallback; NEET content-only records are excluded | 5 tests / 370 questions |
 | `manifest.json` | counts, licences, per-paper exclusions and corrections | – |
 | `sources/` | inputs: hand-written 2025 solution/correction patches and the original NEET set | – |
 
@@ -93,13 +94,18 @@ node scripts/build-question-banks.mjs --wbjee-only   # refresh just WBJEE in ins
 `import-wbjee-multi-correct.mjs` is idempotent (a record is matched by
 `sourceFile`) and never renumbers existing ids.
 
-## Field mapping
+## Field mapping (installable JEE/WBJEE records only)
 
 `Question` (camelCase, app / JSON)  →  `questions` table (snake_case, SQL)
 
+NEET `neet.json` is intentionally not a `Question[]`: each row has only `id`,
+`questionText`, `options`, `correctOptionIndex`, and `explanation`. Its exam,
+subject, paper, year, chapter, topic, difficulty, type, tag, and author fields
+were removed. Re-add classification metadata before importing or filtering it.
+
 | JSON | SQL | Notes |
 | --- | --- | --- |
-| `id` | `id` | e.g. `jee-main-2025-01-22-s1-q07`, `neet-sc-phy-001` |
+| `id` | `id` | e.g. `jee-main-2025-01-22-s1-q07`, `wbjee-pyq-2009-phys-0001` |
 | – | `test_id` | the paper/test the question belongs to (`pyq-jee-main-2025-01-22-s1`, …) |
 | `subject` | `subject` | `Physics` / `Chemistry` / `Mathematics` / `Biology` (Botany & Zoology → `Biology` + tag) |
 | `chapter`, `topic` | `chapter`, `topic` | chapter = canonical NCERT chapter name, topic = finer label |
@@ -137,14 +143,15 @@ explorer, `/api/tests/:id/start` for the CBT engine). Browser-side upserts to
    The answer key only goes into `questions` (service-role readable); the
    world-readable `tests.questions` copy is answer-stripped, exactly like the
    app writes it.
-2. **Demo / local mode** – import `jee-main-pyq.json` / `neet.json` and spread
-   them into `SAMPLE_QUESTIONS` in `src/data/mockData.ts` (the seed path in
-   `AppContext.seedIfDemo`), or fetch the JSON files from `public/` at runtime.
-3. **Own importer / scripts** – the JSON already satisfies the TS types, so a
-   `Question[]` can be passed straight to any existing test-builder code.
+2. **Demo / local mode** – import `jee-main-pyq.json` into `SAMPLE_QUESTIONS`
+in `src/data/mockData.ts` (the seed path in `AppContext.seedIfDemo`), or fetch it
+from `public/` at runtime. `neet.json` is a content archive, not demo/app seed data.
+3. **Own importer / scripts** – JEE/WBJEE JSON satisfies the app TS types. NEET
+rows must first be enriched with the required classification fields.
 
-After loading, the papers appear under Test Series as *PYQ Paper* and every
-question is filterable in the PYQ Explorer by exam / year / subject / chapter.
+After loading, JEE/WBJEE papers appear under Test Series and can be filtered in
+the PYQ Explorer. The NEET archive cannot be installed or filtered until its
+metadata is re-added.
 
 ## Rebuilding
 
@@ -175,10 +182,12 @@ without errors.
   source (their explanations are AI-assisted, tagged *not independently
   verified*). 14 questions reference an external figure (URL kept in the text);
   4 Apr S1 Q64 (image-only options) was excluded.
-* **NEET** – 80 original NCERT-based questions written for School-Connect
-  (20 each Physics / Chemistry / Botany / Zoology, all with explanations) and
-  the 64 basic sample questions bundled with *neet-cbt* (labelled by its authors
-  as SAMPLE – verify against NCERT).
+* **NEET** – 80 original NCERT-based questions written for School-Connect and
+  64 basic sample questions bundled with *neet-cbt* (labelled SAMPLE; verify
+  against NCERT). The archive keeps only the question, options, answer,
+  explanation, and stable id. Subject/chapter/year/paper/difficulty/type/tags
+  were stripped; it is not part of the app installer. Dataset-level source and
+  licence attribution remain in this README and `manifest.json`.
 
 ## Licences – please read before going live
 
@@ -198,10 +207,11 @@ using it in a commercial product would be legally unsafe.
 Every question now carries a structured solution — `### Concept` → `### Solution` (numbered steps) →
 `**Final answer:**` (→ `### Why the other options are wrong` for NEET). Sources:
 
-- NEET (144): hand-written in `scripts/solutions/neet_*.py`, tag `Solution: detailed (School-Connect)`.
+- NEET (144): hand-written in `scripts/solutions/neet_*.py`; explanations remain in the content-only archive (row-level solution tags were removed).
 - JEE Main (370): the original derivations wrapped with a chapter concept opener from
   `scripts/solutions/jee_concepts.py`, tag `Solution: structured (School-Connect)`.
 
-After editing `jee-main-pyq.json` / `neet.json` in place, run
-`node scripts/refresh-question-bank-derivatives.mjs` to re-sync `tests.json`, `install-bundle.json`
-and `supabase/seed_question_banks.sql` (they embed copies of the question objects).
+After editing `jee-main-pyq.json` in place, run
+`node scripts/refresh-question-bank-derivatives.mjs` to re-sync its copies in
+`tests.json`, `install-bundle.json`, and `supabase/seed_question_banks.sql`.
+`neet.json` remains a separate content-only archive and is not embedded in those outputs.

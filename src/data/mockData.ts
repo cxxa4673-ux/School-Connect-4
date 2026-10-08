@@ -387,9 +387,8 @@ export const SAMPLE_QUESTIONS: Question[] = [
     subject: 'Biology',
     chapter: 'Molecular Basis of Inheritance',
     topic: 'DNA Replication & Enzymes',
-    examType: 'NEET UG',
+    examType: 'Other',
     year: 2024,
-    shiftOrSet: 'NEET 2024 Main Paper',
     questionText: 'During DNA replication in prokaryotes, the enzyme primarily responsible for the polymerization of deoxynucleotides in the 5\' to 3\' direction with high fidelity is:',
     questionType: 'single_correct',
     options: [
@@ -402,7 +401,7 @@ export const SAMPLE_QUESTIONS: Question[] = [
     formulaUsed: 'Prokaryotic replication machinery',
     keyConcept: 'DNA Polymerase III is the main catalytic enzyme for continuous/discontinuous chain elongation.',
     difficulty: 'Easy',
-    tags: ['Genetics', 'Replication', 'NEET High Yield'],
+    tags: ['Genetics', 'Replication', 'Demo sample'],
     explanation: 'DNA Polymerase III is the primary replicative polymerase in prokaryotes (E. coli). DNA Polymerase I is mainly involved in primer removal and gap filling.',
   },
 ];

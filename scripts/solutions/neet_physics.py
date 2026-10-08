@@ -1,6 +1,6 @@
 # Detailed, step-by-step solutions for the NEET Physics bank (School-Connect original).
 S = {
-"neet-sc-phy-001": """### Concept
+"q-0001": """### Concept
 A dimensional formula is found by writing the quantity in terms of quantities whose dimensions you know. Planck's constant appears in $E = h\\nu$ (energy of a photon).
 
 ### Solution
@@ -15,7 +15,7 @@ A dimensional formula is found by writing the quantity in terms of quantities wh
 - $ML^2T^{-1}$ is also the dimension of angular momentum ($mvr$) — that is why $L = nh/2\\pi$ in Bohr's model is dimensionally consistent.
 - (b) $MLT^{-1}$ is linear momentum, (c) $ML^2T^{-2}$ is energy/torque, (d) $ML^{-1}T^{-1}$ is coefficient of viscosity.""",
 
-"neet-sc-phy-002": """### Concept
+"q-0002": """### Concept
 For a body thrown straight up and caught at the same level, the total displacement is zero. Use $s = ut + \\tfrac{1}{2}at^2$ with $a = -g$ (upward positive).
 
 ### Solution
@@ -30,7 +30,7 @@ For a body thrown straight up and caught at the same level, the total displaceme
 - (a) 2 s is only the time to reach the highest point ($t = u/g$).
 - (c) and (d) do not follow from any of the equations of motion here.""",
 
-"neet-sc-phy-003": """### Concept
+"q-0003": """### Concept
 A weighing machine reads the **normal force** it exerts, not the true weight. In an accelerating lift, apply Newton's second law to the person: $N - mg = ma$ (taking the direction of acceleration, upward, as positive).
 
 ### Solution
@@ -45,7 +45,7 @@ A weighing machine reads the **normal force** it exerts, not the true weight. In
 - Accelerating **down** → $m(g - a)$; free fall → 0 (weightlessness).
 - (a) 500 N would be the reading in a stationary or uniformly moving lift; (c) 400 N is for downward acceleration of 2 m/s².""",
 
-"neet-sc-phy-004": """### Concept
+"q-0004": """### Concept
 With air resistance neglected, only gravity (a conservative force) does work, so mechanical energy is conserved: loss in potential energy = gain in kinetic energy.
 
 ### Solution
@@ -59,7 +59,7 @@ With air resistance neglected, only gravity (a conservative force) does work, so
 - (b) 100 J would need $h = 5$ m or $m = 1$ kg — a factor-of-2 slip.
 - (d) 400 J double-counts (e.g. using $mgh$ and then $\\tfrac{1}{2}mv^2$ with $v = 20$ m/s, which is wrong: $v = \\sqrt{2gh} = \\sqrt{200} \\approx 14.1$ m/s, and $\\tfrac{1}{2}(2)(200) = 200$ J).""",
 
-"neet-sc-phy-005": """### Concept
+"q-0005": """### Concept
 Moment of inertia depends on how mass is distributed about the axis. Standard results for uniform bodies about their symmetry axis must be memorised: ring $MR^2$, disc $\\tfrac{1}{2}MR^2$, hollow sphere $\\tfrac{2}{3}MR^2$, solid sphere $\\tfrac{2}{5}MR^2$.
 
 ### Solution
@@ -74,7 +74,7 @@ Moment of inertia depends on how mass is distributed about the axis. Standard re
 - (b) $\\tfrac{1}{2}MR^2$ — disc or solid cylinder about its axis.
 - (d) $\\tfrac{7}{5}MR^2$ — solid sphere about a **tangent** (parallel-axis theorem: $\\tfrac{2}{5}MR^2 + MR^2$).""",
 
-"neet-sc-phy-006": """### Concept
+"q-0006": """### Concept
 Escape speed is the minimum speed needed to reach infinity with zero speed: $\\tfrac{1}{2}mv_e^2 = \\dfrac{GMm}{R}$, giving $v_e = \\sqrt{2GM/R}$. It depends on the planet's mass and radius only — not on the projectile.
 
 ### Solution
@@ -90,7 +90,7 @@ Escape speed is the minimum speed needed to reach infinity with zero speed: $\\t
 - (d) 5.6 km/s would correspond to mass one-quarter of Earth's.
 - (a) unchanged is wrong because $v_e$ does depend on $M$.""",
 
-"neet-sc-phy-007": """### Concept
+"q-0007": """### Concept
 Young's modulus $Y = \\dfrac{\\text{longitudinal stress}}{\\text{longitudinal strain}}$. Strain is a ratio of lengths (dimensionless), so $Y$ carries the unit of stress.
 
 ### Solution
@@ -105,7 +105,7 @@ Young's modulus $Y = \\dfrac{\\text{longitudinal stress}}{\\text{longitudinal st
 - (a) force is in newton; (c) energy is in joule; (d) strain has no unit at all.
 - Dimensionally $[Y] = [P] = ML^{-1}T^{-2}$ — the same for bulk modulus and shear modulus too.""",
 
-"neet-sc-phy-008": """### Concept
+"q-0008": """### Concept
 A Carnot engine has the maximum possible efficiency between two temperatures: $\\eta = 1 - \\dfrac{T_2}{T_1}$, with $T_1$ = source and $T_2$ = sink temperatures **in kelvin**.
 
 ### Solution
@@ -120,7 +120,7 @@ A Carnot engine has the maximum possible efficiency between two temperatures: $\
 - (c)/(d) do not correspond to these temperatures.
 - Real engines between the same reservoirs are always **less** efficient than 40 %.""",
 
-"neet-sc-phy-009": """### Concept
+"q-0009": """### Concept
 Law of equipartition of energy: in thermal equilibrium every quadratic degree of freedom has average energy $\\tfrac{1}{2}kT$. Translational motion has 3 degrees of freedom ($v_x, v_y, v_z$) for **every** gas, mono- or polyatomic.
 
 ### Solution
@@ -135,7 +135,7 @@ Law of equipartition of energy: in thermal equilibrium every quadratic degree of
 - (c) $kT$ would be two degrees of freedom (e.g. a 2-D gas).
 - (d) $3kT$ is the total energy per molecule of a solid (3 KE + 3 PE terms), not a gas.""",
 
-"neet-sc-phy-010": """### Concept
+"q-0010": """### Concept
 In SHM the total energy $E = \\tfrac{1}{2}kA^2$ is constant. At displacement $x$: $PE = \\tfrac{1}{2}kx^2$ and $KE = E - PE = \\tfrac{1}{2}k(A^2 - x^2)$.
 
 ### Solution
@@ -151,7 +151,7 @@ In SHM the total energy $E = \\tfrac{1}{2}kA^2$ is constant. At displacement $x$
 - (c) $A/4$: $PE = E/16$.
 - (d) $A$: all energy is potential, $KE = 0$.""",
 
-"neet-sc-phy-011": """### Concept
+"q-0011": """### Concept
 Speed of sound in a gas (Laplace): $v = \\sqrt{\\gamma RT/M}$, so at fixed composition $v \\propto \\sqrt{T}$ with $T$ in **kelvin**.
 
 ### Solution
@@ -166,7 +166,7 @@ Speed of sound in a gas (Laplace): $v = \\sqrt{\\gamma RT/M}$, so at fixed compo
 - (c) 332 m/s ignores the temperature change.
 - Handy rule: near room temperature $v$ rises by about 0.61 m/s per °C — but for large changes use the square-root law.""",
 
-"neet-sc-phy-012": """### Concept
+"q-0012": """### Concept
 For capacitors in **series** the same charge sits on each, and the reciprocals of capacitance add: $\\dfrac{1}{C_{eq}} = \\dfrac{1}{C_1} + \\dfrac{1}{C_2} + \\dfrac{1}{C_3}$. The result is smaller than the smallest capacitor.
 
 ### Solution
@@ -181,7 +181,7 @@ For capacitors in **series** the same charge sits on each, and the reciprocals o
 - (d) 3/2 μF is the reciprocal of the correct answer — a sign that the final inversion was skipped.
 - (c) 2 μF would mean the combination changed nothing.""",
 
-"neet-sc-phy-013": """### Concept
+"q-0013": """### Concept
 $R = \\rho\\dfrac{l}{A}$. When a wire is stretched, its **volume** $V = Al$ stays constant, so increasing $l$ decreases $A$ at the same time — resistance changes by the square of the length ratio.
 
 ### Solution
@@ -196,7 +196,7 @@ $R = \\rho\\dfrac{l}{A}$. When a wire is stretched, its **volume** $V = Al$ stay
 - (c), (d) go the wrong way — stretching always **increases** resistance.
 - Contrast: if the wire were simply *cut* to double... impossible; but two identical wires in series give 2R — a different situation.""",
 
-"neet-sc-phy-014": """### Concept
+"q-0014": """### Concept
 Magnetic (Lorentz) force on a moving charge: $\\vec F = q\\,\\vec v \\times \\vec B$, magnitude $F = qvB\\sin\\theta$ where $\\theta$ is the angle between $\\vec v$ and $\\vec B$.
 
 ### Solution
@@ -210,7 +210,7 @@ Magnetic (Lorentz) force on a moving charge: $\\vec F = q\\,\\vec v \\times \\ve
 - (a) $qvB$ is the **maximum** force, obtained when $\\vec v \\perp \\vec B$ ($\\theta = 90^\\circ$) — then the path is a circle of radius $r = mv/qB$.
 - For any other angle the path is a helix; the force is never $2qvB$ or $qvB/2$ for these special cases.""",
 
-"neet-sc-phy-015": """### Concept
+"q-0015": """### Concept
 Self-inductance $L$ is defined by the induced emf $\\varepsilon = -L\\dfrac{dI}{dt}$ (or by flux linkage $N\\Phi = LI$). Its unit follows from either definition.
 
 ### Solution
@@ -225,7 +225,7 @@ Self-inductance $L$ is defined by the induced emf $\\varepsilon = -L\\dfrac{dI}{
 - (c) tesla is magnetic field $B$ (1 T = 1 Wb/m²).
 - (d) farad is capacitance.""",
 
-"neet-sc-phy-016": """### Concept
+"q-0016": """### Concept
 In a pure inductor the emf opposes the *change* in current: $V = L\\dfrac{dI}{dt}$. Because the voltage depends on the rate of change of current, the two are $90^\\circ$ out of phase.
 
 ### Solution
@@ -241,7 +241,7 @@ In a pure inductor the emf opposes the *change* in current: $V = L\\dfrac{dI}{dt
 - (c) in phase is a pure **resistor**.
 - (d) a phase difference of π never occurs for a single ideal element.""",
 
-"neet-sc-phy-017": """### Concept
+"q-0017": """### Concept
 Power of a lens $P = \\dfrac{1}{f}$ with $f$ in **metres**; the unit is the dioptre (D). Converging (convex) lenses have positive $f$ and positive power.
 
 ### Solution
@@ -256,7 +256,7 @@ Power of a lens $P = \\dfrac{1}{f}$ with $f$ in **metres**; the unit is the diop
 - (c) +0.05 D comes from using $f = 20$ (in cm) directly in $1/f$ — the classic unit error.
 - (d) +2 D corresponds to $f = 50$ cm.""",
 
-"neet-sc-phy-018": """### Concept
+"q-0018": """### Concept
 Threshold wavelength $\\lambda_0$ is the longest wavelength that can just eject electrons: photon energy equals the work function, $\\dfrac{hc}{\\lambda_0} = \\phi$. The shortcut $hc = 1240$ eV·nm avoids SI conversions.
 
 ### Solution
@@ -271,7 +271,7 @@ Threshold wavelength $\\lambda_0$ is the longest wavelength that can just eject 
 - (c) 1240 nm is for $\\phi = 1$ eV.
 - (d) 248 nm is for $\\phi = 5$ eV.""",
 
-"neet-sc-phy-019": """### Concept
+"q-0019": """### Concept
 After each half-life $T_{1/2}$ the number of undecayed nuclei halves: $N = N_0\\left(\\tfrac{1}{2}\\right)^{n}$, where $n = t/T_{1/2}$ is the number of half-lives elapsed.
 
 ### Solution
@@ -285,7 +285,7 @@ After each half-life $T_{1/2}$ the number of undecayed nuclei halves: $N = N_0\\
 - (a) 1/2 after one half-life (20 min); (b) 1/4 after 40 min; (d) 1/16 after 80 min.
 - Note the fraction **decayed** is $1 - \\tfrac{1}{8} = \\tfrac{7}{8}$ — read the question carefully.""",
 
-"neet-sc-phy-020": """### Concept
+"q-0020": """### Concept
 Doping silicon (group 14, four valence electrons) with a **trivalent** (group 13) atom leaves one covalent bond incomplete — a hole — making the crystal p-type (holes are majority carriers). A **pentavalent** (group 15) atom donates an extra electron → n-type.
 
 ### Solution
@@ -299,7 +299,7 @@ Doping silicon (group 14, four valence electrons) with a **trivalent** (group 13
 - (a), (b), (d) all have five valence electrons and produce n-type silicon.
 - Remember: p-type → trivalent (B, Al, Ga, In); n-type → pentavalent (P, As, Sb, Bi).""",
 
-"neet-cbt-phy-001": """### Concept
+"q-0081": """### Concept
 The SI unit of a derived quantity follows from its defining equation. Force is defined by Newton's second law $F = ma$.
 
 ### Solution
@@ -314,7 +314,7 @@ The SI unit of a derived quantity follows from its defining equation. Force is d
 - (c) joule = N·m is the unit of work/energy.
 - (d) pascal = N/m² is the unit of pressure/stress.""",
 
-"neet-cbt-phy-002": """### Concept
+"q-0082": """### Concept
 The speed of light in vacuum $c$ is a fundamental constant; its exact value is $299{,}792{,}458$ m/s, rounded to $3 \\times 10^8$ m/s in calculations.
 
 ### Solution
@@ -328,7 +328,7 @@ The speed of light in vacuum $c$ is a fundamental constant; its exact value is $
 - (a) 3 × 10⁶ m/s and (d) 3 × 10⁴ m/s are far too slow (sound in air is only 3.3 × 10² m/s).
 - (c) 3 × 10¹⁰ is the value in **cm/s**, not m/s.""",
 
-"neet-cbt-phy-003": """### Concept
+"q-0083": """### Concept
 Electric charge is measured in the **coulomb** (C). In SI the ampere is the base unit and the coulomb is derived from it: $q = It$, so 1 C = 1 A·s (the charge passing a point in 1 s when the current is 1 A).
 
 ### Solution
@@ -341,7 +341,7 @@ Electric charge is measured in the **coulomb** (C). In SI the ampere is the base
 - (a) ampere measures the *rate of flow* of charge, not charge itself.
 - (b) volt = joule/coulomb; (d) ohm = volt/ampere.""",
 
-"neet-cbt-phy-004": """### Concept
+"q-0084": """### Concept
 Newton's second law: the rate of change of momentum of a body equals the net external force, $\\vec F = \\dfrac{d\\vec p}{dt}$. For constant mass this becomes $\\vec F = m\\vec a$.
 
 ### Solution
@@ -355,7 +355,7 @@ Newton's second law: the rate of change of momentum of a body equals the net ext
 - (c) $V = IR$ is Ohm's law (current electricity).
 - (d) $P = F/A$ defines pressure.""",
 
-"neet-cbt-phy-005": """### Concept
+"q-0085": """### Concept
 Work done by a force is $W = \\vec F \\cdot \\vec s = Fs\\cos\\theta$. In uniform circular motion the centripetal force always points toward the centre while the displacement at every instant is along the tangent.
 
 ### Solution
@@ -369,7 +369,7 @@ Work done by a force is $W = \\vec F \\cdot \\vec s = Fs\\cos\\theta$. In unifor
 - Positive/negative work would change the kinetic energy, which does not happen in *uniform* circular motion.
 - (d) the radius changes the force's magnitude but not the 90° angle, so the work stays zero.""",
 
-"neet-cbt-phy-006": """### Concept
+"q-0086": """### Concept
 Ohm's law: at constant temperature (and other physical conditions) the current through a conductor is directly proportional to the potential difference across it, $V \\propto I$, i.e. $V = IR$ with $R$ constant.
 
 ### Solution
@@ -382,7 +382,7 @@ Ohm's law: at constant temperature (and other physical conditions) the current t
 ### Why the other options are wrong
 - (b) $F = ma$ is Newton's second law; (c) $KE = \\tfrac{1}{2}mv^2$ defines kinetic energy; (d) $W = Fd$ is work by a constant force.""",
 
-"neet-cbt-phy-007": """### Concept
+"q-0087": """### Concept
 Near Earth's surface every freely falling body accelerates at $g = \\dfrac{GM_E}{R_E^2}$.
 
 ### Solution
@@ -396,7 +396,7 @@ Near Earth's surface every freely falling body accelerates at $g = \\dfrac{GM_E}
 - (d) 3 × 10⁸ is the speed of light in m/s.
 - (b) 8.9 m/s² is simply the digits of 9.8 reversed — a distractor.""",
 
-"neet-cbt-phy-008": """### Concept
+"q-0088": """### Concept
 Planck's quantum hypothesis: light of frequency $\\nu$ is emitted and absorbed in packets (photons) of energy $E = h\\nu = \\dfrac{hc}{\\lambda}$, where $h = 6.63 \\times 10^{-34}$ J·s.
 
 ### Solution
@@ -411,7 +411,7 @@ Planck's quantum hypothesis: light of frequency $\\nu$ is emitted and absorbed i
 - (c) $E = qV$ is the energy gained by a charge crossing a potential difference.
 - (d) $\\tfrac{1}{2}mv^2$ is kinetic energy of a massive particle.""",
 
-"neet-cbt-phy-009": """### Concept
+"q-0089": """### Concept
 Linear momentum $\\vec p = m\\vec v$; its unit comes from multiplying the units of mass and velocity.
 
 ### Solution
@@ -424,7 +424,7 @@ Linear momentum $\\vec p = m\\vec v$; its unit comes from multiplying the units 
 ### Why the other options are wrong
 - (a) N is force (kg·m/s²); (b) J is energy (kg·m²/s²); (d) W is power (J/s).""",
 
-"neet-cbt-phy-010": """### Concept
+"q-0090": """### Concept
 A **vector** has magnitude and direction and follows the triangle/parallelogram law of addition; a **scalar** has magnitude only.
 
 ### Solution
@@ -440,7 +440,7 @@ A **vector** has magnitude and direction and follows the triangle/parallelogram 
 - Vectors: displacement, velocity, acceleration, force, momentum, torque.
 - A body moving in a circle at constant speed has changing velocity because its direction changes.""",
 
-"neet-cbt-phy-011": """### Concept
+"q-0091": """### Concept
 Kinetic energy is the energy a body has because of its motion. From the work–energy theorem, the work needed to accelerate a mass $m$ from rest to speed $v$ is $\\tfrac{1}{2}mv^2$.
 
 ### Solution
@@ -455,7 +455,7 @@ Kinetic energy is the energy a body has because of its motion. From the work–e
 - (c) $mv$ is momentum, not energy.
 - (d) $mg$ is weight (a force).""",
 
-"neet-cbt-phy-012": """### Concept
+"q-0092": """### Concept
 Power is the rate of doing work (or transferring energy): $P = \\dfrac{W}{t}$, and for a force moving a body $P = \\vec F\\cdot\\vec v$.
 
 ### Solution
@@ -468,7 +468,7 @@ Power is the rate of doing work (or transferring energy): $P = \\dfrac{W}{t}$, a
 ### Why the other options are wrong
 - (a) joule is energy/work; (c) newton is force; (d) hertz is frequency.""",
 
-"neet-cbt-phy-013": """### Concept
+"q-0093": """### Concept
 Frequency is the number of oscillations (cycles) per unit time, $\\nu = 1/T$.
 
 ### Solution
@@ -481,7 +481,7 @@ Frequency is the number of oscillations (cycles) per unit time, $\\nu = 1/T$.
 ### Why the other options are wrong
 - (b) watt is power; (c) tesla is magnetic field; (d) farad is capacitance.""",
 
-"neet-cbt-phy-014": """### Concept
+"q-0094": """### Concept
 A lens thicker at the centre (convex) converges parallel rays to a real focus; a lens thinner at the centre (concave) makes parallel rays **diverge**, appearing to come from a virtual focus.
 
 ### Solution
@@ -494,7 +494,7 @@ A lens thicker at the centre (convex) converges parallel rays to a real focus; a
 ### Why the other options are wrong
 - (a) convex, (c) plano-convex and (d) biconvex are all **converging** lenses (thicker in the middle).""",
 
-"neet-cbt-phy-015": """### Concept
+"q-0095": """### Concept
 Absolute zero is the lowest possible temperature — the zero of the Kelvin (thermodynamic) scale, where the pressure of an ideal gas would extrapolate to zero.
 
 ### Solution
@@ -509,7 +509,7 @@ Absolute zero is the lowest possible temperature — the zero of the Kelvin (the
 - (d) +273.15 °C = 546.3 K.
 - (b) −100 °C = 173.15 K, still far above absolute zero.""",
 
-"neet-cbt-phy-016": """### Concept
+"q-0096": """### Concept
 Galileo Galilei (early 1600s) showed by rolling balls down inclined planes (and by reasoning about the Leaning Tower experiment) that, ignoring air resistance, all bodies fall with the **same acceleration** regardless of mass — overturning Aristotle's view that heavier bodies fall faster.
 
 ### Solution
