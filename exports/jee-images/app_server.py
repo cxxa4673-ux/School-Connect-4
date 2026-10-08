@@ -100,7 +100,7 @@ class Handler(BaseHTTPRequestHandler):
                     ok = True
                 else:
                     ok = False
-            self._send(200, {"ok": ok})
+            self._send(200, json.dumps({"ok": ok}))
             self.log(200, f"year={year} claim={'yes' if ok else 'no'}")
         elif p == "/ping":
             self._send(200, {"ok": True})
