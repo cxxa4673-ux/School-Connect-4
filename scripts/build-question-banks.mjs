@@ -28,6 +28,8 @@
  *   node scripts/build-question-banks.mjs \
  *        --source /path/to/online-exam-questions \
  *        [--neet-cbt /path/to/neet-cbt] [--out data/question-banks]
+ *   # refresh ONLY the WBJEE bank inside the existing installer bundle:
+ *   node scripts/build-question-banks.mjs --wbjee-only
  *
  * Zero dependencies (Node >= 18).
  */
@@ -46,6 +48,9 @@ function arg(name, fallback) {
   return i >= 0 && args[i + 1] ? args[i + 1] : fallback;
 }
 const SOURCE_DIR = arg('--source', '/tmp/online-exam-questions');
+// Refresh ONLY the WBJEE bank inside data/question-banks/install-bundle.json
+// (the JEE/NEET sources are not needed for that; existing banks are preserved).
+const WBJEE_ONLY = args.includes('--wbjee-only');
 const NEET_CBT_DIR = arg('--neet-cbt', '/tmp/neet-cbt');
 const OUT_DIR = path.resolve(REPO_ROOT, arg('--out', 'data/question-banks'));
 const PATCH_DIR = path.join(REPO_ROOT, 'data/question-banks/sources');
@@ -495,7 +500,7 @@ function questionRowSql(q, testId) {
 }
 /** Mirror of dataService.stripEmbeddedAnswers: the world-readable `tests.questions`
  *  jsonb must never carry answer-key fields (migration 016). */
-const EMBEDDED_ANSWER_KEYS = new Set(['correctOptionIndex', 'numericalAnswer', 'numericalTolerance', 'explanation', 'formulaUsed', 'keyConcept']);
+const EMBEDDED_ANSWER_KEYS = new Set(['correctOptionIndex', 'correctOptionIndices', 'numericalAnswer', 'numericalTolerance', 'explanation', 'formulaUsed', 'keyConcept']);
 const stripEmbeddedAnswers = (qs) => qs.map((q) => Object.fromEntries(Object.entries(q).filter(([k]) => !EMBEDDED_ANSWER_KEYS.has(k))));
 
 function testRowSql(t) {
@@ -547,8 +552,133 @@ function buildSql(tests, standalone) {
   return lines.join('\n');
 }
 
+/**
+ * The WBJEE archive bank (see data/question-banks/wbjee-pyq.json) shaped for the
+ * installer bundle. Extracted so `--wbjee-only` can refresh just this bank on a
+ * machine that does not have the JEE/NEET source repositories cloned.
+ */
+function buildWbjeeBank(bankOf) {
+  const wbjeePath = path.join(REPO_ROOT, 'data/question-banks/wbjee-pyq.json');
+  if (!fs.existsSync(wbjeePath)) return null;
+  // Keep WBJEE in the generated installer bundle: otherwise rebuilding the
+  // JEE/NEET banks would silently remove it from the Admin Question Bank Manager.
+  {
+    const sourceWbjeeQuestions = readJson(wbjeePath);
+    if (!Array.isArray(sourceWbjeeQuestions)) throw new Error(`${wbjeePath} must contain a question array.`);
+    const wbjeeQuestions = sourceWbjeeQuestions.map(({ source: _source, ...q }) => ({
+      ...q,
+      authorName: 'School-Connect WBJEE Archive',
+    }));
+    const byYear = new Map();
+    const yearCreatedAt = new Map();
+    for (const q of wbjeeQuestions) {
+      // Two shapes ship in this archive: the single-correct half the first
+      // extraction could import, and the Category III (multiple-correct) half
+      // added with multi-select support. Both are 4-option MCQs.
+      const singleOk =
+        q && q.questionType === 'single_correct' &&
+        Number.isInteger(q.correctOptionIndex) && q.correctOptionIndex >= 0 && q.correctOptionIndex < (q.options?.length ?? 0);
+      const key = Array.isArray(q?.correctOptionIndices)
+        ? [...new Set(q.correctOptionIndices)].sort((a, b) => a - b)
+        : [];
+      const multiOk =
+        q && q.questionType === 'multi_correct' &&
+        key.length >= 1 && key.length <= (q.options?.length ?? 0) &&
+        key.every((i) => Number.isInteger(i) && i >= 0 && i < (q.options?.length ?? 0)) &&
+        q.correctOptionIndex === key[0];
+      if (
+        !q || q.examType !== 'WBJEE' || (!singleOk && !multiOk) ||
+        !Number.isInteger(q.year) || q.testId !== `wbjee-${q.year}-pyq` ||
+        !['Mathematics', 'Physics', 'Chemistry'].includes(q.subject) ||
+        typeof q.questionText !== 'string' || !q.questionText.trim() ||
+        typeof q.explanation !== 'string' || !q.explanation.trim() ||
+        !Array.isArray(q.options) || q.options.length !== 4 ||
+        q.options.some((option) => typeof option !== 'string' || !option.trim())
+      ) {
+        throw new Error(`Invalid WBJEE question in ${wbjeePath}: ${q?.id || '(missing id)'}`);
+      }
+      if (!byYear.has(q.year)) byYear.set(q.year, []);
+      if (typeof q.addedAt === 'string' && (!yearCreatedAt.has(q.year) || q.addedAt < yearCreatedAt.get(q.year))) {
+        yearCreatedAt.set(q.year, q.addedAt);
+      }
+      const { addedAt: _addedAt, ...rest } = q;
+      byYear.get(q.year).push(rest);
+    }
+    const wbjeeTests = [...byYear.entries()].sort(([a], [b]) => a - b).map(([year, questions]) => ({
+      id: `wbjee-${year}-pyq`,
+      // Stable creation time (the year's earliest source record) so a rebuild
+      // does not churn the bundle and the installer can order the papers.
+      createdAt: yearCreatedAt.get(year) ?? undefined,
+      title: `WBJEE ${year} – Official PYQ`,
+      durationMinutes: 240,
+      totalMarks: questions.length * 2,
+      targetExam: 'WBJEE',
+      testType: 'Previous Year Paper',
+      seriesTitle: 'WBJEE Previous Year Papers',
+      subject: 'All',
+      year,
+      instructions: [
+        'WBJEE Paper I (Mathematics) and Paper II (Physics & Chemistry).',
+        'Category I/II single-correct MCQs plus Category III multiple-correct questions (one or more options correct).',
+        'Category III marking: full 2 marks for the complete correct set, partial marks for a correct subset, and 0 (no negative marking) if any wrong option is ticked.',
+        'An answer key and explanation are provided for every question.',
+      ],
+      authorName: 'School-Connect WBJEE Archive',
+      isPublic: true,
+      difficulty: 'Moderate',
+      marksPerQuestion: 2,
+      negativeMarks: 0.5,
+      attemptsCount: 0,
+      avgScore: 0,
+      questions,
+    }));
+    const multiCount = wbjeeQuestions.filter((q) => q.questionType === 'multi_correct').length;
+    return bankOf(
+      'wbjee-pyq-2009-2025',
+      'WBJEE PYQ 2009–2025 (with solutions)',
+      'WBJEE',
+      `Archive of ${wbjeeQuestions.length} WBJEE MCQs from 2009 to 2025 (${wbjeeQuestions.length - multiCount} single-correct + ${multiCount} Category III multiple-correct), with explanations, chapter tags, and diagrams.`,
+      'Community-curated from public previous-year papers. Questions are © WBJEEB; solutions and tagging © contributors. Free for non-commercial educational use.',
+      wbjeeTests,
+    );
+  }
+  return null;
+}
+
+// --------------------------------------------------------------------------- wbjee-only
+function buildWbjeeOnly() {
+  const bundlePath = path.join(OUT_DIR, 'install-bundle.json');
+  if (!fs.existsSync(bundlePath)) {
+    console.error(`No install bundle at ${bundlePath}. Run a full build first.`);
+    process.exit(1);
+  }
+  const bundle = readJson(bundlePath);
+  const bankOf = (id, title, exam, description, licence, bankTests) => ({
+    id,
+    title,
+    exam,
+    description,
+    licence,
+    tests: bankTests.map(({ questions: qs, ...meta }) => ({ ...meta, questionIds: qs.map((q) => q.id) })),
+    questions: bankTests.flatMap((t) => t.questions),
+  });
+  const wbjeeBank = buildWbjeeBank(bankOf);
+  if (!wbjeeBank) {
+    console.error('data/question-banks/wbjee-pyq.json not found — nothing to refresh.');
+    process.exit(1);
+  }
+  const banks = bundle.banks.map((b) => (b.id === wbjeeBank.id ? wbjeeBank : b));
+  if (!banks.some((b) => b.id === wbjeeBank.id)) banks.push(wbjeeBank);
+  const out = { ...bundle, generatedAt: new Date().toISOString(), banks };
+  fs.writeFileSync(bundlePath, JSON.stringify(out, null, 2) + '\n');
+  const multi = wbjeeBank.questions.filter((q) => q.questionType === 'multi_correct').length;
+  console.log(`wrote ${path.relative(REPO_ROOT, bundlePath)}: ${wbjeeBank.title}`);
+  console.log(`  ${wbjeeBank.tests.length} papers, ${wbjeeBank.questions.length} questions (${wbjeeBank.questions.length - multi} single-correct + ${multi} multi-correct)`);
+}
+
 // --------------------------------------------------------------------------- main
 function main() {
+  if (WBJEE_ONLY) return buildWbjeeOnly();
   if (!fs.existsSync(JEE_DIR)) {
     console.error(`JEE source folder not found: ${JEE_DIR}\nClone https://github.com/Samkarya/online-exam-questions and pass --source <path>.`);
     process.exit(1);
@@ -625,68 +755,7 @@ function main() {
   });
   const jeeTests = jee.map((p) => p.test);
 
-  // WBJEE is curated as a separate, year-wise PYQ archive. Keep it in the
-  // generated installer bundle too: otherwise rebuilding the JEE/NEET banks
-  // would silently remove WBJEE from the Admin Question Bank Manager.
-  const wbjeePath = path.join(REPO_ROOT, 'data/question-banks/wbjee-pyq.json');
-  let wbjeeBank = null;
-  if (fs.existsSync(wbjeePath)) {
-    const sourceWbjeeQuestions = readJson(wbjeePath);
-    if (!Array.isArray(sourceWbjeeQuestions)) throw new Error(`${wbjeePath} must contain a question array.`);
-    const wbjeeQuestions = sourceWbjeeQuestions.map(({ source: _source, addedAt: _addedAt, ...q }) => ({
-      ...q,
-      authorName: 'School-Connect WBJEE Archive',
-    }));
-    const byYear = new Map();
-    for (const q of wbjeeQuestions) {
-      if (
-        !q || q.examType !== 'WBJEE' || q.questionType !== 'single_correct' ||
-        !Number.isInteger(q.year) || q.testId !== `wbjee-${q.year}-pyq` ||
-        !['Mathematics', 'Physics', 'Chemistry'].includes(q.subject) ||
-        typeof q.questionText !== 'string' || !q.questionText.trim() ||
-        typeof q.explanation !== 'string' || !q.explanation.trim() ||
-        !Array.isArray(q.options) || q.options.length !== 4 ||
-        q.options.some((option) => typeof option !== 'string' || !option.trim()) ||
-        !Number.isInteger(q.correctOptionIndex) || q.correctOptionIndex < 0 || q.correctOptionIndex >= q.options.length
-      ) {
-        throw new Error(`Invalid WBJEE question in ${wbjeePath}: ${q?.id || '(missing id)'}`);
-      }
-      if (!byYear.has(q.year)) byYear.set(q.year, []);
-      byYear.get(q.year).push(q);
-    }
-    const wbjeeTests = [...byYear.entries()].sort(([a], [b]) => a - b).map(([year, questions]) => ({
-      id: `wbjee-${year}-pyq`,
-      title: `WBJEE ${year} – Official PYQ (Single-correct)`,
-      durationMinutes: 240,
-      totalMarks: questions.length * 2,
-      targetExam: 'WBJEE',
-      testType: 'Previous Year Paper',
-      seriesTitle: 'WBJEE Previous Year Papers',
-      subject: 'All',
-      year,
-      instructions: [
-        'WBJEE Paper I (Mathematics) and Paper II (Physics & Chemistry).',
-        'Single-correct MCQs only. Multi-correct Category III questions are excluded from this bank.',
-        'An answer key and explanation are provided for every question.',
-      ],
-      authorName: 'School-Connect WBJEE Archive',
-      isPublic: true,
-      difficulty: 'Moderate',
-      marksPerQuestion: 2,
-      negativeMarks: 0.5,
-      attemptsCount: 0,
-      avgScore: 0,
-      questions,
-    }));
-    wbjeeBank = bankOf(
-      'wbjee-pyq-2009-2025',
-      'WBJEE PYQ 2009–2025 (Single-correct MCQs, with solutions)',
-      'WBJEE',
-      `Archive of ${wbjeeQuestions.length} single-correct WBJEE MCQs from 2009 to 2025, with explanations, chapter tags, and diagrams. Multi-correct Category III questions are excluded.`,
-      'Community-curated from public previous-year papers. Questions are © WBJEEB; solutions and tagging © contributors. Free for non-commercial educational use.',
-      wbjeeTests,
-    );
-  }
+  const wbjeeBank = buildWbjeeBank(bankOf);
 
   write('install-bundle.json', {
     version: 1,

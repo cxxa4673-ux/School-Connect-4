@@ -52,6 +52,7 @@ import {
   type SignupOtpMeta,
 } from './src/server/signupOtp';
 import { verifyFirebaseIdToken } from './src/server/firebaseAuth';
+import { evaluateObjectiveAnswer, normalizeIndices, optionLetters } from './src/lib/multiCorrect';
 import { uploadToFirebaseStorage } from './src/server/firebaseStorage';
 import { extractGenerateLinkTokenHash, isDuplicateEmailError } from './src/server/supabaseMint';
 import { createPaymentRouter } from './src/server/paymentRoutes';
@@ -6986,6 +6987,9 @@ app.post('/api/tests/:testId/submit', requireAppAuth, submitLimiter, async (req:
       const p: any = r;
       answerMap[p.id] = {
         correct: p.correct_option_index,
+        // multi_correct (WBJEE Category III) full key; empty on a deploy that
+        // predates the migration, where the scalar column above is the key.
+        correctIndices: normalizeIndices(p.correct_option_indices ?? p.correctOptionIndices),
         numericalAnswer: p.numerical_answer,
         numericalTolerance: p.numerical_tolerance || 0,
         questionType: p.question_type || 'single_correct',
@@ -7005,31 +7009,46 @@ app.post('/api/tests/:testId/submit', requireAppAuth, submitLimiter, async (req:
       if (!subjectScores[subj]) subjectScores[subj] = { attempted: 0, correct: 0, score: 0, total: 0 };
       subjectScores[subj].total += ans.plus;
 
-      // Correctness for MCQ (single_correct / assertion_reason) uses
-      // correct_option_index; for 'numerical' it compares the numeric answer
-      // within tolerance.
-      let isCorrect = false;
-      if (ans.questionType === 'numerical') {
-        isCorrect =
-          s && typeof s.numericalAnswer === 'number' &&
-          Math.abs(s.numericalAnswer - (ans.numericalAnswer || 0)) <= (ans.numericalTolerance || 0);
-      } else {
-        isCorrect = s && typeof s.selectedOption === 'number' && s.selectedOption === ans.correct;
-      }
+      // ONE evaluator for every objective type (src/lib/multiCorrect.ts):
+      //   numerical          → tolerance compare, +full / −negative
+      //   single_correct     → exact option match, +full / −negative
+      //   multi_correct      → WBJEE Category III: sets must match for full;
+      //                        a subset of the key earns partial credit; any
+      //                        wrong option earns 0 (Category III never
+      //                        carries negative marking).
+      const evaluation = evaluateObjectiveAnswer(
+        {
+          questionType: ans.questionType,
+          correctOptionIndex: typeof ans.correct === 'number' ? ans.correct : null,
+          correctOptionIndices: ans.correctIndices,
+          numericalAnswer: ans.numericalAnswer,
+          numericalTolerance: ans.numericalTolerance,
+        },
+        s,
+        { full: ans.plus, negative: ans.minus },
+      );
 
-      if (isCorrect) {
-        subjectScores[subj].attempted += 1;
-        perQuestion[qid] = { isCorrect: true };
-        correct += 1; score += ans.plus;
-        subjectScores[subj].correct += 1; subjectScores[subj].score += ans.plus;
-      } else if (s && (typeof s.selectedOption === 'number' || typeof s.numericalAnswer === 'number')) {
-        subjectScores[subj].attempted += 1;
-        perQuestion[qid] = { isCorrect: false };
-        incorrect += 1; score -= ans.minus;
-        subjectScores[subj].score -= ans.minus;
-      } else {
+      if (evaluation.outcome === 'unattempted') {
         unattempted += 1;
         perQuestion[qid] = { isCorrect: false };
+      } else {
+        subjectScores[subj].attempted += 1;
+        score += evaluation.awarded;
+        subjectScores[subj].score += evaluation.awarded;
+        if (evaluation.outcome === 'correct') {
+          perQuestion[qid] = { isCorrect: true, awarded: evaluation.awarded };
+          correct += 1;
+          subjectScores[subj].correct += 1;
+        } else {
+          // Partial credit counts as an attempt but not as a full correct
+          // answer, so `correct + incorrect + unattempted` stays == total.
+          perQuestion[qid] = {
+            isCorrect: false,
+            partial: evaluation.outcome === 'partial',
+            awarded: evaluation.awarded,
+          };
+          incorrect += 1;
+        }
       }
     }
 
@@ -7060,10 +7079,20 @@ app.post('/api/tests/:testId/submit', requireAppAuth, submitLimiter, async (req:
     // correct/incorrect AFTER submission. The solutions for the attempted
     // questions ride along too — the attempt is over, so showing the key in
     // the review screen leaks nothing (before submit the key never leaves).
-    const solutions: Record<string, { correctOptionIndex?: number | null; numericalAnswer?: number | null; explanation?: string | null }> = {};
+    const solutions: Record<string, {
+      correctOptionIndex?: number | null;
+      correctOptionIndices?: number[] | null;
+      numericalAnswer?: number | null;
+      explanation?: string | null;
+    }> = {};
     for (const [qid, ans] of Object.entries(answerMap)) {
       solutions[qid] = {
         correctOptionIndex: typeof ans.correct === 'number' ? ans.correct : null,
+        // Only meaningful for multi_correct; omitted for every other type so
+        // the review screen never renders an empty "correct: A, B".
+        ...(ans.questionType === 'multi_correct'
+          ? { correctOptionIndices: ans.correctIndices?.length ? ans.correctIndices : normalizeIndices(ans.correct) }
+          : {}),
         numericalAnswer: typeof ans.numericalAnswer === 'number' ? ans.numericalAnswer : null,
         explanation: typeof ans.explanation === 'string' ? ans.explanation : null,
       };
@@ -7145,34 +7174,64 @@ app.post('/api/pyq/check', requireAppAuth, pyqCheckLimiter, async (req: Request,
     if (!questionId) {
       return res.status(400).json({ ok: false, code: 'BAD_REQUEST', message: 'questionId is required.' });
     }
-    const { data, error } = await supabase
+    // `correct_option_indices` only exists after the multi-correct migration;
+    // a deploy that has not run it must keep checking single-correct answers.
+    const KEY_SELECT =
+      'id,question_type,options,correct_option_index,correct_option_indices,numerical_answer,numerical_tolerance,explanation';
+    let { data, error } = await supabase
       .from('questions')
-      .select('id,question_type,correct_option_index,numerical_answer,numerical_tolerance,explanation')
+      .select(KEY_SELECT)
       .eq('id', questionId)
       .maybeSingle();
+    if (error && /correct_option_indices/i.test(String((error as { message?: string })?.message || ''))) {
+      ({ data, error } = await supabase
+        .from('questions')
+        .select(KEY_SELECT.replace(',correct_option_indices', ''))
+        .eq('id', questionId)
+        .maybeSingle());
+    }
     if (error || !data) {
       return res.status(404).json({ ok: false, code: 'NOT_FOUND', message: 'That question is not on the server.' });
     }
     const row = data as {
-      question_type?: string; correct_option_index?: number | null;
+      question_type?: string; options?: string[] | null; correct_option_index?: number | null;
+      correct_option_indices?: number[] | null;
       numerical_answer?: number | null; numerical_tolerance?: number | null; explanation?: string | null;
     };
     const qType = row.question_type || 'single_correct';
-    const sel = req.body?.selectedOption;
-    const num = req.body?.numericalAnswer;
-    let isCorrect = false;
-    if (qType === 'numerical') {
-      const given = typeof num === 'number' ? num : Number(num);
-      isCorrect =
-        Number.isFinite(given) &&
-        Math.abs(given - (Number(row.numerical_answer) || 0)) <= (Number(row.numerical_tolerance) || 0);
-    } else {
-      isCorrect = typeof sel === 'number' && sel === row.correct_option_index;
-    }
+    const multi = qType === 'multi_correct';
+    // One evaluator shared with submission scoring, so "Check answer" and the
+    // scorecard can never disagree. `full` is irrelevant here (a self-check
+    // reports the verdict, not marks) — pass 1 so partial stays partial.
+    const evaluation = evaluateObjectiveAnswer(
+      {
+        questionType: qType,
+        correctOptionIndex: row.correct_option_index,
+        correctOptionIndices: normalizeIndices(row.correct_option_indices),
+        numericalAnswer: row.numerical_answer,
+        numericalTolerance: row.numerical_tolerance,
+      },
+      {
+        selectedOption: typeof req.body?.selectedOption === 'number' ? req.body.selectedOption : undefined,
+        selectedOptions: multi ? normalizeIndices(req.body?.selectedOptions) : undefined,
+        numericalAnswer: typeof req.body?.numericalAnswer === 'number' ? req.body.numericalAnswer : Number(req.body?.numericalAnswer),
+      },
+      { full: 1, negative: 0 },
+    );
+    const isCorrect = evaluation.outcome === 'correct';
+    const keyIndices = multi
+      ? normalizeIndices(row.correct_option_indices).length
+        ? normalizeIndices(row.correct_option_indices)
+        : normalizeIndices(row.correct_option_index)
+      : [];
     res.json({
       ok: true,
       isCorrect,
+      partial: evaluation.outcome === 'partial',
+      outcome: evaluation.outcome,
       correctOptionIndex: typeof row.correct_option_index === 'number' ? row.correct_option_index : null,
+      correctOptionIndices: multi ? keyIndices : undefined,
+      correctOptionLetters: multi ? optionLetters(keyIndices) : undefined,
       numericalAnswer: typeof row.numerical_answer === 'number' ? Number(row.numerical_answer) : null,
       explanation: typeof row.explanation === 'string' ? row.explanation : null,
     });
@@ -9318,7 +9377,25 @@ app.post('/api/ai/explain-question', requireAiAuth, claimAiBudgetMw, async (req:
     const questionGarbled = questionClean.modelSuffix.includes('corrupted');
     const chapter = sanitizeString(req.body?.chapter || 'General', 100);
     const options = sanitizeArray(req.body?.options, 6, 500).map((o) => sanitizeMathText(o).text);
-    const correctOption = Math.max(0, Math.min(Number(req.body?.correctOption) || 0, options.length - 1));
+    // WBJEE Category III sends the whole key as `correctOptions`; every other
+    // question sends the single-index `correctOption`. Either way the prompt
+    // below must name the real key, so normalise once here.
+    const rawCorrect = Array.isArray(req.body?.correctOptions)
+      ? req.body.correctOptions
+      : [req.body?.correctOption];
+    const correctIndices: number[] = Array.from(
+      new Set<number>(
+        (rawCorrect as unknown[])
+          .map((v) => Number(v))
+          .filter((n) => Number.isInteger(n) && n >= 0 && n < options.length)
+      )
+    ).sort((a, b) => a - b);
+    const correctOption = correctIndices.length ? correctIndices[0] : 0;
+    const correctPhrase = correctIndices.length
+      ? `Option${correctIndices.length > 1 ? 's' : ''} ${correctIndices
+          .map((i: number) => `${i + 1} (${options[i] || ''})`)
+          .join(', ')}`
+      : `Option ${correctOption + 1} (${options[correctOption] || ''})`;
 
     if (!questionText) {
       return res.status(400).json({
@@ -9354,7 +9431,7 @@ app.post('/api/ai/explain-question', requireAiAuth, claimAiBudgetMw, async (req:
 Chapter: ${chapter}
 Question: ${questionText}
 Options: ${JSON.stringify(options)}
-Correct Answer: Option ${correctOption + 1} (${options[correctOption] || ''})${questionClean.modelSuffix || ''}
+Correct Answer: ${correctPhrase}${correctIndices.length > 1 ? ' — MORE THAN ONE OPTION IS CORRECT, so walk through why each one holds.' : ''}${questionClean.modelSuffix || ''}
 
 ${questionGarbled ? 'The question text arrived corrupted from a PDF. Restate it in your own words in `intuition` as the first sentence, and if a symbol is still unreadable say so there instead of inventing a standard version of this question.' : ''}
 

@@ -5881,8 +5881,18 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       'update_question',
       'questions',
       questionId,
-      { questionText: target.questionText, difficulty: target.difficulty, correctOptionIndex: target.correctOptionIndex },
-      { questionText: safe.questionText, difficulty: safe.difficulty, correctOptionIndex: safe.correctOptionIndex },
+      {
+        questionText: target.questionText,
+        difficulty: target.difficulty,
+        correctOptionIndex: target.correctOptionIndex,
+        correctOptionIndices: target.correctOptionIndices,
+      },
+      {
+        questionText: safe.questionText,
+        difficulty: safe.difficulty,
+        correctOptionIndex: safe.correctOptionIndex,
+        correctOptionIndices: safe.correctOptionIndices,
+      },
       currentUser.id,
       currentUser.role
     );

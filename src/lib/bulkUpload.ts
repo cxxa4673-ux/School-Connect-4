@@ -4,6 +4,7 @@
  * with the result, AppContext persists it.
  */
 import type { ExamType, Question, ResourceItem, SubjectName, SyllabusChapter, SyllabusTopic } from '../types';
+import { normalizeIndices } from './multiCorrect';
 import { validateQuestion } from './validate';
 import { detectReducedStatus } from './syllabusAiExtractor';
 
@@ -94,6 +95,29 @@ function hash(input: string): string {
   return (h >>> 0).toString(36);
 }
 
+/** "A,C" / "A C" / "A;C" / "AC" → the full answer set (multi-correct sheets write several letters). */
+function resolveAnswerIndices(raw: unknown, options: string[]): number[] | null {
+  if (raw === undefined || raw === null || raw === '') return null;
+  if (typeof raw === 'number' || Array.isArray(raw)) {
+    const list = Array.isArray(raw) ? raw : [raw];
+    const indices = normalizeIndices(list.map((v) => (typeof v === 'number' ? v : 'ABCDE'.indexOf(String(v).trim().toUpperCase()[0]))));
+    return indices.length ? indices.filter((i) => i < options.length) : null;
+  }
+  const s = String(raw).trim();
+  // Only an answer that is NOTHING BUT option letters can be a set: "A,C",
+  // "A C", "AC". "Option B" / option text must keep flowing to
+  // resolveAnswerIndex below (its letter extraction would otherwise read
+  // "Option B" as the letters O,P,T,I,O,N,B).
+  const lettersOnly = /^[A-Ea-e](?:\s*[,;|/&+-]\s*[A-Ea-e])*$/.test(s) || /^[A-Ea-e]{2,}$/.test(s);
+  if (lettersOnly) {
+    const letters = s.toUpperCase().match(/[A-E]/g) || [];
+    const key = normalizeIndices(letters.map((L) => 'ABCDE'.indexOf(L))).filter((i) => i >= 0 && i < options.length);
+    return key.length ? key : null;
+  }
+  const single = resolveAnswerIndex(raw, options);
+  return single === null ? null : [single];
+}
+
 /** Accepts index (0-based or 1-based), a letter (a–d / A–D / "Option B"), or the option text itself. */
 function resolveAnswerIndex(raw: unknown, options: string[]): number | null {
   if (raw === undefined || raw === null || raw === '') return null;
@@ -174,6 +198,7 @@ function toQuestion(rawIn: Raw, rowNo: number, defaults: UploadDefaults): { ques
   if (!chapter) return { error: 'Chapter is missing.' };
 
   let correctOptionIndex = 0;
+  let correctOptionIndices: number[] | undefined;
   let numericalAnswer: number | undefined;
   let numericalTolerance: number | undefined;
   if (isNumerical) {
@@ -187,9 +212,28 @@ function toQuestion(rawIn: Raw, rowNo: number, defaults: UploadDefaults): { ques
     }
   } else {
     if (options.length < 2) return { error: 'At least two options are required (columns option_a … option_d).' };
-    const idx = resolveAnswerIndex(raw.answer, options);
-    if (idx === null) return { error: 'Answer must be a, b, c, d (or 1–4, or the option text).' };
-    correctOptionIndex = idx;
+    const declaredSingle = typeRaw === 'singlecorrect' || typeRaw === 'single';
+    const declaredMulti = typeRaw === 'multicorrect' || typeRaw === 'multiplecorrect' || (typeRaw.startsWith('multi') && !declaredSingle);
+    const set = resolveAnswerIndices(raw.answer, options);
+    if (set === null || !set.length) {
+      return { error: declaredMulti
+        ? 'Multi-correct answer must list one or more letters (e.g. "A,C").'
+        : 'Answer must be a, b, c, d (or 1–4, or the option text).' };
+    }
+    if (declaredMulti || (set.length > 1 && !declaredSingle)) {
+      // Either the row says multi_correct, or the answer itself lists several
+      // options and nothing contradicts it — a sheet with no type column still
+      // imports as the multi-correct question it obviously is. The set is kept
+      // even with one entry: the question is graded as a set (Category III).
+      correctOptionIndices = set;
+      correctOptionIndex = set[0];
+    } else if (set.length > 1) {
+      // Explicitly single_correct + several letters is a contradiction the
+      // author must resolve — silently dropping options would ship a wrong key.
+      return { error: 'This question is single-correct but the answer lists several options — set the type to multi_correct.' };
+    } else {
+      correctOptionIndex = set[0];
+    }
   }
 
   const yearRaw = Number(raw.year ?? defaults.year ?? new Date().getFullYear());
@@ -206,9 +250,10 @@ function toQuestion(rawIn: Raw, rowNo: number, defaults: UploadDefaults): { ques
     year,
     shiftOrSet: String(raw.shiftOrSet ?? '').trim() || `${year} ${examType} — ${defaults.authorName}`,
     questionText: text,
-    questionType: isNumerical ? 'numerical' : 'single_correct',
+    questionType: isNumerical ? 'numerical' : correctOptionIndices ? 'multi_correct' : 'single_correct',
     options: isNumerical ? [] : options,
     correctOptionIndex,
+    correctOptionIndices,
     numericalAnswer,
     numericalTolerance,
     explanation: String(raw.explanation ?? '').trim(),

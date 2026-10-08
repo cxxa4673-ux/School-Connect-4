@@ -158,7 +158,9 @@ export const ChapterPage: React.FC<{
       ? 'Numerical'
       : q.questionType === 'assertion_reason'
         ? 'MCQ Assertion Reason'
-        : 'MCQ Single Choice';
+        : q.questionType === 'multi_correct'
+          ? 'MCQ Multiple Correct'
+          : 'MCQ Single Choice';
 
   const filteredQs = useMemo(
     () =>

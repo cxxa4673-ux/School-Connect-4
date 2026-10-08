@@ -549,6 +549,8 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
   const [opt3, setOpt3] = useState('');
   const [opt4, setOpt4] = useState('');
   const [correctIdx, setCorrectIdx] = useState(0);
+  /** Multi-correct (WBJEE Category III): every option ticked as correct. */
+  const [correctIdxs, setCorrectIdxs] = useState<number[]>([]);
   const [explanation, setExplanation] = useState('');
   const [formulaUsed, setFormulaUsed] = useState('');
   const [difficulty, setDifficulty] = useState<'Easy' | 'Medium' | 'Hard'>(
@@ -566,7 +568,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
   const [resMsgKind, setResMsgKind] = useState<'success' | 'error'>('success');
   // Item 12: question type + numerical answer fields (JEE Advanced/NEET format).
   const [newQuestionType, setNewQuestionType] = useState<
-    'single_correct' | 'numerical' | 'assertion_reason'
+    'single_correct' | 'multi_correct' | 'numerical' | 'assertion_reason'
   >('single_correct');
   const [numericalAnswer, setNumericalAnswer] = useState('');
   const [numericalTolerance, setNumericalTolerance] = useState('0');
@@ -639,13 +641,15 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
       return;
     }
 
+    const isMulti = newQuestionType === 'multi_correct';
     const check = validateQuestion({
       questionText: newQuestionText,
       subject: newSubject,
       chapter: newChapter,
       questionType: newQuestionType,
       options: isNumerical ? [] : [opt1, opt2, opt3, opt4],
-      correctOptionIndex: isNumerical ? 0 : correctIdx,
+      correctOptionIndex: isNumerical ? 0 : isMulti ? (correctIdxs[0] ?? -1) : correctIdx,
+      correctOptionIndices: isMulti ? correctIdxs : undefined,
       numericalAnswer: isNumerical ? Number(numericalAnswer) : undefined,
       numericalTolerance: isNumerical ? safeTolerance : undefined,
     });
@@ -667,7 +671,10 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
       questionText: newQuestionText,
       questionType: newQuestionType,
       options: isNumerical ? [] : [opt1, opt2, opt3, opt4],
-      correctOptionIndex: isNumerical ? 0 : correctIdx,
+      // `correctOptionIndex` stays the first key so every pre-multi reader and
+      // the NOT NULL column keep working; the array is the real Category III key.
+      correctOptionIndex: isNumerical ? 0 : isMulti ? (correctIdxs[0] ?? 0) : correctIdx,
+      correctOptionIndices: isMulti ? correctIdxs : undefined,
       numericalAnswer: isNumerical ? Number(numericalAnswer) : undefined,
       numericalTolerance: isNumerical ? safeTolerance : undefined,
       explanation,
@@ -711,6 +718,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
     setFormulaUsed('');
     setDifficulty('Medium');
     setCorrectIdx(0);
+    setCorrectIdxs([]);
   };
 
   // ===== CREATE TEST FORM STATE =====
@@ -2204,9 +2212,18 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                   className={FIELD}
                 >
                   <option value="single_correct">Single Correct (MCQ)</option>
+                  <option value="multi_correct">Multiple Correct (WBJEE Category III)</option>
                   <option value="numerical">Numerical Value</option>
                   <option value="assertion_reason">Assertion–Reason</option>
                 </select>
+                {newQuestionType === 'multi_correct' && (
+                  <p className="text-xs text-slate-500 mt-1">
+                    Multiple Correct: tick one or more correct options below.
+                    Grading follows the WBJEE Category III rule — full marks for
+                    the complete set, partial marks for a correct subset, zero
+                    (no negative) if a wrong option is ticked.
+                  </p>
+                )}
                 {newQuestionType === 'assertion_reason' && (
                   <p className="text-xs text-slate-500 mt-1">
                     Assertion–Reason uses the four standard choices (locked).
@@ -2327,7 +2344,35 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
               )}
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 [&>*]:min-w-0">
-                {newQuestionType !== 'numerical' ? (
+                {newQuestionType === 'multi_correct' ? (
+                  <div>
+                    <span className={FIELD_LABEL}>Correct Options (tick every correct one)</span>
+                    <div className="flex flex-wrap gap-3 pt-1">
+                      {[opt1, opt2, opt3, opt4].map((opt, idx) => (
+                        <label
+                          key={idx}
+                          htmlFor={`correct-option-${idx}`}
+                          className="inline-flex items-center gap-1.5 text-xs text-slate-300"
+                        >
+                          <input
+                            id={`correct-option-${idx}`}
+                            type="checkbox"
+                            checked={correctIdxs.includes(idx)}
+                            onChange={(e) =>
+                              setCorrectIdxs((prev) =>
+                                e.target.checked
+                                  ? [...prev, idx].sort((a, b) => a - b)
+                                  : prev.filter((i) => i !== idx),
+                              )
+                            }
+                          />
+                          <span className="font-mono">{String.fromCharCode(65 + idx)}</span>
+                          {opt.trim() ? <span className="max-w-[12rem] truncate">{opt}</span> : null}
+                        </label>
+                      ))}
+                    </div>
+                  </div>
+                ) : newQuestionType !== 'numerical' ? (
                   <div>
                     <label
                       htmlFor="correct-option"

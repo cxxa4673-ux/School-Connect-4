@@ -29,7 +29,8 @@ type Context = {
   error: string;
   retry: () => void;
   put: (kind: PrepRecord["kind"], key: string, data: object) => void;
-  recordAnswer: (q: Question, answer: number, correct: boolean) => void;
+  /** `answer` is one option index, or a set for multi_correct (WBJEE Category III). */
+  recordAnswer: (q: Question, answer: number | number[], correct: boolean) => void;
   startPractice: (
     questions: Question[],
     title: string,
@@ -214,7 +215,7 @@ function AccountPreparation({
     persistCache();
     retry();
   };
-  const recordAnswer = (q: Question, answer: number, correct: boolean) => {
+  const recordAnswer = (q: Question, answer: number | number[], correct: boolean) => {
     // First checked answer per question/day; changing an answer after seeing the solution cannot inflate accuracy.
     const key = `${localDayKey()}:${q.id}`;
     if (rowsRef.current.some((r) => r.id === `${uid}:practice:${key}`)) return;

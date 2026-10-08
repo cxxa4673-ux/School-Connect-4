@@ -11,6 +11,12 @@ import confetti from 'canvas-confetti';
 import { Clock, ChevronLeft, ChevronRight, FileText, Send, Layers } from 'lucide-react';
 import { RichText } from '../../utils/mathRenderer';
 import { embargoCountdown, embargoOpensAt, formatEmbargoTime, isTestEmbargoed } from '../../lib/testEmbargo';
+import {
+  evaluateObjectiveAnswer,
+  isMultiCorrectQuestion,
+  normalizeIndices,
+  responseIsAnswered,
+} from '../../lib/multiCorrect';
 
 // Helper to read/write the in-progress test from localStorage (crash/refresh safe).
 const persistKey = (testId: string) => `sc_active_test_${testId}`;
@@ -65,11 +71,15 @@ function safeQuestions(test: { questions?: Question[] | null } | null | undefine
  */
 function canScoreLocally(questions: Question[]): boolean {
   if (questions.length === 0) return false;
-  return questions.every((q) =>
-    q.questionType === 'numerical'
-      ? typeof q.numericalAnswer === 'number'
-      : typeof q.correctOptionIndex === 'number'
-  );
+  return questions.every((q) => {
+    if (q.questionType === 'numerical') return typeof q.numericalAnswer === 'number';
+    if (isMultiCorrectQuestion(q)) {
+      // A Category III question is scorable when EITHER the array key or the
+      // scalar first-option key is present (pre-migration payloads).
+      return normalizeIndices(q.correctOptionIndices).length > 0 || typeof q.correctOptionIndex === 'number';
+    }
+    return typeof q.correctOptionIndex === 'number';
+  });
 }
 
 export const CBTTestEngine: React.FC = () => {
@@ -119,6 +129,7 @@ export const CBTTestEngine: React.FC = () => {
         safeQuestions(activeTest).forEach((q, idx) => {
           initial[q.id] = {
             selectedOption: undefined,
+            selectedOptions: undefined,
             numericalAnswer: undefined,
             isMarkedForReview: false,
             status: idx === 0 ? 'not_answered' : 'not_visited',
@@ -335,16 +346,37 @@ export const CBTTestEngine: React.FC = () => {
     return `${hrs > 0 ? `${hrs}:` : ''}${mins.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
   };
 
-  // Option selection (MCQ / single_correct / assertion_reason)
+  // Option selection — single answer (MCQ / assertion_reason) OR a toggled set
+  // (multi_correct / WBJEE Category III). Same handler so the palette, the
+  // answered count and Save & Next cannot disagree about what "answered" means.
   const handleSelectOption = (optIdx: number) => {
-    setResponses((prev) => ({
-      ...prev,
-      [currentQ.id]: {
-        ...prev[currentQ.id],
-        selectedOption: optIdx,
-        numericalAnswer: undefined,
-      },
-    }));
+    setResponses((prev) => {
+      const current = prev[currentQ.id];
+      if (isMultiCorrectQuestion(currentQ)) {
+        const selected = normalizeIndices(current?.selectedOptions);
+        const next = selected.includes(optIdx)
+          ? selected.filter((i) => i !== optIdx)
+          : normalizeIndices([...selected, optIdx]);
+        return {
+          ...prev,
+          [currentQ.id]: {
+            ...current,
+            selectedOption: undefined,
+            selectedOptions: next.length ? next : undefined,
+            numericalAnswer: undefined,
+          },
+        };
+      }
+      return {
+        ...prev,
+        [currentQ.id]: {
+          ...current,
+          selectedOption: optIdx,
+          selectedOptions: undefined,
+          numericalAnswer: undefined,
+        },
+      };
+    });
   };
 
   // Numeric input for 'numerical' type questions (JEE Advanced / NEET numerical).
@@ -366,6 +398,7 @@ export const CBTTestEngine: React.FC = () => {
       [currentQ.id]: {
         ...prev[currentQ.id],
         selectedOption: undefined,
+        selectedOptions: undefined,
         numericalAnswer: undefined,
         status: 'not_answered',
       },
@@ -375,9 +408,7 @@ export const CBTTestEngine: React.FC = () => {
   const handleSaveAndNext = () => {
     const nextIdx = currentIdx < questions.length - 1 ? currentIdx + 1 : null;
     setResponses((prev) => {
-      const hasAnswer =
-        prev[currentQ.id]?.selectedOption !== undefined ||
-        prev[currentQ.id]?.numericalAnswer !== undefined;
+      const hasAnswer = responseIsAnswered(prev[currentQ.id]);
       const next: { [qId: string]: QuestionResponse } = {
         ...prev,
         [currentQ.id]: {
@@ -403,9 +434,7 @@ export const CBTTestEngine: React.FC = () => {
   const handleMarkForReviewAndNext = () => {
     const nextIdx = currentIdx < questions.length - 1 ? currentIdx + 1 : null;
     setResponses((prev) => {
-      const hasAnswer =
-        prev[currentQ.id]?.selectedOption !== undefined ||
-        prev[currentQ.id]?.numericalAnswer !== undefined;
+      const hasAnswer = responseIsAnswered(prev[currentQ.id]);
       const next: { [qId: string]: QuestionResponse } = {
         ...prev,
         [currentQ.id]: {
@@ -441,7 +470,7 @@ export const CBTTestEngine: React.FC = () => {
 
   // Calculate summary counts
   const respList = Object.values(responses) as QuestionResponse[];
-  const answeredCount = respList.filter((r) => r.selectedOption !== undefined || r.numericalAnswer !== undefined).length;
+  const answeredCount = respList.filter((r) => responseIsAnswered(r)).length;
   const markedForReviewCount = respList.filter((r) => r.isMarkedForReview).length;
   const notAnsweredCount = respList.filter((r) => r.status === 'not_answered').length;
   const notVisitedCount = respList.filter((r) => r.status === 'not_visited').length;
@@ -510,16 +539,20 @@ export const CBTTestEngine: React.FC = () => {
         // correctness + the solution snapshot for the review screen. Without
         // this the review recomputes from stripped questions and shows
         // everything red in Supabase mode.
-        const perQ: Record<string, boolean | { isCorrect: boolean }> = r.perQuestionCorrectness || {};
-        const solutions: Record<string, { correctOptionIndex?: number | null; numericalAnswer?: number | null; explanation?: string | null }> = r.solutions || {};
+        const perQ: Record<string, boolean | { isCorrect: boolean; partial?: boolean; awarded?: number }> = r.perQuestionCorrectness || {};
+        const solutions: Record<string, { correctOptionIndex?: number | null; correctOptionIndices?: number[] | null; numericalAnswer?: number | null; explanation?: string | null }> = r.solutions || {};
         const mergedResponses: typeof responses = {};
         for (const [qid, resp] of Object.entries(responses)) {
           const sol = solutions[qid];
+          const verdict = typeof perQ[qid] === 'boolean' ? { isCorrect: perQ[qid] as boolean } : (perQ[qid] as { isCorrect: boolean; partial?: boolean; awarded?: number } | undefined);
           mergedResponses[qid] = {
             ...resp,
-            isCorrect: typeof perQ[qid] === 'boolean' ? perQ[qid] as boolean : (perQ[qid] as { isCorrect: boolean } | undefined)?.isCorrect,
+            isCorrect: verdict?.isCorrect,
+            ...(verdict?.partial ? { partial: true } : {}),
+            ...(typeof verdict?.awarded === 'number' ? { awarded: verdict.awarded } : {}),
             questionSnapshot: activeTest.questions.find((q) => q.id === qid),
             correctOptionIndex: sol?.correctOptionIndex ?? undefined,
+            correctOptionIndices: sol?.correctOptionIndices ?? undefined,
             correctNumericalAnswer: sol?.numericalAnswer ?? undefined,
             explanation: sol?.explanation ?? undefined,
           };
@@ -594,29 +627,24 @@ export const CBTTestEngine: React.FC = () => {
       }
       subjectScores[q.subject]!.total += plus;
 
-      if (resp && (resp.selectedOption !== undefined || resp.numericalAnswer !== undefined)) {
+      if (responseIsAnswered(resp)) {
         subjectScores[q.subject]!.attempted += 1;
-        // Determine correctness: MCQ uses correctOptionIndex; numerical uses the
-        // numeric answer within tolerance.
-        let isCorrect = false;
-        if (q.questionType === 'numerical') {
-          const tolerance = q.numericalTolerance || 0;
-          isCorrect =
-            resp.numericalAnswer !== undefined &&
-            Math.abs(resp.numericalAnswer - (q.numericalAnswer || 0)) <= tolerance;
-        } else if (resp.selectedOption !== undefined) {
-          isCorrect = resp.selectedOption === q.correctOptionIndex;
-        }
+        // ONE evaluator with the server (src/lib/multiCorrect.ts): numerical via
+        // tolerance, single_correct via exact match, multi_correct via the WBJEE
+        // Category III rule (full set → full marks, a subset → partial, any
+        // wrong option → 0, no negative marking).
+        const evaluation = evaluateObjectiveAnswer(q, resp, { full: plus, negative: minus });
+        const isCorrect = evaluation.outcome === 'correct';
+        score += evaluation.awarded;
+        subjectScores[q.subject]!.score += evaluation.awarded;
+        resp.awarded = evaluation.awarded;
+        if (evaluation.outcome === 'partial') resp.partial = true; else delete resp.partial;
         if (isCorrect) {
           correct += 1;
-          score += plus;
           subjectScores[q.subject]!.correct += 1;
-          subjectScores[q.subject]!.score += plus;
           resp.isCorrect = true;
         } else {
           incorrect += 1;
-          score -= minus;
-          subjectScores[q.subject]!.score -= minus;
           resp.isCorrect = false;
           incorrectDetails.push({
             subject: q.subject,
@@ -805,6 +833,11 @@ export const CBTTestEngine: React.FC = () => {
             </div>
 
             {/* Answer Area: numerical input vs MCQ options */}
+            {isMultiCorrectQuestion(currentQ) && (
+              <p className="text-[11px] font-bold text-purple-300 uppercase tracking-wider pt-1">
+                One or more options are correct — tick every correct option (partial marks, no negative marking)
+              </p>
+            )}
             {currentQ.questionType === 'numerical' ? (
               <div className="space-y-2.5 pt-2">
                 <p className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
@@ -824,7 +857,10 @@ export const CBTTestEngine: React.FC = () => {
             ) : (
               <div className="space-y-2.5 pt-2">
                 {currentQ.options.map((opt, optIdx) => {
-                  const isSelected = currentResp?.selectedOption === optIdx;
+                  const multi = isMultiCorrectQuestion(currentQ);
+                  const isSelected = multi
+                    ? Array.isArray(currentResp?.selectedOptions) && currentResp!.selectedOptions!.includes(optIdx)
+                    : currentResp?.selectedOption === optIdx;
                   return (
                     // The fill IS the state (idle / chosen / correct / wrong):
                     // a state the five colour variants cannot express, marked.
@@ -839,13 +875,17 @@ export const CBTTestEngine: React.FC = () => {
                       }`}
                     >
                       <span
-                        className={`w-7 h-7 rounded-full border flex items-center justify-center text-xs font-mono font-bold shrink-0 mt-0.5 ${
+                        aria-hidden="true"
+                        className={`w-7 h-7 ${multi ? 'rounded-md' : 'rounded-full'} border flex items-center justify-center text-xs font-mono font-bold shrink-0 mt-0.5 ${
                           isSelected
                             ? 'bg-blue-600 border-blue-400 text-white shadow-sm shadow-blue-500/50'
                             : 'border-slate-600 bg-slate-800 text-slate-300'
                         }`}
                       >
-                        {String.fromCharCode(65 + optIdx)}
+                        {/* Multi-select marks the control as a checkbox so a
+                            ticked option is unmistakable next to the single-
+                            answer circles used everywhere else. */}
+                        {multi ? (isSelected ? '✓' : '') : String.fromCharCode(65 + optIdx)}
                       </span>
                       <span className="flex-1 leading-relaxed"><RichText text={opt} /></span>
                     </Button>

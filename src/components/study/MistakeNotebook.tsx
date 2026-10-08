@@ -116,7 +116,13 @@ export const MistakeNotebook: React.FC<MistakeNotebookProps> = ({ onOpenDeck, on
             {shown.slice(0, 60).map(({ question: q, answer, at, attempts }) => {
               const open = openId === q.id;
               const k = findChapterKnowledge(items, q.subject, q.chapter);
-              const yourAnswer = q.questionType === 'numerical' ? String(answer) : `(${String.fromCharCode(97 + answer)}) ${q.options?.[answer] ?? ''}`;
+              // `answer` is a single index, or a SET for multi_correct
+              // (WBJEE Category III) — name every option the student ticked.
+              const yourAnswer = q.questionType === 'numerical'
+                ? String(answer)
+                : Array.isArray(answer)
+                  ? answer.map((i) => `(${String.fromCharCode(97 + i)}) ${q.options?.[i] ?? ''}`.trim()).join(' ')
+                  : `(${String.fromCharCode(97 + answer)}) ${q.options?.[answer] ?? ''}`;
               return (
                 <li key={q.id} className="p-4 rounded-2xl bg-slate-900 border border-slate-800 hover:border-rose-500/40 transition space-y-2">
                   <div className="flex items-start gap-2">

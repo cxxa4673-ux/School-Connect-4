@@ -1,4 +1,12 @@
 import React, { useState } from 'react';
+import {
+  evaluateObjectiveAnswer,
+  isMultiCorrectQuestion,
+  normalizeIndices,
+  optionLetters,
+  resolveSelectedIndices,
+  responseIsAnswered,
+} from '../../lib/multiCorrect';
 import { SolutionPanel } from '../study/SolutionPanel';
 import { useApp } from '../../context/AppContext';
 import { TestAttempt } from '../../types';
@@ -140,21 +148,16 @@ export const TestResultView: React.FC = () => {
   const filteredQuestions = questions.filter((q) => {
     if (filterSubject !== 'All' && q.subject !== filterSubject) return false;
     const resp = latestAttempt.questionResponses?.[q.id];
-    const isNumerical = q.questionType === 'numerical';
-    // Determine answered + correctness in a type-aware way (numerical uses
-    // numericalAnswer + tolerance; MCQ/assertion uses selectedOption).
-    const answered = isNumerical
-      ? resp?.numericalAnswer !== undefined
-      : resp?.selectedOption !== undefined;
+    // Determine answered + correctness in a type-aware way: numerical uses
+    // numericalAnswer + tolerance, single_correct a scalar selection and
+    // multi_correct (WBJEE Category III) the ticked SET, with partial credit.
+    const answered = responseIsAnswered(resp);
     // The recorded verdict wins: in Supabase mode the questions arrive with
     // the answer key stripped, so recomputing here would mark everything
     // wrong. Recompute only for legacy attempts that stored no verdict.
     const correct = typeof resp?.isCorrect === 'boolean'
       ? resp.isCorrect
-      : isNumerical
-        ? resp?.numericalAnswer !== undefined &&
-          Math.abs((resp.numericalAnswer as number) - (q.numericalAnswer || 0)) <= (q.numericalTolerance || 0)
-        : resp?.selectedOption === q.correctOptionIndex;
+      : evaluateObjectiveAnswer(q, resp, { full: 1, negative: 0 }).outcome === 'correct';
     if (filterStatus === 'Correct' && !correct) return false;
     if (filterStatus === 'Incorrect' && (correct || !answered)) return false;
     if (filterStatus === 'Unattempted' && answered) return false;
@@ -514,19 +517,25 @@ export const TestResultView: React.FC = () => {
             const options = Array.isArray(q.options) ? q.options : [];
             // Answer-key sources: the server's post-submit snapshot (Supabase
             // mode) wins; the local question copy is the fallback.
+            const multi = isMultiCorrectQuestion(q);
             const correctIdx = resp?.correctOptionIndex ?? q.correctOptionIndex;
             const correctNum = resp?.correctNumericalAnswer ?? q.numericalAnswer;
             const explanation = resp?.explanation ?? q.explanation;
+            // Multi key: the post-submit array wins, then the local copy's.
+            const correctSet = normalizeIndices(resp?.correctOptionIndices).length
+              ? normalizeIndices(resp?.correctOptionIndices)
+              : normalizeIndices(q.correctOptionIndices).length
+                ? normalizeIndices(q.correctOptionIndices)
+                : normalizeIndices(correctIdx);
             const userChoice = isNumerical ? resp?.numericalAnswer : resp?.selectedOption;
-            const hasAnswered = isNumerical
-              ? resp?.numericalAnswer !== undefined
-              : userChoice !== undefined;
+            const userSet = multi ? resolveSelectedIndices(resp) : [];
+            const hasAnswered = responseIsAnswered(resp);
             const isCorrect = typeof resp?.isCorrect === 'boolean'
               ? resp.isCorrect
-              : isNumerical
-                ? resp?.numericalAnswer !== undefined &&
-                  Math.abs((resp.numericalAnswer as number) - (q.numericalAnswer || 0)) <= (q.numericalTolerance || 0)
-                : userChoice === correctIdx;
+              : evaluateObjectiveAnswer(q, resp, { full: 1, negative: 0 }).outcome === 'correct';
+            // WBJEE Category III partial credit — recorded at submit time
+            // (`awarded`), so the badge can name the marks it actually earned.
+            const isPartial = resp?.partial === true;
             const isExp = expandedSolutions[q.id];
             // Stable numbering: the filtered list re-indexes, so look up the
             // question's position in the original paper.
@@ -550,6 +559,10 @@ export const TestResultView: React.FC = () => {
                       isCorrect ? (
                         <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold flex items-center gap-1">
                           <CheckCircle2 className="w-3.5 h-3.5" /> Correct (+{formatMark(resultMarksPerQuestion)})
+                        </span>
+                      ) : isPartial ? (
+                        <span className="px-2 py-0.5 rounded bg-amber-500/20 text-amber-200 font-bold flex items-center gap-1">
+                          <CheckCircle2 className="w-3.5 h-3.5" /> Partial (+{formatMark(resp?.awarded ?? 0)})
                         </span>
                       ) : (
                         <span className="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 font-bold flex items-center gap-1">
@@ -580,12 +593,19 @@ export const TestResultView: React.FC = () => {
                     // NH5: highlight from the snapshot-first key (Supabase mode
                     // strips answer keys from the question bank, so the local
                     // key alone left the right option unmarked forever).
-                    const isRight = optIdx === correctIdx;
-                    const isChosen = optIdx === userChoice;
+                    // Multi-correct compares against the whole key SET and the
+                    // whole ticked set instead of a single index.
+                    const isRight = multi ? correctSet.includes(optIdx) : optIdx === correctIdx;
+                    const isChosen = multi ? userSet.includes(optIdx) : optIdx === userChoice;
+                    const wrongTick = multi && isChosen && !isRight;
 
                     let badge = 'bg-slate-800/60 border-slate-700 text-slate-300';
-                    if (isRight) badge = 'bg-emerald-950/60 border-emerald-500 text-emerald-200 font-bold';
-                    else if (isChosen && !isRight) badge = 'bg-rose-950/60 border-rose-500 text-rose-200 font-bold';
+                    // Category III partial credit: a correct tick that was NOT
+                    // the full set stays amber ("you got this much right")
+                    // instead of being painted as a wrong answer.
+                    if (isRight && isChosen && isPartial) badge = 'bg-amber-950/60 border-amber-500 text-amber-100 font-bold';
+                    else if (isRight) badge = 'bg-emerald-950/60 border-emerald-500 text-emerald-200 font-bold';
+                    else if (wrongTick) badge = 'bg-rose-950/60 border-rose-500 text-rose-200 font-bold';
 
                     return (
                       <div key={optIdx} className={`p-2.5 rounded-lg border flex items-center gap-2 ${badge}`}>
@@ -593,8 +613,9 @@ export const TestResultView: React.FC = () => {
                           {String.fromCharCode(65 + optIdx)}
                         </span>
                         <span className="flex-1"><RichText text={opt} /></span>
-                        {isRight && <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />}
-                        {isChosen && !isRight && <XCircle className="w-3.5 h-3.5 text-rose-400 shrink-0" />}
+                        {isRight && <CheckCircle2 className={`w-3.5 h-3.5 shrink-0 ${isPartial && isChosen ? 'text-amber-400' : 'text-emerald-400'}`} />}
+                        {isRight && !isChosen && multi && <span className="text-[10px] text-emerald-300 shrink-0">missed</span>}
+                        {wrongTick && <XCircle className="w-3.5 h-3.5 text-rose-400 shrink-0" />}
                       </div>
                     );
                   })}
@@ -630,6 +651,26 @@ export const TestResultView: React.FC = () => {
                         </div>
                       );
                     })}
+                  </div>
+                )}
+
+                {/* Multi-correct: name both sets — "A, C" beats a row of ticks. */}
+                {multi && (
+                  <div className="flex flex-wrap items-center gap-2 text-xs">
+                    <span className={`px-2.5 py-1 rounded-lg border font-mono ${
+                      !hasAnswered
+                        ? 'bg-slate-800/60 border-slate-700 text-slate-400'
+                        : isCorrect
+                          ? 'bg-emerald-950/60 border-emerald-500 text-emerald-200'
+                          : isPartial
+                            ? 'bg-amber-950/60 border-amber-500 text-amber-100'
+                            : 'bg-rose-950/60 border-rose-500 text-rose-200'
+                    }`}>
+                      Your answer: {userSet.length ? optionLetters(userSet) : '—'}
+                    </span>
+                    <span className="px-2.5 py-1 rounded-lg border font-mono bg-emerald-950/60 border-emerald-500 text-emerald-200">
+                      Correct: {optionLetters(correctSet) || '—'}
+                    </span>
                   </div>
                 )}
 

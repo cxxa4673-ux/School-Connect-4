@@ -1,5 +1,6 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { parsePracticeQuestionIds } from "../lib/practiceRequest";
+import { normalizeIndices } from "../lib/multiCorrect";
 
 export class PaperError extends Error {
   constructor(
@@ -11,7 +12,38 @@ export class PaperError extends Error {
   }
 }
 export const ANSWER_KEY_COLUMNS =
-  "id,test_id,subject,chapter,topic,question_text,question_type,exam_type,year,options,correct_option_index,numerical_answer,numerical_tolerance,explanation,difficulty,formula_used,key_concept";
+  "id,test_id,subject,chapter,topic,question_text,question_type,exam_type,year,options,correct_option_index,correct_option_indices,numerical_answer,numerical_tolerance,explanation,difficulty,formula_used,key_concept";
+/**
+ * Same read without the `multi_correct` array column, for a deploy that has not
+ * run the multi-correct migration yet. Without this ladder the whole paper load
+ * fails with "column correct_option_indices does not exist" and NO test could
+ * be scored until the operator applies the migration — a much worse outcome
+ * than scoring a legacy multi-correct row from its scalar `correct_option_index`
+ * (the migration backfills the array from that same column).
+ */
+export const ANSWER_KEY_COLUMNS_LEGACY = ANSWER_KEY_COLUMNS.replace(",correct_option_indices", "");
+
+/**
+ * Is this row's answer key complete enough to score?
+ * Exported so the checker and any future admin "paper is scorable" preflight
+ * share one definition.
+ */
+export function questionHasScorableAnswerKey(q: any): boolean {
+  const optionCount = q?.options?.length || 0;
+  if (q?.question_type === "numerical") {
+    return typeof q.numerical_answer === "number" && Number.isFinite(q.numerical_answer);
+  }
+  if (q?.question_type === "multi_correct") {
+    const key = normalizeIndices(q.correct_option_indices ?? q.correctOptionIndices);
+    if (key.length) return key.every((i) => i < optionCount) && optionCount >= 2;
+    // Legacy row / pre-migration deploy: fall through to the scalar key.
+  }
+  return (
+    Number.isInteger(q?.correct_option_index) &&
+    q.correct_option_index >= 0 &&
+    q.correct_option_index < optionCount
+  );
+}
 /** Stored teacher selections are authoritative. Never use browser-supplied IDs for official papers. */
 export function storedQuestionIds(value: unknown): string[] | null {
   if (!Array.isArray(value) || value.length === 0) return null; // legacy test_id relationship
@@ -152,43 +184,42 @@ export async function loadScorablePaper(
       );
     ids = storedQuestionIds(data.questions);
   }
-  const query = db
-    .from("questions")
-    .select(ANSWER_KEY_COLUMNS)
-    .is("deleted_at", null);
-  const { data: rows, error } = ids
-    ? await query.in("id", ids)
-    : await query.eq("test_id", input.testId);
+  // Read the key with the multi-correct column; retry once without it on a
+  // deploy that predates the migration (see ANSWER_KEY_COLUMNS_LEGACY).
+  const runKeyQuery = async (columns: string) => {
+    const query = db.from("questions").select(columns).is("deleted_at", null);
+    return ids ? await query.in("id", ids) : await query.eq("test_id", input.testId);
+  };
+  let { data: rows, error } = await runKeyQuery(ANSWER_KEY_COLUMNS);
+  if (error && /correct_option_indices/i.test(String((error as { message?: string })?.message || ""))) {
+    ({ data: rows, error } = await runKeyQuery(ANSWER_KEY_COLUMNS_LEGACY));
+  }
+  // PostgREST's generated types cannot describe a column that only exists after
+  // the multi-correct migration, so the row shape is asserted here (the columns
+  // are consumed by name, exactly like the SQL above).
+  const keyRows = (rows || []) as unknown as Record<string, any>[];
+  const rowsAny = keyRows;
   if (error)
     throw new PaperError(
       503,
       "ANSWER_KEY_UNAVAILABLE",
       "The answer key could not be read. Your answers have not been scored.",
     );
-  if (!rows?.length || (ids && rows.length !== ids.length))
+  if (!rowsAny.length || (ids && rowsAny.length !== ids.length))
     throw new PaperError(
       409,
       "INCOMPLETE_PAPER",
       "Some questions are missing. Ask the author to update the paper; this attempt has not been scored.",
     );
-  const byId = new Map(rows.map((q) => [q.id, q]));
-  const questions = ids ? ids.map((id) => byId.get(id)!) : rows;
+  const byId = new Map(rowsAny.map((q) => [q.id, q]));
+  const questions: any[] = ids ? ids.map((id) => byId.get(id)!) : rowsAny;
   if (custom && new Set(questions.map((q) => q.exam_type)).size !== 1)
     throw new PaperError(
       400,
       "INVALID_PRACTICE",
       "Choose questions from one exam.",
     );
-  if (
-    questions.some((q) =>
-      q.question_type === "numerical"
-        ? typeof q.numerical_answer !== "number" ||
-          !Number.isFinite(q.numerical_answer)
-        : !Number.isInteger(q.correct_option_index) ||
-          q.correct_option_index < 0 ||
-          q.correct_option_index >= (q.options?.length || 0),
-    )
-  ) {
+  if (questions.some((q) => !questionHasScorableAnswerKey(q))) {
     throw new PaperError(
       409,
       "ANSWER_KEY_INCOMPLETE",

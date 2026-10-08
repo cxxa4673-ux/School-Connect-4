@@ -2,6 +2,13 @@ import React, { useState } from 'react';
 import { useApp } from '../../context/AppContext';
 import { usePreparation } from '../../context/PreparationContext';
 import { questionHasKey } from '../../lib/preparation';
+import {
+  evaluateObjectiveAnswer,
+  isMultiCorrectQuestion,
+  normalizeIndices,
+  optionLetters,
+  resolveCorrectIndices,
+} from '../../lib/multiCorrect';
 import { isDatedNeetPaperLabel } from '../../lib/neetPyqQuestionFormat';
 import { field, button } from '../preparation/PrepUI';
 // Shared button vocabulary: five colour variants, one geometry (issue 3).
@@ -39,11 +46,15 @@ export const QuestionCard: React.FC<{ q: Question; index: number }> = ({
   const { recordAnswer } = usePreparation();
 
   const [userChoice, setUserChoice] = useState<number | undefined>(undefined);
+  /** multi_correct (WBJEE Category III): every option ticked so far. */
+  const [userChoices, setUserChoices] = useState<number[]>([]);
   const [numericDraft, setNumericDraft] = useState('');
   const [check, setCheck] = useState<
     | {
         isCorrect: boolean;
+        partial?: boolean;
         correctOptionIndex?: number;
+        correctOptionIndices?: number[];
         explanation?: string;
         error?: string;
       }
@@ -57,9 +68,11 @@ export const QuestionCard: React.FC<{ q: Question; index: number }> = ({
   const [loadingAi, setLoadingAi] = useState(false);
   const [aiError, setAiError] = useState('');
 
-  const hasAnswered = userChoice !== undefined;
   const options = Array.isArray(q.options) ? q.options : [];
   const isNumerical = q.questionType === 'numerical';
+  const isMulti = isMultiCorrectQuestion(q);
+  // Multi questions are answered by SET; single/numerical by one value.
+  const hasAnswered = isMulti ? userChoices.length > 0 : userChoice !== undefined;
   const keyKnown = questionHasKey(q);
   // Official-paper explanations must come from the admin-verified upload,
   // never from a generated guess (especially when the safe list hides the key).
@@ -67,29 +80,58 @@ export const QuestionCard: React.FC<{ q: Question; index: number }> = ({
   const effectiveCorrectIdx = keyKnown
     ? q.correctOptionIndex
     : check?.correctOptionIndex;
+  // The full key for a Category III question: local array → local scalar →
+  // the key the server returned with the verdict.
+  const effectiveCorrectSet = isMulti
+    ? (normalizeIndices(q.correctOptionIndices).length
+        ? normalizeIndices(q.correctOptionIndices)
+        : check?.correctOptionIndices?.length
+          ? normalizeIndices(check.correctOptionIndices)
+          : normalizeIndices(effectiveCorrectIdx))
+    : [];
+  const isPartial = check?.partial === true;
+  // Options lock once the answer is graded — but a Category III answer is a SET,
+  // so a multi question must stay tickable until "Check answer" is pressed
+  // (locking on the first tick would make a second correct option untickable).
+  const optionsLocked =
+    checking || (hasAnswered && !check?.error && (!isMulti || check !== undefined));
   const isCorrect = check && !check.error ? check.isCorrect : null;
   const explanation = (!keyKnown ? check?.explanation : undefined) ?? q.explanation;
   const bookmarked = isBookmarked(q.id);
 
-  const runServerCheck = async (question: Question, selectedOption?: number) => {
+  const runServerCheck = async (
+    question: Question,
+    selectedOption?: number | number[],
+  ) => {
     setChecking(true);
+    // A Category III answer arrives as a SET (from the toggles); single answers
+    // as one number. Normalising once here keeps every branch below identical.
+    const multi = isMultiCorrectQuestion(question);
+    const selectedSet = multi
+      ? normalizeIndices(selectedOption)
+      : selectedOption === undefined
+        ? []
+        : normalizeIndices(selectedOption);
+    const selectedScalar = multi ? undefined : selectedSet[0];
     try {
       // The question may already carry its key on-device (local/demo mode);
       // the server is only the source of truth when this client does not have
-      // it. Prefer the local key — it can never 401. Without a selectedOption
-      // this is just a key reveal (no verdict yet), same as the server path.
+      // it. Prefer the local key — it can never 401. Without a selection this
+      // is just a key reveal (no verdict yet), same as the server path.
       if (questionHasKey(question)) {
-        const hasChoice = selectedOption !== undefined;
-        const correct = !hasChoice
-          ? false
-          : question.questionType === 'numerical'
-            ? Math.abs(selectedOption - (question.numericalAnswer ?? 0)) <=
-              (question.numericalTolerance || 0)
-            : selectedOption === question.correctOptionIndex;
-        if (hasChoice) recordAnswer(question, selectedOption!, correct);
+        const hasChoice = selectedSet.length > 0;
+        const local = hasChoice
+          ? evaluateObjectiveAnswer(question, multi
+            ? { selectedOptions: selectedSet }
+            : { numericalAnswer: selectedScalar, selectedOption: selectedScalar }, { full: 1, negative: 0 })
+          : undefined;
+        const correct = local?.outcome === 'correct';
+        if (hasChoice) recordAnswer(question, multi ? selectedSet : selectedScalar!, correct);
         setCheck({
           isCorrect: correct,
+          partial: local?.outcome === 'partial',
           correctOptionIndex: question.correctOptionIndex,
+          correctOptionIndices: multi ? resolveCorrectIndices(question) : undefined,
           explanation: question.explanation,
         });
         setChecking(false);
@@ -109,22 +151,28 @@ export const QuestionCard: React.FC<{ q: Question; index: number }> = ({
           body: JSON.stringify({
             questionId: question.id,
             ...(question.questionType === 'numerical'
-              ? { numericalAnswer: selectedOption }
-              : { selectedOption }),
+              ? { numericalAnswer: selectedScalar }
+              : multi
+                ? { selectedOptions: selectedSet }
+                : { selectedOption: selectedScalar }),
           }),
         },
         { profile: currentUser as unknown as Record<string, unknown> },
       );
       const data = await res.json().catch(() => null);
       if (data?.ok) {
-        if (selectedOption !== undefined)
-          recordAnswer(question, selectedOption, data.isCorrect === true);
+        if (selectedSet.length)
+          recordAnswer(question, multi ? selectedSet : selectedScalar!, data.isCorrect === true);
         setCheck({
           isCorrect: data.isCorrect === true,
+          partial: data.partial === true,
           correctOptionIndex:
             typeof data.correctOptionIndex === 'number'
               ? data.correctOptionIndex
               : undefined,
+          correctOptionIndices: Array.isArray(data.correctOptionIndices)
+            ? normalizeIndices(data.correctOptionIndices)
+            : undefined,
           explanation:
             typeof data.explanation === 'string' ? data.explanation : undefined,
         });
@@ -153,6 +201,15 @@ export const QuestionCard: React.FC<{ q: Question; index: number }> = ({
 
   const handleSelectOption = (answer: number) => {
     if (!Number.isFinite(answer)) return;
+    // Category III: a click TOGGLES a tick (no auto-check — the student has not
+    // finished choosing). "Check answer" sends the whole set.
+    if (isMulti) {
+      if (check && !check.error) return; // verdict already shown for the set
+      setUserChoices((prev) => prev.includes(answer)
+        ? prev.filter((i) => i !== answer)
+        : normalizeIndices([...prev, answer]));
+      return;
+    }
     setUserChoice(answer);
     void runServerCheck(q, answer);
   };
@@ -169,7 +226,8 @@ export const QuestionCard: React.FC<{ q: Question; index: number }> = ({
       !check &&
       !checking
     ) {
-      void runServerCheck(q);
+      // Key reveal only — no selection, so multi and single behave the same.
+      void runServerCheck(q, isMulti ? [] : undefined);
     }
   };
 
@@ -184,7 +242,9 @@ export const QuestionCard: React.FC<{ q: Question; index: number }> = ({
       const res = await explainQuestionAI(
         q.questionText,
         options,
-        q.correctOptionIndex,
+        // A Category III question must not be explained as if only one option
+        // were correct — hand the whole key over.
+        isMulti && effectiveCorrectSet.length ? effectiveCorrectSet : q.correctOptionIndex,
         q.subject,
         q.chapter,
       );
@@ -285,13 +345,17 @@ export const QuestionCard: React.FC<{ q: Question; index: number }> = ({
               'bg-slate-800/70 border-slate-700 text-slate-200 hover:bg-slate-800 hover:border-slate-600';
 
             if (hasAnswered) {
-              if (
-                effectiveCorrectIdx !== undefined &&
-                optIdx === effectiveCorrectIdx
-              ) {
+              const isKeyed = isMulti ? effectiveCorrectSet.includes(optIdx) : optIdx === effectiveCorrectIdx;
+              const isTicked = isMulti ? userChoices.includes(optIdx) : optIdx === userChoice;
+              if (isKeyed && isTicked && isPartial) {
+                // Partially-correct Category III tick: it earned credit, so it
+                // is amber, not green (full) and certainly not red (wrong).
+                optStyle =
+                  'bg-amber-950/60 border-amber-500 text-amber-100 font-bold';
+              } else if (isKeyed) {
                 optStyle =
                   'bg-emerald-950/60 border-emerald-500 text-emerald-200 font-bold';
-              } else if (optIdx === userChoice) {
+              } else if (isTicked) {
                 optStyle =
                   'bg-rose-950/60 border-rose-500 text-rose-200 font-bold';
               } else {
@@ -307,7 +371,7 @@ export const QuestionCard: React.FC<{ q: Question; index: number }> = ({
               <Button variant="ghost"
                 stateful
                 key={optIdx}
-                disabled={checking || (hasAnswered && !check?.error)}
+                disabled={optionsLocked}
                 onClick={() => handleSelectOption(optIdx)}
                 className={`p-3 rounded-lg border text-left text-xs transition flex items-start gap-2.5 ${optStyle}`}
               >
@@ -316,13 +380,11 @@ export const QuestionCard: React.FC<{ q: Question; index: number }> = ({
                 </span>
                 <span className="flex-1 mt-0.5 leading-snug">{opt}</span>
                 {hasAnswered &&
-                  effectiveCorrectIdx !== undefined &&
-                  optIdx === effectiveCorrectIdx && (
-                    <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+                  (isMulti ? effectiveCorrectSet.includes(optIdx) : effectiveCorrectIdx !== undefined && optIdx === effectiveCorrectIdx) && (
+                    <CheckCircle2 className={`w-4 h-4 shrink-0 ${isPartial && (isMulti ? userChoices : [optIdx]).includes(optIdx) ? 'text-amber-400' : 'text-emerald-400'}`} />
                   )}
                 {hasAnswered &&
-                  optIdx === userChoice &&
-                  optIdx !== effectiveCorrectIdx && (
+                  (isMulti ? userChoices.includes(optIdx) && !effectiveCorrectSet.includes(optIdx) : optIdx === userChoice && optIdx !== effectiveCorrectIdx) && (
                     <XCircle className="w-4 h-4 text-rose-400 shrink-0" />
                   )}
               </Button>
@@ -330,6 +392,23 @@ export const QuestionCard: React.FC<{ q: Question; index: number }> = ({
           },
         )}
       </div>
+
+      {/* Category III: choose freely, then check the whole set. */}
+      {isMulti && !isNumerical && options.length > 0 && (
+        <div className="flex flex-wrap items-center gap-2">
+          <Button
+            variant="primary"
+            onClick={() => void runServerCheck(q, userChoices)}
+            disabled={checking || !userChoices.length || (check !== undefined && !check.error)}
+          >
+            {checking && !check ? 'Checking…' : 'Check answer'}
+          </Button>
+          <span className="text-[11px] text-slate-400">
+            Ek ya zyada option tick karein — {userChoices.length ? `chune gaye: ${optionLetters(userChoices)}` : 'abhi kuch nahi chuna'}.
+            WBJEE Category III: poore sahi set par full marks, adhoore par partial, galat option par 0 (negative nahi).
+          </span>
+        </div>
+      )}
 
       {/* Answer Status & Explanation Action Buttons */}
       <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-800/80">
@@ -343,7 +422,7 @@ export const QuestionCard: React.FC<{ q: Question; index: number }> = ({
               ) : check?.error ? (
                 <span className="text-amber-300 flex items-center gap-1">
                   <XCircle className="w-4 h-4" /> {check.error}{' '}
-                  <Button variant="ghost" onClick={() => void runServerCheck(q, userChoice)}>
+                  <Button variant="ghost" onClick={() => void runServerCheck(q, isMulti ? userChoices : userChoice)}>
                     Retry answer check
                   </Button>
                 </span>
@@ -355,9 +434,13 @@ export const QuestionCard: React.FC<{ q: Question; index: number }> = ({
                 <span className="text-emerald-400 flex items-center gap-1">
                   <CheckCircle2 className="w-4 h-4" /> Correct (+4 Marks)
                 </span>
+              ) : isPartial ? (
+                <span className="text-amber-300 flex items-center gap-1">
+                  <CheckCircle2 className="w-4 h-4" /> Partially correct (WBJEE Cat III — partial marks, no negative)
+                </span>
               ) : (
                 <span className="text-rose-400 flex items-center gap-1">
-                  <XCircle className="w-4 h-4" /> Incorrect (-1 Mark)
+                  <XCircle className="w-4 h-4" /> Incorrect {isMulti ? '(0 marks — no negative in Category III)' : '(-1 Mark)'}
                 </span>
               )}
             </div>
@@ -406,7 +489,11 @@ export const QuestionCard: React.FC<{ q: Question; index: number }> = ({
               <BookOpen className="w-3.5 h-3.5 text-blue-400" />
               Detailed Answer & Solution:
             </span>
-            {effectiveCorrectIdx !== undefined ? (
+            {isMulti && effectiveCorrectSet.length ? (
+              <span className="text-emerald-400 font-bold font-mono">
+                Correct: {optionLetters(effectiveCorrectSet)} ({effectiveCorrectSet.map((i) => q.options[i]).filter(Boolean).join(' / ')})
+              </span>
+            ) : effectiveCorrectIdx !== undefined ? (
               <span className="text-emerald-400 font-bold font-mono">
                 Correct: Option {String.fromCharCode(65 + effectiveCorrectIdx)}{' '}
                 ({q.options[effectiveCorrectIdx]})
