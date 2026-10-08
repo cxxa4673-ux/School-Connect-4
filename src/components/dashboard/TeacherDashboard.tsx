@@ -92,6 +92,7 @@ import {
 } from 'lucide-react';
 import { avatarSrc } from '../../lib/avatar';
 import { QuestionBankManager } from '../admin/QuestionBankManager';
+import { RichText } from '../../utils/mathRenderer';
 // Shared button vocabulary: five colour variants, one geometry (issue 3).
 import { Button } from '../ui/Button';
 import { Chip } from '../ui/Chip';
@@ -2179,6 +2180,9 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                   placeholder="Enter complete question statement..."
                   className={FIELD}
                 />
+                <p className="mt-1 text-[11px] text-slate-500">
+                  Repo image: <code className="text-slate-300">![diagram](/question-assets/folder/file.png)</code>. GitHub par file ko <code>public/question-assets/</code> mein rakhein; yahi syntax options aur solution mein bhi chalega.
+                </p>
               </div>
 
               <div>
@@ -2367,7 +2371,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                             }
                           />
                           <span className="font-mono">{String.fromCharCode(65 + idx)}</span>
-                          {opt.trim() ? <span className="max-w-[12rem] truncate">{opt}</span> : null}
+                          {opt.trim() ? <div className="max-w-[12rem] max-h-10 overflow-hidden"><RichText text={opt} /></div> : null}
                         </label>
                       ))}
                     </div>
@@ -2431,6 +2435,28 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                 />
               </div>
 
+              {(newQuestionText.trim() || explanation.trim() || (newQuestionType !== 'numerical' && [opt1, opt2, opt3, opt4].some((opt) => opt.trim()))) && (
+                <div className="rounded-xl border border-dashed border-purple-500/40 bg-slate-950 p-3 space-y-2">
+                  <p className="text-[10px] font-bold uppercase tracking-wide text-purple-300">Preview — student ko aise dikhega</p>
+                  {newQuestionText.trim() && <div className="text-sm text-slate-100"><RichText text={newQuestionText} /></div>}
+                  {newQuestionType !== 'numerical' && (
+                    <div className="grid sm:grid-cols-2 gap-1.5 text-xs">
+                      {[opt1, opt2, opt3, opt4].map((opt, idx) => opt.trim() ? (
+                        <div key={idx} className="rounded-lg px-2 py-1 border border-slate-800 bg-slate-900 text-slate-300">
+                          <span className="font-bold mr-1">{String.fromCharCode(65 + idx)}.</span>
+                          <RichText text={opt} />
+                        </div>
+                      ) : null)}
+                    </div>
+                  )}
+                  {explanation.trim() && (
+                    <div className="border-t border-slate-800 pt-2 text-xs text-slate-300">
+                      <RichText text={explanation} />
+                    </div>
+                  )}
+                </div>
+              )}
+
               {/* ✨ Animation: spring submit button (hover 1.05 / tap 0.95) */}
               <Button variant="primary" type="submit">
                 Publish to Question Bank
@@ -2493,9 +2519,9 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                             {q.subject} · {q.chapter || 'No chapter'} ·{' '}
                             {q.difficulty}
                           </p>
-                          <p className="text-xs text-slate-400 mt-0.5 line-clamp-2">
-                            {q.questionText}
-                          </p>
+                          <div className="text-xs text-slate-400 mt-0.5 line-clamp-2 max-h-20 overflow-hidden">
+                            <RichText text={q.questionText} />
+                          </div>
                           <p className="text-xs text-slate-500 mt-1">
                             {q.examType}
                             {q.year ? ` ${q.year}` : ''} · used in {usedInTests}{' '}
@@ -2554,6 +2580,9 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                               rows={3}
                               className={FIELD}
                             />
+                            <span className="mt-1 block text-[11px] text-slate-500">
+                              Image: <code className="text-slate-300">![diagram](/question-assets/folder/file.png)</code> — file repo ke <code>public/question-assets/</code> mein pehle add/deploy karein.
+                            </span>
                           </label>
 
                           <div className="grid grid-cols-2 gap-3 [&>*]:min-w-0">
@@ -2678,6 +2707,22 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                               className={FIELD}
                             />
                           </label>
+
+                          <div className="rounded-xl border border-dashed border-purple-500/40 bg-slate-950 p-3 space-y-2">
+                            <p className="text-[10px] font-bold uppercase tracking-wide text-purple-300">Student preview</p>
+                            <div className="text-sm text-slate-100"><RichText text={editQ.questionText} /></div>
+                            <div className="grid sm:grid-cols-2 gap-1.5 text-xs">
+                              {editQ.options.map((option, optionIndex) => option.trim() ? (
+                                <div key={optionIndex} className={`rounded-lg px-2 py-1 border ${editQ.correctOptionIndex === optionIndex ? 'border-emerald-500/50 bg-emerald-500/10 text-emerald-200' : 'border-slate-800 bg-slate-900 text-slate-300'}`}>
+                                  <span className="font-bold mr-1">{String.fromCharCode(65 + optionIndex)}.</span>
+                                  <RichText text={option} />
+                                </div>
+                              ) : null)}
+                            </div>
+                            {editQ.explanation.trim() && (
+                              <div className="border-t border-slate-800 pt-2 text-xs text-slate-300"><RichText text={editQ.explanation} /></div>
+                            )}
+                          </div>
                         </div>
                       )}
                     </div>
@@ -3023,9 +3068,9 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                         <span className="text-xs text-slate-300 font-semibold">
                           {q.subject} · {q.chapter}
                         </span>
-                        <span className="block text-xs text-slate-400 mt-0.5 line-clamp-2">
-                          {q.questionText}
-                        </span>
+                        <div className="text-xs text-slate-400 mt-0.5 line-clamp-2 max-h-20 overflow-hidden">
+                          <RichText text={q.questionText} />
+                        </div>
                       </span>
                     </label>
                   ))}

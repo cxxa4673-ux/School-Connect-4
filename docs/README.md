@@ -47,6 +47,12 @@ When a report and the code disagree, the code wins.
 | [CHAT_SCHEMA_CHECK_HOWTO.md](CHAT_SCHEMA_CHECK_HOWTO.md) | Step-by-step chat schema + Realtime check (`npm run check:chat`) |
 | [CHAT_FIX_2026-09-10.md](CHAT_FIX_2026-09-10.md) / [CHAT_DELIVERY_2026-09-11.md](CHAT_DELIVERY_2026-09-11.md) | Why chat silently failed, and the delivery fixes |
 
+## Content authoring & assets
+
+| Doc | What it covers |
+| --- | --- |
+| [QUESTION_IMAGES.md](QUESTION_IMAGES.md) | Add and reference repo-hosted question images, where they render, and the future upload/storage pattern if teachers need in-app uploads |
+
 ## AI
 
 | Doc | What it covers |

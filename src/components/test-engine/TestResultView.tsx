@@ -578,9 +578,9 @@ export const TestResultView: React.FC = () => {
                 </div>
 
                 {/* Statement */}
-                <p className="text-xs sm:text-sm text-slate-100 font-medium leading-relaxed select-text">
+                <div className="text-xs sm:text-sm text-slate-100 font-medium leading-relaxed select-text">
                   <RichText text={q.questionText} />
-                </p>
+                </div>
 
                 {/* Options */}
                 {!isNumerical && options.length === 0 && (
@@ -608,11 +608,11 @@ export const TestResultView: React.FC = () => {
                     else if (wrongTick) badge = 'bg-rose-950/60 border-rose-500 text-rose-200 font-bold';
 
                     return (
-                      <div key={optIdx} className={`p-2.5 rounded-lg border flex items-center gap-2 ${badge}`}>
+                      <div key={optIdx} className={`p-2.5 rounded-lg border flex items-start gap-2 ${badge}`}>
                         <span className="w-5 h-5 rounded-full border border-slate-600 flex items-center justify-center font-mono text-[10px] font-bold">
                           {String.fromCharCode(65 + optIdx)}
                         </span>
-                        <span className="flex-1"><RichText text={opt} /></span>
+                        <div className="flex-1 min-w-0"><RichText text={opt} /></div>
                         {isRight && <CheckCircle2 className={`w-3.5 h-3.5 shrink-0 ${isPartial && isChosen ? 'text-amber-400' : 'text-emerald-400'}`} />}
                         {isRight && !isChosen && multi && <span className="text-[10px] text-emerald-300 shrink-0">missed</span>}
                         {wrongTick && <XCircle className="w-3.5 h-3.5 text-rose-400 shrink-0" />}

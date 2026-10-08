@@ -263,7 +263,7 @@ export const RapidDrill: React.FC<RapidDrillProps> = ({ onOpenDeck, focusKnowled
                   disabled={showResult}
                   onClick={() => (currentIsMulti ? toggleOption(i) : answer(i))}
                   className={`w-full p-3 rounded-xl border text-xs sm:text-sm text-left transition flex items-start justify-between gap-3 ${cls}`} stateful>
-                  <span className="flex gap-2 min-w-0"><span className="font-mono text-slate-500">({String.fromCharCode(97 + i)})</span><span className="min-w-0"><RichText text={opt} /></span></span>
+                  <div className="flex gap-2 min-w-0"><span className="font-mono text-slate-500 shrink-0">({String.fromCharCode(97 + i)})</span><div className="min-w-0 flex-1"><RichText text={opt} /></div></div>
                   {currentIsMulti && !showResult && (isPicked
                     ? <CheckCircle2 className="w-4 h-4 text-cyan-400 shrink-0 mt-0.5" />
                     : <span className="w-4 h-4 rounded border border-slate-600 shrink-0 mt-0.5" />)}
@@ -360,7 +360,7 @@ export const RapidDrill: React.FC<RapidDrillProps> = ({ onOpenDeck, focusKnowled
                     {correct ? <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" /> : <XCircle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />}
                     <div className="min-w-0 flex-1">
                       <div className="text-slate-200 line-clamp-2"><span className="font-mono text-slate-500 mr-1">Q{i + 1}.</span><RichText text={q.questionText} /></div>
-                      <div className="text-[11px] text-slate-400 mt-1">Answer: {answerLabel(q)} · {q.subject} · {q.chapter}</div>
+                      <div className="text-[11px] text-slate-400 mt-1">Answer: <RichText text={answerLabel(q)} /> · {q.subject} · {q.chapter}</div>
                       <div className="flex flex-wrap gap-x-3 gap-y-1 mt-1.5 text-[11px]">
                         {k && <Button variant="ghost" type="button" onClick={() => onOpenDeck(k.id)} className="text-cyan-300 hover:underline">Chapter flashcards</Button>}
                         <Button variant="ghost" type="button" onClick={() => { requestPyqOpen({ subject: q.subject, chapter: q.chapter }); setCurrentView('pyq'); }} className="text-cyan-300 hover:underline">More PYQs from {q.chapter}</Button>
