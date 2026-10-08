@@ -223,9 +223,24 @@ function yearDelivered(year) {
   } catch (e) { return false; }
 }
 
+let hbTimer = null;
+function startHeartbeat() {
+  stopHeartbeat();
+  hbTimer = setInterval(() => {
+    fetch("/heartbeat", {
+      method: "POST",
+      headers: { "X-Token": TOKEN, "Content-Type": "application/json" },
+      body: JSON.stringify({ done, failed, total, year: $("year-label").textContent,
+                             online: navigator.onLine, ts: Date.now() })
+    }).catch(() => {});
+  }, 15000);
+}
+function stopHeartbeat() { if (hbTimer) { clearInterval(hbTimer); hbTimer = null; } }
+
 async function start() {
   if (running) { stopFlag = true; return; }
   running = true; stopFlag = false;
+  startHeartbeat();
   $("go").disabled = true; $("go").textContent = "⏳ Chal raha hai…";
   $("go").classList.remove("danger");
   $("status").textContent = "Download shuru! Tab khula rakho…";
@@ -250,7 +265,7 @@ async function start() {
     if (stopFlag) {
       $("status").textContent = "⏸️ Rok diya gaya. Resume ke liye button dabao.";
       $("go").disabled = false; $("go").textContent = "🔁 Dobara Shuru (Resume)";
-      running = false; return;
+      stopHeartbeat(); running = false; return;
     }
     if (claimedByOther.length) {
       log(`⏳ ${claimedByOther.length} saal dusre tab me the — unka wait…`, "dim");
@@ -276,8 +291,10 @@ async function start() {
       $("status").textContent = "⚠️ Baaki saal: " + left.join(", ") + " — thodi der baad page reload karo (resume hoga).";
       $("go").disabled = false; $("go").textContent = "🔁 Dobara Shuru (Resume)";
     }
+    stopHeartbeat();
     running = false;
   } catch (e) {
+    stopHeartbeat();
     log("FATAL: " + e.message, "err");
     $("status").textContent = "⚠️ Kuch gadbad: " + e.message + " — Start dobara dabao (resume hoga).";
     $("go").disabled = false; $("go").textContent = "🔁 Dobara Shuru (Resume)";

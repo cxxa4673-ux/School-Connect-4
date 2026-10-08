@@ -109,6 +109,22 @@ class Handler(BaseHTTPRequestHandler):
             self.log(404)
 
     def do_POST(self):
+        p = urlparse(self.path).path
+        if p == "/heartbeat":
+            if self.headers.get("X-Token") != TOKEN:
+                self._send(403, {"ok": False})
+                self.log(403)
+                return
+            length = int(self.headers.get("Content-Length") or 0)
+            try:
+                import json as _json
+                body = _json.loads(self.rfile.read(length) or b"{}")
+                print(f"[HB] {body}", flush=True)
+                self._send(200, {"ok": True})
+                self.log(200, "hb")
+            except Exception as e:  # noqa: BLE001
+                self._send(400, {"ok": False, "error": str(e)})
+            return
         if not self.path.startswith("/upload"):
             self._send(404, {"ok": False})
             self.log(404)
