@@ -18,6 +18,17 @@
  * - "My Uploads" filter se sirf aapke uploads dekhein
  * - The explainer is one line with a "kyun?" toggle, not a permanent wall of
  *   text — the list is what the screen is for.
+ *
+ * FIX for "Question manager me 3 exam hain, filter me 2 kyun?" — the Exam
+ * dropdown now carries the exams the platform SHIPS banks for (installed or
+ * not), so it lists the same exams as the "Question banks" panel sitting right
+ * above it; a not-yet-installed exam answers with an install pointer instead of
+ * a silent empty bank.
+ *
+ * FIX for "har ek question ek-ek karke delete karna padega" — Purge now applies
+ * the LIVE filters (exam/subject/chapter/topic/year/difficulty/paper/search) and
+ * says exactly what it will delete, so one chapter can go in one confirmed
+ * click while the row-level withdraw button stays for single questions.
  */
 import React from 'react';
 import { Upload, Plus, RefreshCw, Trash2, Pencil, FileUp, CheckCircle2, AlertCircle, Info, Trash } from 'lucide-react';
@@ -31,6 +42,7 @@ import { useQuestionFilters } from './questionFilters';
 import { Pager } from '../ui/Pager';
 import { usePagedList } from '../../lib/usePagedList';
 import { datedNeetPyqError } from '../../lib/neetPyqQuestionFormat';
+import { QUESTION_BANK_CHANGED_EVENT } from '../../services/questionBankService';
 import {
   QUESTION_DIFFICULTIES,
   mergeExamChoices,
@@ -245,15 +257,75 @@ export const AdminQuestionBankPanel: React.FC = () => {
     reloadFacets();
   }, [load, reloadFacets]);
 
+  /**
+   * The "Question banks" installer sits on this same screen. Installing a bank
+   * changes what the Exam filter can find (a shipped exam sitting at 0 gains
+   * thousands of rows), so re-read both the list and the taxonomy the moment an
+   * install finishes — the admin should not have to guess that a manual refresh
+   * is what makes the new questions appear.
+   */
+  React.useEffect(() => {
+    const onBankChanged = () => refresh();
+    window.addEventListener(QUESTION_BANK_CHANGED_EVENT, onBankChanged);
+    return () => window.removeEventListener(QUESTION_BANK_CHANGED_EVENT, onBankChanged);
+  }, [refresh]);
+
   const purgePhrase = purgeScope === 'all' ? 'PURGE ALL' : 'PURGE';
   const purgeArmed = purgeTyped.trim().toUpperCase() === purgePhrase;
 
+  /**
+   * Purge targets the CURRENT FILTER, not the whole table. Same filter object
+   * the list request sends, so "jo list me dikh raha hai wahi delete hoga" is
+   * literally true — one chapter/topic/exam's questions can go in one click
+   * instead of hundreds of withdraw clicks, and the confirm buttons stay (the
+   * typed phrase + scope chips are still the last line of defence).
+   */
+  const purgeFilters = React.useMemo(
+    () => ({ ...apiFilters, paper: filterPaper || undefined }),
+    [apiFilters, filterPaper],
+  );
+  const purgeFilterChips = React.useMemo(() => {
+    const chips: string[] = [];
+    if (f.filters.exam) chips.push(`Exam: ${f.filters.exam}`);
+    if (f.filters.difficulty) chips.push(`Difficulty: ${f.filters.difficulty}`);
+    if (f.filters.subject) chips.push(`Subject: ${f.filters.subject}`);
+    if (f.filters.chapter) chips.push(`Chapter: ${f.filters.chapter}`);
+    if (f.filters.topic) chips.push(`Topic: ${f.filters.topic}`);
+    if (f.filters.year) chips.push(`Year: ${f.filters.year}`);
+    if (filterPaper) chips.push(`Paper: ${filterPaper}`);
+    if (f.debouncedSearch.trim()) chips.push(`Search: "${f.debouncedSearch.trim()}"`);
+    return chips;
+  }, [f.filters, f.debouncedSearch, filterPaper]);
+  /** What the chosen scope would delete right now (both counts are filtered). */
+  const purgeMatched = purgeScope === 'mine' ? myTotal : total;
+  // The filter bar's "My Uploads" scope and a platform-wide purge contradict
+  // each other; the narrower one wins, because the list on screen is the thing
+  // the admin is looking at.
+  const purgeAllLocked = f.onlyMine;
+  React.useEffect(() => {
+    if (purgeAllLocked && purgeScope === 'all') setPurgeScope('mine');
+  }, [purgeAllLocked, purgeScope]);
+
+  // Filters (or the scope) changing under an open purge panel invalidates the
+  // typed confirmation — a phrase typed for 2,499 WBJEE rows must not unlock a
+  // different set.
+  const purgeTargetKey = `${purgeScope}::${listKey}`;
+  const purgeTargetRef = React.useRef(purgeTargetKey);
+  React.useEffect(() => {
+    if (purgeTargetRef.current !== purgeTargetKey) {
+      purgeTargetRef.current = purgeTargetKey;
+      setPurgeTyped('');
+    }
+  }, [purgeTargetKey]);
+
   const closePurge = () => { setPurgeOpen(false); setPurgeTyped(''); setPurgeScope('mine'); };
 
+  const clearPurgeFilters = () => { f.clearAll(); setFilterPaper(''); };
+
   const handlePurge = async () => {
-    if (!purgeArmed) return;
+    if (!purgeArmed || purgeMatched === 0) return;
     setPurging(true);
-    const res = await purgeQuestionBank({ scope: purgeScope, confirm: purgePhrase }, me);
+    const res = await purgeQuestionBank({ scope: purgeScope, confirm: purgePhrase, filters: purgeFilters }, me);
     setPurging(false);
     if (res.ok) {
       closePurge();
@@ -384,6 +456,11 @@ export const AdminQuestionBankPanel: React.FC = () => {
   };
 
   const visible = questions;
+  // An exam the platform SHIPS a bank for, but that nobody has installed yet:
+  // the filtered list is legitimately empty, and the empty state must say so
+  // (with the fix) instead of looking like a broken filter.
+  const examBankMissing = Boolean(f.filters.exam)
+    && f.options.exam.find((o) => o.value === f.filters.exam)?.count === 0;
   // Defaults PLUS whatever the bank actually holds: a CSV can introduce an
   // exam the hardcoded list never had, and that exam then had to be
   // unselectable in every form on this screen.
@@ -455,37 +532,75 @@ export const AdminQuestionBankPanel: React.FC = () => {
         </div>
       )}
 
-      {/* PURGE — hard delete, so the scope is explicit and the phrase must be
-          typed. Defaults to "only mine": the bank is shared, and the old
-          one-click confirm() wiped every other admin's uploads too. */}
+      {/* PURGE — hard delete, so the TARGET is spelled out (scope + the filters
+          the delete carries) and the phrase must be typed. Defaults to "only
+          mine": the bank is shared, and the old one-click confirm() wiped every
+          other admin's uploads too. */}
       {purgeOpen && (
         <div className="rounded-2xl bg-rose-950/40 border border-rose-500/40 p-4 space-y-3">
           <div className="flex items-start gap-2">
             <AlertCircle className="w-4 h-4 text-rose-300 flex-shrink-0 mt-0.5" />
             <div>
               <h4 className="font-bold text-rose-100 text-sm">Questions permanently delete karein</h4>
-              <p className="text-[11px] text-rose-200/70 mt-0.5">Ye hard delete hai — undo nahi hota, backup nahi banta.</p>
+              <p className="text-[11px] text-rose-200/70 mt-0.5">
+                Ye hard delete hai — undo nahi hota, backup nahi banta. Neeche wale filters hi delete honge,
+                poora bank nahi (filters hata denge to poora bank target ho jayega).
+              </p>
             </div>
           </div>
+
+          <div className="rounded-xl bg-slate-950/60 border border-rose-500/20 p-2.5 space-y-1.5" data-testid="purge-target">
+            <p className="text-[11px] text-rose-100/90">
+              {purgeFilterChips.length > 0 ? (
+                <>Target: <b>{purgeScope === 'mine' ? 'aapke uploads' : 'poora bank'}</b> — in filters ke matches:</>
+              ) : (
+                <>Koi filter nahi — target: <b>{purgeScope === 'mine' ? 'aapke saare uploads' : 'poora bank'}</b>.</>
+              )}
+            </p>
+            {purgeFilterChips.length > 0 && (
+              <div className="flex items-center gap-1.5 flex-wrap">
+                {purgeFilterChips.map((chip) => (
+                  <span key={chip} className="px-1.5 py-0.5 rounded bg-rose-500/15 border border-rose-500/30 text-[10px] text-rose-100">{chip}</span>
+                ))}
+                <Button variant="ghost" onClick={clearPurgeFilters} className="text-[10px] text-rose-200 underline underline-offset-2">
+                  Filters hatao
+                </Button>
+              </div>
+            )}
+          </div>
+
           <div className="flex items-center gap-1.5 flex-wrap">
             {([
               { id: 'mine', label: `Sirf mere uploads (${myTotal})` },
-              { id: 'all', label: `Poora bank (${total})` },
+              // With filters on, "(total)" is the FILTERED total — calling that
+              // "Poora bank" would promise a bigger delete than it does.
+              { id: 'all', label: purgeFilterChips.length > 0 ? `Filters ke matches, sabhi admins (${total})` : `Poora bank (${total})` },
             ] as const).map((opt) => (
               <Chip
                 key={opt.id}
                 selected={purgeScope === opt.id}
-                onClick={() => { setPurgeScope(opt.id); setPurgeTyped(''); }}
+                disabled={opt.id === 'all' && purgeAllLocked}
+                title={opt.id === 'all' && purgeAllLocked
+                  ? 'Filter bar "My Uploads" pe hai — pehle wahan All chunein ya filters hataayein.'
+                  : undefined}
+                onClick={() => { if (opt.id === 'all' && purgeAllLocked) return; setPurgeScope(opt.id); setPurgeTyped(''); }}
               >
                 {opt.label}
               </Chip>
             ))}
             <span className="text-[11px] text-rose-200/70">
-              {purgeScope === 'mine'
-                ? 'Dusre admins ka data safe rahega.'
-                : 'Dusre admins ke uploads bhi delete ho jayenge.'}
+              {purgeAllLocked
+                ? 'Filter bar "My Uploads" pe hai — sirf aapke uploads delete ho sakte hain.'
+                : purgeScope === 'mine'
+                  ? 'Dusre admins ka data safe rahega.'
+                  : 'Dusre admins ke uploads bhi delete ho jayenge.'}
             </span>
           </div>
+          <p className="text-[11px] text-rose-200/80">
+            {purgeMatched === 0
+              ? 'Is target me abhi koi question nahi hai — delete karne ke liye kuch nahi.'
+              : <>Is target me <b className="text-rose-100">{purgeMatched}</b> questions hain — sabhi permanently delete honge.</>}
+          </p>
           <div className="flex items-center gap-2 flex-wrap">
             <label className="text-[11px] text-rose-200/80">
               Confirm karne ke liye <b className="text-rose-100">{purgePhrase}</b> type karein:
@@ -497,7 +612,7 @@ export const AdminQuestionBankPanel: React.FC = () => {
               aria-label={`Type ${purgePhrase} to confirm`}
               className="px-3 py-1.5 rounded-lg bg-slate-900 border border-rose-500/40 text-rose-100 text-xs font-mono w-40 focus:outline-none focus:border-rose-400"
             />
-            <Button variant="danger" size="sm" onClick={handlePurge} disabled={!purgeArmed || purging}>
+            <Button variant="danger" size="sm" onClick={handlePurge} disabled={!purgeArmed || purging || purgeMatched === 0}>
               {purging ? 'Delete ho raha…' : 'Delete karein'}
             </Button>
             <Button variant="secondary" size="sm" onClick={closePurge}>Cancel</Button>
@@ -643,11 +758,17 @@ export const AdminQuestionBankPanel: React.FC = () => {
         <div className="rounded-2xl bg-slate-900 border border-slate-800 p-8 text-center">
           <p className="text-slate-200 font-semibold text-sm">Is filter mein abhi questions nahi hain.</p>
           <p className="text-xs text-slate-500 mt-1">
-            {f.activeCount > 0
-              ? 'Filters thode dheele karein ya Clear dabayein — dropdown me sirf wahi values aati hain jo bank me hain.'
-              : f.onlyMine
-                ? 'Ye normal hai — aap naye admin hain. "All" pe jayein to platform ka total data dikhega, ya Bulk Import se shuruaat karein.'
-                : 'Bulk Import se shuruaat karein — ek baar me 50-100 questions aa sakte hain.'}
+            {examBankMissing
+              ? <>
+                  <b className="text-slate-300">{f.filters.exam}</b> ka bank platform ke saath ship hota hai, lekin abhi install nahi hua —
+                  isliye yahan 0 dikh raha hai. Upar <b className="text-slate-300">"Question banks"</b> panel me us exam ko install karein
+                  (ek click), ya Bulk Import se questions add karein.
+                </>
+              : f.activeCount > 0
+                ? 'Filters thode dheele karein ya Clear dabayein — dropdown me sirf wahi values aati hain jo bank me hain.'
+                : f.onlyMine
+                  ? 'Ye normal hai — aap naye admin hain. "All" pe jayein to platform ka total data dikhega, ya Bulk Import se shuruaat karein.'
+                  : 'Bulk Import se shuruaat karein — ek baar me 50-100 questions aa sakte hain.'}
           </p>
         </div>
       ) : (

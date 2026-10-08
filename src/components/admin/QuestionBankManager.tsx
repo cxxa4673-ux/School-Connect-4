@@ -5,6 +5,7 @@ import { getStorageMode } from '../../lib/config';
 import {
   listQuestionBanks,
   installQuestionBank,
+  QUESTION_BANK_CHANGED_EVENT,
   type QuestionBankSummary,
 } from '../../services/questionBankService';
 import { Button } from '../ui/Button';
@@ -22,6 +23,15 @@ import { Chip } from '../ui/Chip';
  * Local/demo mode: the server returns the papers and they are stored on this
  * device through AppContext.importQuestionBank.
  */
+/**
+ * Tell the rest of the screen that the bank changed — the 📚 Question Bank
+ * panel re-reads its taxonomy, so an exam that was sitting at "(0 — install
+ * nahi hua)" gets its questions the moment the install finishes.
+ */
+const announceBankChange = () => {
+  if (typeof window !== 'undefined') window.dispatchEvent(new Event(QUESTION_BANK_CHANGED_EVENT));
+};
+
 export const QuestionBankManager: React.FC = () => {
   const { importQuestionBank, refreshSyncErrors, currentUser, platformAdmin = false } = useApp();
   const isStaff =
@@ -78,6 +88,7 @@ export const QuestionBankManager: React.FC = () => {
     if (result.mode === 'local') {
       importQuestionBank({ tests: result.tests || [], questions: result.questions || [] });
       setMsg({ ok: true, text: `${result.message} Open the Test Series or PYQ Explorer to use them.` });
+      announceBankChange();
       return;
     }
     // The rows are in the database; pull them into this session and update the
@@ -91,6 +102,7 @@ export const QuestionBankManager: React.FC = () => {
       )
     );
     setMsg({ ok: true, text: `${result.message} Every student now sees these papers in the Test Series and PYQ Explorer.` });
+    announceBankChange();
   };
 
   const localMode = getStorageMode() !== 'supabase';
@@ -143,6 +155,7 @@ export const QuestionBankManager: React.FC = () => {
       }
     }
     if (!localMode) refreshSyncErrors();
+    if (done > 0) announceBankChange();
     setInstallingAll(false);
     setMsg({
       ok: failed === 0,

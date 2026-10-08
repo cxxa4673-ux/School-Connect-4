@@ -13,6 +13,15 @@ import type { Question, Test } from '../types';
 import { authorizedFetch, authFailureMessage, explainAuthFailure } from './serverAuth';
 import { getStorageMode } from '../lib/config';
 
+/**
+ * Fired on `window` after a bank lands (install/reinstall). The 📚 Question
+ * Bank panel and the installer panel sit on the SAME screen: the exam filter
+ * offers a shipped-but-not-installed exam with a 0 count, and installing that
+ * bank must move that number without the admin having to guess that the panel
+ * needs a manual Refresh.
+ */
+export const QUESTION_BANK_CHANGED_EVENT = 'school-connect:question-bank-changed';
+
 export interface QuestionBankSummary {
   id: string;
   title: string;

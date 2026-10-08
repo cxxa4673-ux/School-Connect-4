@@ -33,13 +33,106 @@ const sanitizeString = (input: unknown, maxLength = 2000): string => {
   return String(input).slice(0, maxLength);
 };
 
+/**
+ * The bank's ONE filter contract.
+ *
+ * The listing route and the purge route both read their filters through
+ * `readQuestionBankFilters` and apply them with `applyQuestionBankFilters`, so
+ * "delete exactly what I filtered" can never drift from "show exactly what I
+ * filtered" — the two used to be written twice, and the purge route simply had
+ * no filters at all (the only way to delete one chapter's questions was to
+ * click the row-by-row withdraw button a few hundred times).
+ */
+export interface QuestionBankFilters {
+  exam: string;
+  subject: string;
+  chapter: string;
+  topic: string;
+  difficulty: string;
+  year: number;
+  paper: string;
+  search: string;
+  authorId: string;
+}
+
+export function readQuestionBankFilters(source: unknown): QuestionBankFilters {
+  const q = (source || {}) as Record<string, unknown>;
+  return {
+    exam: sanitizeString(q.exam, 60).trim(),
+    subject: sanitizeString(q.subject, 60).trim(),
+    chapter: sanitizeString(q.chapter, 120).trim(),
+    topic: sanitizeString(q.topic, 120).trim(),
+    difficulty: sanitizeString(q.difficulty, 20).trim(),
+    year: Number(q.year) || 0,
+    paper: sanitizeString(q.paper, 120).trim(),
+    search: sanitizeString(q.search, 120).trim(),
+    authorId: sanitizeString(q.authorId, 120).trim(),
+  };
+}
+
+/** True when the caller actually narrowed the bank (scope-only purge excluded). */
+export const hasQuestionBankFilters = (f: QuestionBankFilters): boolean =>
+  Boolean(f.exam || f.subject || f.chapter || f.topic || f.difficulty || f.year || f.paper || f.search || f.authorId);
+
+export function applyQuestionBankFilters<T>(query: T, filters: QuestionBankFilters): T {
+  let q: any = query;
+  if (filters.exam) q = q.eq('exam_type', filters.exam);
+  if (filters.subject) q = q.eq('subject', filters.subject);
+  if (filters.chapter) q = q.ilike('chapter', `%${filters.chapter}%`);
+  if (filters.topic) q = q.ilike('topic', `%${filters.topic}%`);
+  if (filters.difficulty) q = q.eq('difficulty', filters.difficulty);
+  if (filters.year) q = q.eq('year', filters.year);
+  if (filters.paper) q = q.eq('shift_or_set', filters.paper);
+  if (filters.authorId) q = q.eq('author_id', filters.authorId);
+  // Search is deliberately applied server-side so it covers the full bank, not
+  // only the current page. Keep the filter value free of PostgREST expression
+  // delimiters before using the OR expression.
+  if (filters.search) {
+    const term = filters.search.replace(/[%,()]/g, ' ').trim();
+    if (term) q = q.or(`question_text.ilike.%${term}%,chapter.ilike.%${term}%,topic.ilike.%${term}%,subject.ilike.%${term}%`);
+  }
+  return q as T;
+}
+
+/** Human-readable summary for toasts/messages — never used to build a query. */
+export const describeQuestionBankFilters = (filters: QuestionBankFilters): string => {
+  const parts: string[] = [];
+  if (filters.exam) parts.push(`exam=${filters.exam}`);
+  if (filters.difficulty) parts.push(`difficulty=${filters.difficulty}`);
+  if (filters.subject) parts.push(`subject=${filters.subject}`);
+  if (filters.chapter) parts.push(`chapter=${filters.chapter}`);
+  if (filters.topic) parts.push(`topic=${filters.topic}`);
+  if (filters.year) parts.push(`year=${filters.year}`);
+  if (filters.paper) parts.push(`paper=${filters.paper}`);
+  if (filters.search) parts.push(`search="${filters.search}"`);
+  return parts.join(', ');
+};
+
 export function registerPlatformContent(
   app: Express,
   auth: any,
   limiter: any,
   getDb: () => SupabaseClient | null,
-  isPlatformAdminEmail: (email: unknown) => boolean
+  isPlatformAdminEmail: (email: unknown) => boolean,
+  /**
+   * The exams the PLATFORM ships content for (the bundled installable banks).
+   * The Admin Console's Exam filter offers them even before a bank is
+   * installed, so the filter's exam list matches the "Question banks" panel on
+   * the same screen instead of listing only whatever happens to be banked. An
+   * injected provider keeps this module free of the 5 MB bundle import and
+   * lets tests pin the wiring with a fake.
+   */
+  listPlatformExams?: () => string[]
 ) {
+  const platformExams = (): string[] => {
+    try {
+      const raw = listPlatformExams ? listPlatformExams() : [];
+      return Array.from(new Set((raw || []).map((e) => sanitizeString(e, 60).trim()).filter(Boolean)))
+        .sort((a, b) => a.localeCompare(b));
+    } catch {
+      return [];
+    }
+  };
   const requirePlatformAdmin = async (req: Request): Promise<string | null> => {
     const email = String((req as any).user?.email || '');
     return isPlatformAdminEmail(email) ? String((req as any).user?.id || '') : null;
@@ -60,14 +153,8 @@ export function registerPlatformContent(
     if (!uid) return nope(res);
     const db = getDb();
     if (!db) return bad(res, 'BACKEND_NOT_CONFIGURED', 'Question bank backend available nahi hai. Thodi der baad try karein.', 503);
-    const exam = sanitizeString(req.query?.exam, 60).trim();
-    const subject = sanitizeString(req.query?.subject, 60).trim();
-    const chapter = sanitizeString(req.query?.chapter, 120).trim();
-    const topic = sanitizeString(req.query?.topic, 120).trim();
-    const difficulty = sanitizeString(req.query?.difficulty, 20).trim();
-    const search = sanitizeString(req.query?.search, 120).trim();
-    const authorId = sanitizeString(req.query?.authorId, 120).trim();
-    const paper = sanitizeString(req.query?.paper, 120).trim();
+    const filters = readQuestionBankFilters(req.query);
+    const authorId = filters.authorId;
     // `mineOf` folds the console's second request ("…and how many of these are
     // MINE?") into this one. The panels used to fire two HTTP calls per filter
     // change — the list, then an identical count-only call — which doubled the
@@ -94,22 +181,7 @@ export function registerPlatformContent(
         ? db.from('questions').select(selectStr, { count: 'exact', head: true })
         : db.from('questions').select(selectStr, wantCount ? { count: 'exact' } : undefined).order(orderBy, { ascending: false }).range(offset, offset + limit - 1);
       if (withDeletedFilter) q = (q as any).is('deleted_at', null);
-      if (exam) q = q.eq('exam_type', exam);
-      if (subject) q = q.eq('subject', subject);
-      if (chapter) q = q.ilike('chapter', `%${chapter}%`);
-      if (topic) q = q.ilike('topic', `%${topic}%`);
-      if (difficulty) q = q.eq('difficulty', difficulty);
-      if (year) q = q.eq('year', year);
-      if (paper) q = q.eq('shift_or_set', paper);
-      if (forAuthor) q = q.eq('author_id', forAuthor);
-      // Search is deliberately applied server-side so it covers the full bank,
-      // not only the current page. Keep the filter value free of PostgREST
-      // expression delimiters before using the OR expression.
-      if (search) {
-        const term = search.replace(/[%,()]/g, ' ').trim();
-        if (term) q = q.or(`question_text.ilike.%${term}%,chapter.ilike.%${term}%,topic.ilike.%${term}%,subject.ilike.%${term}%`);
-      }
-      return q;
+      return applyQuestionBankFilters(q, { ...filters, authorId: forAuthor });
     };
 
     let data: any[] | null = null;
@@ -257,24 +329,36 @@ export function registerPlatformContent(
       scanned: data.length,
       truncated: data.length >= SCAN_LIMIT,
       combos: Array.from(byKey.values()),
+      // Exams the platform SHIPS content for, installed or not. The banked rows
+      // only know about exams someone already installed, so on a fresh deploy
+      // the Exam filter used to list nothing at all while the "Question banks"
+      // panel right above it listed three exams — the two were answering
+      // different questions. Both now read the same catalogue.
+      platformExams: platformExams(),
     });
   });
 
-  // DELETE ALL — bulk purge (platform admin only, confirm + scope required).
+  // DELETE — bulk purge (platform admin only, confirm + scope required).
   //
   // This is the most destructive button in the product: it HARD deletes, so
   // nothing is recoverable, and the bank is platform-wide — "Purge All" wipes
-  // every other admin's work too. Two guards, both server-side:
+  // every other admin's work too. Guards, all server-side:
   //   scope=mine  (default) → only the caller's own uploads
   //   scope=all             → the whole bank, and only with confirm=PURGE ALL
-  // A missing scope can therefore never mean "everything".
+  //   + the SAME tag filters the listing accepts (exam, subject, chapter,
+  //     topic, difficulty, year, paper, search)
+  // A missing scope can therefore never mean "everything", and a purge with
+  // filters deletes exactly the rows the filtered list showed — "filter →
+  // purge" is the bulk version of the row-by-row withdraw the admin had to
+  // click hundreds of times.
   app.delete('/api/platform-content/questions', auth, limiter, async (req: Request, res) => {
     const uid = await requirePlatformAdmin(req);
     if (!uid) return nope(res);
     const db = getDb();
     if (!db) return bad(res, 'BACKEND_NOT_CONFIGURED', 'Backend available nahi hai.', 503);
-    const confirm = String((req.query?.confirm || (req.body as any)?.confirm || '')).trim();
-    const scope = String((req.query?.scope || (req.body as any)?.scope || 'mine')).trim().toLowerCase();
+    const body = (req.body || {}) as Record<string, unknown>;
+    const confirm = String(req.query?.confirm ?? body.confirm ?? '').trim();
+    const scope = String(req.query?.scope ?? body.scope ?? 'mine').trim().toLowerCase();
     if (scope !== 'mine' && scope !== 'all') return bad(res, 'BAD_REQUEST', "scope 'mine' ya 'all' hona chahiye.");
     if (scope === 'all' && confirm !== 'PURGE ALL') {
       return bad(res, 'CONFIRM_REQUIRED', 'Poora bank delete karne ke liye "PURGE ALL" likhna zaroori hai.');
@@ -282,18 +366,45 @@ export function registerPlatformContent(
     if (scope === 'mine' && confirm !== 'PURGE' && confirm !== 'PURGE ALL') {
       return bad(res, 'CONFIRM_REQUIRED', 'Apne uploads delete karne ke liye "PURGE" likhna zaroori hai.');
     }
-    // hard delete (including soft-deleted rows)
-    let q = (db as any).from('questions').delete({ count: 'exact' });
-    q = scope === 'mine' ? q.eq('author_id', uid) : q.neq('id', '__never__');
-    const { error, count } = await q;
-    if (error) return bad(res, 'DB_ERROR', `Purge fail: ${error.message}`.slice(0,200), 500);
+
+    // Query string wins, body stays supported for the older client.
+    const filters = readQuestionBankFilters({ ...body, ...(req.query || {}) });
+    const narrowed = hasQuestionBankFilters(filters);
+    const where = describeQuestionBankFilters(filters);
+
+    // `visibleOnly` mirrors the listing: a filtered purge must delete exactly
+    // the rows the admin was looking at, so the reported count cannot exceed
+    // what the filtered list showed (a soft-deleted row is invisible there).
+    // Without filters this is the old reset button: hard delete, including
+    // rows that were withdrawn earlier.
+    const runDelete = (visibleOnly: boolean) => {
+      let q = (db as any).from('questions').delete({ count: 'exact' });
+      q = scope === 'mine' ? q.eq('author_id', uid) : q.neq('id', '__never__');
+      q = applyQuestionBankFilters(q, filters);
+      if (visibleOnly) q = (q as any).is('deleted_at', null);
+      return q as PromiseLike<{ error: any; count: number | null }>;
+    };
+
+    let { error, count } = await runDelete(narrowed);
+    if (error && narrowed) {
+      // Deploy without migration 037 (no `deleted_at`): retry unscoped rather
+      // than failing a purge the admin explicitly asked for.
+      const msg = String((error as any)?.message || '').toLowerCase();
+      if (msg.includes('column') || msg.includes('does not exist')) {
+        ({ error, count } = await runDelete(false));
+      }
+    }
+    if (error) return bad(res, 'DB_ERROR', `Purge fail: ${error.message}`.slice(0, 200), 500);
     res.json({
       ok: true,
       deleted: count || 0,
       scope,
+      filters: where || null,
       message: scope === 'mine'
-        ? `Aapke ${count || 0} questions delete ho gaye. Dusre admins ka data chhua nahi gaya.`
-        : `${count || 0} questions delete ho gaye — poora bank zero se start hoga.`,
+        ? `Aapke ${count || 0} questions delete ho gaye${where ? ` (${where})` : ''}. Dusre admins ka data chhua nahi gaya.`
+        : where
+          ? `${count || 0} questions delete ho gaye (${where}) — baaki bank waise ka waisa hai.`
+          : `${count || 0} questions delete ho gaye — poora bank zero se start hoga.`,
     });
   });
 

@@ -108,6 +108,37 @@ describe('question bank filter facets', () => {
     expect(pruneFilters([], chosen)).toEqual(chosen);
   });
 
+  /**
+   * "Question manager me 3 exam dikh rahe hain, filter me sirf 2 kyun?" — the
+   * shipped-but-not-installed exam must appear at the TOP of the cascade (with
+   * a 0 count) without breaking the "every option below returns rows" rule.
+   */
+  it('adds exams the platform ships but has not installed yet, with a 0 count', () => {
+    const catalogue = ['JEE Main', 'NEET UG', 'WBJEE'];
+    const options = optionsFor(BANK, EMPTY_FILTERS, 'exam', catalogue);
+
+    expect(options.map((o) => o.value)).toEqual(['JEE Main', 'NEET UG', 'WBJEE']);
+    expect(options).toContainEqual({ value: 'WBJEE', count: 0 });
+    // The exams that DO have rows keep their real counts.
+    expect(options).toContainEqual({ value: 'NEET UG', count: 15 });
+    expect(options).toContainEqual({ value: 'JEE Main', count: 13 });
+  });
+
+  it('never invents 0-count options below the exam level', () => {
+    const options = buildFacetOptions(BANK, EMPTY_FILTERS, ['JEE Main', 'NEET UG', 'WBJEE']);
+
+    expect(options.subject.map((o) => o.value)).toEqual(['Biology', 'Chemistry', 'Physics']);
+    expect(options.subject.every((o) => o.count > 0)).toBe(true);
+  });
+
+  it('does not prune a shipped exam the bank has no rows for yet', () => {
+    const picked = { ...EMPTY_FILTERS, exam: 'WBJEE' };
+    expect(pruneFilters(BANK, picked, ['JEE Main', 'NEET UG', 'WBJEE'])).toEqual(picked);
+    // …but an exam nobody ships and nobody banked is still dropped.
+    expect(pruneFilters(BANK, { ...EMPTY_FILTERS, exam: 'SSC CGL' }, ['JEE Main', 'NEET UG', 'WBJEE']))
+      .toEqual(EMPTY_FILTERS);
+  });
+
   it('falls back to the rows on screen when the facets endpoint is unavailable', () => {
     const fallback = combosFromQuestions([
       { examType: 'NEET UG', subject: 'Biology', chapter: 'Cell: The Unit of Life', topic: 'Cell Wall', year: 2026, difficulty: 'Medium' },
