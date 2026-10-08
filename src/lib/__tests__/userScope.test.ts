@@ -69,7 +69,7 @@ describe('isDemoRecord', () => {
     expect(isDemoRecord({ id: 'dg_1' })).toBe(true);
     expect(isDemoRecord({ id: 'chan_stu_tch_phy' })).toBe(true);
     expect(isDemoRecord({ id: 'inst_apex_1' })).toBe(true);
-    expect(isDemoRecord({ id: 'q_bio_1' })).toBe(true); // fake 2024 paper card
+    expect(isDemoRecord({ id: 'q_bio_1' })).toBe(true); // generic Biology demo seed
   });
 
   it('does NOT flag shared curriculum content', () => {
@@ -92,11 +92,19 @@ describe('isDemoRecord', () => {
 });
 
 describe('stripDemoRecords', () => {
-  it('drops the 2024 NEET sample from real accounts, without hiding their real bank rows', () => {
-    const fake2024 = SAMPLE_QUESTIONS.find((q) => q.id === 'q_bio_1')!;
-    const real2024 = { ...fake2024, id: 'q_pf_verified_admin_2024', shiftOrSet: '2024-05-05 | NEET-UG | Main' };
-    expect(stripDemoRecords([fake2024, real2024], realStudent)).toEqual([real2024]);
-    expect(stripDemoRecords([fake2024, real2024], demoStudent)).toHaveLength(2);
+  it('drops the generic Biology demo seed from real accounts without hiding verified NEET rows', () => {
+    const fakeSeed = SAMPLE_QUESTIONS.find((q) => q.id === 'q_bio_1')!;
+    expect(fakeSeed.examType).toBe('Other');
+    expect(fakeSeed.shiftOrSet).toBeUndefined();
+    expect(fakeSeed.tags).not.toContain('NEET High Yield');
+    const real2024 = {
+      ...fakeSeed,
+      id: 'q_pf_verified_admin_2024',
+      examType: 'NEET UG',
+      shiftOrSet: '2024-05-05 | NEET-UG | Main',
+    };
+    expect(stripDemoRecords([fakeSeed, real2024], realStudent)).toEqual([real2024]);
+    expect(stripDemoRecords([fakeSeed, real2024], demoStudent)).toHaveLength(2);
   });
 
   const mixed = [

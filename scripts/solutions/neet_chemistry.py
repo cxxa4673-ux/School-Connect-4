@@ -1,5 +1,5 @@
 S = {
-"neet-sc-che-001": """### Concept
+"q-0021": """### Concept
 Number of molecules = moles × Avogadro's number. Moles are found from mass ÷ molar mass.
 
 ### Solution
@@ -15,7 +15,7 @@ Number of molecules = moles × Avogadro's number. Moles are found from mass ÷ m
 - (d) 1.204 × 10²³ is 0.2 mol (8.8 g).
 - Bonus: 4.4 g CO₂ contains 0.1 mol C atoms and 0.2 mol O atoms, i.e. 0.3 mol atoms in total.""",
 
-"neet-sc-che-002": """### Concept
+"q-0022": """### Concept
 Quantum numbers fix the subshell: n is the shell, l the subshell (l = 0 s, 1 p, 2 d, 3 f). A subshell with quantum number l has (2l + 1) orbitals, each holding at most 2 electrons (Pauli), so it holds 2(2l + 1) electrons.
 
 ### Solution
@@ -31,7 +31,7 @@ Quantum numbers fix the subshell: n is the shell, l the subshell (l = 0 s, 1 p, 
 - (d) 2 is a single orbital (fixed n, l and m).
 - Whole shell n = 3 holds 2n² = 18 electrons (3s 2 + 3p 6 + 3d 10).""",
 
-"neet-sc-che-003": """### Concept
+"q-0023": """### Concept
 Across a period (left → right) electrons are added to the same shell while nuclear charge increases; shielding stays about the same, so the effective nuclear charge rises and the atomic radius **decreases**.
 
 ### Solution
@@ -45,7 +45,7 @@ Across a period (left → right) electrons are added to the same shell while nuc
 - Each of Mg, Al and Si has more protons pulling the same n = 3 electrons closer.
 - Remember the two trends: radius **decreases** across a period and **increases** down a group.""",
 
-"neet-sc-che-004": """### Concept
+"q-0024": """### Concept
 VSEPR: electron pairs around the central atom arrange to minimise repulsion. The *electron-pair geometry* counts lone pairs; the *molecular shape* describes only the atoms.
 
 ### Solution
@@ -61,7 +61,7 @@ VSEPR: electron pairs around the central atom arrange to minimise repulsion. The
 - (c) tetrahedral is the *electron* geometry, or the molecular shape of CH₄.
 - (d) bent is H₂O (2 bond pairs + 2 lone pairs, ~104.5°).""",
 
-"neet-sc-che-005": """### Concept
+"q-0025": """### Concept
 For an ideal gas the internal energy U depends only on temperature. In an isothermal process T is constant, so ΔU = 0 — regardless of whether the path is reversible or not.
 
 ### Solution
@@ -76,7 +76,7 @@ For an ideal gas the internal energy U depends only on temperature. In an isothe
 - (c) w = 0 holds for free expansion or an isochoric process; here the gas does work.
 - (d) ΔH = 0 for an ideal gas at constant T, so "ΔH ≠ 0" is false.""",
 
-"neet-sc-che-006": """### Concept
+"q-0026": """### Concept
 HCl is a strong acid — it ionises completely, so [H⁺] equals the acid concentration (as long as it is not so dilute that water's own 10⁻⁷ M matters). pH = −log₁₀[H⁺].
 
 ### Solution
@@ -90,7 +90,7 @@ HCl is a strong acid — it ionises completely, so [H⁺] equals the acid concen
 - (a) 1 is for 0.1 M HCl; (b) 2 is for 0.01 M.
 - (d) 11 is the **pOH** of this solution (pH + pOH = 14), not the pH.""",
 
-"neet-sc-che-007": """### Concept
+"q-0027": """### Concept
 The sum of oxidation numbers in a neutral compound is zero. Fixed values: K (group 1) = +1, O = −2 (except in peroxides/superoxides/OF₂).
 
 ### Solution
@@ -106,7 +106,7 @@ The sum of oxidation numbers in a neutral compound is zero. Fixed values: K (gro
 - (d) +2 is Cr in CrO or CrCl₂.
 - The +6 state makes dichromate a strong oxidising agent in acidic medium (Cr₂O₇²⁻ → 2Cr³⁺, n-factor 6).""",
 
-"neet-sc-che-008": """### Concept
+"q-0028": """### Concept
 First ionisation enthalpy is the energy needed to remove the outermost electron from a gaseous atom. Down a group the atomic radius grows and inner shells shield the nucleus more, so the outer electron is held less tightly and ionisation enthalpy **decreases**.
 
 ### Solution
@@ -119,7 +119,7 @@ First ionisation enthalpy is the energy needed to remove the outermost electron 
 - Na, K, Cs each have larger radii and more shielding, so their ionisation enthalpies are lower.
 - Do not confuse with reactivity in water (Cs most reactive) or with reducing power in solution (Li strongest because of its very negative hydration enthalpy).""",
 
-"neet-sc-che-009": """### Concept
+"q-0029": """### Concept
 IUPAC naming: (1) find the principal functional group — here –CHO, suffix "-al", and its carbon is always C-1; (2) pick the longest chain containing it; (3) number from the CHO end and name substituents with locants.
 
 ### Solution
@@ -134,7 +134,7 @@ IUPAC naming: (1) find the principal functional group — here –CHO, suffix "-
 - (c) 3-methylbutan-1-ol has an –OH group, not an aldehyde.
 - (d) 2-methylpropanal is (CH₃)₂CH–CHO, only 4 carbons in total.""",
 
-"neet-sc-che-010": """### Concept
+"q-0030": """### Concept
 Electrophilic addition of HX to an unsymmetrical alkene follows **Markovnikov's rule**: the H⁺ adds to the carbon that already has more hydrogens, so the positive charge forms on the more substituted (more stable) carbocation, which then captures X⁻. Peroxide (anti-Markovnikov) applies only to HBr via a radical path — and is absent here.
 
 ### Solution
@@ -149,7 +149,7 @@ Electrophilic addition of HX to an unsymmetrical alkene follows **Markovnikov's 
 - (c) 1,2-dibromopropane needs Br₂, not HBr.
 - (d) propan-2-ol would require hydration (H₂O/H⁺), not HBr.""",
 
-"neet-sc-che-011": """### Concept
+"q-0031": """### Concept
 Colligative properties depend on the number of solute particles. For proteins and polymers the molar mass is huge, so even a concentrated-by-mass solution has very few moles: ΔT_b and ΔT_f become too tiny to measure. Osmotic pressure π = CRT is large enough to measure accurately.
 
 ### Solution
@@ -163,7 +163,7 @@ Colligative properties depend on the number of solute particles. For proteins an
 ### Why the other options are wrong
 - (a), (b), (c) all give changes far too small for macromolecular solutions; (b) also needs heating, which denatures proteins.""",
 
-"neet-sc-che-012": """### Concept
+"q-0032": """### Concept
 The electrode with the **higher** (more positive) reduction potential is the cathode (reduction occurs), the other is the anode (oxidation). E°cell = E°cathode − E°anode, using both values as *reduction* potentials.
 
 ### Solution
@@ -177,7 +177,7 @@ The electrode with the **higher** (more positive) reduction potential is the cat
 - (b) −1.10 V results from swapping cathode and anode; a negative E° would mean the reverse reaction is spontaneous, which is not so.
 - (c)/(d) ±0.42 V come from *adding* the potentials (0.34 + (−0.76)) instead of subtracting.""",
 
-"neet-sc-che-013": """### Concept
+"q-0033": """### Concept
 The unit of a rate constant depends on the order: k has units (mol L⁻¹)^(1−n) s⁻¹ for an nth-order reaction. This follows from rate = k[A]ⁿ, with rate always in mol L⁻¹ s⁻¹.
 
 ### Solution
@@ -192,7 +192,7 @@ The unit of a rate constant depends on the order: k has units (mol L⁻¹)^(1−
 - (c) L mol⁻¹ s⁻¹ is **second order**.
 - (d) mol L⁻¹ is a concentration, not a rate constant.""",
 
-"neet-sc-che-014": """### Concept
+"q-0034": """### Concept
 Transition-metal ions are coloured when an electron can jump between the split d orbitals (d–d transition) by absorbing visible light. Ions with **d⁰** or **d¹⁰** configurations have no such transition and are colourless.
 
 ### Solution
@@ -205,7 +205,7 @@ Transition-metal ions are coloured when an electron can jump between the split d
 - Each of Ti³⁺, Cu²⁺ and Fe³⁺ has partly filled d orbitals and shows colour.
 - Other colourless ions to remember: Zn²⁺ (d¹⁰), Cu⁺ (d¹⁰), Ti⁴⁺ (d⁰). Exception: MnO₄⁻ is intensely coloured though Mn is d⁰ — by **charge transfer**, not d–d.""",
 
-"neet-sc-che-015": """### Concept
+"q-0035": """### Concept
 Naming a coordination compound: ligands first (alphabetical, with di/tri/tetra… or bis/tris), then the metal with its oxidation state in Roman numerals; the metal name gets the suffix "-ate" only when the complex ion is an **anion**. Cation is named before anion.
 
 ### Solution
@@ -221,7 +221,7 @@ Naming a coordination compound: ligands first (alphabetical, with di/tri/tetra�
 - (c) does not follow IUPAC order or prefixes.
 - (d) "cobaltate" is used only for anionic complexes such as [Co(CN)₆]³⁻ (hexacyanidocobaltate(III)).""",
 
-"neet-sc-che-016": """### Concept
+"q-0036": """### Concept
 S_N2 is a one-step reaction: the nucleophile attacks the carbon from the side opposite the leaving group (backside attack) through a crowded 5-coordinate transition state. Bulky groups around the carbon slow it down, so rate order is **CH₃X > 1° > 2° > 3°**.
 
 ### Solution
@@ -236,7 +236,7 @@ S_N2 is a one-step reaction: the nucleophile attacks the carbon from the side op
 - The order is set by steric hindrance, which increases from (d) to (a).
 - Trap: the S_N1 order is exactly the reverse (3° > 2° > 1° > CH₃) because it depends on carbocation stability.""",
 
-"neet-sc-che-017": """### Concept
+"q-0037": """### Concept
 Lucas reagent (conc. HCl + anhydrous ZnCl₂) converts an alcohol to an alkyl chloride by an **S_N1** mechanism; the insoluble chloride appears as turbidity. The rate depends on carbocation stability: 3° > 2° > 1°.
 
 ### Solution
@@ -250,7 +250,7 @@ Lucas reagent (conc. HCl + anhydrous ZnCl₂) converts an alcohol to an alkyl ch
 - (a) primary and (d) methanol (also primary, and it forms the least stable CH₃⁺) show no visible reaction at room temperature.
 - (b) secondary alcohols react, but slowly, not immediately.""",
 
-"neet-sc-che-018": """### Concept
+"q-0038": """### Concept
 The Cannizzaro reaction is a disproportionation of an aldehyde in concentrated alkali: one molecule is reduced to the alcohol and another oxidised to the carboxylate. It happens only for aldehydes that have **no α-hydrogen**, because those with α-H undergo aldol condensation instead.
 
 ### Solution
@@ -266,7 +266,7 @@ The Cannizzaro reaction is a disproportionation of an aldehyde in concentrated a
 - (d) is a ketone, not an aldehyde.
 - Other Cannizzaro substrates: HCHO, (CH₃)₃CCHO, furfural.""",
 
-"neet-sc-che-019": """### Concept
+"q-0039": """### Concept
 Hinsberg's test uses **benzenesulphonyl chloride** (C₆H₅SO₂Cl). Its reaction product differs with the class of amine, and the solubility of that product in alkali tells the classes apart.
 
 ### Solution
@@ -281,7 +281,7 @@ Hinsberg's test uses **benzenesulphonyl chloride** (C₆H₅SO₂Cl). Its reacti
 - (c) CHCl₃ + alcoholic KOH is the **carbylamine test** — only for primary amines.
 - (d) NaNO₂/HCl (nitrous acid) distinguishes amines too but by different products (diazonium/N₂ gas), not the Hinsberg test.""",
 
-"neet-sc-che-020": """### Concept
+"q-0040": """### Concept
 A sugar is *reducing* if it has a free (or potentially free) aldehyde/ketone group — i.e. an anomeric carbon that is not locked in a glycosidic bond — so it can reduce Fehling's or Tollens' reagent.
 
 ### Solution
@@ -296,7 +296,7 @@ A sugar is *reducing* if it has a free (or potentially free) aldehyde/ketone gro
 - (a), (b), (d) each keep one anomeric carbon free and give a positive Fehling's test.
 - On hydrolysis sucrose gives glucose + fructose (invert sugar), which *is* reducing.""",
 
-"neet-cbt-che-001": """### Concept
+"q-0097": """### Concept
 Atomic number Z is defined as the number of **protons** in the nucleus. It fixes the element's identity and, in a neutral atom, also equals the number of electrons.
 
 ### Solution
@@ -310,7 +310,7 @@ Atomic number Z is defined as the number of **protons** in the nucleus. It fixes
 - (c) nucleons give the mass number A, not Z.
 - (d) electrons + neutrons has no special name and changes for ions and isotopes.""",
 
-"neet-cbt-che-002": """### Concept
+"q-0098": """### Concept
 Pure water self-ionises slightly: H₂O ⇌ H⁺ + OH⁻ with K_w = [H⁺][OH⁻] = 1.0 × 10⁻¹⁴ at 25 °C. Being neutral, [H⁺] = [OH⁻].
 
 ### Solution
@@ -324,7 +324,7 @@ Pure water self-ionises slightly: H₂O ⇌ H⁺ + OH⁻ with K_w = [H⁺][OH⁻
 - (a) pH 0 means [H⁺] = 1 M (strong acid); (d) pH 1 means 0.1 M acid.
 - (c) pH 14 means [OH⁻] = 1 M (strong base).""",
 
-"neet-cbt-che-003": """### Concept
+"q-0099": """### Concept
 Avogadro's number N_A is the number of elementary entities (atoms, molecules, ions…) in one mole: 6.022 × 10²³ mol⁻¹. It links the atomic scale to laboratory masses: 12 g of carbon-12 contains N_A atoms.
 
 ### Solution
@@ -338,7 +338,7 @@ Avogadro's number N_A is the number of elementary entities (atoms, molecules, io
 - (c) 1.6 × 10⁻¹⁹ is the electron's charge in coulomb.
 - (d) 9.1 × 10⁻³¹ is the electron's mass in kilogram.""",
 
-"neet-cbt-che-004": """### Concept
+"q-0100": """### Concept
 Water is a covalent molecule of two hydrogen atoms bonded to one oxygen atom: H₂O. Oxygen (valency 2) shares one electron pair with each hydrogen (valency 1).
 
 ### Solution
@@ -351,7 +351,7 @@ Water is a covalent molecule of two hydrogen atoms bonded to one oxygen atom: H�
 - (a) H₂O₂ is hydrogen peroxide.
 - (c) OH⁻ is the hydroxide ion; (d) H₃O⁺ is the hydronium ion — both are ions produced when water ionises, not water itself.""",
 
-"neet-cbt-che-005": """### Concept
+"q-0101": """### Concept
 Dry air by volume is roughly 78 % nitrogen (N₂), 21 % oxygen (O₂), 0.93 % argon, 0.04 % carbon dioxide, plus traces of other gases.
 
 ### Solution
@@ -363,7 +363,7 @@ Dry air by volume is roughly 78 % nitrogen (N₂), 21 % oxygen (O₂), 0.93 % ar
 ### Why the other options are wrong
 - (a) oxygen is second; (d) argon is the most abundant **noble** gas but only ~1 %; (c) CO₂ is a trace gas (about 420 ppm), important for the greenhouse effect but not for abundance.""",
 
-"neet-cbt-che-006": """### Concept
+"q-0102": """### Concept
 Valency is the combining capacity of an atom — the number of electrons it gains, loses or shares to reach a stable octet.
 
 ### Solution
@@ -377,7 +377,7 @@ Valency is the combining capacity of an atom — the number of electrons it gain
 - Valency 1 is typical of H, Na, Cl; 3 of N, Al; 4 of C, Si.
 - Note: valency is a whole-number combining capacity; oxidation number of O is usually −2 (−1 in peroxides).""",
 
-"neet-cbt-che-007": """### Concept
+"q-0103": """### Concept
 An Arrhenius acid produces H⁺ (H₃O⁺) ions in water; a base produces OH⁻. A salt is formed when an acid and a base neutralise each other.
 
 ### Solution
@@ -391,7 +391,7 @@ An Arrhenius acid produces H⁺ (H₃O⁺) ions in water; a base produces OH⁻.
 - (a), (d) are bases; (c) is a neutral salt.
 - Brønsted view: HCl is a proton donor; Cl⁻ is its (very weak) conjugate base.""",
 
-"neet-cbt-che-008": """### Concept
+"q-0104": """### Concept
 Dalton's atomic theory: the atom is the smallest particle of an element that takes part in a chemical reaction and keeps that element's chemical identity.
 
 ### Solution
@@ -404,7 +404,7 @@ Dalton's atomic theory: the atom is the smallest particle of an element that tak
 - (a) molecule — for compounds, and some elements exist as molecules, but the defining particle of an element is the atom.
 - (c) electron and (d) proton are sub-atomic particles common to all elements; they carry no chemical identity by themselves.""",
 
-"neet-cbt-che-009": """### Concept
+"q-0105": """### Concept
 Organic chemistry is the chemistry of **carbon** compounds (usually with H, O, N, S, halogens). Carbon's tetravalency and catenation (ability to bond with itself in chains and rings) create millions of compounds.
 
 ### Solution
@@ -417,7 +417,7 @@ Organic chemistry is the chemistry of **carbon** compounds (usually with H, O, N
 - Oxygen and nitrogen occur in organic compounds but are not their defining element.
 - Silicon shows limited catenation (silanes, silicones) but forms far fewer compounds.""",
 
-"neet-cbt-che-010": """### Concept
+"q-0106": """### Concept
 pH = −log[H⁺]. At 25 °C neutral water has [H⁺] = 10⁻⁷ M (pH 7). More H⁺ means a **smaller** pH.
 
 ### Solution
@@ -431,7 +431,7 @@ pH = −log[H⁺]. At 25 °C neutral water has [H⁺] = 10⁻⁷ M (pH 7). More 
 - (a) greater than 7 is basic; (c) equal to 7 is neutral (at 25 °C).
 - (d) pH 0 corresponds only to 1 M strong acid; acidic solutions cover the whole range 0–7 (and can even be negative for very concentrated acids).""",
 
-"neet-cbt-che-011": """### Concept
+"q-0107": """### Concept
 Common salt is sodium chloride, NaCl — an ionic solid of Na⁺ and Cl⁻ ions in a face-centred cubic (rock-salt) lattice.
 
 ### Solution
@@ -444,7 +444,7 @@ Common salt is sodium chloride, NaCl — an ionic solid of Na⁺ and Cl⁻ ions 
 - (a) KCl is potassium chloride (used in "low-sodium" salt substitutes).
 - (c) CaCl₂ and (d) MgCl₂ are deliquescent salts also present in sea water in smaller amounts.""",
 
-"neet-cbt-che-012": """### Concept
+"q-0108": """### Concept
 Noble gases are the group 18 elements — He, Ne, Ar, Kr, Xe, Rn — with completely filled valence shells (He 1s², others ns²np⁶), which makes them almost unreactive and monoatomic.
 
 ### Solution
@@ -456,7 +456,7 @@ Noble gases are the group 18 elements — He, Ne, Ar, Kr, Xe, Rn — with comple
 ### Why the other options are wrong
 - (a) oxygen supports combustion; (c) chlorine is a strong oxidising halogen; (d) nitrogen is fairly inert because of its triple bond but is still a group 15 element that forms many compounds (NH₃, NO₂…).""",
 
-"neet-cbt-che-013": """### Concept
+"q-0109": """### Concept
 In electronic terms: **Oxidation Is Loss** of electrons, **Reduction Is Gain** (OIL RIG). Oxidation raises the oxidation number; reduction lowers it.
 
 ### Solution
@@ -471,7 +471,7 @@ In electronic terms: **Oxidation Is Loss** of electrons, **Reduction Is Gain** (
 - (c) gain of protons is an acid–base (Brønsted) process, not redox.
 - (d) loss of neutrons is a nuclear change, unrelated to chemical oxidation.""",
 
-"neet-cbt-che-014": """### Concept
+"q-0110": """### Concept
 One mole is the amount of substance containing as many elementary particles as there are atoms in 12 g of carbon-12 — Avogadro's number, 6.022 × 10²³.
 
 ### Solution
@@ -485,7 +485,7 @@ One mole is the amount of substance containing as many elementary particles as t
 - (c) 10¹⁰ is far too small.
 - (d) 22.4 is the molar **volume** in litres at STP — a volume, not a count of particles.""",
 
-"neet-cbt-che-015": """### Concept
+"q-0111": """### Concept
 A base produces hydroxide ions (OH⁻) in water (Arrhenius) or accepts a proton (Brønsted). Strong bases include NaOH and KOH, which dissociate completely.
 
 ### Solution
@@ -498,7 +498,7 @@ A base produces hydroxide ions (OH⁻) in water (Arrhenius) or accepts a proton 
 - (a) HCl, (b) H₂SO₄ and (d) HNO₃ are the three common strong mineral acids.
 - Neutralisation: NaOH + HCl → NaCl + H₂O.""",
 
-"neet-cbt-che-016": """### Concept
+"q-0112": """### Concept
 Valency of a metal equals the number of electrons it loses to attain the previous noble-gas configuration.
 
 ### Solution

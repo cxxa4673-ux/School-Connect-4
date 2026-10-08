@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-09-20T15:31:27.618Z",
+  "generatedAt": "2026-10-08T17:25:56.317Z",
   "generator": "scripts/build-question-banks.mjs",
-  "format": "School-Connect `Question` / `Test` interfaces (src/types.ts), camelCase. SQL seed uses the snake_case Supabase columns.",
+  "format": "JEE/WBJEE outputs use School-Connect Question/Test interfaces. neet.json is a content-only archive and intentionally not installable.",
   "files": {
     "jee-main-pyq.json": {
       "questions": 370,
@@ -26,45 +26,31 @@
     },
     "neet.json": {
       "questions": 144,
-      "bySubject": {
-        "Physics": 36,
-        "Chemistry": 36,
-        "Biology": 72
-      },
-      "bySet": {
-        "School-Connect Practice Set 1": 80,
-        "Community Sample Set": 64
-      },
-      "byDifficulty": {
-        "Easy": 61,
-        "Medium": 83
-      }
+      "format": "content-only archive"
     },
     "tests.json": {
-      "tests": 7,
+      "tests": 5,
       "ids": [
         "pyq-jee-main-2025-01-22-s1",
         "pyq-jee-main-2025-01-22-s2",
         "pyq-jee-main-2026-04-02-s1",
         "pyq-jee-main-2026-04-02-s2",
-        "pyq-jee-main-2026-04-04-s1",
-        "neet-practice-sc-set-1",
-        "neet-practice-community-sample"
+        "pyq-jee-main-2026-04-04-s1"
       ]
     },
     "supabase/seed_question_banks.sql": {
       "rows": {
-        "tests": 7,
-        "questions": 514
+        "tests": 5,
+        "questions": 370
       }
     },
     "install-bundle.json": {
       "banks": [
         "jee-main-pyq-2025",
         "jee-main-pyq-2026",
-        "neet-ug-practice"
+        "wbjee-pyq-2009-2025"
       ],
-      "note": "Consumed by the in-app \"Question banks\" installer (src/server/questionBanks.ts)."
+      "note": "NEET is excluded because its question archive no longer includes row classification metadata."
     }
   },
   "licences": {

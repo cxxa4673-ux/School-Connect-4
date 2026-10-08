@@ -22,13 +22,14 @@
  *       overlapping questions; 2024/2025 keys additionally 100% match an
  *       independent ExamSIDE scrape (firnweh/prajna-slm).
  *
- * OUTPUT (committed, imported by staff, NOT bundled into the app)
+ * OUTPUT (committed, content-only; classification metadata is deliberately omitted)
  *   data/neet-pyq/import/neet-pyq-<years>.csv   one row per question, each file < 1.3 MB
- *   data/neet-pyq/import/import-manifest.json   per-file counts + coverage + skips
+ *   data/neet-pyq/import/import-manifest.json   aggregate provenance, counts, coverage + skips
  *
- * CSV COLUMNS (admin template order first, then extras the parser understands)
- *   questionText,optionA,optionB,optionC,optionD,correctOption,examType,subject,
- *   chapter,topic,year,shiftOrSet,difficulty,explanation,type,tags
+ * CSV COLUMNS (question content only)
+ *   questionText,optionA,optionB,optionC,optionD,correctOption,explanation
+ *   The CSVs are no longer ready for BulkContentUpload: exam/subject/chapter/year/paper
+ *   metadata must be re-added before importing them into the app.
  *
  * CONVERSION RULES (same renderer dialect as scripts/build-jee-pyq-examgoal.mjs)
  *   - HTML → plain text + $…$/$$…$$ KaTeX + markdown-lite (see htmlToText).
@@ -879,11 +880,9 @@ function main() {
   for (const f of fs.readdirSync(OUT_DIR)) {
     if (/^neet-pyq-.*\.csv$/.test(f)) fs.unlinkSync(path.join(OUT_DIR, f));
   }
-  const header = 'questionText,optionA,optionB,optionC,optionD,correctOption,examType,subject,chapter,topic,year,shiftOrSet,difficulty,explanation,type,tags';
+  const header = 'questionText,optionA,optionB,optionC,optionD,correctOption,explanation';
   const rowLine = (r) => [
-    r.questionText, r.optionA, r.optionB, r.optionC, r.optionD, r.correctOption,
-    r.examType, r.subject, r.chapter, r.topic, r.year, r.shiftOrSet,
-    r.difficulty, r.explanation, r.type, r.tags,
+    r.questionText, r.optionA, r.optionB, r.optionC, r.optionD, r.correctOption, r.explanation,
   ].map(csvCell).join(',');
   const yearsSorted = [...new Set(rows.map((r) => r.year))].sort((a, b) => a - b);
   const byYearRows = new Map(yearsSorted.map((y) => [y, []]));
@@ -946,7 +945,7 @@ function main() {
       },
     ],
     licence: LICENCE,
-    format: 'Admin BulkContentUpload Questions CSV (see data/neet-pyq/question-import-template.csv + type,tags extras)',
+    format: 'Content-only question CSV (question, options, correct answer, explanation); not directly importable until classification metadata is re-added',
     totals: { papers: stats.papers, sourceQuestions: stats.total, exported: stats.converted },
     skipped: stats.skipped,
     rescuedSingleKey: stats.rescuedSingleKey,

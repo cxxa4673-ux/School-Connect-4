@@ -66,7 +66,7 @@ import {
  */
 export const DEMO_RECORD_IDS: Set<string> = new Set<string>(
   [
-    ...SAMPLE_QUESTIONS, // includes the misleading 'NEET 2024 Main Paper' demo question
+    ...SAMPLE_QUESTIONS, // includes a generic Biology demo question, not a verified NEET PYQ
     ...INITIAL_TESTS,
     ...INITIAL_TEST_ATTEMPTS,
     ...INITIAL_BOOKMARKS,
