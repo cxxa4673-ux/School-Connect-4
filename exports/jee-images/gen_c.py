@@ -16,7 +16,11 @@ def save():
 if sys.argv[1] == 'commit':
     p = state.pop('pending', None)
     if p:
-        state['done'] = list(dict.fromkeys(state['done'] + p['files']))
+        if 'settled' in p:  # mid-chunk crash resume: commit only settled, minus unclassified drops
+            files = [f for f in p['files'][:p['settled']] if f not in set(p.get('dropped', []))]
+        else:
+            files = p['files']
+        state['done'] = list(dict.fromkeys(state['done'] + files))
         state['E'] = p['E_new']
     save(); print(f"committed done={len(state['done'])} E={state.get('E')}"); sys.exit(0)
 if sys.argv[1] == 'abort':
@@ -29,7 +33,11 @@ years = [int(y) for y in sys.argv[1].split(',')]
 n = int(sys.argv[2])
 p = state.pop('pending', None)
 if p:  # commit previous chunk
-    state['done'] = list(dict.fromkeys(state['done'] + p['files']))
+    if 'settled' in p:
+        files_c = [f for f in p['files'][:p['settled']] if f not in set(p.get('dropped', []))]
+    else:
+        files_c = p['files']
+    state['done'] = list(dict.fromkeys(state['done'] + files_c))
     state['E'] = p['E_new']
 wl = json.load(open('worklist_v2.json'))
 by_year = {w['year']: w for w in wl}
