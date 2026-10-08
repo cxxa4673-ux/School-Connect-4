@@ -521,14 +521,14 @@ export const AuthCard: React.FC = () => {
           <p className="text-xs leading-relaxed text-slate-500">
             Google login uses Firebase in this deployment. If the popup does not open, enable
             Google under Firebase Authentication → Sign-in method and add this domain in
-            Authorized domains. Email and mobile OTP below also work right now.
+            Authorized domains. Email + Password sign-in below is also available.
           </p>
         )}
         {getStorageMode() === 'local' && !isFirebaseConfigured() && (
           <p className="text-xs leading-relaxed text-slate-500">
             Google login turns on once this deployment is connected to Supabase or Firebase
             (set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY, then enable the Google provider).
-            Email and mobile OTP below work fully right now.
+            Email + Password sign-in below is also available.
           </p>
         )}
         <GoogleLoginDoctor />
@@ -602,8 +602,8 @@ export const AuthCard: React.FC = () => {
           <div className="rounded-lg bg-emerald-500/10 border border-emerald-500/20 p-2">
             <p className="text-xs leading-relaxed text-emerald-200">
               {isDevPanelEnabled()
-                ? 'Jab tak fix nahi hota, Email + Password ya Mobile OTP se login turant ho jayega — wo methods abhi working hai.'
-                : 'Email + Password ya Mobile OTP se login turant ho jayega — wo methods abhi kaam kar rahe hain.'}
+                ? 'Jab tak Google sign-in thik nahi hota, email + password se login kar sakte ho.'
+                : 'Email + Password se sign in kar sakte ho, ya Google sign-in dobara try karo.'}
             </p>
           </div>
         </div>

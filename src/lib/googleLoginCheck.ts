@@ -19,12 +19,14 @@
  * answer "use the other route".
  *
  * Everything here is optional and failure-tolerant. An older deployment without
- * the endpoint, a blocked request or a slow network all resolve to `null`, and
- * the caller keeps the routing it already had.
+ * the endpoint, a blocked request or a slow network all resolve to `null`; the
+ * auth service then uses the configured Supabase redirect as its default, with
+ * Firebase as backup.
  */
 
 import type {
   GoogleLoginCheckReport,
+  GoogleRouteCheck,
   GoogleRouteName,
 } from './googleCheckTypes';
 import { preferredGoogleRoute } from './googleCheckTypes';
@@ -158,18 +160,43 @@ export function seedGoogleLoginCheckCache(report: GoogleLoginCheckReport | null)
 /**
  * Which route should "Continue with Google" take?
  *
- * Two sources, in order:
- *   1. a remembered failure — once this browser has SEEN Google reject the
- *      Supabase route (the redirect comes back with `?error=redirect_uri_mismatch`),
- *      do not send it there again;
- *   2. the server's verdict, when we have one cached.
- *
- * `null` means "no opinion" and the caller keeps its existing behaviour.
+ * The latest provider check is authoritative only when it confirms a route is
+ * healthy. A route rejected by Google during an earlier attempt stays avoided
+ * until a fresh check confirms it works; an unknown check cannot erase a known
+ * failure. If there is no report, use the other route as the next attempt.
+ * `null` means the current report has no usable route, or there is no advice.
  */
 export function googleRouteAdvice(): GoogleRouteName | null {
-  if (rememberedBrokenRoute() === 'supabase') return 'firebase';
-  if (rememberedBrokenRoute() === 'firebase') return 'supabase';
-  return preferredGoogleRoute(getCachedGoogleLoginCheck());
+  const report = getCachedGoogleLoginCheck();
+  const remembered = rememberedBrokenRoute();
+
+  if (remembered) {
+    const currentFailureRoute = report?.routes?.find((route) => route.route === remembered);
+    if (currentFailureRoute?.configured && currentFailureRoute.verdict === 'ok') {
+      // The owner may have fixed the OAuth client since the last attempt.
+      clearRememberedBrokenRoute();
+    } else {
+      const alternate: GoogleRouteName = remembered === 'supabase' ? 'firebase' : 'supabase';
+      if (!report) return alternate;
+
+      const alternateCheck = report.routes?.find((route) => route.route === alternate);
+      if (isGoogleRouteViable(alternateCheck)) return alternate;
+      // A present report with no viable alternative is safer than repeating a
+      // route Google already rejected.
+      return null;
+    }
+  }
+
+  return preferredGoogleRoute(report);
+}
+
+function isGoogleRouteViable(route: GoogleRouteCheck | undefined): boolean {
+  return Boolean(
+    route?.configured &&
+      route.verdict !== 'mismatch' &&
+      route.verdict !== 'provider_disabled' &&
+      route.verdict !== 'not_configured'
+  );
 }
 
 const BROKEN_KEY = 'sc_google_broken_route';

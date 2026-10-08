@@ -90,12 +90,15 @@ Google Console change ke chal sakta hai — bas Supabase wire karna hai:
    Redirect URLs me `https://school-connect-4-bvtv.vercel.app` (aur `/**`).
 4. **Redeploy** (env change ke bina redeploy kaam nahi karta).
 
-Fayda: user ka profile Supabase `profiles` table me banta hai (Firebase route
-sirf browser-local session deta hai).
+Fayda: Supabase redirect se normal Supabase session milta hai. Firebase backup
+bhi server-verified Google token ko Supabase session me exchange karta hai jab
+bridge configured ho; bridge unavailable ho to device-session fallback hai.
 
-**Recommended:** pehle Option A (aaj hi login chalu), phir Option B (data DB me).
-Dono ek saath bhi ho sakte hain — code apne aap wo route chunta hai jo Google
-accept kar raha hai.
+Is build me jab Supabase Google provider configured/healthy ho, button pehle
+Supabase ka top-level redirect use karta hai; Firebase route backup hai agar
+Supabase absent ya rejected ho. Isliye Supabase callback sahi set karke redeploy
+karna preferred route ko seedha chalu rakhta hai. Firebase route bhi configured
+rakhna useful backup hai.
 
 ---
 
@@ -107,7 +110,7 @@ accept kar raha hai.
 | `server.ts` | **Naya endpoint** `GET /api/auth/google-check` (5 min cache, rate-limited, `?refresh=1`). |
 | `src/lib/googleCheckTypes.ts` | Report ka shared contract + `preferredGoogleRoute()` (pure, tested). |
 | `src/lib/googleLoginCheck.ts` | Browser side: cached verdict, prefetch, aur "Google ne is route ko reject kiya tha" memory (redirect ke across). |
-| `src/services/authService.ts` | `signInWithGoogle()` ab click par **pehle** verdict dekhta hai: Supabase route reject ho to seedha Firebase — user ko Google ke block page par bheja hi nahi jata. Popup "closed" hone par bhi asli `redirect_uri_mismatch` batata hai, "you cancelled" nahi. |
+| `src/services/authService.ts` | `signInWithGoogle()` verified Supabase redirect ko pehle use karta hai; cached check Supabase ko broken bataye to Firebase backup chunta hai. Supabase start/callback failure Firebase par ek baar continue karta hai; known-broken route repeat nahi hota. Popup errors ko cancel bolne ke bajay route-check ke saath classify karta hai. |
 | `src/lib/oauthErrors.ts` | `getExpectedFirebaseRedirectUri()`, `googleRedirectUriChecklist()`, `googleOriginChecklist()` — dono routes ke URLs, config se derived (hardcoded domain hataaya). |
 | `src/components/auth/GoogleLoginDoctor.tsx` | **Naya.** Login card par chhota "Google login check karo" panel: ✅/❌ verdict, copy buttons, console link. Block hone par khud khul jata hai. |
 | `AuthCard.tsx` / `LoginPage.tsx` | Mismatch UI ab **dono** URLs dikhata hai (pehle sirf Supabase wala), aur origins runtime se aate hain. |
@@ -145,5 +148,25 @@ verify kar sakta hai ki fix laga ya nahi.
 
 ## Status note — 2026-09-08
 
-Untouched today — no Google-auth changes. The `redirect_uri_mismatch` fix
-documented above remains the current procedure.
+Untouched on that date — no Google-auth changes. The `redirect_uri_mismatch` fix
+documented above was the current procedure then.
+
+## Current routing note — 2026-10-08
+
+The older live-site observations above describe the deployment at the time they
+were checked. Current code makes Google sign-in more resilient:
+
+- When the preflight confirms both routes, the app prefers Supabase's top-level
+  redirect (no popup); Firebase is the automatic backup.
+- If only one route is healthy, it uses that route. A route Google has rejected
+  is not retried while the other route is available.
+- If preflight is still loading or unavailable, Supabase is the default when
+  configured; Firebase remains the fallback if Supabase cannot start.
+- A Supabase callback/configuration failure continues the same Google attempt
+  through Firebase once. User cancellation is not retried. No OTP is used as a
+  Google-login workaround.
+
+This is application-side fallback logic, not a substitute for correct Google,
+Supabase, Firebase and deployment settings. The deployed site must be redeployed
+to receive the updated route preference, and provider credentials/callbacks must
+still be valid.
