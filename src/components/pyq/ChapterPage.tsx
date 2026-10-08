@@ -26,6 +26,7 @@ import {
 } from '../../lib/pyqStats';
 import { QuestionCard } from './QuestionCard';
 import { ChapterLibraryStrip } from '../study/ChapterLibraryStrip';
+import { RichText } from '../../utils/mathRenderer';
 import { StaggerList, StaggerItem } from '../ui/animations';
 import { Question, SubjectName } from '../../types';
 import {
@@ -1181,9 +1182,9 @@ export const ChapterPage: React.FC<{
                           />
                         </Chip>
                       </div>
-                      <p className="text-[11px] text-slate-400 line-clamp-3 bg-slate-950/60 border border-slate-800 rounded-lg p-2.5">
-                        {q.questionText.slice(0, 220)}
-                      </p>
+                      <div className="text-[11px] text-slate-400 line-clamp-3 max-h-24 overflow-hidden bg-slate-950/60 border border-slate-800 rounded-lg p-2.5">
+                        <RichText text={q.questionText} />
+                      </div>
                       {openBookmarks.includes(q.id) && (
                         <QuestionCard q={q} index={i + 1} />
                       )}
@@ -1203,9 +1204,9 @@ export const ChapterPage: React.FC<{
                         key={r.id}
                         className="rounded-lg border border-slate-700 bg-slate-950/60 p-3 space-y-2"
                       >
-                        <p className="text-[11px] font-semibold text-slate-300">
-                          {q ? q.questionText.slice(0, 90) : qid}
-                        </p>
+                        <div className="text-[11px] font-semibold text-slate-300 line-clamp-2 max-h-16 overflow-hidden">
+                          {q ? <RichText text={q.questionText} /> : qid}
+                        </div>
                         <textarea
                           aria-label="Note text"
                           className="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
@@ -1260,7 +1261,7 @@ export const ChapterPage: React.FC<{
                           .slice(0, 40)
                           .map((q) => (
                             <option key={q.id} value={q.id}>
-                              {q.year} · {q.questionText.slice(0, 60)}
+                              {q.year} · {q.questionText.replace(/!\[([^\]]*)\]\([^)]+\)/g, '$1').slice(0, 60)}
                             </option>
                           ))}
                       </select>

@@ -135,7 +135,10 @@ export const MistakeNotebook: React.FC<MistakeNotebookProps> = ({ onOpenDeck, on
                         <span>· wrong {new Date(at).toLocaleDateString()}{attempts > 1 ? ` · ${attempts} attempts` : ''}</span>
                       </div>
                       <div className={`text-xs sm:text-sm text-slate-200 ${open ? '' : 'line-clamp-2'}`}><RichText text={q.questionText} /></div>
-                      <div className="text-[11px]"><span className="text-rose-300">Your answer: {yourAnswer}</span> <span className="text-slate-500">·</span> <span className="text-emerald-300">Correct: {answerLabel(q)}</span></div>
+                      <div className="text-[11px] space-y-1">
+                        <div className="text-rose-300"><span className="font-semibold">Your answer:</span> <RichText text={yourAnswer} /></div>
+                        <div className="text-emerald-300"><span className="font-semibold">Correct:</span> <RichText text={answerLabel(q)} /></div>
+                      </div>
                     </div>
                     <Button variant="ghost" onClick={() => setOpenId(open ? null : q.id)} aria-label={open ? 'Hide solution' : 'Show solution'}>
                       {open ? <ChevronDown className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />}

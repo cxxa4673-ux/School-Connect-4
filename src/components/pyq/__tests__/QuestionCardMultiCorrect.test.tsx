@@ -15,7 +15,7 @@ vi.mock('../../../context/PreparationContext', () => ({
   usePreparation: () => ({ recordAnswer }),
 }));
 vi.mock('../../../lib/config', () => ({ serverDataPlaneAvailable: () => false }));
-vi.mock('../../../utils/mathRenderer', () => ({ RichText: ({ text }: { text: string }) => <span>{text}</span> }));
+vi.mock('../../../utils/mathRenderer', () => ({ RichText: ({ text }: { text: string }) => <span data-testid="rich-text" data-rich-text={text}>{text}</span> }));
 vi.mock('../../../utils/richBlocks', () => ({ AiAnswerBody: ({ text }: { text: string }) => <span>{text}</span> }));
 
 afterEach(() => {
@@ -38,6 +38,18 @@ const optionButton = (letter: string) =>
   screen.getByText(new RegExp(`^${letter}$`)).closest('button')!;
 
 describe('QuestionCard — WBJEE Category III (multi-correct)', () => {
+  it('routes option and correct-answer image markdown through the shared rich-text renderer', () => {
+    const optionImage = '![option diagram](/question-assets/physics/option-a.png)';
+    render(<QuestionCard q={{ ...multiRow, options: [optionImage, 'two', 'three', 'four'] } as Question} index={1} />);
+
+    fireEvent.click(optionButton('A'));
+    fireEvent.click(optionButton('C'));
+    fireEvent.click(screen.getByRole('button', { name: 'Check answer' }));
+    fireEvent.click(screen.getByRole('button', { name: 'View Solution' }));
+
+    expect(screen.getAllByTestId('rich-text').filter((node) => node.getAttribute('data-rich-text') === optionImage)).toHaveLength(2);
+  });
+
   it('ticks options instead of grading the first click, then checks the whole set', () => {
     render(<QuestionCard q={multiRow} index={1} />);
     // Nothing is graded on the first tick — a Category III answer is a set.
@@ -81,13 +93,17 @@ describe('QuestionCard — WBJEE Category III (multi-correct)', () => {
   });
 
   it('reveals the whole answer set in the solution header, not just the first option', () => {
-    render(<QuestionCard q={multiRow} index={1} />);
+    const { container } = render(<QuestionCard q={multiRow} index={1} />);
     fireEvent.click(optionButton('A'));
     fireEvent.click(optionButton('C'));
     fireEvent.click(screen.getByRole('button', { name: 'Check answer' }));
     fireEvent.click(screen.getByRole('button', { name: 'View Solution' }));
 
-    expect(screen.getByText(/Correct: A, C \(one \/ three\)/)).toBeTruthy();
+    const correctSummary = container.querySelector('.text-emerald-400.font-bold.font-mono');
+    expect(correctSummary?.textContent).toContain('Correct: A, C (');
+    const richOptionTexts = screen.getAllByTestId('rich-text').map((node) => node.getAttribute('data-rich-text'));
+    expect(richOptionTexts).toContain('one');
+    expect(richOptionTexts).toContain('three');
   });
 
   it('keeps single-correct questions grading on the first click', () => {

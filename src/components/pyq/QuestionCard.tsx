@@ -378,7 +378,7 @@ export const QuestionCard: React.FC<{ q: Question; index: number }> = ({
                 <span className="w-5 h-5 rounded-full border border-slate-600 flex items-center justify-center text-[10px] font-mono shrink-0 font-bold">
                   {String.fromCharCode(65 + optIdx)}
                 </span>
-                <span className="flex-1 mt-0.5 leading-snug">{opt}</span>
+                <div className="flex-1 mt-0.5 leading-snug"><RichText text={opt} /></div>
                 {hasAnswered &&
                   (isMulti ? effectiveCorrectSet.includes(optIdx) : effectiveCorrectIdx !== undefined && optIdx === effectiveCorrectIdx) && (
                     <CheckCircle2 className={`w-4 h-4 shrink-0 ${isPartial && (isMulti ? userChoices : [optIdx]).includes(optIdx) ? 'text-amber-400' : 'text-emerald-400'}`} />
@@ -490,14 +490,20 @@ export const QuestionCard: React.FC<{ q: Question; index: number }> = ({
               Detailed Answer & Solution:
             </span>
             {isMulti && effectiveCorrectSet.length ? (
-              <span className="text-emerald-400 font-bold font-mono">
-                Correct: {optionLetters(effectiveCorrectSet)} ({effectiveCorrectSet.map((i) => q.options[i]).filter(Boolean).join(' / ')})
-              </span>
+              <div className="text-emerald-400 font-bold font-mono">
+                Correct: {optionLetters(effectiveCorrectSet)} (
+                {effectiveCorrectSet.map((i, index) => (
+                  <React.Fragment key={i}>
+                    {index > 0 ? ' / ' : null}
+                    <RichText text={String(options[i] ?? '')} />
+                  </React.Fragment>
+                ))})
+              </div>
             ) : effectiveCorrectIdx !== undefined ? (
-              <span className="text-emerald-400 font-bold font-mono">
+              <div className="text-emerald-400 font-bold font-mono">
                 Correct: Option {String.fromCharCode(65 + effectiveCorrectIdx)}{' '}
-                ({q.options[effectiveCorrectIdx]})
-              </span>
+                (<RichText text={String(options[effectiveCorrectIdx] ?? '')} />)
+              </div>
             ) : (
               <span className="text-amber-300 font-semibold">
                 {checking
@@ -528,13 +534,13 @@ export const QuestionCard: React.FC<{ q: Question; index: number }> = ({
                 <span>Connect AI Intuition & Shortcut Trick</span>
               </div>
               {aiExp.note && (
-                <p className="text-[11px] text-amber-300 bg-amber-950/40 border border-amber-500/30 rounded p-2">
-                  {aiExp.note}
-                </p>
+                <div className="text-[11px] text-amber-300 bg-amber-950/40 border border-amber-500/30 rounded p-2">
+                  <RichText text={aiExp.note} />
+                </div>
               )}
-              <p className="text-slate-300 font-medium">
+              <div className="text-slate-300 font-medium">
                 <RichText text={aiExp.intuition} />
-              </p>
+              </div>
               <div className="text-amber-300 font-mono text-[11px] bg-slate-900 p-2 rounded border border-slate-800">
                 <strong>Shortcut Trick:</strong>{' '}
                 <RichText text={aiExp.shortcutTrick} />
