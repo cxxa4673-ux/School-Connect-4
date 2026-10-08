@@ -96,6 +96,10 @@ window.fetch = async (input: RequestInfo | URL, init?: RequestInit) => {
     return json({
       ok: true,
       total: scoped.length,
+      // The real listing response returns this count in the same request. Keep
+      // the preview honest so both explicit ownership choices (All / My
+      // Uploads) and purge scope 1 can be reviewed visually.
+      mineTotal: q.get('mineOf') ? scoped.filter((r) => r.authorId === q.get('mineOf')).length : undefined,
       questions: scoped.slice(offset, offset + limit).map((r) => ({ ...r, questionType: 'mcq', options: ['A', 'B', 'C', 'D'], correctOptionIndex: 1, explanation: '' })),
     });
   }

@@ -187,7 +187,7 @@ describe('Purge follows the live filters', () => {
     // The scope chips count the FILTERED set (12 mine / 52 total), not the bank's
     // unfiltered numbers — a wrong number next to a delete button is worse than
     // no number.
-    expect(screen.getByRole('button', { name: 'Sirf mere uploads (12)' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: '1 · Mere uploads (12)' })).toBeTruthy();
 
     fireEvent.click(within(target).getByText('Filters hatao'));
     await waitFor(() => expect((screen.getByLabelText('Exam filter') as HTMLSelectElement).value).toBe(''));
@@ -207,12 +207,24 @@ describe('Purge follows the live filters', () => {
     expect((screen.getByText('Delete karein') as HTMLButtonElement).disabled).toBe(true);
   });
 
+  it('explains why option 1 is zero when the rows came from an installed platform bank', async () => {
+    listPlatformQuestions.mockResolvedValue({
+      ok: true,
+      data: { total: 52, mineTotal: 0, questions: [{ ...QUESTION, authorId: '' }] },
+    });
+    await openPurge();
+
+    expect(screen.getByRole('button', { name: '1 · Mere uploads (0)' })).toBeTruthy();
+    expect(screen.getByText(/Installed platform bank option 2 me aata hai/)).toBeTruthy();
+    expect(screen.getByText('PLATFORM BANK')).toBeTruthy();
+  });
+
   it('locks the platform-wide scope while the filter bar is on My Uploads', async () => {
     await openPurge();
-    fireEvent.click(screen.getByRole('button', { name: 'All (52)' }));
+    fireEvent.click(screen.getByRole('button', { name: 'My Uploads (12)' }));
 
-    const allChip = await screen.findByRole('button', { name: 'Poora bank (52)' });
+    const allChip = await screen.findByRole('button', { name: '2 · Poora bank (52)' });
     await waitFor(() => expect((allChip as HTMLButtonElement).disabled).toBe(true));
-    expect(screen.getByText(/sirf aapke uploads delete ho sakte hain/)).toBeTruthy();
+    expect(screen.getByText(/sirf aapke Single Add\/Bulk Import questions delete ho sakte hain/)).toBeTruthy();
   });
 });
