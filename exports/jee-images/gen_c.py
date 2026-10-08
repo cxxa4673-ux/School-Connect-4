@@ -34,7 +34,12 @@ if p:  # commit previous chunk
 wl = json.load(open('worklist_v2.json'))
 by_year = {w['year']: w for w in wl}
 done = set(state['done'])
-files = [e for y in years for e in by_year[y]['files'] if e['f'] not in done]
+allf = [e for y in years for e in by_year[y]['files']]
+cnt = {}
+for e in allf:
+    cnt[e['f']] = cnt.get(e['f'], 0) + 1
+    e['_key'] = e['f'] if cnt[e['f']] == 1 else f"{e['f']}#{cnt[e['f']]}"
+files = [e for e in allf if e['_key'] not in done]
 chunk = files[:n]
 
 lines = []
@@ -59,7 +64,7 @@ for e in chunk:
     if u.lower().endswith('.svg'):
         u = "https://wsrv.nl/?url=" + urllib.parse.quote(u, safe='') + "&output=png&w=1200"
     urls.append(u)
-state['pending'] = {'files': [e['f'] for e in chunk], 'E_new': E_after + len(chunk)}
+state['pending'] = {'files': [e['_key'] for e in chunk], 'E_new': E_after + len(chunk)}
 save()
 print("=== TEXT ===")
 print(TEXT)
