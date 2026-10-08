@@ -14,6 +14,7 @@
 import React from 'react';
 import { Search, User, X, SlidersHorizontal, Download } from 'lucide-react';
 import { Button } from '../ui/Button';
+import { Chip } from '../ui/Chip';
 import { FILTER_ORDER, type FacetOptions, type QuestionFilterKey, type QuestionFilterState } from './questionFilters';
 
 const LABELS: Record<QuestionFilterKey, { label: string; all: string }> = {
@@ -81,9 +82,19 @@ export const QuestionFilterBar: React.FC<Props> = ({
           className="w-full h-8 pl-8 pr-2 rounded-lg bg-slate-800 border border-slate-700 text-slate-100 text-xs placeholder:text-slate-500 focus:outline-none focus:border-indigo-500"
         />
       </div>
-      <Button size="sm" variant={onlyMine ? 'primary' : 'secondary'} onClick={onToggleMine} aria-pressed={onlyMine}>
-        <User className="w-3.5 h-3.5" /> {onlyMine ? `My Uploads (${myTotal})` : `All (${total})`}
-      </Button>
+      {/* Ownership is a real two-way choice, not a mystery toggle. Previously
+          this rendered ONE button labelled with the current state (`All`) and
+          clicking that button silently switched to My Uploads — so an admin
+          quite reasonably concluded that the "mine" system did not exist.
+          Keep both choices visible and mark the active one. */}
+      <div role="group" aria-label="Question ownership filter" className="flex items-center gap-1.5 flex-wrap">
+        <Chip selected={!onlyMine} onClick={() => { if (onlyMine) onToggleMine(); }}>
+          All ({total})
+        </Chip>
+        <Chip selected={onlyMine} onClick={() => { if (!onlyMine) onToggleMine(); }}>
+          <User className="w-3.5 h-3.5" /> My Uploads ({myTotal})
+        </Chip>
+      </div>
       {activeCount > 0 && (
         <Button size="sm" variant="secondary" onClick={onClear}>
           <X className="w-3.5 h-3.5" /> Clear ({activeCount})

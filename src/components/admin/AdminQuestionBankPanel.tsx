@@ -527,7 +527,7 @@ export const AdminQuestionBankPanel: React.FC = () => {
         <div className="min-w-[220px]">
           <h3 className="font-bold text-slate-100 text-sm">📚 Question Bank (PYQ + Practice)</h3>
           <p className="text-[11px] text-slate-400 mt-0.5">
-            Bank: <b className="text-indigo-300">{loadError ? 'unknown (read failed)' : total}</b> · Aapke uploads: <b className="text-emerald-300">{myTotal}</b> · fresh deploy = 0
+            Bank: <b className="text-indigo-300">{loadError ? 'unknown (read failed)' : total}</b> · Aapke manual uploads: <b className="text-emerald-300">{myTotal}</b> · fresh deploy = 0
             <Button variant="ghost" onClick={() => setShowWhy((v) => !v)} className="ml-1.5 text-indigo-300 hover:text-indigo-200 underline underline-offset-2">
               {showWhy ? 'band karein' : 'ye kyun?'}
             </Button>
@@ -562,14 +562,41 @@ export const AdminQuestionBankPanel: React.FC = () => {
             <b className="text-slate-200">Zero fake data policy:</b> Naye deploy pe bank 0 se start hota hai. Demo seed kabhi Supabase me nahi jata.
             {total > 0 ? (
               <>
-                {' '}Abhi bank me <b className="text-slate-200">{total}</b> questions hain — ye platform-wide hain (dusre admins ya purane test rows). Aapke uploads: <b className="text-emerald-300">{myTotal}</b>.
-                {myTotal === 0 && <span className="text-amber-300"> Isliye bina upload ke data dikh raha hai — "My Uploads" pe 0 dikhega (sahi hai), aur Purge All se bank zero kar sakte ho.</span>}
+                {' '}Abhi bank me <b className="text-slate-200">{total}</b> questions hain — ye platform-wide hain (dusre admins ya purane test rows). Aapke manual uploads: <b className="text-emerald-300">{myTotal}</b>.
+                {myTotal === 0 && <span className="text-amber-300"> Installed Question Banks platform content hote hain, isliye "My Uploads" me count nahi hote. Unhe filtered option 2 se delete kiya ja sakta hai.</span>}
               </>
             ) : (
               <span className="text-emerald-300"> Abhi bank khali hai — sahi hai, koi fake data nahi.</span>
             )}
           </div>
         </div>
+      )}
+
+      {/* Keep filters directly under the Question Bank header/Purge action.
+          They used to render after the large Single Add and Bulk Import panels;
+          opening either one pushed the controls below the fold and made the
+          filtered-purge feature look absent. */}
+      <label htmlFor="question-filter-exam" className="sr-only">Filter bank by exam</label>
+      <QuestionFilterBar
+        filters={f.filters}
+        options={f.options}
+        onFilterChange={f.setFilter}
+        search={f.search}
+        onSearchChange={f.setSearch}
+        onlyMine={f.onlyMine}
+        onToggleMine={f.toggleOnlyMine}
+        onClear={f.clearAll}
+        activeCount={f.activeCount}
+        total={total}
+        myTotal={myTotal}
+        facetsLoading={f.facetsLoading}
+        truncated={f.facetsTruncated}
+      />
+      {f.filters.exam === 'NEET UG' && (
+        <select value={filterPaper} aria-label="Filter bank by NEET paper" onChange={(e) => setFilterPaper(e.target.value)} className={`${inputCls} max-w-md text-xs`}>
+          <option value="">Sab NEET papers & practice</option>
+          {neetPaperReferences.map((paper) => <option key={paper.shiftOrSet} value={paper.shiftOrSet}>{paper.shiftOrSet}</option>)}
+        </select>
       )}
 
       {/* PURGE — hard delete, so the TARGET is spelled out (scope + the filters
@@ -583,8 +610,8 @@ export const AdminQuestionBankPanel: React.FC = () => {
             <div>
               <h4 className="font-bold text-rose-100 text-sm">Questions permanently delete karein</h4>
               <p className="text-[11px] text-rose-200/70 mt-0.5">
-                Ye hard delete hai — undo nahi hota, backup nahi banta. Neeche wale filters hi delete honge,
-                poora bank nahi (filters hata denge to poora bank target ho jayega).
+                Ye hard delete hai — undo nahi hota, backup nahi banta. Upar filter bar mein jo filters active hain wahi apply honge;
+                filters hata denge to selected scope ka poora bank target ho jayega.
               </p>
             </div>
           </div>
@@ -592,9 +619,9 @@ export const AdminQuestionBankPanel: React.FC = () => {
           <div className="rounded-xl bg-slate-950/60 border border-rose-500/20 p-2.5 space-y-1.5" data-testid="purge-target">
             <p className="text-[11px] text-rose-100/90">
               {purgeFilterChips.length > 0 ? (
-                <>Target: <b>{purgeScope === 'mine' ? 'aapke uploads' : 'poora bank'}</b> — in filters ke matches:</>
+                <>Target: <b>{purgeScope === 'mine' ? 'aapke manual uploads' : 'sabhi filtered questions'}</b> — in filters ke matches:</>
               ) : (
-                <>Koi filter nahi — target: <b>{purgeScope === 'mine' ? 'aapke saare uploads' : 'poora bank'}</b>.</>
+                <>Koi filter nahi — target: <b>{purgeScope === 'mine' ? 'aapke saare manual uploads' : 'poora bank'}</b>.</>
               )}
             </p>
             {purgeFilterChips.length > 0 && (
@@ -611,10 +638,12 @@ export const AdminQuestionBankPanel: React.FC = () => {
 
           <div className="flex items-center gap-1.5 flex-wrap">
             {([
-              { id: 'mine', label: `Sirf mere uploads (${myTotal})` },
+              // Number both scopes so the two destructive systems stay visible
+              // and map directly to the explanation next to them.
+              { id: 'mine', label: `1 · Mere uploads (${myTotal})` },
               // With filters on, "(total)" is the FILTERED total — calling that
               // "Poora bank" would promise a bigger delete than it does.
-              { id: 'all', label: purgeFilterChips.length > 0 ? `Filters ke matches, sabhi admins (${total})` : `Poora bank (${total})` },
+              { id: 'all', label: purgeFilterChips.length > 0 ? `2 · Sabhi filtered (${total})` : `2 · Poora bank (${total})` },
             ] as const).map((opt) => (
               <Chip
                 key={opt.id}
@@ -630,10 +659,12 @@ export const AdminQuestionBankPanel: React.FC = () => {
             ))}
             <span className="text-[11px] text-rose-200/70">
               {purgeAllLocked
-                ? 'Filter bar "My Uploads" pe hai — sirf aapke uploads delete ho sakte hain.'
+                ? 'Filter bar "My Uploads" pe hai — sirf aapke Single Add/Bulk Import questions delete ho sakte hain.'
                 : purgeScope === 'mine'
-                  ? 'Dusre admins ka data safe rahega.'
-                  : 'Dusre admins ke uploads bhi delete ho jayenge.'}
+                  ? myTotal === 0
+                    ? 'Aapke manual matches 0 hain. Installed platform bank option 2 me aata hai.'
+                    : 'Sirf aapke Single Add/Bulk Import questions; platform bank aur dusre admins safe rahenge.'
+                  : 'Platform bank aur dusre admins ke matching questions bhi delete ho jayenge.'}
             </span>
           </div>
           <p className="text-[11px] text-rose-200/80">
@@ -809,31 +840,6 @@ export const AdminQuestionBankPanel: React.FC = () => {
         </div>
       )}
 
-      {/* Filters: dropdowns built from the bank itself, every field sent to the
-          server — so search and filters cover the full bank, not just this page. */}
-      <label htmlFor="question-filter-exam" className="sr-only">Filter bank by exam</label>
-      <QuestionFilterBar
-        filters={f.filters}
-        options={f.options}
-        onFilterChange={f.setFilter}
-        search={f.search}
-        onSearchChange={f.setSearch}
-        onlyMine={f.onlyMine}
-        onToggleMine={f.toggleOnlyMine}
-        onClear={f.clearAll}
-        activeCount={f.activeCount}
-        total={total}
-        myTotal={myTotal}
-        facetsLoading={f.facetsLoading}
-        truncated={f.facetsTruncated}
-      />
-      {f.filters.exam === 'NEET UG' && (
-        <select value={filterPaper} aria-label="Filter bank by NEET paper" onChange={(e) => setFilterPaper(e.target.value)} className={`${inputCls} max-w-md text-xs`}>
-          <option value="">Sab NEET papers & practice</option>
-          {neetPaperReferences.map((paper) => <option key={paper.shiftOrSet} value={paper.shiftOrSet}>{paper.shiftOrSet}</option>)}
-        </select>
-      )}
-
       {/* List — skeleton rows only on the very first load; later page/filter
           changes keep the previous rows visible (dimmed) until the next page
           arrives, so the layout never jumps and the pager stays reachable. */}
@@ -883,7 +889,9 @@ export const AdminQuestionBankPanel: React.FC = () => {
                     <span>{q.explanation?.trim() ? 'Detailed solution added' : '⚠ Solution missing'}</span>
                     {q.authorId === currentUser.id
                       ? <span className="px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 text-[10px]">MY UPLOAD</span>
-                      : <span className="px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300 text-[10px]" title="Dusre admin ka upload — edit/withdraw karne se pehle confirm karna hoga">DUSRE ADMIN KA</span>}
+                      : q.authorId
+                        ? <span className="px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300 text-[10px]" title="Dusre admin ka upload — edit/withdraw karne se pehle confirm karna hoga">DUSRE ADMIN KA</span>
+                        : <span className="px-1.5 py-0.5 rounded bg-indigo-500/15 text-indigo-300 text-[10px]" title="Question Banks installer se aaya official platform content">PLATFORM BANK</span>}
                   </p>
                 </div>
                 <div className="flex gap-1.5">

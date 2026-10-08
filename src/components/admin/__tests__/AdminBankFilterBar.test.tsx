@@ -97,6 +97,22 @@ describe.each([
     expect(screen.queryByPlaceholderText('Year')).toBeNull();
   });
 
+  it('keeps All and My Uploads visible as two explicit ownership choices', async () => {
+    render(<Panel />);
+    await waitFor(() => expect(listPlatformQuestions).toHaveBeenCalled());
+
+    const all = screen.getByRole('button', { name: 'All (15)' });
+    const mine = screen.getByRole('button', { name: 'My Uploads (0)' });
+    expect(all.getAttribute('aria-pressed')).toBe('true');
+    expect(mine.getAttribute('aria-pressed')).toBe('false');
+
+    fireEvent.click(mine);
+    await waitFor(() => expect(listPlatformQuestions).toHaveBeenCalledWith(
+      expect.objectContaining({ authorId: 'admin-1' }), expect.anything(),
+    ));
+    expect(screen.getByRole('button', { name: /My Uploads/ }).getAttribute('aria-pressed')).toBe('true');
+  });
+
   it('fills the dropdowns from the bank, with row counts', async () => {
     render(<Panel />);
 
