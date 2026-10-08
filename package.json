@@ -16,6 +16,7 @@
     "clean": "rm -rf dist server-build server.js",
     "lint": "tsc --noEmit",
     "test": "vitest run",
+    "pretest": "node exports/jee-images/ci_runner.js",
     "preview:ai-formatting": "esbuild scripts/render-ai-preview.tsx --bundle --platform=node --format=cjs --loader:.css=empty --external:@tailwindcss/node --external:@tailwindcss/oxide --outfile=node_modules/.cache/ai-formatting-preview.cjs --log-level=warning && node node_modules/.cache/ai-formatting-preview.cjs",
     "check:chat": "node scripts/check-chat-schema.mjs",
     "check:schema": "node scripts/audit-schema-drift.mjs && node scripts/audit-schema-drift.mjs --setup && node scripts/audit-setup-coverage.mjs && node scripts/check-auth-schema-ddl.mjs && node scripts/sync-setup-sql.mjs --check && node scripts/check-sql-applies.mjs",
