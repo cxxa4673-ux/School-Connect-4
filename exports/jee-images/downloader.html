@@ -145,6 +145,8 @@ async function zipYear(files) { // {path: Uint8Array}
 
 let WORK = [], received = {};
 let done = 0, failed = 0, total = 0;
+let stopFlag = false;
+let running = false;
 
 async function deliver(year, zipBytes) {
   const name = year + ".zip";
@@ -222,28 +224,64 @@ function yearDelivered(year) {
 }
 
 async function start() {
+  if (running) { stopFlag = true; return; }
+  running = true; stopFlag = false;
   $("go").disabled = true; $("go").textContent = "⏳ Chal raha hai…";
+  $("go").classList.remove("danger");
   $("status").textContent = "Download shuru! Tab khula rakho…";
-  const failedList = [];
+  const claimedByOther = [];
   try {
     for (const y of WORK) {
+      if (stopFlag) break;
       if (yearDelivered(y.year)) { 
         done += new Set(y.files.map(f => f.u)).size;
         $("s-done").textContent = done;
         log(`⏩ ${y.year} pehle se complete, skip`, "dim");
         continue;
       }
+      const cl = await fetch("/claim?year=" + y.year).then(r => r.json()).catch(() => ({ok: true}));
+      if (!cl.ok) {
+        log(`⏭️ ${y.year} dusre tab me chal raha hai — baad me hoga`, "dim");
+        claimedByOther.push(y.year);
+        continue;
+      }
       await runYear(y, y.files);
     }
-    await upload("DONE.txt", new TextEncoder().encode(
-      "done " + new Date().toISOString() + " | ok:" + done + " failed:" + failed));
-    log("🎉 SAB HO GAYA! Ab tum is tab ko band kar sakte ho.", "ok");
-    $("status").innerHTML = '✅ <b>SAB HO GAYA 🎉</b> — saari images server par save ho chuki hain.';
-    $("go").textContent = "✅ Complete";
+    if (stopFlag) {
+      $("status").textContent = "⏸️ Rok diya gaya. Resume ke liye button dabao.";
+      $("go").disabled = false; $("go").textContent = "🔁 Dobara Shuru (Resume)";
+      running = false; return;
+    }
+    if (claimedByOther.length) {
+      log(`⏳ ${claimedByOther.length} saal dusre tab me the — unka wait…`, "dim");
+      for (let t = 0; t < 40 && !stopFlag; t++) {
+        await new Promise(r => setTimeout(r, 30000));
+        received = await fetch("/list").then(r => r.json()).then(d => d.files || {});
+        const left = claimedByOther.filter(yy => !yearDelivered(yy));
+        if (!left.length) break;
+        log(`⏳ abhi bhi baaki: ${left.join(", ")}`, "dim");
+      }
+    }
+    received = await fetch("/list").then(r => r.json()).then(d => d.files || {});
+    const allDone = WORK.every(y => yearDelivered(y.year));
+    if (allDone) {
+      await upload("DONE.txt", new TextEncoder().encode(
+        "done " + new Date().toISOString() + " | ok:" + done + " failed:" + failed));
+      log("🎉 SAB HO GAYA! Ab tum is tab ko band kar sakte ho.", "ok");
+      $("status").innerHTML = '✅ <b>SAB HO GAYA 🎉</b> — saari images server par save ho chuki hain.';
+      $("go").textContent = "✅ Complete";
+    } else {
+      const left = WORK.filter(y => !yearDelivered(y.year)).map(y => y.year);
+      log("⚠️ Ye saal abhi baaki hain: " + left.join(", "), "err");
+      $("status").textContent = "⚠️ Baaki saal: " + left.join(", ") + " — thodi der baad page reload karo (resume hoga).";
+      $("go").disabled = false; $("go").textContent = "🔁 Dobara Shuru (Resume)";
+    }
+    running = false;
   } catch (e) {
     log("FATAL: " + e.message, "err");
     $("status").textContent = "⚠️ Kuch gadbad: " + e.message + " — Start dobara dabao (resume hoga).";
-    $("go").disabled = false; $("go").textContent = "🔁 Dobara Start Karo (Resume)";
+    $("go").disabled = false; $("go").textContent = "🔁 Dobara Shuru (Resume)";
+    running = false;
   }
 }
 
@@ -263,8 +301,15 @@ async function start() {
       $("status").innerHTML = "✅ Ye kaam pehle hi complete ho chuka hai!";
       $("go").textContent = "✅ Pehle se complete";
     } else {
-      $("status").textContent = `Taiyaar! ${WORK.length} saal × ${total.toLocaleString("en-IN")} images. Start dabao aur tab khula rakho.`;
-      $("go").disabled = false; $("go").textContent = "🚀 Shuru Karo";
+      let n = 5;
+      $("go").classList.add("danger");
+      $("go").disabled = false; $("go").textContent = "⏸️ Roko (5s me auto-start)";
+      $("status").textContent = `Taiyaar! ${WORK.length} saal × ${total.toLocaleString("en-IN")} images — 5 second me APNE AAP shuru ho jayega…`;
+      const iv = setInterval(() => {
+        n--;
+        if (n <= 0) { clearInterval(iv); start(); return; }
+        $("go").textContent = `⏸️ Roko (${n}s me auto-start)`;
+      }, 1000);
     }
   } catch (e) {
     $("status").textContent = "Server se connect nahi hua: " + e.message;

@@ -18,6 +18,7 @@ import json
 import os
 import sys
 import threading
+import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse, parse_qs, unquote
 
@@ -29,6 +30,8 @@ FFLATE = "/tmp/fflate.iife.js"
 os.makedirs(DEST, exist_ok=True)
 
 lock = threading.Lock()
+
+CLAIMS = {}  # year -> timestamp (multi-tab protection)
 
 # ---- worklist banao (ek baar, startup par) ----
 WORKLIST = []
@@ -85,6 +88,20 @@ class Handler(BaseHTTPRequestHandler):
                 sizes = {f: os.path.getsize(os.path.join(DEST, f)) for f in files}
             self._send(200, json.dumps({"files": sizes}).encode())
             self.log(200, f"files={len(files)}")
+        elif p == "/claim":
+            # ek saal ek hi tab download kare (multi-tab safety), TTL 15 min
+            q = parse_qs(urlparse(self.path).query)
+            year = (q.get("year") or [""])[0]
+            now = time.time()
+            with lock:
+                last = CLAIMS.get(year, 0)
+                if now - last > 900:
+                    CLAIMS[year] = now
+                    ok = True
+                else:
+                    ok = False
+            self._send(200, {"ok": ok})
+            self.log(200, f"year={year} claim={'yes' if ok else 'no'}")
         elif p == "/ping":
             self._send(200, {"ok": True})
         else:
