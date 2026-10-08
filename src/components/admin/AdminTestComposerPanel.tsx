@@ -18,6 +18,7 @@
 import React from 'react';
 import { Play, RefreshCw, CheckCircle2, AlertCircle, Info, ListChecks, X } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
+import { RichText } from '../../utils/mathRenderer';
 import { Button } from '../ui/Button';
 import { Chip } from '../ui/Chip';
 import { QuestionFilterBar } from './QuestionFilterBar';
@@ -386,7 +387,7 @@ export const AdminTestComposerPanel: React.FC = () => {
               <div key={q.id} className="flex items-start gap-2 p-3.5 rounded-xl border bg-indigo-500/10 border-indigo-500/40">
                 <span className="text-xs font-bold text-indigo-300 mt-0.5 w-5 shrink-0">{i + 1}.</span>
                 <div className="flex-1 min-w-0">
-                  <p className="text-sm text-slate-100">{q.questionText.slice(0, 140)}{q.questionText.length > 140 ? '…' : ''}</p>
+                  <div className="text-sm text-slate-100 line-clamp-2 max-h-20 overflow-hidden"><RichText text={q.questionText} /></div>
                   <p className="text-[11px] text-slate-500 mt-1 flex flex-wrap gap-x-2">
                     <span className="px-1.5 py-0.5 rounded bg-indigo-500/15 text-indigo-300">{q.examType}</span>
                     <span>{q.subject}</span><span>· {q.chapter}</span>
@@ -435,10 +436,10 @@ export const AdminTestComposerPanel: React.FC = () => {
                   selected.has(q.id) ? 'bg-indigo-500/15 border-indigo-500/60' : 'bg-slate-900 border-slate-800 hover:border-slate-600'
                 }`} stateful>
                 <div className="flex items-start justify-between gap-2">
-                  <p className="text-sm text-slate-100 min-w-0">
-                    {q.questionText.slice(0, 140)}{q.questionText.length > 140 ? '…' : ''}
+                  <div className="text-sm text-slate-100 min-w-0 line-clamp-2 max-h-20 overflow-hidden">
+                    <RichText text={q.questionText} />
                     {q.authorId === currentUser.id && <span className="text-emerald-400 text-[10px]"> (MY)</span>}
-                  </p>
+                  </div>
                   <span className={`shrink-0 px-2 py-1 rounded-md text-[10px] font-bold ${selected.has(q.id) ? 'bg-emerald-600 text-white' : 'bg-indigo-600/80 text-indigo-50'}`}>{selected.has(q.id) ? '✓ Added' : '+ Add'}</span>
                 </div>
                 <p className="text-[11px] text-slate-500 mt-1 flex flex-wrap gap-x-2">

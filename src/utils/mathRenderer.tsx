@@ -77,14 +77,50 @@ const INLINE_CLASSES: Record<InlineTone, { strong: string; em: string; code: str
 };
 
 /**
- * Question figures: the ExamGOAL JEE Main PYQ bank ships images as markdown
- * `![fig](https://…cdn.examgoal.net/…)`. Only HTTPS images from these CDN
- * hosts render as <img> — any other URL stays plain text, so AI output or a
- * malicious question can never turn this into a tracking pixel / hotlink.
+ * Question figures can come from the bank's trusted ExamGOAL CDN or from this
+ * app's own version-controlled `public/question-assets/` directory. Keep this
+ * deliberately narrow: arbitrary image hosts can track students or hotlink
+ * unexpected content, and the `/blob/` GitHub page is HTML rather than an image.
  */
 const IMAGE_HOST_ALLOWLIST = /(^|\.)cdn\.examgoal\.net$/i;
+const LOCAL_QUESTION_ASSET_ROOT = '/question-assets/';
+const LOCAL_QUESTION_ASSET_ORIGIN = 'https://school-connect-assets.invalid';
+
+function allowedLocalQuestionAssetSrc(url: string): string | null {
+  // Only same-origin root-relative paths from the public question asset folder
+  // are accepted. In particular, reject protocol-relative URLs (`//host/...`)
+  // and all other local app paths.
+  if (!url.startsWith('/') || url.startsWith('//') || url.includes('\\')) return null;
+
+  try {
+    const parsed = new URL(url, LOCAL_QUESTION_ASSET_ORIGIN);
+    if (parsed.origin !== LOCAL_QUESTION_ASSET_ORIGIN || !parsed.pathname.startsWith(LOCAL_QUESTION_ASSET_ROOT)) {
+      return null;
+    }
+
+    const segments = parsed.pathname.slice(LOCAL_QUESTION_ASSET_ROOT.length).split('/');
+    if (!segments.length || segments.some((segment) => {
+      if (!segment) return true;
+      try {
+        const decoded = decodeURIComponent(segment);
+        return decoded === '.' || decoded === '..' || decoded.includes('/') || decoded.includes('\\') || decoded.includes('\0');
+      } catch {
+        return true;
+      }
+    })) {
+      return null;
+    }
+
+    return `${parsed.pathname}${parsed.search}${parsed.hash}`;
+  } catch {
+    return null;
+  }
+}
 
 function allowedImageSrc(url: string): string | null {
+  const localSrc = allowedLocalQuestionAssetSrc(url);
+  if (localSrc) return localSrc;
+
   try {
     const parsed = new URL(url);
     if (parsed.protocol !== 'https:') return null;

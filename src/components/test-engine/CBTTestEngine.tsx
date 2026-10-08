@@ -887,7 +887,7 @@ export const CBTTestEngine: React.FC = () => {
                             answer circles used everywhere else. */}
                         {multi ? (isSelected ? '✓' : '') : String.fromCharCode(65 + optIdx)}
                       </span>
-                      <span className="flex-1 leading-relaxed"><RichText text={opt} /></span>
+                      <div className="flex-1 leading-relaxed"><RichText text={opt} /></div>
                     </Button>
                   );
                 })}
@@ -1081,7 +1081,7 @@ export const CBTTestEngine: React.FC = () => {
                     <span>Q{idx + 1}. {q.subject} - {q.chapter}</span>
                     <span>{q.difficulty}</span>
                   </div>
-                  <p className="text-slate-100"><RichText text={q.questionText} /></p>
+                  <div className="text-slate-100"><RichText text={q.questionText} /></div>
                 </div>
               ))}
             </div>

@@ -162,10 +162,10 @@ function QuizView({ questions }: { questions: StudyQuizQuestion[] }) {
             transition={{ delay: reduceMotion ? 0 : qi * 0.05, duration: 0.3 }}
             className={`${cardCls} p-4`}
           >
-            <p className="text-sm font-semibold text-slate-100 mb-3">
+            <div className="text-sm font-semibold text-slate-100 mb-3">
               <span className="text-slate-500 mr-1.5">Q{qi + 1}.</span>
               {renderRichText(q.question)}
-            </p>
+            </div>
             <div className="grid gap-2 sm:grid-cols-2">
               {q.options.map((opt, oi) => {
                 const isCorrect = oi === q.answerIndex;
@@ -204,18 +204,18 @@ function QuizView({ questions }: { questions: StudyQuizQuestion[] }) {
 
             <AnimatePresence initial={false}>
               {answered && q.explanation && (
-                <motion.p
+                <motion.div
                   initial={reduceMotion ? { opacity: 0 } : { opacity: 0, height: 0 }}
                   animate={reduceMotion ? { opacity: 1 } : { opacity: 1, height: 'auto' }}
                   exit={reduceMotion ? { opacity: 0 } : { opacity: 0, height: 0 }}
                   transition={{ duration: 0.25 }}
                   className="overflow-hidden text-xs text-slate-400"
                 >
-                  <span className="mt-3 block border-t border-slate-700 pt-2.5">
+                  <div className="mt-3 border-t border-slate-700 pt-2.5">
                     <span className="font-semibold text-slate-300">Explanation: </span>
                     {renderRichText(q.explanation)}
-                  </span>
-                </motion.p>
+                  </div>
+                </motion.div>
               )}
             </AnimatePresence>
           </motion.div>

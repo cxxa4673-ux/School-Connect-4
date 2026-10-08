@@ -14,6 +14,7 @@ import {
 } from '../../lib/ncertScope';
 import { Sparkles, BookOpen, Search, X, CircleCheck as CheckCircle2, Bookmark } from 'lucide-react';
 import { Button } from '../ui/Button';
+import { RichText } from '../../utils/mathRenderer';
 
 type NcertSubject =
   | 'Physics'
@@ -942,12 +943,12 @@ export const NCERTHub: React.FC<NCERTHubProps> = ({ onShowSchoolLibrary }) => {
                 <h3 className="text-sm font-bold text-white leading-snug">{ch.title}</h3>
 
                 <div className="p-3 rounded-lg bg-slate-950 border border-slate-800 text-xs text-slate-300 italic">
-                  "{ch.readSnippet}"
+                  <RichText text={`\"${ch.readSnippet}\"`} />
                 </div>
 
                 <div className="p-2.5 rounded-lg bg-amber-950/30 border border-amber-500/30 text-xs text-amber-200">
                   <strong>NCERT Exam Trap: </strong>
-                  {ch.aiTrapWarning}
+                  <RichText text={ch.aiTrapWarning} />
                 </div>
               </div>
 
@@ -1042,7 +1043,7 @@ export const NCERTHub: React.FC<NCERTHubProps> = ({ onShowSchoolLibrary }) => {
                     <span className="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-300 font-bold flex items-center justify-center shrink-0 text-[11px]">
                       {idx + 1}
                     </span>
-                    <span>{pt}</span>
+                    <div className="min-w-0"><RichText text={pt} /></div>
                   </div>
                 ))}
               </div>
@@ -1057,11 +1058,11 @@ export const NCERTHub: React.FC<NCERTHubProps> = ({ onShowSchoolLibrary }) => {
                 </h4>
                 {activeReadingChapter.exemplarProblems.map((prob, idx) => (
                   <div key={idx} className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2 text-xs">
-                    <p className="font-semibold text-white">{prob.question}</p>
+                    <div className="font-semibold text-white"><RichText text={prob.question} /></div>
                     <div className="p-2.5 rounded-lg bg-emerald-950/40 border border-emerald-500/40 text-emerald-200">
-                      <strong>Answer: </strong> {prob.answer}
+                      <strong>Answer: </strong><RichText text={prob.answer} />
                     </div>
-                    <p className="text-slate-300 leading-relaxed text-[11px]"><strong className="text-slate-200">Explanation: </strong>{prob.explanation}</p>
+                    <div className="text-slate-300 leading-relaxed text-[11px]"><strong className="text-slate-200">Explanation: </strong><RichText text={prob.explanation} /></div>
                   </div>
                 ))}
               </div>

@@ -95,6 +95,7 @@ The two "added" columns sum to the exact per-year question count in `data/questi
 
 ### QA checks and correction
 - The bank has 2,750 questions, 17 papers, four options per question, in-range answer keys (single index or Category III set), resolved paper references, and non-empty explanations. All image references resolve to files on disk.
+- Follow-up repo-wide asset check (2026-10-08): restored 55 missing Category III option PNGs already referenced by the bank from the cited `medriid/pyq` export. The WBJEE bank now has 1,370 unique image paths, all resolving to 1,370 committed files under `public/question-assets/wbjee/`; no referenced WBJEE diagram is missing.
 - Final solution-consistency check caught a source-data typo: `wbjee-pyq-2009-phys-0001` keyed option C, while the source text said `1969.68 V` and the solution computed `169.68 V`. Corrected option C to `169.68 V` in both the question archive and install bundle; key remains C.
 - This validates the stored structure and the noted manual correction; repository-provided keys are not an independently certified WBJEEB answer key.
 
@@ -124,7 +125,7 @@ Multi-select support ab end-to-end hai (`multi_correct` question type, `correctO
 - 2026 questions are not included in this extraction.
 - WBJEE 2008 and earlier were not found in the scanned source repository.
 
-**Conclusion:** `data/question-banks/wbjee-pyq.json` contains 2,750 questions from 2009–2025 — 2,499 single-correct and 251 Category III multiple-correct, each with a verified answer key (set), explanation and chapter tags. The Admin Question Bank Manager installs all 2,750 questions across 17 year-wise papers; 1,187+ diagram assets are included.
+**Conclusion:** `data/question-banks/wbjee-pyq.json` contains 2,750 questions from 2009–2025 — 2,499 single-correct and 251 Category III multiple-correct, each with a verified answer key (set), explanation and chapter tags. The Admin Question Bank Manager installs all 2,750 questions across 17 year-wise papers; the follow-up asset check confirms all 1,370 unique question, option and solution image paths resolve to committed assets.
 
 ## 7. Multi-correct re-import — per-year found vs added
 

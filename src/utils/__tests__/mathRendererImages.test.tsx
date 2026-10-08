@@ -1,10 +1,9 @@
 /**
  * @vitest-environment jsdom
  *
- * Question figures: the ExamGOAL JEE Main PYQ bank ships images as markdown
- * `![fig](https://…cdn.examgoal.net/…)`. renderMarkdownInline must render ONLY
- * https images from the examgoal CDN allowlist as <img>; every other URL stays
- * plain text (no tracking pixels / hotlinks from AI output or imported data).
+ * Question figures: trusted ExamGOAL CDN images and same-origin files under
+ * `public/question-assets/` may render as <img>. Every other URL stays plain
+ * text (no arbitrary tracking pixels / hotlinks from AI output or imported data).
  */
 import { describe, expect, it } from 'vitest';
 import React from 'react';
@@ -29,11 +28,33 @@ describe('renderMarkdownInline question figures', () => {
     }
   });
 
+  it('renders same-origin files from the repo public/question-assets directory', () => {
+    const out = html('![WBJEE diagram](/question-assets/wbjee/2009/circuit.png)');
+    expect(out).toContain('<img');
+    expect(out).toContain('src="/question-assets/wbjee/2009/circuit.png"');
+    expect(out).toContain('alt="WBJEE diagram"');
+  });
+
+  it('keeps other local paths, protocol-relative URLs, and traversal attempts as text', () => {
+    for (const url of [
+      '/profile/avatar.png',
+      '//evil.example.com/pixel.png',
+      '/question-assets/../private.png',
+      '/question-assets/%2e%2e/private.png',
+      '/question-assets/%2f%2e%2e%2fprivate.png',
+    ]) {
+      const out = html(`![fig](${url})`);
+      expect(out).not.toContain('<img');
+      expect(out).toContain('![fig](');
+    }
+  });
+
   it('keeps non-allowlisted hosts as plain text', () => {
     for (const url of [
       'https://evil.example.com/pixel.png',
       'https://cdnexamgoal.net/x.png', // missing dot boundary
       'https://examgoal.net.evil.com/x.png',
+      'https://raw.githubusercontent.com/cxxa4673-ux/School-Connect-4/main/public/question-assets/x.png',
     ]) {
       const out = html(`![fig](${url})`);
       expect(out).not.toContain('<img');

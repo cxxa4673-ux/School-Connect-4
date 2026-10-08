@@ -385,7 +385,7 @@ export const BookmarksView: React.FC = () => {
                   </Button>
                 </div>
 
-                <p className="text-xs sm:text-sm text-slate-100 font-medium leading-relaxed whitespace-pre-line"><RichText text={q.questionText} /></p>
+                <div className="text-xs sm:text-sm text-slate-100 font-medium leading-relaxed whitespace-pre-line"><RichText text={q.questionText} /></div>
 
                 {!isNumerical && options.length === 0 && (
                   <div className="rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs text-amber-200">
@@ -401,7 +401,7 @@ export const BookmarksView: React.FC = () => {
                   {(!isNumerical ? options : []).map((opt, idx) => (
                     <div
                       key={idx}
-                      className={`p-2.5 rounded-lg border flex items-center gap-2 ${
+                      className={`p-2.5 rounded-lg border flex items-start gap-2 ${
                         (isMulti ? correctSet.includes(idx) : idx === q.correctOptionIndex)
                           ? 'bg-emerald-950/40 border-emerald-500/50 text-emerald-200 font-bold'
                           : 'bg-slate-800/60 border-slate-700 text-slate-300'
@@ -410,7 +410,7 @@ export const BookmarksView: React.FC = () => {
                       <span className="w-5 h-5 rounded-full border border-slate-600 flex items-center justify-center font-mono text-[10px] font-bold">
                         {String.fromCharCode(65 + idx)}
                       </span>
-                      <span><RichText text={opt} /></span>
+                      <div className="min-w-0"><RichText text={opt} /></div>
                     </div>
                   ))}
                 </div>

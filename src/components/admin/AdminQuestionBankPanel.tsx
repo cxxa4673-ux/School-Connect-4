@@ -136,7 +136,7 @@ const QuestionPreview: React.FC<{
     <div className="rounded-xl bg-slate-950 border border-dashed border-indigo-500/40 p-3 space-y-2">
       <p className="text-[10px] font-bold uppercase tracking-wide text-indigo-300">👁 Preview — student ko aisa dikhega</p>
       {questionText.trim() && (
-        <p className="text-sm text-slate-100"><RichText text={questionText} /></p>
+        <div className="text-sm text-slate-100"><RichText text={questionText} /></div>
       )}
       {options.some((o) => o.trim()) && (
         <div className="grid sm:grid-cols-2 gap-1.5 text-xs">
@@ -707,6 +707,7 @@ export const AdminQuestionBankPanel: React.FC = () => {
       {showAdd && (
         <div className="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2.5">
           <textarea value={draft.questionText} onChange={(e) => setDraft((d) => ({ ...d, questionText: e.target.value }))} rows={2} placeholder="Question ka text…" className={inputCls} />
+          <p className="text-[11px] text-slate-500">Repo image: <code className="text-slate-300">![diagram](/question-assets/folder/file.png)</code> — image file ko <code>public/question-assets/</code> mein commit/push karein. Yahi syntax option aur solution mein bhi use hota hai.</p>
           {/* Question type: single answer (default) or WBJEE Category III
               (one or more correct). Switching modes carries the key across so
               picking a type never silently drops the answer you just chose. */}
@@ -825,14 +826,27 @@ export const AdminQuestionBankPanel: React.FC = () => {
               {parsed.errors.slice(0, 5).map((e, i) => <p key={i} className="text-amber-300">⚠ {e}</p>)}
               {parsed.items.slice(0, 3).map((q, i) => (
                 <div key={i} className="text-slate-400 border-t border-slate-800 pt-1.5 space-y-0.5">
-                  <p>• {q.questionText.slice(0, 120)} [{q.examType} · {q.subject} · {q.chapter} · {q.topic || 'topic missing'} · {q.year || 'year missing'}]</p>
-                  <p>
+                  <div className="line-clamp-2 max-h-16 overflow-hidden">• <RichText text={q.questionText} /> [{q.examType} · {q.subject} · {q.chapter} · {q.topic || 'topic missing'} · {q.year || 'year missing'}]</div>
+                  <div>
                     Paper: {q.shiftOrSet || 'unspecified'} · Answer:{' '}
-                    {q.questionType === 'multi_correct'
-                      ? `${optionLetters(q.correctOptionIndices)} (${normalizeIndices(q.correctOptionIndices).map((i) => q.options[i]).filter(Boolean).join(' / ')})`
-                      : `${String.fromCharCode(65 + q.correctOptionIndex)} (${q.options[q.correctOptionIndex]})`}
-                  </p>
-                  <p>Solution: {q.explanation?.trim().slice(0, 140) || '⚠ Not provided'}</p>
+                    {q.questionType === 'multi_correct' ? (
+                      <>
+                        {optionLetters(q.correctOptionIndices)} (
+                        {normalizeIndices(q.correctOptionIndices).map((optionIndex, answerIndex) => (
+                          <React.Fragment key={optionIndex}>
+                            {answerIndex > 0 ? ' / ' : null}
+                            <RichText text={String(q.options[optionIndex] ?? '')} />
+                          </React.Fragment>
+                        ))})
+                      </>
+                    ) : (
+                      <>
+                        {String.fromCharCode(65 + q.correctOptionIndex)} (
+                        <RichText text={String(q.options[q.correctOptionIndex] ?? '')} />)
+                      </>
+                    )}
+                  </div>
+                  <div className="line-clamp-2 max-h-16 overflow-hidden"><strong>Solution:</strong> <RichText text={q.explanation?.trim() || '⚠ Not provided'} /></div>
                 </div>
               ))}
             </div>
@@ -870,8 +884,8 @@ export const AdminQuestionBankPanel: React.FC = () => {
             <div key={q.id} className="rounded-xl bg-slate-900 border border-slate-800 p-3.5">
               <div className="flex items-start justify-between gap-2 flex-wrap">
                 <div className="flex-1 min-w-[220px]">
-                  <p className="text-sm text-slate-100 line-clamp-2"><RichText text={q.questionText} /></p>
-                  <p className="text-[11px] text-slate-500 mt-1 flex flex-wrap gap-x-2">
+                  <div className="text-sm text-slate-100 line-clamp-2 max-h-20 overflow-hidden"><RichText text={q.questionText} /></div>
+                  <div className="text-[11px] text-slate-500 mt-1 flex flex-wrap gap-x-2">
                     <span className="px-1.5 py-0.5 rounded bg-indigo-500/15 text-indigo-300">{q.examType}</span>
                     <span>{q.subject}</span><span>· {q.chapter}</span>
                     {q.topic ? <span>· {q.topic}</span> : null}
@@ -881,10 +895,10 @@ export const AdminQuestionBankPanel: React.FC = () => {
                     {q.questionType === 'multi_correct' && normalizeIndices(q.correctOptionIndices).length ? (
                       <>
                         <span className="px-1.5 py-0.5 rounded bg-purple-500/15 text-purple-300 text-[10px]">MULTI</span>
-                        <span className="text-emerald-300">✓ {optionLetters(q.correctOptionIndices)}: {normalizeIndices(q.correctOptionIndices).map((i) => q.options[i]).filter(Boolean).map((o, i2) => <RichText key={i2} text={String(o)} />).reduce<React.ReactNode[]>((acc, node, idx) => idx === 0 ? [node] : [...acc, ' / ', node], [])}</span>
+                        <div className="text-emerald-300">✓ {optionLetters(q.correctOptionIndices)}: {normalizeIndices(q.correctOptionIndices).map((i) => q.options[i]).filter(Boolean).map((o, i2) => <RichText key={i2} text={String(o)} />).reduce<React.ReactNode[]>((acc, node, idx) => idx === 0 ? [node] : [...acc, ' / ', node], [])}</div>
                       </>
                     ) : q.correctOptionIndex >= 0 && q.correctOptionIndex < q.options.length
-                      ? <span className="text-emerald-300">✓ {String.fromCharCode(65 + q.correctOptionIndex)}: <RichText text={q.options[q.correctOptionIndex]} /></span>
+                      ? <div className="text-emerald-300">✓ {String.fromCharCode(65 + q.correctOptionIndex)}: <RichText text={q.options[q.correctOptionIndex]} /></div>
                       : <span className="text-rose-300">⚠ Correct key missing</span>}
                     <span>{q.explanation?.trim() ? 'Detailed solution added' : '⚠ Solution missing'}</span>
                     {q.authorId === currentUser.id
@@ -892,7 +906,7 @@ export const AdminQuestionBankPanel: React.FC = () => {
                       : q.authorId
                         ? <span className="px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300 text-[10px]" title="Dusre admin ka upload — edit/withdraw karne se pehle confirm karna hoga">DUSRE ADMIN KA</span>
                         : <span className="px-1.5 py-0.5 rounded bg-indigo-500/15 text-indigo-300 text-[10px]" title="Question Banks installer se aaya official platform content">PLATFORM BANK</span>}
-                  </p>
+                  </div>
                 </div>
                 <div className="flex gap-1.5">
                   {editId === q.id ? (
