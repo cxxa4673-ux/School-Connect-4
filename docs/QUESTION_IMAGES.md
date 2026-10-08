@@ -9,7 +9,8 @@ This app can display images in the question bank, PYQs, options, correct-answer 
    ![Circuit diagram](/question-assets/physics/circuit-01.png)
    ```
 
-3. Save/publish the question text, then commit and push both the image and the question-bank change. Wait for the website deployment to finish and open the question on the deployed site.
+3. Run `npm run check:question-assets` to catch missing files or image hosts the renderer will reject.
+4. Save/publish the question text, then commit and push both the image and the question-bank change. Wait for the website deployment to finish and open the question on the deployed site.
 
 The same syntax works in the question statement, each option, and explanation/solution. Add the image file to the repository separately: pasting Markdown alone does not upload it. The teacher/admin question form can store and preview the Markdown, but it does **not** upload a binary file to GitHub. A maintainer with repository access must add and deploy the asset. Existing examples are in `public/question-assets/wbjee/`.
 
