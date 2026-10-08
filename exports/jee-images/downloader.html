@@ -97,12 +97,14 @@ async function fetchWithTimeout(url, ms) {
   finally { clearTimeout(t); }
 }
 
-// 3 strategies: direct -> wsrv.nl -> corsproxy.io
+// 5 strategies: wsrv.nl (image proxy, sabse reliable) -> direct -> 3 CORS proxies
 async function smartFetch(url) {
   const tries = [
-    u => fetchWithTimeout(u, 30000),
     u => fetchWithTimeout("https://wsrv.nl/?url=" + encodeURIComponent(u) + "&n=-1", 40000),
+    u => fetchWithTimeout(u, 25000),
     u => fetchWithTimeout("https://corsproxy.io/?url=" + encodeURIComponent(u), 40000),
+    u => fetchWithTimeout("https://api.allorigins.win/raw?url=" + encodeURIComponent(u), 45000),
+    u => fetchWithTimeout("https://api.codetabs.com/v1/proxy?quest=" + encodeURIComponent(u), 45000),
   ];
   let lastErr = "";
   for (const t of tries) {
@@ -182,6 +184,21 @@ async function runYear(y, files) {
     $("yearbar").style.width = Math.round(yDone / urls.length * 100) + "%";
     $("year-pct").textContent = yDone + "/" + urls.length;
   });
+  // ---- retry pass: jo fail hui unko thoda ruk kar ek aur baar ----
+  const failedUrls = urls.filter(u => !cache[u]);
+  if (failedUrls.length) {
+    log(`🔁 ${y.year}: ${failedUrls.length} fail hui the — 8s ruk kar retry…`, "dim");
+    await new Promise(r => setTimeout(r, 8000));
+    let fixed = 0;
+    await pool(failedUrls, 3, async (u) => {
+      try {
+        cache[u] = await smartFetch(u);
+        failed = Math.max(failed - 1, 0); fixed++;
+        $("s-fail").textContent = failed;
+      } catch (e) { cache[u] = null; }
+    });
+    if (fixed) log(`🔁 ${y.year}: ${fixed} retry se theek ho gayi ✓`, "ok");
+  }
   // zip entries banao (jo fail hui unko chhodo par note karo)
   const zf = {};
   for (const f of files) {
