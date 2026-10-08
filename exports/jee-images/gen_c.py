@@ -7,6 +7,13 @@ Flow per chunk: append_text(blob) -> get_document_end_index -> batch(images at e
 """
 import json, re, sys, urllib.parse
 
+if sys.argv[1] == 'commit':
+    s = json.load(open('.doc-progress.json'))
+    s['done'] = list(dict.fromkeys(s.get('done', []) + s.get('pending_c', [])))
+    s['pending_c'] = []
+    json.dump(s, open('.doc-progress.json', 'w'), indent=1)
+    print(f"committed: done={len(s['done'])}")
+    sys.exit(0)
 year, count = int(sys.argv[1]), int(sys.argv[2])
 state = json.load(open('.doc-progress.json'))
 wl = json.load(open('worklist_v2.json'))
@@ -26,7 +33,7 @@ for e in chunk:
     urls.append("https://wsrv.nl/?url=" + urllib.parse.quote(e['u'], safe='') + "&output=png"
                 if e['u'].lower().endswith('.svg') else e['u'])
 
-state.setdefault('pending_c', []).extend([e['f'] for e in chunk])
+state['pending_c'] = [e['f'] for e in chunk]
 json.dump(state, open('.doc-progress.json', 'w'), indent=1)
 print("=== TEXT ===")
 print("\n".join(lines) + "\n")
