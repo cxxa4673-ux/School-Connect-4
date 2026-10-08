@@ -67,3 +67,5 @@ __pycache__/
 exports/jee-images/manifest.json
 exports/jee-images/manifest-sample.csv
 exports/jee-images/*.zip
+exports/jee-images/worklist_v2.json
+exports/jee-images/jee-images-downloader.html
