@@ -8,7 +8,6 @@ import { CustomTestBuilder } from '../preparation/CustomTestBuilder';
 import { TestSeriesList } from '../test-engine/TestSeriesList';
 import { SubjectPage } from './SubjectPage';
 import { ChapterPage } from './ChapterPage';
-import { NeetPyqQuestionFilters, type NeetQuestionSelection } from './NeetPyqQuestionFilters';
 import { dropRetiredRecords } from '../../lib/retiredContent';
 import { fetchQuestionsSafe, isCollectionTruncated } from '../../services/dataService';
 import { getStorageMode } from '../../lib/config';
@@ -289,21 +288,6 @@ export const PYQExplorer: React.FC = () => {
     return isNeetExam ? rows.filter((q) => !isDemoRecord(q)) : rows;
   }, [bank, selectedExam, effectiveExam, isNeetExam, completeExamBank]);
 
-  const buildFromNeetFilters = (filters: NeetQuestionSelection, matchingCount: number) => {
-    const chapters = filters.chapter
-      ? [...new Set(directoryQuestions
-        .filter((q) => q.chapter === filters.chapter && (!filters.subject || q.subject === filters.subject))
-        .map((q) => chapterKey(q.examType, q.subject, q.chapter)))]
-      : [];
-    setBuilderPrefill({
-      year: filters.year, paper: filters.paper,
-      subjects: filters.subject ? [filters.subject] : [], chapters,
-      topic: filters.topic, difficulty: filters.difficulty || 'All',
-      searchText: filters.searchText, count: Math.min(10, matchingCount),
-    });
-    setBuilderOpen(true);
-  };
-
   const subjectCards = useMemo(
     () =>
       SUBJECTS.map((subject) => {
@@ -555,13 +539,6 @@ export const PYQExplorer: React.FC = () => {
             transition={{ duration: 0.22 }}
             className="space-y-3"
           >
-            {/* Filters only exist once real NEET questions are in the bank. The
-                dated paper list (catalog metadata, not questions) is an admin
-                reference in the Question Bank tab, not a student-facing section. */}
-            {isNeetExam && directoryQuestions.length > 0 && (
-              <NeetPyqQuestionFilters questions={directoryQuestions} onBuildTest={currentUser.role === 'student' ? buildFromNeetFilters : undefined} />
-            )}
-
             {/* subject cards */}
             <section aria-label="Subjects" className="space-y-3">
               <StaggerList className="grid gap-3 sm:grid-cols-2">
