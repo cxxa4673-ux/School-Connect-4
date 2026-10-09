@@ -106,6 +106,7 @@ function fakeDb(tables: Record<string, Record<string, unknown>[]>) {
 
 const Q = (id: string, author = 'owner') => ({
   id,
+  platform_owned: false, // the column's DB default; ordinary rows are never platform-owned
   exam_type: 'JEE Main',
   subject: 'Physics',
   chapter: 'Kinematics',

@@ -133,6 +133,8 @@ export interface TestRow {
   author_id: string | null;
   institution_id: string | null;
   is_public: boolean;
+  /** Platform-owned bank row: user sessions cannot write it (migration 20261009100000). */
+  platform_owned: boolean;
   difficulty: string;
   marks_per_question: number;
   negative_marks: number;
@@ -163,6 +165,8 @@ export interface QuestionRow {
   difficulty: string;
   tags: string[];
   author_id: string | null;
+  /** Platform-owned bank row: user sessions cannot write it (migration 20261009100000). */
+  platform_owned: boolean;
 }
 
 // --------------------------------------------------------------------------- bundle access
@@ -291,11 +295,13 @@ export function bankAsClientPayload(bank: QuestionBank): {
 }
 
 /**
- * Database rows for one bank. `installedBy` is recorded as author_id on the
- * tests so the installing staff account can manage (delete / republish) them
- * from the Test Series like any paper it authored. Questions stay unattributed
- * (authorless bank content is filtered as "platform" content by the client),
- * except dated NEET-UG/AIPMT papers, which get the installer's id (see below).
+ * Database rows for one bank. Every row is `platform_owned`: user sessions cannot
+ * edit or delete it (RESTRICTIVE policies, migration 20261009100000), and the
+ * account wipe and the admin purge skip it. `installedBy` is still recorded as
+ * author_id on the tests and on dated NEET-UG/AIPMT questions, because the DB
+ * trigger needs a real author profile for dated rows. That attribution does not
+ * grant ownership. Other questions stay unattributed (authorless bank content is
+ * filtered as "platform" content by the client).
  */
 export function bankToRows(bank: QuestionBank, installedBy: string | null): { tests: TestRow[]; questions: QuestionRow[] } {
   const byId = new Map(bank.questions.map((q) => [q.id, q]));
@@ -315,6 +321,7 @@ export function bankToRows(bank: QuestionBank, installedBy: string | null): { te
     author_id: installedBy,
     institution_id: null, // platform-wide content: visible to every institution
     is_public: true,
+    platform_owned: true,
     difficulty: t.difficulty,
     marks_per_question: t.marksPerQuestion ?? 4,
     negative_marks: t.negativeMarks ?? 1,
@@ -355,6 +362,7 @@ export function bankToRows(bank: QuestionBank, installedBy: string | null): { te
     // trigger that requires a real author profile (supabase/NEET_PYQ_ONE_SHOT.sql), so
     // those rows are attributed to the installing staff account like the tests are.
     author_id: isDatedNeetPaperLabel(q.examType, q.shiftOrSet) ? installedBy : null,
+    platform_owned: true,
   }));
   return { tests, questions };
 }

@@ -280,7 +280,7 @@ describe('bankToRows', () => {
     expect(Object.keys(t).sort()).toEqual(
       [
         'author_id', 'author_name', 'chapter', 'difficulty', 'duration_minutes', 'id', 'institution_id',
-        'instructions', 'is_public', 'marks_per_question', 'negative_marks', 'questions', 'series_title',
+        'instructions', 'is_public', 'marks_per_question', 'negative_marks', 'platform_owned', 'questions', 'series_title',
         'subject', 'target_exam', 'test_type', 'title', 'total_marks', 'year',
       ].sort()
     );
@@ -289,7 +289,7 @@ describe('bankToRows', () => {
       [
         'author_id', 'chapter', 'correct_option_index', 'correct_option_indices', 'difficulty', 'exam_type',
         'explanation', 'formula_used', 'id', 'key_concept', 'numerical_answer', 'numerical_tolerance', 'options',
-        'question_text', 'question_type', 'shift_or_set', 'subject', 'tags', 'test_id', 'topic', 'year',
+        'platform_owned', 'question_text', 'question_type', 'shift_or_set', 'subject', 'tags', 'test_id', 'topic', 'year',
       ].sort()
     );
   });
@@ -303,6 +303,14 @@ describe('bankToRows', () => {
       expect(t.negative_marks).toBe(1);
     }
     expect(bankToRows(bank, null).tests[0].author_id).toBeNull();
+  });
+
+  it('flags every bank row platform-owned, so the installer id grants no write access', () => {
+    // The installer id is kept for attribution only; ownership stays with the platform.
+    const attributed = bankToRows(bank, 'staff-1');
+    expect(attributed.tests.every((t) => t.platform_owned === true)).toBe(true);
+    expect(attributed.questions.every((q) => q.platform_owned === true)).toBe(true);
+    expect(bankToRows(bank, null).questions.every((q) => q.platform_owned === true)).toBe(true);
   });
 
   it('never embeds an answer key in the world-readable tests row', () => {

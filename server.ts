@@ -5302,10 +5302,12 @@ app.delete('/api/auth/account', accountDeleteLimiter, async (req: Request, res: 
     const wiped: Record<string, number> = {};
     const failures: string[] = [];
 
-    /** Best-effort `DELETE FROM <table> WHERE <column> = <uid>`. */
-    const wipe = async (table: string, column: string, label: string) => {
+    /** Best-effort `DELETE FROM <table> WHERE <column> = <uid>`, minus `keep` rows. */
+    const wipe = async (table: string, column: string, label: string, keep?: { column: string; value: boolean }) => {
       try {
-        const { error, count } = await admin.from(table).delete({ count: 'exact' }).eq(column, uid);
+        let query = admin.from(table).delete({ count: 'exact' }).eq(column, uid);
+        if (keep) query = query.eq(keep.column, keep.value);
+        const { error, count } = await query;
         if (error) {
           console.warn(`[delete-account] wipe ${label} failed:`, error.message);
           failures.push(label);
@@ -5327,9 +5329,12 @@ app.delete('/api/auth/account', accountDeleteLimiter, async (req: Request, res: 
     await wipe('test_attempts', 'user_id', 'testAttempts');
     await wipe('daily_goals', 'user_id', 'dailyGoals');
     await wipe('bookmarks', 'user_id', 'bookmarks');
-    await wipe('tests', 'author_id', 'tests');
-    await wipe('questions', 'author_id', 'questions');
-    await wipe('questions', 'teacher_id', 'questionsByTeacher');
+    // Platform-owned bank rows carry the installer's id but belong to the platform
+    // (migration 20261009100000), so the wipe keeps them.
+    const platformKeep = { column: 'platform_owned', value: false };
+    await wipe('tests', 'author_id', 'tests', platformKeep);
+    await wipe('questions', 'author_id', 'questions', platformKeep);
+    await wipe('questions', 'teacher_id', 'questionsByTeacher', platformKeep);
     await wipe('chat_messages', 'sender_id', 'chatMessages');
     await wipe('marketplace_items', 'author_id', 'marketplaceItems');
     /* FIX(2026-09-19/S-3): rows that SURVIVE the account but referenced it.
