@@ -496,28 +496,17 @@ describe("connected preparation workflows", () => {
       ).toBe(true),
     );
   });
-  it("lets a NEET student turn question filters into a prefilled custom test", () => {
+  it("renders NEET PYQ explorer with the standard subject and paper layout", () => {
     state.currentExam = 'NEET UG';
     const paper = '2022-09-04 | NEET-UG | Re-test';
     state.questions = [{ ...question, id: 'neet-filter-1', examType: 'NEET UG', year: 2022,
       shiftOrSet: paper, subject: 'Biology', chapter: 'Cell', topic: 'Cytology',
       questionText: 'Cell division?' }];
     mount(<PYQExplorer />);
-    fireEvent.change(screen.getByLabelText('Filter by year'), { target: { value: '2022' } });
-    fireEvent.change(screen.getByLabelText('Filter by paper'), { target: { value: paper } });
-    fireEvent.change(screen.getByLabelText('Filter by subject'), { target: { value: 'Biology' } });
-    fireEvent.change(screen.getByLabelText('Filter by chapter'), { target: { value: 'Cell' } });
-    fireEvent.change(screen.getByLabelText('Filter by topic'), { target: { value: 'Cytology' } });
-    fireEvent.click(screen.getByRole('button', { name: 'Build custom test from these filters' }));
-    expect(screen.getByRole('dialog', { name: 'Create your perfect test' })).toBeTruthy();
-    expect((screen.getByLabelText('Custom test year') as HTMLSelectElement).value).toBe('2022');
-    expect((screen.getByLabelText('Custom test paper') as HTMLSelectElement).value).toBe(paper);
-    expect((screen.getByLabelText('Custom test topic') as HTMLSelectElement).value).toBe('Cytology');
-    expect((screen.getByLabelText('Questions') as HTMLInputElement).value).toBe('1');
-    fireEvent.click(screen.getByText('Start custom test'));
-    expect(state.startCBTTest).toHaveBeenCalledWith(expect.objectContaining({
-      targetExam: 'NEET UG', practiceQuestionIds: ['neet-filter-1'], localOnly: true,
-    }));
+    expect(screen.queryByText(/NEET-UG · Question & solution filters/)).toBeNull();
+    expect(screen.getByRole('heading', { name: 'Biology' })).toBeTruthy();
+    expect(screen.getByText('2022-09-04 | NEET-UG | Re-test')).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Start Creating' })).toBeTruthy();
   });
 
   it("does not treat a cached demo 2024 Biology question as a real NEET PYQ", () => {
