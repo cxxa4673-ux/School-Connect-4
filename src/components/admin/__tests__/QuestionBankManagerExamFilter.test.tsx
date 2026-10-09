@@ -51,7 +51,7 @@ const BANKS = [
   bank('jee-2025', 'JEE Main', 'JEE Main 2025 PYQ', 90),
   bank('jee-2026', 'JEE Main', 'JEE Main 2026 PYQ', 360),
   bank('jee-eg-physics', 'JEE Main', 'JEE Main PYQ 2002–2025 — Physics', 5083),
-  bank('neet-ug', 'NEET UG', 'NEET UG Practice — NCERT sets', 144),
+  bank('neet-ug', 'NEET UG', 'NEET UG PYQ 2000–2025 · 35 papers', 6520),
 ];
 
 beforeEach(() => {
@@ -98,12 +98,12 @@ describe('question bank manager — exam filter', () => {
 
     fireEvent.click(screen.getByRole('button', { name: 'NEET UG (1)' }));
     await waitFor(() => expect(listItems()).toHaveLength(1));
-    expect(screen.getByText('NEET UG Practice — NCERT sets')).toBeTruthy();
+    expect(screen.getByText('NEET UG PYQ 2000–2025 · 35 papers')).toBeTruthy();
     expect(screen.queryByText('JEE Main 2025 PYQ')).toBeNull();
 
     fireEvent.click(screen.getByRole('button', { name: 'JEE Main (3)' }));
     await waitFor(() => expect(listItems()).toHaveLength(3));
-    expect(screen.queryByText('NEET UG Practice — NCERT sets')).toBeNull();
+    expect(screen.queryByText('NEET UG PYQ 2000–2025 · 35 papers')).toBeNull();
 
     fireEvent.click(screen.getByRole('button', { name: 'Sab (4)' }));
     await waitFor(() => expect(listItems()).toHaveLength(4));
@@ -115,7 +115,7 @@ describe('question bank manager — exam filter', () => {
 
     fireEvent.click(screen.getByRole('button', { name: 'NEET UG (1)' }));
     // main's wording is 'Install / update all' — filtered, it names the exam.
-    const installAll = await screen.findByRole('button', { name: /NEET UG \(144 questions\)/ });
+    const installAll = await screen.findByRole('button', { name: /NEET UG \(6520 questions\)/ });
 
     fireEvent.click(installAll);
 

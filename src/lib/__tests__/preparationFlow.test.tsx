@@ -525,8 +525,9 @@ describe("connected preparation workflows", () => {
     state.questions = [SAMPLE_QUESTIONS.find((q) => q.id === 'q_bio_1')!];
     mount(<PYQExplorer />);
     expect(screen.getByText('No questions available yet')).toBeTruthy();
-    expect(screen.getByRole('heading', { name: /23 dated paper references/ })).toBeTruthy();
-    expect(screen.getByText(/2024 · 2 sittings · 0 tagged bank questions/)).toBeTruthy();
+    // Metadata-only dated references and the empty filter panel are not shown to students.
+    expect(screen.queryByText(/dated paper references/)).toBeNull();
+    expect(screen.queryByText(/NEET-UG · Question & solution filters/)).toBeNull();
     expect(screen.queryByText('NEET 2024 Main Paper')).toBeNull();
     expect(screen.queryByRole('button', { name: 'Practice' })).toBeNull();
     expect(screen.queryByRole('button', { name: 'Build custom test from these filters' })).toBeNull();
@@ -538,7 +539,7 @@ describe("connected preparation workflows", () => {
     state.questions = [SAMPLE_QUESTIONS.find((q) => q.id === 'q_bio_1')!];
     mount(<PYQExplorer />);
     expect(screen.getByText('No questions available yet')).toBeTruthy();
-    expect(screen.getByText(/2024 · 2 sittings · 0 tagged bank questions/)).toBeTruthy();
+    expect(screen.queryByText(/dated paper references/)).toBeNull();
     expect(screen.queryByText('NEET 2024 Main Paper')).toBeNull();
     expect(screen.queryByRole('button', { name: 'Practice' })).toBeNull();
   });

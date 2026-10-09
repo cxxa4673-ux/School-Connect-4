@@ -2,25 +2,22 @@
 /**
  * build-question-banks.mjs
  * ------------------------
- * Builds the School-Connect question banks under `data/question-banks/` from:
+ * Builds the JEE Main and WBJEE question banks under `data/question-banks/` from:
  *
  *   1. JEE Main PYQ papers of the open-source ExamOven repo
  *      (https://github.com/Samkarya/online-exam-questions, folder
  *      India/undergraduate/JEEMains) + our own hand-written solution / correction
  *      patches in `data/question-banks/sources/jee2025_*_solutions.json`.
- *   2. Our original NEET practice set `data/question-banks/sources/neet_original_bank.json`.
- *   3. (optional) the 64 community sample questions embedded in
- *      https://github.com/AkashPriyadarshii/neet-cbt (index.html, `BUILTIN_BANK`).
- *      NEET questions are exported as content-only records and are not included
- *      in the app installer because their classification metadata is removed.
- *   4. the curated WBJEE single-correct archive in
+ *   2. the curated WBJEE single-correct archive in
  *      `data/question-banks/wbjee-pyq.json` (included in the install bundle).
  *
- * Output (JEE/WBJEE in the exact shape of the `Question` / `Test` interfaces;
- * NEET is an explicit content-only exception):
+ * NEET is not built here. The NEET-UG / AIPMT PYQ bank is built from
+ * data/neet-pyq/import/ by scripts/build-neet-pyq-bank.mjs, and the retired
+ * NEET practice set (NCERT sets + neet-cbt sample) is no longer shipped.
+ *
+ * Output (JEE/WBJEE in the exact shape of the `Question` / `Test` interfaces):
  *
  *   data/question-banks/jee-main-pyq.json   Question[]  (JEE Main PYQ + solutions)
- *   data/question-banks/neet.json           content-only NEET practice archive (not an app `Question[]`)
  *   data/question-banks/tests.json          Test[]      (one 'PYQ Paper' per JEE shift)
  *   data/question-banks/manifest.json       counts, licences, exclusions, corrections
  *   data/question-banks/supabase/seed_question_banks.sql   INSERTs for the `tests` + `questions` tables
@@ -28,8 +25,7 @@
  *
  * Usage:
  *   node scripts/build-question-banks.mjs \
- *        --source /path/to/online-exam-questions \
- *        [--neet-cbt /path/to/neet-cbt] [--out data/question-banks]
+ *        --source /path/to/online-exam-questions [--out data/question-banks]
  *   # refresh ONLY the WBJEE bank inside the existing installer bundle:
  *   node scripts/build-question-banks.mjs --wbjee-only
  *
@@ -37,7 +33,6 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -51,9 +46,8 @@ function arg(name, fallback) {
 }
 const SOURCE_DIR = arg('--source', '/tmp/online-exam-questions');
 // Refresh ONLY the WBJEE bank inside data/question-banks/install-bundle.json
-// (the JEE/NEET sources are not needed; the removed NEET installer entry stays excluded).
+// (the JEE source folder is not needed).
 const WBJEE_ONLY = args.includes('--wbjee-only');
-const NEET_CBT_DIR = arg('--neet-cbt', '/tmp/neet-cbt');
 const OUT_DIR = path.resolve(REPO_ROOT, arg('--out', 'data/question-banks'));
 const PATCH_DIR = path.join(REPO_ROOT, 'data/question-banks/sources');
 const JEE_DIR = path.join(SOURCE_DIR, 'India/undergraduate/JEEMains');
@@ -61,7 +55,6 @@ const RAW_BASE = 'https://raw.githubusercontent.com/Samkarya/online-exam-questio
 
 const LICENCE_EXAMOVEN =
   'ExamOven Non-Commercial licence (github.com/Samkarya/online-exam-questions) – free for personal/educational use, commercial use requires permission from ExamOven.';
-const LICENCE_NEET_CBT = 'MIT licence (github.com/AkashPriyadarshii/neet-cbt) – community sample, verify against NCERT.';
 const LICENCE_SC = 'School-Connect original content – free to use inside School-Connect.';
 
 // --------------------------------------------------------------------------- paper config
@@ -427,55 +420,6 @@ function buildJeePaper(cfg) {
   return { questions, test, report };
 }
 
-// --------------------------------------------------------------------------- NEET (content-only archive)
-function buildNeetBank({ name, source, questions }, { idPrefix }) {
-  const out = [];
-  for (const [index, q] of questions.entries()) {
-    const question = {
-      id: `${idPrefix}-${String(index + 1).padStart(3, '0')}`,
-      questionText: cleanText(q.q).text,
-      options: q.opts.map((o) => cleanText(o).text),
-      correctOptionIndex: Number(q.ans),
-      explanation: cleanText(q.expl || '').text,
-    };
-    validateContentQuestion(question, `${idPrefix} question ${index + 1}`);
-    out.push(question);
-  }
-  return { questions: out, report: { bank: name, source, total: questions.length, kept: out.length } };
-}
-
-/** Keep a stable opaque id plus only question content in the NEET archive. */
-function stripNeetQuestionMetadata(q, index) {
-  return {
-    id: `q-${String(index + 1).padStart(4, '0')}`,
-    questionText: q.questionText,
-    options: q.options,
-    correctOptionIndex: q.correctOptionIndex,
-    explanation: q.explanation,
-  };
-}
-
-/** Extract `const BUILTIN_BANK = {...};` from neet-cbt/index.html without executing the page. */
-function loadNeetCbtBank(dir) {
-  const html = fs.readFileSync(path.join(dir, 'index.html'), 'utf8');
-  const start = html.indexOf('const BUILTIN_BANK = ');
-  if (start < 0) throw new Error('BUILTIN_BANK not found in neet-cbt/index.html');
-  const objStart = html.indexOf('{', start);
-  // find the matching closing brace (string-aware)
-  let depth = 0, i = objStart, inStr = null;
-  for (; i < html.length; i++) {
-    const ch = html[i];
-    if (inStr) {
-      if (ch === '\\') i++;
-      else if (ch === inStr) inStr = null;
-    } else if (ch === '"' || ch === "'" || ch === '`') inStr = ch;
-    else if (ch === '{') depth++;
-    else if (ch === '}' && --depth === 0) break;
-  }
-  const literal = html.slice(objStart, i + 1);
-  return vm.runInNewContext(`(${literal})`, Object.create(null), { timeout: 2000 });
-}
-
 // --------------------------------------------------------------------------- SQL emitter
 const sqlStr = (v) => (v === undefined || v === null ? 'NULL' : `'${String(v).replace(/'/g, "''")}'`);
 const sqlArr = (a) => `ARRAY[${a.map(sqlStr).join(',')}]::text[]`;
@@ -505,7 +449,7 @@ function buildSql(tests, standalone) {
   const lines = [
     '-- Generated by scripts/build-question-banks.mjs — DO NOT EDIT BY HAND.',
     '-- Seeds the School-Connect `tests` and `questions` tables with the JEE Main PYQ',
-    '-- papers and NEET practice sets. Re-runnable (ON CONFLICT … DO UPDATE).',
+    '-- papers. Re-runnable (ON CONFLICT … DO UPDATE).',
     '-- tests.questions holds the answer-stripped question objects (same shape the app writes);',
     '-- the answer key lives only in the `questions` table (service-role readable).',
     '-- Requires the repo migrations up to 20260912100003 (tests.questions jsonb,',
@@ -657,9 +601,7 @@ function buildWbjeeOnly() {
     console.error('data/question-banks/wbjee-pyq.json not found — nothing to refresh.');
     process.exit(1);
   }
-  const banks = bundle.banks
-    .filter((b) => b.id !== 'neet-ug-practice')
-    .map((b) => (b.id === wbjeeBank.id ? wbjeeBank : b));
+  const banks = bundle.banks.map((b) => (b.id === wbjeeBank.id ? wbjeeBank : b));
   if (!banks.some((b) => b.id === wbjeeBank.id)) banks.push(wbjeeBank);
   const out = { ...bundle, generatedAt: new Date().toISOString(), banks };
   fs.writeFileSync(bundlePath, JSON.stringify(out, null, 2) + '\n');
@@ -680,27 +622,11 @@ function main() {
   const jee = JEE_PAPERS.map(buildJeePaper);
   const jeeQuestions = jee.flatMap((p) => p.questions);
 
-  const neetOriginal = buildNeetBank(readJson(path.join(PATCH_DIR, 'neet_original_bank.json')), {
-    idPrefix: 'source',
-  });
-
-  let neetCbt = null;
-  if (fs.existsSync(path.join(NEET_CBT_DIR, 'index.html'))) {
-    const bank = loadNeetCbtBank(NEET_CBT_DIR);
-    neetCbt = buildNeetBank(bank, {
-      idPrefix: 'sample',
-    });
-  } else {
-    console.warn(`neet-cbt not found at ${NEET_CBT_DIR} – skipping the community sample set.`);
-  }
-
   if (problems.length) {
     console.error(`\n${problems.length} validation problem(s):\n  ` + problems.join('\n  '));
     process.exit(2);
   }
 
-  const neetQuestions = [...neetOriginal.questions, ...(neetCbt ? neetCbt.questions : [])];
-  // Metadata-free NEET rows are an offline content archive, not installable app Questions.
   const tests = jee.map((p) => p.test);
 
   const write = (name, data) => {
@@ -710,7 +636,6 @@ function main() {
   };
 
   write('jee-main-pyq.json', jeeQuestions);
-  write('neet.json', neetQuestions.map(stripNeetQuestionMetadata));
   write('tests.json', tests);
   write('supabase/seed_question_banks.sql', buildSql(tests, []));
 
@@ -757,26 +682,22 @@ function main() {
   write('manifest.json', {
     generatedAt: new Date().toISOString(),
     generator: 'scripts/build-question-banks.mjs',
-    format: 'JEE/WBJEE outputs use School-Connect `Question` / `Test` interfaces. `neet.json` is content-only and intentionally not installable.',
+    format: 'JEE/WBJEE outputs use School-Connect `Question` / `Test` interfaces. The NEET PYQ bank is built by scripts/build-neet-pyq-bank.mjs.',
     files: {
       'jee-main-pyq.json': { questions: jeeQuestions.length, bySubject: count(jeeQuestions, 'subject'), byPaper: count(jeeQuestions, 'shiftOrSet'), byDifficulty: count(jeeQuestions, 'difficulty'), numerical: jeeQuestions.filter((q) => q.questionType === 'numerical').length },
-      'neet.json': { questions: neetQuestions.length, format: 'content-only archive' },
       'tests.json': { tests: tests.length, ids: tests.map((t) => t.id) },
       'supabase/seed_question_banks.sql': { rows: { tests: tests.length, questions: tests.reduce((n, t) => n + t.questions.length, 0) } },
-      'install-bundle.json': { banks: ['jee-main-pyq-2025', 'jee-main-pyq-2026', ...(wbjeeBank ? ['wbjee-pyq-2009-2025'] : [])], note: 'Consumed by the in-app "Question banks" installer (src/server/questionBanks.ts); the NEET archive is excluded because it has no classification metadata.' },
+      'install-bundle.json': { banks: ['jee-main-pyq-2025', 'jee-main-pyq-2026', ...(wbjeeBank ? ['wbjee-pyq-2009-2025'] : [])], note: 'Consumed by the in-app "Question banks" installer (src/server/questionBanks.ts); NEET is not part of this bundle: the NEET PYQ bank is lazy-loaded from data/question-banks/neet-pyq/.' },
     },
     licences: {
       'JEE Main PYQ (questions)': LICENCE_EXAMOVEN,
       'JEE Main 2025 solutions + corrections': LICENCE_SC,
-      'NEET School-Connect set': LICENCE_SC,
-      'NEET community sample set': LICENCE_NEET_CBT,
       'WBJEE PYQ archive': wbjeeBank?.licence,
     },
     papers: jee.map((p) => p.report),
-    neet: [neetOriginal.report, ...(neetCbt ? [neetCbt.report] : [])],
   });
 
-  console.log(`\nJEE Main PYQ: ${jeeQuestions.length} questions in ${jee.length} papers | NEET: ${neetQuestions.length} questions | tests: ${tests.length}`);
+  console.log(`\nJEE Main PYQ: ${jeeQuestions.length} questions in ${jee.length} papers | tests: ${tests.length}`);
   for (const p of jee) console.log(`  ${p.report.paper}: ${p.report.kept}/${p.report.total} kept, ${p.report.corrections.length} corrected, ${p.report.figures.length} figure-based, excluded ${p.report.excluded.map((e) => 'Q' + e.q).join(' ') || '-'}`);
 }
 

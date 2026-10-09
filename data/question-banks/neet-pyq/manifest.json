@@ -1,0 +1,232 @@
+{
+  "generatedAt": "2026-10-08T19:02:42.787Z",
+  "generator": "scripts/build-neet-pyq-bank.mjs",
+  "source": "data/neet-pyq/import/*.csv (content-only, row-matched) + pre-#169 classified export (git 4e005a3c). Per-question classification is restored only inside this installable bank.",
+  "licence": "Community datasets — vaibhav25bcs10507-pixel/prj3 (primary) + skndash96/jeeneetards (gap-fill): NEET/AIPMT PYQs via examsnet.com / questions.examside.com, shared for personal/educational use; figures load from cdn.examgoal.net. Verify against official NTA keys before publishing.",
+  "banks": [
+    {
+      "id": "neet-ug-pyq-2000-2025",
+      "file": "neet-ug-pyq-2000-2025.json",
+      "title": "NEET-UG / AIPMT PYQ 2000–2025 · 35 papers · 6520 questions",
+      "exam": "NEET UG",
+      "description": "Every NEET-UG / AIPMT previous-year MCQ in the community dataset for 2000–2025: 35 paper/sitting variants and 6520 single-correct questions (Physics 1630, Chemistry 1630, Biology 3260), each with an answer key and a written explanation. Cancelled sittings are kept as archive. Answer keys and solutions are not independently verified against official NTA papers.",
+      "licence": "Community datasets — vaibhav25bcs10507-pixel/prj3 (primary) + skndash96/jeeneetards (gap-fill): NEET/AIPMT PYQs via examsnet.com / questions.examside.com, shared for personal/educational use; figures load from cdn.examgoal.net. Verify against official NTA keys before publishing.",
+      "questionCount": 6520,
+      "supabaseOnly": true,
+      "tests": [
+        {
+          "id": "neet-pyq-2000-aipmt-main",
+          "title": "AIPMT 2000 | Main",
+          "questionCount": 200
+        },
+        {
+          "id": "neet-pyq-2001-aipmt-main",
+          "title": "AIPMT 2001 | Main",
+          "questionCount": 200
+        },
+        {
+          "id": "neet-pyq-2002-aipmt-main",
+          "title": "AIPMT 2002 | Main",
+          "questionCount": 200
+        },
+        {
+          "id": "neet-pyq-2003-aipmt-main",
+          "title": "AIPMT 2003 | Main",
+          "questionCount": 200
+        },
+        {
+          "id": "neet-pyq-2004-aipmt-main",
+          "title": "AIPMT 2004 | Main",
+          "questionCount": 200
+        },
+        {
+          "id": "neet-pyq-2005-aipmt-main",
+          "title": "AIPMT 2005 | Main",
+          "questionCount": 200
+        },
+        {
+          "id": "neet-pyq-2006-aipmt-main",
+          "title": "AIPMT 2006 | Main",
+          "questionCount": 200
+        },
+        {
+          "id": "neet-pyq-2007-aipmt-main",
+          "title": "AIPMT 2007 | Main",
+          "questionCount": 200
+        },
+        {
+          "id": "neet-pyq-2008-aipmt-main",
+          "title": "AIPMT 2008 | Main",
+          "questionCount": 200
+        },
+        {
+          "id": "neet-pyq-2009-aipmt-main",
+          "title": "AIPMT 2009 | Main",
+          "questionCount": 200
+        },
+        {
+          "id": "neet-pyq-2010-aipmt-mains",
+          "title": "AIPMT 2010 | Mains",
+          "questionCount": 120
+        },
+        {
+          "id": "neet-pyq-2010-aipmt-prelims",
+          "title": "AIPMT 2010 | Prelims",
+          "questionCount": 200
+        },
+        {
+          "id": "neet-pyq-2011-aipmt-mains",
+          "title": "AIPMT 2011 | Mains",
+          "questionCount": 120
+        },
+        {
+          "id": "neet-pyq-2011-aipmt-prelims",
+          "title": "AIPMT 2011 | Prelims",
+          "questionCount": 200
+        },
+        {
+          "id": "neet-pyq-2012-aipmt-mains",
+          "title": "AIPMT 2012 | Mains",
+          "questionCount": 120
+        },
+        {
+          "id": "neet-pyq-2012-aipmt-prelims",
+          "title": "AIPMT 2012 | Prelims",
+          "questionCount": 200
+        },
+        {
+          "id": "neet-pyq-2013-05-05-neet-ug-main",
+          "title": "NEET-UG 2013 | 2013-05-05 | Main",
+          "questionCount": 180
+        },
+        {
+          "id": "neet-pyq-2013-05-18-neet-ug-karnataka-sitting",
+          "title": "NEET-UG 2013 | 2013-05-18 | Karnataka sitting",
+          "questionCount": 180
+        },
+        {
+          "id": "neet-pyq-2014-05-04-aipmt-main",
+          "title": "AIPMT 2014 | 2014-05-04 | Main",
+          "questionCount": 180
+        },
+        {
+          "id": "neet-pyq-2015-05-03-aipmt-original-sitting-cancelled",
+          "title": "AIPMT 2015 | 2015-05-03 | Original sitting (CANCELLED)",
+          "questionCount": 180
+        },
+        {
+          "id": "neet-pyq-2015-07-25-aipmt-re-test",
+          "title": "AIPMT 2015 | 2015-07-25 | Re-test",
+          "questionCount": 180
+        },
+        {
+          "id": "neet-pyq-2016-05-01-neet-ug-phase-i-aipmt",
+          "title": "NEET-UG 2016 | 2016-05-01 | Phase I (AIPMT)",
+          "questionCount": 180
+        },
+        {
+          "id": "neet-pyq-2016-07-24-neet-ug-phase-ii",
+          "title": "NEET-UG 2016 | 2016-07-24 | Phase II",
+          "questionCount": 180
+        },
+        {
+          "id": "neet-pyq-2017-05-07-neet-ug-main",
+          "title": "NEET-UG 2017 | 2017-05-07 | Main",
+          "questionCount": 180
+        },
+        {
+          "id": "neet-pyq-2018-05-06-neet-ug-main",
+          "title": "NEET-UG 2018 | 2018-05-06 | Main",
+          "questionCount": 180
+        },
+        {
+          "id": "neet-pyq-2019-05-05-neet-ug-main",
+          "title": "NEET-UG 2019 | 2019-05-05 | Main",
+          "questionCount": 180
+        },
+        {
+          "id": "neet-pyq-2020-09-13-neet-ug-main",
+          "title": "NEET-UG 2020 | 2020-09-13 | Main",
+          "questionCount": 180
+        },
+        {
+          "id": "neet-pyq-2021-09-12-neet-ug-main",
+          "title": "NEET-UG 2021 | 2021-09-12 | Main",
+          "questionCount": 200
+        },
+        {
+          "id": "neet-pyq-2022-07-17-neet-ug-main",
+          "title": "NEET-UG 2022 | 2022-07-17 | Main",
+          "questionCount": 200
+        },
+        {
+          "id": "neet-pyq-2022-09-04-neet-ug-re-test",
+          "title": "NEET-UG 2022 | 2022-09-04 | Re-test",
+          "questionCount": 200
+        },
+        {
+          "id": "neet-pyq-2023-05-07-neet-ug-main",
+          "title": "NEET-UG 2023 | 2023-05-07 | Main",
+          "questionCount": 200
+        },
+        {
+          "id": "neet-pyq-2023-06-06-neet-ug-manipur-sitting",
+          "title": "NEET-UG 2023 | 2023-06-06 | Manipur sitting",
+          "questionCount": 200
+        },
+        {
+          "id": "neet-pyq-2024-05-05-neet-ug-main",
+          "title": "NEET-UG 2024 | 2024-05-05 | Main",
+          "questionCount": 200
+        },
+        {
+          "id": "neet-pyq-2024-06-23-neet-ug-re-test",
+          "title": "NEET-UG 2024 | 2024-06-23 | Re-test",
+          "questionCount": 200
+        },
+        {
+          "id": "neet-pyq-2025-05-04-neet-ug-main",
+          "title": "NEET-UG 2025 | 2025-05-04 | Main",
+          "questionCount": 180
+        }
+      ]
+    }
+  ],
+  "totals": {
+    "papers": 35,
+    "questions": 6520,
+    "bySubject": {
+      "Physics": 1630,
+      "Chemistry": 1630,
+      "Biology": 3260
+    },
+    "byYear": {
+      "2000": 200,
+      "2001": 200,
+      "2002": 200,
+      "2003": 200,
+      "2004": 200,
+      "2005": 200,
+      "2006": 200,
+      "2007": 200,
+      "2008": 200,
+      "2009": 200,
+      "2010": 320,
+      "2011": 320,
+      "2012": 320,
+      "2013": 360,
+      "2014": 180,
+      "2015": 360,
+      "2016": 360,
+      "2017": 180,
+      "2018": 180,
+      "2019": 180,
+      "2020": 180,
+      "2021": 200,
+      "2022": 400,
+      "2023": 400,
+      "2024": 400,
+      "2025": 180
+    }
+  }
+}

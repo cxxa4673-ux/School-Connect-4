@@ -1,5 +1,14 @@
 # NEET-UG / AIPMT (2013–2026): admin ke liye paper format
 
+## Update (2026-10-08): NEET-UG PYQ bank aur retired practice set
+
+- **Installable PYQ bank:** Question bank panel me `NEET-UG / AIPMT PYQ 2000–2025 · 35 papers · 6,520 questions` mil jaata hai (sirf staff install kar sakta hai, Supabase mode). Source: `data/question-banks/neet-pyq/` (`scripts/build-neet-pyq-bank.mjs` se bana). Har row content-only CSV (`data/neet-pyq/import/`) se match karke check hoti hai. Dated papers (2013–2025) ke rows install ke waqt installing staff ke account se attributed hote hain, kyunki DB guard `require_dated_neet_pyq_details` real author profile maangta hai.
+- **Retired practice set:** "NEET UG Practice – NCERT sets" (School-Connect 80 + neet-cbt 64) repo se hata diya gaya. Jo rows pehle install ho chuki thi unhe migration `supabase/migrations/20261008090000_retire_neet_practice_bank.sql` soft-delete karti hai, aur local/demo devices par `src/lib/retiredContent.ts` unhe hide karta hai.
+- **Student view:** metadata-only "dated paper references" list (23 entries) student PYQ page par nahi dikhti; wo admin ke Question Bank tab (`AdminNeetPaperCatalog`) me hi rahegi. "Question & solution filters" panel tabhi dikhta hai jab bank me real NEET questions hon.
+- **Deploy steps:** (1) PR merge karke deploy karein. (2) Migration `20261008090000_retire_neet_practice_bank.sql` Supabase SQL editor me chalayein (ya `supabase db push`). (3) Question bank panel se `NEET-UG / AIPMT PYQ 2000–2025` install karein. (4) PYQ Explorer me 2000–2025 ke papers aur "2026 · 2 papers" wala section gaayab hone ko check karein.
+- **Licence:** PYQ data community datasets se hai ("personal/educational use"). Paid launch se pehle permission lein ya official NTA papers se replace karein.
+
+
 **Files**
 
 - [`data/neet-pyq/paper-catalog-2013-2026.csv`](../data/neet-pyq/paper-catalog-2013-2026.csv): **23 date-wise paper/sitting records** (20 NEET-UG, 3 historically AIPMT). Ye **research/reference catalog** hai, question import file nahi. Question Bank tab mein yahi list dekhi aur CSV download ki ja sakti hai.

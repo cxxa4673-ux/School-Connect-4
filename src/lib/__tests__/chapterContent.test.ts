@@ -145,12 +145,10 @@ describe('solution helpers', () => {
     expect(picked[0].name.toLowerCase()).toContain('escape');
   });
 
-  it('ships a detailed structured solution for every question in both banks', () => {
-    const neet = bankQuestions('neet.json');
+  it('ships a detailed structured solution for every question in the JEE Main bank', () => {
     const jee = bankQuestions('jee-main-pyq.json');
-    expect(neet.length).toBe(144);
     expect(jee.length).toBe(370);
-    for (const q of [...neet, ...jee]) {
+    for (const q of jee) {
       expect(q.explanation, q.id).toContain('### Concept');
       expect(q.explanation, q.id).toContain('### Solution');
       expect(q.explanation, q.id).toContain('**Final answer:**');
@@ -162,12 +160,5 @@ describe('solution helpers', () => {
       }
     }
     expect(jee.every((q) => (q.tags || []).includes('Solution: structured (School-Connect)'))).toBe(true);
-    // NEET rows retain only question content, answer/explanation, and a stable id.
-    const contentFields = ['id', 'questionText', 'options', 'correctOptionIndex', 'explanation'].sort();
-    neet.forEach((q) => {
-      expect(Object.keys(q).sort(), q.id).toEqual(contentFields);
-      expect(q.questionText, q.id).toBeTruthy();
-      expect(q.options, q.id).toHaveLength(4);
-    });
   });
 });
