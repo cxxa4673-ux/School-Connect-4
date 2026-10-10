@@ -26,14 +26,15 @@ export type NotificationType =
   // scheduler prefs above — `show()` only applies quiet-hours + transport.
   | 'test_score'
   | 'link_update'
-  | 'child_doubt';
+  | 'child_doubt'
+  | 'platform_announcement';
 
 /**
  * Scheduler-owned types: the ones with on/off switches in the global
  * `NotificationPreferences` (and the settings UI). Parent-mirror types are
  * deliberately excluded — they are governed per-account by profile prefs.
  */
-export type SchedulerNotificationType = Exclude<NotificationType, 'test_score' | 'link_update' | 'child_doubt'>;
+export type SchedulerNotificationType = Exclude<NotificationType, 'test_score' | 'link_update' | 'child_doubt' | 'platform_announcement'>;
 
 export interface NotificationPreferences {
   daily_reminder: boolean;

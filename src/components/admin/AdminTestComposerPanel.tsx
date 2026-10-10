@@ -299,7 +299,7 @@ export const AdminTestComposerPanel: React.FC = () => {
             )}
           </p>
         </div>
-        <Button variant="ghost" onClick={() => publish()} disabled={publishing} className="px-4 py-2 rounded-lg bg-gradient-to-r from-indigo-500 to-purple-500 hover:opacity-90 disabled:opacity-50 text-white text-xs font-bold inline-flex items-center gap-1.5">
+        <Button variant="primary" onClick={() => publish()} loading={publishing}>
           <Play className="w-3.5 h-3.5" /> {publishing ? 'Publish ho raha…' : 'Publish karein'}
         </Button>
         {/* A picked question can be withdrawn by another admin before you
@@ -405,7 +405,7 @@ export const AdminTestComposerPanel: React.FC = () => {
                   aria-label={`Remove question ${i + 1} from the test`}
                   className="shrink-0 text-rose-300"
                 >
-                  <X className="w-3 h-3" />
+                  <X className="w-3.5 h-3.5" />
                 </Button>
               </div>
             ))}

@@ -180,6 +180,14 @@ const ALLOWLIST: Array<{ match: RegExp; why: string }> = [
     match: /TWOFACTOR_API_KEY|SMS_PROVIDER|Environment Variables|SMS API key/i,
     why: 'OWNER setup guide (SmsOwnerSetup) — sirf no-SMS-channel dead-end par dikhti hai; owner ko exact env naam paste karne hote hain',
   },
+  {
+    // These exact integration labels/details are rendered only inside the
+    // protected Platform Admin health panel. Its server route requires an
+    // authenticated identity plus the explicit Platform Admin email allowlist;
+    // the public health endpoint does not return these diagnostics.
+    match: /^(?:Supabase Auth config|Firebase Auth config|Razorpay config|Database and storage checks are protected metadata probes\. Supabase\/Firebase, payment gateways and email show configuration presence only—no user sign-in, real charge, message delivery, object listing or bank transfer is tested\.|Reports whether the server has Supabase URL and anon-key settings; no sign-in was attempted\.|Reports Firebase browser-config presence only; no user sign-in was attempted\.|Checks that both Razorpay server credentials are present; no payment or gateway request was made\.|No transactional email API key is configured; no message was sent\.)$/,
+    why: 'Exact integration labels/status details for the authenticated, allowlisted Platform Admin diagnostics page only',
+  },
 ];
 
 /** Ye string code hai, copy nahi (harvester kabhi-kabhi JSX ke beech ka code utha leta hai). */
@@ -285,9 +293,10 @@ function devOnlyRanges(lines: string[]): Array<[number, number]> {
 
 // `isDemoUser(` is a real gate, not a suggestion: ProfileModal's role-switcher
 // bar renders the "Demo Mode" badge only when `canSwitchRoles() && isDemoUser(
-// currentUser)`, so an account created in the app never sees it. Counting it
-// here keeps the sweep honest instead of allowlisting the string.
-const GATE_TOKEN = /isDevPanelEnabled|\bdevPanel\b|<DevOnly|<NotDev|DevOnly>|NotDev>|displayError|userFacingMessage|forViewer|isDemoUser\(/;
+// currentUser)`, so an account created in the app never sees it. `platformAdminPreview`
+// is derived only for authenticated sessions in the explicit local dev demo.
+// Counting both here keeps the sweep honest instead of allowlisting the copy.
+const GATE_TOKEN = /isDevPanelEnabled|\bdevPanel\b|<DevOnly|<NotDev|DevOnly>|NotDev>|displayError|userFacingMessage|forViewer|isDemoUser\(|platformAdminPreview/;
 
 /** Line dev gate ke andar hai? (DevOnly block, ya aas-paas gate ka token.) */
 function isGated(lines: string[], lineIdx: number, ranges: Array<[number, number]>): boolean {

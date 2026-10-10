@@ -83,8 +83,32 @@ export const BookStore: React.FC = () => {
   const [reviewText, setReviewText] = useState('');
 
   useEffect(() => {
-    setOrders(loadOrders(currentUser?.id || 'guest'));
-    setReviews(loadReviews(currentUser?.id || 'guest'));
+    const uid = currentUser?.id || 'guest';
+    let cancelled = false;
+    setOrders(loadOrders(uid));
+    setReviews(loadReviews(uid));
+    // The buyer's local copy can predate a server-side refund/reconciliation.
+    // Refresh their RLS-scoped cloud orders on entry so Refund review is visible
+    // without requiring a privileged/admin action in the browser.
+    void fetchOrders().then((fresh) => {
+      if (cancelled || fresh.length === 0) return;
+      const mine = fresh.filter((order) => order.buyerId === uid);
+      if (mine.length === 0) return;
+      // The server row is authoritative even if an old local device timestamp
+      // is ahead of the DB clock; keep only locally cached orders absent from
+      // this buyer-scoped feed.
+      setOrders((current) => {
+        const serverById = new Map(mine.map((order) => [order.id, order]));
+        const currentIds = new Set(current.map((order) => order.id));
+        return [
+          ...current.map((order) => serverById.get(order.id) || order),
+          ...mine.filter((order) => !currentIds.has(order.id)),
+        ];
+      });
+    }).catch(() => {
+      // Local order history remains available if the protected store feed is offline.
+    });
+    return () => { cancelled = true; };
   }, [currentUser?.id]);
 
   const allItems = useMemo<StoreItem[]>(() => {
@@ -144,14 +168,22 @@ export const BookStore: React.FC = () => {
         const launched = launchGatewayCheckout(checkout.payload, async (payload) => {
           const verified = await verifyThroughServer({ ...(payload as object), orderId: order.id });
           if (!verified.ok) {
-            const next = updateOrderStatus(
-              [...orders, order],
-              order.id,
-              'failed',
-              new Date().toISOString(),
-            );
-            commitOrders(next);
-            setNotice(`Payment verify nahi ho paya: ${verified.error || 'try again'}`);
+            if (verified.status === 'failed') {
+              const next = updateOrderStatus(
+                [...orders, order],
+                order.id,
+                'failed',
+                new Date().toISOString(),
+                { paymentFailureReason: verified.failureReason },
+              );
+              commitOrders(next);
+              setNotice(`Razorpay ne payment fail confirm kiya: ${verified.failureReason || verified.error || 'payment was not captured'}. Aap dobara try kar sakte hain.`);
+            } else {
+              // A lookup outage, signature issue, or amount mismatch does not
+              // prove a payment failure. Leave the order pending for retry and
+              // keep it out of the failed-payment admin queue.
+              setNotice(`Payment verify nahi ho paya: ${verified.error || 'try again'}. Order pending rahega jab tak gateway ka final status confirm na ho.`);
+            }
             return;
           }
 
@@ -272,8 +304,13 @@ export const BookStore: React.FC = () => {
     setNotice('Rating de di — dhanyavaad!');
   };
 
-  const activeOrderFor = (item: StoreItem) =>
-    ownedIds.includes(item.id) ? null : pendingOrderFor(orders, item.id);
+  const activeOrderFor = (item: StoreItem) => {
+    if (ownedIds.includes(item.id)) return null;
+    // Do not let a buyer place a second order while the provider outcome for a
+    // refund is unresolved; payment/access remain paused until reconciliation.
+    return orders.find((order) => order.itemId === item.id && order.status === 'refund_review')
+      || pendingOrderFor(orders, item.id);
+  };
 
   /**
    * Pending UPI order ka QR/link dobara bana do (secret kuch bhi nahi —
@@ -564,6 +601,11 @@ export const BookStore: React.FC = () => {
                         Seller ka jawab: “{o.supportResolution}”
                       </p>
                     )}
+                    {o.status === 'refund_review' && (
+                      <p className="mt-1.5 rounded-lg border border-amber-500/30 bg-amber-500/10 px-2 py-1 text-[11px] leading-5 text-amber-100">
+                        The school is checking the payment provider’s record. We have not confirmed whether money was returned, so this is not a refund confirmation. Contact your school if you need help.
+                      </p>
+                    )}
                     {issueOpenFor === o.id && (
                       <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
                         <input
@@ -667,7 +709,7 @@ export const BookStore: React.FC = () => {
                     ) : pending ? (
                       <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-amber-300">
                         <Clock className="w-3.5 h-3.5" aria-hidden="true" />
-                        Payment pending
+                        {pending.status === 'refund_review' ? 'Refund under review' : 'Payment pending'}
                       </span>
                     ) : (
                       <Button variant="ghost"
@@ -869,6 +911,13 @@ export const BookStore: React.FC = () => {
                   // Dobara order na ho — pehle wala pending hi rehne do.
                   (() => {
                     const pending = activeOrderFor(openItem);
+                    if (pending?.status === 'refund_review') {
+                      return (
+                        <p className="w-full rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-[11px] leading-5 text-amber-100">
+                          Refund outcome is under review. This does not confirm a refund, and a new purchase is paused until your school verifies the payment provider’s record.
+                        </p>
+                      );
+                    }
                     const upi = upiCheckoutFor(pending);
                     if (upi) {
                       return (
@@ -969,6 +1018,8 @@ const orderStatusMeta = (
       };
     case 'cancelled':
       return { label: 'Cancel hua', className: 'bg-red-500/15 text-red-300 border-red-500/40' };
+    case 'refund_review':
+      return { label: 'Refund under review', className: 'bg-amber-500/20 text-amber-200 border-amber-500/40' };
     case 'refunded':
       return { label: 'Refund', className: 'bg-slate-700/40 text-slate-300 border-slate-600' };
     default:
@@ -1040,7 +1091,7 @@ const launchGatewayCheckout = (
 
 const verifyThroughServer = async (
   payload: unknown,
-): Promise<{ ok: boolean; paymentId?: string; error?: string }> => {
+): Promise<{ ok: boolean; paymentId?: string; error?: string; status?: string; failureReason?: string }> => {
   try {
     const res = await fetch('/api/payments/razorpay/verify', {
       method: 'POST',
@@ -1052,8 +1103,16 @@ const verifyThroughServer = async (
       paymentId?: string;
       error?: string;
       message?: string;
+      status?: string;
+      failureReason?: string;
     };
-    return { ok: Boolean(data.ok), paymentId: data.paymentId, error: data.error || data.message };
+    return {
+      ok: Boolean(data.ok),
+      paymentId: data.paymentId,
+      error: data.error || data.message,
+      status: data.status,
+      failureReason: data.failureReason,
+    };
   } catch (err) {
     return { ok: false, error: err instanceof Error ? err.message : 'verify failed' };
   }

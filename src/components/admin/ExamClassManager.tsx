@@ -199,7 +199,7 @@ export const ExamClassManager: React.FC = () => {
                 {exists ? (
                   <span className="text-[10px] text-emerald-400 font-mono">✓ Active</span>
                 ) : (
-                  <Plus className="w-3 h-3 text-indigo-400" />
+                  <Plus className="w-3.5 h-3.5 text-indigo-400" />
                 )}
               </Button>
             );

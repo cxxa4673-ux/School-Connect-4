@@ -390,23 +390,28 @@ html.light {
   }
 
   /* Accent ramp: one value per hue family (was 4–5 steps per family). */
+  .text-blue-100,
   .text-blue-200,
   .text-blue-300,
   .text-blue-400,
   .text-blue-500,
   .text-sky-300,
   .text-sky-400,
+  .text-indigo-100,
   .text-indigo-300,
   .text-indigo-400 {
     color: var(--sc-accent-blue);
   }
+  .text-cyan-100,
   .text-cyan-200,
   .text-cyan-300,
   .text-cyan-400,
+  .text-teal-100,
   .text-teal-300,
   .text-sky-200 {
     color: var(--sc-accent-cyan);
   }
+  .text-emerald-100,
   .text-emerald-200,
   .text-emerald-300,
   .text-emerald-400,
@@ -415,6 +420,7 @@ html.light {
   .text-teal-400 {
     color: var(--sc-accent-emerald);
   }
+  .text-amber-100,
   .text-amber-200,
   .text-amber-300,
   .text-amber-400,
@@ -425,13 +431,16 @@ html.light {
   .text-orange-400 {
     color: var(--sc-accent-amber);
   }
+  .text-violet-100,
   .text-violet-300,
   .text-violet-400,
+  .text-purple-100,
   .text-purple-300,
   .text-purple-400,
   .text-purple-500 {
     color: var(--sc-accent-violet);
   }
+  .text-rose-100,
   .text-rose-300,
   .text-rose-400,
   .text-rose-500,
@@ -439,6 +448,40 @@ html.light {
   .text-red-400,
   .text-pink-300,
   .text-pink-400 {
+    color: var(--sc-accent-rose);
+  }
+
+  /* Opacity-suffixed -100 text needs the same light-theme correction. Match
+     only a standalone utility token (not hover:text-amber-100, etc.) and keep
+     specificity at one class so interactive variants can still win. */
+  :where(html.light) [class^="text-blue-100/"],
+  :where(html.light) [class*=" text-blue-100/"],
+  :where(html.light) [class^="text-indigo-100/"],
+  :where(html.light) [class*=" text-indigo-100/"] {
+    color: var(--sc-accent-blue);
+  }
+  :where(html.light) [class^="text-cyan-100/"],
+  :where(html.light) [class*=" text-cyan-100/"],
+  :where(html.light) [class^="text-teal-100/"],
+  :where(html.light) [class*=" text-teal-100/"] {
+    color: var(--sc-accent-cyan);
+  }
+  :where(html.light) [class^="text-emerald-100/"],
+  :where(html.light) [class*=" text-emerald-100/"] {
+    color: var(--sc-accent-emerald);
+  }
+  :where(html.light) [class^="text-amber-100/"],
+  :where(html.light) [class*=" text-amber-100/"] {
+    color: var(--sc-accent-amber);
+  }
+  :where(html.light) [class^="text-violet-100/"],
+  :where(html.light) [class*=" text-violet-100/"],
+  :where(html.light) [class^="text-purple-100/"],
+  :where(html.light) [class*=" text-purple-100/"] {
+    color: var(--sc-accent-violet);
+  }
+  :where(html.light) [class^="text-rose-100/"],
+  :where(html.light) [class*=" text-rose-100/"] {
     color: var(--sc-accent-rose);
   }
 

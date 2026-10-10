@@ -724,6 +724,29 @@ describe('Mere orders — student ko apne order ka haal ek jagah dikhe', () => {
     expect(screen.getByText(/dobara kharid sakte ho/)).toBeTruthy();
   });
 
+  it('explains that refund_review is unresolved and is not proof of a refund', () => {
+    localStorage.setItem('sc_store_orders_v1_all', JSON.stringify([{
+      id: 'refund-review-1',
+      itemId: 'bk-1',
+      itemTitle: 'Organic Chemistry Deep Dive',
+      buyerId: 'stu-1',
+      buyerName: 'Aarav',
+      sellerId: 'tea-1',
+      amountPaise: 29900,
+      currency: 'INR',
+      status: 'refund_review',
+      gateway: 'razorpay',
+      createdAt: '2026-10-08T10:00:00.000Z',
+      updatedAt: '2026-10-08T11:00:00.000Z',
+    }]));
+    render(<BookStore />);
+    fireEvent.click(screen.getByRole('button', { name: /Mere orders \(1\)/ }));
+    expect(screen.getAllByText('Refund under review').length).toBeGreaterThan(0);
+    expect(screen.getByText(/not a refund confirmation/i)).toBeTruthy();
+    expect(screen.getByText(/Contact your school if you need help/i)).toBeTruthy();
+    expect(screen.queryByRole('button', { name: /Free me lo/ })).toBeNull();
+  });
+
   it('doosre ke order apne "Mere orders" me nahi dikhte', () => {
     state.currentUser = {
       ...state.currentUser,

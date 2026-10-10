@@ -282,7 +282,7 @@ export const QuestionBankManager: React.FC = () => {
                         </span>
                         {installedAll && (
                           <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-emerald-300">
-                            <CheckCircle2 className="w-3 h-3" /> Installed
+                            <CheckCircle2 className="w-3.5 h-3.5" /> Installed
                           </span>
                         )}
                         {updateAvailable && (
@@ -314,7 +314,7 @@ export const QuestionBankManager: React.FC = () => {
                       </ul>
                       {localBlocked && (
                         <p className="mt-1.5 flex items-start gap-1.5 text-[11px] text-amber-300">
-                          <AlertTriangle className="w-3 h-3 mt-0.5 shrink-0" />
+                          <AlertTriangle className="w-3.5 h-3.5 mt-0.5 shrink-0" />
                           Too large for on-device storage — install needs this site's database backend.
                         </p>
                       )}
@@ -337,7 +337,7 @@ export const QuestionBankManager: React.FC = () => {
 
           {banks && (
             <Button variant="ghost" type="button" onClick={() => void load(true)} disabled={loading} className="text-[11px] font-semibold text-slate-400 hover:text-slate-200 inline-flex items-center gap-1">
-              <RefreshCw className={`w-3 h-3 ${loading ? 'animate-spin' : ''}`} />
+              <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
               {loading ? 'Refreshing status…' : 'Refresh status'}
             </Button>
           )}

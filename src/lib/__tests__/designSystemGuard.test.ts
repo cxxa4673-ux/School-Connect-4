@@ -28,6 +28,20 @@ import path from 'node:path';
 const ROOT = path.resolve(__dirname, '../../..');
 const read = (rel: string) => readFileSync(path.join(ROOT, rel), 'utf8');
 
+const extractAccentRamp = (block: string): Record<string, string> =>
+  Object.fromEntries([...block.matchAll(/--sc-accent-(blue|cyan|emerald|amber|violet|rose):\s*(#[\da-f]{6})/gi)].map((match) => [match[1], match[2]]));
+
+const relativeLuminance = (hex: string): number => {
+  const channels = (hex.match(/[\da-f]{2}/gi) || []).map((channel) => Number.parseInt(channel, 16) / 255);
+  const linear = channels.map((value) => value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4);
+  return 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2];
+};
+
+const contrastRatio = (foreground: string, background: string): number => {
+  const [lighter, darker] = [relativeLuminance(foreground), relativeLuminance(background)].sort((a, b) => b - a);
+  return (lighter + 0.05) / (darker + 0.05);
+};
+
 /** Same lists as the audit script (`npm run check:design --view=…`). */
 const PAGE_FILES = [
   'src/components/layout/Navbar.tsx',
@@ -217,6 +231,48 @@ describe('design system — tokens are still the only scale', () => {
     for (const token of ['--sc-text-strong', '--sc-text-body', '--sc-text-muted']) {
       // once under :root (dark) and once under html.light
       expect(css.split(token).length - 1).toBeGreaterThanOrEqual(2);
+    }
+  });
+
+  it('keeps pale accent labels readable in both dark and light themes', () => {
+    const groups = [
+      { names: ['blue', 'indigo'], token: 'blue' },
+      { names: ['cyan', 'teal'], token: 'cyan' },
+      { names: ['emerald'], token: 'emerald' },
+      { names: ['amber'], token: 'amber' },
+      { names: ['violet', 'purple'], token: 'violet' },
+      { names: ['rose'], token: 'rose' },
+    ];
+
+    for (const { names, token } of groups) {
+      for (const name of names) {
+        // Exact utilities use the shared accent ramp in both themes.
+        expect(css).toMatch(new RegExp(
+          `\\.text-${name}-100(?:,\\s*\\.text-[a-z0-9-]+)*\\s*\\{\\s*color:\\s*var\\(--sc-accent-${token}\\);`,
+        ));
+        // Opacity variants are also overridden on light surfaces, where the
+        // original pale -100 colors had insufficient contrast.
+        const lightOpacityStart = css.indexOf(`:where(html.light) [class^="text-${name}-100/"]`);
+        expect(lightOpacityStart).toBeGreaterThanOrEqual(0);
+        const lightOpacityEnd = css.indexOf('}', lightOpacityStart);
+        expect(css.slice(lightOpacityStart, lightOpacityEnd)).toContain(`color: var(--sc-accent-${token})`);
+      }
+      expect(css).toContain(`--sc-accent-${token}:`);
+    }
+
+    const darkBlock = css.match(/:root\s*\{[^}]*--sc-accent-blue:[^}]*\}/s)?.[0] || '';
+    const lightBlock = css.match(/html\.light\s*\{[^}]*--sc-accent-blue:[^}]*\}/s)?.[0] || '';
+    const darkRamp = extractAccentRamp(darkBlock);
+    const lightRamp = extractAccentRamp(lightBlock);
+    expect(Object.keys(darkRamp)).toHaveLength(6);
+    expect(Object.keys(lightRamp)).toHaveLength(6);
+
+    // Verify the actual palette values, not only their class wiring. Accent
+    // labels clear WCAG AA normal-text contrast on the Admin console's primary
+    // card surfaces in both themes.
+    for (const token of ['blue', 'cyan', 'emerald', 'amber', 'violet', 'rose']) {
+      expect(contrastRatio(darkRamp[token], '#0f172a')).toBeGreaterThanOrEqual(4.5);
+      expect(contrastRatio(lightRamp[token], '#ffffff')).toBeGreaterThanOrEqual(4.5);
     }
   });
 });

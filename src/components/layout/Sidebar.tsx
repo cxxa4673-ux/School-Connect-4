@@ -74,7 +74,8 @@ export const Sidebar: React.FC = () => {
     channels,
     childDisplayName,
     childMirror,
-    platformAdmin } = useApp();
+    platformAdmin,
+    platformAdminPreview } = useApp();
 
   /**
    * Which nav groups the user folded away (audit #14). Seeded from the device so
@@ -522,17 +523,6 @@ export const Sidebar: React.FC = () => {
                   );
                 })}
               </div>
-              <Button
-                variant="success"
-                fullWidth
-                onClick={() => handleNavClick('admin-console')}
-                title="Open Platform Admin Console"
-                aria-label="Open Platform Admin Console"
-                aria-current={currentView === 'admin-console' ? 'page' : undefined}
-              >
-                <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Platform Admin Console</span>
-              </Button>
             </div>
           )}
 
@@ -619,36 +609,6 @@ export const Sidebar: React.FC = () => {
           </div>
         )}
 
-        {/* 5. PLATFORM ADMIN — rendered ONLY when the server confirmed this
-            account's email matches PLATFORM_ADMIN_EMAIL(S). Everyone else never
-            learns this section exists, and the API re-verifies on every call. */}
-        {platformAdmin && (
-          <div className={NAV_GROUP}>
-            {renderSectionHeading(
-              'sidebar-platform-heading',
-              'Platform',
-              'text-emerald-300',
-              <ShieldCheck className="w-3.5 h-3.5 text-emerald-300" aria-hidden="true" />,
-            )}
-            <nav
-              id="sidebar-platform-heading-list"
-              hidden={isGroupCollapsed('sidebar-platform-heading')}
-              aria-labelledby="sidebar-platform-heading"
-              className="space-y-1.5"
-            >
-              <Button
-                variant={currentView === 'admin-console' ? 'primary' : 'ghost'}
-                fullWidth
-                align="left"
-                onClick={() => handleNavClick('admin-console')}
-                aria-current={currentView === 'admin-console' ? 'page' : undefined}
-              >
-                <ShieldCheck className="w-4 h-4 shrink-0" aria-hidden="true" />
-                <span>Admin Console</span>
-              </Button>
-            </nav>
-          </div>
-        )}
       </div>
 
       {/* Footer Role-Specific Banner */}
@@ -739,6 +699,29 @@ export const Sidebar: React.FC = () => {
             </React.Fragment>
           ))}
         </nav>
+
+        {/* The real capability is server-verified; the opt-in local preview
+            only reveals this UI shortcut and never grants API access. Keep its
+            single entry pinned outside the scrolling nav. */}
+        {(platformAdmin || platformAdminPreview) && (
+          <nav aria-label="Platform administration" className="mt-2 border-t border-slate-800/70 pt-2">
+            <Button
+              variant={currentView === 'admin-console' ? 'primary' : 'secondary'}
+              fullWidth
+              align="left"
+              onClick={() => handleNavClick('admin-console')}
+              title={platformAdminPreview && !platformAdmin ? 'Open Platform Admin Console · Preview only' : 'Open Platform Admin Console'}
+              aria-label="Open Platform Admin Console"
+              aria-current={currentView === 'admin-console' ? 'page' : undefined}
+            >
+              <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-300" aria-hidden="true" />
+              <span className="flex-1">Platform Admin</span>
+              {platformAdminPreview && !platformAdmin && (
+                <span className="rounded-full border border-amber-300/25 bg-amber-300/10 px-1.5 py-0.5 text-[9px] font-semibold text-amber-200">Preview</span>
+              )}
+            </Button>
+          </nav>
+        )}
       </div>
     </aside>
     </>

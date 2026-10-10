@@ -534,7 +534,7 @@ export const AdminQuestionBankPanel: React.FC = () => {
           </p>
         </div>
         <div className="flex gap-1.5 flex-wrap">
-          <Button variant="ghost" onClick={() => { setShowBulk(true); setParsed(null); }} className="h-8 px-3 rounded-lg bg-gradient-to-r from-indigo-500 to-purple-500 text-white text-xs font-bold inline-flex items-center gap-1.5">
+          <Button variant="primary" onClick={() => { setShowBulk(true); setParsed(null); }}>
             <FileUp className="w-3.5 h-3.5" /> Bulk Import
           </Button>
           <Button

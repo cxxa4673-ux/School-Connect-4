@@ -219,10 +219,10 @@ export const AdminAnalyticsPanel: React.FC = () => {
           <section>
             <h4 className="text-xs font-bold text-slate-300 mb-2 inline-flex items-center gap-1.5"><Users className="w-3.5 h-3.5 text-blue-400" /> Users — ye aapne upload nahi kiye, users ne khud register kiya hai</h4>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5">
-              <Card icon={<GraduationCap className="w-3 h-3" />} label="Students" value={data.students} sub={`${data.independentStudents} independent · ${data.connectedStudents} institute se`} />
-              <Card icon={<Users className="w-3 h-3" />} label="Teachers" value={data.teachers} />
-              <Card icon={<BookOpen className="w-3 h-3" />} label="Institutes" value={data.institutes} />
-              <Card icon={<FileQuestion className="w-3 h-3" />} label="Bank size" value={data.questions} sub={`${data.officialItems} official · ${data.teacherItems} teacher items`} />
+              <Card icon={<GraduationCap className="w-3.5 h-3.5" />} label="Students" value={data.students} sub={`${data.independentStudents} independent · ${data.connectedStudents} institute se`} />
+              <Card icon={<Users className="w-3.5 h-3.5" />} label="Teachers" value={data.teachers} />
+              <Card icon={<BookOpen className="w-3.5 h-3.5" />} label="Institutes" value={data.institutes} />
+              <Card icon={<FileQuestion className="w-3.5 h-3.5" />} label="Bank size" value={data.questions} sub={`${data.officialItems} official · ${data.teacherItems} teacher items`} />
             </div>
           </section>
 
@@ -230,10 +230,10 @@ export const AdminAnalyticsPanel: React.FC = () => {
           <section>
             <h4 className="text-xs font-bold text-slate-300 mb-2 inline-flex items-center gap-1.5"><ClipboardList className="w-3.5 h-3.5 text-emerald-400" /> Test Attempts — students ki activity se</h4>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5">
-              <Card icon={<ClipboardList className="w-3 h-3" />} label="Total" value={data.attempts} />
-              <Card icon={<ClipboardList className="w-3 h-3" />} label="Last 30 din" value={data.attempts30} tone="text-emerald-300" />
-              <Card icon={<BookOpen className="w-3 h-3" />} label="Downloads" value={data.totalDownloads} sub="marketplace content" />
-              <Card icon={<FileQuestion className="w-3 h-3" />} label="Official content" value={data.officialItems} sub="aapne publish kiya" tone="text-indigo-300" />
+              <Card icon={<ClipboardList className="w-3.5 h-3.5" />} label="Total" value={data.attempts} />
+              <Card icon={<ClipboardList className="w-3.5 h-3.5" />} label="Last 30 din" value={data.attempts30} tone="text-emerald-300" />
+              <Card icon={<BookOpen className="w-3.5 h-3.5" />} label="Downloads" value={data.totalDownloads} sub="marketplace content" />
+              <Card icon={<FileQuestion className="w-3.5 h-3.5" />} label="Official content" value={data.officialItems} sub="aapne publish kiya" tone="text-indigo-300" />
             </div>
           </section>
 
