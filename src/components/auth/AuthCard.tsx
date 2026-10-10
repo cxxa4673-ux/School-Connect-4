@@ -157,16 +157,26 @@ export const AuthCard: React.FC = () => {
     const pEmail = params.get('email');
     const pRole = params.get('role');
     const pExam = params.get('exam');
+    const pInst = params.get('institution');
     if (pName) setName(pName.slice(0, 120));
     if (pEmail) setIdentifier(pEmail.slice(0, 254));
     if (pRole === 'student' || pRole === 'parent' || pRole === 'teacher') setRole(pRole);
+    // Institution from landing — maps to entryType=institution + institutionName
+    if (pRole === 'institution') {
+      setEntryType('institution');
+      if (pInst) setInstitutionName(pInst.slice(0, 120));
+    }
     if (pExam === 'JEE Main' || pExam === 'JEE Advanced' || pExam === 'NEET UG' || pExam === 'CBSE Class 12') {
       setTargetExam(pExam);
+    }
+    if (pInst && pRole !== 'institution') {
+      // also catch institution name even if role param is something else (defensive)
+      setInstitutionName(pInst.slice(0, 120));
     }
     setMode('signup'); // the visitor asked to CREATE an account
     try {
       const url = new URL(window.location.href);
-      for (const k of ['signup', 'name', 'email', 'role', 'exam']) url.searchParams.delete(k);
+      for (const k of ['signup', 'name', 'email', 'role', 'exam', 'institution']) url.searchParams.delete(k);
       window.history.replaceState(window.history.state, '', url.pathname + url.search + url.hash);
     } catch {
       /* URL rewriting is cosmetic — the prefill already landed */
@@ -910,7 +920,7 @@ export const AuthCard: React.FC = () => {
           {/* Password (both modes) */}
           <div>
             <div className="relative">
-              <Lock className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
+              <Lock className="pointer-events-none w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 aria-label={mode === 'signup' ? 'Password (min 8 chars, letter + number)' : 'Password'}
                 type={showPassword ? 'text' : 'password'}
@@ -922,9 +932,14 @@ export const AuthCard: React.FC = () => {
                 onChange={(e) => setPassword(e.target.value)}
                 className={inputCls}
               />
-              <Button variant="ghost" className="absolute right-2 top-1/2 -translate-y-1/2" onClick={() => setShowPassword((v) => !v)} aria-label={showPassword ? 'Hide password' : 'Show password'}>
+              <button
+                type="button"
+                className="absolute right-1.5 top-1/2 -translate-y-1/2 grid h-7 w-7 place-items-center rounded-lg text-slate-400 hover:bg-slate-700 hover:text-slate-200 transition"
+                onClick={() => setShowPassword((v) => !v)}
+                aria-label={showPassword ? 'Hide password' : 'Show password'}
+              >
                 {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-              </Button>
+              </button>
             </div>
             {mode === 'signup' && (
               <p className={`text-xs mt-1 ${password && !strength.valid ? 'text-amber-300' : 'text-slate-500'}`}>

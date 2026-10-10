@@ -516,7 +516,13 @@ export const LoginPage: React.FC<{ brandHeadingLevel?: 1 | 2; compact?: boolean 
       {/* All four legal/informational pages are reachable before signing in, so a
           visitor can read them without creating an account. The list comes from
           data/legalContent.ts — add a page there and it appears here too. */}
-      <nav aria-label="Legal information" className="flex flex-wrap justify-center gap-x-4 gap-y-1.5 text-xs text-slate-400 mt-4 relative z-10">
+      <div className="text-center mt-4 relative z-10">
+        <a href="/landing.html" className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-400 hover:text-blue-300 underline underline-offset-2">
+          Explore the platform — see how it works
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+      <nav aria-label="Legal information" className="flex flex-wrap justify-center gap-x-4 gap-y-1.5 text-xs text-slate-400 mt-3 relative z-10">
         {LEGAL_PAGE_ORDER.map((doc) => (
           <a
             key={doc}

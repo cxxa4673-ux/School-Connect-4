@@ -551,9 +551,14 @@ export default function AuthForm({ onSuccess, defaultAuthType = 'email' }: Stand
               onChange={(e) => setPassword(e.target.value)}
               placeholder="••••••••"
             />
-            <Button variant="ghost" className="absolute right-2 top-1/2 -translate-y-1/2" onClick={() => setShowPassword((v) => !v)} aria-label={showPassword ? 'Hide password' : 'Show password'}>
+            <button
+              type="button"
+              className="absolute right-1.5 top-1/2 -translate-y-1/2 grid h-7 w-7 place-items-center rounded-lg text-slate-400 hover:bg-slate-700 hover:text-slate-200 transition"
+              onClick={() => setShowPassword((v) => !v)}
+              aria-label={showPassword ? 'Hide password' : 'Show password'}
+            >
               {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-            </Button>
+            </button>
             </div>
             <p className="text-xs text-slate-500 mt-1.5">
               {isLogin ? 'Your password.' : 'At least 8 characters, including a letter and a number.'}
