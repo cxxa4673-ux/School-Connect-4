@@ -1898,7 +1898,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       saveLocal(`marketplaceItems_${currentUser.id}`, marketplaceItems);
     }
   }, [marketplaceItems, currentUser, accountDataReady]);
-  useEffect(() => saveLocal('exams', exams), [exams]);
+  useEffect(() => { saveLocal('exams', exams); try{ window.dispatchEvent(new CustomEvent('sc:exams-updated')); }catch{} }, [exams]);
 
   // DERIVED EXAM CATALOGUE — see src/lib/examCatalog.ts. The admin-managed
   // `exams` list stays the curated base; any exam with real content (a bank

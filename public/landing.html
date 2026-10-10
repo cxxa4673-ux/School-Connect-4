@@ -646,13 +646,21 @@
           <p class="text-center text-sm font-medium text-slate-600">
             Built around the exams you are actually sitting for — one workspace
           </p>
-          <ul class="grid grid-cols-3 sm:grid-cols-5 gap-3 w-full max-w-3xl">
-            <li class="card-premium cursor-default flex items-center gap-2 rounded-2xl border border-slate-200 bg-white px-3.5 py-3 text-sm font-semibold text-slate-700 hover:border-violet-300 hover:bg-violet-50 hover:text-violet-700 shadow-sm justify-center"><img src="https://images.unsplash.com/photo-1434030216411-0b793f4b417d?q=80&w=100&auto=format&fit=crop" alt="JEE" class="h-7 w-7 rounded-lg object-cover hidden sm:block" loading="lazy" /> JEE Main</li>
-            <li class="card-premium cursor-default rounded-full border border-slate-700/80 bg-slate-900/70 px-3.5 py-1.5 text-[13px] font-semibold text-slate-200 hover:border-violet-300 hover:bg-violet-50 hover:text-violet-700" style="transition-delay:.04s"><span class="hidden sm:inline"><img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=100&auto=format&fit=crop" alt="JEE Advanced" class="h-7 w-7 rounded-lg object-cover mr-2 hidden sm:inline-block" loading="lazy" /></span>JEE Adv</li>
-            <li class="card-premium cursor-default rounded-full border border-slate-700/80 bg-slate-900/70 px-3.5 py-1.5 text-[13px] font-semibold text-slate-200 hover:border-emerald-300 hover:bg-emerald-50 hover:text-emerald-700" style="transition-delay:.08s"><img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?q=80&w=100&auto=format&fit=crop" alt="NEET" class="h-7 w-7 rounded-lg object-cover hidden sm:inline-block mr-1" loading="lazy" /> NEET UG</li>
-            <li class="card-premium cursor-default rounded-full border border-slate-700/80 bg-slate-900/70 px-3.5 py-1.5 text-[13px] font-semibold text-slate-200 hover:border-amber-300 hover:bg-amber-50 hover:text-amber-700" style="transition-delay:.12s"><img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?q=80&w=100&auto=format&fit=crop" alt="CBSE" class="h-7 w-7 rounded-lg object-cover hidden sm:inline-block mr-1" loading="lazy" /> CBSE Class 12</li>
-            <li class="card-premium cursor-default rounded-full border border-slate-700/80 bg-slate-900/70 px-3.5 py-1.5 text-[13px] font-semibold text-slate-200 hover:border-amber-300 hover:bg-amber-50 hover:text-amber-700" style="transition-delay:.16s"><img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=100&auto=format&fit=crop" alt="NCERT" class="h-7 w-7 rounded-lg object-cover hidden sm:inline-block mr-1" loading="lazy" /> NCERT</li>
+          <!-- DYNAMIC — populated from app's exam catalog (localStorage + defaults). Keeps landing in sync: jo exam website pe hai wahi dikhega. -->
+          <ul id="exam-pills" class="flex flex-wrap justify-center gap-2.5 w-full max-w-3xl" aria-live="polite" aria-busy="true">
+            <li class="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-2 text-[13px] font-semibold text-slate-400 shadow-sm animate-pulse">Loading exams…</li>
           </ul>
+          <noscript>
+            <ul class="flex flex-wrap justify-center gap-2.5 w-full max-w-3xl">
+              <li class="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-2 text-[13px] font-semibold text-slate-700 shadow-sm"><span class="grid h-7 w-7 place-items-center rounded-lg bg-violet-600 text-[10px] font-bold leading-none text-white">JM</span> JEE Main</li>
+              <li class="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-2 text-[13px] font-semibold text-slate-700 shadow-sm"><span class="grid h-7 w-7 place-items-center rounded-lg bg-indigo-600 text-[10px] font-bold leading-none text-white">JA</span> JEE Advanced</li>
+              <li class="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-2 text-[13px] font-semibold text-slate-700 shadow-sm"><span class="grid h-7 w-7 place-items-center rounded-lg bg-emerald-600 text-[10px] font-bold leading-none text-white">NE</span> NEET UG</li>
+              <li class="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-2 text-[13px] font-semibold text-slate-700 shadow-sm"><span class="grid h-7 w-7 place-items-center rounded-lg bg-amber-500 text-[10px] font-bold leading-none text-white">BO</span> Boards</li>
+              <li class="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-2 text-[13px] font-semibold text-slate-700 shadow-sm"><span class="grid h-7 w-7 place-items-center rounded-lg bg-rose-500 text-[10px] font-bold leading-none text-white">WB</span> WBJEE</li>
+              <li class="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-2 text-[13px] font-semibold text-slate-700 shadow-sm"><span class="grid h-7 w-7 place-items-center rounded-lg bg-sky-600 text-[10px] font-bold leading-none text-white">CU</span> CUET UG</li>
+            </ul>
+          </noscript>
+          <p id="exam-pills-note" class="hidden text-center text-[11px] leading-relaxed text-slate-500"></p>
         </div>
       </div>
     </section>
@@ -1516,10 +1524,13 @@
             <label for="su-exam" class="mb-1.5 block text-[11px] font-semibold text-slate-600">Target exam</label>
             <select id="su-exam" name="exam"
                     class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-900 transition focus:border-violet-400 focus:outline-none focus:ring-2 focus:ring-violet-500/20 shadow-sm">
+              <option>Boards</option>
               <option>JEE Main</option>
               <option>JEE Advanced</option>
+              <option>WBJEE</option>
               <option>NEET UG</option>
-              <option>CBSE Class 12</option>
+              <option>CUET UG</option>
+              <option>NDA / CDS</option>
             </select>
           </div>
 
@@ -2148,6 +2159,164 @@
       refreshBtn.addEventListener('click', load);
       // scroll spy needs to include new section — trigger highlight
       load();
+    })();
+
+    /* ---------- 13b. Exam pills — auto-sync with app catalog (FIX) ------- */
+    (function examPillsAutoSync(){
+      const pillsRoot = document.getElementById('exam-pills');
+      const noteEl = document.getElementById('exam-pills-note');
+      const examSelect = document.getElementById('su-exam');
+      if (!pillsRoot) return;
+
+      // Must stay identical to src/lib/examCatalog.ts DEFAULT_EXAM_CATALOG
+      const DEFAULT_EXAMS = ['Boards','JEE Main','JEE Advanced','WBJEE','NEET UG','CUET UG','NDA / CDS','Other'];
+
+      function normalizeExamName(v){
+        return String(v||'').trim().replace(/\s+/g,' ');
+      }
+      function catalogEntryId(v){ return normalizeExamName(v).toLowerCase().replace(/[^a-z0-9]+/g,'_'); }
+
+      function mergeCatalogWithDefaults(saved, defaults){
+        const list = Array.isArray(saved) ? saved.filter(Boolean) : [];
+        if (!list.length) return [...defaults];
+        const set = new Set(defaults);
+        const extras = [...new Set(list.filter(s => typeof s==='string' && s.trim() && !set.has(s.trim())))];
+        return [...defaults, ...extras];
+      }
+      function deriveAvailableExams(base, questions, tests){
+        const seen = new Map();
+        const MAX = 60;
+        const add = (value) => {
+          const exam = normalizeExamName(value);
+          if (!exam || exam.length>MAX || seen.has(exam.toLowerCase())) return;
+          seen.set(exam.toLowerCase(), exam);
+        };
+        base.forEach(add);
+        questions.forEach(q => add(q && q.examType));
+        tests.forEach(t => {
+          if (t && typeof t.id==='string' && t.id.startsWith('practice_')) return;
+          add(t && t.targetExam);
+        });
+        return [...seen.values()].sort((a,b)=> a.localeCompare(b));
+      }
+      // Curated display order: JEE/NEET first (marketing) then the rest, then extras alphabetically. Keeps hero relevant.
+      const CURATED_ORDER = ['JEE Main','JEE Advanced','NEET UG','Boards','WBJEE','CUET UG','NDA / CDS'];
+      function sortForDisplay(exams){
+        const rank = new Map(CURATED_ORDER.map((e,i)=>[e.toLowerCase(), i]));
+        return [...exams].sort((a,b)=>{
+          const ra = rank.has(a.toLowerCase()) ? rank.get(a.toLowerCase()) : 99;
+          const rb = rank.has(b.toLowerCase()) ? rank.get(b.toLowerCase()) : 99;
+          if (ra!==rb) return ra-rb;
+          if (ra===99) return a.localeCompare(b);
+          return ra-rb;
+        });
+      }
+      function initialsFor(exam){
+        const parts = String(exam).split(/[^A-Za-z0-9]+/).filter(Boolean);
+        if (parts.length>=2) return (parts[0][0]+parts[1][0]).toUpperCase();
+        if (parts.length===1 && parts[0].length>=2) return parts[0].slice(0,2).toUpperCase();
+        return String(exam).slice(0,2).toUpperCase();
+      }
+      const FIXED_COLOR = {
+        'jee main': 'bg-violet-600',
+        'jee advanced': 'bg-indigo-600',
+        'neet ug': 'bg-emerald-600',
+        'boards': 'bg-amber-500',
+        'wbjee': 'bg-rose-500',
+        'cuet ug': 'bg-sky-600',
+        'nda / cds': 'bg-orange-500',
+        'other': 'bg-slate-500',
+        'cbse class 12': 'bg-amber-500',
+        'cbse class 10': 'bg-amber-500',
+        'ncert': 'bg-teal-600',
+      };
+      const PALETTE = ['bg-violet-600','bg-indigo-600','bg-emerald-600','bg-sky-600','bg-rose-500','bg-amber-500','bg-teal-600','bg-orange-500'];
+      function badgeColor(exam){
+        const key = String(exam).toLowerCase();
+        if (FIXED_COLOR[key]) return FIXED_COLOR[key];
+        let h=0; for(let i=0;i<key.length;i++) h=(h*31+key.charCodeAt(i))>>>0;
+        return PALETTE[h % PALETTE.length];
+      }
+      function escapeHtml(s){
+        return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+      }
+
+      // Collect every questions/tests bucket from localStorage (guest + per-user).
+      function collectQuestionsTests(){
+        const qs = []; const ts = [];
+        try{
+          for(let i=0;i<localStorage.length;i++){
+            const k = localStorage.key(i); if(!k) continue;
+            if (k==='sc_questions' || k.indexOf('sc_questions_')===0){
+              try{ const arr=JSON.parse(localStorage.getItem(k)||'[]'); if(Array.isArray(arr)) qs.push(...arr); }catch{}
+            }
+            if (k==='sc_tests' || k.indexOf('sc_tests_')===0){
+              try{ const arr=JSON.parse(localStorage.getItem(k)||'[]'); if(Array.isArray(arr)) ts.push(...arr); }catch{}
+            }
+          }
+        }catch{}
+        return {qs, ts};
+      }
+
+      function loadBaseExams(){
+        try{
+          const raw = localStorage.getItem('sc_exams');
+          if (raw){
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed) && parsed.length) return mergeCatalogWithDefaults(parsed, DEFAULT_EXAMS);
+          }
+        }catch{}
+        return [...DEFAULT_EXAMS];
+      }
+
+      function getAvailableExams(){
+        const base = loadBaseExams();
+        const {qs, ts} = collectQuestionsTests();
+        const derived = deriveAvailableExams(base, qs, ts);
+        return derived;
+      }
+
+      function render(){
+        const allExams = getAvailableExams();
+        // Pills hide the generic 'Other' — it looks like a bug on a landing hero
+        const pillExams = sortForDisplay(allExams.filter(e => String(e).toLowerCase() !== 'other'));
+        const selectExams = sortForDisplay(allExams); // dropdown keeps every option including Other
+
+        // Pills — light Hostinger style, every pill identical (fixes screenshot dark/light mismatch)
+        const html = pillExams.map((exam, i) => {
+          const badge = badgeColor(exam);
+          const init = initialsFor(exam);
+          return `<li class="card-premium inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-2 text-[13px] font-semibold text-slate-700 shadow-sm transition hover:border-violet-300 hover:bg-violet-50 hover:text-violet-700" style="transition-delay:${(i*0.03).toFixed(2)}s"><span class="grid h-7 w-7 shrink-0 place-items-center rounded-lg ${badge} text-[10px] font-bold leading-none text-white shadow-sm">${escapeHtml(init)}</span> ${escapeHtml(exam)}</li>`;
+        }).join('');
+        pillsRoot.innerHTML = html || '<li class="text-sm text-slate-500">No exams yet — admin adds them in Exams &amp; Classes.</li>';
+        pillsRoot.setAttribute('aria-busy', 'false');
+        pillsRoot.classList.add('is-visible');
+
+        if (noteEl){
+          if (pillExams.length){
+            noteEl.textContent = pillExams.length + ' exam tracks · adding a question for a new exam makes it appear here automatically';
+            noteEl.classList.remove('hidden');
+          } else {
+            noteEl.classList.add('hidden');
+          }
+        }
+
+        // Keep the signup modal's target-exam dropdown in sync with the same catalog
+        if (examSelect){
+          const cur = examSelect.value;
+          examSelect.innerHTML = selectExams.map(e => `<option>${escapeHtml(e)}</option>`).join('') || '<option>Boards</option>';
+          if (cur && selectExams.some(e => e===cur)) examSelect.value = cur;
+        }
+      }
+
+      render();
+      // Live: if Exams & Classes or a bank install changes the catalog in this tab or another, pills update.
+      window.addEventListener('storage', (e)=>{
+        if (!e.key) return;
+        if (e.key==='sc_exams' || e.key.indexOf('sc_questions')===0 || e.key.indexOf('sc_tests')===0) render();
+      });
+      // Custom event the app fires after saving exams (same tab).
+      window.addEventListener('sc:exams-updated', render);
     })();
 
     /* ---------- 14. Footer year ------------------------------------------- */
