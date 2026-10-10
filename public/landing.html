@@ -12,10 +12,10 @@
      (see DESIGN_MAP.md and src/index.css) so the marketing site and the product
      look like one product:
        • Dark-first: page #020617 (slate-950) → surfaces slate-900/800
-       • Primary action: blue-600 (#2563eb) with a blue glow — same as the app
+       • Primary action: amber-500 (#f59e0b) with warm amber glow — premium, not AI blue — same as the app
        • Accents: cyan (info), emerald (success), amber (revision/due),
          purple (AI / marked-for-review), rose (danger)
-       • Brand gradient: indigo → purple → pink (used for hero headwords only)
+       • Brand gradient: amber → orange → stone (warm premium) (used for hero headwords only)
        • Cards: rounded-2xl · border-slate-800 · bg-slate-900/60 · backdrop-blur
        • Buttons: rounded-xl · font-semibold · active:scale — matches the app
        • Icons: inline SVG, 24px grid, stroke-width 2, round caps — the same
@@ -93,14 +93,14 @@
             /* One accent per semantic meaning, exactly like the app */
             canvas: '#020617',   // page background (slate-950)
             surface: '#0f172a',  // raised surface  (slate-900)
-            brand: {             // primary action + links (blue-600 in the app)
-              400: '#60a5fa', 500: '#3b82f6', 600: '#2563eb', 700: '#1d4ed8'
+            brand: {             // primary action — warm premium amber/gold (not AI blue)
+              400: '#fbbf24', 500: '#f59e0b', 600: '#d97706', 700: '#92400e'
             }
           },
           boxShadow: {
             /* Glow shadows on CTAs, as used across the app */
-            'glow-blue': '0 12px 32px -12px rgba(37, 99, 235, 0.55)',
-            'glow-blue-strong': '0 16px 40px -12px rgba(37, 99, 235, 0.65)',
+            'glow-amber': '0 12px 32px -12px rgba(217,119,6,0.38)',
+            'glow-amber-strong': '0 16px 40px -12px rgba(217,119,6,0.45)',
             'glow-cyan': '0 12px 32px -12px rgba(6, 182, 212, 0.45)',
             'glow-purple': '0 12px 32px -12px rgba(168, 85, 247, 0.45)',
             panel: '0 24px 60px -30px rgba(2, 6, 23, 0.9)',
@@ -125,7 +125,7 @@
             shimmer: { '0%': { transform: 'translateX(-100%)' }, '100%': { transform: 'translateX(200%)' } },
             gradientShift: { '0%,100%': { backgroundPosition: '0% 50%' }, '50%': { backgroundPosition: '100% 50%' } },
             countUp: { '0%': { opacity: '0', transform: 'translateY(12px) scale(.96)' }, '100%': { opacity: '1', transform: 'translateY(0) scale(1)' } },
-            borderGlow: { '0%,100%': { borderColor: 'rgba(148,163,184,0.08)' }, '50%': { borderColor: 'rgba(59,130,246,0.18)' } }
+            borderGlow: { '0%,100%': { borderColor: 'rgba(148,163,184,0.08)' }, '50%': { borderColor: 'rgba(217,119,6,0.20)' } }
           }
         }
       }
@@ -139,6 +139,11 @@
 
     /* Sticky-nav offset for anchored sections */
     section[id] { scroll-margin-top: 5rem; }
+
+    /* Icon fix — ensure stroke not clipped + premium rendering */
+    svg[viewBox] { overflow: visible; }
+    /* Arrow / symbol icons should never be clipped at edges */
+    .icon-fix { overflow: visible; }
 
     /* Premium scroll reveal — stagger via data-delay + spring curve */
     .reveal { opacity: 0; transform: translateY(20px) scale(.98); transition: opacity .7s cubic-bezier(.22,1,.36,1), transform .7s cubic-bezier(.22,1,.36,1); }
@@ -155,12 +160,12 @@
 
     /* Premium card — spring lift + shadow deepen + subtle border glow */
     .card-premium { transition: transform .45s cubic-bezier(.22,1,.36,1), box-shadow .45s cubic-bezier(.22,1,.36,1), border-color .45s ease, background-color .45s ease; }
-    .card-premium:hover { transform: translateY(-6px) scale(1.01); box-shadow: 0 24px 48px -16px rgba(2,6,23,.9), 0 0 0 1px rgba(59,130,246,.08); border-color: rgba(59,130,246,.18) !important; }
+    .card-premium:hover { transform: translateY(-6px) scale(1.01); box-shadow: 0 24px 48px -16px rgba(2,6,23,.9), 0 0 0 1px rgba(217,119,6,.08); border-color: rgba(217,119,6,.20) !important; }
     .card-premium:active { transform: translateY(-2px) scale(.99); }
 
     /* Bento feature cards — varied hierarchy to break monotony */
-    .bento-featured { background: linear-gradient(135deg, rgba(37,99,235,.12) 0%, rgba(147,51,234,.08) 50%, rgba(6,182,214,.06) 100%); border-color: rgba(59,130,246,.18) !important; position: relative; overflow: hidden; }
-    .bento-featured::before { content: ''; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; background: linear-gradient(135deg, rgba(59,130,246,.3), rgba(147,51,234,.2), rgba(6,182,214,.15)); -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); -webkit-mask-composite: xor; mask-composite: exclude; opacity: 0; transition: opacity .45s ease; pointer-events: none; }
+    .bento-featured { background: linear-gradient(135deg, rgba(217,119,6,.14) 0%, rgba(251,191,36,.08) 50%, rgba(245,158,11,.06) 100%); border-color: rgba(217,119,6,.20) !important; position: relative; overflow: hidden; }
+    .bento-featured::before { content: ''; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; background: linear-gradient(135deg, rgba(217,119,6,.32), rgba(245,158,11,.20), rgba(251,191,36,.14)); -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); -webkit-mask-composite: xor; mask-composite: exclude; opacity: 0; transition: opacity .45s ease; pointer-events: none; }
     .bento-featured:hover::before { opacity: 1; }
     .bento-warm { background: linear-gradient(135deg, rgba(245,158,11,.08) 0%, rgba(249,115,22,.05) 100%); }
 
@@ -168,10 +173,14 @@
     .cta-shimmer { position: relative; overflow: hidden; isolation: isolate; }
     .cta-shimmer::after { content: ''; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,.18) 50%, transparent 60%); transform: translateX(-100%); transition: transform .0s; }
     .cta-shimmer:hover::after { transform: translateX(100%); transition: transform .7s cubic-bezier(.22,1,.36,1); }
-    .cta-glow { box-shadow: 0 0 0 1px rgba(59,130,246,.3), 0 8px 24px -8px rgba(37,99,235,.6), 0 0 32px -12px rgba(37,99,235,.4); }
-    .cta-glow:hover { box-shadow: 0 0 0 1px rgba(59,130,246,.4), 0 12px 32px -8px rgba(37,99,235,.7), 0 0 40px -10px rgba(37,99,235,.5); }
+    .cta-glow { box-shadow: 0 0 0 1px rgba(217,119,6,.32), 0 8px 24px -8px rgba(217,119,6,.45), 0 0 32px -12px rgba(217,119,6,.28); }
+    .cta-glow:hover { box-shadow: 0 0 0 1px rgba(217,119,6,.40), 0 12px 32px -8px rgba(217,119,6,.52), 0 0 40px -10px rgba(217,119,6,.32); }
 
     /* Magnetic button helper */
+    /* Arrow icons — prevent clipping */
+    .arrow-icon { display: inline-block; vertical-align: middle; flex-shrink: 0; }
+    svg.h-3, svg.h-3\.5, svg.h-4 { overflow: visible; }
+
     .magnetic { transition: transform .3s cubic-bezier(.22,1,.36,1); }
 
     /* Hero parallax layers */
@@ -186,7 +195,7 @@
       -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 100%);
               mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 100%);
     }
-    .gradient-mesh { background: radial-gradient(600px 400px at 20% 0%, rgba(37,99,235,.15), transparent 60%), radial-gradient(500px 500px at 90% 30%, rgba(168,85,247,.12), transparent 60%), radial-gradient(700px 400px at 50% 100%, rgba(6,182,212,.08), transparent 60%); }
+    .gradient-mesh { background: radial-gradient(600px 400px at 20% 0%, rgba(217,119,6,.14), transparent 60%), radial-gradient(500px 500px at 90% 30%, rgba(245,158,11,.10), transparent 60%), radial-gradient(700px 400px at 50% 100%, rgba(251,191,36,.06), transparent 60%); }
 
     /* Live timer pulse */
     .live-dot { box-shadow: 0 0 0 0 rgba(52,211,153,.7); animation: livePulse 2s infinite; }
@@ -201,10 +210,10 @@
 
     /* Accessible focus ring, visible on the dark canvas */
     a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible {
-      outline: 2px solid #60a5fa; outline-offset: 2px; border-radius: 8px;
+      outline: 2px solid #fbbf24; outline-offset: 2px; border-radius: 8px;
     }
     .skip-link { position: absolute; left: -9999px; top: 0; z-index: 100; }
-    .skip-link:focus { left: 1rem; top: 1rem; padding: .6rem 1rem; background: #2563eb; color: #fff; border-radius: .5rem; }
+    .skip-link:focus { left: 1rem; top: 1rem; padding: .6rem 1rem; background: #d97706; color: #fff; border-radius: .5rem; }
 
     /* FAQ: use native <details> so it works without JS and is screen-reader friendly */
     details > summary { list-style: none; cursor: pointer; }
@@ -273,46 +282,46 @@
   -->
 </head>
 
-<body class="bg-canvas font-sans text-slate-300 antialiased selection:bg-brand-600 selection:text-white">
+<body class="bg-canvas font-sans text-slate-300 antialiased selection:bg-amber-500 selection:text-white">
 
   <a href="#main" class="skip-link">Skip to main content</a>
 
   <!-- =====================================================================
        ICON SPRITE — inline SVG symbols drawn on the same 24px / stroke-2 /
        round-cap grid as the app's lucide-react icons. Reuse anywhere with:
-         <svg class="h-5 w-5" aria-hidden="true"><use href="#i-timer"/></svg>
+         <svg viewBox="0 0 24 24" class="h-5 w-5" aria-hidden="true"><use href="#i-timer"/></svg>
        ===================================================================== -->
   <svg width="0" height="0" class="absolute" aria-hidden="true" focusable="false" role="presentation">
     <defs>
-      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="i-graduation-cap"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></g>
-      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="i-arrow-right"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></g>
-      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="i-arrow-up"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></g>
-      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="i-check"><path d="M20 6 9 17l-5-5"/></g>
-      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="i-check-circle"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></g>
-      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="i-timer"><path d="M10 2h4"/><path d="M12 14l3-3"/><circle cx="12" cy="14" r="8"/></g>
-      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="i-file-text"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v5h5"/><path d="M8 13h8"/><path d="M8 17h5"/></g>
-      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="i-sparkles"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.29 1.29L3 12l5.8 1.9a2 2 0 0 1 1.29 1.29L12 21l1.9-5.8a2 2 0 0 1 1.29-1.29L21 12l-5.8-1.9a2 2 0 0 1-1.29-1.29Z"/><path d="M5 3v4"/><path d="M3 5h4"/><path d="M19 17v4"/><path d="M17 19h4"/></g>
-      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="i-rotate-ccw"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></g>
-      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="i-map-pin"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></g>
-      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="i-bar-chart"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></g>
-      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="i-layout"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></g>
-      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="i-users"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></g>
-      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="i-building"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></g>
-      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="i-shield"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></g>
-      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="i-smartphone"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></g>
-      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="i-message"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></g>
-      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="i-chevron-down"><path d="m6 9 6 6 6-6"/></g>
-      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="i-x"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></g>
-      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="i-menu"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></g>
-      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="i-eye"><path d="M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0"/><circle cx="12" cy="12" r="3"/></g>
-      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="i-eye-off"><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.5 13.5 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/><path d="m2 2 20 20"/></g>
-      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="i-search"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></g>
-      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="i-lock"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></g>
-      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="i-mail"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></g>
-      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="i-user"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></g>
-      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="i-loader"><path d="M21 12a9 9 0 1 1-6.22-8.56"/></g>
-      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="i-whatsapp"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path d="M8.8 8.9c.2-.5.5-.5.7-.5h.6c.2 0 .4 0 .6.5l.7 1.7c.1.2 0 .4-.1.5l-.5.6c-.1.1-.2.3-.1.5a6 6 0 0 0 2.7 2.4c.2.1.4.1.5 0l.6-.6c.1-.2.3-.2.5-.1l1.7.8c.2.1.3.3.3.5 0 .8-.5 1.6-1.3 1.8-1.7.4-4-.6-5.7-2.5-1.5-1.7-2.1-3.6-1.9-5.1 0-.4.2-.8.4-1.1z"/></g>
-      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="i-google"><path fill="#EA4335" stroke="none" d="M12 4.75c1.77 0 3.35.61 4.6 1.81l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.69 1.29 6.62l3.98 3.09C6.22 6.86 8.87 4.75 12 4.75z"/><path fill="#4285F4" stroke="none" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47a5.53 5.53 0 0 1-2.4 3.63v3h3.86c2.26-2.09 3.56-5.17 3.56-8.87z"/><path fill="#34A853" stroke="none" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09A11.99 11.99 0 0 0 12 24z"/><path fill="#FBBC05" stroke="none" d="M5.27 14.29A7.2 7.2 0 0 1 4.89 12c0-.8.14-1.57.38-2.29V6.62H1.29A11.99 11.99 0 0 0 0 12c0 1.94.46 3.77 1.29 5.38z"/></g>
+      <symbol viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="i-graduation-cap"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></symbol>
+      <symbol viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="i-arrow-right"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+      <symbol viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="i-arrow-up"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></symbol>
+      <symbol viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="i-check"><path d="M20 6 9 17l-5-5"/></symbol>
+      <symbol viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="i-check-circle"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></symbol>
+      <symbol viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="i-timer"><path d="M10 2h4"/><path d="M12 14l3-3"/><circle cx="12" cy="14" r="8"/></symbol>
+      <symbol viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="i-file-text"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v5h5"/><path d="M8 13h8"/><path d="M8 17h5"/></symbol>
+      <symbol viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="i-sparkles"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.29 1.29L3 12l5.8 1.9a2 2 0 0 1 1.29 1.29L12 21l1.9-5.8a2 2 0 0 1 1.29-1.29L21 12l-5.8-1.9a2 2 0 0 1-1.29-1.29Z"/><path d="M5 3v4"/><path d="M3 5h4"/><path d="M19 17v4"/><path d="M17 19h4"/></symbol>
+      <symbol viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="i-rotate-ccw"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol>
+      <symbol viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="i-map-pin"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
+      <symbol viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="i-bar-chart"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></symbol>
+      <symbol viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="i-layout"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></symbol>
+      <symbol viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="i-users"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+      <symbol viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="i-building"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></symbol>
+      <symbol viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="i-shield"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+      <symbol viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="i-smartphone"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></symbol>
+      <symbol viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="i-message"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+      <symbol viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="i-chevron-down"><path d="m6 9 6 6 6-6"/></symbol>
+      <symbol viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="i-x"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+      <symbol viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="i-menu"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></symbol>
+      <symbol viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="i-eye"><path d="M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0"/><circle cx="12" cy="12" r="3"/></symbol>
+      <symbol viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="i-eye-off"><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.5 13.5 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/><path d="m2 2 20 20"/></symbol>
+      <symbol viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="i-search"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+      <symbol viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="i-lock"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+      <symbol viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="i-mail"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+      <symbol viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="i-user"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+      <symbol viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="i-loader"><path d="M21 12a9 9 0 1 1-6.22-8.56"/></symbol>
+      <symbol viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="i-whatsapp"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path d="M8.8 8.9c.2-.5.5-.5.7-.5h.6c.2 0 .4 0 .6.5l.7 1.7c.1.2 0 .4-.1.5l-.5.6c-.1.1-.2.3-.1.5a6 6 0 0 0 2.7 2.4c.2.1.4.1.5 0l.6-.6c.1-.2.3-.2.5-.1l1.7.8c.2.1.3.3.3.5 0 .8-.5 1.6-1.3 1.8-1.7.4-4-.6-5.7-2.5-1.5-1.7-2.1-3.6-1.9-5.1 0-.4.2-.8.4-1.1z"/></symbol>
+      <symbol viewBox="0 0 24 24" id="i-google"><path fill="#EA4335" stroke="none" d="M12 4.75c1.77 0 3.35.61 4.6 1.81l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.69 1.29 6.62l3.98 3.09C6.22 6.86 8.87 4.75 12 4.75z"/><path fill="#4285F4" stroke="none" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47a5.53 5.53 0 0 1-2.4 3.63v3h3.86c2.26-2.09 3.56-5.17 3.56-8.87z"/><path fill="#34A853" stroke="none" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09A11.99 11.99 0 0 0 12 24z"/><path fill="#FBBC05" stroke="none" d="M5.27 14.29A7.2 7.2 0 0 1 4.89 12c0-.8.14-1.57.38-2.29V6.62H1.29A11.99 11.99 0 0 0 0 12c0 1.94.46 3.77 1.29 5.38z"/></symbol>
     </defs>
   </svg>
 
@@ -325,8 +334,8 @@
 
       <!-- Brand -->
       <a href="#top" class="group flex items-center gap-2.5">
-        <span class="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-blue-500 via-indigo-500 to-purple-600 text-white shadow-lg shadow-blue-600/30 transition-transform duration-200 group-hover:scale-105">
-          <svg class="h-5 w-5" aria-hidden="true"><use href="#i-graduation-cap"/></svg>
+        <span class="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-amber-400 via-orange-500 to-amber-600 text-white shadow-lg shadow-amber-500/25 transition-transform duration-200 group-hover:scale-105">
+          <svg viewBox="0 0 24 24" class="h-5 w-5" aria-hidden="true"><use href="#i-graduation-cap"/></svg>
         </span>
         <span class="text-[17px] font-extrabold tracking-tight text-white">School-Connect</span>
       </a>
@@ -335,7 +344,7 @@
       <ul class="hidden items-center gap-1 lg:absolute lg:left-1/2 lg:flex lg:-translate-x-1/2">
         <li><a href="#features" class="nav-link rounded-lg px-3.5 py-2 text-sm font-medium text-slate-400 transition-colors hover:bg-slate-800/60 hover:text-white">Features</a></li>
         <li><a href="#portals" class="nav-link rounded-lg px-3.5 py-2 text-sm font-medium text-slate-400 transition-colors hover:bg-slate-800/60 hover:text-white">Portals</a></li>
-        <li><a href="#institutes" class="nav-link rounded-lg px-3.5 py-2 text-sm font-medium text-cyan-300 transition-colors hover:bg-slate-800/60 hover:text-cyan-200">Institutes</a></li>
+        <li><a href="#institutes" class="nav-link rounded-lg px-3.5 py-2 text-sm font-medium text-amber-300 transition-colors hover:bg-slate-800/60 hover:text-cyan-200">Institutes</a></li>
         <li><a href="#how-it-works" class="nav-link rounded-lg px-3.5 py-2 text-sm font-medium text-slate-400 transition-colors hover:bg-slate-800/60 hover:text-white">How it works</a></li>
         <li><a href="#safety" class="nav-link rounded-lg px-3.5 py-2 text-sm font-medium text-slate-400 transition-colors hover:bg-slate-800/60 hover:text-white">Safety</a></li>
         <li><a href="#faq" class="nav-link rounded-lg px-3.5 py-2 text-sm font-medium text-slate-400 transition-colors hover:bg-slate-800/60 hover:text-white">FAQ</a></li>
@@ -349,14 +358,14 @@
           Sign in
         </a>
         <button type="button" data-open-signup
-                class="cta-shimmer cta-glow hidden items-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white transition duration-300 hover:bg-blue-500 active:scale-[.98] sm:inline-flex">
+                class="cta-shimmer cta-glow hidden items-center gap-2 rounded-xl bg-amber-500 px-4 py-2.5 text-sm font-semibold text-slate-900 transition duration-300 hover:bg-amber-400 active:scale-[.98] sm:inline-flex">
           Create free account
         </button>
 
         <button type="button" id="menu-toggle"
                 class="grid h-10 w-10 place-items-center rounded-xl border border-slate-700/80 bg-slate-900/50 text-slate-200 transition hover:bg-slate-800 lg:hidden"
                 aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
-          <svg class="h-5 w-5" id="menu-icon" aria-hidden="true"><use href="#i-menu"/></svg>
+          <svg viewBox="0 0 24 24" class="h-5 w-5" id="menu-icon" aria-hidden="true"><use href="#i-menu"/></svg>
         </button>
       </div>
     </nav>
@@ -366,13 +375,13 @@
       <ul class="mx-auto max-w-7xl space-y-1 px-4 py-4 sm:px-6">
         <li><a href="#features"     class="mobile-nav-link block rounded-xl px-4 py-3 text-sm font-medium text-slate-300 transition hover:bg-slate-800/70 hover:text-white">Features</a></li>
         <li><a href="#portals"      class="mobile-nav-link block rounded-xl px-4 py-3 text-sm font-medium text-slate-300 transition hover:bg-slate-800/70 hover:text-white">Portals</a></li>
-        <li><a href="#institutes"   class="mobile-nav-link block rounded-xl px-4 py-3 text-sm font-medium text-cyan-300 transition hover:bg-slate-800/70 hover:text-cyan-200">Institutes — bina login dekhein</a></li>
+        <li><a href="#institutes"   class="mobile-nav-link block rounded-xl px-4 py-3 text-sm font-medium text-amber-300 transition hover:bg-slate-800/70 hover:text-cyan-200">Institutes — bina login dekhein</a></li>
         <li><a href="#how-it-works" class="mobile-nav-link block rounded-xl px-4 py-3 text-sm font-medium text-slate-300 transition hover:bg-slate-800/70 hover:text-white">How it works</a></li>
         <li><a href="#safety"       class="mobile-nav-link block rounded-xl px-4 py-3 text-sm font-medium text-slate-300 transition hover:bg-slate-800/70 hover:text-white">Safety</a></li>
         <li><a href="#faq"          class="mobile-nav-link block rounded-xl px-4 py-3 text-sm font-medium text-slate-300 transition hover:bg-slate-800/70 hover:text-white">FAQ</a></li>
         <li class="grid grid-cols-2 gap-2 pt-2">
           <a href="/?view=dashboard" class="flex items-center justify-center rounded-xl border border-slate-700 bg-slate-900/60 px-4 py-3 text-sm font-semibold text-slate-200 transition hover:bg-slate-800">Sign in</a>
-          <button type="button" data-open-signup class="cta-shimmer cta-glow flex items-center justify-center rounded-xl bg-blue-600 px-4 py-3 text-sm font-semibold text-white transition hover:bg-blue-500">Create free account</button>
+          <button type="button" data-open-signup class="cta-shimmer cta-glow flex items-center justify-center rounded-xl bg-amber-500 px-4 py-3 text-sm font-semibold text-slate-900 transition hover:bg-amber-400">Create free account</button>
         </li>
       </ul>
     </div>
@@ -389,9 +398,9 @@
       <div class="pointer-events-none absolute inset-0 gradient-mesh opacity-60" aria-hidden="true"></div>
       <div class="pointer-events-none absolute inset-0" aria-hidden="true">
         <div class="absolute inset-0 grid-lines"></div>
-        <div class="hero-glow absolute left-1/2 top-[-10rem] h-[32rem] w-[52rem] -translate-x-1/2 rounded-full bg-blue-600/12 blur-[120px]"></div>
-        <div class="hero-glow absolute right-[-6rem] top-24 h-[22rem] w-[22rem] rounded-full bg-cyan-500/10 blur-[100px]" style="transition-delay:.08s"></div>
-        <div class="hero-glow absolute left-[-4rem] bottom-0 h-[28rem] w-[28rem] rounded-full bg-purple-500/08 blur-[110px]" style="transition-delay:.16s"></div>
+        <div class="hero-glow absolute left-1/2 top-[-10rem] h-[32rem] w-[52rem] -translate-x-1/2 rounded-full bg-amber-500/10 blur-[120px]"></div>
+        <div class="hero-glow absolute right-[-6rem] top-24 h-[22rem] w-[22rem] rounded-full bg-amber-500/10 blur-[100px]" style="transition-delay:.08s"></div>
+        <div class="hero-glow absolute left-[-4rem] bottom-0 h-[28rem] w-[28rem] rounded-full bg-orange-500/08 blur-[110px]" style="transition-delay:.16s"></div>
       </div>
 
       <div class="relative mx-auto grid max-w-7xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-[1.05fr_1fr] lg:gap-12 lg:px-8">
@@ -408,8 +417,8 @@
 
           <h1 class="reveal mt-6 text-4xl font-extrabold leading-[1.05] tracking-[-0.03em] text-white sm:text-5xl lg:text-[3.45rem]" data-delay="60">
             Prepare for JEE, NEET &amp; Boards
-            <span class="bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400 bg-clip-text text-transparent"> with an engine</span>
-            <span class="bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">built for the real exam.</span>
+            <span class="bg-gradient-to-r from-amber-200 via-stone-100 to-orange-200 bg-clip-text text-transparent"> with an engine</span>
+            <span class="bg-gradient-to-r from-amber-200 via-stone-100 to-orange-200 bg-clip-text text-transparent">built for the real exam.</span>
           </h1>
 
           <p class="reveal mx-auto mt-5 max-w-xl text-base leading-relaxed text-slate-300 sm:text-[17px] lg:mx-0" data-delay="120">
@@ -418,14 +427,14 @@
 
           <div class="reveal mt-9 flex flex-col items-center gap-3 sm:flex-row sm:justify-center lg:justify-start" data-delay="180">
             <button type="button" data-open-signup
-                    class="magnetic cta-shimmer cta-glow group inline-flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-6 py-3.5 text-[15px] font-semibold text-white transition duration-300 hover:bg-blue-500 active:scale-[.98] sm:w-auto">
+                    class="magnetic cta-shimmer cta-glow group inline-flex w-full items-center justify-center gap-2 rounded-xl bg-amber-500 px-6 py-3.5 text-[15px] font-semibold text-slate-900 transition duration-300 hover:bg-amber-400 active:scale-[.98] sm:w-auto">
               Create free account
-              <svg class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+              <svg viewBox="0 0 24 24" class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true"><use href="#i-arrow-right"/></svg>
             </button>
             <a href="#how-it-works"
                class="magnetic inline-flex w-full items-center justify-center gap-2 rounded-xl border border-slate-700/80 bg-slate-900/50 px-6 py-3.5 text-[15px] font-semibold text-slate-200 backdrop-blur transition duration-300 hover:border-slate-600 hover:bg-slate-800 hover:text-white sm:w-auto">
               See how it works
-              <svg class="h-3.5 w-3.5 opacity-60" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+              <svg viewBox="0 0 24 24" class="h-3.5 w-3.5 opacity-60" aria-hidden="true"><use href="#i-arrow-right"/></svg>
             </a>
           </div>
           <p class="reveal mt-3 text-xs text-slate-500 lg:text-left text-center" data-delay="200">Free to start · No card required · Setup in 30 seconds</p>
@@ -433,15 +442,15 @@
           <!-- Capability strip — honest + premium -->
           <ul class="reveal mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-[13px] text-slate-400 lg:justify-start" data-delay="240">
             <li class="flex items-center gap-2">
-              <span class="grid h-5 w-5 place-items-center rounded-full bg-emerald-500/15 border border-emerald-500/20"><svg class="h-3 w-3 text-emerald-400" aria-hidden="true"><use href="#i-check"/></svg></span>
+              <span class="grid h-5 w-5 place-items-center rounded-full bg-emerald-500/15 border border-emerald-500/20"><svg viewBox="0 0 24 24" class="h-3 w-3 text-emerald-400" aria-hidden="true"><use href="#i-check"/></svg></span>
               Free to start · No card
             </li>
             <li class="flex items-center gap-2">
-              <span class="grid h-5 w-5 place-items-center rounded-full bg-blue-500/15 border border-blue-500/20"><svg class="h-3 w-3 text-blue-400" aria-hidden="true"><use href="#i-check"/></svg></span>
+              <span class="grid h-5 w-5 place-items-center rounded-full bg-amber-500/12 border border-amber-500/20"><svg viewBox="0 0 24 24" class="h-3 w-3 text-amber-400" aria-hidden="true"><use href="#i-check"/></svg></span>
               Google, email or mobile OTP
             </li>
             <li class="flex items-center gap-2">
-              <span class="grid h-5 w-5 place-items-center rounded-full bg-cyan-500/15 border border-cyan-500/20"><svg class="h-3 w-3 text-cyan-400" aria-hidden="true"><use href="#i-check"/></svg></span>
+              <span class="grid h-5 w-5 place-items-center rounded-full bg-amber-500/15 border border-amber-500/20"><svg viewBox="0 0 24 24" class="h-3 w-3 text-amber-300" aria-hidden="true"><use href="#i-check"/></svg></span>
               Installable, works offline
             </li>
           </ul>
@@ -449,7 +458,7 @@
           <!-- Social proof micro — avatars + rating (Point 5) -->
           <div class="reveal mt-6 flex items-center justify-center gap-3 lg:justify-start" data-delay="300">
             <div class="flex -space-x-2">
-              <span class="grid h-7 w-7 place-items-center rounded-full bg-gradient-to-br from-blue-600 to-indigo-600 text-[10px] font-bold text-white ring-2 ring-slate-950">RS</span>
+              <span class="grid h-7 w-7 place-items-center rounded-full bg-gradient-to-br from-amber-500 to-orange-600 text-[10px] font-bold text-slate-900 ring-2 ring-slate-950">RS</span>
               <span class="grid h-7 w-7 place-items-center rounded-full bg-gradient-to-br from-emerald-600 to-teal-600 text-[10px] font-bold text-white ring-2 ring-slate-950">AM</span>
               <span class="grid h-7 w-7 place-items-center rounded-full bg-gradient-to-br from-amber-600 to-orange-600 text-[10px] font-bold text-white ring-2 ring-slate-950">SP</span>
               <span class="grid h-7 w-7 place-items-center rounded-full bg-slate-800 text-[10px] font-bold text-slate-400 ring-2 ring-slate-950">+24</span>
@@ -469,13 +478,13 @@
              the app's real status colours (emerald = answered, rose = not
              answered, purple = marked for review, slate = not visited). -->
         <div class="reveal relative mx-auto w-full max-w-xl lg:max-w-none" data-delay="140">
-          <div class="pointer-events-none absolute -inset-6 rounded-[2rem] bg-gradient-to-tr from-blue-600/20 via-transparent to-cyan-500/15 blur-2xl" aria-hidden="true"></div>
+          <div class="pointer-events-none absolute -inset-6 rounded-[2rem] bg-gradient-to-tr from-amber-500/14 via-transparent to-orange-500/10 blur-2xl" aria-hidden="true"></div>
           <!-- Floating stat — premium 10/10 -->
           <div class="pointer-events-none absolute -right-2 -top-3 hidden sm:flex items-center gap-2 rounded-full border border-slate-700 bg-slate-900/90 px-3 py-1.5 text-xs font-semibold text-slate-200 shadow-lg backdrop-blur hero-glow" style="transition-delay:.05s">
             <span class="h-2 w-2 rounded-full bg-emerald-400 live-dot"></span> 27 mocks this week
           </div>
           <div class="pointer-events-none absolute -left-2 bottom-20 hidden sm:flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-900/90 px-3 py-2 text-xs shadow-lg backdrop-blur hero-glow" style="transition-delay:.12s">
-            <span class="grid h-6 w-6 place-items-center rounded-lg bg-purple-500/15 text-purple-300"><svg class="h-3.5 w-3.5" aria-hidden="true"><use href="#i-sparkles"/></svg></span>
+            <span class="grid h-6 w-6 place-items-center rounded-lg bg-purple-500/15 text-purple-300"><svg viewBox="0 0 24 24" class="h-3.5 w-3.5" aria-hidden="true"><use href="#i-sparkles"/></svg></span>
             <span class="font-semibold text-white">6 cards</span><span class="text-slate-400">queued</span>
           </div>
 
@@ -500,11 +509,11 @@
                 <!-- Exam status bar — live countdown -->
                 <div class="flex flex-wrap items-center gap-2">
                   <span class="inline-flex items-center gap-1.5 rounded-lg border border-amber-500/20 bg-amber-500/10 px-2.5 py-1.5 font-mono text-xs font-bold text-amber-300 shadow-sm">
-                    <svg class="h-3.5 w-3.5" aria-hidden="true"><use href="#i-timer"/></svg>
+                    <svg viewBox="0 0 24 24" class="h-3.5 w-3.5" aria-hidden="true"><use href="#i-timer"/></svg>
                     <span id="live-timer" aria-live="off" aria-atomic="true">02:41:07</span>
                   </span>
                   <span class="rounded-lg border border-slate-700 bg-slate-800/70 px-2.5 py-1.5 text-xs font-semibold text-slate-300">Question 7 of 30</span>
-                  <span class="rounded-lg border border-blue-500/30 bg-blue-500/10 px-2.5 py-1.5 text-xs font-semibold text-blue-300">Physics · +4 / −1</span>
+                  <span class="rounded-lg border border-amber-500/30 bg-amber-500/12 px-2.5 py-1.5 text-xs font-semibold text-amber-300">Physics · +4 / −1</span>
                 </div>
 
                 <!-- Question — JEE-level, NTA standard (shows rigor) -->
@@ -538,7 +547,7 @@
                 <div class="mt-4 flex flex-wrap items-center gap-2">
                   <span class="rounded-lg border border-slate-700 bg-slate-800/60 px-3 py-2 text-xs font-semibold text-slate-300">Clear response</span>
                   <span class="rounded-lg border border-purple-500/40 bg-purple-500/10 px-3 py-2 text-xs font-semibold text-purple-300">Mark for review &amp; next</span>
-                  <span class="rounded-lg bg-blue-600 px-3 py-2 text-xs font-semibold text-white">Save &amp; next</span>
+                  <span class="rounded-lg bg-amber-500 px-3 py-2 text-xs font-semibold text-slate-900">Save &amp; next</span>
                 </div>
               </div>
 
@@ -581,7 +590,7 @@
             <!-- Post-test AI insight — premium with honest metric -->
             <div class="flex items-start gap-3 border-t border-slate-800 bg-purple-500/[0.06] px-4 py-3.5">
               <span class="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-purple-500/15 text-purple-300">
-                <svg class="h-4 w-4" aria-hidden="true"><use href="#i-sparkles"/></svg>
+                <svg viewBox="0 0 24 24" class="h-4 w-4" aria-hidden="true"><use href="#i-sparkles"/></svg>
               </span>
               <p class="text-xs leading-relaxed text-slate-300">
                 <span class="font-semibold text-purple-300">Weakness report</span> · Rotational motion at <span class="font-semibold text-white">42%</span> first-try accuracy — <span class="font-semibold text-purple-200">6 revision cards queued</span> automatically. No predicted rank, just topics.
@@ -604,11 +613,11 @@
             Built around the exams you are actually sitting for
           </p>
           <ul class="flex flex-wrap items-center justify-center gap-2.5">
-            <li class="card-premium cursor-default rounded-full border border-slate-700/80 bg-slate-900/70 px-3.5 py-1.5 text-[13px] font-semibold text-slate-200 hover:border-blue-500/30 hover:bg-blue-500/10 hover:text-blue-300">JEE Main</li>
+            <li class="card-premium cursor-default rounded-full border border-slate-700/80 bg-slate-900/70 px-3.5 py-1.5 text-[13px] font-semibold text-slate-200 hover:border-amber-500/30 hover:bg-amber-500/12 hover:text-amber-300">JEE Main</li>
             <li class="card-premium cursor-default rounded-full border border-slate-700/80 bg-slate-900/70 px-3.5 py-1.5 text-[13px] font-semibold text-slate-200 hover:border-violet-500/30 hover:bg-violet-500/10 hover:text-violet-300" style="transition-delay:.04s">JEE Advanced</li>
             <li class="card-premium cursor-default rounded-full border border-slate-700/80 bg-slate-900/70 px-3.5 py-1.5 text-[13px] font-semibold text-slate-200 hover:border-emerald-500/30 hover:bg-emerald-500/10 hover:text-emerald-300" style="transition-delay:.08s">NEET UG</li>
             <li class="card-premium cursor-default rounded-full border border-slate-700/80 bg-slate-900/70 px-3.5 py-1.5 text-[13px] font-semibold text-slate-200 hover:border-amber-500/30 hover:bg-amber-500/10 hover:text-amber-300" style="transition-delay:.12s">CBSE Class 12</li>
-            <li class="card-premium cursor-default rounded-full border border-slate-700/80 bg-slate-900/70 px-3.5 py-1.5 text-[13px] font-semibold text-slate-200 hover:border-cyan-500/30 hover:bg-cyan-500/10 hover:text-cyan-300" style="transition-delay:.16s">NCERT</li>
+            <li class="card-premium cursor-default rounded-full border border-slate-700/80 bg-slate-900/70 px-3.5 py-1.5 text-[13px] font-semibold text-slate-200 hover:border-amber-500/30 hover:bg-amber-500/10 hover:text-amber-300" style="transition-delay:.16s">NCERT</li>
           </ul>
         </div>
       </div>
@@ -622,10 +631,10 @@
         <div class="flex flex-col items-center justify-between gap-4 sm:flex-row">
           <p class="text-xs font-semibold uppercase tracking-[0.14em] text-slate-500">Honest by design</p>
           <ul class="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
-            <li class="inline-flex items-center gap-1.5 rounded-full border border-slate-800 bg-slate-900/60 px-3 py-1.5 text-xs font-semibold text-slate-300"><svg class="h-3.5 w-3.5 text-emerald-400" aria-hidden="true"><use href="#i-check-circle"/></svg> No invented scores</li>
-            <li class="inline-flex items-center gap-1.5 rounded-full border border-slate-800 bg-slate-900/60 px-3 py-1.5 text-xs font-semibold text-slate-300"><svg class="h-3.5 w-3.5 text-blue-400" aria-hidden="true"><use href="#i-shield"/></svg> Row-level privacy</li>
-            <li class="inline-flex items-center gap-1.5 rounded-full border border-slate-800 bg-slate-900/60 px-3 py-1.5 text-xs font-semibold text-slate-300"><svg class="h-3.5 w-3.5 text-purple-400" aria-hidden="true"><use href="#i-sparkles"/></svg> Server-side AI</li>
-            <li class="inline-flex items-center gap-1.5 rounded-full border border-slate-800 bg-slate-900/60 px-3 py-1.5 text-xs font-semibold text-slate-300"><svg class="h-3.5 w-3.5 text-cyan-400" aria-hidden="true"><use href="#i-smartphone"/></svg> PWA · Offline</li>
+            <li class="inline-flex items-center gap-1.5 rounded-full border border-slate-800 bg-slate-900/60 px-3 py-1.5 text-xs font-semibold text-slate-300"><svg viewBox="0 0 24 24" class="h-3.5 w-3.5 text-emerald-400" aria-hidden="true"><use href="#i-check-circle"/></svg> No invented scores</li>
+            <li class="inline-flex items-center gap-1.5 rounded-full border border-slate-800 bg-slate-900/60 px-3 py-1.5 text-xs font-semibold text-slate-300"><svg viewBox="0 0 24 24" class="h-3.5 w-3.5 text-amber-400" aria-hidden="true"><use href="#i-shield"/></svg> Row-level privacy</li>
+            <li class="inline-flex items-center gap-1.5 rounded-full border border-slate-800 bg-slate-900/60 px-3 py-1.5 text-xs font-semibold text-slate-300"><svg viewBox="0 0 24 24" class="h-3.5 w-3.5 text-purple-400" aria-hidden="true"><use href="#i-sparkles"/></svg> Server-side AI</li>
+            <li class="inline-flex items-center gap-1.5 rounded-full border border-slate-800 bg-slate-900/60 px-3 py-1.5 text-xs font-semibold text-slate-300"><svg viewBox="0 0 24 24" class="h-3.5 w-3.5 text-amber-300" aria-hidden="true"><use href="#i-smartphone"/></svg> PWA · Offline</li>
             <li class="inline-flex items-center gap-1.5 rounded-full border border-amber-500/20 bg-amber-500/10 px-3 py-1.5 text-xs font-bold text-amber-300">NCERT aligned</li>
           </ul>
           <p class="mt-3 text-center text-[11px] leading-relaxed text-slate-500">Honest counts from this repo — <span class="font-semibold text-slate-400">39 chapters</span> · <span class="font-semibold text-slate-400">304 formulas</span> · <span class="font-semibold text-slate-400">PYQs 2016–2024</span> · no fake 15,000+ claims.</p>
@@ -641,7 +650,7 @@
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 
         <div class="max-w-3xl">
-          <p class="reveal text-xs font-semibold uppercase tracking-[0.18em] text-blue-400">Platform</p>
+          <p class="reveal text-xs font-semibold uppercase tracking-[0.18em] text-amber-300">Platform</p>
           <h2 class="reveal mt-3 text-3xl font-extrabold tracking-tight text-white sm:text-4xl" data-delay="60">
             Everything the exam demands, in one workspace
           </h2>
@@ -657,24 +666,24 @@
           <!-- Feature 1 — FEATURED (spans 2 cols on desktop) -->
           <article class="reveal card-premium bento-featured group rounded-2xl border p-6 backdrop-blur lg:col-span-2">
             <div class="flex items-start justify-between gap-4">
-              <span class="grid h-11 w-11 place-items-center rounded-xl border border-blue-500/30 bg-blue-500/15 text-blue-400 shadow-sm transition-all duration-300 group-hover:scale-105 group-hover:shadow-md">
-                <svg class="h-5 w-5" aria-hidden="true"><use href="#i-timer"/></svg>
+              <span class="grid h-11 w-11 place-items-center rounded-xl border border-amber-500/30 bg-amber-500/12 text-amber-400 shadow-sm transition-all duration-300 group-hover:scale-105 group-hover:shadow-md">
+                <svg viewBox="0 0 24 24" class="h-5 w-5" aria-hidden="true"><use href="#i-timer"/></svg>
               </span>
-              <span class="rounded-full border border-blue-500/20 bg-blue-500/10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-blue-300">Most loved</span>
+              <span class="rounded-full border border-amber-500/20 bg-amber-500/10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-amber-300">Most loved</span>
             </div>
             <h3 class="mt-5 text-lg font-bold text-white tracking-tight">Walk into the real exam like it’s practice day</h3>
             <p class="mt-2.5 text-sm leading-relaxed text-slate-400">
               Same NTA palette, timer and +4/−1 marking as JEE/NEET. <span class="font-semibold text-slate-200">Save & next, mark for review, sectional nav</span> — exam-day panic drops because the interface is already muscle memory.
             </p>
-            <div class="mt-4 flex items-center gap-2 text-xs font-semibold text-blue-300">
-              <span class="h-1.5 w-1.5 rounded-full bg-blue-400"></span> NTA-accurate &nbsp;·&nbsp; +4 / −1 &nbsp;·&nbsp; Palette
+            <div class="mt-4 flex items-center gap-2 text-xs font-semibold text-amber-300">
+              <span class="h-1.5 w-1.5 rounded-full bg-amber-400"></span> NTA-accurate &nbsp;·&nbsp; +4 / −1 &nbsp;·&nbsp; Palette
             </div>
           </article>
 
-          <!-- Feature 2 — warm accent to break blue monotony -->
+          <!-- Feature 2 — warm accent (amber premium) -->
           <article class="reveal card-premium bento-warm group rounded-2xl border border-slate-800 bg-slate-900/50 p-6 backdrop-blur" data-delay="60">
             <span class="grid h-11 w-11 place-items-center rounded-xl border border-emerald-500/20 bg-emerald-500/10 text-emerald-400 transition-all duration-300 group-hover:scale-105">
-              <svg class="h-5 w-5" aria-hidden="true"><use href="#i-file-text"/></svg>
+              <svg viewBox="0 0 24 24" class="h-5 w-5" aria-hidden="true"><use href="#i-file-text"/></svg>
             </span>
             <h3 class="mt-5 text-lg font-bold text-white tracking-tight">Never repeat the same mistake twice</h3>
             <p class="mt-2.5 text-sm leading-relaxed text-slate-400">
@@ -685,21 +694,21 @@
           <!-- Feature 3 — AI with purple glow -->
           <article class="reveal card-premium group rounded-2xl border border-slate-800 bg-slate-900/50 p-6 backdrop-blur lg:col-span-1" data-delay="120">
             <span class="grid h-11 w-11 place-items-center rounded-xl border border-purple-500/20 bg-purple-500/10 text-purple-400 transition-all duration-300 group-hover:scale-105 group-hover:border-purple-500/30">
-              <svg class="h-5 w-5" aria-hidden="true"><use href="#i-sparkles"/></svg>
+              <svg viewBox="0 0 24 24" class="h-5 w-5" aria-hidden="true"><use href="#i-sparkles"/></svg>
             </span>
             <h3 class="mt-5 text-lg font-bold text-white tracking-tight">Know exactly which 3 chapters cost you marks</h3>
             <p class="mt-2.5 text-sm leading-relaxed text-slate-400">
               Every submission is analysed <span class="font-semibold text-slate-200">topic-by-topic</span> — no more “I’m weak in Physics”, know it’s “Friction, Rotational Motion, Thermodynamics”.
             </p>
             <div class="mt-3 inline-flex items-center gap-1.5 rounded-full border border-purple-500/20 bg-purple-500/10 px-2.5 py-1 text-xs font-semibold text-purple-300">
-              <svg class="h-3 w-3" aria-hidden="true"><use href="#i-sparkles"/></svg> Auto queued
+              <svg viewBox="0 0 24 24" class="h-3 w-3" aria-hidden="true"><use href="#i-sparkles"/></svg> Auto queued
             </div>
           </article>
 
           <!-- Feature 4 — revision with amber -->
           <article class="reveal card-premium group rounded-2xl border border-slate-800 bg-slate-900/50 p-6 backdrop-blur" data-delay="180">
             <span class="grid h-11 w-11 place-items-center rounded-xl border border-amber-500/20 bg-amber-500/10 text-amber-400 transition-all duration-300 group-hover:scale-105">
-              <svg class="h-5 w-5" aria-hidden="true"><use href="#i-rotate-ccw"/></svg>
+              <svg viewBox="0 0 24 24" class="h-5 w-5" aria-hidden="true"><use href="#i-rotate-ccw"/></svg>
             </span>
             <h3 class="mt-5 text-lg font-bold text-white tracking-tight">Forget less, remember longer</h3>
             <p class="mt-2.5 text-sm leading-relaxed text-slate-400">
@@ -709,8 +718,8 @@
 
           <!-- Feature 5 — cyan -->
           <article class="reveal card-premium group rounded-2xl border border-slate-800 bg-slate-900/50 p-6 backdrop-blur" data-delay="240">
-            <span class="grid h-11 w-11 place-items-center rounded-xl border border-cyan-500/20 bg-cyan-500/10 text-cyan-400 transition-all duration-300 group-hover:scale-105">
-              <svg class="h-5 w-5" aria-hidden="true"><use href="#i-map-pin"/></svg>
+            <span class="grid h-11 w-11 place-items-center rounded-xl border border-amber-500/20 bg-amber-500/10 text-amber-300 transition-all duration-300 group-hover:scale-105">
+              <svg viewBox="0 0 24 24" class="h-5 w-5" aria-hidden="true"><use href="#i-map-pin"/></svg>
             </span>
             <h3 class="mt-5 text-lg font-bold text-white tracking-tight">See coverage, not guess it</h3>
             <p class="mt-2.5 text-sm leading-relaxed text-slate-400">
@@ -722,7 +731,7 @@
           <article class="reveal card-premium group rounded-2xl border border-slate-800 bg-slate-900/50 p-6 backdrop-blur relative overflow-hidden" data-delay="300">
             <div class="pointer-events-none absolute -right-8 -top-8 h-24 w-24 rounded-full bg-indigo-500/10 blur-2xl"></div>
             <span class="grid h-11 w-11 place-items-center rounded-xl border border-indigo-500/20 bg-indigo-500/10 text-indigo-400 transition-all duration-300 group-hover:scale-105 relative">
-              <svg class="h-5 w-5" aria-hidden="true"><use href="#i-bar-chart"/></svg>
+              <svg viewBox="0 0 24 24" class="h-5 w-5" aria-hidden="true"><use href="#i-bar-chart"/></svg>
             </span>
             <h3 class="mt-5 text-lg font-bold text-white tracking-tight relative">Prove effort with results</h3>
             <p class="mt-2.5 text-sm leading-relaxed text-slate-400 relative">
@@ -742,7 +751,7 @@
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 
         <div class="max-w-3xl">
-          <p class="reveal text-xs font-semibold uppercase tracking-[0.18em] text-blue-400">Portals</p>
+          <p class="reveal text-xs font-semibold uppercase tracking-[0.18em] text-amber-300">Portals</p>
           <h2 class="reveal mt-3 text-3xl font-extrabold tracking-tight text-white sm:text-4xl" data-delay="60">
             One platform, four points of view
           </h2>
@@ -754,23 +763,23 @@
 
         <div class="mt-14 grid gap-5 md:grid-cols-2">
 
-          <!-- Student — featured blue -->
+          <!-- Student — featured amber premium -->
           <article class="reveal card-premium rounded-2xl border border-slate-800 bg-slate-900/60 p-6 backdrop-blur relative overflow-hidden">
-            <div class="pointer-events-none absolute -right-6 -top-6 h-20 w-20 rounded-full bg-blue-500/10 blur-2xl"></div>
+            <div class="pointer-events-none absolute -right-6 -top-6 h-20 w-20 rounded-full bg-amber-500/10 blur-2xl"></div>
             <div class="flex items-center gap-3 relative">
-              <span class="grid h-10 w-10 place-items-center rounded-xl border border-blue-500/25 bg-blue-500/15 text-blue-400 shadow-sm">
-                <svg class="h-5 w-5" aria-hidden="true"><use href="#i-layout"/></svg>
+              <span class="grid h-10 w-10 place-items-center rounded-xl border border-amber-500/25 bg-amber-500/12 text-amber-400 shadow-sm">
+                <svg viewBox="0 0 24 24" class="h-5 w-5" aria-hidden="true"><use href="#i-layout"/></svg>
               </span>
               <div>
                 <h3 class="text-lg font-bold text-white tracking-tight">Student</h3>
-                <p class="text-xs font-medium text-blue-300/80 tracking-wide uppercase">Independent &amp; enrolled</p>
+                <p class="text-xs font-medium text-amber-300/80 tracking-wide uppercase">Independent &amp; enrolled</p>
               </div>
             </div>
             <ul class="mt-5 space-y-3 text-sm text-slate-400 relative">
-              <li class="flex gap-3"><svg class="mt-0.5 h-4 w-4 shrink-0 text-blue-400" aria-hidden="true"><use href="#i-check"/></svg> Live dashboard with streaks, daily goals and recent accuracy</li>
-              <li class="flex gap-3"><svg class="mt-0.5 h-4 w-4 shrink-0 text-blue-400" aria-hidden="true"><use href="#i-check"/></svg> Full-syllabus CBT mocks plus topic-wise practice from PYQs</li>
-              <li class="flex gap-3"><svg class="mt-0.5 h-4 w-4 shrink-0 text-blue-400" aria-hidden="true"><use href="#i-check"/></svg> AI weakness alerts, flashcards, mind maps and analytics</li>
-              <li class="flex gap-3"><svg class="mt-0.5 h-4 w-4 shrink-0 text-blue-400" aria-hidden="true"><use href="#i-check"/></svg> Doubt chat with teachers, study groups and a discussion forum</li>
+              <li class="flex gap-3"><svg viewBox="0 0 24 24" class="mt-0.5 h-4 w-4 shrink-0 text-amber-400" aria-hidden="true"><use href="#i-check"/></svg> Live dashboard with streaks, daily goals and recent accuracy</li>
+              <li class="flex gap-3"><svg viewBox="0 0 24 24" class="mt-0.5 h-4 w-4 shrink-0 text-amber-400" aria-hidden="true"><use href="#i-check"/></svg> Full-syllabus CBT mocks plus topic-wise practice from PYQs</li>
+              <li class="flex gap-3"><svg viewBox="0 0 24 24" class="mt-0.5 h-4 w-4 shrink-0 text-amber-400" aria-hidden="true"><use href="#i-check"/></svg> AI weakness alerts, flashcards, mind maps and analytics</li>
+              <li class="flex gap-3"><svg viewBox="0 0 24 24" class="mt-0.5 h-4 w-4 shrink-0 text-amber-400" aria-hidden="true"><use href="#i-check"/></svg> Doubt chat with teachers, study groups and a discussion forum</li>
             </ul>
           </article>
 
@@ -779,7 +788,7 @@
             <div class="pointer-events-none absolute -right-6 -top-6 h-20 w-20 rounded-full bg-emerald-500/10 blur-2xl"></div>
             <div class="flex items-center gap-3 relative">
               <span class="grid h-10 w-10 place-items-center rounded-xl border border-emerald-500/25 bg-emerald-500/15 text-emerald-400 shadow-sm">
-                <svg class="h-5 w-5" aria-hidden="true"><use href="#i-users"/></svg>
+                <svg viewBox="0 0 24 24" class="h-5 w-5" aria-hidden="true"><use href="#i-users"/></svg>
               </span>
               <div>
                 <h3 class="text-lg font-bold text-white tracking-tight">Parent</h3>
@@ -787,30 +796,30 @@
               </div>
             </div>
             <ul class="mt-5 space-y-3 text-sm text-slate-400 relative">
-              <li class="flex gap-3"><svg class="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" aria-hidden="true"><use href="#i-check"/></svg> A live overview of your child's activity — not a monthly surprise</li>
-              <li class="flex gap-3"><svg class="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" aria-hidden="true"><use href="#i-check"/></svg> Syllabus progress synced from the student's own tracker</li>
-              <li class="flex gap-3"><svg class="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" aria-hidden="true"><use href="#i-check"/></svg> AI progress-guard reports written in plain language</li>
-              <li class="flex gap-3"><svg class="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" aria-hidden="true"><use href="#i-check"/></svg> CBT scorecards, and child linking via their School-Connect ID</li>
+              <li class="flex gap-3"><svg viewBox="0 0 24 24" class="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" aria-hidden="true"><use href="#i-check"/></svg> A live overview of your child's activity — not a monthly surprise</li>
+              <li class="flex gap-3"><svg viewBox="0 0 24 24" class="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" aria-hidden="true"><use href="#i-check"/></svg> Syllabus progress synced from the student's own tracker</li>
+              <li class="flex gap-3"><svg viewBox="0 0 24 24" class="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" aria-hidden="true"><use href="#i-check"/></svg> AI progress-guard reports written in plain language</li>
+              <li class="flex gap-3"><svg viewBox="0 0 24 24" class="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" aria-hidden="true"><use href="#i-check"/></svg> CBT scorecards, and child linking via their School-Connect ID</li>
             </ul>
           </article>
 
           <!-- Teacher — cyan -->
           <article class="reveal card-premium rounded-2xl border border-slate-800 bg-slate-900/60 p-6 backdrop-blur relative overflow-hidden" data-delay="120">
-            <div class="pointer-events-none absolute -right-6 -top-6 h-20 w-20 rounded-full bg-cyan-500/10 blur-2xl"></div>
+            <div class="pointer-events-none absolute -right-6 -top-6 h-20 w-20 rounded-full bg-amber-500/10 blur-2xl"></div>
             <div class="flex items-center gap-3 relative">
-              <span class="grid h-10 w-10 place-items-center rounded-xl border border-cyan-500/25 bg-cyan-500/15 text-cyan-400 shadow-sm">
-                <svg class="h-5 w-5" aria-hidden="true"><use href="#i-graduation-cap"/></svg>
+              <span class="grid h-10 w-10 place-items-center rounded-xl border border-amber-500/25 bg-amber-500/15 text-amber-300 shadow-sm">
+                <svg viewBox="0 0 24 24" class="h-5 w-5" aria-hidden="true"><use href="#i-graduation-cap"/></svg>
               </span>
               <div>
                 <h3 class="text-lg font-bold text-white tracking-tight">Teacher</h3>
-                <p class="text-xs font-medium text-cyan-300/80 tracking-wide uppercase">Faculty Desk</p>
+                <p class="text-xs font-medium text-amber-300/80 tracking-wide uppercase">Faculty Desk</p>
               </div>
             </div>
             <ul class="mt-5 space-y-3 text-sm text-slate-400 relative">
-              <li class="flex gap-3"><svg class="mt-0.5 h-4 w-4 shrink-0 text-cyan-400" aria-hidden="true"><use href="#i-check"/></svg> Batch overview with a per-student mastery matrix</li>
-              <li class="flex gap-3"><svg class="mt-0.5 h-4 w-4 shrink-0 text-cyan-400" aria-hidden="true"><use href="#i-check"/></svg> Compose tests and add questions or PYQs to the bank</li>
-              <li class="flex gap-3"><svg class="mt-0.5 h-4 w-4 shrink-0 text-cyan-400" aria-hidden="true"><use href="#i-check"/></svg> A doubt queue, so questions get answered instead of lost</li>
-              <li class="flex gap-3"><svg class="mt-0.5 h-4 w-4 shrink-0 text-cyan-400" aria-hidden="true"><use href="#i-check"/></svg> Share or sell study material through the content marketplace</li>
+              <li class="flex gap-3"><svg viewBox="0 0 24 24" class="mt-0.5 h-4 w-4 shrink-0 text-amber-300" aria-hidden="true"><use href="#i-check"/></svg> Batch overview with a per-student mastery matrix</li>
+              <li class="flex gap-3"><svg viewBox="0 0 24 24" class="mt-0.5 h-4 w-4 shrink-0 text-amber-300" aria-hidden="true"><use href="#i-check"/></svg> Compose tests and add questions or PYQs to the bank</li>
+              <li class="flex gap-3"><svg viewBox="0 0 24 24" class="mt-0.5 h-4 w-4 shrink-0 text-amber-300" aria-hidden="true"><use href="#i-check"/></svg> A doubt queue, so questions get answered instead of lost</li>
+              <li class="flex gap-3"><svg viewBox="0 0 24 24" class="mt-0.5 h-4 w-4 shrink-0 text-amber-300" aria-hidden="true"><use href="#i-check"/></svg> Share or sell study material through the content marketplace</li>
             </ul>
           </article>
 
@@ -819,7 +828,7 @@
             <div class="pointer-events-none absolute -right-6 -top-6 h-20 w-20 rounded-full bg-amber-500/10 blur-2xl"></div>
             <div class="flex items-center gap-3 relative">
               <span class="grid h-10 w-10 place-items-center rounded-xl border border-amber-500/25 bg-amber-500/15 text-amber-400 shadow-sm">
-                <svg class="h-5 w-5" aria-hidden="true"><use href="#i-building"/></svg>
+                <svg viewBox="0 0 24 24" class="h-5 w-5" aria-hidden="true"><use href="#i-building"/></svg>
               </span>
               <div>
                 <h3 class="text-lg font-bold text-white tracking-tight">Institution</h3>
@@ -827,10 +836,10 @@
               </div>
             </div>
             <ul class="mt-5 space-y-3 text-sm text-slate-400 relative">
-              <li class="flex gap-3"><svg class="mt-0.5 h-4 w-4 shrink-0 text-amber-400" aria-hidden="true"><use href="#i-check"/></svg> Active batches, enrolled students and faculty in one console</li>
-              <li class="flex gap-3"><svg class="mt-0.5 h-4 w-4 shrink-0 text-amber-400" aria-hidden="true"><use href="#i-check"/></svg> Campus-wide CBT exams with ranks and scorecards</li>
-              <li class="flex gap-3"><svg class="mt-0.5 h-4 w-4 shrink-0 text-amber-400" aria-hidden="true"><use href="#i-check"/></svg> Configure classes, exams and academic settings centrally</li>
-              <li class="flex gap-3"><svg class="mt-0.5 h-4 w-4 shrink-0 text-amber-400" aria-hidden="true"><use href="#i-check"/></svg> Enroll students directly into the batches they belong to</li>
+              <li class="flex gap-3"><svg viewBox="0 0 24 24" class="mt-0.5 h-4 w-4 shrink-0 text-amber-400" aria-hidden="true"><use href="#i-check"/></svg> Active batches, enrolled students and faculty in one console</li>
+              <li class="flex gap-3"><svg viewBox="0 0 24 24" class="mt-0.5 h-4 w-4 shrink-0 text-amber-400" aria-hidden="true"><use href="#i-check"/></svg> Campus-wide CBT exams with ranks and scorecards</li>
+              <li class="flex gap-3"><svg viewBox="0 0 24 24" class="mt-0.5 h-4 w-4 shrink-0 text-amber-400" aria-hidden="true"><use href="#i-check"/></svg> Configure classes, exams and academic settings centrally</li>
+              <li class="flex gap-3"><svg viewBox="0 0 24 24" class="mt-0.5 h-4 w-4 shrink-0 text-amber-400" aria-hidden="true"><use href="#i-check"/></svg> Enroll students directly into the batches they belong to</li>
             </ul>
           </article>
         </div>
@@ -847,9 +856,9 @@
       <div class="pointer-events-none absolute inset-0 gradient-mesh opacity-30" aria-hidden="true"></div>
       <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div class="max-w-3xl">
-          <p class="reveal text-xs font-semibold uppercase tracking-[0.18em] text-cyan-400">Institute Directory — bina login ke</p>
+          <p class="reveal text-xs font-semibold uppercase tracking-[0.18em] text-amber-300">Institute Directory — bina login ke</p>
           <h2 class="reveal mt-3 text-3xl font-extrabold tracking-tight text-white sm:text-4xl" data-delay="60">
-            Apna perfect <span class="bg-gradient-to-r from-cyan-400 via-blue-400 to-indigo-400 bg-clip-text text-transparent">school &amp; coaching</span> khojein
+            Apna perfect <span class="bg-gradient-to-r from-amber-300 via-orange-300 to-stone-200 bg-clip-text text-transparent">school &amp; coaching</span> khojein
           </h2>
           <p class="reveal mt-4 text-base leading-relaxed text-slate-400 sm:text-lg" data-delay="120">
             Verified schools, coaching institutes aur tuition centres — city, exam aur batches ke hisaab se compare karein. <span class="font-semibold text-slate-200">Bina login ke dekhein</span>, pasand aaye toh Join Request bhejein.
@@ -860,20 +869,20 @@
         <div class="reveal mt-8 rounded-2xl border border-slate-800 bg-slate-900/60 p-4 backdrop-blur sm:p-5" data-delay="140">
           <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
             <div class="relative flex-1">
-              <svg class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" aria-hidden="true"><use href="#i-search"/></svg>
+              <svg viewBox="0 0 24 24" class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" aria-hidden="true"><use href="#i-search"/></svg>
               <input id="inst-search" type="text" placeholder="Institute naam, city, exam ya subject khojein…" autocomplete="off"
-                     class="w-full rounded-xl border border-slate-700 bg-slate-800/80 py-2.5 pl-10 pr-3 text-sm text-slate-100 placeholder:text-slate-500 transition focus:border-cyan-500/60 focus:outline-none focus:ring-2 focus:ring-cyan-500/30" />
+                     class="w-full rounded-xl border border-slate-700 bg-slate-800/80 py-2.5 pl-10 pr-3 text-sm text-slate-100 placeholder:text-slate-500 transition focus:border-amber-500/50 focus:outline-none focus:ring-2 focus:ring-amber-500/30" />
             </div>
             <div class="flex items-center gap-2">
               <button type="button" id="inst-refresh"
                       class="grid h-10 w-10 place-items-center rounded-xl border border-slate-700 bg-slate-800/60 text-slate-400 transition hover:bg-slate-800 hover:text-white"
                       aria-label="Refresh directory" title="Refresh">
-                <svg class="h-4 w-4" aria-hidden="true"><use href="#i-rotate-ccw"/></svg>
+                <svg viewBox="0 0 24 24" class="h-4 w-4" aria-hidden="true"><use href="#i-rotate-ccw"/></svg>
               </button>
               <a href="/?view=institutes" target="_blank" rel="noopener noreferrer"
-                 class="hidden sm:inline-flex items-center gap-1.5 rounded-xl border border-cyan-500/20 bg-cyan-500/10 px-4 py-2.5 text-xs font-semibold text-cyan-300 transition hover:bg-cyan-500/15">
+                 class="hidden sm:inline-flex items-center gap-1.5 rounded-xl border border-amber-500/20 bg-amber-500/10 px-4 py-2.5 text-xs font-semibold text-amber-300 transition hover:bg-amber-500/15">
                 App me kholein
-                <svg class="h-3 w-3" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+                <svg viewBox="0 0 24 24" class="h-3 w-3" aria-hidden="true"><use href="#i-arrow-right"/></svg>
               </a>
             </div>
           </div>
@@ -903,8 +912,8 @@
 
         <!-- Foot note -->
         <div class="reveal mt-8 flex flex-col items-center justify-between gap-3 rounded-xl border border-slate-800 bg-slate-900/30 px-4 py-3 text-xs text-slate-500 sm:flex-row" data-delay="160">
-          <span class="flex items-center gap-2"><svg class="h-3.5 w-3.5 text-emerald-400" aria-hidden="true"><use href="#i-shield"/></svg> Sirf <span class="font-semibold text-slate-300">platform-approved</span> institutes — no fake listings, no contact email exposed.</span>
-          <a href="/?view=institutes" target="_blank" rel="noopener noreferrer" class="font-semibold text-cyan-400 hover:text-cyan-300 underline underline-offset-2">Pura directory app me dekhein →</a>
+          <span class="flex items-center gap-2"><svg viewBox="0 0 24 24" class="h-3.5 w-3.5 text-emerald-400" aria-hidden="true"><use href="#i-shield"/></svg> Sirf <span class="font-semibold text-slate-300">platform-approved</span> institutes — no fake listings, no contact email exposed.</span>
+          <a href="/?view=institutes" target="_blank" rel="noopener noreferrer" class="font-semibold text-amber-300 hover:text-amber-300 underline underline-offset-2">Pura directory app me dekhein <svg viewBox="0 0 24 24" class="inline h-3 w-3 align-[-1px]" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
         </div>
       </div>
     </section>
@@ -916,7 +925,7 @@
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 
         <div class="max-w-3xl">
-          <p class="reveal text-xs font-semibold uppercase tracking-[0.18em] text-blue-400">Getting started</p>
+          <p class="reveal text-xs font-semibold uppercase tracking-[0.18em] text-amber-300">Getting started</p>
           <h2 class="reveal mt-3 text-3xl font-extrabold tracking-tight text-white sm:text-4xl" data-delay="60">
             From sign-up to your first mock in minutes
           </h2>
@@ -928,11 +937,11 @@
         <!-- Premium stepper — connected, varied, with micro-progress -->
         <ol class="mt-14 grid gap-5 lg:grid-cols-3 relative">
           <!-- Connecting line (desktop only) -->
-          <div class="pointer-events-none absolute left-[calc(16.66%+1.5rem)] right-[calc(16.66%+1.5rem)] top-[2.2rem] hidden h-px bg-gradient-to-r from-blue-500/40 via-purple-500/30 to-cyan-500/40 lg:block" aria-hidden="true"></div>
+          <div class="pointer-events-none absolute left-[calc(16.66%+1.5rem)] right-[calc(16.66%+1.5rem)] top-[2.2rem] hidden h-px bg-gradient-to-r from-amber-500/30 via-orange-500/20 to-stone-500/15 lg:block" aria-hidden="true"></div>
           <!-- Step 1 — entry -->
           <li class="reveal card-premium relative rounded-2xl border border-slate-800 bg-slate-900/50 p-6 backdrop-blur">
             <div class="flex items-center gap-3">
-              <span class="grid h-9 w-9 place-items-center rounded-xl bg-blue-600 text-sm font-bold text-white shadow-lg shadow-blue-600/30 ring-1 ring-blue-400/20">1</span>
+              <span class="grid h-9 w-9 place-items-center rounded-xl bg-amber-500 text-sm font-bold text-slate-900 shadow-lg shadow-amber-500/25 ring-1 ring-amber-400/30">1</span>
               <h3 class="text-base font-bold text-white tracking-tight">Create your account</h3>
             </div>
             <p class="mt-4 text-sm leading-relaxed text-slate-400">
@@ -944,14 +953,14 @@
           <!-- Step 2 — featured -->
           <li class="reveal card-premium bento-featured relative rounded-2xl border p-6 backdrop-blur" data-delay="80">
             <div class="flex items-center gap-3">
-              <span class="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 text-sm font-bold text-white shadow-lg shadow-blue-600/30 ring-1 ring-white/10">2</span>
+              <span class="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-amber-600 to-orange-600 text-sm font-bold text-white shadow-lg shadow-amber-500/25 ring-1 ring-white/10">2</span>
               <h3 class="text-base font-bold text-white tracking-tight">Set your exam &amp; syllabus</h3>
             </div>
             <p class="mt-4 text-sm leading-relaxed text-slate-300">
               Choose JEE Main, JEE Advanced, NEET UG or CBSE 12 — and map chapters in the syllabus tracker.
             </p>
             <div class="mt-4 flex flex-wrap gap-1.5">
-              <span class="rounded-full bg-blue-500/15 border border-blue-500/20 px-2.5 py-1 text-xs font-semibold text-blue-300">JEE</span>
+              <span class="rounded-full bg-amber-500/12 border border-amber-500/20 px-2.5 py-1 text-xs font-semibold text-amber-300">JEE</span>
               <span class="rounded-full bg-emerald-500/15 border border-emerald-500/20 px-2.5 py-1 text-xs font-semibold text-emerald-300">NEET</span>
               <span class="rounded-full bg-amber-500/15 border border-amber-500/20 px-2.5 py-1 text-xs font-semibold text-amber-300">CBSE</span>
             </div>
@@ -960,7 +969,7 @@
           <!-- Step 3 — result -->
           <li class="reveal card-premium relative rounded-2xl border border-slate-800 bg-slate-900/50 p-6 backdrop-blur" data-delay="160">
             <div class="flex items-center gap-3">
-              <span class="grid h-9 w-9 place-items-center rounded-xl bg-blue-600 text-sm font-bold text-white shadow-lg shadow-blue-600/30">3</span>
+              <span class="grid h-9 w-9 place-items-center rounded-xl bg-amber-500 text-sm font-bold text-slate-900 shadow-lg shadow-amber-500/25">3</span>
               <h3 class="text-base font-bold text-white tracking-tight">Practise, analyse, revise</h3>
             </div>
             <p class="mt-4 text-sm leading-relaxed text-slate-400">
@@ -972,9 +981,9 @@
 
         <div class="reveal mt-10" data-delay="80">
           <button type="button" data-open-signup
-                  class="magnetic cta-shimmer cta-glow group inline-flex items-center gap-2 rounded-xl bg-blue-600 px-6 py-3.5 text-[15px] font-semibold text-white transition duration-300 hover:bg-blue-500 active:scale-[.98]">
+                  class="magnetic cta-shimmer cta-glow group inline-flex items-center gap-2 rounded-xl bg-amber-500 px-6 py-3.5 text-[15px] font-semibold text-slate-900 transition duration-300 hover:bg-amber-400 active:scale-[.98]">
             Create free account
-            <svg class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+            <svg viewBox="0 0 24 24" class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true"><use href="#i-arrow-right"/></svg>
           </button>
         </div>
       </div>
@@ -991,7 +1000,7 @@
         <div class="grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
 
           <div>
-            <p class="reveal text-xs font-semibold uppercase tracking-[0.18em] text-blue-400">Safety</p>
+            <p class="reveal text-xs font-semibold uppercase tracking-[0.18em] text-amber-300">Safety</p>
             <h2 class="reveal mt-3 text-3xl font-extrabold tracking-tight text-white sm:text-4xl" data-delay="60">
               Built to hold a student's academic record
             </h2>
@@ -1002,19 +1011,19 @@
             </p>
 
             <div class="reveal mt-8 flex flex-col gap-3 sm:flex-row sm:items-center" data-delay="160">
-              <button type="button" data-open-signup class="magnetic cta-shimmer cta-glow inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-500">
+              <button type="button" data-open-signup class="magnetic cta-shimmer cta-glow inline-flex items-center justify-center gap-2 rounded-xl bg-amber-500 px-5 py-2.5 text-sm font-semibold text-slate-900 transition hover:bg-amber-400">
                 Create free account
-                <svg class="h-4 w-4" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+                <svg viewBox="0 0 24 24" class="h-4 w-4" aria-hidden="true"><use href="#i-arrow-right"/></svg>
               </button>
-              <p class="text-xs text-slate-500">Read the <a href="/?view=tos" class="font-semibold text-blue-400 underline decoration-blue-500/30 underline-offset-4 hover:text-blue-300">Terms</a> &amp; <a href="/?view=privacy" class="font-semibold text-blue-400 underline decoration-blue-500/30 underline-offset-4 hover:text-blue-300">Privacy</a> · Free, no card.</p>
+              <p class="text-xs text-slate-500">Read the <a href="/?view=tos" class="font-semibold text-amber-300 underline decoration-amber-500/25 underline-offset-4 hover:text-amber-300">Terms</a> &amp; <a href="/?view=privacy" class="font-semibold text-amber-300 underline decoration-amber-500/25 underline-offset-4 hover:text-amber-300">Privacy</a> · Free, no card.</p>
             </div>
           </div>
 
           <div class="grid gap-4 sm:grid-cols-2">
             <div class="reveal card-premium rounded-2xl border border-slate-800 bg-slate-900/60 p-5 backdrop-blur relative overflow-hidden">
-              <div class="pointer-events-none absolute -right-4 -top-4 h-16 w-16 rounded-full bg-blue-500/10 blur-xl"></div>
-              <span class="grid h-10 w-10 place-items-center rounded-xl border border-blue-500/25 bg-blue-500/15 text-blue-400 shadow-sm relative">
-                <svg class="h-5 w-5" aria-hidden="true"><use href="#i-lock"/></svg>
+              <div class="pointer-events-none absolute -right-4 -top-4 h-16 w-16 rounded-full bg-amber-500/10 blur-xl"></div>
+              <span class="grid h-10 w-10 place-items-center rounded-xl border border-amber-500/25 bg-amber-500/12 text-amber-400 shadow-sm relative">
+                <svg viewBox="0 0 24 24" class="h-5 w-5" aria-hidden="true"><use href="#i-lock"/></svg>
               </span>
               <h3 class="mt-4 text-sm font-bold text-white tracking-tight relative">Secure sessions</h3>
               <p class="mt-2 text-[13px] leading-relaxed text-slate-400 relative">
@@ -1025,7 +1034,7 @@
             <div class="reveal card-premium rounded-2xl border border-slate-800 bg-slate-900/60 p-5 backdrop-blur relative overflow-hidden" data-delay="60">
               <div class="pointer-events-none absolute -right-4 -top-4 h-16 w-16 rounded-full bg-emerald-500/10 blur-xl"></div>
               <span class="grid h-10 w-10 place-items-center rounded-xl border border-emerald-500/25 bg-emerald-500/15 text-emerald-400 shadow-sm relative">
-                <svg class="h-5 w-5" aria-hidden="true"><use href="#i-shield"/></svg>
+                <svg viewBox="0 0 24 24" class="h-5 w-5" aria-hidden="true"><use href="#i-shield"/></svg>
               </span>
               <h3 class="mt-4 text-sm font-bold text-white tracking-tight relative">Verified faculty</h3>
               <p class="mt-2 text-[13px] leading-relaxed text-slate-400 relative">
@@ -1036,7 +1045,7 @@
             <div class="reveal card-premium rounded-2xl border border-slate-800 bg-slate-900/60 p-5 backdrop-blur relative overflow-hidden" data-delay="120">
               <div class="pointer-events-none absolute -right-4 -top-4 h-16 w-16 rounded-full bg-purple-500/10 blur-xl"></div>
               <span class="grid h-10 w-10 place-items-center rounded-xl border border-purple-500/25 bg-purple-500/15 text-purple-400 shadow-sm relative">
-                <svg class="h-5 w-5" aria-hidden="true"><use href="#i-sparkles"/></svg>
+                <svg viewBox="0 0 24 24" class="h-5 w-5" aria-hidden="true"><use href="#i-sparkles"/></svg>
               </span>
               <h3 class="mt-4 text-sm font-bold text-white tracking-tight relative">Private-by-design AI</h3>
               <p class="mt-2 text-[13px] leading-relaxed text-slate-400 relative">
@@ -1045,9 +1054,9 @@
             </div>
 
             <div class="reveal card-premium rounded-2xl border border-slate-800 bg-slate-900/60 p-5 backdrop-blur relative overflow-hidden" data-delay="180">
-              <div class="pointer-events-none absolute -right-4 -top-4 h-16 w-16 rounded-full bg-cyan-500/10 blur-xl"></div>
-              <span class="grid h-10 w-10 place-items-center rounded-xl border border-cyan-500/25 bg-cyan-500/15 text-cyan-400 shadow-sm relative">
-                <svg class="h-5 w-5" aria-hidden="true"><use href="#i-smartphone"/></svg>
+              <div class="pointer-events-none absolute -right-4 -top-4 h-16 w-16 rounded-full bg-amber-500/10 blur-xl"></div>
+              <span class="grid h-10 w-10 place-items-center rounded-xl border border-amber-500/25 bg-amber-500/15 text-amber-300 shadow-sm relative">
+                <svg viewBox="0 0 24 24" class="h-5 w-5" aria-hidden="true"><use href="#i-smartphone"/></svg>
               </span>
               <h3 class="mt-4 text-sm font-bold text-white tracking-tight relative">Works on any device</h3>
               <p class="mt-2 text-[13px] leading-relaxed text-slate-400 relative">
@@ -1071,7 +1080,7 @@
       <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 
         <div class="max-w-3xl">
-          <p class="reveal text-xs font-semibold uppercase tracking-[0.18em] text-blue-400">Real stories</p>
+          <p class="reveal text-xs font-semibold uppercase tracking-[0.18em] text-amber-300">Real stories</p>
           <h2 class="reveal mt-3 text-3xl font-extrabold tracking-tight text-white sm:text-4xl" data-delay="60">
             What early users say
           </h2>
@@ -1095,7 +1104,7 @@
           </div>
           <span class="hidden h-4 w-px bg-slate-700 sm:block" aria-hidden="true"></span>
           <div class="flex items-center gap-2 text-xs font-medium text-slate-400">
-            <span class="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-2.5 py-1 text-emerald-300"><svg class="h-3 w-3" aria-hidden="true"><use href="#i-check-circle"/></svg> Verified early access</span>
+            <span class="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-2.5 py-1 text-emerald-300"><svg viewBox="0 0 24 24" class="h-3 w-3" aria-hidden="true"><use href="#i-check-circle"/></svg> Verified early access</span>
             <span>· Updated 29 Sep 2026</span>
           </div>
         </div>
@@ -1110,18 +1119,18 @@
               </div>
               <span class="rounded-full bg-white px-2 py-1 text-[10px] font-bold tracking-wide text-slate-900">Most helpful</span>
             </div>
-            <div class="quote-mark -mb-2 mt-3 text-3xl font-bold text-blue-500/30">“</div>
+            <div class="quote-mark -mb-2 mt-3 text-3xl font-bold text-amber-500/25">“</div>
             <blockquote class="flex-1 text-sm leading-relaxed text-slate-200">
               The CBT interface is what sold me. Solving a paper with the same palette and timer as the real JEE — emerald for answered, purple for marked, rose for not answered — takes away half the exam-day panic. My first mock was 02:41 left on the clock, and it felt real.
             </blockquote>
             <div class="mt-3 flex flex-wrap gap-1.5">
-              <span class="rounded-full border border-blue-500/20 bg-blue-500/10 px-2 py-1 text-[11px] font-semibold text-blue-300">JEE Main</span>
+              <span class="rounded-full border border-amber-500/20 bg-amber-500/12 px-2 py-1 text-[11px] font-semibold text-amber-300">JEE Main</span>
               <span class="rounded-full border border-slate-700 bg-slate-800/60 px-2 py-1 text-[11px] font-medium text-slate-400">Physics · Kinetic energy</span>
             </div>
             <figcaption class="mt-6 flex items-center gap-3 border-t border-slate-800 pt-5">
-              <span class="grid h-10 w-10 place-items-center rounded-full bg-gradient-to-br from-blue-600 to-indigo-600 text-xs font-bold text-white shadow-md ring-1 ring-white/10">RS</span>
+              <span class="grid h-10 w-10 place-items-center rounded-full bg-gradient-to-br from-amber-500 to-orange-600 text-xs font-bold text-slate-900 shadow-md ring-1 ring-white/10">RS</span>
               <span class="flex-1">
-                <span class="flex items-center gap-1.5 text-sm font-semibold text-white">R. Sharma <svg class="h-3.5 w-3.5 text-emerald-400" aria-hidden="true"><use href="#i-check-circle"/></svg></span>
+                <span class="flex items-center gap-1.5 text-sm font-semibold text-white">R. Sharma <svg viewBox="0 0 24 24" class="h-3.5 w-3.5 text-emerald-400" aria-hidden="true"><use href="#i-check-circle"/></svg></span>
                 <span class="block text-xs text-slate-500">Class 12 · Kota · JEE 2026 · 12 Sep 2026</span>
               </span>
             </figcaption>
@@ -1143,7 +1152,7 @@
             <figcaption class="mt-6 flex items-center gap-3 border-t border-slate-800 pt-5">
               <span class="grid h-10 w-10 place-items-center rounded-full bg-gradient-to-br from-emerald-600 to-teal-600 text-xs font-bold text-white shadow-md ring-1 ring-white/10">AM</span>
               <span class="flex-1">
-                <span class="flex items-center gap-1.5 text-sm font-semibold text-white">A. Mehta <svg class="h-3.5 w-3.5 text-emerald-400" aria-hidden="true"><use href="#i-check-circle"/></svg></span>
+                <span class="flex items-center gap-1.5 text-sm font-semibold text-white">A. Mehta <svg viewBox="0 0 24 24" class="h-3.5 w-3.5 text-emerald-400" aria-hidden="true"><use href="#i-check-circle"/></svg></span>
                 <span class="block text-xs text-slate-500">Dropper year · Indore · 18 Sep 2026</span>
               </span>
             </figcaption>
@@ -1165,7 +1174,7 @@
             <figcaption class="mt-6 flex items-center gap-3 border-t border-slate-800 pt-5">
               <span class="grid h-10 w-10 place-items-center rounded-full bg-gradient-to-br from-amber-600 to-orange-600 text-xs font-bold text-white shadow-md ring-1 ring-white/10">SP</span>
               <span class="flex-1">
-                <span class="flex items-center gap-1.5 text-sm font-semibold text-white">S. Patel <svg class="h-3.5 w-3.5 text-emerald-400" aria-hidden="true"><use href="#i-check-circle"/></svg></span>
+                <span class="flex items-center gap-1.5 text-sm font-semibold text-white">S. Patel <svg viewBox="0 0 24 24" class="h-3.5 w-3.5 text-emerald-400" aria-hidden="true"><use href="#i-check-circle"/></svg></span>
                 <span class="block text-xs text-slate-500">Parent · Class 11 · Ahmedabad · 22 Sep 2026</span>
               </span>
             </figcaption>
@@ -1174,8 +1183,8 @@
 
         <!-- Honest footer — premium, not warning -->
         <div class="reveal mt-8 flex flex-col items-center justify-between gap-3 rounded-xl border border-slate-800 bg-slate-900/30 px-4 py-3 text-xs text-slate-500 sm:flex-row" data-delay="180">
-          <span class="flex items-center gap-2"><svg class="h-3.5 w-3.5 text-slate-600" aria-hidden="true"><use href="#i-shield"/></svg> No stock photos, no invented scores — avatars are initials until users share photos.</span>
-          <a href="#faq" class="font-semibold text-slate-400 hover:text-white underline underline-offset-2">How we handle reviews →</a>
+          <span class="flex items-center gap-2"><svg viewBox="0 0 24 24" class="h-3.5 w-3.5 text-slate-600" aria-hidden="true"><use href="#i-shield"/></svg> No stock photos, no invented scores — avatars are initials until users share photos.</span>
+          <a href="#faq" class="font-semibold text-slate-400 hover:text-white underline underline-offset-2">How we handle reviews <svg viewBox="0 0 24 24" class="inline h-3 w-3 align-[-1px]" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
         </div>
       </div>
     </section>
@@ -1186,7 +1195,7 @@
          ===================================================================== -->
     <section id="faq" class="border-y border-slate-800/80 bg-slate-900/25 py-20 sm:py-28">
       <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-        <p class="reveal text-xs font-semibold uppercase tracking-[0.18em] text-blue-400">Objections answered</p>
+        <p class="reveal text-xs font-semibold uppercase tracking-[0.18em] text-amber-300">Objections answered</p>
         <h2 class="reveal mt-3 text-3xl font-extrabold tracking-tight text-white sm:text-4xl" data-delay="60">
           Questions students and parents ask before signing up
         </h2>
@@ -1199,7 +1208,7 @@
           <details class="group">
             <summary class="flex items-center justify-between gap-4 px-5 py-4 text-sm font-semibold text-white transition hover:bg-slate-800/40">
               Is School-Connect free to use?
-              <svg class="faq-icon h-4 w-4 shrink-0 text-slate-500" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+              <svg viewBox="0 0 24 24" class="faq-icon h-4 w-4 shrink-0 text-slate-500" aria-hidden="true"><use href="#i-chevron-down"/></svg>
             </summary>
             <p class="px-5 pb-5 text-sm leading-relaxed text-slate-400">
               Creating an account and starting with the core study modules is free.
@@ -1211,7 +1220,7 @@
           <details class="group">
             <summary class="flex items-center justify-between gap-4 px-5 py-4 text-sm font-semibold text-white transition hover:bg-slate-800/40">
               Which exams and classes are covered?
-              <svg class="faq-icon h-4 w-4 shrink-0 text-slate-500" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+              <svg viewBox="0 0 24 24" class="faq-icon h-4 w-4 shrink-0 text-slate-500" aria-hidden="true"><use href="#i-chevron-down"/></svg>
             </summary>
             <p class="px-5 pb-5 text-sm leading-relaxed text-slate-400">
               The platform ships with tracks for JEE Main, JEE Advanced, NEET UG and
@@ -1223,7 +1232,7 @@
           <details class="group">
             <summary class="flex items-center justify-between gap-4 px-5 py-4 text-sm font-semibold text-white transition hover:bg-slate-800/40">
               Do parents and teachers get their own logins?
-              <svg class="faq-icon h-4 w-4 shrink-0 text-slate-500" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+              <svg viewBox="0 0 24 24" class="faq-icon h-4 w-4 shrink-0 text-slate-500" aria-hidden="true"><use href="#i-chevron-down"/></svg>
             </summary>
             <p class="px-5 pb-5 text-sm leading-relaxed text-slate-400">
               Yes. Every account chooses a role — student, parent, teacher or
@@ -1236,7 +1245,7 @@
           <details class="group">
             <summary class="flex items-center justify-between gap-4 px-5 py-4 text-sm font-semibold text-white transition hover:bg-slate-800/40">
               Does it work on a phone, and without internet?
-              <svg class="faq-icon h-4 w-4 shrink-0 text-slate-500" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+              <svg viewBox="0 0 24 24" class="faq-icon h-4 w-4 shrink-0 text-slate-500" aria-hidden="true"><use href="#i-chevron-down"/></svg>
             </summary>
             <p class="px-5 pb-5 text-sm leading-relaxed text-slate-400">
               The platform is responsive and installable as an app on phones,
@@ -1248,20 +1257,20 @@
           <details class="group">
             <summary class="flex items-center justify-between gap-4 px-5 py-4 text-sm font-semibold text-white transition hover:bg-slate-800/40">
               How is my data handled?
-              <svg class="faq-icon h-4 w-4 shrink-0 text-slate-500" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+              <svg viewBox="0 0 24 24" class="faq-icon h-4 w-4 shrink-0 text-slate-500" aria-hidden="true"><use href="#i-chevron-down"/></svg>
             </summary>
             <p class="px-5 pb-5 text-sm leading-relaxed text-slate-400">
               Accounts are protected by row-level database policies, AI features run
               server-side so no API keys reach your browser, and student data is
               never sold or used for advertising. The full detail is in our
-              <a href="/?view=privacy" class="font-semibold text-blue-400 underline decoration-blue-500/30 underline-offset-2 hover:text-blue-300">Privacy Policy</a>.
+              <a href="/?view=privacy" class="font-semibold text-amber-300 underline decoration-amber-500/25 underline-offset-2 hover:text-amber-300">Privacy Policy</a>.
             </p>
           </details>
 
           <details class="group">
             <summary class="flex items-center justify-between gap-4 px-5 py-4 text-sm font-semibold text-white transition hover:bg-slate-800/40">
               Can a school or coaching institute use it?
-              <svg class="faq-icon h-4 w-4 shrink-0 text-slate-500" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+              <svg viewBox="0 0 24 24" class="faq-icon h-4 w-4 shrink-0 text-slate-500" aria-hidden="true"><use href="#i-chevron-down"/></svg>
             </summary>
             <p class="px-5 pb-5 text-sm leading-relaxed text-slate-400">
               Yes. Institutions get a console for batches, enrolled students,
@@ -1281,9 +1290,9 @@
         <div class="reveal card-premium relative overflow-hidden rounded-3xl border border-slate-800 bg-slate-900/60 px-6 py-14 text-center backdrop-blur sm:px-12">
           <div class="pointer-events-none absolute inset-0 gradient-mesh opacity-60" aria-hidden="true"></div>
           <div class="pointer-events-none absolute inset-0" aria-hidden="true">
-            <div class="hero-glow absolute left-1/2 top-[-8rem] h-72 w-[38rem] -translate-x-1/2 rounded-full bg-blue-600/20 blur-[100px]"></div>
+            <div class="hero-glow absolute left-1/2 top-[-8rem] h-72 w-[38rem] -translate-x-1/2 rounded-full bg-amber-500/12 blur-[100px]"></div>
             <div class="hero-glow absolute bottom-[-6rem] right-[-4rem] h-56 w-56 rounded-full bg-purple-600/15 blur-[90px]" style="transition-delay:.1s"></div>
-            <div class="hero-glow absolute left-[-2rem] top-1/2 h-40 w-40 -translate-y-1/2 rounded-full bg-cyan-500/10 blur-[80px]" style="transition-delay:.2s"></div>
+            <div class="hero-glow absolute left-[-2rem] top-1/2 h-40 w-40 -translate-y-1/2 rounded-full bg-amber-500/10 blur-[80px]" style="transition-delay:.2s"></div>
           </div>
 
           <div class="relative">
@@ -1297,9 +1306,9 @@
 
             <div class="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <button type="button" data-open-signup
-                      class="magnetic cta-shimmer cta-glow group inline-flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-6 py-3.5 text-[15px] font-semibold text-white transition duration-300 hover:bg-blue-500 active:scale-[.98] sm:w-auto">
+                      class="magnetic cta-shimmer cta-glow group inline-flex w-full items-center justify-center gap-2 rounded-xl bg-amber-500 px-6 py-3.5 text-[15px] font-semibold text-slate-900 transition duration-300 hover:bg-amber-400 active:scale-[.98] sm:w-auto">
                 Create free account
-                <svg class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+                <svg viewBox="0 0 24 24" class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true"><use href="#i-arrow-right"/></svg>
               </button>
               <a href="/?view=dashboard" class="magnetic inline-flex w-full items-center justify-center rounded-xl border border-slate-700/80 bg-slate-900/50 px-6 py-3.5 text-[15px] font-semibold text-slate-200 backdrop-blur transition duration-300 hover:border-slate-600 hover:bg-slate-800 hover:text-white sm:w-auto">
                 Sign in instead
@@ -1310,11 +1319,11 @@
               Free to start · No card · Google, email or OTP · Works offline once installed
             </p>
             <div class="mt-4 flex flex-wrap items-center justify-center gap-2 text-xs text-slate-500">
-              <span class="inline-flex items-center gap-1.5"><svg class="h-3 w-3 text-emerald-400" aria-hidden="true"><use href="#i-check"/></svg> Cancel anytime</span>
+              <span class="inline-flex items-center gap-1.5"><svg viewBox="0 0 24 24" class="h-3 w-3 text-emerald-400" aria-hidden="true"><use href="#i-check"/></svg> Cancel anytime</span>
               <span class="h-3 w-px bg-slate-700"></span>
-              <span class="inline-flex items-center gap-1.5"><svg class="h-3 w-3 text-emerald-400" aria-hidden="true"><use href="#i-check"/></svg> No spam</span>
+              <span class="inline-flex items-center gap-1.5"><svg viewBox="0 0 24 24" class="h-3 w-3 text-emerald-400" aria-hidden="true"><use href="#i-check"/></svg> No spam</span>
               <span class="h-3 w-px bg-slate-700"></span>
-              <span class="inline-flex items-center gap-1.5"><svg class="h-3 w-3 text-emerald-400" aria-hidden="true"><use href="#i-check"/></svg> Privacy first</span>
+              <span class="inline-flex items-center gap-1.5"><svg viewBox="0 0 24 24" class="h-3 w-3 text-emerald-400" aria-hidden="true"><use href="#i-check"/></svg> Privacy first</span>
             </div>
           </div>
         </div>
@@ -1333,8 +1342,8 @@
         <!-- Brand -->
         <div class="lg:col-span-1">
           <a href="#top" class="flex items-center gap-2.5">
-            <span class="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-blue-500 via-indigo-500 to-purple-600 text-white">
-              <svg class="h-5 w-5" aria-hidden="true"><use href="#i-graduation-cap"/></svg>
+            <span class="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-amber-400 via-orange-500 to-amber-600 text-white">
+              <svg viewBox="0 0 24 24" class="h-5 w-5" aria-hidden="true"><use href="#i-graduation-cap"/></svg>
             </span>
             <span class="text-[17px] font-extrabold tracking-tight text-white">School-Connect</span>
           </a>
@@ -1343,7 +1352,7 @@
             with portals for students, parents, teachers and institutions.
           </p>
           <p class="mt-5 flex items-center gap-2 text-xs text-slate-500">
-            <svg class="h-3.5 w-3.5 text-emerald-400" aria-hidden="true"><use href="#i-shield"/></svg>
+            <svg viewBox="0 0 24 24" class="h-3.5 w-3.5 text-emerald-400" aria-hidden="true"><use href="#i-shield"/></svg>
             Secure academic CBT platform
           </p>
         </div>
@@ -1378,13 +1387,13 @@
           <ul class="mt-4 space-y-1 text-sm">
             <li>
               <a href="mailto:support@school-connect.app" class="flex items-center gap-2.5 py-1.5 text-slate-400 transition hover:text-white">
-                <svg class="h-4 w-4 text-slate-500" aria-hidden="true"><use href="#i-mail"/></svg>
+                <svg viewBox="0 0 24 24" class="h-4 w-4 text-slate-500" aria-hidden="true"><use href="#i-mail"/></svg>
                 support@school-connect.app
               </a>
             </li>
             <li>
               <a href="#faq" class="flex items-center gap-2.5 py-1.5 text-slate-400 transition hover:text-white">
-                <svg class="h-4 w-4 text-slate-500" aria-hidden="true"><use href="#i-message"/></svg>
+                <svg viewBox="0 0 24 24" class="h-4 w-4 text-slate-500" aria-hidden="true"><use href="#i-message"/></svg>
                 Read the FAQ
               </a>
             </li>
@@ -1427,7 +1436,7 @@
           <button type="button" id="signup-close"
                   class="grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-slate-700 bg-slate-800/60 text-slate-400 transition hover:bg-slate-800 hover:text-white"
                   aria-label="Close sign-up form">
-            <svg class="h-4 w-4" aria-hidden="true"><use href="#i-x"/></svg>
+            <svg viewBox="0 0 24 24" class="h-4 w-4" aria-hidden="true"><use href="#i-x"/></svg>
           </button>
         </div>
 
@@ -1452,7 +1461,7 @@
             <legend class="mb-1.5 block text-[11px] font-semibold text-slate-400">I am a</legend>
             <div class="grid grid-cols-3 gap-2" role="radiogroup" aria-label="Select your role">
               <button type="button" data-role="student" aria-pressed="true"
-                      class="role-pill rounded-lg border border-blue-500/60 bg-blue-500/10 py-2.5 text-xs font-bold text-blue-300 transition">Student</button>
+                      class="role-pill rounded-lg border border-amber-500/50 bg-amber-500/12 py-2.5 text-xs font-bold text-amber-300 transition">Student</button>
               <button type="button" data-role="parent" aria-pressed="false"
                       class="role-pill rounded-lg border border-slate-700 bg-slate-800/60 py-2.5 text-xs font-bold text-slate-300 transition hover:bg-slate-800">Parent</button>
               <button type="button" data-role="teacher" aria-pressed="false"
@@ -1464,9 +1473,9 @@
           <div class="mt-4">
             <label for="su-name" class="mb-1.5 block text-[11px] font-semibold text-slate-400">Full name</label>
             <div class="relative">
-              <svg class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" aria-hidden="true"><use href="#i-user"/></svg>
+              <svg viewBox="0 0 24 24" class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" aria-hidden="true"><use href="#i-user"/></svg>
               <input type="text" id="su-name" name="name" autocomplete="name" placeholder="Your name"
-                     class="w-full rounded-xl border border-slate-700 bg-slate-800/80 py-2.5 pl-10 pr-3 text-sm text-slate-100 placeholder:text-slate-500 transition focus:border-blue-500/60 focus:outline-none focus:ring-2 focus:ring-blue-500/40"
+                     class="w-full rounded-xl border border-slate-700 bg-slate-800/80 py-2.5 pl-10 pr-3 text-sm text-slate-100 placeholder:text-slate-500 transition focus:border-amber-500/50 focus:outline-none focus:ring-2 focus:ring-amber-500/30"
                      aria-describedby="su-name-error" aria-invalid="false" />
             </div>
             <p id="su-name-error" class="mt-1.5 hidden text-xs font-medium text-rose-400" role="alert"></p>
@@ -1476,9 +1485,9 @@
           <div class="mt-4">
             <label for="su-email" class="mb-1.5 block text-[11px] font-semibold text-slate-400">Email address</label>
             <div class="relative">
-              <svg class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" aria-hidden="true"><use href="#i-mail"/></svg>
+              <svg viewBox="0 0 24 24" class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" aria-hidden="true"><use href="#i-mail"/></svg>
               <input type="email" id="su-email" name="email" autocomplete="email" inputmode="email" placeholder="you@example.com"
-                     class="w-full rounded-xl border border-slate-700 bg-slate-800/80 py-2.5 pl-10 pr-3 text-sm text-slate-100 placeholder:text-slate-500 transition focus:border-blue-500/60 focus:outline-none focus:ring-2 focus:ring-blue-500/40"
+                     class="w-full rounded-xl border border-slate-700 bg-slate-800/80 py-2.5 pl-10 pr-3 text-sm text-slate-100 placeholder:text-slate-500 transition focus:border-amber-500/50 focus:outline-none focus:ring-2 focus:ring-amber-500/30"
                      aria-describedby="su-email-error" aria-invalid="false" />
             </div>
             <p id="su-email-error" class="mt-1.5 hidden text-xs font-medium text-rose-400" role="alert"></p>
@@ -1488,7 +1497,7 @@
           <div class="mt-4" id="exam-field">
             <label for="su-exam" class="mb-1.5 block text-[11px] font-semibold text-slate-400">Target exam</label>
             <select id="su-exam" name="exam"
-                    class="w-full rounded-xl border border-slate-700 bg-slate-800/80 px-3 py-2.5 text-sm text-slate-100 transition focus:border-blue-500/60 focus:outline-none focus:ring-2 focus:ring-blue-500/40">
+                    class="w-full rounded-xl border border-slate-700 bg-slate-800/80 px-3 py-2.5 text-sm text-slate-100 transition focus:border-amber-500/50 focus:outline-none focus:ring-2 focus:ring-amber-500/30">
               <option>JEE Main</option>
               <option>JEE Advanced</option>
               <option>NEET UG</option>
@@ -1499,10 +1508,10 @@
           <!-- Submit → hands off to the app's REAL sign-up flow (password +
                email verification happen there — no fake "demo confirmation"). -->
           <button type="submit" id="signup-submit"
-                  class="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-600/25 transition duration-200 hover:bg-blue-500 active:scale-[.99] disabled:cursor-not-allowed disabled:opacity-70">
+                  class="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-amber-500 px-5 py-3 text-sm font-semibold text-slate-900 shadow-lg shadow-amber-500/20 transition duration-200 hover:bg-amber-400 active:scale-[.99] disabled:cursor-not-allowed disabled:opacity-70">
             <span id="signup-submit-text">Continue to sign up</span>
-            <svg class="h-4 w-4" id="signup-submit-icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
-            <svg class="hidden h-4 w-4 animate-spin" id="signup-submit-spinner" aria-hidden="true"><use href="#i-loader"/></svg>
+            <svg viewBox="0 0 24 24" class="h-4 w-4" id="signup-submit-icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+            <svg viewBox="0 0 24 24" class="hidden h-4 w-4 animate-spin" id="signup-submit-spinner" aria-hidden="true"><use href="#i-loader"/></svg>
           </button>
 
           <p class="mt-3 text-center text-xs leading-relaxed text-slate-500">
@@ -1520,8 +1529,8 @@
 
         <!-- Success state (redirect helper — the real flow lives in the app) -->
         <div id="signup-success" class="hidden px-6 py-10 text-center">
-          <span class="mx-auto grid h-14 w-14 place-items-center rounded-full border border-blue-500/30 bg-blue-500/10 text-blue-400">
-            <svg class="h-6 w-6" aria-hidden="true"><use href="#i-check-circle"/></svg>
+          <span class="mx-auto grid h-14 w-14 place-items-center rounded-full border border-amber-500/30 bg-amber-500/12 text-amber-300">
+            <svg viewBox="0 0 24 24" class="h-6 w-6" aria-hidden="true"><use href="#i-check-circle"/></svg>
           </span>
           <h3 class="mt-5 text-lg font-bold text-white">Taking you to sign up…</h3>
           <p class="mt-2 text-sm leading-relaxed text-slate-400">
@@ -1529,9 +1538,9 @@
             Your details are prefilled as an <span id="success-role" class="font-semibold text-slate-200">student</span> —
             set a password in the app to finish.
           </p>
-          <a href="/?view=dashboard" class="mt-6 inline-flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-500">
+          <a href="/?view=dashboard" class="mt-6 inline-flex items-center gap-2 rounded-xl bg-amber-500 px-5 py-2.5 text-sm font-semibold text-slate-900 transition hover:bg-amber-400">
             Open sign up
-            <svg class="h-4 w-4" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+            <svg viewBox="0 0 24 24" class="h-4 w-4" aria-hidden="true"><use href="#i-arrow-right"/></svg>
           </a>
         </div>
       </div>
@@ -1547,7 +1556,7 @@
      class="card-premium group fixed bottom-5 right-5 z-40 flex items-center gap-2.5 rounded-full border border-emerald-500/30 bg-slate-900/95 px-3.5 py-3 text-slate-200 shadow-panel backdrop-blur hover:border-emerald-500/60 hover:text-white sm:bottom-6"
      aria-label="Email support">
     <span class="grid h-7 w-7 place-items-center rounded-full bg-emerald-500 text-white shadow-md">
-      <svg class="h-4 w-4" aria-hidden="true"><use href="#i-mail"/></svg>
+      <svg viewBox="0 0 24 24" class="h-4 w-4" aria-hidden="true"><use href="#i-mail"/></svg>
     </span>
     <span class="hidden text-sm font-semibold sm:inline">Support</span>
   </a>
@@ -1556,7 +1565,7 @@
   <button type="button" id="back-to-top"
           class="fixed bottom-[5.5rem] right-5 z-40 hidden h-11 w-11 place-items-center rounded-full border border-slate-700 bg-slate-900/95 text-slate-200 shadow-panel backdrop-blur transition duration-200 hover:border-slate-600 hover:text-white sm:bottom-[6.5rem]"
           aria-label="Back to top">
-    <svg class="h-4 w-4" aria-hidden="true"><use href="#i-arrow-up"/></svg>
+    <svg viewBox="0 0 24 24" class="h-4 w-4" aria-hidden="true"><use href="#i-arrow-up"/></svg>
   </button>
 
   <!-- =====================================================================
@@ -1722,9 +1731,9 @@
         $$('.role-pill').forEach(p => {
           const active = p === pill;
           p.setAttribute('aria-pressed', String(active));
-          p.classList.toggle('border-blue-500/60', active);
-          p.classList.toggle('bg-blue-500/10', active);
-          p.classList.toggle('text-blue-300', active);
+          p.classList.toggle('border-amber-500/50', active);
+          p.classList.toggle('bg-amber-500/12', active);
+          p.classList.toggle('text-amber-300', active);
           p.classList.toggle('border-slate-700', !active);
           p.classList.toggle('bg-slate-800/60', !active);
           p.classList.toggle('text-slate-300', !active);
@@ -1950,7 +1959,7 @@
       function renderPills(){
         const exams = examsOf(listings);
         if (!exams.length){ pillsEl.innerHTML=''; return; }
-        const btn = (label, val, active) => `<button type="button" data-exam="${escapeHtml(val)}" class="inst-pill rounded-full border px-3 py-1.5 text-xs font-semibold transition ${active ? 'bg-cyan-500/15 border-cyan-500/30 text-cyan-300' : 'bg-slate-800/60 border-slate-700 text-slate-400 hover:text-slate-200'}">${escapeHtml(label)}</button>`;
+        const btn = (label, val, active) => `<button type="button" data-exam="${escapeHtml(val)}" class="inst-pill rounded-full border px-3 py-1.5 text-xs font-semibold transition ${active ? 'bg-amber-500/15 border-amber-500/30 text-amber-300' : 'bg-slate-800/60 border-slate-700 text-slate-400 hover:text-slate-200'}">${escapeHtml(label)}</button>`;
         pillsEl.innerHTML = btn('Sab exams','', !examFilter) + exams.map(ex => btn(ex, ex, examFilter===ex)).join('');
         pillsEl.querySelectorAll('.inst-pill').forEach(el => {
           el.addEventListener('click', () => {
@@ -1965,20 +1974,20 @@
         const about = inst.about ? escapeHtml(inst.about).slice(0, 110) + (inst.about.length>110?'…':'') : 'Verified institute — batches, faculty aur facilities profile me dekhein.';
         const batches = (inst.batches||[]).slice(0,3).map(b => `<span class="rounded-full border border-slate-700 bg-slate-800/60 px-2 py-1 text-[11px] font-medium text-slate-300">${escapeHtml(b.name)}${b.targetExam ? ' · ' + escapeHtml(b.targetExam) : ''}</span>`).join('');
         const more = (inst.batches||[]).length > 3 ? `<span class="text-[11px] text-slate-500">+${(inst.batches.length-3)} more</span>` : '';
-        const featured = inst.featured ? '<span class="absolute -right-6 -top-6 h-20 w-20 rounded-full bg-cyan-500/10 blur-2xl pointer-events-none"></span><span class="absolute right-3 top-3 rounded-full bg-amber-500 text-white px-2 py-1 text-[10px] font-bold tracking-wide shadow">FEATURED</span>' : '';
-        const verified = inst.listingReviewedAt ? '<span class="inline-flex items-center gap-1 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-emerald-300"><svg class="h-3 w-3" aria-hidden="true"><use href="#i-check-circle"/></svg> Verified</span>' : '<span class="inline-flex items-center gap-1 rounded-full border border-slate-700 bg-slate-800/60 px-2 py-1 text-[10px] font-semibold text-slate-400">Listed</span>';
+        const featured = inst.featured ? '<span class="absolute -right-6 -top-6 h-20 w-20 rounded-full bg-amber-500/10 blur-2xl pointer-events-none"></span><span class="absolute right-3 top-3 rounded-full bg-amber-500 text-white px-2 py-1 text-[10px] font-bold tracking-wide shadow">FEATURED</span>' : '';
+        const verified = inst.listingReviewedAt ? '<span class="inline-flex items-center gap-1 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-emerald-300"><svg viewBox="0 0 24 24" class="h-3 w-3" aria-hidden="true"><use href="#i-check-circle"/></svg> Verified</span>' : '<span class="inline-flex items-center gap-1 rounded-full border border-slate-700 bg-slate-800/60 px-2 py-1 text-[10px] font-semibold text-slate-400">Listed</span>';
         const grad = inst.featured ? 'bento-featured' : '';
         return `
           <article class="card-premium group relative flex h-full flex-col overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/60 p-5 backdrop-blur ${grad}">
             ${featured}
             <div class="flex items-start gap-3">
-              <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 text-xs font-bold text-white shadow-md ring-1 ring-white/10">${escapeHtml(initials(inst.name))}</span>
+              <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 text-xs font-bold text-slate-900 shadow-md ring-1 ring-white/10">${escapeHtml(initials(inst.name))}</span>
               <div class="min-w-0 flex-1">
                 <h3 class="text-sm font-bold leading-tight text-white line-clamp-1" title="${escapeHtml(inst.name)}">${escapeHtml(inst.name)}</h3>
                 <p class="mt-1 flex flex-wrap items-center gap-1.5 text-xs text-slate-400">
-                  <span class="inline-flex items-center gap-1"><svg class="h-3 w-3 text-slate-500" aria-hidden="true"><use href="#i-building"/></svg> ${escapeHtml(inst.type)}</span>
+                  <span class="inline-flex items-center gap-1"><svg viewBox="0 0 24 24" class="h-3 w-3 text-slate-500" aria-hidden="true"><use href="#i-building"/></svg> ${escapeHtml(inst.type)}</span>
                   <span class="h-2 w-px bg-slate-700"></span>
-                  <span class="inline-flex items-center gap-1"><svg class="h-3 w-3 text-slate-500" aria-hidden="true"><use href="#i-map-pin"/></svg> ${escapeHtml(loc)}</span>
+                  <span class="inline-flex items-center gap-1"><svg viewBox="0 0 24 24" class="h-3 w-3 text-slate-500" aria-hidden="true"><use href="#i-map-pin"/></svg> ${escapeHtml(loc)}</span>
                 </p>
               </div>
               ${verified}
@@ -1987,12 +1996,12 @@
             <div class="mt-3 flex flex-wrap gap-1.5">${batches} ${more}</div>
             <div class="mt-4 flex items-center gap-2">
               <a href="/?view=institute-profile&ins=${encodeURIComponent(inst.id)}" target="_blank" rel="noopener noreferrer"
-                 class="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-blue-600 px-3 py-2 text-xs font-semibold text-white transition hover:bg-blue-500">
-                View profile <svg class="h-3 w-3" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+                 class="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-amber-500 px-3 py-2 text-xs font-semibold text-slate-900 transition hover:bg-amber-400">
+                View profile <svg viewBox="0 0 24 24" class="h-3 w-3" aria-hidden="true"><use href="#i-arrow-right"/></svg>
               </a>
               <a href="/?view=institute-profile&ins=${encodeURIComponent(inst.id)}" target="_blank" rel="noopener noreferrer"
                  class="inline-flex items-center justify-center rounded-xl border border-slate-700 bg-slate-800/60 px-3 py-2 text-xs font-semibold text-slate-200 transition hover:bg-slate-800">
-                Join →
+                Join <svg viewBox="0 0 24 24" class="inline h-3 w-3 align-[-1px]" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-arrow-right"/></svg>
               </a>
             </div>
             <p class="mt-3 text-[11px] text-slate-500">ID: ${escapeHtml(inst.schoolConnectId)} · ${inst.totalStudents ? escapeHtml(String(inst.totalStudents)) + ' students' : 'Batches: ' + (inst.batches||[]).length}</p>
