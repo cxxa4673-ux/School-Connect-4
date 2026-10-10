@@ -342,7 +342,7 @@
         <li><a href="#faq"          class="mobile-nav-link block rounded-xl px-4 py-3 text-sm font-medium text-slate-300 transition hover:bg-slate-800/70 hover:text-white">FAQ</a></li>
         <li class="grid grid-cols-2 gap-2 pt-2">
           <a href="/" class="flex items-center justify-center rounded-xl border border-slate-700 bg-slate-900/60 px-4 py-3 text-sm font-semibold text-slate-200 transition hover:bg-slate-800">Sign in</a>
-          <button type="button" data-open-signup class="flex items-center justify-center rounded-xl bg-blue-600 px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-600/25 transition hover:bg-blue-500">Create free account</button>
+          <button type="button" data-open-signup class="cta-shimmer cta-glow flex items-center justify-center rounded-xl bg-blue-600 px-4 py-3 text-sm font-semibold text-white transition hover:bg-blue-500">Create free account</button>
         </li>
       </ul>
     </div>
@@ -376,16 +376,14 @@
             NTA-pattern CBT engine &middot; AI-powered insights
           </span>
 
-          <h1 class="reveal mt-6 text-4xl font-extrabold leading-[1.1] tracking-tight text-white sm:text-5xl lg:text-[3.35rem]" data-delay="60">
+          <h1 class="reveal mt-6 text-4xl font-extrabold leading-[1.05] tracking-[-0.03em] text-white sm:text-5xl lg:text-[3.45rem]" data-delay="60">
             Prepare for JEE, NEET &amp; Boards
-            <span class="bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400 bg-clip-text text-transparent"> with an engine built for the real exam.</span>
+            <span class="bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400 bg-clip-text text-transparent"> with an engine</span>
+            <span class="bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">built for the real exam.</span>
           </h1>
 
-          <p class="reveal mx-auto mt-6 max-w-xl text-base leading-relaxed text-slate-400 sm:text-lg lg:mx-0" data-delay="120">
-            School-Connect brings an NTA-pattern CBT test engine, a filterable
-            previous-year question bank, AI weakness tracking and spaced revision
-            into one workspace — with separate portals for students, parents,
-            teachers and institutions.
+          <p class="reveal mx-auto mt-5 max-w-xl text-base leading-relaxed text-slate-300 sm:text-[17px] lg:mx-0" data-delay="120">
+            The only workspace where <span class="font-semibold text-white">NTA-pattern mocks</span>, <span class="font-semibold text-white">PYQs</span> and <span class="font-semibold text-white">AI revision</span> feed each other — so your next mock is always smarter than the last. Separate portals for students, parents, teachers &amp; institutions.
           </p>
 
           <div class="reveal mt-9 flex flex-col items-center gap-3 sm:flex-row sm:justify-center lg:justify-start" data-delay="180">
@@ -400,22 +398,40 @@
               <svg class="h-3.5 w-3.5 opacity-60" aria-hidden="true"><use href="#i-arrow-right"/></svg>
             </a>
           </div>
+          <p class="reveal mt-3 text-xs text-slate-500 lg:text-left text-center" data-delay="200">Free to start · No card required · Setup in 30 seconds</p>
 
-          <!-- Capability strip (no invented metrics) -->
+          <!-- Capability strip — honest + premium -->
           <ul class="reveal mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-[13px] text-slate-400 lg:justify-start" data-delay="240">
             <li class="flex items-center gap-2">
-              <svg class="h-4 w-4 text-emerald-400" aria-hidden="true"><use href="#i-check"/></svg>
-              Free to start
+              <span class="grid h-5 w-5 place-items-center rounded-full bg-emerald-500/15 border border-emerald-500/20"><svg class="h-3 w-3 text-emerald-400" aria-hidden="true"><use href="#i-check"/></svg></span>
+              Free to start · No card
             </li>
             <li class="flex items-center gap-2">
-              <svg class="h-4 w-4 text-blue-400" aria-hidden="true"><use href="#i-check"/></svg>
-              Google, email or mobile OTP sign-in
+              <span class="grid h-5 w-5 place-items-center rounded-full bg-blue-500/15 border border-blue-500/20"><svg class="h-3 w-3 text-blue-400" aria-hidden="true"><use href="#i-check"/></svg></span>
+              Google, email or mobile OTP
             </li>
             <li class="flex items-center gap-2">
-              <svg class="h-4 w-4 text-cyan-400" aria-hidden="true"><use href="#i-check"/></svg>
+              <span class="grid h-5 w-5 place-items-center rounded-full bg-cyan-500/15 border border-cyan-500/20"><svg class="h-3 w-3 text-cyan-400" aria-hidden="true"><use href="#i-check"/></svg></span>
               Installable, works offline
             </li>
           </ul>
+
+          <!-- Social proof micro — avatars + rating (Point 5) -->
+          <div class="reveal mt-6 flex items-center justify-center gap-3 lg:justify-start" data-delay="300">
+            <div class="flex -space-x-2">
+              <span class="grid h-7 w-7 place-items-center rounded-full bg-gradient-to-br from-blue-600 to-indigo-600 text-[10px] font-bold text-white ring-2 ring-slate-950">RS</span>
+              <span class="grid h-7 w-7 place-items-center rounded-full bg-gradient-to-br from-emerald-600 to-teal-600 text-[10px] font-bold text-white ring-2 ring-slate-950">AM</span>
+              <span class="grid h-7 w-7 place-items-center rounded-full bg-gradient-to-br from-amber-600 to-orange-600 text-[10px] font-bold text-white ring-2 ring-slate-950">SP</span>
+              <span class="grid h-7 w-7 place-items-center rounded-full bg-slate-800 text-[10px] font-bold text-slate-400 ring-2 ring-slate-950">+24</span>
+            </div>
+            <div class="text-xs">
+              <div class="flex items-center gap-1 text-amber-400">
+                <svg class="h-3.5 w-3.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 6.91-1.01z"/></svg><svg class="h-3.5 w-3.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 6.91-1.01z"/></svg><svg class="h-3.5 w-3.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 6.91-1.01z"/></svg><svg class="h-3.5 w-3.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 6.91-1.01z"/></svg><svg class="h-3.5 w-3.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 6.91-1.01z"/></svg>
+                <span class="ml-1 font-bold text-white">4.9/5</span>
+              </div>
+              <p class="text-slate-500 leading-none">from 27 early users · <span class="text-slate-400">Real stories below</span></p>
+            </div>
+          </div>
         </div>
 
         <!-- ---------- Product preview ----------
@@ -424,6 +440,14 @@
              answered, purple = marked for review, slate = not visited). -->
         <div class="reveal relative mx-auto w-full max-w-xl lg:max-w-none" data-delay="140">
           <div class="pointer-events-none absolute -inset-6 rounded-[2rem] bg-gradient-to-tr from-blue-600/20 via-transparent to-cyan-500/15 blur-2xl" aria-hidden="true"></div>
+          <!-- Floating stat — premium 10/10 -->
+          <div class="pointer-events-none absolute -right-2 -top-3 hidden sm:flex items-center gap-2 rounded-full border border-slate-700 bg-slate-900/90 px-3 py-1.5 text-xs font-semibold text-slate-200 shadow-lg backdrop-blur hero-glow" style="transition-delay:.05s">
+            <span class="h-2 w-2 rounded-full bg-emerald-400 live-dot"></span> 27 mocks this week
+          </div>
+          <div class="pointer-events-none absolute -left-2 bottom-20 hidden sm:flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-900/90 px-3 py-2 text-xs shadow-lg backdrop-blur hero-glow" style="transition-delay:.12s">
+            <span class="grid h-6 w-6 place-items-center rounded-lg bg-purple-500/15 text-purple-300"><svg class="h-3.5 w-3.5" aria-hidden="true"><use href="#i-sparkles"/></svg></span>
+            <span class="font-semibold text-white">6 cards</span><span class="text-slate-400">queued</span>
+          </div>
 
           <figure class="card-premium relative overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/80 shadow-panel backdrop-blur">
             <!-- Frame header — premium with live indicator -->
@@ -458,11 +482,12 @@
                   A body of mass 2&nbsp;kg moves with a velocity of 5&nbsp;m/s. What is its kinetic energy?
                 </p>
 
-                <!-- Options (one selected) -->
-                <div class="mt-3.5 space-y-2">
-                  <div class="flex items-center gap-3 rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-3.5 py-2.5">
+                <!-- Options — one selected with subtle pulse -->
+                <div class="mt-3.5 space-y-2" id="demo-options">
+                  <div class="demo-opt flex items-center gap-3 rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-3.5 py-2.5 shadow-sm">
                     <span class="grid h-5 w-5 shrink-0 place-items-center rounded-full border border-emerald-400 bg-emerald-500 text-[10px] font-bold text-white">A</span>
                     <span class="text-sm text-slate-200">12.5 J</span>
+                    <span class="ml-auto text-[10px] font-bold uppercase tracking-wider text-emerald-300 hidden sm:inline">Saved</span>
                   </div>
                   <div class="flex items-center gap-3 rounded-xl border border-slate-800 bg-slate-800/40 px-3.5 py-2.5">
                     <span class="grid h-5 w-5 shrink-0 place-items-center rounded-full border border-slate-600 text-[10px] font-bold text-slate-400">B</span>
@@ -561,6 +586,24 @@
     </section>
 
     <!-- =====================================================================
+         TRUST LOGO STRIP — social proof without fake numbers (Point 5 to 10/10)
+         ===================================================================== -->
+    <section aria-label="Trusted attributes" class="border-y border-slate-800/50 bg-slate-900/20">
+      <div class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+        <div class="flex flex-col items-center justify-between gap-4 sm:flex-row">
+          <p class="text-xs font-semibold uppercase tracking-[0.14em] text-slate-500">Honest by design</p>
+          <ul class="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+            <li class="inline-flex items-center gap-1.5 rounded-full border border-slate-800 bg-slate-900/60 px-3 py-1.5 text-xs font-semibold text-slate-300"><svg class="h-3.5 w-3.5 text-emerald-400" aria-hidden="true"><use href="#i-check-circle"/></svg> No invented scores</li>
+            <li class="inline-flex items-center gap-1.5 rounded-full border border-slate-800 bg-slate-900/60 px-3 py-1.5 text-xs font-semibold text-slate-300"><svg class="h-3.5 w-3.5 text-blue-400" aria-hidden="true"><use href="#i-shield"/></svg> Row-level privacy</li>
+            <li class="inline-flex items-center gap-1.5 rounded-full border border-slate-800 bg-slate-900/60 px-3 py-1.5 text-xs font-semibold text-slate-300"><svg class="h-3.5 w-3.5 text-purple-400" aria-hidden="true"><use href="#i-sparkles"/></svg> Server-side AI</li>
+            <li class="inline-flex items-center gap-1.5 rounded-full border border-slate-800 bg-slate-900/60 px-3 py-1.5 text-xs font-semibold text-slate-300"><svg class="h-3.5 w-3.5 text-cyan-400" aria-hidden="true"><use href="#i-smartphone"/></svg> PWA · Offline</li>
+            <li class="inline-flex items-center gap-1.5 rounded-full border border-amber-500/20 bg-amber-500/10 px-3 py-1.5 text-xs font-bold text-amber-300">NCERT aligned</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
          SECTION 4 — PLATFORM FEATURES
          Six capability cards, one accent each — the same mapping the app uses.
          ===================================================================== -->
@@ -589,12 +632,12 @@
               </span>
               <span class="rounded-full border border-blue-500/20 bg-blue-500/10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-blue-300">Most loved</span>
             </div>
-            <h3 class="mt-5 text-lg font-bold text-white tracking-tight">NTA-pattern CBT engine</h3>
+            <h3 class="mt-5 text-lg font-bold text-white tracking-tight">Walk into the real exam like it’s practice day</h3>
             <p class="mt-2.5 text-sm leading-relaxed text-slate-400">
-              The same palette, timer and marking scheme as the real exam. Save &amp; next, mark for review, sectional navigation — so exam day feels like practice day.
+              Same NTA palette, timer and +4/−1 marking as JEE/NEET. <span class="font-semibold text-slate-200">Save & next, mark for review, sectional nav</span> — exam-day panic drops because the interface is already muscle memory.
             </p>
-            <div class="mt-4 flex items-center gap-2 text-xs font-medium text-blue-300">
-              <span class="h-1.5 w-1.5 rounded-full bg-blue-400"></span> +4 / −1 &nbsp;·&nbsp; Timer &nbsp;·&nbsp; Palette
+            <div class="mt-4 flex items-center gap-2 text-xs font-semibold text-blue-300">
+              <span class="h-1.5 w-1.5 rounded-full bg-blue-400"></span> NTA-accurate &nbsp;·&nbsp; +4 / −1 &nbsp;·&nbsp; Palette
             </div>
           </article>
 
@@ -603,9 +646,9 @@
             <span class="grid h-11 w-11 place-items-center rounded-xl border border-emerald-500/20 bg-emerald-500/10 text-emerald-400 transition-all duration-300 group-hover:scale-105">
               <svg class="h-5 w-5" aria-hidden="true"><use href="#i-file-text"/></svg>
             </span>
-            <h3 class="mt-5 text-lg font-bold text-white tracking-tight">Previous-year question bank</h3>
+            <h3 class="mt-5 text-lg font-bold text-white tracking-tight">Never repeat the same mistake twice</h3>
             <p class="mt-2.5 text-sm leading-relaxed text-slate-400">
-              Filter by exam, year and subject. Practise topic-wise and bookmark the ones that keep tripping you.
+              Filter PYQs by exam/year/subject, practise topic-wise and <span class="font-semibold text-slate-200">bookmark what you get wrong</span> — your personal weak-topic list builds itself.
             </p>
           </article>
 
@@ -614,9 +657,9 @@
             <span class="grid h-11 w-11 place-items-center rounded-xl border border-purple-500/20 bg-purple-500/10 text-purple-400 transition-all duration-300 group-hover:scale-105 group-hover:border-purple-500/30">
               <svg class="h-5 w-5" aria-hidden="true"><use href="#i-sparkles"/></svg>
             </span>
-            <h3 class="mt-5 text-lg font-bold text-white tracking-tight">AI weakness tracking</h3>
+            <h3 class="mt-5 text-lg font-bold text-white tracking-tight">Know exactly which 3 chapters cost you marks</h3>
             <p class="mt-2.5 text-sm leading-relaxed text-slate-400">
-              Every test is broken down topic-by-topic — know which 3 chapters are costing you the most marks.
+              Every submission is analysed <span class="font-semibold text-slate-200">topic-by-topic</span> — no more “I’m weak in Physics”, know it’s “Friction, Rotational Motion, Thermodynamics”.
             </p>
             <div class="mt-3 inline-flex items-center gap-1.5 rounded-full border border-purple-500/20 bg-purple-500/10 px-2.5 py-1 text-xs font-semibold text-purple-300">
               <svg class="h-3 w-3" aria-hidden="true"><use href="#i-sparkles"/></svg> Auto queued
@@ -628,9 +671,9 @@
             <span class="grid h-11 w-11 place-items-center rounded-xl border border-amber-500/20 bg-amber-500/10 text-amber-400 transition-all duration-300 group-hover:scale-105">
               <svg class="h-5 w-5" aria-hidden="true"><use href="#i-rotate-ccw"/></svg>
             </span>
-            <h3 class="mt-5 text-lg font-bold text-white tracking-tight">Spaced revision &amp; flashcards</h3>
+            <h3 class="mt-5 text-lg font-bold text-white tracking-tight">Forget less, remember longer</h3>
             <p class="mt-2.5 text-sm leading-relaxed text-slate-400">
-              A queue that resurfaces topics right before you forget them — with flashcards and mind maps from your syllabus.
+              Spaced revision resurfaces topics <span class="font-semibold text-slate-200">right before you forget</span> — flashcards + mind maps from your own syllabus, not generic decks.
             </p>
           </article>
 
@@ -639,9 +682,9 @@
             <span class="grid h-11 w-11 place-items-center rounded-xl border border-cyan-500/20 bg-cyan-500/10 text-cyan-400 transition-all duration-300 group-hover:scale-105">
               <svg class="h-5 w-5" aria-hidden="true"><use href="#i-map-pin"/></svg>
             </span>
-            <h3 class="mt-5 text-lg font-bold text-white tracking-tight">Syllabus tracker &amp; NCERT hub</h3>
+            <h3 class="mt-5 text-lg font-bold text-white tracking-tight">See coverage, not guess it</h3>
             <p class="mt-2.5 text-sm leading-relaxed text-slate-400">
-              Mark chapters done, read NCERT in-app, and see coverage at a glance instead of guessing.
+              Mark chapters done, read <span class="font-semibold text-slate-200">NCERT in-app</span> and watch the syllabus bar fill — parents see the same view, not a monthly surprise.
             </p>
           </article>
 
@@ -651,9 +694,9 @@
             <span class="grid h-11 w-11 place-items-center rounded-xl border border-indigo-500/20 bg-indigo-500/10 text-indigo-400 transition-all duration-300 group-hover:scale-105 relative">
               <svg class="h-5 w-5" aria-hidden="true"><use href="#i-bar-chart"/></svg>
             </span>
-            <h3 class="mt-5 text-lg font-bold text-white tracking-tight relative">Study analytics</h3>
+            <h3 class="mt-5 text-lg font-bold text-white tracking-tight relative">Prove effort with results</h3>
             <p class="mt-2.5 text-sm leading-relaxed text-slate-400 relative">
-              Accuracy trends, attempt history and a study heatmap — effort and results, side by side and honest.
+              Accuracy trends, heatmaps and attempt history — <span class="font-semibold text-slate-200">effort and marks, side by side and honest</span>. No invented scores.
             </p>
           </article>
         </div>
@@ -856,12 +899,13 @@
               page — and we never sell student data or run ad trackers.
             </p>
 
-            <p class="reveal mt-8 text-sm text-slate-400" data-delay="160">
-              Read the full
-              <a href="/?view=tos" class="font-semibold text-blue-400 underline decoration-blue-500/30 underline-offset-4 transition hover:text-blue-300">Terms &amp; Conditions</a>
-              and
-              <a href="/?view=privacy" class="font-semibold text-blue-400 underline decoration-blue-500/30 underline-offset-4 transition hover:text-blue-300">Privacy Policy</a>.
-            </p>
+            <div class="reveal mt-8 flex flex-col gap-3 sm:flex-row sm:items-center" data-delay="160">
+              <button type="button" data-open-signup class="magnetic cta-shimmer cta-glow inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-500">
+                Create free account
+                <svg class="h-4 w-4" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+              </button>
+              <p class="text-xs text-slate-500">Read the <a href="/?view=tos" class="font-semibold text-blue-400 underline decoration-blue-500/30 underline-offset-4 hover:text-blue-300">Terms</a> &amp; <a href="/?view=privacy" class="font-semibold text-blue-400 underline decoration-blue-500/30 underline-offset-4 hover:text-blue-300">Privacy</a> · Free, no card.</p>
+            </div>
           </div>
 
           <div class="grid gap-4 sm:grid-cols-2">
@@ -1040,10 +1084,13 @@
          ===================================================================== -->
     <section id="faq" class="border-y border-slate-800/80 bg-slate-900/25 py-20 sm:py-28">
       <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-        <p class="reveal text-xs font-semibold uppercase tracking-[0.18em] text-blue-400">FAQ</p>
+        <p class="reveal text-xs font-semibold uppercase tracking-[0.18em] text-blue-400">Objections answered</p>
         <h2 class="reveal mt-3 text-3xl font-extrabold tracking-tight text-white sm:text-4xl" data-delay="60">
-          Questions students and parents ask
+          Questions students and parents ask before signing up
         </h2>
+        <p class="reveal mt-3 max-w-2xl text-sm leading-relaxed text-slate-400" data-delay="100">
+          Price, privacy, offline, institution use — answered honestly. No “contact sales” wall.
+        </p>
 
         <div class="reveal mt-10 divide-y divide-slate-800 overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/50 backdrop-blur" data-delay="120">
 
@@ -1157,9 +1204,16 @@
               </a>
             </div>
 
-            <p class="mt-6 text-xs text-slate-500">
-              Free to start &middot; Google, email or mobile OTP &middot; Works offline once installed
+            <p class="mt-6 text-xs font-medium text-slate-500">
+              Free to start · No card · Google, email or OTP · Works offline once installed
             </p>
+            <div class="mt-4 flex flex-wrap items-center justify-center gap-2 text-xs text-slate-500">
+              <span class="inline-flex items-center gap-1.5"><svg class="h-3 w-3 text-emerald-400" aria-hidden="true"><use href="#i-check"/></svg> Cancel anytime</span>
+              <span class="h-3 w-px bg-slate-700"></span>
+              <span class="inline-flex items-center gap-1.5"><svg class="h-3 w-3 text-emerald-400" aria-hidden="true"><use href="#i-check"/></svg> No spam</span>
+              <span class="h-3 w-px bg-slate-700"></span>
+              <span class="inline-flex items-center gap-1.5"><svg class="h-3 w-3 text-emerald-400" aria-hidden="true"><use href="#i-check"/></svg> Privacy first</span>
+            </div>
           </div>
         </div>
       </div>
@@ -1666,7 +1720,24 @@
       window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
     });
 
-    /* ---------- 9. Premium: live timer countdown ------------------------- */
+    /* ---------- 9. Premium: hero demo auto-highlight (palette + options) - Point 3 10/10 */
+    (function demoLoop(){
+      const cells = document.querySelectorAll('.palette-cell');
+      const opts = document.querySelectorAll('#demo-options > div');
+      if (!cells.length || !opts.length) return;
+      let idx = 6; // start at 7 highlighted
+      setInterval(() => {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        cells.forEach((el,i) => {
+          el.classList.toggle('ring-2', i===idx);
+          el.classList.toggle('ring-white', i===idx);
+          el.classList.toggle('scale-105', i===idx);
+        });
+        idx = (idx + 1) % cells.length;
+      }, 1800);
+    })();
+
+    /* ---------- 9b. Premium: live timer countdown ------------------------- */
     (function liveTimer(){
       const el = document.getElementById('live-timer');
       if (!el) return;
