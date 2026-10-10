@@ -432,20 +432,32 @@ const AppShell: React.FC = () => {
   }
 
   /**
-   * Signed-out visitors must get the login screen, not a several-thousand-word
-   * guide wrapped around the form. The guide used to be the default for every
-   * `?view=` URL (including `/` because its default view is `dashboard`), which
-   * is why the dashboard article suddenly appeared above and below login and
-   * made the auth controls look broken.
+   * Signed-out visitors land on the MARKETING page first — the user explicitly
+   * asked that opening the site shows the landing, not a bare login card.
+   * `public/landing.html` is the standalone marketing site (at /landing.html)
+   * with the institutes directory search embedded; the SPA's own guide
+   * (PublicSeoLanding) is the React equivalent for ?view= guides. Two cases:
    *
-   * Keep the useful public guide available only through an explicit shareable
-   * URL (`?view=dashboard&guide=1`). This is a route choice, not user-agent
-   * sniffing, so people and crawlers receive the same page for the same URL.
+   *   • "/" with no ?view=  -> marketing landing + login (new default)
+   *   • "?view=dashboard&guide=1" -> the per-view SEO guide (crawlers + shares)
+   *   • "?view=dashboard" (with view param, no guide) -> focused login (kept
+   *     for the existing test contract: that URL must stay a clean login)
    */
   if (!isAuthenticated) {
     let showPublicGuide = false;
+    let showRootLanding = false;
     try {
-      showPublicGuide = new URLSearchParams(window.location.search).get('guide') === '1';
+      const params = new URLSearchParams(window.location.search);
+      showPublicGuide = params.get('guide') === '1';
+      const hasView = params.has('view');
+      const isRoot = window.location.pathname === '/' || window.location.pathname === '';
+      const hasAuthFlow = params.has('signup') || params.has('guide') || params.has('auth') || params.has('code') || params.has('error');
+      // Bare domain "/" with NO params -> marketing landing first.
+      // This is what a first-time visitor opens. Any URL that already carries
+      // a view, signup, code or error param is a deep link or an OAuth return
+      // and must NOT bounce back to the marketing site, otherwise sign-up
+      // prefill (?signup=1) and OAuth callbacks would loop.
+      showRootLanding = !hasView && !hasAuthFlow && isRoot && currentView === 'dashboard';
     } catch {
       /* non-browser render: the safe default is the login screen */
     }
@@ -453,6 +465,35 @@ const AppShell: React.FC = () => {
     if (showPublicGuide) {
       return (
         <PublicSeoLanding content={landingForView(currentView)}>
+          <LoginPage brandHeadingLevel={2} compact />
+        </PublicSeoLanding>
+      );
+    }
+
+    if (showRootLanding) {
+      // Marketing-first: bare "/" for a logged-out visitor goes to the
+      // standalone marketing site at /landing.html (which now embeds the
+      // public institutes directory search). This is a real redirect so the
+      // URL the user sees is the marketing page, not a login card.
+      // Keep ?view=dashboard (with view param) as a focused login per the
+      // existing seoLanding test contract.
+      try {
+        if (typeof window !== 'undefined' && window.location.pathname === '/') {
+          window.location.replace('/landing.html');
+          // Render a lightweight placeholder while the navigation happens
+          // so React doesn't flash the login card for a frame.
+          return (
+            <div className="min-h-screen flex items-center justify-center bg-slate-950">
+              <div className="h-10 w-10 animate-spin rounded-full border-2 border-slate-700 border-t-blue-400" />
+            </div>
+          );
+        }
+      } catch {
+        /* ignore - fallback to login below */
+      }
+      // Fallback if replace didn't happen (non-browser render)
+      return (
+        <PublicSeoLanding content={landingForView('dashboard')}>
           <LoginPage brandHeadingLevel={2} compact />
         </PublicSeoLanding>
       );
