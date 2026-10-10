@@ -142,7 +142,7 @@ export const QuestionFilterBar: React.FC<Props> = ({
 
     {examBankMissing && (
       <p className="text-[10px] text-amber-300/90 inline-flex items-start gap-1">
-        <Download className="w-3 h-3 mt-0.5 shrink-0" />
+        <Download className="w-3.5 h-3.5 mt-0.5 shrink-0" />
         <span>
           <b>{filters.exam}</b> ke questions platform ke saath ship hote hain, lekin abhi install nahi hue — isliye 0 dikh raha hai.
           {' '}Admin Console ke <b>Question banks</b> panel se install karein (ya Bulk Import se add karein).
@@ -152,7 +152,7 @@ export const QuestionFilterBar: React.FC<Props> = ({
 
     {truncated && (
       <p className="text-[10px] text-slate-500 inline-flex items-center gap-1">
-        <SlidersHorizontal className="w-3 h-3" /> Bank bahut bada hai — dropdown me pehle 5000 questions ke tags hain. Baaki ke liye search use karein.
+        <SlidersHorizontal className="w-3.5 h-3.5" /> Bank bahut bada hai — dropdown me pehle 5000 questions ke tags hain. Baaki ke liye search use karein.
       </p>
     )}
   </div>

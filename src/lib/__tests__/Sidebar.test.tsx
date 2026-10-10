@@ -8,6 +8,8 @@ import type { UserProfile } from '../../types';
 
 const state = vi.hoisted(() => ({
   isSidebarOpen: true,
+  platformAdmin: false,
+  platformAdminPreview: false,
   currentView: 'dashboard' as string,
   currentUser: null as unknown as UserProfile,
   setCurrentView: vi.fn(),
@@ -80,6 +82,8 @@ describe('Sidebar layout width', () => {
     cleanup();
     state.currentUser = user;
     state.isSidebarOpen = true;
+    state.platformAdmin = false;
+    state.platformAdminPreview = false;
   });
 
   // The bug: the mobile branch sets `min-w-[220px]` with no lg: override, and in
@@ -125,6 +129,45 @@ describe('Sidebar layout width', () => {
 
     fireEvent.click(card);
     expect(state.setIsProfileModalOpen).toHaveBeenCalledWith(true);
+  });
+
+  it('pins the server-authorized Platform Admin shortcut outside the scrolling nav', () => {
+    state.platformAdmin = true;
+    const { container, getByRole } = render(<Sidebar />);
+    const aside = container.querySelector('aside#core-navigation-sidebar') as HTMLElement;
+    const pinnedNav = aside.querySelector('nav[aria-label="Platform administration"]');
+    const scrollArea = aside.querySelector('.overflow-y-auto');
+    const adminButton = getByRole('button', { name: 'Open Platform Admin Console' });
+
+    expect(pinnedNav).not.toBeNull();
+    expect(pinnedNav?.contains(adminButton)).toBe(true);
+    expect(scrollArea?.contains(adminButton)).toBe(false);
+    expect(aside.querySelectorAll('[aria-label="Open Platform Admin Console"]')).toHaveLength(1);
+
+    fireEvent.click(adminButton);
+    expect(state.setCurrentView).toHaveBeenCalledWith('admin-console');
+  });
+
+  it('shows a clearly marked pinned shortcut in local preview without changing server authorization', () => {
+    state.platformAdmin = false;
+    state.platformAdminPreview = true;
+    const { container, getByRole, getByText } = render(<Sidebar />);
+    const aside = container.querySelector('aside#core-navigation-sidebar') as HTMLElement;
+    const pinnedNav = aside.querySelector('nav[aria-label="Platform administration"]');
+    const adminButton = getByRole('button', { name: 'Open Platform Admin Console' });
+
+    expect(pinnedNav?.contains(adminButton)).toBe(true);
+    expect(getByText('Preview')).toBeTruthy();
+    fireEvent.click(adminButton);
+    expect(state.setCurrentView).toHaveBeenCalledWith('admin-console');
+    expect(state.platformAdmin).toBe(false);
+  });
+
+  it('does not show the Platform Admin shortcut unless the server authorizes the account or local preview is enabled', () => {
+    state.platformAdmin = false;
+    state.platformAdminPreview = false;
+    const { queryByRole } = render(<Sidebar />);
+    expect(queryByRole('button', { name: 'Open Platform Admin Console' })).toBeNull();
   });
 });
 

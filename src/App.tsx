@@ -32,6 +32,7 @@ import { OfflineIndicator } from './components/layout/OfflineIndicator';
 import { AuthModal } from './components/modals/AuthModal';
 import { ProfileModal } from './components/modals/ProfileModal';
 import { RoleSwitcherBottomSheet } from './components/layout/RoleSwitcherBottomSheet';
+import { PlatformNotificationListener } from './components/PlatformNotificationListener';
 import { LoginPage } from './components/auth/LoginPage';
 import { OnboardingPage } from './components/auth/OnboardingPage';
 import { LegalPage } from './components/layout/LegalPages';
@@ -170,7 +171,7 @@ const FULL_HEIGHT_VIEWS = new Set<AppView>(['doubt-chat', 'chat']);
  * should fill the main content area. Called unconditionally (hooks rule).
  */
 const useActiveViewElement = (): React.ReactNode => {
-  const { currentView, currentUser, platformAdmin } = useApp();
+  const { currentView, currentUser, platformAdmin, platformAdminPreview } = useApp();
 
   // Role gate FIRST: a URL that belongs to another role is not this user's
   // portal. `institutionViewCoverage.test.tsx` accepts the 404 card or the role
@@ -316,9 +317,10 @@ const useActiveViewElement = (): React.ReactNode => {
     case 'institute-profile':
       return <PublicInstituteProfileView />;
     case 'admin-console':
-      // Router-level VIEW_ROLES allows every signed-in role through; the REAL
-      // gate is the server-verified capability (and the API re-checks anyway).
-      return platformAdmin ? <AdminConsoleView /> : <NotFoundView />;
+      // Router-level VIEW_ROLES allows every signed-in role through. Production
+      // requires the server-verified capability; dev may opt into a UI-only
+      // preview, while every sensitive API still re-checks on the server.
+      return platformAdmin || platformAdminPreview ? <AdminConsoleView /> : <NotFoundView />;
     default:
       return <NotFoundView />;
   }
@@ -336,8 +338,12 @@ const useActiveViewElement = (): React.ReactNode => {
  * with nothing in it (the failure mode of wrapping Suspense in AnimatePresence).
  */
 const AppShell: React.FC = () => {
-  const { currentView, isAuthLoading, isAuthenticated, needsOnboarding, currentUser, dailyGoals } =
+  const { currentView, isAuthLoading, isAuthenticated, needsOnboarding, currentUser, dailyGoals, platformAdmin, platformAdminPreview } =
     useApp();
+  // Platform Admin is a dedicated control-room surface: it owns its navigation
+  // and workspace chrome instead of nesting a second dashboard inside the
+  // student/teacher app shell.
+  const isPlatformAdminConsole = currentView === 'admin-console' && (platformAdmin || platformAdminPreview);
   // Resolved unconditionally so hook order never changes between renders.
   const activeView = useActiveViewElement();
   // The content column owns its own scroll (see below) — every navigation
@@ -465,8 +471,9 @@ const AppShell: React.FC = () => {
     return <OnboardingPage />;
   }
 
-  const showAssistant = !NO_ASSISTANT_VIEWS.has(currentView);
-  // Chat views fill the viewport and scroll inside themselves (see above).
+  const showAssistant = !isPlatformAdminConsole && !NO_ASSISTANT_VIEWS.has(currentView);
+  // Chat views and the platform control room fill the viewport and own their
+  // internal scroll areas.
   const isFullHeightView = FULL_HEIGHT_VIEWS.has(currentView);
 
   return (
@@ -475,26 +482,24 @@ const AppShell: React.FC = () => {
     // scrolls independently — so a long dashboard can never drag the sidebar
     // away or leave a dead gap behind it.
     <div className="fixed inset-0 h-screen supports-[height:100dvh]:h-[100dvh] bg-slate-950 text-slate-100 flex flex-col overflow-hidden">
-      {/* ✨ Animation: navbar slides down from top on load (0.6s) */}
-      <Navbar />
-      {/* M16: honest backend-failure banner (never fake-empty screens) */}
-      <SyncErrorBanner />
-      {/* Device-only session notice (signed in, but no Supabase session yet) */}
-      <SessionNoticeBanner />
-      {/* QA-STU-01/17: says so when a ?view= link named another role's screen */}
-      <BlockedViewNotice />
-      {/* A paper interrupted by a refresh / closed tab can be picked up again */}
-      <ResumeTestBanner />
-      {/* Offline/Sync status indicator */}
-      <OfflineIndicator />
+      {/* The platform admin gets a standalone shell with its own navigation;
+          regular views keep the shared student/teacher/institute chrome. */}
+      {!isPlatformAdminConsole && <Navbar />}
+      {!isPlatformAdminConsole && <SyncErrorBanner />}
+      {!isPlatformAdminConsole && <SessionNoticeBanner />}
+      {!isPlatformAdminConsole && <BlockedViewNotice />}
+      {!isPlatformAdminConsole && <ResumeTestBanner />}
+      {!isPlatformAdminConsole && <OfflineIndicator />}
 
       <div className="flex flex-1 min-h-0 overflow-hidden">
-        <Sidebar />
+        {!isPlatformAdminConsole && <Sidebar />}
 
         <main
           ref={mainRef}
           className={
-            isFullHeightView
+            isPlatformAdminConsole
+              ? 'flex flex-1 flex-col min-w-0 min-h-0 overflow-hidden p-0'
+              : isFullHeightView
               ? // The messenger is flush on EVERY screen size — no gutter, no
                 // card: it owns the whole content column the way WhatsApp Web
                 // does, edge to edge against the sidebar divider and the
@@ -531,21 +536,24 @@ const AppShell: React.FC = () => {
               // A full-height view needs a definite height to resolve `h-full`
               // against, so the transition wrapper becomes the flex child that
               // fills the column.
-              className={isFullHeightView ? 'flex min-h-0 flex-1 flex-col' : undefined}
+              className={isFullHeightView || isPlatformAdminConsole ? 'flex min-h-0 flex-1 flex-col' : undefined}
             >
-              <Suspense fallback={<ViewFallback fill={isFullHeightView} />}>{activeView}</Suspense>
+              <Suspense fallback={<ViewFallback fill={isFullHeightView || isPlatformAdminConsole} />}>{activeView}</Suspense>
             </PageTransition>
           </AnimatePresence>
         </main>
       </div>
 
-      {/* Mobile bottom tab bar */}
-      <MobileBottomNavigation />
+      {/* Mobile app tabs belong to the standard portal shell, not admin. */}
+      {!isPlatformAdminConsole && <MobileBottomNavigation />}
 
-      {/* Global overlays */}
-      <AuthModal />
-      <ProfileModal />
-      <RoleSwitcherBottomSheet />
+      {/* Global overlays belong to the standard portal shell. */}
+      {!isPlatformAdminConsole && <>
+        <AuthModal />
+        <ProfileModal />
+        <RoleSwitcherBottomSheet />
+      </>}
+      {isAuthenticated && <PlatformNotificationListener />}
       {showAssistant && (
         <Suspense fallback={null}>
           <ConnectAIAssistant />

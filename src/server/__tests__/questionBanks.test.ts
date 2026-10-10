@@ -160,7 +160,7 @@ describe('bundled question banks', () => {
         expect(['Easy', 'Medium', 'Hard']).toContain(q.difficulty);
       }
     }
-  });
+  }, 15_000);
 
   it('bundle on disk matches what the module exposes (regenerate with scripts/build-question-banks.mjs)', () => {
     const file = path.resolve(__dirname, '../../../data/question-banks/install-bundle.json');

@@ -24,6 +24,8 @@ export interface PaymentRouteDeps {
   /** Rate limiter (server.ts ka makeLimiter se bana hua). */
   limiter: (req: Request, res: Response, next: NextFunction) => void;
   env: (name: string) => string;
+  /** Platform owner allowlist; seller routes remain seller-scoped. */
+  isPlatformAdminEmail?: (email: unknown) => boolean;
   /**
    * Upstream HTTP (Razorpay) — inject kiya ja sakta hai. Isse test me global
    * fetch ko mock karne ki zarurat nahi padti (warna test ke apne requests bhi
@@ -243,7 +245,7 @@ export const createPaymentRouter = (deps: PaymentRouteDeps): express.Router => {
       // banao, ₹1 do, aur verify me ₹500 wali book ka `orderId` bhej do →
       // access mil jata tha. Isliye asli payment gateway se poochte hain.
       const payment = await (async (): Promise<
-        { ok: true; amount: number; orderId: string; status: string } | { ok: false; reason: string }
+        { ok: true; amount: number; orderId: string; status: string; failureReason: string } | { ok: false; reason: string }
       > => {
         try {
           const auth = Buffer.from(`${creds.keyId}:${creds.keySecret}`).toString('base64');
@@ -260,6 +262,10 @@ export const createPaymentRouter = (deps: PaymentRouteDeps): express.Router => {
             amount,
             orderId: String(data.order_id || ''),
             status: String(data.status || ''),
+            failureReason: String(data.error_description || data.error_reason || '')
+              .replace(/[\u0000-\u001f\u007f]/g, ' ')
+              .trim()
+              .slice(0, 240),
           };
         } catch (err) {
           return { ok: false, reason: err instanceof Error ? err.message : 'lookup failed' };
@@ -279,7 +285,10 @@ export const createPaymentRouter = (deps: PaymentRouteDeps): express.Router => {
       if (payment.orderId && payment.orderId !== orderId) {
         return res.status(400).json({ ok: false, error: 'order_mismatch' });
       }
-      if (payment.status && !['captured', 'authorized'].includes(payment.status)) {
+      // Only a provider-confirmed `failed` result is persisted below, after
+      // order ownership and amount checks. Unknown/non-final states stay
+      // pending and are never presented as a failed-payment record.
+      if (payment.status && !['captured', 'authorized', 'failed'].includes(payment.status)) {
         return res.status(400).json({ ok: false, error: 'payment_not_captured', status: payment.status });
       }
 
@@ -294,7 +303,18 @@ export const createPaymentRouter = (deps: PaymentRouteDeps): express.Router => {
       const url = (env('SUPABASE_URL') || env('VITE_SUPABASE_URL') || '').replace(/\/$/, '');
       const serviceKey = env('SUPABASE_SERVICE_ROLE_KEY');
       if (!url || !serviceKey) {
-        // Cloud band hai: local/demo mode me client apni cache me mark karta hai.
+        // Local/demo mode may reflect only a provider-confirmed failure. An
+        // unverified lookup outage must remain pending, not turn into a false
+        // failed-payment record.
+        if (payment.status === 'failed') {
+          return res.status(400).json({
+            ok: false,
+            error: 'payment_not_captured',
+            status: 'failed',
+            failureReason: payment.failureReason,
+            cloudUpdated: false,
+          });
+        }
         return res.json({
           ok: true,
           paymentId,
@@ -305,10 +325,14 @@ export const createPaymentRouter = (deps: PaymentRouteDeps): express.Router => {
 
       const headers = { apikey: serviceKey, Authorization: `Bearer ${serviceKey}` };
       const select = async (path: string) => {
-        const r = await fetch(`${url}/rest/v1/${path}`, { headers });
-        if (!r.ok) return null;
-        const rows = (await r.json().catch(() => [])) as Record<string, unknown>[];
-        return Array.isArray(rows) ? rows : null;
+        try {
+          const r = await fetch(`${url}/rest/v1/${path}`, { headers });
+          if (!r.ok) return null;
+          const rows = (await r.json().catch(() => null)) as Record<string, unknown>[] | null;
+          return Array.isArray(rows) ? rows : null;
+        } catch {
+          return null;
+        }
       };
 
       // Order dhundo: pehle hamara orderId (client ne bheja), warna gateway
@@ -356,6 +380,7 @@ export const createPaymentRouter = (deps: PaymentRouteDeps): express.Router => {
       const listedPaise = items?.[0] ? priceToPaise(items[0].price) : 0;
       const orderPaise = Number(order.amount_paise) || 0;
       const duePaise = Math.max(listedPaise, orderPaise);
+      const orderRowId = sanitizeId(order.id);
       if (duePaise > 0 && payment.amount < duePaise) {
         return res.status(400).json({
           ok: false,
@@ -364,14 +389,49 @@ export const createPaymentRouter = (deps: PaymentRouteDeps): express.Router => {
         });
       }
 
-      // Atomic: PATCH sirf tab chale jab order ABHI BHI pending/created ho —
-      // upar ka check aur ye write ke beech ek await-gap (Razorpay lookup)
-      // tha, isliye do parallel verify calls (jaise double-click ya retry)
-      // dono race karke do baar likh sakte the. Status khud filter ka hissa
-      // banane se sirf EK jeetta hai.
-      const orderRowId = sanitizeId(order.id);
-      const cas = await casUpdateOrder(url, headers, orderRowId, ['pending', 'created'], {
+      if (payment.status === 'failed') {
+        const failureReason = payment.failureReason || 'Razorpay confirmed that this payment failed.';
+        const failureCas = await casUpdateOrder(url, headers, orderRowId, ['pending', 'created'], {
+          status: 'failed',
+          payment_failure_reason: failureReason,
+          gateway: 'razorpay',
+          gateway_order_id: orderId,
+          gateway_payment_id: paymentId,
+          updated_at: new Date().toISOString(),
+        });
+        if (!failureCas.ok) {
+          const recheck = await select(`store_orders?id=eq.${orderRowId}&select=status`);
+          const latestStatus = String(recheck?.[0]?.status || 'unknown');
+          if (latestStatus === 'failed') {
+            return res.status(400).json({
+              ok: false,
+              error: 'payment_not_captured',
+              status: 'failed',
+              failureReason,
+              cloudUpdated: true,
+            });
+          }
+          if (latestStatus === 'paid') {
+            return res.json({ ok: true, paymentId, gatewayOrderId: orderId, orderId: String(order.id), cloudUpdated: true, status: 'paid' });
+          }
+          return res.status(409).json({ ok: false, error: 'order_not_payable', status: latestStatus });
+        }
+        return res.status(400).json({
+          ok: false,
+          error: 'payment_not_captured',
+          status: 'failed',
+          failureReason,
+          cloudUpdated: true,
+        });
+      }
+
+      // Atomic: PATCH sirf tab chale jab order ABHI BHI pending/created/failed
+      // ho. An earlier provider-confirmed failure can be cleared only by a
+      // later server-verified capture. Status khud filter ka hissa banane se
+      // parallel verify calls me sirf EK transition jeetta hai.
+      const cas = await casUpdateOrder(url, headers, orderRowId, ['pending', 'created', 'failed'], {
         status: 'paid',
+        payment_failure_reason: null,
         gateway: 'razorpay',
         gateway_order_id: orderId,
         gateway_payment_id: paymentId,
@@ -759,14 +819,19 @@ export const createPaymentRouter = (deps: PaymentRouteDeps): express.Router => {
     patch: Record<string, unknown>,
   ): Promise<{ ok: true; rows: Record<string, unknown>[] } | { ok: false }> => {
     const statusFilter = fromStatuses.join(',');
-    const update = await fetch(
-      `${url}/rest/v1/store_orders?id=eq.${orderId}&status=in.(${statusFilter})`,
-      {
-        method: 'PATCH',
-        headers: { ...headers, 'Content-Type': 'application/json', Prefer: 'return=representation' },
-        body: JSON.stringify(patch),
-      },
-    );
+    let update: globalThis.Response;
+    try {
+      update = await fetch(
+        `${url}/rest/v1/store_orders?id=eq.${orderId}&status=in.(${statusFilter})`,
+        {
+          method: 'PATCH',
+          headers: { ...headers, 'Content-Type': 'application/json', Prefer: 'return=representation' },
+          body: JSON.stringify(patch),
+        },
+      );
+    } catch {
+      return { ok: false };
+    }
     if (!update.ok) return { ok: false };
     const rows = (await update.json().catch(() => [])) as Record<string, unknown>[];
     return Array.isArray(rows) && rows.length > 0 ? { ok: true, rows } : { ok: false };
@@ -790,7 +855,13 @@ export const createPaymentRouter = (deps: PaymentRouteDeps): express.Router => {
         return res.status(503).json({ ok: false, error: 'service_unavailable' });
       }
       const orderId = sanitizeId((req.body || {}).orderId);
-      const callerId = String((req as Request & { user?: { id?: string } }).user?.id || '').trim();
+      const caller = (req as Request & { user?: { id?: string; email?: string } }).user;
+      const callerId = String(caller?.id || '').trim();
+      // The flag selects the Platform Admin workflow; it grants no capability
+      // by itself. The configured email allowlist is still checked server-side.
+      const isPlatformAdminAction =
+        (req.body || {}).platformAdminAction === true &&
+        Boolean(deps.isPlatformAdminEmail?.(caller?.email));
       if (!orderId || !callerId) {
         return res.status(400).json({ ok: false, error: 'missing_order_or_user' });
       }
@@ -804,59 +875,183 @@ export const createPaymentRouter = (deps: PaymentRouteDeps): express.Router => {
       };
 
       const found = await orderAndAuthorizeSeller(orderId, callerId, select);
+      let order: Record<string, unknown>;
       if ('error' in found) {
-        const status = found.error === 'order_not_found' ? 404 : 403;
-        return res.status(status).json({ ok: false, error: found.error });
+        if (found.error === 'order_not_found') {
+          return res.status(404).json({ ok: false, error: found.error });
+        }
+        if (!isPlatformAdminAction) {
+          return res.status(403).json({ ok: false, error: found.error });
+        }
+        // Admin access is deliberately isolated to the allowlisted, explicit
+        // Platform Admin action. It does not weaken seller checks elsewhere.
+        const adminRows = await select(
+          `store_orders?id=eq.${orderId}&select=id,item_id,seller_id,buyer_id,status,gateway,gateway_payment_id,amount_paise,support_status,created_at`,
+        );
+        if (!adminRows?.[0]) return res.status(404).json({ ok: false, error: 'order_not_found' });
+        order = adminRows[0];
+      } else {
+        order = found.order;
       }
-      const { order } = found;
       if (String(order.status || '') === 'refunded') {
-        return res.json({ ok: true, orderId, status: 'refunded' }); // idempotent retry
+        return res.json({ ok: true, orderId, status: 'refunded', alreadyProcessed: true }); // idempotent retry
+      }
+      if (String(order.status || '') === 'refund_review') {
+        return res.status(409).json({
+          ok: false,
+          error: 'refund_outcome_unknown',
+          code: 'REFUND_OUTCOME_UNKNOWN',
+          message: 'The gateway refund result is still under review. Do not retry until a Platform Admin verifies the gateway record.',
+        });
       }
       if (String(order.status || '') !== 'paid') {
         return res.status(409).json({ ok: false, error: 'not_refundable', status: order.status });
       }
 
-      // STEP 1 — "claim" the refund atomically (paid -> refunded) BEFORE
-      // talking to any gateway. Do parallel refund clicks (double-tap, ya
-      // seller ne 2 tab khol rakhe) is CAS ke through ek hi baar chalte hain
-      // — jo jeeta wahi Razorpay ko call karega, dusra turant "already
-      // refunded" dekh lega. Bina isk pehle sirf status check karke phir
-      // gateway call karne se dono request Razorpay ko refund call bhej
-      // sakte the => buyer ko DOUBLE paisa wapas (double-charge to platform).
-      const claim = await casUpdateOrder(url, headers, orderId, ['paid'], {
-        status: 'refunded',
-        refunded_at: new Date().toISOString(),
-        updated_at: new Date().toISOString(),
-      });
-      if (!claim.ok) {
-        const recheck = await select(`store_orders?id=eq.${orderId}&select=status`);
-        if (String(recheck?.[0]?.status || '') === 'refunded') {
-          return res.json({ ok: true, orderId, status: 'refunded' }); // race — dusra request already jeet chuka
-        }
-        return res.status(409).json({
-          ok: false,
-          error: 'not_refundable',
-          status: String(recheck?.[0]?.status || 'unknown'),
-        });
-      }
-
-      // STEP 2 — sirf jeetne wala ye far call karega. amount_paise ko number
-      // me coerce/validate karke bhejna (DB se aaya hai, phir bhi defence in
-      // depth) — aur 0/negative amount (free item edge-case) ke liye gateway
-      // ko call hi nahi karna, seedha refunded maan lo.
       const gateway = String(order.gateway || 'manual');
       const amountPaise = sanitizeAmount(order.amount_paise) ?? 0;
-      if (gateway === 'razorpay' && amountPaise > 0) {
+      const adminReason = String((req.body || {}).reason || '')
+        .replace(/[\u0000-\u001f\u007f]/g, ' ')
+        .trim()
+        .slice(0, 500);
+      const offlineRefundConfirmed = (req.body || {}).offlineRefundConfirmed === true;
+      if (isPlatformAdminAction && adminReason.length < 3) {
+        return res.status(400).json({ ok: false, error: 'refund_reason_required', message: 'Admin refunds need a reason (at least 3 characters).' });
+      }
+      if (isPlatformAdminAction && amountPaise > 0 && gateway !== 'razorpay' && !offlineRefundConfirmed) {
+        return res.status(400).json({ ok: false, error: 'offline_confirmation_required', message: 'Confirm that the manual/offline refund was already sent outside School-Connect.' });
+      }
+      if (isPlatformAdminAction && amountPaise > 0 && gateway === 'razorpay') {
         const creds = razorpayCreds(env);
         const paymentId = String(order.gateway_payment_id || '').trim();
         if (!creds || !paymentId) {
-          // Claim wapas roll karo — bina gateway details ke refund complete
-          // nahi ho sakta, seller/admin ko dobara try karne dena hai.
-          await casUpdateOrder(url, headers, orderId, ['refunded'], {
-            status: 'paid',
-            refunded_at: null,
-            updated_at: new Date().toISOString(),
+          return res.status(409).json({ ok: false, error: 'refund_needs_gateway_payment_id', message: 'A verified Razorpay payment id and gateway credentials are required.' });
+        }
+      }
+
+      const adminEmail = String(caller?.email || '').trim().toLowerCase();
+      const adminAuditId = isPlatformAdminAction
+        ? `com_${crypto.randomUUID().replace(/-/g, '')}`
+        : '';
+      let adminAuditStarted = false;
+      if (isPlatformAdminAction) {
+        let auditInsertOk = false;
+        try {
+          const auditInsert = await fetch(`${url}/rest/v1/platform_commerce_audit`, {
+            method: 'POST',
+            headers: { ...headers, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+            body: JSON.stringify({
+              id: adminAuditId,
+              actor_id: callerId,
+              actor_email: adminEmail,
+              action: 'refund',
+              entity_id: orderId,
+              reason: adminReason,
+              payment_gateway: gateway,
+              outcome: 'started',
+              details: {
+                amountPaise,
+                offlineRefundConfirmed: amountPaise > 0 && gateway !== 'razorpay' ? offlineRefundConfirmed : false,
+              },
+            }),
           });
+          auditInsertOk = auditInsert.ok;
+        } catch {
+          auditInsertOk = false;
+        }
+        if (!auditInsertOk) {
+          return res.status(503).json({
+            ok: false,
+            error: 'audit_unavailable',
+            code: 'MIGRATION_MISSING',
+            message: 'Refund stopped because its audit record could not be created. Apply the platform commerce migration and retry.',
+          });
+        }
+        adminAuditStarted = true;
+      }
+      const finishAdminAudit = async (
+        outcome: 'succeeded' | 'failed' | 'conflict',
+        details: Record<string, unknown> = {},
+        externalReference?: string,
+      ): Promise<boolean> => {
+        if (!adminAuditStarted) return true;
+        try {
+          const auditUpdate = await fetch(
+            `${url}/rest/v1/platform_commerce_audit?id=eq.${adminAuditId}`,
+            {
+              method: 'PATCH',
+              headers: { ...headers, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+              body: JSON.stringify({
+                outcome,
+                details,
+                ...(externalReference ? { external_reference: externalReference } : {}),
+                updated_at: new Date().toISOString(),
+              }),
+            },
+          );
+          return auditUpdate.ok;
+        } catch {
+          return false;
+        }
+      };
+
+      // Claim atomically before any external refund request so parallel clicks
+      // cannot send two refunds. Gateway refunds start in `refund_review`, not
+      // `refunded`: a timeout/5xx is ambiguous and must never invite a retry or
+      // tell the buyer that money definitely returned. Offline/free refunds can
+      // be recorded directly because no gateway request is made.
+      const gatewayRefund = gateway.toLowerCase() === 'razorpay' && amountPaise > 0;
+      const claimStatus = gatewayRefund ? 'refund_review' : 'refunded';
+      const claimedAt = new Date().toISOString();
+      const claim = await casUpdateOrder(url, headers, orderId, ['paid'], {
+        status: claimStatus,
+        refund_reference: null,
+        refunded_at: gatewayRefund ? null : claimedAt,
+        updated_at: claimedAt,
+      });
+      if (!claim.ok) {
+        const recheck = await select(`store_orders?id=eq.${orderId}&select=status`);
+        const latestStatus = String(recheck?.[0]?.status || 'unknown');
+        if (latestStatus === 'refunded') {
+          const auditRecorded = await finishAdminAudit('conflict', { result: 'already_refunded' });
+          return res.json({ ok: true, orderId, status: 'refunded', alreadyProcessed: true, ...(isPlatformAdminAction ? { auditRecorded } : {}) });
+        }
+        if (latestStatus === 'refund_review') {
+          const auditRecorded = await finishAdminAudit('conflict', { result: 'refund_outcome_in_review' });
+          return res.status(409).json({
+            ok: false,
+            error: 'refund_outcome_unknown',
+            code: 'REFUND_OUTCOME_UNKNOWN',
+            message: 'A gateway refund is already being processed or needs review. Do not retry until its outcome is verified.',
+            ...(isPlatformAdminAction ? { auditRecorded } : {}),
+          });
+        }
+        await finishAdminAudit('conflict', { status: latestStatus });
+        return res.status(409).json({
+          ok: false,
+          error: 'not_refundable',
+          status: latestStatus,
+        });
+      }
+
+      let externalRefundReference = '';
+      if (gatewayRefund) {
+        const creds = razorpayCreds(env);
+        const paymentId = String(order.gateway_payment_id || '').trim();
+        if (!creds || !paymentId) {
+          const restored = await casUpdateOrder(url, headers, orderId, ['refund_review'], {
+            status: 'paid', refund_reference: null, refunded_at: null, updated_at: new Date().toISOString(),
+          });
+          if (!restored.ok) {
+            const auditRecorded = await finishAdminAudit('conflict', { failure: 'missing_gateway_details_order_state_pending' });
+            return res.status(409).json({
+              ok: false,
+              code: 'REFUND_STATUS_PENDING',
+              message: 'No gateway request was made, but the order could not return to paid. Keep it in Refund review and reconcile its status.',
+              ...(isPlatformAdminAction ? { auditRecorded } : {}),
+            });
+          }
+          await finishAdminAudit('failed', { failure: 'missing_gateway_payment_details' });
           return res.status(409).json({ ok: false, error: 'refund_needs_gateway_payment_id' });
         }
         try {
@@ -872,39 +1067,279 @@ export const createPaymentRouter = (deps: PaymentRouteDeps): express.Router => {
           );
           const data = (await upstream.json().catch(() => ({}))) as Record<string, unknown>;
           if (!upstream.ok) {
-            // Compensate: Razorpay ne mana kiya to claim wapas 'paid' kar do
-            // (best-effort) — order "refunded" dikha kar buyer ka access na
-            // chhinne jab paisa asal me wapas hi nahi gaya.
-            await casUpdateOrder(url, headers, orderId, ['refunded'], {
-              status: 'paid',
-              refunded_at: null,
-              updated_at: new Date().toISOString(),
+            // A timeout/5xx can happen after the provider accepted the refund.
+            // Keep the order held in review instead of allowing a duplicate.
+            if (upstream.status === 408 || upstream.status >= 500) {
+              const auditRecorded = await finishAdminAudit('conflict', {
+                failure: 'gateway_outcome_unknown',
+                httpStatus: upstream.status,
+              });
+              return res.status(409).json({
+                ok: false,
+                error: 'refund_outcome_unknown',
+                code: 'REFUND_OUTCOME_UNKNOWN',
+                message: 'The gateway did not give a definitive refund result. The order is held in Refund review; verify the provider record before retrying.',
+                ...(isPlatformAdminAction ? { auditRecorded } : {}),
+              });
+            }
+            const restored = await casUpdateOrder(url, headers, orderId, ['refund_review'], {
+              status: 'paid', refund_reference: null, refunded_at: null, updated_at: new Date().toISOString(),
             });
-            return res.status(upstream.status).json({
+            if (!restored.ok) {
+              const auditRecorded = await finishAdminAudit('conflict', {
+                failure: 'gateway_rejected_order_state_pending',
+                httpStatus: upstream.status,
+              });
+              return res.status(409).json({
+                ok: false,
+                code: 'REFUND_STATUS_PENDING',
+                message: 'The gateway rejected the refund, but the order could not return to paid. Keep it in Refund review and reconcile its status.',
+                ...(isPlatformAdminAction ? { auditRecorded } : {}),
+              });
+            }
+            await finishAdminAudit('failed', { failure: 'gateway_rejected', httpStatus: upstream.status });
+            return res.status(502).json({
               ok: false,
               error: 'refund_failed',
-              message: String((data.error as { description?: string })?.description || 'Refund failed'),
+              code: 'GATEWAY_REFUND_REJECTED',
+              message: 'The gateway rejected the refund. The order remains paid and may be reviewed before a new attempt.',
             });
           }
-        } catch (err) {
-          // Compensate yahan bhi — network fail/timeout ka matlab paisa gaya
-          // nahi, order ko 'paid' hi rehna chahiye taaki dobara try ho sake.
-          await casUpdateOrder(url, headers, orderId, ['refunded'], {
-            status: 'paid',
-            refunded_at: null,
-            updated_at: new Date().toISOString(),
-          });
-          return res.status(502).json({
+          externalRefundReference = String(data.id || '')
+            .replace(/[\u0000-\u001f\u007f]/g, '')
+            .trim()
+            .slice(0, 120);
+          if (!externalRefundReference) {
+            const auditRecorded = await finishAdminAudit('conflict', { failure: 'gateway_success_without_reference' });
+            return res.status(409).json({
+              ok: false,
+              error: 'refund_outcome_unknown',
+              code: 'REFUND_OUTCOME_UNKNOWN',
+              message: 'The gateway response lacked a refund reference. The order is held in Refund review; verify the provider record before retrying.',
+              ...(isPlatformAdminAction ? { auditRecorded } : {}),
+            });
+          }
+          const providerStatus = String(data.status || '').trim().toLowerCase().slice(0, 32);
+          const providerAmount = Number(data.amount);
+          const providerPaymentId = String(data.payment_id || '').trim();
+          const providerConfirmsRefund =
+            providerStatus === 'processed' &&
+            Number.isSafeInteger(providerAmount) &&
+            providerAmount === amountPaise &&
+            providerPaymentId === paymentId;
+          if (!providerConfirmsRefund) {
+            const referenceSaved = await casUpdateOrder(url, headers, orderId, ['refund_review'], {
+              refund_reference: externalRefundReference,
+              updated_at: new Date().toISOString(),
+            });
+            if (!referenceSaved.ok) {
+              const auditRecorded = await finishAdminAudit('conflict', {
+                failure: 'provider_reference_not_saved_order_still_requires_review',
+                providerStatus: providerStatus || null,
+                gatewayRefundReference: externalRefundReference,
+              }, externalRefundReference);
+              return res.status(409).json({
+                ok: false,
+                error: 'refund_outcome_unknown',
+                code: 'REFUND_OUTCOME_UNKNOWN',
+                message: 'The provider returned a refund reference, but the order could not save it. The order remains held; refresh and verify the provider record before any retry.',
+                ...(isPlatformAdminAction ? { auditRecorded } : {}),
+              });
+            }
+            const auditRecorded = await finishAdminAudit('conflict', {
+              failure: 'gateway_refund_not_confirmed',
+              providerStatus: providerStatus || null,
+              amountMatches: providerAmount === amountPaise,
+              paymentMatches: providerPaymentId === paymentId,
+              gatewayRefundReference: externalRefundReference,
+            }, externalRefundReference);
+            return res.status(409).json({
+              ok: false,
+              error: 'refund_outcome_unknown',
+              code: 'REFUND_OUTCOME_UNKNOWN',
+              message: 'The gateway response does not confirm a processed refund for this payment and amount. The order remains in Refund review; verify the provider record before retrying.',
+              ...(isPlatformAdminAction ? { auditRecorded } : {}),
+            });
+          }
+        } catch {
+          // A connection error or timeout does not prove the gateway did not
+          // process the request. Preserve the review hold; never auto-retry.
+          const auditRecorded = await finishAdminAudit('conflict', { failure: 'gateway_outcome_unknown' });
+          return res.status(409).json({
             ok: false,
-            error: 'gateway_unreachable',
-            message: err instanceof Error ? err.message : 'Refund ke liye gateway tak nahi pahunch paye',
+            error: 'refund_outcome_unknown',
+            code: 'REFUND_OUTCOME_UNKNOWN',
+            message: 'The gateway result could not be confirmed. The order is held in Refund review; verify the provider record before retrying.',
+            ...(isPlatformAdminAction ? { auditRecorded } : {}),
           });
         }
+
+        const finalizedAt = new Date().toISOString();
+        const finalized = await casUpdateOrder(url, headers, orderId, ['refund_review'], {
+          status: 'refunded', refund_reference: externalRefundReference, refunded_at: finalizedAt, updated_at: finalizedAt,
+        });
+        if (!finalized.ok) {
+          const recheck = await select(`store_orders?id=eq.${orderId}&select=status`);
+          if (String(recheck?.[0]?.status || '') !== 'refunded') {
+            const auditRecorded = await finishAdminAudit('conflict', {
+              failure: 'gateway_confirmed_local_status_pending',
+              gatewayRefundReference: externalRefundReference,
+            }, externalRefundReference);
+            return res.status(409).json({
+              ok: false,
+              code: 'REFUND_STATUS_PENDING',
+              message: 'The gateway confirmed the refund, but the order status is still under review. Do not submit another refund; refresh and reconcile the order.',
+              ...(isPlatformAdminAction ? { auditRecorded } : {}),
+            });
+          }
+        }
       }
-      // manual/upi/koi aur (ya amount 0): paisa seller ne khud offline wapas
-      // kiya (ya lena-dena hi nahi tha) — STEP 1 ka claim hi poora operation
-      // tha, yahan aur kuch nahi karna.
-      return res.json({ ok: true, orderId, status: 'refunded' });
+
+      // Manual/UPI and unsupported gateways do not have a connected refund
+      // API. Platform Admin must confirm the money was already returned
+      // externally; this route only records the status and removes access.
+      const auditRecorded = await finishAdminAudit(
+        'succeeded',
+        {
+          offlineRefundConfirmed: amountPaise > 0 && gateway !== 'razorpay' ? offlineRefundConfirmed : false,
+          providerStatus: gatewayRefund ? 'processed' : null,
+        },
+        externalRefundReference || undefined,
+      );
+      return res.json({
+        ok: true,
+        orderId,
+        status: 'refunded',
+        ...(isPlatformAdminAction ? { auditRecorded } : {}),
+      });
+    },
+  );
+
+  // Reconcile a gateway refund whose POST timed out or returned an ambiguous
+  // server response. This action only records an outcome the allowlisted admin
+  // has verified in the provider dashboard; it never sends a refund or transfer.
+  router.post(
+    '/store/orders/refund/reconcile',
+    requireAuth,
+    limiter,
+    async (req: Request, res: Response) => {
+      const caller = (req as Request & { user?: { id?: string; email?: string } }).user;
+      const callerId = String(caller?.id || '').trim();
+      const isPlatformAdminAction =
+        (req.body || {}).platformAdminAction === true &&
+        Boolean(deps.isPlatformAdminEmail?.(caller?.email));
+      if (!callerId || !isPlatformAdminAction) {
+        return res.status(403).json({ ok: false, code: 'NOT_PLATFORM_ADMIN', message: 'Only an explicitly configured Platform Admin can reconcile a refund.' });
+      }
+
+      const orderId = sanitizeId(req.body?.orderId);
+      const providerOutcome = req.body?.providerOutcome === 'refunded'
+        ? 'refunded'
+        : req.body?.providerOutcome === 'not_refunded' ? 'not_refunded' : '';
+      const reason = String(req.body?.reason || '').replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, 500);
+      const externalReference = String(req.body?.externalReference || '').replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, 120);
+      if (!orderId || !providerOutcome || reason.length < 3 || externalReference.length < 3) {
+        return res.status(400).json({
+          ok: false,
+          code: 'REFUND_RECONCILIATION_DETAILS_REQUIRED',
+          message: 'Order, verified provider outcome, external reference, and a reason are required.',
+        });
+      }
+      if (req.body?.confirmProviderChecked !== true) {
+        return res.status(400).json({
+          ok: false,
+          code: 'PROVIDER_CHECK_CONFIRMATION_REQUIRED',
+          message: 'Confirm that the provider record was checked before reconciling this order.',
+        });
+      }
+
+      const url = (env('SUPABASE_URL') || env('VITE_SUPABASE_URL') || '').replace(/\/$/, '');
+      const key = env('SUPABASE_SERVICE_ROLE_KEY');
+      if (!url || !key) return res.status(503).json({ ok: false, code: 'SERVICE_UNAVAILABLE', message: 'Protected refund reconciliation is unavailable.' });
+      const headers = { apikey: key, Authorization: `Bearer ${key}` };
+      let rows: Record<string, unknown>[] | null = null;
+      try {
+        const response = await fetch(`${url}/rest/v1/store_orders?id=eq.${orderId}&select=id,status,gateway,refund_reference`, { headers });
+        if (response.ok) {
+          const body = await response.json().catch(() => null);
+          rows = Array.isArray(body) ? body as Record<string, unknown>[] : null;
+        }
+      } catch {
+        rows = null;
+      }
+      if (!rows) return res.status(503).json({ ok: false, code: 'REFUND_RECONCILIATION_UNAVAILABLE', message: 'The order could not be verified. No reconciliation was recorded.' });
+      const order = rows[0];
+      if (!order) return res.status(404).json({ ok: false, code: 'ORDER_NOT_FOUND', message: 'Store order was not found.' });
+      if (String(order.status || '') !== 'refund_review' || String(order.gateway || '').toLowerCase() !== 'razorpay') {
+        return res.status(409).json({ ok: false, code: 'ORDER_NOT_IN_REFUND_REVIEW', message: 'Only a Razorpay order held in Refund review can be reconciled.' });
+      }
+
+      const auditId = `com_${crypto.randomUUID().replace(/-/g, '')}`;
+      try {
+        const auditInsert = await fetch(`${url}/rest/v1/platform_commerce_audit`, {
+          method: 'POST',
+          headers: { ...headers, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+          body: JSON.stringify({
+            id: auditId,
+            actor_id: callerId,
+            actor_email: String(caller?.email || '').trim().toLowerCase(),
+            action: 'reconcile_refund',
+            entity_id: orderId,
+            reason,
+            payment_gateway: 'razorpay',
+            external_reference: externalReference,
+            outcome: 'started',
+            details: { providerOutcome, adminAttestedProviderCheck: true },
+          }),
+        });
+        if (!auditInsert.ok) {
+          return res.status(503).json({ ok: false, code: 'MIGRATION_MISSING', message: 'Refund reconciliation stopped because its audit record could not be created. Apply the commerce audit migration.' });
+        }
+      } catch {
+        return res.status(503).json({ ok: false, code: 'AUDIT_UNAVAILABLE', message: 'Refund reconciliation stopped because its audit record could not be created.' });
+      }
+
+      const reconciledStatus = providerOutcome === 'refunded' ? 'refunded' : 'paid';
+      const now = new Date().toISOString();
+      const auditOutcome = async (outcome: 'succeeded' | 'failed' | 'conflict', details: Record<string, unknown>) => {
+        try {
+          const response = await fetch(`${url}/rest/v1/platform_commerce_audit?id=eq.${auditId}`, {
+            method: 'PATCH',
+            headers: { ...headers, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+            body: JSON.stringify({ outcome, details, updated_at: new Date().toISOString() }),
+          });
+          return response.ok;
+        } catch {
+          return false;
+        }
+      };
+      let update: globalThis.Response;
+      try {
+        update = await fetch(`${url}/rest/v1/store_orders?id=eq.${orderId}&status=eq.refund_review`, {
+          method: 'PATCH',
+          headers: { ...headers, 'Content-Type': 'application/json', Prefer: 'return=representation' },
+          body: JSON.stringify({
+            status: reconciledStatus,
+            ...(reconciledStatus === 'refunded' ? { refund_reference: externalReference } : {}),
+            refunded_at: reconciledStatus === 'refunded' ? now : null,
+            updated_at: now,
+          }),
+        });
+      } catch {
+        const auditRecorded = await auditOutcome('conflict', { result: 'order_update_outcome_unknown', providerOutcome });
+        return res.status(409).json({ ok: false, code: 'REFUND_RECONCILIATION_PENDING', message: 'The reconciliation result could not be confirmed. Refresh the order before trying again.', auditRecorded });
+      }
+      if (!update.ok) {
+        const auditRecorded = await auditOutcome('failed', { failure: 'order_update_failed', providerOutcome });
+        return res.status(503).json({ ok: false, code: 'REFUND_RECONCILIATION_FAILED', message: 'The order status was not changed. Refresh before retrying.', auditRecorded });
+      }
+      const updatedRows = await update.json().catch(() => []);
+      if (!Array.isArray(updatedRows) || updatedRows.length === 0) {
+        const auditRecorded = await auditOutcome('conflict', { result: 'order_no_longer_in_review', providerOutcome });
+        return res.status(409).json({ ok: false, code: 'ORDER_NOT_IN_REFUND_REVIEW', message: 'This order was changed in another session. Refresh the finance feed.', auditRecorded });
+      }
+      const auditRecorded = await auditOutcome('succeeded', { reconciledStatus, providerOutcome, externalReference });
+      return res.json({ ok: true, orderId, status: reconciledStatus, auditRecorded });
     },
   );
 

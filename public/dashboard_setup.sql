@@ -9208,3 +9208,220 @@ ALTER TABLE public.questions
   );
 
 NOTIFY pgrst, 'reload schema';
+
+
+-- ============================================================================
+-- FILE: 20261010090000_platform_notifications.sql
+-- ============================================================================
+-- Platform-admin notifications: private, persistent role-targeted messages.
+-- Only server routes using the service-role key may read or write this table;
+-- recipients receive only notices addressed to their verified role.
+
+CREATE TABLE IF NOT EXISTS public.platform_notifications (
+  id text PRIMARY KEY DEFAULT gen_random_uuid()::text,
+  title text NOT NULL CHECK (char_length(btrim(title)) BETWEEN 1 AND 90),
+  body text NOT NULL CHECK (char_length(btrim(body)) BETWEEN 1 AND 360),
+  target_role text NOT NULL CHECK (target_role IN ('all', 'student', 'parent', 'teacher', 'institution_admin')),
+  click_url text NOT NULL DEFAULT '/' CHECK (click_url LIKE '/%' AND click_url NOT LIKE '//%'),
+  created_by text NOT NULL,
+  created_at timestamptz NOT NULL DEFAULT now(),
+  expires_at timestamptz NOT NULL DEFAULT (now() + interval '7 days')
+);
+
+ALTER TABLE public.platform_notifications ENABLE ROW LEVEL SECURITY;
+REVOKE ALL ON TABLE public.platform_notifications FROM anon, authenticated;
+GRANT ALL ON TABLE public.platform_notifications TO service_role;
+
+CREATE INDEX IF NOT EXISTS idx_platform_notifications_audience_created
+  ON public.platform_notifications (target_role, created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_platform_notifications_expiry
+  ON public.platform_notifications (expires_at);
+
+NOTIFY pgrst, 'reload schema';
+
+
+-- ============================================================================
+-- FILE: 20261010100000_platform_commerce_ops.sql
+-- ============================================================================
+-- Platform Admin Store & Payments: confirmed gateway failures + audited refunds.
+-- This feed contains only persisted store orders; it never manufactures rows.
+
+ALTER TABLE public.store_orders
+  ADD COLUMN IF NOT EXISTS payment_failure_reason text;
+
+ALTER TABLE public.store_payouts
+  ADD COLUMN IF NOT EXISTS settled_at timestamptz;
+ALTER TABLE public.store_payouts
+  ADD COLUMN IF NOT EXISTS settlement_reference text;
+
+ALTER TABLE public.store_orders
+  DROP CONSTRAINT IF EXISTS store_orders_failure_reason_status_check;
+ALTER TABLE public.store_orders
+  ADD CONSTRAINT store_orders_failure_reason_status_check
+  CHECK (
+    (status = 'failed' AND nullif(btrim(payment_failure_reason), '') IS NOT NULL)
+    OR (status <> 'failed' AND payment_failure_reason IS NULL)
+  ) NOT VALID;
+
+CREATE INDEX IF NOT EXISTS idx_store_orders_status_created
+  ON public.store_orders (status, created_at DESC);
+
+CREATE TABLE IF NOT EXISTS public.platform_commerce_audit (
+  id text PRIMARY KEY,
+  actor_id text NOT NULL,
+  actor_email text NOT NULL,
+  action text NOT NULL CHECK (action IN ('refund', 'resolve_support', 'settle_payout')),
+  entity_id text NOT NULL,
+  reason text NOT NULL CHECK (char_length(btrim(reason)) BETWEEN 3 AND 500),
+  payment_gateway text NOT NULL DEFAULT 'unknown',
+  external_reference text,
+  outcome text NOT NULL DEFAULT 'started'
+    CHECK (outcome IN ('started', 'succeeded', 'failed', 'conflict')),
+  details jsonb NOT NULL DEFAULT '{}'::jsonb,
+  created_at timestamptz NOT NULL DEFAULT now(),
+  updated_at timestamptz NOT NULL DEFAULT now()
+);
+
+ALTER TABLE public.platform_commerce_audit
+  DROP CONSTRAINT IF EXISTS platform_commerce_audit_action_check;
+ALTER TABLE public.platform_commerce_audit
+  ADD CONSTRAINT platform_commerce_audit_action_check
+  CHECK (action IN ('refund', 'resolve_support', 'settle_payout'));
+
+ALTER TABLE public.platform_commerce_audit ENABLE ROW LEVEL SECURITY;
+REVOKE ALL ON TABLE public.platform_commerce_audit FROM anon, authenticated;
+GRANT ALL ON TABLE public.platform_commerce_audit TO service_role;
+
+CREATE INDEX IF NOT EXISTS idx_platform_commerce_audit_created
+  ON public.platform_commerce_audit (created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_platform_commerce_audit_entity
+  ON public.platform_commerce_audit (entity_id, created_at DESC);
+
+NOTIFY pgrst, 'reload schema';
+
+
+-- ============================================================================
+-- FILE: 20261010110000_platform_review_moderation.sql
+-- ============================================================================
+-- Platform Admin public institute-review moderation.
+-- This is a moderation queue over real public reviews, not a user-report inbox.
+
+ALTER TABLE public.institution_reviews
+  ADD COLUMN IF NOT EXISTS moderation_status text NOT NULL DEFAULT 'visible';
+ALTER TABLE public.institution_reviews
+  ADD COLUMN IF NOT EXISTS moderation_reason text;
+ALTER TABLE public.institution_reviews
+  ADD COLUMN IF NOT EXISTS moderated_at timestamptz;
+ALTER TABLE public.institution_reviews
+  ADD COLUMN IF NOT EXISTS moderated_by text;
+
+ALTER TABLE public.institution_reviews
+  DROP CONSTRAINT IF EXISTS institution_reviews_moderation_status_check;
+ALTER TABLE public.institution_reviews
+  ADD CONSTRAINT institution_reviews_moderation_status_check
+  CHECK (moderation_status IN ('visible', 'hidden'));
+
+CREATE INDEX IF NOT EXISTS idx_institution_reviews_moderation_created
+  ON public.institution_reviews (moderation_status, created_at DESC);
+
+-- Actions are written only through the server's protected service-role route.
+-- The audit captures who decided, why, the state transition, and the outcome.
+CREATE TABLE IF NOT EXISTS public.platform_safety_audit (
+  id text PRIMARY KEY,
+  actor_id text NOT NULL,
+  actor_email text NOT NULL,
+  action text NOT NULL CHECK (action IN ('hide_review', 'restore_review')),
+  entity_id text NOT NULL,
+  reason text NOT NULL CHECK (char_length(btrim(reason)) BETWEEN 3 AND 500),
+  previous_status text NOT NULL CHECK (previous_status IN ('visible', 'hidden')),
+  new_status text NOT NULL CHECK (new_status IN ('visible', 'hidden')),
+  outcome text NOT NULL DEFAULT 'started'
+    CHECK (outcome IN ('started', 'succeeded', 'failed', 'conflict')),
+  details jsonb NOT NULL DEFAULT '{}'::jsonb,
+  created_at timestamptz NOT NULL DEFAULT now(),
+  updated_at timestamptz NOT NULL DEFAULT now()
+);
+
+ALTER TABLE public.platform_safety_audit ENABLE ROW LEVEL SECURITY;
+REVOKE ALL ON TABLE public.platform_safety_audit FROM anon, authenticated;
+GRANT ALL ON TABLE public.platform_safety_audit TO service_role;
+
+CREATE INDEX IF NOT EXISTS idx_platform_safety_audit_created
+  ON public.platform_safety_audit (created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_platform_safety_audit_entity
+  ON public.platform_safety_audit (entity_id, created_at DESC);
+
+NOTIFY pgrst, 'reload schema';
+
+
+-- ============================================================================
+-- FILE: 20261010120000_platform_notification_retraction.sql
+-- ============================================================================
+-- Platform Admin can retract an active notice without deleting its history.
+-- Retraction is auditable on the original row and stops future recipient reads.
+
+ALTER TABLE public.platform_notifications
+  ADD COLUMN IF NOT EXISTS retracted_at timestamptz;
+ALTER TABLE public.platform_notifications
+  ADD COLUMN IF NOT EXISTS retracted_by text;
+ALTER TABLE public.platform_notifications
+  ADD COLUMN IF NOT EXISTS retracted_by_email text;
+ALTER TABLE public.platform_notifications
+  ADD COLUMN IF NOT EXISTS retraction_reason text;
+
+ALTER TABLE public.platform_notifications
+  DROP CONSTRAINT IF EXISTS platform_notifications_retraction_complete_check;
+ALTER TABLE public.platform_notifications
+  ADD CONSTRAINT platform_notifications_retraction_complete_check
+  CHECK (
+    (retracted_at IS NULL AND retracted_by IS NULL AND retracted_by_email IS NULL AND retraction_reason IS NULL)
+    OR (
+      retracted_at IS NOT NULL
+      AND nullif(btrim(retracted_by), '') IS NOT NULL
+      AND nullif(btrim(retracted_by_email), '') IS NOT NULL
+      AND retraction_reason IS NOT NULL
+      AND char_length(btrim(retraction_reason)) BETWEEN 3 AND 500
+    )
+  );
+
+CREATE INDEX IF NOT EXISTS idx_platform_notifications_active_expiry
+  ON public.platform_notifications (target_role, expires_at)
+  WHERE retracted_at IS NULL;
+
+NOTIFY pgrst, 'reload schema';
+
+-- ============================================================================
+-- FILE: 20261010130000_platform_admin_audit_enrichment.sql
+-- ============================================================================
+-- Preserve publisher identity on notice rows and index recent retractions for
+-- the protected Platform Admin audit feed. Existing notices keep their actor ID;
+-- only new publishes record the verified email address.
+
+ALTER TABLE public.platform_notifications
+  ADD COLUMN IF NOT EXISTS created_by_email text;
+
+CREATE INDEX IF NOT EXISTS idx_platform_notifications_retracted_at
+  ON public.platform_notifications (retracted_at DESC)
+  WHERE retracted_at IS NOT NULL;
+
+NOTIFY pgrst, 'reload schema';
+
+-- ============================================================================
+-- FILE: 20261010140000_platform_refund_reconciliation.sql
+-- ============================================================================
+-- Allow protected Platform Admin to record externally verified outcomes for
+-- ambiguous refunds. This migration does not issue payment-provider calls.
+
+ALTER TABLE public.store_orders
+  ADD COLUMN IF NOT EXISTS refund_reference text;
+
+COMMENT ON COLUMN public.store_orders.refund_reference IS
+  'Provider-issued refund identifier for an order; its presence alone does not mean the refund was processed.';
+
+ALTER TABLE public.platform_commerce_audit
+  DROP CONSTRAINT IF EXISTS platform_commerce_audit_action_check;
+ALTER TABLE public.platform_commerce_audit
+  ADD CONSTRAINT platform_commerce_audit_action_check
+  CHECK (action IN ('refund', 'resolve_support', 'settle_payout', 'reconcile_refund'));
+
+NOTIFY pgrst, 'reload schema';

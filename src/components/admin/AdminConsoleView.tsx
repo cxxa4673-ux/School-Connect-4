@@ -1,52 +1,172 @@
-/**
- * PLATFORM ADMIN CONSOLE — `?view=admin-console`.
- *
- * The deployment owner's control room. NOT a fifth user role: the account is
- * an ordinary one, and the platform-admin capability comes from the server
- * matching its email against PLATFORM_ADMIN_EMAIL(S). This view renders for
- * nobody else, and even if someone forged their way in, every endpoint here
- * re-verifies the capability server-side and answers 403.
- *
- * Tabs: 📥 Approvals (Go-Live review queue) · 📚 Question Bank · 🧪 Test
- * Composer · 📖 Notes Publisher · 🏷️ Badges & Featured · 📊 Analytics.
- * Deliberately honest — a missing env var, a missing migration or an empty
- * queue are three different screens, never collapsed into one fake
- * "all clear".
- *
- * IMPORTANT CLARIFICATION FOR "Maine koi data upload nahi kiya fir bhi data dikh raha hai":
- * - Approvals tab: Ye institutes NE KHUD submit kiya hai Go-Live ke liye, aapne upload nahi kiya.
- * - Question Bank / Test Composer / Notes: Bank me pehle se jo hai wo platform-wide hai
- *   (dusre admins, seed, ya purane uploads). Aapka personal upload count alag dikhaya gaya hai.
- * - Analytics: Ye poore platform ke aggregates hain (saare users ke attempts), isliye
- *   bina upload ke bhi dikhega.
+/*
+ * Platform owner's workspace. Existing tools remain the same components and
+ * keep their existing APIs/actions; this shell only groups them into a shorter,
+ * responsive admin navigation.
  */
 import React from 'react';
-import { ShieldCheck, RefreshCw, Check, X, MapPin, Phone, CalendarDays, Inbox, BookOpen, FlaskConical, BookMarked, Tags, BarChart3, Info, GraduationCap, UploadCloud } from 'lucide-react';
-import { useApp } from '../../context/AppContext';
-import { Button } from '../ui/Button';
+import {
+  Activity,
+  ArrowLeft,
+  ArrowRight,
+  ArrowUpRight,
+  BarChart3,
+  BellRing,
+  BookMarked,
+  BookOpen,
+  Building2,
+  CalendarDays,
+  Check,
+  ChevronRight,
+  CircleHelp,
+  ClipboardList,
+  CreditCard,
+  FileQuestion,
+  FlaskConical,
+  GraduationCap,
+  Inbox,
+  Info,
+  LayoutDashboard,
+  Link2,
+  LockKeyhole,
+  LogOut,
+  MapPin,
+  Megaphone,
+  Menu,
+  Phone,
+  RefreshCw,
+  ShieldAlert,
+  ShieldCheck,
+  UserRound,
+  Users,
+  UsersRound,
+  X,
+  type LucideIcon,
+} from 'lucide-react';
+import { ROLE_HOME, useApp } from '../../context/AppContext';
 import { fetchAdminListings, reviewAdminListing, type AdminListingRow } from '../../services/discoveryService';
-import { AdminQuestionBankPanel } from './AdminQuestionBankPanel';
-import { QuestionBankManager } from './QuestionBankManager';
-import { AdminTestComposerPanel } from './AdminTestComposerPanel';
-import { AdminNotesPublisherPanel } from './AdminNotesPublisherPanel';
-import { AdminBadgesPanel } from './AdminBadgesPanel';
 import { AdminAnalyticsPanel } from './AdminAnalyticsPanel';
-import { ExamClassManager } from './ExamClassManager';
-import { SyllabusStudio } from './SyllabusStudio';
+import { AdminBadgesPanel } from './AdminBadgesPanel';
+import { AdminCommercePanel } from './AdminCommercePanel';
+import { AdminUserDirectory } from './AdminUserDirectory';
+import { AdminReviewModerationPanel } from './AdminReviewModerationPanel';
+import { AdminAuditPanel } from './AdminAuditPanel';
+import { AdminModulePreview } from './AdminModulePreview';
+import { AdminNotesPublisherPanel } from './AdminNotesPublisherPanel';
+import { AdminNotificationsPanel } from './AdminNotificationsPanel';
+import { AdminOverviewPanel } from './AdminOverviewPanel';
+import { AdminQuestionBankPanel } from './AdminQuestionBankPanel';
+import { AdminSystemHealthPanel } from './AdminSystemHealthPanel';
+import { AdminTestComposerPanel } from './AdminTestComposerPanel';
 import { BulkContentUpload } from './BulkContentUpload';
+import { ExamClassManager } from './ExamClassManager';
+import { QuestionBankManager } from './QuestionBankManager';
+import { SyllabusStudio } from './SyllabusStudio';
+import { Button } from '../ui/Button';
 
-type TabId = 'approvals' | 'curriculum' | 'bank' | 'composer' | 'notes' | 'badges' | 'analytics';
+type AdminArea = 'overview' | 'people' | 'learning' | 'communications' | 'operations' | 'insights';
+type AdminModule =
+  | 'users' | 'institutes' | 'family' | 'approvals'
+  | 'curriculum' | 'questions' | 'tests' | 'library'
+  | 'notifications'
+  | 'commerce' | 'safety' | 'audit'
+  | 'analytics' | 'system';
+type PreviewModule = Extract<AdminModule, 'family'>;
+type Availability = 'connected' | 'preview' | 'server' | 'secure';
 
-const TABS: { id: TabId; label: string; icon: React.ReactNode }[] = [
-  { id: 'approvals', label: 'Approvals', icon: <Inbox className="w-3.5 h-3.5" /> },
-  { id: 'curriculum', label: 'Curriculum', icon: <GraduationCap className="w-3.5 h-3.5" /> },
-  { id: 'bank', label: 'Question Bank', icon: <BookOpen className="w-3.5 h-3.5" /> },
-  { id: 'composer', label: 'Test Composer', icon: <FlaskConical className="w-3.5 h-3.5" /> },
-  { id: 'notes', label: 'Notes Publisher', icon: <BookMarked className="w-3.5 h-3.5" /> },
-  { id: 'badges', label: 'Badges & Featured', icon: <Tags className="w-3.5 h-3.5" /> },
-  { id: 'analytics', label: 'Analytics', icon: <BarChart3 className="w-3.5 h-3.5" /> },
-];
+interface AreaMeta {
+  id: AdminArea;
+  label: string;
+  description: string;
+  icon: LucideIcon;
+  color: string;
+  active: string;
+  iconBox: string;
+  hero: string;
+}
 
+interface ModuleMeta {
+  id: AdminModule;
+  area: Exclude<AdminArea, 'overview'>;
+  label: string;
+  description: string;
+  icon: LucideIcon;
+  availability: Availability;
+  color: string;
+  tile: string;
+}
+
+const AREA_META: Record<AdminArea, AreaMeta> = {
+  overview: {
+    id: 'overview', label: 'Overview', description: 'Platform status, live activity, and the next admin actions.', icon: LayoutDashboard,
+    color: 'text-indigo-300', active: 'border-indigo-400/30 bg-indigo-400/10 text-indigo-100', iconBox: 'border-indigo-400/20 bg-indigo-500/10 text-indigo-300',
+    hero: 'from-indigo-500/15 via-slate-900 to-slate-950',
+  },
+  people: {
+    id: 'people', label: 'People', description: 'Account access, institute review, and family connections.', icon: UsersRound,
+    color: 'text-cyan-300', active: 'border-cyan-400/30 bg-cyan-400/10 text-cyan-100', iconBox: 'border-cyan-400/20 bg-cyan-500/10 text-cyan-300',
+    hero: 'from-cyan-500/15 via-slate-900 to-slate-950',
+  },
+  learning: {
+    id: 'learning', label: 'Learning', description: 'One place for curriculum, question banks, tests, and study notes.', icon: GraduationCap,
+    color: 'text-violet-300', active: 'border-violet-400/30 bg-violet-400/10 text-violet-100', iconBox: 'border-violet-400/20 bg-violet-500/10 text-violet-300',
+    hero: 'from-violet-500/15 via-slate-900 to-slate-950',
+  },
+  communications: {
+    id: 'communications', label: 'Communications', description: 'App-wide and role-targeted notices.', icon: BellRing,
+    color: 'text-amber-300', active: 'border-amber-400/30 bg-amber-400/10 text-amber-100', iconBox: 'border-amber-400/20 bg-amber-500/10 text-amber-300',
+    hero: 'from-amber-500/15 via-slate-900 to-slate-950',
+  },
+  operations: {
+    id: 'operations', label: 'Operations', description: 'Commerce, review safety, and access workflows.', icon: ShieldCheck,
+    color: 'text-rose-300', active: 'border-rose-400/30 bg-rose-400/10 text-rose-100', iconBox: 'border-rose-400/20 bg-rose-500/10 text-rose-300',
+    hero: 'from-rose-500/15 via-slate-900 to-slate-950',
+  },
+  insights: {
+    id: 'insights', label: 'Insights', description: 'Live platform analytics and read-only system diagnostics.', icon: BarChart3,
+    color: 'text-emerald-300', active: 'border-emerald-400/30 bg-emerald-400/10 text-emerald-100', iconBox: 'border-emerald-400/20 bg-emerald-500/10 text-emerald-300',
+    hero: 'from-emerald-500/15 via-slate-900 to-slate-950',
+  },
+};
+
+const AREA_ORDER: AdminArea[] = ['overview', 'people', 'learning', 'communications', 'operations', 'insights'];
+
+const MODULE_META: Record<AdminModule, ModuleMeta> = {
+  users: { id: 'users', area: 'people', label: 'Users & roles', description: 'Protected read-only ID and email lookup', icon: Users, availability: 'secure', color: 'text-cyan-300', tile: 'border-cyan-400/15 bg-cyan-400/[0.04]' },
+  institutes: { id: 'institutes', area: 'people', label: 'Institutes', description: 'Badges and directory featuring', icon: Building2, availability: 'connected', color: 'text-sky-300', tile: 'border-sky-400/15 bg-sky-400/[0.04]' },
+  family: { id: 'family', area: 'people', label: 'Family & links', description: 'Consent and affiliation oversight', icon: Link2, availability: 'preview', color: 'text-emerald-300', tile: 'border-emerald-400/15 bg-emerald-400/[0.04]' },
+  approvals: { id: 'approvals', area: 'people', label: 'Listing approvals', description: 'Review institute go-live requests', icon: Inbox, availability: 'connected', color: 'text-amber-300', tile: 'border-amber-400/15 bg-amber-400/[0.04]' },
+  curriculum: { id: 'curriculum', area: 'learning', label: 'Curriculum', description: 'Exams, classes, syllabus, bulk upload', icon: GraduationCap, availability: 'connected', color: 'text-violet-300', tile: 'border-violet-400/15 bg-violet-400/[0.04]' },
+  questions: { id: 'questions', area: 'learning', label: 'Question bank', description: 'Install, search, edit, and withdraw', icon: FileQuestion, availability: 'connected', color: 'text-blue-300', tile: 'border-blue-400/15 bg-blue-400/[0.04]' },
+  tests: { id: 'tests', area: 'learning', label: 'Test studio', description: 'Compose official practice papers', icon: FlaskConical, availability: 'connected', color: 'text-fuchsia-300', tile: 'border-fuchsia-400/15 bg-fuchsia-400/[0.04]' },
+  library: { id: 'library', area: 'learning', label: 'Study library', description: 'Publish verified notes and resources', icon: BookMarked, availability: 'connected', color: 'text-teal-300', tile: 'border-teal-400/15 bg-teal-400/[0.04]' },
+  notifications: { id: 'notifications', area: 'communications', label: 'Notices & notifications', description: 'Send to everyone or one role; review history and retract active notices', icon: BellRing, availability: 'server', color: 'text-amber-300', tile: 'border-amber-400/20 bg-amber-400/[0.06]' },
+  commerce: { id: 'commerce', area: 'operations', label: 'Store & payments', description: 'Orders, failures, refunds, support, and payouts', icon: CreditCard, availability: 'secure', color: 'text-emerald-300', tile: 'border-emerald-400/15 bg-emerald-400/[0.04]' },
+  safety: { id: 'safety', area: 'operations', label: 'Review moderation', description: 'Moderate public institute reviews; report intake is not connected', icon: ShieldAlert, availability: 'secure', color: 'text-rose-300', tile: 'border-rose-400/15 bg-rose-400/[0.04]' },
+  audit: { id: 'audit', area: 'operations', label: 'Action audit', description: 'Commerce, review, and notice events', icon: LockKeyhole, availability: 'secure', color: 'text-slate-300', tile: 'border-slate-600/60 bg-slate-800/30' },
+  analytics: { id: 'analytics', area: 'insights', label: 'Platform analytics', description: 'Activity, content coverage, and exam demand', icon: BarChart3, availability: 'connected', color: 'text-emerald-300', tile: 'border-emerald-400/15 bg-emerald-400/[0.04]' },
+  system: { id: 'system', area: 'insights', label: 'System health', description: 'API, AI chain, and queue signals', icon: Activity, availability: 'connected', color: 'text-blue-300', tile: 'border-blue-400/15 bg-blue-400/[0.04]' },
+};
+
+const AREA_MODULES: Record<Exclude<AdminArea, 'overview'>, AdminModule[]> = {
+  people: ['users', 'institutes', 'family', 'approvals'],
+  learning: ['curriculum', 'questions', 'tests', 'library'],
+  communications: ['notifications'],
+  operations: ['commerce', 'safety', 'audit'],
+  insights: ['analytics', 'system'],
+};
+
+const PREVIEW_KIND: Partial<Record<AdminModule, PreviewModule>> = {
+  family: 'family',
+};
+
+const ROLE_META: Record<string, { label: string; home: string; icon: LucideIcon }> = {
+  student: { label: 'Student', home: 'Dashboard', icon: GraduationCap },
+  parent: { label: 'Parent', home: 'Parent home', icon: UsersRound },
+  teacher: { label: 'Teacher', home: 'Faculty desk', icon: UserRound },
+  institution_admin: { label: 'Institution Admin', home: 'Institute portal', icon: Building2 },
+};
+
+/* 📥 Existing institute-listing review workflow. Its API calls and actions are kept intact. */
 /** 📥 Approvals — institute listing review queue (Go-Live gate). */
 const AdminApprovalsPanel: React.FC = () => {
   const { currentUser } = useApp();
@@ -115,20 +235,20 @@ const AdminApprovalsPanel: React.FC = () => {
             <span className="text-[10px] font-mono text-slate-500">{row.schoolConnectId}</span>
           </p>
           <p className="text-xs text-slate-400 mt-0.5 flex items-center gap-1.5 flex-wrap">
-            <MapPin className="w-3 h-3" /> {row.city}
+            <MapPin className="w-3.5 h-3.5" /> {row.city}
             {row.district ? `, ${row.district}` : ''} {row.state ? `· ${row.state}` : ''}
             {row.fullAddress ? ` · ${row.fullAddress}` : ''}
           </p>
           {row.contactPhone && (
             <p className="text-xs text-slate-400 mt-0.5 flex items-center gap-1.5">
-              <Phone className="w-3 h-3" /> {row.contactPhone}
+              <Phone className="w-3.5 h-3.5" /> {row.contactPhone}
             </p>
           )}
           <p className="text-xs text-slate-500 mt-0.5">
             {row.batches.length} batch(es) · {row.totalStudents || row.batches.reduce((a, b) => a + (b.studentCount || 0), 0)} students
             {row.listingSubmittedAt && (
               <span className="inline-flex items-center gap-1 ml-2">
-                <CalendarDays className="w-3 h-3" /> submitted {new Date(row.listingSubmittedAt).toLocaleDateString('en-IN')}
+                <CalendarDays className="w-3.5 h-3.5" /> submitted {new Date(row.listingSubmittedAt).toLocaleDateString('en-IN')}
               </span>
             )}
           </p>
@@ -276,97 +396,305 @@ const AdminApprovalsPanel: React.FC = () => {
 };
 
 export const AdminConsoleView: React.FC = () => {
-  const { platformAdmin } = useApp();
-  const [tab, setTab] = React.useState<TabId>('approvals');
-  const [showWhy, setShowWhy] = React.useState(false);
+  const { platformAdmin, platformAdminPreview, currentUser, setCurrentView, logoutAccount } = useApp();
+  const [area, setArea] = React.useState<AdminArea>('overview');
+  const [module, setModule] = React.useState<AdminModule | null>(null);
+  const [mobileNavOpen, setMobileNavOpen] = React.useState(false);
 
-  if (!platformAdmin) {
+  if (!platformAdmin && !platformAdminPreview) {
     return (
-      <div className="max-w-lg mx-auto text-center py-12">
-        <ShieldCheck className="w-10 h-10 text-slate-600 mx-auto mb-3" />
-        <h2 className="font-bold text-slate-200">Ye console sirf platform admin ke liye hai</h2>
-        <p className="text-sm text-slate-400 mt-1">
-          Is account ke paas platform-admin ki permission nahi hai. Aapka idhar kaam nahi banta.
-        </p>
+      <div className="flex h-full min-h-0 items-center justify-center bg-slate-950 p-6">
+        <div className="max-w-md rounded-3xl border border-slate-800 bg-slate-900 p-8 text-center">
+          <ShieldCheck className="mx-auto h-10 w-10 text-slate-500" />
+          <h2 className="mt-4 text-lg font-bold text-slate-100">Platform admin access required</h2>
+          <p className="mt-2 text-sm leading-6 text-slate-400">Is account ke paas platform-admin permission nahi hai. Har sensitive action server par dobara verify hota hai.</p>
+        </div>
       </div>
     );
   }
 
+  const navRole = ROLE_META[currentUser.role] || ROLE_META.student;
+  const RoleIcon = navRole.icon;
+  const homeView = ROLE_HOME[currentUser.role];
+  const userInitials = (currentUser.name || currentUser.email || 'SC').trim().split(/\s+/).slice(0, 2).map((part) => part[0]?.toUpperCase()).join('') || 'SC';
+  const title = module ? MODULE_META[module].label : AREA_META[area].label;
+  const subtitle = module ? MODULE_META[module].description : AREA_META[area].description;
+
+  const goTo = (destination: string) => {
+    if (destination in AREA_META) {
+      setArea(destination as AdminArea);
+      setModule(null);
+    } else if (destination in MODULE_META) {
+      const next = destination as AdminModule;
+      setArea(MODULE_META[next].area);
+      setModule(next);
+    }
+    setMobileNavOpen(false);
+  };
+
+  const leaveAdmin = () => setCurrentView(homeView);
+  const signOut = () => { void logoutAccount(); };
+
+  const renderModule = (selected: AdminModule) => {
+    if (selected === 'approvals') return <AdminApprovalsPanel />;
+    if (selected === 'institutes') return <AdminBadgesPanel />;
+    if (selected === 'curriculum') return <div className="space-y-6"><ExamClassManager /><section className="border-t border-slate-800 pt-6"><SyllabusStudio /></section><section className="border-t border-slate-800 pt-6"><BulkContentUpload /></section></div>;
+    if (selected === 'questions') return <div className="space-y-5"><QuestionBankManager /><AdminQuestionBankPanel /></div>;
+    if (selected === 'tests') return <AdminTestComposerPanel />;
+    if (selected === 'library') return <AdminNotesPublisherPanel />;
+    if (selected === 'users') return <AdminUserDirectory />;
+    if (selected === 'notifications') return <AdminNotificationsPanel />;
+    if (selected === 'commerce') return <AdminCommercePanel />;
+    if (selected === 'safety') return <AdminReviewModerationPanel />;
+    if (selected === 'audit') return <AdminAuditPanel />;
+    if (selected === 'analytics') return <AdminAnalyticsPanel />;
+    if (selected === 'system') return <AdminSystemHealthPanel />;
+    const previewKind = PREVIEW_KIND[selected];
+    return previewKind ? <AdminModulePreview kind={previewKind} onNavigate={goTo} /> : null;
+  };
+
+  const renderHub = () => {
+    if (area === 'overview') return <AdminOverviewPanel onNavigate={goTo} />;
+    if (area === 'people') return <PeopleHub onNavigate={goTo} />;
+    if (area === 'learning') return <LearningHub onNavigate={goTo} />;
+    if (area === 'communications') return <CommunicationsHub onNavigate={goTo} />;
+    if (area === 'operations') return <OperationsHub onNavigate={goTo} />;
+    return <InsightsHub onNavigate={goTo} />;
+  };
+
+  const SidebarNavigation = () => (
+    <nav className="custom-scrollbar min-h-0 flex-1 space-y-1 overflow-y-auto px-3 py-4" aria-label="Admin sections">
+      <p className="mb-2 px-3 text-[10px] font-bold uppercase tracking-[0.16em] text-slate-600">Workspace</p>
+      {AREA_ORDER.map((id) => <AreaNavButton key={id} area={AREA_META[id]} active={area === id} onClick={() => goTo(id)} />)}
+      <p className="px-3 pt-4 text-[10px] font-bold uppercase tracking-[0.16em] text-slate-600">Role tools stay unchanged</p>
+      <p className="px-3 pt-1 text-[10px] leading-4 text-slate-600">Existing panels open with their same workflows and safeguards.</p>
+    </nav>
+  );
+
   return (
-    <div className="max-w-5xl mx-auto w-full">
-      <div className="flex items-center justify-between flex-wrap gap-2">
-        <div>
-          <h1 className="text-xl font-extrabold text-slate-100 inline-flex items-center gap-2">
-            <ShieldCheck className="w-5 h-5 text-emerald-400" /> Platform Admin Console
-          </h1>
-          <p className="text-xs text-slate-400 mt-0.5">Content publish, approvals, badges aur platform analytics — sab ek jagah.</p>
-        </div>
-      </div>
+    <div className="relative flex h-full min-h-0 w-full overflow-hidden bg-slate-950 text-slate-100" data-testid="platform-admin-workspace">
+      {mobileNavOpen && <div aria-hidden="true" className="fixed inset-0 z-40 bg-black/70 backdrop-blur-sm lg:hidden" onClick={() => setMobileNavOpen(false)} />}
 
-      {/* "Bina upload ke data kyun?" — ONE line with a toggle, not a wall.
-          This used to be a four-paragraph gradient card pinned above the tab
-          bar on EVERY tab, so ~140px of the screen explained the console
-          before the console appeared. Its Question Bank paragraph also
-          repeated, word for word, the "ye kyun?" explainer that now lives
-          inside the Question Bank panel itself. Each tab explains itself;
-          this keeps only the part that spans tabs, and only on request. */}
-      <div className="my-3">
-        <Button variant="ghost" onClick={() => setShowWhy((v) => !v)} className="px-0">
-          <Info className="w-3.5 h-3.5 text-indigo-400" />
-          Bina upload kiye bhi data kyun dikh raha hai?
-          <span className="text-indigo-300 underline underline-offset-2">{showWhy ? 'band karein' : 'samjhein'}</span>
-        </Button>
-        {showWhy && (
-          <div className="mt-2 rounded-xl bg-slate-900/80 border border-slate-800 p-3 text-[11px] text-slate-400 leading-relaxed space-y-1">
-            <p><b className="text-slate-200">Approvals:</b> Institutes ne khud Go-Live request bheji hai — aapka upload nahi.</p>
-            <p><b className="text-slate-200">Bank / Tests / Notes:</b> Data platform-wide hai — sabhi admins ke uploads. Har panel me apna total aur "aapke" count alag dikhta hai.</p>
-            <p><b className="text-slate-200">Analytics:</b> Ye users ki activity ke aggregates hain, uploads ke nahi.</p>
+      <aside
+        className={`${mobileNavOpen ? 'fixed inset-y-0 left-0 z-50 flex w-[min(86vw,19rem)] shadow-2xl shadow-black/50' : 'hidden lg:flex'} shrink-0 flex-col border-r border-slate-800/80 bg-slate-950/95 lg:relative lg:w-[17rem]`}
+        aria-label="Platform administration"
+      >
+        <div className="flex h-[76px] shrink-0 items-center gap-3 border-b border-slate-800/80 px-5">
+          <div className="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-blue-500 to-violet-600 text-sm font-black text-white shadow-lg shadow-blue-950/40">SC</div>
+          <div className="min-w-0 flex-1">
+            <p className="truncate text-sm font-bold text-slate-100">School-Connect</p>
+            <p className="mt-0.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-indigo-300">Platform admin</p>
           </div>
-        )}
-      </div>
+          <Button variant="ghost" onClick={() => setMobileNavOpen(false)} className="lg:hidden" aria-label="Close admin menu"><X className="h-4 w-4" /></Button>
+        </div>
 
-      {/* Tab bar */}
-      <div className="flex gap-1.5 flex-wrap my-4 p-1 rounded-2xl bg-slate-900/80 border border-slate-800">
-        {TABS.map((t) => (
-          <Button variant="ghost"
-            key={t.id}
-            onClick={() => setTab(t.id)}
-            className={`px-3 py-1.5 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 transition ${
-              tab === t.id ? 'bg-gradient-to-r from-indigo-500 to-purple-500 text-white shadow' : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800'
-            }`} stateful>
-            {t.icon} {t.label}
+        <SidebarNavigation />
+
+        <div className="shrink-0 space-y-2 border-t border-slate-800/80 p-3">
+          <div className="flex items-center gap-3 rounded-xl border border-slate-800 bg-slate-900/70 p-3">
+            <div className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-gradient-to-br from-indigo-500 to-violet-600 text-xs font-bold text-white">{userInitials}</div>
+            <div className="min-w-0 flex-1">
+              <p className="truncate text-xs font-semibold text-slate-200">{currentUser.name || 'Platform owner'}</p>
+              <p className="truncate text-[10px] text-slate-500">{platformAdminPreview && !platformAdmin ? 'Admin UI preview' : 'Platform Admin'} · {navRole.label}</p>
+            </div>
+          </div>
+          <Button variant="secondary" size="sm" fullWidth align="left" onClick={leaveAdmin} className="h-auto min-h-11 justify-start border border-indigo-400/15 bg-indigo-400/[0.06] text-indigo-100 hover:bg-indigo-400/10" aria-label={`Return to ${navRole.label} account`}>
+            <RoleIcon className="h-4 w-4 shrink-0 text-indigo-300" />
+            <span className="min-w-0 flex-1 text-left"><span className="block text-xs font-semibold">Back to {navRole.label} space</span><span className="block text-[10px] font-normal text-slate-500">{navRole.home}</span></span>
+            <ArrowLeft className="h-3.5 w-3.5 text-slate-500" />
           </Button>
-        ))}
-      </div>
+          <div className="flex items-center justify-between gap-2">
+            <p className="px-1 text-[9px] leading-4 text-slate-600">{platformAdminPreview && !platformAdmin ? 'Local preview · protected APIs remain restricted' : 'Server-verified admin access'}</p>
+            <Button variant="ghost" size="sm" onClick={signOut} className="shrink-0 text-rose-300" aria-label="Sign out"><LogOut className="h-3.5 w-3.5" />Sign out</Button>
+          </div>
+        </div>
+      </aside>
 
-      {tab === 'approvals' && <AdminApprovalsPanel />}
-      {tab === 'curriculum' && (
-        <div className="space-y-8">
-          <ExamClassManager />
-          {/* The curriculum itself: chapters + micro-topics for ANY class and
-              ANY exam. Before this, the only studio lived inside a role-gated
-              tracker, so the platform owner had no way to publish a syllabus. */}
-          <div className="pt-6 border-t border-slate-800">
-            <SyllabusStudio />
+      <div className="flex min-w-0 flex-1 flex-col overflow-hidden">
+        <header className="z-20 shrink-0 border-b border-slate-800/80 bg-slate-950/90 backdrop-blur-xl">
+          <div className="flex min-h-[72px] items-center justify-between gap-3 px-4 py-3 sm:px-6 xl:px-8">
+            <div className="flex min-w-0 items-center gap-3">
+              <Button variant="ghost" size="sm" onClick={() => setMobileNavOpen(true)} className="grid h-9 w-9 shrink-0 place-items-center p-0 lg:hidden" aria-label="Open admin menu"><Menu className="h-5 w-5" /></Button>
+              <div className={`grid h-9 w-9 shrink-0 place-items-center rounded-xl border ${module ? `border-slate-700 bg-slate-900 ${MODULE_META[module].color}` : AREA_META[area].iconBox}`}>
+                {React.createElement(module ? MODULE_META[module].icon : AREA_META[area].icon, { className: 'h-4 w-4' })}
+              </div>
+              <div className="min-w-0">
+                <p className="flex items-center gap-1.5 truncate text-[10px] font-semibold uppercase tracking-[0.15em] text-slate-500">
+                  {module ? AREA_META[area].label : 'Platform workspace'}<ChevronRight className="h-3.5 w-3.5 shrink-0" />Platform admin
+                </p>
+                <h1 className="truncate text-lg font-bold text-slate-100 sm:text-xl">{title}</h1>
+              </div>
+            </div>
+            <div className="flex shrink-0 items-center gap-2">
+              <span className={`hidden items-center gap-2 rounded-full border px-3 py-2 text-[11px] font-semibold sm:inline-flex ${platformAdminPreview && !platformAdmin ? 'border-amber-300/20 bg-amber-300/[0.06] text-amber-100' : 'border-emerald-400/15 bg-emerald-400/5 text-emerald-200'}`}>
+                <span className={`h-1.5 w-1.5 rounded-full ${platformAdminPreview && !platformAdmin ? 'bg-amber-300' : 'bg-emerald-400'}`} />{platformAdminPreview && !platformAdmin ? 'Preview mode' : 'Owner access'}
+              </span>
+              {module ? (
+                <Button variant="secondary" size="sm" onClick={() => setModule(null)} className="hidden sm:inline-flex"><ArrowLeft className="h-3.5 w-3.5" />{AREA_META[area].label}</Button>
+              ) : (
+                <Button variant="ghost" size="sm" onClick={leaveAdmin} className="hidden sm:inline-flex"><RoleIcon className="h-3.5 w-3.5" />{navRole.label} space</Button>
+              )}
+            </div>
           </div>
-          <div className="pt-6 border-t border-slate-800">
-            <BulkContentUpload />
+        </header>
+
+        <main className="custom-scrollbar min-h-0 flex-1 overflow-y-auto px-4 py-5 sm:px-6 sm:py-6 xl:px-8" aria-label={`${title} admin section`}>
+          <div className="mx-auto max-w-[1500px]">
+            {platformAdminPreview && !platformAdmin && (
+              <div role="status" className="mb-5 flex gap-3 rounded-2xl border border-amber-300/20 bg-amber-300/[0.06] p-4 text-amber-100">
+                <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-amber-300" aria-hidden="true" />
+                <div>
+                  <p className="text-sm font-semibold">Preview-only access · local development</p>
+                  <p className="mt-1 max-w-4xl text-xs leading-5 text-amber-100/70">This local preview exposes the Admin shell only. Protected server data and actions still require a server-authorized Platform Admin account; no sample admin records or successful actions are being injected.</p>
+                </div>
+              </div>
+            )}
+            {module && (
+              <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+                <div className="flex items-start gap-3">
+                  <Button variant="ghost" size="sm" onClick={() => setModule(null)} className="mt-0.5 shrink-0 px-2 sm:hidden" aria-label={`Back to ${AREA_META[area].label}`}><ArrowLeft className="h-4 w-4" /></Button>
+                  <p className="max-w-3xl text-xs leading-5 text-slate-400">{subtitle}</p>
+                </div>
+                <AvailabilityBadge availability={MODULE_META[module].availability} />
+              </div>
+            )}
+            <div key={`${area}-${module || 'hub'}`} className="animate-fadeIn">{module ? renderModule(module) : renderHub()}</div>
           </div>
-        </div>
-      )}
-      {tab === 'bank' && (
-        <div className="space-y-6">
-          {/* Bundled question banks (JEE Main PYQ 2002–2025 from ExamGOAL, NEET
-              sets): one click installs them as platform content — the same
-              installer teachers see, but platform admins land here first. */}
-          <QuestionBankManager />
-          <AdminQuestionBankPanel />
-        </div>
-      )}
-      {tab === 'composer' && <AdminTestComposerPanel />}
-      {tab === 'notes' && <AdminNotesPublisherPanel />}
-      {tab === 'badges' && <AdminBadgesPanel />}
-      {tab === 'analytics' && <AdminAnalyticsPanel />}
+        </main>
+      </div>
     </div>
   );
 };
+
+const AreaNavButton: React.FC<{ area: AreaMeta; active: boolean; onClick: () => void }> = ({ area, active, onClick }) => {
+  const Icon = area.icon;
+  return (
+    <Button
+      variant="ghost"
+      stateful
+      fullWidth
+      align="left"
+      onClick={onClick}
+      aria-current={active ? 'page' : undefined}
+      className={`group flex w-full items-center gap-3 rounded-xl border px-3 py-2.5 text-left transition ${active ? area.active : 'border-transparent text-slate-400 hover:border-slate-800 hover:bg-slate-900/80 hover:text-slate-200'}`}
+    >
+      <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-xl border transition ${active ? 'border-white/10 bg-slate-950/25' : `border-transparent ${area.color} group-hover:bg-slate-800/80`}`}><Icon className="h-4 w-4" /></span>
+      <span className="min-w-0 flex-1">
+        <span className="block text-xs font-semibold">{area.label}</span>
+        <span className={`mt-0.5 block truncate text-[10px] ${active ? 'text-white/60' : 'text-slate-600'}`}>{area.description}</span>
+      </span>
+      {active && <span className="h-1.5 w-1.5 rounded-full bg-current" aria-hidden="true" />}
+    </Button>
+  );
+};
+
+const AvailabilityBadge: React.FC<{ availability: Availability }> = ({ availability }) => {
+  if (availability === 'connected') return <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/15 bg-emerald-400/5 px-2.5 py-1.5 text-[10px] font-medium text-emerald-200"><span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />Connected workflow</span>;
+  if (availability === 'server') return <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-400/15 bg-amber-400/5 px-2.5 py-1.5 text-[10px] font-medium text-amber-100"><BellRing className="h-3.5 w-3.5" />Protected server delivery</span>;
+  if (availability === 'secure') return <span className="inline-flex items-center gap-1.5 rounded-full border border-teal-400/20 bg-teal-400/[0.07] px-2.5 py-1.5 text-[10px] font-medium text-teal-100"><ShieldCheck className="h-3.5 w-3.5" />Protected workflow</span>;
+  return <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-700 bg-slate-900/70 px-2.5 py-1.5 text-[10px] font-medium text-slate-400"><CircleHelp className="h-3.5 w-3.5 text-amber-300" />Backend integration preview</span>;
+};
+
+const HubHero: React.FC<{ area: Exclude<AdminArea, 'overview'>; eyebrow: string; title: string; detail: string; accessory?: React.ReactNode }> = ({ area, eyebrow, title, detail, accessory }) => {
+  const meta = AREA_META[area];
+  const Icon = meta.icon;
+  return (
+    <section className={`relative isolate overflow-hidden rounded-3xl border border-slate-800 bg-gradient-to-br ${meta.hero} p-5 sm:p-7`}>
+      <div aria-hidden="true" className={`pointer-events-none absolute -right-16 -top-20 -z-10 h-64 w-64 rounded-full ${area === 'communications' ? 'bg-amber-400/10' : area === 'people' ? 'bg-cyan-400/10' : area === 'learning' ? 'bg-violet-400/10' : area === 'operations' ? 'bg-rose-400/10' : 'bg-emerald-400/10'} blur-3xl`} />
+      <div className="relative flex flex-wrap items-start justify-between gap-5">
+        <div className="max-w-2xl">
+          <p className={`inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.18em] ${meta.color}`}><Icon className="h-3.5 w-3.5" />{eyebrow}</p>
+          <h2 className="mt-3 text-2xl font-bold tracking-tight text-white sm:text-3xl">{title}</h2>
+          <p className="mt-2 max-w-xl text-sm leading-6 text-slate-300">{detail}</p>
+        </div>
+        {accessory}
+      </div>
+    </section>
+  );
+};
+
+const ModuleTile: React.FC<{ id: AdminModule; onNavigate: (id: string) => void; variant?: 'wide' | 'standard' | 'compact' }> = ({ id, onNavigate, variant = 'standard' }) => {
+  const meta = MODULE_META[id];
+  const Icon = meta.icon;
+  const availabilityLabel = meta.availability === 'connected' ? 'Live tool' : meta.availability === 'server' ? 'Server-backed' : meta.availability === 'secure' ? 'Protected workflow' : 'Needs integration';
+  const layout = variant === 'wide' ? 'sm:flex-row sm:items-center sm:gap-5' : 'flex-col';
+  return (
+    <Button
+      variant="ghost"
+      stateful
+      fullWidth
+      align="left"
+      wrap
+      onClick={() => onNavigate(id)}
+      className={`group relative flex h-full min-h-[148px] w-full ${layout} rounded-2xl border p-4 text-left transition duration-200 hover:-translate-y-0.5 hover:border-slate-600 hover:bg-slate-900/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-300 ${meta.tile}`}
+      aria-label={`Open ${meta.label}`}
+    >
+      <div className={`grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-slate-700/70 bg-slate-950/65 ${meta.color}`}><Icon className="h-5 w-5" /></div>
+      <div className="mt-4 min-w-0 flex-1 sm:mt-0">
+        <div className="flex items-center justify-between gap-3">
+          <h3 className="text-sm font-bold text-slate-100">{meta.label}</h3>
+          <ArrowUpRight className="h-4 w-4 shrink-0 text-slate-600 transition group-hover:text-slate-200" />
+        </div>
+        <p className="mt-1.5 text-xs leading-5 text-slate-400">{meta.description}</p>
+        <span className={`mt-3 inline-flex items-center gap-1.5 text-[9px] font-semibold uppercase tracking-wide ${meta.availability === 'connected' ? 'text-emerald-300' : meta.availability === 'server' ? 'text-amber-200' : meta.availability === 'secure' ? 'text-teal-200' : 'text-slate-500'}`}>
+          <span className={`h-1.5 w-1.5 rounded-full ${meta.availability === 'connected' ? 'bg-emerald-400' : meta.availability === 'server' ? 'bg-amber-300' : meta.availability === 'secure' ? 'bg-teal-300' : 'bg-slate-600'}`} />{availabilityLabel}
+        </span>
+      </div>
+    </Button>
+  );
+};
+
+const PeopleHub: React.FC<{ onNavigate: (id: string) => void }> = ({ onNavigate }) => (
+  <div className="space-y-5" data-testid="admin-hub-people">
+    <HubHero area="people" eyebrow="Identity & institutions" title="People, access, and institute trust" detail="Four focused workflows, grouped together so review, linking, and access work stay easy to find." accessory={<div className="hidden rounded-2xl border border-cyan-300/15 bg-cyan-300/[0.05] p-4 sm:block"><UsersRound className="h-8 w-8 text-cyan-200" /><p className="mt-3 text-[10px] font-semibold uppercase tracking-wide text-cyan-100">People workspace</p></div>} />
+    <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+      {AREA_MODULES.people.map((id) => <ModuleTile key={id} id={id} onNavigate={onNavigate} />)}
+    </div>
+  </div>
+);
+
+const LearningHub: React.FC<{ onNavigate: (id: string) => void }> = ({ onNavigate }) => (
+  <div className="space-y-5" data-testid="admin-hub-learning">
+    <HubHero area="learning" eyebrow="Academic operations" title="Build the learning journey" detail="Curriculum and authoring tools are collected here. Choose a tool to open its existing workflow; its controls are unchanged." accessory={<div className="hidden w-40 rounded-2xl border border-violet-300/15 bg-slate-950/55 p-3 sm:block"><div className="flex items-center gap-2"><BookOpen className="h-4 w-4 text-violet-300" /><span className="text-[10px] font-semibold text-slate-300">Content studio</span></div><div className="mt-4 space-y-2"><div className="h-1.5 w-full rounded-full bg-slate-800"><div className="h-full w-2/3 rounded-full bg-violet-400/70" /></div><div className="h-1.5 w-3.5/4 rounded-full bg-slate-800" /><div className="h-1.5 w-1/2 rounded-full bg-slate-800" /></div><p className="mt-3 text-[9px] text-slate-600">Tool selector · no extra metrics</p></div>} />
+    <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+      {AREA_MODULES.learning.map((id) => <ModuleTile key={id} id={id} onNavigate={onNavigate} />)}
+    </div>
+  </div>
+);
+
+const CommunicationsHub: React.FC<{ onNavigate: (id: string) => void }> = ({ onNavigate }) => (
+  <div className="space-y-5" data-testid="admin-hub-communications">
+    <HubHero area="communications" eyebrow="Audience messaging" title="Publish a notice, then manage its lifecycle" detail="One protected workflow sends updates to everyone or a specific role, shows their persisted history, and allows an active notice to be retracted with a reason." />
+    <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_auto]">
+      <ModuleTile id="notifications" onNavigate={onNavigate} variant="wide" />
+      <div className="max-w-sm rounded-2xl border border-slate-800 bg-slate-900/70 p-4">
+        <p className="text-xs font-semibold text-slate-200">Scope, kept honest</p>
+        <p className="mt-2 text-[11px] leading-5 text-slate-500">This publishes in-app notices, not edits to landing pages, FAQs, or legal copy. Those website files remain repository-managed; closed-app Web Push also needs VAPID subscriptions.</p>
+      </div>
+    </div>
+    <div className="flex flex-wrap items-start gap-3 rounded-2xl border border-amber-300/10 bg-amber-300/[0.035] p-4 text-xs leading-5 text-amber-100/70">
+      <BellRing className="mt-0.5 h-4 w-4 shrink-0 text-amber-300" />
+      <p>Notices are stored for the selected role and delivered to open app sessions. Retraction stops future inbox syncs; it cannot recall an alert already displayed on a user’s device.</p>
+    </div>
+  </div>
+);
+
+const OperationsHub: React.FC<{ onNavigate: (id: string) => void }> = ({ onNavigate }) => (
+  <div className="space-y-5" data-testid="admin-hub-operations">
+    <HubHero area="operations" eyebrow="Service desk" title="Operations, without the tab overload" detail="Store payments, public review safety, and the scoped action audit are grouped here. Buyer complaints stay inside Store & payments." accessory={<div className="hidden items-center gap-2 rounded-xl border border-rose-300/15 bg-rose-300/[0.05] px-3 py-2 sm:flex"><ShieldAlert className="h-4 w-4 text-rose-300" /><span className="text-[10px] font-semibold text-rose-100">Protected workflows</span></div>} />
+    <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+      {AREA_MODULES.operations.map((id) => <ModuleTile key={id} id={id} onNavigate={onNavigate} />)}
+    </div>
+  </div>
+);
+
+const InsightsHub: React.FC<{ onNavigate: (id: string) => void }> = ({ onNavigate }) => (
+  <div className="space-y-5" data-testid="admin-hub-insights">
+    <HubHero area="insights" eyebrow="Platform signals" title="Measure activity. Check service health." detail="Analytics uses real platform aggregates; system diagnostics show only what the health endpoint reports." />
+    <div className="grid gap-4 lg:grid-cols-2">
+      <ModuleTile id="analytics" onNavigate={onNavigate} variant="wide" />
+      <ModuleTile id="system" onNavigate={onNavigate} variant="wide" />
+    </div>
+    <p className="rounded-xl border border-slate-800 bg-slate-900/50 px-4 py-3 text-xs leading-5 text-slate-500">Diagnostics report configuration, connectivity, and read-only database or storage probes. They do not perform sign-ins, charges, email sends, or transfers.</p>
+  </div>
+);

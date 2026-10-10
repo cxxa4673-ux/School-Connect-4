@@ -14,6 +14,7 @@ export type OrderStatus =
   | 'pending' // gateway order ban gaya, payment ka intezaar
   | 'paid' // paisa mil gaya — student ko access milta hai
   | 'failed'
+  | 'refund_review' // gateway result unclear — access is paused until a verified reconciliation
   | 'refunded'
   | 'cancelled';
 
@@ -32,6 +33,8 @@ export interface StoreOrder {
   gateway: string;
   gatewayOrderId?: string;
   gatewayPaymentId?: string;
+  /** Server-written provider refund reference; its presence alone is not a processed status. */
+  refundReference?: string;
   /** Platform commission (PLATFORM_FEE_PCT) — seller earning isse kam hoti hai. */
   platformFeePaise: number;
   sellerEarningPaise: number;
@@ -45,6 +48,8 @@ export interface StoreOrder {
   supportResolution?: string;
   /** Refund kab process hua — sirf status 'refunded' hone par set. */
   refundedAt?: string;
+  /** Provider-confirmed failure text saved by the server, never client supplied. */
+  paymentFailureReason?: string;
 }
 
 /** Sirf wahi log rating de sakte hain jinhone book li hai (paid order). */

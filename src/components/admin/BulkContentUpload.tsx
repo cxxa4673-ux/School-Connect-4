@@ -379,13 +379,13 @@ export const BulkContentUpload: React.FC = () => {
         </h3>
         <div className="flex items-center gap-1 bg-slate-800/80 border border-slate-700 rounded-lg p-1">
           <Button variant="ghost" type="button" aria-pressed={tab === 'questions'} onClick={() => setTab('questions')} className={`px-2.5 py-1 rounded-md text-[11px] font-bold transition ${tab === 'questions' ? 'bg-cyan-600 text-white' : 'text-slate-400 hover:text-slate-200'}`} stateful>
-            <FileSpreadsheet className="w-3 h-3 inline mr-1" /> Questions
+            <FileSpreadsheet className="w-3.5 h-3.5 inline mr-1" /> Questions
           </Button>
           <Button variant="ghost" type="button" aria-pressed={tab === 'material'} onClick={() => setTab('material')} className={`px-2.5 py-1 rounded-md text-[11px] font-bold transition ${tab === 'material' ? 'bg-cyan-600 text-white' : 'text-slate-400 hover:text-slate-200'}`} stateful>
-            <BookOpen className="w-3 h-3 inline mr-1" /> Study material
+            <BookOpen className="w-3.5 h-3.5 inline mr-1" /> Study material
           </Button>
           <Button variant="ghost" type="button" aria-pressed={tab === 'syllabus'} onClick={() => setTab('syllabus')} className={`px-2.5 py-1 rounded-md text-[11px] font-bold transition ${tab === 'syllabus' ? 'bg-cyan-600 text-white' : 'text-slate-400 hover:text-slate-200'}`} stateful>
-            <Layers className="w-3 h-3 inline mr-1" /> Syllabus
+            <Layers className="w-3.5 h-3.5 inline mr-1" /> Syllabus
           </Button>
         </div>
       </div>

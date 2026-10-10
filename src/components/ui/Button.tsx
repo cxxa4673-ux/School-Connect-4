@@ -153,10 +153,18 @@ const layoutOnlyClassName = (className: string): string =>
  */
 const inferLegacyVariant = (variant: ButtonVariant, className: string): ButtonVariant => {
   if (variant !== 'ghost') return variant;
-  if (/bg-(?:emerald|green|teal)-/.test(className)) return 'success';
-  if (/bg-(?:rose|red)-/.test(className)) return 'danger';
-  if (/bg-(?:blue|cyan|sky|indigo|violet|purple|amber|yellow|orange)-/.test(className)) return 'primary';
-  if (/bg-slate-|border-slate-/.test(className)) return 'secondary';
+  // Only a control's resting fill should infer its role. Matching `hover:bg-*`
+  // made a slate secondary action such as Revoke/Reject turn into a solid blue
+  // or red button before the legacy styles were stripped. Responsive, focus,
+  // hover, active and disabled variants must not choose the base palette.
+  const baseClasses = className
+    .split(/\s+/)
+    .filter((token) => !/^(?:[a-z0-9_-]+:)+/i.test(token))
+    .join(' ');
+  if (/bg-(?:emerald|green|teal)-/.test(baseClasses)) return 'success';
+  if (/bg-(?:rose|red)-/.test(baseClasses)) return 'danger';
+  if (/bg-(?:blue|cyan|sky|indigo|violet|purple|amber|yellow|orange)-/.test(baseClasses)) return 'primary';
+  if (/bg-slate-|border-slate-/.test(baseClasses)) return 'secondary';
   return 'ghost';
 };
 

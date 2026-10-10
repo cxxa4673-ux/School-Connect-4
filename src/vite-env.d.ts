@@ -24,6 +24,8 @@ interface ImportMetaEnv {
   readonly VITE_SENTRY_DSN?: string;
   readonly VITE_ANALYTICS_KEY?: string;
   readonly VITE_ANALYTICS_PROVIDER?: string;
+  /** Local visual-only Admin console preview; never a server authorization. */
+  readonly VITE_PLATFORM_ADMIN_PREVIEW?: string;
   // NOTE: there is deliberately NO VITE_GEMINI_API_KEY here. The browser-side
   // Gemini fallback was removed because a VITE_ key ships inside the JS bundle
   // (see src/services/aiService.ts); declaring the name would invite setting it

@@ -70,7 +70,7 @@ export const AdminNeetPaperCatalog: React.FC<{
                 <p className="text-slate-400">{paper.candidateScope} · <code className="text-sky-200 select-all break-all">{paper.shiftOrSet}</code></p>
                 <p className="text-slate-500 font-mono">{paper.paperId}</p>
                 <a href={paper.paperSourceUrl} target="_blank" rel="noopener noreferrer" className="text-indigo-300 hover:underline inline-flex gap-1 items-center">
-                  Paper source ({paper.sourceKind}) <ExternalLink className="w-3 h-3" />
+                  Paper source ({paper.sourceKind}) <ExternalLink className="w-3.5 h-3.5" />
                 </a>
                 {paper.officialNoticeUrl && <>{' · '}<a href={paper.officialNoticeUrl} target="_blank" rel="noopener noreferrer" className="text-indigo-300 hover:underline">Official notice</a></>}
               </div>

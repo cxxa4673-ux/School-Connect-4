@@ -187,7 +187,7 @@ export const AdminNotesPublisherPanel: React.FC = () => {
               onClick={() => setSections((s) => [...s, { heading: '', body: '', points: '' }])}
               className="text-[11px] px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-indigo-300 font-bold inline-flex items-center gap-1"
             >
-              <Plus className="w-3 h-3" /> Section
+              <Plus className="w-3.5 h-3.5" /> Section
             </Button>
           </div>
           {sections.map((s, i) => (
@@ -221,7 +221,7 @@ export const AdminNotesPublisherPanel: React.FC = () => {
           ))}
         </div>
 
-        <Button variant="ghost" onClick={publish} disabled={busy} className="px-4 py-2 rounded-lg bg-gradient-to-r from-indigo-500 to-purple-500 hover:opacity-90 disabled:opacity-50 text-white text-xs font-bold inline-flex items-center gap-1.5">
+        <Button variant="primary" onClick={publish} loading={busy}>
           <BookOpen className="w-3.5 h-3.5" /> {busy ? 'Publish ho raha…' : 'Publish karein'}
         </Button>
       </div>

@@ -1,5 +1,11 @@
 import { registerInstitutionLinks } from './src/server/institutionLinks';
 import { registerPlatformContent } from './src/server/platformContent';
+import { registerPlatformNotifications } from './src/server/platformNotifications';
+import { registerPlatformCommerce } from './src/server/platformCommerce';
+import { registerPlatformAdminDirectory } from './src/server/platformAdminDirectory';
+import { registerPlatformSafety } from './src/server/platformSafety';
+import { registerPlatformAdminAudit } from './src/server/platformAdminAudit';
+import { registerPlatformAdminDiagnostics } from './src/server/platformAdminDiagnostics';
 import { registerSyllabusAuthoring } from './src/server/syllabusAuthoring';
 import { loadScorablePaper, storedQuestionIds, PaperError } from './src/server/preparationPaper';
 import { listQuestionBanks, getQuestionBank, loadQuestionBank, isSupabaseOnlyBank, allBankTestIds, bankAsClientPayload, installBank } from './src/server/questionBanks';
@@ -691,6 +697,8 @@ const bankInstallLimiter = makeLimiter('rl:bankinstall', 60 * 1000, 30, 'Too man
 // H4 — parent-link endpoints.
 const parentLinkLimiter = makeLimiter('rl:plink', 60 * 1000, 20, 'Too many link requests. Please wait a minute and retry.');
 const institutionLimiter = makeLimiter('rl:inst', 60 * 1000, 30, 'Too many institution updates. Please wait a minute and retry.');
+const notificationLimiter = makeLimiter('rl:platform-notification', 60 * 1000, 40, 'Too many notification requests. Please wait a minute and retry.');
+const platformDiagnosticsLimiter = makeLimiter('rl:platform-diagnostics', 60 * 1000, 12, 'Too many diagnostics checks. Please wait a minute and retry.');
 // Institute Discovery — public read-only directory (no session needed, so it
 // still gets its own budget instead of riding PUBLIC_BY_DESIGN).
 const directoryLimiter = makeLimiter('rl:dir', 60 * 1000, 60, 'Too many directory requests. Please wait a moment and retry.');
@@ -2088,6 +2096,20 @@ const ncertBookLimiter = makeLimiter(
   60,
   'Too many book requests. Please wait a minute and retry.',
 );
+const platformAdminEmails = (): string[] =>
+  [envValue('PLATFORM_ADMIN_EMAIL'), envValue('PLATFORM_ADMIN_EMAILS')]
+    .filter(Boolean)
+    .join(',')
+    .split(',')
+    .map((e) => e.trim().toLowerCase())
+    .filter(Boolean);
+
+const isPlatformAdminEmail = (email: unknown): boolean => {
+  const allowed = platformAdminEmails();
+  if (!allowed.length || typeof email !== 'string' || !email.trim()) return false;
+  return allowed.includes(email.trim().toLowerCase());
+};
+
 /**
  * Book Store payments — gateway-agnostic. Aaj manual/offline chal raha hai;
  * RAZORPAY_KEY_ID / RAZORPAY_KEY_SECRET env daalte hi wahi live ho jayega
@@ -2099,6 +2121,7 @@ app.use(
     requireAuth: requireAppAuth as unknown as (req: Request, res: Response, next: NextFunction) => void,
     limiter: storePayLimiter,
     env: envValue,
+    isPlatformAdminEmail,
   }),
 );
 
@@ -5994,19 +6017,12 @@ registerInstitutionLinks(app, requireAppAuth, institutionLimiter, getSupabaseRes
 //                Go-Live requests. Every admin route re-checks the email; the
 //                client-side flag is cosmetic only.
 // ---------------------------------------------------------------------------
-const platformAdminEmails = (): string[] =>
-  [envValue('PLATFORM_ADMIN_EMAIL'), envValue('PLATFORM_ADMIN_EMAILS')]
-    .filter(Boolean)
-    .join(',')
-    .split(',')
-    .map((e) => e.trim().toLowerCase())
-    .filter(Boolean);
-
-const isPlatformAdminEmail = (email: unknown): boolean => {
-  const allowed = platformAdminEmails();
-  if (!allowed.length || typeof email !== 'string' || !email.trim()) return false;
-  return allowed.includes(email.trim().toLowerCase());
-};
+registerPlatformNotifications(app, requireAppAuth, notificationLimiter, getSupabaseRest, isPlatformAdminEmail);
+registerPlatformCommerce(app, requireAppAuth, storePayLimiter, getSupabaseRest, isPlatformAdminEmail);
+registerPlatformAdminDirectory(app, requireAppAuth, notificationLimiter, getSupabaseRest, isPlatformAdminEmail);
+registerPlatformSafety(app, requireAppAuth, notificationLimiter, getSupabaseRest, isPlatformAdminEmail);
+registerPlatformAdminAudit(app, requireAppAuth, notificationLimiter, getSupabaseRest, isPlatformAdminEmail);
+registerPlatformAdminDiagnostics(app, requireAppAuth, platformDiagnosticsLimiter, getSupabaseRest, isPlatformAdminEmail, envValue);
 
 // Platform content: official question bank / tests / notes + analytics
 // (ExamGoal-model — the PLATFORM itself authors content for every student,
@@ -6196,12 +6212,13 @@ app.get('/api/institutions/public/detail', directoryLimiter, async (req: Request
       .from('institution_reviews')
       .select('id,institution_id,author_id,author_name,author_role,author_class,rating,review_text,created_at')
       .eq('institution_id', id)
+      .eq('moderation_status', 'visible')
       .order('created_at', { ascending: false })
       .limit(100),
   ]);
   if (error || reviewError) {
     if (/does not exist/i.test(String(error?.message || reviewError?.message))) {
-      return res.status(503).json({ ok: false, code: 'MIGRATION_MISSING', error: 'Migration 032 is not applied yet.' });
+      return res.status(503).json({ ok: false, code: 'MIGRATION_MISSING', error: 'Institute discovery and review moderation migrations are not applied yet.' });
     }
     return res.status(500).json({ ok: false, code: 'DB_ERROR', error: 'Could not load the profile.' });
   }

@@ -68,6 +68,7 @@ import {
 import { trackViewAllowed } from '../lib/trackRules';
 import { sendAIChatMessage, getWeaknessAnalysis } from '../services/aiService';
 import { validateLinkedId } from '../lib/validate';
+import { canUsePlatformAdminPreview } from '../lib/platformAdminAccess';
 import {
   isDemoUser,
   isDemoRecord,
@@ -288,6 +289,8 @@ interface AppContextType {
    * true after the status endpoint says so.
    */
   platformAdmin: boolean;
+  /** Local-only visual preview switch; never authorizes a server action. */
+  platformAdminPreview: boolean;
   /**
    * True while a signed-in shell has no Supabase session behind it, i.e. the
    * repair attempts have not succeeded yet. The UI says so honestly instead of
@@ -948,14 +951,30 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [isSessionDegraded, setIsSessionDegraded] = useState(false);
 
   /**
-   * Institute Discovery: does THIS account hold the platform-admin capability?
-   * Asked once per signed-in identity from GET /api/platform-admin/status — the
-   * server compares the session email against PLATFORM_ADMIN_EMAIL(S). The
-   * flag only ever drives UI visibility (the sidebar entry, the console view);
-   * every admin endpoint re-verifies server-side, so a stale or missed fetch
-   * can never grant anything.
+   * The server's admin verdict is tagged with the exact signed-in identity that
+   * was checked. If accounts switch, the previous account's UI capability is
+   * not reused while the next status request is pending.
    */
-  const [platformAdmin, setPlatformAdmin] = useState(false);
+  const platformAdminIdentity = `${currentUser?.id || ''}:${(currentUser?.email || '').trim().toLowerCase()}`;
+  const [platformAdminStatus, setPlatformAdminStatus] = useState<{ identity: string; isAdmin: boolean }>({
+    identity: '',
+    isAdmin: false,
+  });
+  const platformAdmin = Boolean(
+    isAuthenticated &&
+    platformAdminStatus.identity === platformAdminIdentity &&
+    platformAdminStatus.isAdmin
+  );
+
+  // Explicit local-only demo mode lets signed-in preview visitors inspect the
+  // Admin shell. Production builds cannot enable it, and this flag never
+  // authorizes a server request or replaces the real email allowlist.
+  const platformAdminPreview = canUsePlatformAdminPreview({
+    authenticated: isAuthenticated,
+    platformAdmin,
+    developmentBuild: import.meta.env.DEV,
+    previewFlag: import.meta.env.VITE_PLATFORM_ADMIN_PREVIEW,
+  });
 
   /** One place sets all three, so they can never disagree. */
   const noteSessionBacking = (kind: 'supabase' | 'local' | 'none') => {
@@ -3659,22 +3678,25 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   // admin API re-verifies regardless of what this UI flag says.
   React.useEffect(() => {
     if (!isAuthenticated || !currentUser?.id) {
-      setPlatformAdmin(false);
+      setPlatformAdminStatus({ identity: '', isAdmin: false });
       return;
     }
-    // Demo sandbox users get preview admin access to test the platform console
+    const identity = `${currentUser.id}:${(currentUser.email || '').trim().toLowerCase()}`;
+    // Seeded demo profiles are not server-authorized owners. Keep the real
+    // capability false; the separate local preview flag controls shell visibility.
     if (isDemoUser(currentUser)) {
-      setPlatformAdmin(true);
+      setPlatformAdminStatus({ identity, isAdmin: false });
       return;
     }
     // Real registered users must be verified against server-side PLATFORM_ADMIN_EMAIL(S)
     let alive = true;
+    setPlatformAdminStatus({ identity, isAdmin: false });
     fetchPlatformAdminStatus({ id: currentUser.id, email: currentUser.email })
       .then((isAdmin) => {
-        if (alive) setPlatformAdmin(isAdmin);
+        if (alive) setPlatformAdminStatus({ identity, isAdmin });
       })
       .catch(() => {
-        if (alive) setPlatformAdmin(false);
+        if (alive) setPlatformAdminStatus({ identity, isAdmin: false });
       });
     return () => {
       alive = false;
@@ -7964,6 +7986,7 @@ id: uniqueLocalId('msg_ai'),
         isAuthenticated,
         sessionBacking,
         platformAdmin,
+        platformAdminPreview,
         isSessionDegraded,
         retrySessionUpgrade,
         registerAccount,

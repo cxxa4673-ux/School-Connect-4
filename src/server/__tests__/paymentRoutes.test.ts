@@ -790,6 +790,103 @@ describe('POST /razorpay/verify — order server par paid karta hai', () => {
     }
   });
 
+  it('Razorpay-confirmed failures are persisted for the admin failed-payments feed', async () => {
+    razorpay.mockResolvedValue(paymentLookup({ status: 'failed', error_description: 'Card was declined' }));
+    const calls = stubCloud((url, init) => {
+      if (init?.method === 'PATCH') return { ok: true, status: 204, json: async () => [{ id: 'ord-1', status: 'failed' }] };
+      if (url.includes('store_orders')) {
+        return {
+          ok: true,
+          status: 200,
+          json: async () => [{ id: 'ord-1', status: 'pending', buyer_id: 'stu-1', item_id: 'itm-1', amount_paise: 29900, gateway_order_id: 'order_rzp_1' }],
+        };
+      }
+      if (url.includes('marketplace_items')) {
+        return { ok: true, status: 200, json: async () => [{ id: 'itm-1', price: '₹299' }] };
+      }
+      return { ok: true, status: 200, json: async () => [] };
+    });
+    const { server, base } = await startWithServiceKey('stu-1');
+    try {
+      const res = await post(`${base}/razorpay/verify`, {
+        razorpay_order_id: 'order_rzp_1',
+        razorpay_payment_id: 'pay_1',
+        razorpay_signature: signatureFor('order_rzp_1', 'pay_1'),
+        orderId: 'ord-1',
+      });
+      expect(res.status).toBe(400);
+      expect(res.body.error).toBe('payment_not_captured');
+      expect(res.body.status).toBe('failed');
+      expect(res.body.failureReason).toBe('Card was declined');
+      const patch = calls.find((call) => call.method === 'PATCH');
+      expect(JSON.parse(String(patch!.body))).toMatchObject({
+        status: 'failed',
+        payment_failure_reason: 'Card was declined',
+        gateway_payment_id: 'pay_1',
+      });
+    } finally {
+      server.close();
+      vi.unstubAllGlobals();
+    }
+  });
+
+  it('a later verified capture can recover an order previously marked failed', async () => {
+    razorpay.mockResolvedValue(paymentLookup({ status: 'captured', amount: 29900 }));
+    const calls = stubCloud((url, init) => {
+      if (init?.method === 'PATCH') return { ok: true, status: 204, json: async () => [{ id: 'ord-1', status: 'paid' }] };
+      if (url.includes('store_orders')) {
+        return {
+          ok: true,
+          status: 200,
+          json: async () => [{ id: 'ord-1', status: 'failed', buyer_id: 'stu-1', item_id: 'itm-1', amount_paise: 29900, gateway_order_id: 'order_rzp_1' }],
+        };
+      }
+      if (url.includes('marketplace_items')) {
+        return { ok: true, status: 200, json: async () => [{ id: 'itm-1', price: '₹299' }] };
+      }
+      return { ok: true, status: 200, json: async () => [] };
+    });
+    const { server, base } = await startWithServiceKey('stu-1');
+    try {
+      const res = await post(`${base}/razorpay/verify`, {
+        razorpay_order_id: 'order_rzp_1',
+        razorpay_payment_id: 'pay_recovered',
+        razorpay_signature: signatureFor('order_rzp_1', 'pay_recovered'),
+        orderId: 'ord-1',
+      });
+      expect(res.status).toBe(200);
+      expect(res.body.status).toBe('paid');
+      expect(JSON.parse(String(calls.find((call) => call.method === 'PATCH')!.body))).toMatchObject({
+        status: 'paid',
+        payment_failure_reason: null,
+        gateway_payment_id: 'pay_recovered',
+      });
+    } finally {
+      server.close();
+      vi.unstubAllGlobals();
+    }
+  });
+
+  it('a non-final gateway state remains pending and is not counted as a failure', async () => {
+    razorpay.mockResolvedValue(paymentLookup({ status: 'created' }));
+    const calls = stubCloud(() => ({ ok: true, status: 200, json: async () => [] }));
+    const { server, base } = await startWithServiceKey('stu-1');
+    try {
+      const res = await post(`${base}/razorpay/verify`, {
+        razorpay_order_id: 'order_rzp_1',
+        razorpay_payment_id: 'pay_1',
+        razorpay_signature: signatureFor('order_rzp_1', 'pay_1'),
+        orderId: 'ord-1',
+      });
+      expect(res.status).toBe(400);
+      expect(res.body.error).toBe('payment_not_captured');
+      expect(calls.some((call) => call.method === 'PATCH')).toBe(false);
+    } finally {
+      server.close();
+      vi.unstubAllGlobals();
+    }
+  });
+
   it('gateway se tasdeek na ho paye to order paid nahi hota (502)', async () => {
     razorpay.mockRejectedValue(new Error('network down'));
     const calls = stubCloud(() => ({ ok: true, status: 200, json: async () => [] }));
@@ -1110,7 +1207,7 @@ describe('POST /store/orders/upi-webhook — free direct-UPI auto-confirm', () =
 describe('POST /store/orders/refund, /support, /support/resolve, /expire', () => {
   const realFetch = globalThis.fetch;
 
-  const startAs = (callerId: string) =>
+  const startAs = (callerId: string, email = '') =>
     new Promise<{ server: http.Server; base: string }>((resolve) => {
       const app = express();
       app.use(express.json());
@@ -1118,10 +1215,11 @@ describe('POST /store/orders/refund, /support, /support/resolve, /expire', () =>
         '/api/payments',
         createPaymentRouter({
           requireAuth: (req: any, _res: any, next: () => void) => {
-            req.user = { id: callerId };
+            req.user = { id: callerId, email };
             next();
           },
           limiter: noopLimiter,
+          isPlatformAdminEmail: (candidate) => candidate === 'owner@example.test',
           env: (n) =>
             n === 'SUPABASE_URL'
               ? 'https://db.example'
@@ -1179,6 +1277,110 @@ describe('POST /store/orders/refund, /support, /support/resolve, /expire', () =>
         expect(res.body.status).toBe('refunded');
         const patch = calls.find((c) => c.method === 'PATCH');
         expect(JSON.parse(String(patch!.body)).status).toBe('refunded');
+      } finally {
+        server.close();
+        vi.unstubAllGlobals();
+      }
+    });
+
+    it('Platform Admin can refund another seller order only with a reason and an audited offline confirmation', async () => {
+      const calls = stubCloud((url, init) => {
+        if (init?.method === 'POST' && url.includes('platform_commerce_audit')) {
+          return { ok: true, status: 201, json: async () => [] };
+        }
+        if (url.includes('marketplace_items')) {
+          return { ok: true, status: 200, json: async () => [{ id: 'bk-1', author_id: 'tea-1' }] };
+        }
+        if (init?.method === 'PATCH') return { ok: true, status: 200, json: async () => [{ id: 'o1' }] };
+        return orderRow({});
+      });
+      const { server, base } = await startAs('platform-owner-1', 'owner@example.test');
+      try {
+        const res = await post(`${base}/store/orders/refund`, {
+          orderId: 'o1',
+          platformAdminAction: true,
+          reason: 'Customer refund confirmed by finance',
+          offlineRefundConfirmed: true,
+        });
+        expect(res.status).toBe(200);
+        expect(res.body.status).toBe('refunded');
+        expect(res.body.auditRecorded).toBe(true);
+        const auditInsert = calls.find((call) => call.method === 'POST' && call.url.includes('platform_commerce_audit'));
+        expect(auditInsert).toBeTruthy();
+        const audit = JSON.parse(String(auditInsert!.body));
+        expect(audit.actor_id).toBe('platform-owner-1');
+        expect(audit.reason).toBe('Customer refund confirmed by finance');
+        expect(audit.outcome).toBe('started');
+        expect(calls.filter((call) => call.method === 'PATCH' && call.url.includes('store_orders'))).toHaveLength(1);
+      } finally {
+        server.close();
+        vi.unstubAllGlobals();
+      }
+    });
+
+    it('the client admin flag alone never bypasses seller authorization', async () => {
+      const calls = stubCloud((url) => url.includes('marketplace_items')
+        ? { ok: true, status: 200, json: async () => [{ id: 'bk-1', author_id: 'tea-1' }] }
+        : orderRow({}));
+      const { server, base } = await startAs('not-a-seller', 'not-owner@example.test');
+      try {
+        const res = await post(`${base}/store/orders/refund`, {
+          orderId: 'o1',
+          platformAdminAction: true,
+          reason: 'Trying to bypass the seller check',
+          offlineRefundConfirmed: true,
+        });
+        expect(res.status).toBe(403);
+        expect(calls.some((call) => call.method === 'PATCH')).toBe(false);
+        expect(calls.some((call) => call.method === 'POST' && call.url.includes('platform_commerce_audit'))).toBe(false);
+      } finally {
+        server.close();
+        vi.unstubAllGlobals();
+      }
+    });
+
+    it('Platform Admin cannot record a manual refund without confirming the money was already sent', async () => {
+      const calls = stubCloud((url) => url.includes('marketplace_items')
+        ? { ok: true, status: 200, json: async () => [{ id: 'bk-1', author_id: 'tea-1' }] }
+        : orderRow({}));
+      const { server, base } = await startAs('platform-owner-1', 'owner@example.test');
+      try {
+        const res = await post(`${base}/store/orders/refund`, {
+          orderId: 'o1',
+          platformAdminAction: true,
+          reason: 'Refund after support review',
+        });
+        expect(res.status).toBe(400);
+        expect(res.body.error).toBe('offline_confirmation_required');
+        expect(calls.some((call) => call.method === 'PATCH')).toBe(false);
+        expect(calls.some((call) => call.method === 'POST' && call.url.includes('platform_commerce_audit'))).toBe(false);
+      } finally {
+        server.close();
+        vi.unstubAllGlobals();
+      }
+    });
+
+    it('does not execute a Platform Admin refund if the audit table is unavailable', async () => {
+      const calls = stubCloud((url, init) => {
+        if (init?.method === 'POST' && url.includes('platform_commerce_audit')) {
+          return { ok: false, status: 404, json: async () => ({ message: 'table missing' }) };
+        }
+        if (url.includes('marketplace_items')) {
+          return { ok: true, status: 200, json: async () => [{ id: 'bk-1', author_id: 'tea-1' }] };
+        }
+        return orderRow({});
+      });
+      const { server, base } = await startAs('platform-owner-1', 'owner@example.test');
+      try {
+        const res = await post(`${base}/store/orders/refund`, {
+          orderId: 'o1',
+          platformAdminAction: true,
+          reason: 'Finance reviewed refund',
+          offlineRefundConfirmed: true,
+        });
+        expect(res.status).toBe(503);
+        expect(res.body.error).toBe('audit_unavailable');
+        expect(calls.some((call) => call.method === 'PATCH' && call.url.includes('store_orders'))).toBe(false);
       } finally {
         server.close();
         vi.unstubAllGlobals();
@@ -1289,18 +1491,17 @@ describe('POST /store/orders/refund, /support, /support/resolve, /expire', () =>
           });
         });
 
-      it('Razorpay refund declined hone par order compensate ho kar wapas "paid" ho jata hai', async () => {
-        // DB (store_orders) global `fetch` se hoti hai; Razorpay upstream call
-        // `httpFetch` (injected fetchImpl) se — bilkul waise hi jaise asli
-        // route dono ke liye alag rasta istemal karta hai.
+      it('definite Razorpay rejection returns the order to paid for an intentional later retry', async () => {
+        // Only a definite 4xx rejection restores the claim. DB uses global
+        // fetch; the provider request uses the injected fetchImpl.
         const razorpay = vi.fn().mockResolvedValue({
           ok: false,
-          status: 502,
+          status: 400,
           json: async () => ({ error: { description: 'Gateway declined the refund' } }),
         } as unknown as Response);
         const calls = stubCloud((_url, init) =>
           init?.method === 'PATCH'
-            ? { ok: true, status: 200, json: async () => ([{ id: 'o1', status: 'ok' }]) } // claim + compensate, dono "matched"
+            ? { ok: true, status: 200, json: async () => ([{ id: 'o1', status: 'ok' }]) }
             : orderRow({ gateway: 'razorpay', gateway_payment_id: 'pay_123', amount_paise: 29900 }),
         );
         const { server, base } = await startWithRazorpay('tea-1', razorpay as unknown as typeof fetch);
@@ -1308,12 +1509,136 @@ describe('POST /store/orders/refund, /support, /support/resolve, /expire', () =>
           const res = await post(`${base}/store/orders/refund`, { orderId: 'o1' });
           expect(res.status).toBe(502);
           expect(res.body.error).toBe('refund_failed');
-          expect(razorpay).toHaveBeenCalledTimes(1); // sirf ek hi baar gateway ko call hua
+          expect(razorpay).toHaveBeenCalledTimes(1);
           const patches = calls.filter((c) => c.method === 'PATCH');
-          // Claim (-> refunded) aur compensate (-> paid) dono chalne chahiye.
-          expect(patches.length).toBe(2);
-          expect(JSON.parse(String(patches[0].body)).status).toBe('refunded');
+          expect(patches).toHaveLength(2);
+          expect(JSON.parse(String(patches[0].body)).status).toBe('refund_review');
           expect(JSON.parse(String(patches[1].body)).status).toBe('paid');
+        } finally {
+          server.close();
+          vi.unstubAllGlobals();
+        }
+      });
+
+      it('a Razorpay 5xx is ambiguous and keeps the order in refund_review', async () => {
+        const razorpay = vi.fn().mockResolvedValue({
+          ok: false,
+          status: 502,
+          json: async () => ({ error: { description: 'Temporary upstream failure' } }),
+        } as unknown as Response);
+        const calls = stubCloud((_url, init) =>
+          init?.method === 'PATCH'
+            ? { ok: true, status: 200, json: async () => ([{ id: 'o1' }]) }
+            : orderRow({ gateway: 'razorpay', gateway_payment_id: 'pay_123', amount_paise: 29900 }),
+        );
+        const { server, base } = await startWithRazorpay('tea-1', razorpay as unknown as typeof fetch);
+        try {
+          const res = await post(`${base}/store/orders/refund`, { orderId: 'o1' });
+          expect(res.status).toBe(409);
+          expect(res.body.code).toBe('REFUND_OUTCOME_UNKNOWN');
+          expect(razorpay).toHaveBeenCalledTimes(1);
+          const patches = calls.filter((c) => c.method === 'PATCH');
+          expect(patches).toHaveLength(1);
+          expect(JSON.parse(String(patches[0].body)).status).toBe('refund_review');
+        } finally {
+          server.close();
+          vi.unstubAllGlobals();
+        }
+      });
+
+      it('a network timeout is ambiguous and never releases the retry hold', async () => {
+        const razorpay = vi.fn().mockRejectedValue(new Error('socket timed out after request was sent'));
+        const calls = stubCloud((_url, init) =>
+          init?.method === 'PATCH'
+            ? { ok: true, status: 200, json: async () => ([{ id: 'o1' }]) }
+            : orderRow({ gateway: 'razorpay', gateway_payment_id: 'pay_123', amount_paise: 29900 }),
+        );
+        const { server, base } = await startWithRazorpay('tea-1', razorpay as unknown as typeof fetch);
+        try {
+          const res = await post(`${base}/store/orders/refund`, { orderId: 'o1' });
+          expect(res.status).toBe(409);
+          expect(res.body.code).toBe('REFUND_OUTCOME_UNKNOWN');
+          const patches = calls.filter((c) => c.method === 'PATCH');
+          expect(patches).toHaveLength(1);
+          expect(JSON.parse(String(patches[0].body)).status).toBe('refund_review');
+        } finally {
+          server.close();
+          vi.unstubAllGlobals();
+        }
+      });
+
+      it('a success response without a refund reference stays under review', async () => {
+        const razorpay = vi.fn().mockResolvedValue({
+          ok: true,
+          status: 200,
+          json: async () => ({ status: 'processed' }),
+        } as unknown as Response);
+        const calls = stubCloud((_url, init) =>
+          init?.method === 'PATCH'
+            ? { ok: true, status: 200, json: async () => ([{ id: 'o1' }]) }
+            : orderRow({ gateway: 'razorpay', gateway_payment_id: 'pay_123', amount_paise: 29900 }),
+        );
+        const { server, base } = await startWithRazorpay('tea-1', razorpay as unknown as typeof fetch);
+        try {
+          const res = await post(`${base}/store/orders/refund`, { orderId: 'o1' });
+          expect(res.status).toBe(409);
+          expect(res.body.code).toBe('REFUND_OUTCOME_UNKNOWN');
+          const patches = calls.filter((c) => c.method === 'PATCH');
+          expect(patches).toHaveLength(1);
+          expect(JSON.parse(String(patches[0].body)).status).toBe('refund_review');
+        } finally {
+          server.close();
+          vi.unstubAllGlobals();
+        }
+      });
+
+      it('only an exact processed response for this payment and amount marks the refund completed', async () => {
+        const razorpay = vi.fn().mockResolvedValue({
+          ok: true,
+          status: 200,
+          json: async () => ({ id: 'rfnd_123', status: 'processed', amount: 29900, payment_id: 'pay_123' }),
+        } as unknown as Response);
+        const calls = stubCloud((_url, init) =>
+          init?.method === 'PATCH'
+            ? { ok: true, status: 200, json: async () => ([{ id: 'o1' }]) }
+            : orderRow({ gateway: 'razorpay', gateway_payment_id: 'pay_123', amount_paise: 29900 }),
+        );
+        const { server, base } = await startWithRazorpay('tea-1', razorpay as unknown as typeof fetch);
+        try {
+          const res = await post(`${base}/store/orders/refund`, { orderId: 'o1' });
+          expect(res.status).toBe(200);
+          expect(res.body.status).toBe('refunded');
+          const patches = calls.filter((call) => call.method === 'PATCH');
+          expect(patches).toHaveLength(2);
+          expect(JSON.parse(String(patches[0].body)).status).toBe('refund_review');
+          expect(JSON.parse(String(patches[1].body)).status).toBe('refunded');
+        } finally {
+          server.close();
+          vi.unstubAllGlobals();
+        }
+      });
+
+      it('a provider-pending refund reference does not become a completed refund or a retryable order', async () => {
+        const razorpay = vi.fn().mockResolvedValue({
+          ok: true,
+          status: 200,
+          json: async () => ({ id: 'rfnd_pending_123', status: 'pending', amount: 29900, payment_id: 'pay_123' }),
+        } as unknown as Response);
+        const calls = stubCloud((_url, init) =>
+          init?.method === 'PATCH'
+            ? { ok: true, status: 200, json: async () => ([{ id: 'o1' }]) }
+            : orderRow({ gateway: 'razorpay', gateway_payment_id: 'pay_123', amount_paise: 29900 }),
+        );
+        const { server, base } = await startWithRazorpay('tea-1', razorpay as unknown as typeof fetch);
+        try {
+          const res = await post(`${base}/store/orders/refund`, { orderId: 'o1' });
+          expect(res.status).toBe(409);
+          expect(res.body.code).toBe('REFUND_OUTCOME_UNKNOWN');
+          expect(res.body.status).toBeUndefined();
+          const patches = calls.filter((call) => call.method === 'PATCH');
+          expect(patches).toHaveLength(2);
+          expect(JSON.parse(String(patches[0].body)).status).toBe('refund_review');
+          expect(JSON.parse(String(patches[1].body)).refund_reference).toBe('rfnd_pending_123');
         } finally {
           server.close();
           vi.unstubAllGlobals();
@@ -1338,6 +1663,131 @@ describe('POST /store/orders/refund, /support, /support/resolve, /expire', () =>
           vi.unstubAllGlobals();
         }
       });
+    });
+  });
+
+  describe('refund reconciliation', () => {
+    it.each([
+      ['refunded', 'refunded'],
+      ['not_refunded', 'paid'],
+    ] as const)('records verified provider outcome %s as order status %s and audits it', async (providerOutcome, expectedStatus) => {
+      const calls = stubCloud((url, init) => {
+        if (url.includes('platform_commerce_audit') && init?.method === 'POST') {
+          return { ok: true, status: 201, json: async () => [] };
+        }
+        if (url.includes('platform_commerce_audit') && init?.method === 'PATCH') {
+          return { ok: true, status: 204, json: async () => [] };
+        }
+        if (url.includes('store_orders') && init?.method === 'PATCH') {
+          return { ok: true, status: 200, json: async () => [{ id: 'o1', status: expectedStatus }] };
+        }
+        return orderRow({ status: 'refund_review', gateway: 'razorpay' });
+      });
+      const { server, base } = await startAs('platform-owner-1', 'owner@example.test');
+      try {
+        const res = await post(`${base}/store/orders/refund/reconcile`, {
+          orderId: 'o1',
+          platformAdminAction: true,
+          providerOutcome,
+          externalReference: 'pay_123',
+          reason: 'Verified against provider dashboard',
+          confirmProviderChecked: true,
+        });
+        expect(res.status).toBe(200);
+        expect(res.body.status).toBe(expectedStatus);
+        expect(res.body.auditRecorded).toBe(true);
+
+        const auditInsertIndex = calls.findIndex((call) => call.method === 'POST' && call.url.includes('platform_commerce_audit'));
+        const orderPatchIndex = calls.findIndex((call) => call.method === 'PATCH' && call.url.includes('store_orders'));
+        const auditPatchIndex = calls.findIndex((call) => call.method === 'PATCH' && call.url.includes('platform_commerce_audit'));
+        expect(auditInsertIndex).toBeGreaterThanOrEqual(0);
+        expect(auditInsertIndex).toBeLessThan(orderPatchIndex);
+        expect(orderPatchIndex).toBeLessThan(auditPatchIndex);
+        const auditInsert = JSON.parse(String(calls[auditInsertIndex].body));
+        expect(auditInsert.action).toBe('reconcile_refund');
+        expect(auditInsert.actor_id).toBe('platform-owner-1');
+        expect(auditInsert.reason).toBe('Verified against provider dashboard');
+        expect(auditInsert.external_reference).toBe('pay_123');
+        expect(auditInsert.details).toEqual({ providerOutcome, adminAttestedProviderCheck: true });
+        expect(JSON.parse(String(calls[orderPatchIndex].body)).status).toBe(expectedStatus);
+        expect(JSON.parse(String(calls[auditPatchIndex].body)).outcome).toBe('succeeded');
+      } finally {
+        server.close();
+        vi.unstubAllGlobals();
+      }
+    });
+
+    it('requires explicit provider-check confirmation before writing an audit or changing the order', async () => {
+      const calls = stubCloud(() => orderRow({ status: 'refund_review', gateway: 'razorpay' }));
+      const { server, base } = await startAs('platform-owner-1', 'owner@example.test');
+      try {
+        const res = await post(`${base}/store/orders/refund/reconcile`, {
+          orderId: 'o1',
+          platformAdminAction: true,
+          providerOutcome: 'not_refunded',
+          externalReference: 'pay_123',
+          reason: 'Finance checked the provider record',
+          confirmProviderChecked: false,
+        });
+        expect(res.status).toBe(400);
+        expect(res.body.code).toBe('PROVIDER_CHECK_CONFIRMATION_REQUIRED');
+        expect(calls.some((call) => call.method === 'POST' || call.method === 'PATCH')).toBe(false);
+      } finally {
+        server.close();
+        vi.unstubAllGlobals();
+      }
+    });
+
+    it('Platform Admin authorization is server-side and rejects other callers', async () => {
+      const calls = stubCloud(() => orderRow({ status: 'refund_review', gateway: 'razorpay' }));
+      const { server, base } = await startAs('not-platform-admin', 'not-owner@example.test');
+      try {
+        const res = await post(`${base}/store/orders/refund/reconcile`, {
+          orderId: 'o1',
+          platformAdminAction: true,
+          providerOutcome: 'not_refunded',
+          externalReference: 'pay_123',
+          reason: 'Provider record checked',
+          confirmProviderChecked: true,
+        });
+        expect(res.status).toBe(403);
+        expect(res.body.code).toBe('NOT_PLATFORM_ADMIN');
+        expect(calls).toHaveLength(0);
+      } finally {
+        server.close();
+        vi.unstubAllGlobals();
+      }
+    });
+
+    it('cannot reconcile a paid order or proceed without an audit insert', async () => {
+      const calls = stubCloud((url, init) => {
+        if (init?.method === 'POST' && url.includes('platform_commerce_audit')) {
+          return { ok: false, status: 404, json: async () => ({}) };
+        }
+        return orderRow({ status: 'refund_review', gateway: 'razorpay' });
+      });
+      const { server, base } = await startAs('platform-owner-1', 'owner@example.test');
+      try {
+        const noAudit = await post(`${base}/store/orders/refund/reconcile`, {
+          orderId: 'o1', platformAdminAction: true, providerOutcome: 'refunded',
+          externalReference: 'rfnd_123', reason: 'Checked gateway record', confirmProviderChecked: true,
+        });
+        expect(noAudit.status).toBe(503);
+        expect(calls.some((call) => call.method === 'PATCH' && call.url.includes('store_orders'))).toBe(false);
+
+        vi.unstubAllGlobals();
+        const paidCalls = stubCloud(() => orderRow({ status: 'paid', gateway: 'razorpay' }));
+        const paid = await post(`${base}/store/orders/refund/reconcile`, {
+          orderId: 'o1', platformAdminAction: true, providerOutcome: 'not_refunded',
+          externalReference: 'pay_123', reason: 'Checked gateway record', confirmProviderChecked: true,
+        });
+        expect(paid.status).toBe(409);
+        expect(paid.body.code).toBe('ORDER_NOT_IN_REFUND_REVIEW');
+        expect(paidCalls.some((call) => call.method === 'POST' || call.method === 'PATCH')).toBe(false);
+      } finally {
+        server.close();
+        vi.unstubAllGlobals();
+      }
     });
   });
 

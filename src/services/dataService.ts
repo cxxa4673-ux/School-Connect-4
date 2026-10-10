@@ -340,7 +340,7 @@ export const WRITABLE_COLUMNS: Record<CollectionKey, string[]> = {
     'id', 'itemId', 'itemTitle', 'buyerId', 'buyerName', 'sellerId',
     'amountPaise', 'currency', 'status', 'gateway', 'gatewayOrderId',
     'gatewayPaymentId', 'platformFeePaise', 'sellerEarningPaise',
-    'createdAt', 'updatedAt',
+    'createdAt', 'updatedAt', 'paymentFailureReason',
   ],
   storeReviews: [
     'id', 'itemId', 'orderId', 'userId', 'userName', 'rating', 'text', 'createdAt',
