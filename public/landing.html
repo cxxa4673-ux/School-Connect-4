@@ -2269,10 +2269,25 @@
         return [...DEFAULT_EXAMS];
       }
 
+      let serverExams = null; // merged catalog from /api/exams/public (null until fetched)
+
       function getAvailableExams(){
         const base = loadBaseExams();
         const {qs, ts} = collectQuestionsTests();
-        const derived = deriveAvailableExams(base, qs, ts);
+        let derived = deriveAvailableExams(base, qs, ts);
+        // Merge server catalog (if fetched) so a first-time visitor with empty
+        // localStorage still sees admin-added exams. Union is case-insensitive.
+        if (Array.isArray(serverExams) && serverExams.length){
+          const seenLower = new Set(derived.map(e => String(e).toLowerCase()));
+          const extra = serverExams.filter(e => {
+            const n = normalizeExamName(e);
+            return n && n.length<=60 && !seenLower.has(n.toLowerCase());
+          });
+          if (extra.length) {
+            derived = [...derived, ...extra];
+            // Keep the derived sorting rule (alphabetical) but final display will be curated
+          }
+        }
         return derived;
       }
 
@@ -2310,6 +2325,27 @@
       }
 
       render();
+      // Then fetch the live catalog from the server — so even a visitor with
+      // empty localStorage (incognito) sees the real site exams.
+      (function fetchServerCatalog(){
+        fetch('/api/exams/public', { headers: { accept: 'application/json' }})
+          .then(r => r.json().catch(()=>null))
+          .then(j => {
+            if (j && j.ok && Array.isArray(j.exams) && j.exams.length){
+              const cleaned = j.exams.map(v => normalizeExamName(v)).filter(v => v && v.length<=60);
+              if (cleaned.length){
+                // Deduplicate case-insensitively, preserve server order first
+                const seen = new Set();
+                serverExams = cleaned.filter(e => {
+                  const low = e.toLowerCase();
+                  if (seen.has(low)) return false;
+                  seen.add(low); return true;
+                });
+                render();
+              }
+            }
+          }).catch(()=>{});
+      })();
       // Live: if Exams & Classes or a bank install changes the catalog in this tab or another, pills update.
       window.addEventListener('storage', (e)=>{
         if (!e.key) return;
