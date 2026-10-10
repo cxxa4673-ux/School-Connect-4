@@ -77,6 +77,7 @@
   <!-- Type: Inter only — the app's recommended face -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="dns-prefetch" href="https://cdn.tailwindcss.com" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <!-- ======================= Tailwind (Play CDN) ========================== -->
@@ -232,6 +233,32 @@
     "description": "Exam-preparation platform with an NTA-pattern CBT test engine, previous-year question bank, AI weakness tracking and spaced revision, plus separate portals for students, parents, teachers and institutions.",
     "applicationCategory": "EducationApplication",
     "operatingSystem": "Web, Android, iOS (installable PWA)"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://school-connect-4-bvtv.vercel.app/landing.html#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://school-connect-4-bvtv.vercel.app/" },
+          { "@type": "ListItem", "position": 2, "name": "Platform", "item": "https://school-connect-4-bvtv.vercel.app/landing.html" }
+        ]
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://school-connect-4-bvtv.vercel.app/landing.html#webpage",
+        "url": "https://school-connect-4-bvtv.vercel.app/landing.html",
+        "name": "School-Connect — CBT & AI Exam Preparation Platform",
+        "description": "NTA-pattern CBT mock tests, a filterable PYQ bank, AI weakness tracking and spaced revision — with portals for students, parents, teachers and institutions.",
+        "isPartOf": { "@id": "https://school-connect-4-bvtv.vercel.app/#website" },
+        "breadcrumb": { "@id": "https://school-connect-4-bvtv.vercel.app/landing.html#breadcrumb" },
+        "primaryImageOfPage": { "@type": "ImageObject", "contentUrl": "https://school-connect-4-bvtv.vercel.app/og/og-default.png" },
+        "dateModified": "2026-10-10"
+      }
+    ]
   }
   </script>
 
@@ -471,27 +498,28 @@
                 <div class="flex flex-wrap items-center gap-2">
                   <span class="inline-flex items-center gap-1.5 rounded-lg border border-amber-500/20 bg-amber-500/10 px-2.5 py-1.5 font-mono text-xs font-bold text-amber-300 shadow-sm">
                     <svg class="h-3.5 w-3.5" aria-hidden="true"><use href="#i-timer"/></svg>
-                    <span id="live-timer">02:41:07</span>
+                    <span id="live-timer" aria-live="off" aria-atomic="true">02:41:07</span>
                   </span>
                   <span class="rounded-lg border border-slate-700 bg-slate-800/70 px-2.5 py-1.5 text-xs font-semibold text-slate-300">Question 7 of 30</span>
                   <span class="rounded-lg border border-blue-500/30 bg-blue-500/10 px-2.5 py-1.5 text-xs font-semibold text-blue-300">Physics · +4 / −1</span>
                 </div>
 
-                <!-- Question -->
+                <!-- Question — JEE-level, NTA standard (shows rigor) -->
                 <p class="mt-4 text-sm font-medium leading-relaxed text-slate-200">
-                  A body of mass 2&nbsp;kg moves with a velocity of 5&nbsp;m/s. What is its kinetic energy?
+                  A particle (m = 0.5 kg) is projected with 20 m/s at 30° above horizontal.<br class="hidden sm:block">
+                  What is its kinetic energy at the highest point? (g = 10 m/s²)
                 </p>
 
-                <!-- Options — one selected with subtle pulse -->
+                <!-- Options — NTA +4/−1, one saved (premium demo) -->
                 <div class="mt-3.5 space-y-2" id="demo-options">
                   <div class="demo-opt flex items-center gap-3 rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-3.5 py-2.5 shadow-sm">
                     <span class="grid h-5 w-5 shrink-0 place-items-center rounded-full border border-emerald-400 bg-emerald-500 text-[10px] font-bold text-white">A</span>
-                    <span class="text-sm text-slate-200">12.5 J</span>
-                    <span class="ml-auto text-[10px] font-bold uppercase tracking-wider text-emerald-300 hidden sm:inline">Saved</span>
+                    <span class="text-sm text-slate-200">75 J</span>
+                    <span class="ml-auto text-[10px] font-bold uppercase tracking-wider text-emerald-300 hidden sm:inline">Saved ✓</span>
                   </div>
                   <div class="flex items-center gap-3 rounded-xl border border-slate-800 bg-slate-800/40 px-3.5 py-2.5">
                     <span class="grid h-5 w-5 shrink-0 place-items-center rounded-full border border-slate-600 text-[10px] font-bold text-slate-400">B</span>
-                    <span class="text-sm text-slate-300">25 J</span>
+                    <span class="text-sm text-slate-300">100 J</span>
                   </div>
                   <div class="flex items-center gap-3 rounded-xl border border-slate-800 bg-slate-800/40 px-3.5 py-2.5">
                     <span class="grid h-5 w-5 shrink-0 place-items-center rounded-full border border-slate-600 text-[10px] font-bold text-slate-400">C</span>
@@ -499,7 +527,7 @@
                   </div>
                   <div class="flex items-center gap-3 rounded-xl border border-slate-800 bg-slate-800/40 px-3.5 py-2.5">
                     <span class="grid h-5 w-5 shrink-0 place-items-center rounded-full border border-slate-600 text-[10px] font-bold text-slate-400">D</span>
-                    <span class="text-sm text-slate-300">100 J</span>
+                    <span class="text-sm text-slate-300">150 J</span>
                   </div>
                 </div>
 
@@ -516,7 +544,7 @@
                 <p class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Question palette</p>
 
                 <div class="mt-3 grid grid-cols-5 gap-1.5 sm:grid-cols-4">
-                  <span class="palette-cell grid h-7 place-items-center rounded bg-emerald-600 text-[10px] font-bold text-white shadow-sm">1</span>
+                  <span class="palette-cell grid h-7 place-items-center rounded bg-emerald-600 text-[10px] font-bold text-white shadow-sm" aria-label="Question 1: answered">1</span>
                   <span class="palette-cell grid h-7 place-items-center rounded bg-emerald-600 text-[10px] font-bold text-white shadow-sm">2</span>
                   <span class="palette-cell grid h-7 place-items-center rounded bg-purple-600 text-[10px] font-bold text-white shadow-sm ring-1 ring-purple-400/30">3</span>
                   <span class="palette-cell grid h-7 place-items-center rounded bg-slate-800 text-[10px] font-bold text-slate-400">4</span>
@@ -547,15 +575,13 @@
                 </dl>
               </div>
             </div>
-            <!-- Post-test AI insight — part of the panel, so it never covers the question -->
+            <!-- Post-test AI insight — premium with honest metric -->
             <div class="flex items-start gap-3 border-t border-slate-800 bg-purple-500/[0.06] px-4 py-3.5">
               <span class="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-purple-500/15 text-purple-300">
                 <svg class="h-4 w-4" aria-hidden="true"><use href="#i-sparkles"/></svg>
               </span>
               <p class="text-xs leading-relaxed text-slate-300">
-                <span class="font-semibold text-purple-300">Weakness report</span> &middot;
-                Rotational motion at <span class="font-semibold text-white">42%</span> first-try accuracy
-                &mdash; 6 revision cards queued automatically.
+                <span class="font-semibold text-purple-300">Weakness report</span> · Rotational motion at <span class="font-semibold text-white">42%</span> first-try accuracy — <span class="font-semibold text-purple-200">6 revision cards queued</span> automatically. No predicted rank, just topics.
               </p>
             </div>
           </figure>
@@ -599,6 +625,7 @@
             <li class="inline-flex items-center gap-1.5 rounded-full border border-slate-800 bg-slate-900/60 px-3 py-1.5 text-xs font-semibold text-slate-300"><svg class="h-3.5 w-3.5 text-cyan-400" aria-hidden="true"><use href="#i-smartphone"/></svg> PWA · Offline</li>
             <li class="inline-flex items-center gap-1.5 rounded-full border border-amber-500/20 bg-amber-500/10 px-3 py-1.5 text-xs font-bold text-amber-300">NCERT aligned</li>
           </ul>
+          <p class="mt-3 text-center text-[11px] leading-relaxed text-slate-500">Honest counts from this repo — <span class="font-semibold text-slate-400">39 chapters</span> · <span class="font-semibold text-slate-400">304 formulas</span> · <span class="font-semibold text-slate-400">PYQs 2016–2024</span> · no fake 15,000+ claims.</p>
         </div>
       </div>
     </section>
@@ -1248,7 +1275,7 @@
 
         <!-- Platform -->
         <nav aria-label="Platform">
-          <h3 class="text-[11px] font-bold uppercase tracking-[0.18em] text-slate-500">Platform</h3>
+          <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-slate-500">Platform</p>
           <ul class="mt-4 space-y-1 text-sm">
             <li><a href="#features" class="inline-block py-1.5 text-slate-400 transition hover:text-white">Features</a></li>
             <li><a href="#portals" class="inline-block py-1.5 text-slate-400 transition hover:text-white">Portals</a></li>
@@ -1259,7 +1286,7 @@
 
         <!-- Account -->
         <nav aria-label="Account">
-          <h3 class="text-[11px] font-bold uppercase tracking-[0.18em] text-slate-500">Account</h3>
+          <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-slate-500">Account</p>
           <ul class="mt-4 space-y-1 text-sm">
             <li><button type="button" data-open-signup class="inline-block py-1.5 text-slate-400 transition hover:text-white">Create free account</button></li>
             <li><a href="/" class="inline-block py-1.5 text-slate-400 transition hover:text-white">Sign in</a></li>
@@ -1272,7 +1299,7 @@
 
         <!-- Contact -->
         <div>
-          <h3 class="text-[11px] font-bold uppercase tracking-[0.18em] text-slate-500">Contact</h3>
+          <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-slate-500">Contact</p>
           <ul class="mt-4 space-y-1 text-sm">
             <li>
               <a href="mailto:support@school-connect.app" class="flex items-center gap-2.5 py-1.5 text-slate-400 transition hover:text-white">
