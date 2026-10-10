@@ -157,16 +157,26 @@ export const AuthCard: React.FC = () => {
     const pEmail = params.get('email');
     const pRole = params.get('role');
     const pExam = params.get('exam');
+    const pInst = params.get('institution');
     if (pName) setName(pName.slice(0, 120));
     if (pEmail) setIdentifier(pEmail.slice(0, 254));
     if (pRole === 'student' || pRole === 'parent' || pRole === 'teacher') setRole(pRole);
+    // Institution from landing — maps to entryType=institution + institutionName
+    if (pRole === 'institution') {
+      setEntryType('institution');
+      if (pInst) setInstitutionName(pInst.slice(0, 120));
+    }
     if (pExam === 'JEE Main' || pExam === 'JEE Advanced' || pExam === 'NEET UG' || pExam === 'CBSE Class 12') {
       setTargetExam(pExam);
+    }
+    if (pInst && pRole !== 'institution') {
+      // also catch institution name even if role param is something else (defensive)
+      setInstitutionName(pInst.slice(0, 120));
     }
     setMode('signup'); // the visitor asked to CREATE an account
     try {
       const url = new URL(window.location.href);
-      for (const k of ['signup', 'name', 'email', 'role', 'exam']) url.searchParams.delete(k);
+      for (const k of ['signup', 'name', 'email', 'role', 'exam', 'institution']) url.searchParams.delete(k);
       window.history.replaceState(window.history.state, '', url.pathname + url.search + url.hash);
     } catch {
       /* URL rewriting is cosmetic — the prefill already landed */

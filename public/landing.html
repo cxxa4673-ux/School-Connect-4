@@ -44,8 +44,9 @@
   <meta name="description" content="NTA-pattern CBT mock tests, a filterable PYQ bank, AI weakness tracking and spaced revision — with portals for students, parents, teachers and institutions." />
   <meta name="keywords" content="CBT mock test, NTA pattern test engine, PYQ bank, JEE Main, JEE Advanced, NEET UG, CBSE Class 12, AI weakness tracker, spaced revision, school connect" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
-  <meta name="theme-color" content="#ffffff" />
-  <meta name="color-scheme" content="light" />
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#020617" media="(prefers-color-scheme: dark)" />
+  <meta name="color-scheme" content="light dark" />
   <link rel="canonical" href="https://school-connect-4-bvtv.vercel.app/landing.html" />
 
   <!-- Google Search Console verification (replace with your own token)
@@ -86,6 +87,7 @@
     /* Design tokens — kept in sync with src/index.css + DESIGN_MAP.md.
        Edit here to re-skin the page. */
     tailwind.config = {
+      darkMode: 'media',
       theme: {
         extend: {
           fontFamily: { sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'] },
@@ -211,6 +213,38 @@
     /* Accessible focus ring, visible on the dark canvas */
     a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible {
       outline: 2px solid #673de6; outline-offset: 2px; border-radius: 8px;
+    }
+
+    /* ===== System theme: dark when user prefers dark (Hostinger light is default) ===== */
+    @media (prefers-color-scheme: dark) {
+      body { background: #020617 !important; color: #cbd5e1 !important; }
+      /* cards, surfaces */
+      .bg-white { background-color: #0f172a !important; }
+      .bg-slate-50 { background-color: #020617 !important; }
+      .bg-slate-50\/50 { background-color: rgba(15,23,42,0.5) !important; }
+      .bg-slate-100 { background-color: #1e293b !important; }
+      /* borders */
+      .border-slate-200 { border-color: #1e293b !important; }
+      /* text */
+      .text-slate-900 { color: #f1f5f9 !important; }
+      .text-slate-800 { color: #e2e8f0 !important; }
+      .text-slate-700 { color: #e2e8f0 !important; }
+      .text-slate-600 { color: #94a3b8 !important; }
+      .text-slate-500 { color: #64748b !important; }
+      .text-slate-400 { color: #64748b !important; }
+      /* header */
+      #navbar.bg-white\/80 { background-color: rgba(2,6,23,0.85) !important; }
+      /* inputs */
+      input, select, textarea { background-color: #1e293b !important; color: #f1f5f9 !important; border-color: #334155 !important; }
+      input::placeholder { color: #64748b !important; }
+      /* violet accents keep but adapt */
+      .bg-violet-50 { background-color: rgba(103,61,230,0.12) !important; }
+      .border-violet-200 { border-color: rgba(103,61,230,0.25) !important; }
+      .text-violet-700 { color: #a78bfa !important; }
+      .text-violet-600 { color: #8b5cf6 !important; }
+      /* emerald/amber/sky soft */
+      .bg-emerald-50, .bg-amber-50, .bg-sky-50 { background-color: rgba(255,255,255,0.04) !important; }
+      /* footer stays dark, already dark */
     }
     .skip-link { position: absolute; left: -9999px; top: 0; z-index: 100; }
     .skip-link:focus { left: 1rem; top: 1rem; padding: .6rem 1rem; background: #673de6; color: #fff; border-radius: .5rem; }
@@ -1430,17 +1464,20 @@
             <span class="h-px flex-1 bg-slate-200"></span>
           </div>
 
-          <!-- Role selection (Student / Parent / Teacher) -->
+          <!-- Role selection — har role ke liye (Student / Parent / Teacher / Institution) -->
           <fieldset>
             <legend class="mb-1.5 block text-[11px] font-semibold text-slate-600">I am a</legend>
-            <div class="grid grid-cols-3 gap-2" role="radiogroup" aria-label="Select your role">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" role="radiogroup" aria-label="Select your role">
               <button type="button" data-role="student" aria-pressed="true"
                       class="role-pill rounded-lg border border-violet-500 bg-violet-50 py-2.5 text-xs font-bold text-violet-700 transition">Student</button>
               <button type="button" data-role="parent" aria-pressed="false"
                       class="role-pill rounded-lg border border-slate-200 bg-white py-2.5 text-xs font-bold text-slate-600 transition hover:bg-slate-50">Parent</button>
               <button type="button" data-role="teacher" aria-pressed="false"
                       class="role-pill rounded-lg border border-slate-200 bg-white py-2.5 text-xs font-bold text-slate-600 transition hover:bg-slate-50">Teacher</button>
+              <button type="button" data-role="institution" aria-pressed="false"
+                      class="role-pill rounded-lg border border-slate-200 bg-white py-2.5 text-xs font-bold text-slate-600 transition hover:bg-slate-50">Institution</button>
             </div>
+            <p class="mt-2 text-[11px] leading-relaxed text-slate-500">Institution = School / Coaching / Tuition — admin console access.</p>
           </fieldset>
 
           <!-- Full name -->
@@ -1477,6 +1514,19 @@
               <option>NEET UG</option>
               <option>CBSE Class 12</option>
             </select>
+          </div>
+
+          <!-- Institution (institution only) -->
+          <div class="mt-4 hidden" id="inst-field">
+            <label for="su-inst" class="mb-1.5 block text-[11px] font-semibold text-slate-600">Institution name</label>
+            <div class="relative">
+              <svg viewBox="0 0 24 24" class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" aria-hidden="true"><use href="#i-building"/></svg>
+              <input type="text" id="su-inst" name="institution" autocomplete="organization" placeholder="Sunrise Public School"
+                     class="w-full rounded-xl border border-slate-200 bg-white py-2.5 pl-10 pr-3 text-sm text-slate-700 placeholder:text-slate-400 transition focus:border-violet-400 focus:outline-none focus:ring-2 focus:ring-violet-500/20 shadow-sm"
+                     aria-describedby="su-inst-error" aria-invalid="false" />
+            </div>
+            <p id="su-inst-error" class="mt-1.5 hidden text-xs font-medium text-rose-400" role="alert"></p>
+            <p class="mt-1.5 text-[11px] leading-relaxed text-slate-500">After sign-up you’ll configure batches, students & faculty in Campus Console.</p>
           </div>
 
           <!-- Submit → hands off to the app's REAL sign-up flow (password +
@@ -1699,7 +1749,9 @@
       else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     }
 
-    /* Role pills: Student shows the exam selector; parent/teacher do not. */
+    /* Role pills: Student shows exam, Institution shows institution name, others show none. */
+    const instField = $('#inst-field');
+    const instInput = $('#su-inst');
     $$('.role-pill').forEach(pill => {
       pill.addEventListener('click', () => {
         selectedRole = pill.dataset.role;
@@ -1714,6 +1766,13 @@
           p.classList.toggle('text-slate-600', !active);
         });
         examField.classList.toggle('hidden', selectedRole !== 'student');
+        if (instField) instField.classList.toggle('hidden', selectedRole !== 'institution');
+        // clear institution error when switching away
+        if (selectedRole !== 'institution') {
+          const ie = $('#su-inst-error');
+          if (ie) { ie.textContent=''; ie.classList.add('hidden'); }
+          if (instInput) instInput.classList.remove('border-rose-500/60');
+        }
       });
     });
 
@@ -1757,6 +1816,13 @@
         if (input.getAttribute('aria-invalid') === 'true') input.dispatchEvent(new Event('blur'));
       });
     });
+    if (instInput) {
+      instInput.addEventListener('input', () => {
+        const ie = $('#su-inst-error');
+        if (ie) { ie.textContent=''; ie.classList.add('hidden'); }
+        instInput.classList.remove('border-rose-500/60');
+      });
+    }
 
     /* Submit → validate → (POST to your API) → in-place confirmation */
     const submitBtn = $('#signup-submit');
@@ -1785,18 +1851,27 @@
 
       /* ------------------------------------------------------------------
          REAL SIGN-UP WIRING
-         The landing page never fakes an account: it hands the validated
-         details to the app at /?signup=1&…, where the shared <AuthForm />
-         prefills them and runs the actual sign-up (password + 6-digit email
-         verification, Supabase or local mode). No password ever travels in
-         the URL — it is only ever typed inside the app.
+         Hands validated details to the app at /?signup=1&… — AuthCard prefills
+         them and runs the REAL sign-up (password + 6-digit email verification).
+         Institution role is now first-class: passes institution name too.
          ------------------------------------------------------------------ */
+      const instVal = (instInput && instInput.value.trim()) || '';
+      // institution needs a name
+      if (selectedRole === 'institution' && !instVal) {
+        const ie = $('#su-inst-error');
+        if (ie) { ie.textContent = 'Please enter institution name.'; ie.classList.remove('hidden'); }
+        if (instInput) { instInput.classList.add('border-rose-500/60'); instInput.focus(); }
+        setLoading(false);
+        return;
+      }
       const params = new URLSearchParams();
       params.set('signup', '1');
       params.set('name', nameInput.value.trim());
       params.set('email', emailInput.value.trim());
       params.set('role', selectedRole);
       if (selectedRole === 'student') params.set('exam', $('#su-exam').value);
+      if (selectedRole === 'institution' && instVal) params.set('institution', instVal);
+      // Direct to signup tab — App's canAccessView + LoginPage will show AuthCard in signup mode
       window.location.href = '/?' + params.toString();
     });
 
