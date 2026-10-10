@@ -3,11 +3,12 @@
  * Re-sync the derived question-bank artifacts after editing questions in place
  * (e.g. rewriting explanations with scripts/solutions/*).
  *
- * Canonical inputs:  data/question-banks/jee-main-pyq.json, data/question-banks/neet.json
+ * Canonical input:   data/question-banks/jee-main-pyq.json
  * Refreshed outputs: data/question-banks/tests.json               (JEE tests embed full question objects)
  *                    data/question-banks/install-bundle.json      (JEE/WBJEE server installer / local seed)
  *                    data/question-banks/supabase/seed_question_banks.sql
- * NEET rows are content-only and are intentionally not copied into installable tests/banks.
+ * The NEET PYQ bank is generated separately (scripts/build-neet-pyq-bank.mjs)
+ * and is not embedded in these outputs.
  *
  * Usage: node scripts/refresh-question-bank-derivatives.mjs
  */
@@ -26,18 +27,19 @@ const write = (name, data) => {
 };
 
 const canonical = new Map();
-for (const q of [...read('jee-main-pyq.json'), ...read('neet.json')]) canonical.set(q.id, q);
+for (const q of read('jee-main-pyq.json')) canonical.set(q.id, q);
 
 let replaced = 0;
 const sync = (q) => {
   const c = canonical.get(q.id);
   // Preserve non-JEE bundled rows (for example WBJEE), which are sourced from
-  // their own canonical archive; the NEET content-only archive is not embedded.
+  // their own canonical archive.
   if (!c) return q;
   replaced += 1;
   return { ...q, ...c, testId: q.testId ?? c.testId };
 };
 
+// Retired NEET practice papers are dropped if an older export still carries them.
 const tests = read('tests.json')
   .filter((t) => !String(t.id).startsWith('neet-practice-'))
   .map((t) => ({ ...t, questions: t.questions.map(sync) }));

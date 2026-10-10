@@ -13,7 +13,7 @@ import { Chip } from '../ui/Chip';
 
 /**
  * Staff panel: install the question banks that ship with School-Connect
- * (JEE Main and WBJEE PYQ papers, plus NEET practice sets).
+ * (JEE Main and WBJEE PYQ papers, plus the NEET-UG / AIPMT PYQ bank).
  *
  * Nothing is fetched until the panel is opened — the dashboards render this on
  * every visit and the list is only interesting when someone wants to install.
@@ -177,7 +177,7 @@ export const QuestionBankManager: React.FC = () => {
           <Database className="w-4 h-4 text-cyan-400" />
           Question banks
           <span className="hidden sm:inline text-[11px] font-medium text-slate-400">
-            JEE Main + WBJEE PYQ papers · NEET practice sets
+            JEE Main + WBJEE PYQ papers · NEET-UG PYQ
           </span>
         </span>
         <span className="text-[11px] font-semibold text-cyan-300">{open ? 'Hide' : 'Install / update'}</span>
@@ -308,7 +308,7 @@ export const QuestionBankManager: React.FC = () => {
                         ))}
                         {bank.tests.length > 6 && (
                           <li className="text-slate-600">
-                            … + {bank.tests.length - 6} more chapter papers
+                            … + {bank.tests.length - 6} more papers
                           </li>
                         )}
                       </ul>

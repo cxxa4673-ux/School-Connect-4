@@ -388,7 +388,8 @@ export function registerPlatformContent(
     // rows that were withdrawn earlier.
     const runDelete = (visibleOnly: boolean) => {
       let q = (db as any).from('questions').delete({ count: 'exact' });
-      q = scope === 'mine' ? q.eq('author_id', uid) : q.neq('id', '__never__');
+      // Platform-owned bank rows (migration 20261009100000) are never "mine" to purge.
+      q = scope === 'mine' ? q.eq('author_id', uid).eq('platform_owned', false) : q.neq('id', '__never__');
       q = applyQuestionBankFilters(q, filters);
       if (visibleOnly) q = (q as any).is('deleted_at', null);
       return q as PromiseLike<{ error: any; count: number | null }>;

@@ -82,6 +82,7 @@ import {
   filterScopedMarketplace,
   getScopedQueryFilter,
 } from '../lib/userScope';
+import { dropRetiredRecords } from '../lib/retiredContent';
 import { deriveAvailableExams } from '../lib/examCatalog';
 import { hydrateSyllabusChapter, mergePublishedSyllabus } from '../lib/syllabusHydration';
 import { UpsertResult } from '../services/dataService';
@@ -1058,7 +1059,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   );
 
   const [tests, setTests] = useState<Test[]>(() =>
-    loadLocal(bootIsDemo ? 'tests' : `tests_${bootProfile?.id}`, seedIfDemo(INITIAL_TESTS, [] as Test[]))
+    dropRetiredRecords(loadLocal(bootIsDemo ? 'tests' : `tests_${bootProfile?.id}`, seedIfDemo(INITIAL_TESTS, [] as Test[])))
   );
 
   const [activeTest, setActiveTest] = useState<Test | null>(null);
@@ -1146,7 +1147,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     );
     // Older builds cached q_bio_1 ("NEET 2024 Main Paper") under real users.
     // Remove seed IDs before the first render, not only after account hydration.
-    return bootIsDemo ? cached : stripDemoRecords(cached, bootProfile);
+    return bootIsDemo ? dropRetiredRecords(cached) : stripDemoRecords(cached, bootProfile);
   });
 
   const [syllabus, setSyllabus] = useState<SyllabusChapter[]>(() =>
@@ -1592,13 +1593,13 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       setDailyGoals(loadLocal('dailyGoals', INITIAL_DAILY_GOALS));
       setChannels(loadLocal('channels', INITIAL_CHANNELS));
       setChatMessages(loadLocal('chatMessages', INITIAL_CHAT_MESSAGES));
-      setTests(loadLocal('tests', INITIAL_TESTS));
+      setTests(dropRetiredRecords(loadLocal('tests', INITIAL_TESTS)));
       setInstitution(loadLocal('institution', INITIAL_INSTITUTION));
       setCurrentExamState(loadLocal<ExamType>('currentExam', 'JEE Main'));
       setActiveChannelId(loadLocal<string>('activeChannelId', 'chan_stu_tch_phy'));
       setStudentSyllabusRecords(loadLocal('studentSyllabusRecords', INITIAL_STUDENT_SYLLABUS_RECORDS));
       setMarketplaceItems(loadLocal('marketplaceItems', INITIAL_MARKETPLACE_ITEMS));
-      setQuestions(loadLocal('questions', SAMPLE_QUESTIONS));
+      setQuestions(dropRetiredRecords(loadLocal('questions', SAMPLE_QUESTIONS)));
       setSyllabus(loadLocal('syllabus', INITIAL_SYLLABUS));
     } else {
       // Real user: strictly isolate mock data!
@@ -1630,10 +1631,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       setActiveChannelId((prev) => (prev && ownChannels.some((c) => c.id === prev) ? prev : ''));
 
       // Scoped tests:
-      const allSavedTests = [
+      const allSavedTests = dropRetiredRecords([
         ...loadLocal<Test[]>(`tests_${currentUser.id}`, []),
         ...stripDemoRecords(loadLocal<Test[]>('tests', []), currentUser),
-      ];
+      ]);
       const userTests = filterScopedTests(allSavedTests, currentUser);
       setTests(userTests);
 
@@ -1916,7 +1917,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       saveLocal(`marketplaceItems_${currentUser.id}`, marketplaceItems);
     }
   }, [marketplaceItems, currentUser, accountDataReady]);
-  useEffect(() => saveLocal('exams', exams), [exams]);
+  useEffect(() => { saveLocal('exams', exams); try{ window.dispatchEvent(new CustomEvent('sc:exams-updated')); }catch{} }, [exams]);
 
   // DERIVED EXAM CATALOGUE — see src/lib/examCatalog.ts. The admin-managed
   // `exams` list stays the curated base; any exam with real content (a bank
@@ -2660,7 +2661,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         // current exam once, caches it in IndexedDB under a server version, and
         // screens hydrate text on demand (`hydrateQuestions`).
         const [testsDb, marketplaceDb, examsDb, classesDb, institutionDb, ssrDb, syllabusDb, bookmarksDb, dailyGoalsDb] = await Promise.all([
-          fetchCollection('tests', testFilter),
+          fetchCollection('tests', testFilter).then((rows) => dropRetiredRecords(rows)),
           fetchCollection('marketplaceItems'),
           fetchCollection('exams'),
           fetchCollection('classes'),
@@ -2702,7 +2703,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
                 !serverIds.has(t.id) &&
                 t.authorId === currentUser.id
             );
-            return [...mine, ...scopedTests];
+            return dropRetiredRecords([...mine, ...scopedTests]);
           });
 
           // Same merge rule as questions/tests: the server copy wins for every
@@ -2820,7 +2821,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         setDataSyncErrors({ ...getCollectionErrors() });
         return;
       }
-      const safeBank = isDemo ? serverRows : stripDemoRecords(serverRows, currentUser);
+      const safeBank = stripDemoRecords(serverRows, currentUser);
       // Demo accounts keep their seeded questions when the database is empty.
       if (isDemo && safeBank.length === 0) return;
       setQuestions((prev) => {

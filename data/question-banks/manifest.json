@@ -1,7 +1,7 @@
 {
   "generatedAt": "2026-10-08T17:25:56.317Z",
   "generator": "scripts/build-question-banks.mjs",
-  "format": "JEE/WBJEE outputs use School-Connect Question/Test interfaces. neet.json is a content-only archive and intentionally not installable.",
+  "format": "JEE/WBJEE outputs use School-Connect `Question` / `Test` interfaces. The NEET PYQ bank is built separately by scripts/build-neet-pyq-bank.mjs into data/question-banks/neet-pyq/ (lazy-loaded by the installer). The retired NEET practice set (NCERT sets + neet-cbt sample) is no longer shipped.",
   "files": {
     "jee-main-pyq.json": {
       "questions": 370,
@@ -23,10 +23,6 @@
         "Hard": 54
       },
       "numerical": 73
-    },
-    "neet.json": {
-      "questions": 144,
-      "format": "content-only archive"
     },
     "tests.json": {
       "tests": 5,
@@ -50,14 +46,12 @@
         "jee-main-pyq-2026",
         "wbjee-pyq-2009-2025"
       ],
-      "note": "NEET is excluded because its question archive no longer includes row classification metadata."
+      "note": "Consumed by the in-app \"Question banks\" installer (src/server/questionBanks.ts). NEET is not part of this bundle: the NEET PYQ bank is lazy-loaded from data/question-banks/neet-pyq/."
     }
   },
   "licences": {
     "JEE Main PYQ (questions)": "ExamOven Non-Commercial licence (github.com/Samkarya/online-exam-questions) – free for personal/educational use, commercial use requires permission from ExamOven.",
-    "JEE Main 2025 solutions + corrections": "School-Connect original content – free to use inside School-Connect.",
-    "NEET School-Connect set": "School-Connect original content – free to use inside School-Connect.",
-    "NEET community sample set": "MIT licence (github.com/AkashPriyadarshii/neet-cbt) – community sample, verify against NCERT."
+    "JEE Main 2025 solutions + corrections": "School-Connect original content – free to use inside School-Connect."
   },
   "papers": [
     {
@@ -404,20 +398,6 @@
         43,
         45
       ]
-    }
-  ],
-  "neet": [
-    {
-      "bank": "NEET UG Practice Set – School-Connect Original",
-      "source": "Authored for School-Connect (NCERT Class 11–12 based). Original content, free to use in the app; verify against NCERT before publishing.",
-      "total": 80,
-      "kept": 80
-    },
-    {
-      "bank": "Sample bank (SAMPLE)",
-      "source": "Community practice questions. SAMPLE ONLY — verify against NCERT before trusting.",
-      "total": 64,
-      "kept": 64
     }
   ]
 }

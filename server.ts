@@ -5325,10 +5325,12 @@ app.delete('/api/auth/account', accountDeleteLimiter, async (req: Request, res: 
     const wiped: Record<string, number> = {};
     const failures: string[] = [];
 
-    /** Best-effort `DELETE FROM <table> WHERE <column> = <uid>`. */
-    const wipe = async (table: string, column: string, label: string) => {
+    /** Best-effort `DELETE FROM <table> WHERE <column> = <uid>`, minus `keep` rows. */
+    const wipe = async (table: string, column: string, label: string, keep?: { column: string; value: boolean }) => {
       try {
-        const { error, count } = await admin.from(table).delete({ count: 'exact' }).eq(column, uid);
+        let query = admin.from(table).delete({ count: 'exact' }).eq(column, uid);
+        if (keep) query = query.eq(keep.column, keep.value);
+        const { error, count } = await query;
         if (error) {
           console.warn(`[delete-account] wipe ${label} failed:`, error.message);
           failures.push(label);
@@ -5350,9 +5352,12 @@ app.delete('/api/auth/account', accountDeleteLimiter, async (req: Request, res: 
     await wipe('test_attempts', 'user_id', 'testAttempts');
     await wipe('daily_goals', 'user_id', 'dailyGoals');
     await wipe('bookmarks', 'user_id', 'bookmarks');
-    await wipe('tests', 'author_id', 'tests');
-    await wipe('questions', 'author_id', 'questions');
-    await wipe('questions', 'teacher_id', 'questionsByTeacher');
+    // Platform-owned bank rows carry the installer's id but belong to the platform
+    // (migration 20261009100000), so the wipe keeps them.
+    const platformKeep = { column: 'platform_owned', value: false };
+    await wipe('tests', 'author_id', 'tests', platformKeep);
+    await wipe('questions', 'author_id', 'questions', platformKeep);
+    await wipe('questions', 'teacher_id', 'questionsByTeacher', platformKeep);
     await wipe('chat_messages', 'sender_id', 'chatMessages');
     await wipe('marketplace_items', 'author_id', 'marketplaceItems');
     /* FIX(2026-09-19/S-3): rows that SURVIVE the account but referenced it.
@@ -6242,6 +6247,53 @@ app.get('/api/institutions/public/detail', directoryLimiter, async (req: Request
     };
   });
   res.json({ ok: true, institution: listing, reviews });
+});
+
+/** GET /api/exams/public — exam catalog for the landing (no auth, no PII).
+ *  Returns the same catalog the app's dropdowns use: admin base + every exam
+ *  that actually has questions. Landing's JS fetches this so "jo exam website
+ *  pe hai wahi dikhe" even for a first-time visitor with empty localStorage.
+ */
+app.get('/api/exams/public', directoryLimiter, async (_req: Request, res: Response) => {
+  const DEFAULT_EXAMS: string[] = ['Boards','JEE Main','JEE Advanced','WBJEE','NEET UG','CUET UG','NDA / CDS','Other'];
+  const normalize = (v: unknown): string => String(v ?? '').trim().replace(/\s+/g, ' ');
+  const mergeWithDefaults = (saved: unknown, defaults: string[]): string[] => {
+    const list = Array.isArray(saved) ? (saved as unknown[]).filter(Boolean) as string[] : [];
+    if (!list.length) return [...defaults];
+    const set = new Set(defaults);
+    const extras = [...new Set(list.filter(s => typeof s==='string' && (s as string).trim() && !set.has((s as string).trim())))];
+    return [...defaults, ...extras];
+  };
+  // Prefer anon so this works even when only the public URL+anon key are set.
+  const db = getSupabaseAnonRest() || getSupabaseRest();
+  if (!db) {
+    return res.json({ ok: true, exams: DEFAULT_EXAMS });
+  }
+  try {
+    const [examsRes, questionsRes] = await Promise.all([
+      db.from('exam_options').select('label').limit(200),
+      // Distinct exam_type values — public catalog must include exams that only exist via content.
+      db.from('questions').select('exam_type').limit(2000),
+    ]);
+    const examLabels = !examsRes.error && Array.isArray(examsRes.data)
+      ? (examsRes.data as Array<{label?: string}>).map(r => normalize(r.label)).filter(Boolean)
+      : [];
+    const base = mergeWithDefaults(examLabels, DEFAULT_EXAMS);
+    // Collect distinct exam_types from questions (up to 2000 rows; enough to surface every exam the bank covers).
+    const qExams = !questionsRes.error && Array.isArray(questionsRes.data)
+      ? [...new Set((questionsRes.data as Array<{exam_type?: string}>).map(r => normalize(r.exam_type)).filter(Boolean))]
+      : [];
+    // Merge derived exams the same way deriveAvailableExams does (dedup + keep base order, then add unseen).
+    const seenLower = new Set(base.map(e => e.toLowerCase()));
+    const derived = qExams.filter(e => e && e.length <= 60 && !seenLower.has(e.toLowerCase()));
+    const merged = [...base, ...derived];
+    // Validate length centrally so a corrupt row never poisons the landing.
+    const cleaned = merged.filter(e => e && e.length <= 60);
+    res.setHeader('Cache-Control', 'public, max-age=60');
+    return res.json({ ok: true, exams: cleaned });
+  } catch {
+    return res.json({ ok: true, exams: DEFAULT_EXAMS });
+  }
 });
 
 /** POST /api/institution-join/request — a student/parent asks to join. */

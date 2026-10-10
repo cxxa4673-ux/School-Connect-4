@@ -9,10 +9,13 @@
  *      world-readable embedded copy in `tests.questions` never carries an
  *      answer key, while the `questions` rows do.
  */
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, beforeAll } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
+import { parseCsv } from '../../lib/bulkUpload';
+import { datedNeetPyqError } from '../../lib/neetPyqQuestionFormat';
 import {
+  type QuestionBank,
   listQuestionBanks,
   getQuestionBank,
   loadQuestionBank,
@@ -23,6 +26,7 @@ import {
   stripAnswerKey,
   installBank,
   INSTALL_CHUNK,
+  INSTALL_TEST_CHUNK,
   type UpsertClient,
 } from '../questionBanks';
 
@@ -35,7 +39,7 @@ const ANSWER_KEYS = [
 describe('bundled question banks', () => {
   const banks = listQuestionBanks();
 
-  it('ships installable JEE Main and WBJEE banks, but not the metadata-free NEET archive', () => {
+  it('ships installable JEE Main and WBJEE banks, and not the retired NEET practice set', () => {
     const ids = banks.map((b) => b.id);
     expect(ids).toContain('jee-main-pyq-2025');
     expect(ids).toContain('jee-main-pyq-2026');
@@ -45,6 +49,8 @@ describe('bundled question banks', () => {
     expect(ids).toContain('jee-main-pyq-eg-physics');
     expect(ids).toContain('jee-main-pyq-eg-chemistry');
     expect(ids).toContain('jee-main-pyq-eg-mathematics');
+    // The NEET-UG / AIPMT PYQ bank (2000–2025, lazily loaded).
+    expect(ids).toContain('neet-ug-pyq-2000-2025');
     for (const b of banks) {
       expect(b.questionCount).toBeGreaterThan(0);
       expect(b.tests.length).toBeGreaterThan(0);
@@ -52,18 +58,12 @@ describe('bundled question banks', () => {
     }
   });
 
-  it('keeps the NEET archive content-only and outside the install bundle', () => {
-    const archivePath = path.resolve(__dirname, '../../../data/question-banks/neet.json');
-    const archive = JSON.parse(fs.readFileSync(archivePath, 'utf8')) as Record<string, unknown>[];
-    expect(archive).toHaveLength(144);
+  it('no longer ships the retired NEET practice set or its content archive', () => {
+    const dataDir = path.resolve(__dirname, '../../../data/question-banks');
+    expect(fs.existsSync(path.join(dataDir, 'neet.json'))).toBe(false);
+    expect(fs.existsSync(path.join(dataDir, 'sources/neet_original_bank.json'))).toBe(false);
     expect(getQuestionBank('neet-ug-practice')).toBeNull();
-    for (const q of archive) {
-      expect(Object.keys(q).sort()).toEqual(['correctOptionIndex', 'explanation', 'id', 'options', 'questionText'].sort());
-      expect(typeof q.questionText).toBe('string');
-      expect(Array.isArray(q.options)).toBe(true);
-      expect(typeof q.correctOptionIndex).toBe('number');
-      expect(typeof q.explanation).toBe('string');
-    }
+    expect(allBankTestIds().some((id) => id.startsWith('neet-practice-'))).toBe(false);
   });
 
   it('registers all extracted WBJEE PYQs under the correct year papers', () => {
@@ -115,10 +115,11 @@ describe('bundled question banks', () => {
     expect(q.explanation).toContain('169.68');
   });
 
-  it('flags only the big ExamGOAL banks as supabase-only', () => {
+  it('flags only the big lazily loaded banks as supabase-only', () => {
+    const lazy = (id: string) => id.startsWith('jee-main-pyq-eg-') || id === 'neet-ug-pyq-2000-2025';
     for (const b of banks) {
-      expect(Boolean(b.supabaseOnly)).toBe(b.id.startsWith('jee-main-pyq-eg-'));
-      expect(isSupabaseOnlyBank(b.id)).toBe(b.id.startsWith('jee-main-pyq-eg-'));
+      expect(Boolean(b.supabaseOnly), b.id).toBe(lazy(b.id));
+      expect(isSupabaseOnlyBank(b.id), b.id).toBe(lazy(b.id));
     }
   });
 
@@ -160,7 +161,7 @@ describe('bundled question banks', () => {
         expect(['Easy', 'Medium', 'Hard']).toContain(q.difficulty);
       }
     }
-  }, 15_000);
+  }, 60_000);
 
   it('bundle on disk matches what the module exposes (regenerate with scripts/build-question-banks.mjs)', () => {
     const file = path.resolve(__dirname, '../../../data/question-banks/install-bundle.json');
@@ -190,6 +191,84 @@ describe('bundled question banks', () => {
     // counter (count of questions per test_id) reports the FULL bank.
     for (const q of bank!.questions) expect(typeof q.testId).toBe('string');
   });
+
+  it('the NEET PYQ bank stays OUT of the sync bundle and loads lazily', async () => {
+    expect(getQuestionBank('neet-ug-pyq-2000-2025')).toBeNull();
+    const bank = await loadQuestionBank('neet-ug-pyq-2000-2025');
+    expect(bank?.id).toBe('neet-ug-pyq-2000-2025');
+    expect(bank!.tests).toHaveLength(35);
+    expect(bank!.questions).toHaveLength(6520);
+    for (const q of bank!.questions) expect(typeof q.testId).toBe('string');
+  }, 60_000);
+});
+
+describe('NEET-UG / AIPMT PYQ bank', () => {
+  let bank: QuestionBank;
+  const summary = listQuestionBanks().find((b) => b.id === 'neet-ug-pyq-2000-2025')!;
+  beforeAll(async () => {
+    bank = (await loadQuestionBank('neet-ug-pyq-2000-2025'))!;
+  }, 60_000);
+
+  it('lists 35 papers and 6,520 single-correct questions for 2000–2025', () => {
+    expect(summary.exam).toBe('NEET UG');
+    expect(summary.questionCount).toBe(6520);
+    expect(summary.tests).toHaveLength(35);
+    expect(Math.min(...bank.questions.map((q) => q.year))).toBe(2000);
+    expect(Math.max(...bank.questions.map((q) => q.year))).toBe(2025);
+    const bySubject = Object.fromEntries(
+      ['Physics', 'Chemistry', 'Biology'].map((s) => [s, bank.questions.filter((q) => q.subject === s).length])
+    );
+    expect(bySubject).toEqual({ Physics: 1630, Chemistry: 1630, Biology: 3260 });
+  });
+
+  it('is exactly the content-only archive, row for row', () => {
+    const dir = path.resolve(__dirname, '../../../data/neet-pyq/import');
+    const files = fs.readdirSync(dir).filter((f) => /^neet-pyq-.*\.csv$/.test(f)).sort();
+    const archive = files.flatMap((f) => {
+      const [header, ...rows] = parseCsv(fs.readFileSync(path.join(dir, f), 'utf8'));
+      return rows.map((cells) => Object.fromEntries(header.map((k, i) => [k, cells[i] ?? ''])));
+    });
+    expect(archive).toHaveLength(bank.questions.length);
+    const letter: Record<string, number> = { a: 0, b: 1, c: 2, d: 3 };
+    bank.questions.forEach((q, i) => {
+      const row = archive[i];
+      expect(q.questionText, q.id).toBe(row.questionText);
+      expect(q.options, q.id).toEqual([row.optionA, row.optionB, row.optionC, row.optionD]);
+      expect(q.correctOptionIndex, q.id).toBe(letter[row.correctOption]);
+      expect(q.explanation, q.id).toBe(row.explanation);
+    });
+  });
+
+  it('satisfies the app\'s own dated-PYQ contract on every question', () => {
+    for (const q of bank.questions) {
+      expect(datedNeetPyqError({ ...q }), q.id).toBeNull();
+    }
+  });
+
+  it('keeps each test resolving its own questions and marks the cancelled sitting', () => {
+    const byId = new Map(bank.questions.map((q) => [q.id, q]));
+    for (const t of bank.tests) {
+      for (const id of t.questionIds) expect(byId.get(id)?.testId, id).toBe(t.id);
+    }
+    const cancelled = bank.tests.filter((t) => /CANCELLED/.test(t.title));
+    expect(cancelled.map((t) => t.id)).toEqual(['neet-pyq-2015-05-03-aipmt-original-sitting-cancelled']);
+    expect(cancelled[0].instructions.join(' ')).toMatch(/cancelled/i);
+  });
+});
+
+describe('bankToRows · NEET PYQ attribution', () => {
+  it('attributes dated NEET papers to the installer (DB guard) and leaves the rest unattributed', async () => {
+    const bank = (await loadQuestionBank('neet-ug-pyq-2000-2025'))!;
+    const { tests, questions } = bankToRows(bank, 'staff-9');
+    const isDated = (label: string | null) => /^\d{4}-\d{2}-\d{2} \| (?:NEET-UG|AIPMT) \| /.test(label ?? '');
+    const dated = questions.filter((q) => isDated(q.shift_or_set));
+    const undated = questions.filter((q) => !isDated(q.shift_or_set));
+    expect(dated).toHaveLength(3560);
+    expect(undated).toHaveLength(2960);
+    expect(dated.every((q) => q.author_id === 'staff-9')).toBe(true);
+    expect(undated.every((q) => q.author_id === null)).toBe(true);
+    expect(tests.every((t) => t.author_id === 'staff-9')).toBe(true);
+  });
 });
 
 describe('bankToRows', () => {
@@ -201,7 +280,7 @@ describe('bankToRows', () => {
     expect(Object.keys(t).sort()).toEqual(
       [
         'author_id', 'author_name', 'chapter', 'difficulty', 'duration_minutes', 'id', 'institution_id',
-        'instructions', 'is_public', 'marks_per_question', 'negative_marks', 'questions', 'series_title',
+        'instructions', 'is_public', 'marks_per_question', 'negative_marks', 'platform_owned', 'questions', 'series_title',
         'subject', 'target_exam', 'test_type', 'title', 'total_marks', 'year',
       ].sort()
     );
@@ -210,7 +289,7 @@ describe('bankToRows', () => {
       [
         'author_id', 'chapter', 'correct_option_index', 'correct_option_indices', 'difficulty', 'exam_type',
         'explanation', 'formula_used', 'id', 'key_concept', 'numerical_answer', 'numerical_tolerance', 'options',
-        'question_text', 'question_type', 'shift_or_set', 'subject', 'tags', 'test_id', 'topic', 'year',
+        'platform_owned', 'question_text', 'question_type', 'shift_or_set', 'subject', 'tags', 'test_id', 'topic', 'year',
       ].sort()
     );
   });
@@ -224,6 +303,14 @@ describe('bankToRows', () => {
       expect(t.negative_marks).toBe(1);
     }
     expect(bankToRows(bank, null).tests[0].author_id).toBeNull();
+  });
+
+  it('flags every bank row platform-owned, so the installer id grants no write access', () => {
+    // The installer id is kept for attribution only; ownership stays with the platform.
+    const attributed = bankToRows(bank, 'staff-1');
+    expect(attributed.tests.every((t) => t.platform_owned === true)).toBe(true);
+    expect(attributed.questions.every((q) => q.platform_owned === true)).toBe(true);
+    expect(bankToRows(bank, null).questions.every((q) => q.platform_owned === true)).toBe(true);
   });
 
   it('never embeds an answer key in the world-readable tests row', () => {
@@ -356,6 +443,19 @@ describe('installBank', () => {
     for (const c of calls) expect(c.onConflict).toBe('id');
     for (const c of qCalls) expect(c.rows.length).toBeLessThanOrEqual(INSTALL_CHUNK);
   });
+
+  it('writes the NEET PYQ papers a few at a time, then every question in chunks', async () => {
+    const bank = (await loadQuestionBank('neet-ug-pyq-2000-2025'))!;
+    const { client, calls } = fakeClient();
+    const counts = await installBank(client, bank, 'staff-1');
+    expect(counts).toEqual({ tests: 35, questions: 6520 });
+    const testCalls = calls.filter((c) => c.table === 'tests');
+    expect(testCalls.every((c) => c.rows.length <= INSTALL_TEST_CHUNK)).toBe(true);
+    expect(testCalls.reduce((n, c) => n + c.rows.length, 0)).toBe(35);
+    const questionCalls = calls.filter((c) => c.table === 'questions');
+    expect(questionCalls.every((c) => c.rows.length <= INSTALL_CHUNK)).toBe(true);
+    expect(questionCalls.reduce((n, c) => n + c.rows.length, 0)).toBe(6520);
+  }, 60_000);
 
   it('stops at the first failing write and surfaces which table failed', async () => {
     const bank = getQuestionBank('jee-main-pyq-2025')!;

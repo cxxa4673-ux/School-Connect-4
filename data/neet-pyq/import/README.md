@@ -1,6 +1,13 @@
 # NEET/AIPMT PYQ — content-only archive
 
-This folder contains **6,520 question rows across 35 AIPMT/NEET paper sittings**, covering 2000–2025. The current CSVs have been stripped of per-question classification metadata; they are **not ready for direct BulkContentUpload** until that metadata is independently re-verified and added back.
+> **Installable bank:** the Question Bank panel installs the 35 papers from
+> `data/question-banks/neet-pyq/neet-ug-pyq-2000-2025.json` (built by
+> `scripts/build-neet-pyq-bank.mjs`). That bank restores the paper and subject
+> metadata from the pre-PR #169 export (git `4e005a3c`) and checks every row against
+> the CSVs in this folder. These CSVs themselves stay content-only, and
+> `BulkContentUpload` still cannot import them directly.
+
+This folder contains **6,520 question rows across 35 AIPMT/NEET paper sittings**, covering 2000–2025. The current CSVs have been stripped of per-question classification metadata; they are **not ready for direct BulkContentUpload**. The installable bank (see below) carries the classification that the export recorded before that change.
 
 ## Fields retained in every question row
 
