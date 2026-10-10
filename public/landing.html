@@ -641,17 +641,17 @@
          AuthCard.tsx EXAMS + the NCERT / syllabus modules).
          ===================================================================== -->
     <section aria-label="Exam coverage" class="border-y border-slate-200 bg-slate-50">
-      <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-        <div class="reveal flex flex-col items-center gap-5 sm:flex-row sm:justify-between">
-          <p class="text-center text-sm font-medium text-slate-600 sm:text-left">
-            Built around the exams you are actually sitting for
+      <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+        <div class="reveal flex flex-col items-center gap-6">
+          <p class="text-center text-sm font-medium text-slate-600">
+            Built around the exams you are actually sitting for — one workspace
           </p>
-          <ul class="flex flex-wrap items-center justify-center gap-2.5">
-            <li class="card-premium cursor-default rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-[13px] font-semibold text-slate-700 hover:border-violet-300 hover:bg-violet-50 hover:text-violet-700 shadow-sm">JEE Main</li>
-            <li class="card-premium cursor-default rounded-full border border-slate-700/80 bg-slate-900/70 px-3.5 py-1.5 text-[13px] font-semibold text-slate-200 hover:border-violet-300 hover:bg-violet-50 hover:text-violet-700" style="transition-delay:.04s">JEE Advanced</li>
-            <li class="card-premium cursor-default rounded-full border border-slate-700/80 bg-slate-900/70 px-3.5 py-1.5 text-[13px] font-semibold text-slate-200 hover:border-emerald-300 hover:bg-emerald-50 hover:text-emerald-700" style="transition-delay:.08s">NEET UG</li>
-            <li class="card-premium cursor-default rounded-full border border-slate-700/80 bg-slate-900/70 px-3.5 py-1.5 text-[13px] font-semibold text-slate-200 hover:border-amber-300 hover:bg-amber-50 hover:text-amber-700" style="transition-delay:.12s">CBSE Class 12</li>
-            <li class="card-premium cursor-default rounded-full border border-slate-700/80 bg-slate-900/70 px-3.5 py-1.5 text-[13px] font-semibold text-slate-200 hover:border-amber-300 hover:bg-amber-50 hover:text-amber-700" style="transition-delay:.16s">NCERT</li>
+          <ul class="grid grid-cols-3 sm:grid-cols-5 gap-3 w-full max-w-3xl">
+            <li class="card-premium cursor-default flex items-center gap-2 rounded-2xl border border-slate-200 bg-white px-3.5 py-3 text-sm font-semibold text-slate-700 hover:border-violet-300 hover:bg-violet-50 hover:text-violet-700 shadow-sm justify-center"><img src="https://images.unsplash.com/photo-1434030216411-0b793f4b417d?q=80&w=100&auto=format&fit=crop" alt="JEE" class="h-7 w-7 rounded-lg object-cover hidden sm:block" loading="lazy" /> JEE Main</li>
+            <li class="card-premium cursor-default rounded-full border border-slate-700/80 bg-slate-900/70 px-3.5 py-1.5 text-[13px] font-semibold text-slate-200 hover:border-violet-300 hover:bg-violet-50 hover:text-violet-700" style="transition-delay:.04s"><span class="hidden sm:inline"><img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=100&auto=format&fit=crop" alt="JEE Advanced" class="h-7 w-7 rounded-lg object-cover mr-2 hidden sm:inline-block" loading="lazy" /></span>JEE Adv</li>
+            <li class="card-premium cursor-default rounded-full border border-slate-700/80 bg-slate-900/70 px-3.5 py-1.5 text-[13px] font-semibold text-slate-200 hover:border-emerald-300 hover:bg-emerald-50 hover:text-emerald-700" style="transition-delay:.08s"><img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?q=80&w=100&auto=format&fit=crop" alt="NEET" class="h-7 w-7 rounded-lg object-cover hidden sm:inline-block mr-1" loading="lazy" /> NEET UG</li>
+            <li class="card-premium cursor-default rounded-full border border-slate-700/80 bg-slate-900/70 px-3.5 py-1.5 text-[13px] font-semibold text-slate-200 hover:border-amber-300 hover:bg-amber-50 hover:text-amber-700" style="transition-delay:.12s"><img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?q=80&w=100&auto=format&fit=crop" alt="CBSE" class="h-7 w-7 rounded-lg object-cover hidden sm:inline-block mr-1" loading="lazy" /> CBSE Class 12</li>
+            <li class="card-premium cursor-default rounded-full border border-slate-700/80 bg-slate-900/70 px-3.5 py-1.5 text-[13px] font-semibold text-slate-200 hover:border-amber-300 hover:bg-amber-50 hover:text-amber-700" style="transition-delay:.16s"><img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=100&auto=format&fit=crop" alt="NCERT" class="h-7 w-7 rounded-lg object-cover hidden sm:inline-block mr-1" loading="lazy" /> NCERT</li>
           </ul>
         </div>
       </div>
@@ -707,7 +707,8 @@
                 <li class="flex gap-2"><svg viewBox="0 0 24 24" class="mt-0.5 h-4 w-4 shrink-0 text-violet-600" aria-hidden="true"><use href="#i-check"/></svg> Sectional nav · Palette legend</li>
               </ul>
             </div>
-            <div class="order-1 lg:order-2 grid h-56 place-items-center rounded-2xl border border-slate-200 bg-gradient-to-br from-violet-50 via-white to-indigo-50 p-4">
+            <div class="order-1 lg:order-2 relative h-56 overflow-hidden rounded-2xl border border-slate-200 bg-gradient-to-br from-violet-50 via-white to-indigo-50 p-4">
+              <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=600&auto=format&fit=crop" alt="Laptop showing online mock test interface — NTA pattern" class="absolute inset-0 h-full w-full object-cover opacity-10" loading="lazy" />
               <div class="w-full max-w-sm rounded-xl border border-slate-200 bg-white shadow-sm p-3 text-left">
                 <div class="flex items-center gap-1.5 mb-3"><span class="h-2 w-2 rounded-full bg-red-400"></span><span class="h-2 w-2 rounded-full bg-amber-400"></span><span class="h-2 w-2 rounded-full bg-emerald-400"></span><span class="ml-auto text-[10px] font-semibold text-emerald-600">Live preview</span></div>
                 <div class="flex items-center gap-2 mb-2"><span class="rounded bg-amber-50 border border-amber-200 px-2 py-1 font-mono text-xs font-bold text-amber-700">02:41:07</span><span class="rounded border border-slate-200 bg-slate-50 px-2 py-1 text-xs text-slate-600">Q7 / 30</span></div>
@@ -719,7 +720,8 @@
 
           <!-- Row 2 — PYQ + AI (image right) -->
           <div class="reveal grid gap-8 lg:grid-cols-[0.9fr_1.1fr] items-center rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8" data-delay="80">
-            <div class="grid h-56 place-items-center rounded-2xl border border-slate-200 bg-white p-4">
+            <div class="relative h-56 overflow-hidden rounded-2xl border border-slate-200 bg-white p-4">
+              <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=600&auto=format&fit=crop" alt="Students with PYQ books — topic-wise practice" class="absolute inset-0 h-full w-full object-cover opacity-10" loading="lazy" />
               <div class="w-full max-w-sm space-y-2">
                 <div class="rounded-xl border border-violet-200 bg-violet-50 p-3 flex items-center gap-2"><svg viewBox="0 0 24 24" class="h-4 w-4 text-violet-600" aria-hidden="true"><use href="#i-sparkles"/></svg><span class="text-xs font-semibold text-violet-700">Weak: Rotational motion — 42%</span><span class="ml-auto rounded-full bg-violet-600 px-2 py-0.5 text-[10px] font-bold text-white">6 queued</span></div>
                 <div class="rounded-xl border border-slate-200 bg-white p-3 flex items-center gap-2"><span class="h-8 w-8 rounded-lg bg-emerald-50 border border-emerald-200 grid place-items-center"><svg viewBox="0 0 24 24" class="h-4 w-4 text-emerald-600" aria-hidden="true"><use href="#i-file-text"/></svg></span><div class="text-xs"><div class="font-semibold text-slate-900">PYQs 2016–2024</div><div class="text-slate-500">JEE · NEET · CBSE</div></div><span class="ml-auto text-xs font-semibold text-slate-500">Filter →</span></div>
@@ -745,7 +747,8 @@
                 <li class="flex gap-2"><svg viewBox="0 0 24 24" class="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true"><use href="#i-check"/></svg> NCERT in-app · Coverage bar</li>
               </ul>
             </div>
-            <div class="grid h-56 place-items-center rounded-2xl border border-slate-200 bg-gradient-to-br from-amber-50 via-white to-emerald-50 p-4">
+            <div class="relative h-56 overflow-hidden rounded-2xl border border-slate-200 bg-gradient-to-br from-amber-50 via-white to-emerald-50 p-4">
+              <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b417d?q=80&w=600&auto=format&fit=crop" alt="Spaced revision flashcards and mind map — syllabus coverage 68%" class="absolute inset-0 h-full w-full object-cover opacity-10" loading="lazy" />
               <div class="w-full max-w-sm space-y-3">
                 <div class="h-2 w-full rounded-full bg-slate-100 overflow-hidden"><div class="h-full w-[68%] bg-emerald-500"></div></div>
                 <div class="grid grid-cols-3 gap-2 text-center text-[11px]"><div class="rounded-lg border border-slate-200 bg-white p-2"><div class="font-bold text-slate-900">68%</div><div class="text-slate-500">Syllabus</div></div><div class="rounded-lg border border-amber-200 bg-amber-50 p-2"><div class="font-bold text-amber-700">6 due</div><div class="text-slate-500">Revision</div></div><div class="rounded-lg border border-slate-200 bg-white p-2"><div class="font-bold text-slate-900">+14</div><div class="text-slate-500">Avg Δ</div></div></div>
@@ -796,7 +799,8 @@
                 <p class="text-xs font-medium text-violet-600 tracking-wide uppercase">Independent &amp; enrolled</p>
               </div>
             </div>
-            <div class="mt-4 h-28 rounded-xl border border-slate-200 bg-gradient-to-br from-violet-50 to-indigo-50 grid place-items-center">
+            <div class="mt-4 h-28 rounded-xl border border-slate-200 bg-gradient-to-br from-violet-50 to-indigo-50 grid place-items-center overflow-hidden relative">
+              <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=400&auto=format&fit=crop" alt="Student portal — independent and enrolled learners" class="absolute inset-0 h-full w-full object-cover opacity-20" loading="lazy" />
               <div class="flex items-center gap-2 text-xs font-semibold text-violet-700"><span class="h-2 w-12 rounded bg-violet-600"></span><span class="h-2 w-16 rounded bg-slate-200"></span><span class="h-6 w-6 rounded-full bg-violet-600 grid place-items-center text-white text-[10px]">✓</span></div>
             </div>
             <ul class="mt-4 space-y-2 text-sm text-slate-600 relative">
@@ -817,7 +821,8 @@
                 <p class="text-xs font-medium text-emerald-600 tracking-wide uppercase">Parental Guard</p>
               </div>
             </div>
-            <div class="mt-4 h-28 rounded-xl border border-slate-200 bg-gradient-to-br from-emerald-50 to-teal-50 grid place-items-center">
+            <div class="mt-4 h-28 rounded-xl border border-slate-200 bg-gradient-to-br from-emerald-50 to-teal-50 grid place-items-center overflow-hidden relative">
+              <img src="https://images.unsplash.com/photo-1596464716127-f2a82984de30?q=80&w=400&auto=format&fit=crop" alt="Parent helping child with syllabus progress at home" class="absolute inset-0 h-full w-full object-cover opacity-20" loading="lazy" />
               <div class="w-3/4 space-y-2"><div class="h-2 w-full rounded-full bg-slate-200"><div class="h-full w-[68%] bg-emerald-500 rounded-full"></div></div><div class="flex gap-1.5 justify-center"><span class="h-6 w-6 rounded bg-emerald-500 grid place-items-center text-white text-[10px]">A</span><span class="h-6 w-6 rounded bg-white border border-slate-200"></span><span class="h-6 w-6 rounded bg-amber-400"></span></div></div>
             </div>
             <ul class="mt-4 space-y-2 text-sm text-slate-600 relative">
@@ -838,7 +843,8 @@
                 <p class="text-xs font-medium text-violet-600/80 tracking-wide uppercase">Faculty Desk</p>
               </div>
             </div>
-            <div class="mt-4 h-28 rounded-xl border border-slate-200 bg-gradient-to-br from-sky-50 to-indigo-50 grid place-items-center">
+            <div class="mt-4 h-28 rounded-xl border border-slate-200 bg-gradient-to-br from-sky-50 to-indigo-50 grid place-items-center overflow-hidden relative">
+              <img src="https://images.unsplash.com/photo-1588075592446-265fd1e6e76f?w=400&auto=format&fit=crop&q=80" alt="Teacher creating test and managing doubt queue" class="absolute inset-0 h-full w-full object-cover opacity-20" loading="lazy" />
               <div class="flex gap-2"><span class="rounded-lg border border-slate-200 bg-white px-2 py-1 text-[10px] font-semibold text-slate-700">Q-bank</span><span class="rounded-lg bg-violet-600 px-2 py-1 text-[10px] font-bold text-white">New test</span></div>
             </div>
             <ul class="mt-4 space-y-2 text-sm text-slate-600 relative">
@@ -859,7 +865,8 @@
                 <p class="text-xs font-medium text-amber-600 tracking-wide uppercase">Campus Console</p>
               </div>
             </div>
-            <div class="mt-4 h-28 rounded-xl border border-slate-200 bg-gradient-to-br from-slate-50 to-violet-50 grid place-items-center">
+            <div class="mt-4 h-28 rounded-xl border border-slate-200 bg-gradient-to-br from-slate-50 to-violet-50 grid place-items-center overflow-hidden relative">
+              <img src="https://images.unsplash.com/photo-1562774053-701939374585?q=80&w=400&auto=format&fit=crop" alt="Modern school campus — institution console" class="absolute inset-0 h-full w-full object-cover opacity-20" loading="lazy" />
               <div class="flex items-center gap-1.5"><span class="h-8 w-8 rounded-lg bg-violet-600 grid place-items-center text-white text-xs">12</span><span class="text-xs font-semibold text-slate-700">Batches</span><span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span><span class="text-xs text-slate-500">Live</span></div>
             </div>
             <ul class="mt-4 space-y-2 text-sm text-slate-600 relative">
