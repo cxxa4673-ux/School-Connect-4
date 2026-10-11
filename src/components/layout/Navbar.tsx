@@ -29,6 +29,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { navbarSlideDuration } from '../ui/animations';
 import { Button } from '../ui/Button';
 import { useTheme } from '../../context/ThemeContext';
+import { canSelectExam } from '../../lib/trackRules';
 
 /** Short, contextual labels for the compact signed-in mobile header. */
 const MOBILE_VIEW_TITLES: Partial<Record<AppView, string>> = {
@@ -342,8 +343,18 @@ export const Navbar: React.FC = () => {
             </div>
           </Button>
 
-          {/* Exam Selector Dropdown - ONLY for Student */}
-          {currentUser.role === 'student' && (
+          {/* Exam Selector Dropdown - ONLY for Student. Class 1–8 has no
+              entrance track (trackRules.canSelectExam): show the Boards label,
+              not a switcher that would put a Class 6 student back on JEE. */}
+          {currentUser.role === 'student' && !canSelectExam(currentUser.standardClass) && (
+            <div className="relative hidden md:block">
+              <Button variant="secondary" disabled title={`${currentUser.standardClass || 'School'} · Boards track`}>
+                <span className="w-2 h-2 rounded-full bg-emerald-400" aria-hidden="true" />
+                <span>{examYearLabel}</span>
+              </Button>
+            </div>
+          )}
+          {currentUser.role === 'student' && canSelectExam(currentUser.standardClass) && (
             <div className="relative hidden md:block" ref={examDropdownRef}>
               <Button
                 variant="secondary"

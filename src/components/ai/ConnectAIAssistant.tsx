@@ -51,6 +51,7 @@ import {
   looksLikeFlashcardDeck,
   parseFlashcardDeck,
 } from '../../lib/parseFlashcardDeck';
+import { canSelectExam } from '../../lib/trackRules';
 
 /**
  * The assistant's CIRCULAR controls.
@@ -1069,7 +1070,8 @@ export const ConnectAIAssistant: React.FC = () => {
                           )}
                         </div>
 
-                        {/* Switch Target Exam */}
+                        {/* Switch Target Exam — hidden for Class 1–8 students (no entrance track) */}
+                        {!(currentUser?.role === 'student' && !canSelectExam(currentUser.standardClass)) && (
                         <div className="pt-2 border-t border-slate-100 dark:border-slate-800">
                           <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-1.5">
                             {currentUser?.role === 'parent'
@@ -1134,6 +1136,7 @@ export const ConnectAIAssistant: React.FC = () => {
                             </p>
                           )}
                         </div>
+                        )}
                       </div>
                     )}
                   </div>

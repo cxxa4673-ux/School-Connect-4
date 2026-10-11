@@ -1809,7 +1809,23 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   // for an enrolled student, the batch's exam) becomes the working exam the
   // moment the profile is known — no second "pick your exam" anywhere.
   useEffect(() => {
-    if (!currentUser?.id || currentUser.role !== 'student') return;
+    if (!currentUser?.id) return;
+    // Parent (local mode, exactly one linked child): the "exam focus" is the
+    // child's track — not a device key that stayed on JEE Main while the child
+    // is a Class 8 / NEET student. (Cloud mode cannot read the child's row.)
+    if (currentUser.role === 'parent') {
+      if (getStorageModeFromConfig() === 'supabase') return;
+      const codes = (currentUser.linkedChildIds || [])
+        .map((c) => String(c || '').trim().toUpperCase())
+        .filter((c) => /^SC-STU-\d+$/.test(c));
+      if (codes.length !== 1) return;
+      let child: ReturnType<typeof findLocalProfileBySchoolConnectId> = null;
+      try { child = findLocalProfileBySchoolConnectId(codes[0]); } catch { child = null; }
+      const childExam = child ? effectiveExamFor(child) : undefined;
+      if (childExam) setCurrentExamState((prev) => (prev === childExam ? prev : childExam));
+      return;
+    }
+    if (currentUser.role !== 'student') return;
     let fromProfile: string | undefined = effectiveExamFor(currentUser);
     if (!fromProfile && currentUser.institutionId) {
       const enrolled = institution?.enrolledStudents?.find(
@@ -1823,7 +1839,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     // Functional form: runs after the account-isolation re-read above, so the
     // profile value is what survives regardless of what the device key held.
     setCurrentExamState((prev) => (prev === next ? prev : next));
-  }, [currentUser.id, currentUser.role, currentUser.targetExam, currentUser.standardClass, currentUser.schoolConnectId, currentUser.institutionId, institution?.enrolledStudents, institution?.batches]);
+  }, [currentUser.id, currentUser.role, currentUser.targetExam, currentUser.standardClass, currentUser.schoolConnectId, currentUser.institutionId, currentUser.linkedChildIds, institution?.enrolledStudents, institution?.batches]);
   useEffect(() => {
     if (!accountDataReady) return;
     // Per-account key for real users: the shared `institution` key belongs to
