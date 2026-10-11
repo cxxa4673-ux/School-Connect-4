@@ -189,7 +189,7 @@ export const AdminNotificationsPanel: React.FC = () => {
             <div className="inline-flex items-center gap-2 rounded-full border border-amber-300/20 bg-amber-300/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.17em] text-amber-200">
               <BellRing className="h-3.5 w-3.5" /> Audience messaging
             </div>
-            <h2 className="mt-3 text-2xl font-bold tracking-tight text-white sm:text-3xl">Push a platform update</h2>
+            <h2 className="mt-3 text-2xl font-bold tracking-tight text-slate-100 sm:text-3xl">Push a platform update</h2>
             <p className="mt-2 max-w-xl text-sm leading-6 text-slate-300">
               Sabhi users ya ek specific role ko short announcement bhejein. Audience server par verify hoti hai; delivery ke liye koi user list yahan expose nahi hoti.
             </p>

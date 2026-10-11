@@ -370,12 +370,17 @@ const AppShell: React.FC = () => {
     }
   }, [currentView]);
 
-  // Initialize preferences when user logs in
+  // Initialize preferences when user logs in. ThemeProvider is the sole owner
+  // of `.light` / `.dark` on <html>; legacy `auto` preferences must not mutate
+  // the root class independently and create conflicting theme rules. Apply the
+  // remaining DOM preference after its local cache has loaded.
   React.useEffect(() => {
-    if (currentUser?.id && isAuthenticated) {
-      preferencesManager.init(currentUser.id);
-      preferencesManager.applyAll();
-    }
+    if (!currentUser?.id || !isAuthenticated) return;
+    let active = true;
+    void preferencesManager.init(currentUser.id).then(() => {
+      if (active) preferencesManager.applyAll();
+    });
+    return () => { active = false; };
   }, [currentUser?.id, isAuthenticated]);
 
   /* FIX(2026-09-19/N-11): scheduled reminders (09:00 challenge, 20:00 goal

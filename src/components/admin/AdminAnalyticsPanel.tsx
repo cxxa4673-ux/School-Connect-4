@@ -129,7 +129,7 @@ export const AdminAnalyticsPanel: React.FC = () => {
           <b>Ye analytics aapke upload se nahi, poore platform ki activity se banta hai.</b><br/>
           Students ke registrations, test attempts, downloads — ye sab users ne kiya hai. Isliye aapne kuch upload nahi kiya to bhi yahan numbers dikhenge. Ye normal hai — platform pehle se active hai.
           <br/>
-          <span className="text-[10px] text-blue-300/70 mt-1 block">Agar platform naya hai aur 0 users hain, to yahan 0 dikhega. Agar users hain to counts dikhenge chahe aapne content upload kiya ho ya nahi.</span>
+          <span className="text-[10px] text-blue-300 mt-1 block">Agar platform naya hai aur 0 users hain, to yahan 0 dikhega. Agar users hain to counts dikhenge chahe aapne content upload kiya ho ya nahi.</span>
         </div>
       </div>
 
@@ -158,7 +158,7 @@ export const AdminAnalyticsPanel: React.FC = () => {
         <div className="rounded-2xl bg-rose-950/40 border border-rose-500/40 p-4 space-y-3">
           <div>
             <h4 className="font-bold text-rose-100 text-sm">Kya delete karna hai?</h4>
-            <p className="text-[11px] text-rose-200/70 mt-0.5">Hard delete — undo nahi hota, backup nahi banta.</p>
+            <p className="text-[11px] text-rose-300 mt-0.5">Hard delete — undo nahi hota, backup nahi banta.</p>
           </div>
 
           <div>
@@ -190,7 +190,7 @@ export const AdminAnalyticsPanel: React.FC = () => {
           )}
 
           <div className="flex items-center gap-2 flex-wrap">
-            <label className="text-[11px] text-rose-200/80">
+            <label className="text-[11px] text-rose-300">
               Confirm karne ke liye <b className="text-rose-100">{purgePhrase}</b> type karein:
             </label>
             <input

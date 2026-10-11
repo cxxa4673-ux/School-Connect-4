@@ -1,8 +1,8 @@
 /**
  * User Preferences System
  * 
- * Manages user preferences that persist across devices:
- * - Theme (light/dark/auto)
+ * Manages legacy account preferences that sync across devices:
+ * - Theme metadata (light/dark/auto; rendered theme is owned by ThemeProvider)
  * - Font size (small/medium/large)
  * - Language (en/hi/etc)
  * - Notification settings
@@ -188,43 +188,6 @@ class PreferencesManager {
   }
 
   /**
-   * Apply theme to document
-   */
-  applyTheme(): void {
-    if (typeof document === 'undefined') return;
-
-    const theme = this.preferences.theme;
-    const root = document.documentElement;
-
-    // matchMedia is missing in some test envs (jsdom) and very old browsers —
-    // fall back to light theme instead of crashing the whole app.
-    const mediaQuery =
-      typeof window !== 'undefined' && typeof window.matchMedia === 'function'
-        ? window.matchMedia('(prefers-color-scheme: dark)')
-        : null;
-
-    if (theme === 'auto') {
-      // Use system preference
-      root.classList.toggle('dark', mediaQuery?.matches ?? false);
-    } else {
-      root.classList.toggle('dark', theme === 'dark');
-    }
-
-    // Listen for system theme changes
-    if (theme === 'auto' && mediaQuery) {
-      const onChange = (e: MediaQueryListEvent) => {
-        root.classList.toggle('dark', e.matches);
-      };
-      if (typeof mediaQuery.addEventListener === 'function') {
-        mediaQuery.addEventListener('change', onChange);
-      } else if (typeof (mediaQuery as MediaQueryList & { addListener?: unknown }).addListener === 'function') {
-        // Safari < 14 fallback
-        (mediaQuery as unknown as { addListener: (t: string, l: (e: MediaQueryListEvent) => void) => void }).addListener('change', onChange);
-      }
-    }
-  }
-
-  /**
    * Apply font size to document
    */
   applyFontSize(): void {
@@ -236,10 +199,12 @@ class PreferencesManager {
   }
 
   /**
-   * Apply all preferences to document
+   * Apply DOM preferences still owned by this legacy manager. Theme is
+   * deliberately excluded: ThemeProvider is the sole owner of `.light` and
+   * `.dark`, so stale cross-device `auto` values cannot create conflicting
+   * root classes or bypass an explicit in-app choice.
    */
   applyAll(): void {
-    this.applyTheme();
     this.applyFontSize();
   }
 
@@ -472,6 +437,7 @@ export function usePreferences() {
 // Convenience functions
 // ============================================================================
 
+/** Legacy profile metadata only; use ThemeContext to change the rendered theme. */
 export const getTheme = () => preferencesManager.getValue('theme');
 export const setTheme = (theme: Theme) => preferencesManager.set('theme', theme);
 

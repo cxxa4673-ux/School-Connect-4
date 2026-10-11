@@ -190,7 +190,7 @@ const PreviewVisual: React.FC<{ kind: PreviewKind }> = ({ kind }) => {
             return <React.Fragment key={item.label}>{index > 0 && <span className="h-px w-4 bg-slate-700" />}<div className="flex flex-col items-center gap-2 rounded-xl border border-slate-800 bg-slate-900/80 p-2"><Icon className={`h-4 w-4 ${item.color}`} /><span className="text-[9px] text-slate-500">{item.label}</span></div></React.Fragment>;
           })}
         </div>
-        <p className="mt-3 inline-flex items-center gap-1.5 text-[10px] text-emerald-200/70"><ShieldCheck className="h-3.5 w-3.5" />Consent stays the gate</p>
+        <p className="mt-3 inline-flex items-center gap-1.5 text-[10px] text-emerald-300"><ShieldCheck className="h-3.5 w-3.5" />Consent stays the gate</p>
       </div>
     );
   }
@@ -198,7 +198,7 @@ const PreviewVisual: React.FC<{ kind: PreviewKind }> = ({ kind }) => {
     return (
       <div className="overflow-hidden rounded-2xl border border-teal-300/10 bg-slate-950/55" data-testid="preview-visual-commerce">
         <div className="grid grid-cols-[1.2fr_0.8fr_0.8fr] gap-2 border-b border-slate-800 px-3 py-2 text-[9px] font-bold uppercase tracking-wide text-slate-600"><span>Order</span><span>Payment</span><span>Settlement</span></div>
-        <div className="grid min-h-24 place-items-center px-4 py-5 text-center"><div><CreditCard className="mx-auto h-5 w-5 text-teal-300/60" /><p className="mt-2 text-xs font-semibold text-slate-400">Finance feed not connected</p><p className="mt-1 text-[10px] text-slate-600">No sample orders or amounts</p></div></div>
+        <div className="grid min-h-24 place-items-center px-4 py-5 text-center"><div><CreditCard className="mx-auto h-5 w-5 text-teal-300" /><p className="mt-2 text-xs font-semibold text-slate-400">Finance feed not connected</p><p className="mt-1 text-[10px] text-slate-600">No sample orders or amounts</p></div></div>
       </div>
     );
   }
@@ -266,12 +266,12 @@ export const AdminModulePreview: React.FC<{
           </div>
           <div className="mt-4 rounded-xl border border-slate-800 bg-slate-950/60 p-4">
             <div className="flex items-start gap-3"><LockKeyhole className="mt-0.5 h-4 w-4 shrink-0 text-amber-300" /><p className="text-xs leading-5 text-slate-400">{content.integration}</p></div>
-            {kind === 'family' && <p className="mt-3 inline-flex items-center gap-1.5 text-[10px] text-emerald-200/70"><BadgeCheck className="h-3.5 w-3.5" />Consent is required before linkage data is exposed.</p>}
-            {kind === 'audit' && <p className="mt-3 inline-flex items-center gap-1.5 text-[10px] text-indigo-200/70"><FileClock className="h-3.5 w-3.5" />Audit records should be append-only and read-only here.</p>}
-            {kind === 'commerce' && <p className="mt-3 inline-flex items-center gap-1.5 text-[10px] text-teal-200/70"><ShieldCheck className="h-3.5 w-3.5" />Refund and payout writes need explicit confirmation and immutable logs.</p>}
-            {kind === 'safety' && <p className="mt-3 inline-flex items-center gap-1.5 text-[10px] text-rose-200/70"><ShieldAlert className="h-3.5 w-3.5" />Private conversations are not a default moderation data source.</p>}
-            {kind === 'website' && <p className="mt-3 inline-flex items-center gap-1.5 text-[10px] text-sky-200/70"><MapPin className="h-3.5 w-3.5" />Draft changes must be previewed before they affect the public site.</p>}
-            {kind === 'support' && <p className="mt-3 inline-flex items-center gap-1.5 text-[10px] text-orange-200/70"><Clock3 className="h-3.5 w-3.5" />Ticket details should be visible only to assigned support staff.</p>}
+            {kind === 'family' && <p className="mt-3 inline-flex items-center gap-1.5 text-[10px] text-emerald-300"><BadgeCheck className="h-3.5 w-3.5" />Consent is required before linkage data is exposed.</p>}
+            {kind === 'audit' && <p className="mt-3 inline-flex items-center gap-1.5 text-[10px] text-indigo-300"><FileClock className="h-3.5 w-3.5" />Audit records should be append-only and read-only here.</p>}
+            {kind === 'commerce' && <p className="mt-3 inline-flex items-center gap-1.5 text-[10px] text-teal-300"><ShieldCheck className="h-3.5 w-3.5" />Refund and payout writes need explicit confirmation and immutable logs.</p>}
+            {kind === 'safety' && <p className="mt-3 inline-flex items-center gap-1.5 text-[10px] text-rose-300"><ShieldAlert className="h-3.5 w-3.5" />Private conversations are not a default moderation data source.</p>}
+            {kind === 'website' && <p className="mt-3 inline-flex items-center gap-1.5 text-[10px] text-sky-300"><MapPin className="h-3.5 w-3.5" />Draft changes must be previewed before they affect the public site.</p>}
+            {kind === 'support' && <p className="mt-3 inline-flex items-center gap-1.5 text-[10px] text-orange-300"><Clock3 className="h-3.5 w-3.5" />Ticket details should be visible only to assigned support staff.</p>}
           </div>
         </section>
 

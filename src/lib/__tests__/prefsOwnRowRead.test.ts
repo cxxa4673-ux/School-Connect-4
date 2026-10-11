@@ -1,3 +1,4 @@
+/** @vitest-environment jsdom */
 /**
  * Cross-device preferences must be readable on a database where migration 018
  * locked `profiles` down.
@@ -158,6 +159,22 @@ describe('syncFromServer on a locked-down profiles table', () => {
     expect(console.warn).not.toHaveBeenCalled();
     expect(manager.get().theme).toBe('dark');
     expect(manager.get().fontSize).toBe('small');
+  });
+
+  it('does not let a legacy theme preference mutate the app root classes', async () => {
+    mock.stored = { theme: 'dark', fontSize: 'large', lastUpdatedAt: Date.now() };
+    const manager = await freshManager();
+    const root = document.documentElement;
+    const originalClass = root.className;
+
+    root.classList.remove('dark');
+    root.classList.add('light');
+    manager.applyAll();
+
+    expect(root.classList.contains('light')).toBe(true);
+    expect(root.classList.contains('dark')).toBe(false);
+    expect(root.classList.contains('font-large')).toBe(true);
+    root.className = originalClass;
   });
 
   it('does not retry the old path when the RPC exists but refused the call', async () => {
