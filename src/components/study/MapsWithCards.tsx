@@ -25,6 +25,7 @@ import {
 import { MindMapView } from '../mindmap/MindMapView';
 import { buildChapterDeck } from '../../lib/revisionContent';
 import { useChapterKnowledge } from '../../data/chapterKnowledge';
+import { useExamChapterScope } from '../../lib/useExamChapterScope';
 import { requestPyqOpen, requestRevisionOpen, requestStudyOpen, LAST_DECK_KEY } from '../../lib/studyHandoff';
 
 /**
@@ -126,9 +127,12 @@ export const MapsWithCards: React.FC = () => {
 
   /* --------------------------- chapter deck picker ------------------------ */
 
+  // Chapter decks belong to the student's exam — this list used to offer every
+  // bundled chapter (JEE, NEET and Boards mixed) whichever exam was selected.
+  const examScope = useExamChapterScope(knowledge);
   const chapterDecks = useMemo(
-    () => knowledge.map((k) => buildChapterDeck(k)),
-    [knowledge]
+    () => knowledge.filter((k) => (examScope.covered ? examScope.matches(k) : false)).map((k) => buildChapterDeck(k)),
+    [knowledge, examScope]
   );
 
   /* -------------------------------- actions ------------------------------- */
@@ -347,13 +351,15 @@ export const MapsWithCards: React.FC = () => {
                   {d.total}
                 </option>
               ))}
-              <optgroup label="Chapter deck add karo">
-                {chapterDecks.map((d) => (
-                  <option key={d.id} value={`add:${d.id}`}>
-                    + {d.subject} · {d.chapter}
-                  </option>
-                ))}
-              </optgroup>
+              {chapterDecks.length > 0 && (
+                <optgroup label="Chapter deck add karo">
+                  {chapterDecks.map((d) => (
+                    <option key={d.id} value={`add:${d.id}`}>
+                      + {d.subject} · {d.chapter}
+                    </option>
+                  ))}
+                </optgroup>
+              )}
             </select>
 
             <div className="relative flex-1 min-w-[140px]">

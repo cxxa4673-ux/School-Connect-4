@@ -7,6 +7,9 @@ import { contentUrlFor } from '../../services/storeService';
 import { itemMatchesShelf, libraryClassesFor, LIBRARY_SHELVES, visibleLibraryItems, type LibraryShelf } from '../../lib/libraryScope';
 import { useChapterKnowledge } from '../../data/chapterKnowledge';
 import { buildAllChapterResources } from '../../lib/chapterContent';
+import { useExamBundledFilter } from '../../lib/useExamChapterScope';
+import { ncertSubjectsForClass } from '../../lib/ncertScope';
+import { ExamScopeNotice } from './ExamScopeNotice';
 import { consumeStudyOpen } from '../../lib/studyHandoff';
 import { orderShelvesByUsage, readShelfUsage, recordShelfUse } from '../../lib/shelfUsage';
 import { storeBadge } from '../../lib/storeScope';
@@ -107,10 +110,31 @@ export const StudyHub: React.FC = () => {
 
   // Bundled chapter library (main): JSON se ek baar load hote hain.
   const { items: chapterKnowledge } = useChapterKnowledge();
+  /**
+   * Bundled guides/notes/formula sheets/concept maps belong to the student's
+   * EXAM — they are the same chapter records the Revision Studio shows. This
+   * list used to be exam-blind (all 38 chapters, every exam), so switching the
+   * exam left the library identical. An exam the bundle does not cover shows
+   * the notice below and offers the general (JEE/NEET) material as an opt-in.
+   */
+  const { scope: examScope, showGeneral, setShowGeneral, keep } = useExamBundledFilter(chapterKnowledge);
+  const visibleKnowledge = useMemo(() => {
+    const inExam = examScope.covered ? examScope.matches : showGeneral ? examScope.general : () => false;
+    return chapterKnowledge.filter((k) => inExam(k));
+  }, [chapterKnowledge, examScope, showGeneral]);
   const chapterItems = useMemo<StudyItem[]>(
-    () => buildAllChapterResources(chapterKnowledge) as StudyItem[],
-    [chapterKnowledge],
+    () => buildAllChapterResources(visibleKnowledge) as StudyItem[],
+    [visibleKnowledge],
   );
+
+  /**
+   * The hand-authored editorial records in `STUDY_REPOSITORY_ITEMS` (Ray Optics,
+   * Integrals, Molecular Basis of Inheritance…) are chapter material too and
+   * carry no exam tag, so they used to appear for every exam — including one
+   * they were never written for. `keep()` applies the exam chapter scope plus
+   * the exam's subject set (JEE → PCM, NEET → PCB) to bundled rows only.
+   */
+  const bundledInExam = keep;
 
   /**
    * Cross-screen handoff: mind map / chapter links / revision deck ne "Study me
@@ -118,7 +142,9 @@ export const StudyHub: React.FC = () => {
    * `sc_<knowledgeId>_<kind>` id se match hota hai.
    */
   useEffect(() => {
-    if (!chapterItems.length) return;
+    // Guard on the RAW bundle, not the exam-scoped list: an exam with no
+    // bundled chapters must still not leave a handoff request unconsumed.
+    if (!chapterKnowledge.length) return;
     const req = consumeStudyOpen();
     if (!req) return;
     const suffix =
@@ -135,7 +161,7 @@ export const StudyHub: React.FC = () => {
     if (item) setOpenItem(item);
     // Sirf ek baar — request consume ho chuki hai.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [chapterItems]);
+  }, [chapterKnowledge.length]);
 
   const shelfUsage = useMemo(
     () => readShelfUsage(currentUser?.id),
@@ -157,7 +183,7 @@ export const StudyHub: React.FC = () => {
    * Ek hi list: bundled editorial material + teacher/admin uploads (marketplace
    * store). Duplicate id ek hi baar — Library me jo hai wahi yahan.
    */
-  const allItems = useMemo<StudyItem[]>(() => {
+  const everything = useMemo<StudyItem[]>(() => {
     // School ka material sirf usi school ke bachon ko (wahi rule jo Library me hai).
     const raw = Array.isArray(marketplaceItems) ? marketplaceItems : [];
     const authored = visibleLibraryItems(raw, currentUser || {});
@@ -173,13 +199,17 @@ export const StudyHub: React.FC = () => {
     ] as StudyItem[];
   }, [marketplaceItems, currentUser, chapterItems]);
 
-  const subjects = useMemo(() => {
-    const found = new Set<string>();
-    allItems.forEach((i) => {
-      if (i.subject) found.add(i.subject);
-    });
-    return [...found].sort();
-  }, [allItems]);
+  /** Browse list: exam-scoped (see `bundledInExam`). */
+  const allItems = useMemo(() => everything.filter(bundledInExam), [everything, bundledInExam]);
+
+  /**
+   * Meri Study = jo liya/kharida. Ye list exam-scope ke bahar rehti hai: exam
+   * badalne par student ka kharida hua material gum nahi hona chahiye.
+   */
+  const myItems = useMemo(
+    () => everything.filter((i) => ownedIds.includes(i.id)),
+    [everything, ownedIds],
+  );
 
   const classFilterOptions = useMemo(() => {
     const nums = new Set<number>(libraryClassesFor(currentUser || {}).map((c) => c.value));
@@ -203,6 +233,25 @@ export const StudyHub: React.FC = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [classFilterOptions.join('|'), ownClass]);
 
+  /**
+   * Subject chips = the exam's own subject set (class + exam, same source as
+   * Library: `ncertSubjectsForClass`), then any subject the visible material
+   * genuinely carries. A teacher's Biology upload for a JEE student therefore
+   * keeps its chip instead of becoming unreachable; a NEET-only chapter cannot
+   * re-introduce Mathematics.
+   */
+  const subjects = useMemo(() => {
+    // The LIVE switcher (`currentExam`) decides, not the profile field — the
+    // navbar switch must move these chips before the profile is saved.
+    const base = ncertSubjectsForClass(Number(ownClass?.replace(/\D/g, '')) || 12, { targetExam: currentExam });
+    const present = new Set<string>();
+    [...allItems, ...myItems].forEach((i) => {
+      if (i.subject) present.add(i.subject);
+    });
+    const extra = [...present].filter((s) => !(base as string[]).includes(s)).sort();
+    return [...base, ...extra];
+  }, [allItems, myItems, currentExam, ownClass]);
+
   const matches = (item: StudyItem) => {
     if (shelf !== 'All' && !itemMatchesShelf(item, shelf as never)) return false;
     if (subject !== 'All' && item.subject !== subject) return false;
@@ -224,11 +273,6 @@ export const StudyHub: React.FC = () => {
   };
 
   const exploreItems = useMemo(() => allItems.filter(matches), [allItems, shelf, subject, classFilter, query]);
-  const myItems = useMemo(
-    () => allItems.filter((i) => ownedIds.includes(i.id)),
-    [allItems, ownedIds],
-  );
-
   const visible = tab === 'mine' ? myItems : exploreItems;
 
   const openGuide = (item: StudyItem) => {
@@ -280,6 +324,19 @@ export const StudyHub: React.FC = () => {
           </div>
         </div>
       </header>
+
+      {/* Which exam's bundled chapters are on screen (see src/lib/examChapterScope.ts). */}
+      <ExamScopeNotice
+        scope={examScope}
+        showGeneral={showGeneral}
+        onToggleGeneral={setShowGeneral}
+        onGenerate={() =>
+          triggerAIQuickPrompt(
+            `Build a study guide + short notes set for ${currentExam}: the highest-weightage chapters, ` +
+              `key concepts, formulas and traps in each. Use the ${currentExam} syllabus — not another exam's chapter list.`
+          )
+        }
+      />
 
       {/* Browse controls: centred mode switch, then material cards and familiar subject chips. */}
       <section className="rounded-2xl bg-slate-900/70 p-3 shadow-sm sm:p-4" aria-label="Study material finder">
@@ -441,12 +498,16 @@ export const StudyHub: React.FC = () => {
           <p className="text-slate-300 text-sm font-semibold">
             {tab === 'mine'
               ? 'Meri Study abhi khali hai.'
-              : 'Is filter me kuch nahi mila.'}
+              : examScope.covered || showGeneral
+                ? 'Is filter me kuch nahi mila.'
+                : `${currentExam} ka bundled material abhi nahi hai.`}
           </p>
           <p className="text-slate-500 text-xs">
             {tab === 'mine'
               ? 'Book Store se koi book lo ya Library kholo — wo yahan apne aap aa jayegi.'
-              : 'Dusra material type, subject ya search try karo.'}
+              : examScope.covered || showGeneral
+                ? 'Dusra material type, subject ya search try karo.'
+                : 'Upar se AI sheet banao, ya general (JEE/NEET) material dikhao — kuch bhi doosre exam ka nahi dikhega.'}
           </p>
           <Button
             variant="primary"

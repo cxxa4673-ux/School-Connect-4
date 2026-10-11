@@ -52,6 +52,7 @@ beforeEach(() => {
   // Shelf chips ki yaaddasht test ke beech leak na ho.
   localStorage.clear();
   state.marketplaceItems = [];
+  state.currentExam = 'JEE Main';
   state.currentUser = { ...state.currentUser, purchasedItems: [] };
   state.loadOrders = vi.fn(() => []);
   state.triggerAIQuickPrompt = vi.fn();
@@ -92,12 +93,14 @@ describe('merged Study page', () => {
     const finder = screen.getByLabelText('Study material finder');
     const search = screen.getByLabelText('Study material me dhoondo');
     const materialCards = Array.from(container.querySelectorAll<HTMLButtonElement>('button[data-shelf]'));
-    const biology = screen.getByRole('button', { name: 'Biology' });
+    // JEE Main → PCM chips: the exam decides the subject set (see
+    // examScopeSurfaces.test.tsx for the NEET side of the same rule).
+    const maths = screen.getByRole('button', { name: 'Mathematics' });
 
     expect(finder.contains(explore)).toBe(true);
     expect(finder.contains(search)).toBe(true);
     expect(materialCards).toHaveLength(8);
-    expect(finder.contains(biology)).toBe(true);
+    expect(finder.contains(maths)).toBe(true);
     // Both tabs deliberately get the same wider geometry and sit in their own
     // centred selector, rather than looking like two tiny filter chips.
     expect(explore.className).toContain('min-w-32');
@@ -134,12 +137,24 @@ describe('merged Study page', () => {
 
     fireEvent.click(screen.getByRole('button', { name: /^Concept Maps/ }));
     expect(screen.getByText('Organic Chemistry Functional-Group Concept Map')).toBeTruthy();
-    expect(screen.getByText('Human Physiology Systems Concept Map')).toBeTruthy();
+    // JEE Main par NEET-only records nahi (pehle har exam ko sab kuch dikhta tha).
+    expect(screen.queryByText('Human Physiology Systems Concept Map')).toBeNull();
     expect(screen.queryByText('Ray Optics: NCERT-to-JEE Study Guide')).toBeNull();
 
     fireEvent.click(screen.getByRole('button', { name: /^Guides/ }));
     expect(screen.getByText('Ray Optics: NCERT-to-JEE Study Guide')).toBeTruthy();
 
+    fireEvent.click(screen.getByRole('button', { name: /^Notes/ }));
+    fireEvent.click(screen.getByRole('button', { name: 'Chemistry' }));
+    // JEE Main: Physics notes chip ke andar nahi, aur NEET-only notes bhi nahi.
+    expect(screen.queryByText('Electrostatics Core Notes and Formula Links')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Physics' }));
+    expect(screen.getByText('Electrostatics Core Notes and Formula Links')).toBeTruthy();
+
+    // NEET UG par hi Biology notes aate hain — exam switch = content switch.
+    cleanup();
+    state.currentExam = 'NEET UG';
+    render(<StudyHub />);
     fireEvent.click(screen.getByRole('button', { name: /^Notes/ }));
     fireEvent.click(screen.getByRole('button', { name: 'Biology' }));
     expect(screen.getByText('Molecular Basis of Inheritance — NCERT Notes')).toBeTruthy();
@@ -201,8 +216,8 @@ describe('Meri Study — jo liya/kharida wahi', () => {
     state.loadOrders = vi.fn(() => [
       {
         id: 'ord_1',
-        itemId: 'repo_notes_genetics',
-        itemTitle: 'Molecular Basis of Inheritance — NCERT Notes',
+        itemId: 'repo_guide_ray_optics',
+        itemTitle: 'Ray Optics: NCERT-to-JEE Study Guide',
         buyerId: 'real-student',
         sellerId: 'tea-1',
         amountPaise: 29900,
@@ -217,7 +232,7 @@ describe('Meri Study — jo liya/kharida wahi', () => {
     ]);
     render(<StudyHub />);
     fireEvent.click(screen.getByRole('button', { name: /Meri Study/ }));
-    expect(screen.getByText('Molecular Basis of Inheritance — NCERT Notes')).toBeTruthy();
+    expect(screen.getByText('Ray Optics: NCERT-to-JEE Study Guide')).toBeTruthy();
   });
 
   it('khali hone par Book Store ka rasta dikhata hai', () => {

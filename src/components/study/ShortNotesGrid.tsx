@@ -6,7 +6,9 @@ import { usePreparation } from '../../context/PreparationContext';
 import { readWeakPack } from '../../lib/weakTopics';
 import { AiAnswerBody } from '../../utils/richBlocks';
 import { useChapterKnowledge, type ChapterKnowledge } from '../../data/chapterKnowledge';
-import { defaultKnowledgeClass, knowledgeClassOptions, knowledgeExamFilter } from '../../lib/knowledgeScope';
+import { defaultKnowledgeClass, knowledgeClassOptions } from '../../lib/knowledgeScope';
+import { useExamChapterScope } from '../../lib/useExamChapterScope';
+import type { ExamChapterScope } from '../../lib/examChapterScope';
 import { buildChapterDeck } from '../../lib/revisionContent';
 import { usePyqIndex } from './usePyqIndex';
 import { requestPyqOpen, requestStudyOpen } from '../../lib/studyHandoff';
@@ -19,6 +21,10 @@ interface ShortNotesGridProps {
   onOpenDeck: (knowledgeId: string) => void;
   onOpenFormulas: (knowledgeId: string) => void;
   onOpenDrill?: (knowledgeId: string) => void;
+  /** Exam chapter scope from the Revision hub (`src/lib/examChapterScope.ts`). */
+  examScope?: ExamChapterScope;
+  /** True while the general (exam-agnostic) list is opted into in the hub. */
+  showGeneral?: boolean;
 }
 
 const SUBJECT_TONE: Record<string, string> = {
@@ -30,7 +36,14 @@ const SUBJECT_TONE: Record<string, string> = {
 
 const readMinutes = (k: ChapterKnowledge) => Math.max(3, Math.round(k.notes.reduce((n, s) => n + s.points.length, 0) / 3));
 
-export const ShortNotesGrid: React.FC<ShortNotesGridProps> = ({ focusKnowledgeId, onOpenDeck, onOpenFormulas, onOpenDrill }) => {
+export const ShortNotesGrid: React.FC<ShortNotesGridProps> = ({
+  focusKnowledgeId,
+  onOpenDeck,
+  onOpenFormulas,
+  onOpenDrill,
+  examScope: examScopeProp,
+  showGeneral = false,
+}) => {
   const { currentUser, institution, currentExam, setCurrentView, triggerAIQuickPrompt } = useApp();
   const { importLibraryCards } = useStudy();
   const { rows: prepRows } = usePreparation();
@@ -47,7 +60,14 @@ export const ShortNotesGrid: React.FC<ShortNotesGridProps> = ({ focusKnowledgeId
     [currentUser.standardClass, items],
   );
   const classOptions = useMemo(() => knowledgeClassOptions(items), [items]);
-  const examScope = useMemo(() => knowledgeExamFilter(items, currentExam), [items, currentExam]);
+  // The hub owns the exam scope + the "general material" opt-in; this is only
+  // the standalone fallback (the component is not rendered anywhere else).
+  const ownScope = useExamChapterScope(items);
+  const examScope = examScopeProp || ownScope;
+  const chapterInExam = useMemo(
+    () => (examScope.covered ? examScope.matches : showGeneral ? examScope.general : () => false),
+    [examScope, showGeneral],
+  );
 
   const [classFilter, setClassFilter] = useState<string>(defaultClass);
   const [subject, setSubject] = useState<SubjectName | 'All'>('All');
@@ -65,11 +85,11 @@ export const ShortNotesGrid: React.FC<ShortNotesGridProps> = ({ focusKnowledgeId
   const chapters = useMemo(
     () => items.filter((k) => {
       if (!scopedSubjects.includes(k.subject)) return false;
-      if (!examScope.matches(k)) return false;
+      if (!chapterInExam(k)) return false;
       if (classFilter !== 'All' && k.classLevel !== classFilter) return false;
       return true;
     }),
-    [items, scopedSubjects, classFilter, examScope]
+    [items, scopedSubjects, classFilter, chapterInExam]
   );
 
   useEffect(() => {
@@ -116,7 +136,9 @@ export const ShortNotesGrid: React.FC<ShortNotesGridProps> = ({ focusKnowledgeId
           <p className="text-xs text-slate-400 mt-0.5">
             {examScope.covered
               ? <>Condensed from the chapter guides: key points, traps and exam strategy for every {currentExam} chapter. Open one, or add it to your flashcards as recall cards.</>
-              : <>No {currentExam}-specific short notes are bundled yet — showing the general chapter notes (Class 11–12, JEE/NEET syllabus) in your subjects.</>}
+              : showGeneral
+                ? <>General (JEE/NEET syllabus) chapter notes in your subjects — not {currentExam}-specific.</>
+                : <>Short notes are bundled for JEE Main and NEET UG. Build a {currentExam} set with AI from the notice above, or publish {currentExam} chapters from the syllabus console.</>}
           </p>
         </div>
 
@@ -297,7 +319,16 @@ export const ShortNotesGrid: React.FC<ShortNotesGridProps> = ({ focusKnowledgeId
           );
         })}
       </div>
-      {visible.length === 0 && <div className="p-8 text-center text-xs text-slate-400 bg-slate-900 rounded-2xl border border-slate-800">No chapter matches that search.</div>}
+      {visible.length === 0 && (
+        <div className="p-8 text-center text-xs text-slate-400 bg-slate-900 rounded-2xl border border-slate-800 space-y-1" data-testid="short-notes-empty">
+          <p className="text-sm font-bold text-white">
+            {!examScope.covered && !showGeneral ? `No ${currentExam} short notes to open` : 'No chapter matches that search'}
+          </p>
+          {!examScope.covered && !showGeneral && (
+            <p>Build a {currentExam} revision set with AI from the notice above, or open the general (JEE Main / NEET UG) material.</p>
+          )}
+        </div>
+      )}
     </div>
   );
 };

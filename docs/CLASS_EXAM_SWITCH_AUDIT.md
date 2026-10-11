@@ -8,6 +8,27 @@
 > - D1–D7 → SyllabusTracker + Dashboard exam filter; dropdown `availableExams` se; ShortNotes/Formula/RevisionHub `k.exams` filter (`lib/knowledgeScope.ts`); RevisionHub seed per-exam; Analytics exam-wise attempts; weak pack exam-scoped.
 > - E (data gap) → code se nahi bharta; ab un screens par honest notice dikhta hai, content hide nahi hota.
 > Tests: `src/lib/__tests__/classExamSwitch.test.ts`.
+>
+> **Follow-up fix (2026-10-11, branch `arena/538140d2-school-connect-4`)** — user report:
+> *"exam change karne par Revision section ka koi content change nahi hota"* (admin-added exam,
+> jaise IIT JAM). Us waqt E ka "honest notice" **dekhta tha par chhupata nahi tha**: bundle me
+> exam tag na hone par `knowledgeExamFilter` `covered: false, matches: () => true` deta hai, i.e.
+> JEE Main / JEE Advanced / WBJEE / IIT JAM sab ek hi 29 chapter decks dikhate the.
+> Ab revision content ka scope `src/lib/examChapterScope.ts` (hook `useExamChapterScope`) se aata hai:
+> `bundle` (exam ke tags) → `bank` (exam ke question bank ke chapters) → `syllabus` (published
+> syllabus) → warna `none` = **zero chapters + honest notice + explicit "general JEE/NEET material"
+> opt-in** (`src/components/study/ExamScopeNotice.tsx`). Mistake Notebook ka trap list bhi pehle
+> exam-agnostic tha — ab wahi scope lagta hai. Seed/import sirf exam ke apne chapters ke liye hota hai.
+> Tests: `src/lib/__tests__/revisionExamScope.test.tsx` (component), `src/lib/__tests__/revisionExamSwitch.test.tsx`
+> (real app + navbar exam switch), plus `classExamSwitch.test.ts` me `examChapterScope` cases.
+>
+> **Round 2 (2026-10-11, wahi branch)** — user: *"puri website me bhi ho sakta hai"*. Revision ke baad
+> baaki chapter-wale surfaces bhi exam-scoped kiye: `StudyHub` (Explore), `Library` (School Library),
+> `MapsWithCards` chapter decks, `MindMapView` subject chips, aur `ncertSubjectsForClass` (ab
+> `subjectsForExam` se admin-added exams ke liye bhi sahi subject set). Naya `chapterInScope(row)`
+> content rows (guide/notes/sheet/upload) ko scope karta hai; `Meri Study` purchases aur teacher
+> uploads scope se bahar (kabhi gum nahi hote). Tests: `src/lib/__tests__/examScopeSurfaces.test.tsx`.
+> Detail + per-view probe table neeche section E ke baad.
 
 
 Source of truth: `currentUser.standardClass` (profile) + `currentExam` (AppContext, student ke liye `targetExam` se sync).
@@ -61,6 +82,54 @@ Views `key={currentView}` par mount hote hain (`src/App.tsx:576`), ProfileModal 
 
 ## E. Data gap (code nahi, content)
 `data/study-content/*.json` me sirf Class 11/12 + JEE Main/NEET UG chapters hain → Class 1–10 / Boards / WBJEE / NDA students ko Short Notes, Formula Sheets, Revision Hub, Mind Maps, Rapid Drill me 11/12 JEE content ya khali screen milti hai.
+
+**2026-10-11 update — data gap ab sach me dikhta hai (aur ghalat content nahi dikhta):**
+
+| Exam | Revision Studio (Formula Sheets / Short Notes / Traps) |
+|------|--------------------------------------------------------|
+| JEE Main, NEET UG | `bundle` — pehle jaisa (29 chapters, exam ke tags par) |
+| CBSE family ('Boards') | `bundle` — CBSE Class 12 tag wale records |
+| WBJEE / apna bank install kiya hua exam | `bank` — exam ke question bank ke chapters → unhi ke bundled sheets/notes |
+| Admin-added exam (IIT JAM, SSC, CUET UG, NDA / CDS, Other) jiska na tag hai na bank | `none` — **0 chapters** + notice: *"No IIT JAM revision content yet"* + `Build a IIT JAM revision sheet with AI` + `Show general (JEE/NEET) material` (opt-in, clearly labelled) |
+
+Isse exam switch ab screen par **dikh hai**. Exam apna content aane par (bank import ya syllabus publish)
+automatically `bank` / `syllabus` scope me chala jaata hai — bundle edit karne ki zarurat nahi.
+Rapid Drill aur Weak-Topic AI Pack pehle se bank + weak-pack exam-keyed the, unhe chhua nahi gaya.
+**Round 2 (2026-10-11, doosri report: "puri website me bhi ho sakta hai") — Library surfaces bhi fix:**
+`StudyHub` / `Library` (School Library) / `MapsWithCards` / `MindMapView` exam-scoped nahi the, aur
+`ncertSubjectsForClass()` exam sirf tab maanta tha jab caller user object pass kare. Ab rule ek hi hai:
+
+| Surface | Pehle | Ab |
+|---------|-------|----|
+| `StudyHub` (Explore) — chapter guides/notes/sheets/maps | Har exam ko poore 39 chapters (JEE + NEET + Boards mix) | Sirf current exam ke chapters + uske subjects (JEE → PCM, NEET → PCB); uncovered exam par notice + AI CTA + general opt-in |
+| `StudyHub` subject chips | Content me jo mila (chips exam se nahi) | Exam ke subjects pehle (`ncertSubjectsForClass(class, {targetExam})`) + visible material ke extra subjects |
+| `StudyHub` — "Meri Study" | — | Exam-scope ke **bahar**: kharida hua material exam switch ke baad bhi milta hai |
+| `Library` (School Library) subject chips / bundled rows | Class-only chips, saara editorial material har exam ko | Exam ke subjects + `chapterInScope()`; teacher/admin upload untouchable |
+| `MapsWithCards` chapter-deck picker | Har chapter har exam me | Sirf current exam ke chapters (uncovered exam → koi chapter deck nahi) |
+| `MindMapView` subject chips | `ncertSubjectsForClass(class)` (exam bhool gaya) | `ncertSubjectsForClass(class, { targetExam: currentExam })` |
+| `ncertScope.ncertSubjectsForClass` | Curated map me na ho to chaaron subjects | Curated map → warna `subjectsForExam()` (wahi stream rules jo baaki app use karta hai) — admin-added exam (WBJEE/BITSAT/AIIMS…) bhi sahi set deta hai |
+
+Naya API: `ExamChapterScope.chapterInScope(row)` (`src/lib/examChapterScope.ts`) — chapter **record** ki jagah
+content **row** (guide / notes / formula sheet / upload) ko scope karta hai; generated rows apna knowledge id
+apne hi id (`sc_<knowledgeId>_<kind>`) me rakhte hain, hand-written repository rows subject+chapter,
+aur uploads kuch bhi nahi (isliye wo hamesha pass hote hain). Hook: `useExamBundledFilter()`.
+
+Per-view exam-reactivity probe (jsdom, real `App`, JEE Main → NEET UG / IIT JAM / Boards, chapter titles on screen):
+
+| View | JEE Main | NEET UG | IIT JAM (admin-added) | Reacts? |
+|------|----------|---------|-----------------------|---------|
+| Study | Units and Measurements, Laws of Motion… (29) | Principles of Inheritance… (28) | sirf notice + AI CTA (0) | ✅ |
+| Revise (Revision Studio) | 11 | 11 (doosre chapters) | 0 + notice | ✅ |
+| Mind Map & Flashcards | 29 | 28 (doosre chapters) | 0 | ✅ |
+| NCERT Hub | 8 | 8 (NCERT books dono ke liye same, jaan-boojh kar) | 4 | ➖ (books shared) |
+
+`PYQ Explorer`, `Syllabus Tracker` aur `Dashboard` jsdom probe me chapter text render nahi karte, isliye unka
+proof unke apne tests se hai (`pyqWiring.test.ts`, `pyqExamMatch.test.ts`, `syllabusHydration.test.ts`,
+`examAvailability.test.tsx`) + audit ke section D entries (ab band, upar wali table dekh).
+
+Remaining (jaan-boojh kar chhoda gaya): `Meri Study` purchases aur teacher uploads exam-scope se bahar hain
+(by design — kharida/school ka material gum nahi hona chahiye); `RapidDrill` + weak-topic pack pehle se
+exam-keyed hain (bank filter + `readWeakPack(rows, currentExam)`).
 
 ## Theek hai (reference)
 PYQ bank reload on exam (`AppContext.tsx:2794-2845`), CustomTestBuilder `key={currentExam}`, SyllabusTracker `selectedClass` effect (`:77-84`), Navbar label/days-left, TestSeriesList class match, ReadinessOverview/AutomaticGoals/DailyGoals exam-keyed, Sidebar `seesPYQ`.
