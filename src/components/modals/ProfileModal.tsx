@@ -118,6 +118,7 @@ export const ProfileModal: React.FC = () => {
     currentUser,
     switchRole,
     updateUserProfile,
+    updateStudentTrack,
     institution,
     updateInstitution,
     deleteCurrentUserData,
@@ -548,7 +549,14 @@ export const ProfileModal: React.FC = () => {
       profile: getWriteVersion(`currentUser:${currentUser.id}`),
       institution: getWriteVersion(`institution:${institution.id}`),
     });
-    updateUserProfile(changedFields(draft, editBase.current.profile));
+    const profilePatch = changedFields(draft, editBase.current.profile);
+    // Class/exam edits go through the track-aware path so a student moved to
+    // Class 1–8 is not left on a stale "JEE Main" (see trackRules.effectiveExamFor).
+    if (role === 'student' && ('standardClass' in profilePatch || 'targetExam' in profilePatch)) {
+      (updateStudentTrack ?? updateUserProfile)(profilePatch);
+    } else {
+      updateUserProfile(profilePatch);
+    }
     if (institutionChanged)
       updateInstitution(changedFields(instDraft, editBase.current.institution));
     setIsEditing(false);
@@ -1611,7 +1619,13 @@ export const ProfileModal: React.FC = () => {
                       id="profile-field-6"
                       className={inputCls}
                       value={draft.standardClass || ''}
-                      onChange={(e) => set('standardClass', e.target.value)}
+                      onChange={(e) => {
+                        const nextClass = e.target.value;
+                        set('standardClass', nextClass);
+                        // Class 1–8 has no entrance track: the (now hidden)
+                        // exam field must not keep a competitive exam alive.
+                        if (nextClass && !canSelectExam(nextClass)) set('targetExam', 'Boards');
+                      }}
                     >
                       <option value="">Not set</option>
                       {classes.map((c) => (

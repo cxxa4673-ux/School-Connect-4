@@ -9,6 +9,7 @@
  * institution settings when available.
  */
 export const EXAM_WINDOWS: Record<string, { month: number; day: number }> = {
+  'Boards': { month: 1, day: 15 },
   'JEE Main': { month: 0, day: 20 },
   'JEE Advanced': { month: 4, day: 25 },
   'NEET UG': { month: 4, day: 2 },

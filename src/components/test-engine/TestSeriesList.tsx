@@ -14,6 +14,7 @@ import { PageLoadFade, AnimatedCard, StaggerList, StaggerItem } from '../ui/anim
 import { Button } from '../ui/Button';
 import { Pager } from '../ui/Pager';
 import { useClientPage } from '../../lib/useClientPage';
+import { examMatches } from '../../lib/pyqExamMatch';
 
 export const TestSeriesList: React.FC<{
   /** 'classroom' = school-side scheduled tests; 'prep' = independent exam prep. */
@@ -36,7 +37,7 @@ export const TestSeriesList: React.FC<{
     const matchesClass =
       Boolean(t.standardClass && currentUser.standardClass && t.standardClass === currentUser.standardClass);
     const matchesExamOrSchool =
-      t.targetExam === currentExam ||
+      examMatches(t.targetExam, currentExam) ||
       (context === 'classroom' && isOwnInstitutionTest) ||
       matchesClass;
     if (!matchesExamOrSchool) return false;
@@ -84,10 +85,10 @@ export const TestSeriesList: React.FC<{
           ) : (
             <Button
               variant="primary"
-              disabled={!tests.some(t => t.targetExam === currentExam && !t.id.startsWith('practice_'))}
-              title={tests.some(t => t.targetExam === currentExam && !t.id.startsWith('practice_')) ? 'Start an available mock' : 'No published tests for this exam yet. Use the custom-test builder below.'}
+              disabled={!tests.some(t => examMatches(t.targetExam, currentExam) && !t.id.startsWith('practice_'))}
+              title={tests.some(t => examMatches(t.targetExam, currentExam) && !t.id.startsWith('practice_')) ? 'Start an available mock' : 'No published tests for this exam yet. Use the custom-test builder below.'}
               onClick={() => {
-                const available = tests.filter(t => t.targetExam === currentExam && !t.id.startsWith('practice_'));
+                const available = tests.filter(t => examMatches(t.targetExam, currentExam) && !t.id.startsWith('practice_'));
                 const fullMock = available.find(t => t.testType === 'Full Mock') || available[0];
                 if (fullMock) startCBTTest(fullMock);
               }}

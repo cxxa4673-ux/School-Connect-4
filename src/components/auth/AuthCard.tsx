@@ -1,3 +1,4 @@
+import { canSelectExam } from '../../lib/trackRules';
 import { ExamTrackPicker } from './ExamTrackPicker';
 import { DEFAULT_CLASS_CATALOG, mergeCatalogWithDefaults } from '../../lib/examCatalog';
 import React, { useEffect, useState } from 'react';
@@ -376,7 +377,10 @@ export const AuthCard: React.FC = () => {
       role: effectiveRole,
       accountType: entryType,
       institutionName: entryType === 'institution' ? institutionName.trim() || undefined : undefined,
-      targetExam,
+      // Class 1–8 has no entrance track — never stamp the picker's default
+      // (JEE Main) on a junior student; they work in Boards.
+      targetExam:
+        effectiveRole === 'student' && !canSelectExam(standardClass) ? 'Boards' : targetExam,
       standardClass: effectiveRole === 'student' ? standardClass : undefined,
       subject: effectiveRole === 'teacher' ? teacherSubject : undefined,
       qualifications: effectiveRole === 'teacher' ? teacherQual.trim() || undefined : undefined,
@@ -740,13 +744,16 @@ export const AuthCard: React.FC = () => {
 
               {/* Student: exam + class — the same lists as the onboarding page */}
               {entryType === 'independent' && role === 'student' && (
-                <div className="grid grid-cols-2 gap-2">
+                <div className={canSelectExam(standardClass) ? 'grid grid-cols-2 gap-2' : ''}>
+                  {/* Same class gate as onboarding/profile: Class 1–8 has no exam track. */}
+                  {canSelectExam(standardClass) && (
                   <div>
                     <label className={labelCls} htmlFor="ac-exam">
                       Target exam
                     </label>
                     <ExamTrackPicker id="ac-exam" value={targetExam} onChange={setTargetExam} className={selectCls} />
                   </div>
+                  )}
                   <div>
                     <label className={labelCls} htmlFor="ac-class">
                       Class

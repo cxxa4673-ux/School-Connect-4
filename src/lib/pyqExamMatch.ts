@@ -23,6 +23,16 @@ const ALIASES: Record<string, string> = {
   jeeadvance: 'jeeadvance',
   jeeadvanced: 'jeeadvance',
   advanced: 'jeeadvance',
+  // Board exams are one family (see examCatalog.BOARDS_FAMILY): the single
+  // "Boards" option must still surface papers/chapters authored against the
+  // older per-class CBSE labels, and vice versa.
+  boards: 'boards',
+  board: 'boards',
+  cbse: 'boards',
+  cbseclass10: 'boards',
+  cbseclass11: 'boards',
+  cbseclass12: 'boards',
+  cbseboards: 'boards',
 };
 
 export function normExamKey(raw: string | null | undefined): string {

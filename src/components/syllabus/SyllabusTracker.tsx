@@ -4,6 +4,7 @@ import { useApp } from '../../context/AppContext';
 import { ExamType, SubjectName, SyllabusChapter, SyllabusTopic } from '../../types';
 import { examTargetLabel } from '../../lib/examSchedule';
 import { subjectsForExam } from '../../lib/subjectScope';
+import { examMatches } from '../../lib/pyqExamMatch';
 import { BookOpen, CircleCheck as CheckCircle2, Sparkles, Layers, ChevronDown, ChevronUp, User, Users, Heart, GraduationCap, MessageSquare, ShieldAlert, ArrowRight, RefreshCw, Search, Plus, Trash2, Edit2, X, FileText, Check } from 'lucide-react';
 import { ChapterLibraryStrip } from '../study/ChapterLibraryStrip';
 import { primarySubject } from '../../lib/teacherSubject';
@@ -1613,7 +1614,16 @@ export const SyllabusTracker: React.FC = () => {
     );
   }
 
+  // Exam scope: a chapter tagged for exams other than the current one belongs
+  // to a different track — before this, switching JEE → NEET left the exact
+  // same chapter list on screen. Untagged (school/legacy) chapters always show.
+  const chapterInExam = (ch: SyllabusChapter): boolean => {
+    const tags = [...(ch.exams || []), ...(ch.targetExam ? [ch.targetExam] : [])].filter(Boolean);
+    if (!tags.length) return true;
+    return tags.some((t) => examMatches(t, currentExam));
+  };
   const filteredChapters = syllabus.filter((ch) => {
+    if (currentUser.role === 'student' && !chapterInExam(ch)) return false;
     if (selectedSubject !== 'All' && ch.subject !== selectedSubject) return false;
     if (selectedClass !== 'All') {
       const chNum = parseInt(String(ch.standardClass || '').replace(/\D/g, ''), 10);
@@ -1658,7 +1668,10 @@ export const SyllabusTracker: React.FC = () => {
                 }}
                 className="text-xs bg-transparent text-indigo-300 font-mono font-bold cursor-pointer focus:outline-none"
               >
-                {['JEE Main', 'NEET UG', 'CBSE Class 12', 'CBSE Class 10', 'CUET UG'].map((ex) => (
+                {/* Same catalogue as the navbar/profile — a hardcoded legacy list
+                    showed "JEE Main" for a Boards student and wrote CBSE-era
+                    labels back into the profile. */}
+                {(availableExams.includes(currentExam) ? availableExams : [currentExam, ...availableExams]).map((ex) => (
                   <option key={ex} value={ex} className="bg-slate-900 text-slate-200">{ex}</option>
                 ))}
               </select>

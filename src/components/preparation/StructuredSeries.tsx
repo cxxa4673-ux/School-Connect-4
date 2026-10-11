@@ -3,6 +3,7 @@ import { useApp } from "../../context/AppContext";
 import { ownAttempts } from "../../lib/preparation";
 import { Panel, button, field, secondary } from "./PrepUI";
 import { Button } from '../ui/Button';
+import { examMatches } from '../../lib/pyqExamMatch';
 export function StructuredSeries() {
   const {
     tests,
@@ -17,7 +18,7 @@ export function StructuredSeries() {
   // Existing authored papers form truthful exam/type collections, not invented paid products or schedules.
   const papers = tests.filter(
     (t) =>
-      t.targetExam === currentExam &&
+      examMatches(t.targetExam, currentExam) &&
       !t.id.startsWith("practice_") &&
       !t.localOnly,
   );

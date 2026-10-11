@@ -22,6 +22,7 @@ import { usePyqIndex } from './usePyqIndex';
 import type { Question, SubjectName } from '../../types';
 import { displayError } from '../../lib/userFacingError';
 import { Button } from '../ui/Button';
+import { examMatches } from '../../lib/pyqExamMatch';
 
 const DRILL_SIZE = 5;
 
@@ -70,7 +71,7 @@ export const RapidDrill: React.FC<RapidDrillProps> = ({ onOpenDeck, focusKnowled
     [drillSource, currentExam, scopedSubjects.join('|'), subject, seed, focus?.id]
   );
   const examPool = useMemo(
-    () => questions.filter((q) => q.examType === currentExam && scopedSubjects.includes(q.subject)),
+    () => questions.filter((q) => examMatches(q.examType, currentExam) && scopedSubjects.includes(q.subject)),
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [questions, currentExam, scopedSubjects.join('|')]
   );
@@ -194,7 +195,7 @@ export const RapidDrill: React.FC<RapidDrillProps> = ({ onOpenDeck, focusKnowled
           <h3 className="text-sm font-bold text-white flex items-center gap-2"><Flame className="w-4 h-4 text-rose-400" /> 5-minute rapid drill</h3>
           <p className="text-xs text-slate-400 mt-0.5">
             {focus
-              ? `${Math.min(DRILL_SIZE, drillSource.filter((q) => q.examType === currentExam).length)} real ${currentExam} questions from ${focus.chapter} — unsolved ones first. Every answer counts towards your chapter readiness.`
+              ? `${Math.min(DRILL_SIZE, drillSource.filter((q) => examMatches(q.examType, currentExam)).length)} real ${currentExam} questions from ${focus.chapter} — unsolved ones first. Every answer counts towards your chapter readiness.`
               : `${DRILL_SIZE} real ${currentExam} questions from ${examPool.length} in the bank — new set every time, unsolved ones first. Every answer counts towards your chapter readiness.`}
           </p>
           {focus && (

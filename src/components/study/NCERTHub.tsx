@@ -147,6 +147,20 @@ export const NCERTHub: React.FC<NCERTHubProps> = ({ onShowSchoolLibrary }) => {
     const current = next.find((s) => s === selectedSubject);
     if (!current) setSelectedSubject(next[0]);
   };
+  /* Profile ki class/exam badalte hi (ProfileModal overlay se, ya navbar exam
+     switch se) shelf aur subject usi scope me aayein — pehle dono sirf mount
+     par padhe jaate the, to JEE→NEET par Mathematics selected reh jaata tha. */
+  const classesKey = classes.join('|');
+  useEffect(() => {
+    const scopedClass = classes.includes(selectedClass) ? selectedClass : (classes[0] ?? 12);
+    const scopedSubjects = ncertSubjectsForClass(scopedClass, currentUser);
+    if (scopedClass !== selectedClass) {
+      setSelectedClass(scopedClass);
+      setBook('');
+    }
+    if (!(scopedSubjects as string[]).includes(selectedSubject)) setSelectedSubject(scopedSubjects[0]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [classesKey, currentUser.targetExam, currentUser.standardClass]);
   const [searchQuery, setSearchQuery] = useState('');
   const [activeReadingChapter, setActiveReadingChapter] = useState<NCERTChapterData | null>(null);
 

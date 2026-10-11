@@ -36,6 +36,7 @@ import {
 import { LibraryQuickCard } from './LibraryQuickCard';
 import { Button } from '../ui/Button';
 import { Chip } from '../ui/Chip';
+import { examMatches } from '../../lib/pyqExamMatch';
 
 const PYQ_CARD_TONE: Record<string, { text: string; badge: string; hover: string }> = {
   Physics: { text: 'text-blue-300', badge: 'bg-blue-500/20 text-blue-300', hover: 'group-hover:text-blue-400' },
@@ -238,19 +239,26 @@ export const StudentDashboard: React.FC = () => {
 
   // Calculate syllabus stats — scoped to student's class if set, otherwise all syllabus
   const scopedSyllabus = useMemo(() => {
+    // Same exam rule as the Syllabus Tracker: chapters tagged for another
+    // exam don't count towards this exam's coverage; untagged ones always do.
+    const inExam = (ch: (typeof syllabus)[number]) => {
+      const tags = [...(ch.exams || []), ...(ch.targetExam ? [ch.targetExam] : [])].filter(Boolean);
+      return !tags.length || tags.some((t) => examMatches(t, currentExam));
+    };
+    const examScoped = syllabus.filter(inExam);
     if (!currentUser?.standardClass || currentUser.standardClass.toLowerCase().includes('dropper')) {
-      return syllabus;
+      return examScoped;
     }
     const num = parseInt(String(currentUser.standardClass).replace(/\D/g, ''), 10);
-    if (!Number.isFinite(num) || num < 1 || num > 12) return syllabus;
+    if (!Number.isFinite(num) || num < 1 || num > 12) return examScoped;
     const match = `class ${num}`;
-    const filtered = syllabus.filter((ch) => {
+    const filtered = examScoped.filter((ch) => {
       if (!ch.standardClass) return true;
       const chNum = parseInt(String(ch.standardClass).replace(/\D/g, ''), 10);
       return chNum === num || ch.standardClass.toLowerCase() === match;
     });
-    return filtered.length > 0 ? filtered : num >= 11 ? syllabus : [];
-  }, [syllabus, currentUser?.standardClass]);
+    return filtered.length > 0 ? filtered : num >= 11 ? examScoped : [];
+  }, [syllabus, currentUser?.standardClass, currentExam]);
 
   const totalTopics = scopedSyllabus.reduce((acc, ch) => acc + ch.topics.length, 0);
   const completedTopics = scopedSyllabus.reduce(
@@ -263,7 +271,7 @@ export const StudentDashboard: React.FC = () => {
   // Only this student's exam counts here — a NEET aspirant must not see JEE
   // papers (or a Mathematics card) on their own dashboard.
   const examQuestions = useMemo(
-    () => (questions || []).filter((q) => !currentExam || q.examType === currentExam),
+    () => (questions || []).filter((q) => examMatches(q.examType, currentExam)),
     [questions, currentExam]
   );
   const pyqYearRange = useMemo(() => {

@@ -195,6 +195,17 @@ export const PYQExplorer: React.FC = () => {
    *  tolerant match se bank ka asli label use karo. */
   const selectedExam = currentExam;
   const isNeetExam = examMatches(selectedExam, 'NEET UG');
+  /** Exam switch (navbar / profile) while a subject or chapter page is open:
+   *  that page belongs to the OLD exam (a NEET student has no Mathematics
+   *  chapter), so go back to the explorer home for the new exam. */
+  const lastExamRef = useRef(selectedExam);
+  useEffect(() => {
+    if (lastExamRef.current === selectedExam) return;
+    lastExamRef.current = selectedExam;
+    setLevel({ t: 'home' });
+    setMenuOpen(null);
+    setStatsTarget(null);
+  }, [selectedExam]);
   const effectiveExam = useMemo(() => {
     if (String(selectedExam) === 'All') return 'All';
     if (bank.some((q) => q.examType === selectedExam)) return selectedExam;

@@ -3,6 +3,7 @@ import { BookOpen, Brain, ChevronRight, Network, Search, Sigma, Sparkles, Target
 import { useApp } from '../../context/AppContext';
 import { useStudy } from '../../context/StudyContext';
 import { useChapterKnowledge, type ChapterKnowledge } from '../../data/chapterKnowledge';
+import { defaultKnowledgeClass, knowledgeClassOptions, knowledgeExamFilter } from '../../lib/knowledgeScope';
 import { buildChapterDeck, libraryCardId } from '../../lib/revisionContent';
 import { usePyqIndex } from './usePyqIndex';
 import { requestPyqOpen, requestStudyOpen } from '../../lib/studyHandoff';
@@ -31,12 +32,15 @@ export const FormulaBrowser: React.FC<FormulaBrowserProps> = ({ focusKnowledgeId
   const { items, ready } = useChapterKnowledge();
   const uid = currentUser.id;
 
-  const defaultClass = useMemo(() => {
-    const cls = currentUser.standardClass || '';
-    if (cls.includes('11')) return 'Class 11';
-    if (cls.includes('12')) return 'Class 12';
-    return 'All';
-  }, [currentUser.standardClass]);
+  // Student ki apni class par khulo (jab bundle me wo class ho), warna 'All'.
+  // Pehle sirf 11/12 handle tha — Class 9/10 student ko chup-chaap 11–12 ka
+  // content mil jaata tha.
+  const defaultClass = useMemo(
+    () => defaultKnowledgeClass(currentUser.standardClass, items),
+    [currentUser.standardClass, items],
+  );
+  const classOptions = useMemo(() => knowledgeClassOptions(items), [items]);
+  const examScope = useMemo(() => knowledgeExamFilter(items, currentExam), [items, currentExam]);
 
   const [classFilter, setClassFilter] = useState<string>(defaultClass);
   const [subjectFilter, setSubjectFilter] = useState<SubjectName | 'All'>('All');
@@ -51,11 +55,12 @@ export const FormulaBrowser: React.FC<FormulaBrowserProps> = ({ focusKnowledgeId
   const chapters = useMemo(
     () => items.filter((k) => {
       if (!scopedSubjects.includes(k.subject)) return false;
+      if (!examScope.matches(k)) return false;
       if (subjectFilter !== 'All' && k.subject !== subjectFilter) return false;
       if (classFilter !== 'All' && k.classLevel !== classFilter) return false;
       return true;
     }),
-    [items, scopedSubjects, subjectFilter, classFilter]
+    [items, scopedSubjects, subjectFilter, classFilter, examScope]
   );
 
   const [selectedId, setSelectedId] = useState<string | null>(focusKnowledgeId || null);
@@ -120,6 +125,9 @@ export const FormulaBrowser: React.FC<FormulaBrowserProps> = ({ focusKnowledgeId
           <h3 className="text-sm font-bold text-white flex items-center gap-2">
             <Sigma className="w-4 h-4 text-cyan-300" /> Formula sheets — {currentExam} {classFilter !== 'All' ? `(${classFilter})` : ''}
           </h3>
+          {!examScope.covered && (
+            <p className="text-[11px] text-amber-300/90 mt-0.5">No {currentExam}-specific sheets bundled yet — showing the general (JEE/NEET syllabus) sheets in your subjects.</p>
+          )}
           <p className="text-xs text-slate-400 mt-0.5">
             {chapters.length} chapters · {chapters.reduce((n, k) => n + k.formulas.length, 0)} relations with when-to-use notes. Filter by class or subject, search or open a chapter.
           </p>
@@ -127,7 +135,7 @@ export const FormulaBrowser: React.FC<FormulaBrowserProps> = ({ focusKnowledgeId
 
         {/* Class Filter Toggle */}
         <div className="flex items-center gap-1 bg-slate-800/80 border border-slate-700 rounded-lg p-1">
-          {['All', 'Class 11', 'Class 12'].map((cls) => (
+          {classOptions.map((cls) => (
             <Button
               variant="ghost"
               key={cls}

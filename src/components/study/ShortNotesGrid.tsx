@@ -6,6 +6,7 @@ import { usePreparation } from '../../context/PreparationContext';
 import { readWeakPack } from '../../lib/weakTopics';
 import { AiAnswerBody } from '../../utils/richBlocks';
 import { useChapterKnowledge, type ChapterKnowledge } from '../../data/chapterKnowledge';
+import { defaultKnowledgeClass, knowledgeClassOptions, knowledgeExamFilter } from '../../lib/knowledgeScope';
 import { buildChapterDeck } from '../../lib/revisionContent';
 import { usePyqIndex } from './usePyqIndex';
 import { requestPyqOpen, requestStudyOpen } from '../../lib/studyHandoff';
@@ -35,15 +36,18 @@ export const ShortNotesGrid: React.FC<ShortNotesGridProps> = ({ focusKnowledgeId
   const { rows: prepRows } = usePreparation();
   const { items, ready } = useChapterKnowledge();
   // Notes the weak-topic pack wrote for this student (AI, or editorial when AI was off).
-  const packNotes = useMemo(() => (readWeakPack(prepRows)?.items || []).filter((it) => it.notes), [prepRows]);
+  const packNotes = useMemo(() => (readWeakPack(prepRows, currentExam)?.items || []).filter((it) => it.notes), [prepRows, currentExam]);
   const [openPackNote, setOpenPackNote] = useState<string | null>(null);
 
-  const defaultClass = useMemo(() => {
-    const cls = currentUser.standardClass || '';
-    if (cls.includes('11')) return 'Class 11';
-    if (cls.includes('12')) return 'Class 12';
-    return 'All';
-  }, [currentUser.standardClass]);
+  // Student ki apni class par khulo (jab bundle me wo class ho), warna 'All'.
+  // Pehle sirf 11/12 handle tha — Class 9/10 student ko chup-chaap 11–12 ka
+  // content mil jaata tha.
+  const defaultClass = useMemo(
+    () => defaultKnowledgeClass(currentUser.standardClass, items),
+    [currentUser.standardClass, items],
+  );
+  const classOptions = useMemo(() => knowledgeClassOptions(items), [items]);
+  const examScope = useMemo(() => knowledgeExamFilter(items, currentExam), [items, currentExam]);
 
   const [classFilter, setClassFilter] = useState<string>(defaultClass);
   const [subject, setSubject] = useState<SubjectName | 'All'>('All');
@@ -61,10 +65,11 @@ export const ShortNotesGrid: React.FC<ShortNotesGridProps> = ({ focusKnowledgeId
   const chapters = useMemo(
     () => items.filter((k) => {
       if (!scopedSubjects.includes(k.subject)) return false;
+      if (!examScope.matches(k)) return false;
       if (classFilter !== 'All' && k.classLevel !== classFilter) return false;
       return true;
     }),
-    [items, scopedSubjects, classFilter]
+    [items, scopedSubjects, classFilter, examScope]
   );
 
   useEffect(() => {
@@ -108,12 +113,16 @@ export const ShortNotesGrid: React.FC<ShortNotesGridProps> = ({ focusKnowledgeId
       <div className="p-4 rounded-2xl bg-slate-900 border border-slate-800 flex flex-wrap items-center gap-3">
         <div className="flex-1 min-w-[200px]">
           <h3 className="text-sm font-bold text-white flex items-center gap-2"><Sparkles className="w-4 h-4 text-amber-300" /> High-yield short notes — {chapters.length} chapters</h3>
-          <p className="text-xs text-slate-400 mt-0.5">Condensed from the chapter guides: key points, traps and exam strategy for every {currentExam} chapter. Open one, or add it to your flashcards as recall cards.</p>
+          <p className="text-xs text-slate-400 mt-0.5">
+            {examScope.covered
+              ? <>Condensed from the chapter guides: key points, traps and exam strategy for every {currentExam} chapter. Open one, or add it to your flashcards as recall cards.</>
+              : <>No {currentExam}-specific short notes are bundled yet — showing the general chapter notes (Class 11–12, JEE/NEET syllabus) in your subjects.</>}
+          </p>
         </div>
 
         {/* Class Filter Toggle */}
         <div className="flex items-center gap-1 bg-slate-800/80 border border-slate-700 rounded-lg p-1">
-          {['All', 'Class 11', 'Class 12'].map((cls) => (
+          {classOptions.map((cls) => (
             <Button
               variant="ghost"
               key={cls}

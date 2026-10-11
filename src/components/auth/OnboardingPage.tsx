@@ -176,7 +176,7 @@ export const OnboardingPage: React.FC = () => {
       completeOnboarding({
         role,
         targetExam:
-          role === 'student' && examEligible ? targetExam : undefined,
+          role === 'student' ? (examEligible ? targetExam : 'Boards') : undefined,
         standardClass: role === 'student' ? standardClass : undefined,
         name: name.trim(),
         subject: role === 'teacher' ? teacherSubject : undefined,

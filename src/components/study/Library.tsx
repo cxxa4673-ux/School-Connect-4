@@ -218,6 +218,7 @@ const SchoolLibrary: React.FC<SchoolLibraryProps> = ({ items, user, initial, man
     const scope = itemsForClass(allowed, classLevel);
     return chips.find((s) => scope.some((i) => i.subject === s)) ?? chips[0];
   });
+  const [chapter, setChapter] = useState<string>(initial?.chapter || '');
   /** Class badalne par subject usi class me valid rehna chahiye. */
   const changeClass = (next: number) => {
     setClassLevel(next);
@@ -225,7 +226,23 @@ const SchoolLibrary: React.FC<SchoolLibraryProps> = ({ items, user, initial, man
     const chips = chipsFor(next);
     if (!chips.includes(subject)) setSubject(chips[0]);
   };
-  const [chapter, setChapter] = useState<string>(initial?.chapter || '');
+  /**
+   * Profile ki class/exam badle (ProfileModal is page ke upar overlay hai) to
+   * shelf bhi usi class par aaye — pehle `classLevel` sirf mount par padha
+   * jaata tha, isliye purani class ka material dikhta rehta tha.
+   */
+  const ownClassNum = parseInt(String(user.standardClass || '').replace(/\D/g, ''), 10);
+  const classOptionsKey = classOptions.map((c) => c.value).join('|');
+  React.useEffect(() => {
+    if (initial) return; // deep-link focus apni class laata hai
+    const want = Number.isFinite(ownClassNum) && classOptions.some((c) => c.value === ownClassNum)
+      ? ownClassNum
+      : classOptions.some((c) => c.value === classLevel)
+        ? classLevel
+        : classOptions[0]?.value;
+    if (want && want !== classLevel) changeClass(want);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ownClassNum, classOptionsKey]);
   const [shelf, setShelf] = useState<LibraryShelf>('All');
   // Jo shelf zyada use hoti hai wo pehle (per account, Study page ke saath shared).
   const [usageTick, setUsageTick] = useState(0);

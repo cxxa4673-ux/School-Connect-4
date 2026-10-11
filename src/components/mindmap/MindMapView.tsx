@@ -61,6 +61,19 @@ export const MindMapView: React.FC = () => {
     if (!subjects.includes(subject)) setSubject(subjects[0]);
   }, [subjects, subject]);
 
+  // Profile class/exam changed while this view is open (ProfileModal is an
+  // overlay) → follow the new scope instead of the class read at mount.
+  const classOptionsKey = classOptions.map((c) => c.value).join('|');
+  useEffect(() => {
+    if (classOptions.some((c) => c.value === classLevel)) return;
+    const next = classOptions[0]?.value;
+    if (next) {
+      setClassLevel(next);
+      setChapter('');
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [classOptionsKey]);
+
   // Every uploaded concept map this user is allowed to see. Bundled/demo seed
   // rows are excluded so the tab is empty until a teacher/admin uploads one.
   const conceptMaps = useMemo(
