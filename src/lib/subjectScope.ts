@@ -13,6 +13,18 @@
 import type { Institution, SubjectName, UserProfile } from '../types';
 
 export const ALL_SUBJECTS: SubjectName[] = ['Physics', 'Chemistry', 'Mathematics', 'Biology'];
+/** Class 1–10 NCERT subject set (single Science book + Mathematics). */
+export const JUNIOR_SUBJECTS: SubjectName[] = ['Science', 'Mathematics'];
+
+/** 1–10 for a junior class label ("Class 8"), null for 11/12/Dropper/unknown. */
+export function juniorClassNumber(standardClass: string | null | undefined): number | null {
+  const raw = String(standardClass || '');
+  if (!raw || /dropper|graduate/i.test(raw)) return null;
+  const m = raw.match(/\b(1[0-2]|[1-9])\b/);
+  if (!m) return null;
+  const n = Number(m[1]);
+  return n >= 1 && n <= 10 ? n : null;
+}
 
 const ENGINEERING = /jee|iit|bitsat|viteee|comedk|mht[- ]?cet|wbjee|kcet|eamcet|engineering|architecture|nata/;
 const MEDICAL = /neet|aiims|jipmer|medical|mbbs|bds|nursing/;
@@ -75,10 +87,23 @@ export function isInstitutionAccount(user: Pick<UserProfile, 'accountType' | 'in
  * @param exam  the exam currently chosen in the explorer (may be 'All').
  */
 export function subjectScope(
-  user: Pick<UserProfile, 'accountType' | 'institutionId' | 'role' | 'subject' | 'subjects'> | null | undefined,
+  user:
+    | Pick<UserProfile, 'accountType' | 'institutionId' | 'role' | 'subject' | 'subjects'>
+    | (Pick<UserProfile, 'accountType' | 'institutionId' | 'role' | 'subject' | 'subjects'> & Pick<UserProfile, 'standardClass'>)
+    | null
+    | undefined,
   institution: Pick<Institution, 'name' | 'enrolledTeachers'> | null | undefined,
   exam: string | null | undefined
 ): SubjectScope {
+  // Class 1–10 students: NCERT has one Science book (no Physics/Chemistry/
+  // Biology split) plus Mathematics — regardless of exam label. Without this
+  // a Class 6 "Boards" learner was offered PCMB chips everywhere.
+  const juniorClass = juniorClassNumber(
+    user && user.role === 'student' ? (user as Pick<UserProfile, 'standardClass'>).standardClass : undefined,
+  );
+  if (juniorClass !== null && !isInstitutionAccount(user)) {
+    return { subjects: [...JUNIOR_SUBJECTS], source: 'exam', label: `Class ${juniorClass} subjects` };
+  }
   if (isInstitutionAccount(user)) {
     const fromRoster = (institution?.enrolledTeachers || []).flatMap((t) => parseSubjects(t.subject));
     const own = user?.role === 'teacher' ? parseSubjects([user.subjects, user.subject]) : [];

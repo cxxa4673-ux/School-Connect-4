@@ -419,10 +419,16 @@ export interface WeakPack {
 export const WEAK_PACK_KEY = 'latest';
 
 /** Reads the saved pack out of the preparation rows (null when none / unreadable). */
-export function readWeakPack(rows: Array<{ kind: string; id: string; data: Record<string, unknown> }>): WeakPack | null {
+export function readWeakPack(
+  rows: Array<{ kind: string; id: string; data: Record<string, unknown> }>,
+  exam?: string | null,
+): WeakPack | null {
   const row = rows.find((r) => r.kind === 'weakpack' && r.id.endsWith(`:${WEAK_PACK_KEY}`));
   const data = row?.data as Partial<WeakPack> | undefined;
   if (!data || data.version !== 1 || !Array.isArray(data.items)) return null;
+  // A pack built for another exam (student switched JEE → NEET) is not this
+  // exam's pack — the hook offers a rebuild instead of showing stale chapters.
+  if (exam && data.exam && !examMatches(data.exam, exam)) return null;
   return data as WeakPack;
 }
 

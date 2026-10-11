@@ -190,6 +190,19 @@ export const StudyHub: React.FC = () => {
     return [...nums].sort((a, b) => a - b).map((n) => `Class ${n}`);
   }, [allItems, currentUser]);
 
+  // Class chuni hui ho aur profile/exam badalne se wo options se bahar chali
+  // jaaye (ya student ki class badle) to filter us class par aa jaaye.
+  const ownClass = (() => {
+    const n = parseInt(String(currentUser?.standardClass || '').replace(/\D/g, ''), 10);
+    return Number.isFinite(n) && n >= 1 && n <= 12 ? `Class ${n}` : null;
+  })();
+  React.useEffect(() => {
+    if (classFilter !== 'All' && !classFilterOptions.includes(classFilter)) {
+      setClassFilter(ownClass && classFilterOptions.includes(ownClass) ? ownClass : 'All');
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [classFilterOptions.join('|'), ownClass]);
+
   const matches = (item: StudyItem) => {
     if (shelf !== 'All' && !itemMatchesShelf(item, shelf as never)) return false;
     if (subject !== 'All' && item.subject !== subject) return false;

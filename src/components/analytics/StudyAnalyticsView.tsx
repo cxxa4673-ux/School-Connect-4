@@ -18,6 +18,7 @@ import {
   minutesByDay,
   weekdayLabel,
 } from '../../lib/studyKit';
+import { ownAttempts } from '../../lib/preparation';
 import {
   Activity,
   BarChart3,
@@ -60,6 +61,11 @@ export const StudyAnalyticsView: React.FC = () => {
   const { allSessions, focus, startFocus, pauseFocus, resumeFocus, stopFocus, logSession, deleteSession } = useStudy();
   const { testAttempts, currentUser, triggerAIQuickPrompt, currentExam } = useApp();
   const [tab, setTab] = useState<Tab>('overview');
+  // The caption names the current exam — count only that exam's attempts.
+  const examAttemptCount = useMemo(
+    () => ownAttempts(testAttempts, currentUser.id, currentExam).length,
+    [testAttempts, currentUser.id, currentExam],
+  );
   // Readiness ka reporting period bhi isi page ka control hai (pehle wo
   // upar chipke hue alag panel me tha).
   const [readinessDays, setReadinessDays] = useState<number>(30);
@@ -172,7 +178,7 @@ export const StudyAnalyticsView: React.FC = () => {
             <Pill tone="indigo">Study Analytics</Pill>
             <Pill tone="cyan">Exam Readiness</Pill>
             <span className="text-[11px] text-slate-400 font-mono">
-              {currentExam} • {testAttempts.length} attempt{testAttempts.length === 1 ? '' : 's'} •{' '}
+              {currentExam} • {examAttemptCount} attempt{examAttemptCount === 1 ? '' : 's'} •{' '}
               {allSessions.length} time blocks
             </span>
           </div>

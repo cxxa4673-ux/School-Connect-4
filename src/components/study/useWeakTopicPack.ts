@@ -190,7 +190,7 @@ export function useWeakTopicPack(): UseWeakTopicPack {
     [myAttempts, latest, practiceWrong.length]
   );
 
-  const pack = useMemo(() => readWeakPack(rows), [rows]);
+  const pack = useMemo(() => readWeakPack(rows, currentExam), [rows, currentExam]);
 
   const stale = useMemo(() => {
     if (!pack) return false;

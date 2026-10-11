@@ -5,6 +5,7 @@ import { findChapterKnowledge } from '../../lib/chapterContent';
 import { chapterQuestionGroups } from '../../lib/revisionContent';
 import { subjectScope } from '../../lib/subjectScope';
 import type { Question, SubjectName } from '../../types';
+import { examMatches } from '../../lib/pyqExamMatch';
 
 export interface PyqChapterInfo {
   /** Total questions for this chapter in the current exam's bank. */
@@ -40,7 +41,7 @@ export function usePyqIndex(): {
       info.count += g.count;
       if (!info.bankChapters.includes(g.chapter)) info.bankChapters.push(g.chapter);
       byKnowledge.set(k.id, info);
-      const list = questions.filter((q) => q.examType === currentExam && q.subject === g.subject && q.chapter === g.chapter);
+      const list = questions.filter((q) => examMatches(q.examType, currentExam) && q.subject === g.subject && q.chapter === g.chapter);
       questionsByKnowledge.set(k.id, [...(questionsByKnowledge.get(k.id) || []), ...list]);
     });
     return { byKnowledge, questionsByKnowledge };

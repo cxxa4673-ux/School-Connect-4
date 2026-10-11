@@ -1,4 +1,4 @@
-import { UserProfile } from '../types';
+import { ExamType, UserProfile } from '../types';
 
 /**
  * Track-visibility rules (P1):
@@ -14,6 +14,29 @@ const EXAM_ELIGIBLE_CLASS = /(Class (9|10|11|12)|Dropper)/i;
 
 export const canSelectExam = (standardClass?: string) =>
   !!standardClass && EXAM_ELIGIBLE_CLASS.test(standardClass);
+
+/** The only exam track a Class 1–8 learner is on: their school boards. */
+export const JUNIOR_EXAM: ExamType = 'Boards';
+
+/**
+ * The exam a student profile should actually be working in.
+ *
+ * Class 1–8 has no entrance track, so whatever `targetExam` the profile still
+ * carries (a signup default of "JEE Main", or an exam chosen before the class
+ * was changed) must NOT drive the app — every exam-scoped screen would keep
+ * showing JEE content to a Class 6 student. Those classes resolve to Boards.
+ * Class 9–12 / Dropper keep the exam they picked; with none picked they fall
+ * back to Boards too, never to a competitive exam they never chose.
+ */
+export const effectiveExamFor = (
+  u: Pick<UserProfile, 'targetExam' | 'standardClass'> | null | undefined,
+): ExamType | undefined => {
+  if (!u) return undefined;
+  const cls = u.standardClass;
+  if (cls && !canSelectExam(cls)) return JUNIOR_EXAM;
+  if (u.targetExam) return u.targetExam;
+  return cls ? JUNIOR_EXAM : undefined;
+};
 
 export const seesPYQ = (
   u: Pick<UserProfile, 'role' | 'targetExam' | 'standardClass'>,

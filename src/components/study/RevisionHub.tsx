@@ -8,6 +8,7 @@ import { WeakTopicPack } from './WeakTopicPack';
 import { useStudy } from '../../context/StudyContext';
 import { usePreparation } from '../../context/PreparationContext';
 import { useChapterKnowledge } from '../../data/chapterKnowledge';
+import { knowledgeExamFilter } from '../../lib/knowledgeScope';
 import { examTargetLabel } from '../../lib/examSchedule';
 import { buildChapterDeck, latestWrongAnswers } from '../../lib/revisionContent';
 import { consumeRevisionOpen, LAST_DECK_KEY, type RevisionTab } from '../../lib/studyHandoff';
@@ -16,11 +17,13 @@ import { RotateCcw, Zap, Bookmark, TriangleAlert as AlertTriangle, Sparkles, Fla
 import type { SubjectName } from '../../types';
 import { Button } from '../ui/Button';
 
-const SEEDED_FLAG = (uid: string) => `sc_revision_seeded_${uid}`;
+// Per account AND per exam: switching JEE → NEET must seed the NEET decks too
+// (card ids are deterministic, so already-present decks are not duplicated).
+const SEEDED_FLAG = (uid: string, exam: string) => `sc_revision_seeded_${uid}_${String(exam || '').replace(/\W+/g, '_').toLowerCase()}`;
 
 export const RevisionHub: React.FC = () => {
   const { currentExam, bookmarks, questions, currentUser, institution, triggerAIQuickPrompt, setCurrentView } = useApp();
-  const { flashcards: savedCards, cardsHydrated, importLibraryCards } = useStudy();
+  const { cardsHydrated, importLibraryCards } = useStudy();
   const { events } = usePreparation();
   const { items, ready } = useChapterKnowledge();
 
@@ -35,10 +38,13 @@ export const RevisionHub: React.FC = () => {
 
   const scope = useMemo(() => subjectScope(currentUser, institution, currentExam), [currentUser, institution, currentExam]);
   const scopedSubjects: SubjectName[] = scope.subjects.length ? scope.subjects : ['Physics', 'Chemistry', 'Mathematics', 'Biology'];
+  // Subject + exam scope (same rules as Short Notes / Formula Sheets): a JEE
+  // student's decks must not keep NEET-only chapters after an exam switch.
+  const examScope = useMemo(() => knowledgeExamFilter(items, currentExam), [items, currentExam]);
   const scopedChapters = useMemo(
-    () => items.filter((k) => scopedSubjects.includes(k.subject)),
+    () => items.filter((k) => scopedSubjects.includes(k.subject) && examScope.matches(k)),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [items, scopedSubjects.join('|')]
+    [items, scopedSubjects.join('|'), examScope]
   );
 
   const wrongCount = useMemo(() => latestWrongAnswers(events, questions).length, [events, questions]);
@@ -54,34 +60,31 @@ export const RevisionHub: React.FC = () => {
     if (!ready || !cardsHydrated || !currentUser.id || scopedChapters.length === 0) return;
     let flagged = false;
     try {
-      flagged = localStorage.getItem(SEEDED_FLAG(currentUser.id)) === '1';
+      flagged = localStorage.getItem(SEEDED_FLAG(currentUser.id, currentExam)) === '1';
+      // Accounts seeded before the per-exam flag: their current exam counts as
+      // done (they may have pruned decks on purpose); other exams still seed.
+      if (!flagged && localStorage.getItem(`sc_revision_seeded_${currentUser.id}`) === '1') {
+        localStorage.removeItem(`sc_revision_seeded_${currentUser.id}`);
+        localStorage.setItem(SEEDED_FLAG(currentUser.id, currentExam), '1');
+        flagged = true;
+      }
     } catch {
       flagged = false;
     }
-    const hasLibraryCards = savedCards.some((c) => c.id.startsWith('fc_lib_'));
-    if (flagged || hasLibraryCards) {
-      if (!flagged) {
-        try {
-          localStorage.setItem(SEEDED_FLAG(currentUser.id), '1');
-        } catch {
-          /* ignore */
-        }
-      }
-      return;
-    }
+    if (flagged) return;
     let added = 0;
     scopedChapters.forEach((k) => {
       const deck = buildChapterDeck(k);
       added += importLibraryCards(deck.cards, deck.deck, deck.id).added;
     });
     try {
-      localStorage.setItem(SEEDED_FLAG(currentUser.id), '1');
+      localStorage.setItem(SEEDED_FLAG(currentUser.id, currentExam), '1');
     } catch {
       /* ignore */
     }
     if (added > 0) setSeedNote(`${added} ready-made cards from ${scopedChapters.length} chapter decks were added to your flashcards — formulas, key points, traps and exam strategy for every ${currentExam} chapter.`);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [ready, cardsHydrated, currentUser.id, scopedChapters.length]);
+  }, [ready, cardsHydrated, currentUser.id, currentExam, scopedChapters.length]);
 
   // Flashcards moved to the "Mind Map & Flashcards" section — legacy handoffs
   // (chapter links, solution panels, AI decks) follow them there.

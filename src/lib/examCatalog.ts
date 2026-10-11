@@ -1,4 +1,5 @@
 import type { ExamType } from "../types";
+import { normExamKey } from "./pyqExamMatch";
 
 /**
  * The exam catalogue is DERIVED, never a hardcoded ladder.
@@ -158,5 +159,9 @@ export function mergeCatalogWithDefaults<T extends string>(
 export function examsCompatible(testExam: ExamType | string | undefined, currentExam: ExamType | string | undefined): boolean {
   if (!testExam || !currentExam) return false;
   if (testExam === currentExam) return true;
-  return BOARDS_FAMILY.has(testExam) && BOARDS_FAMILY.has(currentExam);
+  if (BOARDS_FAMILY.has(testExam) && BOARDS_FAMILY.has(currentExam)) return true;
+  // Same normaliser the PYQ explorer uses ('NEET' ~ 'NEET UG', 'JEE Mains' ~
+  // 'JEE Main', CBSE Class N ~ Boards) so every screen agrees on what belongs
+  // to the current exam.
+  return normExamKey(testExam) === normExamKey(currentExam);
 }

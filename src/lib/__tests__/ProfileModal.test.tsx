@@ -67,6 +67,7 @@ vi.mock('../../context/AppContext', () => ({
     currentUser: state.currentUser,
     setCurrentUser: state.setCurrentUser,
     updateUserProfile: state.updateUserProfile,
+    updateStudentTrack: state.updateUserProfile,
     updateInstitution: state.updateInstitution,
     institution: state.institution,
     deleteCurrentUserData: state.deleteCurrentUserData,

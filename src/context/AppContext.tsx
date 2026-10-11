@@ -65,7 +65,7 @@ import {
   syncViewToUrl,
   viewFromUrl,
 } from '../lib/viewRoute';
-import { trackViewAllowed } from '../lib/trackRules';
+import { trackViewAllowed, effectiveExamFor } from '../lib/trackRules';
 import { sendAIChatMessage, getWeaknessAnalysis } from '../services/aiService';
 import { validateLinkedId } from '../lib/validate';
 import { canUsePlatformAdminPreview } from '../lib/platformAdminAccess';
@@ -340,6 +340,8 @@ interface AppContextType {
   // Exam Target
   currentExam: ExamType;
   setCurrentExam: (exam: ExamType) => void;
+  /** Class/exam profile edit that keeps the working exam consistent with the class. */
+  updateStudentTrack: (updates: Partial<UserProfile>) => void;
 
   // Institutions & Relationships
   institution: Institution;
@@ -1051,6 +1053,22 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     }
   };
 
+  /**
+   * Class is part of the exam decision: a student moved to Class 1–8 has no
+   * entrance track, so the profile's exam is re-derived from the class (see
+   * trackRules.effectiveExamFor) and written back — otherwise a stale
+   * "JEE Main" from signup keeps driving every exam-scoped screen.
+   */
+  const updateStudentTrack = (updates: Partial<UserProfile>) => {
+    const nextClass = updates.standardClass ?? currentUser.standardClass;
+    const nextExam = updates.targetExam ?? currentUser.targetExam;
+    const resolved = effectiveExamFor({ standardClass: nextClass, targetExam: nextExam });
+    const patch: Partial<UserProfile> = { ...updates };
+    if (resolved && resolved !== nextExam) patch.targetExam = resolved;
+    updateUserProfile(patch);
+    if (resolved) setCurrentExamState(resolved);
+  };
+
   const [institution, setInstitution] = useState<Institution>(() =>
     loadLocal(
       bootIsDemo || !bootProfile ? 'institution' : `institution_${bootProfile.id}`,
@@ -1494,6 +1512,21 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       .map(dropDeadImages);
     return [makeAiGreeting(), ...restored];
   });
+  // The greeting names the target exam; after a navbar/profile exam switch it
+  // must say the new one, not the exam it was built for at boot.
+  useEffect(() => {
+    setAiMessages((prev) => {
+      const idx = prev.findIndex((m) => m.id === 'ai_msg_1' && m.sender === 'ai');
+      if (idx === -1) return prev;
+      const fresh = makeAiGreeting();
+      if (prev[idx].text === fresh.text) return prev;
+      const next = prev.slice();
+      next[idx] = { ...prev[idx], text: fresh.text };
+      return next;
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [currentUser.targetExam, currentUser.name]);
+
 
   // Archived conversations (FIX: a new question used to always land in the same
   // ever-growing thread — "New topic" only hid old turns on screen, it never
@@ -1622,7 +1655,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       // The profile's exam wins over the device key (raw setter: this is a
       // re-read, not a user choice, so it must never write back to the profile).
       setCurrentExamState(
-        (currentUser.role === 'student' && (currentUser.targetExam as ExamType)) ||
+        (currentUser.role === 'student' && effectiveExamFor(currentUser)) ||
           loadLocal<ExamType>(`currentExam_${currentUser.id}`, 'JEE Main')
       );
       setActiveChannelId(loadLocal<string>(`activeChannelId_${currentUser.id}`, 'chan_stu_tch_phy'));
@@ -1777,7 +1810,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   // moment the profile is known — no second "pick your exam" anywhere.
   useEffect(() => {
     if (!currentUser?.id || currentUser.role !== 'student') return;
-    let fromProfile: string | undefined = currentUser.targetExam;
+    let fromProfile: string | undefined = effectiveExamFor(currentUser);
     if (!fromProfile && currentUser.institutionId) {
       const enrolled = institution?.enrolledStudents?.find(
         (e) => e.studentId === currentUser.schoolConnectId
@@ -1790,7 +1823,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     // Functional form: runs after the account-isolation re-read above, so the
     // profile value is what survives regardless of what the device key held.
     setCurrentExamState((prev) => (prev === next ? prev : next));
-  }, [currentUser.id, currentUser.role, currentUser.targetExam, currentUser.schoolConnectId, currentUser.institutionId, institution?.enrolledStudents, institution?.batches]);
+  }, [currentUser.id, currentUser.role, currentUser.targetExam, currentUser.standardClass, currentUser.schoolConnectId, currentUser.institutionId, institution?.enrolledStudents, institution?.batches]);
   useEffect(() => {
     if (!accountDataReady) return;
     // Per-account key for real users: the shared `institution` key belongs to
@@ -8005,6 +8038,7 @@ id: uniqueLocalId('msg_ai'),
         setIsRoleSheetOpen,
         currentExam,
         setCurrentExam,
+        updateStudentTrack,
         institution,
         updateInstitution,
         sendChildLinkRequest,
