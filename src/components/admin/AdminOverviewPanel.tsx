@@ -180,7 +180,7 @@ export const AdminOverviewPanel: React.FC<{ onNavigate: (section: string) => voi
             <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-indigo-300/15 bg-indigo-300/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-indigo-200">
               <ShieldCheckIcon /> Platform control room
             </div>
-            <h2 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">Namaste, {firstName} 👋</h2>
+            <h2 className="text-2xl font-bold tracking-tight text-slate-100 sm:text-3xl">Namaste, {firstName} 👋</h2>
             <p className="mt-2 max-w-xl text-sm leading-6 text-slate-300">
               School-Connect ka content, institutes aur platform health yahan se dekhein. Numbers live backend se aate hain—unavailable data ko zero nahi dikhaya jayega.
             </p>

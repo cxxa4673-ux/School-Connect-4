@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 
 /**
@@ -274,5 +274,46 @@ describe('design system — tokens are still the only scale', () => {
       expect(contrastRatio(darkRamp[token], '#0f172a')).toBeGreaterThanOrEqual(4.5);
       expect(contrastRatio(lightRamp[token], '#ffffff')).toBeGreaterThanOrEqual(4.5);
     }
+  });
+
+  it('keeps admin accent labels opaque so light-theme contrast does not collapse', () => {
+    const adminDir = path.join(ROOT, 'src/components/admin');
+    const adminSource = readdirSync(adminDir)
+      .filter((file) => file.endsWith('.tsx'))
+      .map((file) => readFileSync(path.join(adminDir, file), 'utf8'))
+      .join('\n');
+
+    // Opacity-suffixed accent text bypasses the exact semantic accent ramp in
+    // light mode. Keep labels on the opaque hue token so it resolves to a
+    // contrast-safe dark accent there while preserving the dark palette.
+    expect(adminSource).not.toMatch(/\btext-(?:blue|sky|indigo|cyan|teal|emerald|green|amber|yellow|orange|violet|purple|rose|red|pink)-(?:200|300|400|500)\/\d+\b/);
+  });
+
+  it('does not keep white copy on translucent banner tints in light mode', () => {
+    const whiteStart = css.indexOf('/* White text stays white only');
+    const hoverStart = css.indexOf('/* Interactive states:', whiteStart);
+    const whiteRules = css.slice(whiteStart, hoverStart);
+    const hoverEnd = css.indexOf('/* Light-mode contrast fix, part 2', hoverStart);
+    const hoverRules = css.slice(hoverStart, hoverEnd);
+
+    // The admin hero uses `from-indigo-500/15`; substring matching also matched
+    // the solid `from-indigo-500` token and forced its heading to white on a
+    // pale light-mode banner. Attribute token matching excludes that tint.
+    expect(whiteRules).toContain('[class~="from-indigo-500"]');
+    expect(whiteRules).not.toContain('[class*="from-indigo-500"]');
+    expect(whiteRules).toContain('[class~="bg-cyan-600"]');
+    expect(whiteRules).not.toContain('[class*="bg-cyan-600"]');
+    // Keep white labels/icons on the app's intentional black media scrims, but
+    // do not treat the much lighter black/20 status pill as an opaque overlay.
+    for (const opacity of ['30', '40', '50']) {
+      expect(whiteRules).toContain(`[class~="bg-black/${opacity}"]`);
+    }
+    expect(whiteRules).not.toContain('[class~="bg-black/20"]');
+    expect(hoverRules).not.toContain('[class*="hover:bg-');
+
+    // The admin's whole-card actions need a visible light surface too.
+    expect(css).toContain('html.light [data-admin-module-tile]');
+    expect(css).toContain('html.light [data-admin-module-tile]:hover');
+    expect(css).toContain('background-color: #fff;');
   });
 });

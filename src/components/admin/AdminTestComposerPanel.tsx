@@ -394,7 +394,7 @@ export const AdminTestComposerPanel: React.FC = () => {
                     {q.topic ? <span>· {q.topic}</span> : null}
                     {q.year ? <span>· {q.year}</span> : null}
                     {q.difficulty ? <span>· {q.difficulty}</span> : null}
-                    <span className="text-emerald-500/70">✓ {String.fromCharCode(65 + q.correctOptionIndex)}</span>
+                    <span className="text-emerald-300">✓ {String.fromCharCode(65 + q.correctOptionIndex)}</span>
                   </p>
                 </div>
                 <Button
@@ -448,7 +448,7 @@ export const AdminTestComposerPanel: React.FC = () => {
                   {q.topic ? <span>· {q.topic}</span> : null}
                   {q.year ? <span>· {q.year}</span> : null}
                   {q.difficulty ? <span>· {q.difficulty}</span> : null}
-                  <span className="text-emerald-500/70">✓ {String.fromCharCode(65 + q.correctOptionIndex)}</span>
+                  <span className="text-emerald-300">✓ {String.fromCharCode(65 + q.correctOptionIndex)}</span>
                 </p>
               </Button>
             ))}

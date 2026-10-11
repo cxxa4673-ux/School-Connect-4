@@ -141,7 +141,7 @@ export const QuestionFilterBar: React.FC<Props> = ({
     </div>
 
     {examBankMissing && (
-      <p className="text-[10px] text-amber-300/90 inline-flex items-start gap-1">
+      <p className="text-[10px] text-amber-300 inline-flex items-start gap-1">
         <Download className="w-3.5 h-3.5 mt-0.5 shrink-0" />
         <span>
           <b>{filters.exam}</b> ke questions platform ke saath ship hote hain, lekin abhi install nahi hue — isliye 0 dikh raha hai.

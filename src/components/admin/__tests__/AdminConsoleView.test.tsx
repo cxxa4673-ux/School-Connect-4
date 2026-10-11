@@ -9,11 +9,16 @@ const state = vi.hoisted(() => ({
   currentUser: { id: 'owner-1', name: 'Asha Owner', email: 'asha@example.test', role: 'student' },
   setCurrentView: vi.fn(),
   logoutAccount: vi.fn(),
+  theme: 'dark',
+  toggleTheme: vi.fn(),
 }));
 
 vi.mock('../../../context/AppContext', () => ({
   useApp: () => state,
   ROLE_HOME: { student: 'dashboard', parent: 'parent-mirror', teacher: 'teacher-portal', institution_admin: 'institution-portal' },
+}));
+vi.mock('../../../context/ThemeContext', () => ({
+  useTheme: () => ({ theme: state.theme, toggleTheme: state.toggleTheme, setTheme: vi.fn() }),
 }));
 vi.mock('../AdminOverviewPanel', () => ({ AdminOverviewPanel: () => <div>Overview content</div> }));
 vi.mock('../AdminAnalyticsPanel', () => ({ AdminAnalyticsPanel: () => <div>Analytics content</div> }));
@@ -40,6 +45,8 @@ beforeEach(() => {
   state.currentUser = { id: 'owner-1', name: 'Asha Owner', email: 'asha@example.test', role: 'student' };
   state.setCurrentView.mockReset();
   state.logoutAccount.mockReset();
+  state.theme = 'dark';
+  state.toggleTheme.mockReset();
 });
 
 afterEach(cleanup);
@@ -50,6 +57,12 @@ describe('platform admin workspace navigation', () => {
     expect(screen.getByTestId('platform-admin-workspace')).toBeTruthy();
     expect(screen.getByText('Overview content')).toBeTruthy();
     expect(screen.getByText('Platform admin')).toBeTruthy();
+  });
+
+  it('keeps a theme switch available in the standalone admin workspace', () => {
+    render(<AdminConsoleView />);
+    fireEvent.click(screen.getByRole('button', { name: 'Switch to light mode' }));
+    expect(state.toggleTheme).toHaveBeenCalledTimes(1);
   });
 
   it('describes the protected diagnostics checks without implying the API is missing', () => {
@@ -85,6 +98,7 @@ describe('platform admin workspace navigation', () => {
   it('opens the protected user account lookup inside the People workspace', () => {
     render(<AdminConsoleView />);
     fireEvent.click(screen.getByRole('button', { name: /People/ }));
+    expect(screen.getByRole('button', { name: 'Open Users & roles' }).hasAttribute('data-admin-module-tile')).toBe(true);
     fireEvent.click(screen.getByRole('button', { name: /Users & roles/ }));
     expect(screen.getByTestId('admin-user-directory')).toBeTruthy();
     expect(screen.getByText('Protected account lookup')).toBeTruthy();

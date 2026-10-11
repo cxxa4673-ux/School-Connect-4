@@ -36,6 +36,8 @@ import {
   RefreshCw,
   ShieldAlert,
   ShieldCheck,
+  Sun,
+  Moon,
   UserRound,
   Users,
   UsersRound,
@@ -43,6 +45,7 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 import { ROLE_HOME, useApp } from '../../context/AppContext';
+import { useTheme } from '../../context/ThemeContext';
 import { fetchAdminListings, reviewAdminListing, type AdminListingRow } from '../../services/discoveryService';
 import { AdminAnalyticsPanel } from './AdminAnalyticsPanel';
 import { AdminBadgesPanel } from './AdminBadgesPanel';
@@ -397,6 +400,7 @@ const AdminApprovalsPanel: React.FC = () => {
 
 export const AdminConsoleView: React.FC = () => {
   const { platformAdmin, platformAdminPreview, currentUser, setCurrentView, logoutAccount } = useApp();
+  const { theme, toggleTheme } = useTheme();
   const [area, setArea] = React.useState<AdminArea>('overview');
   const [module, setModule] = React.useState<AdminModule | null>(null);
   const [mobileNavOpen, setMobileNavOpen] = React.useState(false);
@@ -526,6 +530,16 @@ export const AdminConsoleView: React.FC = () => {
               </div>
             </div>
             <div className="flex shrink-0 items-center gap-2">
+              <Button
+                variant="secondary"
+                size="sm"
+                onClick={toggleTheme}
+                aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+                title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+              >
+                {theme === 'dark' ? <Sun className="h-4 w-4" aria-hidden="true" /> : <Moon className="h-4 w-4" aria-hidden="true" />}
+                <span className="hidden sm:inline">{theme === 'dark' ? 'Light mode' : 'Dark mode'}</span>
+              </Button>
               <span className={`hidden items-center gap-2 rounded-full border px-3 py-2 text-[11px] font-semibold sm:inline-flex ${platformAdminPreview && !platformAdmin ? 'border-amber-300/20 bg-amber-300/[0.06] text-amber-100' : 'border-emerald-400/15 bg-emerald-400/5 text-emerald-200'}`}>
                 <span className={`h-1.5 w-1.5 rounded-full ${platformAdminPreview && !platformAdmin ? 'bg-amber-300' : 'bg-emerald-400'}`} />{platformAdminPreview && !platformAdmin ? 'Preview mode' : 'Owner access'}
               </span>
@@ -604,7 +618,7 @@ const HubHero: React.FC<{ area: Exclude<AdminArea, 'overview'>; eyebrow: string;
       <div className="relative flex flex-wrap items-start justify-between gap-5">
         <div className="max-w-2xl">
           <p className={`inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.18em] ${meta.color}`}><Icon className="h-3.5 w-3.5" />{eyebrow}</p>
-          <h2 className="mt-3 text-2xl font-bold tracking-tight text-white sm:text-3xl">{title}</h2>
+          <h2 className="mt-3 text-2xl font-bold tracking-tight text-slate-100 sm:text-3xl">{title}</h2>
           <p className="mt-2 max-w-xl text-sm leading-6 text-slate-300">{detail}</p>
         </div>
         {accessory}
@@ -627,6 +641,7 @@ const ModuleTile: React.FC<{ id: AdminModule; onNavigate: (id: string) => void; 
       wrap
       onClick={() => onNavigate(id)}
       className={`group relative flex h-full min-h-[148px] w-full ${layout} rounded-2xl border p-4 text-left transition duration-200 hover:-translate-y-0.5 hover:border-slate-600 hover:bg-slate-900/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-300 ${meta.tile}`}
+      data-admin-module-tile=""
       aria-label={`Open ${meta.label}`}
     >
       <div className={`grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-slate-700/70 bg-slate-950/65 ${meta.color}`}><Icon className="h-5 w-5" /></div>

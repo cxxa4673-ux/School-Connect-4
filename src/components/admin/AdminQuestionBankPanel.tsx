@@ -609,7 +609,7 @@ export const AdminQuestionBankPanel: React.FC = () => {
             <AlertCircle className="w-4 h-4 text-rose-300 flex-shrink-0 mt-0.5" />
             <div>
               <h4 className="font-bold text-rose-100 text-sm">Questions permanently delete karein</h4>
-              <p className="text-[11px] text-rose-200/70 mt-0.5">
+              <p className="text-[11px] text-rose-300 mt-0.5">
                 Ye hard delete hai — undo nahi hota, backup nahi banta. Upar filter bar mein jo filters active hain wahi apply honge;
                 filters hata denge to selected scope ka poora bank target ho jayega.
               </p>
@@ -657,7 +657,7 @@ export const AdminQuestionBankPanel: React.FC = () => {
                 {opt.label}
               </Chip>
             ))}
-            <span className="text-[11px] text-rose-200/70">
+            <span className="text-[11px] text-rose-300">
               {purgeAllLocked
                 ? 'Filter bar "My Uploads" pe hai — sirf aapke Single Add/Bulk Import questions delete ho sakte hain.'
                 : purgeScope === 'mine'
@@ -667,13 +667,13 @@ export const AdminQuestionBankPanel: React.FC = () => {
                   : 'Platform bank aur dusre admins ke matching questions bhi delete ho jayenge.'}
             </span>
           </div>
-          <p className="text-[11px] text-rose-200/80">
+          <p className="text-[11px] text-rose-300">
             {purgeMatched === 0
               ? 'Is target me abhi koi question nahi hai — delete karne ke liye kuch nahi.'
               : <>Is target me <b className="text-rose-100">{purgeMatched}</b> questions hain — sabhi permanently delete honge.</>}
           </p>
           <div className="flex items-center gap-2 flex-wrap">
-            <label className="text-[11px] text-rose-200/80">
+            <label className="text-[11px] text-rose-300">
               Confirm karne ke liye <b className="text-rose-100">{purgePhrase}</b> type karein:
             </label>
             <input
