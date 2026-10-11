@@ -114,6 +114,7 @@ the install.
 
 - Authenticated screens set no per-view metadata: they are private and must not
   be indexed.
-- `public/landing.html` is a separate, older marketing page that is **not** the
-  canonical root. Consolidating it into `/` is a larger product decision and is
-  not part of this change.
+- `public/landing.html` is the marketing page that signed-out visitors at `/`
+  are redirected to (`App.tsx`). It is a standalone static page with
+  `noindex`, so it is not the indexed canonical root. Making it indexable (or
+  moving it into `/`) is a separate product/SEO decision.

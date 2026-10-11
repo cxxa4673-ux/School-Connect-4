@@ -445,8 +445,8 @@ const AppShell: React.FC = () => {
   /**
    * Signed-out visitors land on the MARKETING page first — the user explicitly
    * asked that opening the site shows the landing, not a bare login card.
-   * `public/landing.html` is the standalone marketing site (at /landing.html)
-   * with the institutes directory search embedded; the SPA's own guide
+   * `public/landing.html` is the standalone marketing site (at /landing.html);
+   * its institute directory lives at `/?view=institutes`. The SPA's own guide
    * (PublicSeoLanding) is the React equivalent for ?view= guides. Two cases:
    *
    *   • "/" with no ?view=  -> marketing landing + login (new default)
@@ -483,8 +483,7 @@ const AppShell: React.FC = () => {
 
     if (showRootLanding) {
       // Marketing-first: bare "/" for a logged-out visitor goes to the
-      // standalone marketing site at /landing.html (which now embeds the
-      // public institutes directory search). This is a real redirect so the
+      // standalone marketing site at /landing.html. This is a real redirect so the
       // URL the user sees is the marketing page, not a login card.
       // Keep ?view=dashboard (with view param) as a focused login per the
       // existing seoLanding test contract.

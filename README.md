@@ -189,7 +189,7 @@ Messenger look (own bubbles indigo, incoming slate, pinned to the viewport like 
 - PWA (`public/sw.js`) — installable on phone/tablet/laptop; offline queue + cache; writes replay on reconnect.
 - Global `ErrorBoundary`, boot loader, sync-error banner, offline indicator, session-degraded banner. No blank white screens.
 - Legal: four public pages — Privacy Policy, Terms and Conditions, Contact & Support and Refund & Cancellation — at `/?view=privacy`, `/?view=tos`, `/?view=contact` and `/?view=refund`. Each is available in English and हिंदी (toggle in the page header), is readable without an account, and ends with its own Disclaimer / Acceptable Use / AI notice. Copy lives in `src/data/legalContent*.ts`; `npm run legal:export` writes the Markdown copies to `docs/legal/`.
-- Marketing landing: `public/landing.html` (standalone, no build step) — Features, Portals, How it works, Safety, FAQ, Create-account modal that hands off to the real signup.
+- Marketing landing: `public/landing.html` (standalone, no build step) — Hero with the mistakes-to-revision demo, Features, Portals, Safety, FAQ. Sign in / Start free buttons hand off to the real login and signup (`/?view=dashboard`, `/?signup=1`).
 
 ---
 
