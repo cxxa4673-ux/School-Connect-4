@@ -1,4 +1,5 @@
 import { SubjectName, UserProfile } from '../types';
+import { subjectsForExam } from './subjectScope';
 
 /**
  * NCERT syllabus scope per exam — which class levels' books a learner sees.
@@ -83,9 +84,14 @@ export const ncertSubjectsForClass = (
   u?: Pick<UserProfile, 'targetExam'>,
 ): SubjectName[] => {
   if (classLevel <= 10) return [...JUNIOR_SUBJECTS];
-  return u?.targetExam && EXAM_SUBJECTS[u.targetExam]
-    ? [...EXAM_SUBJECTS[u.targetExam]]
-    : [...ALL_NCERT_SUBJECTS];
+  const exam = String(u?.targetExam || '').trim();
+  if (!exam) return [...ALL_NCERT_SUBJECTS];
+  // Curated map first (it also covers exams the stream regexes cannot read,
+  // like NDA / CDS → PCM). Anything else goes through the SAME subject rules
+  // the rest of the app uses (`subjectsForExam`), so an exam added from
+  // "Exams & Classes" (WBJEE, BITSAT, IIT JAM…) does not silently pull all
+  // four NCERT subjects into a JEE-style library.
+  return EXAM_SUBJECTS[exam] ? [...EXAM_SUBJECTS[exam]] : [...subjectsForExam(exam)];
 };
 
 export const ncertSubjectsFor = (

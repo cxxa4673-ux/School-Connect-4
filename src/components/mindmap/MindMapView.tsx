@@ -46,12 +46,18 @@ function mediaKind(url: string): 'image' | 'pdf' {
 }
 
 export const MindMapView: React.FC = () => {
-  const { currentUser, marketplaceItems } = useApp();
+  const { currentUser, marketplaceItems, currentExam } = useApp();
   const { items: knowledge } = useChapterKnowledge();
 
   const classOptions = useMemo(() => libraryClassesFor(currentUser), [currentUser]);
   const [classLevel, setClassLevel] = useState<number>(classOptions[0]?.value ?? 12);
-  const subjects = useMemo(() => ncertSubjectsForClass(classLevel), [classLevel]);
+  // The subject chips must follow the EXAM, not just the class: this call used
+  // to pass no exam at all, so a JEE student saw a Biology chip here (and a
+  // WBJEE student saw the four-subject set) whichever exam they had switched to.
+  const subjects = useMemo(
+    () => ncertSubjectsForClass(classLevel, { targetExam: currentExam }),
+    [classLevel, currentExam],
+  );
   const [subject, setSubject] = useState<SubjectName>(subjects[0] ?? 'Physics');
   const [chapter, setChapter] = useState<string>('');
   const [zoom, setZoom] = useState<{ url: string; title: string } | null>(null);

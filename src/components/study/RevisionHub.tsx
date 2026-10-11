@@ -8,7 +8,8 @@ import { WeakTopicPack } from './WeakTopicPack';
 import { useStudy } from '../../context/StudyContext';
 import { usePreparation } from '../../context/PreparationContext';
 import { useChapterKnowledge } from '../../data/chapterKnowledge';
-import { knowledgeExamFilter } from '../../lib/knowledgeScope';
+import { useExamChapterScope } from '../../lib/useExamChapterScope';
+import { ExamScopeNotice } from './ExamScopeNotice';
 import { examTargetLabel } from '../../lib/examSchedule';
 import { buildChapterDeck, latestWrongAnswers } from '../../lib/revisionContent';
 import { consumeRevisionOpen, LAST_DECK_KEY, type RevisionTab } from '../../lib/studyHandoff';
@@ -38,13 +39,28 @@ export const RevisionHub: React.FC = () => {
 
   const scope = useMemo(() => subjectScope(currentUser, institution, currentExam), [currentUser, institution, currentExam]);
   const scopedSubjects: SubjectName[] = scope.subjects.length ? scope.subjects : ['Physics', 'Chemistry', 'Mathematics', 'Biology'];
+  // Which chapters belong to THIS exam — bundled tags first, then the exam's own
+  // question bank / published syllabus (see src/lib/examChapterScope.ts). An
+  // exam the bundle does not cover used to fall back to "match everything", so
+  // switching to an admin-added exam (IIT JAM, SSC…) left the exact same decks
+  // on screen. Now such an exam shows its own chapters, or says it has none.
+  const examScope = useExamChapterScope(items);
+  // Opt-in general material: OFF until the student asks for it, which is what
+  // makes an exam switch visible.
+  const [showGeneral, setShowGeneral] = useState(false);
+  useEffect(() => {
+    setShowGeneral(false);
+  }, [currentExam]);
+  const chapterInExam = useMemo(() => {
+    if (examScope.covered) return examScope.matches;
+    return showGeneral ? examScope.general : () => false;
+  }, [examScope, showGeneral]);
   // Subject + exam scope (same rules as Short Notes / Formula Sheets): a JEE
   // student's decks must not keep NEET-only chapters after an exam switch.
-  const examScope = useMemo(() => knowledgeExamFilter(items, currentExam), [items, currentExam]);
   const scopedChapters = useMemo(
-    () => items.filter((k) => scopedSubjects.includes(k.subject) && examScope.matches(k)),
+    () => items.filter((k) => scopedSubjects.includes(k.subject) && chapterInExam(k)),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [items, scopedSubjects.join('|'), examScope]
+    [items, scopedSubjects.join('|'), chapterInExam]
   );
 
   const wrongCount = useMemo(() => latestWrongAnswers(events, questions).length, [events, questions]);
@@ -55,8 +71,13 @@ export const RevisionHub: React.FC = () => {
    * exam scope (formulas, recall notes, traps, strategy) so the screen is never
    * empty. Deterministic ids keep this idempotent; a flag per account keeps it
    * from re-adding decks the student later deleted on purpose.
+   *
+   * Only decks that belong to the exam are seeded — the general (JEE/NEET)
+   * fallback a student opts into is not pushed into their flashcards as if it
+   * were their exam's material.
    */
   useEffect(() => {
+    if (!examScope.covered) return;
     if (!ready || !cardsHydrated || !currentUser.id || scopedChapters.length === 0) return;
     let flagged = false;
     try {
@@ -174,7 +195,11 @@ export const RevisionHub: React.FC = () => {
             <h1 className="text-xl sm:text-2xl lg:text-3xl font-black tracking-tight text-white">Student Revision & Mastery Hub</h1>
 
             <p className="text-xs sm:text-sm text-cyan-100/90 max-w-2xl leading-relaxed">
-              {scopedChapters.length} chapter decks, {formulaCount} formulas, short notes for every chapter and a mistake notebook fed by your own PYQ attempts — all linked to the study guides, mind maps and the {currentExam} question bank.
+              {examScope.covered
+                ? <>{scopedChapters.length} chapter decks, {formulaCount} formulas, short notes for every chapter and a mistake notebook fed by your own PYQ attempts — all linked to the study guides, mind maps and the {currentExam} question bank.</>
+                : showGeneral
+                  ? <>{scopedChapters.length} chapter decks, {formulaCount} formulas — general (JEE Main / NEET UG syllabus) material, not {currentExam}-specific.</>
+                  : <>Nothing bundled for {currentExam} yet — build your own revision sheet with AI, or open the general (JEE Main / NEET UG) material from the notice below.</>}
             </p>
           </div>
 
@@ -206,6 +231,21 @@ export const RevisionHub: React.FC = () => {
           <span>{seedNote}</span>
         </div>
       )}
+
+      {/* Which exam's chapters are on screen — and what to do when the exam has
+          none of its own (see src/lib/examChapterScope.ts). */}
+      <ExamScopeNotice
+        scope={examScope}
+        showGeneral={showGeneral}
+        onToggleGeneral={setShowGeneral}
+        onGenerate={() =>
+          triggerAIQuickPrompt(
+            `Build a 10-point high-yield revision sheet for ${currentExam} ${scopedSubjects.join(', ')}: ` +
+              `the highest-weightage chapters, the formulas and traps in each, and a 7-day revision order. ` +
+              `Use the ${currentExam} syllabus and question pattern — not another exam's chapter list.`
+          )
+        }
+      />
 
       {/* 2. REVISION MODES TABS BAR */}
       <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none border-b border-slate-800">
@@ -242,14 +282,33 @@ export const RevisionHub: React.FC = () => {
         />
       )}
       {activeTab === 'formulas' && (
-        <FormulaBrowser focusKnowledgeId={focusKnowledgeId} onOpenDeck={openDeck} onOpenNotes={(id) => openTab('shortnotes', id)} />
+        <FormulaBrowser
+          focusKnowledgeId={focusKnowledgeId}
+          onOpenDeck={openDeck}
+          onOpenNotes={(id) => openTab('shortnotes', id)}
+          examScope={examScope}
+          showGeneral={showGeneral}
+        />
       )}
       {activeTab === 'mistakes' && (
-        <MistakeNotebook onOpenDeck={openDeck} onOpenFormulas={(id) => openTab('formulas', id)} onOpenDrill={(id) => openTab('quick-quiz', id)} />
+        <MistakeNotebook
+          onOpenDeck={openDeck}
+          onOpenFormulas={(id) => openTab('formulas', id)}
+          onOpenDrill={(id) => openTab('quick-quiz', id)}
+          examScope={examScope}
+          showGeneral={showGeneral}
+        />
       )}
       {activeTab === 'quick-quiz' && <RapidDrill onOpenDeck={openDeck} focusKnowledgeId={focusKnowledgeId} />}
       {activeTab === 'shortnotes' && (
-        <ShortNotesGrid focusKnowledgeId={focusKnowledgeId} onOpenDeck={openDeck} onOpenFormulas={(id) => openTab('formulas', id)} onOpenDrill={(id) => openTab('quick-quiz', id)} />
+        <ShortNotesGrid
+          focusKnowledgeId={focusKnowledgeId}
+          onOpenDeck={openDeck}
+          onOpenFormulas={(id) => openTab('formulas', id)}
+          onOpenDrill={(id) => openTab('quick-quiz', id)}
+          examScope={examScope}
+          showGeneral={showGeneral}
+        />
       )}
     </div>
   );

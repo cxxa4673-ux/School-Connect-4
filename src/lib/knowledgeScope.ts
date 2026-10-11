@@ -10,7 +10,7 @@
  */
 import { examMatches } from './pyqExamMatch';
 
-type KnowledgeLike = { classLevel?: string; exams?: string[] };
+export type KnowledgeLike = { id?: string; classLevel?: string; exams?: string[] };
 
 export const normalizeClassLabel = (raw: string | null | undefined): string | null => {
   const m = String(raw || '').match(/\b(1[0-2]|[1-9])\b/);

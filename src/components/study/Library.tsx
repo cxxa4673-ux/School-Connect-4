@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { useApp } from '../../context/AppContext';
-import { ResourceItem, SubjectName } from '../../types';
+import { ExamType, ResourceItem, SubjectName } from '../../types';
 import { STUDY_REPOSITORY_ITEMS } from '../../data/studyRepository';
 import { contentUrlFor } from '../../services/storeService';
 import {
@@ -33,6 +33,9 @@ import {
   type LibraryManageIntent,
 } from '../../lib/libraryFocus';
 import { ncertSubjectsForClass } from '../../lib/ncertScope';
+import { useExamBundledFilter } from '../../lib/useExamChapterScope';
+import { useChapterKnowledge } from '../../data/chapterKnowledge';
+import { ExamScopeNotice } from './ExamScopeNotice';
 import { orderShelvesByUsage, readShelfUsage, recordShelfUse } from '../../lib/shelfUsage';
 import { LibraryManage } from './LibraryManage';
 import { Button } from '../ui/Button';
@@ -42,8 +45,8 @@ import { Button } from '../ui/Button';
  * me chaar. Shelf ka chapter list bhi isi class+subject par khulta hai, isliye
  * dono ek hi source (`ncertSubjectsForClass`) se aate hain.
  */
-const classSubjects = (classLevel: number): SubjectName[] =>
-  ncertSubjectsForClass(classLevel);
+const classSubjects = (classLevel: number, exam?: ExamType): SubjectName[] =>
+  ncertSubjectsForClass(classLevel, { targetExam: exam });
 
 const SHELF_ICON: Record<LibraryShelf, React.ReactNode> = {
   All: <LibraryIcon className="w-3.5 h-3.5" />,
@@ -79,7 +82,12 @@ const TYPE_CHIP: Record<string, string> = {
  * hai: ek jagah badlo to poore app me badalta hai.
  */
 export const Library: React.FC = () => {
-  const { currentUser, platformAdmin = false, marketplaceItems, setCurrentView } = useApp();
+  const { currentUser, platformAdmin = false, marketplaceItems, setCurrentView, currentExam, triggerAIQuickPrompt } = useApp();
+  // Bundled editorial rows (repository guides + chapter resources) are chapter
+  // material: they follow the EXAM, like every other chapter surface. Teacher /
+  // admin uploads stay untouched.
+  const { items: chapterKnowledge } = useChapterKnowledge();
+  const examFilter = useExamBundledFilter(chapterKnowledge);
   // PYQ/syllabus se "Library me kholo" aaya ho to seedha usi chapter par khulo.
   const focus = useMemo(() => takeLibraryFocus(), []);
   // "Nayi book publish karo" jaise buttons ka publish-intent: School Library
@@ -96,8 +104,8 @@ export const Library: React.FC = () => {
     return [
       ...STUDY_REPOSITORY_ITEMS.filter((i) => !authored.has(i.id)),
       ...marketplaceItems,
-    ];
-  }, [marketplaceItems]);
+    ].filter(examFilter.keep);
+  }, [marketplaceItems, examFilter.keep]);
 
   return (
     <div className="space-y-5 max-w-7xl mx-auto pb-10">
@@ -154,12 +162,26 @@ export const Library: React.FC = () => {
       {section === 'ncert' ? (
         <NCERTHub onShowSchoolLibrary={() => setSection('school')} />
       ) : (
-        <SchoolLibrary
-          items={allItems}
-          user={{ ...currentUser, platformAdmin }}
-          initial={focus}
-          manageIntent={manageIntent}
-        />
+        <>
+          {/* Which exam's bundled editorial material is inside the School Library. */}
+          <ExamScopeNotice
+            scope={examFilter.scope}
+            showGeneral={examFilter.showGeneral}
+            onToggleGeneral={examFilter.setShowGeneral}
+            onGenerate={() =>
+              triggerAIQuickPrompt(
+                `Build a study guide + short notes set for ${currentExam}: the highest-weightage chapters, ` +
+                  `key concepts, formulas and traps in each. Use the ${currentExam} syllabus — not another exam's chapter list.`
+              )
+            }
+          />
+          <SchoolLibrary
+            items={allItems}
+            user={{ ...currentUser, platformAdmin }}
+            initial={focus}
+            manageIntent={manageIntent}
+          />
+        </>
       )}
     </div>
   );
@@ -177,7 +199,7 @@ type SchoolLibraryProps = {
 const SchoolLibrary: React.FC<SchoolLibraryProps> = ({ items, user, initial, manageIntent }) => {
   // `user` yahan sirf role/class ka slice hai — usage ka hisaab poore account
   // (id) par hota hai, isliye context se lete hain.
-  const { currentUser, syllabus = [] } = useApp();
+  const { currentUser, syllabus = [], currentExam } = useApp();
   const accountId = currentUser?.id;
   const classOptions = useMemo(() => libraryClassesFor(user), [user]);
   const [classLevel, setClassLevel] = useState<number>(() => {
@@ -199,14 +221,16 @@ const SchoolLibrary: React.FC<SchoolLibraryProps> = ({ items, user, initial, man
    * material chhup nahi jata.
    */
   const chipsFor = (cls: number): SubjectName[] => {
-    const base = classSubjects(cls);
+    // Exam-scoped subject set (JEE → PCM, NEET → PCB, Boards → all four): the
+    // chips used to be class-only, so every exam showed the same four subjects.
+    const base = classSubjects(cls, currentExam);
     const scope = itemsForClass(allowed, cls);
     const extra = scope
       .map((i) => i.subject)
       .filter((s): s is SubjectName => !!s && !base.includes(s));
     return [...base, ...Array.from(new Set(extra))];
   };
-  const subjectChips = useMemo(() => chipsFor(classLevel), [allowed, classLevel]);
+  const subjectChips = useMemo(() => chipsFor(classLevel), [allowed, classLevel, currentExam]);
 
   const [subject, setSubject] = useState<SubjectName>(() => {
     const chips = chipsFor(classLevel);
@@ -243,6 +267,18 @@ const SchoolLibrary: React.FC<SchoolLibraryProps> = ({ items, user, initial, man
     if (want && want !== classLevel) changeClass(want);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ownClassNum, classOptionsKey]);
+  /**
+   * Exam badalne par subject chips bhi badalte hain (JEE → NEET me Mathematics
+   * hat jaata hai). Pehle se chuna hua subject scope se bahar chala jaaye to
+   * pehle valid chip par aa jaao, warna khali shelf dikhti rehti thi.
+   */
+  React.useEffect(() => {
+    if (!subjectChips.includes(subject)) {
+      setSubject(subjectChips[0]);
+      setChapter('');
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [subjectChips.join('|'), currentExam]);
   const [shelf, setShelf] = useState<LibraryShelf>('All');
   // Jo shelf zyada use hoti hai wo pehle (per account, Study page ke saath shared).
   const [usageTick, setUsageTick] = useState(0);

@@ -10,6 +10,9 @@ import { useStudy } from '../../context/StudyContext';
 import { useChapterKnowledge } from '../../data/chapterKnowledge';
 import { findChapterKnowledge } from '../../lib/chapterContent';
 import { subjectScope } from '../../lib/subjectScope';
+import { useExamChapterScope } from '../../lib/useExamChapterScope';
+import type { ExamChapterScope } from '../../lib/examChapterScope';
+import { examMatches } from '../../lib/pyqExamMatch';
 import { answerLabel, latestWrongAnswers } from '../../lib/revisionContent';
 import { requestPyqOpen } from '../../lib/studyHandoff';
 import { RichText } from '../../utils/mathRenderer';
@@ -20,9 +23,19 @@ interface MistakeNotebookProps {
   onOpenDeck: (knowledgeId: string) => void;
   onOpenFormulas: (knowledgeId: string) => void;
   onOpenDrill?: (knowledgeId: string) => void;
+  /** Exam chapter scope from the Revision hub (`src/lib/examChapterScope.ts`). */
+  examScope?: ExamChapterScope;
+  /** True while the general (exam-agnostic) list is opted into in the hub. */
+  showGeneral?: boolean;
 }
 
-export const MistakeNotebook: React.FC<MistakeNotebookProps> = ({ onOpenDeck, onOpenFormulas, onOpenDrill }) => {
+export const MistakeNotebook: React.FC<MistakeNotebookProps> = ({
+  onOpenDeck,
+  onOpenFormulas,
+  onOpenDrill,
+  examScope: examScopeProp,
+  showGeneral = false,
+}) => {
   const { currentExam, questions, testAttempts, currentUser, institution, setCurrentView, triggerAIQuickPrompt } = useApp();
   const { events, startPractice } = usePreparation();
   const { importQuestionAsCard } = useStudy();
@@ -44,11 +57,20 @@ export const MistakeNotebook: React.FC<MistakeNotebookProps> = ({ onOpenDeck, on
   // notebook is never blank on day one, and each trap links to the chapter's
   // deck / formula sheet / PYQs so the student can act on it immediately.
   const scope = useMemo(() => subjectScope(currentUser, institution, currentExam), [currentUser, institution, currentExam]);
+  // Trap list = bundled chapters of THIS exam only. It used to be subject-scoped
+  // and nothing else, so JEE Main, NEET UG and an admin-added exam all showed the
+  // same "common traps" — an exam switch that could not be seen.
+  const ownExamScope = useExamChapterScope(items);
+  const examScope = examScopeProp || ownExamScope;
+  const chapterInExam = useMemo(
+    () => (examScope.covered ? examScope.matches : showGeneral ? examScope.general : () => false),
+    [examScope, showGeneral],
+  );
   const trapChapters = useMemo(() => {
     const subjects = scope.subjects.length ? scope.subjects : ['Physics', 'Chemistry', 'Mathematics', 'Biology'];
-    return items.filter((k) => subjects.includes(k.subject) && k.mistakes.length > 0);
+    return items.filter((k) => subjects.includes(k.subject) && k.mistakes.length > 0 && chapterInExam(k));
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [items, scope.subjects.join('|')]);
+  }, [items, scope.subjects.join('|'), chapterInExam]);
   const trapCount = useMemo(() => trapChapters.reduce((n, k) => n + k.mistakes.length, 0), [trapChapters]);
   const [trapSubject, setTrapSubject] = useState<string>('All');
   const [trapOpen, setTrapOpen] = useState<string | null>(null);
@@ -61,7 +83,10 @@ export const MistakeNotebook: React.FC<MistakeNotebookProps> = ({ onOpenDeck, on
   );
 
   const retryAll = () => {
-    const list = shown.map((w) => w.question).filter((q) => q.examType === (shown[0]?.question.examType || currentExam)).slice(0, 30);
+    const list = shown
+      .map((w) => w.question)
+      .filter((q) => examMatches(q.examType, currentExam) || examMatches(q.examType, shown[0]?.question.examType))
+      .slice(0, 30);
     if (!list.length) return;
     try {
       startPractice(list, `Mistake retry · ${chapterFilter === 'All' ? 'all chapters' : chapterFilter}`, Math.min(60, Math.max(5, list.length * 2)));
