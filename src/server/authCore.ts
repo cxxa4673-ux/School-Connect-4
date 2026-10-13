@@ -222,6 +222,7 @@ export interface ResetResult {
   error?: string;
 }
 
+import { randomBytes } from 'node:crypto';
 import { validatePassword } from '../lib/validate';
 import { makeSchoolConnectId } from '../lib/schoolConnectId';
 export { makeSchoolConnectId } from '../lib/schoolConnectId';
@@ -501,7 +502,8 @@ export async function resolveLoginUser(
   // (`SC-STU-…`) that the role-gated screens could never make sense of.
   const role = identity?.role?.trim() || 'student';
   const user: LoginProfile = {
-    id: `user_otp_${now}`,
+    // Same-millisecond signups must not share a profile primary key.
+    id: `user_otp_${now}_${randomBytes(12).toString('hex')}`,
     name: identity?.name?.trim() || (isEmail ? key.split('@')[0] : `Student ${key.slice(-4)}`),
     email: isEmail ? key : `${key}@mobile.schoolconnect.in`,
     phone: isEmail ? undefined : key,

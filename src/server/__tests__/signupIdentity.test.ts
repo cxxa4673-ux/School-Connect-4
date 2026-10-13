@@ -32,6 +32,19 @@ const identity = {
 };
 
 describe('signup identity survives the code confirm', () => {
+  it('makes distinct crypto-suffixed profile IDs for signups in the same millisecond', async () => {
+    const now = 1_781_000_000_000;
+    const created = await Promise.all(
+      Array.from({ length: 50 }, (_, i) =>
+        resolveLoginUser({ lookup: null }, `student${i}@example.com`, now)
+      )
+    );
+    const ids = created.map(({ user }) => user.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    expect(ids.every((id) => /^user_otp_1781000000000_[a-f0-9]{24}$/.test(id))).toBe(true);
+    expect(created.every(({ user }) => user.createdAt === new Date(now).toISOString())).toBe(true);
+  });
+
   it('a teacher signup creates a TEACHER profile with a teacher ID', async () => {
     const { user, existing } = await resolveLoginUser({ lookup: null }, 'meera@example.com', 1, identity);
     expect(existing).toBe(false);
