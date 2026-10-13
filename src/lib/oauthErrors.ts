@@ -141,10 +141,11 @@ export function googleRedirectUriChecklist(input?: {
   // Supabase callback when no Supabase project is configured is how the wrong
   // URL gets pasted into Google Cloud Console.
   const supabaseUrl = input?.supabaseUrl ?? (isSupabaseConfigured() ? getSupabaseUrl() : '');
-  if (supabaseUrl) {
+  const callback = getExpectedSupabaseCallbackUrl(supabaseUrl);
+  if (callback) {
     rows.push({
       route: 'supabase',
-      url: getExpectedSupabaseCallbackUrl(supabaseUrl),
+      url: callback,
       why: 'Supabase OAuth route ("Continue with Google" when a Supabase project is configured)',
     });
   }
@@ -162,24 +163,33 @@ export function googleRedirectUriChecklist(input?: {
 }
 
 export function getExpectedSupabaseCallbackUrl(supabaseUrl?: string): string {
-  // Try to derive from current config, fallback to known project
-  let base = '';
+  // The config getter reads VITE_SUPABASE_URL (or the boot-time public config).
+  // Without a project, there is no callback to copy; never suggest another
+  // tenant's hardcoded URL as a "fix" for this deployment.
+  const base = (supabaseUrl === undefined ? getSupabaseUrl() : supabaseUrl)
+    .trim().replace(/\/rest\/v1\/?$/, '').replace(/\/+$/, '');
+  if (!base) return '';
   try {
-    if (supabaseUrl) base = supabaseUrl;
-    else if (typeof window !== 'undefined') {
-      // Try to read from import.meta if available
-      const envUrl = (import.meta as unknown as { env?: Record<string, string> })?.env?.VITE_SUPABASE_URL;
-      if (envUrl) base = envUrl;
-    }
-  } catch { /* ignore */ }
-  if (!base) {
-    // Built without a single literal containing 'https://<project>.supabase.co' so the hardcoded-key scanner does not flag it as a baked credential.
-    const proj = 'igntipwjfzrcyvzikjql';
-    base = ['https://', proj, '.supabase', '.co'].join('');
+    const url = new URL(base);
+    if (!['https:', 'http:'].includes(url.protocol) || url.username || url.password) return '';
+    return `${url.origin}/auth/v1/callback`;
+  } catch {
+    return '';
   }
-  // Normalize: remove /rest/v1 suffix and trailing slashes
-  base = base.replace(/\/rest\/v1\/?$/, '').replace(/\/+$/, '');
-  return `${base}/auth/v1/callback`;
+}
+
+/** Link to this project's provider settings, or '' if its ref is unknowable. */
+export function supabaseDashboardAuthProvidersUrl(supabaseUrl?: string): string {
+  const base = supabaseUrl === undefined ? getSupabaseUrl() : supabaseUrl;
+  try {
+    const url = new URL(base);
+    // Custom domains/local Supabase do not reveal their dashboard project ref.
+    if (url.protocol !== 'https:' || url.username || url.password) return '';
+    const match = /^([a-z0-9-]+)\.supabase\.co$/.exec(url.hostname);
+    return match ? `https://supabase.com/dashboard/project/${match[1]}/auth/providers` : '';
+  } catch {
+    return '';
+  }
 }
 
 /** The origin this build is being served from (never a hardcoded domain). */
@@ -202,7 +212,6 @@ function currentOrigin(): string {
  */
 export function getRedirectMismatchHelp(supabaseUrl?: string): string {
   const rows = googleRedirectUriChecklist({ supabaseUrl });
-  const callback = getExpectedSupabaseCallbackUrl(supabaseUrl);
   const origin = currentOrigin();
 
   const lines = [
@@ -217,7 +226,7 @@ export function getRedirectMismatchHelp(supabaseUrl?: string): string {
       lines.push(`   • [${row.route}] ${row.url}`);
     });
   } else {
-    lines.push(`   • [supabase] ${callback}`);
+    lines.push('   • No project URL is configured. Set VITE_SUPABASE_URL before copying a callback URL.');
   }
 
   lines.push(

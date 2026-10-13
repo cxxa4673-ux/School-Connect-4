@@ -8,7 +8,7 @@ import { isFirebaseConfigured, getSupabaseUrl } from '../../lib/config';
 import {
   readOAuthErrorFromUrl,
   shouldAutoFallbackToFirebase,
-  getExpectedSupabaseCallbackUrl,
+  supabaseDashboardAuthProvidersUrl,
   isRedirectUriMismatch,
   googleRedirectUriChecklist,
   googleOriginChecklist,
@@ -258,11 +258,11 @@ export const LoginPage: React.FC<{ brandHeadingLevel?: 1 | 2; compact?: boolean 
   };
 
   const isMismatch = isRedirectUriMismatch(oauthErrorCode, oauthError);
-  const supabaseCallback = getExpectedSupabaseCallbackUrl(getSupabaseUrl() || undefined);
   // Both Google routes this build can take, derived from its own config — the
   // block page never says which one it rejected, so we list the ones that exist.
   const checklist = googleRedirectUriChecklist();
   const originChecklist = googleOriginChecklist();
+  const projectProvidersUrl = supabaseDashboardAuthProvidersUrl(getSupabaseUrl());
 
   // The split layout (brand + benefits on the left, the card on the right) is
   // for the full-page login. `compact` is the card embedded in the public SEO
@@ -423,15 +423,15 @@ export const LoginPage: React.FC<{ brandHeadingLevel?: 1 | 2; compact?: boolean 
                   never says which one it rejected. */}
               <div className="space-y-2">
                 <p className="text-xs font-bold text-slate-200 uppercase tracking-wide">Step 1 — Ye URLs copy karo:</p>
-                {(checklist.length
-                  ? checklist.map((row) => ({ key: row.route, url: row.url, why: row.why }))
-                  : [{ key: 'supabase', url: supabaseCallback, why: 'Supabase OAuth callback' }]
-                ).map((row) => (
-                  <div key={row.key} className="space-y-1">
+                {!checklist.length && (
+                  <p className="text-xs text-amber-200">No OAuth project URL is configured. Set VITE_SUPABASE_URL or configure Firebase before copying a redirect URI.</p>
+                )}
+                {checklist.map((row) => (
+                  <div key={row.route} className="space-y-1">
                     <div className="flex items-center gap-2 p-2.5 rounded-xl bg-slate-800 border border-slate-700">
                       <code className="flex-1 text-xs font-mono text-cyan-300 break-all leading-relaxed">{row.url}</code>
-                      <Button variant="secondary" onClick={() => handleCopy(row.url, row.key)} title="Copy URL">
-                        {copied === row.key ? <CheckCircle className="w-4 h-4 text-emerald-300" /> : <Copy className="w-4 h-4" />}
+                      <Button variant="secondary" onClick={() => handleCopy(row.url, row.route)} title="Copy URL">
+                        {copied === row.route ? <CheckCircle className="w-4 h-4 text-emerald-300" /> : <Copy className="w-4 h-4" />}
                       </Button>
                     </div>
                     <p className="text-xs text-slate-500">{row.why}</p>
@@ -454,10 +454,7 @@ export const LoginPage: React.FC<{ brandHeadingLevel?: 1 | 2; compact?: boolean 
                   <li><b>Authorized JavaScript origins</b> me ye add karo (agar nahi hai):</li>
                 </ol>
                 <div className="space-y-1.5 pt-1">
-                  {(originChecklist.length
-                    ? originChecklist
-                    : [supabaseCallback.replace('/auth/v1/callback', '')]
-                  ).map((origin) => (
+                  {originChecklist.map((origin) => (
                     <div key={origin} className="flex items-center gap-2 p-1.5 rounded-lg bg-slate-900/60 border border-slate-700/40">
                       <code className="flex-1 text-xs font-mono text-slate-300">{origin}</code>
                       <Button variant="secondary" onClick={() => handleCopy(origin, origin)}>
@@ -476,8 +473,8 @@ export const LoginPage: React.FC<{ brandHeadingLevel?: 1 | 2; compact?: boolean 
                   Supabase Dashboard → Authentication → Providers → Google me Client ID aur Client Secret sahi paste hai ya nahi.
                   Wahan se copy karke Google Cloud wala same Client ID use ho raha hai, ye confirm karo.
                 </p>
-                <a href="https://supabase.com/dashboard/project/igntipwjfzrcyvzikjql/auth/providers" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-xs text-blue-300 hover:underline">
-                  Supabase Auth Providers kholo <ExternalLink className="w-3 h-3" />
+                <a href={projectProvidersUrl || 'https://supabase.com/dashboard/projects'} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-xs text-blue-300 hover:underline">
+                  {projectProvidersUrl ? 'Supabase Auth Providers kholo' : 'Supabase Dashboard kholo (apna project chuno)'} <ExternalLink className="w-3 h-3" />
                 </a>
               </div>
 
