@@ -468,14 +468,26 @@ describe('endpoints never report success for work that did not happen', () => {
     expect(text).toContain('if (resendError) {');
   });
 
-  it('a public read endpoint is not gated behind the secret key', () => {
+  it('public test start checks anon-readable metadata before its private paper RPC', () => {
     const text = server();
-    // /api/tests/:id/start reads only columns RLS already publishes to anon, so
-    // requiring SUPABASE_SERVICE_ROLE_KEY switched it off for no reason — and it
-    // then claimed "Supabase is not configured" on a project that was.
-    expect(text).toContain('getSupabaseAnonRest() || getSupabaseRest()');
-    expect(text).toContain('No Supabase credentials on the server.');
-    expect(text).not.toContain("message: 'Supabase is not configured. Run in demo mode instead.',");
+    const route = text.slice(text.indexOf("app.post('/api/tests/:testId/start'"), text.indexOf("app.post('/api/tests/:testId/submit'"));
+    expect(route).toContain('getSupabaseAnonRest() || getSupabaseRest()');
+    expect(route).toContain('No Supabase credentials on the server.');
+    const metadata = route.indexOf("supabase.from('tests').select(");
+    const publicGuard = route.indexOf('(test as any).is_public !== true');
+    const timeGuard = route.indexOf('scheduledAt > Date.now()');
+    const privateClient = route.indexOf('const paperDb = getSupabaseRest()');
+    const paperRpc = route.indexOf("paperDb.rpc('test_paper'");
+    const questionQuery = route.indexOf("supabase.from('questions')");
+    expect(metadata).toBeGreaterThan(0);
+    expect(publicGuard).toBeGreaterThan(metadata);
+    expect(timeGuard).toBeGreaterThan(publicGuard);
+    expect(privateClient).toBeGreaterThan(timeGuard);
+    expect(paperRpc).toBeGreaterThan(privateClient);
+    expect(questionQuery).toBeGreaterThan(paperRpc);
+    expect(route).toContain('if (paperErr || paperJson === null || paperJson === undefined)');
+    expect(route).toContain("error: 'PAPER_UNAVAILABLE'");
+    expect(route).not.toContain("supabase.rpc('test_paper'");
   });
 
   it('the anon client never becomes the privileged one', () => {

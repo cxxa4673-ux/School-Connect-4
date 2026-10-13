@@ -6988,18 +6988,17 @@ app.post('/api/institution/unenroll', requireAppAuth, institutionLimiter, async 
 app.post('/api/tests/:testId/start', testStartLimiter, async (req: Request, res: Response) => {
   try {
     const testId = sanitizeString(req.params.testId, 120);
-    // Public metadata only, so the anon key is enough (see getSupabaseAnonRest).
-    // Falling back to the privileged client keeps this working on deployments
-    // that only set SUPABASE_SERVICE_ROLE_KEY.
+    // Read only public metadata with the anon client (when available). The
+    // paper itself requires the server-only client after the anon RPC revoke.
+    // The fallback supports deployments configured with only the service key.
     const supabase = getSupabaseAnonRest() || getSupabaseRest();
     if (!supabase) {
       return res.status(503).json({
         error: 'Backend not configured',
         code: 'BACKEND_NOT_CONFIGURED',
         message: 'Tests are not available on this server right now. Please try again later.',
-        // This used to read "Supabase is not configured", which was simply false
-        // on a deployment that had a project URL and anon key but no secret key —
-        // the exact configuration a public, read-only route like this one needs.
+        // A URL/anon key can serve public metadata, but the server-only key is
+        // now also required to fetch the paper once the caller is authorized.
         ...deployerDetail(
           req,
           'public-tests',
@@ -7012,10 +7011,10 @@ app.post('/api/tests/:testId/start', testStartLimiter, async (req: Request, res:
     // drafts/private tests stay 404 here even when the service-role fallback
     // client is in use (it bypasses RLS).
     // The paper column (`tests.questions`) is not readable by anon/authenticated
-    // any more (migration 043: a scheduled paper must not be downloadable
-    // before it opens), so this route reads the row WITHOUT it and asks
-    // `test_paper()` for the selection. The function applies the same public /
-    // embargo rules, and it answers the service-role client too.
+    // (migration 043). This route checks PUBLIC scope and schedule on metadata
+    // first, then uses the server-only client for `test_paper()`; migration
+    // 20261013100000 revoked direct anon EXECUTE. Only answer-free question
+    // fields are returned. Never forward a privileged client or its key.
     const { data: test, error: tErr } = await supabase.from('tests').select('id,title,duration_minutes,total_marks,target_exam,test_type,subject,chapter,year,instructions,difficulty,is_public,institution_id,deleted_at,scheduled_at').eq('id', testId).maybeSingle();
     if (tErr || !test) return res.status(404).json({ error: 'Not Found', message: 'Test not found.' });
     if ((test as any).is_public !== true || (test as any).institution_id || (test as any).deleted_at) {
@@ -7030,8 +7029,22 @@ app.post('/api/tests/:testId/start', testStartLimiter, async (req: Request, res:
       });
     }
 
+    // Keep the public start endpoint after anon RPC access is revoked: the
+    // server performs the same public/schedule checks above, then reads only
+    // this allowed paper through its private key. Without that key, fail
+    // honestly instead of treating a rejected RPC as an empty paper.
+    const paperDb = getSupabaseRest();
+    if (!paperDb) return res.status(503).json({
+      error: 'PAPER_UNAVAILABLE',
+      message: 'This test cannot be started right now. Please try again later.',
+      ...deployerDetail(req, 'public-tests', 'SUPABASE_SERVICE_ROLE_KEY is required for the public paper RPC.'),
+    });
+    const { data: paperJson, error: paperErr } = await paperDb.rpc('test_paper', { p_test_id: testId });
+    if (paperErr || paperJson === null || paperJson === undefined) {
+      console.error('[Test Start] public paper RPC failed:', paperErr?.message || 'paper not found');
+      return res.status(503).json({ error: 'PAPER_UNAVAILABLE', message: 'This test paper is unavailable. Please retry later.' });
+    }
     // Fetch the questions WITHOUT answer columns.
-    const { data: paperJson } = await supabase.rpc('test_paper', { p_test_id: testId });
     const selectedIds = storedQuestionIds(paperJson);
     const publicQuestions = supabase.from('questions').select(ANSWER_COLUMNS_REMOVED).is('deleted_at', null);
     const { data: qRows, error: qErr } = selectedIds ? await publicQuestions.in('id', selectedIds) : await publicQuestions.eq('test_id', testId);
@@ -7567,18 +7580,13 @@ export function hasPrivilegedBackend(): boolean {
  * Read-only client on the ANON key, for endpoints that serve nothing the
  * database does not already publish to anon/authenticated.
  *
- * Why this exists separately from getSupabaseRest(): that one requires
- * SUPABASE_SERVICE_ROLE_KEY, so an endpoint that used it was switched off
- * entirely on any deployment without the secret key — even when every column it
- * reads is covered by a public RLS policy. /api/tests/:id/start is exactly that
- * case: `tests` has `anon_select_tests ... USING (true)`, and migration 004
- * grants anon SELECT on precisely the non-answer columns this route selects
- * (`ANSWER_COLUMNS_REMOVED`), keeping correct_option_index / numerical_answer /
- * explanation server-side only.
- *
- * Never use this for the answer key or any privileged write — use
- * getSupabaseRest() for those, and let them 503 honestly when the secret key is
- * absent.
+ * Why this exists separately from getSupabaseRest(): public metadata/answer-free
+ * question reads do not need a secret. /api/tests/:id/start uses this client to
+ * read those fields (`tests` has an anon read policy and migration 004 limits
+ * question columns), but after the anon `test_paper()` revoke the same route
+ * uses getSupabaseRest() for the selected paper, or returns an honest 503 if
+ * the server key is unavailable. Never use the anon client for answer keys,
+ * private paper RPCs or privileged writes.
  */
 export function getSupabaseAnonRest(): SupabaseClient | null {
   const anonKey = envValue('SUPABASE_ANON_KEY') || envValue('VITE_SUPABASE_ANON_KEY');
