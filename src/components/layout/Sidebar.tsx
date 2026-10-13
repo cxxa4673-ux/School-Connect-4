@@ -620,28 +620,6 @@ export const Sidebar: React.FC = () => {
 
       {/* Footer Role-Specific Banner */}
       <div className="p-3 border-t border-slate-800 bg-slate-950/50">
-        {currentUser.role === 'student' && (
-          <div className="p-2.5 rounded-lg bg-gradient-to-br from-blue-900/40 to-slate-800/80 border border-blue-500/20 text-xs">
-            <div className="flex items-center gap-1.5 text-blue-300 font-semibold mb-1">
-              <Sparkles className="w-3.5 h-3.5 text-blue-400" />
-              <span>AI Progress Guard</span>
-            </div>
-            <p className="text-xs text-slate-400 leading-snug">
-              {dueCount > 0 ? (
-                <>
-                  <strong className="text-slate-200">{dueCount} flashcard{dueCount === 1 ? '' : 's'}</strong> due for review today.
-                </>
-              ) : activeGoalsCount > 0 ? (
-                <>
-                  <strong className="text-slate-200">{activeGoalsCount} goal{activeGoalsCount === 1 ? '' : 's'}</strong> still open today.
-                </>
-              ) : (
-                <>Revision queue is clear — finish a test to generate new weak-topic cards.</>
-              )}
-            </p>
-          </div>
-        )}
-
         {currentUser.role === 'parent' && (
           <div className="p-2.5 rounded-lg bg-emerald-950/40 border border-emerald-500/20 text-xs">
             <div className="flex items-center gap-1.5 text-emerald-300 font-semibold mb-1">
@@ -685,11 +663,15 @@ export const Sidebar: React.FC = () => {
             signed out (App.tsx renders them for guests too).
             All four pages come from LEGAL_PAGE_ORDER, so the sidebar can never
             list a page that does not exist — or miss one that does. */}
-        <nav aria-label="Legal" className="flex flex-wrap items-center gap-x-1 gap-y-0.5 pt-1">
+        {/* All four legal links stay on ONE horizontal line (no wrap):
+            nowrap + whitespace-nowrap + tighter horizontal padding keeps
+            Privacy • Terms • Support • Refund on a single row even in the
+            narrowest (220px) sidebar drawer. */}
+        <nav aria-label="Legal" className="flex flex-nowrap items-center justify-between pt-1">
           {LEGAL_SIDEBAR_LINKS.map((link, index) => (
             <React.Fragment key={link.doc}>
               {index > 0 && (
-                <span aria-hidden="true" className="text-xs text-slate-600">
+                <span aria-hidden="true" className="shrink-0 text-xs text-slate-600">
                   •
                 </span>
               )}
@@ -699,7 +681,7 @@ export const Sidebar: React.FC = () => {
                   e.preventDefault();
                   setCurrentView(link.view as AppView);
                 }}
-                className="rounded-md px-1.5 py-1 text-xs text-slate-400 transition-colors hover:text-blue-300"
+                className="shrink-0 whitespace-nowrap rounded-md px-1 py-1 text-xs text-slate-400 transition-colors hover:text-blue-300"
               >
                 {link.label}
               </a>
