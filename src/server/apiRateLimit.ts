@@ -35,12 +35,33 @@ export interface RateLimitDecision { allowed: boolean; retryAfter: number; key: 
 function hit(map: Map<string, RateLimitRecord>, key: string, now: number): RateLimitRecord {
   const previous = map.get(key);
   if (!previous || now >= previous.resetTime) {
+    // A renewed key has a NEW expiry. Move it to the tail so iteration order
+    // remains earliest-expiry-first for the overflow eviction below.
+    if (previous) map.delete(key);
     const fresh = { count: 1, resetTime: now + API_RATE_WINDOW_MS };
     map.set(key, fresh);
     return fresh;
   }
   previous.count += 1;
   return previous;
+}
+
+/**
+ * Batch-evict the oldest buckets without sorting the entire map. Fixed-window
+ * counters do not change expiry until renewed; `hit()` moves renewed keys to
+ * the tail, so insertion order tracks expiration. Evict ~10% at once, making
+ * the O(batch) pass amortized O(1) per new key beyond the capacity.
+ */
+export function evictOldestApiRateBuckets(map: Map<string, RateLimitRecord>, maxKeys: number): number {
+  if (map.size <= maxKeys) return 0;
+  const targetSize = Math.max(0, maxKeys - Math.max(1, Math.ceil(maxKeys * 0.1)));
+  let evicted = 0;
+  for (const key of map.keys()) {
+    if (map.size <= targetSize) break;
+    map.delete(key);
+    evicted++;
+  }
+  return evicted;
 }
 
 /**

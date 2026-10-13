@@ -134,7 +134,7 @@ import { jobQueue } from './src/server/queue';
 // routes register), so the slow-route budgets live in `LONG_RUNNING_PATHS`.
 // See QA-STU-18 in `docs/reports/QA_STUDENT_REPORT.md`.
 import { requestTimeout } from './src/server/requestTimeout';
-import { apiRateLimits, checkApiRateLimit, type RateLimitRecord } from './src/server/apiRateLimit';
+import { apiRateLimits, checkApiRateLimit, evictOldestApiRateBuckets, type RateLimitRecord } from './src/server/apiRateLimit';
 import { setupGracefulShutdown } from './src/server/gracefulShutdown';
 import { normalizeExplanation, normalizeProgressReport, normalizeRevisionPlan } from './src/server/aiResponse';
 import { validate, purchaseBodyDto, type PurchaseBody } from './src/server/validation';
@@ -512,7 +512,7 @@ app.use((req: Request, res: Response, next: NextFunction) => {
 // Dedicated auth/OTP/AI limiters below retain their independent stricter caps.
 const rateLimitMap = new Map<string, RateLimitRecord>();
 const apiLimits = apiRateLimits(envValue);
-const MAX_TRACKED_IPS = 5000; // bounds both IP and user buckets until fix #3
+const MAX_TRACKED_API_KEYS = 5000; // bounds both IP and user buckets
 
 setInterval(() => {
   const now = Date.now();
@@ -535,13 +535,9 @@ async function verifiedApiRateUser(token: string): Promise<string | null> {
 const rateLimiter = async (req: Request, res: Response, next: NextFunction) => {
   const now = Date.now();
 
-  // Guard map size against spoofed IP flood: evict old entries, not the whole
-  // map (which would reset everybody's allowance). Fixed to O(1) in fix #3.
-  if (rateLimitMap.size > MAX_TRACKED_IPS) {
-    const sorted = [...rateLimitMap.entries()].sort((a, b) => a[1].resetTime - b[1].resetTime);
-    const toEvict = sorted.slice(0, Math.ceil(rateLimitMap.size * 0.1));
-    for (const [oldKey] of toEvict) rateLimitMap.delete(oldKey);
-  }
+  // Overflow work is amortized: one FIFO batch per ~500 new keys, never a
+  // full-map sort on every request and never a wholesale budget reset.
+  evictOldestApiRateBuckets(rateLimitMap, MAX_TRACKED_API_KEYS);
 
   const ip = req.ip || req.socket.remoteAddress || '127.0.0.1';
   const token = bearerToken({ headers: req.headers as Record<string, string | string[] | undefined> });
