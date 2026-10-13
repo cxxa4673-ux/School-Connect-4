@@ -485,7 +485,6 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     return () => {
       cancelled = true;
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [uid]);
 
   /**
@@ -510,7 +509,6 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     setForumThreads(loadLocal<ForumThread[]>(k('forumThreads'), []));
     undoRef.current = [];
     setCanUndo(false);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [uid]);
 
   /* ===================== FLASHCARD ACTIONS ===================== */
@@ -1279,7 +1277,6 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       setActiveChannelId(channelId);
       setCurrentView('doubt-chat');
       setStudyGroups((prev) => prev.map((g) => (g.id === groupId ? { ...g, channelId } : g)));
-      // eslint-disable-next-line react-hooks/exhaustive-deps
     },
     [studyGroups, channels, currentUser, setActiveChannelId, setCurrentView, addChannel]
   );

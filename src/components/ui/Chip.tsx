@@ -1,7 +1,7 @@
 /**
  * Chip — the single filter / segmented-control primitive.
  *
- * Companion to `Button.tsx` (usability audit 2026-09-28, issue 3). A filter chip
+ * Companion to `Button.tsx` . A filter chip
  * IS a button with a persistent state, so it reuses the shared geometry and two
  * of the five button palettes instead of inventing a look of its own:
  *
@@ -20,7 +20,7 @@ import { buttonSpring } from './animations';
 
 const BASE_CLASSES =
   'inline-flex items-center justify-center rounded-md border font-semibold leading-snug ' +
-  'whitespace-nowrap px-3.5 py-2 min-h-9 gap-2 text-xs ' +
+  'whitespace-nowrap px-3.5 py-2 min-h-9 max-md:min-h-11 gap-2 text-xs ' +
   'transition-colors select-none disabled:opacity-50 disabled:pointer-events-none hover:z-10';
 
 /**
@@ -37,7 +37,7 @@ const BASE_CLASSES =
  */
 const CALLER_HIDES = /(?:^|\s)hidden(?=\s|$)/;
 
-const SELECTED_CLASSES = 'bg-blue-600 text-white border-transparent shadow-sm shadow-blue-600/30 hover:bg-blue-500';
+const SELECTED_CLASSES = 'bg-blue-600 text-white border-transparent shadow-sm hover:bg-blue-500';
 const UNSELECTED_CLASSES = 'bg-slate-800 text-slate-200 border-slate-700 hover:bg-slate-700';
 
 export interface ChipProps extends Omit<HTMLMotionProps<'button'>, 'ref'> {

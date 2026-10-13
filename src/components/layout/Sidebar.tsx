@@ -39,7 +39,7 @@ interface NavItem {
 /**
  * One navigation group = one block.
  *
- * Audit #11: the group headings sat only a few pixels from the rows around them,
+ * the group headings sat only a few pixels from the rows around them,
  * so the label, the hairline that follows it and the first item all read as one
  * crowded cluster. Each group now carries its own divider and real breathing
  * room, and each heading is its own collapse control (audit #14), so a long rail
@@ -48,7 +48,7 @@ interface NavItem {
 const NAV_GROUP = 'space-y-1.5 border-t border-slate-800/70 pt-3';
 
 /**
- * Audit #14: the rail stacks EVERY destination the role can open in one column,
+ * the rail stacks EVERY destination the role can open in one column,
  * so finding one entry means scanning all of them. The groups are therefore
  * disclosures — expanded on first load (navigation must never hide itself) and
  * remembered per device under this key.
@@ -112,7 +112,7 @@ export const Sidebar: React.FC = () => {
   const { dueCount, incomingRequests } = useStudy();
 
   /**
-   * Audit #12 (rail density): every row used to carry a chip — totals for
+   * every row used to carry a chip — totals for
    * history/bookmarks/maps, "Up to date"/"Done" states, group sizes — so the
    * eye had to filter six numbers before it could pick a destination. A badge
    * now means one thing only: *there is something waiting for you*
@@ -375,7 +375,7 @@ export const Sidebar: React.FC = () => {
             </span>
             {item.badge !== undefined && (
               <span
-                className={`ml-auto shrink-0 rounded border px-1.5 py-0.5 font-mono text-[10px] font-semibold ${
+                className={`ml-auto shrink-0 rounded border px-1.5 py-0.5 font-mono text-xs font-semibold ${
                   item.badgeColor ||
                   (isActive ? 'bg-black/20 text-white border-white/20' : 'bg-slate-800 text-slate-400 border-slate-700')
                 }`}
@@ -433,7 +433,7 @@ export const Sidebar: React.FC = () => {
               <h2 className="text-xs font-bold tracking-wide text-slate-400">
                 Navigation Menu
               </h2>
-              <span className="text-[10px] px-1.5 py-0.2 rounded bg-blue-500/20 text-blue-300 font-mono">
+              <span className="text-xs px-1.5 py-0.2 rounded bg-blue-500/20 text-blue-300 font-mono">
                 {currentUser.role.replace('_', ' ')}
               </span>
             </div>
@@ -466,11 +466,18 @@ export const Sidebar: React.FC = () => {
             aria-label={`Edit profile for ${currentUser.name || 'your account'} (sidebar)`}
           >
             <span className="w-9 h-9 rounded-full overflow-hidden bg-slate-700 shrink-0 border border-cyan-400/40">
-              <img src={avatarSrc(currentUser.avatar)} alt="" className="w-full h-full object-cover" />
+              <img
+                src={avatarSrc(currentUser.avatar)}
+                alt={currentUser.name || 'User avatar'}
+                width={36}
+                height={36}
+                loading="lazy"
+                className="w-full h-full object-cover"
+              />
             </span>
             <span className="flex min-w-0 flex-1 flex-col">
               <span className="truncate text-xs font-bold text-white">{currentUser.name}</span>
-              <span className="flex items-center gap-1 text-[10px] text-slate-400">
+              <span className="flex items-center gap-1 text-xs text-slate-400">
                 <span className={`capitalize font-semibold ${
                   currentUser.role === 'student' ? 'text-cyan-400' :
                   currentUser.role === 'parent' ? 'text-emerald-400' :
@@ -479,7 +486,7 @@ export const Sidebar: React.FC = () => {
                   {currentUser.role.replace('_', ' ')}
                 </span>
                 <span aria-hidden="true">•</span>
-                <span className="font-mono text-[10px] text-slate-300">{currentUser.schoolConnectId}</span>
+                <span className="font-mono text-xs text-slate-300">{currentUser.schoolConnectId}</span>
               </span>
             </span>
           </Button>
@@ -492,7 +499,7 @@ export const Sidebar: React.FC = () => {
                   <Sparkles className="w-3 h-3 text-cyan-400" aria-hidden="true" />
                   <span>Switch Role</span>
                 </h2>
-                <span className="text-[10px] px-1.5 py-0.2 rounded bg-blue-500/10 text-blue-300 font-medium">Demo</span>
+                <span className="text-xs px-1.5 py-0.2 rounded bg-blue-500/10 text-blue-300 font-medium">Demo</span>
               </div>
               {/* 4 roles × the shared vocabulary: the current role is `primary`,
                   the other three are `ghost` — so the switcher costs the page two
@@ -518,7 +525,7 @@ export const Sidebar: React.FC = () => {
                       aria-current={isCurrent ? 'true' : undefined}
                     >
                       <Icon className="w-3.5 h-3.5" aria-hidden="true" />
-                      <span className="text-[10px]">{r.label}</span>
+                      <span className="text-xs">{r.label}</span>
                     </Button>
                   );
                 })}
@@ -682,7 +689,7 @@ export const Sidebar: React.FC = () => {
           {LEGAL_SIDEBAR_LINKS.map((link, index) => (
             <React.Fragment key={link.doc}>
               {index > 0 && (
-                <span aria-hidden="true" className="text-[10px] text-slate-600">
+                <span aria-hidden="true" className="text-xs text-slate-600">
                   •
                 </span>
               )}
@@ -717,7 +724,7 @@ export const Sidebar: React.FC = () => {
               <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-300" aria-hidden="true" />
               <span className="flex-1">Platform Admin</span>
               {platformAdminPreview && !platformAdmin && (
-                <span className="rounded-full border border-amber-300/25 bg-amber-300/10 px-1.5 py-0.5 text-[9px] font-semibold text-amber-200">Preview</span>
+                <span className="rounded-full border border-amber-300/25 bg-amber-300/10 px-1.5 py-0.5 text-xs font-semibold text-amber-200">Preview</span>
               )}
             </Button>
           </nav>

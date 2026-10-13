@@ -1,4 +1,6 @@
+import { logger } from '../../lib/logger';
 import { Component, ReactNode } from 'react';
+import { AlertTriangle } from 'lucide-react';
 import { isDevPanelEnabled } from '../../lib/devPanel';
 import { Button } from '../ui/Button';
 
@@ -29,7 +31,7 @@ export class ErrorBoundary extends Component<Props, State> {
   }
 
   componentDidCatch(error: Error, info: { componentStack?: string | null }) {
-    console.error('[ErrorBoundary]', error, info?.componentStack);
+    logger.error('[ErrorBoundary]', error, info?.componentStack);
     // Error reporting is deliberately loaded only on the exceptional path.
     // Shipping the whole monitoring SDK in the first-screen bundle made every
     // visitor pay for recovery code they almost never use.
@@ -63,11 +65,11 @@ export class ErrorBoundary extends Component<Props, State> {
   render() {
     if (!this.state.hasError) return this.props.children;
 
-    return (
-      <div className="min-h-screen bg-slate-950 text-slate-100 flex items-center justify-center p-6">
+      return (
+      <div className="min-h-dvh bg-slate-950 text-slate-100 flex items-center justify-center p-6">
         <div className="w-full max-w-md bg-slate-900 border border-slate-700 rounded-2xl p-8 text-center space-y-5 shadow-2xl">
           <div className="w-12 h-12 mx-auto rounded-xl bg-rose-600/20 border border-rose-500/40 flex items-center justify-center">
-            <span className="text-2xl">⚠️</span>
+            <AlertTriangle className="w-6 h-6 text-rose-400" aria-hidden="true" />
           </div>
           <div>
             <h1 className="text-lg font-bold text-white">Something went wrong</h1>
@@ -77,19 +79,19 @@ export class ErrorBoundary extends Component<Props, State> {
             {/* The raw exception text is a stack-trace fragment: useful to whoever
                 is debugging, meaningless (and alarming) to a student. Dev gate only. */}
             {isDevPanelEnabled() && this.state.message ? (
-              <p className="text-[11px] text-slate-500 mt-2 font-mono break-all">{this.state.message}</p>
+              <p className="text-xs text-slate-500 mt-2 font-mono break-all">{this.state.message}</p>
             ) : null}
           </div>
           <div className="flex gap-3">
-            <Button variant="ghost"
+            <Button variant="primary"
               onClick={this.handleReload}
-              className="flex-1 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm"
+              className="flex-1"
             >
               Reload
             </Button>
-            <Button variant="ghost"
+            <Button variant="secondary"
               onClick={this.handleReset}
-              className="flex-1 py-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-bold text-sm"
+              className="flex-1"
             >
               {isDevPanelEnabled() ? 'Reset demo data' : 'Reset app data'}
             </Button>

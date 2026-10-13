@@ -1,3 +1,4 @@
+import { logger } from '../../lib/logger';
 import { usePreparation } from '../../context/PreparationContext';
 import { chapterKey, questionStats, ownAttempts, type TestTemplate } from '../../lib/preparation';
 import { button, PrepSyncNotice } from '../preparation/PrepUI';
@@ -364,7 +365,7 @@ export const PYQExplorer: React.FC = () => {
       // the paper opens; the hover prefetch below usually makes that instant.
       startPractice(qs, `${year} · ${paper.label}`);
     } catch (e) {
-      console.warn('practice start failed', e);
+      logger.warn('practice start failed', e);
     }
   };
   /** Warm the text for a paper the student is hovering / focusing — cheap after the stub feed. */
@@ -388,7 +389,6 @@ export const PYQExplorer: React.FC = () => {
       .catch(() => {})
       .finally(() => { if (active) setChapterHydrating(false); });
     return () => { active = false; };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [level.t, level.t === 'chapter' ? level.subject : '', level.t === 'chapter' ? level.chapter : '', directoryQuestions.length]);
 
 
@@ -501,7 +501,7 @@ export const PYQExplorer: React.FC = () => {
               answers, not solution views.
             </p>
           </div>
-          <div className="flex flex-wrap items-center gap-2 text-[11px]">
+          <div className="flex flex-wrap items-center gap-2 text-xs">
             <span className={statChip}>{stats.total} questions</span>
             <span className={statChip}>{stats.attempted} attempted</span>
             <span className={statChip}>
@@ -570,10 +570,10 @@ export const PYQExplorer: React.FC = () => {
                             <h2 className="text-sm font-bold text-white truncate">
                               {card.subject}
                             </h2>
-                            <p className="text-[11px] text-slate-400">
+                            <p className="text-xs text-slate-400">
                               Chapter wise Questions with Solutions
                             </p>
-                            <p className="text-[11px] text-slate-300 mt-1">
+                            <p className="text-xs text-slate-300 mt-1">
                               <span className="font-bold">Years:</span>{' '}
                               <span className="font-mono">
                                 {card.lo} - {card.hi}
@@ -586,11 +586,11 @@ export const PYQExplorer: React.FC = () => {
                           </div>
                         </div>
                         <div className="flex items-center gap-1 shrink-0">
-                          <Button variant="secondary" title={`${card.subject} statistics`} onClick={() => setStatsTarget(card.subject)}>
+                          <Button variant="secondary" aria-label={`${card.subject} statistics`} title={`${card.subject} statistics`} onClick={() => setStatsTarget(card.subject)}>
                             <BarChart3 className="w-4 h-4" aria-hidden="true" />
                           </Button>
                           <div className="relative">
-                            <Button variant="secondary" aria-haspopup="menu" aria-expanded={menuOpen === card.subject} title={`${card.subject} menu`} onClick={() =>
+                            <Button variant="secondary" aria-label={`${card.subject} menu`} aria-haspopup="menu" aria-expanded={menuOpen === card.subject} title={`${card.subject} menu`} onClick={() =>
                                 setMenuOpen(
                                   menuOpen === card.subject
                                     ? null
@@ -694,7 +694,7 @@ export const PYQExplorer: React.FC = () => {
                         <p className="text-xs font-semibold text-slate-100">
                           {f.title}
                         </p>
-                        <p className="text-[11px] text-slate-400">{f.text}</p>
+                        <p className="text-xs text-slate-400">{f.text}</p>
                       </div>
                     </div>
                   ))}
@@ -703,7 +703,7 @@ export const PYQExplorer: React.FC = () => {
                   <Button variant="primary" onClick={() => { setBuilderPrefill(undefined); setBuilderOpen(true); }}>
                     Start Creating
                   </Button>
-                  <p className="text-[11px] text-slate-400">
+                  <p className="text-xs text-slate-400">
                     Uses your PYQ bank · saved setups reuse anytime
                   </p>
                 </div>
@@ -722,7 +722,7 @@ export const PYQExplorer: React.FC = () => {
                       <h2 className="text-sm font-bold text-white">
                         {section.year}
                       </h2>
-                      <p className="text-[11px] text-slate-400">
+                      <p className="text-xs text-slate-400">
                         {section.papers.length} papers · {section.total}{' '}
                         questions
                       </p>
@@ -741,7 +741,7 @@ export const PYQExplorer: React.FC = () => {
                           >
                             {paper.label}
                           </p>
-                          <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[11px] text-slate-400">
+                          <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-xs text-slate-400">
                             <span>{paper.count} Qs</span>
                             <span aria-hidden="true">·</span>
                             <span>
@@ -810,7 +810,7 @@ export const PYQExplorer: React.FC = () => {
                   </span>
                   {statsData.subject}
                 </h2>
-                <Button variant="ghost" onClick={() => setStatsTarget(null)} title="Close">
+                <Button variant="ghost" aria-label="Close statistics" onClick={() => setStatsTarget(null)} title="Close">
                   <X className="w-4 h-4" aria-hidden="true" />
                 </Button>
               </div>
@@ -892,7 +892,7 @@ export const PYQExplorer: React.FC = () => {
                 <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
                 Reset Progress
               </Button>
-              <p className="rounded-lg border border-amber-500/40 bg-amber-950/40 px-3 py-2 text-[11px] text-amber-300">
+              <p className="rounded-lg border border-amber-500/40 bg-amber-950/40 px-3 py-2 text-xs text-amber-300">
                 Resetting subject progress will also reset all associated
                 chapters, topics, and buckets.
               </p>
@@ -928,7 +928,7 @@ export const PYQExplorer: React.FC = () => {
                 <h2 className="text-sm font-bold text-white">
                   Create your perfect test
                 </h2>
-                <Button variant="ghost" onClick={() => { setBuilderOpen(false); setBuilderPrefill(undefined); }} title="Close">
+                <Button variant="ghost" aria-label="Close custom test builder" onClick={() => { setBuilderOpen(false); setBuilderPrefill(undefined); }} title="Close">
                   <X className="w-4 h-4" aria-hidden="true" />
                 </Button>
               </div>

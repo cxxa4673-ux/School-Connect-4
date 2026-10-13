@@ -1,3 +1,4 @@
+import { logger } from '../../lib/logger';
 import React, { useState } from 'react';
 import { useApp } from '../../context/AppContext';
 import { usePreparation } from '../../context/PreparationContext';
@@ -251,7 +252,7 @@ export const QuestionCard: React.FC<{ q: Question; index: number }> = ({
       setAiExp(res);
       setShowExp(true);
     } catch (e) {
-      console.error(e);
+      logger.error(e);
       setAiError(String((e as Error)?.message || e || 'unknown error'));
     } finally {
       setLoadingAi(false);
@@ -266,24 +267,24 @@ export const QuestionCard: React.FC<{ q: Question; index: number }> = ({
           <span className="text-xs font-bold text-blue-400 font-mono">
             Q{index}.
           </span>
-          <span className="text-[11px] font-semibold px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">
+          <span className="text-xs font-semibold px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">
             {q.examType} {q.year}
           </span>
-          <span className="text-[11px] text-slate-400 font-mono hidden sm:inline">
+          <span className="text-xs text-slate-400 font-mono hidden sm:inline">
             {q.shiftOrSet || `${q.year} Main`}
           </span>
-          <span className="text-[11px] text-slate-400">•</span>
-          <span className="text-[11px] text-slate-300 font-medium">
+          <span className="text-xs text-slate-400">•</span>
+          <span className="text-xs text-slate-300 font-medium">
             {q.chapter}
           </span>
-          <span className="text-[11px] text-slate-500 font-normal">
+          <span className="text-xs text-slate-500 font-normal">
             ({q.topic})
           </span>
         </div>
 
         <div className="flex items-center gap-2">
           <span
-            className={`text-[10px] font-semibold px-2 py-0.5 rounded border ${
+            className={`text-xs font-semibold px-2 py-0.5 rounded border ${
               q.difficulty === 'Easy'
                 ? 'bg-emerald-500/10 text-emerald-300 border-emerald-500/20'
                 : q.difficulty === 'Medium'
@@ -375,7 +376,7 @@ export const QuestionCard: React.FC<{ q: Question; index: number }> = ({
                 onClick={() => handleSelectOption(optIdx)}
                 className={`p-3 rounded-lg border text-left text-xs transition flex items-start gap-2.5 ${optStyle}`}
               >
-                <span className="w-5 h-5 rounded-full border border-slate-600 flex items-center justify-center text-[10px] font-mono shrink-0 font-bold">
+                <span className="w-5 h-5 rounded-full border border-slate-600 flex items-center justify-center text-xs font-mono shrink-0 font-bold">
                   {String.fromCharCode(65 + optIdx)}
                 </span>
                 <div className="flex-1 mt-0.5 leading-snug"><RichText text={opt} /></div>
@@ -403,7 +404,7 @@ export const QuestionCard: React.FC<{ q: Question; index: number }> = ({
           >
             {checking && !check ? 'Checking…' : 'Check answer'}
           </Button>
-          <span className="text-[11px] text-slate-400">
+          <span className="text-xs text-slate-400">
             Ek ya zyada option tick karein — {userChoices.length ? `chune gaye: ${optionLetters(userChoices)}` : 'abhi kuch nahi chuna'}.
             WBJEE Category III: poore sahi set par full marks, adhoore par partial, galat option par 0 (negative nahi).
           </span>
@@ -446,7 +447,7 @@ export const QuestionCard: React.FC<{ q: Question; index: number }> = ({
             </div>
           )}
           {q.formulaUsed && (
-            <span className="text-[11px] font-mono text-slate-400 bg-slate-800/80 px-2 py-0.5 rounded border border-slate-700">
+            <span className="text-xs font-mono text-slate-400 bg-slate-800/80 px-2 py-0.5 rounded border border-slate-700">
               Formula: {q.formulaUsed}
             </span>
           )}
@@ -474,7 +475,7 @@ export const QuestionCard: React.FC<{ q: Question; index: number }> = ({
         {aiError && (
           <p
             role="alert"
-            className="text-[11px] leading-relaxed text-rose-300 bg-rose-500/10 border border-rose-500/30 rounded-lg px-3 py-2"
+            className="text-xs leading-relaxed text-rose-300 bg-rose-500/10 border border-rose-500/30 rounded-lg px-3 py-2"
           >
             AI explanation nahi mila — {aiError}
           </p>
@@ -534,18 +535,18 @@ export const QuestionCard: React.FC<{ q: Question; index: number }> = ({
                 <span>Connect AI Intuition & Shortcut Trick</span>
               </div>
               {aiExp.note && (
-                <div className="text-[11px] text-amber-300 bg-amber-950/40 border border-amber-500/30 rounded p-2">
+                <div className="text-xs text-amber-300 bg-amber-950/40 border border-amber-500/30 rounded p-2">
                   <RichText text={aiExp.note} />
                 </div>
               )}
               <div className="text-slate-300 font-medium">
                 <RichText text={aiExp.intuition} />
               </div>
-              <div className="text-amber-300 font-mono text-[11px] bg-slate-900 p-2 rounded border border-slate-800">
+              <div className="text-amber-300 font-mono text-xs bg-slate-900 p-2 rounded border border-slate-800">
                 <strong>Shortcut Trick:</strong>{' '}
                 <RichText text={aiExp.shortcutTrick} />
               </div>
-              <div className="text-rose-300 text-[11px]">
+              <div className="text-rose-300 text-xs">
                 <strong>Common Pitfall:</strong>{' '}
                 <RichText text={aiExp.commonPitfall} />
               </div>

@@ -14,6 +14,7 @@
  *   });
  */
 
+import { logger } from './logger';
 import { storage, STORES, get, put, getStorageInfo } from './storage';
 
 export interface CacheOptions {
@@ -86,7 +87,7 @@ export class CacheManager {
       }
       // If offline or useStaleCache, return stale data
       if (cached && (useStaleCache || !navigator.onLine)) {
-        console.info(`[cache] Using stale cache for ${key} (offline mode)`);
+        logger.info(`[cache] Using stale cache for ${key} (offline mode)`);
         return cached.data;
       }
     }
@@ -100,7 +101,7 @@ export class CacheManager {
       // If fetch fails, try to return cached data even if stale
       const cached = await this.getCached<T>(key);
       if (cached) {
-        console.warn(`[cache] Fetch failed for ${key}, using stale cache:`, error);
+        logger.warn(`[cache] Fetch failed for ${key}, using stale cache:`, error);
         return cached.data;
       }
       throw error;
@@ -141,7 +142,7 @@ export class CacheManager {
       }
       return success;
     } catch (error) {
-      console.warn(`[cache] Failed to cache ${key}:`, error);
+      logger.warn(`[cache] Failed to cache ${key}:`, error);
       return false;
     }
   }
@@ -201,7 +202,7 @@ export class CacheManager {
   ): Promise<void> {
     // Don't await - run in background
     this.get(key, fetcher, { forceRefresh: true }).catch((error) => {
-      console.warn(`[cache] Background refresh failed for ${key}:`, error);
+      logger.warn(`[cache] Background refresh failed for ${key}:`, error);
     });
   }
 
@@ -243,7 +244,7 @@ export class CacheManager {
     const usagePercent = projectedUsage / info.quota;
 
     if (usagePercent > STORAGE_WARNING_THRESHOLD) {
-      console.warn(
+      logger.warn(
         `[cache] Storage usage at ${(usagePercent * 100).toFixed(1)}% - consider clearing old cache`
       );
       // Auto-cleanup: remove oldest 20% of entries
@@ -265,9 +266,9 @@ export class CacheManager {
         await storage.del(this.store, entry.id);
       }
 
-      console.info(`[cache] Auto-cleaned ${removeCount} old entries`);
+      logger.info(`[cache] Auto-cleaned ${removeCount} old entries`);
     } catch (error) {
-      console.warn('[cache] Auto-cleanup failed:', error);
+      logger.warn('[cache] Auto-cleanup failed:', error);
     }
   }
 
@@ -314,7 +315,7 @@ export async function cacheTestQuestions(
   for (const question of questions) {
     await questionsCache.set(question.id, question);
   }
-  console.info(`[cache] Cached ${questions.length} questions for test ${testId}`);
+  logger.info(`[cache] Cached ${questions.length} questions for test ${testId}`);
 }
 
 /**

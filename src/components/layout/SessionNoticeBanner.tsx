@@ -49,7 +49,7 @@ export function SessionNoticeBanner(): React.ReactElement | null {
         not sync. Nothing is logged out; the app keeps retrying on its own.
       </p>
       <Button variant="ghost" onClick={handleRetry} loading={busy}>
-        {/* Audit #1: the label was a one-off `sky-100` that existed nowhere else
+        {/* the label was a one-off `sky-100` that existed nowhere else
             in the product; it inherits the banner's own sky-200 instead, so the
             notice still reads as "sky" without adding a palette entry. */}
         <span className="text-sky-200">{busy ? 'Connecting…' : 'Connect now'}</span>

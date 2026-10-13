@@ -62,7 +62,7 @@ const statusTone = (status: string) => {
 };
 
 const StatusBadge: React.FC<{ status: string }> = ({ status }) => (
-  <span className={`inline-flex items-center rounded-full border px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide ${statusTone(status)}`}>
+  <span className={`inline-flex items-center rounded-full border px-2.5 py-1 text-xs font-bold uppercase tracking-wide ${statusTone(status)}`}>
     {status || 'unknown'}
   </span>
 );
@@ -319,16 +319,15 @@ export const AdminCommercePanel: React.FC = () => {
   return (
     <div className="space-y-5" data-testid="admin-commerce-panel">
       <section className="relative isolate overflow-hidden rounded-3xl border border-teal-400/15 bg-gradient-to-br from-teal-500/15 via-slate-900 to-slate-950 p-5 sm:p-7">
-        <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-20 -z-10 h-64 w-64 rounded-full bg-teal-300/10 blur-3xl" />
         <div className="relative flex flex-wrap items-start justify-between gap-4">
           <div className="max-w-3xl">
-            <p className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.18em] text-teal-200"><BadgeIndianRupee className="h-3.5 w-3.5" />FINANCE OPERATIONS</p>
+            <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-teal-200"><BadgeIndianRupee className="h-3.5 w-3.5" />FINANCE OPERATIONS</p>
             <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-100 sm:text-3xl">Store & payments</h2>
             <p className="mt-3 text-sm leading-6 text-slate-300">Review real store orders and payment failures; process audited refunds, resolve buyer complaints, and record already-sent payouts. This feed is server-protected and never fills gaps with demo records.</p>
           </div>
-          <div className="inline-flex items-center gap-2 rounded-full border border-emerald-300/20 bg-emerald-300/[0.07] px-3 py-2 text-[10px] font-semibold text-emerald-100"><ShieldCheck className="h-3.5 w-3.5" />Platform Admin protected</div>
+          <div className="inline-flex items-center gap-2 rounded-full border border-emerald-300/20 bg-emerald-300/[0.07] px-3 py-2 text-xs font-semibold text-emerald-100"><ShieldCheck className="h-3.5 w-3.5" />Platform Admin protected</div>
         </div>
-        <div className="mt-5 flex items-start gap-2 rounded-xl border border-slate-700/80 bg-slate-950/60 p-3 text-[11px] leading-5 text-slate-400">
+        <div className="mt-5 flex items-start gap-2 rounded-xl border border-slate-700/80 bg-slate-950/60 p-3 text-xs leading-5 text-slate-400">
           <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-300" />
           <p>Failed payments are listed only after Razorpay itself confirms a failed payment; a timeout or verification outage stays pending. A refund timeout or server error is held in Refund review until an admin checks the provider record and reconciles it. Manual refunds and seller payouts are recorded only after an admin confirms money was already returned/sent outside this app—this console never moves offline money.</p>
         </div>
@@ -363,7 +362,7 @@ export const AdminCommercePanel: React.FC = () => {
               </div>
               <Button type="submit" variant="secondary" disabled={loading}><Search className="h-3.5 w-3.5" />Search</Button>
             </form>
-          ) : <p className="text-[11px] text-slate-500">{tab === 'payouts' ? 'Externally confirmed seller settlements' : 'Latest audited Platform Admin actions'}</p>}
+          ) : <p className="text-xs text-slate-500">{tab === 'payouts' ? 'Externally confirmed seller settlements' : 'Latest audited Platform Admin actions'}</p>}
           <Button variant="ghost" onClick={refresh} disabled={loading} className="ml-auto shrink-0"><RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} />Refresh</Button>
         </div>
       </section>
@@ -395,7 +394,7 @@ export const AdminCommercePanel: React.FC = () => {
 
       {['all', 'pending', 'failed', 'refund_review', 'refunded', 'support'].includes(tab) && orders.length > 0 && (
         <div className="space-y-3">
-          <p className="px-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-500">{orders.length} records loaded{hasMore ? ' · more available' : ''}{ordersTruncated ? ' · 5,000-row cap reached; older matching records may exist' : ''}</p>
+          <p className="px-1 text-xs font-semibold uppercase tracking-[0.14em] text-slate-500">{orders.length} records loaded{hasMore ? ' · more available' : ''}{ordersTruncated ? ' · 5,000-row cap reached; older matching records may exist' : ''}</p>
           {orders.map((order) => (
             <article key={order.id} className="rounded-2xl border border-slate-800 bg-slate-900/75 p-4 sm:p-5">
               <div className="flex flex-wrap items-start justify-between gap-3">
@@ -405,7 +404,7 @@ export const AdminCommercePanel: React.FC = () => {
                   </span>
                   <div className="min-w-0">
                     <h3 className="break-words text-sm font-bold text-slate-100">{order.itemTitle || 'Store item'}</h3>
-                    <p className="mt-1 break-all font-mono text-[10px] text-slate-500">Order {order.id}</p>
+                    <p className="mt-1 break-all font-mono text-xs text-slate-500">Order {order.id}</p>
                   </div>
                 </div>
                 <div className="flex items-center gap-2">
@@ -415,10 +414,10 @@ export const AdminCommercePanel: React.FC = () => {
               </div>
 
               <div className="mt-4 grid gap-3 border-t border-slate-800 pt-3 text-xs sm:grid-cols-2 xl:grid-cols-4">
-                <div><p className="text-[10px] font-semibold uppercase tracking-wide text-slate-600">Buyer</p><p className="mt-1 break-words text-slate-300">{order.buyerName || 'Name not recorded'}</p><p className="break-all font-mono text-[10px] text-slate-500">{order.buyerId || 'Buyer ID not recorded'}</p></div>
-                <div><p className="text-[10px] font-semibold uppercase tracking-wide text-slate-600">Seller / gateway</p><p className="mt-1 break-all font-mono text-slate-300">{order.sellerId || 'Seller ID not recorded'}</p><p className="mt-0.5 text-slate-500">{order.gateway || 'Gateway not recorded'}</p></div>
-                <div><p className="text-[10px] font-semibold uppercase tracking-wide text-slate-600">Provider references</p><p className="mt-1 break-all font-mono text-[10px] text-slate-400">Order: {order.gatewayOrderId || 'not recorded'}</p><p className="mt-0.5 break-all font-mono text-[10px] text-slate-400">Payment: {order.gatewayPaymentId || 'not recorded'}</p>{order.refundReference && <p className="mt-0.5 break-all font-mono text-[10px] text-amber-200">Refund attempt: {order.refundReference}</p>}</div>
-                <div><p className="text-[10px] font-semibold uppercase tracking-wide text-slate-600">Created</p><p className="mt-1 text-slate-400">{dateLabel(order.createdAt)}</p>{order.refundedAt && <p className="mt-0.5 text-violet-200">Refunded {dateLabel(order.refundedAt)}</p>}</div>
+                <div><p className="text-xs font-semibold uppercase tracking-wide text-slate-600">Buyer</p><p className="mt-1 break-words text-slate-300">{order.buyerName || 'Name not recorded'}</p><p className="break-all font-mono text-xs text-slate-500">{order.buyerId || 'Buyer ID not recorded'}</p></div>
+                <div><p className="text-xs font-semibold uppercase tracking-wide text-slate-600">Seller / gateway</p><p className="mt-1 break-all font-mono text-slate-300">{order.sellerId || 'Seller ID not recorded'}</p><p className="mt-0.5 text-slate-500">{order.gateway || 'Gateway not recorded'}</p></div>
+                <div><p className="text-xs font-semibold uppercase tracking-wide text-slate-600">Provider references</p><p className="mt-1 break-all font-mono text-xs text-slate-400">Order: {order.gatewayOrderId || 'not recorded'}</p><p className="mt-0.5 break-all font-mono text-xs text-slate-400">Payment: {order.gatewayPaymentId || 'not recorded'}</p>{order.refundReference && <p className="mt-0.5 break-all font-mono text-xs text-amber-200">Refund attempt: {order.refundReference}</p>}</div>
+                <div><p className="text-xs font-semibold uppercase tracking-wide text-slate-600">Created</p><p className="mt-1 text-slate-400">{dateLabel(order.createdAt)}</p>{order.refundedAt && <p className="mt-0.5 text-violet-200">Refunded {dateLabel(order.refundedAt)}</p>}</div>
               </div>
 
               {order.status === 'failed' && <div className="mt-3 rounded-xl border border-rose-400/15 bg-rose-400/[0.05] p-3 text-xs leading-5 text-rose-100"><span className="font-semibold">Provider failure:</span> {order.paymentFailureReason || 'Razorpay confirmed failed; no extra reason was supplied.'}</div>}
@@ -434,9 +433,9 @@ export const AdminCommercePanel: React.FC = () => {
                     <form onSubmit={(event) => void submitSupportResolution(event, order)} className="space-y-3 rounded-xl border border-amber-400/20 bg-amber-400/[0.04] p-3 sm:p-4">
                       <div>
                         <p className="text-xs font-bold text-amber-100">Send resolution to buyer</p>
-                        <p className="mt-1 text-[11px] leading-5 text-slate-400">This reply is saved on the order and included in the Platform Admin audit. Resolving only works while the complaint is open.</p>
+                        <p className="mt-1 text-xs leading-5 text-slate-400">This reply is saved on the order and included in the Platform Admin audit. Resolving only works while the complaint is open.</p>
                       </div>
-                      <label className="block text-[10px] font-semibold uppercase tracking-wide text-slate-500" htmlFor={`support-resolution-${order.id}`}>Buyer-facing resolution</label>
+                      <label className="block text-xs font-semibold uppercase tracking-wide text-slate-500" htmlFor={`support-resolution-${order.id}`}>Buyer-facing resolution</label>
                       <textarea id={`support-resolution-${order.id}`} value={supportResolution} onChange={(event) => setSupportResolution(event.target.value.slice(0, 500))} rows={3} required minLength={3} maxLength={500} placeholder="Explain the resolution or next step for the buyer…" className="w-full resize-y rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-xs leading-5 text-slate-200 outline-none placeholder:text-slate-600 focus:border-amber-400/50" />
                       <div className="flex flex-wrap gap-2">
                         <Button type="submit" variant="secondary" disabled={supportBusy || supportResolution.trim().length < 3} loading={supportBusy}>Save & resolve complaint</Button>
@@ -461,18 +460,18 @@ export const AdminCommercePanel: React.FC = () => {
                     <form onSubmit={(event) => void submitRefundReconciliation(event, order)} className="space-y-3 rounded-xl border border-amber-400/20 bg-amber-400/[0.04] p-3 sm:p-4">
                       <div>
                         <p className="text-xs font-bold text-amber-100">Record provider verification</p>
-                        <p className="mt-1 text-[11px] leading-5 text-slate-400">This does not send a refund or query the provider. Check the payment/refund record outside School-Connect, then record only its verified outcome. The reason and outcome are written to Platform Admin audit.</p>
+                        <p className="mt-1 text-xs leading-5 text-slate-400">This does not send a refund or query the provider. Check the payment/refund record outside School-Connect, then record only its verified outcome. The reason and outcome are written to Platform Admin audit.</p>
                       </div>
-                      <label className="block text-[10px] font-semibold uppercase tracking-wide text-slate-500" htmlFor={`refund-provider-outcome-${order.id}`}>Verified provider result</label>
+                      <label className="block text-xs font-semibold uppercase tracking-wide text-slate-500" htmlFor={`refund-provider-outcome-${order.id}`}>Verified provider result</label>
                       <select id={`refund-provider-outcome-${order.id}`} value={reconcileOutcome} onChange={(event) => setReconcileOutcome(event.target.value as 'refunded' | 'not_refunded')} className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-slate-200 outline-none focus:border-amber-400/50">
                         <option value="not_refunded">Provider record confirms no refund</option>
                         <option value="refunded">Provider record confirms refund</option>
                       </select>
-                      <label className="block text-[10px] font-semibold uppercase tracking-wide text-slate-500" htmlFor={`refund-provider-reference-${order.id}`}>Provider reference checked</label>
+                      <label className="block text-xs font-semibold uppercase tracking-wide text-slate-500" htmlFor={`refund-provider-reference-${order.id}`}>Provider reference checked</label>
                       <input id={`refund-provider-reference-${order.id}`} value={reconcileReference} onChange={(event) => setReconcileReference(event.target.value.slice(0, 120))} required minLength={3} maxLength={120} placeholder="Payment ID or refund reference shown by provider" className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-slate-200 outline-none placeholder:text-slate-600 focus:border-amber-400/50" />
-                      <label className="block text-[10px] font-semibold uppercase tracking-wide text-slate-500" htmlFor={`refund-reconcile-reason-${order.id}`}>Required reconciliation reason</label>
+                      <label className="block text-xs font-semibold uppercase tracking-wide text-slate-500" htmlFor={`refund-reconcile-reason-${order.id}`}>Required reconciliation reason</label>
                       <textarea id={`refund-reconcile-reason-${order.id}`} value={reconcileReason} onChange={(event) => setReconcileReason(event.target.value.slice(0, 500))} rows={2} required minLength={3} maxLength={500} placeholder="What provider record was checked and why is this correction needed?" className="w-full resize-y rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-xs leading-5 text-slate-200 outline-none placeholder:text-slate-600 focus:border-amber-400/50" />
-                      <label className="flex cursor-pointer items-start gap-2 rounded-lg border border-amber-400/15 bg-amber-400/[0.05] p-3 text-[11px] leading-5 text-amber-100">
+                      <label className="flex cursor-pointer items-start gap-2 rounded-lg border border-amber-400/15 bg-amber-400/[0.05] p-3 text-xs leading-5 text-amber-100">
                         <input type="checkbox" checked={reconcileProviderChecked} onChange={(event) => setReconcileProviderChecked(event.target.checked)} className="mt-1 accent-amber-400" />
                         <span>I checked the provider dashboard for this payment and confirm this outcome is accurate. This action records status only; it does not issue or retry a refund.</span>
                       </label>
@@ -493,16 +492,16 @@ export const AdminCommercePanel: React.FC = () => {
                     <form onSubmit={(event) => void submitRefund(event, order)} className="space-y-3 rounded-xl border border-rose-400/20 bg-rose-400/[0.04] p-3 sm:p-4">
                       <div>
                         <p className="text-xs font-bold text-rose-100">Confirm refund for {formatPaise(order.amountPaise)}</p>
-                        <p className="mt-1 text-[11px] leading-5 text-slate-400">{order.gateway.toLowerCase() === 'razorpay' && order.amountPaise > 0
+                        <p className="mt-1 text-xs leading-5 text-slate-400">{order.gateway.toLowerCase() === 'razorpay' && order.amountPaise > 0
                           ? 'A refund request is sent to Razorpay. The order is marked refunded only when the provider reports a processed refund for this payment and amount; pending or unclear results stay in Refund review.'
                           : order.amountPaise > 0
                             ? 'No gateway refund API is connected for this payment type. This records an already-completed external refund and removes access; it will not send money.'
                             : 'This order has no collected payment amount. The action removes access and records the reason.'}</p>
                       </div>
-                      <label className="block text-[10px] font-semibold uppercase tracking-wide text-slate-500" htmlFor={`refund-reason-${order.id}`}>Admin reason</label>
+                      <label className="block text-xs font-semibold uppercase tracking-wide text-slate-500" htmlFor={`refund-reason-${order.id}`}>Admin reason</label>
                       <textarea id={`refund-reason-${order.id}`} value={refundReason} onChange={(event) => setRefundReason(event.target.value.slice(0, 500))} rows={2} required minLength={3} maxLength={500} placeholder="Why is this order being refunded?" className="w-full resize-y rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-xs leading-5 text-slate-200 outline-none placeholder:text-slate-600 focus:border-rose-400/50" />
                       {order.amountPaise > 0 && order.gateway.toLowerCase() !== 'razorpay' && (
-                        <label className="flex cursor-pointer items-start gap-2 rounded-lg border border-amber-400/15 bg-amber-400/[0.05] p-3 text-[11px] leading-5 text-amber-100">
+                        <label className="flex cursor-pointer items-start gap-2 rounded-lg border border-amber-400/15 bg-amber-400/[0.05] p-3 text-xs leading-5 text-amber-100">
                           <input type="checkbox" checked={offlineRefundConfirmed} onChange={(event) => setOfflineRefundConfirmed(event.target.checked)} className="mt-1 accent-amber-400" />
                           <span>I confirm the customer’s money has already been returned outside School-Connect. This action only records it and revokes access.</span>
                         </label>
@@ -525,8 +524,8 @@ export const AdminCommercePanel: React.FC = () => {
 
       {tab === 'payouts' && (!error || payouts.length > 0) && (!loading || payouts.length > 0) && (
         <div className="space-y-3">
-          <div className="rounded-xl border border-amber-400/15 bg-amber-400/[0.05] px-4 py-3 text-[11px] leading-5 text-amber-100">This console does not initiate bank/UPI transfers. Use “Record external payout” only after the seller has already been paid; a reference and explicit confirmation are required, and the action is audited.</div>
-          {payouts.length > 0 && <p className="px-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-500">{payouts.length} payout records loaded{payoutHasMore ? ' · more available' : ''}{payoutTruncated ? ' · 5,000-row cap reached; older records may exist' : ''}</p>}
+          <div className="rounded-xl border border-amber-400/15 bg-amber-400/[0.05] px-4 py-3 text-xs leading-5 text-amber-100">This console does not initiate bank/UPI transfers. Use “Record external payout” only after the seller has already been paid; a reference and explicit confirmation are required, and the action is audited.</div>
+          {payouts.length > 0 && <p className="px-1 text-xs font-semibold uppercase tracking-[0.14em] text-slate-500">{payouts.length} payout records loaded{payoutHasMore ? ' · more available' : ''}{payoutTruncated ? ' · 5,000-row cap reached; older records may exist' : ''}</p>}
           {payouts.length === 0
             ? <EmptyState icon={WalletCards} title="No seller payout records returned" detail="This is an empty result from the protected payout table, not an estimate of amounts owed." />
             : payouts.map((payout) => (
@@ -538,11 +537,11 @@ export const AdminCommercePanel: React.FC = () => {
                   <form onSubmit={(event) => void submitPayoutSettlement(event, payout)} className="space-y-3 rounded-xl border border-amber-400/20 bg-amber-400/[0.04] p-3 sm:p-4">
                     <div>
                       <p className="text-xs font-bold text-amber-100">Confirm payout for {formatPaise(payout.amountPaise)}</p>
-                      <p className="mt-1 text-[11px] leading-5 text-slate-400">This records an already-completed transfer only. No bank or payment API is called.</p>
+                      <p className="mt-1 text-xs leading-5 text-slate-400">This records an already-completed transfer only. No bank or payment API is called.</p>
                     </div>
-                    <label className="block text-[10px] font-semibold uppercase tracking-wide text-slate-500" htmlFor={`payout-reference-${payout.id}`}>Bank / UPI / external transfer reference</label>
+                    <label className="block text-xs font-semibold uppercase tracking-wide text-slate-500" htmlFor={`payout-reference-${payout.id}`}>Bank / UPI / external transfer reference</label>
                     <input id={`payout-reference-${payout.id}`} value={settlementReference} onChange={(event) => setSettlementReference(event.target.value.slice(0, 120))} required minLength={3} maxLength={120} placeholder="For example, UTR or transfer receipt reference" className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-slate-200 outline-none placeholder:text-slate-600 focus:border-amber-400/50" />
-                    <label className="flex cursor-pointer items-start gap-2 rounded-lg border border-amber-400/15 bg-amber-400/[0.05] p-3 text-[11px] leading-5 text-amber-100">
+                    <label className="flex cursor-pointer items-start gap-2 rounded-lg border border-amber-400/15 bg-amber-400/[0.05] p-3 text-xs leading-5 text-amber-100">
                       <input type="checkbox" checked={settlementConfirmed} onChange={(event) => setSettlementConfirmed(event.target.checked)} className="mt-1 accent-amber-400" />
                       <span>I confirm the seller has already received this payout outside School-Connect. This action only records the status and reference.</span>
                     </label>
@@ -573,7 +572,7 @@ const EmptyState: React.FC<{ icon: React.FC<{ className?: string }>; title: stri
 
 const PayoutCard: React.FC<{ payout: PlatformCommercePayout }> = ({ payout }) => (
   <article className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-800 bg-slate-900/75 p-4">
-    <div className="min-w-0"><p className="font-mono text-xs font-semibold text-slate-100">{payout.id}</p><p className="mt-1 break-all font-mono text-[10px] text-slate-500">Seller {payout.sellerId || 'ID not recorded'}</p><p className="mt-1 text-[10px] text-slate-600">{dateLabel(payout.createdAt)}{payout.periodFrom && payout.periodTo ? ` · ${dateLabel(payout.periodFrom)} — ${dateLabel(payout.periodTo)}` : ''}</p>{payout.settledAt && <p className="mt-1 text-[10px] text-emerald-200">Recorded paid {dateLabel(payout.settledAt)}</p>}{payout.settlementReference && <p className="mt-1 break-all font-mono text-[10px] text-slate-400">Transfer reference: {payout.settlementReference}</p>}</div>
+    <div className="min-w-0"><p className="font-mono text-xs font-semibold text-slate-100">{payout.id}</p><p className="mt-1 break-all font-mono text-xs text-slate-500">Seller {payout.sellerId || 'ID not recorded'}</p><p className="mt-1 text-xs text-slate-600">{dateLabel(payout.createdAt)}{payout.periodFrom && payout.periodTo ? ` · ${dateLabel(payout.periodFrom)} — ${dateLabel(payout.periodTo)}` : ''}</p>{payout.settledAt && <p className="mt-1 text-xs text-emerald-200">Recorded paid {dateLabel(payout.settledAt)}</p>}{payout.settlementReference && <p className="mt-1 break-all font-mono text-xs text-slate-400">Transfer reference: {payout.settlementReference}</p>}</div>
     <div className="flex items-center gap-3"><StatusBadge status={payout.status} /><span className="text-sm font-bold tabular-nums text-slate-100">{formatPaise(payout.amountPaise)}</span></div>
   </article>
 );
@@ -589,9 +588,9 @@ const AuditCard: React.FC<{ row: PlatformCommerceAuditEntry }> = ({ row }) => {
   const entityLabel = row.action === 'settle_payout' ? 'payout' : 'order';
   return (
     <article className="rounded-2xl border border-slate-800 bg-slate-900/75 p-4 sm:p-5">
-      <div className="flex flex-wrap items-start justify-between gap-3"><div><p className="text-xs font-bold text-slate-100">{actionLabel} · {entityLabel} <span className="font-mono">{row.entityId}</span></p><p className="mt-1 text-[10px] text-slate-500">{row.actorEmail || row.actorId} · {dateLabel(row.createdAt)}</p></div><StatusBadge status={row.outcome} /></div>
+      <div className="flex flex-wrap items-start justify-between gap-3"><div><p className="text-xs font-bold text-slate-100">{actionLabel} · {entityLabel} <span className="font-mono">{row.entityId}</span></p><p className="mt-1 text-xs text-slate-500">{row.actorEmail || row.actorId} · {dateLabel(row.createdAt)}</p></div><StatusBadge status={row.outcome} /></div>
       <p className="mt-3 rounded-xl border border-slate-800 bg-slate-950/70 p-3 text-xs leading-5 text-slate-300">{row.reason}</p>
-      <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-[10px] text-slate-500"><span>Method: {row.paymentGateway}</span>{row.externalReference && <span className="break-all font-mono">External reference: {row.externalReference}</span>}</div>
+      <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-xs text-slate-500"><span>Method: {row.paymentGateway}</span>{row.externalReference && <span className="break-all font-mono">External reference: {row.externalReference}</span>}</div>
     </article>
   );
 };

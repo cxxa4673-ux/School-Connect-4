@@ -104,7 +104,7 @@ export const PlatformNotificationListener: React.FC = () => {
         <div className="flex items-start gap-3 p-4">
           <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-amber-300/15 bg-amber-300/10 text-amber-200"><BellRing className="h-4 w-4" /></span>
           <div className="min-w-0 flex-1">
-            <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-amber-300">School-Connect update</p>
+            <p className="text-xs font-bold uppercase tracking-[0.14em] text-amber-300">School-Connect update</p>
             <h2 className="mt-1 break-words text-sm font-bold text-slate-100">{current.title}</h2>
             <p className="mt-1 break-words text-xs leading-5 text-slate-300">{current.body}</p>
             {url && <a href={url} className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-cyan-300 hover:text-cyan-200">Open update<ChevronRight className="h-3.5 w-3.5" /></a>}

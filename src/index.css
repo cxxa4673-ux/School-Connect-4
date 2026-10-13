@@ -41,6 +41,27 @@
   --radius-2xl: 16px;
   --radius-3xl: 16px;
   --radius-full: 9999px;
+
+  /* Fluid type scale (320px to 1280px viewports) */
+  --text-xs: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+  --text-sm: clamp(0.875rem, 0.84rem + 0.16vw, 0.9375rem);
+  --text-base: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+  --text-lg: clamp(1.125rem, 1.06rem + 0.3vw, 1.25rem);
+  --text-xl: clamp(1.25rem, 1.15rem + 0.45vw, 1.5rem);
+  --text-2xl: clamp(1.5rem, 1.35rem + 0.75vw, 1.875rem);
+  --text-3xl: clamp(1.875rem, 1.65rem + 1.1vw, 2.375rem);
+
+  /* Semantic theme tokens */
+  --bg-canvas: #020617;
+  --bg-surface: #0f172a;
+  --bg-elevated: #172135;
+  --bg-muted: #1e293b;
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --border-subtle: rgb(148 163 184 / 0.08);
+  --border-default: rgb(148 163 184 / 0.22);
+  --accent-primary: #3b82f6;
 }
 
 /* App-level defaults. <html> always gets either .dark or .light. */
@@ -52,6 +73,16 @@
      the .light block below overrides them. */
   --color-slate-850: #172135;
   --color-slate-750: #293850;
+  --bg-canvas: #020617;
+  --bg-surface: #0f172a;
+  --bg-elevated: #172135;
+  --bg-muted: #1e293b;
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --border-subtle: rgb(148 163 184 / 0.08);
+  --border-default: rgb(148 163 184 / 0.22);
+  --accent-primary: #3b82f6;
 }
 html.light {
   color-scheme: light;
@@ -82,6 +113,16 @@ html.light {
   --color-slate-800: #e4ebf3; /* inset fills, inputs, hairline borders */
   --color-slate-750: #d2dce8; /* stronger hairline */
   --color-slate-700: #b4c3d5; /* visible borders, filled chips */
+  --bg-canvas: #dce4ee;
+  --bg-surface: #ffffff;
+  --bg-elevated: #f4f7fa;
+  --bg-muted: #e4ebf3;
+  --text-primary: #0f172a;
+  --text-secondary: #1e293b;
+  --text-muted: #47566b;
+  --border-subtle: rgb(71 85 105 / 0.07);
+  --border-default: rgb(71 85 105 / 0.22);
+  --accent-primary: #2563eb;
 
   /* Accent families: dark-mode "dark tint" boxes (bg-emerald-950/40 with
      text-emerald-300 — status/alert containers) become LIGHT tints:
@@ -118,6 +159,7 @@ html.light [class*="text-slate-100"] { color: var(--sc-text-strong); }
 html.light [class*="text-slate-200"] { color: var(--sc-text-strong); }
 html.light [class*="text-slate-300"] { color: var(--sc-text-body); }
 html.light [class*="text-slate-400"] { color: var(--sc-text-muted); }
+html.light [class*="text-slate-500"] { color: var(--sc-text-muted); }
 
 /* Light-mode shadows: softer, larger and slate-tinted — Tailwind's default
    black shadows look harsh on a light UI. Coloured shadows
@@ -692,10 +734,11 @@ html, body {
   touch-action: manipulation;
 }
 
-/* Prevent horizontal overflow/scroll on mobile (wide tables, boards, etc.).
-   Content that genuinely needs to scroll horizontally gets a `<div className="overflow-x-auto">`. */
-html, body, #root {
-  overflow-x: hidden;
+/* Prevent horizontal overflow/scroll on mobile without turning html/body into
+   scroll containers (which breaks `position: sticky` in descendants).
+   Content that genuinely needs to scroll horizontally gets `<div className="overflow-x-auto">`. */
+#root {
+  overflow-x: clip;
   max-width: 100%;
 }
 
@@ -815,3 +858,11 @@ html.light {
     animation: scaleUp 0.16s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   }
 }
+
+/* Coarse-pointer touch target floor (44x44px minimum on touch devices). */
+@media (pointer: coarse) {
+  button:not(.min-h-0):not([data-structural]):not([data-surface]) {
+    min-height: 2.75rem;
+  }
+}
+

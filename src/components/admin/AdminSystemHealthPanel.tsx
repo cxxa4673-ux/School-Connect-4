@@ -23,6 +23,7 @@ import {
   type PlatformAdminDiagnostics,
 } from '../../services/platformAdminDiagnosticsService';
 import { Button } from '../ui/Button';
+import { MESSAGES } from '../../lib/messages';
 
 interface ProviderStatus {
   name: string;
@@ -156,7 +157,7 @@ export const AdminSystemHealthPanel: React.FC = () => {
           <div>
             <h2 className="text-base font-bold text-slate-100">System health</h2>
             <p className="mt-1 max-w-2xl text-xs leading-5 text-slate-400">
-              Read-only status from the application health endpoint. Is view me secret keys kabhi return ya display nahi hote.
+              {MESSAGES.admin.systemHealth.subtitle}
             </p>
           </div>
         </div>
@@ -168,7 +169,7 @@ export const AdminSystemHealthPanel: React.FC = () => {
       {error && (
         <div className="flex items-start gap-3 rounded-xl border border-amber-400/20 bg-amber-400/5 p-4 text-sm text-amber-200" role="alert">
           <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
-          <div><b>Health data load nahi hui.</b><p className="mt-1 text-xs text-amber-100/80">{error}</p></div>
+          <div><b>{MESSAGES.admin.systemHealth.loadFailed}</b><p className="mt-1 text-xs text-amber-100/80">{error}</p></div>
         </div>
       )}
 
@@ -225,18 +226,18 @@ export const AdminSystemHealthPanel: React.FC = () => {
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-2">
                         <p className="text-sm font-semibold capitalize text-slate-200">{provider.name}</p>
-                        <span className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${provider.configured ? 'bg-emerald-400/10 text-emerald-300' : 'bg-slate-800 text-slate-400'}`}>
+                        <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${provider.configured ? 'bg-emerald-400/10 text-emerald-300' : 'bg-slate-800 text-slate-400'}`}>
                           {provider.configured ? 'Configured' : 'Not configured'}
                         </span>
                       </div>
-                      {provider.model && <p className="mt-1 truncate text-[11px] text-slate-500">Model: {provider.model}</p>}
+                      {provider.model && <p className="mt-1 truncate text-xs text-slate-500">Model: {provider.model}</p>}
                     </div>
-                    <span className="text-[10px] text-slate-500">{provider.vision ? 'Vision' : 'Text'}</span>
+                    <span className="text-xs text-slate-500">{provider.vision ? 'Vision' : 'Text'}</span>
                   </div>
                 ))}
               </div>
             ) : (
-              <p className="mt-4 rounded-xl border border-dashed border-slate-700 p-4 text-sm text-slate-400">Provider detail server response me nahi mila.</p>
+              <p className="mt-4 rounded-xl border border-dashed border-slate-700 p-4 text-sm text-slate-400">{MESSAGES.admin.systemHealth.providerDetailMissing}</p>
             )}
             {data.ai?.lastSuccessAt && (
               <p className="mt-3 text-xs text-slate-500">Last successful AI response: {formatTime(data.ai.lastSuccessAt)}</p>
@@ -246,7 +247,7 @@ export const AdminSystemHealthPanel: React.FC = () => {
           <section className="grid gap-3 lg:grid-cols-2">
             <div className="rounded-2xl border border-slate-800 bg-slate-900/70 p-4">
               <h3 className="text-sm font-semibold text-slate-200">Job queue counters</h3>
-              <p className="mt-1 text-xs text-slate-500">Ye current server process ke counters hain, long-term analytics nahi.</p>
+              <p className="mt-1 text-xs text-slate-500">{MESSAGES.admin.systemHealth.queueNote}</p>
               <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
                 <QueueMetric label="Enqueued" value={queue?.enqueued} />
                 <QueueMetric label="Completed" value={queue?.completed} />
@@ -263,7 +264,7 @@ export const AdminSystemHealthPanel: React.FC = () => {
           </section>
         </>
       ) : !loading && !error ? (
-        <div className="rounded-2xl border border-slate-800 bg-slate-900 p-6 text-center text-sm text-slate-400">System status available nahi hai.</div>
+        <div className="rounded-2xl border border-slate-800 bg-slate-900 p-6 text-center text-sm text-slate-400">{MESSAGES.admin.systemHealth.unavailable}</div>
       ) : null}
 
       {diagnosticError && <p role="status" className="rounded-xl border border-amber-400/20 bg-amber-400/[0.05] px-4 py-3 text-xs leading-5 text-amber-100">Protected integration checks unavailable: {diagnosticError}</p>}
@@ -274,12 +275,12 @@ export const AdminSystemHealthPanel: React.FC = () => {
               <p className="text-xs font-semibold uppercase tracking-wide text-blue-200">Protected integrations</p>
               <h3 className="mt-1 text-base font-bold text-slate-100">Backend diagnostics</h3>
             </div>
-            <p className="text-[10px] text-slate-500">Checked {formatTime(diagnostics.checkedAt)}</p>
+            <p className="text-xs text-slate-500">Checked {formatTime(diagnostics.checkedAt)}</p>
           </div>
           <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
             {diagnosticCards.map((card) => <DiagnosticCard key={card.id} id={card.id} label={card.label} icon={card.icon} check={card.check} />)}
           </div>
-          <p className="border-t border-slate-800 pt-3 text-[10px] leading-5 text-slate-500">Database and storage checks are protected metadata probes. Supabase/Firebase, payment gateways and email show configuration presence only—no user sign-in, real charge, message delivery, object listing or bank transfer is tested.</p>
+          <p className="border-t border-slate-800 pt-3 text-xs leading-5 text-slate-500">Database and storage checks are protected metadata probes. Supabase/Firebase, payment gateways and email show configuration presence only—no user sign-in, real charge, message delivery, object listing or bank transfer is tested.</p>
         </section>
       )}
     </div>
@@ -310,7 +311,7 @@ const DiagnosticCard: React.FC<{
         <StatusDot status={status.state} />
       </div>
       <p className="mt-3 text-sm font-semibold text-slate-100">{status.label}</p>
-      <p className="mt-1 text-[10px] leading-4 text-slate-500" title={detail}>{detail}</p>
+      <p className="mt-1 text-xs leading-4 text-slate-500" title={detail}>{detail}</p>
     </div>
   );
 };
@@ -334,7 +335,7 @@ const StatusCard: React.FC<{
 
 const QueueMetric: React.FC<{ label: string; value?: number }> = ({ label, value }) => (
   <div className="rounded-xl border border-slate-800 bg-slate-950/60 p-3">
-    <p className="text-[10px] font-semibold uppercase tracking-wide text-slate-500">{label}</p>
+    <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">{label}</p>
     <p className="mt-1 text-lg font-bold tabular-nums text-slate-200">{typeof value === 'number' ? value : '—'}</p>
   </div>
 );

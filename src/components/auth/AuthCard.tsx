@@ -1,7 +1,7 @@
 import { canSelectExam } from '../../lib/trackRules';
 import { ExamTrackPicker } from './ExamTrackPicker';
 import { DEFAULT_CLASS_CATALOG, mergeCatalogWithDefaults } from '../../lib/examCatalog';
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   Building2,
   CheckCircle2,
@@ -39,6 +39,16 @@ import { DevOnly } from './DevOnly';
 import { DeploymentNotice } from './DeploymentNotice';
 import { GoogleLoginDoctor } from './GoogleLoginDoctor';
 import { PhoneOtpForm } from './PhoneOtpForm';
+import {
+  AUTH_DESIGNATIONS,
+  AUTH_INSTITUTION_TYPES,
+  AUTH_ROLES,
+  AUTH_TEACHER_SUBJECTS,
+  AuthIdentifierKind,
+  detectIdentifierKind,
+  isCredentialMismatchError,
+  isOAuthRedirectMismatchError,
+} from './sharedAuthHelpers';
 // Shared button vocabulary: five colour variants, one geometry (issue 3).
 import { Button } from '../ui/Button';
 import { Chip, ChipChoice } from '../ui/Chip';
@@ -60,36 +70,44 @@ import { Chip, ChipChoice } from '../ui/Chip';
 
 type Mode = 'signin' | 'signup';
 type View = 'form' | 'forgot' | 'confirm' | 'login-otp';
-type Kind = 'email' | 'phone' | null;
+type Kind = AuthIdentifierKind;
 
-const ROLES: { value: UserRole; label: string }[] = [
-  { value: 'student', label: 'Student' },
-  { value: 'parent', label: 'Parent' },
-  { value: 'teacher', label: 'Teacher' },
-];
+/** Heading + one supporting line for each step of the card, by view and mode. */
+const CARD_TITLE: Record<View, Record<Mode, { title: string; sub: string }>> = {
+  form: {
+    signup: { title: 'Create your free account', sub: 'Takes under a minute. No institute needed.' },
+    signin: { title: 'Welcome back', sub: 'Sign in to pick up your revision where you left it.' },
+  },
+  forgot: {
+    signup: { title: 'Reset your password', sub: 'We will email you a 6-digit code.' },
+    signin: { title: 'Reset your password', sub: 'We will email you a 6-digit code.' },
+  },
+  confirm: {
+    signup: { title: 'Confirm your email', sub: 'Enter the 6-digit code we sent you.' },
+    signin: { title: 'Confirm your email', sub: 'Enter the 6-digit code we sent you.' },
+  },
+  'login-otp': {
+    signup: { title: 'Check your email', sub: 'Enter the 6-digit sign-in code.' },
+    signin: { title: 'Check your email', sub: 'Enter the 6-digit sign-in code.' },
+  },
+};
 
-// Same choices as the onboarding page, so both doors offer identical options.
-// The live lists come from the app context (admins can extend them); these are
-// the fallbacks when the context lists are empty.
-const TEACHER_SUBJECTS: SubjectName[] = ['Physics', 'Chemistry', 'Mathematics', 'Biology'];
-const INSTITUTION_TYPES: Institution['type'][] = ['School', 'Coaching Institute', 'Tuition Center'];
-const DESIGNATIONS = ['Principal', 'Director', 'Coordinator', 'Administrator', 'Owner'];
+const ROLES = AUTH_ROLES;
+const TEACHER_SUBJECTS = AUTH_TEACHER_SUBJECTS;
+const INSTITUTION_TYPES = AUTH_INSTITUTION_TYPES;
+const DESIGNATIONS = AUTH_DESIGNATIONS;
+const detectKind = detectIdentifierKind;
 
-/** What is the user typing — an email, a mobile number, or not enough yet? */
-function detectKind(raw: string): Kind {
-  const t = raw.trim();
-  if (!t) return null;
-  if (t.includes('@')) return 'email';
-  const digits = t.replace(/[^\d+]/g, '');
-  if (/^\+?\d{10,15}$/.test(digits)) return 'phone';
-  return null;
-}
-
+// Fields are 48px tall with 16px text on purpose: iOS Safari zooms the whole
+// page when a focused field's font is smaller than 16px, which is how a phone
+// visitor ended up pinch-zooming out of the sign-in card after every tap.
 const inputCls =
-  'w-full bg-slate-800/80 border border-slate-700 rounded-xl pl-10 pr-10 py-2.5 text-sm text-slate-100 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500/40 focus:border-blue-500/60 transition';
-const labelCls = 'block text-xs font-semibold text-slate-400 mb-1';
+  'w-full min-h-12 bg-slate-800/80 border border-slate-700 rounded-xl pl-10 pr-10 py-3 text-base text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/40 focus:border-blue-500/60 transition';
+const labelCls = 'block text-sm font-semibold text-slate-300 mb-1.5';
 const selectCls =
-  'w-full bg-slate-800/80 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500/40';
+  'w-full min-h-12 bg-slate-800/80 border border-slate-700 rounded-xl px-3 py-3 text-base text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500/40';
+/** Helper copy under a field. slate-400 (not 500) so it clears AA contrast on the card. */
+const hintCls = 'text-xs leading-relaxed text-slate-400 mt-1.5';
 
 export const AuthCard: React.FC = () => {
   const { loginAccount, registerAccount, loginWithGoogle, applyAuthResult, classes } = useApp();
@@ -98,7 +116,15 @@ export const AuthCard: React.FC = () => {
   // then any extra labels the admin configured (Dropper Batch, …).
   const classOptions: string[] = mergeCatalogWithDefaults(classes, DEFAULT_CLASS_CATALOG);
 
-  const [mode, setMode] = useState<Mode>('signup');
+  const [mode, setMode] = useState<Mode>(() => {
+    if (typeof window === 'undefined') return 'signup';
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('signup') === '1') return 'signup';
+    const requestedMode = (params.get('mode') || '').toLowerCase();
+    if (requestedMode === 'signin' || requestedMode === 'login') return 'signin';
+    if (requestedMode === 'signup') return 'signup';
+    return 'signup';
+  });
   const [view, setView] = useState<View>('form');
   const [entryType, setEntryType] = useState<'independent' | 'institution'>('independent');
   const [role, setRole] = useState<UserRole>('student');
@@ -119,6 +145,14 @@ export const AuthCard: React.FC = () => {
   // The single auto-detecting identifier field.
   const [identifier, setIdentifier] = useState('');
   const kind: Kind = detectKind(identifier);
+
+  // The identifier field is rendered by two different branches (email form vs.
+  // SMS form). Typing the 10th digit of a mobile number flips `kind`, React
+  // mounts the other branch's input, and the one the visitor was typing in is
+  // gone — on a phone that dismisses the keyboard mid-number. Hand focus (and
+  // the caret) to the new input whenever the branch changes under their hands.
+  const identifierRef = useRef<HTMLInputElement>(null);
+  const wasPhoneRef = useRef(kind === 'phone');
 
   const [password, setPassword] = useState('');
   const [confirm, setConfirm] = useState('');
@@ -153,31 +187,41 @@ export const AuthCard: React.FC = () => {
   useEffect(() => {
     if (typeof window === 'undefined') return;
     const params = new URLSearchParams(window.location.search);
-    if (params.get('signup') !== '1') return;
-    const pName = params.get('name');
-    const pEmail = params.get('email');
-    const pRole = params.get('role');
-    const pExam = params.get('exam');
-    const pInst = params.get('institution');
-    if (pName) setName(pName.slice(0, 120));
-    if (pEmail) setIdentifier(pEmail.slice(0, 254));
-    if (pRole === 'student' || pRole === 'parent' || pRole === 'teacher') setRole(pRole);
-    // Institution from landing — maps to entryType=institution + institutionName
-    if (pRole === 'institution') {
-      setEntryType('institution');
-      if (pInst) setInstitutionName(pInst.slice(0, 120));
+    const hasSignup = params.get('signup') === '1';
+    const requestedMode = (params.get('mode') || '').toLowerCase();
+    if (!hasSignup && !requestedMode) return;
+
+    if (hasSignup) {
+      const pName = params.get('name');
+      const pEmail = params.get('email');
+      const pRole = params.get('role');
+      const pExam = params.get('exam');
+      const pInst = params.get('institution');
+      if (pName) setName(pName.slice(0, 120));
+      if (pEmail) setIdentifier(pEmail.slice(0, 254));
+      if (pRole === 'student' || pRole === 'parent' || pRole === 'teacher') setRole(pRole);
+      // Institution from landing — maps to entryType=institution + institutionName
+      if (pRole === 'institution') {
+        setEntryType('institution');
+        if (pInst) setInstitutionName(pInst.slice(0, 120));
+      }
+      if (pExam === 'JEE Main' || pExam === 'JEE Advanced' || pExam === 'NEET UG' || pExam === 'CBSE Class 12') {
+        setTargetExam(pExam);
+      }
+      if (pInst && pRole !== 'institution') {
+        // also catch institution name even if role param is something else (defensive)
+        setInstitutionName(pInst.slice(0, 120));
+      }
+      setMode('signup'); // the visitor asked to CREATE an account
+    } else if (requestedMode === 'signin' || requestedMode === 'login') {
+      setMode('signin');
+    } else if (requestedMode === 'signup') {
+      setMode('signup');
     }
-    if (pExam === 'JEE Main' || pExam === 'JEE Advanced' || pExam === 'NEET UG' || pExam === 'CBSE Class 12') {
-      setTargetExam(pExam);
-    }
-    if (pInst && pRole !== 'institution') {
-      // also catch institution name even if role param is something else (defensive)
-      setInstitutionName(pInst.slice(0, 120));
-    }
-    setMode('signup'); // the visitor asked to CREATE an account
+
     try {
       const url = new URL(window.location.href);
-      for (const k of ['signup', 'name', 'email', 'role', 'exam', 'institution']) url.searchParams.delete(k);
+      for (const k of ['signup', 'mode', 'name', 'email', 'role', 'exam', 'institution']) url.searchParams.delete(k);
       window.history.replaceState(window.history.state, '', url.pathname + url.search + url.hash);
     } catch {
       /* URL rewriting is cosmetic — the prefill already landed */
@@ -194,6 +238,21 @@ export const AuthCard: React.FC = () => {
     }, 1000);
     return () => window.clearTimeout(timer);
   }, [view, loginOtpCooldown]);
+
+  useEffect(() => {
+    const isPhone = kind === 'phone';
+    if (wasPhoneRef.current === isPhone) return;
+    wasPhoneRef.current = isPhone;
+    if (view !== 'form') return;
+    const el = identifierRef.current;
+    if (!el) return;
+    el.focus();
+    try {
+      el.setSelectionRange(el.value.length, el.value.length);
+    } catch {
+      /* some input types do not support selection ranges */
+    }
+  }, [kind, view]);
 
   const strength = validatePassword(password);
   const effectiveRole: UserRole = entryType === 'institution' ? 'institution_admin' : role;
@@ -312,19 +371,8 @@ export const AuthCard: React.FC = () => {
     try { await navigator.clipboard.writeText(text); setCopied(text); setTimeout(()=>setCopied(''), 2000);} catch {}
   };
 
-  const isRedirectMismatch = /redirect_uri_mismatch/i.test(error) || /redirect_uri/i.test(error) && /mismatch|blocked|invalid request/i.test(error);
-  /**
-   * "Gmail se login nahi ho raha" ka sabse common sach: the account is fine, but
-   * it was CREATED with Google and therefore has no password at all. Supabase
-   * answers that attempt with a flat "Invalid login credentials", which reads
-   * like a typo — so the visitor keeps retyping a password that never existed
-   * (or concludes the site is broken). The two ways forward belong right here,
-   * under the error: use the Google button, or set a password via reset.
-   */
-  const looksLikeCredentialMismatch =
-    /invalid login credentials|invalid credentials|incorrect email or password|incorrect password/i.test(
-      error
-    );
+  const isRedirectMismatch = isOAuthRedirectMismatchError(error);
+  const looksLikeCredentialMismatch = isCredentialMismatchError(error);
   const supabaseCallback = getExpectedSupabaseCallbackUrl(getSupabaseUrl() || undefined);
   // Every redirect URI this build can need, and every JavaScript origin that
   // belongs to it — derived from config, never a hardcoded deployment domain.
@@ -512,8 +560,16 @@ export const AuthCard: React.FC = () => {
           verdict; a transient network failure never triggers it. */}
       <DeploymentNotice />
 
+      {/* What this step is, in one line. A styled paragraph rather than a heading:
+          the page's outline (one H1, H2 per section) is pinned for SEO, and this
+          card is embedded in pages that already own those levels. */}
+      <div>
+        <p className="text-xl font-bold tracking-tight text-slate-50">{CARD_TITLE[view][mode].title}</p>
+        <p className="mt-1 text-sm text-slate-400">{CARD_TITLE[view][mode].sub}</p>
+      </div>
+
       {/* Social row — Google (real OAuth provider). */}
-      <Button variant="secondary" fullWidth onClick={handleGoogle} disabled={busy !== ''}>
+      <Button variant="secondary" fullWidth className="min-h-12!" onClick={handleGoogle} disabled={busy !== ''}>
         {busy === 'google' ? (
           <Loader2 className="w-4 h-4 animate-spin" />
         ) : (
@@ -557,7 +613,7 @@ export const AuthCard: React.FC = () => {
 
       {/* One message strip at a time. */}
       {error && !isRedirectMismatch && (
-        <div role="alert" aria-live="assertive" className="p-3 bg-rose-500/10 border border-rose-500/40 text-rose-300 rounded-lg text-xs flex items-start gap-2">
+        <div role="alert" aria-live="assertive" className="p-3 bg-rose-500/10 border border-rose-500/40 text-rose-300 rounded-xl text-sm flex items-start gap-2">
           <ShieldAlert className="w-4 h-4 shrink-0 mt-px text-rose-400" />
           <span className="whitespace-pre-wrap break-words">{displayError(error)}</span>
         </div>
@@ -566,7 +622,7 @@ export const AuthCard: React.FC = () => {
           retry loop and a successful sign-in for every Google-created account
           that tries a password first (the "Gmail se login nahi ho raha" report). */}
       {error && !isRedirectMismatch && looksLikeCredentialMismatch && (
-        <p className="text-xs leading-relaxed text-slate-400">
+        <p className="text-sm leading-relaxed text-slate-400">
           Created this account with Google? Then it has no password yet — tap{' '}
           <b className="text-slate-200">Continue with Google</b> above, or use{' '}
           <b className="text-slate-200">Forgot password?</b> to set one and sign in here.
@@ -623,7 +679,7 @@ export const AuthCard: React.FC = () => {
         </div>
       )}
       {!error && notice && (
-        <div role="status" aria-live="polite" className="p-3 bg-emerald-500/10 border border-emerald-500/40 text-emerald-300 rounded-lg text-xs flex items-start gap-2">
+        <div role="status" aria-live="polite" className="p-3 bg-emerald-500/10 border border-emerald-500/40 text-emerald-300 rounded-xl text-sm flex items-start gap-2">
           <CheckCircle2 className="w-4 h-4 shrink-0 mt-px text-emerald-300" />
           <span>{notice}</span>
         </div>
@@ -634,10 +690,10 @@ export const AuthCard: React.FC = () => {
         <>
           {/* Create Account / Sign In (phone: OTP decides, mode kept for copy) */}
           <div className="grid grid-cols-2 gap-2" role="tablist" aria-label="Sign in or create account">
-            <ChipChoice selected={mode === 'signup'} className="flex-1 justify-center" role="tab" aria-selected={mode === 'signup'} onClick={() => switchMode('signup')}>
+            <ChipChoice selected={mode === 'signup'} className="flex-1 justify-center min-h-11!" role="tab" aria-selected={mode === 'signup'} onClick={() => switchMode('signup')}>
               Create Account
             </ChipChoice>
-            <ChipChoice selected={mode === 'signin'} className="flex-1 justify-center" role="tab" aria-selected={mode === 'signin'} onClick={() => switchMode('signin')}>
+            <ChipChoice selected={mode === 'signin'} className="flex-1 justify-center min-h-11!" role="tab" aria-selected={mode === 'signin'} onClick={() => switchMode('signin')}>
               Sign In
             </ChipChoice>
           </div>
@@ -647,11 +703,17 @@ export const AuthCard: React.FC = () => {
             <div className="relative">
               <Smartphone className="w-4 h-4 text-cyan-400 absolute left-3 top-1/2 -translate-y-1/2" />
               <input
+                ref={identifierRef}
                 aria-label="Email or mobile number"
+                name="username"
                 type="text"
                 required
                 inputMode="tel"
                 autoComplete="tel"
+                enterKeyHint="next"
+                autoCapitalize="none"
+                autoCorrect="off"
+                spellCheck={false}
                 placeholder="Email or mobile number"
                 value={identifier}
                 onChange={(e) => {
@@ -661,7 +723,7 @@ export const AuthCard: React.FC = () => {
                 className={inputCls}
               />
             </div>
-            <p className="text-xs text-slate-500 mt-1">
+            <p className={hintCls}>
               {mode === 'signup'
                 ? 'Mobile number detected — verify the SMS code and your student account is created.'
                 : 'Mobile number detected — sign in with a one-time SMS code.'}
@@ -676,10 +738,10 @@ export const AuthCard: React.FC = () => {
         <form onSubmit={mode === 'signup' ? handleSignup : handleLogin} className="space-y-4">
           {/* Create Account / Sign In */}
           <div className="grid grid-cols-2 gap-2" role="tablist" aria-label="Sign in or create account">
-            <ChipChoice selected={mode === 'signup'} className="flex-1 justify-center" role="tab" aria-selected={mode === 'signup'} onClick={() => switchMode('signup')}>
+            <ChipChoice selected={mode === 'signup'} className="flex-1 justify-center min-h-11!" role="tab" aria-selected={mode === 'signup'} onClick={() => switchMode('signup')}>
               Create Account
             </ChipChoice>
-            <ChipChoice selected={mode === 'signin'} className="flex-1 justify-center" role="tab" aria-selected={mode === 'signin'} onClick={() => switchMode('signin')}>
+            <ChipChoice selected={mode === 'signin'} className="flex-1 justify-center min-h-11!" role="tab" aria-selected={mode === 'signin'} onClick={() => switchMode('signin')}>
               Sign In
             </ChipChoice>
           </div>
@@ -687,12 +749,13 @@ export const AuthCard: React.FC = () => {
           {mode === 'signup' && (
             <>
               {/* Independent / Institution */}
-              <div className="grid grid-cols-2 gap-2">
-                <Chip selected={entryType === 'independent'} className="flex-col w-full gap-1" onClick={() => setEntryType('independent')}>
+              <span className={labelCls} id="ac-entry-label">Joining as</span>
+              <div className="grid grid-cols-2 gap-2 -mt-2" role="group" aria-labelledby="ac-entry-label">
+                <Chip selected={entryType === 'independent'} className="flex-col w-full gap-1 min-h-14!" onClick={() => setEntryType('independent')}>
                   <Users className={`w-4 h-4 ${entryType === 'independent' ? 'text-blue-400' : 'text-slate-500'}`} />
                   Independent
                 </Chip>
-                <Chip selected={entryType === 'institution'} className="flex-col w-full gap-1" onClick={() => setEntryType('institution')}>
+                <Chip selected={entryType === 'institution'} className="flex-col w-full gap-1 min-h-14!" onClick={() => setEntryType('institution')}>
                   <Building2 className="w-4 h-4 text-amber-300" />
                   Institution
                 </Chip>
@@ -704,7 +767,7 @@ export const AuthCard: React.FC = () => {
                   <span className={labelCls}>Your Role</span>
                   <div className="grid grid-cols-1 min-[360px]:grid-cols-3 gap-2" role="radiogroup" aria-label="Your role">
                     {ROLES.map((r) => (
-                      <ChipChoice selected={role === r.value} className="w-full" key={r.value} role="radio" aria-checked={role === r.value} onClick={() => setRole(r.value)}>
+                      <ChipChoice selected={role === r.value} className="w-full min-h-11!" key={r.value} role="radio" aria-checked={role === r.value} onClick={() => setRole(r.value)}>
                         {r.label}
                       </ChipChoice>
                     ))}
@@ -731,6 +794,7 @@ export const AuthCard: React.FC = () => {
               <div>
                 <input
                   aria-label="Full Name"
+                  name="name"
                   type="text"
                   required
                   maxLength={80}
@@ -829,7 +893,7 @@ export const AuthCard: React.FC = () => {
                     onChange={(e) => setParentChildId(e.target.value)}
                     className={`${inputCls} pl-3 uppercase placeholder:normal-case`}
                   />
-                  <p className="text-xs text-slate-500 mt-1">
+                  <p className={hintCls}>
                     Saved for now — the link request goes out from your dashboard, and your child appears once they accept.
                   </p>
                 </div>
@@ -903,11 +967,17 @@ export const AuthCard: React.FC = () => {
             <div className="relative">
               <Mail className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
               <input
+                ref={identifierRef}
                 aria-label="Email or mobile number"
+                name="username"
                 type="text"
                 required
                 inputMode="email"
                 autoComplete="username"
+                enterKeyHint="next"
+                autoCapitalize="none"
+                autoCorrect="off"
+                spellCheck={false}
                 placeholder="Email or mobile number"
                 value={identifier}
                 onChange={(e) => {
@@ -917,7 +987,7 @@ export const AuthCard: React.FC = () => {
                 className={inputCls}
               />
             </div>
-            <p className="text-xs text-slate-500 mt-1">
+            <p className={hintCls}>
               {kind === 'email'
                 ? 'Email detected — continue with your password.'
                 : 'Type your email for password sign-in, or a mobile number for an SMS code.'}
@@ -930,6 +1000,7 @@ export const AuthCard: React.FC = () => {
               <Lock className="pointer-events-none w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 aria-label={mode === 'signup' ? 'Password (min 8 chars, letter + number)' : 'Password'}
+                name="password"
                 type={showPassword ? 'text' : 'password'}
                 required
                 minLength={8}
@@ -943,7 +1014,7 @@ export const AuthCard: React.FC = () => {
               variant="ghost"
               type="button"
               data-glyph-cell="password-toggle"
-              className="absolute right-1.5 top-1/2 -translate-y-1/2 grid h-7 w-7 place-items-center rounded-lg text-slate-400 hover:bg-slate-700 hover:text-slate-200 transition"
+              className="absolute right-1 top-1/2 -translate-y-1/2 grid h-10 w-10 place-items-center rounded-lg text-slate-400 hover:bg-slate-700 hover:text-slate-200 transition"
               onClick={() => setShowPassword((v) => !v)}
               aria-label={showPassword ? 'Hide password' : 'Show password'}
             >
@@ -951,7 +1022,7 @@ export const AuthCard: React.FC = () => {
             </Button>
             </div>
             {mode === 'signup' && (
-              <p className={`text-xs mt-1 ${password && !strength.valid ? 'text-amber-300' : 'text-slate-500'}`}>
+              <p className={`text-xs leading-relaxed mt-1.5 ${password && !strength.valid ? 'text-amber-300' : 'text-slate-400'}`}>
                 {password
                   ? (strength.valid ? 'Strong enough.' : strength.message)
                   // QA-STU-02: the label said 8 while this hint promised 6 — the
@@ -991,7 +1062,7 @@ export const AuthCard: React.FC = () => {
             </div>
           )}
 
-          <Button variant="primary" fullWidth type="submit" disabled={busy !== ''}>
+          <Button variant="primary" fullWidth type="submit" className="min-h-12!" disabled={busy !== ''}>
             {busy === 'form' ? <Loader2 className="w-4 h-4 animate-spin" /> : <User className="w-4 h-4" />}
             {mode === 'signup' ? 'Create Account' : 'Sign In'}
           </Button>
@@ -1042,7 +1113,7 @@ export const AuthCard: React.FC = () => {
                 Change
               </Button>
             </div>
-            <p className="text-xs text-slate-500 leading-relaxed">
+            <p className="text-xs text-slate-400 leading-relaxed">
               Not in your inbox within a minute? Check the <strong>Spam / Junk</strong> folder.
             </p>
             <div>
@@ -1134,7 +1205,7 @@ export const AuthCard: React.FC = () => {
             </div>
           </div>
 
-          <p className="text-xs text-slate-500 leading-relaxed">
+          <p className="text-xs text-slate-400 leading-relaxed">
             Not there within 2–3 minutes? Check the <strong>Spam / Junk</strong> folder, then tap
             “Send the code again”. A Gmail address you signed up with Google can also use
             “Continue with Google” — no code needed.

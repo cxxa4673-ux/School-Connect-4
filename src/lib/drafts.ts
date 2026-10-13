@@ -15,6 +15,7 @@
  * - Cross-tab sync (via BroadcastChannel)
  */
 
+import { logger } from './logger';
 import { storage, STORES } from './storage';
 
 export interface Draft {
@@ -48,7 +49,7 @@ class DraftManager {
       this.broadcastChannel.onmessage = (event) => {
         if (event.data?.type === 'draft-updated') {
           // Another tab updated a draft - could notify UI
-          console.info('[drafts] Draft updated in another tab:', event.data.draftId);
+          logger.info('[drafts] Draft updated in another tab:', event.data.draftId);
         }
       };
     }
@@ -91,7 +92,7 @@ class DraftManager {
     }, AUTO_SAVE_INTERVAL);
 
     this.autoSaveTimers.set(draftId, timer);
-    console.info(`[drafts] Auto-save started for ${draftId}`);
+    logger.info(`[drafts] Auto-save started for ${draftId}`);
   }
 
   /**
@@ -102,7 +103,7 @@ class DraftManager {
     if (timer) {
       clearInterval(timer);
       this.autoSaveTimers.delete(draftId);
-      console.info(`[drafts] Auto-save stopped for ${draftId}`);
+      logger.info(`[drafts] Auto-save stopped for ${draftId}`);
     }
   }
 
@@ -143,11 +144,11 @@ class DraftManager {
           });
         }
 
-        console.info(`[drafts] Saved draft: ${draft.id}`);
+        logger.info(`[drafts] Saved draft: ${draft.id}`);
       }
       return success;
     } catch (error) {
-      console.error(`[drafts] Failed to save draft ${draft.id}:`, error);
+      logger.error(`[drafts] Failed to save draft ${draft.id}:`, error);
       return false;
     }
   }
@@ -162,14 +163,14 @@ class DraftManager {
 
       // Check if expired
       if (Date.now() - draft.updatedAt > DRAFT_EXPIRY) {
-        console.info(`[drafts] Draft expired: ${draftId}`);
+        logger.info(`[drafts] Draft expired: ${draftId}`);
         await this.delete(draftId);
         return null;
       }
 
       return draft;
     } catch (error) {
-      console.error(`[drafts] Failed to load draft ${draftId}:`, error);
+      logger.error(`[drafts] Failed to load draft ${draftId}:`, error);
       return null;
     }
   }
@@ -183,11 +184,11 @@ class DraftManager {
       if (success) {
         this.stopAutoSave(draftId);
         this.pendingChanges.delete(draftId);
-        console.info(`[drafts] Deleted draft: ${draftId}`);
+        logger.info(`[drafts] Deleted draft: ${draftId}`);
       }
       return success;
     } catch (error) {
-      console.error(`[drafts] Failed to delete draft ${draftId}:`, error);
+      logger.error(`[drafts] Failed to delete draft ${draftId}:`, error);
       return false;
     }
   }
@@ -223,7 +224,7 @@ class DraftManager {
     const drafts = Array.from(this.pendingChanges.values());
     if (drafts.length === 0) return;
 
-    console.info(`[drafts] Saving ${drafts.length} pending drafts...`);
+    logger.info(`[drafts] Saving ${drafts.length} pending drafts...`);
     await Promise.all(drafts.map((draft) => this.saveNow(draft)));
   }
 
@@ -241,10 +242,10 @@ class DraftManager {
       }
 
       if (expired.length > 0) {
-        console.info(`[drafts] Cleaned up ${expired.length} expired drafts`);
+        logger.info(`[drafts] Cleaned up ${expired.length} expired drafts`);
       }
     } catch (error) {
-      console.error('[drafts] Cleanup failed:', error);
+      logger.error('[drafts] Cleanup failed:', error);
     }
   }
 
@@ -264,9 +265,9 @@ class DraftManager {
         await this.delete(draft.id);
       }
 
-      console.info(`[drafts] Enforced limit: deleted ${toDelete.length} old drafts`);
+      logger.info(`[drafts] Enforced limit: deleted ${toDelete.length} old drafts`);
     } catch (error) {
-      console.error('[drafts] Enforce limit failed:', error);
+      logger.error('[drafts] Enforce limit failed:', error);
     }
   }
 }

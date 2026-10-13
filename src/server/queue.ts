@@ -12,12 +12,10 @@
 
 // Handlers receive job-specific payload shapes; using a broad signature here
 // keeps `register` usable for any typed payload the call sites pass.
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 type JobHandler = (payload: any) => Promise<void>;
 
 interface Job {
   name: string;
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   payload: any;
   attempts: number;
 }

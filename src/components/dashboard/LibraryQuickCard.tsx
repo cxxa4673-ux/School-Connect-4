@@ -45,7 +45,7 @@ export const LibraryQuickCard: React.FC = () => {
     return new Set([...(currentUser?.purchasedItems || []), ...entitledItemIds(orders)]).size;
   }, [currentUser?.id, currentUser?.purchasedItems]);
 
-  // Audit issue 3: the tiles used to carry three different accent fills +
+  // the tiles used to carry three different accent fills +
   // borders (emerald / amber / blue), i.e. three more one-off button styles.
   // The accent now lives on the icon only, so all three tiles share the single
   // `secondary` treatment while still being distinguishable at a glance.
@@ -78,7 +78,7 @@ export const LibraryQuickCard: React.FC = () => {
       <div className="flex items-start justify-between gap-2 mb-3">
         <div className="min-w-0 flex items-start gap-2">
           <Sparkles className="w-4 h-4 shrink-0 mt-0.5 text-emerald-400" aria-hidden="true" />
-          {/* Audit issue 10: this 23-character Hinglish headline was rendered
+          {/* this 23-character Hinglish headline was rendered
               in ALL CAPS ("PADHAI KA SAARA SAAMAAN"). All-caps is reserved for
               short labels, so the heading now reads in its natural sentence
               case. (The library test asserts the text, which is unchanged.) */}
@@ -110,7 +110,7 @@ export const LibraryQuickCard: React.FC = () => {
               {tile.label}
             </span>
             <span className="block text-sm font-bold text-white">{tile.value}</span>
-            {/* Audit issue 11: this hint was text-[11px] — below the 12px floor. */}
+            {/* this hint was text-xs — below the 12px floor. */}
             <span className="block text-xs text-slate-400">{tile.hint}</span>
           </Button>
         ))}

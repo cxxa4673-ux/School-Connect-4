@@ -137,7 +137,6 @@ export const QuestionBankManager: React.FC = () => {
     let done = 0;
     let failed = 0;
     for (const bank of pendingBanks) {
-      // eslint-disable-next-line no-await-in-loop
       const result = await installQuestionBank(bank.id);
       if (!alive.current) return;
       if (!result.ok) {
@@ -176,22 +175,22 @@ export const QuestionBankManager: React.FC = () => {
         <span className="flex items-center gap-2 text-sm font-bold text-white">
           <Database className="w-4 h-4 text-cyan-400" />
           Question banks
-          <span className="hidden sm:inline text-[11px] font-medium text-slate-400">
+          <span className="hidden sm:inline text-xs font-medium text-slate-400">
             JEE Main + WBJEE PYQ papers · NEET-UG PYQ
           </span>
         </span>
-        <span className="text-[11px] font-semibold text-cyan-300">{open ? 'Hide' : 'Install / update'}</span>
+        <span className="text-xs font-semibold text-cyan-300">{open ? 'Hide' : 'Install / update'}</span>
       </Button>
 
       {open && (
         <div className="px-4 pb-4 space-y-3 border-t border-slate-800 pt-3">
-          <p className="text-[11px] text-slate-400 leading-relaxed">
+          <p className="text-xs text-slate-400 leading-relaxed">
             Installing adds ready-made papers to the Test Series and their questions to the PYQ Explorer
             {localMode ? ' on this device.' : ' for every student on this site.'} Installing again refreshes a bank in place — nothing is duplicated.
           </p>
 
           {!isStaff && (
-            <div className="flex items-start gap-2 text-[11px] text-amber-200 bg-amber-500/10 border border-amber-500/30 rounded-lg p-2.5">
+            <div className="flex items-start gap-2 text-xs text-amber-200 bg-amber-500/10 border border-amber-500/30 rounded-lg p-2.5">
               <ShieldAlert className="w-3.5 h-3.5 mt-0.5 shrink-0" />
               Only teachers and institution admins can install question banks.
             </div>
@@ -225,7 +224,7 @@ export const QuestionBankManager: React.FC = () => {
 
           {!loading && banks && banks.length > 1 && (
             <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-cyan-500/30 bg-cyan-500/5 p-2.5">
-              <span className="text-[11px] text-slate-300">
+              <span className="text-xs text-slate-300">
                 {pendingBanks.length === 0
                   ? examFilter
                     ? `${examFilter} ke sab banks installed hain.`
@@ -250,7 +249,7 @@ export const QuestionBankManager: React.FC = () => {
           )}
 
           {!loading && banks && banks.length > 0 && !serverCanInstall && !localMode && (
-            <div className="flex items-start gap-2 text-[11px] text-amber-200 bg-amber-500/10 border border-amber-500/30 rounded-lg p-2.5">
+            <div className="flex items-start gap-2 text-xs text-amber-200 bg-amber-500/10 border border-amber-500/30 rounded-lg p-2.5">
               <AlertTriangle className="w-3.5 h-3.5 mt-0.5 shrink-0" />
               This server cannot write to the database right now, so installs will not work until whoever runs the site finishes its setup.
             </div>
@@ -277,30 +276,30 @@ export const QuestionBankManager: React.FC = () => {
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-2">
                         <h3 className="text-sm font-bold text-white">{bank.title}</h3>
-                        <span className="text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-blue-500/15 text-blue-300 border border-blue-500/30">
+                        <span className="text-xs font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-blue-500/15 text-blue-300 border border-blue-500/30">
                           {bank.exam}
                         </span>
                         {installedAll && (
-                          <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-emerald-300">
+                          <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-300">
                             <CheckCircle2 className="w-3.5 h-3.5" /> Installed
                           </span>
                         )}
                         {updateAvailable && (
-                          <span className="text-[10px] font-semibold text-cyan-300">
+                          <span className="text-xs font-semibold text-cyan-300">
                             Update available — {bank.installed?.questions} → {bank.questionCount} questions
                           </span>
                         )}
                         {partly && (
-                          <span className="text-[10px] font-semibold text-amber-300">
+                          <span className="text-xs font-semibold text-amber-300">
                             Partly installed ({bank.installed?.tests}/{bank.tests.length} papers)
                           </span>
                         )}
                       </div>
-                      <p className="text-[11px] text-slate-400 mt-1 leading-relaxed">{bank.description}</p>
-                      <p className="text-[11px] text-slate-300 mt-1">
+                      <p className="text-xs text-slate-400 mt-1 leading-relaxed">{bank.description}</p>
+                      <p className="text-xs text-slate-300 mt-1">
                         {bank.tests.length} paper{bank.tests.length === 1 ? '' : 's'} · {bank.questionCount} questions, all with solutions
                       </p>
-                      <ul className="mt-1 text-[11px] text-slate-500 space-y-0.5">
+                      <ul className="mt-1 text-xs text-slate-500 space-y-0.5">
                         {bank.tests.slice(0, 6).map((t) => (
                           <li key={t.id}>
                             • {t.title} <span className="text-slate-600">({t.questionCount} Q)</span>
@@ -313,12 +312,12 @@ export const QuestionBankManager: React.FC = () => {
                         )}
                       </ul>
                       {localBlocked && (
-                        <p className="mt-1.5 flex items-start gap-1.5 text-[11px] text-amber-300">
+                        <p className="mt-1.5 flex items-start gap-1.5 text-xs text-amber-300">
                           <AlertTriangle className="w-3.5 h-3.5 mt-0.5 shrink-0" />
                           Too large for on-device storage — install needs this site's database backend.
                         </p>
                       )}
-                      <p className="text-[10px] text-slate-500 mt-1.5">Licence: {bank.licence}</p>
+                      <p className="text-xs text-slate-500 mt-1.5">Licence: {bank.licence}</p>
                     </div>
                     <Button variant="ghost"
                       type="button"
@@ -336,7 +335,7 @@ export const QuestionBankManager: React.FC = () => {
           </ul>
 
           {banks && (
-            <Button variant="ghost" type="button" onClick={() => void load(true)} disabled={loading} className="text-[11px] font-semibold text-slate-400 hover:text-slate-200 inline-flex items-center gap-1">
+            <Button variant="ghost" type="button" onClick={() => void load(true)} disabled={loading} className="text-xs font-semibold text-slate-400 hover:text-slate-200 inline-flex items-center gap-1">
               <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
               {loading ? 'Refreshing status…' : 'Refresh status'}
             </Button>

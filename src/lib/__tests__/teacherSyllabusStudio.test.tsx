@@ -70,7 +70,6 @@ describe('teacher syllabus studio', () => {
 
     // Where does it persist? (Answer printed so the behaviour is visible.)
     const keys = Object.keys(localStorage).filter((k) => k.includes('syllabus'));
-    // eslint-disable-next-line no-console
     console.log('SYLLABUS-LS-KEYS:', JSON.stringify(keys), 'user:', app.currentUser.id);
   }, 30000);
 });

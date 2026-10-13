@@ -147,7 +147,6 @@ export const CBTTestEngine: React.FC = () => {
       setInitialized(false);
       submittedRef.current = false;
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [activeTest, initialized]);
 
   // Single mount-time interval that derives remaining time from Date.now().
@@ -168,7 +167,6 @@ export const CBTTestEngine: React.FC = () => {
     compute();
     timerRef.current = setInterval(compute, 1000);
     return () => { if (timerRef.current) clearInterval(timerRef.current); };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [activeTest, initialized]);
 
   // Persist progress whenever the user actually does something — moves to
@@ -188,7 +186,6 @@ export const CBTTestEngine: React.FC = () => {
       responses,
       startTimestamp: startTsRef.current,
     });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [activeTest, initialized, currentIdx, responses]);
 
   // Warn before leaving while a test is in progress.
@@ -303,7 +300,7 @@ export const CBTTestEngine: React.FC = () => {
       <div className="p-8 text-center space-y-4 max-w-lg mx-auto">
         <h2 className="text-lg font-bold text-rose-300">We could not score this attempt</h2>
         <p className="text-xs text-slate-400 leading-relaxed">{scoringError}</p>
-        <p className="text-[11px] text-slate-500">
+        <p className="text-xs text-slate-500">
           No marks were recorded for this attempt — your answers are still saved locally.
         </p>
         <div className="flex items-center justify-center gap-2">
@@ -743,7 +740,7 @@ export const CBTTestEngine: React.FC = () => {
             <h1 className="text-xs sm:text-sm font-bold text-white truncate max-w-md">
               {activeTest.title}
             </h1>
-            <span className="text-[10px] text-slate-400 font-mono">
+            <span className="text-xs text-slate-400 font-mono">
               Exam: {activeTest.targetExam} • Total Marks: {activeTest.totalMarks}
             </span>
           </div>
@@ -757,7 +754,7 @@ export const CBTTestEngine: React.FC = () => {
         }`}>
           <Clock className="w-4 h-4" />
           <span>{formatTimer(secondsRemaining)}</span>
-          <span className="text-[10px] text-slate-400 font-sans hidden sm:inline">Remaining</span>
+          <span className="text-xs text-slate-400 font-sans hidden sm:inline">Remaining</span>
         </div>
 
         {/* Right Tools & Submit Action */}
@@ -783,7 +780,7 @@ export const CBTTestEngine: React.FC = () => {
 
       {/* Subject Section Bar */}
       <div className="h-10 bg-slate-900/90 border-b border-slate-800 px-4 flex items-center gap-2 shrink-0">
-        <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider mr-2">
+        <span className="text-xs font-bold text-slate-400 uppercase tracking-wider mr-2">
           Sections:
         </span>
         {subjectList.map((sub) => {
@@ -834,13 +831,13 @@ export const CBTTestEngine: React.FC = () => {
 
             {/* Answer Area: numerical input vs MCQ options */}
             {isMultiCorrectQuestion(currentQ) && (
-              <p className="text-[11px] font-bold text-purple-300 uppercase tracking-wider pt-1">
+              <p className="text-xs font-bold text-purple-300 uppercase tracking-wider pt-1">
                 One or more options are correct — tick every correct option (partial marks, no negative marking)
               </p>
             )}
             {currentQ.questionType === 'numerical' ? (
               <div className="space-y-2.5 pt-2">
-                <p className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
+                <p className="text-xs font-bold text-slate-400 uppercase tracking-wider">
                   Enter your numerical value
                 </p>
                 <input
@@ -909,7 +906,7 @@ export const CBTTestEngine: React.FC = () => {
             </div>
 
             <div className="flex items-center gap-2">
-              <Button variant="secondary" disabled={currentIdx === 0} onClick={() => setCurrentIdx((prev) => Math.max(0, prev - 1))} title="Previous Question">
+              <Button variant="secondary" aria-label="Previous Question" disabled={currentIdx === 0} onClick={() => setCurrentIdx((prev) => Math.max(0, prev - 1))} title="Previous Question">
                 <ChevronLeft className="w-5 h-5" />
               </Button>
 
@@ -941,30 +938,30 @@ export const CBTTestEngine: React.FC = () => {
             </div>
 
             {/* Status Legend */}
-            <div className="grid grid-cols-2 gap-2 text-[11px]">
+            <div className="grid grid-cols-2 gap-2 text-xs">
               <div className="flex items-center gap-1.5">
-                <span className="w-4 h-4 rounded bg-emerald-600 text-white flex items-center justify-center font-mono text-[9px] font-bold">
+                <span className="w-4 h-4 rounded bg-emerald-600 text-white flex items-center justify-center font-mono text-xs font-bold">
                   {answeredCount}
                 </span>
                 <span className="text-slate-300">Answered</span>
               </div>
 
               <div className="flex items-center gap-1.5">
-                <span className="w-4 h-4 rounded bg-rose-600 text-white flex items-center justify-center font-mono text-[9px] font-bold">
+                <span className="w-4 h-4 rounded bg-rose-600 text-white flex items-center justify-center font-mono text-xs font-bold">
                   {notAnsweredCount}
                 </span>
                 <span className="text-slate-300">Not Answered</span>
               </div>
 
               <div className="flex items-center gap-1.5">
-                <span className="w-4 h-4 rounded bg-purple-600 text-white flex items-center justify-center font-mono text-[9px] font-bold">
+                <span className="w-4 h-4 rounded bg-purple-600 text-white flex items-center justify-center font-mono text-xs font-bold">
                   {markedForReviewCount}
                 </span>
                 <span className="text-slate-300">Marked for Review</span>
               </div>
 
               <div className="flex items-center gap-1.5">
-                <span className="w-4 h-4 rounded bg-slate-700 text-slate-300 flex items-center justify-center font-mono text-[9px] font-bold">
+                <span className="w-4 h-4 rounded bg-slate-700 text-slate-300 flex items-center justify-center font-mono text-xs font-bold">
                   {notVisitedCount}
                 </span>
                 <span className="text-slate-300">Not Visited</span>
@@ -973,7 +970,7 @@ export const CBTTestEngine: React.FC = () => {
 
             {/* Palette Number Grid (1..N) */}
             <div className="pt-2 border-t border-slate-800">
-              <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block mb-2">
+              <span className="text-xs font-bold text-slate-400 uppercase tracking-wider block mb-2">
                 Choose a Question:
               </span>
               <div className="grid grid-cols-5 gap-2">
@@ -997,7 +994,7 @@ export const CBTTestEngine: React.FC = () => {
                       stateful
                       key={q.id}
                       onClick={() => handleJumpToQuestion(idx)}
-                      className={`h-8 rounded text-xs font-mono font-bold transition flex items-center justify-center ${colorClass} ${
+                      className={`min-h-11 min-w-11 md:min-h-8 md:min-w-0 md:h-8 rounded text-xs font-mono font-bold transition flex items-center justify-center ${colorClass} ${
                         isCurrent ? 'ring-2 ring-white scale-105' : ''
                       }`}
                     >

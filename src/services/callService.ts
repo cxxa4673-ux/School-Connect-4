@@ -22,6 +22,7 @@
  *     (`fetchSignalsSince`) so a late joiner still completes the handshake.
  */
 
+import { logger } from '../lib/logger';
 import { getSupabase } from '../lib/supabase';
 import { getStorageMode } from '../lib/config';
 import { uniqueLocalId } from '../lib/localId';
@@ -206,7 +207,7 @@ export async function startCall(input: StartCallInput): Promise<StartedCall | nu
 
   const { error: callError } = await supabase.from('calls').insert(callRow);
   if (callError) {
-    console.warn('[calls] could not create the call:', callError.message);
+    logger.warn('[calls] could not create the call:', callError.message);
     if (isCallSchemaMissing(callError)) throw new Error(CALLS_NOT_PROVISIONED);
     return null;
   }
@@ -247,7 +248,7 @@ export async function startCall(input: StartCallInput): Promise<StartedCall | nu
   if (partError) {
     // The call row exists but nobody can join it — mark it failed so it does
     // not sit in "ringing" forever and keep ringing the callee on every reload.
-    console.warn('[calls] could not seed participants:', partError.message);
+    logger.warn('[calls] could not seed participants:', partError.message);
     if (isCallSchemaMissing(partError)) throw new Error(CALLS_NOT_PROVISIONED);
     await supabase
       .from('calls')
@@ -282,7 +283,7 @@ export async function setParticipantState(
     .eq('call_id', callId)
     .eq('user_id', userId);
 
-  if (error) console.warn('[calls] participant update failed:', error.message);
+  if (error) logger.warn('[calls] participant update failed:', error.message);
   return !error;
 }
 
@@ -324,7 +325,7 @@ export async function setCallStatus(
   }
 
   const { error } = await supabase.from('calls').update(toSnake(patch)).eq('id', callId);
-  if (error) console.warn('[calls] status update failed:', error.message);
+  if (error) logger.warn('[calls] status update failed:', error.message);
   return !error;
 }
 
@@ -356,7 +357,7 @@ export async function sendSignal(input: SendSignalInput): Promise<boolean> {
       createdAt: new Date().toISOString(),
     })
   );
-  if (error) console.warn('[calls] signal send failed:', error.message);
+  if (error) logger.warn('[calls] signal send failed:', error.message);
   return !error;
 }
 

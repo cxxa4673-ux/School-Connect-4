@@ -350,7 +350,7 @@ describe('withdrawing another admin\'s question', () => {
     expect(withdrawPlatformQuestion).not.toHaveBeenCalled();
     expect(screen.getByText(/dobara dabayein/)).toBeTruthy();
 
-    fireEvent.click(screen.getByTitle(/Pakka/));
+    fireEvent.click(screen.getByTitle(/Are you sure\?|Pakka/i));
     await waitFor(() => expect(withdrawPlatformQuestion).toHaveBeenCalled());
     expect(withdrawPlatformQuestion.mock.calls[0][1]).toMatchObject({ confirmOther: true });
   });

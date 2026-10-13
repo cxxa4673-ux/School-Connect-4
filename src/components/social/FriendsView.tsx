@@ -189,7 +189,7 @@ export const FriendsView: React.FC = () => {
             <span className="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-200 border border-cyan-500/30">
               Friends
             </span>
-            <span className="text-[11px] text-slate-400 font-mono">Your ID: {currentUser.schoolConnectId || '—'}</span>
+            <span className="text-xs text-slate-400 font-mono">Your ID: {currentUser.schoolConnectId || '—'}</span>
           </div>
           <h1 className="text-xl sm:text-2xl font-black text-white mt-1">Study partners, requests and pacts</h1>
           <p className="text-xs text-slate-300 max-w-xl">
@@ -208,7 +208,7 @@ export const FriendsView: React.FC = () => {
           return (
             <div key={t.label} className="p-4 rounded-xl bg-slate-900 border border-slate-800">
               <div className="flex items-center justify-between">
-                <span className="text-[10px] uppercase tracking-wider text-slate-400 font-bold">{t.label}</span>
+                <span className="text-xs uppercase tracking-wider text-slate-400 font-bold">{t.label}</span>
                 <Icon className={`w-4 h-4 ${t.tone}`} />
               </div>
               <p className="text-2xl font-black text-white mt-1">{t.value}</p>
@@ -224,7 +224,7 @@ export const FriendsView: React.FC = () => {
           }`}
         >
           <span>{feedback.text}</span>
-          <Button variant="ghost" onClick={() => setFeedback(null)} className="text-current/70 hover:text-white">
+          <Button variant="ghost" aria-label="Dismiss notification" onClick={() => setFeedback(null)} className="text-current/70 hover:text-white">
             <X className="w-4 h-4" />
           </Button>
         </div>
@@ -273,7 +273,7 @@ export const FriendsView: React.FC = () => {
                 <p className="text-sm font-bold text-white">
                   {friends.length === 0 ? 'No friends yet' : 'Nobody matches that search'}
                 </p>
-                <p className="text-[11px] text-slate-400 mt-1 max-w-md mx-auto">
+                <p className="text-xs text-slate-400 mt-1 max-w-md mx-auto">
                   {friends.length === 0
                     ? 'Add a classmate by their School-Connect ID, or pick a suggestion under Find & add.'
                     : 'Try a different name or ID.'}
@@ -297,17 +297,17 @@ export const FriendsView: React.FC = () => {
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center gap-2 flex-wrap">
                           <p className="text-sm font-bold text-white truncate">{f.friendName}</p>
-                          <span className={`text-[9px] px-1.5 py-0.5 rounded border font-bold uppercase ${roleTint[f.friendRole || 'student']}`}>
+                          <span className={`text-xs px-1.5 py-0.5 rounded border font-bold uppercase ${roleTint[f.friendRole || 'student']}`}>
                             {f.friendRole?.replace('_', ' ') || 'student'}
                           </span>
                         </div>
-                        <p className="text-[10px] text-slate-500 font-mono mt-0.5">{f.friendSchoolConnectId}</p>
-                        <p className="text-[10px] text-slate-400 mt-1 line-clamp-2">
+                        <p className="text-xs text-slate-500 font-mono mt-0.5">{f.friendSchoolConnectId}</p>
+                        <p className="text-xs text-slate-400 mt-1 line-clamp-2">
                           {isDemoAccount && directory ? `${directory.standardClass} • ${directory.bio}` : f.since ? `Friends since ${new Date(f.since).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}` : 'Friend'}
                         </p>
                       </div>
                       {isDemoAccount && directory?.status && (
-                        <span className="flex items-center gap-1 text-[10px] text-emerald-300 shrink-0">
+                        <span className="flex items-center gap-1 text-xs text-emerald-300 shrink-0">
                           <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
                           {directory.status}
                         </span>
@@ -316,14 +316,14 @@ export const FriendsView: React.FC = () => {
 
                     <div className="flex items-center gap-2 pt-1">
                       <Button variant="ghost"
-                        className="flex-1 inline-flex items-center justify-center gap-1.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-lg px-3 py-2 text-[11px] font-bold text-slate-200 transition"
+                        className="flex-1 inline-flex items-center justify-center gap-1.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-lg px-3 py-2 text-xs font-bold text-slate-200 transition"
                         onClick={() => messageFriend(f.id)}
                       >
                         <MessageCircle className="w-3.5 h-3.5" />
                         {channel ? 'Open chat' : 'Message'}
                       </Button>
                       <Button variant="ghost"
-                        className="flex-1 inline-flex items-center justify-center gap-1.5 bg-cyan-600/20 hover:bg-cyan-600/35 border border-cyan-500/30 rounded-lg px-3 py-2 text-[11px] font-bold text-cyan-200 transition"
+                        className="flex-1 inline-flex items-center justify-center gap-1.5 bg-cyan-600/20 hover:bg-cyan-600/35 border border-cyan-500/30 rounded-lg px-3 py-2 text-xs font-bold text-cyan-200 transition"
                         onClick={() => startPact(f.id)}
                         title="Send a 7-day study pact into the chat"
                       >
@@ -331,6 +331,7 @@ export const FriendsView: React.FC = () => {
                       </Button>
                       <Button variant="ghost"
                         className="p-2 rounded-lg text-slate-500 hover:text-rose-300 hover:bg-rose-500/10 transition"
+                        aria-label={`Remove ${f.friendName}`}
                         title="Remove friend"
                         onClick={() => removeFriend(f.id)}
                       >
@@ -351,7 +352,7 @@ export const FriendsView: React.FC = () => {
           <div className={card}>
             <h2 className="text-sm font-bold text-white mb-3">Incoming ({incomingRequests.length})</h2>
             {incomingRequests.length === 0 ? (
-              <p className="text-[11px] text-slate-400">Nobody is waiting on you. Share your ID: <span className="font-mono text-cyan-300">{currentUser.schoolConnectId}</span></p>
+              <p className="text-xs text-slate-400">Nobody is waiting on you. Share your ID: <span className="font-mono text-cyan-300">{currentUser.schoolConnectId}</span></p>
             ) : (
               <div className="space-y-2">
                 {incomingRequests.map((r) => (
@@ -359,10 +360,11 @@ export const FriendsView: React.FC = () => {
                     <Avatar src={r.friendAvatar} name={r.friendName} size={36} />
                     <div className="min-w-0 flex-1">
                       <p className="text-xs font-bold text-white truncate">{r.friendName}</p>
-                      <p className="text-[10px] text-slate-500">{r.friendSchoolConnectId} • {timeAgo(r.requestedAt)}</p>
+                      <p className="text-xs text-slate-500">{r.friendSchoolConnectId} • {timeAgo(r.requestedAt)}</p>
                     </div>
                     <Button variant="ghost"
                       className="p-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white"
+                      aria-label={`Accept friend request from ${r.friendName}`}
                       title="Accept"
                       onClick={() => {
                         acceptFriendRequest(r.id);
@@ -371,7 +373,7 @@ export const FriendsView: React.FC = () => {
                     >
                       <Check className="w-3.5 h-3.5" />
                     </Button>
-                    <Button variant="ghost" className="p-2 rounded-lg bg-slate-800 hover:bg-rose-600 text-slate-300" title="Decline" onClick={() => declineFriendRequest(r.id)}>
+                    <Button variant="ghost" aria-label={`Decline friend request from ${r.friendName}`} className="p-2 rounded-lg bg-slate-800 hover:bg-rose-600 text-slate-300" title="Decline" onClick={() => declineFriendRequest(r.id)}>
                       <X className="w-3.5 h-3.5" />
                     </Button>
                   </div>
@@ -383,7 +385,7 @@ export const FriendsView: React.FC = () => {
           <div className={card}>
             <h2 className="text-sm font-bold text-white mb-3">Sent ({outgoingRequests.length})</h2>
             {outgoingRequests.length === 0 ? (
-              <p className="text-[11px] text-slate-400">No pending requests.</p>
+              <p className="text-xs text-slate-400">No pending requests.</p>
             ) : (
               <div className="space-y-2">
                 {outgoingRequests.map((r) => (
@@ -391,9 +393,9 @@ export const FriendsView: React.FC = () => {
                     <Avatar src={r.friendAvatar} name={r.friendName} size={36} />
                     <div className="min-w-0 flex-1">
                       <p className="text-xs font-bold text-white truncate">{r.friendName}</p>
-                      <p className="text-[10px] text-slate-500">waiting • sent {timeAgo(r.requestedAt)}</p>
+                      <p className="text-xs text-slate-500">waiting • sent {timeAgo(r.requestedAt)}</p>
                     </div>
-                    <Button variant="ghost" className="p-2 rounded-lg bg-slate-800 hover:bg-rose-600 text-slate-300" title="Cancel request" onClick={() => removeFriend(r.id)}>
+                    <Button variant="ghost" aria-label={`Cancel friend request to ${r.friendName}`} className="p-2 rounded-lg bg-slate-800 hover:bg-rose-600 text-slate-300" title="Cancel request" onClick={() => removeFriend(r.id)}>
                       <X className="w-3.5 h-3.5" />
                     </Button>
                   </div>
@@ -411,7 +413,7 @@ export const FriendsView: React.FC = () => {
             <h2 className="text-sm font-bold text-white flex items-center gap-2">
               <UserPlus className="w-4 h-4 text-blue-400" /> Add by School-Connect ID
             </h2>
-            <p className="text-[11px] text-slate-400 mt-1 mb-3">
+            <p className="text-xs text-slate-400 mt-1 mb-3">
               Format <span className="font-mono text-cyan-300">SC-STU-1234</span>. The ID is checked against real
               accounts, and your request lands in their inbox.
             </p>
@@ -438,11 +440,11 @@ export const FriendsView: React.FC = () => {
             </div>
 
             <div className="mt-4 p-3 rounded-lg bg-slate-950 border border-slate-800">
-              <p className="text-[10px] uppercase tracking-wide text-slate-500 font-bold mb-1">Your ID to share</p>
+              <p className="text-xs uppercase tracking-wide text-slate-500 font-bold mb-1">Your ID to share</p>
               <div className="flex items-center justify-between gap-2">
                 <span className="font-mono text-sm text-cyan-300">{currentUser.schoolConnectId || 'not set'}</span>
                 <Button variant="ghost"
-                  className="text-[11px] text-slate-400 hover:text-white font-semibold"
+                  className="text-xs text-slate-400 hover:text-white font-semibold"
                   onClick={async () => {
                     const ok = await copyText(currentUser.schoolConnectId || '');
                     setFeedback(ok ? { kind: 'ok', text: 'ID copied.' } : { kind: 'err', text: 'Clipboard blocked — long-press the ID to copy it manually.' });
@@ -459,7 +461,7 @@ export const FriendsView: React.FC = () => {
             <h2 className="text-sm font-bold text-white mb-1">
               {isDevPanelEnabled() ? 'Class directory suggestions (demo)' : 'Class directory suggestions'}
             </h2>
-            <p className="text-[11px] text-slate-400 mb-3">
+            <p className="text-xs text-slate-400 mb-3">
               {isDevPanelEnabled()
                 ? 'Seeded for the demo batch so the flow is testable without a second account. Real accounts search the profiles table by ID instead.'
                 : 'A few classmates from your batch, so you can start a conversation right away.'}
@@ -472,7 +474,7 @@ export const FriendsView: React.FC = () => {
             />
             <div className="space-y-2 max-h-[320px] overflow-y-auto custom-scrollbar pr-1">
               {suggestions.length === 0 && (
-                <p className="text-[11px] text-slate-400">
+                <p className="text-xs text-slate-400">
                   {isDevPanelEnabled()
                     ? 'Everyone in the demo directory is already added.'
                     : 'You have already added everyone from your batch.'}
@@ -483,12 +485,12 @@ export const FriendsView: React.FC = () => {
                   <Avatar src={cm.avatar} name={cm.name} size={36} />
                   <div className="min-w-0 flex-1">
                     <p className="text-xs font-bold text-white truncate">{cm.name}</p>
-                    <p className="text-[10px] text-slate-500 truncate">
+                    <p className="text-xs text-slate-500 truncate">
                       {cm.schoolConnectId} • {cm.batchName}
                     </p>
                   </div>
                   <Button variant="ghost"
-                    className="text-[11px] font-bold px-2.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white transition"
+                    className="text-xs font-bold px-2.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white transition"
                     onClick={async () => {
                       try {
                         const res = await sendFriendRequest(cm.schoolConnectId, cm.name);
@@ -501,7 +503,7 @@ export const FriendsView: React.FC = () => {
                     Add
                   </Button>
                   <Button variant="ghost"
-                    className="text-[11px] font-bold px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 transition disabled:opacity-50"
+                    className="text-xs font-bold px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 transition disabled:opacity-50"
                     disabled={busy}
                     onClick={async () => {
                       // This used to blank the active channel (`setActiveChannelId('')`)
@@ -531,7 +533,7 @@ export const FriendsView: React.FC = () => {
           ) : (
           <div className={card}>
             <h2 className="text-sm font-bold text-white mb-1">Find classmates</h2>
-            <p className="text-[11px] text-slate-400">
+            <p className="text-xs text-slate-400">
               There is no public directory — ask your classmate for the School-Connect ID on
               their profile and add them with the form.
             </p>

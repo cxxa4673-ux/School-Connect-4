@@ -59,7 +59,6 @@ export const RevisionHub: React.FC = () => {
   // student's decks must not keep NEET-only chapters after an exam switch.
   const scopedChapters = useMemo(
     () => items.filter((k) => scopedSubjects.includes(k.subject) && chapterInExam(k)),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
     [items, scopedSubjects.join('|'), chapterInExam]
   );
 
@@ -104,7 +103,6 @@ export const RevisionHub: React.FC = () => {
       /* ignore */
     }
     if (added > 0) setSeedNote(`${added} ready-made cards from ${scopedChapters.length} chapter decks were added to your flashcards — formulas, key points, traps and exam strategy for every ${currentExam} chapter.`);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ready, cardsHydrated, currentUser.id, currentExam, scopedChapters.length]);
 
   // Flashcards moved to the "Mind Map & Flashcards" section — legacy handoffs
@@ -130,7 +128,6 @@ export const RevisionHub: React.FC = () => {
       }
     }
     setCurrentView('mind-maps');
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ready, cardsHydrated]);
 
   useEffect(() => {
@@ -185,7 +182,7 @@ export const RevisionHub: React.FC = () => {
         <div className="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
           <div className="space-y-1.5">
             <div className="flex items-center gap-2">
-              <span className="inline-flex items-center gap-1 text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-white/20 text-white backdrop-blur-md border border-white/30">
+              <span className="inline-flex items-center gap-1 text-xs font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-white/20 text-white backdrop-blur-md border border-white/30">
                 <RotateCcw className="w-3 h-3 text-cyan-200" />
                 Rapid Revision Engine
               </span>

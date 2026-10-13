@@ -182,7 +182,7 @@ export const RoleSwitcherBottomSheet: React.FC = () => {
               <h3 className="text-base font-extrabold text-white tracking-tight">Preview another persona</h3>
               {/* FIX(M11): "Switch Persona / Role" read like it changed YOUR
                   role. It loads a sample profile; your own account is untouched. */}
-              <p className="text-[11px] text-slate-400">
+              <p className="text-xs text-slate-400">
                 Loads a sample {isRealAccount ? 'profile so you can look around another role' : 'stakeholder lens'}
                 {isRealAccount ? ' — your own account is not changed, and you sign back in to return to it.' : '.'}
               </p>
@@ -223,7 +223,7 @@ export const RoleSwitcherBottomSheet: React.FC = () => {
                     <div className="space-y-1">
                       <div className="flex items-center gap-2 flex-wrap">
                         <span className="font-bold text-sm text-white">{r.title}</span>
-                        <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full border ${
+                        <span className={`text-xs font-semibold px-2 py-0.5 rounded-full border ${
                           isSelected
                             ? 'bg-blue-500/20 text-blue-300 border-blue-500/40'
                             : 'bg-slate-800 text-slate-400 border-slate-700'
@@ -231,8 +231,8 @@ export const RoleSwitcherBottomSheet: React.FC = () => {
                           {r.badge}
                         </span>
                       </div>
-                      <p className="text-[11px] font-medium text-slate-300">{r.subtitle}</p>
-                      <p className="text-[11px] text-slate-400 leading-snug line-clamp-2">{r.description}</p>
+                      <p className="text-xs font-medium text-slate-300">{r.subtitle}</p>
+                      <p className="text-xs text-slate-400 leading-snug line-clamp-2">{r.description}</p>
                     </div>
                   </div>
 
@@ -254,7 +254,7 @@ export const RoleSwitcherBottomSheet: React.FC = () => {
                   {r.highlights.map((h, i) => (
                     <span
                       key={i}
-                      className="text-[10px] px-2 py-0.5 rounded-md bg-slate-800/90 text-slate-300 border border-slate-700/60 font-medium"
+                      className="text-xs px-2 py-0.5 rounded-md bg-slate-800/90 text-slate-300 border border-slate-700/60 font-medium"
                     >
                       • {h}
                     </span>
@@ -282,12 +282,12 @@ export const RoleSwitcherBottomSheet: React.FC = () => {
                   <div className="space-y-1">
                     <div className="flex items-center gap-2 flex-wrap">
                       <span className="font-bold text-sm text-white">Platform Admin Console</span>
-                      <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full border bg-emerald-500/20 text-emerald-300 border-emerald-500/40">
+                      <span className="text-xs font-semibold px-2 py-0.5 rounded-full border bg-emerald-500/20 text-emerald-300 border-emerald-500/40">
                         Super Admin
                       </span>
                     </div>
-                    <p className="text-[11px] font-medium text-slate-300">Platform-Wide Control Room</p>
-                    <p className="text-[11px] text-slate-400 leading-snug">
+                    <p className="text-xs font-medium text-slate-300">Platform-Wide Control Room</p>
+                    <p className="text-xs text-slate-400 leading-snug">
                       Question Bank, Test Composer, Go-Live Approvals, Notes Publisher & Platform Analytics.
                     </p>
                   </div>
@@ -304,7 +304,7 @@ export const RoleSwitcherBottomSheet: React.FC = () => {
                 {['Approvals Queue', 'Test Composer', 'Platform Question Bank', 'Global Analytics'].map((h, i) => (
                   <span
                     key={i}
-                    className="text-[10px] px-2 py-0.5 rounded-md bg-slate-800/90 text-slate-300 border border-slate-700/60 font-medium"
+                    className="text-xs px-2 py-0.5 rounded-md bg-slate-800/90 text-slate-300 border border-slate-700/60 font-medium"
                   >
                     • {h}
                   </span>

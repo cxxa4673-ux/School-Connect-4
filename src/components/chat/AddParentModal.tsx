@@ -32,6 +32,7 @@ export const AddParentModal: React.FC<AddParentModalProps> = ({
   const [searchQuery, setSearchQuery] = useState('');
   const [uniqueIdInput, setUniqueIdInput] = useState('');
   const [feedback, setFeedback] = useState<{ type: 'success' | 'error'; message: string } | null>(null);
+  const [connecting, setConnecting] = useState(false);
 
   // Escape closes the modal — declared before the early return (hooks rule).
   useEffect(() => {
@@ -64,17 +65,22 @@ export const AddParentModal: React.FC<AddParentModalProps> = ({
 
   const handleIdSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!uniqueIdInput.trim()) return;
-    const result = await onAddByUniqueId(uniqueIdInput.trim());
-    if (result.success) {
-      setFeedback({ type: 'success', message: result.message });
-      setTimeout(() => {
-        setFeedback(null);
-        setUniqueIdInput('');
-        onClose();
-      }, 1000);
-    } else {
-      setFeedback({ type: 'error', message: result.message });
+    if (!uniqueIdInput.trim() || connecting) return;
+    setConnecting(true);
+    try {
+      const result = await onAddByUniqueId(uniqueIdInput.trim());
+      if (result.success) {
+        setFeedback({ type: 'success', message: result.message });
+        setTimeout(() => {
+          setFeedback(null);
+          setUniqueIdInput('');
+          onClose();
+        }, 1000);
+      } else {
+        setFeedback({ type: 'error', message: result.message });
+      }
+    } finally {
+      setConnecting(false);
     }
   };
 
@@ -135,7 +141,7 @@ export const AddParentModal: React.FC<AddParentModalProps> = ({
                 className="w-full pl-9 pr-3 py-2 text-sm bg-slate-950 text-slate-100 placeholder-slate-500 border border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 font-mono"
               />
             </div>
-            <Button id="add-parent-by-id-btn" type="submit" variant="primary" className="shrink-0">
+            <Button id="add-parent-by-id-btn" type="submit" variant="primary" loading={connecting} className="shrink-0">
               <Send className="w-3.5 h-3.5" aria-hidden="true" />
               Connect
             </Button>
@@ -260,7 +266,7 @@ export const AddParentModal: React.FC<AddParentModalProps> = ({
                           referrerPolicy="no-referrer"
                           className="w-5 h-5 rounded-full object-cover border border-indigo-500/30"
                         />
-                        {/* Audit #1, contrast bug: this name was indigo-950 on
+                        {/* this name was indigo-950 on
                             an indigo-950/60 panel — about 1.1:1, effectively
                             invisible. It is a person's name, so it takes the ramp's
                             strong step. */}

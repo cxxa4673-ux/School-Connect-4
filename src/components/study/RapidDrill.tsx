@@ -67,12 +67,10 @@ export const RapidDrill: React.FC<RapidDrillProps> = ({ onOpenDeck, focusKnowled
   );
   const drill = useMemo(
     () => pickDrillQuestions(drillSource, { exam: currentExam, subjects: scopedSubjects, subject: focus ? 'All' : subject, count: DRILL_SIZE, seed, answeredCorrectly: solved }),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
     [drillSource, currentExam, scopedSubjects.join('|'), subject, seed, focus?.id]
   );
   const examPool = useMemo(
     () => questions.filter((q) => examMatches(q.examType, currentExam) && scopedSubjects.includes(q.subject)),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
     [questions, currentExam, scopedSubjects.join('|')]
   );
   // Cloud mode: the bank in context is tags-only; fetch text for the drill set.
@@ -82,7 +80,6 @@ export const RapidDrill: React.FC<RapidDrillProps> = ({ onOpenDeck, focusKnowled
     if (focusKnowledgeId === undefined) return;
     if ((focusKnowledgeId || null) === chapterId) return;
     restart(undefined, focusKnowledgeId || null);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [focusKnowledgeId]);
   useEffect(() => {
     if (done) return;
@@ -199,7 +196,7 @@ export const RapidDrill: React.FC<RapidDrillProps> = ({ onOpenDeck, focusKnowled
               : `${DRILL_SIZE} real ${currentExam} questions from ${examPool.length} in the bank — new set every time, unsolved ones first. Every answer counts towards your chapter readiness.`}
           </p>
           {focus && (
-            <Button variant="ghost" type="button" onClick={() => restart(undefined, null)} className="mt-1.5 inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-cyan-500/10 border border-cyan-500/30 text-cyan-200 text-[11px] font-bold hover:bg-cyan-500/20" title="Back to a mixed drill">
+            <Button variant="ghost" type="button" onClick={() => restart(undefined, null)} className="mt-1.5 inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-cyan-500/10 border border-cyan-500/30 text-cyan-200 text-xs font-bold hover:bg-cyan-500/20" title="Back to a mixed drill">
               Chapter: {focus.chapter} <X className="w-3 h-3" />
             </Button>
           )}
@@ -210,7 +207,7 @@ export const RapidDrill: React.FC<RapidDrillProps> = ({ onOpenDeck, focusKnowled
               key={s}
               type="button"
               onClick={() => restart(s, null)}
-              className={`px-2.5 py-1 rounded-md text-[11px] font-bold transition ${!focus && subject === s ? 'bg-cyan-600 text-white' : 'text-slate-400 hover:text-slate-200'}`} stateful>
+              className={`px-2.5 py-1 rounded-md text-xs font-bold transition ${!focus && subject === s ? 'bg-cyan-600 text-white' : 'text-slate-400 hover:text-slate-200'}`} stateful>
               {s}
             </Button>
           ))}
@@ -236,8 +233,8 @@ export const RapidDrill: React.FC<RapidDrillProps> = ({ onOpenDeck, focusKnowled
           <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-800">
             <div className="flex flex-wrap items-center gap-2">
               <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-cyan-950 text-cyan-300 border border-cyan-800">Question {index + 1} of {drill.length}</span>
-              <span className="text-[11px] text-slate-400">{current.subject} · {current.chapter}{current.topic && current.topic !== current.chapter ? ` · ${current.topic}` : ''}</span>
-              <span className="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">{current.examType} {current.year}</span>
+              <span className="text-xs text-slate-400">{current.subject} · {current.chapter}{current.topic && current.topic !== current.chapter ? ` · ${current.topic}` : ''}</span>
+              <span className="text-xs px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">{current.examType} {current.year}</span>
             </div>
             <span className="text-xs text-slate-400 font-mono">Score {score}/{answers.length}</span>
           </div>
@@ -285,7 +282,7 @@ export const RapidDrill: React.FC<RapidDrillProps> = ({ onOpenDeck, focusKnowled
               >
                 Check answer
               </Button>
-              <span className="text-[11px] text-slate-400">
+              <span className="text-xs text-slate-400">
                 Category III: ek ya zyada option tick karein — {pickedSet.length ? optionLetters(pickedSet) : 'kuch nahi chuna'}.
               </span>
             </div>
@@ -309,21 +306,21 @@ export const RapidDrill: React.FC<RapidDrillProps> = ({ onOpenDeck, focusKnowled
                     const ok = importQuestionAsCard(current, k ? `PYQ · ${k.chapter}` : `PYQ · ${current.chapter}`);
                     setFlash(ok ? 'Saved as a flashcard.' : 'This question is already in your flashcards.');
                   }}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] font-semibold text-slate-200"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-200"
                 >
                   <Brain className="w-3.5 h-3.5 text-cyan-300" /> Add to flashcards
                 </Button>
                 <Button variant="ghost"
                   type="button"
                   onClick={() => toggleBookmark(current)}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] font-semibold text-slate-200"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-200"
                 >
                   {isBookmarked(current.id) ? 'Bookmarked ✓' : 'Bookmark'}
                 </Button>
                 <Button variant="ghost"
                   type="button"
                   onClick={() => { requestPyqOpen({ subject: current.subject, chapter: current.chapter }); setCurrentView('pyq'); }}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] font-semibold text-slate-200"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-200"
                 >
                   <Target className="w-3.5 h-3.5 text-rose-300" /> More from this chapter
                 </Button>
@@ -361,8 +358,8 @@ export const RapidDrill: React.FC<RapidDrillProps> = ({ onOpenDeck, focusKnowled
                     {correct ? <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" /> : <XCircle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />}
                     <div className="min-w-0 flex-1">
                       <div className="text-slate-200 line-clamp-2"><span className="font-mono text-slate-500 mr-1">Q{i + 1}.</span><RichText text={q.questionText} /></div>
-                      <div className="text-[11px] text-slate-400 mt-1">Answer: <RichText text={answerLabel(q)} /> · {q.subject} · {q.chapter}</div>
-                      <div className="flex flex-wrap gap-x-3 gap-y-1 mt-1.5 text-[11px]">
+                      <div className="text-xs text-slate-400 mt-1">Answer: <RichText text={answerLabel(q)} /> · {q.subject} · {q.chapter}</div>
+                      <div className="flex flex-wrap gap-x-3 gap-y-1 mt-1.5 text-xs">
                         {k && <Button variant="ghost" type="button" onClick={() => onOpenDeck(k.id)} className="text-cyan-300 hover:underline">Chapter flashcards</Button>}
                         <Button variant="ghost" type="button" onClick={() => { requestPyqOpen({ subject: q.subject, chapter: q.chapter }); setCurrentView('pyq'); }} className="text-cyan-300 hover:underline">More PYQs from {q.chapter}</Button>
                       </div>

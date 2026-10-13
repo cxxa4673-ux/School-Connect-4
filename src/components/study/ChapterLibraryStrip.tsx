@@ -77,7 +77,7 @@ export const ChapterLibraryStrip: React.FC<{
   return (
     <div className="border-t border-slate-800 px-3 py-2.5">
       <div className="flex flex-wrap items-center gap-2">
-        <p className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-emerald-400">
+        <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-400">
           <Library className="w-3.5 h-3.5" aria-hidden="true" />
           Library material
         </p>
@@ -90,7 +90,7 @@ export const ChapterLibraryStrip: React.FC<{
               // table me hai) — link resolve karke kholte hain; haq na ho to
               // Library me le jate hain (wahan poori detail dikhti hai).
               onClick={() => void openItem(item)}
-              className={`inline-flex items-center gap-1.5 px-2 py-1 rounded-lg border text-[11px] font-semibold transition hover:brightness-125 ${
+              className={`inline-flex items-center gap-1.5 px-2 py-1 rounded-lg border text-xs font-semibold transition hover:brightness-125 ${
                 TYPE_CHIP[item.contentType] ||
                 'bg-slate-800 text-slate-300 border-slate-700'
               }`} stateful>
@@ -105,7 +105,7 @@ export const ChapterLibraryStrip: React.FC<{
         <Button variant="ghost"
           type="button"
           onClick={openLibrary}
-          className="ml-auto text-[11px] font-semibold text-emerald-300 hover:text-emerald-200 transition"
+          className="ml-auto text-xs font-semibold text-emerald-300 hover:text-emerald-200 transition"
         >
           Library me kholo ↗
         </Button>

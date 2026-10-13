@@ -27,6 +27,7 @@ import { isDevPanelEnabled } from '../lib/devPanel';
 import type { UserProfile, UserRole } from '../types';
 import { displayError, NOTICE_OK } from '../lib/userFacingError';
 import { validatePassword } from '../lib/validate';
+import { MESSAGES } from '../lib/messages';
 // Shared button vocabulary: five colour variants, one geometry (issue 3).
 import { Button } from './ui/Button';
 import { Chip, ChipChoice } from './ui/Chip';
@@ -227,10 +228,10 @@ export default function AuthForm({ onSuccess, defaultAuthType = 'email' }: Stand
           write(
             setSuccessMsg,
             data.devOtp
-              ? 'Account created. Code neeche screen par diya gaya hai — use karke confirm karein.'
+              ? MESSAGES.auth.accountCreatedOnScreenCode
               : data.otpMail === 'none'
-                ? 'Account created — but the confirmation email could not be sent just yet. Tap "Send the code again" below.'
-                : 'Account created. A 6-digit code is on its way to your email — enter it below to unlock your dashboard.'
+                ? MESSAGES.auth.accountCreatedEmailCouldNotSend
+                : MESSAGES.auth.accountCreatedCodeOnWay
           );
         } else {
           // Reached only when the account is live straight away (confirmation

@@ -129,7 +129,7 @@ export const ExamClassManager: React.FC = () => {
         <h2 className="text-sm font-bold text-white uppercase tracking-wide flex items-center gap-2">
           <BookOpen className="w-4 h-4 text-blue-400" /> Manage Exams &amp; Classes (Dynamic Master Catalog)
         </h2>
-        <p className="text-[11px] text-slate-400 mt-1">
+        <p className="text-xs text-slate-400 mt-1">
           Add or remove the exams and classes available across the platform. Changes save to the shared catalog and reach every student and teacher dropdown.
         </p>
       </div>
@@ -197,7 +197,7 @@ export const ExamClassManager: React.FC = () => {
               >
                 <span>{p.name}</span>
                 {exists ? (
-                  <span className="text-[10px] text-emerald-400 font-mono">✓ Active</span>
+                  <span className="text-xs text-emerald-400 font-mono">✓ Active</span>
                 ) : (
                   <Plus className="w-3.5 h-3.5 text-indigo-400" />
                 )}

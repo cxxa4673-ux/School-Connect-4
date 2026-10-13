@@ -404,7 +404,9 @@ app.use((req: Request, res: Response, next: NextFunction) => {
     urlPath.includes('/server.') ||             // server bundle/source
     urlPath.includes('dockerfile') ||
     urlPath.includes('.terraform') ||
-    (IS_PROD && (urlPath.endsWith('.ts') || urlPath.endsWith('.tsx') || urlPath.endsWith('.tsbuildinfo')))
+    (!urlPath.startsWith('/api/platform-admin/setup-sql/') &&
+      IS_PROD &&
+      (urlPath.endsWith('.sql') || urlPath === '/setup.html' || urlPath.endsWith('.ts') || urlPath.endsWith('.tsx') || urlPath.endsWith('.tsbuildinfo')))
   ) {
     return res.status(404).json({
       error: 'Not Found',
@@ -6102,6 +6104,56 @@ app.get('/api/platform-admin/status', requireAppAuth, async (req: Request, res: 
   const configured = platformAdminEmails().length > 0;
   res.json({ ok: true, configured, isAdmin: configured && isPlatformAdminEmail(email) });
 });
+
+const SETUP_GUIDE_FILES = new Set([
+  'setup.html',
+  'dashboard_setup.sql',
+  'setup_part1.sql',
+  'setup_part2.sql',
+  'setup_part3.sql',
+  'setup_part4.sql',
+  'reset_public.sql',
+]);
+
+const serveSetupGuideFile = (req: Request, res: Response, fileName: string) => {
+  if (!SETUP_GUIDE_FILES.has(fileName)) {
+    res.status(404).json({ error: 'Not Found', correlationId: (req as AuthedRequest).correlationId });
+    return;
+  }
+  const filePath = path.join(process.cwd(), 'supabase', 'setup', fileName);
+  if (!fs.existsSync(filePath)) {
+    res.status(404).json({ error: 'Not Found', correlationId: (req as AuthedRequest).correlationId });
+    return;
+  }
+  res.setHeader('Cache-Control', 'no-store');
+  res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+  res.setHeader(
+    'Content-Type',
+    fileName.endsWith('.html') ? 'text/html; charset=utf-8' : 'text/plain; charset=utf-8'
+  );
+  res.send(fs.readFileSync(filePath, 'utf8'));
+};
+
+/** GET /api/platform-admin/setup-sql/:file — authenticated platform-admin access to setup SQL & guide. */
+app.get('/api/platform-admin/setup-sql/:file', requireAppAuth, (req: Request, res: Response) => {
+  const { email } = sessionUser(req);
+  if (!isPlatformAdminEmail(email)) {
+    return res.status(403).json({ ok: false, code: 'NOT_PLATFORM_ADMIN', error: 'This account is not the platform admin.' });
+  }
+  serveSetupGuideFile(req, res, String(req.params.file || ''));
+});
+
+if (!IS_PROD) {
+  app.use((req: Request, res: Response, next: NextFunction) => {
+    if (req.method !== 'GET') return next();
+    const candidate = req.path.replace(/^\/+/, '');
+    if (SETUP_GUIDE_FILES.has(candidate)) {
+      serveSetupGuideFile(req, res, candidate);
+      return;
+    }
+    next();
+  });
+}
 
 /** GET /api/platform-admin/listings — the Go-Live queue + everything reviewed. */
 app.get('/api/platform-admin/listings', requireAppAuth, async (req: Request, res: Response) => {

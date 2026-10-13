@@ -55,7 +55,7 @@ const SourceBadge: React.FC<{ source?: string }> = ({ source }) => {
   const ai = source === 'ai';
   return (
     <span
-      className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-bold border ${
+      className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-xs font-bold border ${
         ai ? 'bg-violet-950 text-violet-200 border-violet-700' : 'bg-slate-800 text-slate-300 border-slate-700'
       }`}
       title={ai ? 'Written by AI from your weak sub-topics' : 'Bundled School-Connect material'}
@@ -147,16 +147,16 @@ export const WeakTopicPack: React.FC<WeakTopicPackProps> = ({ autoBuild, onOpenD
         <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-4">
           <div className="space-y-2 max-w-2xl">
             <div className="flex items-center gap-2 flex-wrap">
-              <span className="inline-flex items-center gap-1 text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-violet-500/20 text-violet-200 border border-violet-500/40">
+              <span className="inline-flex items-center gap-1 text-xs font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-violet-500/20 text-violet-200 border border-violet-500/40">
                 <Brain className="w-3 h-3" /> Weak-topic AI pack
               </span>
               {aiConfigured === false && (
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-200 border border-amber-500/40">
+                <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-200 border border-amber-500/40">
                   AI is off right now — the pack uses the bundled material
                 </span>
               )}
               {pack && stale && !building && (
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-cyan-500/15 text-cyan-200 border border-cyan-500/40">
+                <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-cyan-500/15 text-cyan-200 border border-cyan-500/40">
                   New results since the last pack — update it
                 </span>
               )}
@@ -175,7 +175,7 @@ export const WeakTopicPack: React.FC<WeakTopicPackProps> = ({ autoBuild, onOpenD
               {building ? 'Building your pack…' : pack ? 'Update my pack' : 'Build my pack'}
             </Button>
             {pack && (
-              <span className="text-[10px] text-slate-400 text-center">
+              <span className="text-xs text-slate-400 text-center">
                 Last built {when(pack.builtAt)} · {pack.aiUsed ? 'AI + editorial' : 'editorial material'}
               </span>
             )}
@@ -184,7 +184,7 @@ export const WeakTopicPack: React.FC<WeakTopicPackProps> = ({ autoBuild, onOpenD
 
         {(building || progress.length > 0) && (
           <div className="mt-4 rounded-xl bg-slate-950/70 border border-slate-800 p-3" data-testid="weak-pack-progress">
-            <Button type="button" onClick={() => setShowLog((v) => !v)} className="w-full flex items-center justify-between text-[11px] font-bold text-slate-300">
+            <Button type="button" onClick={() => setShowLog((v) => !v)} className="w-full flex items-center justify-between text-xs font-bold text-slate-300">
               <span className="inline-flex items-center gap-2">
                 {building && <Loader2 className="w-3.5 h-3.5 animate-spin text-cyan-300" />}
                 {progress[progress.length - 1] || 'Starting…'}
@@ -192,7 +192,7 @@ export const WeakTopicPack: React.FC<WeakTopicPackProps> = ({ autoBuild, onOpenD
               {showLog ? <ChevronDown className="w-3.5 h-3.5" /> : <ChevronRight className="w-3.5 h-3.5" />}
             </Button>
             {showLog && (
-              <ul className="mt-2 space-y-0.5 text-[11px] text-slate-400 font-mono max-h-48 overflow-auto">
+              <ul className="mt-2 space-y-0.5 text-xs text-slate-400 font-mono max-h-48 overflow-auto">
                 {progress.map((line, i) => (
                   <li key={i} className="whitespace-pre-wrap">{line}</li>
                 ))}
@@ -234,7 +234,7 @@ export const WeakTopicPack: React.FC<WeakTopicPackProps> = ({ autoBuild, onOpenD
             <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-400 flex items-center gap-2">
               <TriangleAlert className="w-4 h-4 text-amber-400" /> Weak chapters right now
             </h3>
-            <span className="text-[10px] text-slate-500">ranked by recent wrong answers</span>
+            <span className="text-xs text-slate-500">ranked by recent wrong answers</span>
           </div>
           <div className="grid gap-2 md:grid-cols-3">
             {weak.map((w, i) => {
@@ -243,21 +243,21 @@ export const WeakTopicPack: React.FC<WeakTopicPackProps> = ({ autoBuild, onOpenD
                 <div key={w.key} className="rounded-xl bg-slate-950/60 border border-slate-800 p-3 space-y-2" data-testid="weak-topic-row">
                   <div className="flex items-start justify-between gap-2">
                     <div>
-                      <div className="text-[10px] text-slate-500 font-bold">#{i + 1}</div>
+                      <div className="text-xs text-slate-500 font-bold">#{i + 1}</div>
                       <div className="text-sm font-bold text-white leading-tight">{w.chapter}</div>
                     </div>
-                    <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded border ${SUBJECT_TONE[w.subject] || 'bg-slate-800 text-slate-300 border-slate-700'}`}>
+                    <span className={`text-xs font-bold px-1.5 py-0.5 rounded border ${SUBJECT_TONE[w.subject] || 'bg-slate-800 text-slate-300 border-slate-700'}`}>
                       {w.subject || 'Subject?'}
                     </span>
                   </div>
-                  <div className="text-[11px] text-slate-400">
+                  <div className="text-xs text-slate-400">
                     {w.wrongCount} wrong{w.mockWrong && w.practiceWrong ? ` (${w.mockWrong} mock · ${w.practiceWrong} practice)` : ''}
                     {w.aiFlagged ? ' · flagged by AI analysis' : ''}
                   </div>
                   {w.topics.length > 0 && (
                     <div className="flex flex-wrap gap-1">
                       {w.topics.map((t) => (
-                        <span key={t} className="px-1.5 py-0.5 rounded bg-amber-500/10 text-amber-200 border border-amber-500/30 text-[10px]">
+                        <span key={t} className="px-1.5 py-0.5 rounded bg-amber-500/10 text-amber-200 border border-amber-500/30 text-xs">
                           {t}
                         </span>
                       ))}
@@ -285,7 +285,7 @@ export const WeakTopicPack: React.FC<WeakTopicPackProps> = ({ autoBuild, onOpenD
 
           {(revisionQueue.length > 0 || latestAnalysis?.recommendation) && (
             <div className="mt-4 pt-3 border-t border-slate-800" data-testid="weak-pack-queue">
-              <div className="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 mb-2">From your latest scorecard analysis</div>
+              <div className="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-2">From your latest scorecard analysis</div>
               {latestAnalysis?.recommendation && <p className="text-xs text-slate-300 mb-2">{latestAnalysis.recommendation}</p>}
               {revisionQueue.length > 0 && (
                 <div className="flex flex-wrap gap-1.5">
@@ -313,7 +313,7 @@ export const WeakTopicPack: React.FC<WeakTopicPackProps> = ({ autoBuild, onOpenD
                 <div className="flex items-start justify-between gap-2">
                   <div>
                     <div className="text-sm font-bold text-white">{item.chapter}</div>
-                    <div className="text-[11px] text-slate-400">
+                    <div className="text-xs text-slate-400">
                       {item.subject} · {item.wrongCount} wrong{item.topics.length ? ` · ${item.topics.join(', ')}` : ''}
                     </div>
                   </div>
@@ -424,7 +424,7 @@ export const WeakTopicPack: React.FC<WeakTopicPackProps> = ({ autoBuild, onOpenD
                   <div className="overflow-x-auto">
                     <table className="w-full text-xs">
                       <thead>
-                        <tr className="text-left text-slate-500 text-[10px] uppercase tracking-wider">
+                        <tr className="text-left text-slate-500 text-xs uppercase tracking-wider">
                           <th className="py-1.5 pr-3">Day</th>
                           <th className="py-1.5 pr-3">Topic</th>
                           <th className="py-1.5 pr-3">Task</th>
@@ -468,7 +468,7 @@ export const WeakTopicPack: React.FC<WeakTopicPackProps> = ({ autoBuild, onOpenD
                       </tbody>
                     </table>
                   </div>
-                  {pack.plan.aiTip && <p className="mt-3 text-[11px] text-slate-400 italic">{pack.plan.aiTip}</p>}
+                  {pack.plan.aiTip && <p className="mt-3 text-xs text-slate-400 italic">{pack.plan.aiTip}</p>}
                 </>
               ) : (
                 <p className="text-xs text-slate-500">No plan yet.</p>
@@ -482,7 +482,7 @@ export const WeakTopicPack: React.FC<WeakTopicPackProps> = ({ autoBuild, onOpenD
               {pack.booster && boosterQuestions.length > 0 ? (
                 <>
                   <p className="text-sm font-bold text-white">{boosterQuestions.length} questions · {Math.min(90, Math.max(10, boosterQuestions.length * 3))} min</p>
-                  <ul className="mt-2 space-y-1 text-[11px] text-slate-400">
+                  <ul className="mt-2 space-y-1 text-xs text-slate-400">
                     {pack.items.map((it) => (
                       <li key={it.key} className="flex justify-between gap-2">
                         <span className="truncate">{it.chapter}</span>
@@ -490,7 +490,7 @@ export const WeakTopicPack: React.FC<WeakTopicPackProps> = ({ autoBuild, onOpenD
                       </li>
                     ))}
                   </ul>
-                  <p className="mt-2 text-[10px] text-slate-500">
+                  <p className="mt-2 text-xs text-slate-500">
                     Real {currentExam} bank questions with official answer keys, picked from your weak chapters. Nothing here is model-written.
                   </p>
                   <Button variant="primary" onClick={() => setBoosterMsg(startBooster().message)} className="mt-auto" fullWidth data-testid="weak-pack-start-booster">
@@ -502,7 +502,7 @@ export const WeakTopicPack: React.FC<WeakTopicPackProps> = ({ autoBuild, onOpenD
                   The installed {currentExam} bank has no questions tagged with these chapters yet. Install more banks or practise from the PYQ explorer.
                 </p>
               )}
-              {boosterMsg && <p className="mt-2 text-[11px] text-amber-200">{boosterMsg}</p>}
+              {boosterMsg && <p className="mt-2 text-xs text-amber-200">{boosterMsg}</p>}
             </div>
           </div>
         </div>

@@ -5,7 +5,7 @@ import { ExamType, SubjectName, SyllabusChapter, SyllabusTopic } from '../../typ
 import { examTargetLabel } from '../../lib/examSchedule';
 import { subjectsForExam } from '../../lib/subjectScope';
 import { examMatches } from '../../lib/pyqExamMatch';
-import { BookOpen, CircleCheck as CheckCircle2, Sparkles, Layers, ChevronDown, ChevronUp, User, Users, Heart, GraduationCap, MessageSquare, ShieldAlert, ArrowRight, RefreshCw, Search, Plus, Trash2, Edit2, X, FileText, Check } from 'lucide-react';
+import { BookOpen, CircleCheck as CheckCircle2, Sparkles, Layers, ChevronDown, ChevronUp, User, Users, Heart, GraduationCap, MessageSquare, ShieldAlert, ArrowRight, RefreshCw, Search, Plus, Trash2, Edit2, X, FileText, Check, Flame } from 'lucide-react';
 import { ChapterLibraryStrip } from '../study/ChapterLibraryStrip';
 import { primarySubject } from '../../lib/teacherSubject';
 import { ChapterLinks } from '../study/ChapterLinks';
@@ -383,7 +383,7 @@ export const SyllabusTracker: React.FC = () => {
               <MessageSquare className="w-4 h-4" />
               <span>Chat with {displayChildFirst}</span>
             </Button>
-            {chatError && <span className="text-[11px] text-rose-300">{chatError}</span>}
+            {chatError && <span className="text-xs text-rose-300">{chatError}</span>}
           </div>
         </div>
 
@@ -409,7 +409,7 @@ export const SyllabusTracker: React.FC = () => {
                     style={{ width: `${pct}%` }}
                   />
                 </div>
-                <div className="flex justify-between text-[11px] text-slate-400 pt-1">
+                <div className="flex justify-between text-xs text-slate-400 pt-1">
                   <span>{doneCount} of {totalCount} topics</span>
                   <span className="text-slate-500">{subData?.lastActiveDate ? `Active: ${subData.lastActiveDate}` : 'Not started yet'}</span>
                 </div>
@@ -447,18 +447,15 @@ export const SyllabusTracker: React.FC = () => {
                 key={ch.id}
                 className="rounded-xl bg-slate-900 border border-slate-800 overflow-hidden shadow-sm transition"
               >
-                <div
-                  role="button"
-                  tabIndex={0}
+                <Button
+                  variant="ghost"
+                  stateful
+                  fullWidth
+                  align="left"
+                  wrap
                   aria-expanded={!!isExpanded}
                   aria-label={`${isExpanded ? 'Collapse' : 'Expand'} ${ch.name}`}
                   onClick={() => toggleChapterExpand(ch.id)}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                      e.preventDefault();
-                      toggleChapterExpand(ch.id);
-                    }
-                  }}
                   className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 cursor-pointer hover:bg-slate-800/50 transition"
                 >
                   <div className="flex items-center gap-3">
@@ -467,22 +464,22 @@ export const SyllabusTracker: React.FC = () => {
                     </div>
                     <div>
                       <div className="flex items-center gap-2 flex-wrap">
-                        <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono">
+                        <span className="text-xs font-bold px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono">
                           {ch.subject}
                         </span>
                         {ch.standardClass && (
-                          <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-300 border border-emerald-500/30 font-mono">
+                          <span className="text-xs font-bold px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-300 border border-emerald-500/30 font-mono">
                             {ch.standardClass}
                           </span>
                         )}
                         {ch.isHighYield && (
-                          <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-500/10 text-amber-300 border border-amber-500/30 font-mono flex items-center gap-1">
-                            🔥 High-Yield
+                          <span className="text-xs font-bold px-2 py-0.5 rounded bg-amber-500/10 text-amber-300 border border-amber-500/30 font-mono inline-flex items-center gap-1">
+                            <Flame className="w-3 h-3 text-amber-400 shrink-0" aria-hidden="true" /> High-Yield
                           </span>
                         )}
                         <span className="text-xs font-bold text-white">{ch.name}</span>
                       </div>
-                      <div className="flex items-center gap-2 text-[11px] text-slate-400 mt-0.5">
+                      <div className="flex items-center gap-2 text-xs text-slate-400 mt-0.5">
                         <span>Weightage: <strong className="text-amber-400">{ch.weightagePercent ?? '—'}%{ch.expectedQuestions != null ? ` (${ch.expectedQuestions} Qs)` : ''}</strong></span>
                         <span>•</span>
                         <span>{completedCount}/{totalInChapter} topics completed by {displayChildFirst}</span>
@@ -492,7 +489,7 @@ export const SyllabusTracker: React.FC = () => {
 
                   <div className="flex items-center gap-4">
                     <div className="w-32 hidden sm:block">
-                      <div className="flex justify-between text-[10px] text-slate-400 mb-1">
+                      <div className="flex justify-between text-xs text-slate-400 mb-1">
                         <span>Progress</span>
                         <span className="font-mono font-bold text-emerald-400">{pct}%</span>
                       </div>
@@ -505,7 +502,7 @@ export const SyllabusTracker: React.FC = () => {
                     </div>
 
                     <span
-                      className={`text-[10px] font-bold px-2 py-0.5 rounded border ${
+                      className={`text-xs font-bold px-2 py-0.5 rounded border ${
                         ch.status === 'Completed'
                           ? 'bg-emerald-500/10 text-emerald-300 border-emerald-500/30'
                           : ch.status === 'Needs Revision'
@@ -518,11 +515,11 @@ export const SyllabusTracker: React.FC = () => {
 
                     {isExpanded ? <ChevronUp className="w-4 h-4 text-slate-400" /> : <ChevronDown className="w-4 h-4 text-slate-400" />}
                   </div>
-                </div>
+                </Button>
 
                 {isExpanded && (
                   <div className="p-4 bg-slate-950/60 border-t border-slate-800 space-y-2.5">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-1">
+                    <span className="text-xs font-bold uppercase tracking-wider text-slate-400 block mb-1">
                       Live Student Checklist Status:
                     </span>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
@@ -550,7 +547,7 @@ export const SyllabusTracker: React.FC = () => {
                             </span>
                           </div>
 
-                          <span className="text-[10px] font-mono">
+                          <span className="text-xs font-mono">
                             {topic.completed ? (
                               <span className="text-emerald-400 font-bold">Done</span>
                             ) : (
@@ -609,7 +606,7 @@ export const SyllabusTracker: React.FC = () => {
     // Scope: only students in this teacher's batches. Batch ids come from the
     // teacher's own enrollments plus their institution's batch list — a teacher
     // never sees another institution's students.
-    // FIX(2026-09-19/N-4): the campus batch list was added wholesale, which let
+    // the campus batch list was added wholesale, which let
     // every teacher track every colleague's students. Now only batches assigned
     // to this teacher (or still unassigned) count toward the scope.
     const myBatchIds = new Set([
@@ -952,8 +949,14 @@ export const SyllabusTracker: React.FC = () => {
                     const stuProgress = stu.subjectProgress[teacherSubject]?.percentage || 0;
 
                     return (
-                      <div
+                      <Button
+                        variant="ghost"
+                        stateful
+                        fullWidth
+                        align="left"
+                        wrap
                         key={stu.studentId}
+                        aria-pressed={isSelected}
                         onClick={() => setSelectedStudentForTeacher(stu.studentId)}
                         className={`p-3.5 rounded-xl border cursor-pointer transition flex items-center justify-between gap-3 ${
                           isSelected
@@ -967,7 +970,7 @@ export const SyllabusTracker: React.FC = () => {
                           </div>
                           <div className="min-w-0">
                             <h4 className="text-xs font-bold text-white truncate">{stu.studentName}</h4>
-                            <span className="text-[10px] text-slate-400 font-mono block">
+                            <span className="text-xs text-slate-400 font-mono block">
                               {stu.studentId} • {stu.enrolledBatchName || stu.standardClass}
                             </span>
                           </div>
@@ -975,9 +978,9 @@ export const SyllabusTracker: React.FC = () => {
 
                         <div className="text-right shrink-0">
                           <span className="text-xs font-bold font-mono text-blue-300">{stuProgress}%</span>
-                          <span className="text-[9px] text-slate-500 block">Syllabus</span>
+                          <span className="text-xs text-slate-500 block">Syllabus</span>
                         </div>
-                      </div>
+                      </Button>
                     );
                   })}
                 </div>
@@ -1020,7 +1023,7 @@ export const SyllabusTracker: React.FC = () => {
                       <MessageSquare className="w-3.5 h-3.5" />
                       <span>Message Student</span>
                     </Button>
-                    {chatError && <span className="text-[11px] text-rose-300">{chatError}</span>}
+                    {chatError && <span className="text-xs text-rose-300">{chatError}</span>}
                   </div>
                 </div>
 
@@ -1036,18 +1039,15 @@ export const SyllabusTracker: React.FC = () => {
                         key={ch.id}
                         className="rounded-xl bg-slate-950 border border-slate-800 overflow-hidden shadow-sm"
                       >
-                        <div
-                          role="button"
-                          tabIndex={0}
+                        <Button
+                          variant="ghost"
+                          stateful
+                          fullWidth
+                          align="left"
+                          wrap
                           aria-expanded={!!expandedChapters[ch.id]}
                           aria-label={`${expandedChapters[ch.id] ? 'Collapse' : 'Expand'} ${ch.name}`}
                           onClick={() => toggleChapterExpand(ch.id)}
-                          onKeyDown={(e) => {
-                            if (e.key === 'Enter' || e.key === ' ') {
-                              e.preventDefault();
-                              toggleChapterExpand(ch.id);
-                            }
-                          }}
                           className="p-3.5 flex items-center justify-between cursor-pointer hover:bg-slate-900/50 transition"
                         >
                           <div className="flex items-center gap-3">
@@ -1056,7 +1056,7 @@ export const SyllabusTracker: React.FC = () => {
                             </div>
                             <div>
                               <span className="text-xs font-bold text-white">{ch.name}</span>
-                              <span className="text-[11px] text-slate-400 ml-2 font-mono">
+                              <span className="text-xs text-slate-400 ml-2 font-mono">
                                 ({completedCount}/{totalInChapter} completed)
                               </span>
                             </div>
@@ -1070,14 +1070,21 @@ export const SyllabusTracker: React.FC = () => {
                               <ChevronDown className="w-4 h-4 text-slate-400" />
                             )}
                           </div>
-                        </div>
+                        </Button>
 
                         {isExpanded && (
                           <div className="p-3.5 bg-slate-900/60 border-t border-slate-800 space-y-2">
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
                               {ch.topics.map((topic) => (
-                                <div
+                                <Button
+                                  variant="ghost"
+                                  stateful
+                                  fullWidth
+                                  align="left"
+                                  wrap
                                   key={topic.id}
+                                  role="checkbox"
+                                  aria-checked={topic.completed}
                                   onClick={() =>
                                     updateStudentSyllabusTopic(activeStudent.studentId, ch.id, topic.id)
                                   }
@@ -1101,10 +1108,10 @@ export const SyllabusTracker: React.FC = () => {
                                       {topic.name}
                                     </span>
                                   </div>
-                                  <span className="text-[9px] text-slate-500">
+                                  <span className="text-xs text-slate-500">
                                     {topic.completed ? 'Mastered' : 'Pending'}
                                   </span>
-                                </div>
+                                </Button>
                               ))}
                             </div>
                           </div>
@@ -1165,18 +1172,18 @@ export const SyllabusTracker: React.FC = () => {
                       <div className="flex items-center gap-2 flex-wrap">
                         <span className="text-xs font-bold text-white">{ch.name}</span>
                         {ch.standardClass && (
-                          <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-blue-500/10 text-blue-300 border border-blue-500/30">
+                          <span className="text-xs font-mono font-bold px-2 py-0.5 rounded bg-blue-500/10 text-blue-300 border border-blue-500/30">
                             {ch.standardClass}
                           </span>
                         )}
                         {ch.targetExam && (
-                          <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">
+                          <span className="text-xs font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">
                             {ch.targetExam}
                           </span>
                         )}
                         {ch.isHighYield && (
-                          <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-amber-500/10 text-amber-300 border border-amber-500/30">
-                            🔥 High-Yield
+                          <span className="text-xs font-mono font-bold px-2 py-0.5 rounded bg-amber-500/10 text-amber-300 border border-amber-500/30 inline-flex items-center gap-1">
+                            <Flame className="w-3 h-3 text-amber-400 shrink-0" aria-hidden="true" /> High-Yield
                           </span>
                         )}
                         <span className="text-xs font-mono text-amber-300 font-semibold">
@@ -1224,7 +1231,7 @@ export const SyllabusTracker: React.FC = () => {
                               stateful
                               onClick={() => handleTeacherInlineToggleStatus(ch, tp.id)}
                               title="Click to toggle status"
-                              className={`text-[9px] font-mono px-1 py-0.5 rounded border min-h-0 h-auto ${
+                              className={`text-xs font-mono px-1 py-0.5 rounded border min-h-0 h-auto ${
                                 tp.syllabusStatus === 'reduced'
                                   ? 'bg-amber-500/20 text-amber-300 border-amber-500/40'
                                   : tp.syllabusStatus === 'out'
@@ -1236,7 +1243,7 @@ export const SyllabusTracker: React.FC = () => {
                             </Button>
                             {tp.difficulty && (
                               <span
-                                className={`text-[9px] font-mono px-1.5 py-0.5 rounded border ${
+                                className={`text-xs font-mono px-1.5 py-0.5 rounded border ${
                                   tp.difficulty === 'Hard'
                                     ? 'bg-rose-950/60 text-rose-300 border-rose-800'
                                     : tp.difficulty === 'Easy'
@@ -1432,7 +1439,9 @@ export const SyllabusTracker: React.FC = () => {
                         onChange={(e) => setChapterForm({ ...chapterForm, isHighYield: e.target.checked })}
                         className="w-4 h-4 rounded text-blue-600 focus:ring-blue-500"
                       />
-                      <span className="text-xs font-bold text-amber-300">🔥 Mark as High-Yield</span>
+                      <span className="text-xs font-bold text-amber-300 inline-flex items-center gap-1">
+                        <Flame className="w-3.5 h-3.5 text-amber-400 shrink-0" aria-hidden="true" /> Mark as High-Yield
+                      </span>
                     </label>
                   </div>
                 </div>
@@ -1475,7 +1484,7 @@ export const SyllabusTracker: React.FC = () => {
 
                   {teacherShowBulkPaste && (
                     <div className="p-3 rounded-lg bg-slate-950 border border-indigo-500/30 space-y-2">
-                      <p className="text-[11px] text-slate-400">
+                      <p className="text-xs text-slate-400">
                         Book ya notes se topics copy karke yahan paste karein (har line me ek topic):
                       </p>
                       <textarea
@@ -1518,7 +1527,7 @@ export const SyllabusTracker: React.FC = () => {
                             updated[idx].difficulty = e.target.value as 'Easy' | 'Medium' | 'Hard';
                             setChapterForm({ ...chapterForm, topics: updated });
                           }}
-                          className="px-2 py-1.5 bg-slate-900 border border-slate-700 rounded-lg text-[11px] font-mono text-slate-300"
+                          className="px-2 py-1.5 bg-slate-900 border border-slate-700 rounded-lg text-xs font-mono text-slate-300"
                         >
                           <option value="Easy">Easy</option>
                           <option value="Medium">Medium</option>
@@ -1531,7 +1540,7 @@ export const SyllabusTracker: React.FC = () => {
                             updated[idx].syllabusStatus = e.target.value as 'in' | 'reduced' | 'out';
                             setChapterForm({ ...chapterForm, topics: updated });
                           }}
-                          className="px-2 py-1.5 bg-slate-900 border border-slate-700 rounded-lg text-[11px] font-mono text-slate-300"
+                          className="px-2 py-1.5 bg-slate-900 border border-slate-700 rounded-lg text-xs font-mono text-slate-300"
                         >
                           <option value="in">Included</option>
                           <option value="reduced">Reduced</option>
@@ -1716,12 +1725,12 @@ export const SyllabusTracker: React.FC = () => {
                 onClick={() => setSelectedClass(cls)}
                 className={`px-3 py-1.5 rounded-lg text-xs font-bold transition ${
                   selectedClass === cls
-                    ? 'bg-indigo-600 text-white shadow-sm shadow-indigo-600/30'
+                    ? 'bg-blue-600 text-white shadow-sm'
                     : 'bg-slate-800 text-slate-400 hover:text-slate-200'
                 }`}
                 stateful
               >
-                {cls === 'All' ? '🌐 All Classes' : `📚 ${cls}`}
+                {cls === 'All' ? 'All Classes' : cls}
               </Button>
             ))}
           </div>
@@ -1740,10 +1749,10 @@ export const SyllabusTracker: React.FC = () => {
             onClick={() => setSelectedSubject(sub as SubjectName | 'All')}
             className={`max-w-full px-4 py-2 rounded-xl transition-all active:scale-95 min-h-[38px] ${
               selectedSubject === sub
-                ? 'bg-gradient-to-r from-indigo-600 to-blue-600 text-white font-bold shadow-md shadow-indigo-500/30'
+                ? 'bg-blue-600 text-white font-bold shadow-sm'
                 : 'bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-slate-200 border border-slate-800'
             }`} stateful>
-            {sub === 'All' ? '✨ All Subjects' : sub === 'Physics' ? '⚡ Physics' : sub === 'Chemistry' ? '🧪 Chemistry' : sub === 'Mathematics' ? '📐 Mathematics' : sub === 'Science' ? '🔬 Science' : '🧬 Biology'}
+            {sub === 'All' ? 'All Subjects' : sub}
           </Button>
         ))}
       </div>
@@ -1785,18 +1794,15 @@ export const SyllabusTracker: React.FC = () => {
               }`}
             >
               {/* Header */}
-              <div
-                role="button"
-                tabIndex={0}
+              <Button
+                variant="ghost"
+                stateful
+                fullWidth
+                align="left"
+                wrap
                 aria-expanded={!!isExpanded}
                 aria-label={`${isExpanded ? 'Collapse' : 'Expand'} ${ch.name}`}
                 onClick={() => toggleChapterExpand(ch.id)}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    toggleChapterExpand(ch.id);
-                  }
-                }}
                 className="p-3.5 sm:p-4 flex items-center justify-between gap-3 cursor-pointer active:scale-[0.99] transition"
               >
                 <div className="flex items-center gap-3 min-w-0">
@@ -1805,22 +1811,22 @@ export const SyllabusTracker: React.FC = () => {
                   </div>
                   <div className="min-w-0">
                     <div className="flex items-center gap-2 flex-wrap">
-                      <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono">
+                      <span className="text-xs font-bold px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono">
                         {ch.subject}
                       </span>
                       {ch.standardClass && (
-                        <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-indigo-500/10 text-indigo-300 border border-indigo-500/30 font-mono">
+                        <span className="text-xs font-bold px-2 py-0.5 rounded bg-indigo-500/10 text-indigo-300 border border-indigo-500/30 font-mono">
                           {ch.standardClass}
                         </span>
                       )}
                       {ch.isHighYield && (
-                        <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-500/10 text-amber-300 border border-amber-500/30 font-mono flex items-center gap-1">
-                          🔥 High-Yield
+                        <span className="text-xs font-bold px-2 py-0.5 rounded bg-amber-500/10 text-amber-300 border border-amber-500/30 font-mono inline-flex items-center gap-1">
+                          <Flame className="w-3 h-3 text-amber-400 shrink-0" aria-hidden="true" /> High-Yield
                         </span>
                       )}
                       <span className="text-xs sm:text-sm font-bold text-white truncate">{ch.name}</span>
                     </div>
-                    <div className="flex items-center gap-2 text-[11px] text-slate-400 mt-1">
+                    <div className="flex items-center gap-2 text-xs text-slate-400 mt-1">
                       <span className="text-amber-300 font-semibold">{ch.weightagePercent ?? '—'}% wt{ch.expectedQuestions != null ? ` (${ch.expectedQuestions} Qs)` : ''}</span>
                       <span>•</span>
                       <span>{completedCount}/{totalInChapter} topics</span>
@@ -1844,7 +1850,7 @@ export const SyllabusTracker: React.FC = () => {
                     {isExpanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
                   </div>
                 </div>
-              </div>
+              </Button>
 
               {/* Topics Breakdown */}
               {isExpanded && (
@@ -1854,7 +1860,7 @@ export const SyllabusTracker: React.FC = () => {
                       Completed, so "Needs Revision" is something only the student
                       can set, and this is the only place it can be set. */}
                   <div className="flex flex-wrap items-center gap-2 pb-1">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                    <span className="text-xs font-bold uppercase tracking-wider text-slate-400">
                       Chapter status:
                     </span>
                     {(['Not Started', 'In Progress', 'Completed', 'Needs Revision'] as const).map((st) => (
@@ -1862,7 +1868,7 @@ export const SyllabusTracker: React.FC = () => {
                         key={st}
                         onClick={() => updateChapterStatus(ch.id, st)}
                         aria-pressed={ch.status === st}
-                        className={`text-[10px] font-bold px-2.5 py-1 rounded-full border transition active:scale-95 ${
+                        className={`text-xs font-bold px-2.5 py-1 rounded-full border transition active:scale-95 ${
                           ch.status === st
                             ? st === 'Completed'
                               ? 'bg-emerald-500/20 text-emerald-200 border-emerald-400/60'
@@ -1880,13 +1886,20 @@ export const SyllabusTracker: React.FC = () => {
 
                   <ChapterLinks subject={ch.subject} chapter={ch.name} className="mb-3" />
 
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-1">
+                  <span className="text-xs font-bold uppercase tracking-wider text-slate-400 block mb-1">
                     Micro-Topics Checklist:
                   </span>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
                     {ch.topics.map((topic) => (
-                      <div
+                      <Button
+                        variant="ghost"
+                        stateful
+                        fullWidth
+                        align="left"
+                        wrap
                         key={topic.id}
+                        role="checkbox"
+                        aria-checked={topic.completed}
                         onClick={() => toggleTopicCompletion(ch.id, topic.id)}
                         className={`p-3 rounded-lg border flex items-center justify-between cursor-pointer transition ${
                           topic.completed
@@ -1911,18 +1924,18 @@ export const SyllabusTracker: React.FC = () => {
 
                         <div className="flex items-center gap-1.5 shrink-0 ml-2 flex-wrap">
                           {topic.syllabusStatus === 'reduced' && (
-                            <span className="text-[9px] font-bold px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40 font-mono" title="Reduced from latest exam syllabus">
+                            <span className="text-xs font-bold px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40 font-mono" title="Reduced from latest exam syllabus">
                               ⚠️ Reduced
                             </span>
                           )}
                           {topic.syllabusStatus === 'out' && (
-                            <span className="text-[9px] font-bold px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/40 font-mono" title="Out of exam syllabus">
+                            <span className="text-xs font-bold px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/40 font-mono" title="Out of exam syllabus">
                               ⚠️ Out of Syllabus
                             </span>
                           )}
                           {topic.difficulty && (
                             <span
-                              className={`text-[9px] font-bold px-1.5 py-0.5 rounded border font-mono ${
+                              className={`text-xs font-bold px-1.5 py-0.5 rounded border font-mono ${
                                 topic.difficulty === 'Hard'
                                   ? 'bg-rose-950/60 text-rose-300 border-rose-800'
                                   : topic.difficulty === 'Easy'
@@ -1934,12 +1947,12 @@ export const SyllabusTracker: React.FC = () => {
                             </span>
                           )}
                           {topic.confidenceLevel && (
-                            <span className="text-[10px] text-slate-500 font-mono">
+                            <span className="text-xs text-slate-500 font-mono">
                               {topic.confidenceLevel}
                             </span>
                           )}
                         </div>
-                      </div>
+                      </Button>
                     ))}
                   </div>
 

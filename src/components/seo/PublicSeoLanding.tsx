@@ -151,12 +151,12 @@ export const PublicSeoLanding: React.FC<{ content: PublicLandingContent; childre
   useJsonLd('ld-view', graph);
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 font-sans">
+    <div className="min-h-dvh bg-slate-950 text-slate-100 font-sans">
       <div className="mx-auto w-full max-w-3xl px-4 sm:px-6 py-8 sm:py-10">
         {/* ---------- Above the sign-in card: the answer block ---------- */}
         <header className="text-center">
           <nav aria-label="Breadcrumb" className="mb-3">
-            <ol className="flex items-center justify-center gap-1.5 text-[11px] text-slate-500">
+            <ol className="flex items-center justify-center gap-1.5 text-xs text-slate-500">
               <li>
                 <a href="/" className="hover:text-slate-300 underline">
                   Home
@@ -169,11 +169,11 @@ export const PublicSeoLanding: React.FC<{ content: PublicLandingContent; childre
             </ol>
           </nav>
 
-          <p className="text-[11px] font-extrabold uppercase tracking-widest text-cyan-400">{content.eyebrow}</p>
+          <p className="text-xs font-extrabold uppercase tracking-widest text-cyan-400">{content.eyebrow}</p>
           <h1 className="mt-2 text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-50 text-balance">
             {content.h1}
           </h1>
-          <p className="mt-2 text-[11px] text-slate-500">
+          <p className="mt-2 text-xs text-slate-500">
             Last updated{' '}
             <time dateTime={content.dateModified}>{LAST_UPDATED_LABEL}</time> · by {SITE_NAME}
           </p>
@@ -294,7 +294,7 @@ export const PublicSeoLanding: React.FC<{ content: PublicLandingContent; childre
               <ol className="mt-3 space-y-3 list-none">
                 {content.steps.map((s, i) => (
                   <li key={s.name} className="flex gap-3">
-                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-cyan-500/15 text-[11px] font-bold text-cyan-300">
+                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-cyan-500/15 text-xs font-bold text-cyan-300">
                       {i + 1}
                     </span>
                     <div>

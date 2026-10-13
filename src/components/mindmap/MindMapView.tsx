@@ -77,7 +77,6 @@ export const MindMapView: React.FC = () => {
       setClassLevel(next);
       setChapter('');
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [classOptionsKey]);
 
   // Every uploaded concept map this user is allowed to see. Bundled/demo seed
@@ -115,7 +114,6 @@ export const MindMapView: React.FC = () => {
     if (!chapterOptions.length && chapter) setChapter('');
     // `chapter` intentionally excluded — this only re-picks a default when the
     // available chapters change, not on every manual chapter switch.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [chapterOptions]);
 
   // Cross-screen handoff: a "Mind map" button elsewhere asks to open a chapter.
@@ -196,7 +194,7 @@ export const MindMapView: React.FC = () => {
       {/* Pickers */}
       <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 grid gap-3 sm:grid-cols-3">
         <label className="block">
-          <span className="text-[11px] uppercase tracking-wide text-slate-400 font-bold flex items-center gap-1">
+          <span className="text-xs uppercase tracking-wide text-slate-400 font-bold flex items-center gap-1">
             <GraduationCap className="w-3.5 h-3.5" /> Class / Exam
           </span>
           <select
@@ -213,7 +211,7 @@ export const MindMapView: React.FC = () => {
           </select>
         </label>
         <label className="block">
-          <span className="text-[11px] uppercase tracking-wide text-slate-400 font-bold">Subject</span>
+          <span className="text-xs uppercase tracking-wide text-slate-400 font-bold">Subject</span>
           <select
             className={`${selectCls} mt-1 w-full`}
             value={subject}
@@ -228,7 +226,7 @@ export const MindMapView: React.FC = () => {
           </select>
         </label>
         <label className="block">
-          <span className="text-[11px] uppercase tracking-wide text-slate-400 font-bold">Chapter</span>
+          <span className="text-xs uppercase tracking-wide text-slate-400 font-bold">Chapter</span>
           <select
             className={`${selectCls} mt-1 w-full`}
             value={chapter}
@@ -328,7 +326,7 @@ const MapCard: React.FC<{
       <div className="px-4 py-3 border-b border-slate-800 flex items-center justify-between gap-2">
         <div className="min-w-0">
           <p className="text-sm font-bold text-white truncate">{title}</p>
-          <p className="text-[11px] text-slate-400">
+          <p className="text-xs text-slate-400">
             {item.classLevel ? `${item.classLevel} · ` : ''}
             {item.subject || ''}
             {item.chapter ? ` · ${item.chapter}` : ''} · uploaded by {item.authorName || 'Teacher'}
@@ -355,7 +353,7 @@ const MapCard: React.FC<{
             onContextMenu={(e) => e.preventDefault()}
             loading="lazy"
           />
-          <span className="flex items-center justify-center gap-1 py-2 text-[11px] text-slate-400">
+          <span className="flex items-center justify-center gap-1 py-2 text-xs text-slate-400">
             <Maximize2 className="w-3.5 h-3.5" /> Tap to zoom
           </span>
         </Button>

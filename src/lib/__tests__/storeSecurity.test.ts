@@ -12,11 +12,11 @@
  * Koi bhi future migration/edit in lines ko hata de to ye test fail hoga.
  */
 import { describe, expect, it } from 'vitest';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 const setup = readFileSync(resolve(process.cwd(), 'supabase/dashboard_setup.sql'), 'utf8');
-const publicSetup = readFileSync(resolve(process.cwd(), 'public/dashboard_setup.sql'), 'utf8');
+const publicSetup = readFileSync(resolve(process.cwd(), 'supabase/setup/dashboard_setup.sql'), 'utf8');
 const storeBlock = setup.slice(
   setup.indexOf('-- Orders: sirf apne (buyer) ya apni bikri'),
   setup.indexOf('sp_insert_own') + 1200,
@@ -84,11 +84,29 @@ describe('store RLS — paisa browser se nahi ban sakta', () => {
     expect(setup).toMatch(/trg_store_reviews_sync/);
   });
 
-  it('dono SQL copies (supabase + public) same rehni chahiye', () => {
+  it('dono SQL copies (supabase + supabase/setup) same rehni chahiye', () => {
     // Ek jagah fix karke doosri bhool jana = deploy par wahi purana hole.
     const a = setup.slice(setup.indexOf('CREATE OR REPLACE FUNCTION sc_price_paise'));
     const b = publicSetup.slice(publicSetup.indexOf('CREATE OR REPLACE FUNCTION sc_price_paise'));
     const len = Math.min(a.length, b.length, 8000);
     expect(a.slice(0, len)).toBe(b.slice(0, len));
+  });
+
+  it('does not ship database setup SQL or setup.html in public/ and strips hardcoded credentials from setup.html', () => {
+    const forbiddenPublicFiles = [
+      'public/dashboard_setup.sql',
+      'public/setup_part1.sql',
+      'public/setup_part2.sql',
+      'public/setup_part3.sql',
+      'public/setup_part4.sql',
+      'public/reset_public.sql',
+      'public/setup.html',
+    ];
+    for (const rel of forbiddenPublicFiles) {
+      expect(existsSync(resolve(process.cwd(), rel)), `${rel} must not be in public/`).toBe(false);
+    }
+    const setupHtml = readFileSync(resolve(process.cwd(), 'supabase/setup/setup.html'), 'utf8');
+    expect(setupHtml).not.toMatch(/eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}/);
+    expect(setupHtml).not.toContain('igntipwjfzrcyvzikjql');
   });
 });

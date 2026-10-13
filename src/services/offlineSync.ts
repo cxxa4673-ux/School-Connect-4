@@ -14,6 +14,7 @@
  *   });
  */
 
+import { logger } from '../lib/logger';
 import { useState, useEffect } from 'react';
 import { storage, STORES } from '../lib/storage';
 import { getSupabase } from '../lib/supabase';
@@ -21,7 +22,7 @@ import { getSupabase } from '../lib/supabase';
 export interface SyncAction {
   id: string;
   type: string;
-  data: any;
+  data: Record<string, unknown>;
   timestamp: number;
   attempts: number;
   lastAttempt?: number;
@@ -38,7 +39,7 @@ const BASE_DELAY = 1000;
 const MAX_DELAY = 5 * 60 * 1000;
 
 const logSyncInfo = (...args: unknown[]) => {
-  if (import.meta.env.DEV) console.info(...args);
+  if (import.meta.env.DEV) logger.info(...args);
 };
 
 class OfflineSyncService {
@@ -141,7 +142,7 @@ class OfflineSyncService {
           action.lastAttempt = Date.now();
           
           if (action.attempts >= MAX_ATTEMPTS) {
-            console.error(`[sync] ✗ Failed after ${MAX_ATTEMPTS} attempts: ${action.type}`);
+            logger.error(`[sync] ✗ Failed after ${MAX_ATTEMPTS} attempts: ${action.type}`);
             // A write the user made OFFLINE is being discarded — tell them
             // instead of letting it vanish silently. OfflineIndicator renders
             // this list with a dismiss button.
@@ -150,14 +151,14 @@ class OfflineSyncService {
           } else {
             // Update in queue with new attempt count
             await this.updateInQueue(action);
-            console.warn(`[sync] ↻ Will retry: ${action.type} (attempt ${action.attempts})`);
+            logger.warn(`[sync] ↻ Will retry: ${action.type} (attempt ${action.attempts})`);
           }
         }
 
         this.notifyListeners();
       }
     } catch (error) {
-      console.error('[sync] Queue processing failed:', error);
+      logger.error('[sync] Queue processing failed:', error);
     } finally {
       this.isProcessing = false;
       // Retry-after-backoff must actually happen even without another online
@@ -174,9 +175,9 @@ class OfflineSyncService {
    * Get all queued actions
    */
   async getQueue(): Promise<SyncAction[]> {
-    const all = await storage.getAll<any>(STORES.DRAFTS);
+    const all = await storage.getAll<{ type?: string; data?: SyncAction }>(STORES.DRAFTS);
     return all
-      .filter((d) => d.type === 'sync-action')
+      .filter((d) => d.type === 'sync-action' && d.data)
       .map((d) => d.data as SyncAction)
       .sort((a, b) => a.timestamp - b.timestamp); // Oldest first
   }
@@ -267,17 +268,17 @@ class OfflineSyncService {
         case 'update-profile':
           return await this.updateProfile(action.data);
         default:
-          console.warn(`[sync] Unknown action type: ${action.type}`);
+          logger.warn(`[sync] Unknown action type: ${action.type}`);
           return true; // Remove from queue
       }
     } catch (error) {
-      console.error(`[sync] Action failed: ${action.type}`, error);
+      logger.error(`[sync] Action failed: ${action.type}`, error);
       action.error = error instanceof Error ? error.message : String(error);
       return false;
     }
   }
 
-  private async submitTest(data: any): Promise<boolean> {
+  private async submitTest(data: Record<string, unknown>): Promise<boolean> {
     const supabase = getSupabase();
     if (!supabase) return false;
 
@@ -285,7 +286,7 @@ class OfflineSyncService {
     return !error;
   }
 
-  private async sendMessage(data: any): Promise<boolean> {
+  private async sendMessage(data: Record<string, unknown>): Promise<boolean> {
     const supabase = getSupabase();
     if (!supabase) return false;
 
@@ -293,7 +294,7 @@ class OfflineSyncService {
     return !error;
   }
 
-  private async saveBookmark(data: any): Promise<boolean> {
+  private async saveBookmark(data: Record<string, unknown>): Promise<boolean> {
     const supabase = getSupabase();
     if (!supabase) return false;
 
@@ -301,14 +302,14 @@ class OfflineSyncService {
     return !error;
   }
 
-  private async updateProfile(data: any): Promise<boolean> {
+  private async updateProfile(data: Record<string, unknown>): Promise<boolean> {
     const supabase = getSupabase();
     if (!supabase) return false;
 
     const { error } = await supabase
       .from('profiles')
-      .update(data.updates)
-      .eq('id', data.userId);
+      .update(data.updates as Record<string, unknown>)
+      .eq('id', String(data.userId || ''));
     return !error;
   }
 
@@ -333,7 +334,7 @@ class OfflineSyncService {
         try {
           listener(status);
         } catch (error) {
-          console.error('[sync] Listener error:', error);
+          logger.error('[sync] Listener error:', error);
         }
       });
     });
@@ -387,7 +388,7 @@ export function useSyncStatus() {
 /**
  * Queue a test submission for sync
  */
-export function queueTestSubmission(testAttempt: any): Promise<string> {
+export function queueTestSubmission(testAttempt: Record<string, unknown>): Promise<string> {
   return offlineSync.queue({
     type: 'submit-test',
     data: testAttempt,
@@ -397,7 +398,7 @@ export function queueTestSubmission(testAttempt: any): Promise<string> {
 /**
  * Queue a chat message for sync
  */
-export function queueChatMessage(message: any): Promise<string> {
+export function queueChatMessage(message: Record<string, unknown>): Promise<string> {
   return offlineSync.queue({
     type: 'send-message',
     data: message,
@@ -407,7 +408,7 @@ export function queueChatMessage(message: any): Promise<string> {
 /**
  * Queue a bookmark for sync
  */
-export function queueBookmark(bookmark: any): Promise<string> {
+export function queueBookmark(bookmark: Record<string, unknown>): Promise<string> {
   return offlineSync.queue({
     type: 'save-bookmark',
     data: bookmark,
@@ -417,7 +418,7 @@ export function queueBookmark(bookmark: any): Promise<string> {
 /**
  * Queue a profile update for sync
  */
-export function queueProfileUpdate(userId: string, updates: any): Promise<string> {
+export function queueProfileUpdate(userId: string, updates: Record<string, unknown>): Promise<string> {
   return offlineSync.queue({
     type: 'update-profile',
     data: { userId, updates },

@@ -149,7 +149,7 @@ export const AddClassmateModal: React.FC<AddClassmateModalProps> = ({ onClose, v
               <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
             </Button>
           </div>
-          <p id="add-chat-requirement" className="text-[11px] text-slate-500">
+          <p id="add-chat-requirement" className="text-xs text-slate-500">
             {uniqueIdInput.trim()
               ? 'ID verify karke chat shuru karein.'
               : 'Pehle School-Connect ID daalein — tab Add & Chat active hoga.'}
@@ -241,7 +241,7 @@ export const AddClassmateModal: React.FC<AddClassmateModalProps> = ({ onClose, v
                   </div>
                 </div>
 
-                {/* Audit #3: a row action is a Button. The name stays "Chat" —
+                {/* a row action is a Button. The name stays "Chat" —
                     it is the contract the discovery tests and the muscle memory
                     of the list rely on. */}
                 <Button

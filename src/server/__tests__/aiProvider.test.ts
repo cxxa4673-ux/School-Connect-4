@@ -21,14 +21,11 @@ const state = vi.hoisted(() => ({
 
 vi.mock('@google/genai', () => ({
   GoogleGenAI: class {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     opts: any;
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     constructor(opts: any) {
       this.opts = opts;
     }
     models = {
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       generateContent: async (req: any) => {
         state.geminiCalls.push(req);
         if (state.geminiFailFirstCall && state.geminiCalls.length === 1) throw state.geminiFailFirstCall;

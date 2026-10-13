@@ -1,5 +1,6 @@
+import { logger } from '../../lib/logger';
 import React, { useState, useEffect, useContext } from 'react';
-import { GraduationCap, Loader2, RotateCcw, ShieldCheck, Sparkles, XCircle, Copy, ExternalLink, AlertTriangle, CheckCircle } from 'lucide-react';
+import { BookMarked, ClipboardCheck, GraduationCap, Loader2, RotateCcw, ShieldCheck, Sparkles, Users, XCircle, Copy, ExternalLink, AlertTriangle, CheckCircle } from 'lucide-react';
 import { AuthCard } from './AuthCard';
 import { GoogleLoginDoctor } from './GoogleLoginDoctor';
 import { AppContext } from '../../context/AppContext';
@@ -44,6 +45,18 @@ const LOGIN_LEGAL_LABEL: Record<LegalDocId, string> = {
   contact: 'Contact & Support',
   refund: 'Refund Policy',
 };
+
+/**
+ * What the left panel of the desktop login says. Copy mirrors the public
+ * landing page (`public/landing.html`) and carries no figures, so nothing here
+ * can drift from what the product actually does.
+ */
+const LOGIN_BENEFITS = [
+  { icon: ClipboardCheck, title: 'NTA-style CBT mocks', text: 'On-screen timer, question palette and negative marking, like the real exam.' },
+  { icon: BookMarked, title: 'A mistake notebook that fills itself', text: 'Every wrong answer is saved by chapter, so you know what to revise next.' },
+  { icon: Sparkles, title: 'Connect AI tutor', text: 'Step-by-step explanations, notes and flashcards whenever you ask.' },
+  { icon: Users, title: 'Four portals, one platform', text: 'Student, parent, teacher and institute each get their own screen.' },
+] as const;
 
 /** How long we wait for the OAuth handshake before declaring it failed. */
 const OAUTH_TIMEOUT_MS = 12000;
@@ -162,7 +175,7 @@ export const LoginPage: React.FC<{ brandHeadingLevel?: 1 | 2; compact?: boolean 
       markFallbackTried();
       clearOAuthUrl();
       setOauthPhase('switching');
-      console.warn(`[auth] Supabase Google failed (${why}) — completing with Firebase.`);
+      logger.warn(`[auth] Supabase Google failed (${why}) — completing with Firebase.`);
 
       const result = await signInWithGoogleViaFirebase();
       clearGoogleRoute();
@@ -251,32 +264,85 @@ export const LoginPage: React.FC<{ brandHeadingLevel?: 1 | 2; compact?: boolean 
   const checklist = googleRedirectUriChecklist();
   const originChecklist = googleOriginChecklist();
 
+  // The split layout (brand + benefits on the left, the card on the right) is
+  // for the full-page login. `compact` is the card embedded in the public SEO
+  // landing, which already carries its own content, so it stays a single column.
+  const brandHeadingCls = 'text-2xl sm:text-3xl font-extrabold text-slate-100 tracking-tight';
+  const brandHeading =
+    brandHeadingLevel === 2 ? (
+      <h2 className={brandHeadingCls}>School-Connect</h2>
+    ) : (
+      <h1 className={brandHeadingCls}>School-Connect</h1>
+    );
+
   return (
     <div
       className={`${
         // `compact`: the public SEO landing renders its own heading above this
         // card, so claiming the full viewport would push the sign-in form below
-        // the fold on a phone.
-        compact ? 'min-h-[62vh]' : 'min-h-screen'
-      } bg-slate-950 text-slate-100 flex flex-col items-center justify-center p-4 sm:p-6 font-sans relative overflow-hidden`}
+        // the fold on a phone. `dvh` (not `vh`) keeps the card clear of the
+        // mobile browser's collapsing address bar.
+        compact ? 'min-h-[62vh]' : 'min-h-dvh'
+      } bg-slate-950 text-slate-100 flex flex-col items-center justify-center px-4 sm:px-6 pt-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] font-sans relative overflow-hidden`}
     >
-      {/* Background glow accents */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-96 h-96 bg-blue-600/10 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-1/4 right-1/4 w-72 h-72 bg-cyan-600/10 rounded-full blur-3xl pointer-events-none" />
+      <div
+        className={
+          compact
+            ? 'w-full max-w-md relative z-10'
+            : 'w-full max-w-md sm:max-w-lg lg:max-w-5xl relative z-10 lg:grid lg:grid-cols-[1.05fr_1fr] lg:items-center lg:gap-16'
+        }
+      >
+      {/* Brand column. SEO: the public landing that wraps this card owns the
+          page's single H1 (see `components/seo/PublicSeoLanding.tsx`), so when it
+          is present the lockup steps down to an H2 — otherwise `?view=revise`
+          shipped two H1s. There is exactly ONE heading element here; the layout
+          moves it, it is never duplicated for a breakpoint. */}
+      <div className={compact ? 'text-center mb-6' : 'text-center lg:text-left mb-6 lg:mb-0'}>
+        <div className={`flex items-center justify-center gap-3 ${compact ? '' : 'lg:justify-start'}`}>
+          <span
+            aria-hidden="true"
+            className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-blue-600 to-cyan-600 shadow-lg shadow-blue-500/30"
+          >
+            <GraduationCap className="h-6 w-6 text-white" />
+          </span>
+          {brandHeading}
+        </div>
+        <p className="text-sm text-slate-400 mt-2">CBT &amp; AI Academic Ecosystem</p>
 
-      {/* Brand header.
-          SEO: the public landing that wraps this card owns the page's single H1
-          (see `components/seo/PublicSeoLanding.tsx`), so when it is present the
-          lockup steps down to an H2 — otherwise `?view=revise` shipped two H1s,
-          and the brand name is not what the page is about. */}
-      <div className="text-center mb-6 relative z-10">
-        {brandHeadingLevel === 2 ? (
-          <h2 className="text-3xl font-extrabold text-slate-100 tracking-tight">School-Connect</h2>
-        ) : (
-          <h1 className="text-3xl font-extrabold text-slate-100 tracking-tight">School-Connect</h1>
+        {compact ? null : (
+          <div className="hidden lg:block mt-10">
+            <p className="text-4xl xl:text-5xl font-extrabold leading-[1.1] tracking-tight text-slate-50 text-balance">
+              Turn every mistake into marks.
+            </p>
+            <p className="mt-4 max-w-md text-base leading-relaxed text-slate-400">
+              Practise on an exam-style screen, see exactly which chapters cost you marks, and fix them in short revision sessions.
+            </p>
+            <ul className="mt-8 space-y-5">
+              {LOGIN_BENEFITS.map(({ icon: Icon, title, text }) => (
+                <li key={title} className="flex items-start gap-3.5">
+                  <span
+                    aria-hidden="true"
+                    className="mt-0.5 grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-slate-800 bg-slate-900/80"
+                  >
+                    <Icon className="h-5 w-5 text-cyan-300" />
+                  </span>
+                  <span>
+                    <span className="block text-sm font-bold text-slate-100">{title}</span>
+                    <span className="block text-sm leading-relaxed text-slate-400">{text}</span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-8 flex items-center gap-2 text-xs text-slate-400">
+              <ShieldCheck className="h-4 w-4 text-emerald-300" aria-hidden="true" />
+              Free to start. Sign in with Google, email or mobile number.
+            </p>
+          </div>
         )}
-        <p className="text-sm text-slate-400 mt-1.5">CBT &amp; AI Academic Ecosystem</p>
       </div>
+
+      {/* Card column */}
+      <div className="w-full">
 
       {oauthPhase === 'processing' || oauthPhase === 'switching' ? (
         <div className="w-full max-w-md bg-slate-900/90 backdrop-blur-md border border-slate-800 rounded-2xl p-8 space-y-6 text-center shadow-2xl relative z-10 animate-scaleUp">
@@ -474,17 +540,14 @@ export const LoginPage: React.FC<{ brandHeadingLevel?: 1 | 2; compact?: boolean 
           <StandaloneAuthForm />
         </div>
       ) : (
-        <div className="w-full max-w-md bg-slate-900/90 backdrop-blur border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-2xl relative z-10 animate-scaleUp">
-          <div className="flex items-center justify-center gap-2 mb-4 lg:hidden">
-            <GraduationCap className="w-5 h-5 text-blue-400" />
-          </div>
+        <div className="w-full bg-slate-900/90 backdrop-blur border border-slate-800 rounded-2xl p-5 sm:p-7 shadow-2xl relative z-10 animate-scaleUp">
           {import.meta.env.DEV && app ? (
             <div className="mb-5 rounded-xl border border-amber-400/30 bg-amber-400/10 p-3">
               <div className="mb-2.5 flex items-center gap-2">
                 <Sparkles className="h-4 w-4 text-amber-300" />
                 <div>
                   <p className="text-xs font-bold text-amber-200">Development mock school</p>
-                  <p className="text-[10px] text-amber-200/70">Choose a connected profile to preview. Production me ye panel nahi aata.</p>
+                  <p className="text-xs text-amber-200/70">Choose a connected profile to preview. Production me ye panel nahi aata.</p>
                 </div>
               </div>
               <div className="grid grid-cols-2 gap-2">
@@ -516,28 +579,35 @@ export const LoginPage: React.FC<{ brandHeadingLevel?: 1 | 2; compact?: boolean 
       {/* All four legal/informational pages are reachable before signing in, so a
           visitor can read them without creating an account. The list comes from
           data/legalContent.ts — add a page there and it appears here too. */}
-      <div className="text-center mt-4 relative z-10">
-        <a href="/landing.html" className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-400 hover:text-blue-300 underline underline-offset-2">
+      <div className="text-center mt-5">
+        <a
+          href="/landing.html"
+          className="inline-flex min-h-11 items-center gap-1.5 px-2 text-sm font-semibold text-blue-400 hover:text-blue-300 underline underline-offset-2"
+        >
           Explore the platform — see how it works
           <span aria-hidden="true">→</span>
         </a>
       </div>
-      <nav aria-label="Legal information" className="flex flex-wrap justify-center gap-x-4 gap-y-1.5 text-xs text-slate-400 mt-3 relative z-10">
+      <nav aria-label="Legal information" className="flex flex-wrap justify-center gap-x-1 gap-y-0 text-xs text-slate-400 mt-1">
         {LEGAL_PAGE_ORDER.map((doc) => (
           <a
             key={doc}
             href={`?view=${LEGAL_VIEW_FOR_DOC[doc]}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="underline hover:text-white"
+            className="inline-flex min-h-9 items-center px-2 underline hover:text-white"
           >
             {LOGIN_LEGAL_LABEL[doc]} <span className="sr-only">(opens in a new tab)</span>
           </a>
         ))}
       </nav>
-      <p className="text-center text-xs text-slate-400 mt-4 relative z-10">
+      <p className="text-center text-xs text-slate-400 mt-2">
         © {new Date().getFullYear()} School-Connect · Secure Academic CBT Platform
       </p>
+      </div>
+      {/* /card column */}
+      </div>
+      {/* /split grid */}
     </div>
   );
 };

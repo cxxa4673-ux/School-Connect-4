@@ -68,14 +68,14 @@ describe('Admin institute badge and featured actions', () => {
 
     fireEvent.click(screen.getByRole('button', { name: /Verify/ }));
     await waitFor(() => expect(mocks.reviewAdminListing).toHaveBeenCalledWith('pending-1', true, '', profile, false));
-    await waitFor(() => expect(container.textContent).toContain('North Star School VERIFIED + live hai.'));
+    await waitFor(() => expect(container.textContent).toContain('North Star School is now VERIFIED and live.'));
 
     mocks.reviewAdminListing.mockClear();
     fireEvent.click(withinRow(pendingRow, /Reject/));
     await waitFor(() => expect(mocks.reviewAdminListing).toHaveBeenCalledWith(
       'pending-1',
       false,
-      'Platform admin ne listing reject ki — data review karke dobara bhejein.',
+      'Platform admin rejected the listing — please review your details and resubmit.',
       profile,
       false,
     ));
@@ -89,11 +89,11 @@ describe('Admin institute badge and featured actions', () => {
     await waitFor(() => expect(mocks.reviewAdminListing).toHaveBeenCalledWith(
       'approved-1',
       false,
-      'Platform admin ne VERIFIED badge wapas liya.',
+      'Platform admin revoked the VERIFIED badge.',
       profile,
       true,
     ));
-    await waitFor(() => expect(screen.getByText(/Riverdale Institute ka badge wapas liya/)).toBeTruthy());
+    await waitFor(() => expect(screen.getByText(/Revoked badge for Riverdale Institute/)).toBeTruthy());
   });
 
   it('features and unfeatures approved listings through the dedicated service', async () => {
@@ -113,7 +113,7 @@ describe('Admin institute badge and featured actions', () => {
 
     fireEvent.click(screen.getByRole('button', { name: /Verify/ }));
     expect(await screen.findByText('Permission was denied.')).toBeTruthy();
-    expect(screen.queryByText(/North Star School VERIFIED \+ live hai/)).toBeNull();
+    expect(screen.queryByText(/North Star School is now VERIFIED and live/)).toBeNull();
   });
 
   it('refreshes from the protected listing endpoint', async () => {

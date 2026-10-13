@@ -1,3 +1,4 @@
+import { logger } from '../lib/logger';
 import { PreparationProvider } from './PreparationContext';
 import React, { createContext, useContext, useState, useEffect, useRef, useCallback } from 'react';
 import type { Session } from '@supabase/supabase-js';
@@ -668,7 +669,7 @@ interface AppContextType {
   triggerAIQuickPrompt: (promptText: string) => void;
   isAILoading: boolean;
   setIsAILoading: (loading: boolean) => void;
-  launchAIBoosterPractice: (attempt: any) => void;
+  launchAIBoosterPractice: (attempt: Partial<TestAttempt> & { testTitle?: string; weakTopics?: string[]; topicStats?: Record<string, { accuracy?: number }>; subjectStats?: Record<string, { accuracy?: number }> }) => void;
   launchAIFormulaSheet: (topic?: string) => void;
 }
 
@@ -868,7 +869,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     }
   };
 
-  const saveLocal = (key: string, data: any) => {
+  const saveLocal = (key: string, data: unknown) => {
     try {
       localStorage.setItem(`sc_${key}`, JSON.stringify(data));
     } catch {
@@ -1524,7 +1525,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       next[idx] = { ...prev[idx], text: fresh.text };
       return next;
     });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentUser.targetExam, currentUser.name]);
 
 
@@ -1554,12 +1554,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         .slice(-60)
         .map(dropDeadImages)
     );
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [aiMessages, aiHistoryKey]);
 
   useEffect(() => {
     saveLocal(aiChatHistoryKey, aiChatHistory);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [aiChatHistory, aiChatHistoryKey]);
 
   const clearAiChat = () => {
@@ -2580,7 +2578,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       if (typeof document !== 'undefined') document.removeEventListener('visibilitychange', onWake);
       if (typeof window !== 'undefined') window.removeEventListener('focus', onWake);
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [browserOnline, isAuthenticated]);
 
   // One-time hydration: on a real (non-demo) Supabase session, load my
@@ -2644,7 +2641,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       liveTypingPublishRef.current = null;
       presence.close();
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [browserOnline, currentUser.id, presenceChannelId]);
 
   useEffect(() => {
@@ -2659,7 +2655,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     });
     if (!presence) return;
     return () => presence.close();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [browserOnline, currentUser.id, presenceChannelId]);
 
   // History/analytics are independent of the question bank, marketplace and
@@ -2829,7 +2824,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     return () => {
       cancelled = true;
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [browserOnline, currentUser.id, currentUser.role, currentUser.institutionId, currentUser.accountType, isAuthenticated, syncRetryCount]);
 
   // ── Compact question bank (cloud mode) ───────────────────────────────────
@@ -2890,7 +2884,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       });
     })();
     return () => { cancelled = true; };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentExam, browserOnline, currentUser.id, currentUser.role, isAuthenticated, syncRetryCount]);
 
   const hydrateQuestions = useCallback(async (rows: readonly Question[]): Promise<Question[]> => {
@@ -2944,7 +2937,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     });
     return () => { cancelled = true; };
     // Only re-evaluate on sign-in / account switch, not on every attempt change.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isAuthenticated, currentUser?.id]);
   const resumePaper = useCallback(() => {
     if (!resumablePaper) return;
@@ -3023,7 +3015,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   useEffect(() => {
     if (isAuthLoading || !isAuthenticated) return;
     if (consumeOAuthCallbackParams() && import.meta.env.DEV) {
-      console.info('[auth] OAuth callback params cleaned from the address bar');
+      logger.info('[auth] OAuth callback params cleaned from the address bar');
     }
   }, [isAuthLoading, isAuthenticated]);
 
@@ -3048,13 +3040,13 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       // `no-persisted-firebase-user` is the ordinary case for an email/password
       // account — not worth a warning on every tick.
       if (result.reason && result.reason !== 'no-persisted-firebase-user') {
-        console.warn(
+        logger.warn(
           `[auth] device session could not be upgraded to a Supabase session (${source}): ${result.reason}`
         );
       }
       return false;
     } catch (err) {
-      console.warn('[auth] session upgrade attempt threw; keeping the device session:', err);
+      logger.warn('[auth] session upgrade attempt threw; keeping the device session:', err);
       return false;
     } finally {
       sessionUpgradeInFlightRef.current = false;
@@ -3186,7 +3178,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       ]);
     } catch (err) {
       // A throwing check is not proof the account is gone.
-      console.warn('[auth] session verification threw; keeping the session:', err);
+      logger.warn('[auth] session verification threw; keeping the session:', err);
       return { dead: false, reason: (err as Error)?.message || 'verification error' };
     } finally {
       if (ceiling) clearTimeout(ceiling);
@@ -3211,7 +3203,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     // silent repair path keep working.
     const guard = requestAutomaticSignOut();
     if (!guard.allowed) {
-      console.error(
+      logger.error(
         `[auth] refusing automatic sign-out #${guard.recent + 1} within 30 minutes${
           reason ? ` (${reason})` : ''
         } — keeping the device session instead. Something is rejecting this session in a loop; automatic sign-out resumes in ~${Math.max(
@@ -3244,7 +3236,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       if (kept) void attemptSessionUpgrade('signout-guard');
       return;
     }
-    console.warn(
+    logger.warn(
       `[auth] server rejected this session${reason ? ` (${reason})` : ''} — signing out`
     );
     markIntentionalSignOut();
@@ -3345,7 +3337,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         // D: only send the user to onboarding when it genuinely was never
         // completed for THIS account — not on every token refresh.
         const done = isOnboardingComplete(authId);
-        if (import.meta.env.DEV) console.info(`[auth] session for ${profile.email || authId}: profile ready via ${source}, onboardingComplete=${done}`);
+        if (import.meta.env.DEV) logger.info(`[auth] session for ${profile.email || authId}: profile ready via ${source}, onboardingComplete=${done}`);
         setNeedsOnboarding(!done);
         if (mounted) setIsAuthLoading(false);
         return true;
@@ -3355,7 +3347,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       // Keep the VALID authenticated identity, but never leave the seeded guest
       // profile in its place: that scoped every NCERT progress write and route
       // decision to the wrong uid after an otherwise successful sign-in.
-      console.warn('[auth] profile unavailable; using an auth-identity shell while hydration retries');
+      logger.warn('[auth] profile unavailable; using an auth-identity shell while hydration retries');
       const fallback = buildProfileHydrationFallback(
         authId,
         activeSession.user.email,
@@ -3375,7 +3367,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         const { data } = await supabase.auth.getSession();
         return data.session ?? null;
       } catch (err) {
-        console.warn(`[auth] could not re-read persisted session after ${event}; leaving auth state unchanged if possible:`, err);
+        logger.warn(`[auth] could not re-read persisted session after ${event}; leaving auth state unchanged if possible:`, err);
         return null;
       }
     };
@@ -3395,7 +3387,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         if (!explicitSignOut) {
           const recovered = await recoverPersistedSupabaseSession(event);
           if (recovered?.user) {
-            if (import.meta.env.DEV) console.warn(`[auth] ${event} delivered a null session, but a persisted Supabase session exists — recovering instead of logging out`);
+            if (import.meta.env.DEV) logger.warn(`[auth] ${event} delivered a null session, but a persisted Supabase session exists — recovering instead of logging out`);
             await hydrateSupabaseSession(recovered, `${event}/recovered`);
             return;
           }
@@ -3407,7 +3399,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           try {
             const fallback = restoreLocalSession();
             if (fallback && !shouldClearStaleDemoOnMount(fallback, false)) {
-              console.info('[auth] subscribeAuth: no Supabase session, restoring local fallback');
+              logger.info('[auth] subscribeAuth: no Supabase session, restoring local fallback');
               setCurrentUser(fallback);
               setIsAuthenticated(true);
               // Say out loud what this shell is backed by, so the session
@@ -3431,7 +3423,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           // transient refresh race. Don't log out yet; retry once after a short
           // delay while keeping the spinner (so user doesn't see a flash login).
           if (event === 'INITIAL_SESSION' && hasRawSupabaseToken()) {
-            console.warn('[auth] INITIAL_SESSION null but raw token present — transient, retrying in 900ms');
+            logger.warn('[auth] INITIAL_SESSION null but raw token present — transient, retrying in 900ms');
             setTimeout(async () => {
               if (!mounted) return;
               const retry = await recoverPersistedSupabaseSession('retry');
@@ -3471,20 +3463,20 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         // session was really removed (logout in this tab/another tab), so it
         // should still land on the login page immediately.
         if (hasSeenSession && event !== 'SIGNED_OUT' && !explicitSignOut) {
-          console.warn(`[auth] session went null during ${event} — deferring to revalidation poll instead of signing out`);
+          logger.warn(`[auth] session went null during ${event} — deferring to revalidation poll instead of signing out`);
           if (mounted) setIsAuthLoading(false);
           return;
         }
 
         // No Supabase session on this device and no local fallback.
-        if (import.meta.env.DEV) console.info(`[auth] no Supabase session (event=${event}) — real sign-in required`);
+        if (import.meta.env.DEV) logger.info(`[auth] no Supabase session (event=${event}) — real sign-in required`);
         noteSessionBacking('none');
         setIsAuthenticated(false);
         if (mounted) setIsAuthLoading(false);
       } catch (err) {
         // Never force onboarding because a network call failed — that is what sent
         // already-onboarded users back to the Welcome screen (D).
-        console.warn('[auth] onAuthStateChange handler failed; leaving session state untouched:', err);
+        logger.warn('[auth] onAuthStateChange handler failed; leaving session state untouched:', err);
         if (mounted) setIsAuthLoading(false);
       }
     });
@@ -3587,7 +3579,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         if (verdict.noLocalSession) {
           noSessionTicks += 1;
           if (noSessionTicks < 3) {
-            console.warn(
+            logger.warn(
               `[auth] Supabase session disappeared behind the signed-in shell, tick ${noSessionTicks}/3`
             );
             return;
@@ -3867,7 +3859,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
               );
               setIsAuthenticated(true);
               setNeedsOnboarding(false);
-              console.warn('[auth] boot: profile unavailable; using an auth-identity shell while hydration retries');
+              logger.warn('[auth] boot: profile unavailable; using an auth-identity shell while hydration retries');
             }
             bootResolved = true;
             if (!cancelled) setIsAuthLoading(false);
@@ -3890,7 +3882,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
               setNeedsOnboarding(!isOnboardingComplete(fallback.id));
               bootResolved = true;
               if (!cancelled) setIsAuthLoading(false);
-              console.info('[auth] boot: restored local fallback session in supabase mode');
+              logger.info('[auth] boot: restored local fallback session in supabase mode');
               // Re-attach the API credential the login route signed for this
               // identity (a no-op when the stored token is still valid)...
               void adoptServerSessionFor(fallback);
@@ -3910,7 +3902,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         } catch (err) {
           // subscribeAuth remains the safety net — never crash the boot over a
           // failed eager restore.
-          console.warn('[auth] boot session restore failed; relying on onAuthStateChange:', err);
+          logger.warn('[auth] boot session restore failed; relying on onAuthStateChange:', err);
           if (!cancelled && !bootResolved) setIsAuthLoading(false);
           return;
         }
@@ -4012,7 +4004,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         clearPendingSignup(profile.email);
         setCurrentUser(profile);
         setNeedsOnboarding(!isOnboardingComplete(profile.id));
-        if (import.meta.env.DEV) console.info('[auth] delayed profile hydration recovered; durable sync resumed');
+        if (import.meta.env.DEV) logger.info('[auth] delayed profile hydration recovered; durable sync resumed');
       } catch {
         schedule();
       }
@@ -4037,7 +4029,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     // so the UI and the action never disagree — no button that silently does
     // nothing).
     if (!canSwitchRoles()) {
-      console.warn('[switchRole] Role switching is disabled in Supabase mode — sign in as that role instead.');
+      logger.warn('[switchRole] Role switching is disabled in Supabase mode — sign in as that role instead.');
       return;
     }
     if (INITIAL_PROFILES[role]) {
@@ -4096,7 +4088,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     if (import.meta.env.DEV) {
       // Dev-only: this line writes the signed-in user's email to the console,
       // which is fine on a laptop and not fine on a shared lab machine.
-      console.info(`[auth] applying profile ${profile.email || profile.id} (role=${profile.role})`);
+      logger.info(`[auth] applying profile ${profile.email || profile.id} (role=${profile.role})`);
     }
     setCurrentUser(profile);
     setIsAuthenticated(true);
@@ -4165,7 +4157,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           setIsAuthLoading(false);
         }
       } catch (err) {
-        console.warn('[auth] Firebase Google redirect completion failed:', err);
+        logger.warn('[auth] Firebase Google redirect completion failed:', err);
       }
     })();
     return () => {
@@ -4420,9 +4412,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         const res = await deleteAccountOnServer(deleteToken);
         serverWiped = res.ok;
         if (!res.ok) {
-          console.warn('[delete] server wipe failed, falling back to client-side wipe:', res.error);
+          logger.warn('[delete] server wipe failed, falling back to client-side wipe:', res.error);
         } else if (res.failures?.length) {
-          console.warn('[delete] server wipe reported partial failures:', res.failures.join(', '));
+          logger.warn('[delete] server wipe reported partial failures:', res.failures.join(', '));
         }
       }
       if (!serverWiped) {
@@ -4940,7 +4932,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       void refreshLinkStatusRef.current();
     }, 60000);
     return () => clearInterval(timer);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentView, currentUser.id, currentUser.role]);
 
   // ---- H8: parent-mirror event triggers ----------------------------------
@@ -5027,7 +5018,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       fireTestScoreTriggers(Object.values(childMirror).flatMap((m) => m.testAttempts));
     }
     fireDoubtTriggers();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentUser.id, currentUser.role, currentUser.notificationPrefs, testAttempts, childMirror, chatMessages, channels]);
 
   // ─── Institution ↔ student affiliation helpers (approval-gated) ──────────
@@ -5047,7 +5037,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         incomingInstitutionInvites: p.incoming_institution_invites || [] });
       if (result.institution) {
         const row = Object.fromEntries(Object.entries(result.institution).map(([k,v]) => [k.replace(/_([a-z])/g, (_, c) => c.toUpperCase()), v]));
-        setInstitution(normalizeInstitution({ ...row, id: p.institution_id || `inst_${currentUser.id}` }, institution));
+        setInstitution(normalizeInstitution({ ...row, id: p?.institution_id || `inst_${currentUser.id}` }, institution));
       }
       return result;
     }
@@ -5744,7 +5734,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           target.id,
           currentUser as unknown as Record<string, unknown>
         );
-        if (!res.ok) console.warn('[institution] could not move the student profile:', res.message);
+        if (!res.ok) logger.warn('[institution] could not move the student profile:', res.message);
       } else {
         const local = findLocalProfileBySchoolConnectId(cleanId);
         if (local) {
@@ -5816,7 +5806,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           row.batchId,
           currentUser as unknown as Record<string, unknown>
         ).catch((err) => {
-          console.warn('[institution] could not unlink the student profile:', (err as Error)?.message);
+          logger.warn('[institution] could not unlink the student profile:', (err as Error)?.message);
         });
       } else {
         const local = findLocalProfileBySchoolConnectId(cleanId);
@@ -6016,7 +6006,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     return () => {
       cancelled = true;
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isAuthenticated, currentUser?.id]);
 
   const importQuestionBank = (payload: { tests: Test[]; questions: Question[] }) => {
@@ -6082,7 +6071,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   // FIX(T-003): edit an owned test in place. Ownership mirrors deleteTest exactly
   // so the two helpers can never disagree about who may touch a row. Persistence
   // rides the existing `upsertCollection('tests', ...)` effect.
-  // FIX(2026-09-19 / S-2, audit): the display-name clause ("authorName === name")
+  // the display-name clause ("authorName === name")
   // used to live here — two users sharing a display name could each edit the
   // other's paper. Deletion had already moved to id-only; editing does too.
   // "Who authored this" is an id question, never a name question.
@@ -6436,23 +6425,47 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     const bus = new BroadcastChannel('sc_live_chat');
     liveBusRef.current = bus;
     bus.onmessage = (event: MessageEvent) => {
-      const data = event?.data as any;
+      const data = event?.data as {
+        type?: string;
+        message?: ChatMessage;
+        channelId?: string;
+        messageId?: string;
+        text?: string;
+        emoji?: string;
+        userId?: string;
+        name?: string;
+        at?: number;
+      } | null;
       if (!data || typeof data !== 'object') return;
       switch (data.type) {
         case 'message':
-          applyRemoteMessage(data.message as ChatMessage);
+          if (data.message) applyRemoteMessage(data.message);
           break;
         case 'typing':
-          applyRemoteTyping(data as any);
+          if (data.channelId && data.userId) {
+            applyRemoteTyping({
+              channelId: data.channelId,
+              userId: data.userId,
+              name: data.name || 'Member',
+              at: data.at || Date.now(),
+            });
+          }
           break;
         case 'edit':
-          applyRemotePatch(data.channelId, data.messageId, { text: data.text, isEdited: true });
+          if (data.channelId && data.messageId && typeof data.text === 'string') {
+            applyRemotePatch(data.channelId, data.messageId, { text: data.text, isEdited: true });
+          }
           break;
         case 'recall':
-          applyRemotePatch(data.channelId, data.messageId, { isDeleted: true, text: '', attachments: undefined });
+          if (data.channelId && data.messageId) {
+            applyRemotePatch(data.channelId, data.messageId, { isDeleted: true, text: '', attachments: undefined });
+          }
           break;
         case 'react':
-          applyRemoteReaction(data.channelId, data.messageId, data.emoji, data.userId);
+          if (data.channelId && data.messageId && data.emoji && data.userId) {
+            applyRemoteReaction(data.channelId, data.messageId, data.emoji, data.userId);
+          }
+          break;
           break;
         default:
           break;
@@ -6466,7 +6479,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       }
       liveBusRef.current = null;
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentUser.id]);
 
   /**
@@ -7379,7 +7391,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       if (ch) reconcilePeerOnChannel(ch, p.peerSc);
       else pendingReconcilesRef.current.push(p);
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [chatSyncNonce]);
 
   const addPeerChatByUniqueId = async (
@@ -7996,7 +8007,7 @@ id: uniqueLocalId('msg_ai'),
   };
 
   // Launch a targeted "booster practice" analysis for a given test attempt.
-  const launchAIBoosterPractice = (attempt: any) => {
+  const launchAIBoosterPractice: AppContextType['launchAIBoosterPractice'] = (attempt) => {
     setIsAIAssistantOpen(true);
     const testTitle = attempt?.testTitle || 'Mock Test';
     // M2: a parent tapping "Analyze" on the child's attempt must not send a

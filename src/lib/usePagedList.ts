@@ -188,7 +188,6 @@ export function usePagedList<Row, Extra = Record<string, never>>(
       cancelled = true;
     };
     // `key`/`pageSize` are folded into the cache scope; `version` forces a re-read.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [page, key, pageSize, version, enabled, entryKey]);
 
   // Idle prefetch of the next page (never counts, never shows a spinner).

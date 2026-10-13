@@ -15,6 +15,7 @@
  * screen would be worse than the truth.
  */
 
+import { logger } from '../lib/logger';
 import React, {
   createContext,
   useCallback,
@@ -203,11 +204,10 @@ export const CallProvider: React.FC<{ children: React.ReactNode }> = ({ children
         await mesh.handleSignal(signal.fromUserId, signal.kind, signal.payload);
         syncStreams();
       } catch (err) {
-        console.warn('[calls] signal handling failed:', err);
+        logger.warn('[calls] signal handling failed:', err);
         setError('The connection could not be completed.');
       }
     },
-    // eslint-disable-next-line react-hooks/exhaustive-deps
     [teardown]
   );
 
@@ -285,7 +285,7 @@ export const CallProvider: React.FC<{ children: React.ReactNode }> = ({ children
         try {
           await mesh.connectTo(peerId);
         } catch (err) {
-          console.warn('[calls] could not open a connection to', peerId, err);
+          logger.warn('[calls] could not open a connection to', peerId, err);
         }
       }
     },
@@ -685,7 +685,6 @@ export const CallProvider: React.FC<{ children: React.ReactNode }> = ({ children
     // change would drop the socket constantly, so it is intentionally kept out
     // of the dependency list and read via the latest render through a ref-free
     // closure recreated only when the user changes.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [browserOnline, currentUser?.id]);
 
   const value = useMemo<CallContextValue>(

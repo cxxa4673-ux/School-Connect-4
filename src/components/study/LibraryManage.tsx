@@ -336,7 +336,7 @@ export const LibraryManage: React.FC<{
           <Button variant="ghost"
             type="button"
             onClick={() => setDraft(emptyDraft(draft.classLevel, draft.contentType))}
-            className="text-[11px] text-slate-300 hover:text-white flex items-center gap-1"
+            className="text-xs text-slate-300 hover:text-white flex items-center gap-1"
           >
             <X className="w-3 h-3" /> cancel edit
           </Button>
@@ -452,11 +452,11 @@ export const LibraryManage: React.FC<{
           <Button variant="ghost"
           type="button"
           onClick={() => setCurrentView('seller-panel' as never)}
-          className="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] font-semibold text-slate-200"
+          className="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-200"
         >
           Meri bikri / earning ↗
         </Button>
-        <span className="text-[10px] text-slate-500">
+        <span className="text-xs text-slate-500">
             {isMap ? 'Image ya PDF' : 'PDF'}, max {Math.round(MAX_BOOK_BYTES / (1024 * 1024))}MB
             {isMap ? ' · mind map ek-page image sabse achhi dikhti hai' : ''}
           </span>
@@ -474,7 +474,7 @@ export const LibraryManage: React.FC<{
         </div>
 
         {draft.url && (
-          <p className="text-[10px] text-emerald-300 truncate">File taiyar: {draft.url}</p>
+          <p className="text-xs text-emerald-300 truncate">File taiyar: {draft.url}</p>
         )}
       </div>
 
@@ -487,7 +487,7 @@ export const LibraryManage: React.FC<{
       />
 
       {canChooseAudience && hasSchool && (
-        <div className="flex flex-wrap items-center gap-3 text-[11px]">
+        <div className="flex flex-wrap items-center gap-3 text-xs">
           <span className="text-slate-400">Kaun dekhega:</span>
           {(
             [
@@ -511,7 +511,7 @@ export const LibraryManage: React.FC<{
 
       {/* Book Store (team ne bola: koi bhi apni book bech sake) */}
       <div className="rounded-xl border border-amber-500/25 bg-amber-500/5 p-3 space-y-2">
-        <label className="flex items-center gap-2 text-[11px] text-amber-200 cursor-pointer">
+        <label className="flex items-center gap-2 text-xs text-amber-200 cursor-pointer">
           <input
             type="checkbox"
             checked={draft.publishToStore}
@@ -528,12 +528,12 @@ export const LibraryManage: React.FC<{
             aria-label="Book ka price"
             className="w-28 px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:ring-1 focus:ring-amber-500"
           />
-          <span className="text-[10px] text-slate-400">
+          <span className="text-xs text-slate-400">
             'Free' likho ya ₹ me daam. NCERT material free hi rahega.
           </span>
         </div>
         {draft.publishToStore && (
-          <ul className="text-[10px] text-slate-400 space-y-0.5">
+          <ul className="text-xs text-slate-400 space-y-0.5">
             <li>• Checklist: naam, type, subject, class, valid PDF link — sab bhara ho.</li>
             <li>• Paid book par aapka naam dikhega (rating sirf kharidne wale dete hain).</li>
           </ul>
@@ -548,7 +548,7 @@ export const LibraryManage: React.FC<{
         >
           {draft.id ? 'Save changes' : 'Publish to Library'}
         </Button>
-        <span className="text-[10px] text-slate-500">
+        <span className="text-xs text-slate-500">
           {isAdmin
             ? 'Admin: global material independent students ko bhi dikhega.'
             : 'Teacher: material sirf aapke school ke bacchon ko dikhega.'}
@@ -557,7 +557,7 @@ export const LibraryManage: React.FC<{
 
       {msg && (
         <p
-          className={`text-[11px] flex items-center gap-1.5 ${
+          className={`text-xs flex items-center gap-1.5 ${
             msg.kind === 'ok' ? 'text-emerald-300' : 'text-amber-300'
           }`}
         >
@@ -574,7 +574,7 @@ export const LibraryManage: React.FC<{
           sakte hain. Yeh links tabhi dikhte hain jab waqai publish hua ho. */}
       {published && (
         <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/5 p-3 space-y-2">
-          <p className="text-[11px] text-emerald-200">
+          <p className="text-xs text-emerald-200">
             <CheckCircle2 className="w-3.5 h-3.5 inline mr-1 align-[-2px]" />
             “{published.title}” ab live hai — kahan dikhegi:
           </p>
@@ -602,7 +602,7 @@ export const LibraryManage: React.FC<{
             >
               Meri books / bikri dekho ↗
             </Button>
-            <span className="text-[10px] text-slate-500">
+            <span className="text-xs text-slate-500">
               Library ki shelf me bhi class → subject → chapter ke saath dikhega.
             </span>
           </div>
@@ -611,7 +611,7 @@ export const LibraryManage: React.FC<{
 
       {mine.length > 0 && (
         <div className="pt-2 border-t border-slate-700/60">
-          <p className="text-[11px] uppercase tracking-wide text-slate-400 mb-2">
+          <p className="text-xs uppercase tracking-wide text-slate-400 mb-2">
             Mera material ({mine.length})
           </p>
           <ul className="space-y-1.5">
@@ -622,7 +622,7 @@ export const LibraryManage: React.FC<{
               >
                 <div className="min-w-0">
                   <p className="text-xs font-semibold truncate">{item.title}</p>
-                  <p className="text-[10px] text-slate-500">
+                  <p className="text-xs text-slate-500">
                     {item.contentType}
                     {item.classLevel ? ` · ${item.classLevel}` : ''}
                     {item.chapter ? ` · ${item.chapter}` : ''}

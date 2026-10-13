@@ -183,7 +183,14 @@ export const PublicInstitutesView: React.FC = () => {
               >
                   <div className="flex items-start gap-3">
                     {l.logo ? (
-                      <img src={l.logo} alt="" className="w-11 h-11 rounded-xl object-cover border border-slate-700" />
+                      <img
+                        src={l.logo}
+                        alt={`${l.name} logo`}
+                        width={44}
+                        height={44}
+                        loading="lazy"
+                        className="w-11 h-11 rounded-xl object-cover border border-slate-700"
+                      />
                     ) : (
                       <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 flex items-center justify-center font-extrabold text-white text-sm">
                         {(l.name || '?').slice(0, 2).toUpperCase()}
@@ -194,7 +201,7 @@ export const PublicInstitutesView: React.FC = () => {
                         <span className="truncate">{l.name}</span>
                         <ShieldCheck className="w-3.5 h-3.5 text-emerald-400 flex-shrink-0" />
                         {l.featured && (
-                          <span className="text-[9px] font-bold px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/40 flex-shrink-0">
+                          <span className="text-xs font-bold px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/40 flex-shrink-0">
                             ⭐ FEATURED
                           </span>
                         )}
@@ -206,12 +213,12 @@ export const PublicInstitutesView: React.FC = () => {
                   </div>
                   <div className="flex flex-wrap gap-1.5 mt-3">
                     {(l.batches || []).slice(0, 3).map((b) => (
-                      <span key={b.id} className="text-[10px] px-2 py-0.5 rounded bg-slate-800 border border-slate-700 text-slate-300">
+                      <span key={b.id} className="text-xs px-2 py-0.5 rounded bg-slate-800 border border-slate-700 text-slate-300">
                         {b.targetExam || b.name}
                       </span>
                     ))}
                     {(l.batches || []).length > 3 && (
-                      <span className="text-[10px] px-2 py-0.5 rounded bg-slate-800 border border-slate-700 text-slate-400">
+                      <span className="text-xs px-2 py-0.5 rounded bg-slate-800 border border-slate-700 text-slate-400">
                         +{(l.batches || []).length - 3}
                       </span>
                     )}

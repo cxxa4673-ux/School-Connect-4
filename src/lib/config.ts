@@ -20,6 +20,7 @@
  *     is enforced by RLS policies on the server (see supabase/migrations).
  */
 
+import { logger } from './logger';
 import { configuredValue } from './envValue';
 import {
   getPhoneOtpChannelPreference,
@@ -198,7 +199,7 @@ export async function loadRuntimeConfig(timeoutMs = 3000): Promise<void> {
         // needs this backend is dead on arrival, so say so where a deployer
         // will actually look (devtools console + the ?dev=1 login doctor).
         backendMissing = true;
-        console.warn(
+        logger.warn(
           '[config] /api/public-config answered 404 — this deployment has NO backend. ' +
             'No OTP email or SMS can be sent from this site, and the app is running in LOCAL mode. ' +
             'Check that the Vercel project serving THIS URL is the one connected to this repository ' +

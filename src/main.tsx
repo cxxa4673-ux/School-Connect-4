@@ -1,3 +1,4 @@
+import { logger } from './lib/logger';
 import {StrictMode} from 'react';
 import {createRoot} from 'react-dom/client';
 import {SpeedInsights} from '@vercel/speed-insights/react';
@@ -131,9 +132,9 @@ loadRuntimeConfig()
         testsCache.init(),
         userProgressCache.init(),
       ]);
-      if (import.meta.env.DEV) console.info('[storage] IndexedDB and caches initialized');
+      if (import.meta.env.DEV) logger.info('[storage] IndexedDB and caches initialized');
     } catch (err) {
-      console.warn('[storage] Initialization failed (non-blocking):', err);
+      logger.warn('[storage] Initialization failed (non-blocking):', err);
     }
   })
   .finally(() => {
@@ -142,7 +143,7 @@ loadRuntimeConfig()
     // in this browser only. Say it once, loudly, in the console of the deployed
     // site so the owner knows exactly which env vars are missing.
     if (getStorageMode() === 'local') {
-      console.warn(
+      logger.warn(
         '[config] No Supabase project in this build OR on the server ' +
           '(VITE_SUPABASE_URL / VITE_SUPABASE_ANON_KEY / SUPABASE_URL / SUPABASE_ANON_KEY are all empty). ' +
           'Accounts and data stay in this browser, and Google sign-in falls back to Firebase. ' +

@@ -15,6 +15,7 @@ import { useApp } from '../../context/AppContext';
 import { Button } from '../ui/Button';
 import { Chip } from '../ui/Chip';
 import { fetchPlatformAnalytics, purgePlatformTables, type PlatformAnalytics } from '../../services/platformContentService';
+import { MESSAGES } from '../../lib/messages';
 
 /**
  * What the purge can delete, split by whether it can ever be recreated.
@@ -28,7 +29,7 @@ const CONTENT_TABLES = [
 ] as const;
 
 const USER_DATA_TABLES = [
-  { id: 'test_attempts', label: 'Students ke test attempts' },
+  { id: 'test_attempts', label: MESSAGES.admin.analytics.studentTestAttemptsLabel },
   { id: 'bookmarks', label: 'Bookmarks' },
   { id: 'daily_goals', label: 'Daily goals' },
   { id: 'chat_messages', label: 'Chat messages' },
@@ -58,7 +59,7 @@ export const AdminAnalyticsPanel: React.FC = () => {
     setError('');
     const res = await fetchPlatformAnalytics(me);
     if (res.ok && res.data) setData(res.data.analytics);
-    else setError(res.message || 'Analytics load nahi hui.');
+    else setError(res.message || MESSAGES.admin.analytics.loadFailed);
     setLoading(false);
   }, [me]);
 
@@ -110,11 +111,11 @@ export const AdminAnalyticsPanel: React.FC = () => {
 
   const Card: React.FC<{ icon: React.ReactNode; label: string; value: React.ReactNode; sub?: string; tone?: string }> = ({ icon, label, value, sub, tone = 'text-slate-100' }) => (
     <div className="rounded-2xl bg-slate-900 border border-slate-800 p-3.5">
-      <div className="flex items-center gap-1.5 text-[10px] uppercase tracking-wider font-bold text-slate-500">
+      <div className="flex items-center gap-1.5 text-xs uppercase tracking-wider font-bold text-slate-500">
         {icon} {label}
       </div>
       <b className={`block text-xl mt-1 ${tone}`}>{value}</b>
-      {sub && <span className="text-[11px] text-slate-500">{sub}</span>}
+      {sub && <span className="text-xs text-slate-500">{sub}</span>}
     </div>
   );
 
@@ -125,11 +126,11 @@ export const AdminAnalyticsPanel: React.FC = () => {
     <div className="space-y-4">
       <div className="rounded-xl bg-blue-500/10 border border-blue-500/30 p-3 flex gap-2">
         <Info className="w-4 h-4 text-blue-400 flex-shrink-0 mt-0.5" />
-        <div className="text-[11px] text-blue-200 leading-relaxed">
-          <b>Ye analytics aapke upload se nahi, poore platform ki activity se banta hai.</b><br/>
-          Students ke registrations, test attempts, downloads — ye sab users ne kiya hai. Isliye aapne kuch upload nahi kiya to bhi yahan numbers dikhenge. Ye normal hai — platform pehle se active hai.
+        <div className="text-xs text-blue-200 leading-relaxed">
+          <b>These metrics reflect live platform-wide activity, not only your personal uploads.</b><br/>
+          Student registrations, test attempts, and downloads are aggregated across all users.
           <br/>
-          <span className="text-[10px] text-blue-300 mt-1 block">Agar platform naya hai aur 0 users hain, to yahan 0 dikhega. Agar users hain to counts dikhenge chahe aapne content upload kiya ho ya nahi.</span>
+          <span className="text-xs text-blue-300 mt-1 block">A fresh deployment with zero users shows 0 across all counters.</span>
         </div>
       </div>
 
@@ -137,8 +138,8 @@ export const AdminAnalyticsPanel: React.FC = () => {
         <div>
           <h3 className="font-bold text-slate-100 text-sm">📊 Platform Analytics</h3>
           <p className="text-xs text-slate-400 mt-0.5">
-            Kaunsa exam chal raha hai, kahan content kam hai — agla content isi se decide karo.<br/>
-            <span className="text-[10px] text-slate-500">Fresh deploy = 0. Purane test rows dikh rahe hain to Purge se hata sakte ho.</span>
+            Track active exam demand and identify where additional content is needed.<br/>
+            <span className="text-xs text-slate-500">Fresh deployment starts at 0. Use Purge to clear test rows if needed.</span>
           </p>
         </div>
         <div className="flex items-center gap-2">
@@ -157,13 +158,13 @@ export const AdminAnalyticsPanel: React.FC = () => {
       {purgeOpen && (
         <div className="rounded-2xl bg-rose-950/40 border border-rose-500/40 p-4 space-y-3">
           <div>
-            <h4 className="font-bold text-rose-100 text-sm">Kya delete karna hai?</h4>
-            <p className="text-[11px] text-rose-300 mt-0.5">Hard delete — undo nahi hota, backup nahi banta.</p>
+            <h4 className="font-bold text-rose-100 text-sm">Select tables to purge</h4>
+            <p className="text-xs text-rose-300 mt-0.5">Permanent deletion — cannot be undone and creates no backup.</p>
           </div>
 
           <div>
-            <p className="text-[10px] uppercase tracking-wider font-bold text-slate-400 mb-1.5">
-              Content — dobara upload ho sakta hai
+            <p className="text-xs uppercase tracking-wider font-bold text-slate-400 mb-1.5">
+              Content — can be re-uploaded
             </p>
             <div className="flex gap-1.5 flex-wrap">
               {CONTENT_TABLES.map((t) => (
@@ -173,8 +174,8 @@ export const AdminAnalyticsPanel: React.FC = () => {
           </div>
 
           <div>
-            <p className="text-[10px] uppercase tracking-wider font-bold text-amber-300 mb-1.5">
-              Users ka apna data — ye wapas nahi aata
+            <p className="text-xs uppercase tracking-wider font-bold text-amber-300 mb-1.5">
+              User data — cannot be recovered
             </p>
             <div className="flex gap-1.5 flex-wrap">
               {USER_DATA_TABLES.map((t) => (
@@ -184,14 +185,14 @@ export const AdminAnalyticsPanel: React.FC = () => {
           </div>
 
           {userDataPicked.length > 0 && (
-            <p className="text-[11px] text-amber-200 bg-amber-500/10 border border-amber-500/30 rounded-lg px-2.5 py-1.5">
-              ⚠ Aap students ka apna kaam delete kar rahe hain: {userDataPicked.map((t) => t.label).join(', ')}.
+            <p className="text-xs text-amber-200 bg-amber-500/10 border border-amber-500/30 rounded-lg px-2.5 py-1.5">
+              {MESSAGES.admin.analytics.purgeUserDataWarning(userDataPicked.map((t) => t.label).join(', '))}
             </p>
           )}
 
           <div className="flex items-center gap-2 flex-wrap">
-            <label className="text-[11px] text-rose-300">
-              Confirm karne ke liye <b className="text-rose-100">{purgePhrase}</b> type karein:
+            <label className="text-xs text-rose-300">
+              Type <b className="text-rose-100">{purgePhrase}</b> to confirm:
             </label>
             <input
               value={purgeTyped}
@@ -201,7 +202,7 @@ export const AdminAnalyticsPanel: React.FC = () => {
               className="px-3 py-1.5 rounded-lg bg-slate-900 border border-rose-500/40 text-rose-100 text-xs font-mono w-44 focus:outline-none focus:border-rose-400"
             />
             <Button variant="danger" size="sm" onClick={handlePurge} disabled={!purgeArmed || purging}>
-              {purging ? 'Delete ho raha…' : `${picked.size} table delete karein`}
+              {purging ? MESSAGES.admin.analytics.purgeInProgress : MESSAGES.admin.analytics.purgeAction(picked.size)}
             </Button>
             <Button variant="secondary" size="sm" onClick={closePurge}>Cancel</Button>
           </div>
@@ -217,9 +218,9 @@ export const AdminAnalyticsPanel: React.FC = () => {
         <>
           {/* Users */}
           <section>
-            <h4 className="text-xs font-bold text-slate-300 mb-2 inline-flex items-center gap-1.5"><Users className="w-3.5 h-3.5 text-blue-400" /> Users — ye aapne upload nahi kiye, users ne khud register kiya hai</h4>
+            <h4 className="text-xs font-bold text-slate-300 mb-2 inline-flex items-center gap-1.5"><Users className="w-3.5 h-3.5 text-blue-400" /> Registered users across the platform</h4>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5">
-              <Card icon={<GraduationCap className="w-3.5 h-3.5" />} label="Students" value={data.students} sub={`${data.independentStudents} independent · ${data.connectedStudents} institute se`} />
+              <Card icon={<GraduationCap className="w-3.5 h-3.5" />} label="Students" value={data.students} sub={`${data.independentStudents} independent · ${data.connectedStudents} institute-linked`} />
               <Card icon={<Users className="w-3.5 h-3.5" />} label="Teachers" value={data.teachers} />
               <Card icon={<BookOpen className="w-3.5 h-3.5" />} label="Institutes" value={data.institutes} />
               <Card icon={<FileQuestion className="w-3.5 h-3.5" />} label="Bank size" value={data.questions} sub={`${data.officialItems} official · ${data.teacherItems} teacher items`} />
@@ -228,20 +229,20 @@ export const AdminAnalyticsPanel: React.FC = () => {
 
           {/* Attempts */}
           <section>
-            <h4 className="text-xs font-bold text-slate-300 mb-2 inline-flex items-center gap-1.5"><ClipboardList className="w-3.5 h-3.5 text-emerald-400" /> Test Attempts — students ki activity se</h4>
+            <h4 className="text-xs font-bold text-slate-300 mb-2 inline-flex items-center gap-1.5"><ClipboardList className="w-3.5 h-3.5 text-emerald-400" /> Test Attempts — student activity</h4>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5">
               <Card icon={<ClipboardList className="w-3.5 h-3.5" />} label="Total" value={data.attempts} />
-              <Card icon={<ClipboardList className="w-3.5 h-3.5" />} label="Last 30 din" value={data.attempts30} tone="text-emerald-300" />
+              <Card icon={<ClipboardList className="w-3.5 h-3.5" />} label="Last 30 days" value={data.attempts30} tone="text-emerald-300" />
               <Card icon={<BookOpen className="w-3.5 h-3.5" />} label="Downloads" value={data.totalDownloads} sub="marketplace content" />
-              <Card icon={<FileQuestion className="w-3.5 h-3.5" />} label="Official content" value={data.officialItems} sub="aapne publish kiya" tone="text-indigo-300" />
+              <Card icon={<FileQuestion className="w-3.5 h-3.5" />} label="Official content" value={data.officialItems} sub="published by admin" tone="text-indigo-300" />
             </div>
           </section>
 
           {/* Attempts by exam */}
           <section className="rounded-2xl bg-slate-900 border border-slate-800 p-4">
-            <h4 className="text-xs font-bold text-slate-300 mb-3">Kaunsa exam sabse zyada chal raha hai → wahi ka content badhao</h4>
+            <h4 className="text-xs font-bold text-slate-300 mb-3">Attempts by exam track</h4>
             {examEntries.length === 0 ? (
-              <p className="text-xs text-slate-500">Abhi koi attempt nahi hua. Iska matlab students ne abhi tak koi test nahi diya — aapne upload nahi kiya isse iska koi lena-dena nahi.</p>
+              <p className="text-xs text-slate-500">{MESSAGES.admin.analytics.noAttemptsYet}</p>
             ) : (
               <div className="space-y-2">
                 {examEntries.map(([ex, n]) => (
@@ -260,19 +261,19 @@ export const AdminAnalyticsPanel: React.FC = () => {
           {/* Activity buckets + top tests */}
           <div className="grid md:grid-cols-2 gap-3">
             <section className="rounded-2xl bg-slate-900 border border-slate-800 p-4">
-              <h4 className="text-xs font-bold text-slate-300 mb-2">User activity buckets (paid-plan planning ke liye)</h4>
+              <h4 className="text-xs font-bold text-slate-300 mb-2">User activity buckets</h4>
               <div className="grid grid-cols-2 gap-2 text-xs">
                 <div className="rounded-xl bg-slate-800/50 border border-slate-800 p-2.5"><b className="text-slate-200">{data.userActivityBuckets.heavy || 0}</b><span className="block text-slate-500">Heavy (25+ attempts)</span></div>
                 <div className="rounded-xl bg-slate-800/50 border border-slate-800 p-2.5"><b className="text-slate-200">{data.userActivityBuckets.active || 0}</b><span className="block text-slate-500">Active (6–25)</span></div>
                 <div className="rounded-xl bg-slate-800/50 border border-slate-800 p-2.5"><b className="text-slate-200">{data.userActivityBuckets.light || 0}</b><span className="block text-slate-500">Light (1–5)</span></div>
-                <div className="rounded-xl bg-slate-800/50 border border-slate-800 p-2.5"><b className="text-slate-200">{data.userActivityBuckets.zero || 0}</b><span className="block text-slate-500">Bina attempt ke</span></div>
+                <div className="rounded-xl bg-slate-800/50 border border-slate-800 p-2.5"><b className="text-slate-200">{data.userActivityBuckets.zero || 0}</b><span className="block text-slate-500">No attempts yet</span></div>
               </div>
-              <p className="text-[10px] text-slate-600 mt-2">Aggregates only — kisi user ka naam/email nahi aata. Ye aapke uploads nahi, users ki activity hai.</p>
+              <p className="text-xs text-slate-600 mt-2">Aggregates only — individual user names or emails are not exposed here.</p>
             </section>
             <section className="rounded-2xl bg-slate-900 border border-slate-800 p-4">
               <h4 className="text-xs font-bold text-slate-300 mb-2">Top tests (attempts)</h4>
               {data.topTests.length === 0 ? (
-                <p className="text-xs text-slate-500">Abhi koi attempt nahi — students ne test dena shuru nahi kiya.</p>
+                <p className="text-xs text-slate-500">No test attempts recorded yet.</p>
               ) : (
                 <div className="space-y-1.5">
                   {data.topTests.map((t, i) => (

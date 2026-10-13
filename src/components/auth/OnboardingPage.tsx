@@ -86,7 +86,7 @@ export const OnboardingPage: React.FC = () => {
     if (phone && !/^[+]?[0-9][0-9\s-]{7,14}$/.test(phone)) {
       return 'Please enter a valid contact phone number (10-15 digits), or leave it empty.';
     }
-    // FIX(2026-09-19 / N-6, audit): the SAME field is range-checked when the
+    // the SAME field is range-checked when the
     // institution profile is edited (ProfileModal rejects anything outside
     // 1800…this year), but onboarding accepted `-5`/`9999999` straight through —
     // two write paths, two rules. One rule now, enforced at both doors.
@@ -262,7 +262,7 @@ export const OnboardingPage: React.FC = () => {
   const roleTitle = roleCards.find((r) => r.id === role)?.title || 'Student';
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex items-center justify-center p-4 font-sans">
+    <div className="min-h-dvh bg-slate-950 text-slate-100 flex items-center justify-center p-4 font-sans">
       <div className="w-full max-w-lg">
         {/* Header */}
         <div className="text-center mb-6">
@@ -275,7 +275,7 @@ export const OnboardingPage: React.FC = () => {
           <p className="text-sm text-slate-400 mt-1">
             Let's set up your profile so we can show the right dashboard.
           </p>
-          <p className="text-[11px] text-slate-500 mt-2">
+          <p className="text-xs text-slate-500 mt-2">
             Signed in as{' '}
             <span className="text-cyan-300">{currentUser.email}</span>
           </p>
@@ -304,7 +304,7 @@ export const OnboardingPage: React.FC = () => {
               />
             ))}
           </div>
-          <p className="text-center text-[11px] uppercase tracking-wide text-slate-500">
+          <p className="text-center text-xs uppercase tracking-wide text-slate-500">
             Step {step} of {TOTAL_STEPS}
           </p>
 
@@ -340,7 +340,7 @@ export const OnboardingPage: React.FC = () => {
                       <span className="block font-bold text-white text-sm">
                         {r.title}
                       </span>
-                      <span className="text-[10px] text-slate-400">
+                      <span className="text-xs text-slate-400">
                         {r.desc}
                       </span>
                     </Chip>
@@ -364,7 +364,7 @@ export const OnboardingPage: React.FC = () => {
                       Target Exam
                     </label>
                     <ExamTrackPicker id="onboarding-field-2" value={targetExam} onChange={setTargetExam} className={inputCls} />
-                    <p className="mt-1 text-[11px] text-slate-500">
+                    <p className="mt-1 text-xs text-slate-500">
                       Exam prep (PYQ) isi exam ke liye khulega.
                     </p>
                   </div>
@@ -404,7 +404,9 @@ export const OnboardingPage: React.FC = () => {
                     <select
                       id="onboarding-field-4"
                       value={teacherSubject}
-                      onChange={(e: any) => setTeacherSubject(e.target.value)}
+                      onChange={(e: React.ChangeEvent<HTMLSelectElement>) =>
+                        setTeacherSubject(e.target.value as import('../../types').SubjectName)
+                      }
                       className={inputCls}
                     >
                       {(
@@ -470,7 +472,7 @@ export const OnboardingPage: React.FC = () => {
                     onChange={(e) => setParentChildId(e.target.value)}
                     className={inputCls}
                   />
-                  <p className="text-[10px] text-emerald-200/70 mt-1.5">
+                  <p className="text-xs text-emerald-200/70 mt-1.5">
                     Saved for now — press Link ID on your Parent Mirror
                     dashboard to send the request. Your child appears once they
                     accept it. (Optional)
@@ -687,12 +689,12 @@ export const OnboardingPage: React.FC = () => {
                 </div>
               )}
               {role === 'parent' && parentChildId.trim() && (
-                <p className="text-[11px] text-emerald-300/90 pt-1">
+                <p className="text-xs text-emerald-300/90 pt-1">
                   Child ID saved — press Link ID on your dashboard to send the
                   request.
                 </p>
               )}
-              <p className="text-[11px] text-slate-500 pt-1">
+              <p className="text-xs text-slate-500 pt-1">
                 Review your details, then finish to open your dashboard.
               </p>
             </div>

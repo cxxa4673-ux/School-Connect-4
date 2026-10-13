@@ -1,4 +1,4 @@
-import type { Express, Request } from 'express';
+import type { Express, Request, RequestHandler, Response } from 'express';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import crypto from 'node:crypto';
 
@@ -31,7 +31,7 @@ function safeId(value: unknown): string {
   return String(value ?? '').trim().replace(/[^A-Za-z0-9_-]/g, '').slice(0, 100);
 }
 
-function unavailable(res: any) {
+function unavailable(res: Response) {
   return res.status(503).json({
     ok: false,
     code: 'BACKEND_NOT_CONFIGURED',
@@ -39,7 +39,7 @@ function unavailable(res: any) {
   });
 }
 
-function migrationRequired(res: any) {
+function migrationRequired(res: Response) {
   return res.status(503).json({
     ok: false,
     code: 'MIGRATION_MISSING',
@@ -47,7 +47,7 @@ function migrationRequired(res: any) {
   });
 }
 
-function dbError(res: any) {
+function dbError(res: Response) {
   return res.status(500).json({
     ok: false,
     code: 'DB_ERROR',
@@ -62,8 +62,8 @@ function dbError(res: any) {
  */
 export function registerPlatformCommerce(
   app: Express,
-  auth: any,
-  limiter: any,
+  auth: RequestHandler,
+  limiter: RequestHandler,
   getDb: () => SupabaseClient | null,
   isPlatformAdminEmail: (email: unknown) => boolean,
 ) {
@@ -73,7 +73,7 @@ export function registerPlatformCommerce(
     const email = String(user?.email || '').trim();
     return id && isPlatformAdminEmail(email) ? { id, email } : null;
   };
-  const denied = (res: any) => res.status(403).json({
+  const denied = (res: Response) => res.status(403).json({
     ok: false,
     code: 'NOT_PLATFORM_ADMIN',
     message: 'Only an explicitly configured Platform Admin can open finance records.',
@@ -122,7 +122,7 @@ export function registerPlatformCommerce(
     }
   };
 
-  app.get('/api/platform-admin/commerce/orders', auth, limiter, async (req: Request, res: any) => {
+  app.get('/api/platform-admin/commerce/orders', auth, limiter, async (req: Request, res: Response) => {
     if (!platformAdmin(req)) return denied(res);
     const db = getDb();
     if (!db) return unavailable(res);
@@ -174,7 +174,7 @@ export function registerPlatformCommerce(
     }
   });
 
-  app.get('/api/platform-admin/commerce/payouts', auth, limiter, async (req: Request, res: any) => {
+  app.get('/api/platform-admin/commerce/payouts', auth, limiter, async (req: Request, res: Response) => {
     if (!platformAdmin(req)) return denied(res);
     const db = getDb();
     if (!db) return unavailable(res);
@@ -202,7 +202,7 @@ export function registerPlatformCommerce(
     }
   });
 
-  app.post('/api/platform-admin/commerce/payouts/settle', auth, limiter, async (req: Request, res: any) => {
+  app.post('/api/platform-admin/commerce/payouts/settle', auth, limiter, async (req: Request, res: Response) => {
     const admin = platformAdmin(req);
     if (!admin) return denied(res);
     const db = getDb();
@@ -254,7 +254,7 @@ export function registerPlatformCommerce(
     }
   });
 
-  app.post('/api/platform-admin/commerce/support/resolve', auth, limiter, async (req: Request, res: any) => {
+  app.post('/api/platform-admin/commerce/support/resolve', auth, limiter, async (req: Request, res: Response) => {
     const admin = platformAdmin(req);
     if (!admin) return denied(res);
     const db = getDb();
@@ -298,7 +298,7 @@ export function registerPlatformCommerce(
     }
   });
 
-  app.get('/api/platform-admin/commerce/audit', auth, limiter, async (req: Request, res: any) => {
+  app.get('/api/platform-admin/commerce/audit', auth, limiter, async (req: Request, res: Response) => {
     if (!platformAdmin(req)) return denied(res);
     const db = getDb();
     if (!db) return unavailable(res);

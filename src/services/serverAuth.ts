@@ -15,7 +15,7 @@
  * The app-level session (sc_auth_session) and the credential the API accepts are
  * two different things. A user can look fully signed in (avatar, sidebar, streak)
  * while the token those endpoints need is missing or expired — the login flows
- * tolerate a failed Google/OTP → Supabase exchange with only a console.warn, and
+ * tolerate a failed Google/OTP → Supabase exchange with only a logger.warn, and
  * a token that expired while the tab slept is never proactively refreshed. That
  * combination is what produced "Invalid or expired session token." on buttons for
  * a visibly logged-in user, and "AI features ke liye sign-in zaroori hai" for the
@@ -30,6 +30,7 @@
  *      without any user-visible error.
  */
 
+import { logger } from '../lib/logger';
 import {
   ensureServerToken,
   getServerTokenSync,
@@ -256,7 +257,7 @@ export function explainAuthFailure(
       // explanation) belongs in the console, not in a student's error toast —
       // rendered copy must stay actionable for the person who cannot fix a
       // server config. The user still gets an honest, non-blaming message.
-      console.warn('[serverAuth] SERVER_AUTH_NOT_CONFIGURED:', text || 'server cannot verify logins');
+      logger.warn('[serverAuth] SERVER_AUTH_NOT_CONFIGURED:', text || 'server cannot verify logins');
       return (
         'Is kaam ke liye server par login verify karne ki service chalu nahi hai. ' +
         'Aapka account theek hai — email/OTP ya Google se sign in karein, ya thodi der me dobara koshish karein.'
@@ -272,7 +273,7 @@ export function explainAuthFailure(
     default:
       if (status === 403) {
         // Signed in, wrong role. Re-login cannot fix this, so do not suggest it.
-        if (text) console.warn('[serverAuth] 403 from server:', text);
+        if (text) logger.warn('[serverAuth] 403 from server:', text);
         return (
           'Aapke account ko ye kaam karne ki permission nahi hai. ' +
           'Sahi role wale account se sign in karein (student / parent / teacher / institution).'
@@ -283,7 +284,7 @@ export function explainAuthFailure(
         // detail for whoever is debugging, not guidance for the person staring
         // at the screen — authorizedFetch() has already refreshed and retried
         // once, so reaching here means a real re-login is needed. Say so.
-        if (text) console.warn(`[serverAuth] 401 from server:`, text);
+        if (text) logger.warn(`[serverAuth] 401 from server:`, text);
         return (
           unauthorizedFallback ||
           'Your session has expired. Please sign in again and retry. (Session verify nahi hua — logout karke dobara sign-in karein.)'

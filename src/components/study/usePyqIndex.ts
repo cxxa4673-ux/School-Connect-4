@@ -45,7 +45,6 @@ export function usePyqIndex(): {
       questionsByKnowledge.set(k.id, [...(questionsByKnowledge.get(k.id) || []), ...list]);
     });
     return { byKnowledge, questionsByKnowledge };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [questions, currentExam, items, scopeKey]);
 
   return {

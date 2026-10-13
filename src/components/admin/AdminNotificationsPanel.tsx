@@ -27,6 +27,7 @@ import {
 } from '../../services/platformNotificationService';
 import { useApp } from '../../context/AppContext';
 import { Button } from '../ui/Button';
+import { MESSAGES } from '../../lib/messages';
 
 const AUDIENCES: Array<{
   id: PlatformNotificationAudience;
@@ -149,14 +150,14 @@ export const AdminNotificationsPanel: React.FC = () => {
       }
       setHistoryMoreError('');
       setResultTone('success');
-      setResultMessage(`${AUDIENCE_LABEL[audience]} ke liye notification publish ho gayi. Open app sessions ise ek minute ke andar dekhenge; saved notice ${expiresInDays} din tak next visit par bhi mil sakta hai.`);
+      setResultMessage(MESSAGES.admin.notifications.publishedSuccess(AUDIENCE_LABEL[audience], expiresInDays));
       setTitle('');
       setBody('');
       setClickUrl('');
       return;
     }
     setResultTone('error');
-    setResultMessage(displayError(result.message || '', 'Notification send nahi hui. Backend setup check karke dobara try karein.'));
+    setResultMessage(displayError(result.message || '', MESSAGES.admin.notifications.sendFailed));
   };
 
   const retract = async (event: React.FormEvent, notice: PlatformNotification) => {
@@ -175,7 +176,7 @@ export const AdminNotificationsPanel: React.FC = () => {
       return;
     }
     setResultTone('error');
-    setResultMessage(displayError(result.message || '', 'Notice retract nahi hui. History refresh karke status check karein.'));
+    setResultMessage(displayError(result.message || '', MESSAGES.admin.notifications.retractFailed));
   };
 
   const selectedAudience = AUDIENCES.find((item) => item.id === audience)!;
@@ -183,10 +184,9 @@ export const AdminNotificationsPanel: React.FC = () => {
   return (
     <div className="space-y-5" data-testid="admin-notifications-panel">
       <section className="relative overflow-hidden rounded-3xl border border-amber-300/15 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-amber-400/10 via-slate-900 to-slate-950 p-5 sm:p-7">
-        <div aria-hidden="true" className="pointer-events-none absolute -right-10 -top-16 h-52 w-52 rounded-full bg-orange-400/10 blur-3xl" />
         <div className="relative flex flex-wrap items-start justify-between gap-4">
           <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2 rounded-full border border-amber-300/20 bg-amber-300/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.17em] text-amber-200">
+            <div className="inline-flex items-center gap-2 rounded-full border border-amber-300/20 bg-amber-300/10 px-3 py-1 text-xs font-bold uppercase tracking-[0.17em] text-amber-200">
               <BellRing className="h-3.5 w-3.5" /> Audience messaging
             </div>
             <h2 className="mt-3 text-2xl font-bold tracking-tight text-slate-100 sm:text-3xl">Push a platform update</h2>
@@ -218,7 +218,7 @@ export const AdminNotificationsPanel: React.FC = () => {
           )}
 
           <fieldset className="mt-5">
-            <legend className="mb-2 text-[11px] font-bold uppercase tracking-wide text-slate-400">Send to</legend>
+            <legend className="mb-2 text-xs font-bold uppercase tracking-wide text-slate-400">Send to</legend>
             <div className="grid gap-2 sm:grid-cols-2">
               {AUDIENCES.map((item) => (
                 <label
@@ -236,7 +236,7 @@ export const AdminNotificationsPanel: React.FC = () => {
                   <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-slate-900 ${item.color}`}>{item.icon}</span>
                   <span className="min-w-0 flex-1">
                     <span className="block text-xs font-semibold text-slate-100">{item.label}</span>
-                    <span className="mt-0.5 block text-[10px] text-slate-500">{item.detail}</span>
+                    <span className="mt-0.5 block text-xs text-slate-500">{item.detail}</span>
                   </span>
                   {audience === item.id && <Check className={`h-4 w-4 shrink-0 ${item.color}`} />}
                 </label>
@@ -247,8 +247,8 @@ export const AdminNotificationsPanel: React.FC = () => {
           <div className="mt-5 space-y-3">
             <div>
               <div className="mb-1.5 flex items-center justify-between gap-2">
-                <label htmlFor="platform-notification-title" className="text-[11px] font-semibold text-slate-300">Title</label>
-                <span className="text-[10px] tabular-nums text-slate-600">{title.length}/90</span>
+                <label htmlFor="platform-notification-title" className="text-xs font-semibold text-slate-300">Title</label>
+                <span className="text-xs tabular-nums text-slate-600">{title.length}/90</span>
               </div>
               <input
                 id="platform-notification-title"
@@ -261,8 +261,8 @@ export const AdminNotificationsPanel: React.FC = () => {
             </div>
             <div>
               <div className="mb-1.5 flex items-center justify-between gap-2">
-                <label htmlFor="platform-notification-body" className="text-[11px] font-semibold text-slate-300">Message</label>
-                <span className="text-[10px] tabular-nums text-slate-600">{body.length}/360</span>
+                <label htmlFor="platform-notification-body" className="text-xs font-semibold text-slate-300">Message</label>
+                <span className="text-xs tabular-nums text-slate-600">{body.length}/360</span>
               </div>
               <textarea
                 id="platform-notification-body"
@@ -276,7 +276,7 @@ export const AdminNotificationsPanel: React.FC = () => {
             </div>
             <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_150px]">
               <div>
-                <label htmlFor="platform-notification-link" className="mb-1.5 block text-[11px] font-semibold text-slate-300">Optional in-app link</label>
+                <label htmlFor="platform-notification-link" className="mb-1.5 block text-xs font-semibold text-slate-300">Optional in-app link</label>
                 <div className="relative">
                   <Link2 className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
                   <input
@@ -290,7 +290,7 @@ export const AdminNotificationsPanel: React.FC = () => {
                 </div>
               </div>
               <div>
-                <label htmlFor="platform-notification-expiry" className="mb-1.5 block text-[11px] font-semibold text-slate-300">Keep for</label>
+                <label htmlFor="platform-notification-expiry" className="mb-1.5 block text-xs font-semibold text-slate-300">Keep for</label>
                 <select
                   id="platform-notification-expiry"
                   value={expiresInDays}
@@ -339,7 +339,7 @@ export const AdminNotificationsPanel: React.FC = () => {
           <section className="overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/80" aria-label="Notification preview">
             <div className="flex items-center justify-between border-b border-slate-800 px-4 py-3">
               <div>
-                <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-slate-500">Recipient preview</p>
+                <p className="text-xs font-bold uppercase tracking-[0.14em] text-slate-500">Recipient preview</p>
                 <p className="mt-1 text-xs font-semibold text-slate-200">{selectedAudience.label}</p>
               </div>
               <span className="grid h-9 w-9 place-items-center rounded-full border border-amber-300/15 bg-amber-300/10 text-amber-200"><BellRing className="h-4 w-4" /></span>
@@ -347,7 +347,7 @@ export const AdminNotificationsPanel: React.FC = () => {
             <div className="p-4 sm:p-5">
               <div className="mx-auto max-w-sm rounded-[1.6rem] border border-slate-700 bg-slate-950 p-3 shadow-2xl shadow-black/30">
                 <div className="mb-3 flex items-center justify-between px-1">
-                  <span className="text-[10px] font-semibold text-slate-500">NOW</span>
+                  <span className="text-xs font-semibold text-slate-500">NOW</span>
                   <span className="h-1 w-10 rounded-full bg-slate-700" />
                 </div>
                 <div className="rounded-2xl border border-amber-300/15 bg-gradient-to-br from-amber-300/[0.10] via-slate-900 to-slate-900 p-3.5">
@@ -355,17 +355,17 @@ export const AdminNotificationsPanel: React.FC = () => {
                     <span className="grid h-8 w-8 shrink-0 place-items-center rounded-xl bg-amber-300/10 text-amber-200"><BellRing className="h-4 w-4" /></span>
                     <div className="min-w-0 flex-1">
                       <div className="flex items-start justify-between gap-2">
-                        <p className="text-[11px] font-bold text-slate-100">School-Connect</p>
-                        <span className="text-[9px] text-slate-500">now</span>
+                        <p className="text-xs font-bold text-slate-100">School-Connect</p>
+                        <span className="text-xs text-slate-500">now</span>
                       </div>
                       <p className="mt-1 break-words text-xs font-semibold text-amber-100">{title.trim() || 'Your notification title'}</p>
-                      <p className="mt-1 break-words text-[11px] leading-5 text-slate-300">{body.trim() || 'Your message will appear here before you send it.'}</p>
+                      <p className="mt-1 break-words text-xs leading-5 text-slate-300">{body.trim() || 'Your message will appear here before you send it.'}</p>
                     </div>
                   </div>
-                  {clickUrl.trim() && <div className="mt-3 border-t border-slate-700/70 pt-2 text-[10px] font-semibold text-cyan-300">Open update <ChevronRight className="inline h-3.5 w-3.5" /></div>}
+                  {clickUrl.trim() && <div className="mt-3 border-t border-slate-700/70 pt-2 text-xs font-semibold text-cyan-300">Open update <ChevronRight className="inline h-3.5 w-3.5" /></div>}
                 </div>
               </div>
-              <p className="mt-4 flex items-start gap-2 text-[11px] leading-5 text-slate-500">
+              <p className="mt-4 flex items-start gap-2 text-xs leading-5 text-slate-500">
                 <Clock3 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-300" />
                 Open sessions check for new notices about once a minute. Browser alerts also appear when the user has already allowed notifications; fully closed-app push needs separate VAPID subscription setup.
               </p>
@@ -375,10 +375,10 @@ export const AdminNotificationsPanel: React.FC = () => {
           <section className="rounded-2xl border border-slate-800 bg-slate-900/70 p-4" aria-labelledby="notification-history-title">
             <div className="mb-3 flex items-start justify-between gap-3">
               <div>
-                <p className="text-[10px] font-bold uppercase tracking-wide text-slate-500">Recent sends</p>
+                <p className="text-xs font-bold uppercase tracking-wide text-slate-500">Recent sends</p>
                 <h3 id="notification-history-title" className="mt-1 text-sm font-bold text-slate-100">Notification history</h3>
               </div>
-              <span className="rounded-lg border border-slate-800 bg-slate-950 px-2 py-1 text-[10px] tabular-nums text-slate-500">{notifications.length}</span>
+              <span className="rounded-lg border border-slate-800 bg-slate-950 px-2 py-1 text-xs tabular-nums text-slate-500">{notifications.length}</span>
             </div>
             {loading ? (
               <div className="space-y-2">{[0, 1].map((item) => <div key={item} className="h-14 animate-pulse rounded-xl bg-slate-800/80" />)}</div>
@@ -393,19 +393,19 @@ export const AdminNotificationsPanel: React.FC = () => {
                   return (
                     <article key={notice.id} className="rounded-xl border border-slate-800 bg-slate-950/55 p-3">
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="inline-flex min-w-0 items-center gap-1.5 text-[10px] font-semibold text-amber-200"><Users className="h-3.5 w-3.5 shrink-0" /><span className="truncate">{AUDIENCE_LABEL[notice.target_role]}</span></span>
-                        <div className="flex items-center gap-2"><span className={`rounded-full border px-2 py-0.5 text-[9px] font-bold uppercase tracking-wide ${notice.retracted_at ? 'border-rose-400/20 bg-rose-400/10 text-rose-100' : active ? 'border-emerald-400/20 bg-emerald-400/10 text-emerald-100' : 'border-slate-700 bg-slate-800/60 text-slate-400'}`}>{stateLabel}</span><span className="shrink-0 text-[9px] text-slate-600">{formatDate(notice.created_at)}</span></div>
+                        <span className="inline-flex min-w-0 items-center gap-1.5 text-xs font-semibold text-amber-200"><Users className="h-3.5 w-3.5 shrink-0" /><span className="truncate">{AUDIENCE_LABEL[notice.target_role]}</span></span>
+                        <div className="flex items-center gap-2"><span className={`rounded-full border px-2 py-0.5 text-xs font-bold uppercase tracking-wide ${notice.retracted_at ? 'border-rose-400/20 bg-rose-400/10 text-rose-100' : active ? 'border-emerald-400/20 bg-emerald-400/10 text-emerald-100' : 'border-slate-700 bg-slate-800/60 text-slate-400'}`}>{stateLabel}</span><span className="shrink-0 text-xs text-slate-600">{formatDate(notice.created_at)}</span></div>
                       </div>
                       <p className="mt-2 truncate text-xs font-semibold text-slate-200" title={notice.title}>{notice.title}</p>
-                      <p className="mt-1 line-clamp-2 text-[10px] leading-4 text-slate-500">{notice.body}</p>
-                      <p className="mt-2 text-[9px] text-slate-600">{notice.retracted_at ? `Retracted ${formatDate(notice.retracted_at)}` : `Expires ${formatDate(notice.expires_at)}`}{notice.retracted_by_email ? ` · by ${notice.retracted_by_email}` : ''}</p>
-                      {notice.retracted_at && notice.retraction_reason && <p className="mt-2 rounded-lg border border-rose-400/10 bg-rose-400/[0.04] p-2 text-[10px] leading-4 text-rose-100/80"><b>Retraction reason:</b> {notice.retraction_reason}</p>}
+                      <p className="mt-1 line-clamp-2 text-xs leading-4 text-slate-500">{notice.body}</p>
+                      <p className="mt-2 text-xs text-slate-600">{notice.retracted_at ? `Retracted ${formatDate(notice.retracted_at)}` : `Expires ${formatDate(notice.expires_at)}`}{notice.retracted_by_email ? ` · by ${notice.retracted_by_email}` : ''}</p>
+                      {notice.retracted_at && notice.retraction_reason && <p className="mt-2 rounded-lg border border-rose-400/10 bg-rose-400/[0.04] p-2 text-xs leading-4 text-rose-100/80"><b>Retraction reason:</b> {notice.retraction_reason}</p>}
                       {active && (retractFor === notice.id ? (
                         <form onSubmit={(event) => void retract(event, notice)} className="mt-3 space-y-2 rounded-xl border border-slate-800 bg-slate-900/70 p-3">
-                          <label className="block text-[10px] font-semibold text-slate-300" htmlFor={`notice-retraction-reason-${notice.id}`}>Why retract “{notice.title}”?
-                            <textarea id={`notice-retraction-reason-${notice.id}`} value={retractReason} onChange={(event) => setRetractReason(event.target.value)} minLength={3} maxLength={500} rows={2} required placeholder="Enter a reason (3–500 characters)." className="mt-2 w-full resize-y rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-[11px] leading-5 text-slate-100 outline-none placeholder:text-slate-600 focus:border-rose-300/40" />
+                          <label className="block text-xs font-semibold text-slate-300" htmlFor={`notice-retraction-reason-${notice.id}`}>Why retract “{notice.title}”?
+                            <textarea id={`notice-retraction-reason-${notice.id}`} value={retractReason} onChange={(event) => setRetractReason(event.target.value)} minLength={3} maxLength={500} rows={2} required placeholder="Enter a reason (3–500 characters)." className="mt-2 w-full resize-y rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-xs leading-5 text-slate-100 outline-none placeholder:text-slate-600 focus:border-rose-300/40" />
                           </label>
-                          <p className="flex items-start gap-1.5 text-[9px] leading-4 text-amber-100/70"><AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" />Future inbox syncs stop; notifications already delivered cannot be recalled.</p>
+                          <p className="flex items-start gap-1.5 text-xs leading-4 text-amber-100/70"><AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" />Future inbox syncs stop; notifications already delivered cannot be recalled.</p>
                           <div className="flex justify-end gap-2"><Button type="button" variant="ghost" size="sm" onClick={() => { setRetractFor(''); setRetractReason(''); }} disabled={Boolean(retractingId)}>Cancel</Button><Button type="submit" variant="danger" size="sm" disabled={retractReason.trim().length < 3 || Boolean(retractingId)} loading={retractingId === notice.id}><EyeOff className="h-3.5 w-3.5" />Confirm retract</Button></div>
                         </form>
                       ) : (
@@ -415,15 +415,15 @@ export const AdminNotificationsPanel: React.FC = () => {
                   );
                 })}
               </div>
-              {historyMoreError && <p role="alert" className="mt-3 rounded-lg border border-rose-400/20 bg-rose-400/[0.06] p-2.5 text-[10px] leading-4 text-rose-100">{historyMoreError}</p>}
+              {historyMoreError && <p role="alert" className="mt-3 rounded-lg border border-rose-400/20 bg-rose-400/[0.06] p-2.5 text-xs leading-4 text-rose-100">{historyMoreError}</p>}
               {historyHasMore && <div className="mt-3 flex justify-center"><Button variant="secondary" size="sm" onClick={() => void loadMore()} loading={loadingMore} disabled={loading || loadingMore || Boolean(retractingId)}><ChevronRight className="h-3.5 w-3.5" />Load older notices</Button></div>}
-              <p className="mt-3 text-center text-[9px] text-slate-600">{notifications.length} saved notice{notifications.length === 1 ? '' : 's'} loaded{historyHasMore ? ' · older notices available' : ''}{historyTruncated ? ' · 5,000-row cap reached; older notices may exist' : ''}</p>
+              <p className="mt-3 text-center text-xs text-slate-600">{notifications.length} saved notice{notifications.length === 1 ? '' : 's'} loaded{historyHasMore ? ' · older notices available' : ''}{historyTruncated ? ' · 5,000-row cap reached; older notices may exist' : ''}</p>
               </>
             ) : (
               <div className="rounded-xl border border-dashed border-slate-800 p-5 text-center">
                 <Megaphone className="mx-auto h-5 w-5 text-slate-600" />
                 <p className="mt-2 text-xs font-semibold text-slate-300">No notifications sent yet</p>
-                <p className="mt-1 text-[10px] leading-4 text-slate-600">Your role-targeted announcements will be listed here.</p>
+                <p className="mt-1 text-xs leading-4 text-slate-600">Your role-targeted announcements will be listed here.</p>
               </div>
             )}
           </section>

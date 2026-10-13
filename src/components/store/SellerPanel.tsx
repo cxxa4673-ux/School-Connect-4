@@ -314,7 +314,7 @@ export const SellerPanel: React.FC = () => {
             </span>
             <div>
               <h1 className="text-lg font-bold text-slate-100">Meri Books / Bikri</h1>
-              <p className="text-[11px] text-slate-400">
+              <p className="text-xs text-slate-400">
                 Aapki publish ki hui books, unki bikri, rating aur earning.
               </p>
             </div>
@@ -364,7 +364,7 @@ export const SellerPanel: React.FC = () => {
           />
         </div>
         {/* Payout: kitna bhejna baaki hai, kitna bhej diya gaya */}
-        <p className="mt-2 flex flex-wrap items-center gap-2 text-[11px] text-slate-400">
+        <p className="mt-2 flex flex-wrap items-center gap-2 text-xs text-slate-400">
           <span className="uppercase tracking-wider text-slate-500">Payout</span>
           <span className="px-2 py-0.5 rounded-md border border-amber-500/40 bg-amber-500/15 text-amber-300 font-semibold">
             {formatPaise(payouts_summary.pendingPaise)} pending
@@ -386,7 +386,7 @@ export const SellerPanel: React.FC = () => {
         </p>
 
         {refreshed && (
-          <p className="mt-2 text-[11px] text-slate-500">
+          <p className="mt-2 text-xs text-slate-500">
             {myOrders.length === 0
               ? 'Abhi koi order nahi aaya. (Cloud sync on hone par orders yahin dikhenge.)'
               : 'Cloud se taaza kiya gaya.'}
@@ -397,13 +397,13 @@ export const SellerPanel: React.FC = () => {
       {/* Payment gateway — kaun live hai. Keys lagane par checkout apne aap
           chalu ho jata hai (kuch aur badalna nahi padta). */}
       <section className="rounded-2xl border border-slate-800 bg-slate-900/40 p-4">
-        <h2 className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-blue-300">
+        <h2 className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-blue-300">
           <CreditCard className="w-3.5 h-3.5" aria-hidden="true" />
           Payment gateway
         </h2>
         <p className="mt-2 flex flex-wrap items-center gap-2 text-xs text-slate-300">
           <span>Is waqt active:</span>
-          <span className="px-2 py-0.5 rounded-md border border-emerald-500/40 bg-emerald-500/15 text-emerald-300 font-bold text-[11px]">
+          <span className="px-2 py-0.5 rounded-md border border-emerald-500/40 bg-emerald-500/15 text-emerald-300 font-bold text-xs">
             {gatewayStatus
               ? gatewayStatus.active === 'manual'
                 ? 'Offline / manual settlement'
@@ -413,14 +413,14 @@ export const SellerPanel: React.FC = () => {
         </p>
         <ul className="mt-2 space-y-1.5">
           {(gatewayStatus?.gateways || []).map((g) => (
-            <li key={g.id} className="flex flex-wrap items-center gap-2 text-[11px] text-slate-300">
+            <li key={g.id} className="flex flex-wrap items-center gap-2 text-xs text-slate-300">
               <ShieldCheck
                 className={`w-3.5 h-3.5 ${g.configured ? 'text-emerald-300' : 'text-slate-600'}`}
                 aria-hidden="true"
               />
               <span>{g.label}</span>
               <span
-                className={`ml-auto px-2 py-0.5 rounded-md border text-[10px] font-bold ${
+                className={`ml-auto px-2 py-0.5 rounded-md border text-xs font-bold ${
                   g.configured
                     ? 'border-emerald-500/40 bg-emerald-500/15 text-emerald-300'
                     : 'border-slate-700 bg-slate-800/60 text-slate-400'
@@ -431,7 +431,7 @@ export const SellerPanel: React.FC = () => {
             </li>
           ))}
         </ul>
-        <p className="mt-2 text-[10px] text-slate-500">
+        <p className="mt-2 text-xs text-slate-500">
           Offline mode me bhi bikri chalti hai: student order karta hai, aap yahan se
           payment confirm karte ho. Online gateway ke keys server par lagte hi wahi
           checkout student ko dikhne lagta hai — steps repo ki payment guide me hain.
@@ -451,12 +451,12 @@ export const SellerPanel: React.FC = () => {
 
       {/* Pending payments — seller confirm karta hai */}
       <section className="rounded-2xl border border-slate-800 bg-slate-900/40 p-4">
-        <h2 className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-amber-300">
+        <h2 className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-300">
           <Clock className="w-3.5 h-3.5" aria-hidden="true" />
           Payment pending ({pending.length})
         </h2>
         {pending.length === 0 ? (
-          <p className="mt-2 text-[11px] text-slate-500">Sab clear hai — koi payment pending nahi.</p>
+          <p className="mt-2 text-xs text-slate-500">Sab clear hai — koi payment pending nahi.</p>
         ) : (
           <ul className="mt-2 space-y-2">
             {pending.map((o) => (
@@ -465,7 +465,7 @@ export const SellerPanel: React.FC = () => {
                 className="flex flex-wrap items-center gap-2 rounded-xl border border-slate-800 bg-slate-950/40 px-3 py-2"
               >
                 <span className="text-xs text-slate-200">{o.itemTitle}</span>
-                <span className="text-[11px] text-slate-400">
+                <span className="text-xs text-slate-400">
                   {o.buyerName || 'Student'} · {formatPaise(o.amountPaise)} ·{' '}
                   {String(o.createdAt || '').slice(0, 10)}
                 </span>
@@ -496,12 +496,12 @@ export const SellerPanel: React.FC = () => {
 
       {/* Customer complaints — "paisa diya, access nahi mila" jaisi problems */}
       <section className="rounded-2xl border border-slate-800 bg-slate-900/40 p-4">
-        <h2 className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-red-300">
+        <h2 className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-red-300">
           <Clock className="w-3.5 h-3.5" aria-hidden="true" />
           Customer complaints ({openIssues.length})
         </h2>
         {openIssues.length === 0 ? (
-          <p className="mt-2 text-[11px] text-slate-500">Koi open complaint nahi hai.</p>
+          <p className="mt-2 text-xs text-slate-500">Koi open complaint nahi hai.</p>
         ) : (
           <ul className="mt-2 space-y-2">
             {openIssues.map((o) => (
@@ -509,19 +509,19 @@ export const SellerPanel: React.FC = () => {
                 <p className="text-xs text-slate-200">
                   <span className="font-semibold">{o.buyerName || 'Student'}</span> — {o.itemTitle}
                 </p>
-                <p className="mt-1 text-[11px] text-slate-300">“{o.supportNote}”</p>
+                <p className="mt-1 text-xs text-slate-300">“{o.supportNote}”</p>
                 <div className="mt-2 flex flex-wrap items-center gap-1.5">
                   <input
                     type="text"
                     value={resolveDraft[o.id] || ''}
                     onChange={(e) => setResolveDraft((d) => ({ ...d, [o.id]: e.target.value }))}
                     placeholder="Apna jawab likho…"
-                    className="min-w-[180px] flex-1 rounded-lg border border-slate-700 bg-slate-950/60 px-2 py-1 text-[11px] text-slate-100 placeholder:text-slate-500"
+                    className="min-w-[180px] flex-1 rounded-lg border border-slate-700 bg-slate-950/60 px-2 py-1 text-xs text-slate-100 placeholder:text-slate-500"
                   />
                   <Button variant="ghost"
                     type="button"
                     onClick={() => void resolveIssue(o)}
-                    className="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold"
+                    className="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold"
                   >
                     Resolve
                   </Button>
@@ -530,7 +530,7 @@ export const SellerPanel: React.FC = () => {
                       type="button"
                       onClick={() => void refundOrder(o)}
                       disabled={refundBusyId === o.id}
-                      className="px-2.5 py-1 rounded-lg border border-red-500/50 text-red-300 hover:bg-red-500/10 text-[11px] font-semibold disabled:opacity-60"
+                      className="px-2.5 py-1 rounded-lg border border-red-500/50 text-red-300 hover:bg-red-500/10 text-xs font-semibold disabled:opacity-60"
                     >
                       Refund
                     </Button>
@@ -544,12 +544,12 @@ export const SellerPanel: React.FC = () => {
 
       {/* Refunds — paid order me kuch galat ho to seller yahan se refund kar sakta hai */}
       <section className="rounded-2xl border border-slate-800 bg-slate-900/40 p-4">
-        <h2 className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-slate-300">
+        <h2 className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-300">
           <BadgeIndianRupee className="w-3.5 h-3.5" aria-hidden="true" />
           Refund karo ({refundable.length} paid order)
         </h2>
         {refundable.length === 0 ? (
-          <p className="mt-2 text-[11px] text-slate-500">Koi paid order nahi hai refund karne ke liye.</p>
+          <p className="mt-2 text-xs text-slate-500">Koi paid order nahi hai refund karne ke liye.</p>
         ) : (
           <ul className="mt-2 space-y-1.5">
             {refundable.slice(0, 8).map((o) => (
@@ -558,14 +558,14 @@ export const SellerPanel: React.FC = () => {
                 className="flex flex-wrap items-center gap-2 rounded-xl border border-slate-800 bg-slate-950/40 px-3 py-2"
               >
                 <span className="text-xs text-slate-200">{o.itemTitle}</span>
-                <span className="text-[11px] text-slate-400">
+                <span className="text-xs text-slate-400">
                   {o.buyerName || 'Student'} · {formatPaise(o.amountPaise)} · {o.gateway}
                 </span>
                 <Button variant="ghost"
                   type="button"
                   onClick={() => void refundOrder(o)}
                   disabled={refundBusyId === o.id}
-                  className="ml-auto px-2.5 py-1 rounded-lg border border-red-500/50 text-red-300 hover:bg-red-500/10 text-[11px] font-semibold disabled:opacity-60"
+                  className="ml-auto px-2.5 py-1 rounded-lg border border-red-500/50 text-red-300 hover:bg-red-500/10 text-xs font-semibold disabled:opacity-60"
                 >
                   {refundBusyId === o.id ? 'Refund ho raha…' : 'Refund'}
                 </Button>
@@ -577,12 +577,12 @@ export const SellerPanel: React.FC = () => {
 
       {/* Recent ratings — sirf kharidne wale ki rating yahan dikhti hai */}
       <section className="rounded-2xl border border-slate-800 bg-slate-900/40 p-4">
-        <h2 className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-amber-300">
+        <h2 className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-300">
           <Star className="w-3.5 h-3.5" aria-hidden="true" />
           Latest ratings ({recentRatings.length})
         </h2>
         {recentRatings.length === 0 ? (
-          <p className="mt-2 text-[11px] text-slate-500">
+          <p className="mt-2 text-xs text-slate-500">
             Abhi koi rating nahi — jo khareedenge wahi rate kar payenge.
           </p>
         ) : (
@@ -593,12 +593,12 @@ export const SellerPanel: React.FC = () => {
                 className="flex flex-wrap items-center gap-2 rounded-xl border border-slate-800 bg-slate-950/40 px-3 py-2"
               >
                 <span className="text-xs text-slate-200">{r.userName || 'Student'}</span>
-                <span className="flex items-center gap-0.5 text-amber-300 text-[11px] font-bold">
+                <span className="flex items-center gap-0.5 text-amber-300 text-xs font-bold">
                   {r.rating}
                   <Star className="w-3 h-3 fill-amber-300" aria-hidden="true" />
                 </span>
-                {r.text && <span className="text-[11px] text-slate-400 truncate">“{r.text}”</span>}
-                <span className="ml-auto text-[10px] text-slate-500">
+                {r.text && <span className="text-xs text-slate-400 truncate">“{r.text}”</span>}
+                <span className="ml-auto text-xs text-slate-500">
                   {String(r.createdAt).slice(0, 10)}
                 </span>
               </li>
@@ -609,12 +609,12 @@ export const SellerPanel: React.FC = () => {
 
       {/* Meri books */}
       <section className="rounded-2xl border border-slate-800 bg-slate-900/40 p-4">
-        <h2 className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-blue-300">
+        <h2 className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-blue-300">
           <BookOpen className="w-3.5 h-3.5" aria-hidden="true" />
           Meri books ({myBooks.length})
         </h2>
         {myBooks.length === 0 ? (
-          <p className="mt-2 text-[11px] text-slate-500">
+          <p className="mt-2 text-xs text-slate-500">
             Abhi kuch publish nahi kiya — upar “Nayi book publish karo” se apni pehli book daalo.
           </p>
         ) : (
@@ -629,12 +629,12 @@ export const SellerPanel: React.FC = () => {
                     <div className="flex items-start gap-2">
                       <div className="min-w-0">
                         <p className="text-xs font-semibold text-slate-100 line-clamp-2">{item.title}</p>
-                        <p className="mt-0.5 text-[11px] text-slate-400">
+                        <p className="mt-0.5 text-xs text-slate-400">
                           {item.subject || 'General'} · {item.classLevel || '—'} · {item.contentType}
                         </p>
                       </div>
                       <span
-                        className={`ml-auto shrink-0 px-2 py-0.5 rounded-md text-[10px] font-bold border ${
+                        className={`ml-auto shrink-0 px-2 py-0.5 rounded-md text-xs font-bold border ${
                           badge.kind === 'free'
                             ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
                             : 'bg-amber-500/20 text-amber-300 border-amber-500/40'
@@ -643,7 +643,7 @@ export const SellerPanel: React.FC = () => {
                         {badge.label}
                       </span>
                     </div>
-                    <p className="mt-2 flex flex-wrap items-center gap-2 text-[11px] text-slate-400">
+                    <p className="mt-2 flex flex-wrap items-center gap-2 text-xs text-slate-400">
                       <span className="inline-flex items-center gap-1">
                         <CheckCircle2 className="w-3 h-3 text-emerald-300" aria-hidden="true" />
                         {sold} bik gayi
@@ -677,11 +677,11 @@ const Stat: React.FC<{
   hint?: string;
 }> = ({ icon, label, value, hint }) => (
   <div className="rounded-xl border border-slate-800 bg-slate-950/40 p-3">
-    <p className="flex items-center gap-1.5 text-[11px] text-slate-400">
+    <p className="flex items-center gap-1.5 text-xs text-slate-400">
       {icon}
       {label}
     </p>
     <p className="mt-1 text-base font-bold text-slate-100">{value}</p>
-    {hint && <p className="text-[10px] text-slate-500">{hint}</p>}
+    {hint && <p className="text-xs text-slate-500">{hint}</p>}
   </div>
 );

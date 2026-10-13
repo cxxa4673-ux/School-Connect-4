@@ -201,8 +201,8 @@ export const notificationService = {
         const notif = new Notification(title, {
           body,
           tag,
-          icon: '/login-illustration.png',
-          badge: '/login-illustration.png',
+          icon: '/icons/icon-192.png',
+          badge: '/icons/badge-96.png',
         });
         notif.onclick = () => {
           window.focus();

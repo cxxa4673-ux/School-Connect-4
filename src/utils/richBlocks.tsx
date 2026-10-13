@@ -118,7 +118,7 @@ export function renderAiBlocks(blocks: AiBlock[], tone: AiBodyTone = 'auto'): Re
             className={`rounded-xl border px-3 py-2 shadow-sm ${t.answerCard}`}
           >
             {!SELF_LABELLED_RE.test(block.text) && (
-              <div className={`mb-1 text-[10px] font-bold uppercase tracking-wider ${t.answerLabel}`}>
+              <div className={`mb-1 text-xs font-bold uppercase tracking-wider ${t.answerLabel}`}>
                 Answer
               </div>
             )}
@@ -194,7 +194,7 @@ export function renderAiBlocks(blocks: AiBlock[], tone: AiBodyTone = 'auto'): Re
         return (
           <div key={key} data-ai-block="code" className={`overflow-hidden rounded-lg border ${t.code}`}>
             {block.lang && (
-              <div className={`border-b px-3 py-1 text-[10px] font-semibold uppercase tracking-wide ${t.codeLang}`}>
+              <div className={`border-b px-3 py-1 text-xs font-semibold uppercase tracking-wide ${t.codeLang}`}>
                 {block.lang}
               </div>
             )}

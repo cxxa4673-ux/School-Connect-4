@@ -49,7 +49,7 @@ export const TestResultView: React.FC = () => {
     return () => {
       alive = false;
     };
-  }, [latestAttempt?.testId, currentUser]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [latestAttempt?.testId, currentUser]);
 
   if (!latestAttempt) {
     return (
@@ -87,15 +87,15 @@ export const TestResultView: React.FC = () => {
             >
               <span>
                 <span className="block text-sm font-bold text-white">{att.testTitle}</span>
-                <span className="block text-[11px] text-slate-400 font-mono mt-0.5">
+                <span className="block text-xs text-slate-400 font-mono mt-0.5">
                   {new Date(att.completedAt).toLocaleDateString()} · {att.correctAnswers}/{att.totalQuestions} correct
                 </span>
               </span>
               <span className="text-right shrink-0">
                 <span className="block text-lg font-black text-blue-400">
-                  {att.score} <span className="text-[11px] font-normal text-slate-400">/ {att.maxScore}</span>
+                  {att.score} <span className="text-xs font-normal text-slate-400">/ {att.maxScore}</span>
                 </span>
-                <span className="block text-[11px] font-bold text-emerald-400">{att.accuracy}%</span>
+                <span className="block text-xs font-bold text-emerald-400">{att.accuracy}%</span>
               </span>
             </Button>
           ))}
@@ -250,14 +250,14 @@ export const TestResultView: React.FC = () => {
         {/* 5 Big Score Metrics */}
         <div className="grid grid-cols-2 sm:grid-cols-5 gap-4 pt-5">
           <div className="text-center sm:text-left">
-            <span className="text-[11px] font-medium text-slate-400 uppercase">Total Marks</span>
+            <span className="text-xs font-medium text-slate-400 uppercase">Total Marks</span>
             <div className="text-2xl sm:text-3xl font-extrabold text-blue-400 mt-0.5">
               {latestAttempt.score} <span className="text-xs text-slate-400 font-normal">/ {latestAttempt.maxScore}</span>
             </div>
           </div>
 
           <div className="text-center sm:text-left">
-            <span className="text-[11px] font-medium text-slate-400 uppercase">Percentile</span>
+            <span className="text-xs font-medium text-slate-400 uppercase">Percentile</span>
             <div className="text-2xl sm:text-3xl font-extrabold text-purple-400 mt-0.5">
               {latestAttempt.percentile !== null && latestAttempt.percentile !== undefined ? (
                 <>{latestAttempt.percentile} <span className="text-xs font-mono font-normal">%ile</span></>
@@ -270,21 +270,21 @@ export const TestResultView: React.FC = () => {
           </div>
 
           <div className="text-center sm:text-left">
-            <span className="text-[11px] font-medium text-slate-400 uppercase">Accuracy</span>
+            <span className="text-xs font-medium text-slate-400 uppercase">Accuracy</span>
             <div className="text-2xl sm:text-3xl font-extrabold text-emerald-400 mt-0.5">
               {latestAttempt.accuracy}%
             </div>
           </div>
 
           <div className="text-center sm:text-left">
-            <span className="text-[11px] font-medium text-slate-400 uppercase">Attempted / Total</span>
+            <span className="text-xs font-medium text-slate-400 uppercase">Attempted / Total</span>
             <div className="text-2xl sm:text-3xl font-extrabold text-amber-300 mt-0.5">
               {latestAttempt.attemptedQuestions} <span className="text-xs text-slate-400 font-normal">/ {latestAttempt.totalQuestions}</span>
             </div>
           </div>
 
           <div className="text-center sm:text-left">
-            <span className="text-[11px] font-medium text-slate-400 uppercase">Correct / Wrong</span>
+            <span className="text-xs font-medium text-slate-400 uppercase">Correct / Wrong</span>
             <div className="text-2xl sm:text-3xl font-extrabold text-slate-200 mt-0.5">
               <span className="text-emerald-400">{latestAttempt.correctAnswers}</span> / <span className="text-rose-400">{latestAttempt.incorrectAnswers}</span>
             </div>
@@ -314,20 +314,20 @@ export const TestResultView: React.FC = () => {
         </div>
         <div className="grid sm:grid-cols-3 gap-3 text-xs">
           <div className="rounded-lg bg-emerald-950/25 border border-emerald-500/25 p-3">
-            <span className="block text-[10px] uppercase tracking-wider font-bold text-emerald-400">Strongest section</span>
+            <span className="block text-xs uppercase tracking-wider font-bold text-emerald-400">Strongest section</span>
             <p className="mt-1.5 text-slate-200 leading-relaxed">{insights.strongest}</p>
           </div>
           <div className="rounded-lg bg-rose-950/25 border border-rose-500/25 p-3">
-            <span className="block text-[10px] uppercase tracking-wider font-bold text-rose-400">First review priority</span>
+            <span className="block text-xs uppercase tracking-wider font-bold text-rose-400">First review priority</span>
             <p className="mt-1.5 text-slate-200 leading-relaxed">{insights.priority}</p>
           </div>
           <div className="rounded-lg bg-blue-950/25 border border-blue-500/25 p-3">
-            <span className="block text-[10px] uppercase tracking-wider font-bold text-blue-400">Pacing</span>
+            <span className="block text-xs uppercase tracking-wider font-bold text-blue-400">Pacing</span>
             <p className="mt-1.5 text-slate-200 leading-relaxed">{insights.pacing}</p>
           </div>
         </div>
         {!testConfig && questions.length === 0 && (
-          <p className="text-[11px] text-amber-300">
+          <p className="text-xs text-amber-300">
             The original paper is not available on this device, so targeted question practice cannot be built from this attempt.
           </p>
         )}
@@ -337,7 +337,7 @@ export const TestResultView: React.FC = () => {
       {latestAttempt.aiAnalysisError && !latestAttempt.aiAnalysis && (
         <div
           role="status"
-          className="p-4 rounded-xl bg-amber-500/10 border border-amber-500/30 text-[11px] leading-relaxed text-amber-200"
+          className="p-4 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs leading-relaxed text-amber-200"
         >
           <span className="font-bold">AI weakness analysis nahi ho payi</span> — {latestAttempt.aiAnalysisError}. Test
           result aur score par koi asar nahi pada; analysis baad me dobara try kiya ja sakta hai.
@@ -444,7 +444,7 @@ export const TestResultView: React.FC = () => {
         </h2>
         <table className="w-full text-left text-xs">
           <thead>
-            <tr className="border-b border-slate-800 text-slate-400 uppercase text-[10px]">
+            <tr className="border-b border-slate-800 text-slate-400 uppercase text-xs">
               <th className="py-2.5 px-3">Subject Section</th>
               <th className="py-2.5 px-3">Attempted</th>
               <th className="py-2.5 px-3">Correct</th>
@@ -609,12 +609,12 @@ export const TestResultView: React.FC = () => {
 
                     return (
                       <div key={optIdx} className={`p-2.5 rounded-lg border flex items-start gap-2 ${badge}`}>
-                        <span className="w-5 h-5 rounded-full border border-slate-600 flex items-center justify-center font-mono text-[10px] font-bold">
+                        <span className="w-5 h-5 rounded-full border border-slate-600 flex items-center justify-center font-mono text-xs font-bold">
                           {String.fromCharCode(65 + optIdx)}
                         </span>
                         <div className="flex-1 min-w-0"><RichText text={opt} /></div>
                         {isRight && <CheckCircle2 className={`w-3.5 h-3.5 shrink-0 ${isPartial && isChosen ? 'text-amber-400' : 'text-emerald-400'}`} />}
-                        {isRight && !isChosen && multi && <span className="text-[10px] text-emerald-300 shrink-0">missed</span>}
+                        {isRight && !isChosen && multi && <span className="text-xs text-emerald-300 shrink-0">missed</span>}
                         {wrongTick && <XCircle className="w-3.5 h-3.5 text-rose-400 shrink-0" />}
                       </div>
                     );
@@ -626,7 +626,7 @@ export const TestResultView: React.FC = () => {
                     dikhte hain. Chhote attempt counts pe hidden. */}
                 {!isNumerical && optionStats && optionStats.distribution[q.id] && (
                   <div className="pt-2.5 mt-0.5 border-t border-slate-800/70 space-y-1.5">
-                    <p className="text-[10px] font-semibold text-slate-500 uppercase tracking-wider">
+                    <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
                       📊 {optionStats.attempts} attempts — kaunsa option kitne % logo ne chuna
                     </p>
                     {options.map((opt, i) => {
@@ -635,7 +635,7 @@ export const TestResultView: React.FC = () => {
                       const c = counts[String(i)] || 0;
                       const pct = Math.round((c / totalChoices) * 100);
                       return (
-                        <div key={i} className="flex items-center gap-2 text-[11px]">
+                        <div key={i} className="flex items-center gap-2 text-xs">
                           <span className={`w-4 font-mono font-bold ${i === correctIdx ? 'text-emerald-400' : 'text-slate-500'}`}>
                             {String.fromCharCode(65 + i)}
                           </span>
@@ -775,7 +775,7 @@ export const TestResultView: React.FC = () => {
                       tone="dark"
                     />
                     {q.formulaUsed && (
-                      <span className="inline-block text-[11px] font-mono bg-slate-900 text-slate-300 px-2 py-0.5 rounded border border-slate-800 mt-1">
+                      <span className="inline-block text-xs font-mono bg-slate-900 text-slate-300 px-2 py-0.5 rounded border border-slate-800 mt-1">
                         Formula: {q.formulaUsed}
                       </span>
                     )}

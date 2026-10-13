@@ -109,16 +109,15 @@ export const AdminReviewModerationPanel: React.FC = () => {
   return (
     <div className="space-y-5" data-testid="admin-review-moderation">
       <section className="relative isolate overflow-hidden rounded-3xl border border-rose-400/15 bg-gradient-to-br from-rose-500/15 via-slate-900 to-slate-950 p-5 sm:p-7">
-        <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-20 -z-10 h-64 w-64 rounded-full bg-rose-300/10 blur-3xl" />
         <div className="relative flex flex-wrap items-start justify-between gap-4">
           <div className="max-w-3xl">
-            <p className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.18em] text-rose-200"><ShieldAlert className="h-3.5 w-3.5" />PUBLIC DIRECTORY SAFETY</p>
+            <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-rose-200"><ShieldAlert className="h-3.5 w-3.5" />PUBLIC DIRECTORY SAFETY</p>
             <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-100 sm:text-3xl">Institution review moderation</h2>
             <p className="mt-3 text-sm leading-6 text-slate-300">Review real ratings and comments on public institute profiles. Hiding removes a review from the public profile; restoring makes it visible again. Each decision needs a reason and is recorded with the Platform Admin actor.</p>
           </div>
-          <span className="inline-flex items-center gap-2 rounded-full border border-emerald-300/20 bg-emerald-300/[0.07] px-3 py-2 text-[10px] font-semibold text-emerald-100"><ShieldCheck className="h-3.5 w-3.5" />Protected · audited</span>
+          <span className="inline-flex items-center gap-2 rounded-full border border-emerald-300/20 bg-emerald-300/[0.07] px-3 py-2 text-xs font-semibold text-emerald-100"><ShieldCheck className="h-3.5 w-3.5" />Protected · audited</span>
         </div>
-        <div className="mt-5 flex items-start gap-2 rounded-xl border border-amber-400/15 bg-amber-400/[0.05] p-3 text-[11px] leading-5 text-amber-100">
+        <div className="mt-5 flex items-start gap-2 rounded-xl border border-amber-400/15 bg-amber-400/[0.05] p-3 text-xs leading-5 text-amber-100">
           <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
           <p>Scope note: this is a moderation queue for public institute reviews—not a user-submitted report inbox. General account, chat, and safety-report intake is not connected, so no reports are invented here.</p>
         </div>
@@ -143,7 +142,7 @@ export const AdminReviewModerationPanel: React.FC = () => {
           </div>
           <Button variant="ghost" onClick={() => void load(filter, 0)} disabled={loading} className="ml-auto shrink-0"><RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} />Refresh</Button>
         </div>
-        <p className="mt-3 border-t border-slate-800 pt-3 text-[10px] text-slate-500">{rows.length} review{rows.length === 1 ? '' : 's'} loaded{hasMore ? ' · more available' : ''}{truncated ? ' · 5,000-row cap reached; older matching reviews may exist' : ''} · sorted newest first</p>
+        <p className="mt-3 border-t border-slate-800 pt-3 text-xs text-slate-500">{rows.length} review{rows.length === 1 ? '' : 's'} loaded{hasMore ? ' · more available' : ''}{truncated ? ' · 5,000-row cap reached; older matching reviews may exist' : ''} · sorted newest first</p>
       </section>
 
       {notice && <p role="status" className="rounded-xl border border-emerald-400/20 bg-emerald-400/[0.07] px-4 py-3 text-xs leading-5 text-emerald-100">{notice}</p>}
@@ -168,9 +167,9 @@ export const AdminReviewModerationPanel: React.FC = () => {
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div className="min-w-0 flex-1">
                     <h3 className="flex items-start gap-2 text-sm font-bold text-slate-100"><Building2 className="mt-0.5 h-4 w-4 shrink-0 text-sky-300" /><span className="break-words">{institutionLabel}</span></h3>
-                    <p className="mt-1 break-all font-mono text-[10px] text-slate-500">{review.institutionSchoolConnectId || review.institutionId}</p>
+                    <p className="mt-1 break-all font-mono text-xs text-slate-500">{review.institutionSchoolConnectId || review.institutionId}</p>
                   </div>
-                  <span className={`shrink-0 rounded-full border px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide ${review.moderationStatus === 'hidden' ? 'border-rose-400/20 bg-rose-400/10 text-rose-100' : 'border-emerald-400/20 bg-emerald-400/10 text-emerald-100'}`}>{review.moderationStatus}</span>
+                  <span className={`shrink-0 rounded-full border px-2.5 py-1 text-xs font-bold uppercase tracking-wide ${review.moderationStatus === 'hidden' ? 'border-rose-400/20 bg-rose-400/10 text-rose-100' : 'border-emerald-400/20 bg-emerald-400/10 text-emerald-100'}`}>{review.moderationStatus}</span>
                 </div>
 
                 <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-slate-800 pt-3 text-xs">
@@ -178,7 +177,7 @@ export const AdminReviewModerationPanel: React.FC = () => {
                   <p className="inline-flex items-center gap-1 text-amber-200"><Star className="h-3.5 w-3.5 fill-current" />{review.rating}/5 <span className="ml-2 text-slate-500">{dateLabel(review.createdAt)}</span></p>
                 </div>
                 <p className="mt-3 whitespace-pre-wrap break-words rounded-xl border border-slate-800 bg-slate-950/70 p-3 text-xs leading-5 text-slate-300">{review.text || <span className="italic text-slate-500">Rating-only review; no comment text recorded.</span>}</p>
-                {review.moderationStatus === 'hidden' && review.moderationReason && <p className="mt-2 rounded-xl border border-rose-400/10 bg-rose-400/[0.04] p-3 text-[11px] leading-5 text-rose-100/80"><span className="font-semibold">Last decision reason:</span> {review.moderationReason}</p>}
+                {review.moderationStatus === 'hidden' && review.moderationReason && <p className="mt-2 rounded-xl border border-rose-400/10 bg-rose-400/[0.04] p-3 text-xs leading-5 text-rose-100/80"><span className="font-semibold">Last decision reason:</span> {review.moderationReason}</p>}
 
                 <div className="mt-4 border-t border-slate-800 pt-3">
                   {actionFor !== review.id ? (
@@ -187,7 +186,7 @@ export const AdminReviewModerationPanel: React.FC = () => {
                     </Button>
                   ) : (
                     <form onSubmit={(event) => void moderate(event, review)} className="space-y-3 rounded-xl border border-slate-700 bg-slate-950/70 p-3">
-                      <label className="block text-[11px] font-semibold text-slate-300" htmlFor={`moderation-reason-${review.id}`}>{review.moderationStatus === 'visible' ? 'Why should this review be hidden?' : 'Why should this review be restored?'}
+                      <label className="block text-xs font-semibold text-slate-300" htmlFor={`moderation-reason-${review.id}`}>{review.moderationStatus === 'visible' ? 'Why should this review be hidden?' : 'Why should this review be restored?'}
                         <textarea
                           id={`moderation-reason-${review.id}`}
                           value={reason}
@@ -200,7 +199,7 @@ export const AdminReviewModerationPanel: React.FC = () => {
                           className="mt-2 w-full resize-y rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs leading-5 text-slate-100 outline-none placeholder:text-slate-600 focus:border-rose-300/40"
                         />
                       </label>
-                      <div className="flex flex-wrap items-center justify-between gap-2"><span className="text-[10px] text-slate-600">{reason.length}/500 · decision is auditable</span><div className="flex gap-2"><Button type="button" variant="ghost" onClick={() => { setActionFor(''); setReason(''); }} disabled={busy}>Cancel</Button><Button type="submit" variant={review.moderationStatus === 'visible' ? 'danger' : 'primary'} disabled={busy || reason.trim().length < 3}>{busy ? <LoaderCircle className="h-3.5 w-3.5 animate-spin" /> : <Check className="h-3.5 w-3.5" />}{busy ? 'Saving…' : `Confirm ${review.moderationStatus === 'visible' ? 'hide' : 'restore'}`}</Button></div></div>
+                      <div className="flex flex-wrap items-center justify-between gap-2"><span className="text-xs text-slate-600">{reason.length}/500 · decision is auditable</span><div className="flex gap-2"><Button type="button" variant="ghost" onClick={() => { setActionFor(''); setReason(''); }} disabled={busy}>Cancel</Button><Button type="submit" variant={review.moderationStatus === 'visible' ? 'danger' : 'primary'} disabled={busy || reason.trim().length < 3}>{busy ? <LoaderCircle className="h-3.5 w-3.5 animate-spin" /> : <Check className="h-3.5 w-3.5" />}{busy ? 'Saving…' : `Confirm ${review.moderationStatus === 'visible' ? 'hide' : 'restore'}`}</Button></div></div>
                     </form>
                   )}
                 </div>
@@ -212,7 +211,7 @@ export const AdminReviewModerationPanel: React.FC = () => {
       )}
 
       <section className="rounded-2xl border border-slate-800 bg-slate-900/60 p-4 sm:p-5">
-        <div className="flex flex-wrap items-center justify-between gap-3"><div><p className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.14em] text-slate-400"><FileClock className="h-3.5 w-3.5" />SAFETY AUDIT</p><h3 className="mt-1 text-sm font-bold text-slate-100">Recent moderation decisions</h3></div><span className="text-[10px] text-slate-500">Latest {audit.length} real action{audit.length === 1 ? '' : 's'}</span></div>
+        <div className="flex flex-wrap items-center justify-between gap-3"><div><p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-slate-400"><FileClock className="h-3.5 w-3.5" />SAFETY AUDIT</p><h3 className="mt-1 text-sm font-bold text-slate-100">Recent moderation decisions</h3></div><span className="text-xs text-slate-500">Latest {audit.length} real action{audit.length === 1 ? '' : 's'}</span></div>
         {audit.length === 0 ? (
           <p className="mt-3 rounded-xl border border-slate-800 bg-slate-950/60 p-3 text-xs text-slate-500">No review-moderation decisions have been recorded in this audit feed.</p>
         ) : (
@@ -220,7 +219,7 @@ export const AdminReviewModerationPanel: React.FC = () => {
             {audit.map((entry) => <AuditRow key={entry.id} entry={entry} />)}
           </div>
         )}
-        <p className="mt-3 flex items-start gap-2 border-t border-slate-800 pt-3 text-[10px] leading-5 text-slate-600"><Clock3 className="mt-0.5 h-3.5 w-3.5 shrink-0" />This audit covers institution-review hide/restore decisions only; it is not a complete platform access log.</p>
+        <p className="mt-3 flex items-start gap-2 border-t border-slate-800 pt-3 text-xs leading-5 text-slate-600"><Clock3 className="mt-0.5 h-3.5 w-3.5 shrink-0" />This audit covers institution-review hide/restore decisions only; it is not a complete platform access log.</p>
       </section>
     </div>
   );
@@ -228,7 +227,7 @@ export const AdminReviewModerationPanel: React.FC = () => {
 
 const AuditRow: React.FC<{ entry: PlatformSafetyAuditEntry }> = ({ entry }) => (
   <article className="flex flex-wrap items-start justify-between gap-3 rounded-xl border border-slate-800 bg-slate-950/60 p-3">
-    <div className="min-w-0 flex-1"><p className="text-xs font-semibold text-slate-200">{actionLabel(entry.action)} <span className="font-mono font-normal text-slate-500">· {entry.entityId}</span></p><p className="mt-1 break-all text-[10px] text-slate-500">{entry.actorEmail || entry.actorId} · {dateLabel(entry.createdAt)}</p><p className="mt-2 text-[11px] leading-5 text-slate-400">{entry.reason || 'Reason not recorded'}</p></div>
-    <span className={`shrink-0 rounded-full border px-2 py-1 text-[9px] font-bold uppercase tracking-wide ${entry.outcome === 'succeeded' ? 'border-emerald-400/20 bg-emerald-400/10 text-emerald-100' : entry.outcome === 'conflict' || entry.outcome === 'failed' ? 'border-rose-400/20 bg-rose-400/10 text-rose-100' : 'border-amber-400/20 bg-amber-400/10 text-amber-100'}`}>{entry.outcome || 'unknown'}</span>
+    <div className="min-w-0 flex-1"><p className="text-xs font-semibold text-slate-200">{actionLabel(entry.action)} <span className="font-mono font-normal text-slate-500">· {entry.entityId}</span></p><p className="mt-1 break-all text-xs text-slate-500">{entry.actorEmail || entry.actorId} · {dateLabel(entry.createdAt)}</p><p className="mt-2 text-xs leading-5 text-slate-400">{entry.reason || 'Reason not recorded'}</p></div>
+    <span className={`shrink-0 rounded-full border px-2 py-1 text-xs font-bold uppercase tracking-wide ${entry.outcome === 'succeeded' ? 'border-emerald-400/20 bg-emerald-400/10 text-emerald-100' : entry.outcome === 'conflict' || entry.outcome === 'failed' ? 'border-rose-400/20 bg-rose-400/10 text-rose-100' : 'border-amber-400/20 bg-amber-400/10 text-amber-100'}`}>{entry.outcome || 'unknown'}</span>
   </article>
 );

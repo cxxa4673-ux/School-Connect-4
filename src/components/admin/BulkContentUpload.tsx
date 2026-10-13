@@ -375,34 +375,34 @@ export const BulkContentUpload: React.FC = () => {
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h3 className="text-sm font-bold text-white flex items-center gap-2">
           <Upload className="w-4 h-4 text-cyan-400" /> Upload your own content
-          <span className="hidden sm:inline text-[11px] font-medium text-slate-400">questions (CSV / JSON) · study material (Markdown / text / JSON) · syllabus (CSV / JSON)</span>
+          <span className="hidden sm:inline text-xs font-medium text-slate-400">questions (CSV / JSON) · study material (Markdown / text / JSON) · syllabus (CSV / JSON)</span>
         </h3>
         <div className="flex items-center gap-1 bg-slate-800/80 border border-slate-700 rounded-lg p-1">
-          <Button variant="ghost" type="button" aria-pressed={tab === 'questions'} onClick={() => setTab('questions')} className={`px-2.5 py-1 rounded-md text-[11px] font-bold transition ${tab === 'questions' ? 'bg-cyan-600 text-white' : 'text-slate-400 hover:text-slate-200'}`} stateful>
+          <Button variant="ghost" type="button" aria-pressed={tab === 'questions'} onClick={() => setTab('questions')} className={`px-2.5 py-1 rounded-md text-xs font-bold transition ${tab === 'questions' ? 'bg-cyan-600 text-white' : 'text-slate-400 hover:text-slate-200'}`} stateful>
             <FileSpreadsheet className="w-3.5 h-3.5 inline mr-1" /> Questions
           </Button>
-          <Button variant="ghost" type="button" aria-pressed={tab === 'material'} onClick={() => setTab('material')} className={`px-2.5 py-1 rounded-md text-[11px] font-bold transition ${tab === 'material' ? 'bg-cyan-600 text-white' : 'text-slate-400 hover:text-slate-200'}`} stateful>
+          <Button variant="ghost" type="button" aria-pressed={tab === 'material'} onClick={() => setTab('material')} className={`px-2.5 py-1 rounded-md text-xs font-bold transition ${tab === 'material' ? 'bg-cyan-600 text-white' : 'text-slate-400 hover:text-slate-200'}`} stateful>
             <BookOpen className="w-3.5 h-3.5 inline mr-1" /> Study material
           </Button>
-          <Button variant="ghost" type="button" aria-pressed={tab === 'syllabus'} onClick={() => setTab('syllabus')} className={`px-2.5 py-1 rounded-md text-[11px] font-bold transition ${tab === 'syllabus' ? 'bg-cyan-600 text-white' : 'text-slate-400 hover:text-slate-200'}`} stateful>
+          <Button variant="ghost" type="button" aria-pressed={tab === 'syllabus'} onClick={() => setTab('syllabus')} className={`px-2.5 py-1 rounded-md text-xs font-bold transition ${tab === 'syllabus' ? 'bg-cyan-600 text-white' : 'text-slate-400 hover:text-slate-200'}`} stateful>
             <Layers className="w-3.5 h-3.5 inline mr-1" /> Syllabus
           </Button>
         </div>
       </div>
       {downloadNotice && (
-        <p role="status" className="text-[11px] text-emerald-200">
+        <p role="status" className="text-xs text-emerald-200">
           {downloadNotice}
         </p>
       )}
 
       {tab === 'questions' && (
         <div className="space-y-3" data-testid="bulk-question-upload">
-          <p className="text-[11px] text-slate-400 leading-relaxed">
+          <p className="text-xs text-slate-400 leading-relaxed">
             One row per question. Columns: <span className="font-mono text-slate-300">subject, chapter, topic, exam, year, difficulty, type, question, option_a…option_d, answer, numerical_answer, tolerance, explanation</span>.
             The answer can be a letter (b), a number (2) or the option text. Rows with problems are listed — nothing is published until you confirm.
           </p>
           <div className="grid sm:grid-cols-3 gap-2">
-            <label className="text-[11px] text-slate-400">
+            <label className="text-xs text-slate-400">
               Exam
               <select className={`${inputCls} w-full mt-1`} value={exam} onChange={(e) => setExam(e.target.value)}>
                 {availableExams.map((ex) => (
@@ -410,7 +410,7 @@ export const BulkContentUpload: React.FC = () => {
                 ))}
               </select>
             </label>
-            <label className="text-[11px] text-slate-400">
+            <label className="text-xs text-slate-400">
               Default subject (if empty in CSV)
               <select className={`${inputCls} w-full mt-1`} value={defaultSubject} onChange={(e) => setDefaultSubject(e.target.value as SubjectName | '')}>
                 <option value="">(Read from sheet)</option>
@@ -419,7 +419,7 @@ export const BulkContentUpload: React.FC = () => {
                 ))}
               </select>
             </label>
-            <label className="text-[11px] text-slate-400">
+            <label className="text-xs text-slate-400">
               Default chapter (if empty in CSV)
               <input className={`${inputCls} w-full mt-1`} value={defaultChapter} onChange={(e) => setDefaultChapter(e.target.value)} placeholder="e.g. Thermodynamics" />
             </label>
@@ -439,16 +439,16 @@ export const BulkContentUpload: React.FC = () => {
             <Button variant="ghost" type="button" onClick={() => downloadTemplate('school-connect-questions-template.csv', QUESTION_CSV_TEMPLATE, 'text/csv', 'Question CSV template')} className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-bold">
               <Download className="w-3.5 h-3.5" /> Blank CSV template
             </Button>
-            {fileName && <span className="text-[11px] text-slate-400 font-mono truncate max-w-[220px]">{fileName}</span>}
+            {fileName && <span className="text-xs text-slate-400 font-mono truncate max-w-[220px]">{fileName}</span>}
           </div>
 
           {error && (
-            <div role="alert" className="flex items-start gap-2 text-[11px] text-rose-200 bg-rose-500/10 border border-rose-500/40 rounded-lg p-2.5">
+            <div role="alert" className="flex items-start gap-2 text-xs text-rose-200 bg-rose-500/10 border border-rose-500/40 rounded-lg p-2.5">
               <AlertTriangle className="w-3.5 h-3.5 mt-0.5 shrink-0" /> {error}
             </div>
           )}
           {published && (
-            <div role="status" className="flex items-start gap-2 text-[11px] text-emerald-200 bg-emerald-500/10 border border-emerald-500/40 rounded-lg p-2.5">
+            <div role="status" className="flex items-start gap-2 text-xs text-emerald-200 bg-emerald-500/10 border border-emerald-500/40 rounded-lg p-2.5">
               <CheckCircle2 className="w-3.5 h-3.5 mt-0.5 shrink-0" /> {published}
             </div>
           )}
@@ -460,10 +460,10 @@ export const BulkContentUpload: React.FC = () => {
                   {preview.questions.length} question{preview.questions.length === 1 ? '' : 's'} ready to publish
                   {alreadyPublished ? <span className="text-amber-300"> ({alreadyPublished} already in the bank)</span> : null}
                 </span>
-                <span className="text-[11px] text-slate-400">Total rows: {preview.total}</span>
+                <span className="text-xs text-slate-400">Total rows: {preview.total}</span>
               </div>
               {preview.issues.length > 0 && (
-                <div className="text-[11px] text-amber-200 bg-amber-500/10 border border-amber-500/30 rounded p-2 space-y-0.5 max-h-32 overflow-y-auto custom-scrollbar">
+                <div className="text-xs text-amber-200 bg-amber-500/10 border border-amber-500/30 rounded p-2 space-y-0.5 max-h-32 overflow-y-auto custom-scrollbar">
                   <div className="font-semibold">{preview.issues.length} row{preview.issues.length === 1 ? '' : 's'} skipped:</div>
                   {preview.issues.slice(0, 10).map((issue, idx) => (
                     <div key={idx}>Row {issue.row}: {issue.message}</div>
@@ -488,15 +488,15 @@ export const BulkContentUpload: React.FC = () => {
 
       {tab === 'material' && (
         <div className="space-y-3" data-testid="bulk-material-upload">
-          <p className="text-[11px] text-slate-400 leading-relaxed">
+          <p className="text-xs text-slate-400 leading-relaxed">
             Upload notes, a guide, a formula sheet or a concept outline as Markdown / plain text: every <span className="font-mono text-slate-300">## heading</span> becomes a section and bullet lines become points. Book, revision paper ya mind map ke liye PDF attach karein (text file max 4 MB, PDF max 10 MB) ya Drive ka link paste karein. Students read it in the Study Hub and the Resource Library next to the bundled chapter material.
           </p>
           <div className="grid sm:grid-cols-4 gap-2">
-            <label className="text-[11px] text-slate-400 sm:col-span-2">
+            <label className="text-xs text-slate-400 sm:col-span-2">
               Title
               <input className={`${inputCls} w-full mt-1`} value={matTitle} onChange={(e) => setMatTitle(e.target.value)} placeholder="e.g. Thermodynamics complete revision guide" />
             </label>
-            <label className="text-[11px] text-slate-400">
+            <label className="text-xs text-slate-400">
               Subject
               <select className={`${inputCls} w-full mt-1`} value={matSubject} onChange={(e) => setMatSubject(e.target.value as SubjectName)}>
                 {SUBJECTS.map((s) => (
@@ -504,7 +504,7 @@ export const BulkContentUpload: React.FC = () => {
                 ))}
               </select>
             </label>
-            <label className="text-[11px] text-slate-400">
+            <label className="text-xs text-slate-400">
               Type
               <select className={`${inputCls} w-full mt-1`} value={matType} onChange={(e) => setMatType(e.target.value as ResourceItem['contentType'])}>
                 {MATERIAL_TYPES.map((t) => (
@@ -512,7 +512,7 @@ export const BulkContentUpload: React.FC = () => {
                 ))}
               </select>
             </label>
-            <label className="text-[11px] text-slate-400">
+            <label className="text-xs text-slate-400">
               Class
               <select className={`${inputCls} w-full mt-1`} value={matClass} onChange={(e) => setMatClass(e.target.value)}>
                 {availableClasses.filter((c) => c.startsWith('Class ')).map((c) => (
@@ -520,12 +520,12 @@ export const BulkContentUpload: React.FC = () => {
                 ))}
               </select>
             </label>
-            <label className="text-[11px] text-slate-400 sm:col-span-2">
+            <label className="text-xs text-slate-400 sm:col-span-2">
               Chapter (optional, for Library browse)
               <input className={`${inputCls} w-full mt-1`} value={matChapter} onChange={(e) => setMatChapter(e.target.value)} placeholder="e.g. Thermodynamics" />
             </label>
             {currentUser?.institutionId && (
-              <label className="text-[11px] text-slate-400">
+              <label className="text-xs text-slate-400">
                 Audience
                 <select className={`${inputCls} w-full mt-1`} value={matAudience} onChange={(e) => setMatAudience(e.target.value as 'school' | 'global')}>
                   <option value="school">My School Only</option>
@@ -533,7 +533,7 @@ export const BulkContentUpload: React.FC = () => {
                 </select>
               </label>
             )}
-            <label className="text-[11px] text-slate-400 sm:col-span-4">
+            <label className="text-xs text-slate-400 sm:col-span-4">
               Description (optional — students ko list me dikhta hai)
               <textarea
                 className={`${inputCls} w-full mt-1`}
@@ -543,7 +543,7 @@ export const BulkContentUpload: React.FC = () => {
                 placeholder="e.g. Thermodynamics ke saare formulae + 12 solved PYQs, ek hi sheet me."
               />
             </label>
-            <label className="text-[11px] text-slate-400 sm:col-span-4">
+            <label className="text-xs text-slate-400 sm:col-span-4">
               Topics (comma separated, optional)
               <input className={`${inputCls} w-full mt-1`} value={matTopics} onChange={(e) => setMatTopics(e.target.value)} placeholder="First law, Entropy, Carnot cycle" />
             </label>
@@ -563,7 +563,7 @@ export const BulkContentUpload: React.FC = () => {
             <Button variant="ghost" type="button" onClick={() => downloadTemplate('school-connect-notes-template.md', NOTES_MARKDOWN_TEMPLATE, 'text/markdown', 'Markdown template')} className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-bold">
               <Download className="w-3.5 h-3.5" /> Markdown template
             </Button>
-            {matFileName && <span className="text-[11px] text-slate-400 font-mono truncate max-w-[220px]">{matFileName}</span>}
+            {matFileName && <span className="text-xs text-slate-400 font-mono truncate max-w-[220px]">{matFileName}</span>}
           </div>
 
           {/* PDF / book upload + Drive link — Library ke same storage route par. */}
@@ -590,16 +590,16 @@ export const BulkContentUpload: React.FC = () => {
                 placeholder="ya PDF / Drive ka link paste karo (https://…)"
               />
             </div>
-            {matPdfName && <span className="text-[11px] text-emerald-300 font-mono truncate max-w-[200px]">{matPdfName}</span>}
+            {matPdfName && <span className="text-xs text-emerald-300 font-mono truncate max-w-[200px]">{matPdfName}</span>}
           </div>
 
           {matError && (
-            <div role="alert" className="flex items-start gap-2 text-[11px] text-rose-200 bg-rose-500/10 border border-rose-500/40 rounded-lg p-2.5">
+            <div role="alert" className="flex items-start gap-2 text-xs text-rose-200 bg-rose-500/10 border border-rose-500/40 rounded-lg p-2.5">
               <AlertTriangle className="w-3.5 h-3.5 mt-0.5 shrink-0" /> {matError}
             </div>
           )}
           {matPublished && (
-            <div role="status" className="flex items-start gap-2 text-[11px] text-emerald-200 bg-emerald-500/10 border border-emerald-500/40 rounded-lg p-2.5">
+            <div role="status" className="flex items-start gap-2 text-xs text-emerald-200 bg-emerald-500/10 border border-emerald-500/40 rounded-lg p-2.5">
               <CheckCircle2 className="w-3.5 h-3.5 mt-0.5 shrink-0" /> {matPublished}
             </div>
           )}
@@ -607,7 +607,7 @@ export const BulkContentUpload: React.FC = () => {
           {matItem && (
             <div className="rounded-lg border border-slate-800 bg-slate-950/60 p-3 space-y-2">
               <div className="text-xs text-slate-300"><FileText className="w-3.5 h-3.5 inline mr-1 text-cyan-300" />{matItem.sections?.length} sections detected</div>
-              <ul className="text-[11px] text-slate-400 space-y-1 max-h-40 overflow-y-auto custom-scrollbar">
+              <ul className="text-xs text-slate-400 space-y-1 max-h-40 overflow-y-auto custom-scrollbar">
                 {(matItem.sections || []).slice(0, 10).map((s, i) => (
                   <li key={i}>
                     <span className="text-slate-200 font-semibold">{s.heading}</span>
@@ -648,12 +648,12 @@ export const BulkContentUpload: React.FC = () => {
 
       {tab === 'syllabus' && (
         <div className="space-y-3" data-testid="bulk-syllabus-upload">
-          <p className="text-[11px] text-slate-400 leading-relaxed">
+          <p className="text-xs text-slate-400 leading-relaxed">
             Upload full class curriculum & micro-topics in bulk via CSV or JSON. Columns: <span className="font-mono text-slate-300">standardClass, subject, chapter, topic, difficulty, syllabusStatus (in / reduced / out), weightagePercent, expectedQuestions, isHighYield, targetExam, exams</span>. <span className="font-mono text-slate-300">exams</span> me <span className="font-mono text-slate-300">JEE Main|NEET UG</span> jaisa list de sakte hain (Add Chapter ke multi-exam tags ki tarah). Chapters are automatically grouped and synced to the Syllabus Tracker.
           </p>
 
           <div className="grid sm:grid-cols-3 gap-2">
-            <label className="text-[11px] text-slate-400">
+            <label className="text-xs text-slate-400">
               Default Class
               <select className={`${inputCls} w-full mt-1`} value={sylClass} onChange={(e) => setSylClass(e.target.value)}>
                 {availableClasses.map((c) => (
@@ -661,7 +661,7 @@ export const BulkContentUpload: React.FC = () => {
                 ))}
               </select>
             </label>
-            <label className="text-[11px] text-slate-400">
+            <label className="text-xs text-slate-400">
               Default Subject
               <select className={`${inputCls} w-full mt-1`} value={sylSubject} onChange={(e) => setSylSubject(e.target.value as SubjectName)}>
                 {SUBJECTS.map((s) => (
@@ -669,7 +669,7 @@ export const BulkContentUpload: React.FC = () => {
                 ))}
               </select>
             </label>
-            <label className="text-[11px] text-slate-400">
+            <label className="text-xs text-slate-400">
               Default Exam (if empty in CSV)
               <select className={`${inputCls} w-full mt-1`} value={sylExam} onChange={(e) => setSylExam(e.target.value)}>
                 {Array.from(new Set([...availableExams, 'JEE Main', 'NEET UG', 'CBSE Class 12', 'CBSE Class 10', 'CUET UG', 'Boards'])).map((ex) => (
@@ -699,17 +699,17 @@ export const BulkContentUpload: React.FC = () => {
             >
               <Download className="w-3.5 h-3.5" /> Download CSV template
             </Button>
-            {sylFileName && <span className="text-[11px] text-slate-400 font-mono truncate max-w-[220px]">{sylFileName}</span>}
+            {sylFileName && <span className="text-xs text-slate-400 font-mono truncate max-w-[220px]">{sylFileName}</span>}
           </div>
 
           {sylError && (
-            <div role="alert" className="flex items-start gap-2 text-[11px] text-rose-200 bg-rose-500/10 border border-rose-500/40 rounded-lg p-2.5">
+            <div role="alert" className="flex items-start gap-2 text-xs text-rose-200 bg-rose-500/10 border border-rose-500/40 rounded-lg p-2.5">
               <AlertTriangle className="w-3.5 h-3.5 mt-0.5 shrink-0" /> {sylError}
             </div>
           )}
 
           {sylPublished && (
-            <div role="status" className="flex items-start gap-2 text-[11px] text-emerald-200 bg-emerald-500/10 border border-emerald-500/40 rounded-lg p-2.5">
+            <div role="status" className="flex items-start gap-2 text-xs text-emerald-200 bg-emerald-500/10 border border-emerald-500/40 rounded-lg p-2.5">
               <CheckCircle2 className="w-3.5 h-3.5 mt-0.5 shrink-0" /> {sylPublished}
             </div>
           )}
@@ -723,7 +723,7 @@ export const BulkContentUpload: React.FC = () => {
                 </span>
               </div>
 
-              <div className="max-h-52 overflow-y-auto custom-scrollbar space-y-1.5 border-t border-slate-800 pt-2 text-[11px]">
+              <div className="max-h-52 overflow-y-auto custom-scrollbar space-y-1.5 border-t border-slate-800 pt-2 text-xs">
                 {sylPreview.chapters.map((ch) => {
                   const reduced = ch.topics.filter((t) => t.syllabusStatus === 'reduced').length;
                   const out = ch.topics.filter((t) => t.syllabusStatus === 'out').length;
@@ -743,13 +743,13 @@ export const BulkContentUpload: React.FC = () => {
                       {(ch.exams?.length || reduced || out) && (
                         <div className="flex flex-wrap items-center gap-1.5">
                           {(ch.exams?.length ? ch.exams : ch.targetExam ? [ch.targetExam] : []).map((ex) => (
-                            <span key={ex} className="px-1.5 py-0.5 rounded bg-indigo-500/15 border border-indigo-500/30 text-indigo-200 text-[10px] font-semibold">
+                            <span key={ex} className="px-1.5 py-0.5 rounded bg-indigo-500/15 border border-indigo-500/30 text-indigo-200 text-xs font-semibold">
                               {ex}
                             </span>
                           ))}
-                          {ch.isHighYield ? <span className="px-1.5 py-0.5 rounded bg-amber-500/15 border border-amber-500/30 text-amber-200 text-[10px] font-semibold">🔥 High-yield</span> : null}
-                          {reduced ? <span className="px-1.5 py-0.5 rounded bg-amber-500/10 border border-amber-500/30 text-amber-200 text-[10px] font-semibold">⚠️ {reduced} reduced</span> : null}
-                          {out ? <span className="px-1.5 py-0.5 rounded bg-rose-500/10 border border-rose-500/30 text-rose-200 text-[10px] font-semibold">🚫 {out} out of syllabus</span> : null}
+                          {ch.isHighYield ? <span className="px-1.5 py-0.5 rounded bg-amber-500/15 border border-amber-500/30 text-amber-200 text-xs font-semibold">🔥 High-yield</span> : null}
+                          {reduced ? <span className="px-1.5 py-0.5 rounded bg-amber-500/10 border border-amber-500/30 text-amber-200 text-xs font-semibold">⚠️ {reduced} reduced</span> : null}
+                          {out ? <span className="px-1.5 py-0.5 rounded bg-rose-500/10 border border-rose-500/30 text-rose-200 text-xs font-semibold">🚫 {out} out of syllabus</span> : null}
                         </div>
                       )}
                     </div>

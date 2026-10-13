@@ -6,6 +6,7 @@
  * WhatsApp's share sheet via wa.me — no backend/API key required.
  */
 
+import { logger } from '../lib/logger';
 import { getAppUrl } from '../lib/appUrl';
 
 export type ShareType =
@@ -85,7 +86,7 @@ export function shareToWhatsApp(shareData: ShareData, number?: string): void {
     const url = `${target}?text=${encodeURIComponent(message)}`;
     window.open(url, '_blank', 'noopener,noreferrer');
   } catch (err) {
-    console.error('[whatsappShare] failed:', err);
+    logger.error('[whatsappShare] failed:', err);
   }
 }
 

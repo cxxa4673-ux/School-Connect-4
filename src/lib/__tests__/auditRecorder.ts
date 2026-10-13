@@ -59,7 +59,6 @@ export function record(f: Omit<Finding, 'id'>) {
   saveLog(log);
   // Also print, so the vitest output itself shows progress.
   const tag = f.severity.toUpperCase().padEnd(8);
-  // eslint-disable-next-line no-console
   console.log(`[AUDIT] ${tag} ${id} (${f.area}${f.view ? ` / ${f.view}` : ''}) ${f.title}`);
 }
 

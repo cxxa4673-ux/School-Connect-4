@@ -34,6 +34,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
+import { useOptionalTheme } from '../../context/ThemeContext';
 import { fetchCollection, getCollectionError } from '../../services/dataService';
 import { getScopedQueryFilter, filterScopedAttempts } from '../../lib/userScope';
 import { TestAttempt } from '../../types';
@@ -43,6 +44,19 @@ type MetricMode = 'score' | 'accuracy' | 'percentile' | 'subject';
 
 export const PerformanceTrendsAnalytics: React.FC = () => {
   const { testAttempts, currentUser, currentExam, viewAttemptResult, setCurrentView } = useApp();
+  const themeCtx = useOptionalTheme();
+  const isLight =
+    themeCtx?.theme === 'light' ||
+    (typeof document !== 'undefined' && document.documentElement.classList.contains('light'));
+  const chartColors = {
+    grid: isLight ? '#d2dce8' : '#1e293b',
+    axis: isLight ? '#94a3b8' : '#334155',
+    tick: isLight ? '#47566b' : '#64748b',
+    polarTick: isLight ? '#334155' : '#94a3b8',
+    dotStroke: isLight ? '#ffffff' : '#1e293b',
+    tooltipBg: isLight ? '#ffffff' : '#0f172a',
+    tooltipBorder: isLight ? '1px solid #b4c3d5' : '1px solid #334155',
+  };
   const [metricMode, setMetricMode] = useState<MetricMode>('score');
   const [timeRange, setTimeRange] = useState<'all' | 'recent5' | 'recent10'>('all');
   const [isRefreshing, setIsRefreshing] = useState(false);
@@ -240,7 +254,7 @@ export const PerformanceTrendsAnalytics: React.FC = () => {
         <div className="bg-slate-900/95 border border-slate-700/80 rounded-xl p-3.5 shadow-2xl backdrop-blur-md text-xs space-y-2 min-w-[200px]">
           <div className="border-b border-slate-800 pb-1.5">
             <p className="font-bold text-white text-sm leading-tight">{data.fullTitle}</p>
-            <span className="text-[10px] text-slate-400 font-mono flex items-center gap-1 mt-0.5">
+            <span className="text-xs text-slate-400 font-mono flex items-center gap-1 mt-0.5">
               <Calendar className="w-3 h-3 text-slate-500" />
               {data.fullDate}
             </span>
@@ -248,25 +262,25 @@ export const PerformanceTrendsAnalytics: React.FC = () => {
 
           <div className="grid grid-cols-2 gap-2 text-slate-300">
             <div>
-              <span className="text-[10px] text-slate-400 block">Score</span>
+              <span className="text-xs text-slate-400 block">Score</span>
               <span className="font-mono font-bold text-blue-400 text-sm">
-                {data.score} <span className="text-[10px] text-slate-500">/ {data.maxScore}</span>
+                {data.score} <span className="text-xs text-slate-500">/ {data.maxScore}</span>
               </span>
             </div>
             <div>
-              <span className="text-[10px] text-slate-400 block">Accuracy</span>
+              <span className="text-xs text-slate-400 block">Accuracy</span>
               <span className="font-mono font-bold text-emerald-400 text-sm">
                 {data.accuracy}%
               </span>
             </div>
             <div>
-              <span className="text-[10px] text-slate-400 block">Percentile</span>
+              <span className="text-xs text-slate-400 block">Percentile</span>
               <span className="font-mono font-bold text-purple-400 text-sm">
                 {data.percentile ? `${data.percentile} %ile` : 'N/A'}
               </span>
             </div>
             <div>
-              <span className="text-[10px] text-slate-400 block">Time Spent</span>
+              <span className="text-xs text-slate-400 block">Time Spent</span>
               <span className="font-mono font-bold text-amber-300 text-sm">
                 {data.timeSpentMin} min
               </span>
@@ -274,7 +288,7 @@ export const PerformanceTrendsAnalytics: React.FC = () => {
           </div>
 
           {metricMode === 'subject' && (
-            <div className="pt-1.5 border-t border-slate-800/80 space-y-1 text-[11px]">
+            <div className="pt-1.5 border-t border-slate-800/80 space-y-1 text-xs">
               <div className="flex justify-between">
                 <span className="text-cyan-400">Physics:</span>
                 <span className="font-mono font-bold text-white">{data.physicsScore} pts</span>
@@ -294,7 +308,7 @@ export const PerformanceTrendsAnalytics: React.FC = () => {
             </div>
           )}
 
-          <div className="pt-1 text-[10px] text-slate-500 text-center italic">
+          <div className="pt-1 text-xs text-slate-500 text-center italic">
             Click data point to inspect scorecard
           </div>
         </div>
@@ -314,7 +328,7 @@ export const PerformanceTrendsAnalytics: React.FC = () => {
             </div>
             <h2 className="text-base sm:text-lg font-black text-white tracking-tight flex items-center gap-2">
               <span>Test Performance Trends</span>
-              <span className="text-[10px] px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-300 border border-blue-500/30 font-semibold font-mono">
+              <span className="text-xs px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-300 border border-blue-500/30 font-semibold font-mono">
                 {currentExam} Analytics
               </span>
             </h2>
@@ -364,33 +378,33 @@ export const PerformanceTrendsAnalytics: React.FC = () => {
       {/* Aggregate KPI ribbon */}
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 pt-1">
         <div className="p-3 rounded-xl bg-slate-800/40 border border-slate-800/80">
-          <span className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider block">Average Score</span>
+          <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider block">Average Score</span>
           <div className="flex items-baseline gap-1 mt-1">
             <span className="text-lg font-black text-blue-400 font-mono">{aggregateStats.avgScore}</span>
-            <span className="text-[10px] text-slate-500 font-mono">pts</span>
+            <span className="text-xs text-slate-500 font-mono">pts</span>
           </div>
         </div>
 
         <div className="p-3 rounded-xl bg-slate-800/40 border border-slate-800/80">
-          <span className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider block">Avg Accuracy</span>
+          <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider block">Avg Accuracy</span>
           <div className="flex items-baseline gap-1 mt-1">
             <span className="text-lg font-black text-emerald-400 font-mono">{aggregateStats.avgAccuracy}%</span>
-            <span className="text-[10px] text-slate-500 font-mono">correct</span>
+            <span className="text-xs text-slate-500 font-mono">correct</span>
           </div>
         </div>
 
         <div className="p-3 rounded-xl bg-slate-800/40 border border-slate-800/80">
-          <span className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider block">Peak Percentile</span>
+          <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider block">Peak Percentile</span>
           <div className="flex items-baseline gap-1 mt-1">
             <span className="text-lg font-black text-purple-400 font-mono">
               {aggregateStats.bestPercentile > 0 ? `${aggregateStats.bestPercentile}` : '--'}
             </span>
-            <span className="text-[10px] text-slate-500 font-mono">%ile</span>
+            <span className="text-xs text-slate-500 font-mono">%ile</span>
           </div>
         </div>
 
         <div className="p-3 rounded-xl bg-slate-800/40 border border-slate-800/80">
-          <span className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider block">Growth Rate</span>
+          <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider block">Growth Rate</span>
           <div className="flex items-baseline gap-1 mt-1">
             <span
               className={`text-lg font-black font-mono ${
@@ -404,10 +418,10 @@ export const PerformanceTrendsAnalytics: React.FC = () => {
         </div>
 
         <div className="col-span-2 sm:col-span-1 p-3 rounded-xl bg-slate-800/40 border border-slate-800/80 flex flex-col justify-between">
-          <span className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider block">Completed Tests</span>
+          <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider block">Completed Tests</span>
           <div className="flex items-baseline gap-1.5 mt-1">
             <span className="text-lg font-black text-white font-mono">{aggregateStats.totalTests}</span>
-            <span className="text-[10px] text-slate-400">sessions recorded</span>
+            <span className="text-xs text-slate-400">sessions recorded</span>
           </div>
         </div>
       </div>
@@ -470,19 +484,19 @@ export const PerformanceTrendsAnalytics: React.FC = () => {
                     <stop offset="95%" stopColor="#3b82f6" stopOpacity={0.0} />
                   </linearGradient>
                 </defs>
-                <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" vertical={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke={chartColors.grid} vertical={false} />
                 <XAxis
                   dataKey="date"
-                  stroke="#64748b"
-                  fontSize={11}
+                  stroke={chartColors.tick}
+                  fontSize={12}
                   tickLine={false}
-                  axisLine={{ stroke: '#334155' }}
+                  axisLine={{ stroke: chartColors.axis }}
                 />
                 <YAxis
-                  stroke="#64748b"
-                  fontSize={11}
+                  stroke={chartColors.tick}
+                  fontSize={12}
                   tickLine={false}
-                  axisLine={{ stroke: '#334155' }}
+                  axisLine={{ stroke: chartColors.axis }}
                 />
                 <Tooltip content={<CustomTooltip />} />
                 <Area
@@ -492,7 +506,7 @@ export const PerformanceTrendsAnalytics: React.FC = () => {
                   strokeWidth={3}
                   fillOpacity={1}
                   fill="url(#scoreGradient)"
-                  dot={{ r: 4, fill: '#3b82f6', stroke: '#1e293b', strokeWidth: 2 }}
+                  dot={{ r: 4, fill: '#3b82f6', stroke: chartColors.dotStroke, strokeWidth: 2 }}
                   activeDot={{ r: 7, fill: '#60a5fa', stroke: '#ffffff', strokeWidth: 2 }}
                 />
               </AreaChart>
@@ -506,20 +520,20 @@ export const PerformanceTrendsAnalytics: React.FC = () => {
                   }
                 }}
               >
-                <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" vertical={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke={chartColors.grid} vertical={false} />
                 <XAxis
                   dataKey="date"
-                  stroke="#64748b"
-                  fontSize={11}
+                  stroke={chartColors.tick}
+                  fontSize={12}
                   tickLine={false}
-                  axisLine={{ stroke: '#334155' }}
+                  axisLine={{ stroke: chartColors.axis }}
                 />
                 <YAxis
                   domain={[0, 100]}
-                  stroke="#64748b"
-                  fontSize={11}
+                  stroke={chartColors.tick}
+                  fontSize={12}
                   tickLine={false}
-                  axisLine={{ stroke: '#334155' }}
+                  axisLine={{ stroke: chartColors.axis }}
                   tickFormatter={(val) => `${val}%`}
                 />
                 <Tooltip content={<CustomTooltip />} />
@@ -528,7 +542,7 @@ export const PerformanceTrendsAnalytics: React.FC = () => {
                   dataKey="accuracy"
                   stroke="#10b981"
                   strokeWidth={3}
-                  dot={{ r: 4, fill: '#10b981', stroke: '#1e293b', strokeWidth: 2 }}
+                  dot={{ r: 4, fill: '#10b981', stroke: chartColors.dotStroke, strokeWidth: 2 }}
                   activeDot={{ r: 7, fill: '#34d399', stroke: '#ffffff', strokeWidth: 2 }}
                 />
               </LineChart>
@@ -548,20 +562,20 @@ export const PerformanceTrendsAnalytics: React.FC = () => {
                     <stop offset="95%" stopColor="#a855f7" stopOpacity={0.0} />
                   </linearGradient>
                 </defs>
-                <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" vertical={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke={chartColors.grid} vertical={false} />
                 <XAxis
                   dataKey="date"
-                  stroke="#64748b"
-                  fontSize={11}
+                  stroke={chartColors.tick}
+                  fontSize={12}
                   tickLine={false}
-                  axisLine={{ stroke: '#334155' }}
+                  axisLine={{ stroke: chartColors.axis }}
                 />
                 <YAxis
                   domain={[50, 100]}
-                  stroke="#64748b"
-                  fontSize={11}
+                  stroke={chartColors.tick}
+                  fontSize={12}
                   tickLine={false}
-                  axisLine={{ stroke: '#334155' }}
+                  axisLine={{ stroke: chartColors.axis }}
                   tickFormatter={(val) => `${val}%`}
                 />
                 <Tooltip content={<CustomTooltip />} />
@@ -572,7 +586,7 @@ export const PerformanceTrendsAnalytics: React.FC = () => {
                   strokeWidth={3}
                   fillOpacity={1}
                   fill="url(#percentileGradient)"
-                  dot={{ r: 4, fill: '#a855f7', stroke: '#1e293b', strokeWidth: 2 }}
+                  dot={{ r: 4, fill: '#a855f7', stroke: chartColors.dotStroke, strokeWidth: 2 }}
                   activeDot={{ r: 7, fill: '#c084fc', stroke: '#ffffff', strokeWidth: 2 }}
                 />
               </AreaChart>
@@ -586,23 +600,23 @@ export const PerformanceTrendsAnalytics: React.FC = () => {
                   }
                 }}
               >
-                <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" vertical={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke={chartColors.grid} vertical={false} />
                 <XAxis
                   dataKey="date"
-                  stroke="#64748b"
-                  fontSize={11}
+                  stroke={chartColors.tick}
+                  fontSize={12}
                   tickLine={false}
-                  axisLine={{ stroke: '#334155' }}
+                  axisLine={{ stroke: chartColors.axis }}
                 />
                 <YAxis
-                  stroke="#64748b"
-                  fontSize={11}
+                  stroke={chartColors.tick}
+                  fontSize={12}
                   tickLine={false}
-                  axisLine={{ stroke: '#334155' }}
+                  axisLine={{ stroke: chartColors.axis }}
                 />
                 <Tooltip content={<CustomTooltip />} />
                 <Legend
-                  wrapperStyle={{ fontSize: '11px', paddingTop: '8px' }}
+                  wrapperStyle={{ fontSize: '12px', paddingTop: '8px' }}
                   iconType="circle"
                 />
                 <Bar dataKey="physicsScore" name="Physics" fill="#06b6d4" radius={[4, 4, 0, 0]} />
@@ -626,12 +640,12 @@ export const PerformanceTrendsAnalytics: React.FC = () => {
                 Subject Mastery
               </h3>
             </div>
-            <p className="text-[11px] text-slate-400 mb-1">Average accuracy by subject across your tests.</p>
+            <p className="text-xs text-slate-400 mb-1">Average accuracy by subject across your tests.</p>
             <div className="w-full h-56">
               <ResponsiveContainer width="100%" height="100%">
                 <RadarChart data={subjectMastery} outerRadius="72%">
-                  <PolarGrid stroke="#334155" />
-                  <PolarAngleAxis dataKey="subject" tick={{ fill: '#94a3b8', fontSize: 11 }} />
+                  <PolarGrid stroke={chartColors.axis} />
+                  <PolarAngleAxis dataKey="subject" tick={{ fill: chartColors.polarTick, fontSize: 12 }} />
                   <PolarRadiusAxis domain={[0, 100]} tick={false} axisLine={false} />
                   <Radar
                     name="Accuracy %"
@@ -643,8 +657,8 @@ export const PerformanceTrendsAnalytics: React.FC = () => {
                   />
                   <Tooltip
                     contentStyle={{
-                      background: '#0f172a',
-                      border: '1px solid #334155',
+                      background: chartColors.tooltipBg,
+                      border: chartColors.tooltipBorder,
                       // 12px = the design system's tile radius (see --radius-xl
                       // in src/index.css). The chart tooltip used to hardcode a
                       // one-off 10px, which the radius audit counted.
@@ -670,7 +684,7 @@ export const PerformanceTrendsAnalytics: React.FC = () => {
               {insights.map((ins, i) => (
                 <div
                   key={i}
-                  className={`flex items-start gap-2.5 p-2.5 rounded-lg border text-[11px] leading-relaxed ${
+                  className={`flex items-start gap-2.5 p-2.5 rounded-lg border text-xs leading-relaxed ${
                     ins.tone === 'good'
                       ? 'bg-emerald-950/30 border-emerald-500/25 text-emerald-200'
                       : ins.tone === 'warn'
@@ -689,26 +703,26 @@ export const PerformanceTrendsAnalytics: React.FC = () => {
                 </div>
               ))}
               {insights.length === 0 && (
-                <p className="text-[11px] text-slate-400">Take a couple more tests to unlock tailored insights.</p>
+                <p className="text-xs text-slate-400">Take a couple more tests to unlock tailored insights.</p>
               )}
 
               {/* Quick consistency stats */}
               <div className="grid grid-cols-3 gap-2 pt-2 border-t border-slate-800">
                 <div className="text-center">
                   <div className="text-sm font-black text-cyan-300 font-mono">{chartData.length}</div>
-                  <div className="text-[9px] text-slate-500 uppercase">tests</div>
+                  <div className="text-xs text-slate-500 uppercase">tests</div>
                 </div>
                 <div className="text-center">
                   <div className="text-sm font-black text-emerald-300 font-mono">
                     {chartData.reduce((s, d) => s + d.correct, 0)}
                   </div>
-                  <div className="text-[9px] text-slate-500 uppercase">correct</div>
+                  <div className="text-xs text-slate-500 uppercase">correct</div>
                 </div>
                 <div className="text-center">
                   <div className="text-sm font-black text-amber-300 font-mono">
                     {Math.round(chartData.reduce((s, d) => s + d.timeSpentMin, 0) / Math.max(1, chartData.length))}
                   </div>
-                  <div className="text-[9px] text-slate-500 uppercase">avg min/test</div>
+                  <div className="text-xs text-slate-500 uppercase">avg min/test</div>
                 </div>
               </div>
             </div>
@@ -719,7 +733,7 @@ export const PerformanceTrendsAnalytics: React.FC = () => {
       {/* Footer hint & quick actions */}
       {chartData.length > 0 && (
         <div className="pt-2 border-t border-slate-800/80 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs text-slate-400">
-          <div className="flex items-center gap-2 text-[11px]">
+          <div className="flex items-center gap-2 text-xs">
             <Sparkles className="w-3.5 h-3.5 text-amber-400 shrink-0" />
             <span>
               Tip: Click any data point on the chart to review the complete answer key and AI diagnostics.

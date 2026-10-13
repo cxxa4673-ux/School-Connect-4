@@ -28,7 +28,6 @@ export function useExamChapterScope(items: readonly ChapterKnowledge[]): ExamCha
       }),
     // `questions`/`syllabus` are state arrays from the provider; a new identity
     // is exactly what a bank install / syllabus publish produces.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
     [items, currentExam, questions, syllabus],
   );
 }

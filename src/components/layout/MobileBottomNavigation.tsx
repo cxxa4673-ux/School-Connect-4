@@ -54,7 +54,7 @@ export const MobileBottomNavigation: React.FC = () => {
       className="fixed bottom-0 inset-x-0 z-40 md:hidden bg-slate-950/95 backdrop-blur-xl border-t border-slate-800/80 px-1 py-1 flex items-end justify-stretch gap-0.5 shadow-2xl safe-area-pb select-none transition-all duration-300"
     >
       {/* 1. HOME TAB */}
-      {/* Audit #11/#14 (mobile): the bar's own tabs are the same Button
+      {/* the bar's own tabs are the same Button
           vocabulary as everything else, but laid out as an icon-over-label
           column. `variant` carries the state and `aria-current` announces it, so
           the active tab is no longer colour-only. */}
@@ -84,7 +84,7 @@ export const MobileBottomNavigation: React.FC = () => {
 
       {/* 2. STUDY / PYQs / TESTS TAB — non-students see a "Syllabus" label, so
           the tap must actually open the syllabus (it used to open PYQs).
-          FIX(2026-09-19/N-3): institution_admins have no 'syllabus' view (the role
+          institution_admins have no 'syllabus' view (the role
           allow-list in viewRoute.ts rejects it and the tap silently bounced home);
           for admins the tab now opens their Tests workspace and says so. */}
       <Button

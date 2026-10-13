@@ -23,6 +23,5 @@ export function useHydratedQuestions(rows: readonly Question[] | null | undefine
     if (!key || typeof hydrateQuestions !== 'function') return;
     void hydrateQuestions(pending).catch(() => {});
     // `pending` is fully described by `key`.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [key, hydrateQuestions]);
 }

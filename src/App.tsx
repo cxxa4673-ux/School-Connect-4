@@ -15,7 +15,6 @@ import { StudyProvider } from './context/StudyContext';
 // the WebRTC lifecycle is torn down in exactly one place.
 import { CallProvider } from './context/CallContext';
 import { CallOverlay } from './components/chat/CallOverlay';
-// ✨ Animation: AnimatePresence drives smooth fade transitions between views (spec #8)
 import { AnimatePresence } from 'motion/react';
 import { PageTransition } from './components/ui/animations';
 
@@ -383,7 +382,7 @@ const AppShell: React.FC = () => {
     return () => { active = false; };
   }, [currentUser?.id, isAuthenticated]);
 
-  /* FIX(2026-09-19/N-11): scheduled reminders (09:00 challenge, 20:00 goal
+  /* scheduled reminders (09:00 challenge, 20:00 goal
    * ping, 22:00 streak warning) used to tick inside StudentDashboard, so they
    * silently stopped the moment the student left the dashboard tab. The tick
    * now lives in the shell — the one component that never unmounts while
@@ -403,13 +402,12 @@ const AppShell: React.FC = () => {
     run();
     const id = setInterval(run, 60_000);
     return () => clearInterval(id);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isAuthenticated, currentUser?.id, currentUser?.name, dailyGoals]);
 
   // Full-screen gates take over the whole window (no sidebar/navbar chrome).
   if (isAuthLoading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-slate-950">
+      <div className="min-h-dvh flex items-center justify-center bg-slate-950">
         <div className="h-12 w-12 animate-spin rounded-full border-2 border-slate-700 border-t-blue-400" />
       </div>
     );
@@ -423,7 +421,7 @@ const AppShell: React.FC = () => {
   const guestLegalDoc = LEGAL_DOC_FOR_VIEW[currentView];
   if ((!isAuthenticated || needsOnboarding) && guestLegalDoc) {
     return (
-      <main className="min-h-screen bg-slate-950 text-slate-100 p-4 sm:p-8">
+      <main className="min-h-dvh bg-slate-950 text-slate-100 p-4 sm:p-8">
         <LegalPage kind={guestLegalDoc} />
       </main>
     );
@@ -434,7 +432,7 @@ const AppShell: React.FC = () => {
   // the feature's whole point. Everything else still lands on the login gate.
   if ((!isAuthenticated || needsOnboarding) && (currentView === 'institutes' || currentView === 'institute-profile')) {
     return (
-      <main className="min-h-screen bg-slate-950 text-slate-100 px-4 py-6 sm:px-8">
+      <main className="min-h-dvh bg-slate-950 text-slate-100 px-4 py-6 sm:px-8">
         <Suspense fallback={<ViewFallback />}>
           {currentView === 'institutes' ? <PublicInstitutesView /> : <PublicInstituteProfileView />}
         </Suspense>
@@ -462,12 +460,18 @@ const AppShell: React.FC = () => {
       showPublicGuide = params.get('guide') === '1';
       const hasView = params.has('view');
       const isRoot = window.location.pathname === '/' || window.location.pathname === '';
-      const hasAuthFlow = params.has('signup') || params.has('guide') || params.has('auth') || params.has('code') || params.has('error');
-      // Bare domain "/" with NO params -> marketing landing first.
-      // This is what a first-time visitor opens. Any URL that already carries
-      // a view, signup, code or error param is a deep link or an OAuth return
-      // and must NOT bounce back to the marketing site, otherwise sign-up
-      // prefill (?signup=1) and OAuth callbacks would loop.
+      const hasAuthFlow =
+        params.has('signup') ||
+        params.has('mode') ||
+        params.has('guide') ||
+        params.has('auth') ||
+        params.has('code') ||
+        params.has('error');
+      // Bare domain "/" with NO params: in a browser, index.html's inline head
+      // script already redirected signed-out visitors to /landing.html before
+      // React booted. If React is mounted at "/" without a session (e.g. after
+      // in-app sign-out or in a test/prerender environment), render the SEO
+      // landing + login card directly without a late client-side redirect.
       showRootLanding = !hasView && !hasAuthFlow && isRoot && currentView === 'dashboard';
     } catch {
       /* non-browser render: the safe default is the login screen */
@@ -482,26 +486,6 @@ const AppShell: React.FC = () => {
     }
 
     if (showRootLanding) {
-      // Marketing-first: bare "/" for a logged-out visitor goes to the
-      // standalone marketing site at /landing.html. This is a real redirect so the
-      // URL the user sees is the marketing page, not a login card.
-      // Keep ?view=dashboard (with view param) as a focused login per the
-      // existing seoLanding test contract.
-      try {
-        if (typeof window !== 'undefined' && window.location.pathname === '/') {
-          window.location.replace('/landing.html');
-          // Render a lightweight placeholder while the navigation happens
-          // so React doesn't flash the login card for a frame.
-          return (
-            <div className="min-h-screen flex items-center justify-center bg-slate-950">
-              <div className="h-10 w-10 animate-spin rounded-full border-2 border-slate-700 border-t-blue-400" />
-            </div>
-          );
-        }
-      } catch {
-        /* ignore - fallback to login below */
-      }
-      // Fallback if replace didn't happen (non-browser render)
       return (
         <PublicSeoLanding content={landingForView('dashboard')}>
           <LoginPage brandHeadingLevel={2} compact />

@@ -4,7 +4,6 @@ import { field, secondary } from '../preparation/PrepUI';
 import { useApp } from '../../context/AppContext';
 import { ArrowRight, Eye, FlaskConical } from 'lucide-react';
 import { SAMPLE_SCORECARD_ATTEMPT } from '../../data/sampleScorecard';
-// ✨ Animation: page fade, spring buttons, lift cards, stagger list
 import { PageLoadFade, AnimatedCard, StaggerList, StaggerItem } from '../ui/animations';
 import { Button } from '../ui/Button';
 import { Pager } from '../ui/Pager';
@@ -28,7 +27,6 @@ export const TestHistoryView: React.FC = () => {
   const visible = filtered.slice((safePage-1)*10, safePage*10);
 
   return (
-    // ✨ Animation: page load — fade in + slide up (0.5s)
     <PageLoadFade>
     <div className="space-y-6 max-w-7xl mx-auto pb-10">
       {/* Banner */}
@@ -49,7 +47,6 @@ export const TestHistoryView: React.FC = () => {
           </p>
         </div>
 
-        {/* ✨ Animation: spring CTA button (shared restrained hover/press feedback) */}
         <Button
           variant={isParent ? 'success' : 'primary'}
           onClick={() => setCurrentView(isParent ? 'parent-mirror' : 'test-series')}
@@ -76,7 +73,6 @@ export const TestHistoryView: React.FC = () => {
             You’re signed in as a parent — mock tests are taken from your child’s login. Their scorecards, accuracy
             trends, and AI diagnostics are on the Parent Mirror dashboard.
           </p>
-          {/* ✨ Animation: spring CTA button (shared restrained hover/press feedback) */}
           <Button variant="success" onClick={() => setCurrentView('parent-mirror')}>
             View Child's Scorecards
           </Button>
@@ -94,7 +90,7 @@ export const TestHistoryView: React.FC = () => {
           <div className="p-6 bg-slate-900 border border-purple-500/30 rounded-xl space-y-3" data-testid="sample-scorecard-card">
             <div className="flex items-center gap-2">
               <FlaskConical className="w-4 h-4 text-purple-300" />
-              <span className="text-[10px] uppercase tracking-wider font-bold text-purple-300">Labelled sample — not your result</span>
+              <span className="text-xs uppercase tracking-wider font-bold text-purple-300">Labelled sample — not your result</span>
             </div>
             <h2 className="text-sm font-bold text-white">See how a completed scorecard works</h2>
             <p className="text-xs text-slate-400 leading-relaxed">
@@ -106,7 +102,6 @@ export const TestHistoryView: React.FC = () => {
           </div>
         </div>
       ) : (
-        // ✨ Animation: result scorecards stagger in one-by-one (0.1s) + lift on hover
         <StaggerList className="space-y-4">
           {visible.map((attempt) => (
             <StaggerItem key={attempt.id}>
@@ -138,7 +133,7 @@ export const TestHistoryView: React.FC = () => {
                   <div className="text-xl font-black text-blue-400">
                     {attempt.score} <span className="text-xs text-slate-400 font-normal">/ {attempt.maxScore}</span>
                   </div>
-                  <span className="text-[11px] text-emerald-400 font-bold">{attempt.accuracy}% Accuracy</span>
+                  <span className="text-xs text-emerald-400 font-bold">{attempt.accuracy}% Accuracy</span>
                 </div>
 
                 <div className="text-right">
@@ -146,10 +141,9 @@ export const TestHistoryView: React.FC = () => {
                   <div className="text-xl font-black text-purple-400 font-mono">
                     {attempt.percentile != null ? `${attempt.percentile} %ile` : 'N/A'}
                   </div>
-                  <span className="text-[11px] text-slate-400 font-mono">{Math.round(attempt.timeSpentSeconds / 60)} min spent</span>
+                  <span className="text-xs text-slate-400 font-mono">{Math.round(attempt.timeSpentSeconds / 60)} min spent</span>
                 </div>
 
-                {/* ✨ Animation: spring button (shared restrained hover/press feedback) */}
                 <Button variant="secondary" onClick={() => viewAttemptResult(attempt)}>
                   <span>Scorecard</span>
                   <ArrowRight className="w-3.5 h-3.5" />

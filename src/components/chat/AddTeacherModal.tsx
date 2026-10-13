@@ -133,17 +133,22 @@ export const AddTeacherModal: React.FC<AddTeacherModalProps> = ({
 
   const handleIdSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!uniqueIdInput.trim()) return;
-    const result = await onAddByUniqueId(uniqueIdInput.trim());
-    if (result.success) {
-      setFeedback({ type: 'success', message: result.message });
-      setTimeout(() => {
-        setFeedback(null);
-        setUniqueIdInput('');
-        onClose();
-      }, 1000);
-    } else {
-      setFeedback({ type: 'error', message: result.message });
+    if (!uniqueIdInput.trim() || connecting) return;
+    setConnecting(true);
+    try {
+      const result = await onAddByUniqueId(uniqueIdInput.trim());
+      if (result.success) {
+        setFeedback({ type: 'success', message: result.message });
+        setTimeout(() => {
+          setFeedback(null);
+          setUniqueIdInput('');
+          onClose();
+        }, 1000);
+      } else {
+        setFeedback({ type: 'error', message: result.message });
+      }
+    } finally {
+      setConnecting(false);
     }
   };
 
@@ -186,7 +191,7 @@ export const AddTeacherModal: React.FC<AddTeacherModalProps> = ({
               <h2 className="text-lg font-bold text-white leading-snug">
                 {isStudentMode ? 'Find a Teacher' : <>Child&apos;s Subject Teachers</>}
               </h2>
-              {/* Audit #1: `emerald-100` existed nowhere else. On the emerald
+              {/* `emerald-100` existed nowhere else. On the emerald
                   header the ramp's body colour reads better and does not add a
                   tenth palette entry. */}
               <p className="text-xs text-slate-300">
@@ -224,7 +229,7 @@ export const AddTeacherModal: React.FC<AddTeacherModalProps> = ({
                 className="w-full pl-9 pr-3 py-2 text-sm bg-slate-950 text-slate-100 placeholder-slate-500 border border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 font-mono"
               />
             </div>
-            <Button id="add-teacher-by-id-btn" type="submit" variant="success" className="shrink-0">
+            <Button id="add-teacher-by-id-btn" type="submit" variant="success" loading={connecting} className="shrink-0">
               <Send className="w-3.5 h-3.5" aria-hidden="true" />
               Connect
             </Button>
@@ -358,7 +363,7 @@ export const AddTeacherModal: React.FC<AddTeacherModalProps> = ({
                   </div>
                 </div>
 
-                {/* Audit #3: `success` for "Message" (start something new) and
+                {/* `success` for "Message" (start something new) and
                     `secondary` for "Open Chat" (a conversation already exists) —
                     the same colour split the hand-rolled pair used, now from the
                     shared vocabulary. */}

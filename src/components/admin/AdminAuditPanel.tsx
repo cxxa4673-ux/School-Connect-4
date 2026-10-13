@@ -137,16 +137,15 @@ export const AdminAuditPanel: React.FC = () => {
   return (
     <div className="space-y-5" data-testid="admin-audit-panel">
       <section className="relative isolate overflow-hidden rounded-3xl border border-indigo-400/15 bg-gradient-to-br from-indigo-500/15 via-slate-900 to-slate-950 p-5 sm:p-7">
-        <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-20 -z-10 h-64 w-64 rounded-full bg-indigo-300/10 blur-3xl" />
         <div className="relative flex flex-wrap items-start justify-between gap-4">
           <div className="max-w-3xl">
-            <p className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.18em] text-indigo-200"><FileClock className="h-3.5 w-3.5" />SECURITY & GOVERNANCE</p>
+            <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-indigo-200"><FileClock className="h-3.5 w-3.5" />SECURITY & GOVERNANCE</p>
             <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-100 sm:text-3xl">Platform action audit</h2>
             <p className="mt-3 text-sm leading-6 text-slate-300">One read-only view of recorded commerce actions, public review moderation, and notice publishing or retraction.</p>
           </div>
-          <span className="inline-flex items-center gap-2 rounded-full border border-emerald-300/20 bg-emerald-300/[0.07] px-3 py-2 text-[10px] font-semibold text-emerald-100"><ShieldCheck className="h-3.5 w-3.5" />Protected · read-only</span>
+          <span className="inline-flex items-center gap-2 rounded-full border border-emerald-300/20 bg-emerald-300/[0.07] px-3 py-2 text-xs font-semibold text-emerald-100"><ShieldCheck className="h-3.5 w-3.5" />Protected · read-only</span>
         </div>
-        <p className="mt-5 rounded-xl border border-amber-400/15 bg-amber-400/[0.05] p-3 text-[11px] leading-5 text-amber-100">Scope note: this combines three dedicated Platform Admin records, not the generic audit_logs table. It is not a complete access log and does not include Institution Admin actions, private profile links, or user-report intake.</p>
+        <p className="mt-5 rounded-xl border border-amber-400/15 bg-amber-400/[0.05] p-3 text-xs leading-5 text-amber-100">Scope note: this combines three dedicated Platform Admin records, not the generic audit_logs table. It is not a complete access log and does not include Institution Admin actions, private profile links, or user-report intake.</p>
       </section>
 
       <section className="space-y-3 rounded-2xl border border-slate-800 bg-slate-900/70 p-3 sm:p-4" aria-label="Audit filters">
@@ -163,9 +162,9 @@ export const AdminAuditPanel: React.FC = () => {
         <label className="flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-950 px-3 py-2">
           <Search className="h-3.5 w-3.5 shrink-0 text-slate-500" />
           <input type="search" aria-label="Search audit history" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search actor, action, reason, or reference" className="min-w-0 flex-1 bg-transparent text-xs text-slate-200 outline-none placeholder:text-slate-600" />
-          <span className="shrink-0 text-[10px] tabular-nums text-slate-600">{visibleRows.length}/{rows.length}</span>
+          <span className="shrink-0 text-xs tabular-nums text-slate-600">{visibleRows.length}/{rows.length}</span>
         </label>
-        <p className="px-1 text-[10px] text-slate-500">Up to 100 events per page · each feed is bounded to its latest 5,000 rows · search covers loaded pages{hasMore ? '; load older events to extend it' : ''}</p>
+        <p className="px-1 text-xs text-slate-500">Up to 100 events per page · each feed is bounded to its latest 5,000 rows · search covers loaded pages{hasMore ? '; load older events to extend it' : ''}</p>
       </section>
 
       {unavailableFeeds.length > 0 && (
@@ -192,16 +191,16 @@ export const AdminAuditPanel: React.FC = () => {
             <article key={row.id} className="rounded-2xl border border-slate-800 bg-slate-900/75 p-4 sm:p-5">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="min-w-0">
-                  <p className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wide text-indigo-200"><FeedGlyph source={row.source} />{SOURCE_LABEL[row.source]}</p>
+                  <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-indigo-200"><FeedGlyph source={row.source} />{SOURCE_LABEL[row.source]}</p>
                   <h3 className="mt-1 text-sm font-bold capitalize text-slate-100">{actionLabel(row.action)}</h3>
-                  <p className="mt-1 break-all font-mono text-[10px] text-slate-500">{row.entityType} · {row.entityId || 'ID not recorded'}</p>
-                  <p className="mt-1 break-all text-[10px] text-slate-500">{row.actorEmail || row.actorId || 'Actor not recorded'} · {dateLabel(row.createdAt)}</p>
+                  <p className="mt-1 break-all font-mono text-xs text-slate-500">{row.entityType} · {row.entityId || 'ID not recorded'}</p>
+                  <p className="mt-1 break-all text-xs text-slate-500">{row.actorEmail || row.actorId || 'Actor not recorded'} · {dateLabel(row.createdAt)}</p>
                 </div>
-                <span className={`rounded-full border px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide ${outcomeStyle(row.outcome)}`}>{row.outcome}</span>
+                <span className={`rounded-full border px-2.5 py-1 text-xs font-bold uppercase tracking-wide ${outcomeStyle(row.outcome)}`}>{row.outcome}</span>
               </div>
               {row.summary && <p className="mt-3 text-xs font-semibold text-slate-200">{row.summary}</p>}
               {row.reason && <p className="mt-3 rounded-xl border border-slate-800 bg-slate-950/70 p-3 text-xs leading-5 text-slate-300"><b className="text-slate-100">Reason:</b> {row.reason}</p>}
-              <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-[10px] text-slate-500">
+              <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-xs text-slate-500">
                 {row.targetRole && <span>Audience: {row.targetRole === 'all' ? 'Everyone' : row.targetRole.replace(/_/g, ' ')}</span>}
                 {row.paymentGateway && <span>Payment method: {row.paymentGateway}</span>}
                 {row.externalReference && <span className="inline-flex break-all font-mono"><ArrowDownToLine className="mr-1 h-3.5 w-3.5 shrink-0" />External reference: {row.externalReference}</span>}

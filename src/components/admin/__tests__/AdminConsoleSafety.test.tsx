@@ -80,20 +80,20 @@ describe('Analytics purge', () => {
   it('never fires from one click', async () => {
     await open();
     expect(purgePlatformTables).not.toHaveBeenCalled();
-    expect((screen.getByText(/table delete karein/) as HTMLButtonElement).disabled).toBe(true);
+    expect((screen.getByText(/Delete \d+ tables?/) as HTMLButtonElement).disabled).toBe(true);
   });
 
   it('starts with content tables only — no student data pre-selected', async () => {
     await open();
     expect((screen.getByText('Questions') as HTMLButtonElement).getAttribute('aria-pressed')).toBe('true');
-    expect((screen.getByText('Students ke test attempts') as HTMLButtonElement).getAttribute('aria-pressed')).toBe('false');
+    expect((screen.getByText('Student test attempts') as HTMLButtonElement).getAttribute('aria-pressed')).toBe('false');
     expect((screen.getByText('Chat messages') as HTMLButtonElement).getAttribute('aria-pressed')).toBe('false');
   });
 
   it('purges content on the short phrase, without the user-data flag', async () => {
     await open();
     fireEvent.change(screen.getByLabelText('Type PURGE to confirm'), { target: { value: 'PURGE' } });
-    fireEvent.click(screen.getByText(/table delete karein/));
+    fireEvent.click(screen.getByText(/Delete \d+ tables?/));
     await waitFor(() => expect(purgePlatformTables).toHaveBeenCalled());
     const [tables, opts] = purgePlatformTables.mock.calls[0];
     expect(tables).toEqual(['questions', 'tests', 'marketplace_items']);
@@ -102,15 +102,15 @@ describe('Analytics purge', () => {
 
   it('escalates the phrase the moment student data is included', async () => {
     await open();
-    fireEvent.click(screen.getByText('Students ke test attempts'));
-    expect(screen.getByText(/students ka apna kaam delete kar rahe hain/)).toBeTruthy();
+    fireEvent.click(screen.getByText('Student test attempts'));
+    expect(screen.getByText(/deleting students' own work and history/)).toBeTruthy();
     // The short phrase no longer arms the button.
     expect(screen.queryByLabelText('Type PURGE to confirm')).toBeNull();
     fireEvent.change(screen.getByLabelText('Type DELETE USER DATA to confirm'), { target: { value: 'PURGE' } });
-    expect((screen.getByText(/table delete karein/) as HTMLButtonElement).disabled).toBe(true);
+    expect((screen.getByText(/Delete \d+ tables?/) as HTMLButtonElement).disabled).toBe(true);
 
     fireEvent.change(screen.getByLabelText('Type DELETE USER DATA to confirm'), { target: { value: 'DELETE USER DATA' } });
-    fireEvent.click(screen.getByText(/table delete karein/));
+    fireEvent.click(screen.getByText(/Delete \d+ tables?/));
     await waitFor(() => expect(purgePlatformTables).toHaveBeenCalled());
     const [tables, opts] = purgePlatformTables.mock.calls[0];
     expect(tables).toContain('test_attempts');
@@ -120,7 +120,7 @@ describe('Analytics purge', () => {
   it('reports what was actually deleted instead of dumping JSON', async () => {
     await open();
     fireEvent.change(screen.getByLabelText('Type PURGE to confirm'), { target: { value: 'PURGE' } });
-    fireEvent.click(screen.getByText(/table delete karein/));
+    fireEvent.click(screen.getByText(/Delete \d+ tables?/));
     await waitFor(() => expect(screen.getByText(/questions: 3 deleted/)).toBeTruthy());
   });
 });

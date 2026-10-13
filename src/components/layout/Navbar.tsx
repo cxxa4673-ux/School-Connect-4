@@ -24,7 +24,6 @@ import {
 } from 'lucide-react';
 import { NO_ASSISTANT_VIEWS } from '../../lib/assistantVisibility';
 import { avatarSrc } from '../../lib/avatar';
-// ✨ Animation: motion/react + navbar slide-down + spring buttons (spec #2 & #7)
 import { motion, AnimatePresence } from 'motion/react';
 import { navbarSlideDuration } from '../ui/animations';
 import { Button } from '../ui/Button';
@@ -241,7 +240,6 @@ export const Navbar: React.FC = () => {
   };
 
   return (
-    // ✨ Animation: navbar slides down from the top on page load (y: -100% → 0, 0.6s)
     <motion.header
       initial={{ y: -80, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
@@ -313,7 +311,7 @@ export const Navbar: React.FC = () => {
                   </span>
                 </span>
                 <span
-                  className={`hidden xl:inline-block text-[9px] font-extrabold uppercase px-1.5 py-0.2 rounded-md border tracking-wider ${
+                  className={`hidden xl:inline-block text-xs font-extrabold uppercase px-1.5 py-0.2 rounded-md border tracking-wider ${
                     currentUser.role === 'student'
                       ? 'bg-cyan-950/60 text-cyan-300 border-cyan-500/40'
                       : currentUser.role === 'parent'
@@ -328,17 +326,14 @@ export const Navbar: React.FC = () => {
                     : currentUser.role}
                 </span>
               </div>
-              {/* Audit issue 4: this tagline was text-[10px] — below the 12px
-                  legibility floor for body copy (and the only thing explaining
-                  what the product is, right in the header). */}
               <span className="text-xs text-slate-400 font-medium leading-tight hidden sm:inline group-hover:text-slate-300 transition-colors mt-0.5">
                 {currentUser.role === 'parent'
-                  ? '👨‍👩‍👧 Child Progress Dashboard'
+                  ? 'Child Progress Dashboard'
                   : currentUser.role === 'teacher'
-                    ? '📚 Faculty & Class Batches Portal'
+                    ? 'Faculty & Class Batches Portal'
                     : currentUser.role === 'institution_admin'
-                      ? '🏛️ Campus CBT & Roster Management'
-                      : '⚡ CBT Mock & AI Prep Ecosystem'}
+                      ? 'Campus CBT & Roster Management'
+                      : 'CBT Mock & AI Prep Workspace'}
               </span>
             </div>
           </Button>
@@ -479,13 +474,12 @@ export const Navbar: React.FC = () => {
         </div>
 
         {/* Right: Unique School-Connect ID, AI Assistant, Role Switcher, Profile.
-            Audit #13: five controls sat in one row with 8px between them, so a
+            five controls sat in one row with 8px between them, so a
             mis-tap could land on your profile (or sign out) instead of the ID
             pill. 12px + the components' own min-h-9 keeps the strip tight but
             separates the targets. */}
         <div className="flex items-center gap-1.5 md:gap-3">
           {/* Unique School-Connect ID Pill */}
-          {/* ✨ Animation: spring ID pill button (hover 1.05 / tap 0.95, stiffness 400) */}
           {/* All right-cluster controls share the same h-9 + rounded-lg metric so
               the row reads as one even strip (they used to be 4 different heights). */}
           <Button
@@ -504,7 +498,6 @@ export const Navbar: React.FC = () => {
           </Button>
 
           {/* Proactive Connect AI Tutor Button (Navbar on Desktop, bottom bar on Mobile) */}
-          {/* ✨ Animation: spring Connect AI button (hover 1.05 / tap 0.95) */}
           {!NO_ASSISTANT_VIEWS.has(currentView) && (
             <Button
               variant={isAIAssistantOpen ? 'primary' : 'secondary'}
@@ -599,7 +592,7 @@ export const Navbar: React.FC = () => {
                       swaps the live session's lens only, and the account record keeps
                       its role. Say what it actually does. */}
                     <span>Preview another persona</span>
-                    <span className="text-[9px] text-blue-400 font-normal">
+                    <span className="text-xs text-blue-400 font-normal">
                       {isDemoUser(currentUser) ? 'Demo' : 'Session only'}
                     </span>
                   </div>
@@ -680,7 +673,7 @@ export const Navbar: React.FC = () => {
                       >
                         <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" aria-hidden="true" />
                         <span className="flex-1 text-emerald-400">Platform Admin Console</span>
-                        <span className="text-[10px] px-1.5 py-0.2 rounded bg-emerald-500/20 text-emerald-300">Admin</span>
+                        <span className="text-xs px-1.5 py-0.2 rounded bg-emerald-500/20 text-emerald-300">Admin</span>
                       </Button>
                     )}
                     <Button
@@ -702,7 +695,6 @@ export const Navbar: React.FC = () => {
           )}
 
           {/* User Profile Avatar / Modal Trigger */}
-          {/* ✨ Animation: spring avatar button (hover 1.05 / tap 0.95) */}
           <Button
             variant="ghost"
             onClick={() => setIsProfileModalOpen(true)}
@@ -720,7 +712,6 @@ export const Navbar: React.FC = () => {
 
           {/* Sign Out (only for real, authenticated accounts) */}
           {isAuthenticated && (
-            /* ✨ Animation: spring sign-out button (hover 1.05 / tap 0.95) */
             <Button
               variant="ghost"
               onClick={() => logoutAccount()}

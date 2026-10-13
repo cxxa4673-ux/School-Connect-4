@@ -13,7 +13,7 @@ import {
   websiteNode,
 } from '../../lib/seo';
 import { CONTENT_REVIEWED_ON } from '../../data/seoLandingContent';
-import { Sparkles, Play, TrendingUp, Award, CircleCheck as CheckCircle2, ArrowRight, Flame, Target, ChartBar as BarChart3, Calendar, FileText, ChevronRight, UsersRound as UsersRoundIcon, MessageCircle, Copy, Check } from 'lucide-react';
+import { Sparkles, Play, TrendingUp, Award, CircleCheck as CheckCircle2, ArrowRight, Flame, Target, Zap, ChartBar as BarChart3, Calendar, FileText, ChevronRight, UsersRound as UsersRoundIcon, MessageCircle, Copy, Check } from 'lucide-react';
 import { PerformanceTrendsAnalytics } from './PerformanceTrendsAnalytics';
 import { HeatmapCalendar } from '../ui/HeatmapCalendar';
 import { ExportButton } from '../ui/ExportButton';
@@ -24,7 +24,6 @@ import { shareToWhatsApp } from '../../utils/whatsappShare';
 import { subjectScope } from '../../lib/subjectScope';
 import { requestPyqOpen, requestRevisionOpen } from '../../lib/studyHandoff';
 import type { SubjectName } from '../../types';
-// ✨ Animation: shared motion primitives (page fade, spring buttons, lift cards, stagger lists, streak pop, confetti)
 import {
   PageLoadFade,
   AnimatedCard,
@@ -57,15 +56,15 @@ const dashboardExamSubjects = (exam: string | null | undefined): SubjectName[] =
 const subjectTabLabel = (subj: DashboardSubjectTab): string => {
   switch (subj) {
     case 'All':
-      return '🌟 All Subjects';
+      return 'All Subjects';
     case 'Physics':
-      return '⚡ Physics';
+      return 'Physics';
     case 'Chemistry':
-      return '🧪 Chemistry';
+      return 'Chemistry';
     case 'Mathematics':
-      return '📐 Mathematics';
+      return 'Mathematics';
     case 'Biology':
-      return '🌿 Biology';
+      return 'Biology';
     default:
       return subj;
   }
@@ -355,7 +354,7 @@ export const StudentDashboard: React.FC = () => {
       : null;
 
   /** Consecutive days (ending today or yesterday) with a completed daily goal.
-   * FIX(2026-09-19/N-11): computation moved to lib/dailyGoals so the app-shell
+   * computation moved to lib/dailyGoals so the app-shell
    * reminder scheduler and this card read from one implementation. */
   const currentStreakDays = computeStreak(dailyGoals);
   // Named "today" but previously counted every goal ever completed.
@@ -369,7 +368,7 @@ export const StudentDashboard: React.FC = () => {
   // stopped firing the moment the student navigated to any other view — the
   // dashboard is unmounted on every tab change.
 
-  // FIX(2026-09-19 / N-7, audit): the `|| tests[0]` fallback used to launch ANY
+  // the `|| tests[0]` fallback used to launch ANY
   // paper (a chapter test, a booster) under the label "Launch Live CBT Mock
   // Test" for students with no Full Mock on file — the mislabel the AI-Booster
   // card below had already stopped doing. Same rule now: no Full Mock, no fake
@@ -416,7 +415,6 @@ export const StudentDashboard: React.FC = () => {
     }
   };
 
-  // ✨ Animation: complete a goal → fire the 100-particle confetti burst, then toggle state
   const handleToggleGoal = (goalId: string) => {
     const goal = dailyGoals.find((g) => g.id === goalId);
     if (goal && !goal.isDone) fireGoalConfetti();
@@ -424,7 +422,6 @@ export const StudentDashboard: React.FC = () => {
   };
 
   return (
-    // ✨ Animation: page load — fade in + slide up (0.5s)
     <PageLoadFade>
     <div className="space-y-3 sm:space-y-4 max-w-7xl mx-auto pb-8">
       {/* Aaj ka test — the student's next classroom test, top of dashboard */}
@@ -462,7 +459,7 @@ export const StudentDashboard: React.FC = () => {
               <Calendar className="w-4 h-4" aria-hidden="true" />
             </span>
             <span className="min-w-0 flex-1">
-              {/* Audit issue 6's rule applied here too: a 12-character label is
+              {/* a 12-character label is
                   not a place for all-caps — and it was 11px. */}
               <span className="block text-xs font-bold text-blue-300">
                 {today ? 'Aaj ka test' : 'Agla test'}
@@ -502,7 +499,6 @@ export const StudentDashboard: React.FC = () => {
                 <p className="text-xs text-slate-400">wants to link as your parent</p>
               </div>
               <div className="flex gap-2 shrink-0">
-                {/* ✨ Animation: spring button (hover 1.05 / tap 0.95, stiffness 400) */}
                 <Button
                   variant="success"
                   onClick={() => void decideLinkRequest(req.id, true)}
@@ -510,7 +506,6 @@ export const StudentDashboard: React.FC = () => {
                 >
                   {linkReqBusy === req.id ? 'Working…' : 'Accept'}
                 </Button>
-                {/* ✨ Animation: spring button (hover 1.05 / tap 0.95, stiffness 400) */}
                 <Button
                   variant="danger"
                   onClick={() => void decideLinkRequest(req.id, false)}
@@ -550,7 +545,6 @@ export const StudentDashboard: React.FC = () => {
         </div>
 
         <div className="flex flex-wrap items-center gap-2 w-full md:w-auto">
-          {/* ✨ Animation: spring CTA button (hover 1.05 / tap 0.95) */}
           <Button
             variant="primary"
             onClick={handleLaunchMock}
@@ -559,7 +553,6 @@ export const StudentDashboard: React.FC = () => {
             <Play className="w-4 h-4 fill-white" aria-hidden="true" />
             <span>{mockCtaLabel}</span>
           </Button>
-          {/* ✨ Animation: spring CTA button (hover 1.05 / tap 0.95) */}
           <Button variant="secondary" onClick={() => setCurrentView('pyq')}>
             <span>Solve PYQs</span>
             <ChevronRight className="w-3.5 h-3.5 text-slate-400" aria-hidden="true" />
@@ -640,7 +633,7 @@ export const StudentDashboard: React.FC = () => {
                 <span className="text-xs font-bold text-amber-400">
                   Pro-Active AI Weakness Alert
                 </span>
-                <span className="text-[10px] px-1.5 py-0.2 rounded bg-amber-500/10 text-amber-300 font-medium">
+                <span className="text-xs px-1.5 py-0.2 rounded bg-amber-500/10 text-amber-300 font-medium">
                   Spaced Repetition Due
                 </span>
               </div>
@@ -654,7 +647,6 @@ export const StudentDashboard: React.FC = () => {
           </div>
 
           <div className="flex flex-wrap items-center gap-2 shrink-0 w-full sm:w-auto">
-            {/* ✨ Animation: spring CTA button (hover 1.05 / tap 0.95) */}
             <Button
               variant="primary"
               onClick={handleLaunchBooster}
@@ -675,7 +667,6 @@ export const StudentDashboard: React.FC = () => {
             >
               <span className="text-violet-300">Weak-Topic AI Pack</span>
             </Button>
-            {/* ✨ Animation: spring button (hover 1.05 / tap 0.95) */}
             <Button
               variant="ghost"
               onClick={() => triggerAIQuickPrompt('Analyze my mistakes in ' + (weakSubject || 'my weakest topics') + ' and suggest 5 high-yield shortcut formulas.')}
@@ -795,9 +786,7 @@ export const StudentDashboard: React.FC = () => {
       </div>
 
       {/* 4 Core Metric Cards - Stacks vertically on mobile */}
-      {/* ✨ Animation: grid staggers each stats card in 0.1s apart */}
       <StaggerList className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-        {/* ✨ Animation: stats card lifts on hover (y:-8, spring 300) */}
         <StaggerItem className="h-full">
         <AnimatedCard
           onClick={() => setCurrentView('syllabus')}
@@ -822,7 +811,6 @@ export const StudentDashboard: React.FC = () => {
         </AnimatedCard>
         </StaggerItem>
 
-        {/* ✨ Animation: stats card lifts on hover + stagger entrance */}
         <StaggerItem className="h-full">
         <AnimatedCard
           onClick={() => setCurrentView('test-series')}
@@ -855,7 +843,6 @@ export const StudentDashboard: React.FC = () => {
         </AnimatedCard>
         </StaggerItem>
 
-        {/* ✨ Animation: streak stats card lifts on hover + stagger entrance */}
         <StaggerItem className="h-full">
         <AnimatedCard
           onClick={() => setCurrentView('daily-goals')}
@@ -863,14 +850,12 @@ export const StudentDashboard: React.FC = () => {
         >
           <div className="flex items-center justify-between text-slate-400">
             <span className="text-xs font-semibold text-slate-300">Daily Prep Streak</span>
-            {/* ✨ Animation: 🔥 flame pops (scale+spin, spring 200) whenever the streak number changes */}
             <StreakCounter value={currentStreakDays}>
               <Flame className="w-4 h-4 text-amber-400 fill-amber-400" />
             </StreakCounter>
           </div>
           <div className="mt-3">
             <div className="flex items-baseline gap-2">
-              {/* ✨ Animation: streak number spins/scales on change (spring stiffness 200) */}
               <StreakCounter value={currentStreakDays} className="text-2xl font-black text-amber-300">
                 {currentStreakDays} Day{currentStreakDays === 1 ? '' : 's'}
               </StreakCounter>
@@ -878,7 +863,7 @@ export const StudentDashboard: React.FC = () => {
                 {activeGoalsToday > 0 ? `${activeGoalsToday} goal${activeGoalsToday === 1 ? '' : 's'} done` : 'No goals logged today'}
               </span>
             </div>
-            {/* Audit issue 9: this helper line was text-[10px]. It is body
+            {/* this helper line was text-xs. It is body
                 copy (it explains what to do next), so it obeys the 12px floor. */}
             <p className="text-xs text-slate-400 mt-1">
               {currentStreakDays > 0
@@ -889,7 +874,6 @@ export const StudentDashboard: React.FC = () => {
         </AnimatedCard>
         </StaggerItem>
 
-        {/* ✨ Animation: stats card lifts on hover + stagger entrance */}
         <StaggerItem className="h-full">
         <AnimatedCard
           onClick={() => setCurrentView('pyq')}
@@ -936,11 +920,9 @@ export const StudentDashboard: React.FC = () => {
       </details>
 
       {/* Horizontal Scrolling Chips for Quick Subject Focus */}
-      {/* ✨ Animation: chip row staggers in 0.1s apart; each chip springs on hover/tap */}
       <StaggerList className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 pt-1 -mx-1 px-1">
         {dashboardSubjectTabs.map((subj) => (
           <StaggerItem key={subj}>
-          {/* ✨ Animation: spring chip button (hover 1.05 / tap 0.95, stiffness 400) */}
           <Chip
             selected={activeSubjectTab === subj}
             onClick={() => setActiveSubjectTab(subj)}
@@ -950,15 +932,15 @@ export const StudentDashboard: React.FC = () => {
           </StaggerItem>
         ))}
         <StaggerItem>
-        {/* ✨ Animation: spring chip button (hover 1.05 / tap 0.95) */}
         <Chip onClick={() => setCurrentView('pyq')}>
-          <span className="text-cyan-300">🎯 Solved Papers</span>
+          <Target className="w-3.5 h-3.5 text-cyan-300 shrink-0" aria-hidden="true" />
+          <span className="text-cyan-300">Solved Papers</span>
         </Chip>
         </StaggerItem>
         <StaggerItem>
-        {/* ✨ Animation: spring chip button (hover 1.05 / tap 0.95) */}
         <Chip onClick={() => setCurrentView('mind-maps')}>
-          <span className="text-amber-300">⚡ Mind Map &amp; Flashcards</span>
+          <Zap className="w-3.5 h-3.5 text-amber-300 shrink-0" aria-hidden="true" />
+          <span className="text-amber-300">Mind Map &amp; Flashcards</span>
         </Chip>
         </StaggerItem>
       </StaggerList>
@@ -980,7 +962,6 @@ export const StudentDashboard: React.FC = () => {
                   {pyqYearRange && <p className="mt-0.5 text-xs font-medium text-slate-400">{pyqYearRange}</p>}
                 </div>
               </div>
-              {/* ✨ Animation: spring link button (hover 1.05 / tap 0.95) */}
               <Button
                 variant="ghost"
                 className="shrink-0 self-start sm:self-center"
@@ -991,7 +972,6 @@ export const StudentDashboard: React.FC = () => {
               </Button>
             </div>
 
-            {/* ✨ Animation: PYQ exam cards stagger in + lift on hover (y:-8, spring 300) */}
             <StaggerList className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               {displayedPyqSubjectCards.map((card) => {
                 const tone = PYQ_CARD_TONE[card.subj] || PYQ_CARD_TONE.Physics;
@@ -1004,7 +984,7 @@ export const StudentDashboard: React.FC = () => {
                     >
                       <div className={`flex items-center justify-between text-xs font-semibold ${tone.text}`}>
                         <span>{card.subj}</span>
-                        <span className={`text-[10px] px-1.5 py-0.5 rounded ${tone.badge}`}>{card.maxYear || '—'}</span>
+                        <span className={`text-xs px-1.5 py-0.5 rounded ${tone.badge}`}>{card.maxYear || '—'}</span>
                       </div>
                       <p
                         title={card.topChapter || 'No questions yet'}
@@ -1029,13 +1009,11 @@ export const StudentDashboard: React.FC = () => {
                   Today's Preparation Goals
                 </h2>
               </div>
-              {/* ✨ Animation: spring link button (hover 1.05 / tap 0.95) */}
               <Button variant="ghost" onClick={() => setCurrentView('daily-goals')}>
                 <span className="text-blue-400">Manage Goals</span>
               </Button>
             </div>
 
-            {/* ✨ Animation: goals list staggers in one-by-one (0.1s, slide from left) */}
             <StaggerList className="space-y-2">
               {/* Sirf AAJ ke goals (Daily Goals page bhi yahi helper use karta
                   hai) — warna kal ka adhoora goal bhi yahan dikh jata tha. */}
@@ -1074,7 +1052,7 @@ export const StudentDashboard: React.FC = () => {
                     </div>
                   </div>
 
-                  <span className="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-400">
+                  <span className="text-xs px-2 py-0.5 rounded bg-slate-800 text-slate-400">
                     {goal.category}
                   </span>
                   </Button>
@@ -1101,7 +1079,6 @@ export const StudentDashboard: React.FC = () => {
                   Syllabus Tracker
                 </h2>
               </div>
-              {/* ✨ Animation: spring link button (hover 1.05 / tap 0.95) */}
               <Button variant="ghost" onClick={() => setCurrentView('syllabus')}>
                 <span className="text-blue-400">Full Tracker</span>
               </Button>
@@ -1116,7 +1093,7 @@ export const StudentDashboard: React.FC = () => {
                 const pct = total > 0 ? Math.round((comp / total) * 100) : 0;
                 return (
                   <div key={ch.id} className="space-y-1">
-                    {/* Audit issue 12: `truncate max-w-[180px]` clipped chapter
+                    {/* `truncate max-w-[180px]` clipped chapter
                         names ("Aldehydes, Ketones & Carboxylic Acids" → "Aldehydes,
                         Ketones & Carbo…") with no way to read the rest. The name
                         now wraps to a second line and the percentage reserves its
@@ -1124,7 +1101,7 @@ export const StudentDashboard: React.FC = () => {
                     <div className="flex items-start justify-between gap-2 text-xs">
                       <div className="min-w-0 flex items-center gap-1.5 flex-wrap">
                         {ch.standardClass && (
-                          <span className="text-[9px] font-bold px-1.5 py-0.2 rounded bg-indigo-500/10 text-indigo-300 border border-indigo-500/30 font-mono">
+                          <span className="text-xs font-bold px-1.5 py-0.2 rounded bg-indigo-500/10 text-indigo-300 border border-indigo-500/30 font-mono">
                             {ch.standardClass}
                           </span>
                         )}

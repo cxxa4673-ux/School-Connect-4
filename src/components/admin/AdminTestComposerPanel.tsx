@@ -40,7 +40,7 @@ import {
 const inputCls =
   'w-full px-3 py-2 rounded-lg bg-slate-800 border border-slate-700 text-slate-100 text-sm focus:outline-none focus:border-indigo-500';
 
-const chipCls = 'px-1.5 py-0.5 rounded-md text-[10px] font-bold';
+const chipCls = 'px-1.5 py-0.5 rounded-md text-xs font-bold';
 
 export const AdminTestComposerPanel: React.FC = () => {
   const { currentUser } = useApp();
@@ -135,7 +135,6 @@ export const AdminTestComposerPanel: React.FC = () => {
     if (!paged.error) return;
     const errorText = paged.error.toLowerCase();
     if (!errorText.includes('bank load') && !errorText.includes('load nahi')) flash(false, paged.error);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [paged.error]);
 
   const refresh = React.useCallback(() => {
@@ -214,7 +213,7 @@ export const AdminTestComposerPanel: React.FC = () => {
       <div className="flex items-start justify-between flex-wrap gap-2">
         <div className="min-w-[220px]">
           <h3 className="font-bold text-slate-100 text-sm">🧪 Official Test Composer</h3>
-          <p className="text-[11px] text-slate-400 mt-0.5">
+          <p className="text-xs text-slate-400 mt-0.5">
             Bank se questions chuno — test sab students ko <span className="text-indigo-300 font-semibold">School-Connect Official</span> ke naam se dikhega.
             {' '}<span className="text-slate-500">{total} total · {myTotal} aapke</span>
             <Button variant="ghost" onClick={() => setShowWhy((v) => !v)} className="ml-1.5 text-indigo-300 hover:text-indigo-200 underline underline-offset-2">
@@ -227,7 +226,7 @@ export const AdminTestComposerPanel: React.FC = () => {
       {showWhy && (
         <div className="rounded-xl bg-slate-900/80 border border-slate-800 p-3 flex gap-2">
           <Info className="w-4 h-4 text-indigo-400 flex-shrink-0 mt-0.5" />
-          <div className="text-[11px] text-slate-400 leading-relaxed">
+          <div className="text-xs text-slate-400 leading-relaxed">
             <b className="text-slate-200">Zero fake policy:</b> Fresh deploy pe bank 0 hota hai.{' '}
             {total === 0 ? <span className="text-emerald-300">Abhi khali hai — sahi hai.</span> : <>Yahan {total} questions me se {myTotal} aapke hain. Baaki dusre admins ke hain — test banane ke liye kisi bhi question ko add kar sakte ho.</>}
           </div>
@@ -268,7 +267,7 @@ export const AdminTestComposerPanel: React.FC = () => {
         </div>
         {/* Marking scheme — the number students are actually scored on. */}
         <div className="grid sm:grid-cols-3 gap-2 items-center">
-          <label className="text-[11px] text-slate-400">
+          <label className="text-xs text-slate-400">
             Sahi jawab pe
             <input
               value={marksPerQuestion}
@@ -278,7 +277,7 @@ export const AdminTestComposerPanel: React.FC = () => {
               className={`${inputCls} mt-1`}
             />
           </label>
-          <label className="text-[11px] text-slate-400">
+          <label className="text-xs text-slate-400">
             Galat jawab pe minus
             <input
               value={negativeMarks}
@@ -288,7 +287,7 @@ export const AdminTestComposerPanel: React.FC = () => {
               className={`${inputCls} mt-1`}
             />
           </label>
-          <p className="text-[10px] text-slate-500 leading-relaxed">
+          <p className="text-xs text-slate-500 leading-relaxed">
             {markingSchemeLine(marking)}
             <br />
             <span className="text-slate-600">Students ko yahi line instructions me dikhegi.</span>
@@ -307,7 +306,7 @@ export const AdminTestComposerPanel: React.FC = () => {
             so — now it is a choice. */}
         {missingWarning && (
           <div className="rounded-xl bg-amber-500/10 border border-amber-500/40 p-3 space-y-2">
-            <p className="text-[11px] text-amber-200">⚠ {missingWarning}</p>
+            <p className="text-xs text-amber-200">⚠ {missingWarning}</p>
             <div className="flex gap-2 flex-wrap">
               <Button size="sm" variant="secondary" onClick={() => publish(true)} disabled={publishing}>
                 Jo bache hain unse publish karein
@@ -388,7 +387,7 @@ export const AdminTestComposerPanel: React.FC = () => {
                 <span className="text-xs font-bold text-indigo-300 mt-0.5 w-5 shrink-0">{i + 1}.</span>
                 <div className="flex-1 min-w-0">
                   <div className="text-sm text-slate-100 line-clamp-2 max-h-20 overflow-hidden"><RichText text={q.questionText} /></div>
-                  <p className="text-[11px] text-slate-500 mt-1 flex flex-wrap gap-x-2">
+                  <p className="text-xs text-slate-500 mt-1 flex flex-wrap gap-x-2">
                     <span className="px-1.5 py-0.5 rounded bg-indigo-500/15 text-indigo-300">{q.examType}</span>
                     <span>{q.subject}</span><span>· {q.chapter}</span>
                     {q.topic ? <span>· {q.topic}</span> : null}
@@ -438,11 +437,11 @@ export const AdminTestComposerPanel: React.FC = () => {
                 <div className="flex items-start justify-between gap-2">
                   <div className="text-sm text-slate-100 min-w-0 line-clamp-2 max-h-20 overflow-hidden">
                     <RichText text={q.questionText} />
-                    {q.authorId === currentUser.id && <span className="text-emerald-400 text-[10px]"> (MY)</span>}
+                    {q.authorId === currentUser.id && <span className="text-emerald-400 text-xs"> (MY)</span>}
                   </div>
-                  <span className={`shrink-0 px-2 py-1 rounded-md text-[10px] font-bold ${selected.has(q.id) ? 'bg-emerald-600 text-white' : 'bg-indigo-600/80 text-indigo-50'}`}>{selected.has(q.id) ? '✓ Added' : '+ Add'}</span>
+                  <span className={`shrink-0 px-2 py-1 rounded-md text-xs font-bold ${selected.has(q.id) ? 'bg-emerald-600 text-white' : 'bg-indigo-600/80 text-indigo-50'}`}>{selected.has(q.id) ? '✓ Added' : '+ Add'}</span>
                 </div>
-                <p className="text-[11px] text-slate-500 mt-1 flex flex-wrap gap-x-2">
+                <p className="text-xs text-slate-500 mt-1 flex flex-wrap gap-x-2">
                   <span className="px-1.5 py-0.5 rounded bg-indigo-500/15 text-indigo-300">{q.examType}</span>
                   <span>{q.subject}</span><span>· {q.chapter}</span>
                   {q.topic ? <span>· {q.topic}</span> : null}

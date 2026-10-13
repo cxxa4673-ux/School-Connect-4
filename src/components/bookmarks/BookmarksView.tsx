@@ -169,7 +169,7 @@ export const BookmarksView: React.FC = () => {
             <span className="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">
               Saved Questions & Notes
             </span>
-            <span className="text-[11px] text-slate-400 font-mono">
+            <span className="text-xs text-slate-400 font-mono">
               {bookmarks.length} saved • {tags.length} tag{tags.length === 1 ? '' : 's'}
             </span>
           </div>
@@ -203,7 +203,7 @@ export const BookmarksView: React.FC = () => {
           }`}
         >
           <span>{toast.text}</span>
-          <Button variant="ghost" onClick={() => setToast(null)}>
+          <Button variant="ghost" aria-label="Dismiss notification" onClick={() => setToast(null)}>
             <X className="w-4 h-4" />
           </Button>
         </div>
@@ -252,7 +252,7 @@ export const BookmarksView: React.FC = () => {
         </div>
 
         <div className="flex items-center gap-1.5 overflow-x-auto custom-scrollbar pb-0.5">
-          <span className="text-[10px] uppercase tracking-wide text-slate-500 font-bold shrink-0 flex items-center gap-1 pr-1">
+          <span className="text-xs uppercase tracking-wide text-slate-500 font-bold shrink-0 flex items-center gap-1 pr-1">
             <Filter className="w-3 h-3" /> Subject
           </span>
           {(['All', 'Physics', 'Chemistry', 'Mathematics', 'Biology'] as const).map((sub) => (
@@ -262,7 +262,7 @@ export const BookmarksView: React.FC = () => {
           ))}
           {tags.length > 0 && (
             <>
-              <span className="text-[10px] uppercase tracking-wide text-slate-500 font-bold shrink-0 pl-2 flex items-center gap-1">
+              <span className="text-xs uppercase tracking-wide text-slate-500 font-bold shrink-0 pl-2 flex items-center gap-1">
                 <Tag className="w-3 h-3" /> Tag
               </span>
               <Chip selected={tagFilter === 'All'} onClick={() => setTagFilter('All')}>
@@ -287,7 +287,7 @@ export const BookmarksView: React.FC = () => {
             </Button>
             {checkedIds.length > 0 && (
               <>
-                <span className="text-[11px] text-slate-500">{checkedIds.length} selected</span>
+                <span className="text-xs text-slate-500">{checkedIds.length} selected</span>
                 <Button variant="secondary" onClick={() => {
                     let n = 0;
                     for (const b of filtered) if (checked[b.id] && importQuestionAsCard(b.question, 'From Bookmarks')) n += 1;
@@ -365,12 +365,12 @@ export const BookmarksView: React.FC = () => {
                       {q.examType} {q.year}
                     </span>
                     {tag && (
-                      <span className="text-[9px] px-1.5 py-0.5 rounded bg-slate-800 border border-slate-700 text-slate-300 font-bold uppercase">
+                      <span className="text-xs px-1.5 py-0.5 rounded bg-slate-800 border border-slate-700 text-slate-300 font-bold uppercase">
                         {tag}
                       </span>
                     )}
                     <time
-                      className="text-[10px] text-slate-500 font-mono"
+                      className="text-xs text-slate-500 font-mono"
                       dateTime={savedAt}
                       title={`Exact saved time: ${savedAt} · stable key ${bookmarkId}`}
                       data-recency-key={`${savedAt}|${bookmarkId}`}
@@ -407,7 +407,7 @@ export const BookmarksView: React.FC = () => {
                           : 'bg-slate-800/60 border-slate-700 text-slate-300'
                       }`}
                     >
-                      <span className="w-5 h-5 rounded-full border border-slate-600 flex items-center justify-center font-mono text-[10px] font-bold">
+                      <span className="w-5 h-5 rounded-full border border-slate-600 flex items-center justify-center font-mono text-xs font-bold">
                         {String.fromCharCode(65 + idx)}
                       </span>
                       <div className="min-w-0"><RichText text={opt} /></div>
@@ -444,7 +444,7 @@ export const BookmarksView: React.FC = () => {
                     </div>
                   ) : (
                     <div className="flex items-start justify-between gap-2">
-                      <p className="text-[11px] text-slate-400 leading-relaxed">
+                      <p className="text-xs text-slate-400 leading-relaxed">
                         <StickyNote className="w-3 h-3 inline mr-1 text-amber-400" />
                         {note ? note : <span className="text-slate-600">No note yet — one line here is what makes this useful in March.</span>}
                       </p>
@@ -494,12 +494,12 @@ export const BookmarksView: React.FC = () => {
                       tone="dark"
                     />
                     {q.keyConcept && (
-                      <p className="text-[11px] text-cyan-200/90">
+                      <p className="text-xs text-cyan-200/90">
                         <span className="font-bold text-white">Key concept:</span> {q.keyConcept}
                       </p>
                     )}
                     {q.formulaUsed && (
-                      <span className="inline-block text-[11px] font-mono bg-slate-900 text-slate-300 px-2 py-0.5 rounded border border-slate-800 mt-1">
+                      <span className="inline-block text-xs font-mono bg-slate-900 text-slate-300 px-2 py-0.5 rounded border border-slate-800 mt-1">
                         Formula: {q.formulaUsed}
                       </span>
                     )}

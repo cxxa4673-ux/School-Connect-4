@@ -136,19 +136,19 @@ export function StructuredSeries() {
                       badi par ek row me 4. Pehle ye sab ek lambi dot-line tha. */}
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 my-3">
                     <div className="p-2 rounded-lg bg-slate-800/80 border border-slate-700/80 text-center">
-                      <span className="text-[10px] text-slate-400 block truncate" title={test.testType}>Category</span>
+                      <span className="text-xs text-slate-400 block truncate" title={test.testType}>Category</span>
                       <span className="font-bold text-white font-mono text-xs truncate" title={test.testType}>{test.testType}</span>
                     </div>
                     <div className="p-2 rounded-lg bg-slate-800/80 border border-slate-700/80 text-center">
-                      <span className="text-[10px] text-slate-400 block">Time</span>
+                      <span className="text-xs text-slate-400 block">Time</span>
                       <span className="font-bold text-emerald-400 font-mono text-xs">{test.durationMinutes}m</span>
                     </div>
                     <div className="p-2 rounded-lg bg-slate-800/80 border border-slate-700/80 text-center">
-                      <span className="text-[10px] text-slate-400 block">Marks</span>
+                      <span className="text-xs text-slate-400 block">Marks</span>
                       <span className="font-bold text-blue-400 font-mono text-xs">{test.totalMarks}</span>
                     </div>
                     <div className="p-2 rounded-lg bg-slate-800/80 border border-slate-700/80 text-center">
-                      <span className="text-[10px] text-slate-400 block">Questions</span>
+                      <span className="text-xs text-slate-400 block">Questions</span>
                       <span className="font-bold text-white font-mono text-xs">{test.questions?.length || 0}</span>
                     </div>
                   </div>

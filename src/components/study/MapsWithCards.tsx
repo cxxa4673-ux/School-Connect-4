@@ -100,7 +100,6 @@ export const MapsWithCards: React.FC = () => {
     } catch {
       /* ignore */
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [decks.length, flashcards.length]);
 
   /* ------------------------------ cards data ------------------------------ */
@@ -182,7 +181,6 @@ export const MapsWithCards: React.FC = () => {
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [tab, flipped, current, editing]);
 
   const importAllBookmarks = () => {
@@ -296,7 +294,7 @@ export const MapsWithCards: React.FC = () => {
           </div>
           <div className="flex items-center gap-2">
             <span
-              className={`text-[11px] font-bold px-3 py-1.5 rounded-full border ${
+              className={`text-xs font-bold px-3 py-1.5 rounded-full border ${
                 dueCount > 0
                   ? 'bg-amber-400/20 text-amber-300 border-amber-300/40'
                   : 'bg-emerald-400/20 text-emerald-300 border-emerald-300/40'
@@ -313,7 +311,7 @@ export const MapsWithCards: React.FC = () => {
           </Chip>
           <Chip selected={tab === 'cards'} onClick={() => setTab('cards')} data-testid="cards-tab">
             <Flame className="w-3.5 h-3.5 inline mr-1.5" /> Cards
-            {dueCount > 0 && <span className="ml-1.5 text-[10px] px-1.5 py-0.5 rounded bg-amber-500/30 border border-amber-300/40">{dueCount} due</span>}
+            {dueCount > 0 && <span className="ml-1.5 text-xs px-1.5 py-0.5 rounded bg-amber-500/30 border border-amber-300/40">{dueCount} due</span>}
           </Chip>
         </div>
       </div>
@@ -385,7 +383,7 @@ export const MapsWithCards: React.FC = () => {
                   className="absolute right-0 z-20 mt-2 w-72 p-3 rounded-xl bg-slate-900 border border-purple-500/40 shadow-2xl space-y-2"
                   onClick={(e) => e.stopPropagation()}
                 >
-                  <p className="text-[11px] font-bold text-purple-300 uppercase tracking-wide">AI se topic deck</p>
+                  <p className="text-xs font-bold text-purple-300 uppercase tracking-wide">AI se topic deck</p>
                   <input
                     className={`${inputCls} w-full`}
                     placeholder="Topic — jaise “Electrochemistry”"
@@ -423,7 +421,7 @@ export const MapsWithCards: React.FC = () => {
           </div>
 
           {isDemoOnly && (
-            <p className="text-[11px] text-slate-400 text-center">
+            <p className="text-xs text-slate-400 text-center">
               Ye demo cards hain — upar <span className="text-purple-300 font-bold">Add cards</span> se apni topic deck banao, ya picker me se chapter add karo.
             </p>
           )}
@@ -444,7 +442,7 @@ export const MapsWithCards: React.FC = () => {
                   · <span className="text-amber-200">{dueInScope} due</span>
                 </p>
               )}
-              <p className="text-[11px] text-slate-400 max-w-md mx-auto leading-relaxed">
+              <p className="text-xs text-slate-400 max-w-md mx-auto leading-relaxed">
                 {scoped.length === 0
                   ? 'Picker se chapter add karo, “Add cards” se AI deck banao, ya bookmarks import karo.'
                   : 'Cards apne schedule ke hisaab se aati rahengi — chaaho to abhi aage padh lo.'}
@@ -473,7 +471,7 @@ export const MapsWithCards: React.FC = () => {
                 </Button>
               </div>
               <label className="block">
-                <span className="text-[10px] uppercase tracking-wide text-slate-400 font-bold">Sawaal (front)</span>
+                <span className="text-xs uppercase tracking-wide text-slate-400 font-bold">Sawaal (front)</span>
                 <textarea
                   className={`${inputCls} w-full mt-1`}
                   rows={2}
@@ -482,7 +480,7 @@ export const MapsWithCards: React.FC = () => {
                 />
               </label>
               <label className="block">
-                <span className="text-[10px] uppercase tracking-wide text-slate-400 font-bold">Jawab (back)</span>
+                <span className="text-xs uppercase tracking-wide text-slate-400 font-bold">Jawab (back)</span>
                 <textarea
                   className={`${inputCls} w-full mt-1`}
                   rows={3}
@@ -504,7 +502,7 @@ export const MapsWithCards: React.FC = () => {
             </div>
           ) : (
             <>
-              <div className="flex items-center justify-between text-[11px] text-slate-400">
+              <div className="flex items-center justify-between text-xs text-slate-400">
                 <span>
                   Card {Math.min(index + 1, queue.length)} of {queue.length} · “{current.deck}”
                   {ahead && <span className="ml-2 text-cyan-300">(aage padh rahe ho)</span>}
@@ -532,7 +530,7 @@ export const MapsWithCards: React.FC = () => {
                 className="w-full text-left p-6 sm:p-10 rounded-2xl bg-gradient-to-br from-slate-900 to-slate-950 border border-slate-700 hover:border-cyan-500/50 transition min-h-[240px] flex flex-col justify-between shadow-xl"
                 data-testid="flip-card"
               >
-                <div className="flex items-center justify-between text-[10px] uppercase tracking-wider text-slate-500 font-bold">
+                <div className="flex items-center justify-between text-xs uppercase tracking-wider text-slate-500 font-bold">
                   <span>
                     {flipped ? 'Jawab' : 'Sawaal'} · {current.subject}
                   </span>
@@ -553,10 +551,10 @@ export const MapsWithCards: React.FC = () => {
               {flipped ? (
                 <div className="grid grid-cols-2 gap-2">
                   <Button variant="danger" onClick={() => grade('again')} data-testid="grade-again">
-                    Nahi yaad <span className="block text-[9px] font-mono opacity-80">1 · dobara</span>
+                    Nahi yaad <span className="block text-xs font-mono opacity-80">1 · dobara</span>
                   </Button>
                   <Button variant="success" onClick={() => grade('good')} data-testid="grade-good">
-                    Yaad hua <span className="block text-[9px] font-mono opacity-80">2 · aage</span>
+                    Yaad hua <span className="block text-xs font-mono opacity-80">2 · aage</span>
                   </Button>
                 </div>
               ) : (
@@ -611,11 +609,11 @@ export const MapsWithCards: React.FC = () => {
                 </div>
               )}
 
-              {nextReview && <p className="text-[11px] text-center text-emerald-300 font-semibold">{nextReview}</p>}
+              {nextReview && <p className="text-xs text-center text-emerald-300 font-semibold">{nextReview}</p>}
 
               {/* chapter related links — one quiet row */}
               {currentChapter && (
-                <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[11px] pt-1">
+                <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs pt-1">
                   <Button variant="ghost" onClick={() => {
                       requestStudyOpen({ knowledgeId: currentChapter.knowledgeId, kind: 'guide' });
                       setCurrentView('study');
@@ -646,7 +644,7 @@ export const MapsWithCards: React.FC = () => {
                 </div>
               )}
 
-              <p className="text-[10px] text-slate-500 text-center">
+              <p className="text-xs text-slate-500 text-center">
                 Space = flip · 1 = Nahi yaad · 2 = Yaad hua. Cards “Yaad hua” par apne gap ke hisaab se dobara aati hain.
               </p>
             </>

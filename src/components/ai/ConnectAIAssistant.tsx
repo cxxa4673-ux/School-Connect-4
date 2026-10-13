@@ -1005,7 +1005,7 @@ export const ConnectAIAssistant: React.FC = () => {
                                     : 'Attempted Tests & Mistake Help'}
                             </span>
                           </div>
-                          <span className="text-[10px] bg-cyan-100 dark:bg-cyan-950/60 text-cyan-300 px-2 py-0.5 rounded-full font-mono font-semibold">
+                          <span className="text-xs bg-cyan-100 dark:bg-cyan-950/60 text-cyan-300 px-2 py-0.5 rounded-full font-mono font-semibold">
                             {attemptsForDisplay.length} Tests
                           </span>
                         </div>
@@ -1038,7 +1038,7 @@ export const ConnectAIAssistant: React.FC = () => {
                                     </span>
                                   </div>
 
-                                  <div className="flex items-center justify-between text-[11px] text-slate-400 mt-1.5">
+                                  <div className="flex items-center justify-between text-xs text-slate-400 mt-1.5">
                                     <div className="flex items-center gap-2">
                                       <span className="flex items-center gap-0.5 text-emerald-300">
                                         <CheckCircle2 className="w-3 h-3" />{' '}
@@ -1050,7 +1050,7 @@ export const ConnectAIAssistant: React.FC = () => {
                                       </span>
                                       <span>• {accuracy}%</span>
                                     </div>
-                                    <span className="text-cyan-300 font-medium group-hover:underline flex items-center gap-0.5 text-[10px]">
+                                    <span className="text-cyan-300 font-medium group-hover:underline flex items-center gap-0.5 text-xs">
                                       Analyze{' '}
                                       <ChevronRight className="w-2.5 h-2.5" />
                                     </span>
@@ -1061,7 +1061,7 @@ export const ConnectAIAssistant: React.FC = () => {
                           ) : (
                             <div className="p-4 text-center text-xs text-slate-400">
                               <p>No tests attempted yet.</p>
-                              <p className="text-[10px] mt-1 text-cyan-300">
+                              <p className="text-xs mt-1 text-cyan-300">
                                 {currentUser?.role === 'parent'
                                   ? 'Your child has not taken any tests recently.'
                                   : 'Take a mock test in CBT Engine to get automated mistake analysis!'}
@@ -1073,7 +1073,7 @@ export const ConnectAIAssistant: React.FC = () => {
                         {/* Switch Target Exam — hidden for Class 1–8 students (no entrance track) */}
                         {!(currentUser?.role === 'student' && !canSelectExam(currentUser.standardClass)) && (
                         <div className="pt-2 border-t border-slate-100 dark:border-slate-800">
-                          <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-1.5">
+                          <span className="text-xs font-bold uppercase tracking-wider text-slate-400 block mb-1.5">
                             {currentUser?.role === 'parent'
                               ? 'Exam focus:'
                               : 'Change Target Exam:'}
@@ -1118,7 +1118,7 @@ export const ConnectAIAssistant: React.FC = () => {
                             ))}
                           </div>
                           {currentUser?.role === 'parent' && (
-                            <p className="text-[10px] text-slate-400 mt-1.5 leading-snug">
+                            <p className="text-xs text-slate-400 mt-1.5 leading-snug">
                               {(() => {
                                 const childCodes = (
                                   currentUser.linkedChildIds || []
@@ -1229,7 +1229,7 @@ export const ConnectAIAssistant: React.FC = () => {
                                 : 'Aspirant'}
                         </span>
                       </h2>
-                      <p className="text-[11px] text-slate-400 mt-0.5">
+                      <p className="text-xs text-slate-400 mt-0.5">
                         {currentUser?.role === 'parent'
                           ? `Tracking ${childDisplayName}'s preparation for ${currentExam}`
                           : currentUser?.role === 'teacher'
@@ -1584,6 +1584,8 @@ export const ConnectAIAssistant: React.FC = () => {
                             <div className="mb-2 rounded-xl overflow-hidden border border-white/30 dark:border-slate-700 bg-black/20 max-w-[260px]">
                               <div
                                 className="relative group cursor-pointer"
+                                tabIndex={0}
+                                aria-label={`Expand ${msg.image.fileName || 'question photo'}`}
                                 onClick={() =>
                                   setSelectedPreviewImage(
                                     msg.image?.previewUrl ||
@@ -1591,22 +1593,35 @@ export const ConnectAIAssistant: React.FC = () => {
                                       null,
                                   )
                                 }
+                                onKeyDown={(e) => {
+                                  if (e.key === 'Enter' || e.key === ' ') {
+                                    e.preventDefault();
+                                    setSelectedPreviewImage(
+                                      msg.image?.previewUrl ||
+                                        msg.image?.data ||
+                                        null,
+                                    );
+                                  }
+                                }}
                               >
                                 <img
                                   src={msg.image.previewUrl || msg.image.data}
                                   alt={msg.image.fileName || 'Question photo'}
-                                  className="w-full max-h-48 object-cover bg-slate-900/60 transition group-hover:opacity-90"
+                                  width={320}
+                                  height={192}
+                                  loading="lazy"
+                                  className="w-full max-h-48 object-cover bg-slate-900/60 transition group-hover:opacity-90 group-focus-visible:opacity-90"
                                 />
-                                <div className="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition flex items-center justify-center text-white">
+                                <div className="absolute inset-0 bg-black/30 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-visible:opacity-100 transition flex items-center justify-center text-white">
                                   <Maximize2 className="w-5 h-5 drop-shadow" />
                                 </div>
                               </div>
-                              <div className="p-1.5 px-2.5 bg-black/50 text-[10px] text-white/90 flex items-center justify-between font-mono">
+                              <div className="p-1.5 px-2.5 bg-black/50 text-xs text-white/90 flex items-center justify-between font-mono">
                                 <span className="truncate max-w-[150px]">
                                   📸 {msg.image.fileName || 'Question image'}
                                 </span>
                                 <span
-                                  className="text-[9px] text-cyan-300 underline cursor-pointer hover:text-white"
+                                  className="text-xs text-cyan-300 underline cursor-pointer hover:text-white"
                                   onClick={() =>
                                     setSelectedPreviewImage(
                                       msg.image?.previewUrl ||
@@ -1641,7 +1656,7 @@ export const ConnectAIAssistant: React.FC = () => {
                                       : 'caveat'
                                 }
                                 className={
-                                  'mb-1.5 rounded-md border px-2 py-1 text-[10px] font-semibold ' +
+                                  'mb-1.5 rounded-md border px-2 py-1 text-xs font-semibold ' +
                                   (msg.source === 'fallback' ||
                                   msg.check === 'mismatch'
                                     ? 'border-rose-400/50 bg-rose-500/10 text-rose-300'
@@ -1664,7 +1679,7 @@ export const ConnectAIAssistant: React.FC = () => {
                           {!isUser && msg.check === 'agree' && (
                             <div
                               data-ai-note="verified"
-                              className="mb-1.5 flex items-center gap-1 rounded-md border border-emerald-400/40 bg-emerald-400/10 px-2 py-1 text-[10px] font-semibold text-emerald-300"
+                              className="mb-1.5 flex items-center gap-1 rounded-md border border-emerald-400/40 bg-emerald-400/10 px-2 py-1 text-xs font-semibold text-emerald-300"
                             >
                               ✓ Answer verified: the app re-solved the equation
                               you typed and got the same value
@@ -1679,7 +1694,7 @@ export const ConnectAIAssistant: React.FC = () => {
                           {!isUser && (msg.weakness?.length ?? 0) > 0 && (
                             <div
                               data-ai-weakness
-                              className="mb-1.5 rounded-md border border-violet-400/40 bg-violet-500/10 px-2 py-1 text-[10px] font-semibold text-violet-300"
+                              className="mb-1.5 rounded-md border border-violet-400/40 bg-violet-500/10 px-2 py-1 text-xs font-semibold text-violet-300"
                             >
                               <span className="mr-1">
                                 {msg.weaknessKind === 'pattern'
@@ -1813,7 +1828,7 @@ export const ConnectAIAssistant: React.FC = () => {
                             Connect AI Mentor Working...
                           </span>
                         </div>
-                        <p className="text-[11px] text-slate-400 leading-relaxed">
+                        <p className="text-xs text-slate-400 leading-relaxed">
                           Scanning your test attempts, diagnosing question
                           traps, and formulating your personalized teacher-level
                           practice plan.
@@ -1841,11 +1856,11 @@ export const ConnectAIAssistant: React.FC = () => {
                                 : 'Last Attempted Test Analysis'}
                           </span>
                         </div>
-                        <span className="text-[10px] bg-cyan-500/20 text-cyan-300 px-2 py-0.5 rounded-full">
+                        <span className="text-xs bg-cyan-500/20 text-cyan-300 px-2 py-0.5 rounded-full">
                           Auto-Diagnose
                         </span>
                       </div>
-                      <p className="text-[11px] text-slate-400 leading-snug">
+                      <p className="text-xs text-slate-400 leading-snug">
                         {currentUser?.role === 'parent' ? (
                           <>
                             {childDisplayName} recently completed{' '}
@@ -1943,7 +1958,7 @@ export const ConnectAIAssistant: React.FC = () => {
                           {visibleMessages.length > 0 && (
                             <div className="space-y-2">
                               {aiChatHistory.length > 0 && (
-                                <p className="text-[10px] font-bold uppercase tracking-wide text-cyan-500">
+                                <p className="text-xs font-bold uppercase tracking-wide text-cyan-500">
                                   Continue this chat
                                 </p>
                               )}
@@ -1959,7 +1974,7 @@ export const ConnectAIAssistant: React.FC = () => {
                                       {plainMath(msg.text)}
                                     </span>
                                   </div>
-                                  <span className="text-[10px] text-slate-400 shrink-0 font-mono">
+                                  <span className="text-xs text-slate-400 shrink-0 font-mono">
                                     {msg.timestamp}
                                   </span>
                                 </div>
@@ -1969,7 +1984,7 @@ export const ConnectAIAssistant: React.FC = () => {
 
                           {aiChatHistory.length > 0 && (
                             <div className="space-y-2">
-                              <p className="text-[10px] font-bold uppercase tracking-wide text-slate-400">
+                              <p className="text-xs font-bold uppercase tracking-wide text-slate-400">
                                 Previous chats ({aiChatHistory.length}/10)
                               </p>
                               {aiChatHistory.map((thread) => (
@@ -1993,7 +2008,7 @@ export const ConnectAIAssistant: React.FC = () => {
                                     data-glyph-cell=""
                                     title="Delete this chat from history"
                                     aria-label="Delete this chat from history"
-                                    className="grid h-8 w-8 shrink-0 place-items-center rounded-full text-slate-400 opacity-0 transition hover:bg-rose-500/10 hover:text-rose-500 group-hover:opacity-100 focus-visible:opacity-100"
+                                    className="grid h-8 w-8 shrink-0 place-items-center rounded-full text-slate-400 opacity-100 sm:opacity-0 transition hover:bg-rose-500/10 hover:text-rose-500 sm:group-hover:opacity-100 sm:group-focus-within:opacity-100 focus-visible:opacity-100"
                                     onClick={(e) => {
                                       e.stopPropagation();
                                       deleteAiChatThread(thread.id);
@@ -2061,7 +2076,7 @@ export const ConnectAIAssistant: React.FC = () => {
                     <p className="text-xs font-semibold text-slate-100 truncate">
                       {attachedImage.fileName || 'Question Photo'}
                     </p>
-                    <p className="text-[10px] text-cyan-300 font-medium flex items-center gap-1">
+                    <p className="text-xs text-cyan-300 font-medium flex items-center gap-1">
                       <Sparkles className="w-3 h-3 text-cyan-300 animate-pulse" />
                       Multimodal Vision analysis ready
                     </p>
@@ -2140,7 +2155,7 @@ export const ConnectAIAssistant: React.FC = () => {
               </div>
 
               {/* Fast Response Indicator */}
-              <div className="flex items-center justify-center gap-1.5 text-[10px] text-slate-400">
+              <div className="flex items-center justify-center gap-1.5 text-xs text-slate-400">
                 <Zap className="w-3 h-3 text-amber-300 fill-amber-400" />
                 <span>
                   Ultra-Fast AI · Multi-modal Image &amp; Voice Enabled

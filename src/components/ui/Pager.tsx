@@ -47,7 +47,7 @@ export const Pager: React.FC<PagerProps> = ({
       aria-label="Pagination"
       className={`flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-xl bg-slate-900 border border-slate-800 px-3 py-2 ${className}`}
     >
-      <p className="text-[11px] text-slate-400" aria-live="polite">
+      <p className="text-xs text-slate-400" aria-live="polite">
         {pageRangeLabel(page, pageSize, total)} {noun}
         {loading ? ' · loading…' : ''}
       </p>
@@ -99,13 +99,13 @@ export const Pager: React.FC<PagerProps> = ({
           <ChevronRight className="w-4 h-4" aria-hidden="true" />
         </Button>
         {pageSizeOptions && onPageSizeChange && (
-          <label className="ml-1 flex items-center gap-1 text-[11px] text-slate-400">
+          <label className="ml-1 flex items-center gap-1 text-xs text-slate-400">
             <span className="sr-only">Rows per page</span>
             <select
               value={pageSize}
               onChange={(e) => onPageSizeChange(Number(e.target.value))}
               aria-label="Rows per page"
-              className="px-2 py-1 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 text-[11px] focus:outline-none focus:border-blue-500"
+              className="px-2 py-1 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 text-xs focus:outline-none focus:border-blue-500"
             >
               {pageSizeOptions.map((n) => (
                 <option key={n} value={n}>

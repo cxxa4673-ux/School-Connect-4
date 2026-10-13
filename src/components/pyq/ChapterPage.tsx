@@ -179,7 +179,6 @@ export const ChapterPage: React.FC<{
           return false;
         return true;
       }),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
     [questions, applied, verdicts],
   );
 
@@ -355,7 +354,7 @@ export const ChapterPage: React.FC<{
         {icon}
         {label}
         {value.length > 0 && (
-          <span className="rounded bg-blue-500/20 px-1 text-[10px] font-bold text-blue-300">
+          <span className="rounded bg-blue-500/20 px-1 text-xs font-bold text-blue-300">
             {value.length}
           </span>
         )}
@@ -424,7 +423,7 @@ export const ChapterPage: React.FC<{
           </span>
           <div>
             <p className="text-sm font-bold text-white">{title}</p>
-            <p className="text-[11px] text-slate-400">
+            <p className="text-xs text-slate-400">
               {value.length} of {options.length} selected
             </p>
           </div>
@@ -460,7 +459,7 @@ export const ChapterPage: React.FC<{
             <span className="flex-1 text-xs font-medium text-slate-200">
               {label}
             </span>
-            <span className="rounded-md bg-slate-800 px-2 py-0.5 text-[11px] text-slate-400">
+            <span className="rounded-md bg-slate-800 px-2 py-0.5 text-xs text-slate-400">
               {count}
             </span>
           </label>
@@ -511,11 +510,11 @@ export const ChapterPage: React.FC<{
               <h1 className="text-base sm:text-lg font-black text-white">
                 {chapter}
               </h1>
-              <span className="text-[11px] font-bold uppercase tracking-wider text-blue-400">
+              <span className="text-xs font-bold uppercase tracking-wider text-blue-400">
                 {subject}
               </span>
             </div>
-            <div className="mt-1 flex flex-wrap items-center gap-2 text-[11px]">
+            <div className="mt-1 flex flex-wrap items-center gap-2 text-xs">
             <span className="flex items-center gap-1 rounded-md bg-slate-800 border border-slate-700 px-2 py-0.5 text-slate-300">
               <Target className="w-3 h-3" aria-hidden="true" />
               {questions.length} questions
@@ -547,7 +546,7 @@ export const ChapterPage: React.FC<{
         {/* YOUR PROGRESS — label, year pills and reset share one row */}
         <div className="border-t border-slate-800 px-3 py-2.5 space-y-2">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-            <p className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-blue-400">
+            <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-blue-400">
               Your Progress
               <span
                 className="hidden sm:block h-px w-14 bg-slate-700"
@@ -583,7 +582,7 @@ export const ChapterPage: React.FC<{
                 <CheckCircle2 className="w-4 h-4" aria-hidden="true" />
               </span>
               <div>
-                <p className="text-[11px] font-bold uppercase tracking-wider text-emerald-300">
+                <p className="text-xs font-bold uppercase tracking-wider text-emerald-300">
                   Correct
                 </p>
                 <p className="text-base font-black text-emerald-200">
@@ -596,7 +595,7 @@ export const ChapterPage: React.FC<{
                 <XCircle className="w-4 h-4" aria-hidden="true" />
               </span>
               <div>
-                <p className="text-[11px] font-bold uppercase tracking-wider text-rose-300">
+                <p className="text-xs font-bold uppercase tracking-wider text-rose-300">
                   Wrong
                 </p>
                 <p className="text-base font-black text-rose-200">{wrong}</p>
@@ -607,7 +606,7 @@ export const ChapterPage: React.FC<{
                 <Target className="w-4 h-4" aria-hidden="true" />
               </span>
               <div>
-                <p className="text-[11px] font-bold uppercase tracking-wider text-blue-300">
+                <p className="text-xs font-bold uppercase tracking-wider text-blue-300">
                   Accuracy
                 </p>
                 <p className="text-base font-black text-blue-200">
@@ -620,7 +619,7 @@ export const ChapterPage: React.FC<{
                 <Clock className="w-4 h-4" aria-hidden="true" />
               </span>
               <div>
-                <p className="text-[11px] font-bold uppercase tracking-wider text-slate-300">
+                <p className="text-xs font-bold uppercase tracking-wider text-slate-300">
                   Time Spent
                 </p>
                 <p className="text-base font-black text-slate-100">
@@ -643,7 +642,7 @@ export const ChapterPage: React.FC<{
               }}
             />
           </div>
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-slate-400">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-400">
             <span>{questions.length} Questions</span>
             <span className="text-blue-300">● {attempted} Attempted</span>
             <span>● {questions.length - attempted} Unattempted</span>
@@ -668,7 +667,7 @@ export const ChapterPage: React.FC<{
           {tab === 'all' && (
             <>
               <div className="flex flex-wrap items-center gap-2">
-                <p className="text-[11px] font-bold uppercase tracking-wider text-blue-400 mr-auto">
+                <p className="text-xs font-bold uppercase tracking-wider text-blue-400 mr-auto">
                   Questions by Year
                 </p>
                 {byYear.length > 0 && (
@@ -812,7 +811,7 @@ export const ChapterPage: React.FC<{
                         >
                           {t.name}
                         </span>
-                        <span className="rounded-md bg-slate-800 px-2 py-0.5 text-[11px] text-slate-300 shrink-0">
+                        <span className="rounded-md bg-slate-800 px-2 py-0.5 text-xs text-slate-300 shrink-0">
                           {t.qs.length}
                         </span>
                       </div>
@@ -828,7 +827,7 @@ export const ChapterPage: React.FC<{
                           style={{ width: `${(t.wrong / t.qs.length) * 100}%` }}
                         />
                       </div>
-                      <div className="mt-1 flex items-center justify-between text-[11px]">
+                      <div className="mt-1 flex items-center justify-between text-xs">
                         <span className="text-slate-400">
                           {t.attempted === 0
                             ? 'Not started yet'
@@ -857,11 +856,11 @@ export const ChapterPage: React.FC<{
                   <h2 className="text-sm font-bold text-white">
                     {activeTopic.name}
                   </h2>
-                  <span className="inline-flex items-center gap-1 rounded-md bg-slate-800 border border-slate-700 px-2 py-0.5 text-[11px] text-slate-300">
+                  <span className="inline-flex items-center gap-1 rounded-md bg-slate-800 border border-slate-700 px-2 py-0.5 text-xs text-slate-300">
                     <Target className="w-3 h-3" aria-hidden="true" />
                     {activeTopic.qs.length} questions
                   </span>
-                  <p className="text-[11px] text-slate-400">
+                  <p className="text-xs text-slate-400">
                     {yearCounts[0]?.[0]}:{' '}
                     {activeTopic.qs.filter((q) => q.year === yearCounts[0]?.[0])
                       .length}{' '}
@@ -924,7 +923,7 @@ export const ChapterPage: React.FC<{
                         >
                           {year} Important Questions
                         </span>
-                        <span className="rounded-md bg-slate-800 px-2 py-0.5 text-[11px] text-slate-300 shrink-0">
+                        <span className="rounded-md bg-slate-800 px-2 py-0.5 text-xs text-slate-300 shrink-0">
                           {qs.length}
                         </span>
                       </div>
@@ -940,7 +939,7 @@ export const ChapterPage: React.FC<{
                           style={{ width: `${acc ?? 0}%` }}
                         />
                       </div>
-                      <div className="mt-1 flex items-center justify-between text-[11px]">
+                      <div className="mt-1 flex items-center justify-between text-xs">
                         <span className="text-slate-400">
                           {c + w === 0
                             ? 'Not started yet'
@@ -967,7 +966,7 @@ export const ChapterPage: React.FC<{
                   <h2 className="text-sm font-bold text-white">
                     {activeSet[0]} Important Questions
                   </h2>
-                  <span className="inline-flex items-center gap-1 rounded-md bg-slate-800 border border-slate-700 px-2 py-0.5 text-[11px] text-slate-300">
+                  <span className="inline-flex items-center gap-1 rounded-md bg-slate-800 border border-slate-700 px-2 py-0.5 text-xs text-slate-300">
                     <Target className="w-3 h-3" aria-hidden="true" />
                     {activeSet[1].length} questions
                   </span>
@@ -1001,7 +1000,7 @@ export const ChapterPage: React.FC<{
                   <h2 className="text-sm font-bold text-white">
                     Question Analytics
                   </h2>
-                  <p className="text-[11px] text-slate-400">
+                  <p className="text-xs text-slate-400">
                     How your practice on this has gone over time
                   </p>
                 </div>
@@ -1081,11 +1080,11 @@ export const ChapterPage: React.FC<{
                     <span className="block text-sm font-bold text-slate-100">
                       Bookmarked Questions
                     </span>
-                    <span className="block text-[11px] text-slate-400">
+                    <span className="block text-xs text-slate-400">
                       Saved from this chapter
                     </span>
                   </span>
-                  <span className="rounded-md bg-slate-800 px-2 py-0.5 text-[11px] text-slate-300">
+                  <span className="rounded-md bg-slate-800 px-2 py-0.5 text-xs text-slate-300">
                     {bookmarkedQs.length}
                   </span>
                 </Chip>
@@ -1097,13 +1096,13 @@ export const ChapterPage: React.FC<{
                     <span className="block text-sm font-bold text-slate-100">
                       Special Notes
                     </span>
-                    <span className="block text-[11px] text-slate-400">
+                    <span className="block text-xs text-slate-400">
                       {noteRows.length === 0
                         ? "No notes on this chapter's questions yet"
                         : `${noteRows.length} saved`}
                     </span>
                   </span>
-                  <span className="rounded-md bg-slate-800 px-2 py-0.5 text-[11px] text-slate-300">
+                  <span className="rounded-md bg-slate-800 px-2 py-0.5 text-xs text-slate-300">
                     {noteRows.length}
                   </span>
                 </Chip>
@@ -1115,11 +1114,11 @@ export const ChapterPage: React.FC<{
                     <span className="block text-sm font-bold text-slate-100">
                       Statistics
                     </span>
-                    <span className="block text-[11px] text-slate-400">
+                    <span className="block text-xs text-slate-400">
                       {yearCounts[0]?.[0]}: {yearCounts[0]?.[1] ?? 0} Qs
                     </span>
                   </span>
-                  <span className="rounded-md bg-slate-800 px-2 py-0.5 text-[11px] text-slate-300">
+                  <span className="rounded-md bg-slate-800 px-2 py-0.5 text-xs text-slate-300">
                     {questions.length}
                   </span>
                 </Chip>
@@ -1135,7 +1134,7 @@ export const ChapterPage: React.FC<{
                     <span className="text-sm font-bold text-white">
                       Bookmarked
                     </span>
-                    <span className="rounded-md bg-slate-800 px-2 py-0.5 text-[11px] text-slate-300">
+                    <span className="rounded-md bg-slate-800 px-2 py-0.5 text-xs text-slate-300">
                       {bookmarkedQs.length} questions
                     </span>
                     <Button variant="secondary" className="ml-auto" onClick={() =>
@@ -1164,7 +1163,7 @@ export const ChapterPage: React.FC<{
                           <p className="text-sm font-bold text-slate-100 truncate">
                             {q.examType} {q.year} · {q.shiftOrSet || 'Main'}
                           </p>
-                          <p className="text-[11px] text-slate-400">
+                          <p className="text-xs text-slate-400">
                             {q.chapter} · {q.subject}
                           </p>
                         </div>
@@ -1182,7 +1181,7 @@ export const ChapterPage: React.FC<{
                           />
                         </Chip>
                       </div>
-                      <div className="text-[11px] text-slate-400 line-clamp-3 max-h-24 overflow-hidden bg-slate-950/60 border border-slate-800 rounded-lg p-2.5">
+                      <div className="text-xs text-slate-400 line-clamp-3 max-h-24 overflow-hidden bg-slate-950/60 border border-slate-800 rounded-lg p-2.5">
                         <RichText text={q.questionText} />
                       </div>
                       {openBookmarks.includes(q.id) && (
@@ -1204,7 +1203,7 @@ export const ChapterPage: React.FC<{
                         key={r.id}
                         className="rounded-lg border border-slate-700 bg-slate-950/60 p-3 space-y-2"
                       >
-                        <div className="text-[11px] font-semibold text-slate-300 line-clamp-2 max-h-16 overflow-hidden">
+                        <div className="text-xs font-semibold text-slate-300 line-clamp-2 max-h-16 overflow-hidden">
                           {q ? <RichText text={q.questionText} /> : qid}
                         </div>
                         <textarea
@@ -1273,7 +1272,7 @@ export const ChapterPage: React.FC<{
               {moreRow === 'stats' && (
                 <div className="p-3 rounded-xl border border-slate-800 bg-slate-900 space-y-3">
                   <p className="text-sm font-bold text-white">Statistics</p>
-                  <div className="flex flex-wrap gap-2 text-[11px]">
+                  <div className="flex flex-wrap gap-2 text-xs">
                     <span className="rounded-lg border border-slate-700 bg-slate-800/70 px-2.5 py-1 text-slate-300">
                       {questions.length} Qs
                     </span>
@@ -1291,7 +1290,7 @@ export const ChapterPage: React.FC<{
                     {yearCounts.map(([year, count]) => (
                       <div
                         key={year}
-                        className="flex items-center gap-2 text-[11px] text-slate-400"
+                        className="flex items-center gap-2 text-xs text-slate-400"
                       >
                         <span className="w-10 font-mono">{year}</span>
                         <div className="h-2 flex-1 rounded-full bg-slate-800 overflow-hidden">
@@ -1349,11 +1348,11 @@ export const ChapterPage: React.FC<{
                 </span>
                 <div className="flex-1">
                   <p className="text-sm font-bold text-white">Filters</p>
-                  <p className="text-[11px] text-slate-400">
+                  <p className="text-xs text-slate-400">
                     Customize your questions
                   </p>
                 </div>
-                <Button variant="ghost" onClick={() => setSheetOpen(false)} title="Close">
+                <Button variant="ghost" aria-label="Close filters" onClick={() => setSheetOpen(false)} title="Close">
                   <X className="w-4 h-4" aria-hidden="true" />
                 </Button>
               </div>
@@ -1396,7 +1395,7 @@ export const ChapterPage: React.FC<{
                       </span>
                       <div>
                         <p className="text-sm font-bold text-white">Years</p>
-                        <p className="text-[11px] text-slate-400">
+                        <p className="text-xs text-slate-400">
                           {draft.years.length} of {yearCounts.length} selected
                         </p>
                       </div>
@@ -1435,7 +1434,7 @@ export const ChapterPage: React.FC<{
                         <span className="flex-1 text-xs font-bold text-slate-200">
                           {year}
                         </span>
-                        <span className="rounded-md bg-slate-800 px-2 py-0.5 text-[11px] text-slate-400">
+                        <span className="rounded-md bg-slate-800 px-2 py-0.5 text-xs text-slate-400">
                           {count}
                         </span>
                       </label>
@@ -1485,18 +1484,18 @@ export const ChapterPage: React.FC<{
               className="relative w-full max-w-lg max-h-[88vh] overflow-y-auto custom-scrollbar rounded-t-2xl sm:rounded-2xl border border-slate-700 bg-slate-900"
             >
               <div className="sticky top-0 z-10 flex items-center gap-3 px-3 py-2.5 border-b border-slate-800 bg-slate-900">
-                <Button variant="ghost" onClick={() => setSessionOpen(false)} title="Close">
+                <Button variant="ghost" aria-label="Close session settings" onClick={() => setSessionOpen(false)} title="Close">
                   <X className="w-4 h-4" aria-hidden="true" />
                 </Button>
                 <div className="flex-1 min-w-0">
                   <p className="text-sm font-bold text-white truncate">
                     {chapter}
                   </p>
-                  <p className="text-[11px] text-slate-400">
+                  <p className="text-xs text-slate-400">
                     Configure your session
                   </p>
                 </div>
-                <span className="rounded-lg border border-amber-500/40 bg-amber-500/10 px-2.5 py-1 text-[11px] font-semibold text-amber-300">
+                <span className="rounded-lg border border-amber-500/40 bg-amber-500/10 px-2.5 py-1 text-xs font-semibold text-amber-300">
                   Practice Mode
                 </span>
               </div>
@@ -1530,7 +1529,7 @@ export const ChapterPage: React.FC<{
                         <span className="block text-sm font-bold text-slate-100">
                           {title}
                         </span>
-                        <span className="block text-[11px] text-slate-400">
+                        <span className="block text-xs text-slate-400">
                           {sub}
                         </span>
                       </span>
@@ -1547,7 +1546,7 @@ export const ChapterPage: React.FC<{
                         />
                         Continue or Restart?
                       </p>
-                      <span className="rounded-md border border-blue-500/40 bg-blue-500/10 px-2 py-0.5 text-[10px] font-semibold text-blue-300">
+                      <span className="rounded-md border border-blue-500/40 bg-blue-500/10 px-2 py-0.5 text-xs font-semibold text-blue-300">
                         Previous session found
                       </span>
                     </div>
@@ -1591,7 +1590,7 @@ export const ChapterPage: React.FC<{
                             {title}
                             {badge && (
                               <span
-                                className={`rounded-md px-1.5 py-0.5 text-[10px] font-semibold ${
+                                className={`rounded-md px-1.5 py-0.5 text-xs font-semibold ${
                                   badge === 'Recommended'
                                     ? 'bg-emerald-500/10 border border-emerald-500/40 text-emerald-300'
                                     : 'bg-amber-500/10 border border-amber-500/40 text-amber-300'
@@ -1601,7 +1600,7 @@ export const ChapterPage: React.FC<{
                               </span>
                             )}
                           </span>
-                          <span className="block text-[11px] text-slate-400">
+                          <span className="block text-xs text-slate-400">
                             {sub}
                           </span>
                         </span>
@@ -1610,7 +1609,7 @@ export const ChapterPage: React.FC<{
                   </div>
                 )}
                 {sessionMode === 'fresh' && (
-                  <p className="rounded-lg border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-[11px] text-amber-300">
+                  <p className="rounded-lg border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-xs text-amber-300">
                     Start Fresh progress reset karega is chapter ka recorded
                     progress (correct/wrong/time) — history delete nahi hoti,
                     sirf naye sire se count hota hai.

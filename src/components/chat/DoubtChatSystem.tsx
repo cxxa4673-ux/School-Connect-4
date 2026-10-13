@@ -1,3 +1,4 @@
+import { logger } from '../../lib/logger';
 import React, { useState, useRef, useEffect, useMemo, useLayoutEffect } from 'react';
 import { useApp } from '../../context/AppContext';
 import { Button } from '../ui/Button';
@@ -108,7 +109,7 @@ const buildFeedItems = (messages: ChatMessage[], myId: string): FeedItem[] => {
 /**
  * One role-filter chip.
  *
- * Audit #3/#12: every tab used to carry its own saturated colour plus an emoji,
+ * every tab used to carry its own saturated colour plus an emoji,
  * and the row also carried a duplicate "+" button for each Add action that the
  * header already offers. It is now the shared filter primitive — same geometry
  * and the same two palettes as every other toggle in the app, `aria-pressed` for
@@ -126,7 +127,7 @@ const buildFeedItems = (messages: ChatMessage[], myId: string): FeedItem[] => {
  * that they are deliberately outside that vocabulary.
  */
 const GLYPH_CELL =
-  'grid h-9 w-9 place-items-center rounded-full text-base transition hover:scale-110 hover:bg-slate-800 focus-visible:bg-slate-800';
+  'grid h-11 w-11 md:h-9 md:w-9 place-items-center rounded-full text-base transition hover:scale-110 hover:bg-slate-800 focus-visible:bg-slate-800';
 
 const FilterTab: React.FC<{
   active: boolean;
@@ -171,7 +172,7 @@ const MenuAction: React.FC<{
   danger?: boolean;
   onClick: () => void;
 }> = ({ icon: Icon, label, danger, onClick }) => (
-  /* Audit #3: a menu row is a button. It uses the shared ghost recipe; the
+  /* a menu row is a button. It uses the shared ghost recipe; the
      destructive variant is carried by the label colour, exactly like the other
      "ghost + accent span" actions in the app. */
   <Button
@@ -682,7 +683,7 @@ export const DoubtChatSystem: React.FC = () => {
       // Microphone permission/device unavailable. A visitor is told what THEY can
       // do about it; the old copy called the whole app "Demo Mode", which reads
       // like the product is fake.
-      console.warn('[voice] mic unavailable:', err);
+      logger.warn('[voice] mic unavailable:', err);
       mediaStreamRef.current?.getTracks().forEach((t) => t.stop());
       mediaStreamRef.current = null;
       mediaRecorderRef.current = null;
@@ -796,7 +797,7 @@ export const DoubtChatSystem: React.FC = () => {
           { isDoubt: activeChannel.type === 'student_teacher', subject: activeChannel.subject }
         );
       } catch (err) {
-        console.warn('[voice] send failed:', err);
+        logger.warn('[voice] send failed:', err);
         setIsVoiceRecording(false);
         setRecordingSeconds(0);
         setMicError(displayError((err as Error)?.message, 'Voice note could not be sent. Please record again.'));
@@ -1057,7 +1058,6 @@ export const DoubtChatSystem: React.FC = () => {
     setReplyTo(null);
     setEditingMessage(null);
     setActionMenuId(null);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [activeChannel?.id]);
 
   const getChannelBadge = (type: ChatChannelType, subject?: SubjectName, _standardClass?: string) => {
@@ -1104,7 +1104,7 @@ export const DoubtChatSystem: React.FC = () => {
 
   return (
     <div id="doubt-chat-system-container" className="flex h-full min-h-0 w-full flex-col">
-      {/* Audit #7: the page had no top-level heading — its highest heading was
+      {/* the page had no top-level heading — its highest heading was
           the H2 "Messages" inside the conversation column, so the document had
           no primary title for a screen reader's heading list (and no outline
           root for search engines). The chat view is a full-height messenger with
@@ -1154,7 +1154,7 @@ export const DoubtChatSystem: React.FC = () => {
                 and fought the profile block for width; one Add button with a
                 small menu of the role's options says the same thing once. A
                 role with a single option (parent) skips the menu and opens its
-                picker directly. Audit #13 still holds: quiet `secondary`, never
+                picker directly. quiet `secondary`, never
                 a saturated fill — the view's one saturated action is the
                 composer's Send. Below `sm` the label collapses to the icon and
                 the role-specific `aria-label` keeps the name for assistive
@@ -1531,7 +1531,7 @@ export const DoubtChatSystem: React.FC = () => {
                         >
                           <glyph.Icon className="h-3 w-3" />
                         </span>
-                        {/* Audit #8: this was an <h4> under the sidebar's <h2>
+                        {/* this was an <h4> under the sidebar's <h2>
                             — a skipped level. Each conversation row is a sibling
                             of the "Messages" heading, so it is an <h3>. */}
                         <h3 className="flex min-w-0 items-center gap-1 text-[13px] font-bold text-white">
@@ -1634,7 +1634,7 @@ export const DoubtChatSystem: React.FC = () => {
                         {getChannelBadge(activeChannel.type, activeChannel.subject, activeChannel.standardClass)}
                       </span>
                     </div>
-                    {/* Audit #6: this meta line (delivery status, "Classmate •
+                    {/* this meta line (delivery status, "Classmate •
                         SC-…") was text-xs; it is body copy, so it takes the
                         12px step. `min-w-0` + `truncate` on the parts keep the
                         row from pushing the header actions off a narrow phone. */}
@@ -1763,7 +1763,7 @@ export const DoubtChatSystem: React.FC = () => {
                     </>
                   ) : (
                     <span
-                      className="hidden sm:inline-flex rounded-md border border-slate-700 bg-slate-800 px-2.5 py-1.5 text-[11px] font-semibold text-slate-400"
+                      className="hidden sm:inline-flex rounded-md border border-slate-700 bg-slate-800 px-2.5 py-1.5 text-xs font-semibold text-slate-400"
                       title="Group calling is not enabled for class groups"
                     >
                       Group calls off
@@ -1988,7 +1988,15 @@ export const DoubtChatSystem: React.FC = () => {
                                   return (
                                     <div
                                       key={att.id}
+                                      tabIndex={0}
+                                      aria-label={`Open ${att.title || 'image'} in viewer`}
                                       onClick={() => setActiveLightboxMedia(att)}
+                                      onKeyDown={(e) => {
+                                        if (e.key === 'Enter' || e.key === ' ') {
+                                          e.preventDefault();
+                                          setActiveLightboxMedia(att);
+                                        }
+                                      }}
                                       className="cursor-pointer group/img relative rounded-xl overflow-hidden border border-slate-700"
                                     >
                                       <img
@@ -2026,7 +2034,15 @@ export const DoubtChatSystem: React.FC = () => {
                                   return (
                                     <div
                                       key={att.id}
+                                      tabIndex={0}
+                                      aria-label={`Open ${att.title || 'video'} in viewer`}
                                       onClick={() => setActiveLightboxMedia(att)}
+                                      onKeyDown={(e) => {
+                                        if (e.key === 'Enter' || e.key === ' ') {
+                                          e.preventDefault();
+                                          setActiveLightboxMedia(att);
+                                        }
+                                      }}
                                       className="cursor-pointer relative rounded-xl overflow-hidden border border-slate-700 bg-slate-950 group/vid"
                                     >
                                       <img
