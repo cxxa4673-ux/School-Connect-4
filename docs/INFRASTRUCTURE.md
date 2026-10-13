@@ -16,7 +16,10 @@
 | **Plain host / VM** | `npm run build` | `npm start` | Set `NODE_ENV=production`. Never expose `npm run dev` to the internet. |
 
 `SIGTERM` is handled (`src/server/gracefulShutdown.ts`), so rolling restarts do
-not cut an in-flight request.
+not cut an in-flight request. Production Express compresses eligible responses
+and caches Vite-fingerprinted `dist/assets/*` for one year; HTML and `sw.js`
+revalidate, and `/api/*` remains `no-store`. Vercel serves static assets through
+its own CDN/header configuration instead of this Express static handler.
 
 ### Serverless realities (Vercel)
 

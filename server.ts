@@ -19,6 +19,7 @@ import { submittedResponses } from './src/server/submittedResponses';
 import { createRequire } from 'module';
 import rateLimit, { ipKeyGenerator, type Store, type ClientRateLimitInfo } from 'express-rate-limit';
 import cors from 'cors';
+import compression from 'compression';
 import dotenv from 'dotenv';
 import * as Sentry from '@sentry/node';
 import { createClient as createSupabaseClient, type SupabaseClient } from '@supabase/supabase-js';
@@ -136,6 +137,7 @@ import { jobQueue } from './src/server/queue';
 import { requestTimeout } from './src/server/requestTimeout';
 import { apiRateLimits, checkApiRateLimit, evictOldestApiRateBuckets, type RateLimitRecord } from './src/server/apiRateLimit';
 import { setupGracefulShutdown } from './src/server/gracefulShutdown';
+import { staticAssetCacheControl } from './src/server/staticAssets';
 import { normalizeExplanation, normalizeProgressReport, normalizeRevisionPlan } from './src/server/aiResponse';
 import { validate, purchaseBodyDto, type PurchaseBody } from './src/server/validation';
 import {
@@ -486,6 +488,11 @@ app.use(
     crossOriginOpenerPolicy: false,
   })
 );
+
+// Compress text/JSON/JS/CSS on built Express deployments. The middleware's
+// content-type filter skips already-compressed images and respects clients that
+// do not advertise gzip. Dev Vite and Vercel's static CDN keep their own paths.
+if (IS_PROD) app.use(compression());
 
 // 6c. Structured request logging — one searchable JSON line per request
 // (method, path, status, durationMs, correlationId). LOG_LEVEL=debug for more.
@@ -9711,8 +9718,14 @@ async function startServer() {
     app.use(vite.middlewares);
   } else {
     const distPath = path.join(process.cwd(), 'dist');
-    app.use(express.static(distPath));
+    app.use(express.static(distPath, {
+      setHeaders: (res, filePath) => {
+        const cacheControl = staticAssetCacheControl(distPath, filePath);
+        if (cacheControl) res.setHeader('Cache-Control', cacheControl);
+      },
+    }));
     app.get('*', (_req: Request, res: Response) => {
+      res.setHeader('Cache-Control', 'no-cache');
       res.sendFile(path.join(distPath, 'index.html'));
     });
   }
