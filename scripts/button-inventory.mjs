@@ -126,6 +126,53 @@ export function directControlInventory() {
   );
 }
 
+function hasTextDescendant(node, sf) {
+  if (ts.isJsxText(node)) return node.getText(sf).trim().length > 0;
+  if (ts.isJsxExpression(node) && node.expression) {
+    const txt = node.expression.getText(sf).trim();
+    if (!/^<[A-Z]/.test(txt)) return true;
+  }
+  let found = false;
+  ts.forEachChild(node, (child) => {
+    if (hasTextDescendant(child, sf)) found = true;
+  });
+  return found;
+}
+
+export function unlabelledIconButtons() {
+  const out = [];
+  for (const absPath of walk(path.join(ROOT, 'src'))) {
+    const relative = path.relative(ROOT, absPath).split(path.sep).join('/');
+    if (SHARED_BUTTON_HOSTS.has(relative)) continue;
+    const source = readFileSync(absPath, 'utf8');
+    const sf = ts.createSourceFile(absPath, source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
+    const visit = (node) => {
+      if (ts.isJsxElement(node) || ts.isJsxSelfClosingElement(node)) {
+        const opening = node.openingElement ?? node;
+        const tag = opening.tagName.getText(sf);
+        if (tag === 'Button' || tag === 'Chip') {
+          const attrs = opening.attributes.properties;
+          const hasAria = attrs.some(
+            (a) =>
+              (ts.isJsxAttribute(a) && ['aria-label', 'aria-labelledby', 'structural'].includes(a.name.getText(sf))) ||
+              ts.isJsxSpreadAttribute(a)
+          );
+          const hasText = ts.isJsxElement(node) && node.children.some((c) => hasTextDescendant(c, sf));
+          if (!hasAria && !hasText) {
+            out.push({
+              file: relative,
+              line: sf.getLineAndCharacterOfPosition(opening.getStart(sf)).line + 1,
+            });
+          }
+        }
+      }
+      ts.forEachChild(node, visit);
+    };
+    visit(sf);
+  }
+  return out;
+}
+
 /** { 'src/components/x.tsx': count } for the whole tree. */
 export function inventory() {
   const out = {};
@@ -159,7 +206,8 @@ if (process.argv[1] && process.argv[1].endsWith('button-inventory.mjs')) {
   if (args.includes('--check')) {
     const grew = regressions(current);
     const direct = directControlInventory();
-    if (grew.length || direct.length) {
+    const unlabelled = unlabelledIconButtons();
+    if (grew.length || direct.length || unlabelled.length) {
       if (grew.length) {
         console.error('Raw <button> count grew — use the shared Button/Chip vocabulary instead:');
         for (const r of grew) console.error(`  ${r.file}: ${r.was} -> ${r.now}`);
@@ -167,6 +215,10 @@ if (process.argv[1] && process.argv[1].endsWith('button-inventory.mjs')) {
       if (direct.length) {
         console.error('Direct button controls found outside shared primitives:');
         for (const control of direct) console.error(`  ${control.file}:${control.line}  <${control.control}>`);
+      }
+      if (unlabelled.length) {
+        console.error('Icon-only Button/Chip controls missing aria-label:');
+        for (const u of unlabelled) console.error(`  ${u.file}:${u.line}`);
       }
       process.exit(1);
     }
@@ -176,6 +228,7 @@ if (process.argv[1] && process.argv[1].endsWith('button-inventory.mjs')) {
       .map(([file, was]) => `${file}: ${was} -> ${current[file] ?? 0}`);
     console.log(`raw <button> inventory: ${Object.keys(current).length} files, ${total} tags — no file grew`);
     console.log('direct non-primitive control inventory: 0 controls');
+    console.log('unlabelled icon-only button inventory: 0 controls');
     if (improved.length) {
       console.log(`under budget in ${improved.length} file(s) (run --write to lock the progress in):`);
       for (const line of improved.slice(0, 8)) console.log(`  ${line}`);

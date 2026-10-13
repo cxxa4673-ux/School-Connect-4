@@ -9,7 +9,6 @@ import {
   formatEmbargoTime,
   isTestEmbargoed,
 } from '../../lib/testEmbargo';
-// ✨ Animation: page fade, spring buttons, lift cards, stagger list
 import { PageLoadFade, AnimatedCard, StaggerList, StaggerItem } from '../ui/animations';
 import { Button } from '../ui/Button';
 import { Pager } from '../ui/Pager';
@@ -54,7 +53,6 @@ export const TestSeriesList: React.FC<{
   const testPage = useClientPage(filteredTests, 24, `${currentExam}|${selectedType}|${visibility}|${searchQuery}`);
 
   return (
-    // ✨ Animation: page load — fade in + slide up (0.5s)
     <PageLoadFade>
     <div className="space-y-6 max-w-7xl mx-auto pb-10">
       {/* Banner */}
@@ -77,7 +75,6 @@ export const TestSeriesList: React.FC<{
         </div>
 
         <div className="flex items-center gap-2">
-          {/* ✨ Animation: spring CTA button (shared restrained hover/press feedback) */}
           {isParent ? (
             <Button variant="success" onClick={() => setCurrentView('parent-mirror')}>
               <span>View Child's Results</span>
@@ -121,7 +118,6 @@ export const TestSeriesList: React.FC<{
       {/* Filter & Search Bar */}
       <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 flex flex-col md:flex-row items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2 text-xs">
-          {/* ✨ Animation: spring filter chips (shared restrained hover/press feedback) */}
           {(['All', 'Full Mock', 'Chapter Test', 'Topic Test', 'Part Test', 'PYQ Paper', 'AI Booster'] as const).map((type) => (
             <Button
               variant="ghost"
@@ -191,7 +187,7 @@ export const TestSeriesList: React.FC<{
               <div className="space-y-2.5">
                 <div className="flex items-start justify-between gap-2">
                   <span
-                    className={`text-[10px] font-bold px-2 py-0.5 rounded border uppercase tracking-wider ${
+                    className={`text-xs font-bold px-2 py-0.5 rounded border uppercase tracking-wider ${
                       isAIBooster
                         ? 'bg-amber-500/20 text-amber-300 border-amber-500/30'
                         : 'bg-blue-500/20 text-blue-300 border-blue-500/30'
@@ -203,7 +199,7 @@ export const TestSeriesList: React.FC<{
                 </div>
 
                 <h3 className="text-sm font-bold text-white leading-snug">{test.title}</h3>
-                {affiliated && <div className="flex gap-2 text-[10px] mt-1">{test.institutionId === currentUser.institutionId && <span className="rounded bg-amber-950 text-amber-200 px-2 py-1">🏫 Your Institution</span>}{test.isPublic === true && <span className="rounded bg-slate-700 text-slate-200 px-2 py-1">Public</span>}</div>}
+                {affiliated && <div className="flex gap-2 text-xs mt-1">{test.institutionId === currentUser.institutionId && <span className="rounded bg-amber-950 text-amber-200 px-2 py-1">🏫 Your Institution</span>}{test.isPublic === true && <span className="rounded bg-slate-700 text-slate-200 px-2 py-1">Public</span>}</div>}
 
                 <p className="text-xs text-slate-400 line-clamp-2">
                   {/* `instructions` is a string[] (e.g. ['Read carefully', 'Equal
@@ -220,20 +216,19 @@ export const TestSeriesList: React.FC<{
               <div className="space-y-3 pt-3 border-t border-slate-800">
                 <div className="grid grid-cols-3 gap-2 text-center text-xs">
                   <div className="p-2 rounded bg-slate-800/80 border border-slate-700/80">
-                    <span className="text-[10px] text-slate-400 block">Questions</span>
+                    <span className="text-xs text-slate-400 block">Questions</span>
                     <span className="font-bold text-white font-mono">{test.questions?.length || test.questionCount || 0}</span>
                   </div>
                   <div className="p-2 rounded bg-slate-800/80 border border-slate-700/80">
-                    <span className="text-[10px] text-slate-400 block">Time</span>
+                    <span className="text-xs text-slate-400 block">Time</span>
                     <span className="font-bold text-emerald-400 font-mono">{test.durationMinutes}m</span>
                   </div>
                   <div className="p-2 rounded bg-slate-800/80 border border-slate-700/80">
-                    <span className="text-[10px] text-slate-400 block">Total Marks</span>
+                    <span className="text-xs text-slate-400 block">Total Marks</span>
                     <span className="font-bold text-blue-400 font-mono">{test.totalMarks}</span>
                   </div>
                 </div>
 
-                {/* ✨ Animation: spring start button (shared restrained hover/press feedback) */}
                 {locked && opensAt !== null ? (
                   <Button variant="ghost"
                     type="button"

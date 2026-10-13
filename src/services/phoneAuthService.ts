@@ -62,6 +62,7 @@
  * `resetPhoneOtpFlow()` is the explicit, testable way to drop that state.
  */
 
+import { logger } from '../lib/logger';
 import { getStorageMode, isFirebaseConfigured, isServerSmsAvailable, isSupabaseConfigured } from '../lib/config';
 import { getSupabase } from '../lib/supabase';
 import { issueLocalCode, checkLocalCode } from '../lib/localOtp';
@@ -816,7 +817,7 @@ export async function verifySmsOtp(code: string): Promise<PhoneOtpVerifyResult> 
         if (exchange.ok) {
           supabaseSessionReady = true;
         } else {
-          console.warn('[phone-auth] Supabase session exchange failed:', exchange.error);
+          logger.warn('[phone-auth] Supabase session exchange failed:', exchange.error);
         }
       }
     }
@@ -833,12 +834,12 @@ export async function verifySmsOtp(code: string): Promise<PhoneOtpVerifyResult> 
       try {
         rememberLocalPhoneAccount(fallback);
         writeFallbackSession(fallback, fallback.email || `phone:${phone.replace(/\D/g, '')}`);
-        console.warn(
+        logger.warn(
           '[phone-auth] no Supabase session from the bridge — keeping a device session ' +
             '(it will be upgraded automatically on the next boot)'
         );
       } catch (err) {
-        console.warn('[phone-auth] could not persist the device session:', err);
+        logger.warn('[phone-auth] could not persist the device session:', err);
       }
     }
 

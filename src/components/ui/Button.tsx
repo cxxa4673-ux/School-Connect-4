@@ -1,7 +1,7 @@
 /**
  * Button — the product's ONLY button surface.
  *
- * Why this file exists (usability audit 2026-09-28, issue 3)
+ * Why this file exists 
  * ---------------------------------------------------------
  * The dashboard rendered 44 visually distinct buttons: every call-to-action
  * hand-rolled its own padding, radius, font size, weight, border and hover
@@ -59,20 +59,20 @@ export type ButtonSize = 'sm' | 'md' | 'cell';
 
 /** Variant = colour only. Geometry lives in SIZE_CLASSES so the two never mix. */
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
-  primary: 'bg-blue-600 text-white border border-transparent shadow-sm shadow-blue-600/30 hover:bg-blue-500',
+  primary: 'bg-blue-600 text-white border border-transparent shadow-sm hover:bg-blue-500',
   secondary: 'bg-slate-800 text-slate-200 border border-slate-700 hover:bg-slate-700',
   ghost: 'bg-transparent text-slate-300 border border-transparent hover:bg-slate-800 hover:text-white',
-  success: 'bg-emerald-600 text-white border border-transparent shadow-sm shadow-emerald-600/30 hover:bg-emerald-500',
-  danger: 'bg-rose-600 text-white border border-transparent shadow-sm shadow-rose-600/30 hover:bg-rose-500',
+  success: 'bg-emerald-600 text-white border border-transparent shadow-sm hover:bg-emerald-500',
+  danger: 'bg-rose-600 text-white border border-transparent shadow-sm hover:bg-rose-500',
 };
 
 /** Size = geometry only. `min-h` (not `h`) so wrapped labels and tiles grow. */
 const SIZE_CLASSES: Record<ButtonSize, string> = {
-  md: 'min-h-9 px-3.5 py-2 gap-2 text-xs',
+  md: 'min-h-9 max-md:min-h-11 px-3.5 py-2 gap-2 text-xs',
   // Keep the prop for API compatibility, but resolve it to the same visual
   // geometry. Five colour variants must produce five styles—not a second set
   // solely because one toolbar asked for a slightly shorter control.
-  sm: 'min-h-9 px-3.5 py-2 gap-2 text-xs',
+  sm: 'min-h-9 max-md:min-h-11 px-3.5 py-2 gap-2 text-xs',
   // Contribution-grid cells: exact fixed-pixel squares, geometry stripped.
   // Without this, md's padding + min-h-9 inflated every 13px heatmap day to
   // ~41×36px and the 26-week grid grew a page-wide horizontal scroller.

@@ -265,7 +265,6 @@ const SchoolLibrary: React.FC<SchoolLibraryProps> = ({ items, user, initial, man
         ? classLevel
         : classOptions[0]?.value;
     if (want && want !== classLevel) changeClass(want);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ownClassNum, classOptionsKey]);
   /**
    * Exam badalne par subject chips bhi badalte hain (JEE → NEET me Mathematics
@@ -277,7 +276,6 @@ const SchoolLibrary: React.FC<SchoolLibraryProps> = ({ items, user, initial, man
       setSubject(subjectChips[0]);
       setChapter('');
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [subjectChips.join('|'), currentExam]);
   const [shelf, setShelf] = useState<LibraryShelf>('All');
   // Jo shelf zyada use hoti hai wo pehle (per account, Study page ke saath shared).
@@ -336,7 +334,6 @@ const SchoolLibrary: React.FC<SchoolLibraryProps> = ({ items, user, initial, man
     if (typeof manageAnchorRef.current?.scrollIntoView === 'function') {
       manageAnchorRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   // Private (paid/school) material ka link listing me nahi hota — kholne par
   // RLS-check hone wale table se aata hai.
@@ -364,7 +361,7 @@ const SchoolLibrary: React.FC<SchoolLibraryProps> = ({ items, user, initial, man
           >
             {managing ? 'Band karo' : 'Upload / manage material'}
           </Button>
-          <span className="text-[10px] text-slate-500">
+          <span className="text-xs text-slate-500">
             Yahan daala gaya material Study page me bhi dikhta hai.
           </span>
         </div>
@@ -379,7 +376,7 @@ const SchoolLibrary: React.FC<SchoolLibraryProps> = ({ items, user, initial, man
       {/* Class → Subject → Chapter: NCERT website jaisa simple flow */}
       <div className="p-4 rounded-xl border border-slate-700 bg-slate-900/60 text-white space-y-3">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="text-[11px] uppercase tracking-wide text-slate-400 w-16">Class</span>
+          <span className="text-xs uppercase tracking-wide text-slate-400 w-16">Class</span>
           {classOptions.map((c) => (
             <Button variant="ghost"
               key={c.value}
@@ -395,7 +392,7 @@ const SchoolLibrary: React.FC<SchoolLibraryProps> = ({ items, user, initial, man
           ))}
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <span className="text-[11px] uppercase tracking-wide text-slate-400 w-16">Subject</span>
+          <span className="text-xs uppercase tracking-wide text-slate-400 w-16">Subject</span>
           {subjectChips.map((s) => (
             <Button variant="ghost"
               key={s}
@@ -414,7 +411,7 @@ const SchoolLibrary: React.FC<SchoolLibraryProps> = ({ items, user, initial, man
           ))}
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <span className="text-[11px] uppercase tracking-wide text-slate-400 w-16">Chapter</span>
+          <span className="text-xs uppercase tracking-wide text-slate-400 w-16">Chapter</span>
           <div className="relative">
             <select
               value={chapter}
@@ -434,7 +431,7 @@ const SchoolLibrary: React.FC<SchoolLibraryProps> = ({ items, user, initial, man
             <Button variant="ghost"
               type="button"
               onClick={() => setChapter('')}
-              className="text-[11px] text-slate-400 hover:text-white flex items-center gap-1"
+              className="text-xs text-slate-400 hover:text-white flex items-center gap-1"
             >
               <X className="w-3 h-3" /> clear
             </Button>
@@ -468,7 +465,7 @@ const SchoolLibrary: React.FC<SchoolLibraryProps> = ({ items, user, initial, man
             }`} stateful>
             {SHELF_ICON[s]}
             {s}
-            <span className="text-[10px] opacity-70">{count}</span>
+            <span className="text-xs opacity-70">{count}</span>
           </Button>
         ))}
       </div>
@@ -500,20 +497,20 @@ const SchoolLibrary: React.FC<SchoolLibraryProps> = ({ items, user, initial, man
               <div className="flex items-start justify-between gap-2">
                 <h3 className="text-sm font-bold text-white leading-snug">{item.title}</h3>
                 <span
-                  className={`shrink-0 text-[10px] font-bold px-2 py-0.5 rounded-full border ${
+                  className={`shrink-0 text-xs font-bold px-2 py-0.5 rounded-full border ${
                     TYPE_CHIP[item.contentType] || 'bg-slate-700/40 text-slate-300 border-slate-600'
                   }`}
                 >
                   {item.contentType}
                 </span>
               </div>
-              <p className="text-[11px] text-slate-400 mt-1">
+              <p className="text-xs text-slate-400 mt-1">
                 {item.authorName}
                 {item.classLevel ? ` · ${item.classLevel}` : ''}
                 {item.chapter ? ` · Ch: ${item.chapter}` : ''}
               </p>
               {item.description && (
-                <p className="text-[11px] text-slate-400 mt-2 line-clamp-2">{item.description}</p>
+                <p className="text-xs text-slate-400 mt-2 line-clamp-2">{item.description}</p>
               )}
             </Button>
           ))}
@@ -548,14 +545,14 @@ const ItemSheet: React.FC<{
       <div className="flex items-start justify-between gap-3">
         <div>
           <span
-            className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${
+            className={`text-xs font-bold px-2 py-0.5 rounded-full border ${
               TYPE_CHIP[item.contentType] || 'bg-slate-700/40 text-slate-300 border-slate-600'
             }`}
           >
             {item.contentType}
           </span>
           <h2 className="text-lg font-black mt-2">{item.title}</h2>
-          <p className="text-[11px] text-slate-400 mt-1">
+          <p className="text-xs text-slate-400 mt-1">
             {item.authorName}
             {item.classLevel ? ` · ${item.classLevel}` : ''}
             {item.subject ? ` · ${item.subject}` : ''}
@@ -581,7 +578,7 @@ const ItemSheet: React.FC<{
           {item.topics.map((t) => (
             <span
               key={t}
-              className="text-[10px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700"
+              className="text-xs px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700"
             >
               {t}
             </span>
@@ -594,11 +591,11 @@ const ItemSheet: React.FC<{
           {item.sections.map((s) => (
             <div key={s.heading}>
               <h4 className="text-xs font-bold text-emerald-300">{s.heading}</h4>
-              {s.body && <p className="text-[11px] text-slate-300 mt-1">{s.body}</p>}
+              {s.body && <p className="text-xs text-slate-300 mt-1">{s.body}</p>}
               {!!s.points?.length && (
                 <ul className="mt-1 space-y-0.5 list-disc list-inside">
                   {s.points.map((p) => (
-                    <li key={p} className="text-[11px] text-slate-400">
+                    <li key={p} className="text-xs text-slate-400">
                       {p}
                     </li>
                   ))}
@@ -618,7 +615,7 @@ const ItemSheet: React.FC<{
           <ExternalLink className="w-3.5 h-3.5" /> Open material ↗
         </Button>
         {fileNote && (
-          <span role="status" className="text-[11px] text-amber-300">
+          <span role="status" className="text-xs text-amber-300">
             {fileNote}
           </span>
         )}
@@ -631,7 +628,7 @@ const ItemSheet: React.FC<{
         </Button>
       </div>
 
-      <p className="text-[10px] text-slate-500 mt-3 flex items-center gap-1">
+      <p className="text-xs text-slate-500 mt-3 flex items-center gap-1">
         <Upload className="w-3 h-3" />
         Library se hi manage hota hai — yahan ki cheez Study page me bhi dikhti hai.
       </p>

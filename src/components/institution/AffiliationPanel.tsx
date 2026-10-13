@@ -78,7 +78,16 @@ export function AffiliationPanel({ allowRequest = false }: { allowRequest?: bool
         <Button autoFocus variant="secondary" onClick={() => setSelected(null)}>Close ✕</Button>
         <h2 className="text-xl font-bold text-white">{admin ? selected.studentName : selected.institutionName}</h2>
         {admin ? <>
-          {selected.studentAvatar && <img src={selected.studentAvatar} alt="" className="w-14 h-14 rounded-full" />}
+          {selected.studentAvatar && (
+            <img
+              src={selected.studentAvatar}
+              alt={selected.studentName || 'Student avatar'}
+              width={56}
+              height={56}
+              loading="lazy"
+              className="w-14 h-14 rounded-full"
+            />
+          )}
           <Button variant="secondary" onClick={() => { void navigator.clipboard.writeText(selected.studentSchoolConnectId || '').then(() => setMessage('Student ID copied.'), () => setMessage('Could not copy. Select the ID manually.')); }}>{selected.studentSchoolConnectId} · Copy</Button>
           <div className="flex flex-wrap gap-2">{[selected.studentClass, selected.studentTargetExam, selected.studentAttemptStatus, selected.studentAttemptYear].filter(Boolean).map(v => <span key={v} className="text-xs bg-blue-950 text-blue-200 px-2 py-1 rounded-full">{v}</span>)}</div>
           <div className="text-sm text-slate-300 space-y-1">

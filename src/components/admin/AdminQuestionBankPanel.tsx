@@ -134,7 +134,7 @@ const QuestionPreview: React.FC<{
   if (!hasContent) return null;
   return (
     <div className="rounded-xl bg-slate-950 border border-dashed border-indigo-500/40 p-3 space-y-2">
-      <p className="text-[10px] font-bold uppercase tracking-wide text-indigo-300">👁 Preview — student ko aisa dikhega</p>
+      <p className="text-xs font-bold uppercase tracking-wide text-indigo-300">👁 Preview — student ko aisa dikhega</p>
       {questionText.trim() && (
         <div className="text-sm text-slate-100"><RichText text={questionText} /></div>
       )}
@@ -526,7 +526,7 @@ export const AdminQuestionBankPanel: React.FC = () => {
       <div className="flex items-start justify-between flex-wrap gap-2">
         <div className="min-w-[220px]">
           <h3 className="font-bold text-slate-100 text-sm">📚 Question Bank (PYQ + Practice)</h3>
-          <p className="text-[11px] text-slate-400 mt-0.5">
+          <p className="text-xs text-slate-400 mt-0.5">
             Bank: <b className="text-indigo-300">{loadError ? 'unknown (read failed)' : total}</b> · Aapke manual uploads: <b className="text-emerald-300">{myTotal}</b> · fresh deploy = 0
             <Button variant="ghost" onClick={() => setShowWhy((v) => !v)} className="ml-1.5 text-indigo-300 hover:text-indigo-200 underline underline-offset-2">
               {showWhy ? 'band karein' : 'ye kyun?'}
@@ -558,7 +558,7 @@ export const AdminQuestionBankPanel: React.FC = () => {
       {showWhy && (
         <div className="rounded-xl bg-slate-900/80 border border-slate-800 p-3 flex gap-2">
           <Info className="w-4 h-4 text-indigo-400 flex-shrink-0 mt-0.5" />
-          <div className="text-[11px] text-slate-400 leading-relaxed">
+          <div className="text-xs text-slate-400 leading-relaxed">
             <b className="text-slate-200">Zero fake data policy:</b> Naye deploy pe bank 0 se start hota hai. Demo seed kabhi Supabase me nahi jata.
             {total > 0 ? (
               <>
@@ -609,7 +609,7 @@ export const AdminQuestionBankPanel: React.FC = () => {
             <AlertCircle className="w-4 h-4 text-rose-300 flex-shrink-0 mt-0.5" />
             <div>
               <h4 className="font-bold text-rose-100 text-sm">Questions permanently delete karein</h4>
-              <p className="text-[11px] text-rose-300 mt-0.5">
+              <p className="text-xs text-rose-300 mt-0.5">
                 Ye hard delete hai — undo nahi hota, backup nahi banta. Upar filter bar mein jo filters active hain wahi apply honge;
                 filters hata denge to selected scope ka poora bank target ho jayega.
               </p>
@@ -617,7 +617,7 @@ export const AdminQuestionBankPanel: React.FC = () => {
           </div>
 
           <div className="rounded-xl bg-slate-950/60 border border-rose-500/20 p-2.5 space-y-1.5" data-testid="purge-target">
-            <p className="text-[11px] text-rose-100/90">
+            <p className="text-xs text-rose-100/90">
               {purgeFilterChips.length > 0 ? (
                 <>Target: <b>{purgeScope === 'mine' ? 'aapke manual uploads' : 'sabhi filtered questions'}</b> — in filters ke matches:</>
               ) : (
@@ -627,9 +627,9 @@ export const AdminQuestionBankPanel: React.FC = () => {
             {purgeFilterChips.length > 0 && (
               <div className="flex items-center gap-1.5 flex-wrap">
                 {purgeFilterChips.map((chip) => (
-                  <span key={chip} className="px-1.5 py-0.5 rounded bg-rose-500/15 border border-rose-500/30 text-[10px] text-rose-100">{chip}</span>
+                  <span key={chip} className="px-1.5 py-0.5 rounded bg-rose-500/15 border border-rose-500/30 text-xs text-rose-100">{chip}</span>
                 ))}
-                <Button variant="ghost" onClick={clearPurgeFilters} className="text-[10px] text-rose-200 underline underline-offset-2">
+                <Button variant="ghost" onClick={clearPurgeFilters} className="text-xs text-rose-200 underline underline-offset-2">
                   Filters hatao
                 </Button>
               </div>
@@ -657,7 +657,7 @@ export const AdminQuestionBankPanel: React.FC = () => {
                 {opt.label}
               </Chip>
             ))}
-            <span className="text-[11px] text-rose-300">
+            <span className="text-xs text-rose-300">
               {purgeAllLocked
                 ? 'Filter bar "My Uploads" pe hai — sirf aapke Single Add/Bulk Import questions delete ho sakte hain.'
                 : purgeScope === 'mine'
@@ -667,13 +667,13 @@ export const AdminQuestionBankPanel: React.FC = () => {
                   : 'Platform bank aur dusre admins ke matching questions bhi delete ho jayenge.'}
             </span>
           </div>
-          <p className="text-[11px] text-rose-300">
+          <p className="text-xs text-rose-300">
             {purgeMatched === 0
               ? 'Is target me abhi koi question nahi hai — delete karne ke liye kuch nahi.'
               : <>Is target me <b className="text-rose-100">{purgeMatched}</b> questions hain — sabhi permanently delete honge.</>}
           </p>
           <div className="flex items-center gap-2 flex-wrap">
-            <label className="text-[11px] text-rose-300">
+            <label className="text-xs text-rose-300">
               Confirm karne ke liye <b className="text-rose-100">{purgePhrase}</b> type karein:
             </label>
             <input
@@ -707,11 +707,11 @@ export const AdminQuestionBankPanel: React.FC = () => {
       {showAdd && (
         <div className="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2.5">
           <textarea value={draft.questionText} onChange={(e) => setDraft((d) => ({ ...d, questionText: e.target.value }))} rows={2} placeholder="Question ka text…" className={inputCls} />
-          <p className="text-[11px] text-slate-500">Repo image: <code className="text-slate-300">![diagram](/question-assets/folder/file.png)</code> — image file ko <code>public/question-assets/</code> mein commit/push karein. Yahi syntax option aur solution mein bhi use hota hai.</p>
+          <p className="text-xs text-slate-500">Repo image: <code className="text-slate-300">![diagram](/question-assets/folder/file.png)</code> — image file ko <code>public/question-assets/</code> mein commit/push karein. Yahi syntax option aur solution mein bhi use hota hai.</p>
           {/* Question type: single answer (default) or WBJEE Category III
               (one or more correct). Switching modes carries the key across so
               picking a type never silently drops the answer you just chose. */}
-          <label className="text-[11px] text-slate-400 flex items-center gap-2 flex-wrap">
+          <label className="text-xs text-slate-400 flex items-center gap-2 flex-wrap">
             Question type:
             <select
               aria-label="Question type"
@@ -796,13 +796,13 @@ export const AdminQuestionBankPanel: React.FC = () => {
             <h4 className="font-bold text-slate-100 text-sm inline-flex items-center gap-1.5">
               <Upload className="w-4 h-4 text-indigo-400" /> Bulk Import — CSV ya JSON paste karein
             </h4>
-            <Button variant="ghost" onClick={() => { setRawPaste(NEET_QUESTION_CSV_HEADER); setParsed(null); }} className="text-[11px] text-indigo-300 hover:text-indigo-200 underline">
+            <Button variant="ghost" onClick={() => { setRawPaste(NEET_QUESTION_CSV_HEADER); setParsed(null); }} className="text-xs text-indigo-300 hover:text-indigo-200 underline">
               Blank NEET CSV header dikhein
             </Button>
           </div>
-          <p className="text-[11px] text-slate-400">
+          <p className="text-xs text-slate-400">
             Excel me banao → rows copy → yahan paste → Parse. Header row zaroori:
-            <code className="ml-1 text-[10px] text-slate-300">questionText, optionA..D, correctOption(A-D), examType, subject, chapter, topic, year, shiftOrSet, difficulty, explanation</code>
+            <code className="ml-1 text-xs text-slate-300">questionText, optionA..D, correctOption(A-D), examType, subject, chapter, topic, year, shiftOrSet, difficulty, explanation</code>
           </p>
           <textarea value={rawPaste} onChange={(e) => { setRawPaste(e.target.value); setParsed(null); }} rows={6} placeholder="Ya JSON array paste karein: [{ questionText, options:[…], correctOptionIndex, examType, subject, chapter, year, shiftOrSet, … }]" className={`${inputCls} font-mono text-xs`} />
           <div className="flex gap-2">
@@ -885,7 +885,7 @@ export const AdminQuestionBankPanel: React.FC = () => {
               <div className="flex items-start justify-between gap-2 flex-wrap">
                 <div className="flex-1 min-w-[220px]">
                   <div className="text-sm text-slate-100 line-clamp-2 max-h-20 overflow-hidden"><RichText text={q.questionText} /></div>
-                  <div className="text-[11px] text-slate-500 mt-1 flex flex-wrap gap-x-2">
+                  <div className="text-xs text-slate-500 mt-1 flex flex-wrap gap-x-2">
                     <span className="px-1.5 py-0.5 rounded bg-indigo-500/15 text-indigo-300">{q.examType}</span>
                     <span>{q.subject}</span><span>· {q.chapter}</span>
                     {q.topic ? <span>· {q.topic}</span> : null}
@@ -894,7 +894,7 @@ export const AdminQuestionBankPanel: React.FC = () => {
                     {q.difficulty ? <span>· {q.difficulty}</span> : null}
                     {q.questionType === 'multi_correct' && normalizeIndices(q.correctOptionIndices).length ? (
                       <>
-                        <span className="px-1.5 py-0.5 rounded bg-purple-500/15 text-purple-300 text-[10px]">MULTI</span>
+                        <span className="px-1.5 py-0.5 rounded bg-purple-500/15 text-purple-300 text-xs">MULTI</span>
                         <div className="text-emerald-300">✓ {optionLetters(q.correctOptionIndices)}: {normalizeIndices(q.correctOptionIndices).map((i) => q.options[i]).filter(Boolean).map((o, i2) => <RichText key={i2} text={String(o)} />).reduce<React.ReactNode[]>((acc, node, idx) => idx === 0 ? [node] : [...acc, ' / ', node], [])}</div>
                       </>
                     ) : q.correctOptionIndex >= 0 && q.correctOptionIndex < q.options.length
@@ -902,17 +902,17 @@ export const AdminQuestionBankPanel: React.FC = () => {
                       : <span className="text-rose-300">⚠ Correct key missing</span>}
                     <span>{q.explanation?.trim() ? 'Detailed solution added' : '⚠ Solution missing'}</span>
                     {q.authorId === currentUser.id
-                      ? <span className="px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 text-[10px]">MY UPLOAD</span>
+                      ? <span className="px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 text-xs">MY UPLOAD</span>
                       : q.authorId
-                        ? <span className="px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300 text-[10px]" title="Dusre admin ka upload — edit/withdraw karne se pehle confirm karna hoga">DUSRE ADMIN KA</span>
-                        : <span className="px-1.5 py-0.5 rounded bg-indigo-500/15 text-indigo-300 text-[10px]" title="Question Banks installer se aaya official platform content">PLATFORM BANK</span>}
+                        ? <span className="px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300 text-xs" title="Dusre admin ka upload — edit/withdraw karne se pehle confirm karna hoga">DUSRE ADMIN KA</span>
+                        : <span className="px-1.5 py-0.5 rounded bg-indigo-500/15 text-indigo-300 text-xs" title="Question Banks installer se aaya official platform content">PLATFORM BANK</span>}
                   </div>
                 </div>
                 <div className="flex gap-1.5">
                   {editId === q.id ? (
                     <>
-                      <Button variant="ghost" onClick={() => saveEdit(q)} disabled={savingEdit} className="px-2.5 py-1 rounded-lg bg-emerald-600 disabled:opacity-50 text-white text-[11px] font-bold">{savingEdit ? 'Save…' : 'Save'}</Button>
-                      <Button variant="ghost" onClick={() => setEditId('')} className="px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 text-[11px]">Cancel</Button>
+                      <Button variant="ghost" onClick={() => saveEdit(q)} disabled={savingEdit} className="px-2.5 py-1 rounded-lg bg-emerald-600 disabled:opacity-50 text-white text-xs font-bold">{savingEdit ? 'Save…' : 'Save'}</Button>
+                      <Button variant="ghost" onClick={() => setEditId('')} className="px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 text-xs">Cancel</Button>
                     </>
                   ) : (
                     <>
@@ -921,7 +921,8 @@ export const AdminQuestionBankPanel: React.FC = () => {
                       </Button>
                       <Button variant="ghost"
                         onClick={() => withdraw(q)}
-                        title={confirmWithdrawId === q.id ? 'Pakka? Dobara dabayein' : 'Withdraw'}
+                        aria-label={confirmWithdrawId === q.id ? 'Confirm withdraw question' : 'Withdraw question'}
+                        title={confirmWithdrawId === q.id ? 'Are you sure? Click again to confirm' : 'Withdraw'}
                         className={`p-1.5 rounded-lg border ${confirmWithdrawId === q.id ? 'bg-rose-500/20 border-rose-400 text-rose-100' : 'bg-slate-800 border-slate-700 text-rose-300 hover:bg-rose-500/10'}`} stateful>
                         <Trash2 className="w-3.5 h-3.5" />
                       </Button>
@@ -932,12 +933,12 @@ export const AdminQuestionBankPanel: React.FC = () => {
               {editId === q.id && (
                 <div className="mt-2.5 space-y-2">
                   {q.authorId && q.authorId !== currentUser.id && (
-                    <p className="text-[11px] text-amber-300 bg-amber-500/10 border border-amber-500/30 rounded-lg px-2.5 py-1.5">
+                    <p className="text-xs text-amber-300 bg-amber-500/10 border border-amber-500/30 rounded-lg px-2.5 py-1.5">
                       ⚠ Ye question kisi aur admin ka hai. Save karne pe unka original badal jayega.
                     </p>
                   )}
                   <textarea value={editDraft.questionText} onChange={(e) => setEditDraft((d) => ({ ...d, questionText: e.target.value }))} rows={2} placeholder="Question text" className={inputCls} />
-                  <label className="text-[11px] text-slate-400 flex items-center gap-2 flex-wrap">
+                  <label className="text-xs text-slate-400 flex items-center gap-2 flex-wrap">
                     Question type:
                     <select
                       aria-label="Edit question type"

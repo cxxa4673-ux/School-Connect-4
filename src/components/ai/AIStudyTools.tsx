@@ -277,7 +277,7 @@ function FlashcardsView({
                   className={`absolute inset-0 ${cardCls} p-4 flex flex-col justify-between hover:border-blue-500/60`}
                 >
                   <p className="text-sm font-semibold text-slate-100">{renderRichText(card.front)}</p>
-                  <p className="text-[11px] text-slate-500">Tap to reveal answer ↻</p>
+                  <p className="text-xs text-slate-500">Tap to reveal answer ↻</p>
                 </div>
                 {/* Back */}
                 <div
@@ -291,7 +291,7 @@ function FlashcardsView({
                 </div>
               </Button>
             </div>
-            <span className="mt-2 inline-block rounded-full bg-slate-900/70 border border-slate-700 px-2 py-0.5 text-[10px] font-semibold text-slate-400">
+            <span className="mt-2 inline-block rounded-full bg-slate-900/70 border border-slate-700 px-2 py-0.5 text-xs font-semibold text-slate-400">
               {card.difficulty || 'Frequently Asked'}
             </span>
           </StaggerItem>
@@ -318,7 +318,7 @@ function FlashcardsView({
                 <Button variant="ghost"
                   type="button"
                   onClick={onOpenDeck}
-                  className="rounded-full border border-emerald-500/40 bg-emerald-600/20 px-2.5 py-0.5 text-[11px] font-bold text-emerald-100 hover:bg-emerald-600/30"
+                  className="rounded-full border border-emerald-500/40 bg-emerald-600/20 px-2.5 py-0.5 text-xs font-bold text-emerald-100 hover:bg-emerald-600/30"
                 >
                   Open in Revision Hub
                 </Button>
@@ -352,7 +352,7 @@ function ResultSkeleton({ elapsedSeconds = 0 }: { elapsedSeconds?: number }) {
         again and cancelling the very answer that was about to arrive. A counted
         timer plus an honest expectation keeps them waiting.
       */}
-      <p className="text-[11px] text-slate-400">
+      <p className="text-xs text-slate-400">
         {elapsedSeconds < 6
           ? 'Sawal padh raha hai…'
           : elapsedSeconds < 20
@@ -786,15 +786,6 @@ export const AIStudyTools: React.FC = () => {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4 }}
       >
-        {/* slow drifting glow */}
-        {!reduceMotion && (
-          <motion.div
-            aria-hidden
-            className="pointer-events-none absolute -right-10 -top-16 h-48 w-48 rounded-full bg-blue-500/20 blur-3xl"
-            animate={{ opacity: [0.35, 0.7, 0.35], scale: [1, 1.12, 1] }}
-            transition={{ repeat: Infinity, duration: 6, ease: 'easeInOut' }}
-          />
-        )}
         <h2 className="relative text-xl font-extrabold text-white flex items-center gap-2">
           <motion.span
             animate={reduceMotion ? undefined : { rotate: [0, 12, -8, 0] }}
@@ -811,7 +802,7 @@ export const AIStudyTools: React.FC = () => {
             : 'Topic likho — subject Auto rahega, ya khud subject aur level chuno — Explain, Quiz, Notes, Flashcards jaise tools se turant study material ban jayega.'}
         </p>
         {currentUser && (
-          <div className="relative mt-3 flex flex-wrap gap-1.5 text-[11px]">
+          <div className="relative mt-3 flex flex-wrap gap-1.5 text-xs">
             {currentUser.standardClass && (
               <span className="rounded-full bg-slate-900/70 border border-slate-700 px-2.5 py-1 text-slate-300">
                 {currentUser.standardClass}
@@ -877,7 +868,7 @@ export const AIStudyTools: React.FC = () => {
                   <Icon className={`w-4 h-4 ${active ? 'text-blue-300' : 'text-slate-400'}`} />
                 </motion.span>
                 <p className={`text-sm font-bold ${active ? 'text-white' : 'text-slate-200'}`}>{t.label}</p>
-                <p className="text-[11px] text-slate-400 mt-0.5 leading-snug">{t.hint}</p>
+                <p className="text-xs text-slate-400 mt-0.5 leading-snug">{t.hint}</p>
               </Button>
             </StaggerItem>
           );
@@ -923,6 +914,7 @@ export const AIStudyTools: React.FC = () => {
                   </Button>
                   <Button variant="ghost"
                     type="button"
+                    aria-label="Cancel adding subject"
                     onClick={() => {
                       setAddingSubject(false);
                       setSubjectDraft('');
@@ -956,7 +948,7 @@ export const AIStudyTools: React.FC = () => {
                 </motion.select>
               )}
             </AnimatePresence>
-            <p className="mt-1.5 text-[11px] text-slate-500">
+            <p className="mt-1.5 text-xs text-slate-500">
               Auto mein AI har question se subject pehchanega. Aap chahein to khud bhi chun sakte hain.
             </p>
           </div>
@@ -992,6 +984,7 @@ export const AIStudyTools: React.FC = () => {
                   </Button>
                   <Button variant="ghost"
                     type="button"
+                    aria-label="Cancel adding level"
                     onClick={() => {
                       setAddingLevel(false);
                       setLevelDraft('');
@@ -1050,7 +1043,7 @@ export const AIStudyTools: React.FC = () => {
         {aiStatus && !aiStatus.configured && (
           <p
             role="status"
-            className="rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-[11px] leading-relaxed text-amber-200"
+            className="rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs leading-relaxed text-amber-200"
           >
             {isDevPanelEnabled() ? (
               <>
@@ -1088,7 +1081,7 @@ export const AIStudyTools: React.FC = () => {
           />
           {/* Quick starts — built from the student's own subject, not a fixed list */}
           <div className="mt-2 flex flex-wrap items-center gap-1.5">
-            <span className="text-[11px] text-slate-500">Try:</span>
+            <span className="text-xs text-slate-500">Try:</span>
             {examples.map((example) => (
               <Button
                 variant="ghost"
@@ -1159,7 +1152,7 @@ export const AIStudyTools: React.FC = () => {
               </>
             )}
           </Button>
-          <span id="ai-study-generate-help" className="text-[11px] text-slate-500">
+          <span id="ai-study-generate-help" className="text-xs text-slate-500">
             {!topic.trim() && !busy
               ? 'Pehle topic ya question likhein — tab Generate active hoga.'
               : 'Ctrl/Cmd + Enter se bhi chal sakta hai'}
@@ -1199,16 +1192,16 @@ export const AIStudyTools: React.FC = () => {
               <div className="flex items-center gap-2">
                 <span className="text-sm font-bold text-white">{studyToolMeta(result.task).label}</span>
                 {result.subject && (
-                  <span className="rounded-full bg-slate-900/70 border border-slate-700 px-2 py-0.5 text-[11px] text-slate-300">
+                  <span className="rounded-full bg-slate-900/70 border border-slate-700 px-2 py-0.5 text-xs text-slate-300">
                     {result.subject}
                   </span>
                 )}
                 {result.level && (
-                  <span className="rounded-full bg-slate-900/70 border border-slate-700 px-2 py-0.5 text-[11px] text-slate-300">
+                  <span className="rounded-full bg-slate-900/70 border border-slate-700 px-2 py-0.5 text-xs text-slate-300">
                     {result.level}
                   </span>
                 )}
-                <span className="text-[10px] text-slate-500">{result.provider} · {result.model}</span>
+                <span className="text-xs text-slate-500">{result.provider} · {result.model}</span>
               </div>
               <div className="flex flex-wrap gap-1.5">
                 <Button variant="ghost" type="button" onClick={copyResult}>
@@ -1254,7 +1247,7 @@ export const AIStudyTools: React.FC = () => {
                 that stops mid-topic looks finished, and the student revises from
                 half a chapter without knowing. */}
             {result.truncated && (
-              <p className="mb-3 rounded-lg border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-[11px] text-amber-200">
+              <p className="mb-3 rounded-lg border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-xs text-amber-200">
                 Ye answer output limit par ruk gaya — aakhir me kuch chhoot sakta hai. Bade topic ko chhote parts me
                 poocho (ya dobara Generate karo) taaki poora answer aaye.
               </p>
@@ -1332,7 +1325,7 @@ export const AIStudyTools: React.FC = () => {
                   // the shared Button lays multiple lines out in a row.
                   className="flex-col items-stretch text-left rounded-xl border border-slate-700 bg-slate-900/50 hover:border-blue-500 px-3 py-2 max-w-[230px]"
                 >
-                  <p className="text-[11px] font-semibold text-slate-400">{studyToolMeta(entry.task).label}</p>
+                  <p className="text-xs font-semibold text-slate-400">{studyToolMeta(entry.task).label}</p>
                   <p className="text-xs text-slate-200 truncate">{entry.topic}</p>
                 </Button>
               ))}
@@ -1371,7 +1364,7 @@ export const AIStudyTools: React.FC = () => {
           dev copy behind isDevPanelEnabled() — this one was simply missed. It
           was also factually wrong whenever a different provider (NVIDIA/Gemini)
           actually answered. */}
-      <p className="text-[11px] text-slate-500 text-center flex items-center justify-center gap-1.5">
+      <p className="text-xs text-slate-500 text-center flex items-center justify-center gap-1.5">
         <Plus className="w-3 h-3" />
         {isDevPanelEnabled()
           ? 'Powered by free.ai (qwen7b) — key server par surakshit hai, browser me kabhi nahi jati.'

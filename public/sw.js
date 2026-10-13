@@ -30,7 +30,7 @@
 
 /* eslint-disable no-restricted-globals */
 
-const CACHE_VERSION = 'sc-v4'; // bump: shell now includes manifest+icons (N-2)
+const CACHE_VERSION = 'sc-v5'; // bump: remove 1.4 MB login-illustration.png from shell precache; use sized icon/badge
 const CACHE_NAMES = {
   APP_SHELL: `${CACHE_VERSION}-shell`,
   ASSETS: `${CACHE_VERSION}-assets`,
@@ -44,10 +44,10 @@ const CACHE_NAMES = {
 const APP_SHELL_FILES = [
   '/',
   '/index.html',
-  '/login-illustration.png',
   '/manifest.webmanifest',
   '/icons/icon-192.png',
   '/icons/icon-512.png',
+  '/icons/badge-96.png',
 ];
 
 // ============================================================================
@@ -205,8 +205,8 @@ self.addEventListener('push', (event) => {
     self.registration.showNotification(data.title, {
       body: data.body,
       tag: data.tag,
-      icon: '/login-illustration.png',
-      badge: '/login-illustration.png',
+      icon: '/icons/icon-192.png',
+      badge: '/icons/badge-96.png',
       data: { url: data.url || '/' },
     })
   );

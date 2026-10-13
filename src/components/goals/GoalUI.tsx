@@ -89,7 +89,7 @@ export const Pill: React.FC<{
       ? 'bg-slate-800 border-slate-700 text-slate-300'
       : `${TONE[tone].soft} ${TONE[tone].border} ${TONE[tone].text}`;
   return (
-    <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full border ${cls} ${className}`}>
+    <span className={`text-xs font-semibold px-2 py-0.5 rounded-full border ${cls} ${className}`}>
       {children}
     </span>
   );
@@ -124,7 +124,6 @@ export const ProgressBar: React.FC<{
         aria-valuemax={100}
         aria-label={label}
       >
-        {/* ✨ Animation: bar apni nayi position par spring se sarakta hai */}
         <motion.div
           className={`h-full rounded-full ${TONE[tone].bar}`}
           initial={false}
@@ -133,7 +132,7 @@ export const ProgressBar: React.FC<{
         />
       </div>
       {safeMax === 0 && (
-        <p className="text-[11px] text-slate-500">Target set karo — progress yahin dikhegi.</p>
+        <p className="text-xs text-slate-500">Target set karo — progress yahin dikhegi.</p>
       )}
     </div>
   );
@@ -246,7 +245,7 @@ export const GoalRow: React.FC<{
           max={progress.max}
           tone={tone}
           right={
-            <span className={`font-mono text-[11px] font-bold ${TONE[tone].text}`}>
+            <span className={`font-mono text-xs font-bold ${TONE[tone].text}`}>
               {progress.value}
               {progress.max > 0 ? ` / ${progress.max}` : ''}
             </span>

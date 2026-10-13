@@ -160,7 +160,7 @@ export const FormulaBrowser: React.FC<FormulaBrowserProps> = ({
               key={cls}
               type="button"
               onClick={() => setClassFilter(cls)}
-              className={`px-2.5 py-1 rounded-md text-[11px] font-bold transition ${
+              className={`px-2.5 py-1 rounded-md text-xs font-bold transition ${
                 classFilter === cls ? 'bg-cyan-600 text-white shadow-sm' : 'text-slate-400 hover:text-slate-200'
               }`}
               stateful
@@ -178,7 +178,7 @@ export const FormulaBrowser: React.FC<FormulaBrowserProps> = ({
               key={s}
               type="button"
               onClick={() => setSubjectFilter(s)}
-              className={`px-2.5 py-1 rounded-md text-[11px] font-bold transition ${
+              className={`px-2.5 py-1 rounded-md text-xs font-bold transition ${
                 subjectFilter === s ? 'bg-cyan-600 text-white shadow-sm' : 'text-slate-400 hover:text-slate-200'
               }`}
               stateful
@@ -203,7 +203,7 @@ export const FormulaBrowser: React.FC<FormulaBrowserProps> = ({
 
       {hits.length > 0 && (
         <div className="p-4 rounded-2xl bg-slate-900 border border-cyan-500/30 space-y-2">
-          <div className="text-[11px] font-bold text-cyan-300 uppercase tracking-wide">{hits.length} matching formulas</div>
+          <div className="text-xs font-bold text-cyan-300 uppercase tracking-wide">{hits.length} matching formulas</div>
           <ul className="space-y-1.5">
             {hits.map(({ k, index }) => {
               const f = k.formulas[index];
@@ -211,9 +211,9 @@ export const FormulaBrowser: React.FC<FormulaBrowserProps> = ({
                 <li key={`${k.id}-${index}`} className="p-2.5 rounded-lg bg-slate-950 border border-slate-800 text-xs flex flex-wrap items-start justify-between gap-2">
                   <div className="min-w-0">
                     <div className="text-slate-200"><span className="font-semibold">{f.name}:</span> <span className="font-mono text-cyan-200">{f.expr}</span></div>
-                    <div className="text-[11px] text-slate-400 mt-0.5">{f.note}</div>
+                    <div className="text-xs text-slate-400 mt-0.5">{f.note}</div>
                   </div>
-                  <Button variant="ghost" type="button" onClick={() => { setSelectedId(k.id); setQuery(''); }} className={`text-[11px] font-semibold ${SUBJECT_TONE[k.subject]} hover:underline whitespace-nowrap`} stateful>
+                  <Button variant="ghost" type="button" onClick={() => { setSelectedId(k.id); setQuery(''); }} className={`text-xs font-semibold ${SUBJECT_TONE[k.subject]} hover:underline whitespace-nowrap`} stateful>
                     {k.chapter} <ChevronRight className="w-3 h-3 inline" />
                   </Button>
                 </li>
@@ -239,7 +239,7 @@ export const FormulaBrowser: React.FC<FormulaBrowserProps> = ({
           <aside className="p-3 rounded-2xl bg-slate-900 border border-slate-800 max-h-[70vh] overflow-y-auto custom-scrollbar space-y-3">
             {grouped.map(([subj, list]) => (
               <div key={subj}>
-                <div className={`text-[10px] font-extrabold uppercase tracking-wider px-2 mb-1 ${SUBJECT_TONE[subj]}`}>{subj}</div>
+                <div className={`text-xs font-extrabold uppercase tracking-wider px-2 mb-1 ${SUBJECT_TONE[subj]}`}>{subj}</div>
                 <ul className="space-y-0.5">
                   {list.map((k) => (
                     <li key={k.id}>
@@ -250,7 +250,7 @@ export const FormulaBrowser: React.FC<FormulaBrowserProps> = ({
                           selectedId === k.id ? 'bg-cyan-600/20 text-cyan-100 border border-cyan-500/40' : 'text-slate-300 hover:bg-slate-800 border border-transparent'
                         }`} stateful>
                         <span className="truncate">{k.chapter}</span>
-                        <span className="text-[10px] font-mono text-slate-500 shrink-0">{k.formulas.length}</span>
+                        <span className="text-xs font-mono text-slate-500 shrink-0">{k.formulas.length}</span>
                       </Button>
                     </li>
                   ))}
@@ -263,7 +263,7 @@ export const FormulaBrowser: React.FC<FormulaBrowserProps> = ({
             <section className="p-5 rounded-2xl bg-slate-900 border border-slate-800 space-y-4" data-testid="formula-sheet">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
-                  <div className={`text-[11px] font-bold ${SUBJECT_TONE[selected.subject]}`}>
+                  <div className={`text-xs font-bold ${SUBJECT_TONE[selected.subject]}`}>
                     {selected.subject} · {selected.classLevel}{selected.weightage ? ` · ${selected.weightage}` : ''}
                   </div>
                   <h3 className="text-base font-black text-white">{selected.chapter} — formula sheet</h3>
@@ -273,14 +273,14 @@ export const FormulaBrowser: React.FC<FormulaBrowserProps> = ({
                   <Button variant="ghost"
                     type="button"
                     onClick={() => addFormulaCards(selected)}
-                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white text-[11px] font-bold"
+                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-bold"
                   >
                     <Brain className="w-3 h-3" /> Add as flashcards
                   </Button>
                   <Button variant="ghost"
                     type="button"
                     onClick={() => onOpenDeck(selected.id)}
-                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-[11px] font-bold"
+                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-bold"
                   >
                     <Brain className="w-3 h-3 text-cyan-300" /> Chapter deck
                   </Button>
@@ -296,20 +296,20 @@ export const FormulaBrowser: React.FC<FormulaBrowserProps> = ({
                         <div className="text-xs text-slate-200 font-semibold flex items-center gap-2 flex-wrap">
                           <span>{i + 1}. {f.name}</span>
                           {f.examTag && (
-                            <span className="text-[9px] font-bold px-1.5 py-0.5 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 font-mono">
+                            <span className="text-xs font-bold px-1.5 py-0.5 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 font-mono">
                               {f.examTag}
                             </span>
                           )}
                           {f.syllabusStatus === 'reduced' && (
-                            <span className="text-[9px] font-bold px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40 font-mono">
+                            <span className="text-xs font-bold px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40 font-mono">
                               ⚠️ Reduced
                             </span>
                           )}
                         </div>
-                        {inDeck && <span className="text-[10px] text-emerald-300">in your deck</span>}
+                        {inDeck && <span className="text-xs text-emerald-300">in your deck</span>}
                       </div>
                       <div className="mt-1 font-mono text-sm text-cyan-200 break-words">{f.expr}</div>
-                      {f.note && <div className="mt-1 text-[11px] text-slate-400 leading-relaxed">{f.note}</div>}
+                      {f.note && <div className="mt-1 text-xs text-slate-400 leading-relaxed">{f.note}</div>}
                     </li>
                   );
                 })}
@@ -317,8 +317,8 @@ export const FormulaBrowser: React.FC<FormulaBrowserProps> = ({
 
               {selected.mistakes.length > 0 && (
                 <div className="p-3 rounded-xl bg-amber-950/30 border border-amber-500/30">
-                  <div className="text-[11px] font-bold text-amber-300 flex items-center gap-1 mb-1"><TriangleAlert className="w-3.5 h-3.5" /> Common traps</div>
-                  <ul className="space-y-1 text-[11px] text-slate-300">
+                  <div className="text-xs font-bold text-amber-300 flex items-center gap-1 mb-1"><TriangleAlert className="w-3.5 h-3.5" /> Common traps</div>
+                  <ul className="space-y-1 text-xs text-slate-300">
                     {selected.mistakes.slice(0, 4).map((m, i) => (
                       <li key={i} className="flex gap-1.5"><span className="text-amber-400">•</span><span>{m}</span></li>
                     ))}
@@ -326,7 +326,7 @@ export const FormulaBrowser: React.FC<FormulaBrowserProps> = ({
                 </div>
               )}
 
-              <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-800 text-[11px]">
+              <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-800 text-xs">
                 <span className="text-slate-500">Go deeper:</span>
                 <Button variant="ghost" type="button" onClick={() => { requestStudyOpen({ knowledgeId: selected.id, kind: 'guide' }); setCurrentView('study'); }} className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-semibold">
                   <BookOpen className="w-3.5 h-3.5 text-emerald-300" /> Study guide

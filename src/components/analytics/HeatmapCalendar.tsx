@@ -58,7 +58,7 @@ export const HeatmapCalendar: React.FC<HeatmapCalendarProps> = ({ minutesByDay, 
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-3 text-[11px] text-slate-400">
+        <div className="flex items-center gap-3 text-xs text-slate-400">
           <span>
             <strong className="text-white text-sm font-bold">{formatMinutes(totals.total)}</strong> studied in {weeks * 7} days
           </span>
@@ -76,7 +76,7 @@ export const HeatmapCalendar: React.FC<HeatmapCalendarProps> = ({ minutesByDay, 
             </>
           )}
         </div>
-        <div className="flex items-center gap-1 text-[10px] text-slate-500">
+        <div className="flex items-center gap-1 text-xs text-slate-500">
           <span>Less</span>
           {LEVEL_BG.map((bg, i) => (
             <span key={i} className={`w-2.5 h-2.5 rounded-xs ${bg}`} />
@@ -91,7 +91,7 @@ export const HeatmapCalendar: React.FC<HeatmapCalendarProps> = ({ minutesByDay, 
             {Array.from({ length: columns.length }).map((_, i) => {
               const mark = monthMarks.find((m) => m.index === i);
               return (
-                <div key={i} className="w-[13px] shrink-0 text-[9px] text-slate-500 leading-none">
+                <div key={i} className="w-[13px] shrink-0 text-xs text-slate-500 leading-none">
                   {mark ? mark.label : ''}
                 </div>
               );
@@ -101,7 +101,7 @@ export const HeatmapCalendar: React.FC<HeatmapCalendarProps> = ({ minutesByDay, 
           <div className="flex gap-1">
             <div className="flex flex-col gap-[3px] pr-1 pt-[3px]">
               {WEEKDAY_HEADINGS.map((label, i) => (
-                <span key={i} className="h-[13px] text-[8px] leading-[13px] text-slate-500 w-6 text-right">
+                <span key={i} className="h-[13px] text-xs leading-[13px] text-slate-500 w-6 text-right">
                   {label}
                 </span>
               ))}
@@ -145,7 +145,7 @@ export const HeatmapCalendar: React.FC<HeatmapCalendarProps> = ({ minutesByDay, 
         </div>
 
         {hover && (
-          <div className="absolute top-0 right-0 rounded-lg bg-slate-800 border border-slate-700 px-2.5 py-1 text-[10px] text-slate-200 shadow-xl pointer-events-none">
+          <div className="absolute top-0 right-0 rounded-lg bg-slate-800 border border-slate-700 px-2.5 py-1 text-xs text-slate-200 shadow-xl pointer-events-none">
             <strong>{hover.minutes > 0 ? formatMinutes(hover.minutes) : 'No study logged'}</strong>{' '}
             <span className="text-slate-400">
               · {new Date(`${hover.day}T12:00:00`).toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' })}

@@ -15,6 +15,15 @@
  *   POST /api/institution-link/invite-respond student accepts/declines it
  */
 
+export interface InstitutionLinkProfileSnapshot {
+  institution_id?: string | null;
+  institution_name?: string | null;
+  enrolled_batches?: string[];
+  sent_institution_request?: import('../types').InstitutionLinkRequest | null;
+  incoming_institution_invites?: import('../types').InstitutionLinkRequest[];
+  [key: string]: unknown;
+}
+
 export interface InstitutionLinkResult {
   ok: boolean;
   message: string;
@@ -22,8 +31,8 @@ export interface InstitutionLinkResult {
   /** Request path returns the verified institution's display name. */
   institutionName?: string;
   request?: import('../types').InstitutionLinkRequest;
-  profile?: any;
-  institution?: any;
+  profile?: InstitutionLinkProfileSnapshot;
+  institution?: Record<string, unknown>;
 }
 
 import { authorizedFetch, authFailureMessage, explainAuthFailure } from './serverAuth';
@@ -47,7 +56,7 @@ export async function institutionLinkPost(
   } catch {
     return { ok: false, code: 'NETWORK_ERROR', message: 'Could not reach the server. Check your connection and retry.' };
   }
-  let data: { ok?: boolean; message?: string; code?: string; error?: string; institutionName?: string; request?: import('../types').InstitutionLinkRequest; profile?: any; institution?: any } = {};
+  let data: { ok?: boolean; message?: string; code?: string; error?: string; institutionName?: string; request?: import('../types').InstitutionLinkRequest; profile?: InstitutionLinkProfileSnapshot; institution?: Record<string, unknown> } = {};
   try {
     data = (await res.json()) as typeof data;
   } catch {

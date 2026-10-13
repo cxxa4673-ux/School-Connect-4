@@ -165,7 +165,7 @@ export const ReadinessDetails: React.FC<{ days: number; className?: string }> = 
       </AnalyticsCard>
       </div>
       {/* Honesty footnote — dono jagah (page par bhi, akela use par bhi) same. */}
-      <p className="text-[11px] text-slate-400">
+      <p className="text-xs text-slate-400">
         Coverage refers only to your available question bank. Test time includes time on unanswered
         questions. Small samples are not proof of mastery.
       </p>
@@ -188,7 +188,7 @@ export function ReadinessOverview() {
       <PrepSyncNotice />
       <ReadinessTiles days={days} onDaysChange={setDays} showPeriod />
       <ReadinessDetails days={days} />
-      <p className="text-[11px] text-slate-500">{currentExam} · readiness sirf isi exam ke attempts/events se.</p>
+      <p className="text-xs text-slate-500">{currentExam} · readiness sirf isi exam ke attempts/events se.</p>
     </div>
   );
 }

@@ -53,7 +53,7 @@ describe('store_content RLS — link sirf haq wale ko', () => {
   });
 
   it('dono SQL copies same hain', () => {
-    const other = read('public/dashboard_setup.sql');
+    const other = read('supabase/setup/dashboard_setup.sql');
     const a = other.slice(
       other.indexOf('CREATE TABLE IF NOT EXISTS store_content'),
       other.indexOf('-- Payouts: seller apna record dekh sakta hai'),

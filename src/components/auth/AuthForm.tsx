@@ -41,6 +41,8 @@ import {
   ExternalLink,
 } from 'lucide-react';
 import { displayError, NOTICE_OK } from '../../lib/userFacingError';
+import { extractErrorMessage } from './sharedAuthHelpers';
+import { MESSAGES } from '../../lib/messages';
 
 /**
  * Single shared Login / Sign-up / Password Recovery / OTP Login / Email Verification form.
@@ -256,7 +258,7 @@ export const AuthForm: React.FC<{
       cancelled = true;
       clearInterval(id);
     };
-  }, [mode]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [mode]);
 
   // Null when neither Supabase Phone nor Firebase is configured, in which case
   // the panel below is not rendered and the server-side demo flow is used.
@@ -376,7 +378,7 @@ export const AuthForm: React.FC<{
           // when the code was sitting on this very screen).
           setSuccessMsg(
             result.devOtp
-              ? 'Account created. Code neeche screen par diya gaya hai — use karke confirm karein.'
+              ? MESSAGES.auth.accountCreatedOnScreenCode
               : result.otpMail === 'none'
                 ? 'Account created — but the confirmation email could not be sent just yet. Tap "Resend code" below.'
                 : result.message || result.error || 'Account created! A 6-digit code is on its way to your email.'
@@ -434,8 +436,8 @@ export const AuthForm: React.FC<{
       }
       setResendCooldown(45);
       setMode('reset');
-    } catch (err: any) {
-      setError(err?.message || 'Failed to request password reset.');
+    } catch (err: unknown) {
+      setError(extractErrorMessage(err, 'Failed to request password reset.'));
     } finally {
       setLoading(false);
     }
@@ -474,8 +476,8 @@ export const AuthForm: React.FC<{
         setMode('login');
         setSuccessMsg('Password updated! Sign in with your new password below.');
       }, 1800);
-    } catch (err: any) {
-      setError(err?.message || 'Failed to complete reset.');
+    } catch (err: unknown) {
+      setError(extractErrorMessage(err, 'Failed to complete reset.'));
     } finally {
       setLoading(false);
     }
@@ -508,8 +510,8 @@ export const AuthForm: React.FC<{
       if (res.devOtp) {
         setDevLoginOtp(res.devOtp);
       }
-    } catch (err: any) {
-      setError(err?.message || 'Could not send login code.');
+    } catch (err: unknown) {
+      setError(extractErrorMessage(err, 'Could not send login code.'));
     } finally {
       setLoading(false);
     }
@@ -543,8 +545,8 @@ export const AuthForm: React.FC<{
       setTimeout(() => {
         done();
       }, 400);
-    } catch (err: any) {
-      setError(err?.message || 'Verification failed.');
+    } catch (err: unknown) {
+      setError(extractErrorMessage(err, 'Verification failed.'));
     } finally {
       setLoading(false);
     }
@@ -578,8 +580,8 @@ export const AuthForm: React.FC<{
       setTimeout(() => {
         done();
       }, 600);
-    } catch (err: any) {
-      setError(err?.message || 'Verification failed.');
+    } catch (err: unknown) {
+      setError(extractErrorMessage(err, 'Verification failed.'));
     } finally {
       setLoading(false);
     }
@@ -634,8 +636,8 @@ export const AuthForm: React.FC<{
       setResendCooldown(45);
       if (res.devOtp) setDevOtp(res.devOtp);
       setSuccessMsg(res.message || `Verification instructions resent to ${email}.`);
-    } catch (err: any) {
-      setError(err?.message || 'Could not resend email.');
+    } catch (err: unknown) {
+      setError(extractErrorMessage(err, 'Could not resend email.'));
     } finally {
       setLoading(false);
     }
@@ -664,7 +666,7 @@ export const AuthForm: React.FC<{
     return (
       <div className="space-y-4 animate-fadeIn">
         <div className="flex items-center gap-2 pb-1 border-b border-slate-800">
-          <Button variant="secondary" onClick={() => { resetForm(); setMode('login'); }} title="Back to Sign In">
+          <Button variant="secondary" aria-label="Back to Sign In" onClick={() => { resetForm(); setMode('login'); }} title="Back to Sign In">
             <ArrowLeft className="w-4 h-4" />
           </Button>
           <div>
@@ -837,7 +839,7 @@ export const AuthForm: React.FC<{
       return (
         <div className="space-y-4 animate-fadeIn">
           <div className="flex items-center gap-2 pb-1 border-b border-slate-800">
-            <Button variant="secondary" onClick={() => { resetForm(); setMode('login'); }} title="Back to Password Sign In">
+            <Button variant="secondary" aria-label="Back to Password Sign In" onClick={() => { resetForm(); setMode('login'); }} title="Back to Password Sign In">
               <ArrowLeft className="w-4 h-4" />
             </Button>
             <div>
@@ -872,7 +874,7 @@ export const AuthForm: React.FC<{
     return (
       <div className="space-y-4 animate-fadeIn">
         <div className="flex items-center gap-2 pb-1 border-b border-slate-800">
-          <Button variant="secondary" onClick={() => { resetForm(); setMode('login'); }} title="Back to Password Sign In">
+          <Button variant="secondary" aria-label="Back to Password Sign In" onClick={() => { resetForm(); setMode('login'); }} title="Back to Password Sign In">
             <ArrowLeft className="w-4 h-4" />
           </Button>
           <div>
@@ -1053,7 +1055,7 @@ export const AuthForm: React.FC<{
     return (
       <div className="space-y-4 animate-fadeIn">
         <div className="flex items-center gap-2">
-          <Button variant="secondary" onClick={() => { resetForm(); setMode('login'); }} title="Back to Sign In">
+          <Button variant="secondary" aria-label="Back to Sign In" onClick={() => { resetForm(); setMode('login'); }} title="Back to Sign In">
             <ArrowLeft className="w-4 h-4" />
           </Button>
           <div>
@@ -1127,7 +1129,7 @@ export const AuthForm: React.FC<{
       <div className="space-y-4 animate-fadeIn">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Button variant="secondary" onClick={() => setMode('forgot')} title="Change email">
+            <Button variant="secondary" aria-label="Change email" onClick={() => setMode('forgot')} title="Change email">
               <ArrowLeft className="w-4 h-4" />
             </Button>
             <div>

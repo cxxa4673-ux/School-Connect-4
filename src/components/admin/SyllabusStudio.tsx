@@ -21,7 +21,7 @@ const STATUSES: Array<'in' | 'reduced' | 'out'> = ['in', 'reduced', 'out'];
 
 const field =
   'w-full py-2 px-3 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs placeholder-slate-500 focus:outline-none focus:border-blue-500';
-const label = 'block text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1';
+const label = 'block text-xs font-bold text-slate-400 uppercase tracking-wider mb-1';
 
 interface DraftTopic {
   id: string;
@@ -364,7 +364,7 @@ export const SyllabusStudio: React.FC = () => {
           <h2 className="text-sm font-bold text-white uppercase tracking-wide flex items-center gap-2">
             <BookOpen className="w-4 h-4 text-emerald-400" /> Syllabus Studio (Class &amp; Exam wise)
           </h2>
-          <p className="text-[11px] text-slate-400 mt-1">
+          <p className="text-xs text-slate-400 mt-1">
             Kisi bhi class aur exam ka chapter + micro-topics yahan se publish karein. Publish karte hi
             us class/exam ke sabhi students ko dikhta hai.
           </p>
@@ -445,7 +445,7 @@ export const SyllabusStudio: React.FC = () => {
 
       {addChapterAllowed && (
         <div className="flex items-center justify-between gap-2 flex-wrap">
-          <p className="text-[11px] text-slate-500">
+          <p className="text-xs text-slate-500">
             {visible.length} chapter{visible.length === 1 ? '' : 's'} in this view · {syllabus.length} total published
           </p>
           <Button variant="primary" type="button" disabled={busy} onClick={openNew}>
@@ -610,7 +610,7 @@ export const SyllabusStudio: React.FC = () => {
             {/* Bulk Paste Box */}
             {showBulkPaste && (
               <div className="p-3 rounded-lg bg-slate-950 border border-indigo-500/30 space-y-2">
-                <p className="text-[11px] text-slate-400">
+                <p className="text-xs text-slate-400">
                   Book ya PDF index se topics copy karke yahan paste karein (har line me ek topic):
                 </p>
                 <textarea
@@ -728,7 +728,7 @@ export const SyllabusStudio: React.FC = () => {
                 Official syllabus PDF text, book outline ya prompt paste karein. AI cross-exam duplicate topics ko match karke stable IDs reuse karega.
               </p>
             </div>
-            <Button variant="ghost" size="sm" type="button" onClick={() => setIsAiModalOpen(false)}>
+            <Button variant="ghost" size="sm" type="button" aria-label="Close AI syllabus extractor" onClick={() => setIsAiModalOpen(false)}>
               <X className="w-4 h-4" />
             </Button>
           </div>
@@ -784,7 +784,7 @@ export const SyllabusStudio: React.FC = () => {
           </div>
 
           <div className="flex justify-between items-center flex-wrap gap-2 pt-1">
-            <span className="text-[11px] text-slate-500">
+            <span className="text-xs text-slate-500">
               Cross-exam matcher compares against {syllabus.filter((c) => c.subject === aiSubject).length} existing {aiSubject} chapters.
             </span>
             <Button
@@ -806,19 +806,19 @@ export const SyllabusStudio: React.FC = () => {
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
                 <div className="p-2 rounded-lg bg-slate-950 border border-slate-800">
                   <div className="text-base font-black text-white">{aiResult.metrics.totalChapters}</div>
-                  <div className="text-[10px] text-slate-400">Chapters</div>
+                  <div className="text-xs text-slate-400">Chapters</div>
                 </div>
                 <div className="p-2 rounded-lg bg-slate-950 border border-emerald-500/30">
                   <div className="text-base font-black text-emerald-400">{aiResult.metrics.matchedTopics}</div>
-                  <div className="text-[10px] text-emerald-300">Reused Topics (0% Duplication)</div>
+                  <div className="text-xs text-emerald-300">Reused Topics (0% Duplication)</div>
                 </div>
                 <div className="p-2 rounded-lg bg-slate-950 border border-blue-500/30">
                   <div className="text-base font-black text-blue-400">{aiResult.metrics.newTopics}</div>
-                  <div className="text-[10px] text-blue-300">New Micro-Topics</div>
+                  <div className="text-xs text-blue-300">New Micro-Topics</div>
                 </div>
                 <div className="p-2 rounded-lg bg-slate-950 border border-amber-500/30">
                   <div className="text-base font-black text-amber-400">{aiResult.metrics.reducedTopics}</div>
-                  <div className="text-[10px] text-amber-300">Reduced / Out of Syllabus</div>
+                  <div className="text-xs text-amber-300">Reduced / Out of Syllabus</div>
                 </div>
               </div>
 
@@ -830,7 +830,7 @@ export const SyllabusStudio: React.FC = () => {
                     <span>Official Syllabus Reductions Detected:</span>
                   </div>
                   {aiResult.verifiedOfficialUpdates.map((u, i) => (
-                    <p key={i} className="text-[11px]">• {u}</p>
+                    <p key={i} className="text-xs">• {u}</p>
                   ))}
                 </div>
               )}
@@ -841,13 +841,13 @@ export const SyllabusStudio: React.FC = () => {
                   <div key={ch.id} className="p-3 rounded-lg bg-slate-950 border border-slate-800 space-y-1.5">
                     <div className="flex items-center justify-between">
                       <span className="text-xs font-bold text-white">{idx + 1}. {ch.name}</span>
-                      <span className="text-[10px] text-slate-400">{ch.topics.length} topics</span>
+                      <span className="text-xs text-slate-400">{ch.topics.length} topics</span>
                     </div>
                     <div className="flex flex-wrap gap-1">
                       {ch.topics.map((tp) => (
                         <span
                           key={tp.id}
-                          className={`text-[10px] px-2 py-0.5 rounded border ${
+                          className={`text-xs px-2 py-0.5 rounded border ${
                             tp.syllabusStatus === 'reduced'
                               ? 'bg-amber-500/10 border-amber-500/30 text-amber-300'
                               : tp.isMatched
@@ -908,13 +908,13 @@ export const SyllabusStudio: React.FC = () => {
                     <div className="flex items-center gap-2">
                       <p className="text-sm font-bold text-white break-words">{ch.name}</p>
                       {ch.isHighYield && (
-                        <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">
+                        <span className="px-1.5 py-0.5 rounded text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">
                           🔥 High-yield
                         </span>
                       )}
                     </div>
 
-                    <div className="text-[11px] text-slate-400 mt-1 flex flex-wrap items-center gap-1.5">
+                    <div className="text-xs text-slate-400 mt-1 flex flex-wrap items-center gap-1.5">
                       <span className="px-1.5 py-0.5 rounded bg-slate-800 text-slate-300">{ch.subject}</span>
                       <span className="px-1.5 py-0.5 rounded bg-slate-800 text-slate-300">{ch.standardClass}</span>
                       {exams.map((ex) => (
@@ -959,9 +959,9 @@ export const SyllabusStudio: React.FC = () => {
                   <div className="p-3.5 bg-slate-950/70 border-t border-slate-800/80 space-y-3">
                     {/* Micro-topics List */}
                     <div className="space-y-1.5">
-                      <div className="text-[11px] font-bold text-slate-400 uppercase tracking-wider flex items-center justify-between">
+                      <div className="text-xs font-bold text-slate-400 uppercase tracking-wider flex items-center justify-between">
                         <span>Micro-Topics Checklist ({ch.topics.length})</span>
-                        <span className="text-[10px] font-normal text-slate-500">
+                        <span className="text-xs font-normal text-slate-500">
                           Click topic badge to toggle Reduced status
                         </span>
                       </div>
@@ -976,7 +976,7 @@ export const SyllabusStudio: React.FC = () => {
                               className="p-2 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-between gap-2 text-xs"
                             >
                               <div className="min-w-0 flex items-center gap-1.5">
-                                <span className="text-[10px] text-slate-500 font-mono">{idx + 1}.</span>
+                                <span className="text-xs text-slate-500 font-mono">{idx + 1}.</span>
                                 <span className="text-slate-200 truncate">{tp.name}</span>
                               </div>
 
@@ -988,7 +988,7 @@ export const SyllabusStudio: React.FC = () => {
                                   stateful
                                   onClick={() => handleInlineToggleStatus(ch, tp.id)}
                                   title="Click to toggle status"
-                                  className={`text-[9px] font-bold px-1.5 py-0.5 rounded border transition min-h-0 h-auto ${
+                                  className={`text-xs font-bold px-1.5 py-0.5 rounded border transition min-h-0 h-auto ${
                                     tp.syllabusStatus === 'reduced'
                                       ? 'bg-amber-500/20 text-amber-300 border-amber-500/40'
                                       : tp.syllabusStatus === 'out'
@@ -1000,7 +1000,7 @@ export const SyllabusStudio: React.FC = () => {
                                 </Button>
 
                                 <span
-                                  className={`text-[9px] font-mono px-1 py-0.5 rounded ${
+                                  className={`text-xs font-mono px-1 py-0.5 rounded ${
                                     tp.difficulty === 'Hard'
                                       ? 'bg-rose-950/60 text-rose-300'
                                       : tp.difficulty === 'Easy'
@@ -1033,7 +1033,7 @@ export const SyllabusStudio: React.FC = () => {
                     {/* Inline Quick-Add Topic Bar */}
                     {canAuthor && (
                       <div className="p-2.5 rounded-lg bg-slate-900 border border-slate-800/80 space-y-2">
-                        <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">
+                        <span className="text-xs font-bold text-slate-400 uppercase tracking-wider block">
                           + Quick Add Micro-Topic to {ch.name}
                         </span>
                         <div className="flex gap-1.5 items-center flex-wrap sm:flex-nowrap">
@@ -1129,7 +1129,7 @@ export const SyllabusStudio: React.FC = () => {
       )}
 
       {!canAuthor && (
-        <p className="text-[11px] text-slate-500">
+        <p className="text-xs text-slate-500">
           Syllabus publish sirf teacher, institution admin ya platform admin kar sakta hai. Aap yahan
           curriculum padh sakte hain; apni progress Syllabus Tracker me tick hoti hai.
         </p>

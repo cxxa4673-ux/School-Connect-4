@@ -32,6 +32,7 @@
  *     restart) vs sessionStorage (cleared when the tab closes).
  */
 
+import { logger } from '../lib/logger';
 import type { Session, User } from '@supabase/supabase-js';
 import { UserProfile, UserRole, ExamType, ChildLinkRequest, SubjectName, Institution } from '../types';
 import {
@@ -1174,7 +1175,7 @@ async function exchangeFirebaseGoogleSession(
       if (supabase) {
         const exchange = await exchangeMintedTokenHash(supabase, payload.supabaseTokenHash);
         if (!exchange.ok) {
-          console.warn('[auth] Google → Supabase session exchange failed:', exchange.error);
+          logger.warn('[auth] Google → Supabase session exchange failed:', exchange.error);
         }
       }
     }
@@ -1458,7 +1459,7 @@ async function signInWithGoogleViaSupabase(): Promise<AuthResult> {
 async function googleFallbackToFirebase(reason: string): Promise<AuthResult> {
   if (!isFirebaseConfigured()) return { ok: false, error: reason };
 
-  console.warn(`[auth] Supabase Google unavailable (${reason}) — switching to Firebase.`);
+  logger.warn(`[auth] Supabase Google unavailable (${reason}) — switching to Firebase.`);
   rememberGoogleRoute('firebase');
   const firebaseResult = await signInWithGoogleViaFirebase();
   if (!firebaseResult.ok && firebaseResult.error) {
@@ -1698,7 +1699,7 @@ export async function upgradeLocalSessionToSupabase(
       if (!localProfile?.id || !sessionUserId || localProfile.id === sessionUserId) {
         return { ok: true, alreadySignedIn: true };
       }
-      console.warn(
+      logger.warn(
         '[auth] the stored Supabase session belongs to a different account than the active ' +
           'device session — detaching it (writes were failing RLS) and re-minting.'
       );
@@ -1755,7 +1756,7 @@ export async function upgradeLocalSessionToSupabase(
     const exchange = await exchangeMintedTokenHash(supabase, payload.supabaseTokenHash);
     if (!exchange.ok) return { ok: false, reason: exchange.error || 'token exchange failed' };
 
-    console.info(`[auth] device session upgraded to a real Supabase session (via ${source})`);
+    logger.info(`[auth] device session upgraded to a real Supabase session (via ${source})`);
     return { ok: true };
   } catch (err) {
     return { ok: false, reason: (err as Error)?.message || 'upgrade-failed' };
@@ -1951,7 +1952,7 @@ export async function ensureProfile(
         try {
           await supabase.from('profiles').update({ name: better }).eq('id', userId);
         } catch (err) {
-          console.warn('[authService] name repair failed (best-effort):', err);
+          logger.warn('[authService] name repair failed (best-effort):', err);
         }
         return { ...existing, name: better };
       }
@@ -1974,7 +1975,7 @@ export async function ensureProfile(
     await upsertCollection('currentUser', [profile as unknown as Record<string, unknown>]);
     return profile;
   } catch (err) {
-    console.warn('[authService] ensureProfile failed:', err);
+    logger.warn('[authService] ensureProfile failed:', err);
     return null;
   }
 }
@@ -2469,7 +2470,7 @@ async function confirmSignupOtpViaServer(email: string, code: string): Promise<A
     if (supabase) {
       const exchange = await exchangeMintedTokenHash(supabase, data.supabaseTokenHash);
       if (exchange.ok) supabaseSessionReady = true;
-      else console.warn('[auth] sign-up code: Supabase session exchange failed:', exchange.error);
+      else logger.warn('[auth] sign-up code: Supabase session exchange failed:', exchange.error);
     }
   }
 
@@ -2493,7 +2494,7 @@ async function confirmSignupOtpViaServer(email: string, code: string): Promise<A
           if (ensured) profile = ensured;
         }
       } catch (err) {
-        console.warn('[auth] sign-up code: profile hydration failed:', err);
+        logger.warn('[auth] sign-up code: profile hydration failed:', err);
       }
     }
   } else if (getStorageMode() === 'supabase' && data.user?.id) {
@@ -2502,7 +2503,7 @@ async function confirmSignupOtpViaServer(email: string, code: string): Promise<A
     try {
       writeFallbackSession(data.user, data.user.email || cleanEmail);
     } catch (err) {
-      console.warn('[auth] sign-up code: could not persist the device session:', err);
+      logger.warn('[auth] sign-up code: could not persist the device session:', err);
     }
   }
 
@@ -2718,7 +2719,7 @@ async function verifyLoginOtpViaServer(
       if (exchange.ok) {
         supabaseSessionReady = true;
       } else {
-        console.warn('[auth] Supabase session exchange failed:', exchange.error);
+        logger.warn('[auth] Supabase session exchange failed:', exchange.error);
       }
     }
   }
@@ -2731,12 +2732,12 @@ async function verifyLoginOtpViaServer(
   if (!supabaseSessionReady && getStorageMode() === 'supabase' && data.user?.id) {
     try {
       writeFallbackSession(data.user, data.user.email || identifier.trim().toLowerCase());
-      console.warn(
+      logger.warn(
         '[auth] no Supabase session from the OTP bridge — keeping a device session ' +
           '(it will be upgraded automatically on the next boot)'
       );
     } catch (err) {
-      console.warn('[auth] could not persist the device session:', err);
+      logger.warn('[auth] could not persist the device session:', err);
     }
   }
 
@@ -3378,7 +3379,7 @@ export function purgeLocalAccountRecords(profile: UserProfile): void {
  * existence) showed the deleted child as a ghost: 0% progress, chat to
  * nobody. Returns how many counterpart rows were touched.
  */
-/* FIX(2026-09-19/S-3, local parity): the cross-account chat mirroring
+/* the cross-account chat mirroring
  * (`mirrorChatToLocalPeer` in AppContext) drops MY channel row and MY messages
  * into every peer's bucket — `sc_channels_<peer>`, `sc_chatMessages_<peer>` —
  * and study groups / institution rosters reference peers by account id too.

@@ -9,6 +9,7 @@
  *   - exportProgressReport(summary, studentName) — an aggregate progress report
  *   - exportToPDF(...) is intentionally simple: these helpers call save() directly.
  */
+import { logger } from '../lib/logger';
 import { jsPDF } from 'jspdf';
 import { getAppHost } from '../lib/appUrl';
 
@@ -154,7 +155,7 @@ export function exportTestResults(test: TestResultInput, studentName: string): v
     drawFooter(doc);
     doc.save(`${safeFileName(studentName)}_test_result_${Date.now()}.pdf`);
   } catch (err) {
-    console.error('[pdfExport] test results failed:', err);
+    logger.error('[pdfExport] test results failed:', err);
     throw err;
   }
 }
@@ -238,7 +239,7 @@ export function exportProgressReport(report: ProgressReportInput, studentName: s
     drawFooter(doc);
     doc.save(`${safeFileName(studentName)}_progress_report_${Date.now()}.pdf`);
   } catch (err) {
-    console.error('[pdfExport] progress report failed:', err);
+    logger.error('[pdfExport] progress report failed:', err);
     throw err;
   }
 }

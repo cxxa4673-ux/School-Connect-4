@@ -179,7 +179,6 @@ export const StudyTimer: React.FC = () => {
   // Reset remaining when settings change and not running
   useEffect(() => {
     if (!running) setRemaining(totalFor(mode));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [settings.study, settings.break, settings.long]);
 
   const recordStudy = useCallback((minutes: number) => {
@@ -260,7 +259,6 @@ export const StudyTimer: React.FC = () => {
     return () => {
       if (tickRef.current) clearInterval(tickRef.current);
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [running]);
 
   // Tab title shows remaining time while running
@@ -342,7 +340,7 @@ export const StudyTimer: React.FC = () => {
       </div>
 
       {/* Mode tabs */}
-      <div className="flex gap-1 p-0.5 mb-4 bg-slate-950/60 rounded-lg border border-slate-800 text-[11px] font-semibold">
+      <div className="flex gap-1 p-0.5 mb-4 bg-slate-950/60 rounded-lg border border-slate-800 text-xs font-semibold">
         {([['study', 'Focus'], ['break', 'Break'], ['long', 'Long']] as [Mode, string][]).map(([m, label]) => (
           <Chip
             key={m}
@@ -408,11 +406,11 @@ export const StudyTimer: React.FC = () => {
       <div className="grid grid-cols-2 gap-2 mb-3">
         <div className="p-2.5 rounded-lg bg-slate-800/60 border border-slate-800 text-center">
           <div className="text-lg font-black text-cyan-300 leading-none">{todayStat.pomodoros}</div>
-          <div className="text-[10px] text-slate-400 mt-1">sessions today</div>
+          <div className="text-xs text-slate-400 mt-1">sessions today</div>
         </div>
         <div className="p-2.5 rounded-lg bg-slate-800/60 border border-slate-800 text-center">
-          <div className="text-lg font-black text-emerald-300 leading-none">{todayStat.minutes}<span className="text-[10px]">m</span></div>
-          <div className="text-[10px] text-slate-400 mt-1">focus minutes</div>
+          <div className="text-lg font-black text-emerald-300 leading-none">{todayStat.minutes}<span className="text-xs">m</span></div>
+          <div className="text-xs text-slate-400 mt-1">focus minutes</div>
         </div>
       </div>
 
@@ -427,7 +425,7 @@ export const StudyTimer: React.FC = () => {
               className={`w-full rounded-t ${w.minutes > 0 ? 'bg-cyan-500/80' : 'bg-slate-800'}`}
               title={`${w.minutes} min`}
             />
-            <span className="text-[9px] text-slate-500">{w.label}</span>
+            <span className="text-xs text-slate-500">{w.label}</span>
           </div>
         ))}
       </div>

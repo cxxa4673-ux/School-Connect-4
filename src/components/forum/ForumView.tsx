@@ -117,7 +117,7 @@ export const ForumView: React.FC = () => {
             <span className="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-sky-500/20 text-sky-200 border border-sky-500/30">
               Discussion Forum
             </span>
-            <span className="text-[11px] text-slate-400 font-mono">
+            <span className="text-xs text-slate-400 font-mono">
               {forumThreads.length} thread{forumThreads.length === 1 ? '' : 's'} •{' '}
               {forumThreads.reduce((n, t) => n + (t.replies?.length || 0), 0)} answers
             </span>
@@ -129,7 +129,7 @@ export const ForumView: React.FC = () => {
           </p>
         </div>
         {isParent ? (
-          <span className="text-[11px] text-slate-300 bg-slate-800/70 border border-slate-700 rounded-xl px-4 py-2.5 font-semibold">
+          <span className="text-xs text-slate-300 bg-slate-800/70 border border-slate-700 rounded-xl px-4 py-2.5 font-semibold">
             Read-only for parents — students &amp; faculty post here
           </span>
         ) : (
@@ -173,7 +173,7 @@ export const ForumView: React.FC = () => {
           <div className="text-center py-8">
             <MessagesSquare className="w-9 h-9 text-slate-600 mx-auto mb-2" />
             <p className="text-sm font-bold text-white">{forumThreads.length === 0 ? 'The forum is empty' : 'No threads match those filters'}</p>
-            <p className="text-[11px] text-slate-400 mt-1 max-w-md mx-auto">
+            <p className="text-xs text-slate-400 mt-1 max-w-md mx-auto">
               {forumThreads.length === 0
                 ? 'Post the doubt you were too shy to ask in class. It stays searchable and somebody will answer it.'
                 : 'Clear the search or pick another category.'}
@@ -201,33 +201,33 @@ export const ForumView: React.FC = () => {
                       if (!isParent) upvoteThread(t.id);
                     }} disabled={isParent} title={isParent ? 'Parents read along — voting is for students & faculty' : voted ? 'Remove your upvote' : 'Upvote'}>
                     <ArrowBigUp className="w-4 h-4" />
-                    <span className="text-[11px] font-black leading-none">{t.upvotes.length}</span>
+                    <span className="text-xs font-black leading-none">{t.upvotes.length}</span>
                   </Chip>
-                  <span className="text-[9px] uppercase text-slate-500 font-bold">{t.isResolved ? 'solved' : 'open'}</span>
+                  <span className="text-xs uppercase text-slate-500 font-bold">{t.isResolved ? 'solved' : 'open'}</span>
                 </div>
 
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-2 flex-wrap">
                     {t.isPinned && <Pin className="w-3 h-3 text-amber-300" />}
                     <h2 className="text-sm font-bold text-white truncate max-w-[70ch]">{t.title}</h2>
-                    <span className="text-[9px] px-1.5 py-0.5 rounded bg-sky-500/15 border border-sky-500/30 text-sky-300 font-bold uppercase">{t.category}</span>
+                    <span className="text-xs px-1.5 py-0.5 rounded bg-sky-500/15 border border-sky-500/30 text-sky-300 font-bold uppercase">{t.category}</span>
                     {t.isResolved && (
-                      <span className="text-[9px] px-1.5 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 font-bold uppercase inline-flex items-center gap-1">
+                      <span className="text-xs px-1.5 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 font-bold uppercase inline-flex items-center gap-1">
                         <CheckCircle2 className="w-2.5 h-2.5" /> Answered
                       </span>
                     )}
                   </div>
-                  <p className="text-[11px] text-slate-400 mt-1 line-clamp-2 leading-relaxed">{t.body || 'No description.'}</p>
+                  <p className="text-xs text-slate-400 mt-1 line-clamp-2 leading-relaxed">{t.body || 'No description.'}</p>
                   {t.tags.length > 0 && (
                     <div className="flex items-center gap-1.5 mt-2 flex-wrap">
                       {t.tags.map((tag) => (
-                        <span key={tag} className="text-[9px] px-1.5 py-0.5 rounded bg-slate-800 border border-slate-700 text-slate-400 font-mono">
+                        <span key={tag} className="text-xs px-1.5 py-0.5 rounded bg-slate-800 border border-slate-700 text-slate-400 font-mono">
                           #{tag}
                         </span>
                       ))}
                     </div>
                   )}
-                  <div className="flex items-center gap-3 mt-2 text-[10px] text-slate-500">
+                  <div className="flex items-center gap-3 mt-2 text-xs text-slate-500">
                     <span className="font-semibold text-slate-400">{t.authorName}</span>
                     <span>•</span>
                     <span>{timeAgo(t.createdAt)}</span>
@@ -263,7 +263,7 @@ export const ForumView: React.FC = () => {
             </div>
 
             <label className="block">
-              <span className="text-[11px] uppercase tracking-wide text-slate-400 font-bold">Title (be specific — it is what people search)</span>
+              <span className="text-xs uppercase tracking-wide text-slate-400 font-bold">Title (be specific — it is what people search)</span>
               <input
                 className={`${inputCls} w-full mt-1`}
                 placeholder="Why does benzaldehyde not reduce Fehling’s solution but formaldehyde does?"
@@ -273,7 +273,7 @@ export const ForumView: React.FC = () => {
             </label>
 
             <label className="block">
-              <span className="text-[11px] uppercase tracking-wide text-slate-400 font-bold">What have you tried? Where exactly are you stuck?</span>
+              <span className="text-xs uppercase tracking-wide text-slate-400 font-bold">What have you tried? Where exactly are you stuck?</span>
               <textarea
                 className={`${inputCls} w-full mt-1`}
                 rows={6}
@@ -285,7 +285,7 @@ export const ForumView: React.FC = () => {
 
             <div className="grid sm:grid-cols-2 gap-3">
               <label className="block">
-                <span className="text-[11px] uppercase tracking-wide text-slate-400 font-bold">Category</span>
+                <span className="text-xs uppercase tracking-wide text-slate-400 font-bold">Category</span>
                 <select className={`${inputCls} w-full mt-1`} value={draft.category} onChange={(e) => setDraft({ ...draft, category: e.target.value as ForumThread['category'] })}>
                   {CATEGORIES.map((c) => (
                     <option key={c} value={c}>{c}</option>
@@ -293,7 +293,7 @@ export const ForumView: React.FC = () => {
                 </select>
               </label>
               <label className="block">
-                <span className="text-[11px] uppercase tracking-wide text-slate-400 font-bold">Tags (comma separated)</span>
+                <span className="text-xs uppercase tracking-wide text-slate-400 font-bold">Tags (comma separated)</span>
                 <input className={`${inputCls} w-full mt-1`} placeholder="organic, aldehydes, neet" maxLength={120} value={draft.tags} onChange={(e) => setDraft({ ...draft, tags: e.target.value })} />
               </label>
             </div>
@@ -306,7 +306,7 @@ export const ForumView: React.FC = () => {
                 <Sparkles className="w-3.5 h-3.5" /> Ask the AI tutor first
               </Button>
               <div className="flex gap-2">
-                <p id="forum-title-requirement" className="self-center text-[11px] text-slate-500">
+                <p id="forum-title-requirement" className="self-center text-xs text-slate-500">
                   {draft.title.trim().length < 8 ? 'Title me kam se kam 8 characters likhein to post active hoga.' : ''}
                 </p>
                 <Button variant="secondary" onClick={() => setIsComposing(false)}>
@@ -333,28 +333,28 @@ export const ForumView: React.FC = () => {
             <div className="p-5 border-b border-slate-800 flex items-start justify-between gap-3">
               <div className="min-w-0">
                 <div className="flex items-center gap-2 flex-wrap">
-                  <span className="text-[9px] px-1.5 py-0.5 rounded bg-sky-500/15 border border-sky-500/30 text-sky-300 font-bold uppercase">{openThread.category}</span>
+                  <span className="text-xs px-1.5 py-0.5 rounded bg-sky-500/15 border border-sky-500/30 text-sky-300 font-bold uppercase">{openThread.category}</span>
                   {openThread.tags.map((t) => (
-                    <span key={t} className="text-[9px] px-1.5 py-0.5 rounded bg-slate-800 border border-slate-700 text-slate-400 font-mono inline-flex items-center gap-1">
+                    <span key={t} className="text-xs px-1.5 py-0.5 rounded bg-slate-800 border border-slate-700 text-slate-400 font-mono inline-flex items-center gap-1">
                       <Tag className="w-2 h-2" />{t}
                     </span>
                   ))}
                 </div>
                 <h2 className="text-lg font-black text-white mt-1.5">{openThread.title}</h2>
-                <p className="text-[11px] text-slate-500 mt-1">
+                <p className="text-xs text-slate-500 mt-1">
                   {openThread.authorName} • {timeAgo(openThread.createdAt)} • {openThread.views} view{openThread.views === 1 ? '' : 's'}
                 </p>
               </div>
               <div className="flex items-center gap-1 shrink-0">
                 {openThread.userId === currentUser.id && (
-                  <Button variant="danger" title="Delete thread" onClick={() => {
+                  <Button variant="danger" aria-label="Delete thread" title="Delete thread" onClick={() => {
                       deleteThread(openThread.id);
                       setOpenId(null);
                     }}>
                     <Trash2 className="w-4 h-4" />
                   </Button>
                 )}
-                <Button variant="ghost" onClick={() => setOpenId(null)}>
+                <Button variant="ghost" aria-label="Close thread" onClick={() => setOpenId(null)}>
                   <X className="w-5 h-5" />
                 </Button>
               </div>
@@ -398,17 +398,17 @@ export const ForumView: React.FC = () => {
                       }`}
                     >
                       <div className="flex items-center gap-2">
-                        <span className="w-6 h-6 rounded-full bg-slate-700 flex items-center justify-center text-[10px] font-black text-white">
+                        <span className="w-6 h-6 rounded-full bg-slate-700 flex items-center justify-center text-xs font-black text-white">
                           {r.authorName.slice(0, 1).toUpperCase()}
                         </span>
-                        <span className="text-[11px] font-bold text-white">{r.authorName}</span>
-                        <span className="text-[9px] uppercase text-slate-500 font-bold">{r.authorRole.replace('_', ' ')}</span>
+                        <span className="text-xs font-bold text-white">{r.authorName}</span>
+                        <span className="text-xs uppercase text-slate-500 font-bold">{r.authorRole.replace('_', ' ')}</span>
                         {r.isAcceptedAnswer && (
-                          <span className="text-[9px] px-1.5 py-0.5 rounded bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 font-bold uppercase inline-flex items-center gap-1">
+                          <span className="text-xs px-1.5 py-0.5 rounded bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 font-bold uppercase inline-flex items-center gap-1">
                             <CheckCircle2 className="w-2.5 h-2.5" /> Accepted
                           </span>
                         )}
-                        <span className="ml-auto text-[10px] text-slate-500">{timeAgo(r.createdAt)}</span>
+                        <span className="ml-auto text-xs text-slate-500">{timeAgo(r.createdAt)}</span>
                       </div>
                       <p className="text-[13px] text-slate-200 mt-2 whitespace-pre-line leading-relaxed">{r.text}</p>
                       <div className="flex items-center gap-2 mt-2">

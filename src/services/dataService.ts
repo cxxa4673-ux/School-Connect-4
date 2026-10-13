@@ -18,6 +18,7 @@
  * these wrappers, which handle the localStorage fallback and the mode switch.
  */
 
+import { logger } from '../lib/logger';
 import { beginWrite } from '../lib/writeStatus';
 import { getStorageMode } from '../lib/config';
 import { getSupabase } from '../lib/supabase';
@@ -1111,7 +1112,7 @@ async function writeRowsOnce<RowType extends Record<string, unknown>>(
           payload.some((row) => Object.prototype.hasOwnProperty.call(row, missing))
         ) {
           markColumnUnsupported(table, missing);
-          console.warn(
+          logger.warn(
             `[dataService] ${table} has no column "${missing}" (migration missing?) — retrying without it.`
           );
           continue;
@@ -1148,7 +1149,7 @@ async function writeRowsOnce<RowType extends Record<string, unknown>>(
       if (!grantRetried && isGrantRejection(error)) {
         grantRetried = true;
         markTableWithoutUpsert(table);
-        console.warn(
+        logger.warn(
           `[dataService] ${table} refuses ON CONFLICT for this role ("${message}") — the ` +
             `payload writes a column this role cannot SELECT, so writing with UPDATE/INSERT instead.`
         );
@@ -1166,7 +1167,7 @@ async function writeRowsOnce<RowType extends Record<string, unknown>>(
         // applied). Drop that one column and write everything else, instead of
         // losing the whole batch — this is what silently killed chat sync.
         markColumnUnsupported(table, missing as string);
-        console.warn(
+        logger.warn(
           `[dataService] ${table} has no column "${missing}" (migration missing?) — retrying without it.`
         );
         continue;
@@ -1180,7 +1181,7 @@ async function writeRowsOnce<RowType extends Record<string, unknown>>(
     } catch (err) {
       // Never let a backend failure crash the UI — it's just a sync issue.
       const message = err instanceof Error ? err.message : 'Could not sync changes.';
-      console.warn(`[dataService] Upsert to ${table} failed:`, err);
+      logger.warn(`[dataService] Upsert to ${table} failed:`, err);
       return { ok: false, error: message, rowLevel: false };
     }
   }
@@ -1344,7 +1345,7 @@ export async function upsertCollectionResult<RowType extends Record<string, unkn
       // Write-through effects re-fire on every state change, so this used to
       // repeat in the console a dozen times a minute. Say it once per minute
       // per collection — the condition is the same each time.
-      if (shouldLogHold(collection)) console.warn(
+      if (shouldLogHold(collection)) logger.warn(
         `[dataService] Holding ${held.length} ${collection} row(s) on this device: they belong to ` +
           'a different account than the active Supabase session. They sync automatically once ' +
           'the session is repaired.'
@@ -1386,7 +1387,7 @@ export async function upsertCollectionResult<RowType extends Record<string, unkn
   }
   if (outcome.landed.length) markRowsSynced(collection, outcome.landed);
 
-  console.warn(`[dataService] Upsert to ${table} rejected:`, outcome.error);
+  logger.warn(`[dataService] Upsert to ${table} rejected:`, outcome.error);
   recordCollectionError(table, outcome.error || `Upsert to ${table} was rejected.`);
   if (tracked) {
     const landed = new Set(outcome.landed.map((row) => rowKey(row)));
@@ -1628,7 +1629,7 @@ export async function fetchCollection<RowType>(
         markReadSourceWithoutDeletedAt(readSource);
         wantSoftDeleteFilter = false;
         if (import.meta.env.DEV) {
-          console.warn(
+          logger.warn(
             `[dataService] ${readSource} has no deleted_at column — refetching ${table} without the soft-delete filter. ` +
               `Apply supabase/migrations/019_questions_safe_deleted_at.sql so soft-deleted rows are hidden again.`
           );
@@ -1645,7 +1646,7 @@ export async function fetchCollection<RowType>(
 
       if (error) {
         recordCollectionError(table, error.message);
-        console.warn(`[dataService] Fetch from ${table} failed:`, error.message);
+        logger.warn(`[dataService] Fetch from ${table} failed:`, error.message);
         return [];
       }
       const rows = (data as Record<string, unknown>[]) || [];
@@ -1658,7 +1659,7 @@ export async function fetchCollection<RowType>(
       }
       if (page === maxPages - 1) {
         truncatedCollections.add(table);
-        console.warn(`[dataService] ${table}: hit the ${maxPages * FETCH_PAGE_SIZE}-row fetch cap; results truncated.`);
+        logger.warn(`[dataService] ${table}: hit the ${maxPages * FETCH_PAGE_SIZE}-row fetch cap; results truncated.`);
       }
     }
     clearCollectionError(table);
@@ -1673,7 +1674,7 @@ export async function fetchCollection<RowType>(
     return mapped;
   } catch (err) {
     recordCollectionError(table, (err as Error)?.message || String(err));
-    console.warn(`[dataService] Fetch from ${table} threw:`, err);
+    logger.warn(`[dataService] Fetch from ${table} threw:`, err);
     return [];
   }
 }
@@ -1694,7 +1695,7 @@ export async function fetchQuestionsByTest(testId: string): Promise<Question[]> 
     const rows = await fetchCollection<Question>('questions', { test_id: clean });
     return Array.isArray(rows) ? rows.filter((q) => q && q.id && q.questionText) : [];
   } catch (err) {
-    console.warn('[dataService] fetchQuestionsByTest failed:', err);
+    logger.warn('[dataService] fetchQuestionsByTest failed:', err);
     return [];
   }
 }
@@ -1731,12 +1732,12 @@ export async function fetchQuestionsByIds(ids: readonly string[]): Promise<Quest
             ({ data, error } = await supabase.from(readSource).select('*').in('id', chunk));
           }
           if (error) {
-            console.warn('[dataService] fetchQuestionsByIds failed:', error.message);
+            logger.warn('[dataService] fetchQuestionsByIds failed:', error.message);
             return [] as Question[];
           }
           return ((data as Record<string, unknown>[]) || []).map((r) => dbToRow<Question>(r));
         } catch (err) {
-          console.warn('[dataService] fetchQuestionsByIds threw:', err);
+          logger.warn('[dataService] fetchQuestionsByIds threw:', err);
           return [] as Question[];
         }
       }),
@@ -1783,10 +1784,10 @@ export async function fetchPyqBankStubs(exam?: string, knownVersion?: string | n
     });
     if (error) {
       if (/does not exist|could not find|404|schema cache/i.test(error.message || '')) {
-        if (import.meta.env.DEV) console.warn('[dataService] pyq_bank_stubs RPC missing — apply migration 20261007090000.');
+        if (import.meta.env.DEV) logger.warn('[dataService] pyq_bank_stubs RPC missing — apply migration 20261007090000.');
         return null;
       }
-      console.warn('[dataService] pyq_bank_stubs failed:', error.message);
+      logger.warn('[dataService] pyq_bank_stubs failed:', error.message);
       return null;
     }
     const payload = (typeof data === 'string' ? JSON.parse(data) : data) as Partial<PyqBankStubsResult> | null;
@@ -1797,7 +1798,7 @@ export async function fetchPyqBankStubs(exam?: string, knownVersion?: string | n
       unchanged: Boolean(payload.unchanged),
     };
   } catch (err) {
-    console.warn('[dataService] pyq_bank_stubs threw:', err);
+    logger.warn('[dataService] pyq_bank_stubs threw:', err);
     return null;
   }
 }
@@ -1814,7 +1815,7 @@ export async function fetchQuestionsSafe(examType?: string, subject?: string): P
     const rows = await fetchCollection<Question>('questions', filter, undefined, filter ? 10 : undefined);
     return Array.isArray(rows) ? rows.filter((q) => q && q.id && q.questionText) : [];
   } catch (err) {
-    console.warn('[dataService] fetchQuestionsSafe failed:', err);
+    logger.warn('[dataService] fetchQuestionsSafe failed:', err);
     return [];
   }
 }
@@ -1848,7 +1849,7 @@ export async function logAdminAction(
       after_data: after === undefined ? null : after,
     });
   } catch (err) {
-    console.warn('[dataService] Audit write failed:', err);
+    logger.warn('[dataService] Audit write failed:', err);
   }
 }
 
@@ -1877,7 +1878,7 @@ export async function deleteRow(collection: CollectionKey, rowId: string): Promi
   try {
     await supabase.from(table).delete().eq(rowKeyColumn(collection), rowId);
   } catch (err) {
-    console.warn(`[dataService] Delete from ${table} failed:`, err);
+    logger.warn(`[dataService] Delete from ${table} failed:`, err);
   }
 }
 
@@ -1936,10 +1937,10 @@ export async function deleteOwnedRows(
   try {
     const { error } = await supabase.from(table).delete().eq(ownerColumn, userId);
     if (error) {
-      console.warn(`[dataService] Owned-row delete on ${table} failed:`, error.message);
+      logger.warn(`[dataService] Owned-row delete on ${table} failed:`, error.message);
     }
   } catch (err) {
-    console.warn(`[dataService] Owned-row delete on ${table} threw:`, err);
+    logger.warn(`[dataService] Owned-row delete on ${table} threw:`, err);
   }
 }
 
@@ -1959,7 +1960,7 @@ export async function softDeleteRow(collection: CollectionKey, rowId: string): P
       .update({ deleted_at: new Date().toISOString() })
       .eq(rowKeyColumn(collection), rowId);
   } catch (err) {
-    console.warn(`[dataService] Soft delete on ${table} failed:`, err);
+    logger.warn(`[dataService] Soft delete on ${table} failed:`, err);
   }
 }
 
@@ -2028,7 +2029,7 @@ function chatReadFailed(operation: string, error: unknown): void {
     if (!isBrowserOnline()) return;
     if (now - chatReadLastWarnAt < CHAT_READ_WARNING_INTERVAL_MS) return;
     chatReadLastWarnAt = now;
-    console.warn(
+    logger.warn(
       `[dataService] Chat backend is temporarily unreachable; using cached conversations and retrying with backoff: ${message}`
     );
     return;
@@ -2039,7 +2040,7 @@ function chatReadFailed(operation: string, error: unknown): void {
   const previous = chatReadWarningByOperation.get(operation);
   if (previous?.message === message && now - previous.at < CHAT_READ_WARNING_INTERVAL_MS) return;
   chatReadWarningByOperation.set(operation, { message, at: now });
-  console.warn(`[dataService] ${operation} failed:`, message);
+  logger.warn(`[dataService] ${operation} failed:`, message);
 }
 
 /** Test hook: each transport test starts with a closed circuit. */
@@ -2190,12 +2191,12 @@ export async function toggleChatReaction(
     });
     if (error) {
       // Function not deployed yet → fall back gracefully (reaction stays local).
-      console.warn('[dataService] toggle_message_reaction failed:', error.message);
+      logger.warn('[dataService] toggle_message_reaction failed:', error.message);
       return false;
     }
     return true;
   } catch (err) {
-    console.warn('[dataService] toggle_message_reaction threw:', err);
+    logger.warn('[dataService] toggle_message_reaction threw:', err);
     return false;
   }
 }

@@ -316,7 +316,7 @@ function isGated(lines: string[], lineIdx: number, ranges: Array<[number, number
 function isConsoleLine(lines: string[], lineIdx: number): boolean {
   const from = Math.max(0, lineIdx - 8);
   const to = Math.min(lines.length, lineIdx + 3);
-  return /console\.(log|warn|error|info|debug)/.test(lines.slice(from, to).join('\n'));
+  return /(?:console|logger)\.(log|warn|error|info|debug)/.test(lines.slice(from, to).join('\n'));
 }
 
 function walk(dir: string, out: string[] = []): string[] {

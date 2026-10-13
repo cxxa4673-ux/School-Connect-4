@@ -8,7 +8,7 @@
 import { describe, expect, it } from 'vitest';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { renderMarkdownInline, renderRichText } from '../mathRenderer';
+import { renderMarkdownInline, renderRichText, renderTex } from '../mathRenderer';
 
 const html = (text: string) =>
   renderToStaticMarkup(React.createElement(React.Fragment, null, renderMarkdownInline(text, 'k')));
@@ -80,3 +80,25 @@ describe('renderMarkdownInline question figures', () => {
     expect(out).toContain('katex');
   });
 });
+
+describe('renderTex KaTeX trust:false XSS guard', () => {
+  it('blocks \\href{javascript:...} and \\url{javascript:...} from producing executable links', () => {
+    const hrefJs = renderToStaticMarkup(
+      React.createElement(React.Fragment, null, renderTex('\\href{javascript:alert(1)}{Click me}', false, 't1'))
+    );
+    expect(hrefJs.toLowerCase()).not.toContain('href="javascript:');
+    expect(hrefJs).not.toContain('<a ');
+
+    const urlJs = renderToStaticMarkup(
+      React.createElement(React.Fragment, null, renderTex('\\url{javascript:alert(1)}', false, 't2'))
+    );
+    expect(urlJs.toLowerCase()).not.toContain('href="javascript:');
+    expect(urlJs).not.toContain('<a ');
+
+    const httpsUrl = renderToStaticMarkup(
+      React.createElement(React.Fragment, null, renderTex('\\url{https://example.com}', true, 't3'))
+    );
+    expect(httpsUrl).not.toContain('<a ');
+  });
+});
+

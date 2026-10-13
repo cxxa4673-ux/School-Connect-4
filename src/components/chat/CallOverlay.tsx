@@ -142,7 +142,9 @@ export const CallOverlay: React.FC = () => {
             {incomingCall.peerAvatar ? (
               <img
                 src={avatarSrc(incomingCall.peerAvatar)}
-                alt=""
+                alt={incomingCall.peerName || 'Caller avatar'}
+                width={80}
+                height={80}
                 className="h-full w-full object-cover"
               />
             ) : (
@@ -347,7 +349,13 @@ const WaitingRoom: React.FC<{ name: string; avatar: string; label: string }> = (
   <div className="flex h-full w-full flex-col items-center justify-center gap-4">
     <div className="flex h-24 w-24 items-center justify-center overflow-hidden rounded-full border border-slate-700 bg-slate-800">
       {avatar ? (
-        <img src={avatarSrc(avatar)} alt="" className="h-full w-full rounded-full object-cover" />
+        <img
+          src={avatarSrc(avatar)}
+          alt={name || 'Participant avatar'}
+          width={96}
+          height={96}
+          className="h-full w-full rounded-full object-cover"
+        />
       ) : (
         <User className="h-10 w-10 text-slate-400" />
       )}
@@ -375,7 +383,13 @@ const AvatarTile: React.FC<{
       }`}
     >
       {avatar ? (
-        <img src={avatarSrc(avatar)} alt="" className="h-full w-full object-cover" />
+        <img
+          src={avatarSrc(avatar)}
+          alt={name || 'Participant avatar'}
+          width={128}
+          height={128}
+          className="h-full w-full object-cover"
+        />
       ) : (
         <User className="h-8 w-8 text-slate-400" />
       )}

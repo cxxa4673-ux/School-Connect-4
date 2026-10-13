@@ -290,10 +290,10 @@ export const LegalPage: React.FC<LegalProps> = ({ kind }) => {
 
       {/* Footer ------------------------------------------------------------- */}
       <div className="rounded-xl border border-slate-800 bg-slate-900 p-4 text-center">
-        <p className="text-[11px] text-slate-400">
+        <p className="text-xs text-slate-400">
           {updatedLabel}: <time dateTime={doc.updatedISO}>{doc.updatedLabel}</time> · School-Connect
         </p>
-        <p className="mt-1.5 text-[11px] text-slate-400">
+        <p className="mt-1.5 text-xs text-slate-400">
           {contactLabel}{' '}
           <a
             href={`mailto:${LEGAL_CONTACT_EMAIL}`}

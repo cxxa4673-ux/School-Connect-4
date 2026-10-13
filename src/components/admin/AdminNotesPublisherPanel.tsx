@@ -133,7 +133,7 @@ export const AdminNotesPublisherPanel: React.FC = () => {
     <div className="space-y-4">
       <div className="rounded-xl bg-slate-900/80 border border-slate-800 p-3 flex gap-2">
         <Info className="w-4 h-4 text-indigo-400 flex-shrink-0 mt-0.5" />
-        <div className="text-[11px] text-slate-400 leading-relaxed">
+        <div className="text-xs text-slate-400 leading-relaxed">
           <b className="text-slate-200">Is tab me aapke published notes ki list nahi dikhti</b> — sirf publish form hai. Aapne abhi kuch publish nahi kiya to form khali dikhega, ye normal hai.
           Jo publish karoge wo <b className="text-indigo-300">Study Repository me ✓ Official</b> badge ke saath SAB students ko dikhega.
           Analytics me "Official content" count se dekh sakte ho aapne kitna publish kiya.
@@ -185,7 +185,7 @@ export const AdminNotesPublisherPanel: React.FC = () => {
             <span className="text-xs text-slate-400 font-semibold">Sections (asli notes content)</span>
             <Button variant="ghost"
               onClick={() => setSections((s) => [...s, { heading: '', body: '', points: '' }])}
-              className="text-[11px] px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-indigo-300 font-bold inline-flex items-center gap-1"
+              className="text-xs px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-indigo-300 font-bold inline-flex items-center gap-1"
             >
               <Plus className="w-3.5 h-3.5" /> Section
             </Button>
@@ -199,7 +199,7 @@ export const AdminNotesPublisherPanel: React.FC = () => {
                   placeholder={`Section ${i + 1} heading`}
                   className={`${inputCls} text-xs`}
                 />
-                <Button variant="ghost" onClick={() => setSections((arr) => arr.filter((_, k) => k !== i))} className="p-2 rounded-lg bg-slate-800 border border-slate-700 text-rose-300">
+                <Button variant="ghost" aria-label={`Remove section ${i + 1}`} onClick={() => setSections((arr) => arr.filter((_, k) => k !== i))} className="p-2 rounded-lg bg-slate-800 border border-slate-700 text-rose-300">
                   <Trash2 className="w-3.5 h-3.5" />
                 </Button>
               </div>

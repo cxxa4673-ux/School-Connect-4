@@ -65,6 +65,7 @@ import { ExamClassManager } from './ExamClassManager';
 import { QuestionBankManager } from './QuestionBankManager';
 import { SyllabusStudio } from './SyllabusStudio';
 import { Button } from '../ui/Button';
+import { MESSAGES } from '../../lib/messages';
 
 type AdminArea = 'overview' | 'people' | 'learning' | 'communications' | 'operations' | 'insights';
 type AdminModule =
@@ -234,8 +235,8 @@ const AdminApprovalsPanel: React.FC = () => {
         <div className="flex-1 min-w-[200px]">
           <p className="font-bold text-slate-100 text-sm flex items-center gap-1.5">
             {row.name}
-            <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-slate-800 text-slate-400">{row.type}</span>
-            <span className="text-[10px] font-mono text-slate-500">{row.schoolConnectId}</span>
+            <span className="text-xs font-semibold px-1.5 py-0.5 rounded bg-slate-800 text-slate-400">{row.type}</span>
+            <span className="text-xs font-mono text-slate-500">{row.schoolConnectId}</span>
           </p>
           <p className="text-xs text-slate-400 mt-0.5 flex items-center gap-1.5 flex-wrap">
             <MapPin className="w-3.5 h-3.5" /> {row.city}
@@ -256,7 +257,7 @@ const AdminApprovalsPanel: React.FC = () => {
             )}
           </p>
           {section === 'pending' && (
-            <p className="text-[11px] mt-1">
+            <p className="text-xs mt-1">
               {row.about ? (
                 <span className="text-slate-400">About: {row.about.slice(0, 120)}{row.about.length > 120 ? '…' : ''}</span>
               ) : (
@@ -265,7 +266,7 @@ const AdminApprovalsPanel: React.FC = () => {
             </p>
           )}
           {section !== 'pending' && row.listingNote && (
-            <p className="text-[11px] text-slate-400 mt-1">Note: {row.listingNote}</p>
+            <p className="text-xs text-slate-400 mt-1">Note: {row.listingNote}</p>
           )}
         </div>
         {section === 'pending' && (
@@ -308,10 +309,10 @@ const AdminApprovalsPanel: React.FC = () => {
           </div>
         )}
         {section === 'approved' && (
-          <span className="text-[10px] font-bold text-emerald-300 bg-emerald-500/10 border border-emerald-500/40 px-2 py-1 rounded-md">LIVE</span>
+          <span className="text-xs font-bold text-emerald-300 bg-emerald-500/10 border border-emerald-500/40 px-2 py-1 rounded-md">LIVE</span>
         )}
         {section === 'rejected' && (
-          <span className="text-[10px] font-bold text-rose-300 bg-rose-500/10 border border-rose-500/40 px-2 py-1 rounded-md">REJECTED</span>
+          <span className="text-xs font-bold text-rose-300 bg-rose-500/10 border border-rose-500/40 px-2 py-1 rounded-md">REJECTED</span>
         )}
       </div>
     </div>
@@ -321,14 +322,14 @@ const AdminApprovalsPanel: React.FC = () => {
     <div>
       <div className="rounded-xl bg-blue-500/10 border border-blue-500/30 p-3 mb-4 flex gap-2">
         <Info className="w-4 h-4 text-blue-400 flex-shrink-0 mt-0.5" />
-        <div className="text-[11px] text-blue-200 leading-relaxed">
-          <b>Ye data aapne upload nahi kiya — institutes ne khud submit kiya hai.</b><br/>
-          Jab koi institute apna Public Profile ON karti hai, uski request yahan review ke liye aati hai. Isliye bina kuch upload kiye bhi yahan listings dikh sakti hain. Ye platform-wide queue hai, sirf aapka personal data nahi.
+        <div className="text-xs text-blue-200 leading-relaxed">
+          <b>These submissions come directly from registered institutes.</b><br/>
+          Whenever an institution enables its Public Profile, its listing enters this platform-wide review queue.
         </div>
       </div>
 
       <div className="flex items-center justify-between flex-wrap gap-2">
-        <p className="text-xs text-slate-400">Institute listings review karein — approved hi public directory me jaati hain.</p>
+        <p className="text-xs text-slate-400">Review institute listings — only approved profiles appear in the public directory.</p>
         <Button variant="ghost"
           onClick={load}
           className="px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 text-xs font-semibold inline-flex items-center gap-1.5"
@@ -340,22 +341,22 @@ const AdminApprovalsPanel: React.FC = () => {
       <div className="grid grid-cols-3 gap-2.5 my-5">
         <div className="rounded-2xl bg-slate-900 border border-amber-500/40 p-3 text-center">
           <b className="text-xl text-amber-300">{pending.length}</b>
-          <span className="block text-[11px] text-slate-400">Pending review</span>
+          <span className="block text-xs text-slate-400">Pending review</span>
         </div>
         <div className="rounded-2xl bg-slate-900 border border-emerald-500/40 p-3 text-center">
           <b className="text-xl text-emerald-300">{approved.length}</b>
-          <span className="block text-[11px] text-slate-400">Live</span>
+          <span className="block text-xs text-slate-400">Live</span>
         </div>
         <div className="rounded-2xl bg-slate-900 border border-rose-500/40 p-3 text-center">
           <b className="text-xl text-rose-300">{rejected.length}</b>
-          <span className="block text-[11px] text-slate-400">Rejected</span>
+          <span className="block text-xs text-slate-400">Rejected</span>
         </div>
       </div>
 
       {flash && <p className="text-xs text-indigo-200 bg-indigo-500/10 border border-indigo-500/30 rounded-xl px-3 py-2 mb-3">{flash}</p>}
       {!adminConfigured && (
         <p className="text-xs text-amber-200 bg-amber-500/10 border border-amber-500/40 rounded-xl px-3 py-2 mb-3">
-          PLATFORM_ADMIN_EMAIL(S) set nahi hai — dashboard tab se aayi requests yahan dikhengi, par approve sirf env set karne ke baad hoga.
+          PLATFORM_ADMIN_EMAIL(S) is not configured — incoming requests are visible here, but approvals require platform admin configuration.
         </p>
       )}
 
@@ -369,8 +370,8 @@ const AdminApprovalsPanel: React.FC = () => {
         <div className="rounded-2xl border border-amber-500/40 bg-amber-500/5 p-5 text-sm text-amber-200">{error}</div>
       ) : rows.length === 0 ? (
         <div className="rounded-2xl bg-slate-900 border border-slate-800 p-8 text-center">
-          <p className="text-slate-200 font-semibold">Koi listing request nahi hai</p>
-          <p className="text-xs text-slate-400 mt-1">Jaise hi koi institute apna Public Profile ON karegi, wo review ke liye yahan aayegi. Aapne upload nahi kiya to ye empty rahega — ye normal hai.</p>
+          <p className="text-slate-200 font-semibold">No listing requests yet</p>
+          <p className="text-xs text-slate-400 mt-1">When an institution enables its Public Profile, its request will appear here for review.</p>
         </div>
       ) : (
         <div className="space-y-6">
@@ -382,7 +383,7 @@ const AdminApprovalsPanel: React.FC = () => {
             <section key={label}>
               <h2 className="text-sm font-bold text-slate-300 mb-2">{label} ({list.length})</h2>
               {list.length === 0 ? (
-                <p className="text-xs text-slate-500 px-1">— koi nahi</p>
+                <p className="text-xs text-slate-500 px-1">— none</p>
               ) : (
                 <div className="space-y-2.5">
                   {list.map((row) => (
@@ -410,8 +411,8 @@ export const AdminConsoleView: React.FC = () => {
       <div className="flex h-full min-h-0 items-center justify-center bg-slate-950 p-6">
         <div className="max-w-md rounded-3xl border border-slate-800 bg-slate-900 p-8 text-center">
           <ShieldCheck className="mx-auto h-10 w-10 text-slate-500" />
-          <h2 className="mt-4 text-lg font-bold text-slate-100">Platform admin access required</h2>
-          <p className="mt-2 text-sm leading-6 text-slate-400">Is account ke paas platform-admin permission nahi hai. Har sensitive action server par dobara verify hota hai.</p>
+          <h2 className="mt-4 text-lg font-bold text-slate-100">{MESSAGES.admin.accessRequiredTitle}</h2>
+          <p className="mt-2 text-sm leading-6 text-slate-400">{MESSAGES.admin.accessRequiredBody}</p>
         </div>
       </div>
     );
@@ -468,10 +469,10 @@ export const AdminConsoleView: React.FC = () => {
 
   const SidebarNavigation = () => (
     <nav className="custom-scrollbar min-h-0 flex-1 space-y-1 overflow-y-auto px-3 py-4" aria-label="Admin sections">
-      <p className="mb-2 px-3 text-[10px] font-bold uppercase tracking-[0.16em] text-slate-600">Workspace</p>
+      <p className="mb-2 px-3 text-xs font-bold uppercase tracking-[0.16em] text-slate-600">Workspace</p>
       {AREA_ORDER.map((id) => <AreaNavButton key={id} area={AREA_META[id]} active={area === id} onClick={() => goTo(id)} />)}
-      <p className="px-3 pt-4 text-[10px] font-bold uppercase tracking-[0.16em] text-slate-600">Role tools stay unchanged</p>
-      <p className="px-3 pt-1 text-[10px] leading-4 text-slate-600">Existing panels open with their same workflows and safeguards.</p>
+      <p className="px-3 pt-4 text-xs font-bold uppercase tracking-[0.16em] text-slate-600">Role tools stay unchanged</p>
+      <p className="px-3 pt-1 text-xs leading-4 text-slate-600">Existing panels open with their same workflows and safeguards.</p>
     </nav>
   );
 
@@ -487,7 +488,7 @@ export const AdminConsoleView: React.FC = () => {
           <div className="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-blue-500 to-violet-600 text-sm font-black text-white shadow-lg shadow-blue-950/40">SC</div>
           <div className="min-w-0 flex-1">
             <p className="truncate text-sm font-bold text-slate-100">School-Connect</p>
-            <p className="mt-0.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-indigo-300">Platform admin</p>
+            <p className="mt-0.5 text-xs font-semibold uppercase tracking-[0.16em] text-indigo-300">Platform admin</p>
           </div>
           <Button variant="ghost" onClick={() => setMobileNavOpen(false)} className="lg:hidden" aria-label="Close admin menu"><X className="h-4 w-4" /></Button>
         </div>
@@ -499,16 +500,16 @@ export const AdminConsoleView: React.FC = () => {
             <div className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-gradient-to-br from-indigo-500 to-violet-600 text-xs font-bold text-white">{userInitials}</div>
             <div className="min-w-0 flex-1">
               <p className="truncate text-xs font-semibold text-slate-200">{currentUser.name || 'Platform owner'}</p>
-              <p className="truncate text-[10px] text-slate-500">{platformAdminPreview && !platformAdmin ? 'Admin UI preview' : 'Platform Admin'} · {navRole.label}</p>
+              <p className="truncate text-xs text-slate-500">{platformAdminPreview && !platformAdmin ? 'Admin UI preview' : 'Platform Admin'} · {navRole.label}</p>
             </div>
           </div>
           <Button variant="secondary" size="sm" fullWidth align="left" onClick={leaveAdmin} className="h-auto min-h-11 justify-start border border-indigo-400/15 bg-indigo-400/[0.06] text-indigo-100 hover:bg-indigo-400/10" aria-label={`Return to ${navRole.label} account`}>
             <RoleIcon className="h-4 w-4 shrink-0 text-indigo-300" />
-            <span className="min-w-0 flex-1 text-left"><span className="block text-xs font-semibold">Back to {navRole.label} space</span><span className="block text-[10px] font-normal text-slate-500">{navRole.home}</span></span>
+            <span className="min-w-0 flex-1 text-left"><span className="block text-xs font-semibold">Back to {navRole.label} space</span><span className="block text-xs font-normal text-slate-500">{navRole.home}</span></span>
             <ArrowLeft className="h-3.5 w-3.5 text-slate-500" />
           </Button>
           <div className="flex items-center justify-between gap-2">
-            <p className="px-1 text-[9px] leading-4 text-slate-600">{platformAdminPreview && !platformAdmin ? 'Local preview · protected APIs remain restricted' : 'Server-verified admin access'}</p>
+            <p className="px-1 text-xs leading-4 text-slate-600">{platformAdminPreview && !platformAdmin ? 'Local preview · protected APIs remain restricted' : 'Server-verified admin access'}</p>
             <Button variant="ghost" size="sm" onClick={signOut} className="shrink-0 text-rose-300" aria-label="Sign out"><LogOut className="h-3.5 w-3.5" />Sign out</Button>
           </div>
         </div>
@@ -523,7 +524,7 @@ export const AdminConsoleView: React.FC = () => {
                 {React.createElement(module ? MODULE_META[module].icon : AREA_META[area].icon, { className: 'h-4 w-4' })}
               </div>
               <div className="min-w-0">
-                <p className="flex items-center gap-1.5 truncate text-[10px] font-semibold uppercase tracking-[0.15em] text-slate-500">
+                <p className="flex items-center gap-1.5 truncate text-xs font-semibold uppercase tracking-[0.15em] text-slate-500">
                   {module ? AREA_META[area].label : 'Platform workspace'}<ChevronRight className="h-3.5 w-3.5 shrink-0" />Platform admin
                 </p>
                 <h1 className="truncate text-lg font-bold text-slate-100 sm:text-xl">{title}</h1>
@@ -540,7 +541,7 @@ export const AdminConsoleView: React.FC = () => {
                 {theme === 'dark' ? <Sun className="h-4 w-4" aria-hidden="true" /> : <Moon className="h-4 w-4" aria-hidden="true" />}
                 <span className="hidden sm:inline">{theme === 'dark' ? 'Light mode' : 'Dark mode'}</span>
               </Button>
-              <span className={`hidden items-center gap-2 rounded-full border px-3 py-2 text-[11px] font-semibold sm:inline-flex ${platformAdminPreview && !platformAdmin ? 'border-amber-300/20 bg-amber-300/[0.06] text-amber-100' : 'border-emerald-400/15 bg-emerald-400/5 text-emerald-200'}`}>
+              <span className={`hidden items-center gap-2 rounded-full border px-3 py-2 text-xs font-semibold sm:inline-flex ${platformAdminPreview && !platformAdmin ? 'border-amber-300/20 bg-amber-300/[0.06] text-amber-100' : 'border-emerald-400/15 bg-emerald-400/5 text-emerald-200'}`}>
                 <span className={`h-1.5 w-1.5 rounded-full ${platformAdminPreview && !platformAdmin ? 'bg-amber-300' : 'bg-emerald-400'}`} />{platformAdminPreview && !platformAdmin ? 'Preview mode' : 'Owner access'}
               </span>
               {module ? (
@@ -595,7 +596,7 @@ const AreaNavButton: React.FC<{ area: AreaMeta; active: boolean; onClick: () => 
       <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-xl border transition ${active ? 'border-white/10 bg-slate-950/25' : `border-transparent ${area.color} group-hover:bg-slate-800/80`}`}><Icon className="h-4 w-4" /></span>
       <span className="min-w-0 flex-1">
         <span className="block text-xs font-semibold">{area.label}</span>
-        <span className={`mt-0.5 block truncate text-[10px] ${active ? 'text-white/60' : 'text-slate-600'}`}>{area.description}</span>
+        <span className={`mt-0.5 block truncate text-xs ${active ? 'text-white/60' : 'text-slate-600'}`}>{area.description}</span>
       </span>
       {active && <span className="h-1.5 w-1.5 rounded-full bg-current" aria-hidden="true" />}
     </Button>
@@ -603,10 +604,10 @@ const AreaNavButton: React.FC<{ area: AreaMeta; active: boolean; onClick: () => 
 };
 
 const AvailabilityBadge: React.FC<{ availability: Availability }> = ({ availability }) => {
-  if (availability === 'connected') return <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/15 bg-emerald-400/5 px-2.5 py-1.5 text-[10px] font-medium text-emerald-200"><span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />Connected workflow</span>;
-  if (availability === 'server') return <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-400/15 bg-amber-400/5 px-2.5 py-1.5 text-[10px] font-medium text-amber-100"><BellRing className="h-3.5 w-3.5" />Protected server delivery</span>;
-  if (availability === 'secure') return <span className="inline-flex items-center gap-1.5 rounded-full border border-teal-400/20 bg-teal-400/[0.07] px-2.5 py-1.5 text-[10px] font-medium text-teal-100"><ShieldCheck className="h-3.5 w-3.5" />Protected workflow</span>;
-  return <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-700 bg-slate-900/70 px-2.5 py-1.5 text-[10px] font-medium text-slate-400"><CircleHelp className="h-3.5 w-3.5 text-amber-300" />Backend integration preview</span>;
+  if (availability === 'connected') return <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/15 bg-emerald-400/5 px-2.5 py-1.5 text-xs font-medium text-emerald-200"><span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />Connected workflow</span>;
+  if (availability === 'server') return <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-400/15 bg-amber-400/5 px-2.5 py-1.5 text-xs font-medium text-amber-100"><BellRing className="h-3.5 w-3.5" />Protected server delivery</span>;
+  if (availability === 'secure') return <span className="inline-flex items-center gap-1.5 rounded-full border border-teal-400/20 bg-teal-400/[0.07] px-2.5 py-1.5 text-xs font-medium text-teal-100"><ShieldCheck className="h-3.5 w-3.5" />Protected workflow</span>;
+  return <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-700 bg-slate-900/70 px-2.5 py-1.5 text-xs font-medium text-slate-400"><CircleHelp className="h-3.5 w-3.5 text-amber-300" />Backend integration preview</span>;
 };
 
 const HubHero: React.FC<{ area: Exclude<AdminArea, 'overview'>; eyebrow: string; title: string; detail: string; accessory?: React.ReactNode }> = ({ area, eyebrow, title, detail, accessory }) => {
@@ -614,10 +615,9 @@ const HubHero: React.FC<{ area: Exclude<AdminArea, 'overview'>; eyebrow: string;
   const Icon = meta.icon;
   return (
     <section className={`relative isolate overflow-hidden rounded-3xl border border-slate-800 bg-gradient-to-br ${meta.hero} p-5 sm:p-7`}>
-      <div aria-hidden="true" className={`pointer-events-none absolute -right-16 -top-20 -z-10 h-64 w-64 rounded-full ${area === 'communications' ? 'bg-amber-400/10' : area === 'people' ? 'bg-cyan-400/10' : area === 'learning' ? 'bg-violet-400/10' : area === 'operations' ? 'bg-rose-400/10' : 'bg-emerald-400/10'} blur-3xl`} />
       <div className="relative flex flex-wrap items-start justify-between gap-5">
         <div className="max-w-2xl">
-          <p className={`inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.18em] ${meta.color}`}><Icon className="h-3.5 w-3.5" />{eyebrow}</p>
+          <p className={`inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] ${meta.color}`}><Icon className="h-3.5 w-3.5" />{eyebrow}</p>
           <h2 className="mt-3 text-2xl font-bold tracking-tight text-slate-100 sm:text-3xl">{title}</h2>
           <p className="mt-2 max-w-xl text-sm leading-6 text-slate-300">{detail}</p>
         </div>
@@ -651,7 +651,7 @@ const ModuleTile: React.FC<{ id: AdminModule; onNavigate: (id: string) => void; 
           <ArrowUpRight className="h-4 w-4 shrink-0 text-slate-600 transition group-hover:text-slate-200" />
         </div>
         <p className="mt-1.5 text-xs leading-5 text-slate-400">{meta.description}</p>
-        <span className={`mt-3 inline-flex items-center gap-1.5 text-[9px] font-semibold uppercase tracking-wide ${meta.availability === 'connected' ? 'text-emerald-300' : meta.availability === 'server' ? 'text-amber-200' : meta.availability === 'secure' ? 'text-teal-200' : 'text-slate-500'}`}>
+        <span className={`mt-3 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide ${meta.availability === 'connected' ? 'text-emerald-300' : meta.availability === 'server' ? 'text-amber-200' : meta.availability === 'secure' ? 'text-teal-200' : 'text-slate-500'}`}>
           <span className={`h-1.5 w-1.5 rounded-full ${meta.availability === 'connected' ? 'bg-emerald-400' : meta.availability === 'server' ? 'bg-amber-300' : meta.availability === 'secure' ? 'bg-teal-300' : 'bg-slate-600'}`} />{availabilityLabel}
         </span>
       </div>
@@ -661,7 +661,7 @@ const ModuleTile: React.FC<{ id: AdminModule; onNavigate: (id: string) => void; 
 
 const PeopleHub: React.FC<{ onNavigate: (id: string) => void }> = ({ onNavigate }) => (
   <div className="space-y-5" data-testid="admin-hub-people">
-    <HubHero area="people" eyebrow="Identity & institutions" title="People, access, and institute trust" detail="Four focused workflows, grouped together so review, linking, and access work stay easy to find." accessory={<div className="hidden rounded-2xl border border-cyan-300/15 bg-cyan-300/[0.05] p-4 sm:block"><UsersRound className="h-8 w-8 text-cyan-200" /><p className="mt-3 text-[10px] font-semibold uppercase tracking-wide text-cyan-100">People workspace</p></div>} />
+    <HubHero area="people" eyebrow="Identity & institutions" title="People, access, and institute trust" detail="Four focused workflows, grouped together so review, linking, and access work stay easy to find." accessory={<div className="hidden rounded-2xl border border-cyan-300/15 bg-cyan-300/[0.05] p-4 sm:block"><UsersRound className="h-8 w-8 text-cyan-200" /><p className="mt-3 text-xs font-semibold uppercase tracking-wide text-cyan-100">People workspace</p></div>} />
     <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
       {AREA_MODULES.people.map((id) => <ModuleTile key={id} id={id} onNavigate={onNavigate} />)}
     </div>
@@ -670,7 +670,7 @@ const PeopleHub: React.FC<{ onNavigate: (id: string) => void }> = ({ onNavigate 
 
 const LearningHub: React.FC<{ onNavigate: (id: string) => void }> = ({ onNavigate }) => (
   <div className="space-y-5" data-testid="admin-hub-learning">
-    <HubHero area="learning" eyebrow="Academic operations" title="Build the learning journey" detail="Curriculum and authoring tools are collected here. Choose a tool to open its existing workflow; its controls are unchanged." accessory={<div className="hidden w-40 rounded-2xl border border-violet-300/15 bg-slate-950/55 p-3 sm:block"><div className="flex items-center gap-2"><BookOpen className="h-4 w-4 text-violet-300" /><span className="text-[10px] font-semibold text-slate-300">Content studio</span></div><div className="mt-4 space-y-2"><div className="h-1.5 w-full rounded-full bg-slate-800"><div className="h-full w-2/3 rounded-full bg-violet-400/70" /></div><div className="h-1.5 w-3.5/4 rounded-full bg-slate-800" /><div className="h-1.5 w-1/2 rounded-full bg-slate-800" /></div><p className="mt-3 text-[9px] text-slate-600">Tool selector · no extra metrics</p></div>} />
+    <HubHero area="learning" eyebrow="Academic operations" title="Build the learning journey" detail="Curriculum and authoring tools are collected here. Choose a tool to open its existing workflow; its controls are unchanged." accessory={<div className="hidden w-40 rounded-2xl border border-violet-300/15 bg-slate-950/55 p-3 sm:block"><div className="flex items-center gap-2"><BookOpen className="h-4 w-4 text-violet-300" /><span className="text-xs font-semibold text-slate-300">Content studio</span></div><div className="mt-4 space-y-2"><div className="h-1.5 w-full rounded-full bg-slate-800"><div className="h-full w-2/3 rounded-full bg-violet-400/70" /></div><div className="h-1.5 w-3.5/4 rounded-full bg-slate-800" /><div className="h-1.5 w-1/2 rounded-full bg-slate-800" /></div><p className="mt-3 text-xs text-slate-600">Tool selector · no extra metrics</p></div>} />
     <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
       {AREA_MODULES.learning.map((id) => <ModuleTile key={id} id={id} onNavigate={onNavigate} />)}
     </div>
@@ -684,7 +684,7 @@ const CommunicationsHub: React.FC<{ onNavigate: (id: string) => void }> = ({ onN
       <ModuleTile id="notifications" onNavigate={onNavigate} variant="wide" />
       <div className="max-w-sm rounded-2xl border border-slate-800 bg-slate-900/70 p-4">
         <p className="text-xs font-semibold text-slate-200">Scope, kept honest</p>
-        <p className="mt-2 text-[11px] leading-5 text-slate-500">This publishes in-app notices, not edits to landing pages, FAQs, or legal copy. Those website files remain repository-managed; closed-app Web Push also needs VAPID subscriptions.</p>
+        <p className="mt-2 text-xs leading-5 text-slate-500">This publishes in-app notices, not edits to landing pages, FAQs, or legal copy. Those website files remain repository-managed; closed-app Web Push also needs VAPID subscriptions.</p>
       </div>
     </div>
     <div className="flex flex-wrap items-start gap-3 rounded-2xl border border-amber-300/10 bg-amber-300/[0.035] p-4 text-xs leading-5 text-amber-100/70">
@@ -696,7 +696,7 @@ const CommunicationsHub: React.FC<{ onNavigate: (id: string) => void }> = ({ onN
 
 const OperationsHub: React.FC<{ onNavigate: (id: string) => void }> = ({ onNavigate }) => (
   <div className="space-y-5" data-testid="admin-hub-operations">
-    <HubHero area="operations" eyebrow="Service desk" title="Operations, without the tab overload" detail="Store payments, public review safety, and the scoped action audit are grouped here. Buyer complaints stay inside Store & payments." accessory={<div className="hidden items-center gap-2 rounded-xl border border-rose-300/15 bg-rose-300/[0.05] px-3 py-2 sm:flex"><ShieldAlert className="h-4 w-4 text-rose-300" /><span className="text-[10px] font-semibold text-rose-100">Protected workflows</span></div>} />
+    <HubHero area="operations" eyebrow="Service desk" title="Operations, without the tab overload" detail="Store payments, public review safety, and the scoped action audit are grouped here. Buyer complaints stay inside Store & payments." accessory={<div className="hidden items-center gap-2 rounded-xl border border-rose-300/15 bg-rose-300/[0.05] px-3 py-2 sm:flex"><ShieldAlert className="h-4 w-4 text-rose-300" /><span className="text-xs font-semibold text-rose-100">Protected workflows</span></div>} />
     <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
       {AREA_MODULES.operations.map((id) => <ModuleTile key={id} id={id} onNavigate={onNavigate} />)}
     </div>

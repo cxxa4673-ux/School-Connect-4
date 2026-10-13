@@ -78,7 +78,7 @@ export const SolutionPanel: React.FC<SolutionPanelProps> = ({
           }`}
           data-testid="solution-concept-box"
         >
-          <div className="flex flex-wrap items-center gap-2 text-[11px]">
+          <div className="flex flex-wrap items-center gap-2 text-xs">
             <span className={`font-bold uppercase tracking-wide flex items-center gap-1 ${dark ? 'text-blue-300' : 'text-blue-700 dark:text-blue-300'}`}>
               <Lightbulb className="w-3.5 h-3.5" /> Concept tested
             </span>
@@ -121,21 +121,21 @@ export const SolutionPanel: React.FC<SolutionPanelProps> = ({
 
       {!hideLinks && knowledge && (
         <div className="flex flex-wrap items-center gap-2 pt-1">
-          <span className={`text-[11px] ${dark ? 'text-slate-400' : 'text-slate-500'}`}>Revise this chapter:</span>
-          <Button variant="ghost" type="button" onClick={() => open('notes')} className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] font-semibold text-slate-200">
+          <span className={`text-xs ${dark ? 'text-slate-400' : 'text-slate-500'}`}>Revise this chapter:</span>
+          <Button variant="ghost" type="button" onClick={() => open('notes')} className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-200">
             <BookOpen className="w-3.5 h-3.5 text-emerald-300" /> Lecture notes
           </Button>
-          <Button variant="ghost" type="button" onClick={() => open('formulas')} className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] font-semibold text-slate-200">
+          <Button variant="ghost" type="button" onClick={() => open('formulas')} className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-200">
             <Sigma className="w-3.5 h-3.5 text-cyan-300" /> Formula sheet
           </Button>
-          <Button variant="ghost" type="button" onClick={() => open('map')} className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] font-semibold text-slate-200">
+          <Button variant="ghost" type="button" onClick={() => open('map')} className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-200">
             <Network className="w-3.5 h-3.5 text-purple-300" /> Concept map
           </Button>
-          <Button variant="ghost" type="button" onClick={openDeck} className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] font-semibold text-slate-200">
+          <Button variant="ghost" type="button" onClick={openDeck} className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-200">
             <Brain className="w-3.5 h-3.5 text-amber-300" /> Chapter flashcards
           </Button>
           {onSaveFlashcard && (
-            <Button variant="ghost" type="button" onClick={onSaveFlashcard} className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] font-semibold text-slate-200">
+            <Button variant="ghost" type="button" onClick={onSaveFlashcard} className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-200">
               <Plus className="w-3.5 h-3.5 text-cyan-300" /> Save as flashcard
             </Button>
           )}
@@ -143,7 +143,7 @@ export const SolutionPanel: React.FC<SolutionPanelProps> = ({
       )}
       {!hideLinks && !knowledge && onSaveFlashcard && (
         <div className="flex flex-wrap items-center gap-2 pt-1">
-          <Button variant="ghost" type="button" onClick={onSaveFlashcard} className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] font-semibold text-slate-200">
+          <Button variant="ghost" type="button" onClick={onSaveFlashcard} className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-200">
             <Plus className="w-3.5 h-3.5 text-cyan-300" /> Save as flashcard
           </Button>
         </div>

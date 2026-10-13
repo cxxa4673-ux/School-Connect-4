@@ -50,9 +50,9 @@ function classesFor(variant: PhoneOtpVariant) {
   const light = variant === 'light';
   return {
     input: light
-      ? 'w-full bg-slate-50 border border-slate-200 rounded-lg py-2.5 px-3 text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500/60 transition'
-      : 'w-full bg-slate-800 border border-slate-700 rounded-lg py-2.5 px-3 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500/40 focus:border-blue-500/60 transition',
-    label: light ? 'block text-slate-500 mb-1 text-xs font-medium' : 'block text-slate-400 mb-1 text-xs',
+      ? 'w-full bg-slate-50 border border-slate-200 rounded-lg min-h-12 py-3 px-3 text-base text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500/60 transition'
+      : 'w-full bg-slate-800 border border-slate-700 rounded-lg min-h-12 py-3 px-3 text-base text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/40 focus:border-blue-500/60 transition',
+    label: light ? 'block text-slate-500 mb-1 text-xs font-medium' : 'block text-slate-300 mb-1.5 text-sm font-semibold',
     chip: light
       ? 'inline-flex items-center gap-1.5 text-xs font-semibold px-2 py-1 rounded bg-slate-100 border border-slate-200 text-slate-800'
       : 'inline-flex items-center gap-1.5 text-xs font-semibold px-2 py-1 rounded bg-slate-800 border border-slate-700 text-slate-300',
@@ -61,14 +61,14 @@ function classesFor(variant: PhoneOtpVariant) {
       : 'p-2 rounded-lg bg-slate-800/80 border border-slate-700/60 text-slate-300 text-xs flex items-center justify-between gap-2',
     error: light
       ? 'py-2.5 px-3 rounded-lg bg-rose-500/10 border border-rose-500/40 text-rose-600 text-xs'
-      : 'py-2.5 px-3 rounded-lg bg-rose-500/10 border border-rose-500/40 text-rose-300 text-xs',
+      : 'py-2.5 px-3 rounded-lg bg-rose-500/10 border border-rose-500/40 text-rose-300 text-sm',
     status: light
       ? 'py-2.5 px-3 rounded-lg bg-emerald-500/10 border border-emerald-500/40 text-emerald-700 text-xs flex items-center gap-2'
-      : 'py-2.5 px-3 rounded-lg bg-emerald-500/10 border border-emerald-500/40 text-emerald-300 text-xs flex items-center gap-2',
-    hint: light ? 'text-xs text-slate-500 mt-1' : 'text-xs text-slate-500 mt-1',
+      : 'py-2.5 px-3 rounded-lg bg-emerald-500/10 border border-emerald-500/40 text-emerald-300 text-sm flex items-center gap-2',
+    hint: light ? 'text-xs text-slate-500 mt-1.5' : 'text-xs leading-relaxed text-slate-400 mt-1.5',
     select: light
-      ? 'bg-slate-50 border border-slate-200 rounded-lg px-2 py-2.5 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/40'
-      : 'bg-slate-800 border border-slate-700 rounded-lg px-2 py-2.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-blue-500/40',
+      ? 'bg-slate-50 border border-slate-200 rounded-lg min-h-12 px-2 py-3 text-base text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/40'
+      : 'bg-slate-800 border border-slate-700 rounded-lg min-h-12 px-2 py-3 text-base text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500/40',
     icon: light ? 'text-slate-400' : 'text-slate-500',
     foot: light ? 'flex items-center justify-between text-xs text-slate-500' : 'flex items-center justify-between text-xs text-slate-400',
   };

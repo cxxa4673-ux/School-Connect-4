@@ -66,12 +66,12 @@ export const AudioPlayerBubble: React.FC<AudioPlayerBubbleProps> = ({ duration =
             : 'bg-slate-900/60 border border-slate-700 text-slate-100'
         }`}
       >
-        <span className="flex items-center gap-1 text-[10px] font-mono shrink-0 opacity-80">
+        <span className="flex items-center gap-1 text-xs font-mono shrink-0 opacity-80">
           <Volume2 className="w-3 h-3" />
           <span>Voice Note</span>
         </span>
         <audio ref={audioRef} controls src={src} preload="metadata" className="flex-1 min-w-0" />
-        <span className="text-[10px] font-mono shrink-0 opacity-80">{duration}</span>
+        <span className="text-xs font-mono shrink-0 opacity-80">{duration}</span>
       </div>
     );
   }
@@ -120,7 +120,7 @@ export const AudioPlayerBubble: React.FC<AudioPlayerBubbleProps> = ({ duration =
           })}
         </div>
 
-        <div className="flex items-center justify-between text-[10px] opacity-80 font-mono">
+        <div className="flex items-center justify-between text-xs opacity-80 font-mono">
           <span className="flex items-center gap-1">
             <Volume2 className="w-2.5 h-2.5" />
             <span>Voice Note</span>

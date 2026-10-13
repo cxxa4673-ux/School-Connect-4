@@ -22,7 +22,6 @@ import {
 } from '../../lib/activity';
 import type { DailyGoal, TestAttempt } from '../../types';
 
-// ✨ Animation: cell entrance — quick springy pop when the calendar mounts
 const cellVariants = {
   hidden: { opacity: 0, scale: 0.4 },
   show: (i: number) => ({
@@ -106,7 +105,7 @@ export const HeatmapCalendar: React.FC<HeatmapCalendarProps> = ({
           </div>
           <h3 className="text-sm font-bold text-white tracking-tight">Study Activity Heatmap</h3>
         </div>
-        <span className="text-[10px] text-slate-400 font-mono">
+        <span className="text-xs text-slate-400 font-mono">
           {summary.activeDays} active day{summary.activeDays === 1 ? '' : 's'} · last {weeks} weeks
         </span>
       </div>
@@ -117,21 +116,21 @@ export const HeatmapCalendar: React.FC<HeatmapCalendarProps> = ({
           <Flame className="w-4 h-4 text-amber-400 fill-amber-400 shrink-0" />
           <div className="min-w-0">
             <div className="text-sm font-black text-amber-300 leading-none">{summary.currentStreak}</div>
-            <div className="text-[9px] text-slate-400 mt-0.5">day streak</div>
+            <div className="text-xs text-slate-400 mt-0.5">day streak</div>
           </div>
         </div>
         <div className="flex items-center gap-2 p-2 rounded-lg bg-slate-800/60 border border-slate-800">
           <Trophy className="w-4 h-4 text-emerald-400 shrink-0" />
           <div className="min-w-0">
             <div className="text-sm font-black text-emerald-300 leading-none">{summary.longestStreak}</div>
-            <div className="text-[9px] text-slate-400 mt-0.5">longest run</div>
+            <div className="text-xs text-slate-400 mt-0.5">longest run</div>
           </div>
         </div>
         <div className="flex items-center gap-2 p-2 rounded-lg bg-slate-800/60 border border-slate-800">
           <Target className="w-4 h-4 text-cyan-400 shrink-0" />
           <div className="min-w-0">
-            <div className="text-sm font-black text-cyan-300 leading-none">{summary.consistency}<span className="text-[10px]">/7</span></div>
-            <div className="text-[9px] text-slate-400 mt-0.5">days/wk avg</div>
+            <div className="text-sm font-black text-cyan-300 leading-none">{summary.consistency}<span className="text-xs">/7</span></div>
+            <div className="text-xs text-slate-400 mt-0.5">days/wk avg</div>
           </div>
         </div>
       </div>
@@ -140,7 +139,7 @@ export const HeatmapCalendar: React.FC<HeatmapCalendarProps> = ({
       <div className="overflow-x-auto no-scrollbar">
         <div className="inline-block min-w-full">
           {/* Month labels */}
-          <div className="flex pl-7 mb-1 text-[9px] text-slate-500 font-medium" style={{ height: 12 }}>
+          <div className="flex pl-7 mb-1 text-xs text-slate-500 font-medium" style={{ height: 12 }}>
             {columns.map((_, colIdx) => {
               const label = monthLabels.find((l) => l.col === colIdx);
               return (
@@ -155,7 +154,7 @@ export const HeatmapCalendar: React.FC<HeatmapCalendarProps> = ({
             {/* Weekday labels column */}
             <div className="flex flex-col gap-[3px] mr-1">
               {WEEKDAYS.map((wd, i) => (
-                <div key={i} className="h-[11px] sm:h-[13px] text-[8px] text-slate-500 leading-[13px] w-5">
+                <div key={i} className="h-[11px] sm:h-[13px] text-xs text-slate-500 leading-[13px] w-5">
                   {wd}
                 </div>
               ))}
@@ -173,7 +172,6 @@ export const HeatmapCalendar: React.FC<HeatmapCalendarProps> = ({
                       variants={cellVariants}
                       initial="hidden"
                       animate="show"
-                      // ✨ Animation: heatmap cells pop in with a fast spring
                       onMouseEnter={() => !day.isFuture && setHovered(day)}
                       onMouseLeave={() => setHovered(null)}
                       className={`relative h-[11px] w-[11px] sm:h-[13px] sm:w-[13px] rounded-xs transition-colors ${
@@ -190,7 +188,7 @@ export const HeatmapCalendar: React.FC<HeatmapCalendarProps> = ({
           </div>
 
           {/* Legend */}
-          <div className="flex items-center justify-end gap-1.5 mt-3 text-[9px] text-slate-500">
+          <div className="flex items-center justify-end gap-1.5 mt-3 text-xs text-slate-500">
             <span>Less</span>
             {[0, 1, 2, 3, 4].map((lvl) => (
               <span key={lvl} className={`h-[10px] w-[10px] rounded-xs ${LEVEL_BG[lvl]}`} />
@@ -201,7 +199,7 @@ export const HeatmapCalendar: React.FC<HeatmapCalendarProps> = ({
       </div>
 
       {/* Hover detail line (also readable on touch, via title) */}
-      <div className="mt-2 h-4 text-[11px] text-slate-400 font-mono">
+      <div className="mt-2 h-4 text-xs text-slate-400 font-mono">
         {hovered ? tooltipText(hovered) : '\u00A0'}
       </div>
     </div>

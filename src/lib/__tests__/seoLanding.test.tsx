@@ -287,4 +287,30 @@ describe('public SEO guide (?view=revise&guide=1, signed out)', () => {
     await waitFor(() => expect(document.body.textContent).toMatch(/Institute/i));
     expect(document.body.textContent).not.toMatch(/Key takeaway/i);
   });
+
+  it('keeps public/landing.html, index.html and sitemap.xml aligned and indexable', async () => {
+    const fs = await import('node:fs');
+    const path = await import('node:path');
+    const root = process.cwd();
+    const landingHtml = fs.readFileSync(path.join(root, 'public/landing.html'), 'utf8');
+    const indexHtml = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+    const sitemapXml = fs.readFileSync(path.join(root, 'public/sitemap.xml'), 'utf8');
+
+    expect(landingHtml).not.toMatch(/noindex/i);
+    expect(landingHtml).toMatch(/<title>School-Connect \| CBT Mocks &amp; PYQ Bank for JEE, NEET<\/title>/);
+    expect(landingHtml).toMatch(/<meta name="description" content="[^"]{110,165}">/);
+    expect(landingHtml).toContain('<link rel="canonical" href="https://school-connect-4-bvtv.vercel.app/landing.html">');
+    expect(landingHtml).toContain('<meta property="og:title"');
+    expect(landingHtml).toContain('<meta property="og:description"');
+    expect(landingHtml).toContain('<meta property="og:image" content="https://school-connect-4-bvtv.vercel.app/og/og-default.png">');
+    expect(landingHtml).toContain('<meta name="twitter:card" content="summary_large_image">');
+
+    // index.html redirects signed-out visitors at bare / in <head> before /src/main.tsx
+    const redirectIdx = indexHtml.indexOf("loc.replace('/landing.html')");
+    const mainScriptIdx = indexHtml.indexOf('/src/main.tsx');
+    expect(redirectIdx).toBeGreaterThan(0);
+    expect(redirectIdx).toBeLessThan(mainScriptIdx);
+    expect(indexHtml).toContain('<link rel="canonical" href="https://school-connect-4-bvtv.vercel.app/landing.html" />');
+    expect(sitemapXml).toContain('<loc>https://school-connect-4-bvtv.vercel.app/landing.html</loc>');
+  });
 });

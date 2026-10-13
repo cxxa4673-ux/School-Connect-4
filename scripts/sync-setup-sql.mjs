@@ -24,7 +24,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = path.join(ROOT, 'supabase', 'dashboard_setup.sql');
-const OUT_DIR = path.join(ROOT, 'public');
+const OUT_DIR = path.join(ROOT, 'supabase', 'setup');
 /* Rebalanced 2026-09-19 (S-5): with the old anchors part 4 carried every
  * hardening migration since 012 — 165 KB in one paste, twice the size the
  * original split existed to avoid. These three anchors keep every part under
@@ -96,6 +96,7 @@ const expected = {
 };
 
 const check = process.argv.includes('--check');
+if (!check) fs.mkdirSync(OUT_DIR, { recursive: true });
 let drifted = [];
 for (const [name, content] of Object.entries(expected)) {
   const file = path.join(OUT_DIR, name);
@@ -103,10 +104,10 @@ for (const [name, content] of Object.entries(expected)) {
   if (current === content) continue;
   drifted.push(name);
   if (check) {
-    console.error(`[sync-setup-sql] DRIFT: public/${name} does not match supabase/dashboard_setup.sql`);
+    console.error(`[sync-setup-sql] DRIFT: supabase/setup/${name} does not match supabase/dashboard_setup.sql`);
   } else {
     fs.writeFileSync(file, content);
-    console.log(`[sync-setup-sql] wrote public/${name} (${(content.length / 1024).toFixed(1)} KB)`);
+    console.log(`[sync-setup-sql] wrote supabase/setup/${name} (${(content.length / 1024).toFixed(1)} KB)`);
   }
 }
 if (check) {
@@ -114,7 +115,7 @@ if (check) {
     console.error('[sync-setup-sql] run `npm run sync:setup-sql` to regenerate, then commit.');
     process.exit(1);
   }
-  console.log('[sync-setup-sql] public setup SQL copies are in sync with supabase/dashboard_setup.sql ✔');
+  console.log('[sync-setup-sql] supabase/setup SQL copies are in sync with supabase/dashboard_setup.sql ✔');
 } else if (!drifted.length) {
   console.log('[sync-setup-sql] already in sync — nothing rewritten.');
 }

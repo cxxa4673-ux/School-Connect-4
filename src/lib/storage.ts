@@ -1,3 +1,4 @@
+import { logger } from './logger';
 /**
  * Unified Storage Layer - IndexedDB with localStorage fallback
  * 
@@ -43,7 +44,7 @@ async function openDB(): Promise<IDBDatabase> {
     const request = indexedDB.open(DB_NAME, DB_VERSION);
 
     request.onerror = () => {
-      console.error('[storage] Failed to open IndexedDB:', request.error);
+      logger.error('[storage] Failed to open IndexedDB:', request.error);
       reject(request.error);
     };
 
@@ -122,7 +123,7 @@ export async function get<T>(store: StoreName, key: string): Promise<T | null> {
       request.onerror = () => reject(request.error);
     });
   } catch (error) {
-    console.warn(`[storage] get failed for ${store}/${key}:`, error);
+    logger.warn(`[storage] get failed for ${store}/${key}:`, error);
     return null;
   }
 }
@@ -142,7 +143,7 @@ export async function put<T>(store: StoreName, data: T): Promise<boolean> {
       request.onerror = () => reject(request.error);
     });
   } catch (error) {
-    console.warn(`[storage] put failed for ${store}:`, error);
+    logger.warn(`[storage] put failed for ${store}:`, error);
     return false;
   }
 }
@@ -162,7 +163,7 @@ export async function del(store: StoreName, key: string): Promise<boolean> {
       request.onerror = () => reject(request.error);
     });
   } catch (error) {
-    console.warn(`[storage] delete failed for ${store}/${key}:`, error);
+    logger.warn(`[storage] delete failed for ${store}/${key}:`, error);
     return false;
   }
 }
@@ -182,7 +183,7 @@ export async function getAll<T>(store: StoreName): Promise<T[]> {
       request.onerror = () => reject(request.error);
     });
   } catch (error) {
-    console.warn(`[storage] getAll failed for ${store}:`, error);
+    logger.warn(`[storage] getAll failed for ${store}:`, error);
     return [];
   }
 }
@@ -193,7 +194,7 @@ export async function getAll<T>(store: StoreName): Promise<T[]> {
 export async function getByIndex<T>(
   store: StoreName,
   indexName: string,
-  value: any
+  value: IDBValidKey | IDBKeyRange
 ): Promise<T[]> {
   try {
     const db = await openDB();
@@ -207,7 +208,7 @@ export async function getByIndex<T>(
       request.onerror = () => reject(request.error);
     });
   } catch (error) {
-    console.warn(`[storage] getByIndex failed for ${store}/${indexName}:`, error);
+    logger.warn(`[storage] getByIndex failed for ${store}/${indexName}:`, error);
     return [];
   }
 }
@@ -227,7 +228,7 @@ export async function clear(store: StoreName): Promise<boolean> {
       request.onerror = () => reject(request.error);
     });
   } catch (error) {
-    console.warn(`[storage] clear failed for ${store}:`, error);
+    logger.warn(`[storage] clear failed for ${store}:`, error);
     return false;
   }
 }
@@ -247,7 +248,7 @@ export async function count(store: StoreName): Promise<number> {
       request.onerror = () => reject(request.error);
     });
   } catch (error) {
-    console.warn(`[storage] count failed for ${store}:`, error);
+    logger.warn(`[storage] count failed for ${store}:`, error);
     return 0;
   }
 }
@@ -259,15 +260,15 @@ export async function count(store: StoreName): Promise<number> {
  */
 export async function initializeStorage(): Promise<boolean> {
   if (!isIndexedDBAvailable()) {
-    if (import.meta.env.DEV) console.info('[storage] IndexedDB unavailable — using localStorage fallback');
+    if (import.meta.env.DEV) logger.info('[storage] IndexedDB unavailable — using localStorage fallback');
     return false;
   }
   try {
     await openDB();
-    if (import.meta.env.DEV) console.info('[storage] IndexedDB initialized');
+    if (import.meta.env.DEV) logger.info('[storage] IndexedDB initialized');
     return true;
   } catch (error) {
-    console.warn('[storage] IndexedDB init failed — using localStorage fallback:', error);
+    logger.warn('[storage] IndexedDB init failed — using localStorage fallback:', error);
     return false;
   }
 }

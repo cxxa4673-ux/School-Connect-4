@@ -9,6 +9,7 @@
  * JS bundle).
  */
 
+import { logger } from '../lib/logger';
 import { UserRole, ExamType, TestAttempt, UserProfile, SyllabusChapter, SubjectName, AIChatMessage } from '../types';
 import { AI_UNAVAILABLE, forViewer, userFacingMessage } from '../lib/userFacingError';
 
@@ -402,7 +403,7 @@ export async function askAI(
     // in full, because `text` is rendered as an AI chat bubble and `error` is
     // surfaced by callers: neither field is a place to name a missing
     // FREEAI_API_KEY or a Supabase RLS denial to a student.
-    console.error('AI Service Error:', error);
+    logger.error('AI Service Error:', error);
     const why = String((error as Error)?.message || error || 'unknown error');
     return {
       text: forViewer(

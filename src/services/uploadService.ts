@@ -7,6 +7,7 @@
  * local preview (data URL for images, object URL otherwise).
  */
 
+import { logger } from '../lib/logger';
 import { getStorageMode, serverDataPlaneAvailable } from '../lib/config';
 import { authorizedFetch, authFailureMessage } from './serverAuth';
 
@@ -145,7 +146,7 @@ export async function uploadChatFile(file: File): Promise<UploadResult> {
     } catch (err) {
       // The storage backend refused or is missing — a local preview still lets
       // the message go out on this device, which beats a dead attach button.
-      console.warn('[upload] server upload failed, falling back to a local preview:', (err as Error)?.message);
+      logger.warn('[upload] server upload failed, falling back to a local preview:', (err as Error)?.message);
     }
   }
 

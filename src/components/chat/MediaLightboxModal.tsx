@@ -44,7 +44,7 @@ export const MediaLightboxModal: React.FC<MediaLightboxModalProps> = ({ attachme
         <div className="flex items-center gap-2">
           {attachment.type === 'image' && (
             <>
-              {/* Audit #3: these two carried a `title` and nothing else. A title
+              {/* these two carried a `title` and nothing else. A title
                   is only a last-resort accessible name, so each now has a real
                   `aria-label` as well as the shared ghost geometry. */}
               <Button

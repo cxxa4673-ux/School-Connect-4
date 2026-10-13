@@ -48,4 +48,22 @@ describe('ThemeProvider root theme ownership', () => {
     });
     expect(localStorage.getItem('sc_theme_v2')).toBe('dark');
   });
+
+  it('updates theme-color and color-scheme meta tags when theme changes', async () => {
+    document.head.innerHTML =
+      '<meta name="theme-color" content="#020617" /><meta name="color-scheme" content="dark light" />';
+    render(<ThemeProvider><ThemeProbe /></ThemeProvider>);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Current theme: dark' }));
+    await waitFor(() => {
+      expect(document.querySelector('meta[name="theme-color"]')?.getAttribute('content')).toBe('#f8fafc');
+      expect(document.querySelector('meta[name="color-scheme"]')?.getAttribute('content')).toBe('light');
+    });
+
+    fireEvent.click(screen.getByRole('button', { name: 'Current theme: light' }));
+    await waitFor(() => {
+      expect(document.querySelector('meta[name="theme-color"]')?.getAttribute('content')).toBe('#020617');
+      expect(document.querySelector('meta[name="color-scheme"]')?.getAttribute('content')).toBe('dark');
+    });
+  });
 });

@@ -25,7 +25,6 @@ export const Skeleton: React.FC<React.HTMLAttributes<HTMLDivElement> & { rounded
     aria-hidden="true"
     {...rest}
   >
-    {/* ✨ Animation: light sweep travels across the block on a 1.4s loop */}
     <motion.div
       className="absolute inset-0 -translate-x-full"
       style={{

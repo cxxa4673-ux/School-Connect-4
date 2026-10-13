@@ -119,7 +119,8 @@ describe('AppContext wiring (source scan)', () => {
     expect(fn).toContain('requestAutomaticSignOut()');
     // Refused → put the device shell up, label it honestly, back off, keep
     // repairing, and never reach the sign-out below.
-    const refused = fn.slice(fn.indexOf('if (!guard.allowed) {'), fn.indexOf('console.warn('));
+    const warnIdx = fn.indexOf('logger.warn(') !== -1 ? fn.indexOf('logger.warn(') : fn.indexOf('console.warn(');
+    const refused = fn.slice(fn.indexOf('if (!guard.allowed) {'), warnIdx);
     expect(refused).toContain('restoreLocalSession()');
     expect(refused).toContain("noteSessionBacking(kept ? 'local' : 'none')");
     expect(refused).toContain('setIsAuthenticated(true)');

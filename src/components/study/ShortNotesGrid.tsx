@@ -98,7 +98,6 @@ export const ShortNotesGrid: React.FC<ShortNotesGridProps> = ({
     const k = items.find((x) => x.id === focusKnowledgeId);
     if (k && subject !== 'All' && k.subject !== subject) setSubject('All');
     window.setTimeout(() => document.getElementById(`notes-${focusKnowledgeId}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [focusKnowledgeId, items]);
   useEffect(() => {
     if (!flash) return;
@@ -150,7 +149,7 @@ export const ShortNotesGrid: React.FC<ShortNotesGridProps> = ({
               key={cls}
               type="button"
               onClick={() => setClassFilter(cls)}
-              className={`px-2.5 py-1 rounded-md text-[11px] font-bold transition ${
+              className={`px-2.5 py-1 rounded-md text-xs font-bold transition ${
                 classFilter === cls ? 'bg-cyan-600 text-white shadow-sm' : 'text-slate-400 hover:text-slate-200'
               }`}
               stateful
@@ -163,7 +162,7 @@ export const ShortNotesGrid: React.FC<ShortNotesGridProps> = ({
         {/* Subject Filter Toggle */}
         <div className="flex items-center gap-1 bg-slate-800/80 border border-slate-700 rounded-lg p-1">
           {(['All', ...scopedSubjects] as (SubjectName | 'All')[]).map((s) => (
-            <Button variant="ghost" key={s} type="button" onClick={() => setSubject(s)} className={`px-2.5 py-1 rounded-md text-[11px] font-bold transition ${subject === s ? 'bg-cyan-600 text-white' : 'text-slate-400 hover:text-slate-200'}`} stateful>
+            <Button variant="ghost" key={s} type="button" onClick={() => setSubject(s)} className={`px-2.5 py-1 rounded-md text-xs font-bold transition ${subject === s ? 'bg-cyan-600 text-white' : 'text-slate-400 hover:text-slate-200'}`} stateful>
               {s}
             </Button>
           ))}
@@ -196,12 +195,12 @@ export const ShortNotesGrid: React.FC<ShortNotesGridProps> = ({
                     <div className="flex items-center justify-between gap-2">
                       <div>
                         <div className="text-sm font-bold text-white">{it.chapter}</div>
-                        <div className="text-[10px] text-slate-400">
+                        <div className="text-xs text-slate-400">
                           {it.subject} · {it.notes!.source === 'ai' ? 'AI-written for your weak sub-topics' : 'editorial notes, weak sub-topics first'}
                           {it.topics.length ? ` · ${it.topics.join(', ')}` : ''}
                         </div>
                       </div>
-                      <Button variant="ghost" type="button" onClick={() => setOpenPackNote(expanded ? null : it.key)} className="text-[11px] font-bold text-cyan-300 hover:underline">
+                      <Button variant="ghost" type="button" onClick={() => setOpenPackNote(expanded ? null : it.key)} className="text-xs font-bold text-cyan-300 hover:underline">
                         {expanded ? 'Hide' : 'Read'}
                       </Button>
                     </div>
@@ -230,25 +229,25 @@ export const ShortNotesGrid: React.FC<ShortNotesGridProps> = ({
             >
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-1.5 flex-wrap">
-                  <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${SUBJECT_TONE[k.subject] || 'bg-slate-800 text-slate-300 border-slate-700'}`}>{k.subject}</span>
+                  <span className={`text-xs font-bold px-2 py-0.5 rounded-full border ${SUBJECT_TONE[k.subject] || 'bg-slate-800 text-slate-300 border-slate-700'}`}>{k.subject}</span>
                   {k.classLevel && (
-                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full border bg-slate-800 text-slate-300 border-slate-700 font-mono">
+                    <span className="text-xs font-bold px-2 py-0.5 rounded-full border bg-slate-800 text-slate-300 border-slate-700 font-mono">
                       {k.classLevel}
                     </span>
                   )}
                 </div>
-                <span className="text-[10px] text-slate-400">{readMinutes(k)} min read{k.weightage ? ` · ${k.weightage}` : ''}</span>
+                <span className="text-xs text-slate-400">{readMinutes(k)} min read{k.weightage ? ` · ${k.weightage}` : ''}</span>
               </div>
               <Button variant="ghost" type="button" fullWidth wrap onClick={() => setOpen(expanded ? null : k.id)} className="flex-col items-stretch text-left">
                 <h4 className="text-sm font-bold text-white leading-snug flex items-start justify-between gap-2">
                   <span>{k.chapter}</span>
                   {expanded ? <ChevronDown className="w-4 h-4 text-slate-500 shrink-0" /> : <ChevronRight className="w-4 h-4 text-slate-500 shrink-0" />}
                 </h4>
-                {!expanded && <p className="text-[11px] text-slate-400 mt-1 leading-relaxed line-clamp-3">{k.summary}</p>}
+                {!expanded && <p className="text-xs text-slate-400 mt-1 leading-relaxed line-clamp-3">{k.summary}</p>}
               </Button>
 
               {!expanded && k.notes[0] && (
-                <ul className="space-y-1 text-[11px] text-slate-300">
+                <ul className="space-y-1 text-xs text-slate-300">
                   {k.notes[0].points.slice(0, 3).map((p, i) => (
                     <li key={i} className="flex items-start gap-1.5"><span className="text-cyan-400 mt-0.5">•</span><span className="line-clamp-2">{p}</span></li>
                   ))}
@@ -259,8 +258,8 @@ export const ShortNotesGrid: React.FC<ShortNotesGridProps> = ({
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
                   {k.notes.map((n, i) => (
                     <div key={i} className="p-3 rounded-xl bg-slate-950 border border-slate-800">
-                      <div className="text-[11px] font-bold text-cyan-300 mb-1.5">{n.heading}</div>
-                      <ul className="space-y-1 text-[11px] text-slate-300 leading-relaxed">
+                      <div className="text-xs font-bold text-cyan-300 mb-1.5">{n.heading}</div>
+                      <ul className="space-y-1 text-xs text-slate-300 leading-relaxed">
                         {n.points.map((p, j) => (
                           <li key={j} className="flex items-start gap-1.5"><span className="text-cyan-400 mt-0.5">•</span><span>{p}</span></li>
                         ))}
@@ -269,8 +268,8 @@ export const ShortNotesGrid: React.FC<ShortNotesGridProps> = ({
                   ))}
                   {k.mistakes.length > 0 && (
                     <div className="p-3 rounded-xl bg-amber-950/30 border border-amber-500/30">
-                      <div className="text-[11px] font-bold text-amber-300 mb-1.5 flex items-center gap-1"><TriangleAlert className="w-3.5 h-3.5" /> Common mistakes</div>
-                      <ul className="space-y-1 text-[11px] text-slate-300 leading-relaxed">
+                      <div className="text-xs font-bold text-amber-300 mb-1.5 flex items-center gap-1"><TriangleAlert className="w-3.5 h-3.5" /> Common mistakes</div>
+                      <ul className="space-y-1 text-xs text-slate-300 leading-relaxed">
                         {k.mistakes.map((m, j) => (
                           <li key={j} className="flex items-start gap-1.5"><span className="text-amber-400 mt-0.5">•</span><span>{m}</span></li>
                         ))}
@@ -279,8 +278,8 @@ export const ShortNotesGrid: React.FC<ShortNotesGridProps> = ({
                   )}
                   {k.strategy.length > 0 && (
                     <div className="p-3 rounded-xl bg-emerald-950/30 border border-emerald-500/30">
-                      <div className="text-[11px] font-bold text-emerald-300 mb-1.5 flex items-center gap-1"><Target className="w-3.5 h-3.5" /> Exam strategy</div>
-                      <ul className="space-y-1 text-[11px] text-slate-300 leading-relaxed">
+                      <div className="text-xs font-bold text-emerald-300 mb-1.5 flex items-center gap-1"><Target className="w-3.5 h-3.5" /> Exam strategy</div>
+                      <ul className="space-y-1 text-xs text-slate-300 leading-relaxed">
                         {k.strategy.map((m, j) => (
                           <li key={j} className="flex items-start gap-1.5"><span className="text-emerald-400 mt-0.5">•</span><span>{m}</span></li>
                         ))}
@@ -290,7 +289,7 @@ export const ShortNotesGrid: React.FC<ShortNotesGridProps> = ({
                 </div>
               )}
 
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 pt-2 border-t border-slate-800 text-[11px] mt-auto">
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 pt-2 border-t border-slate-800 text-xs mt-auto">
                 <Button variant="ghost" type="button" onClick={() => setOpen(expanded ? null : k.id)} className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white font-bold">
                   {expanded ? 'Collapse' : 'Read notes'} <ChevronRight className="w-3 h-3" />
                 </Button>

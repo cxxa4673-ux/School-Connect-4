@@ -211,8 +211,12 @@ describe('design system — the audited pages have no hand-rolled buttons', () =
 describe('design system — tokens are still the only scale', () => {
   const css = read('src/index.css');
 
-  it('keeps the 12px typography floor for arbitrary sub-12px sizes', () => {
+  it('keeps the 12px typography floor for arbitrary sub-12px sizes and fluid clamp scale', () => {
     expect(css).toMatch(/\.text-\\\[9px\\\],\s*\.text-\\\[10px\\\],\s*\.text-\\\[11px\\\]\s*\{[^}]*font-size:\s*0\.75rem/);
+    for (const step of ['--text-xs', '--text-sm', '--text-base', '--text-lg', '--text-xl', '--text-2xl', '--text-3xl']) {
+      expect(css).toMatch(new RegExp(`${step}:\\s*clamp\\(`));
+    }
+    expect(css).toContain('@media (pointer: coarse)');
   });
 
   it('collapses Tailwind’s radius ramp to five roles', () => {
@@ -316,4 +320,34 @@ describe('design system — tokens are still the only scale', () => {
     expect(css).toContain('html.light [data-admin-module-tile]:hover');
     expect(css).toContain('background-color: #fff;');
   });
+
+  it('defines semantic surface/text/border tokens and meets >= 4.5:1 body-text contrast in both themes', () => {
+    for (const token of [
+      '--bg-canvas',
+      '--bg-surface',
+      '--bg-elevated',
+      '--bg-muted',
+      '--text-primary',
+      '--text-secondary',
+      '--text-muted',
+      '--border-subtle',
+      '--border-default',
+      '--accent-primary',
+    ]) {
+      expect(css.split(token).length - 1).toBeGreaterThanOrEqual(3);
+    }
+
+    // Dark theme contrast (>= 4.5:1 on both canvas #020617 and card surface #0f172a)
+    for (const fg of ['#f8fafc', '#cbd5e1', '#94a3b8']) {
+      expect(contrastRatio(fg, '#020617')).toBeGreaterThanOrEqual(4.5);
+      expect(contrastRatio(fg, '#0f172a')).toBeGreaterThanOrEqual(4.5);
+    }
+
+    // Light theme contrast (>= 4.5:1 on both canvas #dce4ee and card surface #ffffff)
+    for (const fg of ['#0f172a', '#1e293b', '#47566b']) {
+      expect(contrastRatio(fg, '#dce4ee')).toBeGreaterThanOrEqual(4.5);
+      expect(contrastRatio(fg, '#ffffff')).toBeGreaterThanOrEqual(4.5);
+    }
+  });
 });
+

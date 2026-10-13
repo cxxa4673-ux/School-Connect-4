@@ -35,11 +35,11 @@ export const StatTile: React.FC<{
 }> = ({ label, value, icon: Icon, tone = 'text-indigo-300', hint }) => (
   <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 hover:border-slate-700 transition">
     <div className="flex items-center justify-between gap-2">
-      <span className="text-[10px] uppercase tracking-wider text-slate-400 font-bold">{label}</span>
+      <span className="text-xs uppercase tracking-wider text-slate-400 font-bold">{label}</span>
       <Icon className={`w-4 h-4 shrink-0 ${tone}`} aria-hidden="true" />
     </div>
     <p className="text-2xl font-black text-white mt-1.5">{value}</p>
-    {hint && <p className="text-[10px] text-slate-500 mt-0.5 leading-tight">{hint}</p>}
+    {hint && <p className="text-xs text-slate-500 mt-0.5 leading-tight">{hint}</p>}
   </div>
 );
 
@@ -73,7 +73,7 @@ export const TileGroup: React.FC<{
           <Icon className={`w-4 h-4 ${tone}`} aria-hidden="true" />
           {title}
         </h2>
-        {hint && <p className="text-[11px] text-slate-400 mt-0.5">{hint}</p>}
+        {hint && <p className="text-xs text-slate-400 mt-0.5">{hint}</p>}
       </div>
       {right}
     </div>
@@ -96,7 +96,7 @@ export const Pill: React.FC<{
   } as const;
   return (
     <span
-      className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded border ${tones[tone]} ${className}`}
+      className={`text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded border ${tones[tone]} ${className}`}
     >
       {children}
     </span>
@@ -110,7 +110,7 @@ export const PeriodSelect: React.FC<{
   options: readonly number[];
   label?: string;
 }> = ({ value, onChange, options, label = 'Reporting period' }) => (
-  <label className="flex items-center gap-2 text-[11px] text-slate-400">
+  <label className="flex items-center gap-2 text-xs text-slate-400">
     <span className="font-semibold uppercase tracking-wider">{label}</span>
     <select
       aria-label={label}

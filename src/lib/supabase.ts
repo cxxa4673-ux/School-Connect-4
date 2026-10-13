@@ -9,6 +9,7 @@
  * `src/services/*` which wrap this and provide the localStorage fallback.
  */
 
+import { logger } from './logger';
 import { createClient, SupabaseClient, Session } from '@supabase/supabase-js';
 import { getSupabaseUrl, getSupabaseAnonKey } from './config';
 import { ChatChannel, ChatMessage } from '../types';
@@ -246,8 +247,9 @@ export function createTypingPresence(opts: {
     close: () => {
       try {
         void supabase.removeChannel(channel);
-        if (subscription && typeof (subscription as any).unsubscribe === 'function') {
-          (subscription as any).unsubscribe();
+        const sub = subscription as { unsubscribe?: () => void } | null;
+        if (sub && typeof sub.unsubscribe === 'function') {
+          sub.unsubscribe();
         }
       } catch {
         /* already removed */
@@ -361,10 +363,10 @@ export function subscribeAuth(
       if (!active) return;
       try {
         void Promise.resolve(onSession(session, event as AuthChangeEvent)).catch((err) => {
-          console.warn('[auth] deferred auth-state handler failed:', err);
+          logger.warn('[auth] deferred auth-state handler failed:', err);
         });
       } catch (err) {
-        console.warn('[auth] deferred auth-state handler failed:', err);
+        logger.warn('[auth] deferred auth-state handler failed:', err);
       }
     }, 0);
   });

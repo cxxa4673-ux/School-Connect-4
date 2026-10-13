@@ -55,7 +55,7 @@ describe('admin platform notification composer', () => {
       clickUrl: '/?view=test-series',
       expiresInDays: 7,
     }, { id: 'owner-1', email: 'owner@example.test', role: 'student' }));
-    expect(await screen.findByText(/Students ke liye notification publish ho gayi/)).toBeTruthy();
+    expect(await screen.findByText(/Notification published for Students/)).toBeTruthy();
     expect(screen.getByText('Paper is live')).toBeTruthy();
   });
 

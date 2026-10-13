@@ -39,7 +39,7 @@
 
   <h2>Kya-kya ho chuka hai <span class="pill done">DONE</span></h2>
   <div class="card ok">
-    ✅ App ab <b>real Supabase mode</b> me hai (aapka project <code>igntipwjfzrcyvzikjql</code> connect)
+    ✅ App ab <b>real Supabase mode</b> ke liye ready hai (project <code id="sc-project-ref">&lt;your-project-ref&gt;</code>)
     ✅ Login/Signup code: email + password, <b>6-digit email OTP</b>, <b>Google OAuth</b>, <b>Firebase SMS OTP</b>, Brevo emails — sab code me ready
     ✅ SQL setup file <b>test ki hui</b> hai (451 statements + RLS security test)
     ✅ Production build verified
@@ -73,7 +73,7 @@
     <div class="step"><div class="n">1</div><div><a href="https://console.cloud.google.com/apis/credentials">console.cloud.google.com/apis/credentials</a> kholo, project select/banao</div></div>
     <div class="step"><div class="n">2</div><div><b>CREATE CREDENTIALS → OAuth client ID</b> → Application type: <b>Web application</b></div></div>
     <div class="step"><div class="n">3</div><div><b>Authorized JavaScript origins</b>: <code class="copy">https://aapki-site.vercel.app</code> (aapki asli Vercel URL)</div></div>
-    <div class="step"><div class="n">4</div><div><b>Authorized redirect URI</b>: <code class="big copy">https://igntipwjfzrcyvzikjql.supabase.co/auth/v1/callback</code> (exact ye hi, copy karo)</div></div>
+    <div class="step"><div class="n">4</div><div><b>Authorized redirect URI</b>: <code class="big copy" id="sc-oauth-callback">https://&lt;your-project-ref&gt;.supabase.co/auth/v1/callback</code> (exact ye hi, copy karo)</div></div>
     <div class="step"><div class="n">5</div><div>Client ID + Secret copy karke STEP 2 me Google provider me paste karo</div></div>
   </div>
 
@@ -89,9 +89,9 @@
   <div class="card">
     Vercel Dashboard → aapka project → <b>Settings → Environment Variables</b> → <b>Production</b> (same Preview + Development me bhi) → ye sab add karo → <b>Redeploy</b>:
     <table>
-      <tr><td>VITE_SUPABASE_URL</td><td class="mono">https://igntipwjfzrcyvzikjql.supabase.co</td></tr>
-      <tr><td>VITE_SUPABASE_ANON_KEY</td><td class="mono copy">eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlnbnRpcHdqZnpyY3l2emlranFsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODg1MTQwMTgsImV4cCI6MjEwNDA5MDAxOH0.cK1LTQu2lw2w8EbP2rS2MRG-icmDJOcMQNxrrK8gvNY</td></tr>
-      <tr><td>SUPABASE_URL</td><td class="mono">https://igntipwjfzrcyvzikjql.supabase.co</td></tr>
+      <tr><td>VITE_SUPABASE_URL</td><td class="mono" id="sc-supabase-url">https://&lt;your-project-ref&gt;.supabase.co</td></tr>
+      <tr><td>VITE_SUPABASE_ANON_KEY</td><td class="mono copy" id="sc-supabase-anon">&lt;your-supabase-anon-key&gt;</td></tr>
+      <tr><td>SUPABASE_URL</td><td class="mono" id="sc-supabase-url-server">https://&lt;your-project-ref&gt;.supabase.co</td></tr>
       <tr><td>SUPABASE_ANON_KEY</td><td>(upar wala same anon key)</td></tr>
       <tr><td>SUPABASE_SERVICE_ROLE_KEY</td><td class="mono">sb_secret_... <i>(Supabase → Project Settings → API keys — SIRF VERCEL ME DAALO, chat/commit nahi)</i></td></tr>
       <tr><td>SUPABASE_STORAGE_BUCKET</td><td class="mono">uploads</td></tr>
@@ -121,5 +121,26 @@
   <hr />
   <div class="small">Kisi step pe atke toh screenshot bhejo — wahi se aage badhenge. Values copy karne ke liye unhe click karo.</div>
 </div>
+<script>
+  fetch('/api/public-config')
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (cfg) {
+      if (!cfg || !cfg.supabaseUrl) return;
+      var url = String(cfg.supabaseUrl).replace(/\/+$/, '');
+      var m = url.match(/^https:\/\/([a-z0-9-]+)\.supabase\.(?:co|in)$/i);
+      var ref = m ? m[1] : '';
+      var elRef = document.getElementById('sc-project-ref');
+      var elCb = document.getElementById('sc-oauth-callback');
+      var elUrl1 = document.getElementById('sc-supabase-url');
+      var elUrl2 = document.getElementById('sc-supabase-url-server');
+      var elAnon = document.getElementById('sc-supabase-anon');
+      if (ref && elRef) elRef.textContent = ref;
+      if (elCb) elCb.textContent = url + '/auth/v1/callback';
+      if (elUrl1) elUrl1.textContent = url;
+      if (elUrl2) elUrl2.textContent = url;
+      if (cfg.supabaseAnonKey && elAnon) elAnon.textContent = cfg.supabaseAnonKey;
+    })
+    .catch(function () {});
+</script>
 </body>
 </html>

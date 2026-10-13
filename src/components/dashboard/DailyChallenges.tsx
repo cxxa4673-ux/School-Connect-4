@@ -70,7 +70,7 @@ export const DailyChallenges: React.FC = () => {
           </div>
           <h3 className="text-sm font-bold text-white tracking-tight">Daily Challenges</h3>
         </div>
-        <div className="flex items-center gap-3 text-[11px] font-mono">
+        <div className="flex items-center gap-3 text-xs font-mono">
           <span className="flex items-center gap-1 text-amber-300">
             <Trophy className="w-3.5 h-3.5" /> {data.totalXp} XP
           </span>
@@ -79,7 +79,7 @@ export const DailyChallenges: React.FC = () => {
           </span>
         </div>
       </div>
-      <p className="text-[11px] text-slate-400 mb-4">
+      <p className="text-xs text-slate-400 mb-4">
         {completedCount}/{data.challenges.length} complete today · rewards are earned automatically
       </p>
 
@@ -110,9 +110,9 @@ export const DailyChallenges: React.FC = () => {
                   <span className={`text-xs font-bold truncate ${c.isCompleted ? 'text-emerald-200 line-through' : 'text-white'}`}>
                     {c.title}
                   </span>
-                  <span className="text-[10px] text-amber-300 font-mono shrink-0">+{c.xp}XP</span>
+                  <span className="text-xs text-amber-300 font-mono shrink-0">+{c.xp}XP</span>
                 </div>
-                <p className="text-[10px] text-slate-400 truncate">{c.description}</p>
+                <p className="text-xs text-slate-400 truncate">{c.description}</p>
                 <div className="flex items-center gap-2 mt-1.5">
                   <div className="flex-1 h-1.5 rounded-full bg-slate-900 overflow-hidden">
                     <motion.div
@@ -122,7 +122,7 @@ export const DailyChallenges: React.FC = () => {
                       transition={{ type: 'spring', stiffness: 120, damping: 20 }}
                     />
                   </div>
-                  <span className="text-[9px] text-slate-400 font-mono shrink-0">
+                  <span className="text-xs text-slate-400 font-mono shrink-0">
                     {c.current}/{c.requirement}
                   </span>
                 </div>

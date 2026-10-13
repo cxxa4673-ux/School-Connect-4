@@ -69,7 +69,6 @@ export const MistakeNotebook: React.FC<MistakeNotebookProps> = ({
   const trapChapters = useMemo(() => {
     const subjects = scope.subjects.length ? scope.subjects : ['Physics', 'Chemistry', 'Mathematics', 'Biology'];
     return items.filter((k) => subjects.includes(k.subject) && k.mistakes.length > 0 && chapterInExam(k));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [items, scope.subjects.join('|'), chapterInExam]);
   const trapCount = useMemo(() => trapChapters.reduce((n, k) => n + k.mistakes.length, 0), [trapChapters]);
   const [trapSubject, setTrapSubject] = useState<string>('All');
@@ -132,7 +131,7 @@ export const MistakeNotebook: React.FC<MistakeNotebookProps> = ({
             </Chip>
             {chapters.map(([c, n]) => (
               <Chip selected={chapterFilter === c} key={c} onClick={() => setChapterFilter(c)}>
-                {c} <span className="font-mono text-[9px] text-rose-300">{n}</span>
+                {c} <span className="font-mono text-xs text-rose-300">{n}</span>
               </Chip>
             ))}
           </div>
@@ -153,14 +152,14 @@ export const MistakeNotebook: React.FC<MistakeNotebookProps> = ({
                   <div className="flex items-start gap-2">
                     <XCircle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
                     <div className="min-w-0 flex-1 space-y-1">
-                      <div className="flex flex-wrap items-center gap-1.5 text-[10px] text-slate-400">
+                      <div className="flex flex-wrap items-center gap-1.5 text-xs text-slate-400">
                         <span className="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-700 text-slate-300">{q.subject}</span>
                         <span>{q.chapter}{q.topic && q.topic !== q.chapter ? ` · ${q.topic}` : ''}</span>
                         <span>· {q.examType} {q.year}</span>
                         <span>· wrong {new Date(at).toLocaleDateString()}{attempts > 1 ? ` · ${attempts} attempts` : ''}</span>
                       </div>
                       <div className={`text-xs sm:text-sm text-slate-200 ${open ? '' : 'line-clamp-2'}`}><RichText text={q.questionText} /></div>
-                      <div className="text-[11px] space-y-1">
+                      <div className="text-xs space-y-1">
                         <div className="text-rose-300"><span className="font-semibold">Your answer:</span> <RichText text={yourAnswer} /></div>
                         <div className="text-emerald-300"><span className="font-semibold">Correct:</span> <RichText text={answerLabel(q)} /></div>
                       </div>
@@ -174,7 +173,7 @@ export const MistakeNotebook: React.FC<MistakeNotebookProps> = ({
                       <SolutionPanel subject={q.subject} chapter={q.chapter} topic={q.topic} questionText={q.questionText} explanation={q.explanation} finalAnswer={answerLabel(q)} />
                     </div>
                   )}
-                  <div className="flex flex-wrap gap-x-3 gap-y-1 text-[11px] pl-6">
+                  <div className="flex flex-wrap gap-x-3 gap-y-1 text-xs pl-6">
                     <Button variant="ghost" onClick={() => setOpenId(open ? null : q.id)}>{open ? 'Hide solution' : 'Show solution'}</Button>
                     <Button variant="ghost" onClick={() => { requestPyqOpen({ subject: q.subject, chapter: q.chapter, search: q.questionText.replace(/\$[^$]*\$/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 48) }); setCurrentView('pyq'); }}>Retry in PYQ bank</Button>
                     {k && <Button variant="ghost" onClick={() => onOpenDeck(k.id)}><Brain className="w-3 h-3" /> Chapter deck</Button>}
@@ -193,7 +192,7 @@ export const MistakeNotebook: React.FC<MistakeNotebookProps> = ({
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h4 className="text-xs font-bold text-slate-300 uppercase tracking-wide">Common traps — {trapCount} across {trapChapters.length} chapters</h4>
-              <p className="text-[11px] text-slate-500">The mistakes examiners bank on, chapter by chapter, from the study guides. Read them before a test; drill the chapter when one feels familiar.</p>
+              <p className="text-xs text-slate-500">The mistakes examiners bank on, chapter by chapter, from the study guides. Read them before a test; drill the chapter when one feels familiar.</p>
             </div>
             <div className="flex items-center gap-1 p-1 rounded-xl bg-slate-900 border border-slate-800">
               {['All', ...trapSubjects].map((sub) => (
@@ -211,17 +210,17 @@ export const MistakeNotebook: React.FC<MistakeNotebookProps> = ({
                 <li key={k.id} className="p-3 rounded-2xl bg-slate-900 border border-slate-800 hover:border-amber-500/40 transition space-y-2">
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
-                      <div className="text-[10px] text-slate-500">{k.subject} · {/^class/i.test(k.classLevel) ? k.classLevel : `Class ${k.classLevel}`}</div>
+                      <div className="text-xs text-slate-500">{k.subject} · {/^class/i.test(k.classLevel) ? k.classLevel : `Class ${k.classLevel}`}</div>
                       <div className="text-sm font-bold text-white truncate">{k.chapter}</div>
                     </div>
-                    <span className="shrink-0 px-1.5 py-0.5 rounded bg-amber-500/10 border border-amber-500/30 text-amber-300 text-[10px] font-bold">{k.mistakes.length} traps</span>
+                    <span className="shrink-0 px-1.5 py-0.5 rounded bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-bold">{k.mistakes.length} traps</span>
                   </div>
                   <ul className="space-y-1">
                     {visible.map((m, i) => (
                       <li key={i} className="flex items-start gap-1.5 text-xs text-slate-300"><TriangleAlert className="w-3 h-3 text-amber-400 shrink-0 mt-0.5" /><span>{m}</span></li>
                     ))}
                   </ul>
-                  <div className="flex flex-wrap gap-x-3 gap-y-1 text-[11px]">
+                  <div className="flex flex-wrap gap-x-3 gap-y-1 text-xs">
                     {k.mistakes.length > 2 && (
                       <Button variant="ghost" onClick={() => setTrapOpen(open ? null : k.id)}>{open ? 'Show less' : `All ${k.mistakes.length} traps`}</Button>
                     )}
@@ -249,19 +248,19 @@ export const MistakeNotebook: React.FC<MistakeNotebookProps> = ({
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
                     <h4 className="text-xs sm:text-sm font-bold text-white">{attempt.testTitle || 'Mock test'}</h4>
-                    <span className="text-[10px] text-slate-400 font-mono">
+                    <span className="text-xs text-slate-400 font-mono">
                       {attempt.completedAt ? new Date(attempt.completedAt).toLocaleDateString() : '—'} · {Math.round((attempt.timeSpentSeconds || 0) / 60)} min · {attempt.targetExam}
                     </span>
                   </div>
                   <span className="text-xs font-bold text-cyan-400">{attempt.score} / {attempt.maxScore} marks</span>
                 </div>
                 <div className="grid grid-cols-3 gap-2 text-center text-xs">
-                  <div className="p-2 rounded-xl bg-emerald-950/40 border border-emerald-800/50"><span className="text-[10px] text-emerald-400 block font-semibold">Correct</span><span className="text-sm font-black text-emerald-300">{attempt.correctAnswers}</span></div>
-                  <div className="p-2 rounded-xl bg-rose-950/40 border border-rose-800/50"><span className="text-[10px] text-rose-400 block font-semibold">Incorrect</span><span className="text-sm font-black text-rose-300">{attempt.incorrectAnswers}</span></div>
-                  <div className="p-2 rounded-xl bg-slate-800 border border-slate-700"><span className="text-[10px] text-slate-400 block font-semibold">Accuracy</span><span className="text-sm font-black text-slate-200">{Math.round(attempt.accuracy || 0)}%</span></div>
+                  <div className="p-2 rounded-xl bg-emerald-950/40 border border-emerald-800/50"><span className="text-xs text-emerald-400 block font-semibold">Correct</span><span className="text-sm font-black text-emerald-300">{attempt.correctAnswers}</span></div>
+                  <div className="p-2 rounded-xl bg-rose-950/40 border border-rose-800/50"><span className="text-xs text-rose-400 block font-semibold">Incorrect</span><span className="text-sm font-black text-rose-300">{attempt.incorrectAnswers}</span></div>
+                  <div className="p-2 rounded-xl bg-slate-800 border border-slate-700"><span className="text-xs text-slate-400 block font-semibold">Accuracy</span><span className="text-sm font-black text-slate-200">{Math.round(attempt.accuracy || 0)}%</span></div>
                 </div>
                 {weakChapters.length > 0 && (
-                  <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
+                  <div className="flex flex-wrap items-center gap-1.5 text-xs">
                     <span className="text-slate-500">Revise:</span>
                     {weakChapters.map((key) => {
                       const [subj, chap] = key.split('|');

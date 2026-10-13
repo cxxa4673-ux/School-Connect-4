@@ -175,8 +175,8 @@ const PreviewVisual: React.FC<{ kind: PreviewKind }> = ({ kind }) => {
           <Search className="h-4 w-4 text-cyan-300" />
         </div>
         <div className="mt-3 flex items-center gap-2 rounded-xl border border-slate-800 bg-slate-950 px-3 py-2.5 text-xs text-slate-600"><Search className="h-3.5 w-3.5" /> Search ID / email</div>
-        <div className="mt-3 flex flex-wrap gap-1.5">{['Student', 'Parent', 'Teacher', 'Institute'].map((role) => <span key={role} className="rounded-full border border-slate-800 bg-slate-900 px-2.5 py-1 text-[10px] text-slate-500">{role}</span>)}</div>
-        <p className="mt-3 text-[10px] text-slate-600">Filters only · no user records loaded</p>
+        <div className="mt-3 flex flex-wrap gap-1.5">{['Student', 'Parent', 'Teacher', 'Institute'].map((role) => <span key={role} className="rounded-full border border-slate-800 bg-slate-900 px-2.5 py-1 text-xs text-slate-500">{role}</span>)}</div>
+        <p className="mt-3 text-xs text-slate-600">Filters only · no user records loaded</p>
       </div>
     );
   }
@@ -187,18 +187,18 @@ const PreviewVisual: React.FC<{ kind: PreviewKind }> = ({ kind }) => {
         <div className="mt-4 grid grid-cols-[1fr_auto_1fr_auto_1fr] items-center gap-2">
           {[{ icon: Users, label: 'Parent', color: 'text-emerald-300' }, { icon: UserRound, label: 'Student', color: 'text-cyan-300' }, { icon: Building2, label: 'Institute', color: 'text-amber-300' }].map((item, index) => {
             const Icon = item.icon;
-            return <React.Fragment key={item.label}>{index > 0 && <span className="h-px w-4 bg-slate-700" />}<div className="flex flex-col items-center gap-2 rounded-xl border border-slate-800 bg-slate-900/80 p-2"><Icon className={`h-4 w-4 ${item.color}`} /><span className="text-[9px] text-slate-500">{item.label}</span></div></React.Fragment>;
+            return <React.Fragment key={item.label}>{index > 0 && <span className="h-px w-4 bg-slate-700" />}<div className="flex flex-col items-center gap-2 rounded-xl border border-slate-800 bg-slate-900/80 p-2"><Icon className={`h-4 w-4 ${item.color}`} /><span className="text-xs text-slate-500">{item.label}</span></div></React.Fragment>;
           })}
         </div>
-        <p className="mt-3 inline-flex items-center gap-1.5 text-[10px] text-emerald-300"><ShieldCheck className="h-3.5 w-3.5" />Consent stays the gate</p>
+        <p className="mt-3 inline-flex items-center gap-1.5 text-xs text-emerald-300"><ShieldCheck className="h-3.5 w-3.5" />Consent stays the gate</p>
       </div>
     );
   }
   if (kind === 'commerce') {
     return (
       <div className="overflow-hidden rounded-2xl border border-teal-300/10 bg-slate-950/55" data-testid="preview-visual-commerce">
-        <div className="grid grid-cols-[1.2fr_0.8fr_0.8fr] gap-2 border-b border-slate-800 px-3 py-2 text-[9px] font-bold uppercase tracking-wide text-slate-600"><span>Order</span><span>Payment</span><span>Settlement</span></div>
-        <div className="grid min-h-24 place-items-center px-4 py-5 text-center"><div><CreditCard className="mx-auto h-5 w-5 text-teal-300" /><p className="mt-2 text-xs font-semibold text-slate-400">Finance feed not connected</p><p className="mt-1 text-[10px] text-slate-600">No sample orders or amounts</p></div></div>
+        <div className="grid grid-cols-[1.2fr_0.8fr_0.8fr] gap-2 border-b border-slate-800 px-3 py-2 text-xs font-bold uppercase tracking-wide text-slate-600"><span>Order</span><span>Payment</span><span>Settlement</span></div>
+        <div className="grid min-h-24 place-items-center px-4 py-5 text-center"><div><CreditCard className="mx-auto h-5 w-5 text-teal-300" /><p className="mt-2 text-xs font-semibold text-slate-400">Finance feed not connected</p><p className="mt-1 text-xs text-slate-600">No sample orders or amounts</p></div></div>
       </div>
     );
   }
@@ -206,8 +206,8 @@ const PreviewVisual: React.FC<{ kind: PreviewKind }> = ({ kind }) => {
     return (
       <div className="rounded-2xl border border-rose-300/10 bg-slate-950/55 p-4" data-testid="preview-visual-safety">
         <p className="text-xs font-semibold text-slate-200">Moderation flow</p>
-        <div className="mt-3 grid grid-cols-3 gap-2">{[{ label: 'Intake', icon: ClipboardList }, { label: 'Investigate', icon: Search }, { label: 'Decision', icon: CheckCircle2 }].map((step, index) => { const Icon = step.icon; return <div key={step.label} className="rounded-xl border border-slate-800 bg-slate-900/70 p-2.5"><Icon className={`h-4 w-4 ${index === 2 ? 'text-emerald-300' : 'text-rose-300'}`} /><p className="mt-2 text-[10px] font-medium text-slate-400">{step.label}</p></div>; })}</div>
-        <p className="mt-3 text-[10px] text-slate-600">Workflow preview · no reports loaded</p>
+        <div className="mt-3 grid grid-cols-3 gap-2">{[{ label: 'Intake', icon: ClipboardList }, { label: 'Investigate', icon: Search }, { label: 'Decision', icon: CheckCircle2 }].map((step, index) => { const Icon = step.icon; return <div key={step.label} className="rounded-xl border border-slate-800 bg-slate-900/70 p-2.5"><Icon className={`h-4 w-4 ${index === 2 ? 'text-emerald-300' : 'text-rose-300'}`} /><p className="mt-2 text-xs font-medium text-slate-400">{step.label}</p></div>; })}</div>
+        <p className="mt-3 text-xs text-slate-600">Workflow preview · no reports loaded</p>
       </div>
     );
   }
@@ -215,7 +215,7 @@ const PreviewVisual: React.FC<{ kind: PreviewKind }> = ({ kind }) => {
     return (
       <div className="rounded-2xl border border-orange-300/10 bg-slate-950/55 p-4" data-testid="preview-visual-support">
         <p className="text-xs font-semibold text-slate-200">Resolution lifecycle</p>
-        <div className="mt-3 space-y-2">{[{ title: 'New request', icon: BellRing }, { title: 'Assigned owner', icon: UserRound }, { title: 'Resolved with reply', icon: CheckCircle2 }].map((step, index) => { const Icon = step.icon; return <div key={step.title} className="flex items-center gap-3 rounded-xl border border-slate-800 bg-slate-900/65 px-3 py-2"><span className={`grid h-7 w-7 place-items-center rounded-lg ${index === 2 ? 'bg-emerald-400/10 text-emerald-300' : 'bg-orange-300/10 text-orange-200'}`}><Icon className="h-3.5 w-3.5" /></span><span className="text-[11px] text-slate-400">{step.title}</span></div>; })}</div>
+        <div className="mt-3 space-y-2">{[{ title: 'New request', icon: BellRing }, { title: 'Assigned owner', icon: UserRound }, { title: 'Resolved with reply', icon: CheckCircle2 }].map((step, index) => { const Icon = step.icon; return <div key={step.title} className="flex items-center gap-3 rounded-xl border border-slate-800 bg-slate-900/65 px-3 py-2"><span className={`grid h-7 w-7 place-items-center rounded-lg ${index === 2 ? 'bg-emerald-400/10 text-emerald-300' : 'bg-orange-300/10 text-orange-200'}`}><Icon className="h-3.5 w-3.5" /></span><span className="text-xs text-slate-400">{step.title}</span></div>; })}</div>
       </div>
     );
   }
@@ -223,16 +223,16 @@ const PreviewVisual: React.FC<{ kind: PreviewKind }> = ({ kind }) => {
     return (
       <div className="rounded-2xl border border-sky-300/10 bg-slate-950/55 p-4" data-testid="preview-visual-website">
         <div className="mb-3 flex items-center justify-between"><p className="text-xs font-semibold text-slate-200">Editorial stages</p><Globe2 className="h-4 w-4 text-sky-300" /></div>
-        <div className="grid grid-cols-3 gap-2">{[{ label: 'Draft', tone: 'text-slate-400' }, { label: 'Review', tone: 'text-amber-300' }, { label: 'Publish', tone: 'text-sky-300' }].map((stage, index) => <div key={stage.label} className="rounded-xl border border-slate-800 bg-slate-900/70 p-2.5"><span className={`text-[10px] font-semibold ${stage.tone}`}>{stage.label}</span><div className={`mt-2 h-1 rounded-full ${index === 0 ? 'bg-slate-700' : index === 1 ? 'bg-amber-400/40' : 'bg-sky-400/25'}`} /></div>)}</div>
-        <p className="mt-3 text-[10px] text-slate-600">CMS path only · no live page edits</p>
+        <div className="grid grid-cols-3 gap-2">{[{ label: 'Draft', tone: 'text-slate-400' }, { label: 'Review', tone: 'text-amber-300' }, { label: 'Publish', tone: 'text-sky-300' }].map((stage, index) => <div key={stage.label} className="rounded-xl border border-slate-800 bg-slate-900/70 p-2.5"><span className={`text-xs font-semibold ${stage.tone}`}>{stage.label}</span><div className={`mt-2 h-1 rounded-full ${index === 0 ? 'bg-slate-700' : index === 1 ? 'bg-amber-400/40' : 'bg-sky-400/25'}`} /></div>)}</div>
+        <p className="mt-3 text-xs text-slate-600">CMS path only · no live page edits</p>
       </div>
     );
   }
   return (
     <div className="rounded-2xl border border-indigo-300/10 bg-slate-950/55 p-4" data-testid="preview-visual-audit">
       <div className="flex items-center justify-between gap-3"><p className="text-xs font-semibold text-slate-200">Audit trail structure</p><Fingerprint className="h-4 w-4 text-indigo-300" /></div>
-      <div className="mt-3 grid grid-cols-[0.8fr_1.1fr_1fr] gap-2 border-y border-slate-800 py-2 text-[9px] font-bold uppercase tracking-wide text-slate-600"><span>Actor</span><span>Action</span><span>Timestamp</span></div>
-      <div className="grid min-h-14 place-items-center text-[10px] text-slate-600">No platform audit records connected</div>
+      <div className="mt-3 grid grid-cols-[0.8fr_1.1fr_1fr] gap-2 border-y border-slate-800 py-2 text-xs font-bold uppercase tracking-wide text-slate-600"><span>Actor</span><span>Action</span><span>Timestamp</span></div>
+      <div className="grid min-h-14 place-items-center text-xs text-slate-600">No platform audit records connected</div>
     </div>
   );
 };
@@ -246,10 +246,9 @@ export const AdminModulePreview: React.FC<{
   return (
     <div className="space-y-5" data-testid={`admin-preview-${kind}`}>
       <section className={`relative isolate overflow-hidden rounded-3xl border border-slate-800 bg-gradient-to-br ${content.heroTone} p-5 sm:p-7`}>
-        <div aria-hidden="true" className={`pointer-events-none absolute -right-16 -top-20 -z-10 h-64 w-64 rounded-full ${content.glow} blur-3xl`} />
         <div className="relative grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(260px,0.75fr)] lg:items-center">
           <div className="max-w-3xl">
-            <p className={`inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.18em] ${content.tone.split(' ')[0]}`}><Icon className="h-3.5 w-3.5" />{content.eyebrow}</p>
+            <p className={`inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] ${content.tone.split(' ')[0]}`}><Icon className="h-3.5 w-3.5" />{content.eyebrow}</p>
             <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-100 sm:text-3xl">{content.title}</h2>
             <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-300">{content.description}</p>
             <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-amber-300/20 bg-amber-300/10 px-3 py-1.5 text-xs font-semibold text-amber-100"><CircleHelp className="h-3.5 w-3.5" />Backend integration required</div>
@@ -266,12 +265,12 @@ export const AdminModulePreview: React.FC<{
           </div>
           <div className="mt-4 rounded-xl border border-slate-800 bg-slate-950/60 p-4">
             <div className="flex items-start gap-3"><LockKeyhole className="mt-0.5 h-4 w-4 shrink-0 text-amber-300" /><p className="text-xs leading-5 text-slate-400">{content.integration}</p></div>
-            {kind === 'family' && <p className="mt-3 inline-flex items-center gap-1.5 text-[10px] text-emerald-300"><BadgeCheck className="h-3.5 w-3.5" />Consent is required before linkage data is exposed.</p>}
-            {kind === 'audit' && <p className="mt-3 inline-flex items-center gap-1.5 text-[10px] text-indigo-300"><FileClock className="h-3.5 w-3.5" />Audit records should be append-only and read-only here.</p>}
-            {kind === 'commerce' && <p className="mt-3 inline-flex items-center gap-1.5 text-[10px] text-teal-300"><ShieldCheck className="h-3.5 w-3.5" />Refund and payout writes need explicit confirmation and immutable logs.</p>}
-            {kind === 'safety' && <p className="mt-3 inline-flex items-center gap-1.5 text-[10px] text-rose-300"><ShieldAlert className="h-3.5 w-3.5" />Private conversations are not a default moderation data source.</p>}
-            {kind === 'website' && <p className="mt-3 inline-flex items-center gap-1.5 text-[10px] text-sky-300"><MapPin className="h-3.5 w-3.5" />Draft changes must be previewed before they affect the public site.</p>}
-            {kind === 'support' && <p className="mt-3 inline-flex items-center gap-1.5 text-[10px] text-orange-300"><Clock3 className="h-3.5 w-3.5" />Ticket details should be visible only to assigned support staff.</p>}
+            {kind === 'family' && <p className="mt-3 inline-flex items-center gap-1.5 text-xs text-emerald-300"><BadgeCheck className="h-3.5 w-3.5" />Consent is required before linkage data is exposed.</p>}
+            {kind === 'audit' && <p className="mt-3 inline-flex items-center gap-1.5 text-xs text-indigo-300"><FileClock className="h-3.5 w-3.5" />Audit records should be append-only and read-only here.</p>}
+            {kind === 'commerce' && <p className="mt-3 inline-flex items-center gap-1.5 text-xs text-teal-300"><ShieldCheck className="h-3.5 w-3.5" />Refund and payout writes need explicit confirmation and immutable logs.</p>}
+            {kind === 'safety' && <p className="mt-3 inline-flex items-center gap-1.5 text-xs text-rose-300"><ShieldAlert className="h-3.5 w-3.5" />Private conversations are not a default moderation data source.</p>}
+            {kind === 'website' && <p className="mt-3 inline-flex items-center gap-1.5 text-xs text-sky-300"><MapPin className="h-3.5 w-3.5" />Draft changes must be previewed before they affect the public site.</p>}
+            {kind === 'support' && <p className="mt-3 inline-flex items-center gap-1.5 text-xs text-orange-300"><Clock3 className="h-3.5 w-3.5" />Ticket details should be visible only to assigned support staff.</p>}
           </div>
         </section>
 
@@ -283,14 +282,14 @@ export const AdminModulePreview: React.FC<{
               <div key={workflow.label} className="rounded-xl border border-slate-800 bg-slate-950/55 p-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <p className="text-xs font-semibold text-slate-200">{workflow.label}</p>
-                  <span className="rounded-full border border-amber-400/15 bg-amber-400/[0.05] px-2 py-0.5 text-[9px] font-semibold text-amber-200">Not connected</span>
+                  <span className="rounded-full border border-amber-400/15 bg-amber-400/[0.05] px-2 py-0.5 text-xs font-semibold text-amber-200">Not connected</span>
                 </div>
-                <p className="mt-1 text-[10px] leading-4 text-slate-500">{workflow.detail}</p>
+                <p className="mt-1 text-xs leading-4 text-slate-500">{workflow.detail}</p>
               </div>
             ))}
           </div>
           <Button variant="secondary" size="sm" onClick={() => onNavigate(content.relatedSection)} className="mt-4 self-start">{content.relatedLabel}<ArrowRight className="h-3.5 w-3.5" /></Button>
-          <p className="mt-4 border-t border-slate-800 pt-3 text-[10px] leading-4 text-slate-600"><ArrowUpRight className="mr-1 inline h-3.5 w-3.5" />No records or metrics are displayed in this view.</p>
+          <p className="mt-4 border-t border-slate-800 pt-3 text-xs leading-4 text-slate-600"><ArrowUpRight className="mr-1 inline h-3.5 w-3.5" />No records or metrics are displayed in this view.</p>
         </section>
       </div>
     </div>

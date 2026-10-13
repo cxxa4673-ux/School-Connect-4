@@ -15,6 +15,7 @@ import { useApp } from '../../context/AppContext';
 import { fetchAdminListings, reviewAdminListing, type AdminListingRow } from '../../services/discoveryService';
 import { toggleInstituteFeatured } from '../../services/platformContentService';
 import { Button } from '../ui/Button';
+import { MESSAGES } from '../../lib/messages';
 
 export const AdminBadgesPanel: React.FC = () => {
   const { currentUser } = useApp();
@@ -30,7 +31,7 @@ export const AdminBadgesPanel: React.FC = () => {
     setError('');
     const res = await fetchAdminListings(me);
     if (res.ok && res.data) setRows(res.data.listings);
-    else setError(res.message || 'Listings load nahi hui.');
+    else setError(res.message || MESSAGES.admin.badges.loadFailed);
     setLoading(false);
   }, [me]);
 
@@ -45,25 +46,30 @@ export const AdminBadgesPanel: React.FC = () => {
     if (action === 'feature' || action === 'unfeature') {
       res = await toggleInstituteFeatured(row.id, action === 'feature', me);
     } else {
-      const note = action === 'reject' ? 'Platform admin ne listing reject ki — data review karke dobara bhejein.' : action === 'revoke' ? 'Platform admin ne VERIFIED badge wapas liya.' : '';
+      const note =
+        action === 'reject'
+          ? MESSAGES.admin.badges.rejectDefaultNote
+          : action === 'revoke'
+            ? MESSAGES.admin.badges.revokeDefaultNote
+            : '';
       res = await reviewAdminListing(row.id, action === 'approve', note, me, action === 'revoke');
     }
     setBusyId('');
     if (res.ok) {
       setFlash(
-        action === 'approve' ? `✅ ${row.name} VERIFIED + live hai.` :
-        action === 'revoke' ? `⚠️ ${row.name} ka badge wapas liya — listing private ho gayi.` :
-        action === 'reject' ? `✖ ${row.name} reject hui.` :
-        action === 'feature' ? `⭐ ${row.name} ab directory me top pe pinned hai.` :
-        `⭐ ${row.name} unfeatured ho gayi.`
+        action === 'approve' ? MESSAGES.admin.badges.verifiedSuccess(row.name) :
+        action === 'revoke' ? MESSAGES.admin.badges.revokedSuccess(row.name) :
+        action === 'reject' ? MESSAGES.admin.badges.rejectedSuccess(row.name) :
+        action === 'feature' ? MESSAGES.admin.badges.featuredSuccess(row.name) :
+        MESSAGES.admin.badges.unfeaturedSuccess(row.name)
       );
       load();
-    } else setFlash(res.message || 'Action fail hua.');
+    } else setFlash(res.message || MESSAGES.admin.badges.actionFailed);
     setTimeout(() => setFlash(''), 6000);
   };
 
   const Badge: React.FC<{ status: string }> = ({ status }) => (
-    <span className={`text-[10px] font-bold px-2 py-1 rounded-md border ${
+    <span className={`text-xs font-bold px-2 py-1 rounded-md border ${
       status === 'approved' ? 'text-emerald-300 bg-emerald-500/10 border-emerald-500/40'
       : status === 'pending' ? 'text-amber-300 bg-amber-500/10 border-amber-500/40'
       : status === 'rejected' ? 'text-rose-300 bg-rose-500/10 border-rose-500/40'
@@ -77,15 +83,15 @@ export const AdminBadgesPanel: React.FC = () => {
     <div className="space-y-4">
       <div className="rounded-xl bg-slate-900/80 border border-slate-800 p-3 flex gap-2">
         <Info className="w-4 h-4 text-indigo-400 flex-shrink-0 mt-0.5" />
-        <div className="text-[11px] text-slate-400 leading-relaxed">
-          <b className="text-slate-200">Ye institutes aapne upload nahi kiye — unhone khud register kiya hai.</b> Jab koi institute account banata hai aur public profile ON karta hai, wo yahan aata hai. Isliye bina kuch upload kiye bhi yahan list dikhegi. Aap yahan VERIFIED badge de sakte ho ya wapas le sakte ho.
+        <div className="text-xs text-slate-400 leading-relaxed">
+          <b className="text-slate-200">These institutes registered directly on the platform.</b> When an institution creates an account and enables its public profile, it appears here so you can grant or revoke its VERIFIED badge.
         </div>
       </div>
 
       <div className="flex items-center justify-between flex-wrap gap-2">
         <div>
           <h3 className="font-bold text-slate-100 text-sm">🏷️ Badges & Featured</h3>
-          <p className="text-xs text-slate-400 mt-0.5">VERIFIED badge grant/revoke + directory me featured pinning — sab aapke haath me. Total institutes: {rows.length}</p>
+          <p className="text-xs text-slate-400 mt-0.5">Grant or revoke VERIFIED badges and pin featured institutes in the directory. Total institutes: {rows.length}</p>
         </div>
         <Button variant="ghost" onClick={load} className="px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 text-xs font-semibold inline-flex items-center gap-1.5">
           <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} /> Refresh
@@ -99,8 +105,8 @@ export const AdminBadgesPanel: React.FC = () => {
         <div className="space-y-2">{[0, 1].map((i) => <div key={i} className="h-16 rounded-2xl bg-slate-900 border border-slate-800 animate-pulse" />)}</div>
       ) : rows.length === 0 ? (
         <div className="rounded-2xl bg-slate-900 border border-slate-800 p-8 text-center">
-          <p className="text-slate-200 font-semibold text-sm">Koi institute registered nahi hai</p>
-          <p className="text-xs text-slate-500 mt-1">Institute account banate hi yahan aa jayegi. Aapne upload nahi kiya to empty rahega — ye normal hai.</p>
+          <p className="text-slate-200 font-semibold text-sm">{MESSAGES.admin.badges.emptyTitle}</p>
+          <p className="text-xs text-slate-500 mt-1">{MESSAGES.admin.badges.emptyBody}</p>
         </div>
       ) : (
         <div className="space-y-2">
@@ -113,23 +119,23 @@ export const AdminBadgesPanel: React.FC = () => {
                 <p className="text-sm font-bold text-slate-100 inline-flex items-center gap-2 flex-wrap">
                   {row.name}
                   <Badge status={row.listingStatus} />
-                  {row.featured && <span className="text-[10px] font-bold text-amber-300 bg-amber-500/10 border border-amber-500/40 px-2 py-1 rounded-md">⭐ FEATURED</span>}
+                  {row.featured && <span className="text-xs font-bold text-amber-300 bg-amber-500/10 border border-amber-500/40 px-2 py-1 rounded-md">⭐ FEATURED</span>}
                 </p>
-                <p className="text-[11px] text-slate-500">{row.city}{row.district ? `, ${row.district}` : ''} · {row.batches.length} batches · {row.schoolConnectId}</p>
+                <p className="text-xs text-slate-500">{row.city}{row.district ? `, ${row.district}` : ''} · {row.batches.length} batches · {row.schoolConnectId}</p>
               </div>
               <div className="flex gap-1.5 flex-wrap">
                 {row.listingStatus !== 'approved' && (
-                  <Button variant="ghost" onClick={() => act(row, 'approve')} disabled={busyId === row.id + 'approve'} className="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-white text-[11px] font-bold inline-flex items-center gap-1">
+                  <Button variant="ghost" onClick={() => act(row, 'approve')} disabled={busyId === row.id + 'approve'} className="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-white text-xs font-bold inline-flex items-center gap-1">
                     <ShieldCheck className="w-3.5 h-3.5" /> Verify
                   </Button>
                 )}
                 {row.listingStatus === 'approved' && (
-                  <Button variant="ghost" onClick={() => act(row, 'revoke')} disabled={busyId === row.id + 'revoke'} className="px-2.5 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-amber-300 hover:bg-amber-500/10 disabled:opacity-50 text-[11px] font-bold inline-flex items-center gap-1">
+                  <Button variant="ghost" onClick={() => act(row, 'revoke')} disabled={busyId === row.id + 'revoke'} className="px-2.5 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-amber-300 hover:bg-amber-500/10 disabled:opacity-50 text-xs font-bold inline-flex items-center gap-1">
                     <MinusCircle className="w-3.5 h-3.5" /> Revoke
                   </Button>
                 )}
                 {row.listingStatus === 'pending' && (
-                  <Button variant="ghost" onClick={() => act(row, 'reject')} disabled={busyId === row.id + 'reject'} className="px-2.5 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-rose-300 hover:bg-rose-500/10 disabled:opacity-50 text-[11px] font-bold inline-flex items-center gap-1">
+                  <Button variant="ghost" onClick={() => act(row, 'reject')} disabled={busyId === row.id + 'reject'} className="px-2.5 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-rose-300 hover:bg-rose-500/10 disabled:opacity-50 text-xs font-bold inline-flex items-center gap-1">
                     <X className="w-3.5 h-3.5" /> Reject
                   </Button>
                 )}
@@ -137,7 +143,7 @@ export const AdminBadgesPanel: React.FC = () => {
                   <Button variant="ghost"
                     onClick={() => act(row, row.featured ? 'unfeature' : 'feature')}
                     disabled={busyId === row.id + 'feature' || busyId === row.id + 'unfeature'}
-                    className={`px-2.5 py-1.5 rounded-lg border text-[11px] font-bold inline-flex items-center gap-1 disabled:opacity-50 ${
+                    className={`px-2.5 py-1.5 rounded-lg border text-xs font-bold inline-flex items-center gap-1 disabled:opacity-50 ${
                       row.featured ? 'bg-amber-500/20 border-amber-500/50 text-amber-200' : 'bg-slate-800 border-slate-700 text-slate-300 hover:bg-slate-700'
                     }`} stateful>
                     <Star className={`w-3.5 h-3.5 ${row.featured ? 'fill-amber-300' : ''}`} /> {row.featured ? 'Unfeature' : 'Feature'}
@@ -148,7 +154,7 @@ export const AdminBadgesPanel: React.FC = () => {
           ))}
         </div>
       )}
-      <p className="text-[11px] text-slate-600 flex items-center gap-1.5">
+      <p className="text-xs text-slate-600 flex items-center gap-1.5">
         <Check className="w-3.5 h-3.5" /> Verify = turant LIVE (request ka wait nahi) · Revoke = badge wapas, listing private · Feature = directory me top pin.
       </p>
     </div>

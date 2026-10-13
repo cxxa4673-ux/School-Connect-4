@@ -15,19 +15,14 @@ import confetti from 'canvas-confetti';
  * Shared spring / tween presets (semantic names, reused everywhere)
  * ------------------------------------------------------------------ */
 
-// ✨ Animation: page load — fade in + slide up, 0.5s (spec #1)
 export const pageLoadTransition = { duration: 0.5, ease: [0.22, 1, 0.36, 1] as const };
 
-// ✨ Animation: button spring — stiffness 400 gives a snappy hover/tap pop (spec #2)
 export const buttonSpring = { type: 'spring' as const, stiffness: 400, damping: 22, mass: 0.8 };
 
-// ✨ Animation: card hover lift spring — stiffness 300 for a soft, premium float (spec #3)
 export const cardSpring = { type: 'spring' as const, stiffness: 300, damping: 24 };
 
-// ✨ Animation: streak counter spring — stiffness 200 for a playful number pop (spec #5)
 export const streakSpring = { type: 'spring' as const, stiffness: 200, damping: 14 };
 
-// ✨ Animation: navbar slide-down — 0.6s entrance (spec #7)
 export const navbarSlideDuration = 0.6;
 
 /* ------------------------------------------------------------------ *
@@ -98,10 +93,27 @@ export const AnimatedCard: React.FC<AnimatedCardProps> = ({
   children,
   className,
   lift = -8,
+  onClick,
+  onKeyDown,
+  tabIndex,
   ...rest
 }) => (
   <motion.div
     className={className}
+    tabIndex={onClick ? (tabIndex ?? 0) : tabIndex}
+    aria-label={rest['aria-label'] ?? (onClick && typeof rest.title === 'string' ? rest.title : undefined)}
+    onClick={onClick}
+    onKeyDown={
+      onClick
+        ? (e) => {
+            onKeyDown?.(e);
+            if (!e.defaultPrevented && (e.key === 'Enter' || e.key === ' ')) {
+              e.preventDefault();
+              onClick(e as unknown as React.MouseEvent<HTMLDivElement>);
+            }
+          }
+        : onKeyDown
+    }
     initial={{ boxShadow: '0 1px 3px rgba(0,0,0,0.25)' }}
     whileHover={{
       y: lift, // ✨ Animation: lift up -8px
@@ -120,7 +132,6 @@ export const AnimatedCard: React.FC<AnimatedCardProps> = ({
  * 4. STAGGER LIST — items slide in from left, 0.1s apart (spec #4)
  * ------------------------------------------------------------------ */
 
-// ✨ Animation: parent container staggers each child by 0.1s
 export const staggerContainerVariants: Variants = {
   hidden: { opacity: 0 },
   show: {
@@ -129,7 +140,6 @@ export const staggerContainerVariants: Variants = {
   },
 };
 
-// ✨ Animation: each item slides in from the left (x: -20)
 export const staggerItemVariants: Variants = {
   hidden: { opacity: 0, x: -20 }, // ✨ Animation: start 20px to the left, invisible
   show: {

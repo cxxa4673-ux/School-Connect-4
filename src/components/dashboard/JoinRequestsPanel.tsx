@@ -67,8 +67,8 @@ export const JoinRequestsPanel: React.FC = () => {
         <div className="flex-1 min-w-[200px]">
           <p className="text-sm font-bold text-slate-100">
             {r.studentName}
-            <span className="ml-2 text-[10px] font-mono text-slate-500">{r.studentScId}</span>
-            <span className="ml-2 text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-400">{r.studentRole}</span>
+            <span className="ml-2 text-xs font-mono text-slate-500">{r.studentScId}</span>
+            <span className="ml-2 text-xs px-1.5 py-0.5 rounded bg-slate-800 text-slate-400">{r.studentRole}</span>
           </p>
           <p className="text-xs text-slate-400 mt-0.5">
             {[r.standardClass, r.targetExam].filter(Boolean).join(' · ') || 'class/exam nahi bataya'}
@@ -97,7 +97,7 @@ export const JoinRequestsPanel: React.FC = () => {
           </div>
         ) : (
           <span
-            className={`text-[10px] font-bold px-2 py-1 rounded-md border ${
+            className={`text-xs font-bold px-2 py-1 rounded-md border ${
               r.status === 'approved'
                 ? 'text-emerald-300 bg-emerald-500/10 border-emerald-500/40'
                 : 'text-rose-300 bg-rose-500/10 border-rose-500/40'

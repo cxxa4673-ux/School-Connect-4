@@ -112,7 +112,7 @@ export const QuestionFilterBar: React.FC<Props> = ({
         const empty = shown.length === 0;
         return (
           <label key={key} className="block min-w-0">
-            <span className="block text-[9px] uppercase tracking-wider text-slate-500 font-bold mb-0.5">
+            <span className="block text-xs uppercase tracking-wider text-slate-500 font-bold mb-0.5">
               {LABELS[key].label}
               {!empty && <span className="text-slate-600 font-semibold normal-case tracking-normal"> · {shown.length}</span>}
             </span>
@@ -141,7 +141,7 @@ export const QuestionFilterBar: React.FC<Props> = ({
     </div>
 
     {examBankMissing && (
-      <p className="text-[10px] text-amber-300 inline-flex items-start gap-1">
+      <p className="text-xs text-amber-300 inline-flex items-start gap-1">
         <Download className="w-3.5 h-3.5 mt-0.5 shrink-0" />
         <span>
           <b>{filters.exam}</b> ke questions platform ke saath ship hote hain, lekin abhi install nahi hue — isliye 0 dikh raha hai.
@@ -151,7 +151,7 @@ export const QuestionFilterBar: React.FC<Props> = ({
     )}
 
     {truncated && (
-      <p className="text-[10px] text-slate-500 inline-flex items-center gap-1">
+      <p className="text-xs text-slate-500 inline-flex items-center gap-1">
         <SlidersHorizontal className="w-3.5 h-3.5" /> Bank bahut bada hai — dropdown me pehle 5000 questions ke tags hain. Baaki ke liye search use karein.
       </p>
     )}

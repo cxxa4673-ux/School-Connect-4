@@ -1,3 +1,4 @@
+import { logger } from '../../lib/logger';
 import React, { useEffect, useMemo, useState } from 'react';
 import { useApp } from '../../context/AppContext';
 import { getProgressReport, ProgressReportResponse } from '../../services/aiService';
@@ -5,7 +6,6 @@ import { getStorageMode } from '../../lib/config';
 import { exportProgressReport, ProgressReportInput } from '../../utils/pdfExport';
 import { shareToWhatsApp } from '../../utils/whatsappShare';
 import { TrendingUp, Award, CircleCheck as CheckCircle2, TriangleAlert as AlertTriangle, Sparkles, Link2, ChartBar as BarChart2, Heart, MessageSquare, BookOpen, RefreshCw, Download, Share2, RotateCcw, Users, X, LayoutDashboard, Target, CalendarDays, ChevronRight, UserPlus } from 'lucide-react';
-// ✨ Animation: shared motion primitives (page fade, spring buttons, lift cards, stagger lists)
 import {
   PageLoadFade,
   AnimatedCard,
@@ -13,7 +13,6 @@ import {
   StaggerItem,
   staggerItemVariants,
 } from '../ui/animations';
-// ✨ Animation: motion itself is needed for <motion.tr> table rows
 import { motion } from 'motion/react';
 import { forViewer, userFacingMessage } from '../../lib/userFacingError';
 import { NotificationSettings } from '../settings/NotificationSettings';
@@ -60,7 +59,7 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
   const [chatError, setChatError] = useState<string | null>(null);
   const [aiReport, setAiReport] = useState<ProgressReportResponse | null>(null);
   /**
-   * Why the last report generation failed. It used to be console.error() only,
+   * Why the last report generation failed. It used to be logger.error() only,
    * so a parent pressed the button, watched the spinner stop, and got nothing —
    * indistinguishable from "still working".
    */
@@ -328,7 +327,7 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
       const res = await getProgressReport(childName, attempts, childSyllabus, 'parent');
       setAiReport(res);
     } catch (err) {
-      console.error(err);
+      logger.error(err);
       // Rendered verbatim inside a role="alert" ("Report nahi ban paya — …"), so
       // a provider/credential failure used to be read aloud to the parent.
       const rawReportErr = String((err as Error)?.message || err || 'unknown error');
@@ -341,20 +340,18 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
   };
 
   return (
-    // ✨ Animation: page load — fade in + slide up (0.5s)
     <PageLoadFade>
     <div className="min-w-0 max-w-7xl mx-auto space-y-5 pb-10">
       {/* Parent dashboard hero — clear status, active child and primary actions. */}
       <section className="relative min-w-0 overflow-hidden rounded-3xl border border-emerald-500/25 bg-gradient-to-br from-emerald-950/80 via-slate-900 to-slate-950 p-4 text-white shadow-xl sm:p-6">
-        <div className="pointer-events-none absolute -right-16 -top-20 h-56 w-56 rounded-full bg-emerald-400/10 blur-3xl" aria-hidden="true" />
         <div className="relative min-w-0 space-y-5">
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="rounded-full border border-emerald-400/30 bg-emerald-400/10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-emerald-200">
+              <span className="rounded-full border border-emerald-400/30 bg-emerald-400/10 px-2.5 py-1 text-xs font-bold uppercase tracking-[0.16em] text-emerald-200">
                 Parent dashboard
               </span>
               <span
-                className="inline-flex max-w-full items-center gap-1.5 rounded-full border border-slate-700 bg-slate-950/50 px-2.5 py-1 text-[10px] text-slate-300"
+                className="inline-flex max-w-full items-center gap-1.5 rounded-full border border-slate-700 bg-slate-950/50 px-2.5 py-1 text-xs text-slate-300"
                 title={isSupabase ? 'Progress syncs from the School-Connect cloud.' : 'Local mirror updates when your child studies on this device.'}
               >
                 <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${linkedId ? 'bg-emerald-300' : 'bg-slate-500'}`} />
@@ -369,7 +366,7 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
             </p>
             {roster.length > 1 && (
               <div className="mt-4 flex min-w-0 flex-wrap items-center gap-2">
-                <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-slate-300">
+                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-300">
                   <Users className="h-3.5 w-3.5 text-emerald-300" aria-hidden="true" />
                   Switch child
                 </span>
@@ -452,10 +449,10 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
             {item.icon}
             <span className="truncate">{item.label}</span>
             {item.id === 'tests' && attempts.length > 0 && (
-              <span className="text-[10px] opacity-80">{attempts.length}</span>
+              <span className="text-xs opacity-80">{attempts.length}</span>
             )}
             {item.id === 'link' && roster.length > 0 && (
-              <span className="text-[10px] opacity-80">{roster.length}</span>
+              <span className="text-xs opacity-80">{roster.length}</span>
             )}
           </Chip>
         ))}
@@ -468,7 +465,7 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
               <Users className="h-5 w-5" aria-hidden="true" />
             </span>
             <div className="min-w-0">
-              <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-emerald-300">Family connections</p>
+              <p className="text-xs font-bold uppercase tracking-[0.14em] text-emerald-300">Family connections</p>
               <h2 className="mt-0.5 break-words text-sm font-bold text-white">{roster.length} linked child{roster.length === 1 ? '' : 'ren'}</h2>
               <p className="mt-0.5 break-words text-xs text-slate-400">Manage requests, switch children or add another student account.</p>
             </div>
@@ -486,7 +483,7 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
               {linkedId ? <UserPlus className="h-5 w-5" aria-hidden="true" /> : <Link2 className="h-5 w-5" aria-hidden="true" />}
             </span>
             <div className="min-w-0">
-              <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-emerald-300">{linkedId ? 'Add a child' : 'Start here'}</p>
+              <p className="text-xs font-bold uppercase tracking-[0.14em] text-emerald-300">{linkedId ? 'Add a child' : 'Start here'}</p>
               <h2 className="mt-0.5 break-words text-base font-bold text-white">{linkedId ? 'Link another child' : 'Link your child to get started'}</h2>
               <p className="mt-1 max-w-2xl break-words text-xs leading-relaxed text-slate-400">
                 Enter the School-Connect ID shown on your child’s student dashboard. Your child must accept the request before their progress is shared.
@@ -525,7 +522,7 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
         <section className="min-w-0 space-y-3 rounded-2xl border border-amber-500/30 bg-amber-950/25 p-4">
           <div className="flex min-w-0 flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
             <div className="min-w-0">
-              <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-amber-300">Waiting for approval</p>
+              <p className="text-xs font-bold uppercase tracking-[0.14em] text-amber-300">Waiting for approval</p>
               <h2 className="mt-0.5 break-words text-sm font-bold text-white">Pending child-link requests</h2>
             </div>
             <Button variant="secondary" onClick={handleRefreshLinks} disabled={isRefreshing} loading={isRefreshing} aria-label="Refresh the link requests" className="shrink-0">
@@ -538,7 +535,7 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
               <div key={r.id} className="flex min-w-0 flex-col gap-2 rounded-xl border border-amber-500/20 bg-slate-950/40 p-3 text-xs sm:flex-row sm:items-center sm:justify-between">
                 <div className="min-w-0">
                   <p className="break-words font-mono font-semibold text-white">{r.studentSchoolConnectId || r.childId}</p>
-                  <p className="mt-0.5 break-words text-[11px] text-amber-200/80">
+                  <p className="mt-0.5 break-words text-xs text-amber-200/80">
                     Sent{r.requestedAt ? ` · ${new Date(r.requestedAt).toLocaleDateString()}` : ''} — your child needs to accept on their dashboard.
                   </p>
                 </div>
@@ -554,9 +551,9 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
       {(currentUser.sentChildRequests || []).some((r) => r.status === 'rejected') && (activeTab === 'link' || activeTab === 'overview') && (
         <section className="min-w-0 space-y-3 rounded-2xl border border-rose-500/30 bg-rose-950/20 p-4">
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-rose-300">Action needed</p>
+            <p className="text-xs font-bold uppercase tracking-[0.14em] text-rose-300">Action needed</p>
             <h2 className="mt-0.5 text-sm font-bold text-white">Declined requests</h2>
-            <p className="mt-0.5 text-[11px] text-slate-400">You can send a declined link request again.</p>
+            <p className="mt-0.5 text-xs text-slate-400">You can send a declined link request again.</p>
           </div>
           <div className="space-y-2">
             {(currentUser.sentChildRequests || []).filter((r) => r.status === 'rejected').map((r) => {
@@ -578,7 +575,7 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
         <section className="min-w-0 space-y-3 rounded-2xl border border-emerald-500/25 bg-emerald-950/15 p-4 sm:p-5">
           <div className="flex min-w-0 flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-emerald-300">Family</p>
+              <p className="text-xs font-bold uppercase tracking-[0.14em] text-emerald-300">Family</p>
               <h2 className="mt-0.5 text-sm font-bold text-white">Linked children ({roster.length})</h2>
             </div>
             <Button variant="secondary" onClick={handleRefreshLinks} disabled={isRefreshing} loading={isRefreshing} aria-label="Refresh the linked children" className="shrink-0">
@@ -591,7 +588,7 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
               <div key={code} className="flex min-w-0 flex-col gap-2 rounded-xl border border-emerald-500/15 bg-slate-950/40 p-3 text-xs sm:flex-row sm:items-center sm:justify-between">
                 <div className="min-w-0">
                   <p className="break-words font-semibold text-white">{nameForChild(code)}</p>
-                  <p className="mt-0.5 break-words font-mono text-[11px] text-slate-400">{code}</p>
+                  <p className="mt-0.5 break-words font-mono text-xs text-slate-400">{code}</p>
                 </div>
                 <Button variant="danger" className="shrink-0" onClick={() => handleUnlink(code)} aria-label={`Unlink ${nameForChild(code)}`}>
                   <X className="h-3.5 w-3.5" aria-hidden="true" /> Unlink
@@ -606,11 +603,11 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
         <section className="min-w-0 space-y-4" aria-labelledby="parent-overview-heading">
           <div className="flex min-w-0 flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
             <div className="min-w-0">
-              <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-emerald-300">At a glance</p>
+              <p className="text-xs font-bold uppercase tracking-[0.16em] text-emerald-300">At a glance</p>
               <h2 id="parent-overview-heading" className="mt-0.5 break-words text-lg font-black text-white">Child Live Overview</h2>
               <p className="mt-0.5 text-xs text-slate-400">A truthful snapshot from {childName === 'No child linked yet' ? 'your linked student' : childName}’s recorded activity.</p>
             </div>
-            {linkedId && <span className="text-[10px] text-slate-500">{isSupabase ? 'Cloud-synced data' : 'Same-device mirror'}</span>}
+            {linkedId && <span className="text-xs text-slate-500">{isSupabase ? 'Cloud-synced data' : 'Same-device mirror'}</span>}
           </div>
 
           <StaggerList className="grid min-w-0 grid-cols-2 gap-3 xl:grid-cols-4">
@@ -621,7 +618,7 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
                   <TrendingUp className="h-4 w-4 shrink-0 text-emerald-300" aria-hidden="true" />
                 </div>
                 <p className="mt-3 text-2xl font-black text-emerald-300">{attempts.length ? `${avgAccuracy}%` : '—'}</p>
-                <p className="mt-0.5 break-words text-[10px] text-slate-400">{attempts.length ? `Average across ${attempts.length} test${attempts.length === 1 ? '' : 's'}` : 'No scorecards recorded yet'}</p>
+                <p className="mt-0.5 break-words text-xs text-slate-400">{attempts.length ? `Average across ${attempts.length} test${attempts.length === 1 ? '' : 's'}` : 'No scorecards recorded yet'}</p>
               </AnimatedCard>
             </StaggerItem>
             <StaggerItem>
@@ -631,7 +628,7 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
                   <Award className="h-4 w-4 shrink-0 text-blue-300" aria-hidden="true" />
                 </div>
                 <p className="mt-3 text-2xl font-black text-blue-300">{linkedId ? attempts.length : '—'}</p>
-                <p className="mt-0.5 break-words text-[10px] text-slate-400">{linkedId ? 'Completed CBT scorecards' : 'Link a child to see results'}</p>
+                <p className="mt-0.5 break-words text-xs text-slate-400">{linkedId ? 'Completed CBT scorecards' : 'Link a child to see results'}</p>
               </AnimatedCard>
             </StaggerItem>
             <StaggerItem>
@@ -641,7 +638,7 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
                   <Target className="h-4 w-4 shrink-0 text-amber-300" aria-hidden="true" />
                 </div>
                 <p className="mt-3 text-2xl font-black text-amber-300">{shareStats.totalTopics ? `${shareStats.syllabusPercent}%` : '—'}</p>
-                <p className="mt-0.5 break-words text-[10px] text-slate-400">{shareStats.totalTopics ? `${shareStats.doneTopics} of ${shareStats.totalTopics} topics complete` : 'No syllabus data available yet'}</p>
+                <p className="mt-0.5 break-words text-xs text-slate-400">{shareStats.totalTopics ? `${shareStats.doneTopics} of ${shareStats.totalTopics} topics complete` : 'No syllabus data available yet'}</p>
               </AnimatedCard>
             </StaggerItem>
             <StaggerItem>
@@ -651,7 +648,7 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
                   <CalendarDays className="h-4 w-4 shrink-0 text-purple-300" aria-hidden="true" />
                 </div>
                 <p className="mt-3 text-2xl font-black text-purple-300">{linkedId ? shareStats.activeDays : '—'}</p>
-                <p className="mt-0.5 break-words text-[10px] text-slate-400">{linkedId ? `Active test day${shareStats.activeDays === 1 ? '' : 's'} · ${shareStats.streakDays} day streak` : 'Link a child to see activity'}</p>
+                <p className="mt-0.5 break-words text-xs text-slate-400">{linkedId ? `Active test day${shareStats.activeDays === 1 ? '' : 's'} · ${shareStats.streakDays} day streak` : 'Link a child to see activity'}</p>
               </AnimatedCard>
             </StaggerItem>
           </StaggerList>
@@ -666,7 +663,7 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
               <span className="mx-auto grid h-12 w-12 place-items-center rounded-2xl border border-emerald-500/25 bg-emerald-500/10 text-emerald-300">
                 <Sparkles className="h-6 w-6" aria-hidden="true" />
               </span>
-              <p className="mt-4 text-[10px] font-bold uppercase tracking-[0.16em] text-emerald-300">AI Progress Guard</p>
+              <p className="mt-4 text-xs font-bold uppercase tracking-[0.16em] text-emerald-300">AI Progress Guard</p>
               <h2 className="mt-1 text-lg font-black text-white">Turn progress data into a helpful next step</h2>
               <p className="mx-auto mt-2 max-w-xl break-words text-xs leading-relaxed text-slate-400">
                 {linkedId
@@ -681,7 +678,7 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
                 </Button>
               </div>
               {reportError && (
-                <p role="alert" className="mx-auto mt-4 max-w-xl break-words rounded-xl border border-rose-500/30 bg-rose-500/10 px-3 py-2 text-left text-[11px] leading-relaxed text-rose-300">
+                <p role="alert" className="mx-auto mt-4 max-w-xl break-words rounded-xl border border-rose-500/30 bg-rose-500/10 px-3 py-2 text-left text-xs leading-relaxed text-rose-300">
                   Report nahi ban paya — {reportError}
                 </p>
               )}
@@ -699,12 +696,12 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
                 </div>
                 <div className="flex flex-wrap items-center gap-2">
                   {aiReport.source === 'ai' && (
-                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-violet-500/20 text-violet-300 border border-violet-500/40" title="A real AI model wrote this report from your child's data.">
+                    <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-violet-500/20 text-violet-300 border border-violet-500/40" title="A real AI model wrote this report from your child's data.">
                       🤖 AI-written
                     </span>
                   )}
                   {aiReport.source === 'local' && (
-                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-500/20 text-slate-300 border border-slate-500/40" title="The AI service was unreachable, so this summary was computed on-device from your child's data.">
+                    <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-slate-500/20 text-slate-300 border border-slate-500/40" title="The AI service was unreachable, so this summary was computed on-device from your child's data.">
                       📴 Offline estimate
                     </span>
                   )}
@@ -748,7 +745,7 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
                 </div>
               </div>
               {aiReport.note && (
-                <p className="text-[11px] leading-relaxed text-amber-300 bg-amber-950/40 border border-amber-500/30 rounded-lg p-2">
+                <p className="text-xs leading-relaxed text-amber-300 bg-amber-950/40 border border-amber-500/30 rounded-lg p-2">
                   {aiReport.note}
                 </p>
               )}
@@ -826,7 +823,7 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
         <section className="min-w-0 rounded-2xl border border-slate-800 bg-slate-900/70 p-4 sm:p-5">
           <div className="mb-4 flex min-w-0 flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div className="min-w-0">
-              <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-blue-300">Performance</p>
+              <p className="text-xs font-bold uppercase tracking-[0.16em] text-blue-300">Performance</p>
               <h2 className="mt-0.5 break-words text-base font-black text-white">
                 {activeTab === 'overview' ? 'Recent CBT scorecards' : 'CBT test scorecards'}
               </h2>
@@ -874,14 +871,14 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
                         <span className="min-w-0 break-words text-sm font-bold text-white">{att.testTitle}</span>
                         <ChevronRight className="h-4 w-4 shrink-0 text-slate-400" aria-hidden="true" />
                       </div>
-                      <div className="grid min-w-0 grid-cols-2 gap-x-3 gap-y-2 text-[11px]">
+                      <div className="grid min-w-0 grid-cols-2 gap-x-3 gap-y-2 text-xs">
                         <span className="min-w-0 text-slate-400">Date <strong className="ml-1 break-words font-mono text-slate-200">{new Date(att.startedAt).toLocaleDateString()}</strong></span>
                         <span className="min-w-0 text-slate-400">Score <strong className="ml-1 break-words text-blue-300">{att.score}/{att.maxScore}</strong></span>
                         <span className="min-w-0 text-slate-400">Accuracy <strong className="ml-1 text-emerald-300">{att.accuracy}%</strong></span>
                         <span className="min-w-0 text-slate-400">Percentile <strong className="ml-1 break-words font-mono text-purple-300">{att.percentile != null ? `${att.percentile} %ile` : '—'}</strong></span>
                       </div>
                       {att.aiAnalysis?.weakTopics?.[0] && (
-                        <span className="min-w-0 break-words border-t border-slate-700 pt-2 text-[11px] text-amber-200">
+                        <span className="min-w-0 break-words border-t border-slate-700 pt-2 text-xs text-amber-200">
                           Focus: {att.aiAnalysis.weakTopics[0]}
                         </span>
                       )}
@@ -901,7 +898,7 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
                     <col className="w-[24%]" />
                   </colgroup>
                   <thead>
-                    <tr className="border-b border-slate-800 text-[10px] uppercase text-slate-400">
+                    <tr className="border-b border-slate-800 text-xs uppercase text-slate-400">
                       <th className="break-words px-2 py-2.5">Test</th>
                       <th className="break-words px-2 py-2.5">Date</th>
                       <th className="break-words px-2 py-2.5">Score</th>
@@ -922,7 +919,7 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
                         <td className="break-words px-2 py-3 font-bold text-blue-300">{att.score} / {att.maxScore}</td>
                         <td className="break-words px-2 py-3 font-bold text-emerald-300">{att.accuracy}%</td>
                         <td className="break-words px-2 py-3 font-mono text-purple-300">{att.percentile != null ? `${att.percentile} %ile` : '—'}</td>
-                        <td className="break-words px-2 py-3 text-[11px] text-amber-200">{att.aiAnalysis?.weakTopics?.[0] || 'Not available'}</td>
+                        <td className="break-words px-2 py-3 text-xs text-amber-200">{att.aiAnalysis?.weakTopics?.[0] || 'Not available'}</td>
                       </motion.tr>
                     ))}
                   </tbody>

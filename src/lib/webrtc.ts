@@ -19,6 +19,7 @@
  *     1:1 call started from a chat thread.
  */
 
+import { logger } from './logger';
 import type { CallSignalKind } from '../types';
 
 /**
@@ -175,7 +176,7 @@ export class CallPeer {
       await this.pc.addIceCandidate(new RTCIceCandidate(candidate));
     } catch (err) {
       // A single stale candidate must not kill an otherwise healthy call.
-      console.warn('[webrtc] candidate rejected:', err);
+      logger.warn('[webrtc] candidate rejected:', err);
     }
   }
 

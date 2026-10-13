@@ -160,12 +160,10 @@ export const StudyHub: React.FC = () => {
     const item = allItems.find((it) => it.id === `sc_${req.knowledgeId}${suffix}`);
     if (item) setOpenItem(item);
     // Sirf ek baar — request consume ho chuki hai.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [chapterKnowledge.length]);
 
   const shelfUsage = useMemo(
     () => readShelfUsage(currentUser?.id),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
     [currentUser?.id, usageTick],
   );
   const shelves = useMemo(() => orderShelvesByUsage(LIBRARY_SHELVES, shelfUsage), [shelfUsage]);
@@ -230,7 +228,6 @@ export const StudyHub: React.FC = () => {
     if (classFilter !== 'All' && !classFilterOptions.includes(classFilter)) {
       setClassFilter(ownClass && classFilterOptions.includes(ownClass) ? ownClass : 'All');
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [classFilterOptions.join('|'), ownClass]);
 
   /**
@@ -300,7 +297,7 @@ export const StudyHub: React.FC = () => {
       <header className="rounded-2xl bg-slate-900/70 p-5 shadow-sm sm:p-6">
         <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
           <div className="min-w-0 max-w-2xl">
-            <div className="flex flex-wrap items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em]">
+            <div className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em]">
               <span className="text-blue-300">Study library</span>
               <span className="h-1 w-1 rounded-full bg-slate-500" aria-hidden="true" />
               <span className="text-slate-400">{currentExam || 'Aapka exam'}</span>
@@ -367,7 +364,7 @@ export const StudyHub: React.FC = () => {
                 </Button>
               ))}
             </div>
-            <p className="justify-self-end text-right text-[11px] text-slate-400">
+            <p className="justify-self-end text-right text-xs text-slate-400">
               {tab === 'explore'
                 ? `${visible.length} of ${allItems.length} resources`
                 : 'Saved material'}
@@ -415,7 +412,7 @@ export const StudyHub: React.FC = () => {
                       <span className="mt-2 text-sm font-bold">
                         {s === 'All' ? 'All material' : s}
                       </span>
-                      <span className={selected ? 'mt-0.5 text-[11px] text-blue-100/80' : 'mt-0.5 text-[11px] text-slate-400'}>
+                      <span className={selected ? 'mt-0.5 text-xs text-blue-100/80' : 'mt-0.5 text-xs text-slate-400'}>
                         {material.description} · {count}
                       </span>
                     </Button>
@@ -483,7 +480,7 @@ export const StudyHub: React.FC = () => {
       </section>
 
       <div>
-        <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-blue-400">
+        <p className="text-xs font-bold uppercase tracking-[0.14em] text-blue-400">
           {tab === 'explore' ? 'Browse resources' : 'Your collection'}
         </p>
         <h2 className="mt-1 text-lg font-bold text-white">
@@ -535,10 +532,10 @@ export const StudyHub: React.FC = () => {
                   className="relative flex h-full flex-col gap-3 rounded-2xl bg-slate-900/75 p-5 shadow-sm transition-[background-color,box-shadow] hover:bg-slate-900 hover:shadow-md"
                 >
                   <div className="flex items-start gap-2">
-                    <span className="rounded-full bg-blue-500/10 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-blue-300">
+                    <span className="rounded-full bg-blue-500/10 px-2.5 py-1 text-xs font-bold uppercase tracking-wide text-blue-300">
                       {item.subject || 'General'} · {item.contentType}
                     </span>
-                    <span className="ml-auto whitespace-nowrap text-[11px] font-medium text-slate-400">
+                    <span className="ml-auto whitespace-nowrap text-xs font-medium text-slate-400">
                       {readTimeFor(item)}
                     </span>
                   </div>
@@ -574,7 +571,7 @@ export const StudyHub: React.FC = () => {
 
                   <div className="mt-auto flex flex-wrap items-center justify-between gap-2 pt-1">
                     <span
-                      className={`rounded-full px-2.5 py-1 text-[11px] font-bold ${
+                      className={`rounded-full px-2.5 py-1 text-xs font-bold ${
                         owned || badge.kind === 'free'
                           ? 'bg-emerald-500/15 text-emerald-300'
                           : 'bg-amber-500/15 text-amber-300'

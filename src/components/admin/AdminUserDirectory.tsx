@@ -51,26 +51,25 @@ export const AdminUserDirectory: React.FC = () => {
   return (
     <div className="space-y-5" data-testid="admin-user-directory">
       <section className="relative isolate overflow-hidden rounded-3xl border border-cyan-400/15 bg-gradient-to-br from-cyan-500/15 via-slate-900 to-slate-950 p-5 sm:p-7">
-        <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-20 -z-10 h-64 w-64 rounded-full bg-cyan-300/10 blur-3xl" />
         <div className="relative flex flex-wrap items-start justify-between gap-4">
           <div className="max-w-3xl">
-            <p className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.18em] text-cyan-200"><Users className="h-3.5 w-3.5" />IDENTITY & ACCESS</p>
+            <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-cyan-200"><Users className="h-3.5 w-3.5" />IDENTITY & ACCESS</p>
             <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-100 sm:text-3xl">Users & roles</h2>
             <p className="mt-3 text-sm leading-6 text-slate-300">Search by School-Connect ID or email to review a minimal account record. No broad directory dump, private contact fields, or unverified account changes.</p>
           </div>
-          <span className="inline-flex items-center gap-2 rounded-full border border-emerald-300/20 bg-emerald-300/[0.07] px-3 py-2 text-[10px] font-semibold text-emerald-100"><ShieldCheck className="h-3.5 w-3.5" />Platform Admin protected</span>
+          <span className="inline-flex items-center gap-2 rounded-full border border-emerald-300/20 bg-emerald-300/[0.07] px-3 py-2 text-xs font-semibold text-emerald-100"><ShieldCheck className="h-3.5 w-3.5" />Platform Admin protected</span>
         </div>
       </section>
 
       <section className="rounded-2xl border border-slate-800 bg-slate-900/70 p-4 sm:p-5">
         <form onSubmit={(event) => void search(event)} className="flex flex-wrap items-end gap-3">
           <div className="min-w-[230px] flex-1">
-            <label htmlFor="platform-user-query" className="mb-2 block text-[10px] font-semibold uppercase tracking-wide text-slate-500">School-Connect ID or email</label>
+            <label htmlFor="platform-user-query" className="mb-2 block text-xs font-semibold uppercase tracking-wide text-slate-500">School-Connect ID or email</label>
             <div className="flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 focus-within:border-cyan-400/50">
               <Search className="h-4 w-4 shrink-0 text-slate-500" />
               <input id="platform-user-query" value={query} onChange={(event) => setQuery(event.target.value.slice(0, 80))} minLength={3} maxLength={80} placeholder="e.g. SC-000123 or name@example.com" className="min-w-0 flex-1 bg-transparent text-xs text-slate-200 outline-none placeholder:text-slate-600" />
             </div>
-            <p className="mt-1.5 text-[10px] text-slate-600">Enter a full ID or email (at least 3 characters). Search is limited to 25 exact matches.</p>
+            <p className="mt-1.5 text-xs text-slate-600">Enter a full ID or email (at least 3 characters). Search is limited to 25 exact matches.</p>
           </div>
           <Button type="submit" variant="secondary" disabled={loading || query.trim().length < 3} loading={loading}><Search className="h-3.5 w-3.5" />Search accounts</Button>
         </form>
@@ -87,7 +86,7 @@ export const AdminUserDirectory: React.FC = () => {
       )}
       {rows.length > 0 && (
         <div className="space-y-3">
-          <p className="px-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-500">{rows.length} matching account{rows.length === 1 ? '' : 's'} returned · maximum 25</p>
+          <p className="px-1 text-xs font-semibold uppercase tracking-[0.14em] text-slate-500">{rows.length} matching account{rows.length === 1 ? '' : 's'} returned · maximum 25</p>
           {rows.map((row) => (
             <article key={row.id} className="rounded-2xl border border-slate-800 bg-slate-900/75 p-4 sm:p-5">
               <div className="flex flex-wrap items-start justify-between gap-3">
@@ -95,23 +94,23 @@ export const AdminUserDirectory: React.FC = () => {
                   <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-cyan-400/20 bg-cyan-400/10 text-cyan-200"><UserRound className="h-4 w-4" /></span>
                   <div className="min-w-0">
                     <h3 className="break-words text-sm font-bold text-slate-100">{row.name || 'Name not recorded'}</h3>
-                    <p className="mt-1 break-all font-mono text-[10px] text-slate-500">{row.id}</p>
+                    <p className="mt-1 break-all font-mono text-xs text-slate-500">{row.id}</p>
                   </div>
                 </div>
-                <span className={`rounded-full border px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide ${ROLE_STYLE[row.role] || 'border-slate-700 bg-slate-800 text-slate-300'}`}>{row.role || 'Role not recorded'}</span>
+                <span className={`rounded-full border px-2.5 py-1 text-xs font-bold uppercase tracking-wide ${ROLE_STYLE[row.role] || 'border-slate-700 bg-slate-800 text-slate-300'}`}>{row.role || 'Role not recorded'}</span>
               </div>
               <div className="mt-4 grid gap-3 border-t border-slate-800 pt-3 text-xs sm:grid-cols-2 xl:grid-cols-4">
-                <div><p className="text-[10px] font-semibold uppercase tracking-wide text-slate-600">Email</p><p className="mt-1 flex items-center gap-1.5 break-all text-slate-300"><Mail className="h-3.5 w-3.5 shrink-0 text-slate-500" />{row.email || 'Email not recorded'}</p></div>
-                <div><p className="text-[10px] font-semibold uppercase tracking-wide text-slate-600">School-Connect ID</p><p className="mt-1 break-all font-mono text-slate-300">{row.schoolConnectId || 'Not recorded'}</p></div>
-                <div><p className="text-[10px] font-semibold uppercase tracking-wide text-slate-600">Account type / institute</p><p className="mt-1 text-slate-300">{row.accountType || 'Not recorded'}{row.institutionName ? ` · ${row.institutionName}` : ''}</p></div>
-                <div><p className="text-[10px] font-semibold uppercase tracking-wide text-slate-600">Created</p><p className="mt-1 flex items-center gap-1.5 text-slate-400"><CalendarDays className="h-3.5 w-3.5" />{dateLabel(row.createdAt)}</p></div>
+                <div><p className="text-xs font-semibold uppercase tracking-wide text-slate-600">Email</p><p className="mt-1 flex items-center gap-1.5 break-all text-slate-300"><Mail className="h-3.5 w-3.5 shrink-0 text-slate-500" />{row.email || 'Email not recorded'}</p></div>
+                <div><p className="text-xs font-semibold uppercase tracking-wide text-slate-600">School-Connect ID</p><p className="mt-1 break-all font-mono text-slate-300">{row.schoolConnectId || 'Not recorded'}</p></div>
+                <div><p className="text-xs font-semibold uppercase tracking-wide text-slate-600">Account type / institute</p><p className="mt-1 text-slate-300">{row.accountType || 'Not recorded'}{row.institutionName ? ` · ${row.institutionName}` : ''}</p></div>
+                <div><p className="text-xs font-semibold uppercase tracking-wide text-slate-600">Created</p><p className="mt-1 flex items-center gap-1.5 text-slate-400"><CalendarDays className="h-3.5 w-3.5" />{dateLabel(row.createdAt)}</p></div>
               </div>
             </article>
           ))}
         </div>
       )}
 
-      <div className="flex items-start gap-2 rounded-xl border border-amber-400/15 bg-amber-400/[0.05] p-3 text-[11px] leading-5 text-amber-100">
+      <div className="flex items-start gap-2 rounded-xl border border-amber-400/15 bg-amber-400/[0.05] p-3 text-xs leading-5 text-amber-100">
         <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0" />
         <p>Read-only lookup. Role changes, suspension, and deletion are intentionally not exposed here. Institution Admin access stays governed by its separate institution workflows; Platform Admin access is controlled by the server email allowlist.</p>
       </div>

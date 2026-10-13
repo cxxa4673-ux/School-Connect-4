@@ -173,7 +173,13 @@ export const PublicInstituteProfileView: React.FC = () => {
       {/* Cover */}
       <div className="relative h-36 sm:h-44 rounded-2xl overflow-hidden border border-slate-800 bg-gradient-to-br from-blue-900 via-purple-900 to-pink-900">
         {inst.banner ? (
-          <img src={inst.banner} alt="" className="absolute inset-0 w-full h-full object-cover opacity-60" />
+          <img
+            src={inst.banner}
+            alt={`${inst.name} campus banner`}
+            width={1200}
+            height={176}
+            className="absolute inset-0 w-full h-full object-cover opacity-60"
+          />
         ) : (
           <div className="absolute inset-0 flex items-center justify-center text-4xl tracking-[0.4em] opacity-40">🏫 📚 🎓</div>
         )}
@@ -182,7 +188,13 @@ export const PublicInstituteProfileView: React.FC = () => {
       {/* Head */}
       <div className="flex flex-col sm:flex-row sm:items-end gap-4 -mt-10 px-1 sm:px-4 relative">
         {inst.logo ? (
-          <img src={inst.logo} alt="" className="w-20 h-20 rounded-2xl object-cover border-4 border-slate-950" />
+          <img
+            src={inst.logo}
+            alt={`${inst.name} logo`}
+            width={80}
+            height={80}
+            className="w-20 h-20 rounded-2xl object-cover border-4 border-slate-950"
+          />
         ) : (
           <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 border-4 border-slate-950 flex items-center justify-center text-xl font-extrabold text-white">
             {initials}
@@ -191,7 +203,7 @@ export const PublicInstituteProfileView: React.FC = () => {
         <div className="flex-1 min-w-0">
           <h1 className="text-xl sm:text-2xl font-extrabold text-slate-100 flex items-center gap-2 flex-wrap">
             {inst.name}
-            <span className="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-300 bg-emerald-500/10 border border-emerald-500/40 px-2 py-0.5 rounded-md">
+            <span className="inline-flex items-center gap-1 text-xs font-bold text-emerald-300 bg-emerald-500/10 border border-emerald-500/40 px-2 py-0.5 rounded-md">
               <ShieldCheck className="w-3 h-3" /> VERIFIED
             </span>
           </h1>
@@ -225,6 +237,7 @@ export const PublicInstituteProfileView: React.FC = () => {
             </a>
           )}
           <Button variant="ghost"
+            aria-label="Share institute profile"
             onClick={shareProfile}
             className="px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-slate-200 text-sm font-semibold inline-flex items-center gap-1.5"
           >
@@ -254,21 +267,21 @@ export const PublicInstituteProfileView: React.FC = () => {
           <b className="text-lg bg-gradient-to-r from-indigo-400 to-pink-400 bg-clip-text text-transparent">
             {avg ? `${avg.toFixed(1)} ★` : 'Naya'}
           </b>
-          <span className="block text-[11px] text-slate-400 mt-0.5">{reviews.length} review{reviews.length !== 1 ? 's' : ''}</span>
+          <span className="block text-xs text-slate-400 mt-0.5">{reviews.length} review{reviews.length !== 1 ? 's' : ''}</span>
         </div>
         <div className="rounded-2xl bg-slate-900 border border-slate-800 p-3 text-center">
           <b className="text-lg bg-gradient-to-r from-indigo-400 to-pink-400 bg-clip-text text-transparent">{inst.totalStudents || batches.reduce((a, b) => a + (b.studentCount || 0), 0) || '—'}</b>
-          <span className="block text-[11px] text-slate-400 mt-0.5">Students</span>
+          <span className="block text-xs text-slate-400 mt-0.5">Students</span>
         </div>
         <div className="rounded-2xl bg-slate-900 border border-slate-800 p-3 text-center">
           <b className="text-lg bg-gradient-to-r from-indigo-400 to-pink-400 bg-clip-text text-transparent">{batches.length}</b>
-          <span className="block text-[11px] text-slate-400 mt-0.5">Batches</span>
+          <span className="block text-xs text-slate-400 mt-0.5">Batches</span>
         </div>
         <div className="rounded-2xl bg-slate-900 border border-slate-800 p-3 text-center">
           <b className="text-lg bg-gradient-to-r from-indigo-400 to-pink-400 bg-clip-text text-transparent">
             {inst.establishedYear ? `${new Date().getFullYear() - inst.establishedYear} saal` : '—'}
           </b>
-          <span className="block text-[11px] text-slate-400 mt-0.5">Experience</span>
+          <span className="block text-xs text-slate-400 mt-0.5">Experience</span>
         </div>
       </div>
 
@@ -364,8 +377,8 @@ export const PublicInstituteProfileView: React.FC = () => {
                     <tr key={b.id} className="border-b border-slate-800/60 last:border-0">
                       <td className="px-4 py-3 text-slate-200">
                         {b.name}
-                        {b.targetExam && <span className="ml-2 text-[10px] px-1.5 py-0.5 rounded bg-indigo-500/15 text-indigo-300">{b.targetExam}</span>}
-                        {b.standardClass && <span className="ml-1 text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-400">{b.standardClass}</span>}
+                        {b.targetExam && <span className="ml-2 text-xs px-1.5 py-0.5 rounded bg-indigo-500/15 text-indigo-300">{b.targetExam}</span>}
+                        {b.standardClass && <span className="ml-1 text-xs px-1.5 py-0.5 rounded bg-slate-800 text-slate-400">{b.standardClass}</span>}
                       </td>
                       <td className="px-4 py-3 text-slate-400 text-xs whitespace-nowrap">
                         <CalendarDays className="w-3.5 h-3.5 inline mr-1" />
@@ -437,9 +450,9 @@ export const PublicInstituteProfileView: React.FC = () => {
                   </div>
                   <div>
                     <p className="text-sm font-bold text-slate-200">
-                      {r.authorName} <span className="text-[10px] font-semibold text-emerald-300">✔ verified {r.authorRole}</span>
+                      {r.authorName} <span className="text-xs font-semibold text-emerald-300">✔ verified {r.authorRole}</span>
                     </p>
-                    <p className="text-[11px] text-slate-500">
+                    <p className="text-xs text-slate-500">
                       {r.authorClass || ''} {r.createdAt ? `· ${new Date(r.createdAt).toLocaleDateString('en-IN')}` : ''}
                     </p>
                   </div>
@@ -496,7 +509,7 @@ export const PublicInstituteProfileView: React.FC = () => {
         </div>
       )}
 
-      <p className="mt-6 text-[11px] text-slate-600 flex items-center gap-1.5">
+      <p className="mt-6 text-xs text-slate-600 flex items-center gap-1.5">
         <Clock3 className="w-3 h-3" /> Ye profile School-Connect ke platform-admin ne review karke verify ki hai.
       </p>
     </div>

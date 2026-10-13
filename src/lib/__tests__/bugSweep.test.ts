@@ -339,7 +339,6 @@ describe('phone sign-in never derives a credential in the browser', () => {
   ];
 
   it('contains none of the forbidden derivations', () => {
-    // eslint-disable-next-line @typescript-eslint/no-var-requires
     const fs = require('node:fs') as typeof import('node:fs');
     const path = require('node:path') as typeof import('node:path');
     for (const file of files) {

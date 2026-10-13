@@ -40,7 +40,7 @@ export const AdminNeetPaperCatalog: React.FC<{
       <div className="flex items-center justify-between flex-wrap gap-2">
         <div>
           <h4 className="font-bold text-sky-200">NEET-UG / AIPMT 2013–2026 · {papers.length} date-wise papers (metadata)</h4>
-          {databasePapers && <p className="text-[11px] text-emerald-300">Database paper list synced · actual verified questions alag se import karne honge.</p>}
+          {databasePapers && <p className="text-xs text-emerald-300">Database paper list synced · actual verified questions alag se import karne honge.</p>}
           <p className="text-slate-400 mt-1">
             Reference list only — is CSV mein actual PYQ questions nahi hain. Cancelled originals alag hain; booklet codes alag paper nahi hain.
           </p>

@@ -18,6 +18,7 @@
  * - Auto-sync changes to server (debounced)
  */
 
+import { logger } from './logger';
 import { useState, useEffect } from 'react';
 import { storage, STORES } from './storage';
 import { getSupabase } from './supabase';
@@ -221,10 +222,10 @@ class PreferencesManager {
       const cached = await storage.get<UserPreferences>(STORES.PREFERENCES, LOCAL_PREFS_KEY);
       if (cached) {
         this.preferences = { ...DEFAULT_PREFERENCES, ...cached };
-        console.info('[prefs] Loaded from local cache');
+        logger.info('[prefs] Loaded from local cache');
       }
     } catch (error) {
-      console.warn('[prefs] Failed to load from local cache:', error);
+      logger.warn('[prefs] Failed to load from local cache:', error);
     }
   }
 
@@ -235,7 +236,7 @@ class PreferencesManager {
         ...this.preferences,
       });
     } catch (error) {
-      console.warn('[prefs] Failed to save to local cache:', error);
+      logger.warn('[prefs] Failed to save to local cache:', error);
     }
   }
 
@@ -260,10 +261,10 @@ class PreferencesManager {
         this.preferences = { ...DEFAULT_PREFERENCES, ...serverPrefs };
         await this.saveToLocal();
         this.notifyListeners();
-        console.info('[prefs] Synced from server (newer)');
+        logger.info('[prefs] Synced from server (newer)');
       }
     } catch (error) {
-      console.warn('[prefs] Server sync failed:', error);
+      logger.warn('[prefs] Server sync failed:', error);
     }
   }
 
@@ -299,7 +300,7 @@ class PreferencesManager {
       // is no better source, so do not fire the direct read as well.
       if (!isFunctionMissingError(error)) {
         if (isGrantRejection(error.message)) return null;
-        console.warn('[prefs] get_my_profile failed:', error.message);
+        logger.warn('[prefs] get_my_profile failed:', error.message);
         return null;
       }
     } catch {
@@ -323,7 +324,7 @@ class PreferencesManager {
         // prefs reachable, and no point alarming anyone about a setting that
         // still works locally.
         if (isGrantRejection(error.message)) return null;
-        console.warn('[prefs] Failed to sync from server:', error);
+        logger.warn('[prefs] Failed to sync from server:', error);
         return null;
       }
 
@@ -332,7 +333,7 @@ class PreferencesManager {
         | undefined;
       return prefs && typeof prefs === 'object' ? prefs : null;
     } catch (error) {
-      console.warn('[prefs] Server sync failed:', error);
+      logger.warn('[prefs] Server sync failed:', error);
       return null;
     }
   }
@@ -364,15 +365,15 @@ class PreferencesManager {
         // Column not migrated yet (migration 020) — cross-device prefs simply
         // stay local until then; no need to alarm the user.
         if (isMissingColumnError(error.message, 'preferences')) return;
-        console.warn('[prefs] Failed to sync to server:', error);
+        logger.warn('[prefs] Failed to sync to server:', error);
         return;
       }
 
       this.preferences.lastSyncedAt = Date.now();
       await this.saveToLocal();
-      console.info('[prefs] Synced to server');
+      logger.info('[prefs] Synced to server');
     } catch (error) {
-      console.warn('[prefs] Server sync failed:', error);
+      logger.warn('[prefs] Server sync failed:', error);
     }
   }
 
@@ -382,7 +383,7 @@ class PreferencesManager {
       try {
         listener(prefs);
       } catch (error) {
-        console.error('[prefs] Listener error:', error);
+        logger.error('[prefs] Listener error:', error);
       }
     });
   }

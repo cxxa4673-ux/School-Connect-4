@@ -34,7 +34,6 @@ vi.mock('../../context/AppContext', () => ({
   }),
 }));
 
-// eslint-disable-next-line import/first
 import { LegalPage } from '../../components/layout/LegalPages';
 
 /** Provider names and build details that must never leak into user copy. */

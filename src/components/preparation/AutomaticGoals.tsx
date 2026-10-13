@@ -179,7 +179,7 @@ export function AutomaticGoals() {
         )}
       </form>
 
-      <p className="text-[11px] text-slate-500 flex items-start gap-1.5">
+      <p className="text-xs text-slate-500 flex items-start gap-1.5">
         <Zap className="w-3.5 h-3.5 mt-0.5 shrink-0 text-cyan-400" aria-hidden="true" />
         <span>
           Ek question din me ek baar ginta hai — practice ho ya test, sirf solution kholne se

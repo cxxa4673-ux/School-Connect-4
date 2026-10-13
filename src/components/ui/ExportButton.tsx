@@ -186,7 +186,7 @@ export const ExportButton: React.FC<{ className?: string; label?: string }> = ({
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 12 }}
-            className="absolute right-0 top-full mt-2 whitespace-nowrap flex items-center gap-1.5 bg-slate-900 border border-emerald-500/40 text-emerald-300 text-[11px] font-semibold px-3 py-2 rounded-lg shadow-xl z-50"
+            className="absolute right-0 top-full mt-2 whitespace-nowrap flex items-center gap-1.5 bg-slate-900 border border-emerald-500/40 text-emerald-300 text-xs font-semibold px-3 py-2 rounded-lg shadow-xl z-50"
           >
             <Check className="w-3.5 h-3.5" />
             {toast}

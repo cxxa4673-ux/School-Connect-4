@@ -159,7 +159,6 @@ export const NCERTHub: React.FC<NCERTHubProps> = ({ onShowSchoolLibrary }) => {
       setBook('');
     }
     if (!(scopedSubjects as string[]).includes(selectedSubject)) setSelectedSubject(scopedSubjects[0]);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [classesKey, currentUser.targetExam, currentUser.standardClass]);
   const [searchQuery, setSearchQuery] = useState('');
   const [activeReadingChapter, setActiveReadingChapter] = useState<NCERTChapterData | null>(null);
@@ -752,14 +751,14 @@ export const NCERTHub: React.FC<NCERTHubProps> = ({ onShowSchoolLibrary }) => {
             {lastRead.done ? <CheckCircle2 className="w-4 h-4" /> : <BookOpen className="w-4 h-4" />}
           </span>
           <span className="min-w-0">
-            <span className="block text-[11px] font-bold uppercase tracking-wider text-emerald-300">
+            <span className="block text-xs font-bold uppercase tracking-wider text-emerald-300">
               {lastRead.done ? 'Yaad kar lo — yahi chapter padha tha' : 'Padhna jaari rakho'}
             </span>
             <span className="block text-sm font-bold text-white truncate">
               {lastRead.book.name} · Chapter {lastRead.chapter}
             </span>
           </span>
-          <span className="ml-auto text-[11px] font-semibold text-emerald-300 whitespace-nowrap">
+          <span className="ml-auto text-xs font-semibold text-emerald-300 whitespace-nowrap">
             Kholo →
           </span>
         </Button>
@@ -788,11 +787,11 @@ export const NCERTHub: React.FC<NCERTHubProps> = ({ onShowSchoolLibrary }) => {
                     ? 'border-emerald-500 bg-emerald-950/30'
                     : 'border-slate-800 bg-slate-900 hover:border-emerald-500/40'
                 }`} stateful>
-                <p className="text-[11px] text-emerald-400 font-bold uppercase tracking-wider">
+                <p className="text-xs text-emerald-400 font-bold uppercase tracking-wider">
                   NCERT · Class {b.classLevel}
                 </p>
                 <h3 className="text-sm font-bold text-white my-1">{b.name}</h3>
-                <p className="text-[11px] text-slate-400">
+                <p className="text-xs text-slate-400">
                   {done}/{b.chapters} chapters read · Open →
                 </p>
               </Button>
@@ -883,13 +882,13 @@ export const NCERTHub: React.FC<NCERTHubProps> = ({ onShowSchoolLibrary }) => {
                   <Button variant="ghost"
                     type="button"
                     onClick={retryPdf}
-                    className="text-[11px] font-semibold text-slate-400 hover:text-slate-200 underline"
+                    className="text-xs font-semibold text-slate-400 hover:text-slate-200 underline"
                   >
                     Load nahi hua? Dobara try karo
                   </Button>
                 )}
                 {pdfFallback && (
-                  <p className="text-[11px] text-slate-500">
+                  <p className="text-xs text-slate-500">
                     {pdfSrc.includes('web.archive.org')
                       ? 'NCERT ki archived copy (Internet Archive) load ho rahi hai.'
                       : 'Official NCERT file direct load ho rahi hai.'}{' '}
@@ -924,7 +923,7 @@ export const NCERTHub: React.FC<NCERTHubProps> = ({ onShowSchoolLibrary }) => {
         )}
       </div>
 
-      <p className="text-[11px] font-bold uppercase tracking-wider text-emerald-400">
+      <p className="text-xs font-bold uppercase tracking-wider text-emerald-400">
         Line-by-Line Highlights & Exemplars
       </p>
 
@@ -1003,7 +1002,7 @@ export const NCERTHub: React.FC<NCERTHubProps> = ({ onShowSchoolLibrary }) => {
                 className="p-4 rounded-xl bg-slate-900 border border-slate-800 hover:border-emerald-500/40 transition flex items-center justify-between gap-3"
               >
                 <div className="min-w-0">
-                  <p className="text-[11px] text-slate-500">
+                  <p className="text-xs text-slate-500">
                     Chapter {ref.globalNo} · {ref.bookName}
                   </p>
                   <h4 className="text-sm font-bold text-white">
@@ -1038,6 +1037,7 @@ export const NCERTHub: React.FC<NCERTHubProps> = ({ onShowSchoolLibrary }) => {
                 </h2>
               </div>
               <Button variant="ghost"
+                aria-label="Close chapter reader"
                 onClick={() => setActiveReadingChapter(null)}
                 className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition"
               >
@@ -1054,7 +1054,7 @@ export const NCERTHub: React.FC<NCERTHubProps> = ({ onShowSchoolLibrary }) => {
               <div className="space-y-2">
                 {activeReadingChapter.highYieldPoints.map((pt, idx) => (
                   <div key={idx} className="p-3 rounded-xl bg-slate-950 border border-slate-800 text-xs text-slate-200 leading-relaxed flex items-start gap-2.5">
-                    <span className="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-300 font-bold flex items-center justify-center shrink-0 text-[11px]">
+                    <span className="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-300 font-bold flex items-center justify-center shrink-0 text-xs">
                       {idx + 1}
                     </span>
                     <div className="min-w-0"><RichText text={pt} /></div>
@@ -1076,7 +1076,7 @@ export const NCERTHub: React.FC<NCERTHubProps> = ({ onShowSchoolLibrary }) => {
                     <div className="p-2.5 rounded-lg bg-emerald-950/40 border border-emerald-500/40 text-emerald-200">
                       <strong>Answer: </strong><RichText text={prob.answer} />
                     </div>
-                    <div className="text-slate-300 leading-relaxed text-[11px]"><strong className="text-slate-200">Explanation: </strong><RichText text={prob.explanation} /></div>
+                    <div className="text-slate-300 leading-relaxed text-xs"><strong className="text-slate-200">Explanation: </strong><RichText text={prob.explanation} /></div>
                   </div>
                 ))}
               </div>

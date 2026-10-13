@@ -95,7 +95,7 @@ describe('admin system health', () => {
     vi.mocked(fetch).mockResolvedValueOnce(makeResponse({}, false) as Response);
     render(<AdminSystemHealthPanel />);
     expect(await screen.findByRole('alert')).toBeTruthy();
-    expect(screen.getByText(/Health data load nahi hui/)).toBeTruthy();
+    expect(screen.getByText(/Could not load health data/)).toBeTruthy();
     expect(screen.queryByText('Responding')).toBeNull();
     expect(await screen.findByTestId('admin-protected-diagnostics')).toBeTruthy();
   });

@@ -8,6 +8,8 @@
          names the workspace ("One CBT, PYQ and AI Revision Workspace for JEE,
          NEET and CBSE"), the title tags it for a result list. -->
     <title>School-Connect | CBT Mocks & PYQ Bank for JEE, NEET</title>
+    <meta name="theme-color" content="#020617" />
+    <meta name="color-scheme" content="dark light" />
 
     <!-- No-flash theme: set light/dark class BEFORE first paint to avoid a flash
          of the wrong palette. Kept in sync with src/context/ThemeContext.tsx. -->
@@ -20,10 +22,56 @@
           // visitor into the remapped light theme (see ThemeContext.tsx).
           var theme = saved === 'light' ? 'light' : 'dark';
           var root = document.documentElement;
+          root.classList.remove('light', 'dark');
           root.classList.add(theme);
           root.style.colorScheme = theme;
+          var tc = document.querySelector('meta[name="theme-color"]');
+          if (tc) tc.setAttribute('content', theme === 'light' ? '#f8fafc' : '#020617');
+          var cs = document.querySelector('meta[name="color-scheme"]');
+          if (cs) cs.setAttribute('content', theme);
         } catch (e) {
           document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
+
+    <!-- Early signed-out redirect for bare `/`:
+         Send first-time signed-out visitors to `/landing.html` in `<head>`
+         BEFORE `#boot-loader` paints or the React bundle downloads. Any query
+         parameter (`?view=`, `?signup=1`, `?mode=`, `?code=`, `?error=`,
+         `?guide=1`) or URL hash (`#access_token=...`) is an explicit app route
+         or OAuth callback and stays in the SPA. -->
+    <script>
+      (function () {
+        try {
+          var loc = window.location;
+          if ((loc.pathname === '/' || loc.pathname === '') && !loc.search && !loc.hash) {
+            var hasSession = false;
+            var stores = [window.sessionStorage, window.localStorage];
+            for (var s = 0; s < stores.length && !hasSession; s++) {
+              var store = stores[s];
+              if (!store) continue;
+              if (store.getItem('sc_auth_session') || store.getItem('sc_server_session')) {
+                hasSession = true;
+                break;
+              }
+              for (var i = 0; i < store.length; i++) {
+                var k = store.key(i) || '';
+                if (k.indexOf('sb-') === 0 && k.slice(-11) === '-auth-token') {
+                  var v = store.getItem(k) || '';
+                  if (v.indexOf('access_token') !== -1) {
+                    hasSession = true;
+                    break;
+                  }
+                }
+              }
+            }
+            if (!hasSession) {
+              loc.replace('/landing.html');
+            }
+          }
+        } catch (e) {
+          /* storage or navigation blocked — fall through to React */
         }
       })();
     </script>
@@ -42,9 +90,7 @@
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta http-equiv="X-Content-Type-Options" content="nosniff" />
-    <meta name="theme-color" content="#020617" />
-    <meta name="color-scheme" content="dark" />
-    <link rel="canonical" href="https://school-connect-4-bvtv.vercel.app/" />
+    <link rel="canonical" href="https://school-connect-4-bvtv.vercel.app/landing.html" />
 
     <!-- PWA / Mobile — FIX(2026-09-19/N-2): the service worker was registered
          from day one but there was no web app manifest, so "PWA installable"
@@ -68,7 +114,7 @@
     <meta property="og:title" content="School-Connect | CBT Mocks & PYQ Bank for JEE, NEET" />
     <meta property="og:description" content="One workspace for JEE, NEET, CUET and CBSE prep: NTA-standard CBT mocks, a chapter-wise PYQ bank, AI revision decks and separate student, parent and teacher portals." />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://school-connect-4-bvtv.vercel.app/" />
+    <meta property="og:url" content="https://school-connect-4-bvtv.vercel.app/landing.html" />
     <meta property="og:locale" content="en_IN" />
     <meta property="og:image" content="https://school-connect-4-bvtv.vercel.app/og/og-default.png" />
     <meta property="og:image:secure_url" content="https://school-connect-4-bvtv.vercel.app/og/og-default.png" />
@@ -200,8 +246,8 @@
   </head>
   <body class="bg-slate-950 text-slate-100 antialiased selection:bg-cyan-500 selection:text-slate-950">
     <!-- Visible boot state (sibling of #root) so a slow module graph is never a blank page; removed once React mounts -->
-    <div id="boot-loader" style="min-height:100vh;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;background:#020617;color:#94a3b8;font-family:system-ui,sans-serif">
-      <div style="width:40px;height:40px;border:3px solid #334155;border-top-color:#38bdf8;border-radius:50%;animation:spin 0.8s linear infinite"></div>
+    <div id="boot-loader" class="sc-boot-loader">
+      <div class="sc-boot-ring"></div>
       <p style="font-size:13px;letter-spacing:.04em">Loading School-Connect…</p>
     </div>
     <div id="root"></div>
@@ -210,7 +256,13 @@
         School-Connect requires JavaScript to run. Please enable JavaScript in your browser.
       </div>
     </noscript>
-    <style>@keyframes spin{to{transform:rotate(360deg)}}</style>
+    <style>
+      @keyframes spin{to{transform:rotate(360deg)}}
+      .sc-boot-loader{min-height:100dvh;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;background:#020617;color:#94a3b8;font-family:system-ui,sans-serif}
+      .sc-boot-ring{width:40px;height:40px;border:3px solid #334155;border-top-color:#38bdf8;border-radius:50%;animation:spin 0.8s linear infinite}
+      html.light .sc-boot-loader{background:#f8fafc;color:#475569}
+      html.light .sc-boot-ring{border-color:#cbd5e1;border-top-color:#4f46e5}
+    </style>
     <!-- Failsafe: surface a MODULE-LOAD error (app never mounts) instead of a blank page.
          It only acts while the boot loader is still on screen. Once React mounts it
          removes #boot-loader, and from then on render errors are handled by the React

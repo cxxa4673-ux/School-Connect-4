@@ -72,7 +72,7 @@ export function SyncErrorBanner(): React.ReactElement | null {
   };
 
   return (
-    /* Audit #9: this banner was `px-4 py-2.5 text-sm` with three lines of copy,
+    /* this banner was `px-4 py-2.5 text-sm` with three lines of copy,
        so it pushed the whole view down — most visibly on the chat screen, which
        is exactly one viewport tall. Same information, one dense line: smaller
        type, tighter padding, truncation instead of wrapping, and the retry is a

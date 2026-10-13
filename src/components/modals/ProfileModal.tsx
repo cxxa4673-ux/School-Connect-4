@@ -271,7 +271,7 @@ export const ProfileModal: React.FC = () => {
       setUploadBusy('');
     }
   };
-  /* FIX(2026-09-19/N-1): personal avatars were read-only everywhere — the same
+  /* personal avatars were read-only everywhere — the same
    * M9 upload path that exists for the institution logo/banner is now wired to
    * the profile edit form. Supabase mode stores via /api/uploads; local mode
    * gets a data-URL preview, so the control never dead-ends. */
@@ -885,7 +885,7 @@ export const ProfileModal: React.FC = () => {
                   name: 'Dr. Rao',
                   icon: BookOpen,
                   color: 'text-purple-400',
-                  // Audit #1: `text-purple-200` existed only here; the ramp's purple step is
+                  // `text-purple-200` existed only here; the ramp's purple step is
                   // `purple-300` (still ~9:1 on the purple-950 tint).
                   activeClass: 'border-purple-500 bg-purple-950/40 text-purple-300 ring-1 ring-purple-500/50 shadow-sm shadow-purple-500/20',
                   badgeBg: 'bg-purple-500/20 text-purple-300',

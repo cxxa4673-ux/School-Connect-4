@@ -1,3 +1,4 @@
+import { logger } from '../lib/logger';
 import React, {
   createContext,
   useContext,
@@ -256,7 +257,7 @@ function AccountPreparation({
           if (!ready.length) return;
           launch(ready, title, minutes, options);
         })
-        .catch((err) => console.warn("practice start failed", err));
+        .catch((err) => logger.warn("practice start failed", err));
       return;
     }
     launch(questions, title, minutes, options);

@@ -124,7 +124,16 @@ export const AITools: React.FC = () => {
           <Button variant="primary" className="mt-3" onClick={runImg} disabled={busyImg || !imgPrompt.trim()}>
             {busyImg ? <Loader2 className="animate-spin" /> : <ImageIcon />} Generate
           </Button>
-          {imgUrl && <img src={imgUrl} alt="Generated" className="rounded-xl mt-3 w-full object-cover" />}
+          {imgUrl && (
+            <img
+              src={imgUrl}
+              alt={imgPrompt ? `Generated study illustration: ${imgPrompt}` : 'Generated study illustration'}
+              width={512}
+              height={512}
+              loading="lazy"
+              className="rounded-xl mt-3 w-full object-cover"
+            />
+          )}
         </div>
 
         {/* Translate */}

@@ -51,7 +51,6 @@ export const PublicProfilePanel: React.FC = () => {
     setStateName(institution.state || '');
     setFees(Object.fromEntries((institution.batches || []).map((b) => [b.id, b.fees || ''])));
     setSeats(Object.fromEntries((institution.batches || []).map((b) => [b.id, b.totalSeats ? String(b.totalSeats) : ''])));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentUser.id]);
 
   const save = (overrides?: Partial<Parameters<typeof updateInstitution>[0]>, note?: string): boolean => {
@@ -105,19 +104,19 @@ export const PublicProfilePanel: React.FC = () => {
 
   const statusChip =
     status === 'approved' ? (
-      <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-300 bg-emerald-500/10 border border-emerald-500/40 px-2 py-1 rounded-md">
+      <span className="inline-flex items-center gap-1 text-xs font-bold text-emerald-300 bg-emerald-500/10 border border-emerald-500/40 px-2 py-1 rounded-md">
         <ShieldCheck className="w-3.5 h-3.5" /> LIVE — search me visible + VERIFIED badge
       </span>
     ) : status === 'pending' ? (
-      <span className="inline-flex items-center gap-1 text-[11px] font-bold text-amber-300 bg-amber-500/10 border border-amber-500/40 px-2 py-1 rounded-md">
+      <span className="inline-flex items-center gap-1 text-xs font-bold text-amber-300 bg-amber-500/10 border border-amber-500/40 px-2 py-1 rounded-md">
         <Clock3 className="w-3.5 h-3.5" /> Review me hai — platform admin dekh raha hai
       </span>
     ) : status === 'rejected' ? (
-      <span className="inline-flex items-center gap-1 text-[11px] font-bold text-rose-300 bg-rose-500/10 border border-rose-500/40 px-2 py-1 rounded-md">
+      <span className="inline-flex items-center gap-1 text-xs font-bold text-rose-300 bg-rose-500/10 border border-rose-500/40 px-2 py-1 rounded-md">
         <XCircle className="w-3.5 h-3.5" /> Reject hui{institution.listingNote ? `: ${institution.listingNote}` : ''}
       </span>
     ) : (
-      <span className="inline-flex items-center gap-1 text-[11px] font-bold text-slate-400 bg-slate-800 border border-slate-700 px-2 py-1 rounded-md">
+      <span className="inline-flex items-center gap-1 text-xs font-bold text-slate-400 bg-slate-800 border border-slate-700 px-2 py-1 rounded-md">
         <ToggleLeft className="w-3.5 h-3.5" /> Private — sirf aap dekh sakte hain
       </span>
     );
@@ -181,7 +180,7 @@ export const PublicProfilePanel: React.FC = () => {
             </Button>
           )}
           {(status === 'approved' || status === 'rejected') && (
-            <span className="text-[11px] text-slate-500 self-center">
+            <span className="text-xs text-slate-500 self-center">
               Approved listing turant OFF ho sakti hai; dobara ON ke liye phir review bhejein.
             </span>
           )}
@@ -196,7 +195,7 @@ export const PublicProfilePanel: React.FC = () => {
       {/* AUTO section — already in the system */}
       <div className="rounded-2xl bg-slate-900 border border-emerald-500/30 p-4">
         <h3 className="font-bold text-slate-100 text-sm mb-1">🟢 Auto-filled — ye system me PEHLE SE hai</h3>
-        <p className="text-[11px] text-slate-500 mb-3">Account, batches, enrollments aur faculty showcase se aata hai. Edit karne ke liye apne tabs use karein.</p>
+        <p className="text-xs text-slate-500 mb-3">Account, batches, enrollments aur faculty showcase se aata hai. Edit karne ke liye apne tabs use karein.</p>
         <div className="grid sm:grid-cols-2 gap-x-6 gap-y-1.5">
           {autoFacts.map(([k, v]) => (
             <div key={k} className="flex items-baseline justify-between gap-3 border-b border-slate-800/60 py-1">
@@ -211,7 +210,7 @@ export const PublicProfilePanel: React.FC = () => {
       <div className="rounded-2xl bg-slate-900 border border-amber-500/30 p-4 space-y-3">
         <div>
           <h3 className="font-bold text-slate-100 text-sm">🟡 Aapki taraf se — bas ye bharna hai (ek baar)</h3>
-          <p className="text-[11px] text-slate-500">Save dabate hi draft profile ban jaati hai; directory me sirf approval ke baad.</p>
+          <p className="text-xs text-slate-500">Save dabate hi draft profile ban jaati hai; directory me sirf approval ke baad.</p>
         </div>
         <label className="block">
           <span className="text-xs text-slate-400">About (2–3 line)</span>

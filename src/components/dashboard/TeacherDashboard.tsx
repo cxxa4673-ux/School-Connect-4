@@ -96,7 +96,6 @@ import { RichText } from '../../utils/mathRenderer';
 // Shared button vocabulary: five colour variants, one geometry (issue 3).
 import { Button } from '../ui/Button';
 import { Chip } from '../ui/Chip';
-// ✨ Animation: shared motion primitives (page fade, spring buttons, lift cards, stagger lists)
 import {
   PageLoadFade,
   AnimatedCard,
@@ -1046,7 +1045,6 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
   };
 
   return (
-    // ✨ Animation: page load — fade in + slide up (0.5s)
     <PageLoadFade>
       {/* `min-w-0` + `max-w-full`: the content column (App.tsx `<main>`) is an
           overflow-y-auto flex child, so ANY descendant wider than it turns the
@@ -1070,8 +1068,9 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
           <div className="flex items-start gap-4 min-w-0">
             <img
               src={avatarSrc(currentUser.avatar)}
-              alt=""
-              aria-hidden="true"
+              alt={currentUser.name || 'Faculty avatar'}
+              width={48}
+              height={48}
               className="w-12 h-12 shrink-0 rounded-xl object-cover border border-purple-400/40"
             />
             <div className="min-w-0 space-y-1">
@@ -1132,7 +1131,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
         {/* ------------------------------------------------------------------
             Tab bar.
 
-            FIX(2026-10-02, horizontal scroll): this row was
+            this row was
             `flex … overflow-x-auto` holding SEVEN chips whose labels ran to
             ~150 characters ("Faculty Overview", "My Batches & Students",
             "+ Add Question / PYQ", "My Question Bank (n)", "+ Create Test",
@@ -1214,7 +1213,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                   their faculty, their batches and students appear here.
                 </p>
               </div>
-            ) : /* FIX(2026-09-19/N-4): the heading promised "Assigned" batches but
+            ) : /* the heading promised "Assigned" batches but
               the tab listed every batch on campus. Now it is a real filter: my
               own plus still-unassigned ones (which the admin shares with all
               faculty until someone is picked). */
@@ -1239,7 +1238,6 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                 </Button>
               </div>
             ) : (
-              // ✨ Animation: batch cards stagger in 0.1s apart + lift on hover (spring 300)
               <StaggerList className="grid grid-cols-1 md:grid-cols-3 gap-4 [&>*]:min-w-0">
                 {institution.batches
                   .filter((b) => b.teacherId === currentUser.id || !b.teacherId)
@@ -1287,7 +1285,6 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                             not fit on one line there and used to push the card
                             (and the page) sideways. */}
                         <div className="flex flex-wrap items-center gap-2 pt-2">
-                          {/* ✨ Animation: spring action buttons (hover 1.05 / tap 0.95) */}
                           <Button variant="primary" className="flex-1" onClick={() => { setTestTitle(batch.name + ' — Practice Drill'); setActiveTab('create-test'); }} title="Compose a drill for this batch — the test appears in Test Series on creation.">
                             Assign Practice Drill
                           </Button>
@@ -1369,7 +1366,6 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
 
                     <div className="pt-2 border-t border-slate-700 flex items-center justify-end">
                       <div className="flex items-center gap-2">
-                        {/* ✨ Animation: spring action buttons (hover 1.05 / tap 0.95) */}
                         <Button variant="primary" onClick={() => { setActiveChannelId(ch.id); setCurrentView('doubt-chat'); }}>
                           Reply in Doubt Chat
                         </Button>
@@ -2180,7 +2176,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                   placeholder="Enter complete question statement..."
                   className={FIELD}
                 />
-                <p className="mt-1 text-[11px] text-slate-500">
+                <p className="mt-1 text-xs text-slate-500">
                   Repo image: <code className="text-slate-300">![diagram](/question-assets/folder/file.png)</code>. GitHub par file ko <code>public/question-assets/</code> mein rakhein; yahi syntax options aur solution mein bhi chalega.
                 </p>
               </div>
@@ -2437,7 +2433,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
 
               {(newQuestionText.trim() || explanation.trim() || (newQuestionType !== 'numerical' && [opt1, opt2, opt3, opt4].some((opt) => opt.trim()))) && (
                 <div className="rounded-xl border border-dashed border-purple-500/40 bg-slate-950 p-3 space-y-2">
-                  <p className="text-[10px] font-bold uppercase tracking-wide text-purple-300">Preview — student ko aise dikhega</p>
+                  <p className="text-xs font-bold uppercase tracking-wide text-purple-300">Preview — student ko aise dikhega</p>
                   {newQuestionText.trim() && <div className="text-sm text-slate-100"><RichText text={newQuestionText} /></div>}
                   {newQuestionType !== 'numerical' && (
                     <div className="grid sm:grid-cols-2 gap-1.5 text-xs">
@@ -2457,7 +2453,6 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                 </div>
               )}
 
-              {/* ✨ Animation: spring submit button (hover 1.05 / tap 0.95) */}
               <Button variant="primary" type="submit">
                 Publish to Question Bank
               </Button>
@@ -2580,7 +2575,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                               rows={3}
                               className={FIELD}
                             />
-                            <span className="mt-1 block text-[11px] text-slate-500">
+                            <span className="mt-1 block text-xs text-slate-500">
                               Image: <code className="text-slate-300">![diagram](/question-assets/folder/file.png)</code> — file repo ke <code>public/question-assets/</code> mein pehle add/deploy karein.
                             </span>
                           </label>
@@ -2709,7 +2704,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                           </label>
 
                           <div className="rounded-xl border border-dashed border-purple-500/40 bg-slate-950 p-3 space-y-2">
-                            <p className="text-[10px] font-bold uppercase tracking-wide text-purple-300">Student preview</p>
+                            <p className="text-xs font-bold uppercase tracking-wide text-purple-300">Student preview</p>
                             <div className="text-sm text-slate-100"><RichText text={editQ.questionText} /></div>
                             <div className="grid sm:grid-cols-2 gap-1.5 text-xs">
                               {editQ.options.map((option, optionIndex) => option.trim() ? (
@@ -3048,7 +3043,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                   className="w-full mb-2 px-3 py-2 rounded-lg bg-slate-800 border border-slate-700 text-xs text-slate-200 focus:outline-none focus:border-blue-500"
                 />
                 {pickerRows.hidden > 0 && (
-                  <p className="text-[11px] text-slate-500 mb-1">
+                  <p className="text-xs text-slate-500 mb-1">
                     Showing first {pickerRows.rows.length} of {pickerRows.total} — refine the search to find others.
                   </p>
                 )}
@@ -3083,7 +3078,6 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                 </div>
               </div>
 
-              {/* ✨ Animation: spring submit button (hover 1.05 / tap 0.95) */}
               <Button variant="primary" type="submit" disabled={isPublishing}>
                 {isPublishing ? 'Publishing…' : 'Publish Test to Test Series'}
               </Button>
@@ -3335,7 +3329,6 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                   {itemMsg}
                 </span>
               )}
-              {/* ✨ Animation: spring toggle button (hover 1.05 / tap 0.95) */}
               <Button variant="primary" onClick={() => setShowAddResource((v) => !v)}>
                 {showAddResource ? 'Cancel' : '+ Add New Resource'}
               </Button>
@@ -3567,7 +3560,6 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                     </div>
                   )}
                 </div>
-                {/* ✨ Animation: spring submit button (hover 1.05 / tap 0.95) */}
                 <Button variant="primary" type="submit">
                   Publish Resource
                 </Button>
@@ -3580,7 +3572,6 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
               </form>
             )}
 
-            {/* ✨ Animation: resource cards stagger in + lift on hover (spring 300) */}
             <StaggerList className="grid grid-cols-1 md:grid-cols-3 gap-4 [&>*]:min-w-0">
               {visibleListings.map((item) => (
                 <StaggerItem key={item.id}>

@@ -18,7 +18,6 @@ import { SyllabusStudio } from '../admin/SyllabusStudio';
 import { BulkContentUpload } from '../admin/BulkContentUpload';
 import { QuestionBankManager } from '../admin/QuestionBankManager';
 import { fetchCollection } from '../../services/dataService';
-// ✨ Animation: shared motion primitives (page fade, spring buttons, lift cards, stagger lists)
 import {
   PageLoadFade,
   AnimatedCard,
@@ -26,7 +25,6 @@ import {
   StaggerItem,
   staggerItemVariants,
 } from '../ui/animations';
-// ✨ Animation: motion for <motion.tr> staggered table rows
 import { motion } from 'motion/react';
 // Shared button vocabulary: five colour variants, one geometry (issue 3).
 import { Button } from '../ui/Button';
@@ -264,7 +262,7 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
   const [batchExam, setBatchExam] = useState<'JEE Main' | 'JEE Advanced' | 'NEET UG' | 'CBSE Class 12'>('JEE Main');
   const [batchClass, setBatchClass] = useState('Class 12');
   const [batchSchedule, setBatchSchedule] = useState('Mon/Wed/Fri · 5-7 PM');
-  /* FIX(2026-09-19/N-4): batch→teacher assignment. Before this, creating a
+  /* batch→teacher assignment. Before this, creating a
    * batch silently stamped the ADMIN as its teacher and there was no way to
    * put a real faculty member on it — while every teacher's dashboard showed
    * the whole campus as "Assigned". '' = unassigned (visible to all faculty
@@ -796,7 +794,6 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
   };
 
   return (
-    // ✨ Animation: page load — fade in + slide up (0.5s)
     <PageLoadFade>
     <div className="space-y-6 max-w-7xl mx-auto pb-10">
       {/* Demo/sample data is disclosed; real accounts are never shown seeded metrics. */}
@@ -820,8 +817,6 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
 
       {/* Campus identity and the two most common actions. */}
       <section className="relative isolate overflow-hidden rounded-3xl border border-amber-500/20 bg-gradient-to-br from-slate-900 via-slate-900 to-amber-950/40 p-5 shadow-lg sm:p-7">
-        <div className="pointer-events-none absolute -right-12 -top-20 h-64 w-64 rounded-full bg-amber-500/10 blur-3xl" aria-hidden="true" />
-        <div className="pointer-events-none absolute bottom-0 right-1/3 h-40 w-40 rounded-full bg-blue-500/5 blur-3xl" aria-hidden="true" />
         <div className="relative grid min-w-0 gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(250px,0.72fr)] lg:items-center">
           <div className="flex min-w-0 items-start gap-4 sm:gap-5">
             <div className="grid h-14 w-14 shrink-0 place-items-center overflow-hidden rounded-2xl border border-amber-400/30 bg-slate-800/90 p-1 sm:h-16 sm:w-16">
@@ -833,11 +828,11 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
             </div>
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="rounded-full border border-amber-400/25 bg-amber-400/10 px-2.5 py-1 text-[11px] font-semibold text-amber-200">
+                <span className="rounded-full border border-amber-400/25 bg-amber-400/10 px-2.5 py-1 text-xs font-semibold text-amber-200">
                   {institution.type || 'Institution'}
                 </span>
                 {institution.schoolConnectId && (
-                  <span className="max-w-full break-all rounded-full border border-slate-700/80 bg-slate-950/30 px-2.5 py-1 font-mono text-[11px] text-slate-300">
+                  <span className="max-w-full break-all rounded-full border border-slate-700/80 bg-slate-950/30 px-2.5 py-1 font-mono text-xs text-slate-300">
                     {institution.schoolConnectId}
                   </span>
                 )}
@@ -1039,7 +1034,7 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
             <h2 className="text-sm font-bold text-white">Workspace</h2>
             <p className="mt-0.5 text-xs text-slate-400">Choose an area to manage your campus.</p>
           </div>
-          <span className="text-[11px] text-slate-500">{institutionSections.find((section) => section.id === activeTab)?.label.split(' (')[0]}</span>
+          <span className="text-xs text-slate-500">{institutionSections.find((section) => section.id === activeTab)?.label.split(' (')[0]}</span>
         </div>
         <div className="grid min-w-0 grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5">
           {institutionSections.map((section) => {
@@ -1080,7 +1075,6 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
                 Records of destructive/sensitive actions (delete test, remove item, remove exam/class). Append-only.
               </p>
             </div>
-            {/* ✨ Animation: spring button (hover 1.05 / tap 0.95) */}
             {/* Used to call setActiveTab('audit') — a no-op once you are already
                 on this tab, so the button did nothing at all. */}
             <Button variant="secondary" onClick={() => setAuditNonce((n) => n + 1)}>
@@ -1097,7 +1091,6 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
                 : 'No admin actions have been recorded yet. Everything you change here will show up in this log.'}
             </div>
           ) : (
-            // ✨ Animation: audit entries stagger in one-by-one (0.1s, slide from left)
             <StaggerList className="space-y-2">
               {auditLogs.map((entry) => (
                 <StaggerItem key={entry.id} className="flex min-w-0 flex-col justify-between gap-2 rounded-xl border border-slate-800 bg-slate-900 p-3 text-xs sm:flex-row sm:items-start sm:gap-3">
@@ -1134,7 +1127,7 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
                   A live summary from your institution’s roster and recorded learning activity.
                 </p>
               </div>
-              <span className="text-[11px] text-slate-500">Updated from your campus data</span>
+              <span className="text-xs text-slate-500">Updated from your campus data</span>
             </div>
 
             <StaggerList className="grid min-w-0 grid-cols-2 gap-3 sm:grid-cols-3 2xl:grid-cols-5">
@@ -1159,7 +1152,7 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
                           <Icon className="h-4 w-4" aria-hidden="true" />
                         </span>
                       </div>
-                      <p className="mt-2 break-words text-[11px] text-slate-500">{metric.detail}</p>
+                      <p className="mt-2 break-words text-xs text-slate-500">{metric.detail}</p>
                     </AnimatedCard>
                   </StaggerItem>
                 );
@@ -1197,12 +1190,12 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
                         <div className="min-w-0">
                           <div className="flex min-w-0 flex-wrap items-center gap-2">
                             <h3 className="min-w-0 break-words text-sm font-bold text-white">{batch.name}</h3>
-                            <span className="max-w-full break-words rounded-full border border-blue-500/20 bg-blue-500/10 px-2 py-0.5 text-[10px] font-semibold text-blue-200">{batch.targetExam}</span>
+                            <span className="max-w-full break-words rounded-full border border-blue-500/20 bg-blue-500/10 px-2 py-0.5 text-xs font-semibold text-blue-200">{batch.targetExam}</span>
                           </div>
                           <p className="mt-1 break-words text-xs text-slate-400">
                             {batch.standardClass || 'Class not set'} · {batch.schedule || 'Schedule not set'}
                           </p>
-                          <p className="mt-1 break-words text-[11px] text-slate-500">
+                          <p className="mt-1 break-words text-xs text-slate-500">
                             Faculty: {batch.teacherName || 'Not assigned'} · {(batch.assignedTests || []).length} test{(batch.assignedTests || []).length === 1 ? '' : 's'} assigned
                           </p>
                         </div>
@@ -1270,12 +1263,12 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
                         <li key={student.id} className="flex min-w-0 items-start justify-between gap-2 text-xs">
                           <span className="min-w-0 break-words text-slate-200">
                             {student.name}
-                            <span className="mt-0.5 block break-all font-mono text-[10px] text-slate-500">{student.id}</span>
+                            <span className="mt-0.5 block break-all font-mono text-xs text-slate-500">{student.id}</span>
                           </span>
-                          <span className="max-w-[45%] shrink-0 break-words text-right text-[11px] text-slate-500">{student.batch}</span>
+                          <span className="max-w-[45%] shrink-0 break-words text-right text-xs text-slate-500">{student.batch}</span>
                         </li>
                       ))}
-                      {noActivity.length > 4 && <li className="text-[11px] text-slate-500">And {noActivity.length - 4} more</li>}
+                      {noActivity.length > 4 && <li className="text-xs text-slate-500">And {noActivity.length - 4} more</li>}
                     </ul>
                   )}
                   <Button variant="ghost" className="mt-2" onClick={() => setActiveTab('students')}>
@@ -1383,7 +1376,6 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
               <p className="text-xs text-slate-400">Schedule one from the Test Series — stats here are computed from real student attempts.</p>
             </div>
           ) : (
-          // ✨ Animation: exam/test cards stagger in + lift on hover (spring 300)
           <StaggerList className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {tests.map((t) => {
               // Real per-test stats from recorded attempts (never placeholders).
@@ -1409,13 +1401,13 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
               <AnimatedCard className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-3">
                 <div className="flex min-w-0 flex-wrap items-start justify-between gap-2">
                   <div className="min-w-0 flex-1">
-                    <span className="max-w-full break-words rounded border border-blue-500/30 bg-blue-500/20 px-2 py-0.5 text-[10px] font-semibold text-blue-300">
+                    <span className="max-w-full break-words rounded border border-blue-500/30 bg-blue-500/20 px-2 py-0.5 text-xs font-semibold text-blue-300">
                       {t.targetExam} • {t.testType}
                     </span>
                     <h3 className="mt-1.5 break-words text-sm font-bold text-white">{t.title}</h3>
                   </div>
                   <div className="flex min-w-0 flex-wrap items-start gap-2">
-                    <span className="break-words text-[11px] font-mono text-slate-400">Duration: {t.durationMinutes} mins</span>
+                    <span className="break-words text-xs font-mono text-slate-400">Duration: {t.durationMinutes} mins</span>
                     <Button variant="danger" onClick={() => setPendingDeleteTest(t.id)} title="Remove this test from the institutional catalog">
                       Delete
                     </Button>
@@ -1424,22 +1416,22 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
 
                 <div className="grid grid-cols-3 gap-2 py-2 border-y border-slate-800 text-xs">
                   <div>
-                    <span className="text-slate-400 block text-[10px]">Appeared</span>
+                    <span className="text-slate-400 block text-xs">Appeared</span>
                     <strong className="text-white">{rows.length} Aspirant{rows.length === 1 ? '' : 's'}</strong>
                   </div>
                   <div>
-                    <span className="text-slate-400 block text-[10px]">Campus Avg</span>
+                    <span className="text-slate-400 block text-xs">Campus Avg</span>
                     <strong className="text-emerald-400">{avg === null ? '—' : max ? `${avg} / ${max}` : `${avg}`}</strong>
                   </div>
                   <div>
-                    <span className="text-slate-400 block text-[10px]">Campus Top Score</span>
+                    <span className="text-slate-400 block text-xs">Campus Top Score</span>
                     <strong className="text-purple-400">{top === null ? '—' : max ? `${top} / ${max}` : `${top}`}</strong>
                   </div>
                 </div>
 
                 {leaders.length > 0 ? (
                   <div className="space-y-1 pt-1">
-                    <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wide">
+                    <p className="text-xs font-bold text-slate-400 uppercase tracking-wide">
                       {reportStudentId ? 'This student’s attempts' : reportBatchId ? 'Batch Top 5' : 'Campus Top 5'}
                     </p>
                     {leaders.map((a, i) => (
@@ -1453,7 +1445,7 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
                     ))}
                   </div>
                 ) : (
-                  <p className="text-[11px] text-slate-500 pt-1">
+                  <p className="text-xs text-slate-500 pt-1">
                     {reportBatchId
                       ? 'No attempts from this batch for this test yet.'
                       : reportStudentId
@@ -1465,7 +1457,7 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
                 {/* Batch assignment (M7): the batch card's "Assign CBT Test"
                     button brings the admin here with the batch in context. */}
                 <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
-                  <span className="text-[11px] text-slate-400">
+                  <span className="text-xs text-slate-400">
                     {batchesForTest(t.id).length > 0
                       ? `Assigned to: ${batchesForTest(t.id).map((b) => b.name).join(', ')}`
                       : 'Not assigned to any batch yet'}
@@ -1490,7 +1482,6 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
       )}
 
       {/* Tab 1: Active Batches */}
-      {/* ✨ Animation: batch cards stagger in 0.1s apart + lift on hover */}
       {activeTab === 'batches' && (
         <StaggerList className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {institution.batches.map((batch) => (
@@ -1498,7 +1489,7 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
             <AnimatedCard className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-3">
               <div className="flex min-w-0 flex-wrap items-start justify-between gap-2">
                 <div className="min-w-0 flex-1">
-                  <span className="max-w-full break-words rounded border border-blue-500/30 bg-blue-500/20 px-2 py-0.5 text-[10px] font-semibold text-blue-300">
+                  <span className="max-w-full break-words rounded border border-blue-500/30 bg-blue-500/20 px-2 py-0.5 text-xs font-semibold text-blue-300">
                     {batch.targetExam}
                   </span>
                   <h3 className="mt-1.5 break-words text-sm font-bold text-white">{batch.name}</h3>
@@ -1596,7 +1587,7 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
                 <p>
                   <span className="text-slate-400">Class:</span> {batch.standardClass}
                 </p>
-                <p className="text-[11px] text-slate-400 font-mono">{batch.schedule}</p>
+                <p className="text-xs text-slate-400 font-mono">{batch.schedule}</p>
               </div>
               )}
 
@@ -1697,7 +1688,7 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
                     </option>
                   ))}
                 </select>
-                <span className="text-[11px] text-slate-400">
+                <span className="text-xs text-slate-400">
                   {filteredStudents.length} of {visibleStudents.length} shown
                 </span>
               </div>
@@ -1733,27 +1724,27 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
                     <div className="flex min-w-0 items-start justify-between gap-3">
                       <div className="min-w-0">
                         <h3 className="break-words text-sm font-bold text-white">{stu.name}</h3>
-                        <p className="mt-0.5 break-all font-mono text-[11px] text-blue-300">{stu.id}</p>
+                        <p className="mt-0.5 break-all font-mono text-xs text-blue-300">{stu.id}</p>
                       </div>
-                      <span className="max-w-[45%] shrink-0 break-words rounded-full border border-slate-700 bg-slate-800 px-2 py-1 text-right text-[10px] text-slate-300">
+                      <span className="max-w-[45%] shrink-0 break-words rounded-full border border-slate-700 bg-slate-800 px-2 py-1 text-right text-xs text-slate-300">
                         {stu.status === 'Showcase' ? 'Showcase' : `Joined ${stu.status}`}
                       </span>
                     </div>
                     <dl className="mt-3 grid min-w-0 grid-cols-2 gap-x-3 gap-y-2 border-t border-slate-800 pt-3 text-xs">
                       <div className="min-w-0">
-                        <dt className="text-[10px] font-medium uppercase tracking-wide text-slate-500">Batch</dt>
+                        <dt className="text-xs font-medium uppercase tracking-wide text-slate-500">Batch</dt>
                         <dd className="mt-0.5 break-words text-slate-200">{stu.batch}</dd>
                       </div>
                       <div>
-                        <dt className="text-[10px] font-medium uppercase tracking-wide text-slate-500">Accuracy</dt>
+                        <dt className="text-xs font-medium uppercase tracking-wide text-slate-500">Accuracy</dt>
                         <dd className="mt-0.5 font-bold text-emerald-300">{stu.accuracy}</dd>
                       </div>
                       <div>
-                        <dt className="text-[10px] font-medium uppercase tracking-wide text-slate-500">Tests taken</dt>
+                        <dt className="text-xs font-medium uppercase tracking-wide text-slate-500">Tests taken</dt>
                         <dd className="mt-0.5 font-mono text-purple-300">{stu.testsTaken}</dd>
                       </div>
                       <div>
-                        <dt className="text-[10px] font-medium uppercase tracking-wide text-slate-500">Last active</dt>
+                        <dt className="text-xs font-medium uppercase tracking-wide text-slate-500">Last active</dt>
                         <dd className="mt-0.5 break-words text-slate-300">{stu.lastActive}</dd>
                       </div>
                     </dl>
@@ -1805,7 +1796,7 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
                     <col style={{ width: '22%' }} />
                   </colgroup>
                   <thead>
-                    <tr className="border-b border-slate-800 text-[10px] uppercase text-slate-400">
+                    <tr className="border-b border-slate-800 text-xs uppercase text-slate-400">
                       {[
                         { key: 'name', label: 'Student Name & ID' },
                         { key: 'batch', label: 'Assigned Batch' },
@@ -1819,7 +1810,7 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
                           <th key={col.key} scope="col" className="min-w-0 px-1.5 py-2" aria-sort={active ? (rosterSort.dir === 'asc' ? 'ascending' : 'descending') : 'none'}>
                             <Button variant="ghost" size="sm" wrap className="min-w-0 gap-1 text-left" type="button" onClick={() => toggleRosterSort(col.key)} title={`Sort by ${col.label}`} aria-label={`Sort by ${col.label}`}>
                               {col.label}
-                              <span aria-hidden="true" className="shrink-0 text-[9px]">{active ? (rosterSort.dir === 'asc' ? '▲' : '▼') : '↕'}</span>
+                              <span aria-hidden="true" className="shrink-0 text-xs">{active ? (rosterSort.dir === 'asc' ? '▲' : '▼') : '↕'}</span>
                             </Button>
                           </th>
                         );
@@ -1839,13 +1830,13 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
                       >
                         <td className="min-w-0 break-words px-2 py-3">
                           <div className="break-words font-bold text-white">{stu.name}</div>
-                          <div className="break-all font-mono text-[10px] text-blue-400">{stu.id}</div>
+                          <div className="break-all font-mono text-xs text-blue-400">{stu.id}</div>
                         </td>
                         <td className="break-words px-2 py-3 text-slate-300">{stu.batch}</td>
                         <td className="break-words px-2 py-3 font-bold text-emerald-400">{stu.accuracy}</td>
                         <td className="break-words px-2 py-3 font-mono text-purple-400">{stu.testsTaken}</td>
                         <td className="break-words px-2 py-3 text-slate-300">{stu.lastActive}</td>
-                        <td className="break-words px-2 py-3 text-[11px] text-slate-400">{stu.status}</td>
+                        <td className="break-words px-2 py-3 text-xs text-slate-400">{stu.status}</td>
                         <td className="min-w-0 px-1.5 py-3">
                           <div className="flex min-w-0 flex-wrap items-center gap-1">
                             <Button variant="secondary" size="sm" onClick={() => openStudentReport(stu.id)} title={`Show only ${stu.name}’s attempts`} aria-label={`View tests for ${stu.name}`}>
@@ -1862,7 +1853,7 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
                                       if (e.target.value) void confirmMoveStudent(stu.id, e.target.value);
                                       else setMovingStudentId(null);
                                     }}
-                                    className="max-w-full min-w-0 rounded-lg border border-slate-700 bg-slate-800 px-1.5 py-1 text-[11px] text-white"
+                                    className="max-w-full min-w-0 rounded-lg border border-slate-700 bg-slate-800 px-1.5 py-1 text-xs text-white"
                                   >
                                     <option value="">Move to…</option>
                                     {institution.batches.filter((batch) => batch.name !== stu.batch).map((batch) => (
@@ -1892,7 +1883,7 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
                   <Button variant="secondary" type="button" disabled={rosterPage === 0} onClick={() => setRosterPage((p) => Math.max(0, p - 1))}>
                     ← Previous
                   </Button>
-                  <span className="text-[11px] text-slate-400 font-mono">
+                  <span className="text-xs text-slate-400 font-mono">
                     Page {rosterPage + 1} / {totalPages}
                   </span>
                   <Button variant="secondary" type="button" disabled={rosterPage>= totalPages - 1} onClick={() => setRosterPage((p) => Math.min(totalPages - 1, p + 1))}>
@@ -1906,7 +1897,6 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
       )}
 
       {/* Tab 3: Faculty Showcase */}
-      {/* ✨ Animation: faculty cards stagger in + lift on hover */}
       {activeTab === 'faculty' && (
         <div className="space-y-4">
           <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-3">
@@ -1922,7 +1912,7 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
 
             {showAddFaculty && (
               <form onSubmit={handleAddFaculty} className="space-y-2.5">
-                <p className="text-[11px] text-slate-400">
+                <p className="text-xs text-slate-400">
                   Enter the School-Connect ID of a registered teacher. They are verified against the account registry and
                   added to this institution’s faculty roster.
                 </p>
@@ -1976,8 +1966,8 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
                 )}
                 <div>
                   <h3 className="text-sm font-bold text-white">{fac.name}</h3>
-                  <p className="text-[11px] text-purple-400 font-medium">{fac.subject}</p>
-                  <span className="text-[10px] font-mono text-slate-400">{fac.id}</span>
+                  <p className="text-xs text-purple-400 font-medium">{fac.subject}</p>
+                  <span className="text-xs font-mono text-slate-400">{fac.id}</span>
                 </div>
               </div>
 
@@ -1999,7 +1989,7 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
                       } disabled={peopleBusy === fac.id}>
                       {peopleBusy === fac.id ? 'Opening…' : 'Message'}
                     </Button>
-                    <span className="text-[10px] px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 font-semibold">
+                    <span className="text-xs px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 font-semibold">
                       On Your Roster
                     </span>
                     <Button variant="danger" onClick={() => {
@@ -2014,9 +2004,9 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
                     <div className="flex items-center gap-1 text-amber-400 font-bold">
                       <Star className="w-3.5 h-3.5 fill-amber-400" />
                       <span>{fac.rating}</span>
-                      <span className="text-[10px] text-slate-400 font-normal">({fac.reviews} reviews)</span>
+                      <span className="text-xs text-slate-400 font-normal">({fac.reviews} reviews)</span>
                     </div>
-                    <span className="text-[10px] px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-semibold">
+                    <span className="text-xs px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-semibold">
                       Showcase Faculty
                     </span>
                   </>

@@ -254,3 +254,30 @@ describe('login card — mobile number auto-detect path', () => {
     expect(screen.queryByLabelText('6-digit code')).toBeNull();
   }, 40000);
 });
+
+describe('login card — URL mode query parameter (?mode=signin vs ?signup=1)', () => {
+  it('opens directly in Sign In mode when ?mode=signin is present and strips mode from URL', async () => {
+    window.history.replaceState({}, '', '/?view=dashboard&mode=signin');
+    await bootApp();
+    await waitFor(() => expect(document.body.textContent).toMatch(/Continue with Google/i), { timeout: 15000 });
+
+    const signInTab = screen.getByRole('tab', { name: 'Sign In' });
+    const createAccountTab = screen.getByRole('tab', { name: 'Create Account' });
+    expect(signInTab.getAttribute('aria-selected')).toBe('true');
+    expect(createAccountTab.getAttribute('aria-selected')).toBe('false');
+    expect(screen.queryByLabelText('Full Name')).toBeNull();
+    expect(new URLSearchParams(window.location.search).has('mode')).toBe(false);
+  }, 40000);
+
+  it('keeps Create Account mode when ?signup=1 is present', async () => {
+    window.history.replaceState({}, '', '/?signup=1&name=Riya&email=riya%40school.in');
+    await bootApp();
+    await waitFor(() => expect(document.body.textContent).toMatch(/Continue with Google/i), { timeout: 15000 });
+
+    const createAccountTab = screen.getByRole('tab', { name: 'Create Account' });
+    expect(createAccountTab.getAttribute('aria-selected')).toBe('true');
+    const nameInput = screen.getByLabelText('Full Name') as HTMLInputElement;
+    expect(nameInput.value).toBe('Riya');
+  }, 40000);
+});
+

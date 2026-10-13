@@ -21,7 +21,6 @@ import {
   ListChecks,
   X,
 } from 'lucide-react';
-// ✨ Animation: shared motion primitives (page fade, spring buttons, lift cards, stagger lists, streak pop, confetti)
 import {
   PageLoadFade,
   StaggerList,
@@ -100,7 +99,6 @@ export const DailyGoalsTracker: React.FC = () => {
   const doneItems = autoMet + completedGoalsCount;
   const overallPct = totalItems ? Math.round((doneItems / totalItems) * 100) : 0;
 
-  // ✨ Animation: goal complete hone par confetti burst
   const handleToggleGoal = (goalId: string) => {
     const goal = dailyGoals.find((g) => g.id === goalId);
     if (goal && !goal.isDone) fireGoalConfetti();
@@ -108,7 +106,6 @@ export const DailyGoalsTracker: React.FC = () => {
   };
 
   return (
-    // ✨ Animation: page load — fade in + slide up (0.5s)
     <PageLoadFade>
       <div className="space-y-5 max-w-6xl mx-auto pb-10" id="daily-targets-page">
         {/* ---------------------------------------------------------- HERO */}
@@ -164,7 +161,7 @@ export const DailyGoalsTracker: React.FC = () => {
                 <StreakCounter value={overallPct}>
                   <span className="text-lg font-black text-white leading-none">{overallPct}%</span>
                 </StreakCounter>
-                <span className="text-[10px] text-slate-400 mt-0.5">aaj</span>
+                <span className="text-xs text-slate-400 mt-0.5">aaj</span>
               </RadialProgress>
               <div className="text-xs space-y-1">
                 <p className="text-slate-300 font-semibold">
@@ -229,7 +226,7 @@ export const DailyGoalsTracker: React.FC = () => {
             tone="amber"
             label="Aaj ke goals"
             right={
-              <span className="font-mono text-[11px] font-bold text-amber-300">
+              <span className="font-mono text-xs font-bold text-amber-300">
                 {completedGoalsCount} of {visibleGoals.length} ({goalsPct}%)
               </span>
             }
@@ -309,7 +306,6 @@ export const DailyGoalsTracker: React.FC = () => {
                 </div>
               </div>
 
-              {/* ✨ Animation: spring submit button (shared restrained hover/press feedback) */}
               <Button variant="primary" type="submit">
                 Goal save karo
               </Button>
@@ -322,7 +318,6 @@ export const DailyGoalsTracker: React.FC = () => {
               reading".
             </p>
           ) : (
-            /* ✨ Animation: goals stagger in one-by-one; completing one fires confetti */
             <StaggerList className="space-y-2.5">
               {visibleGoals.map((goal) => (
                 <StaggerItem
@@ -363,7 +358,6 @@ export const DailyGoalsTracker: React.FC = () => {
 
                   <div className="flex items-center gap-2 shrink-0">
                     <Pill tone="slate">{goal.category}</Pill>
-                    {/* ✨ Animation: spring icon button (shared restrained hover/press feedback) */}
                     <Button
                       variant="danger"
                       size="sm"
@@ -414,7 +408,7 @@ const HeroStat: React.FC<{
   }[tone];
   return (
     <div className={`rounded-xl border px-3 py-2 ${toneCls} ${className}`}>
-      <span className="flex items-center gap-1 text-[10px] uppercase tracking-wide font-bold opacity-90">
+      <span className="flex items-center gap-1 text-xs uppercase tracking-wide font-bold opacity-90">
         {icon}
         {label}
       </span>
