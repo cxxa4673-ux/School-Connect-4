@@ -29,9 +29,12 @@ Two env vars exist specifically because serverless runs many isolated instances:
   each instance signs with its own random key, so tokens minted by one instance
   are rejected by the next → **intermittent 401s on AI chat / uploads /
   parent-link** for logged-in users. Generate with `openssl rand -hex 48`.
-- **`REDIS_URL`** (e.g. Upstash) — OTP stores, rate limiters and the job queue
-  are per-instance. Without a shared store, a code issued by one instance is
-  invisible to the instance that verifies it. The server warns at cold start.
+- **`REDIS_URL`** (managed Redis TCP/TLS) — **required to release on Vercel**.
+  OTP stores, rate limiters and the job queue are per-instance without it; a
+  code issued by one function can be invisible to the one that verifies it.
+  In-memory fallback remains valid only for single-process local development.
+  Follow the release gate in `docs/DEPLOY_CHECKLIST.md` and verify connectivity
+  and an OTP round trip, not just the presence of an environment variable.
 
 ---
 
@@ -47,6 +50,7 @@ Two env vars exist specifically because serverless runs many isolated instances:
 | Supabase (client) | `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` | **For real accounts** | Falls back to `local` mode (browser-only data) |
 | Supabase (server) | `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY` | **For scoring/OTP/reset** | Explicit `503` on test submit, password reset, OTP lookup |
 | App session | `APP_SESSION_SECRET` | **Yes on multi-instance hosts** | Intermittent 401s |
+| Shared state | `REDIS_URL` | **Required on Vercel** | Intermittent rejection of correct login/reset OTPs |
 | Firebase | `VITE_FIREBASE_*`, `FIREBASE_PROJECT_ID`, `FIREBASE_PRIVATE_KEY`, `GOOGLE_OAUTH_CLIENT_ID` | For Google-fallback + phone auth | Google/phone routes report "not configured" |
 | Email | `EMAIL_PROVIDER`, `EMAIL_API_KEY`, `EMAIL_FROM_EMAIL`, `SMTP_*` | For email OTP | Falls back to Supabase mailer (see §3) |
 | SMS | `TWILIO_*` or `TWOFACTOR_*`, `PHONE_OTP_PROVIDER` | For India mobile OTP | Mobile OTP channel unavailable |
@@ -90,9 +94,12 @@ values, which auth channels are live) without exposing any secret.
    setting them after a deploy changes nothing until a rebuild/redeploy.
 2. Set `NODE_ENV=production`, `APP_SESSION_SECRET`, `SUPABASE_SERVICE_ROLE_KEY`
    (server-side only), `ALLOWED_ORIGIN`/`CORS_ORIGIN` to the real domain.
-3. Use **separate** Supabase projects, AI keys and Sentry DSNs for dev and prod.
+3. **Vercel release gate:** set server-only `REDIS_URL` in Production, redeploy,
+   confirm Redis connects, and complete a login/reset OTP round trip across
+   function invocations. **Do not ship without it.** See `docs/DEPLOY_CHECKLIST.md`.
+4. Use **separate** Supabase projects, AI keys and Sentry DSNs for dev and prod.
    If a dev key leaks, production users are unaffected.
-4. Deploy the **production build** — never `npm run dev` behind a public host.
+5. Deploy the **production build** — never `npm run dev` behind a public host.
    (`/download*` routes are dev-only and return 404 unless explicitly enabled.)
 
 ---

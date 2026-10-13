@@ -147,14 +147,24 @@ missing from `AI_PROVIDER_ORDER` is not called; `/api/ai/status` reports it in
 `configuredButExcluded`. Without a valid in-chain key, AI tools honestly report
 that no provider is configured.
 
-### Recommended for serverless OTP consistency
+### REQUIRED on Vercel: shared Redis for stateful OTP (release blocker)
 
-```env
-REDIS_URL=redis://...   # Upstash/Railway free tier
-```
+- [ ] Set a **server-only** `REDIS_URL` in Vercel → Settings → Environment
+  Variables → **Production** (and Preview if testing OTP there). Use a managed
+  Redis **TCP** connection string (prefer `rediss://` for TLS), not a REST API
+  URL. Never put the credential in a `VITE_` variable, Git, or a screenshot.
+- [ ] Redeploy after setting it. Confirm the function boots with
+  `[cache] Redis store enabled` and does not log a connection/auth error. The
+  diagnostics `server.redis: true` only confirms the variable is present, not
+  that Redis is reachable.
+- [ ] Exercise a server-backed login/reset OTP across separate Vercel function
+  invocations: request a code and redeem it on a subsequent request. Do not
+  mark this item complete based only on an environment-variable screenshot.
 
-This avoids occasional "correct code rejected" errors when Vercel runs multiple
-serverless instances.
+**Do not release Vercel without a working `REDIS_URL`.** Without a shared store,
+login/reset OTPs minted on one serverless instance are invisible to another,
+so a correct code can be rejected intermittently. A single long-running local
+server can use its in-memory fallback; that does **not** validate a Vercel deploy.
 
 ### Required for stable login sessions on serverless
 
