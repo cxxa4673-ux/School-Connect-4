@@ -72,7 +72,8 @@ import { runChatDeliveryHealth } from './src/server/chatDeliveryHealth';
 import { normalizeSupabaseProjectUrl } from './src/server/supabaseUrl';
 import { smsSendingAvailable, sendSmsText, selectSmsProvider } from './src/server/smsSender';
 import { planLinkRequest, planLinkResponse, planLinkCancel, planUnlink } from './src/server/parentLink';
-import { validatePassword } from './src/lib/validate';
+import { getRoleFromId, validatePassword } from './src/lib/validate';
+import { makeSchoolConnectId as nextSchoolConnectId, persistWithUniqueSchoolConnectId } from './src/lib/schoolConnectId';
 import { envValue } from './src/lib/envValue';
 import {
   sanitizeMathText,
@@ -2631,7 +2632,6 @@ app.post('/api/dev-login', devLoginLimiter, (req: Request, res: Response) => {
       email: devEmail,
       role: 'student',
       accountType: 'independent',
-      // 4-digit suffix so the ID satisfies isValidIdFormat() in src/lib/validate.ts
       schoolConnectId: makeSchoolConnectId('STU'),
       avatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150&auto=format&fit=crop&q=80',
       targetExam: 'JEE Main',
@@ -3239,21 +3239,27 @@ function getProfileLookup(): ProfileLookup | null {
       return (data as Record<string, unknown>) || null;
     },
     async createProfile(profile: LoginProfile) {
-      const { error } = await supabase.from('profiles').upsert(
-        {
-          id: profile.id,
-          name: profile.name,
-          email: profile.email,
-          role: profile.role,
-          account_type: profile.accountType,
-          school_connect_id: profile.schoolConnectId,
-          avatar: profile.avatar,
-          target_exam: profile.targetExam,
-          created_at: profile.createdAt,
-        },
-        { onConflict: 'id' }
+      const role = getRoleFromId(profile.schoolConnectId) ?? 'STU';
+      const result = await persistWithUniqueSchoolConnectId(
+        profile,
+        (candidate) => supabase.from('profiles').insert({
+          id: candidate.id,
+          name: candidate.name,
+          email: candidate.email,
+          role: candidate.role,
+          account_type: candidate.accountType,
+          school_connect_id: candidate.schoolConnectId,
+          avatar: candidate.avatar,
+          target_exam: candidate.targetExam,
+          created_at: candidate.createdAt,
+        }),
+        (candidate) => ({ ...candidate, schoolConnectId: nextSchoolConnectId(role) })
       );
-      if (error) console.warn('[profileLookup] createProfile failed:', error.message);
+      if (result.error) {
+        console.warn('[profileLookup] createProfile failed:', result.error.code);
+        throw new Error('Could not save the account profile.');
+      }
+      return result.profile;
     },
   };
 }
@@ -4048,12 +4054,9 @@ async function resolveGoogleProfile(
     targetExam: 'JEE Main',
     createdAt: new Date().toISOString(),
   };
-  try {
-    await lookup?.createProfile?.(user);
-  } catch (err) {
-    console.warn('[google-session] profile create failed (best effort):', (err as Error)?.message || err);
-  }
-  return { user, existing: false };
+  // Never issue a session with a code that was rejected by the unique constraint.
+  const persisted = await lookup?.createProfile?.(user);
+  return { user: persisted ?? user, existing: false };
 }
 
 app.post('/api/auth/google-session', googleSessionLimiter, async (req: Request, res: Response) => {

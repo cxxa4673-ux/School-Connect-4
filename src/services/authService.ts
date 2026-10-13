@@ -43,7 +43,8 @@ import {
   getSupabaseUrl,
 } from '../lib/config';
 import { getSupabase, createEphemeralAuthClient } from '../lib/supabase';
-import { validatePassword } from '../lib/validate';
+import { validatePassword, type ScIdRole } from '../lib/validate';
+import { makeSchoolConnectId } from '../lib/schoolConnectId';
 import { issueLocalCode, checkLocalCode } from '../lib/localOtp';
 import { normalizePhoneE164 } from './phoneAuthService';
 import {
@@ -52,7 +53,7 @@ import {
   signOutOfFirebase,
   type FirebaseGoogleUser,
 } from '../firebaseClient';
-import { upsertCollection } from './dataService';
+import { insertNewProfileWithIdRetry } from './dataService';
 import { googleRedirectUriChecklist } from '../lib/oauthErrors';
 import {
   getCachedGoogleLoginCheck,
@@ -312,7 +313,7 @@ function metadataProfileExtras(userMetadata?: Record<string, unknown> | null): P
 // ---------------------------------------------------------------------------
 // Helpers
 // ---------------------------------------------------------------------------
-function roleCode(role: UserRole): string {
+function roleCode(role: UserRole): ScIdRole {
   return role === 'parent' ? 'PAR' : role === 'teacher' ? 'TCH' : role === 'institution_admin' ? 'INS' : 'STU';
 }
 
@@ -645,14 +646,15 @@ export function defaultAvatarFor(seed: string): string {
 
 /** Build a profile for a brand-new account. */
 function buildProfile(p: SignupPayload, id?: string): UserProfile {
-  const randomSuffix = Math.floor(1000 + Math.random() * 9000);
+  const schoolConnectId = makeSchoolConnectId(roleCode(p.role));
+  const suffix = schoolConnectId.slice(-8);
   return {
     id: id || `user_${Date.now()}`,
     name: p.name.trim(),
     email: p.email.trim().toLowerCase(),
     role: p.role,
     accountType: p.accountType,
-    schoolConnectId: `SC-${roleCode(p.role)}-${randomSuffix}`,
+    schoolConnectId,
     avatar: defaultAvatarFor(p.email),
     targetExam: (p.targetExam || 'JEE Main') as ExamType,
     standardClass: p.role === 'student' ? p.standardClass || undefined : undefined,
@@ -662,7 +664,7 @@ function buildProfile(p: SignupPayload, id?: string): UserProfile {
     designation: p.role === 'institution_admin' ? p.designation?.trim() || undefined : undefined,
     city: p.city?.trim() || undefined,
     institutionName: p.institutionName,
-    institutionId: p.accountType === 'institution' ? `SC-INS-${randomSuffix}` : undefined,
+    institutionId: p.accountType === 'institution' ? `SC-INS-${suffix}` : undefined,
     createdAt: new Date().toISOString(),
   };
 }
@@ -899,12 +901,12 @@ export async function signup(payload: SignupPayload): Promise<AuthResult> {
       }
 
       const profile = buildProfile(payload, data.user.id);
-      await upsertCollection('currentUser', [profile as unknown as Record<string, unknown>]);
+      const saved = await insertNewProfileWithIdRetry(profile, roleCode(profile.role));
       writeSession(JSON.stringify({ mode: 'supabase', userId: data.user.id, email }));
       // Immediate session (confirmation disabled): the account exists, so any
       // parked payload for it is consumed, not left to haunt a later flow.
       clearPendingSignup(email);
-      return { ok: true, user: profile };
+      return { ok: true, user: saved };
     } catch (err) {
       return { ok: false, error: (err as Error)?.message || 'Sign up failed.' };
     }
@@ -1085,7 +1087,7 @@ function profileFromGoogle(user: FirebaseGoogleUser, existing?: UserProfile | nu
     email: existing?.email || user.email || '',
     role: existing?.role || 'student',
     accountType: existing?.accountType || 'independent',
-    schoolConnectId: existing?.schoolConnectId || `SC-STU-${Math.floor(1000 + Math.random() * 9000)}`,
+    schoolConnectId: existing?.schoolConnectId || makeSchoolConnectId('STU'),
     avatar: existing?.avatar || user.photoURL || '',
     targetExam: existing?.targetExam || 'JEE Main',
     createdAt: existing?.createdAt || new Date().toISOString(),
@@ -1966,14 +1968,13 @@ export async function ensureProfile(
       email: existingEmail || '',
       role: ((userMetadata?.role as UserRole) || 'student'),
       accountType: ((userMetadata?.accountType as 'independent' | 'institution') || 'independent'),
-      schoolConnectId: `SC-${roleCode(((userMetadata?.role as UserRole) || 'student'))}-${Math.floor(1000 + Math.random() * 9000)}`,
+      schoolConnectId: makeSchoolConnectId(roleCode(((userMetadata?.role as UserRole) || 'student'))),
       avatar: defaultAvatarFor(existingEmail || userId),
       targetExam: ((userMetadata?.targetExam as ExamType) || 'JEE Main'),
       ...metadataProfileExtras(userMetadata),
       createdAt: new Date().toISOString(),
     };
-    await upsertCollection('currentUser', [profile as unknown as Record<string, unknown>]);
-    return profile;
+    return await insertNewProfileWithIdRetry(profile, roleCode(profile.role));
   } catch (err) {
     logger.warn('[authService] ensureProfile failed:', err);
     return null;

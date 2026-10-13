@@ -68,7 +68,8 @@ import {
 } from '../lib/viewRoute';
 import { trackViewAllowed, effectiveExamFor } from '../lib/trackRules';
 import { sendAIChatMessage, getWeaknessAnalysis } from '../services/aiService';
-import { validateLinkedId } from '../lib/validate';
+import { getRoleFromId, isValidIdFormat, validateLinkedId } from '../lib/validate';
+import { makeSchoolConnectId } from '../lib/schoolConnectId';
 import { canUsePlatformAdminPreview } from '../lib/platformAdminAccess';
 import {
   isDemoUser,
@@ -4265,8 +4266,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     };
   }) => {
     const roleCode = data.role === 'parent' ? 'PAR' : data.role === 'teacher' ? 'TCH' : data.role === 'institution_admin' ? 'INS' : 'STU';
-    // 4 digits, matching isValidIdFormat() in src/lib/validate.ts.
-    const randomSuffix = Math.floor(1000 + Math.random() * 9000);
+    const newSchoolConnectId = makeSchoolConnectId(roleCode);
+    const randomSuffix = newSchoolConnectId.slice(-8);
     setCurrentUser((prev) => {
       // D: remember that this account finished onboarding, so a later token
       // refresh cannot bounce it back to the Welcome screen.
@@ -4286,7 +4287,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         // Never keep the 0000 placeholder from a pending sign-up.
         schoolConnectId:
           !prev.schoolConnectId || prev.schoolConnectId.endsWith('-0000')
-            ? `SC-${roleCode}-${randomSuffix}`
+            ? newSchoolConnectId
             : prev.schoolConnectId,
       };
       // FIX(C1): onboarding used to stop at setCurrentUser(), so the name /
@@ -5256,7 +5257,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     code: string
   ): Promise<{ ok: boolean; institutionName?: string; message: string }> => {
     const cleanCode = code.trim().toUpperCase();
-    if (!/^SC-INS-\d{3,6}$/.test(cleanCode)) {
+    if (!isValidIdFormat(cleanCode) || getRoleFromId(cleanCode) !== 'INS') {
       return { ok: false, message: 'That does not look like a School-Connect institution ID (format: SC-INS-1234).' };
     }
     if (getStorageModeFromConfig() === 'supabase') {
@@ -5284,7 +5285,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       return { ok: false, message: 'You are already linked to an institution. Unlink it first to join a different one.' };
     }
     const cleanCode = code.trim().toUpperCase();
-    if (!/^SC-INS-\d{3,6}$/.test(cleanCode)) {
+    if (!isValidIdFormat(cleanCode) || getRoleFromId(cleanCode) !== 'INS') {
       return { ok: false, message: 'That does not look like a School-Connect institution ID (format: SC-INS-1234).' };
     }
     const pending = currentUser.sentInstitutionRequest;

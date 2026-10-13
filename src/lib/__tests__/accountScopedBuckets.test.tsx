@@ -62,7 +62,7 @@ describe('no other account’s rows are left in shared buckets', () => {
     await signupConfirmed('student', 'bucket.stu@local.test', 'Bucket Student');
     await boot();
     await completeOnboarding('student');
-    await waitFor(() => expect((document.body.textContent || '').replace(/\s+/g, ' ')).toMatch(/SC-STU-\d{4}/), {
+    await waitFor(() => expect((document.body.textContent || '').replace(/\s+/g, ' ')).toMatch(/SC-STU-(?:\d{4}|\d{8})/), {
       timeout: 30000,
     });
 

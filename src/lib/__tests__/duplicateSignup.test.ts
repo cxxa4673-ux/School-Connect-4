@@ -37,6 +37,10 @@ vi.mock('../../services/dataService', () => ({
   upsertCollection: vi.fn(async () => {
     config.upsertCalls += 1;
   }),
+  insertNewProfileWithIdRetry: vi.fn(async (profile) => {
+    config.upsertCalls += 1;
+    return profile;
+  }),
 }));
 
 vi.mock('../../services/phoneAuthService', () => ({

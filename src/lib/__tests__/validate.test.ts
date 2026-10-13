@@ -24,11 +24,15 @@ describe('validate: format', () => {
     expect(isValidIdFormat('SC-PAR-1102')).toBe(true);
     expect(isValidIdFormat('SC-TCH-3120')).toBe(true);
     expect(isValidIdFormat('SC-INS-9001')).toBe(true);
+    expect(isValidIdFormat('sc-ins-12345678')).toBe(true);
+    expect(isValidIdFormat('SC-TCH-540573')).toBe(true); // legacy 6-digit accounts
   });
   it('rejects malformed / wrong IDs', () => {
     expect(isValidIdFormat('abc')).toBe(false);
     expect(isValidIdFormat('STU-4821')).toBe(false);
     expect(isValidIdFormat('SC-STU-48210')).toBe(false);
+    expect(isValidIdFormat('SC-PAR-1234567')).toBe(false);
+    expect(isValidIdFormat('SC-TCH-123456789')).toBe(false);
     expect(isValidIdFormat('SC-XXX-1234')).toBe(false);
     expect(isValidIdFormat('SC-STU-ABCD')).toBe(false);
   });
@@ -38,6 +42,8 @@ describe('validate: role extraction', () => {
   it('extracts the role token', () => {
     expect(getRoleFromId('SC-STU-4821')).toBe('STU');
     expect(getRoleFromId('SC-INS-9001')).toBe('INS');
+    expect(getRoleFromId(' sc-par-12345678 ')).toBe('PAR');
+    expect(getRoleFromId('SC-TCH-540573')).toBe('TCH');
   });
   it('returns null for invalid role tokens', () => {
     expect(getRoleFromId('SC-ZZZ-1234')).toBeNull();

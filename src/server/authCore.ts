@@ -223,6 +223,8 @@ export interface ResetResult {
 }
 
 import { validatePassword } from '../lib/validate';
+import { makeSchoolConnectId } from '../lib/schoolConnectId';
+export { makeSchoolConnectId } from '../lib/schoolConnectId';
 import { normalizePhoneE164 } from '../lib/phoneE164';
 
 /**
@@ -387,7 +389,7 @@ export interface LoginProfile {
 export interface ProfileLookup {
   getProfileByEmail(email: string): Promise<Record<string, unknown> | null>;
   getProfileByPhone?(phone: string): Promise<Record<string, unknown> | null>;
-  createProfile?(profile: LoginProfile): Promise<void>;
+  createProfile?(profile: LoginProfile): Promise<LoginProfile>;
 }
 
 /**
@@ -423,14 +425,6 @@ export function mapProfileRow(row: Record<string, unknown>): LoginProfile {
     phone: pick('phone') as string | undefined,
     createdAt: pick('created_at', 'createdAt') as string | undefined,
   };
-}
-
-/**
- * Generate a School-Connect ID that satisfies the app's own validator
- * (`isValidIdFormat` in src/lib/validate.ts expects exactly 4 digits).
- */
-export function makeSchoolConnectId(roleCode: 'STU' | 'PAR' | 'TCH' | 'INS' = 'STU'): string {
-  return `SC-${roleCode}-${Math.floor(1000 + Math.random() * 9000)}`;
 }
 
 export interface ResolvedLogin {
@@ -533,12 +527,8 @@ export async function resolveLoginUser(
     if (typeof value === 'string' && value.trim()) user[from] = value.trim();
   }
 
-  try {
-    await deps.lookup?.createProfile?.(user);
-  } catch {
-    // Persisting the fresh profile is best-effort; the caller still signs the
-    // user in and AppContext.ensureProfile() will retry on the next session event.
-  }
-
-  return { user, existing: false };
+  // Never sign a session for an ID whose profile write was rejected: a duplicate
+  // code could link the new account to someone else's directory entry.
+  const persisted = await deps.lookup?.createProfile?.(user);
+  return { user: persisted ?? user, existing: false };
 }

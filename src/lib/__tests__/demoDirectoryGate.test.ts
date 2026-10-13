@@ -3,12 +3,9 @@
  *
  * `mockData.ts` seeds showcase people (CLASSMATE_DIRECTORY, TEACHERS_DIRECTORY,
  * STUDENT_PARENT_DIRECTORY) and showcase batches (TEACHER_CLASSES). Real
- * School-Connect IDs are minted from the SAME `SC-STU-1000..9999` space those
- * fixtures occupy:
- *
- *     authService.ts: `SC-STU-${Math.floor(1000 + Math.random() * 9000)}`
- *
- * So a collision is a matter of when, not if. Three call sites were ungated and
+ * School-Connect IDs used to come from the SAME four-digit space as these
+ * fixtures. New IDs use eight digits, but existing real four-digit IDs still
+ * overlap with fixtures and must remain protected. Three call sites were ungated and
  * each produced a different user-visible defect:
  *
  *   1. StudyContext.sendFriendRequest — `directory ? null : findProfileBySchoolConnectId(code)`
@@ -27,6 +24,7 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { CLASSMATE_DIRECTORY, STUDENT_PARENT_DIRECTORY, TEACHERS_DIRECTORY } from '../../data/mockData';
 import { isValidIdFormat } from '../validate';
+import { makeSchoolConnectId } from '../schoolConnectId';
 import { isDemoUser } from '../userScope';
 
 const src = (rel: string): string =>
@@ -175,19 +173,14 @@ describe('the collision these gates defend against is real, not theoretical', ()
     }
   });
 
-  it('real ID generation draws from the same 4-digit space as the fixtures', () => {
-    const auth = src('src/services/authService.ts');
-    expect(auth).toMatch(/SC-STU-\$\{Math\.floor\(1000 \+ Math\.random\(\) \* 9000\)\}/);
-
-    const fixtureSuffixes = new Set(
-      CLASSMATE_DIRECTORY.map((c) => c.schoolConnectId.slice(-4)).filter((s) => /^\d{4}$/.test(s))
-    );
-    expect(fixtureSuffixes.size).toBeGreaterThan(0);
-    // Every fixture suffix is reachable by the real generator (1000..9999).
-    for (const suffix of fixtureSuffixes) {
-      const n = Number(suffix);
-      expect(n, suffix).toBeGreaterThanOrEqual(1000);
-      expect(n, suffix).toBeLessThanOrEqual(9999);
+  it('new IDs use a separate eight-digit space, but old real IDs still overlap fixtures', () => {
+    const fixtureCodes = new Set(CLASSMATE_DIRECTORY.map((c) => c.schoolConnectId));
+    expect(fixtureCodes.size).toBeGreaterThan(0);
+    for (const code of fixtureCodes) expect(isValidIdFormat(code)).toBe(true);
+    for (let i = 0; i < 100; i++) {
+      const id = makeSchoolConnectId('STU');
+      expect(fixtureCodes.has(id)).toBe(false);
+      expect(isValidIdFormat(id)).toBe(true);
     }
   });
 

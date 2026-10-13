@@ -15,6 +15,7 @@ import { useApp } from './AppContext';
 import { joinStudyGroup, deleteRow, fetchCollection, upsertCollection, findProfileBySchoolConnectId } from '../services/dataService';
 import { CLASSMATE_DIRECTORY } from '../data/mockData';
 import { getStorageMode } from '../lib/config';
+import { isValidIdFormat } from '../lib/validate';
 import { isDemoUser, stripDemoRecords } from '../lib/userScope';
 import { generateStudyContent } from '../services/aiService';
 import {
@@ -919,7 +920,7 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const sendFriendRequest = useCallback<StudyContextType['sendFriendRequest']>(
     async (schoolConnectId, displayName) => {
       const code = String(schoolConnectId || '').trim().toUpperCase();
-      if (!/^SC-(STU|PAR|TCH|INS)-\d{4}$/.test(code)) {
+      if (!isValidIdFormat(code)) {
         return { ok: false, message: 'Use the full School-Connect ID, e.g. SC-STU-4821.' };
       }
       const myCode = (currentUser.schoolConnectId || '').trim().toUpperCase();

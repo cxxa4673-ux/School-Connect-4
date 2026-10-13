@@ -22,6 +22,8 @@ import { logger } from '../lib/logger';
 import { beginWrite } from '../lib/writeStatus';
 import { getStorageMode } from '../lib/config';
 import { getSupabase } from '../lib/supabase';
+import type { ScIdRole } from '../lib/validate';
+import { makeSchoolConnectId, persistWithUniqueSchoolConnectId } from '../lib/schoolConnectId';
 import { Question, UserRole, ChatChannel, ChatMessage } from '../types';
 import { parseLockedUntil } from '../lib/testEmbargo';
 import { isBrowserOnline, isNetworkFailure } from '../lib/networkStatus';
@@ -1252,6 +1254,45 @@ async function upsertWithIsolation<RowType extends Record<string, unknown>>(
     failed: [...left.failed, ...right.failed],
     landed: [...left.landed, ...right.landed],
   };
+}
+
+/** Create a new own profile; do not turn a 23505 School-Connect ID collision into a successful signup. */
+export async function insertNewProfileWithIdRetry<T extends { id: string; schoolConnectId: string; institutionId?: string }>(
+  profile: T,
+  role: ScIdRole
+): Promise<T> {
+  const supabase = getStorageMode() === 'supabase' ? getSupabase() : null;
+  if (!supabase || !isBrowserOnline()) throw new Error('Profile could not be saved. Reconnect and try again.');
+
+  // A fallback Google/OTP session can carry somebody else's cached JWT. Never
+  // write a new profile under a different auth.uid(), even if RLS would reject it.
+  const { data } = await supabase.auth.getSession();
+  if (!data.session || data.session.user.id !== profile.id) {
+    throw new Error('Sign in to save your profile.');
+  }
+
+  const result = await persistWithUniqueSchoolConnectId(
+    profile,
+    (candidate) => supabase.from('profiles').insert(
+      rowToDb('currentUser', candidate as unknown as Record<string, unknown>),
+      { defaultToNull: false }
+    ),
+    (candidate) => {
+      const schoolConnectId = makeSchoolConnectId(role);
+      return {
+        ...candidate,
+        schoolConnectId,
+        institutionId: candidate.institutionId === candidate.schoolConnectId
+          ? schoolConnectId : candidate.institutionId,
+      };
+    }
+  );
+  if (result.error) {
+    logger.warn('[dataService] New profile insert rejected:', result.error.code);
+    throw new Error('Profile could not be saved. Please sign in again to retry.');
+  }
+  markRowsSynced('currentUser', [result.profile as unknown as Record<string, unknown>]);
+  return result.profile;
 }
 
 /**
