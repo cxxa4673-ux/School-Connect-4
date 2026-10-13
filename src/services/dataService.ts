@@ -2018,13 +2018,13 @@ export async function softDeleteRow(collection: CollectionKey, rowId: string): P
 /**
  * Chat has both an open-thread poll and a channel-list poll. When the network
  * disappears, letting both loops hit PostgREST on every tick creates an error
- * storm without increasing the chance of recovery. A short exponential circuit
+ * storm without increasing the chance of recovery. An exponential circuit
  * breaker keeps cached chat usable and retries automatically (5s → 10s → … →
- * 60s). A real browser `online` transition resets it on the next attempted read.
+ * 5min). A real browser `online` transition resets it on the next attempted read.
  */
 const CHAT_READ_TIMEOUT_MS = 10_000;
 const CHAT_READ_BACKOFF_BASE_MS = 5_000;
-const CHAT_READ_BACKOFF_MAX_MS = 60_000;
+const CHAT_READ_BACKOFF_MAX_MS = 5 * 60_000;
 const CHAT_READ_WARNING_INTERVAL_MS = 60_000;
 let chatReadFailures = 0;
 let chatReadRetryAt = 0;
@@ -2100,6 +2100,19 @@ function chatReadAbort(): { controller: AbortController | null; clear: () => voi
   return { controller, clear: () => clearTimeout(timer) };
 }
 
+// List hydration needs display fields, relationship metadata, and membership for
+// the fail-closed client scope check. Skip unused DB columns rather than reading
+// every column of up to 500 channels on each fallback poll.
+const CHAT_CHANNEL_LIST_COLUMNS = [
+  'id', 'type', 'title', 'subtitle', 'subject', 'teacher_name', 'teacher_id',
+  'linked_group_id', 'linked_teacher_channel_id', 'standard_class', 'class_id',
+  'student_name', 'student_id', 'parent_name', 'parent_id', 'moderator_id',
+  'moderator_name', 'peer_school_connect_id', 'participant_ids',
+  'participant_school_connect_ids', 'avatar', 'last_message', 'last_message_time',
+  'unread_count', 'is_doubt_channel', 'is_resolved', 'is_pinned', 'last_read_at',
+  'institution_id',
+].join(',');
+
 /** The signed-in account's channels (newest activity first). Empty in local mode. */
 export async function fetchMyChannels(): Promise<ChatChannel[]> {
   if (getStorageMode() !== 'supabase' || !canAttemptChatRead()) return [];
@@ -2109,7 +2122,7 @@ export async function fetchMyChannels(): Promise<ChatChannel[]> {
   try {
     let query = supabase
       .from('chat_channels')
-      .select('*')
+      .select(CHAT_CHANNEL_LIST_COLUMNS)
       .order('last_message_time', { ascending: false, nullsFirst: false })
       .limit(500);
     if (abort.controller) query = query.abortSignal(abort.controller.signal);
@@ -2119,7 +2132,8 @@ export async function fetchMyChannels(): Promise<ChatChannel[]> {
       return [];
     }
     chatReadSucceeded();
-    return ((data || []) as Record<string, unknown>[])
+    // Supabase's type parser cannot infer the columns of a joined string.
+    return ((data || []) as unknown as Record<string, unknown>[])
       .map((r) => dbToRow<ChatChannel>(r))
       .map((c) => ({ ...c, lastMessageTime: toDisplayClock(c.lastMessageTime) }));
   } catch (err) {
