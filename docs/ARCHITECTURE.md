@@ -82,7 +82,7 @@ function; `/api/(.*)` rewrites to it and everything else falls back to
 ```
 trust proxy → security headers (helmet) → x-powered-by off
 → security/sensitive-path guard → JSON body parse (size-limited)
-→ request logger → /api/ request timeout → /api/ rate limiter
+→ request logger → /api/ request timeout → /api/ NAT-aware rate limiter
 → /api/ai/ + /api/freeai/ AI rate limiter → routes
 → error handler → static (prod) / Vite middleware (dev) → SPA fallback
 ```
@@ -201,8 +201,10 @@ reached as `?view=` routes.
   for real visitors; `src/lib/devTextHidden.test.tsx` enforces it.
 - **Path filter** denies `.env`, `.git`, keys/certs, `.map`, `server.*`,
   `Dockerfile`, `.terraform`, and (prod) `.ts/.tsx`.
-- **Rate limiting** on `/api/` globally and per-route for auth/AI, with an
-  eviction policy that never wipes the whole IP map.
+- **Rate limiting** on `/api/` by verified account plus a high shared-IP safety
+  ceiling (anonymous requests use a lower IP budget); auth/AI retain their
+  own stricter per-route limits. Expired entries are evicted without clearing
+  other users' budgets.
 
 ---
 

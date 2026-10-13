@@ -134,11 +134,13 @@ import { jobQueue } from './src/server/queue';
 // routes register), so the slow-route budgets live in `LONG_RUNNING_PATHS`.
 // See QA-STU-18 in `docs/reports/QA_STUDENT_REPORT.md`.
 import { requestTimeout } from './src/server/requestTimeout';
+import { apiRateLimits, checkApiRateLimit, type RateLimitRecord } from './src/server/apiRateLimit';
 import { setupGracefulShutdown } from './src/server/gracefulShutdown';
 import { normalizeExplanation, normalizeProgressReport, normalizeRevisionPlan } from './src/server/aiResponse';
 import { validate, purchaseBodyDto, type PurchaseBody } from './src/server/validation';
 import {
   ACCESS_TTL_SECONDS,
+  APP_SESSION_PREFIX,
   createAppSessionManager,
   isAppSessionToken,
   REFRESH_TTL_SECONDS,
@@ -505,57 +507,58 @@ app.use((req: Request, res: Response, next: NextFunction) => {
   next();
 });
 
-// 8. Hardened In-Memory Rate Limiting with Memory Leak & OOM Protection
-interface RateLimitRecord {
-  count: number;
-  resetTime: number;
-}
+// 8. NAT-aware API budget. Keep a high IP ceiling *before* checking Bearer
+// credentials; once verified, each school account gets its own lower budget.
+// Dedicated auth/OTP/AI limiters below retain their independent stricter caps.
 const rateLimitMap = new Map<string, RateLimitRecord>();
-const RATE_LIMIT_WINDOW_MS = 60 * 1000; // 1 minute
-const MAX_REQUESTS_PER_WINDOW = 60; // 60 requests per minute per IP
-const MAX_TRACKED_IPS = 5000; // Prevent memory exhaustion attacks
+const apiLimits = apiRateLimits(envValue);
+const MAX_TRACKED_IPS = 5000; // bounds both IP and user buckets until fix #3
 
-// Periodic cleanup of expired rate limit entries (every 60s)
 setInterval(() => {
   const now = Date.now();
-  for (const [ip, record] of rateLimitMap.entries()) {
-    if (now > record.resetTime) {
-      rateLimitMap.delete(ip);
-    }
+  for (const [key, record] of rateLimitMap.entries()) {
+    if (now >= record.resetTime) rateLimitMap.delete(key);
   }
 }, 60 * 1000).unref();
 
-const rateLimiter = (req: Request, res: Response, next: NextFunction) => {
-  const ip = req.ip || req.socket.remoteAddress || '127.0.0.1';
+/** Never use a JWT's unverified `sub` (or a caller-supplied header) as a key. */
+async function verifiedApiRateUser(token: string): Promise<string | null> {
+  if (token.startsWith(APP_SESSION_PREFIX)) return appSessions().verify(token, 'access')?.id ?? null;
+  // Skip a remote GoTrue lookup for arbitrary garbage in an Authorization header.
+  if (token.length > 8192 || !/^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(token)) return null;
+  const offline = verifySupabaseJwtOffline(token);
+  if (offline) return offline.id;
+  const lookup = await lookupSupabaseUser(token); // cached (60s); no role lookup needed here
+  return lookup.kind === 'user' ? lookup.user.id : null;
+}
+
+const rateLimiter = async (req: Request, res: Response, next: NextFunction) => {
   const now = Date.now();
-  
-  // Guard map size against spoofed IP flood: evict the oldest expired entries
-  // instead of clearing the whole map (which would reset everyone's budget).
+
+  // Guard map size against spoofed IP flood: evict old entries, not the whole
+  // map (which would reset everybody's allowance). Fixed to O(1) in fix #3.
   if (rateLimitMap.size > MAX_TRACKED_IPS) {
     const sorted = [...rateLimitMap.entries()].sort((a, b) => a[1].resetTime - b[1].resetTime);
     const toEvict = sorted.slice(0, Math.ceil(rateLimitMap.size * 0.1));
-    for (const [oldIp] of toEvict) {
-      rateLimitMap.delete(oldIp);
+    for (const [oldKey] of toEvict) rateLimitMap.delete(oldKey);
+  }
+
+  const ip = req.ip || req.socket.remoteAddress || '127.0.0.1';
+  const token = bearerToken({ headers: req.headers as Record<string, string | string[] | undefined> });
+  try {
+    const decision = await checkApiRateLimit(rateLimitMap, apiLimits, ip, token, verifiedApiRateUser, now);
+    if (!decision.allowed) {
+      res.setHeader('Retry-After', decision.retryAfter);
+      return res.status(429).json({
+        error: 'Too Many Requests',
+        message: 'Rate limit exceeded. Please wait a moment before sending more requests.',
+        correlationId: (req as AuthedRequest).correlationId,
+      });
     }
+    next();
+  } catch (err) {
+    next(err); // Express 4 does not catch rejected async middleware promises.
   }
-
-  const record = rateLimitMap.get(ip);
-  if (!record || now > record.resetTime) {
-    rateLimitMap.set(ip, { count: 1, resetTime: now + RATE_LIMIT_WINDOW_MS });
-    return next();
-  }
-
-  if (record.count >= MAX_REQUESTS_PER_WINDOW) {
-    res.setHeader('Retry-After', Math.ceil((record.resetTime - now) / 1000));
-    return res.status(429).json({
-      error: 'Too Many Requests',
-      message: 'Rate limit exceeded. Please wait a moment before sending more requests.',
-      correlationId: (req as AuthedRequest).correlationId,
-    });
-  }
-
-  record.count += 1;
-  next();
 };
 
 app.use('/api/', requestTimeout());
