@@ -43,6 +43,7 @@ import { learnerAiContext, recentMistakes } from '../../lib/studyKit';
 import { resolveAiAction, type ResolvedAiAction } from '../../lib/aiActions';
 import { forViewer, userFacingMessage } from '../../lib/userFacingError';
 import { getStorageMode } from '../../lib/config';
+import { getRoleFromId } from '../../lib/validate';
 import {
   findLocalProfileBySchoolConnectId,
   patchLocalProfileById,
@@ -1094,9 +1095,7 @@ export const ConnectAIAssistant: React.FC = () => {
                                     const childCodes = (
                                       currentUser.linkedChildIds || []
                                     ).filter((id) =>
-                                      /^SC-STU-\d{4}$/i.test(
-                                        String(id || '').trim(),
-                                      ),
+                                      getRoleFromId(String(id || '')) === 'STU',
                                     );
                                     if (childCodes.length === 1) {
                                       const child =
@@ -1123,9 +1122,7 @@ export const ConnectAIAssistant: React.FC = () => {
                                 const childCodes = (
                                   currentUser.linkedChildIds || []
                                 ).filter((id) =>
-                                  /^SC-STU-\d{4}$/i.test(
-                                    String(id || '').trim(),
-                                  ),
+                                  getRoleFromId(String(id || '')) === 'STU',
                                 );
                                 if (getStorageMode() === 'supabase')
                                   return 'Your view only — only your child can change their target exam from their own login.';

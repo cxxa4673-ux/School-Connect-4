@@ -1,0 +1,24 @@
+# Database security/linter cleanup — 2026-10-13
+
+**Status:** migration written, folded into setup SQL, **not applied to a hosted database**. Review `supabase/migrations/20261013100000_retire_legacy_objects_and_lock_server_tables.sql` before applying it to any existing project. No production catalog, data, or credentials were accessed for this change.
+
+## Inventory and code-use review
+
+The effective tracked schema was applied to an isolated PGlite database and its catalog inspected. It has **five**, not six, RLS-enabled tables without any policy: `join_requests`, `institution_reviews`, `platform_notifications`, `platform_commerce_audit`, and `platform_safety_audit`. There are no RLS-disabled public tables or remaining duplicate indexes in this schema. `colors` and `get_database_json()` are absent from tracked migrations/setup; their presence on a hosted project is **unknown**, as is any additional live-only duplicate index. The migration removes the legacy `colors` table if present (the likely sixth linter target), without pretending it exists in the tracked schema.
+
+A repository search of `src/`, `server.ts`, `scripts/`, `public/`, and the SQL files found no database references to `colors` and no app call or tracked definition of `get_database_json()`. UI color variables/classes are unrelated. The five tracked tables *are* still used: institution joins/reviews in `server.ts`, and platform-admin/audit/notification/payment routes under `src/server/`, all through server-only privileged database clients. Their data and RLS protection must be retained. Historical duplicate names `idx_bookmarks_user`, `idx_student_progress_lookup`, and `idx_syllabus_master_subject_class` are already dropped by migrations 017 and 049, respectively; the new migration safely repeats those drops for divergent older projects and preserves the covering indexes.
+
+## Behavior and security contract
+
+- All five retained tables have an explicit, restrictive `false` policy for `anon` and `authenticated` and client table grants are revoked. `service_role` access is unchanged. A later permissive client policy cannot cancel the restrictive deny. No client gets a new grant.
+- Direct `anon` EXECUTE of `test_paper(text)` is revoked. Signed-in users keep the function's existing visibility and embargo behavior. Public test metadata remains available to anon, but the **rate-limited** `/api/tests/:testId/start` endpoint now checks public/non-institution scope and scheduled opening *before* using a server-only client for the paper. No answer columns or secret keys are returned. Missing service-role configuration or RPC failure returns a 503 rather than silently falling back to an incorrect paper. Demo/local mode and signed-in paper reads are unchanged.
+- The migration drops only three known historical duplicate-index names and, if present, the unused no-argument `get_database_json()` function and `colors` table. The DDL is idempotent and does not use `CASCADE`; an unexpected dependency blocks the drop. **Dropping a populated `colors` table is destructive**: a deployment operator must inspect/back up any data and dependencies first.
+
+## Reviewer / deployment checklist
+
+1. Compare the target project's actual catalog to the inventory above. If its sixth no-policy table is not `colors`, or other duplicate indexes have different names/definitions, **do not guess or drop them**: audit code use and write a separate reviewed migration. Confirm the three historical names are still duplicates before applying to a drifted project.
+2. Inspect/backup any existing `public.colors` data and dependencies, and confirm the no-arg `get_database_json()` is unused on that deployment. The migration intentionally refuses dependency cascades.
+3. Deploy the server route and migration together; retain a working `SUPABASE_SERVICE_ROLE_KEY` on the server so signed-out public test start continues to work. Confirm anon paper RPC denial, authenticated open/future embargo, public start for an opened paper, 404 for private/institution tests, and 409 for scheduled future tests using authorized environment-specific checks.
+4. `supabase/dashboard_setup.sql` is the canonical fresh-project setup; `npm run sync:setup-sql` regenerates the distributed setup copies. **Do not paste either SQL file into a live database as part of this review.**
+
+Offline regression coverage: `src/lib/__tests__/dbSecurityCleanup.test.ts` (both a clean and a simulated legacy schema, idempotence, catalog/grants/roles and cleanup), `scripts/check-test-embargo.mjs` (real-engine client and server paper permissions), `src/lib/__tests__/bugSweep.test.ts` (public-route authorization ordering), and `npm run check:schema` (setup/migration convergence). Verification results belong in the pull request; none imply a hosted migration has been applied.

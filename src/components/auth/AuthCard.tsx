@@ -22,7 +22,7 @@ import {
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { UserRole, ExamType, SubjectName, Institution } from '../../types';
-import { getStorageMode, isFirebaseConfigured, getSupabaseUrl } from '../../lib/config';
+import { getStorageMode, isFirebaseConfigured } from '../../lib/config';
 import { validatePassword, validateLinkedId } from '../../lib/validate';
 import {
   confirmPasswordReset,
@@ -32,7 +32,7 @@ import {
   verifyEmailOtp,
   verifyLoginOtp,
 } from '../../services/authService';
-import { getExpectedSupabaseCallbackUrl, googleOriginChecklist, googleRedirectUriChecklist } from '../../lib/oauthErrors';
+import { googleOriginChecklist, googleRedirectUriChecklist } from '../../lib/oauthErrors';
 import { GOOGLE_UNAVAILABLE, displayError, userFacingMessage } from '../../lib/userFacingError';
 import { isDevPanelEnabled } from '../../lib/devPanel';
 import { DevOnly } from './DevOnly';
@@ -373,7 +373,6 @@ export const AuthCard: React.FC = () => {
 
   const isRedirectMismatch = isOAuthRedirectMismatchError(error);
   const looksLikeCredentialMismatch = isCredentialMismatchError(error);
-  const supabaseCallback = getExpectedSupabaseCallbackUrl(getSupabaseUrl() || undefined);
   // Every redirect URI this build can need, and every JavaScript origin that
   // belongs to it — derived from config, never a hardcoded deployment domain.
   const checklist = googleRedirectUriChecklist();
@@ -644,14 +643,14 @@ export const AuthCard: React.FC = () => {
           <DevOnly>
           <div className="rounded-lg bg-slate-800/80 border border-slate-700 p-2.5 space-y-2">
             <p className="text-xs font-bold text-slate-200">In URLs ko Google Cloud me add karo:</p>
-            {(checklist.length
-              ? checklist.map((row) => ({ key: row.route, url: row.url, why: row.why }))
-              : [{ key: 'supabase', url: supabaseCallback, why: 'Supabase OAuth callback' }]
-            ).map((row) => (
-              <div key={row.key} className="space-y-1">
+            {!checklist.length && (
+              <p className="text-xs text-amber-200">No OAuth project URL is configured. Set VITE_SUPABASE_URL or configure Firebase first.</p>
+            )}
+            {checklist.map((row) => (
+              <div key={row.route} className="space-y-1">
                 <div className="flex items-center gap-2">
                   <code className="flex-1 text-xs font-mono text-cyan-300 break-all">{row.url}</code>
-                  <Button variant="secondary" onClick={()=>handleCopy(row.url)} aria-label={`Copy ${row.key} redirect URI`}>
+                  <Button variant="secondary" onClick={()=>handleCopy(row.url)} aria-label={`Copy ${row.route} redirect URI`}>
                     {copied===row.url ? <CheckCircle2 className="w-3.5 h-3.5 text-emerald-300"/> : <Copy className="w-3.5 h-3.5"/>}
                   </Button>
                 </div>

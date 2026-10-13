@@ -4,9 +4,8 @@
  * These are deliberately framework-free so they are trivial to unit test and
  * can be reused by the UI, the data layer, and (eventually) the server.
  *
- * A valid School-Connect ID looks like:   SC-STU-4821
- *                                      └─┬─┘ └┬┘ └┬┘
- *                                    prefix role  4 digits
+ * New IDs use eight digits (SC-STU-12345678); legacy four- and six-digit
+ * IDs remain valid for existing accounts and links.
  *
  * Roles that may appear in an ID:
  *   STU = student, PAR = parent, TCH = teacher, INS = institution.
@@ -48,7 +47,7 @@ export function validatePassword(password: string): { valid: boolean; message: s
 
 /** Extract the role token (STU/PAR/TCH/INS) from an ID, or null. */
 export function getRoleFromId(raw: string): ScIdRole | null {
-  const match = normalizeId(raw).match(/^SC-([A-Z]{3})-\d{4}$/);
+  const match = normalizeId(raw).match(/^SC-([A-Z]{3})-(?:\d{4}|\d{6}|\d{8})$/);
   if (!match) return null;
   const role = match[1] as ScIdRole;
   return role in ROLE_PREFIXES ? role : null;
@@ -56,7 +55,7 @@ export function getRoleFromId(raw: string): ScIdRole | null {
 
 /** True if the string matches the School-Connect ID pattern. */
 export function isValidIdFormat(raw: string): boolean {
-  return /^SC-(STU|PAR|TCH|INS)-\d{4}$/.test(normalizeId(raw));
+  return /^SC-(STU|PAR|TCH|INS)-(?:\d{4}|\d{6}|\d{8})$/.test(normalizeId(raw));
 }
 
 /** Map an ID role token to the matching UserRole value, or null. */
@@ -85,7 +84,7 @@ export function validateLinkedId(
   if (!isValidIdFormat(id)) {
     return {
       valid: false,
-      message: 'Invalid ID format. Expected SC-XXX-1234 (e.g. SC-STU-4821).',
+      message: 'Invalid ID format. Use SC-XXX-12345678 (or a legacy 4/6-digit ID, e.g. SC-STU-4821).',
     };
   }
 

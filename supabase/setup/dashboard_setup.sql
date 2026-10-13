@@ -9658,3 +9658,110 @@ AS $$
 $$;
 
 NOTIFY pgrst, 'reload schema';
+
+-- ============================================================================
+-- FILE: 20261013090000_expand_school_connect_ids.sql
+-- ============================================================================
+-- Keep existing 4-digit IDs (and the older 6-digit signup variant) usable.
+-- New profiles use 8 digits. No existing IDs are rewritten: they may already
+-- appear in parent links, chat memberships and institution join requests.
+-- NOT VALID avoids rejecting historical rows with other formats at migration
+-- time, while every new/updated profile must use an accepted format.
+ALTER TABLE public.profiles DROP CONSTRAINT IF EXISTS profiles_school_connect_id_format;
+ALTER TABLE public.profiles ADD CONSTRAINT profiles_school_connect_id_format
+  CHECK (
+    school_connect_id IS NULL OR school_connect_id = '' OR
+    school_connect_id ~ '^SC-(STU|PAR|TCH|INS)-([0-9]{4}|[0-9]{6}|[0-9]{8})$'
+  ) NOT VALID;
+
+-- Migration 007 skipped UNIQUE on projects that already had duplicate/blank
+-- codes. Without a DB constraint a retry cannot protect links from collision.
+-- NULL codes are permitted by UNIQUE; duplicates (including blank) must be resolved by an
+-- operator, NOT silently reassigned (existing links might point to either row).
+DO $$
+BEGIN
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_constraint
+    WHERE conrelid = 'public.profiles'::regclass
+      AND conname = 'unique_school_connect_id'
+  ) THEN
+    IF EXISTS (
+      SELECT 1 FROM public.profiles
+      WHERE school_connect_id IS NOT NULL
+      GROUP BY school_connect_id HAVING count(*) > 1
+    ) THEN
+      RAISE EXCEPTION 'Duplicate School-Connect IDs: resolve links and duplicates before applying this migration';
+    END IF;
+    ALTER TABLE public.profiles ADD CONSTRAINT unique_school_connect_id UNIQUE (school_connect_id);
+  END IF;
+END $$;
+
+NOTIFY pgrst, 'reload schema';
+
+-- ============================================================================
+-- FILE: 20261013100000_retire_legacy_objects_and_lock_server_tables.sql
+-- ============================================================================
+-- Security/linter cleanup (UNAPPLIED): review on each deployment before applying.
+-- Five server-only RLS tables in the tracked schema have no policies; a sixth
+-- legacy no-policy table, public.colors, is not part of the app/schema and is
+-- retired below if present. No browser role needs access to any of them.
+-- Code-use audit: src/, server.ts, scripts/ and public/ have no .from('colors')
+-- or .rpc('get_database_json') call. The five live tables are used only through
+-- server service-role routes; see docs/DB_SECURITY_CLEANUP_2026-10-13.md.
+--
+-- Operator preflight: back up/inspect any existing public.colors rows and
+-- dependencies. DROP TABLE/FUNCTION are intentional and irreversible without
+-- a backup; no CASCADE is used, so an unexpected dependency blocks the change.
+
+-- Make the intended server-only boundary explicit, including for deployments
+-- where default table privileges were granted to anon/authenticated. A
+-- RESTRICTIVE false policy cannot be overridden by another permissive policy;
+-- service_role continues to bypass RLS, and no client permissions are added.
+REVOKE ALL ON TABLE public.join_requests FROM anon, authenticated;
+DROP POLICY IF EXISTS "join_requests_server_only" ON public.join_requests;
+CREATE POLICY "join_requests_server_only" ON public.join_requests
+  AS RESTRICTIVE FOR ALL TO anon, authenticated
+  USING (false) WITH CHECK (false);
+
+REVOKE ALL ON TABLE public.institution_reviews FROM anon, authenticated;
+DROP POLICY IF EXISTS "institution_reviews_server_only" ON public.institution_reviews;
+CREATE POLICY "institution_reviews_server_only" ON public.institution_reviews
+  AS RESTRICTIVE FOR ALL TO anon, authenticated
+  USING (false) WITH CHECK (false);
+
+REVOKE ALL ON TABLE public.platform_notifications FROM anon, authenticated;
+DROP POLICY IF EXISTS "platform_notifications_server_only" ON public.platform_notifications;
+CREATE POLICY "platform_notifications_server_only" ON public.platform_notifications
+  AS RESTRICTIVE FOR ALL TO anon, authenticated
+  USING (false) WITH CHECK (false);
+
+REVOKE ALL ON TABLE public.platform_commerce_audit FROM anon, authenticated;
+DROP POLICY IF EXISTS "platform_commerce_audit_server_only" ON public.platform_commerce_audit;
+CREATE POLICY "platform_commerce_audit_server_only" ON public.platform_commerce_audit
+  AS RESTRICTIVE FOR ALL TO anon, authenticated
+  USING (false) WITH CHECK (false);
+
+REVOKE ALL ON TABLE public.platform_safety_audit FROM anon, authenticated;
+DROP POLICY IF EXISTS "platform_safety_audit_server_only" ON public.platform_safety_audit;
+CREATE POLICY "platform_safety_audit_server_only" ON public.platform_safety_audit
+  AS RESTRICTIVE FOR ALL TO anon, authenticated
+  USING (false) WITH CHECK (false);
+
+-- 045 granted anon EXECUTE for public papers. Direct anonymous RPC access is
+-- retired; signed-in students/staff keep their existing grants and embargo
+-- rules. The server's rate-limited public start route checks publication and
+-- schedule before using its server-only client to fetch an open public paper.
+REVOKE ALL ON FUNCTION public.test_paper(text) FROM PUBLIC, anon;
+
+-- Historic duplicate names (017/049 already remove them on fresh setups).
+-- Keep the original/covering indexes. Do not drop constraint-backed indexes.
+DROP INDEX IF EXISTS public.idx_bookmarks_user;
+DROP INDEX IF EXISTS public.idx_student_progress_lookup;
+DROP INDEX IF EXISTS public.idx_syllabus_master_subject_class;
+
+-- Not created in this repo's schema; remove only if a legacy project has them.
+-- RESTRICT (the default) refuses a drop if any unexpected object depends on it.
+DROP FUNCTION IF EXISTS public.get_database_json();
+DROP TABLE IF EXISTS public.colors;
+
+NOTIFY pgrst, 'reload schema';

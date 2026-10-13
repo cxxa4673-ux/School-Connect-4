@@ -19,6 +19,7 @@ import { submittedResponses } from './src/server/submittedResponses';
 import { createRequire } from 'module';
 import rateLimit, { ipKeyGenerator, type Store, type ClientRateLimitInfo } from 'express-rate-limit';
 import cors from 'cors';
+import compression from 'compression';
 import dotenv from 'dotenv';
 import * as Sentry from '@sentry/node';
 import { createClient as createSupabaseClient, type SupabaseClient } from '@supabase/supabase-js';
@@ -72,7 +73,8 @@ import { runChatDeliveryHealth } from './src/server/chatDeliveryHealth';
 import { normalizeSupabaseProjectUrl } from './src/server/supabaseUrl';
 import { smsSendingAvailable, sendSmsText, selectSmsProvider } from './src/server/smsSender';
 import { planLinkRequest, planLinkResponse, planLinkCancel, planUnlink } from './src/server/parentLink';
-import { validatePassword } from './src/lib/validate';
+import { getRoleFromId, validatePassword } from './src/lib/validate';
+import { makeSchoolConnectId as nextSchoolConnectId, persistWithUniqueSchoolConnectId } from './src/lib/schoolConnectId';
 import { envValue } from './src/lib/envValue';
 import {
   sanitizeMathText,
@@ -133,11 +135,14 @@ import { jobQueue } from './src/server/queue';
 // routes register), so the slow-route budgets live in `LONG_RUNNING_PATHS`.
 // See QA-STU-18 in `docs/reports/QA_STUDENT_REPORT.md`.
 import { requestTimeout } from './src/server/requestTimeout';
+import { apiRateLimits, checkApiRateLimit, evictOldestApiRateBuckets, type RateLimitRecord } from './src/server/apiRateLimit';
 import { setupGracefulShutdown } from './src/server/gracefulShutdown';
+import { staticAssetCacheControl } from './src/server/staticAssets';
 import { normalizeExplanation, normalizeProgressReport, normalizeRevisionPlan } from './src/server/aiResponse';
 import { validate, purchaseBodyDto, type PurchaseBody } from './src/server/validation';
 import {
   ACCESS_TTL_SECONDS,
+  APP_SESSION_PREFIX,
   createAppSessionManager,
   isAppSessionToken,
   REFRESH_TTL_SECONDS,
@@ -484,6 +489,11 @@ app.use(
   })
 );
 
+// Compress text/JSON/JS/CSS on built Express deployments. The middleware's
+// content-type filter skips already-compressed images and respects clients that
+// do not advertise gzip. Dev Vite and Vercel's static CDN keep their own paths.
+if (IS_PROD) app.use(compression());
+
 // 6c. Structured request logging — one searchable JSON line per request
 // (method, path, status, durationMs, correlationId). LOG_LEVEL=debug for more.
 app.use(requestLogger() as unknown as (req: Request, res: Response, next: NextFunction) => void);
@@ -504,57 +514,54 @@ app.use((req: Request, res: Response, next: NextFunction) => {
   next();
 });
 
-// 8. Hardened In-Memory Rate Limiting with Memory Leak & OOM Protection
-interface RateLimitRecord {
-  count: number;
-  resetTime: number;
-}
+// 8. NAT-aware API budget. Keep a high IP ceiling *before* checking Bearer
+// credentials; once verified, each school account gets its own lower budget.
+// Dedicated auth/OTP/AI limiters below retain their independent stricter caps.
 const rateLimitMap = new Map<string, RateLimitRecord>();
-const RATE_LIMIT_WINDOW_MS = 60 * 1000; // 1 minute
-const MAX_REQUESTS_PER_WINDOW = 60; // 60 requests per minute per IP
-const MAX_TRACKED_IPS = 5000; // Prevent memory exhaustion attacks
+const apiLimits = apiRateLimits(envValue);
+const MAX_TRACKED_API_KEYS = 5000; // bounds both IP and user buckets
 
-// Periodic cleanup of expired rate limit entries (every 60s)
 setInterval(() => {
   const now = Date.now();
-  for (const [ip, record] of rateLimitMap.entries()) {
-    if (now > record.resetTime) {
-      rateLimitMap.delete(ip);
-    }
+  for (const [key, record] of rateLimitMap.entries()) {
+    if (now >= record.resetTime) rateLimitMap.delete(key);
   }
 }, 60 * 1000).unref();
 
-const rateLimiter = (req: Request, res: Response, next: NextFunction) => {
-  const ip = req.ip || req.socket.remoteAddress || '127.0.0.1';
+/** Never use a JWT's unverified `sub` (or a caller-supplied header) as a key. */
+async function verifiedApiRateUser(token: string): Promise<string | null> {
+  if (token.startsWith(APP_SESSION_PREFIX)) return appSessions().verify(token, 'access')?.id ?? null;
+  // Skip a remote GoTrue lookup for arbitrary garbage in an Authorization header.
+  if (token.length > 8192 || !/^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(token)) return null;
+  const offline = verifySupabaseJwtOffline(token);
+  if (offline) return offline.id;
+  const lookup = await lookupSupabaseUser(token); // cached (60s); no role lookup needed here
+  return lookup.kind === 'user' ? lookup.user.id : null;
+}
+
+const rateLimiter = async (req: Request, res: Response, next: NextFunction) => {
   const now = Date.now();
-  
-  // Guard map size against spoofed IP flood: evict the oldest expired entries
-  // instead of clearing the whole map (which would reset everyone's budget).
-  if (rateLimitMap.size > MAX_TRACKED_IPS) {
-    const sorted = [...rateLimitMap.entries()].sort((a, b) => a[1].resetTime - b[1].resetTime);
-    const toEvict = sorted.slice(0, Math.ceil(rateLimitMap.size * 0.1));
-    for (const [oldIp] of toEvict) {
-      rateLimitMap.delete(oldIp);
+
+  // Overflow work is amortized: one FIFO batch per ~500 new keys, never a
+  // full-map sort on every request and never a wholesale budget reset.
+  evictOldestApiRateBuckets(rateLimitMap, MAX_TRACKED_API_KEYS);
+
+  const ip = req.ip || req.socket.remoteAddress || '127.0.0.1';
+  const token = bearerToken({ headers: req.headers as Record<string, string | string[] | undefined> });
+  try {
+    const decision = await checkApiRateLimit(rateLimitMap, apiLimits, ip, token, verifiedApiRateUser, now);
+    if (!decision.allowed) {
+      res.setHeader('Retry-After', decision.retryAfter);
+      return res.status(429).json({
+        error: 'Too Many Requests',
+        message: 'Rate limit exceeded. Please wait a moment before sending more requests.',
+        correlationId: (req as AuthedRequest).correlationId,
+      });
     }
+    next();
+  } catch (err) {
+    next(err); // Express 4 does not catch rejected async middleware promises.
   }
-
-  const record = rateLimitMap.get(ip);
-  if (!record || now > record.resetTime) {
-    rateLimitMap.set(ip, { count: 1, resetTime: now + RATE_LIMIT_WINDOW_MS });
-    return next();
-  }
-
-  if (record.count >= MAX_REQUESTS_PER_WINDOW) {
-    res.setHeader('Retry-After', Math.ceil((record.resetTime - now) / 1000));
-    return res.status(429).json({
-      error: 'Too Many Requests',
-      message: 'Rate limit exceeded. Please wait a moment before sending more requests.',
-      correlationId: (req as AuthedRequest).correlationId,
-    });
-  }
-
-  record.count += 1;
-  next();
 };
 
 app.use('/api/', requestTimeout());
@@ -2631,7 +2638,6 @@ app.post('/api/dev-login', devLoginLimiter, (req: Request, res: Response) => {
       email: devEmail,
       role: 'student',
       accountType: 'independent',
-      // 4-digit suffix so the ID satisfies isValidIdFormat() in src/lib/validate.ts
       schoolConnectId: makeSchoolConnectId('STU'),
       avatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150&auto=format&fit=crop&q=80',
       targetExam: 'JEE Main',
@@ -3239,21 +3245,27 @@ function getProfileLookup(): ProfileLookup | null {
       return (data as Record<string, unknown>) || null;
     },
     async createProfile(profile: LoginProfile) {
-      const { error } = await supabase.from('profiles').upsert(
-        {
-          id: profile.id,
-          name: profile.name,
-          email: profile.email,
-          role: profile.role,
-          account_type: profile.accountType,
-          school_connect_id: profile.schoolConnectId,
-          avatar: profile.avatar,
-          target_exam: profile.targetExam,
-          created_at: profile.createdAt,
-        },
-        { onConflict: 'id' }
+      const role = getRoleFromId(profile.schoolConnectId) ?? 'STU';
+      const result = await persistWithUniqueSchoolConnectId(
+        profile,
+        (candidate) => supabase.from('profiles').insert({
+          id: candidate.id,
+          name: candidate.name,
+          email: candidate.email,
+          role: candidate.role,
+          account_type: candidate.accountType,
+          school_connect_id: candidate.schoolConnectId,
+          avatar: candidate.avatar,
+          target_exam: candidate.targetExam,
+          created_at: candidate.createdAt,
+        }),
+        (candidate) => ({ ...candidate, schoolConnectId: nextSchoolConnectId(role) })
       );
-      if (error) console.warn('[profileLookup] createProfile failed:', error.message);
+      if (result.error) {
+        console.warn('[profileLookup] createProfile failed:', result.error.code);
+        throw new Error('Could not save the account profile.');
+      }
+      return result.profile;
     },
   };
 }
@@ -4048,12 +4060,9 @@ async function resolveGoogleProfile(
     targetExam: 'JEE Main',
     createdAt: new Date().toISOString(),
   };
-  try {
-    await lookup?.createProfile?.(user);
-  } catch (err) {
-    console.warn('[google-session] profile create failed (best effort):', (err as Error)?.message || err);
-  }
-  return { user, existing: false };
+  // Never issue a session with a code that was rejected by the unique constraint.
+  const persisted = await lookup?.createProfile?.(user);
+  return { user: persisted ?? user, existing: false };
 }
 
 app.post('/api/auth/google-session', googleSessionLimiter, async (req: Request, res: Response) => {
@@ -6979,18 +6988,17 @@ app.post('/api/institution/unenroll', requireAppAuth, institutionLimiter, async 
 app.post('/api/tests/:testId/start', testStartLimiter, async (req: Request, res: Response) => {
   try {
     const testId = sanitizeString(req.params.testId, 120);
-    // Public metadata only, so the anon key is enough (see getSupabaseAnonRest).
-    // Falling back to the privileged client keeps this working on deployments
-    // that only set SUPABASE_SERVICE_ROLE_KEY.
+    // Read only public metadata with the anon client (when available). The
+    // paper itself requires the server-only client after the anon RPC revoke.
+    // The fallback supports deployments configured with only the service key.
     const supabase = getSupabaseAnonRest() || getSupabaseRest();
     if (!supabase) {
       return res.status(503).json({
         error: 'Backend not configured',
         code: 'BACKEND_NOT_CONFIGURED',
         message: 'Tests are not available on this server right now. Please try again later.',
-        // This used to read "Supabase is not configured", which was simply false
-        // on a deployment that had a project URL and anon key but no secret key —
-        // the exact configuration a public, read-only route like this one needs.
+        // A URL/anon key can serve public metadata, but the server-only key is
+        // now also required to fetch the paper once the caller is authorized.
         ...deployerDetail(
           req,
           'public-tests',
@@ -7003,10 +7011,10 @@ app.post('/api/tests/:testId/start', testStartLimiter, async (req: Request, res:
     // drafts/private tests stay 404 here even when the service-role fallback
     // client is in use (it bypasses RLS).
     // The paper column (`tests.questions`) is not readable by anon/authenticated
-    // any more (migration 043: a scheduled paper must not be downloadable
-    // before it opens), so this route reads the row WITHOUT it and asks
-    // `test_paper()` for the selection. The function applies the same public /
-    // embargo rules, and it answers the service-role client too.
+    // (migration 043). This route checks PUBLIC scope and schedule on metadata
+    // first, then uses the server-only client for `test_paper()`; migration
+    // 20261013100000 revoked direct anon EXECUTE. Only answer-free question
+    // fields are returned. Never forward a privileged client or its key.
     const { data: test, error: tErr } = await supabase.from('tests').select('id,title,duration_minutes,total_marks,target_exam,test_type,subject,chapter,year,instructions,difficulty,is_public,institution_id,deleted_at,scheduled_at').eq('id', testId).maybeSingle();
     if (tErr || !test) return res.status(404).json({ error: 'Not Found', message: 'Test not found.' });
     if ((test as any).is_public !== true || (test as any).institution_id || (test as any).deleted_at) {
@@ -7021,8 +7029,22 @@ app.post('/api/tests/:testId/start', testStartLimiter, async (req: Request, res:
       });
     }
 
+    // Keep the public start endpoint after anon RPC access is revoked: the
+    // server performs the same public/schedule checks above, then reads only
+    // this allowed paper through its private key. Without that key, fail
+    // honestly instead of treating a rejected RPC as an empty paper.
+    const paperDb = getSupabaseRest();
+    if (!paperDb) return res.status(503).json({
+      error: 'PAPER_UNAVAILABLE',
+      message: 'This test cannot be started right now. Please try again later.',
+      ...deployerDetail(req, 'public-tests', 'SUPABASE_SERVICE_ROLE_KEY is required for the public paper RPC.'),
+    });
+    const { data: paperJson, error: paperErr } = await paperDb.rpc('test_paper', { p_test_id: testId });
+    if (paperErr || paperJson === null || paperJson === undefined) {
+      console.error('[Test Start] public paper RPC failed:', paperErr?.message || 'paper not found');
+      return res.status(503).json({ error: 'PAPER_UNAVAILABLE', message: 'This test paper is unavailable. Please retry later.' });
+    }
     // Fetch the questions WITHOUT answer columns.
-    const { data: paperJson } = await supabase.rpc('test_paper', { p_test_id: testId });
     const selectedIds = storedQuestionIds(paperJson);
     const publicQuestions = supabase.from('questions').select(ANSWER_COLUMNS_REMOVED).is('deleted_at', null);
     const { data: qRows, error: qErr } = selectedIds ? await publicQuestions.in('id', selectedIds) : await publicQuestions.eq('test_id', testId);
@@ -7558,18 +7580,13 @@ export function hasPrivilegedBackend(): boolean {
  * Read-only client on the ANON key, for endpoints that serve nothing the
  * database does not already publish to anon/authenticated.
  *
- * Why this exists separately from getSupabaseRest(): that one requires
- * SUPABASE_SERVICE_ROLE_KEY, so an endpoint that used it was switched off
- * entirely on any deployment without the secret key — even when every column it
- * reads is covered by a public RLS policy. /api/tests/:id/start is exactly that
- * case: `tests` has `anon_select_tests ... USING (true)`, and migration 004
- * grants anon SELECT on precisely the non-answer columns this route selects
- * (`ANSWER_COLUMNS_REMOVED`), keeping correct_option_index / numerical_answer /
- * explanation server-side only.
- *
- * Never use this for the answer key or any privileged write — use
- * getSupabaseRest() for those, and let them 503 honestly when the secret key is
- * absent.
+ * Why this exists separately from getSupabaseRest(): public metadata/answer-free
+ * question reads do not need a secret. /api/tests/:id/start uses this client to
+ * read those fields (`tests` has an anon read policy and migration 004 limits
+ * question columns), but after the anon `test_paper()` revoke the same route
+ * uses getSupabaseRest() for the selected paper, or returns an honest 503 if
+ * the server key is unavailable. Never use the anon client for answer keys,
+ * private paper RPCs or privileged writes.
  */
 export function getSupabaseAnonRest(): SupabaseClient | null {
   const anonKey = envValue('SUPABASE_ANON_KEY') || envValue('VITE_SUPABASE_ANON_KEY');
@@ -9709,8 +9726,14 @@ async function startServer() {
     app.use(vite.middlewares);
   } else {
     const distPath = path.join(process.cwd(), 'dist');
-    app.use(express.static(distPath));
+    app.use(express.static(distPath, {
+      setHeaders: (res, filePath) => {
+        const cacheControl = staticAssetCacheControl(distPath, filePath);
+        if (cacheControl) res.setHeader('Cache-Control', cacheControl);
+      },
+    }));
     app.get('*', (_req: Request, res: Response) => {
+      res.setHeader('Cache-Control', 'no-cache');
       res.sendFile(path.join(distPath, 'index.html'));
     });
   }

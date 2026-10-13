@@ -6,30 +6,26 @@
  */
 import { describe, it, expect } from 'vitest';
 import { isValidIdFormat, validatePassword, validateLinkedId, validateMarketplaceItem, isSafeExternalUrl, safeExternalUrl } from '../validate';
+import { makeSchoolConnectId } from '../schoolConnectId';
 import { CLASSMATE_DIRECTORY, STUDENT_PARENT_DIRECTORY } from '../../data/mockData';
 import { isDemoUser, filterScopedAttempts } from '../userScope';
 import type { UserProfile, TestAttempt } from '../../types';
 
 describe('School-Connect ID generation matches the validator', () => {
-  // `makeIdSuffix()` in authService.ts used to emit SIX digits while
-  // `isValidIdFormat()` accepts exactly four, so an account created through the
-  // client got an ID the app's own validator rejects.
-  const makeIdSuffix = () => String(Math.floor(1000 + Math.random() * 9000));
-
-  it('generates IDs the validator accepts', () => {
-    for (let i = 0; i < 200; i++) {
-      const id = `SC-STU-${makeIdSuffix()}`;
-      expect(isValidIdFormat(id), id).toBe(true);
+  it('generates valid 8-digit IDs for all four roles', () => {
+    for (const role of ['STU', 'PAR', 'TCH', 'INS'] as const) {
+      for (let i = 0; i < 30; i++) {
+        const id = makeSchoolConnectId(role);
+        expect(id).toMatch(new RegExp(`^SC-${role}-\\d{8}$`));
+        expect(isValidIdFormat(id)).toBe(true);
+      }
     }
   });
 
-  it('rejects the old 6-digit shape (so the bug cannot come back silently)', () => {
-    expect(isValidIdFormat('SC-STU-540573')).toBe(false);
-  });
-
-  it('produces exactly 4 digits', () => {
-    for (let i = 0; i < 200; i++) {
-      expect(makeIdSuffix()).toMatch(/^\d{4}$/);
+  it('accepts existing four- and six-digit codes but not malformed lengths', () => {
+    for (const id of ['SC-STU-4821', 'SC-TCH-540573']) expect(isValidIdFormat(id)).toBe(true);
+    for (const id of ['SC-STU-999', 'SC-STU-12345', 'SC-STU-1234567', 'SC-STU-123456789']) {
+      expect(isValidIdFormat(id)).toBe(false);
     }
   });
 });
@@ -472,14 +468,26 @@ describe('endpoints never report success for work that did not happen', () => {
     expect(text).toContain('if (resendError) {');
   });
 
-  it('a public read endpoint is not gated behind the secret key', () => {
+  it('public test start checks anon-readable metadata before its private paper RPC', () => {
     const text = server();
-    // /api/tests/:id/start reads only columns RLS already publishes to anon, so
-    // requiring SUPABASE_SERVICE_ROLE_KEY switched it off for no reason — and it
-    // then claimed "Supabase is not configured" on a project that was.
-    expect(text).toContain('getSupabaseAnonRest() || getSupabaseRest()');
-    expect(text).toContain('No Supabase credentials on the server.');
-    expect(text).not.toContain("message: 'Supabase is not configured. Run in demo mode instead.',");
+    const route = text.slice(text.indexOf("app.post('/api/tests/:testId/start'"), text.indexOf("app.post('/api/tests/:testId/submit'"));
+    expect(route).toContain('getSupabaseAnonRest() || getSupabaseRest()');
+    expect(route).toContain('No Supabase credentials on the server.');
+    const metadata = route.indexOf("supabase.from('tests').select(");
+    const publicGuard = route.indexOf('(test as any).is_public !== true');
+    const timeGuard = route.indexOf('scheduledAt > Date.now()');
+    const privateClient = route.indexOf('const paperDb = getSupabaseRest()');
+    const paperRpc = route.indexOf("paperDb.rpc('test_paper'");
+    const questionQuery = route.indexOf("supabase.from('questions')");
+    expect(metadata).toBeGreaterThan(0);
+    expect(publicGuard).toBeGreaterThan(metadata);
+    expect(timeGuard).toBeGreaterThan(publicGuard);
+    expect(privateClient).toBeGreaterThan(timeGuard);
+    expect(paperRpc).toBeGreaterThan(privateClient);
+    expect(questionQuery).toBeGreaterThan(paperRpc);
+    expect(route).toContain('if (paperErr || paperJson === null || paperJson === undefined)');
+    expect(route).toContain("error: 'PAPER_UNAVAILABLE'");
+    expect(route).not.toContain("supabase.rpc('test_paper'");
   });
 
   it('the anon client never becomes the privileged one', () => {

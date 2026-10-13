@@ -32,12 +32,25 @@ const identity = {
 };
 
 describe('signup identity survives the code confirm', () => {
+  it('makes distinct crypto-suffixed profile IDs for signups in the same millisecond', async () => {
+    const now = 1_781_000_000_000;
+    const created = await Promise.all(
+      Array.from({ length: 50 }, (_, i) =>
+        resolveLoginUser({ lookup: null }, `student${i}@example.com`, now)
+      )
+    );
+    const ids = created.map(({ user }) => user.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    expect(ids.every((id) => /^user_otp_1781000000000_[a-f0-9]{24}$/.test(id))).toBe(true);
+    expect(created.every(({ user }) => user.createdAt === new Date(now).toISOString())).toBe(true);
+  });
+
   it('a teacher signup creates a TEACHER profile with a teacher ID', async () => {
     const { user, existing } = await resolveLoginUser({ lookup: null }, 'meera@example.com', 1, identity);
     expect(existing).toBe(false);
     expect(user.role).toBe('teacher');
     expect(user.name).toBe('Meera Iyer');
-    expect(user.schoolConnectId).toMatch(/^SC-TCH-\d{4}$/);
+    expect(user.schoolConnectId).toMatch(/^SC-TCH-\d{8}$/);
     expect(user.targetExam).toBe('NEET UG');
   });
 
@@ -96,10 +109,28 @@ describe('signup identity survives the code confirm', () => {
     expect(user.schoolConnectId).toBe('SC-PAR-1111');
   });
 
+  it('returns the ID that actually persisted after a collision', async () => {
+    const lookup: ProfileLookup = {
+      getProfileByEmail: async () => null,
+      createProfile: async (profile) => ({ ...profile, schoolConnectId: 'SC-TCH-12345678' }),
+    };
+    const result = await resolveLoginUser({ lookup }, 'meera@example.com', 1, identity);
+    expect(result.user.schoolConnectId).toBe('SC-TCH-12345678');
+  });
+
+  it('does not issue a new account when its profile cannot be saved', async () => {
+    const lookup: ProfileLookup = {
+      getProfileByEmail: async () => null,
+      createProfile: async () => { throw new Error('Profile could not be saved.'); },
+    };
+    await expect(resolveLoginUser({ lookup }, 'meera@example.com', 1, identity))
+      .rejects.toThrow('Profile could not be saved.');
+  });
+
   it('a login without an identity patch behaves exactly as before', async () => {
     const { user } = await resolveLoginUser({ lookup: null }, 'someone@example.com', 1);
     expect(user.role).toBe('student');
-    expect(user.schoolConnectId).toMatch(/^SC-STU-\d{4}$/);
+    expect(user.schoolConnectId).toMatch(/^SC-STU-\d{8}$/);
   });
 });
 

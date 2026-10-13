@@ -22,6 +22,8 @@
  *   9. teacher apna paper likh/badal sakta hai (INSERT + UPDATE), aur UPSERT
  *      nahi chalta — isliye client `UPSERT_BLOCKED_TABLES` me `tests` hona
  *      chahiye (yeh bhi yahin check hota hai)
+ *  10. anon sirf metadata dekhta hai; paper RPC signed-in ya server-only hai
+ *      (public test start ke liye server pehle scope/time check karta hai)
  *
  * Exit code: 0 = sab pass, 1 = koi rule toota.
  */
@@ -81,9 +83,9 @@ INSERT INTO auth.users (id, email) VALUES
   ('${STUDENT}', 'student@example.com'),
   ('${OUTSIDER}', 'other@example.com');
 INSERT INTO public.profiles (id, name, email, role, school_connect_id, institution_id) VALUES
-  ('${TEACHER}',  'Teacher',  'teacher@example.com', 'teacher', 'SC-TEA-1', 'inst_A'),
-  ('${STUDENT}',  'Student',  'student@example.com', 'student', 'SC-STU-1', 'inst_A'),
-  ('${OUTSIDER}', 'Outsider', 'other@example.com',   'student', 'SC-STU-2', 'inst_B');
+  ('${TEACHER}',  'Teacher',  'teacher@example.com', 'teacher', 'SC-TCH-0001', 'inst_A'),
+  ('${STUDENT}',  'Student',  'student@example.com', 'student', 'SC-STU-0002', 'inst_A'),
+  ('${OUTSIDER}', 'Outsider', 'other@example.com',   'student', 'SC-STU-0003', 'inst_B');
 INSERT INTO public.tests (id, title, institution_id, is_public, author_id, scheduled_at, questions) VALUES
   ('t_future',  'Sunday mock', 'inst_A', false, '${TEACHER}', now() + interval '2 days', '[{"id":"q1","questionText":"Secret question"}]'),
   ('t_open',    'Opened mock', 'inst_A', false, '${TEACHER}', now() - interval '1 hour', '[{"id":"q2","questionText":"Open question"}]'),
@@ -207,9 +209,9 @@ await mustPass(
   (rows) => JSON.stringify(rows[0].questions).includes('Secret question')
 );
 
-// 045: signed-out public browsing must keep working (the server's public test
-// route runs on the anon key when a deployment has no service key) — but only
-// for a genuinely public paper, and only once it has opened.
+// 20261013100000: signed-out users still browse public test metadata. Direct
+// paper RPC is forbidden to anon; the server's rate-limited public start route
+// checks scope/time, then calls this RPC with its private service-role client.
 await db.exec(`RESET ROLE; SET ROLE anon; SET request.jwt.claim.sub = ''; SET request.jwt.claim.role = 'anon'; SET request.jwt.claims = '{"role":"anon"}';`);
 await mustPass(
   'anon still lists a public test (title, schedule, count)',
@@ -221,20 +223,34 @@ await mustFail(
   `SELECT questions FROM public.tests WHERE id = 't_public_open'`,
   'permission denied'
 );
+for (const testId of ['t_public_open', 't_public_future', 't_open']) {
+  await mustFail(
+    `anon cannot execute test_paper (${testId})`,
+    `SELECT test_paper('${testId}')`,
+    'permission denied'
+  );
+}
+await asService();
 await mustPass(
-  'anon gets the paper of an OPEN public test through the RPC',
+  'service-role server can fetch an OPEN public paper for a signed-out start',
   `SELECT test_paper('t_public_open') AS paper`,
   (rows) => JSON.stringify(rows[0].paper).includes('Public question')
 );
 await mustFail(
-  'anon cannot get a public paper before it opens',
+  'service-role server cannot fetch a future public paper',
   `SELECT test_paper('t_public_future')`,
   'paper_locked_until'
 );
+await as(STUDENT);
+await mustPass(
+  'signed-in student can still read an OPEN public paper',
+  `SELECT test_paper('t_public_open') AS paper`,
+  (rows) => JSON.stringify(rows[0].paper).includes('Public question')
+);
 await mustFail(
-  "anon cannot get an institution paper at all",
-  `SELECT test_paper('t_open')`,
-  'not_allowed'
+  'signed-in student still cannot read a future public paper',
+  `SELECT test_paper('t_public_future')`,
+  'paper_locked_until'
 );
 
 // The card still needs the paper SIZE even while the paper itself is hidden.

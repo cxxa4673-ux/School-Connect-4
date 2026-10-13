@@ -68,7 +68,8 @@ import {
 } from '../lib/viewRoute';
 import { trackViewAllowed, effectiveExamFor } from '../lib/trackRules';
 import { sendAIChatMessage, getWeaknessAnalysis } from '../services/aiService';
-import { validateLinkedId } from '../lib/validate';
+import { getRoleFromId, isValidIdFormat, validateLinkedId } from '../lib/validate';
+import { makeSchoolConnectId } from '../lib/schoolConnectId';
 import { canUsePlatformAdminPreview } from '../lib/platformAdminAccess';
 import {
   isDemoUser,
@@ -88,6 +89,7 @@ import { deriveAvailableExams } from '../lib/examCatalog';
 import { hydrateSyllabusChapter, mergePublishedSyllabus } from '../lib/syllabusHydration';
 import { UpsertResult } from '../services/dataService';
 import { mergeRemoteMessages } from '../lib/chatMerge';
+import { chatPollIntervalMs, chatRealtimeHealth, type ChatStreamStatus } from '../lib/chatPolling';
 import { canWriteChannelRow, rowFingerprint } from '../lib/chatWriteScope';
 import { uniqueLocalId } from '../lib/localId';
 import { nextBookmarkSavedAt } from '../lib/bookmarkRecency';
@@ -137,11 +139,6 @@ function chatDisplayClock(value: unknown): string {
   return d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 }
 
-
-/** How often the OPEN conversation asks the server for the truth. */
-const CHAT_POLL_CONVERSATION_MS = 5000;
-/** How often the conversation list is checked for new threads. */
-const CHAT_POLL_CHANNEL_LIST_MS = 20000;
 
 const onboardingKey = (userId: string) => `sc_onboarded_${userId}`;
 
@@ -1222,20 +1219,15 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [chatSyncError, setChatSyncError] = useState<{ message: string; at: number } | null>(null);
   /** Bumped by `retryChatSync()` so the write-through effect runs again. */
   const [chatSyncNonce, setChatSyncNonce] = useState(0);
-  /**
-   * Whether the Realtime socket is actually carrying chat traffic.
-   * 'offline' is not fatal any more (the poll covers it) — but it is the
-   * difference between "instant" and "a few seconds", so the UI shows it.
-   */
-  const [chatRealtimeStatus, setChatRealtimeStatus] = useState<
-    'live' | 'connecting' | 'offline' | 'local'
-  >(() =>
-    getStorageModeFromConfig() !== 'supabase'
-      ? 'local'
-      : isBrowserOnline()
-        ? 'connecting'
-        : 'offline'
-  );
+  // Track the two subscriptions independently: one live socket must not mask
+  // a failed channel or message stream, nor slow that stream's fallback poll.
+  const [messageRealtimeStatus, setMessageRealtimeStatus] = useState<ChatStreamStatus>('connecting');
+  const [channelRealtimeStatus, setChannelRealtimeStatus] = useState<ChatStreamStatus>('connecting');
+  const chatRealtimeStatus = getStorageModeFromConfig() !== 'supabase'
+    ? 'local'
+    : !browserOnline
+      ? 'offline'
+      : chatRealtimeHealth(messageRealtimeStatus, channelRealtimeStatus);
   const retryChatSync = useCallback(() => {
     clearAllCollectionErrors();
     setChatSyncError(null);
@@ -2395,11 +2387,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   // conversation the other person created), we pull that channel in so it shows.
   useEffect(() => {
     if (getStorageModeFromConfig() !== 'supabase' || !isAuthenticated) return;
-    if (!browserOnline) {
-      setChatRealtimeStatus('offline');
-      return;
-    }
-    setChatRealtimeStatus('connecting');
+    if (!browserOnline) return;
+    setMessageRealtimeStatus('connecting');
     const unsubscribe = subscribeToChatMessages((raw, event) => {
       if (!raw?.id || !raw.channelId) return;
       const isNew = event === 'INSERT';
@@ -2463,7 +2452,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       // Realtime health: when the socket is not actually subscribed the app
       // keeps working (the poll below covers it) but the UI says so, instead
       // of leaving the user to guess why a reply took five seconds.
-      (status) => setChatRealtimeStatus(status)
+      (status) => setMessageRealtimeStatus(status)
     );
     return unsubscribe;
   }, [browserOnline, isAuthenticated]);
@@ -2476,11 +2465,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   // message-level traffic is handled by the chat_messages subscription).
   useEffect(() => {
     if (getStorageModeFromConfig() !== 'supabase' || !isAuthenticated || !browserOnline) return;
+    setChannelRealtimeStatus('connecting');
     const unsubscribe = subscribeToNewChannels((channel) => {
       if (!channel?.id) return;
       if (channelsRef.current.some((c) => c.id === channel.id)) return;
       void absorbIncomingChannel(channel);
-    }, (status) => setChatRealtimeStatus(status));
+    }, (status) => setChannelRealtimeStatus(status));
     return unsubscribe;
   }, [browserOnline, isAuthenticated]);
 
@@ -2496,10 +2486,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   // thread until they reload the whole app — which is exactly what "chat is
   // not working" looks like from the outside.
   //
-  // So while a conversation is open we also ask the server for the truth every
-  // few seconds. It only ever ADDS rows this client is missing (and refreshes
-  // edits/recalls/reactions), so it can never duplicate a bubble or fight with
-  // Realtime — whichever transport answers first wins.
+  // Keep a slow backstop while each Realtime stream is live, but return to the
+  // original 5s/20s cadence for any stream whose socket disconnects. Reads
+  // merge missing rows and edits without duplicating messages. Transport errors
+  // also trigger the data service's bounded exponential backoff.
   // -------------------------------------------------------------------------
   const presenceChannelIdRef = useRef<string | null>(null);
   useEffect(() => {
@@ -2559,11 +2549,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       void pullChannelList();
     };
 
-    // The open thread is latency-sensitive. The channel list is not: keeping it
-    // out of the 5-second callback fixes the accidental 4× request rate that
-    // produced repeated fetchMyChannels errors during an outage.
-    const messageTimer = setInterval(pullOpenConversation, CHAT_POLL_CONVERSATION_MS);
-    const channelTimer = setInterval(pullChannelList, CHAT_POLL_CHANNEL_LIST_MS);
+    // Poll each stream according to its own subscription health. A live
+    // message feed must not hide a disconnected channel feed (or vice versa).
+    const messageTimer = setInterval(pullOpenConversation, chatPollIntervalMs('messages', messageRealtimeStatus));
+    const channelTimer = setInterval(pullChannelList, chatPollIntervalMs('channels', channelRealtimeStatus));
     const onWake = () => pullAll();
     if (typeof document !== 'undefined') document.addEventListener('visibilitychange', onWake);
     if (typeof window !== 'undefined') window.addEventListener('focus', onWake);
@@ -2578,7 +2567,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       if (typeof document !== 'undefined') document.removeEventListener('visibilitychange', onWake);
       if (typeof window !== 'undefined') window.removeEventListener('focus', onWake);
     };
-  }, [browserOnline, isAuthenticated]);
+  }, [browserOnline, isAuthenticated, messageRealtimeStatus, channelRealtimeStatus]);
 
   // One-time hydration: on a real (non-demo) Supabase session, load my
   // conversations from the backend so a reload shows everything — including
@@ -4265,8 +4254,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     };
   }) => {
     const roleCode = data.role === 'parent' ? 'PAR' : data.role === 'teacher' ? 'TCH' : data.role === 'institution_admin' ? 'INS' : 'STU';
-    // 4 digits, matching isValidIdFormat() in src/lib/validate.ts.
-    const randomSuffix = Math.floor(1000 + Math.random() * 9000);
+    const newSchoolConnectId = makeSchoolConnectId(roleCode);
+    const randomSuffix = newSchoolConnectId.slice(-8);
     setCurrentUser((prev) => {
       // D: remember that this account finished onboarding, so a later token
       // refresh cannot bounce it back to the Welcome screen.
@@ -4286,7 +4275,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         // Never keep the 0000 placeholder from a pending sign-up.
         schoolConnectId:
           !prev.schoolConnectId || prev.schoolConnectId.endsWith('-0000')
-            ? `SC-${roleCode}-${randomSuffix}`
+            ? newSchoolConnectId
             : prev.schoolConnectId,
       };
       // FIX(C1): onboarding used to stop at setCurrentUser(), so the name /
@@ -5256,7 +5245,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     code: string
   ): Promise<{ ok: boolean; institutionName?: string; message: string }> => {
     const cleanCode = code.trim().toUpperCase();
-    if (!/^SC-INS-\d{3,6}$/.test(cleanCode)) {
+    if (!isValidIdFormat(cleanCode) || getRoleFromId(cleanCode) !== 'INS') {
       return { ok: false, message: 'That does not look like a School-Connect institution ID (format: SC-INS-1234).' };
     }
     if (getStorageModeFromConfig() === 'supabase') {
@@ -5284,7 +5273,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       return { ok: false, message: 'You are already linked to an institution. Unlink it first to join a different one.' };
     }
     const cleanCode = code.trim().toUpperCase();
-    if (!/^SC-INS-\d{3,6}$/.test(cleanCode)) {
+    if (!isValidIdFormat(cleanCode) || getRoleFromId(cleanCode) !== 'INS') {
       return { ok: false, message: 'That does not look like a School-Connect institution ID (format: SC-INS-1234).' };
     }
     const pending = currentUser.sentInstitutionRequest;

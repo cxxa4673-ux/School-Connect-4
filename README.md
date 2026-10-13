@@ -256,7 +256,7 @@ Google sign-in does **not** depend on one of them: `signInWithGoogle()` routes t
 - Always deploy the **production** build (`npm run build` then `npm start`, or Vercel). Never point a public host at `npm run dev`.
 - `/download` and `/download/file` are **dev-only** and return 404 unless `NODE_ENV !== production` **and** `ENABLE_SOURCE_DOWNLOAD=true`.
 - Use **separate** Supabase projects, AI keys and Sentry DSNs for dev and prod.
-- On Vercel set `APP_SESSION_SECRET` (`openssl rand -hex 48`) or serverless instances reject each other’s login tokens (intermittent 401s). Set `REDIS_URL` so OTP/rate-limit state is shared.
+- On Vercel **require** `APP_SESSION_SECRET` (`openssl rand -hex 48`) and a working server-only `REDIS_URL` before release: the first prevents intermittent 401s; the second shares OTP/rate-limit state across serverless instances. Follow the release gate in `docs/DEPLOY_CHECKLIST.md`.
 - `SUPABASE_SERVICE_ROLE_KEY` is **server-only**. Missing it → honest `503` on test submit / password reset / OTP lookup, never a fake success.
 
 Full operator guide: [`docs/INFRASTRUCTURE.md`](docs/INFRASTRUCTURE.md) · [`docs/DEPLOY_CHECKLIST.md`](docs/DEPLOY_CHECKLIST.md).

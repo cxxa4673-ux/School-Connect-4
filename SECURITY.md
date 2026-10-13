@@ -12,8 +12,10 @@ already taken (and still needed) to keep it safe. Read it before deploying.
   `.map` (source maps), `package-lock.json`, `server.*`, `Dockerfile`,
   `.terraform`, and (in prod) `.ts/.tsx/.tsbuildinfo`.
 - **Prototype-pollution guard** on all JSON bodies.
-- **Rate limiting** (per-IP, in-memory) that evicts oldest entries instead of
-  wiping every user's budget on overflow.
+- **Rate limiting**: a configurable high per-IP safety ceiling, a separate
+  anonymous IP budget and verified per-user budget for school NATs; dedicated
+  auth/OTP/AI limiters stay stricter. In-memory counters evict oldest entries
+  instead of wiping every user's budget on overflow.
 - **Security headers**: `nosniff`, `X-XSS-Protection`, `Referrer-Policy`,
   `Permissions-Policy`, `Cache-Control: no-store` on `/api/*`, and HSTS in prod.
 - **Correlation IDs** on every response (traceability without leaking internals).
