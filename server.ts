@@ -6985,6 +6985,184 @@ app.post('/api/institution/unenroll', requireAppAuth, institutionLimiter, async 
   }
 });
 
+// ---------------------------------------------------------------------------
+// POST /api/institution/become-founder
+//
+// The "Independent Teacher" upgrade: a teacher who runs their own tuition or
+// coaching centre turns their account into the institute that teaches it.
+//
+// WHY THIS NEEDS THE SERVER
+// --------------------------
+// `profiles.role` is immutable to PostgREST clients (migration 016 — a
+// student must not be able to promote themselves to teacher/admin), so the
+// browser cannot do this write. The service-role client can, and this route
+// is the ONLY place that promotion happens.
+//
+// The guard is deliberately narrow: the caller must be a TEACHER who does not
+// already own an institute. It grants exactly what creating an institute
+// account at sign-up already grants (an institute row the caller owns, and
+// the campus console) — it is the same product shape, one step later, so a
+// teacher is never forced to abandon the account they already built their
+// students' links into.
+//
+// The role string becomes 'institution_admin' (that is what the data layer
+// trusts for "owns an institution row"); `institution_role = 'teacher'` is
+// what marks them as a FOUNDER — an admin who also teaches, and therefore
+// gets the teaching desk on top of the campus console.
+// ---------------------------------------------------------------------------
+app.post('/api/institution/become-founder', requireAppAuth, institutionLimiter, async (req: Request, res: Response) => {
+  try {
+    const supabase = getSupabaseRest();
+    if (!supabase) {
+      return res.status(503).json({
+        ok: false,
+        code: 'BACKEND_NOT_CONFIGURED',
+        message: 'Setting up an institute needs the live backend. Please try again later.',
+      });
+    }
+    const { id: callerId, email: callerEmail } = sessionUser(req);
+    if (!callerId) {
+      return res.status(401).json({ ok: false, code: 'SESSION_EXPIRED', message: 'Please sign in again.' });
+    }
+
+    const name = sanitizeString(req.body?.name, 120).trim();
+    const type = sanitizeString(req.body?.type, 40).trim() || 'Coaching Institute';
+    const city = sanitizeString(req.body?.city, 60).trim();
+    const rawYear = Number(req.body?.establishedYear);
+    const establishedYear =
+      Number.isInteger(rawYear) && rawYear >= 1800 && rawYear <= new Date().getFullYear()
+        ? rawYear
+        : undefined;
+    if (!name) {
+      return res.status(400).json({ ok: false, code: 'BAD_REQUEST', message: 'Please enter your institute name.' });
+    }
+    if (!['School', 'Coaching Institute', 'Tuition Center'].includes(type)) {
+      return res.status(400).json({ ok: false, code: 'BAD_REQUEST', message: 'Please pick a valid institute type.' });
+    }
+
+    const { data: callerRows } = await supabase
+      .from('profiles')
+      .select('id,role,institution_id,account_type,school_connect_id,email,city,designation,subject')
+      .eq('id', callerId)
+      .limit(1);
+    const caller = (callerRows as unknown[] | null)?.[0] as
+      | {
+          id?: string;
+          role?: string;
+          institution_id?: string | null;
+          account_type?: string | null;
+          school_connect_id?: string | null;
+          email?: string | null;
+          city?: string | null;
+          designation?: string | null;
+          subject?: string | null;
+        }
+      | undefined;
+    if (!caller) {
+      return res.status(404).json({ ok: false, code: 'NOT_FOUND', message: 'We could not find your account.' });
+    }
+    // Already an institute owner: this is a no-op, not an error — the button
+    // can be pressed twice (double tap, a retry after a flaky network).
+    if (caller.role === 'institution_admin') {
+      return res.json({
+        ok: true,
+        alreadyFounder: true,
+        institutionRole: 'teacher',
+        message: 'You already run this institute.',
+      });
+    }
+    if (caller.role !== 'teacher') {
+      return res.status(403).json({
+        ok: false,
+        code: 'NOT_A_TEACHER',
+        message: 'Only a teacher account can turn into an institute.',
+      });
+    }
+    const ownsInstitute = !!caller.institution_id && caller.institution_id !== 'indep';
+    if (ownsInstitute) {
+      return res.status(409).json({
+        ok: false,
+        code: 'ALREADY_ATTACHED',
+        message: 'You are already attached to an institute.',
+      });
+    }
+
+    // A fresh SC-INS code: the account's role code changes from TCH to INS,
+    // and the code is unique across every account (the DB enforces it).
+    const candidate = makeSchoolConnectId('INS');
+    const { profile: written, error: idError } = await persistWithUniqueSchoolConnectId(
+      { schoolConnectId: candidate },
+      (row) => supabase.from('profiles').update({ school_connect_id: row.schoolConnectId }).eq('id', callerId),
+      (row) => ({ schoolConnectId: makeSchoolConnectId('INS') })
+    );
+    if (idError || !written) {
+      console.error('[become-founder] school connect id failed:', (idError as { message?: string })?.message);
+      return res.status(500).json({ ok: false, code: 'ID_FAILED', message: 'Could not finish setting up. Please retry.' });
+    }
+    const instituteCode = written.schoolConnectId;
+
+    // The institute row the caller owns. RLS keys it on `id = auth.uid()`, so
+    // the business id (the SC-INS code) lives in school_connect_id.
+    const { error: instError } = await supabase.from('institution_profile').upsert(
+      {
+        id: callerId,
+        name,
+        type,
+        school_connect_id: instituteCode,
+        city,
+        contact_email: caller.email || callerEmail || '',
+        total_students: 0,
+        total_teachers: 0,
+        established_year: establishedYear || 0,
+        batches: [],
+        teachers: [],
+      },
+      { onConflict: 'id' }
+    );
+    if (instError) {
+      console.error('[become-founder] institution row failed:', (instError as { message?: string }).message);
+      return res.status(500).json({ ok: false, code: 'DB_ERROR', message: 'Could not create your institute. Please retry.' });
+    }
+
+    // The promotion itself. `role` moves teacher → institution_admin (the
+    // data layer's "owns an institution" role) and `institution_role` records
+    // that this admin ALSO teaches — that is what opens the teaching desk.
+    const { error: profileError } = await supabase
+      .from('profiles')
+      .update({
+        role: 'institution_admin',
+        account_type: 'institution',
+        institution_role: 'teacher',
+        institution_id: instituteCode,
+        institution_name: name,
+        designation: caller.designation || 'Teacher',
+        city: city || caller.city || null,
+      })
+      .eq('id', callerId);
+    if (profileError) {
+      console.error('[become-founder] profile update failed:', (profileError as { message?: string }).message);
+      return res.status(500).json({ ok: false, code: 'DB_ERROR', message: 'Could not finish setting up. Please retry.' });
+    }
+
+    return res.json({
+      ok: true,
+      alreadyFounder: false,
+      institutionRole: 'teacher',
+      role: 'institution_admin',
+      accountType: 'institution',
+      institutionId: instituteCode,
+      institutionName: name,
+      schoolConnectId: instituteCode,
+      city,
+      type,
+      message: `${name} is set up — you now have the campus console and the teaching desk.`,
+    });
+  } catch (err: unknown) {
+    console.error('[become-founder] error:', (err as Error)?.message);
+    res.status(500).json({ ok: false, code: 'BECOME_FOUNDER_FAILED', message: 'Could not set up your institute. Please retry.' });
+  }
+});
+
 app.post('/api/tests/:testId/start', testStartLimiter, async (req: Request, res: Response) => {
   try {
     const testId = sanitizeString(req.params.testId, 120);

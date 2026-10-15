@@ -10,7 +10,15 @@ export const AUTH_ROLES: { value: UserRole; label: string }[] = [
 
 export const AUTH_TEACHER_SUBJECTS: SubjectName[] = ['Physics', 'Chemistry', 'Mathematics', 'Biology'];
 export const AUTH_INSTITUTION_TYPES: Institution['type'][] = ['School', 'Coaching Institute', 'Tuition Center'];
-export const AUTH_DESIGNATIONS = ['Principal', 'Director', 'Coordinator', 'Administrator', 'Owner'];
+/**
+ * The designation an institute account may carry.
+ *
+ * 'Teacher' is here for the founder shape — the tuition owner who teaches
+ * their own batch. They pick "Teacher / Founder" as their institute ROLE and
+ * the designation follows, so the form never asks a teacher to call themselves
+ * a Principal.
+ */
+export const AUTH_DESIGNATIONS = ['Principal', 'Director', 'Coordinator', 'Administrator', 'Owner', 'Teacher'];
 
 /** Detect whether the user is typing an email address, a mobile number, or neither yet. */
 export function detectIdentifierKind(raw: string): AuthIdentifierKind {

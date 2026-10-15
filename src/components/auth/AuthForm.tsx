@@ -7,7 +7,11 @@ import { useApp } from '../../context/AppContext';
 import { PhoneOtpForm, SmsOwnerSetup } from './PhoneOtpForm';
 import { resolvePhoneProvider } from '../../services/phoneAuthService';
 import { isDevPanelEnabled } from '../../lib/devPanel';
-import { UserRole } from '../../types';
+import { UserRole, InstituteRole, SubjectName } from '../../types';
+import {
+  DEFAULT_INSTITUTE_ROLE,
+  INSTITUTE_ROLE_OPTIONS,
+} from '../../lib/independentTeacher';
 import { validatePassword, validateLinkedId } from '../../lib/validate';
 import {
   requestPasswordReset,
@@ -131,6 +135,12 @@ export const AuthForm: React.FC<{
   // explicit "Skip for now" so nobody drifts past verification unlinked.
   const [childIdSkipped, setChildIdSkipped] = useState(false);
   const [instName, setInstName] = useState('');
+  /**
+   * Institute-side role: 'admin' runs the campus, 'teacher' is a founder who
+   * teaches there AND runs it. Same question the main auth card asks — see
+   * `src/lib/independentTeacher.ts`.
+   */
+  const [instituteRole, setInstituteRole] = useState<InstituteRole>(DEFAULT_INSTITUTE_ROLE);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
@@ -337,6 +347,14 @@ export const AuthForm: React.FC<{
           accountType: entryType,
           targetExam,
           institutionName: entryType === 'institution' ? instName.trim() : undefined,
+          // A founder is an institute account that also teaches — the flag is
+          // what adds the teaching desk on top of the campus console.
+          institutionRole:
+            entryType === 'institution' ? instituteRole : undefined,
+          subject:
+            entryType === 'institution' && instituteRole === 'teacher'
+              ? (teacherSubject as SubjectName)
+              : undefined,
         });
 
         if (!result.ok) {
@@ -1322,14 +1340,61 @@ export const AuthForm: React.FC<{
                 </div>
               </div>
             ) : (
-              <input aria-label="Institution Name (e.g. Delhi Public School)"
-                type="text"
-                placeholder="Institution Name (e.g. Delhi Public School)"
-                value={instName}
-                onChange={(e) => setInstName(e.target.value)}
-                className={inputCls}
-                required
-              />
+              <div className="space-y-2">
+                {/* The institute path needs the person's name too — the name
+                    field used to render for the independent path only, so an
+                    institute sign-up here could never get past "Please enter
+                    your full name." */}
+                <input aria-label="Full Name"
+                  type="text"
+                  maxLength={80}
+                  placeholder="Full Name"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  className={inputCls}
+                  autoComplete="name"
+                  required
+                />
+                <input aria-label="Institution Name (e.g. Delhi Public School)"
+                  type="text"
+                  placeholder="Institution Name (e.g. Delhi Public School)"
+                  value={instName}
+                  onChange={(e) => setInstName(e.target.value)}
+                  className={inputCls}
+                  required
+                />
+                {/* Which role is this account for inside the institute? A
+                    tuition owner who teaches their own batch picks
+                    "Teacher / Founder" and gets both portals. */}
+                <div>
+                  <label className="block text-slate-400 mb-1 text-xs">
+                    Your role in this institute
+                  </label>
+                  <div className="grid grid-cols-2 gap-2">
+                    {INSTITUTE_ROLE_OPTIONS.map((opt) => (
+                      <Chip
+                        key={opt.value}
+                        selected={instituteRole === opt.value}
+                        className="flex-col items-start gap-1 whitespace-normal text-left"
+                        onClick={() => setInstituteRole(opt.value)}
+                      >
+                        <span className="font-bold">{opt.label}</span>
+                        <span className="text-[12px] font-normal leading-snug opacity-90">
+                          {opt.hint}
+                        </span>
+                      </Chip>
+                    ))}
+                  </div>
+                </div>
+                {instituteRole === 'teacher' && (
+                  <select aria-label="Teaching subject" value={teacherSubject} onChange={(e) => setTeacherSubject(e.target.value)} className={inputCls}>
+                    <option value="Physics">Physics</option>
+                    <option value="Chemistry">Chemistry</option>
+                    <option value="Mathematics">Mathematics</option>
+                    <option value="Biology">Biology</option>
+                  </select>
+                )}
+              </div>
             )}
 
             {entryType === 'independent' && (

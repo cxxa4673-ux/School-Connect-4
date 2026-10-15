@@ -206,6 +206,10 @@ export const WRITABLE_COLUMNS: Record<CollectionKey, string[]> = {
     'bio', 'qualifications', 'rating', 'totalRatings',
     'bloodGroup', 'phone', 'city', 'createdAt', 'enrolledBatches',
     'subject', 'subjects', 'experience', 'department', 'designation',
+    // Institute-side role: 'admin' | 'teacher'. A 'teacher' institute account
+    // is a founder — it runs the campus AND teaches there (see
+    // `src/lib/independentTeacher.ts`). Absent on legacy rows = plain admin.
+    'institutionRole',
     'availability', 'attemptYear', 'attemptStatus', 'relationship', 'notificationPrefs',
     'purchasedItems',
     // Deliberately NOT here — every affiliation column is owned by a

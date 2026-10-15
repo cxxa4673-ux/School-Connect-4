@@ -91,7 +91,10 @@ import {
   GraduationCap,
 } from 'lucide-react';
 import { avatarSrc } from '../../lib/avatar';
+import { isTeacherFounder } from '../../lib/independentTeacher';
 import { QuestionBankManager } from '../admin/QuestionBankManager';
+import { PortalSwitcher } from './PortalSwitcher';
+import { BecomeFounderCard } from './BecomeFounderCard';
 import { RichText } from '../../utils/mathRenderer';
 // Shared button vocabulary: five colour variants, one geometry (issue 3).
 import { Button } from '../ui/Button';
@@ -156,6 +159,15 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
   const isLinkedToInstitution =
     Boolean(currentUser.institutionId) &&
     institution.id === currentUser.institutionId;
+
+  /**
+   * A FOUNDER: this account owns the institute (role stays
+   * 'institution_admin' — that is what the data layer trusts for owning the
+   * institution row) AND teaches there. Their teaching desk shows the campus
+   * batches, and the portal switcher lets them hop back to the campus
+   * console. A plain faculty member sees neither.
+   */
+  const isFounder = isTeacherFounder(currentUser);
 
   /** Tests this teacher authored — the ones they are allowed to withdraw. */
   const myTests = tests.filter(
@@ -1076,7 +1088,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
             <div className="min-w-0 space-y-1">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="text-xs font-bold px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 border border-purple-400/30">
-                  Faculty Desk
+                  {isFounder ? 'Teaching Desk' : 'Faculty Desk'}
                 </span>
                 <span className="text-xs text-slate-400 font-mono break-all">
                   ID: {currentUser.schoolConnectId}
@@ -1085,14 +1097,16 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
               {/* The H1 names the SCREEN. The teacher's name belongs in the
                   line below it — same rule the student dashboard follows. */}
               <h1 className="text-xl sm:text-2xl font-black tracking-tight text-white">
-                Faculty Dashboard
+                {isFounder ? 'Teaching Desk' : 'Faculty Dashboard'}
               </h1>
               <p className="text-xs sm:text-sm text-slate-300 break-words">
                 Welcome back, {currentUser.name}!{' '}
                 {currentUser.qualifications ? `${currentUser.qualifications} • ` : ''}
-                {isLinkedToInstitution
-                  ? `Faculty at ${institution.name}`
-                  : 'Independent faculty — not attached to an institution'}
+                {isFounder
+                  ? `Founder at ${institution.name} — you teach here and run the campus`
+                  : isLinkedToInstitution
+                    ? `Faculty at ${institution.name}`
+                    : 'Independent faculty — not attached to an institution'}
               </p>
             </div>
           </div>
@@ -1127,6 +1141,14 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
             </Button>
           </div>
         </div>
+
+        {/* A founder has a second portal (their campus console). The switch
+            renders nothing for a plain faculty member. */}
+        {isFounder && (
+          <div className="flex flex-wrap items-center gap-2">
+            <PortalSwitcher active="teaching" />
+          </div>
+        )}
 
         {/* ------------------------------------------------------------------
             Tab bar.
@@ -1480,6 +1502,12 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                 </span>
               </Button>
             ) : null}
+
+            {/* The Independent Teacher's next step: a teacher with no institute
+                cannot enrol a single student. This card promotes THIS account
+                into the institute they run (campus console + teaching desk).
+                It renders nothing for a founder or for attached faculty. */}
+            <BecomeFounderCard />
 
             {/* 4 Faculty Metric Cards — ek nazar me poora kaam.
                 Geometry/palette is copied verbatim from StudentDashboard's

@@ -44,6 +44,7 @@ When a report and the code disagree, the code wins.
 | [FIX_QUESTIONS_SAFE_DELETED_AT.md](FIX_QUESTIONS_SAFE_DELETED_AT.md) | `questions_safe.deleted_at does not exist` sync error |
 | [FIX_PROFILES_PERMISSION_DENIED.md](FIX_PROFILES_PERMISSION_DENIED.md) | `permission denied for table profiles` (RLS/grants) |
 | [STAFF_SCOPING_FIX.md](STAFF_SCOPING_FIX.md) | Staff scoped to their own institution |
+| [INDEPENDENT_TEACHER.md](INDEPENDENT_TEACHER.md) | The teacher who teaches at their own institute and runs it: the `institutionRole` flag, the two sign-up paths, the Campus ⇄ Teaching switcher, `POST /api/institution/become-founder`, and the deploy order |
 | [CHAT_SCHEMA_CHECK_HOWTO.md](CHAT_SCHEMA_CHECK_HOWTO.md) | Step-by-step chat schema + Realtime check (`npm run check:chat`) |
 | [CHAT_FIX_2026-09-10.md](CHAT_FIX_2026-09-10.md) / [CHAT_DELIVERY_2026-09-11.md](CHAT_DELIVERY_2026-09-11.md) | Why chat silently failed, and the delivery fixes |
 

@@ -2,6 +2,27 @@ export type UserRole = 'student' | 'parent' | 'teacher' | 'institution_admin';
 
 export type AccountType = 'independent' | 'institution';
 
+/**
+ * The INSTITUTE-side role of an institute account.
+ *
+ * A fifth user role ("teacher who also runs the place") was deliberately NOT
+ * added: the role string is load-bearing in ~130 places (RLS policies, server
+ * routes, the view allowlist, the sidebar, the platform-admin directory), and a
+ * new one would have to be re-implemented in every one of them. Instead the
+ * role stays `institution_admin` — which is what the DATA layer already trusts
+ * for "this account owns an institute" — and this flag says what the person
+ * does INSIDE it:
+ *
+ *   'admin'   → runs the campus (batches, roster, staff, public listing) but
+ *               does not teach.
+ *   'teacher' → FOUNDER: teaches here AND runs it. Gets the campus console
+ *               AND the teaching desk (question papers, tests, doubts).
+ *
+ * Absent on legacy rows means a plain admin, so every existing account keeps
+ * exactly the behaviour it had.
+ */
+export type InstituteRole = 'admin' | 'teacher';
+
 export type ExamType =
   | 'Boards'
   | 'JEE Main'
@@ -100,6 +121,11 @@ export interface UserProfile {
   email: string;
   role: UserRole;
   accountType: AccountType;
+  /**
+   * Institute-side role of an institute account. `'teacher'` = founder (teaches
+   * AND manages). See `InstituteRole`. Absent = a plain admin.
+   */
+  institutionRole?: InstituteRole;
   schoolConnectId: string; // e.g. "SC-STU-4821"
   avatar: string;
   targetExam?: ExamType;

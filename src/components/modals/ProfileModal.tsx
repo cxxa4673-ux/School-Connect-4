@@ -29,11 +29,13 @@ import { INITIAL_PROFILES, INITIAL_INSTITUTION } from '../../data/mockData';
 import type {
   ExamType,
   Institution,
+  InstituteRole,
   ParentRelationship,
   SubjectName,
   UserProfile,
   UserRole,
 } from '../../types';
+import { INSTITUTE_ROLE_OPTIONS } from '../../lib/independentTeacher';
 import {
   User,
   Copy,
@@ -1916,6 +1918,35 @@ export const ProfileModal: React.FC = () => {
 
               {isAdmin && (
                 <div className="space-y-3">
+                  {/* What this account does INSIDE the institute. A founder
+                      teaches there AND runs it; a plain admin only runs it.
+                      Switching this is the difference between "I only manage"
+                      and "I also teach" — both are the same account. */}
+                  <div>
+                    <label htmlFor="profile-field-inst-role" className={labelCls}>
+                      Your Role In This Institute
+                    </label>
+                    <select
+                      id="profile-field-inst-role"
+                      className={inputCls}
+                      value={draft.institutionRole || 'admin'}
+                      onChange={(e) =>
+                        set('institutionRole', e.target.value as InstituteRole)
+                      }
+                    >
+                      {INSTITUTE_ROLE_OPTIONS.map((opt) => (
+                        <option key={opt.value} value={opt.value}>
+                          {opt.label}
+                        </option>
+                      ))}
+                    </select>
+                    <p className="mt-1 text-xs text-slate-500">
+                      {draft.institutionRole === 'teacher'
+                        ? 'Campus console + teaching desk — you prepare the papers and run the campus.'
+                        : 'Campus console only — batches, roster, staff and the public listing.'}
+                    </p>
+                  </div>
+
                   <div>
                     <label htmlFor="profile-field-14" className={labelCls}>
                       Your Designation

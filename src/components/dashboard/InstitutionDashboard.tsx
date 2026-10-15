@@ -17,6 +17,7 @@ import { ExamClassManager } from '../admin/ExamClassManager';
 import { SyllabusStudio } from '../admin/SyllabusStudio';
 import { BulkContentUpload } from '../admin/BulkContentUpload';
 import { QuestionBankManager } from '../admin/QuestionBankManager';
+import { PortalSwitcher } from './PortalSwitcher';
 import { fetchCollection } from '../../services/dataService';
 import {
   PageLoadFade,
@@ -861,6 +862,12 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
                   <Users className="h-4 w-4" aria-hidden="true" />
                   Manage students
                 </Button>
+              </div>
+              {/* A founder (an admin who also teaches) has a SECOND portal —
+                  their teaching desk, where the papers and doubts live. The
+                  switch renders nothing for a plain admin. */}
+              <div className="mt-4">
+                <PortalSwitcher active="campus" />
               </div>
             </div>
           </div>

@@ -8,6 +8,7 @@ import { avatarSrc } from '../../lib/avatar';
 import { isDemoUser } from '../../lib/userScope';
 import { getStorageMode, canSwitchRoles } from '../../lib/config';
 import { primarySubject } from '../../lib/teacherSubject';
+import { isTeacherFounder } from '../../lib/independentTeacher';
 import { Button } from '../ui/Button';
 import { LEGAL_PAGE_ORDER, LEGAL_VIEW_FOR_DOC, type LegalDocId } from '../../data/legalContent';
 
@@ -280,6 +281,23 @@ export const Sidebar: React.FC = () => {
     { id: 'forum', label: 'Discussion Forum', icon: MessagesSquare },
     { id: 'ai-tools', label: 'AI Tools', icon: Sparkles },
     { id: 'institutes', label: 'Explore Institutes', icon: Compass },
+  ];
+
+  /**
+   * The founder's second group: the teaching desk.
+   *
+   * Only the entries the campus list does NOT already carry — the library,
+   * the store and the seller's panel are in `institutionMenuItems` as well,
+   * and listing them twice would put the same destination in two groups. The
+   * teaching desk itself (questions, tests, doubts) is the one destination
+   * an institute account could not open before, which is exactly what the
+   * founder flag adds.
+   */
+  const founderTeachingItems: NavItem[] = [
+    { id: 'teacher-portal', label: 'Teaching Desk', icon: LayoutDashboard, badge: teacherDoubtBadge, badgeColor: 'bg-rose-500/20 text-rose-300 border-rose-500/30' },
+    { id: 'doubt-chat', label: 'Chat', icon: HelpCircle, badge: chatUnreadBadge, badgeColor: 'bg-rose-500/20 text-rose-300 border-rose-500/30' },
+    { id: 'test-series', label: 'Classroom Tests', icon: ListChecks },
+    { id: 'syllabus', label: 'Student Syllabus Mastery Matrix', icon: MapPin, badge: primarySubject(currentUser), badgeColor: 'bg-purple-500/20 text-purple-300 border-purple-500/30' },
   ];
 
   // Institution Admin Navigation Items
@@ -605,15 +623,32 @@ export const Sidebar: React.FC = () => {
 
         {/* 4. INSTITUTION ADMIN ONLY NAVIGATION */}
         {currentUser.role === 'institution_admin' && (
-          <div className={NAV_GROUP}>
-            {renderSectionHeading(
-              'sidebar-campus-heading',
-              'Institutional Command',
-              'text-amber-400',
-              <Building2 className="w-3.5 h-3.5 text-amber-400" aria-hidden="true" />,
+          <>
+            <div className={NAV_GROUP}>
+              {renderSectionHeading(
+                'sidebar-campus-heading',
+                'Institutional Command',
+                'text-amber-400',
+                <Building2 className="w-3.5 h-3.5 text-amber-400" aria-hidden="true" />,
+              )}
+              {renderNavList(institutionMenuItems, 'sidebar-campus-heading')}
+            </div>
+
+            {/* A FOUNDER (an admin who also teaches) gets a second group for
+                the teaching desk. The entries here are the ones the campus
+                role does not already carry, so nothing is listed twice. */}
+            {isTeacherFounder(currentUser) && (
+              <div className={NAV_GROUP}>
+                {renderSectionHeading(
+                  'sidebar-founder-heading',
+                  'Teaching Desk',
+                  'text-purple-400',
+                  <GraduationCap className="w-3.5 h-3.5 text-purple-400" aria-hidden="true" />,
+                )}
+                {renderNavList(founderTeachingItems, 'sidebar-founder-heading')}
+              </div>
             )}
-            {renderNavList(institutionMenuItems, 'sidebar-campus-heading')}
-          </div>
+          </>
         )}
 
       </div>
@@ -647,12 +682,17 @@ export const Sidebar: React.FC = () => {
         {currentUser.role === 'institution_admin' && (
           <div className="p-2.5 rounded-lg bg-amber-950/40 border border-amber-500/20 text-xs">
             <div className="flex items-center gap-1.5 text-amber-300 font-semibold mb-1">
-              <Building2 className="w-3.5 h-3.5 text-amber-400" />
-              <span>Institute Hub</span>
+              {isTeacherFounder(currentUser) ? (
+                <GraduationCap className="w-3.5 h-3.5 text-purple-400" />
+              ) : (
+                <Building2 className="w-3.5 h-3.5 text-amber-400" />
+              )}
+              <span>{isTeacherFounder(currentUser) ? 'Founder Hub' : 'Institute Hub'}</span>
             </div>
             <p className="text-xs text-slate-400 leading-snug">
               {/* Real institution name + live roster count — no hardcoded academy/figures. */}
-              Managing <strong className="text-slate-200">{currentUser.institutionName || institution?.name || 'your institution'}</strong>
+              {isTeacherFounder(currentUser) ? 'Teaching and running ' : 'Managing '}
+              <strong className="text-slate-200">{currentUser.institutionName || institution?.name || 'your institution'}</strong>
               {institution?.totalStudents > 0 && <> • {institution.totalStudents.toLocaleString('en-IN')} enrolled aspirants</>}.
             </p>
           </div>

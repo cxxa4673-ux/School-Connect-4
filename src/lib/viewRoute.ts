@@ -1,5 +1,6 @@
 import type { AppView } from '../context/AppContext';
-import type { UserRole } from '../types';
+import type { UserProfile, UserRole } from '../types';
+import { isTeacherFounder } from './independentTeacher';
 
 /**
  * Address-bar <-> view synchronisation.
@@ -159,6 +160,50 @@ export const VIEW_ROLES: Record<UserRole, AppView[]> = {
 /** True when `role` may open `view`. Unknown roles see nothing but legal. */
 export function isViewAllowedForRole(view: AppView, role: UserRole): boolean {
   return (VIEW_ROLES[role] || LEGAL_VIEWS).includes(view);
+}
+
+/**
+ * The teaching screens a founder may open ON TOP of the campus console.
+ *
+ * A plain institution admin does NOT get these — the teacher portal authors
+ * papers under the teacher's own name, and that has to stay a deliberate
+ * choice, not a side effect of running a campus. The founder flag is what
+ * makes it deliberate (see `independentTeacher.ts`).
+ */
+export const TEACHER_OWNER_VIEWS: AppView[] = [
+  'teacher-portal', 'teacher-batches', 'teacher-create-question',
+  'teacher-create-test', 'teacher-doubts', 'teacher-marketplace',
+  // The two teacher screens the campus role does not carry: the student
+  // syllabus matrix a faculty member tracks, and the classroom-test list a
+  // founder schedules papers into.
+  'syllabus', 'test-series',
+];
+
+/**
+ * The USER-aware twin of `isViewAllowedForRole`.
+ *
+ * The role map alone cannot express "this admin also teaches": the role
+ * string is the same for a principal and a founder, and adding a fifth role
+ * would have meant re-implementing RLS, the service routes and every nav map
+ * for one extra capability. So the map stays role-based and ONE capability
+ * (the founder flag) adds the teaching screens on top — for that account only.
+ */
+export function isViewAllowedForUser(
+  user: Pick<UserProfile, 'role' | 'institutionRole'> | null | undefined,
+  view: AppView
+): boolean {
+  if (!user?.role) return false;
+  if (isViewAllowedForRole(view, user.role)) return true;
+  return isTeacherFounder(user) && TEACHER_OWNER_VIEWS.includes(view);
+}
+
+/** The router-side spelling of the user-aware rule. */
+export function canUserAccessView(
+  user: Pick<UserProfile, 'role' | 'institutionRole'> | null | undefined,
+  view: AppView | null | undefined
+): boolean {
+  if (!user || !view) return false;
+  return isViewAllowedForUser(user, view);
 }
 
 /**

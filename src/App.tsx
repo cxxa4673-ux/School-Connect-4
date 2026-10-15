@@ -40,7 +40,7 @@ import { PublicSeoLanding } from './components/seo/PublicSeoLanding';
 import { landingForView } from './data/seoLandingContent';
 import { LEGAL_DOC_FOR_VIEW } from './data/legalContent';
 import { NO_ASSISTANT_VIEWS } from './lib/assistantVisibility';
-import { canAccessView } from './lib/viewRoute';
+import { canUserAccessView } from './lib/viewRoute';
 import { preferencesManager } from './lib/preferences';
 
 // Heavy / infrequently-visited views are lazy-loaded to keep the initial bundle lean.
@@ -178,7 +178,11 @@ const useActiveViewElement = (): React.ReactNode => {
   // tick — this render half only has to make sure nothing foreign ever paints (a
   // 404 rather than a bespoke "denied" screen, so the app never confirms which
   // staff screens exist to someone guessing at the address bar).
-  if (!canAccessView(currentUser?.role, currentView)) return <NotFoundView />;
+  //
+  // The USER-aware predicate (not the role-only one) is what allows a founder
+  // — an admin who also teaches — to open the teaching desk as well; see
+  // `isViewAllowedForUser` in `src/lib/viewRoute.ts`.
+  if (!canUserAccessView(currentUser, currentView)) return <NotFoundView />;
 
   // Role-home aliases: parent / teacher / institution land in their own portal.
   switch (currentView) {

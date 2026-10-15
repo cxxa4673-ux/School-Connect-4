@@ -21,6 +21,7 @@ export interface InstitutionEnrollResult {
 }
 
 import { authorizedFetch, authFailureMessage, explainAuthFailure } from './serverAuth';
+import type { AccountType, InstituteRole, Institution, UserRole } from '../types';
 
 async function postJson(
   path: string,
@@ -108,4 +109,83 @@ export function enrollStudentOnServer(
   profile?: Record<string, unknown> | null
 ): Promise<InstitutionEnrollResult> {
   return postJson('/api/institution/enroll', { studentCode, institutionId, batchId }, profile);
+}
+
+/* -------------------------------------------------------------------------- *
+ * "Become a founder" — the Independent Teacher upgrade.
+ *
+ * A teacher who runs their own tuition or coaching centre needs the campus
+ * console (batches, roster, staff, listing) AND the teaching desk (papers,
+ * tests, doubts) from ONE account. Turning the existing teacher account into
+ * that institute is the honest way to do it — the account keeps its identity,
+ * its School-Connect code history and its students' links.
+ *
+ * `profiles.role` is immutable to browser clients (a student must not be able
+ * to promote themselves), so the promotion runs on the server's service role:
+ * see POST /api/institution/become-founder in server.ts.
+ * -------------------------------------------------------------------------- */
+export interface BecomeFounderPayload {
+  name: string;
+  type: Institution['type'];
+  city?: string;
+  establishedYear?: number;
+}
+
+export interface BecomeFounderResult {
+  ok: boolean;
+  message: string;
+  code?: string;
+  /** The promoted profile fields, when the server performed the upgrade. */
+  profile?: {
+    role: UserRole;
+    accountType: AccountType;
+    institutionRole: InstituteRole;
+    institutionId: string;
+    institutionName: string;
+    schoolConnectId: string;
+    city?: string;
+    type?: Institution['type'];
+  };
+}
+
+export async function becomeInstituteFounder(
+  payload: BecomeFounderPayload,
+  profile?: Record<string, unknown> | null
+): Promise<BecomeFounderResult> {
+  const res = await authorizedFetch(
+    '/api/institution/become-founder',
+    {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    },
+    { profile }
+  );
+  if (!res.ok) {
+    // The server answered with a status the body does not explain (a proxy
+    // error, a cold start). Say something the person can act on instead of
+    // leaking the status code.
+    return {
+      ok: false,
+      message: authFailureMessage(res) || 'Could not reach the server. Please retry.',
+    };
+  }
+  let data: BecomeFounderResult & { ok?: boolean } = { ok: false, message: 'Could not set up your institute.' };
+  try {
+    data = await res.json();
+  } catch {
+    return { ok: false, message: 'The server sent an unreadable reply. Please retry.' };
+  }
+  if (data.ok === true) {
+    return {
+      ok: true,
+      message: data.message || 'Your institute is ready.',
+      profile: data.profile,
+    };
+  }
+  return {
+    ok: false,
+    code: data.code,
+    message: data.message || 'Could not set up your institute. Please retry.',
+  };
 }

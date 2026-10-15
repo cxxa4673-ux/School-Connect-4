@@ -29,6 +29,7 @@ import { navbarSlideDuration } from '../ui/animations';
 import { Button } from '../ui/Button';
 import { useTheme } from '../../context/ThemeContext';
 import { canSelectExam } from '../../lib/trackRules';
+import { isTeacherFounder } from '../../lib/independentTeacher';
 
 /** Short, contextual labels for the compact signed-in mobile header. */
 const MOBILE_VIEW_TITLES: Partial<Record<AppView, string>> = {
@@ -322,7 +323,9 @@ export const Navbar: React.FC = () => {
                   }`}
                 >
                   {currentUser.role === 'institution_admin'
-                    ? 'Campus Admin'
+                    ? isTeacherFounder(currentUser)
+                      ? 'Teacher / Founder'
+                      : 'Campus Admin'
                     : currentUser.role}
                 </span>
               </div>
@@ -332,7 +335,9 @@ export const Navbar: React.FC = () => {
                   : currentUser.role === 'teacher'
                     ? 'Faculty & Class Batches Portal'
                     : currentUser.role === 'institution_admin'
-                      ? 'Campus CBT & Roster Management'
+                      ? isTeacherFounder(currentUser)
+                        ? 'Campus & Teaching Desk'
+                        : 'Campus CBT & Roster Management'
                       : 'CBT Mock & AI Prep Workspace'}
               </span>
             </div>

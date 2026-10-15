@@ -1,4 +1,5 @@
 import { ExamType, UserProfile } from '../types';
+import { isTeacherFounder } from './independentTeacher';
 
 /**
  * Track-visibility rules (P1):
@@ -48,12 +49,15 @@ export const seesPYQ = (
       : Boolean(u.targetExam || u.standardClass || u.role === 'student');
 
 export const seesClassroomTests = (
-  u: Pick<UserProfile, 'role' | 'institutionId'>,
+  u: Pick<UserProfile, 'role' | 'institutionId' | 'institutionRole'>,
 ) =>
   u.role === 'teacher'
     ? true
     : u.role === 'institution_admin'
-      ? false
+      // A founder (an admin who also teaches) publishes classroom tests for
+      // their own batch, so the Classroom Tests list has to be reachable —
+      // otherwise the paper they just scheduled is invisible to them.
+      ? isTeacherFounder(u)
       : !!u.institutionId;
 
 /** Profile-level gate for the two track views; every other view passes. */

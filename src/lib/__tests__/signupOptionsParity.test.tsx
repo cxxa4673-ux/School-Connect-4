@@ -63,11 +63,40 @@ describe('sign-up card offers the onboarding choices', () => {
     render(<AuthCard />);
     fireEvent.click(screen.getByRole('button', { name: /Institution/ }));
     expect(optionsOf('Institution type')).toEqual(['School', 'Coaching Institute', 'Tuition Center']);
-    expect(optionsOf('Your designation')).toEqual(['Principal', 'Director', 'Coordinator', 'Administrator', 'Owner']);
+    // 'Teacher' is a designation now: the tuition owner who teaches their own
+    // batch must be able to say so instead of calling themselves a Principal.
+    expect(optionsOf('Your designation')).toEqual([
+      'Principal',
+      'Director',
+      'Coordinator',
+      'Administrator',
+      'Owner',
+      'Teacher',
+    ]);
     expect(screen.getByLabelText('City')).toBeTruthy();
     expect(screen.getByLabelText('Established year')).toBeTruthy();
     expect(screen.queryByLabelText('Class')).toBeNull();
     expect(screen.queryByLabelText('Target exam')).toBeNull();
+  });
+
+  it('institution: asks which role the account has inside the institute', () => {
+    render(<AuthCard />);
+    fireEvent.click(screen.getByRole('button', { name: /Institution/ }));
+    // The founder shape: a teacher who runs the place. Both options are
+    // offered as radios, and the teaching fields only appear for the founder.
+    const radios = screen.getAllByRole('radio');
+    const labels = radios.map((r) => r.textContent || '');
+    expect(labels.some((l) => l.includes('Principal / Admin'))).toBe(true);
+    expect(labels.some((l) => l.includes('Teacher / Founder'))).toBe(true);
+    // A plain admin does not teach, so no subject field leaks in.
+    expect(screen.queryByLabelText('Teaching subject')).toBeNull();
+    fireEvent.click(screen.getByRole('radio', { name: /Teacher \/ Founder/ }));
+    expect(optionsOf('Teaching subject')).toEqual(['Physics', 'Chemistry', 'Mathematics', 'Biology']);
+    expect(screen.getByLabelText('Qualifications')).toBeTruthy();
+    expect(screen.getByLabelText('Experience')).toBeTruthy();
+    // Choosing the founder also fills the designation in — the form must not
+    // ask a teacher to call themselves a Principal.
+    expect((screen.getByLabelText('Your designation') as HTMLSelectElement).value).toBe('Teacher');
   });
 
   it('falls back to the full lists when the context lists are empty', () => {

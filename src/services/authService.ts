@@ -34,7 +34,7 @@
 
 import { logger } from '../lib/logger';
 import type { Session, User } from '@supabase/supabase-js';
-import { UserProfile, UserRole, ExamType, ChildLinkRequest, SubjectName, Institution } from '../types';
+import { UserProfile, UserRole, ExamType, ChildLinkRequest, SubjectName, Institution, InstituteRole } from '../types';
 import {
   getStorageMode,
   isFirebaseConfigured,
@@ -265,6 +265,11 @@ export interface SignupPayload {
   experience?: string;
   /** Institution admin: their designation + the institution's basics. */
   designation?: string;
+  /**
+   * Institute-side role: 'admin' runs the campus, 'teacher' is a founder who
+   * teaches there AND runs it. Only meaningful for an institute account.
+   */
+  institutionRole?: InstituteRole;
   city?: string;
   institutionType?: Institution['type'];
   establishedYear?: number;
@@ -282,6 +287,7 @@ function signupMetadata(p: SignupPayload): Record<string, unknown> {
     experience: p.experience,
     designation: p.designation,
     city: p.city,
+    institutionRole: p.institutionRole,
   };
   for (const [k, v] of Object.entries(extras)) {
     if (typeof v === 'string' && v.trim()) out[k] = v.trim();
@@ -299,6 +305,7 @@ function metadataProfileExtras(userMetadata?: Record<string, unknown> | null): P
     return undefined;
   };
   const subject = str('subject');
+  const instituteRole = str('institutionRole', 'institution_role');
   return {
     standardClass: str('standardClass', 'standard_class'),
     institutionName: str('institutionName', 'institution_name'),
@@ -307,6 +314,12 @@ function metadataProfileExtras(userMetadata?: Record<string, unknown> | null): P
     experience: str('experience'),
     designation: str('designation'),
     city: str('city'),
+    // Only the two known values are honoured — a hand-edited metadata blob
+    // must not be able to invent a third institute role.
+    institutionRole:
+      instituteRole === 'teacher' || instituteRole === 'admin'
+        ? (instituteRole as InstituteRole)
+        : undefined,
   };
 }
 
@@ -648,19 +661,25 @@ export function defaultAvatarFor(seed: string): string {
 function buildProfile(p: SignupPayload, id?: string): UserProfile {
   const schoolConnectId = makeSchoolConnectId(roleCode(p.role));
   const suffix = schoolConnectId.slice(-8);
+  // A founder is an institute account that also TEACHES — so the teaching
+  // fields (subject / qualifications / experience) belong on the profile even
+  // though the role string stays 'institution_admin'.
+  const isFounder = p.role === 'institution_admin' && p.institutionRole === 'teacher';
+  const teaches = p.role === 'teacher' || isFounder;
   return {
     id: id || `user_${Date.now()}`,
     name: p.name.trim(),
     email: p.email.trim().toLowerCase(),
     role: p.role,
     accountType: p.accountType,
+    institutionRole: p.role === 'institution_admin' ? p.institutionRole : undefined,
     schoolConnectId,
     avatar: defaultAvatarFor(p.email),
     targetExam: (p.targetExam || 'JEE Main') as ExamType,
     standardClass: p.role === 'student' ? p.standardClass || undefined : undefined,
-    subject: p.role === 'teacher' ? p.subject : undefined,
-    qualifications: p.role === 'teacher' ? p.qualifications?.trim() || undefined : undefined,
-    experience: p.role === 'teacher' ? p.experience?.trim() || undefined : undefined,
+    subject: teaches ? p.subject : undefined,
+    qualifications: teaches ? p.qualifications?.trim() || undefined : undefined,
+    experience: teaches ? p.experience?.trim() || undefined : undefined,
     designation: p.role === 'institution_admin' ? p.designation?.trim() || undefined : undefined,
     city: p.city?.trim() || undefined,
     institutionName: p.institutionName,
@@ -677,6 +696,12 @@ function mapProfileRow(p: Record<string, unknown>): UserProfile {
     email: String(p.email ?? ''),
     role: (p.role as UserRole) || 'student',
     accountType: (p.account_type as 'independent' | 'institution') || 'independent',
+    // The founder flag. A row that predates the column (or carries anything
+    // else) is a plain admin — the flag is opt-in, never inferred.
+    institutionRole:
+      p.institution_role === 'teacher' || p.institution_role === 'admin'
+        ? (p.institution_role as InstituteRole)
+        : undefined,
     schoolConnectId: String(p.school_connect_id ?? ''),
     avatar: String(p.avatar ?? ''),
     targetExam: (p.target_exam as ExamType) || undefined,

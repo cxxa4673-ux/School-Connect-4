@@ -27,6 +27,7 @@ import {
   EnrolledStudent,
   EnrolledTeacher,
   ParentRelationship,
+  InstituteRole,
 } from '../types';
 import {
   INITIAL_PROFILES,
@@ -55,12 +56,12 @@ import { mutatePlatformCatalog, mutatePlatformSyllabus } from '../services/platf
 import { readLinkedChildLocalSnapshot } from '../lib/linkedChildMirror';
 import { notificationService, setNotificationScope } from '../services/notificationService';
 import { adoptServerSessionFor } from '../services/authService';
-import { moveStudentOnServer, unenrollStudentOnServer } from '../services/institutionService';
+import { moveStudentOnServer, unenrollStudentOnServer, becomeInstituteFounder as becomeInstituteFounderOnServer } from '../services/institutionService';
 import { institutionLinkPost, requestInstitutionJoinOnServer, respondInstitutionJoinOnServer, inviteStudentOnServer, respondInstitutionInviteOnServer } from '../services/institutionLinkService';
 import { DEFAULT_EXAM_CATALOG, DEFAULT_CLASS_CATALOG, MAX_EXAM_NAME_LENGTH, catalogEntryId, mergeCatalogWithDefaults, normalizeExamName } from '../lib/examCatalog';
 import {
-  canAccessView,
   isViewAllowedForRole,
+  isViewAllowedForUser,
   ROLE_HOME,
   VIEW_ROLES,
   syncViewToUrl,
@@ -316,6 +317,8 @@ interface AppContextType {
     qualifications?: string;
     experience?: string;
     designation?: string;
+    /** Institute-side role: 'teacher' = a founder who teaches AND runs it. */
+    institutionRole?: InstituteRole;
     /** Parent onboarding: how they are related to the child (M7). */
     relationship?: ParentRelationship;
     institution?: {
@@ -344,6 +347,17 @@ interface AppContextType {
   // Institutions & Relationships
   institution: Institution;
   updateInstitution: (updates: Partial<Institution>) => void;
+  /**
+   * The Independent Teacher upgrade: turn this teacher account into the
+   * institute they run (campus console + teaching desk). See
+   * `src/lib/independentTeacher.ts`.
+   */
+  becomeInstituteFounder: (payload: {
+    name: string;
+    type: Institution['type'];
+    city?: string;
+    establishedYear?: number;
+  }) => Promise<{ ok: boolean; message: string }>;
   sendChildLinkRequest: (schoolConnectId: string) => Promise<{ ok: boolean; message: string }>;
   acceptChildLinkRequest: (requestId: string) => Promise<{ ok: boolean; message: string }>;
   rejectChildLinkRequest: (requestId: string) => Promise<{ ok: boolean; message: string }>;
@@ -1007,7 +1021,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const setCurrentView = React.useCallback(
     (view: AppView) => {
       const role = currentUser.role;
-      if (isViewAllowedForRole(view, role) && trackViewAllowed(view, currentUser)) {
+      // The USER-aware rule: a founder (an admin who also teaches) may open the
+      // teaching desk on top of the campus console. A plain admin still cannot
+      // — the role map is unchanged, the founder flag only adds the teaching
+      // screens for that one account. See `isViewAllowedForUser`.
+      if (isViewAllowedForUser(currentUser, view) && trackViewAllowed(view, currentUser)) {
         setCurrentViewState(view);
         // A legitimate navigation is exactly when the refusal notice has done
         // its job. (Clearing it from the correction effect instead would wipe it
@@ -1026,7 +1044,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       setBlockedView(view);
       syncViewToUrl(home, { replace: true });
     },
-    [currentUser.role]
+    // The whole profile is a dependency on purpose: the founder flag lives on
+    // it, so a profile that gains (or loses) the flag must re-bind this guard
+    // — otherwise the teaching desk would stay closed (or open) until a reload.
+    [currentUser]
   );
   // QA-STU-11 (2026-09-14 student sweep): the exam a student is working towards
   // used to live in the device-wide `sc_currentExam`, so whoever signed in next
@@ -3648,7 +3669,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       // portal that the state guard refuses to render (that silent divergence was
       // QA-STU-17 — `return` here looked safe but left URL, history and the user's
       // understanding all out of sync).
-      if (!canAccessView(currentUser?.role, next)) {
+      if (!isViewAllowedForUser(currentUser, next)) {
         setCurrentView(next);
         return;
       }
@@ -3689,7 +3710,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   useEffect(() => {
     if (!isAuthenticated || needsOnboarding) return;
     if (
-      !isViewAllowedForRole(currentView, currentUser.role) ||
+      !isViewAllowedForUser(currentUser, currentView) ||
       !trackViewAllowed(currentView, currentUser)
     ) {
       // Boot / role-change path (a stale or hand-typed `?view=` the setter never
@@ -4047,6 +4068,97 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     });
   };
 
+  /**
+   * "Become a founder" — the Independent Teacher upgrade.
+   *
+   * A teacher who runs their own tuition or coaching centre needs the campus
+   * console (batches, roster, staff, public listing) AND the teaching desk
+   * (papers, tests, doubts) from ONE account. This turns the account they
+   * already have into the institute they run — no second login, no lost
+   * history.
+   *
+   * The role string becomes 'institution_admin' (that is what the data layer
+   * trusts for "owns an institution row") and `institutionRole` becomes
+   * 'teacher' — the FOUNDER flag that opens the teaching desk on top of the
+   * campus console. See `src/lib/independentTeacher.ts`.
+   *
+   * In Supabase mode the promotion runs on the server: `profiles.role` is
+   * immutable to browser clients (migration 016 — a student must not be able
+   * to promote themselves), so the browser cannot write this row itself.
+   */
+  const becomeInstituteFounder = async (payload: {
+    name: string;
+    type: Institution['type'];
+    city?: string;
+    establishedYear?: number;
+  }): Promise<{ ok: boolean; message: string }> => {
+    const name = payload.name.trim();
+    if (!name) return { ok: false, message: 'Please enter your institute name.' };
+    const city = payload.city?.trim() || undefined;
+
+    // The institution basics are parked under the account's email, exactly
+    // like the sign-up path does — the institution scaffold effect reads this
+    // key to pick the type and city of the new record.
+    const parkBasics = () => {
+      saveLocal(`pendingInstitution_${(currentUser.email || '').trim().toLowerCase()}`, {
+        type: payload.type,
+        city,
+        establishedYear: payload.establishedYear,
+      });
+    };
+
+    if (getStorageModeFromConfig() === 'supabase') {
+      const res = await becomeInstituteFounderOnServer(
+        { name, type: payload.type, city, establishedYear: payload.establishedYear },
+        currentUser as unknown as Record<string, unknown>
+      );
+      if (!res.ok) return { ok: false, message: res.message };
+      const promoted = res.profile;
+      if (promoted) {
+        updateUserProfile({
+          role: promoted.role,
+          accountType: promoted.accountType,
+          institutionRole: promoted.institutionRole,
+          institutionId: promoted.institutionId,
+          institutionName: promoted.institutionName,
+          schoolConnectId: promoted.schoolConnectId,
+          city: promoted.city || city,
+        });
+      }
+      parkBasics();
+      // The role changed in THIS tick, so the guarded setter would still see
+      // the old (teacher) role and bounce the navigation back to the Faculty
+      // Desk. The view is legitimate for the NEW role, so write it directly
+      // and keep the address bar honest.
+      setCurrentViewState('institution-portal');
+      syncViewToUrl('institution-portal', { replace: true });
+      setBlockedView(null);
+      return { ok: true, message: res.message };
+    }
+
+    // Local (demo) mode: there is no backend to protect, so the promotion is
+    // a plain profile edit on this device.
+    const instituteCode = makeSchoolConnectId('INS');
+    updateUserProfile({
+      role: 'institution_admin',
+      accountType: 'institution',
+      institutionRole: 'teacher',
+      institutionId: instituteCode,
+      institutionName: name,
+      schoolConnectId: instituteCode,
+      city,
+      designation: currentUser.designation || 'Teacher',
+    });
+    parkBasics();
+    setCurrentViewState('institution-portal');
+    syncViewToUrl('institution-portal', { replace: true });
+    setBlockedView(null);
+    return {
+      ok: true,
+      message: `${name} is set up — you now have the campus console and the teaching desk.`,
+    };
+  };
+
   // --- Auth handlers (Supabase when configured, local demo otherwise) ---
 
   /**
@@ -4242,6 +4354,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     qualifications?: string;
     experience?: string;
     designation?: string;
+    institutionRole?: InstituteRole;
     relationship?: ParentRelationship;
     /** Institution-admin onboarding: the institution record they run. */
     institution?: {
@@ -4265,6 +4378,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         name: data.name?.trim() || prev.name,
         role: data.role,
         accountType: data.role === 'institution_admin' ? 'institution' : prev.accountType || 'independent',
+        // The institute-side role. 'teacher' = a founder: this account runs
+        // the campus AND teaches there, so it gets both portals.
+        institutionRole:
+          data.role === 'institution_admin'
+            ? data.institutionRole || prev.institutionRole
+            : prev.institutionRole,
         targetExam: data.targetExam || prev.targetExam,
         standardClass: data.standardClass || prev.standardClass,
         subject: data.subject || prev.subject,
@@ -4290,6 +4409,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           name: next.name,
           role: next.role,
           accountType: next.accountType,
+          institutionRole: next.institutionRole,
           targetExam: next.targetExam,
           standardClass: next.standardClass,
           subject: next.subject,
@@ -8057,6 +8177,7 @@ id: uniqueLocalId('msg_ai'),
         updateStudentTrack,
         institution,
         updateInstitution,
+        becomeInstituteFounder,
         sendChildLinkRequest,
         acceptChildLinkRequest,
         rejectChildLinkRequest,
