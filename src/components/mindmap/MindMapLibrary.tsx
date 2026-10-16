@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { useChapterKnowledge } from '../../data/chapterKnowledge';
 import { normalizeChapterKey } from '../../lib/chapterContent';
 import { A4_LANDSCAPE, planPrintSheets } from '../../lib/mindMapPrint';
+import { splitMindMapSections } from '../../lib/mindMapSections';
 import { MindMapPoster } from './MindMapPoster';
 import { Maximize2, Printer, X, BookOpen } from 'lucide-react';
 import { Button } from '../ui/Button';
@@ -79,10 +80,25 @@ export const MindMapLibrary: React.FC<MindMapLibraryProps> = ({ classLevel, subj
 
   if (!chapters.length) return null;
 
-  const poster = record ? (
+  const sections = record ? splitMindMapSections(record.map) : null;
+  const [sheet, setSheet] = useState<'map' | 'guide'>('map');
+  useEffect(() => {
+    // A chapter without learning branches can only show the map.
+    if (!sections?.guide && sheet !== 'map') setSheet('map');
+  }, [sections?.guide, sheet]);
+
+  const activeSheet: 'map' | 'guide' = sections?.guide && sheet === 'guide' ? 'guide' : 'map';
+  const activeMap = sections ? (activeSheet === 'guide' ? sections.guide! : sections.map) : null;
+
+  const poster = record && activeMap ? (
     <MindMapPoster
-      map={record.map}
-      subtitle={`${record.classLevel} · ${record.subject}`}
+      key={`${record.id}-${activeSheet}`}
+      map={activeMap}
+      subtitle={
+        activeSheet === 'guide'
+          ? `${record.classLevel} · ${record.subject} · study guide`
+          : `${record.classLevel} · ${record.subject}`
+      }
       credit="School Connect — revision sheet"
     />
   ) : null;
@@ -154,6 +170,32 @@ export const MindMapLibrary: React.FC<MindMapLibraryProps> = ({ classLevel, subj
           </select>
         </label>
         <div className="flex items-end gap-2">
+          {sections?.guide ? (
+            <div
+              className="flex rounded-lg overflow-hidden border border-slate-700"
+              role="tablist"
+              aria-label="Sheet chuno"
+            >
+              {([['map', `Mind map (${sections.mapCount})`], ['guide', `Padho & samjho (${sections.guideCount})`]] as const).map(
+                ([key, label]) => (
+                  <button
+                    key={key}
+                    type="button"
+                    role="tab"
+                    aria-selected={activeSheet === key}
+                    onClick={() => setSheet(key)}
+                    className={`px-3 py-2 text-xs font-semibold transition-colors ${
+                      activeSheet === key
+                        ? 'bg-purple-600 text-white'
+                        : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
+                    }`}
+                  >
+                    {label}
+                  </button>
+                ),
+              )}
+            </div>
+          ) : null}
           <Button variant="ghost" type="button" className="px-3 py-2 rounded-lg bg-slate-800 text-slate-200 hover:bg-slate-700" onClick={() => setZoom(true)} title="Bada karke dekho">
             <Maximize2 className="w-4 h-4" />
             <span className="ml-1 text-xs">Zoom</span>
@@ -171,6 +213,13 @@ export const MindMapLibrary: React.FC<MindMapLibraryProps> = ({ classLevel, subj
             {record.chapter} · {record.classLevel} · {record.subject}
             {record.weightage ? ` · ${record.weightage}` : ''}
           </p>
+          {sections?.guide ? (
+            <p className="text-[11px] text-slate-500">
+              {activeSheet === 'guide'
+                ? 'Padho & samjho sheet: chapter ki kahani, ek solved example, khud test karo aur mushkil shabdon ka matlab — bachche ke liye aasan bhasha me.'
+                : 'Mind map sheet: branch 1 se N tak padho; har branch ke chips upar se neeche. Guide ke liye upar wala tab dabao.'}
+            </p>
+          ) : null}
           <div
             id="sc-mindmap-poster"
             className="rounded-xl overflow-hidden border border-slate-800 bg-white"

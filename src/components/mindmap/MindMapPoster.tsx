@@ -2,10 +2,12 @@ import React, { useMemo } from 'react';
 import {
   BRANCH_COLORS,
   layoutMindMap,
+  measureText,
   type Chip,
   type Edge,
   type MapNode,
 } from '../../lib/mindMapLayout';
+import { fitsSingleSheet } from '../../lib/mindMapPrint';
 
 /**
  * MindMapPoster — the printed-revision-sheet look, drawn as SVG.
@@ -98,6 +100,21 @@ export const MindMapPoster: React.FC<MindMapPosterProps> = ({
           {subtitle.toUpperCase()}
         </text>
       ) : null}
+      {/* Reading order, stated on every sheet: the map is meant to be read
+          branch by branch, top to bottom, so a beginner never has to guess. */}
+      <text
+        x={
+          subtitle
+            ? 42 + measureText(subtitle.toUpperCase(), 12.5, true) + subtitle.length + 30
+            : 42
+        }
+        y="68"
+        fontSize="11.5"
+        fill="#475569"
+        fontFamily="system-ui, sans-serif"
+      >
+        Padho: branch 1 se {layout.branchCount} tak, har branch ke chips upar se neeche
+      </text>
       <text
         x={layout.width - 42}
         y="40"
@@ -109,7 +126,7 @@ export const MindMapPoster: React.FC<MindMapPosterProps> = ({
       >
         MIND MAP
       </text>
-      {!layout.fitsPage ? (
+      {!fitsSingleSheet(layout.width, layout.height) ? (
         <text
           x={layout.width - 42}
           y="60"

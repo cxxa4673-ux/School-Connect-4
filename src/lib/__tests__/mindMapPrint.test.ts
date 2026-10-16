@@ -52,11 +52,17 @@ describe('mind map print planning', () => {
       expect(plan.sheets * plan.bandUnits, `${record.id} coverage`).toBeGreaterThanOrEqual(
         layout.height,
       );
-      if (layout.fitsPage) {
+      const single = layout.height <= (layout.width / (297 / 210)) * 1.05 + 1;
+      if (single) {
         expect(plan.pageSize, `${record.id} page size`).toBe('A4');
         expect(plan.sheets, `${record.id} sheets on A4`).toBe(1);
+        // Scaled to fit, never clipped.
+        expect(plan.sliceHeight, `${record.id} slice height`).toBeLessThanOrEqual(
+          plan.boxHeight + 1e-6,
+        );
       } else {
         expect(plan.pageSize, `${record.id} grown sheet uses A3`).toBe('A3');
+        expect(plan.sheets, `${record.id} A3 sheets`).toBeGreaterThan(1);
       }
     }
   });

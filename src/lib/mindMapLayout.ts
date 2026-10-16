@@ -432,7 +432,9 @@ export function layoutMindMap(root: MapNode, opts?: { width?: number; height?: n
   const source: MapNode = {
     label: String(root?.label || 'Chapter').trim(),
     note: root?.note,
-    children: (root?.children || []).filter((c) => c && String(c.label || '').trim()).slice(0, 14),
+    // Every authored branch must reach the sheet: a detailed chapter is allowed
+    // to carry many branches, and the page grows instead of dropping content.
+    children: (root?.children || []).filter((c) => c && String(c.label || '').trim()),
   };
 
   // Sparse chapters are scaled UP so the sheet reads like a printed poster

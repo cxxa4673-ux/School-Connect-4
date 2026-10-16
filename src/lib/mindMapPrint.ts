@@ -17,6 +17,19 @@ export const A3_LANDSCAPE = { width: 420, height: 297 };
 /** A4-landscape aspect ratio the engine treats as "fits on one sheet". */
 export const SHEET_ASPECT = A4_LANDSCAPE.width / A4_LANDSCAPE.height;
 
+/**
+ * A sheet a hair taller than A4 (a few percent, e.g. 1680 x 1197) is still one
+ * printed A4 page: it is scaled to fit instead of being declared "detailed" and
+ * pushed to A3. Only a real overflow — the kind that would make type tiny —
+ * counts as detailed.
+ */
+export const SHEET_TOLERANCE = 0.05;
+
+export function fitsSingleSheet(width: number, height: number): boolean {
+  if (!(width > 0) || !(height > 0)) return true;
+  return height <= width / SHEET_ASPECT * (1 + SHEET_TOLERANCE) + 1;
+}
+
 export interface PrintPlan {
   /** 'A4' | 'A3' — printed page size (always landscape). */
   pageSize: 'A4' | 'A3';
@@ -42,7 +55,7 @@ export function planPrintSheets(
 ): PrintPlan {
   const width = posterWidth > 0 ? posterWidth : 1680;
   const height = posterHeight > 0 ? posterHeight : 1188;
-  const detailed = height > width / SHEET_ASPECT + 1;
+  const detailed = !fitsSingleSheet(width, height);
   const page = detailed ? A3_LANDSCAPE : A4_LANDSCAPE;
   const boxWidth = page.width - marginMm * 2;
   const boxHeight = page.height - marginMm * 2;
