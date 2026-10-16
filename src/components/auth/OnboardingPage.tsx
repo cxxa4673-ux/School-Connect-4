@@ -4,7 +4,13 @@ import { Chip } from '../ui/Chip';
 import { ExamTrackPicker } from './ExamTrackPicker';
 import React, { useState } from 'react';
 import { useApp } from '../../context/AppContext';
-import { UserRole, ExamType, SubjectName, Institution } from '../../types';
+import { UserRole, ExamType, SubjectName, Institution, InstituteDesignation } from '../../types';
+import {
+  DEFAULT_INSTITUTE_DESIGNATION,
+  DESIGNATION_OPTIONS,
+  DESIGNATION_LABELS,
+  designationTeaches,
+} from '../../lib/designations';
 import { validateLinkedId } from '../../lib/validate';
 import { canSelectExam } from '../../lib/trackRules';
 import {
@@ -83,6 +89,12 @@ export const OnboardingPage: React.FC = () => {
   const [instPhone, setInstPhone] = useState('');
   const [instYear, setInstYear] = useState('');
   const [designation, setDesignation] = useState('Principal');
+  /**
+   * Institute-side role: 'admin' runs the campus, 'teacher' is a founder who
+   * teaches there AND runs it. Google sign-ups reach this wizard without the
+   * sign-up form, so the question is asked here too.
+   */
+  const [instituteDesignation, setInstituteDesignation] = useState<InstituteDesignation>(DEFAULT_INSTITUTE_DESIGNATION);
 
   /**
    * Institution contact details. A contact email that is not an email (or a
@@ -205,10 +217,24 @@ export const OnboardingPage: React.FC = () => {
             : undefined,
         standardClass: role === 'student' ? standardClass : undefined,
         name: name.trim(),
-        subject: role === 'teacher' ? teacherSubject : undefined,
-        qualifications: role === 'teacher' ? teacherQual.trim() : undefined,
-        experience: role === 'teacher' ? teacherExp.trim() : undefined,
         designation: role === 'institution_admin' ? designation : undefined,
+        // 'teacher' = a founder: this account runs the campus AND teaches in
+        // it, so it gets the campus console and the teaching desk.
+        instituteDesignation: role === 'institution_admin' ? instituteDesignation : undefined,
+        // A founder's teaching fields are real — the teaching desk needs the
+        // subject to scope the papers they prepare.
+        subject:
+          role === 'teacher' || (role === 'institution_admin' && instituteDesignation === 'teacher')
+            ? teacherSubject
+            : undefined,
+        qualifications:
+          role === 'teacher' || (role === 'institution_admin' && instituteDesignation === 'teacher')
+            ? teacherQual.trim() || undefined
+            : undefined,
+        experience:
+          role === 'teacher' || (role === 'institution_admin' && instituteDesignation === 'teacher')
+            ? teacherExp.trim() || undefined
+            : undefined,
         institution:
           role === 'institution_admin'
             ? {
@@ -514,6 +540,62 @@ export const OnboardingPage: React.FC = () => {
 
               {role === 'institution_admin' && (
                 <div className="space-y-3">
+                  {/* Which role is this account for inside the institute? The
+                      tuition owner who teaches their own batch picks
+                      "Teacher / Founder" and gets the campus console AND the
+                      teaching desk. */}
+                  <div>
+                    <label className="block text-slate-400 mb-1 text-xs font-semibold">
+                      Your role in this institute
+                    </label>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                      {DESIGNATION_OPTIONS.map((opt) => (
+                        <Chip
+                          key={opt.value}
+                          selected={instituteDesignation === opt.value}
+                          className="flex-col items-start gap-1 whitespace-normal text-left"
+                          onClick={() => {
+                            setInstituteDesignation(opt.value);
+                            if (opt.value === 'teacher') setDesignation('Teacher');
+                            else if (designation === 'Teacher') setDesignation('Principal');
+                          }}
+                        >
+                          <span className="font-bold">{opt.label}</span>
+                          <span className="text-[12px] font-normal leading-snug opacity-90">
+                            {opt.hint}
+                          </span>
+                        </Chip>
+                      ))}
+                    </div>
+                  </div>
+                  {/* A founder teaches — the teaching desk needs the subject to
+                      scope the papers they prepare. */}
+                  {designationTeaches(instituteDesignation) && (
+                    <div>
+                      <label
+                        htmlFor="onboarding-field-founder-subject"
+                        className="block text-slate-400 mb-1 text-xs font-semibold"
+                      >
+                        Subject you teach
+                      </label>
+                      <select
+                        id="onboarding-field-founder-subject"
+                        value={teacherSubject}
+                        onChange={(e) =>
+                          setTeacherSubject(e.target.value as SubjectName)
+                        }
+                        className={inputCls}
+                      >
+                        {(
+                          ['Physics', 'Chemistry', 'Mathematics', 'Biology'] as SubjectName[]
+                        ).map((s) => (
+                          <option key={s} value={s}>
+                            {s}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                  )}
                   <div>
                     <label
                       htmlFor="onboarding-field-7"
@@ -631,6 +713,7 @@ export const OnboardingPage: React.FC = () => {
                         className={inputCls}
                       >
                         {[
+                          'Teacher',
                           'Principal',
                           'Director',
                           'Coordinator',
@@ -706,10 +789,22 @@ export const OnboardingPage: React.FC = () => {
                 </>
               )}
               {role === 'institution_admin' && (
-                <div className="flex justify-between">
-                  <span className="text-slate-400">Institution</span>
-                  <span className="text-white">{instName || '—'}</span>
-                </div>
+                <>
+                  <div className="flex justify-between">
+                    <span className="text-slate-400">Institution</span>
+                    <span className="text-white">{instName || '—'}</span>
+                  </div>
+                  {/* The role they picked decides which portal opens — so the
+                      review screen has to show it. */}
+                  <div className="flex justify-between gap-3">
+                    <span className="text-slate-400">Your role</span>
+                    <span className="text-white text-right">
+                      {designationTeaches(instituteDesignation)
+                        ? `${DESIGNATION_LABELS[instituteDesignation]} — you teach here and run it`
+                        : `${DESIGNATION_LABELS[instituteDesignation]} — you run the campus`}
+                    </span>
+                  </div>
+                </>
               )}
               {/* NH8 (+NM4 bonus): the typed child ID is reviewable here before
                   finish — previously it never appeared on this screen, so a

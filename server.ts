@@ -3,6 +3,10 @@ import { registerPlatformContent } from './src/server/platformContent';
 import { registerPlatformNotifications } from './src/server/platformNotifications';
 import { registerPlatformCommerce } from './src/server/platformCommerce';
 import { registerPlatformAdminDirectory } from './src/server/platformAdminDirectory';
+import { DESIGNATION_CAPS, INSTITUTE_DESIGNATIONS, isInstituteDesignation } from './src/lib/designations';
+import { decideDesignationChange, decideFacultyLink } from './src/server/institutionPolicy';
+import { isPubliclyListed, isVerifiedListing } from './src/lib/listing';
+import { batchesAndStudentsForTeacher } from './src/lib/batchOwnership';
 import { registerPlatformSafety } from './src/server/platformSafety';
 import { registerPlatformAdminAudit } from './src/server/platformAdminAudit';
 import { registerPlatformAdminDiagnostics } from './src/server/platformAdminDiagnostics';
@@ -3258,6 +3262,13 @@ function getProfileLookup(): ProfileLookup | null {
           avatar: candidate.avatar,
           target_exam: candidate.targetExam,
           created_at: candidate.createdAt,
+          // The institute-side designation, when the sign-up picked one. The
+          // column is server-owned for UPDATES (the DB trigger), but the
+          // INSERT that creates the account has to carry it — otherwise the
+          // founder lands on a campus-only account.
+          ...(isInstituteDesignation(candidate.instituteDesignation)
+            ? { institute_designation: String(candidate.instituteDesignation).trim() }
+            : {}),
         }),
         (candidate) => ({ ...candidate, schoolConnectId: nextSchoolConnectId(role) })
       );
@@ -4726,6 +4737,7 @@ app.post('/api/auth/confirm-signup-otp', loginOtpVerifyLimiter, async (req: Requ
         designation: recoveredMeta.designation,
         city: recoveredMeta.city,
         institutionName: recoveredMeta.institutionName,
+        instituteDesignation: recoveredMeta.instituteDesignation,
       });
       const supabaseSession = await mintSupabaseSession(cleanEmail);
       return res.json({
@@ -6086,6 +6098,9 @@ const publicListingFromRow = (row: Record<string, unknown>) => {
     facilities: Array.isArray(row.facilities) ? (row.facilities as string[]).map(String) : [],
     results: Array.isArray(row.results) ? (row.results as string[]).map(String) : [],
     listingStatus: String(row.listing_status || 'off'),
+    // The VERIFIED badge is the platform's endorsement. A 'listed' institute
+    // is in the directory; it is simply not endorsed yet.
+    verified: isVerifiedListing(String(row.listing_status || 'off')),
     listingNote: row.listing_note ? String(row.listing_note) : undefined,
     listingSubmittedAt: row.listing_submitted_at ? String(row.listing_submitted_at) : undefined,
     listingReviewedAt: row.listing_reviewed_at ? String(row.listing_reviewed_at) : undefined,
@@ -6182,7 +6197,7 @@ app.get('/api/platform-admin/listings', requireAppAuth, async (req: Request, res
   const { data, error } = await supabase
     .from('institution_profile')
     .select(LISTING_COLUMNS)
-    .in('listing_status', ['pending', 'approved', 'rejected', 'off'])
+    .in('listing_status', ['pending', 'approved', 'rejected', 'off', 'listed'])
     .order('listing_submitted_at', { ascending: true, nullsFirst: false });
   if (error) {
     // A deployment that has not applied migration 032 yet reports the missing
@@ -6246,10 +6261,13 @@ app.get('/api/institutions/public', directoryLimiter, async (req: Request, res: 
       error: 'The public directory is not available on this deployment yet. Please try again later.',
     });
   }
+  // THREE LEVELS (D5): a tuition that put itself in the directory ('listed')
+  // is visible next to a platform-verified one ('approved'). The VERIFIED
+  // badge is the difference — the platform's endorsement, not visibility.
   const { data, error } = await supabase
     .from('institution_profile')
     .select(LISTING_COLUMNS)
-    .eq('listing_status', 'approved')
+    .in('listing_status', ['approved', 'listed'])
     .order('featured', { ascending: false })
     .order('listing_reviewed_at', { ascending: false });
   if (error) {
@@ -6289,7 +6307,7 @@ app.get('/api/institutions/public/detail', directoryLimiter, async (req: Request
     return res.status(500).json({ ok: false, code: 'DB_ERROR', error: 'Could not load the profile.' });
   }
   const row = (rows as unknown[] | null)?.[0] as Record<string, unknown> | undefined;
-  if (!row || String(row.listing_status || '') !== 'approved') {
+  if (!row || !isPubliclyListed(String(row.listing_status || ''))) {
     return res.status(404).json({ ok: false, code: 'NOT_LISTED', error: 'This institute is not listed publicly.' });
   }
   const { contactEmail: _omit, ...listing } = publicListingFromRow(row);
@@ -6388,7 +6406,7 @@ app.post('/api/institution-join/request', requireAppAuth, institutionLimiter, as
   if (caller.role !== 'student' && caller.role !== 'parent') {
     return res.status(403).json({ ok: false, code: 'NOT_A_STUDENT', message: 'Only a student or parent account can send a join request.' });
   }
-  if (!inst?.id || inst.listing_status !== 'approved') {
+  if (!inst?.id || !isPubliclyListed(String(inst.listing_status || ''))) {
     return res.status(404).json({ ok: false, code: 'NOT_LISTED', message: 'This institute is not accepting join requests right now.' });
   }
   if ((caller.institution_id || '') === (inst.school_connect_id || '')) {
@@ -6574,7 +6592,7 @@ app.post('/api/institution-review', requireAppAuth, institutionLimiter, async (r
   if (caller.role !== 'student' && caller.role !== 'parent') {
     return res.status(403).json({ ok: false, code: 'NOT_ELIGIBLE', message: 'Only students and parents can review.' });
   }
-  if (!inst?.school_connect_id || inst.listing_status !== 'approved') {
+  if (!inst?.school_connect_id || !isPubliclyListed(String(inst.listing_status || ''))) {
     return res.status(404).json({ ok: false, code: 'NOT_LISTED', message: 'This institute is not listed publicly.' });
   }
   // Verified reviewers only: the caller's profile is stamped with THIS
@@ -6982,6 +7000,623 @@ app.post('/api/institution/unenroll', requireAppAuth, institutionLimiter, async 
   } catch (err: unknown) {
     console.error('[institution-unenroll] error:', (err as Error)?.message);
     res.status(500).json({ ok: false, code: 'UNENROLL_FAILED', message: 'Could not remove the student. Please retry.' });
+  }
+});
+
+// ---------------------------------------------------------------------------
+// POST /api/institution/become-founder
+//
+// The "Independent Teacher" upgrade: a teacher who runs their own tuition or
+// coaching centre turns their account into the institute that teaches it.
+//
+// WHY THIS NEEDS THE SERVER
+// --------------------------
+// `profiles.role` is immutable to PostgREST clients (migration 016 — a
+// student must not be able to promote themselves to teacher/admin), so the
+// browser cannot do this write. The service-role client can, and this route
+// is the ONLY place that promotion happens.
+//
+// The guard is deliberately narrow: the caller must be a TEACHER who does not
+// already own an institute. It grants exactly what creating an institute
+// account at sign-up already grants (an institute row the caller owns, and
+// the campus console) — it is the same product shape, one step later, so a
+// teacher is never forced to abandon the account they already built their
+// students' links into.
+//
+// The role string becomes 'institution_admin' (that is what the data layer
+// trusts for "owns an institution row"); `institute_designation = 'teacher'` is
+// what marks them as a FOUNDER — an admin who also teaches, and therefore
+// gets the teaching desk on top of the campus console.
+// ---------------------------------------------------------------------------
+/**
+ * POST /api/institution/designation — change an institute designation.
+ *
+ * A designation grants permissions, so it is NOT a profile field the browser
+ * may write: `profiles` has a permissive UPDATE policy, and a coordinator who
+ * could set their own designation could hand themselves the faculty roster
+ * (C4) and the public listing (C5).
+ *
+ * The rules the product wants:
+ *   - YOU may change YOUR OWN designation only when the new one does not
+ *     grant more CAMPUS power than the one you already hold. Teaching power
+ *     is yours to take — it is your own craft, not the institute's.
+ *   - SOMEBODY ELSE's designation may only be changed by the owner of the
+ *     institute, and only for somebody inside that institute.
+ */
+app.post('/api/institution/designation', requireAppAuth, institutionLimiter, async (req: Request, res: Response) => {
+  try {
+    const supabase = getSupabaseRest();
+    if (!supabase) {
+      return res.status(503).json({
+        ok: false,
+        code: 'BACKEND_NOT_CONFIGURED',
+        message: 'Changing a designation needs the live backend. Please try again later.',
+      });
+    }
+    const { id: callerId } = sessionUser(req);
+    if (!callerId) {
+      return res.status(401).json({ ok: false, code: 'SESSION_EXPIRED', message: 'Please sign in again.' });
+    }
+    const next = sanitizeString(req.body?.instituteDesignation, 40).trim() as
+      | (typeof INSTITUTE_DESIGNATIONS)[number];
+    if (!next || !INSTITUTE_DESIGNATIONS.includes(next)) {
+      return res.status(400).json({ ok: false, code: 'BAD_REQUEST', message: 'Please pick a valid designation.' });
+    }
+    const targetUid = sanitizeString(req.body?.targetUid, 64).trim() || callerId;
+
+    const { data: callerRows } = await supabase
+      .from('profiles')
+      .select('id,role,institute_designation,institution_id,school_connect_id')
+      .eq('id', callerId)
+      .limit(1);
+    const caller = (callerRows as unknown[] | null)?.[0] as
+      | { id?: string; role?: string; institute_designation?: string | null; institution_id?: string | null; school_connect_id?: string | null }
+      | undefined;
+    if (!caller) {
+      return res.status(404).json({ ok: false, code: 'NOT_FOUND', message: 'We could not find your account.' });
+    }
+
+    const { data: targetRows } = await supabase
+      .from('profiles')
+      .select('id,role,institute_designation,institution_id')
+      .eq('id', targetUid)
+      .limit(1);
+    const target = (targetRows as unknown[] | null)?.[0] as
+      | { id?: string; role?: string; institute_designation?: string | null; institution_id?: string | null }
+      | undefined;
+    if (!target) {
+      return res.status(404).json({ ok: false, code: 'NOT_FOUND', message: 'We could not find that account.' });
+    }
+    // The permission rules live in `src/server/institutionPolicy.ts` (pure
+    // functions, unit-tested) — the route only fetches the rows and asks.
+    const { data: instRows } = await supabase
+      .from('institution_profile')
+      .select('id,school_connect_id')
+      .eq('id', callerId)
+      .limit(1);
+    const callerInstitute = (instRows as unknown[] | null)?.[0] as
+      | { id?: string; school_connect_id?: string }
+      | undefined;
+    const decision = decideDesignationChange({
+      callerId,
+      targetUid,
+      targetRole: target.role,
+      targetInstitutionCode: target.institution_id,
+      next,
+      actor: {
+        ownsInstitute: !!callerInstitute,
+        instituteCode: callerInstitute?.school_connect_id,
+        designation: caller.institute_designation,
+      },
+    });
+    if (!decision.ok) {
+      return res.status(decision.status).json({
+        ok: false,
+        code: decision.code,
+        message: decision.message,
+      });
+    }
+
+    const { error: updateError } = await supabase
+      .from('profiles')
+      .update({ institute_designation: next })
+      .eq('id', targetUid);
+    if (updateError) {
+      console.error('[institution/designation] update failed:', (updateError as { message?: string }).message);
+      return res.status(500).json({ ok: false, code: 'DB_ERROR', message: 'Could not change the designation. Please retry.' });
+    }
+
+    // The faculty count follows the designation: a teaching owner IS a
+    // faculty member, so the campus never advertises "0 teachers".
+    const { data: ownedRows } = await supabase
+      .from('institution_profile')
+      .select('id,enrolled_teachers,teachers')
+      .eq('id', targetUid)
+      .limit(1);
+    const owned = (ownedRows as unknown[] | null)?.[0] as
+      | { id?: string; enrolled_teachers?: unknown; teachers?: unknown }
+      | undefined;
+    if (owned) {
+      const hired = Array.isArray(owned.enrolled_teachers)
+        ? (owned.enrolled_teachers as unknown[]).length
+        : Array.isArray(owned.teachers)
+          ? (owned.teachers as unknown[]).length
+          : 0;
+      const nextCaps = DESIGNATION_CAPS[next];
+      const ownerIsFaculty = nextCaps.teaching.length > 0;
+      await supabase
+        .from('institution_profile')
+        .update({ total_teachers: hired + (ownerIsFaculty ? 1 : 0) })
+        .eq('id', targetUid);
+    }
+    return res.json({
+      ok: true,
+      instituteDesignation: next,
+      message: 'Designation updated.',
+    });
+  } catch (err: unknown) {
+    console.error('[institution/designation] error:', (err as Error)?.message);
+    res.status(500).json({ ok: false, code: 'DESIGNATION_FAILED', message: 'Could not change the designation. Please retry.' });
+  }
+});
+
+app.post('/api/institution/become-founder', requireAppAuth, institutionLimiter, async (req: Request, res: Response) => {
+  try {
+    const supabase = getSupabaseRest();
+    if (!supabase) {
+      return res.status(503).json({
+        ok: false,
+        code: 'BACKEND_NOT_CONFIGURED',
+        message: 'Setting up an institute needs the live backend. Please try again later.',
+      });
+    }
+    const { id: callerId, email: callerEmail } = sessionUser(req);
+    if (!callerId) {
+      return res.status(401).json({ ok: false, code: 'SESSION_EXPIRED', message: 'Please sign in again.' });
+    }
+
+    const name = sanitizeString(req.body?.name, 120).trim();
+    const type = sanitizeString(req.body?.type, 40).trim() || 'Coaching Institute';
+    const city = sanitizeString(req.body?.city, 60).trim();
+    const rawYear = Number(req.body?.establishedYear);
+    const establishedYear =
+      Number.isInteger(rawYear) && rawYear >= 1800 && rawYear <= new Date().getFullYear()
+        ? rawYear
+        : undefined;
+    if (!name) {
+      return res.status(400).json({ ok: false, code: 'BAD_REQUEST', message: 'Please enter your institute name.' });
+    }
+    if (!['School', 'Coaching Institute', 'Tuition Center'].includes(type)) {
+      return res.status(400).json({ ok: false, code: 'BAD_REQUEST', message: 'Please pick a valid institute type.' });
+    }
+
+    const { data: callerRows } = await supabase
+      .from('profiles')
+      .select('id,role,institution_id,institution_name,account_type,school_connect_id,email,city,designation,subject')
+      .eq('id', callerId)
+      .limit(1);
+    const caller = (callerRows as unknown[] | null)?.[0] as
+      | {
+          id?: string;
+          role?: string;
+          institution_id?: string | null;
+          institution_name?: string | null;
+          account_type?: string | null;
+          school_connect_id?: string | null;
+          email?: string | null;
+          city?: string | null;
+          designation?: string | null;
+          subject?: string | null;
+        }
+      | undefined;
+    if (!caller) {
+      return res.status(404).json({ ok: false, code: 'NOT_FOUND', message: 'We could not find your account.' });
+    }
+    // Already an institute owner: this is a no-op, not an error — the button
+    // can be pressed twice (double tap, a retry after a flaky network).
+    if (caller.role === 'institution_admin') {
+      // The button can be pressed twice (double tap, a retry after a flaky
+      // network). Answer with the CURRENT profile too — the browser may still
+      // be holding a stale "teacher" role from before the first press, and
+      // the client needs the truth to open the campus console.
+      return res.json({
+        ok: true,
+        alreadyFounder: true,
+        instituteDesignation: 'teacher',
+        role: 'institution_admin',
+        accountType: 'institution',
+        institutionId: caller.institution_id || '',
+        institutionName: caller.institution_name || '',
+        schoolConnectId: caller.school_connect_id || '',
+        city: caller.city || undefined,
+        profile: {
+          role: 'institution_admin',
+          accountType: 'institution',
+          instituteDesignation: 'teacher',
+          institutionId: caller.institution_id || '',
+          institutionName: caller.institution_name || '',
+          schoolConnectId: caller.school_connect_id || '',
+          city: caller.city || undefined,
+        },
+        message: 'You already run this institute.',
+      });
+    }
+    if (caller.role !== 'teacher') {
+      return res.status(403).json({
+        ok: false,
+        code: 'NOT_A_TEACHER',
+        message: 'Only a teacher account can turn into an institute.',
+      });
+    }
+    const ownsInstitute = !!caller.institution_id && caller.institution_id !== 'indep';
+    if (ownsInstitute) {
+      return res.status(409).json({
+        ok: false,
+        code: 'ALREADY_ATTACHED',
+        message: 'You are already attached to an institute.',
+      });
+    }
+
+    // A fresh SC-INS code: the account's role code changes from TCH to INS,
+    // and the code is unique across every account (the DB enforces it).
+    const candidate = makeSchoolConnectId('INS');
+    const { profile: written, error: idError } = await persistWithUniqueSchoolConnectId(
+      { schoolConnectId: candidate },
+      (row) => supabase.from('profiles').update({ school_connect_id: row.schoolConnectId }).eq('id', callerId),
+      (row) => ({ schoolConnectId: makeSchoolConnectId('INS') })
+    );
+    if (idError || !written) {
+      console.error('[become-founder] school connect id failed:', (idError as { message?: string })?.message);
+      return res.status(500).json({ ok: false, code: 'ID_FAILED', message: 'Could not finish setting up. Please retry.' });
+    }
+    const instituteCode = written.schoolConnectId;
+
+    // The institute row the caller owns. RLS keys it on `id = auth.uid()`, so
+    // the business id (the SC-INS code) lives in school_connect_id.
+    const { error: instError } = await supabase.from('institution_profile').upsert(
+      {
+        id: callerId,
+        name,
+        type,
+        school_connect_id: instituteCode,
+        city,
+        contact_email: caller.email || callerEmail || '',
+        total_students: 0,
+        // The founder TEACHES — the whole point of the upgrade. A tuition
+        // that runs on one person must not advertise "0 teachers".
+        total_teachers: 1,
+        established_year: establishedYear || 0,
+        batches: [],
+        teachers: [],
+      },
+      { onConflict: 'id' }
+    );
+    if (instError) {
+      console.error('[become-founder] institution row failed:', (instError as { message?: string }).message);
+      return res.status(500).json({ ok: false, code: 'DB_ERROR', message: 'Could not create your institute. Please retry.' });
+    }
+
+    // The promotion itself. `role` moves teacher → institution_admin (the
+    // data layer's "owns an institution" role) and `institute_designation` records
+    // that this admin ALSO teaches — that is what opens the teaching desk.
+    const { error: profileError } = await supabase
+      .from('profiles')
+      .update({
+        role: 'institution_admin',
+        account_type: 'institution',
+        institute_designation: 'teacher',
+        institution_id: instituteCode,
+        institution_name: name,
+        designation: caller.designation || 'Teacher',
+        city: city || caller.city || null,
+      })
+      .eq('id', callerId);
+    if (profileError) {
+      console.error('[become-founder] profile update failed:', (profileError as { message?: string }).message);
+      return res.status(500).json({ ok: false, code: 'DB_ERROR', message: 'Could not finish setting up. Please retry.' });
+    }
+
+    // The client reads `profile` to move its own state (the role changed in
+    // this very tick, so the browser still holds "teacher" until it does).
+    // Both shapes are sent: the nested one for the app, the flat one for
+    // anything else that reads the answer.
+    const promoted = {
+      role: 'institution_admin' as const,
+      accountType: 'institution' as const,
+      instituteDesignation: 'teacher' as const,
+      institutionId: instituteCode,
+      institutionName: name,
+      schoolConnectId: instituteCode,
+      city,
+      type,
+    };
+    return res.json({
+      ok: true,
+      alreadyFounder: false,
+      ...promoted,
+      profile: promoted,
+      message: `${name} is set up — you now have the campus console and the teaching desk.`,
+    });
+  } catch (err: unknown) {
+    console.error('[become-founder] error:', (err as Error)?.message);
+    res.status(500).json({ ok: false, code: 'BECOME_FOUNDER_FAILED', message: 'Could not set up your institute. Please retry.' });
+  }
+});
+
+/* ---------------------------------------------------------------------------
+ * INSTITUTION FACULTY + BATCH READS
+ *
+ * Three gaps this block closes, all found while building the "tuition owner"
+ * flow (an admin who also teaches):
+ *
+ *  1. ADD FACULTY NEVER LINKED THE TEACHER. The roster row was written on the
+ *     OWNER's institute row, but the teacher's own profile kept an empty
+ *     `institution_id` — so the teacher never knew they had joined, their
+ *     "My Batches" stayed empty, and the app even told them "Independent (no
+ *     institution) — jab admin aapko campus se jodega". The link is a write on
+ *     ANOTHER account's row, so it has to run with the service role and be
+ *     guarded by ownership.
+ *
+ *  2. A FACULTY MEMBER COULD NOT READ THE INSTITUTE ROW AT ALL. RLS scopes
+ *     `institution_profile` to `id = auth.uid()`, which is right for the row
+ *     (it holds every student's name) — but it also meant a teacher could
+ *     never see the batch they were teaching. Widening the RLS would leak the
+ *     whole roster, so instead this route returns ONLY the caller's own
+ *     batches and the students in them.
+ *
+ *  3. THE BATCH'S `teacher_id` NEVER MATCHED THE TEACHER. The roster stores a
+ *     teacher's School-Connect ID ("SC-TCH-4412") while the teacher dashboard
+ *     compared it with the account uid — two different strings, so the filter
+ *     could never match and "My Batches" was empty for EVERYONE, owner
+ *     included. The comparison now accepts either identifier.
+ * ------------------------------------------------------------------------- */
+
+/**
+ * POST /api/institution/faculty — put a teacher ON the faculty roster AND
+ * link their account to this institute.
+ *
+ * The owner is the only caller who may do this, and only for the institute
+ * they own (the row's id IS their uid).
+ */
+app.post('/api/institution/faculty', requireAppAuth, institutionLimiter, async (req: Request, res: Response) => {
+  try {
+    const supabase = getSupabaseRest();
+    if (!supabase) {
+      return res.status(503).json({
+        ok: false,
+        code: 'BACKEND_NOT_CONFIGURED',
+        message: 'Adding faculty needs the live backend. Please try again later.',
+      });
+    }
+    const { id: callerId } = sessionUser(req);
+    if (!callerId) {
+      return res.status(401).json({ ok: false, code: 'SESSION_EXPIRED', message: 'Please sign in again.' });
+    }
+    const teacherCode = sanitizeString(req.body?.teacherCode, 24).trim().toUpperCase();
+    if (!teacherCode) {
+      return res.status(400).json({ ok: false, code: 'BAD_REQUEST', message: 'Enter the teacher\u2019s School-Connect ID.' });
+    }
+
+    // The caller must own an institute row. This is the ownership check, not
+    // a role string — "you own this row" is the real permission.
+    const { data: instRows } = await supabase
+      .from('institution_profile')
+      .select('id,name,school_connect_id,enrolled_teachers,teachers')
+      .eq('id', callerId)
+      .limit(1);
+    const inst = (instRows as unknown[] | null)?.[0] as
+      | { id?: string; name?: string; school_connect_id?: string; enrolled_teachers?: unknown; teachers?: unknown }
+      | undefined;
+    const { data: teacherRows } = await supabase
+      .from('profiles')
+      .select('id,name,role,school_connect_id,subject,qualifications,experience,avatar,institution_id,institution_name')
+      .eq('school_connect_id', teacherCode)
+      .limit(1);
+    const teacher = (teacherRows as unknown[] | null)?.[0] as
+      | {
+          id?: string; name?: string; role?: string; school_connect_id?: string;
+          subject?: string; qualifications?: string; experience?: string; avatar?: string;
+          institution_id?: string | null; institution_name?: string | null;
+        }
+      | undefined;
+    // The roster rules live in `src/server/institutionPolicy.ts` (pure
+    // functions, unit-tested): only the owner may touch the roster, the
+    // person must be a teacher, the owner is already on it, and a teacher
+    // belongs to one campus at a time.
+    const linkDecision = decideFacultyLink({
+      callerId,
+      ownsInstitute: !!inst,
+      instituteCode: inst?.school_connect_id,
+      teacherId: teacher?.id,
+      teacherRole: teacher?.role,
+      teacherInstitutionCode: teacher?.institution_id,
+      teacherCode,
+    });
+    if (!linkDecision.ok) {
+      return res.status(linkDecision.status).json({
+        ok: false,
+        code: linkDecision.code,
+        message: linkDecision.message,
+      });
+    }
+    // The policy only allows this when the teacher was found and is a
+    // teacher — the narrowing the compiler needs, and a safety net.
+    if (!teacher?.id) {
+      return res.status(404).json({ ok: false, code: 'TEACHER_NOT_FOUND', message: `No account found with ID ${teacherCode}.` });
+    }
+
+    // The policy only allows this when the caller owns the institute row.
+    const instituteCode = inst?.school_connect_id || null;
+    const instituteName = inst?.name || null;
+
+    // The one write that matters: the teacher's own account now knows which
+    // campus it belongs to, so their teaching desk can show their batches.
+    const { error: linkError } = await supabase
+      .from('profiles')
+      .update({
+        institution_id: instituteCode,
+        institution_name: instituteName,
+      })
+      .eq('id', teacher.id);
+    if (linkError) {
+      console.error('[institution/faculty] link failed:', (linkError as { message?: string }).message);
+      return res.status(500).json({ ok: false, code: 'DB_ERROR', message: 'Could not link the teacher. Please retry.' });
+    }
+
+    return res.json({
+      ok: true,
+      teacher: {
+        id: teacher.id,
+        name: teacher.name || teacherCode,
+        schoolConnectId: teacher.school_connect_id || teacherCode,
+        subject: teacher.subject || undefined,
+        qualifications: teacher.qualifications || undefined,
+        experience: teacher.experience || undefined,
+        avatar: teacher.avatar || undefined,
+      },
+      message: `${teacher.name || teacherCode} is now on the faculty roster and linked to ${instituteName || 'this institute'}.`,
+    });
+  } catch (err: unknown) {
+    console.error('[institution/faculty] error:', (err as Error)?.message);
+    res.status(500).json({ ok: false, code: 'FACULTY_LINK_FAILED', message: 'Could not add the teacher. Please retry.' });
+  }
+});
+
+/**
+ * POST /api/institution/faculty/remove — take a teacher OFF the roster and
+ * unlink their account.
+ */
+app.post('/api/institution/faculty/remove', requireAppAuth, institutionLimiter, async (req: Request, res: Response) => {
+  try {
+    const supabase = getSupabaseRest();
+    if (!supabase) {
+      return res.status(503).json({
+        ok: false,
+        code: 'BACKEND_NOT_CONFIGURED',
+        message: 'Removing faculty needs the live backend. Please try again later.',
+      });
+    }
+    const { id: callerId } = sessionUser(req);
+    if (!callerId) {
+      return res.status(401).json({ ok: false, code: 'SESSION_EXPIRED', message: 'Please sign in again.' });
+    }
+    const teacherCode = sanitizeString(req.body?.teacherCode, 24).trim().toUpperCase();
+    if (!teacherCode) {
+      return res.status(400).json({ ok: false, code: 'BAD_REQUEST', message: 'Enter the teacher\u2019s School-Connect ID.' });
+    }
+    const { data: instRows } = await supabase
+      .from('institution_profile')
+      .select('id,name,school_connect_id')
+      .eq('id', callerId)
+      .limit(1);
+    const inst = (instRows as unknown[] | null)?.[0] as
+      | { id?: string; name?: string; school_connect_id?: string }
+      | undefined;
+    if (!inst) {
+      return res.status(403).json({
+        ok: false,
+        code: 'NOT_INSTITUTION_OWNER',
+        message: 'Only the owner of an institute can remove faculty from it.',
+      });
+    }
+    const { data: teacherRows } = await supabase
+      .from('profiles')
+      .select('id,school_connect_id,institution_id')
+      .eq('school_connect_id', teacherCode)
+      .limit(1);
+    const teacher = (teacherRows as unknown[] | null)?.[0] as
+      | { id?: string; school_connect_id?: string; institution_id?: string | null }
+      | undefined;
+    if (!teacher?.id) {
+      return res.status(404).json({ ok: false, code: 'TEACHER_NOT_FOUND', message: `No account found with ID ${teacherCode}.` });
+    }
+    // Only unlink if they are linked to THIS institute — never take a teacher
+    // away from a different campus.
+    if (teacher.institution_id && teacher.institution_id === inst.school_connect_id) {
+      const { error: unlinkError } = await supabase
+        .from('profiles')
+        .update({ institution_id: null, institution_name: null })
+        .eq('id', teacher.id);
+      if (unlinkError) {
+        console.error('[institution/faculty/remove] unlink failed:', (unlinkError as { message?: string }).message);
+      }
+    }
+    return res.json({ ok: true, message: `${teacherCode} was removed from the faculty roster.` });
+  } catch (err: unknown) {
+    console.error('[institution/faculty/remove] error:', (err as Error)?.message);
+    res.status(500).json({ ok: false, code: 'FACULTY_REMOVE_FAILED', message: 'Could not remove the teacher. Please retry.' });
+  }
+});
+
+/**
+ * GET /api/institution/my-batches — the batches THIS teacher teaches, and
+ * the students in them. Nothing else.
+ *
+ * A faculty member cannot read the institute row (RLS: `id = auth.uid()`), so
+ * this route hands them exactly what their own work needs and nothing more:
+ * their batches, and the roster of the students in those batches. Every other
+ * batch and every other student in the campus stays out of the response.
+ */
+app.get('/api/institution/my-batches', requireAppAuth, institutionLimiter, async (req: Request, res: Response) => {
+  try {
+    const supabase = getSupabaseRest();
+    if (!supabase) {
+      return res.status(503).json({
+        ok: false,
+        code: 'BACKEND_NOT_CONFIGURED',
+        message: 'Your batches need the live backend. Please try again later.',
+      });
+    }
+    const { id: callerId } = sessionUser(req);
+    if (!callerId) {
+      return res.status(401).json({ ok: false, code: 'SESSION_EXPIRED', message: 'Please sign in again.' });
+    }
+    const { data: callerRows } = await supabase
+      .from('profiles')
+      .select('id,role,school_connect_id,institution_id,institution_name')
+      .eq('id', callerId)
+      .limit(1);
+    const caller = (callerRows as unknown[] | null)?.[0] as
+      | { id?: string; role?: string; school_connect_id?: string; institution_id?: string | null; institution_name?: string | null }
+      | undefined;
+    if (!caller?.id) {
+      return res.status(401).json({ ok: false, code: 'SESSION_EXPIRED', message: 'Please sign in again.' });
+    }
+    if (!caller.institution_id) {
+      return res.json({ ok: true, batches: [], students: [], institutionName: null });
+    }
+    // The institute row is found by the code the teacher is linked with. An
+    // owner (whose own id IS the row id) is handled by the same lookup, so
+    // both sides read one place.
+    const { data: instRows } = await supabase
+      .from('institution_profile')
+      .select('id,name,school_connect_id,batches,enrolled_students')
+      .eq('school_connect_id', caller.institution_id)
+      .limit(1);
+    const inst = (instRows as unknown[] | null)?.[0] as
+      | { id?: string; name?: string; school_connect_id?: string; batches?: unknown; enrolled_students?: unknown }
+      | undefined;
+    if (!inst) {
+      return res.json({ ok: true, batches: [], students: [], institutionName: caller.institution_name || null });
+    }
+    // ONLY their own batches, and only the students in those batches. The
+    // shared helper is the same one the tests pin, so the privacy rule has
+    // one implementation.
+    const { batches: mine, students: myStudents } = batchesAndStudentsForTeacher(
+      (inst.batches as Record<string, unknown>[]) || [],
+      (inst.enrolled_students as Record<string, unknown>[]) || [],
+      { id: caller.id, schoolConnectId: caller.school_connect_id }
+    );
+    return res.json({
+      ok: true,
+      batches: mine,
+      students: myStudents,
+      institutionName: inst.name || caller.institution_name || null,
+      institutionId: inst.school_connect_id || null,
+    });
+  } catch (err: unknown) {
+    console.error('[institution/my-batches] error:', (err as Error)?.message);
+    res.status(500).json({ ok: false, code: 'MY_BATCHES_FAILED', message: 'Could not load your batches. Please retry.' });
   }
 });
 

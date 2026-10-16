@@ -1,4 +1,5 @@
 import { ExamType, UserProfile } from '../types';
+import { hasTeachCap } from './designations';
 
 /**
  * Track-visibility rules (P1):
@@ -186,7 +187,10 @@ export const seesPYQ = (
   u.role === 'institution_admin'
     ? true
     : u.role === 'teacher'
-      ? false
+      // A teacher could always AUTHOR a PYQ but could never read the bank —
+      // that was a gap, not a policy. Teachers publish papers, so they need to
+      // see the previous years' ones too.
+      ? true
       : u.role === 'student'
         ? // The prep track is the only thing that opens PYQ. `[]` = school-only,
           // and Class 1–8 is school-only by construction (prepExamsFor).
@@ -203,12 +207,15 @@ export const seesPYQ = (
  * independent aspirant gets is their mock series — see `testFeedFor`.
  */
 export const seesClassroomTests = (
-  u: Pick<UserProfile, 'role' | 'institutionId'>,
+  u: Pick<UserProfile, 'role' | 'institutionId' | 'instituteDesignation'>,
 ) =>
   u.role === 'teacher'
     ? true
     : u.role === 'institution_admin'
-      ? false
+      // Classroom tests are the papers a teacher schedules into a batch, so
+      // they belong to whoever composes tests (the teaching designations).
+      // A principal runs the campus's own exam screen instead.
+      ? hasTeachCap(u, 'T2')
       : isSchoolLinked(u);
 
 /** The three feeds the Test Series screen can render. */

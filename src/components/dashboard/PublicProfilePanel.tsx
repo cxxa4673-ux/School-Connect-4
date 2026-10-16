@@ -12,6 +12,7 @@
 import React from 'react';
 import { Globe, Save, Send, ShieldCheck, Clock3, XCircle, ToggleLeft, ToggleRight, CheckCircle2, AlertCircle } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
+import { facultyCountWithOwner } from '../../lib/faculty';
 import type { Batch } from '../../types';
 // Shared button vocabulary (usability audit issue 3).
 import { Button } from '../ui/Button';
@@ -23,6 +24,13 @@ const toArray = (v: string): string[] =>
 export const PublicProfilePanel: React.FC = () => {
   const { institution, updateInstitution, currentUser } = useApp();
   const status = institution.listingStatus || 'off';
+  /**
+   * The faculty showcase count.
+   *
+   * The owner is faculty when they teach — a one-person tuition is NOT
+   * "0 teachers" on its own public page.
+   */
+  const facultyCount = facultyCountWithOwner(institution, currentUser);
 
   // Editable draft — seeded from whatever the institute already has.
   const [about, setAbout] = React.useState(institution.about || '');
@@ -75,14 +83,24 @@ export const PublicProfilePanel: React.FC = () => {
     return true;
   };
 
-  /** Mandatory checklist the directory cannot work without. */
+  /**
+   * Mandatory checklist the directory cannot work without.
+   *
+   * A SOLO TUITION gets the SHORT form: it runs from a room or a small
+   * centre, and it must not be forced to publish a "full address", a district
+   * and a state before it can be found. Name, type, city, phone and one batch
+   * are enough — the rest is optional for a tuition, mandatory for a school.
+   */
+  const isSoloTuition = institution.type === 'Tuition Center';
   const missing: string[] = [];
   if (!institution.name?.trim()) missing.push('Institute ka naam');
   if (!institution.type) missing.push('Type (School/Coaching/Tuition)');
   if (!institution.city?.trim()) missing.push('City');
-  if (!district.trim()) missing.push('District');
-  if (!stateName.trim()) missing.push('State');
-  if (!fullAddress.trim()) missing.push('Full address');
+  if (!isSoloTuition) {
+    if (!district.trim()) missing.push('District');
+    if (!stateName.trim()) missing.push('State');
+    if (!fullAddress.trim()) missing.push('Full address');
+  }
   if (!institution.contactPhone?.trim()) missing.push('Phone/WhatsApp number');
   if (!(institution.batches || []).length) missing.push('Kam se kam 1 batch');
 
@@ -94,16 +112,20 @@ export const PublicProfilePanel: React.FC = () => {
     }
     save(
       { listingStatus: 'pending', listingSubmittedAt: new Date().toISOString(), listingNote: undefined },
-      'Request bhej di gayi — platform admin review ke baad listing live hogi.'
+      'Request bhej di gayi — platform admin ke review ke baad VERIFIED badge mil jayega. Listing listing live hai.'
     );
   };
 
-  const setStatus = (next: 'off' | 'pending', noteText: string) => {
+  const setStatus = (next: 'off' | 'listed' | 'pending', noteText: string) => {
     save({ listingStatus: next }, noteText);
   };
 
   const statusChip =
-    status === 'approved' ? (
+    status === 'listed' ? (
+      <span className="inline-flex items-center gap-1 text-xs font-bold text-indigo-300 bg-indigo-500/10 border border-indigo-500/40 px-2 py-1 rounded-md">
+        <Globe className="w-3.5 h-3.5" /> LISTED — directory me dikhega (verified badge baad me)
+      </span>
+    ) : status === 'approved' ? (
       <span className="inline-flex items-center gap-1 text-xs font-bold text-emerald-300 bg-emerald-500/10 border border-emerald-500/40 px-2 py-1 rounded-md">
         <ShieldCheck className="w-3.5 h-3.5" /> LIVE — search me visible + VERIFIED badge
       </span>
@@ -130,7 +152,7 @@ export const PublicProfilePanel: React.FC = () => {
     ['Contact email', institution.contactEmail || '—'],
     ['Established', institution.establishedYear ? String(institution.establishedYear) : '—'],
     ['Batches', `${(institution.batches || []).length} (timing ke saath)`],
-    ['Faculty showcase', `${(institution.enrolledTeachers || []).length} teacher(s)`],
+    ['Faculty showcase', `${facultyCount} teacher(s)`],
     ['Enrolled students', `${(institution.enrolledStudents || []).length}`],
   ];
 
@@ -158,20 +180,33 @@ export const PublicProfilePanel: React.FC = () => {
           </p>
         )}
         <div className="flex gap-2 mt-3 flex-wrap">
+          {/* THREE LEVELS: private → listed → verified.
+              A tuition puts ITSELF in the directory ('listed') — it is never
+              hidden; the platform's endorsement (the VERIFIED badge) is a
+              separate, later step. */}
+          {(status === 'off' || status === 'rejected') && (
+            <Button
+              variant="primary"
+              onClick={() => setStatus('listed', 'Directory me live ho gaye — ab students aapko search kar sakte hain.')}
+              disabled={busy}
+            >
+              <Globe className="w-3.5 h-3.5" /> Directory me list karo
+            </Button>
+          )}
           {status !== 'approved' && status !== 'pending' && (
-            <Button variant="primary" onClick={submitForReview} disabled={busy}>
-              <Send className="w-3.5 h-3.5" /> Review ke liye bhejein
+            <Button variant="secondary" onClick={submitForReview} disabled={busy}>
+              <Send className="w-3.5 h-3.5" /> Verified badge ke liye bhejein
             </Button>
           )}
           {status === 'pending' && (
             <Button
               variant="secondary"
-              onClick={() => setStatus('off', 'Request wapas li gayi. Listing private hai.')}
+              onClick={() => setStatus('listed', 'Verification request wapas li gayi — listing live hai, badge nahi.')}
             >
               Request wapas lo
             </Button>
           )}
-          {status === 'approved' && (
+          {(status === 'listed' || status === 'approved') && (
             <Button
               variant="secondary"
               onClick={() => save({ listingStatus: 'off' }, 'Listing OFF kar di gayi — ab directory me nahi dikhegi.')}

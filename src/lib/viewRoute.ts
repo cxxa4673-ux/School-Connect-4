@@ -1,5 +1,6 @@
 import type { AppView } from '../context/AppContext';
-import type { UserRole } from '../types';
+import type { UserProfile, UserRole } from '../types';
+import { viewsForDesignation } from './designations';
 
 /**
  * Address-bar <-> view synchronisation.
@@ -133,6 +134,9 @@ export const VIEW_ROLES: Record<UserRole, AppView[]> = {
   teacher: [
     'teacher-portal', 'teacher-batches', 'teacher-create-question',
     'teacher-create-test', 'teacher-doubts', 'teacher-marketplace',
+    // The PYQ bank. A teacher could always AUTHOR a PYQ but had no way to
+    // READ the previous years' ones — a gap, not a policy.
+    'pyq',
     // Apni book bechne/earning dekhne ke liye store pages (sidebar me bhi hain).
     'book-store', 'seller-panel',
     // Library: teacher apne school ka material upload/manage karta hai (aur
@@ -159,6 +163,51 @@ export const VIEW_ROLES: Record<UserRole, AppView[]> = {
 /** True when `role` may open `view`. Unknown roles see nothing but legal. */
 export function isViewAllowedForRole(view: AppView, role: UserRole): boolean {
   return (VIEW_ROLES[role] || LEGAL_VIEWS).includes(view);
+}
+
+/**
+ * The USER-aware twin of `isViewAllowedForRole`.
+ *
+ * The role map alone cannot express "this admin also teaches" — or "this
+ * admin only runs admissions". The role string is the same for a principal and
+ * for the tuition owner, and adding a fifth role would have meant
+ * re-implementing RLS, the service routes and every nav map for one extra
+ * capability. So the map stays role-based and ONE more field — the institute
+ * DESIGNATION — decides what the owner of an institute may actually open.
+ *
+ * Three branches, three reasons:
+ *
+ *   institution_admin → the designation matrix (`viewsForDesignation`). A
+ *     principal gets the campus, the tuition owner gets the campus AND the
+ *     teaching desk, a coordinator gets batches/students/tests, and nobody
+ *     gets a screen their designation does not grant.
+ *   teacher           → a faculty member: the whole teaching desk, plus the
+ *     PYQ bank to browse (they could always AUTHOR a PYQ, but could never
+ *     read the bank — that was a gap, not a policy).
+ *   student / parent  → unchanged.
+ */
+export function isViewAllowedForUser(
+  user: Pick<UserProfile, 'role' | 'instituteDesignation'> | null | undefined,
+  view: AppView
+): boolean {
+  if (!user?.role) return false;
+  if (user.role === 'institution_admin') {
+    return viewsForDesignation(user).includes(view);
+  }
+  if (user.role === 'teacher') {
+    // The teaching desk, exactly as before — plus the PYQ bank.
+    return isViewAllowedForRole(view, 'teacher') || view === 'pyq';
+  }
+  return isViewAllowedForRole(view, user.role);
+}
+
+/** The router-side spelling of the user-aware rule. */
+export function canUserAccessView(
+  user: Pick<UserProfile, 'role' | 'instituteDesignation'> | null | undefined,
+  view: AppView | null | undefined
+): boolean {
+  if (!user || !view) return false;
+  return isViewAllowedForUser(user, view);
 }
 
 /**

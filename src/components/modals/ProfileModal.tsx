@@ -29,11 +29,13 @@ import { INITIAL_PROFILES, INITIAL_INSTITUTION } from '../../data/mockData';
 import type {
   ExamType,
   Institution,
+  InstituteDesignation,
   ParentRelationship,
   SubjectName,
   UserProfile,
   UserRole,
 } from '../../types';
+import { DESIGNATION_OPTIONS, profileFieldsFor, DESIGNATION_HINTS, DESIGNATION_LABELS } from '../../lib/designations';
 import {
   User,
   Copy,
@@ -84,6 +86,7 @@ const RELATIONSHIPS: ParentRelationship[] = [
   'Other',
 ];
 const DESIGNATIONS = [
+  'Teacher',
   'Principal',
   'Director',
   'Coordinator',
@@ -119,6 +122,7 @@ export const ProfileModal: React.FC = () => {
     switchRole,
     updateUserProfile,
     updateStudentTrack,
+    changeInstituteDesignation,
     institution,
     updateInstitution,
     deleteCurrentUserData,
@@ -142,6 +146,8 @@ export const ProfileModal: React.FC = () => {
   const [copied, setCopied] = useState(false);
   /** QA-STU-12: format feedback for the profile phone field, which had none. */
   const [phoneError, setPhoneError] = useState('');
+  /** The answer of the last designation change (server-guarded). */
+  const [designationMsg, setDesignationMsg] = useState<{ ok: boolean; message: string } | null>(null);
   const [isConfirmingDelete, setIsConfirmingDelete] = useState(false);
   // Verification method the user picked for the deletion proof.
   const [deleteMethod, setDeleteMethod] = useState<
@@ -412,6 +418,26 @@ export const ProfileModal: React.FC = () => {
   const isAdmin = role === 'institution_admin';
   const isTeacher = role === 'teacher';
   const isParent = role === 'parent';
+
+  /**
+   * THE PROFILE FOLLOWS THE DESIGNATION.
+   *
+   * A Principal is never asked for a subject, and an Owner-Teacher always is —
+   * the form renders from the designation's own field list, so changing the
+   * designation genuinely changes the profile. A field that is hidden is never
+   * deleted: the value stays on the profile, so switching back does not lose
+   * it.
+   */
+  const visibleProfileFields = profileFieldsFor(currentUser);
+  const showsField = (field: string): boolean =>
+    (visibleProfileFields as string[]).includes(field);
+  /** The teaching half of the profile (subject, experience, availability…). */
+  const showsTeachingFields =
+    showsField('subject') ||
+    showsField('subjects') ||
+    showsField('experience') ||
+    showsField('qualifications') ||
+    showsField('availability');
   // H8: linked-child rows used to show bare SC-STU codes — with two children
   // the parent couldn't tell them apart. Resolve the server-stamped accept
   // name; unknown stays the code (never an invented name).
@@ -576,6 +602,10 @@ export const ProfileModal: React.FC = () => {
       institution: getWriteVersion(`institution:${institution.id}`),
     });
     const profilePatch = changedFields(draft, editBase.current.profile);
+    // The designation is NOT an ordinary profile field: it grants permissions,
+    // so it is applied through the guarded server route (see
+    // `changeInstituteDesignation`) and must never be written from here.
+    delete (profilePatch as Partial<UserProfile>).instituteDesignation;
     // Class/exam edits go through the track-aware path so a student moved to
     // Class 1–8 is not left on a stale "JEE Main" (see trackRules.effectiveExamFor).
     if (
@@ -1255,41 +1285,70 @@ export const ProfileModal: React.FC = () => {
                   </>
                 )}
 
-                {isTeacher && (
+                {/* The read view follows the designation too: an Owner-Teacher
+                    sees their subject and experience here, a Principal does
+                    not — the same fields the edit form offers. */}
+                {showsTeachingFields && (
                   <>
-                    <ReadOnlyField
-                      label="Subjects"
-                      value={
-                        currentUser.subjects?.length
-                          ? currentUser.subjects.join(', ')
-                          : currentUser.subject
-                      }
-                    />
-                    <ReadOnlyField
-                      label="Experience"
-                      value={currentUser.experience}
-                    />
-                    <ReadOnlyField
-                      label="Department"
-                      value={currentUser.department}
-                    />
-                    <ReadOnlyField
-                      label="Qualifications"
-                      value={currentUser.qualifications}
-                    />
-                    {currentUser.bio && (
-                      <div className="col-span-2">
-                        <span className={labelCls}>Bio</span>
-                        <p className="text-slate-300 leading-relaxed">
-                          {currentUser.bio}
-                        </p>
-                      </div>
+                    {showsField('subjects') && (
+                      <ReadOnlyField
+                        label="Subjects"
+                        value={
+                          currentUser.subjects?.length
+                            ? currentUser.subjects.join(', ')
+                            : currentUser.subject
+                        }
+                      />
+                    )}
+                    {showsField('experience') && (
+                      <ReadOnlyField
+                        label="Experience"
+                        value={currentUser.experience}
+                      />
+                    )}
+                    {showsField('subject') && (
+                      <ReadOnlyField
+                        label="Department"
+                        value={currentUser.department}
+                      />
+                    )}
+                    {showsField('qualifications') && (
+                      <ReadOnlyField
+                        label="Qualifications"
+                        value={currentUser.qualifications}
+                      />
+                    )}
+                    {showsField('availability') && (
+                      <ReadOnlyField
+                        label="Availability"
+                        value={currentUser.availability}
+                      />
                     )}
                   </>
+                )}
+                {showsField('bio') && currentUser.bio && (
+                  <div className="col-span-2">
+                    <span className={labelCls}>Bio</span>
+                    <p className="text-slate-300 leading-relaxed">
+                      {currentUser.bio}
+                    </p>
+                  </div>
                 )}
 
                 {isAdmin && (
                   <>
+                    {/* What this account does inside the institute — the one
+                        word that says "campus + teaching desk" or "campus
+                        only". */}
+                    <ReadOnlyField
+                      label="Role in this institute"
+                      value={
+                        DESIGNATION_LABELS[
+                          (currentUser.instituteDesignation ||
+                            'principal') as InstituteDesignation
+                        ]
+                      }
+                    />
                     <ReadOnlyField
                       label="Designation"
                       value={currentUser.designation}
@@ -1618,6 +1677,26 @@ export const ProfileModal: React.FC = () => {
                 )}
               </div>
 
+              {/* The bio belongs to EVERY designation (a Principal introduces
+                  their campus, an Owner-Teacher their own teaching) — it used
+                  to live inside the teaching block, so an institute admin
+                  could never write one. */}
+              {showsField('bio') && (
+                <div>
+                  <label htmlFor="profile-field-12" className={labelCls}>
+                    Bio
+                  </label>
+                  <textarea
+                    id="profile-field-12"
+                    className={`${inputCls} min-h-[72px] resize-y`}
+                    maxLength={300}
+                    value={draft.bio || ''}
+                    onChange={(e) => set('bio', e.target.value)}
+                    placeholder="A short intro students and parents will see."
+                  />
+                </div>
+              )}
+
               {role === 'student' && (
                 <div className={canSelectExam(draft.standardClass) ? 'grid grid-cols-2 gap-3' : ''}>
                   <div>
@@ -1876,8 +1955,9 @@ export const ProfileModal: React.FC = () => {
                 </div>
               )}
 
-              {isTeacher && (
+              {showsTeachingFields && (
                 <div className="space-y-3">
+                  {showsField('subjects') && (
                   <div>
                     <label className={labelCls}>Subjects You Teach</label>
                     <div className="flex flex-wrap gap-1.5">
@@ -1894,7 +1974,9 @@ export const ProfileModal: React.FC = () => {
                       })}
                     </div>
                   </div>
+                  )}
                   <div className="grid grid-cols-2 gap-3">
+                    {showsField('experience') && (
                     <div>
                       <label htmlFor="profile-field-9" className={labelCls}>
                         Experience
@@ -1907,6 +1989,8 @@ export const ProfileModal: React.FC = () => {
                         placeholder="e.g. 6 years, JEE Physics"
                       />
                     </div>
+                    )}
+                    {showsField('subject') && (
                     <div>
                       <label htmlFor="profile-field-10" className={labelCls}>
                         Department
@@ -1927,7 +2011,9 @@ export const ProfileModal: React.FC = () => {
                         ))}
                       </select>
                     </div>
+                    )}
                   </div>
+                  {showsField('qualifications') && (
                   <div>
                     <label htmlFor="profile-field-11" className={labelCls}>
                       Qualifications
@@ -1940,19 +2026,8 @@ export const ProfileModal: React.FC = () => {
                       placeholder="e.g. M.Sc Physics, B.Ed"
                     />
                   </div>
-                  <div>
-                    <label htmlFor="profile-field-12" className={labelCls}>
-                      Bio
-                    </label>
-                    <textarea
-                      id="profile-field-12"
-                      className={`${inputCls} min-h-[72px] resize-y`}
-                      maxLength={300}
-                      value={draft.bio || ''}
-                      onChange={(e) => set('bio', e.target.value)}
-                      placeholder="A short intro students and parents will see."
-                    />
-                  </div>
+                  )}
+                  {showsField('availability') && (
                   <div>
                     <label htmlFor="profile-field-13" className={labelCls}>
                       Availability / Office Hours
@@ -1968,11 +2043,58 @@ export const ProfileModal: React.FC = () => {
                       Shown to students so they know when to raise a doubt.
                     </p>
                   </div>
+                  )}
                 </div>
               )}
 
               {isAdmin && (
                 <div className="space-y-3">
+                  {/* What this account does INSIDE the institute. A founder
+                      teaches there AND runs it; a plain admin only runs it.
+                      Switching this is the difference between "I only manage"
+                      and "I also teach" — both are the same account. */}
+                  <div>
+                    <label htmlFor="profile-field-inst-role" className={labelCls}>
+                      Your Role In This Institute
+                    </label>
+                    <select
+                      id="profile-field-inst-role"
+                      className={inputCls}
+                      value={currentUser.instituteDesignation || 'principal'}
+                      onChange={(e) => {
+                        const next = e.target.value as InstituteDesignation;
+                        setDesignationMsg(null);
+                        void changeInstituteDesignation(next).then((res) => {
+                          setDesignationMsg(res);
+                          if (res.ok) {
+                            // The profile form follows the designation: the
+                            // fields it shows are re-derived from the new one.
+                            setDraft((prev) => ({ ...prev, instituteDesignation: next }));
+                          }
+                        });
+                      }}
+                    >
+                      {DESIGNATION_OPTIONS.map((opt) => (
+                        <option key={opt.value} value={opt.value}>
+                          {opt.label}
+                        </option>
+                      ))}
+                    </select>
+                    <p className="mt-1 text-xs text-slate-500">
+                      {DESIGNATION_HINTS[
+                        (currentUser.instituteDesignation || 'principal') as InstituteDesignation
+                      ] ||
+                        'What you do inside this institute — it decides which screens you get and which profile fields you fill.'}
+                    </p>
+                    {designationMsg && (
+                      <p
+                        className={`mt-1 text-xs ${designationMsg.ok ? 'text-emerald-300' : 'text-rose-300'}`}
+                      >
+                        {designationMsg.message}
+                      </p>
+                    )}
+                  </div>
+
                   <div>
                     <label htmlFor="profile-field-14" className={labelCls}>
                       Your Designation

@@ -206,6 +206,17 @@ export const WRITABLE_COLUMNS: Record<CollectionKey, string[]> = {
     'bio', 'qualifications', 'rating', 'totalRatings',
     'bloodGroup', 'phone', 'city', 'createdAt', 'enrolledBatches',
     'subject', 'subjects', 'experience', 'department', 'designation',
+    // What the person does INSIDE the campus: 'owner' | 'teacher' |
+    // 'director' | 'principal' | 'coordinator' | 'administrator'. Absent on
+    // legacy rows = a principal (the pre-existing behaviour).
+    //
+    // The column is still sent, because the SIGN-UP insert has to carry the
+    // designation the person picked. It is NOT the browser's to change: an
+    // UPDATE that touches it is reverted by the database (trigger
+    // `lock_profile_designation`, migration 20261015090000) — the server route
+    // `POST /api/institution/designation` is the only writer. Verified on a
+    // real engine: scripts/check-designation-guard.mjs.
+    'instituteDesignation',
     'availability', 'attemptYear', 'attemptStatus', 'relationship', 'notificationPrefs',
     'purchasedItems',
     // Deliberately NOT here — every affiliation column is owned by a

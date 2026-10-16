@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useHydratedQuestions } from '../../lib/useHydratedQuestions';
 import { useApp } from '../../context/AppContext';
-import { Question, Test, ResourceItem } from '../../types';
+import { Question, Test, ResourceItem, Batch, EnrolledStudent } from '../../types';
 import { validateMarketplaceItem, validateQuestion } from '../../lib/validate';
 import { primarySubject } from '../../lib/teacherSubject';
 import {
@@ -91,7 +91,11 @@ import {
   GraduationCap,
 } from 'lucide-react';
 import { avatarSrc } from '../../lib/avatar';
+import { isOwnerTeacher, hasTeachCap } from '../../lib/designations';
+import type { TeachCap } from '../../lib/designations';
 import { QuestionBankManager } from '../admin/QuestionBankManager';
+import { PortalSwitcher } from './PortalSwitcher';
+import { BecomeFounderCard } from './BecomeFounderCard';
 import { RichText } from '../../utils/mathRenderer';
 // Shared button vocabulary: five colour variants, one geometry (issue 3).
 import { Button } from '../ui/Button';
@@ -131,6 +135,8 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
     questions,
     hydrateQuestions,
     institution,
+    myBatches: contextMyBatches,
+    myBatchStudents: contextMyBatchStudents,
     setCurrentView,
     setActiveChannelId,
     marketplaceItems,
@@ -154,8 +160,28 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
    * name and student count as if the teacher were on that school's staff.
    */
   const isLinkedToInstitution =
-    Boolean(currentUser.institutionId) &&
-    institution.id === currentUser.institutionId;
+    Boolean(currentUser.institutionId) && currentUser.institutionId !== 'indep';
+
+  /**
+   * The campus this teacher belongs to.
+   *
+   * The owner reads the name from the institute row they own. A faculty
+   * member cannot read that row (RLS), so their profile carries the name —
+   * which is exactly what the "Add Faculty" link wrote on it.
+   */
+  const linkedInstitutionName =
+    (isLinkedToInstitution && institution.id === currentUser.institutionId ? institution.name : '') ||
+    currentUser.institutionName ||
+    '';
+
+  /**
+   * A FOUNDER: this account owns the institute (role stays
+   * 'institution_admin' — that is what the data layer trusts for owning the
+   * institution row) AND teaches there. Their teaching desk shows the campus
+   * batches, and the portal switcher lets them hop back to the campus
+   * console. A plain faculty member sees neither.
+   */
+  const isFounder = isOwnerTeacher(currentUser);
 
   /** Tests this teacher authored — the ones they are allowed to withdraw. */
   const myTests = tests.filter(
@@ -415,10 +441,19 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
   /** Mere published tests par ab tak hue total attempts. */
   const myTestIds = new Set(myTests.map((t) => t.id));
   const myTotalAttempts = (testAttempts || []).filter((a) => myTestIds.has(a.testId)).length;
-  /** Batches jinka teacher main hoon (institution roster se — shared default nahi). */
-  const myBatches = isLinkedToInstitution
-    ? institution.batches.filter((b) => b.teacherId === currentUser.id)
-    : [];
+  /**
+   * Batches jinka teacher main hoon.
+   *
+   * The context computes it; the defaults keep a consumer that renders the
+   * desk without the full provider (a test harness, a preview) honest —
+   * empty, never a crash.
+   *
+   * These come from the app context, which reads them from the institute row
+   * for the OWNER and from the server for a FACULTY member (who cannot read
+   * that row). The ownership check accepts the account uid OR the
+   * School-Connect ID — the roster stores the latter, and comparing it with
+   * the uid is why this list used to be empty for everybody.
+   */
 
   // FIX(m8): the faculty banner hardcoded a "New ★" badge and "0 Verified
   // Student Reviews" — a teacher with 500 reviews still showed New / 0.
@@ -469,11 +504,24 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
     count: myQuestionList.filter((q) => (q.difficulty || 'Medium') === level).length,
   }));
 
+  /**
+   * May this account use this part of the teaching desk?
+   *
+   * A faculty member (role = teacher) may use all of it. An institute
+   * account that also teaches may use what its designation grants.
+   */
+  const canTeach = (cap: TeachCap): boolean =>
+    currentUser.role === 'teacher' ? true : hasTeachCap(currentUser, cap);
+
+  /** The batches this account teaches. */
+  const myBatches: Batch[] = contextMyBatches || [];
+  /** The students sitting in those batches. */
+  const myBatchStudents: EnrolledStudent[] = contextMyBatchStudents || [];
+
   /** Learners on MY batches (shared-institution placeholder never counted). */
-  const myBatchStudents = myBatches.reduce(
-    (sum, b) => sum + (Number(b.studentCount) || 0),
-    0,
-  );
+  const myBatchStudentCount = myBatchStudents.length
+    ? myBatchStudents.length
+    : myBatches.reduce((sum, b) => sum + (Number(b.studentCount) || 0), 0);
 
   /** Average attempts per published test — "is anybody actually sitting these?" */
   const attemptsPerTest = myTests.length
@@ -1076,7 +1124,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
             <div className="min-w-0 space-y-1">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="text-xs font-bold px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 border border-purple-400/30">
-                  Faculty Desk
+                  {isFounder ? 'Teaching Desk' : 'Faculty Desk'}
                 </span>
                 <span className="text-xs text-slate-400 font-mono break-all">
                   ID: {currentUser.schoolConnectId}
@@ -1085,14 +1133,16 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
               {/* The H1 names the SCREEN. The teacher's name belongs in the
                   line below it — same rule the student dashboard follows. */}
               <h1 className="text-xl sm:text-2xl font-black tracking-tight text-white">
-                Faculty Dashboard
+                {isFounder ? 'Teaching Desk' : 'Faculty Dashboard'}
               </h1>
               <p className="text-xs sm:text-sm text-slate-300 break-words">
                 Welcome back, {currentUser.name}!{' '}
                 {currentUser.qualifications ? `${currentUser.qualifications} • ` : ''}
-                {isLinkedToInstitution
-                  ? `Faculty at ${institution.name}`
-                  : 'Independent faculty — not attached to an institution'}
+                {isFounder
+                  ? `Founder at ${institution.name} — you teach here and run the campus`
+                  : isLinkedToInstitution
+                    ? `Faculty at ${institution.name}`
+                    : 'Independent faculty — not attached to an institution'}
               </p>
             </div>
           </div>
@@ -1128,6 +1178,14 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
           </div>
         </div>
 
+        {/* A founder has a second portal (their campus console). The switch
+            renders nothing for a plain faculty member. */}
+        {isFounder && (
+          <div className="flex flex-wrap items-center gap-2">
+            <PortalSwitcher active="teaching" />
+          </div>
+        )}
+
         {/* ------------------------------------------------------------------
             Tab bar.
 
@@ -1154,17 +1212,26 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
               text-slate-400). Chip's `selected` prop adds aria-pressed, and
               aria-current keeps the tab-bar semantics the audit suite asserts. */}
           {([
-            { id: 'overview', label: 'Dashboard', count: null },
-            { id: 'batches', label: 'My Batches', count: myBatches.length || null },
+            { id: 'overview', label: 'Dashboard', count: null, cap: null },
+            { id: 'batches', label: 'My Batches', count: myBatches.length || null, cap: null },
             // FIX(T-005/T-006): entry point to manage questions already
             // published. "Add Question" could only ever create — there was no
             // way back in to correct or withdraw one.
-            { id: 'my-questions', label: 'Question Bank', count: myQuestions || null },
-            { id: 'create-question', label: 'Add Question', count: null },
-            { id: 'create-test', label: 'Create Test', count: null },
-            { id: 'doubts', label: 'Doubts', count: openDoubts.length || null },
-            { id: 'marketplace', label: 'Marketplace', count: myListings.length || null },
-          ] as const).map((tab) => (
+            { id: 'my-questions', label: 'Question Bank', count: myQuestions || null, cap: 'T1' as TeachCap },
+            { id: 'create-question', label: 'Add Question', count: null, cap: 'T1' as TeachCap },
+            { id: 'create-test', label: 'Create Test', count: null, cap: 'T2' as TeachCap },
+            { id: 'doubts', label: 'Doubts', count: openDoubts.length || null, cap: 'T3' as TeachCap },
+            { id: 'marketplace', label: 'Marketplace', count: myListings.length || null, cap: 'T4' as TeachCap },
+          ] as const)
+            // THE TABS FOLLOW THE TEACHING CAPS.
+            //
+            // A faculty member (role = teacher) does all of it. An institute
+            // account that also teaches only gets the halves its designation
+            // grants — a Director writes papers and resolves doubts, but does
+            // not run a marketplace. A tab that leads to a screen the guard
+            // bounces is a dead button.
+            .filter((tab) => !tab.cap || canTeach(tab.cap))
+            .map((tab) => (
             <Chip
               key={tab.id}
               selected={activeTab === tab.id}
@@ -1197,7 +1264,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
               </h2>
               <span className="text-xs text-purple-400 font-semibold">
                 {isLinkedToInstitution
-                  ? institution.name
+                  ? linkedInstitutionName
                   : 'Independent (no institution)'}
               </span>
             </div>
@@ -1480,6 +1547,12 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                 </span>
               </Button>
             ) : null}
+
+            {/* The Independent Teacher's next step: a teacher with no institute
+                cannot enrol a single student. This card promotes THIS account
+                into the institute they run (campus console + teaching desk).
+                It renders nothing for a founder or for attached faculty. */}
+            <BecomeFounderCard />
 
             {/* 4 Faculty Metric Cards — ek nazar me poora kaam.
                 Geometry/palette is copied verbatim from StudentDashboard's
@@ -1859,7 +1932,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                     <div className="flex justify-between gap-3 py-1 border-b border-slate-800">
                       <span className="text-slate-400 shrink-0">Assigned Institution:</span>
                       <span className="font-bold text-blue-400 min-w-0 truncate text-right">
-                        {isLinkedToInstitution ? institution.name : '—'}
+                        {isLinkedToInstitution ? linkedInstitutionName : '—'}
                       </span>
                     </div>
                     {/* "Active Learners" above is the whole campus. This row is
@@ -1871,7 +1944,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                       <span className="font-bold text-white">
                         {myBatches.length === 0
                           ? '—'
-                          : `${myBatchStudents} across ${myBatches.length} batch${
+                          : `${myBatchStudentCount} across ${myBatches.length} batch${
                               myBatches.length === 1 ? '' : 'es'
                             }`}
                       </span>

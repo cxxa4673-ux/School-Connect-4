@@ -29,6 +29,7 @@ import { navbarSlideDuration } from '../ui/animations';
 import { Button } from '../ui/Button';
 import { useTheme } from '../../context/ThemeContext';
 import { canSelectExam, examSwitchOptions, isSchoolOnly } from '../../lib/trackRules';
+import { isOwnerTeacher, designationOf, DESIGNATION_BADGES } from '../../lib/designations';
 
 /** Short, contextual labels for the compact signed-in mobile header. */
 const MOBILE_VIEW_TITLES: Partial<Record<AppView, string>> = {
@@ -325,8 +326,10 @@ export const Navbar: React.FC = () => {
                           : 'bg-amber-950/60 text-amber-300 border-amber-500/40'
                   }`}
                 >
+                  {/* An institute account carries its DESIGNATION — the one
+                      word that says whether it also teaches. */}
                   {currentUser.role === 'institution_admin'
-                    ? 'Campus Admin'
+                    ? DESIGNATION_BADGES[designationOf(currentUser)]
                     : currentUser.role}
                 </span>
               </div>
@@ -336,7 +339,9 @@ export const Navbar: React.FC = () => {
                   : currentUser.role === 'teacher'
                     ? 'Faculty & Class Batches Portal'
                     : currentUser.role === 'institution_admin'
-                      ? 'Campus CBT & Roster Management'
+                      ? isOwnerTeacher(currentUser)
+                        ? 'Campus & Teaching Desk'
+                        : 'Campus CBT & Roster Management'
                       : 'CBT Mock & AI Prep Workspace'}
               </span>
             </div>

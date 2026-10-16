@@ -166,7 +166,7 @@ export const PublicInstitutesView: React.FC = () => {
         <>
           <div className="flex items-center justify-between text-xs text-slate-500 mb-3 px-1">
             <span>
-              {visible.length} institute{visible.length !== 1 ? 's' : ''} · sab platform-verified
+              {visible.length} institute{visible.length !== 1 ? 's' : ''} · platform-verified + self-listed
             </span>
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">

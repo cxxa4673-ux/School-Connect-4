@@ -21,7 +21,12 @@ import {
   AlertTriangle,
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
-import { UserRole, ExamType, SubjectName, Institution } from '../../types';
+import { UserRole, ExamType, SubjectName, Institution, InstituteDesignation } from '../../types';
+import {
+  DEFAULT_INSTITUTE_DESIGNATION,
+  DESIGNATION_OPTIONS,
+  designationTeaches,
+} from '../../lib/designations';
 import { getStorageMode, isFirebaseConfigured } from '../../lib/config';
 import { validatePassword, validateLinkedId } from '../../lib/validate';
 import {
@@ -142,6 +147,13 @@ export const AuthCard: React.FC = () => {
   const [parentChildId, setParentChildId] = useState('');
   const [instType, setInstType] = useState<Institution['type']>('School');
   const [designation, setDesignation] = useState('Principal');
+  /**
+   * Institute-side role: 'admin' runs the campus, 'teacher' is a founder who
+   * teaches there AND runs it. Asked at sign-up because it decides which
+   * portal this account lands in — the campus console, the teaching desk, or
+   * both. See `src/lib/designations.ts`.
+   */
+  const [instituteDesignation, setInstituteDesignation] = useState<InstituteDesignation>(DEFAULT_INSTITUTE_DESIGNATION);
   const [instCity, setInstCity] = useState('');
   const [instYear, setInstYear] = useState('');
 
@@ -259,6 +271,13 @@ export const AuthCard: React.FC = () => {
 
   const strength = validatePassword(password);
   const effectiveRole: UserRole = entryType === 'institution' ? 'institution_admin' : role;
+  /**
+   * The founder: an institute account that also teaches. Its role string is
+   * still 'institution_admin' — that is what owns the institute row — and the
+   * institute role is what adds the teaching desk on top of the campus.
+   */
+  const isFounder =
+    effectiveRole === 'institution_admin' && designationTeaches(instituteDesignation);
 
   const clearMessages = () => {
     setError('');
@@ -442,10 +461,17 @@ export const AuthCard: React.FC = () => {
             : []
           : undefined,
       standardClass: effectiveRole === 'student' ? standardClass : undefined,
-      subject: effectiveRole === 'teacher' ? teacherSubject : undefined,
-      qualifications: effectiveRole === 'teacher' ? teacherQual.trim() || undefined : undefined,
-      experience: effectiveRole === 'teacher' ? teacherExp.trim() || undefined : undefined,
+      subject: effectiveRole === 'teacher' || isFounder ? teacherSubject : undefined,
+      qualifications:
+        effectiveRole === 'teacher' || isFounder ? teacherQual.trim() || undefined : undefined,
+      experience:
+        effectiveRole === 'teacher' || isFounder ? teacherExp.trim() || undefined : undefined,
       designation: effectiveRole === 'institution_admin' ? designation : undefined,
+      // The founder shape: an institute account that also teaches. The role
+      // string stays 'institution_admin' (that is what owns the institute row
+      // in the data layer) and this flag adds the teaching desk on top.
+      instituteDesignation:
+        effectiveRole === 'institution_admin' ? instituteDesignation : undefined,
       city: effectiveRole === 'institution_admin' ? instCity.trim() || undefined : undefined,
       institutionType: effectiveRole === 'institution_admin' ? instType : undefined,
       establishedYear,
@@ -911,64 +937,147 @@ export const AuthCard: React.FC = () => {
                 </div>
               )}
 
-              {/* Institution: type, your designation, city, year */}
+              {/* Institution: role in this institute, type, designation, city, year */}
               {entryType === 'institution' && (
-                <div className="grid grid-cols-2 gap-2">
+                <div className="space-y-3">
+                  {/* The question the whole feature hangs on: "which role is
+                      this account for?" A tuition owner who teaches their own
+                      batch must not have to lie in a designation dropdown —
+                      they pick Teacher / Founder here and get BOTH portals. */}
                   <div>
-                    <label className={labelCls} htmlFor="ac-inst-type">
-                      Type
-                    </label>
-                    <select
-                      id="ac-inst-type"
-                      aria-label="Institution type"
-                      value={instType}
-                      onChange={(e) => setInstType(e.target.value as Institution['type'])}
-                      className={selectCls}
+                    <span className={labelCls} id="ac-inst-role-label">
+                      Your role in this institute
+                    </span>
+                    <div
+                      className="grid grid-cols-1 min-[360px]:grid-cols-2 gap-2 -mt-2"
+                      role="radiogroup"
+                      aria-labelledby="ac-inst-role-label"
                     >
-                      {INSTITUTION_TYPES.map((t) => (
-                        <option key={t} value={t}>
-                          {t}
-                        </option>
+                      {DESIGNATION_OPTIONS.map((opt) => (
+                        <ChipChoice
+                          key={opt.value}
+                          role="radio"
+                          selected={instituteDesignation === opt.value}
+                          aria-checked={instituteDesignation === opt.value}
+                          onClick={() => {
+                            setInstituteDesignation(opt.value);
+                            // A founder IS a teacher — pre-fill the designation
+                            // so the form says what the person actually does.
+                            if (opt.value === 'teacher') setDesignation('Teacher');
+                            else if (designation === 'Teacher') setDesignation('Principal');
+                          }}
+                          className="flex-col items-start gap-1 min-h-16! w-full whitespace-normal text-left"
+                        >
+                          <span className="font-bold">{opt.label}</span>
+                          <span className="text-[12px] font-normal leading-snug text-left opacity-90">
+                            {opt.hint}
+                          </span>
+                        </ChipChoice>
                       ))}
-                    </select>
+                    </div>
                   </div>
-                  <div>
-                    <label className={labelCls} htmlFor="ac-designation">
-                      Your designation
-                    </label>
-                    <select
-                      id="ac-designation"
-                      aria-label="Your designation"
-                      value={designation}
-                      onChange={(e) => setDesignation(e.target.value)}
-                      className={selectCls}
-                    >
-                      {DESIGNATIONS.map((d) => (
-                        <option key={d} value={d}>
-                          {d}
-                        </option>
-                      ))}
-                    </select>
+
+                  <div className="grid grid-cols-2 gap-2">
+                    <div>
+                      <label className={labelCls} htmlFor="ac-inst-type">
+                        Type
+                      </label>
+                      <select
+                        id="ac-inst-type"
+                        aria-label="Institution type"
+                        value={instType}
+                        onChange={(e) => setInstType(e.target.value as Institution['type'])}
+                        className={selectCls}
+                      >
+                        {INSTITUTION_TYPES.map((t) => (
+                          <option key={t} value={t}>
+                            {t}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                    <div>
+                      <label className={labelCls} htmlFor="ac-designation">
+                        Your designation
+                      </label>
+                      <select
+                        id="ac-designation"
+                        aria-label="Your designation"
+                        value={designation}
+                        onChange={(e) => setDesignation(e.target.value)}
+                        className={selectCls}
+                      >
+                        {DESIGNATIONS.map((d) => (
+                          <option key={d} value={d}>
+                            {d}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                    <input
+                      aria-label="City"
+                      type="text"
+                      maxLength={60}
+                      placeholder="City (optional)"
+                      value={instCity}
+                      onChange={(e) => setInstCity(e.target.value)}
+                      className={`${inputCls} pl-3`}
+                    />
+                    <input
+                      aria-label="Established year"
+                      type="text"
+                      inputMode="numeric"
+                      maxLength={4}
+                      placeholder="Est. year (optional)"
+                      value={instYear}
+                      onChange={(e) => setInstYear(e.target.value.replace(/\D/g, ''))}
+                      className={`${inputCls} pl-3`}
+                    />
                   </div>
-                  <input
-                    aria-label="City"
-                    type="text"
-                    maxLength={60}
-                    placeholder="City (optional)"
-                    value={instCity}
-                    onChange={(e) => setInstCity(e.target.value)}
-                    className={`${inputCls} pl-3`}
-                  />
-                  <input
-                    aria-label="Established year"
-                    type="text"
-                    inputMode="numeric"
-                    maxLength={4}
-                    placeholder="Est. year (optional)"
-                    value={instYear}
-                    onChange={(e) => setInstYear(e.target.value.replace(/\D/g, ''))}
-                    className={`${inputCls} pl-3`}
-                  />
+
+                  {/* A founder teaches: the same subject / qualification
+                      fields the teacher sign-up asks for, so the teaching desk
+                      knows what they teach from day one. */}
+                  {designationTeaches(instituteDesignation) && (
+                    <div className="space-y-2">
+                      <div>
+                        <label className={labelCls} htmlFor="ac-inst-subject">
+                          Teaching subject
+                        </label>
+                        <select
+                          id="ac-inst-subject"
+                          aria-label="Teaching subject"
+                          value={teacherSubject}
+                          onChange={(e) => setTeacherSubject(e.target.value as SubjectName)}
+                          className={selectCls}
+                        >
+                          {TEACHER_SUBJECTS.map((sub) => (
+                            <option key={sub} value={sub}>
+                              {sub}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+                      <input
+                        aria-label="Qualifications"
+                        type="text"
+                        maxLength={120}
+                        placeholder="Qualifications (e.g. M.Sc Physics, B.Ed) — optional"
+                        value={teacherQual}
+                        onChange={(e) => setTeacherQual(e.target.value)}
+                        className={`${inputCls} pl-3`}
+                      />
+                      <input
+                        aria-label="Experience"
+                        type="text"
+                        maxLength={120}
+                        placeholder="Experience (e.g. 6 years teaching JEE) — optional"
+                        value={teacherExp}
+                        onChange={(e) => setTeacherExp(e.target.value)}
+                        className={`${inputCls} pl-3`}
+                      />
+                    </div>
+                  )}
                 </div>
               )}
             </>

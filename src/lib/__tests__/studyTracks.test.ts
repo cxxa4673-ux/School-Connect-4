@@ -195,13 +195,21 @@ describe('a student who joins a school AFTER signing up still gets their papers'
 });
 
 describe('non-student roles are untouched by the prep track', () => {
+  // The prep track (this file's subject) never changes what a staff member
+  // sees. The one exception is deliberate and belongs to the tuition-owner
+  // branch: a teacher could always AUTHOR a PYQ but could never read the bank
+  // — a gap, not a policy (the approved plan, G4).
   it('parents never get exam screens', () => {
     const parent = student({ role: 'parent', targetExam: undefined, standardClass: undefined });
     expect(seesPYQ(parent)).toBe(false);
   });
 
-  it('admins keep PYQ and teachers stay on the school side', () => {
+  it('admins keep PYQ, and a teacher may read the bank they publish from', () => {
     expect(seesPYQ(student({ role: 'institution_admin' }))).toBe(true);
-    expect(seesPYQ(student({ role: 'teacher', targetExam: 'JEE Main' }))).toBe(false);
+    // G4 (the approved plan): a teacher who composes papers out of the
+    // previous years' ones must be able to OPEN the bank. The prep-track work
+    // did not decide this — it only left the legacy rule alone — so the
+    // tuition-owner branch changes it on purpose, and says so here.
+    expect(seesPYQ(student({ role: 'teacher', targetExam: 'JEE Main' }))).toBe(true);
   });
 });

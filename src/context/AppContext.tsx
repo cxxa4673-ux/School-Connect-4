@@ -27,6 +27,8 @@ import {
   EnrolledStudent,
   EnrolledTeacher,
   ParentRelationship,
+  InstituteDesignation,
+  Batch,
 } from '../types';
 import {
   INITIAL_PROFILES,
@@ -55,12 +57,15 @@ import { mutatePlatformCatalog, mutatePlatformSyllabus } from '../services/platf
 import { readLinkedChildLocalSnapshot } from '../lib/linkedChildMirror';
 import { notificationService, setNotificationScope } from '../services/notificationService';
 import { adoptServerSessionFor } from '../services/authService';
-import { moveStudentOnServer, unenrollStudentOnServer } from '../services/institutionService';
+import { hasCampusCap, hasTeachCap, designationOf, DESIGNATION_LABELS, canSelfChangeDesignation } from '../lib/designations';
+import { batchBelongsToTeacher } from '../lib/batchOwnership';
+import { facultyCountWithOwner } from '../lib/faculty';
+import { moveStudentOnServer, unenrollStudentOnServer, becomeInstituteFounder as becomeInstituteFounderOnServer, linkFacultyOnServer, unlinkFacultyOnServer, fetchMyBatchesOnServer, changeDesignationOnServer } from '../services/institutionService';
 import { institutionLinkPost, requestInstitutionJoinOnServer, respondInstitutionJoinOnServer, inviteStudentOnServer, respondInstitutionInviteOnServer } from '../services/institutionLinkService';
 import { DEFAULT_EXAM_CATALOG, DEFAULT_CLASS_CATALOG, MAX_EXAM_NAME_LENGTH, catalogEntryId, mergeCatalogWithDefaults, normalizeExamName } from '../lib/examCatalog';
 import {
-  canAccessView,
   isViewAllowedForRole,
+  isViewAllowedForUser,
   ROLE_HOME,
   VIEW_ROLES,
   syncViewToUrl,
@@ -329,6 +334,8 @@ interface AppContextType {
     qualifications?: string;
     experience?: string;
     designation?: string;
+    /** Institute-side role: 'teacher' = a founder who teaches AND runs it. */
+    instituteDesignation?: InstituteDesignation;
     /** Parent onboarding: how they are related to the child (M7). */
     relationship?: ParentRelationship;
     institution?: {
@@ -368,6 +375,21 @@ interface AppContextType {
   // Institutions & Relationships
   institution: Institution;
   updateInstitution: (updates: Partial<Institution>) => void;
+  /** The batches THIS account teaches (owner or faculty member). */
+  myBatches: Batch[];
+  /** The students sitting in those batches. */
+  myBatchStudents: EnrolledStudent[];
+  /**
+   * The Independent Teacher upgrade: turn this teacher account into the
+   * institute they run (campus console + teaching desk). See
+   * `src/lib/designations.ts`.
+   */
+  becomeInstituteFounder: (payload: {
+    name: string;
+    type: Institution['type'];
+    city?: string;
+    establishedYear?: number;
+  }) => Promise<{ ok: boolean; message: string }>;
   sendChildLinkRequest: (schoolConnectId: string) => Promise<{ ok: boolean; message: string }>;
   acceptChildLinkRequest: (requestId: string) => Promise<{ ok: boolean; message: string }>;
   rejectChildLinkRequest: (requestId: string) => Promise<{ ok: boolean; message: string }>;
@@ -403,7 +425,9 @@ interface AppContextType {
   addStudentToInstitution: (studentId: string, batchId: string) => Promise<{ ok: boolean; message: string }>;
   addTeacherToInstitution: (teacherId: string) => Promise<{ ok: boolean; message: string }>;
   /** Inverse of `addTeacherToInstitution` — removes a roster row. */
-  removeTeacherFromInstitution: (teacherId: string) => { ok: boolean; message: string };
+  removeTeacherFromInstitution: (teacherId: string) => Promise<{ ok: boolean; message: string }>;
+  /** Change THIS account's institute designation (server-guarded). */
+  changeInstituteDesignation: (next: InstituteDesignation) => Promise<{ ok: boolean; message: string }>;
   /** Inverse of `addStudentToInstitution` — unenrol a student from a batch. */
   removeStudentFromInstitution: (studentId: string) => { ok: boolean; message: string };
   /** Move an enrolled student to another batch of this institution. */
@@ -1031,7 +1055,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const setCurrentView = React.useCallback(
     (view: AppView) => {
       const role = currentUser.role;
-      if (isViewAllowedForRole(view, role) && trackViewAllowed(view, currentUser)) {
+      // The USER-aware rule: a founder (an admin who also teaches) may open the
+      // teaching desk on top of the campus console. A plain admin still cannot
+      // — the role map is unchanged, the founder flag only adds the teaching
+      // screens for that one account. See `isViewAllowedForUser`.
+      if (isViewAllowedForUser(currentUser, view) && trackViewAllowed(view, currentUser)) {
         setCurrentViewState(view);
         // A legitimate navigation is exactly when the refusal notice has done
         // its job. (Clearing it from the correction effect instead would wipe it
@@ -1050,7 +1078,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       setBlockedView(view);
       syncViewToUrl(home, { replace: true });
     },
-    [currentUser.role]
+    // The whole profile is a dependency on purpose: the founder flag lives on
+    // it, so a profile that gains (or loses) the flag must re-bind this guard
+    // — otherwise the teaching desk would stay closed (or open) until a reload.
+    [currentUser]
   );
   // QA-STU-11 (2026-09-14 student sweep): the exam a student is working towards
   // used to live in the device-wide `sc_currentExam`, so whoever signed in next
@@ -1149,6 +1180,17 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       seedIfDemo(INITIAL_INSTITUTION, EMPTY_INSTITUTION)
     )
   );
+
+  /**
+   * The batches THIS teacher teaches, when they teach for somebody else.
+   *
+   * A faculty member cannot read the institute row (RLS keeps `institution_profile`
+   * to its owner), so their batches are fetched by a narrow server route that
+   * returns only their own batches and the students in them. The owner of an
+   * institute reads the same batches from the row they already own.
+   */
+  const [linkedBatches, setLinkedBatches] = useState<Batch[]>([]);
+  const [linkedBatchStudents, setLinkedBatchStudents] = useState<EnrolledStudent[]>([]);
 
   const [tests, setTests] = useState<Test[]>(() =>
     dropRetiredRecords(loadLocal(bootIsDemo ? 'tests' : `tests_${bootProfile?.id}`, seedIfDemo(INITIAL_TESTS, [] as Test[])))
@@ -2890,6 +2932,57 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       cancelled = true;
     };
   }, [browserOnline, currentUser.id, currentUser.role, currentUser.institutionId, currentUser.accountType, isAuthenticated, syncRetryCount]);
+  /**
+   * Load the batches a FACULTY member teaches.
+   *
+   * A teacher who is hired by an institute is linked to it (their profile
+   * carries the campus code), but the institute row itself is owner-only, so
+   * their batches have to come from the server. Without this their teaching
+   * desk said "Independent (no institution)" and showed no batches at all.
+   */
+  useEffect(() => {
+    let cancelled = false;
+    const isFaculty = currentUser.role === 'teacher' && !!currentUser.institutionId && currentUser.institutionId !== 'indep';
+    if (!isFaculty || getStorageModeFromConfig() !== 'supabase') {
+      setLinkedBatches([]);
+      setLinkedBatchStudents([]);
+      return;
+    }
+    fetchMyBatchesOnServer(currentUser as unknown as Record<string, unknown>)
+      .then((res) => {
+        if (cancelled || !res.ok) return;
+        setLinkedBatches((res.batches || []) as unknown as Batch[]);
+        setLinkedBatchStudents((res.students || []) as unknown as EnrolledStudent[]);
+      })
+      .catch(() => {
+        /* The desk simply stays empty — no invented numbers. */
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [currentUser.role, currentUser.institutionId, currentUser.id]);
+
+  /**
+   * MY batches — the ones this account teaches.
+   *
+   * The owner of an institute reads them from the row they own; a faculty
+   * member reads them from the server. The ownership check accepts the
+   * account uid OR the School-Connect ID, because the roster stores the
+   * latter (see `src/lib/batchOwnership.ts`).
+   */
+  const myBatches = React.useMemo(() => {
+    const source = currentUser.role === 'teacher' && linkedBatches.length ? linkedBatches : institution.batches;
+    if (!source?.length) return [] as Batch[];
+    return source.filter((b) => batchBelongsToTeacher(b, currentUser));
+  }, [institution.batches, linkedBatches, currentUser]);
+
+  /** The students sitting in MY batches. */
+  const myBatchStudents = React.useMemo(() => {
+    if (linkedBatchStudents.length) return linkedBatchStudents;
+    const ids = new Set(myBatches.map((b) => b.id));
+    return (institution.enrolledStudents || []).filter((r) => ids.has(r.batchId));
+  }, [myBatches, linkedBatchStudents, institution.enrolledStudents]);
+
 
   // ── Compact question bank (cloud mode) ───────────────────────────────────
   // id + tags for the current exam, from ONE `pyq_bank_stubs` RPC, cached in
@@ -3724,7 +3817,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       // portal that the state guard refuses to render (that silent divergence was
       // QA-STU-17 — `return` here looked safe but left URL, history and the user's
       // understanding all out of sync).
-      if (!canAccessView(currentUser?.role, next)) {
+      if (!isViewAllowedForUser(currentUser, next)) {
         setCurrentView(next);
         return;
       }
@@ -3765,7 +3858,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   useEffect(() => {
     if (!isAuthenticated || needsOnboarding) return;
     if (
-      !isViewAllowedForRole(currentView, currentUser.role) ||
+      !isViewAllowedForUser(currentUser, currentView) ||
       !trackViewAllowed(currentView, currentUser)
     ) {
       // Boot / role-change path (a stale or hand-typed `?view=` the setter never
@@ -4123,6 +4216,142 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     });
   };
 
+  /**
+   * CHANGE THE INSTITUTE DESIGNATION.
+   *
+   * A designation grants permissions, so it is NOT a profile field the browser
+   * may write: the `profiles` UPDATE policy is permissive, and a coordinator
+   * who could set their own designation could hand themselves the faculty
+   * roster and the public listing.
+   *
+   * The change therefore goes through the server (service role), which
+   * enforces the product rule:
+   *   - you may take TEACHING power for yourself (it is your own craft);
+   *   - you may not take CAMPUS power you do not already hold;
+   *   - the owner of the institute may set any designation on themselves.
+   */
+  const changeInstituteDesignation = async (
+    next: InstituteDesignation
+  ): Promise<{ ok: boolean; message: string }> => {
+    if (currentUser.role !== 'institution_admin') {
+      return { ok: false, message: 'Only an institute account has a designation.' };
+    }
+    if (designationOf(currentUser) === next) {
+      return { ok: true, message: 'No change to save.' };
+    }
+    if (getStorageModeFromConfig() === 'supabase') {
+      const res = await changeDesignationOnServer(
+        next,
+        undefined,
+        currentUser as unknown as Record<string, unknown>
+      );
+      if (!res.ok) return { ok: false, message: res.message };
+    } else {
+      // Local (demo) mode: the same rule, applied on the device. There is one
+      // admin account per demo institute, so the owner may set any
+      // designation on themselves.
+      if (!canSelfChangeDesignation(currentUser, next) && designationOf(currentUser) !== 'owner') {
+        return {
+          ok: false,
+          message: 'You cannot give yourself more campus powers. Ask the institute owner for that.',
+        };
+      }
+    }
+    updateUserProfile({ instituteDesignation: next });
+    return { ok: true, message: 'Designation updated.' };
+  };
+
+  /**
+   * "Become a founder" — the Independent Teacher upgrade.
+   *
+   * A teacher who runs their own tuition or coaching centre needs the campus
+   * console (batches, roster, staff, public listing) AND the teaching desk
+   * (papers, tests, doubts) from ONE account. This turns the account they
+   * already have into the institute they run — no second login, no lost
+   * history.
+   *
+   * The role string becomes 'institution_admin' (that is what the data layer
+   * trusts for "owns an institution row") and `instituteDesignation` becomes
+   * 'teacher' — the FOUNDER flag that opens the teaching desk on top of the
+   * campus console. See `src/lib/designations.ts`.
+   *
+   * In Supabase mode the promotion runs on the server: `profiles.role` is
+   * immutable to browser clients (migration 016 — a student must not be able
+   * to promote themselves), so the browser cannot write this row itself.
+   */
+  const becomeInstituteFounder = async (payload: {
+    name: string;
+    type: Institution['type'];
+    city?: string;
+    establishedYear?: number;
+  }): Promise<{ ok: boolean; message: string }> => {
+    const name = payload.name.trim();
+    if (!name) return { ok: false, message: 'Please enter your institute name.' };
+    const city = payload.city?.trim() || undefined;
+
+    // The institution basics are parked under the account's email, exactly
+    // like the sign-up path does — the institution scaffold effect reads this
+    // key to pick the type and city of the new record.
+    const parkBasics = () => {
+      saveLocal(`pendingInstitution_${(currentUser.email || '').trim().toLowerCase()}`, {
+        type: payload.type,
+        city,
+        establishedYear: payload.establishedYear,
+      });
+    };
+
+    if (getStorageModeFromConfig() === 'supabase') {
+      const res = await becomeInstituteFounderOnServer(
+        { name, type: payload.type, city, establishedYear: payload.establishedYear },
+        currentUser as unknown as Record<string, unknown>
+      );
+      if (!res.ok) return { ok: false, message: res.message };
+      const promoted = res.profile;
+      if (promoted) {
+        updateUserProfile({
+          role: promoted.role,
+          accountType: promoted.accountType,
+          instituteDesignation: promoted.instituteDesignation,
+          institutionId: promoted.institutionId,
+          institutionName: promoted.institutionName,
+          schoolConnectId: promoted.schoolConnectId,
+          city: promoted.city || city,
+        });
+      }
+      parkBasics();
+      // The role changed in THIS tick, so the guarded setter would still see
+      // the old (teacher) role and bounce the navigation back to the Faculty
+      // Desk. The view is legitimate for the NEW role, so write it directly
+      // and keep the address bar honest.
+      setCurrentViewState('institution-portal');
+      syncViewToUrl('institution-portal', { replace: true });
+      setBlockedView(null);
+      return { ok: true, message: res.message };
+    }
+
+    // Local (demo) mode: there is no backend to protect, so the promotion is
+    // a plain profile edit on this device.
+    const instituteCode = makeSchoolConnectId('INS');
+    updateUserProfile({
+      role: 'institution_admin',
+      accountType: 'institution',
+      instituteDesignation: 'teacher',
+      institutionId: instituteCode,
+      institutionName: name,
+      schoolConnectId: instituteCode,
+      city,
+      designation: currentUser.designation || 'Teacher',
+    });
+    parkBasics();
+    setCurrentViewState('institution-portal');
+    syncViewToUrl('institution-portal', { replace: true });
+    setBlockedView(null);
+    return {
+      ok: true,
+      message: `${name} is set up — you now have the campus console and the teaching desk.`,
+    };
+  };
+
   // --- Auth handlers (Supabase when configured, local demo otherwise) ---
 
   /**
@@ -4272,6 +4501,13 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         qualifications: payload.qualifications || prev.qualifications,
         experience: payload.experience || prev.experience,
         designation: payload.designation || prev.designation,
+        // The institute-side designation the person picked — the confirmation
+        // screen shows the identity they typed, and the account that is
+        // created carries the same one.
+        instituteDesignation:
+          payload.role === 'institution_admin'
+            ? payload.instituteDesignation || prev.instituteDesignation
+            : prev.instituteDesignation,
         city: payload.city || prev.city,
         schoolConnectId: `SC-${roleCode}-0000`,
       }));
@@ -4325,6 +4561,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     qualifications?: string;
     experience?: string;
     designation?: string;
+    instituteDesignation?: InstituteDesignation;
     relationship?: ParentRelationship;
     /** Institution-admin onboarding: the institution record they run. */
     institution?: {
@@ -4357,6 +4594,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         name: data.name?.trim() || prev.name,
         role: data.role,
         accountType: data.role === 'institution_admin' ? 'institution' : prev.accountType || 'independent',
+        // The institute-side role. 'teacher' = a founder: this account runs
+        // the campus AND teaches there, so it gets both portals.
+        instituteDesignation:
+          data.role === 'institution_admin'
+            ? data.instituteDesignation || prev.instituteDesignation
+            : prev.instituteDesignation,
         targetExam:
           (nextEnrolledExams && nextEnrolledExams.length ? nextEnrolledExams[0] : undefined) ||
           data.targetExam ||
@@ -4386,6 +4629,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           name: next.name,
           role: next.role,
           accountType: next.accountType,
+          instituteDesignation: next.instituteDesignation,
           targetExam: next.targetExam,
           enrolledExams: next.enrolledExams,
           standardClass: next.standardClass,
@@ -4647,10 +4891,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   };
 
   const updateInstitution = (updates: Partial<Institution>) => {
-    // F2: admin-only. Both real callers are already admin-gated at the UI
+    // F2: campus-only. Both real callers are already view-gated at the UI
     // (InstitutionDashboard + ProfileModal's isAdmin section); this stops any
     // future cross-role path from rewriting the shared institution.
-    if (currentUser.role !== 'institution_admin') return;
+    // The gate is the CAPABILITY (any campus cap), not the role string: a
+    // coordinator runs the campus, so they may edit it.
+    if (!hasCampusCap(currentUser, 'C1')) return;
     setInstitution((prev) => ({ ...prev, ...updates }));
   };
 
@@ -5226,9 +5472,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     studentId: string,
     batchId: string
   ): Promise<{ ok: boolean; message: string }> => {
-    // F2: admin-only (the InstitutionDashboard caller is now view-guarded too).
-    if (currentUser.role !== 'institution_admin') {
-      return { ok: false, message: 'Only an institution admin can enroll students.' };
+    // C2 (Students) — the capability, not the role: a coordinator runs the
+    // roster, a principal does not need a second rule to remember.
+    if (!hasCampusCap(currentUser, 'C2')) {
+      return { ok: false, message: 'Your designation does not include managing students.' };
     }
     const cleanId = studentId.trim().toUpperCase();
     const batch = institution.batches.find((b) => b.id === batchId);
@@ -5575,8 +5822,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     requestId: string,
     batchId?: string
   ): Promise<{ ok: boolean; message: string }> => {
-    if (currentUser.role !== 'institution_admin') {
-      return { ok: false, message: 'Only an institution admin can approve join requests.' };
+    if (!hasCampusCap(currentUser, 'C2')) {
+      return { ok: false, message: 'Your designation does not include approving join requests.' };
     }
     const req = (institution.joinRequests || []).find((r) => r.id === requestId);
     if (!req) return { ok: false, message: 'This request no longer exists. It may already be handled.' };
@@ -5604,8 +5851,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const rejectStudentJoinRequest = async (
     requestId: string
   ): Promise<{ ok: boolean; message: string }> => {
-    if (currentUser.role !== 'institution_admin') {
-      return { ok: false, message: 'Only an institution admin can reject join requests.' };
+    if (!hasCampusCap(currentUser, 'C2')) {
+      return { ok: false, message: 'Your designation does not include rejecting join requests.' };
     }
     const req = (institution.joinRequests || []).find((r) => r.id === requestId);
     if (!req) return { ok: false, message: 'This request no longer exists.' };
@@ -5683,13 +5930,22 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
    * has something true to render (the old version returned a bare boolean and
    * stored only an ID, so no name ever appeared).
    */
+  /**
+   * The faculty count of this campus.
+   *
+   * The owner counts as faculty when their designation makes them teach — a
+   * one-person tuition must never advertise "0 teachers".
+   */
+  const facultyCountNow = facultyCountWithOwner(institution, currentUser);
+
   const addTeacherToInstitution = async (
     teacherId: string
   ): Promise<{ ok: boolean; message: string }> => {
     const cleanId = teacherId.trim().toUpperCase();
-    // Role gate — see addStudentToInstitution.
-    if (currentUser.role !== 'institution_admin') {
-      return { ok: false, message: 'Only an institution admin can manage the faculty roster.' };
+    // Capability gate — hiring faculty is C4. The role alone is not enough
+    // any more: a coordinator runs batches and students, but not the roster.
+    if (!hasCampusCap(currentUser, 'C4')) {
+      return { ok: false, message: 'Your designation does not include managing the faculty roster.' };
     }
     if (!cleanId) return { ok: false, message: 'Enter the teacher’s School-Connect ID.' };
 
@@ -5711,6 +5967,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       avatar?: string;
     };
     let profile: FacultyHit | null = null;
+    /** The teacher's own account id — needed to link them to this campus. */
+    let teacherUid: string | null = null;
     if (getStorageModeFromConfig() === 'supabase') {
       const hit = await findProfileBySchoolConnectId(cleanId);
       if (!hit) return { ok: false, message: `No account found with ID ${cleanId}.` };
@@ -5718,6 +5976,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         return { ok: false, message: `${cleanId} belongs to a ${hit.role} account, not a teacher.` };
       }
       profile = hit as unknown as FacultyHit;
+      teacherUid = (hit as { id?: string }).id || null;
     } else {
       const local = findLocalProfileBySchoolConnectId(cleanId);
       if (local) {
@@ -5725,6 +5984,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           return { ok: false, message: `${cleanId} belongs to a ${local.role} account, not a teacher.` };
         }
         profile = local as unknown as FacultyHit;
+        teacherUid = local.id || null;
       } else if (isDemoUser(currentUser)) {
         const dirHit = TEACHERS_DIRECTORY.find((t) => (t.schoolConnectId || '').toUpperCase() === cleanId);
         if (!dirHit) return { ok: false, message: `No account found with ID ${cleanId}.` };
@@ -5735,6 +5995,23 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           message: `No account found with ID ${cleanId}. The teacher must register on this device first.`,
         };
       }
+    }
+
+    // LINK THE TEACHER TO THE INSTITUTE.
+    //
+    // The roster row below lives on the OWNER's institute row, but the
+    // teacher's own account has to learn that it now belongs to a campus —
+    // otherwise their teaching desk still says "Independent (no institution)"
+    // and their batches stay invisible. That is a write on ANOTHER account's
+    // profile, so it goes through the server's service role.
+    if (getStorageModeFromConfig() === 'supabase') {
+      const linked = await linkFacultyOnServer(cleanId, currentUser as unknown as Record<string, unknown>);
+      if (!linked.ok) return { ok: false, message: linked.message };
+    } else if (teacherUid) {
+      patchLocalProfileById(teacherUid, {
+        institutionId: institution.schoolConnectId || institution.id,
+        institutionName: institution.name,
+      });
     }
 
     const record: EnrolledTeacher = {
@@ -5751,7 +6028,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       const prevTeachers = Array.isArray(prev.teachers) ? prev.teachers : [];
       return {
         ...prev,
-        totalTeachers: prevTeachers.length + 1,
+        // The owner counts as faculty when they teach, so the campus never
+        // advertises "0 teachers" for a tuition that runs on one person.
+        totalTeachers: facultyCountWithOwner({ enrolledTeachers: prev.enrolledTeachers }, currentUser) + 1,
         teachers: [...prevTeachers, record.teacherId],
         enrolledTeachers: [...(prev.enrolledTeachers || []), record],
       };
@@ -5761,13 +6040,29 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   };
 
   /** Remove a faculty member from this institution's roster (the inverse). */
-  const removeTeacherFromInstitution = (teacherId: string): { ok: boolean; message: string } => {
+  const removeTeacherFromInstitution = async (
+    teacherId: string
+  ): Promise<{ ok: boolean; message: string }> => {
     const cleanId = teacherId.trim().toUpperCase();
+    if (!hasCampusCap(currentUser, 'C4')) {
+      return { ok: false, message: 'Your designation does not include managing the faculty roster.' };
+    }
     const row = (institution.enrolledTeachers || []).find((r) => (r.teacherId || '').toUpperCase() === cleanId);
     if (!row) return { ok: false, message: `${cleanId} is not on the faculty roster.` };
+
+    // Unlink the teacher's account too, so they are not left pointing at a
+    // campus that no longer has them on its roster.
+    if (getStorageModeFromConfig() === 'supabase') {
+      await unlinkFacultyOnServer(cleanId, currentUser as unknown as Record<string, unknown>);
+    } else {
+      const local = findLocalProfileBySchoolConnectId(cleanId);
+      if (local?.id) {
+        patchLocalProfileById(local.id, { institutionId: undefined, institutionName: undefined });
+      }
+    }
     setInstitution((prev) => ({
       ...prev,
-      totalTeachers: Math.max(0, (Array.isArray(prev.teachers) ? prev.teachers : []).length - 1),
+      totalTeachers: Math.max(0, facultyCountNow - 1),
       teachers: (Array.isArray(prev.teachers) ? prev.teachers : []).filter((id) => (id || '').toUpperCase() !== cleanId),
       enrolledTeachers: (prev.enrolledTeachers || []).filter((r) => (r.teacherId || '').toUpperCase() !== cleanId),
     }));
@@ -5792,8 +6087,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     toBatchId: string
   ): Promise<{ ok: boolean; message: string }> => {
     const cleanId = studentId.trim().toUpperCase();
-    if (currentUser.role !== 'institution_admin') {
-      return { ok: false, message: 'Only an institution admin can move students between batches.' };
+    if (!hasCampusCap(currentUser, 'C2')) {
+      return { ok: false, message: 'Your designation does not include moving students.' };
     }
     const roster = institution.enrolledStudents || [];
     const row = roster.find((r) => (r.studentId || '').toUpperCase() === cleanId);
@@ -5875,8 +6170,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   const removeStudentFromInstitution = (studentId: string): { ok: boolean; message: string } => {
     const cleanId = studentId.trim().toUpperCase();
-    if (currentUser.role !== 'institution_admin') {
-      return { ok: false, message: 'Only an institution admin can unenrol students.' };
+    if (!hasCampusCap(currentUser, 'C2')) {
+      return { ok: false, message: 'Your designation does not include removing students.' };
     }
     const row = (institution.enrolledStudents || []).find((r) => (r.studentId || '').toUpperCase() === cleanId);
     if (!row) return { ok: false, message: `${cleanId} is not on this institution’s roster.` };
@@ -8165,6 +8460,9 @@ id: uniqueLocalId('msg_ai'),
         updateStudentTrack,
         institution,
         updateInstitution,
+        myBatches,
+        myBatchStudents,
+        becomeInstituteFounder,
         sendChildLinkRequest,
         acceptChildLinkRequest,
         rejectChildLinkRequest,
@@ -8173,6 +8471,7 @@ id: uniqueLocalId('msg_ai'),
         refreshLinkStatus,
         childMirror,
         refreshChildMirror,
+        changeInstituteDesignation,
         addStudentToInstitution,
         addTeacherToInstitution,
         removeTeacherFromInstitution,

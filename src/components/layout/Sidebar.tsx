@@ -8,6 +8,7 @@ import { avatarSrc } from '../../lib/avatar';
 import { isDemoUser } from '../../lib/userScope';
 import { getStorageMode, canSwitchRoles } from '../../lib/config';
 import { primarySubject } from '../../lib/teacherSubject';
+import { isOwnerTeacher, hasCampusCap, hasTeachCap, designationOf, DESIGNATION_LABELS } from '../../lib/designations';
 import { Button } from '../ui/Button';
 import { LEGAL_PAGE_ORDER, LEGAL_VIEW_FOR_DOC, type LegalDocId } from '../../data/legalContent';
 
@@ -261,6 +262,9 @@ export const Sidebar: React.FC = () => {
   const teacherPrimaryItems: NavItem[] = [
     { id: 'teacher-portal', label: 'Dashboard', icon: LayoutDashboard, badge: teacherDoubtBadge, badgeColor: 'bg-rose-500/20 text-rose-300 border-rose-500/30' },
     { id: 'doubt-chat', label: 'Chat', icon: HelpCircle, badge: chatUnreadBadge, badgeColor: 'bg-rose-500/20 text-rose-300 border-rose-500/30' },
+    // The PYQ bank. A teacher could always AUTHOR a paper, but had no way to
+    // read the previous years' ones — that was a gap, not a policy.
+    { id: 'pyq', label: 'Previous Year Questions (PYQs)', icon: FileQuestion },
     // Badge is the teacher's REAL subject (profile) — not a hardcoded "Physics".
     { id: 'syllabus', label: 'Student Syllabus Mastery Matrix', icon: MapPin, badge: primarySubject(currentUser), badgeColor: 'bg-purple-500/20 text-purple-300 border-purple-500/30' },
     { id: 'test-series', label: 'Classroom Tests', icon: ListChecks },
@@ -282,17 +286,60 @@ export const Sidebar: React.FC = () => {
     { id: 'institutes', label: 'Explore Institutes', icon: Compass },
   ];
 
+  /**
+   * The founder's second group: the teaching desk.
+   *
+   * Only the entries the campus list does NOT already carry — the library,
+   * the store and the seller's panel are in `institutionMenuItems` as well,
+   * and listing them twice would put the same destination in two groups. The
+   * teaching desk itself (questions, tests, doubts) is the one destination
+   * an institute account could not open before, which is exactly what the
+   * founder flag adds.
+   */
+  const founderTeachingItems: NavItem[] = [
+    { id: 'teacher-portal', label: 'Teaching Desk', icon: LayoutDashboard, badge: teacherDoubtBadge, badgeColor: 'bg-rose-500/20 text-rose-300 border-rose-300/30' },
+    ...(hasTeachCap(currentUser, 'T3')
+      ? [{ id: 'doubt-chat', label: 'Chat', icon: HelpCircle, badge: chatUnreadBadge, badgeColor: 'bg-rose-500/20 text-rose-300 border-rose-300/30' } as NavItem]
+      : []),
+    ...(hasTeachCap(currentUser, 'T2')
+      ? [{ id: 'test-series', label: 'Classroom Tests', icon: ListChecks } as NavItem]
+      : []),
+    ...(hasTeachCap(currentUser, 'T5')
+      ? [{ id: 'syllabus', label: 'Student Syllabus Mastery Matrix', icon: MapPin, badge: primarySubject(currentUser), badgeColor: 'bg-purple-500/20 text-purple-300 border-purple-500/30' } as NavItem]
+      : []),
+  ];
+
   // Institution Admin Navigation Items
+  //
+  // DESIGNATION-AWARE (2026-10-15): which campus screens a person sees is
+  // decided by their institute designation, not by their role alone. A
+  // coordinator runs batches, students and tests — they are not shown the
+  // faculty roster or the public listing, because they may not open them, and
+  // a visible-but-dead entry is worse than an absent one.
   const institutionMenuItems: NavItem[] = [
     { id: 'institution-portal', label: 'Campus Overview', icon: LayoutDashboard, badge: institution.type, badgeColor: 'bg-amber-500/20 text-amber-300 border-amber-500/30' },
-    { id: 'institution-batches', label: 'Active Batches', icon: Building2, badge: institutionBatchBadge, badgeColor: 'bg-amber-500/20 text-amber-300 border-amber-500/30' },
-    { id: 'institution-students', label: 'Enrolled Students', icon: Users, badge: institutionStudentBadge, badgeColor: 'bg-blue-500/20 text-blue-300 border-blue-500/30' },
-    { id: 'institution-faculty', label: 'Faculty Showcase', icon: GraduationCap, badge: institutionTeacherBadge, badgeColor: 'bg-purple-500/20 text-purple-300 border-purple-500/30' },
-    { id: 'institution-tests', label: 'Campus CBT Exams & Ranks', icon: Award },
-    { id: 'institution-public-profile', label: 'Public Profile', icon: Globe, badge: (institution.listingStatus || 'off') === 'approved' ? 'LIVE' : (institution.listingStatus || 'off') === 'pending' ? '⏳' : 'New', badgeColor: (institution.listingStatus || 'off') === 'approved' ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30' : 'bg-indigo-500/20 text-indigo-300 border-indigo-500/30' },
-    { id: 'institution-join-requests', label: 'Join Requests', icon: UserPlus },
+    ...(hasCampusCap(currentUser, 'C1')
+      ? [{ id: 'institution-batches', label: 'Active Batches', icon: Building2, badge: institutionBatchBadge, badgeColor: 'bg-amber-500/20 text-amber-300 border-amber-500/30' } as NavItem]
+      : []),
+    ...(hasCampusCap(currentUser, 'C2')
+      ? [{ id: 'institution-students', label: 'Enrolled Students', icon: Users, badge: institutionStudentBadge, badgeColor: 'bg-blue-500/20 text-blue-300 border-blue-500/30' } as NavItem]
+      : []),
+    ...(hasCampusCap(currentUser, 'C3')
+      ? [{ id: 'institution-tests', label: 'Campus CBT Exams & Ranks', icon: Award } as NavItem]
+      : []),
+    ...(hasCampusCap(currentUser, 'C4')
+      ? [{ id: 'institution-faculty', label: 'Faculty Showcase', icon: GraduationCap, badge: institutionTeacherBadge, badgeColor: 'bg-purple-500/20 text-purple-300 border-purple-500/30' } as NavItem]
+      : []),
+    ...(hasCampusCap(currentUser, 'C5')
+      ? [
+        { id: 'institution-public-profile', label: 'Public Profile', icon: Globe, badge: (institution.listingStatus || 'off') === 'approved' ? 'LIVE' : (institution.listingStatus || 'off') === 'pending' ? '⏳' : 'New', badgeColor: (institution.listingStatus || 'off') === 'approved' ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30' : 'bg-indigo-500/20 text-indigo-300 border-indigo-500/30' } as NavItem,
+        { id: 'institution-join-requests', label: 'Join Requests', icon: UserPlus } as NavItem,
+      ]
+      : []),
+    ...(hasCampusCap(currentUser, 'C6')
+      ? [{ id: 'institution-settings', label: 'Exams & Classes', icon: Settings } as NavItem]
+      : []),
     { id: 'institutes', label: 'Explore Institutes', icon: Compass },
-    { id: 'institution-settings', label: 'Exams & Classes', icon: Settings },
     { id: 'pyq', label: 'Previous Year Questions (PYQs)', icon: FileQuestion },
     { id: 'ncert', label: 'Library', icon: Library },
     { id: 'seller-panel', label: 'Meri Books / Bikri', icon: BadgeIndianRupee },
@@ -605,15 +652,32 @@ export const Sidebar: React.FC = () => {
 
         {/* 4. INSTITUTION ADMIN ONLY NAVIGATION */}
         {currentUser.role === 'institution_admin' && (
-          <div className={NAV_GROUP}>
-            {renderSectionHeading(
-              'sidebar-campus-heading',
-              'Institutional Command',
-              'text-amber-400',
-              <Building2 className="w-3.5 h-3.5 text-amber-400" aria-hidden="true" />,
+          <>
+            <div className={NAV_GROUP}>
+              {renderSectionHeading(
+                'sidebar-campus-heading',
+                'Institutional Command',
+                'text-amber-400',
+                <Building2 className="w-3.5 h-3.5 text-amber-400" aria-hidden="true" />,
+              )}
+              {renderNavList(institutionMenuItems, 'sidebar-campus-heading')}
+            </div>
+
+            {/* A FOUNDER (an admin who also teaches) gets a second group for
+                the teaching desk. The entries here are the ones the campus
+                role does not already carry, so nothing is listed twice. */}
+            {isOwnerTeacher(currentUser) && (
+              <div className={NAV_GROUP}>
+                {renderSectionHeading(
+                  'sidebar-founder-heading',
+                  'Teaching Desk',
+                  'text-purple-400',
+                  <GraduationCap className="w-3.5 h-3.5 text-purple-400" aria-hidden="true" />,
+                )}
+                {renderNavList(founderTeachingItems, 'sidebar-founder-heading')}
+              </div>
             )}
-            {renderNavList(institutionMenuItems, 'sidebar-campus-heading')}
-          </div>
+          </>
         )}
 
       </div>
@@ -647,12 +711,17 @@ export const Sidebar: React.FC = () => {
         {currentUser.role === 'institution_admin' && (
           <div className="p-2.5 rounded-lg bg-amber-950/40 border border-amber-500/20 text-xs">
             <div className="flex items-center gap-1.5 text-amber-300 font-semibold mb-1">
-              <Building2 className="w-3.5 h-3.5 text-amber-400" />
-              <span>Institute Hub</span>
+              {isOwnerTeacher(currentUser) ? (
+                <GraduationCap className="w-3.5 h-3.5 text-purple-400" />
+              ) : (
+                <Building2 className="w-3.5 h-3.5 text-amber-400" />
+              )}
+              <span>{isOwnerTeacher(currentUser) ? 'Founder Hub' : `${DESIGNATION_LABELS[designationOf(currentUser)]} Hub`}</span>
             </div>
             <p className="text-xs text-slate-400 leading-snug">
               {/* Real institution name + live roster count — no hardcoded academy/figures. */}
-              Managing <strong className="text-slate-200">{currentUser.institutionName || institution?.name || 'your institution'}</strong>
+              {isOwnerTeacher(currentUser) ? 'Teaching and running ' : 'Managing '}
+              <strong className="text-slate-200">{currentUser.institutionName || institution?.name || 'your institution'}</strong>
               {institution?.totalStudents > 0 && <> • {institution.totalStudents.toLocaleString('en-IN')} enrolled aspirants</>}.
             </p>
           </div>

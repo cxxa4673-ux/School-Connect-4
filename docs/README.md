@@ -44,6 +44,8 @@ When a report and the code disagree, the code wins.
 | [FIX_QUESTIONS_SAFE_DELETED_AT.md](FIX_QUESTIONS_SAFE_DELETED_AT.md) | `questions_safe.deleted_at does not exist` sync error |
 | [FIX_PROFILES_PERMISSION_DENIED.md](FIX_PROFILES_PERMISSION_DENIED.md) | `permission denied for table profiles` (RLS/grants) |
 | [STAFF_SCOPING_FIX.md](STAFF_SCOPING_FIX.md) | Staff scoped to their own institution |
+| [PLAN_FINAL_TUITION_OWNER.md](PLAN_FINAL_TUITION_OWNER.md) | The plan of record for the tuition-owner model: the audit (A1–A9), the gaps (E1–E3, G7–G12), the six decisions (D1–D6), the phases (P1–P8) and the test plan |
+| [INDEPENDENT_TEACHER.md](INDEPENDENT_TEACHER.md) | **The tuition owner** — the six institute designations and the capability matrix, the two sign-up paths, the Campus ⇄ Teaching switcher, the owner-as-faculty rule, the three listing levels, the server routes (`become-founder`, `designation`, `faculty`, `my-batches`) and the deploy order |
 | [CHAT_SCHEMA_CHECK_HOWTO.md](CHAT_SCHEMA_CHECK_HOWTO.md) | Step-by-step chat schema + Realtime check (`npm run check:chat`) |
 | [CHAT_FIX_2026-09-10.md](CHAT_FIX_2026-09-10.md) / [CHAT_DELIVERY_2026-09-11.md](CHAT_DELIVERY_2026-09-11.md) | Why chat silently failed, and the delivery fixes |
 
