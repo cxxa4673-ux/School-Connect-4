@@ -176,7 +176,10 @@ function charWidth(ch: string, size: number): number {
 export function measureText(text: string, fontSize: number, bold = false): number {
   let w = 0;
   for (const ch of text) w += charWidth(ch, fontSize);
-  return w * (bold ? 1.08 : 1.03);
+  // Safety margin: the sheet renders in the reader's system font, which is a
+  // touch wider than this table for bold labels and dashes. Under-measuring is
+  // what pushes a branch label past its pill, so err on the wide side.
+  return w * (bold ? 1.15 : 1.08);
 }
 
 /**
