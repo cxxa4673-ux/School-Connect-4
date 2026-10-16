@@ -9,6 +9,7 @@ import {
   ResourceItem,
   SyllabusChapter,
 } from '../types';
+import { isSchoolLinked } from './trackRules';
 
 /**
  * Known seed/demo user IDs and emails used solely for local sandbox testing.
@@ -197,7 +198,12 @@ export function filterScopedTests(tests: Test[], user: UserProfile): Test[] {
 
     // Role: Student
     if (user.role === 'student') {
-      if (user.accountType === 'institution') {
+      // School side is decided by `institutionId` (trackRules.isSchoolLinked),
+      // NOT by `accountType`: that column is stamped at sign-up and is never
+      // updated when a student joins an institution later, so an independent
+      // sign-up who later linked a school was shown the Classroom Tests menu
+      // and an empty list — every paper filtered out by this very branch.
+      if (isSchoolLinked(user)) {
         const userInstId = user.institutionId;
         // Institutional student: can see tests from their specific institution OR public non-institutional tests
         if (userInstId && t.institutionId === userInstId) return true;
@@ -439,7 +445,10 @@ export function getScopedQueryFilter(collection: string, user: UserProfile): Rec
       if (user.role === 'teacher') {
         return instId ? { institution_id: instId } : { author_id: user.id };
       }
-      if (user.role === 'student' && user.accountType === 'institution' && instId) {
+      if (user.role === 'student' && isSchoolLinked(user) && instId) {
+        // Same school rule as `filterScopedTests` — this used to ask the server
+        // for school papers only when `accountType === 'institution'`, so a
+        // student who joined a school after signing up never received them.
         return { institution_id: instId };
       }
       return undefined;

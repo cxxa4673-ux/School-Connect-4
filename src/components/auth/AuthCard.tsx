@@ -128,7 +128,10 @@ export const AuthCard: React.FC = () => {
   const [view, setView] = useState<View>('form');
   const [entryType, setEntryType] = useState<'independent' | 'institution'>('independent');
   const [role, setRole] = useState<UserRole>('student');
-  const [targetExam, setTargetExam] = useState<ExamType>('JEE Main');
+  // '' = "only my school / class" (see UserProfile.enrolledExams). Exam prep is
+  // optional: leaving this pre-answered as JEE Main is how a Class 12
+  // school-only student ended up on a competitive-exam track they never chose.
+  const [targetExam, setTargetExam] = useState<ExamType | ''>('');
   const [standardClass, setStandardClass] = useState<string>('Class 12');
   const [institutionName, setInstitutionName] = useState('');
   const [name, setName] = useState('');
@@ -424,10 +427,20 @@ export const AuthCard: React.FC = () => {
       role: effectiveRole,
       accountType: entryType,
       institutionName: entryType === 'institution' ? institutionName.trim() || undefined : undefined,
-      // Class 1–8 has no entrance track — never stamp the picker's default
-      // (JEE Main) on a junior student; they work in Boards.
+      // Class 1–8 has no entrance track — never stamp an entrance exam on a
+      // junior student; they work in Boards. `''` (no exam) is a real answer.
       targetExam:
-        effectiveRole === 'student' && !canSelectExam(standardClass) ? 'Boards' : targetExam,
+        effectiveRole === 'student'
+          ? canSelectExam(standardClass) && targetExam
+            ? targetExam
+            : 'Boards'
+          : targetExam || undefined,
+      enrolledExams:
+        effectiveRole === 'student'
+          ? canSelectExam(standardClass) && targetExam
+            ? [targetExam]
+            : []
+          : undefined,
       standardClass: effectiveRole === 'student' ? standardClass : undefined,
       subject: effectiveRole === 'teacher' ? teacherSubject : undefined,
       qualifications: effectiveRole === 'teacher' ? teacherQual.trim() || undefined : undefined,
@@ -814,7 +827,7 @@ export const AuthCard: React.FC = () => {
                     <label className={labelCls} htmlFor="ac-exam">
                       Target exam
                     </label>
-                    <ExamTrackPicker id="ac-exam" value={targetExam} onChange={setTargetExam} className={selectCls} />
+                    <ExamTrackPicker id="ac-exam" value={targetExam} onChange={setTargetExam} allowNone className={selectCls} />
                   </div>
                   )}
                   <div>

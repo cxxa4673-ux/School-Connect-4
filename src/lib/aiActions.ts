@@ -19,8 +19,9 @@
  *     deliberately refused — so "a button that does nothing" cannot come back.
  */
 import type { AppView } from '../context/AppContext';
-import type { UserRole } from '../types';
+import type { UserProfile, UserRole } from '../types';
 import { canRoleView } from './viewRoute';
+import { trackViewAllowed } from './trackRules';
 
 export type ResolvedAiAction =
   | { kind: 'view'; view: AppView }
@@ -77,9 +78,21 @@ export function isLiveAiAction(action: string | undefined, role: UserRole | unde
   return resolveAiAction(action, role) !== null;
 }
 
+/**
+ * `profile` is optional and additive: existing callers keep the role-only
+ * behaviour (`aiSuggestedActions.test.ts` pins that), and a caller that HAS the
+ * signed-in profile gets the track check too. Without it a school-only student
+ * could still be handed an "Open PYQs" chip — the one view the router refuses
+ * for them (trackRules.trackViewAllowed), so the chip bounced them to their
+ * dashboard with a "stayed locked" notice instead of doing what it said.
+ */
 export function resolveAiAction(
   action: string | undefined | null,
-  role: UserRole | undefined | null
+  role: UserRole | undefined | null,
+  profile?: Pick<
+    UserProfile,
+    'role' | 'targetExam' | 'standardClass' | 'enrolledExams' | 'institutionId'
+  > | null
 ): ResolvedAiAction {
   if (!action) return null;
 
@@ -90,6 +103,8 @@ export function resolveAiAction(
   if (!entry) return null; // unknown or deliberately refused
 
   const view = typeof entry === 'function' ? entry(role || 'student') : entry;
-  // A chip must not exist for a view the router will refuse.
+  // A chip must not exist for a view the router will refuse — by ROLE, or (when
+  // the profile is supplied) by the student's own track.
+  if (profile && !trackViewAllowed(view, profile)) return null;
   return canRoleView(role, view) ? { kind: 'view', view } : null;
 }

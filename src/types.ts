@@ -103,6 +103,31 @@ export interface UserProfile {
   schoolConnectId: string; // e.g. "SC-STU-4821"
   avatar: string;
   targetExam?: ExamType;
+  /**
+   * PREP TRACK — the exams this learner is actually preparing for.
+   *
+   * `standardClass` above is the SCHOOL track and every student has it; this
+   * list is the exam-preparation track and it is deliberately OPTIONAL and
+   * PLURAL. Three states, and the difference matters on every screen:
+   *
+   *   - `undefined`  → legacy/un-migrated profile. The exam track falls back to
+   *                    `targetExam` (old behaviour) so nobody loses PYQ on the
+   *                    first load after this field shipped.
+   *   - `[]`         → SCHOOL ONLY. The student studies their own class /
+   *                    board syllabus: no PYQ Explorer, no exam switcher, no
+   *                    "exam select" nagging. Class 1–8 lands here by design
+   *                    (no entrance track), and a Class 9–12 student whose
+   *                    sign-up said "not preparing for any exam" lands here
+   *                    too.
+   *   - `['JEE Main', …]` → one or more exam tracks. A school-linked student
+   *                    keeps their school screens AND these; switching the
+   *                    active exam in the navbar only re-scopes the view, it
+   *                    does not throw the other exams away.
+   *
+   * Read it through `trackRules.enrolledExamsFor()` — never branch on the raw
+   * field, or a legacy profile silently becomes a school-only one.
+   */
+  enrolledExams?: ExamType[];
   standardClass?: string; // e.g. "Class 12", "Class 11", "Dropper Batch"
   institutionId?: string;
   institutionName?: string;

@@ -21,6 +21,7 @@ vi.mock('../../context/AppContext', () => ({ useApp: () => ctx, useOptionalApp: 
 vi.mock('../../services/analytics', () => ({ trackEvent: vi.fn(), initAnalytics: vi.fn() }));
 
 import { AuthCard } from '../../components/auth/AuthCard';
+import { NO_EXAM_VALUE } from '../../components/auth/ExamTrackPicker';
 import { DEFAULT_CLASS_CATALOG, DEFAULT_EXAM_CATALOG, mergeCatalogWithDefaults } from '../../lib/examCatalog';
 
 const optionsOf = (label: string) =>
@@ -36,12 +37,17 @@ describe('sign-up card offers the onboarding choices', () => {
     // Same derivation the onboarding page uses: curated catalogue first, then
     // every exam the context offers — nothing from the context list is dropped.
     const exams = optionsOf('Target exam');
-    expect(exams).toEqual(mergeCatalogWithDefaults(ctx.availableExams, DEFAULT_EXAM_CATALOG));
+    // The catalogue PLUS the school-only answer (`NO_EXAM_VALUE` = ''): exam
+    // prep is optional (UserProfile.enrolledExams), so "prepare for nothing but
+    // my class" is a first-class choice on both doors, not a missing value.
+    expect(exams).toEqual([NO_EXAM_VALUE, ...mergeCatalogWithDefaults(ctx.availableExams, DEFAULT_EXAM_CATALOG)]);
     for (const ex of ctx.availableExams) expect(exams).toContain(ex);
     expect(optionsOf('Class')).toEqual(mergeCatalogWithDefaults(ctx.classes, DEFAULT_CLASS_CATALOG));
     expect(optionsOf('Class').slice(0, 12)).toEqual(DEFAULT_CLASS_CATALOG.slice(0, 12));
-    // Defaults stay sensible.
-    expect((screen.getByLabelText('Target exam') as HTMLSelectElement).value).toBe('JEE Main');
+    // Defaults stay sensible — and the exam default is now "none chosen":
+    // pre-selecting JEE Main is what put a school-only student on an entrance
+    // track they never picked.
+    expect((screen.getByLabelText('Target exam') as HTMLSelectElement).value).toBe(NO_EXAM_VALUE);
     expect((screen.getByLabelText('Class') as HTMLSelectElement).value).toBe('Class 12');
   });
 
@@ -76,7 +82,7 @@ describe('sign-up card offers the onboarding choices', () => {
     ctx.classes = [];
     try {
       render(<AuthCard />);
-      expect(optionsOf('Target exam')).toEqual(DEFAULT_EXAM_CATALOG);
+      expect(optionsOf('Target exam')).toEqual([NO_EXAM_VALUE, ...DEFAULT_EXAM_CATALOG]);
       expect(optionsOf('Class')).toEqual(DEFAULT_CLASS_CATALOG);
     } finally {
       ctx.availableExams = saved.exams;

@@ -92,6 +92,27 @@ describe('resolveAiAction', () => {
     expect(resolveAiAction('OPEN_DOUBTS', 'student')).toEqual({ kind: 'view', view: 'doubt-chat' });
   });
 
+  it('a school-only student is not offered a chip for a view the router refuses', () => {
+    const schoolOnly = {
+      role: 'student' as const,
+      standardClass: 'Class 12',
+      enrolledExams: [],
+    };
+    const onExamTrack = { ...schoolOnly, enrolledExams: ['JEE Main'] as const };
+    // No profile → role-only behaviour, unchanged.
+    expect(resolveAiAction('OPEN_PYQS', 'student')).toEqual({ kind: 'view', view: 'pyq' });
+    expect(resolveAiAction('OPEN_PYQS', 'student', onExamTrack as never)).toEqual({
+      kind: 'view',
+      view: 'pyq',
+    });
+    expect(resolveAiAction('OPEN_PYQS', 'student', schoolOnly as never)).toBeNull();
+    // The school-side views a student keeps are unaffected.
+    expect(resolveAiAction('OPEN_SYLLABUS', 'student', schoolOnly as never)).toEqual({
+      kind: 'view',
+      view: 'syllabus',
+    });
+  });
+
   it('an unknown or empty action resolves to nothing', () => {
     expect(resolveAiAction('TELEPORT_TO_MOON', 'student')).toBeNull();
     expect(resolveAiAction(undefined, 'student')).toBeNull();
@@ -104,7 +125,12 @@ describe('the chips are actually rendered (QA-STU-16’s other half)', () => {
   it('ConnectAIAssistant reads suggestedActions and closes the panel on navigate', () => {
     const panel = read('src/components/ai/ConnectAIAssistant.tsx');
     expect(panel).toMatch(/msg\.suggestedActions/);
-    expect(panel).toMatch(/resolveAiAction\(act\.action, currentUser\?\.role\)/);
+    // The profile rides along so a chip the student's OWN track refuses (a
+    // school-only student being offered "Open PYQs") is never rendered —
+    // role-only resolution could not see that.
+    expect(panel).toMatch(
+      /resolveAiAction\(act\.action, currentUser\?\.role, currentUser\)/,
+    );
     expect(panel).toMatch(/if \(!resolved\) return null;/); // no dead button
     expect(panel).toMatch(/setIsAIAssistantOpen\(false\)/); // navigation is visible
     // …and the field is no longer unread anywhere in the app.

@@ -1,6 +1,7 @@
 import React from 'react';
 import { Button } from '../ui/Button';
 import { useApp } from '../../context/AppContext';
+import { canSelectExam, isSchoolOnly } from '../../lib/trackRules';
 import { ShieldQuestion, X } from 'lucide-react';
 
 /**
@@ -15,6 +16,21 @@ import { ShieldQuestion, X } from 'lucide-react';
 export const BlockedViewNotice: React.FC = () => {
   const { blockedView, dismissBlockedView, currentUser } = useApp();
   if (!blockedView) return null;
+
+  /**
+   * A refused track view is not "that link was for another role".
+   *
+   * `pyq` is refused when the student is on the SCHOOL track (an empty prep
+   * list, or a Class 1–8 profile). That is their own account, so the role
+   * wording below ("a screen for another part of School-Connect") would be
+   * nonsense — and worse, it would hide the way to turn the screen on.
+   */
+  const trackNotice =
+    blockedView === 'pyq' && isSchoolOnly(currentUser)
+      ? canSelectExam(currentUser.standardClass)
+        ? 'Previous Year Questions belongs to the exam-prep track, and you are on the school / class track. Profile → Exam prep me exam add karo — PYQs usi ke liye khulte hain.'
+        : 'Previous Year Questions belongs to the exam-prep track. Class 1–8 has no entrance-exam track, so your scope stays the school / class syllabus.'
+      : null;
 
   const owner = blockedView.startsWith('teacher-')
     ? 'a teacher'
@@ -38,9 +54,13 @@ export const BlockedViewNotice: React.FC = () => {
         <strong className="font-semibold text-amber-200">
           {blockedView.replace(/[-_]/g, ' ')}
         </strong>{' '}
-        is a screen for {owner} — it stayed locked for your{' '}
-        {currentUser?.role ? currentUser.role.replace('_', ' ') : 'student'} account, so here&apos;s
-        your own dashboard instead.
+        {trackNotice ?? (
+          <>
+            is a screen for {owner} — it stayed locked for your{' '}
+            {currentUser?.role ? currentUser.role.replace('_', ' ') : 'student'} account, so
+            here&apos;s your own dashboard instead.
+          </>
+        )}
       </p>
       <Button
         variant="ghost"

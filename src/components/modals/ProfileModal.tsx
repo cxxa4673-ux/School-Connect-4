@@ -455,6 +455,32 @@ export const ProfileModal: React.FC = () => {
     setEditError(null);
   };
 
+  /**
+   * Prep-track chips (Student, Class 9–12/Dropper).
+   *
+   * The draft is a UserProfile, so a LEGACY profile (`enrolledExams` unset)
+   * shows the exam its `targetExam` implies — the student sees what they are
+   * actually on — but nothing is written until they touch a chip, because the
+   * save path diffs the draft against the profile.
+   */
+  const draftEnrolledExams = Array.isArray(draft.enrolledExams)
+    ? draft.enrolledExams
+    : draft.targetExam
+      ? [draft.targetExam]
+      : [];
+  const examChoices = Array.from(
+    new Set<ExamType>([...draftEnrolledExams, ...(availableExams || [])]),
+  );
+  const toggleDraftExam = (exam: ExamType) => {
+    const next = draftEnrolledExams.includes(exam)
+      ? draftEnrolledExams.filter((e) => e !== exam)
+      : [...draftEnrolledExams, exam];
+    // The first entry is the active exam (trackRules.effectiveExamFor), so keep
+    // targetExam in step with the list instead of leaving them contradictory.
+    set('enrolledExams', next);
+    set('targetExam', next[0] || 'Boards');
+  };
+
   const toggleSubject = (subject: SubjectName) => {
     const current = draft.subjects || (draft.subject ? [draft.subject] : []);
     const next = current.includes(subject)
@@ -552,7 +578,12 @@ export const ProfileModal: React.FC = () => {
     const profilePatch = changedFields(draft, editBase.current.profile);
     // Class/exam edits go through the track-aware path so a student moved to
     // Class 1–8 is not left on a stale "JEE Main" (see trackRules.effectiveExamFor).
-    if (role === 'student' && ('standardClass' in profilePatch || 'targetExam' in profilePatch)) {
+    if (
+      role === 'student' &&
+      ('standardClass' in profilePatch ||
+        'targetExam' in profilePatch ||
+        'enrolledExams' in profilePatch)
+    ) {
       (updateStudentTrack ?? updateUserProfile)(profilePatch);
     } else {
       updateUserProfile(profilePatch);
@@ -1589,28 +1620,6 @@ export const ProfileModal: React.FC = () => {
 
               {role === 'student' && (
                 <div className={canSelectExam(draft.standardClass) ? 'grid grid-cols-2 gap-3' : ''}>
-                  {canSelectExam(draft.standardClass) && (
-                  <div>
-                    <label htmlFor="profile-field-5" className={labelCls}>
-                      Target Exam
-                    </label>
-                    <select
-                      id="profile-field-5"
-                      className={inputCls}
-                      value={draft.targetExam || ''}
-                      onChange={(e) =>
-                        set('targetExam', e.target.value as ExamType)
-                      }
-                    >
-                      <option value="">Not set</option>
-                      {availableExams.map((ex) => (
-                        <option key={ex} value={ex}>
-                          {ex}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-                  )}
                   <div>
                     <label htmlFor="profile-field-6" className={labelCls}>
                       Class
@@ -1623,8 +1632,11 @@ export const ProfileModal: React.FC = () => {
                         const nextClass = e.target.value;
                         set('standardClass', nextClass);
                         // Class 1–8 has no entrance track: the (now hidden)
-                        // exam field must not keep a competitive exam alive.
-                        if (nextClass && !canSelectExam(nextClass)) set('targetExam', 'Boards');
+                        // exam picker must not keep a competitive exam alive.
+                        if (nextClass && !canSelectExam(nextClass)) {
+                          set('targetExam', 'Boards');
+                          set('enrolledExams', []);
+                        }
                       }}
                     >
                       <option value="">Not set</option>
@@ -1635,7 +1647,52 @@ export const ProfileModal: React.FC = () => {
                       ))}
                     </select>
                   </div>
-                  <p className="col-span-2 text-xs text-slate-400">For school studies, choose Boards and your actual class (1–12). Choose JEE/NEET or another entrance only if you are preparing for it. Attempt details are optional.</p>
+                  {canSelectExam(draft.standardClass) ? (
+                    <div className="col-span-2">
+                      {/* Prep track (UserProfile.enrolledExams): a LIST, and an
+                          empty one is the legitimate "school / class only"
+                          answer. A single <select> could not express either —
+                          it forced exactly one exam and offered no way to say
+                          "I am not preparing for any". */}
+                      <span className={labelCls} id="profile-exams-label">
+                        Exam prep (PYQ) — optional, pick any
+                      </span>
+                      <div
+                        role="group"
+                        aria-labelledby="profile-exams-label"
+                        className="flex flex-wrap gap-2"
+                      >
+                        {examChoices.map((exam) => (
+                          <Chip
+                            key={exam}
+                            selected={draftEnrolledExams.includes(exam)}
+                            onClick={() => toggleDraftExam(exam)}
+                          >
+                            {exam}
+                          </Chip>
+                        ))}
+                        <Chip
+                          selected={draftEnrolledExams.length === 0}
+                          onClick={() => {
+                            set('enrolledExams', []);
+                            set('targetExam', 'Boards');
+                          }}
+                        >
+                          No exam — school / class only
+                        </Chip>
+                      </div>
+                      <p className="mt-1 text-xs text-slate-400">
+                        {draftEnrolledExams.length === 0
+                          ? 'Only your class / board study: PYQ Explorer and exam mocks stay hidden until you add an exam.'
+                          : 'School screens and these exam tracks run side by side — nothing is replaced.'}
+                      </p>
+                    </div>
+                  ) : (
+                    <p className="col-span-2 text-xs text-slate-400">
+                      Class 1–8 has no entrance exam — you are on the school / board track.
+                    </p>
+                  )}
+                  <p className="col-span-2 text-xs text-slate-400">Choose JEE/NEET or another entrance only if you are preparing for it. Attempt details are optional.</p>
                   <div className="col-span-2">
                     <label htmlFor="profile-attempt-status" className={labelCls}>Attempt status (optional)</label>
                     <select id="profile-attempt-status" className={inputCls} value={draft.attemptStatus || ''} onChange={e => set('attemptStatus', e.target.value)}>

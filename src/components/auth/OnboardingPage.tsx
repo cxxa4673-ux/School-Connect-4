@@ -40,7 +40,21 @@ export const OnboardingPage: React.FC = () => {
   } = useApp();
 
   const [role, setRole] = useState<UserRole>('student');
-  const [targetExam, setTargetExam] = useState<ExamType>('JEE Main');
+  // Prep track is OPTIONAL: '' = "only my school / class", which is what a
+  // student who is not preparing for an entrance exam should be able to say
+  // without being parked on the JEE Main default. See trackRules.enrolledExamsFor.
+  //
+  // It STARTS from the profile, because the wizard rewrites the track when it
+  // finishes: a student who picked NEET UG on the sign-up form and then tapped
+  // through the wizard used to have that choice silently replaced by whatever
+  // this field defaulted to ("JEE Main" before, "no exam" in the first cut of
+  // the prep-track change). Mirroring the profile means tapping through changes
+  // nothing — an explicit "No exam" is a deliberate click.
+  const [targetExam, setTargetExam] = useState<ExamType | ''>(() => {
+    const list = currentUser.enrolledExams;
+    if (Array.isArray(list)) return list[0] ?? '';
+    return currentUser.targetExam ?? '';
+  });
   const [standardClass, setStandardClass] = useState('Class 12');
   // Exam track is for Class 9-12 + Dropper only; younger students never see
   // the target-exam field (trackRules.canSelectExam).
@@ -176,7 +190,19 @@ export const OnboardingPage: React.FC = () => {
       completeOnboarding({
         role,
         targetExam:
-          role === 'student' ? (examEligible ? targetExam : 'Boards') : undefined,
+          role === 'student'
+            ? examEligible && targetExam
+              ? targetExam
+              : 'Boards'
+            : undefined,
+        // Explicit prep list — an empty list is the school-only answer, and it
+        // is what hides the PYQ Explorer for this student.
+        enrolledExams:
+          role === 'student'
+            ? examEligible && targetExam
+              ? [targetExam]
+              : []
+            : undefined,
         standardClass: role === 'student' ? standardClass : undefined,
         name: name.trim(),
         subject: role === 'teacher' ? teacherSubject : undefined,
@@ -363,9 +389,15 @@ export const OnboardingPage: React.FC = () => {
                     >
                       Target Exam
                     </label>
-                    <ExamTrackPicker id="onboarding-field-2" value={targetExam} onChange={setTargetExam} className={inputCls} />
+                    <ExamTrackPicker
+                      id="onboarding-field-2"
+                      value={targetExam}
+                      onChange={setTargetExam}
+                      allowNone
+                      className={inputCls}
+                    />
                     <p className="mt-1 text-xs text-slate-500">
-                      Exam prep (PYQ) isi exam ke liye khulega.
+                      Exam prep (PYQ) isi exam ke liye khulega. Sirf class padhte ho? &quot;No exam&quot; chuno.
                     </p>
                   </div>
                   )}
@@ -631,9 +663,13 @@ export const OnboardingPage: React.FC = () => {
               {role === 'student' && (
                 <>
                   {examEligible && (
-                  <div className="flex justify-between">
-                    <span className="text-slate-400">Target Exam</span>
-                    <span className="text-white">{targetExam}</span>
+                  <div className="flex justify-between gap-4">
+                    <span className="text-slate-400 shrink-0">Target Exam</span>
+                    {/* `''` is a real answer ("no exam"), so the review step has
+                        to SAY so instead of printing an empty cell. */}
+                    <span className="text-white text-right">
+                      {targetExam || 'No exam — school / class only'}
+                    </span>
                   </div>
                   )}
                   <div className="flex justify-between">

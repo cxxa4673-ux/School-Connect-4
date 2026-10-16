@@ -1761,7 +1761,7 @@ export const ConnectAIAssistant: React.FC = () => {
                                 {msg
                                   .suggestedActions!.slice(0, 3)
                                   .map((act) => {
-                                    const resolved = resolveAiAction(act.action, currentUser?.role);
+                                    const resolved = resolveAiAction(act.action, currentUser?.role, currentUser);
                                     if (!resolved) return null;
                                     return (
                                       <Chip key={`${msg.id}-${act.action}`} data-ai-action={act.action} onClick={() =>
