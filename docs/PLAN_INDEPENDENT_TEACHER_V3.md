@@ -1,6 +1,7 @@
 # PLAN v3 — "Tuition Owner": ek account, tuition ki asli identity + teacher ki saari taakat
 
 > **Status: plan only. Koi code change nahi.**
+> **SUPERSEDED — is plan ka kaam ho gaya.** Asli plan-of-record `docs/PLAN_FINAL_TUITION_OWNER.md` (v4) hai; wahi implement hua hai. Ye file sirf design ke itihas ke liye bachi hai (`institutionRole` ki jagah aakhir me `institute_designation` aaya).
 > Ye plan PR #184 ke upar hai. PR #184 ka **core sahi** hai — ismein 5 cheezein fix karni hain.
 
 ---

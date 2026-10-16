@@ -45,6 +45,7 @@ import {
 import { getSupabase, createEphemeralAuthClient } from '../lib/supabase';
 import { validatePassword, type ScIdRole } from '../lib/validate';
 import { makeSchoolConnectId } from '../lib/schoolConnectId';
+import { isInstituteDesignation } from '../lib/designations';
 import { issueLocalCode, checkLocalCode } from '../lib/localOtp';
 import { normalizePhoneE164 } from './phoneAuthService';
 import {
@@ -296,7 +297,7 @@ function signupMetadata(p: SignupPayload): Record<string, unknown> {
 }
 
 /** Read the optional profile strings a sign-up parked in user metadata. */
-function metadataProfileExtras(userMetadata?: Record<string, unknown> | null): Partial<UserProfile> {
+export function metadataProfileExtras(userMetadata?: Record<string, unknown> | null): Partial<UserProfile> {
   const str = (...keys: string[]): string | undefined => {
     for (const k of keys) {
       const v = userMetadata?.[k];
@@ -314,12 +315,11 @@ function metadataProfileExtras(userMetadata?: Record<string, unknown> | null): P
     experience: str('experience'),
     designation: str('designation'),
     city: str('city'),
-    // Only the two known values are honoured — a hand-edited metadata blob
-    // must not be able to invent a third institute role.
-    instituteDesignation:
-      instituteRole === 'teacher' || instituteRole === 'admin'
-        ? (instituteRole as InstituteDesignation)
-        : undefined,
+    // Only the SIX known designations are honoured — a hand-edited metadata
+    // blob must not be able to invent a seventh, and a real one must never be
+    // dropped: a 'director' read back as "no designation" silently demoted
+    // them to a legacy principal on the next page load.
+    instituteDesignation: isInstituteDesignation(instituteRole) ? instituteRole : undefined,
   };
 }
 
@@ -688,8 +688,14 @@ function buildProfile(p: SignupPayload, id?: string): UserProfile {
   };
 }
 
-/** Map a Supabase `profiles` row (snake_case) to the app's UserProfile. */
-function mapProfileRow(p: Record<string, unknown>): UserProfile {
+/**
+ * Map a Supabase `profiles` row (snake_case) to the app's UserProfile.
+ *
+ * Exported so the read path can be pinned by a test: a designation that the
+ * server stored must survive the trip back into the app, or a director
+ * silently becomes a legacy principal after a reload.
+ */
+export function mapProfileRow(p: Record<string, unknown>): UserProfile {
   return {
     id: String(p.id ?? ''),
     name: String(p.name ?? ''),
@@ -698,10 +704,11 @@ function mapProfileRow(p: Record<string, unknown>): UserProfile {
     accountType: (p.account_type as 'independent' | 'institution') || 'independent',
     // The founder flag. A row that predates the column (or carries anything
     // else) is a plain admin — the flag is opt-in, never inferred.
-    instituteDesignation:
-      p.institute_designation === 'teacher' || p.institute_designation === 'admin'
-        ? (p.institute_designation as InstituteDesignation)
-        : undefined,
+    // The same six-key rule as the metadata path: every real designation
+    // survives the round trip, a junk value never becomes one.
+    instituteDesignation: isInstituteDesignation(p.institute_designation)
+      ? p.institute_designation
+      : undefined,
     schoolConnectId: String(p.school_connect_id ?? ''),
     avatar: String(p.avatar ?? ''),
     targetExam: (p.target_exam as ExamType) || undefined,
@@ -735,6 +742,13 @@ export interface PendingSignup {
   name: string;
   role?: UserRole;
   accountType?: 'independent' | 'institution';
+  /**
+   * The institute-side designation the visitor picked at sign-up. It is parked
+   * with the rest of the identity so a cold start (the server lost the code
+   * record) still stamps the account with the right designation instead of
+   * dropping it.
+   */
+  instituteDesignation?: InstituteDesignation;
   /** Epoch ms when the attempt was parked (0 = written by an older build). */
   at?: number;
 }
@@ -746,7 +760,13 @@ export interface PendingSignup {
  */
 const PENDING_IDENTITY_TTL_MS = 24 * 60 * 60 * 1000;
 
-function writePendingSignup(email: string, name: string, role?: UserRole, accountType?: PendingSignup['accountType']): void {
+function writePendingSignup(
+  email: string,
+  name: string,
+  role?: UserRole,
+  accountType?: PendingSignup['accountType'],
+  instituteDesignation?: InstituteDesignation
+): void {
   try {
     const payload: PendingSignup = {
       email: email.trim().toLowerCase(),
@@ -755,6 +775,7 @@ function writePendingSignup(email: string, name: string, role?: UserRole, accoun
     };
     if (role) payload.role = role;
     if (accountType) payload.accountType = accountType;
+    if (instituteDesignation) payload.instituteDesignation = instituteDesignation;
     localStorage.setItem(PENDING_SIGNUP_KEY, JSON.stringify(payload));
   } catch {
     /* ignore */
@@ -773,6 +794,9 @@ function readPendingSignup(): PendingSignup | null {
         name: parsed.name,
         role: typeof parsed.role === 'string' ? (parsed.role as UserRole) : undefined,
         accountType: parsed.accountType === 'independent' || parsed.accountType === 'institution' ? parsed.accountType : undefined,
+        instituteDesignation: isInstituteDesignation(parsed.instituteDesignation)
+          ? parsed.instituteDesignation
+          : undefined,
         at: typeof parsed.at === 'number' && Number.isFinite(parsed.at) ? parsed.at : 0,
       };
     }
@@ -905,7 +929,7 @@ export async function signup(payload: SignupPayload): Promise<AuthResult> {
         // Park the typed identity ONLY now that this attempt is the live one
         // (no conflict above, no duplicate here), so a failed/duplicate
         // signup can never overwrite another attempt's name.
-        writePendingSignup(email, payload.name, payload.role, payload.accountType);
+        writePendingSignup(email, payload.name, payload.role, payload.accountType, payload.instituteDesignation);
         // PERMANENT FIX for "Gmail par OTP hi nahi aata": also ask OUR server to
         // mail its own 6-digit code. Supabase's built-in mailer is rate-limited
         // and its default "Confirm signup" template has no `{{ .Token }}`, so
@@ -964,7 +988,7 @@ export async function signup(payload: SignupPayload): Promise<AuthResult> {
   // minted.
   const profile = buildProfile(payload);
   await saveDemoAccount(email, profile, payload.password, existing, false);
-  writePendingSignup(email, payload.name, payload.role, payload.accountType);
+  writePendingSignup(email, payload.name, payload.role, payload.accountType, payload.instituteDesignation);
   // Register the account on the server too, so the API knows this login exists
   // (and so the protected endpoints have a credential once the code is
   // redeemed). Best effort — an unreachable server must not block sign-up.
@@ -2397,6 +2421,8 @@ export interface SignupCodeMeta {
   experience?: string;
   designation?: string;
   city?: string;
+  /** The institute-side designation (the six keys) — see `src/lib/designations`. */
+  instituteDesignation?: string;
 }
 
 /**
@@ -2477,7 +2503,16 @@ async function confirmSignupOtpViaServer(email: string, code: string): Promise<A
   }>('/api/auth/confirm-signup-otp', {
     email: cleanEmail,
     otp: code,
-    ...(parked ? { profile: { name: parked.name, role: parked.role, accountType: parked.accountType } } : {}),
+    ...(parked
+      ? {
+          profile: {
+            name: parked.name,
+            role: parked.role,
+            accountType: parked.accountType,
+            instituteDesignation: parked.instituteDesignation,
+          },
+        }
+      : {}),
   });
 
   if (!data) return { ok: false, error: 'Could not reach the server. Please try again.' };
@@ -3664,6 +3699,8 @@ export interface SignUpInput {
   experience?: string;
   designation?: string;
   city?: string;
+  /** The institute-side designation (the six keys) — see `src/lib/designations`. */
+  instituteDesignation?: InstituteDesignation;
 }
 
 /** Auth failure with the UI-relevant flags already parsed out of the message. */
@@ -3726,6 +3763,7 @@ export async function signUpWithEmail(
       experience: input.experience,
       designation: input.designation,
       city: input.city,
+      instituteDesignation: input.instituteDesignation,
     });
     if (!res.ok) {
       throw new AuthError(res.error || 'Sign up failed.', {
@@ -3777,6 +3815,9 @@ export async function signUpWithEmail(
         experience: input.experience,
         designation: input.designation,
         city: input.city,
+        // The institute-side designation travels in the user metadata, so the
+        // profile row the browser creates carries it (see metadataProfileExtras).
+        instituteDesignation: input.instituteDesignation,
       },
       // Confirm link comes back to this app's origin, not just the Site URL.
       emailRedirectTo: window.location.origin + '/',
@@ -3804,7 +3845,8 @@ export async function signUpWithEmail(
   // row for an identity that has not been proven. Park the typed identity so
   // the confirmation device can repair a placeholder name (same as signup()).
   if (!data.session || !data.user) {
-    if (input.name) writePendingSignup(cleanEmail, input.name, input.role, input.accountType);
+    if (input.name)
+      writePendingSignup(cleanEmail, input.name, input.role, input.accountType, input.instituteDesignation);
     // PERMANENT FIX, same as signup(): ask OUR server to mail the 6-digit code
     // too. Otherwise this second signup door would still depend on Supabase's
     // rate-limited mailer and its `{{ .Token }}`-less default template — the
@@ -3822,6 +3864,7 @@ export async function signUpWithEmail(
       experience: input.experience,
       designation: input.designation,
       city: input.city,
+      instituteDesignation: input.instituteDesignation,
     });
     return {
       session: null,

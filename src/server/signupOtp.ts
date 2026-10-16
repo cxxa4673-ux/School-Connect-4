@@ -60,6 +60,8 @@ export type SignupOtpAccountType = (typeof SIGNUP_OTP_ACCOUNT_TYPES)[number];
  * was typed when the code was asked for — a client cannot swap in a different
  * name/role between the two steps.
  */
+import { isInstituteDesignation } from '../lib/designations';
+
 export interface SignupOtpMeta {
   name: string;
   role: SignupOtpRole;
@@ -72,6 +74,14 @@ export interface SignupOtpMeta {
   experience?: string;
   designation?: string;
   city?: string;
+  /**
+   * The INSTITUTE-side designation (the six keys). It is the only thing that
+   * says "this account runs the campus", "…and teaches there", "…or only
+   * teaches", so it has to survive the sign-up code round trip — otherwise
+   * the person who picked "Teacher / Owner-Teacher" at sign-up lands on a
+   * campus-only account.
+   */
+  instituteDesignation?: string;
 }
 
 /** A trimmed, length-capped string from untrusted input ('' when unusable). */
@@ -144,6 +154,11 @@ export function sanitizeSignupMeta(raw: unknown, email = ''): SignupOtpMeta {
     const text = safeString(value, max);
     if (text) writable[key as string] = text;
   }
+  // The designation is NOT free text: only the six known keys are honoured, so
+  // a hand-crafted request cannot invent a seventh one.
+  if (isInstituteDesignation(src.instituteDesignation)) {
+    writable.instituteDesignation = String(src.instituteDesignation).trim();
+  }
   return meta;
 }
 
@@ -171,6 +186,9 @@ export function signupUserMetadata(meta: SignupOtpMeta): Record<string, unknown>
     ['experience', meta.experience],
     ['designation', meta.designation],
     ['city', meta.city],
+    // The browser reads the designation back out of the user metadata when it
+    // builds the `profiles` row (see metadataProfileExtras in authService).
+    ['instituteDesignation', meta.instituteDesignation],
   ];
   for (const [key, value] of extras) {
     if (typeof value === 'string' && value.trim()) out[key] = value.trim();

@@ -222,6 +222,7 @@ export interface ResetResult {
   error?: string;
 }
 
+import { isInstituteDesignation } from '../lib/designations';
 import { randomBytes } from 'node:crypto';
 import { validatePassword } from '../lib/validate';
 import { makeSchoolConnectId } from '../lib/schoolConnectId';
@@ -383,6 +384,12 @@ export interface LoginProfile {
   linkedChildIds?: string[];
   phone?: string;
   createdAt?: string;
+  /**
+   * The institute-side designation (the six keys). It travels with the
+   * profile so the phone / OTP sign-in path does not quietly demote a
+   * founder to a campus-only account.
+   */
+  instituteDesignation?: string;
   [key: string]: unknown;
 }
 
@@ -425,6 +432,12 @@ export function mapProfileRow(row: Record<string, unknown>): LoginProfile {
     linkedChildIds: (pick('linked_child_ids', 'linkedChildIds') as string[]) || [],
     phone: pick('phone') as string | undefined,
     createdAt: pick('created_at', 'createdAt') as string | undefined,
+    // Only the six known designations are honoured — a hand-edited row must
+    // not be able to invent a seventh one (and a real one must never be
+    // dropped: that silently demoted a director to a legacy principal).
+    instituteDesignation: isInstituteDesignation(pick('institute_designation', 'instituteDesignation'))
+      ? String(pick('institute_designation', 'instituteDesignation'))
+      : undefined,
   };
 }
 
@@ -461,6 +474,8 @@ export interface ResolvedLoginIdentity {
   designation?: string;
   city?: string;
   institutionName?: string;
+  /** The institute-side designation, when the visitor picked one. */
+  instituteDesignation?: string;
 }
 
 /** `SC-STU-4821`-style prefix for a role the visitor chose. */
@@ -523,6 +538,7 @@ export async function resolveLoginUser(
     ['designation', 'designation'],
     ['city', 'city'],
     ['institutionName', 'institutionName'],
+    ['instituteDesignation', 'instituteDesignation'],
   ];
   for (const [from] of extras) {
     const value = identity?.[from];

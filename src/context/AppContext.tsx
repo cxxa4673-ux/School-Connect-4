@@ -2755,7 +2755,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         ]);
         if (cancelled) return;
 
-
         if (isDemo) {
           // Demo mode: load records if DB populated, otherwise preserve demo seed data
           if (testsDb.length) setTests(testsDb as Test[]);
@@ -4426,6 +4425,13 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         qualifications: payload.qualifications || prev.qualifications,
         experience: payload.experience || prev.experience,
         designation: payload.designation || prev.designation,
+        // The institute-side designation the person picked — the confirmation
+        // screen shows the identity they typed, and the account that is
+        // created carries the same one.
+        instituteDesignation:
+          payload.role === 'institution_admin'
+            ? payload.instituteDesignation || prev.instituteDesignation
+            : prev.instituteDesignation,
         city: payload.city || prev.city,
         schoolConnectId: `SC-${roleCode}-0000`,
       }));

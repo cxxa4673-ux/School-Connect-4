@@ -59,6 +59,22 @@ export const INSTITUTE_DESIGNATIONS = [
 
 export type InstituteDesignation = (typeof INSTITUTE_DESIGNATIONS)[number];
 
+/**
+ * Is this one of the six designations?
+ *
+ * The read paths (a `profiles` row, a sign-up metadata blob, a server reply)
+ * all have to answer the same question, and the answer must be "is it one of
+ * the six", NOT "is it one of the two the reader happened to remember". A
+ * hand-edited row or a stale metadata key must never invent a designation —
+ * and a legitimate one must never be dropped on the way in.
+ */
+export function isInstituteDesignation(value: unknown): value is InstituteDesignation {
+  return (
+    typeof value === 'string' &&
+    (INSTITUTE_DESIGNATIONS as readonly string[]).includes(value.trim())
+  );
+}
+
 /** The value a profile with no designation is treated as (legacy rows). */
 export const DEFAULT_INSTITUTE_DESIGNATION: InstituteDesignation = 'principal';
 
@@ -420,13 +436,18 @@ export function designationCaption(
 /**
  * May this account change its OWN designation to `next`?
  *
- * The rule: you may take teaching power for yourself (it is your own craft),
- * but you may not take CAMPUS power you do not already hold — otherwise a
- * Coordinator could promote themselves to Owner and hire faculty, publish a
- * public listing and read the whole student roster.
+ * The rule: the new designation must not grant a CAMPUS capability you do
+ * not already hold — otherwise a Coordinator could promote themselves to
+ * Owner and hire faculty, publish a public listing and read the whole
+ * student roster. Returning to a designation with FEWER campus caps is always
+ * allowed (a demotion is never an escalation).
  *
- * Returning to a designation with FEWER campus caps is always allowed (a
- * demotion is never an escalation).
+ * Teaching is the person's own craft, so a Principal (who already runs the
+ * whole campus) may take a teaching designation for themselves. Note that
+ * every teaching designation — teacher / owner / director — also carries the
+ * full campus C1-C6, so a Coordinator cannot take one on their own: the
+ * owner of the institute sets that (see the server policy in
+ * `src/server/institutionPolicy.ts`).
  */
 export function canSelfChangeDesignation(
   user: Pick<UserProfile, 'role' | 'instituteDesignation'> | null | undefined,

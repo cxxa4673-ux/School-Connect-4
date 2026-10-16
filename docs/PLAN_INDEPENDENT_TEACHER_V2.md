@@ -1,6 +1,7 @@
 # PLAN — The Independent Teacher, v2
 
 > **Status: plan only. No code changed in this round.**
+> **SUPERSEDED — is plan ka kaam ho gaya.** Asli plan-of-record `docs/PLAN_FINAL_TUITION_OWNER.md` (v4) hai; wahi implement hua hai. Ye file sirf design ke itihas ke liye bachi hai (`institutionRole` ki jagah aakhir me `institute_designation` aaya).
 > Ye plan PR #184 ko base banata hai, aur uska ek bada hissa **re-shape** karta hai.
 
 ---

@@ -231,6 +231,34 @@ profiles
 **Institute row, tuition row, student link — unchanged**:
 `institution_profile` (id = owner uid, `school_connect_id = SC-INS-xxxx`, `type` = Tuition Center) + `listing_status` ke 3 levels + students ka `institution_id` = wahi SC code.
 
+### B5.1 Designation likhne ka rule (DB level)
+
+`institute_designation` **permission deta hai** (C1–C6 campus + T1–T5 teaching), isliye ye browser ke haath me nahi hona chahiye. `profiles` ka UPDATE policy permissive hai (`USING (true)`) aur client ka write-through har profile save me **poori row** bhejta hai — to bina lock ke ek coordinator browser console se `institute_designation = 'owner'` likh kar poora campus le sakta tha.
+
+| Rule | Kahan |
+|---|---|
+| UPDATE me designation badalna → **revert** (silently, `lock_profile_role` ki tarah) | trigger `lock_profile_designation` (migration `20261015090000`) |
+| Server ke faisle (self-escalation, owner-only roster) — pure functions, unit-tested | `src/server/institutionPolicy.ts` |
+| Sirf **server** (service-role claim) likh sakta hai | `POST /api/institution/designation`, `POST /api/institution/become-founder` |
+| **DB owner** (operator / SQL editor) haath se theek kar sakta hai | `current_user IN ('postgres','supabase_admin')` |
+| **INSERT** (sign-up) pe lock nahi — sign-up ek baar designation chunta hai | trigger UPDATE-only hai |
+| CHECK: sirf 6 keys | `profiles_institute_designation_check` |
+
+Proof (asli Postgres engine, PGlite): `npm run test:designation-db` → `scripts/check-designation-guard.mjs` (21 checks).
+Server-side rules: `src/server/__tests__/institutionPolicy.test.ts` (19 checks) + `src/services/__tests__/institutionApiContract.test.ts` (12 checks — client ne jo field padhta hai, server wahi bhejta hai).
+
+### B5.2 Designation ka **padhna** bhi ek rule hai (read path)
+
+Likhne ka rule kitna bhi strong ho, agar **wapas padhne** par designation gir jaye to poora feature bekaar. Isliye read path bhi ek list par pin hai:
+
+| Rule | Kahan |
+|---|---|
+| Sirf **6 canonical keys** maane jaate hain — `'admin'` (ek purana alias) ya koi haath se likha hua value kabhi designation nahi ban sakta | `isInstituteDesignation()` — `src/lib/designations.ts` |
+| `profiles` row → app profile, **aur** sign-up metadata → app profile: dono ek hi validator use karte hain | `src/services/authService.ts` (`mapProfileRow`, `metadataProfileExtras`) |
+
+> 🐞 **Jo bug mila aur fix hua:** read path par ek purana do-key allow-list (`'teacher' | 'admin'`) baithi thi. Iska matlab: DB me `'director'` / `'coordinator'` / `'administrator'` / `'principal'` / `'owner'` likha hua row wapas aate hi **undefined** ho jata tha → account chupke se "legacy principal" ban jata tha (poora campus, teaching desk nahi) → **designation change reload ke baad gayab**. `'admin'` to ek bhi valid key nahi tha.
+> Ab: `isInstituteDesignation()` ek jagah, dono read paths par — `src/services/__tests__/designationReadPath.test.ts` (11 checks) ise pin karta hai.
+
 ---
 
 # PART C — IMPLEMENTATION PLAN
@@ -310,6 +338,9 @@ export const DESIGNATION_CAPS: Record<InstituteDesignation, {
 | `serverDesignationGuard.test.ts` (**new**) | enroll/move/unenroll/invite → caller ki designation capability (403 jab nahi); **self-escalation 403** (Coordinator → Owner) |
 | `facultyLink.test.ts` (**new**) | 🆕 Add Faculty → teacher ka `institution_id` set; teacher ko apne batches dikhein; teacher ko **doosre** batch ki roster **na** dikhe (privacy) |
 | `tuitionVisibility.test.ts` (**new**) | private → directory me nahi + code lookup me haan; listed → directory me; owner faculty list me |
+| `institutionPolicy.test.ts` (**new**) | server ke dono faisle (designation change, faculty link) — self-escalation, owner-only roster, not-a-teacher, already-linked |
+| `institutionApiContract.test.ts` (**new**) | client ↔ server ka shape ek doosre se match karta hai (response field, refusal ka `code`, `teacher` payload) |
+| `designationReadPath.test.ts` (**new**) | 6 designations wapas padhne par zinda rehte hain; junk value kabhi designation nahi banta (B5.2) |
 
 **Verification har phase ke baad:** `npm run check:schema` · `npm run lint` (tsc) · `npm test` · `npm run build`.
 
@@ -322,6 +353,10 @@ export const DESIGNATION_CAPS: Record<InstituteDesignation, {
 3. **Backward compatible:** NULL designation = `principal` = aaj ka behaviour. Kisi existing account ko kuch nahi dikhega.
 4. **Rollback:** column swap — data loss nahi.
 5. **PR #184 update:** base wahi; `institution_role` → `institute_designation` rename + P3.5 + P4–P7. Branch `arena/a79104f6-school-connect-4`.
+6. **⚠️ Jaan-boojh kar chhoddi gayi ek purani limitation (is feature ne banayi nahi, par deploy ke baad dikhegi):** migration 018 ka `enforce_profile_role_gate()` client ko `role='institution_admin'` likhne se rokta hai, aur `lock_profile_role` onboarding ke role-change ko revert kar deta hai. Iska matlab: **email/password sign-up se institute account banana Supabase mode me aaj bhi kaam nahi karta** (account ban hi nahi paata, ya role revert ho jata hai). Tuition-owner story ka **kaam karta rasta** ye hai:
+   - teacher sign-up → **"Set up my institute"** (ya `POST /api/institution/become-founder`) → server service-role se account promote karta hai (role + designation + `institution_profile` row) → **ek hi account, campus + teaching dono**;
+   - phone / Google session wale path: server hi profile banata hai (role wahi chalta hai).
+   Isko theek karne ke liye ek alag server route chahiye ("claim the institute role"), jo is plan ke scope me nahi tha — list me rakha gaya hai, kiya nahi gaya.
 
 ---
 

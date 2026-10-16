@@ -282,6 +282,8 @@ side, and narrows the campus side for the other five designations.
    They are also folded into `supabase/dashboard_setup.sql`
    (`npm run sync:setup-sql` keeps the public copies in sync).
 2. `npm run check:schema` must be clean (drift + coverage + applies twice).
+   `npm run test:designation-db` must be clean (the designation lock on a real
+   engine).
 3. Deploy the client + server. The new endpoints need the column to exist
    before they can set `institute_designation`.
 
@@ -298,3 +300,20 @@ side, and narrows the campus side for the other five designations.
   invariant (a plain admin's rail still only offers views its role may open).
 * `src/lib/__tests__/viewCoverageSweep.test.tsx` — every campus deep link
   renders for the account that may open it.
+* `src/server/__tests__/institutionPolicy.test.ts` — the server's permission
+  rules as pure functions: a coordinator cannot promote themselves, only the
+  owner may touch the roster or somebody else's designation, a teacher belongs
+  to one campus at a time.
+* `src/services/__tests__/institutionApiContract.test.ts` — the client and
+  the server agree on the answer shape (this is where the "Start your own
+  institute" bug lived: the server answered flat, the client read
+  `data.profile`).
+* `src/services/__tests__/designationReadPath.test.ts` — the designation
+  survives the trip BACK from the database. A stale two-key allow-list here
+  meant a `director` came back as "no designation" and the account quietly
+  became a legacy principal after every reload.
+* `scripts/check-designation-guard.mjs` (`npm run test:designation-db`) — the
+  DATABASE side, on a real Postgres engine (PGlite): a browser cannot change
+  its own designation, cannot change anybody else's, a stale client write
+  cannot undo the server's decision, the sign-up insert still carries the
+  designation, and the six-key CHECK still refuses anything else.
