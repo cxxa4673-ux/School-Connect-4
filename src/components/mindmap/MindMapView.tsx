@@ -12,6 +12,7 @@ import { consumeStudyOpen } from '../../lib/studyHandoff';
 import { contentUrlFor } from '../../services/storeService';
 import { Network, Loader2, Maximize2, X, ImageOff, Info, GraduationCap } from 'lucide-react';
 import { Button } from '../ui/Button';
+import { MindMapLibrary } from './MindMapLibrary';
 
 /**
  * Mind Maps — a read-only chapter mind-map viewer.
@@ -187,7 +188,8 @@ export const MindMapView: React.FC = () => {
         </h1>
         <p className="text-xs text-slate-300 max-w-2xl mt-1">
           Apni class ya exam chuno, phir subject aur chapter — us chapter ka ek-page revision mind map
-          (Oswaal style) khul jayega. Ye maps aapke teacher / institute upload karte hain.
+          khul jayega. Neeche bundled NCERT chapters ke ready-made maps hain; uske alawa aapke teacher
+          / institute ke upload bhi isi screen par dikhte hain.
         </p>
       </div>
 
@@ -247,14 +249,17 @@ export const MindMapView: React.FC = () => {
         </label>
       </div>
 
+      {/* Ready-made NCERT chapter maps (bundled editorial records) */}
+      <MindMapLibrary classLevel={classLevel} subject={subject} />
+
       {/* Body */}
       {noMapsAtAll ? (
         <div className="p-10 rounded-xl bg-slate-900 border border-dashed border-slate-700 text-center space-y-2">
           <Network className="w-9 h-9 text-slate-600 mx-auto" />
-          <p className="text-sm font-bold text-white">Abhi koi mind map upload nahi hua</p>
+          <p className="text-sm font-bold text-white">Teacher ke uploads me abhi kuch nahi hai</p>
           <p className="text-xs text-slate-400 max-w-md mx-auto">
-            Jab aapke teacher ya institute is class/subject ke liye mind map upload karenge, wo yahan
-            apne aap dikhne lagega.
+            Upar wale ready-made chapter maps hamesha available hain. Jab aapke teacher ya institute
+            mind map upload karenge, wo bhi yahan apne aap dikhne lagega.
           </p>
         </div>
       ) : chapterOptions.length === 0 ? (
