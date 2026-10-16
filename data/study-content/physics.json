@@ -1889,5 +1889,2364 @@
    "Drill 10 'lens in liquid' and 'silvered lens' problems — JEE Main favourites.",
    "Memorise the instruments table (m and length) with the normal-adjustment vs near-point variants."
   ]
+ },
+ {
+  "id": "phy-potential-capacitance",
+  "subject": "Physics",
+  "chapter": "Electrostatic Potential and Capacitance",
+  "aliases": [
+   "Electrostatic Potential",
+   "Capacitance",
+   "Potential and Capacitance"
+  ],
+  "classLevel": "Class 12",
+  "exams": [
+   "JEE Main",
+   "NEET UG",
+   "CBSE Class 12"
+  ],
+  "weightage": "JEE Main 2 Q · NEET 2 Q (with Electrostatics, one of the biggest blocks)",
+  "summary": "Work done in carrying a charge — potential, equipotential surfaces, conductors in equilibrium, then capacitors with dielectrics and the energy they store. Most questions are one relation applied cleanly; the marks go to sign discipline and to spotting when a dielectric changes the charge rather than the voltage.",
+  "map": {
+   "label": "Potential & Capacitance",
+   "children": [
+    {
+     "label": "Potential",
+     "note": "Scalar — add directly, never by vector rules",
+     "children": [
+      {
+       "label": "V = W_ext/q (from infinity); unit volt = J/C"
+      },
+      {
+       "label": "Point charge: V = kQ/r;  E = −dV/dr"
+      },
+      {
+       "label": "Dipole: V = kp cosθ/r², U = −pE cosθ"
+      },
+      {
+       "label": "Uniform field: V = Ed, work qV"
+      },
+      {
+       "label": "Superposition: V_net = ΣV_i"
+      }
+     ]
+    },
+    {
+     "label": "Equipotential surfaces",
+     "note": "Always perpendicular to field lines; no work along one",
+     "children": [
+      {
+       "label": "Spacing shrinks where field is stronger"
+      },
+      {
+       "label": "Conductor surface is equipotential"
+      },
+      {
+       "label": "Work W = q(V_B − V_A) is path independent"
+      }
+     ]
+    },
+    {
+     "label": "Conductors in equilibrium",
+     "note": "Field inside = 0 is the whole chapter's anchor",
+     "children": [
+      {
+       "label": "E_in = 0, charge on outer surface only"
+      },
+      {
+       "label": "E_surface = σ/ε₀, σ ∝ 1/R at sharp edges"
+      },
+      {
+       "label": "Electrostatic shielding (Faraday cage)"
+      },
+      {
+       "label": "Corona / lightning rod — tip effect"
+      }
+     ]
+    },
+    {
+     "label": "Dielectrics",
+     "note": "Polarisation → induced field opposes the applied one",
+     "children": [
+      {
+       "label": "C = KC₀ with K = ε_r > 1"
+      },
+      {
+       "label": "K = 1 + χ (susceptibility)"
+      },
+      {
+       "label": "Isolated: Q fixed → V drops, E drops"
+      },
+      {
+       "label": "Battery connected: V fixed → Q rises"
+      }
+     ]
+    },
+    {
+     "label": "Capacitors",
+     "note": "Two conductors, equal and opposite Q",
+     "children": [
+      {
+       "label": "C = Q/V; parallel plate C = ε₀A/d"
+      },
+      {
+       "label": "Spherical C = 4πε₀R;  isolated sphere of Earth ≈ 711 μF"
+      },
+      {
+       "label": "Series 1/C = Σ1/Cᵢ (Q same); parallel C = ΣCᵢ (V same)"
+      },
+      {
+       "label": "With dielectric slab of thickness t: C = ε₀A/(d − t + t/K)"
+      }
+     ]
+    },
+    {
+     "label": "Energy stored",
+     "note": "Three equivalent forms — pick by which quantity is held constant",
+     "children": [
+      {
+       "label": "U = ½CV² = ½Q²/C = ½QV"
+      },
+      {
+       "label": "Energy density u = ½ε₀E²"
+      },
+      {
+       "label": "Sharing: V_common = (C₁V₁ + C₂V₂)/(C₁ + C₂)"
+      },
+      {
+       "label": "Loss on sharing: ΔU = C₁C₂(V₁ − V₂)²/2(C₁ + C₂)"
+      }
+     ]
+    },
+    {
+     "label": "Special cases & traps",
+     "children": [
+      {
+       "label": "V = 0 does not mean E = 0 (equatorial line of a dipole)"
+      },
+      {
+       "label": "E = 0 does not mean V = 0 (centre of a charged ring, mid-point of two like charges)"
+      },
+      {
+       "label": "Capacitor keeps Q (isolated) or V (battery) — read which one before using formulas"
+      },
+      {
+       "label": "Van de Graaff builds high potential; capacitance limits the charge"
+      }
+     ]
+    }
+   ]
+  },
+  "formulas": [
+   {
+    "name": "Potential of a point charge",
+    "expr": "V = kQ/r = Q/(4πε₀r)",
+    "note": "Sign of Q carries into V; V is scalar and adds algebraically"
+   },
+   {
+    "name": "Field–potential link",
+    "expr": "E = −dV/dr",
+    "note": "E points toward decreasing V; uniform field V = Ed"
+   },
+   {
+    "name": "Dipole potential",
+    "expr": "V = kp cosθ/r²",
+    "note": "Zero on the equatorial plane; U = −p·E"
+   },
+   {
+    "name": "Work done",
+    "expr": "W = q(V_B − V_A)",
+    "note": "Path independent; W = 0 along an equipotential"
+   },
+   {
+    "name": "Capacitance",
+    "expr": "C = Q/V",
+    "note": "Farad; depends only on geometry and the medium"
+   },
+   {
+    "name": "Parallel plate capacitor",
+    "expr": "C = ε₀A/d (vacuum);  C = Kε₀A/d with dielectric",
+    "note": "Fringing ignored — assume ideal plates"
+   },
+   {
+    "name": "Combinations",
+    "expr": "Series: 1/C = Σ1/Cᵢ;  Parallel: C = ΣCᵢ",
+    "note": "Series carries the same charge, parallel the same voltage"
+   },
+   {
+    "name": "Energy stored",
+    "expr": "U = ½CV² = ½Q²/C = ½QV",
+    "note": "Use ½Q²/C when the charge is trapped (isolated capacitor)"
+   },
+   {
+    "name": "Energy density",
+    "expr": "u = ½ε₀E²",
+    "note": "Field interpretation of stored energy"
+   },
+   {
+    "name": "Common potential on sharing",
+    "expr": "V = (C₁V₁ + C₂V₂)/(C₁ + C₂);  ΔU = C₁C₂(V₁−V₂)²/2(C₁+C₂)",
+    "note": "Energy is always lost when charge redistributes"
+   }
+  ],
+  "notes": [
+   {
+    "heading": "Do the algebra once, then read the physics",
+    "points": [
+     "Potential is a scalar: add the signed kQ/r terms and stop — no components.",
+     "Field is a vector: only then break into x and y.",
+     "For a ring on its axis, V = kQ/√(R² + x²) and E = kQx/(R² + x²)^{3/2}; V is maximum-magnitude at the centre while E is zero there."
+    ]
+   },
+   {
+    "heading": "Battery connected or disconnected",
+    "points": [
+     "Battery stays connected → V is fixed, so inserting a dielectric raises Q and raises U.",
+     "Battery removed → Q is fixed, so inserting a dielectric lowers V, lowers E and lowers U.",
+     "Sliding plates apart with the battery connected lowers Q and raises U — the battery does negative work."
+    ]
+   },
+   {
+    "heading": "Conductors and shielding",
+    "points": [
+     "Inside a conductor E = 0, so potential is constant throughout the volume.",
+     "Charge density is largest where the radius of curvature is smallest — that is why points discharge.",
+     "A metal shell with a charge inside it plus an external charge: the inner surface gets −q, the outer +q, and the external field never reaches the cavity."
+    ]
+   }
+  ],
+  "mistakes": [
+   "Writing V = Ed for a non-uniform field — it holds only when E is constant over the distance.",
+   "Treating energy on sharing as conserved; ΔU is always lost as heat or radiation.",
+   "Forgetting that capacitance with a dielectric slab depends on where the slab sits (only thickness matters, not its position)."
+  ],
+  "strategy": [
+   "Draw the geometry with every distance marked before touching a formula — sign errors start here.",
+   "Decide the constant (Q or V) first, write the state equations, and only then substitute numbers.",
+   "Practise the six standard cases: sphere, shell, parallel plate with slab, series–parallel mix, sharing, and van de Graaff."
+  ]
+ },
+ {
+  "id": "phy-moving-charges-magnetism",
+  "subject": "Physics",
+  "chapter": "Moving Charges and Magnetism",
+  "aliases": [
+   "Moving Charges",
+   "Magnetic Effect of Current"
+  ],
+  "classLevel": "Class 12",
+  "exams": [
+   "JEE Main",
+   "NEET UG",
+   "CBSE Class 12"
+  ],
+  "weightage": "JEE Main 2 Q · NEET 1–2 Q (with Magnetism and Matter)",
+  "summary": "The magnetic field produced by a current and the force that field exerts back on moving charges. Biot–Savart and Ampere's law cover the sources, F = qv × B and F = Il × B cover the effects, and the moving-coil galvanometer ties both halves to an instrument.",
+  "map": {
+   "label": "Moving Charges & Magnetism",
+   "children": [
+    {
+     "label": "Field of a current",
+     "note": "Biot–Savart gives d B, Ampere's law sums it",
+     "children": [
+      {
+       "label": "dB = (μ₀/4π) I dl sinθ/r²"
+      },
+      {
+       "label": "Straight wire: B = μ₀I/2πa"
+      },
+      {
+       "label": "Circular loop (centre): B = μ₀I/2R"
+      },
+      {
+       "label": "Axis of a loop: B = μ₀IR²/2(R² + x²)^{3/2}"
+      },
+      {
+       "label": "Ampere's law ∮B·dl = μ₀I_enclosed"
+      }
+     ]
+    },
+    {
+     "label": "Solenoid & toroid",
+     "children": [
+      {
+       "label": "Solenoid inside: B = μ₀nI (uniform)"
+      },
+      {
+       "label": "At the end of a long solenoid: μ₀nI/2"
+      },
+      {
+       "label": "Toroid: B = μ₀NI/2πr (zero outside)"
+      },
+      {
+       "label": "Field lines are closed loops — no monopoles"
+      }
+     ]
+    },
+    {
+     "label": "Force on a charge",
+     "note": "F = q(v × B): perpendicular to both, so it does no work",
+     "children": [
+      {
+       "label": "Magnitude F = qvB sinθ"
+      },
+      {
+       "label": "Circular radius r = mv/qB, T = 2πm/qB (independent of speed)"
+      },
+      {
+       "label": "Helical path when v has a component along B"
+      },
+      {
+       "label": "Cyclotron frequency f = qB/2πm"
+      },
+      {
+       "label": "Velocity selector: qE = qvB → v = E/B"
+      }
+     ]
+    },
+    {
+     "label": "Force on a conductor",
+     "children": [
+      {
+       "label": "F = I l × B, magnitude BIl sinθ"
+      },
+      {
+       "label": "Parallel currents attract, antiparallel repel"
+      },
+      {
+       "label": "Force per unit length F/L = μ₀I₁I₂/2πd"
+      },
+      {
+       "label": "Definition of the ampere uses this force"
+      }
+     ]
+    },
+    {
+     "label": "Torque on a loop",
+     "note": "The loop behaves like a magnetic dipole m = NIA",
+     "children": [
+      {
+       "label": "τ = NIA × B = mB sinθ"
+      },
+      {
+       "label": "U = −m·B; stable at θ = 0"
+      },
+      {
+       "label": "Current loop equivalence with a magnet"
+      }
+     ]
+    },
+    {
+     "label": "Galvanometer & meters",
+     "children": [
+      {
+       "label": "Moving coil: deflection ∝ I, NABAs/c"
+      },
+      {
+       "label": "Ammeter: shunt S = I_gG/(I − I_g)"
+      },
+      {
+       "label": "Voltmeter: R = V/I_g − G (series)"
+      },
+      {
+       "label": "Ideal ammeter → 0 Ω; ideal voltmeter → ∞ Ω"
+      },
+      {
+       "label": "Sensitivity rises with N, B, A and falls with k"
+      }
+     ]
+    },
+    {
+     "label": "Traps",
+     "children": [
+      {
+       "label": "Magnetic force does no work — speed never changes"
+      },
+      {
+       "label": "B outside a long solenoid is zero; inside it is uniform"
+      },
+      {
+       "label": "A charge moving along B feels no force even though B ≠ 0"
+      }
+     ]
+    }
+   ]
+  },
+  "formulas": [
+   {
+    "name": "Biot–Savart law",
+    "expr": "dB = (μ₀/4π) I dl sinθ / r²",
+    "note": "μ₀ = 4π × 10⁻⁷ T m A⁻¹"
+   },
+   {
+    "name": "Field of a straight wire",
+    "expr": "B = μ₀I/2πa",
+    "note": "Infinite wire; finite wire uses (sinθ₁ + sinθ₂)"
+   },
+   {
+    "name": "Centre of a circular loop",
+    "expr": "B = μ₀I/2R",
+    "note": "On the axis: μ₀IR²/2(R² + x²)^{3/2}"
+   },
+   {
+    "name": "Ampere's law",
+    "expr": "∮B · dl = μ₀I_enclosed",
+    "note": "Only for steady currents with high symmetry"
+   },
+   {
+    "name": "Solenoid and toroid",
+    "expr": "B = μ₀nI;  toroid B = μ₀NI/2πr",
+    "note": "n = turns per unit length"
+   },
+   {
+    "name": "Lorentz force",
+    "expr": "F = q(E + v × B)",
+    "note": "Magnetic part is always perpendicular to velocity"
+   },
+   {
+    "name": "Circular motion in a field",
+    "expr": "r = mv/qB, T = 2πm/qB, ω = qB/m",
+    "note": "Period independent of speed — the cyclotron principle"
+   },
+   {
+    "name": "Force on a current",
+    "expr": "F = I l × B,  F = BIl sinθ",
+    "note": "Parallel currents attract"
+   },
+   {
+    "name": "Torque on a loop",
+    "expr": "τ = NIAB sinθ = mB sinθ",
+    "note": "m = NIA along the area normal"
+   },
+   {
+    "name": "Galvanometer conversion",
+    "expr": "Ammeter shunt S = I_gG/(I − I_g);  Voltmeter R = V/I_g − G",
+    "note": "Shunt is parallel, multiplier is series"
+   }
+  ],
+  "notes": [
+   {
+    "heading": "Direction: right-hand and palm rules",
+    "points": [
+     "Biot–Savart: point the right-hand thumb along I, the curl of the fingers gives B.",
+     "Force on a positive charge: right-hand rule for v × B; flip for electrons.",
+     "Current-carrying straight wire in a field: F = BIl is maximum when the wire is perpendicular to B."
+    ]
+   },
+   {
+    "heading": "The standard problem shapes",
+    "points": [
+     "Two parallel wires at separation d — net field at a point between or outside them.",
+     "A charge entering a field region — find the radius, then the exit point and deviation angle.",
+     "Circular loop vs straight wire — compare fields at the centre, or use Ampere's law for coaxial shells."
+    ]
+   },
+   {
+    "heading": "Instruments logic",
+    "points": [
+     "A galvanometer is a torque balance: magnetic torque NIA B against spring torque kφ.",
+     "An ammeter is a galvanometer with a small parallel shunt so that most of the current bypasses it.",
+     "A voltmeter is a galvanometer with a large series resistance so that it draws almost no current."
+    ]
+   }
+  ],
+  "mistakes": [
+   "Using B = μ₀I/2πa for a point off the axis of the wire instead of at a perpendicular distance a.",
+   "Forgetting the N and A in τ = NIAB — a 100-turn coil multiplies the torque by 100.",
+   "Mixing up the shunt (parallel, small) and the multiplier (series, large) in meter conversion problems."
+  ],
+  "strategy": [
+   "Learn the four field results (wire, loop centre, solenoid, toroid) as a table with their symmetries.",
+   "For any charged-particle question, resolve v into components along and perpendicular to B before computing.",
+   "Practise the galvanometer → ammeter/voltmeter conversion until the resistance algebra is automatic."
+  ]
+ },
+ {
+  "id": "phy-magnetism-matter",
+  "subject": "Physics",
+  "chapter": "Magnetism and Matter",
+  "aliases": [
+   "Magnetism & Matter",
+   "Magnetic Properties of Matter"
+  ],
+  "classLevel": "Class 12",
+  "exams": [
+   "JEE Main",
+   "NEET UG",
+   "CBSE Class 12"
+  ],
+  "weightage": "JEE Main 1 Q · NEET 1 Q · Board short answer",
+  "summary": "How matter responds to a magnetic field. A bar magnet is treated exactly as a magnetic dipole, then dia-, para- and ferromagnetism are separated by susceptibility, temperature dependence and hysteresis — with the Earth's magnetism as the standard application.",
+  "map": {
+   "label": "Magnetism & Matter",
+   "children": [
+    {
+     "label": "Bar magnet as a dipole",
+     "note": "Same field pattern as a current loop",
+     "children": [
+      {
+       "label": "m = pole strength × length (A m²)"
+      },
+      {
+       "label": "Axial B = μ₀2m/4πr³; equatorial B = μ₀m/4πr³"
+      },
+      {
+       "label": "Torque τ = mB sinθ, work done mB(cosθ₁ − cosθ₂)"
+      },
+      {
+       "label": "U = −m·B; stable at θ = 0°"
+      }
+     ]
+    },
+    {
+     "label": "Gauss law for magnetism",
+     "children": [
+      {
+       "label": "∮B·dS = 0 — no magnetic monopoles"
+      },
+      {
+       "label": "Field lines are closed loops"
+      },
+      {
+       "label": "Cutting a magnet makes two dipoles, never single poles"
+      }
+     ]
+    },
+    {
+     "label": "Magnetisation",
+     "note": "B = μ₀(H + M) is the master relation",
+     "children": [
+      {
+       "label": "M = m_net/V;  χ = M/H"
+      },
+      {
+       "label": "μ_r = 1 + χ;  μ = μ₀μ_r"
+      },
+      {
+       "label": "B is the net field, H the applied one"
+      }
+     ]
+    },
+    {
+     "label": "Diamagnetic",
+     "note": "χ small and negative, μ_r < 1",
+     "children": [
+      {
+       "label": "Weakly repelled, moves to weak-field region"
+      },
+      {
+       "label": "No permanent dipole moment (induced only)"
+      },
+      {
+       "label": "Examples: Bi, Cu, water, N₂, superconductors (χ = −1)"
+      },
+      {
+       "label": "Susceptibility is temperature independent"
+      }
+     ]
+    },
+    {
+     "label": "Paramagnetic",
+     "note": "χ small and positive, μ_r > 1",
+     "children": [
+      {
+       "label": "Weakly attracted, aligns with the field"
+      },
+      {
+       "label": "Curie law χ ∝ 1/T"
+      },
+      {
+       "label": "Examples: Al, Na, Ca, O₂, CuCl₂"
+      }
+     ]
+    },
+    {
+     "label": "Ferromagnetic",
+     "note": "χ large, μ_r ≫ 1, domains align",
+     "children": [
+      {
+       "label": "Domain theory explains magnetisation"
+      },
+      {
+       "label": "Curie temperature: above it the material turns paramagnetic"
+      },
+      {
+       "label": "Hysteresis loop: retentivity, coercivity, energy loss per cycle"
+      },
+      {
+       "label": "Soft iron for electromagnets, steel for permanent magnets"
+      }
+     ]
+    },
+    {
+     "label": "Earth's magnetism",
+     "children": [
+      {
+       "label": "Elements: declination, dip and horizontal component"
+      },
+      {
+       "label": "B_H = B cosδ, B_V = B sinδ, tanδ = B_V/B_H"
+      },
+      {
+       "label": "Magnetic equator: dip 0°; poles: dip 90°"
+      },
+      {
+       "label": "Neutral points where B_magnet cancels B_Earth"
+      }
+     ]
+    }
+   ]
+  },
+  "formulas": [
+   {
+    "name": "Magnetic moment",
+    "expr": "m = pole strength × 2l  (unit A m²)",
+    "note": "Also m = NIA for a current loop"
+   },
+   {
+    "name": "Field of a short bar magnet",
+    "expr": "B_axial = μ₀2m/4πr³,  B_equatorial = μ₀m/4πr³",
+    "note": "Short magnet, r ≫ 2l"
+   },
+   {
+    "name": "Torque and potential energy",
+    "expr": "τ = mB sinθ;  U = −mB cosθ",
+    "note": "Work done by an external agent: W = mB(cosθ₁ − cosθ₂)"
+   },
+   {
+    "name": "Relation between B, H and M",
+    "expr": "B = μ₀(H + M);  M = χH;  μ_r = 1 + χ",
+    "note": "χ negative for dia-, small positive for para-, huge for ferro-"
+   },
+   {
+    "name": "Curie law",
+    "expr": "χ ∝ 1/T (paramagnetic)",
+    "note": "Curie–Weiss for ferro above T_C"
+   },
+   {
+    "name": "Earth's field components",
+    "expr": "B_H = B cosδ,  B_V = B sinδ,  tanδ = B_V/B_H,  B = √(B_H² + B_V²)",
+    "note": "δ = angle of dip"
+   },
+   {
+    "name": "Vibration magnetometer",
+    "expr": "T = 2π√(I/mB_H)",
+    "note": "Used to compare magnetic moments"
+   },
+   {
+    "name": "Hysteresis loss",
+    "expr": "Energy loss per cycle = area of the B–H loop",
+    "note": "Soft iron: narrow loop, low loss"
+   }
+  ],
+  "notes": [
+   {
+    "heading": "Three magnetic behaviours in one table",
+    "points": [
+     "Dia: no permanent dipole, χ ≈ −10⁻⁵, u = 0 (no net moment without a field).",
+     "Para: permanent dipoles that randomise thermally, χ ≈ +10⁻⁵, falls as 1/T.",
+     "Ferro: exchange interaction aligns whole domains, χ ≈ 10³, disappears above the Curie temperature."
+    ]
+   },
+   {
+    "heading": "Hysteresis and material choice",
+    "points": [
+     "Retentivity = B left when H returns to zero; coercivity = reverse H needed to null B.",
+     "Soft iron: high permeability, narrow loop — transformers, electromagnets, relay cores.",
+     "Steel: higher coercivity — keeps magnetism, hence permanent magnets and magnetic tapes."
+    ]
+   },
+   {
+    "heading": "Magnet and field problems",
+    "points": [
+     "Neutral point: resultant field zero, found on the axial (end-on) or equatorial (broadside-on) line.",
+     "A freely suspended magnet aligns along B_H, not along the total field.",
+     "Cutting a magnet perpendicular to its length halves m and increases pole strength effects — recompute, do not assume."
+    ]
+   }
+  ],
+  "mistakes": [
+   "Writing B_axial = μ₀m/4πr³ instead of the doubled 2m form (or vice versa for the equator).",
+   "Calling a paramagnetic substance weakly repelled — that is diamagnetism.",
+   "Using μ_r = χ instead of μ_r = 1 + χ."
+  ],
+  "strategy": [
+   "Memorise the dipole field formulas as a pair and always state the axis you are on.",
+   "Keep the three-material table (χ sign, magnitude, temperature law, example) ready for one-mark questions.",
+   "For Earth-magnetism numericals, convert dip and declination to B_H and B_V before using any other relation."
+  ]
+ },
+ {
+  "id": "phy-em-induction",
+  "subject": "Physics",
+  "chapter": "Electromagnetic Induction",
+  "aliases": [
+   "EMI",
+   "Electromagnetic Induction"
+  ],
+  "classLevel": "Class 12",
+  "exams": [
+   "JEE Main",
+   "NEET UG",
+   "CBSE Class 12"
+  ],
+  "weightage": "JEE Main 1–2 Q · NEET 1 Q · Board numerical",
+  "summary": "A changing flux drives an emf. Faraday gives the magnitude, Lenz fixes the direction, and the two together explain motional emf, eddy currents, self and mutual inductance, and the AC generator. Almost every numerical is a flux calculation with a correct sign.",
+  "map": {
+   "label": "Electromagnetic Induction",
+   "children": [
+    {
+     "label": "Magnetic flux",
+     "children": [
+      {
+       "label": "Φ = B·A = BA cosθ (weber)"
+      },
+      {
+       "label": "Flux changes by B, A, θ or the medium"
+      },
+      {
+       "label": "Linked flux: NΦ for a coil of N turns"
+      }
+     ]
+    },
+    {
+     "label": "Faraday & Lenz",
+     "note": "Magnitude from Faraday, direction from Lenz",
+     "children": [
+      {
+       "label": "ε = −dΦ/dt = −N dΦ/dt"
+      },
+      {
+       "label": "Lenz: induced current opposes the change in flux"
+      },
+      {
+       "label": "Energy conservation behind Lenz's law"
+      },
+      {
+       "label": "ε = −d(NΦ)/dt in general"
+      }
+     ]
+    },
+    {
+     "label": "Motional emf",
+     "children": [
+      {
+       "label": "ε = Blv (rod perpendicular to B and v)"
+      },
+      {
+       "label": "Current I = Blv/R; force needed F = B²l²v/R"
+      },
+      {
+       "label": "Power dissipated = B²l²v²/R"
+      },
+      {
+       "label": "Rotating rod: ε = ½Bωl²"
+      }
+     ]
+    },
+    {
+     "label": "Eddy currents",
+     "children": [
+      {
+       "label": "Circulating currents in bulk conductors"
+      },
+      {
+       "label": "Loss reduced by laminations / high-resistivity cores"
+      },
+      {
+       "label": "Uses: induction furnace, braking, speedometer, metal detector"
+      }
+     ]
+    },
+    {
+     "label": "Self inductance",
+     "note": "Φ = LI — the coil's own flux linkage",
+     "children": [
+      {
+       "label": "ε = −L dI/dt; L in henry"
+      },
+      {
+       "label": "Solenoid L = μ₀N²A/l = μ₀n²V"
+      },
+      {
+       "label": "Energy U = ½LI²; energy density = B²/2μ₀"
+      },
+      {
+       "label": "Back emf is why a switch sparks and current lags"
+      }
+     ]
+    },
+    {
+     "label": "Mutual inductance",
+     "children": [
+      {
+       "label": "Φ₂ = MI₁; ε₂ = −M dI₁/dt"
+      },
+      {
+       "label": "Coaxial solenoids: M = μ₀n₁n₂πr₁²l"
+      },
+      {
+       "label": "M = k√(L₁L₂) with coupling k ≤ 1"
+      },
+      {
+       "label": "Transformer and induction coil work on M"
+      }
+     ]
+    },
+    {
+     "label": "AC generator",
+     "children": [
+      {
+       "label": "ε = NBAω sin ωt (peak NBAω)"
+      },
+      {
+       "label": "Coil perpendicular to B → flux max, emf zero"
+      },
+      {
+       "label": "Coil parallel to B → flux zero, emf max"
+      },
+      {
+       "label": "Slip rings for AC, split ring for DC"
+      }
+     ]
+    }
+   ]
+  },
+  "formulas": [
+   {
+    "name": "Magnetic flux",
+    "expr": "Φ = B A cosθ",
+    "note": "θ between B and the area normal"
+   },
+   {
+    "name": "Faraday's law",
+    "expr": "ε = −N dΦ/dt",
+    "note": "The minus sign is Lenz's law"
+   },
+   {
+    "name": "Motional emf",
+    "expr": "ε = B l v;  I = Blv/R;  F = B²l²v/R",
+    "note": "Rod must cut the field lines"
+   },
+   {
+    "name": "Rotating rod",
+    "expr": "ε = ½ B ω l²",
+    "note": "Average of v = ωl/2 along the rod"
+   },
+   {
+    "name": "Self inductance",
+    "expr": "ε = −L dI/dt;  L = μ₀N²A/l",
+    "note": "Henry = Wb/A = V s A⁻¹"
+   },
+   {
+    "name": "Inductor energy",
+    "expr": "U = ½LI²;  u = B²/2μ₀",
+    "note": "Mirror image of the capacitor's ½CV²"
+   },
+   {
+    "name": "Mutual inductance",
+    "expr": "ε₂ = −M dI₁/dt;  M = k√(L₁L₂)",
+    "note": "k = 1 for ideal coupling"
+   },
+   {
+    "name": "Generator emf",
+    "expr": "ε = NBAω sin ωt",
+    "note": "Peak when the coil plane is parallel to B"
+   },
+   {
+    "name": "Growth and decay of current",
+    "expr": "I = I₀(1 − e^{−Rt/L});  I = I₀e^{−Rt/L}",
+    "note": "τ = L/R is the time constant"
+   }
+  ],
+  "notes": [
+   {
+    "heading": "Getting the sign right",
+    "points": [
+     "Lenz's law is a statement of energy conservation: the induced current always opposes the change that produced it.",
+     "Close a circuit containing an inductor and the current cannot jump — that is the back emf.",
+     "A rod sliding on rails: the flux change is due to area, so ε = Blv with the direction from Lenz."
+    ]
+   },
+   {
+    "heading": "Where the classic numericals live",
+    "points": [
+     "Flux-linkage change over a time interval: ε = −ΔΦ/Δt, current = ε/R, charge q = NΔΦ/R.",
+     "Rod on rails with a resistor: steady terminal velocity when the magnetic force balances gravity or the applied force.",
+     "Two coaxial coils: find M, then use it to compute the emf in the secondary."
+    ]
+   },
+   {
+    "heading": "AC generator intuition",
+    "points": [
+     "Flux is maximum exactly when emf is zero — the two are a quarter cycle apart.",
+     "Increasing N, B, A or ω raises the peak output in the same proportion.",
+     "Slip rings keep the connections to the rotating coil continuous for AC; a split-ring commutator gives DC."
+    ]
+   }
+  ],
+  "mistakes": [
+   "Taking the induced emf as proportional to flux instead of to the rate of change of flux.",
+   "Forgetting the N in NΦ — a 200-turn coil multiplies the emf 200 times.",
+   "Using ε = Blv when the rod's velocity has a component along B (only the perpendicular part counts)."
+  ],
+  "strategy": [
+   "Write Φ(t) explicitly for any changing situation — differentiating it gives the emf and removes sign confusion.",
+   "For rail problems, draw the free-body diagram in the same sketch as the circuit.",
+   "Learn the three inductance results (solenoid L, mutual M, energy ½LI²) as one block."
+  ]
+ },
+ {
+  "id": "phy-alternating-current",
+  "subject": "Physics",
+  "chapter": "Alternating Current",
+  "aliases": [
+   "AC",
+   "AC Circuits"
+  ],
+  "classLevel": "Class 12",
+  "exams": [
+   "JEE Main",
+   "NEET UG",
+   "CBSE Class 12"
+  ],
+  "weightage": "JEE Main 1–2 Q · NEET 1 Q (with EMI)",
+  "summary": "AC quantities as rms values and phasors, the three element behaviours (R, L, C), series LCR with impedance and resonance, power factor and wattless current, then transformers. Phasor discipline replaces calculus in every numerical.",
+  "map": {
+   "label": "Alternating Current",
+   "children": [
+    {
+     "label": "AC quantities",
+     "children": [
+      {
+       "label": "i = i₀ sin ωt;  i_rms = i₀/√2"
+      },
+      {
+       "label": "Average over a cycle = 0; average of |i| = 2i₀/π"
+      },
+      {
+       "label": "Meters read rms values"
+      }
+     ]
+    },
+    {
+     "label": "Pure elements",
+     "note": "Phasor direction is the point of each one",
+     "children": [
+      {
+       "label": "R: V and I in phase, X_R = R"
+      },
+      {
+       "label": "L: I lags by π/2, X_L = ωL"
+      },
+      {
+       "label": "C: I leads by π/2, X_C = 1/ωC"
+      },
+      {
+       "label": "All three dissipate no power except R"
+      }
+     ]
+    },
+    {
+     "label": "Series LCR",
+     "children": [
+      {
+       "label": "Z = √(R² + (X_L − X_C)²), tanφ = (X_L − X_C)/R"
+      },
+      {
+       "label": "i₀ = v₀/Z"
+      },
+      {
+       "label": "At resonance X_L = X_C → Z = R"
+      },
+      {
+       "label": "ω₀ = 1/√(LC), f₀ = 1/2π√(LC)"
+      },
+      {
+       "label": "Q = ω₀L/R = 1/R √(L/C); sharper curve = higher Q"
+      }
+     ]
+    },
+    {
+     "label": "Power",
+     "children": [
+      {
+       "label": "P = V_rms I_rms cos φ"
+      },
+      {
+       "label": "cos φ = R/Z is the power factor"
+      },
+      {
+       "label": "Wattless current = I sinφ (I and V 90° apart)"
+      },
+      {
+       "label": "Resonance: cos φ = 1, maximum power"
+      },
+      {
+       "label": "Choke coil uses a large L to cut current without heat"
+      }
+     ]
+    },
+    {
+     "label": "LC oscillations",
+     "children": [
+      {
+       "label": "Energy swings between ½q²/C and ½Li²"
+      },
+      {
+       "label": "f = 1/2π√(LC) for the free oscillation"
+      },
+      {
+       "label": "Analogy with a spring–mass system"
+      }
+     ]
+    },
+    {
+     "label": "Transformer",
+     "children": [
+      {
+       "label": "V₂/V₁ = N₂/N₁ = I₁/I₂ (ideal)"
+      },
+      {
+       "label": "Step-up raises V and lowers I"
+      },
+      {
+       "label": "Eddy current loss → laminated core"
+      },
+      {
+       "label": "Copper loss I²R; flux leakage reduced by winding one over the other"
+      },
+      {
+       "label": "Long-distance transmission at high V cuts I²R loss"
+      }
+     ]
+    }
+   ]
+  },
+  "formulas": [
+   {
+    "name": "rms values",
+    "expr": "I_rms = I₀/√2,  V_rms = V₀/√2",
+    "note": "Only for a pure sinusoid"
+   },
+   {
+    "name": "Reactances",
+    "expr": "X_L = ωL,  X_C = 1/ωC",
+    "note": "Both in ohms; ω = 2πf"
+   },
+   {
+    "name": "Impedance",
+    "expr": "Z = √(R² + (X_L − X_C)²);  I_rms = V_rms/Z",
+    "note": "Phasor addition, never scalar addition"
+   },
+   {
+    "name": "Phase angle",
+    "expr": "tan φ = (X_L − X_C)/R",
+    "note": "Positive φ → current lags (inductive)"
+   },
+   {
+    "name": "Resonant frequency",
+    "expr": "ω₀ = 1/√(LC),  f₀ = 1/(2π√(LC))",
+    "note": "Z minimum = R, current maximum"
+   },
+   {
+    "name": "Quality factor",
+    "expr": "Q = ω₀L/R = (1/R)√(L/C) = ω₀/Δω",
+    "note": "Δω = bandwidth between half-power points"
+   },
+   {
+    "name": "Average power",
+    "expr": "P = V_rms I_rms cos φ",
+    "note": "cos φ = R/Z; only the resistor dissipates"
+   },
+   {
+    "name": "Transformer",
+    "expr": "V_s/V_p = N_s/N_p = I_p/I_s",
+    "note": "Ideal, 100% efficient"
+   },
+   {
+    "name": "LC oscillation",
+    "expr": "f = 1/(2π√(LC)),  q = q₀ cos ωt",
+    "note": "Compare with ½kx² ↔ ½q²/C"
+   }
+  ],
+  "notes": [
+   {
+    "heading": "Phasor method in five steps",
+    "points": [
+     "Choose the current phasor as the reference and draw V_R along it, V_L +90°, V_C −90°.",
+     "Add the voltages as vectors — that sum is the source voltage.",
+     "Divide the source voltage by the current phasor length to get Z.",
+     "The angle between the source voltage and the current is φ; read off the lag or lead."
+    ]
+   },
+   {
+    "heading": "Resonance behaviour",
+    "points": [
+     "Below ω₀ the capacitor dominates (current leads); above it the inductor dominates (current lags).",
+     "At resonance the voltage across L and C can each be Q times the supply voltage — a series resonance danger.",
+     "A high-Q circuit is sharply tuned: radios use it to select one station."
+    ]
+   },
+   {
+    "heading": "Transformers and transmission",
+    "points": [
+     "A transformer works only on AC — the changing flux is essential.",
+     "An ideal transformer conserves power: V₁I₁ = V₂I₂.",
+     "Transmitting at 10 times the voltage cuts the I²R loss to one-hundredth for the same power."
+    ]
+   }
+  ],
+  "mistakes": [
+   "Adding R, X_L and X_C as plain numbers instead of as phasors.",
+   "Using peak values in power formulas — average power needs rms values and the power factor.",
+   "Saying a step-up transformer increases power; it increases voltage and decreases current."
+  ],
+  "strategy": [
+   "Always compute Z first, then current, then the individual voltages — never guess the order.",
+   "For resonance questions, state ω₀ and Q before substituting, because most options turn on those two.",
+   "Draw the phasor diagram even when not asked — it prevents lead/lag sign errors."
+  ]
+ },
+ {
+  "id": "phy-em-waves",
+  "subject": "Physics",
+  "chapter": "Electromagnetic Waves",
+  "aliases": [
+   "EM Waves",
+   "Electromagnetic Waves"
+  ],
+  "classLevel": "Class 12",
+  "exams": [
+   "JEE Main",
+   "NEET UG",
+   "CBSE Class 12"
+  ],
+  "weightage": "JEE Main 1 Q · NEET 1 Q (mostly spectrum and properties)",
+  "summary": "Maxwell's displacement current completes Ampere's law, and the two laws together predict self-sustaining electric and magnetic fields travelling at c. The chapter is 80% properties of the waves plus the spectrum table — few numericals, high scoring.",
+  "map": {
+   "label": "Electromagnetic Waves",
+   "children": [
+    {
+     "label": "Displacement current",
+     "note": "The gap in Ampere's law that Maxwell closed",
+     "children": [
+      {
+       "label": "I_d = ε₀ dΦ_E/dt"
+      },
+      {
+       "label": "Capacitor during charging has I_d between plates"
+      },
+      {
+       "label": "Total current is continuous across the gap"
+      }
+     ]
+    },
+    {
+     "label": "Maxwell's equations (idea)",
+     "children": [
+      {
+       "label": "Gauss (E): charges source E"
+      },
+      {
+       "label": "Gauss (B): no monopoles"
+      },
+      {
+       "label": "Faraday: changing B makes E"
+      },
+      {
+       "label": "Ampere–Maxwell: current and changing E make B"
+      }
+     ]
+    },
+    {
+     "label": "Properties of EM waves",
+     "note": "Transverse, self-sustaining, no medium needed",
+     "children": [
+      {
+       "label": "E ⊥ B ⊥ direction of travel; E and B in phase"
+      },
+      {
+       "label": "E₀/B₀ = c"
+      },
+      {
+       "label": "c = 1/√(μ₀ε₀) ≈ 3 × 10⁸ m/s"
+      },
+      {
+       "label": "Speed in a medium v = 1/√(με) = c/n"
+      },
+      {
+       "label": "Momentum p = U/c; radiation pressure = I/c"
+      },
+      {
+       "label": "Intensity I = ½ε₀E₀²c = u_avg c"
+      }
+     ]
+    },
+    {
+     "label": "Energy",
+     "children": [
+      {
+       "label": "u_E = ½ε₀E² and u_B = B²/2μ₀ are equal on average"
+      },
+      {
+       "label": "Total u = ε₀E²_avg = B²_avg/μ₀"
+      },
+      {
+       "label": "Poynting vector S = E × B/μ₀ gives flux of energy"
+      }
+     ]
+    },
+    {
+     "label": "Spectrum",
+     "note": "Same speed, ordered by wavelength",
+     "children": [
+      {
+       "label": "Radio > microwave > IR > visible > UV > X-ray > γ"
+      },
+      {
+       "label": "Visible: 400 nm (violet) to 700 nm (red)"
+      },
+      {
+       "label": "Microwaves: radar, microwave oven (water resonance)"
+      },
+      {
+       "label": "IR: greenhouse effect, remote controls, night vision"
+      },
+      {
+       "label": "UV: sterilisation, vitamin D; ozone absorbs it"
+      },
+      {
+       "label": "X-rays: imaging, crystal structure; γ: cancer therapy"
+      }
+     ]
+    },
+    {
+     "label": "Traps",
+     "children": [
+      {
+       "label": "EM waves need no medium — sound does"
+      },
+      {
+       "label": "In a medium the frequency stays the same while λ and v change"
+      },
+      {
+       "label": "The spectrum order is not the energy order of typical sources"
+      }
+     ]
+    }
+   ]
+  },
+  "formulas": [
+   {
+    "name": "Displacement current",
+    "expr": "I_d = ε₀ dΦ_E/dt",
+    "note": "Non-zero only while the field changes"
+   },
+   {
+    "name": "Speed of light",
+    "expr": "c = 1/√(μ₀ε₀) = 3 × 10⁸ m/s",
+    "note": "Exactly 299 792 458 m/s by definition"
+   },
+   {
+    "name": "Field ratio",
+    "expr": "E₀/B₀ = c (in vacuum), E₀/B₀ = v in a medium",
+    "note": "E in V/m, B in tesla"
+   },
+   {
+    "name": "Speed in a medium",
+    "expr": "v = 1/√(με) = c/n",
+    "note": "n = √(μ_r ε_r)"
+   },
+   {
+    "name": "Intensity",
+    "expr": "I = ½ε₀E₀²c = P/A;  I = u_avg c",
+    "note": "Average over a cycle"
+   },
+   {
+    "name": "Energy density",
+    "expr": "u = ½ε₀E² + B²/2μ₀, equal average shares",
+    "note": "Half electric, half magnetic"
+   },
+   {
+    "name": "Radiation pressure",
+    "expr": "p = I/c (absorbed);  2I/c (fully reflected)",
+    "note": "Solar sail and comet-tail physics"
+   },
+   {
+    "name": "Energy and momentum",
+    "expr": "U = pc",
+    "note": "Photon momentum p = h/λ follows from this"
+   }
+  ],
+  "notes": [
+   {
+    "heading": "Why the waves exist",
+    "points": [
+     "A changing magnetic field produces an electric field (Faraday) and a changing electric field produces a magnetic field (Ampere–Maxwell).",
+     "Each field regenerates the other, so the pair travels on without any medium.",
+     "In a plane wave E and B are perpendicular to each other and to the direction of propagation."
+    ]
+   },
+   {
+    "heading": "Spectrum as a table worth memorising",
+    "points": [
+     "Order by wavelength from long to short: radio, microwave, IR, visible, UV, X-rays, gamma.",
+     "Typical sources: radio (oscillating circuits), microwave (klystron/magnetron), IR (hot bodies), UV (arc lamps), X-ray (fast electrons hitting a target), gamma (radioactive nuclei).",
+     "Detectors differ too: antennas, thermopiles, photocells, photographic plates, Geiger counters."
+    ]
+   },
+   {
+    "heading": "Everyday consequences",
+    "points": [
+     "Ozone in the stratosphere blocks harmful UV; its depletion increases skin-cancer risk.",
+     "The greenhouse effect works because the Earth re-radiates in the infrared.",
+     "Microwave ovens heat by rotating water molecules — the frequency is tuned to water absorption, not to a resonance of the cavity alone."
+    ]
+   }
+  ],
+  "mistakes": [
+   "Assuming E and B are out of phase — for a travelling wave they are in phase and peak together.",
+   "Forgetting that frequency stays constant while a wave crosses into another medium.",
+   "Mixing up the radiation pressure factor for a totally reflecting surface (2I/c) with the absorbing case (I/c)."
+  ],
+  "strategy": [
+   "Learn the spectrum with wavelength ranges, sources and one use each — this alone covers most board questions.",
+   "Keep the two-field relation E₀ = cB₀ ready for intensity numericals.",
+   "Link radiation pressure to momentum transfer: p = U/c, doubled for a mirror."
+  ]
+ },
+ {
+  "id": "phy-wave-optics",
+  "subject": "Physics",
+  "chapter": "Wave Optics",
+  "aliases": [
+   "Wave Optics",
+   "Interference and Diffraction"
+  ],
+  "classLevel": "Class 12",
+  "exams": [
+   "JEE Main",
+   "NEET UG",
+   "CBSE Class 12"
+  ],
+  "weightage": "JEE Main 2 Q · NEET 1–2 Q",
+  "summary": "Light as a wave: Huygens' construction explains reflection and refraction, Young's double slit gives the fringe pattern, single-slit diffraction gives the envelope, and polarisation proves the transverse nature. Path-difference bookkeeping is the whole skill.",
+  "map": {
+   "label": "Wave Optics",
+   "children": [
+    {
+     "label": "Huygens' principle",
+     "children": [
+      {
+       "label": "Every point on a wavefront is a secondary source"
+      },
+      {
+       "label": "Wavefront ⟂ ray; spherical → plane far away"
+      },
+      {
+       "label": "Explains reflection, refraction and n₁ sin i = n₂ sin r"
+      },
+      {
+       "label": "Refracted wavefront tilts because v changes"
+      }
+     ]
+    },
+    {
+     "label": "Coherent sources",
+     "children": [
+      {
+       "label": "Same frequency and a constant phase difference"
+      },
+      {
+       "label": "Two independent sources are never coherent"
+      },
+      {
+       "label": "Practical method: slit the same wavefront (Young)"
+      }
+     ]
+    },
+    {
+     "label": "Interference (YDSE)",
+     "note": "Constructive for whole λ, destructive for odd λ/2",
+     "children": [
+      {
+       "label": "Path difference Δx = d sinθ ≈ dy/D"
+      },
+      {
+       "label": "Bright: Δx = nλ; dark: Δx = (2n − 1)λ/2"
+      },
+      {
+       "label": "Fringe width β = λD/d"
+      },
+      {
+       "label": "Immersing the setup in water shrinks β by n"
+      },
+      {
+       "label": "White light → central white fringe, coloured fringes either side"
+      }
+     ]
+    },
+    {
+     "label": "Diffraction",
+     "note": "Interference of secondary wavelets from one slit",
+     "children": [
+      {
+       "label": "Single slit minima: a sinθ = nλ"
+      },
+      {
+       "label": "Central maximum width = 2λD/a (twice a fringe)"
+      },
+      {
+       "label": "Width of secondary maxima shrinks away from centre"
+      },
+      {
+       "label": "Diffraction limit of resolution: θ = 1.22λ/a"
+      }
+     ]
+    },
+    {
+     "label": "Polarisation",
+     "children": [
+      {
+       "label": "Only transverse waves polarise"
+      },
+      {
+       "label": "Brewster: tan θ_p = n; reflected ray fully polarised"
+      },
+      {
+       "label": "Malus: I = I₀ cos²θ"
+      },
+      {
+       "label": "Polaroid sheets: 50% of unpolarised light passes"
+      },
+      {
+       "label": "Uses: sunglasses, LCD screens, stress analysis"
+      }
+     ]
+    },
+    {
+     "label": "Instruments",
+     "children": [
+      {
+       "label": "Resolving power of a telescope = D/1.22λ"
+      },
+      {
+       "label": "Resolving power of a microscope = 2n sinβ/1.22λ"
+      },
+      {
+       "label": "Both improve with larger aperture and shorter λ"
+      }
+     ]
+    }
+   ]
+  },
+  "formulas": [
+   {
+    "name": "Path difference in YDSE",
+    "expr": "Δx = d sinθ ≈ dy/D",
+    "note": "Valid when the screen is far and θ is small"
+   },
+   {
+    "name": "Bright and dark fringes",
+    "expr": "Bright: Δx = nλ;  Dark: Δx = (2n − 1)λ/2",
+    "note": "n = 0 gives the central bright fringe"
+   },
+   {
+    "name": "Fringe width",
+    "expr": "β = λD/d",
+    "note": "Equal spacing for all fringes; all fringes have the same width"
+   },
+   {
+    "name": "In another medium",
+    "expr": "β_medium = β_vacuum/n",
+    "note": "Frequency unchanged, λ and β fall"
+   },
+   {
+    "name": "Single-slit minima",
+    "expr": "a sinθ = nλ;  linear width = 2nλD/a for the n-th order",
+    "note": "Central maximum has double the width of the rest"
+   },
+   {
+    "name": "Malus's law",
+    "expr": "I = I₀ cos²θ",
+    "note": "θ between the analyser and polariser axes"
+   },
+   {
+    "name": "Brewster's law",
+    "expr": "n = tan θ_p",
+    "note": "Reflected and refracted rays are then at 90°"
+   },
+   {
+    "name": "Resolving power",
+    "expr": "Telescope: D/1.22λ;  Microscope: 2n sinβ/1.22λ",
+    "note": "Rayleigh criterion, θ_min = 1.22λ/a"
+   }
+  ],
+  "notes": [
+   {
+    "heading": "Interference vs diffraction",
+    "points": [
+     "Interference: two (or more) separate coherent wavefronts; fringes are equally bright and equally spaced.",
+     "Diffraction: one wavefront, secondary wavelets; the central maximum is the brightest and twice as wide.",
+     "Fringe width scales with λ, so red fringes are wider than blue ones."
+    ]
+   },
+   {
+    "heading": "How to crack a YDSE numerical",
+    "points": [
+     "Write the geometry: slit separation d, distance to screen D, and the point y on the screen.",
+     "Compute Δx = dy/D, then classify it as nλ (bright) or odd λ/2 (dark).",
+     "If a slab of thickness t and refractive index n is inserted, Δx gains (n − 1)t — the pattern shifts toward that slit."
+    ]
+   },
+   {
+    "heading": "Polarisation essentials",
+    "points": [
+     "Unpolarised light through one Polaroid loses half its intensity; a second sheet at θ cuts it further by cos²θ.",
+     "At Brewster's angle the reflected beam is completely plane polarised and is perpendicular to the refracted beam.",
+     "Interference and diffraction do not prove the transverse nature of light; polarisation does."
+    ]
+   }
+  ],
+  "mistakes": [
+   "Using β = λD/d with the wrong D (slit-to-screen, not source-to-slit).",
+   "Swapping the single-slit minimum condition (a sinθ = nλ) for the double-slit bright condition (d sinθ = nλ).",
+   "Forgetting to halve the intensity for the first Polaroid when unpolarised light is used."
+  ],
+  "strategy": [
+   "Draw the slit geometry every time; most errors are in labelling d and D.",
+   "Keep the interference and diffraction formulas side by side and note which symbol (d or a) each uses.",
+   "For resolution questions, quote the Rayleigh criterion first, then substitute."
+  ]
+ },
+ {
+  "id": "phy-dual-nature",
+  "subject": "Physics",
+  "chapter": "Dual Nature of Radiation and Matter",
+  "aliases": [
+   "Dual Nature",
+   "Photoelectric Effect",
+   "Dual Nature of Radiation & Matter"
+  ],
+  "classLevel": "Class 12",
+  "exams": [
+   "JEE Main",
+   "NEET UG",
+   "CBSE Class 12"
+  ],
+  "weightage": "JEE Main 1–2 Q · NEET 2 Q (with Atoms)",
+  "summary": "Light behaves as photons and particles behave as waves. The photoelectric effect forces the photon picture, Einstein's equation links frequency to stopping potential, and de Broglie's relation carries the wave idea to electrons — with Davisson–Germer as the proof.",
+  "map": {
+   "label": "Dual Nature",
+   "children": [
+    {
+     "label": "Photon",
+     "children": [
+      {
+       "label": "E = hν = hc/λ"
+      },
+      {
+       "label": "Momentum p = h/λ = E/c"
+      },
+      {
+       "label": "Intensity = number of photons, not energy per photon"
+      },
+      {
+       "label": "Rest mass zero; speed c in vacuum"
+      }
+     ]
+    },
+    {
+     "label": "Photoelectric effect",
+     "note": "Instantaneous; needs frequency, not intensity",
+     "children": [
+      {
+       "label": "Emission only above threshold ν₀ = φ₀/h"
+      },
+      {
+       "label": "Photocurrent ∝ intensity (above threshold)"
+      },
+      {
+       "label": "K_max = hν − φ₀"
+      },
+      {
+       "label": "Stopping potential: eV₀ = K_max"
+      },
+      {
+       "label": "One photon ejects one electron (below the two-photon regime)"
+      }
+     ]
+    },
+    {
+     "label": "Graphs that are asked",
+     "children": [
+      {
+       "label": "K_max vs ν: straight line, slope h, intercept −φ₀"
+      },
+      {
+       "label": "V₀ vs ν: slope h/e"
+      },
+      {
+       "label": "Photocurrent vs intensity: straight line through origin"
+      },
+      {
+       "label": "Photocurrent vs voltage: saturates at I_sat"
+      }
+     ]
+    },
+    {
+     "label": "de Broglie hypothesis",
+     "children": [
+      {
+       "label": "λ = h/p = h/mv"
+      },
+      {
+       "label": "Electron accelerated by V: λ = h/√(2meV) = 12.27/√V Å"
+      },
+      {
+       "label": "λ ∝ 1/√V — higher voltage, shorter wave"
+      },
+      {
+       "label": "Davisson–Germer: electron diffraction from a crystal"
+      }
+     ]
+    },
+    {
+     "label": "Applications & conversions",
+     "children": [
+      {
+       "label": "Photocells, TV camera tubes, night vision"
+      },
+      {
+       "label": "Electron microscope: short λ gives high resolution"
+      },
+      {
+       "label": "KE of electron: eV = ½mv², use to get p and λ"
+      },
+      {
+       "label": "1 eV = 1.6 × 10⁻¹⁹ J; hc = 1240 eV nm"
+      }
+     ]
+    }
+   ]
+  },
+  "formulas": [
+   {
+    "name": "Photon energy",
+    "expr": "E = hν = hc/λ",
+    "note": "hc = 1240 eV nm — the shortcut worth memorising"
+   },
+   {
+    "name": "Photon momentum",
+    "expr": "p = h/λ = E/c",
+    "note": "Used in radiation-pressure and Compton problems"
+   },
+   {
+    "name": "Einstein's photoelectric equation",
+    "expr": "K_max = hν − φ₀ = h(ν − ν₀)",
+    "note": "φ₀ = work function of the metal"
+   },
+   {
+    "name": "Stopping potential",
+    "expr": "eV₀ = K_max = hν − φ₀",
+    "note": "V₀ vs ν is a straight line of slope h/e"
+   },
+   {
+    "name": "Threshold",
+    "expr": "ν₀ = φ₀/h,  λ₀ = hc/φ₀",
+    "note": "No emission for λ > λ₀ however intense the light"
+   },
+   {
+    "name": "de Broglie wavelength",
+    "expr": "λ = h/p = h/mv",
+    "note": "For photons this reduces to λ = hc/E"
+   },
+   {
+    "name": "Electron accelerated through V",
+    "expr": "λ = h/√(2 m e V) = 12.27/√V Å",
+    "note": "V in volts"
+   },
+   {
+    "name": "Number of photons per second",
+    "expr": "n = P/(hν)",
+    "note": "P = power of the beam"
+   }
+  ],
+  "notes": [
+   {
+    "heading": "Why classical physics failed",
+    "points": [
+     "Classical theory predicted emission at any frequency given enough intensity — the threshold contradicts it.",
+     "It predicted a time lag while energy accumulates — emission is observed within nanoseconds.",
+     "It predicted K_max should rise with intensity — it rises with frequency only."
+    ]
+   },
+   {
+    "heading": "Two ways to compute K_max",
+    "points": [
+     "From frequency or wavelength: K_max = hc/λ − φ₀.",
+     "From the stopping potential: K_max = eV₀.",
+     "Equate them when a question gives one and asks for the other."
+    ]
+   },
+   {
+    "heading": "de Broglie in practice",
+    "points": [
+     "For an electron, first get the kinetic energy from the accelerating voltage, then the momentum, then λ.",
+     "A heavier particle at the same energy has a much shorter wavelength — that is why neutron diffraction sees atomic structures.",
+     "Davisson–Germer's electron-diffraction rings confirmed the hypothesis experimentally."
+    ]
+   }
+  ],
+  "mistakes": [
+   "Using intensity to decide whether emission happens — only frequency decides that.",
+   "Mixing up work function (in eV) with threshold frequency (in Hz) when substituting.",
+   "Forgetting to convert eV to joules when using SI values of h."
+  ],
+  "strategy": [
+   "Memorise hc = 1240 eV nm and h = 6.63 × 10⁻³⁴ J s — they turn most numericals into one division.",
+   "For photoelectric graph questions, always read the slope and the intercept before anything else.",
+   "Keep the 12.27/√V shortcut for the electron de Broglie wavelength."
+  ]
+ },
+ {
+  "id": "phy-atoms",
+  "subject": "Physics",
+  "chapter": "Atoms",
+  "aliases": [
+   "Atom",
+   "Atoms",
+   "Atomic Structure"
+  ],
+  "classLevel": "Class 12",
+  "exams": [
+   "JEE Main",
+   "NEET UG",
+   "CBSE Class 12"
+  ],
+  "weightage": "JEE Main 1 Q · NEET 1–2 Q (with Nuclei)",
+  "summary": "Rutherford's scattering fixes the nuclear model, Bohr's postulates quantise the hydrogen atom, and the resulting energy levels explain the spectral series. Almost all numericals are Bohr-model substitutions for hydrogen-like ions.",
+  "map": {
+   "label": "Atoms",
+   "children": [
+    {
+     "label": "Rutherford scattering",
+     "children": [
+      {
+       "label": "Most α pass straight → atom mostly empty"
+      },
+      {
+       "label": "Few bounce back → tiny massive nucleus"
+      },
+      {
+       "label": "Distance of closest approach r₀ = 2Ze²/4πε₀K"
+      },
+      {
+       "label": "Impact parameter decides the scattering angle"
+      }
+     ]
+    },
+    {
+     "label": "Bohr's postulates",
+     "note": "Quantised orbits fix the whole model",
+     "children": [
+      {
+       "label": "Stationary orbits: no radiation while in them"
+      },
+      {
+       "label": "Angular momentum L = nh/2π"
+      },
+      {
+       "label": "Radiation only on jumping between orbits, hν = E₂ − E₁"
+      },
+      {
+       "label": "Coulomb force supplies the centripetal force"
+      }
+     ]
+    },
+    {
+     "label": "Hydrogen energy levels",
+     "children": [
+      {
+       "label": "E_n = −13.6 Z²/n² eV"
+      },
+      {
+       "label": "r_n = 0.53 n²/Z Å"
+      },
+      {
+       "label": "v_n = 2.18 × 10⁶ Z/n m/s"
+      },
+      {
+       "label": "Ionisation energy of H = 13.6 eV"
+      },
+      {
+       "label": "Hydrogen-like ions: He⁺, Li²⁺ scale with Z²"
+      }
+     ]
+    },
+    {
+     "label": "Spectral series",
+     "note": "Emission lines from every n → n′ pair",
+     "children": [
+      {
+       "label": "Lyman (n→1) ultraviolet"
+      },
+      {
+       "label": "Balmer (n→2) mostly visible — Hα 656 nm"
+      },
+      {
+       "label": "Paschen (n→3), Brackett (n→4), Pfund (n→5) infrared"
+      },
+      {
+       "label": "Rydberg: 1/λ = RZ²(1/n₁² − 1/n₂²)"
+      }
+     ]
+    },
+    {
+     "label": "de Broglie link",
+     "children": [
+      {
+       "label": "2πr = nλ quantises the standing wave"
+      },
+      {
+       "label": "Bohr's quantisation then follows naturally"
+      },
+      {
+       "label": "Franck–Hertz experiment confirms discrete levels"
+      }
+     ]
+    },
+    {
+     "label": "Traps",
+     "children": [
+      {
+       "label": "Energy is negative — larger n means less negative (higher) energy"
+      },
+      {
+       "label": "Line of shortest λ in a series is at n₂ = ∞ (series limit)"
+      },
+      {
+       "label": "Total energy = −KE = PE/2 for a bound orbit"
+      }
+     ]
+    }
+   ]
+  },
+  "formulas": [
+   {
+    "name": "Bohr radius",
+    "expr": "r_n = 0.53 n²/Z Å",
+    "note": "n = 1, Z = 1 gives the ground-state hydrogen radius"
+   },
+   {
+    "name": "Energy of the n-th level",
+    "expr": "E_n = −13.6 Z²/n² eV",
+    "note": "Negative because the electron is bound"
+   },
+   {
+    "name": "Orbital speed",
+    "expr": "v_n = 2.18 × 10⁶ Z/n m/s",
+    "note": "v₁ ≈ c/137 for hydrogen"
+   },
+   {
+    "name": "Quantisation",
+    "expr": "L = mvr = nh/2π",
+    "note": "de Broglie standing-wave condition 2πr = nλ"
+   },
+   {
+    "name": "Emission frequency",
+    "expr": "hν = E_{n2} − E_{n1}",
+    "note": "Between any two levels, not only adjacent ones"
+   },
+   {
+    "name": "Rydberg formula",
+    "expr": "1/λ = RZ²(1/n₁² − 1/n₂²), R = 1.097 × 10⁷ m⁻¹",
+    "note": "n₂ > n₁ always"
+   },
+   {
+    "name": "Closest approach",
+    "expr": "r₀ = 2Ze²/(4πε₀ K)",
+    "note": "K = kinetic energy of the α particle"
+   },
+   {
+    "name": "Series limits",
+    "expr": "λ_min = 1/(RZ²) × n₁²",
+    "note": "Obtained by letting n₂ → ∞"
+   }
+  ],
+  "notes": [
+   {
+    "heading": "Bohr model triad",
+    "points": [
+     "Radius grows as n², speed falls as 1/n, energy rises as −1/n².",
+     "For a hydrogen-like ion every quantity carries a Z factor: r ∝ 1/Z, E ∝ Z², v ∝ Z.",
+     "A jump from n = 1 to n = 2 absorbs 10.2 eV; 3 → 2 emits 1.89 eV (the red Hα line)."
+    ]
+   },
+   {
+    "heading": "Counting spectral lines",
+    "points": [
+     "From level n, de-excitation can happen in steps or in one jump — the number of possible lines is n(n − 1)/2 for all downward transitions from n.",
+     "The Balmer series is the only one largely in the visible range, which is why it was discovered first.",
+     "Series limits sit at the short-wavelength end of each series."
+    ]
+   },
+   {
+    "heading": "What Bohr could not explain",
+    "points": [
+     "Relative intensities of spectral lines.",
+     "Fine structure (each line is really several close lines).",
+     "Any atom with more than one electron — these need quantum mechanics."
+    ]
+   }
+  ],
+  "mistakes": [
+   "Assuming a continuous range of radii is allowed — only the quantised set exists.",
+   "Forgetting the Z² factor for ions like He⁺ or Li²⁺.",
+   "Writing the Rydberg formula with n₁ and n₂ swapped so that 1/λ comes out negative."
+  ],
+  "strategy": [
+   "Learn the three hydrogen constants (0.53 Å, 13.6 eV, 2.18 × 10⁶ m/s) and apply the Z factors.",
+   "For every spectrum question, identify the series first — it fixes n₁.",
+   "Use hc = 1240 eV nm to convert between energy gaps and wavelengths quickly."
+  ]
+ },
+ {
+  "id": "phy-nuclei",
+  "subject": "Physics",
+  "chapter": "Nuclei",
+  "aliases": [
+   "Nucleus",
+   "Nuclear Physics",
+   "Atomic Nucleus"
+  ],
+  "classLevel": "Class 12",
+  "exams": [
+   "JEE Main",
+   "NEET UG",
+   "CBSE Class 12"
+  ],
+  "weightage": "JEE Main 1–2 Q · NEET 2 Q (with Atoms)",
+  "summary": "Nuclear size, mass defect and binding energy, then radioactivity with its decay law and half-life, ending in fission and fusion. Binding energy per nucleon against mass number is the single curve that explains both release of energy routes.",
+  "map": {
+   "label": "Nuclei",
+   "children": [
+    {
+     "label": "Nuclear composition & size",
+     "children": [
+      {
+       "label": "Z protons, A − Z neutrons; isotopes/isobars/isotones"
+      },
+      {
+       "label": "R = R₀A^{1/3}, R₀ = 1.2 × 10⁻¹⁵ m"
+      },
+      {
+       "label": "Density is nearly constant ≈ 2.3 × 10¹⁷ kg/m³"
+      },
+      {
+       "label": "Strong force: short range, charge independent, saturating"
+      }
+     ]
+    },
+    {
+     "label": "Mass defect & binding energy",
+     "note": "Δm = [Z m_p + (A−Z) m_n] − M_nucleus",
+     "children": [
+      {
+       "label": "BE = Δm c²; 1 u = 931.5 MeV"
+      },
+      {
+       "label": "BE/nucleon peaks at Fe-56 ≈ 8.8 MeV"
+      },
+      {
+       "label": "Light nuclei rise, heavy nuclei fall on the curve"
+      },
+      {
+       "label": "Fission of heavy, fusion of light → energy released"
+      }
+     ]
+    },
+    {
+     "label": "Radioactivity",
+     "children": [
+      {
+       "label": "α: A−4, Z−2; β⁻: Z+1; β⁺: Z−1; γ: no change"
+      },
+      {
+       "label": "Decay law N = N₀e^{−λt}"
+      },
+      {
+       "label": "Half-life t½ = 0.693/λ"
+      },
+      {
+       "label": "Mean life τ = 1/λ = 1.44 t½"
+      },
+      {
+       "label": "Activity A = λN, unit becquerel"
+      },
+      {
+       "label": "After n half-lives, N = N₀/2ⁿ"
+      }
+     ]
+    },
+    {
+     "label": "Fission",
+     "children": [
+      {
+       "label": "²³⁵U + n → Ba + Kr + 3n + ~200 MeV"
+      },
+      {
+       "label": "Chain reaction; critical mass"
+      },
+      {
+       "label": "Moderator slows neutrons, control rods absorb them"
+      },
+      {
+       "label": "Energy per fission ≈ 200 MeV vs 4 eV per molecule for coal"
+      }
+     ]
+    },
+    {
+     "label": "Fusion",
+     "children": [
+      {
+       "label": "4 ¹H → ⁴He + 2e⁺ + 2ν + 26.7 MeV (sun's net)"
+      },
+      {
+       "label": "Needs ~10⁷ K to beat Coulomb repulsion"
+      },
+      {
+       "label": "Proton–proton cycle and carbon–nitrogen cycle"
+      },
+      {
+       "label": "Hydrogen bomb and tokamak attempts at controlled fusion"
+      }
+     ]
+    },
+    {
+     "label": "Traps",
+     "children": [
+      {
+       "label": "Half-life is independent of temperature, pressure and chemical state"
+      },
+      {
+       "label": "In β decay the mass number A stays the same"
+      },
+      {
+       "label": "BE/nucleon is the comparison quantity, not total BE"
+      }
+     ]
+    }
+   ]
+  },
+  "formulas": [
+   {
+    "name": "Nuclear radius",
+    "expr": "R = R₀A^{1/3}, R₀ = 1.2 fm",
+    "note": "Volume ∝ A, so density is constant"
+   },
+   {
+    "name": "Mass–energy equivalence",
+    "expr": "E = mc²;  1 u = 931.5 MeV",
+    "note": "The unit conversion used in every numerical"
+   },
+   {
+    "name": "Binding energy",
+    "expr": "BE = [Z m_p + (A − Z) m_n − M] c²",
+    "note": "Per nucleon = BE/A"
+   },
+   {
+    "name": "Radioactive decay law",
+    "expr": "N = N₀ e^{−λt}",
+    "note": "Exponential; λ is the decay constant"
+   },
+   {
+    "name": "Half-life and mean life",
+    "expr": "t½ = ln2/λ = 0.693/λ;  τ = 1/λ",
+    "note": "τ ≈ 1.44 t½"
+   },
+   {
+    "name": "Activity",
+    "expr": "A = λN = A₀e^{−λt}",
+    "note": "1 becquerel = 1 decay per second; 1 Ci = 3.7 × 10¹⁰ Bq"
+   },
+   {
+    "name": "Fission energy",
+    "expr": "Q = Δm c², ≈ 200 MeV per ²³⁵U fission",
+    "note": "About 0.9 MeV per nucleon"
+   },
+   {
+    "name": "Fusion of hydrogen",
+    "expr": "4 ¹H → ⁴He + 2e⁺ + 2ν + 26.7 MeV",
+    "note": "Net reaction of the solar proton–proton chain"
+   }
+  ],
+  "notes": [
+   {
+    "heading": "The binding-energy curve",
+    "points": [
+     "Rises steeply for light nuclei, flattens near A = 56, then slowly falls for heavy nuclei.",
+     "Moving a nucleus toward the peak releases energy — that is fission on the right and fusion on the left.",
+     "A flat middle region is why the strong force saturates: each nucleon only touches its immediate neighbours."
+    ]
+   },
+   {
+    "heading": "Decay arithmetic",
+    "points": [
+     "After t = n t½, the surviving fraction is 1/2ⁿ and the decayed fraction is 1 − 1/2ⁿ.",
+     "Activity follows the same exponential as the number of nuclei.",
+     "α decay lowers both A and Z; β⁻ decay raises Z and keeps A; γ emission only releases energy."
+    ]
+   },
+   {
+    "heading": "Fission vs fusion",
+    "points": [
+     "Fission: heavy nucleus splits after absorbing a slow neutron — controllable in a reactor with moderators and control rods.",
+     "Fusion: light nuclei combine, needs extremely high temperature — unavoidable inside the sun, not yet controlled on Earth.",
+     "Per nucleon, fusion releases several times more energy than fission."
+    ]
+   }
+  ],
+  "mistakes": [
+   "Using mass numbers instead of atomic masses in the mass-defect calculation (electron masses matter for β decay).",
+   "Forgetting to convert the mass defect in u to MeV using 931.5 before computing energy.",
+   "Treating half-life as a property that changes with temperature or pressure — it does not."
+  ],
+  "strategy": [
+   "Learn 1 u = 931.5 MeV and ln2 = 0.693 as reflexes; nearly every question needs them.",
+   "For decay questions, convert the elapsed time into a number of half-lives first.",
+   "Sketch the BE/A curve — it answers qualitative fission/fusion questions in one glance."
+  ]
+ },
+ {
+  "id": "phy-semiconductors",
+  "subject": "Physics",
+  "chapter": "Semiconductor Electronics: Materials, Devices and Simple Circuits",
+  "aliases": [
+   "Semiconductors",
+   "Semiconductor Devices",
+   "Semi Conductors"
+  ],
+  "classLevel": "Class 12",
+  "exams": [
+   "JEE Main",
+   "NEET UG",
+   "CBSE Class 12"
+  ],
+  "weightage": "JEE Main 1–2 Q · NEET 2 Q (highest-scoring unit per hour)",
+  "summary": "Band theory separates conductors, semiconductors and insulators; doping creates n- and p-type material; a p-n junction gives the diode, its I–V characteristics, rectifiers and special diodes, and transistors switch or amplify. The marks are in the graphs and in the bias rules.",
+  "map": {
+   "label": "Semiconductor Electronics",
+   "children": [
+    {
+     "label": "Energy bands",
+     "children": [
+      {
+       "label": "Valence band, conduction band, forbidden gap E_g"
+      },
+      {
+       "label": "Metal: bands overlap; insulator: E_g > 3 eV"
+      },
+      {
+       "label": "Si E_g = 1.1 eV, Ge 0.7 eV — heat breaks bonds"
+      },
+      {
+       "label": "Conductivity rises with temperature (negative dρ/dT)"
+      }
+     ]
+    },
+    {
+     "label": "Doping",
+     "note": "Pentavalent → n-type, trivalent → p-type",
+     "children": [
+      {
+       "label": "n-type: electrons are majority carriers, donor level near conduction band"
+      },
+      {
+       "label": "p-type: holes are majority carriers, acceptor level near valence band"
+      },
+      {
+       "label": "Both are electrically neutral overall"
+      },
+      {
+       "label": "Conductivity rises with doping (unlike metals)"
+      }
+     ]
+    },
+    {
+     "label": "p-n junction",
+     "children": [
+      {
+       "label": "Diffusion builds a depletion layer and barrier field"
+      },
+      {
+       "label": "Barrier potential ≈ 0.7 V (Si), 0.3 V (Ge)"
+      },
+      {
+       "label": "Forward bias narrows the depletion layer, current rises"
+      },
+      {
+       "label": "Reverse bias widens it, only leakage current flows"
+      },
+      {
+       "label": "Knee and breakdown voltages define the I–V curve"
+      }
+     ]
+    },
+    {
+     "label": "Rectifiers",
+     "children": [
+      {
+       "label": "Half-wave: output for one half cycle, ripple 50 Hz"
+      },
+      {
+       "label": "Full-wave centre-tap and bridge: both halves, ripple 100 Hz"
+      },
+      {
+       "label": "Ripple factor: half-wave 1.21, full-wave 0.48"
+      },
+      {
+       "label": "Filter capacitor smooths the output"
+      }
+     ]
+    },
+    {
+     "label": "Special diodes",
+     "children": [
+      {
+       "label": "Zener: works in reverse breakdown as a voltage regulator"
+      },
+      {
+       "label": "Photodiode: reverse biased, current ∝ illumination"
+      },
+      {
+       "label": "LED: forward biased, emits light at the junction"
+      },
+      {
+       "label": "Solar cell: no external bias, generates emf from light"
+      }
+     ]
+    },
+    {
+     "label": "Transistor",
+     "children": [
+      {
+       "label": "npn or pnp; emitter, base (thin, lightly doped), collector"
+      },
+      {
+       "label": "Active mode: emitter–base forward, collector–base reverse"
+      },
+      {
+       "label": "Current gain α = I_C/I_E (≈0.95) and β = I_C/I_B (≈100)"
+      },
+      {
+       "label": "β = α/(1 − α); I_E = I_B + I_C"
+      },
+      {
+       "label": "CE amplifier: voltage gain, phase reversal of 180°"
+      },
+      {
+       "label": "Switch: cut-off and saturation as the two states"
+      }
+     ]
+    },
+    {
+     "label": "Logic gates",
+     "children": [
+      {
+       "label": "AND, OR, NOT — basic gates"
+      },
+      {
+       "label": "NAND and NOR are universal gates"
+      },
+      {
+       "label": "Truth tables, Boolean identities, De Morgan's theorems"
+      },
+      {
+       "label": "Diode logic and transistor logic implementations"
+      }
+     ]
+    }
+   ]
+  },
+  "formulas": [
+   {
+    "name": "Conductivity of a semiconductor",
+    "expr": "σ = e(n_e μ_e + n_h μ_h)",
+    "note": "μ = mobility; rises with temperature"
+   },
+   {
+    "name": "Energy gap",
+    "expr": "Si 1.1 eV, Ge 0.7 eV, GaAs 1.4 eV, diamond 6 eV",
+    "note": "Determines the knee voltage and light emission"
+   },
+   {
+    "name": "Diode equation (idea)",
+    "expr": "I = I₀(e^{eV/kT} − 1)",
+    "note": "Forward current rises exponentially with V"
+   },
+   {
+    "name": "Dynamic resistance",
+    "expr": "r_d = ΔV/ΔI (slope of the I–V curve)",
+    "note": "Small in forward bias, huge in reverse"
+   },
+   {
+    "name": "Half-wave rectifier",
+    "expr": "Output frequency = f;  ripple factor = 1.21",
+    "note": "One diode"
+   },
+   {
+    "name": "Full-wave rectifier",
+    "expr": "Output frequency = 2f;  ripple factor = 0.48",
+    "note": "Two or four diodes"
+   },
+   {
+    "name": "Transistor current gains",
+    "expr": "α = I_C/I_E,  β = I_C/I_B,  β = α/(1 − α)",
+    "note": "Also I_E = I_B + I_C"
+   },
+   {
+    "name": "Voltage and power gain",
+    "expr": "A_V = β R_out/R_in;  A_P = A_V × A_I",
+    "note": "CE amplifier inverts the signal by 180°"
+   }
+  ],
+  "notes": [
+   {
+    "heading": "Bias rules you must not mix up",
+    "points": [
+     "Forward bias: p to +, n to −; depletion layer narrows; current in mA.",
+     "Reverse bias: p to −, n to +; depletion layer widens; current in μA (leakage).",
+     "A Zener is the exception — it is operated deliberately in reverse breakdown."
+    ]
+   },
+   {
+    "heading": "Reading the I–V graph",
+    "points": [
+     "Forward: nearly zero current up to the knee, then a steep rise — the knee is the barrier potential.",
+     "Reverse: a small constant leakage current until breakdown, where the current jumps.",
+     "Zener breakdown is a sharp vertical drop; avalanche breakdown is broader."
+    ]
+   },
+   {
+    "heading": "Transistor as an amplifier in one line",
+    "points": [
+     "A small base current controls a large collector current — that is the amplification idea.",
+     "Biasing keeps the emitter–base junction forward and the collector–base junction reverse throughout the cycle.",
+     "The CE configuration gives both current and voltage gain and inverts the output."
+    ]
+   }
+  ],
+  "mistakes": [
+   "Saying a doped semiconductor is charged — it stays neutral; only the carrier populations differ.",
+   "Confusing the knee voltage with the breakdown voltage on the I–V curve.",
+   "Mixing α and β (β is much larger; α is always less than 1)."
+  ],
+  "strategy": [
+   "Learn the two bias rules and the four special diodes with their bias condition — most questions are exactly that.",
+   "For rectifier questions, draw the input and output waveforms; the frequency doubling becomes obvious.",
+   "Practise truth tables for NAND/NOR implementations — the logic-gate question is nearly free marks."
+  ]
  }
 ]
