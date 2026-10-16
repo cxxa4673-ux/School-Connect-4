@@ -35,7 +35,7 @@ import type {
   UserProfile,
   UserRole,
 } from '../../types';
-import { DESIGNATION_OPTIONS, profileFieldsFor, DESIGNATION_HINTS, DESIGNATION_LABELS } from '../../lib/designations';
+import { DESIGNATION_OPTIONS, profileFieldsFor, DESIGNATION_HINTS, DESIGNATION_LABELS, DESIGNATION_TITLES, designationTitle } from '../../lib/designations';
 import {
   User,
   Copy,
@@ -85,14 +85,12 @@ const RELATIONSHIPS: ParentRelationship[] = [
   'Sibling',
   'Other',
 ];
-const DESIGNATIONS = [
-  'Teacher',
-  'Principal',
-  'Director',
-  'Coordinator',
-  'Administrator',
-  'Owner',
-];
+/**
+ * The titles a profile may show. Derived from the one designation map, so
+ * the title offered here and the role that grants the powers can never be
+ * two different lists.
+ */
+const DESIGNATIONS = Object.values(DESIGNATION_TITLES);
 // Attempt years roll forward from the CURRENT year — a fixed list starting at
 // 2026 would go stale (and even offer past years) as time passes.
 const ATTEMPT_YEARS = Array.from({ length: 5 }, (_, i) =>
@@ -1350,7 +1348,7 @@ export const ProfileModal: React.FC = () => {
                       }
                     />
                     <ReadOnlyField
-                      label="Designation"
+                      label="Title on profile"
                       value={currentUser.designation}
                     />
                     <ReadOnlyField
@@ -2068,8 +2066,15 @@ export const ProfileModal: React.FC = () => {
                           setDesignationMsg(res);
                           if (res.ok) {
                             // The profile form follows the designation: the
-                            // fields it shows are re-derived from the new one.
-                            setDraft((prev) => ({ ...prev, instituteDesignation: next }));
+                            // fields it shows are re-derived from the new one,
+                            // and the title on the profile follows it too — a
+                            // title that contradicts the role is the exact
+                            // "role X, designation Y" confusion this replaces.
+                            setDraft((prev) => ({
+                              ...prev,
+                              instituteDesignation: next,
+                              designation: designationTitle(next),
+                            }));
                           }
                         });
                       }}
@@ -2097,7 +2102,7 @@ export const ProfileModal: React.FC = () => {
 
                   <div>
                     <label htmlFor="profile-field-14" className={labelCls}>
-                      Your Designation
+                      Title on your profile
                     </label>
                     <select
                       id="profile-field-14"
@@ -2112,6 +2117,11 @@ export const ProfileModal: React.FC = () => {
                         </option>
                       ))}
                     </select>
+                    <p className="mt-1 text-xs text-slate-500">
+                      The word that appears next to your name. The role you pick
+                      above is what decides which screens you get — change it
+                      there.
+                    </p>
                   </div>
 
                   <div className="pt-1 border-t border-slate-800">
@@ -2480,14 +2490,15 @@ export const ProfileModal: React.FC = () => {
                   placeholder="New password (min 8 chars, letter + number)"
                   value={newPassword}
                   onChange={(e) => setNewPassword(e.target.value)}
-                  className="w-full py-2 px-3 pr-9 rounded-lg bg-slate-900 border border-slate-700 text-white text-xs placeholder-slate-500 focus:outline-none focus:border-cyan-500"
+                  className="w-full py-2 px-3 pr-10 rounded-lg bg-slate-900 border border-slate-700 text-white text-xs placeholder-slate-500 focus:outline-none focus:border-cyan-500"
                   required
                 />
                 <Button variant="ghost"
                   type="button"
+                  data-glyph-cell="password-toggle"
                   aria-label={showPw ? 'Hide password' : 'Show password'}
                   onClick={() => setShowPw(!showPw)}
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2"
+                  className="absolute right-1.5 top-1/2 -translate-y-1/2 h-8 w-8 rounded-lg text-slate-400 hover:bg-slate-700 hover:text-slate-200 transition"
                 >
                   {showPw ? (
                     <EyeOff className="w-3.5 h-3.5" />

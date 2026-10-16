@@ -319,7 +319,7 @@ describe('institution_admin — onboarding details survive a reload (M2)', () =>
 
     await waitFor(() => expect(screen.getByLabelText('Institution Name')).toBeTruthy(), { timeout: 10000 });
     fireEvent.change(screen.getByLabelText('Institution Name'), { target: { value: 'Apex Science Academy' } });
-    fireEvent.change(screen.getByLabelText('Type'), { target: { value: 'Coaching Institute' } });
+    fireEvent.change(screen.getByLabelText('Institute type'), { target: { value: 'Coaching Institute' } });
     fireEvent.change(screen.getByLabelText('City'), { target: { value: 'Durgapur' } });
     fireEvent.change(screen.getByLabelText('Contact Email'), { target: { value: 'office@apex.in' } });
     fireEvent.change(screen.getByLabelText('Contact Phone'), { target: { value: '9876543210' } });

@@ -10,6 +10,7 @@ import {
   DESIGNATION_OPTIONS,
   DESIGNATION_LABELS,
   designationTeaches,
+  designationTitle,
 } from '../../lib/designations';
 import { validateLinkedId } from '../../lib/validate';
 import { canSelectExam } from '../../lib/trackRules';
@@ -88,11 +89,13 @@ export const OnboardingPage: React.FC = () => {
   const [instEmail, setInstEmail] = useState('');
   const [instPhone, setInstPhone] = useState('');
   const [instYear, setInstYear] = useState('');
-  const [designation, setDesignation] = useState('Principal');
   /**
    * Institute-side role: 'admin' runs the campus, 'teacher' is a founder who
    * teaches there AND runs it. Google sign-ups reach this wizard without the
    * sign-up form, so the question is asked here too.
+   *
+   * This ONE control answers "what are you in this institute"; the profile
+   * title follows it (see `designationTitle()`).
    */
   const [instituteDesignation, setInstituteDesignation] = useState<InstituteDesignation>(DEFAULT_INSTITUTE_DESIGNATION);
 
@@ -217,7 +220,9 @@ export const OnboardingPage: React.FC = () => {
             : undefined,
         standardClass: role === 'student' ? standardClass : undefined,
         name: name.trim(),
-        designation: role === 'institution_admin' ? designation : undefined,
+        // The title follows the role — one question, one answer.
+        designation:
+          role === 'institution_admin' ? designationTitle(instituteDesignation) : undefined,
         // 'teacher' = a founder: this account runs the campus AND teaches in
         // it, so it gets the campus console and the teaching desk.
         instituteDesignation: role === 'institution_admin' ? instituteDesignation : undefined,
@@ -554,11 +559,7 @@ export const OnboardingPage: React.FC = () => {
                           key={opt.value}
                           selected={instituteDesignation === opt.value}
                           className="flex-col items-start gap-1 whitespace-normal text-left"
-                          onClick={() => {
-                            setInstituteDesignation(opt.value);
-                            if (opt.value === 'teacher') setDesignation('Teacher');
-                            else if (designation === 'Teacher') setDesignation('Principal');
-                          }}
+                          onClick={() => setInstituteDesignation(opt.value)}
                         >
                           <span className="font-bold">{opt.label}</span>
                           <span className="text-[12px] font-normal leading-snug opacity-90">
@@ -567,6 +568,19 @@ export const OnboardingPage: React.FC = () => {
                         </Chip>
                       ))}
                     </div>
+                    {/* One question, one answer: the title on the profile
+                        follows the role picked above. */}
+                    <p className="text-xs leading-relaxed text-slate-400 mt-1.5">
+                      You are signing up as the{' '}
+                      <span
+                        className="font-semibold text-slate-300"
+                        data-designation-title=""
+                      >
+                        {designationTitle(instituteDesignation)}
+                      </span>
+                      . This decides which screens you get — change it above any
+                      time.
+                    </p>
                   </div>
                   {/* A founder teaches — the teaching desk needs the subject to
                       scope the papers they prepare. */}
@@ -618,7 +632,7 @@ export const OnboardingPage: React.FC = () => {
                         htmlFor="onboarding-field-8"
                         className="block text-slate-400 mb-1 text-xs font-semibold"
                       >
-                        Type
+                        Institute type
                       </label>
                       <select
                         id="onboarding-field-8"
@@ -698,33 +712,6 @@ export const OnboardingPage: React.FC = () => {
                         onChange={(e) => setInstYear(e.target.value)}
                         className={inputCls}
                       />
-                    </div>
-                    <div>
-                      <label
-                        htmlFor="onboarding-field-13"
-                        className="block text-slate-400 mb-1 text-xs font-semibold"
-                      >
-                        Your Designation
-                      </label>
-                      <select
-                        id="onboarding-field-13"
-                        value={designation}
-                        onChange={(e) => setDesignation(e.target.value)}
-                        className={inputCls}
-                      >
-                        {[
-                          'Teacher',
-                          'Principal',
-                          'Director',
-                          'Coordinator',
-                          'Administrator',
-                          'Owner',
-                        ].map((d) => (
-                          <option key={d} value={d}>
-                            {d}
-                          </option>
-                        ))}
-                      </select>
                     </div>
                   </div>
                 </div>

@@ -12,6 +12,7 @@ import {
   DEFAULT_INSTITUTE_DESIGNATION,
   DESIGNATION_OPTIONS,
   designationTeaches,
+  designationTitle,
 } from '../../lib/designations';
 import { validatePassword, validateLinkedId } from '../../lib/validate';
 import {
@@ -361,6 +362,13 @@ export const AuthForm: React.FC<{
           // what adds the teaching desk on top of the campus console.
           instituteDesignation:
             entryType === 'institution' ? instituteDesignation : undefined,
+          // The profile title follows the role — the same rule the sign-up
+          // card and the onboarding wizard follow, so all three doors write
+          // the same title for the same designation.
+          designation:
+            entryType === 'institution'
+              ? designationTitle(instituteDesignation)
+              : undefined,
           subject:
             entryType === 'institution' && designationTeaches(instituteDesignation)
               ? (teacherSubject as SubjectName)
@@ -1218,10 +1226,17 @@ export const AuthForm: React.FC<{
                 placeholder="New password (min 8 chars, letter + number)"
                 value={newPassword}
                 onChange={(e) => setNewPassword(e.target.value)}
-                className={inputCls + ' pl-9 pr-10'}
+                className={inputCls + ' pl-9 pr-11'}
                 required
               />
-              <Button variant="ghost" className="absolute right-3 top-1/2 -translate-y-1/2" aria-label={showPassword ? 'Hide password' : 'Show password'} onClick={() => setShowPassword(!showPassword)}>
+              <Button
+                variant="ghost"
+                type="button"
+                data-glyph-cell="password-toggle"
+                className="absolute right-1.5 top-1/2 -translate-y-1/2 h-9 w-9 rounded-lg text-slate-400 hover:bg-slate-700 hover:text-slate-200 transition"
+                aria-label={showPassword ? 'Hide password' : 'Show password'}
+                onClick={() => setShowPassword(!showPassword)}
+              >
                 {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
               </Button>
             </div>
@@ -1495,11 +1510,18 @@ export const AuthForm: React.FC<{
             placeholder="Password (min 8 chars, letter + number)"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            className={inputCls + ' pl-9 pr-10'}
+            className={inputCls + ' pl-9 pr-11'}
             autoComplete={mode === 'signup' ? 'new-password' : 'current-password'}
             required
           />
-          <Button variant="ghost" className="absolute right-3 top-1/2 -translate-y-1/2" aria-label={showPassword ? 'Hide password' : 'Show password'} onClick={() => setShowPassword(!showPassword)}>
+          <Button
+            variant="ghost"
+            type="button"
+            data-glyph-cell="password-toggle"
+            className="absolute right-1.5 top-1/2 -translate-y-1/2 h-9 w-9 rounded-lg text-slate-400 hover:bg-slate-700 hover:text-slate-200 transition"
+            aria-label={showPassword ? 'Hide password' : 'Show password'}
+            onClick={() => setShowPassword(!showPassword)}
+          >
             {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
           </Button>
         </div>

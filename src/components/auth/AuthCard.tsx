@@ -26,6 +26,7 @@ import {
   DEFAULT_INSTITUTE_DESIGNATION,
   DESIGNATION_OPTIONS,
   designationTeaches,
+  designationTitle,
 } from '../../lib/designations';
 import { getStorageMode, isFirebaseConfigured } from '../../lib/config';
 import { validatePassword, validateLinkedId } from '../../lib/validate';
@@ -45,7 +46,6 @@ import { DeploymentNotice } from './DeploymentNotice';
 import { GoogleLoginDoctor } from './GoogleLoginDoctor';
 import { PhoneOtpForm } from './PhoneOtpForm';
 import {
-  AUTH_DESIGNATIONS,
   AUTH_INSTITUTION_TYPES,
   AUTH_ROLES,
   AUTH_TEACHER_SUBJECTS,
@@ -100,7 +100,6 @@ const CARD_TITLE: Record<View, Record<Mode, { title: string; sub: string }>> = {
 const ROLES = AUTH_ROLES;
 const TEACHER_SUBJECTS = AUTH_TEACHER_SUBJECTS;
 const INSTITUTION_TYPES = AUTH_INSTITUTION_TYPES;
-const DESIGNATIONS = AUTH_DESIGNATIONS;
 const detectKind = detectIdentifierKind;
 
 // Fields are 48px tall with 16px text on purpose: iOS Safari zooms the whole
@@ -146,12 +145,14 @@ export const AuthCard: React.FC = () => {
   const [teacherExp, setTeacherExp] = useState('');
   const [parentChildId, setParentChildId] = useState('');
   const [instType, setInstType] = useState<Institution['type']>('School');
-  const [designation, setDesignation] = useState('Principal');
   /**
    * Institute-side role: 'admin' runs the campus, 'teacher' is a founder who
    * teaches there AND runs it. Asked at sign-up because it decides which
    * portal this account lands in — the campus console, the teaching desk, or
    * both. See `src/lib/designations.ts`.
+   *
+   * This ONE control answers "what are you in this institute". The profile
+   * title ("Owner", "Principal", …) FOLLOWS it — see `designationTitle()`.
    */
   const [instituteDesignation, setInstituteDesignation] = useState<InstituteDesignation>(DEFAULT_INSTITUTE_DESIGNATION);
   const [instCity, setInstCity] = useState('');
@@ -466,7 +467,13 @@ export const AuthCard: React.FC = () => {
         effectiveRole === 'teacher' || isFounder ? teacherQual.trim() || undefined : undefined,
       experience:
         effectiveRole === 'teacher' || isFounder ? teacherExp.trim() || undefined : undefined,
-      designation: effectiveRole === 'institution_admin' ? designation : undefined,
+      // The title follows the role — one question, one answer. A second
+      // dropdown that could disagree with the role above only produced
+      // accounts whose displayed title contradicted their actual powers.
+      designation:
+        effectiveRole === 'institution_admin'
+          ? designationTitle(instituteDesignation)
+          : undefined,
       // The founder shape: an institute account that also teaches. The role
       // string stays 'institution_admin' (that is what owns the institute row
       // in the data layer) and this flag adds the teaching desk on top.
@@ -937,7 +944,7 @@ export const AuthCard: React.FC = () => {
                 </div>
               )}
 
-              {/* Institution: role in this institute, type, designation, city, year */}
+              {/* Institution: role in this institute, type, city, year */}
               {entryType === 'institution' && (
                 <div className="space-y-3">
                   {/* The question the whole feature hangs on: "which role is
@@ -959,13 +966,7 @@ export const AuthCard: React.FC = () => {
                           role="radio"
                           selected={instituteDesignation === opt.value}
                           aria-checked={instituteDesignation === opt.value}
-                          onClick={() => {
-                            setInstituteDesignation(opt.value);
-                            // A founder IS a teacher — pre-fill the designation
-                            // so the form says what the person actually does.
-                            if (opt.value === 'teacher') setDesignation('Teacher');
-                            else if (designation === 'Teacher') setDesignation('Principal');
-                          }}
+                          onClick={() => setInstituteDesignation(opt.value)}
                           className="flex-col items-start gap-1 min-h-16! w-full whitespace-normal text-left"
                         >
                           <span className="font-bold">{opt.label}</span>
@@ -975,12 +976,26 @@ export const AuthCard: React.FC = () => {
                         </ChipChoice>
                       ))}
                     </div>
+                    {/* One question, one answer: the title on the profile
+                        follows the role picked above, so the account can never
+                        be "Coordinator by role, Director by title". */}
+                    <p className={hintCls}>
+                      You are signing up as the{' '}
+                      <span
+                        className="font-semibold text-slate-300"
+                        data-designation-title=""
+                      >
+                        {designationTitle(instituteDesignation)}
+                      </span>
+                      . This decides which screens you get — change it above any
+                      time.
+                    </p>
                   </div>
 
                   <div className="grid grid-cols-2 gap-2">
                     <div>
                       <label className={labelCls} htmlFor="ac-inst-type">
-                        Type
+                        Institute type
                       </label>
                       <select
                         id="ac-inst-type"
@@ -992,24 +1007,6 @@ export const AuthCard: React.FC = () => {
                         {INSTITUTION_TYPES.map((t) => (
                           <option key={t} value={t}>
                             {t}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
-                    <div>
-                      <label className={labelCls} htmlFor="ac-designation">
-                        Your designation
-                      </label>
-                      <select
-                        id="ac-designation"
-                        aria-label="Your designation"
-                        value={designation}
-                        onChange={(e) => setDesignation(e.target.value)}
-                        className={selectCls}
-                      >
-                        {DESIGNATIONS.map((d) => (
-                          <option key={d} value={d}>
-                            {d}
                           </option>
                         ))}
                       </select>
@@ -1129,13 +1126,13 @@ export const AuthCard: React.FC = () => {
                 placeholder={mode === 'signup' ? 'Password (min 8 chars, letter + number)' : 'Password'}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className={inputCls}
+                className={`${inputCls} pr-12`}
               />
             <Button
               variant="ghost"
               type="button"
               data-glyph-cell="password-toggle"
-              className="absolute right-1 top-1/2 -translate-y-1/2 grid h-10 w-10 place-items-center rounded-lg text-slate-400 hover:bg-slate-700 hover:text-slate-200 transition"
+              className="absolute right-1.5 top-1/2 -translate-y-1/2 h-10 w-10 rounded-lg text-slate-400 hover:bg-slate-700 hover:text-slate-200 transition"
               onClick={() => setShowPassword((v) => !v)}
               aria-label={showPassword ? 'Hide password' : 'Show password'}
             >

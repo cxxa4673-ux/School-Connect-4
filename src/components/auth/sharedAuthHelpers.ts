@@ -1,4 +1,5 @@
 import { Institution, SubjectName, UserRole } from '../../types';
+import { DESIGNATION_TITLES } from '../../lib/designations';
 
 export type AuthIdentifierKind = 'email' | 'phone' | null;
 
@@ -17,8 +18,11 @@ export const AUTH_INSTITUTION_TYPES: Institution['type'][] = ['School', 'Coachin
  * their own batch. They pick "Teacher / Founder" as their institute ROLE and
  * the designation follows, so the form never asks a teacher to call themselves
  * a Principal.
+ *
+ * Derived from the one map, so the title a profile shows and the designation
+ * that grants its powers can never drift apart.
  */
-export const AUTH_DESIGNATIONS = ['Principal', 'Director', 'Coordinator', 'Administrator', 'Owner', 'Teacher'];
+export const AUTH_DESIGNATIONS: string[] = Object.values(DESIGNATION_TITLES);
 
 /** Detect whether the user is typing an email address, a mobile number, or neither yet. */
 export function detectIdentifierKind(raw: string): AuthIdentifierKind {
