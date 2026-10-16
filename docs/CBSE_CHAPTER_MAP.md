@@ -831,7 +831,7 @@
 
 ## Class 12
 
-*Class 12 board year — rationalised NCERT hi base hai. PCM ke 108 chapter-level mind maps is project me pehle se padhe ja chuke hain (data/reference/esaral-jee-mindmap-catalog.json).*
+*Class 12 board year — rationalised NCERT hi base hai.*
 
 ### Physics — NCERT (board-style)
 **Book:** Physics Part I + II

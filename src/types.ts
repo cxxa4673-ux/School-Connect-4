@@ -1097,29 +1097,6 @@ export interface Flashcard {
   createdAt: string;
 }
 
-export interface MindMapNode {
-  id: string;
-  label: string;
-  /** Synonym for label used by branch records. */
-  name?: string;
-  /** null for the root node. */
-  parentId: string | null;
-  color?: 'blue' | 'emerald' | 'amber' | 'rose' | 'purple' | 'cyan';
-  note?: string;
-}
-
-export interface MindMap {
-  id: string;
-  userId: string;
-  title: string;
-  subject: SubjectName | 'General';
-  chapter?: string;
-  nodes: MindMapNode[];
-  isPublic?: boolean;
-  createdAt: string;
-  updatedAt: string;
-}
-
 /** Where a logged study block came from — keeps analytics honest. */
 export type StudySessionSource = 'focus-timer' | 'cbt-test' | 'manual' | 'revision';
 

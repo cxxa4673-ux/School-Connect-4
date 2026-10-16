@@ -47,7 +47,6 @@ export const TABLE_MAP = {
   studentSyllabusRecords: 'student_syllabus_records',
   auditLogs: 'audit_logs',
   flashcards: 'flashcards',
-  mindMaps: 'mind_maps',
   studySessions: 'study_sessions',
   friends: 'study_friends',
   studyGroups: 'study_groups',
@@ -102,7 +101,6 @@ const SOFT_DELETE_TABLES: ReadonlySet<string> = new Set([
 const OWNER_SCOPED_COLLECTIONS: ReadonlySet<CollectionKey> = new Set([
   'studySessions',
   'flashcards',
-  'mindMaps',
   'dailyGoals',
   'bookmarks',
 ]);
@@ -314,10 +312,6 @@ export const WRITABLE_COLUMNS: Record<CollectionKey, string[]> = {
     'id', 'userId', 'deck', 'subject', 'front', 'back', 'formula', 'examTag',
     'difficulty', 'isPublic', 'dueAt', 'intervalDays', 'repetitions', 'ease',
     'lapses', 'lastReviewedAt', 'mastered', 'sourceQuestionId', 'createdAt',
-  ],
-  mindMaps: [
-    'id', 'userId', 'title', 'subject', 'chapter', 'nodes', 'isPublic',
-    'createdAt', 'updatedAt',
   ],
   studySessions: [
     'id', 'userId', 'day', 'startHour', 'weekday', 'minutes', 'subject',

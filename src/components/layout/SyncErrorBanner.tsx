@@ -32,7 +32,6 @@ const AREA_LABELS: Record<string, string> = {
   test_attempts: 'your test attempts',
   profiles: 'profiles',
   flashcards: 'flashcards',
-  mind_maps: 'mind maps',
   study_sessions: 'study sessions',
   daily_goals: 'daily goals',
   bookmarks: 'bookmarks',

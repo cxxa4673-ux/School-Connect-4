@@ -38,16 +38,6 @@ const study = vi.hoisted(() => ({
   toggleMastered: vi.fn(),
   addFlashcard: vi.fn(),
   generateCardsWithAI: vi.fn(async () => ({ ok: false, message: 'no provider' })),
-  mindMaps: [] as any[],
-  createMindMap: vi.fn(),
-  deleteMindMap: vi.fn(),
-  renameMindMap: vi.fn(),
-  addMindMapNode: vi.fn(),
-  updateMindMapNode: vi.fn(),
-  deleteMindMapNode: vi.fn(),
-  generateMindMapWithAI: vi.fn(async () => ({ ok: false, message: 'no provider' })),
-  refetchMindMaps: vi.fn(async () => {}),
-  invalidateMindMapCache: vi.fn(),
 }));
 
 const upload: Record<string, unknown> = {

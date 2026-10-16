@@ -49,7 +49,6 @@ vi.mock('../../context/AppContext', () => ({
 vi.mock('../../context/StudyContext', () => ({
   useStudy: () => ({
     dueCount: 0,
-    mindMaps: [],
     incomingRequests: [],
     studyGroups: [],
     forumThreads: [],

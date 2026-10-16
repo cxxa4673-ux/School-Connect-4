@@ -81,7 +81,6 @@ vi.mock('../../context/AppContext', async (importActual) => {
 vi.mock('../../context/StudyContext', () => ({
   useStudy: () => ({
     dueCount: 0,
-    mindMaps: [],
     incomingRequests: [],
     studyGroups: [],
     forumThreads: [],

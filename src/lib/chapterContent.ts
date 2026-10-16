@@ -129,7 +129,7 @@ export function buildConceptMap(k: ChapterKnowledge): ResourceItem {
   return {
     ...base(k, 'map', 'Concept Map'),
     title: `${k.chapter}: Concept Map`,
-    description: `${(k.map.children || []).length} branches radiating from “${k.map.label}”. Open it in Mind Maps to edit, or let the AI extend it — the AI builds on this map instead of starting blank.`,
+    description: `${(k.map.children || []).length} branches radiating from “${k.map.label}”. Let the AI extend it — the AI builds on this map instead of starting blank.`,
     sections: (k.map.children || []).map((branch) => ({ heading: branch.label, body: branch.note, points: mapPoints(branch) })),
   };
 }

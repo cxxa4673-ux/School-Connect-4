@@ -4514,7 +4514,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           deleteOwnedRows('chatMessages', 'sender_id', uid),
           deleteOwnedRows('marketplaceItems', 'author_id', uid),
           deleteOwnedRows('flashcards', 'user_id', uid),
-          deleteOwnedRows('mindMaps', 'user_id', uid),
           deleteOwnedRows('studySessions', 'user_id', uid),
           deleteOwnedRows('friends', 'user_id', uid),
           deleteOwnedRows('studyGroups', 'user_id', uid),
@@ -4557,7 +4556,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       'chatMessages',
       // Study layer (StudyContext buckets) — these used to survive a wipe.
       'flashcards',
-      'mindMaps',
       'studySessions',
       'friends',
       'studyGroups',

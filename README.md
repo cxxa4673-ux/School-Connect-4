@@ -61,7 +61,7 @@ Subjects: **Physics, Chemistry, Mathematics, Biology**. Classes 6–12 plus Drop
 | **Dashboard** | Streaks, daily challenges, recent accuracy, revision due, performance trends. Numbers always come from real attempts — unknown values show `—`, never a fake constant. |
 | **Study** | Chapter/topic study hub with a timer. |
 | **Revise & Flashcards** | Spaced-repetition queue. Cards generated from weak topics and AI tools; due counts are live. |
-| **Mind Maps** | Branch maps of a chapter/topic. Rename a branch and the label + name stay in sync. |
+| **Mind Maps** | One-page chapter revision maps (image / PDF) uploaded by your teacher or institute — read-only viewer with tap-to-zoom. |
 | **Previous Year Questions (PYQs)** | Filter by exam, year, subject, chapter. Practise topic-wise. AI breakdown of a question. Bookmark the ones you miss. |
 | **Test Series & CBT Engine** | Full mocks, chapter tests, PYQ papers, AI booster drills, institution assessments. Timed NTA UI: palette (answered / not answered / marked / not visited), Save & next, Mark for review, Clear response, sectional nav. |
 | **CBT live + result** | Server-side scoring (answer key never reaches the browser before submit). Negative marking travels with the paper and is clamped 0–10. Post-test AI weakness diagnostic; if AI fails, the scorecard still stands and says so. |
