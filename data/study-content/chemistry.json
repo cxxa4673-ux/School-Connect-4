@@ -1,1735 +1,3347 @@
 [
- {
-  "id": "chem-basic-concepts",
-  "subject": "Chemistry",
-  "chapter": "Some Basic Concepts of Chemistry",
-  "aliases": [
-   "Some Basic Concepts",
-   "Mole Concept"
-  ],
-  "classLevel": "Class 11",
-  "exams": [
-   "JEE Main",
-   "NEET UG"
-  ],
-  "weightage": "JEE Main 1 Q · NEET 1–2 Q (foundation for all numericals)",
-  "summary": "Mole concept is the arithmetic engine of chemistry: moles ↔ mass ↔ particles ↔ gas volume, limiting reagent, percentage composition, empirical formula and the four concentration units. Every physical-chemistry numerical uses it.",
-  "map": {
-   "label": "Mole Concept",
-   "children": [
-    {
-     "label": "Mole",
-     "children": [
-      {
-       "label": "n = mass/M = N/N_A = V/22.4 L (STP)"
-      },
-      {
-       "label": "N_A = 6.022 × 10²³"
-      },
-      {
-       "label": "Molar volume 22.4 L at STP (0 °C, 1 bar ≈ 22.7 L)"
-      }
-     ]
+  {
+    "id": "chem-basic-concepts",
+    "subject": "Chemistry",
+    "chapter": "Some Basic Concepts of Chemistry",
+    "aliases": [
+      "Some Basic Concepts",
+      "Mole Concept"
+    ],
+    "classLevel": "Class 11",
+    "exams": [
+      "JEE Main",
+      "NEET UG"
+    ],
+    "weightage": "JEE Main 1 Q · NEET 1–2 Q (foundation for all numericals)",
+    "summary": "Mole concept is the arithmetic engine of chemistry: moles ↔ mass ↔ particles ↔ gas volume, limiting reagent, percentage composition, empirical formula and the four concentration units. Every physical-chemistry numerical uses it.",
+    "map": {
+      "label": "Mole Concept",
+      "children": [
+        {
+          "label": "Mole",
+          "children": [
+            {
+              "label": "n = mass/M = N/N_A = V/22.4 L (STP)"
+            },
+            {
+              "label": "N_A = 6.022 × 10²³"
+            },
+            {
+              "label": "Molar volume 22.4 L at STP (0 °C, 1 bar ≈ 22.7 L)"
+            }
+          ]
+        },
+        {
+          "label": "Laws",
+          "children": [
+            {
+              "label": "Conservation of mass"
+            },
+            {
+              "label": "Definite & multiple proportions"
+            },
+            {
+              "label": "Gay-Lussac & Avogadro"
+            }
+          ]
+        },
+        {
+          "label": "Formulae",
+          "children": [
+            {
+              "label": "% composition"
+            },
+            {
+              "label": "Empirical from % → moles → ratio"
+            },
+            {
+              "label": "Molecular = n × empirical, n = M/M_emp"
+            }
+          ]
+        },
+        {
+          "label": "Stoichiometry",
+          "children": [
+            {
+              "label": "Balanced equation → mole ratio"
+            },
+            {
+              "label": "Limiting reagent: smallest moles/coefficient"
+            },
+            {
+              "label": "% yield = actual/theoretical × 100"
+            }
+          ]
+        },
+        {
+          "label": "Concentration",
+          "children": [
+            {
+              "label": "Molarity M = n/V(L), T-dependent"
+            },
+            {
+              "label": "Molality m = n/kg solvent"
+            },
+            {
+              "label": "Mole fraction, ppm, % w/w, w/v"
+            },
+            {
+              "label": "Dilution M₁V₁ = M₂V₂"
+            },
+            {
+              "label": "Normality N = M × n-factor"
+            }
+          ]
+        },
+        {
+          "label": "Equivalents",
+          "children": [
+            {
+              "label": "Equivalent mass = M/n-factor"
+            },
+            {
+              "label": "Milliequivalents balance in titration"
+            }
+          ]
+        }
+      ]
     },
-    {
-     "label": "Laws",
-     "children": [
+    "formulas": [
       {
-       "label": "Conservation of mass"
+        "name": "Mole relations",
+        "expr": "n = w/M = N/N_A = V_STP/22.4 L",
+        "note": "For gases only the volume relation"
       },
       {
-       "label": "Definite & multiple proportions"
+        "name": "Molarity",
+        "expr": "M = n_solute / V_solution (L);  M₁V₁ = M₂V₂ for dilution",
+        "note": "Changes with temperature (volume expands)"
       },
       {
-       "label": "Gay-Lussac & Avogadro"
+        "name": "Molality",
+        "expr": "m = n_solute / mass_solvent (kg)",
+        "note": "Temperature independent"
+      },
+      {
+        "name": "Molarity ↔ molality",
+        "expr": "m = 1000 M / (1000 d − M·M_solute)",
+        "note": "d in g/mL"
+      },
+      {
+        "name": "Mole fraction",
+        "expr": "x_A = n_A/(n_A + n_B);  Σx = 1",
+        "note": "For dilute aqueous: x_solute ≈ m × 18/1000"
+      },
+      {
+        "name": "Percentage composition",
+        "expr": "% element = (atoms × atomic mass / molar mass) × 100",
+        "note": "Empirical formula from % via moles"
+      },
+      {
+        "name": "Limiting reagent",
+        "expr": "Divide moles by stoichiometric coefficient; smallest value limits",
+        "note": "Product moles = limiting moles × ratio"
+      },
+      {
+        "name": "Equivalents",
+        "expr": "Equivalents = w/E = n × n-factor;  N = M × n-factor;  N₁V₁ = N₂V₂",
+        "note": "n-factor: acid basicity, base acidity, e⁻ change in redox"
+      },
+      {
+        "name": "Molar mass from vapour density",
+        "expr": "M = 2 × VD",
+        "note": "Relative to H₂"
       }
-     ]
-    },
-    {
-     "label": "Formulae",
-     "children": [
+    ],
+    "notes": [
       {
-       "label": "% composition"
+        "heading": "Solving stoichiometry",
+        "points": [
+          "Convert everything to moles first, use the balanced equation, convert back at the end.",
+          "Percent purity: only the pure part reacts; percent yield compares actual to theoretical product.",
+          "For gases at the same T and P, volume ratios = mole ratios (Gay-Lussac)."
+        ]
       },
       {
-       "label": "Empirical from % → moles → ratio"
+        "heading": "Concentration conversions",
+        "points": [
+          "Given molarity and density you can get molality, mole fraction and % w/w — practise the triangle.",
+          "1 ppm = 1 mg per kg (≈ 1 mg per L for dilute aqueous solutions).",
+          "Mixing solutions: total moles conserved, M_final = (M₁V₁ + M₂V₂)/(V₁ + V₂)."
+        ]
       },
       {
-       "label": "Molecular = n × empirical, n = M/M_emp"
+        "heading": "Significant numbers to memorise",
+        "points": [
+          "Atomic masses: H 1, C 12, N 14, O 16, Na 23, Mg 24, Al 27, S 32, Cl 35.5, K 39, Ca 40, Fe 56, Cu 63.5, Zn 65, Ag 108, I 127, Ba 137.",
+          "1 amu = 1.66 × 10⁻²⁴ g; 1 mole of any gas at STP occupies 22.4 L.",
+          "Water: 18 g/mol, 1 L ≈ 55.5 mol."
+        ]
       }
-     ]
-    },
-    {
-     "label": "Stoichiometry",
-     "children": [
-      {
-       "label": "Balanced equation → mole ratio"
-      },
-      {
-       "label": "Limiting reagent: smallest moles/coefficient"
-      },
-      {
-       "label": "% yield = actual/theoretical × 100"
-      }
-     ]
-    },
-    {
-     "label": "Concentration",
-     "children": [
-      {
-       "label": "Molarity M = n/V(L), T-dependent"
-      },
-      {
-       "label": "Molality m = n/kg solvent"
-      },
-      {
-       "label": "Mole fraction, ppm, % w/w, w/v"
-      },
-      {
-       "label": "Dilution M₁V₁ = M₂V₂"
-      },
-      {
-       "label": "Normality N = M × n-factor"
-      }
-     ]
-    },
-    {
-     "label": "Equivalents",
-     "children": [
-      {
-       "label": "Equivalent mass = M/n-factor"
-      },
-      {
-       "label": "Milliequivalents balance in titration"
-      }
-     ]
-    }
-   ]
+    ],
+    "mistakes": [
+      "Using solution volume in litres for molality (it needs kilograms of solvent).",
+      "Forgetting to balance the equation before taking mole ratios.",
+      "Confusing 22.4 L with molar volume at room temperature (24.5 L at 25 °C)."
+    ],
+    "strategy": [
+      "Spend 3 days here before any other physical chemistry — it pays back in every chapter.",
+      "Practise 30 mixed numericals on limiting reagent and concentration conversion.",
+      "Learn the equivalent concept early; it shortens redox and titration problems."
+    ]
   },
-  "formulas": [
-   {
-    "name": "Mole relations",
-    "expr": "n = w/M = N/N_A = V_STP/22.4 L",
-    "note": "For gases only the volume relation"
-   },
-   {
-    "name": "Molarity",
-    "expr": "M = n_solute / V_solution (L);  M₁V₁ = M₂V₂ for dilution",
-    "note": "Changes with temperature (volume expands)"
-   },
-   {
-    "name": "Molality",
-    "expr": "m = n_solute / mass_solvent (kg)",
-    "note": "Temperature independent"
-   },
-   {
-    "name": "Molarity ↔ molality",
-    "expr": "m = 1000 M / (1000 d − M·M_solute)",
-    "note": "d in g/mL"
-   },
-   {
-    "name": "Mole fraction",
-    "expr": "x_A = n_A/(n_A + n_B);  Σx = 1",
-    "note": "For dilute aqueous: x_solute ≈ m × 18/1000"
-   },
-   {
-    "name": "Percentage composition",
-    "expr": "% element = (atoms × atomic mass / molar mass) × 100",
-    "note": "Empirical formula from % via moles"
-   },
-   {
-    "name": "Limiting reagent",
-    "expr": "Divide moles by stoichiometric coefficient; smallest value limits",
-    "note": "Product moles = limiting moles × ratio"
-   },
-   {
-    "name": "Equivalents",
-    "expr": "Equivalents = w/E = n × n-factor;  N = M × n-factor;  N₁V₁ = N₂V₂",
-    "note": "n-factor: acid basicity, base acidity, e⁻ change in redox"
-   },
-   {
-    "name": "Molar mass from vapour density",
-    "expr": "M = 2 × VD",
-    "note": "Relative to H₂"
-   }
-  ],
-  "notes": [
-   {
-    "heading": "Solving stoichiometry",
-    "points": [
-     "Convert everything to moles first, use the balanced equation, convert back at the end.",
-     "Percent purity: only the pure part reacts; percent yield compares actual to theoretical product.",
-     "For gases at the same T and P, volume ratios = mole ratios (Gay-Lussac)."
+  {
+    "id": "chem-structure-of-atom",
+    "subject": "Chemistry",
+    "chapter": "Structure of Atom",
+    "aliases": [
+      "Atomic Structure"
+    ],
+    "classLevel": "Class 11",
+    "exams": [
+      "JEE Main",
+      "NEET UG"
+    ],
+    "weightage": "JEE Main 1 Q · NEET 1–2 Q",
+    "summary": "From Bohr's model (energy, radius, velocity, spectral lines) to quantum numbers, orbitals, electronic configuration and the exceptions. Hydrogen-like numericals and quantum-number counting dominate.",
+    "map": {
+      "label": "Structure of Atom",
+      "children": [
+        {
+          "label": "Subatomic particles",
+          "children": [
+            {
+              "label": "Cathode rays, e/m (Thomson)"
+            },
+            {
+              "label": "Rutherford: nucleus, scattering"
+            },
+            {
+              "label": "Isotopes, isobars, isotones"
+            }
+          ]
+        },
+        {
+          "label": "Bohr model",
+          "children": [
+            {
+              "label": "rₙ = 0.529 n²/Z Å"
+            },
+            {
+              "label": "Eₙ = −13.6 Z²/n² eV"
+            },
+            {
+              "label": "vₙ = 2.18 × 10⁶ Z/n m/s"
+            },
+            {
+              "label": "mvr = nh/2π"
+            }
+          ]
+        },
+        {
+          "label": "Spectra",
+          "children": [
+            {
+              "label": "1/λ = R Z²(1/n₁² − 1/n₂²)"
+            },
+            {
+              "label": "Lyman UV, Balmer visible, Paschen IR"
+            },
+            {
+              "label": "Lines from level n: n(n−1)/2"
+            }
+          ]
+        },
+        {
+          "label": "Wave–particle",
+          "children": [
+            {
+              "label": "Photoelectric: KE = hν − φ"
+            },
+            {
+              "label": "de Broglie λ = h/mv = h/√(2mKE)"
+            },
+            {
+              "label": "Heisenberg Δx·Δp ≥ h/4π"
+            }
+          ]
+        },
+        {
+          "label": "Quantum numbers",
+          "children": [
+            {
+              "label": "n, l (0…n−1), m (−l…+l), s (±½)"
+            },
+            {
+              "label": "Orbitals: n², electrons: 2n²"
+            },
+            {
+              "label": "Nodes: radial n−l−1, angular l, total n−1"
+            },
+            {
+              "label": "Shapes: s sphere, p dumbbell, d clover (dz² doughnut)"
+            }
+          ]
+        },
+        {
+          "label": "Configuration",
+          "children": [
+            {
+              "label": "Aufbau (n + l rule), Pauli, Hund"
+            },
+            {
+              "label": "Exceptions: Cr 3d⁵4s¹, Cu 3d¹⁰4s¹"
+            },
+            {
+              "label": "Magnetic moment √(n(n+2)) BM"
+            }
+          ]
+        }
+      ]
+    },
+    "formulas": [
+      {
+        "name": "Bohr radius & energy",
+        "expr": "rₙ = 52.9 n²/Z pm;  Eₙ = −13.6 Z²/n² eV = −2.18 × 10⁻¹⁸ Z²/n² J",
+        "note": "Hydrogen-like species only (H, He⁺, Li²⁺)"
+      },
+      {
+        "name": "Bohr velocity",
+        "expr": "vₙ = 2.18 × 10⁶ (Z/n) m/s",
+        "note": "v ∝ Z/n"
+      },
+      {
+        "name": "Rydberg equation",
+        "expr": "1/λ = R_H Z² (1/n₁² − 1/n₂²),  R_H = 1.097 × 10⁷ m⁻¹",
+        "note": "Energy of photon = 13.6 Z²(1/n₁² − 1/n₂²) eV"
+      },
+      {
+        "name": "Planck & photon",
+        "expr": "E = hν = hc/λ;  E(eV) = 1240/λ(nm)",
+        "note": "Use 1240 shortcut in exams"
+      },
+      {
+        "name": "Photoelectric equation",
+        "expr": "½mv²_max = hν − hν₀ = hν − φ",
+        "note": "Stopping potential eV₀ = KE_max"
+      },
+      {
+        "name": "de Broglie wavelength",
+        "expr": "λ = h/(mv) = h/√(2mK);  for electron λ(Å) = 12.27/√V",
+        "note": "V = accelerating voltage in volts"
+      },
+      {
+        "name": "Uncertainty principle",
+        "expr": "Δx·Δp ≥ h/(4π);  Δx·Δv ≥ h/(4πm)",
+        "note": "Meaningful only for microscopic particles"
+      },
+      {
+        "name": "Nodes",
+        "expr": "Radial nodes = n − l − 1;  angular nodes = l;  total = n − 1",
+        "note": "3p: 1 radial, 1 angular"
+      },
+      {
+        "name": "Spin-only magnetic moment",
+        "expr": "μ = √(n(n + 2)) BM, n = unpaired electrons",
+        "note": "Fe³⁺ (d⁵): √35 ≈ 5.92 BM"
+      }
+    ],
+    "notes": [
+      {
+        "heading": "Bohr-model numericals",
+        "points": [
+          "Ionisation energy of He⁺ = 13.6 × 4 = 54.4 eV; of Li²⁺ = 122.4 eV.",
+          "Energy gap between n=1 and n=2 is 10.2 eV for H (largest gap); series limit is at n₂ = ∞.",
+          "Number of spectral lines when an electron drops from level n to ground: n(n − 1)/2."
+        ]
+      },
+      {
+        "heading": "Quantum numbers",
+        "points": [
+          "l gives subshell (0 s, 1 p, 2 d, 3 f); m gives orientation, number of orbitals in a subshell = 2l + 1.",
+          "Maximum electrons with given n and l: 2(2l + 1); with given n, l, m: 2; with given n and s: n².",
+          "Orbital angular momentum = √(l(l+1)) h/2π; for s electron it is zero."
+        ]
+      },
+      {
+        "heading": "Electronic configuration",
+        "points": [
+          "Fill by increasing n + l; for equal n + l fill lower n first (4s before 3d).",
+          "Remove electrons from the highest n first when forming cations (Fe²⁺ is 3d⁶, not 3d⁴4s²).",
+          "Half-filled/fully-filled stability explains Cr, Cu, Mo, Ag, Au, Pd (4d¹⁰5s⁰)."
+        ]
+      }
+    ],
+    "mistakes": [
+      "Applying Bohr formulas to multi-electron atoms.",
+      "Counting radial nodes as n − l instead of n − l − 1.",
+      "Writing Cu as 3d⁹4s²."
+    ],
+    "strategy": [
+      "Memorise the four Bohr formulas with their Z/n dependence; most numericals are ratios.",
+      "Make a quantum-number counting drill sheet (how many electrons have n = 3, l = 2, m = 0 ...).",
+      "Link photoelectric effect here with the physics chapter Dual Nature — same equations, double return."
     ]
-   },
-   {
-    "heading": "Concentration conversions",
-    "points": [
-     "Given molarity and density you can get molality, mole fraction and % w/w — practise the triangle.",
-     "1 ppm = 1 mg per kg (≈ 1 mg per L for dilute aqueous solutions).",
-     "Mixing solutions: total moles conserved, M_final = (M₁V₁ + M₂V₂)/(V₁ + V₂)."
-    ]
-   },
-   {
-    "heading": "Significant numbers to memorise",
-    "points": [
-     "Atomic masses: H 1, C 12, N 14, O 16, Na 23, Mg 24, Al 27, S 32, Cl 35.5, K 39, Ca 40, Fe 56, Cu 63.5, Zn 65, Ag 108, I 127, Ba 137.",
-     "1 amu = 1.66 × 10⁻²⁴ g; 1 mole of any gas at STP occupies 22.4 L.",
-     "Water: 18 g/mol, 1 L ≈ 55.5 mol."
-    ]
-   }
-  ],
-  "mistakes": [
-   "Using solution volume in litres for molality (it needs kilograms of solvent).",
-   "Forgetting to balance the equation before taking mole ratios.",
-   "Confusing 22.4 L with molar volume at room temperature (24.5 L at 25 °C)."
-  ],
-  "strategy": [
-   "Spend 3 days here before any other physical chemistry — it pays back in every chapter.",
-   "Practise 30 mixed numericals on limiting reagent and concentration conversion.",
-   "Learn the equivalent concept early; it shortens redox and titration problems."
-  ]
- },
- {
-  "id": "chem-structure-of-atom",
-  "subject": "Chemistry",
-  "chapter": "Structure of Atom",
-  "aliases": [
-   "Atomic Structure"
-  ],
-  "classLevel": "Class 11",
-  "exams": [
-   "JEE Main",
-   "NEET UG"
-  ],
-  "weightage": "JEE Main 1 Q · NEET 1–2 Q",
-  "summary": "From Bohr's model (energy, radius, velocity, spectral lines) to quantum numbers, orbitals, electronic configuration and the exceptions. Hydrogen-like numericals and quantum-number counting dominate.",
-  "map": {
-   "label": "Structure of Atom",
-   "children": [
-    {
-     "label": "Subatomic particles",
-     "children": [
-      {
-       "label": "Cathode rays, e/m (Thomson)"
-      },
-      {
-       "label": "Rutherford: nucleus, scattering"
-      },
-      {
-       "label": "Isotopes, isobars, isotones"
-      }
-     ]
-    },
-    {
-     "label": "Bohr model",
-     "children": [
-      {
-       "label": "rₙ = 0.529 n²/Z Å"
-      },
-      {
-       "label": "Eₙ = −13.6 Z²/n² eV"
-      },
-      {
-       "label": "vₙ = 2.18 × 10⁶ Z/n m/s"
-      },
-      {
-       "label": "mvr = nh/2π"
-      }
-     ]
-    },
-    {
-     "label": "Spectra",
-     "children": [
-      {
-       "label": "1/λ = R Z²(1/n₁² − 1/n₂²)"
-      },
-      {
-       "label": "Lyman UV, Balmer visible, Paschen IR"
-      },
-      {
-       "label": "Lines from level n: n(n−1)/2"
-      }
-     ]
-    },
-    {
-     "label": "Wave–particle",
-     "children": [
-      {
-       "label": "Photoelectric: KE = hν − φ"
-      },
-      {
-       "label": "de Broglie λ = h/mv = h/√(2mKE)"
-      },
-      {
-       "label": "Heisenberg Δx·Δp ≥ h/4π"
-      }
-     ]
-    },
-    {
-     "label": "Quantum numbers",
-     "children": [
-      {
-       "label": "n, l (0…n−1), m (−l…+l), s (±½)"
-      },
-      {
-       "label": "Orbitals: n², electrons: 2n²"
-      },
-      {
-       "label": "Nodes: radial n−l−1, angular l, total n−1"
-      },
-      {
-       "label": "Shapes: s sphere, p dumbbell, d clover (dz² doughnut)"
-      }
-     ]
-    },
-    {
-     "label": "Configuration",
-     "children": [
-      {
-       "label": "Aufbau (n + l rule), Pauli, Hund"
-      },
-      {
-       "label": "Exceptions: Cr 3d⁵4s¹, Cu 3d¹⁰4s¹"
-      },
-      {
-       "label": "Magnetic moment √(n(n+2)) BM"
-      }
-     ]
-    }
-   ]
   },
-  "formulas": [
-   {
-    "name": "Bohr radius & energy",
-    "expr": "rₙ = 52.9 n²/Z pm;  Eₙ = −13.6 Z²/n² eV = −2.18 × 10⁻¹⁸ Z²/n² J",
-    "note": "Hydrogen-like species only (H, He⁺, Li²⁺)"
-   },
-   {
-    "name": "Bohr velocity",
-    "expr": "vₙ = 2.18 × 10⁶ (Z/n) m/s",
-    "note": "v ∝ Z/n"
-   },
-   {
-    "name": "Rydberg equation",
-    "expr": "1/λ = R_H Z² (1/n₁² − 1/n₂²),  R_H = 1.097 × 10⁷ m⁻¹",
-    "note": "Energy of photon = 13.6 Z²(1/n₁² − 1/n₂²) eV"
-   },
-   {
-    "name": "Planck & photon",
-    "expr": "E = hν = hc/λ;  E(eV) = 1240/λ(nm)",
-    "note": "Use 1240 shortcut in exams"
-   },
-   {
-    "name": "Photoelectric equation",
-    "expr": "½mv²_max = hν − hν₀ = hν − φ",
-    "note": "Stopping potential eV₀ = KE_max"
-   },
-   {
-    "name": "de Broglie wavelength",
-    "expr": "λ = h/(mv) = h/√(2mK);  for electron λ(Å) = 12.27/√V",
-    "note": "V = accelerating voltage in volts"
-   },
-   {
-    "name": "Uncertainty principle",
-    "expr": "Δx·Δp ≥ h/(4π);  Δx·Δv ≥ h/(4πm)",
-    "note": "Meaningful only for microscopic particles"
-   },
-   {
-    "name": "Nodes",
-    "expr": "Radial nodes = n − l − 1;  angular nodes = l;  total = n − 1",
-    "note": "3p: 1 radial, 1 angular"
-   },
-   {
-    "name": "Spin-only magnetic moment",
-    "expr": "μ = √(n(n + 2)) BM, n = unpaired electrons",
-    "note": "Fe³⁺ (d⁵): √35 ≈ 5.92 BM"
-   }
-  ],
-  "notes": [
-   {
-    "heading": "Bohr-model numericals",
-    "points": [
-     "Ionisation energy of He⁺ = 13.6 × 4 = 54.4 eV; of Li²⁺ = 122.4 eV.",
-     "Energy gap between n=1 and n=2 is 10.2 eV for H (largest gap); series limit is at n₂ = ∞.",
-     "Number of spectral lines when an electron drops from level n to ground: n(n − 1)/2."
+  {
+    "id": "chem-chemical-bonding",
+    "subject": "Chemistry",
+    "chapter": "Chemical Bonding and Molecular Structure",
+    "aliases": [
+      "Chemical Bonding"
+    ],
+    "classLevel": "Class 11",
+    "exams": [
+      "JEE Main",
+      "NEET UG"
+    ],
+    "weightage": "JEE Main 1–2 Q · NEET 2 Q (high-yield)",
+    "summary": "Predict shape, hybridisation, polarity and bond order: VSEPR for geometry, valence bond and hybridisation for bonding, MOT for diatomics (bond order, magnetism), plus hydrogen bonding and dipole moments.",
+    "map": {
+      "label": "Chemical Bonding",
+      "children": [
+        {
+          "label": "Ionic bonding",
+          "children": [
+            {
+              "label": "Lattice enthalpy ∝ q₁q₂/r"
+            },
+            {
+              "label": "Fajans' rules: small cation, large anion → covalent character"
+            },
+            {
+              "label": "Born–Haber cycle"
+            }
+          ]
+        },
+        {
+          "label": "Covalent & Lewis",
+          "children": [
+            {
+              "label": "Octet, formal charge = V − N − B/2"
+            },
+            {
+              "label": "Resonance, bond order = bonds/positions"
+            },
+            {
+              "label": "Coordinate bond"
+            }
+          ]
+        },
+        {
+          "label": "VSEPR",
+          "children": [
+            {
+              "label": "Steric no. = σ bonds + lone pairs"
+            },
+            {
+              "label": "lp–lp > lp–bp > bp–bp"
+            },
+            {
+              "label": "2 linear, 3 trigonal, 4 tetrahedral, 5 TBP, 6 octahedral"
+            },
+            {
+              "label": "Lone pairs equatorial in TBP"
+            }
+          ]
+        },
+        {
+          "label": "Hybridisation",
+          "children": [
+            {
+              "label": "sp, sp², sp³, sp³d, sp³d², sp³d³"
+            },
+            {
+              "label": "H = ½(V + M − C + A)"
+            },
+            {
+              "label": "% s-character ↔ bond angle, bond length"
+            }
+          ]
+        },
+        {
+          "label": "MOT",
+          "children": [
+            {
+              "label": "Order up to N₂: σ2s σ*2s π2p σ2p π*2p"
+            },
+            {
+              "label": "O₂ onward: σ2p below π2p"
+            },
+            {
+              "label": "Bond order = (N_b − N_a)/2"
+            },
+            {
+              "label": "O₂ paramagnetic, N₂ diamagnetic"
+            }
+          ]
+        },
+        {
+          "label": "Polarity & H-bonding",
+          "children": [
+            {
+              "label": "μ = q × d; vector sum"
+            },
+            {
+              "label": "CO₂, BF₃, CCl₄ non-polar"
+            },
+            {
+              "label": "Intermolecular (H₂O, HF) vs intramolecular (o-nitrophenol)"
+            }
+          ]
+        }
+      ]
+    },
+    "formulas": [
+      {
+        "name": "Formal charge",
+        "expr": "FC = valence e⁻ − non-bonding e⁻ − ½(bonding e⁻)",
+        "note": "Best structure has FC closest to zero"
+      },
+      {
+        "name": "Hybridisation count",
+        "expr": "H = ½(V + M − C + A)",
+        "note": "V valence e⁻ of central atom, M monovalent atoms, C cation charge, A anion charge"
+      },
+      {
+        "name": "Bond order (MOT)",
+        "expr": "BO = (N_bonding − N_antibonding)/2",
+        "note": "Higher BO → shorter, stronger bond"
+      },
+      {
+        "name": "Bond order (resonance)",
+        "expr": "BO = total bonds between the pair / number of resonating positions",
+        "note": "CO₃²⁻: 4/3; NO₃⁻: 4/3; benzene 1.5"
+      },
+      {
+        "name": "Dipole moment",
+        "expr": "μ = q × d (1 D = 3.33 × 10⁻³⁰ C m);  % ionic = μ_obs/μ_ionic × 100",
+        "note": "Vector addition of bond moments"
+      },
+      {
+        "name": "Lattice energy trend",
+        "expr": "U ∝ |q₊q₋| / (r₊ + r₋)",
+        "note": "MgO ≫ NaCl"
+      },
+      {
+        "name": "MO bond orders to remember",
+        "expr": "H₂ 1; He₂ 0; N₂ 3; O₂ 2; O₂⁺ 2.5; O₂⁻ 1.5; O₂²⁻ 1; F₂ 1; CO 3; NO 2.5; CN⁻ 3",
+        "note": "Unpaired e⁻: O₂ 2, O₂⁺ 1, O₂⁻ 1, O₂²⁻ 0"
+      }
+    ],
+    "notes": [
+      {
+        "heading": "Shape prediction routine",
+        "points": [
+          "Count σ bonds + lone pairs on the central atom → electron geometry; remove lone pairs → molecular shape.",
+          "Examples: SF₄ see-saw, ClF₃ T-shaped, XeF₂ linear, XeF₄ square planar, BrF₅ square pyramidal, IF₇ pentagonal bipyramidal.",
+          "Bond angle order: CH₄ (109.5°) > NH₃ (107°) > H₂O (104.5°); NH₃ > PH₃ > AsH₃ (drago's rule, ~90°)."
+        ]
+      },
+      {
+        "heading": "Hybridisation & bond properties",
+        "points": [
+          "More s-character → shorter, stronger bond, more electronegative carbon (sp > sp² > sp³).",
+          "sp³d needs d orbitals: N, O, F cannot expand octet (NF₅ does not exist).",
+          "Back-bonding in BF₃ (2pπ–2pπ) shortens the B–F bond; BF₃ is a weaker Lewis acid than BCl₃."
+        ]
+      },
+      {
+        "heading": "MOT applications",
+        "points": [
+          "Bond order increases: O₂²⁻ < O₂⁻ < O₂ < O₂⁺; bond length follows the reverse order.",
+          "Species with the same number of electrons (isoelectronic) have the same bond order: N₂, CO, NO⁺, CN⁻ (BO 3).",
+          "Removing an electron from N₂ (from bonding σ2p) lowers BO to 2.5; from O₂ (from π*) raises BO to 2.5."
+        ]
+      }
+    ],
+    "mistakes": [
+      "Placing lone pairs axially in trigonal bipyramidal molecules.",
+      "Using the N₂-type MO ordering for O₂ and F₂.",
+      "Treating dipole moment as scalar (CO₂ has polar bonds but μ = 0)."
+    ],
+    "strategy": [
+      "Build a shapes table: 25 molecules with steric number, lone pairs, shape and hybridisation.",
+      "Practise MOT electron counts for 10 diatomic species including ions.",
+      "Revise Fajans' rules and hydrogen bonding through property questions (melting points, solubility, boiling points)."
     ]
-   },
-   {
-    "heading": "Quantum numbers",
-    "points": [
-     "l gives subshell (0 s, 1 p, 2 d, 3 f); m gives orientation, number of orbitals in a subshell = 2l + 1.",
-     "Maximum electrons with given n and l: 2(2l + 1); with given n, l, m: 2; with given n and s: n².",
-     "Orbital angular momentum = √(l(l+1)) h/2π; for s electron it is zero."
-    ]
-   },
-   {
-    "heading": "Electronic configuration",
-    "points": [
-     "Fill by increasing n + l; for equal n + l fill lower n first (4s before 3d).",
-     "Remove electrons from the highest n first when forming cations (Fe²⁺ is 3d⁶, not 3d⁴4s²).",
-     "Half-filled/fully-filled stability explains Cr, Cu, Mo, Ag, Au, Pd (4d¹⁰5s⁰)."
-    ]
-   }
-  ],
-  "mistakes": [
-   "Applying Bohr formulas to multi-electron atoms.",
-   "Counting radial nodes as n − l instead of n − l − 1.",
-   "Writing Cu as 3d⁹4s²."
-  ],
-  "strategy": [
-   "Memorise the four Bohr formulas with their Z/n dependence; most numericals are ratios.",
-   "Make a quantum-number counting drill sheet (how many electrons have n = 3, l = 2, m = 0 ...).",
-   "Link photoelectric effect here with the physics chapter Dual Nature — same equations, double return."
-  ]
- },
- {
-  "id": "chem-chemical-bonding",
-  "subject": "Chemistry",
-  "chapter": "Chemical Bonding and Molecular Structure",
-  "aliases": [
-   "Chemical Bonding"
-  ],
-  "classLevel": "Class 11",
-  "exams": [
-   "JEE Main",
-   "NEET UG"
-  ],
-  "weightage": "JEE Main 1–2 Q · NEET 2 Q (high-yield)",
-  "summary": "Predict shape, hybridisation, polarity and bond order: VSEPR for geometry, valence bond and hybridisation for bonding, MOT for diatomics (bond order, magnetism), plus hydrogen bonding and dipole moments.",
-  "map": {
-   "label": "Chemical Bonding",
-   "children": [
-    {
-     "label": "Ionic bonding",
-     "children": [
-      {
-       "label": "Lattice enthalpy ∝ q₁q₂/r"
-      },
-      {
-       "label": "Fajans' rules: small cation, large anion → covalent character"
-      },
-      {
-       "label": "Born–Haber cycle"
-      }
-     ]
-    },
-    {
-     "label": "Covalent & Lewis",
-     "children": [
-      {
-       "label": "Octet, formal charge = V − N − B/2"
-      },
-      {
-       "label": "Resonance, bond order = bonds/positions"
-      },
-      {
-       "label": "Coordinate bond"
-      }
-     ]
-    },
-    {
-     "label": "VSEPR",
-     "children": [
-      {
-       "label": "Steric no. = σ bonds + lone pairs"
-      },
-      {
-       "label": "lp–lp > lp–bp > bp–bp"
-      },
-      {
-       "label": "2 linear, 3 trigonal, 4 tetrahedral, 5 TBP, 6 octahedral"
-      },
-      {
-       "label": "Lone pairs equatorial in TBP"
-      }
-     ]
-    },
-    {
-     "label": "Hybridisation",
-     "children": [
-      {
-       "label": "sp, sp², sp³, sp³d, sp³d², sp³d³"
-      },
-      {
-       "label": "H = ½(V + M − C + A)"
-      },
-      {
-       "label": "% s-character ↔ bond angle, bond length"
-      }
-     ]
-    },
-    {
-     "label": "MOT",
-     "children": [
-      {
-       "label": "Order up to N₂: σ2s σ*2s π2p σ2p π*2p"
-      },
-      {
-       "label": "O₂ onward: σ2p below π2p"
-      },
-      {
-       "label": "Bond order = (N_b − N_a)/2"
-      },
-      {
-       "label": "O₂ paramagnetic, N₂ diamagnetic"
-      }
-     ]
-    },
-    {
-     "label": "Polarity & H-bonding",
-     "children": [
-      {
-       "label": "μ = q × d; vector sum"
-      },
-      {
-       "label": "CO₂, BF₃, CCl₄ non-polar"
-      },
-      {
-       "label": "Intermolecular (H₂O, HF) vs intramolecular (o-nitrophenol)"
-      }
-     ]
-    }
-   ]
   },
-  "formulas": [
-   {
-    "name": "Formal charge",
-    "expr": "FC = valence e⁻ − non-bonding e⁻ − ½(bonding e⁻)",
-    "note": "Best structure has FC closest to zero"
-   },
-   {
-    "name": "Hybridisation count",
-    "expr": "H = ½(V + M − C + A)",
-    "note": "V valence e⁻ of central atom, M monovalent atoms, C cation charge, A anion charge"
-   },
-   {
-    "name": "Bond order (MOT)",
-    "expr": "BO = (N_bonding − N_antibonding)/2",
-    "note": "Higher BO → shorter, stronger bond"
-   },
-   {
-    "name": "Bond order (resonance)",
-    "expr": "BO = total bonds between the pair / number of resonating positions",
-    "note": "CO₃²⁻: 4/3; NO₃⁻: 4/3; benzene 1.5"
-   },
-   {
-    "name": "Dipole moment",
-    "expr": "μ = q × d (1 D = 3.33 × 10⁻³⁰ C m);  % ionic = μ_obs/μ_ionic × 100",
-    "note": "Vector addition of bond moments"
-   },
-   {
-    "name": "Lattice energy trend",
-    "expr": "U ∝ |q₊q₋| / (r₊ + r₋)",
-    "note": "MgO ≫ NaCl"
-   },
-   {
-    "name": "MO bond orders to remember",
-    "expr": "H₂ 1; He₂ 0; N₂ 3; O₂ 2; O₂⁺ 2.5; O₂⁻ 1.5; O₂²⁻ 1; F₂ 1; CO 3; NO 2.5; CN⁻ 3",
-    "note": "Unpaired e⁻: O₂ 2, O₂⁺ 1, O₂⁻ 1, O₂²⁻ 0"
-   }
-  ],
-  "notes": [
-   {
-    "heading": "Shape prediction routine",
-    "points": [
-     "Count σ bonds + lone pairs on the central atom → electron geometry; remove lone pairs → molecular shape.",
-     "Examples: SF₄ see-saw, ClF₃ T-shaped, XeF₂ linear, XeF₄ square planar, BrF₅ square pyramidal, IF₇ pentagonal bipyramidal.",
-     "Bond angle order: CH₄ (109.5°) > NH₃ (107°) > H₂O (104.5°); NH₃ > PH₃ > AsH₃ (drago's rule, ~90°)."
+  {
+    "id": "chem-equilibrium",
+    "subject": "Chemistry",
+    "chapter": "Equilibrium",
+    "aliases": [
+      "Chemical and Ionic Equilibrium",
+      "Acids & Bases",
+      "Ionic Equilibrium"
+    ],
+    "classLevel": "Class 11",
+    "exams": [
+      "JEE Main",
+      "NEET UG"
+    ],
+    "weightage": "JEE Main 1–2 Q · NEET 2 Q",
+    "summary": "Two halves: chemical equilibrium (K_c, K_p, Le Chatelier, degree of dissociation) and ionic equilibrium (pH, buffers, hydrolysis, solubility product). Numericals are formula-driven once you classify the solution type.",
+    "map": {
+      "label": "Equilibrium",
+      "children": [
+        {
+          "label": "Chemical equilibrium",
+          "children": [
+            {
+              "label": "K_p = K_c(RT)^Δn"
+            },
+            {
+              "label": "Q vs K predicts direction"
+            },
+            {
+              "label": "ΔG° = −RT ln K"
+            },
+            {
+              "label": "Le Chatelier: T, P, concentration, inert gas"
+            }
+          ]
+        },
+        {
+          "label": "Degree of dissociation",
+          "children": [
+            {
+              "label": "α from ICE table"
+            },
+            {
+              "label": "PCl₅: K_p = α²P/(1 − α²)"
+            },
+            {
+              "label": "Vapour density: α = (D − d)/(n − 1)d"
+            }
+          ]
+        },
+        {
+          "label": "Acids & bases",
+          "children": [
+            {
+              "label": "Arrhenius, Brønsted, Lewis"
+            },
+            {
+              "label": "pH = −log[H⁺], K_w = 10⁻¹⁴ at 25 °C"
+            },
+            {
+              "label": "Weak acid: [H⁺] = √(K_a C), pH = ½(pK_a − log C)"
+            },
+            {
+              "label": "Ostwald: α = √(K_a/C)"
+            }
+          ]
+        },
+        {
+          "label": "Buffers",
+          "children": [
+            {
+              "label": "Henderson: pH = pK_a + log([salt]/[acid])"
+            },
+            {
+              "label": "Max capacity at pH = pK_a"
+            },
+            {
+              "label": "Basic buffer: pOH = pK_b + log([salt]/[base])"
+            }
+          ]
+        },
+        {
+          "label": "Salt hydrolysis",
+          "children": [
+            {
+              "label": "Weak acid salt: pH = 7 + ½(pK_a + log C)"
+            },
+            {
+              "label": "Weak base salt: pH = 7 − ½(pK_b + log C)"
+            },
+            {
+              "label": "Both weak: pH = 7 + ½(pK_a − pK_b)"
+            }
+          ]
+        },
+        {
+          "label": "Solubility product",
+          "children": [
+            {
+              "label": "AₓBᵧ: K_sp = xˣyʸ sˣ⁺ʸ"
+            },
+            {
+              "label": "Common ion lowers solubility"
+            },
+            {
+              "label": "Precipitation when Q_sp > K_sp"
+            }
+          ]
+        },
+        {
+          "label": "Indicators & titration",
+          "children": [
+            {
+              "label": "pH range ≈ pK_In ± 1"
+            },
+            {
+              "label": "Equivalence pH: SA–SB 7, WA–SB > 7, SA–WB < 7"
+            }
+          ]
+        }
+      ]
+    },
+    "formulas": [
+      {
+        "name": "K_p and K_c",
+        "expr": "K_p = K_c (RT)^Δn_g",
+        "note": "Δn_g = gaseous product moles − reactant moles; R = 0.0821 L atm/mol K"
+      },
+      {
+        "name": "Reaction quotient",
+        "expr": "Q < K forward;  Q > K backward;  Q = K equilibrium",
+        "note": "Same expression as K with instantaneous values"
+      },
+      {
+        "name": "Thermodynamic link",
+        "expr": "ΔG° = −2.303 RT log K;  log(K₂/K₁) = (ΔH°/2.303R)(1/T₁ − 1/T₂)",
+        "note": "Endothermic: K rises with T"
+      },
+      {
+        "name": "Weak acid / base",
+        "expr": "[H⁺] = √(K_a C);  pH = ½(pK_a − log C);  α = √(K_a/C)",
+        "note": "Valid when α ≪ 1"
+      },
+      {
+        "name": "Henderson–Hasselbalch",
+        "expr": "pH = pK_a + log([conjugate base]/[acid])",
+        "note": "pK_a + pK_b = 14 for a conjugate pair"
+      },
+      {
+        "name": "Salt hydrolysis pH",
+        "expr": "WA–SB salt: pH = 7 + ½pK_a + ½log C;  SA–WB salt: pH = 7 − ½pK_b − ½log C;  WA–WB: pH = 7 + ½(pK_a − pK_b)",
+        "note": "At 25 °C"
+      },
+      {
+        "name": "Solubility product",
+        "expr": "A_xB_y: K_sp = xˣ·yʸ·s^(x+y);  e.g. Ca(OH)₂: K_sp = 4s³",
+        "note": "s = molar solubility"
+      },
+      {
+        "name": "Water & pH",
+        "expr": "K_w = [H⁺][OH⁻] = 10⁻¹⁴;  pH + pOH = 14 (25 °C)",
+        "note": "K_w increases with temperature; neutral pH < 7 above 25 °C"
+      },
+      {
+        "name": "Mixing strong acid & base",
+        "expr": "[H⁺]_left = (N₁V₁ − N₂V₂)/(V₁ + V₂)",
+        "note": "Use milliequivalents"
+      }
+    ],
+    "notes": [
+      {
+        "heading": "Le Chatelier decisions",
+        "points": [
+          "Increase pressure (decrease volume) shifts toward fewer gas moles; no effect when Δn_g = 0.",
+          "Adding inert gas at constant volume: no shift; at constant pressure: shift toward more gas moles.",
+          "Catalyst speeds both directions equally — K unchanged, equilibrium reached faster."
+        ]
+      },
+      {
+        "heading": "Classify before computing pH",
+        "points": [
+          "Strong acid/base → direct −log C (mind very dilute solutions where water's H⁺ matters).",
+          "Weak acid/base → √(K C) unless α is not small (then solve the quadratic).",
+          "Salt → hydrolysis formulas; buffer → Henderson; mixture of strong acid + weak acid → strong dominates."
+        ]
+      },
+      {
+        "heading": "Solubility",
+        "points": [
+          "Solubility in presence of common ion x: K_sp ≈ s·x for AB type.",
+          "Selective precipitation: the salt reaching its K_sp first precipitates first.",
+          "pH-dependent solubility: salts of weak acids dissolve more in acid."
+        ]
+      }
+    ],
+    "mistakes": [
+      "Using K_c with partial pressures or forgetting (RT)^Δn.",
+      "Applying pH = −log C to a weak acid.",
+      "Writing K_sp = s² for a 1:2 salt like PbCl₂ (it is 4s³)."
+    ],
+    "strategy": [
+      "Master the ICE table; every K numerical starts there.",
+      "Memorise the 5 pH formulas (weak acid, buffer, three hydrolysis cases) as one card.",
+      "Do 20 buffer and 10 K_sp numericals — the recurring PYQ set."
     ]
-   },
-   {
-    "heading": "Hybridisation & bond properties",
-    "points": [
-     "More s-character → shorter, stronger bond, more electronegative carbon (sp > sp² > sp³).",
-     "sp³d needs d orbitals: N, O, F cannot expand octet (NF₅ does not exist).",
-     "Back-bonding in BF₃ (2pπ–2pπ) shortens the B–F bond; BF₃ is a weaker Lewis acid than BCl₃."
-    ]
-   },
-   {
-    "heading": "MOT applications",
-    "points": [
-     "Bond order increases: O₂²⁻ < O₂⁻ < O₂ < O₂⁺; bond length follows the reverse order.",
-     "Species with the same number of electrons (isoelectronic) have the same bond order: N₂, CO, NO⁺, CN⁻ (BO 3).",
-     "Removing an electron from N₂ (from bonding σ2p) lowers BO to 2.5; from O₂ (from π*) raises BO to 2.5."
-    ]
-   }
-  ],
-  "mistakes": [
-   "Placing lone pairs axially in trigonal bipyramidal molecules.",
-   "Using the N₂-type MO ordering for O₂ and F₂.",
-   "Treating dipole moment as scalar (CO₂ has polar bonds but μ = 0)."
-  ],
-  "strategy": [
-   "Build a shapes table: 25 molecules with steric number, lone pairs, shape and hybridisation.",
-   "Practise MOT electron counts for 10 diatomic species including ions.",
-   "Revise Fajans' rules and hydrogen bonding through property questions (melting points, solubility, boiling points)."
-  ]
- },
- {
-  "id": "chem-equilibrium",
-  "subject": "Chemistry",
-  "chapter": "Equilibrium",
-  "aliases": [
-   "Chemical and Ionic Equilibrium",
-   "Acids & Bases",
-   "Ionic Equilibrium"
-  ],
-  "classLevel": "Class 11",
-  "exams": [
-   "JEE Main",
-   "NEET UG"
-  ],
-  "weightage": "JEE Main 1–2 Q · NEET 2 Q",
-  "summary": "Two halves: chemical equilibrium (K_c, K_p, Le Chatelier, degree of dissociation) and ionic equilibrium (pH, buffers, hydrolysis, solubility product). Numericals are formula-driven once you classify the solution type.",
-  "map": {
-   "label": "Equilibrium",
-   "children": [
-    {
-     "label": "Chemical equilibrium",
-     "children": [
-      {
-       "label": "K_p = K_c(RT)^Δn"
-      },
-      {
-       "label": "Q vs K predicts direction"
-      },
-      {
-       "label": "ΔG° = −RT ln K"
-      },
-      {
-       "label": "Le Chatelier: T, P, concentration, inert gas"
-      }
-     ]
-    },
-    {
-     "label": "Degree of dissociation",
-     "children": [
-      {
-       "label": "α from ICE table"
-      },
-      {
-       "label": "PCl₅: K_p = α²P/(1 − α²)"
-      },
-      {
-       "label": "Vapour density: α = (D − d)/(n − 1)d"
-      }
-     ]
-    },
-    {
-     "label": "Acids & bases",
-     "children": [
-      {
-       "label": "Arrhenius, Brønsted, Lewis"
-      },
-      {
-       "label": "pH = −log[H⁺], K_w = 10⁻¹⁴ at 25 °C"
-      },
-      {
-       "label": "Weak acid: [H⁺] = √(K_a C), pH = ½(pK_a − log C)"
-      },
-      {
-       "label": "Ostwald: α = √(K_a/C)"
-      }
-     ]
-    },
-    {
-     "label": "Buffers",
-     "children": [
-      {
-       "label": "Henderson: pH = pK_a + log([salt]/[acid])"
-      },
-      {
-       "label": "Max capacity at pH = pK_a"
-      },
-      {
-       "label": "Basic buffer: pOH = pK_b + log([salt]/[base])"
-      }
-     ]
-    },
-    {
-     "label": "Salt hydrolysis",
-     "children": [
-      {
-       "label": "Weak acid salt: pH = 7 + ½(pK_a + log C)"
-      },
-      {
-       "label": "Weak base salt: pH = 7 − ½(pK_b + log C)"
-      },
-      {
-       "label": "Both weak: pH = 7 + ½(pK_a − pK_b)"
-      }
-     ]
-    },
-    {
-     "label": "Solubility product",
-     "children": [
-      {
-       "label": "AₓBᵧ: K_sp = xˣyʸ sˣ⁺ʸ"
-      },
-      {
-       "label": "Common ion lowers solubility"
-      },
-      {
-       "label": "Precipitation when Q_sp > K_sp"
-      }
-     ]
-    },
-    {
-     "label": "Indicators & titration",
-     "children": [
-      {
-       "label": "pH range ≈ pK_In ± 1"
-      },
-      {
-       "label": "Equivalence pH: SA–SB 7, WA–SB > 7, SA–WB < 7"
-      }
-     ]
-    }
-   ]
   },
-  "formulas": [
-   {
-    "name": "K_p and K_c",
-    "expr": "K_p = K_c (RT)^Δn_g",
-    "note": "Δn_g = gaseous product moles − reactant moles; R = 0.0821 L atm/mol K"
-   },
-   {
-    "name": "Reaction quotient",
-    "expr": "Q < K forward;  Q > K backward;  Q = K equilibrium",
-    "note": "Same expression as K with instantaneous values"
-   },
-   {
-    "name": "Thermodynamic link",
-    "expr": "ΔG° = −2.303 RT log K;  log(K₂/K₁) = (ΔH°/2.303R)(1/T₁ − 1/T₂)",
-    "note": "Endothermic: K rises with T"
-   },
-   {
-    "name": "Weak acid / base",
-    "expr": "[H⁺] = √(K_a C);  pH = ½(pK_a − log C);  α = √(K_a/C)",
-    "note": "Valid when α ≪ 1"
-   },
-   {
-    "name": "Henderson–Hasselbalch",
-    "expr": "pH = pK_a + log([conjugate base]/[acid])",
-    "note": "pK_a + pK_b = 14 for a conjugate pair"
-   },
-   {
-    "name": "Salt hydrolysis pH",
-    "expr": "WA–SB salt: pH = 7 + ½pK_a + ½log C;  SA–WB salt: pH = 7 − ½pK_b − ½log C;  WA–WB: pH = 7 + ½(pK_a − pK_b)",
-    "note": "At 25 °C"
-   },
-   {
-    "name": "Solubility product",
-    "expr": "A_xB_y: K_sp = xˣ·yʸ·s^(x+y);  e.g. Ca(OH)₂: K_sp = 4s³",
-    "note": "s = molar solubility"
-   },
-   {
-    "name": "Water & pH",
-    "expr": "K_w = [H⁺][OH⁻] = 10⁻¹⁴;  pH + pOH = 14 (25 °C)",
-    "note": "K_w increases with temperature; neutral pH < 7 above 25 °C"
-   },
-   {
-    "name": "Mixing strong acid & base",
-    "expr": "[H⁺]_left = (N₁V₁ − N₂V₂)/(V₁ + V₂)",
-    "note": "Use milliequivalents"
-   }
-  ],
-  "notes": [
-   {
-    "heading": "Le Chatelier decisions",
-    "points": [
-     "Increase pressure (decrease volume) shifts toward fewer gas moles; no effect when Δn_g = 0.",
-     "Adding inert gas at constant volume: no shift; at constant pressure: shift toward more gas moles.",
-     "Catalyst speeds both directions equally — K unchanged, equilibrium reached faster."
+  {
+    "id": "chem-thermodynamics",
+    "subject": "Chemistry",
+    "chapter": "Thermodynamics",
+    "aliases": [
+      "Chemical Thermodynamics",
+      "Thermochemistry"
+    ],
+    "classLevel": "Class 11",
+    "exams": [
+      "JEE Main",
+      "NEET UG"
+    ],
+    "weightage": "JEE Main 1 Q · NEET 1 Q",
+    "summary": "Energy bookkeeping for reactions: first law with the chemistry sign convention, enthalpy of reactions (Hess's law, bond enthalpies), entropy and Gibbs energy as the spontaneity criterion.",
+    "map": {
+      "label": "Chemical Thermodynamics",
+      "children": [
+        {
+          "label": "Basics",
+          "children": [
+            {
+              "label": "System, surroundings; open/closed/isolated"
+            },
+            {
+              "label": "State vs path functions"
+            },
+            {
+              "label": "Intensive vs extensive"
+            }
+          ]
+        },
+        {
+          "label": "First law",
+          "children": [
+            {
+              "label": "ΔU = q + w (w done ON system)"
+            },
+            {
+              "label": "w = −P_ext ΔV; reversible w = −nRT ln(V₂/V₁)"
+            },
+            {
+              "label": "ΔH = ΔU + Δn_g RT"
+            }
+          ]
+        },
+        {
+          "label": "Enthalpies",
+          "children": [
+            {
+              "label": "Formation, combustion, neutralisation (−57.1 kJ)"
+            },
+            {
+              "label": "Hess's law"
+            },
+            {
+              "label": "ΔH_rxn = ΣBE(reactants) − ΣBE(products)"
+            },
+            {
+              "label": "Lattice, hydration, solution"
+            }
+          ]
+        },
+        {
+          "label": "Entropy",
+          "children": [
+            {
+              "label": "ΔS = q_rev/T"
+            },
+            {
+              "label": "ΔS_total > 0 for spontaneous"
+            },
+            {
+              "label": "Gas > liquid > solid; more moles of gas → more S"
+            }
+          ]
+        },
+        {
+          "label": "Gibbs energy",
+          "children": [
+            {
+              "label": "ΔG = ΔH − TΔS"
+            },
+            {
+              "label": "ΔG < 0 spontaneous"
+            },
+            {
+              "label": "ΔG° = −RT ln K = −nFE°"
+            },
+            {
+              "label": "Four sign cases of ΔH, ΔS"
+            }
+          ]
+        }
+      ]
+    },
+    "formulas": [
+      {
+        "name": "First law (chemistry convention)",
+        "expr": "ΔU = q + w;  w = −P_ext ΔV",
+        "note": "Work done on the system is positive"
+      },
+      {
+        "name": "Reversible isothermal work",
+        "expr": "w = −2.303 nRT log(V₂/V₁) = −2.303 nRT log(P₁/P₂)",
+        "note": "Maximum work in expansion"
+      },
+      {
+        "name": "ΔH and ΔU",
+        "expr": "ΔH = ΔU + Δn_g RT;  q_p = ΔH, q_v = ΔU",
+        "note": "Bomb calorimeter gives ΔU"
+      },
+      {
+        "name": "Hess's law",
+        "expr": "ΔH_rxn = Σ ΔH_f°(products) − Σ ΔH_f°(reactants)",
+        "note": "ΔH_f° of elements in standard state = 0"
+      },
+      {
+        "name": "Bond enthalpy method",
+        "expr": "ΔH_rxn = Σ BE(bonds broken) − Σ BE(bonds formed)",
+        "note": "Approximate; all species gaseous"
+      },
+      {
+        "name": "Entropy change",
+        "expr": "ΔS = q_rev/T;  ΔS = nC_p ln(T₂/T₁) + nR ln(P₁/P₂);  ΔS_fusion = ΔH_fus/T_m",
+        "note": "Phase change at constant T"
+      },
+      {
+        "name": "Gibbs energy",
+        "expr": "ΔG = ΔH − TΔS;  ΔG° = −2.303 RT log K;  ΔG° = −nFE°",
+        "note": "Spontaneous when ΔG < 0"
+      },
+      {
+        "name": "Temperature of equilibrium",
+        "expr": "T = ΔH/ΔS (when ΔG = 0)",
+        "note": "Boundary between spontaneous and non-spontaneous"
+      },
+      {
+        "name": "Heat capacity",
+        "expr": "q = nCΔT;  C_p − C_v = R (ideal gas, molar)",
+        "note": "For adiabatic q = 0"
+      }
+    ],
+    "notes": [
+      {
+        "heading": "Sign convention difference from physics",
+        "points": [
+          "Chemistry: ΔU = q + w with w = work done on the gas; physics: ΔU = Q − W with W = work by gas. Same physics, opposite w sign.",
+          "Expansion against vacuum: w = 0; against constant P: w = −P_ext(V₂ − V₁).",
+          "Reversible work is larger in magnitude than irreversible work for the same expansion."
+        ]
+      },
+      {
+        "heading": "Enthalpy calculations",
+        "points": [
+          "Standard enthalpy of formation refers to 1 mol of compound from elements in standard states (C graphite, not diamond).",
+          "Enthalpy of neutralisation of strong acid + strong base is −57.1 kJ/mol; weaker acids give less negative values (ionisation cost).",
+          "Resonance energy = ΔH(calculated from bond enthalpies) − ΔH(observed)."
+        ]
+      },
+      {
+        "heading": "Spontaneity table",
+        "points": [
+          "ΔH < 0, ΔS > 0: always spontaneous; ΔH > 0, ΔS < 0: never.",
+          "ΔH < 0, ΔS < 0: spontaneous at low T; ΔH > 0, ΔS > 0: spontaneous at high T.",
+          "ΔG = 0 at equilibrium; K > 1 when ΔG° < 0."
+        ]
+      }
+    ],
+    "mistakes": [
+      "Using ΔH = ΔU + Δn RT with Δn including solids or liquids.",
+      "Forgetting that ΔS_universe (not ΔS_system) decides spontaneity.",
+      "Mixing kJ and J when computing ΔG = ΔH − TΔS."
+    ],
+    "strategy": [
+      "Draw the energy cycle (Born–Haber or Hess) instead of juggling equations mentally.",
+      "Keep the physics thermodynamics chapter open alongside — one concept, two sign conventions.",
+      "Practise ΔG–K–E° conversions; they connect to Electrochemistry and Equilibrium."
     ]
-   },
-   {
-    "heading": "Classify before computing pH",
-    "points": [
-     "Strong acid/base → direct −log C (mind very dilute solutions where water's H⁺ matters).",
-     "Weak acid/base → √(K C) unless α is not small (then solve the quadratic).",
-     "Salt → hydrolysis formulas; buffer → Henderson; mixture of strong acid + weak acid → strong dominates."
-    ]
-   },
-   {
-    "heading": "Solubility",
-    "points": [
-     "Solubility in presence of common ion x: K_sp ≈ s·x for AB type.",
-     "Selective precipitation: the salt reaching its K_sp first precipitates first.",
-     "pH-dependent solubility: salts of weak acids dissolve more in acid."
-    ]
-   }
-  ],
-  "mistakes": [
-   "Using K_c with partial pressures or forgetting (RT)^Δn.",
-   "Applying pH = −log C to a weak acid.",
-   "Writing K_sp = s² for a 1:2 salt like PbCl₂ (it is 4s³)."
-  ],
-  "strategy": [
-   "Master the ICE table; every K numerical starts there.",
-   "Memorise the 5 pH formulas (weak acid, buffer, three hydrolysis cases) as one card.",
-   "Do 20 buffer and 10 K_sp numericals — the recurring PYQ set."
-  ]
- },
- {
-  "id": "chem-thermodynamics",
-  "subject": "Chemistry",
-  "chapter": "Thermodynamics",
-  "aliases": [
-   "Chemical Thermodynamics",
-   "Thermochemistry"
-  ],
-  "classLevel": "Class 11",
-  "exams": [
-   "JEE Main",
-   "NEET UG"
-  ],
-  "weightage": "JEE Main 1 Q · NEET 1 Q",
-  "summary": "Energy bookkeeping for reactions: first law with the chemistry sign convention, enthalpy of reactions (Hess's law, bond enthalpies), entropy and Gibbs energy as the spontaneity criterion.",
-  "map": {
-   "label": "Chemical Thermodynamics",
-   "children": [
-    {
-     "label": "Basics",
-     "children": [
-      {
-       "label": "System, surroundings; open/closed/isolated"
-      },
-      {
-       "label": "State vs path functions"
-      },
-      {
-       "label": "Intensive vs extensive"
-      }
-     ]
-    },
-    {
-     "label": "First law",
-     "children": [
-      {
-       "label": "ΔU = q + w (w done ON system)"
-      },
-      {
-       "label": "w = −P_ext ΔV; reversible w = −nRT ln(V₂/V₁)"
-      },
-      {
-       "label": "ΔH = ΔU + Δn_g RT"
-      }
-     ]
-    },
-    {
-     "label": "Enthalpies",
-     "children": [
-      {
-       "label": "Formation, combustion, neutralisation (−57.1 kJ)"
-      },
-      {
-       "label": "Hess's law"
-      },
-      {
-       "label": "ΔH_rxn = ΣBE(reactants) − ΣBE(products)"
-      },
-      {
-       "label": "Lattice, hydration, solution"
-      }
-     ]
-    },
-    {
-     "label": "Entropy",
-     "children": [
-      {
-       "label": "ΔS = q_rev/T"
-      },
-      {
-       "label": "ΔS_total > 0 for spontaneous"
-      },
-      {
-       "label": "Gas > liquid > solid; more moles of gas → more S"
-      }
-     ]
-    },
-    {
-     "label": "Gibbs energy",
-     "children": [
-      {
-       "label": "ΔG = ΔH − TΔS"
-      },
-      {
-       "label": "ΔG < 0 spontaneous"
-      },
-      {
-       "label": "ΔG° = −RT ln K = −nFE°"
-      },
-      {
-       "label": "Four sign cases of ΔH, ΔS"
-      }
-     ]
-    }
-   ]
   },
-  "formulas": [
-   {
-    "name": "First law (chemistry convention)",
-    "expr": "ΔU = q + w;  w = −P_ext ΔV",
-    "note": "Work done on the system is positive"
-   },
-   {
-    "name": "Reversible isothermal work",
-    "expr": "w = −2.303 nRT log(V₂/V₁) = −2.303 nRT log(P₁/P₂)",
-    "note": "Maximum work in expansion"
-   },
-   {
-    "name": "ΔH and ΔU",
-    "expr": "ΔH = ΔU + Δn_g RT;  q_p = ΔH, q_v = ΔU",
-    "note": "Bomb calorimeter gives ΔU"
-   },
-   {
-    "name": "Hess's law",
-    "expr": "ΔH_rxn = Σ ΔH_f°(products) − Σ ΔH_f°(reactants)",
-    "note": "ΔH_f° of elements in standard state = 0"
-   },
-   {
-    "name": "Bond enthalpy method",
-    "expr": "ΔH_rxn = Σ BE(bonds broken) − Σ BE(bonds formed)",
-    "note": "Approximate; all species gaseous"
-   },
-   {
-    "name": "Entropy change",
-    "expr": "ΔS = q_rev/T;  ΔS = nC_p ln(T₂/T₁) + nR ln(P₁/P₂);  ΔS_fusion = ΔH_fus/T_m",
-    "note": "Phase change at constant T"
-   },
-   {
-    "name": "Gibbs energy",
-    "expr": "ΔG = ΔH − TΔS;  ΔG° = −2.303 RT log K;  ΔG° = −nFE°",
-    "note": "Spontaneous when ΔG < 0"
-   },
-   {
-    "name": "Temperature of equilibrium",
-    "expr": "T = ΔH/ΔS (when ΔG = 0)",
-    "note": "Boundary between spontaneous and non-spontaneous"
-   },
-   {
-    "name": "Heat capacity",
-    "expr": "q = nCΔT;  C_p − C_v = R (ideal gas, molar)",
-    "note": "For adiabatic q = 0"
-   }
-  ],
-  "notes": [
-   {
-    "heading": "Sign convention difference from physics",
-    "points": [
-     "Chemistry: ΔU = q + w with w = work done on the gas; physics: ΔU = Q − W with W = work by gas. Same physics, opposite w sign.",
-     "Expansion against vacuum: w = 0; against constant P: w = −P_ext(V₂ − V₁).",
-     "Reversible work is larger in magnitude than irreversible work for the same expansion."
+  {
+    "id": "chem-electrochemistry",
+    "subject": "Chemistry",
+    "chapter": "Electrochemistry",
+    "aliases": [],
+    "classLevel": "Class 12",
+    "exams": [
+      "JEE Main",
+      "NEET UG",
+      "CBSE Class 12"
+    ],
+    "weightage": "JEE Main 1–2 Q · NEET 1–2 Q",
+    "summary": "Galvanic cells and the Nernst equation, relation between E°, ΔG° and K, electrolysis with Faraday's laws, and conductance (κ, Λ_m, Kohlrausch). Numericals are short once the cell reaction is written correctly.",
+    "map": {
+      "label": "Electrochemistry",
+      "children": [
+        {
+          "label": "Galvanic cells",
+          "children": [
+            {
+              "label": "Anode oxidation (−), cathode reduction (+)"
+            },
+            {
+              "label": "E°cell = E°cathode − E°anode"
+            },
+            {
+              "label": "Salt bridge, cell notation"
+            },
+            {
+              "label": "SHE E° = 0"
+            }
+          ]
+        },
+        {
+          "label": "Nernst equation",
+          "children": [
+            {
+              "label": "E = E° − (0.059/n) log Q"
+            },
+            {
+              "label": "Concentration cells E° = 0"
+            },
+            {
+              "label": "At equilibrium E = 0 ⇒ log K = nE°/0.059"
+            }
+          ]
+        },
+        {
+          "label": "Thermodynamics",
+          "children": [
+            {
+              "label": "ΔG° = −nFE°"
+            },
+            {
+              "label": "ΔS = nF(dE/dT)"
+            },
+            {
+              "label": "Spontaneous if E° > 0"
+            }
+          ]
+        },
+        {
+          "label": "Electrolysis",
+          "children": [
+            {
+              "label": "w = ZIt = MIt/nF"
+            },
+            {
+              "label": "Faraday = 96500 C"
+            },
+            {
+              "label": "Cathode: higher E° reduced first; anode: Cl⁻ over H₂O (O₂ overpotential)"
+            },
+            {
+              "label": "Brine, water, CuSO₄ with Cu vs Pt electrodes"
+            }
+          ]
+        },
+        {
+          "label": "Conductance",
+          "children": [
+            {
+              "label": "κ = G × (l/A) = G × cell constant"
+            },
+            {
+              "label": "Λ_m = 1000κ/M"
+            },
+            {
+              "label": "Kohlrausch: Λ°_m = ν₊λ°₊ + ν₋λ°₋"
+            },
+            {
+              "label": "Weak electrolyte: α = Λ_m/Λ°_m, K = Cα²/(1−α)"
+            }
+          ]
+        },
+        {
+          "label": "Batteries & corrosion",
+          "children": [
+            {
+              "label": "Lead storage, dry cell, fuel cell (H₂–O₂)"
+            },
+            {
+              "label": "Rusting: Fe → Fe²⁺, O₂ reduced"
+            },
+            {
+              "label": "Galvanisation, sacrificial anode"
+            }
+          ]
+        }
+      ]
+    },
+    "formulas": [
+      {
+        "name": "Standard cell potential",
+        "expr": "E°cell = E°(cathode) − E°(anode)  [both as reduction potentials]",
+        "note": "Positive E° ⇒ spontaneous"
+      },
+      {
+        "name": "Nernst equation (25 °C)",
+        "expr": "E = E° − (0.0591/n) log Q",
+        "note": "Q uses products/reactants of the cell reaction; solids and pure liquids = 1"
+      },
+      {
+        "name": "E°, ΔG° and K",
+        "expr": "ΔG° = −nFE°;  log K = nE°/0.0591",
+        "note": "F = 96500 C/mol"
+      },
+      {
+        "name": "Faraday's laws",
+        "expr": "w = (M/nF)·I·t;  equivalents deposited = It/96500",
+        "note": "Same charge deposits equal equivalents of different substances"
+      },
+      {
+        "name": "Conductivity relations",
+        "expr": "κ = G·(l/A);  Λ_m = κ × 1000/M (S cm² mol⁻¹)",
+        "note": "κ in S cm⁻¹, M in mol L⁻¹"
+      },
+      {
+        "name": "Kohlrausch's law",
+        "expr": "Λ°_m(AB) = λ°(A⁺) + λ°(B⁻);  Λ°_m(CH₃COOH) = Λ°(CH₃COONa) + Λ°(HCl) − Λ°(NaCl)",
+        "note": "For weak electrolytes Λ° obtained indirectly"
+      },
+      {
+        "name": "Debye–Hückel–Onsager",
+        "expr": "Λ_m = Λ°_m − A√C (strong electrolytes)",
+        "note": "Λ_m vs √C is linear"
+      },
+      {
+        "name": "Weak electrolyte dissociation",
+        "expr": "α = Λ_m/Λ°_m;  K_a = Cα²/(1 − α)",
+        "note": "Combine with Ostwald's law"
+      },
+      {
+        "name": "Concentration cell",
+        "expr": "E = (0.0591/n) log(C₂/C₁)",
+        "note": "Electrons flow to make concentrations equal"
+      }
+    ],
+    "notes": [
+      {
+        "heading": "Building the cell",
+        "points": [
+          "Higher reduction potential half-cell is the cathode; write the overall reaction to fix n.",
+          "Cell notation: anode | anode electrolyte || cathode electrolyte | cathode.",
+          "Multiplying a half-reaction does not change E°, but ΔG° scales with n."
+        ]
+      },
+      {
+        "heading": "Electrolysis products",
+        "points": [
+          "At the cathode the species with the higher reduction potential is reduced (Cu²⁺ before H⁺; Na⁺ never in water).",
+          "At the anode, Cl⁻ oxidises before water in brine because of the overpotential of O₂.",
+          "Active electrodes (Cu in CuSO₄): anode itself dissolves — concentration stays constant."
+        ]
+      },
+      {
+        "heading": "Conductance trends",
+        "points": [
+          "κ decreases on dilution (fewer ions per cm³), Λ_m increases (better ion mobility/dissociation).",
+          "Λ_m of weak electrolytes rises steeply at high dilution; strong electrolytes rise gently.",
+          "H⁺ and OH⁻ have anomalously high λ° (Grotthuss mechanism)."
+        ]
+      }
+    ],
+    "mistakes": [
+      "Reversing the sign of E° when the anode reaction is written as oxidation and then also subtracting.",
+      "Using n from a half-reaction instead of the balanced overall reaction in Nernst.",
+      "Forgetting to convert time to seconds in Faraday's law."
+    ],
+    "strategy": [
+      "Memorise the 0.0591 and 96500 constants and the ΔG°–E°–K triangle.",
+      "Practise Nernst problems with concentration ratios and with pH (hydrogen electrode).",
+      "Learn 6 electrolysis cases (NaCl aq/molten, H₂O, CuSO₄ Pt/Cu, AgNO₃) as a table."
     ]
-   },
-   {
-    "heading": "Enthalpy calculations",
-    "points": [
-     "Standard enthalpy of formation refers to 1 mol of compound from elements in standard states (C graphite, not diamond).",
-     "Enthalpy of neutralisation of strong acid + strong base is −57.1 kJ/mol; weaker acids give less negative values (ionisation cost).",
-     "Resonance energy = ΔH(calculated from bond enthalpies) − ΔH(observed)."
-    ]
-   },
-   {
-    "heading": "Spontaneity table",
-    "points": [
-     "ΔH < 0, ΔS > 0: always spontaneous; ΔH > 0, ΔS < 0: never.",
-     "ΔH < 0, ΔS < 0: spontaneous at low T; ΔH > 0, ΔS > 0: spontaneous at high T.",
-     "ΔG = 0 at equilibrium; K > 1 when ΔG° < 0."
-    ]
-   }
-  ],
-  "mistakes": [
-   "Using ΔH = ΔU + Δn RT with Δn including solids or liquids.",
-   "Forgetting that ΔS_universe (not ΔS_system) decides spontaneity.",
-   "Mixing kJ and J when computing ΔG = ΔH − TΔS."
-  ],
-  "strategy": [
-   "Draw the energy cycle (Born–Haber or Hess) instead of juggling equations mentally.",
-   "Keep the physics thermodynamics chapter open alongside — one concept, two sign conventions.",
-   "Practise ΔG–K–E° conversions; they connect to Electrochemistry and Equilibrium."
-  ]
- },
- {
-  "id": "chem-electrochemistry",
-  "subject": "Chemistry",
-  "chapter": "Electrochemistry",
-  "aliases": [],
-  "classLevel": "Class 12",
-  "exams": [
-   "JEE Main",
-   "NEET UG",
-   "CBSE Class 12"
-  ],
-  "weightage": "JEE Main 1–2 Q · NEET 1–2 Q",
-  "summary": "Galvanic cells and the Nernst equation, relation between E°, ΔG° and K, electrolysis with Faraday's laws, and conductance (κ, Λ_m, Kohlrausch). Numericals are short once the cell reaction is written correctly.",
-  "map": {
-   "label": "Electrochemistry",
-   "children": [
-    {
-     "label": "Galvanic cells",
-     "children": [
-      {
-       "label": "Anode oxidation (−), cathode reduction (+)"
-      },
-      {
-       "label": "E°cell = E°cathode − E°anode"
-      },
-      {
-       "label": "Salt bridge, cell notation"
-      },
-      {
-       "label": "SHE E° = 0"
-      }
-     ]
-    },
-    {
-     "label": "Nernst equation",
-     "children": [
-      {
-       "label": "E = E° − (0.059/n) log Q"
-      },
-      {
-       "label": "Concentration cells E° = 0"
-      },
-      {
-       "label": "At equilibrium E = 0 ⇒ log K = nE°/0.059"
-      }
-     ]
-    },
-    {
-     "label": "Thermodynamics",
-     "children": [
-      {
-       "label": "ΔG° = −nFE°"
-      },
-      {
-       "label": "ΔS = nF(dE/dT)"
-      },
-      {
-       "label": "Spontaneous if E° > 0"
-      }
-     ]
-    },
-    {
-     "label": "Electrolysis",
-     "children": [
-      {
-       "label": "w = ZIt = MIt/nF"
-      },
-      {
-       "label": "Faraday = 96500 C"
-      },
-      {
-       "label": "Cathode: higher E° reduced first; anode: Cl⁻ over H₂O (O₂ overpotential)"
-      },
-      {
-       "label": "Brine, water, CuSO₄ with Cu vs Pt electrodes"
-      }
-     ]
-    },
-    {
-     "label": "Conductance",
-     "children": [
-      {
-       "label": "κ = G × (l/A) = G × cell constant"
-      },
-      {
-       "label": "Λ_m = 1000κ/M"
-      },
-      {
-       "label": "Kohlrausch: Λ°_m = ν₊λ°₊ + ν₋λ°₋"
-      },
-      {
-       "label": "Weak electrolyte: α = Λ_m/Λ°_m, K = Cα²/(1−α)"
-      }
-     ]
-    },
-    {
-     "label": "Batteries & corrosion",
-     "children": [
-      {
-       "label": "Lead storage, dry cell, fuel cell (H₂–O₂)"
-      },
-      {
-       "label": "Rusting: Fe → Fe²⁺, O₂ reduced"
-      },
-      {
-       "label": "Galvanisation, sacrificial anode"
-      }
-     ]
-    }
-   ]
   },
-  "formulas": [
-   {
-    "name": "Standard cell potential",
-    "expr": "E°cell = E°(cathode) − E°(anode)  [both as reduction potentials]",
-    "note": "Positive E° ⇒ spontaneous"
-   },
-   {
-    "name": "Nernst equation (25 °C)",
-    "expr": "E = E° − (0.0591/n) log Q",
-    "note": "Q uses products/reactants of the cell reaction; solids and pure liquids = 1"
-   },
-   {
-    "name": "E°, ΔG° and K",
-    "expr": "ΔG° = −nFE°;  log K = nE°/0.0591",
-    "note": "F = 96500 C/mol"
-   },
-   {
-    "name": "Faraday's laws",
-    "expr": "w = (M/nF)·I·t;  equivalents deposited = It/96500",
-    "note": "Same charge deposits equal equivalents of different substances"
-   },
-   {
-    "name": "Conductivity relations",
-    "expr": "κ = G·(l/A);  Λ_m = κ × 1000/M (S cm² mol⁻¹)",
-    "note": "κ in S cm⁻¹, M in mol L⁻¹"
-   },
-   {
-    "name": "Kohlrausch's law",
-    "expr": "Λ°_m(AB) = λ°(A⁺) + λ°(B⁻);  Λ°_m(CH₃COOH) = Λ°(CH₃COONa) + Λ°(HCl) − Λ°(NaCl)",
-    "note": "For weak electrolytes Λ° obtained indirectly"
-   },
-   {
-    "name": "Debye–Hückel–Onsager",
-    "expr": "Λ_m = Λ°_m − A√C (strong electrolytes)",
-    "note": "Λ_m vs √C is linear"
-   },
-   {
-    "name": "Weak electrolyte dissociation",
-    "expr": "α = Λ_m/Λ°_m;  K_a = Cα²/(1 − α)",
-    "note": "Combine with Ostwald's law"
-   },
-   {
-    "name": "Concentration cell",
-    "expr": "E = (0.0591/n) log(C₂/C₁)",
-    "note": "Electrons flow to make concentrations equal"
-   }
-  ],
-  "notes": [
-   {
-    "heading": "Building the cell",
-    "points": [
-     "Higher reduction potential half-cell is the cathode; write the overall reaction to fix n.",
-     "Cell notation: anode | anode electrolyte || cathode electrolyte | cathode.",
-     "Multiplying a half-reaction does not change E°, but ΔG° scales with n."
+  {
+    "id": "chem-chemical-kinetics",
+    "subject": "Chemistry",
+    "chapter": "Chemical Kinetics",
+    "aliases": [
+      "Kinetics"
+    ],
+    "classLevel": "Class 12",
+    "exams": [
+      "JEE Main",
+      "NEET UG",
+      "CBSE Class 12"
+    ],
+    "weightage": "JEE Main 1–2 Q · NEET 1–2 Q",
+    "summary": "Rate law from data, integrated rate equations (zero and first order) with half-life, and the Arrhenius equation for temperature dependence. Almost all numericals are first-order — log arithmetic must be quick.",
+    "map": {
+      "label": "Chemical Kinetics",
+      "children": [
+        {
+          "label": "Rate",
+          "children": [
+            {
+              "label": "rate = −(1/a)d[A]/dt = (1/c)d[C]/dt"
+            },
+            {
+              "label": "Average vs instantaneous"
+            },
+            {
+              "label": "Units of k: (mol/L)^(1−n) s⁻¹"
+            }
+          ]
+        },
+        {
+          "label": "Rate law & order",
+          "children": [
+            {
+              "label": "rate = k[A]ˣ[B]ʸ, order = x + y (experimental)"
+            },
+            {
+              "label": "Molecularity from elementary step only"
+            },
+            {
+              "label": "Rate-determining step"
+            },
+            {
+              "label": "Pseudo-first order (ester hydrolysis)"
+            }
+          ]
+        },
+        {
+          "label": "Zero order",
+          "children": [
+            {
+              "label": "[A] = [A]₀ − kt"
+            },
+            {
+              "label": "t½ = [A]₀/2k"
+            },
+            {
+              "label": "Enzyme, surface reactions"
+            }
+          ]
+        },
+        {
+          "label": "First order",
+          "children": [
+            {
+              "label": "k = (2.303/t) log([A]₀/[A])"
+            },
+            {
+              "label": "t½ = 0.693/k (independent of [A]₀)"
+            },
+            {
+              "label": "t_99.9% = 10 t½"
+            },
+            {
+              "label": "Radioactive decay"
+            }
+          ]
+        },
+        {
+          "label": "Temperature",
+          "children": [
+            {
+              "label": "k = A e^(−Ea/RT)"
+            },
+            {
+              "label": "log(k₂/k₁) = (Ea/2.303R)(1/T₁ − 1/T₂)"
+            },
+            {
+              "label": "Rate ~doubles per 10 °C"
+            },
+            {
+              "label": "Catalyst lowers Ea, same ΔH"
+            }
+          ]
+        },
+        {
+          "label": "Collision theory",
+          "children": [
+            {
+              "label": "Threshold energy, orientation factor P"
+            },
+            {
+              "label": "k = P Z e^(−Ea/RT)"
+            }
+          ]
+        }
+      ]
+    },
+    "formulas": [
+      {
+        "name": "Rate expression",
+        "expr": "For aA + bB → cC: rate = −(1/a)d[A]/dt = −(1/b)d[B]/dt = (1/c)d[C]/dt",
+        "note": "Divide by coefficients"
+      },
+      {
+        "name": "Units of k",
+        "expr": "k units = (mol L⁻¹)^(1−n) s⁻¹;  zero order mol L⁻¹ s⁻¹, first s⁻¹, second L mol⁻¹ s⁻¹",
+        "note": "Identify order from units"
+      },
+      {
+        "name": "Zero order",
+        "expr": "[A]_t = [A]₀ − kt;  t½ = [A]₀/(2k)",
+        "note": "[A] vs t linear, slope −k"
+      },
+      {
+        "name": "First order",
+        "expr": "k = (2.303/t) log([A]₀/[A]_t);  [A]_t = [A]₀ e^(−kt);  t½ = 0.693/k",
+        "note": "log[A] vs t linear, slope −k/2.303"
+      },
+      {
+        "name": "First-order completion times",
+        "expr": "t_75% = 2t½;  t_87.5% = 3t½;  t_99% ≈ 6.64 t½;  t_99.9% ≈ 10 t½",
+        "note": "Each half-life halves the remainder"
+      },
+      {
+        "name": "Second order (one reactant)",
+        "expr": "1/[A] − 1/[A]₀ = kt;  t½ = 1/(k[A]₀)",
+        "note": "Half-life inversely proportional to initial concentration"
+      },
+      {
+        "name": "Half-life vs order",
+        "expr": "t½ ∝ [A]₀^(1−n)",
+        "note": "Use to find order from two half-lives"
+      },
+      {
+        "name": "Arrhenius equation",
+        "expr": "k = A e^(−Ea/RT);  log(k₂/k₁) = (Ea/2.303R)·(T₂ − T₁)/(T₁T₂)",
+        "note": "ln k vs 1/T slope = −Ea/R"
+      },
+      {
+        "name": "Catalyst effect",
+        "expr": "k_cat/k = e^{(Ea − Ea')/RT}",
+        "note": "Equilibrium constant unchanged"
+      }
+    ],
+    "notes": [
+      {
+        "heading": "Finding order from data",
+        "points": [
+          "Doubling [A] doubles rate → first order in A; quadruples → second; no change → zero.",
+          "Use two experiments where only one concentration changes; take the ratio of rate laws.",
+          "For gas-phase data in pressure terms, p_A = p₀ − x and total pressure P_t = p₀ + x for A → B + C."
+        ]
+      },
+      {
+        "heading": "First-order problem patterns",
+        "points": [
+          "Time for a given fraction: t = (2.303/k) log(1/(1 − fraction reacted)).",
+          "Two parallel first-order paths: k_total = k₁ + k₂, product ratio = k₁/k₂.",
+          "Radioactive decay: same equations; activity ∝ number of nuclei."
+        ]
+      },
+      {
+        "heading": "Energy profile",
+        "points": [
+          "Ea(forward) − Ea(backward) = ΔH of reaction.",
+          "A catalyst lowers both Ea values equally in magnitude, leaving ΔH and K unchanged.",
+          "Higher Ea means k is more sensitive to temperature."
+        ]
+      }
+    ],
+    "mistakes": [
+      "Reading order from stoichiometric coefficients instead of experimental data.",
+      "Using natural log with the 2.303 factor simultaneously.",
+      "Forgetting that t½ of a zero-order reaction depends on the initial concentration."
+    ],
+    "strategy": [
+      "Practise log values: log 2 = 0.301, log 3 = 0.477, log 5 = 0.699, log 7 = 0.845.",
+      "Memorise the three linear plots (zero, first, second order) and their slopes.",
+      "Do 15 Arrhenius two-temperature problems — an annual PYQ."
     ]
-   },
-   {
-    "heading": "Electrolysis products",
-    "points": [
-     "At the cathode the species with the higher reduction potential is reduced (Cu²⁺ before H⁺; Na⁺ never in water).",
-     "At the anode, Cl⁻ oxidises before water in brine because of the overpotential of O₂.",
-     "Active electrodes (Cu in CuSO₄): anode itself dissolves — concentration stays constant."
-    ]
-   },
-   {
-    "heading": "Conductance trends",
-    "points": [
-     "κ decreases on dilution (fewer ions per cm³), Λ_m increases (better ion mobility/dissociation).",
-     "Λ_m of weak electrolytes rises steeply at high dilution; strong electrolytes rise gently.",
-     "H⁺ and OH⁻ have anomalously high λ° (Grotthuss mechanism)."
-    ]
-   }
-  ],
-  "mistakes": [
-   "Reversing the sign of E° when the anode reaction is written as oxidation and then also subtracting.",
-   "Using n from a half-reaction instead of the balanced overall reaction in Nernst.",
-   "Forgetting to convert time to seconds in Faraday's law."
-  ],
-  "strategy": [
-   "Memorise the 0.0591 and 96500 constants and the ΔG°–E°–K triangle.",
-   "Practise Nernst problems with concentration ratios and with pH (hydrogen electrode).",
-   "Learn 6 electrolysis cases (NaCl aq/molten, H₂O, CuSO₄ Pt/Cu, AgNO₃) as a table."
-  ]
- },
- {
-  "id": "chem-chemical-kinetics",
-  "subject": "Chemistry",
-  "chapter": "Chemical Kinetics",
-  "aliases": [
-   "Kinetics"
-  ],
-  "classLevel": "Class 12",
-  "exams": [
-   "JEE Main",
-   "NEET UG",
-   "CBSE Class 12"
-  ],
-  "weightage": "JEE Main 1–2 Q · NEET 1–2 Q",
-  "summary": "Rate law from data, integrated rate equations (zero and first order) with half-life, and the Arrhenius equation for temperature dependence. Almost all numericals are first-order — log arithmetic must be quick.",
-  "map": {
-   "label": "Chemical Kinetics",
-   "children": [
-    {
-     "label": "Rate",
-     "children": [
-      {
-       "label": "rate = −(1/a)d[A]/dt = (1/c)d[C]/dt"
-      },
-      {
-       "label": "Average vs instantaneous"
-      },
-      {
-       "label": "Units of k: (mol/L)^(1−n) s⁻¹"
-      }
-     ]
-    },
-    {
-     "label": "Rate law & order",
-     "children": [
-      {
-       "label": "rate = k[A]ˣ[B]ʸ, order = x + y (experimental)"
-      },
-      {
-       "label": "Molecularity from elementary step only"
-      },
-      {
-       "label": "Rate-determining step"
-      },
-      {
-       "label": "Pseudo-first order (ester hydrolysis)"
-      }
-     ]
-    },
-    {
-     "label": "Zero order",
-     "children": [
-      {
-       "label": "[A] = [A]₀ − kt"
-      },
-      {
-       "label": "t½ = [A]₀/2k"
-      },
-      {
-       "label": "Enzyme, surface reactions"
-      }
-     ]
-    },
-    {
-     "label": "First order",
-     "children": [
-      {
-       "label": "k = (2.303/t) log([A]₀/[A])"
-      },
-      {
-       "label": "t½ = 0.693/k (independent of [A]₀)"
-      },
-      {
-       "label": "t_99.9% = 10 t½"
-      },
-      {
-       "label": "Radioactive decay"
-      }
-     ]
-    },
-    {
-     "label": "Temperature",
-     "children": [
-      {
-       "label": "k = A e^(−Ea/RT)"
-      },
-      {
-       "label": "log(k₂/k₁) = (Ea/2.303R)(1/T₁ − 1/T₂)"
-      },
-      {
-       "label": "Rate ~doubles per 10 °C"
-      },
-      {
-       "label": "Catalyst lowers Ea, same ΔH"
-      }
-     ]
-    },
-    {
-     "label": "Collision theory",
-     "children": [
-      {
-       "label": "Threshold energy, orientation factor P"
-      },
-      {
-       "label": "k = P Z e^(−Ea/RT)"
-      }
-     ]
-    }
-   ]
   },
-  "formulas": [
-   {
-    "name": "Rate expression",
-    "expr": "For aA + bB → cC: rate = −(1/a)d[A]/dt = −(1/b)d[B]/dt = (1/c)d[C]/dt",
-    "note": "Divide by coefficients"
-   },
-   {
-    "name": "Units of k",
-    "expr": "k units = (mol L⁻¹)^(1−n) s⁻¹;  zero order mol L⁻¹ s⁻¹, first s⁻¹, second L mol⁻¹ s⁻¹",
-    "note": "Identify order from units"
-   },
-   {
-    "name": "Zero order",
-    "expr": "[A]_t = [A]₀ − kt;  t½ = [A]₀/(2k)",
-    "note": "[A] vs t linear, slope −k"
-   },
-   {
-    "name": "First order",
-    "expr": "k = (2.303/t) log([A]₀/[A]_t);  [A]_t = [A]₀ e^(−kt);  t½ = 0.693/k",
-    "note": "log[A] vs t linear, slope −k/2.303"
-   },
-   {
-    "name": "First-order completion times",
-    "expr": "t_75% = 2t½;  t_87.5% = 3t½;  t_99% ≈ 6.64 t½;  t_99.9% ≈ 10 t½",
-    "note": "Each half-life halves the remainder"
-   },
-   {
-    "name": "Second order (one reactant)",
-    "expr": "1/[A] − 1/[A]₀ = kt;  t½ = 1/(k[A]₀)",
-    "note": "Half-life inversely proportional to initial concentration"
-   },
-   {
-    "name": "Half-life vs order",
-    "expr": "t½ ∝ [A]₀^(1−n)",
-    "note": "Use to find order from two half-lives"
-   },
-   {
-    "name": "Arrhenius equation",
-    "expr": "k = A e^(−Ea/RT);  log(k₂/k₁) = (Ea/2.303R)·(T₂ − T₁)/(T₁T₂)",
-    "note": "ln k vs 1/T slope = −Ea/R"
-   },
-   {
-    "name": "Catalyst effect",
-    "expr": "k_cat/k = e^{(Ea − Ea')/RT}",
-    "note": "Equilibrium constant unchanged"
-   }
-  ],
-  "notes": [
-   {
-    "heading": "Finding order from data",
-    "points": [
-     "Doubling [A] doubles rate → first order in A; quadruples → second; no change → zero.",
-     "Use two experiments where only one concentration changes; take the ratio of rate laws.",
-     "For gas-phase data in pressure terms, p_A = p₀ − x and total pressure P_t = p₀ + x for A → B + C."
+  {
+    "id": "chem-goc",
+    "subject": "Chemistry",
+    "chapter": "Organic Chemistry – Some Basic Principles and Techniques",
+    "aliases": [
+      "Organic Chemistry",
+      "GOC",
+      "General Organic Chemistry",
+      "Some Basic Principles of Organic Chemistry"
+    ],
+    "classLevel": "Class 11",
+    "exams": [
+      "JEE Main",
+      "NEET UG"
+    ],
+    "weightage": "JEE Main 2 Q · NEET 2–3 Q (foundation of all organic)",
+    "summary": "Nomenclature, isomerism, and — most importantly — electronic effects (inductive, resonance, hyperconjugation) that decide acidity, basicity and intermediate stability. Every reaction mechanism later depends on this chapter.",
+    "map": {
+      "label": "GOC",
+      "children": [
+        {
+          "label": "Nomenclature",
+          "children": [
+            {
+              "label": "Longest chain, lowest locants"
+            },
+            {
+              "label": "Priority: COOH > SO₃H > COOR > COCl > CONH₂ > CN > CHO > CO > OH > NH₂ > C=C > C≡C"
+            },
+            {
+              "label": "Alphabetical prefixes"
+            }
+          ]
+        },
+        {
+          "label": "Isomerism",
+          "children": [
+            {
+              "label": "Structural: chain, position, functional, metamerism, tautomerism"
+            },
+            {
+              "label": "Stereo: geometrical (cis/trans, E/Z), optical (R/S)"
+            },
+            {
+              "label": "Chirality, meso, enantiomers vs diastereomers"
+            },
+            {
+              "label": "Conformations: ethane, butane (anti most stable)"
+            }
+          ]
+        },
+        {
+          "label": "Electronic effects",
+          "children": [
+            {
+              "label": "−I: NO₂ > CN > F > Cl > Br > I > OH; +I: alkyl"
+            },
+            {
+              "label": "Resonance (+M: OH, OR, NH₂; −M: NO₂, CHO, CN)"
+            },
+            {
+              "label": "Hyperconjugation: more α-H, more stable"
+            },
+            {
+              "label": "Electromeric (temporary)"
+            }
+          ]
+        },
+        {
+          "label": "Intermediates",
+          "children": [
+            {
+              "label": "Carbocation 3° > 2° > 1° > CH₃⁺; allyl/benzyl stabilised"
+            },
+            {
+              "label": "Carbanion reverse order"
+            },
+            {
+              "label": "Free radical 3° > 2° > 1°"
+            },
+            {
+              "label": "Carbene, nitrene"
+            }
+          ]
+        },
+        {
+          "label": "Acidity & basicity",
+          "children": [
+            {
+              "label": "Stable conjugate base ⇒ stronger acid"
+            },
+            {
+              "label": "Picric > o-nitrophenol ... phenol > water > alcohol"
+            },
+            {
+              "label": "Aliphatic amines > NH₃ > aniline"
+            },
+            {
+              "label": "Aromaticity: Hückel 4n+2"
+            }
+          ]
+        },
+        {
+          "label": "Reaction types",
+          "children": [
+            {
+              "label": "Substitution (S_N1, S_N2), addition, elimination"
+            },
+            {
+              "label": "Nucleophile vs electrophile"
+            },
+            {
+              "label": "Homolytic vs heterolytic"
+            }
+          ]
+        },
+        {
+          "label": "Purification",
+          "children": [
+            {
+              "label": "Crystallisation, distillation, chromatography"
+            },
+            {
+              "label": "Lassaigne's test"
+            },
+            {
+              "label": "Estimation: Dumas, Kjeldahl, Carius"
+            }
+          ]
+        }
+      ]
+    },
+    "formulas": [
+      {
+        "name": "Degree of unsaturation",
+        "expr": "DU = (2C + 2 + N − H − X)/2",
+        "note": "Ring or double bond = 1, triple = 2"
+      },
+      {
+        "name": "Kjeldahl % nitrogen",
+        "expr": "% N = 1.4 × N_acid × V_acid(mL) / mass(g)",
+        "note": "Volume of acid used by NH₃"
+      },
+      {
+        "name": "Dumas % nitrogen",
+        "expr": "% N = 28 × V_N₂(STP, L)/22.4 × 100/mass",
+        "note": "N₂ volume corrected to STP"
+      },
+      {
+        "name": "Carius halogen",
+        "expr": "% X = (atomic mass of X / M_AgX) × mass AgX/mass compound × 100",
+        "note": "AgCl 143.5, AgBr 188, AgI 235"
+      },
+      {
+        "name": "Optical isomers",
+        "expr": "Max 2ⁿ for n unlike stereocentres",
+        "note": "Fewer if meso forms exist"
+      },
+      {
+        "name": "Hückel rule",
+        "expr": "Aromatic: planar, cyclic, conjugated, (4n + 2) π electrons",
+        "note": "4n π → antiaromatic (planar) ; non-planar → non-aromatic"
+      },
+      {
+        "name": "Hyperconjugation count",
+        "expr": "Number of α-hydrogens = number of hyperconjugative structures",
+        "note": "tert-butyl cation: 9"
+      }
+    ],
+    "notes": [
+      {
+        "heading": "Deciding stability",
+        "points": [
+          "Order of importance: resonance/aromaticity > inductive > hyperconjugation, but a full charge delocalised by resonance beats everything.",
+          "Carbocation stability: tropylium, triphenylmethyl, benzyl/allyl (with +M groups), then 3° > 2° > 1°.",
+          "Carbanion stability rises with electron-withdrawing groups and s-character (sp > sp² > sp³)."
+        ]
+      },
+      {
+        "heading": "Acidity/basicity comparisons",
+        "points": [
+          "Acidity of phenols: −M/−I groups at o/p increase, +M groups decrease; nitro at para acts by −M and −I.",
+          "Basicity in water: (CH₃)₂NH > CH₃NH₂ > (CH₃)₃N > NH₃ (solvation + steric); in gas phase 3° > 2° > 1°.",
+          "Aniline is a weaker base than NH₃ because the lone pair is delocalised into the ring."
+        ]
+      },
+      {
+        "heading": "Stereo essentials",
+        "points": [
+          "A carbon with four different groups is chiral; a molecule with an internal mirror plane is meso (achiral).",
+          "E/Z uses CIP priorities (higher atomic number); cis/trans uses identical groups.",
+          "Enantiomers rotate light equally in opposite directions; racemic mixture shows zero rotation."
+        ]
+      }
+    ],
+    "mistakes": [
+      "Treating −I effect of halogens as making them deactivating AND meta directing (they are o/p directing via +M).",
+      "Counting the hyperconjugation of β-hydrogens.",
+      "Assigning R/S without putting the lowest-priority group at the back."
+    ],
+    "strategy": [
+      "Build the acidity/basicity ladder of 20 compounds and justify each pair with effects.",
+      "Practise IUPAC names of 30 polyfunctional compounds — one guaranteed question.",
+      "Return to this chapter after Haloalkanes and Alcohols; the effects will click into mechanisms."
     ]
-   },
-   {
-    "heading": "First-order problem patterns",
-    "points": [
-     "Time for a given fraction: t = (2.303/k) log(1/(1 − fraction reacted)).",
-     "Two parallel first-order paths: k_total = k₁ + k₂, product ratio = k₁/k₂.",
-     "Radioactive decay: same equations; activity ∝ number of nuclei."
-    ]
-   },
-   {
-    "heading": "Energy profile",
-    "points": [
-     "Ea(forward) − Ea(backward) = ΔH of reaction.",
-     "A catalyst lowers both Ea values equally in magnitude, leaving ΔH and K unchanged.",
-     "Higher Ea means k is more sensitive to temperature."
-    ]
-   }
-  ],
-  "mistakes": [
-   "Reading order from stoichiometric coefficients instead of experimental data.",
-   "Using natural log with the 2.303 factor simultaneously.",
-   "Forgetting that t½ of a zero-order reaction depends on the initial concentration."
-  ],
-  "strategy": [
-   "Practise log values: log 2 = 0.301, log 3 = 0.477, log 5 = 0.699, log 7 = 0.845.",
-   "Memorise the three linear plots (zero, first, second order) and their slopes.",
-   "Do 15 Arrhenius two-temperature problems — an annual PYQ."
-  ]
- },
- {
-  "id": "chem-goc",
-  "subject": "Chemistry",
-  "chapter": "Organic Chemistry – Some Basic Principles and Techniques",
-  "aliases": [
-   "Organic Chemistry",
-   "GOC",
-   "General Organic Chemistry",
-   "Some Basic Principles of Organic Chemistry"
-  ],
-  "classLevel": "Class 11",
-  "exams": [
-   "JEE Main",
-   "NEET UG"
-  ],
-  "weightage": "JEE Main 2 Q · NEET 2–3 Q (foundation of all organic)",
-  "summary": "Nomenclature, isomerism, and — most importantly — electronic effects (inductive, resonance, hyperconjugation) that decide acidity, basicity and intermediate stability. Every reaction mechanism later depends on this chapter.",
-  "map": {
-   "label": "GOC",
-   "children": [
-    {
-     "label": "Nomenclature",
-     "children": [
-      {
-       "label": "Longest chain, lowest locants"
-      },
-      {
-       "label": "Priority: COOH > SO₃H > COOR > COCl > CONH₂ > CN > CHO > CO > OH > NH₂ > C=C > C≡C"
-      },
-      {
-       "label": "Alphabetical prefixes"
-      }
-     ]
-    },
-    {
-     "label": "Isomerism",
-     "children": [
-      {
-       "label": "Structural: chain, position, functional, metamerism, tautomerism"
-      },
-      {
-       "label": "Stereo: geometrical (cis/trans, E/Z), optical (R/S)"
-      },
-      {
-       "label": "Chirality, meso, enantiomers vs diastereomers"
-      },
-      {
-       "label": "Conformations: ethane, butane (anti most stable)"
-      }
-     ]
-    },
-    {
-     "label": "Electronic effects",
-     "children": [
-      {
-       "label": "−I: NO₂ > CN > F > Cl > Br > I > OH; +I: alkyl"
-      },
-      {
-       "label": "Resonance (+M: OH, OR, NH₂; −M: NO₂, CHO, CN)"
-      },
-      {
-       "label": "Hyperconjugation: more α-H, more stable"
-      },
-      {
-       "label": "Electromeric (temporary)"
-      }
-     ]
-    },
-    {
-     "label": "Intermediates",
-     "children": [
-      {
-       "label": "Carbocation 3° > 2° > 1° > CH₃⁺; allyl/benzyl stabilised"
-      },
-      {
-       "label": "Carbanion reverse order"
-      },
-      {
-       "label": "Free radical 3° > 2° > 1°"
-      },
-      {
-       "label": "Carbene, nitrene"
-      }
-     ]
-    },
-    {
-     "label": "Acidity & basicity",
-     "children": [
-      {
-       "label": "Stable conjugate base ⇒ stronger acid"
-      },
-      {
-       "label": "Picric > o-nitrophenol ... phenol > water > alcohol"
-      },
-      {
-       "label": "Aliphatic amines > NH₃ > aniline"
-      },
-      {
-       "label": "Aromaticity: Hückel 4n+2"
-      }
-     ]
-    },
-    {
-     "label": "Reaction types",
-     "children": [
-      {
-       "label": "Substitution (S_N1, S_N2), addition, elimination"
-      },
-      {
-       "label": "Nucleophile vs electrophile"
-      },
-      {
-       "label": "Homolytic vs heterolytic"
-      }
-     ]
-    },
-    {
-     "label": "Purification",
-     "children": [
-      {
-       "label": "Crystallisation, distillation, chromatography"
-      },
-      {
-       "label": "Lassaigne's test"
-      },
-      {
-       "label": "Estimation: Dumas, Kjeldahl, Carius"
-      }
-     ]
-    }
-   ]
   },
-  "formulas": [
-   {
-    "name": "Degree of unsaturation",
-    "expr": "DU = (2C + 2 + N − H − X)/2",
-    "note": "Ring or double bond = 1, triple = 2"
-   },
-   {
-    "name": "Kjeldahl % nitrogen",
-    "expr": "% N = 1.4 × N_acid × V_acid(mL) / mass(g)",
-    "note": "Volume of acid used by NH₃"
-   },
-   {
-    "name": "Dumas % nitrogen",
-    "expr": "% N = 28 × V_N₂(STP, L)/22.4 × 100/mass",
-    "note": "N₂ volume corrected to STP"
-   },
-   {
-    "name": "Carius halogen",
-    "expr": "% X = (atomic mass of X / M_AgX) × mass AgX/mass compound × 100",
-    "note": "AgCl 143.5, AgBr 188, AgI 235"
-   },
-   {
-    "name": "Optical isomers",
-    "expr": "Max 2ⁿ for n unlike stereocentres",
-    "note": "Fewer if meso forms exist"
-   },
-   {
-    "name": "Hückel rule",
-    "expr": "Aromatic: planar, cyclic, conjugated, (4n + 2) π electrons",
-    "note": "4n π → antiaromatic (planar) ; non-planar → non-aromatic"
-   },
-   {
-    "name": "Hyperconjugation count",
-    "expr": "Number of α-hydrogens = number of hyperconjugative structures",
-    "note": "tert-butyl cation: 9"
-   }
-  ],
-  "notes": [
-   {
-    "heading": "Deciding stability",
-    "points": [
-     "Order of importance: resonance/aromaticity > inductive > hyperconjugation, but a full charge delocalised by resonance beats everything.",
-     "Carbocation stability: tropylium, triphenylmethyl, benzyl/allyl (with +M groups), then 3° > 2° > 1°.",
-     "Carbanion stability rises with electron-withdrawing groups and s-character (sp > sp² > sp³)."
+  {
+    "id": "chem-coordination",
+    "subject": "Chemistry",
+    "chapter": "Coordination Compounds",
+    "aliases": [],
+    "classLevel": "Class 12",
+    "exams": [
+      "JEE Main",
+      "NEET UG",
+      "CBSE Class 12"
+    ],
+    "weightage": "JEE Main 2 Q · NEET 2 Q (top-3 inorganic)",
+    "summary": "Werner's theory and nomenclature, isomerism, VBT hybridisation, and crystal field theory (splitting, CFSE, colour, magnetism) with the spectrochemical series. CFT questions are the scoring core.",
+    "map": {
+      "label": "Coordination Compounds",
+      "children": [
+        {
+          "label": "Basics",
+          "children": [
+            {
+              "label": "Central metal, ligands, coordination number"
+            },
+            {
+              "label": "Primary (ionisable) vs secondary valency (Werner)"
+            },
+            {
+              "label": "Denticity, chelate effect, ambidentate (NO₂⁻, SCN⁻)"
+            }
+          ]
+        },
+        {
+          "label": "Nomenclature",
+          "children": [
+            {
+              "label": "Ligands alphabetical, then metal"
+            },
+            {
+              "label": "Anionic complex: metal + -ate (ferrate, cuprate)"
+            },
+            {
+              "label": "Oxidation state in Roman numerals"
+            }
+          ]
+        },
+        {
+          "label": "Isomerism",
+          "children": [
+            {
+              "label": "Structural: ionisation, hydrate, linkage, coordination"
+            },
+            {
+              "label": "Geometrical: MA₂B₂ square planar (cis/trans), MA₄B₂, MA₃B₃ (fac/mer)"
+            },
+            {
+              "label": "Optical: [M(en)₃], cis-[M(en)₂X₂]"
+            }
+          ]
+        },
+        {
+          "label": "VBT",
+          "children": [
+            {
+              "label": "d²sp³ inner orbital (low spin)"
+            },
+            {
+              "label": "sp³d² outer orbital (high spin)"
+            },
+            {
+              "label": "dsp² square planar, sp³ tetrahedral"
+            }
+          ]
+        },
+        {
+          "label": "Crystal field theory",
+          "children": [
+            {
+              "label": "Octahedral: t₂g (−0.4Δ₀), e_g (+0.6Δ₀)"
+            },
+            {
+              "label": "Tetrahedral: e below t₂, Δt = 4/9 Δ₀"
+            },
+            {
+              "label": "Spectrochemical series: I⁻ < Br⁻ < SCN⁻ < Cl⁻ < F⁻ < OH⁻ < H₂O < NH₃ < en < NO₂⁻ < CN⁻ < CO"
+            },
+            {
+              "label": "High spin if Δ₀ < P, low spin if Δ₀ > P"
+            },
+            {
+              "label": "Colour: d–d transition, complementary colour"
+            }
+          ]
+        },
+        {
+          "label": "Applications",
+          "children": [
+            {
+              "label": "EDTA for hardness/lead poisoning"
+            },
+            {
+              "label": "cis-platin anticancer"
+            },
+            {
+              "label": "Haemoglobin (Fe), chlorophyll (Mg), B₁₂ (Co)"
+            },
+            {
+              "label": "Wilkinson's catalyst, Ziegler–Natta"
+            }
+          ]
+        }
+      ]
+    },
+    "formulas": [
+      {
+        "name": "Oxidation state",
+        "expr": "Charge on complex = OS(metal) + Σ(ligand charges)",
+        "note": "Neutral: H₂O, NH₃, CO, en; −1: Cl⁻, CN⁻, OH⁻, NO₂⁻; −2: C₂O₄²⁻"
+      },
+      {
+        "name": "CFSE (octahedral)",
+        "expr": "CFSE = (−0.4 n_t2g + 0.6 n_eg) Δ₀ + (extra pairs) P",
+        "note": "d⁶ low spin: −2.4Δ₀ + 2P"
+      },
+      {
+        "name": "Tetrahedral splitting",
+        "expr": "Δ_t = (4/9) Δ₀;  almost always high spin",
+        "note": "No pairing in tetrahedral complexes"
+      },
+      {
+        "name": "Spin-only magnetic moment",
+        "expr": "μ = √(n(n + 2)) BM",
+        "note": "n from d-electron count and spin state"
+      },
+      {
+        "name": "EAN rule",
+        "expr": "EAN = Z − OS + 2 × (number of ligand electron pairs)",
+        "note": "Stable = next noble gas number (Ni(CO)₄: 36)"
+      },
+      {
+        "name": "Geometrical isomer counts",
+        "expr": "[MA₂B₂] sq. planar 2;  [MA₄B₂] 2;  [MA₃B₃] 2 (fac, mer);  [MABCD] sq. planar 3;  [M(AA)₂B₂] 2 (cis optically active)",
+        "note": "Tetrahedral MA₂B₂: none"
+      },
+      {
+        "name": "Colour from Δ₀",
+        "expr": "E = hc/λ = Δ₀;  larger Δ₀ → absorbs shorter λ",
+        "note": "Observed colour is complementary to absorbed"
+      }
+    ],
+    "notes": [
+      {
+        "heading": "Predicting spin state and geometry",
+        "points": [
+          "Strong-field ligands (CN⁻, CO, NO₂⁻, en, NH₃ with Co³⁺) pair electrons → low spin, inner orbital d²sp³.",
+          "Weak-field (halides, H₂O with most 3d²⁺) → high spin, sp³d².",
+          "Ni²⁺ (d⁸) with strong field → dsp² square planar, diamagnetic ([Ni(CN)₄]²⁻); with Cl⁻ → sp³ tetrahedral, paramagnetic ([NiCl₄]²⁻)."
+        ]
+      },
+      {
+        "heading": "Isomerism decisions",
+        "points": [
+          "Ionisation isomers give different precipitates with AgNO₃/BaCl₂ ([Co(NH₃)₅Br]SO₄ vs [Co(NH₃)₅SO₄]Br).",
+          "Linkage isomers arise from ambidentate ligands: nitro (N-bonded) vs nitrito (O-bonded).",
+          "Optical activity needs absence of a plane of symmetry: trans isomers are never optically active."
+        ]
+      },
+      {
+        "heading": "Colour & magnetism",
+        "points": [
+          "d⁰ (Sc³⁺, Ti⁴⁺) and d¹⁰ (Zn²⁺, Cu⁺) complexes are colourless — no d–d transition.",
+          "[Fe(H₂O)₆]³⁺ pale violet (spin-forbidden), [Fe(CN)₆]³⁻ has one unpaired e⁻ (μ ≈ 1.73 BM).",
+          "Δ₀ increases down a group (3d < 4d < 5d) and with metal oxidation state."
+        ]
+      }
+    ],
+    "mistakes": [
+      "Ordering ligands by charge instead of alphabetically — names go ammine, aqua, chlorido, ethane-1,2-diamine regardless of charge.",
+      "Applying the pairing decision to tetrahedral complexes.",
+      "Forgetting that [Co(NH₃)₆]³⁺ is low spin (Co³⁺ + NH₃) while [CoF₆]³⁻ is high spin."
+    ],
+    "strategy": [
+      "Make a 12-complex table: OS, d-count, ligand strength, hybridisation, unpaired electrons, colour.",
+      "Practise 20 IUPAC names both ways (name → formula, formula → name).",
+      "CFT + magnetic moment appears every year — solve every PYQ from 2015 onward."
     ]
-   },
-   {
-    "heading": "Acidity/basicity comparisons",
-    "points": [
-     "Acidity of phenols: −M/−I groups at o/p increase, +M groups decrease; nitro at para acts by −M and −I.",
-     "Basicity in water: (CH₃)₂NH > CH₃NH₂ > (CH₃)₃N > NH₃ (solvation + steric); in gas phase 3° > 2° > 1°.",
-     "Aniline is a weaker base than NH₃ because the lone pair is delocalised into the ring."
-    ]
-   },
-   {
-    "heading": "Stereo essentials",
-    "points": [
-     "A carbon with four different groups is chiral; a molecule with an internal mirror plane is meso (achiral).",
-     "E/Z uses CIP priorities (higher atomic number); cis/trans uses identical groups.",
-     "Enantiomers rotate light equally in opposite directions; racemic mixture shows zero rotation."
-    ]
-   }
-  ],
-  "mistakes": [
-   "Treating −I effect of halogens as making them deactivating AND meta directing (they are o/p directing via +M).",
-   "Counting the hyperconjugation of β-hydrogens.",
-   "Assigning R/S without putting the lowest-priority group at the back."
-  ],
-  "strategy": [
-   "Build the acidity/basicity ladder of 20 compounds and justify each pair with effects.",
-   "Practise IUPAC names of 30 polyfunctional compounds — one guaranteed question.",
-   "Return to this chapter after Haloalkanes and Alcohols; the effects will click into mechanisms."
-  ]
- },
- {
-  "id": "chem-coordination",
-  "subject": "Chemistry",
-  "chapter": "Coordination Compounds",
-  "aliases": [],
-  "classLevel": "Class 12",
-  "exams": [
-   "JEE Main",
-   "NEET UG",
-   "CBSE Class 12"
-  ],
-  "weightage": "JEE Main 2 Q · NEET 2 Q (top-3 inorganic)",
-  "summary": "Werner's theory and nomenclature, isomerism, VBT hybridisation, and crystal field theory (splitting, CFSE, colour, magnetism) with the spectrochemical series. CFT questions are the scoring core.",
-  "map": {
-   "label": "Coordination Compounds",
-   "children": [
-    {
-     "label": "Basics",
-     "children": [
-      {
-       "label": "Central metal, ligands, coordination number"
-      },
-      {
-       "label": "Primary (ionisable) vs secondary valency (Werner)"
-      },
-      {
-       "label": "Denticity, chelate effect, ambidentate (NO₂⁻, SCN⁻)"
-      }
-     ]
-    },
-    {
-     "label": "Nomenclature",
-     "children": [
-      {
-       "label": "Ligands alphabetical, then metal"
-      },
-      {
-       "label": "Anionic complex: metal + -ate (ferrate, cuprate)"
-      },
-      {
-       "label": "Oxidation state in Roman numerals"
-      }
-     ]
-    },
-    {
-     "label": "Isomerism",
-     "children": [
-      {
-       "label": "Structural: ionisation, hydrate, linkage, coordination"
-      },
-      {
-       "label": "Geometrical: MA₂B₂ square planar (cis/trans), MA₄B₂, MA₃B₃ (fac/mer)"
-      },
-      {
-       "label": "Optical: [M(en)₃], cis-[M(en)₂X₂]"
-      }
-     ]
-    },
-    {
-     "label": "VBT",
-     "children": [
-      {
-       "label": "d²sp³ inner orbital (low spin)"
-      },
-      {
-       "label": "sp³d² outer orbital (high spin)"
-      },
-      {
-       "label": "dsp² square planar, sp³ tetrahedral"
-      }
-     ]
-    },
-    {
-     "label": "Crystal field theory",
-     "children": [
-      {
-       "label": "Octahedral: t₂g (−0.4Δ₀), e_g (+0.6Δ₀)"
-      },
-      {
-       "label": "Tetrahedral: e below t₂, Δt = 4/9 Δ₀"
-      },
-      {
-       "label": "Spectrochemical series: I⁻ < Br⁻ < SCN⁻ < Cl⁻ < F⁻ < OH⁻ < H₂O < NH₃ < en < NO₂⁻ < CN⁻ < CO"
-      },
-      {
-       "label": "High spin if Δ₀ < P, low spin if Δ₀ > P"
-      },
-      {
-       "label": "Colour: d–d transition, complementary colour"
-      }
-     ]
-    },
-    {
-     "label": "Applications",
-     "children": [
-      {
-       "label": "EDTA for hardness/lead poisoning"
-      },
-      {
-       "label": "cis-platin anticancer"
-      },
-      {
-       "label": "Haemoglobin (Fe), chlorophyll (Mg), B₁₂ (Co)"
-      },
-      {
-       "label": "Wilkinson's catalyst, Ziegler–Natta"
-      }
-     ]
-    }
-   ]
   },
-  "formulas": [
-   {
-    "name": "Oxidation state",
-    "expr": "Charge on complex = OS(metal) + Σ(ligand charges)",
-    "note": "Neutral: H₂O, NH₃, CO, en; −1: Cl⁻, CN⁻, OH⁻, NO₂⁻; −2: C₂O₄²⁻"
-   },
-   {
-    "name": "CFSE (octahedral)",
-    "expr": "CFSE = (−0.4 n_t2g + 0.6 n_eg) Δ₀ + (extra pairs) P",
-    "note": "d⁶ low spin: −2.4Δ₀ + 2P"
-   },
-   {
-    "name": "Tetrahedral splitting",
-    "expr": "Δ_t = (4/9) Δ₀;  almost always high spin",
-    "note": "No pairing in tetrahedral complexes"
-   },
-   {
-    "name": "Spin-only magnetic moment",
-    "expr": "μ = √(n(n + 2)) BM",
-    "note": "n from d-electron count and spin state"
-   },
-   {
-    "name": "EAN rule",
-    "expr": "EAN = Z − OS + 2 × (number of ligand electron pairs)",
-    "note": "Stable = next noble gas number (Ni(CO)₄: 36)"
-   },
-   {
-    "name": "Geometrical isomer counts",
-    "expr": "[MA₂B₂] sq. planar 2;  [MA₄B₂] 2;  [MA₃B₃] 2 (fac, mer);  [MABCD] sq. planar 3;  [M(AA)₂B₂] 2 (cis optically active)",
-    "note": "Tetrahedral MA₂B₂: none"
-   },
-   {
-    "name": "Colour from Δ₀",
-    "expr": "E = hc/λ = Δ₀;  larger Δ₀ → absorbs shorter λ",
-    "note": "Observed colour is complementary to absorbed"
-   }
-  ],
-  "notes": [
-   {
-    "heading": "Predicting spin state and geometry",
-    "points": [
-     "Strong-field ligands (CN⁻, CO, NO₂⁻, en, NH₃ with Co³⁺) pair electrons → low spin, inner orbital d²sp³.",
-     "Weak-field (halides, H₂O with most 3d²⁺) → high spin, sp³d².",
-     "Ni²⁺ (d⁸) with strong field → dsp² square planar, diamagnetic ([Ni(CN)₄]²⁻); with Cl⁻ → sp³ tetrahedral, paramagnetic ([NiCl₄]²⁻)."
+  {
+    "id": "chem-solutions",
+    "chapter": "Solutions",
+    "aliases": [
+      "Solutions and Colligative Properties"
+    ],
+    "weightage": "JEE Main 1-2 Q · NEET 2 Q · Boards 5-7 marks",
+    "summary": "Do ya zyada components ka homogeneous mixture: concentration ke saare units, vapour pressure (Raoult + Dalton), ideal vs non-ideal behaviour, aur colligative properties jo sirf particle count dekhte hain. Molecular mass nikalne ka practical tool.",
+    "map": {
+      "label": "Solutions — Chapter Map",
+      "children": [
+        {
+          "label": "Solution ke types aur concentration",
+          "note": "Kaun kisme ghul raha hai — 9 types, aur concentration likhne ke 6 tareeke.",
+          "children": [
+            {
+              "label": "Solution = do ya zyada components ka homogeneous mixture; solute ka particle size < 1 nm (true solution)"
+            },
+            {
+              "label": "9 types: solid/liquid/gas me se har ek solvent — example: amalgam (Hg me metal), soda water (CO₂ + water), air (gas in gas)"
+            },
+            {
+              "label": "Mass % = (mass of solute / mass of solution) × 100 — solution ka mass, solvent ka nahi"
+            },
+            {
+              "label": "Molarity M = moles of solute / litre of solution — temperature ke saath badalti hai kyunki volume expand hota hai"
+            },
+            {
+              "label": "Molality m = moles of solute / kg of solvent — temperature se independent, isliye colligative numericals me yahi use karo"
+            },
+            {
+              "label": "Mole fraction x_A = n_A/(n_A+n_B) aur x_A + x_B = 1 — hamesha unitless"
+            },
+            {
+              "label": "ppm = parts per million, sirf bahut dilute solutions ke liye (pollutants, hard water)"
+            }
+          ]
+        },
+        {
+          "label": "Solubility ke rules",
+          "note": "Kaun kisme kitna ghulega — polarity aur temperature ka khel.",
+          "children": [
+            {
+              "label": "Like dissolves like: polar solute polar solvent me (NaCl paani me), non-polar non-polar me (I₂ in CCl₄)"
+            },
+            {
+              "label": "Solid ki solubility: endothermic dissolution me temperature badhane se badhti hai, exothermic me ghatti hai"
+            },
+            {
+              "label": "Gas ki solubility: Henry ka niyam p = K_H·x — pressure badhaao to zyada ghulega (soda bottle analogy)"
+            },
+            {
+              "label": "Gas solubility temperature badhne pe ghatti hai — isliye garam paani me dissolved O₂ kam hota hai aur machhli tadapti hai"
+            },
+            {
+              "label": "Thermal pollution ka biological effect: garm paani me O₂ kam → aquatic life par asar"
+            },
+            {
+              "label": "Deep sea divers me N₂ blood me ghul ke bends banata hai — isliye breathing mixture me He use karte hain, aur ascent slow hota hai"
+            }
+          ]
+        },
+        {
+          "label": "Raoult ka niyam (ideal solution)",
+          "note": "Vapour pressure ka sabse basic tool: partial pressure = mole fraction × pure vapour pressure.",
+          "children": [
+            {
+              "label": "Raoult: p_A = p°_A · x_A, aur total p = p_A + p_B (Dalton)"
+            },
+            {
+              "label": "p° = pure component ka vapour pressure; x = mole fraction solution me"
+            },
+            {
+              "label": "Ideal solution: ΔH_mix = 0, ΔV_mix = 0, Raoult har concentration pe follow ho (benzene + toluene)"
+            },
+            {
+              "label": "Ideal solution me A-B interactions = A-A aur B-B jitne strong hote hain"
+            },
+            {
+              "label": "Vapour phase me zyada volatile component zyada hota hai: y_A/x_A = p°_A/p_total"
+            },
+            {
+              "label": "Vapour pressure ka graph: p_total vs x_B ek straight line (ideal case), p_A aur p_B intercept p° pe"
+            }
+          ]
+        },
+        {
+          "label": "Non-ideal solutions aur azeotropes",
+          "note": "Jab Raoult toot jaata hai — positive aur negative deviation.",
+          "children": [
+            {
+              "label": "Positive deviation: A-B force kamzor, vapour pressure badhta hai, ΔH_mix > 0 (ethanol + acetone, CS₂ + acetone)"
+            },
+            {
+              "label": "Negative deviation: A-B force zyada strong (H-bond/C–Cl dipole), vapour pressure ghatta hai, ΔH_mix < 0 (chloroform + acetone)"
+            },
+            {
+              "label": "Minimum boiling azeotrope: positive deviation wale systems me, boiling point dono pure se kam (ethanol-water 95%)"
+            },
+            {
+              "label": "Maximum boiling azeotrope: negative deviation me boiling point dono pure se zyada (HNO₃-water)"
+            },
+            {
+              "label": "Azeotrope = constant boiling mixture; distill karke alag nahi kar sakte, isliye 100% ethanol fractional distillation se nahi milta"
+            },
+            {
+              "label": "Exam me pehchaan: bolo \"kaunse intermolecular force toote\" — toota to positive, naya bana to negative"
+            }
+          ]
+        },
+        {
+          "label": "Colligative properties — 4 tools",
+          "note": "Sirf solute particles ki sankhya pe depend — identity pe nahi.",
+          "children": [
+            {
+              "label": "Vapour pressure lowering: (p° − p)/p° = x_solute — yeh baaki teeno ka base hai"
+            },
+            {
+              "label": "Boiling point elevation: ΔT_b = i·K_b·m, K_b = ebullioscopic constant (°C kg/mol)"
+            },
+            {
+              "label": "Freezing point depression: ΔT_f = i·K_f·m — isi se antifreeze aur de-icing salt ka logic"
+            },
+            {
+              "label": "Osmotic pressure: π = i·C·R·T (C = molarity) — sabse bada magnitude deta hai, isliye polymers ke M nikalne me best"
+            },
+            {
+              "label": "K_b = R·T_b²·M₁/(1000·ΔH_vap) aur K_f = R·T_f²·M₁/(1000·ΔH_fus) — sirf solvent ki property"
+            },
+            {
+              "label": "Osmosis = solvent ka movement dilute se concentrated side, semi-permeable membrane se"
+            },
+            {
+              "label": "Reverse osmosis me external pressure > π lagate hain → desalination (purification ka real application)"
+            }
+          ]
+        },
+        {
+          "label": "Van't Hoff factor aur abnormal molar mass",
+          "note": "Jab solute dissociate ya associate kare — observed vs calculated mole ka ratio.",
+          "children": [
+            {
+              "label": "i = observed colligative property / calculated value = total particles after / before"
+            },
+            {
+              "label": "Association (benzoic acid in benzene) me i < 1, dissociation (NaCl, CaCl₂) me i > 1"
+            },
+            {
+              "label": "NaCl → i ≈ 2, CaCl₂ → i ≈ 3, K₂SO₄ → i ≈ 3 (ideal dilute me; asli value electrostatic attraction se kam hoti hai)"
+            },
+            {
+              "label": "Observed molar mass = normal molar mass / i — dissociation me kam, association me zyada aata hai"
+            },
+            {
+              "label": "Associated molecules ka n nikalna: i = 1 − (1 − 1/n)·α, jahan α association ka fraction"
+            },
+            {
+              "label": "i ka use: ΔT_f = i·K_f·m, π = i·C·R·T — i bhoolna sabse common numerical mistake"
+            },
+            {
+              "label": "Degree of dissociation α = (i − 1)/(n − 1) — strong electrolyte ka behaviour trace karta hai"
+            }
+          ]
+        },
+        {
+          "label": "Numericals ka pattern",
+          "note": "Kaunsa formula kab — yeh selection hi 80% marks deta hai.",
+          "children": [
+            {
+              "label": "Mass given ho aur colligative property poochhi jaaye → molality banao (kg solvent!)"
+            },
+            {
+              "label": "Volume/molarity diya ho aur π poochha ho → π = iCRT direct"
+            },
+            {
+              "label": "Density di ho to mass % → molarity conversion: M = (10 × d × mass% )/M_solute"
+            },
+            {
+              "label": "Mixing do solutions: final molarity M₁V₁ + M₂V₂ = M_f(V₁ + V₂) (same solute ho)"
+            },
+            {
+              "label": "Molality aur molarity ka jod: m = 1000·M/(1000·d − M·M_solute) type conversion sochna padta hai"
+            },
+            {
+              "label": "Vapour pressure of mixture: p = p°_A + (p°_B − p°_A)·x_B — straight-line interpolation"
+            },
+            {
+              "label": "Answer ka unit always check karo: K_b/K_f ke saath molality, π ke saath atm (R = 0.0821 L atm/mol K)"
+            }
+          ]
+        },
+        {
+          "label": "Real life aur lab connections",
+          "note": "Chapter ke concepts roz ke example se yaad rakho.",
+          "children": [
+            {
+              "label": "IV drip me 0.9% NaCl (normal saline) — blood ke saath isotonic, warna RBC shrink/swell karega"
+            },
+            {
+              "label": "Hypertonic solution me cell shrivels (crenation), hypotonic me phool jaati hai (haemolysis)"
+            },
+            {
+              "label": "Antifreeze = ethylene glycol: freezing point giraata hai, boiling point badhaata hai, dono kaam"
+            },
+            {
+              "label": "Pathri wali mitti me salt dalna — ice pe salt dalne se 0°C pe melt ho jaata hai"
+            },
+            {
+              "label": "Distillation se azeotrope nahi toota: ethanol-water 95% ke aage special methods (molecular sieve/benzene) chahiye"
+            },
+            {
+              "label": "Naphthalene balls ka smell = sublimation + vapour pressure ka practical feel"
+            }
+          ]
+        },
+        {
+          "label": "Confusions aur exam traps",
+          "note": "Yahan bachche aksar phaste hain — pehle hi clear kar lo.",
+          "children": [
+            {
+              "label": "Molarity vs molality: temperature change se sirf molarity badalti hai (volume expand hota hai) — question me wording dhyan se padho"
+            },
+            {
+              "label": "Raoult ka niyam ideal ke liye hai; real me positive/negative deviation ka karan forces hain, \"Raoult fail ho gaya\" nahi"
+            },
+            {
+              "label": "Colligative property molarity ka nahi, mole count ka function hai — i lagaana mat bhoolo"
+            },
+            {
+              "label": "i > 1 always? Nahi — association me i < 1 (benzoic acid benzene me dimer, i ≈ 0.5 for full dimerisation)"
+            },
+            {
+              "label": "Osmotic pressure sabse sensitive hai (chhoti concentration pe bhi bada value) — isliye molar mass determination me prefer"
+            },
+            {
+              "label": "Azeotrope ka composition fix hai, par woh \"compound\" nahi hai — physical mixture hai"
+            },
+            {
+              "label": "π = CRT me R consistent rakho: 0.0821 L atm/mol/K use karo agar π atm me chahiye"
+            }
+          ]
+        },
+        {
+          "label": "Formulas ek nazar me",
+          "note": "Boards aur JEE dono me yahi nine formulas repeat hote hain.",
+          "children": [
+            {
+              "label": "M = n/V(L), m = n/kg solvent, x_A = n_A/(n_A+n_B)"
+            },
+            {
+              "label": "Henry: p = K_H·x"
+            },
+            {
+              "label": "Raoult: p_A = p°_A·x_A, p_total = Σp_A"
+            },
+            {
+              "label": "ΔT_b = i·K_b·m, ΔT_f = i·K_f·m, π = iCRT"
+            },
+            {
+              "label": "i = normal molar mass / observed molar mass = particles after/before"
+            },
+            {
+              "label": "α = (i − 1)/(n − 1) for dissociation; i = 1 − (1 − 1/n)α for association"
+            },
+            {
+              "label": "πV = i·n·R·T → M = i·w·R·T/(π·V) mass-based form"
+            },
+            {
+              "label": "Molality ↔ molarity: m = 1000·M/(1000·d − M·M_solute)"
+            }
+          ]
+        }
+      ]
+    },
+    "formulas": [
+      {
+        "name": "Molality",
+        "expr": "m = moles of solute / mass of solvent (kg)",
+        "note": "Temperature se independent — colligative numericals me isko prefer karo"
+      },
+      {
+        "name": "Molarity",
+        "expr": "M = moles of solute / volume of solution (L)",
+        "note": "Volume temperature pe depend karta hai, isliye M thoda shift hota hai"
+      },
+      {
+        "name": "Mole fraction",
+        "expr": "x_A = n_A/(n_A + n_B), x_A + x_B = 1",
+        "note": "Unitless; vapour pressure calculations ka backbone"
+      },
+      {
+        "name": "Henry's law",
+        "expr": "p = K_H · x",
+        "note": "Dilute gases ke liye; K_H temperature ke saath badhta hai, isliye solubility ghatti hai"
+      },
+      {
+        "name": "Raoult's law",
+        "expr": "p_A = p°_A · x_A",
+        "note": "Ideal solution ke liye; non-ideal me yeh \"kaam nahi karta\" — deviation bolte hain"
+      },
+      {
+        "name": "Boiling point elevation",
+        "expr": "ΔT_b = i · K_b · m",
+        "note": "K_b sirf solvent ka constant hai (°C kg mol⁻¹)"
+      },
+      {
+        "name": "Freezing point depression",
+        "expr": "ΔT_f = i · K_f · m",
+        "note": "Antifreeze aur salt-on-ice ka physics"
+      },
+      {
+        "name": "Osmotic pressure",
+        "expr": "π = i · C · R · T",
+        "note": "C molarity me; sabse bada effect isliye polymers ke M ke liye best"
+      },
+      {
+        "name": "Van't Hoff factor",
+        "expr": "i = (observed colligative effect) / (calculated)",
+        "note": "NaCl me ≈ 2, association me < 1"
+      },
+      {
+        "name": "Degree of dissociation",
+        "expr": "α = (i − 1)/(n − 1)",
+        "note": "n = ek formula unit se bane ions ki sankhya"
+      },
+      {
+        "name": "Molar mass from osmotic pressure",
+        "expr": "M = i · w · R · T / (π · V)",
+        "note": "w = solute ka mass gram me, V litre me"
+      },
+      {
+        "name": "Relative lowering of vapour pressure",
+        "expr": "(p° − p)/p° = x_solute",
+        "note": "Non-volatile solute ke liye; colligative properties ki jadd"
+      }
+    ],
+    "notes": [
+      {
+        "heading": "Raoult se colligative tak — ek hi thread",
+        "points": [
+          "Non-volatile solute dalne se solvent ka vapour pressure girta hai; wahi drop aage boiling point elevation, freezing point depression aur osmosis me convert hota hai.",
+          "Isliye teeno properties \"colligative\" hain — value sirf particle count pe depend karti hai, particle ki identity pe nahi.",
+          "Osmotic pressure sabse bada number deta hai, isliye dilute solutions me bhi molar mass accurately milta hai."
+        ]
+      },
+      {
+        "heading": "Ideal vs real — pehchaan ka trick",
+        "points": [
+          "Pehle socho: solution banne par kaunse intermolecular force toot rahe hain aur kaunse naye ban rahe hain.",
+          "A-A aur B-B interactions ke barabar naya A-B bane → ideal (ΔH ≈ 0, ΔV ≈ 0).",
+          "A-B kamzor → positive deviation, vapour pressure zyada (minimum boiling azeotrope). A-B strong → negative deviation (maximum boiling azeotrope)."
+        ]
+      },
+      {
+        "heading": "Graphs jo question me aate hain",
+        "points": [
+          "p_total vs x_B: ideal me straight line; positive deviation me upar bulge, negative me neeche dip.",
+          "Boiling point vs composition: azeotrope pe curve minimum (min-boiling) ya maximum (max-boiling) pe touch karta hai.",
+          "π vs concentration: straight line through origin — slope = iRT, isse i nikal sakte ho."
+        ]
+      },
+      {
+        "heading": "Real life me kahaan dikhta hai",
+        "points": [
+          "0.9% saline IV blood ke saath isotonic hai; isse zyada namak wala drip RBC ko shrink kar deta hai.",
+          "Ethylene glycol antifreeze engine ko winter me freeze hone se aur summer me boil hone se bachata hai.",
+          "Pathron pe namak dalna freezing point ko 0°C se neeche le jaata hai — practical colligative application.",
+          "Reverse osmosis samundar ke paani ko peene layak banata hai (pressure > π lagana padta hai)."
+        ]
+      }
+    ],
+    "mistakes": [
+      "Molarity ko molality samajh lena — mass of solution diya ho to molality me solvent ka mass use karo (solution se solute mass ghatao).",
+      "Van't Hoff factor i chhod dena jab solute dissociate ya associate kare — NaCl ka ΔT_f do guna ho jaata hai.",
+      "Azeotrope ko compound samajh lena — yeh sirf ek constant boiling physical mixture hai.",
+      "π = CRT me R ki value aur pressure ka unit mismatch karna (0.0821 ke saath atm, na ki kPa)."
+    ],
+    "strategy": [
+      "Pehle concentration unit ka table memorise karo (M, m, x, %w/w, %v/v, ppm) — har numerical ka pehla step yahi hai.",
+      "Colligative properties ke 4 formulas ek card pe likho aur har numerical me i laga kar solve karo, chahe i = 1 ho.",
+      "Non-ideal solutions ke 5 common examples (ethanol-acetone, CHCl₃-acetone, water-HNO₃) yaad rakho — direct one-liner question banta hai.",
+      "Osmotic pressure aur molar mass wale questions ke 10 PYQ solve karo; board me yeh 5-mark ka favourite hai."
+    ],
+    "subject": "Chemistry",
+    "classLevel": "Class 12",
+    "exams": [
+      "JEE Main",
+      "NEET UG",
+      "CBSE Class 12"
     ]
-   },
-   {
-    "heading": "Isomerism decisions",
-    "points": [
-     "Ionisation isomers give different precipitates with AgNO₃/BaCl₂ ([Co(NH₃)₅Br]SO₄ vs [Co(NH₃)₅SO₄]Br).",
-     "Linkage isomers arise from ambidentate ligands: nitro (N-bonded) vs nitrito (O-bonded).",
-     "Optical activity needs absence of a plane of symmetry: trans isomers are never optically active."
+  },
+  {
+    "id": "chem-d-f-block",
+    "chapter": "The d- and f-Block Elements",
+    "aliases": [
+      "d and f Block Elements",
+      "Transition Elements",
+      "Inner Transition Elements"
+    ],
+    "weightage": "JEE Main 2 Q · NEET 2-3 Q (highest weightage inorganic)",
+    "summary": "Transition metals (3d-5d) ki electronic configuration, variable oxidation states, colour, magnetism, catalysis, aur lanthanoid-actinoid ka contraction aur comparison. Inorganic ka sabse zyada formula-and-fact heavy chapter.",
+    "map": {
+      "label": "d- and f-Block — Chapter Map",
+      "children": [
+        {
+          "label": "Position aur electronic configuration",
+          "note": "d-block = group 3-12, jahan (n−1)d fill hota hai; f-block lanthanoid-actinoid.",
+          "children": [
+            {
+              "label": "Transition element ki definition: incomplete d-orbital apne atom ya stable ion me (isliye Zn, Cd, Hg transition nahi hain)"
+            },
+            {
+              "label": "General configuration (n−1)d¹⁻¹⁰ ns¹⁻² — 3d series Sc (3d¹4s²) se Zn (3d¹⁰4s²) tak"
+            },
+            {
+              "label": "Anomalies: Cr me 3d⁵4s¹ aur Cu me 3d¹⁰4s¹ — half/full-filled stability ke karan"
+            },
+            {
+              "label": "Cr⁺ ka config 3d⁵ hota hai (3d⁵4s⁰) — isliye Cr²⁺ reducing aur Cr³⁺ stable"
+            },
+            {
+              "label": "Second aur third series (4d, 5d) me 5d ki energy 4f ke bahut paas hoti hai — isliye 5d series me 4f bhi bharni padti hai"
+            },
+            {
+              "label": "Lanthanoid config: [Xe]4f¹⁻¹⁴5d⁰⁻¹6s²; La ke baad 4f bharna shuru hota hai"
+            },
+            {
+              "label": "Zn, Cd, Hg ko transition nahi kehte kyunki inke atoms aur ions dono me d¹⁰ complete hai"
+            }
+          ]
+        },
+        {
+          "label": "Physical properties aur trends",
+          "note": "Metal jaisa behaviour, melting point, size, ionisation energy.",
+          "children": [
+            {
+              "label": "Transition metals high melting/boiling point wale hote hain kyunki metallic bonding me d-electrons bhi participate karte hain"
+            },
+            {
+              "label": "Magnetic behaviour: unpaired d-electrons ke karan paramagnetic; spin-only moment μ = √(n(n+2)) BM"
+            },
+            {
+              "label": "Atomic size 3d series me pehle ghatti hai (nuclear charge badhta hai), beech me lagbhag constant rehti hai"
+            },
+            {
+              "label": "Ionisation enthalpy: 3d me left se right badhti hai par irregularity hoti hai (d-configuration ke full/half-filled effects)"
+            },
+            {
+              "label": "Density: 3d series me density badhti hai (size ghatti hai, mass badhta hai); Cu ke paas maximum"
+            },
+            {
+              "label": "Transition metals good conductors hain heat aur electricity ke — ductile, malleable, hard (alloys banate hain)"
+            },
+            {
+              "label": "Coloured? Unpaired electron ka d-d transition — isliye Zn²⁺ (3d¹⁰) colourless hai, Cu²⁺ blue, Ti³⁺ purple"
+            }
+          ]
+        },
+        {
+          "label": "Oxidation states ka pattern",
+          "note": "Variable oxidation states = variable oxidation states ka pura chapter ka core.",
+          "children": [
+            {
+              "label": "Sc sirf +3; Mn +2 se +7 tak (max +7 = 3d⁵4s² ke saare electrons nikal jaane pe)"
+            },
+            {
+              "label": "+2 ka state sabse common hai (3d me d-electrons lose karna aasan) — Fe²⁺, Co²⁺, Ni²⁺, Cu²⁺"
+            },
+            {
+              "label": "Higher oxidation state heavier elements me zyada stable: CrO₄²⁻(Cr⁶⁺) stable, Mo⁶⁺, W⁶⁺; 3d me Mn⁷⁺ strong oxidising"
+            },
+            {
+              "label": "Cr³⁺ reducing, Mn³⁺ oxidising (d⁵ → d⁴ ke comparison se samjho)"
+            },
+            {
+              "label": "Mn³⁺ ka 3d⁴ → Mn²⁺ ka 3d⁵ stable ho jaata hai, isliye Mn³⁺ oxidising agent hai"
+            },
+            {
+              "label": "Oxidation state ka trend: left se right +2 ka stability badhta hai (Fe²⁺ < Co²⁺ ...), aur high oxidation state reduce hoti jaati hai"
+            },
+            {
+              "label": "Isliye Fe²⁺ ko oxidation ho jaati hai (rust), Ni²⁺ stable hai — isi order me questions aate hain"
+            }
+          ]
+        },
+        {
+          "label": "Colour aur magnetism ka logic",
+          "note": "d-d transition colour deta hai, unpaired electrons magnetism — dono ko jodkar answer karo.",
+          "children": [
+            {
+              "label": "Colour ka karan: ligand field me d-orbital split → d-d absorption (visible) → transmitted colour complementary"
+            },
+            {
+              "label": "d⁰ (Sc³⁺, Ti⁴⁺) aur d¹⁰ (Zn²⁺, Cu⁺) ke compounds colourless hote hain"
+            },
+            {
+              "label": "Charge transfer bhi colour deta hai: MnO₄⁻ ka gahra purple O²⁻ → Mn⁷⁺ charge transfer se hai, d-d se nahi"
+            },
+            {
+              "label": "μ = √(n(n+2)) BM spin-only formula; Fe³⁺ d⁵ me n = 5 → μ = 5.92 BM"
+            },
+            {
+              "label": "Strong field ligand me pairing badhti hai → spin kam → magnetic moment ghatta hai (spin-only formula fail ho jaata hai)"
+            },
+            {
+              "label": "Hybridisation check karke geometry aur unpaired electrons dono likho — exam me ek saath poochhte hain"
+            },
+            {
+              "label": "K₂MnO₄ (green, d¹) aur KMnO₄ (purple, d⁰) ka farq classic question hai"
+            }
+          ]
+        },
+        {
+          "label": "Catalytic aur industrial role",
+          "note": "Transition metals catalyst hain kyunki variable oxidation states aur surface adsorption dete hain.",
+          "children": [
+            {
+              "label": "V₂O₅ (vanadium pentoxide): Contact process me SO₂ → SO₃, oxidation catalyst"
+            },
+            {
+              "label": "Fe (with Mo promoter): Haber process me N₂ + H₂ → NH₃"
+            },
+            {
+              "label": "Ni: hydrogenation aur Sabatier-Senderens reaction; Pt: Ostwald process me NH₃ → NO"
+            },
+            {
+              "label": "TiCl₄ + Al(C₂H₅)₃ (Ziegler-Natta): polymerisation of ethene (high density polythene)"
+            },
+            {
+              "label": "Catalytic property ka karan: variable oxidation state, large surface area, adsorptive capacity — d-orbital bonding banate hain"
+            },
+            {
+              "label": "Iron aur cobalt ke complexes biological catalysts hain (haemoglobin, vitamin B₁₂)"
+            },
+            {
+              "label": "MnO₂ bhi catalyst hai: KClO₃ decomposition, H₂O₂ ka decomposition"
+            }
+          ]
+        },
+        {
+          "label": "Interstitial compounds aur alloys",
+          "note": "Chhote atom void me ghus jaate hain — property badal jaati hai.",
+          "children": [
+            {
+              "label": "Interstitial compounds: H, C, N jaise chhote atoms transition metal lattice ki voids me fas jaate hain (TiC, Fe₃H, Mn₄N)"
+            },
+            {
+              "label": "Interstitial compounds hard, chemically inert, high melting point wale hote hain — steel ka hardness isi tarah aata hai"
+            },
+            {
+              "label": "Kuch interstitial compounds semiconductors aur superconductors ke liye important hain"
+            },
+            {
+              "label": "Alloy = metal ko doosre metal ke saath melt karke mila dena; homogeneous solid solution ban jaati hai"
+            },
+            {
+              "label": "Ferrous alloys (Cr, Ni ke saath) → stainless steel; brass = Cu + Zn; bronze = Cu + Sn"
+            },
+            {
+              "label": "Alloying se corrosion resistance, strength aur hardness badhti hai (stainless me Cr₂O₃ ki protective layer)"
+            },
+            {
+              "label": "Gold + Cu = jewellery ke liye; gold bhoolna nahi — sona soft hota hai isliye alloy karte hain"
+            }
+          ]
+        },
+        {
+          "label": "Potassium dichromate aur permanganate",
+          "note": "Do sacred industrial compounds — preparation, reaction, aur oxidation-states ka poora practice.",
+          "children": [
+            {
+              "label": "K₂Cr₂O₇ preparation: chromite ore FeCr₂O₄ + Na₂CO₃ + O₂ → Na₂CrO₄, phir acid me orange Na₂Cr₂O₇ → K₂Cr₂O₇"
+            },
+            {
+              "label": "K₂Cr₂O₇ orange hai (Cr₂O₇²⁻), alkali me yellow chromate (CrO₄²⁻) ban jaata hai — reversible equilibrium"
+            },
+            {
+              "label": "Acidic medium me K₂Cr₂O₇ strong oxidising: Fe²⁺ → Fe³⁺, I⁻ → I₂, H₂S → S, Sn²⁺ → Sn⁴⁺"
+            },
+            {
+              "label": "Cr₂O₇²⁻ + 14H⁺ + 6e⁻ → 2Cr³⁺ + 7H₂O — green Cr³⁺ colour ka change detection hai"
+            },
+            {
+              "label": "KMnO₄ preparation: MnO₂ + KOH + O₂ → K₂MnO₄ (green), phir electrolytic oxidation ya disproportionation se purple KMnO₄"
+            },
+            {
+              "label": "KMnO₄ acidic me Mn²⁺ (colourless) deta hai, neutral/weakly basic me MnO₂ (brown), strong basic me MnO₄²⁻ (green)"
+            },
+            {
+              "label": "Baeyer's reagent = cold dilute alkaline KMnO₄ — alkene test, purple colour disappear (colourless diol)"
+            }
+          ]
+        },
+        {
+          "label": "Lanthanoids aur actinoids",
+          "note": "f-block ka comparison table — contraction, oxidation states aur uses.",
+          "children": [
+            {
+              "label": "Lanthanoids = 4f series (58Ce se 71Lu), \"rare earth elements\" (rare nahi hain, par spread out hai)"
+            },
+            {
+              "label": "Lanthanoid contraction = 4f electrons ki poori shielding na hone se size gradually ghatti hai"
+            },
+            {
+              "label": "Contraction ka result: 5d series me Zr aur Hf ke size lagbhag same (Zr-Hf pair separation mushkil), aur basicity ka order"
+            },
+            {
+              "label": "Common oxidation state +3 hai; Ce⁴⁺ (4f⁰) aur Eu²⁺ exceptions (half-filled stability) — isliye Ce⁴⁺ oxidising aur Eu²⁺ reducing"
+            },
+            {
+              "label": "Actinoids = 5f series (90Th se 103Lr), radioactive, 5f/6d/7s ki energy paas-paas — isliye zyada oxidation states (+3 se +7)"
+            },
+            {
+              "label": "Actinoid contraction lanthanoid se zyada hai (5f ki shielding kam)"
+            },
+            {
+              "label": "Uses: lanthanoids alloy (misch metal, lighter flint), catalysts (petroleum cracking), MRI contrast (Gd³⁺)"
+            }
+          ]
+        },
+        {
+          "label": "Confusions aur exam traps",
+          "note": "d-block me yaad ki galtiyan mehnge padte hain — inhe pehle hi fix karo.",
+          "children": [
+            {
+              "label": "Zn, Cd, Hg transition element nahi hain (d¹⁰ complete) — \"incomplete d-orbital in atom or stable ion\" definition ratt lo"
+            },
+            {
+              "label": "Cr aur Cu ke anomalous config (3d⁵4s¹ aur 3d¹⁰4s¹) — inhe bhoolna direct 1 mark ka loss hai"
+            },
+            {
+              "label": "KMnO₄ ka colour d-d transition nahi, charge transfer (O→Mn) hai — colourless Zn²⁺ ka ulta logic lagao"
+            },
+            {
+              "label": "Spin-only formula sirf unpaired electron count ke liye hai; strong-field low-spin case me pairing ke baad n count karo"
+            },
+            {
+              "label": "Lanthanoid aur actinoid contraction ko ek nahi samajhna — actinoid me zyada strong hai"
+            },
+            {
+              "label": "Second aur third transition series me 4f/5f fill bhi hota hai — configuration likhte waqt galti hoti hai"
+            },
+            {
+              "label": "K₂Cr₂O₇ aur K₂CrO₄ ko same samajhna: orange acid me, yellow alkali me, aur yeh pH-controlled equilibrium hai"
+            }
+          ]
+        },
+        {
+          "label": "Numericals aur one-liners",
+          "note": "Is chapter me numericals kam aur factual recall zyada hai — par yeh pattern yaad rakho.",
+          "children": [
+            {
+              "label": "Spin-only magnetic moment: μ = √(n(n+2)) BM; n nikalne ke liye electronic config likho"
+            },
+            {
+              "label": "Equivalent mass nikalna: KMnO₄ ka M/5 (acidic) aur M/3 (neutral/basic) — electrons ki sankhya dekhkar"
+            },
+            {
+              "label": "Oxidation number balance karo: Cr₂O₇²⁻ + 14H⁺ + 6e⁻ → 2Cr³⁺ + 7H₂O se coefficient derive hote hain"
+            },
+            {
+              "label": "Mixture wale questions: equivalent = molar mass / change in oxidation number"
+            },
+            {
+              "label": "Colour-based one-liners: Cu²⁺ blue, Ni²⁺ green, Co²⁺ pink (hydrated), Fe³⁺ yellow-brown, Cr³⁺ green, MnO₄⁻ purple"
+            },
+            {
+              "label": "Stability order poochha jaaye to \"high charge density + high CFSE\" ka logic do"
+            },
+            {
+              "label": "Industry-based questions: contact process (V₂O₅), Haber (Fe), Ostwald (Pt) — catalyst yaad rakho"
+            }
+          ]
+        }
+      ]
+    },
+    "formulas": [
+      {
+        "name": "Spin-only magnetic moment",
+        "expr": "μ = √(n(n+2)) BM",
+        "note": "n = unpaired electrons; BM = Bohr magneton"
+      },
+      {
+        "name": "Dichromate reduction (acidic)",
+        "expr": "Cr₂O₇²⁻ + 14H⁺ + 6e⁻ → 2Cr³⁺ + 7H₂O",
+        "note": "Orange → green; 6 electrons = 6 equivalents"
+      },
+      {
+        "name": "Permanganate reduction (acidic)",
+        "expr": "MnO₄⁻ + 8H⁺ + 5e⁻ → Mn²⁺ + 4H₂O",
+        "note": "M/5 equivalent mass acidic medium me"
+      },
+      {
+        "name": "Permanganate reduction (neutral/basic)",
+        "expr": "MnO₄⁻ + 2H₂O + 3e⁻ → MnO₂ + 4OH⁻",
+        "note": "Brown MnO₂; equivalent mass M/3"
+      },
+      {
+        "name": "Equivalent mass relation",
+        "expr": "E = M / (change in oxidation number per formula unit)",
+        "note": "Normality ke questions me direct kaam aata hai"
+      },
+      {
+        "name": "Lanthanoid electronic configuration",
+        "expr": "[Xe] 4f¹⁻¹⁴ 5d⁰⁻¹ 6s²",
+        "note": "Ce⁴⁺ (4f⁰) aur Eu²⁺ (4f⁷) stable exceptions"
+      },
+      {
+        "name": "Actinoid electronic configuration",
+        "expr": "[Rn] 5f¹⁻¹⁴ 6d⁰⁻¹ 7s²",
+        "note": "5f, 6d, 7s ki energy bahut paas — zyada oxidation states"
+      },
+      {
+        "name": "Potassium dichromate preparation",
+        "expr": "4FeCr₂O₄ + 8Na₂CO₃ + 7O₂ → 8Na₂CrO₄ + 2Fe₂O₃ + 8CO₂",
+        "note": "Chromite ore roasting, phir acidification"
+      },
+      {
+        "name": "Lanthanoid contraction effect",
+        "expr": "Δr per element ≈ small but cumulative",
+        "note": "Zr-Hf size similarity aur basicity trend isi se"
+      }
+    ],
+    "notes": [
+      {
+        "heading": "Chapter ka skeleton",
+        "points": [
+          "Pehle configuration (d¹⁻¹⁰), phir physical trends (size, IE, melting point), phir chemical behaviour (oxidation states, colour, magnetism).",
+          "Inorganic me har property ka karan likhna chahiye: \"unpaired electron\", \"shielding\", \"charge density\" — sirf value rattna kaam nahi karega.",
+          "d-block ka doosra half (lanthanoid/actinoid) comparison table banake yaad karo — exam me exactly wahi rows poochhi jaati hain."
+        ]
+      },
+      {
+        "heading": "Colour aur magnetism ka decision tree",
+        "points": [
+          "Config likho → d-electron count nikalo → d⁰ ya d¹⁰? → colourless. Warna d-d transition ka soch.",
+          "Spherical symmetric ions (d⁵ high spin, d¹⁰) me colour kam/absent hota hai — d-d transition ke liye d-orbital splitting zaroori hai.",
+          "Unpaired electrons count karo → μ = √(n(n+2)); strong ligand ho to pairing check karo, warna answer galat aa jaata hai."
+        ]
+      },
+      {
+        "heading": "Industrial chemistry table (one-liner machine)",
+        "points": [
+          "V₂O₅ → SO₂ → SO₃ (Contact); Fe + Mo → NH₃ (Haber); Pt → NH₃ → NO (Ostwald); Ni → hydrogenation; TiCl₄/Al(C₂H₅)₃ → polymerisation.",
+          "Preparation of K₂Cr₂O₇: chromite + Na₂CO₃ + O₂ → chromate; KMnO₄: MnO₂ + KOH + O₂ → manganate → oxidise.",
+          "Colour of these two: orange dichromate ↔ yellow chromate (pH), green manganate ↔ purple permanganate (reduction)."
+        ]
+      },
+      {
+        "heading": "Real life aur applications",
+        "points": [
+          "Steel, stainless steel aur alloys ka poora building-block d-block hi hai — loha aur carbon ka interstitial compound se hardness.",
+          "Lanthanoids ko \"rare earth\" kehte hain par woh rare nahi hain: lighter flint, misch metal, MRI contrast (Gd) me use hote hain.",
+          "Vitamin B₁₂ me cobalt, haemoglobin me iron — biological transition metal chemistry.",
+          "Baeyer's reagent (cold dilute alkaline KMnO₄) se alkene detect karte hain — purple disappear ho jaata hai."
+        ]
+      }
+    ],
+    "mistakes": [
+      "Zn, Cd, Hg ko transition element likh dena — d¹⁰ pura hai, definition me \"incomplete d-orbital in stable ion\" chahiye.",
+      "Cr aur Cu ke anomalous configuration (3d⁵4s¹, 3d¹⁰4s¹) galat likhna.",
+      "KMnO₄ ke colour ko d-d transition batana — yeh charge transfer (O²⁻ → Mn⁷⁺) hai.",
+      "Equivalent mass me electrons ki sankhya (6 ya 5 ya 3) ignore kar dena."
+    ],
+    "strategy": [
+      "Ek A4 table banao: 3d series ke har element ka config + common oxidation states + magnetic moment — exam se pehle sirf yeh revise karo.",
+      "Colour memory hooks banao (Cu²⁺ blue, Ni²⁺ green, MnO₄⁻ purple) — direct one-liner questions aate hain.",
+      "K₂Cr₂O₇ aur KMnO₄ ke saare oxidation reactions ek card pe likho with medium (acidic/neutral/basic) ke saath.",
+      "Last 10 saal ke NEET inorganic questions solve karo: 60% questions isi chapter se repeat hote hain."
+    ],
+    "subject": "Chemistry",
+    "classLevel": "Class 12",
+    "exams": [
+      "JEE Main",
+      "NEET UG",
+      "CBSE Class 12"
     ]
-   },
-   {
-    "heading": "Colour & magnetism",
-    "points": [
-     "d⁰ (Sc³⁺, Ti⁴⁺) and d¹⁰ (Zn²⁺, Cu⁺) complexes are colourless — no d–d transition.",
-     "[Fe(H₂O)₆]³⁺ pale violet (spin-forbidden), [Fe(CN)₆]³⁻ has one unpaired e⁻ (μ ≈ 1.73 BM).",
-     "Δ₀ increases down a group (3d < 4d < 5d) and with metal oxidation state."
+  },
+  {
+    "id": "chem-haloalkanes-haloarenes",
+    "chapter": "Haloalkanes and Haloarenes",
+    "aliases": [
+      "Haloalkanes and Haloarenes",
+      "Alkyl Halides and Aryl Halides"
+    ],
+    "weightage": "JEE Main 1-2 Q · NEET 2-3 Q · Boards 6-8 marks",
+    "summary": "Halogen lagane ka effect: C–X bond ka polarity, SN1/SN2 competition, elimination, aur haloarene ka low reactivity (resonance + hybridisation). Reaction mechanism aur conversion questions ka core chapter.",
+    "map": {
+      "label": "Haloalkanes and Haloarenes — Chapter Map",
+      "children": [
+        {
+          "label": "Classification aur nomenclature",
+          "note": "Halogen kab alkyl pe, kab aryl pe — aur naam kaise banta hai.",
+          "children": [
+            {
+              "label": "Haloalkane = halogen sp³ carbon pe; haloarene = halogen sp² carbon pe (benzene ring pe)"
+            },
+            {
+              "label": "Nomenclature: halogen ko prefix banate hain — chloroethane, 2-bromopropane, 1,2-dichloroethane"
+            },
+            {
+              "label": "Haloalkanes ko alkyl halide bhi kehte hain: primary (1°), secondary (2°), tertiary (3°)"
+            },
+            {
+              "label": "Haloarenes: chlorobenzene, p-dichlorobenzene; halogen aromatic ring pe directly juda hota hai"
+            },
+            {
+              "label": "Allylic halide: halogen allylic carbon pe (CH₂=CH–CH₂Cl) — SN1 me fast, resonance stabilised carbocation"
+            },
+            {
+              "label": "Benzylic halide: halogen benzene ring ke paas wale carbon pe (C₆H₅CH₂Cl) — SN1 fast"
+            },
+            {
+              "label": "Vinylic halide (CH₂=CH–Cl) aur aryl halide dono unreactive hote hain SN reactions me — sp² carbon, strong C–X bond"
+            }
+          ]
+        },
+        {
+          "label": "Bonding aur physical properties",
+          "note": "C–X bond ka character decide karta hai reactivity aur boiling point.",
+          "children": [
+            {
+              "label": "C–X bond polar hota hai (electronegativity difference) — halogen δ⁻, carbon δ⁺; isliye nucleophile carbon pe attack karta hai"
+            },
+            {
+              "label": "Higher halogen → longer bond, kam bond enthalpy → zyada reactive (C–I > C–Br > C–Cl > C–F for SN2)"
+            },
+            {
+              "label": "C–F bond strongest hai par C–I sabse reactive hai SN2 me — enthalpy vs leaving group ability ka classic conflict"
+            },
+            {
+              "label": "Boiling point: RI > RBr > RCl > RF (molar mass zyada = van der Waals zyada)"
+            },
+            {
+              "label": "Branching badhne se boiling point ghatta hai (surface area kam) — isliye isomeric neo-compound sabse low boiling"
+            },
+            {
+              "label": "Solubility: haloalkanes organic solvents me ghulte hain, paani me nahi (H-bond strong kar nahi sakte)"
+            },
+            {
+              "label": "Dipole moment order: CH₃Cl > CH₃F > CH₃Br > CH₃I (bond polarity aur size ka mixed effect)"
+            }
+          ]
+        },
+        {
+          "label": "SN2 — ek hi step, inversion",
+          "note": "Strong nucleophile peeche se attack karta hai, configuration ulta ho jaata hai.",
+          "children": [
+            {
+              "label": "SN2: bimolecular, concerted single step, transition state me carbon 5-coordinate (trigonal bipyramidal-ish)"
+            },
+            {
+              "label": "Rate = k[substrate][nucleophile] — seconds order overall"
+            },
+            {
+              "label": "Walden inversion: product ka configuration starting substrate ka mirror image (backside attack)"
+            },
+            {
+              "label": "Reactivity order 1° > 2° > 3° (steric hindrance: chhota carbon = aasan attack)"
+            },
+            {
+              "label": "CH₃Br > CH₃CH₂Br > (CH₃)₂CHBr > (CH₃)₃CBr — isi order me SN2 rate girta hai"
+            },
+            {
+              "label": "Polar aprotic solvent (DMSO, DMF, acetone) SN2 ko accelerate karta hai kyunki nucleophile free rehta hai"
+            },
+            {
+              "label": "Best leaving groups: I⁻ > Br⁻ > Cl⁻ > F⁻ (weakest base sabse achha leaving group)"
+            }
+          ]
+        },
+        {
+          "label": "SN1 — carbocation wala step",
+          "note": "Pehle halogen nikalta hai, phir nucleophile aata hai — beech me carbocation.",
+          "children": [
+            {
+              "label": "SN1: two steps, first step slow (rate determining) me carbocation banata hai"
+            },
+            {
+              "label": "Rate = k[substrate] — nucleophile ki concentration se independent (yeh exam ka favourite trap hai)"
+            },
+            {
+              "label": "Reactivity order 3° > 2° > 1° (carbocation stability ke hisaab se)"
+            },
+            {
+              "label": "Polar protic solvent (water, ethanol, acetic acid) SN1 ko solvation se help karta hai"
+            },
+            {
+              "label": "Racemisation hoti hai: carbocation planar hai, nucleophile dono taraf se attack kar sakta hai (inversion + retention mixture)"
+            },
+            {
+              "label": "Carbocation rearrangement possible: hydride/methyl shift se zyada stable carbocation banta hai"
+            },
+            {
+              "label": "Benzyl aur allyl halides SN1 me fast hote hain kyunki resonance-stabilised carbocation banta hai"
+            }
+          ]
+        },
+        {
+          "label": "Elimination aur competition",
+          "note": "Nucleophile substitution kare ya base ki tarah hydrogen nikal de — yahi decider hai.",
+          "children": [
+            {
+              "label": "E2: strong base (alcoholic KOH), second-order, ek step — Zaitsev rule: zyada substituted alkene major product"
+            },
+            {
+              "label": "E1: weak base + polar solvent, carbocation intermediate, first-order"
+            },
+            {
+              "label": "Substitution vs elimination: strong nucleophile (CN⁻, I⁻) → SN, strong bulky base (t-BuOK) → E2 dominating"
+            },
+            {
+              "label": "Higher temperature elimination ko favour karta hai, lower temperature substitution ko"
+            },
+            {
+              "label": "Saytzeff vs Hofmann: bulky base (t-BuOK) Hofmann product (less substituted alkene) deta hai"
+            },
+            {
+              "label": "3° substrate + strong base → mostly E2; 1° + strong nucleophile → mostly SN2"
+            },
+            {
+              "label": "Elimination me D₂O/isotope label se mechanism pata chalta hai (secondary kinetic isotope effect)"
+            }
+          ]
+        },
+        {
+          "label": "Haloarenes ki low reactivity",
+          "note": "Aryl halide SN reactions me bahut sust kyun hai — teen karan.",
+          "children": [
+            {
+              "label": "Resonance: C–X bond me lone pair benzene ring me partially involve hota hai → partial double bond character"
+            },
+            {
+              "label": "sp² carbon ka s-character zyada (33%) → bond short aur strong → nucleophile ke liye todna mushkil"
+            },
+            {
+              "label": "Backside attack impossible: benzene ring planar hai, nucleophile nucleus ke peeche nahi aa sakta"
+            },
+            {
+              "label": "Isliye chlorobenzene SN1/SN2 dono se nahi badalta — sirf extreme conditions me"
+            },
+            {
+              "label": "Aryl halides ko nucleophile se react karane ke liye electron-withdrawing groups (NO₂ at o/p) chahiye"
+            },
+            {
+              "label": "Mechanism tab SNAr (addition-elimination) hota hai, Meisenheimer complex ke through"
+            },
+            {
+              "label": "Chlorobenzene ki reactivity ko phenol wale reaction se compare karo — NaOH 623 K, 300 atm wala classic hai"
+            }
+          ]
+        },
+        {
+          "label": "Reaction toolkit — replacement ke saare raste",
+          "note": "Halogen ko kaise badlo — alkane, alcohol, ether, amine, nitrile, Grignard.",
+          "children": [
+            {
+              "label": "Alkane → haloalkane: free radical halogenation (Cl₂/hν, bina selectivity); allylic/benzylic position pe selective"
+            },
+            {
+              "label": "Haloalkane → alcohol: aqueous KOH/NaOH, SN2 (1°) ya SN1 (3°)"
+            },
+            {
+              "label": "Haloalkane → ether: Williamson synthesis, RONa + R'X (1° halide best, warna elimination)"
+            },
+            {
+              "label": "Haloalkane → alkene: alcoholic KOH ya KOH in ethanol, elimination"
+            },
+            {
+              "label": "Haloalkane → amine: excess NH₃ ke saath heat, ammonia ka substitution (2° amine bhi ban sakti hai)"
+            },
+            {
+              "label": "Haloalkane → nitrile: KCN (NaCN nahi, woh CN⁻ deta hai) → R–CN, phir hydrolysis se carboxylic acid"
+            },
+            {
+              "label": "Haloalkane → Grignard: Mg in dry ether, R–Mg–X (nucleophilic carbon ban jaata hai)"
+            },
+            {
+              "label": "Haloalkane → alkane (Fittig/Wurtz): Na in dry ether se coupling (2R–X → R–R)"
+            },
+            {
+              "label": "Haloalkane → fluoro: Swarts reaction (AgF, CoF₂, SbF₃) ya Finkelstein (NaI in acetone, iodide ke liye)"
+            }
+          ]
+        },
+        {
+          "label": "Preparation aur named reactions",
+          "note": "Exam me \"kaise banaoge\" aur \"konsa reagent\" — yeh table hi marks deta hai.",
+          "children": [
+            {
+              "label": "Alcohol se: R–OH + PCl₅ → R–Cl (POCl₃ byproduct); PCl₃, SOCl₂ (Darzen process — byproduct gas nikal jaata hai)"
+            },
+            {
+              "label": "Darzen process ka fayda: SO₂ aur HCl gas nikal jaate hain, product pure milta hai"
+            },
+            {
+              "label": "Alkene se: HX addition (Markovnikov), X₂ addition (anti), HBr + peroxide (anti-Markovnikov, free radical)"
+            },
+            {
+              "label": "Haloarene banane ka best route: benzene + X₂ + Lewis acid (FeCl₃, AlCl₃) → electrophilic substitution"
+            },
+            {
+              "label": "Sandmeyer reaction: diazonium salt + Cu₂Cl₂/Cu₂Br₂ → aryl halide (Cu powder HCl wala version Gattermann)"
+            },
+            {
+              "label": "Balz-Schiemann: diazonium fluoroborate ko heat karke aryl fluoride — fluorine ka best route"
+            },
+            {
+              "label": "Fittig reaction: aryl halide + Na in dry ether → biphenyl"
+            },
+            {
+              "label": "Wurtz-Fittig: aryl halide + alkyl halide + Na → alkylbenzene"
+            }
+          ]
+        },
+        {
+          "label": "Stereochemistry ka effect",
+          "note": "SN2 me inversion, SN1 me racemisation — optical activity se answer pakka hota hai.",
+          "children": [
+            {
+              "label": "SN2 me chirality ulta hota hai: (R) substrate → (S) product (Walden inversion)"
+            },
+            {
+              "label": "SN1 me planar carbocation banne se racemisation hota hai (dhanyavaad: aracemic mixture not optically pure)"
+            },
+            {
+              "label": "Retention milta hai jab SN2 double inversion se ho (jaise SOCl₂ ke saath intramolecular mechanism)"
+            },
+            {
+              "label": "Racemic mixture optically inactive hota hai, but \"kaam nahi karta\" aisa nahi — separation ke liye resolution chahiye"
+            },
+            {
+              "label": "Meso compound ban sakta hai agar product me internal symmetry ho (dono halves mirror)"
+            },
+            {
+              "label": "α-halo acid aur ester wale questions me SN2 me configuration flip hamesha confirm karo"
+            },
+            {
+              "label": "Bond breaking (+) aur forming (−) ke saath optical rotation ka change bhi note karo"
+            }
+          ]
+        },
+        {
+          "label": "Confusions aur exam traps",
+          "note": "Yahan slippage common hai — inhe pehle lock karo.",
+          "children": [
+            {
+              "label": "SN1 rate nucleophile pe depend nahi karta; SN2 rate base/nucleophile aur substrate dono pe depend karta hai"
+            },
+            {
+              "label": "C–F strongest bond hai, par \"most reactive\" haloalkane C–I hai — bond strength aur leaving ability alag concepts hain"
+            },
+            {
+              "label": "Alcoholic KOH = elimination, aqueous KOH = substitution — reagent ke solvent se hi product decide hota hai"
+            },
+            {
+              "label": "NaCN (ionic) aur AgCN (covalent) alag products dete hain (alkyl cyanide vs isocyanide)"
+            },
+            {
+              "label": "Haloarene ke SN me \"resonance\" aur \"sp² character\" dono likhna zaroori hai — sirf ek likhne se marks kam milte hain"
+            },
+            {
+              "label": "HBr + peroxide = anti-Markovnikov (free radical mechanism), warna Markovnikov — reagent ki condition padho"
+            },
+            {
+              "label": "Optically active substrate SN1 me pure inversion nahi dega — product racemic hoga"
+            },
+            {
+              "label": "3° halide SN2 nahi deta (steric + elimination competition) — question me \"impossible\" bhi answer ho sakta hai"
+            }
+          ]
+        },
+        {
+          "label": "Real life aur applications",
+          "note": "Chapter ke examples se memory strong hoti hai.",
+          "children": [
+            {
+              "label": "Chloroform (CHCl₃) anaesthesia me use hua karta tha; aaj nahi hota kyunki liver damage karta hai"
+            },
+            {
+              "label": "Iodoform test (CHI₃ + yellow precipitate) se methyl ketone aur ethanol detect karte hain"
+            },
+            {
+              "label": "CFC (Freon) refrigerant tha — ozone deplete karne ki wajah se ban ho gaya, HCFC/HFC aaye"
+            },
+            {
+              "label": "DDT ek chlorinated insecticide: persistent tha, biomagnification ke karan ban hua"
+            },
+            {
+              "label": "Tetrachloromethane ek accha solvent tha par carcinogenic hone ke karan use kam hua"
+            },
+            {
+              "label": "Grignard reagent dry ether me hi banate hain — moisture se R–H ban jaata hai (workup me D₂O se deuterated compounds)"
+            }
+          ]
+        }
+      ]
+    },
+    "formulas": [
+      {
+        "name": "SN2 rate law",
+        "expr": "Rate = k [substrate] [nucleophile]",
+        "note": "Second order; 1° substrate me sabse fast"
+      },
+      {
+        "name": "SN1 rate law",
+        "expr": "Rate = k [substrate]",
+        "note": "Nucleophile concentration irrelevant — first order"
+      },
+      {
+        "name": "Arrhenius-type reactivity order (SN2)",
+        "expr": "CH₃X > 1° > 2° > 3°",
+        "note": "Steric factor: backside attack block hota hai"
+      },
+      {
+        "name": "SN1 reactivity order",
+        "expr": "3° > 2° > 1° > CH₃X",
+        "note": "Carbocation stability (hyperconjugation + inductive)"
+      },
+      {
+        "name": "Leaving group order",
+        "expr": "I⁻ > Br⁻ > Cl⁻ > F⁻",
+        "note": "Weak base best leaving group — bond strength neeche, better leaving"
+      },
+      {
+        "name": "Freund/Bond angle note",
+        "expr": "sp³ C–X ≈ 109.5°, sp² C–X ≈ 120°",
+        "note": "Aryl me s-character 33% — strong bond, low reactivity"
+      },
+      {
+        "name": "Saytzeff rule",
+        "expr": "Major alkene = more substituted (more stable)",
+        "note": "Bulky base (t-BuOK) Hofmann product deta hai"
+      },
+      {
+        "name": "Darzen process",
+        "expr": "R–OH + SOCl₂ → R–Cl + SO₂ ↑ + HCl ↑",
+        "note": "Gaseous byproducts nikal jaate hain — pure product"
+      },
+      {
+        "name": "Sandmeyer reaction",
+        "expr": "ArN₂⁺X⁻ + Cu₂X₂/HX → ArX + N₂ ↑",
+        "note": "Aryl halide banane ka best route diazonium se"
+      },
+      {
+        "name": "Balz-Schiemann",
+        "expr": "ArN₂⁺BF₄⁻ --Δ--> ArF + N₂ + BF₃",
+        "note": "Aryl fluoride ka clean route"
+      },
+      {
+        "name": "Swarts / Finkelstein",
+        "expr": "R–Cl + AgF → R–F ; R–Br + NaI (acetone) → R–I",
+        "note": "Halogen exchange ke do classic reactions"
+      }
+    ],
+    "notes": [
+      {
+        "heading": "SN1 vs SN2 — decision tree",
+        "points": [
+          "Substrate dekho: 3° → SN1, 1°/CH₃ → SN2, 2° → dono possible (nucleophile + solvent decide karega).",
+          "Nucleophile strong hai to SN2, weak hai to SN1. Solvent polar protic → SN1, polar aprotic → SN2.",
+          "Product me check karo: inversion (SN2) vs racemisation (SN1) — optical rotation se answer verify ho jaata hai."
+        ]
+      },
+      {
+        "heading": "Haloarene low reactivity ka pura logic",
+        "points": [
+          "Teen karan: C–X partial double bond (resonance), sp² carbon ka zyada s-character, aur planar ring ki wajah se backside attack impossible.",
+          "Electron withdrawing group (especially NO₂ at ortho/para) nucleophilic aromatic substitution ko enable karta hai — Meisenheimer complex banata hai.",
+          "Exam me jab \"why unreactive\" poochhe to teeno points likhna — usually 3 marks isi ka hota hai."
+        ]
+      },
+      {
+        "heading": "Elimination vs substitution ka decider",
+        "points": [
+          "Strong base + heat → E2; strong nucleophile + mild temperature → SN2; 3° substrate + polar protic → SN1/E1 competition.",
+          "Bulky base (t-BuOK) ek alag product deta hai (Hofmann) — Zaitsev se ulta, kyunki bulky base abstract karne me hindered hota hai.",
+          "Temperature highest priority hai: 80°C+ pe elimination usually winning strategy hoti hai."
+        ]
+      },
+      {
+        "heading": "Real-life connections",
+        "points": [
+          "CFC aur DDT ka ban hona chemistry ka ethics lesson hai — reactivity aur persistence ka real-world trade-off.",
+          "Chloroform aur iodoform test lab me phenol/ketone detection ka standard tarika hai.",
+          "Grignard reagent ko dry ether me banate hain: moisture se R–H ban jaata hai, isliye D₂O workup deuterium label ke liye use hota hai.",
+          "Modern refrigerants (HFC) mein chlorine nahi hota — ozone layer protection ka direct chemical solution."
+        ]
+      }
+    ],
+    "mistakes": [
+      "SN1 aur SN2 ki reactivity order ulta likh dena — 3° SN1 me fastest, 1° SN2 me fastest.",
+      "Alcoholic KOH ko substitution reagent samajhna (wahan elimination hoti hai); aqueous KOH substitution karta hai.",
+      "NaCN aur AgCN ko same maan lena — product alkyl cyanide vs isocyanide ban jaata hai.",
+      "Haloarene ko SN2 se react karwana — backside attack possible hi nahi hai, SNAr mechanism likhna padta hai."
+    ],
+    "strategy": [
+      "SN1/SN2 ka ek-page decision table banao (substrate, nucleophile, solvent, temperature) — 20 conversions isse solve ho jaate hain.",
+      "Saare named reactions (Finkelstein, Swarts, Darzen, Sandmeyer, Balz-Schiemann, Wurtz-Fittig) ek card pe likho.",
+      "Optical activity wale questions me pehle chirality carbon identify karo, phir mechanism ka soch — inversion ya racemisation.",
+      "NCERT ke reaction mechanisms (SN1, SN2, E1, E2, SNAr) arrows ke saath likh ke practice karo; JEE me mechanism-based assertion aate hain."
+    ],
+    "subject": "Chemistry",
+    "classLevel": "Class 12",
+    "exams": [
+      "JEE Main",
+      "NEET UG",
+      "CBSE Class 12"
     ]
-   }
-  ],
-  "mistakes": [
-   "Ordering ligands by charge instead of alphabetically — names go ammine, aqua, chlorido, ethane-1,2-diamine regardless of charge.",
-   "Applying the pairing decision to tetrahedral complexes.",
-   "Forgetting that [Co(NH₃)₆]³⁺ is low spin (Co³⁺ + NH₃) while [CoF₆]³⁻ is high spin."
-  ],
-  "strategy": [
-   "Make a 12-complex table: OS, d-count, ligand strength, hybridisation, unpaired electrons, colour.",
-   "Practise 20 IUPAC names both ways (name → formula, formula → name).",
-   "CFT + magnetic moment appears every year — solve every PYQ from 2015 onward."
-  ]
- }
+  },
+  {
+    "id": "chem-alcohols-phenols-ethers",
+    "chapter": "Alcohols, Phenols and Ethers",
+    "aliases": [
+      "Alcohols Phenols and Ethers"
+    ],
+    "weightage": "JEE Main 2 Q · NEET 2-3 Q · Boards 7-9 marks",
+    "summary": "Teen families ka comparison: alcohol ka nucleophilic substitution aur oxidation, phenol ki acidity aur electrophilic substitution, aur ether ki formation aur cleavage. Boards ka sabse zyada conversion-heavy chapter.",
+    "map": {
+      "label": "Alcohols, Phenols and Ethers — Chapter Map",
+      "children": [
+        {
+          "label": "Classification aur nomenclature",
+          "note": "Kaunsa group kahan juda hai — OH, aur R–O–R.",
+          "children": [
+            {
+              "label": "Alcohol = R–OH (sp³ carbon pe OH); 1°, 2°, 3° alcohol ke saath allylic/benzylic bhi possible"
+            },
+            {
+              "label": "Phenol = benzene ring pe direct OH; aromatic alcohol (benzyl alcohol) alag hai — confuse na karo"
+            },
+            {
+              "label": "Ether = R–O–R'; symmetrical (diethyl ether) ya unsymmetrical (ethyl methyl ether)"
+            },
+            {
+              "label": "IUPAC: alcohol me suffix -ol (ethanol, propane-1,2-diol); phenol me -ol benzene ring pe"
+            },
+            {
+              "label": "Ether ka common name: \"alkyl alkyl ether\" (diethyl ether); IUPAC me alkoxy prefix (methoxyethane)"
+            },
+            {
+              "label": "Polyhydric alcohols: ethylene glycol (ethane-1,2-diol), glycerol (propane-1,2,3-triol)"
+            },
+            {
+              "label": "Phenol family: cresol, catechol, resorcinol, quinol (OH ki positions ka khel)"
+            }
+          ]
+        },
+        {
+          "label": "Structure aur physical properties",
+          "note": "H-bonding aur polarity se boiling point aur solubility decide hoti hai.",
+          "children": [
+            {
+              "label": "Alcohol me intermolecular H-bond → high boiling point (ether se zyada, alkane se bahut zyada)"
+            },
+            {
+              "label": "Ether me H-bond nahi banta (oxygen pe H nahi) par H-bond acceptor hai → paani me ghulta hai"
+            },
+            {
+              "label": "Solubility: chhote alcohols paani me poore ghulte hain (H-bonding), bade alcohols ka hydrocarbon part dominate karta hai"
+            },
+            {
+              "label": "Boiling point order: alcohol > ether > alkane (same molecular mass pe)"
+            },
+            {
+              "label": "Branching se boiling point ghatta hai — surface area kam, van der Waals kam"
+            },
+            {
+              "label": "Phenol ka boiling point high aur paani me thoda ghulta hai (OH + benzene, dono character)"
+            },
+            {
+              "label": "Acidity ka base: OH ka H nikalne ke baad phenoxide resonance se stabilised hota hai"
+            }
+          ]
+        },
+        {
+          "label": "Acidity aur basicity comparison",
+          "note": "Kaunsa OH kitna acidic — resonance aur inductive effects ka khel.",
+          "children": [
+            {
+              "label": "Acidity order: carboxylic acid > phenol > water > alcohol"
+            },
+            {
+              "label": "Alcohol me alkoxide (RO⁻) sirf inductive se stabilised hota hai, resonance nahi — isliye weak acidic"
+            },
+            {
+              "label": "Phenol me phenoxide 5 resonance structures se stabilised → phenol alcohol se lakhon guna zyada acidic"
+            },
+            {
+              "label": "Electron withdrawing group (NO₂) phenol ki acidity badhaata hai: p-nitrophenol > m-nitrophenol > phenol"
+            },
+            {
+              "label": "o-nitrophenol me intramolecular H-bonding hoti hai → acidity ghatti hai (p > o ka classic anomaly)"
+            },
+            {
+              "label": "Electron donating group (CH₃) acidity ghataata hai: cresol phenol se weak acid"
+            },
+            {
+              "label": "Alcohol acidic nahi par basic bhi weak hai — OH ka oxygen lone pair se proton accept kar sakta hai (H⁺ me protonated alcohol)"
+            }
+          ]
+        },
+        {
+          "label": "Alcohol ka reaction toolkit",
+          "note": "Nucleophilic substitution, dehydration, oxidation, esterification.",
+          "children": [
+            {
+              "label": "HX ke saath substitution: 3° > 2° > 1° (SN1 type, carbocation stability); ZnCl₂ + HCl = Lucas test"
+            },
+            {
+              "label": "Lucas reagent (conc. HCl + ZnCl₂): 3° alcohol turant turbid, 2° 5 min me, 1° kuch nahi (heat se hoga)"
+            },
+            {
+              "label": "Dehydration: conc. H₂SO₄, 443 K → alkene; E1 mechanism, Zaitsev product major"
+            },
+            {
+              "label": "Oxidation: 1° alcohol → aldehyde (PCC) → carboxylic acid (KMnO₄/K₂Cr₂O₇); 2° → ketone"
+            },
+            {
+              "label": "3° alcohol oxidation nahi hoti (C–C bond todne padta hai) — exam me \"not oxidised\" answer hota hai"
+            },
+            {
+              "label": "Esterification: R–OH + R'COOH + acid catalyst → ester + water (reversible, equilibrium ke saath khelo)"
+            },
+            {
+              "label": "Alcohol + Na metal → sodium alkoxide + H₂ (acidic H ka proof, yeh test nhi par mechanism clear karta hai)"
+            },
+            {
+              "label": "Dehydrogenation: Cu, 573 K → 1° se aldehyde, 2° se ketone (industrial route)"
+            },
+            {
+              "label": "Diols + HIO₄ → cleavage; glycerol + HIO₄ → 2 molecules formaldehyde + 1 formic acid"
+            }
+          ]
+        },
+        {
+          "label": "Phenol ke reactions",
+          "note": "Ring pe electrophilic substitution aur OH ka acidity — dono taraf se questions.",
+          "children": [
+            {
+              "label": "Phenol + NaOH → sodium phenoxide (phenol paani me ghul jaata hai, isliye separation me kaam aata hai)"
+            },
+            {
+              "label": "Sodium phenoxide + CO₂ (Kolbe reaction, 400 K, 4-7 atm) → salicylic acid (aspirin ka precursor)"
+            },
+            {
+              "label": "Ring pe EAS: OH strongly activating ortho/para director hai — aasan halogenation (Br₂ water) se 2,4,6-tribromophenol white ppt"
+            },
+            {
+              "label": "Nitration: dilute HNO₃ (room temp) → o- aur p-nitrophenol; conc. HNO₃ (323 K) → picric acid (2,4,6-trinitrophenol)"
+            },
+            {
+              "label": "Sulphonation: conc. H₂SO₄ 25°C → o- (kinetic) aur 100°C → p- (thermodynamic) product"
+            },
+            {
+              "label": "Reimer-Tiemann: phenol + CHCl₃ + NaOH → salicylaldehyde (CHO ortho pe aata hai)"
+            },
+            {
+              "label": "Kolbe-Schmidt vs Reimer-Tiemann dono ortho-directing hain — condition se product alag hota hai"
+            },
+            {
+              "label": "Phenol oxidation: K₂Cr₂O₇/H₂SO₄ se benzoquinone (phenol khud oxidise ho jaata hai)"
+            }
+          ]
+        },
+        {
+          "label": "Ether ke reactions",
+          "note": "Cleavage, formation aur crown ether ka bonus.",
+          "children": [
+            {
+              "label": "Williamson synthesis: RONa + R'X (SN2) — 1° halide best; 3° halide ke saath alkene banega (elimination)"
+            },
+            {
+              "label": "Ether ka cleavage: HI/HBr ke saath heating → alkyl iodide + alcohol (acidic medium)"
+            },
+            {
+              "label": "Unsymmetrical ether me chhota/less hindered group halide banta hai (SN2 attack) — taaki mechanism decide ho jaaye"
+            },
+            {
+              "label": "Ether inert hai (no active H, no double bond) — isliye Grignard, LiAlH₄, Na metal wale reactions me solvent"
+            },
+            {
+              "label": "Peroxide formation: ether hawa ke oxygen se peroxide banata hai — hazardous, isliye dry ether + dark bottles"
+            },
+            {
+              "label": "Zeise's salt, crown ethers: cyclic polyethers jo cation ko bind kar lete hain (phase-transfer catalysis)"
+            },
+            {
+              "label": "Crown ether metal ion ko selective bind karta hai — crown size aur cation size match hona chahiye"
+            },
+            {
+              "label": "Ethers aur anisole: anisole me ring EAS ortho/para (OCH₃ activating) hota hai"
+            }
+          ]
+        },
+        {
+          "label": "Named reactions ka quick bank",
+          "note": "Boards me 2-3 marks ka direct named reaction ka question hota hai.",
+          "children": [
+            {
+              "label": "Lucas test se 1°, 2°, 3° alcohol ka distinction"
+            },
+            {
+              "label": "Victory-Meyer test: 1° alcohol → aldol-type, colours se differentiate; par commonly iodoform test (yellow ppt) use hota hai"
+            },
+            {
+              "label": "Riemer-Tiemann: phenol → salicylaldehyde"
+            },
+            {
+              "label": "Kolbe's reaction: sodium phenoxide + CO₂ → salicylic acid"
+            },
+            {
+              "label": "Williamson ether synthesis: alkoxide + alkyl halide → ether"
+            },
+            {
+              "label": "Friedel-Crafts acylation of anisole: acetyl chloride/AlCl₃ → p-methoxy acetophenone (major)"
+            },
+            {
+              "label": "Esterification (Fischer): alcohol + acid + H₂SO₄ → ester"
+            }
+          ]
+        },
+        {
+          "label": "Distinction tests ka table",
+          "note": "Kaun board me aata hai — yeh table direct marks deta hai.",
+          "children": [
+            {
+              "label": "Alcohol vs phenol: phenol + FeCl₃ → violet colour (complex banata hai), alcohol ke saath nahi"
+            },
+            {
+              "label": "Phenol + Br₂ water → white ppt (2,4,6-tribromophenol); alcohol se nahi"
+            },
+            {
+              "label": "1°, 2°, 3° alcohol: Lucas test (turbidity time) aur oxidation product se differentiate"
+            },
+            {
+              "label": "Methanol vs ethanol: iodoform test (ethanol yellow ppt deta hai)"
+            },
+            {
+              "label": "Ether vs alcohol: sodium metal test (alcohol me H₂ nikalta hai, ether me nahi)"
+            },
+            {
+              "label": "Aldehyde vs ketone: Tollens aur Fehling (aldehyde reactive) — alcohol wale steps me isse product verify karo"
+            },
+            {
+              "label": "Glycerol test: acrolein formation (KHSO₄ ke saath pungent smell)"
+            }
+          ]
+        },
+        {
+          "label": "Confusions aur exam traps",
+          "note": "Alcohol/phenol/ether ke bich ki thin line — yahan galtiyan hoti hain.",
+          "children": [
+            {
+              "label": "Phenol aromatic alcohol nahi hai; benzyl alcohol aromatic alcohol hai — definition ring pe OH pe depend karti hai"
+            },
+            {
+              "label": "o-nitrophenol p-nitrophenol se kam acidic hai (intramolecular H-bond) — logic ratta nahi"
+            },
+            {
+              "label": "3° alcohol oxidation nahi hota, isliye \"which is not oxidised\" ka answer 3° hota hai"
+            },
+            {
+              "label": "Williamson synthesis me 3° halide use karna elimination de dega — 1° halide chuno"
+            },
+            {
+              "label": "Ether cleavage ke product me alkyl iodide banta hai (alcohol nahi) — mechanism SN2 hai"
+            },
+            {
+              "label": "Lucas test sirf room temperature pe valid hai; heat lagane se 1° bhi react karega"
+            },
+            {
+              "label": "Phenol + NaOH reaction phenol ki acidity ka proof hai, phenol + NaHCO₃ nahi (phenol carbonic acid se weak hai)"
+            },
+            {
+              "label": "Dehydration se alkene banta hai — E1 mechanism likho, aur carbocation rearrangement bhi check karo"
+            }
+          ]
+        },
+        {
+          "label": "Real life aur industry",
+          "note": "Chapter ke molecules roz ke use me hain — isse memory strong hoti hai.",
+          "children": [
+            {
+              "label": "Ethanol: sugar fermentation se banta hai; industrial me hydration of ethene; sanitizer aur fuel (bioethanol blending)"
+            },
+            {
+              "label": "Methanol: poisonous (blindness), par industrial feedstock hai — carbonylation se acetic acid"
+            },
+            {
+              "label": "Glycerol: soap banane ka byproduct, moisturiser aur nitroglycerine (explosive + medicine) me use"
+            },
+            {
+              "label": "Ethylene glycol: antifreeze; poisonous par sweet taste — classic safety lesson"
+            },
+            {
+              "label": "Aspirin: salicylic acid + acetic anhydride (Kolbe product se aage ka step)"
+            },
+            {
+              "label": "Ether anaesthesia me use hua karta tha (highly flammable) — aaj modern anaesthetics aaye hain"
+            }
+          ]
+        }
+      ]
+    },
+    "formulas": [
+      {
+        "name": "Lucas test reactivity",
+        "expr": "3° alcohol: turbid immediately; 2°: 5 min; 1°: no reaction at room temp",
+        "note": "Conc. HCl + anhydrous ZnCl₂ (Lucas reagent)"
+      },
+      {
+        "name": "Dehydration of alcohol",
+        "expr": "R–CH₂–CH₂OH --conc. H₂SO₄, 443 K--> R–CH=CH₂ + H₂O",
+        "note": "E1 mechanism; Zaitsev alkene major"
+      },
+      {
+        "name": "Oxidation products",
+        "expr": "1° --PCC--> aldehyde ; 1° --KMnO₄/K₂Cr₂O₇--> acid ; 2° --> ketone",
+        "note": "3° alcohol oxidation nahi hoti"
+      },
+      {
+        "name": "Esterification",
+        "expr": "RCOOH + R'OH ⇌ RCOOR' + H₂O",
+        "note": "Acid catalyst; equilibrium — Le Chatelier se yield badhta hai"
+      },
+      {
+        "name": "Williamson ether synthesis",
+        "expr": "RONa + R'X → R–O–R' + NaX",
+        "note": "SN2 — 1° alkyl halide best, 3° me elimination"
+      },
+      {
+        "name": "Kolbe reaction",
+        "expr": "C₆H₅ONa + CO₂ --400 K, 4-7 atm--> salicylate → salicylic acid",
+        "note": "Aspirin ka precursor"
+      },
+      {
+        "name": "Reimer-Tiemann",
+        "expr": "Phenol + CHCl₃ + NaOH → o-hydroxybenzaldehyde (salicylaldehyde)",
+        "note": "Ortho-selective, dichlorocarbene intermediate"
+      },
+      {
+        "name": "Phenol acidity (Ka comparison)",
+        "expr": "10⁻¹⁰ (phenol) vs 10⁻¹⁶ (ethanol) vs 10⁻⁵ (acetic acid)",
+        "note": "Resonance stabilised phenoxide sabse bada karan"
+      },
+      {
+        "name": "Cresol vs phenol acidity",
+        "expr": "p-CH₃ group electron donating → acidity ghatti hai",
+        "note": "p-nitrophenol me ulta — acidity badhti hai"
+      },
+      {
+        "name": "Ether cleavage",
+        "expr": "R–O–R' + HI --Δ--> R–I + R'–OH",
+        "note": "Chhota/less hindered group halide banta hai"
+      }
+    ],
+    "notes": [
+      {
+        "heading": "Chapter ka skeleton (teen families)",
+        "points": [
+          "Alcohol: OH sp³ carbon pe, acidic nahi par substitution/oxidation/dehydration ke raste khule.",
+          "Phenol: OH ring pe, resonance-stabilised phenoxide se acidic, aur ring strongly activating (o/p director).",
+          "Ether: H nahi hota OH pe, isliye inert solvent hai; cleavage ke liye HI/HBr chahiye."
+        ]
+      },
+      {
+        "heading": "Acidity ka decision framework",
+        "points": [
+          "Stability of anion dekho: resonance se stabilised (phenoxide) > inductive only (alkoxide) > water.",
+          "Phenol pe electron-withdrawing group → acidity up; donating group → acidity down.",
+          "o-nitrophenol ka exception: intramolecular H-bonding H release ko rokta hai, isliye p-nitrophenol se kam acidic."
+        ]
+      },
+      {
+        "heading": "Distinction tests ek jagah",
+        "points": [
+          "Lucas test → 1°/2°/3° alcohol; FeCl₃ → phenol (violet); Br₂ water → phenol (white ppt); Na metal → alcohol (H₂ gas).",
+          "Iodoform test → ethanol/methyl ketone (yellow ppt CHI₃); Tollens → aldehyde.",
+          "Ye table exam me 3 marks ka direct question hota hai — ratta nahi, mechanism se yaad karo."
+        ]
+      },
+      {
+        "heading": "Real-life connections",
+        "points": [
+          "Sanitizer ka kaam ethanol/propanol protein ko denature karke karta hai.",
+          "Antifreeze ethylene glycol ka freezing point depression colligative property ka practical use hai.",
+          "Glycerol soap industry ka byproduct hai; nitroglycerine medicine aur explosive dono hai (dose matters).",
+          "Aspirin synthesis phenol (Kolbe reaction) → salicylic acid → acetylation ka poora route hai."
+        ]
+      }
+    ],
+    "mistakes": [
+      "Phenol ko aromatic alcohol kehna — benzyl alcohol aromatic alcohol hai, phenol alag class hai.",
+      "o-nitrophenol ko p-nitrophenol se zyada acidic batana (intramolecular H-bond galti karti hai).",
+      "Williamson synthesis me 3° halide use karna — wahan elimination product banega.",
+      "Lucas test ka result heat lagakar yaad karna — test sirf room temperature pe valid hai."
+    ],
+    "strategy": [
+      "Teen families ka comparison chart banao: boiling point, solubility, acidity, reactions — ek page me pura chapter.",
+      "Saare named reactions (Lucas, Kolbe, Reimer-Tiemann, Williamson, Fischer, Victory-Meyer) ek card pe likho with reagent + product.",
+      "Distinction tests 15 practice karo — board me 100% isi type ka question aata hai.",
+      "Oxidation reactions ka flowchart banao (1°, 2°, 3°, phenol) — aldehyde/ketone/acid ka selection clear ho jaayega."
+    ],
+    "subject": "Chemistry",
+    "classLevel": "Class 12",
+    "exams": [
+      "JEE Main",
+      "NEET UG",
+      "CBSE Class 12"
+    ]
+  }
 ]

@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { useChapterKnowledge } from '../../data/chapterKnowledge';
 import { normalizeChapterKey } from '../../lib/chapterContent';
+import { A4_LANDSCAPE, planPrintSheets } from '../../lib/mindMapPrint';
 import { MindMapPoster } from './MindMapPoster';
 import { Maximize2, Printer, X, BookOpen } from 'lucide-react';
 import { Button } from '../ui/Button';
@@ -86,17 +87,46 @@ export const MindMapLibrary: React.FC<MindMapLibraryProps> = ({ classLevel, subj
     />
   ) : null;
 
-  /** Print / Save-as-PDF: a dedicated window with only the poster, so the
-   *  browser's print dialog produces a clean A4 landscape sheet. */
+  /** Print / Save-as-PDF: a dedicated window with only the poster.
+   *
+   *  A chapter that fits A4 landscape prints as a single sheet. A "detailed"
+   *  chapter grew a taller sheet on purpose (the engine refuses to shrink type
+   *  below the readable floor), so we tile it: the poster is drawn at one
+   *  fixed scale and each page shows the next horizontal band, A3 landscape.
+   *  Nothing is clipped and nothing is miniaturised to a blur. */
   const printPoster = () => {
-    const svg = document.getElementById('sc-mindmap-poster');
-    if (!svg) return;
+    const svgElement = document.getElementById('sc-mindmap-poster')?.querySelector('svg');
+    if (!svgElement) return;
     const w = window.open('', '_blank', 'width=1200,height=900');
     if (!w) return;
+
+    const [, , posterW, posterH] = (svgElement.getAttribute('viewBox') || '0 0 1680 1188')
+      .split(/\s+/)
+      .map(Number);
+    const plan = planPrintSheets(posterW, posterH);
+    const { boxWidth, boxHeight, mmPerUnit, sliceWidth, bandUnits, sheets: pages } = plan;
+    const sheet = (index: number) => {
+      const offset = index * bandUnits * mmPerUnit;
+      return (
+        '<section class="sheet">' +
+        `<div class="band" style="width:${boxWidth}mm;height:${boxHeight}mm">` +
+        `<div class="slice" style="width:${sliceWidth}mm;margin:0 auto;margin-top:${-offset}mm">${svgElement.outerHTML}</div>` +
+        '</div>' +
+        (pages > 1 ? `<p class="foot">Sheet ${index + 1} of ${pages} — cut and join on the marks</p>` : '') +
+        '</section>'
+      );
+    };
+    const body = Array.from({ length: pages }, (_, i) => sheet(i)).join('');
     w.document.write(
       `<!doctype html><html><head><title>${record?.chapter || 'Mind map'}</title>` +
-        '<style>@page{size:A4 landscape;margin:6mm}html,body{margin:0;padding:0}svg{width:100%;height:auto}</style>' +
-        `</head><body>${svg.outerHTML}</body></html>`,
+        `<style>@page{size:${plan.pageSize} landscape;margin:${(A4_LANDSCAPE.height - boxHeight) / 2}mm}` +
+        'html,body{margin:0;padding:0}svg{display:block;width:100%;height:auto}' +
+        `.sheet{page-break-after:always;position:relative}` +
+        `.sheet:last-child{page-break-after:auto}` +
+        '.band{overflow:hidden;position:relative}' +
+        `.foot{position:absolute;left:0;bottom:1mm;margin:0;font:9px system-ui,sans-serif;color:#64748b}` +
+        '</style>' +
+        `</head><body>${body}</body></html>`,
     );
     w.document.close();
     w.focus();
