@@ -954,110 +954,287 @@
   },
   {
     "id": "chem-electrochemistry",
-    "subject": "Chemistry",
     "chapter": "Electrochemistry",
-    "aliases": [],
-    "classLevel": "Class 12",
-    "exams": [
-      "JEE Main",
-      "NEET UG",
-      "CBSE Class 12"
+    "aliases": [
+      "Electrochemistry",
+      "Redox and Electrode Potential",
+      "Galvanic Cells"
     ],
-    "weightage": "JEE Main 1–2 Q · NEET 1–2 Q",
-    "summary": "Galvanic cells and the Nernst equation, relation between E°, ΔG° and K, electrolysis with Faraday's laws, and conductance (κ, Λ_m, Kohlrausch). Numericals are short once the cell reaction is written correctly.",
+    "weightage": "JEE Main 2 Q · NEET 2 Q · Boards 7-9 marks",
+    "summary": "Electrochemistry do taraf ka chapter hai: galvanic cell (chemistry se electricity) aur electrolysis (electricity se chemistry). Iska core hai electrode potential, Nernst equation, conductance aur Faraday ke laws — plus numericals jinke formula yaad hi rakhne padte hain.",
     "map": {
-      "label": "Electrochemistry",
+      "label": "Electrochemistry — Chapter Map",
       "children": [
         {
-          "label": "Galvanic cells",
+          "label": "Galvanic cell ka basic setup",
+          "note": "Spontaneous reaction se bijli — Daniell cell iska standard example.",
           "children": [
             {
-              "label": "Anode oxidation (−), cathode reduction (+)"
+              "label": "Galvanic (voltaic) cell: spontaneous redox reaction se electrical energy nikalti hai"
             },
             {
-              "label": "E°cell = E°cathode − E°anode"
+              "label": "Daniell cell: Zn|Zn²⁺(1 M)||Cu²⁺(1 M)|Cu — Zn anode (−), Cu cathode (+)"
             },
             {
-              "label": "Salt bridge, cell notation"
+              "label": "Anode pe oxidation (Zn → Zn²⁺ + 2e⁻), cathode pe reduction (Cu²⁺ + 2e⁻ → Cu); electron bahar ke circuit se chalte hain"
             },
             {
-              "label": "SHE E° = 0"
+              "label": "Salt bridge (KCl ya KNO₃ in agar-agar): charge balance rakhta hai, ion migration se circuit complete hota hai"
+            },
+            {
+              "label": "Cell notation me single line = phase boundary, double line = salt bridge"
+            },
+            {
+              "label": "E°cell = E°cathode − E°anode = E°right − E°left — hamesha reduction potentials use karo"
+            },
+            {
+              "label": "Standard E°cell positive ho to reaction spontaneous hai (ΔG° = −nFE°cell)"
+            },
+            {
+              "label": "Conventional current bahar se cathode se anode ki taraf flow karta hai — electron ka ulta"
+            }
+          ]
+        },
+        {
+          "label": "Electrode potential aur SHE",
+          "note": "Kaunsa electrode kaisa behave karega — yeh reference ke barabar tay hota hai.",
+          "children": [
+            {
+              "label": "Electrode potential = electrode aur solution ke beech ka electrical potential difference"
+            },
+            {
+              "label": "Standard hydrogen electrode (SHE): Pt|H₂(1 atm)|H⁺(1 M), E° = 0.00 V — sab isi se measure hota hai"
+            },
+            {
+              "label": "SRP zyada positive = reduction ki zyada tendency (upar wala electrode cathode banega)"
+            },
+            {
+              "label": "Zn ka E° = −0.76 V, Cu ka +0.34 V: isliye Zn oxidise hota hai aur Cu reduce hota hai"
+            },
+            {
+              "label": "Electrochemical series: Li < K < Ca < Mg < Al < Zn < Fe < Ni < Pb < H < Cu < Ag < Au"
+            },
+            {
+              "label": "Series me upar wale strong reducing agents hain, neeche wale strong oxidising (F₂ sabse strong oxidiser)"
+            },
+            {
+              "label": "Koi metal H₂ se upar ho to dilute acid se hydrogen nikaal sakta hai (Cu, Ag nahi nikaalte)"
             }
           ]
         },
         {
           "label": "Nernst equation",
+          "note": "Nonstandard concentration pe cell voltage kitna hoga.",
           "children": [
             {
-              "label": "E = E° − (0.059/n) log Q"
+              "label": "E_cell = E°_cell − (0.059/n)·log Q (298 K pe, Q = reaction quotient)"
             },
             {
-              "label": "Concentration cells E° = 0"
+              "label": "Daniell jaisa cell (Zn + Cu²⁺) me Q = [Zn²⁺]/[Cu²⁺] — solids aur pure liquids Q me nahi aate"
             },
             {
-              "label": "At equilibrium E = 0 ⇒ log K = nE°/0.059"
+              "label": "Concentration ghatne se electrode potential badalta hai: Nernst ka direct application"
+            },
+            {
+              "label": "Equilibrium pe E_cell = 0 aur Q = K, isliye log K = nE°cell/0.059"
+            },
+            {
+              "label": "Cell potential temperature pe bhi depend karta hai (RT/nF wala term)"
+            },
+            {
+              "label": "Gibbs energy ka connection: ΔG = −nFE aur ΔG° = −nFE°; spontaneous ke liye E positive chahiye"
+            },
+            {
+              "label": "ΔG = ΔG° + RT ln Q se Nernst derive hota hai — ek hi cheez do tareeke se likhi jaati hai"
             }
           ]
         },
         {
-          "label": "Thermodynamics",
+          "label": "Conductance aur Kohlrausch",
+          "note": "Ionic solutions ka ohms law — strong vs weak electrolyte ka farq.",
           "children": [
             {
-              "label": "ΔG° = −nFE°"
+              "label": "Conductance G = 1/R; conductivity κ = G·(l/A), unit S/m ya S/cm"
             },
             {
-              "label": "ΔS = nF(dE/dT)"
+              "label": "Molar conductivity Λm = κ/molarity × 1000 (units S cm² mol⁻¹)"
             },
             {
-              "label": "Spontaneous if E° > 0"
+              "label": "Λm dilution ke saath badhta hai: strong me thoda (ionic mobility), weak me bahut (dissociation badhta hai)"
+            },
+            {
+              "label": "Kohlrausch law: Λ°m = ν₊λ°₊ + ν₋λ°₋ — infinite dilution pe molar conductivity"
+            },
+            {
+              "label": "Weak electrolyte ka Λ°m Kohlrausch law se nikalta hai, direct measurement se nahi (kaise? graph extrapolate karke)"
+            },
+            {
+              "label": "Degree of dissociation α = Λm/Λ°m; weak electrolyte ke liye Ka = Cα²/(1 − α)"
+            },
+            {
+              "label": "Strong vs weak ka difference: NaCl pura dissociated, CH₃COOH partially — isliye Λm vs √C ka graph different hota hai"
             }
           ]
         },
         {
-          "label": "Electrolysis",
+          "label": "Faraday ke electrolysis laws",
+          "note": "Electrolysis me kitna metal niklega — charge ka hisaab.",
           "children": [
             {
-              "label": "w = ZIt = MIt/nF"
+              "label": "Faraday ka pehla law: m = Z·I·t, jahan Z = electrochemical equivalent"
             },
             {
-              "label": "Faraday = 96500 C"
+              "label": "Doosra law: same charge se different metals ka mass unke equivalent mass ke proportional hota hai"
             },
             {
-              "label": "Cathode: higher E° reduced first; anode: Cl⁻ over H₂O (O₂ overpotential)"
+              "label": "1 faraday (F) = 96500 C = 1 mole electrons"
             },
             {
-              "label": "Brine, water, CuSO₄ with Cu vs Pt electrodes"
+              "label": "Charge ko moles me convert karo: Q/96500 = moles of electrons, phir stoichiometry se product ka amount"
+            },
+            {
+              "label": "Electrolysis of molten NaCl: cathode pe Na, anode pe Cl₂; aqueous NaCl me cathode pe H₂ (kyunki H₂O ka potential favourable)"
+            },
+            {
+              "label": "Products ka order overpotential aur concentration pe depend karta hai (H₂ vs Na ka classic confusion)"
+            },
+            {
+              "label": "Electroplating, refining (Cu ka electrolytic refining) aur chlor-alkali process isi law pe chalte hain"
             }
           ]
         },
         {
-          "label": "Conductance",
+          "label": "Batteries aur fuel cells",
+          "note": "Primary, secondary aur fuel cell — chemistry ka practical side.",
           "children": [
             {
-              "label": "κ = G × (l/A) = G × cell constant"
+              "label": "Primary cell (dry cell, Leclanché): reaction irreversible, recharge nahi hoti"
             },
             {
-              "label": "Λ_m = 1000κ/M"
+              "label": "Dry cell: Zn anode, MnO₂ + carbon cathode, NH₄Cl + ZnCl₂ paste; 1.5 V deta hai"
             },
             {
-              "label": "Kohlrausch: Λ°_m = ν₊λ°₊ + ν₋λ°₋"
+              "label": "Mercury cell: alkaline, long life, hearing aid/electronics me use, mercury ko environment hazard"
             },
             {
-              "label": "Weak electrolyte: α = Λ_m/Λ°_m, K = Cα²/(1−α)"
+              "label": "Lead-acid battery: secondary (rechargeable), Pb|PbO₂ in H₂SO₄, 6 cells → 12 V, car me use"
+            },
+            {
+              "label": "Nickel-cadmium aur lithium-ion battery: portable electronics; lithium-ion ka high energy density"
+            },
+            {
+              "label": "Fuel cell: H₂ + O₂ → H₂O, sirf paani ka emission; alkaline fuel cell me electrolyte hot KOH"
+            },
+            {
+              "label": "Fuel cell ka fayda: Carnot limit se bacha ja sakta hai, aur fuel continuous feed hota hai"
             }
           ]
         },
         {
-          "label": "Batteries & corrosion",
+          "label": "Corrosion aur prevention",
+          "note": "Rust ka electrochemical logic aur usko rokne ke tarike.",
           "children": [
             {
-              "label": "Lead storage, dry cell, fuel cell (H₂–O₂)"
+              "label": "Rusting = electrochemical process: anodic area pe Fe → Fe²⁺ + 2e⁻, cathodic area pe O₂/H⁺ reduce"
             },
             {
-              "label": "Rusting: Fe → Fe²⁺, O₂ reduced"
+              "label": "Rust ke liye paani + oxygen dono chahiye; isliye dry aur painted iron safer hai"
             },
             {
-              "label": "Galvanisation, sacrificial anode"
+              "label": "Galvanic series me Fe ke sath zyada reactive metal (Zn) lagane se protection (galvanisation)"
+            },
+            {
+              "label": "Cathodic protection: zyada active metal ko sacrificial anode banao (ship ke hull pe Zn blocks)"
+            },
+            {
+              "label": "Corrosion ka rate: H⁺ concentration, dissolved O₂, impurities (impure metal jaldi rust karta hai; electrolytic cell ban jaata hai)"
+            },
+            {
+              "label": "Passivity: Al, Cr aur stainless steel me oxide layer banti hai jo aage oxidation rok deti hai"
+            },
+            {
+              "label": "Protection ke tareeke: paint, oil/grease coating, alloying (stainless steel), galvanisation, cathodic protection"
+            }
+          ]
+        },
+        {
+          "label": "Numericals ka pattern",
+          "note": "Kaunsi formula kab — yahan selection hi marks deta hai.",
+          "children": [
+            {
+              "label": "Mass of product: m = (M/nF)·I·t — M/n = equivalent mass; yaad rakhne layak form"
+            },
+            {
+              "label": "Cell voltage: E_cell = E°cell − (0.059/n) log Q; Q ko carefully likho (pure solids skip)"
+            },
+            {
+              "label": "Equilibrium constant: log K = nE°cell/0.059 (298 K) — direct question aata hai"
+            },
+            {
+              "label": "ΔG = −nFE, jahan F = 96500 C/mol; unit joules me convert karne ke liye E volts me use karo"
+            },
+            {
+              "label": "Conductivity se molar conductivity: Λm = 1000κ/C (C mol/L me), units ka dhyan rakho"
+            },
+            {
+              "label": "Weak electrolyte Ka se α, aur α se Λm — ya ulta; teeno ko link karke ek hi answer nikalta hai"
+            },
+            {
+              "label": "Time-based questions: t = Q/I ko seconds me convert karo, aur I const maan lo (warna average)"
+            }
+          ]
+        },
+        {
+          "label": "Confusions aur exam traps",
+          "note": "Electrochemistry me sign aur convention ki galtiyan sabse common hain.",
+          "children": [
+            {
+              "label": "Anode hamesha oxidation hi hota hai — galvanic cell me bhi, electrolytic cell me bhi (charge ka sign badal jaata hai)"
+            },
+            {
+              "label": "Galvanic me anode negative hai, electrolytic me anode positive — yeh sign convention question me pakadna zaroori hai"
+            },
+            {
+              "label": "E°cell = E°cathode − E°anode; dono ko add karna galat hai (reduction potentials hi use karo)"
+            },
+            {
+              "label": "Nernst me Q me pure solid/liquid nahi aate; gases ka partial pressure lagta hai"
+            },
+            {
+              "label": "Conductivity dilution pe ghatti hai par molar conductivity badhti hai — dono ulta behaviour hote hain"
+            },
+            {
+              "label": "Kohlrausch law weak electrolyte ke Λ°m ke liye use hota hai, measurement se nahi"
+            },
+            {
+              "label": "Faraday numericals me \"n\" (electrons) confirm karo: Ag ke liye 1, Cu (Cu²⁺) ke liye 2, Al ke liye 3"
+            },
+            {
+              "label": "Cell potential E positive hai to reaction spontaneous — ΔG negative; kuch questions umgekehrt poochhte hain (electrolytic ka example deke)"
+            }
+          ]
+        },
+        {
+          "label": "Real life aur industry",
+          "note": "Yeh chapter industries ka backbone hai.",
+          "children": [
+            {
+              "label": "Battery: mobile, laptop, car — sab electrochemistry ke products hain"
+            },
+            {
+              "label": "Electroplating: jewellery par sona/chandi ka coating, aur iron pe zinc (galvanisation)"
+            },
+            {
+              "label": "Chlor-alkali process: NaCl electrolysis se NaOH, Cl₂ aur H₂ — industry ka foundation"
+            },
+            {
+              "label": "Aluminium extraction (Hall-Héroult) electrolysis se hota hai; isliye aluminium smelter zyada bijli khaate hain"
+            },
+            {
+              "label": "Sensor aur pH meter: glass electrode ka potential H⁺ concentration pe depend karta hai"
+            },
+            {
+              "label": "Biological systems: nerve signal aur energy production (ATP) me bhi ion gradient aur potential ka kaam hai"
             }
           ]
         }
@@ -1065,193 +1242,420 @@
     },
     "formulas": [
       {
-        "name": "Standard cell potential",
-        "expr": "E°cell = E°(cathode) − E°(anode)  [both as reduction potentials]",
-        "note": "Positive E° ⇒ spontaneous"
+        "name": "Cell potential from electrode potentials",
+        "expr": "E°cell = E°cathode − E°anode = E°right − E°left",
+        "note": "Reduction potentials use karo; sign matter karta hai"
       },
       {
-        "name": "Nernst equation (25 °C)",
-        "expr": "E = E° − (0.0591/n) log Q",
-        "note": "Q uses products/reactants of the cell reaction; solids and pure liquids = 1"
+        "name": "Gibbs energy relation",
+        "expr": "ΔG° = −nFE°cell",
+        "note": "E positive → ΔG negative → spontaneous"
       },
       {
-        "name": "E°, ΔG° and K",
-        "expr": "ΔG° = −nFE°;  log K = nE°/0.0591",
-        "note": "F = 96500 C/mol"
+        "name": "Nernst equation",
+        "expr": "E_cell = E°cell − (0.059/n) log Q",
+        "note": "298 K pe; Q me pure solids/liquids nahi"
       },
       {
-        "name": "Faraday's laws",
-        "expr": "w = (M/nF)·I·t;  equivalents deposited = It/96500",
-        "note": "Same charge deposits equal equivalents of different substances"
+        "name": "Equilibrium constant",
+        "expr": "log K = n E°cell / 0.059",
+        "note": "Equilibrium pe E = 0, Q = K"
       },
       {
-        "name": "Conductivity relations",
-        "expr": "κ = G·(l/A);  Λ_m = κ × 1000/M (S cm² mol⁻¹)",
-        "note": "κ in S cm⁻¹, M in mol L⁻¹"
+        "name": "Conductivity",
+        "expr": "κ = G · (l/A) = (1/R)(l/A)",
+        "note": "Unit S cm⁻¹; dilution se ghatti hai"
       },
       {
-        "name": "Kohlrausch's law",
-        "expr": "Λ°_m(AB) = λ°(A⁺) + λ°(B⁻);  Λ°_m(CH₃COOH) = Λ°(CH₃COONa) + Λ°(HCl) − Λ°(NaCl)",
-        "note": "For weak electrolytes Λ° obtained indirectly"
+        "name": "Molar conductivity",
+        "expr": "Λm = (κ × 1000) / M",
+        "note": "M mol L⁻¹ me; units S cm² mol⁻¹"
       },
       {
-        "name": "Debye–Hückel–Onsager",
-        "expr": "Λ_m = Λ°_m − A√C (strong electrolytes)",
-        "note": "Λ_m vs √C is linear"
+        "name": "Kohlrausch law",
+        "expr": "Λ°m = ν₊λ°₊ + ν₋λ°₋",
+        "note": "Weak electrolytes ka limiting value isse nikalta hai"
       },
       {
-        "name": "Weak electrolyte dissociation",
-        "expr": "α = Λ_m/Λ°_m;  K_a = Cα²/(1 − α)",
-        "note": "Combine with Ostwald's law"
+        "name": "Degree of dissociation",
+        "expr": "α = Λm / Λ°m",
+        "note": "Weak electrolyte ke liye; Ka = Cα²/(1 − α)"
       },
       {
-        "name": "Concentration cell",
-        "expr": "E = (0.0591/n) log(C₂/C₁)",
-        "note": "Electrons flow to make concentrations equal"
+        "name": "Moles of electrons from charge",
+        "expr": "n(e⁻) = Q / 96500, Q = I × t",
+        "note": "1 F = 96500 C exactly jaisa use hota hai"
+      },
+      {
+        "name": "Faraday's first law",
+        "expr": "m = Z I t = (M / nF) I t",
+        "note": "m gram me, t seconds me, I ampere me"
+      },
+      {
+        "name": "Temperature form of Nernst",
+        "expr": "E = E° − (RT/nF) ln Q",
+        "note": "298 K pe 2.303RT/F = 0.059 V"
       }
     ],
     "notes": [
       {
-        "heading": "Building the cell",
+        "heading": "Chapter ka skeleton",
         "points": [
-          "Higher reduction potential half-cell is the cathode; write the overall reaction to fix n.",
-          "Cell notation: anode | anode electrolyte || cathode electrolyte | cathode.",
-          "Multiplying a half-reaction does not change E°, but ΔG° scales with n."
+          "Aadha chapter galvanic cell hai (chemistry → electricity) aur aadha electrolysis (electricity → chemistry).",
+          "Dono me same language: anode = oxidation, cathode = reduction, E° values se spontaneity decide hoti hai.",
+          "Numericals teen tarah ke hote hain: potential (Nernst/K), conductance (Λm), aur Faraday (mass/time)."
         ]
       },
       {
-        "heading": "Electrolysis products",
+        "heading": "Sign conventions — exam ka favourite trap",
         "points": [
-          "At the cathode the species with the higher reduction potential is reduced (Cu²⁺ before H⁺; Na⁺ never in water).",
-          "At the anode, Cl⁻ oxidises before water in brine because of the overpotential of O₂.",
-          "Active electrodes (Cu in CuSO₄): anode itself dissolves — concentration stays constant."
+          "Galvanic cell me anode negative hota hai kyunki wahan electrons collect hote hain; electrolytic me anode positive hota hai.",
+          "E°cell = E°cathode − E°anode likhne se sign ki galti nahi hoti — dono ko add mat karo.",
+          "Standard electrode potentials hamesha reduction ki taraf likhe jaate hain (SHE = 0 V reference)."
         ]
       },
       {
-        "heading": "Conductance trends",
+        "heading": "Graphs aur behaviour",
         "points": [
-          "κ decreases on dilution (fewer ions per cm³), Λ_m increases (better ion mobility/dissociation).",
-          "Λ_m of weak electrolytes rises steeply at high dilution; strong electrolytes rise gently.",
-          "H⁺ and OH⁻ have anomalously high λ° (Grotthuss mechanism)."
+          "Λm vs √C: strong electrolyte me straight line (Debye-Hückel), weak me tez rise.",
+          "Conductivity vs concentration: κ badhta hai maximum tak phir ghatta hai (ion-ion interaction).",
+          "Nernst ka log Q term: Q badhne se E ghatta hai — isliye exhausted cell ka voltage gir jaata hai."
+        ]
+      },
+      {
+        "heading": "Real-life aur industrial hook",
+        "points": [
+          "Lithium-ion battery ka whole research field isi chapter ke concepts pe chalta hai.",
+          "Galvanisation iron ko rust se bachata hai kyunki Zn pehle oxidise hota hai (sacrificial protection).",
+          "Electrolysis se aluminium aur chlorine ka industrial production hota hai — bijli ka kharcha commercial decision hai.",
+          "pH meter, heartbeat sensor aur nerve signal — sab ion gradients aur potentials ka practical form hain."
         ]
       }
     ],
     "mistakes": [
-      "Reversing the sign of E° when the anode reaction is written as oxidation and then also subtracting.",
-      "Using n from a half-reaction instead of the balanced overall reaction in Nernst.",
-      "Forgetting to convert time to seconds in Faraday's law."
+      "Galvanic aur electrolytic cell me anode/cathode ke signs ulta likh dena.",
+      "Nernst ke Q me solid metals aur pure liquids ko include karna.",
+      "E°cell nikalte waqt dono electrode potentials ko add kar dena.",
+      "Faraday numericals me n (electrons) galat lena — Cu ke liye 1 maan lena."
     ],
     "strategy": [
-      "Memorise the 0.0591 and 96500 constants and the ΔG°–E°–K triangle.",
-      "Practise Nernst problems with concentration ratios and with pH (hydrogen electrode).",
-      "Learn 6 electrolysis cases (NaCl aq/molten, H₂O, CuSO₄ Pt/Cu, AgNO₃) as a table."
-    ]
-  },
-  {
-    "id": "chem-chemical-kinetics",
-    "subject": "Chemistry",
-    "chapter": "Chemical Kinetics",
-    "aliases": [
-      "Kinetics"
+      "Electrochemical series ek lambe card pe likho with E° values — 90% questions yahi se ban jaate hain.",
+      "Nernst + log K + ΔG teeno ko ek hi example (Daniell cell) pe calculate karke dekho.",
+      "Conductance wale numericals ki 20 practice karo; units (S cm⁻¹ vs S m⁻¹) ki galti yahin hoti hai.",
+      "Battery/fuel cell/corrosion ke one-liners learn karo — board me 3-5 marks ke short answer isi se aate hain."
     ],
+    "subject": "Chemistry",
     "classLevel": "Class 12",
     "exams": [
       "JEE Main",
       "NEET UG",
       "CBSE Class 12"
+    ]
+  },
+  {
+    "id": "chem-chemical-kinetics",
+    "chapter": "Chemical Kinetics",
+    "aliases": [
+      "Chemical Kinetics",
+      "Rate of Reaction",
+      "Order and Molecularity"
     ],
-    "weightage": "JEE Main 1–2 Q · NEET 1–2 Q",
-    "summary": "Rate law from data, integrated rate equations (zero and first order) with half-life, and the Arrhenius equation for temperature dependence. Almost all numericals are first-order — log arithmetic must be quick.",
+    "weightage": "JEE Main 1-2 Q · NEET 2 Q · Boards 6-8 marks",
+    "summary": "Reaction kitni tez chal rahi hai aur kyun — rate law, order, integrated rate equations, Arrhenius (temperature ka effect) aur collision theory. Numericals aur graphs ka chapter, plus catalysis.",
     "map": {
-      "label": "Chemical Kinetics",
+      "label": "Chemical Kinetics — Chapter Map",
       "children": [
         {
-          "label": "Rate",
+          "label": "Rate of reaction ka meaning",
+          "note": "Concentration kitni tezi se badal rahi hai — sign aur units dhyan se.",
           "children": [
             {
-              "label": "rate = −(1/a)d[A]/dt = (1/c)d[C]/dt"
+              "label": "Rate = concentration change / time; instantaneous rate ke liye dc/dt use karte hain"
             },
             {
-              "label": "Average vs instantaneous"
+              "label": "Rate always positive hoti hai: reactant ke liye −d[R]/dt, product ke liye +d[P]/dt"
             },
             {
-              "label": "Units of k: (mol/L)^(1−n) s⁻¹"
+              "label": "Reaction ke coefficient se rate divide karte hain: aA → bB me rate = −(1/a)d[A]/dt = +(1/b)d[B]/dt"
+            },
+            {
+              "label": "Rate ka unit mol L⁻¹ s⁻¹ (overall rate ke liye) — order ke saath individual rate constant ka unit badalta hai"
+            },
+            {
+              "label": "Instantaneous rate = graph pe tangent ka slope (concentration vs time curve)"
+            },
+            {
+              "label": "Average rate = Δ[R]/Δt; instantaneous rate limit me derivative ban jaata hai"
+            },
+            {
+              "label": "Rate measurement ke methods: physical (spectroscopy, conductivity, pressure) ya chemical (titration quench)"
             }
           ]
         },
         {
-          "label": "Rate law & order",
+          "label": "Rate law, order aur molecularity",
+          "note": "Experimental law vs theoretical concept — dono alag cheez hain.",
           "children": [
             {
-              "label": "rate = k[A]ˣ[B]ʸ, order = x + y (experimental)"
+              "label": "Rate law: rate = k[A]^x[B]^y — x aur y experimentally nikalte hain, balanced equation se nahi"
             },
             {
-              "label": "Molecularity from elementary step only"
+              "label": "Order = x + y (experimental); molecularity = reaction me participate karne wale species ki number (theoretical)"
             },
             {
-              "label": "Rate-determining step"
+              "label": "Order zero, fractional ya negative ho sakta hai; molecularity hamesha positive integer"
             },
             {
-              "label": "Pseudo-first order (ester hydrolysis)"
+              "label": "Rate constant k ka value temperature ke saath badhta hai, concentration se independent hota hai"
+            },
+            {
+              "label": "Order ka nikalne ka tareeka: initial rate method — concentration double karo aur rate ka change dekho"
+            },
+            {
+              "label": "Rate-determining step (slowest step) hi overall rate law deta hai (mechanism questions ka core)"
+            },
+            {
+              "label": "Elementary reaction me order = molecularity; complex reaction me yeh match nahi karta"
             }
           ]
         },
         {
-          "label": "Zero order",
+          "label": "Zero order reaction",
+          "note": "Rate concentration se independent — jab surface ya catalyst saturate ho.",
           "children": [
             {
-              "label": "[A] = [A]₀ − kt"
+              "label": "Rate = k; integrated form [A] = [A]₀ − kt"
             },
             {
-              "label": "t½ = [A]₀/2k"
+              "label": "Graph [A] vs t: straight line with negative slope (slope = −k)"
             },
             {
-              "label": "Enzyme, surface reactions"
+              "label": "Half-life t½ = [A]₀/2k — initial concentration pe depend karta hai"
+            },
+            {
+              "label": "Examples: surface-catalysed reactions (H₂ + Cl₂ on Pt), photochemical reactions (H₂ + Cl₂ in sunlight)"
+            },
+            {
+              "label": "Units of k: mol L⁻¹ s⁻¹ (concentration/time)"
+            },
+            {
+              "label": "Zero order me concentration zero ho sakti hai certain time pe — phir reaction theoretically ruk jaata hai"
+            },
+            {
+              "label": "Reaction complete hone ka time = [A]₀/k — exam me isse direct question aata hai"
             }
           ]
         },
         {
-          "label": "First order",
+          "label": "First order reaction",
+          "note": "Sabse zyada numericals isi ka — half-life concentration se independent.",
           "children": [
             {
-              "label": "k = (2.303/t) log([A]₀/[A])"
+              "label": "Rate = k[A]; integrated form: ln([A]₀/[A]) = kt, ya k = (2.303/t)·log([A]₀/[A])"
             },
             {
-              "label": "t½ = 0.693/k (independent of [A]₀)"
+              "label": "Graph ln[A] vs t: straight line (slope = −k); [A] vs t exponential decay"
             },
             {
-              "label": "t_99.9% = 10 t½"
+              "label": "Half-life t½ = 0.693/k — concentration se independent (isliye first-order ka signature)"
             },
             {
-              "label": "Radioactive decay"
+              "label": "Radioactive decay first order hota hai; 99.9% completion ka time ≈ 10 half-lives"
+            },
+            {
+              "label": "k ka unit s⁻¹ (time inverse)"
+            },
+            {
+              "label": "Fraction remaining: [A]/[A]₀ = e^(−kt); 3 half-lives ke baad 12.5% bacha"
+            },
+            {
+              "label": "Pseudofirst order: agar ek reactant bahut excess me ho to order effectively 1 ho jaata hai (hydrolysis of ester)"
             }
           ]
         },
         {
-          "label": "Temperature",
+          "label": "Second order aur higher orders",
+          "note": "Do molecules ka milna zaroori — plot selection ka question.",
           "children": [
             {
-              "label": "k = A e^(−Ea/RT)"
+              "label": "Rate = k[A]² (ya k[A][B]); integrated form 1/[A] = 1/[A]₀ + kt"
             },
             {
-              "label": "log(k₂/k₁) = (Ea/2.303R)(1/T₁ − 1/T₂)"
+              "label": "Graph 1/[A] vs t straight line (slope = k) — yahi second order ki pehchaan hai"
             },
             {
-              "label": "Rate ~doubles per 10 °C"
+              "label": "Half-life t½ = 1/(k[A]₀) — initial concentration ke inversely proportional"
             },
             {
-              "label": "Catalyst lowers Ea, same ΔH"
+              "label": "k ka unit L mol⁻¹ s⁻¹"
+            },
+            {
+              "label": "Agar A aur B alag hain aur concentrations equal hain to simplified form kaam karta hai"
+            },
+            {
+              "label": "Third order reactions rare hain; molecularity 3 wale elementary steps bahut kam milte hain"
+            },
+            {
+              "label": "Order ka determination: linear plot dhundo ([A] vs t → zero, ln[A] vs t → first, 1/[A] vs t → second)"
             }
           ]
         },
         {
-          "label": "Collision theory",
+          "label": "Temperature ka asar — Arrhenius",
+          "note": "Har 10°C pe rate lagbhag double — iska mathematical form.",
           "children": [
             {
-              "label": "Threshold energy, orientation factor P"
+              "label": "Arrhenius: k = A·e^(−Ea/RT), jahan A = frequency factor, Ea = activation energy"
             },
             {
-              "label": "k = P Z e^(−Ea/RT)"
+              "label": "log k = log A − Ea/(2.303RT) — log k vs 1/T straight line with slope −Ea/2.303R"
+            },
+            {
+              "label": "Temperature badhne se k badhta hai kyunki fraction of molecules with energy ≥ Ea badhta hai"
+            },
+            {
+              "label": "Threshold energy vs activation energy: Ea = threshold energy − average energy of molecules"
+            },
+            {
+              "label": "Do temperatures ka data diya ho to Ea nikalna: log(k₂/k₁) = Ea/2.303R · (T₂−T₁)/(T₁T₂)"
+            },
+            {
+              "label": "Catalyst Ea ko giraata hai (naya path deta hai) par ΔH nahi badalta"
+            },
+            {
+              "label": "Ea 0 ke aas-paas ho to rate temperature se lagbhag independent ho jaata hai"
+            }
+          ]
+        },
+        {
+          "label": "Collision theory aur mechanism",
+          "note": "Sab collisions successful nahi hote — orientation aur energy chahiye.",
+          "children": [
+            {
+              "label": "Collision theory: rate = collision frequency × fraction of effective collisions"
+            },
+            {
+              "label": "Effective collision ke liye molecules me energy ≥ Ea ho aur proper orientation me takraye"
+            },
+            {
+              "label": "Steric factor P: orientation ka effect (sirf energy theory se rate kuch guna zyada aata hai)"
+            },
+            {
+              "label": "Unimolecular reactions me Lindemann mechanism explain karta hai ki pressure ke saath order badal sakta hai"
+            },
+            {
+              "label": "Mechanism ke steps ka sum overall reaction dena chahiye; slowest step rate determine karta hai"
+            },
+            {
+              "label": "Intermediate species (radical, complex) mechanism me show karo, catalyst ko reactant side pe likho aur product me wapas laao"
+            },
+            {
+              "label": "Chain reactions (H₂ + Br₂) me initiation, propagation, termination steps likhne padte hain"
+            }
+          ]
+        },
+        {
+          "label": "Catalysis ka light version",
+          "note": "Catalyst rate badhata hai par khud consume nahi hota.",
+          "children": [
+            {
+              "label": "Homogeneous catalyst: same phase me (H₂SO₄ for esterification)"
+            },
+            {
+              "label": "Heterogeneous catalyst: different phase (Fe in Haber process, Pt in Ostwald, Ni in hydrogenation)"
+            },
+            {
+              "label": "Enzyme catalysis: highly specific, Michaelis-Menten kinetics — first order at low substrate, zero order at high"
+            },
+            {
+              "label": "Promoter catalyst ki activity badhata hai (Mo for Fe in Haber); poison/anti-catalyst activity ghataata hai"
+            },
+            {
+              "label": "Autocatalysis: product hi catalyst ban jaata hai (reaction shuru me slow, phir tez)"
+            },
+            {
+              "label": "Catalyst equilibrium ko shift nahi karta, sirf equilibrium tak pahunchne ka time ghataata hai"
+            },
+            {
+              "label": "Shape-selective catalysis (zeolites) aur enzyme specificity modern exam favourite topics hain"
+            }
+          ]
+        },
+        {
+          "label": "Graphs jo directly poochhe jaate hain",
+          "note": "Ek graph se poora chapter test ho jaata hai — pattern yaad rakho.",
+          "children": [
+            {
+              "label": "[A] vs t: zero order straight line, first order exponential, second order hyperbolic"
+            },
+            {
+              "label": "ln[A] vs t straight line → first order (slope = −k)"
+            },
+            {
+              "label": "1/[A] vs t straight line → second order"
+            },
+            {
+              "label": "Rate vs [A]: zero order horizontal line, first order straight through origin, second order parabola"
+            },
+            {
+              "label": "log k vs 1/T: slope = −Ea/2.303R (Arrhenius plot)"
+            },
+            {
+              "label": "Concentration vs time for consecutive reactions (A → B → C): B ka graph maximum se guzarta hai"
+            }
+          ]
+        },
+        {
+          "label": "Confusions aur exam traps",
+          "note": "Kinetics me order aur units ki galtiyan bahut hote hain.",
+          "children": [
+            {
+              "label": "Balanced equation se order likhna galat hai — order sirf experimental rate law se aata hai"
+            },
+            {
+              "label": "Zero order me k ka unit mol L⁻¹ s⁻¹ hota hai; first order me s⁻¹ — unit se hi order pata chal jaata hai"
+            },
+            {
+              "label": "Molecularity kabhi zero ya fractional nahi hoti, par order ho sakti hai"
+            },
+            {
+              "label": "First order ki half-life concentration pe depend nahi karti, zero order ki karti hai — yahi difference question ka banta hai"
+            },
+            {
+              "label": "Arrhenius me log (base 10) aur ln (base e) mix karna — 2.303 ka factor bhoolna sabse common mistake"
+            },
+            {
+              "label": "Catalyst Ea giraata hai par ΔH ya equilibrium constant nahi badalta"
+            },
+            {
+              "label": "t½ ka formula har order me alag hai (0.693/k sirf first order ke liye) — wrong formula sabse mehnga trap hai"
+            },
+            {
+              "label": "Rate constant k concentration se independent hai, rate nahi — dono ko same samajhna galat"
+            }
+          ]
+        },
+        {
+          "label": "Real life aur industry",
+          "note": "Kinetics se hi decide hota hai process kitna profitable hoga.",
+          "children": [
+            {
+              "label": "Refrigerator khana kharab hone se bachata hai kyunki temperature kam karne se rate constant gir jaata hai"
+            },
+            {
+              "label": "Medicine ki expiry date kinetics se nikalte hain (shelf life study)"
+            },
+            {
+              "label": "Haber process me catalyst aur temperature ka trade-off: rate badhane ke liye T badhao, par yield kam ho jaati hai"
+            },
+            {
+              "label": "Nuclear waste ka radioactive decay first order hota hai — half-life se safe storage time decide hota hai"
+            },
+            {
+              "label": "Enzymes body me reactions ko million times tez karte hain (biological catalysis)"
+            },
+            {
+              "label": "Preservatives aur antioxidants food me oxidation ki rate kam karte hain"
             }
           ]
         }
@@ -1259,86 +1663,114 @@
     },
     "formulas": [
       {
-        "name": "Rate expression",
-        "expr": "For aA + bB → cC: rate = −(1/a)d[A]/dt = −(1/b)d[B]/dt = (1/c)d[C]/dt",
-        "note": "Divide by coefficients"
+        "name": "Rate of reaction",
+        "expr": "rate = −(1/a)d[A]/dt = +(1/b)d[B]/dt",
+        "note": "Stoichiometric coefficient se divide karo"
       },
       {
-        "name": "Units of k",
-        "expr": "k units = (mol L⁻¹)^(1−n) s⁻¹;  zero order mol L⁻¹ s⁻¹, first s⁻¹, second L mol⁻¹ s⁻¹",
-        "note": "Identify order from units"
+        "name": "Rate law",
+        "expr": "rate = k[A]^x[B]^y ; order = x + y",
+        "note": "x, y experimental hote hain — equation se nahi"
       },
       {
-        "name": "Zero order",
-        "expr": "[A]_t = [A]₀ − kt;  t½ = [A]₀/(2k)",
-        "note": "[A] vs t linear, slope −k"
+        "name": "Zero order integrated",
+        "expr": "[A] = [A]₀ − k t ; t½ = [A]₀/2k",
+        "note": "Unit of k: mol L⁻¹ s⁻¹"
       },
       {
-        "name": "First order",
-        "expr": "k = (2.303/t) log([A]₀/[A]_t);  [A]_t = [A]₀ e^(−kt);  t½ = 0.693/k",
-        "note": "log[A] vs t linear, slope −k/2.303"
+        "name": "First order integrated",
+        "expr": "k = (2.303/t) log([A]₀/[A]) ; t½ = 0.693/k",
+        "note": "k ka unit s⁻¹; t½ concentration-independent"
       },
       {
-        "name": "First-order completion times",
-        "expr": "t_75% = 2t½;  t_87.5% = 3t½;  t_99% ≈ 6.64 t½;  t_99.9% ≈ 10 t½",
-        "note": "Each half-life halves the remainder"
-      },
-      {
-        "name": "Second order (one reactant)",
-        "expr": "1/[A] − 1/[A]₀ = kt;  t½ = 1/(k[A]₀)",
-        "note": "Half-life inversely proportional to initial concentration"
-      },
-      {
-        "name": "Half-life vs order",
-        "expr": "t½ ∝ [A]₀^(1−n)",
-        "note": "Use to find order from two half-lives"
+        "name": "Second order integrated",
+        "expr": "1/[A] = 1/[A]₀ + k t ; t½ = 1/(k[A]₀)",
+        "note": "Unit of k: L mol⁻¹ s⁻¹"
       },
       {
         "name": "Arrhenius equation",
-        "expr": "k = A e^(−Ea/RT);  log(k₂/k₁) = (Ea/2.303R)·(T₂ − T₁)/(T₁T₂)",
-        "note": "ln k vs 1/T slope = −Ea/R"
+        "expr": "k = A e^(−Ea/RT)",
+        "note": "A = frequency factor; Ea/R kelvin me"
       },
       {
-        "name": "Catalyst effect",
-        "expr": "k_cat/k = e^{(Ea − Ea')/RT}",
-        "note": "Equilibrium constant unchanged"
+        "name": "Arrhenius (log form)",
+        "expr": "log k = log A − Ea/(2.303 R T)",
+        "note": "log k vs 1/T straight line, slope −Ea/2.303R"
+      },
+      {
+        "name": "Two-temperature form",
+        "expr": "log(k₂/k₁) = (Ea/2.303R)(T₂ − T₁)/(T₁T₂)",
+        "note": "Ea nikalne ka fastest route"
+      },
+      {
+        "name": "Temperature rule of thumb",
+        "expr": "rate ≈ doubles for every 10 K rise",
+        "note": "Approximate — Arrhenius se exact value nikalta hai"
+      },
+      {
+        "name": "Fraction remaining (first order)",
+        "expr": "[A]/[A]₀ = e^(−kt)",
+        "note": "3 half-lives ke baad 12.5% bacha"
+      },
+      {
+        "name": "Half-life for nth order",
+        "expr": "t½ ∝ 1/[A]₀^(n−1)",
+        "note": "First order me concentration term gayab ho jaata hai"
       }
     ],
     "notes": [
       {
-        "heading": "Finding order from data",
+        "heading": "Chapter ka skeleton",
         "points": [
-          "Doubling [A] doubles rate → first order in A; quadruples → second; no change → zero.",
-          "Use two experiments where only one concentration changes; take the ratio of rate laws.",
-          "For gas-phase data in pressure terms, p_A = p₀ − x and total pressure P_t = p₀ + x for A → B + C."
+          "Pehle rate likhna seekho (sign + coefficient), phir order nikalna (experiment se), phir integrated equation lagana.",
+          "Order ke hisaab se graph badalta hai — us graph ko dekhkar order turant pehchaan lo.",
+          "Aakhir me temperature ka effect (Arrhenius) aur catalyst/molecularity ka concept."
         ]
       },
       {
-        "heading": "First-order problem patterns",
+        "heading": "Plot pehchaan kar order nikaalo",
         "points": [
-          "Time for a given fraction: t = (2.303/k) log(1/(1 − fraction reacted)).",
-          "Two parallel first-order paths: k_total = k₁ + k₂, product ratio = k₁/k₂.",
-          "Radioactive decay: same equations; activity ∝ number of nuclei."
+          "[A] vs t straight → zero order; ln[A] vs t straight → first; 1/[A] vs t straight → second.",
+          "Half-life constant rahe to first order; half-life concentration ke saath badle to zero/second order.",
+          "Unit of k: s⁻¹ = first order, mol L⁻¹ s⁻¹ = zero order, L mol⁻¹ s⁻¹ = second order — yeh shortcut exam me time bachata hai."
         ]
       },
       {
-        "heading": "Energy profile",
+        "heading": "Arrhenius ka practical matlab",
         "points": [
-          "Ea(forward) − Ea(backward) = ΔH of reaction.",
-          "A catalyst lowers both Ea values equally in magnitude, leaving ΔH and K unchanged.",
-          "Higher Ea means k is more sensitive to temperature."
+          "Har 10°C temperature badhne pe rate lagbhag double ho jaati hai — isliye khana fridge me safe rehta hai.",
+          "Ea bahut zyada ho to reaction practically nahi hoti even room temperature pe (isliye catalyst chahiye).",
+          "log k vs 1/T ka slope se activation energy nikalta hai, aur intercept se frequency factor A."
+        ]
+      },
+      {
+        "heading": "Real-life connections",
+        "points": [
+          "Medicine ki expiry date kinetics (degradation rate) se tay hoti hai.",
+          "Nuclear reactor me decay heat aur waste storage ka time radioactive half-life se nikalta hai.",
+          "Enzymes digestion aur metabolism ko body temperature pe feasible banate hain — kinetic control zindagi ka base hai.",
+          "Industrial process me temperature aur catalyst ka optimum hi profitability decide karta hai."
         ]
       }
     ],
     "mistakes": [
-      "Reading order from stoichiometric coefficients instead of experimental data.",
-      "Using natural log with the 2.303 factor simultaneously.",
-      "Forgetting that t½ of a zero-order reaction depends on the initial concentration."
+      "Balanced chemical equation se order likh dena (order experimental hota hai).",
+      "t½ = 0.693/k ko har order pe use kar dena — yeh sirf first order ka hai.",
+      "Arrhenius me ln aur log mix karna / 2.303 bhoolna.",
+      "k ka unit order ke saath nahi badalna — unit mismatch answer galat kar deta hai."
     ],
     "strategy": [
-      "Practise log values: log 2 = 0.301, log 3 = 0.477, log 5 = 0.699, log 7 = 0.845.",
-      "Memorise the three linear plots (zero, first, second order) and their slopes.",
-      "Do 15 Arrhenius two-temperature problems — an annual PYQ."
+      "Teen orders ka table banao: rate law, integrated form, graph, t½, unit — poora chapter ek page me.",
+      "Graph-based questions ki 15 practice karo (plot → order → k nikalna).",
+      "Arrhenius numericals me temperature hamesha kelvin me convert karo, aur 2.303 factor likhna mat bhoolo.",
+      "Catalysis ke examples (Fe, Pt, Ni, zeolite) ek line me learn karo — board me 2 marks pakke."
+    ],
+    "subject": "Chemistry",
+    "classLevel": "Class 12",
+    "exams": [
+      "JEE Main",
+      "NEET UG",
+      "CBSE Class 12"
     ]
   },
   {
@@ -1549,110 +1981,341 @@
   },
   {
     "id": "chem-coordination",
-    "subject": "Chemistry",
     "chapter": "Coordination Compounds",
-    "aliases": [],
-    "classLevel": "Class 12",
-    "exams": [
-      "JEE Main",
-      "NEET UG",
-      "CBSE Class 12"
+    "aliases": [
+      "Coordination Compounds",
+      "Werner Theory",
+      "Crystal Field Theory"
     ],
-    "weightage": "JEE Main 2 Q · NEET 2 Q (top-3 inorganic)",
-    "summary": "Werner's theory and nomenclature, isomerism, VBT hybridisation, and crystal field theory (splitting, CFSE, colour, magnetism) with the spectrochemical series. CFT questions are the scoring core.",
+    "weightage": "JEE Main 2 Q · NEET 2 Q · Boards 7-9 marks",
+    "summary": "Werner ka theory, nomenclature, isomerism, VBT hybridisation aur crystal field theory (splitting, CFSE, colour, magnetism) — plus stability aur applications. CFT aur naming ke questions har saal aate hain.",
     "map": {
-      "label": "Coordination Compounds",
+      "label": "Coordination Compounds — Chapter Map",
       "children": [
         {
-          "label": "Basics",
+          "label": "Werner ki theory aur basic terms",
+          "note": "Kahan coordination hota hai — double salt se complex alag.",
           "children": [
             {
-              "label": "Central metal, ligands, coordination number"
+              "label": "Coordination compound: central metal ion ke around ligands coordinated hote hain, jo solution me intact rehta hai"
             },
             {
-              "label": "Primary (ionisable) vs secondary valency (Werner)"
+              "label": "Double salt (Mohr's salt) paani me pura dissociate ho jaata hai; complex ion (K₄[Fe(CN)₆]) apni identity rakhta hai"
             },
             {
-              "label": "Denticity, chelate effect, ambidentate (NO₂⁻, SCN⁻)"
+              "label": "Central atom/ion = Lewis acid (electron acceptor), ligand = Lewis base (electron donor)"
+            },
+            {
+              "label": "Coordination number (CN) = central metal se directly judne wale ligand donor atoms ki sankhya"
+            },
+            {
+              "label": "Ligand ke types: monodentate (NH₃, Cl⁻), bidentate (en, ox²⁻), polydentate (EDTA — hexadentate)"
+            },
+            {
+              "label": "Werner ke postulates: (i) primary valence (ionisable), (ii) secondary valence (non-ionisable = CN)"
+            },
+            {
+              "label": "Ambidentate ligand: ek se zyada donor atom par bind kar sakta hai (NO₂⁻ se N ya O, SCN⁻ se S ya N)"
             }
           ]
         },
         {
-          "label": "Nomenclature",
+          "label": "Nomenclature (IUPAC naming)",
+          "note": "Naam likhne ka exact order — yahan marks sabse aasan.",
           "children": [
             {
-              "label": "Ligands alphabetical, then metal"
+              "label": "Cation pehle, anion baad me — jaise [Co(NH₃)₆]Cl₃ = hexaamminecobalt(III) chloride"
             },
             {
-              "label": "Anionic complex: metal + -ate (ferrate, cuprate)"
+              "label": "Ligand alphabetically likho including prefix (amount), phir metal ka naam aur oxidation state Roman numerals me"
             },
             {
-              "label": "Oxidation state in Roman numerals"
+              "label": "Anionic complexes me metal ka naam \"-ate\" se end hota hai: [Ni(CN)₄]²⁻ = tetracyanonickelate(II)"
+            },
+            {
+              "label": "Ligand ke prefix: di, tri, tetra, penta, hexa — bidentate ke liye bis, tris, tetrakis (bracket ke saath)"
+            },
+            {
+              "label": "Oxidation state ka hisaab: overall charge aur ligand charges se metal ka charge nikalta hai"
+            },
+            {
+              "label": "Complex ke saath hydrate ko bhi likhna: [Cr(H₂O)₆]Cl₃ aur [Cr(H₂O)₅Cl]Cl₂·H₂O alag compounds hain"
+            },
+            {
+              "label": "Spelling rule: –ide → –ido, –ite → –ito, –ate → –ato (chloride → chlorido) — aur naam latin root se (Fe = ferrate)"
             }
           ]
         },
         {
-          "label": "Isomerism",
+          "label": "Isomerism ke saare types",
+          "note": "Same formula, different arrangement — yahan 4-6 marks ka question banta hai.",
           "children": [
             {
-              "label": "Structural: ionisation, hydrate, linkage, coordination"
+              "label": "Structural isomerism: ionisation (Cl⁻ andar/bahar), hydration, linkage (ambidentate), coordination (ligand exchange)"
             },
             {
-              "label": "Geometrical: MA₂B₂ square planar (cis/trans), MA₄B₂, MA₃B₃ (fac/mer)"
+              "label": "Ionisation isomerism: [Co(NH₃)₅Br]SO₄ aur [Co(NH₃)₅SO₄]Br — different ions dete hain"
             },
             {
-              "label": "Optical: [M(en)₃], cis-[M(en)₂X₂]"
+              "label": "Coordination isomerism: ligand dono complex ions ke bich badal jaate hain ([Co(NH₃)₆][Cr(CN)₆])"
+            },
+            {
+              "label": "Hydrolysis/hydration isomerism: paani andar ya bahar (CrCl₃·6H₂O ka famous 3-isomer example)"
+            },
+            {
+              "label": "Stereo isomerism: geometrical (cis/trans) aur optical (d/l)"
+            },
+            {
+              "label": "Geometrical: square planar me MA₂B₂ ke 2 isomers; octahedral [MA₄B₂] me cis-trans; [MA₃B₃] me fac-mer"
+            },
+            {
+              "label": "Optical isomerism: octahedral [M(en)₃] type complexes non-superimposable mirror images dete hain (d aur l)"
+            },
+            {
+              "label": "Square planar complexes generally optically inactive hote hain (plane of symmetry)"
             }
           ]
         },
         {
-          "label": "VBT",
+          "label": "VBT — hybridisation aur geometry",
+          "note": "Bonding ka simple model — par magnetism ka prediction limit hai.",
           "children": [
             {
-              "label": "d²sp³ inner orbital (low spin)"
+              "label": "Ligand ke lone pair metal ke empty orbital me donate hote hain (Lewis acid-base)"
             },
             {
-              "label": "sp³d² outer orbital (high spin)"
+              "label": "CN 6 → d²sp³ (octahedral) ya sp³d² (outer orbital); CN 4 → sp³ (tetrahedral) ya dsp² (square planar)"
             },
             {
-              "label": "dsp² square planar, sp³ tetrahedral"
+              "label": "Strong field ligand → pairing → inner orbital (d²sp³, low spin); weak field → outer orbital (sp³d², high spin)"
+            },
+            {
+              "label": "Magnetic moment μ = √(n(n+2)) BM — unpaired electrons ke hisaab se hi-spin/low-spin decide karo"
+            },
+            {
+              "label": "[Ni(CN)₄]²⁻ square planar dsp², diamagnetic; [NiCl₄]²⁻ tetrahedral sp³, paramagnetic (n = 2)"
+            },
+            {
+              "label": "VBT ke limitations: colour ka explanation nahi deta, exact magnetic values nahi deta, square planar vs tetrahedral ka quantitative farq nahi"
+            },
+            {
+              "label": "Isliye CFT aata hai — splitting ke saath quantitative picture deta hai"
             }
           ]
         },
         {
-          "label": "Crystal field theory",
+          "label": "CFT — splitting aur geometry",
+          "note": "Crystal field theory ka poora khiladi — Δ₀ aur CFSE.",
           "children": [
             {
-              "label": "Octahedral: t₂g (−0.4Δ₀), e_g (+0.6Δ₀)"
+              "label": "Ligands ke negative field se d-orbitals ka degenerate level split ho jaata hai"
             },
             {
-              "label": "Tetrahedral: e below t₂, Δt = 4/9 Δ₀"
+              "label": "Octahedral: t₂g (lower, 3 orbitals) aur eg (upper, 2 orbitals); Δ₀ = 10 Dq"
             },
             {
-              "label": "Spectrochemical series: I⁻ < Br⁻ < SCN⁻ < Cl⁻ < F⁻ < OH⁻ < H₂O < NH₃ < en < NO₂⁻ < CN⁻ < CO"
+              "label": "Tetrahedral: e (lower) aur t₂ (upper) — splitting ulta aur chhoti (Δ_t ≈ 4/9 Δ_o)"
             },
             {
-              "label": "High spin if Δ₀ < P, low spin if Δ₀ > P"
+              "label": "Square planar: dx²−y² sabse upar, isliye strong splitting aur low-spin tendency"
             },
             {
-              "label": "Colour: d–d transition, complementary colour"
+              "label": "CFSE = (−0.4 x + 0.6 y)Δ₀ type calculation (t₂g electrons se −0.4, eg electrons se +0.6)"
+            },
+            {
+              "label": "Strong field ligand me Δ₀ > P (pairing energy) → low spin; weak field me Δ₀ < P → high spin"
+            },
+            {
+              "label": "Spectrochemical series: I⁻ < Br⁻ < Cl⁻ < F⁻ < OH⁻ < H₂O < NH₃ < en < NO₂⁻ < CN⁻ < CO"
             }
           ]
         },
         {
-          "label": "Applications",
+          "label": "Colour ka karan",
+          "note": "d-d transition se colour — plus charge transfer ka alternate route.",
           "children": [
             {
-              "label": "EDTA for hardness/lead poisoning"
+              "label": "d-d transition: electron t₂g se eg me jump karta hai, visible light absorb karke colour deta hai"
             },
             {
-              "label": "cis-platin anticancer"
+              "label": "Ligand field weak ho to absorption ka wavelength lamba (kom energy) — colour badal jaata hai"
             },
             {
-              "label": "Haemoglobin (Fe), chlorophyll (Mg), B₁₂ (Co)"
+              "label": "d⁰ (Sc³⁺, Ti⁴⁺) aur d¹⁰ (Zn²⁺, Cu⁺) ke compounds colourless hote hain"
             },
             {
-              "label": "Wilkinson's catalyst, Ziegler–Natta"
+              "label": "Kuch rang charge transfer se aate hain: MnO₄⁻ purple, CrO₄²⁻ yellow — d-d nahi, ligand → metal transfer"
+            },
+            {
+              "label": "Hydrated ions ka colour: [Cu(H₂O)₆]²⁺ blue, [Ni(H₂O)₆]²⁺ green, [Co(H₂O)₆]²⁺ pink, [Fe(H₂O)₆]³⁺ yellow-brown"
+            },
+            {
+              "label": "Complex formation se colour badalta hai (ligand badla → Δ badla → absorption badla)"
+            },
+            {
+              "label": "Complementary colour logic: jo colour absorb hua uske opposite colour visible hota hai"
+            }
+          ]
+        },
+        {
+          "label": "Magnetism aur spin state",
+          "note": "Unpaired electrons count karo — μ aur spin state dono mil jaate hain.",
+          "children": [
+            {
+              "label": "μ = √(n(n+2)) BM; n = unpaired electrons (octahedral me t₂g/eg occupancy se nikalta hai)"
+            },
+            {
+              "label": "[Fe(CN)₆]³⁻: d⁵ low spin → n = 1 → μ = 1.73 BM (strong field CN⁻)"
+            },
+            {
+              "label": "[FeF₆]³⁻: d⁵ high spin → n = 5 → μ = 5.92 BM (weak field F⁻)"
+            },
+            {
+              "label": "Strong field ligand ke saath pairing hoti hai → kam unpaired → kam magnetic moment"
+            },
+            {
+              "label": "Spin-only formula actual value se thoda different hota hai (orbital contribution), par exam me spin-only use karo"
+            },
+            {
+              "label": "Diamagnetic complexes: [Ni(CN)₄]²⁻, [Fe(CN)₆]⁴⁻ (low spin d⁶)"
+            },
+            {
+              "label": "Magnetic data se spin state aur ligand strength dono infer ho jaate hain — question ka classic pattern"
+            }
+          ]
+        },
+        {
+          "label": "Stability aur chelate effect",
+          "note": "Kaunsa complex zyada stable — thermodynamics ka jawab.",
+          "children": [
+            {
+              "label": "Stability constant Kf (β): complex banne ka equilibrium constant — bada Kf = stable complex"
+            },
+            {
+              "label": "Overall stability constant β = K₁K₂K₃... (stepwise constants ka product)"
+            },
+            {
+              "label": "Chelate effect: bidentate/polydentate ligand se bana complex zyada stable (entropy ka fayda)"
+            },
+            {
+              "label": "[Ni(en)₃]²⁺ [Ni(NH₃)₆]²⁺ se zyada stable — chelation ka classic proof"
+            },
+            {
+              "label": "Ring size: 5- aur 6-membered chelate rings sabse stable"
+            },
+            {
+              "label": "Steric hindrance bada ligand (jaise bade alkyl groups) stability ghataata hai"
+            },
+            {
+              "label": "Hard-soft acid-base (HSAB) concept: soft metal (Ag⁺, Hg²⁺) soft ligand (I⁻, S) pasand karte hain"
+            }
+          ]
+        },
+        {
+          "label": "Applications aur biological role",
+          "note": "Chapter ka real-world face — chlorophyll se le kar photography tak.",
+          "children": [
+            {
+              "label": "Chlorophyll me Mg, haemoglobin me Fe, vitamin B₁₂ me Co — biological complexes"
+            },
+            {
+              "label": "EDTA se metal ion detection aur water hardness ka titration; EDTA lead poisoning ka antidote bhi hai"
+            },
+            {
+              "label": "Electroplating, gold/silver extraction (cyanide complex), photography (silver thiosulphate)"
+            },
+            {
+              "label": "Catalysis: Wilkinson catalyst, Ziegler-Natta, hemoglobin-oxygen transport ka model"
+            },
+            {
+              "label": "Medicinal: cisplatin [Pt(NH₃)₂Cl₂] cancer chemotherapy; gold complexes arthritis me"
+            },
+            {
+              "label": "Qualitative analysis: Ni²⁺ + DMG → red complex (detection), Cu²⁺ ka blue colour test"
+            },
+            {
+              "label": "Gemmology: colour change aur hardness bhi complex chemistry se (ruby ka red Cr³⁺ se)"
+            }
+          ]
+        },
+        {
+          "label": "Numericals aur one-liners",
+          "note": "Exam ke short-cut patterns — inhe drill karo.",
+          "children": [
+            {
+              "label": "Oxidation state: overall charge − (sum of ligand charges) = metal ka charge"
+            },
+            {
+              "label": "Unpaired electron count: config likho, ligand strength check karo (strong → pairing), phir n gिनो"
+            },
+            {
+              "label": "EAN (effective atomic number): metal ke electrons + ligand donations; 18-electron rule se stable complex"
+            },
+            {
+              "label": "[Ni(CO)₄] me Ni ka EAN = 10 + 8 = 18 (stable), [Cu(NH₃)₄]²⁺ me 29 → EAN 35 (odd)"
+            },
+            {
+              "label": "Geometrical isomer count: MA₂B₂ square planar = 2, octahedral MA₄B₂ = 2, MA₃B₃ = 2 (fac/mer)"
+            },
+            {
+              "label": "Equivalent mass/normality type questions kam aate hain; naming aur CFT zyada aate hain"
+            },
+            {
+              "label": "CN nikalna: ligand ke donor atoms count karo (en = 2, EDTA = 6)"
+            }
+          ]
+        },
+        {
+          "label": "Confusions aur exam traps",
+          "note": "Coordination me ek chhoti galti poora answer badal deti hai.",
+          "children": [
+            {
+              "label": "CN = ligand ki sankhya nahi, donor atoms ki sankhya (en ka CN contribution 2 hota hai)"
+            },
+            {
+              "label": "Strong field me \"low spin\" hota hai — kuch students ulta yaad karte hain, isliye spectrochemical series ratt lo"
+            },
+            {
+              "label": "Square planar aur tetrahedral ka farq: [Ni(CN)₄]²⁻ square planar hai (dsp²), [NiCl₄]²⁻ tetrahedral"
+            },
+            {
+              "label": "Tetrahedral me d-orbital splitting octahedral se ulta aur 4/9 chhota hota hai"
+            },
+            {
+              "label": "Nomination me alphabetical order prefix ke saath karna — \"hexaamminecobalt\" type spelling galti common hai"
+            },
+            {
+              "label": "Oxidation state Roman numerals me bracket me likhna mat bhoolo"
+            },
+            {
+              "label": "Complex charge distribute karte waqt counter ions (K⁺, Cl⁻) ko ignore mat karo"
+            },
+            {
+              "label": "Chelate effect ko \"strong bond\" batana galat hai — woh entropy aur ring formation ka effect hai"
+            }
+          ]
+        },
+        {
+          "label": "Graph/tables jo yaad rakho",
+          "note": "Exam me direct recall ka section — ek page me sab.",
+          "children": [
+            {
+              "label": "Ligand strength order (spectrochemical series)"
+            },
+            {
+              "label": "Hydrated ion colours: Cu²⁺ blue, Ni²⁺ green, Co²⁺ pink, Fe³⁺ yellow-brown, Cr³⁺ green"
+            },
+            {
+              "label": "Hybridisation table: CN 6 → d²sp³ (inner) / sp³d² (outer); CN 4 → dsp² / sp³"
+            },
+            {
+              "label": "Magnetic moment table: n = 1 → 1.73 BM, n = 2 → 2.83, n = 3 → 3.87, n = 4 → 4.90, n = 5 → 5.92"
+            },
+            {
+              "label": "Isomerism types ka chart (structural vs stereo) with one example each"
+            },
+            {
+              "label": "Important complexes: [Ni(CO)₄] (tetrahedral), [Pt(NH₃)₂Cl₂] (cisplatin), [Fe(CN)₆]⁴⁻ (diamagnetic)"
             }
           ]
         }
@@ -1660,76 +2323,110 @@
     },
     "formulas": [
       {
-        "name": "Oxidation state",
-        "expr": "Charge on complex = OS(metal) + Σ(ligand charges)",
-        "note": "Neutral: H₂O, NH₃, CO, en; −1: Cl⁻, CN⁻, OH⁻, NO₂⁻; −2: C₂O₄²⁻"
+        "name": "Spin-only magnetic moment",
+        "expr": "μ = √(n(n+2)) BM",
+        "note": "n = unpaired electrons — spin state decide karta hai"
       },
       {
-        "name": "CFSE (octahedral)",
-        "expr": "CFSE = (−0.4 n_t2g + 0.6 n_eg) Δ₀ + (extra pairs) P",
-        "note": "d⁶ low spin: −2.4Δ₀ + 2P"
+        "name": "Octahedral splitting",
+        "expr": "Δ₀ = 10 Dq ; t₂g (−0.4Δ₀ each), eg (+0.6Δ₀ each)",
+        "note": "CFT ka base; strong field = bada Δ₀"
       },
       {
         "name": "Tetrahedral splitting",
-        "expr": "Δ_t = (4/9) Δ₀;  almost always high spin",
-        "note": "No pairing in tetrahedral complexes"
+        "expr": "Δ_t ≈ (4/9) Δ₀ and inverted vs octahedral",
+        "note": "Isliye tetrahedral complexes usually high spin hote hain"
       },
       {
-        "name": "Spin-only magnetic moment",
-        "expr": "μ = √(n(n + 2)) BM",
-        "note": "n from d-electron count and spin state"
+        "name": "CFSE",
+        "expr": "CFSE = (−0.4 n_t2g + 0.6 n_eg) Δ₀ (+ pairing energy if paired)",
+        "note": "Low spin vs high spin stability ka calculation"
       },
       {
-        "name": "EAN rule",
-        "expr": "EAN = Z − OS + 2 × (number of ligand electron pairs)",
-        "note": "Stable = next noble gas number (Ni(CO)₄: 36)"
+        "name": "Stability constant",
+        "expr": "Kf = [complex] / ([M][L]^n) ; β = K₁K₂K₃…",
+        "note": "Bada Kf = zyada stable complex"
       },
       {
-        "name": "Geometrical isomer counts",
-        "expr": "[MA₂B₂] sq. planar 2;  [MA₄B₂] 2;  [MA₃B₃] 2 (fac, mer);  [MABCD] sq. planar 3;  [M(AA)₂B₂] 2 (cis optically active)",
-        "note": "Tetrahedral MA₂B₂: none"
+        "name": "Effective atomic number",
+        "expr": "EAN = (electrons on metal after coordination)",
+        "note": "18-electron rule stable complexes deta hai"
       },
       {
-        "name": "Colour from Δ₀",
-        "expr": "E = hc/λ = Δ₀;  larger Δ₀ → absorbs shorter λ",
-        "note": "Observed colour is complementary to absorbed"
+        "name": "Oxidation state from formula",
+        "expr": "OS(metal) = overall charge − Σ(ligand charges)",
+        "note": "Naam likhne ka pehla step"
+      },
+      {
+        "name": "Magnetic moment values",
+        "expr": "n=1 → 1.73, n=2 → 2.83, n=3 → 3.87, n=4 → 4.90, n=5 → 5.92 BM",
+        "note": "Direct matching shortcut in MCQs"
+      },
+      {
+        "name": "Cisplatin formula",
+        "expr": "[Pt(NH₃)₂Cl₂]",
+        "note": "Cancer chemotherapy ka square planar complex"
+      },
+      {
+        "name": "EDTA coordination number",
+        "expr": "EDTA⁴⁻ = hexadentate (CN contribution 6)",
+        "note": "Chelate effect ka sabse strong example"
       }
     ],
     "notes": [
       {
-        "heading": "Predicting spin state and geometry",
+        "heading": "Chapter ka skeleton",
         "points": [
-          "Strong-field ligands (CN⁻, CO, NO₂⁻, en, NH₃ with Co³⁺) pair electrons → low spin, inner orbital d²sp³.",
-          "Weak-field (halides, H₂O with most 3d²⁺) → high spin, sp³d².",
-          "Ni²⁺ (d⁸) with strong field → dsp² square planar, diamagnetic ([Ni(CN)₄]²⁻); with Cl⁻ → sp³ tetrahedral, paramagnetic ([NiCl₄]²⁻)."
+          "Pehle basics (ligand, CN, Werner), phir naming, phir isomerism — yeh teeno board ka scoring part hain.",
+          "Phir bonding: VBT se quick picture, aur CFT se Δ₀/CFSE/magnetism ka quantitative answer.",
+          "Aakhir me stability, applications aur numerical shortcuts."
         ]
       },
       {
-        "heading": "Isomerism decisions",
+        "heading": "CFT se answer nikalne ka order",
         "points": [
-          "Ionisation isomers give different precipitates with AgNO₃/BaCl₂ ([Co(NH₃)₅Br]SO₄ vs [Co(NH₃)₅SO₄]Br).",
-          "Linkage isomers arise from ambidentate ligands: nitro (N-bonded) vs nitrito (O-bonded).",
-          "Optical activity needs absence of a plane of symmetry: trans isomers are never optically active."
+          "Step 1: metal ka oxidation state nikaalo (uske baad d-electron count).",
+          "Step 2: ligand ki position spectrochemical series me dekho → strong ya weak.",
+          "Step 3: Δ₀ vs P compare karke high/low spin decide karo, phir unpaired electrons aur μ."
         ]
       },
       {
-        "heading": "Colour & magnetism",
+        "heading": "Geometrical isomerism ka quick rule",
         "points": [
-          "d⁰ (Sc³⁺, Ti⁴⁺) and d¹⁰ (Zn²⁺, Cu⁺) complexes are colourless — no d–d transition.",
-          "[Fe(H₂O)₆]³⁺ pale violet (spin-forbidden), [Fe(CN)₆]³⁻ has one unpaired e⁻ (μ ≈ 1.73 BM).",
-          "Δ₀ increases down a group (3d < 4d < 5d) and with metal oxidation state."
+          "Octahedral [MA₄B₂] me cis-trans, square planar [MA₂B₂] me cis-trans, octahedral [MA₃B₃] me fac-mer.",
+          "[M(en)₂B₂] type me aur bhi isomers aa jaate hain — drawing banake check karo.",
+          "Optically active: [M(en)₃], cis-[M(en)₂B₂] — trans usually inactive hota hai.",
+          "Square planar complexes plane of symmetry ki wajah se optically inactive hote hain."
+        ]
+      },
+      {
+        "heading": "Real-life aur applications",
+        "points": [
+          "Haemoglobin ka Fe aur chlorophyll ka Mg isi chapter ki biological coordination hai.",
+          "EDTA water hardness titration aur heavy-metal poisoning treatment dono me use hota hai.",
+          "Cisplatin cancer ka medicine hai — coordination compound ka life-saving example.",
+          "Photography aur metal extraction (cyanide complexes) bhi coordination chemistry pe chalte hain."
         ]
       }
     ],
     "mistakes": [
-      "Ordering ligands by charge instead of alphabetically — names go ammine, aqua, chlorido, ethane-1,2-diamine regardless of charge.",
-      "Applying the pairing decision to tetrahedral complexes.",
-      "Forgetting that [Co(NH₃)₆]³⁺ is low spin (Co³⁺ + NH₃) while [CoF₆]³⁻ is high spin."
+      "Coordination number me ligand ki sankhya gin lena (donor atoms ginne hote hain — en = 2).",
+      "Strong field ligands ke saath high spin likh dena (ulta hota hai).",
+      "Naam me oxidation state Roman numerals me na likhna, ya anionic complex me \"-ate\" bhoolna.",
+      "Square planar aur tetrahedral ko CN 4 dekh kar same samajh lena."
     ],
     "strategy": [
-      "Make a 12-complex table: OS, d-count, ligand strength, hybridisation, unpaired electrons, colour.",
-      "Practise 20 IUPAC names both ways (name → formula, formula → name).",
-      "CFT + magnetic moment appears every year — solve every PYQ from 2015 onward."
+      "Ek A4 table banao: 12 complexes with OS, d-count, hybridisation, unpaired electrons, colour — exam se pehle sirf yeh revise karo.",
+      "IUPAC naming 20 practice karo — dono taraf se (formula → naam, naam → formula).",
+      "CFT aur magnetic moment ke PYQs (2015 se ab tak) solve karo; yeh har saal repeat hota hai.",
+      "Isomerism ke drawings haath se banao — cis/trans, fac/mer, optical — visual memory yahin kaam aati hai."
+    ],
+    "subject": "Chemistry",
+    "classLevel": "Class 12",
+    "exams": [
+      "JEE Main",
+      "NEET UG",
+      "CBSE Class 12"
     ]
   },
   {
