@@ -12,7 +12,7 @@
  * page a signed-out human sees, not a hidden block for bots.
  *
  * Honesty rule (see CLAUDE.md): every number here is countable from the repo —
- * 50 chapter records (`data/study-content/*.json`), 398 curated formulas, and
+ * 50 chapter records (`data/study-content/*.json`), 412 curated formulas, and
  * the bundled question banks. No invented rankings, ratings or user counts.
  */
 
@@ -712,7 +712,7 @@ const DEFAULT: PublicLandingContent = {
     {
       heading: 'Which exams and boards are covered?',
       paragraphs: [
-        'JEE Main, JEE Advanced, NEET UG, CUET UG, NDA/CDS and CBSE Boards from Class 1 to Class 12, including dropper batches. The bundled study library covers 50 NCERT-aligned chapter records across Physics, Chemistry, Mathematics and Biology, with 398 curated formulas.',
+        'JEE Main, JEE Advanced, NEET UG, CUET UG, NDA/CDS and CBSE Boards from Class 1 to Class 12, including dropper batches. The bundled study library covers 50 NCERT-aligned chapter records across Physics, Chemistry, Mathematics and Biology, with 412 curated formulas.',
       ],
     },
     {
