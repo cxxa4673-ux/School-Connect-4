@@ -9771,6 +9771,7 @@ NOTIFY pgrst, 'reload schema';
 -- ============================================================================
 -- FILE: 20261015090000_institute_designation.sql
 -- ============================================================================
+-- ============================================================================
 -- 20261015090000 — institute designation: what a person does INSIDE a campus
 -- ============================================================================
 -- A student is independent (nobody manages them) or dependent (linked to an
@@ -9815,7 +9816,49 @@ CREATE INDEX IF NOT EXISTS idx_profiles_institute_designation
   ON public.profiles (institute_designation)
   WHERE institute_designation IS NOT NULL;
 
+-- ----------------------------------------------------------------------------
+-- THE DESIGNATION IS NOT A PROFILE FIELD THE BROWSER MAY WRITE.
+--
+-- A designation GRANTS permissions: it opens the faculty roster (C4), the
+-- public listing (C5), the campus console and the teaching desk. The
+-- `profiles` UPDATE policy is permissive (USING (true)), and the client
+-- write-through sends the WHOLE profile row on every save — so without a
+-- lock, a coordinator could write `institute_designation = 'owner'` on their
+-- own row and hand themselves the whole campus.
+--
+-- The server route (POST /api/institution/designation) enforces the product
+-- rule — "no campus power for yourself, only the owner for anybody else" —
+-- and it runs on the service role, so it passes this trigger. An INSERT is
+-- not blocked: the sign-up path chooses the designation once, and a row that
+-- already exists cannot have it changed by the browser afterwards.
+-- ----------------------------------------------------------------------------
+CREATE OR REPLACE FUNCTION public.lock_profile_designation()
+RETURNS trigger
+LANGUAGE plpgsql
+AS $$
+BEGIN
+  IF NEW.institute_designation IS DISTINCT FROM OLD.institute_designation THEN
+    -- The server (service-role key) and the DB owner may write it. Everybody
+    -- else -- including the browser, whose UPDATE policy on `profiles` is
+    -- permissive (`USING (true)`) -- is silently reverted to the stored
+    -- value, exactly like `lock_profile_role` does for `role`.
+    IF coalesce(nullif(current_setting('request.jwt.claims', true), '')::jsonb, '{}'::jsonb)->>'role' = 'service_role'
+       OR current_user IN ('postgres', 'supabase_admin') THEN
+      RETURN NEW;
+    END IF;
+    NEW.institute_designation := OLD.institute_designation;
+  END IF;
+  RETURN NEW;
+END;
+$$;
+
+DROP TRIGGER IF EXISTS trg_lock_profile_designation ON profiles;
+CREATE TRIGGER trg_lock_profile_designation
+  BEFORE UPDATE ON profiles
+  FOR EACH ROW EXECUTE FUNCTION public.lock_profile_designation();
+
 NOTIFY pgrst, 'reload schema';
+
 
 -- ============================================================================
 -- FILE: 20261015120000_listing_status_listed.sql

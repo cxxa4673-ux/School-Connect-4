@@ -24,6 +24,7 @@
     "check:sql-applies": "node scripts/check-sql-applies.mjs",
     "test:store-db": "node scripts/check-store-migrations.mjs",
     "test:parent-link-db": "node scripts/check-parent-link-guard.mjs",
+    "test:designation-db": "node scripts/check-designation-guard.mjs",
     "test:embargo-db": "node scripts/check-test-embargo.mjs",
     "audit:teacher": "TEACHER_AUDIT_FILE=/tmp/audit-all.json vitest run --config vitest.audit.config.ts",
     "check:auth-schema": "node scripts/check-auth-schema-ddl.mjs",
