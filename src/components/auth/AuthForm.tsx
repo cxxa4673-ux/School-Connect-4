@@ -86,7 +86,9 @@ export const AuthForm: React.FC<{
   const [confirm, setConfirm] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [rememberMe, setRemember] = useState(true);
-  const [targetExam, setTargetExam] = useState<import('../../types').ExamType>('JEE Main');
+  // '' = "only my school / class" (see UserProfile.enrolledExams). Exam prep is
+  // optional, so the form must not pre-answer it with JEE Main.
+  const [targetExam, setTargetExam] = useState<import('../../types').ExamType | ''>('');
 
   // Password Recovery States
   const [otp, setOtp] = useState('');
@@ -346,7 +348,14 @@ export const AuthForm: React.FC<{
           password,
           role: entryType === 'institution' ? 'institution_admin' : selectedRole,
           accountType: entryType,
-          targetExam,
+          targetExam: targetExam || undefined,
+          // An explicit (possibly empty) prep list: [] = school / class only.
+          enrolledExams:
+            entryType === 'institution' || selectedRole !== 'student'
+              ? undefined
+              : targetExam
+                ? [targetExam]
+                : [],
           institutionName: entryType === 'institution' ? instName.trim() : undefined,
           // A founder is an institute account that also teaches — the flag is
           // what adds the teaching desk on top of the campus console.
@@ -1417,7 +1426,7 @@ export const AuthForm: React.FC<{
                 <label className="block text-xs font-semibold text-slate-400 mb-1" htmlFor="af-exam">
                   Target exam
                 </label>
-                <ExamTrackPicker id="af-exam" value={targetExam} onChange={setTargetExam} />
+                <ExamTrackPicker id="af-exam" value={targetExam} onChange={setTargetExam} allowNone />
               </div>
             )}
 

@@ -150,7 +150,7 @@ function sessionProfilePayload(profile: UserProfile): Record<string, unknown> {
   const p = profile as unknown as Record<string, unknown>;
   const keys = [
     'id', 'name', 'email', 'phone', 'role', 'accountType', 'schoolConnectId', 'avatar',
-    'targetExam', 'standardClass', 'subject', 'subjects', 'institutionId',
+    'targetExam', 'enrolledExams', 'standardClass', 'subject', 'subjects', 'institutionId',
     'institutionName', 'linkedChildIds', 'purchasedItems', 'createdAt',
   ];
   const out: Record<string, unknown> = {};
@@ -257,6 +257,12 @@ export interface SignupPayload {
   role: UserRole;
   accountType: 'independent' | 'institution';
   targetExam?: ExamType | string;
+  /**
+   * Prep track as a LIST, so "no exam" (`[]`) survives the sign-up hop the same
+   * way a chosen exam does. Without it, a school-only student was rebuilt from
+   * the JEE Main default on hydration — the exact bug this field exists to end.
+   */
+  enrolledExams?: ExamType[];
   /** Student's class at sign-up (Class 6 … 12 / Dropper / Graduate) — drives NCERT / syllabus defaults. */
   standardClass?: string;
   institutionName?: string;
@@ -293,6 +299,9 @@ function signupMetadata(p: SignupPayload): Record<string, unknown> {
   for (const [k, v] of Object.entries(extras)) {
     if (typeof v === 'string' && v.trim()) out[k] = v.trim();
   }
+  // Arrays (the prep track) are copied verbatim — INCLUDING `[]`, which is the
+  // deliberate "only my school / class" answer and must not read as "unset".
+  if (Array.isArray(p.enrolledExams)) out.enrolledExams = [...p.enrolledExams];
   return out;
 }
 
@@ -307,7 +316,15 @@ export function metadataProfileExtras(userMetadata?: Record<string, unknown> | n
   };
   const subject = str('subject');
   const instituteRole = str('instituteDesignation', 'institute_designation');
+  // Prep track (see UserProfile.enrolledExams): `[]` is a real answer, so this
+  // is read as an ARRAY and NOT filtered for emptiness — a school-only signup
+  // must survive hydration instead of being rebuilt as a JEE aspirant.
+  const rawExams = userMetadata?.enrolledExams ?? userMetadata?.enrolled_exams;
+  const enrolledExams = Array.isArray(rawExams)
+    ? ([...new Set(rawExams.filter((e): e is ExamType => typeof e === 'string' && !!e.trim()))] as ExamType[])
+    : undefined;
   return {
+    enrolledExams,
     standardClass: str('standardClass', 'standard_class'),
     institutionName: str('institutionName', 'institution_name'),
     subject: subject && ['Physics', 'Chemistry', 'Mathematics', 'Biology'].includes(subject) ? (subject as SubjectName) : undefined,
@@ -676,6 +693,7 @@ function buildProfile(p: SignupPayload, id?: string): UserProfile {
     schoolConnectId,
     avatar: defaultAvatarFor(p.email),
     targetExam: (p.targetExam || 'JEE Main') as ExamType,
+    enrolledExams: Array.isArray(p.enrolledExams) ? [...p.enrolledExams] : undefined,
     standardClass: p.role === 'student' ? p.standardClass || undefined : undefined,
     subject: teaches ? p.subject : undefined,
     qualifications: teaches ? p.qualifications?.trim() || undefined : undefined,
@@ -712,6 +730,9 @@ export function mapProfileRow(p: Record<string, unknown>): UserProfile {
     schoolConnectId: String(p.school_connect_id ?? ''),
     avatar: String(p.avatar ?? ''),
     targetExam: (p.target_exam as ExamType) || undefined,
+    // NULL (never set) and '{}' (school-only) are different states — only a
+    // real array becomes a list, so a legacy row keeps the targetExam fallback.
+    enrolledExams: Array.isArray(p.enrolled_exams) ? (p.enrolled_exams as ExamType[]) : undefined,
     standardClass: p.standard_class ? String(p.standard_class) : undefined,
     institutionName: p.institution_name ? String(p.institution_name) : undefined,
     institutionId: p.institution_id ? String(p.institution_id) : undefined,
@@ -2019,7 +2040,11 @@ export async function ensureProfile(
       accountType: ((userMetadata?.accountType as 'independent' | 'institution') || 'independent'),
       schoolConnectId: makeSchoolConnectId(roleCode(((userMetadata?.role as UserRole) || 'student'))),
       avatar: defaultAvatarFor(existingEmail || userId),
-      targetExam: ((userMetadata?.targetExam as ExamType) || 'JEE Main'),
+      targetExam: ((userMetadata?.targetExam as ExamType) ||
+        (Array.isArray(userMetadata?.enrolledExams ?? userMetadata?.enrolled_exams)
+          ? ((userMetadata?.enrolledExams ?? userMetadata?.enrolled_exams) as ExamType[])[0]
+          : undefined) ||
+        'JEE Main'),
       ...metadataProfileExtras(userMetadata),
       createdAt: new Date().toISOString(),
     };
@@ -3692,6 +3717,8 @@ export interface SignUpInput {
   role?: UserRole;
   accountType?: 'independent' | 'institution';
   targetExam?: ExamType | string;
+  /** Prep track; `[]` = "school / class only" (see UserProfile.enrolledExams). */
+  enrolledExams?: ExamType[];
   standardClass?: string;
   institutionName?: string;
   subject?: SubjectName;
@@ -3756,6 +3783,7 @@ export async function signUpWithEmail(
       role: input.role || 'student',
       accountType: input.accountType || 'independent',
       targetExam: input.targetExam,
+      enrolledExams: input.enrolledExams,
       standardClass: input.standardClass,
       institutionName: input.institutionName,
       subject: input.subject,
@@ -3808,6 +3836,7 @@ export async function signUpWithEmail(
         role: input.role,
         account_type: input.accountType,
         target_exam: input.targetExam,
+        enrolled_exams: input.enrolledExams,
         standard_class: input.standardClass,
         institution_name: input.institutionName,
         subject: input.subject,

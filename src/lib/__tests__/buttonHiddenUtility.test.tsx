@@ -56,6 +56,7 @@ vi.mock('../../context/AppContext', () => ({
     switchRole: vi.fn(),
     currentExam: 'SSC CGL',
     setCurrentExam: vi.fn(),
+    enrollExam: vi.fn(),
     availableExams: ['SSC CGL', 'JEE Main'],
     setCurrentView: vi.fn(),
     isSidebarOpen: false,

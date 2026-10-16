@@ -11,6 +11,7 @@
  *     hiding chapters from a whole school.
  */
 import type { Institution, SubjectName, UserProfile } from '../types';
+import { isSchoolLinked } from './trackRules';
 
 export const ALL_SUBJECTS: SubjectName[] = ['Physics', 'Chemistry', 'Mathematics', 'Biology'];
 /** Class 1–10 NCERT subject set (single Science book + Mathematics). */
@@ -77,8 +78,19 @@ export interface SubjectScope {
   label: string;
 }
 
-export function isInstitutionAccount(user: Pick<UserProfile, 'accountType' | 'institutionId'> | null | undefined): boolean {
-  return Boolean(user && (user.accountType === 'institution' || user.institutionId));
+/**
+ * School/institution account — kept for the existing call sites, but it now
+ * defers to the ONE school rule (`trackRules.isSchoolLinked`) instead of being
+ * a third hand-written variant of it. `accountType` stays here only because an
+ * institution_admin is an institution account even before their profile row
+ * carries an `institutionId`.
+ */
+export function isInstitutionAccount(
+  user: Pick<UserProfile, 'accountType' | 'institutionId'> | null | undefined,
+): boolean {
+  return Boolean(
+    user && (isSchoolLinked(user) || user.accountType === 'institution'),
+  );
 }
 
 /**
@@ -98,10 +110,16 @@ export function subjectScope(
   // Class 1–10 students: NCERT has one Science book (no Physics/Chemistry/
   // Biology split) plus Mathematics — regardless of exam label. Without this
   // a Class 6 "Boards" learner was offered PCMB chips everywhere.
+  //
+  // The `!isInstitutionAccount` guard is gone on purpose: a Class 6 student who
+  // happens to be enrolled at a school is STILL a Class 6 student, and a school
+  // whose faculty roster names no subjects (or names only "Science") used to
+  // fall through to ALL_SUBJECTS — Physics/Chemistry/Biology chips for a
+  // learner who has one Science book.
   const juniorClass = juniorClassNumber(
     user && user.role === 'student' ? (user as Pick<UserProfile, 'standardClass'>).standardClass : undefined,
   );
-  if (juniorClass !== null && !isInstitutionAccount(user)) {
+  if (juniorClass !== null) {
     return { subjects: [...JUNIOR_SUBJECTS], source: 'exam', label: `Class ${juniorClass} subjects` };
   }
   if (isInstitutionAccount(user)) {

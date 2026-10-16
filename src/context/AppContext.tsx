@@ -71,7 +71,14 @@ import {
   syncViewToUrl,
   viewFromUrl,
 } from '../lib/viewRoute';
-import { trackViewAllowed, effectiveExamFor } from '../lib/trackRules';
+import {
+  trackViewAllowed,
+  effectiveExamFor,
+  canSelectExam,
+  enrolledExamsFor,
+  hasExamTrack,
+  isSchoolLinked,
+} from '../lib/trackRules';
 import { sendAIChatMessage, getWeaknessAnalysis } from '../services/aiService';
 import { getRoleFromId, isValidIdFormat, validateLinkedId } from '../lib/validate';
 import { makeSchoolConnectId } from '../lib/schoolConnectId';
@@ -315,6 +322,12 @@ interface AppContextType {
   completeOnboarding: (data: {
     role: UserRole;
     targetExam?: ExamType;
+    /**
+     * Prep track chosen in the wizard — an EMPTY list is the legitimate
+     * "not preparing for any exam" answer (school/class only); `undefined`
+     * leaves whatever the profile already had.
+     */
+    enrolledExams?: ExamType[];
     standardClass?: string;
     name?: string;
     subject?: SubjectName;
@@ -344,7 +357,18 @@ interface AppContextType {
 
   // Exam Target
   currentExam: ExamType;
+  /**
+   * VIEW switch only — changes which exam's screens this session renders, and
+   * NOTHING on the profile. Picking an exam to look at it never enrols the
+   * student in it (see `enrollExam` for the explicit "add this exam" action).
+   */
   setCurrentExam: (exam: ExamType) => void;
+  /**
+   * Adds an exam to the prep track (`enrolledExams`) and switches the view to
+   * it — the navbar's "Add another exam" and nothing else. An exam already on
+   * the track keeps its place; a new one joins the list instead of replacing it.
+   */
+  enrollExam: (exam: ExamType) => void;
   /** Class/exam profile edit that keeps the working exam consistent with the class. */
   updateStudentTrack: (updates: Partial<UserProfile>) => void;
 
@@ -1069,16 +1093,47 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     loadLocal(bootIsDemo || !bootProfile ? 'currentExam' : `currentExam_${bootProfile.id}`, 'JEE Main')
   );
   /**
-   * The exam a learner works in is the one on their profile (chosen at
-   * sign-up / onboarding, or set by their batch) — not a separate device-side
-   * setting that silently stayed on "JEE Main" for a NEET student. Switching
-   * exams from the navbar therefore writes the profile, so every screen (Test
-   * Series, PYQ Explorer, Study, syllabus) follows the same value everywhere.
+   * THE view switch. Which exam's screens this session is looking at — PYQ
+   * Explorer, Test Series, Study, syllabus — every screen follows it.
+   *
+   * Prep track (2026-10-15): **it never writes the profile.** The previous
+   * single-field design wrote `targetExam` here, so looking at another exam
+   * silently REPLACED the one the student was preparing for. Writing the track
+   * from a switch is wrong for the same reason even when it only adds: a JEE
+   * student who opens NEET once out of curiosity was then permanently enrolled
+   * in NEET, and the navbar counted it as one of "your exams".
+   *
+   * The choice is still remembered per account (the `currentExam_<uid>`
+   * device key below), so a refresh keeps the view — it just stays a VIEW.
+   * Nothing here is reachable by a school-only student: their prep list is
+   * empty, so `seesPYQ` hides the switcher entirely (`trackRules`).
    */
   const setCurrentExam = (exam: ExamType) => {
     setCurrentExamState(exam);
-    if (currentUser?.role === 'student' && currentUser.targetExam !== exam) {
-      updateUserProfile({ targetExam: exam });
+  };
+
+  /**
+   * Prep-track ENROLMENT — the explicit "I am also preparing for this" action
+   * (navbar → "Add another exam", and the profile chips go through
+   * `updateStudentTrack`).
+   *
+   * The exam goes to the HEAD of the list: `trackRules.effectiveExamFor` reads
+   * the head as the profile's active exam, and the profile→currentExam sync
+   * effect re-derives from it, so appending instead would have been reverted on
+   * the next profile change and the switcher would look dead. A second exam
+   * still JOINS the list — nothing is overwritten.
+   */
+  const enrollExam = (exam: ExamType) => {
+    setCurrentExamState(exam);
+    if (currentUser?.role !== 'student') return;
+    const enrolled = enrolledExamsFor(currentUser);
+    const nextList = [exam, ...enrolled.filter((e) => e !== exam)];
+    const listChanged =
+      !Array.isArray(currentUser.enrolledExams) ||
+      nextList.length !== currentUser.enrolledExams.length ||
+      nextList.some((e, i) => e !== currentUser.enrolledExams?.[i]);
+    if (currentUser.targetExam !== exam || listChanged) {
+      updateUserProfile({ targetExam: exam, enrolledExams: nextList });
     }
   };
 
@@ -1087,13 +1142,34 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
    * entrance track, so the profile's exam is re-derived from the class (see
    * trackRules.effectiveExamFor) and written back — otherwise a stale
    * "JEE Main" from signup keeps driving every exam-scoped screen.
+   *
+   * Prep track: `enrolledExams` is the source of truth when the caller supplies
+   * it. Moving a student into Class 1–8 (or choosing "no exam" in their
+   * profile) clears the prep list, so the app stops showing an exam they are no
+   * longer preparing for — which is the whole point of a separate school track.
    */
   const updateStudentTrack = (updates: Partial<UserProfile>) => {
     const nextClass = updates.standardClass ?? currentUser.standardClass;
-    const nextExam = updates.targetExam ?? currentUser.targetExam;
-    const resolved = effectiveExamFor({ standardClass: nextClass, targetExam: nextExam });
+    const explicitList = Array.isArray(updates.enrolledExams)
+      ? updates.enrolledExams
+      : undefined;
+    const nextExam = explicitList
+      ? explicitList[0]
+      : (updates.targetExam ?? currentUser.targetExam);
     const patch: Partial<UserProfile> = { ...updates };
-    if (resolved && resolved !== nextExam) patch.targetExam = resolved;
+    // A junior class has no entrance track at all.
+    const juniorClass = !!nextClass && !canSelectExam(nextClass);
+    if (explicitList) {
+      patch.enrolledExams = juniorClass ? [] : explicitList;
+    } else if (juniorClass && hasExamTrack(currentUser)) {
+      patch.enrolledExams = [];
+    }
+    const resolved = effectiveExamFor({
+      standardClass: nextClass,
+      targetExam: juniorClass ? undefined : nextExam,
+      enrolledExams: patch.enrolledExams,
+    });
+    if (resolved && resolved !== patch.targetExam) patch.targetExam = resolved;
     updateUserProfile(patch);
     if (resolved) setCurrentExamState(resolved);
   };
@@ -4472,6 +4548,13 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const completeOnboarding = (data: {
     role: UserRole;
     targetExam?: ExamType;
+    /**
+     * Prep track chosen in the wizard. `[]` = "not preparing for any exam"
+     * (school/class only) and is a real answer, not a missing one: it hides
+     * every exam surface instead of parking the student on the JEE Main
+     * default. `undefined` keeps whatever the profile already had.
+     */
+    enrolledExams?: ExamType[];
     standardClass?: string;
     name?: string;
     subject?: SubjectName;
@@ -4497,6 +4580,15 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       // D: remember that this account finished onboarding, so a later token
       // refresh cannot bounce it back to the Welcome screen.
       markOnboardingComplete(prev.id);
+      // Prep track: an explicit list wins (an empty list is the school-only
+      // answer); otherwise the wizard's single exam choice becomes the list.
+      // `targetExam` stays the ACTIVE exam so every exam-scoped screen, the SEO
+      // copy and the exam-schedule helper keep working unchanged.
+      const nextEnrolledExams = Array.isArray(data.enrolledExams)
+        ? data.enrolledExams
+        : data.targetExam
+          ? [data.targetExam]
+          : prev.enrolledExams;
       const next = {
         ...prev,
         name: data.name?.trim() || prev.name,
@@ -4508,7 +4600,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           data.role === 'institution_admin'
             ? data.instituteDesignation || prev.instituteDesignation
             : prev.instituteDesignation,
-        targetExam: data.targetExam || prev.targetExam,
+        targetExam:
+          (nextEnrolledExams && nextEnrolledExams.length ? nextEnrolledExams[0] : undefined) ||
+          data.targetExam ||
+          prev.targetExam,
+        enrolledExams: nextEnrolledExams,
         standardClass: data.standardClass || prev.standardClass,
         subject: data.subject || prev.subject,
         qualifications: data.qualifications?.trim() || prev.qualifications,
@@ -4535,6 +4631,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           accountType: next.accountType,
           instituteDesignation: next.instituteDesignation,
           targetExam: next.targetExam,
+          enrolledExams: next.enrolledExams,
           standardClass: next.standardClass,
           subject: next.subject,
           qualifications: next.qualifications,
@@ -5348,6 +5445,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       const local = findLocalProfileById(req.studentId);
       if (local) patchLocalProfileById(req.studentId, {
         institutionId: institution.id, institutionName: institution.name,
+        // The student joined AFTER signing up, so the signup-time `accountType`
+        // was never updated — it stayed 'independent' while `institutionId` was
+        // set. Every school-side rule now reads `institutionId` (see
+        // trackRules.isSchoolLinked), but stamp the column too so the profile
+        // is not internally contradictory in the admin directory.
+        accountType: local.role === 'student' ? 'institution' : local.accountType,
         enrolledBatches: batch ? [batch.id] : [], sentInstitutionRequest: null,
         incomingInstitutionInvites: (local.incomingInstitutionInvites || []).filter(i => i.id !== req.id),
       });
@@ -5694,6 +5797,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         sentInstitutionRequest: null,
         institutionId: invite.institutionId,
         institutionName: invite.institutionName,
+        // A student who ACCEPTS an invite joined after signup; keep the
+        // account-type column consistent with the school link (see the same
+        // stamp in the admin-approval path).
+        accountType: currentUser.role === 'student' ? 'institution' : currentUser.accountType,
         enrolledBatches: invite.batchId
           ? Array.from(new Set([...(currentUser.enrolledBatches || []), invite.batchId]))
           : currentUser.enrolledBatches,
@@ -8349,6 +8456,7 @@ id: uniqueLocalId('msg_ai'),
         setIsRoleSheetOpen,
         currentExam,
         setCurrentExam,
+        enrollExam,
         updateStudentTrack,
         institution,
         updateInstitution,

@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { BookOpen, Brain, ChevronDown, ChevronRight, Flame, Network, Search, Sigma, Sparkles, Target, TriangleAlert } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
+import { seesPYQ } from '../../lib/trackRules';
 import { useStudy } from '../../context/StudyContext';
 import { usePreparation } from '../../context/PreparationContext';
 import { readWeakPack } from '../../lib/weakTopics';
@@ -45,6 +46,9 @@ export const ShortNotesGrid: React.FC<ShortNotesGridProps> = ({
   showGeneral = false,
 }) => {
   const { currentUser, institution, currentExam, setCurrentView, triggerAIQuickPrompt } = useApp();
+  // The PYQ count/link is prep-track only (trackRules.seesPYQ) — a school-only
+  // student's drill button next to it is the school-side equivalent.
+  const pyqAllowed = seesPYQ(currentUser);
   const { importLibraryCards } = useStudy();
   const { rows: prepRows } = usePreparation();
   const { items, ready } = useChapterKnowledge();
@@ -298,7 +302,7 @@ export const ShortNotesGrid: React.FC<ShortNotesGridProps> = ({
                 <Button variant="ghost" type="button" onClick={() => onOpenFormulas(k.id)} className="text-slate-400 hover:text-cyan-300 inline-flex items-center gap-1"><Sigma className="w-3 h-3" /> Formulas</Button>
                 <Button variant="ghost" type="button" onClick={() => { requestStudyOpen({ knowledgeId: k.id, kind: 'guide' }); setCurrentView('study'); }} className="text-slate-400 hover:text-cyan-300 inline-flex items-center gap-1"><BookOpen className="w-3 h-3" /> Full guide</Button>
                 <Button variant="ghost" type="button" onClick={() => { requestStudyOpen({ knowledgeId: k.id, kind: 'map' }); setCurrentView('mind-maps'); }} className="text-slate-400 hover:text-cyan-300 inline-flex items-center gap-1"><Network className="w-3 h-3" /> Mind map</Button>
-                {pyqs > 0 && (
+                {pyqAllowed && pyqs > 0 && (
                   <Button variant="ghost" type="button" onClick={() => { requestPyqOpen({ subject: k.subject, chapter: pyqInfo?.bankChapters[0] }); setCurrentView('pyq'); }} className="text-slate-400 hover:text-cyan-300 inline-flex items-center gap-1"><Target className="w-3 h-3" /> {pyqs} PYQs</Button>
                 )}
                 {pyqs > 0 && onOpenDrill && (

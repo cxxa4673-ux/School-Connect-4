@@ -5,6 +5,7 @@ import { useChapterKnowledge } from '../../data/chapterKnowledge';
 import { findChapterKnowledge } from '../../lib/chapterContent';
 import { requestDeckOpen, requestPyqOpen, requestRevisionOpen, requestStudyOpen } from '../../lib/studyHandoff';
 import { Button } from '../ui/Button';
+import { seesPYQ } from '../../lib/trackRules';
 
 interface ChapterLinksProps {
   subject?: string;
@@ -19,10 +20,17 @@ interface ChapterLinksProps {
  * sheet, mind map, flashcard deck and the previous-year questions from the
  * installed bank. Renders nothing when the chapter has neither a bundled
  * guide nor bank questions, so it is safe to drop into any chapter row.
+ *
+ * The PYQ link is PREP-track only (`trackRules.seesPYQ`): the router refuses
+ * that view for a school-only student, so the link would have been a button
+ * that bounces them back to their dashboard with a "stayed locked" notice.
+ * The rest of the row (guide / notes / formulas / mind map / deck) is exactly
+ * the school-side work and stays.
  */
 export const ChapterLinks: React.FC<ChapterLinksProps> = ({ subject, chapter, compact, className }) => {
   const { items } = useChapterKnowledge();
-  const { questions, currentExam, setCurrentView } = useApp();
+  const { questions, currentExam, setCurrentView, currentUser } = useApp();
+  const pyqAllowed = seesPYQ(currentUser);
   const knowledge = useMemo(() => findChapterKnowledge(items, subject, chapter), [items, subject, chapter]);
 
   const pyq = useMemo(() => {
@@ -58,7 +66,7 @@ export const ChapterLinks: React.FC<ChapterLinksProps> = ({ subject, chapter, co
           <Button variant="ghost" type="button" className={btn} onClick={() => { requestDeckOpen(knowledge.chapter); setCurrentView('mind-maps'); }} title="Flashcard deck"><Brain className="w-3.5 h-3.5 text-rose-300" />{!compact && 'Flashcards'}</Button>
         </>
       )}
-      {pyq.count > 0 && (
+      {pyqAllowed && pyq.count > 0 && (
         <Button variant="ghost" type="button" className={btn} onClick={() => { requestPyqOpen({ subject, chapter: pyq.bankChapter }); setCurrentView('pyq'); }} title={`${pyq.count} previous-year questions`}>
           <Target className="w-3.5 h-3.5 text-orange-300" />{compact ? pyq.count : `${pyq.count} PYQs`}
         </Button>

@@ -202,7 +202,7 @@ export function __resetSoftDeleteProbeForTests(): void {
 export const WRITABLE_COLUMNS: Record<CollectionKey, string[]> = {
   currentUser: [
     'id', 'name', 'email', 'role', 'accountType', 'schoolConnectId', 'avatar',
-    'targetExam', 'standardClass', 'institutionId', 'institutionName',
+    'targetExam', 'enrolledExams', 'standardClass', 'institutionId', 'institutionName',
     'bio', 'qualifications', 'rating', 'totalRatings',
     'bloodGroup', 'phone', 'city', 'createdAt', 'enrolledBatches',
     'subject', 'subjects', 'experience', 'department', 'designation',

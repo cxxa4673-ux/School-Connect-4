@@ -14,7 +14,7 @@
 > | **P3.5 faculty link / batch ownership / narrow read** | ✅ | `POST /api/institution/faculty`(+`/remove`), `GET /api/institution/my-batches`, `src/lib/batchOwnership.ts` |
 > | P4 server designation guard | ✅ | `POST /api/institution/designation` + `canSelfChangeDesignation()` |
 > | P5 designation-driven profile | ✅ | `src/components/modals/ProfileModal.tsx` (`profileFieldsFor`) |
-> | P6 tuition identity & visibility | ✅ | owner-as-faculty (`src/lib/faculty.ts`), listing 3 levels (`src/lib/listing.ts`, migration `20261015120000_listing_status_listed.sql`) |
+> | P6 tuition identity & visibility | ✅ | owner-as-faculty (`src/lib/faculty.ts`), listing 3 levels (`src/lib/listing.ts`, migration `20261015130000_listing_status_listed.sql`) |
 > | P7 signup / onboarding | ✅ | `AuthCard`, `AuthForm`, `OnboardingPage` — 6 designations, teaching fields only for a teaching designation |
 > | P8 docs + tests | ✅ | `docs/INDEPENDENT_TEACHER.md` (rewritten), `src/lib/__tests__/designations.test.tsx`, `facultyLink.test.ts`, `tuitionVisibility.test.ts`, `profileDesignation.test.tsx` |
 >

@@ -1,5 +1,6 @@
 // Shared button vocabulary: five colour variants, one geometry (issue 3).
 import { Button } from '../ui/Button';
+import { seesPYQ } from '../../lib/trackRules';
 import { Pager } from '../ui/Pager';
 import { useClientPage } from '../../lib/useClientPage';
 import { Chip } from '../ui/Chip';
@@ -47,6 +48,11 @@ const inputCls =
 
 export const BookmarksView: React.FC = () => {
   const { bookmarks, toggleBookmark, removeBookmark, updateBookmark, createTest, startCBTTest, triggerAIQuickPrompt, setCurrentView, currentUser, currentExam } = useApp();
+  // Prep-track only: "Browse PYQs" is a dead end for a school-only student
+  // (trackRules.seesPYQ refuses the view and bounces them back with a notice).
+  // Bookmarks themselves stay available — they can bookmark from a school
+  // paper's solution, a study chapter or an NCERT example.
+  const pyqAllowed = seesPYQ(currentUser);
   const { importQuestionAsCard } = useStudy();
 
   const {rows: prepRows, startPractice} = usePreparation();
@@ -190,8 +196,8 @@ export const BookmarksView: React.FC = () => {
             }>
             <Timer className="w-4 h-4" /> Practise these {filtered.length}
           </Button>
-          <Button variant="secondary" onClick={() => setCurrentView('pyq')}>
-            Find more PYQs
+          <Button variant="secondary" onClick={() => setCurrentView(pyqAllowed ? 'pyq' : 'test-series')}>
+            {pyqAllowed ? 'Find more PYQs' : 'Find more questions'}
           </Button>
         </div>
       </div>
@@ -324,12 +330,14 @@ export const BookmarksView: React.FC = () => {
           </p>
           <p className="text-slate-500 text-xs max-w-md mx-auto">
             {bookmarks.length === 0
-              ? 'Tap the bookmark on any PYQ, test solution or NCERT example — it lands here with your note, and can become a flashcard or a practice set.'
+              ? pyqAllowed
+                ? 'Tap the bookmark on any PYQ, test solution or NCERT example — it lands here with your note, and can become a flashcard or a practice set.'
+                : 'Tap the bookmark on any test solution, study chapter or NCERT example — it lands here with your note, and can become a flashcard or a practice set.'
               : 'Clear the search, subject or tag filter to see the rest.'}
           </p>
           {bookmarks.length === 0 && (
-            <Button variant="primary" onClick={() => setCurrentView('pyq')}>
-              Browse PYQs to bookmark
+            <Button variant="primary" onClick={() => setCurrentView(pyqAllowed ? 'pyq' : 'test-series')}>
+              {pyqAllowed ? 'Browse PYQs to bookmark' : 'Open practice papers to bookmark'}
             </Button>
           )}
         </div>

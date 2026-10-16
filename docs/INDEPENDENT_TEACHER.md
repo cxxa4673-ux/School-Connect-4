@@ -277,7 +277,7 @@ side, and narrows the campus side for the other five designations.
 
 1. Apply the migrations (or paste the fresh-project script):
    * `supabase/migrations/20261015090000_institute_designation.sql`
-   * `supabase/migrations/20261015120000_listing_status_listed.sql`
+   * `supabase/migrations/20261015130000_listing_status_listed.sql`
 
    They are also folded into `supabase/dashboard_setup.sql`
    (`npm run sync:setup-sql` keeps the public copies in sync).

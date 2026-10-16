@@ -28,7 +28,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { navbarSlideDuration } from '../ui/animations';
 import { Button } from '../ui/Button';
 import { useTheme } from '../../context/ThemeContext';
-import { canSelectExam } from '../../lib/trackRules';
+import { canSelectExam, examSwitchOptions, isSchoolOnly } from '../../lib/trackRules';
 import { isOwnerTeacher, designationOf, DESIGNATION_BADGES } from '../../lib/designations';
 
 /** Short, contextual labels for the compact signed-in mobile header. */
@@ -84,6 +84,7 @@ export const Navbar: React.FC = () => {
     switchRole,
     currentExam,
     setCurrentExam,
+    enrollExam,
     availableExams,
     setCurrentView,
     isSidebarOpen,
@@ -155,6 +156,9 @@ export const Navbar: React.FC = () => {
   const examDate = nextExamDate(currentExam);
   const examYearLabel = examDate ? `${currentExam} ${examDate.getFullYear()}` : currentExam;
   const examDaysLeft = daysUntilExam(currentExam);
+  // Grouped prep-track choices: the exams this student already enrolled in,
+  // then the rest of the catalogue under "Add another exam".
+  const examSwitch = examSwitchOptions(currentUser, availableExams);
   const streakDays = currentUser.role === 'student' ? currentStreakDays(dailyGoals) : 0;
 
   // Navigate to current role's respective home dashboard
@@ -343,18 +347,31 @@ export const Navbar: React.FC = () => {
             </div>
           </Button>
 
-          {/* Exam Selector Dropdown - ONLY for Student. Class 1–8 has no
-              entrance track (trackRules.canSelectExam): show the Boards label,
-              not a switcher that would put a Class 6 student back on JEE. */}
-          {currentUser.role === 'student' && !canSelectExam(currentUser.standardClass) && (
+          {/* Exam Selector Dropdown - ONLY for Student, and ONLY when this
+              student actually has a prep track (trackRules.seesPYQ).
+
+              Two cases lose the switcher on purpose:
+                • Class 1–8 — no entrance track at all (canSelectExam false).
+                • SCHOOL ONLY — the student said "not preparing for any exam",
+                  so there is nothing to switch between; showing a JEE/NEET
+                  picker here is how the old build invented a goal they never
+                  chose. The disabled chip says which track they are on. */}
+          {currentUser.role === 'student' &&
+            (isSchoolOnly(currentUser) || !canSelectExam(currentUser.standardClass)) && (
             <div className="relative hidden md:block">
-              <Button variant="secondary" disabled title={`${currentUser.standardClass || 'School'} · Boards track`}>
+              <Button
+                variant="secondary"
+                disabled
+                title={`${currentUser.standardClass || 'School'} · school / board track`}
+              >
                 <span className="w-2 h-2 rounded-full bg-emerald-400" aria-hidden="true" />
-                <span>{examYearLabel}</span>
+                <span>School</span>
               </Button>
             </div>
           )}
-          {currentUser.role === 'student' && canSelectExam(currentUser.standardClass) && (
+          {currentUser.role === 'student' &&
+            !isSchoolOnly(currentUser) &&
+            canSelectExam(currentUser.standardClass) && (
             <div className="relative hidden md:block" ref={examDropdownRef}>
               <Button
                 variant="secondary"
@@ -375,13 +392,13 @@ export const Navbar: React.FC = () => {
 
               {isExamDropdownOpen && (
                 <div
-                  className="absolute left-0 mt-1 w-44 bg-slate-800 border border-slate-700 rounded-lg shadow-xl py-1 z-50 text-xs"
+                  className="absolute left-0 mt-1 w-48 bg-slate-800 border border-slate-700 rounded-lg shadow-xl py-1 z-50 text-xs"
                   onMouseLeave={() => setIsExamDropdownOpen(false)}
                 >
                   <div className="px-3 py-1 text-xs font-semibold text-slate-400 border-b border-slate-700">
-                    Target Exam
+                    Your exams
                   </div>
-                  {availableExams.map((exam) => (
+                  {examSwitch.enrolled.map((exam) => (
                     <Button
                       key={exam}
                       variant={currentExam === exam ? 'primary' : 'ghost'}
@@ -399,6 +416,31 @@ export const Navbar: React.FC = () => {
                       )}
                     </Button>
                   ))}
+                  {/* Picking an exam here ADDS it to the prep track
+                      (AppContext.enrollExam — an explicit enrolment, unlike the
+                      section above which only changes what you are viewing). A
+                      second exam JOINS the first instead of overwriting it. */}
+                  {examSwitch.more.length > 0 && (
+                    <>
+                      <div className="px-3 py-1 mt-1 text-xs font-semibold text-slate-400 border-t border-b border-slate-700">
+                        Add another exam
+                      </div>
+                      {examSwitch.more.map((exam) => (
+                        <Button
+                          key={exam}
+                          variant="ghost"
+                          fullWidth
+                          align="left"
+                          onClick={() => {
+                            enrollExam(exam);
+                            setIsExamDropdownOpen(false);
+                          }}
+                        >
+                          <span className="flex-1">{exam}</span>
+                        </Button>
+                      ))}
+                    </>
+                  )}
                 </div>
               )}
             </div>
