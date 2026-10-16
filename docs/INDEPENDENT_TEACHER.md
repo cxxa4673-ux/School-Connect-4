@@ -281,6 +281,12 @@ side, and narrows the campus side for the other five designations.
 
    They are also folded into `supabase/dashboard_setup.sql`
    (`npm run sync:setup-sql` keeps the public copies in sync).
+
+   > ⚠️ The version PREFIX is the migration's identity for Supabase
+   > (`schema_migrations` is keyed by it) — two files may never share one.
+   > The listing migration is `20261015130000` (it was `…120000` until `main`
+   > landed its own `…120000`, and a duplicate prefix would have made one of
+   > the two files a silent no-op on a real project).
 2. `npm run check:schema` must be clean (drift + coverage + applies twice).
    `npm run test:designation-db` must be clean (the designation lock on a real
    engine).

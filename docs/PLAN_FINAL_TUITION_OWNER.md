@@ -19,6 +19,13 @@
 > | P8 docs + tests | ✅ | `docs/INDEPENDENT_TEACHER.md` (rewritten), `src/lib/__tests__/designations.test.tsx`, `facultyLink.test.ts`, `tuitionVisibility.test.ts`, `profileDesignation.test.tsx` |
 >
 > **Ek aur bug P3.5 me mila (G13):** `myBatches` batch ke `teacherId` (School-Connect ID) ko account ke uid se compare kar raha tha — do alag string, isliye "My Batches" HAR account ke liye khali tha, owner samet. Ab dono maane jaate hain (`src/lib/batchOwnership.ts`).
+>
+> **Implementation ke dauran mile 3 aur bugs (sab fix):**
+> 1. **Founder promotion browser tak nahi pahunch rahi thi** — server flat fields bhejta tha, client `data.profile` padhta tha → CTA "kaam kar gaya" dikhta tha par owner teaching desk pe wapas chala jata tha. Ab response flat + nested dono deta hai, aur refusal ka `code`/`message` kho-ta nahi (body pehle padhi jati hai).
+> 2. **Designation likhne par DB lock nahi tha** — `profiles` ka UPDATE policy permissive hai → ek coordinator browser console se apna hi designation badal kar poora campus le sakta tha. Ab trigger `lock_profile_designation` (UPDATE-only, sign-up INSERT nahi) + server route.
+> 3. **Designation wapas padhi nahi jaati thi** — read path par ek purana do-key allow-list (`'teacher' | 'admin'`) tha → `director`/`coordinator`/`administrator`/`owner` row "no designation" ban kar wapas aata tha → account chupke se legacy principal ban jata tha (reload ke baad change gayab). Ab ek hi validator (`isInstituteDesignation()`) dono read paths par.
+>
+> **Merge note (2026-10-16):** is branch ko tabhi `main` (PR #185 — school/prep track) ke upar merge kiya gaya. Do jagah haath se resolve hua: `trackRules.ts` ( dono rules — "prep track hi PYQ kholta hai" + "teacher ko bank chahiye" — ek saath) aur SQL (meri listing migration ka version prefix `main` ke saath duplicate tha; Supabase `schema_migrations` ko prefix se key karta hai → doosri file skip ho jaati → listing migration ab `20261015130000` hai).
 
 ---
 
