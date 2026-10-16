@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Brain, ChevronRight, Circle as XCircle, CircleCheck as CheckCircle2, Flame, RotateCcw, Sparkles, Target, Timer, X } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
+import { seesPYQ } from '../../lib/trackRules';
 import { usePreparation } from '../../context/PreparationContext';
 import { useHydratedQuestions } from '../../lib/useHydratedQuestions';
 import { useStudy } from '../../context/StudyContext';
@@ -35,6 +36,9 @@ interface RapidDrillProps {
 
 export const RapidDrill: React.FC<RapidDrillProps> = ({ onOpenDeck, focusKnowledgeId }) => {
   const { currentUser, institution, currentExam, questions, setCurrentView, triggerAIQuickPrompt, toggleBookmark, isBookmarked } = useApp();
+  // PYQ Explorer is prep-track only (trackRules.seesPYQ): a school-only student
+  // cannot open it, so both "more questions" links below were bouncing buttons.
+  const pyqAllowed = seesPYQ(currentUser);
   const { events, recordAnswer, startPractice } = usePreparation();
   const { importQuestionAsCard } = useStudy();
   const { items } = useChapterKnowledge();
@@ -317,13 +321,15 @@ export const RapidDrill: React.FC<RapidDrillProps> = ({ onOpenDeck, focusKnowled
                 >
                   {isBookmarked(current.id) ? 'Bookmarked ✓' : 'Bookmark'}
                 </Button>
-                <Button variant="ghost"
-                  type="button"
-                  onClick={() => { requestPyqOpen({ subject: current.subject, chapter: current.chapter }); setCurrentView('pyq'); }}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-200"
-                >
-                  <Target className="w-3.5 h-3.5 text-rose-300" /> More from this chapter
-                </Button>
+                {pyqAllowed && (
+                  <Button variant="ghost"
+                    type="button"
+                    onClick={() => { requestPyqOpen({ subject: current.subject, chapter: current.chapter }); setCurrentView('pyq'); }}
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-200"
+                  >
+                    <Target className="w-3.5 h-3.5 text-rose-300" /> More from this chapter
+                  </Button>
+                )}
               </div>
             </div>
           )}
@@ -361,7 +367,9 @@ export const RapidDrill: React.FC<RapidDrillProps> = ({ onOpenDeck, focusKnowled
                       <div className="text-xs text-slate-400 mt-1">Answer: <RichText text={answerLabel(q)} /> · {q.subject} · {q.chapter}</div>
                       <div className="flex flex-wrap gap-x-3 gap-y-1 mt-1.5 text-xs">
                         {k && <Button variant="ghost" type="button" onClick={() => onOpenDeck(k.id)} className="text-cyan-300 hover:underline">Chapter flashcards</Button>}
-                        <Button variant="ghost" type="button" onClick={() => { requestPyqOpen({ subject: q.subject, chapter: q.chapter }); setCurrentView('pyq'); }} className="text-cyan-300 hover:underline">More PYQs from {q.chapter}</Button>
+                        {pyqAllowed && (
+                          <Button variant="ghost" type="button" onClick={() => { requestPyqOpen({ subject: q.subject, chapter: q.chapter }); setCurrentView('pyq'); }} className="text-cyan-300 hover:underline">More PYQs from {q.chapter}</Button>
+                        )}
                       </div>
                     </div>
                   </div>

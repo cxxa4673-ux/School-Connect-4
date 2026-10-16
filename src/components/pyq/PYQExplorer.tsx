@@ -539,7 +539,9 @@ export const PYQExplorer: React.FC = () => {
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.22 }}
           >
-            <TestSeriesList context="prep" />
+            {/* Mocks tab = the PREP feed, always: PYQ Explorer itself is only reachable
+                on the exam track, so there is no school feed to show here. */}
+            <TestSeriesList source="prep" />
           </motion.div>
         ) : (
           <motion.div

@@ -17,6 +17,7 @@ import {
   Zap,
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
+import { seesPYQ } from '../../lib/trackRules';
 import { AiAnswerBody } from '../../utils/richBlocks';
 import { requestPyqOpen, requestStudyOpen, LAST_DECK_KEY } from '../../lib/studyHandoff';
 import { findChapterKnowledge } from '../../lib/chapterContent';
@@ -67,7 +68,12 @@ const SourceBadge: React.FC<{ source?: string }> = ({ source }) => {
 };
 
 export const WeakTopicPack: React.FC<WeakTopicPackProps> = ({ autoBuild, onOpenDeck, onOpenFormulas, onOpenNotes, onOpenDrill }) => {
-  const { setCurrentView, currentExam, triggerAIQuickPrompt } = useApp();
+  const { setCurrentView, currentExam, triggerAIQuickPrompt, currentUser } = useApp();
+  // The PYQ Explorer is prep-track only (trackRules.seesPYQ): the router refuses
+  // it for a school-only student, so every "practise PYQs" button below used to
+  // bounce them back to the dashboard. Their equivalent work is the chapter
+  // drill (`onOpenDrill`, in place) and their own class papers.
+  const pyqAllowed = seesPYQ(currentUser);
   const { byKnowledge } = usePyqIndex();
   const {
     weak,
@@ -109,6 +115,12 @@ export const WeakTopicPack: React.FC<WeakTopicPackProps> = ({ autoBuild, onOpenD
   }, [boosterMsg]);
 
   const openPyqs = (subject: string, chapter: string, knowledgeId?: string) => {
+    if (!pyqAllowed) {
+      // School side: drill the chapter they are weak in, right here.
+      if (knowledgeId) onOpenDrill(knowledgeId);
+      else setCurrentView('test-series');
+      return;
+    }
     const info = knowledgeId ? byKnowledge.get(knowledgeId) : undefined;
     requestPyqOpen(info?.bankChapters[0] ? { subject, chapter: info.bankChapters[0] } : { subject: subject || undefined, search: chapter });
     setCurrentView('pyq');
@@ -133,6 +145,14 @@ export const WeakTopicPack: React.FC<WeakTopicPackProps> = ({ autoBuild, onOpenD
         onOpenNotes(k.id);
         return;
       }
+    }
+    if (!pyqAllowed) {
+      // No bundled chapter matched the label, so there is nothing specific to
+      // open — send them to their own study surface rather than to the exam bank
+      // they cannot open. (Guessing `knowledge[0]` here would have opened a
+      // completely unrelated chapter's notes.)
+      setCurrentView('study');
+      return;
     }
     requestPyqOpen({ search: phrases[0] || label });
     setCurrentView('pyq');
@@ -220,9 +240,11 @@ export const WeakTopicPack: React.FC<WeakTopicPackProps> = ({ autoBuild, onOpenD
             <Button variant="secondary" size="sm" onClick={() => setCurrentView('test-series')}>
               <Play className="w-3 h-3" /> Attempt a mock
             </Button>
-            <Button variant="secondary" size="sm" onClick={() => setCurrentView('pyq')}>
-              <Target className="w-3 h-3" /> Practise PYQs
-            </Button>
+            {pyqAllowed && (
+              <Button variant="secondary" size="sm" onClick={() => setCurrentView('pyq')}>
+                <Target className="w-3 h-3" /> Practise PYQs
+              </Button>
+            )}
           </div>
         </div>
       )}
@@ -264,9 +286,11 @@ export const WeakTopicPack: React.FC<WeakTopicPackProps> = ({ autoBuild, onOpenD
                     </div>
                   )}
                   <div className="flex flex-wrap gap-1.5 pt-1">
-                    <Button type="button" onClick={() => openPyqs(w.subject, w.chapter, w.knowledgeId)} variant="secondary">
-                      <Target className="w-3 h-3" /> {pyq?.count ? `${pyq.count} PYQs` : 'PYQs'}
-                    </Button>
+                    {pyqAllowed && (
+                      <Button type="button" onClick={() => openPyqs(w.subject, w.chapter, w.knowledgeId)} variant="secondary">
+                        <Target className="w-3 h-3" /> {pyq?.count ? `${pyq.count} PYQs` : 'PYQs'}
+                      </Button>
+                    )}
                     {w.knowledgeId && (
                       <>
                         <Button type="button" onClick={() => onOpenFormulas(w.knowledgeId!)} variant="secondary">
@@ -397,9 +421,11 @@ export const WeakTopicPack: React.FC<WeakTopicPackProps> = ({ autoBuild, onOpenD
                 </div>
 
                 <div className="flex flex-wrap gap-1.5">
-                  <Button type="button" onClick={() => openPyqs(item.subject, item.chapter, item.knowledgeId)} variant="secondary">
-                    <Target className="w-3 h-3" /> PYQs
-                  </Button>
+                  {pyqAllowed && (
+                    <Button type="button" onClick={() => openPyqs(item.subject, item.chapter, item.knowledgeId)} variant="secondary">
+                      <Target className="w-3 h-3" /> PYQs
+                    </Button>
+                  )}
                   {item.knowledgeId && (
                     <Button type="button" onClick={() => onOpenDrill(item.knowledgeId!)} variant="secondary">
                       <Zap className="w-3 h-3" /> Rapid drill
@@ -447,9 +473,11 @@ export const WeakTopicPack: React.FC<WeakTopicPackProps> = ({ autoBuild, onOpenD
                               <td className="py-2 whitespace-nowrap">
                                 {match ? (
                                   <span className="inline-flex gap-1">
-                                    <Button type="button" onClick={() => openPyqs(match.subject, match.chapter, match.knowledgeId)} variant="ghost" className="text-cyan-300">
-                                      PYQs
-                                    </Button>
+                                    {pyqAllowed && (
+                                      <Button type="button" onClick={() => openPyqs(match.subject, match.chapter, match.knowledgeId)} variant="ghost" className="text-cyan-300">
+                                        PYQs
+                                      </Button>
+                                    )}
                                     {match.deck && (
                                       <Button type="button" onClick={() => openDeck(match.deck!)} variant="ghost" className="text-cyan-300">
                                         · Deck

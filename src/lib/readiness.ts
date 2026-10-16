@@ -31,10 +31,16 @@ export type ReadinessChapter = {
   total: number;
 };
 
+/**
+ * Where the recommendation sends the student. `syllabus` is in the union because
+ * a SCHOOL-ONLY student (`trackRules.seesPYQ` false) has no PYQ view to send
+ * them to — the caller swaps `pyq` for their class/board scope rather than
+ * bouncing them off a locked screen.
+ */
 export type ReadinessNextAction = {
   text: string;
-  /** Jahan bhejna hai — `pyq` ya `test-series`. */
-  view: 'pyq' | 'test-series';
+  /** Jahan bhejna hai — `pyq`, `test-series`, ya school track ka syllabus. */
+  view: 'pyq' | 'test-series' | 'syllabus';
   label: string;
 };
 

@@ -178,6 +178,24 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
   const avgAccuracy = attempts.length
     ? Math.round(attempts.reduce((s, a) => s + (a.accuracy || 0), 0) / attempts.length)
     : 0;
+  /**
+   * The CHILD's exam, read off the child's OWN scorecards.
+   *
+   * The progress report used to print `currentUser.targetExam` — the PARENT's
+   * profile field, which every parent account carries as a leftover sign-up
+   * default ("JEE Main"). So a parent of a Class 8 school student could export a
+   * report crediting their child with a JEE Main target. The parent's profile
+   * has no idea what the child studies; their attempts do. No attempts → no
+   * label, and the report simply omits the row.
+   */
+  const childExamLabel = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const a of attempts) {
+      const label = (a.targetExam || '').trim();
+      if (label) counts.set(label, (counts.get(label) ?? 0) + 1);
+    }
+    return [...counts.entries()].sort((x, y) => y[1] - x[1])[0]?.[0] || '';
+  }, [attempts]);
 
   const [isLinking, setIsLinking] = useState(false);
   const [isRefreshing, setIsRefreshing] = useState(false);
@@ -298,7 +316,7 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
   }, [childSyllabus, attempts]);
 
   const buildPdfInput = (): ProgressReportInput => ({
-    targetExam: currentUser.targetExam,
+    targetExam: childExamLabel || undefined,
     totalTests: attempts.length,
     avgScore: attempts.length ? Math.round(attempts.reduce((s, a) => s + (a.score || 0), 0) / attempts.length) : 0,
     avgAccuracy,
@@ -606,6 +624,17 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
               <p className="text-xs font-bold uppercase tracking-[0.16em] text-emerald-300">At a glance</p>
               <h2 id="parent-overview-heading" className="mt-0.5 break-words text-lg font-black text-white">Child Live Overview</h2>
               <p className="mt-0.5 text-xs text-slate-400">A truthful snapshot from {childName === 'No child linked yet' ? 'your linked student' : childName}’s recorded activity.</p>
+              {/* Which track the numbers come from. Without this the parent read
+                  "Test accuracy" without knowing whether those were school
+                  papers or entrance-exam mocks — and the exam label on the
+                  report used to be the PARENT's own profile default. */}
+              {linkedId && (
+                <p className="mt-0.5 text-xs text-slate-400">
+                  {childExamLabel
+                    ? <>Track from {childName}’s own scorecards: <strong className="font-semibold text-slate-200">{childExamLabel}</strong></>
+                    : <>No scorecard yet, so no exam track can be claimed for {childName}.</>}
+                </p>
+              )}
             </div>
             {linkedId && <span className="text-xs text-slate-500">{isSupabase ? 'Cloud-synced data' : 'Same-device mirror'}</span>}
           </div>

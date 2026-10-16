@@ -49,6 +49,7 @@ const state = vi.hoisted(() => ({
   childDisplayName: 'Riya Verma',
   switchRole: vi.fn(),
   setCurrentExam: vi.fn(),
+  enrollExam: vi.fn(),
   setIsSidebarOpen: vi.fn(),
   toggleSidebar: vi.fn(),
   setIsAIAssistantOpen: vi.fn(),
@@ -243,6 +244,41 @@ describe('ProfileModal', () => {
       fireEvent.click(screen.getByTitle('Edit Profile'));
       expect(screen.getByText('Dr. Meera Iyer')).toBeTruthy();
       expect(screen.queryByText('Aarav Sharma')).toBeNull();
+    });
+  });
+
+  // ---- Prep track: exam prep is OPTIONAL and PLURAL (2026-10-15) -----------
+  //
+  // The modal used to hold ONE exam in a <select>: a student who was not
+  // preparing for any entrance exam could not say so (they stayed parked on the
+  // sign-up default), and picking a second exam replaced the first. The chips
+  // are the only place a signed-in student can change that, so the write path
+  // is pinned here: an explicit empty list for "no exam", and a UNION when a
+  // second exam is added.
+  describe('prep-track chips (UserProfile.enrolledExams)', () => {
+    const openEditor = (over: Partial<UserProfile> = {}) => {
+      state.currentUser = makeUser({ role: 'student', standardClass: 'Class 12', ...over });
+      state.isOpen = true;
+      render(<ProfileModal />);
+      fireEvent.click(screen.getByRole('button', { name: 'Edit' }));
+    };
+    const patch = () => state.updateUserProfile.mock.calls[0]?.[0] as Record<string, unknown>;
+
+    it('a legacy profile shows the exam it implies; "No exam" saves an empty list', () => {
+      openEditor({ targetExam: 'JEE Main' }); // no enrolledExams → legacy fallback
+      expect(screen.getByRole('button', { name: 'JEE Main' }).getAttribute('aria-pressed')).toBe('true');
+      fireEvent.click(screen.getByRole('button', { name: 'No exam — school / class only' }));
+      fireEvent.click(screen.getByRole('button', { name: 'Save Changes' }));
+      expect(state.updateUserProfile).toHaveBeenCalledTimes(1);
+      expect(patch()).toMatchObject({ enrolledExams: [], targetExam: 'Boards' });
+    });
+
+    it('adding a second exam keeps the first one', () => {
+      openEditor({ targetExam: 'JEE Main', enrolledExams: ['JEE Main'] });
+      fireEvent.click(screen.getByRole('button', { name: 'NEET UG' }));
+      fireEvent.click(screen.getByRole('button', { name: 'Save Changes' }));
+      expect(state.updateUserProfile).toHaveBeenCalledTimes(1);
+      expect(patch()).toMatchObject({ enrolledExams: ['JEE Main', 'NEET UG'] });
     });
   });
 

@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
 import { attemptKind } from '../../lib/preparation';
+import { examMatches } from '../../lib/pyqExamMatch';
+import { isSchoolLinked, prepExamsFor } from '../../lib/trackRules';
 import { field, secondary } from '../preparation/PrepUI';
 import { useApp } from '../../context/AppContext';
 import { ArrowRight, Eye, FlaskConical } from 'lucide-react';
@@ -25,6 +27,29 @@ export const TestHistoryView: React.FC = () => {
   const pages = Math.max(1, Math.ceil(filtered.length/10));
   const safePage = Math.min(page, pages);
   const visible = filtered.slice((safePage-1)*10, safePage*10);
+
+  /**
+   * Which track a scorecard came from — shown next to the paper's own exam
+   * label.
+   *
+   * The exam label alone was ambiguous: a SCHOOL paper can be tagged "JEE Main"
+   * by whoever published it, so a school-only student's history could read like
+   * a pile of entrance-exam mocks. The badge is derived from the paper itself
+   * (found by id) and from the viewer's own tracks, and it stays silent when
+   * neither applies rather than guessing.
+   */
+  const papersById = new Map(tests.map((t) => [t.id, t]));
+  const trackBadge = (testId: string): string | null => {
+    const paper = papersById.get(testId);
+    if (!paper) return null;
+    if (isSchoolLinked(currentUser) && paper.institutionId === currentUser.institutionId) {
+      return '🏫 School paper';
+    }
+    if (prepExamsFor(currentUser).some((exam) => examMatches(paper.targetExam, exam))) {
+      return 'Exam prep';
+    }
+    return null;
+  };
 
   return (
     <PageLoadFade>
@@ -113,6 +138,11 @@ export const TestHistoryView: React.FC = () => {
                   <span className="text-xs font-bold text-blue-400 font-mono">
                     {attempt.targetExam}
                   </span>
+                  {trackBadge(attempt.testId) && (
+                    <span className="rounded border border-slate-600 bg-slate-800 px-2 py-0.5 text-xs font-semibold text-slate-300">
+                      {trackBadge(attempt.testId)}
+                    </span>
+                  )}
                   <span className="text-slate-500">•</span>
                   <span className="text-xs text-slate-400 font-mono">
                     {new Date(attempt.completedAt).toLocaleDateString()} at{' '}
