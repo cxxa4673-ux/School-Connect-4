@@ -80,10 +80,12 @@ import { Sidebar } from '../../components/layout/Sidebar';
 import {
   DESIGNATION_CAPS,
   DESIGNATION_LABELS,
+  DESIGNATION_TITLES,
   DEFAULT_INSTITUTE_DESIGNATION,
   canSelfChangeDesignation,
   designationCaption,
   designationOf,
+  designationTitle,
   hasCampusCap,
   hasTeachCap,
   isOwnerTeacher,
@@ -382,5 +384,35 @@ describe('the sidebar offers only what the designation may open', () => {
     const requested = requestedViews(admin('coordinator'));
     expect(requested).not.toContain('institution-faculty');
     expect(requested).not.toContain('institution-public-profile');
+  });
+});
+
+describe('the title on a profile follows the designation', () => {
+  /**
+   * A designation says what a person may DO; the title is the word on their
+   * profile. They are the same six things, so the title is DERIVED — a form
+   * that offered both as free choices produced accounts that answered two
+   * different questions at once ("Coordinator by role, Director by title"),
+   * and only the role had any power behind it.
+   */
+  it('gives every designation exactly one title', () => {
+    const titles = Object.values(DESIGNATION_TITLES);
+    expect(new Set(titles).size).toBe(titles.length);
+    expect(titles.length).toBe(Object.keys(DESIGNATION_CAPS).length);
+  });
+
+  it('maps each designation to its title', () => {
+    expect(designationTitle('owner')).toBe('Owner');
+    expect(designationTitle('teacher')).toBe('Teacher');
+    expect(designationTitle('director')).toBe('Director');
+    expect(designationTitle('principal')).toBe('Principal');
+    expect(designationTitle('coordinator')).toBe('Coordinator');
+    expect(designationTitle('administrator')).toBe('Administrator');
+  });
+
+  it('reads a missing designation as the legacy principal', () => {
+    expect(designationTitle(null)).toBe('Principal');
+    expect(designationTitle(undefined)).toBe('Principal');
+    expect(designationTitle('nonsense' as never)).toBe('Principal');
   });
 });

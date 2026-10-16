@@ -556,7 +556,7 @@ export default function AuthForm({ onSuccess, defaultAuthType = 'email' }: Stand
                 variant="ghost"
                 type="button"
                 data-glyph-cell="password-toggle"
-                className="absolute right-1.5 top-1/2 -translate-y-1/2 grid h-7 w-7 place-items-center rounded-lg text-slate-400 hover:bg-slate-700 hover:text-slate-200 transition"
+                className="absolute right-1.5 top-1/2 -translate-y-1/2 h-7 w-7 rounded-lg text-slate-400 hover:bg-slate-700 hover:text-slate-200 transition"
                 onClick={() => setShowPassword((v) => !v)}
                 aria-label={showPassword ? 'Hide password' : 'Show password'}
               >

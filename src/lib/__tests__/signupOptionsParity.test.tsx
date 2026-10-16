@@ -65,24 +65,35 @@ describe('sign-up card offers the onboarding choices', () => {
     expect(screen.queryByLabelText('Teaching subject')).toBeNull();
   });
 
-  it('institution: type + designation selects, and no student class field leaks in', () => {
+  it('institution: type + the role picker, and no student class field leaks in', () => {
     render(<AuthCard />);
     fireEvent.click(screen.getByRole('button', { name: /Institution/ }));
     expect(optionsOf('Institution type')).toEqual(['School', 'Coaching Institute', 'Tuition Center']);
-    // 'Teacher' is a designation now: the tuition owner who teaches their own
-    // batch must be able to say so instead of calling themselves a Principal.
-    expect(optionsOf('Your designation')).toEqual([
-      'Principal',
-      'Director',
-      'Coordinator',
-      'Administrator',
-      'Owner',
-      'Teacher',
-    ]);
+    // ONE control answers "what are you in this institute": the role picker.
+    // There is no second "Your designation" dropdown beside it — two controls
+    // asking the same question let a person answer "Coordinator by role,
+    // Director by title", and only the role had any power behind it.
+    expect(screen.queryByLabelText('Your designation')).toBeNull();
     expect(screen.getByLabelText('City')).toBeTruthy();
     expect(screen.getByLabelText('Established year')).toBeTruthy();
     expect(screen.queryByLabelText('Class')).toBeNull();
     expect(screen.queryByLabelText('Target exam')).toBeNull();
+  });
+
+  it('institution: the title on the profile FOLLOWS the role, never contradicts it', () => {
+    render(<AuthCard />);
+    fireEvent.click(screen.getByRole('button', { name: /Institution/ }));
+    const title = () => screen.getByText((_, el) =>
+      el instanceof HTMLElement && el.hasAttribute('data-designation-title')
+    ).textContent;
+    // The default role is a legacy principal.
+    expect(title()).toBe('Principal');
+    fireEvent.click(screen.getByRole('radio', { name: /Academic Coordinator/ }));
+    expect(title()).toBe('Coordinator');
+    fireEvent.click(screen.getByRole('radio', { name: /Director/ }));
+    expect(title()).toBe('Director');
+    fireEvent.click(screen.getByRole('radio', { name: /Teacher \/ Owner-Teacher/ }));
+    expect(title()).toBe('Teacher');
   });
 
   it('institution: asks which role the account has inside the institute', () => {
@@ -104,9 +115,6 @@ describe('sign-up card offers the onboarding choices', () => {
     expect(optionsOf('Teaching subject')).toEqual(['Physics', 'Chemistry', 'Mathematics', 'Biology']);
     expect(screen.getByLabelText('Qualifications')).toBeTruthy();
     expect(screen.getByLabelText('Experience')).toBeTruthy();
-    // Choosing the founder also fills the designation in — the form must not
-    // ask a teacher to call themselves a Principal.
-    expect((screen.getByLabelText('Your designation') as HTMLSelectElement).value).toBe('Teacher');
   });
 
   it('falls back to the full lists when the context lists are empty', () => {

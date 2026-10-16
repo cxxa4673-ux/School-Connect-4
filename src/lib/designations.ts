@@ -108,6 +108,42 @@ export const DESIGNATION_BADGES: Record<InstituteDesignation, string> = {
   administrator: 'Administrator',
 };
 
+/**
+ * The profile TITLE that belongs to a designation.
+ *
+ * A designation is what a person may DO inside the institute; the title is
+ * the single word that appears on their profile. The two are the SAME six
+ * things, so a form must never offer both as two free choices: picking
+ * "Academic Coordinator" as the role and "Director" as the title produced an
+ * account that answered two different questions at once, and only the role
+ * had any power behind it.
+ *
+ * One designation, one title — the title therefore FOLLOWS the designation.
+ */
+export const DESIGNATION_TITLES: Record<InstituteDesignation, string> = {
+  owner: 'Owner',
+  teacher: 'Teacher',
+  director: 'Director',
+  principal: 'Principal',
+  coordinator: 'Coordinator',
+  administrator: 'Administrator',
+};
+
+/**
+ * The title that goes with a designation.
+ *
+ * A row that carries no designation reads as a legacy principal, so its
+ * title is the principal's — never an empty string.
+ */
+export function designationTitle(
+  designation: InstituteDesignation | null | undefined
+): string {
+  if (!designation || !isInstituteDesignation(designation)) {
+    return DESIGNATION_TITLES[DEFAULT_INSTITUTE_DESIGNATION];
+  }
+  return DESIGNATION_TITLES[designation];
+}
+
 /* -------------------------------------------------------------------------- */
 /* Capabilities                                                                */
 /* -------------------------------------------------------------------------- */
