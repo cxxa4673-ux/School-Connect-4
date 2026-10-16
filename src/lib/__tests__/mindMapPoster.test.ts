@@ -164,11 +164,21 @@ describe('mindMapLayout — behaviour', () => {
     expect(JSON.stringify(layoutMindMap(map))).toBe(JSON.stringify(layoutMindMap(map)));
   });
 
-  it('fits a normal chapter on a single A4-landscape page without shrinking', () => {
-    const layout = layoutMindMap(denseMap(5));
-    expect(layout.width).toBe(1680);
-    expect(layout.height).toBe(1188);
-    expect(layout.fitsPage).toBe(true);
+  it('keeps every bundled chapter readable — A4 when it fits, grown when detailed', () => {
+    // The contract: never shrink below the readable floor. A chapter that needs
+    // more room gets a taller sheet (print it A3, or zoom in the app) rather
+    // than 100 chips at an unreadable size.
+    const layouts = loadRecords().map((r) => ({ id: r.id, layout: layoutMindMap(r.map) }));
+    for (const { id, layout } of layouts) {
+      expect(layout.scale, `${id} scale`).toBeGreaterThanOrEqual(0.84);
+      expect(layout.width, `${id} width`).toBeGreaterThanOrEqual(1680);
+      expect(layout.height, `${id} height`).toBeGreaterThanOrEqual(1188);
+      for (const chip of layout.chips) {
+        expect(chip.fontSize, `${id}: ${chip.id} font`).toBeGreaterThanOrEqual(9);
+      }
+    }
+    // The A4 path must still work for maps that fit it.
+    expect(layouts.some((l) => l.layout.fitsPage)).toBe(true);
   });
 
   it('grows the page instead of clipping a map too dense for A4', () => {
@@ -181,10 +191,16 @@ describe('mindMapLayout — behaviour', () => {
     if (!layout.fitsPage) expect(layout.height).toBeGreaterThan(1188);
   });
 
-  it('honours a custom page box', () => {
+  it('honours a custom page box, but never goes below it to fit', () => {
     const layout = layoutMindMap(denseMap(5), { width: 1200, height: 900 });
-    expect(layout.width).toBe(1200);
-    expect(layout.height).toBe(900);
+    // A page that cannot hold the map at a readable size grows; it never
+    // reports a smaller box than the caller asked for.
+    expect(layout.width).toBeGreaterThanOrEqual(1200);
+    expect(layout.height).toBeGreaterThanOrEqual(900);
+    for (const chip of layout.chips) {
+      expect(chip.x + chip.w).toBeLessThanOrEqual(layout.width + 0.01);
+      expect(chip.y + chip.h).toBeLessThanOrEqual(layout.height + 0.01);
+    }
   });
 
   it('survives an empty map and single-child map', () => {
@@ -200,5 +216,36 @@ describe('mindMapLayout — behaviour', () => {
       children: [{ label: 'Real' }, { label: '   ' }, { label: '' }],
     });
     expect(layout.branchCount).toBe(1);
+  });
+});
+
+describe('mindMapLayout — readability contract', () => {
+  it('never shrinks type below the readable floor; it grows the sheet instead', () => {
+    const layout = layoutMindMap(denseMap(12));
+    expect(layout.scale).toBeGreaterThanOrEqual(0.84);
+    if (!layout.fitsPage) expect(layout.height).toBeGreaterThan(1188);
+  });
+
+  it('numbers every branch chip in author order (a student can read 1 → N)', () => {
+    const map = denseMap(7);
+    const layout = layoutMindMap(map);
+    const branchChips = layout.chips.filter((c) => c.depth === 1);
+    expect(branchChips.length).toBe(7);
+    expect(branchChips.map((c) => c.branchNo).sort((a, b) => (a ?? 0) - (b ?? 0))).toEqual([
+      1, 2, 3, 4, 5, 6, 7,
+    ]);
+    // The number follows the source order, not the alternated side order.
+    for (const branch of map.children || []) {
+      const chip = branchChips.find((c) => c.label === branch.label)!;
+      expect(chip.branchNo).toBe((map.children || []).indexOf(branch) + 1);
+    }
+  });
+
+  it('keeps every chip inside the band above the legend strip on grown sheets', () => {
+    const layout = layoutMindMap(denseMap(12));
+    for (const chip of layout.chips) {
+      expect(chip.y + chip.h).toBeLessThanOrEqual(layout.legend.y + 0.01);
+      expect(chip.y).toBeGreaterThan(56);
+    }
   });
 });

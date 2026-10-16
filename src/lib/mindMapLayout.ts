@@ -37,6 +37,8 @@ export interface Chip {
   noteFontSize: number;
   padX: number;
   padY: number;
+  /** 1-based reading order, set on first-level (branch) chips only. */
+  branchNo?: number;
 }
 
 export interface Edge {
@@ -434,11 +436,15 @@ export function layoutMindMap(root: MapNode, opts?: { width?: number; height?: n
   };
 
   // Sparse chapters are scaled UP so the sheet reads like a printed poster
-  // instead of a small map floating in white space; dense ones step DOWN.
+  // instead of a small map floating in white space; dense ones step DOWN —
+  // but never past MIN_SCALE. A detailed chapter that cannot fit at a readable
+  // size grows the sheet instead: text a student cannot read is worse than a
+  // bigger page.
   const SCALES = [
     1.32, 1.26, 1.2, 1.14, 1.08, 1.04,
-    1, 0.96, 0.92, 0.88, 0.84, 0.8, 0.76, 0.72, 0.68, 0.64, 0.6, 0.56, 0.52,
+    1, 0.96, 0.92, 0.88, 0.84,
   ];
+  const MIN_SCALE = 0.84;
   
   const attempt = (scale: number): Attempt => {
     const rootChip = measureChip(source, 0, 0, 'root', scale);
@@ -450,6 +456,7 @@ export function layoutMindMap(root: MapNode, opts?: { width?: number; height?: n
       const w = groupWidths(trees);
       return { groups: trees, colA: w.a, colB: w.b, colC: w.c };
     };
+    branches.forEach((b, i) => treeNo.set(b, i + 1));
     const right = mk(branches.filter((_, i) => i % 2 === 0));
     const left = mk(branches.filter((_, i) => i % 2 === 1));
     const baseGap = GROUP_GAP * scale;
@@ -467,6 +474,10 @@ export function layoutMindMap(root: MapNode, opts?: { width?: number; height?: n
       leftH: sideHeight(left.groups, scale, baseGap),
     };
   };
+
+  /** Branch number by author order (branch chips alternate sides, so the
+   *  numbering has to be assigned from the source order, not the side). */
+  const treeNo = new Map<MeasuredChip, number>();
 
   /** Places every chip and edge for an attempt; returns the drawn geometry. */
   const place = (
@@ -492,6 +503,7 @@ export function layoutMindMap(root: MapNode, opts?: { width?: number; height?: n
     const placeSide = (side: Side, dir: 1 | -1, availH: number) => {
       const trees = side.groups;
       if (!trees.length) return;
+      const treeOrder = new Map(trees.map((t) => [t, treeNo.get(t) ?? 0]));
       const gap = stretchGap(trees, scale, availH);
       const totalH = sideHeight(trees, scale, gap);
       let cursorY = centreY - totalH / 2;
@@ -505,6 +517,8 @@ export function layoutMindMap(root: MapNode, opts?: { width?: number; height?: n
         const blockTop = cursorY;
         tree.chip.x = r(colAx);
         tree.chip.y = r(blockTop + (blockH - tree.chip.h) / 2);
+        // Reading order: students follow 1 → N instead of hunting for a start.
+        tree.chip.branchNo = treeOrder.get(tree) ?? undefined;
         chips.push(tree.chip);
 
         const anchorY = Math.max(
@@ -604,9 +618,9 @@ export function layoutMindMap(root: MapNode, opts?: { width?: number; height?: n
     }
   }
 
-  // Nothing fit even at the smallest scale: grow the page instead of clipping
-  // chips, and let the reader scroll/zoom the sheet.
-  const a = attempt(SCALES[SCALES.length - 1]);
+  // Too detailed for one readable A4: keep the type size readable and grow the
+  // sheet (A3-ish), instead of shrinking 100 chips into illegibility.
+  const a = attempt(MIN_SCALE);
   const pageW = Math.max(width, Math.ceil((a.halfW + MARGIN) * 2));
   const pageH = Math.max(height, Math.ceil(Math.max(a.rightH, a.leftH) + MARGIN * 2 + HEADER_H + LEGEND_STRIP_H));
   return build(a, pageW, pageH, pageW === width && pageH === height);

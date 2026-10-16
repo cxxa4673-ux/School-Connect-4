@@ -374,7 +374,7 @@ describe('ForumView', () => {
 describe('MindMapView (paper-format viewer)', () => {
   it('shows the empty state when no concept maps are uploaded', () => {
     render(<MindMapView />);
-    expect(screen.getByText(/Abhi koi mind map upload nahi hua/i)).toBeTruthy();
+    expect(screen.getByText(/Teacher ke uploads me abhi kuch nahi hai/i)).toBeTruthy();
     // The interactive builder is gone — there are no editable branch chips/inputs.
     expect(screen.queryByTestId('mm-branch-name')).toBeNull();
     expect(screen.queryByTestId('mm-chip-b1')).toBeNull();

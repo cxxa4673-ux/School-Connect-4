@@ -109,6 +109,18 @@ export const MindMapPoster: React.FC<MindMapPosterProps> = ({
       >
         MIND MAP
       </text>
+      {!layout.fitsPage ? (
+        <text
+          x={layout.width - 42}
+          y="60"
+          fontSize={12}
+          fill="#b45309"
+          textAnchor="end"
+          fontFamily="system-ui, sans-serif"
+        >
+          Detailed chapter — print on A3, or zoom in to read every chip
+        </text>
+      ) : null}
 
       {/* Connectors first, so chips sit on top */}
       {layout.edges.map((edge: Edge) =>
@@ -149,16 +161,40 @@ export const MindMapPoster: React.FC<MindMapPosterProps> = ({
             strokeWidth={chip.depth === 1 ? 2.2 : 1.1}
             filter={chip.depth === 0 ? 'url(#mm-shadow)' : undefined}
           />
-          {/* A colour tick on first-level chips ties each topic to its branch. */}
+          {/* First-level chips carry their reading number, so a student can
+              follow the map 1 → N instead of hunting for a starting point. */}
           {chip.depth === 1 ? (
-            <rect
-              x={chip.x + 1}
-              y={chip.y + 6}
-              width={4}
-              height={chip.h - 12}
-              rx={2}
-              fill={BRANCH_COLORS[chip.colorIndex % BRANCH_COLORS.length]}
-            />
+            <g>
+              <rect
+                x={chip.x + 1}
+                y={chip.y + 6}
+                width={4}
+                height={chip.h - 12}
+                rx={2}
+                fill={BRANCH_COLORS[chip.colorIndex % BRANCH_COLORS.length]}
+              />
+              {chip.branchNo ? (
+                <>
+                  <circle
+                    cx={chip.x - 13}
+                    cy={chip.y + 13}
+                    r={11}
+                    fill={BRANCH_COLORS[chip.colorIndex % BRANCH_COLORS.length]}
+                  />
+                  <text
+                    x={chip.x - 13}
+                    y={chip.y + 17.5}
+                    fontSize={12.5}
+                    fontWeight={800}
+                    fill="#ffffff"
+                    textAnchor="middle"
+                    fontFamily="system-ui, sans-serif"
+                  >
+                    {chip.branchNo}
+                  </text>
+                </>
+              ) : null}
+            </g>
           ) : null}
           {chip.lines.map((line, i) => (
             <text
@@ -242,18 +278,6 @@ export const MindMapPoster: React.FC<MindMapPosterProps> = ({
         >
           {credit}
         </text>
-        {!layout.fitsPage ? (
-          <text
-            x={legend.x + legend.w - 16}
-            y={legend.y - 10}
-            fontSize={12}
-            fill="#b45309"
-            textAnchor="end"
-            fontFamily="system-ui, sans-serif"
-          >
-            Dense map — scroll / zoom to read every chip
-          </text>
-        ) : null}
       </g>
 
     </svg>
