@@ -1,6 +1,6 @@
 # FINAL PLAN (reviewed) — "Tuition Owner" + designation-driven profiles & permissions
 
-> **Status: IMPLEMENTED (2026-10-16).** Ye plan PR #184 ke upar hai (PR #184 open hai, merge nahi hua) aur `PLAN_INDEPENDENT_TEACHER_V3.md` ko replace karta hai.
+> **Status: IMPLEMENTED + MERGED (2026-10-16).** Ye plan PR #184 par tha; **PR #184 `main` me merge ho chuka hai** (merge commit `3ebab223`, tree PR head `2a21c92f` se byte-identical). Ye `PLAN_INDEPENDENT_TEACHER_V3.md` ko replace karta hai.
 >
 > **v4 = self-review ke baad.** Neeche Part 0 me batata hoon ki review me kya kya badla — 3 naye critical bugs mile jo pehle plan me the hi nahi.
 >
@@ -26,6 +26,8 @@
 > 3. **Designation wapas padhi nahi jaati thi** — read path par ek purana do-key allow-list (`'teacher' | 'admin'`) tha → `director`/`coordinator`/`administrator`/`owner` row "no designation" ban kar wapas aata tha → account chupke se legacy principal ban jata tha (reload ke baad change gayab). Ab ek hi validator (`isInstituteDesignation()`) dono read paths par.
 >
 > **Merge note (2026-10-16):** is branch ko tabhi `main` (PR #185 — school/prep track) ke upar merge kiya gaya. Do jagah haath se resolve hua: `trackRules.ts` ( dono rules — "prep track hi PYQ kholta hai" + "teacher ko bank chahiye" — ek saath) aur SQL (meri listing migration ka version prefix `main` ke saath duplicate tha; Supabase `schema_migrations` ko prefix se key karta hai → doosri file skip ho jaati → listing migration ab `20261015130000` hai).
+>
+> **Merge ke baad ka verification (merged `main` tree par):** `check:schema` CLEAN (86 migrations, dono paths converge) · 5/5 DB guards PASS (`designation` 21/21, `parent-link`, `user-roles`, `embargo`, `store`) · targeted suites 11 files / 129 tests PASS · `tsc --noEmit` EXIT 0 · `npm run build` SUCCESS · poora suite EXIT 0 (292 files / 3010 tests) · naye API routes live smoke test par auth-guard ke saath sahi jawab de rahe hain (401 `SESSION_MISSING`).
 >
 > **`main` ke ek test ko chheda gaya (jaan-boojh kar):** `studyTracks.test.ts` assert karta tha `seesPYQ(teacher) === false`. Us test ka apna maqsad tha *"the prep track did not change the non-student roles"* — teacher wala rule wahan naya faisla nahi, sirf legacy tha. Is plan me (I4/P3/G4) teacher ko PYQ bank chahiye, isliye rule `true` hai aur test ke saath G4 ka reason likha hai. Institute admin (tuition owner) dono versions me `true` hai — isliye is decision ka tuition-owner story par koi asar nahi.
 
