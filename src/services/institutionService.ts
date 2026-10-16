@@ -161,20 +161,17 @@ export async function becomeInstituteFounder(
     },
     { profile }
   );
-  if (!res.ok) {
-    // The server answered with a status the body does not explain (a proxy
-    // error, a cold start). Say something the person can act on instead of
-    // leaking the status code.
-    return {
-      ok: false,
-      message: authFailureMessage(res) || 'Could not reach the server. Please retry.',
-    };
-  }
+  // The body is read FIRST. A refusal is a normal answer with a normal
+  // status (400 / 403 / 409 — "not a teacher", "already attached"), so
+  // treating every non-2xx as a network failure threw the server's
+  // explanation away and told the person to "retry" a request that can
+  // never succeed.
   let data: BecomeFounderResult & { ok?: boolean } = { ok: false, message: 'Could not set up your institute.' };
+  let readable = true;
   try {
     data = await res.json();
   } catch {
-    return { ok: false, message: 'The server sent an unreadable reply. Please retry.' };
+    readable = false;
   }
   if (data.ok === true) {
     return {
@@ -183,10 +180,20 @@ export async function becomeInstituteFounder(
       profile: data.profile,
     };
   }
+  if (!readable) {
+    // The server answered with a status the body does not explain (a proxy
+    // error, a cold start). Say something the person can act on instead of
+    // leaking the status code.
+    return {
+      ok: false,
+      code: res.status === 401 ? 'SESSION_EXPIRED' : undefined,
+      message: authFailureMessage(res) || 'The server sent an unreadable reply. Please retry.',
+    };
+  }
   return {
     ok: false,
     code: data.code,
-    message: data.message || 'Could not set up your institute. Please retry.',
+    message: data.message || authFailureMessage(res) || 'Could not set up your institute. Please retry.',
   };
 }
 
@@ -216,12 +223,64 @@ export interface FacultyLinkResult extends InstitutionEnrollResult {
   };
 }
 
+/**
+ * POST that keeps the WHOLE answer, not just ok/message.
+ *
+ * `postJson` drops everything else, and the faculty route answers with the
+ * linked teacher (name, subject, avatar) — the roster wants that, and a type
+ * that promises a field the transport silently drops is a trap.
+ */
+async function postJsonFull<T extends { ok?: boolean; message?: string; code?: string }>(
+  path: string,
+  body: Record<string, unknown>,
+  profile?: Record<string, unknown> | null
+): Promise<T & { ok: boolean; message: string; code?: string }> {
+  let res: Response;
+  try {
+    res = await authorizedFetch(
+      path,
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body),
+      },
+      { profile }
+    );
+  } catch {
+    return { ok: false, code: 'NETWORK_ERROR', message: 'Could not reach the server. Check your connection and retry.' } as T & { ok: boolean; message: string };
+  }
+  let data: (T & { ok?: boolean; message?: string; code?: string }) = {} as T & { ok?: boolean; message?: string; code?: string };
+  try {
+    data = (await res.json()) as typeof data;
+  } catch {
+    const authMessage = authFailureMessage(res);
+    if (authMessage) {
+      return { ok: false, code: res.status === 401 ? 'SESSION_EXPIRED' : 'FORBIDDEN', message: authMessage } as T & { ok: boolean; message: string };
+    }
+    return { ok: false, code: 'BAD_RESPONSE', message: `Server answered with status ${res.status}. Please retry.` } as T & { ok: boolean; message: string };
+  }
+  if (data.ok === true) {
+    return { ...data, ok: true, message: data.message || 'Done.' };
+  }
+  return {
+    ...data,
+    ok: false,
+    code:
+      data.code ||
+      (res.status === 401 ? 'SESSION_EXPIRED' : res.status === 403 ? 'FORBIDDEN' : undefined),
+    message:
+      res.status === 401 || res.status === 403
+        ? explainAuthFailure(res.status, data as Record<string, unknown>)
+        : data.message || 'Something went wrong. Please retry.',
+  };
+}
+
 /** Put a teacher on the roster AND link their account to this institute. */
 export function linkFacultyOnServer(
   teacherCode: string,
   profile?: Record<string, unknown> | null
 ): Promise<FacultyLinkResult> {
-  return postJson('/api/institution/faculty', { teacherCode }, profile) as Promise<FacultyLinkResult>;
+  return postJsonFull<FacultyLinkResult>('/api/institution/faculty', { teacherCode }, profile);
 }
 
 /** Take a teacher off the roster and unlink their account. */

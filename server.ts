@@ -3,7 +3,8 @@ import { registerPlatformContent } from './src/server/platformContent';
 import { registerPlatformNotifications } from './src/server/platformNotifications';
 import { registerPlatformCommerce } from './src/server/platformCommerce';
 import { registerPlatformAdminDirectory } from './src/server/platformAdminDirectory';
-import { DESIGNATION_CAPS, INSTITUTE_DESIGNATIONS, canSelfChangeDesignation } from './src/lib/designations';
+import { DESIGNATION_CAPS, INSTITUTE_DESIGNATIONS, isInstituteDesignation } from './src/lib/designations';
+import { decideDesignationChange, decideFacultyLink } from './src/server/institutionPolicy';
 import { isPubliclyListed, isVerifiedListing } from './src/lib/listing';
 import { batchesAndStudentsForTeacher } from './src/lib/batchOwnership';
 import { registerPlatformSafety } from './src/server/platformSafety';
@@ -3261,6 +3262,13 @@ function getProfileLookup(): ProfileLookup | null {
           avatar: candidate.avatar,
           target_exam: candidate.targetExam,
           created_at: candidate.createdAt,
+          // The institute-side designation, when the sign-up picked one. The
+          // column is server-owned for UPDATES (the DB trigger), but the
+          // INSERT that creates the account has to carry it — otherwise the
+          // founder lands on a campus-only account.
+          ...(isInstituteDesignation(candidate.instituteDesignation)
+            ? { institute_designation: String(candidate.instituteDesignation).trim() }
+            : {}),
         }),
         (candidate) => ({ ...candidate, schoolConnectId: nextSchoolConnectId(role) })
       );
@@ -4729,6 +4737,7 @@ app.post('/api/auth/confirm-signup-otp', loginOtpVerifyLimiter, async (req: Requ
         designation: recoveredMeta.designation,
         city: recoveredMeta.city,
         institutionName: recoveredMeta.institutionName,
+        instituteDesignation: recoveredMeta.instituteDesignation,
       });
       const supabaseSession = await mintSupabaseSession(cleanEmail);
       return res.json({
@@ -7078,58 +7087,34 @@ app.post('/api/institution/designation', requireAppAuth, institutionLimiter, asy
     if (!target) {
       return res.status(404).json({ ok: false, code: 'NOT_FOUND', message: 'We could not find that account.' });
     }
-    if (target.role !== 'institution_admin') {
-      return res.status(400).json({
+    // The permission rules live in `src/server/institutionPolicy.ts` (pure
+    // functions, unit-tested) — the route only fetches the rows and asks.
+    const { data: instRows } = await supabase
+      .from('institution_profile')
+      .select('id,school_connect_id')
+      .eq('id', callerId)
+      .limit(1);
+    const callerInstitute = (instRows as unknown[] | null)?.[0] as
+      | { id?: string; school_connect_id?: string }
+      | undefined;
+    const decision = decideDesignationChange({
+      callerId,
+      targetUid,
+      targetRole: target.role,
+      targetInstitutionCode: target.institution_id,
+      next,
+      actor: {
+        ownsInstitute: !!callerInstitute,
+        instituteCode: callerInstitute?.school_connect_id,
+        designation: caller.institute_designation,
+      },
+    });
+    if (!decision.ok) {
+      return res.status(decision.status).json({
         ok: false,
-        code: 'NOT_AN_INSTITUTE_ACCOUNT',
-        message: 'A designation applies to an institute account, not to a teacher or a student.',
+        code: decision.code,
+        message: decision.message,
       });
-    }
-
-    if (targetUid === callerId) {
-      // ── Self-change: no CAMPUS power may be gained. ──
-      // The OWNER of the institute is the exception: they run the place, so
-      // they may set any designation on themselves (and take it back after a
-      // demotion). Everybody else is held to the subset rule.
-      const { data: ownedRows } = await supabase
-        .from('institution_profile')
-        .select('id')
-        .eq('id', callerId)
-        .limit(1);
-      const callerOwnsInstitute = !!(ownedRows as unknown[] | null)?.[0];
-      const current = (caller.institute_designation || 'principal') as (typeof INSTITUTE_DESIGNATIONS)[number];
-      if (
-        !callerOwnsInstitute &&
-        !canSelfChangeDesignation({ role: 'institution_admin', instituteDesignation: current }, next)
-      ) {
-        return res.status(403).json({
-          ok: false,
-          code: 'SELF_ESCALATION',
-          message: 'You cannot give yourself more campus powers. Ask the institute owner for that.',
-        });
-      }
-    } else {
-      // ── Somebody else: only the owner of the institute may do it. ──
-      const { data: instRows } = await supabase
-        .from('institution_profile')
-        .select('id,school_connect_id')
-        .eq('id', callerId)
-        .limit(1);
-      const inst = (instRows as unknown[] | null)?.[0] as { id?: string; school_connect_id?: string } | undefined;
-      if (!inst) {
-        return res.status(403).json({
-          ok: false,
-          code: 'NOT_INSTITUTION_OWNER',
-          message: 'Only the owner of an institute can change somebody else\u2019s designation.',
-        });
-      }
-      if (target.institution_id && target.institution_id !== inst.school_connect_id) {
-        return res.status(403).json({
-          ok: false,
-          code: 'NOT_YOUR_INSTITUTE',
-          message: 'That person does not belong to your institute.',
-        });
-      }
     }
 
     const { error: updateError } = await supabase
@@ -7207,7 +7192,7 @@ app.post('/api/institution/become-founder', requireAppAuth, institutionLimiter, 
 
     const { data: callerRows } = await supabase
       .from('profiles')
-      .select('id,role,institution_id,account_type,school_connect_id,email,city,designation,subject')
+      .select('id,role,institution_id,institution_name,account_type,school_connect_id,email,city,designation,subject')
       .eq('id', callerId)
       .limit(1);
     const caller = (callerRows as unknown[] | null)?.[0] as
@@ -7215,6 +7200,7 @@ app.post('/api/institution/become-founder', requireAppAuth, institutionLimiter, 
           id?: string;
           role?: string;
           institution_id?: string | null;
+          institution_name?: string | null;
           account_type?: string | null;
           school_connect_id?: string | null;
           email?: string | null;
@@ -7229,10 +7215,29 @@ app.post('/api/institution/become-founder', requireAppAuth, institutionLimiter, 
     // Already an institute owner: this is a no-op, not an error — the button
     // can be pressed twice (double tap, a retry after a flaky network).
     if (caller.role === 'institution_admin') {
+      // The button can be pressed twice (double tap, a retry after a flaky
+      // network). Answer with the CURRENT profile too — the browser may still
+      // be holding a stale "teacher" role from before the first press, and
+      // the client needs the truth to open the campus console.
       return res.json({
         ok: true,
         alreadyFounder: true,
         instituteDesignation: 'teacher',
+        role: 'institution_admin',
+        accountType: 'institution',
+        institutionId: caller.institution_id || '',
+        institutionName: caller.institution_name || '',
+        schoolConnectId: caller.school_connect_id || '',
+        city: caller.city || undefined,
+        profile: {
+          role: 'institution_admin',
+          accountType: 'institution',
+          instituteDesignation: 'teacher',
+          institutionId: caller.institution_id || '',
+          institutionName: caller.institution_name || '',
+          schoolConnectId: caller.school_connect_id || '',
+          city: caller.city || undefined,
+        },
         message: 'You already run this institute.',
       });
     }
@@ -7311,17 +7316,25 @@ app.post('/api/institution/become-founder', requireAppAuth, institutionLimiter, 
       return res.status(500).json({ ok: false, code: 'DB_ERROR', message: 'Could not finish setting up. Please retry.' });
     }
 
-    return res.json({
-      ok: true,
-      alreadyFounder: false,
-      instituteDesignation: 'teacher',
-      role: 'institution_admin',
-      accountType: 'institution',
+    // The client reads `profile` to move its own state (the role changed in
+    // this very tick, so the browser still holds "teacher" until it does).
+    // Both shapes are sent: the nested one for the app, the flat one for
+    // anything else that reads the answer.
+    const promoted = {
+      role: 'institution_admin' as const,
+      accountType: 'institution' as const,
+      instituteDesignation: 'teacher' as const,
       institutionId: instituteCode,
       institutionName: name,
       schoolConnectId: instituteCode,
       city,
       type,
+    };
+    return res.json({
+      ok: true,
+      alreadyFounder: false,
+      ...promoted,
+      profile: promoted,
       message: `${name} is set up — you now have the campus console and the teaching desk.`,
     });
   } catch (err: unknown) {
@@ -7394,14 +7407,6 @@ app.post('/api/institution/faculty', requireAppAuth, institutionLimiter, async (
     const inst = (instRows as unknown[] | null)?.[0] as
       | { id?: string; name?: string; school_connect_id?: string; enrolled_teachers?: unknown; teachers?: unknown }
       | undefined;
-    if (!inst) {
-      return res.status(403).json({
-        ok: false,
-        code: 'NOT_INSTITUTION_OWNER',
-        message: 'Only the owner of an institute can add faculty to it.',
-      });
-    }
-
     const { data: teacherRows } = await supabase
       .from('profiles')
       .select('id,name,role,school_connect_id,subject,qualifications,experience,avatar,institution_id,institution_name')
@@ -7414,40 +7419,43 @@ app.post('/api/institution/faculty', requireAppAuth, institutionLimiter, async (
           institution_id?: string | null; institution_name?: string | null;
         }
       | undefined;
+    // The roster rules live in `src/server/institutionPolicy.ts` (pure
+    // functions, unit-tested): only the owner may touch the roster, the
+    // person must be a teacher, the owner is already on it, and a teacher
+    // belongs to one campus at a time.
+    const linkDecision = decideFacultyLink({
+      callerId,
+      ownsInstitute: !!inst,
+      instituteCode: inst?.school_connect_id,
+      teacherId: teacher?.id,
+      teacherRole: teacher?.role,
+      teacherInstitutionCode: teacher?.institution_id,
+      teacherCode,
+    });
+    if (!linkDecision.ok) {
+      return res.status(linkDecision.status).json({
+        ok: false,
+        code: linkDecision.code,
+        message: linkDecision.message,
+      });
+    }
+    // The policy only allows this when the teacher was found and is a
+    // teacher — the narrowing the compiler needs, and a safety net.
     if (!teacher?.id) {
       return res.status(404).json({ ok: false, code: 'TEACHER_NOT_FOUND', message: `No account found with ID ${teacherCode}.` });
     }
-    if (teacher.role !== 'teacher' && teacher.role !== 'institution_admin') {
-      return res.status(400).json({
-        ok: false,
-        code: 'NOT_A_TEACHER',
-        message: `${teacherCode} belongs to a ${teacher.role} account, not a teacher.`,
-      });
-    }
-    if (teacher.id === callerId) {
-      return res.status(409).json({
-        ok: false,
-        code: 'IS_THE_OWNER',
-        message: 'You are the owner of this institute — you are already on its faculty.',
-      });
-    }
-    // A teacher may only belong to ONE institute. Silently re-pointing them
-    // would take their students away from the previous campus.
-    if (teacher.institution_id && teacher.institution_id !== inst.school_connect_id) {
-      return res.status(409).json({
-        ok: false,
-        code: 'ALREADY_LINKED',
-        message: `${teacherCode} already teaches at another institute. Remove them there first.`,
-      });
-    }
+
+    // The policy only allows this when the caller owns the institute row.
+    const instituteCode = inst?.school_connect_id || null;
+    const instituteName = inst?.name || null;
 
     // The one write that matters: the teacher's own account now knows which
     // campus it belongs to, so their teaching desk can show their batches.
     const { error: linkError } = await supabase
       .from('profiles')
       .update({
-        institution_id: inst.school_connect_id || null,
-        institution_name: inst.name || null,
+        institution_id: instituteCode,
+        institution_name: instituteName,
       })
       .eq('id', teacher.id);
     if (linkError) {
@@ -7466,7 +7474,7 @@ app.post('/api/institution/faculty', requireAppAuth, institutionLimiter, async (
         experience: teacher.experience || undefined,
         avatar: teacher.avatar || undefined,
       },
-      message: `${teacher.name || teacherCode} is now on the faculty roster and linked to ${inst.name || 'this institute'}.`,
+      message: `${teacher.name || teacherCode} is now on the faculty roster and linked to ${instituteName || 'this institute'}.`,
     });
   } catch (err: unknown) {
     console.error('[institution/faculty] error:', (err as Error)?.message);
