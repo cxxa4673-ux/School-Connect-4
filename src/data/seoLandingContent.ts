@@ -12,7 +12,7 @@
  * page a signed-out human sees, not a hidden block for bots.
  *
  * Honesty rule (see CLAUDE.md): every number here is countable from the repo —
- * 54 chapter records (`data/study-content/*.json`), 461 curated formulas, and
+ * 57 chapter records (`data/study-content/*.json`), 496 curated formulas, and
  * the bundled question banks. No invented rankings, ratings or user counts.
  */
 
@@ -280,7 +280,7 @@ const REVISE: PublicLandingContent = {
     },
     {
       q: 'Is the revision content NCERT-aligned?',
-      a: 'Yes. The bundled library covers 54 NCERT-aligned chapter records across Physics, Chemistry, Mathematics and Biology, each with a formula sheet, short notes, common traps and exam strategy.',
+      a: 'Yes. The bundled library covers 57 NCERT-aligned chapter records across Physics, Chemistry, Mathematics and Biology, each with a formula sheet, short notes, common traps and exam strategy.',
     },
     {
       q: 'Can I revise on my phone?',
@@ -712,7 +712,7 @@ const DEFAULT: PublicLandingContent = {
     {
       heading: 'Which exams and boards are covered?',
       paragraphs: [
-        'JEE Main, JEE Advanced, NEET UG, CUET UG, NDA/CDS and CBSE Boards from Class 1 to Class 12, including dropper batches. The bundled study library covers 54 NCERT-aligned chapter records across Physics, Chemistry, Mathematics and Biology, with 461 curated formulas.',
+        'JEE Main, JEE Advanced, NEET UG, CUET UG, NDA/CDS and CBSE Boards from Class 1 to Class 12, including dropper batches. The bundled study library covers 57 NCERT-aligned chapter records across Physics, Chemistry, Mathematics and Biology, with 496 curated formulas.',
       ],
     },
     {
