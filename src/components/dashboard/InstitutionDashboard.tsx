@@ -1,6 +1,9 @@
 import { AffiliationPanel } from '../institution/AffiliationPanel';
 import React, { useState, useEffect, useMemo } from 'react';
 import { useApp } from '../../context/AppContext';
+import { hasTeachCap, hasCampusCap } from '../../lib/designations';
+import type { CampusCap } from '../../lib/designations';
+import { facultyRosterWithOwner, ownerFacultyKey as ownerFacultyKeyOf } from '../../lib/faculty';
 import { Users, Plus, CircleCheck as CheckCircle2, Star, Award, CircleAlert as AlertCircle, Settings, History, Building2, Search, Globe, ArrowRight, UserPlus, GraduationCap, ChartBar as BarChart3 } from 'lucide-react';
 import { PublicProfilePanel } from './PublicProfilePanel';
 import { JoinRequestsPanel } from './JoinRequestsPanel';
@@ -372,21 +375,60 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
     setTimeout(() => setBatchMsg(null), 3500);
   };
 
+  /**
+   * THE OWNER IS FACULTY TOO.
+   *
+   * A tuition that one person runs has exactly one teacher — the owner. Until
+   * now the owner was not on the roster at all, so a brand-new tuition showed
+   * "0 faculty members", its public page advertised nobody, and a batch could
+   * not be assigned to the person who actually teaches it. The owner is
+   * therefore part of the faculty list, derived (not stored) so they can never
+   * be "removed" from their own institute.
+   */
+  const ownerTeaches = hasTeachCap(currentUser, 'T1');
+  /** The key the owner's own entry is filed under (their School-Connect ID). */
+  const ownerFacultyKey = ownerFacultyKeyOf(currentUser);
+
+  /**
+   * The faculty of this campus — the hired teachers AND the owner (when they
+   * teach). One derivation, so the picker, the faculty tab, the public page
+   * and the count can never disagree.
+   */
+  const facultyRoster = useMemo(
+    () => facultyRosterWithOwner(institution, currentUser),
+    [institution, currentUser]
+  );
+
   /** Distinct faculty rows this admin can assign a batch to (roster order). */
   const facultyPickerOptions = useMemo(() => {
     const seen = new Map<string, string>();
-    for (const r of institution.enrolledTeachers || []) {
-      if (r && r.teacherId && !seen.has(r.teacherId)) {
-        seen.set(r.teacherId, r.teacherName || r.teacherId);
+    for (const row of facultyRoster) {
+      if (row.id && !seen.has(row.id)) {
+        seen.set(row.id, row.isOwner ? `${row.name} (You)` : row.name || row.id);
       }
     }
     return [...seen.entries()].map(([id, name]) => ({ id, name }));
-  }, [institution.enrolledTeachers]);
+  }, [facultyRoster]);
   const resolveTeacherLabel = (tid: string) => {
     if (!tid) return 'Unassigned';
-    if (tid === currentUser.id) return `${currentUser.name} (Admin)`;
+    // The owner may be filed under their account id (older rows) or their
+    // School-Connect ID (the roster's key) — both are the same person.
+    if (tid === currentUser.id || tid === ownerFacultyKey) return `${currentUser.name} (You)`;
     return facultyPickerOptions.find((f) => f.id === tid)?.name || 'Former faculty';
   };
+
+  /**
+   * A one-person tuition teaches its own batch.
+   *
+   * The "Class teacher" select opens on the owner instead of "— Unassigned —"
+   * when the owner teaches, because a batch with nobody assigned is the one
+   * thing a single-person institute always gets wrong. Anyone else on the
+   * roster can still be picked.
+   */
+  React.useEffect(() => {
+    if (batchTeacherId) return;
+    if (ownerTeaches && ownerFacultyKey) setBatchTeacherId(ownerFacultyKey);
+  }, [ownerTeaches, ownerFacultyKey, batchTeacherId]);
 
   const handleCreateBatch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -731,19 +773,22 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
   const rosterCount = isDemoUser(currentUser) ? institution.totalStudents : realEnrollments.length;
   // Real faculty rows come from actual onboarding (this admin's own data); the
   // seeded showcase profiles are dev/demo-only content on top.
-  const realFaculty = (institution.enrolledTeachers || []).map((r) => ({
-    id: r.teacherId,
-    name: r.teacherName,
-    subject: r.subject || 'Faculty',
-    qualifications: r.qualifications || 'Details pending',
-    experience: r.experience || '—',
+  // The faculty tab: the real rows (the hired teachers AND the owner, when
+  // they teach — a one-person tuition is not "0 teachers").
+  const realFaculty = facultyRoster.map((r) => ({
+    id: r.id,
+    name: r.name,
+    subject: r.subject,
+    qualifications: r.qualifications,
+    experience: r.experience,
     rating: '—' as string | number,
     reviews: 0,
     // No external avatar service: a blocked/offline network rendered a broken
     // image for every faculty member, so the fallback is drawn locally.
     avatar: r.avatar || '',
-    specialty: `Onboarded ${new Date(r.addedAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}`,
-    isReal: true,
+    specialty: r.specialty,
+    isReal: r.isReal,
+    isOwner: r.isOwner,
   }));
   const visibleFaculty = [
     ...realFaculty,
@@ -771,17 +816,37 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
     { label: 'Campus accuracy', value: campusAccuracy, detail: `${activeAspirants} learner${activeAspirants === 1 ? '' : 's'} with attempts`, icon: BarChart3, tone: 'emerald' },
   ];
   const batchFormVisible = showCreateBatch && (activeTab === 'overview' || activeTab === 'batches');
-  const institutionSections: Array<{ id: InstitutionTab; label: string; icon: React.ElementType }> = [
-    { id: 'overview', label: 'Campus Overview', icon: Building2 },
-    { id: 'batches', label: `Active Batches (${institution.batches.length})`, icon: Building2 },
-    { id: 'students', label: `Enrolled Students (${rosterCount}) · Requests (${pendingJoinRequests.length})`, icon: Users },
-    { id: 'faculty', label: `Showcase Faculty (${visibleFaculty.length})`, icon: GraduationCap },
-    { id: 'tests', label: 'Institute CBT Exams & Ranks', icon: Award },
-    { id: 'public-profile', label: 'Public Profile', icon: Globe },
-    { id: 'join-requests', label: `Join Requests (${pendingJoinRequests.length})`, icon: UserPlus },
-    { id: 'settings', label: 'Exams & Classes', icon: Settings },
-    { id: 'audit', label: 'Activity Log', icon: History },
+  /**
+   * THE TABS FOLLOW THE DESIGNATION.
+   *
+   * A coordinator runs batches, students and tests — they are not shown the
+   * faculty roster, the public listing or the audit log, because they may not
+   * open them, and a visible-but-dead tab is worse than an absent one. The
+   * same rule the sidebar follows.
+   */
+  const allInstitutionSections: Array<{ id: InstitutionTab; label: string; icon: React.ElementType; cap: CampusCap | null }> = [
+    { id: 'overview', label: 'Campus Overview', icon: Building2, cap: null },
+    { id: 'batches', label: `Active Batches (${institution.batches.length})`, icon: Building2, cap: 'C1' },
+    { id: 'students', label: `Enrolled Students (${rosterCount}) · Requests (${pendingJoinRequests.length})`, icon: Users, cap: 'C2' },
+    { id: 'faculty', label: `Showcase Faculty (${visibleFaculty.length})`, icon: GraduationCap, cap: 'C4' },
+    { id: 'tests', label: 'Institute CBT Exams & Ranks', icon: Award, cap: 'C3' },
+    { id: 'public-profile', label: 'Public Profile', icon: Globe, cap: 'C5' },
+    { id: 'join-requests', label: `Join Requests (${pendingJoinRequests.length})`, icon: UserPlus, cap: 'C5' },
+    { id: 'settings', label: 'Exams & Classes', icon: Settings, cap: 'C6' },
+    { id: 'audit', label: 'Activity Log', icon: History, cap: 'C6' },
   ];
+  const institutionSections = useMemo(
+    () => allInstitutionSections.filter((section) => !section.cap || hasCampusCap(currentUser, section.cap)),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [currentUser.role, currentUser.instituteDesignation, institution.batches.length, visibleFaculty.length, rosterCount, pendingJoinRequests.length]
+  );
+  // A deep link (or a designation change) can leave the console on a tab this
+  // account may not open — fall back to the overview rather than render a
+  // screen the guard would bounce.
+  useEffect(() => {
+    if (institutionSections.some((section) => section.id === activeTab)) return;
+    setActiveTab('overview');
+  }, [institutionSections, activeTab]);
   const sectionPageTitles: Record<InstitutionTab, string> = {
     overview: 'Campus dashboard',
     batches: 'Manage batches',
@@ -1999,8 +2064,8 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
                     <span className="text-xs px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 font-semibold">
                       On Your Roster
                     </span>
-                    <Button variant="danger" onClick={() => {
-                        const res = removeTeacherFromInstitution(fac.id);
+                    <Button variant="danger" onClick={async () => {
+                        const res = await removeTeacherFromInstitution(fac.id);
                         setFacultyMsg({ ok: res.ok, text: res.message });
                       }} title="Remove this teacher from the faculty roster">
                       Remove

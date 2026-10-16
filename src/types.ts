@@ -1,27 +1,35 @@
+import type { InstituteDesignation } from './lib/designations';
+
 export type UserRole = 'student' | 'parent' | 'teacher' | 'institution_admin';
 
 export type AccountType = 'independent' | 'institution';
 
 /**
- * The INSTITUTE-side role of an institute account.
+ * The INSTITUTE-side designation of an institute account.
  *
  * A fifth user role ("teacher who also runs the place") was deliberately NOT
  * added: the role string is load-bearing in ~130 places (RLS policies, server
  * routes, the view allowlist, the sidebar, the platform-admin directory), and a
  * new one would have to be re-implemented in every one of them. Instead the
  * role stays `institution_admin` — which is what the DATA layer already trusts
- * for "this account owns an institute" — and this flag says what the person
- * does INSIDE it:
+ * for "this account owns an institute" — and this designation says what the
+ * person does INSIDE it:
  *
- *   'admin'   → runs the campus (batches, roster, staff, public listing) but
- *               does not teach.
- *   'teacher' → FOUNDER: teaches here AND runs it. Gets the campus console
- *               AND the teaching desk (question papers, tests, doubts).
+ *   'owner'         → founder of the institute: the whole campus + the teaching
+ *                     desk (papers, tests, doubts, store, syllabus).
+ *   'teacher'       → teaches here AND runs it: the same two halves, which is
+ *                     the tuition/coaching owner who teaches their own batch.
+ *   'director'      → academic head: the campus + papers/tests/doubts.
+ *   'principal'     → school head: the campus, no teaching desk. This is what
+ *                     every institute admin could do before designations
+ *                     existed, so legacy rows keep exactly their behaviour.
+ *   'coordinator'   → batches, students, tests.
+ *   'administrator' → admissions and records.
  *
- * Absent on legacy rows means a plain admin, so every existing account keeps
- * exactly the behaviour it had.
+ * The designation also decides the PROFILE: a principal is never asked for a
+ * subject, an owner-teacher always is. See `src/lib/designations.ts`.
  */
-export type InstituteRole = 'admin' | 'teacher';
+export type { InstituteDesignation };
 
 export type ExamType =
   | 'Boards'
@@ -122,10 +130,11 @@ export interface UserProfile {
   role: UserRole;
   accountType: AccountType;
   /**
-   * Institute-side role of an institute account. `'teacher'` = founder (teaches
-   * AND manages). See `InstituteRole`. Absent = a plain admin.
+   * Institute-side designation of an institute account. Absent = `principal`
+   * (a plain campus admin — exactly what every legacy row could do). See
+   * `InstituteDesignation` and `src/lib/designations.ts`.
    */
-  institutionRole?: InstituteRole;
+  instituteDesignation?: InstituteDesignation;
   schoolConnectId: string; // e.g. "SC-STU-4821"
   avatar: string;
   targetExam?: ExamType;
@@ -291,8 +300,18 @@ export interface PublicInstitutionListing {
   about?: string;
   facilities?: string[];
   results?: string[];
-  /** ReviewedAt drives the VERIFIED badge; the endpoint only returns approved rows. */
+  /** ReviewedAt drives the VERIFIED badge. */
   listingReviewedAt?: string;
+  /**
+   * The VERIFIED badge is the platform's endorsement.
+   *
+   * A tuition can put ITSELF in the directory ('listed'); it is visible, it
+   * is searchable, it is not hidden — it simply is not endorsed yet. Only a
+   * platform-approved institute carries the badge.
+   */
+  verified?: boolean;
+  /** The listing lifecycle state of this row. */
+  listingStatus?: string;
   /** Directory me sabse upar pinned (platform admin choose karta hai). */
   featured?: boolean;
   batches: Array<{
@@ -362,7 +381,25 @@ export interface Batch {
  *   'approved' → live in the public directory with the VERIFIED badge.
  *   'rejected' → the platform admin said no; `listingNote` carries the reason.
  */
-export type InstitutionListingStatus = 'off' | 'pending' | 'approved' | 'rejected';
+/**
+ * Public listing lifecycle.
+ *
+ *   off      → PRIVATE. The tuition is not in the directory — but it is NOT
+ *              hidden: its own students see it, and the SC code finds it.
+ *   listed   → LISTED. The owner put it in the directory themselves; it shows
+ *              up in search WITHOUT the verified badge.
+ *   pending  → UNDER REVIEW. The owner asked for the verified badge and the
+ *              platform admin is looking at it.
+ *   approved → VERIFIED. The platform admin approved it; the badge shows.
+ *   rejected → the admin sent it back with a note; the owner fixes it and
+ *              re-requests.
+ */
+export type InstitutionListingStatus =
+  | 'off'
+  | 'listed'
+  | 'pending'
+  | 'approved'
+  | 'rejected';
 
 export interface Question {
   id: string;

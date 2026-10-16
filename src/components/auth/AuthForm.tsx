@@ -7,11 +7,12 @@ import { useApp } from '../../context/AppContext';
 import { PhoneOtpForm, SmsOwnerSetup } from './PhoneOtpForm';
 import { resolvePhoneProvider } from '../../services/phoneAuthService';
 import { isDevPanelEnabled } from '../../lib/devPanel';
-import { UserRole, InstituteRole, SubjectName } from '../../types';
+import { UserRole, InstituteDesignation, SubjectName } from '../../types';
 import {
-  DEFAULT_INSTITUTE_ROLE,
-  INSTITUTE_ROLE_OPTIONS,
-} from '../../lib/independentTeacher';
+  DEFAULT_INSTITUTE_DESIGNATION,
+  DESIGNATION_OPTIONS,
+  designationTeaches,
+} from '../../lib/designations';
 import { validatePassword, validateLinkedId } from '../../lib/validate';
 import {
   requestPasswordReset,
@@ -138,9 +139,9 @@ export const AuthForm: React.FC<{
   /**
    * Institute-side role: 'admin' runs the campus, 'teacher' is a founder who
    * teaches there AND runs it. Same question the main auth card asks — see
-   * `src/lib/independentTeacher.ts`.
+   * `src/lib/designations.ts`.
    */
-  const [instituteRole, setInstituteRole] = useState<InstituteRole>(DEFAULT_INSTITUTE_ROLE);
+  const [instituteDesignation, setInstituteDesignation] = useState<InstituteDesignation>(DEFAULT_INSTITUTE_DESIGNATION);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
@@ -349,10 +350,10 @@ export const AuthForm: React.FC<{
           institutionName: entryType === 'institution' ? instName.trim() : undefined,
           // A founder is an institute account that also teaches — the flag is
           // what adds the teaching desk on top of the campus console.
-          institutionRole:
-            entryType === 'institution' ? instituteRole : undefined,
+          instituteDesignation:
+            entryType === 'institution' ? instituteDesignation : undefined,
           subject:
-            entryType === 'institution' && instituteRole === 'teacher'
+            entryType === 'institution' && designationTeaches(instituteDesignation)
               ? (teacherSubject as SubjectName)
               : undefined,
         });
@@ -1371,12 +1372,12 @@ export const AuthForm: React.FC<{
                     Your role in this institute
                   </label>
                   <div className="grid grid-cols-2 gap-2">
-                    {INSTITUTE_ROLE_OPTIONS.map((opt) => (
+                    {DESIGNATION_OPTIONS.map((opt) => (
                       <Chip
                         key={opt.value}
-                        selected={instituteRole === opt.value}
+                        selected={instituteDesignation === opt.value}
                         className="flex-col items-start gap-1 whitespace-normal text-left"
-                        onClick={() => setInstituteRole(opt.value)}
+                        onClick={() => setInstituteDesignation(opt.value)}
                       >
                         <span className="font-bold">{opt.label}</span>
                         <span className="text-[12px] font-normal leading-snug opacity-90">
@@ -1386,7 +1387,7 @@ export const AuthForm: React.FC<{
                     ))}
                   </div>
                 </div>
-                {instituteRole === 'teacher' && (
+                {designationTeaches(instituteDesignation) && (
                   <select aria-label="Teaching subject" value={teacherSubject} onChange={(e) => setTeacherSubject(e.target.value)} className={inputCls}>
                     <option value="Physics">Physics</option>
                     <option value="Chemistry">Chemistry</option>

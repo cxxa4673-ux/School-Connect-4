@@ -86,11 +86,15 @@ describe('sign-up card offers the onboarding choices', () => {
     // offered as radios, and the teaching fields only appear for the founder.
     const radios = screen.getAllByRole('radio');
     const labels = radios.map((r) => r.textContent || '');
-    expect(labels.some((l) => l.includes('Principal / Admin'))).toBe(true);
-    expect(labels.some((l) => l.includes('Teacher / Founder'))).toBe(true);
+    // The six designations, each with what it opens. A NON-teaching one and a
+    // TEACHING one must both be offered — that pair is the whole feature: the
+    // tuition owner picks the teaching one and gets both portals.
+    expect(labels.some((l) => l.includes('Principal'))).toBe(true);
+    expect(labels.some((l) => l.includes('Teacher / Owner-Teacher'))).toBe(true);
+    expect(labels.some((l) => l.includes('Academic Coordinator'))).toBe(true);
     // A plain admin does not teach, so no subject field leaks in.
     expect(screen.queryByLabelText('Teaching subject')).toBeNull();
-    fireEvent.click(screen.getByRole('radio', { name: /Teacher \/ Founder/ }));
+    fireEvent.click(screen.getByRole('radio', { name: /Teacher \/ Owner-Teacher/ }));
     expect(optionsOf('Teaching subject')).toEqual(['Physics', 'Chemistry', 'Mathematics', 'Biology']);
     expect(screen.getByLabelText('Qualifications')).toBeTruthy();
     expect(screen.getByLabelText('Experience')).toBeTruthy();

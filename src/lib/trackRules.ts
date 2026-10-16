@@ -1,5 +1,5 @@
 import { ExamType, UserProfile } from '../types';
-import { isTeacherFounder } from './independentTeacher';
+import { hasTeachCap } from './designations';
 
 /**
  * Track-visibility rules (P1):
@@ -45,19 +45,22 @@ export const seesPYQ = (
   u.role === 'institution_admin'
     ? true
     : u.role === 'teacher'
-      ? false
+      // A teacher could always AUTHOR a PYQ but could never read the bank —
+      // that was a gap, not a policy. Teachers publish papers, so they need to
+      // see the previous years' ones too.
+      ? true
       : Boolean(u.targetExam || u.standardClass || u.role === 'student');
 
 export const seesClassroomTests = (
-  u: Pick<UserProfile, 'role' | 'institutionId' | 'institutionRole'>,
+  u: Pick<UserProfile, 'role' | 'institutionId' | 'instituteDesignation'>,
 ) =>
   u.role === 'teacher'
     ? true
     : u.role === 'institution_admin'
-      // A founder (an admin who also teaches) publishes classroom tests for
-      // their own batch, so the Classroom Tests list has to be reachable —
-      // otherwise the paper they just scheduled is invisible to them.
-      ? isTeacherFounder(u)
+      // Classroom tests are the papers a teacher schedules into a batch, so
+      // they belong to whoever composes tests (the teaching designations).
+      // A principal runs the campus's own exam screen instead.
+      ? hasTeachCap(u, 'T2')
       : !!u.institutionId;
 
 /** Profile-level gate for the two track views; every other view passes. */

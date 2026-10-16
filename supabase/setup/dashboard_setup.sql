@@ -5969,16 +5969,18 @@ ALTER TABLE public.institution_profile ADD COLUMN IF NOT EXISTS full_address tex
 ALTER TABLE public.institution_profile ADD COLUMN IF NOT EXISTS about text DEFAULT '';
 ALTER TABLE public.institution_profile ADD COLUMN IF NOT EXISTS facilities jsonb DEFAULT '[]';
 ALTER TABLE public.institution_profile ADD COLUMN IF NOT EXISTS results jsonb DEFAULT '[]';
--- 'off' | 'pending' | 'approved' | 'rejected' — see src/types.ts InstitutionListingStatus
+-- 'off' (private) | 'listed' (in the directory) | 'pending' (under review)
+-- | 'approved' (verified) | 'rejected' — see src/types.ts InstitutionListingStatus
 ALTER TABLE public.institution_profile ADD COLUMN IF NOT EXISTS listing_status text DEFAULT 'off';
 ALTER TABLE public.institution_profile ADD COLUMN IF NOT EXISTS listing_note text;
 ALTER TABLE public.institution_profile ADD COLUMN IF NOT EXISTS listing_submitted_at timestamptz;
 ALTER TABLE public.institution_profile ADD COLUMN IF NOT EXISTS listing_reviewed_at timestamptz;
 
--- The public directory scans exactly the approved rows.
+-- The public directory scans the verified rows AND the self-listed ones
+-- (see the 20261015120000 block below).
 CREATE INDEX IF NOT EXISTS idx_institution_listing_status
   ON public.institution_profile (listing_status)
-  WHERE listing_status = 'approved';
+  WHERE listing_status IN ('approved', 'listed');
 
 -- ── 2. join_requests ────────────────────────────────────────────────────────
 CREATE TABLE IF NOT EXISTS public.join_requests (
@@ -9767,31 +9769,85 @@ DROP TABLE IF EXISTS public.colors;
 NOTIFY pgrst, 'reload schema';
 
 -- ============================================================================
--- FILE: 20261015090000_institution_role_founder.sql
+-- FILE: 20261015090000_institute_designation.sql
 -- ============================================================================
--- The institute-side role of an institute account.
+-- 20261015090000 — institute designation: what a person does INSIDE a campus
+-- ============================================================================
+-- A student is independent (nobody manages them) or dependent (linked to an
+-- institute). A teacher had no such split, but the market has one obvious
+-- third shape: the tuition / coaching owner who teaches their own batch,
+-- prepares their own papers and also enrols students and publishes the
+-- institute listing.
 --
--- The account role stays `institution_admin` — that string is what the data
--- layer trusts for "this uid owns an institute row" (RLS, the service-role
+-- The account ROLE stays `institution_admin` — that string is what the data
+-- layer trusts for "this uid owns an institution row" (RLS, the service-role
 -- enrollment routes, the roster writes) and a fifth role would have had to be
 -- re-implemented in every one of them. This column adds the missing fact:
 -- what the person does INSIDE the institute.
 --
---   'admin'   → runs the campus (batches, roster, staff, public listing)
---   'teacher' → FOUNDER: teaches there AND runs it (campus console + the
---               teaching desk: question papers, tests, doubts)
+--   'owner'         → founder of the institute: the whole campus + teaching
+--   'teacher'       → teaches here AND runs it (the tuition owner) — both
+--   'director'      → academic head: campus + papers/tests/doubts
+--   'principal'     → school head: the campus, no teaching desk. This is
+--                      exactly what every legacy admin could do, so a NULL
+--                      (legacy) row keeps its behaviour untouched.
+--   'coordinator'   → batches, students, tests
+--   'administrator' → admissions and records
 --
--- NULL means "a plain admin" — every existing row keeps the behaviour it had,
--- so this migration only ADDS a column and rewrites no row.
+-- NULL means "a principal" — the pre-existing behaviour — so this migration
+-- only ADDS a column and rewrites no row.
 --
--- A CHECK constraint keeps the column to the two known values. It is NOT
--- VALID so historical rows (all NULL) are accepted as they are, while any
--- new/updated value has to be one of the two.
-ALTER TABLE public.profiles ADD COLUMN IF NOT EXISTS institution_role text;
+-- A CHECK constraint keeps the column to the known values. It is NOT VALID so
+-- historical rows (all NULL) are accepted as they are, while any new/updated
+-- value has to be one of the six.
+-- ----------------------------------------------------------------------------
+ALTER TABLE public.profiles ADD COLUMN IF NOT EXISTS institute_designation text;
 
-ALTER TABLE public.profiles DROP CONSTRAINT IF EXISTS profiles_institution_role_check;
-ALTER TABLE public.profiles ADD CONSTRAINT profiles_institution_role_check
-  CHECK (institution_role IS NULL OR institution_role IN ('admin', 'teacher'))
+ALTER TABLE public.profiles DROP CONSTRAINT IF EXISTS profiles_institute_designation_check;
+ALTER TABLE public.profiles ADD CONSTRAINT profiles_institute_designation_check
+  CHECK (institute_designation IS NULL OR institute_designation IN
+    ('owner', 'teacher', 'director', 'principal', 'coordinator', 'administrator'))
   NOT VALID;
+
+-- The one index that matters: the platform directory and the "who is in this
+-- campus" queries read by designation.
+CREATE INDEX IF NOT EXISTS idx_profiles_institute_designation
+  ON public.profiles (institute_designation)
+  WHERE institute_designation IS NOT NULL;
+
+NOTIFY pgrst, 'reload schema';
+
+-- ============================================================================
+-- FILE: 20261015120000_listing_status_listed.sql
+-- ============================================================================
+-- 20261015120000 — the listing gets a third level: private → listed → verified
+-- ============================================================================
+-- A tuition used to be INVISIBLE until a platform admin approved it. That is
+-- the wrong default for a one-person tuition: the person who runs it knows
+-- their students, and a student who has the School-Connect code must be able
+-- to find it.
+--
+-- Three levels now:
+--
+--   'off'      → PRIVATE. Not in the public directory — but never hidden:
+--                 the institute's own students see it and the SC code finds it.
+--   'listed'   → LISTED. The owner put it in the directory themselves. It is
+--                 in search, it has a page, it takes join requests — it simply
+--                 does not carry the VERIFIED badge, because the platform has
+--                 not endorsed it yet.
+--   'pending'  → UNDER REVIEW. The owner asked for the verified badge.
+--   'approved' → VERIFIED. The platform admin approved it; the badge shows.
+--   'rejected' → sent back with a note; the owner fixes it and re-requests.
+--
+-- The column is free text (no CHECK constraint), so this migration only has to
+-- widen the index: the public directory now scans 'approved' AND 'listed'.
+-- ============================================================================
+
+DROP INDEX IF EXISTS public.idx_institution_listing_status;
+
+-- The public directory scans the verified rows AND the self-listed ones.
+CREATE INDEX IF NOT EXISTS idx_institution_listing_status
+  ON public.institution_profile (listing_status)
+  WHERE listing_status IN ('approved', 'listed');
 
 NOTIFY pgrst, 'reload schema';

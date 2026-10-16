@@ -21,11 +21,12 @@ import {
   AlertTriangle,
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
-import { UserRole, ExamType, SubjectName, Institution, InstituteRole } from '../../types';
+import { UserRole, ExamType, SubjectName, Institution, InstituteDesignation } from '../../types';
 import {
-  DEFAULT_INSTITUTE_ROLE,
-  INSTITUTE_ROLE_OPTIONS,
-} from '../../lib/independentTeacher';
+  DEFAULT_INSTITUTE_DESIGNATION,
+  DESIGNATION_OPTIONS,
+  designationTeaches,
+} from '../../lib/designations';
 import { getStorageMode, isFirebaseConfigured } from '../../lib/config';
 import { validatePassword, validateLinkedId } from '../../lib/validate';
 import {
@@ -147,9 +148,9 @@ export const AuthCard: React.FC = () => {
    * Institute-side role: 'admin' runs the campus, 'teacher' is a founder who
    * teaches there AND runs it. Asked at sign-up because it decides which
    * portal this account lands in — the campus console, the teaching desk, or
-   * both. See `src/lib/independentTeacher.ts`.
+   * both. See `src/lib/designations.ts`.
    */
-  const [instituteRole, setInstituteRole] = useState<InstituteRole>(DEFAULT_INSTITUTE_ROLE);
+  const [instituteDesignation, setInstituteDesignation] = useState<InstituteDesignation>(DEFAULT_INSTITUTE_DESIGNATION);
   const [instCity, setInstCity] = useState('');
   const [instYear, setInstYear] = useState('');
 
@@ -272,7 +273,8 @@ export const AuthCard: React.FC = () => {
    * still 'institution_admin' — that is what owns the institute row — and the
    * institute role is what adds the teaching desk on top of the campus.
    */
-  const isFounder = effectiveRole === 'institution_admin' && instituteRole === 'teacher';
+  const isFounder =
+    effectiveRole === 'institution_admin' && designationTeaches(instituteDesignation);
 
   const clearMessages = () => {
     setError('');
@@ -455,8 +457,8 @@ export const AuthCard: React.FC = () => {
       // The founder shape: an institute account that also teaches. The role
       // string stays 'institution_admin' (that is what owns the institute row
       // in the data layer) and this flag adds the teaching desk on top.
-      institutionRole:
-        effectiveRole === 'institution_admin' ? instituteRole : undefined,
+      instituteDesignation:
+        effectiveRole === 'institution_admin' ? instituteDesignation : undefined,
       city: effectiveRole === 'institution_admin' ? instCity.trim() || undefined : undefined,
       institutionType: effectiveRole === 'institution_admin' ? instType : undefined,
       establishedYear,
@@ -938,14 +940,14 @@ export const AuthCard: React.FC = () => {
                       role="radiogroup"
                       aria-labelledby="ac-inst-role-label"
                     >
-                      {INSTITUTE_ROLE_OPTIONS.map((opt) => (
+                      {DESIGNATION_OPTIONS.map((opt) => (
                         <ChipChoice
                           key={opt.value}
                           role="radio"
-                          selected={instituteRole === opt.value}
-                          aria-checked={instituteRole === opt.value}
+                          selected={instituteDesignation === opt.value}
+                          aria-checked={instituteDesignation === opt.value}
                           onClick={() => {
-                            setInstituteRole(opt.value);
+                            setInstituteDesignation(opt.value);
                             // A founder IS a teacher — pre-fill the designation
                             // so the form says what the person actually does.
                             if (opt.value === 'teacher') setDesignation('Teacher');
@@ -1023,7 +1025,7 @@ export const AuthCard: React.FC = () => {
                   {/* A founder teaches: the same subject / qualification
                       fields the teacher sign-up asks for, so the teaching desk
                       knows what they teach from day one. */}
-                  {instituteRole === 'teacher' && (
+                  {designationTeaches(instituteDesignation) && (
                     <div className="space-y-2">
                       <div>
                         <label className={labelCls} htmlFor="ac-inst-subject">

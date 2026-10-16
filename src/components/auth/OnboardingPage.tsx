@@ -4,11 +4,13 @@ import { Chip } from '../ui/Chip';
 import { ExamTrackPicker } from './ExamTrackPicker';
 import React, { useState } from 'react';
 import { useApp } from '../../context/AppContext';
-import { UserRole, ExamType, SubjectName, Institution, InstituteRole } from '../../types';
+import { UserRole, ExamType, SubjectName, Institution, InstituteDesignation } from '../../types';
 import {
-  DEFAULT_INSTITUTE_ROLE,
-  INSTITUTE_ROLE_OPTIONS,
-} from '../../lib/independentTeacher';
+  DEFAULT_INSTITUTE_DESIGNATION,
+  DESIGNATION_OPTIONS,
+  DESIGNATION_LABELS,
+  designationTeaches,
+} from '../../lib/designations';
 import { validateLinkedId } from '../../lib/validate';
 import { canSelectExam } from '../../lib/trackRules';
 import {
@@ -78,7 +80,7 @@ export const OnboardingPage: React.FC = () => {
    * teaches there AND runs it. Google sign-ups reach this wizard without the
    * sign-up form, so the question is asked here too.
    */
-  const [instituteRole, setInstituteRole] = useState<InstituteRole>(DEFAULT_INSTITUTE_ROLE);
+  const [instituteDesignation, setInstituteDesignation] = useState<InstituteDesignation>(DEFAULT_INSTITUTE_DESIGNATION);
 
   /**
    * Institution contact details. A contact email that is not an email (or a
@@ -192,19 +194,19 @@ export const OnboardingPage: React.FC = () => {
         designation: role === 'institution_admin' ? designation : undefined,
         // 'teacher' = a founder: this account runs the campus AND teaches in
         // it, so it gets the campus console and the teaching desk.
-        institutionRole: role === 'institution_admin' ? instituteRole : undefined,
+        instituteDesignation: role === 'institution_admin' ? instituteDesignation : undefined,
         // A founder's teaching fields are real — the teaching desk needs the
         // subject to scope the papers they prepare.
         subject:
-          role === 'teacher' || (role === 'institution_admin' && instituteRole === 'teacher')
+          role === 'teacher' || (role === 'institution_admin' && instituteDesignation === 'teacher')
             ? teacherSubject
             : undefined,
         qualifications:
-          role === 'teacher' || (role === 'institution_admin' && instituteRole === 'teacher')
+          role === 'teacher' || (role === 'institution_admin' && instituteDesignation === 'teacher')
             ? teacherQual.trim() || undefined
             : undefined,
         experience:
-          role === 'teacher' || (role === 'institution_admin' && instituteRole === 'teacher')
+          role === 'teacher' || (role === 'institution_admin' && instituteDesignation === 'teacher')
             ? teacherExp.trim() || undefined
             : undefined,
         institution:
@@ -515,13 +517,13 @@ export const OnboardingPage: React.FC = () => {
                       Your role in this institute
                     </label>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                      {INSTITUTE_ROLE_OPTIONS.map((opt) => (
+                      {DESIGNATION_OPTIONS.map((opt) => (
                         <Chip
                           key={opt.value}
-                          selected={instituteRole === opt.value}
+                          selected={instituteDesignation === opt.value}
                           className="flex-col items-start gap-1 whitespace-normal text-left"
                           onClick={() => {
-                            setInstituteRole(opt.value);
+                            setInstituteDesignation(opt.value);
                             if (opt.value === 'teacher') setDesignation('Teacher');
                             else if (designation === 'Teacher') setDesignation('Principal');
                           }}
@@ -536,7 +538,7 @@ export const OnboardingPage: React.FC = () => {
                   </div>
                   {/* A founder teaches — the teaching desk needs the subject to
                       scope the papers they prepare. */}
-                  {instituteRole === 'teacher' && (
+                  {designationTeaches(instituteDesignation) && (
                     <div>
                       <label
                         htmlFor="onboarding-field-founder-subject"
@@ -679,6 +681,7 @@ export const OnboardingPage: React.FC = () => {
                         className={inputCls}
                       >
                         {[
+                          'Teacher',
                           'Principal',
                           'Director',
                           'Coordinator',
@@ -760,9 +763,9 @@ export const OnboardingPage: React.FC = () => {
                   <div className="flex justify-between gap-3">
                     <span className="text-slate-400">Your role</span>
                     <span className="text-white text-right">
-                      {instituteRole === 'teacher'
-                        ? 'Teacher / Founder — you teach here and run it'
-                        : 'Principal / Admin — you run the campus'}
+                      {designationTeaches(instituteDesignation)
+                        ? `${DESIGNATION_LABELS[instituteDesignation]} — you teach here and run it`
+                        : `${DESIGNATION_LABELS[instituteDesignation]} — you run the campus`}
                     </span>
                   </div>
                 </>

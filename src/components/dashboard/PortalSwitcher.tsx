@@ -2,7 +2,7 @@ import React from 'react';
 import { Building2, GraduationCap } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { Chip } from '../ui/Chip';
-import { isTeacherFounder } from '../../lib/independentTeacher';
+import { isOwnerTeacher } from '../../lib/designations';
 
 /**
  * The Campus ⇄ Teaching switch — the one control that makes the "Independent
@@ -20,7 +20,7 @@ export const PortalSwitcher: React.FC<{ active: 'campus' | 'teaching' }> = ({
 }) => {
   const { currentUser, setCurrentView } = useApp();
 
-  if (!isTeacherFounder(currentUser)) return null;
+  if (!isOwnerTeacher(currentUser)) return null;
 
   return (
     <div

@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Building2, CircleAlert as AlertCircle, CircleCheck as CheckCircle2, Sparkles } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { Institution } from '../../types';
-import { isIndependentTeacher } from '../../lib/independentTeacher';
+import { isIndependentTeacher } from '../../lib/designations';
 import { Button } from '../ui/Button';
 
 /**

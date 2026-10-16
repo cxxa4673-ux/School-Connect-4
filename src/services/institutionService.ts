@@ -21,7 +21,7 @@ export interface InstitutionEnrollResult {
 }
 
 import { authorizedFetch, authFailureMessage, explainAuthFailure } from './serverAuth';
-import type { AccountType, InstituteRole, Institution, UserRole } from '../types';
+import type { AccountType, InstituteDesignation, Institution, UserRole } from '../types';
 
 async function postJson(
   path: string,
@@ -139,7 +139,7 @@ export interface BecomeFounderResult {
   profile?: {
     role: UserRole;
     accountType: AccountType;
-    institutionRole: InstituteRole;
+    instituteDesignation: InstituteDesignation;
     institutionId: string;
     institutionName: string;
     schoolConnectId: string;
@@ -188,4 +188,128 @@ export async function becomeInstituteFounder(
     code: data.code,
     message: data.message || 'Could not set up your institute. Please retry.',
   };
+}
+
+/* -------------------------------------------------------------------------- *
+ * FACULTY ROSTER + THE TEACHER'S OWN BATCHES
+ *
+ * Two gaps the tuition-owner flow exposed:
+ *
+ *  - Adding a teacher wrote the roster row on the OWNER's institute row but
+ *    never linked the teacher's own account (`institution_id`). The teacher
+ *    then had no idea they had joined, and their teaching desk showed nothing.
+ *    Linking writes ANOTHER account's profile, so it runs server-side.
+ *
+ *  - A teacher cannot read the institute row (RLS keeps it to its owner), so
+ *    the batches they teach were unreachable. The server returns exactly
+ *    their own batches and the students in them — nothing else.
+ * -------------------------------------------------------------------------- */
+export interface FacultyLinkResult extends InstitutionEnrollResult {
+  teacher?: {
+    id: string;
+    name: string;
+    schoolConnectId: string;
+    subject?: string;
+    qualifications?: string;
+    experience?: string;
+    avatar?: string;
+  };
+}
+
+/** Put a teacher on the roster AND link their account to this institute. */
+export function linkFacultyOnServer(
+  teacherCode: string,
+  profile?: Record<string, unknown> | null
+): Promise<FacultyLinkResult> {
+  return postJson('/api/institution/faculty', { teacherCode }, profile) as Promise<FacultyLinkResult>;
+}
+
+/** Take a teacher off the roster and unlink their account. */
+export function unlinkFacultyOnServer(
+  teacherCode: string,
+  profile?: Record<string, unknown> | null
+): Promise<InstitutionEnrollResult> {
+  return postJson('/api/institution/faculty/remove', { teacherCode }, profile);
+}
+
+export interface MyBatchesResult {
+  ok: boolean;
+  message: string;
+  code?: string;
+  batches: Record<string, unknown>[];
+  students: Record<string, unknown>[];
+  institutionName?: string | null;
+  institutionId?: string | null;
+}
+
+/** The batches THIS teacher teaches, and the students in them. */
+export async function fetchMyBatchesOnServer(
+  profile?: Record<string, unknown> | null
+): Promise<MyBatchesResult> {
+  let res: Response;
+  try {
+    res = await authorizedFetch('/api/institution/my-batches', { headers: { accept: 'application/json' } }, { profile });
+  } catch {
+    return { ok: false, message: 'Could not reach the server. Check your connection and retry.', batches: [], students: [] };
+  }
+  let data: Partial<MyBatchesResult> & { ok?: boolean } = {};
+  try {
+    data = (await res.json()) as typeof data;
+  } catch {
+    const authMessage = authFailureMessage(res);
+    return {
+      ok: false,
+      code: res.status === 401 ? 'SESSION_EXPIRED' : 'BAD_RESPONSE',
+      message: authMessage || 'The server sent an unreadable reply. Please retry.',
+      batches: [],
+      students: [],
+    };
+  }
+  if (data.ok === true) {
+    return {
+      ok: true,
+      message: 'Your batches are loaded.',
+      batches: Array.isArray(data.batches) ? data.batches : [],
+      students: Array.isArray(data.students) ? data.students : [],
+      institutionName: data.institutionName ?? null,
+      institutionId: data.institutionId ?? null,
+    };
+  }
+  return {
+    ok: false,
+    code: data.code,
+    message: data.message || 'Could not load your batches. Please retry.',
+    batches: [],
+    students: [],
+  };
+}
+
+/* -------------------------------------------------------------------------- *
+ * DESIGNATION CHANGE
+ *
+ * A designation grants permissions, so it cannot be written from the browser
+ * like a profile field: `profiles` has a permissive UPDATE policy, and a
+ * coordinator who could write their own `institute_designation` could hand
+ * themselves the faculty roster and the public listing.
+ *
+ * The server enforces the rule the product wants:
+ *   - you may change YOUR OWN designation only if the new one does not grant
+ *     more CAMPUS power than the one you have (teaching power is yours to
+ *     take — it is your own craft);
+ *   - somebody ELSE's designation may only be changed by the institute owner.
+ * -------------------------------------------------------------------------- */
+export interface DesignationChangeResult extends InstitutionEnrollResult {
+  instituteDesignation?: InstituteDesignation;
+}
+
+export function changeDesignationOnServer(
+  instituteDesignation: InstituteDesignation,
+  targetUid?: string,
+  profile?: Record<string, unknown> | null
+): Promise<DesignationChangeResult> {
+  return postJson(
+    '/api/institution/designation',
+    { instituteDesignation, targetUid },
+    profile
+  ) as Promise<DesignationChangeResult>;
 }
