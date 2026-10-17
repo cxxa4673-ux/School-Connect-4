@@ -60,7 +60,8 @@ import { Button } from '../ui/Button';
 import { Chip, ChipChoice } from '../ui/Chip';
 
 /**
- * The auth card (screenshot design): one dark card that handles everything.
+ * The shared auth card handles sign-in, signup and recovery. LoginPage supplies
+ * its presentation skin; the fields and auth actions remain the same everywhere.
  *
  *   - "Continue with Google" (the ONLY social button — no Apple/Facebook).
  *   - Create Account / Sign In toggle.
@@ -82,7 +83,7 @@ type Kind = AuthIdentifierKind;
 const CARD_TITLE: Record<View, Record<Mode, { title: string; sub: string }>> = {
   form: {
     signup: { title: 'Create your free account', sub: 'Takes under a minute. No institute needed.' },
-    signin: { title: 'Welcome back', sub: 'Sign in to pick up your revision where you left it.' },
+    signin: { title: 'Hello again, future achiever!', sub: 'Your next big breakthrough is waiting for you.' },
   },
   forgot: {
     signup: { title: 'Reset your password', sub: 'We will email you a 6-digit code.' },
@@ -114,7 +115,7 @@ const selectCls =
 /** Helper copy under a field. slate-400 (not 500) so it clears AA contrast on the card. */
 const hintCls = 'text-xs leading-relaxed text-slate-400 mt-1.5';
 
-export const AuthCard: React.FC = () => {
+export const AuthCard: React.FC<{ defaultMode?: Mode }> = ({ defaultMode = 'signup' }) => {
   const { loginAccount, registerAccount, loginWithGoogle, applyAuthResult, classes } = useApp();
   // Independent candidates study from Class 6 upwards (same ordering as onboarding).
   // Same class list as onboarding: the curated Class 1–12 catalogue first,
@@ -122,13 +123,13 @@ export const AuthCard: React.FC = () => {
   const classOptions: string[] = mergeCatalogWithDefaults(classes, DEFAULT_CLASS_CATALOG);
 
   const [mode, setMode] = useState<Mode>(() => {
-    if (typeof window === 'undefined') return 'signup';
+    if (typeof window === 'undefined') return defaultMode;
     const params = new URLSearchParams(window.location.search);
     if (params.get('signup') === '1') return 'signup';
     const requestedMode = (params.get('mode') || '').toLowerCase();
     if (requestedMode === 'signin' || requestedMode === 'login') return 'signin';
     if (requestedMode === 'signup') return 'signup';
-    return 'signup';
+    return defaultMode;
   });
   const [view, setView] = useState<View>('form');
   const [entryType, setEntryType] = useState<'independent' | 'institution'>('independent');
@@ -600,7 +601,7 @@ export const AuthCard: React.FC = () => {
 
   // ----------------------------------------------------------------- UI ----
   return (
-    <div className="w-full space-y-4">
+    <div className="school-login-authcard w-full space-y-4">
       {/* Nothing on this host can send a code (no backend at all) — say it
           before the visitor types an address and waits. Renders only for that
           verdict; a transient network failure never triggers it. */}

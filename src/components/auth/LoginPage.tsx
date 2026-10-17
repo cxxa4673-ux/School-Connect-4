@@ -1,6 +1,6 @@
 import { logger } from '../../lib/logger';
 import React, { useState, useEffect, useContext } from 'react';
-import { BookMarked, ClipboardCheck, GraduationCap, Loader2, RotateCcw, ShieldCheck, Sparkles, Users, XCircle, Copy, ExternalLink, AlertTriangle, CheckCircle } from 'lucide-react';
+import { GraduationCap, Loader2, RotateCcw, ShieldCheck, Sparkles, XCircle, Copy, ExternalLink, AlertTriangle, CheckCircle } from 'lucide-react';
 import { AuthCard } from './AuthCard';
 import { GoogleLoginDoctor } from './GoogleLoginDoctor';
 import { AppContext } from '../../context/AppContext';
@@ -30,11 +30,12 @@ import { GOOGLE_UNAVAILABLE, userFacingMessage } from '../../lib/userFacingError
 import { isDevPanelEnabled } from '../../lib/devPanel';
 import { DevOnly, NotDev } from './DevOnly';
 // The standalone two-tab spec card stays reachable behind an explicit opt-in
-// (`?auth=standalone` or a stored choice); everyone else gets the dark card.
+// (`?auth=standalone` or a stored choice); the standard full-page route uses the V08-inspired skin.
 import StandaloneAuthForm from '../AuthForm';
 // Shared button vocabulary: five colour variants, one geometry (issue 3).
 import { Button } from '../ui/Button';
 import { LEGAL_PAGE_ORDER, LEGAL_VIEW_FOR_DOC, type LegalDocId } from '../../data/legalContent';
+import './LoginPage.css';
 
 /** Full titles, as shown in the sign-in footer (the sidebar uses short ones). */
 const LOGIN_LEGAL_LABEL: Record<LegalDocId, string> = {
@@ -45,18 +46,6 @@ const LOGIN_LEGAL_LABEL: Record<LegalDocId, string> = {
   contact: 'Contact & Support',
   refund: 'Refund Policy',
 };
-
-/**
- * What the left panel of the desktop login says. Copy mirrors the public
- * landing page (`public/landing.html`) and carries no figures, so nothing here
- * can drift from what the product actually does.
- */
-const LOGIN_BENEFITS = [
-  { icon: ClipboardCheck, title: 'NTA-style CBT mocks', text: 'On-screen timer, question palette and negative marking, like the real exam.' },
-  { icon: BookMarked, title: 'A mistake notebook that fills itself', text: 'Every wrong answer is saved by chapter, so you know what to revise next.' },
-  { icon: Sparkles, title: 'Connect AI tutor', text: 'Step-by-step explanations, notes and flashcards whenever you ask.' },
-  { icon: Users, title: 'Four portals, one platform', text: 'Student, parent, teacher and institute each get their own screen.' },
-] as const;
 
 /** How long we wait for the OAuth handshake before declaring it failed. */
 const OAUTH_TIMEOUT_MS = 12000;
@@ -94,7 +83,7 @@ function clearOAuthUrl() {
  */
 type OauthPhase = 'idle' | 'processing' | 'switching' | 'error';
 
-/** Explicit opt-in to the old spec card; the dark card is the default. */
+/** Explicit opt-in to the alternative standalone auth form. */
 function readStandaloneOptIn(): boolean {
   try {
     if (new URLSearchParams(window.location.search).get('auth') === 'standalone') return true;
@@ -105,10 +94,9 @@ function readStandaloneOptIn(): boolean {
 }
 
 /**
- * Full-screen Login / Create-Account page — centred brand heading over one
- * dark card (Google → or → Create Account/Sign In → role & entry toggles →
- * auto-detecting email-or-mobile field). Slate-based classes keep it inside
- * the app's light/dark remap like every other screen.
+ * Full-screen login and account creation page — the authentication logic stays
+ * in the shared AuthCard while the V08-inspired split-screen shell provides a
+ * friendly illustration, peach panel and responsive white sign-in surface.
  */
 export const LoginPage: React.FC<{ brandHeadingLevel?: 1 | 2; compact?: boolean }> = ({
   brandHeadingLevel = 1,
@@ -264,9 +252,9 @@ export const LoginPage: React.FC<{ brandHeadingLevel?: 1 | 2; compact?: boolean 
   const originChecklist = googleOriginChecklist();
   const projectProvidersUrl = supabaseDashboardAuthProvidersUrl(getSupabaseUrl());
 
-  // The split layout (brand + benefits on the left, the card on the right) is
-  // for the full-page login. `compact` is the card embedded in the public SEO
-  // landing, which already carries its own content, so it stays a single column.
+  // The illustrated split layout is for the full-page login. `compact` is the
+  // card embedded in the public SEO landing, which already carries its own
+  // content, so it keeps the existing single-column treatment.
   const brandHeadingCls = 'text-2xl sm:text-3xl font-extrabold text-slate-100 tracking-tight';
   const brandHeading =
     brandHeadingLevel === 2 ? (
@@ -277,72 +265,69 @@ export const LoginPage: React.FC<{ brandHeadingLevel?: 1 | 2; compact?: boolean 
 
   return (
     <div
-      className={`${
-        // `compact`: the public SEO landing renders its own heading above this
-        // card, so claiming the full viewport would push the sign-in form below
-        // the fold on a phone. `dvh` (not `vh`) keeps the card clear of the
-        // mobile browser's collapsing address bar.
-        compact ? 'min-h-[62vh]' : 'min-h-dvh'
-      } bg-slate-950 text-slate-100 flex flex-col items-center justify-center px-4 sm:px-6 pt-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] font-sans relative overflow-hidden`}
+      className={compact
+        ? 'min-h-[62vh] bg-slate-950 text-slate-100 flex flex-col items-center justify-center px-4 sm:px-6 pt-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] font-sans relative overflow-hidden'
+        : 'school-login-page school-login-v08 relative overflow-hidden'}
     >
-      <div
-        className={
-          compact
-            ? 'w-full max-w-md relative z-10'
-            : 'w-full max-w-md sm:max-w-lg lg:max-w-5xl relative z-10 lg:grid lg:grid-cols-[1.05fr_1fr] lg:items-center lg:gap-16'
-        }
-      >
+      <div className={compact ? 'w-full max-w-md relative z-10' : 'school-login-shell relative z-10'}>
       {/* Brand column. SEO: the public landing that wraps this card owns the
           page's single H1 (see `components/seo/PublicSeoLanding.tsx`), so when it
           is present the lockup steps down to an H2 — otherwise `?view=revise`
           shipped two H1s. There is exactly ONE heading element here; the layout
           moves it, it is never duplicated for a breakpoint. */}
-      <div className={compact ? 'text-center mb-6' : 'text-center lg:text-left mb-6 lg:mb-0'}>
-        <div className={`flex items-center justify-center gap-3 ${compact ? '' : 'lg:justify-start'}`}>
-          <span
-            aria-hidden="true"
-            className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-blue-600 to-cyan-600 shadow-lg shadow-blue-500/30"
-          >
-            <GraduationCap className="h-6 w-6 text-white" />
-          </span>
-          {brandHeading}
-        </div>
-        <p className="text-sm text-slate-400 mt-2">CBT &amp; AI Academic Ecosystem</p>
-
-        {compact ? null : (
-          <div className="hidden lg:block mt-10">
-            <p className="text-4xl xl:text-5xl font-extrabold leading-[1.1] tracking-tight text-slate-50 text-balance">
-              Turn every mistake into marks.
-            </p>
-            <p className="mt-4 max-w-md text-base leading-relaxed text-slate-400">
-              Practise on an exam-style screen, see exactly which chapters cost you marks, and fix them in short revision sessions.
-            </p>
-            <ul className="mt-8 space-y-5">
-              {LOGIN_BENEFITS.map(({ icon: Icon, title, text }) => (
-                <li key={title} className="flex items-start gap-3.5">
-                  <span
-                    aria-hidden="true"
-                    className="mt-0.5 grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-slate-800 bg-slate-900/80"
-                  >
-                    <Icon className="h-5 w-5 text-cyan-300" />
-                  </span>
-                  <span>
-                    <span className="block text-sm font-bold text-slate-100">{title}</span>
-                    <span className="block text-sm leading-relaxed text-slate-400">{text}</span>
-                  </span>
-                </li>
-              ))}
-            </ul>
-            <p className="mt-8 flex items-center gap-2 text-xs text-slate-400">
-              <ShieldCheck className="h-4 w-4 text-emerald-300" aria-hidden="true" />
-              Free to start. Sign in with Google, email or mobile number.
-            </p>
+      {compact ? (
+        <div className="text-center mb-6">
+          <div className="flex items-center justify-center gap-3">
+            <span aria-hidden="true" className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-blue-600 to-cyan-600 shadow-lg shadow-blue-500/30">
+              <GraduationCap className="h-6 w-6 text-white" />
+            </span>
+            {brandHeading}
           </div>
-        )}
-      </div>
+          <p className="text-sm text-slate-400 mt-2">CBT &amp; AI Academic Ecosystem</p>
+        </div>
+      ) : (
+        <aside className="school-login-art" aria-label="School-Connect study illustration">
+          <div className="school-login-art-brand">
+            <span className="school-login-brand-mark" aria-hidden="true"><GraduationCap /></span>
+            <div>
+              {brandHeading}
+              <span className="school-login-brand-caption">LEARN · GROW · ACHIEVE</span>
+            </div>
+          </div>
+          <div className="school-login-illustration" aria-hidden="true">
+            <svg viewBox="0 0 360 310" role="img" focusable="false">
+              <ellipse cx="177" cy="267" rx="112" ry="17" fill="#e7a996" opacity=".42" />
+              <path d="M74 226c-8-23-5-44 11-51 19-8 31 15 27 39l-5 33H84z" fill="#5b8dd5" />
+              <path d="M75 206l31 2M84 193l27 1" stroke="#d9e7ff" strokeWidth="4" strokeLinecap="round" />
+              <path d="M102 224c22-2 28 12 39 20" fill="none" stroke="#5b8dd5" strokeWidth="7" strokeLinecap="round" />
+              <path d="M177 160V95" stroke="#397e5a" strokeWidth="7" strokeLinecap="round" />
+              <path d="M176 121c-35-3-43-24-42-49 27 3 45 21 42 49z" fill="#318d61" />
+              <path d="M178 107c4-28 25-39 51-37-4 28-23 42-51 37z" fill="#45a66f" />
+              <path d="M174 144c-29-10-35-28-28-50 24 9 36 26 28 50z" fill="#65b879" />
+              <path d="M180 132c17-24 37-24 56-10-17 22-37 28-56 10z" fill="#2b8055" />
+              <path d="M160 160c2-20 11-30 18-31 8 5 13 17 13 31" fill="#3b9b68" />
+              <circle cx="253" cy="82" r="24" fill="#f5c94c" />
+              <path d="M253 45v-9m0 91v-9m37-36h9m-91 0h9m63-26 7-7m-64 64 7-7m50 0 7 7m-64-64 7 7" stroke="#f5c94c" strokeWidth="4" strokeLinecap="round" />
+              <path d="M125 170h105l-11 79c-2 12-12 20-24 20h-36c-12 0-22-8-24-20z" fill="#ee7454" />
+              <rect x="119" y="160" width="117" height="20" rx="7" fill="#d9533b" />
+              <path className="school-login-plant-eyes" d="M148 214c6-9 14-9 20 0m27 0c6-9 14-9 20 0" fill="none" stroke="#4c3128" strokeWidth="5" strokeLinecap="round" />
+              <path d="M164 235c9 10 23 10 32 0" fill="none" stroke="#4c3128" strokeWidth="5" strokeLinecap="round" />
+              <circle cx="144" cy="229" r="6" fill="#f6a38d" /><circle cx="224" cy="229" r="6" fill="#f6a38d" />
+              <path d="M83 118c10-19 37-20 48-4-13 1-22 4-28 12H83z" fill="#fff" opacity=".9" />
+              <path d="M262 183l5 10 10 2-8 7 2 11-9-6-9 6 2-11-8-7 11-2z" fill="#e998aa" />
+              <path d="M105 142l4 7 8 1-6 5 2 8-8-4-7 4 1-8-6-5 8-1z" fill="#d785a7" />
+              <path d="M280 222c8 0 14 6 14 14" fill="none" stroke="#5b8dd5" strokeWidth="4" strokeLinecap="round" />
+            </svg>
+          </div>
+          <div className="school-login-art-note">
+            <span className="school-login-note-check" aria-hidden="true">✓</span>
+            <span><strong>One step at a time.</strong><small>Your next great result starts here.</small></span>
+          </div>
+        </aside>
+      )}
 
       {/* Card column */}
-      <div className="w-full">
+      <div className={compact ? 'w-full' : 'school-login-content'}>
 
       {oauthPhase === 'processing' || oauthPhase === 'switching' ? (
         <div className="w-full max-w-md bg-slate-900/90 backdrop-blur-md border border-slate-800 rounded-2xl p-8 space-y-6 text-center shadow-2xl relative z-10 animate-scaleUp">
@@ -566,7 +551,7 @@ export const LoginPage: React.FC<{ brandHeadingLevel?: 1 | 2; compact?: boolean 
               </div>
             </div>
           ) : null}
-          <AuthCard />
+          <AuthCard defaultMode={compact ? 'signup' : 'signin'} />
         </div>
       )}
 
@@ -576,7 +561,7 @@ export const LoginPage: React.FC<{ brandHeadingLevel?: 1 | 2; compact?: boolean 
       {/* All four legal/informational pages are reachable before signing in, so a
           visitor can read them without creating an account. The list comes from
           data/legalContent.ts — add a page there and it appears here too. */}
-      <div className="text-center mt-5">
+      <div className="school-login-links text-center mt-5">
         <a
           href="/landing.html"
           className="inline-flex min-h-11 items-center gap-1.5 px-2 text-sm font-semibold text-blue-400 hover:text-blue-300 underline underline-offset-2"
