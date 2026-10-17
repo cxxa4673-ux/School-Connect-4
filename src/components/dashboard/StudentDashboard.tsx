@@ -522,16 +522,16 @@ export const StudentDashboard: React.FC = () => {
       })()}
       {/* Parent link requests — student accepts/rejects before parent sees data */}
       {currentUser.incomingChildRequests && currentUser.incomingChildRequests.length > 0 && (
-        <div className="p-4 rounded-xl bg-amber-950/40 border border-amber-500/40 space-y-3">
-          <div className="flex items-center gap-2 text-amber-300 font-bold text-sm">
-            <UsersRoundIcon />
+        <div className="gb-alert-card space-y-3">
+          <div className="gb-alert-title flex items-center gap-2">
+            <UsersRoundIcon className="w-4 h-4" aria-hidden="true" />
             <span>Parent link requests</span>
           </div>
           {currentUser.incomingChildRequests.map((req) => (
-            <div key={req.id} className="flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-900 border border-amber-500/20">
+            <div key={req.id} className="gb-request-row">
               <div className="min-w-0">
-                <p className="text-sm font-bold text-white">{req.parentName}</p>
-                <p className="text-xs text-slate-400">wants to link as your parent</p>
+                <p className="font-bold">{req.parentName}</p>
+                <p className="gb-note">wants to link as your parent</p>
               </div>
               <div className="flex gap-2 shrink-0">
                 <Button
@@ -551,7 +551,7 @@ export const StudentDashboard: React.FC = () => {
               </div>
             </div>
           ))}
-          {linkReqMsg && <p className="text-xs text-amber-200">{linkReqMsg}</p>}
+          {linkReqMsg && <p className="gb-note">{linkReqMsg}</p>}
         </div>
       )}
 
@@ -913,8 +913,8 @@ export const StudentDashboard: React.FC = () => {
       {/* Deep analytics are one tap away on phones instead of occupying several
           screens before the student's actionable goals. Tablet/desktop CSS
           expands this wrapper permanently and hides the disclosure summary. */}
-      <details className="mobile-dashboard-disclosure rounded-2xl bg-slate-900/70 sm:bg-transparent">
-        <summary className="cursor-pointer list-none px-4 py-3 text-sm font-bold text-slate-200 sm:hidden">
+      <details className="mobile-dashboard-disclosure card-desk sm:bg-transparent">
+        <summary className="cursor-pointer list-none px-4 py-3 text-sm font-bold sm:hidden">
           <span className="flex items-center justify-between gap-3">
             <span className="flex items-center gap-2"><TrendingUp className="h-4 w-4 text-cyan-400" /> Performance &amp; study patterns</span>
             <span className="text-cyan-300">View details</span>
@@ -969,14 +969,17 @@ export const StudentDashboard: React.FC = () => {
               how much of the syllabus is done, which is the work they are
               actually doing. */}
           {schoolOnly && (
-            <div className="p-4 rounded-2xl bg-slate-900 shadow-sm">
-              <div className="flex items-start gap-2">
-                <BookOpen className="w-4 h-4 shrink-0 mt-0.5 text-emerald-400" aria-hidden="true" />
-                <div className="min-w-0">
-                  <h2 className="text-sm font-bold leading-snug text-white">
+            <section className="card-desk" aria-labelledby="school-track-title">
+              <header className="card-desk-head">
+                <div>
+                  <p className="card-eyebrow">School</p>
+                  <h2 id="school-track-title" className="card-title">
                     School track{schoolLinked ? ` · ${currentUser.institutionName || 'your school'}` : ''}
                   </h2>
-                  <p className="mt-0.5 text-xs text-slate-400">
+                </div>
+              </header>
+              <div className="min-w-0">
+                  <p className="gb-note">
                     {currentUser.standardClass ? `${currentUser.standardClass} · ` : ''}
                     {syllabusPercent}% of your syllabus ticked off.{' '}
                     {/* Class 1–8 cannot hold an entrance track at all
@@ -986,47 +989,34 @@ export const StudentDashboard: React.FC = () => {
                       ? 'Exam prep (PYQ) add karni ho to Profile → Exam prep se koi exam chuno.'
                       : 'Class 1–8 ka scope school / board syllabus hi hai.'}
                   </p>
-                </div>
               </div>
               <div className="mt-3 flex flex-wrap gap-2">
-                <Chip onClick={() => setCurrentView('syllabus')}>
-                  <span className="text-emerald-300">Syllabus Tracker</span>
-                </Chip>
-                <Chip onClick={() => setCurrentView('study')}>
-                  <span className="text-sky-300">Study chapters</span>
-                </Chip>
+                <Chip onClick={() => setCurrentView('syllabus')}>Syllabus Tracker</Chip>
+                <Chip onClick={() => setCurrentView('study')}>Study chapters</Chip>
                 {seesClassroomTests(currentUser) && (
-                  <Chip onClick={() => setCurrentView('test-series')}>
-                    <span className="text-amber-300">Classroom Tests</span>
-                  </Chip>
+                  <Chip onClick={() => setCurrentView('test-series')}>Classroom Tests</Chip>
                 )}
               </div>
-            </div>
+            </section>
           )}
 
           {!schoolOnly && (
-          <div className="p-4 rounded-2xl bg-slate-900 shadow-sm">
-            <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between mb-3">
-              <div className="min-w-0 flex items-start gap-2">
-                <FileText className="w-4 h-4 shrink-0 mt-0.5 text-blue-400" />
-                <div className="min-w-0">
-                  <h2 className="text-sm font-bold leading-snug text-white">High-Yield PYQs Explorer</h2>
-                  {pyqYearRange && <p className="mt-0.5 text-xs font-medium text-slate-400">{pyqYearRange}</p>}
-                </div>
+          <section className="card-desk" aria-labelledby="pyq-explorer-title">
+            <header className="card-desk-head">
+              <div className="min-w-0">
+                <p className="card-eyebrow">Question bank</p>
+                <h2 id="pyq-explorer-title" className="card-title">
+                  High-Yield PYQs Explorer
+                  {pyqYearRange && <span className="gb-meta-tight"> {pyqYearRange}</span>}
+                </h2>
               </div>
-              <Button
-                variant="ghost"
-                className="shrink-0 self-start sm:self-center"
-                onClick={() => setCurrentView('pyq')}
-              >
-                <span className="text-blue-400">View All Papers</span>
-                <ArrowRight className="w-3 h-3" aria-hidden="true" />
-              </Button>
-            </div>
+              <button type="button" className="link-more" onClick={() => setCurrentView('pyq')}>
+                View all papers <ArrowRight className="ic" aria-hidden="true" />
+              </button>
+            </header>
 
             <StaggerList className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               {displayedPyqSubjectCards.map((card) => {
-                const tone = PYQ_CARD_TONE[card.subj] || PYQ_CARD_TONE.Physics;
                 return (
                   <StaggerItem key={card.subj} className="h-full">
                     <AnimatedCard
@@ -1052,7 +1042,7 @@ export const StudentDashboard: React.FC = () => {
                 );
               })}
             </StaggerList>
-          </div>
+          </section>
           )}
 
           {/* Daily Goals Checklist Section */}
@@ -1089,27 +1079,21 @@ export const StudentDashboard: React.FC = () => {
                   >
                   <div className="flex items-center gap-3">
                     <div
-                      className={`w-5 h-5 rounded flex items-center justify-center border transition ${
-                        goal.isDone
-                          ? 'bg-emerald-500 border-emerald-500 text-white'
-                          : 'border-slate-600 bg-slate-800'
-                      }`}
+                      className={`gb-goal-tick${goal.isDone ? ' is-done' : ''}`}
                     >
                       {goal.isDone && <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />}
                     </div>
                     <div>
-                      <span className={`text-xs font-semibold ${goal.isDone ? 'line-through text-slate-500' : 'text-slate-100'}`}>
+                      <span className={`text-xs font-semibold${goal.isDone ? ' line-through text-muted' : ''}`}>
                         {goal.title}
                       </span>
-                      <span className="block text-xs text-slate-400 font-mono">
+                      <span className="block text-xs text-muted font-mono">
                         {goal.completedCount}/{goal.targetCount} {goal.unit}
                       </span>
                     </div>
                   </div>
 
-                  <span className="text-xs px-2 py-0.5 rounded bg-slate-800 text-slate-400">
-                    {goal.category}
-                  </span>
+                  <span className="chip chip-quiet">{goal.category}</span>
                   </Button>
                 </StaggerItem>
               ))}
