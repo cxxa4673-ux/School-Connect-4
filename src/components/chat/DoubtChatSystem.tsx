@@ -1442,7 +1442,7 @@ export const DoubtChatSystem: React.FC = () => {
                     )}
                     {(studentTab === 'all' || studentTab === 'teachers') && (
                       <Button variant="secondary" onClick={openTeacherPicker}>
-                        Find a Teacher
+                        Add Teacher by Unique ID
                       </Button>
                     )}
                     {studentTab === 'groups' && (

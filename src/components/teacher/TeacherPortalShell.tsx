@@ -797,6 +797,17 @@ const TeacherPortalShell: React.FC<TeacherPortalShellProps> = ({
               >
                 <Pencil className="ic" aria-hidden="true" />
               </button>
+              {/* The account menu carries a full Sign Out row; the rail keeps
+                  the same action one click away, like the template's sidebar. */}
+              <button
+                type="button"
+                className="side-profile-edit"
+                title="Sign out"
+                aria-label="Sign out"
+                onClick={() => void logoutAccount()}
+              >
+                <LogOut className="ic" aria-hidden="true" />
+              </button>
             </div>
           </div>
         </aside>
@@ -895,36 +906,48 @@ const TeacherPortalShell: React.FC<TeacherPortalShellProps> = ({
             </form>
 
             <div className="topbar-end">
+              {/*
+                The template's page-context control. With no batches assigned
+                there is nothing to choose between, so it states the fact
+                instead of rendering a one-option select that cannot filter
+                anything.
+              */}
               <div className="term-select d-none d-md-flex">
                 <CalendarDays className="ic" aria-hidden="true" />
-                <label className="visually-hidden" htmlFor="batch-filter">
-                  Filter by batch
-                </label>
-                <select
-                  id="batch-filter"
-                  className="form-select"
-                  value={batchFilter}
-                  onChange={(event) => {
-                    onBatchFilterChange(event.target.value);
-                    // The selector is the template's page-context control: make
-                    // the change visible by opening the roster it filters.
-                    if (event.target.value) onTabChange('batches');
-                  }}
-                >
-                  <option value="">All batches</option>
-                  {batches.map((batch) => (
-                    <option key={batch.id} value={batch.id}>
-                      {batch.name}
-                    </option>
-                  ))}
-                </select>
+                {batches.length === 0 ? (
+                  <span className="term-context">No batches yet</span>
+                ) : (
+                  <>
+                    <label className="visually-hidden" htmlFor="batch-filter">
+                      Filter by batch
+                    </label>
+                    <select
+                      id="batch-filter"
+                      className="form-select"
+                      value={batchFilter}
+                      onChange={(event) => {
+                        onBatchFilterChange(event.target.value);
+                        // The selector is the template's page-context control: make
+                        // the change visible by opening the roster it filters.
+                        if (event.target.value) onTabChange('batches');
+                      }}
+                    >
+                      <option value="">All batches</option>
+                      {batches.map((batch) => (
+                        <option key={batch.id} value={batch.id}>
+                          {batch.name}
+                        </option>
+                      ))}
+                    </select>
+                  </>
+                )}
               </div>
 
               <button
                 type="button"
                 className="icon-btn theme-toggle"
                 onClick={toggleTheme}
-                aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+                aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
               >
                 <span className="theme-ic-light">
                   <Moon className="ic" aria-hidden="true" />

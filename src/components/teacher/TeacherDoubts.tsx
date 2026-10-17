@@ -133,7 +133,7 @@ const TeacherDoubts: React.FC<TeacherDoubtsProps> = ({
                   <div className="form-actions justify-content-center">
                     <button type="button" className="btn btn-primary" onClick={onStartChat}>
                       <Plus className="ic" aria-hidden="true" />
-                      Add a student by Unique ID
+                      Add a Student by Unique ID to start a doubt
                     </button>
                   </div>
                 )}

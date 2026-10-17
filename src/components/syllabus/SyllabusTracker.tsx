@@ -878,6 +878,9 @@ export const SyllabusTracker: React.FC = () => {
               variant="ghost"
               onClick={() => setCurrentView('teacher-doubts')}
               title="Open the teacher doubt-resolution queue"
+              /* Visible label stays short; the full name is what a screen
+                 reader announces and what voice control matches. */
+              aria-label="Open Doubt Resolution Queue"
               className="px-3.5 py-2 flex items-center gap-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs rounded-xl border border-slate-700"
             >
               <MessageSquare className="w-4 h-4 text-cyan-400" />

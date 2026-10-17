@@ -65,7 +65,25 @@ export function writeAccountScoped(baseKey: string, userId: string | null | unde
   }
 }
 
-/** Every scoped key an account wipe has to remove for this user. */
+/**
+ * Every scoped key an account wipe has to remove for this user.
+ *
+ * Kept as base keys (not literals) so the delete-account purge and the code
+ * that writes them cannot drift apart. The teacher desk's keys are spelled
+ * here rather than imported to avoid a cycle (teacherRecords imports this
+ * module); the names match `src/lib/teacherRecords.ts` and
+ * `TeacherPortalShell.tsx`.
+ */
 export function accountScopedKeysFor(userId: string): string[] {
-  return [POMODORO_STATS_KEY, DAILY_CHALLENGES_KEY].map((base) => accountScopedKey(base, userId));
+  const bases = [
+    POMODORO_STATS_KEY,
+    DAILY_CHALLENGES_KEY,
+    // Attendance + assignments cache (server copy lives in teacher_* tables).
+    'sc_teacher_records',
+    // Which portal notification the account has already seen.
+    'sc_teacher_notif_seen',
+    // The AI assistant's history was namespaced but never purged.
+    'sc_aiChatHistory',
+  ];
+  return bases.map((base) => accountScopedKey(base, userId));
 }

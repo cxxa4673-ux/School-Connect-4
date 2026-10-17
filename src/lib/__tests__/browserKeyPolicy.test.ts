@@ -79,6 +79,8 @@ const PER_ACCOUNT: Record<string, string> = {
   sc_tests: 'base for `sc_tests_<uid>`',
   sc_pomodoro_stats_u_123: 'fixture id used by a doc example',
   sc_teacher_records: 'scoped via accountScopedStorage',
+  sc_teacher_notif_seen: 'base for `sc_teacher_notif_seen_<uid>` (portal notifications)',
+  sc_aiChatHistory: 'base for `sc_aiChatHistory_<uid>` (AI assistant history)',
   sc_teacher_sidebar_collapsed: 'sidebar rail state — a device preference, no personal data',
 };
 

@@ -1,11 +1,12 @@
 /**
  * Teacher classroom records — attendance register and assignments.
  *
- * School-Connect has no marks/attendance tables in its backend, so these two
- * records live in a per-account browser bucket (`sc_teacher_records_<uid>`).
- * That is deliberate: the screens must never show invented numbers, and a
- * teacher typing a register has to get it back after a reload. Everything is
- * account-scoped — a second teacher on the same device starts empty.
+ * The records themselves live in the `teacher_attendance` / `teacher_assignments`
+ * tables (see the migration and `src/services/teacherClassroomService.ts`).
+ * This module keeps a per-account browser copy (`sc_teacher_records_<uid>`) as
+ * the offline cache and as the store for self-serve installs with no backend.
+ * Everything is account-scoped — a second teacher on the same device starts
+ * empty, and account deletion removes the bucket.
  *
  * The Gradebook needs no store of its own: it is derived from the submitted
  * attempts the app already records.
