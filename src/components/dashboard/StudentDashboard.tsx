@@ -499,10 +499,10 @@ export const StudentDashboard: React.FC = () => {
               <span className="block text-xs font-bold text-blue-300">
                 {today ? 'Aaj ka test' : 'Agla test'}
               </span>
-              <span className="block text-sm font-bold text-white">
+              <span className="block text-sm font-bold">
                 {pick.title}
               </span>
-              <span className="block text-xs text-slate-400">
+              <span className="block text-xs text-muted">
                 {pick.scheduledAt
                   ? new Date(pick.scheduledAt).toLocaleString([], {
                       day: 'numeric',
@@ -602,7 +602,7 @@ export const StudentDashboard: React.FC = () => {
             onClick={() => setCurrentView(schoolOnly ? 'syllabus' : 'pyq')}
           >
             <span>{schoolOnly ? 'My Syllabus' : 'Solve PYQs'}</span>
-            <ChevronRight className="w-3.5 h-3.5 text-slate-400" aria-hidden="true" />
+            <ChevronRight className="w-3.5 h-3.5 text-muted" aria-hidden="true" />
           </Button>
           {/* WhatsApp share progress */}
           <Button
@@ -765,7 +765,7 @@ export const StudentDashboard: React.FC = () => {
               )}
               {parentChannel ? parentChannel.title : linkedParent ? linkedParent.parentName : 'No parent linked yet'}
             </span>
-            <span className="block text-xs text-slate-400">
+            <span className="block text-xs text-muted">
               {peopleBusy === 'parent'
                 ? 'Opening…'
                 : parentLinked
@@ -796,7 +796,7 @@ export const StudentDashboard: React.FC = () => {
               <UsersRoundIcon className="w-3.5 h-3.5" />
               {classGroupChannel ? classGroupChannel.title : 'Class group'}
             </span>
-            <span className="block text-xs text-slate-400">
+            <span className="block text-xs text-muted">
               {classGroupChannel ? 'Batch announcements & group doubts' : 'No batch group yet'}
             </span>
           </Button>
@@ -825,7 +825,7 @@ export const StudentDashboard: React.FC = () => {
               <Sparkles className="w-3.5 h-3.5" />
               {facultyChannel ? facultyChannel.title : 'My teacher'}
             </span>
-            <span className="block text-xs text-slate-400">
+            <span className="block text-xs text-muted">
               {facultyChannel ? 'Ask a subject doubt 1-on-1' : 'No faculty chat yet'}
             </span>
           </Button>
