@@ -555,25 +555,26 @@ export const StudentDashboard: React.FC = () => {
         </div>
       )}
 
-      {/* Top Banner / Student Greeting */}
-      <div className="p-5 rounded-2xl bg-gradient-to-r from-slate-900 via-slate-800 to-indigo-950 shadow-sm text-white flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+      {/* Page head — the template's own title block (the hero card it used to be
+          was the last dark gradient panel on the screen). */}
+      <div className="page-head-card">
         <div className="space-y-1">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-xs font-bold px-2 py-0.5 rounded bg-blue-500/20 text-blue-300 border border-blue-400/30">
+            <span className="chip chip-emerald">
               {schoolOnly
                 ? `School track${currentUser.standardClass ? ` · ${currentUser.standardClass}` : ''}`
                 : `${currentExam} Target`}
             </span>
-            <span className="text-xs text-slate-400 font-mono">ID: {currentUser.schoolConnectId}</span>
+            <span className="gb-meta-tight font-mono">ID: {currentUser.schoolConnectId}</span>
           </div>
           {/* The H1 names the PAGE, not the visitor. "Welcome back, Aarav" is a
               greeting, and a greeting tells neither a reader nor a search
               engine what this screen is — the name is still right here in the
               line under it. */}
-          <h1 className="text-xl sm:text-2xl font-black tracking-tight text-white">
+          <h1 className="card-title">
             {currentExam ? `${currentExam} Prep Dashboard` : 'Your Prep Dashboard'}
           </h1>
-          <p className="text-xs sm:text-sm text-slate-300">
+          <p className="page-sub">
             Welcome back, {currentUser.name}!{' '}
             {currentUser.institutionName
               ? `Enrolled at ${currentUser.institutionName}${
@@ -831,125 +832,82 @@ export const StudentDashboard: React.FC = () => {
         {peopleMsg && <p className="text-xs text-slate-300 mt-2.5">{peopleMsg}</p>}
       </div>
 
-      {/* 4 Core Metric Cards - Stacks vertically on mobile */}
-      <StaggerList className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-        <StaggerItem className="h-full">
-        <AnimatedCard
-          onClick={() => setCurrentView('syllabus')}
-          className="h-full min-h-36 p-4 rounded-2xl bg-slate-900/90 shadow-sm flex flex-col justify-between cursor-pointer hover:shadow-md"
-        >
-          <div className="flex items-center justify-between text-slate-400">
-            <span className="text-xs font-semibold text-slate-300">Syllabus Completion</span>
-            <Target className="w-4 h-4 text-cyan-400" />
-          </div>
-          <div className="mt-3">
-            <div className="flex items-baseline gap-2">
-              <span className="text-2xl font-black text-white">{syllabusPercent}%</span>
-              <span className="text-xs text-slate-400 font-mono font-medium">{completedTopics}/{totalTopics} topics</span>
-            </div>
-            <div className="w-full bg-slate-800/90 h-2 rounded-full mt-2 overflow-hidden">
-              <div
-                className="bg-cyan-500 h-full rounded-full transition-all duration-500 shadow-sm shadow-cyan-500/50"
-                style={{ width: `${syllabusPercent}%` }}
-              />
-            </div>
-          </div>
-        </AnimatedCard>
-        </StaggerItem>
+      {/*
+        Four core metrics — the template's stat strip.
 
-        <StaggerItem className="h-full">
-        <AnimatedCard
-          onClick={() => setCurrentView('test-series')}
-          className="h-full min-h-36 p-4 rounded-2xl bg-slate-900/90 shadow-sm flex flex-col justify-between cursor-pointer hover:shadow-md"
-        >
-          <div className="flex items-center justify-between text-slate-400">
-            <span className="text-xs font-semibold text-slate-300">{accuracyMetricLabel}</span>
-            <TrendingUp className="w-4 h-4 text-emerald-400" />
-          </div>
-          <div className="mt-3">
-            <div className="flex items-baseline gap-2">
-              <span className="text-2xl font-black text-emerald-400">
-                {latestAttempt ? `${latestAttempt.accuracy}%` : '--'}
-              </span>
-              <span className="text-xs text-emerald-300 font-mono font-semibold">
-                {latestAttempt
-                  ? latestAttempt.percentile != null
-                    ? `Percentile: ${latestAttempt.percentile}`
-                    : `${latestAttempt.correctAnswers}/${latestAttempt.totalQuestions} correct`
-                  : emptyAccuracyHint}
-              </span>
-            </div>
-            <div className="w-full bg-slate-800/90 h-2 rounded-full mt-2 overflow-hidden">
-              <div
-                className="bg-emerald-500 h-full rounded-full transition-all duration-500 shadow-sm shadow-emerald-500/50"
-                style={{ width: `${latestAttempt ? latestAttempt.accuracy : 0}%` }}
-              />
-            </div>
-          </div>
-        </AnimatedCard>
-        </StaggerItem>
+        Same four numbers, same four click targets as before (syllabus, tests,
+        goals, PYQs); only the clothing changed. On a phone the strip wraps to
+        one column, exactly as the template does at that breakpoint.
+      */}
+      <section className="stat-row" aria-label="Your preparation at a glance">
+        <button type="button" className="stat stat-btn" onClick={() => setCurrentView('syllabus')}>
+          <span className="stat-label">
+            <Target className="ic" aria-hidden="true" />
+            Syllabus Completion
+          </span>
+          <span className="stat-value">{syllabusPercent}%</span>
+          <span className="stat-note">
+            {completedTopics}/{totalTopics} topics · {totalTopics - completedTopics} left
+          </span>
+          <span className="stat-track" aria-hidden="true">
+            <span style={{ width: `${syllabusPercent}%` }} />
+          </span>
+        </button>
 
-        <StaggerItem className="h-full">
-        <AnimatedCard
-          onClick={() => setCurrentView('daily-goals')}
-          className="h-full min-h-36 p-4 rounded-2xl bg-slate-900/90 shadow-sm flex flex-col justify-between cursor-pointer hover:shadow-md"
-        >
-          <div className="flex items-center justify-between text-slate-400">
-            <span className="text-xs font-semibold text-slate-300">Daily Prep Streak</span>
-            <StreakCounter value={currentStreakDays}>
-              <Flame className="w-4 h-4 text-amber-400 fill-amber-400" />
-            </StreakCounter>
-          </div>
-          <div className="mt-3">
-            <div className="flex items-baseline gap-2">
-              <StreakCounter value={currentStreakDays} className="text-2xl font-black text-amber-300">
-                {currentStreakDays} Day{currentStreakDays === 1 ? '' : 's'}
-              </StreakCounter>
-              <span className="text-xs text-emerald-400 font-semibold">
-                {activeGoalsToday > 0 ? `${activeGoalsToday} goal${activeGoalsToday === 1 ? '' : 's'} done` : 'No goals logged today'}
-              </span>
-            </div>
-            {/* this helper line was text-xs. It is body
-                copy (it explains what to do next), so it obeys the 12px floor. */}
-            <p className="text-xs text-slate-400 mt-1">
-              {currentStreakDays > 0
-                ? 'Keep the streak alive — finish a daily goal today.'
-                : 'Complete a daily goal to start your streak.'}
-            </p>
-          </div>
-        </AnimatedCard>
-        </StaggerItem>
+        <button type="button" className="stat stat-btn" onClick={() => setCurrentView('test-series')}>
+          <span className="stat-label">
+            <TrendingUp className="ic" aria-hidden="true" />
+            {accuracyMetricLabel}
+          </span>
+          <span className="stat-value">{latestAttempt ? `${latestAttempt.accuracy}%` : '—'}</span>
+          <span className="stat-note">
+            {latestAttempt
+              ? latestAttempt.percentile != null
+                ? `Percentile ${latestAttempt.percentile}`
+                : `${latestAttempt.correctAnswers}/${latestAttempt.totalQuestions} correct`
+              : emptyAccuracyHint}
+          </span>
+          <span className="stat-track" aria-hidden="true">
+            <span style={{ width: `${latestAttempt ? latestAttempt.accuracy : 0}%` }} />
+          </span>
+        </button>
 
-        <StaggerItem className="h-full">
-        <AnimatedCard
+        <button type="button" className="stat stat-btn" onClick={() => setCurrentView('daily-goals')}>
+          <span className="stat-label">
+            <Flame className="ic" aria-hidden="true" />
+            Daily Prep Streak
+          </span>
+          <span className="stat-value">
+            <StreakCounter value={currentStreakDays}>{currentStreakDays}</StreakCounter>
+          </span>
+          <span className="stat-note">
+            {currentStreakDays === 1 ? 'day' : 'days'} ·{' '}
+            {activeGoalsToday > 0
+              ? `${activeGoalsToday} goal${activeGoalsToday === 1 ? '' : 's'} done today`
+              : 'no goal logged today'}
+          </span>
+        </button>
+
+        <button
+          type="button"
+          className="stat stat-btn"
           onClick={() => setCurrentView(schoolOnly ? 'syllabus' : 'pyq')}
-          className="h-full min-h-36 p-4 rounded-2xl bg-slate-900/90 shadow-sm flex flex-col justify-between cursor-pointer hover:shadow-md"
         >
-          <div className="flex items-center justify-between text-slate-400">
-            <span className="text-xs font-semibold text-slate-300">
-              {/* A school-only student never sits PYQ papers, so the tile
-                  reports their own attempts instead of an exam bank they do
-                  not have. */}
-              {schoolOnly ? 'Solved Questions' : 'Solved PYQs Bank'}
-            </span>
-            <Award className="w-4 h-4 text-purple-400" />
-          </div>
-          <div className="mt-3">
-            <div className="flex items-baseline gap-2">
-              <span className="text-2xl font-black text-purple-300">{solvedPyqCount}</span>
-              <span className="text-xs text-purple-300 font-medium font-mono">
-                {testAttempts.length} attempt{testAttempts.length === 1 ? '' : 's'}
-              </span>
-            </div>
-            <p className="text-xs text-slate-400 mt-1">
-              {firstTryAccuracy === null
-                ? 'No questions attempted yet'
-                : `${firstTryAccuracy}% first-try accuracy`}
-            </p>
-          </div>
-        </AnimatedCard>
-        </StaggerItem>
-      </StaggerList>
+          <span className="stat-label">
+            <Award className="ic" aria-hidden="true" />
+            {/* A school-only student never sits PYQ papers, so the tile reports
+                their own attempts instead of an exam bank they do not have. */}
+            {schoolOnly ? 'Solved Questions' : 'Solved PYQs Bank'}
+          </span>
+          <span className="stat-value">{solvedPyqCount}</span>
+          <span className="stat-note">
+            {testAttempts.length} attempt{testAttempts.length === 1 ? '' : 's'}
+            {firstTryAccuracy === null
+              ? ' · nothing attempted yet'
+              : ` · ${firstTryAccuracy}% first-try`}
+          </span>
+        </button>
+      </section>
 
       {/* Deep analytics are one tap away on phones instead of occupying several
           screens before the student's actionable goals. Tablet/desktop CSS
