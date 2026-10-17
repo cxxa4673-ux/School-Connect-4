@@ -415,7 +415,7 @@ const TeacherOverview: React.FC<TeacherOverviewProps> = ({
             </header>
             {doubts.length === 0 ? (
               <p className="empty-note">
-                No open doubt. When a student asks, the thread lands here with their latest message.
+                No open doubts right now. When a student asks, the thread lands here with their latest message.
               </p>
             ) : (
               <ul className="queue">

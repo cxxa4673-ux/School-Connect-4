@@ -809,6 +809,15 @@ const TeacherPortalShell: React.FC<TeacherPortalShellProps> = ({
                 <LogOut className="ic" aria-hidden="true" />
               </button>
             </div>
+            <p className="side-legal">
+              <button type="button" className="side-legal-link" onClick={() => onOpenView('tos')}>
+                Terms
+              </button>
+              <span aria-hidden="true">·</span>
+              <button type="button" className="side-legal-link" onClick={() => onOpenView('privacy')}>
+                Privacy
+              </button>
+            </p>
           </div>
         </aside>
 

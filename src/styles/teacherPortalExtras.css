@@ -1180,3 +1180,26 @@
   color: var(--muted);
   white-space: nowrap;
 }
+
+/* Terms / Privacy in the rail footer — real destinations, quiet styling. */
+.gb-portal .side-legal {
+  display: flex;
+  align-items: center;
+  gap: .35rem;
+  margin: .15rem 0 0;
+  padding-left: .3rem;
+  font-size: .72rem;
+  color: var(--side-muted);
+}
+.gb-portal .side-legal-link {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.gb-portal .side-legal-link:hover { color: #fff; }
+.gb-portal .sidebar-collapsed .side-legal { display: none; }

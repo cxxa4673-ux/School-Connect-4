@@ -894,6 +894,7 @@ export const SyllabusTracker: React.FC = () => {
           <Button
             variant="ghost"
             onClick={() => setTeacherTab('roster')}
+            aria-pressed={teacherTab === 'roster'}
             className={`px-4 py-2 rounded-xl text-xs font-bold transition ${
               teacherTab === 'roster'
                 ? 'bg-blue-600 text-white shadow-md shadow-blue-500/20'
@@ -906,6 +907,7 @@ export const SyllabusTracker: React.FC = () => {
           <Button
             variant="ghost"
             onClick={() => setTeacherTab('curriculum')}
+            aria-pressed={teacherTab === 'curriculum'}
             className={`px-4 py-2 rounded-xl text-xs font-bold transition ${
               teacherTab === 'curriculum'
                 ? 'bg-blue-600 text-white shadow-md shadow-blue-500/20'
@@ -1159,13 +1161,15 @@ export const SyllabusTracker: React.FC = () => {
                 <p className="text-xs text-slate-500 max-w-sm mx-auto">
                   Click the &quot;+ Add New Chapter&quot; button above to create your first curriculum chapter with micro-topics.
                 </p>
-                <Button
-                  variant="primary"
-                  onClick={openAddChapterModal}
-                  className="px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold rounded-lg"
-                >
-                  Create Chapter Now
-                </Button>
+                {!isChapterModalOpen && (
+                  <Button
+                    variant="primary"
+                    onClick={openAddChapterModal}
+                    className="px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold rounded-lg"
+                  >
+                    Create Chapter Now
+                  </Button>
+                )}
               </div>
             ) : (
               <div className="space-y-3">
