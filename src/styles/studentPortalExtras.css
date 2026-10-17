@@ -1,0 +1,438 @@
+/* ------------------------------------------------------------------
+ * School-Connect student portal — shell glue
+ *
+ * The same Gradebook design layer the teacher portal uses (generated and
+ * scoped under `.stu-portal` by scripts/scope-teacher-portal-css.mjs). This
+ * file holds only the pieces Bootstrap's JavaScript used to provide — the
+ * mobile drawer and the dropdowns — plus the palette bridge that brings the
+ * existing student dashboard inside the cream/green frame while its cards are
+ * converted one by one.
+ * ------------------------------------------------------------------ */
+
+.stu-portal {
+  min-height: 100dvh;
+  width: 100%;
+  overflow-x: clip;
+}
+.stu-portal .app,
+.stu-portal .app-main {
+  min-height: 100dvh;
+}
+
+/* ---------- Mobile sidebar (template used Bootstrap offcanvas JS) ---------- */
+.gb-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 1990;
+  border: 0;
+  padding: 0;
+  background: rgba(12, 26, 19, 0.48);
+  backdrop-filter: blur(2px);
+}
+@media (max-width: 991.98px) {
+  .stu-portal .app {
+    display: block;
+    background: var(--bg);
+  }
+  .stu-portal .sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 288px;
+    max-width: 86vw;
+    height: 100dvh;
+    /* The nav now carries four groups; a closed-height drawer must scroll
+       rather than cut the last entries off. */
+    overflow-y: auto;
+    overflow-x: hidden;
+    transform: translateX(-105%);
+    transition: transform 0.25s var(--ease);
+    z-index: 2000;
+    box-shadow: var(--shadow-lg);
+  }
+  .stu-portal .sidebar.is-open {
+    transform: none;
+    visibility: visible;
+  }
+  /* A closed drawer must not stay in the tab order. */
+  .stu-portal .sidebar:not(.is-open) {
+    visibility: hidden;
+  }
+  .stu-portal .sidebar-foot {
+    display: grid;
+  }
+}
+
+/* ---------- Dropdowns (no Bootstrap JS in the React shell) ---------- */
+.stu-portal .gb-dropdown {
+  position: relative;
+  display: inline-flex;
+}
+.stu-portal .dropdown-menu.gb-open {
+  display: block;
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  left: auto;
+  z-index: 1080;
+  min-width: 220px;
+}
+.stu-portal .dropdown-menu.gb-open.notify-menu {
+  width: min(360px, calc(100vw - 24px));
+}
+.stu-portal .notify-item-btn {
+  display: flex;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.2rem;
+  border: 0;
+  background: none;
+  text-align: left;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  border-radius: 8px;
+}
+.stu-portal .notify-item-btn:hover {
+  background: var(--surface-3);
+}
+.stu-portal .notify-body {
+  display: block;
+  margin-top: 0.1rem;
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
+.stu-portal .account-id {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.7rem 0.55rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-family: var(--sans);
+}
+.stu-portal .account-id .ic {
+  width: 15px;
+  height: 15px;
+}
+.stu-portal .dropdown-item {
+  width: 100%;
+  border: 0;
+  background: none;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+.stu-portal .sidebar .side-link {
+  width: 100%;
+  border: 0;
+  background: none;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+.stu-portal .gb-inline-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--brand-ink);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.stu-portal .gb-inline-link:hover {
+  color: var(--accent);
+}
+
+/* The teacher pages still carry some older Tailwind markup. These rules keep
+ * that content on the template's palette instead of the app's slate/purple. */
+.stu-portal .gb-legacy {
+  color: var(--ink);
+}
+.stu-portal .gb-legacy h1,
+.stu-portal .gb-legacy h2,
+.stu-portal .gb-legacy h3,
+.stu-portal .gb-legacy h4 {
+  font-family: var(--serif);
+  color: var(--ink);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+.stu-portal .gb-legacy label {
+  color: var(--ink-2);
+}
+.stu-portal .gb-legacy input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='file']),
+.stu-portal .gb-legacy select,
+.stu-portal .gb-legacy textarea {
+  background: var(--surface) !important;
+  border: 1px solid var(--line-2) !important;
+  color: var(--ink) !important;
+  border-radius: 10px !important;
+  font-family: var(--sans);
+  font-size: 0.9rem;
+  min-height: 38px;
+}
+.stu-portal .gb-legacy textarea {
+  min-height: 80px;
+}
+.stu-portal .gb-legacy input::placeholder,
+.stu-portal .gb-legacy textarea::placeholder {
+  color: var(--muted) !important;
+  opacity: 0.85;
+}
+.stu-portal .gb-legacy input:focus,
+.stu-portal .gb-legacy select:focus,
+.stu-portal .gb-legacy textarea:focus {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+  border-color: var(--brand-fill) !important;
+}
+.stu-portal .gb-legacy [class*='bg-slate-9'],
+.stu-portal .gb-legacy [class*='bg-slate-8'] {
+  background-color: var(--surface) !important;
+}
+.stu-portal .gb-legacy [class*='border-slate-'] {
+  border-color: var(--line) !important;
+}
+.stu-portal .gb-legacy [class*='text-white'] {
+  color: var(--ink) !important;
+}
+.stu-portal .gb-legacy [class*='text-slate-2'],
+.stu-portal .gb-legacy [class*='text-slate-3'],
+.stu-portal .gb-legacy [class*='text-slate-4'],
+.stu-portal .gb-legacy [class*='text-slate-5'] {
+  color: var(--muted) !important;
+}
+.stu-portal .gb-legacy [class*='text-purple-3'],
+.stu-portal .gb-legacy [class*='text-purple-4'],
+.stu-portal .gb-legacy [class*='text-blue-4'],
+.stu-portal .gb-legacy [class*='text-blue-3'] {
+  color: var(--brand-ink) !important;
+}
+.stu-portal .gb-legacy [class*='bg-purple-5'],
+.stu-portal .gb-legacy [class*='bg-blue-5'],
+.stu-portal .gb-legacy [class*='bg-indigo-5'] {
+  background-color: var(--brand-soft) !important;
+}
+.stu-portal .gb-legacy [class*='border-purple-'],
+.stu-portal .gb-legacy [class*='border-blue-'],
+.stu-portal .gb-legacy [class*='border-indigo-'] {
+  border-color: var(--line-2) !important;
+}
+.stu-portal .gb-legacy [class*='bg-emerald-5'] {
+  background-color: var(--ok-soft) !important;
+}
+.stu-portal .gb-legacy [class*='bg-amber-5'] {
+  background-color: var(--warn-soft) !important;
+}
+.stu-portal .gb-legacy [class*='bg-rose-5'] {
+  background-color: var(--accent-soft) !important;
+}
+.stu-portal .gb-legacy [class*='bg-purple-6'],
+.stu-portal .gb-legacy [class*='bg-blue-6'],
+.stu-portal .gb-legacy [class*='bg-indigo-6'],
+.stu-portal .gb-legacy [class*='bg-emerald-6'] {
+  background-color: var(--brand-fill) !important;
+  color: var(--on-brand) !important;
+}
+.stu-portal .gb-legacy [class*='bg-slate-'][class*='rounded-2xl'],
+.stu-portal .gb-legacy [class*='bg-slate-'][class*='rounded-xl'] {
+  border: 1px solid var(--line) !important;
+  border-radius: var(--radius) !important;
+  box-shadow: var(--shadow-md) !important;
+}
+.stu-portal .gb-legacy [class*='shadow'] {
+  box-shadow: var(--shadow-sm);
+}
+.stu-portal .gb-legacy [class*='bg-slate-800/'],
+.stu-portal .gb-legacy [class*='bg-slate-800/'] {
+  background-color: var(--surface-2) !important;
+}
+.stu-portal .gb-legacy table {
+  color: var(--ink);
+}
+.stu-portal .gb-legacy th {
+  color: var(--ink-2);
+  font-weight: 600;
+}
+.stu-portal .gb-legacy td,
+.stu-portal .gb-legacy th {
+  border-color: var(--line-soft) !important;
+}
+.stu-portal .gb-legacy .bg-slate-900\/90,
+.stu-portal .gb-legacy .bg-slate-900\/70,
+.stu-portal .gb-legacy .bg-slate-900\/60 {
+  background-color: var(--surface) !important;
+}
+.stu-portal .gb-legacy .text-amber-300,
+.stu-portal .gb-legacy .text-amber-400 {
+  color: var(--warn-ink) !important;
+}
+.stu-portal .gb-legacy .text-emerald-300,
+.stu-portal .gb-legacy .text-emerald-400 {
+  color: var(--brand-ink) !important;
+}
+.stu-portal .gb-legacy .text-rose-300,
+.stu-portal .gb-legacy .text-rose-400 {
+  color: var(--danger-ink) !important;
+}
+.stu-portal .gb-legacy .divide-slate-800 > :not([hidden]) ~ :not([hidden]) {
+  border-color: var(--line) !important;
+}
+.stu-portal .gb-legacy .animate-spin {
+  border-color: var(--line-2) !important;
+  border-top-color: var(--brand-fill) !important;
+}
+
+/* Template pages use these utility classes but Tailwind also defines some of
+ * them; scope the layout-critical ones to the template's own values. */
+.stu-portal .gb-legacy .space-y-4 > :not([hidden]) ~ :not([hidden]) {
+  margin-top: 1rem;
+}
+
+/* The brand is a navigation BUTTON (a dead `href="#"` is never acceptable). */
+.stu-portal .sidebar .brand {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* Template controls that were anchors in the original markup but are real
+ * buttons here (no dead `href="#"`). Give them the same geometry. */
+.stu-portal .link-more {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--brand-ink);
+  font: 600 0.85rem/1.4 var(--sans);
+  cursor: pointer;
+}
+.stu-portal .class-actions button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.75rem 0.5rem;
+  border: 0;
+  border-left: 1px solid var(--line-soft);
+  background: none;
+  color: var(--ink-2);
+  font: 600 0.84rem var(--sans);
+  cursor: pointer;
+}
+.stu-portal .class-actions button:first-child {
+  border-left: 0;
+}
+.stu-portal .class-actions button:hover {
+  background: var(--surface-2);
+  color: var(--brand-ink);
+}
+.stu-portal .class-actions button:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+.stu-portal .term-select select {
+  max-width: 190px;
+}
+
+/* Legacy tiles that used rounded-lg instead of rounded-xl/2xl still need the
+ * template's hairline so they read as cards on the cream canvas. */
+.stu-portal .gb-legacy [class*='bg-slate-9'][class*='rounded-lg'] {
+  border: 1px solid var(--line) !important;
+}
+
+
+/* Terms / Privacy in the rail footer — real destinations, quiet styling. */
+.stu-portal .side-legal {
+  display: flex;
+  align-items: center;
+  gap: .35rem;
+  margin: .15rem 0 0;
+  padding-left: .3rem;
+  font-size: .72rem;
+  color: var(--side-muted);
+}
+.stu-portal .side-legal-link {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.stu-portal .side-legal-link:hover { color: #fff; }
+.stu-portal .sidebar-collapsed .side-legal { display: none; }
+
+/* ------------------------------------------------------------------
+ * Palette bridge for the existing dashboard body
+ *
+ * The dashboard's cards are written against the Tailwind `slate` scale
+ * (bg-slate-900, text-slate-400, border-slate-800). Rather than rewriting
+ * 1,200 lines of JSX before anything ships, the same trick the app already
+ * uses for light mode is applied here — but scoped to the portal and pointed
+ * at the template's paper/ink tokens. Nothing outside `.stu-portal` moves.
+ *
+ *   slate-950/900/850  → page / card / raised surfaces
+ *   slate-800/750/700  → hairlines and inset fills
+ *   slate-100..500     → ink and muted text
+ *   text-white         → ink (every use sits on a slate card, none on a
+ *                        saturated fill)
+ * ------------------------------------------------------------------ */
+.stu-portal {
+  --color-slate-950: var(--bg);
+  --color-slate-900: var(--surface);
+  --color-slate-850: var(--surface-2);
+  --color-slate-800: var(--surface-3);
+  --color-slate-750: var(--line-soft);
+  --color-slate-700: var(--line);
+  --color-slate-100: var(--ink);
+  --color-slate-200: var(--ink);
+  --color-slate-300: var(--ink-2);
+  --color-slate-400: var(--muted);
+  --color-slate-500: var(--muted);
+  background: var(--bg);
+  color: var(--ink);
+}
+.stu-portal .text-white { color: var(--ink); }
+
+/* The dashboard's own gradient header becomes a paper card with a brand
+   hairline, so it reads as part of the template rather than a dark panel. */
+.stu-portal .from-slate-900 {
+  --tw-gradient-from: var(--surface) var(--tw-gradient-from-position);
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
+}
+.stu-portal .to-indigo-950 {
+  --tw-gradient-to: var(--surface-2) var(--tw-gradient-to-position);
+}
+
+/* Shadows on a cream canvas: the template uses hairlines, not glows. */
+.stu-portal .shadow-sm,
+.stu-portal .shadow-md,
+.stu-portal .shadow-lg,
+.stu-portal .shadow-xl {
+  box-shadow: 0 1px 2px rgba(30, 42, 35, .05);
+}
+
+/* Topbar context (the student's exam) and the empty search result. */
+.stu-portal .term-context {
+  font-size: .82rem;
+  color: var(--muted);
+  white-space: nowrap;
+  align-items: center;
+  gap: .4rem;
+}
+.stu-portal .side-empty {
+  margin: .75rem .9rem;
+  font-size: .82rem;
+  color: var(--side-muted, #a8bfb0);
+  line-height: 1.4;
+}

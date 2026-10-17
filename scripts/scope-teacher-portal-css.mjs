@@ -21,13 +21,19 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import path from 'node:path';
 import postcss from 'postcss';
 
-const [, , bootstrapPath, templatePath] = process.argv;
+const [, , bootstrapPath, templatePath, ...flags] = process.argv;
 if (!bootstrapPath || !templatePath) {
-  console.error('Usage: node scripts/scope-teacher-portal-css.mjs <bootstrap.min.css> <style.css>');
+  console.error(
+    'Usage: node scripts/scope-teacher-portal-css.mjs <bootstrap.min.css> <style.css> [--scope=.stu-portal] [--out=src/styles/studentPortal.css] [--label="student portal"]'
+  );
   process.exit(1);
 }
+const flag = (name, fallback) => {
+  const hit = flags.find((f) => f.startsWith(`--${name}=`));
+  return hit ? hit.slice(name.length + 3) : fallback;
+};
 
-const SCOPE = '.gb-portal';
+const SCOPE = flag('scope', '.gb-portal');
 const DARK = '[data-bs-theme="dark"]';
 const DARK_UNQUOTED = '[data-bs-theme=dark]';
 
@@ -115,8 +121,9 @@ const readCss = (file) =>
 const bootstrap = readCss(bootstrapPath);
 const template = readCss(templatePath);
 
+const label = flag('label', 'teacher portal');
 const header = `/*!
- * School-Connect teacher portal — Gradebook design layer, scoped.
+ * School-Connect ${label} — Gradebook design layer, scoped.
  *
  * Visual design: "Gradebook" by uiCookies (https://uicookies.com/),
  * free for personal and commercial use. Bootstrap 5.3.8 is bundled below.
@@ -129,7 +136,7 @@ const scopedTemplate = postcss([scopeRoot]).process(template, { from: templatePa
 
 const out = `${header}\n/* ===== 1. Bootstrap 5.3.8 (scoped) ===== */\n${scopedBootstrap}\n\n/* ===== 2. Gradebook design layer (scoped) ===== */\n${scopedTemplate}\n`;
 
-const outPath = path.resolve('src/styles/teacherPortal.css');
+const outPath = path.resolve(flag('out', 'src/styles/teacherPortal.css'));
 mkdirSync(path.dirname(outPath), { recursive: true });
 writeFileSync(outPath, out);
 console.log(`Wrote ${outPath} (${(out.length / 1024).toFixed(1)} kB)`);

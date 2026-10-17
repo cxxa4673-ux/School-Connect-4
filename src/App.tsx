@@ -544,6 +544,32 @@ const AppShell: React.FC = () => {
   // The teacher portal owns the whole window: it renders the Gradebook shell
   // (sidebar + topbar + page) itself, so the shared chrome is skipped. Role
   // access is still the same `canUserAccessView` guard the switch above uses.
+  // The student dashboard now owns the window too: it renders the student
+  // portal shell (its own sidebar + topbar + page frame), so the shared chrome
+  // must not stack a second navigation on top of it. Every other student view
+  // still uses the shared chrome — only the dashboard moved.
+  if (currentView === 'dashboard' && canUserAccessView(currentUser, currentView)) {
+    return (
+      <div className="min-h-dvh bg-[#f3ede1] text-[#1e2a23]">
+        <SyncErrorBanner />
+        <SessionNoticeBanner />
+        <BlockedViewNotice />
+        <Suspense fallback={<ViewFallback />}>
+          <StudentDashboard />
+        </Suspense>
+        <OfflineIndicator />
+        <AuthModal />
+        <ProfileModal />
+        {isAuthenticated && <PlatformNotificationListener />}
+        {showAssistant && (
+          <Suspense fallback={null}>
+            <ConnectAIAssistant />
+          </Suspense>
+        )}
+      </div>
+    );
+  }
+
   if (TEACHER_PORTAL_VIEWS.has(currentView) && canUserAccessView(currentUser, currentView)) {
     return (
       <div className="min-h-dvh bg-slate-950 text-slate-100">

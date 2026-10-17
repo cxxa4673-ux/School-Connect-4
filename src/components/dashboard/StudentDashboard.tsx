@@ -1,4 +1,7 @@
 import { RevisionSchedule } from './RevisionSchedule';
+import StudentPortalShell from '../student/StudentPortalShell';
+import '../../styles/studentPortal.css';
+import '../../styles/studentPortalExtras.css';
 import React, { useState, useEffect, useMemo } from 'react';
 import { useApp } from '../../context/AppContext';
 import { todaysGoals, currentStreakDays as computeStreak } from '../../lib/dailyGoals';
@@ -453,6 +456,7 @@ export const StudentDashboard: React.FC = () => {
   };
 
   return (
+    <StudentPortalShell>
     <PageLoadFade>
     <div className="space-y-3 sm:space-y-4 max-w-7xl mx-auto pb-8">
       {/* Aaj ka test — the student's next classroom test, top of dashboard */}
@@ -1241,5 +1245,6 @@ export const StudentDashboard: React.FC = () => {
       </div>
     </div>
     </PageLoadFade>
+    </StudentPortalShell>
   );
 };
