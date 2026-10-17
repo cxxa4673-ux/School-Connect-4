@@ -25,6 +25,7 @@ import { UserRole, ExamType, SubjectName, Institution, InstituteDesignation } fr
 import {
   DEFAULT_INSTITUTE_DESIGNATION,
   DESIGNATION_OPTIONS,
+  DESIGNATION_HINTS,
   designationTeaches,
   designationTitle,
 } from '../../lib/designations';
@@ -952,30 +953,25 @@ export const AuthCard: React.FC = () => {
                       batch must not have to lie in a designation dropdown —
                       they pick Teacher / Founder here and get BOTH portals. */}
                   <div>
-                    <span className={labelCls} id="ac-inst-role-label">
+                    <label className={labelCls} htmlFor="ac-inst-role">
                       Your role in this institute
-                    </span>
-                    <div
-                      className="grid grid-cols-1 min-[360px]:grid-cols-2 gap-2 -mt-2"
-                      role="radiogroup"
-                      aria-labelledby="ac-inst-role-label"
+                    </label>
+                    <select
+                      id="ac-inst-role"
+                      aria-label="Your role in this institute"
+                      value={instituteDesignation}
+                      onChange={(e) =>
+                        setInstituteDesignation(e.target.value as InstituteDesignation)
+                      }
+                      className={selectCls}
                     >
                       {DESIGNATION_OPTIONS.map((opt) => (
-                        <ChipChoice
-                          key={opt.value}
-                          role="radio"
-                          selected={instituteDesignation === opt.value}
-                          aria-checked={instituteDesignation === opt.value}
-                          onClick={() => setInstituteDesignation(opt.value)}
-                          className="flex-col items-start gap-1 min-h-16! w-full whitespace-normal text-left"
-                        >
-                          <span className="font-bold">{opt.label}</span>
-                          <span className="text-[12px] font-normal leading-snug text-left opacity-90">
-                            {opt.hint}
-                          </span>
-                        </ChipChoice>
+                        <option key={opt.value} value={opt.value}>
+                          {opt.label}
+                        </option>
                       ))}
-                    </div>
+                    </select>
+                    <p className={hintCls}>{DESIGNATION_HINTS[instituteDesignation]}</p>
                     {/* One question, one answer: the title on the profile
                         follows the role picked above, so the account can never
                         be "Coordinator by role, Director by title". */}
@@ -1011,25 +1007,37 @@ export const AuthCard: React.FC = () => {
                         ))}
                       </select>
                     </div>
-                    <input
-                      aria-label="City"
-                      type="text"
-                      maxLength={60}
-                      placeholder="City (optional)"
-                      value={instCity}
-                      onChange={(e) => setInstCity(e.target.value)}
-                      className={`${inputCls} pl-3`}
-                    />
-                    <input
-                      aria-label="Established year"
-                      type="text"
-                      inputMode="numeric"
-                      maxLength={4}
-                      placeholder="Est. year (optional)"
-                      value={instYear}
-                      onChange={(e) => setInstYear(e.target.value.replace(/\D/g, ''))}
-                      className={`${inputCls} pl-3`}
-                    />
+                    <div>
+                      <label className={labelCls} htmlFor="ac-inst-city">
+                        City
+                      </label>
+                      <input
+                        id="ac-inst-city"
+                        aria-label="City"
+                        type="text"
+                        maxLength={60}
+                        placeholder="City (optional)"
+                        value={instCity}
+                        onChange={(e) => setInstCity(e.target.value)}
+                        className={`${inputCls} pl-3`}
+                      />
+                    </div>
+                    <div>
+                      <label className={labelCls} htmlFor="ac-inst-year">
+                        Est. year
+                      </label>
+                      <input
+                        id="ac-inst-year"
+                        aria-label="Established year"
+                        type="text"
+                        inputMode="numeric"
+                        maxLength={4}
+                        placeholder="Est. year (optional)"
+                        value={instYear}
+                        onChange={(e) => setInstYear(e.target.value.replace(/\D/g, ''))}
+                        className={`${inputCls} pl-3`}
+                      />
+                    </div>
                   </div>
 
                   {/* A founder teaches: the same subject / qualification

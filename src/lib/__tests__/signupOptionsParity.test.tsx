@@ -88,21 +88,22 @@ describe('sign-up card offers the onboarding choices', () => {
     ).textContent;
     // The default role is a legacy principal.
     expect(title()).toBe('Principal');
-    fireEvent.click(screen.getByRole('radio', { name: /Academic Coordinator/ }));
+    fireEvent.change(screen.getByLabelText('Your role in this institute'), { target: { value: 'coordinator' } });
     expect(title()).toBe('Coordinator');
-    fireEvent.click(screen.getByRole('radio', { name: /Director/ }));
+    fireEvent.change(screen.getByLabelText('Your role in this institute'), { target: { value: 'director' } });
     expect(title()).toBe('Director');
-    fireEvent.click(screen.getByRole('radio', { name: /Teacher \/ Owner-Teacher/ }));
+    fireEvent.change(screen.getByLabelText('Your role in this institute'), { target: { value: 'teacher' } });
     expect(title()).toBe('Teacher');
   });
 
   it('institution: asks which role the account has inside the institute', () => {
     render(<AuthCard />);
     fireEvent.click(screen.getByRole('button', { name: /Institution/ }));
-    // The founder shape: a teacher who runs the place. Both options are
-    // offered as radios, and the teaching fields only appear for the founder.
-    const radios = screen.getAllByRole('radio');
-    const labels = radios.map((r) => r.textContent || '');
+    // The founder shape: a teacher who runs the place. The six designations
+    // are offered in a single dropdown, and the teaching fields only appear
+    // for the founder.
+    const roleSelect = screen.getByLabelText('Your role in this institute') as HTMLSelectElement;
+    const labels = Array.from(roleSelect.options).map((o) => o.textContent || '');
     // The six designations, each with what it opens. A NON-teaching one and a
     // TEACHING one must both be offered — that pair is the whole feature: the
     // tuition owner picks the teaching one and gets both portals.
@@ -111,7 +112,7 @@ describe('sign-up card offers the onboarding choices', () => {
     expect(labels.some((l) => l.includes('Academic Coordinator'))).toBe(true);
     // A plain admin does not teach, so no subject field leaks in.
     expect(screen.queryByLabelText('Teaching subject')).toBeNull();
-    fireEvent.click(screen.getByRole('radio', { name: /Teacher \/ Owner-Teacher/ }));
+    fireEvent.change(roleSelect, { target: { value: 'teacher' } });
     expect(optionsOf('Teaching subject')).toEqual(['Physics', 'Chemistry', 'Mathematics', 'Biology']);
     expect(screen.getByLabelText('Qualifications')).toBeTruthy();
     expect(screen.getByLabelText('Experience')).toBeTruthy();

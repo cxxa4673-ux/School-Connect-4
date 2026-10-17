@@ -11,6 +11,7 @@ import { UserRole, InstituteDesignation, SubjectName } from '../../types';
 import {
   DEFAULT_INSTITUTE_DESIGNATION,
   DESIGNATION_OPTIONS,
+  DESIGNATION_HINTS,
   designationTeaches,
   designationTitle,
 } from '../../lib/designations';
@@ -1392,24 +1393,23 @@ export const AuthForm: React.FC<{
                     tuition owner who teaches their own batch picks
                     "Teacher / Founder" and gets both portals. */}
                 <div>
-                  <label className="block text-slate-400 mb-1 text-xs">
+                  <label className="block text-slate-400 mb-1 text-xs" htmlFor="af-inst-role">
                     Your role in this institute
                   </label>
-                  <div className="grid grid-cols-2 gap-2">
+                  <select
+                    id="af-inst-role"
+                    aria-label="Your role in this institute"
+                    value={instituteDesignation}
+                    onChange={(e) => setInstituteDesignation(e.target.value as InstituteDesignation)}
+                    className={inputCls}
+                  >
                     {DESIGNATION_OPTIONS.map((opt) => (
-                      <Chip
-                        key={opt.value}
-                        selected={instituteDesignation === opt.value}
-                        className="flex-col items-start gap-1 whitespace-normal text-left"
-                        onClick={() => setInstituteDesignation(opt.value)}
-                      >
-                        <span className="font-bold">{opt.label}</span>
-                        <span className="text-[12px] font-normal leading-snug opacity-90">
-                          {opt.hint}
-                        </span>
-                      </Chip>
+                      <option key={opt.value} value={opt.value}>
+                        {opt.label}
+                      </option>
                     ))}
-                  </div>
+                  </select>
+                  <p className="text-xs text-slate-500 mt-1">{DESIGNATION_HINTS[instituteDesignation]}</p>
                 </div>
                 {designationTeaches(instituteDesignation) && (
                   <select aria-label="Teaching subject" value={teacherSubject} onChange={(e) => setTeacherSubject(e.target.value)} className={inputCls}>
