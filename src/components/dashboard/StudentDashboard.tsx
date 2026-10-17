@@ -728,17 +728,18 @@ export const StudentDashboard: React.FC = () => {
       {/* My people — the role-to-role links a student actually needs.
           Every button here resolves to a real conversation (or says exactly why
           it cannot yet); none of them is decorative. */}
-      <div className="p-4 rounded-2xl bg-slate-900/80 shadow-sm">
-        <div className="flex items-center justify-between gap-2 mb-3">
-          <div className="flex items-center gap-2 text-sm font-bold text-white">
-            <MessageCircle className="w-4 h-4 text-cyan-400" />
-            <span>My people</span>
+      <section className="card-desk" aria-labelledby="people-title">
+        <header className="card-desk-head">
+          <div>
+            <p className="card-eyebrow">Who you can reach</p>
+            <h2 id="people-title" className="card-title">
+              My people
+            </h2>
           </div>
-          <Button variant="ghost" onClick={() => setCurrentView('doubt-chat')}>
-            <span className="text-cyan-300">All chats</span>
-            <ChevronRight className="w-3 h-3" aria-hidden="true" />
-          </Button>
-        </div>
+          <button type="button" className="link-more" onClick={() => setCurrentView('doubt-chat')}>
+            All chats <ChevronRight className="ic" aria-hidden="true" />
+          </button>
+        </header>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
           <Button
             variant="secondary"
@@ -829,8 +830,8 @@ export const StudentDashboard: React.FC = () => {
             </span>
           </Button>
         </div>
-        {peopleMsg && <p className="text-xs text-slate-300 mt-2.5">{peopleMsg}</p>}
-      </div>
+        {peopleMsg && <p className="gb-note">{peopleMsg}</p>}
+      </section>
 
       {/*
         Four core metrics — the template's stat strip.
@@ -1030,20 +1031,22 @@ export const StudentDashboard: React.FC = () => {
                   <StaggerItem key={card.subj} className="h-full">
                     <AnimatedCard
                       onClick={() => openPyqSubject(card.subj, card.topChapter)}
-                      lift={-5}
-                      className="h-full min-h-28 p-3 rounded-xl bg-slate-800/80 hover:bg-slate-800 shadow-sm cursor-pointer group"
+                      lift={-3}
+                      className="h-full min-h-28 class-card cursor-pointer"
                     >
-                      <div className={`flex items-center justify-between text-xs font-semibold ${tone.text}`}>
-                        <span>{card.subj}</span>
-                        <span className={`text-xs px-1.5 py-0.5 rounded ${tone.badge}`}>{card.maxYear || '—'}</span>
+                      <div className="flex items-center justify-between">
+                        <span className="class-name">{card.subj}</span>
+                        <span className="chip chip-emerald">{card.maxYear || '—'}</span>
                       </div>
                       <p
                         title={card.topChapter || 'No questions yet'}
-                        className={`min-h-9 text-xs text-slate-300 font-bold mt-1.5 line-clamp-2 transition ${tone.hover}`}
+                        className="gb-note class-topic line-clamp-2"
                       >
                         {card.topChapter || 'No questions yet'}
                       </p>
-                      <span className="text-xs text-slate-400 mt-1 block">{card.count} Questions</span>
+                      <span className="class-meta">
+                        {card.count} question{card.count === 1 ? '' : 's'}
+                      </span>
                     </AnimatedCard>
                   </StaggerItem>
                 );
@@ -1053,18 +1056,18 @@ export const StudentDashboard: React.FC = () => {
           )}
 
           {/* Daily Goals Checklist Section */}
-          <div className="p-4 rounded-2xl bg-slate-900 shadow-sm">
-            <div className="flex items-center justify-between mb-3">
-              <div className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-                <h2 className="text-sm font-bold text-white">
-                  Today's Preparation Goals
+          <section className="card-desk" aria-labelledby="goals-title">
+            <header className="card-desk-head">
+              <div>
+                <p className="card-eyebrow">Today</p>
+                <h2 id="goals-title" className="card-title">
+                  Today&apos;s Preparation Goals
                 </h2>
               </div>
-              <Button variant="ghost" onClick={() => setCurrentView('daily-goals')}>
-                <span className="text-blue-400">Manage Goals</span>
-              </Button>
-            </div>
+              <button type="button" className="link-more" onClick={() => setCurrentView('daily-goals')}>
+                Manage goals <ChevronRight className="ic" aria-hidden="true" />
+              </button>
+            </header>
 
             <StaggerList className="space-y-2">
               {/* Sirf AAJ ke goals (Daily Goals page bhi yahi helper use karta
@@ -1111,7 +1114,7 @@ export const StudentDashboard: React.FC = () => {
                 </StaggerItem>
               ))}
             </StaggerList>
-          </div>
+          </section>
         </div>
 
         {/* Right Column: Pomodoro Timer, Daily Challenges, Syllabus & Repetition */}

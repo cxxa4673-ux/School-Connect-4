@@ -505,3 +505,18 @@
   color: var(--brand-ink);
   border: 1px solid color-mix(in srgb, var(--brand) 25%, transparent);
 }
+
+/* Class/PYQ subject cards: the template's class-card, filled by real counts. */
+.stu-portal .class-card {
+  display: flex;
+  flex-direction: column;
+  gap: .35rem;
+  padding: .85rem .95rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.stu-portal .class-card:hover { border-color: var(--line-2); background: var(--surface-2); }
+.stu-portal .class-name { font-weight: 700; color: var(--ink); }
+.stu-portal .class-topic { margin: 0; }
+.stu-portal .class-meta { font-size: .76rem; color: var(--muted); }
