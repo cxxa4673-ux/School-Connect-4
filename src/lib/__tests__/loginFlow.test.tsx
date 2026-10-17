@@ -95,9 +95,10 @@ describe('login card — design & auto-detect', () => {
     expect(screen.queryByRole('button', { name: /Apple/i })).toBeNull();
     expect(screen.queryByRole('button', { name: /Facebook/i })).toBeNull();
 
-    // Mode toggle defaults to Create Account, with entry + role controls.
+    // The branded page opens in Sign In mode; Create Account reveals role setup.
     expect(screen.getByRole('tab', { name: 'Create Account' })).toBeTruthy();
-    expect(screen.getByRole('tab', { name: 'Sign In' })).toBeTruthy();
+    expect(screen.getByRole('tab', { name: 'Sign In' }).getAttribute('aria-selected')).toBe('true');
+    fireEvent.click(screen.getByRole('tab', { name: 'Create Account' }));
     expect(screen.getByRole('button', { name: /Independent/i })).toBeTruthy();
     expect(screen.getByRole('radio', { name: 'Student' })).toBeTruthy();
 
@@ -118,6 +119,7 @@ describe('login card — design & auto-detect', () => {
   it('email signup gates on the 6-digit code before any dashboard', async () => {
     await bootApp();
     await waitFor(() => expect(document.body.textContent).toMatch(/Continue with Google/i), { timeout: 15000 });
+    fireEvent.click(screen.getByRole('tab', { name: 'Create Account' }));
 
     fireEvent.change(screen.getByLabelText('Full Name'), { target: { value: 'Isha Verma' } });
     fireEvent.change(screen.getByLabelText('Email or mobile number'), { target: { value: 'isha@example.com' } });
@@ -153,6 +155,7 @@ describe('login card — design & auto-detect', () => {
     // Create + confirm first.
     await bootApp();
     await waitFor(() => expect(document.body.textContent).toMatch(/Continue with Google/i), { timeout: 15000 });
+    fireEvent.click(screen.getByRole('tab', { name: 'Create Account' }));
     fireEvent.change(screen.getByLabelText('Full Name'), { target: { value: 'Rohan Das' } });
     fireEvent.change(screen.getByLabelText('Email or mobile number'), { target: { value: 'rohan@example.com' } });
     fireEvent.change(screen.getByLabelText('Password (min 8 chars, letter + number)'), { target: { value: 'Str0ng!passw0rd' } });
