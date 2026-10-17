@@ -7,8 +7,8 @@ import type { SubjectName } from '../types';
  *
  * One record per chapter (per subject) lives in `data/study-content/*.json`.
  * The same record is rendered four ways (guide / notes / formula sheet /
- * concept map) by `src/lib/chapterContent.ts`, seeds editable mind maps, and
- * is handed to the AI as the base it must improve on rather than replace.
+ * concept map) by `src/lib/chapterContent.ts`, and is handed to the AI as the
+ * base it must improve on rather than replace.
  *
  * The JSON is loaded lazily (dynamic import → its own chunk) because the four
  * files together are a few hundred kilobytes and only the study surfaces need
@@ -47,7 +47,13 @@ export interface ChapterKnowledge {
   exams: string[];
   weightage?: string;
   summary: string;
+  /** The mind map: theory only, written for quick revision. */
   map: KnowledgeMapNode;
+  /**
+   * Optional plain-language help (story, worked example, self-test, glossary).
+   * Kept out of `map` on purpose — a mind map is for recall, not first learning.
+   */
+  guide?: KnowledgeMapNode[];
   formulas: KnowledgeFormula[];
   notes: KnowledgeNoteSection[];
   mistakes: string[];

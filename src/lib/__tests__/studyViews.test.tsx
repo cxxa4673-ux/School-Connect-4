@@ -5,7 +5,7 @@ import { PreparationProvider } from '../../context/PreparationContext';
 import React from 'react';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen, fireEvent, cleanup } from '@testing-library/react';
-import type { Flashcard, ForumThread, MindMapNode, StudyGroup, UserProfile } from '../../types';
+import type { Flashcard, ForumThread, StudyGroup, UserProfile } from '../../types';
 
 /**
  * Mount smoke tests for the study-layer views.
@@ -117,11 +117,6 @@ const thread: ForumThread = {
   ],
 };
 
-const mindNodes: MindMapNode[] = [
-  { id: 'n1', label: 'Ray Optics', parentId: null },
-  { id: 'n2', label: 'Reflection', parentId: 'n1' },
-];
-
 const study = vi.hoisted(() => ({
   flashcards: [] as any[],
   decks: [] as { name: string; total: number; due: number; mastered: number }[],
@@ -137,16 +132,6 @@ const study = vi.hoisted(() => ({
   importQuestionAsCard: vi.fn(() => true),
   importLibraryCards: vi.fn(() => ({ added: 0, existing: 0, skipped: 0 })),
   generateCardsWithAI: vi.fn(async () => ({ ok: false, message: 'AI provider not configured.' })),
-  mindMaps: [] as any[],
-  createMindMap: vi.fn(),
-  deleteMindMap: vi.fn(),
-  renameMindMap: vi.fn(),
-  addMindMapNode: vi.fn(),
-  updateMindMapNode: vi.fn(),
-  deleteMindMapNode: vi.fn(),
-  generateMindMapWithAI: vi.fn(async () => ({ ok: false, message: 'no provider' })),
-  refetchMindMaps: vi.fn(async () => {}),
-  invalidateMindMapCache: vi.fn(),
   allSessions: [] as any[],
   focus: { status: 'idle', startedAt: null, elapsedBeforePause: 0, targetMinutes: 45, subject: 'Physics', topic: '' },
   startFocus: vi.fn(),
@@ -235,7 +220,6 @@ beforeEach(() => {
   study.dueCount = 0;
   study.studyGroups = [];
   study.forumThreads = [];
-  study.mindMaps = [];
   study.allSessions = [];
   study.friends = [];
   vi.spyOn(window, 'confirm').mockImplementation(() => true);
@@ -390,7 +374,7 @@ describe('ForumView', () => {
 describe('MindMapView (paper-format viewer)', () => {
   it('shows the empty state when no concept maps are uploaded', () => {
     render(<MindMapView />);
-    expect(screen.getByText(/Abhi koi mind map upload nahi hua/i)).toBeTruthy();
+    expect(screen.getByText(/Teacher ke uploads me abhi kuch nahi hai/i)).toBeTruthy();
     // The interactive builder is gone — there are no editable branch chips/inputs.
     expect(screen.queryByTestId('mm-branch-name')).toBeNull();
     expect(screen.queryByTestId('mm-chip-b1')).toBeNull();

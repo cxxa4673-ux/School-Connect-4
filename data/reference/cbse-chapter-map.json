@@ -120,7 +120,7 @@
       }
     },
     "12": {
-      "note": "Class 12 board year — rationalised NCERT hi base hai. PCM ke 108 chapter-level mind maps is project me pehle se padhe ja chuke hain (data/reference/esaral-jee-mindmap-catalog.json).",
+      "note": "Class 12 board year — rationalised NCERT hi base hai.",
       "subjects": {
         "Physics": { "track": "board", "book": "Physics Part I + II", "chapters": ["Electric Charges and Fields", "Electrostatic Potential and Capacitance", "Current Electricity", "Moving Charges and Magnetism", "Magnetism and Matter", "Electromagnetic Induction", "Alternating Current", "Electromagnetic Waves", "Ray Optics and Optical Instruments", "Wave Optics", "Dual Nature of Radiation and Matter", "Atoms", "Nuclei", "Semiconductor Electronics: Materials, Devices and Simple Circuits"] },
         "Chemistry": { "track": "board", "book": "Chemistry Part I + II (rationalised)", "chapters": ["Solutions", "Electrochemistry", "Chemical Kinetics", "The d- and f-Block Elements", "Coordination Compounds", "Haloalkanes and Haloarenes", "Alcohols, Phenols and Ethers", "Aldehydes, Ketones and Carboxylic Acids", "Amines", "Biomolecules"], "removedButStillTaught": ["The Solid State", "Surface Chemistry", "General Principles and Processes of Isolation of Elements", "The p-Block Elements", "Polymers", "Chemistry in Everyday Life"] },

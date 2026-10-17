@@ -118,7 +118,9 @@ describe('mind-map outline for the AI', () => {
     expect(outline.nodes[0].children!.length).toBeGreaterThan(0);
     const text = knowledgeOutlineText(k);
     expect(text.startsWith(k.map.label)).toBe(true);
-    expect(text).toContain('- Crystal field theory');
+    // Any first-level branch must survive into the outline (labels are content,
+    // so pin one that exists rather than one that used to).
+    expect(text).toContain(`- ${k.map.children![0].label}`);
     expect(text.length).toBeLessThanOrEqual(3500);
   });
 });
