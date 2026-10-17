@@ -532,3 +532,24 @@
 .stu-portal .stat-fill.is-done { background: var(--brand); }
 .stu-portal .stat-fill.is-late { background: var(--accent); }
 .stu-portal .text-brand { color: var(--brand-ink); }
+
+/* A notice card for the proactive weakness alert — paper, with an accent
+   hairline, instead of the old amber-on-dark panel. */
+.stu-portal .gb-alert-card {
+  padding: 1rem 1.15rem;
+  background: var(--surface);
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--line));
+  border-left: 3px solid var(--accent);
+  border-radius: 14px;
+}
+.stu-portal .gb-alert-ic {
+  width: 2.25rem;
+  height: 2.25rem;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  color: var(--accent-ink, #7c3a17);
+  flex-shrink: 0;
+}
+.stu-portal .gb-alert-title { font-size: .82rem; font-weight: 700; color: var(--accent-ink, #7c3a17); }

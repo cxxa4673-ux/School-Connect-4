@@ -634,20 +634,20 @@ export const StudentDashboard: React.FC = () => {
           a phone user should not have to scan every panel to discover the next
           useful action. This summary stays deliberately compact and hands off
           to the complete goals screen when more detail is needed. */}
-      <section className="rounded-2xl bg-slate-900 p-4 shadow-sm sm:hidden" aria-labelledby="mobile-next-step-heading">
+      <section className="card-desk sm:hidden" aria-labelledby="mobile-next-step-heading">
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
-            <p className="text-sm font-semibold text-cyan-300">Your next step</p>
-            <h2 id="mobile-next-step-heading" className="mt-1 text-base font-black text-white">
+            <p className="card-eyebrow">Your next step</p>
+            <h2 id="mobile-next-step-heading" className="card-title">
               {nextOpenGoal?.title || (goalsToday.length ? 'Today’s goals are complete' : 'Start a focused practice session')}
             </h2>
-            <p className="mt-1 text-sm text-slate-400">
+            <p className="gb-note">
               {goalsToday.length
                 ? `${activeGoalsToday} of ${goalsToday.length} goals completed today`
                 : 'Choose one short task now; detailed analytics can wait.'}
             </p>
           </div>
-          <span className="shrink-0 rounded-full bg-emerald-500/15 px-2.5 py-1 text-sm font-bold text-emerald-300">
+          <span className="chip chip-emerald shrink-0">
             {goalsToday.length ? `${Math.round((activeGoalsToday / goalsToday.length) * 100)}%` : 'Ready'}
           </span>
         </div>
@@ -669,23 +669,23 @@ export const StudentDashboard: React.FC = () => {
 
       {/* Proactive Connect AI Weakness Diagnostic Card — only with real attempts */}
       {showWeaknessCard && (
-      <div className="p-4 rounded-xl bg-gradient-to-r from-amber-950/40 via-slate-900 to-slate-900 border border-amber-500/30 shadow-md">
+      <div className="gb-alert-card">
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
           <div className="flex items-start gap-3">
-            <div className="w-9 h-9 rounded-lg bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-400 shrink-0 mt-0.5">
-              <Sparkles className="w-5 h-5 animate-pulse" />
+            <div className="gb-alert-ic" aria-hidden="true">
+              <Sparkles className="w-4 h-4" />
             </div>
             <div>
-              <div className="flex items-center gap-2">
-                <span className="text-xs font-bold text-amber-400">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="gb-alert-title">
                   Pro-Active AI Weakness Alert
                 </span>
-                <span className="text-xs px-1.5 py-0.2 rounded bg-amber-500/10 text-amber-300 font-medium">
+                <span className="chip chip-marking">
                   Spaced Repetition Due
                 </span>
               </div>
-              <p className="text-xs text-slate-300 mt-1">
-                You missed questions in <strong className="text-amber-200">{weakSubject || 'a few topics'}</strong> on your latest {latestAttemptLabel}.{' '}
+              <p className="gb-note mt-1">
+                You missed questions in <strong>{weakSubject || 'a few topics'}</strong> on your latest {latestAttemptLabel}.{' '}
                 {aiBoosterTest
                   ? 'A 10-minute targeted booster test is ready.'
                   : `No booster test is published yet — ask the tutor below or ${browseTestsCtaLabel.toLowerCase()}.`}
