@@ -1126,18 +1126,18 @@ export const StudentDashboard: React.FC = () => {
           <DailyChallenges />
 
           {/* Syllabus Progress Snapshot */}
-          <div className="p-4 rounded-2xl bg-slate-900 shadow-sm">
-            <div className="flex items-center justify-between mb-3">
-              <div className="flex items-center gap-2">
-                <BarChart3 className="w-4 h-4 text-indigo-400" />
-                <h2 className="text-sm font-bold text-white">
+          <section className="card-desk" aria-labelledby="syllabus-snapshot-title">
+            <header className="card-desk-head">
+              <div>
+                <p className="card-eyebrow">Where you are</p>
+                <h2 id="syllabus-snapshot-title" className="card-title">
                   Syllabus Tracker
                 </h2>
               </div>
-              <Button variant="ghost" onClick={() => setCurrentView('syllabus')}>
-                <span className="text-blue-400">Full Tracker</span>
-              </Button>
-            </div>
+              <button type="button" className="link-more" onClick={() => setCurrentView('syllabus')}>
+                Full tracker <ChevronRight className="ic" aria-hidden="true" />
+              </button>
+            </header>
 
             <div className="space-y-3">
               {displayedSyllabus.slice(0, 4).map((ch) => {
@@ -1156,22 +1156,20 @@ export const StudentDashboard: React.FC = () => {
                     <div className="flex items-start justify-between gap-2 text-xs">
                       <div className="min-w-0 flex items-center gap-1.5 flex-wrap">
                         {ch.standardClass && (
-                          <span className="text-xs font-bold px-1.5 py-0.2 rounded bg-indigo-500/10 text-indigo-300 border border-indigo-500/30 font-mono">
-                            {ch.standardClass}
-                          </span>
+                          <span className="chip chip-emerald font-mono">{ch.standardClass}</span>
                         )}
-                        <span className="font-semibold text-slate-200">{ch.name}</span>
+                        <span className="font-semibold">{ch.name}</span>
                       </div>
-                      <span className="shrink-0 font-mono text-xs font-semibold text-blue-400">{pct}%</span>
+                      <span className="shrink-0 font-mono text-xs font-semibold text-brand">{pct}%</span>
                     </div>
-                    <div className="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden">
+                    <div className="stat-track">
                       <div
-                        className={`h-full rounded-full ${
+                        className={`stat-fill ${
                           ch.status === 'Completed'
-                            ? 'bg-emerald-500'
+                            ? 'is-done'
                             : ch.status === 'Needs Revision'
-                            ? 'bg-amber-500'
-                            : 'bg-blue-500'
+                            ? 'is-late'
+                            : ''
                         }`}
                         style={{ width: `${pct}%` }}
                       />
@@ -1180,25 +1178,30 @@ export const StudentDashboard: React.FC = () => {
                 );
               })}
               {displayedSyllabus.length === 0 && (
-                <p className="rounded-lg border border-slate-800 bg-slate-950/40 px-3 py-2 text-xs text-slate-400">
+                <p className="empty-note">
                   {activeSubjectTab === 'All'
                     ? 'No syllabus chapters added yet.'
                     : `No ${activeSubjectTab} syllabus chapters added yet.`}
                 </p>
               )}
             </div>
-          </div>
+          </section>
 
           {/* 7-Day Spaced Repetition Card */}
-          <div className="p-4 rounded-2xl bg-slate-900 shadow-sm">
-            <div className="flex items-center gap-2 mb-3">
-              <Calendar className="w-4 h-4 text-purple-400" />
-              <h2 className="text-sm font-bold text-white">
-                Smart Spaced Repetition
-              </h2>
-            </div>
+          <section className="card-desk" aria-labelledby="repetition-title">
+            <header className="card-desk-head">
+              <div>
+                <p className="card-eyebrow">Next 7 days</p>
+                <h2 id="repetition-title" className="card-title">
+                  Smart Spaced Repetition
+                </h2>
+              </div>
+              <button type="button" className="link-more" onClick={() => setCurrentView('revise')}>
+                Revise <ChevronRight className="ic" aria-hidden="true" />
+              </button>
+            </header>
             <RevisionSchedule />
-          </div>
+          </section>
 
           {/* Notification preferences (reminders, quiet hours, test alert) */}
           <NotificationSettings />

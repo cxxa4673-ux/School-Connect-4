@@ -520,3 +520,15 @@
 .stu-portal .class-name { font-weight: 700; color: var(--ink); }
 .stu-portal .class-topic { margin: 0; }
 .stu-portal .class-meta { font-size: .76rem; color: var(--muted); }
+
+/* Template progress fills inside the dashboard's own tracks. */
+.stu-portal .stat-track { background: var(--surface-3); }
+.stu-portal .stat-fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--brand);
+}
+.stu-portal .stat-fill.is-done { background: var(--brand); }
+.stu-portal .stat-fill.is-late { background: var(--accent); }
+.stu-portal .text-brand { color: var(--brand-ink); }
