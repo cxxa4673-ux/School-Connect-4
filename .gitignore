@@ -61,3 +61,11 @@ __pycache__/
 # Schema/audit artifacts written by the on-demand audit suites
 # (vitest.audit.config.ts writes to $TEACHER_AUDIT_FILE).
 /audit-*.json
+
+# JEE images export kit — generated artifacts (manifest.csv is committed on purpose:
+# the browser downloader's /worklist and the CI downloader both read it)
+exports/jee-images/manifest.json
+exports/jee-images/manifest-sample.csv
+exports/jee-images/*.zip
+exports/jee-images/worklist_v2.json
+exports/jee-images/jee-images-downloader.html
