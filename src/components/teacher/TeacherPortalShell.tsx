@@ -1,0 +1,1123 @@
+import React from 'react';
+import {
+  BookOpen,
+  Building2,
+  CalendarDays,
+  GraduationCap,
+  HelpCircle,
+  Library,
+  LogOut,
+  MessageCircle,
+  Moon,
+  Pencil,
+  Search,
+  Sun,
+  Timer,
+  UserRound,
+} from 'lucide-react';
+import { useApp } from '../../context/AppContext';
+import type { AppView } from '../../context/AppContext';
+import { useOptionalTheme, type Theme } from '../../context/ThemeContext';
+import type { Batch, EnrolledStudent, Question, ResourceItem, Test } from '../../types';
+
+export type TeacherTab =
+  | 'overview'
+  | 'batches'
+  | 'my-questions'
+  | 'create-question'
+  | 'create-test'
+  | 'gradebook'
+  | 'attendance'
+  | 'assignments'
+  | 'doubts'
+  | 'marketplace';
+
+export interface TeacherDoubt {
+  id: string;
+  title?: string;
+  studentName?: string;
+  subject?: string;
+  lastMessage?: string;
+  lastMessageTime?: string;
+}
+
+const TAB_LABELS: Record<TeacherTab, string> = {
+  overview: 'Dashboard',
+  batches: 'My Batches',
+  'my-questions': 'Question Bank',
+  'create-question': 'Add Question',
+  'create-test': 'Create Test',
+  gradebook: 'Gradebook',
+  attendance: 'Attendance',
+  assignments: 'Assignments',
+  doubts: 'Doubts',
+  marketplace: 'Marketplace',
+};
+
+interface TeacherPortalShellProps {
+  activeTab: TeacherTab;
+  onTabChange: (tab: TeacherTab) => void;
+  onOpenChat: (channelId?: string) => void;
+  onOpenView: (view: AppView) => void;
+  batches: Batch[];
+  students: EnrolledStudent[];
+  questions: Question[];
+  tests: Test[];
+  doubts: TeacherDoubt[];
+  listings: ResourceItem[];
+  isFounder: boolean;
+  institutionName: string;
+  isLinkedToInstitution: boolean;
+  batchFilter: string;
+  onBatchFilterChange: (batchId: string) => void;
+  children: React.ReactNode;
+}
+
+const initials = (name?: string) =>
+  (name || 'Faculty')
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0])
+    .join('')
+    .toUpperCase();
+
+const subjectTone = (subject?: string) => {
+  const value = (subject || '').toLowerCase();
+  if (value.startsWith('chem')) return 'chem';
+  if (value.startsWith('phys')) return 'phys';
+  return 'sci';
+};
+
+const Icon: React.FC<{ children: React.ReactNode }> = ({ children }) => (
+  <svg
+    className="ic"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.75"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+    focusable="false"
+  >
+    {children}
+  </svg>
+);
+
+const icons: Record<string, React.ReactNode> = {
+  dashboard: (
+    <>
+      <rect x="3" y="3" width="7" height="9" rx="1.5" />
+      <rect x="14" y="3" width="7" height="5" rx="1.5" />
+      <rect x="14" y="12" width="7" height="9" rx="1.5" />
+      <rect x="3" y="16" width="7" height="5" rx="1.5" />
+    </>
+  ),
+  classes: (
+    <>
+      <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+      <circle cx="9" cy="7" r="4" />
+      <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+      <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+    </>
+  ),
+  bank: (
+    <>
+      <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+      <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z" />
+    </>
+  ),
+  addQuestion: (
+    <>
+      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" />
+      <path d="M14 2v6h6" />
+      <path d="M12 12v6M9 15h6" />
+    </>
+  ),
+  createTest: (
+    <>
+      <rect x="8" y="2" width="8" height="4" rx="1" />
+      <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+      <path d="m9 14 2 2 4-4" />
+    </>
+  ),
+  gradebook: (
+    <>
+      <path d="M3 3v18h18" />
+      <path d="M7 8h10M7 12h10M7 16h6" />
+    </>
+  ),
+  attendance: (
+    <>
+      <rect x="3" y="4" width="18" height="18" rx="2" />
+      <path d="M16 2v4M8 2v4M3 10h18" />
+      <path d="m9 15 2 2 4-4" />
+    </>
+  ),
+  assignments: (
+    <>
+      <rect x="8" y="2" width="8" height="4" rx="1" />
+      <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+      <path d="M8 11h8M8 15h5" />
+    </>
+  ),
+  doubts: (
+    <>
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z" />
+      <path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2-3 4" />
+      <path d="M12 17h.01" />
+    </>
+  ),
+  tests: (
+    <>
+      <path d="M9 11h6M9 15h6" />
+      <rect x="4" y="3" width="16" height="18" rx="2" />
+      <path d="M8 3v2M16 3v2" />
+    </>
+  ),
+  syllabus: (
+    <>
+      <path d="M9 4 3 6v15l6-2 6 2 6-2V4l-6 2-6-2Z" />
+      <path d="M9 4v15M15 6v15" />
+    </>
+  ),
+  seller: (
+    <>
+      <path d="M6 3h12l2 6H4l2-6Z" />
+      <path d="M6 9v11a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V9" />
+      <path d="M9 13h6" />
+    </>
+  ),
+  store: (
+    <>
+      <path d="M3 9h18l-1.5-5H4.5L3 9Z" />
+      <path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9" />
+      <path d="M9 20v-6h6v6" />
+    </>
+  ),
+  groups: (
+    <>
+      <circle cx="9" cy="8" r="3" />
+      <path d="M3 20a6 6 0 0 1 12 0" />
+      <path d="M16 5a3 3 0 0 1 0 6M18 20a6 6 0 0 0-3-5.2" />
+    </>
+  ),
+  forum: (
+    <>
+      <path d="M21 12a8 8 0 0 1-8 8H8l-5 2 1.6-4.6A8 8 0 1 1 21 12Z" />
+      <path d="M8 11h8M8 15h5" />
+    </>
+  ),
+  ai: (
+    <>
+      <path d="M12 3v4M12 17v4M3 12h4M17 12h4" />
+      <path d="m5.6 5.6 2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8" />
+      <circle cx="12" cy="12" r="2.5" />
+    </>
+  ),
+  institutes: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="m15.5 8.5-2 5-5 2 2-5 5-2Z" />
+    </>
+  ),
+  marketplace: (
+    <>
+      <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+      <path d="M3 6h18" />
+      <path d="M16 10a4 4 0 0 1-8 0" />
+    </>
+  ),
+  pyq: (
+    <>
+      <path d="M3 3v18h18" />
+      <path d="M7 15V9M12 17V5M17 14v-3" />
+    </>
+  ),
+  library: (
+    <>
+      <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+      <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z" />
+    </>
+  ),
+  messages: (
+    <>
+      <path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.5 8.6 8.6 0 0 1-3.8-.9L3 21l1.9-5.7a8.5 8.5 0 1 1 16.1-3.8Z" />
+    </>
+  ),
+  campus: (
+    <>
+      <path d="M3 21h18" />
+      <path d="M5 21V7l7-4 7 4v14" />
+      <path d="M9 21v-6h6v6" />
+    </>
+  ),
+};
+
+const SideLink: React.FC<{
+  active?: boolean;
+  label: string;
+  icon: keyof typeof icons;
+  count?: number | null;
+  onClick: () => void;
+  tip: string;
+}> = ({ active, label, icon, count, onClick, tip }) => (
+  <li>
+    <button
+      type="button"
+      className="side-link"
+      aria-current={active ? 'page' : undefined}
+      data-tip={tip}
+      onClick={onClick}
+    >
+      <Icon>{icons[icon]}</Icon>
+      <span className="side-label">{label}</span>
+      {count != null && <span className="side-count">{count}</span>}
+    </button>
+  </li>
+);
+
+const TeacherPortalShell: React.FC<TeacherPortalShellProps> = ({
+  activeTab,
+  onTabChange,
+  onOpenChat,
+  onOpenView,
+  batches,
+  students,
+  questions,
+  tests,
+  doubts,
+  listings,
+  isFounder,
+  institutionName,
+  isLinkedToInstitution,
+  batchFilter,
+  onBatchFilterChange,
+  children,
+}) => {
+  const { currentUser, logoutAccount, setIsProfileModalOpen } = useApp();
+  /*
+    The shell is rendered on its own in a few places (and in every isolated
+    test), so it must not require the app's ThemeProvider just to draw. When a
+    provider is present the real theme is used; otherwise the toggle still
+    flips the portal for this mount instead of throwing.
+  */
+  const themeCtx = useOptionalTheme();
+  const [localTheme, setLocalTheme] = React.useState<Theme>('light');
+  const theme = themeCtx?.theme ?? localTheme;
+  const toggleTheme =
+    themeCtx?.toggleTheme ??
+    (() => setLocalTheme((current) => (current === 'dark' ? 'light' : 'dark')));
+
+  const [collapsed, setCollapsed] = React.useState(() => {
+    try {
+      return localStorage.getItem('sc_teacher_sidebar_collapsed') === '1';
+    } catch {
+      return false;
+    }
+  });
+  const [drawerOpen, setDrawerOpen] = React.useState(false);
+  const [menu, setMenu] = React.useState<'notifications' | 'account' | null>(null);
+  const [query, setQuery] = React.useState('');
+  const [selectedResult, setSelectedResult] = React.useState(0);
+  const [seenKey, setSeenKey] = React.useState<string>(() => {
+    try {
+      return localStorage.getItem(`sc_teacher_notif_seen_${currentUser.id}`) || '';
+    } catch {
+      return '';
+    }
+  });
+
+  const searchRef = React.useRef<HTMLInputElement | null>(null);
+  const topbarRef = React.useRef<HTMLDivElement | null>(null);
+
+  React.useEffect(() => {
+    try {
+      localStorage.setItem('sc_teacher_sidebar_collapsed', collapsed ? '1' : '0');
+    } catch {
+      /* storage blocked — the rail still collapses for this session */
+    }
+  }, [collapsed]);
+
+  React.useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      const target = event.target as HTMLElement | null;
+      const typing =
+        target &&
+        (target.tagName === 'INPUT' ||
+          target.tagName === 'TEXTAREA' ||
+          target.tagName === 'SELECT' ||
+          target.isContentEditable);
+      if (event.key === '/' && !typing) {
+        event.preventDefault();
+        searchRef.current?.focus();
+      }
+      if (event.key === 'Escape') {
+        setMenu(null);
+        setDrawerOpen(false);
+      }
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, []);
+
+  React.useEffect(() => {
+    const onPointer = (event: MouseEvent) => {
+      if (!topbarRef.current) return;
+      if (!topbarRef.current.contains(event.target as Node)) setMenu(null);
+    };
+    document.addEventListener('mousedown', onPointer);
+    return () => document.removeEventListener('mousedown', onPointer);
+  }, []);
+
+  const go = (tab: TeacherTab) => {
+    onTabChange(tab);
+    setDrawerOpen(false);
+    setMenu(null);
+  };
+
+  const firstName = (currentUser.name || 'Teacher').split(' ')[0];
+  const roleLine =
+    currentUser.designation ||
+    (currentUser.role === 'teacher' ? 'Faculty' : 'Teaching desk');
+
+  /** Real notifications: open doubts and tests scheduled for the next 7 days. */
+  const upcoming = tests
+    .filter((t) => {
+      if (!t.scheduledAt) return false;
+      const when = Date.parse(t.scheduledAt);
+      return Number.isFinite(when) && when >= Date.now() && when <= Date.now() + 7 * 86400000;
+    })
+    .sort((a, b) => String(a.scheduledAt).localeCompare(String(b.scheduledAt)))
+    .slice(0, 2);
+  const notifications = [
+    ...doubts.slice(0, 2).map((doubt) => ({
+      id: `doubt-${doubt.id}`,
+      kind: 'doubt' as const,
+      title: `${doubt.studentName || 'A student'} is waiting on a doubt`,
+      body: doubt.lastMessage || doubt.title || 'Open the thread to read the question.',
+      when: doubt.lastMessageTime || 'Open doubt',
+      onClick: () => {
+        go('doubts');
+        onOpenChat(doubt.id);
+      },
+    })),
+    ...upcoming.map((test) => ({
+      id: `test-${test.id}`,
+      kind: 'test' as const,
+      title: test.title,
+      body: `Scheduled ${new Date(test.scheduledAt as string).toLocaleString([], {
+        day: 'numeric',
+        month: 'short',
+        hour: '2-digit',
+        minute: '2-digit',
+      })}`,
+      when: `${test.questionCount || test.questions?.length || 0} questions`,
+      onClick: () => go('create-test'),
+    })),
+  ];
+  /* "Read" is the set of notification ids the teacher has seen. A new doubt or
+     a newly scheduled test changes the key and the dot comes back — no fake
+     timestamps, no permanently-dismissed queue. */
+  const notificationKey = notifications.map((note) => note.id).join('|');
+  const hasUnread = notifications.length > 0 && seenKey !== notificationKey;
+
+  const markNotificationsRead = () => {
+    setSeenKey(notificationKey);
+    try {
+      localStorage.setItem(`sc_teacher_notif_seen_${currentUser.id}`, notificationKey);
+    } catch {
+      /* session-only read state */
+    }
+  };
+
+  /* Search across the teacher's own data only. */
+  type Result = {
+    id: string;
+    label: string;
+    kind: string;
+    tab: TeacherTab;
+    onPick?: () => void;
+  };
+  const q = query.trim().toLowerCase();
+  const results: Result[] = q
+    ? [
+        ...students
+          .filter(
+            (s) =>
+              (s.studentName || '').toLowerCase().includes(q) ||
+              (s.studentId || '').toLowerCase().includes(q),
+          )
+          .slice(0, 4)
+          .map((s) => ({
+            id: `student-${s.studentId}-${s.batchId}`,
+            label: s.studentName,
+            kind: s.batchName || 'Student',
+            tab: 'batches' as const,
+          })),
+        ...batches
+          .filter((b) => (b.name || '').toLowerCase().includes(q))
+          .slice(0, 3)
+          .map((b) => ({
+            id: `batch-${b.id}`,
+            label: b.name,
+            kind: 'Batch',
+            tab: 'batches' as const,
+          })),
+        ...questions
+          .filter(
+            (item) =>
+              (item.questionText || '').toLowerCase().includes(q) ||
+              (item.chapter || '').toLowerCase().includes(q),
+          )
+          .slice(0, 3)
+          .map((item) => ({
+            id: `question-${item.id}`,
+            label: (item.questionText || 'Question').replace(/<[^>]*>/g, ' ').slice(0, 70),
+            kind: 'Question',
+            tab: 'my-questions' as const,
+          })),
+        ...tests
+          .filter((t) => (t.title || '').toLowerCase().includes(q))
+          .slice(0, 3)
+          .map((t) => ({
+            id: `test-${t.id}`,
+            label: t.title,
+            kind: 'Test',
+            tab: 'create-test' as const,
+          })),
+        ...listings
+          .filter((l) => (l.title || '').toLowerCase().includes(q))
+          .slice(0, 2)
+          .map((l) => ({
+            id: `listing-${l.id}`,
+            label: l.title,
+            kind: 'Listing',
+            tab: 'marketplace' as const,
+          })),
+      ].slice(0, 9)
+    : [];
+
+  const pickResult = (result: Result) => {
+    setQuery('');
+    setMenu(null);
+    go(result.tab);
+  };
+
+  const onSearchKey = (event: React.KeyboardEvent<HTMLInputElement>) => {
+    if (!results.length) return;
+    if (event.key === 'ArrowDown') {
+      event.preventDefault();
+      setSelectedResult((i) => Math.min(i + 1, results.length - 1));
+    } else if (event.key === 'ArrowUp') {
+      event.preventDefault();
+      setSelectedResult((i) => Math.max(i - 1, 0));
+    } else if (event.key === 'Enter') {
+      event.preventDefault();
+      pickResult(results[Math.min(selectedResult, results.length - 1)]);
+    }
+  };
+
+  return (
+    <div
+      className={`gb-portal${collapsed ? ' sidebar-collapsed' : ''}`}
+      data-bs-theme={theme === 'dark' ? 'dark' : 'light'}
+    >
+      <a className="skip-link" href="#main">
+        Skip to main content
+      </a>
+
+      {drawerOpen && (
+        <button
+          type="button"
+          className="gb-scrim"
+          aria-label="Close menu"
+          onClick={() => setDrawerOpen(false)}
+        />
+      )}
+
+      <div className="app">
+        <aside
+          className={`sidebar${drawerOpen ? ' is-open' : ''}`}
+          id="sidebar"
+          aria-label="Faculty portal sidebar"
+        >
+          <div className="sidebar-head">
+            <button
+              type="button"
+              className="brand"
+              aria-label={`School-Connect, ${institutionName || 'Faculty desk'} — dashboard`}
+              onClick={() => go('overview')}
+            >
+              <span className="brand-mark" aria-hidden="true">
+                <Icon>
+                  <path d="M2 5.5C4.8 4.3 8.6 4.4 12 6.3c3.4-1.9 7.2-2 10-.8V19c-2.8-1.2-6.6-1.1-10 .8-3.4-1.9-7.2-2-10-.8Z" />
+                  <path d="M12 6.3v13.5" />
+                </Icon>
+              </span>
+              <span className="brand-text">
+                <span className="brand-name">School-Connect</span>
+                <span className="brand-sub">
+                  {isLinkedToInstitution && institutionName ? institutionName : 'Faculty Desk'}
+                </span>
+              </span>
+            </button>
+            <button
+              type="button"
+              className="icon-btn sidebar-close d-lg-none"
+              aria-label="Close menu"
+              onClick={() => setDrawerOpen(false)}
+            >
+              <Icon>
+                <path d="M18 6 6 18M6 6l12 12" />
+              </Icon>
+            </button>
+          </div>
+
+          <nav className="sidebar-nav" aria-label="Teaching">
+            <p className="side-heading">Teaching</p>
+            <ul className="side-list">
+              <SideLink
+                active={activeTab === 'overview'}
+                label="Dashboard"
+                icon="dashboard"
+                onClick={() => go('overview')}
+                tip="Dashboard"
+              />
+              <SideLink
+                active={activeTab === 'batches'}
+                label="My Batches"
+                icon="classes"
+                count={batches.length || null}
+                onClick={() => go('batches')}
+                tip="My batches"
+              />
+              <SideLink
+                active={activeTab === 'my-questions'}
+                label="Question Bank"
+                icon="bank"
+                count={questions.length || null}
+                onClick={() => go('my-questions')}
+                tip="Question bank"
+              />
+              <SideLink
+                active={activeTab === 'create-question'}
+                label="Add Question"
+                icon="addQuestion"
+                onClick={() => go('create-question')}
+                tip="Add question"
+              />
+              <SideLink
+                active={activeTab === 'create-test'}
+                label="Create Test"
+                icon="createTest"
+                onClick={() => go('create-test')}
+                tip="Create test"
+              />
+              <SideLink
+                active={activeTab === 'gradebook'}
+                label="Gradebook"
+                icon="gradebook"
+                onClick={() => go('gradebook')}
+                tip="Marks grid"
+              />
+              <SideLink
+                active={activeTab === 'attendance'}
+                label="Attendance"
+                icon="attendance"
+                onClick={() => go('attendance')}
+                tip="Attendance register"
+              />
+              <SideLink
+                active={activeTab === 'assignments'}
+                label="Assignments"
+                icon="assignments"
+                onClick={() => go('assignments')}
+                tip="Coursework and rubric"
+              />
+              <SideLink
+                active={activeTab === 'doubts'}
+                label="Doubts"
+                icon="doubts"
+                count={doubts.length || null}
+                onClick={() => go('doubts')}
+                tip="Student doubts"
+              />
+              <SideLink
+                active={activeTab === 'marketplace'}
+                label="Marketplace"
+                icon="marketplace"
+                count={listings.length || null}
+                onClick={() => go('marketplace')}
+                tip="Content marketplace"
+              />
+            </ul>
+
+            {/* Every destination a teacher account already carried lives in
+                these three groups. The redesign replaced the shared sidebar, so
+                these entries are the way back to the real screens — each opens
+                the actual view unchanged, with its own logic and data. */}
+            <p className="side-heading">Classroom</p>
+            <ul className="side-list">
+              <SideLink
+                label="Chat"
+                icon="messages"
+                count={doubts.length || null}
+                onClick={() => onOpenChat()}
+                tip="Chat with students and parents"
+              />
+              <SideLink
+                label="PYQ Bank"
+                icon="pyq"
+                onClick={() => onOpenView('pyq')}
+                tip="Previous-year questions"
+              />
+              <SideLink
+                label="Classroom Tests"
+                icon="tests"
+                count={tests.length || null}
+                onClick={() => onOpenView('test-series')}
+                tip="Scheduled Test Series"
+              />
+              <SideLink
+                label="Syllabus mastery"
+                icon="syllabus"
+                onClick={() => onOpenView('syllabus')}
+                tip="Student syllabus mastery matrix"
+              />
+            </ul>
+
+            <p className="side-heading">Publishing</p>
+            <ul className="side-list">
+              <SideLink
+                label="Library"
+                icon="library"
+                onClick={() => onOpenView('ncert')}
+                tip="Library and study material"
+              />
+              <SideLink
+                label="Meri Books / Bikri"
+                icon="seller"
+                count={listings.length || null}
+                onClick={() => onOpenView('seller-panel')}
+                tip="Your books and sales"
+              />
+              <SideLink
+                label="Book Store"
+                icon="store"
+                onClick={() => onOpenView('book-store')}
+                tip="Book Store"
+              />
+            </ul>
+
+            <p className="side-heading">Community</p>
+            <ul className="side-list">
+              <SideLink
+                label="Study Groups"
+                icon="groups"
+                onClick={() => onOpenView('study-groups')}
+                tip="Study groups"
+              />
+              <SideLink
+                label="Discussion Forum"
+                icon="forum"
+                onClick={() => onOpenView('forum')}
+                tip="Discussion forum"
+              />
+              <SideLink
+                label="AI Tools"
+                icon="ai"
+                onClick={() => onOpenView('ai-tools')}
+                tip="AI tools"
+              />
+              <SideLink
+                label="Explore Institutes"
+                icon="institutes"
+                onClick={() => onOpenView('institutes')}
+                tip="Institute directory"
+              />
+              {isFounder && (
+                <SideLink
+                  label="Campus console"
+                  icon="campus"
+                  onClick={() => onOpenView('institution-portal')}
+                  tip="Campus console"
+                />
+              )}
+            </ul>
+          </nav>
+
+          <div className="sidebar-foot">
+            <div className="term-card">
+              <p className="term-card-label">
+                <span>Teaching desk</span>
+                <span className="term-card-week">
+                  {tests.length === 0
+                    ? 'No tests yet'
+                    : `${tests.filter((t) => (t.questions?.length || t.questionCount || 0) > 0).length}/${tests.length} ready`}
+                </span>
+              </p>
+              <div
+                className="term-track"
+                role="img"
+                aria-label={`${tests.length} tests published, ${tests.filter((t) => (t.questions?.length || t.questionCount || 0) > 0).length} with questions`}
+              >
+                <span
+                  style={{
+                    width: `${tests.length ? (tests.filter((t) => (t.questions?.length || t.questionCount || 0) > 0).length / tests.length) * 100 : 0}%`,
+                  }}
+                />
+              </div>
+              <p className="term-card-note">
+                {questions.length} question{questions.length === 1 ? '' : 's'} ·{' '}
+                {tests.length} test{tests.length === 1 ? '' : 's'} · {listings.length} listing
+                {listings.length === 1 ? '' : 's'}
+              </p>
+            </div>
+            <div className="side-profile">
+              <span className="avatar avatar-me" aria-hidden="true">
+                {initials(currentUser.name)}
+              </span>
+              <span className="side-profile-text">
+                <span className="side-profile-name">{currentUser.name}</span>
+                <span className="side-profile-role">
+                  {currentUser.subject ? `${currentUser.subject} · ` : ''}
+                  {roleLine}
+                </span>
+              </span>
+              {/* The desk's Edit Profile control: opens the real ProfileModal,
+                  the same one the account menu and the shared navbar open. */}
+              <button
+                type="button"
+                className="side-profile-edit"
+                title="Edit profile"
+                aria-label="Edit profile"
+                onClick={() => setIsProfileModalOpen(true)}
+              >
+                <Pencil className="ic" aria-hidden="true" />
+              </button>
+            </div>
+          </div>
+        </aside>
+
+        <div className="app-main">
+          <header className="topbar" ref={topbarRef}>
+            <button
+              type="button"
+              className="icon-btn d-lg-none"
+              aria-label="Open menu"
+              aria-controls="sidebar"
+              onClick={() => setDrawerOpen(true)}
+            >
+              <Icon>
+                <path d="M4 6h16M4 12h16M4 18h16" />
+              </Icon>
+            </button>
+            <button
+              type="button"
+              className="icon-btn d-none d-lg-inline-flex"
+              aria-controls="sidebar"
+              aria-expanded={!collapsed}
+              aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+              onClick={() => setCollapsed((value) => !value)}
+            >
+              <Icon>
+                <rect x="3" y="3" width="18" height="18" rx="2" />
+                <path d="M9 3v18" />
+                <path d={collapsed ? 'm13 15 3-3-3-3' : 'm16 15-3-3 3-3'} />
+              </Icon>
+            </button>
+
+            <form
+              className="topbar-search d-none d-md-flex"
+              role="search"
+              onSubmit={(event) => {
+                event.preventDefault();
+                if (results[0]) pickResult(results[0]);
+              }}
+            >
+              <label className="visually-hidden" htmlFor="global-search">
+                Search students, batches, questions and tests
+              </label>
+              <Search className="ic search-ic" aria-hidden="true" />
+              <input
+                ref={searchRef}
+                type="search"
+                id="global-search"
+                value={query}
+                onChange={(event) => {
+                  setQuery(event.target.value);
+                  setSelectedResult(0);
+                }}
+                onKeyDown={onSearchKey}
+                placeholder="Search students, batches…"
+                autoComplete="off"
+                role="combobox"
+                aria-expanded={results.length > 0}
+                aria-controls="search-results"
+                aria-autocomplete="list"
+              />
+              <kbd className="search-kbd" aria-hidden="true">
+                /
+              </kbd>
+              {q && (
+                <ul className="search-results" id="search-results" role="listbox" aria-label="Search suggestions">
+                  {results.length === 0 ? (
+                    <li className="sr-empty">No student, batch, question or test matches “{query}”.</li>
+                  ) : (
+                    results.map((result, index) => (
+                      <li
+                        key={result.id}
+                        role="option"
+                        aria-selected={index === selectedResult}
+                        onMouseDown={(event) => {
+                          event.preventDefault();
+                          pickResult(result);
+                        }}
+                        onMouseEnter={() => setSelectedResult(index)}
+                      >
+                        <span className="sr-ic">
+                          <Icon>
+                            {result.kind === 'Student' || result.tab === 'batches' ? icons.classes : null}
+                            {result.tab === 'my-questions' ? icons.bank : null}
+                            {result.tab === 'create-test' ? icons.createTest : null}
+                            {result.tab === 'marketplace' ? icons.marketplace : null}
+                          </Icon>
+                        </span>
+                        <span>{result.label}</span>
+                        <span className="sr-kind">{result.kind}</span>
+                      </li>
+                    ))
+                  )}
+                </ul>
+              )}
+            </form>
+
+            <div className="topbar-end">
+              <div className="term-select d-none d-md-flex">
+                <CalendarDays className="ic" aria-hidden="true" />
+                <label className="visually-hidden" htmlFor="batch-filter">
+                  Filter by batch
+                </label>
+                <select
+                  id="batch-filter"
+                  className="form-select"
+                  value={batchFilter}
+                  onChange={(event) => {
+                    onBatchFilterChange(event.target.value);
+                    // The selector is the template's page-context control: make
+                    // the change visible by opening the roster it filters.
+                    if (event.target.value) onTabChange('batches');
+                  }}
+                >
+                  <option value="">All batches</option>
+                  {batches.map((batch) => (
+                    <option key={batch.id} value={batch.id}>
+                      {batch.name}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <button
+                type="button"
+                className="icon-btn theme-toggle"
+                onClick={toggleTheme}
+                aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+              >
+                <span className="theme-ic-light">
+                  <Moon className="ic" aria-hidden="true" />
+                </span>
+                <span className="theme-ic-dark">
+                  <Sun className="ic" aria-hidden="true" />
+                </span>
+              </button>
+
+              <div className="gb-dropdown">
+                <button
+                  type="button"
+                  className={`icon-btn${hasUnread ? ' has-dot' : ''}`}
+                  aria-expanded={menu === 'notifications'}
+                  aria-haspopup="true"
+                  aria-label={`Notifications${hasUnread ? ', unread' : ''}`}
+                  onClick={() => setMenu((value) => (value === 'notifications' ? null : 'notifications'))}
+                >
+                  <Icon>
+                    <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
+                    <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
+                  </Icon>
+                  {hasUnread && <span className="dot" aria-hidden="true" />}
+                </button>
+                {menu === 'notifications' && (
+                  <div className="dropdown-menu dropdown-menu-end notify-menu gb-open">
+                    <div className="notify-head">
+                      <span className="notify-title">Notifications</span>
+                      <button type="button" className="link-btn" onClick={markNotificationsRead}>
+                        Mark all read
+                      </button>
+                    </div>
+                    {notifications.length === 0 ? (
+                      <p className="empty-note">Nothing needs you right now.</p>
+                    ) : (
+                      <ul className="notify-list">
+                        {notifications.map((note) => (
+                          <li key={note.id} className={hasUnread ? 'is-unread' : undefined}>
+                            <button
+                              type="button"
+                              className="notify-item-btn"
+                              onClick={() => {
+                                note.onClick();
+                                setMenu(null);
+                              }}
+                            >
+                              <span className={`notify-ic${note.kind === 'doubt' ? ' tone-accent' : ''}`}>
+                                {note.kind === 'doubt' ? (
+                                  <HelpCircle className="ic" aria-hidden="true" />
+                                ) : (
+                                  <Timer className="ic" aria-hidden="true" />
+                                )}
+                              </span>
+                              <span>
+                                <strong>{note.title}</strong>
+                                <span className="notify-body">{note.body}</span>
+                                <span className="notify-time">{note.when}</span>
+                              </span>
+                            </button>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
+                )}
+              </div>
+
+              <div className="gb-dropdown d-none d-sm-block">
+                <button
+                  type="button"
+                  className="avatar-btn"
+                  aria-expanded={menu === 'account'}
+                  aria-haspopup="true"
+                  aria-label={`Account menu for ${currentUser.name}`}
+                  onClick={() => setMenu((value) => (value === 'account' ? null : 'account'))}
+                >
+                  <span className="avatar avatar-me" aria-hidden="true">
+                    {initials(currentUser.name)}
+                  </span>
+                </button>
+                {menu === 'account' && (
+                  <ul className="dropdown-menu dropdown-menu-end account-menu gb-open">
+                    <li className="account-head">
+                      <span className="account-name">{currentUser.name}</span>
+                      <span className="account-mail">{currentUser.email}</span>
+                    </li>
+                    {currentUser.schoolConnectId && (
+                      <li className="account-id">
+                        <GraduationCap className="ic" aria-hidden="true" />
+                        {currentUser.schoolConnectId}
+                      </li>
+                    )}
+                    <li>
+                      <button
+                        type="button"
+                        className="dropdown-item"
+                        onClick={() => {
+                          setMenu(null);
+                          setIsProfileModalOpen(true);
+                        }}
+                      >
+                        <UserRound className="ic" aria-hidden="true" /> My profile
+                      </button>
+                    </li>
+                    <li>
+                      <button
+                        type="button"
+                        className="dropdown-item"
+                        onClick={() => {
+                          setMenu(null);
+                          onOpenView('pyq');
+                        }}
+                      >
+                        <BookOpen className="ic" aria-hidden="true" /> PYQ bank
+                      </button>
+                    </li>
+                    <li>
+                      <button
+                        type="button"
+                        className="dropdown-item"
+                        onClick={() => {
+                          setMenu(null);
+                          onOpenView('ncert');
+                        }}
+                      >
+                        <Library className="ic" aria-hidden="true" /> Library
+                      </button>
+                    </li>
+                    <li>
+                      <button
+                        type="button"
+                        className="dropdown-item"
+                        onClick={() => {
+                          setMenu(null);
+                          onOpenChat();
+                        }}
+                      >
+                        <MessageCircle className="ic" aria-hidden="true" /> Messages
+                      </button>
+                    </li>
+                    {isFounder && (
+                      <li>
+                        <button
+                          type="button"
+                          className="dropdown-item"
+                          onClick={() => {
+                            setMenu(null);
+                            onOpenView('institution-portal');
+                          }}
+                        >
+                          <Building2 className="ic" aria-hidden="true" /> Campus console
+                        </button>
+                      </li>
+                    )}
+                    <li>
+                      <hr className="dropdown-divider" />
+                    </li>
+                    <li>
+                      <button type="button" className="dropdown-item" onClick={() => void logoutAccount()}>
+                        <LogOut className="ic" aria-hidden="true" /> Sign out
+                      </button>
+                    </li>
+                  </ul>
+                )}
+              </div>
+            </div>
+          </header>
+
+          <main id="main" className="page" tabIndex={-1}>
+            {children}
+          </main>
+
+          <footer className="app-footer">
+            <span>
+              School-Connect · Faculty Desk{' '}
+              {isLinkedToInstitution && institutionName ? `· ${institutionName}` : ''}
+            </span>
+            <span>
+              Design: Gradebook by{' '}
+              <a href="https://uicookies.com/" target="_blank" rel="noreferrer">
+                uiCookies
+              </a>
+            </span>
+          </footer>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default TeacherPortalShell;
+
+/* Small helpers shared by the teacher pages. */
+export const teacherInitials = initials;
+export const teacherSubjectTone = subjectTone;
+export const teacherTabLabels = TAB_LABELS;

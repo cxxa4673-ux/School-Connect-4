@@ -8,6 +8,7 @@ import { decideDesignationChange, decideFacultyLink } from './src/server/institu
 import { isPubliclyListed, isVerifiedListing } from './src/lib/listing';
 import { batchesAndStudentsForTeacher } from './src/lib/batchOwnership';
 import { registerPlatformSafety } from './src/server/platformSafety';
+import { registerTeacherClassroom } from './src/server/teacherClassroom';
 import { registerPlatformAdminAudit } from './src/server/platformAdminAudit';
 import { registerPlatformAdminDiagnostics } from './src/server/platformAdminDiagnostics';
 import { registerSyllabusAuthoring } from './src/server/syllabusAuthoring';
@@ -6046,6 +6047,9 @@ registerInstitutionLinks(app, requireAppAuth, institutionLimiter, getSupabaseRes
 //                client-side flag is cosmetic only.
 // ---------------------------------------------------------------------------
 registerPlatformNotifications(app, requireAppAuth, notificationLimiter, getSupabaseRest, isPlatformAdminEmail);
+// Teacher classroom records — attendance registers and assignments. Server-only
+// tables; every write re-checks that the caller teaches the batch.
+registerTeacherClassroom(app, requireAppAuth, notificationLimiter, getSupabaseRest);
 registerPlatformCommerce(app, requireAppAuth, storePayLimiter, getSupabaseRest, isPlatformAdminEmail);
 registerPlatformAdminDirectory(app, requireAppAuth, notificationLimiter, getSupabaseRest, isPlatformAdminEmail);
 registerPlatformSafety(app, requireAppAuth, notificationLimiter, getSupabaseRest, isPlatformAdminEmail);

@@ -6530,3 +6530,83 @@ NOTIFY pgrst, 'reload schema';
 --
 -- The column is free text (no CHECK constraint), so this migration only has to
 -- widen the index: the public directory now scans 'approved' AND 'listed'.
+-- ============================================================================
+-- FILE: 20261018090000_teacher_classroom_records.sql
+-- ============================================================================
+-- 20261018090000 — attendance registers + assignments live on the server
+-- ============================================================================
+-- The teacher portal's Attendance and Assignments screens first kept their
+-- records in a per-account browser bucket. A teacher could mark a register and
+-- reload, but the same teacher on another device saw an empty screen.
+--
+-- Three server-owned tables now hold those records. Like the other protected
+-- tables, the browser never touches them: RLS is on, anon/authenticated are
+-- revoked, and only service_role (the API) reads or writes. Each route
+-- re-checks that the caller TEACHES the batch (src/lib/batchOwnership.ts).
+
+CREATE TABLE IF NOT EXISTS public.teacher_attendance (
+  id text PRIMARY KEY DEFAULT gen_random_uuid()::text,
+  teacher_id text NOT NULL,
+  batch_id text NOT NULL,
+  student_id text NOT NULL,
+  class_date date NOT NULL,
+  status text NOT NULL CHECK (status IN ('present', 'absent', 'late')),
+  created_at timestamptz NOT NULL DEFAULT now(),
+  updated_at timestamptz NOT NULL DEFAULT now(),
+  CONSTRAINT teacher_attendance_once_per_day UNIQUE (batch_id, student_id, class_date)
+);
+
+CREATE INDEX IF NOT EXISTS idx_teacher_attendance_batch_date
+  ON public.teacher_attendance (batch_id, class_date DESC);
+CREATE INDEX IF NOT EXISTS idx_teacher_attendance_teacher
+  ON public.teacher_attendance (teacher_id, class_date DESC);
+
+CREATE TABLE IF NOT EXISTS public.teacher_assignments (
+  id text PRIMARY KEY DEFAULT gen_random_uuid()::text,
+  teacher_id text NOT NULL,
+  batch_id text NOT NULL,
+  title text NOT NULL CHECK (char_length(btrim(title)) BETWEEN 1 AND 140),
+  subject text NOT NULL DEFAULT 'Physics' CHECK (char_length(subject) <= 40),
+  instructions text NOT NULL DEFAULT '' CHECK (char_length(instructions) <= 1500),
+  due_date date,
+  criteria jsonb NOT NULL DEFAULT '[]'::jsonb,
+  created_at timestamptz NOT NULL DEFAULT now(),
+  updated_at timestamptz NOT NULL DEFAULT now(),
+  CONSTRAINT teacher_assignments_criteria_is_array CHECK (jsonb_typeof(criteria) = 'array'),
+  CONSTRAINT teacher_assignments_criteria_count CHECK (jsonb_array_length(criteria) <= 12)
+);
+
+CREATE INDEX IF NOT EXISTS idx_teacher_assignments_batch
+  ON public.teacher_assignments (batch_id, created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_teacher_assignments_teacher
+  ON public.teacher_assignments (teacher_id, created_at DESC);
+
+CREATE TABLE IF NOT EXISTS public.teacher_assignment_marks (
+  id text PRIMARY KEY DEFAULT gen_random_uuid()::text,
+  assignment_id text NOT NULL REFERENCES public.teacher_assignments (id) ON DELETE CASCADE,
+  student_id text NOT NULL,
+  status text NOT NULL DEFAULT 'pending' CHECK (status IN ('pending', 'submitted', 'graded')),
+  marks numeric(6, 2),
+  feedback text NOT NULL DEFAULT '' CHECK (char_length(feedback) <= 240),
+  created_at timestamptz NOT NULL DEFAULT now(),
+  updated_at timestamptz NOT NULL DEFAULT now(),
+  CONSTRAINT teacher_assignment_marks_non_negative CHECK (marks IS NULL OR marks >= 0),
+  CONSTRAINT teacher_assignment_marks_once_per_student UNIQUE (assignment_id, student_id)
+);
+
+CREATE INDEX IF NOT EXISTS idx_teacher_assignment_marks_assignment
+  ON public.teacher_assignment_marks (assignment_id);
+
+ALTER TABLE public.teacher_attendance ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.teacher_assignments ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.teacher_assignment_marks ENABLE ROW LEVEL SECURITY;
+
+REVOKE ALL ON TABLE public.teacher_attendance FROM anon, authenticated;
+REVOKE ALL ON TABLE public.teacher_assignments FROM anon, authenticated;
+REVOKE ALL ON TABLE public.teacher_assignment_marks FROM anon, authenticated;
+
+GRANT ALL ON TABLE public.teacher_attendance TO service_role;
+GRANT ALL ON TABLE public.teacher_assignments TO service_role;
+GRANT ALL ON TABLE public.teacher_assignment_marks TO service_role;
+
+NOTIFY pgrst, 'reload schema';

@@ -1,0 +1,224 @@
+# Teacher portal — Gradebook design (role 1 of 4)
+
+The teacher portal now uses the **Gradebook** teacher-dashboard design
+(uiCookies, Bootstrap 5.3.8, free for personal & commercial use) while keeping
+School-Connect's own data and features. Nothing is a mock: every number,
+button and link is wired to the same app state the old faculty dashboard used.
+
+The other three roles (student, parent, institution) are untouched. This is the
+first role in the role-by-role redesign.
+
+---
+
+## 1. What was built
+
+| Screen | What it is now |
+| --- | --- |
+| **Shell** | Forest-green sidebar (collapsible rail on desktop, drawer on mobile), cream topbar with real search, batch filter, theme toggle, notifications and account menu. |
+| **Dashboard** | Template's page head, 4-stat strip and the 7/5 + 5/7 card grid, filled with real teacher data: students on batches, open doubts, authored questions, published tests, batch list, doubt queue grouped by subject, question-bank difficulty mix, published tests, teaching tools. |
+| **My Batches** | Template's class-card grid with a real roster table. Topbar batch filter and the in-page exam/sort/search filters all work. "Assign drill" seeds a test title and opens the composer. |
+| **Gradebook** | The template's marks grid, fed by real submitted test attempts: one column per assessed test, per-student and per-test averages, a five-band scale, sticky name column and CSV export. Nothing is typed in by hand, so a cell can never drift from the student's own result screen. |
+| **Attendance** | The template's register: tap-to-cycle Present / Absent / Late, live tallies, mark-all and a week percentage, one row per learner on the batch. |
+| **Assignments & rubric** | The template's assignment list with a real rubric builder (criteria, points, weights), per-student status / marks / feedback, and the same create → mark flow as Add Question and Create Test. |
+| **Doubts** | Template queue/assignment styling: subject filters, search, real open threads, reply opens the actual chat thread. |
+| **Question Bank / Add Question / Create Test / Marketplace** | Same features and handlers as before, inside the new shell and palette, with the template's form vocabulary (`gb-form-*`, Bootstrap controls). |
+
+### No fake controls
+
+- The brand is a real navigation button, not `href="#"`.
+- Every sidebar item, page-head action, card action, topbar control and footer
+  link does something real.
+- Attendance, assignments and the gradebook are filled from real records (§5);
+  lesson plans and reports still have no data behind them, so they are still
+  **not** rendered — an empty template screen would be a fake screen.
+- The desk's original in-page tab bar is back at the top of every portal
+  screen (§5), on top of the sidebar, exactly as the old faculty desk had it.
+
+### Theme
+
+Light is the template's cream/green look; dark is the template's own dark
+palette. The topbar toggle is wired to the app's existing `ThemeContext`, so the
+choice persists across the whole product (`sc_theme_v2`).
+
+---
+
+## 2. Where the design lives
+
+```
+scripts/scope-teacher-portal-css.mjs   one-time scoper (Bootstrap + style.css → .gb-portal)
+src/styles/teacherPortal.css           generated, committed — DO NOT hand-edit
+src/styles/teacherPortalExtras.css     shell glue (mobile drawer, dropdowns, legacy bridge)
+src/components/teacher/TeacherPortalShell.tsx
+src/components/teacher/TeacherPageHead.tsx
+src/components/teacher/TeacherOverview.tsx
+src/components/teacher/TeacherBatches.tsx
+src/components/teacher/TeacherDoubts.tsx
+```
+
+Why scoped: the template is built on Bootstrap, while the rest of the app is
+Tailwind. Every selector in the generated file is prefixed with `.gb-portal`
+(`:root` / `html` / `body` → `.gb-portal`; `[data-bs-theme="dark"]` →
+`.gb-portal[data-bs-theme="dark"]`), so it is impossible for Bootstrap or the
+template's `.btn` / `.card` rules to leak into the student, parent or campus
+screens.
+
+To regenerate after editing a template file:
+
+```bash
+node scripts/scope-teacher-portal-css.mjs \
+  path/to/bootstrap.min.css path/to/style.css
+```
+
+Fonts: **Newsreader** (display serif) + **IBM Plex Sans** (UI/data), loaded from
+Google Fonts in `index.html`.
+
+`TeacherDashboard` is rendered full-bleed for all six `teacher-*` views in
+`App.tsx`; the shared Navbar/Sidebar/MobileBottomNavigation are skipped because
+the Gradebook shell owns the window. Role gating is unchanged
+(`canUserAccessView`).
+
+---
+
+## 3. Template page → School-Connect screen
+
+| Gradebook page | Used for | Notes |
+| --- | --- | --- |
+| `index.html` (dashboard) | Faculty dashboard | Timeline → batches; marking queue → doubts; class-averages chart → question-bank mix; register → published tests. |
+| `classes.html` | My Batches | Class cards carry the real batch, size, roster and assigned tests. No fake average/trend. |
+| `assignments.html` | Assignments & rubric | Assignment list, due dates and the criteria/points/weight rubric builder, all real. |
+| `gradebook.html` | Gradebook | Spreadsheet grid, sticky columns, per-student and per-test averages, CSV export. Cells are submitted attempts only. |
+| register (dashboard / gradebook) | Attendance | Tap-to-cycle register, tallies, mark-all, week percentage. |
+| `lesson-plans.html` | — | No lesson-plan data. Not rendered. |
+| `reports.html` | — | Needs a term/marks model School-Connect does not have. Not rendered. |
+
+---
+
+## 4. Template features: built in the second pass
+
+The first pass deliberately left the template's gradebook, attendance and
+assignment screens out, because rendering them without data would have meant
+fake screens. They are now built on real records — no invented numbers.
+
+### A. Gradebook — built
+
+Spreadsheet grid: batches down the header selector, learners down the side,
+one column per **assessed test**, keyboard-navigable cells, sticky name column,
+five-band scale, per-student and per-test averages, CSV export.
+
+- **Where the numbers come from:** every cell is a submitted `TestAttempt`.
+  There is no manual mark entry, so the grid can never disagree with the
+  student's own result screen.
+- **What is deliberately missing:** columns for offline/pen-and-paper tests.
+  That needs a manual-marks table; see §6.
+
+### B. Attendance register — built
+
+Tap-to-cycle Present / Absent / Late, per-status tallies, mark-all-present,
+weekly percentage, one row per learner on the selected batch.
+
+- **What it needs:** a `teacher_attendance` row per batch + learner + date.
+  See §5 for where that is stored.
+- **Nothing is pre-filled:** an unmarked day reads "Not marked", never an
+  assumed present.
+
+### C. Assignments + rubric — built
+
+Assignment list with due dates and statuses, a criteria/points/weight rubric
+builder, and a per-student marking sheet (status, marks, feedback). The flow is
+deliberately the same create → list → edit shape as **Add Question** and
+**Create Test**, so a teacher learns it once.
+
+### D. CSV export — built
+
+The gradebook exports the current batch × tests grid. The roster and question
+bank do not export yet; the same helper is reusable when they do.
+
+### E. Still not built, and why
+
+- **Lesson plans (Mon–Fri board):** needs a week/period model School-Connect
+  does not have.
+- **Reports (distribution, top/at-risk, term comparison):** needs a term model
+  and manual marks; the gradebook already answers "who is behind" per test.
+- **Term selector ("Autumn term · Week 4 of 15"):** a UK school concept. The
+  same topbar slot holds the **batch filter**, which does something real.
+- **Today's timetable / "lessons today":** needs a timetable; batches already
+  carry their schedule string.
+
+---
+
+## 5. Status of every teacher screen
+
+| Screen | State |
+| --- | --- |
+| Faculty Dashboard | Template-native + class averages + accuracy sparkline + priority strip |
+| My Batches | Template-native |
+| Question Bank | Template-native table, toolbar, inline editor, student preview |
+| Add Question | Template form vocabulary (`gb-form-*`, Bootstrap controls) |
+| Create Test | Template form vocabulary + question picker list |
+| Gradebook | **New.** Students × assessed tests, derived from submitted attempts, CSV export |
+| Attendance | **New.** Per-account register, mark-all, weekly percentage |
+| Assignments & rubric | **New.** Rubric builder, per-student status/marks/feedback |
+| Doubts | Template-native |
+| Marketplace | Template form/card vocabulary |
+
+Every one of those is reachable twice, on purpose: from the **in-page tab bar**
+at the top of the portal (the old desk's nav, restored in the template's
+segmented-control styling) and from the **sidebar** (the shell's own nav). The
+tab bar follows the teaching caps, so an institute account only sees the halves
+its designation grants; a plain `teacher` sees all ten.
+
+### Where the new records live
+
+Attendance and assignments are **server-backed**, with the browser bucket kept
+only as an offline cache:
+
+| Piece | Path |
+| --- | --- |
+| Schema | `supabase/migrations/20261018090000_teacher_classroom_records.sql` |
+| Same SQL, self-serve installs | `supabase/dashboard_setup.sql` → `supabase/setup/*.sql` |
+| API | `src/server/teacherClassroom.ts` (registered in `src/server/server.ts`) |
+| Client | `src/services/teacherClassroomService.ts` |
+| Cache + fallback | `src/lib/teacherRecords.ts` (`sc_teacher_records_<uid>`) |
+
+Contract:
+
+```
+GET    /api/teacher/classroom
+PUT    /api/teacher/attendance                          { batchId, date, entries[] }
+POST   /api/teacher/assignments                         { batchId, title, dueDate, rubric }
+DELETE /api/teacher/assignments/:assignmentId
+PUT    /api/teacher/assignments/:assignmentId/marks     { marks[] }
+```
+
+Error codes are explicit (`BACKEND_NOT_CONFIGURED`, `MIGRATION_MISSING`,
+`DB_ERROR`, `TEACHER_ONLY`, `BATCH_NOT_YOURS`, `BAD_DATE`, `BAD_ENTRIES`,
+`STUDENT_NOT_ON_BATCH`, `BAD_STATUS`, `BAD_TITLE`, `BAD_RUBRIC`,
+`ASSIGNMENT_NOT_FOUND`), and only the offline-shaped ones fall back to the
+browser cache: `BACKEND_NOT_CONFIGURED`, `MIGRATION_MISSING`,
+`NETWORK_ERROR`, `UNAVAILABLE`. A real refusal (403/400) is surfaced to the
+teacher instead of being silently written to localStorage.
+
+Consequences, stated plainly:
+
+- The register and the marking sheet **survive a device change** once the
+  migration is applied — that is the point of the API.
+- With no backend configured (the default local app), they still persist in
+  `sc_teacher_records_<uid>` and the UI says so.
+- Nothing is pre-filled: an unmarked register shows "Not marked", and an
+  untaken test shows "—", never a zero.
+- Students, parents and the institution console cannot read these records yet;
+  they are teacher-side until a student-facing flow exists (§6).
+
+The Gradebook deliberately stores nothing — every cell is a real submitted
+attempt.
+
+## 6. Remaining, honestly
+
+1. **Student/parent visibility** of attendance and assignments. The rows exist
+   server-side, but no student-facing screen reads them yet.
+2. **Student submission** for assignments; today the marking sheet is
+   teacher-side record keeping.
+3. **Manual assessment columns** in the gradebook (offline tests). Needs a
+   marks table that is not a `TestAttempt`; only CBT attempts appear today.
+4. **Roster / question-bank CSV export**, reusing the gradebook helper.
+5. **Lesson plans and reports**, still without a data model (§4E).

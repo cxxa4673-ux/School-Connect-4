@@ -1,0 +1,111 @@
+/**
+ * Teacher classroom records — attendance register and assignments.
+ *
+ * School-Connect has no marks/attendance tables in its backend, so these two
+ * records live in a per-account browser bucket (`sc_teacher_records_<uid>`).
+ * That is deliberate: the screens must never show invented numbers, and a
+ * teacher typing a register has to get it back after a reload. Everything is
+ * account-scoped — a second teacher on the same device starts empty.
+ *
+ * The Gradebook needs no store of its own: it is derived from the submitted
+ * attempts the app already records.
+ */
+import { readAccountScoped, writeAccountScoped } from './accountScopedStorage';
+
+export const TEACHER_RECORDS_KEY = 'sc_teacher_records';
+
+export type AttendanceStatus = 'present' | 'absent' | 'late';
+
+/** `{ batchId: { 'YYYY-MM-DD': { studentId: status } } }` */
+export type AttendanceLog = Record<string, Record<string, Record<string, AttendanceStatus>>>;
+
+export type AssignmentStatus = 'pending' | 'submitted' | 'graded';
+
+export interface AssignmentCriterion {
+  id: string;
+  label: string;
+  maxMarks: number;
+}
+
+export interface AssignmentStudentRecord {
+  status: AssignmentStatus;
+  /** Total marks awarded, capped at the rubric total. Null while ungraded. */
+  marks: number | null;
+  feedback: string;
+}
+
+export interface Assignment {
+  id: string;
+  batchId: string;
+  title: string;
+  subject: string;
+  instructions: string;
+  dueDate: string;
+  criteria: AssignmentCriterion[];
+  /** Keyed by the student's School-Connect ID. */
+  records: Record<string, AssignmentStudentRecord>;
+  createdAt: string;
+  /**
+   * True while an assignment created without a server is still local-only.
+   * It is retried on the next load and cleared once the server accepts it.
+   */
+  pendingSync?: boolean;
+}
+
+export interface TeacherRecords {
+  attendance: AttendanceLog;
+  assignments: Assignment[];
+}
+
+const empty = (): TeacherRecords => ({ attendance: {}, assignments: [] });
+
+const isObject = (value: unknown): value is Record<string, unknown> =>
+  typeof value === 'object' && value !== null && !Array.isArray(value);
+
+/** Read + normalise; a corrupted bucket must never crash a screen. */
+export function readTeacherRecords(userId: string): TeacherRecords {
+  const raw = readAccountScoped(TEACHER_RECORDS_KEY, userId);
+  if (!raw) return empty();
+  try {
+    const parsed: unknown = JSON.parse(raw);
+    if (!isObject(parsed)) return empty();
+    const attendance = isObject(parsed.attendance) ? (parsed.attendance as AttendanceLog) : {};
+    const assignments = Array.isArray(parsed.assignments)
+      ? (parsed.assignments as Assignment[]).filter(
+          (item) => isObject(item) && typeof item.id === 'string' && typeof item.batchId === 'string',
+        )
+      : [];
+    return { attendance, assignments };
+  } catch {
+    return empty();
+  }
+}
+
+export function writeTeacherRecords(userId: string, records: TeacherRecords): void {
+  try {
+    writeAccountScoped(TEACHER_RECORDS_KEY, userId, JSON.stringify(records));
+  } catch {
+    /* private mode / quota — the caller keeps its in-memory copy */
+  }
+}
+
+/** ISO date (no time) for "today" in the teacher's own timezone. */
+export function todayKey(date = new Date()): string {
+  const local = new Date(date.getTime() - date.getTimezoneOffset() * 60_000);
+  return local.toISOString().slice(0, 10);
+}
+
+/** The seven date keys ending today, oldest first. */
+export function weekKeys(end = new Date()): string[] {
+  return Array.from({ length: 7 }, (_, index) => {
+    const day = new Date(end);
+    day.setDate(end.getDate() - (6 - index));
+    return todayKey(day);
+  });
+}
+
+export const newId = (prefix: string): string =>
+  `${prefix}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
+
+export const rubricTotal = (criteria: AssignmentCriterion[]): number =>
+  criteria.reduce((sum, criterion) => sum + (Number(criterion.maxMarks) || 0), 0);

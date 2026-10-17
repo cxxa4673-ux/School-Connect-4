@@ -78,6 +78,8 @@ const PER_ACCOUNT: Record<string, string> = {
   sc_studyGroups: 'base for `sc_studyGroups_<uid>`',
   sc_tests: 'base for `sc_tests_<uid>`',
   sc_pomodoro_stats_u_123: 'fixture id used by a doc example',
+  sc_teacher_records: 'scoped via accountScopedStorage',
+  sc_teacher_sidebar_collapsed: 'sidebar rail state — a device preference, no personal data',
 };
 
 function sourceFiles(dir: string, out: string[] = []): string[] {

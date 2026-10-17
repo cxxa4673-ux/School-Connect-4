@@ -1,0 +1,1175 @@
+/* ------------------------------------------------------------------
+ * School-Connect teacher portal — shell glue
+ *
+ * The Gradebook design layer is generated verbatim (scoped under
+ * .gb-portal) by scripts/scope-teacher-portal-css.mjs. This file holds the
+ * few pieces the template delegated to Bootstrap's JavaScript (the mobile
+ * offcanvas, dropdowns) plus the bridge that keeps the older teacher forms
+ * legible inside the new cream/green shell while they are converted tab by tab.
+ * ------------------------------------------------------------------ */
+
+.gb-portal {
+  min-height: 100dvh;
+  width: 100%;
+  overflow-x: clip;
+}
+.gb-portal .app,
+.gb-portal .app-main {
+  min-height: 100dvh;
+}
+
+/* ---------- Mobile sidebar (template used Bootstrap offcanvas JS) ---------- */
+.gb-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 1990;
+  border: 0;
+  padding: 0;
+  background: rgba(12, 26, 19, 0.48);
+  backdrop-filter: blur(2px);
+}
+@media (max-width: 991.98px) {
+  .gb-portal .app {
+    display: block;
+    background: var(--bg);
+  }
+  .gb-portal .sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 288px;
+    max-width: 86vw;
+    height: 100dvh;
+    /* The nav now carries four groups; a closed-height drawer must scroll
+       rather than cut the last entries off. */
+    overflow-y: auto;
+    overflow-x: hidden;
+    transform: translateX(-105%);
+    transition: transform 0.25s var(--ease);
+    z-index: 2000;
+    box-shadow: var(--shadow-lg);
+  }
+  .gb-portal .sidebar.is-open {
+    transform: none;
+    visibility: visible;
+  }
+  /* A closed drawer must not stay in the tab order. */
+  .gb-portal .sidebar:not(.is-open) {
+    visibility: hidden;
+  }
+  .gb-portal .sidebar-foot {
+    display: grid;
+  }
+}
+
+/* ---------- Dropdowns (no Bootstrap JS in the React shell) ---------- */
+.gb-portal .gb-dropdown {
+  position: relative;
+  display: inline-flex;
+}
+.gb-portal .dropdown-menu.gb-open {
+  display: block;
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  left: auto;
+  z-index: 1080;
+  min-width: 220px;
+}
+.gb-portal .dropdown-menu.gb-open.notify-menu {
+  width: min(360px, calc(100vw - 24px));
+}
+.gb-portal .notify-item-btn {
+  display: flex;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.2rem;
+  border: 0;
+  background: none;
+  text-align: left;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  border-radius: 8px;
+}
+.gb-portal .notify-item-btn:hover {
+  background: var(--surface-3);
+}
+.gb-portal .notify-body {
+  display: block;
+  margin-top: 0.1rem;
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
+.gb-portal .account-id {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.7rem 0.55rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-family: var(--sans);
+}
+.gb-portal .account-id .ic {
+  width: 15px;
+  height: 15px;
+}
+.gb-portal .dropdown-item {
+  width: 100%;
+  border: 0;
+  background: none;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+.gb-portal .sidebar .side-link {
+  width: 100%;
+  border: 0;
+  background: none;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+.gb-portal .gb-inline-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--brand-ink);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.gb-portal .gb-inline-link:hover {
+  color: var(--accent);
+}
+
+/* The teacher pages still carry some older Tailwind markup. These rules keep
+ * that content on the template's palette instead of the app's slate/purple. */
+.gb-portal .gb-legacy {
+  color: var(--ink);
+}
+.gb-portal .gb-legacy h1,
+.gb-portal .gb-legacy h2,
+.gb-portal .gb-legacy h3,
+.gb-portal .gb-legacy h4 {
+  font-family: var(--serif);
+  color: var(--ink);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+.gb-portal .gb-legacy label {
+  color: var(--ink-2);
+}
+.gb-portal .gb-legacy input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='file']),
+.gb-portal .gb-legacy select,
+.gb-portal .gb-legacy textarea {
+  background: var(--surface) !important;
+  border: 1px solid var(--line-2) !important;
+  color: var(--ink) !important;
+  border-radius: 10px !important;
+  font-family: var(--sans);
+  font-size: 0.9rem;
+  min-height: 38px;
+}
+.gb-portal .gb-legacy textarea {
+  min-height: 80px;
+}
+.gb-portal .gb-legacy input::placeholder,
+.gb-portal .gb-legacy textarea::placeholder {
+  color: var(--muted) !important;
+  opacity: 0.85;
+}
+.gb-portal .gb-legacy input:focus,
+.gb-portal .gb-legacy select:focus,
+.gb-portal .gb-legacy textarea:focus {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+  border-color: var(--brand-fill) !important;
+}
+.gb-portal .gb-legacy [class*='bg-slate-9'],
+.gb-portal .gb-legacy [class*='bg-slate-8'] {
+  background-color: var(--surface) !important;
+}
+.gb-portal .gb-legacy [class*='border-slate-'] {
+  border-color: var(--line) !important;
+}
+.gb-portal .gb-legacy [class*='text-white'] {
+  color: var(--ink) !important;
+}
+.gb-portal .gb-legacy [class*='text-slate-2'],
+.gb-portal .gb-legacy [class*='text-slate-3'],
+.gb-portal .gb-legacy [class*='text-slate-4'],
+.gb-portal .gb-legacy [class*='text-slate-5'] {
+  color: var(--muted) !important;
+}
+.gb-portal .gb-legacy [class*='text-purple-3'],
+.gb-portal .gb-legacy [class*='text-purple-4'],
+.gb-portal .gb-legacy [class*='text-blue-4'],
+.gb-portal .gb-legacy [class*='text-blue-3'] {
+  color: var(--brand-ink) !important;
+}
+.gb-portal .gb-legacy [class*='bg-purple-5'],
+.gb-portal .gb-legacy [class*='bg-blue-5'],
+.gb-portal .gb-legacy [class*='bg-indigo-5'] {
+  background-color: var(--brand-soft) !important;
+}
+.gb-portal .gb-legacy [class*='border-purple-'],
+.gb-portal .gb-legacy [class*='border-blue-'],
+.gb-portal .gb-legacy [class*='border-indigo-'] {
+  border-color: var(--line-2) !important;
+}
+.gb-portal .gb-legacy [class*='bg-emerald-5'] {
+  background-color: var(--ok-soft) !important;
+}
+.gb-portal .gb-legacy [class*='bg-amber-5'] {
+  background-color: var(--warn-soft) !important;
+}
+.gb-portal .gb-legacy [class*='bg-rose-5'] {
+  background-color: var(--accent-soft) !important;
+}
+.gb-portal .gb-legacy [class*='bg-purple-6'],
+.gb-portal .gb-legacy [class*='bg-blue-6'],
+.gb-portal .gb-legacy [class*='bg-indigo-6'],
+.gb-portal .gb-legacy [class*='bg-emerald-6'] {
+  background-color: var(--brand-fill) !important;
+  color: var(--on-brand) !important;
+}
+.gb-portal .gb-legacy [class*='bg-slate-'][class*='rounded-2xl'],
+.gb-portal .gb-legacy [class*='bg-slate-'][class*='rounded-xl'] {
+  border: 1px solid var(--line) !important;
+  border-radius: var(--radius) !important;
+  box-shadow: var(--shadow-md) !important;
+}
+.gb-portal .gb-legacy [class*='shadow'] {
+  box-shadow: var(--shadow-sm);
+}
+.gb-portal .gb-legacy [class*='bg-slate-800/'],
+.gb-portal .gb-legacy [class*='bg-slate-800/'] {
+  background-color: var(--surface-2) !important;
+}
+.gb-portal .gb-legacy table {
+  color: var(--ink);
+}
+.gb-portal .gb-legacy th {
+  color: var(--ink-2);
+  font-weight: 600;
+}
+.gb-portal .gb-legacy td,
+.gb-portal .gb-legacy th {
+  border-color: var(--line-soft) !important;
+}
+.gb-portal .gb-legacy .bg-slate-900\/90,
+.gb-portal .gb-legacy .bg-slate-900\/70,
+.gb-portal .gb-legacy .bg-slate-900\/60 {
+  background-color: var(--surface) !important;
+}
+.gb-portal .gb-legacy .text-amber-300,
+.gb-portal .gb-legacy .text-amber-400 {
+  color: var(--warn-ink) !important;
+}
+.gb-portal .gb-legacy .text-emerald-300,
+.gb-portal .gb-legacy .text-emerald-400 {
+  color: var(--brand-ink) !important;
+}
+.gb-portal .gb-legacy .text-rose-300,
+.gb-portal .gb-legacy .text-rose-400 {
+  color: var(--danger-ink) !important;
+}
+.gb-portal .gb-legacy .divide-slate-800 > :not([hidden]) ~ :not([hidden]) {
+  border-color: var(--line) !important;
+}
+.gb-portal .gb-legacy .animate-spin {
+  border-color: var(--line-2) !important;
+  border-top-color: var(--brand-fill) !important;
+}
+
+/* Template pages use these utility classes but Tailwind also defines some of
+ * them; scope the layout-critical ones to the template's own values. */
+.gb-portal .gb-legacy .space-y-4 > :not([hidden]) ~ :not([hidden]) {
+  margin-top: 1rem;
+}
+
+/* The brand is a navigation BUTTON (a dead `href="#"` is never acceptable). */
+.gb-portal .sidebar .brand {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* Template controls that were anchors in the original markup but are real
+ * buttons here (no dead `href="#"`). Give them the same geometry. */
+.gb-portal .link-more {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--brand-ink);
+  font: 600 0.85rem/1.4 var(--sans);
+  cursor: pointer;
+}
+.gb-portal .class-actions button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.75rem 0.5rem;
+  border: 0;
+  border-left: 1px solid var(--line-soft);
+  background: none;
+  color: var(--ink-2);
+  font: 600 0.84rem var(--sans);
+  cursor: pointer;
+}
+.gb-portal .class-actions button:first-child {
+  border-left: 0;
+}
+.gb-portal .class-actions button:hover {
+  background: var(--surface-2);
+  color: var(--brand-ink);
+}
+.gb-portal .class-actions button:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+.gb-portal .term-select select {
+  max-width: 190px;
+}
+
+/* Legacy tiles that used rounded-lg instead of rounded-xl/2xl still need the
+ * template's hairline so they read as cards on the cream canvas. */
+.gb-portal .gb-legacy [class*='bg-slate-9'][class*='rounded-lg'] {
+  border: 1px solid var(--line) !important;
+}
+
+/* ------------------------------------------------------------------
+ * Desk layout — content-width breakpoints
+ *
+ * The template switches its grid at VIEWPORT widths: the stat strip drops
+ * to 2×2 below 992px and the xl columns stack below 1200px. In the portal
+ * the desk always sits beside a 264px sidebar, so the same viewport leaves
+ * far less room for content — on an ordinary laptop (or a split-screen
+ * preview) the desk collapsed into 2×2 tiles and stacked cards even though
+ * the content area had room for the template's desktop arrangement.
+ *
+ * These rules key off the *content* width instead, keeping the template's
+ * one-row stat strip and side-by-side card rows for as long as they fit.
+ * Below 720px of desk width the template's own 2×2 / stacked behaviour
+ * takes over untouched.
+ * ------------------------------------------------------------------ */
+.gb-portal .app-main {
+  container-type: inline-size;
+  container-name: gbdesk;
+}
+
+@container gbdesk (min-width: 720px) {
+  .gb-portal .stat-row {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .gb-portal .stat:nth-child(3) {
+    border-left: 1px solid var(--line-soft);
+  }
+  .gb-portal .stat:nth-child(n + 3) {
+    border-top: 0;
+  }
+
+  .gb-portal .col-xl-7,
+  .gb-portal .col-xl-8,
+  .gb-portal .col-xl-5,
+  .gb-portal .col-xl-4,
+  .gb-portal .col-lg-6 {
+    flex: 0 0 auto;
+  }
+  .gb-portal .col-xl-7 { width: 58.333333%; }
+  .gb-portal .col-xl-5 { width: 41.666667%; }
+  .gb-portal .col-xl-8 { width: 66.666667%; }
+  .gb-portal .col-xl-4 { width: 33.333333%; }
+  .gb-portal .col-lg-6 { width: 50%; }
+}
+
+/* Tighter tile padding while four tiles share a narrow desk. */
+@container gbdesk (min-width: 720px) and (max-width: 880px) {
+  .gb-portal .stat {
+    padding: 1rem 0.95rem 1.05rem;
+  }
+  .gb-portal .stat-value {
+    font-size: 1.9rem;
+  }
+}
+
+/* Lucide ships 2px strokes; the template's icon set is drawn at 1.75px.
+   The CSS property outranks the presentation attribute, so one rule keeps
+   every icon on the desk at the template's line weight. */
+.gb-portal .ic {
+  stroke-width: 1.75;
+}
+
+/* ------------------------------------------------------------------
+ * Question bank (template-native rebuild of the old Tailwind tab)
+ * ------------------------------------------------------------------ */
+.gb-bank-lede {
+  margin: -0.35rem 0 1rem;
+  color: var(--muted);
+  font-size: 0.88rem;
+  max-width: 62ch;
+}
+.gb-bank-msg {
+  margin: 0 0 1rem;
+  padding: 0.6rem 0.85rem;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--brand-fill);
+  border-radius: 8px;
+  background: var(--brand-soft);
+  color: var(--brand-ink);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.gb-bank-msg.is-red {
+  border-left-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--danger-ink);
+}
+.gb-bank-empty {
+  padding: 1rem 0 0.5rem;
+  display: grid;
+  justify-items: center;
+  gap: 0.4rem;
+}
+.gb-bank-empty .empty-note {
+  padding: 0.5rem 0;
+}
+.gb-bank-table {
+  margin-bottom: 0;
+  font-size: 0.88rem;
+}
+.gb-bank-table thead th {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  border-bottom-color: var(--line);
+  white-space: nowrap;
+}
+.gb-bank-table tbody td {
+  padding-top: 0.85rem;
+  padding-bottom: 0.85rem;
+  border-color: var(--line-soft);
+  vertical-align: top;
+}
+.gb-bank-table tr.is-editing > td {
+  background: var(--surface-2);
+}
+.gb-bank-q {
+  margin: 0;
+  color: var(--ink);
+  font-weight: 600;
+  line-height: 1.45;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  max-width: 58ch;
+}
+.gb-bank-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.5rem;
+  margin: 0.4rem 0 0;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+.gb-bank-used {
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.gb-bank-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.4rem;
+}
+.gb-bank-actions .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+.gb-bank-edit-row > td {
+  padding: 1.1rem 1rem 1.3rem !important;
+  background: var(--surface-2);
+  border-bottom: 2px solid var(--line);
+}
+.gb-bank-edit {
+  display: grid;
+  gap: 0.95rem;
+}
+.gb-bank-two {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+.gb-bank-hint {
+  margin-top: 0.3rem;
+  color: var(--muted);
+  font-size: 0.74rem;
+  line-height: 1.45;
+}
+.gb-bank-hint code {
+  color: var(--ink-2);
+  font-size: 0.72rem;
+}
+.gb-bank-options {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+.gb-bank-options legend {
+  margin-bottom: 0.45rem;
+  padding: 0;
+}
+.gb-bank-opt {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+.gb-bank-opt .form-check-input {
+  margin: 0;
+  flex-shrink: 0;
+}
+.gb-bank-letter {
+  width: 1.1rem;
+  flex-shrink: 0;
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+.gb-bank-preview {
+  padding: 0.85rem 1rem;
+  border: 1px dashed var(--line-2);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.gb-bank-preview-q {
+  color: var(--ink);
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+.gb-bank-preview-opts {
+  display: grid;
+  gap: 0.35rem;
+  margin-top: 0.6rem;
+  font-size: 0.82rem;
+  color: var(--ink-2);
+}
+.gb-bank-preview-opts .is-correct {
+  color: var(--brand-ink);
+  font-weight: 600;
+}
+.gb-bank-preview-expl {
+  margin: 0.7rem 0 0;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--line-soft);
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+.gb-bank-edit-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.gb-bank-edit-foot .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+@media (max-width: 719.98px) {
+  .gb-bank-two {
+    grid-template-columns: 1fr;
+  }
+  .gb-bank-actions {
+    justify-content: flex-start;
+  }
+}
+
+/* ------------------------------------------------------------------
+ * Class averages + accuracy sparkline (overview)
+ * ------------------------------------------------------------------ */
+.gb-avg-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1rem;
+}
+.gb-avg-list > li {
+  min-width: 0;
+}
+.gb-avg-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.4rem;
+}
+.gb-avg-name {
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+.gb-avg-value {
+  color: var(--ink);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.gb-avg-list .meter {
+  margin: 0 0 0.35rem;
+}
+.gb-avg-note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.76rem;
+}
+.gb-trend {
+  margin: 1.1rem 0 0;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--line-soft);
+}
+.gb-trend-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.gb-trend-head .card-eyebrow {
+  margin: 0;
+}
+.gb-trend-last {
+  color: var(--muted);
+  font-size: 0.76rem;
+}
+.gb-spark {
+  display: block;
+  width: 100%;
+  height: 64px;
+  margin: 0.5rem 0 0.35rem;
+  color: var(--brand-fill);
+}
+.gb-trend-caption {
+  color: var(--muted);
+  font-size: 0.74rem;
+}
+
+/* Bootstrap form controls inside the desk inherit the template's cream paper,
+   hairline border and brand focus ring instead of the default white/grey. */
+.gb-portal .form-control,
+.gb-portal .form-select {
+  background-color: var(--surface);
+  border: 1px solid var(--line-2);
+  border-radius: 10px;
+  color: var(--ink);
+  font-size: 0.88rem;
+}
+.gb-portal .form-control:focus,
+.gb-portal .form-select:focus {
+  background-color: var(--surface);
+  border-color: var(--brand-fill);
+  color: var(--ink);
+  box-shadow: 0 0 0 3px var(--focus);
+}
+.gb-portal .form-control::placeholder {
+  color: var(--muted);
+}
+.gb-portal .form-check-input:checked {
+  background-color: var(--brand-fill);
+  border-color: var(--brand-fill);
+}
+.gb-portal .form-check-input:focus {
+  border-color: var(--brand-fill);
+  box-shadow: 0 0 0 3px var(--focus);
+}
+
+/* ------------------------------------------------------------------
+ * Template form vocabulary (teacher forms)
+ *
+ * The three remaining form tabs were rebuilt on the template's own controls.
+ * These classes replace the old Tailwind grid/dark-card vocabulary so the
+ * forms read as Gradebook pages: cream fields, hairline cards, one accent.
+ * ------------------------------------------------------------------ */
+.gb-form-card {
+  display: grid;
+  gap: 1.1rem;
+}
+.gb-form-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.25rem;
+  margin: 0;
+}
+.gb-form {
+  display: grid;
+  gap: 1.1rem;
+}
+.gb-form-grid {
+  display: grid;
+  gap: 0.9rem;
+}
+.gb-form-grid-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.gb-form-grid-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.gb-form-grid > * {
+  min-width: 0;
+}
+.gb-field-help {
+  margin-top: 0.3rem;
+  color: var(--muted);
+  font-size: 0.76rem;
+  line-height: 1.45;
+}
+.gb-code,
+.gb-field-help code,
+.gb-mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.74rem;
+  color: var(--ink-2);
+}
+.gb-field-total {
+  color: var(--brand-ink);
+  font-weight: 700;
+}
+.gb-field-readonly {
+  background: var(--surface-2) !important;
+  color: var(--muted) !important;
+}
+.gb-form-preview {
+  padding: 0.9rem 1rem;
+  border: 1px dashed var(--line-2);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  display: grid;
+  gap: 0.6rem;
+}
+.gb-form-preview-q {
+  color: var(--ink);
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+.gb-form-preview-opts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.4rem;
+}
+.gb-opt-tile {
+  padding: 0.4rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink-2);
+  font-size: 0.8rem;
+}
+.gb-opt-tile.is-correct {
+  border-color: var(--brand-fill);
+  background: var(--brand-soft);
+  color: var(--brand-ink);
+  font-weight: 600;
+}
+.gb-form-preview-expl {
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--line-soft);
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+.gb-check-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--ink-2);
+  font-size: 0.82rem;
+}
+.gb-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  padding-top: 0.3rem;
+}
+.gb-opt-letter {
+  margin-right: 0.35rem;
+  font-weight: 700;
+}
+.gb-cell-clamp {
+  max-width: 12rem;
+  max-height: 2.6rem;
+  overflow: hidden;
+}
+@media (max-width: 900px) {
+  .gb-form-grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 640px) {
+  .gb-form-grid-2,
+  .gb-form-grid-4,
+  .gb-form-preview-opts {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ------------------------------------------------------------------
+ * Shared desk utilities used by the converted form tabs
+ * ------------------------------------------------------------------ */
+.gb-stack { display: grid; gap: 1rem; }
+.gb-stack-sm { display: grid; gap: 0.75rem; }
+.gb-row { display: flex; align-items: center; gap: 0.5rem; }
+.gb-row-between { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; }
+.gb-items-start { align-items: flex-start; }
+.gb-flex1 { flex: 1 1 0%; min-width: 0; }
+.gb-min0 { min-width: 0; }
+.gb-shrink0 { flex-shrink: 0; }
+.gb-ml-auto { margin-left: auto; }
+.gb-block { display: block; }
+.gb-text-center { text-align: center; }
+.gb-bold { font-weight: 700; }
+.gb-muted { color: var(--muted); }
+.gb-star { color: var(--warn-ink); fill: currentColor; }
+.gb-note { color: var(--muted); font-size: 0.78rem; line-height: 1.45; }
+.gb-note-tight { margin-top: 0.25rem; color: var(--muted); font-size: 0.78rem; }
+.gb-meta { color: var(--muted); font-size: 0.78rem; }
+.gb-meta-tight { margin-top: 0.2rem; color: var(--muted); font-size: 0.78rem; }
+.gb-meta-clamp {
+  margin-top: 0.2rem;
+  color: var(--muted);
+  font-size: 0.78rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  max-height: 2.6rem;
+}
+.gb-item-title { color: var(--ink); font-weight: 600; font-size: 0.85rem; }
+.gb-label-strong { color: var(--ink); font-weight: 600; font-size: 0.85rem; }
+.gb-warn-text { color: var(--warn-ink); }
+.gb-ok-text { color: var(--brand-ink); }
+.gb-price { color: var(--brand-ink); font-weight: 700; }
+.gb-rating { display: inline-flex; align-items: center; gap: 0.25rem; color: var(--warn-ink); font-weight: 700; }
+.gb-section { padding-top: 0.9rem; border-top: 1px solid var(--line-soft); display: grid; gap: 0.7rem; }
+.gb-rule-top { padding-top: 0.6rem; border-top: 1px solid var(--line-soft); }
+.gb-list { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); overflow: hidden; max-height: 20rem; overflow-y: auto; }
+.gb-list-row { padding: 0.7rem 0.85rem; background: var(--surface); transition: background 0.15s var(--ease); }
+.gb-list-row + .gb-list-row { border-top: 1px solid var(--line-soft); }
+.gb-list-row:hover { background: var(--surface-2); }
+.gb-list-empty { padding: 0.85rem; color: var(--muted); font-size: 0.8rem; }
+.gb-question-row { display: flex; align-items: flex-start; gap: 0.75rem; padding: 0.7rem 0.85rem; cursor: pointer; }
+.gb-question-row + .gb-question-row { border-top: 1px solid var(--line-soft); }
+.gb-question-row:hover { background: var(--surface-2); }
+.gb-question-row.is-selected { background: var(--brand-soft); }
+.gb-check { accent-color: var(--brand-fill); margin-top: 0.15rem; }
+.gb-card { padding: 1rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow-sm); display: grid; gap: 0.7rem; }
+.gb-card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 1rem; }
+.gb-callout { border: 1px solid var(--line-2); background: var(--warn-soft); border-radius: var(--radius); padding: 0.75rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+.gb-search { display: flex; align-items: center; gap: 0.5rem; background: var(--surface); border: 1px solid var(--line-2); border-radius: 10px; padding: 0.55rem 0.75rem; }
+.gb-search-input { flex: 1; min-width: 0; background: transparent; border: 0; outline: none; color: var(--ink); font: inherit; font-size: 0.88rem; }
+.gb-search-input::placeholder { color: var(--muted); }
+.gb-banner {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.65rem 0.85rem;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  border: 1px solid var(--line);
+}
+.gb-banner.is-ok { background: var(--ok-soft); border-color: var(--brand-fill); color: var(--brand-ink); }
+.gb-banner.is-red { background: var(--accent-soft); border-color: var(--accent); color: var(--danger-ink); }
+.gb-col-span-2 { grid-column: span 2; }
+.gb-col-span-3 { grid-column: span 3; }
+.gb-form-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 900px) {
+  .gb-form-grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gb-col-span-3 { grid-column: span 2; }
+}
+@media (max-width: 640px) {
+  .gb-col-span-2, .gb-col-span-3 { grid-column: span 1; }
+}
+
+/* ------------------------------------------------------------------
+ * Gradebook · Attendance · Assignments
+ * ------------------------------------------------------------------ */
+.gb-metric {
+  height: 100%;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+}
+.gb-metric .card-eyebrow { margin-bottom: 0.25rem; }
+.gb-metric-value {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1.75rem;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.gb-metric-of { font-size: 0.9rem; color: var(--muted); font-weight: 500; }
+
+.gb-grade-table { margin-bottom: 0; font-size: 0.86rem; }
+.gb-grade-table thead th {
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+  border-bottom-color: var(--line);
+}
+.gb-grade-col {
+  display: inline-block;
+  max-width: 9.5rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  vertical-align: bottom;
+}
+.gb-grade-table tbody th,
+.gb-grade-table tbody td { border-color: var(--line-soft); }
+.gb-grade-table tfoot th,
+.gb-grade-table tfoot td {
+  border-top: 2px solid var(--line);
+  font-weight: 600;
+  color: var(--ink-2);
+  background: var(--surface-2);
+}
+.gb-grade-student { display: flex; align-items: center; gap: 0.55rem; font-weight: 500; }
+.gb-grade-name { display: grid; color: var(--ink); font-weight: 600; font-size: 0.86rem; }
+.gb-grade-id { color: var(--muted); font-weight: 400; font-size: 0.72rem; }
+.gb-grade-empty { color: var(--muted); }
+.gb-grade-avg { font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+.gb-grade-table td { font-variant-numeric: tabular-nums; }
+.gb-grade-table .avatar { width: 30px; height: 30px; font-size: 0.7rem; }
+
+.toolbar-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: flex-end; }
+.toolbar-actions .btn { display: inline-flex; align-items: center; gap: 0.35rem; }
+
+.gb-att-counts { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+.gb-att-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+.gb-att-chip .ic { width: 14px; height: 14px; }
+.gb-att-chip.is-present { background: var(--ok-soft); color: var(--brand-ink); border-color: var(--brand-fill); }
+.gb-att-chip.is-absent { background: var(--accent-soft); color: var(--danger-ink); border-color: var(--accent); }
+.gb-att-chip.is-late { background: var(--warn-soft); color: var(--warn-ink); }
+.gb-att-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.4rem; }
+.gb-att-row {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  width: 100%;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.15s var(--ease), border-color 0.15s var(--ease);
+}
+.gb-att-row:hover { background: var(--surface-2); }
+.gb-att-row.is-present { border-left: 3px solid var(--brand-fill); }
+.gb-att-row.is-absent { border-left: 3px solid var(--accent); background: var(--accent-soft); }
+.gb-att-row.is-late { border-left: 3px solid var(--warn-ink); background: var(--warn-soft); }
+.gb-att-name { display: grid; flex: 1; min-width: 0; color: var(--ink); font-weight: 600; font-size: 0.86rem; }
+.gb-att-week { margin-top: 1.2rem; padding-top: 1rem; border-top: 1px solid var(--line-soft); }
+.gb-att-row .avatar { width: 30px; height: 30px; font-size: 0.7rem; }
+
+.gb-rubric { margin: 0; padding: 0; border: 0; display: grid; gap: 0.5rem; }
+.gb-rubric legend { padding: 0; margin-bottom: 0.35rem; }
+.gb-rubric-row { display: grid; grid-template-columns: 1fr 6rem auto; gap: 0.5rem; align-items: center; }
+.gb-rubric-marks { text-align: right; }
+.gb-rubric-facts {
+  list-style: none;
+  margin: 0 0 1rem;
+  padding: 0.7rem 0;
+  border-top: 1px solid var(--line-soft);
+  border-bottom: 1px solid var(--line-soft);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.2rem;
+}
+.gb-rubric-facts li { display: inline-flex; gap: 0.45rem; font-size: 0.8rem; color: var(--ink-2); }
+.gb-rubric-facts li span:last-child { font-weight: 700; color: var(--brand-ink); }
+
+.gb-asg-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.45rem; }
+.gb-asg-item {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  width: 100%;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.15s var(--ease), border-color 0.15s var(--ease);
+}
+.gb-asg-item:hover { background: var(--surface-2); }
+.gb-asg-item.is-active { border-color: var(--brand-fill); background: var(--brand-soft); }
+.gb-asg-body { display: grid; gap: 0.15rem; flex: 1; min-width: 0; }
+@media (max-width: 640px) {
+  .gb-rubric-row { grid-template-columns: 1fr 5rem auto; }
+}
+
+/* ------------------------------------------------------------------
+ * "Aaj ka kaam" priority strip (restored from the original desk)
+ * ------------------------------------------------------------------ */
+.gb-priority {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.85rem 1rem;
+  margin-bottom: 1.2rem;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--warn-ink);
+  border-radius: var(--radius);
+  background: var(--warn-soft);
+}
+.gb-priority.is-test {
+  border-left-color: var(--brand-fill);
+  background: var(--brand-soft);
+}
+.gb-priority.is-first {
+  border-left-color: var(--accent);
+  background: var(--surface);
+}
+.gb-priority-ic {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: 9px;
+  background: var(--surface);
+  border: 1px solid var(--line-2);
+  color: var(--ink-2);
+}
+.gb-priority-body {
+  display: grid;
+  gap: 0.05rem;
+  flex: 1;
+  min-width: 0;
+}
+.gb-priority-eyebrow {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+.gb-priority-title {
+  font-family: var(--serif);
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.25;
+}
+.gb-priority-note {
+  font-size: 0.78rem;
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.gb-priority .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  flex-shrink: 0;
+}
+@media (max-width: 640px) {
+  .gb-priority {
+    flex-wrap: wrap;
+  }
+  .gb-priority .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* ------------------------------------------------------------------
+ * In-page tab bar (restored desk navigation)
+ * ------------------------------------------------------------------ */
+.gb-tabbar {
+  margin: 0 0 1.4rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--line);
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.gb-tabbar .seg {
+  width: max-content;
+  max-width: 100%;
+}
+.gb-tabbar .seg-btn {
+  flex-shrink: 0;
+}
+.gb-tab-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.35rem;
+  padding: 0 0.35rem;
+  border-radius: 999px;
+  background: var(--surface-3);
+  color: var(--muted);
+  font-size: 0.7rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.gb-tabbar .seg-btn[aria-selected='true'] .gb-tab-count {
+  background: var(--brand-soft);
+  color: var(--brand-ink);
+}
+
+/* The inline test editor carries the `border-t` locator class, but the rule
+   itself already comes from .gb-section — repaint it in the template hairline. */
+.gb-portal .gb-section.border-t {
+  border-top-color: var(--line-soft);
+}
+
+/* Edit-profile affordance in the sidebar footer card. */
+.gb-portal .side-profile { gap: .55rem; }
+.gb-portal .side-profile-edit {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  border: 1px solid var(--side-line, rgba(223, 233, 226, .22));
+  border-radius: 8px;
+  background: transparent;
+  color: var(--side-muted, #a9c3b4);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.gb-portal .side-profile-edit:hover { color: #fff; border-color: currentColor; }
+.gb-portal .side-profile-edit .ic { width: 1rem; height: 1rem; }

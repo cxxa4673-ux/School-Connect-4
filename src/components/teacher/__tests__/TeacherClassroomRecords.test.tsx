@@ -1,0 +1,264 @@
+/**
+ * @vitest-environment jsdom
+ *
+ * Gradebook, attendance and assignments — behaviour guards.
+ *
+ * These three screens were added with the template. Each one has an honesty
+ * rule worth pinning down:
+ *
+ *   • Gradebook: a missing attempt is "—", never 0; averages are computed from
+ *     the teacher's own tests only.
+ *   • Attendance: a register round-trips through the per-account store.
+ *   • Assignments: marks are capped at the rubric total and progress is
+ *     counted from real rows.
+ */
+import React from 'react';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+
+vi.mock('../../../context/AppContext', () => ({
+  useApp: () => ({ currentUser: { id: 'teacher-1', name: 'Tanay Teacher', role: 'teacher' } }),
+}));
+
+/**
+ * Pin the network boundary: these tests are about the screens, not the API.
+ * `fetchClassroom` defaults to "no shared copy" so the local path is
+ * exercised; individual tests opt into a server snapshot.
+ */
+const api = vi.hoisted(() => ({
+  fetchClassroom: vi.fn(),
+  saveAttendanceDay: vi.fn(),
+  createAssignmentOnServer: vi.fn(),
+  deleteAssignmentOnServer: vi.fn(),
+  saveAssignmentMark: vi.fn(),
+}));
+
+vi.mock('../../../services/teacherClassroomService', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('../../../services/teacherClassroomService')>();
+  return {
+    ...actual,
+    fetchClassroom: api.fetchClassroom,
+    saveAttendanceDay: api.saveAttendanceDay,
+    createAssignmentOnServer: api.createAssignmentOnServer,
+    deleteAssignmentOnServer: api.deleteAssignmentOnServer,
+    saveAssignmentMark: api.saveAssignmentMark,
+  };
+});
+
+import TeacherGradebook from '../TeacherGradebook';
+import TeacherAttendance from '../TeacherAttendance';
+import TeacherAssignments from '../TeacherAssignments';
+import type { Batch, EnrolledStudent, Test, TestAttempt } from '../../../types';
+
+const batch: Batch = {
+  id: 'b1',
+  institutionId: 'i1',
+  name: '12A Physics',
+  targetExam: 'JEE Main',
+  standardClass: 'Class 12',
+  teacherName: 'Tanay Teacher',
+  teacherId: 'teacher-1',
+  studentCount: 2,
+  schedule: 'Mon–Fri · 6 pm',
+};
+
+const students: EnrolledStudent[] = [
+  { studentId: 'SC-1', studentName: 'Aarav Sen', batchId: 'b1', enrolledAt: '2026-01-01' },
+  { studentId: 'SC-2', studentName: 'Zoya Khan', batchId: 'b1', enrolledAt: '2026-01-01' },
+];
+
+const test = (id: string, title: string): Test =>
+  ({ id, title, questions: [], durationMinutes: 30, totalMarks: 40, targetExam: 'JEE Main', testType: 'Mock' }) as unknown as Test;
+
+const attempt = (over: Partial<TestAttempt>): TestAttempt =>
+  ({
+    id: 'a',
+    testId: 't1',
+    testTitle: 'Kinematics',
+    userId: 'u',
+    userName: 'Student',
+    userSchoolConnectId: 'SC-1',
+    targetExam: 'JEE Main',
+    startedAt: '2026-02-01T00:00:00.000Z',
+    completedAt: '2026-02-01T01:00:00.000Z',
+    totalQuestions: 10,
+    attemptedQuestions: 10,
+    correctAnswers: 6,
+    incorrectAnswers: 4,
+    unattempted: 0,
+    score: 24,
+    maxScore: 40,
+    accuracy: 60,
+    percentile: null,
+    timeSpentSeconds: 1800,
+    subjectScores: {},
+    questionResponses: {},
+    ...over,
+  }) as TestAttempt;
+
+beforeEach(() => {
+  localStorage.clear();
+  api.fetchClassroom.mockReset().mockResolvedValue({ ok: false, code: 'MIGRATION_MISSING' });
+  api.saveAttendanceDay.mockReset().mockResolvedValue({ ok: true, data: { saved: 2 } });
+  api.createAssignmentOnServer.mockReset().mockImplementation(async (draft: any) => ({
+    ok: true,
+    data: { assignment: { id: 'server-asg-1', created_at: '2026-10-18T00:00:00.000Z', ...draft } },
+  }));
+  api.deleteAssignmentOnServer.mockReset().mockResolvedValue({ ok: true, data: { removed: 'x' } });
+  api.saveAssignmentMark.mockReset().mockResolvedValue({ ok: true, data: { marks: 5 } });
+});
+
+describe('TeacherGradebook', () => {
+  it('renders a dash for a student with no attempt and averages only real marks', () => {
+    render(
+      <TeacherGradebook
+        batches={[batch]}
+        students={students}
+        tests={[test('t1', 'Kinematics'), test('t2', 'Optics')]}
+        attempts={[
+          attempt({ id: 'a1', testId: 't1', userSchoolConnectId: 'SC-1', accuracy: 80 }),
+          attempt({ id: 'a2', testId: 't2', userSchoolConnectId: 'SC-1', accuracy: 60 }),
+          attempt({ id: 'a3', testId: 't1', userSchoolConnectId: 'SC-2', accuracy: 40 }),
+        ]}
+      />,
+    );
+
+    const rows = Array.from(document.querySelectorAll('.gb-grade-table tbody tr'));
+    const aarav = rows.find((row) => row.textContent?.includes('Aarav')) as HTMLElement;
+    const zoya = rows.find((row) => row.textContent?.includes('Zoya')) as HTMLElement;
+
+    expect(within(aarav).getAllByText('70%').length).toBeGreaterThan(0); // (80 + 60) / 2
+    expect(within(zoya).getAllByText('40%').length).toBeGreaterThan(0);
+    // Optics was never attempted: its cell is a dash, not a zero.
+    expect(within(zoya).getAllByText('—').length).toBeGreaterThan(0);
+    const cells = Array.from(zoya.querySelectorAll('td')).map((cell) => cell.textContent);
+    expect(cells).not.toContain('0%');
+  });
+
+  it('offers a CSV export once there is something to export', () => {
+    render(
+      <TeacherGradebook
+        batches={[batch]}
+        students={students}
+        tests={[test('t1', 'Kinematics')]}
+        attempts={[attempt({ id: 'a1', accuracy: 80 })]}
+      />,
+    );
+
+    const exportButton = screen.getByRole('button', { name: /export csv/i }) as HTMLButtonElement;
+    expect(exportButton.disabled).toBe(false);
+  });
+
+  it('explains itself instead of showing an empty grid', () => {
+    render(<TeacherGradebook batches={[batch]} students={students} tests={[]} attempts={[]} />);
+    expect(screen.getByText(/no attempt from this batch yet/i)).toBeTruthy();
+  });
+});
+
+describe('TeacherAttendance', () => {
+  it('cycles a student and saves the register to the account', async () => {
+    render(<TeacherAttendance batches={[batch]} students={students} />);
+
+    const aarav = screen.getByRole('button', { name: /Aarav Sen/i });
+    fireEvent.click(aarav); // present
+    fireEvent.click(aarav); // absent
+    expect(aarav.textContent).toContain('Absent');
+
+    fireEvent.click(screen.getByRole('button', { name: /mark all present/i }));
+    expect(screen.getByRole('button', { name: /Aarav Sen/i }).textContent).toContain('Present');
+
+    const save = screen.getByRole('button', { name: /save register/i }) as HTMLButtonElement;
+    expect(save.disabled).toBe(false);
+    fireEvent.click(save);
+
+    // The local write is immediate; the server push follows.
+    const stored = localStorage.getItem('sc_teacher_records_teacher-1');
+    expect(stored).toBeTruthy();
+    expect(stored).toContain('SC-1');
+    expect(stored).toContain('present');
+
+    await waitFor(() => expect(api.saveAttendanceDay).toHaveBeenCalledTimes(1));
+    const [batchId, , entries] = api.saveAttendanceDay.mock.calls[0];
+    expect(batchId).toBe('b1');
+    expect(entries).toEqual(
+      expect.arrayContaining([{ studentId: 'SC-1', status: 'present' }]),
+    );
+    await waitFor(() => expect(screen.getByText(/register saved to your account/i)).toBeTruthy());
+  });
+
+  it('says plainly when the server is unreachable instead of claiming a sync', async () => {
+    api.saveAttendanceDay.mockResolvedValue({ ok: false, code: 'MIGRATION_MISSING' });
+    render(<TeacherAttendance batches={[batch]} students={students} />);
+
+    fireEvent.click(screen.getByRole('button', { name: /Aarav Sen/i }));
+    fireEvent.click(screen.getByRole('button', { name: /save register/i }));
+
+    await waitFor(() => expect(screen.getByText(/saved on this device only/i)).toBeTruthy());
+    // Still stored locally — a failed request must never lose the register.
+    expect(localStorage.getItem('sc_teacher_records_teacher-1')).toContain('SC-1');
+  });
+
+  it('shows an unmarked register as empty rather than assuming present', () => {
+    render(<TeacherAttendance batches={[batch]} students={students} />);
+    expect(screen.getAllByText('Not marked')).toHaveLength(2);
+    expect(screen.getByRole('button', { name: /save register/i })).toHaveProperty('disabled', true);
+  });
+});
+
+describe('TeacherAssignments', () => {
+  it('creates an assignment with a rubric and caps marks at the rubric total', async () => {
+    render(<TeacherAssignments batches={[batch]} students={students} />);
+
+    fireEvent.change(screen.getByLabelText('Title'), {
+      target: { value: 'Kinematics problem set' },
+    });
+    fireEvent.change(screen.getByLabelText(/criterion 1 maximum marks/i), {
+      target: { value: '10' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: /create assignment/i }));
+
+    await waitFor(() => expect(screen.getByText(/assignments \(1\)/i)).toBeTruthy());
+    // The server id replaces the local one once the push succeeds.
+    await waitFor(() =>
+      expect(localStorage.getItem('sc_teacher_records_teacher-1')).toContain('server-asg-1'),
+    );
+
+    // The marking sheet opens straight after creation.
+    const status = screen.getByLabelText('Aarav Sen submission status') as HTMLSelectElement;
+    fireEvent.change(status, { target: { value: 'graded' } });
+
+    const marks = screen.getByLabelText('Aarav Sen marks') as HTMLInputElement;
+    fireEvent.change(marks, { target: { value: '50' } });
+
+    const stored = localStorage.getItem('sc_teacher_records_teacher-1') || '';
+    expect(stored).toContain('Kinematics problem set');
+    // Clamped to the rubric total of 10.
+    expect(stored).toMatch(/"marks":10/);
+    await waitFor(() => expect(api.saveAssignmentMark).toHaveBeenCalled());
+    const lastMarkCall = api.saveAssignmentMark.mock.calls.at(-1)!;
+    expect(lastMarkCall[1]).toMatchObject({
+      studentId: 'SC-1',
+      status: 'graded',
+      marks: 10,
+    });
+  });
+
+  it('keeps working offline and retries the pending assignment later', async () => {
+    api.createAssignmentOnServer.mockResolvedValue({ ok: false, code: 'NETWORK_ERROR' });
+    render(<TeacherAssignments batches={[batch]} students={students} />);
+
+    fireEvent.change(screen.getByLabelText('Title'), { target: { value: 'Offline set' } });
+    fireEvent.click(screen.getByRole('button', { name: /create assignment/i }));
+
+    await waitFor(() => expect(screen.getByText(/saved on this device/i)).toBeTruthy());
+    const stored = localStorage.getItem('sc_teacher_records_teacher-1') || '';
+    expect(stored).toContain('Offline set');
+    expect(stored).toContain('"pendingSync":true');
+  });
+
+  it('refuses to create an assignment without a title', () => {
+    render(<TeacherAssignments batches={[batch]} students={students} />);
+    fireEvent.click(screen.getByRole('button', { name: /create assignment/i }));
+    expect(screen.getByRole('alert').textContent).toMatch(/title/i);
+  });
+});

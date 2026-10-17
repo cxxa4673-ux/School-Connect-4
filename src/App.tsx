@@ -166,6 +166,38 @@ const ViewFallback: React.FC<{ fill?: boolean }> = ({ fill }) => (
 const FULL_HEIGHT_VIEWS = new Set<AppView>(['doubt-chat', 'chat']);
 
 /**
+ * The teacher portal is a full-bleed surface: the Gradebook design ships its
+ * own sidebar, topbar and page frame, so the shared Navbar/Sidebar must not
+ * render around it. These views all belong to the same portal (the `?view=`
+ * alias only chooses the starting tab).
+ */
+const TEACHER_PORTAL_VIEWS = new Set<AppView>([
+  'teacher-portal',
+  'teacher-batches',
+  'teacher-create-question',
+  'teacher-create-test',
+  'teacher-doubts',
+  'teacher-marketplace',
+]);
+
+const teacherInitialTab = (view: AppView) => {
+  switch (view) {
+    case 'teacher-batches':
+      return 'batches' as const;
+    case 'teacher-create-question':
+      return 'create-question' as const;
+    case 'teacher-create-test':
+      return 'create-test' as const;
+    case 'teacher-doubts':
+      return 'doubts' as const;
+    case 'teacher-marketplace':
+      return 'marketplace' as const;
+    default:
+      return 'overview' as const;
+  }
+};
+
+/**
  * Maps the current AppView (and the active role) to the lazy component that
  * should fill the main content area. Called unconditionally (hooks rule).
  */
@@ -508,6 +540,34 @@ const AppShell: React.FC = () => {
   // Chat views and the platform control room fill the viewport and own their
   // internal scroll areas.
   const isFullHeightView = FULL_HEIGHT_VIEWS.has(currentView);
+
+  // The teacher portal owns the whole window: it renders the Gradebook shell
+  // (sidebar + topbar + page) itself, so the shared chrome is skipped. Role
+  // access is still the same `canUserAccessView` guard the switch above uses.
+  if (TEACHER_PORTAL_VIEWS.has(currentView) && canUserAccessView(currentUser, currentView)) {
+    return (
+      <div className="min-h-dvh bg-slate-950 text-slate-100">
+        {/* The portal replaces the shared chrome, but the honest global
+            notices (sync failure, degraded session, blocked deep link) must
+            still be able to speak. They render above the Gradebook shell. */}
+        <SyncErrorBanner />
+        <SessionNoticeBanner />
+        <BlockedViewNotice />
+        <Suspense fallback={<ViewFallback />}>
+          <TeacherDashboard initialTab={teacherInitialTab(currentView)} />
+        </Suspense>
+        <OfflineIndicator />
+        <AuthModal />
+        <ProfileModal />
+        {isAuthenticated && <PlatformNotificationListener />}
+        {showAssistant && (
+          <Suspense fallback={null}>
+            <ConnectAIAssistant />
+          </Suspense>
+        )}
+      </div>
+    );
+  }
 
   return (
     // Fixed viewport-height shell: the PAGE never scrolls. The sidebar stays
