@@ -80,7 +80,7 @@ export const MindMapLibrary: React.FC<MindMapLibraryProps> = ({ classLevel, subj
 
   if (!chapters.length) return null;
 
-  const sections = record ? splitMindMapSections(record.map) : null;
+  const sections = record ? splitMindMapSections(record) : null;
   const [sheet, setSheet] = useState<'map' | 'guide'>('map');
   useEffect(() => {
     // A chapter without learning branches can only show the map.

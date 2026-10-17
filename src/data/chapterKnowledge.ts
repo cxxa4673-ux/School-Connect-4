@@ -47,7 +47,13 @@ export interface ChapterKnowledge {
   exams: string[];
   weightage?: string;
   summary: string;
+  /** The mind map: theory only, written for quick revision. */
   map: KnowledgeMapNode;
+  /**
+   * Optional plain-language help (story, worked example, self-test, glossary).
+   * Kept out of `map` on purpose — a mind map is for recall, not first learning.
+   */
+  guide?: KnowledgeMapNode[];
   formulas: KnowledgeFormula[];
   notes: KnowledgeNoteSection[];
   mistakes: string[];

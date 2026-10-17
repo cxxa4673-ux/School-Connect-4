@@ -1,106 +1,338 @@
 [
   {
     "id": "chem-basic-concepts",
-    "subject": "Chemistry",
     "chapter": "Some Basic Concepts of Chemistry",
     "aliases": [
-      "Some Basic Concepts",
-      "Mole Concept"
+      "Some Basic Concepts of Chemistry",
+      "Mole Concept",
+      "Stoichiometry"
     ],
-    "classLevel": "Class 11",
-    "exams": [
-      "JEE Main",
-      "NEET UG"
-    ],
-    "weightage": "JEE Main 1 Q · NEET 1–2 Q (foundation for all numericals)",
-    "summary": "Mole concept is the arithmetic engine of chemistry: moles ↔ mass ↔ particles ↔ gas volume, limiting reagent, percentage composition, empirical formula and the four concentration units. Every physical-chemistry numerical uses it.",
+    "weightage": "JEE Main 1-2 Q · NEET 2 Q · Boards 5-7 marks",
+    "summary": "Mole concept poore chemistry ki neev hai: mass, particles aur volume ko ek hi unit me badalna. Chapter chhota lagta hai par har aage ke chapter me yahi hisaab kaam aata hai — isliye ise pakka karna zaroori hai.",
     "map": {
-      "label": "Mole Concept",
+      "label": "Some Basic Concepts of Chemistry — Chapter Map",
       "children": [
         {
-          "label": "Mole",
+          "label": "Matter ki classification",
+          "note": "Shudh padarth aur mixture — aur unke andar ke bhed.",
           "children": [
             {
-              "label": "n = mass/M = N/N_A = V/22.4 L (STP)"
+              "label": "Matter do tarah ka hota hai: shudh padarth (element, compound) aur mixture"
             },
             {
-              "label": "N_A = 6.022 × 10²³"
+              "label": "Element: ek hi tarah ke atom (Fe, O₂); compound: do ya zyada element fixed ratio me"
             },
             {
-              "label": "Molar volume 22.4 L at STP (0 °C, 1 bar ≈ 22.7 L)"
+              "label": "Homogeneous mixture: ek hi phase dikhta hai (namak ka paani); heterogeneous me alag-alag (mitti-paani)"
+            },
+            {
+              "label": "Mixture ko physical methods se alag kar sakte hain, compound ko chemical se"
+            },
+            {
+              "label": "Compound ka composition hamesha fixed hota hai (law of definite proportions)"
+            },
+            {
+              "label": "Shudh padarth ka melting/boiling point fixed hota hai, mixture ka nahi"
+            },
+            {
+              "label": "Saare separation techniques (filtration, distillation, chromatography) mixture ke liye hain"
             }
           ]
         },
         {
-          "label": "Laws",
+          "label": "Measurement aur significant figures",
+          "note": "Sahi number likhna bhi marks deta hai.",
           "children": [
             {
-              "label": "Conservation of mass"
+              "label": "SI base units: kilogram (mass), metre (length), second (time), mole (amount), kelvin (temperature)"
             },
             {
-              "label": "Definite & multiple proportions"
+              "label": "Significant figures: non-zero digits hamesha count hote hain; beech ke zeros bhi"
             },
             {
-              "label": "Gay-Lussac & Avogadro"
+              "label": "Leading zeros count nahi hote (0.0025 me 2 sig figs)"
+            },
+            {
+              "label": "Trailing zeros decimal ke baad count hote hain (2.500 → 4 sig figs)"
+            },
+            {
+              "label": "Addition/subtraction me decimal places ka minimum dekhte hain; multiplication me sig figs ka"
+            },
+            {
+              "label": "Scientific notation me precision saaf dikhti hai (1.20 × 10³ vs 1.2 × 10³)"
+            },
+            {
+              "label": "Exact numbers (counting, definitions) me infinite sig figs maane jaate hain"
             }
           ]
         },
         {
-          "label": "Formulae",
+          "label": "Mole ka concept",
+          "note": "Ek bridge jo mass ko particles se jodta hai.",
           "children": [
             {
-              "label": "% composition"
+              "label": "Mole: 6.022 × 10²³ (Avogadro number) particles ka group"
             },
             {
-              "label": "Empirical from % → moles → ratio"
+              "label": "Mole ka faayda: atoms/molecules ginne ke bajaye group me ginna"
             },
             {
-              "label": "Molecular = n × empirical, n = M/M_emp"
+              "label": "Molar mass: 1 mole substance ka gramme me mass (numerically atomic/molecular mass ke barabar)"
+            },
+            {
+              "label": "Moles n = mass / molar mass; particles = n × 6.022 × 10²³"
+            },
+            {
+              "label": "Gases ke liye: 1 mole ideal gas STP pe 22.4 L (0°C, 1 atm)"
+            },
+            {
+              "label": "Molarity aur molality ke liye mole zaroori hai (aage ke chapters ka base)"
+            },
+            {
+              "label": "Ek mole me always Avogadro number particles — chahe element ho ya compound"
             }
           ]
         },
         {
-          "label": "Stoichiometry",
+          "label": "Atomic aur molecular mass",
+          "note": "Relative mass carbon-12 ke hisaab se.",
           "children": [
             {
-              "label": "Balanced equation → mole ratio"
+              "label": "Atomic mass unit (u): carbon-12 atom ke mass ka 1/12"
             },
             {
-              "label": "Limiting reagent: smallest moles/coefficient"
+              "label": "Atomic mass = ek atom ka average mass (isotopes ka weighted average)"
             },
             {
-              "label": "% yield = actual/theoretical × 100"
+              "label": "Molecular mass = molecule ke saare atoms ka mass sum"
+            },
+            {
+              "label": "Formula mass ionic compounds ke liye use hota hai (molecule nahi banta)"
+            },
+            {
+              "label": "Average atomic mass isotopes aur unki abundance se nikalta hai"
+            },
+            {
+              "label": "Gram atomic mass = molar mass in grams (numerically equal)"
+            },
+            {
+              "label": "Isotopes ka average lena zaroori hai — chlorine ka 35.5 isi ka example hai"
             }
           ]
         },
         {
-          "label": "Concentration",
+          "label": "Percentage composition aur empirical formula",
+          "note": "Formula se mass % aur mass % se formula.",
           "children": [
             {
-              "label": "Molarity M = n/V(L), T-dependent"
+              "label": "Mass % of element = (element ka mass / compound ka molar mass) × 100"
             },
             {
-              "label": "Molality m = n/kg solvent"
+              "label": "Empirical formula: sabse simple whole-number ratio of atoms"
             },
             {
-              "label": "Mole fraction, ppm, % w/w, w/v"
+              "label": "Molecular formula = empirical formula × n, jahan n = molar mass / empirical formula mass"
             },
             {
-              "label": "Dilution M₁V₁ = M₂V₂"
+              "label": "Mass % se empirical formula nikalne ke steps: % → moles → divide by smallest → whole numbers"
             },
             {
-              "label": "Normality N = M × n-factor"
+              "label": "Combustion analysis: CO₂ aur H₂O se C aur H ka mass nikalta hai"
+            },
+            {
+              "label": "Empirical formula se molecular formula alag ho sakta hai (glucose CH₂O → C₆H₁₂O₆)"
+            },
+            {
+              "label": "Formula nikalte waqt oxygen ka mass subtraction se nikalta hai (baaki elements ka mass ghatao)"
             }
           ]
         },
         {
-          "label": "Equivalents",
+          "label": "Stoichiometry aur limiting reagent",
+          "note": "Balanced equation ka matlab hi mole ratio hai.",
           "children": [
             {
-              "label": "Equivalent mass = M/n-factor"
+              "label": "Balanced equation coefficients mole ratio dete hain, mass ratio nahi"
             },
             {
-              "label": "Milliequivalents balance in titration"
+              "label": "Stoichiometric calculation ke steps: mass → moles → ratio → moles → mass"
+            },
+            {
+              "label": "Limiting reagent: jo pehle khatam ho jaaye; reaction ki maatra wahin decide karta hai"
+            },
+            {
+              "label": "Excess reagent: jo bach jaaye; product ki maatra pe koi asar nahi"
+            },
+            {
+              "label": "Limiting reagent nikaalne ke liye har reactant ke moles ko uske coefficient se divide karo — sabse chhota value wala limiting hai"
+            },
+            {
+              "label": "Theoretical yield: limiting reagent se nikalne wala maximum product"
+            },
+            {
+              "label": "Percentage yield = (actual yield / theoretical yield) × 100"
+            }
+          ]
+        },
+        {
+          "label": "Concentration ke units",
+          "note": "Solution me kitna solute — 4 tareeke.",
+          "children": [
+            {
+              "label": "Mass % = (mass solute / mass solution) × 100"
+            },
+            {
+              "label": "Molarity (M) = moles solute / litre solution — temperature pe thoda badalta hai"
+            },
+            {
+              "label": "Molality (m) = moles solute / kg solvent — temperature se independent"
+            },
+            {
+              "label": "Mole fraction (x) = moles of component / total moles; sum hamesha 1"
+            },
+            {
+              "label": "ppm = parts per million — bahut dilute solutions ke liye"
+            },
+            {
+              "label": "Dilution: M₁V₁ = M₂V₂ (moles constant rehte hain)"
+            },
+            {
+              "label": "Molarity aur molality me conversion ke liye solution ki density chahiye"
+            }
+          ]
+        },
+        {
+          "label": "Laws of chemical combination",
+          "note": "Purane experiments se bane 5 niyam.",
+          "children": [
+            {
+              "label": "Law of conservation of mass: mass na banti na khatam hoti (Lavoisier)"
+            },
+            {
+              "label": "Law of definite proportions: ek compound me elements ka ratio fixed hota hai (Proust)"
+            },
+            {
+              "label": "Law of multiple proportions: do elements ke multiple compounds me mass ratio simple whole numbers me hota hai"
+            },
+            {
+              "label": "Gay-Lussac ka law: gases volume simple whole-number ratio me react karti hain"
+            },
+            {
+              "label": "Avogadro ka law: same T aur P pe equal volumes me equal molecules"
+            },
+            {
+              "label": "Dalton ka atomic theory in laws ko explain karta hai"
+            },
+            {
+              "label": "In laws ne hi mole concept ka raasta banaya"
+            }
+          ]
+        },
+        {
+          "label": "Numericals ka pattern",
+          "note": "Kaun sa formula kab — chain banao.",
+          "children": [
+            {
+              "label": "Mass di ho to moles = mass/molar mass; phir Avogadro number se particles"
+            },
+            {
+              "label": "Gases: moles se volume = n × 22.4 L (STP pe)"
+            },
+            {
+              "label": "Limiting reagent: dono reactants ke moles/coefficient compare karo"
+            },
+            {
+              "label": "Mass % se empirical formula: % → /atomic mass → /smallest → × se whole number"
+            },
+            {
+              "label": "Dilution: M₁V₁ = M₂V₂; mixing: M_f = (M₁V₁ + M₂V₂)/(V₁ + V₂)"
+            },
+            {
+              "label": "Percentage yield: (actual/theoretical) × 100"
+            },
+            {
+              "label": "Sig figs ka dhyan answer me rakho — warna marks kat jaate hain"
+            }
+          ]
+        },
+        {
+          "label": "Confusions aur exam traps",
+          "note": "Mole concept me chhoti galtiyan badi ho jaati hain.",
+          "children": [
+            {
+              "label": "Moles nikaalte waqt molar mass galat lena (H₂O = 18, par O₂ = 32; often mix)"
+            },
+            {
+              "label": "Limiting reagent ko \"kam mass wala\" samajhna — moles/coefficient dekhna hota hai"
+            },
+            {
+              "label": "Molarity aur molality me confuse hona (solution vs solvent ka mass/volume)"
+            },
+            {
+              "label": "STP ki condition yaad rakho: 0°C aur 1 atm; 22.4 L sirf ideal gas ke liye"
+            },
+            {
+              "label": "Empirical formula me ratio ko round karne se pehle whole number check karo (1.5 → 3/2 → ×2)"
+            },
+            {
+              "label": "Mass % me solution ka mass lena hota hai, solvent ka nahi"
+            },
+            {
+              "label": "Significant figures answer me maintain karo — calculator ka pura number mat likho"
+            },
+            {
+              "label": "Theoretical yield hamesha actual se bada ya barabar hota hai (100% se zyada possible nahi)"
+            }
+          ]
+        },
+        {
+          "label": "Real life aur lab",
+          "note": "Mole concept rozana ki chemistry hai.",
+          "children": [
+            {
+              "label": "Dawa ki dose moles/millimoles me calculate hoti hai"
+            },
+            {
+              "label": "Khaane ka nutrition label grams me hota hai — moles me conversion se reactions samajh aate hain"
+            },
+            {
+              "label": "Petrol ka combustion stoichiometry se hi engine design hota hai"
+            },
+            {
+              "label": "Water treatment me ppm me chlorine daala jaata hai"
+            },
+            {
+              "label": "Fertiliser me N-P-K ka ratio mass % ka hisaab hai"
+            },
+            {
+              "label": "Cooking me baking soda aur acid ka ratio bhi stoichiometry hai"
+            }
+          ]
+        },
+        {
+          "label": "Formulas ek nazar me",
+          "note": "Poore chapter ke core formulas.",
+          "children": [
+            {
+              "label": "n = mass / molar mass = V(L)/22.4 (STP gas) = N/6.022×10²³"
+            },
+            {
+              "label": "Molarity M = n/V(L); Molality m = n/kg solvent"
+            },
+            {
+              "label": "Mass % = (mass solute/mass solution) × 100"
+            },
+            {
+              "label": "Mole fraction x_A = n_A/(n_A+n_B)"
+            },
+            {
+              "label": "Dilution: M₁V₁ = M₂V₂"
+            },
+            {
+              "label": "Empirical formula = simplest ratio; molecular = empirical × n"
+            },
+            {
+              "label": "Percentage yield = actual/theoretical × 100"
             }
           ]
         }
@@ -108,192 +340,471 @@
     },
     "formulas": [
       {
-        "name": "Mole relations",
-        "expr": "n = w/M = N/N_A = V_STP/22.4 L",
-        "note": "For gases only the volume relation"
+        "name": "Moles from mass",
+        "expr": "n = m / M",
+        "note": "M = molar mass (g/mol)"
+      },
+      {
+        "name": "Particles from moles",
+        "expr": "N = n × 6.022 × 10²³",
+        "note": "Avogadro number"
+      },
+      {
+        "name": "Moles of gas at STP",
+        "expr": "n = V(L) / 22.4",
+        "note": "Sirf 0°C, 1 atm aur ideal gas"
       },
       {
         "name": "Molarity",
-        "expr": "M = n_solute / V_solution (L);  M₁V₁ = M₂V₂ for dilution",
-        "note": "Changes with temperature (volume expands)"
+        "expr": "M = n / V(L)",
+        "note": "Volume solution ka, solvent ka nahi"
       },
       {
         "name": "Molality",
-        "expr": "m = n_solute / mass_solvent (kg)",
-        "note": "Temperature independent"
-      },
-      {
-        "name": "Molarity ↔ molality",
-        "expr": "m = 1000 M / (1000 d − M·M_solute)",
-        "note": "d in g/mL"
+        "expr": "m = n / mass of solvent (kg)",
+        "note": "Temperature se independent"
       },
       {
         "name": "Mole fraction",
-        "expr": "x_A = n_A/(n_A + n_B);  Σx = 1",
-        "note": "For dilute aqueous: x_solute ≈ m × 18/1000"
+        "expr": "x_A = n_A / (n_A + n_B)",
+        "note": "Sabhi fractions ka sum 1"
       },
       {
-        "name": "Percentage composition",
-        "expr": "% element = (atoms × atomic mass / molar mass) × 100",
-        "note": "Empirical formula from % via moles"
+        "name": "Mass percentage",
+        "expr": "% = (mass solute / mass solution) × 100",
+        "note": "Solution = solute + solvent"
       },
       {
-        "name": "Limiting reagent",
-        "expr": "Divide moles by stoichiometric coefficient; smallest value limits",
-        "note": "Product moles = limiting moles × ratio"
+        "name": "Dilution",
+        "expr": "M₁V₁ = M₂V₂",
+        "note": "Moles constant rehte hain"
       },
       {
-        "name": "Equivalents",
-        "expr": "Equivalents = w/E = n × n-factor;  N = M × n-factor;  N₁V₁ = N₂V₂",
-        "note": "n-factor: acid basicity, base acidity, e⁻ change in redox"
+        "name": "Average atomic mass",
+        "expr": "Σ(isotope mass × fractional abundance)",
+        "note": "Chlorine 35.5 isi se"
       },
       {
-        "name": "Molar mass from vapour density",
-        "expr": "M = 2 × VD",
-        "note": "Relative to H₂"
+        "name": "Empirical to molecular",
+        "expr": "Molecular = (Empirical) × n, n = M/M_empirical",
+        "note": "n poora number hota hai"
+      },
+      {
+        "name": "Percentage yield",
+        "expr": "η = (actual yield / theoretical yield) × 100",
+        "note": "100% se zyada nahi ho sakta"
       }
     ],
     "notes": [
       {
-        "heading": "Solving stoichiometry",
+        "heading": "Chapter ka skeleton",
         "points": [
-          "Convert everything to moles first, use the balanced equation, convert back at the end.",
-          "Percent purity: only the pure part reacts; percent yield compares actual to theoretical product.",
-          "For gases at the same T and P, volume ratios = mole ratios (Gay-Lussac)."
+          "Matter ki classification → measurement → mole → atomic/molecular mass → % composition → stoichiometry → concentration.",
+          "Sab kuch ek hi idea pe khada hai: mole ek bridge hai jo mass, particles aur volume ko jodta hai.",
+          "Aage ke har chapter (solutions, equilibrium, electrochemistry) me mole ka hisaab chahiye — isliye ise pakka karo."
         ]
       },
       {
-        "heading": "Concentration conversions",
+        "heading": "Limiting reagent ka tarika",
         "points": [
-          "Given molarity and density you can get molality, mole fraction and % w/w — practise the triangle.",
-          "1 ppm = 1 mg per kg (≈ 1 mg per L for dilute aqueous solutions).",
-          "Mixing solutions: total moles conserved, M_final = (M₁V₁ + M₂V₂)/(V₁ + V₂)."
+          "Har reactant ke moles ko uske coefficient se divide karo.",
+          "Sabse chhota value wala reactant limiting hai — wahi reaction rokta hai.",
+          "Product ki maatra hamesha limiting reagent se nikalti hai, excess se nahi."
         ]
       },
       {
-        "heading": "Significant numbers to memorise",
+        "heading": "Empirical formula nikaalne ka order",
         "points": [
-          "Atomic masses: H 1, C 12, N 14, O 16, Na 23, Mg 24, Al 27, S 32, Cl 35.5, K 39, Ca 40, Fe 56, Cu 63.5, Zn 65, Ag 108, I 127, Ba 137.",
-          "1 amu = 1.66 × 10⁻²⁴ g; 1 mole of any gas at STP occupies 22.4 L.",
-          "Water: 18 g/mol, 1 L ≈ 55.5 mol."
+          "% → moles (mass ko atomic mass se divide) → smallest se divide → whole number ratio → empirical formula.",
+          "Molecular formula ke liye molar mass chahiye: n = M/M_empirical.",
+          "Oxygen ka mass compound ke total mass se baaki elements ghata kar nikaalte hain."
+        ]
+      },
+      {
+        "heading": "Real-life connections",
+        "points": [
+          "Dawa ki dose aur IV fluid ki concentration moles me calculate hoti hai.",
+          "Petrol/diesel ka combustion stoichiometry engine efficiency se juda hai.",
+          "Water treatment me chlorine ppm me daala jaata hai.",
+          "Fertiliser ka N-P-K ratio mass percentage ka hisaab hai."
         ]
       }
     ],
     "mistakes": [
-      "Using solution volume in litres for molality (it needs kilograms of solvent).",
-      "Forgetting to balance the equation before taking mole ratios.",
-      "Confusing 22.4 L with molar volume at room temperature (24.5 L at 25 °C)."
+      "Molar mass me element ke atom count ko ignore karna (O₂ ka 32, O ka 16).",
+      "Limiting reagent ko kam mass wala reactant samajhna — moles/coefficient dekhna hote hain.",
+      "Molarity me solution ka volume aur molality me solvent ka mass na lena.",
+      "Significant figures answer me maintain na karna."
     ],
     "strategy": [
-      "Spend 3 days here before any other physical chemistry — it pays back in every chapter.",
-      "Practise 30 mixed numericals on limiting reagent and concentration conversion.",
-      "Learn the equivalent concept early; it shortens redox and titration problems."
+      "Mole ke teen roop (mass, particles, volume) ek card pe likho aur roz 5 conversions karo.",
+      "Limiting reagent ke 10 numericals solve karo — NEET me har saal aata hai.",
+      "Empirical/molecular formula ke 5 questions karo (combustion analysis ke saath).",
+      "Concentration units ka table banao — molarity, molality, mole fraction, mass %."
+    ],
+    "subject": "Chemistry",
+    "classLevel": "Class 11",
+    "exams": [
+      "JEE Main",
+      "NEET UG",
+      "CBSE Class 11"
     ]
   },
   {
     "id": "chem-structure-of-atom",
-    "subject": "Chemistry",
     "chapter": "Structure of Atom",
     "aliases": [
-      "Atomic Structure"
+      "Structure of Atom",
+      "Atomic Structure",
+      "Quantum Numbers"
     ],
-    "classLevel": "Class 11",
-    "exams": [
-      "JEE Main",
-      "NEET UG"
-    ],
-    "weightage": "JEE Main 1 Q · NEET 1–2 Q",
-    "summary": "From Bohr's model (energy, radius, velocity, spectral lines) to quantum numbers, orbitals, electronic configuration and the exceptions. Hydrogen-like numericals and quantum-number counting dominate.",
+    "weightage": "JEE Main 2 Q · NEET 2 Q · Boards 6-8 marks",
+    "summary": "Atom ke andar electron kahan hai — Rutherford se Bohr, phir quantum mechanics ke orbitals. Chapter ka core: quantum numbers, electronic configuration aur photoelectric/Bohr numericals.",
     "map": {
-      "label": "Structure of Atom",
+      "label": "Structure of Atom — Chapter Map",
       "children": [
         {
-          "label": "Subatomic particles",
+          "label": "Subatomic particles aur discovery",
+          "note": "Electron, proton aur neutron kaise mile.",
           "children": [
             {
-              "label": "Cathode rays, e/m (Thomson)"
+              "label": "Electron (Thomson, cathode rays): charge −1.6 × 10⁻¹⁹ C, mass 9.1 × 10⁻³¹ kg"
             },
             {
-              "label": "Rutherford: nucleus, scattering"
+              "label": "Proton (Goldstein, canal rays): charge +1.6 × 10⁻¹⁹ C, mass 1.67 × 10⁻²⁷ kg"
             },
             {
-              "label": "Isotopes, isobars, isotones"
+              "label": "Neutron (Chadwick): charge zero, mass proton ke lagbhag barabar"
+            },
+            {
+              "label": "Atom electrically neutral: electrons = protons"
+            },
+            {
+              "label": "Mass number A = protons + neutrons; atomic number Z = protons"
+            },
+            {
+              "label": "Isotopes: same Z, different A (¹H, ²H, ³H)"
+            },
+            {
+              "label": "Isobars: same A, different Z (⁴⁰Ar, ⁴⁰Ca)"
             }
           ]
         },
         {
-          "label": "Bohr model",
+          "label": "Thomson aur Rutherford ke models",
+          "note": "Pehle plum pudding, phir nucleus.",
           "children": [
             {
-              "label": "rₙ = 0.529 n²/Z Å"
+              "label": "Thomson model: electron positive sphere me embedded (plum pudding) — alpha scattering explain nahi kar paya"
             },
             {
-              "label": "Eₙ = −13.6 Z²/n² eV"
+              "label": "Rutherford gold foil: zyada alpha particles seedhe, kuch bade angle pe — nucleus chhota aur dense"
             },
             {
-              "label": "vₙ = 2.18 × 10⁶ Z/n m/s"
+              "label": "Nucleus ka size ~10⁻¹⁵ m, atom ~10⁻¹⁰ m — bahut khaali jagah"
             },
             {
-              "label": "mvr = nh/2π"
+              "label": "Rutherford ki dikkat: ghoomta electron radiation dega aur nucleus me gir jaayega"
+            },
+            {
+              "label": "Isliye atom stable nahi rehta — naya model chahiye tha"
+            },
+            {
+              "label": "Rutherford ne nucleus ka positive charge aur mass ka concentration bataya"
+            },
+            {
+              "label": "Model ki limitation ne Bohr ke quantised orbits ka raasta khola"
             }
           ]
         },
         {
-          "label": "Spectra",
+          "label": "Bohr model aur uske postulates",
+          "note": "Sirf kuch orbits allowed — radiation sirf jump pe.",
           "children": [
             {
-              "label": "1/λ = R Z²(1/n₁² − 1/n₂²)"
+              "label": "Electron certain stationary orbits me ghoomta hai, bina radiation diye"
             },
             {
-              "label": "Lyman UV, Balmer visible, Paschen IR"
+              "label": "Angular momentum quantised: mvr = nh/2π"
             },
             {
-              "label": "Lines from level n: n(n−1)/2"
-            }
-          ]
-        },
-        {
-          "label": "Wave–particle",
-          "children": [
-            {
-              "label": "Photoelectric: KE = hν − φ"
+              "label": "Orbit ki energy fixed hoti hai; jump ke waqt hi photon nikalta ya absorb hota hai"
             },
             {
-              "label": "de Broglie λ = h/mv = h/√(2mKE)"
+              "label": "hν = E₂ − E₁ (energy difference hi photon ki frequency deta hai)"
             },
             {
-              "label": "Heisenberg Δx·Δp ≥ h/4π"
+              "label": "Bohr model hydrogen ke liye bahut sahi chalta hai, multi-electron ke liye nahi"
+            },
+            {
+              "label": "Centripetal force Coulomb force se aata hai: ke²/r² = mv²/r"
+            },
+            {
+              "label": "Bohr model ne hydrogen spectrum ki series explain kar di"
             }
           ]
         },
         {
           "label": "Quantum numbers",
+          "note": "Chaar numbers jo electron ka pura address dete hain.",
           "children": [
             {
-              "label": "n, l (0…n−1), m (−l…+l), s (±½)"
+              "label": "Principal quantum number (n): shell aur energy level (1, 2, 3...)"
             },
             {
-              "label": "Orbitals: n², electrons: 2n²"
+              "label": "Azimuthal (l): subshell shape, l = 0 se n−1 (s, p, d, f)"
             },
             {
-              "label": "Nodes: radial n−l−1, angular l, total n−1"
+              "label": "Magnetic (m_l): orbital ka orientation, m_l = −l se +l tak (2l+1 values)"
             },
             {
-              "label": "Shapes: s sphere, p dumbbell, d clover (dz² doughnut)"
+              "label": "Spin (m_s): electron ka spin, +½ ya −½"
+            },
+            {
+              "label": "Orbitals ki ginti: l ke liye (2l+1) orbitals; ek orbital me max 2 electron"
+            },
+            {
+              "label": "Subshell me max electrons: 2(2l+1) → s:2, p:6, d:10, f:14"
+            },
+            {
+              "label": "Pauli exclusion: kisi bhi orbital me do electron ke chaar quantum numbers same nahi ho sakte"
             }
           ]
         },
         {
-          "label": "Configuration",
+          "label": "Orbitals aur shapes",
+          "note": "s spherical, p dumbbell — aur probability ka matlab.",
           "children": [
             {
-              "label": "Aufbau (n + l rule), Pauli, Hund"
+              "label": "Orbital electron ka probability distribution hai, koi fixed path nahi"
             },
             {
-              "label": "Exceptions: Cr 3d⁵4s¹, Cu 3d¹⁰4s¹"
+              "label": "s orbital spherical; p orbital dumbbell (teen: p_x, p_y, p_z)"
             },
             {
-              "label": "Magnetic moment √(n(n+2)) BM"
+              "label": "d orbitals paanch (cloverleaf types), f saat"
+            },
+            {
+              "label": "Radial probability: nucleus pe zero (1s ke liye bhi), bahar maximum"
+            },
+            {
+              "label": "Nodes: radial nodes = n − l − 1, angular nodes = l, total = n − 1"
+            },
+            {
+              "label": "Orbital ki energy multi-electron atoms me n + l rule se: kam (n+l) pehle bharta hai"
+            },
+            {
+              "label": "Aufbau principle: lowest energy orbital pehle bharta hai"
+            }
+          ]
+        },
+        {
+          "label": "Electronic configuration ke rules",
+          "note": "Kaun sa electron kahan baithta hai.",
+          "children": [
+            {
+              "label": "Aufbau: kam energy wala orbital pehle bharta hai (1s, 2s, 2p, 3s, 3p, 4s, 3d...)"
+            },
+            {
+              "label": "Pauli exclusion: ek orbital me maximum 2 electron (opposite spin)"
+            },
+            {
+              "label": "Hund ka rule: degenerate orbitals me pehle ek-ek electron same spin se, phir pairing"
+            },
+            {
+              "label": "Cr (3d⁵4s¹) aur Cu (3d¹⁰4s¹) exceptions — half/full filled stability"
+            },
+            {
+              "label": "4s 3d se pehle bharta hai par ionisation me 4s pehle nikalta hai"
+            },
+            {
+              "label": "Noble gas notation se configuration chhota likha jaata hai ([Ar]3d⁵4s¹)"
+            },
+            {
+              "label": "Excited state configurations bhi possible hain — ground state sabse stable"
+            }
+          ]
+        },
+        {
+          "label": "Photoelectric effect aur Planck",
+          "note": "Light ki energy packets me aati hai.",
+          "children": [
+            {
+              "label": "Planck: energy quantised hai, E = hν (h = 6.626 × 10⁻³⁴ J·s)"
+            },
+            {
+              "label": "Photoelectric effect: light padne se electron nikalte hain, par threshold frequency ke baad hi"
+            },
+            {
+              "label": "Einstein: ek photon ek electron — hν = φ + K_max"
+            },
+            {
+              "label": "Intensity badhne se electron ki sankhya badhti hai, energy nahi"
+            },
+            {
+              "label": "Frequency badhne se electron ki kinetic energy badhti hai"
+            },
+            {
+              "label": "Classical wave theory yeh observations explain nahi kar paati"
+            },
+            {
+              "label": "Photon ka momentum p = h/λ (de Broglie ka base)"
+            }
+          ]
+        },
+        {
+          "label": "Hydrogen spectrum",
+          "note": "Ek transition, ek line — series me grouped.",
+          "children": [
+            {
+              "label": "Lyman series (n₁=1): UV region; Balmer (n₁=2): visible; Paschen (n₁=3): IR"
+            },
+            {
+              "label": "1/λ = R(1/n₁² − 1/n₂²), R = 1.097 × 10⁷ m⁻¹"
+            },
+            {
+              "label": "Series limit (shortest λ) jab n₂ → ∞"
+            },
+            {
+              "label": "Bohr model series ko exactly explain karta hai (hydrogen ke liye)"
+            },
+            {
+              "label": "Har line ek specific energy difference se aati hai"
+            },
+            {
+              "label": "Spectrum se element ki pehchaan hoti hai (fingerprint)"
+            }
+          ]
+        },
+        {
+          "label": "Heisenberg aur de Broglie",
+          "note": "Position aur momentum ek saath exact nahi.",
+          "children": [
+            {
+              "label": "de Broglie: har particle ki wave hoti hai, λ = h/mv"
+            },
+            {
+              "label": "Electron ki wave nature Davisson-Germer experiment se prove hui"
+            },
+            {
+              "label": "Heisenberg uncertainty: Δx·Δp ≥ h/4π — position aur momentum dono exact nahi"
+            },
+            {
+              "label": "Isliye \"orbit\" ki jagah \"orbital\" (probability) concept aaya"
+            },
+            {
+              "label": "Uncertainty macroscopic objects pe negligible hoti hai (mass zyada)"
+            },
+            {
+              "label": "Quantum mechanics orbital ko wave function se describe karta hai"
+            },
+            {
+              "label": "Bohr ka model ek transition step tha, final picture nahi"
+            }
+          ]
+        },
+        {
+          "label": "Numericals ka pattern",
+          "note": "Kaun sa formula kab.",
+          "children": [
+            {
+              "label": "Bohr energy: Eₙ = −13.6 Z²/n² eV; radius r = 0.529 n²/Z Å"
+            },
+            {
+              "label": "Transition wavelength: 1/λ = RZ²(1/n₁² − 1/n₂²)"
+            },
+            {
+              "label": "Photon energy se wavelength: λ(nm) = 1240/E(eV)"
+            },
+            {
+              "label": "de Broglie: λ = h/mv = h/√(2meV)"
+            },
+            {
+              "label": "Quantum numbers se orbital count: (2l+1) aur max electrons 2(2l+1)"
+            },
+            {
+              "label": "n + l rule se orbital energy order"
+            },
+            {
+              "label": "Heisenberg: Δx·Δp ka product h/4π se bada ya barabar"
+            }
+          ]
+        },
+        {
+          "label": "Confusions aur exam traps",
+          "note": "Atomic structure me rules aur exceptions ki galtiyan.",
+          "children": [
+            {
+              "label": "4s 3d se pehle bharta hai par nikalte waqt 4s pehle jaata hai — dono yaad rakho"
+            },
+            {
+              "label": "Bohr model sirf one-electron species ke liye hai, multi-electron ke liye nahi"
+            },
+            {
+              "label": "Orbital ka shape aur orbit ka path alag cheez hain (orbital probability hai)"
+            },
+            {
+              "label": "Hund ka rule pairing pehle nahi karta — pehle single electrons"
+            },
+            {
+              "label": "l = 0,1,2,3 hi s,p,d,f hain; l = n possible nahi"
+            },
+            {
+              "label": "m_l ki values −l se +l tak hoti hain (total 2l+1)"
+            },
+            {
+              "label": "Photoelectric me intensity se energy nahi badhti, electron count badhta hai"
+            },
+            {
+              "label": "Spectrum me Balmer visible hai, Lyman UV — swap mat karo"
+            }
+          ]
+        },
+        {
+          "label": "Real life aur applications",
+          "note": "Atomic structure se hi modern science shuru hoti hai.",
+          "children": [
+            {
+              "label": "Spectroscopy se stars aur elements ki pehchaan hoti hai"
+            },
+            {
+              "label": "LASER aur atomic clock energy levels ke transition pe chalte hain"
+            },
+            {
+              "label": "MRI me nuclear spin ka concept use hota hai"
+            },
+            {
+              "label": "Semiconductors me band theory orbitals ke overlap se banti hai (aage ka chapter)"
+            },
+            {
+              "label": "X-ray crystallography atom ke arrangement padhne me use hoti hai"
+            }
+          ]
+        },
+        {
+          "label": "Formulas ek nazar me",
+          "note": "Core formulas — condition ke saath.",
+          "children": [
+            {
+              "label": "Eₙ = −13.6 Z²/n² eV; rₙ = 0.529 n²/Z Å"
+            },
+            {
+              "label": "1/λ = RZ²(1/n₁² − 1/n₂²)"
+            },
+            {
+              "label": "E = hν = hc/λ; p = h/λ"
+            },
+            {
+              "label": "λ = h/mv; λ = h/√(2meV)"
+            },
+            {
+              "label": "Max electrons in subshell = 2(2l+1)"
+            },
+            {
+              "label": "Nodes: radial n−l−1, angular l"
+            },
+            {
+              "label": "Δx·Δp ≥ h/4π"
             }
           ]
         }
@@ -301,86 +812,119 @@
     },
     "formulas": [
       {
-        "name": "Bohr radius & energy",
-        "expr": "rₙ = 52.9 n²/Z pm;  Eₙ = −13.6 Z²/n² eV = −2.18 × 10⁻¹⁸ Z²/n² J",
-        "note": "Hydrogen-like species only (H, He⁺, Li²⁺)"
+        "name": "Bohr energy",
+        "expr": "Eₙ = −13.6 Z²/n² eV",
+        "note": "Negative sign = bound electron"
       },
       {
-        "name": "Bohr velocity",
-        "expr": "vₙ = 2.18 × 10⁶ (Z/n) m/s",
-        "note": "v ∝ Z/n"
+        "name": "Bohr radius",
+        "expr": "rₙ = 0.529 n²/Z Å",
+        "note": "Ground state 0.529 Å"
       },
       {
-        "name": "Rydberg equation",
-        "expr": "1/λ = R_H Z² (1/n₁² − 1/n₂²),  R_H = 1.097 × 10⁷ m⁻¹",
-        "note": "Energy of photon = 13.6 Z²(1/n₁² − 1/n₂²) eV"
+        "name": "Rydberg",
+        "expr": "1/λ = R Z² (1/n₁² − 1/n₂²)",
+        "note": "R = 1.097 × 10⁷ m⁻¹"
       },
       {
-        "name": "Planck & photon",
-        "expr": "E = hν = hc/λ;  E(eV) = 1240/λ(nm)",
-        "note": "Use 1240 shortcut in exams"
+        "name": "Photon energy",
+        "expr": "E = hν = hc/λ",
+        "note": "h = 6.626 × 10⁻³⁴ J·s"
       },
       {
-        "name": "Photoelectric equation",
-        "expr": "½mv²_max = hν − hν₀ = hν − φ",
-        "note": "Stopping potential eV₀ = KE_max"
+        "name": "de Broglie",
+        "expr": "λ = h/(mv)",
+        "note": "Har particle ke saath wave"
       },
       {
-        "name": "de Broglie wavelength",
-        "expr": "λ = h/(mv) = h/√(2mK);  for electron λ(Å) = 12.27/√V",
-        "note": "V = accelerating voltage in volts"
+        "name": "Accelerated electron wavelength",
+        "expr": "λ = h/√(2meV)",
+        "note": "V volt me"
       },
       {
-        "name": "Uncertainty principle",
-        "expr": "Δx·Δp ≥ h/(4π);  Δx·Δv ≥ h/(4πm)",
-        "note": "Meaningful only for microscopic particles"
+        "name": "Orbitals in a subshell",
+        "expr": "2l + 1",
+        "note": "p ke liye 3, d ke liye 5"
       },
       {
-        "name": "Nodes",
-        "expr": "Radial nodes = n − l − 1;  angular nodes = l;  total = n − 1",
-        "note": "3p: 1 radial, 1 angular"
+        "name": "Max electrons in subshell",
+        "expr": "2(2l + 1)",
+        "note": "s:2, p:6, d:10, f:14"
       },
       {
-        "name": "Spin-only magnetic moment",
-        "expr": "μ = √(n(n + 2)) BM, n = unpaired electrons",
-        "note": "Fe³⁺ (d⁵): √35 ≈ 5.92 BM"
+        "name": "Radial nodes",
+        "expr": "n − l − 1",
+        "note": "1s me zero"
+      },
+      {
+        "name": "Total nodes",
+        "expr": "n − 1",
+        "note": "Radial + angular"
+      },
+      {
+        "name": "Heisenberg",
+        "expr": "Δx · Δp ≥ h/4π",
+        "note": "Exact position + momentum impossible"
+      },
+      {
+        "name": "Planck relation",
+        "expr": "E = hν",
+        "note": "Energy quantised"
       }
     ],
     "notes": [
       {
-        "heading": "Bohr-model numericals",
+        "heading": "Chapter ka skeleton",
         "points": [
-          "Ionisation energy of He⁺ = 13.6 × 4 = 54.4 eV; of Li²⁺ = 122.4 eV.",
-          "Energy gap between n=1 and n=2 is 10.2 eV for H (largest gap); series limit is at n₂ = ∞.",
-          "Number of spectral lines when an electron drops from level n to ground: n(n − 1)/2."
+          "Discovery → Thomson/Rutherford → Bohr → quantum numbers → orbitals → configuration → spectra.",
+          "Bohr model se hydrogen spectrum samajh aata hai; quantum numbers se aage ke saare chapters (bonding) khulte hain.",
+          "Numericals me 13.6/n² aur 1240/nm ke do shortcuts hi kaafi hote hain."
         ]
       },
       {
-        "heading": "Quantum numbers",
+        "heading": "Quantum numbers ka address",
         "points": [
-          "l gives subshell (0 s, 1 p, 2 d, 3 f); m gives orientation, number of orbitals in a subshell = 2l + 1.",
-          "Maximum electrons with given n and l: 2(2l + 1); with given n, l, m: 2; with given n and s: n².",
-          "Orbital angular momentum = √(l(l+1)) h/2π; for s electron it is zero."
+          "n batata hai shell (energy), l batata hai shape, m_l batata hai orientation, m_s batata hai spin.",
+          "Ek orbital ko pehchaanne ke liye n, l, m_l kaafi hain; electron ke liye m_s bhi.",
+          "Pauli exclusion ke hisaab se ek orbital me sirf 2 electron (opposite spin)."
         ]
       },
       {
-        "heading": "Electronic configuration",
+        "heading": "Configuration ke teen rules",
         "points": [
-          "Fill by increasing n + l; for equal n + l fill lower n first (4s before 3d).",
-          "Remove electrons from the highest n first when forming cations (Fe²⁺ is 3d⁶, not 3d⁴4s²).",
-          "Half-filled/fully-filled stability explains Cr, Cu, Mo, Ag, Au, Pd (4d¹⁰5s⁰)."
+          "Aufbau: kam energy pehle. Pauli: ek orbital me max 2. Hund: pehle single fill, phir pairing.",
+          "Cr aur Cu ke exceptions half/full filled d ki stability se aate hain.",
+          "Ion banate waqt 4s ke electron pehle nikalte hain (3d ke baad bharne ke bawajood)."
+        ]
+      },
+      {
+        "heading": "Real-life connections",
+        "points": [
+          "Har element ka spectrum ek fingerprint hai — astronomy isi se composition batati hai.",
+          "LASER, atomic clock aur MRI energy levels ke concepts pe chalte hain.",
+          "Semiconductors ka band theory isi chapter ke orbitals se aage banta hai.",
+          "X-ray crystallography se atom ka arrangement padha jaata hai."
         ]
       }
     ],
     "mistakes": [
-      "Applying Bohr formulas to multi-electron atoms.",
-      "Counting radial nodes as n − l instead of n − l − 1.",
-      "Writing Cu as 3d⁹4s²."
+      "Bohr model ko multi-electron atoms pe apply karna.",
+      "Hund ka rule galat lagana (pehle pairing kar dena).",
+      "4s/3d filling aur removal ka order ulta karna.",
+      "m_l ki range galat likhna (0 se l tak nahi, −l se +l tak)."
     ],
     "strategy": [
-      "Memorise the four Bohr formulas with their Z/n dependence; most numericals are ratios.",
-      "Make a quantum-number counting drill sheet (how many electrons have n = 3, l = 2, m = 0 ...).",
-      "Link photoelectric effect here with the physics chapter Dual Nature — same equations, double return."
+      "Quantum numbers ka chart banao: n, l, m_l, m_s ke allowed values aur orbital count.",
+      "Configuration ke 30 elements likho (exceptions ke saath) — roz 10 practice karo.",
+      "Bohr + Rydberg ke 15 numericals solve karo (transition, series, ionisation).",
+      "Photoelectric effect vs Bohr dono ke graph yaad rakho — direct question aata hai."
+    ],
+    "subject": "Chemistry",
+    "classLevel": "Class 11",
+    "exams": [
+      "JEE Main",
+      "NEET UG",
+      "CBSE Class 11"
     ]
   },
   {
@@ -966,30 +1510,6 @@
       "label": "Electrochemistry — Chapter Map",
       "children": [
         {
-          "label": "Chapter ki kahani — ek nazar me",
-          "note": "Poora chapter 30 second me — kya hai, kyun hai, kahaan se aaya.",
-          "children": [
-            {
-              "label": "Yeh chapter kya hai: rasayanik reaction se bijli (galvanic cell) aur bijli se rasayanik reaction (electrolysis)."
-            },
-            {
-              "label": "Rozana ka example: mobile ki battery — charge karte waqt electrolysis, use karte waqt galvanic cell."
-            },
-            {
-              "label": "Sirf ek idea poore chapter ko chalata hai: electron jahan chaahe nikal jaate hain — jise electron milta hai woh reduce hota hai."
-            },
-            {
-              "label": "Kahan se aaya: oxidation-reduction (redox) aur Class 11 ke thermodynamics (ΔG) se."
-            },
-            {
-              "label": "Kahan aage jaayega: battery, fuel cell, corrosion, electroplating aur metal extraction (Aluminium) me."
-            },
-            {
-              "label": "Padhne ka order: cell kaise banta hai → electrode potential → Nernst → conductance → Faraday ke laws → batteries."
-            }
-          ]
-        },
-        {
           "label": "Galvanic cell ka basic setup",
           "note": "Spontaneous reaction se bijli — Daniell cell iska standard example.",
           "children": [
@@ -1261,84 +1781,6 @@
               "label": "Biological systems: nerve signal aur energy production (ATP) me bhi ion gradient aur potential ka kaam hai"
             }
           ]
-        },
-        {
-          "label": "Ek solved example, step by step",
-          "note": "Ek asli type ka sawal, step by step, simple bhasha me.",
-          "children": [
-            {
-              "label": "Sawal: Zn + Cu²⁺ → Zn²⁺ + Cu. E°(Zn²⁺/Zn) = −0.76 V, E°(Cu²⁺/Cu) = +0.34 V. Cell voltage aur ΔG nikaalo (n = 2)."
-            },
-            {
-              "label": "Step 1 — E°cell = cathode − anode = (+0.34) − (−0.76) = +1.10 V. (Cathode woh hai jiska potential zyada hai.)"
-            },
-            {
-              "label": "Step 2 — ΔG° = −nFE° = −2 × 96500 × 1.10 = −212300 J ≈ −212.3 kJ. Negative, yaani reaction khud-ba-khud chalti hai."
-            },
-            {
-              "label": "Step 3 — log K = nE°cell/0.059 = 2 × 1.10/0.059 ≈ 37.3, isliye K ≈ 10³⁷ — reaction almost poori chali jaati hai."
-            },
-            {
-              "label": "Yaad rakhne wali baat: E° positive hone ka matlab reaction apne aap hogi; negative ho to bahar se voltage dena padega (electrolysis)."
-            }
-          ]
-        },
-        {
-          "label": "Khud ko test karo (jawab saath)",
-          "note": "Pehle khud jawab socho, phir next chip me jawab dekho.",
-          "children": [
-            {
-              "label": "Q1: Anode pe kya hota hai? → Jawab: oxidation, hamesha. (Galvanic me anode negative, electrolytic me positive hota hai.)"
-            },
-            {
-              "label": "Q2: Salt bridge ka kaam? → Jawab: charge balance rakhna, taaki circuit poora rahe aur reaction ruke na."
-            },
-            {
-              "label": "Q3: Nernst equation kab use karte hain? → Jawab: jab concentration standard (1 M) na ho — actual voltage nikaalne ke liye."
-            },
-            {
-              "label": "Q4: 1 faraday kitna charge hai? → Jawab: 96500 coulomb = 1 mole electron."
-            },
-            {
-              "label": "Q5: Conductivity aur molar conductivity dilution pe kaise badalte hain? → Jawab: conductivity ghatti hai, molar conductivity badhti hai."
-            }
-          ]
-        },
-        {
-          "label": "Mushkil shabd, simple matlab",
-          "note": "Map me aaye mushkil shabd — ek line ka simple matlab.",
-          "children": [
-            {
-              "label": "Electrode → woh chhadi/jagah jahan electron transfer hota hai."
-            },
-            {
-              "label": "Anode → jahan oxidation (electron nikalti hai)."
-            },
-            {
-              "label": "Cathode → jahan reduction (electron milti hai)."
-            },
-            {
-              "label": "SHE → standard hydrogen electrode; iska potential 0 V maan kar baaki sab napa jaata hai."
-            },
-            {
-              "label": "E°cell → standard cell voltage; positive = reaction khud chalegi."
-            },
-            {
-              "label": "Nernst equation → jab concentration 1 M na ho, tab asli voltage nikalne ka formula."
-            },
-            {
-              "label": "Conductivity → solution kitni aasani se bijli bhejta hai."
-            },
-            {
-              "label": "Molar conductivity → ek mole electrolyte ki conductivity; dilute karne pe badhti hai."
-            },
-            {
-              "label": "Faraday → charge ki unit (96500 C = 1 mole electron); electrolysis me kitna metal nikalega isse nikalte hain."
-            },
-            {
-              "label": "Corrosion → dhaatu ka hawa-paani se dheere-dheere kharab hona (loha → rust)."
-            }
-          ]
         }
       ]
     },
@@ -1452,6 +1894,110 @@
       "JEE Main",
       "NEET UG",
       "CBSE Class 12"
+    ],
+    "guide": [
+      {
+        "label": "Chapter ki kahani — ek nazar me",
+        "note": "Poora chapter 30 second me — kya hai, kyun hai, kahaan se aaya.",
+        "children": [
+          {
+            "label": "Yeh chapter kya hai: rasayanik reaction se bijli (galvanic cell) aur bijli se rasayanik reaction (electrolysis)."
+          },
+          {
+            "label": "Rozana ka example: mobile ki battery — charge karte waqt electrolysis, use karte waqt galvanic cell."
+          },
+          {
+            "label": "Sirf ek idea poore chapter ko chalata hai: electron jahan chaahe nikal jaate hain — jise electron milta hai woh reduce hota hai."
+          },
+          {
+            "label": "Kahan se aaya: oxidation-reduction (redox) aur Class 11 ke thermodynamics (ΔG) se."
+          },
+          {
+            "label": "Kahan aage jaayega: battery, fuel cell, corrosion, electroplating aur metal extraction (Aluminium) me."
+          },
+          {
+            "label": "Padhne ka order: cell kaise banta hai → electrode potential → Nernst → conductance → Faraday ke laws → batteries."
+          }
+        ]
+      },
+      {
+        "label": "Ek solved example, step by step",
+        "note": "Ek asli type ka sawal, step by step, simple bhasha me.",
+        "children": [
+          {
+            "label": "Sawal: Zn + Cu²⁺ → Zn²⁺ + Cu. E°(Zn²⁺/Zn) = −0.76 V, E°(Cu²⁺/Cu) = +0.34 V. Cell voltage aur ΔG nikaalo (n = 2)."
+          },
+          {
+            "label": "Step 1 — E°cell = cathode − anode = (+0.34) − (−0.76) = +1.10 V. (Cathode woh hai jiska potential zyada hai.)"
+          },
+          {
+            "label": "Step 2 — ΔG° = −nFE° = −2 × 96500 × 1.10 = −212300 J ≈ −212.3 kJ. Negative, yaani reaction khud-ba-khud chalti hai."
+          },
+          {
+            "label": "Step 3 — log K = nE°cell/0.059 = 2 × 1.10/0.059 ≈ 37.3, isliye K ≈ 10³⁷ — reaction almost poori chali jaati hai."
+          },
+          {
+            "label": "Yaad rakhne wali baat: E° positive hone ka matlab reaction apne aap hogi; negative ho to bahar se voltage dena padega (electrolysis)."
+          }
+        ]
+      },
+      {
+        "label": "Khud ko test karo (jawab saath)",
+        "note": "Pehle khud jawab socho, phir next chip me jawab dekho.",
+        "children": [
+          {
+            "label": "Q1: Anode pe kya hota hai? → Jawab: oxidation, hamesha. (Galvanic me anode negative, electrolytic me positive hota hai.)"
+          },
+          {
+            "label": "Q2: Salt bridge ka kaam? → Jawab: charge balance rakhna, taaki circuit poora rahe aur reaction ruke na."
+          },
+          {
+            "label": "Q3: Nernst equation kab use karte hain? → Jawab: jab concentration standard (1 M) na ho — actual voltage nikaalne ke liye."
+          },
+          {
+            "label": "Q4: 1 faraday kitna charge hai? → Jawab: 96500 coulomb = 1 mole electron."
+          },
+          {
+            "label": "Q5: Conductivity aur molar conductivity dilution pe kaise badalte hain? → Jawab: conductivity ghatti hai, molar conductivity badhti hai."
+          }
+        ]
+      },
+      {
+        "label": "Mushkil shabd, simple matlab",
+        "note": "Map me aaye mushkil shabd — ek line ka simple matlab.",
+        "children": [
+          {
+            "label": "Electrode → woh chhadi/jagah jahan electron transfer hota hai."
+          },
+          {
+            "label": "Anode → jahan oxidation (electron nikalti hai)."
+          },
+          {
+            "label": "Cathode → jahan reduction (electron milti hai)."
+          },
+          {
+            "label": "SHE → standard hydrogen electrode; iska potential 0 V maan kar baaki sab napa jaata hai."
+          },
+          {
+            "label": "E°cell → standard cell voltage; positive = reaction khud chalegi."
+          },
+          {
+            "label": "Nernst equation → jab concentration 1 M na ho, tab asli voltage nikalne ka formula."
+          },
+          {
+            "label": "Conductivity → solution kitni aasani se bijli bhejta hai."
+          },
+          {
+            "label": "Molar conductivity → ek mole electrolyte ki conductivity; dilute karne pe badhti hai."
+          },
+          {
+            "label": "Faraday → charge ki unit (96500 C = 1 mole electron); electrolysis me kitna metal nikalega isse nikalte hain."
+          },
+          {
+            "label": "Corrosion → dhaatu ka hawa-paani se dheere-dheere kharab hona (loha → rust)."
+          }
+        ]
+      }
     ]
   },
   {
@@ -1467,30 +2013,6 @@
     "map": {
       "label": "Chemical Kinetics — Chapter Map",
       "children": [
-        {
-          "label": "Chapter ki kahani — ek nazar me",
-          "note": "Poora chapter 30 second me — kya hai, kyun hai, kahaan se aaya.",
-          "children": [
-            {
-              "label": "Yeh chapter kya hai: reaction kitni tez chalti hai aur tezi kaunse cheezon se badalti hai."
-            },
-            {
-              "label": "Rozana ka example: doodh fridge me der tak theek rehta hai — temperature kam, isliye reaction (kharab hona) slow."
-            },
-            {
-              "label": "Sirf ek idea poore chapter ko chalata hai: rate law sirf experiment se pata chalta hai, likhi hui equation se nahi."
-            },
-            {
-              "label": "Kahan se aaya: mole concept aur concentration (Class 11) plus basic calculus (slope/tangent) se."
-            },
-            {
-              "label": "Kahan aage jaayega: catalysis, drug shelf-life, enzyme action aur industrial process design me."
-            },
-            {
-              "label": "Padhne ka order: rate → order aur molecularity → zero/first/second order → Arrhenius → collision theory → catalyst."
-            }
-          ]
-        },
         {
           "label": "Rate of reaction ka meaning",
           "note": "Concentration kitni tezi se badal rahi hai — sign aur units dhyan se.",
@@ -1784,81 +2306,6 @@
               "label": "Preservatives aur antioxidants food me oxidation ki rate kam karte hain"
             }
           ]
-        },
-        {
-          "label": "Ek solved example, step by step",
-          "note": "Ek asli type ka sawal, step by step, simple bhasha me.",
-          "children": [
-            {
-              "label": "Sawal: ek first-order reaction 100 s me 20% poori ho jaati hai. k kitna hai? (log 1.25 = 0.0969)"
-            },
-            {
-              "label": "Step 1 — bacha hua = 100 − 20 = 80%, isliye [A]₀/[A] = 100/80 = 1.25."
-            },
-            {
-              "label": "Step 2 — formula: k = (2.303/t)·log([A]₀/[A]) = (2.303/100) × log 1.25."
-            },
-            {
-              "label": "Step 3 — k = 0.02303 × 0.0969 ≈ 0.00223 s⁻¹."
-            },
-            {
-              "label": "Check: k ka unit s⁻¹ hai — first order me hamesha time inversed, isse apna order confirm kar sakte ho. Half-life = 0.693/k ≈ 311 s."
-            }
-          ]
-        },
-        {
-          "label": "Khud ko test karo (jawab saath)",
-          "note": "Pehle khud jawab socho, phir next chip me jawab dekho.",
-          "children": [
-            {
-              "label": "Q1: Order kahan se milta hai? → Jawab: sirf experiment (rate law) se; balanced equation se nahi."
-            },
-            {
-              "label": "Q2: First order ki half-life concentration pe depend karti hai? → Jawab: Nahi — 0.693/k, sirf k par."
-            },
-            {
-              "label": "Q3: Catalyst kya badalta hai? → Jawab: Activation energy girata hai (reaction tez), par ΔH aur equilibrium nahi badalta."
-            },
-            {
-              "label": "Q4: Temperature badhne pe rate kyun badhta hai? → Jawab: Ea se zyada energy wale molecules ka hissa badh jaata hai."
-            },
-            {
-              "label": "Q5: k ka unit s⁻¹ kis order ka hai? → Jawab: First order."
-            }
-          ]
-        },
-        {
-          "label": "Mushkil shabd, simple matlab",
-          "note": "Map me aaye mushkil shabd — ek line ka simple matlab.",
-          "children": [
-            {
-              "label": "Rate → ek second me concentration kitni badli."
-            },
-            {
-              "label": "Order → rate law me concentration ki power (0, 1, 2 ho sakti hai; fractional bhi)."
-            },
-            {
-              "label": "Molecularity → reaction me hissa lene wale molecules ki asli ginti (hamesha poora number 1, 2, 3)."
-            },
-            {
-              "label": "Rate constant (k) → reaction ki apni speed; concentration se nahi badalti, temperature se badalti hai."
-            },
-            {
-              "label": "Half-life (t½) → aadha reactant khatam hone ka time."
-            },
-            {
-              "label": "Activation energy (Ea) → minimum energy jo molecules ko milni chahiye takra kar react karne ke liye."
-            },
-            {
-              "label": "Arrhenius equation → k aur temperature ka rishta."
-            },
-            {
-              "label": "Catalyst → rasta chhota karta hai (Ea kam), khud khatam nahi hota."
-            },
-            {
-              "label": "Pseudofirst order → jab ek reactant bahut zyada ho, order 1 jaisa lagne lagta hai."
-            }
-          ]
         }
       ]
     },
@@ -1972,6 +2419,107 @@
       "JEE Main",
       "NEET UG",
       "CBSE Class 12"
+    ],
+    "guide": [
+      {
+        "label": "Chapter ki kahani — ek nazar me",
+        "note": "Poora chapter 30 second me — kya hai, kyun hai, kahaan se aaya.",
+        "children": [
+          {
+            "label": "Yeh chapter kya hai: reaction kitni tez chalti hai aur tezi kaunse cheezon se badalti hai."
+          },
+          {
+            "label": "Rozana ka example: doodh fridge me der tak theek rehta hai — temperature kam, isliye reaction (kharab hona) slow."
+          },
+          {
+            "label": "Sirf ek idea poore chapter ko chalata hai: rate law sirf experiment se pata chalta hai, likhi hui equation se nahi."
+          },
+          {
+            "label": "Kahan se aaya: mole concept aur concentration (Class 11) plus basic calculus (slope/tangent) se."
+          },
+          {
+            "label": "Kahan aage jaayega: catalysis, drug shelf-life, enzyme action aur industrial process design me."
+          },
+          {
+            "label": "Padhne ka order: rate → order aur molecularity → zero/first/second order → Arrhenius → collision theory → catalyst."
+          }
+        ]
+      },
+      {
+        "label": "Ek solved example, step by step",
+        "note": "Ek asli type ka sawal, step by step, simple bhasha me.",
+        "children": [
+          {
+            "label": "Sawal: ek first-order reaction 100 s me 20% poori ho jaati hai. k kitna hai? (log 1.25 = 0.0969)"
+          },
+          {
+            "label": "Step 1 — bacha hua = 100 − 20 = 80%, isliye [A]₀/[A] = 100/80 = 1.25."
+          },
+          {
+            "label": "Step 2 — formula: k = (2.303/t)·log([A]₀/[A]) = (2.303/100) × log 1.25."
+          },
+          {
+            "label": "Step 3 — k = 0.02303 × 0.0969 ≈ 0.00223 s⁻¹."
+          },
+          {
+            "label": "Check: k ka unit s⁻¹ hai — first order me hamesha time inversed, isse apna order confirm kar sakte ho. Half-life = 0.693/k ≈ 311 s."
+          }
+        ]
+      },
+      {
+        "label": "Khud ko test karo (jawab saath)",
+        "note": "Pehle khud jawab socho, phir next chip me jawab dekho.",
+        "children": [
+          {
+            "label": "Q1: Order kahan se milta hai? → Jawab: sirf experiment (rate law) se; balanced equation se nahi."
+          },
+          {
+            "label": "Q2: First order ki half-life concentration pe depend karti hai? → Jawab: Nahi — 0.693/k, sirf k par."
+          },
+          {
+            "label": "Q3: Catalyst kya badalta hai? → Jawab: Activation energy girata hai (reaction tez), par ΔH aur equilibrium nahi badalta."
+          },
+          {
+            "label": "Q4: Temperature badhne pe rate kyun badhta hai? → Jawab: Ea se zyada energy wale molecules ka hissa badh jaata hai."
+          },
+          {
+            "label": "Q5: k ka unit s⁻¹ kis order ka hai? → Jawab: First order."
+          }
+        ]
+      },
+      {
+        "label": "Mushkil shabd, simple matlab",
+        "note": "Map me aaye mushkil shabd — ek line ka simple matlab.",
+        "children": [
+          {
+            "label": "Rate → ek second me concentration kitni badli."
+          },
+          {
+            "label": "Order → rate law me concentration ki power (0, 1, 2 ho sakti hai; fractional bhi)."
+          },
+          {
+            "label": "Molecularity → reaction me hissa lene wale molecules ki asli ginti (hamesha poora number 1, 2, 3)."
+          },
+          {
+            "label": "Rate constant (k) → reaction ki apni speed; concentration se nahi badalti, temperature se badalti hai."
+          },
+          {
+            "label": "Half-life (t½) → aadha reactant khatam hone ka time."
+          },
+          {
+            "label": "Activation energy (Ea) → minimum energy jo molecules ko milni chahiye takra kar react karne ke liye."
+          },
+          {
+            "label": "Arrhenius equation → k aur temperature ka rishta."
+          },
+          {
+            "label": "Catalyst → rasta chhota karta hai (Ea kam), khud khatam nahi hota."
+          },
+          {
+            "label": "Pseudofirst order → jab ek reactant bahut zyada ho, order 1 jaisa lagne lagta hai."
+          }
+        ]
+      }
     ]
   },
   {
@@ -2193,30 +2741,6 @@
     "map": {
       "label": "Coordination Compounds — Chapter Map",
       "children": [
-        {
-          "label": "Chapter ki kahani — ek nazar me",
-          "note": "Poora chapter 30 second me — kya hai, kyun hai, kahaan se aaya.",
-          "children": [
-            {
-              "label": "Yeh chapter kya hai: dhaatu ke chaaron taraf jakde hue groups (ligands) se bane compounds ki chemistry."
-            },
-            {
-              "label": "Rozana ka example: haemoglobin (Fe), chlorophyll (Mg), vitamin B₁₂ (Co) — sab coordination compounds."
-            },
-            {
-              "label": "Sirf ek idea poore chapter ko chalata hai: ligand ki taakat d-orbitals ko todti hai — isse colour aur magnetism tay hota hai."
-            },
-            {
-              "label": "Kahan se aaya: d-block ka electronic configuration aur Lewis acid-base concept se."
-            },
-            {
-              "label": "Kahan aage jaayega: bio-inorganic chemistry, cancer ki dawa (cisplatin) aur catalysis me."
-            },
-            {
-              "label": "Padhne ka order: naam (IUPAC) → isomerism → VBT → CFT → colour/magnetism → stability aur applications."
-            }
-          ]
-        },
         {
           "label": "Werner ki theory aur basic terms",
           "note": "Kahan coordination hota hai — double salt se complex alag.",
@@ -2543,84 +3067,6 @@
               "label": "Important complexes: [Ni(CO)₄] (tetrahedral), [Pt(NH₃)₂Cl₂] (cisplatin), [Fe(CN)₆]⁴⁻ (diamagnetic)"
             }
           ]
-        },
-        {
-          "label": "Ek solved example, step by step",
-          "note": "Ek asli type ka sawal, step by step, simple bhasha me.",
-          "children": [
-            {
-              "label": "Sawal: [Fe(CN)₆]³⁻ ka magnetic moment nikaalo. (Li ligand CN⁻ strong field hai.)"
-            },
-            {
-              "label": "Step 1 — pehle oxidation state: CN⁻ harek −1, chhe ligand = −6; molecule ka charge −3, isliye Fe = +3."
-            },
-            {
-              "label": "Step 2 — Fe³⁺ ka config = 3d⁵."
-            },
-            {
-              "label": "Step 3 — CN⁻ strong field ligand hai, isliye paanch d-electron pehle pairing karte hain: n = 1 unpaired."
-            },
-            {
-              "label": "Step 4 — μ = √(1×3) = 1.73 BM. (Agar weak field hota, jaise F⁻, to n = 5 aur μ = 5.92 BM hota.) Yahi CFT ka pura kamaal hai."
-            }
-          ]
-        },
-        {
-          "label": "Khud ko test karo (jawab saath)",
-          "note": "Pehle khud jawab socho, phir next chip me jawab dekho.",
-          "children": [
-            {
-              "label": "Q1: Coordination number kya hota hai? → Jawab: metal se seedha jude donor atoms ki ginti (en = 2 deta hai, EDTA = 6)."
-            },
-            {
-              "label": "Q2: [Ni(CN)₄]²⁻ ki shape? → Jawab: square planar (dsp²), kyunki CN⁻ strong field hai."
-            },
-            {
-              "label": "Q3: Isomerism ka ek type batao. → Jawab: Ionisation isomerism — andar/bahar wale ion badal jaate hain (different ions banate hain)."
-            },
-            {
-              "label": "Q4: d⁰ aur d¹⁰ compounds colourless kyun? → Jawab: d-d transition ke liye electron jump nahi ho sakta."
-            },
-            {
-              "label": "Q5: Chelate effect kya hai? → Jawab: bidentate/polydentate ligand se complex zyada stable hota hai (entropy ka fayda)."
-            }
-          ]
-        },
-        {
-          "label": "Mushkil shabd, simple matlab",
-          "note": "Map me aaye mushkil shabd — ek line ka simple matlab.",
-          "children": [
-            {
-              "label": "Ligand → woh atom ya group jo metal se judta hai (NH₃, Cl⁻, CN⁻)."
-            },
-            {
-              "label": "Coordination number → metal se jude donor atoms ki ginti."
-            },
-            {
-              "label": "Bidentate → do daanton se pakadne wala ligand (en, oxalate)."
-            },
-            {
-              "label": "Chelate → ek hi ligand metal ko do ya zyada jagah se pakad le (jaise kekda chimti se)."
-            },
-            {
-              "label": "Hybridisation → kaunse orbitals mil kar bond banate hain (sp³, dsp², d²sp³)."
-            },
-            {
-              "label": "Crystal field splitting (Δ₀) → ligands ki taakat se d-orbitals ki energy alag ho jaana."
-            },
-            {
-              "label": "Strong field ligand → zyada splitting (CN⁻, CO) — electron pair ho jaate hain (low spin)."
-            },
-            {
-              "label": "Weak field ligand → kam splitting (Cl⁻, F⁻) — electron akale rehte hain (high spin)."
-            },
-            {
-              "label": "Spectrochemical series → ligands ki taakat ka order (I⁻ < Cl⁻ < H₂O < NH₃ < CN⁻ < CO)."
-            },
-            {
-              "label": "CFSE → splitting se mili hui extra stability."
-            }
-          ]
         }
       ]
     },
@@ -2730,6 +3176,110 @@
       "JEE Main",
       "NEET UG",
       "CBSE Class 12"
+    ],
+    "guide": [
+      {
+        "label": "Chapter ki kahani — ek nazar me",
+        "note": "Poora chapter 30 second me — kya hai, kyun hai, kahaan se aaya.",
+        "children": [
+          {
+            "label": "Yeh chapter kya hai: dhaatu ke chaaron taraf jakde hue groups (ligands) se bane compounds ki chemistry."
+          },
+          {
+            "label": "Rozana ka example: haemoglobin (Fe), chlorophyll (Mg), vitamin B₁₂ (Co) — sab coordination compounds."
+          },
+          {
+            "label": "Sirf ek idea poore chapter ko chalata hai: ligand ki taakat d-orbitals ko todti hai — isse colour aur magnetism tay hota hai."
+          },
+          {
+            "label": "Kahan se aaya: d-block ka electronic configuration aur Lewis acid-base concept se."
+          },
+          {
+            "label": "Kahan aage jaayega: bio-inorganic chemistry, cancer ki dawa (cisplatin) aur catalysis me."
+          },
+          {
+            "label": "Padhne ka order: naam (IUPAC) → isomerism → VBT → CFT → colour/magnetism → stability aur applications."
+          }
+        ]
+      },
+      {
+        "label": "Ek solved example, step by step",
+        "note": "Ek asli type ka sawal, step by step, simple bhasha me.",
+        "children": [
+          {
+            "label": "Sawal: [Fe(CN)₆]³⁻ ka magnetic moment nikaalo. (Li ligand CN⁻ strong field hai.)"
+          },
+          {
+            "label": "Step 1 — pehle oxidation state: CN⁻ harek −1, chhe ligand = −6; molecule ka charge −3, isliye Fe = +3."
+          },
+          {
+            "label": "Step 2 — Fe³⁺ ka config = 3d⁵."
+          },
+          {
+            "label": "Step 3 — CN⁻ strong field ligand hai, isliye paanch d-electron pehle pairing karte hain: n = 1 unpaired."
+          },
+          {
+            "label": "Step 4 — μ = √(1×3) = 1.73 BM. (Agar weak field hota, jaise F⁻, to n = 5 aur μ = 5.92 BM hota.) Yahi CFT ka pura kamaal hai."
+          }
+        ]
+      },
+      {
+        "label": "Khud ko test karo (jawab saath)",
+        "note": "Pehle khud jawab socho, phir next chip me jawab dekho.",
+        "children": [
+          {
+            "label": "Q1: Coordination number kya hota hai? → Jawab: metal se seedha jude donor atoms ki ginti (en = 2 deta hai, EDTA = 6)."
+          },
+          {
+            "label": "Q2: [Ni(CN)₄]²⁻ ki shape? → Jawab: square planar (dsp²), kyunki CN⁻ strong field hai."
+          },
+          {
+            "label": "Q3: Isomerism ka ek type batao. → Jawab: Ionisation isomerism — andar/bahar wale ion badal jaate hain (different ions banate hain)."
+          },
+          {
+            "label": "Q4: d⁰ aur d¹⁰ compounds colourless kyun? → Jawab: d-d transition ke liye electron jump nahi ho sakta."
+          },
+          {
+            "label": "Q5: Chelate effect kya hai? → Jawab: bidentate/polydentate ligand se complex zyada stable hota hai (entropy ka fayda)."
+          }
+        ]
+      },
+      {
+        "label": "Mushkil shabd, simple matlab",
+        "note": "Map me aaye mushkil shabd — ek line ka simple matlab.",
+        "children": [
+          {
+            "label": "Ligand → woh atom ya group jo metal se judta hai (NH₃, Cl⁻, CN⁻)."
+          },
+          {
+            "label": "Coordination number → metal se jude donor atoms ki ginti."
+          },
+          {
+            "label": "Bidentate → do daanton se pakadne wala ligand (en, oxalate)."
+          },
+          {
+            "label": "Chelate → ek hi ligand metal ko do ya zyada jagah se pakad le (jaise kekda chimti se)."
+          },
+          {
+            "label": "Hybridisation → kaunse orbitals mil kar bond banate hain (sp³, dsp², d²sp³)."
+          },
+          {
+            "label": "Crystal field splitting (Δ₀) → ligands ki taakat se d-orbitals ki energy alag ho jaana."
+          },
+          {
+            "label": "Strong field ligand → zyada splitting (CN⁻, CO) — electron pair ho jaate hain (low spin)."
+          },
+          {
+            "label": "Weak field ligand → kam splitting (Cl⁻, F⁻) — electron akale rehte hain (high spin)."
+          },
+          {
+            "label": "Spectrochemical series → ligands ki taakat ka order (I⁻ < Cl⁻ < H₂O < NH₃ < CN⁻ < CO)."
+          },
+          {
+            "label": "CFSE → splitting se mili hui extra stability."
+          }
+        ]
+      }
     ]
   },
   {
@@ -2743,30 +3293,6 @@
     "map": {
       "label": "Solutions — Chapter Map",
       "children": [
-        {
-          "label": "Chapter ki kahani — ek nazar me",
-          "note": "Poora chapter 30 second me — kya hai, kyun hai, kahaan se aaya.",
-          "children": [
-            {
-              "label": "Yeh chapter kya hai: do cheezein mila kar ek \"ghol\" (solution) banate hain — jaise cheeni paani me."
-            },
-            {
-              "label": "Kyun padhna hai: dawa (IV drip), samundar ka paani, antifreeze aur cold drink — sab solutions hain."
-            },
-            {
-              "label": "Sirf ek idea poore chapter ko chalata hai: solute ke particles jitne zyada, solution ke properties utne zyada badalte hain."
-            },
-            {
-              "label": "Kahan se aaya: mole concept (Class 11) se — pehle moles nikalna seekha, ab usi se concentration nikalte hain."
-            },
-            {
-              "label": "Kahan aage jaayega: molar mass nikalne (polymer), reverse osmosis (paani saaf karna) aur colligative properties me."
-            },
-            {
-              "label": "Padhne ka order: pehle concentration ke units → phir Raoult → phir colligative (4 formulas) → phir numericals."
-            }
-          ]
-        },
         {
           "label": "Solution ke types aur concentration",
           "note": "Kaun kisme ghul raha hai — 9 types, aur concentration likhne ke 6 tareeke.",
@@ -3027,84 +3553,6 @@
               "label": "Molality ↔ molarity: m = 1000·M/(1000·d − M·M_solute)"
             }
           ]
-        },
-        {
-          "label": "Ek solved example, step by step",
-          "note": "Ek asli type ka sawal, step by step, simple bhasha me.",
-          "children": [
-            {
-              "label": "Sawal: 18 g glucose (C₆H₁₂O₆) 500 g paani me ghula hai. Boiling point kitna badhega? (K_b = 0.52)"
-            },
-            {
-              "label": "Step 1 — glucose ke moles: 18/180 = 0.1 mol."
-            },
-            {
-              "label": "Step 2 — molality: mole / kg solvent = 0.1/0.5 = 0.2 mol/kg."
-            },
-            {
-              "label": "Step 3 — glucose dissociate nahi karta, isliye i = 1. ΔT_b = i·K_b·m = 1 × 0.52 × 0.2 = 0.104 °C."
-            },
-            {
-              "label": "Step 4 — jawab: naya boiling point = 100 + 0.104 = 100.104 °C. (Molality use kiya, kyunki temperature badla ja raha hai — molarity galat hoti.)"
-            }
-          ]
-        },
-        {
-          "label": "Khud ko test karo (jawab saath)",
-          "note": "Pehle khud jawab socho, phir next chip me jawab dekho.",
-          "children": [
-            {
-              "label": "Q1: Molarity aur molality me farq? → Jawab: molarity litre solution me, molality kg solvent me; molality temperature se nahi badalti."
-            },
-            {
-              "label": "Q2: NaCl dalne pe freezing point kyun zyada girta hai, glucose se zyada? → Jawab: NaCl do ions deta hai (i = 2), glucose ek particle (i = 1)."
-            },
-            {
-              "label": "Q3: 0.9% NaCl ko normal saline kyun kehte hain? → Jawab: yeh blood ke saath isotonic hai, isliye RBC na phoolti na sikudti hai."
-            },
-            {
-              "label": "Q4: Azeotrope kya hai? → Jawab: constant boiling mixture — distill karke uske components alag nahi ho sakte."
-            },
-            {
-              "label": "Q5: Osmotic pressure kaunsi property nikalne ke liye best hai? → Jawab: molar mass — chhoti concentration pe bhi bada number deta hai, isliye accurate."
-            }
-          ]
-        },
-        {
-          "label": "Mushkil shabd, simple matlab",
-          "note": "Map me aaye mushkil shabd — ek line ka simple matlab.",
-          "children": [
-            {
-              "label": "Solute → jo ghulta hai (kam maatra me), jaise namak."
-            },
-            {
-              "label": "Solvent → jisme ghulta hai (zyada maatra me), jaise paani."
-            },
-            {
-              "label": "Molarity (M) → ek litre solution me kitne mole. Temperature se thoda badal jaata hai."
-            },
-            {
-              "label": "Molality (m) → ek kilogram solvent me kitne mole. Temperature-proof, isliye numericals me use hota hai."
-            },
-            {
-              "label": "Mole fraction (x) → particles ka hissa, 0 se 1 ke beech; dono milakar hamesha 1."
-            },
-            {
-              "label": "Raoult ka niyam → vapour pressure = pure ka vapour pressure × mole fraction."
-            },
-            {
-              "label": "Azeotrope → jab mixture ek hi temperature pe constantly ubla, components alag nahi hote."
-            },
-            {
-              "label": "Colligative property → sirf particles ki ginti pe depend karti hai, unki pehchaan pe nahi."
-            },
-            {
-              "label": "Van't Hoff factor (i) → solute toote ya jude to asli particles / hisaab se particles banaye."
-            },
-            {
-              "label": "Osmosis → paani kam namak se zyada namak wali taraf jaata hai (jaise kheere pe namak lagaao to paani nikalta hai)."
-            }
-          ]
         }
       ]
     },
@@ -3223,6 +3671,110 @@
       "JEE Main",
       "NEET UG",
       "CBSE Class 12"
+    ],
+    "guide": [
+      {
+        "label": "Chapter ki kahani — ek nazar me",
+        "note": "Poora chapter 30 second me — kya hai, kyun hai, kahaan se aaya.",
+        "children": [
+          {
+            "label": "Yeh chapter kya hai: do cheezein mila kar ek \"ghol\" (solution) banate hain — jaise cheeni paani me."
+          },
+          {
+            "label": "Kyun padhna hai: dawa (IV drip), samundar ka paani, antifreeze aur cold drink — sab solutions hain."
+          },
+          {
+            "label": "Sirf ek idea poore chapter ko chalata hai: solute ke particles jitne zyada, solution ke properties utne zyada badalte hain."
+          },
+          {
+            "label": "Kahan se aaya: mole concept (Class 11) se — pehle moles nikalna seekha, ab usi se concentration nikalte hain."
+          },
+          {
+            "label": "Kahan aage jaayega: molar mass nikalne (polymer), reverse osmosis (paani saaf karna) aur colligative properties me."
+          },
+          {
+            "label": "Padhne ka order: pehle concentration ke units → phir Raoult → phir colligative (4 formulas) → phir numericals."
+          }
+        ]
+      },
+      {
+        "label": "Ek solved example, step by step",
+        "note": "Ek asli type ka sawal, step by step, simple bhasha me.",
+        "children": [
+          {
+            "label": "Sawal: 18 g glucose (C₆H₁₂O₆) 500 g paani me ghula hai. Boiling point kitna badhega? (K_b = 0.52)"
+          },
+          {
+            "label": "Step 1 — glucose ke moles: 18/180 = 0.1 mol."
+          },
+          {
+            "label": "Step 2 — molality: mole / kg solvent = 0.1/0.5 = 0.2 mol/kg."
+          },
+          {
+            "label": "Step 3 — glucose dissociate nahi karta, isliye i = 1. ΔT_b = i·K_b·m = 1 × 0.52 × 0.2 = 0.104 °C."
+          },
+          {
+            "label": "Step 4 — jawab: naya boiling point = 100 + 0.104 = 100.104 °C. (Molality use kiya, kyunki temperature badla ja raha hai — molarity galat hoti.)"
+          }
+        ]
+      },
+      {
+        "label": "Khud ko test karo (jawab saath)",
+        "note": "Pehle khud jawab socho, phir next chip me jawab dekho.",
+        "children": [
+          {
+            "label": "Q1: Molarity aur molality me farq? → Jawab: molarity litre solution me, molality kg solvent me; molality temperature se nahi badalti."
+          },
+          {
+            "label": "Q2: NaCl dalne pe freezing point kyun zyada girta hai, glucose se zyada? → Jawab: NaCl do ions deta hai (i = 2), glucose ek particle (i = 1)."
+          },
+          {
+            "label": "Q3: 0.9% NaCl ko normal saline kyun kehte hain? → Jawab: yeh blood ke saath isotonic hai, isliye RBC na phoolti na sikudti hai."
+          },
+          {
+            "label": "Q4: Azeotrope kya hai? → Jawab: constant boiling mixture — distill karke uske components alag nahi ho sakte."
+          },
+          {
+            "label": "Q5: Osmotic pressure kaunsi property nikalne ke liye best hai? → Jawab: molar mass — chhoti concentration pe bhi bada number deta hai, isliye accurate."
+          }
+        ]
+      },
+      {
+        "label": "Mushkil shabd, simple matlab",
+        "note": "Map me aaye mushkil shabd — ek line ka simple matlab.",
+        "children": [
+          {
+            "label": "Solute → jo ghulta hai (kam maatra me), jaise namak."
+          },
+          {
+            "label": "Solvent → jisme ghulta hai (zyada maatra me), jaise paani."
+          },
+          {
+            "label": "Molarity (M) → ek litre solution me kitne mole. Temperature se thoda badal jaata hai."
+          },
+          {
+            "label": "Molality (m) → ek kilogram solvent me kitne mole. Temperature-proof, isliye numericals me use hota hai."
+          },
+          {
+            "label": "Mole fraction (x) → particles ka hissa, 0 se 1 ke beech; dono milakar hamesha 1."
+          },
+          {
+            "label": "Raoult ka niyam → vapour pressure = pure ka vapour pressure × mole fraction."
+          },
+          {
+            "label": "Azeotrope → jab mixture ek hi temperature pe constantly ubla, components alag nahi hote."
+          },
+          {
+            "label": "Colligative property → sirf particles ki ginti pe depend karti hai, unki pehchaan pe nahi."
+          },
+          {
+            "label": "Van't Hoff factor (i) → solute toote ya jude to asli particles / hisaab se particles banaye."
+          },
+          {
+            "label": "Osmosis → paani kam namak se zyada namak wali taraf jaata hai (jaise kheere pe namak lagaao to paani nikalta hai)."
+          }
+        ]
+      }
     ]
   },
   {
@@ -3238,30 +3790,6 @@
     "map": {
       "label": "d- and f-Block — Chapter Map",
       "children": [
-        {
-          "label": "Chapter ki kahani — ek nazar me",
-          "note": "Poora chapter 30 second me — kya hai, kyun hai, kahaan se aaya.",
-          "children": [
-            {
-              "label": "Yeh chapter kya hai: beech wali table ke dhaatu (d-block) aur andar wali (f-block) ki kahani."
-            },
-            {
-              "label": "Rozana ka example: loha (steel), taamba (bijli ki taar), sona-chandi (jewellery) — sab d-block hain."
-            },
-            {
-              "label": "Sirf ek idea poore chapter ko chalata hai: inke d-orbital adhoore hote hain, isliye rong, magnetism aur badalti oxidation states milti hain."
-            },
-            {
-              "label": "Kahan se aaya: periodic table aur electronic configuration (Class 11) se."
-            },
-            {
-              "label": "Kahan aage jaayega: coordination compounds (agle chapter), alloys, catalysts aur MRI contrast me."
-            },
-            {
-              "label": "Padhne ka order: configuration → trends (size, IE, melting point) → oxidation states → colour/magnetism → K₂Cr₂O₇ aur KMnO₄ → lanthanoids."
-            }
-          ]
-        },
         {
           "label": "Position aur electronic configuration",
           "note": "d-block = group 3-12, jahan (n−1)d fill hota hai; f-block lanthanoid-actinoid.",
@@ -3531,84 +4059,6 @@
               "label": "Industry-based questions: contact process (V₂O₅), Haber (Fe), Ostwald (Pt) — catalyst yaad rakho"
             }
           ]
-        },
-        {
-          "label": "Ek solved example, step by step",
-          "note": "Ek asli type ka sawal, step by step, simple bhasha me.",
-          "children": [
-            {
-              "label": "Sawal: Fe³⁺ ka magnetic moment (spin-only) nikaalo aur batao ki yeh paramagnetic hai ya nahi."
-            },
-            {
-              "label": "Step 1 — Fe ka config: [Ar]3d⁶4s². Fe³⁺ me 3 electron nikalte hain: [Ar]3d⁵."
-            },
-            {
-              "label": "Step 2 — d⁵ me paanch d-orbital me ek-ek electron (Hund ka rule): n = 5 unpaired."
-            },
-            {
-              "label": "Step 3 — μ = √(n(n+2)) = √(5×7) = √35 ≈ 5.92 BM."
-            },
-            {
-              "label": "Step 4 — unpaired electrons hain, isliye Fe³⁺ paramagnetic hai. (d⁰ ya d¹⁰ ho to 0 BM = diamagnetic.)"
-            }
-          ]
-        },
-        {
-          "label": "Khud ko test karo (jawab saath)",
-          "note": "Pehle khud jawab socho, phir next chip me jawab dekho.",
-          "children": [
-            {
-              "label": "Q1: Zn ko transition element kyun nahi kehte? → Jawab: atom aur ion dono me d¹⁰ poora hai (definition ke liye adhoora d chahiye)."
-            },
-            {
-              "label": "Q2: Cr ka config 3d⁵4s¹ kyun hai? → Jawab: adha bhara d⁵ zyada stable hota hai."
-            },
-            {
-              "label": "Q3: KMnO₄ purple kyun hai? → Jawab: charge transfer (O²⁻ se Mn⁷⁺) se, d-d transition se nahi."
-            },
-            {
-              "label": "Q4: Haber process me catalyst? → Jawab: Fe (Mo promoter ke saath)."
-            },
-            {
-              "label": "Q5: Lanthanoid contraction ka ek asar? → Jawab: Zr aur Hf ka size lagbhag same ho jaata hai."
-            }
-          ]
-        },
-        {
-          "label": "Mushkil shabd, simple matlab",
-          "note": "Map me aaye mushkil shabd — ek line ka simple matlab.",
-          "children": [
-            {
-              "label": "Transition element → aisa dhaatu jiske atom ya stable ion me d-orbital adhoora ho."
-            },
-            {
-              "label": "Ligand → jo atom/group metal se chipakta hai (agle chapter me detail)."
-            },
-            {
-              "label": "Oxidation state → atom ne kitne electron chhode (ya le liye)."
-            },
-            {
-              "label": "Paramagnetic → unpaired electron hone se magnet ki taraf khinch jaana."
-            },
-            {
-              "label": "Spin-only magnetic moment → unpaired electrons se magnetic taakat nikalne ka formula."
-            },
-            {
-              "label": "d-d transition → electron ek d-orbital se doosre me koodta hai, isse colour milta hai."
-            },
-            {
-              "label": "Charge transfer → electron ek atom se doosre par chala jaata hai (KMnO₄ ka purple isi se)."
-            },
-            {
-              "label": "Interstitial compound → chhote atom (H, C, N) dhaatu ki jaali me ghus jaate hain (steel ka hardness)."
-            },
-            {
-              "label": "Lanthanoid → 4f series ke 14 element (Ce se Lu)."
-            },
-            {
-              "label": "Actinoid → 5f series ke element (Th se Lr), sab radioactive."
-            }
-          ]
         }
       ]
     },
@@ -3712,6 +4162,110 @@
       "JEE Main",
       "NEET UG",
       "CBSE Class 12"
+    ],
+    "guide": [
+      {
+        "label": "Chapter ki kahani — ek nazar me",
+        "note": "Poora chapter 30 second me — kya hai, kyun hai, kahaan se aaya.",
+        "children": [
+          {
+            "label": "Yeh chapter kya hai: beech wali table ke dhaatu (d-block) aur andar wali (f-block) ki kahani."
+          },
+          {
+            "label": "Rozana ka example: loha (steel), taamba (bijli ki taar), sona-chandi (jewellery) — sab d-block hain."
+          },
+          {
+            "label": "Sirf ek idea poore chapter ko chalata hai: inke d-orbital adhoore hote hain, isliye rong, magnetism aur badalti oxidation states milti hain."
+          },
+          {
+            "label": "Kahan se aaya: periodic table aur electronic configuration (Class 11) se."
+          },
+          {
+            "label": "Kahan aage jaayega: coordination compounds (agle chapter), alloys, catalysts aur MRI contrast me."
+          },
+          {
+            "label": "Padhne ka order: configuration → trends (size, IE, melting point) → oxidation states → colour/magnetism → K₂Cr₂O₇ aur KMnO₄ → lanthanoids."
+          }
+        ]
+      },
+      {
+        "label": "Ek solved example, step by step",
+        "note": "Ek asli type ka sawal, step by step, simple bhasha me.",
+        "children": [
+          {
+            "label": "Sawal: Fe³⁺ ka magnetic moment (spin-only) nikaalo aur batao ki yeh paramagnetic hai ya nahi."
+          },
+          {
+            "label": "Step 1 — Fe ka config: [Ar]3d⁶4s². Fe³⁺ me 3 electron nikalte hain: [Ar]3d⁵."
+          },
+          {
+            "label": "Step 2 — d⁵ me paanch d-orbital me ek-ek electron (Hund ka rule): n = 5 unpaired."
+          },
+          {
+            "label": "Step 3 — μ = √(n(n+2)) = √(5×7) = √35 ≈ 5.92 BM."
+          },
+          {
+            "label": "Step 4 — unpaired electrons hain, isliye Fe³⁺ paramagnetic hai. (d⁰ ya d¹⁰ ho to 0 BM = diamagnetic.)"
+          }
+        ]
+      },
+      {
+        "label": "Khud ko test karo (jawab saath)",
+        "note": "Pehle khud jawab socho, phir next chip me jawab dekho.",
+        "children": [
+          {
+            "label": "Q1: Zn ko transition element kyun nahi kehte? → Jawab: atom aur ion dono me d¹⁰ poora hai (definition ke liye adhoora d chahiye)."
+          },
+          {
+            "label": "Q2: Cr ka config 3d⁵4s¹ kyun hai? → Jawab: adha bhara d⁵ zyada stable hota hai."
+          },
+          {
+            "label": "Q3: KMnO₄ purple kyun hai? → Jawab: charge transfer (O²⁻ se Mn⁷⁺) se, d-d transition se nahi."
+          },
+          {
+            "label": "Q4: Haber process me catalyst? → Jawab: Fe (Mo promoter ke saath)."
+          },
+          {
+            "label": "Q5: Lanthanoid contraction ka ek asar? → Jawab: Zr aur Hf ka size lagbhag same ho jaata hai."
+          }
+        ]
+      },
+      {
+        "label": "Mushkil shabd, simple matlab",
+        "note": "Map me aaye mushkil shabd — ek line ka simple matlab.",
+        "children": [
+          {
+            "label": "Transition element → aisa dhaatu jiske atom ya stable ion me d-orbital adhoora ho."
+          },
+          {
+            "label": "Ligand → jo atom/group metal se chipakta hai (agle chapter me detail)."
+          },
+          {
+            "label": "Oxidation state → atom ne kitne electron chhode (ya le liye)."
+          },
+          {
+            "label": "Paramagnetic → unpaired electron hone se magnet ki taraf khinch jaana."
+          },
+          {
+            "label": "Spin-only magnetic moment → unpaired electrons se magnetic taakat nikalne ka formula."
+          },
+          {
+            "label": "d-d transition → electron ek d-orbital se doosre me koodta hai, isse colour milta hai."
+          },
+          {
+            "label": "Charge transfer → electron ek atom se doosre par chala jaata hai (KMnO₄ ka purple isi se)."
+          },
+          {
+            "label": "Interstitial compound → chhote atom (H, C, N) dhaatu ki jaali me ghus jaate hain (steel ka hardness)."
+          },
+          {
+            "label": "Lanthanoid → 4f series ke 14 element (Ce se Lu)."
+          },
+          {
+            "label": "Actinoid → 5f series ke element (Th se Lr), sab radioactive."
+          }
+        ]
+      }
     ]
   },
   {
@@ -3726,30 +4280,6 @@
     "map": {
       "label": "Haloalkanes and Haloarenes — Chapter Map",
       "children": [
-        {
-          "label": "Chapter ki kahani — ek nazar me",
-          "note": "Poora chapter 30 second me — kya hai, kyun hai, kahaan se aaya.",
-          "children": [
-            {
-              "label": "Yeh chapter kya hai: carbon pe halogen (Cl, Br, I) lagane par molecule kaise behave karta hai."
-            },
-            {
-              "label": "Rozana ka example: CFC (purana fridge gas), DDT (purana keetnashak), chloroform."
-            },
-            {
-              "label": "Sirf ek idea poore chapter ko chalata hai: halogen nikal jaata hai to carbon pe attack shuru hota hai — kaise nikalta hai, wahi mechanism hai."
-            },
-            {
-              "label": "Kahan se aaya: hydrocarbons (Class 11) aur isomerism/stereochemistry se."
-            },
-            {
-              "label": "Kahan aage jaayega: alcohols, ethers, amines aur Grignard reagent (aage ke chapters) me."
-            },
-            {
-              "label": "Padhne ka order: SN2 → SN1 → E1/E2 → haloarene kyun sust hai → conversions aur named reactions."
-            }
-          ]
-        },
         {
           "label": "Classification aur nomenclature",
           "note": "Halogen kab alkyl pe, kab aryl pe — aur naam kaise banta hai.",
@@ -4055,87 +4585,6 @@
               "label": "Grignard reagent dry ether me hi banate hain — moisture se R–H ban jaata hai (workup me D₂O se deuterated compounds)"
             }
           ]
-        },
-        {
-          "label": "Ek solved example, step by step",
-          "note": "Ek asli type ka sawal, step by step, simple bhasha me.",
-          "children": [
-            {
-              "label": "Sawal: CH₃CH₂Br ko aqueous KOH ke saath ubalo — kya banega? Aur alcoholic KOH ke saath?"
-            },
-            {
-              "label": "Step 1 — Pehle solvent dekho: aqueous (paani wala) KOH nukleophile (OH⁻) deta hai → substitution."
-            },
-            {
-              "label": "Step 2 — Ethyl bromide 1° hai, isliye SN2 hota hai: Br⁻ hatta, OH⁻ pichhe se aaya."
-            },
-            {
-              "label": "Jawab 1: CH₃CH₂OH (ethanol) banta hai."
-            },
-            {
-              "label": "Step 3 — Alcoholic KOH strong base ki tarah kaam karta hai, H nikalta hai → elimination. Jawab 2: CH₂=CH₂ (ethene) banta hai."
-            },
-            {
-              "label": "Yaad rakhne wali baat: same reagent, sirf solvent badla — product hi badal gaya. Isliye question me solvent check karna zaroori hai."
-            }
-          ]
-        },
-        {
-          "label": "Khud ko test karo (jawab saath)",
-          "note": "Pehle khud jawab socho, phir next chip me jawab dekho.",
-          "children": [
-            {
-              "label": "Q1: SN2 me configuration ka kya hota hai? → Jawab: Inversion (ulta ho jaata hai) — Walden inversion."
-            },
-            {
-              "label": "Q2: SN1 rate nucleophile pe depend karta hai? → Jawab: Nahi; sirf substrate pe (first order)."
-            },
-            {
-              "label": "Q3: Haloarene SN reactions me sust kyun hai? → Jawab: Resonance + sp² carbon ka strong bond + planar ring pe attack namumkin."
-            },
-            {
-              "label": "Q4: NaCN aur AgCN se same product? → Jawab: Nahi — cyanide (R–CN) vs isocyanide (R–NC)."
-            },
-            {
-              "label": "Q5: Iodoform test kis ke liye positive? → Jawab: Methyl ketone aur ethanol (yellow CHI₃ ppt)."
-            }
-          ]
-        },
-        {
-          "label": "Mushkil shabd, simple matlab",
-          "note": "Map me aaye mushkil shabd — ek line ka simple matlab.",
-          "children": [
-            {
-              "label": "SN1 → ek molecule rate me (1 ka matlab \"ek\"); pehle halogen nikalti hai, phir nukleophile aata hai."
-            },
-            {
-              "label": "SN2 → do molecule rate me (2 ka matlab \"do\"); nukleophile ek hi step me pichhe se attack karta hai."
-            },
-            {
-              "label": "Nucleophile → electron-rich species jo plus wale carbon par hamla karti hai (OH⁻, CN⁻, NH₃)."
-            },
-            {
-              "label": "Leaving group → jo nikal jaata hai (I⁻ sabse achha, F⁻ sabse kharab)."
-            },
-            {
-              "label": "Elimination → halogen ke saath ek hydrogen bhi nikalta hai, double bond ban jaata hai (alkene)."
-            },
-            {
-              "label": "Polar protic solvent → SN1 ko help karta hai (paani, ethanol)."
-            },
-            {
-              "label": "Polar aprotic solvent → SN2 ko help karta hai (DMSO, acetone)."
-            },
-            {
-              "label": "Racemisation → SN1 me dono taraf se attack hone se optical activity khatam ho jaati hai."
-            },
-            {
-              "label": "Haloarene → benzene ring par juda halogen (chlorobenzene)."
-            },
-            {
-              "label": "Grignard reagent → R–Mg–X, ek \"carbon dene wala\" reagent (dry ether me banta hai)."
-            }
-          ]
         }
       ]
     },
@@ -4249,6 +4698,113 @@
       "JEE Main",
       "NEET UG",
       "CBSE Class 12"
+    ],
+    "guide": [
+      {
+        "label": "Chapter ki kahani — ek nazar me",
+        "note": "Poora chapter 30 second me — kya hai, kyun hai, kahaan se aaya.",
+        "children": [
+          {
+            "label": "Yeh chapter kya hai: carbon pe halogen (Cl, Br, I) lagane par molecule kaise behave karta hai."
+          },
+          {
+            "label": "Rozana ka example: CFC (purana fridge gas), DDT (purana keetnashak), chloroform."
+          },
+          {
+            "label": "Sirf ek idea poore chapter ko chalata hai: halogen nikal jaata hai to carbon pe attack shuru hota hai — kaise nikalta hai, wahi mechanism hai."
+          },
+          {
+            "label": "Kahan se aaya: hydrocarbons (Class 11) aur isomerism/stereochemistry se."
+          },
+          {
+            "label": "Kahan aage jaayega: alcohols, ethers, amines aur Grignard reagent (aage ke chapters) me."
+          },
+          {
+            "label": "Padhne ka order: SN2 → SN1 → E1/E2 → haloarene kyun sust hai → conversions aur named reactions."
+          }
+        ]
+      },
+      {
+        "label": "Ek solved example, step by step",
+        "note": "Ek asli type ka sawal, step by step, simple bhasha me.",
+        "children": [
+          {
+            "label": "Sawal: CH₃CH₂Br ko aqueous KOH ke saath ubalo — kya banega? Aur alcoholic KOH ke saath?"
+          },
+          {
+            "label": "Step 1 — Pehle solvent dekho: aqueous (paani wala) KOH nukleophile (OH⁻) deta hai → substitution."
+          },
+          {
+            "label": "Step 2 — Ethyl bromide 1° hai, isliye SN2 hota hai: Br⁻ hatta, OH⁻ pichhe se aaya."
+          },
+          {
+            "label": "Jawab 1: CH₃CH₂OH (ethanol) banta hai."
+          },
+          {
+            "label": "Step 3 — Alcoholic KOH strong base ki tarah kaam karta hai, H nikalta hai → elimination. Jawab 2: CH₂=CH₂ (ethene) banta hai."
+          },
+          {
+            "label": "Yaad rakhne wali baat: same reagent, sirf solvent badla — product hi badal gaya. Isliye question me solvent check karna zaroori hai."
+          }
+        ]
+      },
+      {
+        "label": "Khud ko test karo (jawab saath)",
+        "note": "Pehle khud jawab socho, phir next chip me jawab dekho.",
+        "children": [
+          {
+            "label": "Q1: SN2 me configuration ka kya hota hai? → Jawab: Inversion (ulta ho jaata hai) — Walden inversion."
+          },
+          {
+            "label": "Q2: SN1 rate nucleophile pe depend karta hai? → Jawab: Nahi; sirf substrate pe (first order)."
+          },
+          {
+            "label": "Q3: Haloarene SN reactions me sust kyun hai? → Jawab: Resonance + sp² carbon ka strong bond + planar ring pe attack namumkin."
+          },
+          {
+            "label": "Q4: NaCN aur AgCN se same product? → Jawab: Nahi — cyanide (R–CN) vs isocyanide (R–NC)."
+          },
+          {
+            "label": "Q5: Iodoform test kis ke liye positive? → Jawab: Methyl ketone aur ethanol (yellow CHI₃ ppt)."
+          }
+        ]
+      },
+      {
+        "label": "Mushkil shabd, simple matlab",
+        "note": "Map me aaye mushkil shabd — ek line ka simple matlab.",
+        "children": [
+          {
+            "label": "SN1 → ek molecule rate me (1 ka matlab \"ek\"); pehle halogen nikalti hai, phir nukleophile aata hai."
+          },
+          {
+            "label": "SN2 → do molecule rate me (2 ka matlab \"do\"); nukleophile ek hi step me pichhe se attack karta hai."
+          },
+          {
+            "label": "Nucleophile → electron-rich species jo plus wale carbon par hamla karti hai (OH⁻, CN⁻, NH₃)."
+          },
+          {
+            "label": "Leaving group → jo nikal jaata hai (I⁻ sabse achha, F⁻ sabse kharab)."
+          },
+          {
+            "label": "Elimination → halogen ke saath ek hydrogen bhi nikalta hai, double bond ban jaata hai (alkene)."
+          },
+          {
+            "label": "Polar protic solvent → SN1 ko help karta hai (paani, ethanol)."
+          },
+          {
+            "label": "Polar aprotic solvent → SN2 ko help karta hai (DMSO, acetone)."
+          },
+          {
+            "label": "Racemisation → SN1 me dono taraf se attack hone se optical activity khatam ho jaati hai."
+          },
+          {
+            "label": "Haloarene → benzene ring par juda halogen (chlorobenzene)."
+          },
+          {
+            "label": "Grignard reagent → R–Mg–X, ek \"carbon dene wala\" reagent (dry ether me banta hai)."
+          }
+        ]
+      }
     ]
   },
   {
@@ -4262,30 +4818,6 @@
     "map": {
       "label": "Alcohols, Phenols and Ethers — Chapter Map",
       "children": [
-        {
-          "label": "Chapter ki kahani — ek nazar me",
-          "note": "Poora chapter 30 second me — kya hai, kyun hai, kahaan se aaya.",
-          "children": [
-            {
-              "label": "Yeh chapter kya hai: teen parivaar — alcohol (R–OH), phenol (ring par OH) aur ether (R–O–R)."
-            },
-            {
-              "label": "Rozana ka example: sanitizer (ethanol), chai me phenol-type compounds, ether (purana anaesthesia)."
-            },
-            {
-              "label": "Sirf ek idea poore chapter ko chalata hai: OH ka H nikal sakta hai (acid) ya OH nikal sakta hai (nucleophilic substitution) — yeh dono dhaarachemicals se reaction tay hota hai."
-            },
-            {
-              "label": "Kahan se aaya: haloalkanes (substitution) aur chemical bonding (H-bonding) se."
-            },
-            {
-              "label": "Kahan aage jaayega: carbonyl compounds, esters (soaps), aur biological molecules me."
-            },
-            {
-              "label": "Padhne ka order: structure/properties → acidity comparison → alcohol ke reactions → phenol → ether → distinction tests."
-            }
-          ]
-        },
         {
           "label": "Classification aur nomenclature",
           "note": "Kaunsa group kahan juda hai — OH, aur R–O–R.",
@@ -4567,87 +5099,6 @@
               "label": "Ether anaesthesia me use hua karta tha (highly flammable) — aaj modern anaesthetics aaye hain"
             }
           ]
-        },
-        {
-          "label": "Ek solved example, step by step",
-          "note": "Ek asli type ka sawal, step by step, simple bhasha me.",
-          "children": [
-            {
-              "label": "Sawal: kaunsa zyada acidic hai — ethanol, phenol ya p-nitrophenol, aur kyun?"
-            },
-            {
-              "label": "Step 1 — Acidic matlab H⁺ dena kitna aasan. Anion (jo bacha) jitna stable, utna zyada acidic."
-            },
-            {
-              "label": "Step 2 — Ethanol ka ion (ethoxide) sirf inductive effect se stabilised hota hai → sabse kamzor."
-            },
-            {
-              "label": "Step 3 — Phenol ka ion (phenoxide) 5 resonance structures se stabilised hota hai → ethanol se lakhon guna acidic."
-            },
-            {
-              "label": "Step 4 — p-nitrophenol me NO₂ electron kheenchta hai aur anion ko aur stable kar deta hai → phenol se bhi zyada acidic."
-            },
-            {
-              "label": "Final order: p-nitrophenol > phenol > ethanol. Yaad rakhne ka tarika: jitna stable anion, utna strong acid."
-            }
-          ]
-        },
-        {
-          "label": "Khud ko test karo (jawab saath)",
-          "note": "Pehle khud jawab socho, phir next chip me jawab dekho.",
-          "children": [
-            {
-              "label": "Q1: Lucas test kaise kaam karta hai? → Jawab: 3° alcohol turant cloudy, 2° thodi der me, 1° room temperature pe nahi."
-            },
-            {
-              "label": "Q2: Phenol ko FeCl₃ ke saath? → Jawab: Violet colour (test)."
-            },
-            {
-              "label": "Q3: 3° alcohol oxidise kyun nahi hota? → Jawab: C–C bond todna padta hai, jo aasan nahi."
-            },
-            {
-              "label": "Q4: Williamson synthesis me 3° halide kyun nahi? → Jawab: Wahan elimination ho jaati hai (ether nahi banta)."
-            },
-            {
-              "label": "Q5: Ether Grignard reaction me kyun use hota hai? → Jawab: Woh inert hai — reaction nahi karta (sirf solvent)."
-            }
-          ]
-        },
-        {
-          "label": "Mushkil shabd, simple matlab",
-          "note": "Map me aaye mushkil shabd — ek line ka simple matlab.",
-          "children": [
-            {
-              "label": "Alcohol → R–OH, OH sp³ carbon pe (ethane jaisa carbon)."
-            },
-            {
-              "label": "Phenol → benzene ring par seedha OH juda hua."
-            },
-            {
-              "label": "Ether → R–O–R′, OH ka H nahi hota, isliye inert solvent hai."
-            },
-            {
-              "label": "H-bonding → H aur O ke beech ki kheench; isliye alcohol ka boiling point high hota hai."
-            },
-            {
-              "label": "1°, 2°, 3° alcohol → OH wale carbon pe 1, 2 ya 3 alkyl groups."
-            },
-            {
-              "label": "Lucas reagent → conc. HCl + ZnCl₂; alcohol ki degree pehchaanne ke liye."
-            },
-            {
-              "label": "Dehydration → alcohol se paani nikalna, alkene milti hai."
-            },
-            {
-              "label": "Oxidation → oxygen badhna: 1° se aldehyde/acid, 2° se ketone, 3° se kuch nahi."
-            },
-            {
-              "label": "Esterification → acid + alcohol = ester (khusbu wala) + paani."
-            },
-            {
-              "label": "Sodium metal test → alcohol me H₂ gas nikalti hai, ether me nahi (distinguish karne ka tarika)."
-            }
-          ]
         }
       ]
     },
@@ -4756,6 +5207,113 @@
       "JEE Main",
       "NEET UG",
       "CBSE Class 12"
+    ],
+    "guide": [
+      {
+        "label": "Chapter ki kahani — ek nazar me",
+        "note": "Poora chapter 30 second me — kya hai, kyun hai, kahaan se aaya.",
+        "children": [
+          {
+            "label": "Yeh chapter kya hai: teen parivaar — alcohol (R–OH), phenol (ring par OH) aur ether (R–O–R)."
+          },
+          {
+            "label": "Rozana ka example: sanitizer (ethanol), chai me phenol-type compounds, ether (purana anaesthesia)."
+          },
+          {
+            "label": "Sirf ek idea poore chapter ko chalata hai: OH ka H nikal sakta hai (acid) ya OH nikal sakta hai (nucleophilic substitution) — yeh dono dhaarachemicals se reaction tay hota hai."
+          },
+          {
+            "label": "Kahan se aaya: haloalkanes (substitution) aur chemical bonding (H-bonding) se."
+          },
+          {
+            "label": "Kahan aage jaayega: carbonyl compounds, esters (soaps), aur biological molecules me."
+          },
+          {
+            "label": "Padhne ka order: structure/properties → acidity comparison → alcohol ke reactions → phenol → ether → distinction tests."
+          }
+        ]
+      },
+      {
+        "label": "Ek solved example, step by step",
+        "note": "Ek asli type ka sawal, step by step, simple bhasha me.",
+        "children": [
+          {
+            "label": "Sawal: kaunsa zyada acidic hai — ethanol, phenol ya p-nitrophenol, aur kyun?"
+          },
+          {
+            "label": "Step 1 — Acidic matlab H⁺ dena kitna aasan. Anion (jo bacha) jitna stable, utna zyada acidic."
+          },
+          {
+            "label": "Step 2 — Ethanol ka ion (ethoxide) sirf inductive effect se stabilised hota hai → sabse kamzor."
+          },
+          {
+            "label": "Step 3 — Phenol ka ion (phenoxide) 5 resonance structures se stabilised hota hai → ethanol se lakhon guna acidic."
+          },
+          {
+            "label": "Step 4 — p-nitrophenol me NO₂ electron kheenchta hai aur anion ko aur stable kar deta hai → phenol se bhi zyada acidic."
+          },
+          {
+            "label": "Final order: p-nitrophenol > phenol > ethanol. Yaad rakhne ka tarika: jitna stable anion, utna strong acid."
+          }
+        ]
+      },
+      {
+        "label": "Khud ko test karo (jawab saath)",
+        "note": "Pehle khud jawab socho, phir next chip me jawab dekho.",
+        "children": [
+          {
+            "label": "Q1: Lucas test kaise kaam karta hai? → Jawab: 3° alcohol turant cloudy, 2° thodi der me, 1° room temperature pe nahi."
+          },
+          {
+            "label": "Q2: Phenol ko FeCl₃ ke saath? → Jawab: Violet colour (test)."
+          },
+          {
+            "label": "Q3: 3° alcohol oxidise kyun nahi hota? → Jawab: C–C bond todna padta hai, jo aasan nahi."
+          },
+          {
+            "label": "Q4: Williamson synthesis me 3° halide kyun nahi? → Jawab: Wahan elimination ho jaati hai (ether nahi banta)."
+          },
+          {
+            "label": "Q5: Ether Grignard reaction me kyun use hota hai? → Jawab: Woh inert hai — reaction nahi karta (sirf solvent)."
+          }
+        ]
+      },
+      {
+        "label": "Mushkil shabd, simple matlab",
+        "note": "Map me aaye mushkil shabd — ek line ka simple matlab.",
+        "children": [
+          {
+            "label": "Alcohol → R–OH, OH sp³ carbon pe (ethane jaisa carbon)."
+          },
+          {
+            "label": "Phenol → benzene ring par seedha OH juda hua."
+          },
+          {
+            "label": "Ether → R–O–R′, OH ka H nahi hota, isliye inert solvent hai."
+          },
+          {
+            "label": "H-bonding → H aur O ke beech ki kheench; isliye alcohol ka boiling point high hota hai."
+          },
+          {
+            "label": "1°, 2°, 3° alcohol → OH wale carbon pe 1, 2 ya 3 alkyl groups."
+          },
+          {
+            "label": "Lucas reagent → conc. HCl + ZnCl₂; alcohol ki degree pehchaanne ke liye."
+          },
+          {
+            "label": "Dehydration → alcohol se paani nikalna, alkene milti hai."
+          },
+          {
+            "label": "Oxidation → oxygen badhna: 1° se aldehyde/acid, 2° se ketone, 3° se kuch nahi."
+          },
+          {
+            "label": "Esterification → acid + alcohol = ester (khusbu wala) + paani."
+          },
+          {
+            "label": "Sodium metal test → alcohol me H₂ gas nikalti hai, ether me nahi (distinguish karne ka tarika)."
+          }
+        ]
+      }
     ]
   },
   {
@@ -4770,30 +5328,6 @@
     "map": {
       "label": "Aldehydes, Ketones and Carboxylic Acids — Chapter Map",
       "children": [
-        {
-          "label": "Chapter ki kahani — ek nazar me",
-          "note": "Poora chapter 30 second me — kya hai, kyun hai, kahaan se aaya.",
-          "children": [
-            {
-              "label": "Yeh chapter kya hai: carbonyl group (C=O) wale compounds — aldehyde, ketone aur carboxylic acid."
-            },
-            {
-              "label": "Rozana ka example: vinegar (acetic acid), formalin (formaldehyde), acetone (nail polish remover)."
-            },
-            {
-              "label": "Sirf ek idea poore chapter ko chalata hai: C=O ka carbon plus (δ⁺) hota hai, isliye nukleophile wahan attack karta hai."
-            },
-            {
-              "label": "Kahan se aaya: alcohols (oxidation) aur hydrocarbons (ozonolysis) se."
-            },
-            {
-              "label": "Kahan aage jaayega: biomolecules (sugar, protein), medicines (aspirin) aur polymer me."
-            },
-            {
-              "label": "Padhne ka order: structure/reactivity → nucleophilic addition → aldol vs Cannizzaro → oxidation/reduction → tests → acid aur derivatives."
-            }
-          ]
-        },
         {
           "label": "Carbonyl group ki structure",
           "note": "C=O polar hai — isliye nucleophile carbonyl carbon pe attack karta hai.",
@@ -5111,87 +5645,6 @@
               "label": "Citric acid (lemon), lactic acid (curd) — natural carboxylic acids"
             }
           ]
-        },
-        {
-          "label": "Ek solved example, step by step",
-          "note": "Ek asli type ka sawal, step by step, simple bhasha me.",
-          "children": [
-            {
-              "label": "Sawal: kaunsa aldehyde Cannizzaro reaction dega — ethanal (CH₃CHO) ya benzaldehyde (C₆H₅CHO)?"
-            },
-            {
-              "label": "Step 1 — Cannizzaro ki shart: α-hydrogen na ho. α-hydrogen matlab C=O ke saath wale carbon par H."
-            },
-            {
-              "label": "Step 2 — Ethanal me C=O ke paas wale carbon (CH₃) par 3 H hain → α-H hai → aldol kar sakta hai, Cannizzaro nahi."
-            },
-            {
-              "label": "Step 3 — Benzaldehyde me woh carbon ring ka hissa hai jahan H nahi hota → α-H nahi hai."
-            },
-            {
-              "label": "Jawab: benzaldehyde Cannizzaro deta hai — ek molecule benzyl alcohol ban jaata hai, doosra sodium benzoate (oxidation)."
-            },
-            {
-              "label": "Yaad rakho: α-H hai to aldol/haloform, α-H nahi to Cannizzaro. Yeh ek line aadha chapter bacha deti hai."
-            }
-          ]
-        },
-        {
-          "label": "Khud ko test karo (jawab saath)",
-          "note": "Pehle khud jawab socho, phir next chip me jawab dekho.",
-          "children": [
-            {
-              "label": "Q1: Tollens test kaun deta hai? → Jawab: Aldehyde (silver mirror); ketone nahi."
-            },
-            {
-              "label": "Q2: Benzaldehyde Fehling test me? → Jawab: Negative (aromatic aldehyde exception)."
-            },
-            {
-              "label": "Q3: Iodoform test kis ke liye? → Jawab: Methyl ketone (acetone) aur ethanol."
-            },
-            {
-              "label": "Q4: NaBH₄ kya reduce karta hai? → Jawab: Sirf C=O, C=C nahi (selective reagent)."
-            },
-            {
-              "label": "Q5: Carboxylic acid ka test? → Jawab: NaHCO₃ se CO₂ ke bubbles (phenol yeh test nahi deta)."
-            }
-          ]
-        },
-        {
-          "label": "Mushkil shabd, simple matlab",
-          "note": "Map me aaye mushkil shabd — ek line ka simple matlab.",
-          "children": [
-            {
-              "label": "Carbonyl group → C=O; carbon thoda plus, oxygen thoda minus."
-            },
-            {
-              "label": "Nucleophilic addition → nukleophile pehle attack karta hai (alkene me ulta hota hai)."
-            },
-            {
-              "label": "Aldol → α-H wale carbonyl ka reaction; base ke saath bada molecule banta hai."
-            },
-            {
-              "label": "Cannizzaro → α-H na ho to ek molecule oxidise, ek reduce (disproportionation)."
-            },
-            {
-              "label": "Tollens test → silver mirror; aldehyde ke liye."
-            },
-            {
-              "label": "Fehling test → red-brown ppt (Cu₂O); aldehyde positive, aromatic exception."
-            },
-            {
-              "label": "Iodoform test → methyl ketone/ethanol par yellow CHI₃ ppt."
-            },
-            {
-              "label": "Schiff base → aldehyde/ketone + amine ka product (protein test me use hota hai)."
-            },
-            {
-              "label": "Clemmensen reduction → C=O hatakar CH₂ (acidic medium)."
-            },
-            {
-              "label": "Saponification → ester + NaOH → soap + alcohol (fatty acid ka sodium salt)."
-            }
-          ]
         }
       ]
     },
@@ -5310,6 +5763,113 @@
       "JEE Main",
       "NEET UG",
       "CBSE Class 12"
+    ],
+    "guide": [
+      {
+        "label": "Chapter ki kahani — ek nazar me",
+        "note": "Poora chapter 30 second me — kya hai, kyun hai, kahaan se aaya.",
+        "children": [
+          {
+            "label": "Yeh chapter kya hai: carbonyl group (C=O) wale compounds — aldehyde, ketone aur carboxylic acid."
+          },
+          {
+            "label": "Rozana ka example: vinegar (acetic acid), formalin (formaldehyde), acetone (nail polish remover)."
+          },
+          {
+            "label": "Sirf ek idea poore chapter ko chalata hai: C=O ka carbon plus (δ⁺) hota hai, isliye nukleophile wahan attack karta hai."
+          },
+          {
+            "label": "Kahan se aaya: alcohols (oxidation) aur hydrocarbons (ozonolysis) se."
+          },
+          {
+            "label": "Kahan aage jaayega: biomolecules (sugar, protein), medicines (aspirin) aur polymer me."
+          },
+          {
+            "label": "Padhne ka order: structure/reactivity → nucleophilic addition → aldol vs Cannizzaro → oxidation/reduction → tests → acid aur derivatives."
+          }
+        ]
+      },
+      {
+        "label": "Ek solved example, step by step",
+        "note": "Ek asli type ka sawal, step by step, simple bhasha me.",
+        "children": [
+          {
+            "label": "Sawal: kaunsa aldehyde Cannizzaro reaction dega — ethanal (CH₃CHO) ya benzaldehyde (C₆H₅CHO)?"
+          },
+          {
+            "label": "Step 1 — Cannizzaro ki shart: α-hydrogen na ho. α-hydrogen matlab C=O ke saath wale carbon par H."
+          },
+          {
+            "label": "Step 2 — Ethanal me C=O ke paas wale carbon (CH₃) par 3 H hain → α-H hai → aldol kar sakta hai, Cannizzaro nahi."
+          },
+          {
+            "label": "Step 3 — Benzaldehyde me woh carbon ring ka hissa hai jahan H nahi hota → α-H nahi hai."
+          },
+          {
+            "label": "Jawab: benzaldehyde Cannizzaro deta hai — ek molecule benzyl alcohol ban jaata hai, doosra sodium benzoate (oxidation)."
+          },
+          {
+            "label": "Yaad rakho: α-H hai to aldol/haloform, α-H nahi to Cannizzaro. Yeh ek line aadha chapter bacha deti hai."
+          }
+        ]
+      },
+      {
+        "label": "Khud ko test karo (jawab saath)",
+        "note": "Pehle khud jawab socho, phir next chip me jawab dekho.",
+        "children": [
+          {
+            "label": "Q1: Tollens test kaun deta hai? → Jawab: Aldehyde (silver mirror); ketone nahi."
+          },
+          {
+            "label": "Q2: Benzaldehyde Fehling test me? → Jawab: Negative (aromatic aldehyde exception)."
+          },
+          {
+            "label": "Q3: Iodoform test kis ke liye? → Jawab: Methyl ketone (acetone) aur ethanol."
+          },
+          {
+            "label": "Q4: NaBH₄ kya reduce karta hai? → Jawab: Sirf C=O, C=C nahi (selective reagent)."
+          },
+          {
+            "label": "Q5: Carboxylic acid ka test? → Jawab: NaHCO₃ se CO₂ ke bubbles (phenol yeh test nahi deta)."
+          }
+        ]
+      },
+      {
+        "label": "Mushkil shabd, simple matlab",
+        "note": "Map me aaye mushkil shabd — ek line ka simple matlab.",
+        "children": [
+          {
+            "label": "Carbonyl group → C=O; carbon thoda plus, oxygen thoda minus."
+          },
+          {
+            "label": "Nucleophilic addition → nukleophile pehle attack karta hai (alkene me ulta hota hai)."
+          },
+          {
+            "label": "Aldol → α-H wale carbonyl ka reaction; base ke saath bada molecule banta hai."
+          },
+          {
+            "label": "Cannizzaro → α-H na ho to ek molecule oxidise, ek reduce (disproportionation)."
+          },
+          {
+            "label": "Tollens test → silver mirror; aldehyde ke liye."
+          },
+          {
+            "label": "Fehling test → red-brown ppt (Cu₂O); aldehyde positive, aromatic exception."
+          },
+          {
+            "label": "Iodoform test → methyl ketone/ethanol par yellow CHI₃ ppt."
+          },
+          {
+            "label": "Schiff base → aldehyde/ketone + amine ka product (protein test me use hota hai)."
+          },
+          {
+            "label": "Clemmensen reduction → C=O hatakar CH₂ (acidic medium)."
+          },
+          {
+            "label": "Saponification → ester + NaOH → soap + alcohol (fatty acid ka sodium salt)."
+          }
+        ]
+      }
     ]
   },
   {
@@ -5325,30 +5885,6 @@
     "map": {
       "label": "Amines — Chapter Map",
       "children": [
-        {
-          "label": "Chapter ki kahani — ek nazar me",
-          "note": "Poora chapter 30 second me — kya hai, kyun hai, kahaan se aaya.",
-          "children": [
-            {
-              "label": "Yeh chapter kya hai: nitrogen wale organic compounds (amine) ki chemistry, aur unse bante diazonium salts."
-            },
-            {
-              "label": "Rozana ka example: kapdon ke rang (azo dye), dawa (paracetamol), machhli ki gandh (trimethylamine)."
-            },
-            {
-              "label": "Sirf ek idea poore chapter ko chalata hai: nitrogen par akela electron pair hota hai — wahi bas banata hai aur wahi reaction karta hai."
-            },
-            {
-              "label": "Kahan se aaya: haloalkanes (substitution) aur aromatic compounds se."
-            },
-            {
-              "label": "Kahan aage jaayega: proteins, alkaloids, dyes aur medicines me."
-            },
-            {
-              "label": "Padhne ka order: classification → basicity order → preparation → reactions aur tests → diazonium → conversions."
-            }
-          ]
-        },
         {
           "label": "Amines ki classification aur structure",
           "note": "Nitrogen ka lone pair + sp³ — geometry aur type kya hoga.",
@@ -5657,87 +6193,6 @@
               "label": "Nitrile reduction: RCN + LiAlH₄ → RCH₂NH₂"
             }
           ]
-        },
-        {
-          "label": "Ek solved example, step by step",
-          "note": "Ek asli type ka sawal, step by step, simple bhasha me.",
-          "children": [
-            {
-              "label": "Sawal: aniline aur ethanamine — kaunsa zyada basic hai aur kyun?"
-            },
-            {
-              "label": "Step 1 — Basicity matlab nitrogen ka electron pair kitni aasani se H⁺ ko de sakta hai."
-            },
-            {
-              "label": "Step 2 — Ethanamine me nitrogen par alkyl group hai jo electron dhakel deta hai (−I effect) → pair free rehta hai → zyada basic."
-            },
-            {
-              "label": "Step 3 — Aniline me nitrogen ka pair benzene ring ke saath resonance me chala jaata hai → pair kam available"
-            },
-            {
-              "label": "Jawab: ethanamine (aliphatic amine) zyada basic hai; aniline weak base hai."
-            },
-            {
-              "label": "Aage ka logic: ring par −NO₂ lagane se aur kam basic (p-nitroaniline sabse kam), −CH₃ lagane se thoda zyada (p-toluidine)."
-            }
-          ]
-        },
-        {
-          "label": "Khud ko test karo (jawab saath)",
-          "note": "Pehle khud jawab socho, phir next chip me jawab dekho.",
-          "children": [
-            {
-              "label": "Q1: 1° amine ka test? → Jawab: Carbylamine — badbu wala isocyanide banta hai."
-            },
-            {
-              "label": "Q2: Hinsberg test me 3° amine? → Jawab: Koi reaction nahi (1° soluble product, 2° insoluble product)."
-            },
-            {
-              "label": "Q3: Aniline diazotisation ka temperature? → Jawab: 0–5 °C; garam raha to phenol ban jaayega."
-            },
-            {
-              "label": "Q4: Hofmann bromamide degradation? → Jawab: Amide se ek carbon kam wali amine banti hai."
-            },
-            {
-              "label": "Q5: Aniline Br₂ water ke saath? → Jawab: 2,4,6-tribromoaniline (white ppt) — ring itna active hai ki catalyst nahi chahiye."
-            }
-          ]
-        },
-        {
-          "label": "Mushkil shabd, simple matlab",
-          "note": "Map me aaye mushkil shabd — ek line ka simple matlab.",
-          "children": [
-            {
-              "label": "Amine → nitrogen par alkyl/aryl group (RNH₂, R₂NH, R₃N)."
-            },
-            {
-              "label": "1°, 2°, 3° amine → nitrogen par ek, do ya teen alkyl groups."
-            },
-            {
-              "label": "Basicity → electron pair H⁺ ko dena kitni aasani se de sakta hai."
-            },
-            {
-              "label": "Alkylation → amine pe aur alkyl group chadha dena (isliye mixture ban jaata hai)."
-            },
-            {
-              "label": "Acylation → acid chloride se amide banta hai (amine ka \"suraksha kawach\")."
-            },
-            {
-              "label": "Diazonium salt → ArN₂⁺Cl⁻; benzene ring par kuch bhi lagane ka jaadui tool."
-            },
-            {
-              "label": "Coupling reaction → diazonium + phenol/aniline = azo dye (colour)."
-            },
-            {
-              "label": "Gabriel synthesis → sirf 1° amine banta hai (2°/3° nahi)."
-            },
-            {
-              "label": "Hofmann bromamide → amide se amine, carbon ek kam."
-            },
-            {
-              "label": "Alkaloid → plants se milne wali natural amine (nicotine, quinine)."
-            }
-          ]
         }
       ]
     },
@@ -5856,6 +6311,113 @@
       "JEE Main",
       "NEET UG",
       "CBSE Class 12"
+    ],
+    "guide": [
+      {
+        "label": "Chapter ki kahani — ek nazar me",
+        "note": "Poora chapter 30 second me — kya hai, kyun hai, kahaan se aaya.",
+        "children": [
+          {
+            "label": "Yeh chapter kya hai: nitrogen wale organic compounds (amine) ki chemistry, aur unse bante diazonium salts."
+          },
+          {
+            "label": "Rozana ka example: kapdon ke rang (azo dye), dawa (paracetamol), machhli ki gandh (trimethylamine)."
+          },
+          {
+            "label": "Sirf ek idea poore chapter ko chalata hai: nitrogen par akela electron pair hota hai — wahi bas banata hai aur wahi reaction karta hai."
+          },
+          {
+            "label": "Kahan se aaya: haloalkanes (substitution) aur aromatic compounds se."
+          },
+          {
+            "label": "Kahan aage jaayega: proteins, alkaloids, dyes aur medicines me."
+          },
+          {
+            "label": "Padhne ka order: classification → basicity order → preparation → reactions aur tests → diazonium → conversions."
+          }
+        ]
+      },
+      {
+        "label": "Ek solved example, step by step",
+        "note": "Ek asli type ka sawal, step by step, simple bhasha me.",
+        "children": [
+          {
+            "label": "Sawal: aniline aur ethanamine — kaunsa zyada basic hai aur kyun?"
+          },
+          {
+            "label": "Step 1 — Basicity matlab nitrogen ka electron pair kitni aasani se H⁺ ko de sakta hai."
+          },
+          {
+            "label": "Step 2 — Ethanamine me nitrogen par alkyl group hai jo electron dhakel deta hai (−I effect) → pair free rehta hai → zyada basic."
+          },
+          {
+            "label": "Step 3 — Aniline me nitrogen ka pair benzene ring ke saath resonance me chala jaata hai → pair kam available"
+          },
+          {
+            "label": "Jawab: ethanamine (aliphatic amine) zyada basic hai; aniline weak base hai."
+          },
+          {
+            "label": "Aage ka logic: ring par −NO₂ lagane se aur kam basic (p-nitroaniline sabse kam), −CH₃ lagane se thoda zyada (p-toluidine)."
+          }
+        ]
+      },
+      {
+        "label": "Khud ko test karo (jawab saath)",
+        "note": "Pehle khud jawab socho, phir next chip me jawab dekho.",
+        "children": [
+          {
+            "label": "Q1: 1° amine ka test? → Jawab: Carbylamine — badbu wala isocyanide banta hai."
+          },
+          {
+            "label": "Q2: Hinsberg test me 3° amine? → Jawab: Koi reaction nahi (1° soluble product, 2° insoluble product)."
+          },
+          {
+            "label": "Q3: Aniline diazotisation ka temperature? → Jawab: 0–5 °C; garam raha to phenol ban jaayega."
+          },
+          {
+            "label": "Q4: Hofmann bromamide degradation? → Jawab: Amide se ek carbon kam wali amine banti hai."
+          },
+          {
+            "label": "Q5: Aniline Br₂ water ke saath? → Jawab: 2,4,6-tribromoaniline (white ppt) — ring itna active hai ki catalyst nahi chahiye."
+          }
+        ]
+      },
+      {
+        "label": "Mushkil shabd, simple matlab",
+        "note": "Map me aaye mushkil shabd — ek line ka simple matlab.",
+        "children": [
+          {
+            "label": "Amine → nitrogen par alkyl/aryl group (RNH₂, R₂NH, R₃N)."
+          },
+          {
+            "label": "1°, 2°, 3° amine → nitrogen par ek, do ya teen alkyl groups."
+          },
+          {
+            "label": "Basicity → electron pair H⁺ ko dena kitni aasani se de sakta hai."
+          },
+          {
+            "label": "Alkylation → amine pe aur alkyl group chadha dena (isliye mixture ban jaata hai)."
+          },
+          {
+            "label": "Acylation → acid chloride se amide banta hai (amine ka \"suraksha kawach\")."
+          },
+          {
+            "label": "Diazonium salt → ArN₂⁺Cl⁻; benzene ring par kuch bhi lagane ka jaadui tool."
+          },
+          {
+            "label": "Coupling reaction → diazonium + phenol/aniline = azo dye (colour)."
+          },
+          {
+            "label": "Gabriel synthesis → sirf 1° amine banta hai (2°/3° nahi)."
+          },
+          {
+            "label": "Hofmann bromamide → amide se amine, carbon ek kam."
+          },
+          {
+            "label": "Alkaloid → plants se milne wali natural amine (nicotine, quinine)."
+          }
+        ]
+      }
     ]
   },
   {
@@ -5870,30 +6432,6 @@
     "map": {
       "label": "Biomolecules — Chapter Map",
       "children": [
-        {
-          "label": "Chapter ki kahani — ek nazar me",
-          "note": "Poora chapter 30 second me — kya hai, kyun hai, kahaan se aaya.",
-          "children": [
-            {
-              "label": "Yeh chapter kya hai: zinda sharir ke bade molecule — carbohydrate, protein, vitamin aur nucleic acid."
-            },
-            {
-              "label": "Rozana ka example: roti (starch), dal/anda (protein), amla-vitamin C, aur DNA (genetic information)."
-            },
-            {
-              "label": "Sirf ek idea poore chapter ko chalata hai: bade molecules chhote units ke chains hote hain — linkage ka naam badal jaata hai to badi cheez milti hai (starch vs cellulose)."
-            },
-            {
-              "label": "Kahan se aaya: carbonyl compounds, alcohols aur amines (jo abhi padhe) se."
-            },
-            {
-              "label": "Kahan aage jaayega: health, diet, genetics aur biotechnology me."
-            },
-            {
-              "label": "Padhne ka order: carbohydrate (glucose → starch) → protein aur enzyme → vitamin → nucleic acid → tests aur deficiencies."
-            }
-          ]
-        },
         {
           "label": "Carbohydrates ka classification",
           "note": "Sugar ka parivaar — kitne units, kaunsa group.",
@@ -6229,87 +6767,6 @@
               "label": "Protein-rich diet (dal, paneer, egg) essential amino acids deta hai jo body na banaye"
             }
           ]
-        },
-        {
-          "label": "Ek solved example, step by step",
-          "note": "Ek asli type ka sawal, step by step, simple bhasha me.",
-          "children": [
-            {
-              "label": "Sawal: sucrose reducing sugar hai ya nahi? Aur hydrolysis ke baad?"
-            },
-            {
-              "label": "Step 1 — Reducing sugar matlab jis molecule me khola aldehyde/ketone group ho jo dusre molecule ko reduce kar sake."
-            },
-            {
-              "label": "Step 2 — Sucrose me glucose aur fructose apne \"reactive\" kino se jud gaye hain, isliye koi free group nahi bacha → non-reducing."
-            },
-            {
-              "label": "Step 3 — Isliye sucrose Tollens/Fehling test negative deta hai."
-            },
-            {
-              "label": "Step 4 — Hydrolysis (HCl ya enzyme se) ke baad glucose aur fructose free ho jaate hain → ab test positive."
-            },
-            {
-              "label": "Yaad rakho: \"non-reducing\" ka matlab phool (swabhav) nahi, structure — sucrose me link ne group band kar diya hai."
-            }
-          ]
-        },
-        {
-          "label": "Khud ko test karo (jawab saath)",
-          "note": "Pehle khud jawab socho, phir next chip me jawab dekho.",
-          "children": [
-            {
-              "label": "Q1: Glucose ka aldehyde test? → Jawab: Tollens/Fehling positive (reducing sugar)."
-            },
-            {
-              "label": "Q2: Starch ka test? → Jawab: Iodine se blue-black colour."
-            },
-            {
-              "label": "Q3: Protein me backbone bond? → Jawab: Peptide bond (COOH + NH₂ = CONH, paani nikalta hai)."
-            },
-            {
-              "label": "Q4: DNA me kaunse bases? → Jawab: A, G, C, T (RNA me T ki jagah U)."
-            },
-            {
-              "label": "Q5: Vitamin C ki kami se? → Jawab: Scurvy (masoodon se khoon)."
-            }
-          ]
-        },
-        {
-          "label": "Mushkil shabd, simple matlab",
-          "note": "Map me aaye mushkil shabd — ek line ka simple matlab.",
-          "children": [
-            {
-              "label": "Carbohydrate → polyhydroxy aldehyde/ketone ya uske polymers (starch, cellulose)."
-            },
-            {
-              "label": "Monosaccharide → ek unit (glucose, fructose)."
-            },
-            {
-              "label": "Reducing sugar → jisme khola aldehyde/ketone group ho (glucose, maltose); sucrose nahi."
-            },
-            {
-              "label": "Glycosidic linkage → do sugars ke bich ka bond."
-            },
-            {
-              "label": "Amino acid → NH₂ + COOH wala unit; protein ki eent."
-            },
-            {
-              "label": "Peptide bond → amino acids ko jodne wala bond (CONH)."
-            },
-            {
-              "label": "Denaturation → heat/pH/alcohol se protein ka shape tootna (anda pakna, doodh phatna)."
-            },
-            {
-              "label": "Enzyme → protein catalyst jo reaction tez karta hai."
-            },
-            {
-              "label": "Nucleotide → sugar + base + phosphate; DNA/RNA ki eent."
-            },
-            {
-              "label": "ATP → \"energy ki currency\" — phosphate todne se energy milti hai."
-            }
-          ]
         }
       ]
     },
@@ -6423,6 +6880,550 @@
       "JEE Main",
       "NEET UG",
       "CBSE Class 12"
+    ],
+    "guide": [
+      {
+        "label": "Chapter ki kahani — ek nazar me",
+        "note": "Poora chapter 30 second me — kya hai, kyun hai, kahaan se aaya.",
+        "children": [
+          {
+            "label": "Yeh chapter kya hai: zinda sharir ke bade molecule — carbohydrate, protein, vitamin aur nucleic acid."
+          },
+          {
+            "label": "Rozana ka example: roti (starch), dal/anda (protein), amla-vitamin C, aur DNA (genetic information)."
+          },
+          {
+            "label": "Sirf ek idea poore chapter ko chalata hai: bade molecules chhote units ke chains hote hain — linkage ka naam badal jaata hai to badi cheez milti hai (starch vs cellulose)."
+          },
+          {
+            "label": "Kahan se aaya: carbonyl compounds, alcohols aur amines (jo abhi padhe) se."
+          },
+          {
+            "label": "Kahan aage jaayega: health, diet, genetics aur biotechnology me."
+          },
+          {
+            "label": "Padhne ka order: carbohydrate (glucose → starch) → protein aur enzyme → vitamin → nucleic acid → tests aur deficiencies."
+          }
+        ]
+      },
+      {
+        "label": "Ek solved example, step by step",
+        "note": "Ek asli type ka sawal, step by step, simple bhasha me.",
+        "children": [
+          {
+            "label": "Sawal: sucrose reducing sugar hai ya nahi? Aur hydrolysis ke baad?"
+          },
+          {
+            "label": "Step 1 — Reducing sugar matlab jis molecule me khola aldehyde/ketone group ho jo dusre molecule ko reduce kar sake."
+          },
+          {
+            "label": "Step 2 — Sucrose me glucose aur fructose apne \"reactive\" kino se jud gaye hain, isliye koi free group nahi bacha → non-reducing."
+          },
+          {
+            "label": "Step 3 — Isliye sucrose Tollens/Fehling test negative deta hai."
+          },
+          {
+            "label": "Step 4 — Hydrolysis (HCl ya enzyme se) ke baad glucose aur fructose free ho jaate hain → ab test positive."
+          },
+          {
+            "label": "Yaad rakho: \"non-reducing\" ka matlab phool (swabhav) nahi, structure — sucrose me link ne group band kar diya hai."
+          }
+        ]
+      },
+      {
+        "label": "Khud ko test karo (jawab saath)",
+        "note": "Pehle khud jawab socho, phir next chip me jawab dekho.",
+        "children": [
+          {
+            "label": "Q1: Glucose ka aldehyde test? → Jawab: Tollens/Fehling positive (reducing sugar)."
+          },
+          {
+            "label": "Q2: Starch ka test? → Jawab: Iodine se blue-black colour."
+          },
+          {
+            "label": "Q3: Protein me backbone bond? → Jawab: Peptide bond (COOH + NH₂ = CONH, paani nikalta hai)."
+          },
+          {
+            "label": "Q4: DNA me kaunse bases? → Jawab: A, G, C, T (RNA me T ki jagah U)."
+          },
+          {
+            "label": "Q5: Vitamin C ki kami se? → Jawab: Scurvy (masoodon se khoon)."
+          }
+        ]
+      },
+      {
+        "label": "Mushkil shabd, simple matlab",
+        "note": "Map me aaye mushkil shabd — ek line ka simple matlab.",
+        "children": [
+          {
+            "label": "Carbohydrate → polyhydroxy aldehyde/ketone ya uske polymers (starch, cellulose)."
+          },
+          {
+            "label": "Monosaccharide → ek unit (glucose, fructose)."
+          },
+          {
+            "label": "Reducing sugar → jisme khola aldehyde/ketone group ho (glucose, maltose); sucrose nahi."
+          },
+          {
+            "label": "Glycosidic linkage → do sugars ke bich ka bond."
+          },
+          {
+            "label": "Amino acid → NH₂ + COOH wala unit; protein ki eent."
+          },
+          {
+            "label": "Peptide bond → amino acids ko jodne wala bond (CONH)."
+          },
+          {
+            "label": "Denaturation → heat/pH/alcohol se protein ka shape tootna (anda pakna, doodh phatna)."
+          },
+          {
+            "label": "Enzyme → protein catalyst jo reaction tez karta hai."
+          },
+          {
+            "label": "Nucleotide → sugar + base + phosphate; DNA/RNA ki eent."
+          },
+          {
+            "label": "ATP → \"energy ki currency\" — phosphate todne se energy milti hai."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "chem-periodic-classification",
+    "chapter": "Classification of Elements and Periodicity in Properties",
+    "aliases": [
+      "Periodic Classification",
+      "Periodic Table",
+      "Periodicity"
+    ],
+    "weightage": "JEE Main 1-2 Q · NEET 2 Q · Boards 5-7 marks",
+    "summary": "Elements ko sahi jagah rakhna aur unke trends samajhna — atomic size, ionisation energy, electron affinity aur electronegativity. Periodic table ko padhna seekh lo to poora inorganic chemistry aasan lagta hai.",
+    "map": {
+      "label": "Classification of Elements and Periodicity — Chapter Map",
+      "children": [
+        {
+          "label": "Periodic table ka itihaas",
+          "note": "Mendeleev se modern table tak ka safar.",
+          "children": [
+            {
+              "label": "Dobereiner ke triads, Newlands ka octave — shuruaati koshishen"
+            },
+            {
+              "label": "Mendeleev ne atomic mass ke hisaab se table banaya aur khaali jagah chhodi (Ga, Ge predict kiye)"
+            },
+            {
+              "label": "Mendeleev ki dikkat: Ar/K aur Co/Ni ka ulta order (mass se)"
+            },
+            {
+              "label": "Moseley ne atomic number (Z) ko base banaya — isse table sahi ho gayi"
+            },
+            {
+              "label": "Modern periodic law: properties atomic number ke periodic function hain"
+            },
+            {
+              "label": "Isotopes ki samasya atomic number se hal ho gayi (same Z = same jagah)"
+            },
+            {
+              "label": "Lanthanoids aur actinoids ko alag rakha gaya taaki table compact rahe"
+            }
+          ]
+        },
+        {
+          "label": "Modern periodic table ka structure",
+          "note": "Periods aur groups — 18 groups, 4 blocks.",
+          "children": [
+            {
+              "label": "7 periods: pehla 2 element, doosra aur teesra 8, chhatha 32, saatva 32"
+            },
+            {
+              "label": "18 groups: s-block (1,2), p-block (13-18), d-block (3-12), f-block (lanthanoids/actinoids)"
+            },
+            {
+              "label": "s-block: alkali + alkaline earth; p-block: metalloids aur non-metals bhi"
+            },
+            {
+              "label": "d-block: transition metals; f-block: inner transition"
+            },
+            {
+              "label": "Group 1 alkali metals (ns¹), group 2 alkaline earth (ns²)"
+            },
+            {
+              "label": "Group 17 halogens (ns²np⁵), group 18 noble gases (ns²np⁶)"
+            },
+            {
+              "label": "Hydrogen ki jagah unique hai — alkali aur halogen dono jaisa behave karta hai"
+            }
+          ]
+        },
+        {
+          "label": "Atomic radius ka trend",
+          "note": "Left se right ghatta hai, upar se neeche badhta hai.",
+          "children": [
+            {
+              "label": "Period me left se right: nuclear charge badhta hai, radius ghatta hai"
+            },
+            {
+              "label": "Group me upar se neeche: naye shell add hote hain, radius badhta hai"
+            },
+            {
+              "label": "Atomic radius ke teen roop: covalent, metallic, van der Waals (covalent sabse chhota)"
+            },
+            {
+              "label": "Cation chhota hota hai (electron kam), anion bada (electron zyada)"
+            },
+            {
+              "label": "Isoelectronic species me zyada nuclear charge = chhota size (Na⁺ > Mg²⁺ > Al³⁺)"
+            },
+            {
+              "label": "Lanthanoid contraction se 5d series ke element 4d se lagbhag same size ke hote hain"
+            },
+            {
+              "label": "Radius ka sahi order exam me kaafi poochha jaata hai"
+            }
+          ]
+        },
+        {
+          "label": "Ionisation energy (IE)",
+          "note": "Electron nikalne ki energy — trend aur exceptions.",
+          "children": [
+            {
+              "label": "IE = gaseous atom se electron nikalne ke liye chahiye energy"
+            },
+            {
+              "label": "Period me left se right IE badhti hai (nuclear charge + chhota radius)"
+            },
+            {
+              "label": "Group me upar se neeche IE ghatti hai (radius badhta hai, shielding badhti hai)"
+            },
+            {
+              "label": "2nd IE hamesha 1st se zyada hoti hai (cation se electron nikalna mushkil)"
+            },
+            {
+              "label": "Exceptions: Be > B (2s full), N > O (2p half-filled), Mg > Al"
+            },
+            {
+              "label": "Noble gases ki IE sabse zyada (full shell)"
+            },
+            {
+              "label": "IE se metal/non-metal character ka andaaza: kam IE = dhaatu"
+            }
+          ]
+        },
+        {
+          "label": "Electron affinity aur electronegativity",
+          "note": "Electron lene ki taakat — do alag concepts.",
+          "children": [
+            {
+              "label": "Electron gain enthalpy (ΔH_eg): gaseous atom electron le to energy change (negative = favourable)"
+            },
+            {
+              "label": "Electron affinity: energy released jab electron add hota hai — period me badhti hai, group me ghatti hai"
+            },
+            {
+              "label": "Exceptions: F < Cl (chhote size me repulsion), N (half-filled), noble gases (zero)"
+            },
+            {
+              "label": "Electronegativity: bond me electron kheenchne ki kshamta (Pauling scale)"
+            },
+            {
+              "label": "Electronegativity period me badhti hai, group me ghatti hai; F sabse zyada (4.0)"
+            },
+            {
+              "label": "Electronegativity difference se bond type: 0 (non-polar) se 1.7+ (ionic)"
+            },
+            {
+              "label": "Metallic character electronegativity ke ulta hota hai"
+            }
+          ]
+        },
+        {
+          "label": "Metallic aur non-metallic character",
+          "note": "Trends jo properties predict karte hain.",
+          "children": [
+            {
+              "label": "Metallic character: group me neeche badhta hai, period me left se right ghatta hai"
+            },
+            {
+              "label": "Non-metallic character opposite: upar aur right me zyada"
+            },
+            {
+              "label": "Oxidising power non-metals me upar-right me zyada (F₂ sabse strong oxidiser)"
+            },
+            {
+              "label": "Reducing power metals me neeche-left me zyada (Li, Cs strong reducing)"
+            },
+            {
+              "label": "Amphoteric elements: Be, Al, Zn, Sn, Pb — acid aur base dono ke saath react"
+            },
+            {
+              "label": "Metalloids: B, Si, Ge, As, Sb, Te — semiconductor behaviour"
+            },
+            {
+              "label": "Diagonal relationship: Li-Mg, Be-Al, B-Si (similar properties)"
+            }
+          ]
+        },
+        {
+          "label": "Anomalies aur exceptions",
+          "note": "Table me kuch element apni jagah se alag behave karte hain.",
+          "children": [
+            {
+              "label": "Hydrogen ki position: 1s¹ (alkali jaisa) par electronegativity halogen jaisi"
+            },
+            {
+              "label": "Helium ko group 18 me rakha jaata hai (ns² par full shell)"
+            },
+            {
+              "label": "Lanthanoid contraction: 4f electrons ki poori shielding na hone se size dheere-dheere ghatta hai"
+            },
+            {
+              "label": "Transition metals me radius ka trend irregular hota hai (d-electrons ki shielding)"
+            },
+            {
+              "label": "Inert pair effect: bhaari p-block elements me lower oxidation state zyada stable (Tl⁺, Pb²⁺)"
+            },
+            {
+              "label": "Second period elements chhote hote hain, isliye multiple bonds aasani se banate hain"
+            },
+            {
+              "label": "Noble gases ke compounds (XeF₂, XeF₄) ne purana \"inert\" idea tod diya"
+            }
+          ]
+        },
+        {
+          "label": "Periodic trends ka application",
+          "note": "Trends se properties predict karna.",
+          "children": [
+            {
+              "label": "Oxide ka character: left me basic, right me acidic (Na₂O basic, SO₃ acidic, Al₂O₃ amphoteric)"
+            },
+            {
+              "label": "Hydride stability: group me neeche ghatti hai (CH₄ > SiH₄ > GeH₄)"
+            },
+            {
+              "label": "Acid strength oxyacids me: electronegativity aur oxidation state se badhti hai (HClO₄ strongest)"
+            },
+            {
+              "label": "Solubility of hydroxides: group 2 me neeche badhti hai (Be(OH)₂ insoluble, Ba(OH)₂ soluble)"
+            },
+            {
+              "label": "Atomic size se density aur melting point predict karna (approx)"
+            },
+            {
+              "label": "Ionisation energy se reactivity: kam IE wale metal aasani se electron dete hain"
+            },
+            {
+              "label": "Electronegativity se bond polarity aur compound ka nature decide hota hai"
+            }
+          ]
+        },
+        {
+          "label": "Numericals aur reasoning",
+          "note": "Is chapter me numericals kam, reasoning zyada.",
+          "children": [
+            {
+              "label": "Isoelectronic species ka size compare: nuclear charge se (kam Z = bada)"
+            },
+            {
+              "label": "IE ka order reason ke saath likhna: half-filled/full-filled stability batao"
+            },
+            {
+              "label": "Electron gain enthalpy ka sign aur magnitude dono dekhna"
+            },
+            {
+              "label": "Radius compare karte waqt cation/anion ka charge aur electron count dekho"
+            },
+            {
+              "label": "Trends ke questions me \"kyun\" ka jawab nuclear charge + shielding + radius se do"
+            },
+            {
+              "label": "Oxide/hydride/acid strength ke order ko periodic trend se justify karo"
+            },
+            {
+              "label": "Diagonal relationship ke do example likho (Li-Mg, Be-Al)"
+            }
+          ]
+        },
+        {
+          "label": "Confusions aur exam traps",
+          "note": "Periodicity me exceptions yaad rakhna zaroori hai.",
+          "children": [
+            {
+              "label": "IE ka exception (Be > B, N > O) — sirf trend se answer dena galat hoga"
+            },
+            {
+              "label": "Electronegativity aur electron affinity ko same samajhna (alag concepts hain)"
+            },
+            {
+              "label": "Radius group me upar se neeche badhta hai, period me ghatta hai — direction mix na karo"
+            },
+            {
+              "label": "Cation ka size neutral atom se chhota hota hai, anion ka bada"
+            },
+            {
+              "label": "Noble gases ki IE zyada hoti hai par electron affinity zero (full shell)"
+            },
+            {
+              "label": "Lanthanoid contraction ke baad Zr-Hf ka size same — isse separation mushkil hota hai"
+            },
+            {
+              "label": "Inert pair effect ko \"sirf bhaari elements\" tak seemit rakho"
+            },
+            {
+              "label": "Metallic character aur reducing power ek hi nahi hain (related hain par same nahi)"
+            }
+          ]
+        },
+        {
+          "label": "Real life aur uses",
+          "note": "Periodic table se material aur dawa tak.",
+          "children": [
+            {
+              "label": "Semiconductor industry Si, Ge par chalti hai (metalloid region)"
+            },
+            {
+              "label": "Alkali metals battery aur alloy me use hote hain (Li-ion)"
+            },
+            {
+              "label": "Noble gases lighting aur welding me (Ar, Ne)"
+            },
+            {
+              "label": "Halogens disinfectant aur dawa me (Cl, I)"
+            },
+            {
+              "label": "Transition metals catalyst aur structural material (Fe, Ti)"
+            },
+            {
+              "label": "Rare earth elements (lanthanoids) magnets aur screens me"
+            }
+          ]
+        },
+        {
+          "label": "Formulas aur trends ek nazar me",
+          "note": "Poore chapter ka summary.",
+          "children": [
+            {
+              "label": "Radius: period me ghatta, group me badhta"
+            },
+            {
+              "label": "IE: period me badhti, group me ghatti (exceptions ke saath)"
+            },
+            {
+              "label": "Electron affinity: period me badhti, group me ghatti"
+            },
+            {
+              "label": "Electronegativity: F sabse zyada (4.0), period me badhti"
+            },
+            {
+              "label": "Metallic character: group me neeche badhta, period me right me ghatta"
+            },
+            {
+              "label": "Zeff = Z − σ (effective nuclear charge)"
+            },
+            {
+              "label": "Isoelectronic: kam Z = bada size"
+            }
+          ]
+        }
+      ]
+    },
+    "formulas": [
+      {
+        "name": "Effective nuclear charge",
+        "expr": "Z_eff = Z − σ",
+        "note": "σ = shielding constant; trend ka asli karan"
+      },
+      {
+        "name": "Isoelectronic size rule",
+        "expr": "Zyada Z → chhota size",
+        "note": "Na⁺ > Mg²⁺ > Al³⁺ > F⁻"
+      },
+      {
+        "name": "Electronegativity difference",
+        "expr": "ΔEN → bond type",
+        "note": "0–0.4 non-polar, 0.4–1.7 polar, >1.7 ionic"
+      },
+      {
+        "name": "Ionisation energy order",
+        "expr": "IE₁ < IE₂ < IE₃",
+        "note": "Har agla electron nikalna mushkil"
+      },
+      {
+        "name": "Electron gain enthalpy",
+        "expr": "ΔH_eg negative = favourable",
+        "note": "F < Cl (repulsion ke karan)"
+      },
+      {
+        "name": "Diagonal relationship",
+        "expr": "Li-Mg, Be-Al, B-Si",
+        "note": "Similar charge/radius ratio"
+      },
+      {
+        "name": "Lanthanoid contraction",
+        "expr": "Size dheere-dheere ghatta hai",
+        "note": "4f shielding poori nahi hoti"
+      },
+      {
+        "name": "Oxide character",
+        "expr": "Left basic, right acidic",
+        "note": "Al₂O₃ amphoteric"
+      }
+    ],
+    "notes": [
+      {
+        "heading": "Chapter ka skeleton",
+        "points": [
+          "Table ka itihaas → structure (periods/groups/blocks) → trends (radius, IE, EA, EN) → anomalies → applications.",
+          "Har trend ka ek hi karan hai: nuclear charge, shielding aur size ka balance.",
+          "Exam me \"kaun bada hai aur kyun\" type questions aate hain — karan likhna zaroori hai."
+        ]
+      },
+      {
+        "heading": "Trends yaad rakhne ka tarika",
+        "points": [
+          "Radius: period me chhota (charge badhta), group me bada (shell badhte).",
+          "IE aur EN: radius ka ulta (chhota radius = zyada IE/EN).",
+          "Metallic character: IE ka ulta (kam IE = zyada metallic)."
+        ]
+      },
+      {
+        "heading": "Exceptions jo poochhe jaate hain",
+        "points": [
+          "Be > B (2s full), N > O (2p half-filled), Mg > Al.",
+          "F < Cl electron affinity me (chhote size me electron repulsion).",
+          "Noble gases ki EA zero, IE maximum.",
+          "Inert pair effect: Tl⁺, Pb²⁺ bhaari elements me zyada stable."
+        ]
+      },
+      {
+        "heading": "Real-life connections",
+        "points": [
+          "Semiconductors (Si, Ge) metalloid region me hain.",
+          "Li-ion battery alkali metal chemistry pe chalti hai.",
+          "Noble gases welding aur lighting me use hote hain.",
+          "Rare earth magnets (lanthanoids) mobile aur EV motors me hain."
+        ]
+      }
+    ],
+    "mistakes": [
+      "IE ka trend seedha lagana aur exceptions (Be>B, N>O) bhoolna.",
+      "Electronegativity aur electron affinity ko same samajhna.",
+      "Isoelectronic species me size ka order ulta likhna.",
+      "Lanthanoid contraction ko sirf \"size ghatta hai\" bolna — 4f shielding ka reason dena chahiye."
+    ],
+    "strategy": [
+      "Periodic table ka blank outline banao aur trends (arrows ke saath) likho — ek page me poora chapter.",
+      "IE/EN ke 15 comparison questions karo, har answer me reason likho.",
+      "Exceptions ki list banao (Be>B, N>O, F<Cl) aur roz revise karo.",
+      "Oxide/hydride/acid strength ke order periodic trend se justify karne ki practice karo."
+    ],
+    "subject": "Chemistry",
+    "classLevel": "Class 11",
+    "exams": [
+      "JEE Main",
+      "NEET UG",
+      "CBSE Class 11"
     ]
   }
 ]
