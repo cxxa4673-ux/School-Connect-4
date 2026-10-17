@@ -8,6 +8,7 @@ import { UserRole, ExamType, SubjectName, Institution, InstituteDesignation } fr
 import {
   DEFAULT_INSTITUTE_DESIGNATION,
   DESIGNATION_OPTIONS,
+  DESIGNATION_HINTS,
   DESIGNATION_LABELS,
   designationTeaches,
   designationTitle,
@@ -553,21 +554,22 @@ export const OnboardingPage: React.FC = () => {
                     <label className="block text-slate-400 mb-1 text-xs font-semibold">
                       Your role in this institute
                     </label>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    <select
+                      id="onboarding-field-designation"
+                      aria-label="Your role in this institute"
+                      value={instituteDesignation}
+                      onChange={(e) => setInstituteDesignation(e.target.value as InstituteDesignation)}
+                      className={inputCls}
+                    >
                       {DESIGNATION_OPTIONS.map((opt) => (
-                        <Chip
-                          key={opt.value}
-                          selected={instituteDesignation === opt.value}
-                          className="flex-col items-start gap-1 whitespace-normal text-left"
-                          onClick={() => setInstituteDesignation(opt.value)}
-                        >
-                          <span className="font-bold">{opt.label}</span>
-                          <span className="text-[12px] font-normal leading-snug opacity-90">
-                            {opt.hint}
-                          </span>
-                        </Chip>
+                        <option key={opt.value} value={opt.value}>
+                          {opt.label}
+                        </option>
                       ))}
-                    </div>
+                    </select>
+                    <p className="text-xs leading-relaxed text-slate-400 mt-1.5">
+                      {DESIGNATION_HINTS[instituteDesignation]}
+                    </p>
                     {/* One question, one answer: the title on the profile
                         follows the role picked above. */}
                     <p className="text-xs leading-relaxed text-slate-400 mt-1.5">
