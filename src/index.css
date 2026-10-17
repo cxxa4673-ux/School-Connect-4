@@ -866,3 +866,118 @@ html.light {
   }
 }
 
+
+/* Sign-in page — aurora backdrop + frosted glass card ----------------------- *
+ * Scoped to `.sc-login` / `.sc-glass` (LoginPage.tsx) so nothing else in the
+ * app is touched. Dark is the authored look; `html.light` flips the same
+ * tokens to a pale glass over a soft wash. The motion is ONE page-load
+ * sequence (the palette tiles filling in) — it runs once and the global
+ * prefers-reduced-motion rule above collapses it.
+ */
+.sc-login {
+  --lg-bg: #060b1a;
+  --lg-aurora-a: rgb(59 130 246 / 0.38);
+  --lg-aurora-b: rgb(34 211 238 / 0.22);
+  --lg-aurora-c: rgb(139 92 246 / 0.30);
+  --lg-grid: rgb(148 163 184 / 0.07);
+  --lg-glass: rgb(15 23 42 / 0.55);
+  --lg-glass-edge: rgb(255 255 255 / 0.12);
+  --lg-glass-shine: rgb(255 255 255 / 0.10);
+  --lg-field: rgb(2 6 23 / 0.45);
+  --lg-field-edge: rgb(148 163 184 / 0.28);
+  --lg-field-focus: rgb(96 165 250 / 0.9);
+  background-color: var(--lg-bg);
+  background-image:
+    radial-gradient(60rem 36rem at 12% -8%, var(--lg-aurora-a), transparent 62%),
+    radial-gradient(48rem 32rem at 96% 8%, var(--lg-aurora-c), transparent 60%),
+    radial-gradient(52rem 30rem at 55% 108%, var(--lg-aurora-b), transparent 62%);
+}
+html.light .sc-login {
+  --lg-bg: #eef3fb;
+  --lg-aurora-a: rgb(96 165 250 / 0.34);
+  --lg-aurora-b: rgb(103 232 249 / 0.30);
+  --lg-aurora-c: rgb(196 181 253 / 0.38);
+  --lg-grid: rgb(71 85 105 / 0.08);
+  --lg-glass: rgb(255 255 255 / 0.62);
+  --lg-glass-edge: rgb(255 255 255 / 0.9);
+  --lg-glass-shine: rgb(255 255 255 / 0.9);
+  --lg-field: rgb(255 255 255 / 0.75);
+  --lg-field-edge: rgb(71 85 105 / 0.28);
+  --lg-field-focus: rgb(37 99 235 / 0.9);
+}
+
+/* Faint exam-paper grid that fades out toward the edges. */
+.sc-login-grid {
+  background-image:
+    linear-gradient(var(--lg-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--lg-grid) 1px, transparent 1px);
+  background-size: 44px 44px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 78%);
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 78%);
+}
+
+.sc-glass {
+  background: var(--lg-glass);
+  border: 1px solid var(--lg-glass-edge);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+  backdrop-filter: blur(24px) saturate(150%);
+  box-shadow:
+    inset 0 1px 0 var(--lg-glass-shine),
+    0 1px 2px rgb(0 0 0 / 0.18),
+    0 28px 60px -20px rgb(2 6 23 / 0.65),
+    0 0 0 1px rgb(59 130 246 / 0.06);
+}
+html.light .sc-glass {
+  box-shadow:
+    inset 0 1px 0 var(--lg-glass-shine),
+    0 1px 2px rgb(15 23 42 / 0.06),
+    0 28px 60px -24px rgb(30 58 138 / 0.28);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .sc-glass { background: color-mix(in srgb, var(--lg-bg) 94%, transparent); }
+}
+
+/* Fields inside the glass card: frosted, with a soft focus glow. */
+.sc-glass input:not([type="checkbox"]):not([type="radio"]),
+.sc-glass select,
+.sc-glass textarea {
+  background-color: var(--lg-field);
+  border-color: var(--lg-field-edge);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+.sc-glass input:not([type="checkbox"]):not([type="radio"]):focus,
+.sc-glass select:focus,
+.sc-glass textarea:focus {
+  border-color: var(--lg-field-focus);
+  box-shadow: 0 0 0 4px rgb(59 130 246 / 0.18);
+}
+
+/* Question-palette tiles (decorative hero). Same four states as the NTA
+   screen: answered, not answered, marked for review, not visited. */
+.sc-tile {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border-radius: 8px;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  border: 1px solid var(--tile-edge);
+  background: var(--tile-bg);
+  color: var(--tile-fg);
+  opacity: 0;
+  transform: translateY(6px) scale(0.92);
+  animation: scTileIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation-delay: calc(var(--i) * 28ms + 120ms);
+}
+.sc-tile[data-s="answered"] { --tile-bg: rgb(16 185 129 / 0.20); --tile-edge: rgb(52 211 153 / 0.55); --tile-fg: #6ee7b7; }
+.sc-tile[data-s="missed"]   { --tile-bg: rgb(244 63 94 / 0.16);  --tile-edge: rgb(251 113 133 / 0.5);  --tile-fg: #fda4af; }
+.sc-tile[data-s="marked"]   { --tile-bg: rgb(139 92 246 / 0.22); --tile-edge: rgb(167 139 250 / 0.6);  --tile-fg: #c4b5fd; }
+.sc-tile[data-s="open"]     { --tile-bg: rgb(148 163 184 / 0.10); --tile-edge: rgb(148 163 184 / 0.28); --tile-fg: #94a3b8; }
+html.light .sc-tile[data-s="answered"] { --tile-bg: rgb(16 185 129 / 0.16); --tile-edge: rgb(5 150 105 / 0.5);  --tile-fg: #047857; }
+html.light .sc-tile[data-s="missed"]   { --tile-bg: rgb(244 63 94 / 0.12);  --tile-edge: rgb(225 29 72 / 0.45); --tile-fg: #be123c; }
+html.light .sc-tile[data-s="marked"]   { --tile-bg: rgb(139 92 246 / 0.14); --tile-edge: rgb(124 58 237 / 0.5); --tile-fg: #6d28d9; }
+html.light .sc-tile[data-s="open"]     { --tile-bg: rgb(71 85 105 / 0.07);  --tile-edge: rgb(71 85 105 / 0.28); --tile-fg: #475569; }
+@keyframes scTileIn {
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}

@@ -58,6 +58,51 @@ const LOGIN_BENEFITS = [
   { icon: Users, title: 'Four portals, one platform', text: 'Student, parent, teacher and institute each get their own screen.' },
 ] as const;
 
+/**
+ * Decorative question palette for the hero. One letter per tile, in the four
+ * states the NTA exam screen uses: a = answered, x = not answered, m = marked
+ * for review, o = not visited. It is an illustration of the product's own mock
+ * screen, not data, and is hidden from assistive tech.
+ */
+const PALETTE_PATTERN = 'aaamaaxaoaamxaaaoaaaxmaaoaoooo';
+const PALETTE_STATE: Record<string, 'answered' | 'missed' | 'marked' | 'open'> = {
+  a: 'answered',
+  x: 'missed',
+  m: 'marked',
+  o: 'open',
+};
+const PALETTE_LEGEND = [
+  { state: 'answered', label: 'Answered' },
+  { state: 'missed', label: 'Not answered' },
+  { state: 'marked', label: 'Marked for review' },
+  { state: 'open', label: 'Not visited' },
+] as const;
+
+const PalettePreview: React.FC = () => (
+  <div aria-hidden="true" className="sc-glass rounded-2xl p-4 sm:p-5 max-w-md">
+    <div className="grid grid-cols-10 gap-1.5">
+      {PALETTE_PATTERN.split('').map((c, i) => (
+        <span
+          key={i}
+          className="sc-tile"
+          data-s={PALETTE_STATE[c]}
+          style={{ ['--i' as string]: i } as React.CSSProperties}
+        >
+          {i + 1}
+        </span>
+      ))}
+    </div>
+    <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-1.5 text-xs text-slate-400">
+      {PALETTE_LEGEND.map(({ state, label }) => (
+        <li key={state} className="flex items-center gap-1.5">
+          <span className="sc-tile !animate-none !opacity-100 !transform-none !h-3 !w-3 !rounded-[4px]" data-s={state} />
+          {label}
+        </li>
+      ))}
+    </ul>
+  </div>
+);
+
 /** How long we wait for the OAuth handshake before declaring it failed. */
 const OAUTH_TIMEOUT_MS = 12000;
 
@@ -283,8 +328,9 @@ export const LoginPage: React.FC<{ brandHeadingLevel?: 1 | 2; compact?: boolean 
         // the fold on a phone. `dvh` (not `vh`) keeps the card clear of the
         // mobile browser's collapsing address bar.
         compact ? 'min-h-[62vh]' : 'min-h-dvh'
-      } bg-slate-950 text-slate-100 flex flex-col items-center justify-center px-4 sm:px-6 pt-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] font-sans relative overflow-hidden`}
+      } sc-login text-slate-100 flex flex-col items-center justify-center px-4 sm:px-6 pt-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] font-sans relative overflow-hidden`}
     >
+      <div aria-hidden="true" className="sc-login-grid pointer-events-none absolute inset-0" />
       <div
         className={
           compact
@@ -301,7 +347,7 @@ export const LoginPage: React.FC<{ brandHeadingLevel?: 1 | 2; compact?: boolean 
         <div className={`flex items-center justify-center gap-3 ${compact ? '' : 'lg:justify-start'}`}>
           <span
             aria-hidden="true"
-            className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-blue-600 to-cyan-600 shadow-lg shadow-blue-500/30"
+            className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-blue-500 to-cyan-500 shadow-lg shadow-blue-500/40 ring-1 ring-white/25"
           >
             <GraduationCap className="h-6 w-6 text-white" />
           </span>
@@ -311,24 +357,27 @@ export const LoginPage: React.FC<{ brandHeadingLevel?: 1 | 2; compact?: boolean 
 
         {compact ? null : (
           <div className="hidden lg:block mt-10">
-            <p className="text-4xl xl:text-5xl font-extrabold leading-[1.1] tracking-tight text-slate-50 text-balance">
+            <p className="text-4xl xl:text-5xl font-extrabold leading-[1.08] tracking-tight text-slate-50 text-balance">
               Turn every mistake into marks.
             </p>
-            <p className="mt-4 max-w-md text-base leading-relaxed text-slate-400">
+            <p className="mt-4 max-w-md text-base leading-relaxed text-slate-300">
               Practise on an exam-style screen, see exactly which chapters cost you marks, and fix them in short revision sessions.
             </p>
-            <ul className="mt-8 space-y-5">
+            <div className="mt-8">
+              <PalettePreview />
+            </div>
+            <ul className="mt-8 grid max-w-md grid-cols-2 gap-x-6 gap-y-5">
               {LOGIN_BENEFITS.map(({ icon: Icon, title, text }) => (
-                <li key={title} className="flex items-start gap-3.5">
+                <li key={title} className="flex items-start gap-3">
                   <span
                     aria-hidden="true"
-                    className="mt-0.5 grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-slate-800 bg-slate-900/80"
+                    className="mt-0.5 grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-slate-400/30 bg-slate-500/10"
                   >
-                    <Icon className="h-5 w-5 text-cyan-300" />
+                    <Icon className="h-4 w-4 text-cyan-300" />
                   </span>
                   <span>
-                    <span className="block text-sm font-bold text-slate-100">{title}</span>
-                    <span className="block text-sm leading-relaxed text-slate-400">{text}</span>
+                    <span className="block text-sm font-semibold text-slate-100">{title}</span>
+                    <span className="mt-0.5 block text-xs leading-relaxed text-slate-400">{text}</span>
                   </span>
                 </li>
               ))}
@@ -345,7 +394,7 @@ export const LoginPage: React.FC<{ brandHeadingLevel?: 1 | 2; compact?: boolean 
       <div className="w-full">
 
       {oauthPhase === 'processing' || oauthPhase === 'switching' ? (
-        <div className="w-full max-w-md bg-slate-900/90 backdrop-blur-md border border-slate-800 rounded-2xl p-8 space-y-6 text-center shadow-2xl relative z-10 animate-scaleUp">
+        <div className="sc-glass w-full max-w-md rounded-2xl p-8 space-y-6 text-center relative z-10 animate-scaleUp">
           <div className="relative mx-auto w-16 h-16 flex items-center justify-center">
             <div className="absolute inset-0 rounded-full bg-blue-500/20 animate-ping" />
             <div className="relative w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-600 to-cyan-600 flex items-center justify-center shadow-lg shadow-blue-500/30">
@@ -369,7 +418,7 @@ export const LoginPage: React.FC<{ brandHeadingLevel?: 1 | 2; compact?: boolean 
           </div>
         </div>
       ) : oauthPhase === 'error' ? (
-        <div className="w-full max-w-md bg-slate-900/90 backdrop-blur-md border border-slate-800 rounded-2xl p-6 sm:p-7 space-y-5 shadow-2xl relative z-10 animate-scaleUp">
+        <div className="sc-glass w-full max-w-md rounded-2xl p-6 sm:p-7 space-y-5 relative z-10 animate-scaleUp">
           <div className="mx-auto w-14 h-14 rounded-2xl bg-red-500/10 border border-red-500/30 flex items-center justify-center">
             <XCircle className="w-7 h-7 text-rose-300" />
           </div>
@@ -537,7 +586,7 @@ export const LoginPage: React.FC<{ brandHeadingLevel?: 1 | 2; compact?: boolean 
           <StandaloneAuthForm />
         </div>
       ) : (
-        <div className="w-full bg-slate-900/90 backdrop-blur border border-slate-800 rounded-2xl p-5 sm:p-7 shadow-2xl relative z-10 animate-scaleUp">
+        <div className="sc-glass w-full rounded-2xl p-5 sm:p-8 relative z-10 animate-scaleUp">
           {import.meta.env.DEV && app ? (
             <div className="mb-5 rounded-xl border border-amber-400/30 bg-amber-400/10 p-3">
               <div className="mb-2.5 flex items-center gap-2">
@@ -579,7 +628,7 @@ export const LoginPage: React.FC<{ brandHeadingLevel?: 1 | 2; compact?: boolean 
       <div className="text-center mt-5">
         <a
           href="/landing.html"
-          className="inline-flex min-h-11 items-center gap-1.5 px-2 text-sm font-semibold text-blue-400 hover:text-blue-300 underline underline-offset-2"
+          className="inline-flex min-h-11 items-center gap-1.5 px-2 text-sm font-semibold text-cyan-300 hover:text-cyan-200 underline underline-offset-4"
         >
           Explore the platform — see how it works
           <span aria-hidden="true">→</span>
