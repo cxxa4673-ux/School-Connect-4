@@ -776,71 +776,71 @@
  * real table chrome, quiet dividers. A screen that gets rewritten stops
  * depending on it; until then it still looks like this product.
  * ------------------------------------------------------------------ */
-.stu-portal [class*="bg-slate-9"],
-.stu-portal [class*="bg-slate-8"] {
+.stu-portal[data-skin="legacy"] [class*="bg-slate-9"],
+.stu-portal[data-skin="legacy"] [class*="bg-slate-8"] {
   background-color: var(--surface) !important;
   border-color: var(--line) !important;
 }
-.stu-portal [class*="bg-slate-7"] { background-color: var(--surface-3) !important; }
-.stu-portal [class*="border-slate-8"],
-.stu-portal [class*="border-slate-7"],
-.stu-portal [class*="border-slate-6"] { border-color: var(--line) !important; }
-.stu-portal [class*="border-slate-5"] { border-color: var(--line-2) !important; }
+.stu-portal[data-skin="legacy"] [class*="bg-slate-7"] { background-color: var(--surface-3) !important; }
+.stu-portal[data-skin="legacy"] [class*="border-slate-8"],
+.stu-portal[data-skin="legacy"] [class*="border-slate-7"],
+.stu-portal[data-skin="legacy"] [class*="border-slate-6"] { border-color: var(--line) !important; }
+.stu-portal[data-skin="legacy"] [class*="border-slate-5"] { border-color: var(--line-2) !important; }
 
 /* Every legacy card: the template's radius, padding rhythm and hairline. */
-.stu-portal .rounded-xl,
-.stu-portal .rounded-2xl,
-.stu-portal .rounded-3xl { border-radius: 14px !important; }
-.stu-portal [class*="p-4"][class*="rounded"],
-.stu-portal [class*="p-5"][class*="rounded"],
-.stu-portal [class*="p-6"][class*="rounded"] { padding: 1.25rem 1.35rem !important; }
+.stu-portal[data-skin="legacy"] .rounded-xl,
+.stu-portal[data-skin="legacy"] .rounded-2xl,
+.stu-portal[data-skin="legacy"] .rounded-3xl { border-radius: 14px !important; }
+.stu-portal[data-skin="legacy"] [class*="p-4"][class*="rounded"],
+.stu-portal[data-skin="legacy"] [class*="p-5"][class*="rounded"],
+.stu-portal[data-skin="legacy"] [class*="p-6"][class*="rounded"] { padding: 1.25rem 1.35rem !important; }
 
-.stu-portal .shadow-sm,
-.stu-portal .shadow-md,
-.stu-portal .shadow-lg,
-.stu-portal .shadow-xl,
-.stu-portal .shadow-2xl { box-shadow: var(--shadow-md) !important; }
-.stu-portal [class*="shadow-"][class*="rounded"] { box-shadow: var(--shadow-md) !important; }
+.stu-portal[data-skin="legacy"] .shadow-sm,
+.stu-portal[data-skin="legacy"] .shadow-md,
+.stu-portal[data-skin="legacy"] .shadow-lg,
+.stu-portal[data-skin="legacy"] .shadow-xl,
+.stu-portal[data-skin="legacy"] .shadow-2xl { box-shadow: var(--shadow-md) !important; }
+.stu-portal[data-skin="legacy"] [class*="shadow-"][class*="rounded"] { box-shadow: var(--shadow-md) !important; }
 
 /* Display headings: the template's serif scale, not the old black sans. */
-.stu-portal h1[class*="font-black"],
-.stu-portal h1[class*="text-2xl"],
-.stu-portal h1[class*="text-3xl"] {
+.stu-portal[data-skin="legacy"] h1[class*="font-black"],
+.stu-portal[data-skin="legacy"] h1[class*="text-2xl"],
+.stu-portal[data-skin="legacy"] h1[class*="text-3xl"] {
   font-size: clamp(1.9rem, 1.4rem + 1.6vw, 2.6rem) !important;
   font-weight: 500 !important;
   letter-spacing: -.02em !important;
   line-height: 1.08 !important;
 }
-.stu-portal h2[class*="font-black"],
-.stu-portal h2[class*="text-xl"],
-.stu-portal h2[class*="text-2xl"] {
+.stu-portal[data-skin="legacy"] h2[class*="font-black"],
+.stu-portal[data-skin="legacy"] h2[class*="text-xl"],
+.stu-portal[data-skin="legacy"] h2[class*="text-2xl"] {
   font-size: 1.34rem !important;
   font-weight: 500 !important;
   letter-spacing: -.012em !important;
   line-height: 1.2 !important;
 }
-.stu-portal h2[class*="text-sm"],
-.stu-portal h2[class*="text-base"],
-.stu-portal h3[class*="text-sm"],
-.stu-portal h3[class*="text-base"] {
+.stu-portal[data-skin="legacy"] h2[class*="text-sm"],
+.stu-portal[data-skin="legacy"] h2[class*="text-base"],
+.stu-portal[data-skin="legacy"] h3[class*="text-sm"],
+.stu-portal[data-skin="legacy"] h3[class*="text-base"] {
   font-size: 1.1rem !important;
   font-weight: 500 !important;
   letter-spacing: -.008em !important;
 }
-.stu-portal h1[class*="font-black"] { color: var(--ink) !important; }
-.stu-portal h2[class*="font-black"],
-.stu-portal h2[class*="text-white"],
-.stu-portal h3[class*="text-white"] { color: var(--ink) !important; }
+.stu-portal[data-skin="legacy"] h1[class*="font-black"] { color: var(--ink) !important; }
+.stu-portal[data-skin="legacy"] h2[class*="font-black"],
+.stu-portal[data-skin="legacy"] h2[class*="text-white"],
+.stu-portal[data-skin="legacy"] h3[class*="text-white"] { color: var(--ink) !important; }
 
 /* Body copy that used the old greys. */
-.stu-portal [class*="text-slate-4"],
-.stu-portal [class*="text-slate-5"] { color: var(--muted) !important; }
-.stu-portal [class*="text-slate-2"],
-.stu-portal [class*="text-slate-3"] { color: var(--ink-2) !important; }
+.stu-portal[data-skin="legacy"] [class*="text-slate-4"],
+.stu-portal[data-skin="legacy"] [class*="text-slate-5"] { color: var(--muted) !important; }
+.stu-portal[data-skin="legacy"] [class*="text-slate-2"],
+.stu-portal[data-skin="legacy"] [class*="text-slate-3"] { color: var(--ink-2) !important; }
 
 /* Tables: the template's hairline grid instead of the legacy slab. */
-.stu-portal table { width: 100%; border-collapse: separate; border-spacing: 0; font-variant-numeric: tabular-nums; }
-.stu-portal thead th {
+.stu-portal[data-skin="legacy"] table { width: 100%; border-collapse: separate; border-spacing: 0; font-variant-numeric: tabular-nums; }
+.stu-portal[data-skin="legacy"] thead th {
   padding: .6rem .75rem;
   font-size: .72rem;
   font-weight: 700;
@@ -850,15 +850,15 @@
   border-bottom: 1px solid var(--line);
   white-space: nowrap;
 }
-.stu-portal tbody td { padding: .62rem .75rem; border-bottom: 1px solid var(--line-soft); }
-.stu-portal tbody tr:last-child td { border-bottom: 0; }
-.stu-portal tbody tr:hover td { background: var(--surface-2); }
+.stu-portal[data-skin="legacy"] tbody td { padding: .62rem .75rem; border-bottom: 1px solid var(--line-soft); }
+.stu-portal[data-skin="legacy"] tbody tr:last-child td { border-bottom: 0; }
+.stu-portal[data-skin="legacy"] tbody tr:hover td { background: var(--surface-2); }
 
 /* Dividers and the legacy dashed empties. */
-.stu-portal [class*="border-dashed"] { border-color: var(--line-2) !important; background: var(--surface-2) !important; }
+.stu-portal[data-skin="legacy"] [class*="border-dashed"] { border-color: var(--line-2) !important; background: var(--surface-2) !important; }
 
 /* Legends, mono notes and the small print. */
-.stu-portal .font-mono { font-variant-numeric: tabular-nums; }
+.stu-portal[data-skin="legacy"] .font-mono { font-variant-numeric: tabular-nums; }
 
 /* A page title outside the page-head wrapper keeps the same display voice. */
 .stu-portal .page-title {

@@ -89,24 +89,27 @@ export const PublicInstitutesView: React.FC = () => {
         </div>
       )}
 
-      <div className="text-center py-6">
-        <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-100">
-          Apna perfect coaching{' '}
-          <span className="bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">
-            khojein
-          </span>
-        </h1>
-        <p className="text-slate-400 mt-2 text-sm max-w-xl mx-auto">
-          City, exam aur batches ke hisaab se verified institutes compare karein — phir seedha Join Request bhejein.
-        </p>
-        <div className="max-w-xl mx-auto mt-5 flex gap-2">
+      <div className="page-head">
+        <div>
+          <span className="eyebrow">Explore institutes</span>
+          <h1 className="page-title">Apna perfect coaching khojein</h1>
+          <p className="lede">
+            City, exam aur batches ke hisaab se verified institutes compare karein — phir seedha Join Request bhejein.
+          </p>
+        </div>
+      </div>
+
+      <div className="card-desk">
+        <div className="max-w-xl flex gap-2">
           <div className="relative flex-1">
-            <Search className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-muted absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true" />
+            <label className="visually-hidden" htmlFor="inst-search">Search institutes</label>
             <input
+              id="inst-search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Institute ka naam, subject ya area…"
-              className="w-full bg-slate-900 border border-slate-700 rounded-xl pl-9 pr-3 py-2.5 text-sm text-slate-100 placeholder:text-slate-500 outline-none focus:border-indigo-500"
+              className="form-control pl-9"
             />
           </div>
           <Button variant="ghost"
@@ -143,16 +146,16 @@ export const PublicInstitutesView: React.FC = () => {
       {loading ? (
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
           {[0, 1, 2].map((i) => (
-            <div key={i} className="h-44 rounded-2xl bg-slate-900 border border-slate-800 animate-pulse" />
+            <div key={i} className="h-44 class-card animate-pulse" />
           ))}
         </div>
       ) : error ? (
-        <div className="rounded-2xl border border-amber-500/40 bg-amber-500/5 p-5 text-sm text-amber-200">
+        <div className="gb-alert-card">
           <p className="font-semibold mb-1">Directory abhi available nahi hai</p>
           <p className="text-amber-200/80">{error}</p>
         </div>
       ) : visible.length === 0 ? (
-        <div className="rounded-2xl border border-slate-800 bg-slate-900 p-8 text-center">
+        <div className="card-desk text-center">
           <p className="text-slate-200 font-semibold">
             {listings.length === 0 ? 'Abhi koi institute listed nahi hai' : 'Is search se koi institute nahi mila'}
           </p>
@@ -179,7 +182,7 @@ export const PublicInstitutesView: React.FC = () => {
                 // flex-col is not cosmetic: the shared Button is a ROW flex
                 // container, so without it the card's rows (logo · batches ·
                 // fees) ran side-by-side and spilled across the card border.
-                className="flex-col items-stretch rounded-2xl bg-slate-900 border border-slate-800 hover:border-indigo-500/70 p-4 transition group"
+                className="class-card flex-col items-stretch p-4 transition group"
               >
                   <div className="flex items-start gap-3">
                     {l.logo ? (

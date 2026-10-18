@@ -296,8 +296,8 @@ export const Button: React.FC<ButtonProps> = ({
       // with its own design system (the Gradebook portals) restyles these
       // attributes and every button inside that surface follows, while the
       // rest of the app keeps this primitive's default look.
-      data-variant={isGlyphCell ? undefined : resolvedVariant}
-      data-size={isGlyphCell ? undefined : size}
+      data-variant={isGlyphCell || stateful ? undefined : resolvedVariant}
+      data-size={isGlyphCell || stateful ? undefined : size}
       data-full={fullWidth ? '' : undefined}
       {...rest}
     >

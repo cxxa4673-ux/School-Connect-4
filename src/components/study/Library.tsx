@@ -541,7 +541,7 @@ const ItemSheet: React.FC<{
   canManage: boolean;
 }> = ({ item, onClose, onOpenFile, fileNote }) => (
   <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/60 p-0 sm:p-4">
-    <div className="w-full sm:max-w-2xl max-h-[85vh] overflow-y-auto rounded-t-2xl sm:rounded-2xl border border-slate-700 bg-slate-900 text-white p-5 animate-[fadeIn_0.2s_ease-out]">
+    <div className="w-full sm:max-w-2xl max-h-[85vh] overflow-y-auto rounded-t-2xl sm:card-desk animate-[fadeIn_0.2s_ease-out]">
       <div className="flex items-start justify-between gap-3">
         <div>
           <span

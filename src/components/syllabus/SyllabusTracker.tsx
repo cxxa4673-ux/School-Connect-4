@@ -1618,8 +1618,18 @@ export const SyllabusTracker: React.FC = () => {
   if (syllabus.length === 0) {
     return (
       <div className="space-y-6 max-w-7xl mx-auto pb-12">
-        <div className="card-desk p-8 rounded-2xl border text-center">
-          <BookOpen className="w-10 h-10 text-slate-600 mx-auto mb-3" />
+        <div className="page-head">
+          <div>
+            <span className="eyebrow">Syllabus Tracker</span>
+            <h1 className="page-title">Your syllabus, chapter by chapter</h1>
+            <p className="lede">
+              Progress yahan se tick hota hai — har tick aapke account me save hota hai aur dashboard ke
+              percentage me seedha jata hai.
+            </p>
+          </div>
+        </div>
+        <div className="card-desk text-center">
+          <BookOpen className="w-10 h-10 text-muted mx-auto mb-3" />
           <h2 className="text-lg font-bold text-slate-200">Syllabus Tracker khali hai</h2>
           <p className="text-xs text-slate-500 mt-1 max-w-md mx-auto">
             Aapne abhi koi syllabus upload nahi kiya aur platform pe bhi koi official syllabus publish nahi hua hai.

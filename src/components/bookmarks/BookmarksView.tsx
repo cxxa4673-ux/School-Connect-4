@@ -322,7 +322,7 @@ export const BookmarksView: React.FC = () => {
       </div>
 
       {filtered.length === 0 ? (
-        <div className="p-8 text-center bg-slate-900 border border-slate-800 rounded-xl space-y-3">
+        <div className="card-desk text-center space-y-3">
           <Bookmark className="w-8 h-8 text-slate-600 mx-auto" />
           <p className="text-slate-300 text-sm font-semibold">
             {bookmarks.length === 0 ? 'No bookmarks yet' : 'Nothing matches these filters'}
