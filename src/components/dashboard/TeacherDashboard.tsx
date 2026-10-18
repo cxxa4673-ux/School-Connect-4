@@ -1201,6 +1201,18 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                   <Printer className="ic" aria-hidden="true" />
                   Print report
                 </button>
+              ) : activeTab === 'batches' ? (
+                /* classes.html puts a single action in the page head. Ours
+                   opens the same grid the cards do, because that is where a
+                   teacher reads the marks behind every average on this page. */
+                <button
+                  type="button"
+                  className="btn btn-primary"
+                  onClick={() => setActiveTab('gradebook')}
+                >
+                  <GraduationCap className="ic" aria-hidden="true" />
+                  Open gradebook
+                </button>
               ) : undefined
             }
           />

@@ -56,6 +56,15 @@ const median = (values: number[]): number => {
 
 const one = (value: number): string => (Number.isFinite(value) ? value.toFixed(1) : '—');
 
+/** The gradebook's own colour bands, so a percentage looks the same everywhere. */
+const bandClass = (value: number): string => {
+  if (value >= 85) return 's5';
+  if (value >= 70) return 's4';
+  if (value >= 55) return 's3';
+  if (value >= 40) return 's2';
+  return 's1';
+};
+
 const BANDS: Array<{ label: string; lo: number }> = [
   { label: 'Below 40%', lo: 0 },
   { label: '40–49%', lo: 40 },
@@ -454,7 +463,7 @@ const TeacherPerformance: React.FC<TeacherPerformanceProps> = ({
             </header>
             {rows.length ? (
               <ol className="people">
-                {rows.slice(0, 5).map((row, index) => (
+                {rows.slice(0, 5).map((row) => (
                   <li className="person" key={row.id}>
                     <span className="person-main">
                       <span className="person-name">{row.name}</span>
@@ -464,7 +473,7 @@ const TeacherPerformance: React.FC<TeacherPerformanceProps> = ({
                           : `Recent work ${row.delta >= 0 ? 'up' : 'down'} ${Math.abs(row.delta)} pts`}
                       </span>
                     </span>
-                    <span className={`person-avg s${5 - Math.min(index, 4)}`}>{one(row.avg)}%</span>
+                    <span className={`person-avg ${bandClass(row.avg)}`}>{one(row.avg)}%</span>
                   </li>
                 ))}
               </ol>
@@ -504,7 +513,7 @@ const TeacherPerformance: React.FC<TeacherPerformanceProps> = ({
                         )}
                       </span>
                     </span>
-                    <span className="person-avg s3">{one(row.avg)}%</span>
+                    <span className={`person-avg ${bandClass(row.avg)}`}>{one(row.avg)}%</span>
                   </li>
                 ))}
               </ul>

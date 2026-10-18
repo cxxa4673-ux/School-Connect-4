@@ -434,195 +434,6 @@
   background: var(--accent-soft);
   color: var(--danger-ink);
 }
-.gb-bank-empty {
-  padding: 1rem 0 0.5rem;
-  display: grid;
-  justify-items: center;
-  gap: 0.4rem;
-}
-.gb-bank-empty .empty-note {
-  padding: 0.5rem 0;
-}
-.gb-bank-table {
-  margin-bottom: 0;
-  font-size: 0.88rem;
-}
-.gb-bank-table thead th {
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--muted);
-  border-bottom-color: var(--line);
-  white-space: nowrap;
-}
-.gb-bank-table tbody td {
-  padding-top: 0.85rem;
-  padding-bottom: 0.85rem;
-  border-color: var(--line-soft);
-  vertical-align: top;
-}
-.gb-bank-table tr.is-editing > td {
-  background: var(--surface-2);
-}
-
-/* Batch roster — the same hairline table as the question bank. The markup was
-   already the template's (person chip, gb-type id, btn-outline action), but no
-   rule existed for `roster-table`, so it fell back to Bootstrap's generic table
-   and read as a different product inside a card. */
-.gb-portal .roster-table { margin-bottom: 0; font-size: 0.88rem; }
-.gb-portal .roster-table thead th {
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--muted);
-  border-bottom-color: var(--line);
-  white-space: nowrap;
-}
-.gb-portal .roster-table tbody th,
-.gb-portal .roster-table tbody td {
-  padding-top: 0.7rem;
-  padding-bottom: 0.7rem;
-  border-color: var(--line-soft);
-  vertical-align: middle;
-}
-.gb-portal .roster-table tbody tr:hover > * { background: var(--surface-2); }
-.gb-portal .roster-table tbody th { font-weight: 500; }
-.gb-bank-q {
-  margin: 0;
-  color: var(--ink);
-  font-weight: 600;
-  line-height: 1.45;
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  max-width: 58ch;
-}
-.gb-bank-meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.4rem 0.5rem;
-  margin: 0.4rem 0 0;
-  color: var(--muted);
-  font-size: 0.78rem;
-}
-.gb-bank-used {
-  color: var(--ink-2);
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-.gb-bank-actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: 0.4rem;
-}
-.gb-bank-actions .btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
-}
-.gb-bank-edit-row > td {
-  padding: 1.1rem 1rem 1.3rem !important;
-  background: var(--surface-2);
-  border-bottom: 2px solid var(--line);
-}
-.gb-bank-edit {
-  display: grid;
-  gap: 0.95rem;
-}
-.gb-bank-two {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.9rem;
-}
-.gb-bank-hint {
-  margin-top: 0.3rem;
-  color: var(--muted);
-  font-size: 0.74rem;
-  line-height: 1.45;
-}
-.gb-bank-hint code {
-  color: var(--ink-2);
-  font-size: 0.72rem;
-}
-.gb-bank-options {
-  margin: 0;
-  padding: 0;
-  border: 0;
-  display: grid;
-  gap: 0.5rem;
-}
-.gb-bank-options legend {
-  margin-bottom: 0.45rem;
-  padding: 0;
-}
-.gb-bank-opt {
-  display: flex;
-  align-items: center;
-  gap: 0.55rem;
-}
-.gb-bank-opt .form-check-input {
-  margin: 0;
-  flex-shrink: 0;
-}
-.gb-bank-letter {
-  width: 1.1rem;
-  flex-shrink: 0;
-  color: var(--muted);
-  font-size: 0.75rem;
-  font-weight: 700;
-}
-.gb-bank-preview {
-  padding: 0.85rem 1rem;
-  border: 1px dashed var(--line-2);
-  border-radius: var(--radius);
-  background: var(--surface);
-}
-.gb-bank-preview-q {
-  color: var(--ink);
-  font-size: 0.92rem;
-  line-height: 1.5;
-}
-.gb-bank-preview-opts {
-  display: grid;
-  gap: 0.35rem;
-  margin-top: 0.6rem;
-  font-size: 0.82rem;
-  color: var(--ink-2);
-}
-.gb-bank-preview-opts .is-correct {
-  color: var(--brand-ink);
-  font-weight: 600;
-}
-.gb-bank-preview-expl {
-  margin: 0.7rem 0 0;
-  padding-top: 0.6rem;
-  border-top: 1px solid var(--line-soft);
-  color: var(--muted);
-  font-size: 0.8rem;
-}
-.gb-bank-edit-foot {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-.gb-bank-edit-foot .btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-}
-@media (max-width: 719.98px) {
-  .gb-bank-two {
-    grid-template-columns: 1fr;
-  }
-  .gb-bank-actions {
-    justify-content: flex-start;
-  }
-}
 
 /* ------------------------------------------------------------------
  * Class averages + accuracy sparkline (overview)
@@ -1881,4 +1692,14 @@
    card padding would eat the feed's edges, so the pane is flush. */
 .gb-portal .gb-embedded.is-chat #doubt-chat-system-container > div {
   border-radius: inherit;
+}
+
+/* Where the template draws a sparkline, the desk draws the chart glyph: same
+   corner, same weight beside a 2rem average. */
+.gb-portal .class-avg .ic {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  color: var(--chart-1);
+  opacity: .75;
 }

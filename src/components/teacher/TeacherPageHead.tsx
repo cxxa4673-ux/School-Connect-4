@@ -31,7 +31,14 @@ const copy = (
   switch (tab) {
     case 'batches':
       return {
-        eyebrow: `Teaching · ${campus}`,
+        // The template's classes.html opens with a factual eyebrow
+        // ("Autumn term · 7 classes · 158 students"), not a section label.
+        eyebrow:
+          counts.batches === 0
+            ? `Teaching · ${campus}`
+            : `${campus} · ${counts.batches} batch${
+                counts.batches === 1 ? '' : 'es'
+              } · ${counts.students} student${counts.students === 1 ? '' : 's'}`,
         title: (
           <>
             My <em>batches</em>.

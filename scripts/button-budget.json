@@ -2,7 +2,7 @@
   "src/components/analytics/StudyAnalyticsView.tsx": 11,
   "src/components/bookmarks/BookmarksView.tsx": 20,
   "src/components/dashboard/StudentDashboard.tsx": 9,
-  "src/components/dashboard/TeacherDashboard.tsx": 4,
+  "src/components/dashboard/TeacherDashboard.tsx": 5,
   "src/components/discovery/PublicInstituteProfileView.tsx": 11,
   "src/components/discovery/PublicInstitutesView.tsx": 6,
   "src/components/forum/ForumView.tsx": 19,
