@@ -1,7 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 // Shared button vocabulary: five colour variants, one geometry (issue 3).
-import { Button } from '../ui/Button';
-import { Chip } from '../ui/Chip';
 import { useStudy } from '../../context/StudyContext';
 import { useApp } from '../../context/AppContext';
 import type { Flashcard, ReviewGrade } from '../../types';
@@ -271,53 +269,56 @@ export const MapsWithCards: React.FC = () => {
     <div className="space-y-4 max-w-7xl mx-auto pb-16" data-testid="maps-with-cards">
       {toast && (
         <div
-          className={`px-4 py-2.5 rounded-xl text-sm border flex items-center justify-between gap-2 ${
-            toast.kind === 'ok'
-              ? 'bg-emerald-500/10 border-emerald-500/40 text-emerald-200'
-              : 'bg-rose-500/10 border-rose-500/40 text-rose-300'
+          className={`flex items-center justify-between gap-2 ${
+            toast.kind === 'ok' ? 'form-success' : 'form-warn'
           }`}
+          role="status"
         >
           <span>{toast.text}</span>
-          <Button variant="ghost" onClick={() => setToast(null)} aria-label="Band karo">
-            <X className="w-4 h-4" />
-          </Button>
+          <button type="button" className="btn btn-quiet btn-sm" onClick={() => setToast(null)} aria-label="Band karo">
+            <X className="ic" aria-hidden="true" />
+          </button>
         </div>
       )}
 
       {/* ------------------------------ header ------------------------------ */}
-      <div className="page-head">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h1 className="page-title">
-              <Network className="w-5 h-5 text-cyan-200" /> Mind Map &amp; Flashcards
-            </h1>
-            <p className="text-xs sm:text-sm text-cyan-100/90 mt-1">
-              Chapter ka bada picture mind map me, recall cards me — revision ek hi jagah.
-            </p>
-          </div>
-          <div className="flex items-center gap-2">
-            <span
-              className={`text-xs font-bold px-3 py-1.5 rounded-full border ${
-                dueCount > 0
-                  ? 'bg-amber-400/20 text-amber-300 border-amber-300/40'
-                  : 'bg-emerald-400/20 text-emerald-300 border-emerald-300/40'
-              }`}
+      <section className="page-head">
+        <div className="page-head-text">
+          <p className="eyebrow">
+            <Network className="ic" aria-hidden="true" /> Mind map &amp; flashcards
+          </p>
+          <h1 className="page-title">Chapter ka bada picture, ek screen par</h1>
+          <p className="lede">
+            Chapter ka bada picture mind map me, recall cards me — revision ek hi jagah.
+          </p>
+        </div>
+        <div className="page-head-actions">
+          <span className={`chip ${dueCount > 0 ? 'chip-marking' : 'chip-emerald'}`}>
+            {dueCount > 0 ? `${dueCount} due today` : 'Sab revise ho gaya'}
+          </span>
+          <div className="seg seg-sm" aria-label="Mind map and cards">
+            <button
+              type="button"
+              className="seg-btn"
+              aria-pressed={tab === 'map'}
+              onClick={() => setTab('map')}
+              data-testid="map-tab"
             >
-              {dueCount > 0 ? `${dueCount} due today` : 'Sab revise ho gaya'}
-            </span>
+              <Network className="ic" aria-hidden="true" /> Mind Map
+            </button>
+            <button
+              type="button"
+              className="seg-btn"
+              aria-pressed={tab === 'cards'}
+              onClick={() => setTab('cards')}
+              data-testid="cards-tab"
+            >
+              <Flame className="ic" aria-hidden="true" /> Cards
+              {dueCount > 0 && <span>{dueCount} due</span>}
+            </button>
           </div>
         </div>
-
-        <div className="flex items-center gap-1.5 bg-white/10 border border-white/20 rounded-xl p-1 mt-4 w-fit">
-          <Chip selected={tab === 'map'} onClick={() => setTab('map')} data-testid="map-tab">
-            <Network className="w-3.5 h-3.5 inline mr-1.5" /> Mind Map
-          </Chip>
-          <Chip selected={tab === 'cards'} onClick={() => setTab('cards')} data-testid="cards-tab">
-            <Flame className="w-3.5 h-3.5 inline mr-1.5" /> Cards
-            {dueCount > 0 && <span className="ml-1.5 text-xs px-1.5 py-0.5 rounded bg-amber-500/30 border border-amber-300/40">{dueCount} due</span>}
-          </Chip>
-        </div>
-      </div>
+      </section>
 
       {/* ------------------------------ map tab ----------------------------- */}
       {tab === 'map' && <MindMapView />}
@@ -326,9 +327,10 @@ export const MapsWithCards: React.FC = () => {
       {tab === 'cards' && (
         <div className="space-y-3">
           {/* deck picker + search + add funnel */}
-          <div className="inset-panel p-3 flex flex-wrap items-center gap-2">
+          <section className="card-desk">
+            <div className="toolbar">
             <select
-              className={`${inputCls} max-w-[240px]`}
+              className="form-control"
               value={deck}
               onChange={(e) => {
                 const v = e.target.value;
@@ -343,6 +345,7 @@ export const MapsWithCards: React.FC = () => {
                 setAhead(false);
               }}
               aria-label="Deck chuno"
+              style={{ maxWidth: 240 }}
               data-testid="deck-picker"
             >
               <option value="All">Sab decks ({flashcards.length})</option>
@@ -363,38 +366,50 @@ export const MapsWithCards: React.FC = () => {
               )}
             </select>
 
-            <div className="relative flex-1 min-w-[140px]">
-              <Search className="w-3.5 h-3.5 text-slate-500 absolute left-2.5 top-1/2 -translate-y-1/2" />
+            <div className="relative flex-1" style={{ minWidth: 140 }}>
+              <Search
+                className="ic absolute"
+                aria-hidden="true"
+                style={{ left: '.6rem', top: '50%', transform: 'translateY(-50%)' }}
+              />
               <input
-                className={`${inputCls} w-full pl-8 py-2`}
+                className="form-control w-full"
                 placeholder="Cards me dhoondho…"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 aria-label="Cards me search"
+                style={{ paddingLeft: '2rem' }}
               />
             </div>
 
             <div className="relative">
-              <Button variant="secondary" onClick={(e) => {
+              <button
+                type="button"
+                className="btn btn-outline"
+                onClick={(e) => {
                   e.stopPropagation();
                   setAddOpen((v) => !v);
-                }} data-testid="add-cards-btn">
-                <Sparkles className="w-3.5 h-3.5" /> Add cards
-              </Button>
+                }}
+                data-testid="add-cards-btn"
+              >
+                <Sparkles className="ic" aria-hidden="true" /> Add cards
+              </button>
               {addOpen && (
                 <div
-                  className="absolute right-0 z-20 mt-2 w-72 p-3 rounded-xl bg-slate-900 border border-purple-500/40 shadow-2xl space-y-2"
+                  className="card-desk absolute right-0 z-20 mt-2 p-3 space-y-2" style={{ width: 288 }}
                   onClick={(e) => e.stopPropagation()}
                 >
-                  <p className="text-xs font-bold text-purple-300 uppercase tracking-wide">AI se topic deck</p>
+                  <p className="card-eyebrow mb-0">AI se topic deck</p>
                   <input
-                    className={`${inputCls} w-full`}
+                    className="form-control w-full"
                     placeholder="Topic — jaise “Electrochemistry”"
+                    aria-label="AI topic"
                     value={aiTopic}
                     onChange={(e) => setAiTopic(e.target.value)}
                   />
                   <select
-                    className={`${inputCls} w-full`}
+                    className="form-control w-full"
+                    aria-label="AI subject"
                     value={aiSubject}
                     onChange={(e) => setAiSubject(e.target.value as Flashcard['subject'])}
                   >
@@ -404,252 +419,330 @@ export const MapsWithCards: React.FC = () => {
                       </option>
                     ))}
                   </select>
-                  <Button variant="primary" fullWidth disabled={isGenerating || !aiTopic.trim()} onClick={() => void generateDeck()}>
-                    {isGenerating ? <Loader2 className="w-4 h-4 animate-spin" /> : <Sparkles className="w-4 h-4" />}
+                  <button
+                    type="button"
+                    className="btn btn-primary w-full"
+                    disabled={isGenerating || !aiTopic.trim()}
+                    onClick={() => void generateDeck()}
+                  >
+                    {isGenerating ? <Loader2 className="ic animate-spin" aria-hidden="true" /> : <Sparkles className="ic" aria-hidden="true" />}
                     {isGenerating ? 'Cards likh rahe hain…' : 'Deck banao'}
-                  </Button>
-                  <div className="border-t border-slate-800 pt-2">
-                    <Button variant="secondary" fullWidth onClick={importAllBookmarks} disabled={bookmarks.length === 0} title={
+                  </button>
+                  <div className="pt-2" style={{ borderTop: '1px solid var(--line-soft)' }}>
+                    <button
+                      type="button"
+                      className="btn btn-outline w-full"
+                      onClick={importAllBookmarks}
+                      disabled={bookmarks.length === 0}
+                      title={
                         bookmarks.length === 0
                           ? 'Disabled — you have not bookmarked any PYQs yet. Bookmark a question from the PYQ bank and it becomes importable here.'
                           : 'Bookmarked PYQs ko flashcards banao'
-                      }>
-                      <Bookmark className="w-3.5 h-3.5 text-amber-300" /> Import {bookmarks.length} bookmark
+                      }
+                    >
+                      <Bookmark className="ic" aria-hidden="true" /> Import {bookmarks.length} bookmark
                       {bookmarks.length === 1 ? '' : 's'}
-                    </Button>
+                    </button>
                   </div>
                 </div>
               )}
             </div>
-          </div>
+            </div>
+          </section>
 
           {isDemoOnly && (
-            <p className="text-xs text-slate-400 text-center">
-              Ye demo cards hain — upar <span className="text-purple-300 font-bold">Add cards</span> se apni topic deck banao, ya picker me se chapter add karo.
+            <p className="gb-note text-center">
+              Ye demo cards hain — upar <strong>Add cards</strong> se apni topic deck banao, ya
+              picker me se chapter add karo.
             </p>
           )}
 
           {/* study area */}
           {!current ? (
-            <div className="card-desk p-8 rounded-2xl border border-dashed text-center space-y-3">
-              <Check className="w-8 h-8 text-emerald-300 mx-auto" />
-              <p className="text-sm font-bold text-white">
+            <section className="card-desk text-center" style={{ borderStyle: 'dashed' }}>
+              <Check className="mx-auto mb-2" style={{ width: 30, height: 30, color: 'var(--brand-ink)' }} aria-hidden="true" />
+              <p className="card-title">
                 {scoped.length === 0 ? 'Is deck me abhi cards nahi hain' : ahead ? 'Khatam — itna hi tha' : 'Aaj ka revision ho gaya!'}
               </p>
               {sessionStats.done > 0 && (
-                <p className="text-[12px] text-slate-300 font-mono" data-testid="session-progress">
+                <p className="gb-note font-mono" data-testid="session-progress">
                   <span>{sessionStats.done} reviewed</span> ·{' '}
-                  <span className="text-emerald-300 font-bold">
+                  <span style={{ color: 'var(--brand-ink)', fontWeight: 700 }}>
                     {Math.round((sessionStats.correct / sessionStats.done) * 100)}% correct
                   </span>{' '}
-                  · <span className="text-amber-200">{dueInScope} due</span>
+                  · <span style={{ color: 'var(--warn-ink)' }}>{dueInScope} due</span>
                 </p>
               )}
-              <p className="text-xs text-slate-400 max-w-md mx-auto leading-relaxed">
+              <p className="gb-note" style={{ maxWidth: '46ch', margin: '0 auto' }}>
                 {scoped.length === 0
                   ? 'Picker se chapter add karo, “Add cards” se AI deck banao, ya bookmarks import karo.'
                   : 'Cards apne schedule ke hisaab se aati rahengi — chaaho to abhi aage padh lo.'}
               </p>
               <div className="flex flex-wrap items-center justify-center gap-2">
                 {scoped.length > 0 && !ahead && (
-                  <Button variant="primary" onClick={() => {
+                  <button
+                    type="button"
+                    className="btn btn-primary"
+                    onClick={() => {
                       setAhead(true);
                       setIndex(0);
                       setFlipped(false);
-                    }}>
+                    }}
+                  >
                     Aage padh lo (study ahead)
-                  </Button>
+                  </button>
                 )}
-                <Button variant="secondary" onClick={() => setTab('map')}>
-                  <Network className="w-3.5 h-3.5" /> Mind map dekho
-                </Button>
+                <button type="button" className="btn btn-outline" onClick={() => setTab('map')}>
+                  <Network className="ic" aria-hidden="true" /> Mind map dekho
+                </button>
               </div>
-            </div>
+            </section>
           ) : editing ? (
-            <div className="card-desk p-4 rounded-2xl border border-cyan-500/30 space-y-3">
-              <div className="flex items-center justify-between">
-                <h3 className="text-sm font-bold text-white">Card edit karo</h3>
-                <Button variant="ghost" onClick={() => setEditing(null)} aria-label="Cancel">
-                  <X className="w-4 h-4" />
-                </Button>
+            <section className="card-desk">
+              <div className="card-desk-head">
+                <h2 className="card-title mb-0">Card edit karo</h2>
+                <button type="button" className="btn btn-quiet btn-sm" onClick={() => setEditing(null)} aria-label="Cancel">
+                  <X className="ic" aria-hidden="true" />
+                </button>
               </div>
-              <label className="block">
-                <span className="text-xs uppercase tracking-wide text-slate-400 font-bold">Sawaal (front)</span>
+              <div className="toolbar-field">
+                <label className="toolbar-label" htmlFor="card-front">Sawaal (front)</label>
                 <textarea
-                  className={`${inputCls} w-full mt-1`}
+                  id="card-front"
+                  className="form-control w-full"
                   rows={2}
                   value={editDraft.front}
                   onChange={(e) => setEditDraft({ ...editDraft, front: e.target.value })}
                 />
-              </label>
-              <label className="block">
-                <span className="text-xs uppercase tracking-wide text-slate-400 font-bold">Jawab (back)</span>
+              </div>
+              <div className="toolbar-field">
+                <label className="toolbar-label" htmlFor="card-back">Jawab (back)</label>
                 <textarea
-                  className={`${inputCls} w-full mt-1`}
+                  id="card-back"
+                  className="form-control w-full"
                   rows={3}
                   value={editDraft.back}
                   onChange={(e) => setEditDraft({ ...editDraft, back: e.target.value })}
                 />
-              </label>
+              </div>
               <div className="flex items-center gap-2">
                 <input
-                  className={`${inputCls} flex-1`}
+                  className="form-control flex-1"
                   placeholder="Formula (optional)"
+                  aria-label="Formula (optional)"
                   value={editDraft.formula}
                   onChange={(e) => setEditDraft({ ...editDraft, formula: e.target.value })}
                 />
-                <Button variant="primary" onClick={saveEdit}>
+                <button type="button" className="btn btn-primary" onClick={saveEdit}>
                   Save
-                </Button>
+                </button>
               </div>
-            </div>
+            </section>
           ) : (
             <>
-              <div className="flex items-center justify-between text-xs text-slate-400">
+              <div className="flex items-center justify-between gap-2 gb-note">
                 <span>
                   Card {Math.min(index + 1, queue.length)} of {queue.length} · “{current.deck}”
-                  {ahead && <span className="ml-2 text-cyan-300">(aage padh rahe ho)</span>}
+                  {ahead && <span style={{ color: 'var(--brand-ink)' }}> (aage padh rahe ho)</span>}
                 </span>
                 <span className="flex items-center gap-2">
                   <span className="font-mono">{sessionStats.done} reviewed</span>
-                  <span className="text-emerald-300 font-bold">
+                  <span style={{ color: 'var(--brand-ink)', fontWeight: 700 }}>
                     {sessionStats.done ? Math.round((sessionStats.correct / sessionStats.done) * 100) : 0}% correct
                   </span>
                 </span>
               </div>
 
-              <div className="h-1 rounded-full bg-slate-800 overflow-hidden">
+              <div className="h-1 overflow-hidden" style={{ borderRadius: 999, background: 'var(--surface-3)' }}>
                 <div
-                  className="h-1 rounded-full bg-gradient-to-r from-cyan-400 to-emerald-400 transition-all"
-                  style={{ width: `${queue.length ? (Math.min(index + 1, queue.length) / queue.length) * 100 : 0}%` }}
+                  className="h-1 transition-all"
+                  style={{
+                    borderRadius: 999,
+                    background: 'var(--brand-fill)',
+                    width: `${queue.length ? (Math.min(index + 1, queue.length) / queue.length) * 100 : 0}%`,
+                  }}
                 />
               </div>
 
               // The card IS the surface: its fill is the deck's identity and the
               // whole card is the hit area, so it keeps its own look, marked.
-              <Button variant="ghost"
+              <button
+                type="button"
                 data-surface=""
                 onClick={() => setFlipped((f) => !f)}
                 className="flip-card"
                 data-testid="flip-card"
               >
-                <div className="flex items-center justify-between text-xs uppercase tracking-wider text-slate-500 font-bold">
+                <div className="flex items-center justify-between gap-2 card-eyebrow mb-0">
                   <span>
                     {flipped ? 'Jawab' : 'Sawaal'} · {current.subject}
                   </span>
                   <span>{flipped ? 'chipkane ke liye tap' : 'dekhne ke liye tap'}</span>
                 </div>
 
-                <p className="text-lg sm:text-2xl font-bold text-white leading-relaxed my-6 whitespace-pre-line">
+                <p className="my-6 whitespace-pre-line" style={{ fontSize: '1.35rem', fontWeight: 600, lineHeight: 1.5 }}>
                   {flipped ? current.back : current.front}
                 </p>
 
                 {flipped && current.formula && (
-                  <p className="text-[13px] font-mono text-cyan-200 bg-cyan-950/40 border border-cyan-500/30 rounded-lg px-3 py-2">
+                  <p className="font-mono inset-panel px-3 py-2 mb-0" style={{ fontSize: '.82rem' }}>
                     {current.formula}
                   </p>
                 )}
-              </Button>
+              </button>
 
               {flipped ? (
                 <div className="grid grid-cols-2 gap-2">
-                  <Button variant="danger" onClick={() => grade('again')} data-testid="grade-again">
+                  <button
+                    type="button"
+                    className="btn btn-outline"
+                    onClick={() => grade('again')}
+                    data-testid="grade-again"
+                  >
                     Nahi yaad <span className="block text-xs font-mono opacity-80">1 · dobara</span>
-                  </Button>
-                  <Button variant="success" onClick={() => grade('good')} data-testid="grade-good">
+                  </button>
+                  <button
+                    type="button"
+                    className="btn btn-primary"
+                    onClick={() => grade('good')}
+                    data-testid="grade-good"
+                  >
                     Yaad hua <span className="block text-xs font-mono opacity-80">2 · aage</span>
-                  </Button>
+                  </button>
                 </div>
               ) : (
                 <div className="flex items-center justify-between gap-2">
-                  <Button variant="secondary" className="flex-1" onClick={() => setFlipped(true)}>
+                  <button type="button" className="btn btn-outline flex-1" onClick={() => setFlipped(true)}>
                     Jawab dikhao
-                  </Button>
+                  </button>
                   <div className="relative">
-                    <Button variant="secondary" onClick={(e) => {
+                    <button
+                      type="button"
+                      className="btn btn-outline"
+                      onClick={(e) => {
                         e.stopPropagation();
                         setMenuOpen((v) => !v);
-                      }} aria-label="Card options" data-testid="card-menu">
-                      <MoreHorizontal className="w-4 h-4" />
-                    </Button>
+                      }}
+                      aria-label="Card options"
+                      data-testid="card-menu"
+                    >
+                      <MoreHorizontal className="ic" aria-hidden="true" />
+                    </button>
                     {menuOpen && (
                       <div
-                        className="absolute right-0 z-20 mt-2 w-52 p-1.5 rounded-xl bg-slate-900 border border-slate-700 shadow-2xl"
+                        className="card-desk absolute right-0 z-20 mt-2 p-1.5" style={{ width: 208 }}
                         onClick={(e) => e.stopPropagation()}
                       >
-                        <Button variant="ghost" className="w-full justify-start" onClick={() => markCurrentMastered(current)} data-testid="mark-mastered">
-                          <Check className="w-3.5 h-3.5 inline mr-1.5 text-emerald-300" />
+                        <button
+                          type="button"
+                          className="btn btn-quiet btn-sm w-full justify-start"
+                          onClick={() => markCurrentMastered(current)}
+                          data-testid="mark-mastered"
+                        >
+                          <Check className="ic" aria-hidden="true" />
                           {current.mastered ? 'Mastered hatayo' : 'Mark mastered'}
-                        </Button>
-                        <Button variant="ghost" className="w-full justify-start" onClick={() => {
+                        </button>
+                        <button
+                          type="button"
+                          className="btn btn-quiet btn-sm w-full justify-start"
+                          onClick={() => {
                             setEditing(current);
                             setEditDraft({ front: current.front, back: current.back, formula: current.formula || '' });
                             setMenuOpen(false);
-                          }}>
-                          <PencilLine className="w-3.5 h-3.5 inline mr-1.5 text-cyan-300" /> Edit
-                        </Button>
-                        <Button variant="danger" className="w-full justify-start" onClick={() => {
+                          }}
+                        >
+                          <PencilLine className="ic" aria-hidden="true" /> Edit
+                        </button>
+                        <button
+                          type="button"
+                          className="btn btn-danger-text btn-sm w-full justify-start"
+                          onClick={() => {
                             setMenuOpen(false);
                             if (window.confirm('Ye card delete kar dein?')) {
                               deleteFlashcard(current.id);
                               setIndex(0);
                               setToast({ kind: 'ok', text: 'Card delete ho gayi.' });
                             }
-                          }}>
-                          <Trash2 className="w-3.5 h-3.5 inline mr-1.5" /> Delete
-                        </Button>
-                        <Button variant="ghost" className="w-full justify-start" onClick={() => {
+                          }}
+                        >
+                          <Trash2 className="ic" aria-hidden="true" /> Delete
+                        </button>
+                        <button
+                          type="button"
+                          className="btn btn-quiet btn-sm w-full justify-start"
+                          onClick={() => {
                             setMenuOpen(false);
                             triggerAIQuickPrompt(
-                              `Explain this flashcard answer more deeply so I actually understand it:\nQ: ${current.front}\nA: ${current.back}`
+                              `Explain this flashcard answer more deeply so I actually understand it:\nQ: ${current.front}\nA: ${current.back}`,
                             );
-                          }}>
-                          <Sparkles className="w-3.5 h-3.5 inline mr-1.5" /> AI se samjhao
-                        </Button>
+                          }}
+                        >
+                          <Sparkles className="ic" aria-hidden="true" /> AI se samjhao
+                        </button>
                       </div>
                     )}
                   </div>
                 </div>
               )}
 
-              {nextReview && <p className="text-xs text-center text-emerald-300 font-semibold">{nextReview}</p>}
+              {nextReview && (
+                <p className="form-success text-center mb-0" role="status">
+                  {nextReview}
+                </p>
+              )}
 
               {/* chapter related links — one quiet row */}
               {currentChapter && (
-                <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs pt-1">
-                  <Button variant="ghost" onClick={() => {
+                <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
+                  <button
+                    type="button"
+                    className="btn btn-quiet btn-sm"
+                    onClick={() => {
                       requestStudyOpen({ knowledgeId: currentChapter.knowledgeId, kind: 'guide' });
                       setCurrentView('study');
-                    }}>
-                    <BookOpen className="w-3 h-3" /> Guide
-                  </Button>
-                  <Button variant="ghost" onClick={() => {
+                    }}
+                  >
+                    <BookOpen className="ic" aria-hidden="true" /> Guide
+                  </button>
+                  <button
+                    type="button"
+                    className="btn btn-quiet btn-sm"
+                    onClick={() => {
                       requestRevisionOpen({ tab: 'formulas', knowledgeId: currentChapter.knowledgeId });
                       setCurrentView('revise');
-                    }}>
-                    <Target className="w-3 h-3" /> Formulas
-                  </Button>
-                  <Button variant="ghost" onClick={() => {
+                    }}
+                  >
+                    <Target className="ic" aria-hidden="true" /> Formulas
+                  </button>
+                  <button
+                    type="button"
+                    className="btn btn-quiet btn-sm"
+                    onClick={() => {
                       requestRevisionOpen({ tab: 'shortnotes', knowledgeId: currentChapter.knowledgeId });
                       setCurrentView('revise');
-                    }}>
-                    <FileText className="w-3 h-3" /> Notes
-                  </Button>
-                  <Button variant="ghost" onClick={() => setTab('map')}>
-                    <Network className="w-3 h-3" /> Mind map
-                  </Button>
+                    }}
+                  >
+                    <FileText className="ic" aria-hidden="true" /> Notes
+                  </button>
+                  <button type="button" className="btn btn-quiet btn-sm" onClick={() => setTab('map')}>
+                    <Network className="ic" aria-hidden="true" /> Mind map
+                  </button>
                   {pyqAllowed && (
-                    <Button variant="ghost" onClick={() => {
+                    <button
+                      type="button"
+                      className="btn btn-quiet btn-sm"
+                      onClick={() => {
                         requestPyqOpen({ subject: currentChapter.subject, chapter: currentChapter.chapter });
                         setCurrentView('pyq');
-                      }}>
-                      <Target className="w-3 h-3 text-rose-300" /> PYQs
-                    </Button>
+                      }}
+                    >
+                      <Target className="ic" aria-hidden="true" /> PYQs
+                    </button>
                   )}
                 </div>
               )}
 
-              <p className="text-xs text-slate-500 text-center">
+              <p className="gb-note text-center">
                 Space = flip · 1 = Nahi yaad · 2 = Yaad hua. Cards “Yaad hua” par apne gap ke hisaab se dobara aati hain.
               </p>
             </>

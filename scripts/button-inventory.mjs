@@ -65,6 +65,8 @@ const TEMPLATE_BUTTON_CLASSES = [
   'class-action',
   // A whole card is the hit target (institute directory, class pickers).
   'class-card',
+  // The study flashcard: the card IS the surface, so it owns its own class.
+  'flip-card',
   'brand',
   'gb-',
 ];

@@ -13,6 +13,7 @@
   "src/components/social/StudyGroupsView.tsx": 12,
   "src/components/student/StudentPortalShell.tsx": 18,
   "src/components/study/Library.tsx": 12,
+  "src/components/study/MapsWithCards.tsx": 24,
   "src/components/study/RevisionHub.tsx": 3,
   "src/components/study/SolutionPanel.tsx": 6,
   "src/components/study/StudyHub.tsx": 15,
