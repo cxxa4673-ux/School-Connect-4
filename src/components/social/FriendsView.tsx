@@ -227,7 +227,7 @@ export const FriendsView: React.FC = () => {
         </div>
       )}
 
-      <div className="seg" role="tablist" aria-label="Friends sections">
+      <div className="seg" aria-label="Friends sections">
         {(
           [
             { id: 'friends', label: `Friends (${friends.length})`, icon: Users },
@@ -244,9 +244,7 @@ export const FriendsView: React.FC = () => {
             <button
               key={t.id}
               type="button"
-              role="tab"
               className="seg-btn"
-              aria-selected={tab === t.id}
               aria-pressed={tab === t.id}
               onClick={() => setTab(t.id)}
             >

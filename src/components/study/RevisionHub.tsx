@@ -16,7 +16,6 @@ import { consumeRevisionOpen, LAST_DECK_KEY, type RevisionTab } from '../../lib/
 import { subjectScope } from '../../lib/subjectScope';
 import { RotateCcw, Zap, Bookmark, TriangleAlert as AlertTriangle, Sparkles, Flame, FileText, Target } from 'lucide-react';
 import type { SubjectName } from '../../types';
-import { Button } from '../ui/Button';
 
 // Per account AND per exam: switching JEE → NEET must seed the NEET decks too
 // (card ids are deterministic, so already-present decks are not duplicated).
@@ -170,63 +169,75 @@ export const RevisionHub: React.FC = () => {
     setCurrentView('mind-maps');
   };
 
-  const tabCls = (tab: RevisionTab) =>
-    `flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition whitespace-nowrap ${
-      activeTab === tab ? 'bg-cyan-600 text-white shadow-md shadow-cyan-600/30' : 'text-slate-400 hover:text-slate-200 hover:bg-slate-850'
-    }`;
+  const TABS: Array<{ id: RevisionTab; label: string; icon: React.ComponentType<{ className?: string; 'aria-hidden'?: boolean | 'true' | 'false' }> }> = [
+    { id: 'weak', label: 'Weak Topics · AI Pack', icon: Target },
+    { id: 'formulas', label: `Formula Sheets (${formulaCount})`, icon: Zap },
+    {
+      id: 'mistakes',
+      label: `Mistake Notebook${wrongCount > 0 ? ` (${wrongCount})` : ''}`,
+      icon: AlertTriangle,
+    },
+    { id: 'quick-quiz', label: '5-Min Rapid Drill', icon: Flame },
+    { id: 'shortnotes', label: `Short Notes (${scopedChapters.length})`, icon: FileText },
+  ];
 
   return (
-    <div className="space-y-6 max-w-7xl mx-auto pb-16 font-sans">
-      {/* 1. HERO REVISION HEADER BANNER */}
-      <div className="page-head">
-        <div className="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-          <div className="space-y-1.5">
-            <div className="flex items-center gap-2">
-              <span className="eyebrow">
-                <RotateCcw className="w-3 h-3 text-cyan-200" />
-                Rapid Revision Engine
-              </span>
-              <span className="text-xs text-cyan-100 font-mono">{examTargetLabel(currentExam)} Target</span>
-            </div>
-
-            <h1 className="page-title">Student Revision & Mastery Hub</h1>
-
-            <p className="text-xs sm:text-sm text-cyan-100/90 max-w-2xl leading-relaxed">
-              {examScope.covered
-                ? <>{scopedChapters.length} chapter decks, {formulaCount} formulas, short notes for every chapter and a mistake notebook fed by your own PYQ attempts — all linked to the study guides, mind maps and the {currentExam} question bank.</>
-                : showGeneral
-                  ? <>{scopedChapters.length} chapter decks, {formulaCount} formulas — general (JEE Main / NEET UG syllabus) material, not {currentExam}-specific.</>
-                  : <>Nothing bundled for {currentExam} yet — build your own revision sheet with AI, or open the general (JEE Main / NEET UG) material from the notice below.</>}
-            </p>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2">
-            <Button variant="ghost"
-              onClick={() => triggerAIQuickPrompt(`Generate a 10-point high-yield formula revision sheet with tricks for ${currentExam} ${scopedSubjects.join(', ')}.`)}
-              className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white text-cyan-900 font-bold text-xs shadow-lg hover:bg-cyan-50 transition active:scale-95 cursor-pointer"
-            >
-              <Sparkles className="w-4 h-4 text-cyan-600" />
-              <span>AI Formula Sheet</span>
-            </Button>
-            <Button variant="ghost"
-              onClick={() => setCurrentView('bookmarks')}
-              className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold text-xs border border-white/30 backdrop-blur-md transition active:scale-95"
-            >
-              <Bookmark className="w-3.5 h-3.5 text-amber-300" />
-              <span>Saved Doubts ({bookmarks.length})</span>
-            </Button>
-          </div>
+    <div className="max-w-7xl mx-auto w-full pb-16">
+      <section className="page-head">
+        <div className="page-head-text">
+          <p className="eyebrow">
+            <RotateCcw className="ic" aria-hidden="true" /> Rapid revision engine ·{' '}
+            {examTargetLabel(currentExam)} target
+          </p>
+          <h1 className="page-title">Student revision &amp; mastery hub</h1>
+          <p className="lede text-xs sm:text-sm">
+            {examScope.covered ? (
+              <>
+                {scopedChapters.length} chapter decks, {formulaCount} formulas, short notes for
+                every chapter and a mistake notebook fed by your own PYQ attempts — all linked to
+                the study guides, mind maps and the {currentExam} question bank.
+              </>
+            ) : showGeneral ? (
+              <>
+                {scopedChapters.length} chapter decks, {formulaCount} formulas — general (JEE Main
+                / NEET UG syllabus) material, not {currentExam}-specific.
+              </>
+            ) : (
+              <>
+                Nothing bundled for {currentExam} yet — build your own revision sheet with AI, or
+                open the general (JEE Main / NEET UG) material from the notice below.
+              </>
+            )}
+          </p>
         </div>
 
-        <div className="absolute -right-10 -bottom-10 w-48 h-48 rounded-full bg-white/10 blur-2xl pointer-events-none" />
-        <div className="absolute left-1/2 -top-10 w-40 h-40 rounded-full bg-cyan-400/20 blur-xl pointer-events-none" />
-      </div>
+        <div className="page-head-actions">
+          <button
+            type="button"
+            className="btn btn-primary"
+            onClick={() =>
+              triggerAIQuickPrompt(
+                `Generate a 10-point high-yield formula revision sheet with tricks for ${currentExam} ${scopedSubjects.join(', ')}.`,
+              )
+            }
+          >
+            <Sparkles className="ic" aria-hidden="true" /> AI formula sheet
+          </button>
+          <button
+            type="button"
+            className="btn btn-outline"
+            onClick={() => setCurrentView('bookmarks')}
+          >
+            <Bookmark className="ic" aria-hidden="true" /> Saved doubts ({bookmarks.length})
+          </button>
+        </div>
+      </section>
 
       {seedNote && (
-        <div className="px-4 py-3 rounded-xl bg-emerald-500/10 border border-emerald-500/40 text-emerald-100 text-xs flex items-start gap-2" data-testid="revision-seed-note">
-          <Sparkles className="w-4 h-4 text-emerald-300 shrink-0 mt-0.5" />
+        <p className="form-success flex items-start gap-2" data-testid="revision-seed-note">
+          <Sparkles className="ic shrink-0 mt-0.5" aria-hidden="true" />
           <span>{seedNote}</span>
-        </div>
+        </p>
       )}
 
       {/* Which exam's chapters are on screen — and what to do when the exam has
@@ -239,33 +250,28 @@ export const RevisionHub: React.FC = () => {
           triggerAIQuickPrompt(
             `Build a 10-point high-yield revision sheet for ${currentExam} ${scopedSubjects.join(', ')}: ` +
               `the highest-weightage chapters, the formulas and traps in each, and a 7-day revision order. ` +
-              `Use the ${currentExam} syllabus and question pattern — not another exam's chapter list.`
+              `Use the ${currentExam} syllabus and question pattern — not another exam's chapter list.`,
           )
         }
       />
 
-      {/* 2. REVISION MODES TABS BAR */}
-      <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none border-b border-slate-800">
-        <Button variant="ghost" onClick={() => openTab('weak')} className={tabCls('weak')} data-testid="revision-tab-weak">
-          <Target className="w-4 h-4" />
-          Weak Topics · AI Pack
-        </Button>
-        <Button variant="ghost" onClick={() => openTab('formulas')} className={tabCls('formulas')}>
-          <Zap className="w-4 h-4" />
-          <span>Formula Sheets ({formulaCount})</span>
-        </Button>
-        <Button variant="ghost" onClick={() => openTab('mistakes')} className={tabCls('mistakes')}>
-          <AlertTriangle className="w-4 h-4 text-amber-400" />
-          <span>Mistake Notebook{wrongCount > 0 ? ` (${wrongCount})` : ''}</span>
-        </Button>
-        <Button variant="ghost" onClick={() => openTab('quick-quiz')} className={tabCls('quick-quiz')}>
-          <Flame className="w-4 h-4 text-rose-400" />
-          <span>5-Min Rapid Drill</span>
-        </Button>
-        <Button variant="ghost" onClick={() => openTab('shortnotes')} className={tabCls('shortnotes')}>
-          <FileText className="w-4 h-4" />
-          <span>Short Notes ({scopedChapters.length})</span>
-        </Button>
+      <div className="seg seg-sm mb-4" aria-label="Revision modes" style={{ maxWidth: '100%', overflowX: 'auto' }}>
+        {TABS.map((t) => {
+          const Icon = t.icon;
+          return (
+            <button
+              key={t.id}
+              type="button"
+              className="seg-btn"
+                aria-pressed={activeTab === t.id}
+              onClick={() => openTab(t.id)}
+              data-testid={t.id === 'weak' ? 'revision-tab-weak' : undefined}
+            >
+              <Icon className="ic" aria-hidden="true" />
+              <span>{t.label}</span>
+            </button>
+          );
+        })}
       </div>
 
       {/* 3. TAB CONTENT VIEWS */}

@@ -12,6 +12,7 @@
   "src/components/social/FriendsView.tsx": 14,
   "src/components/social/StudyGroupsView.tsx": 12,
   "src/components/student/StudentPortalShell.tsx": 18,
+  "src/components/study/RevisionHub.tsx": 3,
   "src/components/study/SolutionPanel.tsx": 6,
   "src/components/teacher/TeacherAssignments.tsx": 5,
   "src/components/teacher/TeacherAttendance.tsx": 3,

@@ -344,7 +344,7 @@ export const PublicInstituteProfileView: React.FC = () => {
         ))}
       </section>
 
-      <div className="seg mt-4 mb-4" role="tablist" aria-label="Institute detail">
+      <div className="seg mt-4 mb-4" aria-label="Institute detail">
         {([
           ['about', 'About'],
           ['faculty', 'Faculty'],
@@ -354,8 +354,6 @@ export const PublicInstituteProfileView: React.FC = () => {
           <button
             key={key}
             type="button"
-            role="tab"
-            aria-selected={tab === key}
             aria-pressed={tab === key}
             className="seg-btn"
             onClick={() => setTab(key)}
