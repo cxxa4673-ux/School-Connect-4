@@ -239,6 +239,7 @@ const CONVERTED_STUDENT_VIEWS = new Set<AppView>([
   'analytics',
   'pyq',
   'book-store',
+  'syllabus',
 ]);
 
 const teacherInitialTab = (view: AppView) => {

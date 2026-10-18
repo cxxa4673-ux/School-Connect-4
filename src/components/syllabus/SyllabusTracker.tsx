@@ -9,7 +9,50 @@ import { BookOpen, CircleCheck as CheckCircle2, Sparkles, Layers, ChevronDown, C
 import { ChapterLibraryStrip } from '../study/ChapterLibraryStrip';
 import { primarySubject } from '../../lib/teacherSubject';
 import { ChapterLinks } from '../study/ChapterLinks';
-import { Button } from '../ui/Button';
+
+/** Template button vocabulary for this screen (see ChapterPage's adapter). */
+type SyllabusButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> & {
+  variant?: 'primary' | 'secondary' | 'ghost' | 'danger';
+  size?: 'sm' | 'md';
+  fullWidth?: boolean;
+  stateful?: boolean;
+  align?: 'left' | 'center';
+  wrap?: boolean;
+};
+
+const Btn: React.FC<SyllabusButtonProps> = ({
+  variant = 'secondary',
+  size = 'md',
+  fullWidth,
+  stateful: _stateful,
+  align: _align,
+  wrap: _wrap,
+  className,
+  children,
+  ...rest
+}) => (
+  <button
+    type="button"
+    className={[
+      'btn',
+      variant === 'primary'
+        ? 'btn-primary'
+        : variant === 'ghost'
+          ? 'btn-quiet'
+          : variant === 'danger'
+            ? 'btn-danger-text'
+            : 'btn-outline',
+      size === 'sm' ? 'btn-sm' : '',
+      fullWidth ? 'w-full' : '',
+      className ?? '',
+    ]
+      .filter(Boolean)
+      .join(' ')}
+    {...rest}
+  >
+    {children}
+  </button>
+);
 
 export const SyllabusTracker: React.FC = () => {
   const {
@@ -163,28 +206,28 @@ export const SyllabusTracker: React.FC = () => {
     return (
       <div className="max-w-4xl mx-auto space-y-6 pb-12">
         <div className="card-desk p-8 rounded-2xl border text-center space-y-4">
-          <div className="w-16 h-16 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400 mx-auto">
+          <div className="w-16 h-16 rounded-2xl bg-[var(--warn-soft)] border border-[var(--warn-ink)] flex items-center justify-center text-[var(--warn-ink)] mx-auto">
             <ShieldAlert className="w-8 h-8" />
           </div>
           <div className="space-y-2">
             <span className="eyebrow">
               Access & Privacy Policy Enforced
             </span>
-            <h2 className="text-2xl font-black text-white">Student Syllabus Micro-Tracking Restricted</h2>
-            <p className="text-sm text-slate-300 max-w-xl mx-auto leading-relaxed">
+            <h2 className="text-2xl font-black text-[var(--ink)]">Student Syllabus Micro-Tracking Restricted</h2>
+            <p className="text-sm text-[var(--ink-2)] max-w-xl mx-auto leading-relaxed">
               As per the School-Connect visibility and communication blueprint, individual chapter-by-chapter and topic micro-trackers are confidential and visible strictly to the <strong>Student</strong>, their <strong>Linked Parent</strong>, and their respective <strong>Subject Faculty</strong>.
             </p>
           </div>
 
-          <div className="card-desk p-4 rounded-xl border text-left max-w-lg mx-auto space-y-2 text-xs text-slate-400">
-            <div className="flex items-center gap-2 text-indigo-400 font-bold">
+          <div className="card-desk p-4 rounded-xl border text-left max-w-lg mx-auto space-y-2 text-xs text-[var(--muted)]">
+            <div className="flex items-center gap-2 text-[var(--brand-ink)] font-bold">
               <Layers className="w-4 h-4" />
               <span>Institutional Aggregate Dashboard</span>
             </div>
             <p>
               School Administrators can view cohort-level analytics, batch pass rates, and teacher syllabus completion milestones from the main Institution Portal.
             </p>
-            <p className="pt-1 text-slate-300">
+            <p className="pt-1 text-[var(--ink-2)]">
               Naya chapter publish karne ke liye Institution Portal ke <strong>Curriculum &amp; Exams</strong>{' '}
               tab me <strong>Syllabus Studio</strong> use karein — wahan se kisi bhi class/exam ka syllabus
               add hota hai.
@@ -192,13 +235,13 @@ export const SyllabusTracker: React.FC = () => {
           </div>
 
           <div className="pt-2">
-            <Button variant="ghost"
+            <Btn variant="ghost"
               onClick={() => setCurrentView('institution-portal')}
-              className="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl text-xs font-bold transition shadow-lg shadow-indigo-600/30 inline-flex items-center gap-2"
+              className="px-5 py-2.5 bg-[var(--accent-fill)] hover:bg-[var(--brand-fill)] text-[var(--ink)] rounded-xl text-xs font-bold transition shadow-lg shadow-indigo-600/30 inline-flex items-center gap-2"
             >
               <span>Go to Institution Portal</span>
               <ArrowRight className="w-4 h-4" />
-            </Button>
+            </Btn>
           </div>
         </div>
       </div>
@@ -286,14 +329,14 @@ export const SyllabusTracker: React.FC = () => {
       <div className="space-y-6 max-w-7xl mx-auto pb-12">
         {/* Parent Header Banner */}
         <div className="page-head">
-          <div>
+        <div className="page-head-text">
             <div className="flex items-center gap-2">
               <span className="eyebrow">
-                <Heart className="w-3 h-3 text-emerald-400" />
+                <Heart className="w-3 h-3 text-[var(--brand-ink)]" />
                 <span>Child Syllabus Progress</span>
               </span>
               <span
-                className="text-xs text-emerald-400 font-mono flex items-center gap-1"
+                className="text-xs text-[var(--brand-ink)] font-mono flex items-center gap-1"
                 title={getStorageMode() === 'supabase' ? 'Syllabus rows synced from the server' : 'Same-device mirror — your child’s progress on this device'}
               >
                 <RefreshCw className="w-3 h-3" />
@@ -303,17 +346,17 @@ export const SyllabusTracker: React.FC = () => {
             <h1 className="page-title">
               {displayChildName}'s Academic Syllabus Tracker
             </h1>
-            <p className="text-xs text-slate-300">
+            <p className="lede">
               Chapter completion, micro-topic milestones and subject preparedness for {activeChildRecord?.targetExam || examTargetLabel(currentExam)}.
             </p>
           </div>
 
-          <div className="flex items-center gap-4 bg-slate-800/80 p-3.5 rounded-xl border border-slate-700">
+          <div className="flex items-center gap-4 bg-[var(--surface-2)]/80 p-3.5 rounded-xl border border-[var(--line)]">
             <div className="text-right">
-              <span className="text-xs text-slate-400 block">Total Completed</span>
-              <span className="text-2xl font-black text-emerald-400">{childSyllabusPercent}%</span>
+              <span className="text-xs text-[var(--muted)] block">Total Completed</span>
+              <span className="text-2xl font-black text-[var(--brand-ink)]">{childSyllabusPercent}%</span>
             </div>
-            <div className="w-12 h-12 rounded-full border-4 border-emerald-500 flex items-center justify-center font-bold text-xs text-white">
+            <div className="w-12 h-12 rounded-full border-4 border-[var(--brand)] flex items-center justify-center font-bold text-xs text-[var(--ink)]">
               {completedTopics}/{totalTopics}
             </div>
           </div>
@@ -321,51 +364,51 @@ export const SyllabusTracker: React.FC = () => {
 
         {/* NH1: unlinked parents get a link prompt, never the parent's own curriculum. */}
         {roster.length === 0 && (
-          <div className="flex flex-wrap items-center gap-2 bg-amber-500/10 border border-amber-500/30 text-amber-200 text-xs rounded-xl px-4 py-3">
+          <div className="flex flex-wrap items-center gap-2 bg-[var(--warn-soft)] border border-[var(--warn-ink)] text-[var(--warn-ink)] text-xs rounded-xl px-4 py-3">
             <span className="font-semibold">No child linked yet —</span>
-            <Button variant="ghost"
+            <Btn variant="ghost"
               onClick={() => setCurrentView('parent-link')}
-              className="font-bold underline underline-offset-2 hover:text-amber-100"
+              className="font-bold underline underline-offset-2 hover:text-[var(--warn-ink)]"
             >
               Link your child
-            </Button>
+            </Btn>
             <span>to start monitoring their syllabus progress.</span>
           </div>
         )}
 
         {/* Child Selector & Quick Actions */}
-        <div className="flex flex-wrap items-center justify-between gap-3 bg-slate-900/80 p-3.5 rounded-xl border border-slate-800">
+        <div className="flex flex-wrap items-center justify-between gap-3 bg-[var(--surface)]/80 p-3.5 rounded-xl border border-[var(--line-soft)]">
           <div className="flex items-center gap-2">
-            <span className="text-xs font-bold text-slate-400">Monitoring Student:</span>
+            <span className="text-xs font-bold text-[var(--muted)]">Monitoring Student:</span>
             <div className="flex items-center gap-2">
               {roster.length === 0 ? (
-                <Button variant="ghost"
+                <Btn variant="ghost"
                   onClick={() => setCurrentView('parent-link')}
-                  className="px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-2 transition bg-emerald-600 text-white shadow-sm hover:bg-emerald-500"
+                  className="px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-2 transition bg-[var(--brand)] text-[var(--ink)] shadow-sm hover:bg-[var(--brand-strong)]"
                 >
                   <User className="w-3.5 h-3.5" />
                   <span>Link a child</span>
-                </Button>
+                </Btn>
               ) : (
                 roster.map((child) => (
-                  <Button variant="ghost"
+                  <Btn variant="ghost"
                     key={child.code}
                     onClick={() => setSelectedChildId(child.code)}
                     className={`px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-2 transition ${
                       activeCode === child.code
-                        ? 'bg-emerald-600 text-white shadow-sm'
-                        : 'bg-slate-800 text-slate-400 hover:text-slate-200'
+                        ? 'bg-[var(--brand)] text-[var(--ink)] shadow-sm'
+                        : 'bg-[var(--surface-2)] text-[var(--muted)] hover:text-[var(--ink)]'
                     }`} stateful>
                     <User className="w-3.5 h-3.5" />
                     <span>{child.name} ({child.code})</span>
-                  </Button>
+                  </Btn>
                 ))
               )}
             </div>
           </div>
 
           <div className="flex flex-col items-end gap-1">
-            <Button variant="ghost"
+            <Btn variant="ghost"
               onClick={async () => {
                 setChatError(null);
                 if (!activeCode) {
@@ -378,12 +421,12 @@ export const SyllabusTracker: React.FC = () => {
                 );
                 if (!res.ok) setChatError(res.message);
               }}
-              className="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl text-xs font-bold flex items-center gap-2 shadow transition"
+              className="px-4 py-2 bg-[var(--accent-fill)] hover:bg-[var(--brand-fill)] text-[var(--ink)] rounded-xl text-xs font-bold flex items-center gap-2 shadow transition"
             >
               <MessageSquare className="w-4 h-4" />
               <span>Chat with {displayChildFirst}</span>
-            </Button>
-            {chatError && <span className="text-xs text-rose-300">{chatError}</span>}
+            </Btn>
+            {chatError && <span className="text-xs text-[var(--danger-ink)]">{chatError}</span>}
           </div>
         </div>
 
@@ -400,18 +443,18 @@ export const SyllabusTracker: React.FC = () => {
             return (
               <div key={sub} className="class-card space-y-2">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-white">{sub}</span>
-                  <span className="text-xs font-mono font-bold text-emerald-400">{pct}%</span>
+                  <span className="text-xs font-bold text-[var(--ink)]">{sub}</span>
+                  <span className="text-xs font-mono font-bold text-[var(--brand-ink)]">{pct}%</span>
                 </div>
-                <div className="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
+                <div className="w-full bg-[var(--surface-2)] h-2 rounded-full overflow-hidden">
                   <div
-                    className="bg-emerald-500 h-full rounded-full transition-all duration-300"
+                    className="bg-[var(--brand-fill)] h-full rounded-full transition-all duration-300"
                     style={{ width: `${pct}%` }}
                   />
                 </div>
-                <div className="flex justify-between text-xs text-slate-400 pt-1">
+                <div className="flex justify-between text-xs text-[var(--muted)] pt-1">
                   <span>{doneCount} of {totalCount} topics</span>
-                  <span className="text-slate-500">{subData?.lastActiveDate ? `Active: ${subData.lastActiveDate}` : 'Not started yet'}</span>
+                  <span className="text-[var(--muted)]">{subData?.lastActiveDate ? `Active: ${subData.lastActiveDate}` : 'Not started yet'}</span>
                 </div>
               </div>
             );
@@ -419,17 +462,17 @@ export const SyllabusTracker: React.FC = () => {
         </div>
 
         {/* Subject Filter Tabs */}
-        <div className="flex flex-wrap items-center gap-2 border-b border-slate-800 pb-2 text-xs font-semibold">
+        <div className="flex flex-wrap items-center gap-2 border-b border-[var(--line-soft)] pb-2 text-xs font-semibold">
           {(['All', 'Physics', 'Chemistry', 'Mathematics', 'Biology'] as const).map((sub) => (
-            <Button variant="ghost"
+            <Btn variant="ghost"
               key={sub}
               wrap
               onClick={() => setSelectedSubject(sub)}
               className={`max-w-full px-3.5 py-1.5 rounded-lg transition ${
-                selectedSubject === sub ? 'bg-emerald-600 text-white font-bold' : 'text-slate-400 hover:text-slate-200'
+                selectedSubject === sub ? 'bg-[var(--brand)] text-[var(--ink)] font-bold' : 'text-[var(--muted)] hover:text-[var(--ink)]'
               }`} stateful>
               {sub}
-            </Button>
+            </Btn>
           ))}
         </div>
 
@@ -447,7 +490,7 @@ export const SyllabusTracker: React.FC = () => {
                 key={ch.id}
                 className="class-card overflow-hidden transition"
               >
-                <Button
+                <Btn
                   variant="ghost"
                   stateful
                   fullWidth
@@ -456,31 +499,31 @@ export const SyllabusTracker: React.FC = () => {
                   aria-expanded={!!isExpanded}
                   aria-label={`${isExpanded ? 'Collapse' : 'Expand'} ${ch.name}`}
                   onClick={() => toggleChapterExpand(ch.id)}
-                  className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 cursor-pointer hover:bg-slate-800/50 transition"
+                  className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 cursor-pointer hover:bg-[var(--surface-2)] transition"
                 >
                   <div className="flex items-center gap-3">
-                    <div className="w-8 h-8 rounded-lg bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shrink-0">
+                    <div className="w-8 h-8 rounded-lg bg-[var(--ok-soft)] border border-[var(--brand)] flex items-center justify-center text-[var(--brand-ink)] shrink-0">
                       <BookOpen className="w-4 h-4" />
                     </div>
                     <div>
                       <div className="flex items-center gap-2 flex-wrap">
-                        <span className="text-xs font-bold px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono">
+                        <span className="text-xs font-bold px-2 py-0.5 rounded bg-[var(--surface-2)] text-[var(--ink-2)] font-mono">
                           {ch.subject}
                         </span>
                         {ch.standardClass && (
-                          <span className="text-xs font-bold px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-300 border border-emerald-500/30 font-mono">
+                          <span className="text-xs font-bold px-2 py-0.5 rounded bg-[var(--ok-soft)] text-[var(--brand-ink)] border border-[var(--brand)] font-mono">
                             {ch.standardClass}
                           </span>
                         )}
                         {ch.isHighYield && (
-                          <span className="text-xs font-bold px-2 py-0.5 rounded bg-amber-500/10 text-amber-300 border border-amber-500/30 font-mono inline-flex items-center gap-1">
-                            <Flame className="w-3 h-3 text-amber-400 shrink-0" aria-hidden="true" /> High-Yield
+                          <span className="text-xs font-bold px-2 py-0.5 rounded bg-[var(--warn-soft)] text-[var(--warn-ink)] border border-[var(--warn-ink)] font-mono inline-flex items-center gap-1">
+                            <Flame className="w-3 h-3 text-[var(--warn-ink)] shrink-0" aria-hidden="true" /> High-Yield
                           </span>
                         )}
-                        <span className="text-xs font-bold text-white">{ch.name}</span>
+                        <span className="text-xs font-bold text-[var(--ink)]">{ch.name}</span>
                       </div>
-                      <div className="flex items-center gap-2 text-xs text-slate-400 mt-0.5">
-                        <span>Weightage: <strong className="text-amber-400">{ch.weightagePercent ?? '—'}%{ch.expectedQuestions != null ? ` (${ch.expectedQuestions} Qs)` : ''}</strong></span>
+                      <div className="flex items-center gap-2 text-xs text-[var(--muted)] mt-0.5">
+                        <span>Weightage: <strong className="text-[var(--warn-ink)]">{ch.weightagePercent ?? '—'}%{ch.expectedQuestions != null ? ` (${ch.expectedQuestions} Qs)` : ''}</strong></span>
                         <span>•</span>
                         <span>{completedCount}/{totalInChapter} topics completed by {displayChildFirst}</span>
                       </div>
@@ -489,13 +532,13 @@ export const SyllabusTracker: React.FC = () => {
 
                   <div className="flex items-center gap-4">
                     <div className="w-32 hidden sm:block">
-                      <div className="flex justify-between text-xs text-slate-400 mb-1">
+                      <div className="flex justify-between text-xs text-[var(--muted)] mb-1">
                         <span>Progress</span>
-                        <span className="font-mono font-bold text-emerald-400">{pct}%</span>
+                        <span className="font-mono font-bold text-[var(--brand-ink)]">{pct}%</span>
                       </div>
-                      <div className="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden">
+                      <div className="w-full bg-[var(--surface-2)] h-1.5 rounded-full overflow-hidden">
                         <div
-                          className="bg-emerald-500 h-full rounded-full transition-all duration-300"
+                          className="bg-[var(--brand-fill)] h-full rounded-full transition-all duration-300"
                           style={{ width: `${pct}%` }}
                         />
                       </div>
@@ -504,22 +547,22 @@ export const SyllabusTracker: React.FC = () => {
                     <span
                       className={`text-xs font-bold px-2 py-0.5 rounded border ${
                         ch.status === 'Completed'
-                          ? 'bg-emerald-500/10 text-emerald-300 border-emerald-500/30'
+                          ? 'bg-[var(--ok-soft)] text-[var(--brand-ink)] border-[var(--brand)]'
                           : ch.status === 'Needs Revision'
-                          ? 'bg-amber-500/10 text-amber-300 border-amber-500/30'
-                          : 'bg-blue-500/10 text-blue-300 border-blue-500/30'
+                          ? 'bg-[var(--warn-soft)] text-[var(--warn-ink)] border-[var(--warn-ink)]'
+                          : 'bg-[var(--brand-soft)] text-[var(--brand-ink)] border-[var(--brand-fill)]/30'
                       }`}
                     >
                       {ch.status}
                     </span>
 
-                    {isExpanded ? <ChevronUp className="w-4 h-4 text-slate-400" /> : <ChevronDown className="w-4 h-4 text-slate-400" />}
+                    {isExpanded ? <ChevronUp className="w-4 h-4 text-[var(--muted)]" /> : <ChevronDown className="w-4 h-4 text-[var(--muted)]" />}
                   </div>
-                </Button>
+                </Btn>
 
                 {isExpanded && (
-                  <div className="p-4 bg-slate-950/60 border-t border-slate-800 space-y-2.5">
-                    <span className="text-xs font-bold uppercase tracking-wider text-slate-400 block mb-1">
+                  <div className="p-4 bg-[var(--surface-2)]/60 border-t border-[var(--line-soft)] space-y-2.5">
+                    <span className="text-xs font-bold uppercase tracking-wider text-[var(--muted)] block mb-1">
                       Live Student Checklist Status:
                     </span>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
@@ -528,16 +571,16 @@ export const SyllabusTracker: React.FC = () => {
                           key={topic.id}
                           className={`p-3 rounded-lg border flex items-center justify-between ${
                             topic.completed
-                              ? 'bg-emerald-950/20 border-emerald-500/30 text-emerald-200'
-                              : 'bg-slate-900 border-slate-800 text-slate-400'
+                              ? 'bg-[var(--ok-soft)] border-[var(--brand)] text-[var(--brand-ink)]'
+                              : 'bg-[var(--surface)] border-[var(--line-soft)] text-[var(--muted)]'
                           }`}
                         >
                           <div className="flex items-center gap-2.5">
                             <div
                               className={`w-4 h-4 rounded flex items-center justify-center border ${
                                 topic.completed
-                                  ? 'bg-emerald-500 border-emerald-500 text-white'
-                                  : 'border-slate-600 bg-slate-800'
+                                  ? 'bg-[var(--brand-fill)] border-[var(--brand)] text-[var(--ink)]'
+                                  : 'border-[var(--line-2)] bg-[var(--surface-2)]'
                               }`}
                             >
                               {topic.completed && <CheckCircle2 className="w-3.5 h-3.5" />}
@@ -549,9 +592,9 @@ export const SyllabusTracker: React.FC = () => {
 
                           <span className="text-xs font-mono">
                             {topic.completed ? (
-                              <span className="text-emerald-400 font-bold">Done</span>
+                              <span className="text-[var(--brand-ink)] font-bold">Done</span>
                             ) : (
-                              <span className="text-amber-400">Pending</span>
+                              <span className="text-[var(--warn-ink)]">Pending</span>
                             )}
                           </span>
                         </div>
@@ -572,13 +615,13 @@ export const SyllabusTracker: React.FC = () => {
           {/* NH1: honest empty states — never a blank screen, never another user's chapters. */}
           {filteredChildChapters.length === 0 && (
             <div className="card-desk text-center">
-              <BookOpen className="w-6 h-6 text-slate-600 mx-auto mb-2" />
-              <p className="text-sm font-bold text-slate-300">
+              <BookOpen className="w-6 h-6 text-[var(--muted)] mx-auto mb-2" />
+              <p className="text-sm font-bold text-[var(--ink-2)]">
                 {roster.length === 0
                   ? 'No child linked yet'
                   : `No ${selectedSubject === 'All' ? '' : `${selectedSubject} `}chapters to show yet`}
               </p>
-              <p className="text-xs text-slate-500 mt-1">
+              <p className="text-xs text-[var(--muted)] mt-1">
                 {roster.length === 0
                   ? 'Link your child to start monitoring their syllabus progress.'
                   : `Once ${displayChildFirst} starts tracking on this device, their chapters will appear here.`}
@@ -830,26 +873,26 @@ export const SyllabusTracker: React.FC = () => {
       <div className="space-y-6 max-w-7xl mx-auto pb-12">
         {/* Teacher Banner */}
         <div className="page-head">
-          <div>
+        <div className="page-head-text">
             <div className="flex items-center gap-2">
               <span className="eyebrow">
-                <GraduationCap className="w-3 h-3 text-blue-400" />
+                <GraduationCap className="w-3 h-3 text-[var(--brand-ink)]" />
                 <span>Subject Faculty Syllabus Portal</span>
               </span>
-              <span className="text-xs text-blue-300 font-mono font-bold">
+              <span className="text-xs text-[var(--brand-ink)] font-mono font-bold">
                 {teacherSubject} Portal{currentUser.standardClass ? ` • ${currentUser.standardClass}` : ''}
               </span>
             </div>
             <h1 className="page-title">
               {teacherSubject} Curriculum, Chapter Studio &amp; Student Matrix
             </h1>
-            <p className="text-xs text-slate-300">
+            <p className="lede">
               Add or edit {teacherSubject} chapters and micro-topics, track enrolled students&apos; completion, and clear topic doubts.
             </p>
           </div>
 
           <div className="flex items-center gap-2 flex-wrap">
-            <label className="flex items-center gap-1.5 text-xs text-slate-300 mr-2">
+            <label className="flex items-center gap-1.5 text-xs text-[var(--ink-2)] mr-2">
               <span className="font-semibold">Subject:</span>
               <select
                 value={teacherSubject}
@@ -858,93 +901,93 @@ export const SyllabusTracker: React.FC = () => {
                   setTeacherSubjectPick(picked);
                   updateUserProfile({ department: picked });
                 }}
-                className="px-2.5 py-1.5 rounded-xl bg-slate-800 border border-slate-700 text-xs font-bold text-white focus:outline-none focus:border-blue-500"
+                className="px-2.5 py-1.5 rounded-xl bg-[var(--surface-2)] border border-[var(--line)] text-xs font-bold text-[var(--ink)] focus:outline-none focus:border-[var(--brand-fill)]"
               >
                 {(['Physics', 'Chemistry', 'Mathematics', 'Biology', 'Science'] as const).map((s) => (
                   <option key={s} value={s}>{s}</option>
                 ))}
               </select>
             </label>
-            <Button
+            <Btn
               variant="primary"
               onClick={openAddChapterModal}
               title="Add a new chapter to the curriculum"
-              className="px-3.5 py-2 flex items-center gap-1.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-xs rounded-xl shadow-md"
+              className="px-3.5 py-2 flex items-center gap-1.5 bg-gradient-to-r from-[var(--brand)] to-[var(--accent-fill)] hover:from-[var(--brand)] hover:to-[var(--accent)] text-[var(--ink)] font-bold text-xs rounded-xl shadow-md"
             >
               <Plus className="w-4 h-4" />
               <span>+ Add Chapter</span>
-            </Button>
-            <Button
+            </Btn>
+            <Btn
               variant="ghost"
               onClick={() => setCurrentView('teacher-doubts')}
               title="Open the teacher doubt-resolution queue"
               /* Visible label stays short; the full name is what a screen
                  reader announces and what voice control matches. */
               aria-label="Open Doubt Resolution Queue"
-              className="px-3.5 py-2 flex items-center gap-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs rounded-xl border border-slate-700"
+              className="px-3.5 py-2 flex items-center gap-1.5 bg-[var(--surface-2)] hover:bg-[var(--surface-3)] text-[var(--ink-2)] font-bold text-xs rounded-xl border border-[var(--line)]"
             >
-              <MessageSquare className="w-4 h-4 text-cyan-400" />
+              <MessageSquare className="w-4 h-4 text-[var(--brand-ink)]" />
               <span>Doubt Queue</span>
-            </Button>
+            </Btn>
           </div>
         </div>
 
         {/* Tab Switcher for Teacher */}
-        <div className="flex items-center gap-2 border-b border-slate-800 pb-2">
-          <Button
+        <div className="flex items-center gap-2 border-b border-[var(--line-soft)] pb-2">
+          <Btn
             variant="ghost"
             onClick={() => setTeacherTab('roster')}
             aria-pressed={teacherTab === 'roster'}
             className={`px-4 py-2 rounded-xl text-xs font-bold transition ${
               teacherTab === 'roster'
-                ? 'bg-blue-600 text-white shadow-md shadow-blue-500/20'
-                : 'bg-slate-900 text-slate-400 hover:text-slate-200 border border-slate-800'
+                ? 'bg-[var(--brand-fill)] text-[var(--ink)] shadow-md shadow-blue-500/20'
+                : 'bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--ink)] border border-[var(--line-soft)]'
             }`}
           >
             <Users className="w-3.5 h-3.5 mr-1.5 inline" />
             Enrolled Students Roster ({enrolledRecords.length})
-          </Button>
-          <Button
+          </Btn>
+          <Btn
             variant="ghost"
             onClick={() => setTeacherTab('curriculum')}
             aria-pressed={teacherTab === 'curriculum'}
             className={`px-4 py-2 rounded-xl text-xs font-bold transition ${
               teacherTab === 'curriculum'
-                ? 'bg-blue-600 text-white shadow-md shadow-blue-500/20'
-                : 'bg-slate-900 text-slate-400 hover:text-slate-200 border border-slate-800'
+                ? 'bg-[var(--brand-fill)] text-[var(--ink)] shadow-md shadow-blue-500/20'
+                : 'bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--ink)] border border-[var(--line-soft)]'
             }`}
           >
             <BookOpen className="w-3.5 h-3.5 mr-1.5 inline" />
             Manage {teacherSubject} Curriculum ({teacherChapters.length} Chapters)
-          </Button>
+          </Btn>
         </div>
 
         {/* Tab 1: Enrolled Students Roster */}
         {teacherTab === 'roster' && (
           <div className="space-y-4">
             {/* Enrolled Students Row */}
-            <div className="space-y-3 bg-slate-900/90 p-4 rounded-2xl border border-slate-800">
+            <div className="space-y-3 bg-[var(--surface)]/90 p-4 rounded-2xl border border-[var(--line-soft)]">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div className="flex items-center gap-2">
-                  <Users className="w-4 h-4 text-blue-400" />
-                  <h3 className="text-xs font-bold uppercase tracking-wider text-white">
+                  <Users className="w-4 h-4 text-[var(--brand-ink)]" />
+                  <h3 className="text-xs font-bold uppercase tracking-wider text-[var(--ink)]">
                     Enrolled Students in {teacherSubject} ({enrolledRecords.length})
                   </h3>
                 </div>
                 <div className="relative w-full sm:w-64">
-                  <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                  <Search className="w-3.5 h-3.5 text-[var(--muted)] absolute left-3 top-1/2 -translate-y-1/2" />
                   <input
                     type="text"
                     placeholder="Search enrolled student..."
                     value={teacherSearch}
                     onChange={(e) => setTeacherSearch(e.target.value)}
-                    className="w-full pl-8 pr-3 py-1.5 bg-slate-950 border border-slate-700 rounded-lg text-xs text-white"
+                    className="w-full pl-8 pr-3 py-1.5 bg-[var(--surface-2)] border border-[var(--line)] rounded-lg text-xs text-[var(--ink)]"
                   />
                 </div>
               </div>
 
               {enrolledRecords.length === 0 ? (
-                <p className="text-xs text-slate-400 pt-1">
+                <p className="text-xs text-[var(--muted)] pt-1">
                   No students in your batches yet. Records appear here once your institution enrolls students into your batches.
                 </p>
               ) : (
@@ -954,7 +997,7 @@ export const SyllabusTracker: React.FC = () => {
                     const stuProgress = stu.subjectProgress[teacherSubject]?.percentage || 0;
 
                     return (
-                      <Button
+                      <Btn
                         variant="ghost"
                         stateful
                         fullWidth
@@ -965,27 +1008,27 @@ export const SyllabusTracker: React.FC = () => {
                         onClick={() => setSelectedStudentForTeacher(stu.studentId)}
                         className={`p-3.5 rounded-xl border cursor-pointer transition flex items-center justify-between gap-3 ${
                           isSelected
-                            ? 'bg-blue-600/20 border-blue-500 shadow-md'
-                            : 'bg-slate-950/60 border-slate-800 hover:border-slate-700'
+                            ? 'bg-[var(--brand-soft)] border-[var(--brand-fill)] shadow-md'
+                            : 'bg-[var(--surface-2)]/60 border-[var(--line-soft)] hover:border-[var(--line)]'
                         }`}
                       >
                         <div className="flex items-center gap-3 min-w-0">
-                          <div className="w-9 h-9 rounded-lg bg-blue-600/30 border border-blue-500/40 flex items-center justify-center font-bold text-xs text-blue-300 shrink-0">
+                          <div className="w-9 h-9 rounded-lg bg-[var(--brand-soft)] border border-[var(--line)] flex items-center justify-center font-bold text-xs text-[var(--brand-ink)] shrink-0">
                             {stu.studentName.charAt(0)}
                           </div>
                           <div className="min-w-0">
-                            <h4 className="text-xs font-bold text-white truncate">{stu.studentName}</h4>
-                            <span className="text-xs text-slate-400 font-mono block">
+                            <h4 className="text-xs font-bold text-[var(--ink)] truncate">{stu.studentName}</h4>
+                            <span className="text-xs text-[var(--muted)] font-mono block">
                               {stu.studentId} • {stu.enrolledBatchName || stu.standardClass}
                             </span>
                           </div>
                         </div>
 
                         <div className="text-right shrink-0">
-                          <span className="text-xs font-bold font-mono text-blue-300">{stuProgress}%</span>
-                          <span className="text-xs text-slate-500 block">Syllabus</span>
+                          <span className="text-xs font-bold font-mono text-[var(--brand-ink)]">{stuProgress}%</span>
+                          <span className="text-xs text-[var(--muted)] block">Syllabus</span>
                         </div>
-                      </Button>
+                      </Btn>
                     );
                   })}
                 </div>
@@ -994,22 +1037,22 @@ export const SyllabusTracker: React.FC = () => {
 
             {/* Selected Student Chapter Breakdown */}
             {activeStudent && (
-              <div className="space-y-4 bg-slate-900/60 p-4 rounded-2xl border border-slate-800">
-                <div className="flex items-center justify-between border-b border-slate-800 pb-3">
+              <div className="space-y-4 bg-[var(--surface)]/60 p-4 rounded-2xl border border-[var(--line-soft)]">
+                <div className="flex items-center justify-between border-b border-[var(--line-soft)] pb-3">
                   <div>
-                    <h3 className="text-sm font-bold text-white flex items-center gap-2">
+                    <h3 className="text-sm font-bold text-[var(--ink)] flex items-center gap-2">
                       <span>{activeStudent.studentName}&apos;s {teacherSubject} Checklist</span>
-                      <span className="text-xs font-mono text-blue-400 bg-blue-500/10 px-2 py-0.5 rounded border border-blue-500/30">
+                      <span className="text-xs font-mono text-[var(--brand-ink)] bg-[var(--brand-soft)] px-2 py-0.5 rounded border border-[var(--brand-fill)]/30">
                         {subjectPercent}% Complete
                       </span>
                     </h3>
-                    <p className="text-xs text-slate-400">
+                    <p className="text-xs text-[var(--muted)]">
                       You can inspect or toggle topics completed in class sessions.
                     </p>
                   </div>
 
                   <div className="flex flex-col items-end gap-1">
-                    <Button variant="ghost"
+                    <Btn variant="ghost"
                       onClick={async () => {
                         setChatError(null);
                         if (!activeStudent) {
@@ -1023,12 +1066,12 @@ export const SyllabusTracker: React.FC = () => {
                         );
                         if (!res.ok) setChatError(res.message);
                       }}
-                      className="px-3 py-1.5 bg-blue-600 hover:bg-blue-500 text-white rounded-lg text-xs font-bold flex items-center gap-1.5 transition"
+                      className="px-3 py-1.5 bg-[var(--brand-fill)] hover:bg-[var(--brand-fill)] text-[var(--ink)] rounded-lg text-xs font-bold flex items-center gap-1.5 transition"
                     >
                       <MessageSquare className="w-3.5 h-3.5" />
                       <span>Message Student</span>
-                    </Button>
-                    {chatError && <span className="text-xs text-rose-300">{chatError}</span>}
+                    </Btn>
+                    {chatError && <span className="text-xs text-[var(--danger-ink)]">{chatError}</span>}
                   </div>
                 </div>
 
@@ -1044,7 +1087,7 @@ export const SyllabusTracker: React.FC = () => {
                         key={ch.id}
                         className="card-desk rounded-xl border overflow-hidden"
                       >
-                        <Button
+                        <Btn
                           variant="ghost"
                           stateful
                           fullWidth
@@ -1053,35 +1096,35 @@ export const SyllabusTracker: React.FC = () => {
                           aria-expanded={!!expandedChapters[ch.id]}
                           aria-label={`${expandedChapters[ch.id] ? 'Collapse' : 'Expand'} ${ch.name}`}
                           onClick={() => toggleChapterExpand(ch.id)}
-                          className="p-3.5 flex items-center justify-between cursor-pointer hover:bg-slate-900/50 transition"
+                          className="p-3.5 flex items-center justify-between cursor-pointer hover:bg-[var(--surface-2)] transition"
                         >
                           <div className="flex items-center gap-3">
-                            <div className="w-7 h-7 rounded-lg bg-blue-500/10 border border-blue-500/30 flex items-center justify-center text-blue-400 shrink-0">
+                            <div className="w-7 h-7 rounded-lg bg-[var(--brand-soft)] border border-[var(--brand-fill)]/30 flex items-center justify-center text-[var(--brand-ink)] shrink-0">
                               <BookOpen className="w-3.5 h-3.5" />
                             </div>
                             <div>
-                              <span className="text-xs font-bold text-white">{ch.name}</span>
-                              <span className="text-xs text-slate-400 ml-2 font-mono">
+                              <span className="text-xs font-bold text-[var(--ink)]">{ch.name}</span>
+                              <span className="text-xs text-[var(--muted)] ml-2 font-mono">
                                 ({completedCount}/{totalInChapter} completed)
                               </span>
                             </div>
                           </div>
 
                           <div className="flex items-center gap-3">
-                            <span className="text-xs font-bold font-mono text-blue-400">{pct}%</span>
+                            <span className="text-xs font-bold font-mono text-[var(--brand-ink)]">{pct}%</span>
                             {isExpanded ? (
-                              <ChevronUp className="w-4 h-4 text-slate-400" />
+                              <ChevronUp className="w-4 h-4 text-[var(--muted)]" />
                             ) : (
-                              <ChevronDown className="w-4 h-4 text-slate-400" />
+                              <ChevronDown className="w-4 h-4 text-[var(--muted)]" />
                             )}
                           </div>
-                        </Button>
+                        </Btn>
 
                         {isExpanded && (
-                          <div className="p-3.5 bg-slate-900/60 border-t border-slate-800 space-y-2">
+                          <div className="p-3.5 bg-[var(--surface)]/60 border-t border-[var(--line-soft)] space-y-2">
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
                               {ch.topics.map((topic) => (
-                                <Button
+                                <Btn
                                   variant="ghost"
                                   stateful
                                   fullWidth
@@ -1095,16 +1138,16 @@ export const SyllabusTracker: React.FC = () => {
                                   }
                                   className={`p-2.5 rounded-lg border flex items-center justify-between cursor-pointer transition ${
                                     topic.completed
-                                      ? 'bg-emerald-950/20 border-emerald-500/30 text-emerald-200'
-                                      : 'bg-slate-950 border-slate-800 text-slate-300 hover:border-slate-700'
+                                      ? 'bg-[var(--ok-soft)] border-[var(--brand)] text-[var(--brand-ink)]'
+                                      : 'bg-[var(--surface-2)] border-[var(--line-soft)] text-[var(--ink-2)] hover:border-[var(--line)]'
                                   }`}
                                 >
                                   <div className="flex items-center gap-2">
                                     <div
                                       className={`w-3.5 h-3.5 rounded flex items-center justify-center border ${
                                         topic.completed
-                                          ? 'bg-emerald-500 border-emerald-500 text-white'
-                                          : 'border-slate-600 bg-slate-800'
+                                          ? 'bg-[var(--brand-fill)] border-[var(--brand)] text-[var(--ink)]'
+                                          : 'border-[var(--line-2)] bg-[var(--surface-2)]'
                                       }`}
                                     >
                                       {topic.completed && <CheckCircle2 className="w-3 h-3" />}
@@ -1113,10 +1156,10 @@ export const SyllabusTracker: React.FC = () => {
                                       {topic.name}
                                     </span>
                                   </div>
-                                  <span className="text-xs text-slate-500">
+                                  <span className="text-xs text-[var(--muted)]">
                                     {topic.completed ? 'Mastered' : 'Pending'}
                                   </span>
-                                </Button>
+                                </Btn>
                               ))}
                             </div>
                           </div>
@@ -1135,40 +1178,40 @@ export const SyllabusTracker: React.FC = () => {
           <div className="space-y-4">
             <div className="card-desk p-4 rounded-2xl border flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
-                <h3 className="text-sm font-bold text-white flex items-center gap-2">
-                  <BookOpen className="w-4 h-4 text-blue-400" />
+                <h3 className="text-sm font-bold text-[var(--ink)] flex items-center gap-2">
+                  <BookOpen className="w-4 h-4 text-[var(--brand-ink)]" />
                   <span>{teacherSubject} Chapters &amp; Micro-Topics Catalog</span>
                 </h3>
-                <p className="text-xs text-slate-400 mt-0.5">
+                <p className="text-xs text-[var(--muted)] mt-0.5">
                   Manage the chapters and topics your enrolled students study. Publish karte hi chapter sabhi
                   students ke syllabus me chala jata hai.
                 </p>
               </div>
-              <Button
+              <Btn
                 variant="primary"
                 onClick={openAddChapterModal}
-                className="px-4 py-2 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-xs rounded-xl shadow-md flex items-center gap-1.5"
+                className="px-4 py-2 bg-gradient-to-r from-[var(--brand)] to-[var(--accent-fill)] hover:from-[var(--brand)] hover:to-[var(--accent)] text-[var(--ink)] font-bold text-xs rounded-xl shadow-md flex items-center gap-1.5"
               >
                 <Plus className="w-4 h-4" />
                 <span>+ Add New Chapter</span>
-              </Button>
+              </Btn>
             </div>
 
             {teacherChapters.length === 0 ? (
-              <div className="p-8 text-center bg-slate-900 rounded-2xl border border-slate-800 space-y-3">
-                <BookOpen className="w-8 h-8 text-slate-600 mx-auto" />
-                <p className="text-sm font-bold text-slate-300">No chapters found for {teacherSubject}.</p>
-                <p className="text-xs text-slate-500 max-w-sm mx-auto">
+              <div className="p-8 text-center bg-[var(--surface)] rounded-2xl border border-[var(--line-soft)] space-y-3">
+                <BookOpen className="w-8 h-8 text-[var(--muted)] mx-auto" />
+                <p className="text-sm font-bold text-[var(--ink-2)]">No chapters found for {teacherSubject}.</p>
+                <p className="text-xs text-[var(--muted)] max-w-sm mx-auto">
                   Click the &quot;+ Add New Chapter&quot; button above to create your first curriculum chapter with micro-topics.
                 </p>
                 {!isChapterModalOpen && (
-                  <Button
+                  <Btn
                     variant="primary"
                     onClick={openAddChapterModal}
-                    className="px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold rounded-lg"
+                    className="px-4 py-2 bg-[var(--brand-fill)] hover:bg-[var(--brand-fill)] text-[var(--ink)] text-xs font-bold rounded-lg"
                   >
                     Create Chapter Now
-                  </Button>
+                  </Btn>
                 )}
               </div>
             ) : (
@@ -1177,61 +1220,61 @@ export const SyllabusTracker: React.FC = () => {
                   <div key={ch.id} className="class-card space-y-3">
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                       <div className="flex items-center gap-2 flex-wrap">
-                        <span className="text-xs font-bold text-white">{ch.name}</span>
+                        <span className="text-xs font-bold text-[var(--ink)]">{ch.name}</span>
                         {ch.standardClass && (
-                          <span className="text-xs font-mono font-bold px-2 py-0.5 rounded bg-blue-500/10 text-blue-300 border border-blue-500/30">
+                          <span className="text-xs font-mono font-bold px-2 py-0.5 rounded bg-[var(--brand-soft)] text-[var(--brand-ink)] border border-[var(--brand-fill)]/30">
                             {ch.standardClass}
                           </span>
                         )}
                         {ch.targetExam && (
-                          <span className="text-xs font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">
+                          <span className="text-xs font-mono px-2 py-0.5 rounded bg-[var(--surface-2)] text-[var(--ink-2)] border border-[var(--line)]">
                             {ch.targetExam}
                           </span>
                         )}
                         {ch.isHighYield && (
-                          <span className="text-xs font-mono font-bold px-2 py-0.5 rounded bg-amber-500/10 text-amber-300 border border-amber-500/30 inline-flex items-center gap-1">
-                            <Flame className="w-3 h-3 text-amber-400 shrink-0" aria-hidden="true" /> High-Yield
+                          <span className="text-xs font-mono font-bold px-2 py-0.5 rounded bg-[var(--warn-soft)] text-[var(--warn-ink)] border border-[var(--warn-ink)] inline-flex items-center gap-1">
+                            <Flame className="w-3 h-3 text-[var(--warn-ink)] shrink-0" aria-hidden="true" /> High-Yield
                           </span>
                         )}
-                        <span className="text-xs font-mono text-amber-300 font-semibold">
+                        <span className="text-xs font-mono text-[var(--warn-ink)] font-semibold">
                           {ch.weightagePercent}% wt ({ch.expectedQuestions || 1} Qs)
                         </span>
                       </div>
 
                       <div className="flex items-center gap-2">
-                        <Button
+                        <Btn
                           variant="ghost"
                           onClick={() => openEditChapterModal(ch)}
-                          className="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold rounded-lg border border-slate-700 flex items-center gap-1.5"
+                          className="px-3 py-1.5 bg-[var(--surface-2)] hover:bg-[var(--surface-3)] text-[var(--ink-2)] text-xs font-bold rounded-lg border border-[var(--line)] flex items-center gap-1.5"
                         >
-                          <Edit2 className="w-3.5 h-3.5 text-blue-400" />
+                          <Edit2 className="w-3.5 h-3.5 text-[var(--brand-ink)]" />
                           <span>Edit</span>
-                        </Button>
-                        <Button
+                        </Btn>
+                        <Btn
                           variant="ghost"
                           onClick={() => {
                             if (window.confirm(`Delete "${ch.name}" from ${teacherSubject} curriculum?`)) {
                               deleteSyllabusChapter(ch.id);
                             }
                           }}
-                          className="px-3 py-1.5 bg-rose-950/40 hover:bg-rose-900/60 text-rose-300 text-xs font-bold rounded-lg border border-rose-800/50 flex items-center gap-1.5"
+                          className="px-3 py-1.5 bg-[var(--accent-soft)] hover:bg-[var(--accent)] text-[var(--danger-ink)] text-xs font-bold rounded-lg border border-[var(--danger)] flex items-center gap-1.5"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
                           <span>Delete</span>
-                        </Button>
+                        </Btn>
                       </div>
                     </div>
 
                     {/* Micro-Topics Preview */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2 pt-1 border-t border-slate-800/60">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2 pt-1 border-t border-[var(--line-soft)]">
                       {ch.topics.map((tp) => (
                         <div
                           key={tp.id}
                           className="inset-panel p-2 rounded-lg border text-xs flex items-center justify-between gap-2"
                         >
-                          <span className="truncate text-slate-300">{tp.name}</span>
+                          <span className="truncate text-[var(--ink-2)]">{tp.name}</span>
                           <div className="flex items-center gap-1 shrink-0">
-                            <Button
+                            <Btn
                               variant="ghost"
                               size="sm"
                               type="button"
@@ -1240,44 +1283,44 @@ export const SyllabusTracker: React.FC = () => {
                               title="Click to toggle status"
                               className={`text-xs font-mono px-1 py-0.5 rounded border min-h-0 h-auto ${
                                 tp.syllabusStatus === 'reduced'
-                                  ? 'bg-amber-500/20 text-amber-300 border-amber-500/40'
+                                  ? 'bg-[var(--warn-soft)] text-[var(--warn-ink)] border-[var(--warn-ink)]'
                                   : tp.syllabusStatus === 'out'
-                                  ? 'bg-rose-500/20 text-rose-300 border-rose-500/40'
-                                  : 'bg-emerald-950/60 text-emerald-300 border-emerald-800'
+                                  ? 'bg-[var(--accent-fill)]/20 text-[var(--danger-ink)] border-[var(--danger)]'
+                                  : 'bg-[var(--ok-soft)] text-[var(--brand-ink)] border-[var(--brand)]'
                               }`}
                             >
                               {tp.syllabusStatus === 'reduced' ? '⚠️ Red' : tp.syllabusStatus === 'out' ? '🚫 Out' : '✓ In'}
-                            </Button>
+                            </Btn>
                             {tp.difficulty && (
                               <span
                                 className={`text-xs font-mono px-1.5 py-0.5 rounded border ${
                                   tp.difficulty === 'Hard'
-                                    ? 'bg-rose-950/60 text-rose-300 border-rose-800'
+                                    ? 'bg-[var(--accent-soft)] text-[var(--danger-ink)] border-[var(--danger)]'
                                     : tp.difficulty === 'Easy'
-                                    ? 'bg-emerald-950/60 text-emerald-300 border-emerald-800'
-                                    : 'bg-amber-950/60 text-amber-300 border-amber-800'
+                                    ? 'bg-[var(--ok-soft)] text-[var(--brand-ink)] border-[var(--brand)]'
+                                    : 'bg-[var(--warn-soft)] text-[var(--warn-ink)] border-[var(--warn-ink)]'
                                 }`}
                               >
                                 {tp.difficulty}
                               </span>
                             )}
-                            <Button
+                            <Btn
                               variant="ghost"
                               size="sm"
                               type="button"
                               onClick={() => handleTeacherInlineDeleteTopic(ch, tp.id)}
                               aria-label={`Remove topic ${tp.name}`}
-                              className="p-0.5 text-slate-500 hover:text-rose-400 min-h-0 h-auto"
+                              className="p-0.5 text-[var(--muted)] hover:text-[var(--danger-ink)] min-h-0 h-auto"
                             >
                               <Trash2 className="w-3 h-3" />
-                            </Button>
+                            </Btn>
                           </div>
                         </div>
                       ))}
                     </div>
 
                     {/* Inline Quick-Add Topic for Teachers */}
-                    <div className="pt-2 border-t border-slate-800/40 flex items-center gap-1.5 flex-wrap sm:flex-nowrap">
+                    <div className="pt-2 border-t border-[var(--line-soft)] flex items-center gap-1.5 flex-wrap sm:flex-nowrap">
                       <input
                         type="text"
                         placeholder="Quick add topic (e.g. Lenz's Law)..."
@@ -1298,7 +1341,7 @@ export const SyllabusTracker: React.FC = () => {
                             handleTeacherInlineQuickAddTopic(ch);
                           }
                         }}
-                        className="flex-1 min-w-[160px] py-1 px-2.5 bg-slate-950 border border-slate-700 rounded-lg text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-blue-500"
+                        className="flex-1 min-w-[160px] py-1 px-2.5 bg-[var(--surface-2)] border border-[var(--line)] rounded-lg text-xs text-[var(--ink)] placeholder:text-[var(--muted)] focus:outline-none focus:border-[var(--brand-fill)]"
                       />
                       <select
                         value={teacherQuickTopics[ch.id]?.difficulty || 'Medium'}
@@ -1312,13 +1355,13 @@ export const SyllabusTracker: React.FC = () => {
                             },
                           }))
                         }
-                        className="py-1 px-2 bg-slate-950 border border-slate-700 rounded-lg text-xs text-white shrink-0"
+                        className="py-1 px-2 bg-[var(--surface-2)] border border-[var(--line)] rounded-lg text-xs text-[var(--ink)] shrink-0"
                       >
                         <option value="Easy">Easy</option>
                         <option value="Medium">Medium</option>
                         <option value="Hard">Hard</option>
                       </select>
-                      <Button
+                      <Btn
                         variant="primary"
                         size="sm"
                         type="button"
@@ -1328,7 +1371,7 @@ export const SyllabusTracker: React.FC = () => {
                       >
                         <Plus className="w-3.5 h-3.5" />
                         <span>Add</span>
-                      </Button>
+                      </Btn>
                     </div>
                   </div>
                 ))}
@@ -1339,19 +1382,19 @@ export const SyllabusTracker: React.FC = () => {
 
         {/* Add / Edit Chapter Modal */}
         {isChapterModalOpen && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm overflow-y-auto">
-            <div className="w-full max-w-2xl bg-slate-900 border border-slate-700 rounded-2xl p-6 space-y-4 shadow-2xl my-8">
-              <div className="flex items-center justify-between border-b border-slate-800 pb-3">
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[rgba(20,30,26,0.55)] backdrop-blur-sm overflow-y-auto">
+            <div className="w-full max-w-2xl bg-[var(--surface)] border border-[var(--line)] rounded-2xl p-6 space-y-4 shadow-2xl my-8">
+              <div className="flex items-center justify-between border-b border-[var(--line-soft)] pb-3">
                 <div className="flex items-center gap-2">
-                  <BookOpen className="w-5 h-5 text-blue-400" />
-                  <h3 className="text-base font-bold text-white">
+                  <BookOpen className="w-5 h-5 text-[var(--brand-ink)]" />
+                  <h3 className="text-base font-bold text-[var(--ink)]">
                     {editingChapterId ? `Edit ${teacherSubject} Chapter` : `Add New ${teacherSubject} Chapter`}
                   </h3>
                 </div>
                 {/* A raw button element here failed the zero-budget button
                     ratchet and had no accessible name; the shared Button fixes
                     both. */}
-                <Button
+                <Btn
                   variant="ghost"
                   size="sm"
                   type="button"
@@ -1359,31 +1402,31 @@ export const SyllabusTracker: React.FC = () => {
                   aria-label="Close chapter dialog"
                 >
                   <X className="w-5 h-5" />
-                </Button>
+                </Btn>
               </div>
 
               <div className="space-y-4">
                 <div>
-                  <label className="text-xs font-semibold text-slate-300 block mb-1">Chapter Name *</label>
+                  <label className="text-xs font-semibold text-[var(--ink-2)] block mb-1">Chapter Name *</label>
                   <input
                     type="text"
                     value={chapterForm.name}
                     onChange={(e) => setChapterForm({ ...chapterForm, name: e.target.value })}
                     placeholder="e.g. Electromagnetic Induction & Alternating Current"
-                    className="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-700 rounded-xl text-sm text-white focus:outline-none focus:border-blue-500"
+                    className="w-full px-3.5 py-2.5 bg-[var(--surface-2)] border border-[var(--line)] rounded-xl text-sm text-[var(--ink)] focus:outline-none focus:border-[var(--brand-fill)]"
                   />
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="text-xs font-semibold text-slate-300 block mb-1">Standard Class</label>
+                    <label className="text-xs font-semibold text-[var(--ink-2)] block mb-1">Standard Class</label>
                     {/* Class list comes from the LIVE catalog (admin-managed +
                         Class 1…12 defaults) instead of a hardcoded five, and
                         never loses a value a chapter was authored with. */}
                     <select
                       value={chapterForm.standardClass}
                       onChange={(e) => setChapterForm({ ...chapterForm, standardClass: e.target.value })}
-                      className="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-700 rounded-xl text-sm text-white focus:outline-none focus:border-blue-500"
+                      className="w-full px-3.5 py-2.5 bg-[var(--surface-2)] border border-[var(--line)] rounded-xl text-sm text-[var(--ink)] focus:outline-none focus:border-[var(--brand-fill)]"
                     >
                       {(
                         chapterForm.standardClass && !classes.includes(chapterForm.standardClass)
@@ -1396,11 +1439,11 @@ export const SyllabusTracker: React.FC = () => {
                   </div>
 
                   <div>
-                    <label className="text-xs font-semibold text-slate-300 block mb-1">Target Exam</label>
+                    <label className="text-xs font-semibold text-[var(--ink-2)] block mb-1">Target Exam</label>
                     <select
                       value={chapterForm.targetExam}
                       onChange={(e) => setChapterForm({ ...chapterForm, targetExam: e.target.value })}
-                      className="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-700 rounded-xl text-sm text-white focus:outline-none focus:border-blue-500"
+                      className="w-full px-3.5 py-2.5 bg-[var(--surface-2)] border border-[var(--line)] rounded-xl text-sm text-[var(--ink)] focus:outline-none focus:border-[var(--brand-fill)]"
                     >
                       {(
                         chapterForm.targetExam && !availableExams.includes(chapterForm.targetExam as ExamType)
@@ -1415,26 +1458,26 @@ export const SyllabusTracker: React.FC = () => {
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   <div>
-                    <label className="text-xs font-semibold text-slate-300 block mb-1">Weightage (%)</label>
+                    <label className="text-xs font-semibold text-[var(--ink-2)] block mb-1">Weightage (%)</label>
                     <input
                       type="number"
                       min="1"
                       max="100"
                       value={chapterForm.weightagePercent}
                       onChange={(e) => setChapterForm({ ...chapterForm, weightagePercent: Number(e.target.value) || 0 })}
-                      className="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-700 rounded-xl text-sm text-white focus:outline-none focus:border-blue-500"
+                      className="w-full px-3.5 py-2.5 bg-[var(--surface-2)] border border-[var(--line)] rounded-xl text-sm text-[var(--ink)] focus:outline-none focus:border-[var(--brand-fill)]"
                     />
                   </div>
 
                   <div>
-                    <label className="text-xs font-semibold text-slate-300 block mb-1">Expected Questions</label>
+                    <label className="text-xs font-semibold text-[var(--ink-2)] block mb-1">Expected Questions</label>
                     <input
                       type="number"
                       min="1"
                       max="20"
                       value={chapterForm.expectedQuestions}
                       onChange={(e) => setChapterForm({ ...chapterForm, expectedQuestions: Number(e.target.value) || 1 })}
-                      className="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-700 rounded-xl text-sm text-white focus:outline-none focus:border-blue-500"
+                      className="w-full px-3.5 py-2.5 bg-[var(--surface-2)] border border-[var(--line)] rounded-xl text-sm text-[var(--ink)] focus:outline-none focus:border-[var(--brand-fill)]"
                     />
                   </div>
 
@@ -1444,32 +1487,32 @@ export const SyllabusTracker: React.FC = () => {
                         type="checkbox"
                         checked={chapterForm.isHighYield}
                         onChange={(e) => setChapterForm({ ...chapterForm, isHighYield: e.target.checked })}
-                        className="w-4 h-4 rounded text-blue-600 focus:ring-blue-500"
+                        className="w-4 h-4 rounded text-[var(--brand-ink)] focus:ring-[var(--focus)]"
                       />
-                      <span className="text-xs font-bold text-amber-300 inline-flex items-center gap-1">
-                        <Flame className="w-3.5 h-3.5 text-amber-400 shrink-0" aria-hidden="true" /> Mark as High-Yield
+                      <span className="text-xs font-bold text-[var(--warn-ink)] inline-flex items-center gap-1">
+                        <Flame className="w-3.5 h-3.5 text-[var(--warn-ink)] shrink-0" aria-hidden="true" /> Mark as High-Yield
                       </span>
                     </label>
                   </div>
                 </div>
 
                 {/* Micro-topics checklist builder */}
-                <div className="space-y-2 pt-2 border-t border-slate-800">
+                <div className="space-y-2 pt-2 border-t border-[var(--line-soft)]">
                   <div className="flex items-center justify-between flex-wrap gap-2">
-                    <label className="text-xs font-bold text-slate-200 uppercase tracking-wide">
+                    <label className="text-xs font-bold text-[var(--ink-2)] uppercase tracking-wide">
                       Micro-Topics Checklist ({chapterForm.topics.length})
                     </label>
                     <div className="flex items-center gap-2">
-                      <Button
+                      <Btn
                         variant="ghost"
                         type="button"
                         onClick={() => setTeacherShowBulkPaste(!teacherShowBulkPaste)}
-                        className="px-2.5 py-1 text-xs text-indigo-300 hover:text-indigo-200 border border-indigo-500/30 rounded-lg"
+                        className="px-2.5 py-1 text-xs text-[var(--brand-ink)] hover:text-[var(--ink)] border border-[var(--brand-fill)]/30 rounded-lg"
                       >
                         <FileText className="w-3.5 h-3.5 inline mr-1" />
                         <span>{teacherShowBulkPaste ? 'Hide Bulk Paste' : '📋 Bulk Paste'}</span>
-                      </Button>
-                      <Button
+                      </Btn>
+                      <Btn
                         variant="ghost"
                         type="button"
                         onClick={() =>
@@ -1481,17 +1524,17 @@ export const SyllabusTracker: React.FC = () => {
                             ],
                           })
                         }
-                        className="px-2.5 py-1 bg-slate-800 hover:bg-slate-700 text-blue-300 text-xs font-bold rounded-lg border border-slate-700 flex items-center gap-1"
+                        className="px-2.5 py-1 bg-[var(--surface-2)] hover:bg-[var(--surface-3)] text-[var(--brand-ink)] text-xs font-bold rounded-lg border border-[var(--line)] flex items-center gap-1"
                       >
                         <Plus className="w-3 h-3" />
                         <span>Add Topic</span>
-                      </Button>
+                      </Btn>
                     </div>
                   </div>
 
                   {teacherShowBulkPaste && (
                     <div className="inset-panel p-3 space-y-2">
-                      <p className="text-xs text-slate-400">
+                      <p className="text-xs text-[var(--muted)]">
                         Book ya notes se topics copy karke yahan paste karein (har line me ek topic):
                       </p>
                       <textarea
@@ -1499,23 +1542,23 @@ export const SyllabusTracker: React.FC = () => {
                         onChange={(e) => setTeacherBulkPasteText(e.target.value)}
                         rows={3}
                         placeholder={`1. Magnetic Flux and Faraday's Law\n2. Lenz's Law and Energy Conservation\n3. Eddy Currents (Reduced)`}
-                        className="card-desk w-full p-2 rounded-lg border text-xs text-slate-200 font-mono"
+                        className="card-desk w-full p-2 rounded-lg border text-xs text-[var(--ink-2)] font-mono"
                       />
                       <div className="flex justify-end gap-2">
-                        <Button variant="secondary" size="sm" type="button" onClick={() => setTeacherShowBulkPaste(false)}>
+                        <Btn variant="secondary" size="sm" type="button" onClick={() => setTeacherShowBulkPaste(false)}>
                           Cancel
-                        </Button>
-                        <Button variant="primary" size="sm" type="button" onClick={handleTeacherBulkPaste}>
+                        </Btn>
+                        <Btn variant="primary" size="sm" type="button" onClick={handleTeacherBulkPaste}>
                           <Check className="w-3.5 h-3.5" /> Convert to Topics
-                        </Button>
+                        </Btn>
                       </div>
                     </div>
                   )}
 
                   <div className="space-y-2 max-h-56 overflow-y-auto pr-1">
                     {chapterForm.topics.map((tp, idx) => (
-                      <div key={tp.id} className="flex items-center gap-2 p-2 bg-slate-950 rounded-xl border border-slate-800">
-                        <span className="text-xs font-mono text-slate-500 w-5">{idx + 1}.</span>
+                      <div key={tp.id} className="flex items-center gap-2 p-2 bg-[var(--surface-2)] rounded-xl border border-[var(--line-soft)]">
+                        <span className="text-xs font-mono text-[var(--muted)] w-5">{idx + 1}.</span>
                         <input
                           type="text"
                           placeholder="Topic name (e.g. Faraday Law & Induced EMF)"
@@ -1525,7 +1568,7 @@ export const SyllabusTracker: React.FC = () => {
                             updated[idx].name = e.target.value;
                             setChapterForm({ ...chapterForm, topics: updated });
                           }}
-                          className="flex-1 px-2.5 py-1.5 bg-slate-900 border border-slate-700 rounded-lg text-xs text-white focus:outline-none focus:border-blue-500"
+                          className="flex-1 px-2.5 py-1.5 bg-[var(--surface)] border border-[var(--line)] rounded-lg text-xs text-[var(--ink)] focus:outline-none focus:border-[var(--brand-fill)]"
                         />
                         <select
                           value={tp.difficulty}
@@ -1534,7 +1577,7 @@ export const SyllabusTracker: React.FC = () => {
                             updated[idx].difficulty = e.target.value as 'Easy' | 'Medium' | 'Hard';
                             setChapterForm({ ...chapterForm, topics: updated });
                           }}
-                          className="px-2 py-1.5 bg-slate-900 border border-slate-700 rounded-lg text-xs font-mono text-slate-300"
+                          className="px-2 py-1.5 bg-[var(--surface)] border border-[var(--line)] rounded-lg text-xs font-mono text-[var(--ink-2)]"
                         >
                           <option value="Easy">Easy</option>
                           <option value="Medium">Medium</option>
@@ -1547,14 +1590,14 @@ export const SyllabusTracker: React.FC = () => {
                             updated[idx].syllabusStatus = e.target.value as 'in' | 'reduced' | 'out';
                             setChapterForm({ ...chapterForm, topics: updated });
                           }}
-                          className="px-2 py-1.5 bg-slate-900 border border-slate-700 rounded-lg text-xs font-mono text-slate-300"
+                          className="px-2 py-1.5 bg-[var(--surface)] border border-[var(--line)] rounded-lg text-xs font-mono text-[var(--ink-2)]"
                         >
                           <option value="in">Included</option>
                           <option value="reduced">Reduced</option>
                           <option value="out">Out of Syllabus</option>
                         </select>
                         {chapterForm.topics.length > 1 && (
-                          <Button
+                          <Btn
                             variant="ghost"
                             size="sm"
                             type="button"
@@ -1565,7 +1608,7 @@ export const SyllabusTracker: React.FC = () => {
                             aria-label={`Remove topic ${idx + 1}`}
                           >
                             <Trash2 className="w-3.5 h-3.5" />
-                          </Button>
+                          </Btn>
                         )}
                       </div>
                     ))}
@@ -1578,31 +1621,31 @@ export const SyllabusTracker: React.FC = () => {
                   role="status"
                   className={`text-xs rounded-lg px-3 py-2 border ${
                     chapterMsg.ok
-                      ? 'bg-emerald-500/10 border-emerald-500/40 text-emerald-300'
-                      : 'bg-amber-500/10 border-amber-500/40 text-amber-200'
+                      ? 'bg-[var(--ok-soft)] border-[var(--brand)] text-[var(--brand-ink)]'
+                      : 'bg-[var(--warn-soft)] border-[var(--warn-ink)] text-[var(--warn-ink)]'
                   }`}
                 >
                   {chapterMsg.text}
                 </p>
               )}
-              <div className="flex justify-end gap-2 pt-3 border-t border-slate-800">
-                <Button
+              <div className="flex justify-end gap-2 pt-3 border-t border-[var(--line-soft)]">
+                <Btn
                   variant="ghost"
                   type="button"
                   onClick={() => setIsChapterModalOpen(false)}
-                  className="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold rounded-xl"
+                  className="px-4 py-2 bg-[var(--surface-2)] hover:bg-[var(--surface-3)] text-[var(--ink-2)] text-xs font-bold rounded-xl"
                 >
                   Cancel
-                </Button>
-                <Button
+                </Btn>
+                <Btn
                   variant="primary"
                   type="button"
                   disabled={chapterBusy}
                   onClick={handleSaveChapter}
-                  className="px-5 py-2 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white text-xs font-bold rounded-xl shadow-md"
+                  className="px-5 py-2 bg-gradient-to-r from-[var(--brand-fill)] to-[var(--accent-fill)] hover:from-[var(--brand)] hover:to-[var(--accent)] text-[var(--ink)] text-xs font-bold rounded-xl shadow-md"
                 >
                   {chapterBusy ? 'Publishing…' : editingChapterId ? 'Save Changes' : 'Publish Chapter'}
-                </Button>
+                </Btn>
               </div>
             </div>
           </div>
@@ -1619,7 +1662,7 @@ export const SyllabusTracker: React.FC = () => {
     return (
       <div className="space-y-6 max-w-7xl mx-auto pb-12">
         <div className="page-head">
-          <div>
+        <div className="page-head-text">
             <span className="eyebrow">Syllabus Tracker</span>
             <h1 className="page-title">Your syllabus, chapter by chapter</h1>
             <p className="lede">
@@ -1629,9 +1672,9 @@ export const SyllabusTracker: React.FC = () => {
           </div>
         </div>
         <div className="card-desk text-center">
-          <BookOpen className="w-10 h-10 text-muted mx-auto mb-3" />
-          <h2 className="text-lg font-bold text-slate-200">Syllabus Tracker khali hai</h2>
-          <p className="text-xs text-slate-500 mt-1 max-w-md mx-auto">
+          <BookOpen className="mx-auto mb-3 h-10 w-10 text-[var(--muted)]" aria-hidden="true" />
+          <h2 className="card-title">Syllabus Tracker khali hai</h2>
+          <p className="text-xs text-[var(--muted)] mt-1 max-w-md mx-auto">
             Aapne abhi koi syllabus upload nahi kiya aur platform pe bhi koi official syllabus publish nahi hua hai.
             Ye sahi hai — yahan koi fake ya nakli data nahi dikhega. Admin console se syllabus publish hote hi yahan dikhega.
           </p>
@@ -1678,13 +1721,13 @@ export const SyllabusTracker: React.FC = () => {
     <div className="space-y-6 max-w-7xl mx-auto pb-12">
       {/* Banner */}
       <div className="page-head">
-        <div>
+        <div className="page-head-text">
           <div className="flex items-center gap-2 flex-wrap">
             <span className="eyebrow">
               Personal Syllabus Tracker
             </span>
-            <div className="flex items-center gap-1.5 bg-slate-800 px-2 py-0.5 rounded border border-slate-700">
-              <span className="text-xs text-slate-400 font-mono">Exam:</span>
+            <div className="flex items-center gap-1.5 bg-[var(--surface-2)] px-2 py-0.5 rounded border border-[var(--line)]">
+              <span className="text-xs text-[var(--muted)] font-mono">Exam:</span>
               <select
                 aria-label="Target Exam"
                 value={currentExam}
@@ -1692,18 +1735,18 @@ export const SyllabusTracker: React.FC = () => {
                   setCurrentExam(e.target.value as any);
                   setSelectedSubject('All');
                 }}
-                className="text-xs bg-transparent text-indigo-300 font-mono font-bold cursor-pointer focus:outline-none"
+                className="text-xs bg-transparent text-[var(--brand-ink)] font-mono font-bold cursor-pointer focus:outline-none"
               >
                 {/* Same catalogue as the navbar/profile — a hardcoded legacy list
                     showed "JEE Main" for a Boards student and wrote CBSE-era
                     labels back into the profile. */}
                 {(availableExams.includes(currentExam) ? availableExams : [currentExam, ...availableExams]).map((ex) => (
-                  <option key={ex} value={ex} className="bg-slate-900 text-slate-200">{ex}</option>
+                  <option key={ex} value={ex} className="bg-[var(--surface)] text-[var(--ink-2)]">{ex}</option>
                 ))}
               </select>
             </div>
             {currentUser.standardClass && (
-              <span className="text-xs text-indigo-300 font-mono font-bold bg-slate-800 px-2 py-0.5 rounded border border-slate-700">
+              <span className="text-xs text-[var(--brand-ink)] font-mono font-bold bg-[var(--surface-2)] px-2 py-0.5 rounded border border-[var(--line)]">
                 {currentUser.standardClass}
               </span>
             )}
@@ -1711,86 +1754,86 @@ export const SyllabusTracker: React.FC = () => {
           <h1 className="page-title">
             Complete Syllabus & Topic Completion Tracker
           </h1>
-          <p className="text-xs text-slate-300">
+          <p className="lede">
             Track micro-topic coverage, high-yield exam weightage, and spaced revision statuses customized to your class & exam.
           </p>
         </div>
 
         {/* Big Percentage Widget */}
-        <div className="flex items-center gap-4 bg-slate-800/80 p-3.5 rounded-xl border border-slate-700">
+        <div className="flex items-center gap-4 bg-[var(--surface-2)]/80 p-3.5 rounded-xl border border-[var(--line)]">
           <div className="text-right">
-            <span className="text-xs text-slate-400 block">
+            <span className="text-xs text-[var(--muted)] block">
               {selectedClass !== 'All' || selectedSubject !== 'All' ? 'Filtered Preparedness' : 'Overall Preparedness'}
             </span>
-            <span className="text-2xl font-black text-indigo-300">{syllabusPercent}%</span>
+            <span className="text-2xl font-black text-[var(--brand-ink)]">{syllabusPercent}%</span>
           </div>
-          <div className="w-12 h-12 rounded-full border-4 border-indigo-500 flex items-center justify-center font-bold text-xs text-white">
+          <div className="w-12 h-12 rounded-full border-4 border-[var(--brand-fill)] flex items-center justify-center font-bold text-xs text-[var(--ink)]">
             {completedTopics}/{totalTopics}
           </div>
         </div>
       </div>
 
       {/* Class & Level Selector Filter Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 bg-slate-900/80 p-3.5 rounded-xl border border-slate-800">
+      <div className="flex flex-wrap items-center justify-between gap-3 bg-[var(--surface)]/80 p-3.5 rounded-xl border border-[var(--line-soft)]">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="text-xs font-bold text-slate-400">Class Scope:</span>
+          <span className="text-xs font-bold text-[var(--muted)]">Class Scope:</span>
           <div className="flex flex-wrap items-center gap-1.5">
             {availableClasses.map((cls) => (
-              <Button
+              <Btn
                 variant="ghost"
                 key={cls}
                 onClick={() => setSelectedClass(cls)}
                 className={`px-3 py-1.5 rounded-lg text-xs font-bold transition ${
                   selectedClass === cls
-                    ? 'bg-blue-600 text-white shadow-sm'
-                    : 'bg-slate-800 text-slate-400 hover:text-slate-200'
+                    ? 'bg-[var(--brand-fill)] text-[var(--ink)] shadow-sm'
+                    : 'bg-[var(--surface-2)] text-[var(--muted)] hover:text-[var(--ink)]'
                 }`}
                 stateful
               >
                 {cls === 'All' ? 'All Classes' : cls}
-              </Button>
+              </Btn>
             ))}
           </div>
         </div>
-        <div className="text-xs text-slate-500">
+        <div className="text-xs text-[var(--muted)]">
           Showing {filteredChapters.length} chapters
         </div>
       </div>
 
       {/* Subject filters dynamically scoped to active exam */}
-      <div className="flex flex-wrap items-center gap-2 pb-2 pt-1 border-b border-slate-800 text-xs font-semibold">
+      <div className="flex flex-wrap items-center gap-2 pb-2 pt-1 border-b border-[var(--line-soft)] text-xs font-semibold">
         {(['All', ...examSubjects] as const).map((sub) => (
-          <Button variant="ghost"
+          <Btn variant="ghost"
             key={sub}
             wrap
             onClick={() => setSelectedSubject(sub as SubjectName | 'All')}
             className={`max-w-full px-4 py-2 rounded-xl transition-all active:scale-95 min-h-[38px] ${
               selectedSubject === sub
-                ? 'bg-blue-600 text-white font-bold shadow-sm'
-                : 'bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-slate-200 border border-slate-800'
+                ? 'bg-[var(--brand-fill)] text-[var(--ink)] font-bold shadow-sm'
+                : 'bg-[var(--surface)] hover:bg-[var(--surface-2)] text-[var(--muted)] hover:text-[var(--ink)] border border-[var(--line-soft)]'
             }`} stateful>
             {sub === 'All' ? 'All Subjects' : sub}
-          </Button>
+          </Btn>
         ))}
       </div>
 
       {/* Empty State when no chapters match filter */}
       {filteredChapters.length === 0 && (
         <div className="card-desk p-8 rounded-2xl border text-center space-y-3">
-          <BookOpen className="w-8 h-8 text-slate-600 mx-auto" />
-          <h3 className="text-sm font-bold text-slate-200">
+          <BookOpen className="w-8 h-8 text-[var(--muted)] mx-auto" />
+          <h3 className="text-sm font-bold text-[var(--ink-2)]">
             No chapters match {selectedSubject !== 'All' ? selectedSubject : ''} {selectedClass !== 'All' ? `(${selectedClass})` : ''}
           </h3>
-          <p className="text-xs text-slate-400 max-w-md mx-auto">
+          <p className="text-xs text-[var(--muted)] max-w-md mx-auto">
             Try switching class or subject filters to view other available curriculum chapters.
           </p>
-          <Button
+          <Btn
             variant="ghost"
             onClick={() => { setSelectedSubject('All'); setSelectedClass('All'); }}
-            className="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold rounded-lg"
+            className="px-4 py-2 bg-[var(--accent-fill)] hover:bg-[var(--brand-fill)] text-[var(--ink)] text-xs font-bold rounded-lg"
           >
             Reset Filters
-          </Button>
+          </Btn>
         </div>
       )}
 
@@ -1807,11 +1850,11 @@ export const SyllabusTracker: React.FC = () => {
             <div
               key={ch.id}
               className={`rounded-2xl border transition-all duration-200 shadow-sm ${
-                isExpanded ? 'bg-slate-900 border-indigo-500/50 ring-1 ring-indigo-500/20' : 'bg-slate-900/90 border-slate-800 hover:border-slate-700'
+                isExpanded ? 'bg-[var(--surface)] border-[var(--line-2)] ring-1 ring-[var(--brand-soft)]' : 'bg-[var(--surface)]/90 border-[var(--line-soft)] hover:border-[var(--line)]'
               }`}
             >
               {/* Header */}
-              <Button
+              <Btn
                 variant="ghost"
                 stateful
                 fullWidth
@@ -1823,28 +1866,28 @@ export const SyllabusTracker: React.FC = () => {
                 className="p-3.5 sm:p-4 flex items-center justify-between gap-3 cursor-pointer active:scale-[0.99] transition"
               >
                 <div className="flex items-center gap-3 min-w-0">
-                  <div className="w-9 h-9 rounded-xl bg-indigo-500/10 border border-indigo-500/30 flex items-center justify-center text-indigo-400 shrink-0">
+                  <div className="w-9 h-9 rounded-xl bg-[var(--brand-fill)]/10 border border-[var(--brand-fill)]/30 flex items-center justify-center text-[var(--brand-ink)] shrink-0">
                     <BookOpen className="w-4 h-4" />
                   </div>
                   <div className="min-w-0">
                     <div className="flex items-center gap-2 flex-wrap">
-                      <span className="text-xs font-bold px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono">
+                      <span className="text-xs font-bold px-2 py-0.5 rounded bg-[var(--surface-2)] text-[var(--ink-2)] font-mono">
                         {ch.subject}
                       </span>
                       {ch.standardClass && (
-                        <span className="text-xs font-bold px-2 py-0.5 rounded bg-indigo-500/10 text-indigo-300 border border-indigo-500/30 font-mono">
+                        <span className="text-xs font-bold px-2 py-0.5 rounded bg-[var(--brand-fill)]/10 text-[var(--brand-ink)] border border-[var(--brand-fill)]/30 font-mono">
                           {ch.standardClass}
                         </span>
                       )}
                       {ch.isHighYield && (
-                        <span className="text-xs font-bold px-2 py-0.5 rounded bg-amber-500/10 text-amber-300 border border-amber-500/30 font-mono inline-flex items-center gap-1">
-                          <Flame className="w-3 h-3 text-amber-400 shrink-0" aria-hidden="true" /> High-Yield
+                        <span className="text-xs font-bold px-2 py-0.5 rounded bg-[var(--warn-soft)] text-[var(--warn-ink)] border border-[var(--warn-ink)] font-mono inline-flex items-center gap-1">
+                          <Flame className="w-3 h-3 text-[var(--warn-ink)] shrink-0" aria-hidden="true" /> High-Yield
                         </span>
                       )}
-                      <span className="text-xs sm:text-sm font-bold text-white truncate">{ch.name}</span>
+                      <span className="text-xs sm:text-sm font-bold text-[var(--ink)] truncate">{ch.name}</span>
                     </div>
-                    <div className="flex items-center gap-2 text-xs text-slate-400 mt-1">
-                      <span className="text-amber-300 font-semibold">{ch.weightagePercent ?? '—'}% wt{ch.expectedQuestions != null ? ` (${ch.expectedQuestions} Qs)` : ''}</span>
+                    <div className="flex items-center gap-2 text-xs text-[var(--muted)] mt-1">
+                      <span className="text-[var(--warn-ink)] font-semibold">{ch.weightagePercent ?? '—'}% wt{ch.expectedQuestions != null ? ` (${ch.expectedQuestions} Qs)` : ''}</span>
                       <span>•</span>
                       <span>{completedCount}/{totalInChapter} topics</span>
                     </div>
@@ -1854,61 +1897,61 @@ export const SyllabusTracker: React.FC = () => {
                 <div className="flex items-center gap-3 shrink-0">
                   {/* Compact percentage pill on mobile */}
                   <div className="text-right">
-                    <span className="font-mono font-bold text-xs text-indigo-400 block">{pct}%</span>
-                    <div className="w-16 sm:w-24 bg-slate-800 h-1.5 rounded-full overflow-hidden mt-1">
+                    <span className="font-mono font-bold text-xs text-[var(--brand-ink)] block">{pct}%</span>
+                    <div className="w-16 sm:w-24 bg-[var(--surface-2)] h-1.5 rounded-full overflow-hidden mt-1">
                       <div
-                        className="bg-indigo-500 h-full rounded-full transition-all duration-300 shadow-sm shadow-indigo-500/50"
+                        className="bg-[var(--brand-fill)] h-full rounded-full transition-all duration-300 shadow-sm shadow-indigo-500/50"
                         style={{ width: `${pct}%` }}
                       />
                     </div>
                   </div>
 
-                  <div className="w-7 h-7 rounded-lg bg-slate-800 flex items-center justify-center text-slate-400">
+                  <div className="w-7 h-7 rounded-lg bg-[var(--surface-2)] flex items-center justify-center text-[var(--muted)]">
                     {isExpanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
                   </div>
                 </div>
-              </Button>
+              </Btn>
 
               {/* Topics Breakdown */}
               {isExpanded && (
-                <div className="p-4 bg-slate-950/60 border-t border-slate-800 space-y-2.5">
+                <div className="p-4 bg-[var(--surface-2)]/60 border-t border-[var(--line-soft)] space-y-2.5">
                   {/* Chapter status — a real control, not a badge. Ticking every
                       topic can only ever compute Not Started / In Progress /
                       Completed, so "Needs Revision" is something only the student
                       can set, and this is the only place it can be set. */}
                   <div className="flex flex-wrap items-center gap-2 pb-1">
-                    <span className="text-xs font-bold uppercase tracking-wider text-slate-400">
+                    <span className="text-xs font-bold uppercase tracking-wider text-[var(--muted)]">
                       Chapter status:
                     </span>
                     {(['Not Started', 'In Progress', 'Completed', 'Needs Revision'] as const).map((st) => (
-                      <Button variant="ghost"
+                      <Btn variant="ghost"
                         key={st}
                         onClick={() => updateChapterStatus(ch.id, st)}
                         aria-pressed={ch.status === st}
                         className={`text-xs font-bold px-2.5 py-1 rounded-full border transition active:scale-95 ${
                           ch.status === st
                             ? st === 'Completed'
-                              ? 'bg-emerald-500/20 text-emerald-200 border-emerald-400/60'
+                              ? 'bg-[var(--ok-soft)] text-[var(--brand-ink)] border-[var(--brand)]'
                               : st === 'Needs Revision'
-                              ? 'bg-amber-500/20 text-amber-200 border-amber-400/60'
+                              ? 'bg-[var(--warn-soft)] text-[var(--warn-ink)] border-[var(--warn-ink)]'
                               : st === 'In Progress'
-                              ? 'bg-blue-500/20 text-blue-200 border-blue-400/60'
-                              : 'bg-slate-700/60 text-slate-200 border-slate-500/60'
-                            : 'bg-slate-900 text-slate-500 border-slate-800 hover:text-slate-300 hover:border-slate-700'
+                              ? 'bg-[var(--brand-soft)] text-[var(--brand-ink)] border-[var(--brand-fill)]'
+                              : 'bg-[var(--surface-3)] text-[var(--ink-2)] border-[var(--line-2)]'
+                            : 'bg-[var(--surface)] text-[var(--muted)] border-[var(--line-soft)] hover:text-[var(--ink-2)] hover:border-[var(--line)]'
                         }`} stateful>
                         {st}
-                      </Button>
+                      </Btn>
                     ))}
                   </div>
 
                   <ChapterLinks subject={ch.subject} chapter={ch.name} className="mb-3" />
 
-                  <span className="text-xs font-bold uppercase tracking-wider text-slate-400 block mb-1">
+                  <span className="text-xs font-bold uppercase tracking-wider text-[var(--muted)] block mb-1">
                     Micro-Topics Checklist:
                   </span>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
                     {ch.topics.map((topic) => (
-                      <Button
+                      <Btn
                         variant="ghost"
                         stateful
                         fullWidth
@@ -1920,16 +1963,16 @@ export const SyllabusTracker: React.FC = () => {
                         onClick={() => toggleTopicCompletion(ch.id, topic.id)}
                         className={`p-3 rounded-lg border flex items-center justify-between cursor-pointer transition ${
                           topic.completed
-                            ? 'bg-emerald-950/20 border-emerald-500/30 text-emerald-200'
-                            : 'bg-slate-900 border-slate-800 text-slate-300 hover:border-slate-700'
+                            ? 'bg-[var(--ok-soft)] border-[var(--brand)] text-[var(--brand-ink)]'
+                            : 'bg-[var(--surface)] border-[var(--line-soft)] text-[var(--ink-2)] hover:border-[var(--line)]'
                         }`}
                       >
                         <div className="flex items-center gap-2.5 min-w-0">
                           <div
                             className={`w-4 h-4 rounded flex items-center justify-center border shrink-0 ${
                               topic.completed
-                                ? 'bg-emerald-500 border-emerald-500 text-white'
-                                : 'border-slate-600 bg-slate-800'
+                                ? 'bg-[var(--brand-fill)] border-[var(--brand)] text-[var(--ink)]'
+                                : 'border-[var(--line-2)] bg-[var(--surface-2)]'
                             }`}
                           >
                             {topic.completed && <CheckCircle2 className="w-3.5 h-3.5" />}
@@ -1941,12 +1984,12 @@ export const SyllabusTracker: React.FC = () => {
 
                         <div className="flex items-center gap-1.5 shrink-0 ml-2 flex-wrap">
                           {topic.syllabusStatus === 'reduced' && (
-                            <span className="text-xs font-bold px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40 font-mono" title="Reduced from latest exam syllabus">
+                            <span className="text-xs font-bold px-1.5 py-0.5 rounded bg-[var(--warn-soft)] text-[var(--warn-ink)] border border-[var(--warn-ink)] font-mono" title="Reduced from latest exam syllabus">
                               ⚠️ Reduced
                             </span>
                           )}
                           {topic.syllabusStatus === 'out' && (
-                            <span className="text-xs font-bold px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/40 font-mono" title="Out of exam syllabus">
+                            <span className="text-xs font-bold px-1.5 py-0.5 rounded bg-[var(--accent-fill)]/20 text-[var(--danger-ink)] border border-[var(--danger)] font-mono" title="Out of exam syllabus">
                               ⚠️ Out of Syllabus
                             </span>
                           )}
@@ -1954,27 +1997,27 @@ export const SyllabusTracker: React.FC = () => {
                             <span
                               className={`text-xs font-bold px-1.5 py-0.5 rounded border font-mono ${
                                 topic.difficulty === 'Hard'
-                                  ? 'bg-rose-950/60 text-rose-300 border-rose-800'
+                                  ? 'bg-[var(--accent-soft)] text-[var(--danger-ink)] border-[var(--danger)]'
                                   : topic.difficulty === 'Easy'
-                                  ? 'bg-emerald-950/60 text-emerald-300 border-emerald-800'
-                                  : 'bg-amber-950/60 text-amber-300 border-amber-800'
+                                  ? 'bg-[var(--ok-soft)] text-[var(--brand-ink)] border-[var(--brand)]'
+                                  : 'bg-[var(--warn-soft)] text-[var(--warn-ink)] border-[var(--warn-ink)]'
                               }`}
                             >
                               {topic.difficulty}
                             </span>
                           )}
                           {topic.confidenceLevel && (
-                            <span className="text-xs text-slate-500 font-mono">
+                            <span className="text-xs text-[var(--muted)] font-mono">
                               {topic.confidenceLevel}
                             </span>
                           )}
                         </div>
-                      </Button>
+                      </Btn>
                     ))}
                   </div>
 
                   <div className="flex flex-wrap items-center justify-end gap-3 pt-2">
-                    <Button variant="ghost"
+                    <Btn variant="ghost"
                       onClick={async () => {
                         setChatError(null);
                         const res = await openChatWithTeacher(
@@ -1984,19 +2027,19 @@ export const SyllabusTracker: React.FC = () => {
                         );
                         if (!res.ok) setChatError(res.message);
                       }}
-                      className="text-xs text-blue-400 hover:text-blue-300 font-semibold flex items-center gap-1 bg-blue-500/10 px-2.5 py-1 rounded-lg border border-blue-500/20"
+                      className="text-xs text-[var(--brand-ink)] hover:text-[var(--brand-ink)] font-semibold flex items-center gap-1 bg-[var(--brand-soft)] px-2.5 py-1 rounded-lg border border-[var(--line)]"
                     >
                       <MessageSquare className="w-3.5 h-3.5" />
                       <span>Ask Faculty Doubt on {ch.name}</span>
-                    </Button>
+                    </Btn>
 
-                    <Button variant="ghost"
+                    <Btn variant="ghost"
                       onClick={() => triggerAIQuickPrompt(`Generate a 5-question diagnostic test on chapter: ${ch.name}`)}
-                      className="text-xs text-indigo-400 hover:text-indigo-300 font-semibold flex items-center gap-1 bg-indigo-500/10 px-2.5 py-1 rounded-lg border border-indigo-500/20"
+                      className="text-xs text-[var(--brand-ink)] hover:text-[var(--brand-ink)] font-semibold flex items-center gap-1 bg-[var(--brand-fill)]/10 px-2.5 py-1 rounded-lg border border-[var(--line)]"
                     >
                       <Sparkles className="w-3.5 h-3.5" />
                       <span>Take Chapter AI Diagnostic</span>
-                    </Button>
+                    </Btn>
                   </div>
                 </div>
               )}

@@ -26,6 +26,7 @@
   "src/components/study/RevisionHub.tsx": 3,
   "src/components/study/SolutionPanel.tsx": 6,
   "src/components/study/StudyHub.tsx": 15,
+  "src/components/syllabus/SyllabusTracker.tsx": 1,
   "src/components/teacher/TeacherAssignments.tsx": 5,
   "src/components/teacher/TeacherAttendance.tsx": 3,
   "src/components/teacher/TeacherBatches.tsx": 11,
