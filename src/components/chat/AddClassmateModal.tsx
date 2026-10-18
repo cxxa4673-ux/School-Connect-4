@@ -98,20 +98,20 @@ export const AddClassmateModal: React.FC<AddClassmateModalProps> = ({ onClose, v
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
-      className="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+      className="fixed inset-0 bg-[var(--bg)] backdrop-blur-sm z-50 flex items-center justify-center p-4"
     >
-      <div className="animate-scaleUp max-h-[90vh] overflow-y-auto custom-scrollbar bg-slate-900 border border-slate-800 rounded-3xl max-w-lg w-full p-5 sm:p-6 space-y-5 shadow-2xl">
+      <div className="animate-scaleUp max-h-[90vh] overflow-y-auto custom-scrollbar bg-[var(--surface)] border border-[var(--line)] rounded-3xl max-w-lg w-full p-5 sm:p-6 space-y-5 shadow-2xl">
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-slate-800 pb-4">
+        <div className="flex items-center justify-between border-b border-[var(--line)] pb-4">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-indigo-600/20 border border-indigo-500/30 flex items-center justify-center text-indigo-400">
+            <div className="w-10 h-10 rounded-2xl bg-[var(--brand-fill)] border border-[var(--brand)] flex items-center justify-center text-[var(--brand-ink)]">
               <UserPlus className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="text-base font-bold text-white">
+              <h3 className="text-base font-bold text-[var(--ink)]">
                 {isTeacherVariant ? 'Add a Student by ID' : 'Start Chat with Classmate'}
               </h3>
-              <p className="text-xs text-slate-400">Connect using unique School-Connect ID</p>
+              <p className="text-xs text-[var(--muted)]">Connect using unique School-Connect ID</p>
             </div>
           </div>
           <Button variant="ghost" onClick={onClose} aria-label="Close" title="Close">
@@ -121,7 +121,7 @@ export const AddClassmateModal: React.FC<AddClassmateModalProps> = ({ onClose, v
 
         {/* Input by Custom Unique ID */}
         <div className="space-y-2">
-          <label htmlFor="student-school-connect-id" className="block text-xs font-bold text-slate-300">
+          <label htmlFor="student-school-connect-id" className="block text-xs font-bold text-[var(--ink-2)]">
             Enter the student&apos;s School-Connect Unique ID (e.g., SC-STU-4822):
           </label>
           <div className="flex gap-2">
@@ -135,7 +135,7 @@ export const AddClassmateModal: React.FC<AddClassmateModalProps> = ({ onClose, v
                 onKeyDown={(e) => {
                   if (e.key === 'Enter') handleAddById(uniqueIdInput);
                 }}
-                className="w-full px-4 py-2.5 bg-slate-950 border border-slate-700 rounded-xl text-sm font-mono text-white placeholder-slate-600 focus:outline-none focus:border-indigo-500 uppercase font-bold"
+                className="w-full px-4 py-2.5 bg-[var(--bg)] border border-[var(--line)] rounded-xl text-sm font-mono text-[var(--ink)] placeholder:text-[var(--muted)] focus:outline-none focus:border-[var(--brand)] uppercase font-bold"
               />
             </div>
             <Button
@@ -149,7 +149,7 @@ export const AddClassmateModal: React.FC<AddClassmateModalProps> = ({ onClose, v
               <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
             </Button>
           </div>
-          <p id="add-chat-requirement" className="text-xs text-slate-500">
+          <p id="add-chat-requirement" className="text-xs text-[var(--muted)]">
             {uniqueIdInput.trim()
               ? 'ID verify karke chat shuru karein.'
               : 'Pehle School-Connect ID daalein — tab Add & Chat active hoga.'}
@@ -159,8 +159,8 @@ export const AddClassmateModal: React.FC<AddClassmateModalProps> = ({ onClose, v
             <div
               className={`p-2.5 rounded-xl text-xs font-semibold ${
                 feedback.type === 'success'
-                  ? 'bg-emerald-950/40 border border-emerald-500/30 text-emerald-300'
-                  : 'bg-red-950/40 border border-red-500/30 text-red-300'
+                  ? 'bg-[var(--brand-soft)] border border-[var(--brand)] text-[var(--brand-ink)]'
+                  : 'bg-[var(--accent-soft)] border border-[var(--danger)] text-[var(--danger)]'
               }`}
             >
               {feedback.text}
@@ -169,27 +169,27 @@ export const AddClassmateModal: React.FC<AddClassmateModalProps> = ({ onClose, v
         </div>
 
         {/* Directory Suggestions */}
-        <div className="space-y-3 pt-2 border-t border-slate-800">
+        <div className="space-y-3 pt-2 border-t border-[var(--line)]">
           <div className="flex items-center justify-between">
-            <h4 className="text-xs font-bold text-slate-300 uppercase tracking-wider flex items-center gap-1.5">
-              <Sparkles className="w-3.5 h-3.5 text-amber-400" />
+            <h4 className="text-xs font-bold text-[var(--ink-2)] uppercase tracking-wider flex items-center gap-1.5">
+              <Sparkles className="w-3.5 h-3.5 text-[var(--warn-ink)]" />
               <span>{isTeacherVariant ? 'Student Directory' : 'Classmates Directory'}</span>
             </h4>
-            <span className="text-xs text-slate-500">{currentUser.standardClass}</span>
+            <span className="text-xs text-[var(--muted)]">{currentUser.standardClass}</span>
           </div>
 
           <div className="relative">
-            <Search className="w-3.5 h-3.5 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
+            <Search className="w-3.5 h-3.5 text-[var(--muted)] absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               placeholder="Search classmates by name or ID..."
               value={directorySearch}
               onChange={(e) => setDirectorySearch(e.target.value)}
-              className="w-full pl-8 pr-3 py-1.5 bg-slate-950 border border-slate-800 rounded-lg text-xs text-white placeholder-slate-600 focus:outline-none focus:border-indigo-500"
+              className="w-full pl-8 pr-3 py-1.5 bg-[var(--bg)] border border-[var(--line)] rounded-lg text-xs text-[var(--ink)] placeholder:text-[var(--muted)] focus:outline-none focus:border-[var(--brand)]"
             />
           </div>
 
-          <div className="max-h-56 overflow-y-auto space-y-2 pr-1 divide-y divide-slate-800/40">
+          <div className="max-h-56 overflow-y-auto space-y-2 pr-1 divide-y divide-[var(--line)]">
             {loading && <p role="status">Loading classmates…</p>}
             {directoryError && (
               <p role="alert">
@@ -200,7 +200,7 @@ export const AddClassmateModal: React.FC<AddClassmateModalProps> = ({ onClose, v
               </p>
             )}
             {!loading && !directoryError && filteredDirectory.length === 0 && (
-              <p className="text-xs text-slate-500 py-4 text-center">
+              <p className="text-xs text-[var(--muted)] py-4 text-center">
                 {directorySearch
                   ? isTeacherVariant
                     ? 'No student matches that search.'
@@ -213,31 +213,31 @@ export const AddClassmateModal: React.FC<AddClassmateModalProps> = ({ onClose, v
             {filteredDirectory.map((cm) => (
               <div
                 key={cm.id}
-                className="pt-2 flex items-center justify-between gap-3 group hover:bg-slate-800/40 p-2 rounded-xl transition"
+                className="pt-2 flex items-center justify-between gap-3 group hover:bg-[var(--surface-2)] p-2 rounded-xl transition"
               >
                 <div className="flex items-center gap-3 min-w-0">
                   <div className="relative shrink-0">
                     <img
                       src={cm.avatar}
                       alt={cm.name}
-                      className="w-10 h-10 rounded-xl object-cover border border-slate-700"
+                      className="w-10 h-10 rounded-xl object-cover border border-[var(--line)]"
                       referrerPolicy="no-referrer"
                     />
                     <span
-                      className={`absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full border-2 border-slate-900 ${
-                        cm.status === 'Online' ? 'bg-emerald-500' : 'bg-slate-500'
+                      className={`absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full border-2 border-[var(--line)] ${
+                        cm.status === 'Online' ? 'bg-[var(--brand-fill)]' : 'bg-[var(--surface-2)]'
                       }`}
                     />
                   </div>
                   <div className="min-w-0">
                     <div className="flex items-center gap-2">
-                      <h5 className="text-xs font-bold text-white truncate">{cm.name}</h5>
-                      <span className="text-xs font-mono font-bold px-1.5 py-0.2 rounded bg-slate-800 text-indigo-300 border border-slate-700">
+                      <h5 className="text-xs font-bold text-[var(--ink)] truncate">{cm.name}</h5>
+                      <span className="text-xs font-mono font-bold px-1.5 py-0.2 rounded bg-[var(--surface-2)] text-[var(--brand-ink)] border border-[var(--line)]">
                         {cm.schoolConnectId}
                       </span>
                     </div>
-                    <p className="text-xs text-slate-400 truncate">{cm.standardClass}</p>
-                    <p className="text-xs text-slate-500 truncate">{cm.bio}</p>
+                    <p className="text-xs text-[var(--muted)] truncate">{cm.standardClass}</p>
+                    <p className="text-xs text-[var(--muted)] truncate">{cm.bio}</p>
                   </div>
                 </div>
 
@@ -258,8 +258,8 @@ export const AddClassmateModal: React.FC<AddClassmateModalProps> = ({ onClose, v
         </div>
 
         {/* Info notice */}
-        <div className="p-3 rounded-xl bg-slate-950/60 border border-slate-800/80 flex items-start gap-2.5 text-xs text-slate-400">
-          <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+        <div className="p-3 rounded-xl bg-[var(--bg)] border border-[var(--line)] flex items-start gap-2.5 text-xs text-[var(--muted)]">
+          <ShieldCheck className="w-4 h-4 text-[var(--brand-ink)] shrink-0 mt-0.5" />
           <span>
             School-Connect peer chats are end-to-end moderated for academic safety. You can share formulas, notes, test doubts, and voice explanations.
           </span>

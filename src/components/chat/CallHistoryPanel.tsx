@@ -66,16 +66,16 @@ export const CallHistoryPanel: React.FC<{
 
   return (
     <div
-      className="fixed inset-0 z-[60] bg-black/70 backdrop-blur-sm flex items-center justify-center p-4"
+      className="fixed inset-0 z-[60] bg-[var(--ink)] backdrop-blur-sm flex items-center justify-center p-4"
       role="dialog"
       aria-modal="true"
       aria-label="Call history"
     >
-      <div className="w-full max-w-md rounded-2xl border border-slate-700 bg-slate-900 shadow-2xl">
-        <div className="flex items-center justify-between border-b border-slate-800 px-5 py-3">
+      <div className="w-full max-w-md rounded-2xl border border-[var(--line)] bg-[var(--surface)] shadow-2xl">
+        <div className="flex items-center justify-between border-b border-[var(--line)] px-5 py-3">
           <div>
-            <h3 className="text-sm font-black text-white">Call history</h3>
-            <p className="text-xs text-slate-400">{channelTitle}</p>
+            <h3 className="text-sm font-black text-[var(--ink)]">Call history</h3>
+            <p className="text-xs text-[var(--muted)]">{channelTitle}</p>
           </div>
           <Button variant="ghost" onClick={onClose} aria-label="Close call history" title="Close">
             <X className="h-4 w-4" aria-hidden="true" />
@@ -84,12 +84,12 @@ export const CallHistoryPanel: React.FC<{
 
         <div className="max-h-80 overflow-y-auto px-2 py-2">
           {calls === null ? (
-            <div className="flex items-center justify-center gap-2 py-10 text-sm text-slate-400">
+            <div className="flex items-center justify-center gap-2 py-10 text-sm text-[var(--muted)]">
               <Loader2 className="h-4 w-4 animate-spin" />
               Loading…
             </div>
           ) : calls.length === 0 ? (
-            <p className="px-3 py-10 text-center text-sm text-slate-400">
+            <p className="px-3 py-10 text-center text-sm text-[var(--muted)]">
               {areCallsAvailable()
                 ? 'No calls yet in this conversation.'
                 : 'Call history needs a backend connection.'}
@@ -108,15 +108,15 @@ export const CallHistoryPanel: React.FC<{
                 return (
                   <li
                     key={call.id}
-                    className="flex items-center gap-3 rounded-lg px-3 py-2 hover:bg-slate-800/60"
+                    className="flex items-center gap-3 rounded-lg px-3 py-2 hover:bg-[var(--surface-2)]"
                   >
                     <span
                       className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full ${
                         missed
-                          ? 'bg-rose-500/15 text-rose-300'
+                          ? 'bg-[var(--danger)] text-[var(--danger)]'
                           : declined
-                            ? 'bg-slate-700 text-slate-300'
-                            : 'bg-emerald-500/15 text-emerald-300'
+                            ? 'bg-[var(--surface-3)] text-[var(--ink-2)]'
+                            : 'bg-[var(--brand-fill)] text-[var(--brand-ink)]'
                       }`}
                     >
                       {call.kind === 'video' ? (
@@ -126,19 +126,19 @@ export const CallHistoryPanel: React.FC<{
                       )}
                     </span>
                     <div className="min-w-0 flex-1">
-                      <p className="truncate text-sm font-semibold text-white">
+                      <p className="truncate text-sm font-semibold text-[var(--ink)]">
                         {call.callerName || 'Call'}
-                        <span className="ml-1.5 text-xs font-normal text-slate-400">
+                        <span className="ml-1.5 text-xs font-normal text-[var(--muted)]">
                           {call.kind === 'video' ? 'video' : 'audio'}
                         </span>
                       </p>
-                      <p className="text-xs text-slate-400">
+                      <p className="text-xs text-[var(--muted)]">
                         {when(call.createdAt)}
                         {missed ? ' · Missed' : declined ? ' · Declined' : ''}
                       </p>
                     </div>
                     {!missed && !declined ? (
-                      <span className="shrink-0 text-xs text-slate-400">
+                      <span className="shrink-0 text-xs text-[var(--muted)]">
                         {duration(call.durationSeconds) || '—'}
                       </span>
                     ) : null}

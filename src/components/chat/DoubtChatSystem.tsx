@@ -127,7 +127,7 @@ const buildFeedItems = (messages: ChatMessage[], myId: string): FeedItem[] => {
  * that they are deliberately outside that vocabulary.
  */
 const GLYPH_CELL =
-  'grid h-11 w-11 md:h-9 md:w-9 place-items-center rounded-full text-base transition hover:scale-110 hover:bg-slate-800 focus-visible:bg-slate-800';
+  'grid h-11 w-11 md:h-9 md:w-9 place-items-center rounded-full text-base transition hover:scale-110 hover:bg-[var(--surface-2)] focus-visible:bg-[var(--surface-2)]';
 
 const FilterTab: React.FC<{
   active: boolean;
@@ -151,17 +151,17 @@ const channelGlyph = (
 ): { Icon: React.ElementType; tone: string; label: string } => {
   switch (type) {
     case 'parent_teacher':
-      return { Icon: Users, tone: 'bg-emerald-500/15 text-emerald-300', label: 'Parent-faculty link' };
+      return { Icon: Users, tone: 'bg-[var(--brand-fill)] text-[var(--brand-ink)]', label: 'Parent-faculty link' };
     case 'student_teacher':
-      return { Icon: GraduationCap, tone: 'bg-blue-500/15 text-blue-300', label: '1-on-1 faculty' };
+      return { Icon: GraduationCap, tone: 'bg-[var(--brand-fill)] text-[var(--brand-ink)]', label: '1-on-1 faculty' };
     case 'class_group':
-      return { Icon: Users, tone: 'bg-indigo-500/15 text-indigo-300', label: 'Class group' };
+      return { Icon: Users, tone: 'bg-[var(--brand-fill)] text-[var(--brand-ink)]', label: 'Class group' };
     case 'peer_student':
-      return { Icon: User, tone: 'bg-purple-500/15 text-purple-300', label: 'Classmate' };
+      return { Icon: User, tone: 'bg-[var(--phys)] text-[var(--phys-ink)]', label: 'Classmate' };
     case 'student_parent':
-      return { Icon: Heart, tone: 'bg-rose-500/15 text-rose-300', label: 'Family link' };
+      return { Icon: Heart, tone: 'bg-[var(--danger)] text-[var(--danger)]', label: 'Family link' };
     default:
-      return { Icon: MessageSquare, tone: 'bg-slate-700/40 text-slate-300', label: 'Chat' };
+      return { Icon: MessageSquare, tone: 'bg-[var(--surface-3)] text-[var(--ink-2)]', label: 'Chat' };
   }
 };
 
@@ -183,8 +183,8 @@ const MenuAction: React.FC<{
     onClick={onClick}
     className="gap-2.5"
   >
-    <Icon className={`h-3.5 w-3.5 shrink-0 ${danger ? 'text-rose-400' : ''}`} aria-hidden="true" />
-    <span className={danger ? 'text-rose-300' : undefined}>{label}</span>
+    <Icon className={`h-3.5 w-3.5 shrink-0 ${danger ? 'text-[var(--danger)]' : ''}`} aria-hidden="true" />
+    <span className={danger ? 'text-[var(--danger)]' : undefined}>{label}</span>
   </Button>
 );
 
@@ -965,17 +965,17 @@ export const DoubtChatSystem: React.FC = () => {
           <span aria-hidden="true">📂</span> Choose {hints} from your device
         </Button>
         {selectedFile ? (
-          <div className="p-2.5 rounded-xl bg-slate-900 border border-emerald-500/30 flex items-center justify-between gap-2">
-            <span className="text-emerald-300 text-xs font-mono truncate">{selectedFile.name}</span>
-            <span className="text-xs text-slate-400 shrink-0">{formatBytes(selectedFile.size)}</span>
+          <div className="p-2.5 rounded-xl bg-[var(--surface)] border border-[var(--brand)] flex items-center justify-between gap-2">
+            <span className="text-[var(--brand-ink)] text-xs font-mono truncate">{selectedFile.name}</span>
+            <span className="text-xs text-[var(--muted)] shrink-0">{formatBytes(selectedFile.size)}</span>
           </div>
         ) : (
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-[var(--muted)]">
             Choose a file from this device to send. Max 10MB — images, PDF, or a short video/audio clip.
           </p>
         )}
         {fileError && (
-          <div className="p-2 rounded-lg bg-rose-950/50 border border-rose-500/40 text-rose-300 text-xs">
+          <div className="p-2 rounded-lg bg-[var(--accent-soft)] border border-[var(--danger)] text-[var(--danger)] text-xs">
             {fileError}
           </div>
         )}
@@ -1064,36 +1064,36 @@ export const DoubtChatSystem: React.FC = () => {
     switch (type) {
       case 'parent_teacher':
         return (
-          <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/25 flex items-center gap-1">
-            <Users className="w-3 h-3 text-emerald-400" />
+          <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-[var(--brand-fill)] text-[var(--brand-ink)] border border-[var(--brand)] flex items-center gap-1">
+            <Users className="w-3 h-3 text-[var(--brand-ink)]" />
             <span>Parent-Faculty Link {subject ? `• ${subject}` : ''}</span>
           </span>
         );
       case 'student_teacher':
         return (
-          <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-blue-500/15 text-blue-300 border border-blue-500/25 flex items-center gap-1">
-            <GraduationCap className="w-3 h-3 text-blue-400" />
+          <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-[var(--brand-fill)] text-[var(--brand-ink)] border border-[var(--brand)] flex items-center gap-1">
+            <GraduationCap className="w-3 h-3 text-[var(--brand-ink)]" />
             <span>1-on-1 Faculty {subject ? `• ${subject}` : ''}</span>
           </span>
         );
       case 'class_group':
         return (
-          <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-500/15 text-indigo-300 border border-indigo-500/25 flex items-center gap-1">
-            <Users className="w-3 h-3 text-indigo-400" />
+          <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-[var(--brand-fill)] text-[var(--brand-ink)] border border-[var(--brand)] flex items-center gap-1">
+            <Users className="w-3 h-3 text-[var(--brand-ink)]" />
             <span>Class Group {subject ? `• ${subject}` : ''}</span>
           </span>
         );
       case 'peer_student':
         return (
-          <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-purple-500/15 text-purple-300 border border-purple-500/25 flex items-center gap-1">
-            <User className="w-3 h-3 text-purple-400" />
+          <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-[var(--phys)] text-[var(--phys-ink)] border border-[var(--phys)] flex items-center gap-1">
+            <User className="w-3 h-3 text-[var(--phys-ink)]" />
             <span>Classmate (P2P)</span>
           </span>
         );
       case 'student_parent':
         return (
-          <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-300 border border-rose-500/25 flex items-center gap-1">
-            <Heart className="w-3 h-3 text-rose-400" />
+          <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-[var(--danger)] text-[var(--danger)] border border-[var(--danger)] flex items-center gap-1">
+            <Heart className="w-3 h-3 text-[var(--danger)]" />
             <span>Family Link</span>
           </span>
         );
@@ -1103,7 +1103,7 @@ export const DoubtChatSystem: React.FC = () => {
   };
 
   return (
-    <div id="doubt-chat-system-container" className="flex h-full min-h-0 w-full flex-col">
+    <div id="doubt-chat-system-container" className="stu-portal flex h-full min-h-0 w-full flex-col bg-[var(--bg)]">
       {/* the page had no top-level heading — its highest heading was
           the H2 "Messages" inside the conversation column, so the document had
           no primary title for a screen reader's heading list (and no outline
@@ -1117,33 +1117,33 @@ export const DoubtChatSystem: React.FC = () => {
           sidebar divider and the viewport bottom), it is not a card floating
           in a page. `min-h-0` is what lets the two inner scroll areas shrink
           instead of pushing the composer off-screen. */}
-      <div className="flex h-full min-h-0 w-full flex-col overflow-hidden bg-slate-900 md:grid md:grid-cols-12 md:grid-rows-1">
+      <div className="flex h-full min-h-0 w-full flex-col overflow-hidden bg-[var(--surface)] md:grid md:grid-cols-12 md:grid-rows-1">
         
         {/* ================= LEFT COLUMN: Chat List Sidebar ================= */}
         <div
           id="chat-sidebar-column"
-          className={`md:col-span-5 lg:col-span-4 border-r border-slate-800 flex flex-col min-h-0 h-full md:h-full overflow-hidden bg-slate-950/70 ${
+          className={`md:col-span-5 lg:col-span-4 border-r border-[var(--line)] flex flex-col min-h-0 h-full md:h-full overflow-hidden bg-[var(--bg)] ${
             mobileChatView === 'chat' ? 'hidden md:flex' : 'flex'
           }`}
         >
           {/* Top Bar: User Profile & Role-specific Add Button */}
-          <div className="flex shrink-0 items-center justify-between gap-2 border-b border-slate-800/80 bg-slate-950 p-3">
+          <div className="flex shrink-0 items-center justify-between gap-2 border-b border-[var(--line)] bg-[var(--bg)] p-3">
             <div className="flex min-w-0 items-center gap-2.5">
               <div className="relative shrink-0">
                 <img
                   src={avatarSrc(currentUser.avatar)}
                   alt={currentUser.name}
-                  className="h-9 w-9 rounded-full border-2 border-indigo-500 object-cover"
+                  className="h-9 w-9 rounded-full border-2 border-[var(--brand)] object-cover"
                   referrerPolicy="no-referrer"
                 />
-                <span className="absolute bottom-0 right-0 h-2.5 w-2.5 rounded-full border-2 border-slate-950 bg-emerald-500" />
+                <span className="absolute bottom-0 right-0 h-2.5 w-2.5 rounded-full border-2 border-[var(--line)] bg-[var(--brand-fill)]" />
               </div>
               <div className="min-w-0">
-                <h2 className="flex items-center gap-1 truncate text-sm font-bold text-white">
+                <h2 className="flex items-center gap-1 truncate text-sm font-bold text-[var(--ink)]">
                   <span>Messages</span>
                 </h2>
-                <span className="block truncate font-mono text-xs text-slate-400">
-                  ID: <strong className="text-indigo-300">{currentUser.schoolConnectId}</strong>
+                <span className="block truncate font-mono text-xs text-[var(--muted)]">
+                  ID: <strong className="text-[var(--brand-ink)]">{currentUser.schoolConnectId}</strong>
                 </span>
               </div>
             </div>
@@ -1207,7 +1207,7 @@ export const DoubtChatSystem: React.FC = () => {
                     <div
                       role="menu"
                       aria-label="Add to your chats"
-                      className="chat-pop absolute right-0 top-full z-50 mt-1.5 w-60 max-w-[calc(100vw-1.5rem)] rounded-2xl border border-slate-700 bg-slate-900 p-2 shadow-2xl"
+                      className="chat-pop absolute right-0 top-full z-50 mt-1.5 w-60 max-w-[calc(100vw-1.5rem)] rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-2 shadow-2xl"
                     >
                       {addOptions.map((opt) => (
                         <MenuAction
@@ -1248,20 +1248,20 @@ export const DoubtChatSystem: React.FC = () => {
                 aria-haspopup="listbox"
               >
                 <div className="flex items-center gap-2 min-w-0">
-                  <div className="w-6 h-6 rounded-lg bg-indigo-500/20 text-indigo-300 flex items-center justify-center shrink-0">
+                  <div className="w-6 h-6 rounded-lg bg-[var(--brand-fill)] text-[var(--brand-ink)] flex items-center justify-center shrink-0">
                     <School className="w-3.5 h-3.5" />
                   </div>
                   <div className="text-left truncate">
-                    <span className="block text-xs text-indigo-300 font-semibold uppercase tracking-wider">
+                    <span className="block text-xs text-[var(--brand-ink)] font-semibold uppercase tracking-wider">
                       Teaching Class
                     </span>
-                    <span className="text-xs font-bold text-white truncate block">
+                    <span className="text-xs font-bold text-[var(--ink)] truncate block">
                       {currentTeacherClass?.name || 'No batch assigned'}
                     </span>
                   </div>
                 </div>
                 <ChevronDown
-                  className={`w-4 h-4 text-indigo-300 transition-transform ${isClassDropdownOpen ? 'rotate-180' : ''}`}
+                  className={`w-4 h-4 text-[var(--brand-ink)] transition-transform ${isClassDropdownOpen ? 'rotate-180' : ''}`}
                   aria-hidden="true"
                 />
               </Button>
@@ -1270,11 +1270,11 @@ export const DoubtChatSystem: React.FC = () => {
               {isClassDropdownOpen && (
                 <div
                   id="teacher-class-dropdown-menu"
-                  className="chat-pop absolute left-3 right-3 top-full mt-1.5 bg-slate-950 border border-indigo-500/40 rounded-2xl shadow-2xl z-30 overflow-hidden divide-y divide-slate-800/80"
+                  className="chat-pop absolute left-3 right-3 top-full mt-1.5 bg-[var(--bg)] border border-[var(--brand)] rounded-2xl shadow-2xl z-30 overflow-hidden divide-y divide-[var(--line)]"
                 >
-                  <div className="p-2.5 bg-slate-900/90 flex items-center justify-between text-xs text-slate-300 font-semibold">
+                  <div className="p-2.5 bg-[var(--surface)] flex items-center justify-between text-xs text-[var(--ink-2)] font-semibold">
                     <span>Select Teaching Batch</span>
-                    <span className="text-indigo-400 font-mono text-xs">
+                    <span className="text-[var(--brand-ink)] font-mono text-xs">
                       {teacherClasses.length} Classes Assigned
                     </span>
                   </div>
@@ -1289,14 +1289,14 @@ export const DoubtChatSystem: React.FC = () => {
                         parent by School-Connect ID. */}
                     {teacherClasses.length === 0 ? (
                       <div className="p-3 space-y-2">
-                        <p className="text-xs text-slate-300 font-semibold">
+                        <p className="text-xs text-[var(--ink-2)] font-semibold">
                           No batch has been assigned to you yet.
                         </p>
-                        <p className="text-xs text-slate-400 leading-relaxed">
+                        <p className="text-xs text-[var(--muted)] leading-relaxed">
                           Batches are created and assigned by your institution admin, and they will
                           show up here as soon as one is. Meanwhile you can still reach anyone
-                          directly — use <span className="text-emerald-300 font-semibold">Add Student</span> or{' '}
-                          <span className="text-indigo-300 font-semibold">Add Parent</span> above and
+                          directly — use <span className="text-[var(--brand-ink)] font-semibold">Add Student</span> or{' '}
+                          <span className="text-[var(--brand-ink)] font-semibold">Add Parent</span> above and
                           enter their School-Connect ID.
                         </p>
                       </div>
@@ -1317,9 +1317,9 @@ export const DoubtChatSystem: React.FC = () => {
                         >
                           <span className="min-w-0">
                             <span className="block truncate text-xs font-semibold">{cls.name}</span>
-                            {/* text-slate-300 on the selected blue fill keeps ~9:1
-                                contrast; text-indigo-100 was 3.9:1. */}
-                            <span className={`block truncate text-xs ${isSelected ? 'text-slate-300' : 'text-slate-400'}`}>
+                            {/* text-[var(--ink-2)] on the selected blue fill keeps ~9:1
+                                contrast; text-[var(--brand-ink)] was 3.9:1. */}
+                            <span className={`block truncate text-xs ${isSelected ? 'text-[var(--ink-2)]' : 'text-[var(--muted)]'}`}>
                               {cls.subject} • {cls.studentCount} Students • {cls.schedule}
                             </span>
                           </span>
@@ -1335,9 +1335,9 @@ export const DoubtChatSystem: React.FC = () => {
           )}
 
           {/* Search Bar & Role-Filtered Category Tabs */}
-          <div className="p-3 border-b border-slate-800/60 space-y-2.5 shrink-0">
+          <div className="p-3 border-b border-[var(--line)] space-y-2.5 shrink-0">
             <div className="relative">
-              <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <Search className="w-4 h-4 text-[var(--muted)] absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
                 id="search-chat-input"
                 type="text"
@@ -1350,7 +1350,7 @@ export const DoubtChatSystem: React.FC = () => {
                 }
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="h-9 w-full rounded-xl border border-slate-800 bg-slate-900 pl-9 pr-3.5 text-xs text-white placeholder-slate-500 focus:border-indigo-500 focus:outline-none"
+                className="h-9 w-full rounded-xl border border-[var(--line)] bg-[var(--surface)] pl-9 pr-3.5 text-xs text-[var(--ink)] placeholder:text-[var(--muted)] focus:border-[var(--brand)] focus:outline-none"
               />
             </div>
 
@@ -1428,11 +1428,11 @@ export const DoubtChatSystem: React.FC = () => {
           {/* Conversation List */}
           <div className="chat-scroll custom-scrollbar flex-1 min-h-0 space-y-0.5 overflow-y-auto p-2">
             {visibleChannels.length === 0 ? (
-              <div className="p-8 text-center text-slate-500 text-xs">
-                <div className="mx-auto mb-3 grid h-12 w-12 place-items-center rounded-2xl bg-slate-800/70 text-slate-500">
+              <div className="p-8 text-center text-[var(--muted)] text-xs">
+                <div className="mx-auto mb-3 grid h-12 w-12 place-items-center rounded-2xl bg-[var(--surface-2)] text-[var(--muted)]">
                   <HelpCircle className="h-6 w-6" />
                 </div>
-                <p className="font-semibold text-slate-400">No chats found in this category.</p>
+                <p className="font-semibold text-[var(--muted)]">No chats found in this category.</p>
                 {currentUser.role === 'student' && (
                   <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
                     {(studentTab === 'all' || studentTab === 'classmates') && (
@@ -1451,7 +1451,7 @@ export const DoubtChatSystem: React.FC = () => {
                       </Button>
                     )}
                     {studentTab === 'family' && (
-                      <p className="text-xs text-slate-400">Link a parent account before starting a family chat.</p>
+                      <p className="text-xs text-[var(--muted)]">Link a parent account before starting a family chat.</p>
                     )}
                   </div>
                 )}
@@ -1501,8 +1501,8 @@ export const DoubtChatSystem: React.FC = () => {
                     }}
                     className={`flex cursor-pointer items-center gap-3 rounded-xl border p-2.5 transition ${
                       isSelected
-                        ? 'border-indigo-500/40 bg-indigo-600/15'
-                        : 'border-transparent hover:bg-slate-900/80'
+                        ? 'border-[var(--brand)] bg-[var(--brand-fill)]'
+                        : 'border-transparent hover:bg-[var(--surface)]'
                     }`}
                   >
                     {/* Avatar — used to be `hidden md:block`, so on a phone the
@@ -1511,12 +1511,12 @@ export const DoubtChatSystem: React.FC = () => {
                       <img
                         src={avatarSrc(channel.avatar)}
                         alt={channel.title}
-                        className="h-11 w-11 rounded-full border border-slate-700/70 object-cover shadow-sm"
+                        className="h-11 w-11 rounded-full border border-[var(--line)] object-cover shadow-sm"
                         referrerPolicy="no-referrer"
                       />
                       {isPeerOnline(channel) && (
                         <span
-                          className="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full border-2 border-slate-950 bg-emerald-500"
+                          className="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full border-2 border-[var(--line)] bg-[var(--brand-fill)]"
                           title="Online now"
                         />
                       )}
@@ -1534,18 +1534,18 @@ export const DoubtChatSystem: React.FC = () => {
                         {/* this was an <h4> under the sidebar's <h2>
                             — a skipped level. Each conversation row is a sibling
                             of the "Messages" heading, so it is an <h3>. */}
-                        <h3 className="flex min-w-0 items-center gap-1 text-[13px] font-bold text-white">
+                        <h3 className="flex min-w-0 items-center gap-1 text-[13px] font-bold text-[var(--ink)]">
                           <span className="truncate">{channel.title}</span>
                           {channel.isPinned && (
-                            <Pin className="h-3 w-3 shrink-0 fill-amber-400/20 text-amber-400" aria-label="Pinned" />
+                            <Pin className="h-3 w-3 shrink-0 fill-[var(--line-2)] text-[var(--warn-ink)]" aria-label="Pinned" />
                           )}
                         </h3>
                         <span className="ml-auto flex shrink-0 items-center gap-1.5">
-                          <span className="text-xs text-slate-500">
+                          <span className="text-xs text-[var(--muted)]">
                             {lastMsg?.timestamp || channel.lastMessageTime}
                           </span>
                           {(channel.unreadCount || 0) > 0 && !isSelected && (
-                            <span className="grid h-[18px] min-w-[18px] place-items-center rounded-full bg-rose-500 px-1 text-xs font-bold text-white">
+                            <span className="grid h-[18px] min-w-[18px] place-items-center rounded-full bg-[var(--danger)] px-1 text-xs font-bold text-[var(--on-brand)]">
                               {channel.unreadCount > 99 ? '99+' : channel.unreadCount}
                             </span>
                           )}
@@ -1553,9 +1553,9 @@ export const DoubtChatSystem: React.FC = () => {
                       </div>
 
                       {/* line 2 — the last message, one line only */}
-                      <p className="mt-0.5 flex items-center gap-1 text-xs text-slate-400">
+                      <p className="mt-0.5 flex items-center gap-1 text-xs text-[var(--muted)]">
                         {lastMsg && lastMsg.senderId === currentUser.id && (
-                          <Check aria-label="Read status unavailable" className="h-3 w-3 shrink-0 text-slate-500" />
+                          <Check aria-label="Read status unavailable" className="h-3 w-3 shrink-0 text-[var(--muted)]" />
                         )}
                         <span className="truncate">{lastMsg ? lastMsg.text : channel.lastMessage}</span>
                       </p>
@@ -1564,17 +1564,17 @@ export const DoubtChatSystem: React.FC = () => {
                       {(showChild || channel.isDoubtChannel) && (
                         <div className="mt-1 flex items-center gap-1.5">
                           {showChild && (
-                            <span className="truncate rounded-md border border-blue-800/40 bg-blue-950/70 px-1.5 py-0.5 text-xs font-semibold text-blue-300">
-                              Child: <strong className="font-bold text-blue-300">{channel.studentName}</strong>
+                            <span className="truncate rounded-md border border-[var(--brand)] bg-[var(--brand-soft)] px-1.5 py-0.5 text-xs font-semibold text-[var(--brand-ink)]">
+                              Child: <strong className="font-bold text-[var(--brand-ink)]">{channel.studentName}</strong>
                             </span>
                           )}
                           {channel.isDoubtChannel &&
                             (channel.isResolved ? (
-                              <span className="flex shrink-0 items-center gap-0.5 rounded-md border border-emerald-500/30 bg-emerald-950/40 px-1.5 py-0.5 text-xs font-bold text-emerald-400">
+                              <span className="flex shrink-0 items-center gap-0.5 rounded-md border border-[var(--brand)] bg-[var(--brand-soft)] px-1.5 py-0.5 text-xs font-bold text-[var(--brand-ink)]">
                                 <CheckCircle2 className="h-2.5 w-2.5" /> Resolved
                               </span>
                             ) : (
-                              <span className="flex shrink-0 items-center gap-0.5 rounded-md border border-amber-500/30 bg-amber-950/40 px-1.5 py-0.5 text-xs font-bold text-amber-400">
+                              <span className="flex shrink-0 items-center gap-0.5 rounded-md border border-[var(--line-2)] bg-[var(--warn-soft)] px-1.5 py-0.5 text-xs font-bold text-[var(--warn-ink)]">
                                 <HelpCircle className="h-2.5 w-2.5" /> Open doubt
                               </span>
                             ))}
@@ -1591,14 +1591,14 @@ export const DoubtChatSystem: React.FC = () => {
         {/* ================= RIGHT COLUMN: Active Chat Panel ================= */}
         <div
           id="chat-main-column"
-          className={`md:col-span-7 lg:col-span-8 flex flex-col min-h-0 h-full md:min-h-0 overflow-hidden bg-slate-900/60 ${
+          className={`md:col-span-7 lg:col-span-8 flex flex-col min-h-0 h-full md:min-h-0 overflow-hidden bg-[var(--surface)] ${
             mobileChatView === 'list' ? 'hidden md:flex' : 'flex animate-slideLeft md:animate-none'
           }`}
         >
           {activeChannel ? (
             <>
               {/* WhatsApp/Instagram Style Header */}
-              <div className="flex shrink-0 items-center justify-between gap-2 border-b border-slate-800 bg-slate-950 px-2.5 py-2.5 shadow-md z-10 sm:gap-3 sm:px-4 sm:py-3">
+              <div className="flex shrink-0 items-center justify-between gap-2 border-b border-[var(--line)] bg-[var(--bg)] px-2.5 py-2.5 shadow-md z-10 sm:gap-3 sm:px-4 sm:py-3">
                 <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
                   {/* Back button for mobile */}
                   <Button
@@ -1615,17 +1615,17 @@ export const DoubtChatSystem: React.FC = () => {
                     <img
                       src={avatarSrc(activeChannel.avatar)}
                       alt={activeChannel.title}
-                      className="h-10 w-10 shrink-0 rounded-full border border-slate-700/70 object-cover shadow-sm"
+                      className="h-10 w-10 shrink-0 rounded-full border border-[var(--line)] object-cover shadow-sm"
                       referrerPolicy="no-referrer"
                     />
                     {isPeerOnline(activeChannel) && (
-                      <span className="absolute bottom-0 right-0 h-3 w-3 rounded-full border-2 border-slate-950 bg-emerald-500" title="Online now" />
+                      <span className="absolute bottom-0 right-0 h-3 w-3 rounded-full border-2 border-[var(--line)] bg-[var(--brand-fill)]" title="Online now" />
                     )}
                   </div>
 
                   <div className="min-w-0">
                     <div className="flex items-center gap-2">
-                      <h3 className="truncate text-[15px] font-bold text-white">
+                      <h3 className="truncate text-[15px] font-bold text-[var(--ink)]">
                         {activeChannel.title}
                       </h3>
                       {/* The wordy badge only fits from sm: up — on a phone it
@@ -1638,7 +1638,7 @@ export const DoubtChatSystem: React.FC = () => {
                         SC-…") was text-xs; it is body copy, so it takes the
                         12px step. `min-w-0` + `truncate` on the parts keep the
                         row from pushing the header actions off a narrow phone. */}
-                    <p className="text-xs text-slate-400 flex items-center gap-1.5 min-w-0">
+                    <p className="text-xs text-[var(--muted)] flex items-center gap-1.5 min-w-0">
                       {/* Delivery transport: instant (Realtime) or a few seconds
                           (the fallback poll). In local mode there is no server at
                           all, so say that out loud instead of showing nothing:
@@ -1647,14 +1647,14 @@ export const DoubtChatSystem: React.FC = () => {
                           mode can never reach the other person's account. */}
                       {chatRealtimeStatus === 'local' ? (
                         <span
-                          className="inline-flex items-center gap-1 rounded-full bg-rose-500/10 border border-rose-500/30 px-1.5 py-[1px] text-xs font-bold text-rose-300 shrink-0"
+                          className="inline-flex items-center gap-1 rounded-full bg-[var(--danger)] border border-[var(--danger)] px-1.5 py-[1px] text-xs font-bold text-[var(--danger)] shrink-0"
                           title={
                             isDevPanelEnabled()
                               ? 'No Supabase backend is configured for this build, so nothing you send is uploaded anywhere. Set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY (docs/DEPLOY_CHECKLIST.md) for messages to reach other accounts.'
                               : 'These messages are saved on this device only, so the other person will not receive them. Please check your connection and try again.'
                           }
                         >
-                          <span className="inline-block w-1.5 h-1.5 rounded-full bg-rose-400" />
+                          <span className="inline-block w-1.5 h-1.5 rounded-full bg-[var(--danger)]" />
                           This device only
                         </span>
                       ) : (
@@ -1662,10 +1662,10 @@ export const DoubtChatSystem: React.FC = () => {
                       <span
                         className={`inline-block w-1.5 h-1.5 rounded-full shrink-0 ${
                           chatRealtimeStatus === 'live'
-                            ? 'bg-emerald-500'
+                            ? 'bg-[var(--brand-fill)]'
                             : chatRealtimeStatus === 'offline'
-                            ? 'bg-amber-500'
-                            : 'bg-slate-500'
+                            ? 'bg-[var(--warn-ink)]'
+                            : 'bg-[var(--surface-2)]'
                         }`}
                         title={
                           chatRealtimeStatus === 'live'
@@ -1684,13 +1684,13 @@ export const DoubtChatSystem: React.FC = () => {
                       </span>
                       </>
                       )}
-                      <span className="shrink-0 text-slate-400" aria-hidden="true">•</span>
+                      <span className="shrink-0 text-[var(--muted)]" aria-hidden="true">•</span>
                       {typingLabel ? (
-                        <span className="flex min-w-0 items-center gap-1.5 font-bold text-indigo-300">
+                        <span className="flex min-w-0 items-center gap-1.5 font-bold text-[var(--brand-ink)]">
                           <span className="flex items-end gap-0.5">
-                            <span className="h-1 w-1 animate-bounce rounded-full bg-indigo-400" />
-                            <span className="h-1 w-1 animate-bounce rounded-full bg-indigo-400 [animation-delay:120ms]" />
-                            <span className="h-1 w-1 animate-bounce rounded-full bg-indigo-400 [animation-delay:240ms]" />
+                            <span className="h-1 w-1 animate-bounce rounded-full bg-[var(--brand-fill)]" />
+                            <span className="h-1 w-1 animate-bounce rounded-full bg-[var(--brand-fill)] [animation-delay:120ms]" />
+                            <span className="h-1 w-1 animate-bounce rounded-full bg-[var(--brand-fill)] [animation-delay:240ms]" />
                           </span>
                           <span className="truncate">{typingLabel}</span>
                         </span>
@@ -1721,7 +1721,7 @@ export const DoubtChatSystem: React.FC = () => {
                           : `Switch to 1-on-1 Teacher Chat`
                       }
                     >
-                      <ArrowRightLeft className="w-3.5 h-3.5 text-indigo-400" aria-hidden="true" />
+                      <ArrowRightLeft className="w-3.5 h-3.5 text-[var(--brand-ink)]" aria-hidden="true" />
                       <span className="hidden lg:inline">
                         {activeChannel.type === 'student_teacher' ? 'Class Group' : '1-on-1 Teacher'}
                       </span>
@@ -1763,7 +1763,7 @@ export const DoubtChatSystem: React.FC = () => {
                     </>
                   ) : (
                     <span
-                      className="hidden sm:inline-flex rounded-md border border-slate-700 bg-slate-800 px-2.5 py-1.5 text-xs font-semibold text-slate-400"
+                      className="hidden sm:inline-flex rounded-md border border-[var(--line)] bg-[var(--surface-2)] px-2.5 py-1.5 text-xs font-semibold text-[var(--muted)]"
                       title="Group calling is not enabled for class groups"
                     >
                       Group calls off
@@ -1778,7 +1778,7 @@ export const DoubtChatSystem: React.FC = () => {
                       aria-pressed={Boolean(activeChannel.isResolved)}
                     >
                       <CheckCircle2
-                        className={`w-3.5 h-3.5 ${activeChannel.isResolved ? 'text-emerald-400' : ''}`}
+                        className={`w-3.5 h-3.5 ${activeChannel.isResolved ? 'text-[var(--brand-ink)]' : ''}`}
                         aria-hidden="true"
                       />
                       <span className="hidden sm:inline">
@@ -1797,9 +1797,9 @@ export const DoubtChatSystem: React.FC = () => {
               }} className="chat-feed-scroll chat-wallpaper chat-scroll custom-scrollbar flex-1 min-h-0 overflow-y-auto px-3 py-4 sm:px-5">
                 
                 {/* Channel privacy banner (transport-secured + access-controlled; NOT end-to-end encrypted) */}
-                <div className="p-2 rounded-xl bg-slate-900/80 border border-slate-800 text-center max-w-sm mx-auto">
-                  <span className="text-xs text-slate-400 flex items-center justify-center gap-1.5 font-medium">
-                    <Lock className="w-3 h-3 text-amber-400" />
+                <div className="p-2 rounded-xl bg-[var(--surface)] border border-[var(--line)] text-center max-w-sm mx-auto">
+                  <span className="text-xs text-[var(--muted)] flex items-center justify-center gap-1.5 font-medium">
+                    <Lock className="w-3 h-3 text-[var(--warn-ink)]" />
                     <span>
                       {activeChannel.type === 'parent_teacher'
                         ? 'Direct parent-faculty communication link.'
@@ -1815,12 +1815,12 @@ export const DoubtChatSystem: React.FC = () => {
                 </div>
 
                 {currentMessages.length === 0 && (
-                  <div className="mx-auto mt-3 w-full max-w-sm rounded-2xl border border-slate-800/80 bg-slate-900/80 p-5 text-center shadow-sm backdrop-blur-sm">
-                    <div className="mx-auto mb-3 grid h-12 w-12 place-items-center rounded-2xl bg-indigo-600/15 text-indigo-300">
+                  <div className="mx-auto mt-3 w-full max-w-sm rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-5 text-center shadow-sm backdrop-blur-sm">
+                    <div className="mx-auto mb-3 grid h-12 w-12 place-items-center rounded-2xl bg-[var(--brand-fill)] text-[var(--brand-ink)]">
                       <MessageSquare className="h-6 w-6" />
                     </div>
-                    <h3 className="text-sm font-bold text-white">No messages yet</h3>
-                    <p className="mx-auto mt-1 max-w-[17rem] text-xs leading-relaxed text-slate-400">
+                    <h3 className="text-sm font-bold text-[var(--ink)]">No messages yet</h3>
+                    <p className="mx-auto mt-1 max-w-[17rem] text-xs leading-relaxed text-[var(--muted)]">
                       {activeChannel.type === 'student_teacher'
                         ? 'Ask your first doubt — it stays between you and this teacher.'
                         : activeChannel.type === 'class_group'
@@ -1851,7 +1851,7 @@ export const DoubtChatSystem: React.FC = () => {
                   if (item.kind === 'day') {
                     return (
                       <div key={item.key} className="sticky top-0 z-10 flex justify-center py-1.5">
-                        <span className="rounded-full border border-slate-700/70 bg-slate-900/90 px-3 py-1 text-xs font-bold text-slate-300 shadow-sm backdrop-blur-sm">
+                        <span className="rounded-full border border-[var(--line)] bg-[var(--surface)] px-3 py-1 text-xs font-bold text-[var(--ink-2)] shadow-sm backdrop-blur-sm">
                           {item.label}
                         </span>
                       </div>
@@ -1877,7 +1877,7 @@ export const DoubtChatSystem: React.FC = () => {
                             <img
                               src={avatarSrc(msg.senderAvatar) || PLACEHOLDER_IMAGE}
                               alt={msg.senderName}
-                              className="h-8 w-8 rounded-full border border-slate-700/70 object-cover shadow-sm"
+                              className="h-8 w-8 rounded-full border border-[var(--line)] object-cover shadow-sm"
                               referrerPolicy="no-referrer"
                             />
                           )}
@@ -1888,8 +1888,8 @@ export const DoubtChatSystem: React.FC = () => {
                       <div className="relative flex min-w-0 flex-col gap-1">
                         {!isMine && groupStart && (
                           <div className="flex items-center gap-1.5 px-1 text-xs">
-                            <span className="font-bold text-slate-200">{msg.senderName}</span>
-                            <span className="rounded-md bg-slate-800/90 px-1.5 py-0.5 text-xs font-semibold capitalize text-slate-400">
+                            <span className="font-bold text-[var(--ink)]">{msg.senderName}</span>
+                            <span className="rounded-md bg-[var(--surface-2)] px-1.5 py-0.5 text-xs font-semibold capitalize text-[var(--muted)]">
                               {msg.senderRole}
                             </span>
                           </div>
@@ -1898,8 +1898,8 @@ export const DoubtChatSystem: React.FC = () => {
                         <div
                           className={`relative px-3 py-2 text-sm leading-relaxed shadow-sm ${
                             isMine
-                              ? `bg-indigo-600 text-white ${groupStart ? 'rounded-2xl rounded-tr-md' : 'rounded-2xl'}`
-                              : `border border-slate-700/70 bg-slate-800 text-slate-100 ${groupStart ? 'rounded-2xl rounded-tl-md' : 'rounded-2xl'}`
+                              ? `bg-[var(--brand-fill)] text-[var(--on-brand)] ${groupStart ? 'rounded-2xl rounded-tr-md' : 'rounded-2xl'}`
+                              : `border border-[var(--line)] bg-[var(--surface-2)] text-[var(--ink)] ${groupStart ? 'rounded-2xl rounded-tl-md' : 'rounded-2xl'}`
                           }`}
                           onTouchStart={() => {
                             clearLongPress();
@@ -1917,8 +1917,8 @@ export const DoubtChatSystem: React.FC = () => {
                             <div
                               className={`mb-1.5 rounded-lg border-l-2 px-2 py-1 text-xs leading-snug ${
                                 isMine
-                                  ? 'border-white/45 bg-white/10 text-white/90'
-                                  : 'border-indigo-400 bg-slate-900/70 text-slate-300'
+                                  ? 'border-[var(--line)] bg-[var(--surface)] text-[var(--ink)]'
+                                  : 'border-[var(--brand)] bg-[var(--surface)] text-[var(--ink-2)]'
                               }`}
                             >
                               <span className="block font-bold">{msg.replyTo.senderName}</span>
@@ -1928,7 +1928,7 @@ export const DoubtChatSystem: React.FC = () => {
 
                           {/* Text message */}
                           {msg.isDeleted ? (
-                            <p className="whitespace-pre-line text-sm italic text-slate-400/90">
+                            <p className="whitespace-pre-line text-sm italic text-[var(--muted)]">
                               This message was deleted.
                             </p>
                           ) : editingMessage?.id === msg.id ? (
@@ -1944,7 +1944,7 @@ export const DoubtChatSystem: React.FC = () => {
                                   }
                                   if (e.key === 'Escape') setEditingMessage(null);
                                 }}
-                                className="w-full text-sm px-2 py-1.5 rounded-lg bg-slate-950 border border-indigo-500/50 text-white focus:outline-none"
+                                className="w-full text-sm px-2 py-1.5 rounded-lg bg-[var(--bg)] border border-[var(--brand)] text-[var(--ink)] focus:outline-none"
                               />
                               <div className="flex items-center justify-end gap-1.5 text-xs">
                                 <Button variant="ghost" onClick={() => setEditingMessage(null)}>
@@ -1969,7 +1969,7 @@ export const DoubtChatSystem: React.FC = () => {
 
                           {/* Render Multimedia Attachments (a recalled message keeps nothing) */}
                           {!msg.isDeleted && msg.attachments && msg.attachments.length > 0 && (
-                            <div className="mt-2 space-y-2 border-t border-black/10 pt-2 dark:border-white/15">
+                            <div className="mt-2 space-y-2 border-t border-[var(--line)] pt-2 dark:border-[var(--line)]">
                               {msg.attachments.map((att) => {
                                 // 1. Audio Note
                                 if (att.type === 'audio') {
@@ -1997,7 +1997,7 @@ export const DoubtChatSystem: React.FC = () => {
                                           setActiveLightboxMedia(att);
                                         }
                                       }}
-                                      className="cursor-pointer group/img relative rounded-xl overflow-hidden border border-slate-700"
+                                      className="cursor-pointer group/img relative rounded-xl overflow-hidden border border-[var(--line)]"
                                     >
                                       <img
                                         src={att.previewUrl || att.mediaUrl}
@@ -2017,11 +2017,11 @@ export const DoubtChatSystem: React.FC = () => {
                                           });
                                         }}
                                       />
-                                      <div className="absolute inset-0 bg-black/40 opacity-0 group-hover/img:opacity-100 transition-opacity flex items-center justify-center text-white text-xs font-bold gap-1">
+                                      <div className="absolute inset-0 bg-[var(--ink)] opacity-0 group-hover/img:opacity-100 transition-opacity flex items-center justify-center text-[var(--on-brand)] text-xs font-bold gap-1">
                                         <span>Click to Zoom</span>
                                       </div>
                                       {att.title && (
-                                        <div className="p-1.5 bg-slate-950/80 text-xs text-slate-300 font-semibold truncate">
+                                        <div className="p-1.5 bg-[var(--bg)] text-xs text-[var(--ink-2)] font-semibold truncate">
                                           📷 {att.title}
                                         </div>
                                       )}
@@ -2043,7 +2043,7 @@ export const DoubtChatSystem: React.FC = () => {
                                           setActiveLightboxMedia(att);
                                         }
                                       }}
-                                      className="cursor-pointer relative rounded-xl overflow-hidden border border-slate-700 bg-slate-950 group/vid"
+                                      className="cursor-pointer relative rounded-xl overflow-hidden border border-[var(--line)] bg-[var(--bg)] group/vid"
                                     >
                                       <img
                                         src={att.previewUrl || PLACEHOLDER_IMAGE}
@@ -2052,14 +2052,14 @@ export const DoubtChatSystem: React.FC = () => {
                                         referrerPolicy="no-referrer"
                                       />
                                       <div className="absolute inset-0 flex items-center justify-center">
-                                        <div className="w-10 h-10 rounded-full bg-indigo-600/90 text-white flex items-center justify-center shadow-lg group-hover/vid:scale-110 transition-transform">
+                                        <div className="w-10 h-10 rounded-full bg-[var(--brand-fill)] text-[var(--on-brand)] flex items-center justify-center shadow-lg group-hover/vid:scale-110 transition-transform">
                                           <Play className="w-5 h-5 fill-current ml-0.5" />
                                         </div>
                                       </div>
-                                      <div className="absolute bottom-0 inset-x-0 p-1.5 bg-slate-950/80 flex items-center justify-between text-xs text-white">
+                                      <div className="absolute bottom-0 inset-x-0 p-1.5 bg-[var(--bg)] flex items-center justify-between text-xs text-[var(--ink)]">
                                         <span className="font-semibold truncate">{att.title}</span>
                                         {/* Only show a duration we actually know — never a fake "02:40". */}
-                                        {att.duration && <span className="font-mono text-indigo-300">{att.duration}</span>}
+                                        {att.duration && <span className="font-mono text-[var(--brand-ink)]">{att.duration}</span>}
                                       </div>
                                     </div>
                                   );
@@ -2070,15 +2070,15 @@ export const DoubtChatSystem: React.FC = () => {
                                   return (
                                     <div
                                       key={att.id}
-                                      className="p-3 rounded-xl bg-slate-950/80 border border-amber-500/30 text-amber-200 flex items-center justify-between gap-3 shadow-inner"
+                                      className="p-3 rounded-xl bg-[var(--bg)] border border-[var(--line-2)] text-[var(--warn-ink)] flex items-center justify-between gap-3 shadow-inner"
                                     >
                                       <div className="flex items-center gap-2.5 min-w-0">
-                                        <div className="w-9 h-9 rounded-lg bg-amber-500/20 flex items-center justify-center text-amber-400 shrink-0">
+                                        <div className="w-9 h-9 rounded-lg bg-[var(--warn-ink)] flex items-center justify-center text-[var(--warn-ink)] shrink-0">
                                           <FileText className="w-5 h-5" />
                                         </div>
                                         <div className="min-w-0">
-                                          <p className="text-xs font-bold text-white truncate">{att.title}</p>
-                                          <span className="text-xs text-slate-400 font-mono">
+                                          <p className="text-xs font-bold text-[var(--ink)] truncate">{att.title}</p>
+                                          <span className="text-xs text-[var(--muted)] font-mono">
                                             {att.fileSize || 'PDF Document'}
                                           </span>
                                         </div>
@@ -2091,7 +2091,7 @@ export const DoubtChatSystem: React.FC = () => {
                                           target="_blank"
                                           rel="noopener noreferrer"
                                           download={att.title}
-                                          className="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 text-xs font-bold inline-flex items-center"
+                                          className="p-1.5 rounded-lg bg-[var(--surface-2)] hover:bg-[var(--surface-3)] text-[var(--warn-ink)] text-xs font-bold inline-flex items-center"
                                           title="Download/View PDF"
                                         >
                                           <Download className="w-3.5 h-3.5" />
@@ -2106,13 +2106,13 @@ export const DoubtChatSystem: React.FC = () => {
                                   return (
                                     <div
                                       key={att.id}
-                                      className="p-3 rounded-xl bg-slate-950/90 border border-indigo-500/40 text-slate-200 space-y-1.5"
+                                      className="p-3 rounded-xl bg-[var(--bg)] border border-[var(--brand)] text-[var(--ink)] space-y-1.5"
                                     >
-                                      <div className="flex items-center gap-1.5 text-xs font-bold text-indigo-400 uppercase tracking-wider">
+                                      <div className="flex items-center gap-1.5 text-xs font-bold text-[var(--brand-ink)] uppercase tracking-wider">
                                         <Code2 className="w-3.5 h-3.5" />
                                         <span>{att.title}</span>
                                       </div>
-                                      <div className="font-mono text-xs bg-slate-900 p-2.5 rounded-lg text-emerald-300 font-bold border border-slate-800 select-all">
+                                      <div className="font-mono text-xs bg-[var(--surface)] p-2.5 rounded-lg text-[var(--brand-ink)] font-bold border border-[var(--line)] select-all">
                                         {att.content}
                                       </div>
                                     </div>
@@ -2124,13 +2124,13 @@ export const DoubtChatSystem: React.FC = () => {
                                   return (
                                     <div
                                       key={att.id}
-                                      className="p-3 rounded-xl bg-slate-950/90 border border-blue-500/40 text-slate-300 space-y-1.5"
+                                      className="p-3 rounded-xl bg-[var(--bg)] border border-[var(--brand)] text-[var(--ink-2)] space-y-1.5"
                                     >
-                                      <div className="flex items-center gap-1.5 text-xs font-bold text-blue-400 uppercase tracking-wider">
+                                      <div className="flex items-center gap-1.5 text-xs font-bold text-[var(--brand-ink)] uppercase tracking-wider">
                                         <HelpCircle className="w-3.5 h-3.5" />
                                         <span>{att.title}</span>
                                       </div>
-                                      <p className="text-xs text-slate-300 bg-slate-900 p-2 rounded-lg border border-slate-800 font-sans">
+                                      <p className="text-xs text-[var(--ink-2)] bg-[var(--surface)] p-2 rounded-lg border border-[var(--line)] font-sans">
                                         &ldquo;{att.content}&rdquo;
                                       </p>
                                     </div>
@@ -2145,22 +2145,22 @@ export const DoubtChatSystem: React.FC = () => {
                           {/* Message time, ticks and the actions trigger */}
                           <div
                             className={`mt-1 flex items-center gap-1.5 text-xs ${
-                              isMine ? 'justify-end text-slate-300' : 'justify-start text-slate-400'
+                              isMine ? 'justify-end text-[var(--ink-2)]' : 'justify-start text-[var(--muted)]'
                             }`}
                           >
                             {copiedId === msg.id && (
-                              <span className="font-bold text-emerald-400">Copied</span>
+                              <span className="font-bold text-[var(--brand-ink)]">Copied</span>
                             )}
                             <span>{msg.timestamp}</span>
                             {msg.isEdited && <span className="italic opacity-80">(edited)</span>}
                             {isMine &&
                               (failedSet.has(msg.id) ? (
                                 <span
-                                  className="flex items-center gap-1 text-rose-300"
+                                  className="flex items-center gap-1 text-[var(--danger)]"
                                   title="Not delivered — this message never reached the server"
                                   aria-label="Not delivered"
                                 >
-                                  <AlertTriangle className="h-3.5 w-3.5 text-rose-300" />
+                                  <AlertTriangle className="h-3.5 w-3.5 text-[var(--danger)]" />
                                   <span className="text-xs font-bold uppercase tracking-wide">Not sent</span>
                                   <Button variant="ghost" onClick={retryChatSync} className="px-1 py-0 min-h-0">
                                     <span className="underline decoration-dotted">Retry</span>
@@ -2168,7 +2168,7 @@ export const DoubtChatSystem: React.FC = () => {
                                 </span>
                               ) : (
                                 <span title="Delivered to the server" aria-label="Delivered">
-                                  <Check className="h-3.5 w-3.5 text-emerald-300" />
+                                  <Check className="h-3.5 w-3.5 text-[var(--brand-ink)]" />
                                 </span>
                               ))}
                             {!msg.isDeleted && (
@@ -2206,7 +2206,7 @@ export const DoubtChatSystem: React.FC = () => {
                             />
                             <div
                               role="menu"
-                              className={`chat-pop absolute bottom-full z-50 mb-1.5 w-60 max-w-[calc(100vw-1.5rem)] rounded-2xl border border-slate-700 bg-slate-900 p-2 shadow-2xl ${
+                              className={`chat-pop absolute bottom-full z-50 mb-1.5 w-60 max-w-[calc(100vw-1.5rem)] rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-2 shadow-2xl ${
                                 isMine ? 'right-0' : 'left-0'
                               }`}
                             >
@@ -2228,7 +2228,7 @@ export const DoubtChatSystem: React.FC = () => {
                                   </Button>
                                 ))}
                               </div>
-                              <div className="my-1 h-px bg-slate-800" />
+                              <div className="my-1 h-px bg-[var(--surface-2)]" />
                               <MenuAction
                                 icon={Reply}
                                 label="Reply"
@@ -2296,8 +2296,8 @@ export const DoubtChatSystem: React.FC = () => {
                                 data-glyph-cell=""
                                 className={`${GLYPH_CELL} h-7 w-auto min-w-7 gap-0.5 rounded-full border px-1.5 text-xs shadow-xs ${
                                   r.mine
-                                    ? 'border-indigo-500/50 bg-indigo-600/25 text-slate-100'
-                                    : 'border-slate-700 bg-slate-800 text-slate-200'
+                                    ? 'border-[var(--brand)] bg-[var(--brand-fill)] text-[var(--ink)]'
+                                    : 'border-[var(--line)] bg-[var(--surface-2)] text-[var(--ink)]'
                                 }`} stateful>
                                 <span aria-hidden="true">{r.emoji}</span>
                                 {r.count > 1 && <span className="text-xs" aria-hidden="true">{r.count}</span>}
@@ -2313,7 +2313,7 @@ export const DoubtChatSystem: React.FC = () => {
               </div>
 
               {/* ================= INPUT FOOTER (WhatsApp / Insta Style) ================= */}
-              <div className="relative z-20 shrink-0 border-t border-slate-800 bg-slate-950 px-2.5 pt-2.5 safe-area-pb sm:px-3 sm:pt-3">
+              <div className="relative z-20 shrink-0 border-t border-[var(--line)] bg-[var(--bg)] px-2.5 pt-2.5 safe-area-pb sm:px-3 sm:pt-3">
                 {/* Jump-to-latest floats over the feed. It used to be a strip
                     between the feed and the composer, which shoved the whole
                     input bar down every time a message arrived while you were
@@ -2325,14 +2325,14 @@ export const DoubtChatSystem: React.FC = () => {
                     aria-label="New messages — jump to latest"
                     className="absolute -top-12 left-1/2 z-30 -translate-x-1/2"
                   >
-                    <ChevronDown className="h-3.5 w-3.5 text-indigo-400" aria-hidden="true" />
+                    <ChevronDown className="h-3.5 w-3.5 text-[var(--brand-ink)]" aria-hidden="true" />
                     <span>New messages</span>
                   </Button>
                 )}
                 {/* Mic unavailable notice — never pretend a recording happened */}
                 {micError && (
-                  <div className="mb-2 p-2 rounded-xl bg-amber-950/50 border border-amber-500/40 text-amber-200 text-xs flex items-start gap-2">
-                    <Mic className="w-3.5 h-3.5 text-amber-400 shrink-0 mt-0.5" />
+                  <div className="mb-2 p-2 rounded-xl bg-[var(--warn-soft)] border border-[var(--line-2)] text-[var(--warn-ink)] text-xs flex items-start gap-2">
+                    <Mic className="w-3.5 h-3.5 text-[var(--warn-ink)] shrink-0 mt-0.5" />
                     <span className="flex-1">{micError}</span>
                     <Button
                       variant="ghost"
@@ -2347,8 +2347,8 @@ export const DoubtChatSystem: React.FC = () => {
                 )}
                 {/* Delivery failure — the other person did NOT get these */}
                 {chatSyncError && (
-                  <div className="flex items-center gap-2.5 p-2.5 mb-2 rounded-xl bg-rose-950/50 border border-rose-500/40 text-rose-300 text-xs">
-                    <AlertTriangle className="w-4 h-4 text-rose-300 shrink-0" />
+                  <div className="flex items-center gap-2.5 p-2.5 mb-2 rounded-xl bg-[var(--accent-soft)] border border-[var(--danger)] text-[var(--danger)] text-xs">
+                    <AlertTriangle className="w-4 h-4 text-[var(--danger)] shrink-0" />
                     <p className="flex-1 min-w-0">
                       <strong>Message not delivered.</strong> {chatSyncError.message} It is saved on
                       this device — retry when the connection is back.
@@ -2361,11 +2361,11 @@ export const DoubtChatSystem: React.FC = () => {
 
                 {/* Voice Note Recording Live Bar */}
                 {isVoiceRecording ? (
-                  <div className="flex items-center justify-between gap-3 p-2 bg-rose-950/60 border border-rose-500/40 rounded-2xl animate-pulse">
-                    <div className="flex items-center gap-2 text-rose-300 text-xs font-bold">
-                      <Mic className="w-4 h-4 text-rose-400 animate-bounce" />
+                  <div className="flex items-center justify-between gap-3 p-2 bg-[var(--accent-soft)] border border-[var(--danger)] rounded-2xl animate-pulse">
+                    <div className="flex items-center gap-2 text-[var(--danger)] text-xs font-bold">
+                      <Mic className="w-4 h-4 text-[var(--danger)] animate-bounce" />
                       <span>Recording Voice Note...</span>
-                      <span className="font-mono text-white">
+                      <span className="font-mono text-[var(--ink)]">
                         00:{recordingSeconds < 10 ? '0' : ''}{recordingSeconds}
                       </span>
                     </div>
@@ -2383,13 +2383,13 @@ export const DoubtChatSystem: React.FC = () => {
                   <>
                     {/* The message this one is replying to */}
                     {replyTo && (
-                      <div className="mb-2 flex items-start gap-2 rounded-xl border-l-2 border-indigo-500 bg-slate-900 px-3 py-2">
-                        <Reply className="mt-0.5 h-3.5 w-3.5 shrink-0 text-indigo-400" />
+                      <div className="mb-2 flex items-start gap-2 rounded-xl border-l-2 border-[var(--brand)] bg-[var(--surface)] px-3 py-2">
+                        <Reply className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--brand-ink)]" />
                         <div className="min-w-0 flex-1">
-                          <p className="truncate text-xs font-bold text-indigo-300">
+                          <p className="truncate text-xs font-bold text-[var(--brand-ink)]">
                             Replying to {replyTo.senderName}
                           </p>
-                          <p className="truncate text-xs text-slate-400">{replyTo.text}</p>
+                          <p className="truncate text-xs text-[var(--muted)]">{replyTo.text}</p>
                         </div>
                         <Button
                           variant="ghost"
@@ -2442,7 +2442,7 @@ export const DoubtChatSystem: React.FC = () => {
                               className="fixed inset-0 z-30 cursor-default"
                               onClick={() => setShowEmojiPicker(false)}
                             />
-                            <div className="chat-pop absolute bottom-full left-0 z-40 mb-2 w-[15.5rem] max-w-[calc(100vw-1.5rem)] rounded-2xl border border-slate-700 bg-slate-900 p-2 shadow-2xl">
+                            <div className="chat-pop absolute bottom-full left-0 z-40 mb-2 w-[15.5rem] max-w-[calc(100vw-1.5rem)] rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-2 shadow-2xl">
                               <div className="grid grid-cols-6 gap-1">
                                 {EMOJI_CHOICES.map((emoji) => (
                                   <Button variant="ghost"
@@ -2485,10 +2485,10 @@ export const DoubtChatSystem: React.FC = () => {
                             }
                             if (e.key === 'Escape' && replyTo) setReplyTo(null);
                           }}
-                          className="custom-scrollbar max-h-32 min-h-[2.5rem] w-full resize-none rounded-2xl border border-slate-800 bg-slate-900 px-4 py-2.5 text-sm leading-relaxed text-white placeholder-slate-500 focus:border-indigo-500 focus:outline-none"
+                          className="custom-scrollbar max-h-32 min-h-[2.5rem] w-full resize-none rounded-2xl border border-[var(--line)] bg-[var(--surface)] px-4 py-2.5 text-sm leading-relaxed text-[var(--ink)] placeholder:text-[var(--muted)] focus:border-[var(--brand)] focus:outline-none"
                         />
                         {inputText.length > 1800 && (
-                          <span className="absolute -top-2 right-3 rounded-full bg-slate-800 px-1.5 py-0.5 text-xs font-bold text-amber-300">
+                          <span className="absolute -top-2 right-3 rounded-full bg-[var(--surface-2)] px-1.5 py-0.5 text-xs font-bold text-[var(--warn-ink)]">
                             {2000 - inputText.length} left
                           </span>
                         )}
@@ -2528,12 +2528,12 @@ export const DoubtChatSystem: React.FC = () => {
               </div>
             </>
           ) : (
-            <div className="chat-wallpaper flex flex-1 flex-col items-center justify-center p-8 text-center text-slate-500">
-              <div className="mb-4 grid h-16 w-16 place-items-center rounded-3xl bg-gradient-to-tr from-indigo-600/25 to-purple-600/20 ring-1 ring-inset ring-indigo-500/30">
-                <MessageSquare className="h-8 w-8 text-indigo-300" />
+            <div className="chat-wallpaper flex flex-1 flex-col items-center justify-center p-8 text-center text-[var(--muted)]">
+              <div className="mb-4 grid h-16 w-16 place-items-center rounded-3xl bg-gradient-to-tr from-[var(--brand)] to-[var(--phys)] ring-1 ring-inset ring-[color:var(--brand)]">
+                <MessageSquare className="h-8 w-8 text-[var(--brand-ink)]" />
               </div>
-              <h3 className="mb-1 text-sm font-bold text-slate-300">Select a Conversation</h3>
-              <p className="max-w-xs text-xs leading-relaxed text-slate-500">
+              <h3 className="mb-1 text-sm font-bold text-[var(--ink-2)]">Select a Conversation</h3>
+              <p className="max-w-xs text-xs leading-relaxed text-[var(--muted)]">
                 Choose a chat from the left sidebar to start messaging.
               </p>
             </div>
@@ -2545,11 +2545,11 @@ export const DoubtChatSystem: React.FC = () => {
 
       {/* MODAL 1: Multimedia Attachment Form Modal */}
       {isAttachModalOpen && (
-        <div className="fixed inset-0 bg-black/80 backdrop-blur-xs z-50 flex items-center justify-center p-4">
-          <div className="animate-scaleUp max-h-[90vh] overflow-y-auto custom-scrollbar bg-slate-900 border border-slate-800 rounded-3xl max-w-md w-full p-5 space-y-4 shadow-2xl">
-            <div className="flex items-center justify-between pb-2 border-b border-slate-800">
-              <h3 className="text-sm font-black text-white flex items-center gap-2">
-                <Paperclip className="w-4 h-4 text-indigo-400" />
+        <div className="fixed inset-0 bg-[var(--ink)] backdrop-blur-xs z-50 flex items-center justify-center p-4">
+          <div className="animate-scaleUp max-h-[90vh] overflow-y-auto custom-scrollbar bg-[var(--surface)] border border-[var(--line)] rounded-3xl max-w-md w-full p-5 space-y-4 shadow-2xl">
+            <div className="flex items-center justify-between pb-2 border-b border-[var(--line)]">
+              <h3 className="text-sm font-black text-[var(--ink)] flex items-center gap-2">
+                <Paperclip className="w-4 h-4 text-[var(--brand-ink)]" />
                 <span>Add Rich Attachment to Doubt</span>
               </h3>
               <Button
@@ -2569,11 +2569,11 @@ export const DoubtChatSystem: React.FC = () => {
             {/* Attachment Type Chooser */}
             <div className="grid grid-cols-3 gap-2 sm:grid-cols-5">
               {([
-                { type: 'image', label: 'Photo/Img', icon: ImageIcon, color: 'text-sky-400 bg-sky-950/60' },
-                { type: 'video', label: 'Video Clip', icon: Video, color: 'text-indigo-400 bg-indigo-950/60' },
-                { type: 'file', label: 'PDF Doc', icon: FileText, color: 'text-amber-400 bg-amber-950/60' },
-                { type: 'formula', label: 'Formula', icon: Code2, color: 'text-emerald-400 bg-emerald-950/60' },
-                { type: 'question', label: 'CBT PYQ', icon: HelpCircle, color: 'text-purple-400 bg-purple-950/60' },
+                { type: 'image', label: 'Photo/Img', icon: ImageIcon, color: 'text-[var(--brand-ink)] bg-[var(--brand-soft)]' },
+                { type: 'video', label: 'Video Clip', icon: Video, color: 'text-[var(--brand-ink)] bg-[var(--brand-soft)]' },
+                { type: 'file', label: 'PDF Doc', icon: FileText, color: 'text-[var(--warn-ink)] bg-[var(--warn-soft)]' },
+                { type: 'formula', label: 'Formula', icon: Code2, color: 'text-[var(--brand-ink)] bg-[var(--brand-soft)]' },
+                { type: 'question', label: 'CBT PYQ', icon: HelpCircle, color: 'text-[var(--phys-ink)] bg-[var(--phys-soft)]' },
               ] as const).map((item) => {
                 const Icon = item.icon;
                 const isSel = selectedAttachType === item.type;
@@ -2605,9 +2605,9 @@ export const DoubtChatSystem: React.FC = () => {
 
             {/* Dynamic input fields based on chosen type */}
             {selectedAttachType === 'image' && (
-              <div className="space-y-3 p-3 bg-slate-950 rounded-2xl border border-slate-800 text-xs">
-                <h4 className="font-bold text-white flex items-center gap-1.5">
-                  <ImageIcon className="w-4 h-4 text-sky-400" />
+              <div className="space-y-3 p-3 bg-[var(--bg)] rounded-2xl border border-[var(--line)] text-xs">
+                <h4 className="font-bold text-[var(--ink)] flex items-center gap-1.5">
+                  <ImageIcon className="w-4 h-4 text-[var(--brand-ink)]" />
                   <span>Attach Photo / Handwritten Diagram</span>
                 </h4>
                 <div className="space-y-2">
@@ -2616,7 +2616,7 @@ export const DoubtChatSystem: React.FC = () => {
                     placeholder="Diagram Caption (e.g. Ray Optics Prism Refraction)"
                     value={customTitle}
                     onChange={(e) => setCustomTitle(e.target.value)}
-                    className="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-xl text-white placeholder-slate-500"
+                    className="w-full px-3 py-2 bg-[var(--surface)] border border-[var(--line)] rounded-xl text-[var(--ink)] placeholder:text-[var(--muted)]"
                   />
                   {renderFilePicker('image/*', 'an image')}
                 </div>
@@ -2624,9 +2624,9 @@ export const DoubtChatSystem: React.FC = () => {
             )}
 
             {selectedAttachType === 'video' && (
-              <div className="space-y-3 p-3 bg-slate-950 rounded-2xl border border-slate-800 text-xs">
-                <h4 className="font-bold text-white flex items-center gap-1.5">
-                  <Video className="w-4 h-4 text-indigo-400" />
+              <div className="space-y-3 p-3 bg-[var(--bg)] rounded-2xl border border-[var(--line)] text-xs">
+                <h4 className="font-bold text-[var(--ink)] flex items-center gap-1.5">
+                  <Video className="w-4 h-4 text-[var(--brand-ink)]" />
                   <span>Attach Concept Explanation Video</span>
                 </h4>
                 <div className="space-y-2">
@@ -2635,7 +2635,7 @@ export const DoubtChatSystem: React.FC = () => {
                     placeholder="Video Title (e.g. Young Double Slit 3D Animation)"
                     value={customTitle}
                     onChange={(e) => setCustomTitle(e.target.value)}
-                    className="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-xl text-white placeholder-slate-500"
+                    className="w-full px-3 py-2 bg-[var(--surface)] border border-[var(--line)] rounded-xl text-[var(--ink)] placeholder:text-[var(--muted)]"
                   />
                   {renderFilePicker('video/*', 'a video clip')}
                 </div>
@@ -2643,9 +2643,9 @@ export const DoubtChatSystem: React.FC = () => {
             )}
 
             {selectedAttachType === 'file' && (
-              <div className="space-y-3 p-3 bg-slate-950 rounded-2xl border border-slate-800 text-xs">
-                <h4 className="font-bold text-white flex items-center gap-1.5">
-                  <FileText className="w-4 h-4 text-amber-400" />
+              <div className="space-y-3 p-3 bg-[var(--bg)] rounded-2xl border border-[var(--line)] text-xs">
+                <h4 className="font-bold text-[var(--ink)] flex items-center gap-1.5">
+                  <FileText className="w-4 h-4 text-[var(--warn-ink)]" />
                   <span>Attach Document / PDF Notes</span>
                 </h4>
                 <div className="space-y-2">
@@ -2654,7 +2654,7 @@ export const DoubtChatSystem: React.FC = () => {
                     placeholder="Document Name (e.g. Ray_Optics_High_Yield_Notes.pdf)"
                     value={customTitle}
                     onChange={(e) => setCustomTitle(e.target.value)}
-                    className="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-xl text-white placeholder-slate-500"
+                    className="w-full px-3 py-2 bg-[var(--surface)] border border-[var(--line)] rounded-xl text-[var(--ink)] placeholder:text-[var(--muted)]"
                   />
                   {renderFilePicker('.pdf,application/pdf', 'a PDF document')}
                 </div>
@@ -2662,9 +2662,9 @@ export const DoubtChatSystem: React.FC = () => {
             )}
 
             {selectedAttachType === 'formula' && (
-              <div className="space-y-3 p-3 bg-slate-950 rounded-2xl border border-slate-800 text-xs">
-                <h4 className="font-bold text-white flex items-center gap-1.5">
-                  <Code2 className="w-4 h-4 text-emerald-400" />
+              <div className="space-y-3 p-3 bg-[var(--bg)] rounded-2xl border border-[var(--line)] text-xs">
+                <h4 className="font-bold text-[var(--ink)] flex items-center gap-1.5">
+                  <Code2 className="w-4 h-4 text-[var(--brand-ink)]" />
                   <span>Attach Mathematical Formula / LaTeX</span>
                 </h4>
                 <div className="space-y-2">
@@ -2673,29 +2673,29 @@ export const DoubtChatSystem: React.FC = () => {
                     placeholder="Formula Name (e.g. Lens Maker Formula in Medium)"
                     value={customTitle}
                     onChange={(e) => setCustomTitle(e.target.value)}
-                    className="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-xl text-white placeholder-slate-500"
+                    className="w-full px-3 py-2 bg-[var(--surface)] border border-[var(--line)] rounded-xl text-[var(--ink)] placeholder:text-[var(--muted)]"
                   />
                   <textarea
                     rows={2}
                     placeholder="LaTeX equation (e.g. 1/f = (μ_lens/μ_med - 1) × (1/R₁ - 1/R₂))"
                     value={customContent}
                     onChange={(e) => setCustomContent(e.target.value)}
-                    className="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-xl text-emerald-300 font-mono text-xs placeholder-slate-600"
+                    className="w-full px-3 py-2 bg-[var(--surface)] border border-[var(--line)] rounded-xl text-[var(--brand-ink)] font-mono text-xs placeholder:text-[var(--muted)]"
                   />
                 </div>
               </div>
             )}
 
             {selectedAttachType === 'question' && (
-              <div className="space-y-3 p-3 bg-slate-950 rounded-2xl border border-slate-800 text-xs">
-                <h4 className="font-bold text-white flex items-center gap-1.5">
-                  <HelpCircle className="w-4 h-4 text-purple-400" />
+              <div className="space-y-3 p-3 bg-[var(--bg)] rounded-2xl border border-[var(--line)] text-xs">
+                <h4 className="font-bold text-[var(--ink)] flex items-center gap-1.5">
+                  <HelpCircle className="w-4 h-4 text-[var(--phys-ink)]" />
                   <span>Attach CBT Test Question Reference</span>
                 </h4>
                 <select
                   value={selectedQuestionId}
                   onChange={(e) => setSelectedQuestionId(e.target.value)}
-                  className="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-xl text-white"
+                  className="w-full px-3 py-2 bg-[var(--surface)] border border-[var(--line)] rounded-xl text-[var(--ink)]"
                 >
                   {questions.map((q) => (
                     <option key={q.id} value={q.id}>
@@ -2708,19 +2708,19 @@ export const DoubtChatSystem: React.FC = () => {
 
             {/* Optional message input */}
             <div className="space-y-1">
-              <label className="text-xs font-bold text-slate-400">Add a caption / note:</label>
+              <label className="text-xs font-bold text-[var(--muted)]">Add a caption / note:</label>
               <input
                 type="text"
                 maxLength={2000}
                 placeholder="Type your remarks..."
                 value={inputText}
                 onChange={(e) => setInputText(e.target.value)}
-                className="w-full px-3.5 py-2 bg-slate-950 border border-slate-800 rounded-xl text-xs text-white placeholder-slate-600"
+                className="w-full px-3.5 py-2 bg-[var(--bg)] border border-[var(--line)] rounded-xl text-xs text-[var(--ink)] placeholder:text-[var(--muted)]"
               />
             </div>
 
             {/* Modal Actions */}
-            <div className="flex items-center justify-end gap-2 pt-2 border-t border-slate-800">
+            <div className="flex items-center justify-end gap-2 pt-2 border-t border-[var(--line)]">
               <Button
                 variant="secondary"
                 onClick={() => {
@@ -2739,7 +2739,7 @@ export const DoubtChatSystem: React.FC = () => {
                 {isUploadingAttachment ? (
                   <>
                     <span
-                      className="w-3.5 h-3.5 rounded-full border-2 border-white/30 border-t-white animate-spin"
+                      className="w-3.5 h-3.5 rounded-full border-2 border-[var(--line)] border-t-white animate-spin"
                       aria-hidden="true"
                     />
                     <span>Uploading…</span>
@@ -2818,14 +2818,14 @@ export const DoubtChatSystem: React.FC = () => {
       {/* MODAL 6: Why a call cannot start right now (demo mode, nobody to ring,
           or a media error). Honest notice — never a fake in-call screen. */}
       {callNotice && (
-        <div className="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="bg-slate-900 border border-slate-700 rounded-2xl max-w-sm w-full p-6 text-center space-y-4 shadow-2xl">
-            <div className="w-12 h-12 mx-auto rounded-full bg-indigo-500/15 border border-indigo-500/30 flex items-center justify-center">
-              <Phone className="w-6 h-6 text-indigo-400" />
+        <div className="fixed inset-0 bg-[var(--ink)] backdrop-blur-sm z-50 flex items-center justify-center p-4">
+          <div className="bg-[var(--surface)] border border-[var(--line)] rounded-2xl max-w-sm w-full p-6 text-center space-y-4 shadow-2xl">
+            <div className="w-12 h-12 mx-auto rounded-full bg-[var(--brand-fill)] border border-[var(--brand)] flex items-center justify-center">
+              <Phone className="w-6 h-6 text-[var(--brand-ink)]" />
             </div>
             <div>
-              <h3 className="text-base font-black text-white">Call nahi ho sakta abhi</h3>
-              <p className="text-xs text-slate-400 mt-1">{callNotice}</p>
+              <h3 className="text-base font-black text-[var(--ink)]">Call nahi ho sakta abhi</h3>
+              <p className="text-xs text-[var(--muted)] mt-1">{callNotice}</p>
             </div>
             <Button variant="primary" onClick={() => setCallNotice(null)} className="px-5">
               Back to chat
