@@ -1616,8 +1616,8 @@ export const DoubtChatSystem: React.FC = () => {
           {activeChannel ? (
             <>
               {/* WhatsApp/Instagram Style Header */}
-              <div className="flex shrink-0 items-center justify-between gap-2 border-b border-[var(--line)] bg-[var(--bg)] px-2.5 py-2.5 shadow-md z-10 sm:gap-3 sm:px-4 sm:py-3">
-                <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
+              <div className="flex shrink-0 flex-wrap items-center justify-between gap-x-3 gap-y-2 border-b border-[var(--line)] bg-[var(--bg)] px-2.5 py-2.5 shadow-md z-10 sm:px-4 sm:py-3">
+                <div className="flex min-w-0 flex-1 items-center gap-2.5 sm:gap-3">
                   {/* Back button for mobile */}
                   <Button
                     variant="secondary"
@@ -1726,8 +1726,11 @@ export const DoubtChatSystem: React.FC = () => {
                   </div>
                 </div>
 
-                {/* Right Action Icons & Personal ↔ Group Toggle */}
-                <div className="flex shrink-0 items-center gap-1.5">
+                {/* Right Action Icons & Personal ↔ Group Toggle. The row wraps
+                    instead of overlapping the title when the desk is narrow:
+                    the action cluster is wider than the conversation column on
+                    a laptop once the rail and the thread list are both open. */}
+                <div className="flex shrink-0 flex-wrap items-center justify-end gap-1.5">
                   {/* 1-Click Switcher: Personal Doubt ↔ Class Group */}
                   {(activeChannel.type === 'student_teacher' || activeChannel.type === 'class_group') && (
                     <Button
