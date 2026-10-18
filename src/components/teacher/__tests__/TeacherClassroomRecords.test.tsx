@@ -71,8 +71,8 @@ const students: EnrolledStudent[] = [
   { studentId: 'SC-2', studentName: 'Zoya Khan', batchId: 'b1', enrolledAt: '2026-01-01' },
 ];
 
-const test = (id: string, title: string): Test =>
-  ({ id, title, questions: [], durationMinutes: 30, totalMarks: 40, targetExam: 'JEE Main', testType: 'Mock' }) as unknown as Test;
+const test = (id: string, title: string, testType = 'Mock'): Test =>
+  ({ id, title, questions: [], durationMinutes: 30, totalMarks: 40, targetExam: 'JEE Main', testType }) as unknown as Test;
 
 const attempt = (over: Partial<TestAttempt>): TestAttempt =>
   ({
@@ -127,7 +127,7 @@ describe('TeacherGradebook', () => {
       />,
     );
 
-    const rows = Array.from(document.querySelectorAll('.gb-grade-table tbody tr'));
+    const rows = Array.from(document.querySelectorAll('.gb-table tbody tr'));
     const aarav = rows.find((row) => row.textContent?.includes('Aarav')) as HTMLElement;
     const zoya = rows.find((row) => row.textContent?.includes('Zoya')) as HTMLElement;
 
@@ -156,6 +156,145 @@ describe('TeacherGradebook', () => {
   it('explains itself instead of showing an empty grid', () => {
     render(<TeacherGradebook batches={[batch]} students={students} tests={[]} attempts={[]} />);
     expect(screen.getByText(/no attempt from this batch yet/i)).toBeTruthy();
+  });
+
+  /* ── Composition: the gradebook must render the template's own grid ──────
+     These pin the markup the reference `gradebook.html` uses — the five-cell
+     summary strip and the `gb-table` grid with typed headers and colour bands.
+     A Bootstrap `.table` here is a layout defect even when the numbers are
+     right, which is exactly what this guard prevents from coming back. */
+  const gridTests = [
+    test('t1', 'Kinematics', 'Chapter Test'),
+    test('t2', 'Optics', 'Full Mock'),
+  ];
+  const gridAttempts = [
+    attempt({ id: 'g1', testId: 't1', userSchoolConnectId: 'SC-1', accuracy: 90, score: 36 }),
+    attempt({ id: 'g2', testId: 't2', userSchoolConnectId: 'SC-1', accuracy: 50, score: 20 }),
+    attempt({ id: 'g3', testId: 't1', userSchoolConnectId: 'SC-2', accuracy: 30, score: 12 }),
+  ];
+
+  it('renders the template summary strip, not metric cards', () => {
+    render(
+      <TeacherGradebook
+        batches={[batch]}
+        students={students}
+        tests={gridTests}
+        attempts={gridAttempts}
+      />,
+    );
+
+    const summary = document.querySelector('.gb-summary') as HTMLElement;
+    const cells = Array.from(summary.querySelectorAll('.gb-sum'));
+    expect(cells).toHaveLength(5);
+    expect(cells.map((cell) => cell.querySelector('.gb-sum-label')?.textContent)).toEqual([
+      'Class average',
+      'Highest',
+      'Lowest',
+      'Missing entries',
+      'Students with marks',
+    ]);
+    // Real numbers: Aarav 70, Zoya 30 → class 50; Zoya never sat Optics.
+    expect(cells[0].querySelector('.gb-sum-value')?.textContent).toBe('50%');
+    expect(cells[1].querySelector('.gb-sum-note')?.textContent).toBe('Aarav Sen');
+    expect(cells[2].querySelector('.gb-sum-note')?.textContent).toBe('Zoya Khan');
+    expect(cells[3].querySelector('.gb-sum-value')?.textContent).toBe('1');
+    expect(cells[4].querySelector('.gb-sum-value')?.textContent).toBe('2');
+  });
+
+  it('draws typed column headers and colour-banded cells', () => {
+    render(
+      <TeacherGradebook
+        batches={[batch]}
+        students={students}
+        tests={gridTests}
+        attempts={gridAttempts}
+      />,
+    );
+
+    // Header: a type chip, the title and a date · /max line per column.
+    const types = Array.from(document.querySelectorAll('.gb-col .gb-type')).map(
+      (node) => node.textContent,
+    );
+    expect(types).toEqual(['Chapter Test', 'Full Mock']);
+    expect(document.querySelector('.gb-col .gb-col-title')?.textContent).toBe('Kinematics');
+    expect(document.querySelector('.gb-col .gb-col-meta')?.textContent).toMatch(/^1 Feb · \/40$/);
+
+    // Cells carry the 5-band scale; a missing attempt stays neutral (never 0).
+    const row = (name: string) =>
+      Array.from(document.querySelectorAll('.gb-table tbody tr')).find((tr) =>
+        tr.textContent?.includes(name),
+      ) as HTMLElement;
+    const aarav = row('Aarav Sen');
+    const zoya = row('Zoya Khan');
+    expect(aarav.querySelectorAll('.gb-cell.s5')).toHaveLength(1); // 90%
+    expect(aarav.querySelectorAll('.gb-cell.s2')).toHaveLength(1); // 50%
+    expect(zoya.querySelectorAll('.gb-cell.s1')).toHaveLength(1); // 30%
+    expect(zoya.querySelectorAll('.gb-cell.sx')).toHaveLength(1); // not attempted
+    expect(aarav.querySelector('.gb-student .flag')).toBeNull();
+    expect(zoya.querySelector('.gb-student .flag')?.textContent).toBe('1 missing');
+
+    // The legend under the grid lists every band, as the template does.
+    expect(document.querySelectorAll('.gb-under .legend .sw')).toHaveLength(6);
+  });
+
+  it('filters, toggles display and switches the colour scale off', () => {
+    render(
+      <TeacherGradebook
+        batches={[batch]}
+        students={students}
+        tests={gridTests}
+        attempts={gridAttempts}
+      />,
+    );
+    const rowNames = () =>
+      Array.from(document.querySelectorAll('.gb-table tbody .gb-name')).map(
+        (node) => node.textContent,
+      );
+    expect(rowNames()).toEqual(['Aarav Sen', 'Zoya Khan']);
+
+    fireEvent.change(screen.getByLabelText('Find student'), { target: { value: 'zoya' } });
+    expect(rowNames()).toEqual(['Zoya Khan']);
+    fireEvent.change(screen.getByLabelText('Find student'), { target: { value: '' } });
+
+    fireEvent.change(screen.getByLabelText('Show'), { target: { value: 'missing' } });
+    expect(rowNames()).toEqual(['Zoya Khan']);
+    fireEvent.change(screen.getByLabelText('Show'), { target: { value: 'all' } });
+
+    // Marks mode shows the raw mark; the average column stays a percentage.
+    fireEvent.click(screen.getByRole('button', { name: 'Marks' }));
+    const aarav = Array.from(document.querySelectorAll('.gb-table tbody tr')).find((tr) =>
+      tr.textContent?.includes('Aarav'),
+    ) as HTMLElement;
+    expect(aarav.querySelector('.gb-cell.s5')?.textContent).toBe('36');
+    expect(aarav.querySelector('.gb-avg')?.textContent).toBe('70%');
+
+    // Colour scale off → no band classes at all.
+    fireEvent.click(screen.getByRole('switch', { name: /colour scale/i }));
+    expect(document.querySelectorAll('.gb-table .s1, .gb-table .s2, .gb-table .s5')).toHaveLength(0);
+  });
+
+  it('sorts by average from the column header', () => {
+    render(
+      <TeacherGradebook
+        batches={[batch]}
+        students={students}
+        tests={gridTests}
+        attempts={gridAttempts}
+      />,
+    );
+    const rowNames = () =>
+      Array.from(document.querySelectorAll('.gb-table tbody .gb-name')).map(
+        (node) => node.textContent,
+      );
+    const head = document.querySelector('.gb-avg-head') as HTMLElement;
+
+    fireEvent.click(within(head).getByRole('button', { name: /average/i }));
+    expect(head.getAttribute('aria-sort')).toBe('descending');
+    expect(rowNames()).toEqual(['Aarav Sen', 'Zoya Khan']);
+
+    fireEvent.click(within(head).getByRole('button', { name: /average/i }));
+    expect(head.getAttribute('aria-sort')).toBe('ascending');
+    expect(rowNames()).toEqual(['Zoya Khan', 'Aarav Sen']);
   });
 });
 

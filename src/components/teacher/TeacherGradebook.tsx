@@ -1,7 +1,24 @@
 import React from 'react';
-import { Download, GraduationCap } from 'lucide-react';
+import { ChevronDown, Download, GraduationCap } from 'lucide-react';
 import type { Batch, EnrolledStudent, Test, TestAttempt } from '../../types';
 import { teacherInitials } from './TeacherPortalShell';
+
+/**
+ * Gradebook — the template's marks grid, fed only by real submitted attempts.
+ *
+ * The screen follows `gradebook.html` line for line: a `toolbar` of controls,
+ * a five-cell `gb-summary` strip, the `gb-frame > gb-scroll > gb-table` grid
+ * (sticky student column, typed column headers, colour-scaled cells, sticky
+ * average) and the `gb-under` legend. Those classes already live in
+ * `teacherPortal.css`; before this rewrite the JSX rendered a Bootstrap
+ * `.table` instead, which is why the page never looked like the reference.
+ *
+ * Honesty rules kept from the previous version:
+ *   • a cell exists only when that student actually submitted that test —
+ *     a missing attempt is a dash, never a zero;
+ *   • every average is the mean of the marks shown in that row/column;
+ *   • nothing is hand-entered, so the grid is readonly (`is-readonly`).
+ */
 
 interface TeacherGradebookProps {
   batches: Batch[];
@@ -15,6 +32,30 @@ interface Cell {
   attempt: TestAttempt | null;
 }
 
+type Tone = 'test' | 'practical' | 'quiz' | 'essay';
+type Band = 's1' | 's2' | 's3' | 's4' | 's5' | 'sx';
+
+/** The template's four header tones, keyed by the test types we actually have. */
+const COLUMN_TONE: Record<string, Tone> = {
+  'Full Mock': 'test',
+  'Institution Assessment': 'test',
+  'Chapter Test': 'practical',
+  'Part Test': 'practical',
+  'Topic Test': 'quiz',
+  'AI Booster': 'quiz',
+  'PYQ Paper': 'essay',
+};
+
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+/** "4 Sep", the way the template labels a column. */
+const dayLabel = (iso: string | null): string => {
+  if (!iso) return '';
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return '';
+  return `${date.getDate()} ${MONTHS[date.getMonth()]}`;
+};
+
 const pct = (attempt: TestAttempt): number | null => {
   if (typeof attempt.accuracy === 'number' && Number.isFinite(attempt.accuracy)) {
     return Math.round(attempt.accuracy);
@@ -25,10 +66,31 @@ const pct = (attempt: TestAttempt): number | null => {
   return null;
 };
 
+/** The template's five colour bands, plus the neutral "not submitted" cell. */
+const band = (percent: number | null): Band => {
+  if (percent === null) return 'sx';
+  if (percent >= 85) return 's5';
+  if (percent >= 70) return 's4';
+  if (percent >= 55) return 's3';
+  if (percent >= 40) return 's2';
+  return 's1';
+};
+
 const csvCell = (value: string | number | null) => {
   const text = value === null ? '' : String(value);
   return /[",\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
 };
+
+interface Column {
+  id: string;
+  title: string;
+  testType: Test['testType'];
+  tone: Tone;
+  meta: string;
+  maxScore: number | null;
+  /** studentId → that student's submitted attempt on this test. */
+  attempts: Map<string, TestAttempt>;
+}
 
 const TeacherGradebook: React.FC<TeacherGradebookProps> = ({
   batches,
@@ -38,6 +100,14 @@ const TeacherGradebook: React.FC<TeacherGradebookProps> = ({
 }) => {
   const [batchId, setBatchId] = React.useState('');
   const [msg, setMsg] = React.useState<string | null>(null);
+  const [query, setQuery] = React.useState('');
+  const [show, setShow] = React.useState<'all' | 'missing' | 'low'>('all');
+  const [display, setDisplay] = React.useState<'marks' | 'pct'>('pct');
+  const [colour, setColour] = React.useState(true);
+  const [sort, setSort] = React.useState<{ key: 'name' | 'avg'; dir: 'asc' | 'desc' }>({
+    key: 'name',
+    dir: 'asc',
+  });
 
   const batch = batches.find((item) => item.id === batchId) || batches[0];
   const roster = React.useMemo(
@@ -65,29 +135,59 @@ const TeacherGradebook: React.FC<TeacherGradebookProps> = ({
   }, [attempts, roster]);
 
   /** Columns are the teacher's tests that actually received a batch attempt. */
-  const columns = React.useMemo(() => {
-    const ids = new Set<string>();
-    rosterAttempts.forEach((list) => list.forEach((attempt) => ids.add(attempt.testId)));
-    return tests.filter((test) => ids.has(test.id));
+  const columns = React.useMemo<Column[]>(() => {
+    const byTest = new Map<string, Map<string, TestAttempt>>();
+    rosterAttempts.forEach((list, studentId) => {
+      for (const attempt of list) {
+        const bucket = byTest.get(attempt.testId) || new Map<string, TestAttempt>();
+        if (!bucket.has(studentId)) bucket.set(studentId, attempt);
+        byTest.set(attempt.testId, bucket);
+      }
+    });
+    return tests
+      .filter((test) => byTest.has(test.id))
+      .map((test) => {
+        const bucket = byTest.get(test.id)!;
+        const rows = Array.from(bucket.values());
+        const latest = rows
+          .map((row) => String(row.completedAt || ''))
+          .filter(Boolean)
+          .sort()
+          .pop();
+        const maxScore =
+          rows.map((row) => row.maxScore).find((value) => Number.isFinite(value) && value > 0) ||
+          (Number.isFinite(test.totalMarks) && test.totalMarks > 0 ? test.totalMarks : null);
+        const meta = [dayLabel(latest || null), maxScore ? `/${maxScore}` : '']
+          .filter(Boolean)
+          .join(' · ');
+        return {
+          id: test.id,
+          title: test.title,
+          testType: test.testType,
+          tone: COLUMN_TONE[test.testType] || 'test',
+          meta: meta || '—',
+          maxScore,
+          attempts: bucket,
+        };
+      });
   }, [rosterAttempts, tests]);
 
-  const cellFor = (studentId: string, testId: string): Cell => {
-    const attempt =
-      rosterAttempts.get(studentId)?.find((row) => row.testId === testId) || null;
+  const cellFor = (studentId: string, column: Column): Cell => {
+    const attempt = column.attempts.get(studentId) || null;
     return { attempt, percent: attempt ? pct(attempt) : null };
   };
 
   const rowAverage = (studentId: string): number | null => {
     const values = columns
-      .map((test) => cellFor(studentId, test.id).percent)
+      .map((column) => cellFor(studentId, column).percent)
       .filter((value): value is number => value !== null);
     if (!values.length) return null;
     return Math.round(values.reduce((sum, value) => sum + value, 0) / values.length);
   };
 
-  const columnAverage = (testId: string): number | null => {
+  const columnAverage = (column: Column): number | null => {
     const values = roster
-      .map((student) => cellFor(student.studentId, testId).percent)
+      .map((student) => cellFor(student.studentId, column).percent)
       .filter((value): value is number => value !== null);
     if (!values.length) return null;
     return Math.round(values.reduce((sum, value) => sum + value, 0) / values.length);
@@ -101,16 +201,85 @@ const TeacherGradebook: React.FC<TeacherGradebookProps> = ({
     return Math.round(values.reduce((sum, value) => sum + value, 0) / values.length);
   };
 
+  /* ── Summary facts ─────────────────────────────────────────────────────── */
+  const ranked = roster
+    .map((student) => ({ student, average: rowAverage(student.studentId) }))
+    .filter((row): row is { student: EnrolledStudent; average: number } => row.average !== null)
+    .sort((a, b) => b.average - a.average);
+  const highest = ranked[0] || null;
+  const lowest = ranked[ranked.length - 1] || null;
+  const missingEntries = roster.reduce(
+    (total, student) =>
+      total + columns.filter((column) => cellFor(student.studentId, column).percent === null).length,
+    0,
+  );
+
+  /* ── Filtering and sorting ─────────────────────────────────────────────── */
+  const missingFor = (studentId: string) =>
+    columns.filter((column) => cellFor(studentId, column).percent === null).length;
+
+  const visibleRoster = roster
+    .filter((student) => {
+      const needle = query.trim().toLowerCase();
+      if (
+        needle &&
+        !student.studentName.toLowerCase().includes(needle) &&
+        !student.studentId.toLowerCase().includes(needle)
+      ) {
+        return false;
+      }
+      if (show === 'missing') return missingFor(student.studentId) > 0;
+      if (show === 'low') {
+        const average = rowAverage(student.studentId);
+        return average !== null && average < 55;
+      }
+      return true;
+    })
+    .sort((a, b) => {
+      const direction = sort.dir === 'asc' ? 1 : -1;
+      if (sort.key === 'name') {
+        return direction * a.studentName.localeCompare(b.studentName);
+      }
+      const left = rowAverage(a.studentId);
+      const right = rowAverage(b.studentId);
+      // A student with no mark sorts last in either direction.
+      if (left === null && right === null) return 0;
+      if (left === null) return 1;
+      if (right === null) return -1;
+      return direction * (left - right);
+    });
+
+  const toggleSort = (key: 'name' | 'avg') => {
+    setSort((current) =>
+      current.key === key
+        ? { key, dir: current.dir === 'asc' ? 'desc' : 'asc' }
+        : { key, dir: key === 'name' ? 'asc' : 'desc' },
+    );
+  };
+
+  const sortState = (key: 'name' | 'avg') =>
+    sort.key === key ? (sort.dir === 'asc' ? 'ascending' : 'descending') : 'none';
+
+  const cellText = (cell: Cell): string => {
+    if (!cell.attempt || cell.percent === null) return '—';
+    return display === 'pct' ? `${cell.percent}%` : `${cell.attempt.score}`;
+  };
+
   const exportCsv = () => {
     if (!batch) return;
-    const header = ['Student', 'School-Connect ID', ...columns.map((test) => test.title), 'Average'];
+    const header = ['Student', 'School-Connect ID', ...columns.map((column) => column.title), 'Average'];
     const rows = roster.map((student) => [
       student.studentName,
       student.studentId,
-      ...columns.map((test) => cellFor(student.studentId, test.id).percent),
+      ...columns.map((column) => cellFor(student.studentId, column).percent),
       rowAverage(student.studentId),
     ]);
-    const footer = ['Batch average', '', ...columns.map((test) => columnAverage(test.id)), classAverage()];
+    const footer = [
+      'Batch average',
+      '',
+      ...columns.map((column) => columnAverage(column)),
+      classAverage(),
+    ];
     const csv = [header, ...rows, footer].map((row) => row.map(csvCell).join(',')).join('\n');
     const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
     const url = URL.createObjectURL(blob);
@@ -144,162 +313,315 @@ const TeacherGradebook: React.FC<TeacherGradebookProps> = ({
     );
   }
 
+  if (roster.length === 0 || columns.length === 0) {
+    return (
+      <section className="card-desk" aria-labelledby="gradebook-title">
+        <header className="card-desk-head">
+          <div>
+            <p className="card-eyebrow">Marks</p>
+            <h2 id="gradebook-title" className="card-title">
+              Gradebook
+            </h2>
+          </div>
+          <button
+            type="button"
+            className="btn btn-outline"
+            onClick={exportCsv}
+            disabled
+            title="Download this gradebook as a CSV file"
+          >
+            <Download className="ic" aria-hidden="true" />
+            Export CSV
+          </button>
+        </header>
+        <p className="empty-note">
+          {roster.length === 0
+            ? 'This batch has no enrolled students yet.'
+            : 'No attempt from this batch yet. As soon as a student submits one of your tests, its marks column appears here.'}
+        </p>
+      </section>
+    );
+  }
+
   return (
-    <section className="card-desk" aria-labelledby="gradebook-title">
-      <header className="card-desk-head">
-        <div>
-          <p className="card-eyebrow">Marks</p>
-          <h2 id="gradebook-title" className="card-title">
-            Gradebook
-          </h2>
-        </div>
-        <button
-          type="button"
-          className="btn btn-outline"
-          onClick={exportCsv}
-          disabled={roster.length === 0 || columns.length === 0}
-          title="Download this gradebook as a CSV file"
-        >
-          <Download className="ic" aria-hidden="true" />
-          Export CSV
-        </button>
-      </header>
-
-      <p className="gb-bank-lede">
-        Every cell is a submitted attempt&rsquo;s accuracy on one of your tests. A dash means the
-        student has not attempted that test — it is never treated as a zero.
-      </p>
-
+    <section aria-label="Gradebook">
       {msg && (
-        <p role="status" className="gb-bank-msg">
+        <p role="status" className="form-success">
           {msg}
         </p>
       )}
 
-      <div className="toolbar toolbar-inset">
+      {/* Toolbar — Class · Find student · Show · Display · Colour scale */}
+      <div className="toolbar gb-toolbar" role="group" aria-label="Gradebook controls">
         <div className="toolbar-field">
-          <label className="toolbar-label" htmlFor="gradebook-batch">
-            Batch
+          <label className="toolbar-label" htmlFor="gb-class">
+            Class
           </label>
           <select
-            id="gradebook-batch"
-            className="form-select"
+            id="gb-class"
+            className="form-select form-select-sm"
             value={batch?.id || ''}
             onChange={(event) => setBatchId(event.target.value)}
           >
             {batches.map((item) => (
               <option key={item.id} value={item.id}>
-                {item.name}
+                {item.standardClass ? `${item.name} · ${item.standardClass}` : item.name}
               </option>
             ))}
           </select>
         </div>
-        <p className="toolbar-status" role="status">
-          {roster.length} student{roster.length === 1 ? '' : 's'} · {columns.length}{' '}
-          assessed test{columns.length === 1 ? '' : 's'}
-        </p>
+
+        <div className="toolbar-field toolbar-grow">
+          <label className="toolbar-label" htmlFor="gb-filter">
+            Find student
+          </label>
+          <input
+            id="gb-filter"
+            type="search"
+            className="form-control form-control-sm"
+            placeholder="Type a name"
+            autoComplete="off"
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+          />
+        </div>
+
+        <div className="toolbar-field">
+          <label className="toolbar-label" htmlFor="gb-show">
+            Show
+          </label>
+          <select
+            id="gb-show"
+            className="form-select form-select-sm"
+            value={show}
+            onChange={(event) => setShow(event.target.value as 'all' | 'missing' | 'low')}
+          >
+            <option value="all">All students</option>
+            <option value="missing">Missing work</option>
+            <option value="low">Average below 55%</option>
+          </select>
+        </div>
+
+        <div className="toolbar-field">
+          <span className="toolbar-label" id="gb-view-label">
+            Display
+          </span>
+          <div className="seg seg-sm" role="group" aria-labelledby="gb-view-label">
+            <button
+              type="button"
+              className="seg-btn"
+              aria-pressed={display === 'marks'}
+              onClick={() => setDisplay('marks')}
+            >
+              Marks
+            </button>
+            <button
+              type="button"
+              className="seg-btn"
+              aria-pressed={display === 'pct'}
+              onClick={() => setDisplay('pct')}
+            >
+              Percent
+            </button>
+          </div>
+        </div>
+
+        <div className="toolbar-field toolbar-switch">
+          <div className="form-check form-switch">
+            <input
+              className="form-check-input"
+              type="checkbox"
+              role="switch"
+              id="gb-colour"
+              checked={colour}
+              onChange={(event) => setColour(event.target.checked)}
+            />
+            <label className="form-check-label" htmlFor="gb-colour">
+              Colour scale
+            </label>
+          </div>
+        </div>
+
+        <div className="toolbar-field ms-auto">
+          <button
+            type="button"
+            className="btn btn-primary"
+            onClick={exportCsv}
+            title="Download this gradebook as a CSV file"
+          >
+            <Download className="ic" aria-hidden="true" />
+            Export CSV
+          </button>
+        </div>
       </div>
 
-      {roster.length === 0 ? (
-        <p className="empty-note">This batch has no enrolled students yet.</p>
-      ) : columns.length === 0 ? (
-        <p className="empty-note">
-          No attempt from this batch yet. As soon as a student submits one of your tests, its marks
-          column appears here.
-        </p>
-      ) : (
-        <>
-          <div className="row g-4 mb-3">
-            <div className="col-sm-4">
-              <div className="gb-metric">
-                <p className="card-eyebrow">Batch average</p>
-                <p className="gb-metric-value">{classAverage() === null ? '—' : `${classAverage()}%`}</p>
-              </div>
-            </div>
-            <div className="col-sm-4">
-              <div className="gb-metric">
-                <p className="card-eyebrow">Students with marks</p>
-                <p className="gb-metric-value">
-                  {roster.filter((student) => rowAverage(student.studentId) !== null).length}
-                  <span className="gb-metric-of"> / {roster.length}</span>
-                </p>
-              </div>
-            </div>
-            <div className="col-sm-4">
-              <div className="gb-metric">
-                <p className="card-eyebrow">Attempts recorded</p>
-                <p className="gb-metric-value">{rosterAttempts.size ? Array.from(rosterAttempts.values()).reduce((sum, list) => sum + list.length, 0) : 0}</p>
-              </div>
-            </div>
-          </div>
+      {/* Five-cell summary, exactly the template's strip */}
+      <section className="gb-summary" aria-label="Class summary">
+        <div className="gb-sum">
+          <p className="gb-sum-label">Class average</p>
+          <p className="gb-sum-value">{classAverage() === null ? '—' : `${classAverage()}%`}</p>
+        </div>
+        <div className="gb-sum">
+          <p className="gb-sum-label">Highest</p>
+          <p className="gb-sum-value">{highest ? `${highest.average}%` : '—'}</p>
+          <p className="gb-sum-note">{highest ? highest.student.studentName : 'No mark yet'}</p>
+        </div>
+        <div className="gb-sum">
+          <p className="gb-sum-label">Lowest</p>
+          <p className="gb-sum-value">{lowest ? `${lowest.average}%` : '—'}</p>
+          <p className="gb-sum-note">{lowest ? lowest.student.studentName : 'No mark yet'}</p>
+        </div>
+        <div className="gb-sum">
+          <p className="gb-sum-label">Missing entries</p>
+          <p className="gb-sum-value">{missingEntries}</p>
+          <p className="gb-sum-note">Shown as —</p>
+        </div>
+        <div className="gb-sum">
+          <p className="gb-sum-label">Students with marks</p>
+          <p className="gb-sum-value">{ranked.length}</p>
+          <p className="gb-sum-note">of {roster.length}</p>
+        </div>
+      </section>
 
-          <div className="table-responsive">
-            <table className="table gb-grade-table align-middle">
-              <caption className="visually-hidden">
-                {batch?.name} gradebook: each column is one of your tests, each cell the accuracy of
-                that student&rsquo;s submitted attempt
-              </caption>
-              <thead>
-                <tr>
-                  <th scope="col">Student</th>
-                  {columns.map((test) => (
-                    <th scope="col" key={test.id} title={test.title}>
-                      <span className="gb-grade-col">{test.title}</span>
-                    </th>
-                  ))}
-                  <th scope="col" className="text-end">
-                    Average
+      {/* The grid */}
+      <div className="gb-frame">
+        <div className="gb-scroll" role="region" aria-label="Gradebook grid" tabIndex={0}>
+          <table className="gb-table is-readonly" aria-label={`${batch?.name} gradebook`}>
+            <caption className="visually-hidden">
+              {batch?.name} marks: each column is one of your tests, each cell that student&rsquo;s
+              submitted accuracy. A dash means the test was not attempted.
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col" className="gb-corner" aria-sort={sortState('name')}>
+                  <button type="button" className="gb-sort" onClick={() => toggleSort('name')}>
+                    Student <ChevronDown className="ic" aria-hidden="true" />
+                  </button>
+                </th>
+                {columns.map((column) => (
+                  <th scope="col" className="gb-col" key={column.id} title={column.title}>
+                    <span className={`gb-type t-${column.tone}`}>{column.testType}</span>
+                    <span className="gb-col-title">{column.title}</span>
+                    <span className="gb-col-meta">{column.meta}</span>
                   </th>
-                </tr>
-              </thead>
-              <tbody>
-                {roster.map((student) => {
-                  const average = rowAverage(student.studentId);
+                ))}
+                <th scope="col" className="gb-avg-head" aria-sort={sortState('avg')}>
+                  <button type="button" className="gb-sort" onClick={() => toggleSort('avg')}>
+                    Average <ChevronDown className="ic" aria-hidden="true" />
+                  </button>
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {visibleRoster.map((student) => {
+                const average = rowAverage(student.studentId);
+                const missing = missingFor(student.studentId);
+                return (
+                  <tr key={student.studentId}>
+                    <th scope="row" className="gb-student">
+                      <span className="avatar av-0" aria-hidden="true">
+                        {teacherInitials(student.studentName)}
+                      </span>
+                      <span className="gb-name">{student.studentName}</span>
+                      {missing > 0 && (
+                        <abbr
+                          className="flag"
+                          title={`${missing} test${missing === 1 ? '' : 's'} not attempted`}
+                        >
+                          {missing} missing
+                        </abbr>
+                      )}
+                    </th>
+                    {columns.map((column) => {
+                      const cell = cellFor(student.studentId, column);
+                      return (
+                        <td
+                          key={column.id}
+                          className={`gb-cell${colour ? ` ${band(cell.percent)}` : ''}`}
+                          aria-readonly="true"
+                          title={
+                            cell.attempt
+                              ? `${cell.attempt.score}/${cell.attempt.maxScore} · ${cell.percent}%`
+                              : 'Not attempted — not counted as zero'
+                          }
+                        >
+                          {cell.attempt ? cellText(cell) : '—'}
+                        </td>
+                      );
+                    })}
+                    <td className={`gb-avg${colour ? ` ${band(average)}` : ''}`} aria-readonly="true">
+                      {average === null ? '—' : `${average}%`}
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+            <tfoot>
+              <tr>
+                <th scope="row" className="gb-student gb-foot-label">
+                  Class average
+                </th>
+                {columns.map((column) => {
+                  const value = columnAverage(column);
                   return (
-                    <tr key={student.studentId}>
-                      <th scope="row" className="gb-grade-student">
-                        <span className="avatar av-0" aria-hidden="true">
-                          {teacherInitials(student.studentName)}
-                        </span>
-                        <span className="gb-grade-name">
-                          {student.studentName}
-                          <span className="gb-grade-id">{student.studentId}</span>
-                        </span>
-                      </th>
-                      {columns.map((test) => {
-                        const { percent } = cellFor(student.studentId, test.id);
-                        return (
-                          <td key={test.id} className={percent === null ? 'gb-grade-empty' : undefined}>
-                            {percent === null ? '—' : `${percent}%`}
-                          </td>
-                        );
-                      })}
-                      <td className="text-end gb-grade-avg">
-                        {average === null ? '—' : `${average}%`}
-                      </td>
-                    </tr>
+                    <td
+                      key={column.id}
+                      className={`gb-foot${colour ? ` ${band(value)}` : ''}`}
+                      aria-readonly="true"
+                    >
+                      {value === null ? '—' : `${value}%`}
+                    </td>
                   );
                 })}
-              </tbody>
-              <tfoot>
-                <tr>
-                  <th scope="row">Batch average</th>
-                  {columns.map((test) => (
-                    <td key={test.id}>{columnAverage(test.id) === null ? '—' : `${columnAverage(test.id)}%`}</td>
-                  ))}
-                  <td className="text-end">{classAverage() === null ? '—' : `${classAverage()}%`}</td>
-                </tr>
-              </tfoot>
-            </table>
-          </div>
+                <td
+                  className={`gb-foot gb-foot-avg${colour ? ` ${band(classAverage())}` : ''}`}
+                  aria-readonly="true"
+                >
+                  {classAverage() === null ? '—' : `${classAverage()}%`}
+                </td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
 
-          <p className="card-foot-note">
-            <GraduationCap className="ic" aria-hidden="true" />
-            Accuracy is the figure the server recorded for each submission; the batch average is the
-            mean of the student averages shown above.
-          </p>
-        </>
+      {visibleRoster.length === 0 && (
+        <p className="empty-note">No student matches this filter.</p>
       )}
+
+      {/* Legend + the honesty note, as the template's `gb-under` row */}
+      <div className="gb-under">
+        <ul className="legend" aria-label="Colour scale">
+          <li>
+            <span className="sw s1" aria-hidden="true" />
+            Below 40%
+          </li>
+          <li>
+            <span className="sw s2" aria-hidden="true" />
+            40–54%
+          </li>
+          <li>
+            <span className="sw s3" aria-hidden="true" />
+            55–69%
+          </li>
+          <li>
+            <span className="sw s4" aria-hidden="true" />
+            70–84%
+          </li>
+          <li>
+            <span className="sw s5" aria-hidden="true" />
+            85% and above
+          </li>
+          <li>
+            <span className="sw sx" aria-hidden="true" />
+            Not attempted
+          </li>
+        </ul>
+        <p className="gb-flags-key">
+          <GraduationCap className="ic" aria-hidden="true" /> A dash means the test was not
+          attempted; it never counts as a zero. Averages use submitted attempts only.
+        </p>
+      </div>
     </section>
   );
 };
