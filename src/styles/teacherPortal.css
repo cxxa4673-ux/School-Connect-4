@@ -1673,10 +1673,9 @@
 .gb-portal .br-bar span { display: block; height: 100%; border-radius: 0 4px 4px 0; background: var(--chart-1); }
 .gb-portal .br-val { grid-column: 2; grid-row: 1; font-weight: 700; font-variant-numeric: tabular-nums; font-size: .9rem; }
 
-.gb-portal .people { list-style: none; margin: 0; padding: 0; counter-reset: p; }
+.gb-portal .people { list-style: none; margin: 0; padding: 0; }
 .gb-portal .person { display: flex; align-items: center; gap: .8rem; padding: .7rem 0; border-bottom: 1px solid var(--line-soft); }
 .gb-portal .person:last-child { border-bottom: 0; }
-.gb-portal ol.people .person::before { counter-increment: p; content: counter(p); width: 1.2rem; font-family: var(--serif); font-style: italic; font-size: 1.1rem; color: var(--muted); text-align: center; }
 .gb-portal .person-main { flex: 1; min-width: 0; }
 .gb-portal .person-name { font-weight: 600; }
 .gb-portal .person-note { display: block; font-size: .8rem; color: var(--muted); margin-top: .1rem; }

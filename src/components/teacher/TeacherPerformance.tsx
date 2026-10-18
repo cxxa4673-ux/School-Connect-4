@@ -96,6 +96,21 @@ interface StudentRow {
   missing: number;
 }
 
+/** The template's people rows open with an initials avatar (av-0…av-4). */
+const initials = (name: string) =>
+  name
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0]?.toUpperCase() || '')
+    .join('') || '?';
+
+const avatarTone = (id: string) => {
+  let hash = 0;
+  for (let i = 0; i < id.length; i += 1) hash = (hash * 31 + id.charCodeAt(i)) % 5;
+  return `av-${hash}`;
+};
+
 const TeacherPerformance: React.FC<TeacherPerformanceProps> = ({
   batches,
   students,
@@ -466,6 +481,9 @@ const TeacherPerformance: React.FC<TeacherPerformanceProps> = ({
               <ol className="people">
                 {rows.slice(0, 5).map((row) => (
                   <li className="person" key={row.id}>
+                    <span className={`avatar ${avatarTone(row.id)}`} aria-hidden="true">
+                      {initials(row.name)}
+                    </span>
                     <span className="person-main">
                       <span className="person-name">{row.name}</span>
                       <span className="person-note">
@@ -511,6 +529,9 @@ const TeacherPerformance: React.FC<TeacherPerformanceProps> = ({
               <ul className="people">
                 {support.map((row) => (
                   <li className="person" key={row.id}>
+                    <span className={`avatar ${avatarTone(row.id)}`} aria-hidden="true">
+                      {initials(row.name)}
+                    </span>
                     <span className="person-main">
                       <span className="person-name">{row.name}</span>
                       <span className="person-tags">
