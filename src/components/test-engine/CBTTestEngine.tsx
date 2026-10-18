@@ -749,7 +749,7 @@ export const CBTTestEngine: React.FC = () => {
         {/* Center Countdown Timer */}
         <div className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg border font-mono font-bold text-sm ${
           secondsRemaining < 300
-            ? 'bg-[var(--danger)] border-[var(--danger)] text-[var(--danger)] animate-pulse'
+            ? 'bg-[var(--danger-soft)] border-[var(--danger)]/40 text-[var(--danger-ink)] animate-pulse'
             : 'bg-[var(--surface-2)] border-[var(--line)] text-[var(--brand-ink)]'
         }`}>
           <Clock className="w-4 h-4" />

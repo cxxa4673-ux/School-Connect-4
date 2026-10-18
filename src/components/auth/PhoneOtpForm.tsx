@@ -60,11 +60,11 @@ function classesFor(variant: PhoneOtpVariant) {
       ? 'p-2 rounded-lg bg-[var(--surface-2)] border border-[var(--line-soft)] text-[var(--muted)] text-xs flex items-center justify-between gap-2'
       : 'p-2 rounded-lg bg-[var(--surface-2)] border border-[var(--line)] text-[var(--ink-2)] text-xs flex items-center justify-between gap-2',
     error: light
-      ? 'py-2.5 px-3 rounded-lg bg-[var(--danger)] border border-[var(--danger)] text-[var(--danger)] text-xs'
-      : 'py-2.5 px-3 rounded-lg bg-[var(--danger)] border border-[var(--danger)] text-[var(--danger)] text-sm',
+      ? 'py-2.5 px-3 rounded-lg bg-[var(--danger-soft)] border border-[var(--danger)]/40 text-[var(--danger-ink)] text-xs'
+      : 'py-2.5 px-3 rounded-lg bg-[var(--danger-soft)] border border-[var(--danger)]/40 text-[var(--danger-ink)] text-sm',
     status: light
-      ? 'py-2.5 px-3 rounded-lg bg-[var(--brand-fill)] border border-[var(--brand)] text-[var(--brand-ink)] text-xs flex items-center gap-2'
-      : 'py-2.5 px-3 rounded-lg bg-[var(--brand-fill)] border border-[var(--brand)] text-[var(--brand-ink)] text-sm flex items-center gap-2',
+      ? 'py-2.5 px-3 rounded-lg bg-[var(--brand-soft)] border border-[var(--brand)]/40 text-[var(--brand-ink)] text-xs flex items-center gap-2'
+      : 'py-2.5 px-3 rounded-lg bg-[var(--brand-soft)] border border-[var(--brand)]/40 text-[var(--brand-ink)] text-sm flex items-center gap-2',
     hint: light ? 'text-xs text-[var(--muted)] mt-1.5' : 'text-xs leading-relaxed text-[var(--muted)] mt-1.5',
     select: light
       ? 'bg-[var(--surface-2)] border border-[var(--line-soft)] rounded-lg min-h-12 px-2 py-3 text-base text-[var(--muted)] focus:outline-none focus:ring-2 focus:ring-[color:var(--brand)]'

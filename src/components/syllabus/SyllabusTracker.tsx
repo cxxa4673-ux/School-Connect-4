@@ -396,7 +396,7 @@ export const SyllabusTracker: React.FC = () => {
                     onClick={() => setSelectedChildId(child.code)}
                     className={`px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-2 transition ${
                       activeCode === child.code
-                        ? 'bg-[var(--brand)] text-[var(--ink)] shadow-sm'
+                        ? 'bg-[var(--brand)] text-[var(--on-brand)] shadow-sm'
                         : 'bg-[var(--surface-2)] text-[var(--muted)] hover:text-[var(--ink)]'
                     }`} stateful>
                     <User className="w-3.5 h-3.5" />
@@ -469,7 +469,7 @@ export const SyllabusTracker: React.FC = () => {
               wrap
               onClick={() => setSelectedSubject(sub)}
               className={`max-w-full px-3.5 py-1.5 rounded-lg transition ${
-                selectedSubject === sub ? 'bg-[var(--brand)] text-[var(--ink)] font-bold' : 'text-[var(--muted)] hover:text-[var(--ink)]'
+                selectedSubject === sub ? 'bg-[var(--brand)] text-[var(--on-brand)] font-bold' : 'text-[var(--muted)] hover:text-[var(--ink)]'
               }`} stateful>
               {sub}
             </Btn>
@@ -579,7 +579,7 @@ export const SyllabusTracker: React.FC = () => {
                             <div
                               className={`w-4 h-4 rounded flex items-center justify-center border ${
                                 topic.completed
-                                  ? 'bg-[var(--brand-fill)] border-[var(--brand)] text-[var(--ink)]'
+                                  ? 'bg-[var(--brand-fill)] border-[var(--brand)] text-[var(--on-brand)]'
                                   : 'border-[var(--line-2)] bg-[var(--surface-2)]'
                               }`}
                             >
@@ -943,7 +943,7 @@ export const SyllabusTracker: React.FC = () => {
             aria-pressed={teacherTab === 'roster'}
             className={`px-4 py-2 rounded-xl text-xs font-bold transition ${
               teacherTab === 'roster'
-                ? 'bg-[var(--brand-fill)] text-[var(--ink)] shadow-md shadow-blue-500/20'
+                ? 'bg-[var(--brand-fill)] text-[var(--on-brand)] shadow-md shadow-blue-500/20'
                 : 'bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--ink)] border border-[var(--line-soft)]'
             }`}
           >
@@ -956,7 +956,7 @@ export const SyllabusTracker: React.FC = () => {
             aria-pressed={teacherTab === 'curriculum'}
             className={`px-4 py-2 rounded-xl text-xs font-bold transition ${
               teacherTab === 'curriculum'
-                ? 'bg-[var(--brand-fill)] text-[var(--ink)] shadow-md shadow-blue-500/20'
+                ? 'bg-[var(--brand-fill)] text-[var(--on-brand)] shadow-md shadow-blue-500/20'
                 : 'bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--ink)] border border-[var(--line-soft)]'
             }`}
           >
@@ -1149,7 +1149,7 @@ export const SyllabusTracker: React.FC = () => {
                                     <div
                                       className={`w-3.5 h-3.5 rounded flex items-center justify-center border ${
                                         topic.completed
-                                          ? 'bg-[var(--brand-fill)] border-[var(--brand)] text-[var(--ink)]'
+                                          ? 'bg-[var(--brand-fill)] border-[var(--brand)] text-[var(--on-brand)]'
                                           : 'border-[var(--line-2)] bg-[var(--surface-2)]'
                                       }`}
                                     >
@@ -1796,7 +1796,7 @@ export const SyllabusTracker: React.FC = () => {
                 onClick={() => setSelectedClass(cls)}
                 className={`px-3 py-1.5 rounded-lg text-xs font-bold transition ${
                   selectedClass === cls
-                    ? 'bg-[var(--brand-fill)] text-[var(--ink)] shadow-sm'
+                    ? 'bg-[var(--brand-fill)] text-[var(--on-brand)] shadow-sm'
                     : 'bg-[var(--surface-2)] text-[var(--muted)] hover:text-[var(--ink)]'
                 }`}
                 stateful
@@ -1820,7 +1820,7 @@ export const SyllabusTracker: React.FC = () => {
             onClick={() => setSelectedSubject(sub as SubjectName | 'All')}
             className={`max-w-full px-4 py-2 rounded-xl transition-all active:scale-95 min-h-[38px] ${
               selectedSubject === sub
-                ? 'bg-[var(--brand-fill)] text-[var(--ink)] font-bold shadow-sm'
+                ? 'bg-[var(--brand-fill)] text-[var(--on-brand)] font-bold shadow-sm'
                 : 'bg-[var(--surface)] hover:bg-[var(--surface-2)] text-[var(--muted)] hover:text-[var(--ink)] border border-[var(--line-soft)]'
             }`} stateful>
             {sub === 'All' ? 'All Subjects' : sub}
@@ -1982,7 +1982,7 @@ export const SyllabusTracker: React.FC = () => {
                           <div
                             className={`w-4 h-4 rounded flex items-center justify-center border shrink-0 ${
                               topic.completed
-                                ? 'bg-[var(--brand-fill)] border-[var(--brand)] text-[var(--ink)]'
+                                ? 'bg-[var(--brand-fill)] border-[var(--brand)] text-[var(--on-brand)]'
                                 : 'border-[var(--line-2)] bg-[var(--surface-2)]'
                             }`}
                           >

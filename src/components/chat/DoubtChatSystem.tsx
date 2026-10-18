@@ -1079,21 +1079,21 @@ export const DoubtChatSystem: React.FC = () => {
       case 'parent_teacher':
         return (
           <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-[var(--brand-fill)] text-[var(--on-brand)] border border-[var(--brand)] flex items-center gap-1">
-            <Users className="w-3 h-3 text-[var(--brand-ink)]" />
+            <Users className="w-3 h-3 text-[var(--on-brand)]" />
             <span>Parent-Faculty Link {subject ? `• ${subject}` : ''}</span>
           </span>
         );
       case 'student_teacher':
         return (
           <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-[var(--brand-fill)] text-[var(--on-brand)] border border-[var(--brand)] flex items-center gap-1">
-            <GraduationCap className="w-3 h-3 text-[var(--brand-ink)]" />
+            <GraduationCap className="w-3 h-3 text-[var(--on-brand)]" />
             <span>1-on-1 Faculty {subject ? `• ${subject}` : ''}</span>
           </span>
         );
       case 'class_group':
         return (
           <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-[var(--brand-fill)] text-[var(--on-brand)] border border-[var(--brand)] flex items-center gap-1">
-            <Users className="w-3 h-3 text-[var(--brand-ink)]" />
+            <Users className="w-3 h-3 text-[var(--on-brand)]" />
             <span>Class Group {subject ? `• ${subject}` : ''}</span>
           </span>
         );
@@ -2319,7 +2319,7 @@ export const DoubtChatSystem: React.FC = () => {
                                 data-glyph-cell=""
                                 className={`${GLYPH_CELL} h-7 w-auto min-w-7 gap-0.5 rounded-full border px-1.5 text-xs shadow-xs ${
                                   r.mine
-                                    ? 'border-[var(--brand)] bg-[var(--brand-fill)] text-[var(--ink)]'
+                                    ? 'border-[var(--brand)] bg-[var(--brand-fill)] text-[var(--on-brand)]'
                                     : 'border-[var(--line)] bg-[var(--surface-2)] text-[var(--ink)]'
                                 }`} stateful>
                                 <span aria-hidden="true">{r.emoji}</span>
@@ -2844,7 +2844,7 @@ export const DoubtChatSystem: React.FC = () => {
         <div className="fixed inset-0 bg-[var(--ink)] backdrop-blur-sm z-50 flex items-center justify-center p-4">
           <div className="bg-[var(--surface)] border border-[var(--line)] rounded-2xl max-w-sm w-full p-6 text-center space-y-4 shadow-2xl">
             <div className="w-12 h-12 mx-auto rounded-full bg-[var(--brand-fill)] border border-[var(--brand)] flex items-center justify-center">
-              <Phone className="w-6 h-6 text-[var(--brand-ink)]" />
+              <Phone className="w-6 h-6 text-[var(--on-brand)]" />
             </div>
             <div>
               <h3 className="text-base font-black text-[var(--ink)]">Call nahi ho sakta abhi</h3>

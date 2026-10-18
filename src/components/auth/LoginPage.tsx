@@ -349,7 +349,7 @@ export const LoginPage: React.FC<{ brandHeadingLevel?: 1 | 2; compact?: boolean 
           <div className="relative mx-auto w-16 h-16 flex items-center justify-center">
             <div className="absolute inset-0 rounded-full bg-[var(--brand-fill)] animate-ping" />
             <div className="relative w-14 h-14 rounded-2xl bg-gradient-to-br from-[var(--brand)] to-[var(--brand)] flex items-center justify-center shadow-lg shadow-sm">
-              <Loader2 className="w-7 h-7 text-[var(--ink)] animate-spin" />
+              <Loader2 className="w-7 h-7 text-[var(--on-brand)] animate-spin" />
             </div>
           </div>
           <div className="space-y-2">
@@ -371,7 +371,7 @@ export const LoginPage: React.FC<{ brandHeadingLevel?: 1 | 2; compact?: boolean 
       ) : oauthPhase === 'error' ? (
         <div className="w-full max-w-md bg-[var(--surface)] backdrop-blur-md border border-[var(--line)] rounded-2xl p-6 sm:p-7 space-y-5 shadow-2xl relative z-10 animate-scaleUp">
           <div className="mx-auto w-14 h-14 rounded-2xl bg-[var(--danger)] border border-[var(--danger)] flex items-center justify-center">
-            <XCircle className="w-7 h-7 text-[var(--danger)]" />
+            <XCircle className="w-7 h-7 text-[var(--on-brand)]" />
           </div>
           <div className="space-y-2 text-center">
             <h2 className="text-xl font-bold text-[var(--ink)]">
@@ -467,7 +467,7 @@ export const LoginPage: React.FC<{ brandHeadingLevel?: 1 | 2; compact?: boolean 
               </div>
 
               {/* Supabase check */}
-              <div className="rounded-xl bg-[var(--brand-fill)] border border-[var(--brand)] p-3 space-y-2">
+              <div className="rounded-xl bg-[var(--brand-soft)] border border-[var(--brand)]/40 p-3 space-y-2">
                 <p className="text-xs font-bold text-[var(--brand-ink)]">Supabase me bhi check karo:</p>
                 <p className="text-xs leading-relaxed text-[var(--brand-ink)]">
                   Supabase Dashboard → Authentication → Providers → Google me Client ID aur Client Secret sahi paste hai ya nahi.
@@ -479,7 +479,7 @@ export const LoginPage: React.FC<{ brandHeadingLevel?: 1 | 2; compact?: boolean 
               </div>
 
               {/* Temporary workaround */}
-              <div className="rounded-xl bg-[var(--brand-fill)] border border-[var(--brand)] p-3 space-y-1.5">
+              <div className="rounded-xl bg-[var(--brand-soft)] border border-[var(--brand)]/40 p-3 space-y-1.5">
                 <p className="text-xs font-bold text-[var(--brand-ink)] flex items-center gap-1.5">
                   <CheckCircle className="w-3.5 h-3.5" /> Temporary workaround:
                 </p>

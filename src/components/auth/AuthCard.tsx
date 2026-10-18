@@ -675,14 +675,14 @@ export const AuthCard: React.FC = () => {
         </p>
       )}
       {error && isRedirectMismatch && (
-        <div role="alert" aria-live="assertive" className="space-y-3 p-3 bg-[var(--danger)] border border-[var(--line-2)] rounded-xl">
+        <div role="alert" aria-live="assertive" className="space-y-3 p-3 bg-[var(--danger-soft)] border border-[var(--danger)]/40 rounded-xl">
           <div className="flex items-start gap-2">
-            <AlertTriangle className="w-4 h-4 shrink-0 mt-px text-[var(--warn-ink)]" />
+            <AlertTriangle className="w-4 h-4 shrink-0 mt-px text-[var(--danger)]" />
             <div className="space-y-2">
-              <p className="text-xs font-bold text-[var(--warn-ink)]">
+              <p className="text-xs font-bold text-[var(--danger-ink)]">
                 {isDevPanelEnabled() ? 'Error 400: redirect_uri_mismatch' : 'Google sign-in could not be completed'}
               </p>
-              <p className="text-xs leading-relaxed text-[var(--danger)] whitespace-pre-wrap">
+              <p className="text-xs leading-relaxed text-[var(--danger-ink)] whitespace-pre-wrap">
                 {isDevPanelEnabled() ? error : userFacingMessage(error, GOOGLE_UNAVAILABLE)}
               </p>
             </div>
@@ -707,7 +707,7 @@ export const AuthCard: React.FC = () => {
             <p className="text-xs text-[var(--muted)]">Google Cloud Console → Credentials → Web OAuth client → Authorized redirect URIs → + ADD URI → paste → SAVE → 5 min wait</p>
             <a href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-xs text-[var(--brand-ink)] hover:underline">Open Google Cloud Console <ExternalLink className="w-3 h-3"/></a>
           </div>
-          <div className="rounded-lg bg-[var(--brand-fill)] border border-[var(--brand)] p-2.5">
+          <div className="rounded-lg bg-[var(--brand-soft)] border border-[var(--brand)]/40 p-2.5">
             <p className="text-xs font-bold text-[var(--brand-ink)]">Quick check:</p>
             <p className="text-xs leading-relaxed text-[var(--brand-ink)]">
               Supabase Dashboard → Authentication → Providers → Google me Client ID/Secret sahi hai?
@@ -715,7 +715,7 @@ export const AuthCard: React.FC = () => {
             </p>
           </div>
           </DevOnly>
-          <div className="rounded-lg bg-[var(--brand-fill)] border border-[var(--brand)] p-2">
+          <div className="rounded-lg bg-[var(--brand-soft)] border border-[var(--brand)]/40 p-2">
             <p className="text-xs leading-relaxed text-[var(--brand-ink)]">
               {isDevPanelEnabled()
                 ? 'Jab tak Google sign-in thik nahi hota, email + password se login kar sakte ho.'

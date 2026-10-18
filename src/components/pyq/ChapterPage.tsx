@@ -1580,7 +1580,7 @@ export const ChapterPage: React.FC<{
                       <span
                         className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${
                           order === v
-                            ? 'bg-[var(--brand-fill)] text-[var(--ink)]'
+                            ? 'bg-[var(--brand-fill)] text-[var(--on-brand)]'
                             : 'bg-[var(--surface-2)] text-[var(--muted)]'
                         }`}
                       >
@@ -1637,7 +1637,7 @@ export const ChapterPage: React.FC<{
                         <span
                           className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${
                             sessionMode === v
-                              ? 'bg-[var(--brand-fill)] text-[var(--ink)]'
+                              ? 'bg-[var(--brand-fill)] text-[var(--on-brand)]'
                               : 'bg-[var(--surface-2)] text-[var(--muted)]'
                           }`}
                         >

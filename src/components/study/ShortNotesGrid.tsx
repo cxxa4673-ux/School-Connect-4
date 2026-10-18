@@ -197,7 +197,7 @@ export const ShortNotesGrid: React.FC<ShortNotesGridProps> = ({
               type="button"
               onClick={() => setClassFilter(cls)}
               className={`px-2.5 py-1 rounded-md text-xs font-bold transition ${
-                classFilter === cls ? 'bg-[var(--brand-fill)] text-[var(--ink)] shadow-sm' : 'text-[var(--muted)] hover:text-[var(--ink-2)]'
+                classFilter === cls ? 'bg-[var(--brand-fill)] text-[var(--on-brand)] shadow-sm' : 'text-[var(--muted)] hover:text-[var(--ink-2)]'
               }`}
               stateful
             >
@@ -209,7 +209,7 @@ export const ShortNotesGrid: React.FC<ShortNotesGridProps> = ({
         {/* Subject Filter Toggle */}
         <div className="flex items-center gap-1 bg-[var(--surface-2)] border border-[var(--line)] rounded-lg p-1">
           {(['All', ...scopedSubjects] as (SubjectName | 'All')[]).map((s) => (
-            <Btn variant="ghost" key={s} type="button" onClick={() => setSubject(s)} className={`px-2.5 py-1 rounded-md text-xs font-bold transition ${subject === s ? 'bg-[var(--brand-fill)] text-[var(--ink)]' : 'text-[var(--muted)] hover:text-[var(--ink-2)]'}`} stateful>
+            <Btn variant="ghost" key={s} type="button" onClick={() => setSubject(s)} className={`px-2.5 py-1 rounded-md text-xs font-bold transition ${subject === s ? 'bg-[var(--brand-fill)] text-[var(--on-brand)]' : 'text-[var(--muted)] hover:text-[var(--ink-2)]'}`} stateful>
               {s}
             </Btn>
           ))}

@@ -116,7 +116,7 @@ export const CallHistoryPanel: React.FC<{
                           ? 'bg-[var(--danger-soft)] text-[var(--danger-ink)] border border-[var(--danger)]/40'
                           : declined
                             ? 'bg-[var(--surface-3)] text-[var(--ink-2)]'
-                            : 'bg-[var(--brand-fill)] text-[var(--brand-ink)]'
+                            : 'bg-[var(--brand-fill)] text-[var(--on-brand)]'
                       }`}
                     >
                       {call.kind === 'video' ? (

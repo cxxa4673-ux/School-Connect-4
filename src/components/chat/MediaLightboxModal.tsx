@@ -112,7 +112,7 @@ export const MediaLightboxModal: React.FC<MediaLightboxModalProps> = ({ attachme
                 className="absolute inset-0 w-full h-full object-cover opacity-40"
                 referrerPolicy="no-referrer"
               />
-              <div className="relative text-[var(--ink-2)] text-sm font-medium">
+              <div className="relative text-[var(--surface)] text-sm font-medium">
                 Video source unavailable — this attachment has no playable media URL.
               </div>
             </div>

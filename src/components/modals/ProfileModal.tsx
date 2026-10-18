@@ -956,7 +956,7 @@ export const ProfileModal: React.FC = () => {
                   icon: Building2,
                   color: 'text-[var(--warn-ink)]',
                   activeClass: 'border-[var(--line-2)] bg-[var(--warn-soft)] text-[var(--warn-ink)] ring-1 ring-[color:var(--line-2)] shadow-sm shadow-sm',
-                  badgeBg: 'bg-[var(--warn-ink)] text-[var(--warn-ink)]',
+                  badgeBg: 'bg-[var(--warn-soft)] text-[var(--warn-ink)]',
                 },
               ].map((r) => {
                 const Icon = r.icon;

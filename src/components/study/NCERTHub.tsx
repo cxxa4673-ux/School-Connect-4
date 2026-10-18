@@ -681,7 +681,7 @@ export const NCERTHub: React.FC<NCERTHubProps> = ({ onShowSchoolLibrary }) => {
           onClick={() => launchAIFormulaSheet('NCERT')}
           className="flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[var(--brand-fill)] hover:bg-[var(--brand)] text-[var(--on-brand)] font-bold text-xs shadow-md transition"
         >
-          <Sparkles className="w-4 h-4 text-[var(--brand-ink)]" />
+          <Sparkles className="w-4 h-4 text-[var(--on-brand)]" />
           <span>Ask AI for NCERT Line Summary</span>
         </Button>
       </div>
@@ -696,7 +696,7 @@ export const NCERTHub: React.FC<NCERTHubProps> = ({ onShowSchoolLibrary }) => {
                 onClick={() => changeClass(cl)}
                 className={`px-3 py-1.5 rounded-lg transition whitespace-nowrap ${
                   selectedClass === cl
-                    ? 'bg-[var(--brand-fill)] text-[var(--ink)] font-bold'
+                    ? 'bg-[var(--brand-fill)] text-[var(--on-brand)] font-bold'
                     : 'text-[var(--muted)] hover:text-[var(--ink)]'
                 }`} stateful>
                 Class {cl} NCERT
@@ -852,7 +852,7 @@ export const NCERTHub: React.FC<NCERTHubProps> = ({ onShowSchoolLibrary }) => {
                   onClick={() => openChapter(book, i + 1)}
                   className={`px-3 py-1.5 rounded-lg border text-xs transition ${
                     chapter === i + 1
-                      ? 'border-[var(--brand)] bg-[var(--brand-fill)] text-[var(--ink)] font-bold'
+                      ? 'border-[var(--brand)] bg-[var(--brand-fill)] text-[var(--on-brand)] font-bold'
                       : isChapterRead(book, i + 1)
                         ? 'border-[var(--brand)] bg-[var(--ok-soft)] text-[var(--brand-ink)]'
                         : 'border-[var(--line)] bg-[var(--surface-2)] text-[var(--ink-2)] hover:border-[var(--line-2)]'

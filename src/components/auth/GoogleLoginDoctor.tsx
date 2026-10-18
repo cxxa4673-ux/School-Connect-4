@@ -277,13 +277,13 @@ export const GoogleLoginDoctor: React.FC = () => {
               can ever leave this site — regardless of every provider key below. */}
           {isBackendMissing() ? (
             <div
-              className="rounded-lg bg-[var(--danger)] border border-[var(--danger)] p-2.5 space-y-1"
+              className="rounded-lg bg-[var(--danger-soft)] border border-[var(--danger)]/40 p-2.5 space-y-1"
               data-testid="backend-missing"
             >
-              <p className="text-xs font-bold text-[var(--danger)]">
+              <p className="text-xs font-bold text-[var(--danger-ink)]">
                 BACKEND MISSING (404) — is page serve karne wala Vercel project is repo se connected nahi hai
               </p>
-              <p className="text-xs leading-relaxed text-[var(--danger)]">
+              <p className="text-xs leading-relaxed text-[var(--danger-ink)]">
                 <code className="font-mono">/api/public-config</code> 404 deta hai, matlab yahan koi backend function
                 deploy hi nahi hai — isliye EMAIL aur SMS OTP dono yahin se kabhi nahi jayenge (provider keys sahi ho
                 ya nahi). Asli deployment jahan ye repo deploy hota hai:{' '}

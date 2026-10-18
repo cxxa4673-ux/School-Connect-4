@@ -208,7 +208,7 @@ export const FormulaBrowser: React.FC<FormulaBrowserProps> = ({
               type="button"
               onClick={() => setClassFilter(cls)}
               className={`px-2.5 py-1 rounded-md text-xs font-bold transition ${
-                classFilter === cls ? 'bg-[var(--brand-fill)] text-[var(--ink)] shadow-sm' : 'text-[var(--muted)] hover:text-[var(--ink-2)]'
+                classFilter === cls ? 'bg-[var(--brand-fill)] text-[var(--on-brand)] shadow-sm' : 'text-[var(--muted)] hover:text-[var(--ink-2)]'
               }`}
               stateful
             >
@@ -226,7 +226,7 @@ export const FormulaBrowser: React.FC<FormulaBrowserProps> = ({
               type="button"
               onClick={() => setSubjectFilter(s)}
               className={`px-2.5 py-1 rounded-md text-xs font-bold transition ${
-                subjectFilter === s ? 'bg-[var(--brand-fill)] text-[var(--ink)] shadow-sm' : 'text-[var(--muted)] hover:text-[var(--ink-2)]'
+                subjectFilter === s ? 'bg-[var(--brand-fill)] text-[var(--on-brand)] shadow-sm' : 'text-[var(--muted)] hover:text-[var(--ink-2)]'
               }`}
               stateful
             >
