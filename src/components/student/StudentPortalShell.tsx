@@ -23,6 +23,7 @@ import {
   ChevronRight,
   Compass,
   FileQuestion,
+  Flame,
   GraduationCap,
   HelpCircle,
   History,
@@ -48,6 +49,7 @@ import type { AppView } from '../../context/AppContext';
 import { useOptionalTheme, type Theme } from '../../context/ThemeContext';
 import { canSelectExam, examSwitchOptions, isSchoolOnly, seesClassroomTests, seesPYQ } from '../../lib/trackRules';
 import { nextExamDate } from '../../lib/examSchedule';
+import { currentStreakDays } from '../../lib/dailyGoals';
 // The frame owns this stylesheet: every screen it hosts needs the template's
 // vocabulary, whether or not the dashboard chunk happens to be loaded.
 import '../../styles/studentPortal.css';
@@ -98,6 +100,7 @@ const StudentPortalShell: React.FC<StudentPortalShellProps> = ({
     setCurrentExam,
     enrollExam,
     availableExams,
+    dailyGoals,
   } = useApp();
   const themeCtx = useOptionalTheme();
   const [localTheme, setLocalTheme] = React.useState<Theme>('light');
@@ -136,6 +139,8 @@ const StudentPortalShell: React.FC<StudentPortalShellProps> = ({
   const examDate = nextExamDate(currentExam);
   const examLabel = examDate ? `${currentExam} ${examDate.getFullYear()}` : currentExam;
   const canSwitchExam = !isSchoolOnly(currentUser) && canSelectExam(currentUser.standardClass);
+  // The streak the shared navbar used to carry: same helper, same screen.
+  const streakDays = currentStreakDays(dailyGoals);
 
   // The rail obeys the same track rules the old sidebar did: a school-only
   // student is never offered exam-prep destinations (the guard would bounce
@@ -420,6 +425,16 @@ const StudentPortalShell: React.FC<StudentPortalShellProps> = ({
                   {currentUser.targetExam || 'Your exam'}
                 </span>
               )}
+
+              <button
+                type="button"
+                className="streak-chip d-none d-lg-inline-flex"
+                onClick={() => go('daily-goals')}
+                title={streakDays > 0 ? `${streakDays}-day study streak` : 'Start your study streak'}
+              >
+                <Flame className="ic" aria-hidden="true" />
+                {streakDays > 0 ? `${streakDays}-day streak` : 'Start streak'}
+              </button>
 
               <button
                 type="button"

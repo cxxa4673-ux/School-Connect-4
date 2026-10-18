@@ -662,3 +662,20 @@
   border-bottom: 1px solid var(--line-soft);
 }
 .stu-portal .exam-menu-head + .dropdown-item { margin-top: .2rem; }
+
+/* The study streak, in the topbar — real number from lib/dailyGoals. */
+.stu-portal .streak-chip {
+  align-items: center;
+  gap: .35rem;
+  padding: .38rem .65rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink-2);
+  font-size: .8rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.stu-portal .streak-chip:hover { background: var(--surface-2); color: var(--ink); }
+.stu-portal .streak-chip .ic { width: 15px; height: 15px; color: var(--accent); }

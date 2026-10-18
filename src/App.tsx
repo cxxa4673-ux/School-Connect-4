@@ -604,6 +604,7 @@ const AppShell: React.FC = () => {
         <OfflineIndicator />
         <AuthModal />
         <ProfileModal />
+        <RoleSwitcherBottomSheet />
         {isAuthenticated && <PlatformNotificationListener />}
         {showAssistant && (
           <Suspense fallback={null}>
@@ -637,6 +638,7 @@ const AppShell: React.FC = () => {
         <OfflineIndicator />
         <AuthModal />
         <ProfileModal />
+        <RoleSwitcherBottomSheet />
         {isAuthenticated && <PlatformNotificationListener />}
         {showAssistant && (
           <Suspense fallback={null}>
@@ -662,6 +664,7 @@ const AppShell: React.FC = () => {
         <OfflineIndicator />
         <AuthModal />
         <ProfileModal />
+        <RoleSwitcherBottomSheet />
         {isAuthenticated && <PlatformNotificationListener />}
         {showAssistant && (
           <Suspense fallback={null}>
