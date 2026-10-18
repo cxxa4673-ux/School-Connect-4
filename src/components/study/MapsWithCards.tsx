@@ -41,8 +41,7 @@ import { requestPyqOpen, requestRevisionOpen, requestStudyOpen, LAST_DECK_KEY } 
  * level: the map shows the chapter, the cards test it.
  */
 
-const inputCls =
-  'bg-slate-900/60 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-200 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-500';
+const inputCls = 'form-control';
 type Tab = 'map' | 'cards';
 type Grade = Extract<ReviewGrade, 'again' | 'good'>;
 
@@ -327,7 +326,7 @@ export const MapsWithCards: React.FC = () => {
       {tab === 'cards' && (
         <div className="space-y-3">
           {/* deck picker + search + add funnel */}
-          <div className="p-3 rounded-2xl bg-slate-900 border border-slate-800 flex flex-wrap items-center gap-2">
+          <div className="inset-panel p-3 flex flex-wrap items-center gap-2">
             <select
               className={`${inputCls} max-w-[240px]`}
               value={deck}
@@ -432,7 +431,7 @@ export const MapsWithCards: React.FC = () => {
 
           {/* study area */}
           {!current ? (
-            <div className="p-8 rounded-2xl bg-slate-900 border border-dashed border-slate-700 text-center space-y-3">
+            <div className="card-desk p-8 rounded-2xl border border-dashed text-center space-y-3">
               <Check className="w-8 h-8 text-emerald-300 mx-auto" />
               <p className="text-sm font-bold text-white">
                 {scoped.length === 0 ? 'Is deck me abhi cards nahi hain' : ahead ? 'Khatam — itna hi tha' : 'Aaj ka revision ho gaya!'}
@@ -467,7 +466,7 @@ export const MapsWithCards: React.FC = () => {
               </div>
             </div>
           ) : editing ? (
-            <div className="p-4 rounded-2xl bg-slate-900 border border-cyan-500/30 space-y-3">
+            <div className="card-desk p-4 rounded-2xl border border-cyan-500/30 space-y-3">
               <div className="flex items-center justify-between">
                 <h3 className="text-sm font-bold text-white">Card edit karo</h3>
                 <Button variant="ghost" onClick={() => setEditing(null)} aria-label="Cancel">

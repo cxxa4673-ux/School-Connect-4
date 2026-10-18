@@ -661,7 +661,7 @@ export const NCERTHub: React.FC<NCERTHubProps> = ({ onShowSchoolLibrary }) => {
   return (
     <div className="space-y-6 max-w-7xl mx-auto pb-10">
       {/* Header */}
-      <div className="p-5 rounded-xl bg-gradient-to-r from-emerald-950/70 via-slate-900 to-slate-900 border border-emerald-500/30 text-white shadow-lg flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+      <div className="page-head">
         <div>
           <div className="flex items-center gap-2">
             <span className="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
@@ -669,7 +669,7 @@ export const NCERTHub: React.FC<NCERTHubProps> = ({ onShowSchoolLibrary }) => {
             </span>
             <span className="text-xs text-slate-400 font-mono">{allChapters.length} curated chapter capsules (growing)</span>
           </div>
-          <h1 className="text-xl sm:text-2xl font-black text-white mt-1">
+          <h1 className="page-title">
             Line-by-Line NCERT Highlights & Exemplars
           </h1>
           <p className="text-xs text-slate-300">

@@ -12,8 +12,7 @@ import type { LucideIcon } from 'lucide-react';
  */
 
 /** Page ka standard card — Study Analytics ke baaki cards ke saath ek hi shape. */
-export const analyticsCardClass =
-  'bg-slate-800/70 border border-slate-700/60 rounded-2xl p-5 backdrop-blur';
+export const analyticsCardClass = 'card-desk';
 
 export const AnalyticsCard: React.FC<{
   children: React.ReactNode;
@@ -33,13 +32,13 @@ export const StatTile: React.FC<{
   tone?: string;
   hint?: string;
 }> = ({ label, value, icon: Icon, tone = 'text-indigo-300', hint }) => (
-  <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 hover:border-slate-700 transition">
+  <div className="stat">
     <div className="flex items-center justify-between gap-2">
-      <span className="text-xs uppercase tracking-wider text-slate-400 font-bold">{label}</span>
-      <Icon className={`w-4 h-4 shrink-0 ${tone}`} aria-hidden="true" />
+      <span className="stat-label">{label}</span>
+      <Icon className="ic" aria-hidden="true" />
     </div>
-    <p className="text-2xl font-black text-white mt-1.5">{value}</p>
-    {hint && <p className="text-xs text-slate-500 mt-0.5 leading-tight">{hint}</p>}
+    <p className="stat-value">{value}</p>
+    {hint && <p className="stat-note">{hint}</p>}
   </div>
 );
 

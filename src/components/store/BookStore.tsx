@@ -415,7 +415,7 @@ export const BookStore: React.FC = () => {
   return (
     <div className="max-w-7xl mx-auto pb-10 space-y-4">
       {/* Header */}
-      <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-4 sm:p-5">
+      <div className="card-desk rounded-2xl border p-4 sm:p-5">
         <div className="page-head">
           <div>
             <span className="eyebrow">Library</span>
@@ -511,7 +511,7 @@ export const BookStore: React.FC = () => {
 
       {/* Mere orders — status ek jagah (pending / paid / cancel) */}
       {myOrders.length > 0 && (
-        <section className="rounded-2xl border border-slate-800 bg-slate-900/40">
+        <section className="card-desk rounded-2xl border">
           <Button variant="ghost"
             type="button"
             onClick={() => setShowOrders((v) => !v)}
@@ -539,7 +539,7 @@ export const BookStore: React.FC = () => {
                 return (
                   <li
                     key={o.id}
-                    className="rounded-xl border border-slate-800 bg-slate-950/40 px-3 py-2"
+                    className="inset-panel px-3 py-2"
                   >
                     <div className="flex flex-wrap items-center gap-2">
                       <span className="text-xs text-slate-200">{o.itemTitle}</span>
@@ -609,7 +609,7 @@ export const BookStore: React.FC = () => {
                           value={issueDraft[o.id] || ''}
                           onChange={(e) => setIssueDraft((d) => ({ ...d, [o.id]: e.target.value }))}
                           placeholder="Kya problem hai? (jaise: access nahi mila)"
-                          className="min-w-[200px] flex-1 rounded-lg border border-slate-700 bg-slate-950/60 px-2 py-1 text-xs text-slate-100 placeholder:text-slate-500"
+                          className="card-desk min-w-[200px] flex-1 rounded-lg border px-2 py-1 text-xs text-slate-100 placeholder:text-slate-500"
                         />
                         <Button variant="ghost"
                           type="button"
@@ -631,7 +631,7 @@ export const BookStore: React.FC = () => {
 
       {/* Cards */}
       {visible.length === 0 ? (
-        <div className="rounded-2xl border border-slate-800 bg-slate-900/40 p-8 text-center">
+        <div className="card-desk rounded-2xl border p-8 text-center">
           <p className="text-sm text-slate-300">Is filter me kuch nahi mila.</p>
           <p className="mt-1 text-xs text-slate-500">
             Teacher/admin Library me apni book publish kar sakte hain.
@@ -648,7 +648,7 @@ export const BookStore: React.FC = () => {
               <StaggerItem key={item.id}>
                 <motion.article
                   whileHover={{ y: -3 }}
-                  className="relative h-full rounded-2xl border border-slate-800 bg-slate-900/70 p-3.5 flex flex-col"
+                  className="card-desk relative h-full rounded-2xl border p-3.5 flex flex-col"
                 >
                   {/* Ribbon / badge */}
                   <span
@@ -755,7 +755,7 @@ export const BookStore: React.FC = () => {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 12 }}
               onClick={(e) => e.stopPropagation()}
-              className="mx-auto max-w-xl rounded-2xl border border-slate-800 bg-slate-900 p-4"
+              className="card-desk mx-auto max-w-xl rounded-2xl border p-4"
               role="dialog"
               aria-label={openItem.title}
             >
@@ -791,7 +791,7 @@ export const BookStore: React.FC = () => {
               )}
 
               {/* Rating — sirf kharidne wala de sakta hai */}
-              <div className="mt-4 rounded-xl border border-slate-800 bg-slate-950/40 p-3">
+              <div className="card-desk mt-4 rounded-xl border p-3">
                 <p className="text-xs font-bold uppercase tracking-wider text-amber-300">
                   Rating
                 </p>

@@ -559,7 +559,7 @@ export const PYQExplorer: React.FC = () => {
                   <StaggerItem key={card.subject}>
                     <AnimatedCard
                       lift={-4}
-                      className="rounded-xl border border-slate-800 hover:border-blue-500/40 bg-slate-900 shadow-sm overflow-hidden transition-colors"
+                      className="card-desk rounded-xl border hover:border-blue-500/40 overflow-hidden transition-colors"
                     >
                       <div className="p-3 flex items-start justify-between gap-2">
                         <div className="flex items-start gap-3 min-w-0">
@@ -663,7 +663,7 @@ export const PYQExplorer: React.FC = () => {
                 ))}
               </StaggerList>
               {subjectCards.length === 0 && (
-                <div className="p-6 rounded-xl border border-slate-800 bg-slate-900 text-center text-sm text-slate-400">
+                <div className="card-desk p-6 rounded-xl border text-center text-sm text-slate-400">
                   No subjects available for this exam yet — questions will
                   appear here once the bank has them.
                 </div>
@@ -687,7 +687,7 @@ export const PYQExplorer: React.FC = () => {
                   {builderFeatures.map((f) => (
                     <div
                       key={f.title}
-                      className="flex items-start gap-2 rounded-lg border border-slate-700/70 bg-slate-900/60 p-2"
+                      className="card-desk flex items-start gap-2 rounded-lg border p-2"
                     >
                       <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-blue-500/30 bg-blue-500/10 text-blue-300">
                         {f.icon}
@@ -735,7 +735,7 @@ export const PYQExplorer: React.FC = () => {
                       <StaggerItem key={paper.label}>
                         <AnimatedCard
                           lift={-4}
-                          className="flex flex-col gap-2.5 rounded-xl border border-slate-800 bg-slate-900 p-3 hover:border-blue-500/40 transition-colors"
+                          className="card-desk flex flex-col gap-2.5 rounded-xl border p-3 hover:border-blue-500/40 transition-colors"
                         >
                           <p
                             className="block w-full text-left truncate text-sm font-semibold text-slate-100"
@@ -768,7 +768,7 @@ export const PYQExplorer: React.FC = () => {
                 </div>
               ))}
               {yearSections.length === 0 && (
-                <div className="p-6 rounded-xl border border-slate-800 bg-slate-900 text-center text-sm text-slate-400">
+                <div className="card-desk p-6 rounded-xl border text-center text-sm text-slate-400">
                   {isNeetExam
                     ? 'NEET-UG ke PYQ papers abhi live nahi hain. Admin verified question bank install karega, tab yahan year-wise papers dikhenge.'
                     : 'No papers available yet — year-wise papers appear here as questions sync.'}

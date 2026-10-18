@@ -162,7 +162,7 @@ export const SyllabusTracker: React.FC = () => {
   if (currentUser.role === 'institution_admin') {
     return (
       <div className="max-w-4xl mx-auto space-y-6 pb-12">
-        <div className="p-8 rounded-2xl bg-slate-900 border border-slate-800 text-center space-y-4 shadow-xl">
+        <div className="card-desk p-8 rounded-2xl border text-center space-y-4">
           <div className="w-16 h-16 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400 mx-auto">
             <ShieldAlert className="w-8 h-8" />
           </div>
@@ -176,7 +176,7 @@ export const SyllabusTracker: React.FC = () => {
             </p>
           </div>
 
-          <div className="p-4 rounded-xl bg-slate-950 border border-slate-800/80 text-left max-w-lg mx-auto space-y-2 text-xs text-slate-400">
+          <div className="card-desk p-4 rounded-xl border text-left max-w-lg mx-auto space-y-2 text-xs text-slate-400">
             <div className="flex items-center gap-2 text-indigo-400 font-bold">
               <Layers className="w-4 h-4" />
               <span>Institutional Aggregate Dashboard</span>
@@ -398,7 +398,7 @@ export const SyllabusTracker: React.FC = () => {
             const doneCount = local ? local.done : subData?.completedTopics || 0;
             const totalCount = local ? local.total : subData?.totalTopics || 0;
             return (
-              <div key={sub} className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-2">
+              <div key={sub} className="class-card space-y-2">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold text-white">{sub}</span>
                   <span className="text-xs font-mono font-bold text-emerald-400">{pct}%</span>
@@ -445,7 +445,7 @@ export const SyllabusTracker: React.FC = () => {
             return (
               <div
                 key={ch.id}
-                className="rounded-xl bg-slate-900 border border-slate-800 overflow-hidden shadow-sm transition"
+                className="class-card overflow-hidden transition"
               >
                 <Button
                   variant="ghost"
@@ -571,7 +571,7 @@ export const SyllabusTracker: React.FC = () => {
           })}
           {/* NH1: honest empty states — never a blank screen, never another user's chapters. */}
           {filteredChildChapters.length === 0 && (
-            <div className="rounded-xl bg-slate-900 border border-slate-800 px-4 py-8 text-center">
+            <div className="card-desk text-center">
               <BookOpen className="w-6 h-6 text-slate-600 mx-auto mb-2" />
               <p className="text-sm font-bold text-slate-300">
                 {roster.length === 0
@@ -1042,7 +1042,7 @@ export const SyllabusTracker: React.FC = () => {
                     return (
                       <div
                         key={ch.id}
-                        className="rounded-xl bg-slate-950 border border-slate-800 overflow-hidden shadow-sm"
+                        className="card-desk rounded-xl border overflow-hidden"
                       >
                         <Button
                           variant="ghost"
@@ -1133,7 +1133,7 @@ export const SyllabusTracker: React.FC = () => {
         {/* Tab 2: Manage Subject Curriculum */}
         {teacherTab === 'curriculum' && (
           <div className="space-y-4">
-            <div className="p-4 rounded-2xl bg-slate-900 border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="card-desk p-4 rounded-2xl border flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
                 <h3 className="text-sm font-bold text-white flex items-center gap-2">
                   <BookOpen className="w-4 h-4 text-blue-400" />
@@ -1174,7 +1174,7 @@ export const SyllabusTracker: React.FC = () => {
             ) : (
               <div className="space-y-3">
                 {teacherChapters.map((ch) => (
-                  <div key={ch.id} className="p-4 rounded-xl bg-slate-900/90 border border-slate-800 space-y-3">
+                  <div key={ch.id} className="class-card space-y-3">
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                       <div className="flex items-center gap-2 flex-wrap">
                         <span className="text-xs font-bold text-white">{ch.name}</span>
@@ -1227,7 +1227,7 @@ export const SyllabusTracker: React.FC = () => {
                       {ch.topics.map((tp) => (
                         <div
                           key={tp.id}
-                          className="p-2 rounded-lg bg-slate-950/80 border border-slate-800 text-xs flex items-center justify-between gap-2"
+                          className="card-desk p-2 rounded-lg border text-xs flex items-center justify-between gap-2"
                         >
                           <span className="truncate text-slate-300">{tp.name}</span>
                           <div className="flex items-center gap-1 shrink-0">
@@ -1490,7 +1490,7 @@ export const SyllabusTracker: React.FC = () => {
                   </div>
 
                   {teacherShowBulkPaste && (
-                    <div className="p-3 rounded-lg bg-slate-950 border border-indigo-500/30 space-y-2">
+                    <div className="inset-panel p-3 space-y-2">
                       <p className="text-xs text-slate-400">
                         Book ya notes se topics copy karke yahan paste karein (har line me ek topic):
                       </p>
@@ -1499,7 +1499,7 @@ export const SyllabusTracker: React.FC = () => {
                         onChange={(e) => setTeacherBulkPasteText(e.target.value)}
                         rows={3}
                         placeholder={`1. Magnetic Flux and Faraday's Law\n2. Lenz's Law and Energy Conservation\n3. Eddy Currents (Reduced)`}
-                        className="w-full p-2 rounded-lg bg-slate-900 border border-slate-700 text-xs text-slate-200 font-mono"
+                        className="card-desk w-full p-2 rounded-lg border text-xs text-slate-200 font-mono"
                       />
                       <div className="flex justify-end gap-2">
                         <Button variant="secondary" size="sm" type="button" onClick={() => setTeacherShowBulkPaste(false)}>
@@ -1618,7 +1618,7 @@ export const SyllabusTracker: React.FC = () => {
   if (syllabus.length === 0) {
     return (
       <div className="space-y-6 max-w-7xl mx-auto pb-12">
-        <div className="p-8 rounded-2xl bg-slate-900 border border-slate-800 text-center">
+        <div className="card-desk p-8 rounded-2xl border text-center">
           <BookOpen className="w-10 h-10 text-slate-600 mx-auto mb-3" />
           <h2 className="text-lg font-bold text-slate-200">Syllabus Tracker khali hai</h2>
           <p className="text-xs text-slate-500 mt-1 max-w-md mx-auto">
@@ -1766,7 +1766,7 @@ export const SyllabusTracker: React.FC = () => {
 
       {/* Empty State when no chapters match filter */}
       {filteredChapters.length === 0 && (
-        <div className="p-8 rounded-2xl bg-slate-900 border border-slate-800 text-center space-y-3">
+        <div className="card-desk p-8 rounded-2xl border text-center space-y-3">
           <BookOpen className="w-8 h-8 text-slate-600 mx-auto" />
           <h3 className="text-sm font-bold text-slate-200">
             No chapters match {selectedSubject !== 'All' ? selectedSubject : ''} {selectedClass !== 'All' ? `(${selectedClass})` : ''}

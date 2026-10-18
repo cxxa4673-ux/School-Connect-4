@@ -115,7 +115,7 @@ export const MistakeNotebook: React.FC<MistakeNotebookProps> = ({
 
   return (
     <div className="space-y-4" data-testid="mistake-notebook">
-      <div className="p-4 rounded-2xl bg-gradient-to-r from-amber-950/40 via-slate-900 to-slate-900 border border-amber-500/30 text-slate-200 flex flex-wrap items-center justify-between gap-3">
+      <div className="page-head">
         <div className="space-y-1">
           <h3 className="text-sm font-bold text-amber-300 flex items-center gap-1.5"><TriangleAlert className="w-4 h-4" /> Mistake notebook</h3>
           <p className="text-xs text-slate-400">

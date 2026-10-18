@@ -181,7 +181,7 @@ export const WeakTopicPack: React.FC<WeakTopicPackProps> = ({ autoBuild, onOpenD
                 </span>
               )}
             </div>
-            <h2 className="text-lg sm:text-xl font-black text-white">Your weakest chapters, turned into study material</h2>
+            <h2 className="card-title">Your weakest chapters, turned into study material</h2>
             <p className="text-xs text-slate-300 leading-relaxed">
               Built from <strong className="text-white">your own wrong answers</strong>: {basis.mockWrong} in mock tests
               {basis.latestTitle ? ` (latest: “${basis.latestTitle}”${basis.latestAt ? `, ${when(basis.latestAt)}` : ''})` : ''}

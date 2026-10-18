@@ -374,7 +374,7 @@ const SchoolLibrary: React.FC<SchoolLibraryProps> = ({ items, user, initial, man
       )}
 
       {/* Class → Subject → Chapter: NCERT website jaisa simple flow */}
-      <div className="p-4 rounded-xl border border-slate-700 bg-slate-900/60 text-white space-y-3">
+      <div className="card-desk p-4 rounded-xl border space-y-3">
         <div className="flex flex-wrap items-center gap-2">
           <span className="text-xs uppercase tracking-wide text-slate-400 w-16">Class</span>
           {classOptions.map((c) => (
@@ -471,7 +471,7 @@ const SchoolLibrary: React.FC<SchoolLibraryProps> = ({ items, user, initial, man
       </div>
 
       {visible.length === 0 ? (
-        <div className="p-8 rounded-xl border border-dashed border-slate-700 bg-slate-900/40 text-center">
+        <div className="card-desk p-8 rounded-xl border border-dashed text-center">
           <p className="text-sm text-slate-300 font-semibold">
             Is chapter ke liye abhi kuch upload nahi hua.
           </p>
@@ -492,7 +492,7 @@ const SchoolLibrary: React.FC<SchoolLibraryProps> = ({ items, user, initial, man
               // flex-col: rows must stack vertically; the shared Button is a
               // row flex container, so without this the card's lines ran
               // side-by-side past the card edge.
-              className="flex-col items-stretch text-left p-4 rounded-xl border border-slate-700 bg-slate-900/60 hover:border-emerald-500/40 hover:bg-slate-900 transition-all duration-200 hover:-translate-y-0.5"
+              className="card-desk flex-col items-stretch text-left p-4 rounded-xl border hover:border-emerald-500/40 transition-all duration-200 hover:-translate-y-0.5"
             >
               <div className="flex items-start justify-between gap-2">
                 <h3 className="text-sm font-bold text-white leading-snug">{item.title}</h3>

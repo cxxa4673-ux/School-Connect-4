@@ -43,8 +43,7 @@ import { isMultiCorrectQuestion, optionLetters, resolveCorrectIndices } from '..
 
 type SortKey = 'newest' | 'oldest' | 'subject' | 'year';
 
-const inputCls =
-  'bg-slate-900/60 border border-slate-700 rounded-lg px-3 py-2 text-xs text-slate-200 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-amber-500';
+const inputCls = 'form-control';
 
 export const BookmarksView: React.FC = () => {
   const { bookmarks, toggleBookmark, removeBookmark, updateBookmark, createTest, startCBTTest, triggerAIQuickPrompt, setCurrentView, currentUser, currentExam } = useApp();
@@ -222,7 +221,7 @@ export const BookmarksView: React.FC = () => {
         </select>
       </label>
       {/* Controls */}
-      <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 space-y-2.5">
+      <div className="inset-panel p-3 space-y-2.5">
         <div className="flex flex-col sm:flex-row gap-2">
           <div className="relative flex-1">
             <Search className="w-4 h-4 text-slate-500 absolute left-3 top-2" />
@@ -424,7 +423,7 @@ export const BookmarksView: React.FC = () => {
                 </div>
 
                 {/* note */}
-                <div className="p-2.5 rounded-lg bg-slate-950 border border-slate-800">
+                <div className="card-desk p-2.5 rounded-lg border">
                   {noteDraft?.id === bookmarkId ? (
                     <div className="space-y-2">
                       <textarea
@@ -482,7 +481,7 @@ export const BookmarksView: React.FC = () => {
                 </div>
 
                 {isExp && (
-                  <div className="p-3.5 rounded-lg bg-slate-950 border border-slate-800 text-xs text-slate-200 space-y-2 mt-2">
+                  <div className="inset-panel p-3.5 text-xs space-y-2 mt-2">
                     <span className="font-bold text-white block">Step-by-step solution:</span>
                     <SolutionPanel
                       subject={q.subject}

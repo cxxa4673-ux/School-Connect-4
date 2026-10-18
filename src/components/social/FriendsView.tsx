@@ -35,9 +35,8 @@ import { Button } from '../ui/Button';
  * leaderboard built from logged study minutes.
  */
 
-const card = 'bg-slate-800/70 border border-slate-700/60 rounded-2xl p-5 backdrop-blur';
-const inputCls =
-  'bg-slate-900/60 border border-slate-700 rounded-lg px-3 py-2.5 text-sm text-slate-200 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500';
+const card = 'card-desk';
+const inputCls = 'form-control';
 
 type Tab = 'friends' | 'requests' | 'find';
 
@@ -206,7 +205,7 @@ export const FriendsView: React.FC = () => {
         {tiles.map((t) => {
           const Icon = t.icon;
           return (
-            <div key={t.label} className="p-4 rounded-xl bg-slate-900 border border-slate-800">
+            <div key={t.label} className="card-desk p-4 rounded-xl border">
               <div className="flex items-center justify-between">
                 <span className="text-xs uppercase tracking-wider text-slate-400 font-bold">{t.label}</span>
                 <Icon className={`w-4 h-4 ${t.tone}`} />
@@ -291,7 +290,7 @@ export const FriendsView: React.FC = () => {
                 const directory = directoryFor(f.friendSchoolConnectId);
                 const channel = f.channelId ? channels.find((c) => c.id === f.channelId) : undefined;
                 return (
-                  <div key={f.id} className="p-4 rounded-xl bg-slate-900 border border-slate-800 hover:border-slate-700 transition space-y-3">
+                  <div key={f.id} className="card-desk p-4 rounded-xl border transition space-y-3">
                     <div className="flex items-start gap-3">
                       <Avatar src={f.friendAvatar} name={f.friendName} />
                       <div className="min-w-0 flex-1">
@@ -356,7 +355,7 @@ export const FriendsView: React.FC = () => {
             ) : (
               <div className="space-y-2">
                 {incomingRequests.map((r) => (
-                  <div key={r.id} className="flex items-center gap-3 p-3 rounded-xl bg-slate-950 border border-slate-800">
+                  <div key={r.id} className="card-desk flex items-center gap-3 p-3 rounded-xl border">
                     <Avatar src={r.friendAvatar} name={r.friendName} size={36} />
                     <div className="min-w-0 flex-1">
                       <p className="text-xs font-bold text-white truncate">{r.friendName}</p>
@@ -389,7 +388,7 @@ export const FriendsView: React.FC = () => {
             ) : (
               <div className="space-y-2">
                 {outgoingRequests.map((r) => (
-                  <div key={r.id} className="flex items-center gap-3 p-3 rounded-xl bg-slate-950 border border-slate-800">
+                  <div key={r.id} className="card-desk flex items-center gap-3 p-3 rounded-xl border">
                     <Avatar src={r.friendAvatar} name={r.friendName} size={36} />
                     <div className="min-w-0 flex-1">
                       <p className="text-xs font-bold text-white truncate">{r.friendName}</p>
@@ -439,7 +438,7 @@ export const FriendsView: React.FC = () => {
               </Button>
             </div>
 
-            <div className="mt-4 p-3 rounded-lg bg-slate-950 border border-slate-800">
+            <div className="card-desk mt-4 p-3 rounded-lg border">
               <p className="text-xs uppercase tracking-wide text-slate-500 font-bold mb-1">Your ID to share</p>
               <div className="flex items-center justify-between gap-2">
                 <span className="font-mono text-sm text-cyan-300">{currentUser.schoolConnectId || 'not set'}</span>
@@ -481,7 +480,7 @@ export const FriendsView: React.FC = () => {
                 </p>
               )}
               {suggestions.map((cm) => (
-                <div key={cm.id} className="flex items-center gap-3 p-3 rounded-xl bg-slate-950 border border-slate-800">
+                <div key={cm.id} className="card-desk flex items-center gap-3 p-3 rounded-xl border">
                   <Avatar src={cm.avatar} name={cm.name} size={36} />
                   <div className="min-w-0 flex-1">
                     <p className="text-xs font-bold text-white truncate">{cm.name}</p>

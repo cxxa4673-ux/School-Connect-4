@@ -334,11 +334,11 @@ export const StudyHub: React.FC = () => {
       />
 
       {/* Browse controls: centred mode switch, then material cards and familiar subject chips. */}
-      <section className="rounded-2xl bg-slate-900/70 p-3 shadow-sm sm:p-4" aria-label="Study material finder">
+      <section className="card-desk rounded-2xl p-3 sm:p-4" aria-label="Study material finder">
         <div className="space-y-3">
           <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2">
             <span aria-hidden="true" />
-            <div aria-label="Study sections" className="flex items-center gap-1 rounded-xl bg-slate-950/40 p-1">
+            <div aria-label="Study sections" className="card-desk flex items-center gap-1 rounded-xl p-1">
               {(
                 [
                   ['explore', 'Explore'],
@@ -380,7 +380,7 @@ export const StudyHub: React.FC = () => {
                   aria-label="Study material me dhoondo"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
-                  className="h-10 w-full rounded-xl bg-slate-950/50 py-2 pl-10 pr-3 text-xs text-white outline-none transition placeholder:text-slate-500 focus:ring-2 focus:ring-blue-500/60"
+                  className="card-desk h-10 w-full rounded-xl py-2 pl-10 pr-3 text-xs outline-none transition placeholder:text-slate-500 focus:ring-2 focus:ring-blue-500/60"
                 />
               </label>
 
@@ -488,7 +488,7 @@ export const StudyHub: React.FC = () => {
 
       {/* ------------------------------------------------------- grid */}
       {visible.length === 0 ? (
-        <div className="space-y-2 rounded-2xl bg-slate-900/70 p-8 text-center shadow-sm">
+        <div className="card-desk space-y-2 rounded-2xl p-8 text-center">
           <BookOpen className="mx-auto h-8 w-8 text-slate-600" aria-hidden="true" />
           <p className="text-slate-300 text-sm font-semibold">
             {tab === 'mine'
@@ -527,7 +527,7 @@ export const StudyHub: React.FC = () => {
               <StaggerItem key={item.id} className="h-full">
                 <motion.article
                   whileHover={{ y: -3 }}
-                  className="relative flex h-full flex-col gap-3 rounded-2xl bg-slate-900/75 p-5 shadow-sm transition-[background-color,box-shadow] hover:bg-slate-900 hover:shadow-md"
+                  className="card-desk relative flex h-full flex-col gap-3 rounded-2xl p-5"
                 >
                   <div className="flex items-start gap-2">
                     <span className="eyebrow">
@@ -650,7 +650,7 @@ export const StudyHub: React.FC = () => {
               </div>
 
               {openItem.description && (
-                <p className="p-3.5 rounded-xl bg-slate-950 border border-slate-800 text-xs text-slate-300 leading-relaxed">
+                <p className="inset-panel p-3.5 text-xs leading-relaxed">
                   {openItem.description}
                 </p>
               )}
@@ -662,7 +662,7 @@ export const StudyHub: React.FC = () => {
                     {section.heading}
                   </h3>
                   {section.body && (
-                    <p className="p-3 rounded-lg bg-slate-950 border border-slate-800 text-xs text-slate-300">
+                    <p className="inset-panel p-3 text-xs">
                       {section.body}
                     </p>
                   )}

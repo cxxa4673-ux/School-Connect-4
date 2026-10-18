@@ -53,8 +53,7 @@ type Tab = 'overview' | 'time' | 'patterns' | 'performance';
 // Card ki ek hi definition — `AnalyticsUI` se (readiness cards bhi wahi
 // use karte hain, isliye dono taraf same shape rehta hai).
 const card = analyticsCardClass;
-const inputCls =
-  'bg-slate-900/60 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-200 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500';
+const inputCls = 'form-control';
 const HOUR_LABELS = ['00', '03', '06', '09', '12', '15', '18', '21'];
 
 export const StudyAnalyticsView: React.FC = () => {

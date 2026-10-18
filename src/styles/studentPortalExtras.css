@@ -916,3 +916,11 @@
 .stu-portal [class*="bg-emerald-6"] { background-color: var(--brand-fill) !important; border-color: var(--brand-fill) !important; }
 .stu-portal [class*="bg-rose-6"], .stu-portal [class*="bg-red-6"] { background-color: var(--danger, #a33) !important; border-color: var(--danger, #a33) !important; }
 .stu-portal [class*="bg-amber-6"], .stu-portal [class*="bg-orange-6"] { background-color: var(--accent-fill) !important; border-color: var(--accent-fill) !important; }
+
+/* An inset panel: a quiet surface inside a card (a filter bar, a hint, a
+   small stat row). Never the page-level shadow, never the card's padding. */
+.stu-portal .inset-panel {
+  background: var(--surface-2);
+  border: 1px solid var(--line-soft);
+  border-radius: 11px;
+}

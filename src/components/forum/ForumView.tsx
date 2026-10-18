@@ -34,9 +34,8 @@ import {
 
 const CATEGORIES: ForumThread['category'][] = ['Doubts', 'Physics', 'Chemistry', 'Mathematics', 'Biology', 'Exam Strategy', 'General'];
 
-const card = 'bg-slate-800/70 border border-slate-700/60 rounded-2xl p-5 backdrop-blur';
-const inputCls =
-  'bg-slate-900/60 border border-slate-700 rounded-lg px-3 py-2.5 text-sm text-slate-200 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500';
+const card = 'card-desk';
+const inputCls = 'form-control';
 export const ForumView: React.FC = () => {
   const { forumThreads, createThread, replyToThread, upvoteThread, upvoteReply, acceptReply, deleteThread, registerThreadView } = useStudy();
   const { currentUser, triggerAIQuickPrompt, sendMessage, channels, setActiveChannelId, setCurrentView } = useApp();
@@ -140,7 +139,7 @@ export const ForumView: React.FC = () => {
       </div>
 
       {/* Filters */}
-      <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 space-y-3">
+      <div className="inset-panel p-3 space-y-3">
         <div className="flex flex-col sm:flex-row gap-2">
           <div className="relative flex-1">
             <Search className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
@@ -192,7 +191,7 @@ export const ForumView: React.FC = () => {
             return (
               <div
                 key={t.id}
-                className="p-4 rounded-2xl bg-slate-900 border border-slate-800 hover:border-slate-700 transition flex gap-4 cursor-pointer"
+                className="card-desk p-4 rounded-2xl border transition flex gap-4 cursor-pointer"
                 onClick={() => setOpenId(t.id)}
               >
                 <div className="flex flex-col items-center gap-1 shrink-0 w-14">
