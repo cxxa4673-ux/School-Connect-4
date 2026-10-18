@@ -67,6 +67,8 @@ const TEMPLATE_BUTTON_CLASSES = [
   'class-card',
   // The study flashcard: the card IS the surface, so it owns its own class.
   'flip-card',
+  // An uploaded map is the hit target: the whole image opens the zoom view.
+  'card-media',
   'brand',
   'gb-',
 ];

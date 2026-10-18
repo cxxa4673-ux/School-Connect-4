@@ -11,7 +11,6 @@ import { useChapterKnowledge } from '../../data/chapterKnowledge';
 import { consumeStudyOpen } from '../../lib/studyHandoff';
 import { contentUrlFor } from '../../services/storeService';
 import { Network, Loader2, Maximize2, X, ImageOff, Info, GraduationCap } from 'lucide-react';
-import { Button } from '../ui/Button';
 
 /**
  * Mind Maps — a read-only chapter mind-map viewer.
@@ -27,8 +26,6 @@ import { Button } from '../ui/Button';
  * is intentionally not offered.
  */
 
-const selectCls =
-  'px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:ring-1 focus:ring-purple-500';
 
 const GENERAL = 'General';
 const chapterKey = (c?: string) => (String(c || '').trim() || GENERAL);
@@ -174,102 +171,108 @@ export const MindMapView: React.FC = () => {
   const noMapsAtAll = conceptMaps.length === 0;
 
   return (
-    <div className="space-y-5 max-w-6xl mx-auto pb-10">
-      {/* Header */}
-      <div className="p-5 rounded-xl bg-gradient-to-r from-purple-950/60 via-slate-900 to-slate-900 border border-purple-500/30 text-white shadow-lg">
-        <div className="flex items-center gap-2">
-          <span className="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-purple-500/20 text-purple-200 border border-purple-500/30">
-            Mind Maps
-          </span>
-        </div>
-        <h1 className="text-xl sm:text-2xl font-black text-white mt-1 flex items-center gap-2">
-          <Network className="w-6 h-6 text-purple-300" /> Chapter Mind Maps
-        </h1>
-        <p className="text-xs text-slate-300 max-w-2xl mt-1">
+    <div className="max-w-6xl mx-auto w-full pb-10">
+      {/* Pickers */}
+      <section className="card-desk">
+        <p className="card-eyebrow">Mind maps</p>
+        <p className="gb-note">
           Apni class ya exam chuno, phir subject aur chapter — us chapter ka ek-page revision mind map
           (Oswaal style) khul jayega. Ye maps aapke teacher / institute upload karte hain.
         </p>
-      </div>
-
-      {/* Pickers */}
-      <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 grid gap-3 sm:grid-cols-3">
-        <label className="block">
-          <span className="text-xs uppercase tracking-wide text-slate-400 font-bold flex items-center gap-1">
-            <GraduationCap className="w-3.5 h-3.5" /> Class / Exam
-          </span>
-          <select
-            className={`${selectCls} mt-1 w-full`}
-            value={classLevel}
-            onChange={(e) => setClassLevel(Number(e.target.value))}
-            aria-label="Class"
-          >
-            {classOptions.map((c) => (
-              <option key={c.value} value={c.value}>
-                {c.label}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label className="block">
-          <span className="text-xs uppercase tracking-wide text-slate-400 font-bold">Subject</span>
-          <select
-            className={`${selectCls} mt-1 w-full`}
-            value={subject}
-            onChange={(e) => setSubject(e.target.value as SubjectName)}
-            aria-label="Subject"
-          >
-            {subjects.map((s) => (
-              <option key={s} value={s}>
-                {s}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label className="block">
-          <span className="text-xs uppercase tracking-wide text-slate-400 font-bold">Chapter</span>
-          <select
-            className={`${selectCls} mt-1 w-full`}
-            value={chapter}
-            onChange={(e) => setChapter(e.target.value)}
-            aria-label="Chapter"
-            disabled={chapterOptions.length === 0}
-          >
-            {chapterOptions.length === 0 ? (
-              <option value="">No mind map yet</option>
-            ) : (
-              chapterOptions.map((c) => (
-                <option key={c} value={c}>
-                  {c}
+        <div className="grid gap-3 sm:grid-cols-3">
+          <div className="toolbar-field">
+            <label className="toolbar-label flex items-center gap-1" htmlFor="mm-class">
+              <GraduationCap className="ic" aria-hidden="true" /> Class / Exam
+            </label>
+            <select
+              id="mm-class"
+              className="form-control w-full"
+              value={classLevel}
+              onChange={(e) => setClassLevel(Number(e.target.value))}
+              aria-label="Class"
+            >
+              {classOptions.map((c) => (
+                <option key={c.value} value={c.value}>
+                  {c.label}
                 </option>
-              ))
-            )}
-          </select>
-        </label>
-      </div>
+              ))}
+            </select>
+          </div>
+          <div className="toolbar-field">
+            <label className="toolbar-label" htmlFor="mm-subject">
+              Subject
+            </label>
+            <select
+              id="mm-subject"
+              className="form-control w-full"
+              value={subject}
+              onChange={(e) => setSubject(e.target.value as SubjectName)}
+              aria-label="Subject"
+            >
+              {subjects.map((s) => (
+                <option key={s} value={s}>
+                  {s}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div className="toolbar-field">
+            <label className="toolbar-label" htmlFor="mm-chapter">
+              Chapter
+            </label>
+            <select
+              id="mm-chapter"
+              className="form-control w-full"
+              value={chapter}
+              onChange={(e) => setChapter(e.target.value)}
+              aria-label="Chapter"
+              disabled={chapterOptions.length === 0}
+            >
+              {chapterOptions.length === 0 ? (
+                <option value="">No mind map yet</option>
+              ) : (
+                chapterOptions.map((c) => (
+                  <option key={c} value={c}>
+                    {c}
+                  </option>
+                ))
+              )}
+            </select>
+          </div>
+        </div>
+      </section>
 
       {/* Body */}
       {noMapsAtAll ? (
-        <div className="p-10 rounded-xl bg-slate-900 border border-dashed border-slate-700 text-center space-y-2">
-          <Network className="w-9 h-9 text-slate-600 mx-auto" />
-          <p className="text-sm font-bold text-white">Abhi koi mind map upload nahi hua</p>
-          <p className="text-xs text-slate-400 max-w-md mx-auto">
+        <section className="card-desk text-center" style={{ borderStyle: 'dashed' }}>
+          <Network
+            className="mx-auto mb-2"
+            style={{ width: 30, height: 30, color: 'var(--line-2)' }}
+            aria-hidden="true"
+          />
+          <p className="card-title">Abhi koi mind map upload nahi hua</p>
+          <p className="gb-note" style={{ maxWidth: '46ch', margin: '0 auto' }}>
             Jab aapke teacher ya institute is class/subject ke liye mind map upload karenge, wo yahan
             apne aap dikhne lagega.
           </p>
-        </div>
+        </section>
       ) : chapterOptions.length === 0 ? (
-        <div className="p-10 rounded-xl bg-slate-900 border border-dashed border-slate-700 text-center space-y-2">
-          <Info className="w-8 h-8 text-slate-600 mx-auto" />
-          <p className="text-sm font-bold text-white">Is subject ka koi mind map nahi mila</p>
-          <p className="text-xs text-slate-400">
+        <section className="card-desk text-center" style={{ borderStyle: 'dashed' }}>
+          <Info
+            className="mx-auto mb-2"
+            style={{ width: 30, height: 30, color: 'var(--line-2)' }}
+            aria-hidden="true"
+          />
+          <p className="card-title">Is subject ka koi mind map nahi mila</p>
+          <p className="gb-note" style={{ maxWidth: '46ch', margin: '0 auto' }}>
             {`Class ${classLevel} • ${subject}`} ke liye abhi koi mind map upload nahi hua. Doosri class
             ya subject try karo.
           </p>
-        </div>
+        </section>
       ) : resolving ? (
-        <div className="p-16 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-center">
-          <Loader2 className="w-6 h-6 text-purple-300 animate-spin" />
-        </div>
+        <section className="card-desk flex items-center justify-center" style={{ padding: '3rem' }}>
+          <Loader2 className="ic animate-spin" aria-hidden="true" />
+        </section>
       ) : (
         <div className="space-y-4">
           {shownMaps.map((m) => (
@@ -281,23 +284,25 @@ export const MindMapView: React.FC = () => {
       {/* Zoom overlay (image only) */}
       {zoom && (
         <div
-          className="fixed inset-0 z-50 bg-black/90 flex flex-col"
+          className="fixed inset-0 z-50 flex flex-col"
+          style={{ background: 'rgba(12, 18, 14, .94)' }}
           onClick={() => setZoom(null)}
           role="dialog"
           aria-label={`${zoom.title} — full view`}
         >
-          <div className="flex items-center justify-between px-4 py-3 text-white shrink-0">
+          <div className="flex items-center justify-between px-4 py-3 shrink-0" style={{ color: 'var(--on-brand)' }}>
             <span className="text-sm font-semibold truncate">{zoom.title}</span>
-            <Button variant="ghost"
-              className="p-2 rounded-lg bg-white/10 hover:bg-white/20"
+            <button
+              type="button"
+              className="btn btn-quiet btn-sm"
               onClick={(e) => {
                 e.stopPropagation();
                 setZoom(null);
               }}
               aria-label="Close"
             >
-              <X className="w-5 h-5" />
-            </Button>
+              <X className="ic" aria-hidden="true" />
+            </button>
           </div>
           <div className="flex-1 overflow-auto p-4 flex items-start justify-center">
             <img
@@ -322,11 +327,14 @@ const MapCard: React.FC<{
 }> = ({ item, url, onZoom }) => {
   const title = item.title || item.chapter || 'Mind map';
   return (
-    <div className="rounded-xl bg-slate-900 border border-slate-800 overflow-hidden">
-      <div className="px-4 py-3 border-b border-slate-800 flex items-center justify-between gap-2">
+    <section className="card-desk" style={{ padding: 0, overflow: 'hidden' }}>
+      <div
+        className="px-4 py-3 flex items-center justify-between gap-2"
+        style={{ borderBottom: '1px solid var(--line-soft)' }}
+      >
         <div className="min-w-0">
-          <p className="text-sm font-bold text-white truncate">{title}</p>
-          <p className="text-xs text-slate-400">
+          <p className="class-title mb-0 truncate">{title}</p>
+          <p className="gb-note mb-0">
             {item.classLevel ? `${item.classLevel} · ` : ''}
             {item.subject || ''}
             {item.chapter ? ` · ${item.chapter}` : ''} · uploaded by {item.authorName || 'Teacher'}
@@ -335,37 +343,39 @@ const MapCard: React.FC<{
       </div>
 
       {!url ? (
-        <div className="p-10 flex flex-col items-center justify-center gap-2 text-slate-500">
-          <ImageOff className="w-7 h-7" />
-          <p className="text-xs">Is map ki file abhi available nahi hai.</p>
+        <div className="flex flex-col items-center justify-center gap-2" style={{ padding: '2.5rem', color: 'var(--muted)' }}>
+          <ImageOff className="ic" aria-hidden="true" />
+          <p className="gb-note mb-0">Is map ki file abhi available nahi hai.</p>
         </div>
       ) : mediaKind(url) === 'image' ? (
-        <Button variant="ghost"
+        <button
           type="button"
-          className="block w-full bg-slate-950"
+          className="card-media"
           onClick={() => onZoom({ url, title })}
           title="Bada karke dekho"
+          style={{ background: 'var(--surface-2)' }}
         >
           <img
             src={url}
             alt={title}
-            className="w-full h-auto object-contain max-h-[75vh] mx-auto"
+            className="w-full h-auto object-contain mx-auto"
+            style={{ maxHeight: '75vh' }}
             onContextMenu={(e) => e.preventDefault()}
             loading="lazy"
           />
-          <span className="flex items-center justify-center gap-1 py-2 text-xs text-slate-400">
-            <Maximize2 className="w-3.5 h-3.5" /> Tap to zoom
+          <span className="flex items-center justify-center gap-1 py-2 gb-note">
+            <Maximize2 className="ic" aria-hidden="true" /> Tap to zoom
           </span>
-        </Button>
+        </button>
       ) : (
         <iframe
           // #toolbar=0 hides the built-in PDF download/print toolbar in Chromium.
           src={`${url}#toolbar=0&navpanes=0`}
           title={title}
-          className="w-full bg-slate-950"
-          style={{ height: 'min(80vh, 720px)' }}
+          className="w-full"
+          style={{ height: 'min(80vh, 720px)', background: 'var(--surface-2)' }}
         />
       )}
-    </div>
+    </section>
   );
 };
