@@ -233,6 +233,7 @@ const CONVERTED_STUDENT_VIEWS = new Set<AppView>([
   'friends',
   'bookmarks',
   'revise',
+  'ncert',
 ]);
 
 const teacherInitialTab = (view: AppView) => {

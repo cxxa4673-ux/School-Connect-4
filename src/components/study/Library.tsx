@@ -59,16 +59,18 @@ const SHELF_ICON: Record<LibraryShelf, React.ReactNode> = {
   'Revision Papers': <ClipboardList className="w-3.5 h-3.5" />,
 };
 
+// Content types read as tints of the template's own chip palette — the six
+// subject tones plus quiet/emerald/marking — instead of one hue per type.
 const TYPE_CHIP: Record<string, string> = {
-  Book: 'bg-sky-500/15 text-sky-300 border-sky-500/30',
-  Guide: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
-  Notes: 'bg-amber-500/15 text-amber-300 border-amber-500/30',
-  'Concept Map': 'bg-fuchsia-500/15 text-fuchsia-300 border-fuchsia-500/30',
-  'Formula Sheet': 'bg-indigo-500/15 text-indigo-300 border-indigo-500/30',
-  'Practice Set': 'bg-rose-500/15 text-rose-300 border-rose-500/30',
-  'Test Series': 'bg-orange-500/15 text-orange-300 border-orange-500/30',
-  'Revision Paper': 'bg-teal-500/15 text-teal-300 border-teal-500/30',
-  Course: 'bg-violet-500/15 text-violet-300 border-violet-500/30',
+  Book: 'chip-sci',
+  Guide: 'chip-emerald',
+  Notes: 'chip-quiet',
+  'Concept Map': 'chip-chem',
+  'Formula Sheet': 'chip-quiet',
+  'Practice Set': 'chip-marking',
+  'Test Series': 'chip-chem',
+  'Revision Paper': 'chip-sci',
+  Course: 'chip-quiet',
 };
 
 /**
@@ -109,55 +111,52 @@ export const Library: React.FC = () => {
 
   return (
     <div className="space-y-5 max-w-7xl mx-auto pb-10">
-      <div className="page-head">
-        <div className="flex items-start gap-3">
-          <LibraryIcon className="w-6 h-6 text-emerald-300 mt-0.5" />
-          <div>
-            <h1 className="page-title">Library</h1>
-            <p className="text-xs text-slate-300 mt-1">
-              NCERT books aur teacher/admin dwara upload kiya gaya material — sab ek hi jagah.
-            </p>
-          </div>
+      <section className="page-head">
+        <div className="page-head-text">
+          <p className="eyebrow">
+            <LibraryIcon className="ic" aria-hidden="true" /> Library
+          </p>
+          <h1 className="page-title">Har book, ek hi shelf par</h1>
+          <p className="lede">
+            NCERT books aur teacher/admin dwara upload kiya gaya material — sab ek hi jagah.
+          </p>
         </div>
-        <div className="mt-4 flex flex-wrap items-center gap-2">
-          {(
-            [
-              ['ncert', 'NCERT Hub'],
-              ['school', 'School Library'],
-            ] as const
-          ).map(([key, label]) => (
-            <Button variant="ghost"
-              key={key}
-              type="button"
-              aria-pressed={section === key}
-              onClick={() => setSection(key)}
-              className={`px-4 py-2 rounded-lg text-xs font-bold transition-all duration-200 ${
-                section === key
-                  ? 'bg-emerald-500 text-slate-900 shadow-lg shadow-emerald-500/20 scale-[1.02]'
-                  : 'bg-slate-800/70 text-slate-300 hover:bg-slate-800 hover:text-white'
-              }`} stateful>
-              {label}
-            </Button>
-          ))}
-
+        <div className="page-head-actions">
+          <div className="seg seg-sm" aria-label="Library section">
+            {(
+              [
+                ['ncert', 'NCERT Hub'],
+                ['school', 'School Library'],
+              ] as const
+            ).map(([key, label]) => (
+              <button
+                key={key}
+                type="button"
+                className="seg-btn"
+                aria-pressed={section === key}
+                onClick={() => setSection(key)}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
           {/* Base ek hi hai — isliye yahan se hi Store aur Study tak jaata hai. */}
-          <span className="hidden sm:block h-5 w-px bg-slate-700 mx-1" aria-hidden="true" />
-          <Button variant="ghost"
+          <button
             type="button"
+            className="btn btn-outline btn-sm"
             onClick={() => setCurrentView('book-store' as never)}
-            className="px-3 py-2 rounded-lg text-xs font-semibold bg-slate-800/70 text-amber-200 hover:bg-slate-800 hover:text-amber-100 transition"
           >
             Book Store ↗
-          </Button>
-          <Button variant="ghost"
+          </button>
+          <button
             type="button"
+            className="btn btn-outline btn-sm"
             onClick={() => setCurrentView('study' as never)}
-            className="px-3 py-2 rounded-lg text-xs font-semibold bg-slate-800/70 text-blue-200 hover:bg-slate-800 hover:text-blue-100 transition"
           >
             Study / Meri Study ↗
-          </Button>
+          </button>
         </div>
-      </div>
+      </section>
 
       {section === 'ncert' ? (
         <NCERTHub onShowSchoolLibrary={() => setSection('school')} />
@@ -352,16 +351,16 @@ const SchoolLibrary: React.FC<SchoolLibraryProps> = ({ items, user, initial, man
   return (
     <section className="space-y-4" ref={manageAnchorRef}>
       {staff && (
-        <div className="flex items-center justify-between gap-2">
-          <Button variant="ghost"
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <button
             type="button"
+            className="btn btn-outline btn-sm"
             onClick={() => setManaging((v) => !v)}
             aria-expanded={managing}
-            className="px-3 py-1.5 rounded-lg text-xs font-bold border border-emerald-500/40 text-emerald-300 bg-emerald-500/10 hover:bg-emerald-500/20 transition"
           >
             {managing ? 'Band karo' : 'Upload / manage material'}
-          </Button>
-          <span className="text-xs text-slate-500">
+          </button>
+          <span className="gb-note mb-0">
             Yahan daala gaya material Study page me bhi dikhta hai.
           </span>
         </div>
@@ -374,78 +373,77 @@ const SchoolLibrary: React.FC<SchoolLibraryProps> = ({ items, user, initial, man
       )}
 
       {/* Class → Subject → Chapter: NCERT website jaisa simple flow */}
-      <div className="card-desk p-4 rounded-xl border space-y-3">
+      <section className="card-desk">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="text-xs uppercase tracking-wide text-slate-400 w-16">Class</span>
-          {classOptions.map((c) => (
-            <Button variant="ghost"
-              key={c.value}
-              type="button"
-              onClick={() => changeClass(c.value)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
-                classLevel === c.value
-                  ? 'bg-emerald-500 text-slate-900'
-                  : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
-              }`} stateful>
-              {c.label}
-            </Button>
-          ))}
-        </div>
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="text-xs uppercase tracking-wide text-slate-400 w-16">Subject</span>
-          {subjectChips.map((s) => (
-            <Button variant="ghost"
-              key={s}
-              type="button"
-              onClick={() => {
-                setSubject(s);
-                setChapter('');
-              }}
-              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
-                subject === s
-                  ? 'bg-emerald-500 text-slate-900'
-                  : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
-              }`} stateful>
-              {s}
-            </Button>
-          ))}
-        </div>
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="text-xs uppercase tracking-wide text-slate-400 w-16">Chapter</span>
-          <div className="relative">
-            <select
-              value={chapter}
-              onChange={(e) => setChapter(e.target.value)}
-              className="appearance-none bg-slate-800 border border-slate-700 text-xs text-white rounded-lg pl-3 pr-8 py-2 focus:outline-none focus:ring-1 focus:ring-emerald-500"
-            >
-              <option value="">All chapters</option>
-              {chapters.map((c) => (
-                <option key={`${c.no}-${c.title}`} value={c.title}>
-                  Chapter {c.no} · {c.title}
-                </option>
-              ))}
-            </select>
-            <ChevronDown className="w-3.5 h-3.5 text-slate-400 absolute right-2 top-2.5 pointer-events-none" />
+          <span className="card-eyebrow mb-0" style={{ width: 64 }}>Class</span>
+          <div className="seg seg-sm">
+            {classOptions.map((c) => (
+              <button
+                key={c.value}
+                type="button"
+                className="seg-btn"
+                aria-pressed={classLevel === c.value}
+                onClick={() => changeClass(c.value)}
+              >
+                {c.label}
+              </button>
+            ))}
           </div>
+        </div>
+        <div className="flex flex-wrap items-center gap-2 mt-3">
+          <span className="card-eyebrow mb-0" style={{ width: 64 }}>Subject</span>
+          <div className="seg seg-sm">
+            {subjectChips.map((s) => (
+              <button
+                key={s}
+                type="button"
+                className="seg-btn"
+                aria-pressed={subject === s}
+                onClick={() => {
+                  setSubject(s);
+                  setChapter('');
+                }}
+              >
+                {s}
+              </button>
+            ))}
+          </div>
+        </div>
+        <div className="flex flex-wrap items-center gap-2 mt-3">
+          <label className="card-eyebrow mb-0" htmlFor="library-chapter" style={{ width: 64 }}>
+            Chapter
+          </label>
+          <select
+            id="library-chapter"
+            value={chapter}
+            onChange={(e) => setChapter(e.target.value)}
+            className="form-control"
+            style={{ maxWidth: 360 }}
+          >
+            <option value="">All chapters</option>
+            {chapters.map((c) => (
+              <option key={`${c.no}-${c.title}`} value={c.title}>
+                Chapter {c.no} · {c.title}
+              </option>
+            ))}
+          </select>
           {chapter && (
-            <Button variant="ghost"
-              type="button"
-              onClick={() => setChapter('')}
-              className="text-xs text-slate-400 hover:text-white flex items-center gap-1"
-            >
-              <X className="w-3 h-3" /> clear
-            </Button>
+            <button type="button" className="btn btn-quiet btn-sm" onClick={() => setChapter('')}>
+              <X className="ic" aria-hidden="true" /> clear
+            </button>
           )}
         </div>
-      </div>
+      </section>
 
       {/* Shelves: wahi categories jo Study Repository me dikhti hain */}
-      <div className="flex flex-wrap gap-2">
+      <div className="seg seg-sm" aria-label="Shelves" style={{ maxWidth: '100%', overflowX: 'auto' }}>
         {shelves.map(({ shelf: s, count }) => (
-          <Button variant="ghost"
+          <button
             key={s}
             type="button"
+            className="seg-btn"
             data-shelf={s}
+            aria-pressed={shelf === s}
             title={
               s === 'All' || !shelfUsage[s]
                 ? s
@@ -458,61 +456,46 @@ const SchoolLibrary: React.FC<SchoolLibraryProps> = ({ items, user, initial, man
                 setUsageTick((n) => n + 1);
               }
             }}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all duration-200 ${
-              shelf === s
-                ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-300'
-                : 'bg-slate-900/60 border-slate-700 text-slate-400 hover:text-white'
-            }`} stateful>
+          >
             {SHELF_ICON[s]}
             {s}
-            <span className="text-xs opacity-70">{count}</span>
-          </Button>
+            <span>{count}</span>
+          </button>
         ))}
       </div>
 
       {visible.length === 0 ? (
-        <div className="card-desk p-8 rounded-xl border border-dashed text-center">
-          <p className="text-sm text-slate-300 font-semibold">
-            Is chapter ke liye abhi kuch upload nahi hua.
-          </p>
-          <p className="text-xs text-slate-500 mt-1">
+        <section className="card-desk text-center" style={{ borderStyle: 'dashed' }}>
+          <p className="card-title">Is chapter ke liye abhi kuch upload nahi hua.</p>
+          <p className="gb-note mb-0">
             Teacher/admin yahan book, practice set, revision paper ya notes daal sakte hain —
             daalte hi poore app me dikhega.
           </p>
-        </div>
+        </section>
       ) : (
         <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
           {visible.map((item) => (
-            <Button variant="ghost"
+            <button
               key={item.id}
               type="button"
-              fullWidth
-              wrap
               onClick={() => setSelected(item)}
-              // flex-col: rows must stack vertically; the shared Button is a
-              // row flex container, so without this the card's lines ran
-              // side-by-side past the card edge.
-              className="card-desk flex-col items-stretch text-left p-4 rounded-xl border hover:border-emerald-500/40 transition-all duration-200 hover:-translate-y-0.5"
+              className="class-card p-4 text-start"
             >
               <div className="flex items-start justify-between gap-2">
-                <h3 className="text-sm font-bold text-white leading-snug">{item.title}</h3>
-                <span
-                  className={`shrink-0 text-xs font-bold px-2 py-0.5 rounded-full border ${
-                    TYPE_CHIP[item.contentType] || 'bg-slate-700/40 text-slate-300 border-slate-600'
-                  }`}
-                >
+                <h3 className="class-title mb-0 leading-snug">{item.title}</h3>
+                <span className={`chip shrink-0 ${TYPE_CHIP[item.contentType] || 'chip-quiet'}`}>
                   {item.contentType}
                 </span>
               </div>
-              <p className="text-xs text-slate-400 mt-1">
+              <p className="gb-note mt-1 mb-0">
                 {item.authorName}
                 {item.classLevel ? ` · ${item.classLevel}` : ''}
                 {item.chapter ? ` · Ch: ${item.chapter}` : ''}
               </p>
               {item.description && (
-                <p className="text-xs text-slate-400 mt-2 line-clamp-2">{item.description}</p>
+                <p className="gb-note mt-2 mb-0 line-clamp-2">{item.description}</p>
               )}
-            </Button>
+            </button>
           ))}
         </div>
       )}
@@ -540,48 +523,39 @@ const ItemSheet: React.FC<{
   fileNote: string;
   canManage: boolean;
 }> = ({ item, onClose, onOpenFile, fileNote }) => (
-  <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/60 p-0 sm:p-4">
-    <div className="w-full sm:max-w-2xl max-h-[85vh] overflow-y-auto rounded-t-2xl sm:card-desk animate-[fadeIn_0.2s_ease-out]">
+  <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4" style={{ background: 'rgba(20, 30, 24, .55)' }}>
+    <div className="card-desk w-full sm:max-w-2xl max-h-[85vh] overflow-y-auto" style={{ borderRadius: '16px 16px 0 0' }}>
       <div className="flex items-start justify-between gap-3">
         <div>
-          <span
-            className={`text-xs font-bold px-2 py-0.5 rounded-full border ${
-              TYPE_CHIP[item.contentType] || 'bg-slate-700/40 text-slate-300 border-slate-600'
-            }`}
-          >
+          <span className={`chip ${TYPE_CHIP[item.contentType] || 'chip-quiet'}`}>
             {item.contentType}
           </span>
-          <h2 className="text-lg font-black mt-2">{item.title}</h2>
-          <p className="text-xs text-slate-400 mt-1">
+          <h2 className="card-title mt-2">{item.title}</h2>
+          <p className="gb-note mt-1 mb-0">
             {item.authorName}
             {item.classLevel ? ` · ${item.classLevel}` : ''}
             {item.subject ? ` · ${item.subject}` : ''}
             {item.chapter ? ` · ${item.chapter}` : ''}
           </p>
         </div>
-        <Button variant="ghost"
+        <button
           type="button"
           onClick={onClose}
           aria-label="Close"
-          className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800"
+          className="btn btn-quiet btn-sm"
         >
-          <X className="w-4 h-4" />
-        </Button>
+          <X className="ic" aria-hidden="true" />
+        </button>
       </div>
 
       {item.description && (
-        <p className="text-xs text-slate-300 mt-3 leading-relaxed">{item.description}</p>
+        <p className="gb-note mt-3 mb-0" style={{ lineHeight: 1.6 }}>{item.description}</p>
       )}
 
       {!!item.topics?.length && (
         <div className="flex flex-wrap gap-1.5 mt-3">
           {item.topics.map((t) => (
-            <span
-              key={t}
-              className="text-xs px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700"
-            >
-              {t}
-            </span>
+            <span key={t} className="chip chip-quiet">{t}</span>
           ))}
         </div>
       )}
@@ -590,12 +564,12 @@ const ItemSheet: React.FC<{
         <div className="mt-4 space-y-3">
           {item.sections.map((s) => (
             <div key={s.heading}>
-              <h4 className="text-xs font-bold text-emerald-300">{s.heading}</h4>
-              {s.body && <p className="text-xs text-slate-300 mt-1">{s.body}</p>}
+              <h4 className="card-eyebrow mb-1" style={{ color: 'var(--brand-ink)' }}>{s.heading}</h4>
+              {s.body && <p className="gb-note mt-1 mb-0">{s.body}</p>}
               {!!s.points?.length && (
                 <ul className="mt-1 space-y-0.5 list-disc list-inside">
                   {s.points.map((p) => (
-                    <li key={p} className="text-xs text-slate-400">
+                    <li key={p} className="gb-note">
                       {p}
                     </li>
                   ))}
@@ -606,30 +580,22 @@ const ItemSheet: React.FC<{
         </div>
       )}
 
-      <div className="mt-5 flex items-center gap-2">
-        <Button variant="ghost"
-          type="button"
-          onClick={() => void onOpenFile(item)}
-          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-emerald-500 text-slate-900 text-xs font-bold hover:bg-emerald-400 transition"
-        >
-          <ExternalLink className="w-3.5 h-3.5" /> Open material ↗
-        </Button>
+      <div className="mt-5 flex flex-wrap items-center gap-2">
+        <button type="button" onClick={() => void onOpenFile(item)} className="btn btn-primary">
+          <ExternalLink className="ic" aria-hidden="true" /> Open material ↗
+        </button>
         {fileNote && (
-          <span role="status" className="text-xs text-amber-300">
+          <span role="status" className="form-warn mb-0">
             {fileNote}
           </span>
         )}
-        <Button variant="ghost"
-          type="button"
-          onClick={onClose}
-          className="px-4 py-2 rounded-lg border border-slate-700 text-xs font-semibold text-slate-300 hover:text-white hover:bg-slate-800 transition"
-        >
+        <button type="button" onClick={onClose} className="btn btn-outline">
           Band karo
-        </Button>
+        </button>
       </div>
 
-      <p className="text-xs text-slate-500 mt-3 flex items-center gap-1">
-        <Upload className="w-3 h-3" />
+      <p className="gb-note mt-3 mb-0 flex items-center gap-1">
+        <Upload className="ic" aria-hidden="true" />
         Library se hi manage hota hai — yahan ki cheez Study page me bhi dikhti hai.
       </p>
     </div>
