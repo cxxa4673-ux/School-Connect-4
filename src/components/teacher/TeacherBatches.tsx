@@ -1,12 +1,14 @@
 import React from 'react';
-import { CalendarDays, MessageCircle, Send, Users } from 'lucide-react';
-import type { Batch, EnrolledStudent, Test } from '../../types';
-import { teacherInitials, teacherSubjectTone } from './TeacherPortalShell';
+import { BarChart3, BookOpen, CalendarDays, FileText, MessageCircle } from 'lucide-react';
+import type { Batch, EnrolledStudent, Test, TestAttempt } from '../../types';
+import { teacherSubjectTone } from './TeacherPortalShell';
 
 interface TeacherBatchesProps {
   batches: Batch[];
   students: EnrolledStudent[];
   tests: Test[];
+  /** Submitted papers, so the card can state the class average it reports. */
+  attempts: TestAttempt[];
   isLinkedToInstitution: boolean;
   institutionName: string;
   /**
@@ -20,9 +22,13 @@ interface TeacherBatchesProps {
   independentActionLabel: string;
   batchFilter: string;
   onClearFilter: () => void;
-  onAssignDrill: (batch: Batch) => void;
   onOpenChat: () => void;
   onOpenDoubts: () => void;
+  /* The template's three card actions (classes.html): Gradebook, Plans,
+     Report. Each opens the real screen; none of them is a decorative label. */
+  onOpenGradebook: () => void;
+  onOpenPlans: () => void;
+  onOpenReport: () => void;
 }
 
 const batchCode = (batch: Batch) => {
@@ -35,27 +41,22 @@ const TeacherBatches: React.FC<TeacherBatchesProps> = ({
   batches,
   students,
   tests,
+  attempts,
   isLinkedToInstitution,
   institutionName,
   independentNote,
   independentActionLabel,
   batchFilter,
   onClearFilter,
-  onAssignDrill,
   onOpenChat,
   onOpenDoubts,
+  onOpenGradebook,
+  onOpenPlans,
+  onOpenReport,
 }) => {
   const [examFilter, setExamFilter] = React.useState('all');
   const [query, setQuery] = React.useState('');
   const [sort, setSort] = React.useState<'order' | 'size' | 'name'>('order');
-  const [rosterBatch, setRosterBatch] = React.useState('');
-
-  const showRoster = (batchId: string) => {
-    setRosterBatch(batchId);
-    window.setTimeout(() => {
-      document.getElementById('roster')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }, 0);
-  };
 
   const examOptions = Array.from(new Set(batches.map((batch) => batch.targetExam)));
   const visible = batches
@@ -68,15 +69,14 @@ const TeacherBatches: React.FC<TeacherBatchesProps> = ({
       return 0;
     });
 
-  const activeRosterFilter = rosterBatch || batchFilter;
-  const roster = students
-    .filter((student) => (activeRosterFilter ? student.batchId === activeRosterFilter : true))
-    .filter((student) =>
-      query.trim()
-        ? (student.studentName || '').toLowerCase().includes(query.trim().toLowerCase()) ||
-          (student.studentId || '').toLowerCase().includes(query.trim().toLowerCase())
-        : true,
-    );
+  /** Percentage a submitted paper scored, or null when it carries no marks. */
+  const paperPercent = (attempt: TestAttempt): number | null => {
+    if (typeof attempt.accuracy === 'number' && Number.isFinite(attempt.accuracy)) {
+      return attempt.accuracy;
+    }
+    if (attempt.maxScore > 0) return (attempt.score / attempt.maxScore) * 100;
+    return null;
+  };
 
   const nextTestFor = (batch: Batch) =>
     tests
@@ -121,7 +121,7 @@ const TeacherBatches: React.FC<TeacherBatchesProps> = ({
             id="batch-search"
             type="search"
             className="form-control form-control-sm"
-            placeholder="Search a batch or a student"
+            placeholder="Search a batch"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             autoComplete="off"
@@ -183,6 +183,17 @@ const TeacherBatches: React.FC<TeacherBatchesProps> = ({
             const batchRoster = students.filter((student) => student.batchId === batch.id);
             const nextTest = nextTestFor(batch);
             const assigned = Array.isArray(batch.assignedTests) ? batch.assignedTests.length : 0;
+            const rosterIds = new Set(batchRoster.map((student) => student.studentId));
+            const marks = attempts
+              .filter(
+                (attempt) =>
+                  attempt.userSchoolConnectId && rosterIds.has(attempt.userSchoolConnectId),
+              )
+              .map(paperPercent)
+              .filter((value): value is number => value !== null);
+            const classAverage = marks.length
+              ? Math.round((marks.reduce((sum, value) => sum + value, 0) / marks.length) * 10) / 10
+              : null;
             return (
               <li className="class-col" key={batch.id}>
                 <article className="class-card" aria-labelledby={`batch-${batch.id}`}>
@@ -220,38 +231,28 @@ const TeacherBatches: React.FC<TeacherBatchesProps> = ({
                         <dd>{batch.studentCount || batchRoster.length}</dd>
                       </div>
                       <div>
-                        <dt>On roster</dt>
+                        <dt>Verified</dt>
                         <dd>{batchRoster.length || '—'}</dd>
                       </div>
                       <div>
-                        <dt>Tests</dt>
+                        <dt>Papers</dt>
                         <dd>{assigned || '—'}</dd>
                       </div>
                     </dl>
                     <div className="class-avg">
                       <div>
-                        <p className="class-avg-label">Class size</p>
+                        <p className="class-avg-label">Class average</p>
                         <p className="class-avg-value">
-                          {batch.studentCount || batchRoster.length}
-                          <small>students</small>
+                          {classAverage === null ? '—' : classAverage}
+                          {classAverage !== null && <small>%</small>}
                         </p>
-                        <p className={`class-avg-diff ${batchRoster.length ? 'is-up' : ''}`}>
-                          {batchRoster.length
-                            ? `${batchRoster.length} verified on School-Connect`
-                            : 'Waiting for the admin roster'}
+                        <p className={`class-avg-diff ${classAverage === null ? '' : 'is-up'}`}>
+                          {classAverage === null
+                            ? 'No marked paper yet'
+                            : `from ${marks.length} marked paper${marks.length === 1 ? '' : 's'}`}
                         </p>
                       </div>
-                      <svg className="spark" viewBox="0 0 120 34" width="120" height="34" role="img" aria-label={`${assigned} tests assigned to this batch`}>
-                        <path
-                          d="M4 26 L26 22 L48 24 L71 16 L94 18 L116 10"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth="2"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        />
-                        <circle cx="116" cy="10" r="4" />
-                      </svg>
+                      <BarChart3 className="ic" aria-hidden="true" />
                     </div>
                     <p className="class-next">
                       <CalendarDays className="ic" aria-hidden="true" />
@@ -268,23 +269,27 @@ const TeacherBatches: React.FC<TeacherBatchesProps> = ({
                             : batch.schedule || 'No fixed slot published'}
                         </span>
                         <span className="class-next-topic">
-                          {nextTest ? nextTest.title : 'Assign a practice drill from your bank'}
+                          {nextTest ? nextTest.title : 'No paper scheduled yet'}
                         </span>
                       </span>
                     </p>
                   </div>
+                  {/* The template's own three actions (classes.html). The
+                      roster table that used to sit below this grid was an
+                      invention — nobody asked for a second student list, and
+                      every row of it is already in the Gradebook. */}
                   <div className="class-actions">
-                    <button type="button" className="class-action" onClick={() => onAssignDrill(batch)}>
-                      <Send className="ic" aria-hidden="true" />
-                      Assign drill
+                    <button type="button" className="class-action" onClick={onOpenGradebook}>
+                      <BookOpen className="ic" aria-hidden="true" />
+                      Gradebook
                     </button>
-                    <button type="button" className="class-action" onClick={onOpenDoubts}>
-                      <MessageCircle className="ic" aria-hidden="true" />
-                      Doubts
+                    <button type="button" className="class-action" onClick={onOpenPlans}>
+                      <FileText className="ic" aria-hidden="true" />
+                      Plans
                     </button>
-                    <button type="button" className="class-action" onClick={() => showRoster(batch.id)}>
-                      <Users className="ic" aria-hidden="true" />
-                      Roster
+                    <button type="button" className="class-action" onClick={onOpenReport}>
+                      <BarChart3 className="ic" aria-hidden="true" />
+                      Report
                     </button>
                   </div>
                 </article>
@@ -293,86 +298,6 @@ const TeacherBatches: React.FC<TeacherBatchesProps> = ({
           })}
         </ul>
       )}
-
-      <section className="card-desk mt-4" aria-labelledby="roster-title" id="roster">
-        <header className="card-desk-head">
-          <div>
-            <p className="card-eyebrow">
-              {activeRosterFilter
-                ? batches.find((batch) => batch.id === activeRosterFilter)?.name || 'Batch roster'
-                : 'Every batch you teach'}
-            </p>
-            <h2 id="roster-title" className="card-title">
-              Student roster
-            </h2>
-          </div>
-          <div className="d-flex align-items-center gap-2">
-            <span className="pill pill-open">{roster.length} enrolled</span>
-            {activeRosterFilter && (
-              <button type="button" className="link-btn" onClick={() => setRosterBatch('')}>
-                Show everyone
-              </button>
-            )}
-          </div>
-        </header>
-        {roster.length === 0 ? (
-          <p className="empty-note">
-            {students.length === 0
-              ? 'No verified student is on your batches yet. A student appears here after the campus enrols them and they sign in.'
-              : 'No student matches this search.'}
-          </p>
-        ) : (
-          <div className="table-responsive">
-            <table className="table align-middle roster-table">
-              <caption className="visually-hidden">Students enrolled in your batches</caption>
-              <thead>
-                <tr>
-                  <th scope="col">Student</th>
-                  <th scope="col">School-Connect ID</th>
-                  <th scope="col">Batch</th>
-                  <th scope="col">Enrolled</th>
-                  <th scope="col" className="text-end">
-                    Action
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {roster.map((student) => (
-                  <tr key={`${student.batchId}-${student.studentId}`}>
-                    <th scope="row">
-                      <span className="person">
-                        <span className="avatar av-2" aria-hidden="true">
-                          {teacherInitials(student.studentName)}
-                        </span>
-                        <span className="person-name">{student.studentName}</span>
-                      </span>
-                    </th>
-                    <td>
-                      <span className="gb-type">{student.studentId}</span>
-                    </td>
-                    <td>{student.batchName || batches.find((batch) => batch.id === student.batchId)?.name || '—'}</td>
-                    <td>
-                      {student.enrolledAt
-                        ? new Date(student.enrolledAt).toLocaleDateString([], {
-                            day: 'numeric',
-                            month: 'short',
-                            year: 'numeric',
-                          })
-                        : '—'}
-                    </td>
-                    <td className="text-end">
-                      <button type="button" className="btn btn-sm btn-outline" onClick={onOpenChat}>
-                        <MessageCircle className="ic" aria-hidden="true" />
-                        Message
-                      </button>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        )}
-      </section>
     </div>
   );
 };

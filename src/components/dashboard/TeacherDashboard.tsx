@@ -1217,6 +1217,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
             }
             students={myBatchStudents}
             tests={myTests}
+            attempts={testAttempts || []}
             isLinkedToInstitution={isLinkedToInstitution}
             institutionName={linkedInstitutionName || institution.name}
             independentNote={
@@ -1228,12 +1229,13 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
             independentActionLabel="Message a student or parent by ID"
             batchFilter={batchFilter}
             onClearFilter={() => setBatchFilter('')}
-            onAssignDrill={(batch) => {
-              setTestTitle(`${batch.name} — Practice Drill`);
-              setActiveTab('create-test');
-            }}
             onOpenChat={() => setCurrentView('doubt-chat')}
             onOpenDoubts={() => setActiveTab('doubts')}
+            onOpenGradebook={() => setActiveTab('gradebook')}
+            // "Plans" is the template's name for the coursework panel; the
+            // desk's equivalent is Assignments (set work + rubric).
+            onOpenPlans={() => setActiveTab('assignments')}
+            onOpenReport={() => setActiveTab('performance')}
           />
         )}
 

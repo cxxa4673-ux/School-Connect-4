@@ -271,20 +271,15 @@ describe('Teacher account — Phase 3: forms, data entry and CRUD', () => {
     expect(true).toBe(true);
   }, 600000);
 
-  it('3.4 Batches tab — the two action buttons actually do something', async () => {
+  it('3.4 Batches tab — every card action opens its own screen', async () => {
     await asTeacher('Physics');
     viewRef.current = 'teacher-batches';
     await goTo('teacher-batches');
     const text = (document.body.textContent || '').replace(/\s+/g, ' ');
     if (/No batches assigned yet/i.test(text)) {
-      // The old note here claimed the sidebar badge counts `channels` while the
-      // page counts `institution.batches`, so the two could disagree. That was
-      // fixed by m9 (Sidebar now counts `institution.batches`, the same array
-      // this page renders) — the note was stale, so it is gone.
-      //
-      // What is left to check is whether the empty state is a DEAD END: an
-      // independent teacher cannot self-assign a batch (that portal is
-      // role-gated to institution admins), so the panel owes them a next step.
+      // An independent teacher cannot self-assign a batch (that portal is
+      // role-gated to institution admins), so the empty panel owes them a
+      // next step instead of a dead end.
       const cta = Array.from(document.querySelectorAll('main button')).find((b) =>
         /Message a student or parent by ID/i.test((b.textContent || '').replace(/\s+/g, ' '))
       );
@@ -293,37 +288,42 @@ describe('Teacher account — Phase 3: forms, data entry and CRUD', () => {
         record({ severity: 'info', area: 'empty-state', view: 'teacher-batches', title: 'An independent teacher sees "No batches assigned yet" with nothing to do next', detail: 'Honest, but batches can only be assigned by an institution admin, so a teacher without one is left with no action at all on this screen.', evidence: text.slice(0, 200) });
       }
     }
-    const roster = Array.from(document.querySelectorAll('button')).find((b) => /^Student Roster$/.test((b.textContent || '').trim()));
-    if (roster) {
-      const fp = domFingerprint();
-      fireEvent.click(roster);
-      await act(async () => { await new Promise((r) => setTimeout(r, 500)); });
-      if (fp === domFingerprint()) {
+
+    /* The card carries the template's three actions (classes.html). The old
+       "Assign drill" / "Doubts" / "Roster" row was an invention: the roster
+       table it scrolled to duplicated the gradebook and nobody asked for it. */
+    const cardAction = (label: RegExp) =>
+      Array.from(document.querySelectorAll<HTMLButtonElement>('main .class-action')).find((b) =>
+        label.test((b.textContent || '').trim()),
+      );
+    const labels: Array<[RegExp, RegExp]> = [
+      [/^Gradebook$/i, /The gradebook\./i],
+      [/^Plans$/i, /Assignments & rubric\./i],
+      [/^Report$/i, /Class performance\./i],
+    ];
+    for (const [actionLabel, screenTitle] of labels) {
+      const action = cardAction(actionLabel);
+      if (!action) continue; // no batch on a fresh audit account
+      count(`batches:action:${actionLabel.source}`, 1);
+      fireEvent.click(action);
+      await act(async () => { await new Promise((r) => setTimeout(r, 700)); });
+      const after = (document.querySelector('main')?.textContent || '').replace(/\s+/g, ' ');
+      if (!screenTitle.test(after)) {
         record({
-          severity: 'major', area: 'no-op-button', view: 'teacher-batches',
-          title: 'The "Student Roster" button does nothing',
-          detail: 'Its handler is `setCurrentView("teacher-batches")` — but the button only exists ON the batches screen, so it navigates to the page you are already on. Nothing happens, no roster opens.',
-          evidence: 'onClick={() => setCurrentView(\'teacher-batches\')}',
-          location: 'src/components/dashboard/TeacherDashboard.tsx — batch card actions',
-          expected: 'open the roster for THAT batch (students, attendance, scores)',
-          actual: 'no-op',
+          severity: 'major',
+          area: 'dead-end-button',
+          view: 'teacher-batches',
+          title: `The class card's "${actionLabel.source}" action did not open its screen`,
+          detail: after.slice(0, 250),
+          expected: screenTitle.source,
         });
       }
-    }
-    const drill = Array.from(document.querySelectorAll('button')).find((b) => /Assign Practice Drill/i.test(b.textContent || ''));
-    if (drill) {
-      fireEvent.click(drill);
-      await act(async () => { await new Promise((r) => setTimeout(r, 500)); });
-      const t2 = (document.body.textContent || '').replace(/\s+/g, ' ');
-      if (!/Compose a Test from the Question Bank/i.test(t2)) {
-        record({ severity: 'major', area: 'navigation', view: 'teacher-batches', title: '"Assign Practice Drill" did not take the teacher to the Compose Test tab', detail: t2.slice(0, 250) });
-      } else {
-        count('batches:drill-navigates', 1);
-        const titleBox = fieldByLabel(/Test Title/i) as HTMLInputElement | null;
-        if (titleBox && !/Practice Drill/.test(titleBox.value)) {
-          record({ severity: 'minor', area: 'form-logic', view: 'teacher-create-test', title: '"Assign Practice Drill" did not pre-fill the test title with the batch name', detail: `Title box shows "${titleBox.value}"`, expected: '"<Batch> — Practice Drill"', actual: titleBox.value });
-        }
-      }
+      // Back to the grid for the next action.
+      const tab = Array.from(document.querySelectorAll<HTMLButtonElement>('.seg-btn')).find((el) =>
+        /^My Batches/i.test((el.textContent || '').trim())
+      );
+      if (tab) fireEvent.click(tab);
+      await act(async () => { await new Promise((r) => setTimeout(r, 400)); });
     }
     expect(true).toBe(true);
   }, 400000);

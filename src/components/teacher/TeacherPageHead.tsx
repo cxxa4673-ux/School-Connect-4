@@ -39,10 +39,10 @@ const copy = (
         ),
         lede:
           counts.batches === 0
-            ? 'No batch is assigned to you yet. When an institution admin adds your School-Connect ID to a batch, it lands here with its roster.'
+            ? 'No batch is assigned to you yet. When an institution admin adds your School-Connect ID to a batch, it lands here with its students.'
             : `${counts.batches} batch${counts.batches === 1 ? '' : 'es'} and ${counts.students} student${
                 counts.students === 1 ? '' : 's'
-              } on your roster. Open a batch to see who is enrolled, and assign a practice drill in one tap.`,
+              }. Averages come straight from the gradebook — every card opens its own gradebook, plans and report.`,
       };
     case 'performance':
       return {

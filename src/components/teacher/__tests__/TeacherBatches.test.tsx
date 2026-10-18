@@ -1,0 +1,118 @@
+/** @vitest-environment jsdom */
+/**
+ * My Batches — the card is the template's (classes.html): facts, a class
+ * average from real marked papers, and the three actions Gradebook / Plans /
+ * Report. This test pins that each action goes somewhere and that the
+ * self-invented roster table has not crept back in.
+ */
+import React from 'react';
+import { describe, it, expect, vi, afterEach } from 'vitest';
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import TeacherBatches from '../TeacherBatches';
+import type { Batch, EnrolledStudent, Test, TestAttempt } from '../../../types';
+
+const batch: Batch = {
+  id: 'b1',
+  institutionId: 'i1',
+  name: '11B Chemistry',
+  targetExam: 'NEET UG',
+  standardClass: 'Class 11',
+  teacherName: 'T',
+  teacherId: 'u1',
+  studentCount: 2,
+  schedule: 'Mon, Wed, Fri (4:00 PM - 7:30 PM)',
+  assignedTests: ['t1'],
+};
+
+const students: EnrolledStudent[] = [
+  { studentId: 's1', studentName: 'Aarav Sen', batchId: 'b1', enrolledAt: '2026-09-01' },
+  { studentId: 's2', studentName: 'Meera Rao', batchId: 'b1', enrolledAt: '2026-09-02' },
+];
+
+const tests = [
+  { id: 't1', title: 'Atomic structure test', scheduledAt: '2026-10-20T09:30:00.000Z' },
+] as unknown as Test[];
+
+const paper = (student: string, pct: number): TestAttempt =>
+  ({
+    id: student,
+    testId: 't1',
+    testTitle: 'Atomic structure test',
+    userId: student,
+    userName: student,
+    userSchoolConnectId: student,
+    targetExam: 'NEET UG',
+    startedAt: '',
+    completedAt: '',
+    totalQuestions: 10,
+    attemptedQuestions: 10,
+    correctAnswers: 5,
+    incorrectAnswers: 5,
+    unattempted: 0,
+    score: pct,
+    maxScore: 100,
+    accuracy: pct,
+    percentile: null,
+    timeSpentSeconds: 10,
+    subjectScores: {},
+    questionResponses: {},
+  }) as TestAttempt;
+
+const handlers = {
+  onClearFilter: vi.fn(),
+  onOpenChat: vi.fn(),
+  onOpenDoubts: vi.fn(),
+  onOpenGradebook: vi.fn(),
+  onOpenPlans: vi.fn(),
+  onOpenReport: vi.fn(),
+};
+
+const renderBatches = () =>
+  render(
+    <TeacherBatches
+      batches={[batch]}
+      students={students}
+      tests={tests}
+      attempts={[paper('s1', 70), paper('s2', 90)]}
+      isLinkedToInstitution
+      institutionName="West High"
+      independentNote=""
+      independentActionLabel="Message"
+      batchFilter=""
+      {...handlers}
+    />,
+  );
+
+afterEach(() => {
+  cleanup();
+  Object.values(handlers).forEach((fn) => fn.mockClear());
+});
+
+describe('TeacherBatches', () => {
+  it('offers the template’s three actions and opens each one', () => {
+    renderBatches();
+    for (const [label, handler] of [
+      ['Gradebook', handlers.onOpenGradebook],
+      ['Plans', handlers.onOpenPlans],
+      ['Report', handlers.onOpenReport],
+    ] as const) {
+      const button = screen.getByRole('button', { name: label });
+      fireEvent.click(button);
+      expect(handler).toHaveBeenCalledTimes(1);
+    }
+  });
+
+  it('has no roster button or roster table', () => {
+    renderBatches();
+    expect(screen.queryByRole('button', { name: /roster/i })).toBeNull();
+    expect(screen.queryByText(/student roster/i)).toBeNull();
+  });
+
+  it('states the class average it really has', () => {
+    renderBatches();
+    expect(screen.getByText('Class average')).toBeTruthy();
+    expect(screen.getByText('80')).toBeTruthy(); // (70 + 90) / 2
+    expect(screen.getByText(/from 2 marked papers/i)).toBeTruthy();
+    expect(screen.getByText('Atomic structure test')).toBeTruthy();
+  });
+});
