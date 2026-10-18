@@ -73,15 +73,15 @@ export const StudyGroupsView: React.FC = () => {
 
   return (
     <div className="space-y-5 max-w-[1300px] mx-auto pb-12">
-      <div className="p-5 rounded-xl bg-gradient-to-r from-indigo-950/70 via-slate-900 to-slate-900 border border-indigo-500/30 text-white shadow-lg flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="page-head">
         <div>
           <div className="flex items-center gap-2">
-            <span className="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-200 border border-indigo-500/30">
+            <span className="eyebrow">
               Study Groups
             </span>
             <span className="text-xs text-slate-400 font-mono">{studyGroups.length} group{studyGroups.length === 1 ? '' : 's'}</span>
           </div>
-          <h1 className="text-xl sm:text-2xl font-black text-white mt-1">Groups you can actually run</h1>
+          <h1 className="page-title">Groups you can actually run</h1>
           <p className="text-xs text-slate-300 max-w-xl">
             A group has a join code, a member list, announcements and its own chat channel. Everything is saved to
             your account, so it survives a refresh and follows you to another device.

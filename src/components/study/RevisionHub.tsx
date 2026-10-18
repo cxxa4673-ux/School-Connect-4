@@ -178,18 +178,18 @@ export const RevisionHub: React.FC = () => {
   return (
     <div className="space-y-6 max-w-7xl mx-auto pb-16 font-sans">
       {/* 1. HERO REVISION HEADER BANNER */}
-      <div className="p-5 sm:p-6 rounded-2xl bg-gradient-to-r from-[#0c4a6e] via-[#0369a1] to-[#0284c7] text-white shadow-xl relative overflow-hidden border border-cyan-400/30">
+      <div className="page-head">
         <div className="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
           <div className="space-y-1.5">
             <div className="flex items-center gap-2">
-              <span className="inline-flex items-center gap-1 text-xs font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-white/20 text-white backdrop-blur-md border border-white/30">
+              <span className="eyebrow">
                 <RotateCcw className="w-3 h-3 text-cyan-200" />
                 Rapid Revision Engine
               </span>
               <span className="text-xs text-cyan-100 font-mono">{examTargetLabel(currentExam)} Target</span>
             </div>
 
-            <h1 className="text-xl sm:text-2xl lg:text-3xl font-black tracking-tight text-white">Student Revision & Mastery Hub</h1>
+            <h1 className="page-title">Student Revision & Mastery Hub</h1>
 
             <p className="text-xs sm:text-sm text-cyan-100/90 max-w-2xl leading-relaxed">
               {examScope.covered

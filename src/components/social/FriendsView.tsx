@@ -183,15 +183,15 @@ export const FriendsView: React.FC = () => {
 
   return (
     <div className="space-y-5 max-w-[1300px] mx-auto pb-12">
-      <div className="p-5 rounded-xl bg-gradient-to-r from-cyan-950/60 via-slate-900 to-slate-900 border border-cyan-500/30 text-white shadow-lg flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="page-head">
         <div>
           <div className="flex items-center gap-2">
-            <span className="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-200 border border-cyan-500/30">
+            <span className="eyebrow">
               Friends
             </span>
             <span className="text-xs text-slate-400 font-mono">Your ID: {currentUser.schoolConnectId || '—'}</span>
           </div>
-          <h1 className="text-xl sm:text-2xl font-black text-white mt-1">Study partners, requests and pacts</h1>
+          <h1 className="page-title">Study partners, requests and pacts</h1>
           <p className="text-xs text-slate-300 max-w-xl">
             Share your School-Connect ID to get added. Requests, chats and the weekly leaderboard all read the same
             account data — no separate social profile to maintain.

@@ -169,17 +169,17 @@ export const BookmarksView: React.FC = () => {
     <div className="space-y-6 max-w-7xl mx-auto pb-10">
       <PrepSyncNotice />
       {/* Banner */}
-      <div className="p-5 rounded-xl bg-gradient-to-r from-amber-950/60 via-slate-900 to-slate-900 border border-amber-500/30 text-white shadow-lg flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="page-head">
         <div>
           <div className="flex items-center gap-2">
-            <span className="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">
+            <span className="eyebrow">
               Saved Questions & Notes
             </span>
             <span className="text-xs text-slate-400 font-mono">
               {bookmarks.length} saved • {tags.length} tag{tags.length === 1 ? '' : 's'}
             </span>
           </div>
-          <h1 className="text-xl sm:text-2xl font-black text-white mt-1">
+          <h1 className="page-title">
             Bookmark Queue ({filtered.length}{filtered.length !== bookmarks.length ? ` of ${bookmarks.length}` : ''})
           </h1>
           <p className="text-xs text-slate-300">

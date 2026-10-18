@@ -286,10 +286,10 @@ export const MapsWithCards: React.FC = () => {
       )}
 
       {/* ------------------------------ header ------------------------------ */}
-      <div className="p-5 rounded-2xl bg-gradient-to-r from-[#0c4a6e] via-[#0369a1] to-[#0284c7] text-white shadow-xl border border-cyan-400/30">
+      <div className="page-head">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h1 className="text-xl sm:text-2xl font-black tracking-tight flex items-center gap-2">
+            <h1 className="page-title">
               <Network className="w-5 h-5 text-cyan-200" /> Mind Map &amp; Flashcards
             </h1>
             <p className="text-xs sm:text-sm text-cyan-100/90 mt-1">
@@ -531,7 +531,7 @@ export const MapsWithCards: React.FC = () => {
               <Button variant="ghost"
                 data-surface=""
                 onClick={() => setFlipped((f) => !f)}
-                className="w-full text-left p-6 sm:p-10 rounded-2xl bg-gradient-to-br from-slate-900 to-slate-950 border border-slate-700 hover:border-cyan-500/50 transition min-h-[240px] flex flex-col justify-between shadow-xl"
+                className="page-head"
                 data-testid="flip-card"
               >
                 <div className="flex items-center justify-between text-xs uppercase tracking-wider text-slate-500 font-bold">

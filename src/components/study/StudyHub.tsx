@@ -294,18 +294,16 @@ export const StudyHub: React.FC = () => {
   return (
     <div className="mx-auto max-w-7xl space-y-3 pb-8">
       {/* Focused Study home: one clear purpose, two deliberate actions, then a compact finder. */}
-      <header className="rounded-2xl bg-slate-900/70 p-5 shadow-sm sm:p-6">
+      <header className="page-head">
         <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
           <div className="min-w-0 max-w-2xl">
-            <div className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em]">
-              <span className="text-blue-300">Study library</span>
-              <span className="h-1 w-1 rounded-full bg-slate-500" aria-hidden="true" />
-              <span className="text-slate-400">{currentExam || 'Aapka exam'}</span>
-            </div>
-            <h1 className="mt-2 text-2xl font-black tracking-tight text-white sm:text-3xl">
+            <span className="eyebrow">
+              Study library · {currentExam || 'Aapka exam'}
+            </span>
+            <h1 className="page-title">
               Padhai, bina clutter ke.
             </h1>
-            <p className="mt-2 text-sm leading-relaxed text-slate-300">
+            <p className="lede">
               Guides, notes, formula sheets aur concept maps — jo chahiye, use dhoondo aur seedha padhna shuru karo.
             </p>
           </div>
@@ -532,7 +530,7 @@ export const StudyHub: React.FC = () => {
                   className="relative flex h-full flex-col gap-3 rounded-2xl bg-slate-900/75 p-5 shadow-sm transition-[background-color,box-shadow] hover:bg-slate-900 hover:shadow-md"
                 >
                   <div className="flex items-start gap-2">
-                    <span className="rounded-full bg-blue-500/10 px-2.5 py-1 text-xs font-bold uppercase tracking-wide text-blue-300">
+                    <span className="eyebrow">
                       {item.subject || 'General'} · {item.contentType}
                     </span>
                     <span className="ml-auto whitespace-nowrap text-xs font-medium text-slate-400">

@@ -481,21 +481,21 @@ export const PYQExplorer: React.FC = () => {
       )}
 
       {/* header */}
-      <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 shadow-sm space-y-2">
+      <div className="page-head">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-blue-500/20 text-blue-300 border border-blue-500/30">
+              <span className="eyebrow">
                 PYQ Practice Bank
               </span>
               <span className="text-xs text-slate-400 font-mono">
                 PYQs &amp; Practice Questions
               </span>
             </div>
-            <h1 className="text-lg sm:text-xl font-black text-white mt-1">
+            <h1 className="page-title">
               Previous Year Questions
             </h1>
-            <p className="text-xs text-slate-400 mt-1 max-w-xl">
+            <p className="lede">
               Browse subjects, chapters and year-wise papers, or build a
               custom test. Progress survives reloads and counts checked
               answers, not solution views.

@@ -109,11 +109,11 @@ export const Library: React.FC = () => {
 
   return (
     <div className="space-y-5 max-w-7xl mx-auto pb-10">
-      <div className="p-5 rounded-xl bg-gradient-to-r from-emerald-950/70 via-slate-900 to-slate-900 border border-emerald-500/30 text-white shadow-lg">
+      <div className="page-head">
         <div className="flex items-start gap-3">
           <LibraryIcon className="w-6 h-6 text-emerald-300 mt-0.5" />
           <div>
-            <h1 className="text-xl sm:text-2xl font-black text-white">Library</h1>
+            <h1 className="page-title">Library</h1>
             <p className="text-xs text-slate-300 mt-1">
               NCERT books aur teacher/admin dwara upload kiya gaya material — sab ek hi jagah.
             </p>

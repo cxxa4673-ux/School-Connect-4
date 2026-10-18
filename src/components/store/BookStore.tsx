@@ -416,17 +416,13 @@ export const BookStore: React.FC = () => {
     <div className="max-w-7xl mx-auto pb-10 space-y-4">
       {/* Header */}
       <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-4 sm:p-5">
-        <div className="flex flex-wrap items-center gap-3">
-          <div className="flex items-center gap-2">
-            <span className="grid place-items-center w-9 h-9 rounded-xl bg-amber-500/15 border border-amber-500/30">
-              <Store className="w-4.5 h-4.5 text-amber-300" aria-hidden="true" />
-            </span>
-            <div>
-              <h1 className="text-lg font-bold text-slate-100">Book Store</h1>
-              <p className="text-xs text-slate-400">
-                Har teacher ki book — free ya paid. Kharidne par Meri Study me.
-              </p>
-            </div>
+        <div className="page-head">
+          <div>
+            <span className="eyebrow">Library</span>
+            <h1 className="page-title">Book Store</h1>
+            <p className="lede">
+              Har teacher ki book — free ya paid. Kharidne par Meri Study me.
+            </p>
           </div>
           <Button variant="ghost"
             type="button"

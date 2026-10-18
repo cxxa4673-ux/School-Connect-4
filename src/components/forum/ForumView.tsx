@@ -111,10 +111,10 @@ export const ForumView: React.FC = () => {
   return (
     <div className="space-y-5 max-w-[1200px] mx-auto pb-12">
       {/* Header */}
-      <div className="p-5 rounded-xl bg-gradient-to-r from-slate-900 via-sky-950/60 to-slate-900 border border-sky-500/30 text-white shadow-lg flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="page-head">
         <div>
           <div className="flex items-center gap-2">
-            <span className="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-sky-500/20 text-sky-200 border border-sky-500/30">
+            <span className="eyebrow">
               Discussion Forum
             </span>
             <span className="text-xs text-slate-400 font-mono">
@@ -122,7 +122,7 @@ export const ForumView: React.FC = () => {
               {forumThreads.reduce((n, t) => n + (t.replies?.length || 0), 0)} answers
             </span>
           </div>
-          <h1 className="text-xl sm:text-2xl font-black text-white mt-1">Ask once, answered forever</h1>
+          <h1 className="page-title">Ask once, answered forever</h1>
           <p className="text-xs text-slate-300 max-w-xl">
             Doubts that deserve a permanent answer go here: searchable, upvotable, and the asker marks the answer
             that solved it.

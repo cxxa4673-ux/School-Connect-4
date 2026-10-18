@@ -679,3 +679,240 @@
 }
 .stu-portal .streak-chip:hover { background: var(--surface-2); color: var(--ink); }
 .stu-portal .streak-chip .ic { width: 15px; height: 15px; color: var(--accent); }
+
+/* ------------------------------------------------------------------
+ * The shared Button/Chip primitives, wearing the desk's clothes.
+ *
+ * Every legacy screen still calls <Button variant="primary"> and <Chip>. Those
+ * primitives render Tailwind (blue/slate) fills, which inside this portal read
+ * as "the old UI". They now expose their vocabulary as data attributes, so the
+ * portal can style them once, here, and every button on every student screen
+ * becomes a real template control — no per-call-site rewrite, no fork of the
+ * primitive, and the rest of the app keeps its own look.
+ * ------------------------------------------------------------------ */
+.stu-portal button[data-variant] {
+  min-height: 0 !important;
+  padding: .5rem .85rem !important;
+  border-radius: 10px !important;
+  border: 1px solid transparent !important;
+  font-size: .84rem !important;
+  font-weight: 600 !important;
+  line-height: 1.3 !important;
+  letter-spacing: .005em !important;
+  box-shadow: none !important;
+  transition: background-color .15s var(--ease), border-color .15s var(--ease), color .15s var(--ease);
+}
+.stu-portal button[data-variant] > svg {
+  width: 15px !important;
+  height: 15px !important;
+  flex-shrink: 0;
+}
+.stu-portal button[data-size="sm"] { padding: .38rem .7rem !important; font-size: .8rem !important; }
+.stu-portal button[data-full] { width: 100% !important; }
+
+.stu-portal button[data-variant="primary"] {
+  background: var(--brand) !important;
+  border-color: var(--brand) !important;
+  color: var(--on-brand) !important;
+}
+.stu-portal button[data-variant="primary"]:hover { background: var(--brand-strong) !important; }
+
+.stu-portal button[data-variant="secondary"] {
+  background: var(--surface) !important;
+  border-color: var(--line-2) !important;
+  color: var(--ink) !important;
+}
+.stu-portal button[data-variant="secondary"]:hover { background: var(--surface-3) !important; }
+
+.stu-portal button[data-variant="ghost"] {
+  background: transparent !important;
+  border-color: transparent !important;
+  color: var(--ink-2) !important;
+}
+.stu-portal button[data-variant="ghost"]:hover { background: var(--surface-3) !important; color: var(--ink) !important; }
+
+.stu-portal button[data-variant="success"] {
+  background: var(--brand-fill) !important;
+  border-color: var(--brand-fill) !important;
+  color: var(--on-brand) !important;
+}
+.stu-portal button[data-variant="success"]:hover { background: var(--brand) !important; }
+
+.stu-portal button[data-variant="danger"] {
+  background: transparent !important;
+  border-color: var(--danger, #a33) !important;
+  color: var(--danger-ink, #8f2f2f) !important;
+}
+.stu-portal button[data-variant="danger"]:hover { background: var(--accent-soft) !important; }
+
+.stu-portal button[data-variant]:disabled { opacity: .55 !important; }
+
+/* Chips: a quiet pill that fills with the brand when selected. */
+.stu-portal button[data-chip] {
+  min-height: 0 !important;
+  padding: .3rem .7rem !important;
+  border-radius: 999px !important;
+  border: 1px solid var(--line) !important;
+  background: var(--surface) !important;
+  color: var(--ink-2) !important;
+  font-size: .8rem !important;
+  font-weight: 600 !important;
+  box-shadow: none !important;
+}
+.stu-portal button[data-chip]:hover { background: var(--surface-2) !important; color: var(--ink) !important; }
+.stu-portal button[data-chip="selected"] {
+  background: var(--brand-soft) !important;
+  border-color: var(--brand-fill) !important;
+  color: var(--brand-ink) !important;
+}
+
+/* ------------------------------------------------------------------
+ * Structural layer for screens that are still written in the old
+ * Tailwind vocabulary.
+ *
+ * This is NOT a colour remap (that already exists). It changes the SHAPE the
+ * old markup produces so it reads as the desk: hairline cards with the
+ * template's radius and padding, display headings in the template's scale,
+ * real table chrome, quiet dividers. A screen that gets rewritten stops
+ * depending on it; until then it still looks like this product.
+ * ------------------------------------------------------------------ */
+.stu-portal [class*="bg-slate-9"],
+.stu-portal [class*="bg-slate-8"] {
+  background-color: var(--surface) !important;
+  border-color: var(--line) !important;
+}
+.stu-portal [class*="bg-slate-7"] { background-color: var(--surface-3) !important; }
+.stu-portal [class*="border-slate-8"],
+.stu-portal [class*="border-slate-7"],
+.stu-portal [class*="border-slate-6"] { border-color: var(--line) !important; }
+.stu-portal [class*="border-slate-5"] { border-color: var(--line-2) !important; }
+
+/* Every legacy card: the template's radius, padding rhythm and hairline. */
+.stu-portal .rounded-xl,
+.stu-portal .rounded-2xl,
+.stu-portal .rounded-3xl { border-radius: 14px !important; }
+.stu-portal [class*="p-4"][class*="rounded"],
+.stu-portal [class*="p-5"][class*="rounded"],
+.stu-portal [class*="p-6"][class*="rounded"] { padding: 1.25rem 1.35rem !important; }
+
+.stu-portal .shadow-sm,
+.stu-portal .shadow-md,
+.stu-portal .shadow-lg,
+.stu-portal .shadow-xl,
+.stu-portal .shadow-2xl { box-shadow: var(--shadow-md) !important; }
+.stu-portal [class*="shadow-"][class*="rounded"] { box-shadow: var(--shadow-md) !important; }
+
+/* Display headings: the template's serif scale, not the old black sans. */
+.stu-portal h1[class*="font-black"],
+.stu-portal h1[class*="text-2xl"],
+.stu-portal h1[class*="text-3xl"] {
+  font-size: clamp(1.9rem, 1.4rem + 1.6vw, 2.6rem) !important;
+  font-weight: 500 !important;
+  letter-spacing: -.02em !important;
+  line-height: 1.08 !important;
+}
+.stu-portal h2[class*="font-black"],
+.stu-portal h2[class*="text-xl"],
+.stu-portal h2[class*="text-2xl"] {
+  font-size: 1.34rem !important;
+  font-weight: 500 !important;
+  letter-spacing: -.012em !important;
+  line-height: 1.2 !important;
+}
+.stu-portal h2[class*="text-sm"],
+.stu-portal h2[class*="text-base"],
+.stu-portal h3[class*="text-sm"],
+.stu-portal h3[class*="text-base"] {
+  font-size: 1.1rem !important;
+  font-weight: 500 !important;
+  letter-spacing: -.008em !important;
+}
+.stu-portal h1[class*="font-black"] { color: var(--ink) !important; }
+.stu-portal h2[class*="font-black"],
+.stu-portal h2[class*="text-white"],
+.stu-portal h3[class*="text-white"] { color: var(--ink) !important; }
+
+/* Body copy that used the old greys. */
+.stu-portal [class*="text-slate-4"],
+.stu-portal [class*="text-slate-5"] { color: var(--muted) !important; }
+.stu-portal [class*="text-slate-2"],
+.stu-portal [class*="text-slate-3"] { color: var(--ink-2) !important; }
+
+/* Tables: the template's hairline grid instead of the legacy slab. */
+.stu-portal table { width: 100%; border-collapse: separate; border-spacing: 0; font-variant-numeric: tabular-nums; }
+.stu-portal thead th {
+  padding: .6rem .75rem;
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+.stu-portal tbody td { padding: .62rem .75rem; border-bottom: 1px solid var(--line-soft); }
+.stu-portal tbody tr:last-child td { border-bottom: 0; }
+.stu-portal tbody tr:hover td { background: var(--surface-2); }
+
+/* Dividers and the legacy dashed empties. */
+.stu-portal [class*="border-dashed"] { border-color: var(--line-2) !important; background: var(--surface-2) !important; }
+
+/* Legends, mono notes and the small print. */
+.stu-portal .font-mono { font-variant-numeric: tabular-nums; }
+
+/* A page title outside the page-head wrapper keeps the same display voice. */
+.stu-portal .page-title {
+  font-size: clamp(1.9rem, 1.4rem + 1.6vw, 2.6rem);
+  font-weight: 500;
+  letter-spacing: -.02em;
+  line-height: 1.08;
+  color: var(--ink);
+}
+
+/* ------------------------------------------------------------------
+ * Filled legacy controls (blue / indigo / cyan / purple slabs).
+ *
+ * The other half of the old look is coloured FILLS, not the slate scale: a
+ * selected tab painted blue-600, a primary CTA painted cyan, a rolled-up badge
+ * painted indigo. Inside the desk those become the template's brand:
+ * brand fill for a primary/selected surface, soft brand for a secondary one.
+ * ------------------------------------------------------------------ */
+.stu-portal [class*="bg-blue-6"],
+.stu-portal [class*="bg-indigo-6"],
+.stu-portal [class*="bg-violet-6"],
+.stu-portal [class*="bg-purple-6"],
+.stu-portal [class*="bg-cyan-6"],
+.stu-portal [class*="bg-sky-6"] {
+  background-color: var(--brand) !important;
+  border-color: var(--brand) !important;
+  color: var(--on-brand) !important;
+}
+.stu-portal [class*="bg-blue-5"],
+.stu-portal [class*="bg-indigo-5"],
+.stu-portal [class*="bg-violet-5"],
+.stu-portal [class*="bg-purple-5"],
+.stu-portal [class*="bg-cyan-5"],
+.stu-portal [class*="bg-sky-5"] {
+  background-color: var(--brand-strong) !important;
+  border-color: var(--brand-strong) !important;
+  color: var(--on-brand) !important;
+}
+/* Soft tinted surfaces (status badges, icon wells) keep their meaning but take
+   the desk's tint pair instead of neon-on-dark. */
+.stu-portal [class*="bg-blue-5/"], .stu-portal [class*="bg-indigo-5/"],
+.stu-portal [class*="bg-purple-5/"], .stu-portal [class*="bg-cyan-5/"],
+.stu-portal [class*="bg-sky-5/"], .stu-portal [class*="bg-violet-5/"] {
+  background-color: var(--brand-soft) !important;
+  border-color: color-mix(in srgb, var(--brand) 25%, transparent) !important;
+  color: var(--brand-ink) !important;
+}
+.stu-portal [class*="text-blue-3"], .stu-portal [class*="text-cyan-3"],
+.stu-portal [class*="text-sky-3"], .stu-portal [class*="text-indigo-3"],
+.stu-portal [class*="text-purple-3"], .stu-portal [class*="text-violet-3"],
+.stu-portal [class*="text-blue-4"], .stu-portal [class*="text-cyan-4"],
+.stu-portal [class*="text-indigo-4"], .stu-portal [class*="text-purple-4"] {
+  color: var(--brand-ink) !important;
+}
+.stu-portal [class*="bg-emerald-6"] { background-color: var(--brand-fill) !important; border-color: var(--brand-fill) !important; }
+.stu-portal [class*="bg-rose-6"], .stu-portal [class*="bg-red-6"] { background-color: var(--danger, #a33) !important; border-color: var(--danger, #a33) !important; }
+.stu-portal [class*="bg-amber-6"], .stu-portal [class*="bg-orange-6"] { background-color: var(--accent-fill) !important; border-color: var(--accent-fill) !important; }

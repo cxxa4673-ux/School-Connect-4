@@ -167,7 +167,7 @@ export const SyllabusTracker: React.FC = () => {
             <ShieldAlert className="w-8 h-8" />
           </div>
           <div className="space-y-2">
-            <span className="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">
+            <span className="eyebrow">
               Access & Privacy Policy Enforced
             </span>
             <h2 className="text-2xl font-black text-white">Student Syllabus Micro-Tracking Restricted</h2>
@@ -285,10 +285,10 @@ export const SyllabusTracker: React.FC = () => {
     return (
       <div className="space-y-6 max-w-7xl mx-auto pb-12">
         {/* Parent Header Banner */}
-        <div className="p-5 sm:p-6 rounded-2xl bg-gradient-to-r from-emerald-950/80 via-slate-900 to-slate-900 border border-emerald-500/30 text-white shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+        <div className="page-head">
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 flex items-center gap-1">
+              <span className="eyebrow">
                 <Heart className="w-3 h-3 text-emerald-400" />
                 <span>Child Syllabus Progress</span>
               </span>
@@ -300,7 +300,7 @@ export const SyllabusTracker: React.FC = () => {
                 <span>{getStorageMode() === 'supabase' ? 'Server synced' : 'On-device mirror'}</span>
               </span>
             </div>
-            <h1 className="text-xl sm:text-2xl font-black text-white mt-1">
+            <h1 className="page-title">
               {displayChildName}'s Academic Syllabus Tracker
             </h1>
             <p className="text-xs text-slate-300">
@@ -829,10 +829,10 @@ export const SyllabusTracker: React.FC = () => {
     return (
       <div className="space-y-6 max-w-7xl mx-auto pb-12">
         {/* Teacher Banner */}
-        <div className="p-5 sm:p-6 rounded-2xl bg-gradient-to-r from-blue-950/80 via-slate-900 to-slate-900 border border-blue-500/30 text-white shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+        <div className="page-head">
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded bg-blue-500/20 text-blue-300 border border-blue-500/30 flex items-center gap-1">
+              <span className="eyebrow">
                 <GraduationCap className="w-3 h-3 text-blue-400" />
                 <span>Subject Faculty Syllabus Portal</span>
               </span>
@@ -840,7 +840,7 @@ export const SyllabusTracker: React.FC = () => {
                 {teacherSubject} Portal{currentUser.standardClass ? ` • ${currentUser.standardClass}` : ''}
               </span>
             </div>
-            <h1 className="text-xl sm:text-2xl font-black text-white mt-1">
+            <h1 className="page-title">
               {teacherSubject} Curriculum, Chapter Studio &amp; Student Matrix
             </h1>
             <p className="text-xs text-slate-300">
@@ -1667,10 +1667,10 @@ export const SyllabusTracker: React.FC = () => {
   return (
     <div className="space-y-6 max-w-7xl mx-auto pb-12">
       {/* Banner */}
-      <div className="p-5 rounded-2xl bg-gradient-to-r from-indigo-950/70 via-slate-900 to-slate-900 border border-indigo-500/30 text-white shadow-lg flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+      <div className="page-head">
         <div>
           <div className="flex items-center gap-2 flex-wrap">
-            <span className="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+            <span className="eyebrow">
               Personal Syllabus Tracker
             </span>
             <div className="flex items-center gap-1.5 bg-slate-800 px-2 py-0.5 rounded border border-slate-700">
@@ -1698,7 +1698,7 @@ export const SyllabusTracker: React.FC = () => {
               </span>
             )}
           </div>
-          <h1 className="text-xl sm:text-2xl font-black text-white mt-1">
+          <h1 className="page-title">
             Complete Syllabus & Topic Completion Tracker
           </h1>
           <p className="text-xs text-slate-300">

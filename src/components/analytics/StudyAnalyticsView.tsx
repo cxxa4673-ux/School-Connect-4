@@ -171,7 +171,7 @@ export const StudyAnalyticsView: React.FC = () => {
       {/* Header — ek hi hero: exam readiness + study analytics.
           Pehle yahan upar alag blue "Exam readiness overview" panel hota tha,
           aur uske neeche ye indigo banner — do design, do page jaisa lagta tha. */}
-      <div className="p-5 rounded-xl bg-gradient-to-r from-slate-900 via-indigo-950/70 to-slate-900 border border-indigo-500/30 text-white shadow-lg flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div className="page-head">
         <div>
           <div className="flex items-center gap-2 flex-wrap">
             <Pill tone="indigo">Study Analytics</Pill>
@@ -181,7 +181,7 @@ export const StudyAnalyticsView: React.FC = () => {
               {allSessions.length} time blocks
             </span>
           </div>
-          <h1 className="text-xl sm:text-2xl font-black text-white mt-1">
+          <h1 className="page-title">
             {currentUser.name?.split(' ')[0] || 'You'}, here is exactly how you study
           </h1>
           <p className="text-xs text-slate-300 max-w-2xl">
