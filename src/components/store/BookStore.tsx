@@ -456,7 +456,10 @@ export const BookStore: React.FC = () => {
       {/* Header */}
       <section className="page-head">
         <div className="page-head-text">
-          <p className="eyebrow">Library · Marketplace</p>
+          {/* The eyebrow used to say "Marketplace", which is the teacher
+              desk's SELLING tab — same word, opposite side of the counter.
+              That is what made the two screens read as duplicates. */}
+          <p className="eyebrow">Library · Store</p>
           <h1 className="page-title">Book Store</h1>
           <p className="lede">
             Har teacher ki book — free ya paid. Kharidne par Meri Study me.
@@ -496,7 +499,11 @@ export const BookStore: React.FC = () => {
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Book ya teacher dhoondo"
               aria-label="Book Store me dhoondo"
-              className="form-control form-control-sm w-56 pl-9"
+              // `pl-9` alone lost to Bootstrap's `.form-control-sm` padding,
+              // because that rule is emitted after the utilities — the
+              // magnifier sat on top of the placeholder. `.search-with-ic`
+              // carries the inset with portal-level specificity.
+              className="form-control form-control-sm search-with-ic w-56"
             />
           </div>
         </div>

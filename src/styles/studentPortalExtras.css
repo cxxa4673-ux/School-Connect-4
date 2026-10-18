@@ -989,3 +989,48 @@
   cursor: zoom-in;
 }
 .stu-portal .card-media:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+/* ------------------------------------------------------------------
+ * AI study panel — one control family
+ *
+ * The topic field is a 12px rounded surface; the example chips and the
+ * Generate button beside it were the shared primitive's 6px box, so the
+ * panel read as three different control families stacked on one another
+ * (and the chip had no surface of its own, which is what made its square
+ * corner poke out under the field). Same radius, same border, same surface.
+ * ------------------------------------------------------------------ */
+.stu-portal .ai-study-examples button,
+.stu-portal .ai-study-actions button {
+  border-radius: 12px;
+}
+.stu-portal .ai-study-examples button {
+  background: var(--surface);
+  border-color: var(--line);
+  color: var(--ink-2);
+}
+.stu-portal .ai-study-examples button:hover {
+  background: var(--surface-3);
+  border-color: var(--line-2);
+  color: var(--ink);
+}
+.stu-portal .ai-study-actions button[disabled] {
+  opacity: 1;
+  background: var(--brand-soft);
+  border-color: var(--brand-soft);
+  color: var(--brand-ink);
+}
+
+/* Search fields that carry a leading icon inside the control.
+ *
+ * Bootstrap's `.form-control-sm` re-declares padding AFTER the Tailwind
+ * utilities in this bundle, so a `pl-9` on the input lost the cascade and the
+ * magnifier was drawn over the placeholder text ("Book ya teacher dhoondo"
+ * started under the icon). The portal-scoped selector outranks it without
+ * `!important`, and keeps the icon's column reserved at every size.
+ */
+.stu-portal .form-control.search-with-ic {
+  padding-left: 2.35rem;
+}
+.stu-portal .form-control.search-with-ic::-webkit-search-cancel-button {
+  margin-right: .15rem;
+}

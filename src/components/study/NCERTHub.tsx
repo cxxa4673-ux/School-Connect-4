@@ -965,26 +965,32 @@ export const NCERTHub: React.FC<NCERTHubProps> = ({ onShowSchoolLibrary }) => {
                 </div>
               </div>
 
-              <div className="flex items-center justify-between pt-3 border-t border-[var(--line)] text-xs">
-                <span className="text-[var(--muted)] font-mono">{ch.exemplarProblems.length} Exemplar Problem{ch.exemplarProblems.length === 1 ? "" : "s"}</span>
-                <div className="flex items-center gap-2">
+              {/* Footer: the count on its own line, then the three actions on
+                  a grid. As one `justify-between` row the actions had no wrap,
+                  so in a half-width card the last one pushed past the edge and
+                  printed straight through the "1 Exemplar Problem" label. */}
+              <div className="space-y-2.5 border-t border-[var(--line)] pt-3">
+                <span className="block text-xs font-mono text-[var(--muted)]">
+                  {ch.exemplarProblems.length} Exemplar Problem{ch.exemplarProblems.length === 1 ? "" : "s"}
+                </span>
+                <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
                   <Button variant="ghost"
                     onClick={() => setActiveReadingChapter(ch)}
-                    className="px-3 py-1.5 rounded-lg bg-[var(--surface-2)] hover:bg-[var(--surface-3)] text-[var(--ink)] font-medium transition flex items-center gap-1"
+                    className="w-full px-3 py-1.5 rounded-[10px] border border-[var(--line)] bg-[var(--surface-2)] hover:bg-[var(--surface-3)] text-[var(--ink)] font-medium transition flex items-center justify-center gap-1"
                   >
-                    <BookOpen className="w-3.5 h-3.5 text-[var(--brand-ink)]" />
+                    <BookOpen className="w-3.5 h-3.5 text-[var(--brand-ink)]" aria-hidden="true" />
                     <span>Read Theory</span>
                   </Button>
                   <Button variant="ghost"
                     onClick={() => launchAIFormulaSheet(`NCERT ${ch.title}`)}
-                    className="px-3 py-1.5 rounded-lg bg-[var(--brand-fill)] hover:bg-[var(--brand)] text-[var(--ink)] font-semibold transition"
+                    className="w-full px-3 py-1.5 rounded-[10px] border border-[var(--brand-fill)] bg-[var(--brand-soft)] hover:bg-[var(--brand-fill)]/30 text-[var(--brand-ink)] font-semibold transition"
                     title="Generate an AI formula sheet for this chapter"
                   >
                     Formula Sheet
                   </Button>
                   <Button variant="ghost"
                     onClick={() => triggerAIQuickPrompt(`Generate 5 NCERT Exemplar type questions with detailed solutions for ${ch.title}`)}
-                    className="px-3 py-1.5 rounded-lg bg-[var(--brand-fill)] hover:bg-[var(--brand)] text-[var(--ink)] font-semibold transition"
+                    className="w-full px-3 py-1.5 rounded-[10px] border border-[var(--brand-fill)] bg-[var(--brand-soft)] hover:bg-[var(--brand-fill)]/30 text-[var(--brand-ink)] font-semibold transition"
                   >
                     Solve Exemplar with AI
                   </Button>

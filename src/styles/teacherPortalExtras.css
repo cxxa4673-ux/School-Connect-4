@@ -1424,3 +1424,91 @@
   font-size: inherit;
   line-height: inherit;
 }
+
+/* ------------------------------------------------------------------
+ * AI study panel — one control family (same block as the student sheet:
+ * the AI Tools screen opens inside the desk too, and its chip/button radii
+ * must match the topic field rather than the primitive's 6px default).
+ * ------------------------------------------------------------------ */
+.gb-portal .ai-study-examples button,
+.gb-portal .ai-study-actions button {
+  border-radius: 12px;
+}
+.gb-portal .ai-study-examples button {
+  background: var(--surface);
+  border-color: var(--line);
+  color: var(--ink-2);
+}
+.gb-portal .ai-study-examples button:hover {
+  background: var(--surface-3);
+  border-color: var(--line-2);
+  color: var(--ink);
+}
+.gb-portal .ai-study-actions button[disabled] {
+  opacity: 1;
+  background: var(--brand-soft);
+  border-color: var(--brand-soft);
+  color: var(--brand-ink);
+}
+
+/* The same leading-icon inset for the store screen when it opens inside the
+   desk (`.form-control` comes from Bootstrap in both sheets). */
+.gb-portal .form-control.search-with-ic {
+  padding-left: 2.35rem;
+}
+
+/* ------------------------------------------------------------------
+ * Filled legacy controls opened inside the desk
+ *
+ * The shared screens (library, store, seller panel, syllabus, community,
+ * AI tools) are written with the primitives: a primary action is
+ * `bg-blue-600`, a success one `bg-emerald-600`. The student sheet remaps
+ * those fills to the template's brand; the desk sheet never did, so the same
+ * screens rendered BLUE buttons inside a cream page. Colour only — geometry
+ * and behaviour are untouched.
+ * ------------------------------------------------------------------ */
+.gb-portal [class*="bg-blue-6"],
+.gb-portal [class*="bg-indigo-6"],
+.gb-portal [class*="bg-violet-6"],
+.gb-portal [class*="bg-purple-6"],
+.gb-portal [class*="bg-cyan-6"],
+.gb-portal [class*="bg-sky-6"] {
+  background-color: var(--brand) !important;
+  border-color: var(--brand) !important;
+  color: var(--on-brand) !important;
+}
+.gb-portal [class*="bg-blue-5"],
+.gb-portal [class*="bg-indigo-5"],
+.gb-portal [class*="bg-violet-5"],
+.gb-portal [class*="bg-purple-5"],
+.gb-portal [class*="bg-cyan-5"],
+.gb-portal [class*="bg-sky-5"] {
+  background-color: var(--brand-strong) !important;
+  border-color: var(--brand-strong) !important;
+  color: var(--on-brand) !important;
+}
+.gb-portal [class*="bg-blue-5/"],
+.gb-portal [class*="bg-indigo-5/"],
+.gb-portal [class*="bg-purple-5/"],
+.gb-portal [class*="bg-cyan-5/"],
+.gb-portal [class*="bg-sky-5/"],
+.gb-portal [class*="bg-violet-5/"] {
+  background-color: var(--brand-soft) !important;
+  border-color: color-mix(in srgb, var(--brand) 25%, transparent) !important;
+  color: var(--brand-ink) !important;
+}
+.gb-portal [class*="text-blue-3"],
+.gb-portal [class*="text-cyan-3"],
+.gb-portal [class*="text-sky-3"],
+.gb-portal [class*="text-indigo-3"],
+.gb-portal [class*="text-purple-3"],
+.gb-portal [class*="text-violet-3"],
+.gb-portal [class*="text-blue-4"],
+.gb-portal [class*="text-cyan-4"],
+.gb-portal [class*="text-indigo-4"],
+.gb-portal [class*="text-purple-4"] {
+  color: var(--brand-ink) !important;
+}
+.gb-portal [class*="bg-emerald-6"] { background-color: var(--brand-fill) !important; border-color: var(--brand-fill) !important; }
+.gb-portal [class*="bg-rose-6"], .gb-portal [class*="bg-red-6"] { background-color: var(--danger, #a33) !important; border-color: var(--danger, #a33) !important; }
+.gb-portal [class*="bg-amber-6"], .gb-portal [class*="bg-orange-6"] { background-color: var(--accent-fill) !important; border-color: var(--accent-fill) !important; }

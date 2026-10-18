@@ -822,6 +822,20 @@ img, video, canvas, table {
   outline-offset: 3px;
 }
 
+/* The paper portals get their own focus colour.
+ *
+ * The rule above is the control-room blue. On the cream sheet — most visibly on
+ * the syllabus subject <select> — it landed as a blue halo on every side of a
+ * control that is otherwise forest green and terracotta, so it read as a
+ * foreign element rather than a focus state. The portals define `--focus`
+ * (#c2603c); reuse it, and keep the ring tight to the control's own radius.
+ */
+.stu-portal :where(button, a, input, select, textarea, [tabindex]):focus-visible,
+.gb-portal :where(button, a, input, select, textarea, [tabindex]):focus-visible {
+  outline-color: var(--focus, #c2603c) !important;
+  outline-offset: 2px !important;
+}
+
 /* Chat wallpaper ------------------------------------------------------------ *
  * The message feed's dot grid used to be a hardcoded `#1e293b`, the one colour
  * in the app that never followed the theme remap — in light mode it left dark

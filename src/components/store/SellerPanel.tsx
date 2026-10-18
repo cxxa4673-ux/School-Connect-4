@@ -345,7 +345,7 @@ export const SellerPanel: React.FC = () => {
           <div className="page-head-text">
             <p className="eyebrow">
               <BadgeIndianRupee className="ic" aria-hidden="true" />
-              Library · Marketplace
+              Library · Selling
             </p>
             <h1 className="page-title">Meri Books / Bikri</h1>
             <p className="lede">Aapki publish ki hui books, unki bikri, rating aur earning.</p>

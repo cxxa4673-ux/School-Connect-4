@@ -1,3 +1,12 @@
+// The messenger paints itself with the portal's own tokens (`--bg`,
+// `--surface`, `--line`, `--brand`…), but this screen is a full-window view:
+// it never mounts the student or teacher shell that imports these sheets, so
+// every `var(--…)` fell back to the legacy palette and the chat kept the old
+// blue-on-white look. Importing the paper sheet here — the same file the shell
+// loads, so Vite emits it once — is what makes the messenger wear the
+// template. No behaviour is touched.
+import '../../styles/studentPortal.css';
+import '../../styles/studentPortalExtras.css';
 import { logger } from '../../lib/logger';
 import React, { useState, useRef, useEffect, useMemo, useLayoutEffect } from 'react';
 import { useApp } from '../../context/AppContext';

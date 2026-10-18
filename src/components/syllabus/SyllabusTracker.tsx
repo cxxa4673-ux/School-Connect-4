@@ -908,14 +908,17 @@ export const SyllabusTracker: React.FC = () => {
                 ))}
               </select>
             </label>
+            {/* One plus, from the icon. The label used to carry a second one,
+                which rendered as "+  + Add Chapter" — the icon plus a typed
+                "+", i.e. two marks for the same action. */}
             <Btn
               variant="primary"
               onClick={openAddChapterModal}
               title="Add a new chapter to the curriculum"
-              className="px-3.5 py-2 flex items-center gap-1.5 bg-gradient-to-r from-[var(--brand)] to-[var(--accent-fill)] hover:from-[var(--brand)] hover:to-[var(--accent)] text-[var(--ink)] font-bold text-xs rounded-xl shadow-md"
+              className="px-3.5 py-2 flex items-center gap-1.5 whitespace-nowrap font-bold text-xs"
             >
-              <Plus className="w-4 h-4" />
-              <span>+ Add Chapter</span>
+              <Plus className="w-4 h-4" aria-hidden="true" />
+              <span>Add Chapter</span>
             </Btn>
             <Btn
               variant="ghost"
@@ -1190,10 +1193,10 @@ export const SyllabusTracker: React.FC = () => {
               <Btn
                 variant="primary"
                 onClick={openAddChapterModal}
-                className="px-4 py-2 bg-gradient-to-r from-[var(--brand)] to-[var(--accent-fill)] hover:from-[var(--brand)] hover:to-[var(--accent)] text-[var(--ink)] font-bold text-xs rounded-xl shadow-md flex items-center gap-1.5"
+                className="px-4 py-2 flex items-center gap-1.5 whitespace-nowrap font-bold text-xs shrink-0"
               >
-                <Plus className="w-4 h-4" />
-                <span>+ Add New Chapter</span>
+                <Plus className="w-4 h-4" aria-hidden="true" />
+                <span>Add New Chapter</span>
               </Btn>
             </div>
 
@@ -1202,7 +1205,7 @@ export const SyllabusTracker: React.FC = () => {
                 <BookOpen className="w-8 h-8 text-[var(--muted)] mx-auto" />
                 <p className="text-sm font-bold text-[var(--ink-2)]">No chapters found for {teacherSubject}.</p>
                 <p className="text-xs text-[var(--muted)] max-w-sm mx-auto">
-                  Click the &quot;+ Add New Chapter&quot; button above to create your first curriculum chapter with micro-topics.
+                  Click the &quot;Add New Chapter&quot; button above to create your first curriculum chapter with micro-topics.
                 </p>
                 {!isChapterModalOpen && (
                   <Btn
@@ -1219,25 +1222,25 @@ export const SyllabusTracker: React.FC = () => {
                 {teacherChapters.map((ch) => (
                   <div key={ch.id} className="class-card space-y-3">
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                      <div className="flex items-center gap-2 flex-wrap">
-                        <span className="text-xs font-bold text-[var(--ink)]">{ch.name}</span>
+                      <div className="flex min-w-0 items-center gap-x-2 gap-y-1.5 flex-wrap">
+                        <span className="text-[.82rem] font-bold leading-snug text-[var(--ink)]">{ch.name}</span>
                         {ch.standardClass && (
-                          <span className="text-xs font-mono font-bold px-2 py-0.5 rounded bg-[var(--brand-soft)] text-[var(--brand-ink)] border border-[var(--brand-fill)]/30">
+                          <span className="rounded-md border border-[var(--brand-fill)]/30 bg-[var(--brand-soft)] px-1.5 py-0.5 text-[.68rem] font-semibold leading-none text-[var(--brand-ink)]">
                             {ch.standardClass}
                           </span>
                         )}
                         {ch.targetExam && (
-                          <span className="text-xs font-mono px-2 py-0.5 rounded bg-[var(--surface-2)] text-[var(--ink-2)] border border-[var(--line)]">
+                          <span className="rounded-md border border-[var(--line)] bg-[var(--surface-2)] px-1.5 py-0.5 text-[.68rem] font-semibold leading-none text-[var(--ink-2)]">
                             {ch.targetExam}
                           </span>
                         )}
                         {ch.isHighYield && (
-                          <span className="text-xs font-mono font-bold px-2 py-0.5 rounded bg-[var(--warn-soft)] text-[var(--warn-ink)] border border-[var(--warn-ink)] inline-flex items-center gap-1">
+                          <span className="inline-flex items-center gap-1 rounded-md border border-[var(--warn-ink)] bg-[var(--warn-soft)] px-1.5 py-0.5 text-[.68rem] font-semibold leading-none text-[var(--warn-ink)]">
                             <Flame className="w-3 h-3 text-[var(--warn-ink)] shrink-0" aria-hidden="true" /> High-Yield
                           </span>
                         )}
-                        <span className="text-xs font-mono text-[var(--warn-ink)] font-semibold">
-                          {ch.weightagePercent}% wt ({ch.expectedQuestions || 1} Qs)
+                        <span className="text-[.68rem] font-semibold leading-none text-[var(--warn-ink)]">
+                          {ch.weightagePercent}% wt · {ch.expectedQuestions || 1} Qs
                         </span>
                       </div>
 
@@ -1265,15 +1268,23 @@ export const SyllabusTracker: React.FC = () => {
                       </div>
                     </div>
 
-                    {/* Micro-Topics Preview */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2 pt-1 border-t border-[var(--line-soft)]">
+                    {/* Micro-Topics Preview
+                        Three chips per row used to leave the name about six
+                        characters of room, so every topic read
+                        "Nomenclature & Prepa…". Two columns carry the full
+                        name at a readable size; the third only comes back on
+                        a wide screen, and even there the name owns the row
+                        with the meta chips pinned to its end. */}
+                    <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-2 pt-3 mt-1 border-t border-[var(--line-soft)]">
                       {ch.topics.map((tp) => (
                         <div
                           key={tp.id}
-                          className="inset-panel p-2 rounded-lg border text-xs flex items-center justify-between gap-2"
+                          className="topic-chip flex items-center gap-2 rounded-[10px] border border-[var(--line-soft)] bg-[var(--surface-2)] px-2.5 py-2 text-[.78rem]"
                         >
-                          <span className="truncate text-[var(--ink-2)]">{tp.name}</span>
-                          <div className="flex items-center gap-1 shrink-0">
+                          <span className="min-w-0 flex-1 truncate text-[var(--ink-2)]" title={tp.name}>
+                            {tp.name}
+                          </span>
+                          <span className="flex shrink-0 items-center gap-1">
                             <Btn
                               variant="ghost"
                               size="sm"
@@ -1281,19 +1292,19 @@ export const SyllabusTracker: React.FC = () => {
                               stateful
                               onClick={() => handleTeacherInlineToggleStatus(ch, tp.id)}
                               title="Click to toggle status"
-                              className={`text-xs font-mono px-1 py-0.5 rounded border min-h-0 h-auto ${
+                              className={`min-h-0 h-auto rounded-md border px-1.5 py-0.5 text-[.68rem] font-semibold leading-none ${
                                 tp.syllabusStatus === 'reduced'
                                   ? 'bg-[var(--warn-soft)] text-[var(--warn-ink)] border-[var(--warn-ink)]'
                                   : tp.syllabusStatus === 'out'
-                                  ? 'bg-[var(--accent-fill)]/20 text-[var(--danger-ink)] border-[var(--danger)]'
+                                  ? 'bg-[var(--accent-soft)] text-[var(--danger-ink)] border-[var(--danger)]'
                                   : 'bg-[var(--ok-soft)] text-[var(--brand-ink)] border-[var(--brand)]'
                               }`}
                             >
-                              {tp.syllabusStatus === 'reduced' ? '⚠️ Red' : tp.syllabusStatus === 'out' ? '🚫 Out' : '✓ In'}
+                              {tp.syllabusStatus === 'reduced' ? 'Reduced' : tp.syllabusStatus === 'out' ? 'Out' : 'In'}
                             </Btn>
                             {tp.difficulty && (
                               <span
-                                className={`text-xs font-mono px-1.5 py-0.5 rounded border ${
+                                className={`rounded-md border px-1.5 py-0.5 text-[.68rem] font-semibold leading-none ${
                                   tp.difficulty === 'Hard'
                                     ? 'bg-[var(--accent-soft)] text-[var(--danger-ink)] border-[var(--danger)]'
                                     : tp.difficulty === 'Easy'
@@ -1310,11 +1321,11 @@ export const SyllabusTracker: React.FC = () => {
                               type="button"
                               onClick={() => handleTeacherInlineDeleteTopic(ch, tp.id)}
                               aria-label={`Remove topic ${tp.name}`}
-                              className="p-0.5 text-[var(--muted)] hover:text-[var(--danger-ink)] min-h-0 h-auto"
+                              className="min-h-0 h-auto rounded-md p-1 text-[var(--muted)] hover:bg-[var(--accent-soft)] hover:text-[var(--danger-ink)]"
                             >
-                              <Trash2 className="w-3 h-3" />
+                              <Trash2 className="w-3.5 h-3.5" />
                             </Btn>
-                          </div>
+                          </span>
                         </div>
                       ))}
                     </div>
@@ -1341,7 +1352,7 @@ export const SyllabusTracker: React.FC = () => {
                             handleTeacherInlineQuickAddTopic(ch);
                           }
                         }}
-                        className="flex-1 min-w-[160px] py-1 px-2.5 bg-[var(--surface-2)] border border-[var(--line)] rounded-lg text-xs text-[var(--ink)] placeholder:text-[var(--muted)] focus:outline-none focus:border-[var(--brand-fill)]"
+                        className="min-w-[160px] flex-1 rounded-[10px] border border-[var(--line)] bg-[var(--surface-2)] px-2.5 py-1.5 text-xs text-[var(--ink)] placeholder:text-[var(--muted)] focus:border-[var(--brand-fill)] focus:outline-none"
                       />
                       <select
                         value={teacherQuickTopics[ch.id]?.difficulty || 'Medium'}
@@ -1355,7 +1366,7 @@ export const SyllabusTracker: React.FC = () => {
                             },
                           }))
                         }
-                        className="py-1 px-2 bg-[var(--surface-2)] border border-[var(--line)] rounded-lg text-xs text-[var(--ink)] shrink-0"
+                        className="shrink-0 rounded-[10px] border border-[var(--line)] bg-[var(--surface-2)] px-2 py-1.5 text-xs text-[var(--ink)]"
                       >
                         <option value="Easy">Easy</option>
                         <option value="Medium">Medium</option>
@@ -1367,7 +1378,7 @@ export const SyllabusTracker: React.FC = () => {
                         type="button"
                         onClick={() => handleTeacherInlineQuickAddTopic(ch)}
                         disabled={!teacherQuickTopics[ch.id]?.name?.trim()}
-                        className="text-xs px-2.5 py-1 shrink-0"
+                        className="shrink-0 px-2.5 py-1.5 text-xs"
                       >
                         <Plus className="w-3.5 h-3.5" />
                         <span>Add</span>

@@ -1080,7 +1080,7 @@ export const AIStudyTools: React.FC = () => {
             }}
           />
           {/* Quick starts — built from the student's own subject, not a fixed list */}
-          <div className="mt-2 flex flex-wrap items-center gap-1.5">
+          <div className="ai-study-examples mt-2 flex flex-wrap items-center gap-1.5">
             <span className="text-xs text-[var(--muted)]">Try:</span>
             {examples.map((example) => (
               <Button
@@ -1099,7 +1099,7 @@ export const AIStudyTools: React.FC = () => {
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="ai-study-actions flex flex-wrap items-center gap-3">
           {tool.countable && (
             <label className="flex items-center gap-2 text-xs text-[var(--muted)]">
               {tool.kind === 'flashcards' ? 'Cards' : 'Questions'}
