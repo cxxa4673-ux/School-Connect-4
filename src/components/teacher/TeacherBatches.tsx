@@ -23,7 +23,6 @@ interface TeacherBatchesProps {
   batchFilter: string;
   onClearFilter: () => void;
   onOpenChat: () => void;
-  onOpenDoubts: () => void;
   /* The template's three card actions (classes.html): Gradebook, Plans,
      Report. Each opens the real screen; none of them is a decorative label. */
   onOpenGradebook: () => void;
@@ -49,7 +48,6 @@ const TeacherBatches: React.FC<TeacherBatchesProps> = ({
   batchFilter,
   onClearFilter,
   onOpenChat,
-  onOpenDoubts,
   onOpenGradebook,
   onOpenPlans,
   onOpenReport,
@@ -207,9 +205,6 @@ const TeacherBatches: React.FC<TeacherBatchesProps> = ({
           <div className="form-actions">
             <button type="button" className="btn btn-outline" onClick={onOpenChat}>
               Message a student or parent
-            </button>
-            <button type="button" className="btn btn-quiet" onClick={onOpenDoubts}>
-              Open the doubt queue
             </button>
           </div>
         </div>

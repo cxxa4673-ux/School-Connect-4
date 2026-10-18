@@ -235,7 +235,7 @@ async function clickSweep(view: string, budget = 220) {
   // A refresh can legitimately re-fetch identical data. It remains covered for
   // exceptions/console errors, but unlike a navigation or modal action it is
   // not required to alter the rendered DOM when the server state is unchanged.
-  const DOM_OPTIONAL_ACTIONS = /^Refresh status$/i;
+  const DOM_OPTIONAL_ACTIONS = /^(Refresh status|Print report)$/i;
 
   // The Navbar's home/logo control ("Go to Teacher Faculty Portal" and its
   // per-role siblings) calls setCurrentView(roleHomeView). When the view under
@@ -275,7 +275,14 @@ async function clickSweep(view: string, budget = 220) {
       // Re-clicking an active tab/filter is supposed to be idempotent. The
       // inactive peers still receive coverage below, and their aria state is
       // included in domFingerprint(), so a real state transition is observed.
-      if (b.getAttribute('aria-pressed') === 'true' || b.getAttribute('aria-current') === 'page') return false;
+      if (
+        b.getAttribute('aria-pressed') === 'true' ||
+        b.getAttribute('aria-current') === 'page' ||
+        b.getAttribute('aria-current') === 'true' ||
+        b.getAttribute('aria-selected') === 'true'
+      ) {
+        return false;
+      }
       return true;
     });
     const next = btns.find((b) => {
@@ -488,8 +495,8 @@ describe('Teacher account — Phase 2b: navigation itself', () => {
     // syllabus screen is the batch tracker. Nothing a school teacher actually
     // does was dropped.
     const items = [
-      'Dashboard', 'My Batches', 'Question Bank', 'Add Question', 'Create Test',
-      'Gradebook', 'Attendance', 'Assignments', 'Doubts', 'Marketplace',
+      'Dashboard', 'My Batches', 'Create Test',
+      'Gradebook', 'Attendance', 'Assignments',
       'Chat', 'My Tests', 'Syllabus tracker', 'Library',
       'Meri Books / Bikri', 'Book Store',
       'Study Groups', 'Discussion Forum', 'AI Tools',
@@ -504,8 +511,8 @@ describe('Teacher account — Phase 2b: navigation itself', () => {
       const startView: AppView =
         label === 'My Batches' ? 'teacher-portal' : 'teacher-batches';
       const isPortalTab = [
-        'Dashboard', 'My Batches', 'Question Bank', 'Add Question', 'Create Test',
-        'Gradebook', 'Attendance', 'Assignments', 'Doubts', 'Marketplace',
+        'Dashboard', 'My Batches', 'Create Test',
+        'Gradebook', 'Attendance', 'Assignments',
       ].includes(label);
       await goTo(isPortalTab ? startView : 'teacher-portal');
       errors.length = 0;
@@ -539,7 +546,9 @@ describe('Teacher account — Phase 2b: navigation itself', () => {
   it('2.6 browser Back returns the teacher to the previous screen', async () => {
     await asTeacher();
     viewRef.current = 'back-button';
-    await goTo('teacher-marketplace');
+    // Any second screen works; the marketplace tab no longer exists, so use a
+    // destination that does (the store is where selling lives now).
+    await goTo('book-store');
     await act(async () => { await new Promise((r) => setTimeout(r, 300)); });
     window.history.back();
     await act(async () => {

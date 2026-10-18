@@ -144,28 +144,35 @@ async function asTeacher() {
 describe('9.1 — a published question can be EDITED (was T-001/T-005)', () => {
   it('Edit changes title/price and keeps downloads + rating', async () => {
     await asTeacher();
-    fireEvent.click(findBtn(/^Marketplace/i)!);
-    await settle(700);
 
-    const addBtn = findBtn(/Add New Resource/i);
-    expect(addBtn, 'the marketplace must offer Add New Resource').toBeTruthy();
-    fireEvent.click(addBtn!);
-    await settle(500);
+    // Selling lives in the Book Store now; the Marketplace tab is gone.
+    await waitFor(() => expect(document.querySelector('.gb-portal')).toBeTruthy(), { timeout: 30000 });
+    const storeLink = Array.from(document.querySelectorAll<HTMLButtonElement>('.side-link')).find((b) =>
+      /Book Store/.test(b.textContent || ''),
+    );
+    expect(storeLink, 'the rail must offer Book Store').toBeTruthy();
+    fireEvent.click(storeLink as HTMLButtonElement);
+    await waitFor(
+      () => expect(document.querySelector('[data-embedded-view="book-store"]')).toBeTruthy(),
+      { timeout: 30000 },
+    );
+    await settle(400);
+
+    fireEvent.click(findBtn(/Nayi book/i)!);
+    await settle(400);
 
     const titleBox = document.querySelector(
-      'main input[placeholder*="Rotational Motion Formula Sheet"]'
+      'input#store-book-title'
     ) as HTMLInputElement | null;
-    expect(titleBox, 'the resource title box must exist').toBeTruthy();
+    expect(titleBox, 'the book title box must exist').toBeTruthy();
     fireEvent.change(titleBox!, { target: { value: 'Rotational Motion Formula Sheet' } });
-    const tagBox = document.querySelector('main input[placeholder*="JEE Main"]') as HTMLInputElement | null;
-    if (tagBox) fireEvent.change(tagBox, { target: { value: 'JEE Main' } });
-    const priceBox = document.querySelector('main input[placeholder*="free"]') as HTMLInputElement | null;
+    const priceBox = document.querySelector('input#store-book-price') as HTMLInputElement | null;
     expect(priceBox, 'the price box must exist').toBeTruthy();
     fireEvent.change(priceBox!, { target: { value: '₹199' } });
-    fireEvent.click(findBtn(/Publish Resource/i)!);
+    fireEvent.click(findBtn(/Publish to Book Store/i)!);
     await settle(900);
 
-    const editBtn = findBtn(/Edit this listing/i) || findBtn(/^Edit$/i);
+    const editBtn = findBtn(/^Edit$/i) || findBtn(/^Edit this listing/i);
     expect(editBtn, 'an owned listing must offer Edit').toBeTruthy();
     fireEvent.click(editBtn!);
     await settle(400);
@@ -174,7 +181,7 @@ describe('9.1 — a published question can be EDITED (was T-001/T-005)', () => {
     expect(eTitle, 'the listing edit form must expose the title').toBeTruthy();
     expect(eTitle!.value).toBe('Rotational Motion Formula Sheet');
     fireEvent.change(eTitle!, { target: { value: 'Rotational Motion Formula Sheet v2' } });
-    const ePrice = fieldByLabel(/^Price \(blank/i) as HTMLInputElement | null;
+    const ePrice = fieldByLabel(/^Price$/i) as HTMLInputElement | null;
     expect(ePrice, 'the listing edit form must expose the price').toBeTruthy();
     fireEvent.change(ePrice!, { target: { value: '₹299' } });
     fireEvent.click(findBtn(/^Save$/i)!);
@@ -182,7 +189,7 @@ describe('9.1 — a published question can be EDITED (was T-001/T-005)', () => {
 
     expect(document.body.textContent).toContain('Rotational Motion Formula Sheet v2');
     expect(document.body.textContent).toContain('₹299');
-    expect(document.body.textContent).toMatch(/Listing updated/i);
+    expect(document.body.textContent).toMatch(/Listing update ho gayi/i);
     // The earned stats must survive an edit — that was the whole point of not
     // forcing a Remove + re-list.
     expect(document.body.textContent).toMatch(/downloads/i);

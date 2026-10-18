@@ -109,32 +109,6 @@ const copy = (
         ),
         lede: 'Set coursework for a batch, give it a rubric, and mark each student. Progress is counted from the marking sheet, never assumed.',
       };
-    case 'doubts':
-      return {
-        eyebrow: 'Student doubts · Reply queue',
-        title: (
-          <>
-            Student <em>doubts</em>.
-          </>
-        ),
-        lede:
-          counts.doubts === 0
-            ? 'Nothing waiting. When a student sends a doubt it appears here with their latest message, oldest first.'
-            : `${counts.doubts} open thread${counts.doubts === 1 ? '' : 's'}. Every reply is one less student stuck on a question.`,
-      };
-    case 'marketplace':
-      return {
-        eyebrow: 'Content marketplace · Your listings',
-        title: (
-          <>
-            Your <em>marketplace</em>.
-          </>
-        ),
-        lede:
-          counts.listings === 0
-            ? 'Publish notes, books or previous-year papers and sell them to students across School-Connect.'
-            : `${counts.listings} listing${counts.listings === 1 ? '' : 's'} live. Edit the price, withdraw a resource or publish something new.`,
-      };
     default:
       return { eyebrow: campus, title: 'Teaching desk.', lede: '' };
   }

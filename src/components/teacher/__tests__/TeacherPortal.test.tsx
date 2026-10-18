@@ -79,8 +79,6 @@ describe('teacher portal — Gradebook shell', () => {
       /* The sandbox question bank and the standalone authoring form are admin
          surfaces now; the desk's report page sits where they used to. */
       [/Class performance/i, /Class performance\./i],
-      [/Doubts/i, /Student doubts\./i],
-      [/Marketplace/i, /Your marketplace\./i],
       [/Dashboard/i, /Good (morning|afternoon|evening), Tanay\./i],
     ];
 
@@ -93,6 +91,12 @@ describe('teacher portal — Gradebook shell', () => {
       assertUniqueIds();
       assertLabelledByResolves();
     }
+
+    // Doubts and the marketplace used to be desk tabs. Both are gone on
+    // purpose: a doubt is answered in Chat, and selling happens in the Book
+    // Store. The rail must not offer either as a dead destination.
+    expect(sideButton(/^Doubts/i)).toBeUndefined();
+    expect(sideButton(/^Marketplace/i)).toBeUndefined();
 
     // Every destination a school teacher actually carries must still be
     // reachable from the portal — the redesign replaced the shared sidebar.

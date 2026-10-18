@@ -93,6 +93,7 @@ const props = {
   openGroups: vi.fn(),
   openSyllabus: vi.fn(),
   openLibrary: vi.fn(),
+  openStore: vi.fn(),
   previewTest: vi.fn(),
 };
 

@@ -8,7 +8,7 @@ import {
   publishedFlags,
   storeBadge,
   sortStoreItems,
-  storeClassOptions,
+  storeClassFacets,
   storeSubjectOptions,
 } from '../storeScope';
 import type { StoreItem } from '../../types.store';
@@ -53,9 +53,11 @@ describe('filters', () => {
     item({ id: 'noclass', classLevel: undefined, subject: 'Chemistry', title: 'General Chemistry Notes' }),
   ];
 
-  it('class chips 6–12 hamesha dete hain (items se aage)', () => {
-    const classes = storeClassOptions(items);
-    expect(classes).toEqual([6, 7, 8, 9, 10, 11, 12]);
+  it('class facets sirf wahi classes dete hain jinke items hain', () => {
+    // The store no longer offers an empty 6–12 range: a filter chip that
+    // cannot match anything is a dead control.
+    expect(storeClassFacets(items)).toEqual([9, 12]);
+    expect(storeClassFacets([])).toEqual([]);
   });
 
   it('subject options items se aate hain', () => {

@@ -26,9 +26,7 @@ export type TeacherTab =
   | 'gradebook'
   | 'attendance'
   | 'assignments'
-  | 'performance'
-  | 'doubts'
-  | 'marketplace';
+  | 'performance';
 
 export interface TeacherDoubt {
   id: string;
@@ -47,8 +45,6 @@ const TAB_LABELS: Record<TeacherTab, string> = {
   attendance: 'Attendance',
   assignments: 'Assignments',
   performance: 'Class performance',
-  doubts: 'Doubts',
-  marketplace: 'Marketplace',
 };
 
 interface TeacherPortalShellProps {
@@ -67,7 +63,9 @@ interface TeacherPortalShellProps {
   students: EnrolledStudent[];
   questions: Question[];
   tests: Test[];
+  /** Open doubt threads — the rail's Chat badge and the notifications. */
   doubts: TeacherDoubt[];
+  /** The teacher's own listings — rail count and the term card. */
   listings: ResourceItem[];
   isFounder: boolean;
   institutionName: string;
@@ -416,10 +414,7 @@ const TeacherPortalShell: React.FC<TeacherPortalShellProps> = ({
       title: `${doubt.studentName || 'A student'} is waiting on a doubt`,
       body: doubt.lastMessage || doubt.title || 'Open the thread to read the question.',
       when: doubt.lastMessageTime || 'Open doubt',
-      onClick: () => {
-        go('doubts');
-        onOpenChat(doubt.id);
-      },
+      onClick: () => onOpenChat(doubt.id),
     })),
     ...upcoming.map((test) => ({
       id: `test-${test.id}`,
@@ -508,15 +503,6 @@ const TeacherPortalShell: React.FC<TeacherPortalShellProps> = ({
             label: t.title,
             kind: 'Test',
             tab: 'create-test' as const,
-          })),
-        ...listings
-          .filter((l) => (l.title || '').toLowerCase().includes(q))
-          .slice(0, 2)
-          .map((l) => ({
-            id: `listing-${l.id}`,
-            label: l.title,
-            kind: 'Listing',
-            tab: 'marketplace' as const,
           })),
       ].slice(0, 9)
     : [];
@@ -655,22 +641,6 @@ const TeacherPortalShell: React.FC<TeacherPortalShellProps> = ({
                 icon="performance"
                 onClick={() => go('performance')}
                 tip="Class performance report"
-              />
-              <SideLink
-                active={activeView ? false : activeTab === 'doubts'}
-                label="Doubts"
-                icon="doubts"
-                count={doubts.length || null}
-                onClick={() => go('doubts')}
-                tip="Student doubts"
-              />
-              <SideLink
-                active={activeView ? false : activeTab === 'marketplace'}
-                label="Marketplace"
-                icon="marketplace"
-                count={listings.length || null}
-                onClick={() => go('marketplace')}
-                tip="Content marketplace"
               />
             </ul>
 
@@ -929,7 +899,6 @@ const TeacherPortalShell: React.FC<TeacherPortalShellProps> = ({
                           <Icon>
                             {result.kind === 'Student' || result.tab === 'batches' ? icons.classes : null}
                             {result.tab === 'create-test' ? icons.createTest : null}
-                            {result.tab === 'marketplace' ? icons.marketplace : null}
                           </Icon>
                         </span>
                         <span>{result.label}</span>

@@ -61,7 +61,6 @@ const paper = (student: string, pct: number): TestAttempt =>
 const handlers = {
   onClearFilter: vi.fn(),
   onOpenChat: vi.fn(),
-  onOpenDoubts: vi.fn(),
   onOpenGradebook: vi.fn(),
   onOpenPlans: vi.fn(),
   onOpenReport: vi.fn(),

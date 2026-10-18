@@ -51,6 +51,8 @@ interface TeacherOverviewProps {
   openGroups: () => void;
   openSyllabus: () => void;
   openLibrary: () => void;
+  /** Opens the Book Store, where a teacher lists and edits their own books. */
+  openStore: () => void;
   /** Opens the Library's publish panel with the Book type preselected. */
   publishBook?: () => void;
   /** Opens the Classroom Tests screen (scheduled series). */
@@ -90,6 +92,7 @@ const TeacherOverview: React.FC<TeacherOverviewProps> = ({
   openGroups,
   openSyllabus,
   openLibrary,
+  openStore,
   publishBook,
   openClassroomTests,
   previewTest,
@@ -284,7 +287,7 @@ const TeacherOverview: React.FC<TeacherOverviewProps> = ({
           </p>
         </div>
         <div className="page-head-actions">
-          <button type="button" className="btn btn-accent" onClick={() => goTo('doubts')}>
+          <button type="button" className="btn btn-accent" onClick={() => openChat()}>
             <HelpCircle className="ic" aria-hidden="true" />
             Answer doubts
           </button>
@@ -315,7 +318,7 @@ const TeacherOverview: React.FC<TeacherOverviewProps> = ({
               {doubts[0].studentName || doubts[0].title} · {doubts[0].subject || 'General'}
             </span>
           </span>
-          <button type="button" className="btn btn-sm btn-accent" onClick={() => goTo('doubts')}>
+          <button type="button" className="btn btn-sm btn-accent" onClick={() => openChat()}>
             Answer
             <ChevronRight className="ic" aria-hidden="true" />
           </button>
@@ -525,7 +528,7 @@ const TeacherOverview: React.FC<TeacherOverviewProps> = ({
                   {doubts.length} awaiting a reply
                 </h2>
               </div>
-              <button type="button" className="link-more" onClick={() => goTo('doubts')}>
+              <button type="button" className="link-more" onClick={() => openChat()}>
                 Open queue <ChevronRight className="ic" aria-hidden="true" />
               </button>
             </header>
@@ -550,10 +553,7 @@ const TeacherOverview: React.FC<TeacherOverviewProps> = ({
                         <button
                           type="button"
                           className="gb-inline-link"
-                          onClick={() => {
-                            goTo('doubts');
-                            openChat(group.list[0]?.id);
-                          }}
+                          onClick={() => openChat(group.list[0]?.id)}
                         >
                           {group.list[0]?.studentName || 'Student'} · answer
                         </button>
@@ -881,7 +881,7 @@ const TeacherOverview: React.FC<TeacherOverviewProps> = ({
                 <button
                   type="button"
                   className="btn btn-sm btn-quiet"
-                  onClick={() => goTo('marketplace')}
+                  onClick={() => openStore()}
                 >
                   Publish
                 </button>

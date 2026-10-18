@@ -289,10 +289,14 @@ const teacherInitialTab = (view: AppView) => {
       return 'create-test' as const;
     case 'teacher-create-test':
       return 'create-test' as const;
+    // Doubts and the marketplace no longer have desk tabs: doubts are answered
+    // in Chat, and selling happens inside the Book Store. The legacy view ids
+    // stay routable (designations and old links reference them) and land on
+    // the screen that now owns the work.
     case 'teacher-doubts':
-      return 'doubts' as const;
+      return 'overview' as const;
     case 'teacher-marketplace':
-      return 'marketplace' as const;
+      return 'overview' as const;
     default:
       return 'overview' as const;
   }
@@ -409,9 +413,9 @@ const useActiveViewElement = (): React.ReactNode => {
               : currentView === 'teacher-create-test'
               ? 'create-test'
               : currentView === 'teacher-doubts'
-              ? 'doubts'
+              ? 'overview'
               : currentView === 'teacher-marketplace'
-              ? 'marketplace'
+              ? 'overview'
               : 'overview'
           }
         />

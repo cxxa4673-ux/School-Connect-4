@@ -66,6 +66,23 @@ async function goTo(view: AppView) {
   await waitForViewSettled();
 }
 
+/**
+ * Press the store's publish button.
+ *
+ * The desk keeps the whole app under an aria-hidden root while a modal is up,
+ * so role-based queries can miss a button that is plainly on screen. Match the
+ * real control by its text and dispatch the form submit it owns.
+ */
+function clickPublish() {
+  const btn = Array.from(document.querySelectorAll('button')).find((b) =>
+    /Publish to Book Store/i.test(b.textContent || ''),
+  );
+  expect(btn, 'the store publish button must exist').toBeTruthy();
+  const form = (btn as HTMLButtonElement).closest('form');
+  if (form) form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+  else fireEvent.click(btn as HTMLButtonElement);
+}
+
 async function asTeacher(subject = 'Physics') {
   await signupConfirmed('teacher', EMAIL, NAME);
   await boot();
@@ -163,113 +180,89 @@ describe('Teacher account — Phase 3: forms, data entry and CRUD', () => {
     void publish;
   }, 180000);
 
-  it('3.3 Content Marketplace — add resource, silent validation failure, remove without confirm', async () => {
+  it('3.3 Book Store sell desk — publish, visible validation failure, withdraw', async () => {
     await asTeacher('Mathematics');
-    viewRef.current = 'teacher-marketplace';
-    await goTo('teacher-marketplace');
-    auditLabelAssociation('teacher-marketplace');
+    viewRef.current = 'book-store';
+    // The rail is the real path into the store (a ?view= deep link is only
+    // honoured once the desk has settled).
+    await waitFor(() => expect(document.querySelector('.gb-portal')).toBeTruthy(), { timeout: 30000 });
+    const storeLink = Array.from(document.querySelectorAll<HTMLButtonElement>('.side-link')).find((b) => /Book Store/.test(b.textContent || ''));
+    expect(storeLink, 'the rail must offer Book Store').toBeTruthy();
+    fireEvent.click(storeLink as HTMLButtonElement);
+    await waitFor(() => expect(document.querySelector('[data-embedded-view="book-store"]')).toBeTruthy(), { timeout: 30000 });
+    await act(async () => { await new Promise((r) => setTimeout(r, 400)); });
+    auditLabelAssociation('book-store');
 
-    const addBtn = Array.from(document.querySelectorAll('button')).find((b) => /\+ Add New Resource/i.test(b.textContent || ''));
-    if (!addBtn) { record({ severity: 'critical', area: 'crud-create', view: 'teacher-marketplace', title: 'No "+ Add New Resource" button in the Content Marketplace', detail: 'A teacher cannot list anything.' }); return; }
-    fireEvent.click(addBtn);
+    // Selling moved into the store itself; the old "Marketplace" tab is gone.
+    const openBtn = Array.from(document.querySelectorAll('button')).find((b) => /Nayi book/i.test(b.textContent || ''));
+    if (!openBtn) { record({ severity: 'critical', area: 'crud-create', view: 'book-store', title: 'No "Nayi book" control in the Book Store', detail: 'A teacher cannot list anything.' }); return; }
+    fireEvent.click(openBtn);
     await act(async () => { await new Promise((r) => setTimeout(r, 350)); });
-    const titleBox = fieldByLabel(/Resource Title/i) as HTMLInputElement | null;
-    if (!titleBox) { record({ severity: 'critical', area: 'crud-create', view: 'teacher-marketplace', title: 'The Add Resource form did not open (no "Resource Title" box)', detail: (document.body.textContent || '').replace(/\s+/g, ' ').slice(0, 300) }); return; }
-    count('marketplace:form-opened', 1);
+    const titleBox = fieldByLabel(/Title/i) as HTMLInputElement | null;
+    if (!titleBox) { record({ severity: 'critical', area: 'crud-create', view: 'book-store', title: 'The publish form did not open (no Title box)', detail: (document.body.textContent || '').replace(/\s+/g, ' ').slice(0, 300) }); return; }
+    count('store:form-opened', 1);
 
-    // ---- invalid URL must produce a VISIBLE error ----
     fireEvent.change(titleBox, { target: { value: 'Audit Formula Sheet' } });
-    const urlBox = fieldByLabel(/link URL|File \/ link/i) as HTMLInputElement | null;
+    const urlBox = fieldByLabel(/File \/ link/i) as HTMLInputElement | null;
     if (urlBox) fireEvent.change(urlBox, { target: { value: 'javascript:alert(1)' } });
     await act(async () => { await new Promise((r) => setTimeout(r, 150)); });
-    const beforeBad = domFingerprint();
-    fireEvent.click(screen.getByRole('button', { name: /Publish Resource/i }));
+    clickPublish();
     await act(async () => { await new Promise((r) => setTimeout(r, 600)); });
     const afterBadText = (document.body.textContent || '').replace(/\s+/g, ' ');
-    const formStillOpen = !!fieldByLabel(/Resource Title/i);
     if (!/must start with http|only web links|invalid/i.test(afterBadText)) {
       record({
-        severity: 'critical', area: 'silent-failure', view: 'teacher-marketplace',
-        title: 'An invalid resource link is rejected with NO message at all — the Publish button looks dead',
-        detail: `handleAddResource calls setSavedMsg(check.message), but savedMsg is only rendered inside the "create-question" tab. On the marketplace tab the teacher sees nothing: the form stays open (or silently does nothing) with no explanation. formStillOpen=${formStillOpen}`,
-        evidence: 'src/components/dashboard/TeacherDashboard.tsx — `{savedMsg && …}` block lives only under `activeTab === "create-question"`',
-        expected: 'A visible "The link must start with http:// or https://" error on the marketplace tab',
+        severity: 'critical', area: 'silent-failure', view: 'book-store',
+        title: 'An invalid book link is rejected with NO message — Publish looks dead',
+        detail: 'The seller desk must render validateMarketplaceItem() failures where the form is.',
+        expected: 'A visible "The link must start with http:// or https://" error',
         actual: 'no error rendered anywhere',
       });
-    } else count('marketplace:url-validation-visible', 1);
-    void beforeBad;
+    } else count('store:url-validation-visible', 1);
 
-    // ---- valid publish ----
+    // Nonsense price must be refused, not stored as text.
     if (urlBox) fireEvent.change(urlBox, { target: { value: 'https://example.com/notes.pdf' } });
     const priceBox = fieldByLabel(/^Price$/i) as HTMLInputElement | null;
     if (priceBox) {
       fireEvent.change(priceBox, { target: { value: 'abc' } });
       await act(async () => { await new Promise((r) => setTimeout(r, 120)); });
-      fireEvent.click(screen.getByRole('button', { name: /Publish Resource/i }));
+      clickPublish();
       await act(async () => { await new Promise((r) => setTimeout(r, 600)); });
       const uid = JSON.parse(localStorage.getItem('sc_currentUser') || '{}').id;
       const items = JSON.parse(localStorage.getItem(`sc_marketplaceItems_${uid}`) || localStorage.getItem('sc_marketplaceItems') || '[]');
       const bad = (Array.isArray(items) ? items : []).find((i: any) => /Audit Formula Sheet/.test(i.title || ''));
       if (bad) {
-        record({ severity: 'major', area: 'validation', view: 'teacher-marketplace', title: `Price "abc" was accepted and saved as "${bad.price}"`, detail: 'Price is a free-text box with no currency/number validation, so nonsense prices reach students.', evidence: JSON.stringify(bad).slice(0, 250) });
+        record({ severity: 'major', area: 'validation', view: 'book-store', title: `Price "abc" was accepted and saved as "${bad.price}"`, detail: 'Nonsense prices reach students.', evidence: JSON.stringify(bad).slice(0, 250) });
       }
-      // FIX: this "cleaned it out" by typing the literal string 'Free' — which is
-      // exactly the value parsePrice() rejects by design (it returns -1), and the
-      // very default that made Publish silently dead in the first place (C4). So
-      // the next step's "valid publish" was publishing an INVALID price and then
-      // reporting the (correct) refusal as "a valid resource was not listed",
-      // which in turn hid the Remove control (it only renders on your own
-      // listings). Empty is the supported way to say free.
       if (priceBox) fireEvent.change(priceBox, { target: { value: '' } });
     }
 
-    const fpBefore = domFingerprint();
-    fireEvent.click(screen.getByRole('button', { name: /Publish Resource/i }));
-    await act(async () => { await new Promise((r) => setTimeout(r, 800)); });
+    clickPublish();
+    await act(async () => { await new Promise((r) => setTimeout(r, 900)); });
     const afterGood = (document.body.textContent || '').replace(/\s+/g, ' ');
     if (!/Audit Formula Sheet/.test(afterGood)) {
-      record({ severity: 'critical', area: 'crud-create', view: 'teacher-marketplace', title: 'A valid resource was not listed after pressing Publish Resource', detail: afterGood.slice(0, 400) });
+      record({ severity: 'critical', area: 'crud-create', view: 'book-store', title: 'A valid book was not listed after publishing', detail: afterGood.slice(0, 400) });
     } else {
       count('crud:resource-created', 1);
-      if (!/published|added|success|✅/i.test(afterGood)) {
-        record({ severity: 'minor', area: 'feedback', view: 'teacher-marketplace', title: 'Publishing a resource gives NO success message', detail: 'The form just closes. handleAddResource sets no confirmation text.', expected: 'a "Resource published" toast/banner', actual: 'silent' });
+      if (!/live hai|published/i.test(afterGood)) {
+        record({ severity: 'minor', area: 'feedback', view: 'book-store', title: 'Publishing gives NO success message', detail: 'The form closes with no confirmation that the book is live.', expected: 'a confirmation line', actual: 'silent' });
       }
     }
-    void fpBefore;
 
-    // ---- Remove without confirmation ----
-    const remove = Array.from(document.querySelectorAll('button')).find((b) => /^Remove$/.test((b.textContent || '').trim()));
-    if (!remove) {
-      record({ severity: 'major', area: 'crud-delete', view: 'teacher-marketplace', title: 'No "Remove" control on the teacher’s own listing', detail: 'The author cannot unlist their resource.' });
+    // Withdraw is a real control on the seller's own row.
+    const withdraw = Array.from(document.querySelectorAll('button')).find((b) => /Withdraw/i.test(b.textContent || ''));
+    if (!withdraw) {
+      record({ severity: 'major', area: 'crud-delete', view: 'book-store', title: 'No "Withdraw" control on the seller’s own listing', detail: 'The author cannot unlist their book.' });
     } else {
-      const fp = domFingerprint();
-      fireEvent.click(remove);
-      await act(async () => { await new Promise((r) => setTimeout(r, 500)); });
-      const gone = !/Audit Formula Sheet/.test((document.body.textContent || '').replace(/\s+/g, ' '));
-      if (gone) {
-        record({ severity: 'major', area: 'destructive-no-confirm', view: 'teacher-marketplace', title: '"Remove" deletes the listing on a single click — no confirmation', detail: 'Withdrawing a test asks Confirm/Cancel; unlisting a paid resource (which students may already have bought/downloaded) does not. One misclick destroys it.', evidence: 'onClick={() => removeMarketplaceItem(item.id)}', expected: 'a Confirm step like the test-withdrawal flow', actual: 'immediate permanent removal' });
-        count('crud:resource-removed-noconfirm', 1);
-      } else if (fp === domFingerprint()) {
-        record({ severity: 'critical', area: 'crud-delete', view: 'teacher-marketplace', title: 'The "Remove" button did nothing', detail: 'Listing still present and the DOM did not change.' });
-      }
+      fireEvent.click(withdraw);
+      await act(async () => { await new Promise((r) => setTimeout(r, 600)); });
+      const still = (document.body.textContent || '').replace(/\s+/g, ' ');
+      if (/Audit Formula Sheet/.test(still) && !/store se hata diya/i.test(still)) {
+        record({ severity: 'critical', area: 'crud-delete', view: 'book-store', title: 'The "Withdraw" button did nothing', detail: 'Listing still present.' });
+      } else count('crud:resource-removed', 1);
     }
 
-    // ---- fake stats on the cards ----
-    // FIX(m8): the banner used to hardcode "New ★" and "0 Verified Student
-    // Reviews". It now derives both from myReviewCount / myAvgRating, so a
-    // brand-new teacher legitimately reads "New" and "0 Verified Student
-    // Reviews" — that is honest data, not the hardcoded string. The old
-    // heuristic (both substrings present) cannot tell the two apart, so it kept
-    // firing on a correct zero. Check the SOURCE contract instead: the strings
-    // must be interpolated, not literal.
-    const dashSrc = readFileSync(path.resolve(__dirname, '../../components/dashboard/TeacherDashboard.tsx'), 'utf8');
-    if (/">0 Verified Student Reviews<|>New ★</.test(dashSrc) || /\{0\} Verified/.test(dashSrc)) {
-      record({ severity: 'minor', area: 'hardcoded-data', view: 'teacher-portal', title: 'm8 REGRESSION: the faculty banner hardcodes its rating block again', detail: 'The banner must derive from myReviewCount / myAvgRating, not print literal strings.', evidence: (dashSrc.match(/.{0,80}Verified Student Review.{0,40}/) || [''])[0] });
-    } else if (!/\{myReviewCount\} Verified Student Review/.test(dashSrc)) {
-      record({ severity: 'minor', area: 'hardcoded-data', view: 'teacher-portal', title: 'm8 REGRESSION: the review count is no longer interpolated', detail: 'Expected `{myReviewCount} Verified Student Review{s}` in the faculty banner.' });
-    } else count('m8:banner-derived-from-real-count', 1);
     expect(true).toBe(true);
-  }, 600000);
+  }, 400000);
 
   it('3.4 Batches tab — every card action opens its own screen', async () => {
     await asTeacher('Physics');
@@ -328,27 +321,30 @@ describe('Teacher account — Phase 3: forms, data entry and CRUD', () => {
     expect(true).toBe(true);
   }, 400000);
 
-  it('3.5 Doubt queue — empty state, and replying opens the right thread', async () => {
+  it('3.5 Doubts are answered in Chat, not a second queue screen', async () => {
     await asTeacher('Physics');
+
+    // The old Doubts tab is gone. Its deep link must not dead-end either:
+    // ?view=teacher-doubts lands on the desk, and Chat is one click away.
+    const doubtTabs = Array.from(document.querySelectorAll('[role="tab"] button, [role="tab"], button[role="tab"]'));
+    if (doubtTabs.some((b) => /^Doubts/i.test((b.textContent || '').trim()))) {
+      record({ severity: 'major', area: 'navigation', view: 'teacher-portal', title: 'The Doubts tab is back', detail: 'Doubts are answered in Chat now; a separate queue duplicates it.' });
+    } else count('doubts:no-separate-tab', 1);
+
     viewRef.current = 'teacher-doubts';
     await goTo('teacher-doubts');
-    const text = (document.body.textContent || '').replace(/\s+/g, ' ');
-    if (/No open doubts/i.test(text)) {
-      count('doubts:empty-state-honest', 1);
-      if (!/When a student sends you a doubt/i.test(text)) {
-        record({ severity: 'minor', area: 'empty-state', view: 'teacher-doubts', title: 'The empty doubt queue does not tell the teacher how doubts arrive', detail: text.slice(0, 250) });
-      }
+    expect(document.querySelector('.gb-portal'), 'a removed doubt route must not blank the desk').toBeTruthy();
+
+    const chat = Array.from(document.querySelectorAll('.side-link')).find((b) => /^Chat/i.test((b.textContent || '').trim()));
+    if (!chat) {
+      record({ severity: 'critical', area: 'navigation', view: 'teacher-doubts', title: 'The rail no longer offers Chat', detail: 'There would be no way to answer a doubt.' });
+    } else {
+      fireEvent.click(chat);
+      await act(async () => { await new Promise((r) => setTimeout(r, 900)); });
+      if (!document.querySelector('#doubt-chat-system-container')) {
+        record({ severity: 'major', area: 'navigation', view: 'teacher-doubts', title: 'Chat did not open from the rail', detail: 'The messenger must mount inside the desk frame.' });
+      } else count('doubts:chat-opens', 1);
     }
-    const reply = Array.from(document.querySelectorAll('button')).find((b) => /Reply/i.test(b.textContent || ''));
-    if (reply) {
-      fireEvent.click(reply);
-      await act(async () => { await new Promise((r) => setTimeout(r, 700)); });
-      const v = new URLSearchParams(window.location.search).get('view');
-      if (v !== 'doubt-chat') record({ severity: 'major', area: 'navigation', view: 'teacher-doubts', title: `"Reply in Doubt Chat" did not open the chat (still on ?view=${v})`, detail: 'setActiveChannelId + setCurrentView("doubt-chat") did not take effect.' });
-      else count('doubts:reply-navigates', 1);
-    }
-    // A teacher with no doubts has NO way to start one — is that stated?
-    if (!reply) count('doubts:no-threads', 1);
     expect(true).toBe(true);
   }, 400000);
 

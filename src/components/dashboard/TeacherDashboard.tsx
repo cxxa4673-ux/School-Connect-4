@@ -2,15 +2,14 @@ import React, { useState } from 'react';
 import { useHydratedQuestions } from '../../lib/useHydratedQuestions';
 import { useApp } from '../../context/AppContext';
 import type { AppView } from '../../context/AppContext';
-import { Question, Test, ResourceItem, Batch, EnrolledStudent } from '../../types';
-import { validateMarketplaceItem, validateQuestion } from '../../lib/validate';
+import { Question, Test, Batch, EnrolledStudent } from '../../types';
+import { validateQuestion } from '../../lib/validate';
 import { primarySubject } from '../../lib/teacherSubject';
 import {
   MAX_EXAM_NAME_LENGTH,
   NEW_EXAM_CHOICE,
   resolveExamChoice,
 } from '../../lib/examCatalog';
-import { stripMarkup, hasMarkup } from '../../lib/plainText';
 import { setLibraryManageIntent } from '../../lib/libraryFocus';
 
 /** The four subjects the question form offers. */
@@ -67,16 +66,13 @@ const ASSERTION_REASON_OPTIONS = [
 ] as const;
 import {
   Plus,
-  Star,
   Search,
-  X,
   CircleCheck as CheckCircle2,
   CircleAlert as AlertCircle,
   Circle as HelpCircle,
   Award,
   FilePlus,
   Timer,
-  ShoppingBag,
   Users,
   Sparkles,
   ArrowRight,
@@ -98,12 +94,7 @@ import { RichText } from '../../utils/mathRenderer';
 // Shared button vocabulary: five colour variants, one geometry (issue 3).
 import { Button } from '../ui/Button';
 import { Chip } from '../ui/Chip';
-import {
-  PageLoadFade,
-  AnimatedCard,
-  StaggerList,
-  StaggerItem,
-} from '../ui/animations';
+import { PageLoadFade } from '../ui/animations';
 // Faculty design layer (scoped to .gb-portal) + the shell and overview that
 // use it. The CSS is lazy-loaded with this chunk and cannot leak into the rest
 // of the app — every selector carries the .gb-portal prefix.
@@ -117,7 +108,6 @@ import TeacherAttendance from '../teacher/TeacherAttendance';
 import TeacherAssignments from '../teacher/TeacherAssignments';
 import TeacherPerformance from '../teacher/TeacherPerformance';
 import TeacherBatches from '../teacher/TeacherBatches';
-import TeacherDoubts from '../teacher/TeacherDoubts';
 
 interface TeacherDashboardProps {
   /**
@@ -133,8 +123,6 @@ interface TeacherDashboardProps {
     | 'overview'
     | 'batches'
     | 'create-test'
-    | 'marketplace'
-    | 'doubts'
     | 'performance';
 }
 
@@ -162,10 +150,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
     setCurrentView,
     setActiveChannelId,
     marketplaceItems,
-    addMarketplaceItem,
-    removeMarketplaceItem,
     // FIX(T-004): edit a listing instead of remove-and-re-list.
-    updateMarketplaceItem,
     channels,
     tests,
     testAttempts,
@@ -279,67 +264,6 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
         : 'That test could not be updated — it is not yours to edit.',
     );
     setTimeout(() => setTestDeleteMsg(null), 4000);
-  };
-
-  /* FIX(T-004) — edit an authored marketplace listing. Correcting a wrong price
-     or title previously meant Remove + re-list, which threw away the downloads
-     and rating the listing had earned. */
-  const [editingItemId, setEditingItemId] = useState<string | null>(null);
-  const [itemMsg, setItemMsg] = useState<string | null>(null);
-  /* FIX(T-010): the student-facing marketplace (Study page) has a search box;
-     the teacher's own Content Marketplace tab did not, so the one screen where
-     a teacher manages their listings could only be scrolled. */
-  const [listingSearch, setListingSearch] = useState('');
-  const visibleListings = marketplaceItems.filter((i) => {
-    const q = listingSearch.trim().toLowerCase();
-    if (!q) return true;
-    return [i.title, i.tag, i.contentType, i.authorName, i.price]
-      .filter(Boolean)
-      .some((field) => String(field).toLowerCase().includes(q));
-  });
-  const [editItem, setEditItem] = useState({
-    title: '',
-    price: '',
-    tag: '',
-    contentType: 'Notes' as ResourceItem['contentType'],
-  });
-
-  const startEditItem = (item: ResourceItem) => {
-    setEditingItemId(item.id);
-    setEditItem({
-      title: item.title || '',
-      price: item.price || '',
-      tag: item.tag || '',
-      contentType: item.contentType || 'Notes',
-    });
-  };
-
-  const flashItemMsg = (text: string) => {
-    setItemMsg(text);
-    setTimeout(() => setItemMsg(null), 4000);
-  };
-
-  const saveItemEdit = () => {
-    if (!editingItemId) return;
-    const title = editItem.title.trim();
-    if (title.length < 3) {
-      flashItemMsg('Listing title must be at least 3 characters.');
-      return;
-    }
-    // An empty price means Free (parsePrice treats '' as free) — that is the
-    // existing convention, so it is allowed here rather than rejected.
-    const ok = updateMarketplaceItem(editingItemId, {
-      title,
-      price: editItem.price.trim(),
-      tag: editItem.tag.trim(),
-      contentType: editItem.contentType,
-    });
-    setEditingItemId(null);
-    flashItemMsg(
-      ok
-        ? 'Listing updated. Downloads and rating were kept.'
-        : 'That listing could not be updated — it is not yours to edit.',
-    );
   };
 
   // Real doubts queue: unresolved doubt channels this teacher participates
@@ -538,8 +462,6 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
   const [savedMsgKind, setSavedMsgKind] = useState<'success' | 'error'>(
     'success',
   );
-  const [resMsg, setResMsg] = useState<string | null>(null);
-  const [resMsgKind, setResMsgKind] = useState<'success' | 'error'>('success');
   // Item 12: question type + numerical answer fields (JEE Advanced/NEET format).
   const [newQuestionType, setNewQuestionType] = useState<
     'single_correct' | 'multi_correct' | 'numerical' | 'assertion_reason'
@@ -750,26 +672,6 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
     'success' | 'error'
   >('success');
 
-  // ===== ADD RESOURCE FORM STATE =====
-  const [resTitle, setResTitle] = useState('');
-  const [resUrl, setResUrl] = useState('');
-  const [resTag, setResTag] = useState('JEE Main');
-  // FIX(C4): this defaulted to the literal 'Free'. validateMarketplaceItem()
-  // rejects a digit-less price ON PURPOSE (see bugSweep.test.ts: 'free!!', 'N/A'
-  // and 'Free' must all be invalid, while an EMPTY price means free). So the
-  // form shipped pre-filled with a value its own validator refuses — Publish did
-  // nothing at all. Default to empty, which the validator documents as free.
-  const [resPrice, setResPrice] = useState('');
-  const [resType, setResType] = useState<
-    'Notes' | 'Guide' | 'Course' | 'Test Series' | 'Formula Sheet' | 'Practice Set' | 'Concept Map'
-  >('Notes');
-  const [resClass, setResClass] = useState<string>('Class 12');
-  const [resSubject, setResSubject] = useState<string>(ownSubject);
-  const [resChapter, setResChapter] = useState<string>('');
-  const [resAudience, setResAudience] = useState<'school' | 'global'>(
-    currentUser.institutionId ? 'school' : 'global',
-  );
-  const [showAddResource, setShowAddResource] = useState(false);
   // F11: submitting-guard — bina iske tez double-click par do paper bante the.
   const [isPublishing, setIsPublishing] = useState(false);
 
@@ -912,7 +814,6 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
     setSelectedQuestionIds([]);
     // keep duration/marks/negatives as sensible defaults for the next paper
     setTestMarks(String(derivedTotal));
-    setShowAddResource(false);
     // main's cleanup. `setCreateTestMsg(null)` is redundant now that sayTest
     // clears the banner on its own timer, but `setIsPublishing(false)` is
     // essential: it is the only thing that re-enables the Publish button, so
@@ -921,104 +822,6 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
       setCreateTestMsg(null);
       setIsPublishing(false);
     }, 4000);
-  };
-
-  const sayResource = (
-    kind: 'success' | 'error',
-    message: string,
-    ms = kind === 'error' ? 6000 : 4000,
-  ) => {
-    setResMsgKind(kind);
-    setResMsg(message);
-    setTimeout(() => setResMsg(null), ms);
-  };
-
-  const handleAddResource = (e: React.FormEvent) => {
-    e.preventDefault();
-    // FIX(C4): was a silent `return` — the teacher typed nothing and Publish
-    // simply did not react.
-    if (!resTitle.trim()) {
-      sayResource('error', '⚠️ Resource Title is required.');
-      return;
-    }
-    // FIX(T-014): a title is human prose, but the box accepted raw markup and
-    // stored it verbatim, so students saw literal `<img …>` text in a listing.
-    // React escapes it (the audit confirmed it never reaches innerHTML), so this
-    // is hygiene, not XSS — strip the tag syntax and keep the author's words.
-    const cleanTitle = stripMarkup(resTitle);
-    if (!cleanTitle) {
-      sayResource('error', '⚠️ Resource Title is required.');
-      return;
-    }
-    if (hasMarkup(resTitle)) {
-      sayResource(
-        'success',
-        `ℹ️ Markup was removed from the title — published as “${cleanTitle}”.`,
-      );
-    }
-    // FIX(C4): pass the raw price. An EMPTY price means free (validate.ts falls
-    // back to '0' and bugSweep.test.ts documents that as intended); the literal
-    // string 'Free' is rejected on purpose because parsePrice cannot tell it
-    // from 'free!!' or 'N/A'. The old code passed `resPrice.trim() || 'Free'`,
-    // which guaranteed the default value could never validate.
-    const check = validateMarketplaceItem({
-      title: cleanTitle,
-      tag: resTag,
-      price: resPrice.trim(),
-      authorName: currentUser.name,
-      url: resUrl.trim(),
-    });
-    if (!check.valid) {
-      // FIX(C4/M9): this error used to go into `savedMsg`, which renders ONLY
-      // inside the create-question tab — so on the marketplace tab the teacher
-      // saw nothing at all and Publish looked completely dead.
-      sayResource('error', `⚠️ ${check.message}`);
-      return;
-    }
-    const item: ResourceItem = {
-      id: `res_${Date.now()}`,
-      title: cleanTitle,
-      tag: resTag.trim() || 'General',
-      price: resPrice.trim() || 'Free',
-      downloads: 0,
-      // FIX(m5): a brand-new listing was created with rating 5 — five stars
-      // before anybody had rated it — while the faculty banner simultaneously
-      // claims "0 Verified Student Reviews".
-      rating: 0,
-      authorName: currentUser.name,
-      authorId: currentUser.id,
-      createdAt: new Date().toISOString(),
-      contentType: resType,
-      url: resUrl.trim() || undefined,
-      classLevel: resClass || 'Class 12',
-      subject: (resSubject || undefined) as never,
-      chapter: resChapter.trim() || undefined,
-      audience:
-        currentUser.institutionId && resAudience === 'school'
-          ? 'school'
-          : 'global',
-      schoolId:
-        currentUser.institutionId && resAudience === 'school'
-          ? currentUser.institutionId
-          : undefined,
-      institutionId:
-        currentUser.institutionId && resAudience === 'school'
-          ? currentUser.institutionId
-          : undefined,
-    };
-    addMarketplaceItem(item);
-    sayResource(
-      'success',
-      `✅ "${item.title}" published — ${
-        currentUser.institutionId && resAudience === 'school'
-          ? 'aapke school ke students ko'
-          : 'sabhi students ko'
-      } Library & Marketplace me dikhega.`,
-    );
-    setResTitle('');
-    setResUrl('');
-    setResChapter('');
-    setShowAddResource(false);
   };
 
   return (
@@ -1102,6 +905,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
             openGroups={() => setCurrentView('study-groups' as never)}
             openSyllabus={() => setCurrentView('syllabus' as never)}
             openLibrary={() => setCurrentView('ncert' as never)}
+            openStore={() => setCurrentView('book-store')}
             publishBook={() => {
               // Same hand-off the desk has always used: open the Library with
               // the publish panel already on "Book" (Library + Store + Study).
@@ -1141,8 +945,6 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
               { id: 'attendance', label: 'Attendance', count: null, cap: 'T3' as TeachCap },
               { id: 'assignments', label: 'Assignments', count: null, cap: 'T2' as TeachCap },
               { id: 'performance', label: 'Class performance', count: null, cap: 'T2' as TeachCap },
-              { id: 'doubts', label: 'Doubts', count: openDoubts.length || null, cap: 'T3' as TeachCap },
-              { id: 'marketplace', label: 'Marketplace', count: myListings.length || null, cap: 'T4' as TeachCap },
             ] as const)
               .filter((tab) => !tab.cap || canTeach(tab.cap))
               .map((tab) => (
@@ -1245,7 +1047,6 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
             batchFilter={batchFilter}
             onClearFilter={() => setBatchFilter('')}
             onOpenChat={() => setCurrentView('doubt-chat')}
-            onOpenDoubts={() => setActiveTab('doubts')}
             onOpenGradebook={() => setActiveTab('gradebook')}
             // "Plans" is the template's name for the coursework panel; the
             // desk's equivalent is Assignments (set work + rubric).
@@ -1319,26 +1120,6 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
             students={myBatchStudents}
             tests={myTests}
             attempts={testAttempts || []}
-          />
-        )}
-
-        {/* Tab: Doubts */}
-        {!embeddedContent && activeTab === 'doubts' && (
-          <TeacherDoubts
-            doubts={openDoubts.map((channel) => ({
-              id: channel.id,
-              title: channel.title,
-              studentName: channel.studentName,
-              subject: channel.subject,
-              lastMessage: channel.lastMessage,
-              lastMessageTime: channel.lastMessageTime,
-            }))}
-            totalThreads={myDoubtChannels.length}
-            onReply={(channelId) => {
-              setActiveChannelId(channelId);
-              setCurrentView('doubt-chat');
-            }}
-            onStartChat={() => setCurrentView('doubt-chat')}
           />
         )}
 
@@ -1897,475 +1678,6 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
           </div>
         )}
 
-        {/* Tab 3: Marketplace */}
-        {!embeddedContent && activeTab === 'marketplace' && (
-          <div className="gb-stack">
-            {/* Every other tab opens with a heading that says where you are;
-                this one opened straight onto a yellow advisory banner, so the
-                tab read as an error state rather than a section. */}
-            <div className="gb-row-between">
-              <h2 className="card-title gb-form-title">
-                <ShoppingBag className="ic" />
-                <span>Your listings</span>
-              </h2>
-              <span className="gb-meta">
-                Apne notes aur books portal par bech sakte ho
-              </span>
-            </div>
-
-            {/* Book Store (2026-09-24): yahan ki listings portal ke liye hain.
-                Paid book bechne ke liye class/subject/chapter ke saath Library se
-                publish hota hai — ek hi jagah se sab jagah (Study, PYQ, Store). */}
-            <div className="gb-callout">
-              <span className="gb-warn-text">
-                Book Store me bechna hai (free ya paid)? Library me class → subject →
-                chapter ke saath publish karo — wahi listing Study, PYQ aur Store sab
-                jagah dikhegi, aur bikri/earning "Meri Books / Bikri" me.
-              </span>
-              <Button
-                variant="primary"
-                className="gb-ml-auto"
-                type="button"
-                onClick={() => {
-                  // Sirf Library kholna kaafi nahi tha — publish ka mauka andar
-                  // chhupe toggle ke peeche tha. Intent bhejte hain to publish
-                  // panel khula milega (Book type chuna hua).
-                  setLibraryManageIntent({ contentType: 'Book', publishToStore: true });
-                  setCurrentView('ncert' as never);
-                }}
-              >
-                Nayi book publish karo
-              </Button>
-            </div>
-
-            <div className="gb-row-between">
-              <h2 className="gb-label-strong">
-                Marketplace Listings (
-                {
-                  marketplaceItems.filter((i) => i.authorId === currentUser.id)
-                    .length
-                }{' '}
-                by you · {marketplaceItems.length} total)
-              </h2>
-              {/* FIX(T-004): surfaces the edit result — a silent failure here would
-                look exactly like a button that does nothing. */}
-              {itemMsg && (
-                <span
-                  role="status"
-                  className="gb-ok-text"
-                >
-                  {itemMsg}
-                </span>
-              )}
-              <Button variant="primary" onClick={() => setShowAddResource((v) => !v)}>
-                {showAddResource ? 'Cancel' : '+ Add New Resource'}
-              </Button>
-            </div>
-
-            {/* FIX(T-010): search the listings, matching the student marketplace. */}
-            {marketplaceItems.length > 0 && (
-              <div className="gb-search">
-                <Search className="ic gb-muted" />
-                <label htmlFor="listing-search" className="sr-only">
-                  Search your marketplace listings
-                </label>
-                <input
-                  id="listing-search"
-                  type="search"
-                  value={listingSearch}
-                  onChange={(e) => setListingSearch(e.target.value)}
-                  placeholder="Search listings by title, tag, type or author…"
-                  className="gb-search-input"
-                />
-                {listingSearch && (
-                  <Button variant="ghost" onClick={() => setListingSearch('')} aria-label="Clear listing search" title="Clear listing search">
-                    <X className="ic" />
-                  </Button>
-                )}
-                <span className="gb-note gb-shrink0">
-                  {visibleListings.length}/{marketplaceItems.length}
-                </span>
-              </div>
-            )}
-
-            {/* FIX(C4): the marketplace tab rendered no message area whatsoever.
-              handleAddResource() wrote its validation errors into `savedMsg`,
-              which only exists inside the create-question tab — so a rejected
-              publish (including the default 'Free' price and a bad URL) was
-              completely invisible and the button looked dead. */}
-            {resMsg && (
-              <div
-                role={resMsgKind === 'error' ? 'alert' : 'status'}
-                className={`gb-banner ${resMsgKind === 'error' ? 'is-red' : 'is-ok'}`}
-              >
-                {resMsgKind === 'error' ? (
-                  <AlertCircle className="ic" />
-                ) : (
-                  <CheckCircle2 className="ic" />
-                )}
-                <span>{resMsg}</span>
-              </div>
-            )}
-
-            {/* Add resource form (real, functional) */}
-            {showAddResource && (
-              <form
-                onSubmit={handleAddResource}
-                className="gb-card"
-              >
-                <div className="gb-form-grid gb-form-grid-2">
-                  <div className="gb-col-span-2">
-                    <label
-                      htmlFor="resource-title"
-                      className={FIELD_LABEL}
-                    >
-                      Resource Title
-                    </label>
-                    <input
-                      id="resource-title"
-                      type="text"
-                      maxLength={120}
-                      value={resTitle}
-                      onChange={(e) => setResTitle(e.target.value)}
-                      placeholder="e.g. Rotational Motion Formula Sheet"
-                      className={FIELD}
-                      required
-                    />
-                  </div>
-                  <div>
-                    <label htmlFor="tag" className={FIELD_LABEL}>
-                      Tag
-                    </label>
-                    <input
-                      id="tag"
-                      type="text"
-                      maxLength={40}
-                      value={resTag}
-                      onChange={(e) => setResTag(e.target.value)}
-                      placeholder="e.g. JEE Main"
-                      className={FIELD}
-                    />
-                  </div>
-                  <div>
-                    <label
-                      htmlFor="mr-price"
-                      className={FIELD_LABEL}
-                    >
-                      Price
-                    </label>
-                    <input
-                      id="mr-price"
-                      type="text"
-                      value={resPrice}
-                      onChange={(e) => setResPrice(e.target.value)}
-                      placeholder="Empty = free · or ₹299"
-                      className={FIELD}
-                    />
-                  </div>
-                  <div className="gb-col-span-2">
-                    <label
-                      htmlFor="file-link-url-optional"
-                      className={FIELD_LABEL}
-                    >
-                      File / link URL (optional)
-                    </label>
-                    <input
-                      id="file-link-url-optional"
-                      type="url"
-                      maxLength={400}
-                      value={resUrl}
-                      onChange={(e) => setResUrl(e.target.value)}
-                      placeholder="https://… — students open this from their library"
-                      className={FIELD}
-                    />
-                  </div>
-                  <div className="gb-col-span-2">
-                    <label
-                      htmlFor="content-type"
-                      className={FIELD_LABEL}
-                    >
-                      Content Type
-                    </label>
-                    <select
-                      id="content-type"
-                      value={resType}
-                      onChange={(e: any) => setResType(e.target.value)}
-                      className={FIELD}
-                    >
-                      <option>Notes</option>
-                      <option>Guide</option>
-                      <option>Concept Map</option>
-                      <option>Formula Sheet</option>
-                      <option>Practice Set</option>
-                      <option>Course</option>
-                      <option>Test Series</option>
-                    </select>
-                  </div>
-                  <div>
-                    <label
-                      htmlFor="res-class"
-                      className={FIELD_LABEL}
-                    >
-                      Class
-                    </label>
-                    <select
-                      id="res-class"
-                      value={resClass}
-                      onChange={(e) => setResClass(e.target.value)}
-                      className={FIELD}
-                    >
-                      {[
-                        'Class 1', 'Class 2', 'Class 3', 'Class 4', 'Class 5',
-                        'Class 6', 'Class 7', 'Class 8', 'Class 9', 'Class 10',
-                        'Class 11', 'Class 12',
-                      ].map((cls) => (
-                        <option key={cls} value={cls}>
-                          {cls}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-                  <div>
-                    <label
-                      htmlFor="res-subject"
-                      className={FIELD_LABEL}
-                    >
-                      Subject
-                    </label>
-                    <select
-                      id="res-subject"
-                      value={resSubject}
-                      onChange={(e) => setResSubject(e.target.value)}
-                      className={FIELD}
-                    >
-                      <option value="Physics">Physics</option>
-                      <option value="Chemistry">Chemistry</option>
-                      <option value="Mathematics">Mathematics</option>
-                      <option value="Biology">Biology</option>
-                      <option value="Science">Science</option>
-                    </select>
-                  </div>
-                  <div>
-                    <label
-                      htmlFor="res-chapter"
-                      className={FIELD_LABEL}
-                    >
-                      Chapter (optional)
-                    </label>
-                    <input
-                      id="res-chapter"
-                      type="text"
-                      maxLength={120}
-                      value={resChapter}
-                      onChange={(e) => setResChapter(e.target.value)}
-                      placeholder="e.g. Ray Optics"
-                      className={FIELD}
-                    />
-                  </div>
-                  {currentUser.institutionId && (
-                    <div>
-                      <label
-                        htmlFor="res-audience"
-                        className={FIELD_LABEL}
-                      >
-                        Audience
-                      </label>
-                      <select
-                        id="res-audience"
-                        value={resAudience}
-                        onChange={(e) =>
-                          setResAudience(e.target.value as 'school' | 'global')
-                        }
-                        className={FIELD}
-                      >
-                        <option value="school">My School Only</option>
-                        <option value="global">Global (All Students)</option>
-                      </select>
-                    </div>
-                  )}
-                </div>
-                <Button variant="primary" type="submit">
-                  Publish Resource
-                </Button>
-                {/* FIX(C4): publishing gave no confirmation either way. */}
-                <p className="gb-note">
-                  Leave Price empty to list it as free. A number like{' '}
-                  <span className="gb-mono">299</span> or{' '}
-                  <span className="gb-mono">₹299</span> sets a price.
-                </p>
-              </form>
-            )}
-
-            <StaggerList className="gb-card-grid">
-              {visibleListings.map((item) => (
-                <StaggerItem key={item.id}>
-                  <AnimatedCard className="gb-card">
-                    <div className="gb-row-between gb-items-start">
-                      <span className="pill pill-marking">
-                        {item.tag}
-                      </span>
-                      <span className="gb-price">
-                        {item.price}
-                      </span>
-                    </div>
-
-                    <h3 className="gb-item-title">
-                      {item.title}
-                    </h3>
-                    <p className="gb-note">
-                      by {item.authorName}
-                      {item.authorId === currentUser.id ? ' (you)' : ''} ·{' '}
-                      {item.contentType}
-                      {item.url ? '' : ' · no file attached'}
-                    </p>
-
-                    <div className="gb-row-between gb-meta gb-rule-top">
-                      <span>{item.downloads} downloads</span>
-                      <span className="gb-rating">
-                        <Star className="ic gb-star" />
-                        {item.rating}
-                      </span>
-                    </div>
-                    {/* Only the author can edit or unlist their own item.
-                    FIX(T-004): Edit joins Remove — a wrong price or typo used to
-                    force a Remove + re-list, which reset downloads and rating. */}
-                    {item.authorId === currentUser.id ? (
-                      editingItemId === item.id ? (
-                        <div className="gb-section">
-                          <label
-                            className="gb-block"
-                            htmlFor={`ei-title-${item.id}`}
-                          >
-                            <span className={FIELD_LABEL}>
-                              Title
-                            </span>
-                            <input
-                              id={`ei-title-${item.id}`}
-                              maxLength={120}
-                              value={editItem.title}
-                              onChange={(e) =>
-                                setEditItem((p) => ({
-                                  ...p,
-                                  title: e.target.value,
-                                }))
-                              }
-                              className={FIELD_SM}
-                            />
-                          </label>
-                          <div className="gb-form-grid gb-form-grid-2">
-                            <label
-                              className="gb-block"
-                              htmlFor={`ei-price-${item.id}`}
-                            >
-                              <span className={FIELD_LABEL}>
-                                Price (blank = Free)
-                              </span>
-                              <input
-                                id={`ei-price-${item.id}`}
-                                value={editItem.price}
-                                onChange={(e) =>
-                                  setEditItem((p) => ({
-                                    ...p,
-                                    price: e.target.value,
-                                  }))
-                                }
-                                placeholder="Free"
-                                className={FIELD_SM}
-                              />
-                            </label>
-                            <label
-                              className="gb-block"
-                              htmlFor={`ei-tag-${item.id}`}
-                            >
-                              <span className={FIELD_LABEL}>
-                                Tag
-                              </span>
-                              <input
-                                id={`ei-tag-${item.id}`}
-                                maxLength={40}
-                                value={editItem.tag}
-                                onChange={(e) =>
-                                  setEditItem((p) => ({
-                                    ...p,
-                                    tag: e.target.value,
-                                  }))
-                                }
-                                className={FIELD_SM}
-                              />
-                            </label>
-                          </div>
-                          <label
-                            className="gb-block"
-                            htmlFor={`ei-type-${item.id}`}
-                          >
-                            <span className={FIELD_LABEL}>
-                              Content type
-                            </span>
-                            <select
-                              id={`ei-type-${item.id}`}
-                              value={editItem.contentType}
-                              onChange={(e) =>
-                                setEditItem((p) => ({
-                                  ...p,
-                                  contentType: e.target
-                                    .value as ResourceItem['contentType'],
-                                }))
-                              }
-                              className={FIELD_SM}
-                            >
-                              <option value="Notes">Notes</option>
-                              <option value="Course">Course</option>
-                              <option value="Test Series">Test Series</option>
-                              <option value="Formula Sheet">
-                                Formula Sheet
-                              </option>
-                              <option value="Practice Set">Practice Set</option>
-                            </select>
-                          </label>
-                          <div className="gb-row">
-                            <Button variant="success" className="gb-flex1" onClick={saveItemEdit} title="Save the changes to this listing">
-                              Save
-                            </Button>
-                            <Button variant="secondary" className="gb-flex1" onClick={() => setEditingItemId(null)} title="Discard the changes">
-                              Cancel
-                            </Button>
-                          </div>
-                        </div>
-                      ) : (
-                        <div className="gb-row">
-                          <Button variant="secondary" className="gb-flex1" onClick={() => startEditItem(item)} title="Edit this listing">
-                            Edit
-                          </Button>
-                          <Button variant="danger" className="gb-flex1" onClick={() => removeMarketplaceItem(item.id)} title="Unlist this resource">
-                            Remove
-                          </Button>
-                        </div>
-                      )
-                    ) : (
-                      <p className="gb-note gb-text-center">
-                        Listed by another creator — read-only for you.
-                      </p>
-                    )}
-                  </AnimatedCard>
-                </StaggerItem>
-              ))}
-              {marketplaceItems.length === 0 && (
-                <p className="gb-note gb-col-span-3">
-                  No resources yet. Click "+ Add New Resource" to publish your
-                  first one.
-                </p>
-              )}
-              {marketplaceItems.length > 0 && visibleListings.length === 0 && (
-                <p className="gb-note gb-col-span-3">
-                  No listing matches “{listingSearch}”.{' '}
-                  <Button variant="ghost" onClick={() => setListingSearch('')}>
-                    Clear the search
-                  </Button>
-                </p>
-              )}
-            </StaggerList>
-          </div>
-        )}
       </TeacherPortalShell>
     </PageLoadFade>
   );

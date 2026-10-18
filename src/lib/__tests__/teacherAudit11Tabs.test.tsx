@@ -47,8 +47,9 @@ const TABS: Array<{ id: string; match: RegExp }> = [
   { id: 'attendance', match: /^Attendance/i },
   { id: 'assignments', match: /^Assignments/i },
   { id: 'performance', match: /^Class performance/i },
-  { id: 'doubts', match: /^Doubts/i },
-  { id: 'marketplace', match: /^Marketplace/i },
+  /* Doubts and the marketplace are not tabs any more: a doubt is answered in
+     Chat and selling happens in the Book Store. Both are swept in their new
+     homes instead (11.2). */
 ];
 
 beforeEach(() => {
@@ -332,19 +333,21 @@ describe('Phase 11 — the surfaces no route reaches', () => {
     await asTeacher();
 
     // Question authoring and the standalone bank are admin surfaces now, so
-    // this phase sweeps the two panels a teacher still owns without seeded
-    // content: the composer (empty picker) and the marketplace.
+    // this phase sweeps the panels a teacher still owns without seeded
+    // content: the composer (empty picker) and the Book Store's sell desk.
     const ctTab = findBtn(/^Create Test\b/i);
     expect(ctTab, 'the Create Test tab must exist').toBeTruthy();
     fireEvent.click(ctTab!);
     await settle(900);
     auditSurface('teacher-portal#create-test:empty');
 
-    const mpTab = findBtn(/^Marketplace/i);
-    expect(mpTab, 'the Marketplace tab must exist').toBeTruthy();
-    fireEvent.click(mpTab!);
-    await settle(900);
-    auditSurface('teacher-portal#marketplace:populated');
+    await act(async () => {
+      window.history.pushState({}, '', '/?view=book-store');
+      window.dispatchEvent(new PopStateEvent('popstate'));
+      await new Promise((r) => setTimeout(r, 900));
+    });
+    await waitForViewSettled();
+    auditSurface('teacher-portal#book-store:sell');
 
     expect(true).toBe(true);
   }, 900000);

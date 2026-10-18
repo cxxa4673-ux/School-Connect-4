@@ -8,7 +8,7 @@ import {
   sortStoreItems,
   STORE_SORTS,
   storeBadge,
-  storeClassOptions,
+  storeClassFacets,
   storeSubjectOptions,
   type StoreSort,
 } from '../../lib/storeScope';
@@ -42,8 +42,11 @@ import {
 } from '../../types.store';
 import { buildUpiCheckoutFromNote } from '../../services/payments/adapters/upi';
 import { StaggerItem, StaggerList } from '../ui/animations';
+import { StoreSellerDesk } from './StoreSellerDesk';
 import {
   BookOpen,
+  ChevronDown,
+  Filter,
   Search,
   Star,
   ShoppingCart,
@@ -118,6 +121,7 @@ export const BookStore: React.FC = () => {
   const [openItem, setOpenItem] = useState<StoreItem | null>(null);
   const [busyItemId, setBusyItemId] = useState<string | null>(null);
   const [notice, setNotice] = useState<string>('');
+  const [filtersOpen, setFiltersOpen] = useState(false);
   const [stars, setStars] = useState(0);
   const [reviewText, setReviewText] = useState('');
 
@@ -160,7 +164,8 @@ export const BookStore: React.FC = () => {
   }, [marketplaceItems]);
 
   const listed = useMemo(() => listedStoreItems(allItems), [allItems]);
-  const classOptions = useMemo(() => storeClassOptions(listed), [listed]);
+  /* Filter facets come from the books actually on this role's shelf. */
+  const classOptions = useMemo(() => storeClassFacets(listed), [listed]);
   const subjectOptions = useMemo(() => storeSubjectOptions(listed), [listed]);
   const visible = useMemo(
     () => sortStoreItems(filterStoreItems(listed, { classLevel, subject, query }), sort),
@@ -477,19 +482,11 @@ export const BookStore: React.FC = () => {
       </section>
 
       <section className="card-desk space-y-3" aria-label="Store filters">
-        {/* Filters: class → subject → search */}
+        {/* Search → sort → filters. Class and subject live behind one filter
+            control: two open chip rows pushed the books off the first screen,
+            and most visits never touch them. */}
         <div className="flex flex-wrap items-center gap-2">
-          <div className="seg seg-sm flex-wrap">
-            <Chip active={classLevel === 'all'} onClick={() => setClassLevel('all')}>
-              Sab class
-            </Chip>
-            {classOptions.map((c) => (
-              <Chip key={c} active={classLevel === c} onClick={() => setClassLevel(c)}>
-                Class {c}
-              </Chip>
-            ))}
-          </div>
-          <div className="relative ml-auto">
+          <div className="relative">
             <Search
               className="ic absolute left-2.5 top-1/2 -translate-y-1/2 text-[var(--muted)]"
               aria-hidden="true"
@@ -506,25 +503,29 @@ export const BookStore: React.FC = () => {
               className="form-control form-control-sm search-with-ic w-56"
             />
           </div>
-        </div>
 
-        {subjectOptions.length > 0 && (
-          <div className="seg seg-sm flex-wrap">
-            <Chip active={subject === 'all'} onClick={() => setSubject('all')}>
-              Sab subject
-            </Chip>
-            {subjectOptions.map((s) => (
-              <Chip key={s} active={subject === s} onClick={() => setSubject(s)}>
-                {s}
-              </Chip>
-            ))}
-          </div>
-        )}
+          <button
+            type="button"
+            className={`btn btn-sm ${filtersOpen || classLevel !== 'all' || subject !== 'all' ? 'btn-primary' : 'btn-outline'}`}
+            aria-expanded={filtersOpen}
+            aria-controls="store-filter-panel"
+            onClick={() => setFiltersOpen((open) => !open)}
+          >
+            <Filter className="ic" aria-hidden="true" />
+            Filters
+            {[classLevel !== 'all' ? `Class ${classLevel}` : '', subject !== 'all' ? subject : '']
+              .filter(Boolean)
+              .map((label) => (
+                <span key={label} className="chip chip-quiet ml-1">
+                  {label}
+                </span>
+              ))}
+            <ChevronDown
+              className={`ic transition-transform${filtersOpen ? ' rotate-180' : ''}`}
+              aria-hidden="true"
+            />
+          </button>
 
-        <div className="mt-2 flex flex-wrap items-center gap-2">
-          <p className="text-xs text-[var(--muted)]">
-            {visible.length} material{visible.length === 1 ? '' : 's'} · {ownedIds.length} aapke paas
-          </p>
           <label className="ml-auto flex items-center gap-1.5 text-xs text-[var(--muted)]">
             <span>Sort:</span>
             <select
@@ -541,7 +542,64 @@ export const BookStore: React.FC = () => {
             </select>
           </label>
         </div>
+
+        {filtersOpen && (
+          <div id="store-filter-panel" className="space-y-2 border-t border-[var(--line)] pt-3">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="text-xs font-semibold text-[var(--muted)]">Class</span>
+              <div className="seg seg-sm flex-wrap">
+                <Chip active={classLevel === 'all'} onClick={() => setClassLevel('all')}>
+                  Sab class
+                </Chip>
+                {classOptions.map((c) => (
+                  <Chip key={c} active={classLevel === c} onClick={() => setClassLevel(c)}>
+                    Class {c}
+                  </Chip>
+                ))}
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="text-xs font-semibold text-[var(--muted)]">Subject</span>
+              {subjectOptions.length > 0 ? (
+                <div className="seg seg-sm flex-wrap">
+                  <Chip active={subject === 'all'} onClick={() => setSubject('all')}>
+                    Sab subject
+                  </Chip>
+                  {subjectOptions.map((s) => (
+                    <Chip key={s} active={subject === s} onClick={() => setSubject(s)}>
+                      {s}
+                    </Chip>
+                  ))}
+                </div>
+              ) : (
+                <span className="text-xs text-[var(--muted)]">
+                  Abhi kisi book me subject nahi likha.
+                </span>
+              )}
+              {(classLevel !== 'all' || subject !== 'all') && (
+                <button
+                  type="button"
+                  className="btn btn-quiet btn-sm ml-auto"
+                  onClick={() => {
+                    setClassLevel('all');
+                    setSubject('all');
+                  }}
+                >
+                  Filters clear karo
+                </button>
+              )}
+            </div>
+          </div>
+        )}
+
+        <p className="text-xs text-[var(--muted)]">
+          {visible.length} material{visible.length === 1 ? '' : 's'} · {ownedIds.length} aapke paas
+        </p>
       </section>
+
+      {/* Selling lives in the store it publishes into. */}
+      <StoreSellerDesk />
 
       <AnimatePresence>
         {notice && (
