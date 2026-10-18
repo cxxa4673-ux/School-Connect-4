@@ -53,6 +53,8 @@ const TEMPLATE_BUTTON_CLASSES = [
   'side-profile-edit',
   'stat-btn',
   'link-more',
+  'link-btn',
+  'reg-chip',
   'dropdown-item',
   'icon-btn',
   'avatar-btn',

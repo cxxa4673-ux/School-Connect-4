@@ -15,10 +15,10 @@ first role in the role-by-role redesign.
 | Screen | What it is now |
 | --- | --- |
 | **Shell** | Forest-green sidebar (collapsible rail on desktop, drawer on mobile), cream topbar with real search, batch filter, theme toggle, notifications and account menu. |
-| **Dashboard** | Template's page head, 4-stat strip and the 7/5 + 5/7 card grid, filled with real teacher data: students on batches, open doubts, authored questions, published tests, batch list, doubt queue grouped by subject, question-bank difficulty mix, published tests, teaching tools. |
+| **Dashboard** | Template's page head, 4-stat strip and the 7/5 + 5/7 card grid, filled with real teacher data: students on batches, open doubts, authored questions, published tests, batch list, doubt queue grouped by subject, question-bank difficulty mix, published tests, teaching tools, and the template's class-averages bar chart. |
 | **My Batches** | Template's class-card grid with a real roster table. Topbar batch filter and the in-page exam/sort/search filters all work. "Assign drill" seeds a test title and opens the composer. |
 | **Gradebook** | The template's marks grid, fed by real submitted test attempts: one column per assessed test, per-student and per-test averages, a five-band scale, sticky name column and CSV export. Nothing is typed in by hand, so a cell can never drift from the student's own result screen. |
-| **Attendance** | The template's register: tap-to-cycle Present / Absent / Late, live tallies, mark-all and a week percentage, one row per learner on the batch. |
+| **Attendance** | The template's register, to the card: eyebrow `Quick attendance · <time> · <class>`, tallies (present / absent / late), a 4-across grid of learner pills, tap-to-cycle Present → Absent → Late, "Mark all present" and "Save register". Batch and date pickers sit in the card head. |
 | **Assignments & rubric** | The template's assignment list with a real rubric builder (criteria, points, weights), per-student status / marks / feedback, and the same create → mark flow as Add Question and Create Test. |
 | **Doubts** | Template queue/assignment styling: subject filters, search, real open threads, reply opens the actual chat thread. |
 | **Question Bank / Add Question / Create Test / Marketplace** | Same features and handlers as before, inside the new shell and palette, with the template's form vocabulary (`gb-form-*`, Bootstrap controls). |
@@ -83,11 +83,11 @@ the Gradebook shell owns the window. Role gating is unchanged
 
 | Gradebook page | Used for | Notes |
 | --- | --- | --- |
-| `index.html` (dashboard) | Faculty dashboard | Timeline → batches; marking queue → doubts; class-averages chart → question-bank mix; register → published tests. |
+| `index.html` (dashboard) | Faculty dashboard | Timeline → batches; marking queue → doubts; class-averages chart → the same bar chart, built from real submitted attempts; register → the Attendance tab, same card, one class at a time. |
 | `classes.html` | My Batches | Class cards carry the real batch, size, roster and assigned tests. No fake average/trend. |
 | `assignments.html` | Assignments & rubric | Assignment list, due dates and the criteria/points/weight rubric builder, all real. |
 | `gradebook.html` | Gradebook | Spreadsheet grid, sticky columns, per-student and per-test averages, CSV export. Cells are submitted attempts only. |
-| register (dashboard / gradebook) | Attendance | Tap-to-cycle register, tallies, mark-all, week percentage. |
+| register (dashboard / gradebook) | Attendance | Tap-to-cycle register, tallies, mark-all, save. The template pre-filled every learner as present; School-Connect starts unmarked, because a register it invented would be a lie. |
 | `lesson-plans.html` | — | No lesson-plan data. Not rendered. |
 | `reports.html` | — | Needs a term/marks model School-Connect does not have. Not rendered. |
 
@@ -111,29 +111,47 @@ five-band scale, per-student and per-test averages, CSV export.
 - **What is deliberately missing:** columns for offline/pen-and-paper tests.
   That needs a manual-marks table; see §6.
 
-### B. Attendance register — built
+### B. Class averages — built to the template chart
+
+The dashboard's "Class averages" panel is the template's own chart: the
+scoped `.chart-plot` / `.bar` / `.grid-line` / `.target-line` / `.chart-facts`
+rules from `index.html`, drawn as an SVG at the template's 270px frame.
+
+- Bars are the mean of each student's average on **your** tests, per batch,
+  computed only from submitted attempts by that batch's roster.
+- A batch with no attempt is drawn as a dash on the baseline — never a bar at
+  0%, and never a made-up average. The caption says so.
+- The target line starts at the desk's default 70%, and can be changed from
+  the "Show table" view; the choice is stored with the teacher records
+  (`settings.classTarget`) and the line, the facts and the table all follow it.
+- Highest / lowest / at-or-above-target are computed from the same numbers.
+
+### C. Attendance register — built
 
 Tap-to-cycle Present / Absent / Late, per-status tallies, mark-all-present,
-weekly percentage, one row per learner on the selected batch.
+one pill per learner on the selected batch — four across at `≥768px`, three at
+`≥576px`, two below, exactly the template's `register-grid`. The pill carries
+the template's avatar tone, `First S.` name and uppercase state line. The card
+head also selects the batch and the register date; the footer saves.
 
 - **What it needs:** a `teacher_attendance` row per batch + learner + date.
   See §5 for where that is stored.
 - **Nothing is pre-filled:** an unmarked day reads "Not marked", never an
   assumed present.
 
-### C. Assignments + rubric — built
+### D. Assignments + rubric — built
 
 Assignment list with due dates and statuses, a criteria/points/weight rubric
 builder, and a per-student marking sheet (status, marks, feedback). The flow is
 deliberately the same create → list → edit shape as **Add Question** and
 **Create Test**, so a teacher learns it once.
 
-### D. CSV export — built
+### E. CSV export — built
 
 The gradebook exports the current batch × tests grid. The roster and question
 bank do not export yet; the same helper is reusable when they do.
 
-### E. Still not built, and why
+### F. Still not built, and why
 
 - **Lesson plans (Mon–Fri board):** needs a week/period model School-Connect
   does not have.
@@ -150,7 +168,7 @@ bank do not export yet; the same helper is reusable when they do.
 
 | Screen | State |
 | --- | --- |
-| Faculty Dashboard | Template-native + class averages + accuracy sparkline + priority strip |
+| Faculty Dashboard | Template-native + class-averages bar chart (target line, facts, table view) + priority strip |
 | My Batches | Template-native |
 | Question Bank | Template-native table, toolbar, inline editor, student preview |
 | Add Question | Template form vocabulary (`gb-form-*`, Bootstrap controls) |

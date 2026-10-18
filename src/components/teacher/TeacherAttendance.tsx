@@ -1,12 +1,11 @@
 import React from 'react';
-import { CalendarCheck, Check, Clock, Save, UserX } from 'lucide-react';
+import { CalendarCheck, Check } from 'lucide-react';
 import type { Batch, EnrolledStudent } from '../../types';
 import { useApp } from '../../context/AppContext';
 import {
   readTeacherRecords,
   writeTeacherRecords,
   todayKey,
-  weekKeys,
   type AttendanceStatus,
 } from '../../lib/teacherRecords';
 import { teacherInitials } from './TeacherPortalShell';
@@ -28,6 +27,17 @@ const STATUS_LABEL: Record<AttendanceStatus, string> = {
   late: 'Late',
 };
 
+/** "Bethany Carter" → "Bethany C." — the template's compact register name. */
+const registerName = (name: string): string => {
+  const parts = name.trim().split(/\s+/);
+  if (parts.length < 2) return name.trim();
+  return `${parts[0]} ${parts[parts.length - 1][0]}.`;
+};
+
+/** A stable cream-palette avatar tone per student, so the grid keeps its colour. */
+const avatarTone = (name: string): number =>
+  [...name].reduce((sum, ch) => sum + ch.charCodeAt(0), 0) % 6;
+
 const next = (status: AttendanceStatus | undefined): AttendanceStatus => {
   if (!status) return 'present';
   if (status === 'present') return 'absent';
@@ -42,6 +52,7 @@ const TeacherAttendance: React.FC<TeacherAttendanceProps> = ({ batches, students
   const [date, setDate] = React.useState(() => todayKey());
   const [draft, setDraft] = React.useState<Record<string, AttendanceStatus>>({});
   const [msg, setMsg] = React.useState<string | null>(null);
+  const [msgTone, setMsgTone] = React.useState<'ok' | 'warn'>('ok');
   const [dirty, setDirty] = React.useState(false);
   const [saving, setSaving] = React.useState(false);
   /** 'account' = server copy exists, 'local' = this device only. */
@@ -145,39 +156,36 @@ const TeacherAttendance: React.FC<TeacherAttendanceProps> = ({ batches, students
 
     if (result.ok) {
       setStorage('account');
+      setMsgTone('ok');
       setMsg(`Register saved to your account — ${batch.name} · ${date}`);
     } else if (isOfflineOnly(result.code)) {
       setStorage('local');
+      setMsgTone('warn');
       setMsg(`Saved on this device only — ${batch.name} · ${date}. ${result.message || ''}`.trim());
     } else {
+      setMsgTone('warn');
       setMsg(result.message || 'The server rejected this register. Your local copy is safe.');
     }
     window.setTimeout(() => setMsg(null), 5000);
   };
 
-  /** Weekly attendance % over every recorded day for this batch. */
-  const week = weekKeys();
-  const weekStats = React.useMemo(() => {
-    const log = records.attendance[batch?.id || ''] || {};
-    let present = 0;
-    let recorded = 0;
-    for (const key of week) {
-      const day = log[key];
-      if (!day) continue;
-      for (const status of Object.values(day)) {
-        recorded += 1;
-        if (status === 'present' || status === 'late') present += 1;
-      }
-    }
-    return { present, recorded, percent: recorded ? Math.round((present / recorded) * 100) : null };
-  }, [records.attendance, batch?.id, week]);
+  const scheduleTime = String(batch?.schedule || '').match(
+    /\b(\d{1,2}:\d{2}\s?(?:AM|PM))\b/i,
+  )?.[1];
+  const eyebrow = [
+    'Quick attendance',
+    scheduleTime,
+    batch?.standardClass,
+  ]
+    .filter(Boolean)
+    .join(' · ');
 
   if (batches.length === 0) {
     return (
       <section className="card-desk" aria-labelledby="attendance-title">
         <header className="card-desk-head">
           <div>
-            <p className="card-eyebrow">Register</p>
+            <p className="card-eyebrow">Quick attendance</p>
             <h2 id="attendance-title" className="card-title">
               Attendance
             </h2>
@@ -192,151 +200,130 @@ const TeacherAttendance: React.FC<TeacherAttendanceProps> = ({ batches, students
 
   return (
     <section className="card-desk" aria-labelledby="attendance-title">
-      <header className="card-desk-head">
+      <header className="card-desk-head register-head">
         <div>
-          <p className="card-eyebrow">Register</p>
+          <p className="card-eyebrow">{eyebrow}</p>
           <h2 id="attendance-title" className="card-title">
-            Attendance
+            {batch?.name} register
           </h2>
         </div>
-        <button
-          type="button"
-          className="btn btn-accent"
-          onClick={save}
-          disabled={!dirty || roster.length === 0 || saving}
-          title="Save this register for the selected date"
-        >
-          <Save className="ic" aria-hidden="true" />
-          Save register
-        </button>
+        <div className="register-controls">
+          <label className="register-control">
+            <span>Batch</span>
+            <select
+              id="attendance-batch"
+              className="form-select form-select-sm"
+              value={batch?.id || ''}
+              onChange={(event) => setBatchId(event.target.value)}
+            >
+              {batches.map((item) => (
+                <option key={item.id} value={item.id}>
+                  {item.name}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className="register-control">
+            <span>Date</span>
+            <input
+              id="attendance-date"
+              type="date"
+              className="form-control form-control-sm"
+              value={date}
+              max={todayKey()}
+              onChange={(event) => setDate(event.target.value || todayKey())}
+            />
+          </label>
+        </div>
       </header>
 
-      <p className="gb-bank-lede">
-        Tap a student to cycle Present → Absent → Late. A register is stored on this device against
-        your account; nothing is pre-filled for you.
-      </p>
-
-      {msg && (
-        <p role="status" className="gb-bank-msg">
-          {msg}
-        </p>
-      )}
-
-      <div className="toolbar toolbar-inset">
-        <div className="toolbar-field">
-          <label className="toolbar-label" htmlFor="attendance-batch">
-            Batch
-          </label>
-          <select
-            id="attendance-batch"
-            className="form-select"
-            value={batch?.id || ''}
-            onChange={(event) => setBatchId(event.target.value)}
-          >
-            {batches.map((item) => (
-              <option key={item.id} value={item.id}>
-                {item.name}
-              </option>
-            ))}
-          </select>
-        </div>
-        <div className="toolbar-field">
-          <label className="toolbar-label" htmlFor="attendance-date">
-            Date
-          </label>
-          <input
-            id="attendance-date"
-            type="date"
-            className="form-control"
-            value={date}
-            max={todayKey()}
-            onChange={(event) => setDate(event.target.value || todayKey())}
-          />
-        </div>
-        <div className="toolbar-actions">
-          <button type="button" className="btn btn-sm btn-outline" onClick={() => markAll('present')}>
-            <Check className="ic" aria-hidden="true" />
-            Mark all present
-          </button>
-        </div>
-        <p className="toolbar-status" role="status">
-          {marked.length} of {roster.length} marked
-          {storage === 'account' && ' · saved to your account'}
-          {storage === 'local' && ' · this device only'}
-          {storage === 'checking' && ' · checking server…'}
-        </p>
-      </div>
-
-      <div className="gb-att-counts" role="group" aria-label="Today's totals">
-        <span className="gb-att-chip is-present">
-          <Check className="ic" aria-hidden="true" /> {counts.present} present
-        </span>
-        <span className="gb-att-chip is-absent">
-          <UserX className="ic" aria-hidden="true" /> {counts.absent} absent
-        </span>
-        <span className="gb-att-chip is-late">
-          <Clock className="ic" aria-hidden="true" /> {counts.late} late
-        </span>
-      </div>
-
-      {roster.length === 0 ? (
-        <p className="empty-note">This batch has no enrolled students yet.</p>
-      ) : (
-        <ul className="gb-att-list">
-          {roster.map((student) => {
-            const status = draft[student.studentId];
-            return (
-              <li key={student.studentId}>
-                <button
-                  type="button"
-                  className={`gb-att-row${status ? ` is-${status}` : ''}`}
-                  onClick={() => setStatus(student.studentId, next(status))}
-                  aria-label={`${student.studentName}: ${
-                    status ? STATUS_LABEL[status] : 'not marked'
-                  }. Activate to change.`}
-                >
-                  <span className="avatar av-0" aria-hidden="true">
-                    {teacherInitials(student.studentName)}
-                  </span>
-                  <span className="gb-att-name">
-                    {student.studentName}
-                    <span className="gb-grade-id">{student.studentId}</span>
-                  </span>
-                  <span className={`pill ${status === 'present' ? 'pill-ok' : status === 'absent' ? 'pill-late' : status === 'late' ? 'pill-marking' : 'pill-open'}`}>
-                    {status ? STATUS_LABEL[status] : 'Not marked'}
-                  </span>
-                </button>
-              </li>
-            );
-          })}
-        </ul>
-      )}
-
-      <div className="gb-att-week">
-        <div className="gb-trend-head">
-          <p className="card-eyebrow">This week</p>
-          <span className="gb-trend-last">
-            {weekStats.recorded
-              ? `${weekStats.present} of ${weekStats.recorded} marked present or late`
-              : 'No register saved this week'}
+      <form
+        className="register"
+        onSubmit={(event) => {
+          event.preventDefault();
+          if (dirty && roster.length > 0 && !saving) void save();
+        }}
+        noValidate
+      >
+        <div className="register-tally" aria-live="polite">
+          <span className="tally tally-present">
+            <strong>{counts.present}</strong> present
+          </span>
+          <span className="tally tally-absent">
+            <strong>{counts.absent}</strong> absent
+          </span>
+          <span className="tally tally-late">
+            <strong>{counts.late}</strong> late
           </span>
         </div>
-        <div
-          className="meter"
-          role="img"
-          aria-label={
-            weekStats.percent === null
-              ? 'No attendance recorded this week'
-              : `${weekStats.percent} percent attendance across the ${weekStats.recorded} marks saved this week`
-          }
-        >
-          <span style={{ width: `${weekStats.percent ?? 0}%` }} />
-        </div>
-        <p className="gb-avg-note">
-          {weekStats.percent === null ? '—' : `${weekStats.percent}%`} · counted from the registers
-          saved for this batch on this device.
+
+        <p className="register-hint">
+          Select a student to cycle present, absent and late.
+          {roster.length > 0 && ` ${marked.length} of ${roster.length} marked.`}
+          {storage === 'account' && ' Saved to your account.'}
+          {storage === 'local' && ' This device only.'}
+          {storage === 'checking' && ' Checking the server…'}
         </p>
-      </div>
+
+        {roster.length === 0 ? (
+          <p className="empty-note">This batch has no enrolled students yet.</p>
+        ) : (
+          <ul className="register-grid">
+            {roster.map((student) => {
+              const status = draft[student.studentId];
+              return (
+                <li key={student.studentId}>
+                  <button
+                    type="button"
+                    className="reg-chip"
+                    data-state={status || 'unmarked'}
+                    aria-label={`${student.studentName}: ${
+                      status ? STATUS_LABEL[status] : 'not marked'
+                    }`}
+                    onClick={() => setStatus(student.studentId, next(status))}
+                  >
+                    <span
+                      className={`avatar av-${avatarTone(student.studentName)}`}
+                      aria-hidden="true"
+                    >
+                      {teacherInitials(student.studentName)}
+                    </span>
+                    <span className="reg-name">{registerName(student.studentName)}</span>
+                    <span className="reg-state">
+                      {status ? STATUS_LABEL[status] : 'Not marked'}
+                    </span>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        )}
+
+        <div className="register-actions">
+          <button
+            type="button"
+            className="btn btn-quiet btn-sm"
+            onClick={() => markAll('present')}
+            disabled={roster.length === 0 || saving}
+          >
+            Mark all present
+          </button>
+          <button
+            type="submit"
+            className="btn btn-primary btn-sm"
+            disabled={!dirty || roster.length === 0 || saving}
+          >
+            <Check className="ic" aria-hidden="true" />
+            {saving ? 'Saving…' : 'Save register'}
+          </button>
+        </div>
+
+        {msg && (
+          <p className={msgTone === 'ok' ? 'form-success' : 'form-warn'} role="status">
+            {msg}
+          </p>
+        )}
+      </form>
 
       <p className="card-foot-note">
         <CalendarCheck className="ic" aria-hidden="true" />

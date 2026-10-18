@@ -16,6 +16,12 @@ import {
 } from 'lucide-react';
 import type { UserProfile } from '../../types';
 import type { Batch, EnrolledStudent, Question, Test, TestAttempt } from '../../types';
+import {
+  DEFAULT_CLASS_TARGET,
+  normaliseClassTarget,
+  readTeacherRecords,
+  writeTeacherRecords,
+} from '../../lib/teacherRecords';
 import { teacherSubjectTone } from './TeacherPortalShell';
 import type { TeacherDoubt, TeacherTab } from './TeacherPortalShell';
 
@@ -119,6 +125,8 @@ const TeacherOverview: React.FC<TeacherOverviewProps> = ({
       return {
         id: batch.id,
         name: batch.name,
+        standardClass: batch.standardClass,
+        targetExam: batch.targetExam,
         students: roster.length,
         attempts: rows.length,
         average,
@@ -136,6 +144,95 @@ const TeacherOverview: React.FC<TeacherOverviewProps> = ({
       return `${x.toFixed(2)},${y.toFixed(2)}`;
     })
     .join(' ');
+  /* The chart's target is the teacher's own preference, stored with the rest
+     of the desk records so it survives a reload and applies to every batch. */
+  const [classTarget, setClassTarget] = React.useState<number>(
+    () => readTeacherRecords(currentUser.id).settings?.classTarget ?? DEFAULT_CLASS_TARGET,
+  );
+  const saveTarget = (value: number) => {
+    const next = normaliseClassTarget(value);
+    setClassTarget(next);
+    const records = readTeacherRecords(currentUser.id);
+    writeTeacherRecords(currentUser.id, { ...records, settings: { classTarget: next } });
+  };
+
+  /** "Show table" reveals the same numbers as rows, exactly as the template does. */
+  const [showAverageTable, setShowAverageTable] = React.useState(false);
+
+  /* The template sizes the SVG from its container; measure it so the bars keep
+     their spacing instead of stretching with the viewBox. */
+  const plotRef = React.useRef<HTMLDivElement | null>(null);
+  const [plotWidth, setPlotWidth] = React.useState(0);
+  React.useEffect(() => {
+    const node = plotRef.current;
+    if (!node) return;
+    const measure = () => setPlotWidth(node.clientWidth);
+    measure();
+    if (typeof ResizeObserver === 'undefined') {
+      window.addEventListener('resize', measure);
+      return () => window.removeEventListener('resize', measure);
+    }
+    const observer = new ResizeObserver(measure);
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+
+  /* Two-line axis label, same shape as the template's "10B / Phys": the section
+     comes from the batch itself, the subject from the teacher's own profile. */
+  const shortSubject: Record<string, string> = {
+    Physics: 'Phys',
+    Chemistry: 'Chem',
+    Biology: 'Bio',
+    Mathematics: 'Maths',
+    Science: 'Sci',
+    'Computer Science': 'Comp Sci',
+  };
+  const teacherSubject =
+    (currentUser.subjects && currentUser.subjects[0]) || currentUser.subject || '';
+  const averageRows = batchAverages.map((batch) => {
+    const section = String(batch.name).match(/\b(1[0-2]|[6-9])\s?([A-H])\b/);
+    const classNumber = String(batch.standardClass || '').match(/(\d{1,2})/);
+    const code = section
+      ? `${section[1]}${section[2]}`
+      : classNumber
+        ? classNumber[1]
+        : batch.name.split(/\s+/)[0];
+    /* The teacher's own subject is the honest second line; without one, the
+       exam the batch is preparing for is the next real label. */
+    const subject = teacherSubject || String(batch.targetExam || '').split(/[\s(]/)[0] || batch.name;
+    return {
+      ...batch,
+      code,
+      subject,
+      subjectShort: shortSubject[subject] || subject,
+    };
+  });
+  const scoredRows = averageRows.filter((row) => row.average !== null);
+  const highest = scoredRows.reduce<(typeof scoredRows)[number] | null>(
+    (best, row) => (!best || (row.average || 0) > (best.average || 0) ? row : best),
+    null,
+  );
+  const lowest = scoredRows.reduce<(typeof scoredRows)[number] | null>(
+    (worst, row) => (!worst || (row.average || 0) < (worst.average || 0) ? row : worst),
+    null,
+  );
+
+  /* Chart geometry mirrors the template's dashboard chart: fixed 270px frame,
+     0/25/50/75/100 gridlines, a 64px right gutter for the target label. */
+  const chartW = Math.max(280, plotWidth || 560);
+  const chartH = 270;
+  const chartPad = { t: 18, r: 64, b: 44, l: 34 };
+  const innerW = chartW - chartPad.l - chartPad.r;
+  const innerH = chartH - chartPad.t - chartPad.b;
+  const yAt = (value: number) => chartPad.t + innerH - (value / 100) * innerH;
+  const barSlot = innerW / Math.max(1, averageRows.length);
+  const barW = Math.min(40, barSlot * 0.62);
+  const columnPath = (x: number, y: number, width: number, height: number) => {
+    if (height <= 0) return '';
+    const radius = Math.min(4, height, width / 2);
+    return `M${x},${y + height}V${y + radius}Q${x},${y} ${x + radius},${y}H${x + width - radius}Q${x + width},${y} ${x + width},${y + radius}V${y + height}Z`;
+  };
+
   const doubtTotal = doubtChannels.length;
   const cleared = doubtTotal
     ? Math.round(((doubtTotal - doubts.length) / doubtTotal) * 100)
@@ -594,7 +691,7 @@ const TeacherOverview: React.FC<TeacherOverviewProps> = ({
           </section>
         </div>
 
-        <div className="col-xl-8">
+        <div className="col-xl-12">
           <section className="card-desk h-100" aria-labelledby="tools-title">
             <header className="card-desk-head">
               <div>
@@ -669,7 +766,7 @@ const TeacherOverview: React.FC<TeacherOverviewProps> = ({
           </section>
         </div>
 
-        <div className="col-xl-4">
+        <div className="col-xl-5">
           <section className="card-desk h-100" aria-labelledby="next-title">
             <header className="card-desk-head">
               <div>
@@ -790,17 +887,23 @@ const TeacherOverview: React.FC<TeacherOverviewProps> = ({
           </section>
         </div>
 
-        <div className="col-12">
-          <section className="card-desk" aria-labelledby="avg-title">
+        <div className="col-xl-7">
+          <section className="card-desk h-100" aria-labelledby="avg-title">
             <header className="card-desk-head">
               <div>
-                <p className="card-eyebrow">Across your tests</p>
+                <p className="card-eyebrow">Across your tests · to date</p>
                 <h2 id="avg-title" className="card-title">
                   Class averages
                 </h2>
               </div>
-              <button type="button" className="link-more" onClick={() => goTo('batches')}>
-                Open batches <ChevronRight className="ic" aria-hidden="true" />
+              <button
+                type="button"
+                className="link-btn"
+                aria-expanded={showAverageTable}
+                aria-controls="avg-table"
+                onClick={() => setShowAverageTable((shown) => !shown)}
+              >
+                {showAverageTable ? 'Hide table' : 'Show table'}
               </button>
             </header>
 
@@ -809,65 +912,211 @@ const TeacherOverview: React.FC<TeacherOverviewProps> = ({
                 Averages appear once a batch has a roster and your tests start receiving attempts.
               </p>
             ) : (
-              <ul className="gb-avg-list">
-                {batchAverages.map((batch) => (
-                  <li key={batch.id}>
-                    <div className="gb-avg-row">
-                      <span className="gb-avg-name">{batch.name}</span>
-                      <span className="gb-avg-value">
-                        {batch.average === null ? '—' : `${batch.average}%`}
-                      </span>
-                    </div>
-                    <div
-                      className="meter"
-                      role="img"
-                      aria-label={
-                        batch.average === null
-                          ? `${batch.name}: no attempts yet`
-                          : `${batch.name}: average ${batch.average} percent across ${batch.attempts} attempts`
-                      }
-                    >
-                      <span style={{ width: `${batch.average ?? 0}%` }} />
-                    </div>
-                    <p className="gb-avg-note">
-                      {batch.students} student{batch.students === 1 ? '' : 's'} ·{' '}
-                      {batch.attempts === 0
-                        ? 'no attempts yet'
-                        : `${batch.attempts} attempt${batch.attempts === 1 ? '' : 's'} on your tests`}
-                    </p>
-                  </li>
-                ))}
-              </ul>
-            )}
+              <figure className="chart" data-chart="class-averages">
+                <div className="chart-plot" id="avg-chart" ref={plotRef}>
+                  <svg
+                    viewBox={`0 0 ${chartW} ${chartH}`}
+                    width={chartW}
+                    height={chartH}
+                    style={{ width: '100%', height: 'auto' }}
+                    role="group"
+                    aria-label="Class averages, bar chart"
+                  >
+                    {[100, 75, 50, 25, 0].map((tick) => (
+                      <React.Fragment key={tick}>
+                        <line
+                          className={tick === 0 ? 'base-line' : 'grid-line'}
+                          x1={chartPad.l}
+                          x2={chartW - chartPad.r}
+                          y1={yAt(tick)}
+                          y2={yAt(tick)}
+                        />
+                        <text
+                          className="axis-text"
+                          x={chartPad.l - 8}
+                          y={yAt(tick) + 4}
+                          textAnchor="end"
+                        >
+                          {tick}
+                        </text>
+                      </React.Fragment>
+                    ))}
 
-            {trend.length >= 2 && (
-              <figure className="gb-trend">
-                <div className="gb-trend-head">
-                  <p className="card-eyebrow">Recent accuracy</p>
-                  <span className="gb-trend-last">
-                    Last {trend.length} attempt{trend.length === 1 ? '' : 's'}
-                  </span>
+                    {averageRows.map((row, index) => {
+                      const cx = chartPad.l + barSlot * index + barSlot / 2;
+                      const value = row.average;
+                      return (
+                        <g
+                          key={row.id}
+                          className="mark"
+                          tabIndex={0}
+                          role="img"
+                          aria-label={
+                            value === null ? `${row.name}: no attempts yet` : `${row.name}: ${value}%`
+                          }
+                        >
+                          <title>
+                            {value === null
+                              ? `${row.name} — no attempts yet`
+                              : `${row.name} — ${value}% across ${row.attempts} attempt${row.attempts === 1 ? '' : 's'}`}
+                          </title>
+                          <rect
+                            className="hit"
+                            x={cx - barSlot / 2 + 2}
+                            y={chartPad.t - 12}
+                            width={Math.max(0, barSlot - 4)}
+                            height={innerH + 12}
+                          />
+                          {value === null ? (
+                            <line
+                              className="bar-empty"
+                              x1={cx - barW / 2}
+                              x2={cx + barW / 2}
+                              y1={yAt(0)}
+                              y2={yAt(0)}
+                            />
+                          ) : (
+                            <path
+                              className="bar"
+                              d={columnPath(
+                                cx - barW / 2,
+                                yAt(value),
+                                barW,
+                                yAt(0) - yAt(value),
+                              )}
+                            />
+                          )}
+                          <text
+                            className="val-text"
+                            x={cx}
+                            y={yAt(value ?? 0) - 7}
+                            textAnchor="middle"
+                          >
+                            {value === null ? '—' : value}
+                          </text>
+                          <text
+                            className="axis-label"
+                            x={cx}
+                            y={chartH - chartPad.b + 18}
+                            textAnchor="middle"
+                          >
+                            {row.code}
+                          </text>
+                          <text
+                            className="axis-text"
+                            x={cx}
+                            y={chartH - chartPad.b + 34}
+                            textAnchor="middle"
+                          >
+                            {barSlot < 72 ? row.subjectShort : row.subject}
+                          </text>
+                        </g>
+                      );
+                    })}
+
+                    <line
+                      className="target-line"
+                      x1={chartPad.l}
+                      x2={chartW - chartPad.r + 6}
+                      y1={yAt(classTarget)}
+                      y2={yAt(classTarget)}
+                    />
+                    <text
+                      className="target-text"
+                      x={chartW - chartPad.r + 12}
+                      y={yAt(classTarget) - 2}
+                    >
+                      Target
+                    </text>
+                    <text
+                      className="target-text"
+                      x={chartW - chartPad.r + 12}
+                      y={yAt(classTarget) + 12}
+                    >
+                      {classTarget}%
+                    </text>
+                  </svg>
                 </div>
-                <svg
-                  className="gb-spark"
-                  viewBox="0 0 100 30"
-                  preserveAspectRatio="none"
-                  role="img"
-                  aria-label={`Accuracy across your last ${trend.length} attempts: ${trend
-                    .map((attempt) => `${Math.round(attempt.accuracy || 0)} percent`)
-                    .join(', ')}`}
-                >
-                  <polyline
-                    points={trendPoints}
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.6"
-                    vectorEffect="non-scaling-stroke"
-                  />
-                </svg>
-                <figcaption className="gb-trend-caption">
-                  Each point is one submitted attempt on a test you published.
+
+                <figcaption className="chart-caption">
+                  Mean of each student&rsquo;s average across the attempts your tests received, for
+                  every batch you can see. The terracotta line marks your target of {classTarget}%.
+                  {scoredRows.length === 0 &&
+                    ' No attempt has reached your tests yet, so no bar is drawn — nothing is estimated.'}
                 </figcaption>
+
+                <dl className="chart-facts">
+                  <div>
+                    <dt>Highest</dt>
+                    <dd>
+                      {highest
+                        ? `${highest.code} · ${highest.average}%`
+                        : 'No attempts yet'}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>Lowest</dt>
+                    <dd>
+                      {lowest ? `${lowest.code} · ${lowest.average}%` : 'No attempts yet'}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>At or above target</dt>
+                    <dd>
+                      {scoredRows.length
+                        ? `${scoredRows.filter((row) => (row.average || 0) >= classTarget).length} of ${scoredRows.length}`
+                        : '—'}
+                    </dd>
+                  </div>
+                </dl>
+
+                <div
+                  className={`chart-table-wrap${showAverageTable ? ' is-shown' : ''}`}
+                  id="avg-table"
+                  inert={!showAverageTable}
+                >
+                  <table className="chart-table">
+                    <caption className="visually-hidden">
+                      Class averages across your tests
+                    </caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">Class</th>
+                        <th scope="col">Students</th>
+                        <th scope="col">Attempts</th>
+                        <th scope="col">Average</th>
+                        <th scope="col">Target</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {averageRows.map((row) => (
+                        <tr key={row.id}>
+                          <th scope="row">{row.name}</th>
+                          <td>{row.students}</td>
+                          <td>{row.attempts}</td>
+                          <td>{row.average === null ? '—' : `${row.average}%`}</td>
+                          <td>{classTarget}%</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                  <div className="chart-target-form">
+                    <label htmlFor="avg-target">Class target</label>
+                    <input
+                      id="avg-target"
+                      type="number"
+                      className="form-control form-control-sm"
+                      min={0}
+                      max={100}
+                      step={1}
+                      value={classTarget}
+                      onChange={(event) => saveTarget(Number(event.target.value))}
+                    />
+                    <span className="chart-target-hint">
+                      Percent every class average is measured against.
+                    </span>
+                  </div>
+                </div>
               </figure>
             )}
           </section>

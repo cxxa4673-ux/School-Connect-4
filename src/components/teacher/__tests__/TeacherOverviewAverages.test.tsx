@@ -3,13 +3,13 @@
  *
  * Teacher overview — class averages and accuracy sparkline.
  *
- * The template shows a "class averages" panel. School-Connect has no marks
- * table, so the panel is derived from real submitted attempts only. These
- * assertions pin the honesty rules:
+ * The template draws the "class averages" panel as a bar chart with a target
+ * line. School-Connect has no marks table, so the bars are derived from real
+ * submitted attempts only. These assertions pin the honesty rules:
  *
  *   • a batch average counts attempts by students on THAT batch only,
  *   • a batch with no attempts reads "—", never a made-up number,
- *   • the sparkline appears only once there are two real attempts.
+ *   • the facts under the chart come from the same numbers the bars draw.
  */
 import React from 'react';
 import { describe, expect, it, vi } from 'vitest';
@@ -97,6 +97,12 @@ const props = {
 };
 
 describe('TeacherOverview — class averages', () => {
+  const marks = () => Array.from(document.querySelectorAll('.chart-plot .mark'));
+  const labelOf = (name: string) =>
+    marks()
+      .map((mark) => mark.getAttribute('aria-label') || '')
+      .find((label) => label.startsWith(name));
+
   it('averages only attempts by students on that batch', () => {
     render(
       <TeacherOverview
@@ -113,16 +119,11 @@ describe('TeacherOverview — class averages', () => {
       />,
     );
 
-    const rows = Array.from(document.querySelectorAll('.gb-avg-list > li')).map((row) =>
-      (row.textContent || '').replace(/\s+/g, ' ').trim(),
-    );
-
-    const b1 = rows.find((row) => row.includes('12A Physics'));
-    const b2 = rows.find((row) => row.includes('12B Chemistry'));
-
-    expect(b1).toContain('70%');
-    expect(b1).toContain('2 attempts');
-    expect(b2).toContain('10%');
+    expect(marks()).toHaveLength(2);
+    expect(labelOf('12A Physics')).toBe('12A Physics: 70%');
+    expect(labelOf('12B Chemistry')).toBe('12B Chemistry: 10%');
+    // Both bars are drawn from those real numbers, not from a placeholder.
+    expect(document.querySelectorAll('.chart-plot .bar')).toHaveLength(2);
   });
 
   it('shows a dash instead of inventing an average for a batch with no attempts', () => {
@@ -136,13 +137,14 @@ describe('TeacherOverview — class averages', () => {
       />,
     );
 
-    const row = document.querySelector('.gb-avg-list > li') as HTMLElement;
-    expect(row.textContent).toContain('—');
-    expect(row.textContent).toMatch(/no attempts yet/i);
-    expect(document.querySelector('.gb-spark')).toBeNull();
+    expect(labelOf('12A Physics')).toBe('12A Physics: no attempts yet');
+    expect(marks()[0].textContent).toContain('—');
+    // No green bar is painted for a class with nothing to average.
+    expect(document.querySelectorAll('.chart-plot .bar')).toHaveLength(0);
+    expect(document.querySelectorAll('.chart-plot .bar-empty')).toHaveLength(1);
   });
 
-  it('draws one point per real attempt once there are at least two', () => {
+  it('draws the target line and reads the facts off the same averages', () => {
     render(
       <TeacherOverview
         {...props}
@@ -156,10 +158,12 @@ describe('TeacherOverview — class averages', () => {
       />,
     );
 
-    const spark = document.querySelector('.gb-spark polyline') as SVGPolylineElement;
-    expect(spark).toBeTruthy();
-    expect(spark.getAttribute('points')?.split(' ')).toHaveLength(2);
-    expect(screen.getByRole('img', { name: /last 2 attempts/i })).toBeTruthy();
+    const target = document.querySelector('.chart-plot .target-line') as SVGLineElement;
+    expect(target).toBeTruthy();
+    const facts = (document.querySelector('.chart-facts')?.textContent || '').replace(/\s+/g, ' ');
+    // One batch, average (40 + 90) / 2 = 65 — below the 70% default target.
+    expect(facts).toContain('65%');
+    expect(facts).toContain('0 of 1');
   });
 
   it('does not claim an average when the batch has nobody on it', () => {

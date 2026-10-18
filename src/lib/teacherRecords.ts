@@ -56,9 +56,34 @@ export interface Assignment {
 export interface TeacherRecords {
   attendance: AttendanceLog;
   assignments: Assignment[];
+  /**
+   * Desk preferences. These belong to the teacher, not to a class: the grade
+   * target is the number the class-averages chart draws its line at, and the
+   * teacher can move it from the chart's table view.
+   */
+  settings?: TeacherSettings;
 }
 
-const empty = (): TeacherRecords => ({ attendance: {}, assignments: [] });
+export interface TeacherSettings {
+  /** Percentage a class average is measured against. 0–100. */
+  classTarget: number;
+}
+
+/** The desk's default target — a preference, never a measured value. */
+export const DEFAULT_CLASS_TARGET = 70;
+
+const empty = (): TeacherRecords => ({
+  attendance: {},
+  assignments: [],
+  settings: { classTarget: DEFAULT_CLASS_TARGET },
+});
+
+/** Clamp a stored/typed target to a whole percentage the chart can draw. */
+export const normaliseClassTarget = (value: unknown): number => {
+  const numeric = typeof value === 'number' ? value : Number(value);
+  if (!Number.isFinite(numeric)) return DEFAULT_CLASS_TARGET;
+  return Math.min(100, Math.max(0, Math.round(numeric)));
+};
 
 const isObject = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -76,7 +101,11 @@ export function readTeacherRecords(userId: string): TeacherRecords {
           (item) => isObject(item) && typeof item.id === 'string' && typeof item.batchId === 'string',
         )
       : [];
-    return { attendance, assignments };
+    const rawSettings = isObject(parsed.settings) ? parsed.settings : {};
+    const settings: TeacherSettings = {
+      classTarget: normaliseClassTarget(rawSettings.classTarget),
+    };
+    return { attendance, assignments, settings };
   } catch {
     return empty();
   }
