@@ -212,9 +212,9 @@ export const CBTTestEngine: React.FC = () => {
   // history. Block before init restores/saves anything.
   if (currentUser.role === 'parent') {
     return (
-      <div className="p-8 text-center space-y-4 max-w-md mx-auto">
-        <h2 className="text-lg font-bold text-white">Tests are taken from your child’s login</h2>
-        <p className="text-xs text-slate-400 leading-relaxed">
+      <div className="stu-portal min-h-dvh bg-[var(--bg)] p-8 text-center space-y-4 max-w-md mx-auto">
+        <h2 className="text-lg font-bold text-[var(--ink)]">Tests are taken from your child’s login</h2>
+        <p className="text-xs text-[var(--muted)] leading-relaxed">
           {childDisplayName}’s mock tests can only be attempted from their own account — attempts made here
           would be recorded against you, not them.
         </p>
@@ -232,8 +232,8 @@ export const CBTTestEngine: React.FC = () => {
 
   if (!activeTest || !initialized) {
     return (
-      <div className="p-8 text-center space-y-4 max-w-md mx-auto">
-        <h2 className="text-lg font-bold text-white">No Active Test Selected</h2>
+      <div className="stu-portal min-h-dvh bg-[var(--bg)] p-8 text-center space-y-4 max-w-md mx-auto">
+        <h2 className="text-lg font-bold text-[var(--ink)]">No Active Test Selected</h2>
         <Button variant="primary" onClick={() => setCurrentView('test-series')}>
           Browse Test Series
         </Button>
@@ -247,9 +247,9 @@ export const CBTTestEngine: React.FC = () => {
   if (isTestEmbargoed(activeTest, currentUser)) {
     const opensAt = embargoOpensAt(activeTest);
     return (
-      <div className="p-8 text-center space-y-4 max-w-lg mx-auto">
-        <h2 className="text-lg font-bold text-amber-300">This paper has not opened yet</h2>
-        <p className="text-xs text-slate-400 leading-relaxed">
+      <div className="stu-portal min-h-dvh bg-[var(--bg)] p-8 text-center space-y-4 max-w-lg mx-auto">
+        <h2 className="text-lg font-bold text-[var(--warn-ink)]">This paper has not opened yet</h2>
+        <p className="text-xs text-[var(--muted)] leading-relaxed">
           “{activeTest.title}” opens {opensAt !== null ? formatEmbargoTime(opensAt) : 'later'}
           {opensAt !== null ? ` (${embargoCountdown(opensAt)})` : ''}. Your teacher set that time —
           the questions are not on this device until then.
@@ -268,9 +268,9 @@ export const CBTTestEngine: React.FC = () => {
   // for that moment instead of the hard "no questions" error below.
   if (questions.length === 0 && testPaperLoading) {
     return (
-      <div className="p-8 text-center space-y-3 max-w-lg mx-auto">
-        <h2 className="text-lg font-bold text-white">Loading the paper…</h2>
-        <p className="text-xs text-slate-400">Fetching “{activeTest.title}” from your institution.</p>
+      <div className="stu-portal min-h-dvh bg-[var(--bg)] p-8 text-center space-y-3 max-w-lg mx-auto">
+        <h2 className="text-lg font-bold text-[var(--ink)]">Loading the paper…</h2>
+        <p className="text-xs text-[var(--muted)]">Fetching “{activeTest.title}” from your institution.</p>
       </div>
     );
   }
@@ -279,11 +279,11 @@ export const CBTTestEngine: React.FC = () => {
   // Show why instead of dereferencing `undefined` below.
   if (questions.length === 0) {
     return (
-      <div className="p-8 text-center space-y-4 max-w-lg mx-auto">
-        <h2 className="text-lg font-bold text-white">This test has no questions</h2>
-        <p className="text-xs text-slate-400 leading-relaxed">
+      <div className="stu-portal min-h-dvh bg-[var(--bg)] p-8 text-center space-y-4 max-w-lg mx-auto">
+        <h2 className="text-lg font-bold text-[var(--ink)]">This test has no questions</h2>
+        <p className="text-xs text-[var(--muted)] leading-relaxed">
           "{activeTest.title}" was loaded without its question paper, so it cannot be started.
-          Run migration <span className="font-mono text-cyan-300">013_tests_missing_columns.sql</span> and
+          Run migration <span className="font-mono text-[var(--brand-ink)]">013_tests_missing_columns.sql</span> and
           re-save the test, or open a different test.
         </p>
         <Button variant="primary" onClick={() => setCurrentView('test-series')}>
@@ -297,10 +297,10 @@ export const CBTTestEngine: React.FC = () => {
   // fabricated score.
   if (scoringError) {
     return (
-      <div className="p-8 text-center space-y-4 max-w-lg mx-auto">
-        <h2 className="text-lg font-bold text-rose-300">We could not score this attempt</h2>
-        <p className="text-xs text-slate-400 leading-relaxed">{scoringError}</p>
-        <p className="text-xs text-slate-500">
+      <div className="stu-portal min-h-dvh bg-[var(--bg)] p-8 text-center space-y-4 max-w-lg mx-auto">
+        <h2 className="text-lg font-bold text-[var(--danger)]">We could not score this attempt</h2>
+        <p className="text-xs text-[var(--muted)] leading-relaxed">{scoringError}</p>
+        <p className="text-xs text-[var(--muted)]">
           No marks were recorded for this attempt — your answers are still saved locally.
         </p>
         <div className="flex items-center justify-center gap-2">
@@ -729,18 +729,18 @@ export const CBTTestEngine: React.FC = () => {
   }
 
   return (
-    <div className="fixed inset-0 z-50 bg-slate-950 text-slate-100 flex flex-col select-none">
+    <div className="stu-portal fixed inset-0 z-50 bg-[var(--bg)] text-[var(--ink)] flex flex-col select-none">
       {/* Top Exam Header Bar */}
-      <header className="h-14 bg-slate-900 border-b border-slate-800 px-4 flex items-center justify-between shrink-0">
+      <header className="h-14 bg-[var(--surface)] border-b border-[var(--line)] px-4 flex items-center justify-between shrink-0">
         <div className="flex items-center gap-3">
-          <div className="px-2.5 py-1 rounded bg-blue-600 text-white font-bold text-xs uppercase tracking-wide">
+          <div className="px-2.5 py-1 rounded bg-[var(--brand-fill)] text-[var(--on-brand)] font-bold text-xs uppercase tracking-wide">
             CBT Exam Engine
           </div>
           <div>
-            <h1 className="text-xs sm:text-sm font-bold text-white truncate max-w-md">
+            <h1 className="text-xs sm:text-sm font-bold text-[var(--ink)] truncate max-w-md">
               {activeTest.title}
             </h1>
-            <span className="text-xs text-slate-400 font-mono">
+            <span className="text-xs text-[var(--muted)] font-mono">
               Exam: {activeTest.targetExam} • Total Marks: {activeTest.totalMarks}
             </span>
           </div>
@@ -749,12 +749,12 @@ export const CBTTestEngine: React.FC = () => {
         {/* Center Countdown Timer */}
         <div className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg border font-mono font-bold text-sm ${
           secondsRemaining < 300
-            ? 'bg-rose-500/20 border-rose-500 text-rose-400 animate-pulse'
-            : 'bg-slate-800 border-slate-700 text-emerald-400'
+            ? 'bg-[var(--danger)] border-[var(--danger)] text-[var(--danger)] animate-pulse'
+            : 'bg-[var(--surface-2)] border-[var(--line)] text-[var(--brand-ink)]'
         }`}>
           <Clock className="w-4 h-4" />
           <span>{formatTimer(secondsRemaining)}</span>
-          <span className="text-xs text-slate-400 font-sans hidden sm:inline">Remaining</span>
+          <span className="text-xs text-[var(--muted)] font-sans hidden sm:inline">Remaining</span>
         </div>
 
         {/* Right Tools & Submit Action */}
@@ -779,8 +779,8 @@ export const CBTTestEngine: React.FC = () => {
       </header>
 
       {/* Subject Section Bar */}
-      <div className="h-10 bg-slate-900/90 border-b border-slate-800 px-4 flex items-center gap-2 shrink-0">
-        <span className="text-xs font-bold text-slate-400 uppercase tracking-wider mr-2">
+      <div className="h-10 bg-[var(--surface)] border-b border-[var(--line)] px-4 flex items-center gap-2 shrink-0">
+        <span className="text-xs font-bold text-[var(--muted)] uppercase tracking-wider mr-2">
           Sections:
         </span>
         {subjectList.map((sub) => {
@@ -802,42 +802,42 @@ export const CBTTestEngine: React.FC = () => {
         <div className="flex-1 flex flex-col justify-between p-4 sm:p-6 overflow-y-auto custom-scrollbar">
           <div className="space-y-4 max-w-4xl">
             {/* Question Info Bar */}
-            <div className="flex items-center justify-between border-b border-slate-800 pb-2.5 text-xs">
+            <div className="flex items-center justify-between border-b border-[var(--line)] pb-2.5 text-xs">
               <div className="flex items-center gap-2">
-                <span className="font-bold text-blue-400 font-mono text-sm">
+                <span className="font-bold text-[var(--brand-ink)] font-mono text-sm">
                   Question No. {currentIdx + 1}
                 </span>
-                <span className="text-slate-500">|</span>
-                <span className="text-slate-300 font-semibold">{currentQ.chapter}</span>
+                <span className="text-[var(--muted)]">|</span>
+                <span className="text-[var(--ink-2)] font-semibold">{currentQ.chapter}</span>
               </div>
 
               <div className="flex items-center gap-2 text-xs">
                 {/* Badges follow the test's own marking scheme (teacher papers
                     carry negativeMarks: 0) — the old hardcoded +4.0/-1.0 lied
                     on every non-default paper. */}
-                <span className="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 font-mono font-bold">
+                <span className="px-2 py-0.5 rounded bg-[var(--brand-fill)] text-[var(--brand-ink)] border border-[var(--brand)] font-mono font-bold">
                   +{marksPerQuestion.toFixed(1)}
                 </span>
-                <span className="px-2 py-0.5 rounded bg-rose-500/10 text-rose-300 border border-rose-500/20 font-mono font-bold">
+                <span className="px-2 py-0.5 rounded bg-[var(--danger)] text-[var(--danger)] border border-[var(--danger)] font-mono font-bold">
                   -{negativeMarks.toFixed(1)}
                 </span>
               </div>
             </div>
 
             {/* Question Text */}
-            <div className="text-sm sm:text-base text-slate-100 font-medium leading-relaxed select-text whitespace-pre-line">
+            <div className="text-sm sm:text-base text-[var(--ink)] font-medium leading-relaxed select-text whitespace-pre-line">
               <RichText text={currentQ.questionText} />
             </div>
 
             {/* Answer Area: numerical input vs MCQ options */}
             {isMultiCorrectQuestion(currentQ) && (
-              <p className="text-xs font-bold text-purple-300 uppercase tracking-wider pt-1">
+              <p className="text-xs font-bold text-[var(--phys-ink)] uppercase tracking-wider pt-1">
                 One or more options are correct — tick every correct option (partial marks, no negative marking)
               </p>
             )}
             {currentQ.questionType === 'numerical' ? (
               <div className="space-y-2.5 pt-2">
-                <p className="text-xs font-bold text-slate-400 uppercase tracking-wider">
+                <p className="text-xs font-bold text-[var(--muted)] uppercase tracking-wider">
                   Enter your numerical value
                 </p>
                 <input
@@ -848,7 +848,7 @@ export const CBTTestEngine: React.FC = () => {
                   value={currentResp?.numericalAnswer ?? ''}
                   onChange={(e) => handleNumericalInput(e.target.value)}
                   aria-label="Numerical answer" placeholder="e.g. 12.5"
-                  className="w-full max-w-xs p-4 rounded-xl border bg-slate-900/90 border-slate-800 text-white text-sm sm:text-base font-mono focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500/50 placeholder-slate-600"
+                  className="w-full max-w-xs p-4 rounded-xl border bg-[var(--surface)] border-[var(--line)] text-[var(--ink)] text-sm sm:text-base font-mono focus:outline-none focus:border-[var(--brand)] focus:ring-1 focus:ring-[color:var(--brand)] placeholder:text-[var(--muted)]"
                 />
               </div>
             ) : (
@@ -867,16 +867,16 @@ export const CBTTestEngine: React.FC = () => {
                       onClick={() => handleSelectOption(optIdx)}
                       className={`w-full p-4 rounded-xl border text-left text-xs sm:text-sm transition flex items-start gap-3.5 min-h-[48px] active:scale-[0.99] cursor-pointer ${
                         isSelected
-                          ? 'bg-blue-600/25 border-blue-500 text-white font-semibold shadow-inner ring-1 ring-blue-500/50'
-                          : 'bg-slate-900/90 border-slate-800 text-slate-200 hover:bg-slate-850 hover:border-slate-700'
+                          ? 'bg-[var(--brand-fill)] border-[var(--brand)] text-[var(--on-brand)] font-semibold shadow-inner ring-1 ring-[color:var(--brand)]'
+                          : 'bg-[var(--surface)] border-[var(--line)] text-[var(--ink)] hover:bg-[var(--surface-2)] hover:border-[var(--line)]'
                       }`}
                     >
                       <span
                         aria-hidden="true"
                         className={`w-7 h-7 ${multi ? 'rounded-md' : 'rounded-full'} border flex items-center justify-center text-xs font-mono font-bold shrink-0 mt-0.5 ${
                           isSelected
-                            ? 'bg-blue-600 border-blue-400 text-white shadow-sm shadow-blue-500/50'
-                            : 'border-slate-600 bg-slate-800 text-slate-300'
+                            ? 'bg-[var(--brand-fill)] border-[var(--brand)] text-[var(--on-brand)] shadow-sm shadow-sm'
+                            : 'border-[var(--line)] bg-[var(--surface-2)] text-[var(--ink-2)]'
                         }`}
                       >
                         {/* Multi-select marks the control as a checkbox so a
@@ -893,7 +893,7 @@ export const CBTTestEngine: React.FC = () => {
           </div>
 
           {/* Bottom Action Footer - Fixed/Sticky Thumb Zone on Mobile */}
-          <div className="flex flex-wrap items-center justify-between gap-2.5 pt-3.5 mt-6 border-t border-slate-800/90 bg-slate-950/90 backdrop-blur-md sticky bottom-0 z-20 -mx-4 -mb-4 p-4 sm:static sm:m-0 sm:p-0 sm:border-t safe-area-pb">
+          <div className="flex flex-wrap items-center justify-between gap-2.5 pt-3.5 mt-6 border-t border-[var(--line)] bg-[var(--bg)] backdrop-blur-md sticky bottom-0 z-20 -mx-4 -mb-4 p-4 sm:static sm:m-0 sm:p-0 sm:border-t safe-area-pb">
             <div className="flex items-center gap-2 flex-1 sm:flex-initial">
               <Button variant="secondary" onClick={handleMarkForReviewAndNext}>
                 <span className="hidden sm:inline">Mark for Review & Next</span>
@@ -920,17 +920,17 @@ export const CBTTestEngine: React.FC = () => {
 
         {/* Right: Authentic Question Palette Sidebar (Responsive Drawer on Mobile, Persistent on Desktop) */}
         <div
-          className={`w-full lg:w-72 bg-slate-900 border-t lg:border-t-0 lg:border-l border-slate-800 p-4 flex flex-col justify-between shrink-0 overflow-y-auto custom-scrollbar transition-all duration-300 ${
+          className={`w-full lg:w-72 bg-[var(--surface)] border-t lg:border-t-0 lg:border-l border-[var(--line)] p-4 flex flex-col justify-between shrink-0 overflow-y-auto custom-scrollbar transition-all duration-300 ${
             isMobilePaletteOpen ? 'block' : 'hidden lg:flex'
           }`}
         >
           <div className="space-y-4">
-            <div className="flex items-center justify-between border-b border-slate-800 pb-2">
-              <h2 className="text-xs font-bold text-white uppercase tracking-wider">
+            <div className="flex items-center justify-between border-b border-[var(--line)] pb-2">
+              <h2 className="text-xs font-bold text-[var(--ink)] uppercase tracking-wider">
                 Question Palette
               </h2>
               <div className="flex items-center gap-2">
-                <span className="font-mono text-blue-400 text-xs">{questions.length} Total</span>
+                <span className="font-mono text-[var(--brand-ink)] text-xs">{questions.length} Total</span>
                 <Button variant="ghost" onClick={() => setIsMobilePaletteOpen(false)}>
                   Close
                 </Button>
@@ -940,50 +940,50 @@ export const CBTTestEngine: React.FC = () => {
             {/* Status Legend */}
             <div className="grid grid-cols-2 gap-2 text-xs">
               <div className="flex items-center gap-1.5">
-                <span className="w-4 h-4 rounded bg-emerald-600 text-white flex items-center justify-center font-mono text-xs font-bold">
+                <span className="w-4 h-4 rounded bg-[var(--brand-fill)] text-[var(--on-brand)] flex items-center justify-center font-mono text-xs font-bold">
                   {answeredCount}
                 </span>
-                <span className="text-slate-300">Answered</span>
+                <span className="text-[var(--ink-2)]">Answered</span>
               </div>
 
               <div className="flex items-center gap-1.5">
-                <span className="w-4 h-4 rounded bg-rose-600 text-white flex items-center justify-center font-mono text-xs font-bold">
+                <span className="w-4 h-4 rounded bg-[var(--danger)] text-[var(--on-brand)] flex items-center justify-center font-mono text-xs font-bold">
                   {notAnsweredCount}
                 </span>
-                <span className="text-slate-300">Not Answered</span>
+                <span className="text-[var(--ink-2)]">Not Answered</span>
               </div>
 
               <div className="flex items-center gap-1.5">
-                <span className="w-4 h-4 rounded bg-purple-600 text-white flex items-center justify-center font-mono text-xs font-bold">
+                <span className="w-4 h-4 rounded bg-[var(--phys)] text-[var(--on-brand)] flex items-center justify-center font-mono text-xs font-bold">
                   {markedForReviewCount}
                 </span>
-                <span className="text-slate-300">Marked for Review</span>
+                <span className="text-[var(--ink-2)]">Marked for Review</span>
               </div>
 
               <div className="flex items-center gap-1.5">
-                <span className="w-4 h-4 rounded bg-slate-700 text-slate-300 flex items-center justify-center font-mono text-xs font-bold">
+                <span className="w-4 h-4 rounded bg-[var(--surface-3)] text-[var(--ink-2)] flex items-center justify-center font-mono text-xs font-bold">
                   {notVisitedCount}
                 </span>
-                <span className="text-slate-300">Not Visited</span>
+                <span className="text-[var(--ink-2)]">Not Visited</span>
               </div>
             </div>
 
             {/* Palette Number Grid (1..N) */}
-            <div className="pt-2 border-t border-slate-800">
-              <span className="text-xs font-bold text-slate-400 uppercase tracking-wider block mb-2">
+            <div className="pt-2 border-t border-[var(--line)]">
+              <span className="text-xs font-bold text-[var(--muted)] uppercase tracking-wider block mb-2">
                 Choose a Question:
               </span>
               <div className="grid grid-cols-5 gap-2">
                 {questions.map((q, idx) => {
                   const resp = responses[q.id];
                   const isCurrent = idx === currentIdx;
-                  let colorClass = 'bg-slate-800 text-slate-300 hover:bg-slate-700';
+                  let colorClass = 'bg-[var(--surface-2)] text-[var(--ink-2)] hover:bg-[var(--surface-3)]';
 
                   if (resp) {
-                    if (resp.status === 'answered') colorClass = 'bg-emerald-600 text-white font-bold';
-                    else if (resp.status === 'not_answered') colorClass = 'bg-rose-600 text-white font-bold';
-                    else if (resp.status === 'marked_for_review') colorClass = 'bg-purple-600 text-white font-bold';
-                    else if (resp.status === 'answered_and_marked') colorClass = 'bg-purple-600 text-white font-bold ring-2 ring-emerald-400';
+                    if (resp.status === 'answered') colorClass = 'bg-[var(--brand-fill)] text-[var(--on-brand)] font-bold';
+                    else if (resp.status === 'not_answered') colorClass = 'bg-[var(--danger)] text-[var(--on-brand)] font-bold';
+                    else if (resp.status === 'marked_for_review') colorClass = 'bg-[var(--phys)] text-[var(--on-brand)] font-bold';
+                    else if (resp.status === 'answered_and_marked') colorClass = 'bg-[var(--phys)] text-[var(--on-brand)] font-bold ring-2 ring-[color:var(--brand)]';
                   }
 
                   return (
@@ -1006,7 +1006,7 @@ export const CBTTestEngine: React.FC = () => {
             </div>
           </div>
 
-          <div className="pt-4 border-t border-slate-800">
+          <div className="pt-4 border-t border-[var(--line)]">
             <Button variant="success" fullWidth onClick={() => setIsSubmitModalOpen(true)}>
               Submit CBT Test
             </Button>
@@ -1016,33 +1016,33 @@ export const CBTTestEngine: React.FC = () => {
 
       {/* Submit Confirmation Modal */}
       {isSubmitModalOpen && (
-        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <AccessibleDialog aria-label="Confirm Test Submission" onClose={() => setIsSubmitModalOpen(false)} dismissible={!isSubmitting} className="w-full max-w-md bg-slate-900 border border-slate-700 rounded-xl p-5 space-y-4 shadow-2xl animate-scaleUp">
-            <h2 className="text-base font-bold text-white flex items-center gap-2">
-              <Send className="w-5 h-5 text-emerald-400" />
+        <div className="fixed inset-0 z-50 bg-[rgba(30,42,35,0.55)] backdrop-blur-sm flex items-center justify-center p-4">
+          <AccessibleDialog aria-label="Confirm Test Submission" onClose={() => setIsSubmitModalOpen(false)} dismissible={!isSubmitting} className="w-full max-w-md bg-[var(--surface)] border border-[var(--line)] rounded-xl p-5 space-y-4 shadow-2xl animate-scaleUp">
+            <h2 className="text-base font-bold text-[var(--ink)] flex items-center gap-2">
+              <Send className="w-5 h-5 text-[var(--brand-ink)]" />
               <span>Confirm Test Submission</span>
             </h2>
 
-            <div className="space-y-2 text-xs bg-slate-950 p-3.5 rounded-lg border border-slate-800 font-mono">
-              <div className="flex justify-between text-slate-300">
+            <div className="space-y-2 text-xs bg-[var(--bg)] p-3.5 rounded-lg border border-[var(--line)] font-mono">
+              <div className="flex justify-between text-[var(--ink-2)]">
                 <span>Total Questions:</span>
-                <span className="font-bold text-white">{questions.length}</span>
+                <span className="font-bold text-[var(--ink)]">{questions.length}</span>
               </div>
-              <div className="flex justify-between text-emerald-400 font-bold">
+              <div className="flex justify-between text-[var(--brand-ink)] font-bold">
                 <span>Answered:</span>
                 <span>{answeredCount}</span>
               </div>
-              <div className="flex justify-between text-purple-400">
+              <div className="flex justify-between text-[var(--phys-ink)]">
                 <span>Marked for Review:</span>
                 <span>{markedForReviewCount}</span>
               </div>
-              <div className="flex justify-between text-rose-400">
+              <div className="flex justify-between text-[var(--danger)]">
                 <span>Unattempted / Not Answered:</span>
                 <span>{questions.length - answeredCount}</span>
               </div>
             </div>
 
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-[var(--muted)]">
               Once submitted, Connect AI will instantly evaluate your accuracy, percentile, and generate a customized Weakness Report.
             </p>
 
@@ -1060,10 +1060,10 @@ export const CBTTestEngine: React.FC = () => {
 
       {/* Question Paper Modal */}
       {isPaperModalOpen && (
-        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <AccessibleDialog aria-label="Full Question Paper Preview" onClose={() => setIsPaperModalOpen(false)} dismissible={true} className="w-full max-w-2xl bg-slate-900 border border-slate-700 rounded-xl p-5 space-y-4 shadow-2xl max-h-[85vh] flex flex-col">
-            <div className="flex items-center justify-between border-b border-slate-800 pb-3">
-              <h2 className="text-sm font-bold text-white uppercase tracking-wide">
+        <div className="fixed inset-0 z-50 bg-[rgba(30,42,35,0.55)] backdrop-blur-sm flex items-center justify-center p-4">
+          <AccessibleDialog aria-label="Full Question Paper Preview" onClose={() => setIsPaperModalOpen(false)} dismissible={true} className="w-full max-w-2xl bg-[var(--surface)] border border-[var(--line)] rounded-xl p-5 space-y-4 shadow-2xl max-h-[85vh] flex flex-col">
+            <div className="flex items-center justify-between border-b border-[var(--line)] pb-3">
+              <h2 className="text-sm font-bold text-[var(--ink)] uppercase tracking-wide">
                 Full Question Paper Preview
               </h2>
               <Button variant="ghost" onClick={() => setIsPaperModalOpen(false)}>
@@ -1071,14 +1071,14 @@ export const CBTTestEngine: React.FC = () => {
               </Button>
             </div>
 
-            <div className="flex-1 overflow-y-auto space-y-4 text-xs text-slate-300 pr-2">
+            <div className="flex-1 overflow-y-auto space-y-4 text-xs text-[var(--ink-2)] pr-2">
               {questions.map((q, idx) => (
-                <div key={q.id} className="p-3 bg-slate-950 rounded-lg border border-slate-800 space-y-2">
-                  <div className="flex justify-between font-bold text-blue-400">
+                <div key={q.id} className="p-3 bg-[var(--bg)] rounded-lg border border-[var(--line)] space-y-2">
+                  <div className="flex justify-between font-bold text-[var(--brand-ink)]">
                     <span>Q{idx + 1}. {q.subject} - {q.chapter}</span>
                     <span>{q.difficulty}</span>
                   </div>
-                  <div className="text-slate-100"><RichText text={q.questionText} /></div>
+                  <div className="text-[var(--ink)]"><RichText text={q.questionText} /></div>
                 </div>
               ))}
             </div>

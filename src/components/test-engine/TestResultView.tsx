@@ -53,11 +53,11 @@ export const TestResultView: React.FC = () => {
 
   if (!latestAttempt) {
     return (
-      <div className="p-8 text-center space-y-4 max-w-md mx-auto">
-        <h2 className="text-lg font-bold text-white">No Test Results Found</h2>
+      <div className="stu-portal min-h-dvh bg-[var(--bg)] p-8 text-center space-y-4 max-w-md mx-auto">
+        <h2 className="text-lg font-bold text-[var(--ink)]">No Test Results Found</h2>
         <Button variant="ghost"
           onClick={() => setCurrentView(isParentViewer ? 'parent-mirror' : 'test-series')}
-          className="px-4 py-2 bg-blue-600 text-white rounded-lg text-xs font-semibold"
+          className="px-4 py-2 bg-[var(--brand-fill)] text-[var(--on-brand)] rounded-lg text-xs font-semibold"
         >
           {isParentViewer ? 'Back to Dashboard' : 'Take a CBT Mock Test'}
         </Button>
@@ -71,10 +71,10 @@ export const TestResultView: React.FC = () => {
   // more than one candidate, ask instead of guessing.
   if (!currentAttempt && testAttempts.length > 1) {
     return (
-      <div className="space-y-4 max-w-2xl mx-auto pb-10">
-        <div className="p-5 rounded-xl bg-slate-900 border border-slate-800">
-          <h2 className="text-base font-bold text-white">Which scorecard do you want to open?</h2>
-          <p className="text-xs text-slate-400 mt-1">
+      <div className="stu-portal min-h-dvh bg-[var(--bg)] p-4 sm:p-8 pb-10 space-y-4 max-w-2xl mx-auto">
+        <div className="p-5 rounded-xl bg-[var(--surface)] border border-[var(--line)]">
+          <h2 className="text-base font-bold text-[var(--ink)]">Which scorecard do you want to open?</h2>
+          <p className="text-xs text-[var(--muted)] mt-1">
             This page was opened directly, so pick the attempt to review.
           </p>
         </div>
@@ -83,19 +83,19 @@ export const TestResultView: React.FC = () => {
             <Button variant="ghost"
               key={att.id}
               onClick={() => viewAttemptResult(att)}
-              className="w-full text-left p-4 rounded-xl bg-slate-900 border border-slate-800 hover:border-blue-500/60 transition flex items-center justify-between gap-3"
+              className="w-full text-left p-4 rounded-xl bg-[var(--surface)] border border-[var(--line)] hover:border-[var(--brand)] transition flex items-center justify-between gap-3"
             >
               <span>
-                <span className="block text-sm font-bold text-white">{att.testTitle}</span>
-                <span className="block text-xs text-slate-400 font-mono mt-0.5">
+                <span className="block text-sm font-bold text-[var(--ink)]">{att.testTitle}</span>
+                <span className="block text-xs text-[var(--muted)] font-mono mt-0.5">
                   {new Date(att.completedAt).toLocaleDateString()} · {att.correctAnswers}/{att.totalQuestions} correct
                 </span>
               </span>
               <span className="text-right shrink-0">
-                <span className="block text-lg font-black text-blue-400">
-                  {att.score} <span className="text-xs font-normal text-slate-400">/ {att.maxScore}</span>
+                <span className="block text-lg font-black text-[var(--brand-ink)]">
+                  {att.score} <span className="text-xs font-normal text-[var(--muted)]">/ {att.maxScore}</span>
                 </span>
-                <span className="block text-xs font-bold text-emerald-400">{att.accuracy}%</span>
+                <span className="block text-xs font-bold text-[var(--brand-ink)]">{att.accuracy}%</span>
               </span>
             </Button>
           ))}
@@ -165,35 +165,35 @@ export const TestResultView: React.FC = () => {
   });
 
   return (
-    <div className="space-y-6 max-w-7xl mx-auto pb-12">
+    <div className="stu-portal min-h-dvh bg-[var(--bg)] p-4 sm:p-8 pb-12 space-y-6 max-w-7xl mx-auto">
       {doubtErr && (
-        <div className="mb-3 p-3 rounded-xl bg-rose-950/50 border border-rose-500/40 text-rose-200 text-xs flex items-start justify-between gap-3">
+        <div className="mb-3 p-3 rounded-xl bg-[var(--accent-soft)] border border-[var(--danger)] text-[var(--danger)] text-xs flex items-start justify-between gap-3">
           <span>{doubtErr}</span>
-          <Button variant="ghost" onClick={() => setDoubtErr(null)} className="text-rose-300 hover:text-white font-bold shrink-0">Dismiss</Button>
+          <Button variant="ghost" onClick={() => setDoubtErr(null)} className="text-[var(--danger)] hover:text-[var(--ink)] font-bold shrink-0">Dismiss</Button>
         </div>
       )}
       {latestAttempt.isSample && (
-        <div role="status" className="p-3.5 rounded-xl bg-purple-500/10 border border-purple-500/35 text-xs text-purple-100">
+        <div role="status" className="p-3.5 rounded-xl bg-[var(--phys)] border border-[var(--phys)] text-xs text-[var(--phys-ink)]">
           <strong>Sample scorecard walkthrough — not your result.</strong>{' '}
           It is not included in your test history, percentile, streak or analytics. Use it to explore insights, solutions and targeted practice.
         </div>
       )}
       {/* Top Banner: Scorecard Summary */}
-      <div className="p-6 rounded-xl bg-gradient-to-r from-slate-900 via-slate-800 to-indigo-950 border border-slate-700/80 shadow-xl text-white">
-        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border-b border-slate-700/60 pb-5">
+      <div className="p-6 rounded-xl bg-gradient-to-r from-[var(--surface-2)] via-[var(--surface-2)] to-[var(--brand-soft)] border border-[var(--line)] shadow-xl text-[var(--ink)]">
+        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border-b border-[var(--line)] pb-5">
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+              <span className="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-[var(--brand-fill)] text-[var(--brand-ink)] border border-[var(--brand)]">
                 Scorecard Evaluated
               </span>
-              <span className="text-xs text-slate-400 font-mono">
+              <span className="text-xs text-[var(--muted)] font-mono">
                 {new Date(latestAttempt.completedAt).toLocaleString([], { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}
               </span>
             </div>
-            <h1 className="text-xl sm:text-2xl font-black text-white mt-1">
+            <h1 className="text-xl sm:text-2xl font-black text-[var(--ink)] mt-1">
               {latestAttempt.testTitle}
             </h1>
-            <p className="text-xs text-slate-300">
+            <p className="text-xs text-[var(--ink-2)]">
               Exam: {latestAttempt.targetExam} • Candidate: {latestAttempt.userName}
             </p>
           </div>
@@ -202,7 +202,7 @@ export const TestResultView: React.FC = () => {
             {testConfig && !isParentViewer && (
               <Button variant="ghost"
                 onClick={() => startCBTTest(testConfig)}
-                className="flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-semibold transition"
+                className="flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[var(--surface-2)] hover:bg-[var(--surface-3)] border border-[var(--line)] text-[var(--ink)] text-xs font-semibold transition"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
                 <span>Retake Test</span>
@@ -224,7 +224,7 @@ export const TestResultView: React.FC = () => {
                   },
                 })
               }
-              className="flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold shadow-md transition"
+              className="flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[var(--brand-fill)] hover:bg-[var(--brand-fill)] text-[var(--on-brand)] text-xs font-semibold shadow-md transition"
             >
               <MessageCircle className="w-3.5 h-3.5" />
               <span>Share</span>
@@ -232,14 +232,14 @@ export const TestResultView: React.FC = () => {
             {/* Download PDF scorecard */}
             <Button variant="ghost"
               onClick={() => exportTestResults(latestAttempt, latestAttempt.userName || currentUser?.name || 'Student')}
-              className="flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-semibold transition"
+              className="flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[var(--surface-2)] hover:bg-[var(--surface-3)] border border-[var(--line)] text-[var(--ink)] text-xs font-semibold transition"
             >
               <MessageSquare className="w-3.5 h-3.5" />
               <span>PDF</span>
             </Button>
             <Button variant="ghost"
               onClick={() => setCurrentView(isParentViewer ? 'parent-mirror' : 'test-series')}
-              className="flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold shadow-md transition"
+              className="flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[var(--brand-fill)] hover:bg-[var(--brand-fill)] text-[var(--on-brand)] text-xs font-bold shadow-md transition"
             >
               <span>{isParentViewer ? 'Back to Dashboard' : 'Back to Tests'}</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -250,19 +250,19 @@ export const TestResultView: React.FC = () => {
         {/* 5 Big Score Metrics */}
         <div className="grid grid-cols-2 sm:grid-cols-5 gap-4 pt-5">
           <div className="text-center sm:text-left">
-            <span className="text-xs font-medium text-slate-400 uppercase">Total Marks</span>
-            <div className="text-2xl sm:text-3xl font-extrabold text-blue-400 mt-0.5">
-              {latestAttempt.score} <span className="text-xs text-slate-400 font-normal">/ {latestAttempt.maxScore}</span>
+            <span className="text-xs font-medium text-[var(--muted)] uppercase">Total Marks</span>
+            <div className="text-2xl sm:text-3xl font-extrabold text-[var(--brand-ink)] mt-0.5">
+              {latestAttempt.score} <span className="text-xs text-[var(--muted)] font-normal">/ {latestAttempt.maxScore}</span>
             </div>
           </div>
 
           <div className="text-center sm:text-left">
-            <span className="text-xs font-medium text-slate-400 uppercase">Percentile</span>
-            <div className="text-2xl sm:text-3xl font-extrabold text-purple-400 mt-0.5">
+            <span className="text-xs font-medium text-[var(--muted)] uppercase">Percentile</span>
+            <div className="text-2xl sm:text-3xl font-extrabold text-[var(--phys-ink)] mt-0.5">
               {latestAttempt.percentile !== null && latestAttempt.percentile !== undefined ? (
                 <>{latestAttempt.percentile} <span className="text-xs font-mono font-normal">%ile</span></>
               ) : (
-                <span className="text-xs font-semibold text-slate-400">
+                <span className="text-xs font-semibold text-[var(--muted)]">
                   Not enough attempts yet
                 </span>
               )}
@@ -270,42 +270,42 @@ export const TestResultView: React.FC = () => {
           </div>
 
           <div className="text-center sm:text-left">
-            <span className="text-xs font-medium text-slate-400 uppercase">Accuracy</span>
-            <div className="text-2xl sm:text-3xl font-extrabold text-emerald-400 mt-0.5">
+            <span className="text-xs font-medium text-[var(--muted)] uppercase">Accuracy</span>
+            <div className="text-2xl sm:text-3xl font-extrabold text-[var(--brand-ink)] mt-0.5">
               {latestAttempt.accuracy}%
             </div>
           </div>
 
           <div className="text-center sm:text-left">
-            <span className="text-xs font-medium text-slate-400 uppercase">Attempted / Total</span>
-            <div className="text-2xl sm:text-3xl font-extrabold text-amber-300 mt-0.5">
-              {latestAttempt.attemptedQuestions} <span className="text-xs text-slate-400 font-normal">/ {latestAttempt.totalQuestions}</span>
+            <span className="text-xs font-medium text-[var(--muted)] uppercase">Attempted / Total</span>
+            <div className="text-2xl sm:text-3xl font-extrabold text-[var(--warn-ink)] mt-0.5">
+              {latestAttempt.attemptedQuestions} <span className="text-xs text-[var(--muted)] font-normal">/ {latestAttempt.totalQuestions}</span>
             </div>
           </div>
 
           <div className="text-center sm:text-left">
-            <span className="text-xs font-medium text-slate-400 uppercase">Correct / Wrong</span>
-            <div className="text-2xl sm:text-3xl font-extrabold text-slate-200 mt-0.5">
-              <span className="text-emerald-400">{latestAttempt.correctAnswers}</span> / <span className="text-rose-400">{latestAttempt.incorrectAnswers}</span>
+            <span className="text-xs font-medium text-[var(--muted)] uppercase">Correct / Wrong</span>
+            <div className="text-2xl sm:text-3xl font-extrabold text-[var(--ink)] mt-0.5">
+              <span className="text-[var(--brand-ink)]">{latestAttempt.correctAnswers}</span> / <span className="text-[var(--danger)]">{latestAttempt.incorrectAnswers}</span>
             </div>
           </div>
         </div>
       </div>
 
       {/* Provider-independent completed-test analytics and next action. */}
-      <section className="p-5 rounded-xl bg-slate-900 border border-slate-800 space-y-4" aria-labelledby="completed-test-analytics-title">
+      <section className="p-5 rounded-xl bg-[var(--surface)] border border-[var(--line)] space-y-4" aria-labelledby="completed-test-analytics-title">
         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
           <div>
-            <h2 id="completed-test-analytics-title" className="text-sm font-bold text-white uppercase tracking-wide">
+            <h2 id="completed-test-analytics-title" className="text-sm font-bold text-[var(--ink)] uppercase tracking-wide">
               Completed-Test Analytics Summary
             </h2>
-            <p className="mt-1 text-xs text-slate-300">{insights.summary}</p>
+            <p className="mt-1 text-xs text-[var(--ink-2)]">{insights.summary}</p>
           </div>
           {!isParentViewer && targetedPractice && (
             <Button variant="ghost"
               type="button"
               onClick={launchTargetedPractice}
-              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-black shadow-md"
+              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-[var(--warn-ink)] hover:bg-[var(--warn-ink)] text-[var(--muted)] text-xs font-black shadow-md"
             >
               <Play className="w-4 h-4 fill-current" />
               Start Targeted Practice ({targetedPractice.questions.length} Q{targetedPractice.questions.length === 1 ? '' : 's'})
@@ -313,21 +313,21 @@ export const TestResultView: React.FC = () => {
           )}
         </div>
         <div className="grid sm:grid-cols-3 gap-3 text-xs">
-          <div className="rounded-lg bg-emerald-950/25 border border-emerald-500/25 p-3">
-            <span className="block text-xs uppercase tracking-wider font-bold text-emerald-400">Strongest section</span>
-            <p className="mt-1.5 text-slate-200 leading-relaxed">{insights.strongest}</p>
+          <div className="rounded-lg bg-[var(--brand-soft)] border border-[var(--brand)] p-3">
+            <span className="block text-xs uppercase tracking-wider font-bold text-[var(--brand-ink)]">Strongest section</span>
+            <p className="mt-1.5 text-[var(--ink)] leading-relaxed">{insights.strongest}</p>
           </div>
-          <div className="rounded-lg bg-rose-950/25 border border-rose-500/25 p-3">
-            <span className="block text-xs uppercase tracking-wider font-bold text-rose-400">First review priority</span>
-            <p className="mt-1.5 text-slate-200 leading-relaxed">{insights.priority}</p>
+          <div className="rounded-lg bg-[var(--accent-soft)] border border-[var(--danger)] p-3">
+            <span className="block text-xs uppercase tracking-wider font-bold text-[var(--danger)]">First review priority</span>
+            <p className="mt-1.5 text-[var(--ink)] leading-relaxed">{insights.priority}</p>
           </div>
-          <div className="rounded-lg bg-blue-950/25 border border-blue-500/25 p-3">
-            <span className="block text-xs uppercase tracking-wider font-bold text-blue-400">Pacing</span>
-            <p className="mt-1.5 text-slate-200 leading-relaxed">{insights.pacing}</p>
+          <div className="rounded-lg bg-[var(--brand-soft)] border border-[var(--brand)] p-3">
+            <span className="block text-xs uppercase tracking-wider font-bold text-[var(--brand-ink)]">Pacing</span>
+            <p className="mt-1.5 text-[var(--ink)] leading-relaxed">{insights.pacing}</p>
           </div>
         </div>
         {!testConfig && questions.length === 0 && (
-          <p className="text-xs text-amber-300">
+          <p className="text-xs text-[var(--warn-ink)]">
             The original paper is not available on this device, so targeted question practice cannot be built from this attempt.
           </p>
         )}
@@ -337,63 +337,63 @@ export const TestResultView: React.FC = () => {
       {latestAttempt.aiAnalysisError && !latestAttempt.aiAnalysis && (
         <div
           role="status"
-          className="p-4 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs leading-relaxed text-amber-200"
+          className="p-4 rounded-xl bg-[var(--warn-ink)] border border-[var(--line-2)] text-xs leading-relaxed text-[var(--warn-ink)]"
         >
           <span className="font-bold">AI weakness analysis nahi ho payi</span> — {latestAttempt.aiAnalysisError}. Test
           result aur score par koi asar nahi pada; analysis baad me dobara try kiya ja sakta hai.
         </div>
       )}
       {latestAttempt.aiAnalysis && (
-        <div className="p-5 rounded-xl bg-gradient-to-br from-indigo-950/60 via-slate-900 to-slate-900 border border-blue-500/40 shadow-xl space-y-4">
-          <div className="flex items-center justify-between border-b border-slate-800 pb-3">
+        <div className="p-5 rounded-xl bg-gradient-to-br from-[var(--brand-soft)] via-[var(--surface-2)] to-[var(--surface-2)] border border-[var(--brand)] shadow-xl space-y-4">
+          <div className="flex items-center justify-between border-b border-[var(--line)] pb-3">
             <div className="flex items-center gap-2">
-              <Sparkles className="w-5 h-5 text-blue-400" />
-              <h2 className="text-sm font-bold text-white uppercase tracking-wide">
+              <Sparkles className="w-5 h-5 text-[var(--brand-ink)]" />
+              <h2 className="text-sm font-bold text-[var(--ink)] uppercase tracking-wide">
                 Connect AI Pro-Active Weakness Diagnostic
               </h2>
             </div>
-            <span className="text-xs px-2 py-0.5 rounded bg-blue-500/20 text-blue-300 font-medium font-mono">
+            <span className="text-xs px-2 py-0.5 rounded bg-[var(--brand-fill)] text-[var(--brand-ink)] font-medium font-mono">
               Auto-Generated
             </span>
           </div>
 
-          <div className="p-3.5 rounded-lg bg-slate-800/80 border border-slate-700/80 text-xs text-slate-200 leading-relaxed">
-            <strong className="text-blue-300 block mb-1">AI Recommendation & Strategy:</strong>
+          <div className="p-3.5 rounded-lg bg-[var(--surface-2)] border border-[var(--line)] text-xs text-[var(--ink)] leading-relaxed">
+            <strong className="text-[var(--brand-ink)] block mb-1">AI Recommendation & Strategy:</strong>
             {latestAttempt.aiAnalysis.recommendation || 'Focus on reviewing missed concepts and practicing timed questions.'}
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
             {/* Weak Topics */}
-            <div className="p-3.5 rounded-lg bg-rose-950/30 border border-rose-500/30 space-y-1.5">
-              <span className="font-bold text-rose-400 flex items-center gap-1">
+            <div className="p-3.5 rounded-lg bg-[var(--accent-soft)] border border-[var(--danger)] space-y-1.5">
+              <span className="font-bold text-[var(--danger)] flex items-center gap-1">
                 <AlertTriangle className="w-4 h-4" />
                 Detected Weak Areas:
               </span>
-              <ul className="list-disc list-inside text-slate-300 space-y-1">
+              <ul className="list-disc list-inside text-[var(--ink-2)] space-y-1">
                 {latestAttempt.aiAnalysis.weakTopics?.map((t, idx) => (
-                  <li key={idx} className="font-medium text-rose-200">{t}</li>
+                  <li key={idx} className="font-medium text-[var(--danger)]">{t}</li>
                 ))}
               </ul>
             </div>
 
             {/* Strengths */}
-            <div className="p-3.5 rounded-lg bg-amber-950/30 border border-amber-500/30 space-y-1.5">
-              <span className="font-bold text-amber-400 flex items-center gap-1">
+            <div className="p-3.5 rounded-lg bg-[var(--warn-soft)] border border-[var(--line-2)] space-y-1.5">
+              <span className="font-bold text-[var(--warn-ink)] flex items-center gap-1">
                 <HelpCircle className="w-4 h-4" />
                 Speed & Pacing Insight:
               </span>
-              <p className="text-slate-300 leading-relaxed">
+              <p className="text-[var(--ink-2)] leading-relaxed">
                 {latestAttempt.aiAnalysis.speedInsight || 'Good steady pace observed.'}
               </p>
             </div>
 
             {/* Spaced Repetition Advice */}
-            <div className="p-3.5 rounded-lg bg-emerald-950/30 border border-emerald-500/30 space-y-1.5">
-              <span className="font-bold text-emerald-400 flex items-center gap-1">
+            <div className="p-3.5 rounded-lg bg-[var(--brand-soft)] border border-[var(--brand)] space-y-1.5">
+              <span className="font-bold text-[var(--brand-ink)] flex items-center gap-1">
                 <CheckCircle2 className="w-4 h-4" />
                 Suggested Revision Queue:
               </span>
-              <ul className="list-disc list-inside text-slate-300 space-y-1">
+              <ul className="list-disc list-inside text-[var(--ink-2)] space-y-1">
                 {latestAttempt.aiAnalysis.suggestedRevisionQueue?.map((q, idx) => (
                   <li key={idx}>{q}</li>
                 ))}
@@ -406,7 +406,7 @@ export const TestResultView: React.FC = () => {
             {!isParentViewer && targetedPractice && (
               <Button variant="ghost"
                 onClick={launchTargetedPractice}
-                className="flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs shadow-md transition"
+                className="flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[var(--brand-fill)] hover:bg-[var(--brand-fill)] text-[var(--on-brand)] font-bold text-xs shadow-md transition"
               >
                 <Play className="w-3.5 h-3.5 fill-current" />
                 <span>Start Targeted Practice on Mistakes</span>
@@ -419,7 +419,7 @@ export const TestResultView: React.FC = () => {
                   requestRevisionOpen({ tab: 'weak', autoBuild: true });
                   setCurrentView('revise');
                 }}
-                className="flex items-center gap-2 px-4 py-2 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-xs font-bold shadow-lg shadow-violet-600/20 transition"
+                className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[var(--phys)] hover:bg-[var(--phys)] text-[var(--on-brand)] text-xs font-bold shadow-lg shadow-sm transition"
                 data-testid="scorecard-weak-pack"
                 title="Weak-topic cards, mind map, revision notes, 7-day plan and a booster test for the chapters you lost marks in — saved in Revise"
               >
@@ -429,7 +429,7 @@ export const TestResultView: React.FC = () => {
             )}
             <Button variant="ghost"
               onClick={() => triggerAIQuickPrompt(`Give me a 1-page formula and trick revision sheet for ${latestAttempt.aiAnalysis?.weakTopics?.[0] || 'the topics I missed in this test'}`)}
-              className="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 text-xs font-semibold transition"
+              className="px-3.5 py-2 rounded-lg bg-[var(--surface-2)] hover:bg-[var(--surface-3)] border border-[var(--line)] text-[var(--ink-2)] text-xs font-semibold transition"
             >
               Get Formula Sheet for Weak Topics
             </Button>
@@ -438,13 +438,13 @@ export const TestResultView: React.FC = () => {
       )}
 
       {/* Subject-Wise Performance Table */}
-      <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 overflow-x-auto">
-        <h2 className="text-xs font-bold text-white uppercase tracking-wider mb-3">
+      <div className="p-4 rounded-xl bg-[var(--surface)] border border-[var(--line)] overflow-x-auto">
+        <h2 className="text-xs font-bold text-[var(--ink)] uppercase tracking-wider mb-3">
           Subject-Wise Performance Breakdown
         </h2>
         <table className="w-full text-left text-xs">
           <thead>
-            <tr className="border-b border-slate-800 text-slate-400 uppercase text-xs">
+            <tr className="border-b border-[var(--line)] text-[var(--muted)] uppercase text-xs">
               <th className="py-2.5 px-3">Subject Section</th>
               <th className="py-2.5 px-3">Attempted</th>
               <th className="py-2.5 px-3">Correct</th>
@@ -452,16 +452,16 @@ export const TestResultView: React.FC = () => {
               <th className="py-2.5 px-3">Marks Obtained</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-800/60">
+          <tbody className="divide-y divide-[var(--line)]">
             {Object.entries(latestAttempt.subjectScores || {}).map(([sub, scoreObj]) => {
               const acc = scoreObj.attempted > 0 ? Math.round((scoreObj.correct / scoreObj.attempted) * 100) : 0;
               return (
-                <tr key={sub} className="hover:bg-slate-800/40">
-                  <td className="py-3 px-3 font-bold text-white">{sub}</td>
-                  <td className="py-3 px-3 text-slate-300 font-mono">{scoreObj.attempted}</td>
-                  <td className="py-3 px-3 text-emerald-400 font-bold font-mono">{scoreObj.correct}</td>
-                  <td className="py-3 px-3 font-bold text-blue-400">{acc}%</td>
-                  <td className="py-3 px-3 font-bold text-slate-100 font-mono">
+                <tr key={sub} className="hover:bg-[var(--surface-2)]">
+                  <td className="py-3 px-3 font-bold text-[var(--ink)]">{sub}</td>
+                  <td className="py-3 px-3 text-[var(--ink-2)] font-mono">{scoreObj.attempted}</td>
+                  <td className="py-3 px-3 text-[var(--brand-ink)] font-bold font-mono">{scoreObj.correct}</td>
+                  <td className="py-3 px-3 font-bold text-[var(--brand-ink)]">{acc}%</td>
+                  <td className="py-3 px-3 font-bold text-[var(--ink)] font-mono">
                     {scoreObj.score} / {scoreObj.total}
                   </td>
                 </tr>
@@ -473,8 +473,8 @@ export const TestResultView: React.FC = () => {
 
       {/* Question-By-Question Detailed Solutions Review */}
       <div className="space-y-4">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-xl bg-slate-900 border border-slate-800">
-          <h2 className="text-sm font-bold text-white uppercase tracking-wide">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-xl bg-[var(--surface)] border border-[var(--line)]">
+          <h2 className="text-sm font-bold text-[var(--ink)] uppercase tracking-wide">
             Question-by-Question Detailed Review & Solutions ({filteredQuestions.length})
           </h2>
 
@@ -482,7 +482,7 @@ export const TestResultView: React.FC = () => {
             <select
               value={filterSubject}
               onChange={(e) => setFilterSubject(e.target.value)}
-              className="px-2.5 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 focus:outline-none"
+              className="px-2.5 py-1.5 rounded-lg bg-[var(--surface-2)] border border-[var(--line)] text-[var(--ink-2)] focus:outline-none"
             >
               <option value="All">All Subjects</option>
               <option value="Physics">Physics</option>
@@ -493,7 +493,7 @@ export const TestResultView: React.FC = () => {
             <select
               value={filterStatus}
               onChange={(e: any) => setFilterStatus(e.target.value)}
-              className="px-2.5 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 focus:outline-none"
+              className="px-2.5 py-1.5 rounded-lg bg-[var(--surface-2)] border border-[var(--line)] text-[var(--ink-2)] focus:outline-none"
             >
               <option value="All">All Statuses</option>
               <option value="Correct">Correct Only</option>
@@ -505,7 +505,7 @@ export const TestResultView: React.FC = () => {
 
         {/* Questions Render */}
         {!testConfig && questions.length === 0 && (
-          <div className="p-4 rounded-xl bg-amber-950/30 border border-amber-500/30 text-xs text-amber-200 flex items-center gap-2">
+          <div className="p-4 rounded-xl bg-[var(--warn-soft)] border border-[var(--line-2)] text-xs text-[var(--warn-ink)] flex items-center gap-2">
             <AlertTriangle className="w-4 h-4 shrink-0" />
             <span>The question paper for “{latestAttempt.testTitle}” is not available on this device, so per-question review is hidden. Your score summary above is still correct.</span>
           </div>
@@ -544,33 +544,33 @@ export const TestResultView: React.FC = () => {
             return (
               <div
                 key={q.id}
-                className="p-5 rounded-xl bg-slate-900 border border-slate-800 space-y-3"
+                className="p-5 rounded-xl bg-[var(--surface)] border border-[var(--line)] space-y-3"
               >
                 {/* Header */}
-                <div className="flex items-center justify-between border-b border-slate-800 pb-2.5 text-xs">
+                <div className="flex items-center justify-between border-b border-[var(--line)] pb-2.5 text-xs">
                   <div className="flex items-center gap-2">
-                    <span className="font-bold text-blue-400 font-mono">Q{qNum}.</span>
-                    <span className="text-slate-300 font-semibold">{q.chapter}</span>
-                    <span className="text-slate-500 font-normal">({q.topic})</span>
+                    <span className="font-bold text-[var(--brand-ink)] font-mono">Q{qNum}.</span>
+                    <span className="text-[var(--ink-2)] font-semibold">{q.chapter}</span>
+                    <span className="text-[var(--muted)] font-normal">({q.topic})</span>
                   </div>
 
                   <div>
                     {hasAnswered ? (
                       isCorrect ? (
-                        <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold flex items-center gap-1">
+                        <span className="px-2 py-0.5 rounded bg-[var(--brand-fill)] text-[var(--brand-ink)] font-bold flex items-center gap-1">
                           <CheckCircle2 className="w-3.5 h-3.5" /> Correct (+{formatMark(resultMarksPerQuestion)})
                         </span>
                       ) : isPartial ? (
-                        <span className="px-2 py-0.5 rounded bg-amber-500/20 text-amber-200 font-bold flex items-center gap-1">
+                        <span className="px-2 py-0.5 rounded bg-[var(--warn-ink)] text-[var(--warn-ink)] font-bold flex items-center gap-1">
                           <CheckCircle2 className="w-3.5 h-3.5" /> Partial (+{formatMark(resp?.awarded ?? 0)})
                         </span>
                       ) : (
-                        <span className="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 font-bold flex items-center gap-1">
+                        <span className="px-2 py-0.5 rounded bg-[var(--danger)] text-[var(--danger)] font-bold flex items-center gap-1">
                           <XCircle className="w-3.5 h-3.5" /> Incorrect {resultNegativeMarks > 0 ? `(-${formatMark(resultNegativeMarks)})` : '(0)'}
                         </span>
                       )
                     ) : (
-                      <span className="px-2 py-0.5 rounded bg-slate-800 text-slate-400 font-semibold">
+                      <span className="px-2 py-0.5 rounded bg-[var(--surface-2)] text-[var(--muted)] font-semibold">
                         Unattempted (0)
                       </span>
                     )}
@@ -578,13 +578,13 @@ export const TestResultView: React.FC = () => {
                 </div>
 
                 {/* Statement */}
-                <div className="text-xs sm:text-sm text-slate-100 font-medium leading-relaxed select-text">
+                <div className="text-xs sm:text-sm text-[var(--ink)] font-medium leading-relaxed select-text">
                   <RichText text={q.questionText} />
                 </div>
 
                 {/* Options */}
                 {!isNumerical && options.length === 0 && (
-                  <div className="rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs text-amber-200">
+                  <div className="rounded-lg border border-[var(--line-2)] bg-[var(--warn-ink)] px-3 py-2 text-xs text-[var(--warn-ink)]">
                     Options were not saved with this question, so only the solution is shown.
                   </div>
                 )}
@@ -599,23 +599,23 @@ export const TestResultView: React.FC = () => {
                     const isChosen = multi ? userSet.includes(optIdx) : optIdx === userChoice;
                     const wrongTick = multi && isChosen && !isRight;
 
-                    let badge = 'bg-slate-800/60 border-slate-700 text-slate-300';
+                    let badge = 'bg-[var(--surface-2)] border-[var(--line)] text-[var(--ink-2)]';
                     // Category III partial credit: a correct tick that was NOT
                     // the full set stays amber ("you got this much right")
                     // instead of being painted as a wrong answer.
-                    if (isRight && isChosen && isPartial) badge = 'bg-amber-950/60 border-amber-500 text-amber-100 font-bold';
-                    else if (isRight) badge = 'bg-emerald-950/60 border-emerald-500 text-emerald-200 font-bold';
-                    else if (wrongTick) badge = 'bg-rose-950/60 border-rose-500 text-rose-200 font-bold';
+                    if (isRight && isChosen && isPartial) badge = 'bg-[var(--warn-soft)] border-[var(--line-2)] text-[var(--warn-ink)] font-bold';
+                    else if (isRight) badge = 'bg-[var(--brand-soft)] border-[var(--brand)] text-[var(--brand-ink)] font-bold';
+                    else if (wrongTick) badge = 'bg-[var(--accent-soft)] border-[var(--danger)] text-[var(--danger)] font-bold';
 
                     return (
                       <div key={optIdx} className={`p-2.5 rounded-lg border flex items-start gap-2 ${badge}`}>
-                        <span className="w-5 h-5 rounded-full border border-slate-600 flex items-center justify-center font-mono text-xs font-bold">
+                        <span className="w-5 h-5 rounded-full border border-[var(--line)] flex items-center justify-center font-mono text-xs font-bold">
                           {String.fromCharCode(65 + optIdx)}
                         </span>
                         <div className="flex-1 min-w-0"><RichText text={opt} /></div>
-                        {isRight && <CheckCircle2 className={`w-3.5 h-3.5 shrink-0 ${isPartial && isChosen ? 'text-amber-400' : 'text-emerald-400'}`} />}
-                        {isRight && !isChosen && multi && <span className="text-xs text-emerald-300 shrink-0">missed</span>}
-                        {wrongTick && <XCircle className="w-3.5 h-3.5 text-rose-400 shrink-0" />}
+                        {isRight && <CheckCircle2 className={`w-3.5 h-3.5 shrink-0 ${isPartial && isChosen ? 'text-[var(--warn-ink)]' : 'text-[var(--brand-ink)]'}`} />}
+                        {isRight && !isChosen && multi && <span className="text-xs text-[var(--brand-ink)] shrink-0">missed</span>}
+                        {wrongTick && <XCircle className="w-3.5 h-3.5 text-[var(--danger)] shrink-0" />}
                       </div>
                     );
                   })}
@@ -625,8 +625,8 @@ export const TestResultView: React.FC = () => {
                     Distribution ek learning signal hai — popular trap options
                     dikhte hain. Chhote attempt counts pe hidden. */}
                 {!isNumerical && optionStats && optionStats.distribution[q.id] && (
-                  <div className="pt-2.5 mt-0.5 border-t border-slate-800/70 space-y-1.5">
-                    <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
+                  <div className="pt-2.5 mt-0.5 border-t border-[var(--line)] space-y-1.5">
+                    <p className="text-xs font-semibold text-[var(--muted)] uppercase tracking-wider">
                       📊 {optionStats.attempts} attempts — kaunsa option kitne % logo ne chuna
                     </p>
                     {options.map((opt, i) => {
@@ -636,16 +636,16 @@ export const TestResultView: React.FC = () => {
                       const pct = Math.round((c / totalChoices) * 100);
                       return (
                         <div key={i} className="flex items-center gap-2 text-xs">
-                          <span className={`w-4 font-mono font-bold ${i === correctIdx ? 'text-emerald-400' : 'text-slate-500'}`}>
+                          <span className={`w-4 font-mono font-bold ${i === correctIdx ? 'text-[var(--brand-ink)]' : 'text-[var(--muted)]'}`}>
                             {String.fromCharCode(65 + i)}
                           </span>
-                          <div className="flex-1 h-2 rounded-full bg-slate-800 overflow-hidden">
+                          <div className="flex-1 h-2 rounded-full bg-[var(--surface-2)] overflow-hidden">
                             <div
-                              className={`h-full rounded-full ${i === correctIdx ? 'bg-emerald-500/70' : 'bg-slate-600'}`}
+                              className={`h-full rounded-full ${i === correctIdx ? 'bg-[var(--brand-fill)]' : 'bg-[var(--surface-2)]'}`}
                               style={{ width: `${Math.max(2, pct)}%` }}
                             />
                           </div>
-                          <span className={`w-9 text-right font-mono ${i === userChoice ? 'text-indigo-300 font-bold' : 'text-slate-400'}`}>
+                          <span className={`w-9 text-right font-mono ${i === userChoice ? 'text-[var(--brand-ink)] font-bold' : 'text-[var(--muted)]'}`}>
                             {pct}%
                           </span>
                         </div>
@@ -659,16 +659,16 @@ export const TestResultView: React.FC = () => {
                   <div className="flex flex-wrap items-center gap-2 text-xs">
                     <span className={`px-2.5 py-1 rounded-lg border font-mono ${
                       !hasAnswered
-                        ? 'bg-slate-800/60 border-slate-700 text-slate-400'
+                        ? 'bg-[var(--surface-2)] border-[var(--line)] text-[var(--muted)]'
                         : isCorrect
-                          ? 'bg-emerald-950/60 border-emerald-500 text-emerald-200'
+                          ? 'bg-[var(--brand-soft)] border-[var(--brand)] text-[var(--brand-ink)]'
                           : isPartial
-                            ? 'bg-amber-950/60 border-amber-500 text-amber-100'
-                            : 'bg-rose-950/60 border-rose-500 text-rose-200'
+                            ? 'bg-[var(--warn-soft)] border-[var(--line-2)] text-[var(--warn-ink)]'
+                            : 'bg-[var(--accent-soft)] border-[var(--danger)] text-[var(--danger)]'
                     }`}>
                       Your answer: {userSet.length ? optionLetters(userSet) : '—'}
                     </span>
-                    <span className="px-2.5 py-1 rounded-lg border font-mono bg-emerald-950/60 border-emerald-500 text-emerald-200">
+                    <span className="px-2.5 py-1 rounded-lg border font-mono bg-[var(--brand-soft)] border-[var(--brand)] text-[var(--brand-ink)]">
                       Correct: {optionLetters(correctSet) || '—'}
                     </span>
                   </div>
@@ -677,11 +677,11 @@ export const TestResultView: React.FC = () => {
                 {/* Numerical: show your answer next to the correct value (was hidden). */}
                 {isNumerical && (
                   <div className="flex flex-wrap items-center gap-2 text-xs">
-                    <span className={`px-2.5 py-1 rounded-lg border font-mono ${hasAnswered ? (isCorrect ? 'bg-emerald-950/60 border-emerald-500 text-emerald-200' : 'bg-rose-950/60 border-rose-500 text-rose-200') : 'bg-slate-800/60 border-slate-700 text-slate-400'}`}>
+                    <span className={`px-2.5 py-1 rounded-lg border font-mono ${hasAnswered ? (isCorrect ? 'bg-[var(--brand-soft)] border-[var(--brand)] text-[var(--brand-ink)]' : 'bg-[var(--accent-soft)] border-[var(--danger)] text-[var(--danger)]') : 'bg-[var(--surface-2)] border-[var(--line)] text-[var(--muted)]'}`}>
                       Your answer: {hasAnswered ? String(userChoice) : '—'}
                     </span>
                     {correctNum !== undefined && (
-                      <span className="px-2.5 py-1 rounded-lg border font-mono bg-emerald-950/60 border-emerald-500 text-emerald-200">
+                      <span className="px-2.5 py-1 rounded-lg border font-mono bg-[var(--brand-soft)] border-[var(--brand)] text-[var(--brand-ink)]">
                         Correct: {String(correctNum)}
                       </span>
                     )}
@@ -689,10 +689,10 @@ export const TestResultView: React.FC = () => {
                 )}
 
                 {/* Action footer */}
-                <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-800/80 text-xs">
+                <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--line)] text-xs">
                   <Button variant="ghost"
                     onClick={() => toggleSolution(q.id)}
-                    className="text-blue-400 hover:text-blue-300 font-semibold flex items-center gap-1"
+                    className="text-[var(--brand-ink)] hover:text-[var(--brand-ink)] font-semibold flex items-center gap-1"
                   >
                     <BookOpen className="w-3.5 h-3.5" />
                     <span>{isExp ? 'Hide Step-by-Step Solution' : 'View Step-by-Step Solution'}</span>
@@ -715,7 +715,7 @@ export const TestResultView: React.FC = () => {
                           );
                           if (!res.ok) setDoubtErr(res.message);
                         }}
-                        className="text-indigo-400 hover:text-indigo-300 font-semibold flex items-center gap-1"
+                        className="text-[var(--brand-ink)] hover:text-[var(--brand-ink)] font-semibold flex items-center gap-1"
                       >
                         <MessageSquare className="w-3.5 h-3.5" />
                         <span>Discuss with Child</span>
@@ -731,7 +731,7 @@ export const TestResultView: React.FC = () => {
                           );
                           if (!res.ok) setDoubtErr(res.message);
                         }}
-                        className="text-indigo-400 hover:text-indigo-300 font-semibold flex items-center gap-1"
+                        className="text-[var(--brand-ink)] hover:text-[var(--brand-ink)] font-semibold flex items-center gap-1"
                       >
                         <MessageSquare className="w-3.5 h-3.5" />
                         <span>Ask Faculty Doubt</span>
@@ -740,7 +740,7 @@ export const TestResultView: React.FC = () => {
 
                     <Button variant="ghost"
                       onClick={() => triggerAIQuickPrompt(`Explain the solution and intuition for this question: "${q.questionText}"`)}
-                      className="text-purple-400 hover:text-purple-300 font-semibold flex items-center gap-1"
+                      className="text-[var(--phys-ink)] hover:text-[var(--phys-ink)] font-semibold flex items-center gap-1"
                     >
                       <Sparkles className="w-3.5 h-3.5" />
                       <span>AI Tutor</span>
@@ -750,8 +750,8 @@ export const TestResultView: React.FC = () => {
 
                 {/* Solution Body */}
                 {isExp && (
-                  <div className="p-3.5 rounded-lg bg-slate-950 border border-slate-800 text-xs text-slate-200 space-y-2 mt-2">
-                    <span className="font-bold text-white block">Step-by-step Solution:</span>
+                  <div className="p-3.5 rounded-lg bg-[var(--bg)] border border-[var(--line)] text-xs text-[var(--ink)] space-y-2 mt-2">
+                    <span className="font-bold text-[var(--ink)] block">Step-by-step Solution:</span>
                     {/* BUG-FIX (2026-09-12 audit): this rendered the raw `q.explanation`
                         and ignored the computed `explanation` above — in Supabase mode
                         the local question bank carries no answer keys (safe view), so
@@ -775,7 +775,7 @@ export const TestResultView: React.FC = () => {
                       tone="dark"
                     />
                     {q.formulaUsed && (
-                      <span className="inline-block text-xs font-mono bg-slate-900 text-slate-300 px-2 py-0.5 rounded border border-slate-800 mt-1">
+                      <span className="inline-block text-xs font-mono bg-[var(--surface)] text-[var(--ink-2)] px-2 py-0.5 rounded border border-[var(--line)] mt-1">
                         Formula: {q.formulaUsed}
                       </span>
                     )}

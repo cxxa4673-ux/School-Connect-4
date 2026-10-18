@@ -420,6 +420,28 @@
   --tw-gradient-to: var(--surface-2) var(--tw-gradient-to-position);
 }
 
+/* The shared Tailwind primitives (`Button`, `Chip`) were written for the dark
+   shell. Inside the template scope they read as the template's own controls —
+   a forest fill, a paper secondary, a terracotta destructive — so a converted
+   screen never shows a blue or slate button from the old palette. One rule set
+   here covers every screen that wears `.stu-portal`, including the exam engine
+   and the messenger, which keep their dark-era component API untouched. */
+.stu-portal .bg-blue-600 { background-color: var(--brand-fill); color: var(--on-brand); border-color: transparent; }
+.stu-portal .hover\:bg-blue-500:hover { background-color: var(--brand); }
+.stu-portal .bg-emerald-600 { background-color: var(--brand-fill); color: var(--on-brand); border-color: transparent; }
+.stu-portal .hover\:bg-emerald-500:hover { background-color: var(--brand); }
+.stu-portal .bg-rose-600 { background-color: var(--danger); color: var(--on-brand); border-color: transparent; }
+.stu-portal .hover\:bg-rose-500:hover { background-color: var(--danger-ink); }
+.stu-portal .bg-slate-800 { background-color: var(--surface-2); }
+.stu-portal .bg-slate-800.text-slate-200 { color: var(--ink-2); }
+.stu-portal .hover\:bg-slate-700:hover { background-color: var(--surface-3); }
+.stu-portal .hover\:bg-slate-800:hover { background-color: var(--surface-2); }
+.stu-portal .border-slate-700 { border-color: var(--line); }
+.stu-portal .text-slate-200 { color: var(--ink-2); }
+.stu-portal .text-slate-300 { color: var(--ink-2); }
+.stu-portal .hover\:text-white:hover { color: var(--ink); }
+.stu-portal .bg-transparent.text-slate-300 { color: var(--ink-2); }
+
 /* Shadows on a cream canvas: the template uses hairlines, not glows. */
 .stu-portal .shadow-sm,
 .stu-portal .shadow-md,
