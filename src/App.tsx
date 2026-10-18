@@ -222,7 +222,13 @@ const STUDENT_PORTAL_VIEWS = new Set<AppView>([
  * cream page while it waits its turn. Converting a screen means adding it here
  * and deleting its dark utilities — never the other way round.
  */
-const CONVERTED_STUDENT_VIEWS = new Set<AppView>(['history', 'daily-goals', 'test-series', 'ai-tools']);
+const CONVERTED_STUDENT_VIEWS = new Set<AppView>([
+  'history',
+  'daily-goals',
+  'test-series',
+  'ai-tools',
+  'study-groups',
+]);
 
 const teacherInitialTab = (view: AppView) => {
   switch (view) {

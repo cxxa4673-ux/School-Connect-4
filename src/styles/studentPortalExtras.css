@@ -940,3 +940,18 @@
   cursor: pointer;
 }
 .stu-portal .flip-card:hover { border-color: var(--line-2); background: var(--surface-2); }
+
+/* Warning counterpart of the template's .form-success: an action that saved
+   only on this device, or a copy the clipboard refused. Same recipe, amber. */
+.stu-portal .form-warn {
+  display: flex;
+  align-items: flex-start;
+  gap: .6rem;
+  margin-top: 1rem;
+  padding: .8rem 1rem;
+  border-radius: 12px;
+  background: var(--warn-soft);
+  color: var(--warn-ink);
+  font-weight: 500;
+  font-size: .9rem;
+}
