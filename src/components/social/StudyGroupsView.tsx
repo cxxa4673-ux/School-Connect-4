@@ -224,7 +224,7 @@ export const StudyGroupsView: React.FC = () => {
                     <div className="flex flex-wrap items-center gap-2">
                       {isOwner && <span className="chip chip-sci">Owner</span>}
                       {!g.isPrivate && (
-                        <span className="chip">
+                        <span className="chip chip-quiet">
                           <Globe className="ic" aria-hidden="true" />
                           Public
                         </span>

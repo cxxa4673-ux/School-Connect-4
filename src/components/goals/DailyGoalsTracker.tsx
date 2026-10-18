@@ -110,7 +110,7 @@ export const DailyGoalsTracker: React.FC = () => {
               jagah, ek hi progress me.
             </p>
             <div className="mt-3 flex flex-wrap items-center gap-2">
-              <span className="chip">
+              <span className="chip chip-quiet">
                 <CalendarDays className="w-3 h-3" aria-hidden="true" />
                 <span className="font-mono">{today}</span>
               </span>

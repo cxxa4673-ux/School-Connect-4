@@ -227,7 +227,7 @@ export const TestHistoryView: React.FC = () => {
                 {visible.map((attempt) => (
                   <tr key={attempt.id}>
                     <td>
-                      <span className="chip">{attempt.targetExam}</span>{' '}
+                      <span className="chip chip-quiet">{attempt.targetExam}</span>{' '}
                       {trackBadge(attempt.testId) && (
                         <span className="chip chip-quiet">{trackBadge(attempt.testId)}</span>
                       )}

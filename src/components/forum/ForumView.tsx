@@ -1,7 +1,4 @@
 import React, { useMemo, useState } from 'react';
-// Shared button vocabulary: five colour variants, one geometry (issue 3).
-import { Button } from '../ui/Button';
-import { Chip } from '../ui/Chip';
 import { useStudy } from '../../context/StudyContext';
 import { useApp } from '../../context/AppContext';
 import type { ForumThread } from '../../types';
@@ -34,8 +31,6 @@ import {
 
 const CATEGORIES: ForumThread['category'][] = ['Doubts', 'Physics', 'Chemistry', 'Mathematics', 'Biology', 'Exam Strategy', 'General'];
 
-const card = 'card-desk';
-const inputCls = 'form-control';
 export const ForumView: React.FC = () => {
   const { forumThreads, createThread, replyToThread, upvoteThread, upvoteReply, acceptReply, deleteThread, registerThreadView } = useStudy();
   const { currentUser, triggerAIQuickPrompt, sendMessage, channels, setActiveChannelId, setCurrentView } = useApp();
@@ -107,83 +102,117 @@ export const ForumView: React.FC = () => {
     sendMessage(channel.id, `Forum thread: “${thread.title}” — ${thread.body.slice(0, 300)}`);
   };
 
+  const totalAnswers = forumThreads.reduce((n, t) => n + (t.replies?.length || 0), 0);
+
   return (
-    <div className="space-y-5 max-w-[1200px] mx-auto pb-12">
-      {/* Header */}
-      <div className="page-head">
-        <div>
-          <div className="flex items-center gap-2">
-            <span className="eyebrow">
-              Discussion Forum
-            </span>
-            <span className="text-xs text-slate-400 font-mono">
-              {forumThreads.length} thread{forumThreads.length === 1 ? '' : 's'} •{' '}
-              {forumThreads.reduce((n, t) => n + (t.replies?.length || 0), 0)} answers
-            </span>
-          </div>
+    <div className="max-w-[1200px] mx-auto w-full pb-12">
+      <section className="page-head">
+        <div className="page-head-text">
+          <p className="eyebrow">
+            Discussion forum · {forumThreads.length} thread{forumThreads.length === 1 ? '' : 's'} ·{' '}
+            {totalAnswers} answer{totalAnswers === 1 ? '' : 's'}
+          </p>
           <h1 className="page-title">Ask once, answered forever</h1>
-          <p className="text-xs text-slate-300 max-w-xl">
-            Doubts that deserve a permanent answer go here: searchable, upvotable, and the asker marks the answer
-            that solved it.
+          <p className="lede">
+            Doubts that deserve a permanent answer go here: searchable, upvotable, and the asker
+            marks the answer that solved it.
           </p>
         </div>
-        {isParent ? (
-          <span className="text-xs text-slate-300 bg-slate-800/70 border border-slate-700 rounded-xl px-4 py-2.5 font-semibold">
-            Read-only for parents — students &amp; faculty post here
-          </span>
-        ) : (
-          <Button variant="primary" onClick={() => setIsComposing(true)}>
-            <Plus className="w-4 h-4" /> New discussion
-          </Button>
-        )}
-      </div>
+        <div className="page-head-actions">
+          {isParent ? (
+            <span className="chip chip-quiet">
+              Read-only for parents — students &amp; faculty post here
+            </span>
+          ) : (
+            <button type="button" className="btn btn-primary" onClick={() => setIsComposing(true)}>
+              <Plus className="ic" aria-hidden="true" /> New discussion
+            </button>
+          )}
+        </div>
+      </section>
 
       {/* Filters */}
-      <div className="inset-panel p-3 space-y-3">
-        <div className="flex flex-col sm:flex-row gap-2">
-          <div className="relative flex-1">
-            <Search className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
-            <input className={`${inputCls} w-full pl-9`} placeholder="Search titles, bodies, tags and replies…" value={query} onChange={(e) => setQuery(e.target.value)} />
+      <section className="card-desk">
+        <div className="toolbar">
+          <div className="toolbar-field toolbar-grow">
+            <label className="toolbar-label" htmlFor="forum-search">
+              Search
+            </label>
+            <input
+              id="forum-search"
+              className="form-control"
+              placeholder="Search titles, bodies, tags and replies…"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+            />
           </div>
-          <div className="flex items-center gap-1 bg-slate-800/80 border border-slate-700 rounded-lg p-1">
-            {(['recent', 'top', 'active', 'unanswered'] as const).map((s) => (
-              <Chip selected={sort === s} key={s} onClick={() => setSort(s)}>
-                {s}
-              </Chip>
-            ))}
+          <div className="toolbar-field">
+            <span className="toolbar-label">Sort by</span>
+            <div className="seg seg-sm">
+              {(['recent', 'top', 'active', 'unanswered'] as const).map((s) => (
+                <button
+                  key={s}
+                  type="button"
+                  className="seg-btn"
+                  aria-pressed={sort === s}
+                  onClick={() => setSort(s)}
+                >
+                  {s}
+                </button>
+              ))}
+            </div>
           </div>
         </div>
 
-        <div className="flex items-center gap-1.5 overflow-x-auto custom-scrollbar pb-0.5">
-          <Chip selected={category === 'All'} onClick={() => setCategory('All')}>
+        <div className="seg mt-3" aria-label="Category filter" style={{ maxWidth: '100%', overflowX: 'auto' }}>
+          <button
+            type="button"
+            className="seg-btn"
+            aria-pressed={category === 'All'}
+            onClick={() => setCategory('All')}
+          >
             All ({forumThreads.length})
-          </Chip>
+          </button>
           {CATEGORIES.map((c) => (
-            <Chip selected={category === c} key={c} onClick={() => setCategory(c)}>
+            <button
+              key={c}
+              type="button"
+              className="seg-btn"
+              aria-pressed={category === c}
+              onClick={() => setCategory(c)}
+            >
               {c} {counts[c] ? `(${counts[c]})` : ''}
-            </Chip>
+            </button>
           ))}
         </div>
-      </div>
+      </section>
 
       {/* Thread list */}
       {filtered.length === 0 ? (
-        <div className={card}>
-          <div className="text-center py-8">
-            <MessagesSquare className="w-9 h-9 text-slate-600 mx-auto mb-2" />
-            <p className="text-sm font-bold text-white">{forumThreads.length === 0 ? 'The forum is empty' : 'No threads match those filters'}</p>
-            <p className="text-xs text-slate-400 mt-1 max-w-md mx-auto">
-              {forumThreads.length === 0
-                ? 'Post the doubt you were too shy to ask in class. It stays searchable and somebody will answer it.'
-                : 'Clear the search or pick another category.'}
-            </p>
-            {forumThreads.length === 0 && !isParent && (
-              <Button variant="primary" className="mt-4" onClick={() => setIsComposing(true)}>
-                <Plus className="w-4 h-4" /> Start the first thread
-              </Button>
-            )}
-          </div>
-        </div>
+        <section className="card-desk text-center">
+          <MessagesSquare
+            className="mx-auto mb-2"
+            style={{ width: 34, height: 34, color: 'var(--line-2)' }}
+            aria-hidden="true"
+          />
+          <p className="card-title">
+            {forumThreads.length === 0 ? 'The forum is empty' : 'No threads match those filters'}
+          </p>
+          <p className="gb-note" style={{ maxWidth: '46ch', margin: '0 auto' }}>
+            {forumThreads.length === 0
+              ? 'Post the doubt you were too shy to ask in class. It stays searchable and somebody will answer it.'
+              : 'Clear the search or pick another category.'}
+          </p>
+          {forumThreads.length === 0 && !isParent && (
+            <button
+              type="button"
+              className="btn btn-primary mt-3"
+              onClick={() => setIsComposing(true)}
+            >
+              <Plus className="ic" aria-hidden="true" /> Start the first thread
+            </button>
+          )}
+        </section>
       ) : (
         <div className="space-y-3">
           {filtered.map((t) => {
@@ -191,50 +220,70 @@ export const ForumView: React.FC = () => {
             return (
               <div
                 key={t.id}
-                className="card-desk p-4 rounded-2xl border transition flex gap-4 cursor-pointer"
+                className="card-desk flex gap-4 cursor-pointer"
                 onClick={() => setOpenId(t.id)}
               >
-                <div className="flex flex-col items-center gap-1 shrink-0 w-14">
-                  <Chip selected={voted} className="w-10 h-10 flex-col" onClick={(e) => {
+                <div className="flex flex-col items-center gap-1 shrink-0" style={{ width: 56 }}>
+                  <button
+                    type="button"
+                    className={`btn btn-sm flex-col${voted ? ' btn-primary' : ' btn-outline'}`}
+                    aria-pressed={voted}
+                    aria-label={voted ? 'Remove your upvote' : 'Upvote'}
+                    title={
+                      isParent
+                        ? 'Parents read along — voting is for students & faculty'
+                        : voted
+                          ? 'Remove your upvote'
+                          : 'Upvote'
+                    }
+                    disabled={isParent}
+                    onClick={(e) => {
                       e.stopPropagation();
                       if (!isParent) upvoteThread(t.id);
-                    }} disabled={isParent} title={isParent ? 'Parents read along — voting is for students & faculty' : voted ? 'Remove your upvote' : 'Upvote'}>
-                    <ArrowBigUp className="w-4 h-4" />
-                    <span className="text-xs font-black leading-none">{t.upvotes.length}</span>
-                  </Chip>
-                  <span className="text-xs uppercase text-slate-500 font-bold">{t.isResolved ? 'solved' : 'open'}</span>
+                    }}
+                    style={{ padding: '.25rem .35rem', minWidth: 44 }}
+                  >
+                    <ArrowBigUp className="ic" aria-hidden="true" />
+                    <span className="text-xs font-bold leading-none">{t.upvotes.length}</span>
+                  </button>
+                  <span
+                    className="gb-note mb-0"
+                    style={{ textTransform: 'uppercase', letterSpacing: '.08em', fontSize: '.64rem' }}
+                  >
+                    {t.isResolved ? 'solved' : 'open'}
+                  </span>
                 </div>
 
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-2 flex-wrap">
-                    {t.isPinned && <Pin className="w-3 h-3 text-amber-300" />}
-                    <h2 className="text-sm font-bold text-white truncate max-w-[70ch]">{t.title}</h2>
-                    <span className="text-xs px-1.5 py-0.5 rounded bg-sky-500/15 border border-sky-500/30 text-sky-300 font-bold uppercase">{t.category}</span>
+                    {t.isPinned && <Pin className="ic" aria-hidden="true" style={{ color: 'var(--warn-ink)' }} />}
+                    <h2 className="class-title mb-0 truncate max-w-[70ch]">{t.title}</h2>
+                    <span className="chip chip-quiet">{t.category}</span>
                     {t.isResolved && (
-                      <span className="text-xs px-1.5 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 font-bold uppercase inline-flex items-center gap-1">
-                        <CheckCircle2 className="w-2.5 h-2.5" /> Answered
+                      <span className="chip chip-emerald">
+                        <CheckCircle2 className="ic" aria-hidden="true" /> Answered
                       </span>
                     )}
                   </div>
-                  <p className="text-xs text-slate-400 mt-1 line-clamp-2 leading-relaxed">{t.body || 'No description.'}</p>
+                  <p className="gb-note mt-1 line-clamp-2">{t.body || 'No description.'}</p>
                   {t.tags.length > 0 && (
                     <div className="flex items-center gap-1.5 mt-2 flex-wrap">
                       {t.tags.map((tag) => (
-                        <span key={tag} className="text-xs px-1.5 py-0.5 rounded bg-slate-800 border border-slate-700 text-slate-400 font-mono">
+                        <span key={tag} className="chip chip-quiet font-mono">
                           #{tag}
                         </span>
                       ))}
                     </div>
                   )}
-                  <div className="flex items-center gap-3 mt-2 text-xs text-slate-500">
-                    <span className="font-semibold text-slate-400">{t.authorName}</span>
+                  <div className="flex items-center gap-3 mt-2 gb-note">
+                    <span style={{ fontWeight: 600, color: 'var(--ink-2)' }}>{t.authorName}</span>
                     <span>•</span>
                     <span>{timeAgo(t.createdAt)}</span>
                     <span className="flex items-center gap-1">
-                      <MessageSquare className="w-3 h-3" /> {t.replies?.length || 0}
+                      <MessageSquare className="ic" aria-hidden="true" /> {t.replies?.length || 0}
                     </span>
                     <span className="flex items-center gap-1">
-                      <Eye className="w-3 h-3" /> {t.views || 0}
+                      <Eye className="ic" aria-hidden="true" /> {t.views || 0}
                     </span>
                   </div>
                 </div>
@@ -246,79 +295,140 @@ export const ForumView: React.FC = () => {
 
       {/* Compose */}
       {isComposing && (
-        <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4" onClick={() => setIsComposing(false)}>
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4"
+          style={{ background: 'rgba(20, 30, 24, .55)' }}
+          onClick={() => setIsComposing(false)}
+        >
           <div
             role="dialog"
             aria-modal="true"
             aria-labelledby="forum-compose-title"
-            className="w-full max-w-2xl bg-slate-900 border border-slate-700 rounded-2xl p-5 space-y-4 shadow-2xl max-h-[90vh] overflow-y-auto"
+            className="card-desk w-full max-w-2xl max-h-[90vh] overflow-y-auto"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between border-b border-slate-800 pb-3">
-              <h2 id="forum-compose-title" className="text-base font-bold text-white">Start a discussion</h2>
-              <Button variant="ghost" aria-label="Close" onClick={() => setIsComposing(false)}>
-                <X className="w-5 h-5" />
-              </Button>
+            <div className="card-desk-head">
+              <h2 id="forum-compose-title" className="card-title mb-0">
+                Start a discussion
+              </h2>
+              <button
+                type="button"
+                className="btn btn-quiet btn-sm"
+                aria-label="Close"
+                onClick={() => setIsComposing(false)}
+              >
+                <X className="ic" aria-hidden="true" />
+              </button>
             </div>
 
-            <label className="block">
-              <span className="text-xs uppercase tracking-wide text-slate-400 font-bold">Title (be specific — it is what people search)</span>
-              <input
-                className={`${inputCls} w-full mt-1`}
-                placeholder="Why does benzaldehyde not reduce Fehling’s solution but formaldehyde does?"
-                maxLength={120} value={draft.title}
-                onChange={(e) => setDraft({ ...draft, title: e.target.value })}
-              />
-            </label>
+            <div className="space-y-3">
+              <div className="toolbar-field">
+                <label className="toolbar-label" htmlFor="forum-draft-title">
+                  Title (be specific — it is what people search)
+                </label>
+                <input
+                  id="forum-draft-title"
+                  className="form-control"
+                  placeholder="Why does benzaldehyde not reduce Fehling’s solution but formaldehyde does?"
+                  maxLength={120}
+                  value={draft.title}
+                  onChange={(e) => setDraft({ ...draft, title: e.target.value })}
+                />
+              </div>
 
-            <label className="block">
-              <span className="text-xs uppercase tracking-wide text-slate-400 font-bold">What have you tried? Where exactly are you stuck?</span>
-              <textarea
-                className={`${inputCls} w-full mt-1`}
-                rows={6}
-                placeholder="I read that aromatic aldehydes are less reactive because of resonance with the ring, but I can’t reconcile that with Tollens working on benzaldehyde…"
-                maxLength={5000} value={draft.body}
-                onChange={(e) => setDraft({ ...draft, body: e.target.value })}
-              />
-            </label>
+              <div className="toolbar-field">
+                <label className="toolbar-label" htmlFor="forum-draft-body">
+                  What have you tried? Where exactly are you stuck?
+                </label>
+                <textarea
+                  id="forum-draft-body"
+                  className="form-control"
+                  rows={6}
+                  placeholder="I read that aromatic aldehydes are less reactive because of resonance with the ring, but I can’t reconcile that with Tollens working on benzaldehyde…"
+                  maxLength={5000}
+                  value={draft.body}
+                  onChange={(e) => setDraft({ ...draft, body: e.target.value })}
+                />
+              </div>
 
-            <div className="grid sm:grid-cols-2 gap-3">
-              <label className="block">
-                <span className="text-xs uppercase tracking-wide text-slate-400 font-bold">Category</span>
-                <select className={`${inputCls} w-full mt-1`} value={draft.category} onChange={(e) => setDraft({ ...draft, category: e.target.value as ForumThread['category'] })}>
-                  {CATEGORIES.map((c) => (
-                    <option key={c} value={c}>{c}</option>
-                  ))}
-                </select>
-              </label>
-              <label className="block">
-                <span className="text-xs uppercase tracking-wide text-slate-400 font-bold">Tags (comma separated)</span>
-                <input className={`${inputCls} w-full mt-1`} placeholder="organic, aldehydes, neet" maxLength={120} value={draft.tags} onChange={(e) => setDraft({ ...draft, tags: e.target.value })} />
-              </label>
-            </div>
+              <div className="grid sm:grid-cols-2 gap-3">
+                <div className="toolbar-field">
+                  <label className="toolbar-label" htmlFor="forum-draft-category">
+                    Category
+                  </label>
+                  <select
+                    id="forum-draft-category"
+                    className="form-control"
+                    value={draft.category}
+                    onChange={(e) =>
+                      setDraft({ ...draft, category: e.target.value as ForumThread['category'] })
+                    }
+                  >
+                    {CATEGORIES.map((c) => (
+                      <option key={c} value={c}>
+                        {c}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+                <div className="toolbar-field">
+                  <label className="toolbar-label" htmlFor="forum-draft-tags">
+                    Tags (comma separated)
+                  </label>
+                  <input
+                    id="forum-draft-tags"
+                    className="form-control"
+                    placeholder="organic, aldehydes, neet"
+                    maxLength={120}
+                    value={draft.tags}
+                    onChange={(e) => setDraft({ ...draft, tags: e.target.value })}
+                  />
+                </div>
+              </div>
 
-            <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2 border-t border-slate-800">
-              <Button variant="ghost" onClick={() => {
-                  triggerAIQuickPrompt(draft.title ? `Explain this to me before I post it on the forum: ${draft.title}. ${draft.body}` : 'Help me phrase a doubt for the discussion forum.');
-                  setIsComposing(false);
-                }}>
-                <Sparkles className="w-3.5 h-3.5" /> Ask the AI tutor first
-              </Button>
-              <div className="flex gap-2">
-                <p id="forum-title-requirement" className="self-center text-xs text-slate-500">
-                  {draft.title.trim().length < 8 ? 'Title me kam se kam 8 characters likhein to post active hoga.' : ''}
-                </p>
-                <Button variant="secondary" onClick={() => setIsComposing(false)}>
-                  Cancel
-                </Button>
-                <Button
-                  variant="primary"
-                  onClick={publish}
-                  disabled={draft.title.trim().length < 8}
-                  aria-describedby={draft.title.trim().length < 8 ? 'forum-title-requirement' : undefined}
+              <div
+                className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-3"
+                style={{ borderTop: '1px solid var(--line-soft)' }}
+              >
+                <button
+                  type="button"
+                  className="btn btn-quiet"
+                  onClick={() => {
+                    triggerAIQuickPrompt(
+                      draft.title
+                        ? `Explain this to me before I post it on the forum: ${draft.title}. ${draft.body}`
+                        : 'Help me phrase a doubt for the discussion forum.',
+                    );
+                    setIsComposing(false);
+                  }}
                 >
-                  Post thread
-                </Button>
+                  <Sparkles className="ic" aria-hidden="true" /> Ask the AI tutor first
+                </button>
+                <div className="flex items-center gap-2">
+                  <p id="forum-title-requirement" className="gb-note mb-0">
+                    {draft.title.trim().length < 8
+                      ? 'Title me kam se kam 8 characters likhein to post active hoga.'
+                      : ''}
+                  </p>
+                  <button
+                    type="button"
+                    className="btn btn-outline"
+                    onClick={() => setIsComposing(false)}
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    type="button"
+                    className="btn btn-primary"
+                    onClick={publish}
+                    disabled={draft.title.trim().length < 8}
+                    aria-describedby={
+                      draft.title.trim().length < 8 ? 'forum-title-requirement' : undefined
+                    }
+                  >
+                    Post thread
+                  </button>
+                </div>
               </div>
             </div>
           </div>
@@ -327,129 +437,215 @@ export const ForumView: React.FC = () => {
 
       {/* Thread detail */}
       {openThread && (
-        <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-start justify-center p-3 sm:p-6 overflow-y-auto" onClick={() => setOpenId(null)}>
-          <div className="w-full max-w-3xl bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl my-4" onClick={(e) => e.stopPropagation()}>
-            <div className="p-5 border-b border-slate-800 flex items-start justify-between gap-3">
+        <div
+          className="fixed inset-0 z-50 flex items-start justify-center p-3 sm:p-6 overflow-y-auto"
+          style={{ background: 'rgba(20, 30, 24, .55)' }}
+          onClick={() => setOpenId(null)}
+        >
+          <div
+            className="card-desk w-full max-w-3xl my-4"
+            style={{ padding: 0 }}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div
+              className="p-4 sm:p-5 flex items-start justify-between gap-3"
+              style={{ borderBottom: '1px solid var(--line-soft)' }}
+            >
               <div className="min-w-0">
                 <div className="flex items-center gap-2 flex-wrap">
-                  <span className="text-xs px-1.5 py-0.5 rounded bg-sky-500/15 border border-sky-500/30 text-sky-300 font-bold uppercase">{openThread.category}</span>
+                  <span className="chip chip-quiet">{openThread.category}</span>
                   {openThread.tags.map((t) => (
-                    <span key={t} className="text-xs px-1.5 py-0.5 rounded bg-slate-800 border border-slate-700 text-slate-400 font-mono inline-flex items-center gap-1">
-                      <Tag className="w-2 h-2" />{t}
+                    <span key={t} className="chip chip-quiet font-mono">
+                      <Tag className="ic" aria-hidden="true" />
+                      {t}
                     </span>
                   ))}
                 </div>
-                <h2 className="text-lg font-black text-white mt-1.5">{openThread.title}</h2>
-                <p className="text-xs text-slate-500 mt-1">
-                  {openThread.authorName} • {timeAgo(openThread.createdAt)} • {openThread.views} view{openThread.views === 1 ? '' : 's'}
+                <h2 className="card-title mt-1.5">{openThread.title}</h2>
+                <p className="gb-note mb-0 mt-1">
+                  {openThread.authorName} • {timeAgo(openThread.createdAt)} • {openThread.views}{' '}
+                  view{openThread.views === 1 ? '' : 's'}
                 </p>
               </div>
               <div className="flex items-center gap-1 shrink-0">
                 {openThread.userId === currentUser.id && (
-                  <Button variant="danger" aria-label="Delete thread" title="Delete thread" onClick={() => {
+                  <button
+                    type="button"
+                    className="btn btn-danger-text btn-sm"
+                    aria-label="Delete thread"
+                    title="Delete thread"
+                    onClick={() => {
                       deleteThread(openThread.id);
                       setOpenId(null);
-                    }}>
-                    <Trash2 className="w-4 h-4" />
-                  </Button>
+                    }}
+                  >
+                    <Trash2 className="ic" aria-hidden="true" />
+                  </button>
                 )}
-                <Button variant="ghost" aria-label="Close thread" onClick={() => setOpenId(null)}>
-                  <X className="w-5 h-5" />
-                </Button>
+                <button
+                  type="button"
+                  className="btn btn-quiet btn-sm"
+                  aria-label="Close thread"
+                  onClick={() => setOpenId(null)}
+                >
+                  <X className="ic" aria-hidden="true" />
+                </button>
               </div>
             </div>
 
-            <div className="p-5 space-y-4">
-              <p className="text-sm text-slate-200 whitespace-pre-line leading-relaxed">{openThread.body || '—'}</p>
+            <div className="p-4 sm:p-5 space-y-4">
+              <p className="whitespace-pre-line" style={{ lineHeight: 1.6 }}>
+                {openThread.body || '—'}
+              </p>
 
               <div className="flex flex-wrap items-center gap-2 pt-1">
-                <Chip selected={openThread.upvotes.includes(currentUser.id)} onClick={() => {
+                <button
+                  type="button"
+                  className={`btn btn-sm${openThread.upvotes.includes(currentUser.id) ? ' btn-primary' : ' btn-outline'}`}
+                  aria-pressed={openThread.upvotes.includes(currentUser.id)}
+                  disabled={isParent}
+                  title={isParent ? 'Parents read along — voting is for students & faculty' : 'Upvote'}
+                  onClick={() => {
                     if (!isParent) upvoteThread(openThread.id);
-                  }} disabled={isParent} title={isParent ? 'Parents read along — voting is for students & faculty' : 'Upvote'}>
-                  <ArrowBigUp className="w-3.5 h-3.5" /> {openThread.upvotes.length} found this useful
-                </Chip>
-                <Button variant="secondary" onClick={() => {
-                    triggerAIQuickPrompt(`Forum doubt: ${openThread.title}\n${openThread.body}\nExplain it step by step, then give me one similar practice question.`);
+                  }}
+                >
+                  <ArrowBigUp className="ic" aria-hidden="true" /> {openThread.upvotes.length} found
+                  this useful
+                </button>
+                <button
+                  type="button"
+                  className="btn btn-outline btn-sm"
+                  onClick={() => {
+                    triggerAIQuickPrompt(
+                      `Forum doubt: ${openThread.title}\n${openThread.body}\nExplain it step by step, then give me one similar practice question.`,
+                    );
                     setOpenId(null);
-                  }}>
-                  <Sparkles className="w-3.5 h-3.5" /> Explain to me
-                </Button>
+                  }}
+                >
+                  <Sparkles className="ic" aria-hidden="true" /> Explain to me
+                </button>
                 {!isParent && (
-                  <Button variant="secondary" onClick={() => askInChat(openThread)}>
-                    <CornerDownLeft className="w-3.5 h-3.5" /> Push to chat
-                  </Button>
+                  <button
+                    type="button"
+                    className="btn btn-outline btn-sm"
+                    onClick={() => askInChat(openThread)}
+                  >
+                    <CornerDownLeft className="ic" aria-hidden="true" /> Push to chat
+                  </button>
                 )}
               </div>
 
               {/* replies */}
-              <div className="space-y-3 pt-3 border-t border-slate-800">
-                <h3 className="text-xs font-bold uppercase tracking-wide text-slate-400">
-                  {openThread.replies?.length || 0} answer{openThread.replies?.length === 1 ? '' : 's'}
+              <div
+                className="space-y-3 pt-3"
+                style={{ borderTop: '1px solid var(--line-soft)' }}
+              >
+                <h3 className="card-eyebrow mb-0">
+                  {openThread.replies?.length || 0} answer
+                  {openThread.replies?.length === 1 ? '' : 's'}
                 </h3>
                 {(openThread.replies || [])
                   .slice()
-                  .sort((a, b) => Number(Boolean(b.isAcceptedAnswer)) - Number(Boolean(a.isAcceptedAnswer)) || b.upvotes.length - a.upvotes.length)
+                  .sort(
+                    (a, b) =>
+                      Number(Boolean(b.isAcceptedAnswer)) - Number(Boolean(a.isAcceptedAnswer)) ||
+                      b.upvotes.length - a.upvotes.length,
+                  )
                   .map((r) => (
                     <div
                       key={r.id}
-                      className={`p-3.5 rounded-xl border ${
-                        r.isAcceptedAnswer ? 'bg-emerald-950/40 border-emerald-500/40' : 'bg-slate-950 border-slate-800'
-                      }`}
+                      className="inset-panel p-3.5"
+                      style={
+                        r.isAcceptedAnswer ? { borderColor: 'var(--brand-fill)' } : undefined
+                      }
                     >
-                      <div className="flex items-center gap-2">
-                        <span className="w-6 h-6 rounded-full bg-slate-700 flex items-center justify-center text-xs font-black text-white">
+                      <div className="flex items-center gap-2 flex-wrap">
+                        <span className={`avatar av-${r.authorName.charCodeAt(0) % 6}`} aria-hidden="true">
                           {r.authorName.slice(0, 1).toUpperCase()}
                         </span>
-                        <span className="text-xs font-bold text-white">{r.authorName}</span>
-                        <span className="text-xs uppercase text-slate-500 font-bold">{r.authorRole.replace('_', ' ')}</span>
+                        <span className="text-xs" style={{ fontWeight: 700 }}>{r.authorName}</span>
+                        <span
+                          className="gb-note mb-0"
+                          style={{ textTransform: 'uppercase', letterSpacing: '.07em', fontSize: '.66rem' }}
+                        >
+                          {r.authorRole.replace('_', ' ')}
+                        </span>
                         {r.isAcceptedAnswer && (
-                          <span className="text-xs px-1.5 py-0.5 rounded bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 font-bold uppercase inline-flex items-center gap-1">
-                            <CheckCircle2 className="w-2.5 h-2.5" /> Accepted
+                          <span className="chip chip-emerald">
+                            <CheckCircle2 className="ic" aria-hidden="true" /> Accepted
                           </span>
                         )}
-                        <span className="ml-auto text-xs text-slate-500">{timeAgo(r.createdAt)}</span>
+                        <span className="ml-auto gb-note mb-0">{timeAgo(r.createdAt)}</span>
                       </div>
-                      <p className="text-[13px] text-slate-200 mt-2 whitespace-pre-line leading-relaxed">{r.text}</p>
+                      <p className="mt-2 whitespace-pre-line" style={{ lineHeight: 1.55 }}>
+                        {r.text}
+                      </p>
                       <div className="flex items-center gap-2 mt-2">
-                        <Chip selected={r.upvotes.includes(currentUser.id)} onClick={() => {
+                        <button
+                          type="button"
+                          className={`btn btn-sm${r.upvotes.includes(currentUser.id) ? ' btn-primary' : ' btn-outline'}`}
+                          aria-pressed={r.upvotes.includes(currentUser.id)}
+                          disabled={isParent}
+                          title={isParent ? 'Parents read along — voting is for students & faculty' : 'Upvote'}
+                          onClick={() => {
                             if (!isParent) upvoteReply(openThread.id, r.id);
-                          }} disabled={isParent} title={isParent ? 'Parents read along — voting is for students & faculty' : 'Upvote'}>
-                          <ArrowBigUp className="w-3 h-3" /> {r.upvotes.length}
-                        </Chip>
+                          }}
+                        >
+                          <ArrowBigUp className="ic" aria-hidden="true" /> {r.upvotes.length}
+                        </button>
                         {openThread.userId === currentUser.id && (
-                          <Button variant="success" onClick={() => acceptReply(openThread.id, r.id)}>
-                            <CheckCircle2 className="w-3 h-3" /> {r.isAcceptedAnswer ? 'Unmark' : 'Mark as answer'}
-                          </Button>
+                          <button
+                            type="button"
+                            className="btn btn-sm btn-outline"
+                            onClick={() => acceptReply(openThread.id, r.id)}
+                          >
+                            <CheckCircle2 className="ic" aria-hidden="true" />{' '}
+                            {r.isAcceptedAnswer ? 'Unmark' : 'Mark as answer'}
+                          </button>
                         )}
                       </div>
                     </div>
                   ))}
 
                 {isParent ? (
-                  <p className="text-xs text-slate-400 bg-slate-800/60 border border-slate-700 rounded-xl px-4 py-3 leading-relaxed">
-                    You’re reading along as a parent — only students and faculty can post answers here. To discuss
-                    this thread, open{' '}
-                    <Button variant="ghost" onClick={() => setCurrentView('doubt-chat')}>
+                  <p className="inset-panel p-3 gb-note mb-0">
+                    You’re reading along as a parent — only students and faculty can post answers
+                    here. To discuss this thread, open{' '}
+                    <button
+                      type="button"
+                      className="link-more"
+                      onClick={() => setCurrentView('doubt-chat')}
+                    >
                       Chat → Add Teacher
-                    </Button>{' '}
+                    </button>{' '}
                     and message your child’s teacher.
                   </p>
                 ) : (
                   <div className="flex flex-col sm:flex-row gap-2 pt-1">
                     <textarea
-                      className={`${inputCls} w-full flex-1`}
+                      className="form-control w-full flex-1"
                       rows={3}
-                      placeholder={currentUser.id ? 'Write an answer — cite the NCERT page or the formula you used.' : 'Sign in to answer'}
-                      maxLength={2000} value={replyText}
+                      placeholder={
+                        currentUser.id
+                          ? 'Write an answer — cite the NCERT page or the formula you used.'
+                          : 'Sign in to answer'
+                      }
+                      maxLength={2000}
+                      value={replyText}
                       onChange={(e) => setReplyText(e.target.value)}
+                      aria-label="Write an answer"
                     />
-                    <Button variant="primary" className="self-end" onClick={() => {
+                    <button
+                      type="button"
+                      className="btn btn-primary self-end"
+                      onClick={() => {
                         if (!replyText.trim()) return;
                         replyToThread(openThread.id, replyText);
                         setReplyText('');
-                      }}>
+                      }}
+                    >
                       Post answer
-                    </Button>
+                    </button>
                   </div>
                 )}
               </div>
