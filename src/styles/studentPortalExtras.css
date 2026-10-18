@@ -20,7 +20,7 @@
 }
 
 /* ---------- Mobile sidebar (template used Bootstrap offcanvas JS) ---------- */
-.gb-scrim {
+.stu-portal .gb-scrim {
   position: fixed;
   inset: 0;
   z-index: 1990;
@@ -1043,19 +1043,19 @@
  * and secondary is `bg-slate-800`. Remapped here, scoped to the chat root by
  * id, so no other screen inherits the change.
  * ------------------------------------------------------------------ */
-#doubt-chat-system-container .text-slate-300 { color: var(--ink-2) !important; }
-#doubt-chat-system-container .text-slate-200 { color: var(--ink) !important; }
-#doubt-chat-system-container .bg-slate-800 {
+.stu-portal #doubt-chat-system-container .text-slate-300 { color: var(--ink-2) !important; }
+.stu-portal #doubt-chat-system-container .text-slate-200 { color: var(--ink) !important; }
+.stu-portal #doubt-chat-system-container .bg-slate-800 {
   background-color: var(--surface-2) !important;
   color: var(--ink) !important;
 }
-#doubt-chat-system-container .border-slate-700 { border-color: var(--line) !important; }
-#doubt-chat-system-container .hover\:bg-slate-800:hover,
-#doubt-chat-system-container .hover\:bg-slate-700:hover {
+.stu-portal #doubt-chat-system-container .border-slate-700 { border-color: var(--line) !important; }
+.stu-portal #doubt-chat-system-container .hover\:bg-slate-800:hover,
+.stu-portal #doubt-chat-system-container .hover\:bg-slate-700:hover {
   background-color: var(--surface-3) !important;
 }
-#doubt-chat-system-container .hover\:text-white:hover { color: var(--ink) !important; }
-#doubt-chat-system-container .hover\:text-slate-200:hover { color: var(--ink) !important; }
+.stu-portal #doubt-chat-system-container .hover\:text-white:hover { color: var(--ink) !important; }
+.stu-portal #doubt-chat-system-container .hover\:text-slate-200:hover { color: var(--ink) !important; }
 
 /* ------------------------------------------------------------------
  * Chat inside the student portal
@@ -1076,7 +1076,7 @@
 @media (max-width: 991px) {
   .stu-portal .chat-frame { height: calc(100dvh - 148px); }
 }
-.stu-portal .chat-frame #doubt-chat-system-container {
+.stu-portal .chat-frame #doubt-chat-system-container  {
   height: 100%;
   min-height: 0;
   background: var(--surface);
