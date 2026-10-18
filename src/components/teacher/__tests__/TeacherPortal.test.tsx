@@ -13,6 +13,7 @@
  *      what the template's dark palette is keyed on.
  */
 import { describe, expect, it } from 'vitest';
+import { canUserAccessView } from '../../../lib/viewRoute';
 import { fireEvent, waitFor } from '@testing-library/react';
 import {
   assertCleanScreen,
@@ -92,13 +93,16 @@ describe('teacher portal — Gradebook shell', () => {
       assertLabelledByResolves();
     }
 
-    // Every destination a teacher account carries must still be reachable
-    // from the portal — the redesign replaced the shared sidebar.
+    // Every destination a school teacher actually carries must still be
+    // reachable from the portal — the redesign replaced the shared sidebar.
+    // The learner surfaces (PYQ bank, the student mock catalogue) are gone on
+    // purpose: a teacher's audience is their own batches, not an independent
+    // JEE/NEET candidate. CBT papers open from the desk, and the syllabus
+    // tracker stays.
     const destinations = [
       'Chat',
-      'PYQ Bank',
-      'Classroom Tests',
-      'Syllabus mastery',
+      'My Tests',
+      'Syllabus tracker',
       'Library',
       'Meri Books / Bikri',
       'Book Store',
@@ -114,6 +118,14 @@ describe('teacher portal — Gradebook shell', () => {
       expect(link, `portal sidebar is missing ${label}`).toBeTruthy();
     }
 
+    const sideLabels = Array.from(document.querySelectorAll('.side-link')).map((el) =>
+      (el.textContent || '').replace(/\s+/g, ' ').trim(),
+    );
+    expect(sideLabels.some((label) => label.startsWith('PYQ Bank'))).toBe(false);
+    // And the deep link is closed too — hiding a nav item alone would leave a
+    // working /?view=pyq address for a teacher.
+    expect(canUserAccessView({ role: 'teacher' } as never, 'pyq' as never)).toBe(false);
+
     // Theme toggle is the real ThemeContext control, not a decorative moon.
     const portal = document.querySelector('.gb-portal') as HTMLElement;
     const before = portal.getAttribute('data-bs-theme');
@@ -125,7 +137,7 @@ describe('teacher portal — Gradebook shell', () => {
     );
   }, 300000);
 
-  it('opens a shared teacher screen from the portal and leaves the portal shell', async () => {
+  it('opens the store inside the desk, keeping the portal frame', async () => {
     await signupConfirmed('teacher', 'gradebook.nav@example.com', 'Nav Teacher');
     await boot();
     await completeOnboarding('teacher');
@@ -139,11 +151,13 @@ describe('teacher portal — Gradebook shell', () => {
     expect(store).toBeTruthy();
     fireEvent.click(store as HTMLButtonElement);
 
-    // The real Book Store screen renders with the shared chrome; the portal
-    // shell is gone rather than stacking a second sidebar on top of it.
-    await waitFor(() => expect(document.querySelector('.gb-portal')).toBeNull(), {
+    // The store opens INSIDE the desk: the rail stays, and the screen mounts in
+    // the desk's own page slot in the template's paper scope. Dropping back to
+    // the shared dark chrome here is the regression this pins.
+    await waitFor(() => expect(document.querySelector('[data-embedded-view="book-store"]')).toBeTruthy(), {
       timeout: 20000,
     });
+    expect(document.querySelector('.gb-portal')).toBeTruthy();
     expect(document.body.textContent).toMatch(/book store/i);
     assertCleanScreen();
   }, 300000);
@@ -156,11 +170,10 @@ describe('teacher portal — Gradebook shell', () => {
       timeout: 20000,
     });
 
+    // Shared screens the desk keeps its frame around. The view id is what the
+    // embedded slot carries; the rail must survive the click either way.
     const destinations: Array<[string, any]> = [
-      ['Chat', 'doubt-chat'],
-      ['PYQ Bank', 'pyq'],
-      ['Classroom Tests', 'test-series'],
-      ['Syllabus mastery', 'syllabus'],
+      ['Syllabus tracker', 'syllabus'],
       ['Library', 'ncert'],
       ['Meri Books / Bikri', 'seller-panel'],
       ['Book Store', 'book-store'],
@@ -177,10 +190,18 @@ describe('teacher portal — Gradebook shell', () => {
       expect(link, `missing sidebar entry ${label}`).toBeTruthy();
       fireEvent.click(link as HTMLButtonElement);
 
-      // The real screen mounts, the portal shell steps aside.
-      await waitFor(() => expect(document.querySelector('.gb-portal')).toBeNull(), {
-        timeout: 20000,
-      });
+      // The screen mounts in the desk's page slot — the desk frame (and its
+      // cream paper scope) is never replaced by the legacy chrome.
+      await waitFor(
+        () => expect(document.querySelector(`[data-embedded-view="${view}"]`)).toBeTruthy(),
+        { timeout: 20000 },
+      );
+      expect(document.querySelector('.gb-portal')).toBeTruthy();
+      // Not an empty frame: the screen itself is mounted inside the slot.
+      expect(
+        (document.querySelector('[data-embedded-view]')?.textContent || '').trim().length,
+        `${label} rendered an empty desk slot`,
+      ).toBeGreaterThan(40);
       expect(window.location.search, `${label} did not route to ${view}`).toContain(`view=${view}`);
       assertCleanScreen();
 
@@ -189,5 +210,16 @@ describe('teacher portal — Gradebook shell', () => {
         timeout: 20000,
       });
     }
+
+    // Chat keeps the shared full-window treatment: a thread pins its composer
+    // to the viewport, so it cannot live inside the desk's scroll column.
+    const chat = Array.from(document.querySelectorAll<HTMLButtonElement>('.side-link')).find(
+      (button) => (button.textContent || '').replace(/\s+/g, ' ').trim().startsWith('Chat'),
+    );
+    expect(chat, 'missing sidebar entry Chat').toBeTruthy();
+    fireEvent.click(chat as HTMLButtonElement);
+    await waitFor(() => expect(document.querySelector('.gb-portal')).toBeNull(), { timeout: 20000 });
+    expect(window.location.search).toContain('view=doubt-chat');
+    assertCleanScreen();
   }, 600000);
 });

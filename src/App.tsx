@@ -174,6 +174,33 @@ const FULL_HEIGHT_VIEWS = new Set<AppView>(['doubt-chat', 'chat']);
  * render around it. These views all belong to the same portal (the `?view=`
  * alias only chooses the starting tab).
  */
+/**
+ * Screens a teacher opens from the desk's own sidebar — the community tabs, the
+ * library, the store and the syllabus tracker. They used to leave the cream
+ * frame and render under the old dark Navbar/Sidebar, which read as "the old
+ * UI came back". They now render inside the desk frame: the rail stays put and
+ * the screen keeps the template's paper scope.
+ *
+ * Deliberately absent: the exam engine (a live paper must own the whole
+ * window), the messenger (it keeps its own composer pinned to the viewport)
+ * and the legal pages (they own the page).
+ */
+const TEACHER_EMBEDDED_VIEWS = new Set<AppView>([
+  'study-groups',
+  'forum',
+  'ai-tools',
+  'friends',
+  'institutes',
+  'institute-profile',
+  'ncert',
+  'book-store',
+  'seller-panel',
+  'syllabus',
+  // Staff preview of the paper catalogue (`testFeedFor` gives staff 'all').
+  // A teacher schedules into it, so it stays theirs — inside the frame.
+  'test-series',
+]);
+
 const TEACHER_PORTAL_VIEWS = new Set<AppView>([
   'teacher-portal',
   'teacher-batches',
@@ -671,9 +698,12 @@ const AppShell: React.FC = () => {
     );
   }
 
-  if (TEACHER_PORTAL_VIEWS.has(currentView) && canUserAccessView(currentUser, currentView)) {
+  if (
+    (TEACHER_PORTAL_VIEWS.has(currentView) || TEACHER_EMBEDDED_VIEWS.has(currentView)) &&
+    canUserAccessView(currentUser, currentView)
+  ) {
     return (
-      <div className="min-h-dvh bg-slate-950 text-slate-100">
+      <div className="min-h-dvh bg-[#f3ede1] text-[#1e2a23]">
         {/* The portal replaces the shared chrome, but the honest global
             notices (sync failure, degraded session, blocked deep link) must
             still be able to speak. They render above the Gradebook shell. */}
@@ -681,7 +711,11 @@ const AppShell: React.FC = () => {
         <SessionNoticeBanner />
         <BlockedViewNotice />
         <Suspense fallback={<ViewFallback />}>
-          <TeacherDashboard initialTab={teacherInitialTab(currentView)} />
+          <TeacherDashboard
+            initialTab={teacherInitialTab(currentView)}
+            embeddedView={TEACHER_EMBEDDED_VIEWS.has(currentView) ? currentView : undefined}
+            embeddedContent={TEACHER_EMBEDDED_VIEWS.has(currentView) ? activeView : undefined}
+          />
         </Suspense>
         <OfflineIndicator />
         <AuthModal />

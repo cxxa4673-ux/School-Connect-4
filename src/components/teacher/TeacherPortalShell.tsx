@@ -1,6 +1,5 @@
 import React from 'react';
 import {
-  BookOpen,
   Building2,
   CalendarDays,
   GraduationCap,
@@ -56,6 +55,13 @@ const TAB_LABELS: Record<TeacherTab, string> = {
 
 interface TeacherPortalShellProps {
   activeTab: TeacherTab;
+  /**
+   * The shared screen the desk is holding in its page slot (community, library,
+   * store, syllabus). While one is open the rail highlights THAT link and no
+   * teaching tab — otherwise the desk would claim to be on the dashboard while
+   * showing the forum.
+   */
+  activeView?: AppView | null;
   onTabChange: (tab: TeacherTab) => void;
   onOpenChat: (channelId?: string) => void;
   onOpenView: (view: AppView) => void;
@@ -280,6 +286,7 @@ const SideLink: React.FC<{
 
 const TeacherPortalShell: React.FC<TeacherPortalShellProps> = ({
   activeTab,
+  activeView = null,
   onTabChange,
   onOpenChat,
   onOpenView,
@@ -579,14 +586,14 @@ const TeacherPortalShell: React.FC<TeacherPortalShellProps> = ({
             <p className="side-heading">Teaching</p>
             <ul className="side-list">
               <SideLink
-                active={activeTab === 'overview'}
+                active={activeView ? false : activeTab === 'overview'}
                 label="Dashboard"
                 icon="dashboard"
                 onClick={() => go('overview')}
                 tip="Dashboard"
               />
               <SideLink
-                active={activeTab === 'batches'}
+                active={activeView ? false : activeTab === 'batches'}
                 label="My Batches"
                 icon="classes"
                 count={batches.length || null}
@@ -594,7 +601,7 @@ const TeacherPortalShell: React.FC<TeacherPortalShellProps> = ({
                 tip="My batches"
               />
               <SideLink
-                active={activeTab === 'my-questions'}
+                active={activeView ? false : activeTab === 'my-questions'}
                 label="Question Bank"
                 icon="bank"
                 count={questions.length || null}
@@ -602,42 +609,42 @@ const TeacherPortalShell: React.FC<TeacherPortalShellProps> = ({
                 tip="Question bank"
               />
               <SideLink
-                active={activeTab === 'create-question'}
+                active={activeView ? false : activeTab === 'create-question'}
                 label="Add Question"
                 icon="addQuestion"
                 onClick={() => go('create-question')}
                 tip="Add question"
               />
               <SideLink
-                active={activeTab === 'create-test'}
+                active={activeView ? false : activeTab === 'create-test'}
                 label="Create Test"
                 icon="createTest"
                 onClick={() => go('create-test')}
                 tip="Create test"
               />
               <SideLink
-                active={activeTab === 'gradebook'}
+                active={activeView ? false : activeTab === 'gradebook'}
                 label="Gradebook"
                 icon="gradebook"
                 onClick={() => go('gradebook')}
                 tip="Marks grid"
               />
               <SideLink
-                active={activeTab === 'attendance'}
+                active={activeView ? false : activeTab === 'attendance'}
                 label="Attendance"
                 icon="attendance"
                 onClick={() => go('attendance')}
                 tip="Attendance register"
               />
               <SideLink
-                active={activeTab === 'assignments'}
+                active={activeView ? false : activeTab === 'assignments'}
                 label="Assignments"
                 icon="assignments"
                 onClick={() => go('assignments')}
                 tip="Coursework and rubric"
               />
               <SideLink
-                active={activeTab === 'doubts'}
+                active={activeView ? false : activeTab === 'doubts'}
                 label="Doubts"
                 icon="doubts"
                 count={doubts.length || null}
@@ -645,7 +652,7 @@ const TeacherPortalShell: React.FC<TeacherPortalShellProps> = ({
                 tip="Student doubts"
               />
               <SideLink
-                active={activeTab === 'marketplace'}
+                active={activeView ? false : activeTab === 'marketplace'}
                 label="Marketplace"
                 icon="marketplace"
                 count={listings.length || null}
@@ -667,24 +674,24 @@ const TeacherPortalShell: React.FC<TeacherPortalShellProps> = ({
                 onClick={() => onOpenChat()}
                 tip="Chat with students and parents"
               />
+              {/* The desk is a teaching surface, not a learner one. The PYQ
+                  bank and the student mock catalogue (`test-series`) used to
+                  sit here and dropped a teacher into "start this JEE mock"
+                  screens; a teacher composes papers in Create Test and reads
+                  previous-year questions while authoring one. */}
               <SideLink
-                label="PYQ Bank"
-                icon="pyq"
-                onClick={() => onOpenView('pyq')}
-                tip="Previous-year questions"
-              />
-              <SideLink
-                label="Classroom Tests"
+                label="My Tests"
                 icon="tests"
                 count={tests.length || null}
-                onClick={() => onOpenView('test-series')}
-                tip="Scheduled Test Series"
+                onClick={() => go('create-test')}
+                tip="The papers you publish, and the composer"
               />
               <SideLink
-                label="Syllabus mastery"
+                label="Syllabus tracker"
                 icon="syllabus"
                 onClick={() => onOpenView('syllabus')}
-                tip="Student syllabus mastery matrix"
+                active={activeView === 'syllabus'}
+                tip="Your students' chapter coverage"
               />
             </ul>
 
@@ -694,6 +701,7 @@ const TeacherPortalShell: React.FC<TeacherPortalShellProps> = ({
                 label="Library"
                 icon="library"
                 onClick={() => onOpenView('ncert')}
+                active={activeView === 'ncert'}
                 tip="Library and study material"
               />
               <SideLink
@@ -701,12 +709,14 @@ const TeacherPortalShell: React.FC<TeacherPortalShellProps> = ({
                 icon="seller"
                 count={listings.length || null}
                 onClick={() => onOpenView('seller-panel')}
+                active={activeView === 'seller-panel'}
                 tip="Your books and sales"
               />
               <SideLink
                 label="Book Store"
                 icon="store"
                 onClick={() => onOpenView('book-store')}
+                active={activeView === 'book-store'}
                 tip="Book Store"
               />
             </ul>
@@ -717,24 +727,28 @@ const TeacherPortalShell: React.FC<TeacherPortalShellProps> = ({
                 label="Study Groups"
                 icon="groups"
                 onClick={() => onOpenView('study-groups')}
+                active={activeView === 'study-groups'}
                 tip="Study groups"
               />
               <SideLink
                 label="Discussion Forum"
                 icon="forum"
                 onClick={() => onOpenView('forum')}
+                active={activeView === 'forum'}
                 tip="Discussion forum"
               />
               <SideLink
                 label="AI Tools"
                 icon="ai"
                 onClick={() => onOpenView('ai-tools')}
+                active={activeView === 'ai-tools'}
                 tip="AI tools"
               />
               <SideLink
                 label="Explore Institutes"
                 icon="institutes"
                 onClick={() => onOpenView('institutes')}
+                active={activeView === 'institutes'}
                 tip="Institute directory"
               />
               {isFounder && (
@@ -1061,18 +1075,7 @@ const TeacherPortalShell: React.FC<TeacherPortalShellProps> = ({
                         <UserRound className="ic" aria-hidden="true" /> My profile
                       </button>
                     </li>
-                    <li>
-                      <button
-                        type="button"
-                        className="dropdown-item"
-                        onClick={() => {
-                          setMenu(null);
-                          onOpenView('pyq');
-                        }}
-                      >
-                        <BookOpen className="ic" aria-hidden="true" /> PYQ bank
-                      </button>
-                    </li>
+
                     <li>
                       <button
                         type="button"

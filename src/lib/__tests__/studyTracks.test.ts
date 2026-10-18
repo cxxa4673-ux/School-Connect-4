@@ -204,12 +204,13 @@ describe('non-student roles are untouched by the prep track', () => {
     expect(seesPYQ(parent)).toBe(false);
   });
 
-  it('admins keep PYQ, and a teacher may read the bank they publish from', () => {
+  it('admins keep PYQ; a teacher does not — the bank is a learner surface', () => {
     expect(seesPYQ(student({ role: 'institution_admin' }))).toBe(true);
-    // G4 (the approved plan): a teacher who composes papers out of the
-    // previous years' ones must be able to OPEN the bank. The prep-track work
-    // did not decide this — it only left the legacy rule alone — so the
-    // tuition-owner branch changes it on purpose, and says so here.
-    expect(seesPYQ(student({ role: 'teacher', targetExam: 'JEE Main' }))).toBe(true);
+    // Reversed on purpose (2026-10-18). The teaching desk is for a school's
+    // own batches: a teacher composing a paper never needs "attempt this
+    // JEE Main paper", and showing it read as the wrong role. Authoring
+    // previous-year questions still works from the composer.
+    expect(seesPYQ(student({ role: 'teacher', targetExam: 'JEE Main' }))).toBe(false);
+    expect(seesPYQ(student({ role: 'teacher', targetExam: 'NEET UG' }))).toBe(false);
   });
 });

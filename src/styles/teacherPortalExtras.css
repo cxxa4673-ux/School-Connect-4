@@ -1330,3 +1330,97 @@
     width: 100%;
   }
 }
+
+/* The shared screens' standfirst under a page title. The student sheet spelled
+   this one out (`.page-sub`) and the desk did not — the community/ library
+   screens opened from the desk's own rail read it. */
+.gb-portal .page-sub {
+  margin: .55rem 0 0;
+  color: var(--ink-2);
+  font-size: 1rem;
+  line-height: 1.5;
+  max-width: 62ch;
+}
+
+/* Breathing room for a screen rendered in the desk's page slot: the desk's own
+   tab panels carry their spacing on `.gb-stack`, a foreign screen brings its
+   own, so only the seam needs a rule. */
+.gb-embedded { display: block; }
+.gb-embedded > :first-child { margin-top: 0; }
+
+/* ------------------------------------------------------------------
+ * Shared screens opened inside the desk
+ *
+ * The library, the store, the seller panel, the syllabus tracker and the
+ * community tabs were written against the student sheet. The desk carries the
+ * same tokens, so the screens only need the handful of class rules that sheet
+ * spells out and this one does not — ported here, scoped to `.gb-portal`, so
+ * the two sheets never depend on each other's load order.
+ * ------------------------------------------------------------------ */
+.gb-portal .page-title {
+  font-size: clamp(1.9rem, 1.4rem + 1.6vw, 2.6rem);
+  font-weight: 500;
+  letter-spacing: -.02em;
+  line-height: 1.08;
+  color: var(--ink);
+}
+
+.gb-portal .chip-quiet {
+  display: inline-flex;
+  padding: .15rem .5rem;
+  border-radius: 999px;
+  font-size: .7rem;
+  font-weight: 600;
+  background: var(--surface-3);
+  color: var(--muted);
+}
+.gb-portal .chip-emerald { background: #e2ecdc; color: #2f5a3d; }
+.gb-portal .chip-danger { background: var(--surface-2); color: var(--danger-ink); box-shadow: inset 0 0 0 1px var(--line); }
+.gb-portal .chip-marking { background: var(--accent-soft, #f3e0d5); color: var(--accent-ink, #8f3f1f); }
+
+/* An inset panel: a quiet surface inside a card (filter bar, hint, mini stat
+   row). Never the page-level shadow, never the card's padding. */
+.gb-portal .inset-panel {
+  background: var(--surface-2);
+  border: 1px solid var(--line-soft);
+  border-radius: 11px;
+}
+
+/* The proactive weakness notice — paper with an accent hairline. */
+.gb-portal .gb-alert-card {
+  padding: 1rem 1.15rem;
+  background: var(--surface);
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--line));
+  border-left: 3px solid var(--accent);
+  border-radius: 14px;
+}
+
+/* A hairline between two blocks that share one card. */
+.gb-portal .rule,
+.gb-portal hr.rule {
+  height: 0;
+  margin: 1.4rem 0;
+  border: 0;
+  border-top: 1px solid var(--line-soft);
+}
+
+/* Avatar tints: the community screens colour a face by index. */
+.gb-portal .av-0 { background: #dfe8d8; color: #2f4b36; }
+.gb-portal .av-1 { background: #f1dccf; color: #773a20; }
+.gb-portal .av-2 { background: #efe3c6; color: #634b1c; }
+.gb-portal .av-3 { background: #dbe4ea; color: #2b475a; }
+.gb-portal .av-4 { background: #efd9dc; color: #6b3240; }
+.gb-portal .av-5 { background: #e2e6cc; color: #475120; }
+
+/* The seller panel is a page in its own right — it brings `min-h-dvh`, its own
+   gutter and a second `.stu-portal` wrapper. Inside the desk the page slot is
+   already the page, so those three are handed back to the frame. */
+.gb-embedded .stu-portal {
+  min-height: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}

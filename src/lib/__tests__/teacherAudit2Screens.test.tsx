@@ -478,13 +478,19 @@ describe('Teacher account — Phase 2b: navigation itself', () => {
     // 2026-10-18 (Gradebook redesign): the rail was renamed with the template
     // and split into Teaching / Classroom / Publishing / Community groups. The
     // two legacy labels this list used to look for are now "Dashboard" and
-    // "Syllabus mastery"; the other destinations are unchanged. The assertion
+    // "Syllabus tracker"; the other destinations are unchanged. The assertion
     // is the same — every entry must exist and must navigate — only the words
     // on the button changed, so the list follows the rail the screenshot shows.
+    //
+    // 2026-10-18 (scope): a teacher's audience is their own school batches, so
+    // the learner-facing PYQ bank and the student mock catalogue left the rail.
+    // Classroom Tests became "My Tests" (the teacher's own composer), and the
+    // syllabus screen is the batch tracker. Nothing a school teacher actually
+    // does was dropped.
     const items = [
       'Dashboard', 'My Batches', 'Question Bank', 'Add Question', 'Create Test',
       'Gradebook', 'Attendance', 'Assignments', 'Doubts', 'Marketplace',
-      'Chat', 'PYQ Bank', 'Classroom Tests', 'Syllabus mastery', 'Library',
+      'Chat', 'My Tests', 'Syllabus tracker', 'Library',
       'Meri Books / Bikri', 'Book Store',
       'Study Groups', 'Discussion Forum', 'AI Tools',
     ];

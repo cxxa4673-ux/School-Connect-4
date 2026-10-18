@@ -42,7 +42,7 @@
   "src/components/teacher/TeacherDoubts.tsx": 5,
   "src/components/teacher/TeacherGradebook.tsx": 6,
   "src/components/teacher/TeacherOverview.tsx": 21,
-  "src/components/teacher/TeacherPortalShell.tsx": 21,
+  "src/components/teacher/TeacherPortalShell.tsx": 20,
   "src/components/teacher/TeacherQuestionBank.tsx": 10,
   "src/components/test-engine/TestSeriesList.tsx": 9
 }

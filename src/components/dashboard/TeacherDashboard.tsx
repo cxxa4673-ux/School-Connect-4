@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useHydratedQuestions } from '../../lib/useHydratedQuestions';
 import { useApp } from '../../context/AppContext';
+import type { AppView } from '../../context/AppContext';
 import { Question, Test, ResourceItem, Batch, EnrolledStudent } from '../../types';
 import { validateMarketplaceItem, validateQuestion } from '../../lib/validate';
 import { primarySubject } from '../../lib/teacherSubject';
@@ -90,7 +91,6 @@ import {
 import { avatarSrc } from '../../lib/avatar';
 import { isOwnerTeacher, hasTeachCap } from '../../lib/designations';
 import type { TeachCap } from '../../lib/designations';
-import { QuestionBankManager } from '../admin/QuestionBankManager';
 import { PortalSwitcher } from './PortalSwitcher';
 import { BecomeFounderCard } from './BecomeFounderCard';
 import { RichText } from '../../utils/mathRenderer';
@@ -119,6 +119,15 @@ import TeacherBatches from '../teacher/TeacherBatches';
 import TeacherDoubts from '../teacher/TeacherDoubts';
 
 interface TeacherDashboardProps {
+  /**
+   * A shared screen opened from the desk's own sidebar (community, library,
+   * store, syllabus, chat…). The desk keeps its cream frame and renders this
+   * screen in the page slot instead of the tab panels, so a teacher never drops
+   * back into the old dark shell half-way through a click.
+   */
+  embeddedContent?: React.ReactNode;
+  /** The view inside `embeddedContent`; null for the normal tabbed desk. */
+  embeddedView?: string;
   initialTab?:
     | 'overview'
     | 'batches'
@@ -131,6 +140,8 @@ interface TeacherDashboardProps {
 
 export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
   initialTab = 'overview',
+  embeddedContent,
+  embeddedView,
 }) => {
   const {
     currentUser,
@@ -1011,6 +1022,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
     <PageLoadFade>
       <TeacherPortalShell
         activeTab={activeTab as TeacherTab}
+        activeView={(embeddedView as AppView | undefined) || null}
         onTabChange={(tab) => setActiveTab(tab)}
         onOpenChat={(channelId) => {
           if (channelId) setActiveChannelId(channelId);
@@ -1036,7 +1048,18 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
         batchFilter={batchFilter}
         onBatchFilterChange={setBatchFilter}
       >
-        {activeTab === 'overview' && (
+        {embeddedContent ? (
+          /* Rendered straight into the desk's page slot: `.gb-portal` already
+             carries the template's page/card/chip/table rules under its own
+             scope, so the screen keeps the cream sheet without nesting a
+             second portal wrapper (which would repaint a white block and
+             re-run the Bootstrap reset inside the desk). */
+          <div className="gb-embedded" data-embedded-view={embeddedView || ''}>
+            {embeddedContent}
+          </div>
+        ) : null}
+
+        {!embeddedContent && activeTab === 'overview' && (
           <TeacherOverview
             currentUser={currentUser}
             isLinkedToInstitution={isLinkedToInstitution}
@@ -1079,7 +1102,11 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
               setLibraryManageIntent({ contentType: 'Book', publishToStore: true });
               setCurrentView('ncert' as never);
             }}
-            openClassroomTests={() => setCurrentView('test-series' as never)}
+            // A teacher opens their own test desk here. The student catalogue
+            // (`test-series`) is where a LEARNER sits a paper — sending a
+            // faculty member there gave them "Start test" buttons on public
+            // mock papers, which is not theirs to take.
+            openClassroomTests={() => setActiveTab('create-test')}
             previewTest={(test) => startCBTTest(test)}
             founderSlot={<BecomeFounderCard />}
           />
@@ -1098,7 +1125,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
           also teaches only sees the halves its designation grants, so a tab can
           never lead to a screen the guard would bounce.
         */}
-        <div className="gb-tabbar">
+        {!embeddedContent && <div className="gb-tabbar">
           <div className="seg seg-sm" role="tablist" aria-label="Faculty portal sections">
             {([
               { id: 'overview', label: 'Dashboard', count: null as number | null, cap: null },
@@ -1128,9 +1155,9 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                 </button>
               ))}
           </div>
-        </div>
+        </div>}
 
-        {activeTab !== 'overview' && (
+        {!embeddedContent && activeTab !== 'overview' && (
           <TeacherPageHead
             tab={activeTab as TeacherTab}
             institutionName={isLinkedToInstitution ? linkedInstitutionName : ''}
@@ -1146,7 +1173,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
         )}
 
         {/* Tab: Batches */}
-        {activeTab === 'batches' && (
+        {!embeddedContent && activeTab === 'batches' && (
           <TeacherBatches
             batches={
               myBatches.length
@@ -1180,7 +1207,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
         )}
 
         {/* Tab: Gradebook (derived from submitted attempts) */}
-        {activeTab === 'gradebook' && (
+        {!embeddedContent && activeTab === 'gradebook' && (
           <TeacherGradebook
             batches={
               myBatches.length
@@ -1198,7 +1225,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
         )}
 
         {/* Tab: Attendance register (per-account local record) */}
-        {activeTab === 'attendance' && (
+        {!embeddedContent && activeTab === 'attendance' && (
           <TeacherAttendance
             batches={
               myBatches.length
@@ -1214,7 +1241,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
         )}
 
         {/* Tab: Assignments + rubric */}
-        {activeTab === 'assignments' && (
+        {!embeddedContent && activeTab === 'assignments' && (
           <TeacherAssignments
             batches={
               myBatches.length
@@ -1230,7 +1257,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
         )}
 
         {/* Tab: Doubts */}
-        {activeTab === 'doubts' && (
+        {!embeddedContent && activeTab === 'doubts' && (
           <TeacherDoubts
             doubts={openDoubts.map((channel) => ({
               id: channel.id,
@@ -1250,7 +1277,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
         )}
 
         {/* Tab 2: Create Question Form */}
-        {activeTab === 'create-question' && (
+        {!embeddedContent && activeTab === 'create-question' && (
           <div className="card-desk gb-form-card">
             <h2 className="card-title gb-form-title">
               <Plus className="ic" />
@@ -1724,7 +1751,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
           picker, which is read-only by design (you tick questions to include).
           A teacher who published a question with a wrong answer key had no way
           to fix it and no way to withdraw it. */}
-        {activeTab === 'my-questions' && (
+        {!embeddedContent && activeTab === 'my-questions' && (
           <TeacherQuestionBank
             questions={myQuestionList}
             tests={myTests}
@@ -1735,7 +1762,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
         )}
 
         {/* Tab: Create Test (compose from question bank) */}
-        {activeTab === 'create-test' && (
+        {!embeddedContent && activeTab === 'create-test' && (
           <div className="gb-stack">
             <div className="gb-row-between">
               <h2 className="card-title gb-form-title">
@@ -1747,9 +1774,12 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
               </span>
             </div>
 
-            {/* Ready-made papers (official JEE Main PYQs with solutions, NEET
-                practice sets) — one click fills the bank below with them. */}
-            <QuestionBankManager />
+            {/* No bank installer here. That panel seeds the SHARED exam bank
+                (JEE Main / WBJEE papers, NEET-UG sets) for independent
+                candidates — an admin/owner decision that lives in the admin
+                console and the campus dashboard. A school teacher composes
+                from their own questions, so the composer starts where their
+                work does. */}
 
             {/* FIX(M9): same hardcoded-green problem as the question banner. */}
             {createTestMsg && (
@@ -2278,7 +2308,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
         )}
 
         {/* Tab 3: Marketplace */}
-        {activeTab === 'marketplace' && (
+        {!embeddedContent && activeTab === 'marketplace' && (
           <div className="gb-stack">
             {/* Every other tab opens with a heading that says where you are;
                 this one opened straight onto a yellow advisory banner, so the
