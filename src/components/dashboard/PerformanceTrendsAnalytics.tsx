@@ -251,64 +251,64 @@ export const PerformanceTrendsAnalytics: React.FC = () => {
     if (active && payload && payload.length) {
       const data = payload[0].payload;
       return (
-        <div className="bg-slate-900/95 border border-slate-700/80 rounded-xl p-3.5 shadow-2xl backdrop-blur-md text-xs space-y-2 min-w-[200px]">
-          <div className="border-b border-slate-800 pb-1.5">
-            <p className="font-bold text-white text-sm leading-tight">{data.fullTitle}</p>
-            <span className="text-xs text-slate-400 font-mono flex items-center gap-1 mt-0.5">
-              <Calendar className="w-3 h-3 text-slate-500" />
+        <div className="bg-[var(--surface)] border border-[var(--line)] rounded-xl p-3.5 shadow-2xl backdrop-blur-md text-xs space-y-2 min-w-[200px]">
+          <div className="border-b border-[var(--line)] pb-1.5">
+            <p className="font-bold text-[var(--ink)] text-sm leading-tight">{data.fullTitle}</p>
+            <span className="text-xs text-[var(--muted)] font-mono flex items-center gap-1 mt-0.5">
+              <Calendar className="w-3 h-3 text-[var(--muted)]" />
               {data.fullDate}
             </span>
           </div>
 
-          <div className="grid grid-cols-2 gap-2 text-slate-300">
+          <div className="grid grid-cols-2 gap-2 text-[var(--ink-2)]">
             <div>
-              <span className="text-xs text-slate-400 block">Score</span>
-              <span className="font-mono font-bold text-blue-400 text-sm">
-                {data.score} <span className="text-xs text-slate-500">/ {data.maxScore}</span>
+              <span className="text-xs text-[var(--muted)] block">Score</span>
+              <span className="font-mono font-bold text-[var(--brand-ink)] text-sm">
+                {data.score} <span className="text-xs text-[var(--muted)]">/ {data.maxScore}</span>
               </span>
             </div>
             <div>
-              <span className="text-xs text-slate-400 block">Accuracy</span>
-              <span className="font-mono font-bold text-emerald-400 text-sm">
+              <span className="text-xs text-[var(--muted)] block">Accuracy</span>
+              <span className="font-mono font-bold text-[var(--brand-ink)] text-sm">
                 {data.accuracy}%
               </span>
             </div>
             <div>
-              <span className="text-xs text-slate-400 block">Percentile</span>
-              <span className="font-mono font-bold text-purple-400 text-sm">
+              <span className="text-xs text-[var(--muted)] block">Percentile</span>
+              <span className="font-mono font-bold text-[var(--phys)] text-sm">
                 {data.percentile ? `${data.percentile} %ile` : 'N/A'}
               </span>
             </div>
             <div>
-              <span className="text-xs text-slate-400 block">Time Spent</span>
-              <span className="font-mono font-bold text-amber-300 text-sm">
+              <span className="text-xs text-[var(--muted)] block">Time Spent</span>
+              <span className="font-mono font-bold text-[var(--warn-ink)] text-sm">
                 {data.timeSpentMin} min
               </span>
             </div>
           </div>
 
           {metricMode === 'subject' && (
-            <div className="pt-1.5 border-t border-slate-800/80 space-y-1 text-xs">
+            <div className="pt-1.5 border-t border-[var(--line)] space-y-1 text-xs">
               <div className="flex justify-between">
-                <span className="text-cyan-400">Physics:</span>
-                <span className="font-mono font-bold text-white">{data.physicsScore} pts</span>
+                <span className="text-[var(--brand-ink)]">Physics:</span>
+                <span className="font-mono font-bold text-[var(--ink)]">{data.physicsScore} pts</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-emerald-400">Chemistry:</span>
-                <span className="font-mono font-bold text-white">{data.chemistryScore} pts</span>
+                <span className="text-[var(--brand-ink)]">Chemistry:</span>
+                <span className="font-mono font-bold text-[var(--ink)]">{data.chemistryScore} pts</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-purple-400">Mathematics:</span>
-                <span className="font-mono font-bold text-white">{data.mathScore} pts</span>
+                <span className="text-[var(--phys)]">Mathematics:</span>
+                <span className="font-mono font-bold text-[var(--ink)]">{data.mathScore} pts</span>
               </div>
               <div className="flex justify-between">
                 <span className="text-lime-400">Biology:</span>
-                <span className="font-mono font-bold text-white">{data.biologyScore} pts</span>
+                <span className="font-mono font-bold text-[var(--ink)]">{data.biologyScore} pts</span>
               </div>
             </div>
           )}
 
-          <div className="pt-1 text-xs text-slate-500 text-center italic">
+          <div className="pt-1 text-xs text-[var(--muted)] text-center italic">
             Click data point to inspect scorecard
           </div>
         </div>
@@ -318,22 +318,22 @@ export const PerformanceTrendsAnalytics: React.FC = () => {
   };
 
   return (
-    <div className="p-5 rounded-2xl bg-gradient-to-b from-slate-900/90 to-slate-950 border border-slate-800 shadow-xl space-y-5">
+    <div className="card-desk space-y-5">
       {/* Header section with title & controls */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
-            <div className="w-7 h-7 rounded-lg bg-blue-500/10 border border-blue-500/30 flex items-center justify-center text-blue-400">
+            <div className="w-7 h-7 rounded-lg bg-[var(--brand-soft)] border border-[var(--brand)] flex items-center justify-center text-[var(--brand-ink)]">
               <TrendingUp className="w-4 h-4" />
             </div>
-            <h2 className="text-base sm:text-lg font-black text-white tracking-tight flex items-center gap-2">
+            <h2 className="text-base sm:text-lg font-black text-[var(--ink)] tracking-tight flex items-center gap-2">
               <span>Test Performance Trends</span>
-              <span className="text-xs px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-300 border border-blue-500/30 font-semibold font-mono">
+              <span className="text-xs px-2 py-0.5 rounded-full bg-[var(--brand-soft)] text-[var(--brand-ink)] border border-[var(--brand)] font-semibold font-mono">
                 {currentExam} Analytics
               </span>
             </h2>
           </div>
-          <p className="text-xs text-slate-400">
+          <p className="text-xs text-[var(--muted)]">
             Real-time visual trajectory of your test scores, percentile climb, and subject mastery over time.
           </p>
         </div>
@@ -346,13 +346,13 @@ export const PerformanceTrendsAnalytics: React.FC = () => {
             loading={isRefreshing}
             title={isDevPanelEnabled() ? 'Pull latest attempt logs from Supabase' : 'Refresh with your latest test attempts'}
           >
-            <RefreshCw className={`w-3.5 h-3.5 ${isRefreshing ? 'animate-spin text-blue-400' : ''}`} aria-hidden="true" />
+            <RefreshCw className={`w-3.5 h-3.5 ${isRefreshing ? 'animate-spin text-[var(--brand-ink)]' : ''}`} aria-hidden="true" />
             <span className="hidden xs:inline">{isRefreshing ? 'Syncing...' : 'Sync Data'}</span>
           </Button>
-          {refreshError && <p role="alert" className="text-xs text-rose-300">{refreshError}</p>}
+          {refreshError && <p role="alert" className="text-xs text-[var(--danger)]">{refreshError}</p>}
 
           {/* Time range selector */}
-          <div className="flex items-center bg-slate-950/80 p-0.5 rounded-lg border border-slate-800 text-xs font-medium">
+          <div className="flex items-center bg-[var(--surface)] p-0.5 rounded-lg border border-[var(--line)] text-xs font-medium">
             <Chip
               selected={timeRange === 'recent5'}
               onClick={() => setTimeRange('recent5')}
@@ -378,73 +378,73 @@ export const PerformanceTrendsAnalytics: React.FC = () => {
       {/* Aggregate KPI ribbon */}
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 pt-1">
         <div className="inset-panel p-3 rounded-xl border">
-          <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider block">Average Score</span>
+          <span className="text-xs font-semibold text-[var(--muted)] uppercase tracking-wider block">Average Score</span>
           <div className="flex items-baseline gap-1 mt-1">
-            <span className="text-lg font-black text-blue-400 font-mono">{aggregateStats.avgScore}</span>
-            <span className="text-xs text-slate-500 font-mono">pts</span>
+            <span className="text-lg font-black text-[var(--brand-ink)] font-mono">{aggregateStats.avgScore}</span>
+            <span className="text-xs text-[var(--muted)] font-mono">pts</span>
           </div>
         </div>
 
         <div className="inset-panel p-3 rounded-xl border">
-          <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider block">Avg Accuracy</span>
+          <span className="text-xs font-semibold text-[var(--muted)] uppercase tracking-wider block">Avg Accuracy</span>
           <div className="flex items-baseline gap-1 mt-1">
-            <span className="text-lg font-black text-emerald-400 font-mono">{aggregateStats.avgAccuracy}%</span>
-            <span className="text-xs text-slate-500 font-mono">correct</span>
+            <span className="text-lg font-black text-[var(--brand-ink)] font-mono">{aggregateStats.avgAccuracy}%</span>
+            <span className="text-xs text-[var(--muted)] font-mono">correct</span>
           </div>
         </div>
 
         <div className="inset-panel p-3 rounded-xl border">
-          <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider block">Peak Percentile</span>
+          <span className="text-xs font-semibold text-[var(--muted)] uppercase tracking-wider block">Peak Percentile</span>
           <div className="flex items-baseline gap-1 mt-1">
-            <span className="text-lg font-black text-purple-400 font-mono">
+            <span className="text-lg font-black text-[var(--phys)] font-mono">
               {aggregateStats.bestPercentile > 0 ? `${aggregateStats.bestPercentile}` : '--'}
             </span>
-            <span className="text-xs text-slate-500 font-mono">%ile</span>
+            <span className="text-xs text-[var(--muted)] font-mono">%ile</span>
           </div>
         </div>
 
         <div className="inset-panel p-3 rounded-xl border">
-          <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider block">Growth Rate</span>
+          <span className="text-xs font-semibold text-[var(--muted)] uppercase tracking-wider block">Growth Rate</span>
           <div className="flex items-baseline gap-1 mt-1">
             <span
               className={`text-lg font-black font-mono ${
-                aggregateStats.growthRate >= 0 ? 'text-emerald-400' : 'text-rose-400'
+                aggregateStats.growthRate >= 0 ? 'text-[var(--brand-ink)]' : 'text-[var(--danger)]'
               }`}
             >
               {aggregateStats.growthRate >= 0 ? `+${aggregateStats.growthRate}%` : `${aggregateStats.growthRate}%`}
             </span>
-            <ArrowUpRight className="w-3.5 h-3.5 text-emerald-400" />
+            <ArrowUpRight className="w-3.5 h-3.5 text-[var(--brand-ink)]" />
           </div>
         </div>
 
         <div className="card-desk col-span-2 sm:col-span-1 p-3 rounded-xl border flex flex-col justify-between">
-          <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider block">Completed Tests</span>
+          <span className="text-xs font-semibold text-[var(--muted)] uppercase tracking-wider block">Completed Tests</span>
           <div className="flex items-baseline gap-1.5 mt-1">
-            <span className="text-lg font-black text-white font-mono">{aggregateStats.totalTests}</span>
-            <span className="text-xs text-slate-400">sessions recorded</span>
+            <span className="text-lg font-black text-[var(--ink)] font-mono">{aggregateStats.totalTests}</span>
+            <span className="text-xs text-[var(--muted)]">sessions recorded</span>
           </div>
         </div>
       </div>
 
       {/* Mode switcher tabs */}
-      <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 border-b border-slate-800">
+      <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 border-b border-[var(--line)]">
         <Chip selected={metricMode === 'score'} onClick={() => setMetricMode('score')}>
-          <Award className="w-3.5 h-3.5 text-blue-400" aria-hidden="true" />
+          <Award className="w-3.5 h-3.5 text-[var(--brand-ink)]" aria-hidden="true" />
           <span>Total Score Trajectory</span>
         </Chip>
 
         <Chip selected={metricMode === 'accuracy'} onClick={() => setMetricMode('accuracy')}>
-          <Target className="w-3.5 h-3.5 text-emerald-400" aria-hidden="true" />
+          <Target className="w-3.5 h-3.5 text-[var(--brand-ink)]" aria-hidden="true" />
           <span>Accuracy Trend (%)</span>
         </Chip>
 
         <Chip selected={metricMode === 'percentile'} onClick={() => setMetricMode('percentile')}>
-          <Zap className="w-3.5 h-3.5 text-purple-400" aria-hidden="true" />
+          <Zap className="w-3.5 h-3.5 text-[var(--phys)]" aria-hidden="true" />
           <span>Percentile Climb</span>
         </Chip>
 
         <Chip selected={metricMode === 'subject'} onClick={() => setMetricMode('subject')}>
-          <BarChart2 className="w-3.5 h-3.5 text-amber-400" aria-hidden="true" />
+          <BarChart2 className="w-3.5 h-3.5 text-[var(--warn-ink)]" aria-hidden="true" />
           <span>Subject Breakdown</span>
         </Chip>
       </div>
@@ -453,12 +453,12 @@ export const PerformanceTrendsAnalytics: React.FC = () => {
       <div className="w-full h-72 sm:h-80 pt-2">
         {chartData.length === 0 ? (
           <div className="card-desk w-full h-full flex flex-col items-center justify-center text-center p-6 border border-dashed rounded-xl space-y-3">
-            <div className="w-12 h-12 rounded-full bg-slate-800 flex items-center justify-center text-slate-500">
+            <div className="w-12 h-12 rounded-full bg-[var(--surface-2)] flex items-center justify-center text-[var(--muted)]">
               <TrendingUp className="w-6 h-6" />
             </div>
             <div>
-              <p className="text-sm font-bold text-white">No Test Attempts Logged Yet</p>
-              <p className="text-xs text-slate-400 max-w-sm mt-1">
+              <p className="text-sm font-bold text-[var(--ink)]">No Test Attempts Logged Yet</p>
+              <p className="text-xs text-[var(--muted)] max-w-sm mt-1">
                 Take your first CBT mock test to activate real-time performance curves, accuracy analytics, and percentile growth tracking.
               </p>
             </div>
@@ -635,12 +635,12 @@ export const PerformanceTrendsAnalytics: React.FC = () => {
           {/* Radar: per-subject accuracy */}
           <div className="card-desk p-4 rounded-xl border">
             <div className="flex items-center gap-2 mb-1">
-              <Award className="w-4 h-4 text-cyan-400" />
-              <h3 className="text-xs font-bold text-white uppercase tracking-wide">
+              <Award className="w-4 h-4 text-[var(--brand-ink)]" />
+              <h3 className="text-xs font-bold text-[var(--ink)] uppercase tracking-wide">
                 Subject Mastery
               </h3>
             </div>
-            <p className="text-xs text-slate-400 mb-1">Average accuracy by subject across your tests.</p>
+            <p className="text-xs text-[var(--muted)] mb-1">Average accuracy by subject across your tests.</p>
             <div className="w-full h-56">
               <ResponsiveContainer width="100%" height="100%">
                 <RadarChart data={subjectMastery} outerRadius="72%">
@@ -675,8 +675,8 @@ export const PerformanceTrendsAnalytics: React.FC = () => {
           {/* Smart insights */}
           <div className="card-desk p-4 rounded-xl border">
             <div className="flex items-center gap-2 mb-3">
-              <Sparkles className="w-4 h-4 text-amber-400" />
-              <h3 className="text-xs font-bold text-white uppercase tracking-wide">
+              <Sparkles className="w-4 h-4 text-[var(--warn-ink)]" />
+              <h3 className="text-xs font-bold text-[var(--ink)] uppercase tracking-wide">
                 Smart Insights
               </h3>
             </div>
@@ -686,10 +686,10 @@ export const PerformanceTrendsAnalytics: React.FC = () => {
                   key={i}
                   className={`flex items-start gap-2.5 p-2.5 rounded-lg border text-xs leading-relaxed ${
                     ins.tone === 'good'
-                      ? 'bg-emerald-950/30 border-emerald-500/25 text-emerald-200'
+                      ? 'bg-[var(--ok-soft)] border-[var(--line-2)] text-[var(--brand-ink)]'
                       : ins.tone === 'warn'
-                      ? 'bg-amber-950/30 border-amber-500/25 text-amber-200'
-                      : 'bg-blue-950/30 border-blue-500/25 text-blue-200'
+                      ? 'bg-[var(--warn-soft)] border-[var(--line-2)] text-[var(--warn-ink)]'
+                      : 'bg-[var(--brand-soft)] border-[var(--brand)] text-[var(--brand-ink)]'
                   }`}
                 >
                   {ins.tone === 'good' ? (
@@ -703,26 +703,26 @@ export const PerformanceTrendsAnalytics: React.FC = () => {
                 </div>
               ))}
               {insights.length === 0 && (
-                <p className="text-xs text-slate-400">Take a couple more tests to unlock tailored insights.</p>
+                <p className="text-xs text-[var(--muted)]">Take a couple more tests to unlock tailored insights.</p>
               )}
 
               {/* Quick consistency stats */}
-              <div className="grid grid-cols-3 gap-2 pt-2 border-t border-slate-800">
+              <div className="grid grid-cols-3 gap-2 pt-2 border-t border-[var(--line)]">
                 <div className="text-center">
-                  <div className="text-sm font-black text-cyan-300 font-mono">{chartData.length}</div>
-                  <div className="text-xs text-slate-500 uppercase">tests</div>
+                  <div className="text-sm font-black text-[var(--brand-ink)] font-mono">{chartData.length}</div>
+                  <div className="text-xs text-[var(--muted)] uppercase">tests</div>
                 </div>
                 <div className="text-center">
-                  <div className="text-sm font-black text-emerald-300 font-mono">
+                  <div className="text-sm font-black text-[var(--brand-ink)] font-mono">
                     {chartData.reduce((s, d) => s + d.correct, 0)}
                   </div>
-                  <div className="text-xs text-slate-500 uppercase">correct</div>
+                  <div className="text-xs text-[var(--muted)] uppercase">correct</div>
                 </div>
                 <div className="text-center">
-                  <div className="text-sm font-black text-amber-300 font-mono">
+                  <div className="text-sm font-black text-[var(--warn-ink)] font-mono">
                     {Math.round(chartData.reduce((s, d) => s + d.timeSpentMin, 0) / Math.max(1, chartData.length))}
                   </div>
-                  <div className="text-xs text-slate-500 uppercase">avg min/test</div>
+                  <div className="text-xs text-[var(--muted)] uppercase">avg min/test</div>
                 </div>
               </div>
             </div>
@@ -732,9 +732,9 @@ export const PerformanceTrendsAnalytics: React.FC = () => {
 
       {/* Footer hint & quick actions */}
       {chartData.length > 0 && (
-        <div className="pt-2 border-t border-slate-800/80 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs text-slate-400">
+        <div className="pt-2 border-t border-[var(--line)] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs text-[var(--muted)]">
           <div className="flex items-center gap-2 text-xs">
-            <Sparkles className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+            <Sparkles className="w-3.5 h-3.5 text-[var(--warn-ink)] shrink-0" />
             <span>
               Tip: Click any data point on the chart to review the complete answer key and AI diagnostics.
             </span>

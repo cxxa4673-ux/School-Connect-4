@@ -94,7 +94,7 @@ function Builder({ questionBank, initialFilters, startExpanded = false }: Builde
       >
         <button
           type="button"
-          className={secondary}
+          className="btn btn-outline"
           aria-expanded={open}
           onClick={() => setOpen(!open)}
         >
@@ -278,7 +278,7 @@ function Builder({ questionBank, initialFilters, startExpanded = false }: Builde
             <div className="flex flex-wrap gap-2">
               <button
                 type="button"
-                className={button}
+                className="btn btn-primary"
                 disabled={!matches.length}
                 onClick={run}
               >
@@ -286,7 +286,7 @@ function Builder({ questionBank, initialFilters, startExpanded = false }: Builde
               </button>
               <button
                 type="button"
-                className={secondary}
+                className="btn btn-outline"
                 onClick={() => {
                   const problem = validateTemplate(config, matches.length);
                   if (problem) {
