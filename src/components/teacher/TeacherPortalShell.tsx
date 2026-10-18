@@ -385,6 +385,11 @@ const TeacherPortalShell: React.FC<TeacherPortalShellProps> = ({
   }, []);
 
   const go = (tab: TeacherTab) => {
+    /* An embedded screen (chat, store, library, …) owns the page slot. Without
+       clearing it here the rail looked dead: the tab state changed underneath,
+       but the embedded view stayed on screen, so clicking Dashboard while in
+       the Book Store appeared to do nothing. */
+    if (activeView) onOpenView('dashboard');
     onTabChange(tab);
     setDrawerOpen(false);
     setMenu(null);

@@ -163,6 +163,35 @@ describe('teacher portal — Gradebook shell', () => {
     assertCleanScreen();
   }, 300000);
 
+  it('leaves an embedded screen when the rail asks for a tab', async () => {
+    await signupConfirmed('teacher', 'gradebook.escape@example.com', 'Escape Teacher');
+    await boot();
+    await completeOnboarding('teacher');
+    await waitFor(() => expect(document.querySelector('.gb-portal')).toBeTruthy(), {
+      timeout: 20000,
+    });
+
+    const railButton = (label: string) =>
+      Array.from(document.querySelectorAll<HTMLButtonElement>('.side-link')).find((button) =>
+        (button.textContent || '').replace(/\s+/g, ' ').trim().startsWith(label),
+      );
+
+    fireEvent.click(railButton('Book Store') as HTMLButtonElement);
+    await waitFor(
+      () => expect(document.querySelector('[data-embedded-view="book-store"]')).toBeTruthy(),
+      { timeout: 20000 },
+    );
+
+    // The rail must stay usable while an embedded screen is up. Before this,
+    // `go(tab)` changed the hidden tab and left the store on screen, so the
+    // whole sidebar read as dead.
+    fireEvent.click(railButton('My Batches') as HTMLButtonElement);
+    await waitFor(() => expect(pageTitle()).toMatch(/My batches\./i), { timeout: 20000 });
+    expect(document.querySelector('[data-embedded-view="book-store"]')).toBeNull();
+    expect(document.querySelector('.gb-embedded')).toBeNull();
+    assertCleanScreen();
+  }, 300000);
+
   it('opens Chat inside the desk, keeping the portal frame', async () => {
     await signupConfirmed('teacher', 'gradebook.chat@example.com', 'Chat Teacher');
     await boot();
