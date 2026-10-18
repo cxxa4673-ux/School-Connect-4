@@ -24,6 +24,7 @@ import {
 } from '../../lib/teacherRecords';
 import { teacherSubjectTone } from './TeacherPortalShell';
 import type { TeacherDoubt, TeacherTab } from './TeacherPortalShell';
+import TeacherAttendance from './TeacherAttendance';
 
 interface TeacherOverviewProps {
   currentUser: UserProfile;
@@ -226,7 +227,7 @@ const TeacherOverview: React.FC<TeacherOverviewProps> = ({
   const innerH = chartH - chartPad.t - chartPad.b;
   const yAt = (value: number) => chartPad.t + innerH - (value / 100) * innerH;
   const barSlot = innerW / Math.max(1, averageRows.length);
-  const barW = Math.min(40, barSlot * 0.62);
+  const barW = Math.min(24, barSlot * 0.55);
   const columnPath = (x: number, y: number, width: number, height: number) => {
     if (height <= 0) return '';
     const radius = Math.min(4, height, width / 2);
@@ -691,7 +692,7 @@ const TeacherOverview: React.FC<TeacherOverviewProps> = ({
           </section>
         </div>
 
-        <div className="col-xl-12">
+        <div className="col-xl-8">
           <section className="card-desk h-100" aria-labelledby="tools-title">
             <header className="card-desk-head">
               <div>
@@ -766,7 +767,7 @@ const TeacherOverview: React.FC<TeacherOverviewProps> = ({
           </section>
         </div>
 
-        <div className="col-xl-5">
+        <div className="col-xl-4">
           <section className="card-desk h-100" aria-labelledby="next-title">
             <header className="card-desk-head">
               <div>
@@ -887,7 +888,7 @@ const TeacherOverview: React.FC<TeacherOverviewProps> = ({
           </section>
         </div>
 
-        <div className="col-xl-7">
+        <div className="col-xl-5">
           <section className="card-desk h-100" aria-labelledby="avg-title">
             <header className="card-desk-head">
               <div>
@@ -1082,8 +1083,6 @@ const TeacherOverview: React.FC<TeacherOverviewProps> = ({
                     <thead>
                       <tr>
                         <th scope="col">Class</th>
-                        <th scope="col">Students</th>
-                        <th scope="col">Attempts</th>
                         <th scope="col">Average</th>
                         <th scope="col">Target</th>
                       </tr>
@@ -1092,9 +1091,7 @@ const TeacherOverview: React.FC<TeacherOverviewProps> = ({
                       {averageRows.map((row) => (
                         <tr key={row.id}>
                           <th scope="row">{row.name}</th>
-                          <td>{row.students}</td>
-                          <td>{row.attempts}</td>
-                          <td>{row.average === null ? '—' : `${row.average}%`}</td>
+                          <td>{row.average === null ? 'No attempts yet' : `${row.average}%`}</td>
                           <td>{classTarget}%</td>
                         </tr>
                       ))}
@@ -1120,6 +1117,15 @@ const TeacherOverview: React.FC<TeacherOverviewProps> = ({
               </figure>
             )}
           </section>
+        </div>
+
+        <div className="col-xl-7">
+          <TeacherAttendance
+            batches={batches}
+            students={students}
+            currentUser={currentUser}
+            variant="card"
+          />
         </div>
       </div>
 

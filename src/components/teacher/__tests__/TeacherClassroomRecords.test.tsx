@@ -16,8 +16,12 @@ import React from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 
+const signedIn = { currentUser: { id: 'teacher-1', name: 'Tanay Teacher', role: 'teacher' } };
 vi.mock('../../../context/AppContext', () => ({
-  useApp: () => ({ currentUser: { id: 'teacher-1', name: 'Tanay Teacher', role: 'teacher' } }),
+  useApp: () => signedIn,
+  // The shared register card reads the teacher through the optional hook so it
+  // can also render on the dashboard, where the user is passed as a prop.
+  useOptionalApp: () => signedIn,
 }));
 
 /**

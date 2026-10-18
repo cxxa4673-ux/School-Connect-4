@@ -1,7 +1,7 @@
 import React from 'react';
 import { CalendarCheck, Check } from 'lucide-react';
-import type { Batch, EnrolledStudent } from '../../types';
-import { useApp } from '../../context/AppContext';
+import type { Batch, EnrolledStudent, UserProfile } from '../../types';
+import { useOptionalApp } from '../../context/AppContext';
 import {
   readTeacherRecords,
   writeTeacherRecords,
@@ -19,6 +19,18 @@ import {
 interface TeacherAttendanceProps {
   batches: Batch[];
   students: EnrolledStudent[];
+  /**
+   * The dashboard already holds the signed-in teacher, so it passes it down;
+   * the Attendance tab relies on the app context. Either way the register is
+   * scoped to one real account — there is no anonymous register.
+   */
+  currentUser?: UserProfile;
+  /**
+   * `page` is the Attendance tab: batch + date pickers in the card head.
+   * `card` is the dashboard's quick register — the template's card, marking
+   * the first batch for today, with no extra chrome in the head.
+   */
+  variant?: 'page' | 'card';
 }
 
 const STATUS_LABEL: Record<AttendanceStatus, string> = {
@@ -45,9 +57,16 @@ const next = (status: AttendanceStatus | undefined): AttendanceStatus => {
   return 'present';
 };
 
-const TeacherAttendance: React.FC<TeacherAttendanceProps> = ({ batches, students }) => {
-  const { currentUser } = useApp();
-  const [records, setRecords] = React.useState(() => readTeacherRecords(currentUser.id));
+const TeacherAttendance: React.FC<TeacherAttendanceProps> = ({
+  batches,
+  students,
+  currentUser: givenUser,
+  variant = 'page',
+}) => {
+  const app = useOptionalApp();
+  const currentUser = givenUser ?? app?.currentUser ?? null;
+  const userId = currentUser?.id ?? '';
+  const [records, setRecords] = React.useState(() => (userId ? readTeacherRecords(userId) : { attendance: {}, assignments: [] }));
   const [batchId, setBatchId] = React.useState(batches[0]?.id || '');
   const [date, setDate] = React.useState(() => todayKey());
   const [draft, setDraft] = React.useState<Record<string, AttendanceStatus>>({});
@@ -58,13 +77,18 @@ const TeacherAttendance: React.FC<TeacherAttendanceProps> = ({ batches, students
   /** 'account' = server copy exists, 'local' = this device only. */
   const [storage, setStorage] = React.useState<'checking' | 'account' | 'local'>('checking');
   const profile = React.useMemo(
-    () => ({ id: currentUser.id, email: currentUser.email, role: currentUser.role }),
-    [currentUser.id, currentUser.email, currentUser.role],
+    () => ({
+      id: userId,
+      email: currentUser?.email ?? '',
+      role: currentUser?.role ?? 'teacher',
+    }),
+    [userId, currentUser?.email, currentUser?.role],
   );
 
   // Pull the shared copy once; server rows win over stale local ones, while
   // days recorded offline are kept so nothing is lost by syncing.
   React.useEffect(() => {
+    if (!userId) return;
     let active = true;
     (async () => {
       const result = await fetchClassroom(profile);
@@ -82,7 +106,7 @@ const TeacherAttendance: React.FC<TeacherAttendanceProps> = ({ batches, students
         for (const [batchId, days] of Object.entries(shared)) {
           merged.attendance[batchId] = { ...(prev.attendance[batchId] || {}), ...days };
         }
-        writeTeacherRecords(currentUser.id, merged);
+        writeTeacherRecords(userId, merged);
         return merged;
       });
       setStorage('account');
@@ -90,7 +114,7 @@ const TeacherAttendance: React.FC<TeacherAttendanceProps> = ({ batches, students
     return () => {
       active = false;
     };
-  }, [currentUser.id, profile]);
+  }, [userId, profile]);
 
   const batch = batches.find((item) => item.id === batchId) || batches[0];
   const roster = React.useMemo(
@@ -146,7 +170,7 @@ const TeacherAttendance: React.FC<TeacherAttendanceProps> = ({ batches, students
     };
     // Local write first: a failed request must never lose the register.
     setRecords(nextRecords);
-    writeTeacherRecords(currentUser.id, nextRecords);
+    if (userId) writeTeacherRecords(userId, nextRecords);
     setDirty(false);
     setSaving(true);
 
@@ -180,9 +204,13 @@ const TeacherAttendance: React.FC<TeacherAttendanceProps> = ({ batches, students
     .filter(Boolean)
     .join(' · ');
 
+  // No account, no register: writing attendance under an empty id would be
+  // exactly the kind of phantom record this screen avoids.
+  if (!currentUser) return null;
+
   if (batches.length === 0) {
     return (
-      <section className="card-desk" aria-labelledby="attendance-title">
+      <section className="card-desk h-100" aria-labelledby="attendance-title">
         <header className="card-desk-head">
           <div>
             <p className="card-eyebrow">Quick attendance</p>
@@ -199,7 +227,7 @@ const TeacherAttendance: React.FC<TeacherAttendanceProps> = ({ batches, students
   }
 
   return (
-    <section className="card-desk" aria-labelledby="attendance-title">
+    <section className="card-desk h-100" aria-labelledby="attendance-title">
       <header className="card-desk-head register-head">
         <div>
           <p className="card-eyebrow">{eyebrow}</p>
@@ -207,34 +235,36 @@ const TeacherAttendance: React.FC<TeacherAttendanceProps> = ({ batches, students
             {batch?.name} register
           </h2>
         </div>
-        <div className="register-controls">
-          <label className="register-control">
-            <span>Batch</span>
-            <select
-              id="attendance-batch"
-              className="form-select form-select-sm"
-              value={batch?.id || ''}
-              onChange={(event) => setBatchId(event.target.value)}
-            >
-              {batches.map((item) => (
-                <option key={item.id} value={item.id}>
-                  {item.name}
-                </option>
-              ))}
-            </select>
-          </label>
-          <label className="register-control">
-            <span>Date</span>
-            <input
-              id="attendance-date"
-              type="date"
-              className="form-control form-control-sm"
-              value={date}
-              max={todayKey()}
-              onChange={(event) => setDate(event.target.value || todayKey())}
-            />
-          </label>
-        </div>
+        {variant === 'page' && (
+          <div className="register-controls">
+            <label className="register-control">
+              <span>Batch</span>
+              <select
+                id="attendance-batch"
+                className="form-select form-select-sm"
+                value={batch?.id || ''}
+                onChange={(event) => setBatchId(event.target.value)}
+              >
+                {batches.map((item) => (
+                  <option key={item.id} value={item.id}>
+                    {item.name}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label className="register-control">
+              <span>Date</span>
+              <input
+                id="attendance-date"
+                type="date"
+                className="form-control form-control-sm"
+                value={date}
+                max={todayKey()}
+                onChange={(event) => setDate(event.target.value || todayKey())}
+              />
+            </label>
+          </div>
+        )}
       </header>
 
       <form

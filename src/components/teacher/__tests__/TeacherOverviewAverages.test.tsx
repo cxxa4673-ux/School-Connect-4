@@ -194,6 +194,24 @@ describe('TeacherOverview — class averages', () => {
     localStorage.clear();
   });
 
+  it('renders the quick-attendance register in the same row, as the template does', () => {
+    render(
+      <TeacherOverview
+        {...props}
+        batches={[batch('b1', '12A Physics')]}
+        students={[student('SC-STU-1', 'b1')]}
+        tests={[test]}
+        attempts={[]}
+      />,
+    );
+
+    // The second half of the template's dashboard row: the register card, with
+    // the learner pills — not a link and not a second list of averages.
+    expect(screen.getByText('12A Physics register')).toBeTruthy();
+    expect(document.querySelectorAll('.register-grid .reg-chip')).toHaveLength(1);
+    expect(document.querySelectorAll('.register-tally .tally')).toHaveLength(3);
+  });
+
   it('does not claim an average when the batch has nobody on it', () => {
     render(
       <TeacherOverview
