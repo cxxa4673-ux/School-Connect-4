@@ -55,6 +55,9 @@ const TEMPLATE_BUTTON_CLASSES = [
   'link-more',
   'link-btn',
   'reg-chip',
+  // A template tone chip used as a hit target (chapter library material,
+  // filter pills). The tone class carries the whole look.
+  'chip',
   'dropdown-item',
   'icon-btn',
   'avatar-btn',

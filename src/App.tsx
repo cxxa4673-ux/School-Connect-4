@@ -237,6 +237,7 @@ const CONVERTED_STUDENT_VIEWS = new Set<AppView>([
   'study',
   'mind-maps',
   'analytics',
+  'pyq',
 ]);
 
 const teacherInitialTab = (view: AppView) => {

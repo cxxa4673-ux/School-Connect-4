@@ -53,6 +53,69 @@ import {
   X,
 } from 'lucide-react';
 
+/**
+ * Template vocabulary for this screen. The chapter page owns 37 controls; a
+ * local adapter maps the old primitive API onto the Gradebook classes so every
+ * one of them lands on `.btn` / `.seg-btn` without touching its behaviour.
+ */
+type ChapterButtonProps = Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'type'> & {
+  variant?: 'primary' | 'secondary' | 'ghost' | 'danger';
+  size?: 'sm' | 'md';
+  fullWidth?: boolean;
+  stateful?: boolean;
+  align?: 'left' | 'center';
+  wrap?: boolean;
+  loading?: boolean;
+};
+
+const Btn: React.FC<ChapterButtonProps> = ({
+  variant = 'secondary',
+  size = 'md',
+  fullWidth,
+  stateful: _stateful,
+  align: _align,
+  wrap: _wrap,
+  loading: _loading,
+  className,
+  children,
+  ...rest
+}) => (
+  <button
+    type="button"
+    className={[
+      'btn',
+      variant === 'primary'
+        ? 'btn-primary'
+        : variant === 'ghost'
+          ? 'btn-quiet'
+          : variant === 'danger'
+            ? 'btn-danger-text'
+            : 'btn-outline',
+      size === 'sm' ? 'btn-sm' : '',
+      fullWidth ? 'w-full' : '',
+      className ?? '',
+    ]
+      .filter(Boolean)
+      .join(' ')}
+    {...rest}
+  >
+    {children}
+  </button>
+);
+
+const Tag: React.FC<
+  React.ButtonHTMLAttributes<HTMLButtonElement> & { selected?: boolean }
+> = ({ selected, className, children, ...rest }) => (
+  <button
+    type="button"
+    aria-pressed={selected}
+    className={`seg-btn ${className ?? ''}`}
+    {...rest}
+  >
+    {children}
+  </button>
+);
+
 type ChapterTab =
   | 'all'
   | 'mistakes'
@@ -350,20 +413,20 @@ export const ChapterPage: React.FC<{
     value: string[];
   }> = ({ id, label, icon, options, value }) => (
     <div className="relative">
-      <Button variant="secondary" aria-haspopup="menu" aria-expanded={openDrop === id} onClick={() => setOpenDrop(openDrop === id ? '' : id)}>
+      <Btn variant="secondary" aria-haspopup="menu" aria-expanded={openDrop === id} onClick={() => setOpenDrop(openDrop === id ? '' : id)}>
         {icon}
         {label}
         {value.length > 0 && (
-          <span className="rounded bg-blue-500/20 px-1 text-xs font-bold text-blue-300">
+          <span className="rounded bg-[var(--brand-soft)] px-1 text-xs font-bold text-[var(--brand-ink)]">
             {value.length}
           </span>
         )}
         <ChevronDown className="w-3.5 h-3.5" aria-hidden="true" />
-      </Button>
+      </Btn>
       <AnimatePresence>
         {openDrop === id && (
           <>
-            <Button variant="ghost"
+            <Btn variant="ghost"
               data-structural=""
               tabIndex={-1}
               aria-label="Close filter"
@@ -376,10 +439,10 @@ export const ChapterPage: React.FC<{
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -4 }}
               transition={{ duration: 0.12 }}
-              className="absolute left-0 z-30 mt-1 w-52 rounded-lg border border-slate-700 bg-slate-900 shadow-lg py-1"
+              className="inset-panel absolute left-0 z-30 mt-1 w-52 p-1 shadow-lg"
             >
               {options.map(([label, count]) => (
-                <ChipChoice className="w-full justify-start" key={label} role="menuitemcheckbox" aria-checked={value.includes(label)} onClick={() =>
+                <Tag className="w-full justify-start" key={label} role="menuitemcheckbox" aria-checked={value.includes(label)} onClick={() =>
                     setApplied((f) => ({
                       ...f,
                       [id === 'diff'
@@ -394,12 +457,12 @@ export const ChapterPage: React.FC<{
                   <span
                     className={`h-3.5 w-3.5 rounded-full border ${
                       value.includes(label)
-                        ? 'bg-blue-500 border-blue-500'
-                        : 'border-slate-600'
+                        ? 'bg-[var(--brand-fill)] border-[var(--brand-fill)]'
+                        : 'border-[var(--line-2)]'
                     }`}
                   />
                   <span className="flex-1 text-left">{label} ({count})</span>
-                </ChipChoice>
+                </Tag>
               ))}
             </motion.div>
           </>
@@ -415,20 +478,20 @@ export const ChapterPage: React.FC<{
     value: string[];
     onChange: (next: string[]) => void;
   }> = ({ title, icon, options, value, onChange }) => (
-    <div className="rounded-xl border border-slate-700 bg-slate-900 overflow-hidden">
-      <div className="flex items-center justify-between gap-2 p-3 border-b border-slate-800">
+    <div className="inset-panel overflow-hidden">
+      <div className="flex items-center justify-between gap-2 p-3 border-b border-[var(--line-soft)]">
         <div className="flex items-center gap-2.5">
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-500/10 border border-blue-500/30 text-blue-300">
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--brand-soft)] border border-[var(--line)] text-[var(--brand-ink)]">
             {icon}
           </span>
           <div>
-            <p className="text-sm font-bold text-white">{title}</p>
-            <p className="text-xs text-slate-400">
+            <p className="text-sm font-bold text-[var(--ink)]">{title}</p>
+            <p className="text-xs text-[var(--muted)]">
               {value.length} of {options.length} selected
             </p>
           </div>
         </div>
-        <Button variant="secondary" onClick={() =>
+        <Btn variant="secondary" onClick={() =>
             onChange(
               value.length === options.length
                 ? []
@@ -436,13 +499,13 @@ export const ChapterPage: React.FC<{
             )
           }>
           Select all
-        </Button>
+        </Btn>
       </div>
       <div className="p-3 space-y-2">
         {options.map(([label, count]) => (
           <label
             key={label}
-            className="flex items-center gap-2.5 rounded-lg border border-slate-700 bg-slate-950/50 px-3 py-2 cursor-pointer hover:border-slate-600 transition"
+            className="flex items-center gap-2.5 rounded-lg border border-[var(--line)] bg-[var(--surface-2)] px-3 py-2 cursor-pointer hover:border-[var(--line-2)] transition"
           >
             <input
               type="checkbox"
@@ -454,107 +517,105 @@ export const ChapterPage: React.FC<{
                     : [...value, label],
                 )
               }
-              className="h-4 w-4 rounded border-slate-600 bg-slate-800 accent-blue-500"
+              className="h-4 w-4 rounded border-[var(--line-2)] bg-[var(--surface-2)] accent-[var(--brand-fill)]"
             />
-            <span className="flex-1 text-xs font-medium text-slate-200">
+            <span className="flex-1 text-xs font-medium text-[var(--ink-2)]">
               {label}
             </span>
-            <span className="rounded-md bg-slate-800 px-2 py-0.5 text-xs text-slate-400">
+            <span className="rounded-md bg-[var(--surface-2)] px-2 py-0.5 text-xs text-[var(--muted)]">
               {count}
             </span>
           </label>
         ))}
         {options.length === 0 && (
-          <p className="text-xs text-slate-400">Nothing in this bucket yet.</p>
+          <p className="text-xs text-[var(--muted)]">Nothing in this bucket yet.</p>
         )}
       </div>
     </div>
   );
 
   return (
-    <div className="space-y-3">
-      <Button variant="secondary" onClick={onBack}>
-        <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
-        {subject} chapters
-      </Button>
-
-      {/* section tabs — top of the page, centered, ExamGoal style */}
-      <div className="flex justify-center">
-        <div
-          role="tablist"
-          aria-label={`${chapter} sections`}
-          className="flex items-center gap-1 bg-slate-800/80 p-1 rounded-lg border border-slate-700 overflow-x-auto custom-scrollbar"
-        >
-          {(
-            [
-              ['all', 'All Questions'],
-              ['mistakes', 'Mistakes'],
-              ['topics', 'Topic Wise'],
-              ['mustdo', 'Must Do Qs'],
-              ['analytics', 'Analytics'],
-              ['more', 'More'],
-            ] as const
-          ).map(([id, label]) => (
-            <ChipChoice key={id} role="tab" aria-selected={tab === id} onClick={() => setTab(id)}>
-              {label}
-            </ChipChoice>
-          ))}
-        </div>
-      </div>
-
-      {/* header card — title + chips left, actions right, one compact row */}
-      <div className="rounded-xl border border-slate-800 bg-slate-900 overflow-hidden">
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-2 px-3 py-2.5">
-          <div className="min-w-0 flex-1">
-            <div className="flex flex-wrap items-baseline gap-x-2">
-              <h1 className="text-base sm:text-lg font-black text-white">
-                {chapter}
-              </h1>
-              <span className="text-xs font-bold uppercase tracking-wider text-blue-400">
-                {subject}
-              </span>
-            </div>
-            <div className="mt-1 flex flex-wrap items-center gap-2 text-xs">
-            <span className="flex items-center gap-1 rounded-md bg-slate-800 border border-slate-700 px-2 py-0.5 text-slate-300">
-              <Target className="w-3 h-3" aria-hidden="true" />
+    <div className="space-y-4">
+      <section className="page-head">
+        <div className="page-head-text">
+          <p className="eyebrow">{subject} · Previous Year Questions</p>
+          <h1 className="page-title">{chapter}</h1>
+          <p className="lede flex flex-wrap items-center gap-x-4 gap-y-1">
+            <span className="flex items-center gap-1.5">
+              <Target className="ic" aria-hidden="true" />
               {questions.length} questions
             </span>
-            <span className="flex items-center gap-1 rounded-md bg-slate-800 border border-slate-700 px-2 py-0.5 text-slate-300">
-              <Clock className="w-3 h-3" aria-hidden="true" />
+            <span className="flex items-center gap-1.5">
+              <Clock className="ic" aria-hidden="true" />
               {yearCounts.length} years
             </span>
-          </div>
-          </div>
-          <div className="flex flex-wrap items-center gap-2 shrink-0">
-            <Button variant="primary" onClick={() => runTest(ordered, `${chapter} · test`)} disabled={!ordered.length}>
-              <FileText className="w-4 h-4" aria-hidden="true" />
-              Take Test
-            </Button>
-            <Button variant="secondary" onClick={() => {
-                setSessionMode(hasSession ? 'resume' : 'dont');
-                setSessionOpen(true);
-              }} disabled={!ordered.length}>
-              <PlayCircle className="w-4 h-4" aria-hidden="true" />
-              {hasSession ? 'Resume Practice Session' : 'Start Practice Session'}
-            </Button>
-          </div>
+          </p>
         </div>
+        <div className="page-head-actions">
+          <button type="button" className="btn btn-outline" onClick={onBack}>
+            <ArrowLeft className="ic" aria-hidden="true" />
+            {subject} chapters
+          </button>
+          <button
+            type="button"
+            className="btn btn-primary"
+            onClick={() => runTest(ordered, `${chapter} · test`)}
+            disabled={!ordered.length}
+          >
+            <FileText className="ic" aria-hidden="true" /> Take Test
+          </button>
+          <button
+            type="button"
+            className="btn btn-outline"
+            onClick={() => {
+              setSessionMode(hasSession ? 'resume' : 'dont');
+              setSessionOpen(true);
+            }}
+            disabled={!ordered.length}
+          >
+            <PlayCircle className="ic" aria-hidden="true" />
+            {hasSession ? 'Resume Practice Session' : 'Start Practice Session'}
+          </button>
+        </div>
+      </section>
 
-        {/* Is chapter ka Library material — base Library me, yahan link */}
+      {/* section tabs */}
+      <div
+        role="tablist"
+        aria-label={`${chapter} sections`}
+        className="seg seg-sm w-fit max-w-full overflow-x-auto custom-scrollbar"
+      >
+        {(
+          [
+            ['all', 'All Questions'],
+            ['mistakes', 'Mistakes'],
+            ['topics', 'Topic Wise'],
+            ['mustdo', 'Must Do Qs'],
+            ['analytics', 'Analytics'],
+            ['more', 'More'],
+          ] as const
+        ).map(([id, label]) => (
+          <Tag key={id} role="tab" aria-selected={tab === id} onClick={() => setTab(id)}>
+            {label}
+          </Tag>
+        ))}
+      </div>
+
+      {/* chapter material + progress summary */}
+      <section className="card-desk space-y-3" aria-label="Chapter progress">
         <ChapterLibraryStrip subject={subject} chapter={chapter} />
 
-        {/* YOUR PROGRESS — label, year pills and reset share one row */}
-        <div className="border-t border-slate-800 px-3 py-2.5 space-y-2">
+        <div className="space-y-2">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-            <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-blue-400">
+            <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[var(--brand-ink)]">
               Your Progress
               <span
-                className="hidden sm:block h-px w-14 bg-slate-700"
+                className="hidden sm:block h-px w-14 bg-[var(--surface-3)]"
                 aria-hidden="true"
               />
             </p>
             <div className="ml-auto flex flex-wrap items-center gap-2">
-              <div className="flex items-center gap-1 bg-slate-800/80 p-0.5 rounded-lg border border-slate-700 overflow-x-auto custom-scrollbar">
+              <div className="seg seg-sm overflow-x-auto custom-scrollbar">
             {(
               [
                 ['all', 'All years'],
@@ -563,88 +624,88 @@ export const ChapterPage: React.FC<{
                 [10, 'Last 10 years'],
               ] as const
             ).map(([v, label]) => (
-              <Chip selected={range === v} key={label} onClick={() => setRange(v)} aria-pressed={range === v}>
+              <Tag selected={range === v} key={label} onClick={() => setRange(v)} aria-pressed={range === v}>
                 {label}
-              </Chip>
+              </Tag>
               ))}
               </div>
-              <Button variant="ghost" onClick={() =>
+              <Btn variant="ghost" onClick={() =>
                   put('reset', scope, { at: new Date().toISOString() })
                 }>
                 <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
                 Reset Progress
-              </Button>
+              </Btn>
             </div>
           </div>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-2">
-            <div className={`${tile} bg-emerald-950/40 border-emerald-500/30`}>
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-500/20 text-emerald-300">
+            <div className={`${tile} bg-[var(--ok-soft)] border-[var(--brand)]`}>
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--ok-soft)] text-[var(--brand-ink)]">
                 <CheckCircle2 className="w-4 h-4" aria-hidden="true" />
               </span>
               <div>
-                <p className="text-xs font-bold uppercase tracking-wider text-emerald-300">
+                <p className="text-xs font-bold uppercase tracking-wider text-[var(--brand-ink)]">
                   Correct
                 </p>
-                <p className="text-base font-black text-emerald-200">
+                <p className="text-base font-black text-[var(--brand-ink)]">
                   {correct}
                 </p>
               </div>
             </div>
-            <div className={`${tile} bg-rose-950/40 border-rose-500/30`}>
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-rose-500/20 text-rose-300">
+            <div className={`${tile} bg-[var(--accent-soft)] border-[var(--danger)]`}>
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--accent-soft)] text-[var(--danger-ink)]">
                 <XCircle className="w-4 h-4" aria-hidden="true" />
               </span>
               <div>
-                <p className="text-xs font-bold uppercase tracking-wider text-rose-300">
+                <p className="text-xs font-bold uppercase tracking-wider text-[var(--danger-ink)]">
                   Wrong
                 </p>
-                <p className="text-base font-black text-rose-200">{wrong}</p>
+                <p className="text-base font-black text-[var(--danger-ink)]">{wrong}</p>
               </div>
             </div>
-            <div className={`${tile} bg-blue-950/40 border-blue-500/30`}>
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-500/20 text-blue-300">
+            <div className={`${tile} bg-[var(--brand-soft)] border-[var(--line)]`}>
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--brand-soft)] text-[var(--brand-ink)]">
                 <Target className="w-4 h-4" aria-hidden="true" />
               </span>
               <div>
-                <p className="text-xs font-bold uppercase tracking-wider text-blue-300">
+                <p className="text-xs font-bold uppercase tracking-wider text-[var(--brand-ink)]">
                   Accuracy
                 </p>
-                <p className="text-base font-black text-blue-200">
+                <p className="text-base font-black text-[var(--brand-ink)]">
                   {accuracy === null ? '—' : `${accuracy}%`}
                 </p>
               </div>
             </div>
-            <div className={`${tile} bg-slate-800/60 border-slate-700`}>
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-700/60 text-slate-300">
+            <div className={`${tile} bg-[var(--surface-2)] border-[var(--line)]`}>
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--surface-3)] text-[var(--ink-2)]">
                 <Clock className="w-4 h-4" aria-hidden="true" />
               </span>
               <div>
-                <p className="text-xs font-bold uppercase tracking-wider text-slate-300">
+                <p className="text-xs font-bold uppercase tracking-wider text-[var(--ink-2)]">
                   Time Spent
                 </p>
-                <p className="text-base font-black text-slate-100">
+                <p className="text-base font-black text-[var(--ink)]">
                   {formatDuration(spent)}
                 </p>
               </div>
             </div>
           </div>
-          <div className="h-1.5 w-full rounded-full bg-slate-800 overflow-hidden flex">
+          <div className="h-1.5 w-full rounded-full bg-[var(--surface-2)] overflow-hidden flex">
             <div
-              className="h-full bg-emerald-500"
+              className="h-full bg-[var(--brand-fill)]"
               style={{
                 width: `${questions.length ? (correct / questions.length) * 100 : 0}%`,
               }}
             />
             <div
-              className="h-full bg-rose-500"
+              className="h-full bg-[var(--accent-fill)]"
               style={{
                 width: `${questions.length ? (wrong / questions.length) * 100 : 0}%`,
               }}
             />
           </div>
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-400">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[var(--muted)]">
             <span>{questions.length} Questions</span>
-            <span className="text-blue-300">● {attempted} Attempted</span>
+            <span className="text-[var(--brand-ink)]">● {attempted} Attempted</span>
             <span>● {questions.length - attempted} Unattempted</span>
             <span className="ml-auto">
               Covers {yearCounts[yearCounts.length - 1]?.[0] ?? '—'} –{' '}
@@ -652,7 +713,7 @@ export const ChapterPage: React.FC<{
             </span>
           </div>
         </div>
-      </div>
+      </section>
 
       {/* tab content */}
       <AnimatePresence mode="wait">
@@ -667,11 +728,11 @@ export const ChapterPage: React.FC<{
           {tab === 'all' && (
             <>
               <div className="flex flex-wrap items-center gap-2">
-                <p className="text-xs font-bold uppercase tracking-wider text-blue-400 mr-auto">
+                <p className="text-xs font-bold uppercase tracking-wider text-[var(--brand-ink)] mr-auto">
                   Questions by Year
                 </p>
                 {byYear.length > 0 && (
-                  <Button
+                  <Btn
                     variant="secondary"
                     onClick={toggleAllYears}
                     aria-label={allYearsOpen ? 'Collapse all years' : 'Expand all years'}
@@ -682,7 +743,7 @@ export const ChapterPage: React.FC<{
                       aria-hidden="true"
                     />
                     {allYearsOpen ? 'Collapse all' : `Expand all (${byYear.length} years)`}
-                  </Button>
+                  </Btn>
                 )}
                 <FilterDrop
                   id="diff"
@@ -705,30 +766,30 @@ export const ChapterPage: React.FC<{
                   options={typeOptions}
                   value={applied.type}
                 />
-                <Button variant="secondary" onClick={() => {
+                <Btn variant="secondary" onClick={() => {
                     setDraft(applied);
                     setSheetOpen(true);
                   }}>
                   <Filter className="w-3.5 h-3.5" aria-hidden="true" />
                   All Filters
-                </Button>
+                </Btn>
               </div>
               {byYear.map(([year, qs]) => (
                 <div
                   key={year}
-                  className="rounded-xl border border-slate-800 bg-slate-900 overflow-hidden"
+                  className="rounded-xl border border-[var(--line-soft)] bg-[var(--surface)] overflow-hidden"
                 >
-                  <Button variant="secondary" className="w-full justify-between" onClick={() =>
+                  <Btn variant="secondary" className="w-full justify-between" onClick={() =>
                       setOpenYears((y) =>
                         y.includes(year)
                           ? y.filter((v) => v !== year)
                           : [...y, year],
                       )
                     } aria-expanded={openYears.includes(year)}>
-                    <span className="text-sm font-bold text-white">
+                    <span className="text-sm font-bold text-[var(--ink)]">
                       {year}
                     </span>
-                    <span className="flex items-center gap-2 text-xs text-slate-400">
+                    <span className="flex items-center gap-2 text-xs text-[var(--muted)]">
                       {qs.length} Qs
                       <ChevronDown
                         className={`w-4 h-4 transition-transform ${
@@ -737,7 +798,7 @@ export const ChapterPage: React.FC<{
                         aria-hidden="true"
                       />
                     </span>
-                  </Button>
+                  </Btn>
                   {openYears.includes(year) && (
                     <div className="p-3 pt-0 space-y-3">
                       {qs.map((q, i) => (
@@ -748,7 +809,7 @@ export const ChapterPage: React.FC<{
                 </div>
               ))}
               {byYear.length === 0 && (
-                <div className="p-6 rounded-xl border border-slate-800 bg-slate-900 text-center text-sm text-slate-400">
+                <div className="p-6 rounded-xl border border-[var(--line-soft)] bg-[var(--surface)] text-center text-sm text-[var(--muted)]">
                   No questions match these filters — clear them from All
                   Filters.
                 </div>
@@ -758,17 +819,17 @@ export const ChapterPage: React.FC<{
 
           {tab === 'mistakes' &&
             (mistakes.length === 0 ? (
-              <div className="p-6 rounded-xl border border-slate-800 bg-slate-900 text-center space-y-2">
-                <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-500/10 border border-emerald-500/30">
+              <div className="p-6 rounded-xl border border-[var(--line-soft)] bg-[var(--surface)] text-center space-y-2">
+                <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[var(--ok-soft)] border border-[var(--brand)]">
                   <Trophy
-                    className="w-5 h-5 text-emerald-300"
+                    className="w-5 h-5 text-[var(--brand-ink)]"
                     aria-hidden="true"
                   />
                 </span>
-                <p className="text-sm font-bold text-white">
+                <p className="text-sm font-bold text-[var(--ink)]">
                   No mistake questions
                 </p>
-                <p className="text-xs text-slate-400">
+                <p className="text-xs text-[var(--muted)]">
                   Great job! No mistakes recorded for this chapter.
                 </p>
               </div>
@@ -784,9 +845,9 @@ export const ChapterPage: React.FC<{
 
           {tab === 'topics' && (
             <div className="space-y-3">
-              <div className="p-3 rounded-xl border border-slate-800 bg-slate-900 space-y-2.5">
-                <p className="text-xs font-bold uppercase tracking-wider text-blue-400">
-                  Topics <span className="text-slate-400">{topicRows.length}</span>
+              <div className="p-3 rounded-xl border border-[var(--line-soft)] bg-[var(--surface)] space-y-2.5">
+                <p className="text-xs font-bold uppercase tracking-wider text-[var(--brand-ink)]">
+                  Topics <span className="text-[var(--muted)]">{topicRows.length}</span>
                 </p>
                 <input
                   type="text"
@@ -794,7 +855,7 @@ export const ChapterPage: React.FC<{
                   placeholder="Search topics…"
                   value={topicSearch}
                   onChange={(e) => setTopicSearch(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg bg-slate-800 border border-slate-700 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-blue-500"
+                  className="w-full px-3 py-2 rounded-lg bg-[var(--surface-2)] border border-[var(--line)] text-xs text-[var(--ink)] placeholder-[var(--muted)] focus:outline-none focus:border-[var(--brand-fill)]"
                 />
                 {topicRows.map((t) => {
                   const active = activeTopic?.name === t.name;
@@ -802,33 +863,33 @@ export const ChapterPage: React.FC<{
                     ? Math.round((t.correct / t.attempted) * 100)
                     : null;
                   return (
-                    <Chip selected={active} className="w-full justify-start" key={t.name} onClick={() => setSelectedTopic(t.name)}>
+                    <Tag selected={active} className="w-full justify-start" key={t.name} onClick={() => setSelectedTopic(t.name)}>
                       <div className="flex items-center justify-between gap-2">
                         <span
                           className={`text-sm font-bold truncate ${
-                            active ? 'text-blue-300' : 'text-slate-100'
+                            active ? 'text-[var(--brand-ink)]' : 'text-[var(--ink)]'
                           }`}
                         >
                           {t.name}
                         </span>
-                        <span className="rounded-md bg-slate-800 px-2 py-0.5 text-xs text-slate-300 shrink-0">
+                        <span className="rounded-md bg-[var(--surface-2)] px-2 py-0.5 text-xs text-[var(--ink-2)] shrink-0">
                           {t.qs.length}
                         </span>
                       </div>
-                      <div className="mt-2 h-1 w-full rounded-full bg-slate-800 overflow-hidden flex">
+                      <div className="mt-2 h-1 w-full rounded-full bg-[var(--surface-2)] overflow-hidden flex">
                         <div
-                          className="h-full bg-emerald-500"
+                          className="h-full bg-[var(--brand-fill)]"
                           style={{
                             width: `${(t.correct / t.qs.length) * 100}%`,
                           }}
                         />
                         <div
-                          className="h-full bg-rose-500"
+                          className="h-full bg-[var(--accent-fill)]"
                           style={{ width: `${(t.wrong / t.qs.length) * 100}%` }}
                         />
                       </div>
                       <div className="mt-1 flex items-center justify-between text-xs">
-                        <span className="text-slate-400">
+                        <span className="text-[var(--muted)]">
                           {t.attempted === 0
                             ? 'Not started yet'
                             : `${t.attempted} of ${t.qs.length} attempted`}
@@ -837,30 +898,30 @@ export const ChapterPage: React.FC<{
                           <span
                             className={`font-bold ${
                               acc >= 70
-                                ? 'text-emerald-300'
+                                ? 'text-[var(--brand-ink)]'
                                 : acc >= 40
-                                  ? 'text-amber-300'
-                                  : 'text-rose-300'
+                                  ? 'text-[var(--warn-ink)]'
+                                  : 'text-[var(--danger-ink)]'
                             }`}
                           >
                             {acc}%
                           </span>
                         )}
                       </div>
-                    </Chip>
+                    </Tag>
                   );
                 })}
               </div>
               {activeTopic && (
-                <div className="p-3 rounded-xl border border-slate-800 bg-slate-900 space-y-3">
-                  <h2 className="text-sm font-bold text-white">
+                <div className="p-3 rounded-xl border border-[var(--line-soft)] bg-[var(--surface)] space-y-3">
+                  <h2 className="text-sm font-bold text-[var(--ink)]">
                     {activeTopic.name}
                   </h2>
-                  <span className="inline-flex items-center gap-1 rounded-md bg-slate-800 border border-slate-700 px-2 py-0.5 text-xs text-slate-300">
+                  <span className="inline-flex items-center gap-1 rounded-md bg-[var(--surface-2)] border border-[var(--line)] px-2 py-0.5 text-xs text-[var(--ink-2)]">
                     <Target className="w-3 h-3" aria-hidden="true" />
                     {activeTopic.qs.length} questions
                   </span>
-                  <p className="text-xs text-slate-400">
+                  <p className="text-xs text-[var(--muted)]">
                     {yearCounts[0]?.[0]}:{' '}
                     {activeTopic.qs.filter((q) => q.year === yearCounts[0]?.[0])
                       .length}{' '}
@@ -871,19 +932,19 @@ export const ChapterPage: React.FC<{
                     % of chapter weightage
                   </p>
                   <div className="flex flex-wrap items-center gap-2">
-                    <Button variant="primary" onClick={() =>
+                    <Btn variant="primary" onClick={() =>
                         runTest(activeTopic.qs, `${activeTopic.name} · test`)
                       }>
                       Take Test
-                    </Button>
-                    <Button variant="secondary" onClick={() =>
+                    </Btn>
+                    <Btn variant="secondary" onClick={() =>
                         runPractice(
                           activeTopic.qs,
                           `${activeTopic.name} · practice`,
                         )
                       }>
                       Practice
-                    </Button>
+                    </Btn>
                   </div>
                 </div>
               )}
@@ -892,15 +953,15 @@ export const ChapterPage: React.FC<{
 
           {tab === 'mustdo' && (
             <div className="space-y-3">
-              <div className="p-3 rounded-xl border border-slate-800 bg-slate-900 space-y-2.5">
-                <p className="text-xs font-bold uppercase tracking-wider text-blue-400">
+              <div className="p-3 rounded-xl border border-[var(--line-soft)] bg-[var(--surface)] space-y-2.5">
+                <p className="text-xs font-bold uppercase tracking-wider text-[var(--brand-ink)]">
                   Must Do Qs{' '}
-                  <span className="text-slate-400">
+                  <span className="text-[var(--muted)]">
                     {mustDoSets.length} sets
                   </span>
                 </p>
                 {mustDoSets.length === 0 && (
-                  <p className="text-xs text-slate-400">
+                  <p className="text-xs text-[var(--muted)]">
                     No must-do buckets flagged for this chapter yet.
                   </p>
                 )}
@@ -914,33 +975,33 @@ export const ChapterPage: React.FC<{
                   const acc = c + w ? Math.round((c / (c + w)) * 100) : null;
                   const active = (activeSet?.[0] ?? null) === year;
                   return (
-                    <Chip selected={active} className="w-full justify-start" key={year} onClick={() => setSelectedSet(year)}>
+                    <Tag selected={active} className="w-full justify-start" key={year} onClick={() => setSelectedSet(year)}>
                       <div className="flex items-center justify-between gap-2">
                         <span
                           className={`text-sm font-bold truncate ${
-                            active ? 'text-blue-300' : 'text-slate-100'
+                            active ? 'text-[var(--brand-ink)]' : 'text-[var(--ink)]'
                           }`}
                         >
                           {year} Important Questions
                         </span>
-                        <span className="rounded-md bg-slate-800 px-2 py-0.5 text-xs text-slate-300 shrink-0">
+                        <span className="rounded-md bg-[var(--surface-2)] px-2 py-0.5 text-xs text-[var(--ink-2)] shrink-0">
                           {qs.length}
                         </span>
                       </div>
-                      <div className="mt-2 h-1 w-full rounded-full bg-slate-800 overflow-hidden">
+                      <div className="mt-2 h-1 w-full rounded-full bg-[var(--surface-2)] overflow-hidden">
                         <div
                           className={`h-full ${
                             (acc ?? 0) >= 70
-                              ? 'bg-emerald-500'
+                              ? 'bg-[var(--brand-fill)]'
                               : (acc ?? 0) > 0
-                                ? 'bg-rose-500'
-                                : 'bg-slate-700'
+                                ? 'bg-[var(--accent-fill)]'
+                                : 'bg-[var(--surface-3)]'
                           }`}
                           style={{ width: `${acc ?? 0}%` }}
                         />
                       </div>
                       <div className="mt-1 flex items-center justify-between text-xs">
-                        <span className="text-slate-400">
+                        <span className="text-[var(--muted)]">
                           {c + w === 0
                             ? 'Not started yet'
                             : `${c + w} of ${qs.length} attempted`}
@@ -949,41 +1010,41 @@ export const ChapterPage: React.FC<{
                           <span
                             className={`font-bold ${
                               acc >= 70
-                                ? 'text-emerald-300'
-                                : 'text-rose-300'
+                                ? 'text-[var(--brand-ink)]'
+                                : 'text-[var(--danger-ink)]'
                             }`}
                           >
                             {acc}%
                           </span>
                         )}
                       </div>
-                    </Chip>
+                    </Tag>
                   );
                 })}
               </div>
               {activeSet && (
-                <div className="p-3 rounded-xl border border-slate-800 bg-slate-900 space-y-3">
-                  <h2 className="text-sm font-bold text-white">
+                <div className="p-3 rounded-xl border border-[var(--line-soft)] bg-[var(--surface)] space-y-3">
+                  <h2 className="text-sm font-bold text-[var(--ink)]">
                     {activeSet[0]} Important Questions
                   </h2>
-                  <span className="inline-flex items-center gap-1 rounded-md bg-slate-800 border border-slate-700 px-2 py-0.5 text-xs text-slate-300">
+                  <span className="inline-flex items-center gap-1 rounded-md bg-[var(--surface-2)] border border-[var(--line)] px-2 py-0.5 text-xs text-[var(--ink-2)]">
                     <Target className="w-3 h-3" aria-hidden="true" />
                     {activeSet[1].length} questions
                   </span>
                   <div className="flex flex-wrap items-center gap-2">
-                    <Button variant="primary" onClick={() =>
+                    <Btn variant="primary" onClick={() =>
                         runTest(activeSet[1], `${activeSet[0]} must-do · test`)
                       }>
                       Take Test
-                    </Button>
-                    <Button variant="secondary" onClick={() =>
+                    </Btn>
+                    <Btn variant="secondary" onClick={() =>
                         runPractice(
                           activeSet[1],
                           `${activeSet[0]} must-do · practice`,
                         )
                       }>
                       Practice
-                    </Button>
+                    </Btn>
                   </div>
                 </div>
               )}
@@ -991,39 +1052,39 @@ export const ChapterPage: React.FC<{
           )}
 
           {tab === 'analytics' && (
-            <div className="p-3 rounded-xl border border-slate-800 bg-slate-900 space-y-3">
+            <div className="p-3 rounded-xl border border-[var(--line-soft)] bg-[var(--surface)] space-y-3">
               <div className="flex items-center gap-2.5">
-                <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-500/10 border border-blue-500/30 text-blue-300">
+                <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[var(--brand-soft)] border border-[var(--line)] text-[var(--brand-ink)]">
                   <BarChart3 className="w-4 h-4" aria-hidden="true" />
                 </span>
                 <div>
-                  <h2 className="text-sm font-bold text-white">
+                  <h2 className="text-sm font-bold text-[var(--ink)]">
                     Question Analytics
                   </h2>
-                  <p className="text-xs text-slate-400">
+                  <p className="text-xs text-[var(--muted)]">
                     How your practice on this has gone over time
                   </p>
                 </div>
               </div>
-              <div className="flex items-center gap-1 bg-slate-800/80 p-1 rounded-lg border border-slate-700 w-fit">
+              <div className="seg seg-sm w-fit">
                 {(['daily', 'weekly', 'monthly'] as const).map((m) => (
-                  <Chip selected={seriesMode === m} key={m} onClick={() => setSeriesMode(m)} aria-pressed={seriesMode === m}>
+                  <Tag selected={seriesMode === m} key={m} onClick={() => setSeriesMode(m)} aria-pressed={seriesMode === m}>
                     {m}
-                  </Chip>
+                  </Tag>
                 ))}
               </div>
               {seriesEmpty ? (
                 <div className="py-10 text-center space-y-2">
-                  <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-slate-800">
+                  <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[var(--surface-2)]">
                     <BarChart3
-                      className="w-5 h-5 text-blue-400"
+                      className="w-5 h-5 text-[var(--brand-ink)]"
                       aria-hidden="true"
                     />
                   </span>
-                  <p className="text-sm font-bold text-white">
+                  <p className="text-sm font-bold text-[var(--ink)]">
                     No analytics yet
                   </p>
-                  <p className="text-xs text-slate-400 max-w-xs mx-auto">
+                  <p className="text-xs text-[var(--muted)] max-w-xs mx-auto">
                     Start practicing to see your performance here — your
                     progress is tracked and visualized over time.
                   </p>
@@ -1068,84 +1129,84 @@ export const ChapterPage: React.FC<{
 
           {tab === 'more' && (
             <div className="space-y-3">
-              <div className="p-3 rounded-xl border border-slate-800 bg-slate-900 space-y-2">
-                <p className="text-xs font-bold uppercase tracking-wider text-blue-400">
+              <div className="p-3 rounded-xl border border-[var(--line-soft)] bg-[var(--surface)] space-y-2">
+                <p className="text-xs font-bold uppercase tracking-wider text-[var(--brand-ink)]">
                   More
                 </p>
-                <Chip selected={moreRow === 'bookmarks'} className="w-full justify-start" onClick={() => setMoreRow('bookmarks')}>
-                  <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-slate-800 text-blue-300">
+                <Tag selected={moreRow === 'bookmarks'} className="w-full justify-start" onClick={() => setMoreRow('bookmarks')}>
+                  <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[var(--surface-2)] text-[var(--brand-ink)]">
                     <Bookmark className="w-4 h-4" aria-hidden="true" />
                   </span>
                   <span className="flex-1 min-w-0">
-                    <span className="block text-sm font-bold text-slate-100">
+                    <span className="block text-sm font-bold text-[var(--ink)]">
                       Bookmarked Questions
                     </span>
-                    <span className="block text-xs text-slate-400">
+                    <span className="block text-xs text-[var(--muted)]">
                       Saved from this chapter
                     </span>
                   </span>
-                  <span className="rounded-md bg-slate-800 px-2 py-0.5 text-xs text-slate-300">
+                  <span className="rounded-md bg-[var(--surface-2)] px-2 py-0.5 text-xs text-[var(--ink-2)]">
                     {bookmarkedQs.length}
                   </span>
-                </Chip>
-                <Chip selected={moreRow === 'notes'} className="w-full justify-start" onClick={() => setMoreRow('notes')}>
-                  <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-slate-800 text-slate-300">
+                </Tag>
+                <Tag selected={moreRow === 'notes'} className="w-full justify-start" onClick={() => setMoreRow('notes')}>
+                  <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[var(--surface-2)] text-[var(--ink-2)]">
                     <StickyNote className="w-4 h-4" aria-hidden="true" />
                   </span>
                   <span className="flex-1 min-w-0">
-                    <span className="block text-sm font-bold text-slate-100">
+                    <span className="block text-sm font-bold text-[var(--ink)]">
                       Special Notes
                     </span>
-                    <span className="block text-xs text-slate-400">
+                    <span className="block text-xs text-[var(--muted)]">
                       {noteRows.length === 0
                         ? "No notes on this chapter's questions yet"
                         : `${noteRows.length} saved`}
                     </span>
                   </span>
-                  <span className="rounded-md bg-slate-800 px-2 py-0.5 text-xs text-slate-300">
+                  <span className="rounded-md bg-[var(--surface-2)] px-2 py-0.5 text-xs text-[var(--ink-2)]">
                     {noteRows.length}
                   </span>
-                </Chip>
-                <Chip selected={moreRow === 'stats'} className="w-full justify-start" onClick={() => setMoreRow('stats')}>
-                  <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-slate-800 text-slate-300">
+                </Tag>
+                <Tag selected={moreRow === 'stats'} className="w-full justify-start" onClick={() => setMoreRow('stats')}>
+                  <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[var(--surface-2)] text-[var(--ink-2)]">
                     <BarChart3 className="w-4 h-4" aria-hidden="true" />
                   </span>
                   <span className="flex-1 min-w-0">
-                    <span className="block text-sm font-bold text-slate-100">
+                    <span className="block text-sm font-bold text-[var(--ink)]">
                       Statistics
                     </span>
-                    <span className="block text-xs text-slate-400">
+                    <span className="block text-xs text-[var(--muted)]">
                       {yearCounts[0]?.[0]}: {yearCounts[0]?.[1] ?? 0} Qs
                     </span>
                   </span>
-                  <span className="rounded-md bg-slate-800 px-2 py-0.5 text-xs text-slate-300">
+                  <span className="rounded-md bg-[var(--surface-2)] px-2 py-0.5 text-xs text-[var(--ink-2)]">
                     {questions.length}
                   </span>
-                </Chip>
+                </Tag>
               </div>
 
               {moreRow === 'bookmarks' && (
                 <div className="space-y-2.5">
-                  <div className="p-3 rounded-xl border border-slate-800 bg-slate-900 flex flex-wrap items-center gap-2">
+                  <div className="p-3 rounded-xl border border-[var(--line-soft)] bg-[var(--surface)] flex flex-wrap items-center gap-2">
                     <Bookmark
-                      className="w-4 h-4 text-blue-400"
+                      className="w-4 h-4 text-[var(--brand-ink)]"
                       aria-hidden="true"
                     />
-                    <span className="text-sm font-bold text-white">
+                    <span className="text-sm font-bold text-[var(--ink)]">
                       Bookmarked
                     </span>
-                    <span className="rounded-md bg-slate-800 px-2 py-0.5 text-xs text-slate-300">
+                    <span className="rounded-md bg-[var(--surface-2)] px-2 py-0.5 text-xs text-[var(--ink-2)]">
                       {bookmarkedQs.length} questions
                     </span>
-                    <Button variant="secondary" className="ml-auto" onClick={() =>
+                    <Btn variant="secondary" className="ml-auto" onClick={() =>
                         runPractice(bookmarkedQs, `${chapter} · bookmarks`)
                       } disabled={!bookmarkedQs.length}>
                       <Play className="w-3.5 h-3.5" aria-hidden="true" />
                       Practice all
-                    </Button>
+                    </Btn>
                   </div>
                   {bookmarkedQs.length === 0 && (
-                    <p className="text-xs text-slate-400 p-3">
+                    <p className="text-xs text-[var(--muted)] p-3">
                       Bookmark questions from any tab and they will collect
                       here.
                     </p>
@@ -1153,21 +1214,21 @@ export const ChapterPage: React.FC<{
                   {bookmarkedQs.map((q, i) => (
                     <div
                       key={q.id}
-                      className="p-3 rounded-xl border border-slate-800 bg-slate-900 space-y-2"
+                      className="p-3 rounded-xl border border-[var(--line-soft)] bg-[var(--surface)] space-y-2"
                     >
                       <div className="flex items-start gap-3">
-                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-slate-800 text-xs font-bold text-blue-300">
+                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[var(--surface-2)] text-xs font-bold text-[var(--brand-ink)]">
                           {i + 1}
                         </span>
                         <div className="min-w-0 flex-1">
-                          <p className="text-sm font-bold text-slate-100 truncate">
+                          <p className="text-sm font-bold text-[var(--ink)] truncate">
                             {q.examType} {q.year} · {q.shiftOrSet || 'Main'}
                           </p>
-                          <p className="text-xs text-slate-400">
+                          <p className="text-xs text-[var(--muted)]">
                             {q.chapter} · {q.subject}
                           </p>
                         </div>
-                        <Chip selected={openBookmarks.includes(q.id)} onClick={() =>
+                        <Tag selected={openBookmarks.includes(q.id)} onClick={() =>
                             setOpenBookmarks((b) =>
                               b.includes(q.id)
                                 ? b.filter((v) => v !== q.id)
@@ -1179,9 +1240,9 @@ export const ChapterPage: React.FC<{
                             className="w-3 h-3"
                             aria-hidden="true"
                           />
-                        </Chip>
+                        </Tag>
                       </div>
-                      <div className="text-xs text-slate-400 line-clamp-3 max-h-24 overflow-hidden bg-slate-950/60 border border-slate-800 rounded-lg p-2.5">
+                      <div className="text-xs text-[var(--muted)] line-clamp-3 max-h-24 overflow-hidden bg-[var(--surface-2)] border border-[var(--line-soft)] rounded-lg p-2.5">
                         <RichText text={q.questionText} />
                       </div>
                       {openBookmarks.includes(q.id) && (
@@ -1193,22 +1254,22 @@ export const ChapterPage: React.FC<{
               )}
 
               {moreRow === 'notes' && (
-                <div className="p-3 rounded-xl border border-slate-800 bg-slate-900 space-y-3">
-                  <p className="text-sm font-bold text-white">Special Notes</p>
+                <div className="p-3 rounded-xl border border-[var(--line-soft)] bg-[var(--surface)] space-y-3">
+                  <p className="text-sm font-bold text-[var(--ink)]">Special Notes</p>
                   {noteRows.map((r) => {
                     const qid = r.id.split(':').pop() || '';
                     const q = questions.find((x) => x.id === qid);
                     return (
                       <div
                         key={r.id}
-                        className="rounded-lg border border-slate-700 bg-slate-950/60 p-3 space-y-2"
+                        className="rounded-lg border border-[var(--line)] bg-[var(--surface-2)] p-3 space-y-2"
                       >
-                        <div className="text-xs font-semibold text-slate-300 line-clamp-2 max-h-16 overflow-hidden">
+                        <div className="text-xs font-semibold text-[var(--ink-2)] line-clamp-2 max-h-16 overflow-hidden">
                           {q ? <RichText text={q.questionText} /> : qid}
                         </div>
                         <textarea
                           aria-label="Note text"
-                          className="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                          className="form-control form-control-sm w-full text-xs focus:outline-none focus:ring-2 focus:ring-[var(--focus)]"
                           rows={2}
                           value={
                             noteDrafts[qid] ??
@@ -1222,28 +1283,28 @@ export const ChapterPage: React.FC<{
                           }
                         />
                         <div className="flex items-center gap-2">
-                          <Button variant="primary" onClick={() =>
+                          <Btn variant="primary" onClick={() =>
                               put('note', qid, {
                                 text: noteDrafts[qid] ?? '',
                                 at: new Date().toISOString(),
                               })
                             }>
                             Save note
-                          </Button>
-                          <Button variant="secondary" onClick={() =>
+                          </Btn>
+                          <Btn variant="secondary" onClick={() =>
                               put('note', qid, { deleted: true })
                             }>
                             Delete
-                          </Button>
+                          </Btn>
                         </div>
                       </div>
                     );
                   })}
                   <div className="space-y-2">
-                    <label className="text-xs text-slate-400">
+                    <label className="text-xs text-[var(--muted)]">
                       Add a note on a question
                       <select
-                        className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        className="form-control mt-1 w-full text-sm focus:outline-none focus:ring-2 focus:ring-[var(--focus)]"
                         value=""
                         onChange={(e) => {
                           const qid = e.target.value;
@@ -1270,19 +1331,19 @@ export const ChapterPage: React.FC<{
               )}
 
               {moreRow === 'stats' && (
-                <div className="p-3 rounded-xl border border-slate-800 bg-slate-900 space-y-3">
-                  <p className="text-sm font-bold text-white">Statistics</p>
+                <div className="p-3 rounded-xl border border-[var(--line-soft)] bg-[var(--surface)] space-y-3">
+                  <p className="text-sm font-bold text-[var(--ink)]">Statistics</p>
                   <div className="flex flex-wrap gap-2 text-xs">
-                    <span className="rounded-lg border border-slate-700 bg-slate-800/70 px-2.5 py-1 text-slate-300">
+                    <span className="rounded-lg border border-[var(--line)] bg-[var(--surface-2)] px-2.5 py-1 text-[var(--ink-2)]">
                       {questions.length} Qs
                     </span>
-                    <span className="rounded-lg border border-slate-700 bg-slate-800/70 px-2.5 py-1 text-slate-300">
+                    <span className="rounded-lg border border-[var(--line)] bg-[var(--surface-2)] px-2.5 py-1 text-[var(--ink-2)]">
                       {attempted} attempted
                     </span>
-                    <span className="rounded-lg border border-slate-700 bg-slate-800/70 px-2.5 py-1 text-slate-300">
+                    <span className="rounded-lg border border-[var(--line)] bg-[var(--surface-2)] px-2.5 py-1 text-[var(--ink-2)]">
                       Accuracy: {accuracy === null ? '—' : `${accuracy}%`}
                     </span>
-                    <span className="rounded-lg border border-slate-700 bg-slate-800/70 px-2.5 py-1 text-slate-300">
+                    <span className="rounded-lg border border-[var(--line)] bg-[var(--surface-2)] px-2.5 py-1 text-[var(--ink-2)]">
                       {formatDuration(spent)}
                     </span>
                   </div>
@@ -1290,12 +1351,12 @@ export const ChapterPage: React.FC<{
                     {yearCounts.map(([year, count]) => (
                       <div
                         key={year}
-                        className="flex items-center gap-2 text-xs text-slate-400"
+                        className="flex items-center gap-2 text-xs text-[var(--muted)]"
                       >
                         <span className="w-10 font-mono">{year}</span>
-                        <div className="h-2 flex-1 rounded-full bg-slate-800 overflow-hidden">
+                        <div className="h-2 flex-1 rounded-full bg-[var(--surface-2)] overflow-hidden">
                           <div
-                            className="h-full rounded-full bg-blue-500"
+                            className="h-full rounded-full bg-[var(--brand-fill)]"
                             style={{
                               width: `${
                                 (count /
@@ -1328,11 +1389,11 @@ export const ChapterPage: React.FC<{
             aria-modal="true"
             aria-label="All filters"
           >
-            <Button variant="ghost"
+            <Btn variant="ghost"
               data-structural=""
               tabIndex={-1}
               aria-label="Close filters"
-              className="absolute inset-0 bg-slate-950/70 backdrop-blur-sm cursor-default"
+              className="absolute inset-0 bg-[rgba(20,30,26,0.55)] backdrop-blur-sm cursor-default"
               onClick={() => setSheetOpen(false)}
             />
             <motion.div
@@ -1340,21 +1401,21 @@ export const ChapterPage: React.FC<{
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
               transition={{ type: 'spring', stiffness: 320, damping: 32 }}
-              className="relative ml-auto w-full max-w-md h-full bg-slate-950 border-l border-slate-700 flex flex-col"
+              className="relative ml-auto w-full max-w-md h-full bg-[var(--surface-2)] border-l border-[var(--line)] flex flex-col"
             >
-              <div className="flex items-center gap-3 px-3 py-2.5 border-b border-slate-800">
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-600 text-white">
+              <div className="flex items-center gap-3 px-3 py-2.5 border-b border-[var(--line-soft)]">
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--brand-fill)] text-[var(--ink)]">
                   <Filter className="w-4 h-4" aria-hidden="true" />
                 </span>
                 <div className="flex-1">
-                  <p className="text-sm font-bold text-white">Filters</p>
-                  <p className="text-xs text-slate-400">
+                  <p className="text-sm font-bold text-[var(--ink)]">Filters</p>
+                  <p className="text-xs text-[var(--muted)]">
                     Customize your questions
                   </p>
                 </div>
-                <Button variant="ghost" aria-label="Close filters" onClick={() => setSheetOpen(false)} title="Close">
+                <Btn variant="ghost" aria-label="Close filters" onClick={() => setSheetOpen(false)} title="Close">
                   <X className="w-4 h-4" aria-hidden="true" />
-                </Button>
+                </Btn>
               </div>
               <div className="flex-1 overflow-y-auto custom-scrollbar p-3 space-y-2.5">
                 <SheetSection
@@ -1387,20 +1448,20 @@ export const ChapterPage: React.FC<{
                   value={draft.evaluation}
                   onChange={(v) => setDraft((d) => ({ ...d, evaluation: v }))}
                 />
-                <div className="rounded-xl border border-slate-700 bg-slate-900 overflow-hidden">
-                  <div className="flex items-center justify-between gap-2 p-3 border-b border-slate-800">
+                <div className="inset-panel overflow-hidden">
+                  <div className="flex items-center justify-between gap-2 p-3 border-b border-[var(--line-soft)]">
                     <div className="flex items-center gap-2.5">
-                      <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-500/10 border border-blue-500/30 text-blue-300">
+                      <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--brand-soft)] border border-[var(--line)] text-[var(--brand-ink)]">
                         <Clock className="w-4 h-4" aria-hidden="true" />
                       </span>
                       <div>
-                        <p className="text-sm font-bold text-white">Years</p>
-                        <p className="text-xs text-slate-400">
+                        <p className="text-sm font-bold text-[var(--ink)]">Years</p>
+                        <p className="text-xs text-[var(--muted)]">
                           {draft.years.length} of {yearCounts.length} selected
                         </p>
                       </div>
                     </div>
-                    <Button variant="secondary" onClick={() =>
+                    <Btn variant="secondary" onClick={() =>
                         setDraft((d) => ({
                           ...d,
                           years:
@@ -1410,13 +1471,13 @@ export const ChapterPage: React.FC<{
                         }))
                       }>
                       Select all
-                    </Button>
+                    </Btn>
                   </div>
                   <div className="p-3 space-y-2">
                     {yearCounts.map(([year, count]) => (
                       <label
                         key={year}
-                        className="flex items-center gap-2.5 rounded-lg border border-slate-700 bg-slate-950/50 px-3 py-2 cursor-pointer hover:border-slate-600 transition"
+                        className="flex items-center gap-2.5 rounded-lg border border-[var(--line)] bg-[var(--surface-2)] px-3 py-2 cursor-pointer hover:border-[var(--line-2)] transition"
                       >
                         <input
                           type="checkbox"
@@ -1429,12 +1490,12 @@ export const ChapterPage: React.FC<{
                                 : [...d.years, year],
                             }))
                           }
-                          className="h-4 w-4 rounded border-slate-600 bg-slate-800 accent-blue-500"
+                          className="h-4 w-4 rounded border-[var(--line-2)] bg-[var(--surface-2)] accent-[var(--brand-fill)]"
                         />
-                        <span className="flex-1 text-xs font-bold text-slate-200">
+                        <span className="flex-1 text-xs font-bold text-[var(--ink-2)]">
                           {year}
                         </span>
-                        <span className="rounded-md bg-slate-800 px-2 py-0.5 text-xs text-slate-400">
+                        <span className="rounded-md bg-[var(--surface-2)] px-2 py-0.5 text-xs text-[var(--muted)]">
                           {count}
                         </span>
                       </label>
@@ -1442,18 +1503,18 @@ export const ChapterPage: React.FC<{
                   </div>
                 </div>
               </div>
-              <div className="px-3 py-2.5 border-t border-slate-800 flex items-center gap-2">
-                <Button variant="secondary" className="flex-1" onClick={() => setDraft(EMPTY_FILTERS)}>
+              <div className="px-3 py-2.5 border-t border-[var(--line-soft)] flex items-center gap-2">
+                <Btn variant="secondary" className="flex-1" onClick={() => setDraft(EMPTY_FILTERS)}>
                   <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
                   Reset
-                </Button>
-                <Button variant="primary" className="flex-1" onClick={() => {
+                </Btn>
+                <Btn variant="primary" className="flex-1" onClick={() => {
                     setApplied(draft);
                     setSheetOpen(false);
                   }}>
                   <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
                   Apply Filters
-                </Button>
+                </Btn>
               </div>
             </motion.div>
           </div>
@@ -1469,11 +1530,11 @@ export const ChapterPage: React.FC<{
             aria-modal="true"
             aria-label="Configure your session"
           >
-            <Button variant="ghost"
+            <Btn variant="ghost"
               data-structural=""
               tabIndex={-1}
               aria-label="Close session configure"
-              className="absolute inset-0 bg-slate-950/70 backdrop-blur-sm cursor-default"
+              className="absolute inset-0 bg-[rgba(20,30,26,0.55)] backdrop-blur-sm cursor-default"
               onClick={() => setSessionOpen(false)}
             />
             <motion.div
@@ -1481,29 +1542,29 @@ export const ChapterPage: React.FC<{
               animate={{ y: 0, opacity: 1 }}
               exit={{ y: 40, opacity: 0 }}
               transition={{ type: 'spring', stiffness: 300, damping: 30 }}
-              className="relative w-full max-w-lg max-h-[88vh] overflow-y-auto custom-scrollbar rounded-t-2xl sm:rounded-2xl border border-slate-700 bg-slate-900"
+              className="relative w-full max-w-lg max-h-[88vh] overflow-y-auto custom-scrollbar rounded-t-2xl sm:rounded-2xl card-desk"
             >
-              <div className="sticky top-0 z-10 flex items-center gap-3 px-3 py-2.5 border-b border-slate-800 bg-slate-900">
-                <Button variant="ghost" aria-label="Close session settings" onClick={() => setSessionOpen(false)} title="Close">
+              <div className="sticky top-0 z-10 flex items-center gap-3 px-3 py-2.5 border-b border-[var(--line-soft)] bg-[var(--surface)]">
+                <Btn variant="ghost" aria-label="Close session settings" onClick={() => setSessionOpen(false)} title="Close">
                   <X className="w-4 h-4" aria-hidden="true" />
-                </Button>
+                </Btn>
                 <div className="flex-1 min-w-0">
-                  <p className="text-sm font-bold text-white truncate">
+                  <p className="text-sm font-bold text-[var(--ink)] truncate">
                     {chapter}
                   </p>
-                  <p className="text-xs text-slate-400">
+                  <p className="text-xs text-[var(--muted)]">
                     Configure your session
                   </p>
                 </div>
-                <span className="rounded-lg border border-amber-500/40 bg-amber-500/10 px-2.5 py-1 text-xs font-semibold text-amber-300">
+                <span className="rounded-lg border border-[var(--warn-ink)] bg-[var(--warn-soft)] px-2.5 py-1 text-xs font-semibold text-[var(--warn-ink)]">
                   Practice Mode
                 </span>
               </div>
               <div className="p-3 space-y-3">
                 <div className="space-y-2">
-                  <p className="flex items-center gap-1.5 text-sm font-bold text-white">
+                  <p className="flex items-center gap-1.5 text-sm font-bold text-[var(--ink)]">
                     <ArrowDown
-                      className="w-4 h-4 text-blue-400"
+                      className="w-4 h-4 text-[var(--brand-ink)]"
                       aria-hidden="true"
                     />
                     Question Order
@@ -1515,38 +1576,38 @@ export const ChapterPage: React.FC<{
                       ['random', 'Random', 'Shuffle questions', Shuffle],
                     ] as const
                   ).map(([v, title, sub, Icon]) => (
-                    <Chip selected={order === v} className="w-full justify-start" key={v} onClick={() => setOrder(v)}>
+                    <Tag selected={order === v} className="w-full justify-start" key={v} onClick={() => setOrder(v)}>
                       <span
                         className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${
                           order === v
-                            ? 'bg-blue-600 text-white'
-                            : 'bg-slate-800 text-slate-400'
+                            ? 'bg-[var(--brand-fill)] text-[var(--ink)]'
+                            : 'bg-[var(--surface-2)] text-[var(--muted)]'
                         }`}
                       >
                         <Icon className="w-4 h-4" aria-hidden="true" />
                       </span>
                       <span>
-                        <span className="block text-sm font-bold text-slate-100">
+                        <span className="block text-sm font-bold text-[var(--ink)]">
                           {title}
                         </span>
-                        <span className="block text-xs text-slate-400">
+                        <span className="block text-xs text-[var(--muted)]">
                           {sub}
                         </span>
                       </span>
-                    </Chip>
+                    </Tag>
                   ))}
                 </div>
                 {hasSession && (
                   <div className="space-y-2">
                     <div className="flex items-center justify-between gap-2">
-                      <p className="flex items-center gap-1.5 text-sm font-bold text-white">
+                      <p className="flex items-center gap-1.5 text-sm font-bold text-[var(--ink)]">
                         <RotateCcw
-                          className="w-4 h-4 text-blue-400"
+                          className="w-4 h-4 text-[var(--brand-ink)]"
                           aria-hidden="true"
                         />
                         Continue or Restart?
                       </p>
-                      <span className="rounded-md border border-blue-500/40 bg-blue-500/10 px-2 py-0.5 text-xs font-semibold text-blue-300">
+                      <span className="rounded-md border border-[var(--brand-fill)] bg-[var(--brand-soft)] px-2 py-0.5 text-xs font-semibold text-[var(--brand-ink)]">
                         Previous session found
                       </span>
                     </div>
@@ -1572,12 +1633,12 @@ export const ChapterPage: React.FC<{
                         ],
                       ] as const
                     ).map(([v, title, sub, badge]) => (
-                      <Chip selected={sessionMode === v} className="w-full justify-start" key={v} onClick={() => setSessionMode(v)}>
+                      <Tag selected={sessionMode === v} className="w-full justify-start" key={v} onClick={() => setSessionMode(v)}>
                         <span
                           className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${
                             sessionMode === v
-                              ? 'bg-blue-600 text-white'
-                              : 'bg-slate-800 text-slate-400'
+                              ? 'bg-[var(--brand-fill)] text-[var(--ink)]'
+                              : 'bg-[var(--surface-2)] text-[var(--muted)]'
                           }`}
                         >
                           <CheckCircle2
@@ -1586,43 +1647,43 @@ export const ChapterPage: React.FC<{
                           />
                         </span>
                         <span className="flex-1">
-                          <span className="flex items-center gap-2 text-sm font-bold text-slate-100">
+                          <span className="flex items-center gap-2 text-sm font-bold text-[var(--ink)]">
                             {title}
                             {badge && (
                               <span
                                 className={`rounded-md px-1.5 py-0.5 text-xs font-semibold ${
                                   badge === 'Recommended'
-                                    ? 'bg-emerald-500/10 border border-emerald-500/40 text-emerald-300'
-                                    : 'bg-amber-500/10 border border-amber-500/40 text-amber-300'
+                                    ? 'bg-[var(--ok-soft)] border border-[var(--brand)] text-[var(--brand-ink)]'
+                                    : 'bg-[var(--warn-soft)] border border-[var(--warn-ink)] text-[var(--warn-ink)]'
                                 }`}
                               >
                                 {badge}
                               </span>
                             )}
                           </span>
-                          <span className="block text-xs text-slate-400">
+                          <span className="block text-xs text-[var(--muted)]">
                             {sub}
                           </span>
                         </span>
-                      </Chip>
+                      </Tag>
                     ))}
                   </div>
                 )}
                 {sessionMode === 'fresh' && (
-                  <p className="rounded-lg border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-xs text-amber-300">
+                  <p className="rounded-lg border border-[var(--warn-ink)] bg-[var(--warn-soft)] px-3 py-2 text-xs text-[var(--warn-ink)]">
                     Start Fresh progress reset karega is chapter ka recorded
                     progress (correct/wrong/time) — history delete nahi hoti,
                     sirf naye sire se count hota hai.
                   </p>
                 )}
               </div>
-              <div className="sticky bottom-0 px-3 py-2.5 border-t border-slate-800 bg-slate-900">
-                <Button variant="primary" fullWidth onClick={confirmSession} disabled={!ordered.length}>
+              <div className="sticky bottom-0 px-3 py-2.5 border-t border-[var(--line-soft)] bg-[var(--surface)]">
+                <Btn variant="primary" fullWidth onClick={confirmSession} disabled={!ordered.length}>
                   <Play className="w-4 h-4" aria-hidden="true" />
                   {hasSession && sessionMode === 'resume'
                     ? 'Resume Practice Session'
                     : 'Start Practice Session'}
-                </Button>
+                </Btn>
               </div>
             </motion.div>
           </div>

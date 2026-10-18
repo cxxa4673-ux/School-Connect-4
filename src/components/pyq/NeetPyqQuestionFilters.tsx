@@ -8,10 +8,9 @@ import React from 'react';
 import { Search, RotateCcw } from 'lucide-react';
 import type { Question } from '../../types';
 import { QuestionCard } from './QuestionCard';
-import { Button } from '../ui/Button';
 
 const PAGE_SIZE = 20;
-const selectClass = 'w-full min-w-0 rounded-lg border border-slate-700 bg-slate-800 px-2.5 py-2 text-xs text-slate-100 focus:outline-none focus:border-blue-500';
+const selectClass = 'form-control form-control-sm w-full min-w-0';
 const unique = (values: Array<string | undefined>) => [...new Set(values.filter((value): value is string => !!value?.trim()))].sort((a, b) => a.localeCompare(b));
 
 export interface NeetQuestionSelection {
@@ -63,48 +62,49 @@ export const NeetPyqQuestionFilters: React.FC<{
   };
 
   return (
-    <section aria-label="Filter NEET-UG questions" className="rounded-xl border border-blue-500/30 bg-slate-900 p-3.5 space-y-3">
+    <section aria-label="Filter NEET-UG questions" className="card-desk space-y-3">
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div>
-          <h2 className="text-sm font-bold text-slate-100">NEET-UG · Question & solution filters</h2>
-          <p className="text-xs text-slate-400 mt-0.5">Year → sitting → subject → chapter → topic se sawal dhoondein. Correct answer aur detailed solution har question par “View Solution” se milenge.</p>
+          <p className="card-eyebrow">NEET-UG</p>
+          <h2 className="card-title">Question &amp; solution filters</h2>
+          <p className="gb-note mt-0.5">Year → sitting → subject → chapter → topic se sawal dhoondein. Correct answer aur detailed solution har question par “View Solution” se milenge.</p>
         </div>
-        <Button size="sm" onClick={clear}>
-          <RotateCcw className="w-3.5 h-3.5" /> Clear filters
-        </Button>
+        <button type="button" className="btn btn-outline btn-sm" onClick={clear}>
+          <RotateCcw className="ic" aria-hidden="true" /> Clear filters
+        </button>
       </div>
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
-        <label className="text-xs text-slate-400">Year
+        <label className="text-xs text-[var(--ink-2)]">Year
           <select aria-label="Filter by year" value={year} onChange={(e) => { setYear(e.target.value); setPaper(''); setSubject(''); setChapter(''); setTopic(''); setDifficulty(''); setVisibleCount(PAGE_SIZE); }} className={selectClass}>
             <option value="">All years</option>
             {years.map((value) => <option key={value} value={value}>{value}</option>)}
           </select>
         </label>
-        <label className="text-xs text-slate-400">Paper / sitting
+        <label className="text-xs text-[var(--ink-2)]">Paper / sitting
           <select aria-label="Filter by paper" value={paper} onChange={(e) => { setPaper(e.target.value); setSubject(''); setChapter(''); setTopic(''); setDifficulty(''); setVisibleCount(PAGE_SIZE); }} className={selectClass}>
             <option value="">All papers</option>
             {papers.map((value) => <option key={value} value={value}>{value}</option>)}
           </select>
         </label>
-        <label className="text-xs text-slate-400">Subject
+        <label className="text-xs text-[var(--ink-2)]">Subject
           <select aria-label="Filter by subject" value={subject} onChange={(e) => { setSubject(e.target.value); setChapter(''); setTopic(''); setDifficulty(''); setVisibleCount(PAGE_SIZE); }} className={selectClass}>
             <option value="">All subjects</option>
             {subjects.map((value) => <option key={value} value={value}>{value}</option>)}
           </select>
         </label>
-        <label className="text-xs text-slate-400">Chapter
+        <label className="text-xs text-[var(--ink-2)]">Chapter
           <select aria-label="Filter by chapter" value={chapter} onChange={(e) => { setChapter(e.target.value); setTopic(''); setDifficulty(''); setVisibleCount(PAGE_SIZE); }} className={selectClass}>
             <option value="">All chapters</option>
             {chapters.map((value) => <option key={value} value={value}>{value}</option>)}
           </select>
         </label>
-        <label className="text-xs text-slate-400">Topic
+        <label className="text-xs text-[var(--ink-2)]">Topic
           <select aria-label="Filter by topic" value={topic} onChange={(e) => { setTopic(e.target.value); setDifficulty(''); setVisibleCount(PAGE_SIZE); }} className={selectClass}>
             <option value="">All topics</option>
             {topics.map((value) => <option key={value} value={value}>{value}</option>)}
           </select>
         </label>
-        <label className="text-xs text-slate-400">Difficulty
+        <label className="text-xs text-[var(--ink-2)]">Difficulty
           <select aria-label="Filter by difficulty" value={difficulty} onChange={(e) => { setDifficulty(e.target.value); setVisibleCount(PAGE_SIZE); }} className={selectClass}>
             <option value="">All levels</option>
             {difficulties.map((value) => <option key={value} value={value}>{value}</option>)}
@@ -112,15 +112,18 @@ export const NeetPyqQuestionFilters: React.FC<{
         </label>
       </div>
       <div className="relative">
-        <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+        <Search className="ic absolute left-3 top-1/2 -translate-y-1/2 text-[var(--muted)]" aria-hidden="true" />
         <input type="search" aria-label="Search question text" value={search} onChange={(e) => { setSearch(e.target.value); setVisibleCount(PAGE_SIZE); }} placeholder="Question text ya metadata search karein…" className={`${selectClass} pl-9`} />
       </div>
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <p role="status" className="text-xs text-slate-300">
+        <p role="status" className="gb-note mb-0">
           {results.length} of {questions.length} questions match
         </p>
         {onBuildTest && results.length > 0 && (
-          <Button variant="primary" onClick={() => onBuildTest({
+          <button
+            type="button"
+            className="btn btn-primary btn-sm"
+            onClick={() => onBuildTest({
             year: year ? Number(year) : undefined,
             paper: paper || undefined,
             subject: subject || undefined,
@@ -130,20 +133,24 @@ export const NeetPyqQuestionFilters: React.FC<{
             searchText: search || undefined,
           }, results.length)}>
             Build custom test from these filters
-          </Button>
+          </button>
         )}
       </div>
       {results.length === 0 ? (
-        <p className="rounded-lg border border-slate-800 p-4 text-xs text-slate-400">
+        <p className="inset-panel p-4 gb-note">
           {questions.length === 0 ? 'NEET-UG questions abhi bank mein nahi hain. Admin ko verified question + answer + detailed solution upload karne honge.' : 'Is filter combination mein koi question nahi mila. Filters clear karke dekhein.'}
         </p>
       ) : (
         <div className="space-y-3">
           {results.slice(0, visibleCount).map((q, index) => <QuestionCard key={q.id} q={q} index={index + 1} />)}
           {results.length > visibleCount && (
-            <Button onClick={() => setVisibleCount((n) => n + PAGE_SIZE)}>
+            <button
+              type="button"
+              className="btn btn-outline btn-sm"
+              onClick={() => setVisibleCount((n) => n + PAGE_SIZE)}
+            >
               Load more ({results.length - visibleCount} remaining)
-            </Button>
+            </button>
           )}
         </div>
       )}

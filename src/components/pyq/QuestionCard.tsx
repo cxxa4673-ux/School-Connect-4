@@ -11,10 +11,8 @@ import {
   resolveCorrectIndices,
 } from '../../lib/multiCorrect';
 import { isDatedNeetPaperLabel } from '../../lib/neetPyqQuestionFormat';
-import { field, button } from '../preparation/PrepUI';
 // Shared button vocabulary: five colour variants, one geometry (issue 3).
 import { Button } from '../ui/Button';
-import { Chip } from '../ui/Chip';
 import { Question } from '../../types';
 import {
   explainQuestionAI,
@@ -260,51 +258,59 @@ export const QuestionCard: React.FC<{ q: Question; index: number }> = ({
   };
 
   return (
-    <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 shadow-sm space-y-2.5 hover:border-slate-700 transition">
+    <div className="card-desk space-y-2.5 p-3 sm:p-4">
       {/* Question Metadata Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2.5">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--line-soft)] pb-2.5">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="text-xs font-bold text-blue-400 font-mono">
+          <span className="text-xs font-bold text-[var(--brand-ink)] font-mono">
             Q{index}.
           </span>
-          <span className="text-xs font-semibold px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">
+          <span className="chip chip-quiet">
             {q.examType} {q.year}
           </span>
-          <span className="text-xs text-slate-400 font-mono hidden sm:inline">
+          <span className="gb-note font-mono hidden sm:inline">
             {q.shiftOrSet || `${q.year} Main`}
           </span>
-          <span className="text-xs text-slate-400">•</span>
-          <span className="text-xs text-slate-300 font-medium">
+          <span className="text-xs text-[var(--muted)]" aria-hidden="true">•</span>
+          <span className="text-xs text-[var(--ink)] font-medium">
             {q.chapter}
           </span>
-          <span className="text-xs text-slate-500 font-normal">
+          <span className="text-xs text-[var(--muted)] font-normal">
             ({q.topic})
           </span>
         </div>
 
         <div className="flex items-center gap-2">
           <span
-            className={`text-xs font-semibold px-2 py-0.5 rounded border ${
+            className={`chip ${
               q.difficulty === 'Easy'
-                ? 'bg-emerald-500/10 text-emerald-300 border-emerald-500/20'
+                ? 'chip-emerald'
                 : q.difficulty === 'Medium'
-                  ? 'bg-amber-500/10 text-amber-300 border-amber-500/20'
-                  : 'bg-rose-500/10 text-rose-300 border-rose-500/20'
+                  ? 'chip-marking'
+                  : 'chip-danger'
             }`}
           >
             {q.difficulty}
           </span>
 
-          <Chip selected={bookmarked} onClick={() => toggleBookmark(q)} title={bookmarked ? 'Remove Bookmark' : 'Bookmark Question'}>
+          <button
+            type="button"
+            className="icon-btn"
+            aria-pressed={bookmarked}
+            aria-label={bookmarked ? 'Remove Bookmark' : 'Bookmark Question'}
+            title={bookmarked ? 'Remove Bookmark' : 'Bookmark Question'}
+            onClick={() => toggleBookmark(q)}
+          >
             <Bookmark
-              className={`w-3.5 h-3.5 ${bookmarked ? 'fill-amber-400' : ''}`}
+              className={`ic ${bookmarked ? 'fill-[var(--warn-ink)] text-[var(--warn-ink)]' : ''}`}
+              aria-hidden="true"
             />
-          </Chip>
+          </button>
         </div>
       </div>
 
       {/* Question Statement */}
-      <div className="text-xs sm:text-sm text-slate-100 font-medium leading-relaxed select-text whitespace-pre-line">
+      <div className="text-xs sm:text-sm text-[var(--ink)] font-medium leading-relaxed select-text whitespace-pre-line">
         <RichText text={q.questionText} />
       </div>
 
@@ -316,10 +322,10 @@ export const QuestionCard: React.FC<{ q: Question; index: number }> = ({
             if (numericDraft.trim()) handleSelectOption(Number(numericDraft));
           }}
         >
-          <label className="text-sm text-slate-300">
+          <label className="text-sm text-[var(--ink-2)]">
             Numerical answer
             <input
-              className={field}
+              className="form-control mt-1 w-32"
               type="number"
               step="any"
               required
@@ -328,22 +334,26 @@ export const QuestionCard: React.FC<{ q: Question; index: number }> = ({
               onChange={(e) => setNumericDraft(e.target.value)}
             />
           </label>
-          <Button type="submit" variant="primary" disabled={checking || (hasAnswered && !check?.error)}>
+          <button
+            type="submit"
+            className="btn btn-primary btn-sm"
+            disabled={checking || (hasAnswered && !check?.error)}
+          >
             Check answer
-          </Button>
+          </button>
         </form>
       )}
       {/* Options Grid */}
       {!isNumerical && options.length === 0 && (
-        <div className="rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs text-amber-200">
+        <p className="form-warn">
           Options for this question are not available. Try another PYQ or ask your teacher to re-upload this row.
-        </div>
+        </p>
       )}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
         {(!isNumerical ? options : []).map(
           (opt, optIdx) => {
             let optStyle =
-              'bg-slate-800/70 border-slate-700 text-slate-200 hover:bg-slate-800 hover:border-slate-600';
+              'bg-[var(--surface)] border-[var(--line)] text-[var(--ink)] hover:bg-[var(--surface-2)] hover:border-[var(--line-2)]';
 
             if (hasAnswered) {
               const isKeyed = isMulti ? effectiveCorrectSet.includes(optIdx) : optIdx === effectiveCorrectIdx;
@@ -352,16 +362,16 @@ export const QuestionCard: React.FC<{ q: Question; index: number }> = ({
                 // Partially-correct Category III tick: it earned credit, so it
                 // is amber, not green (full) and certainly not red (wrong).
                 optStyle =
-                  'bg-amber-950/60 border-amber-500 text-amber-100 font-bold';
+                  'bg-[var(--warn-soft)] border-[var(--accent)] text-[var(--ink)] font-bold';
               } else if (isKeyed) {
                 optStyle =
-                  'bg-emerald-950/60 border-emerald-500 text-emerald-200 font-bold';
+                  'bg-[var(--ok-soft)] border-[var(--brand)] text-[var(--ink)] font-bold';
               } else if (isTicked) {
                 optStyle =
-                  'bg-rose-950/60 border-rose-500 text-rose-200 font-bold';
+                  'bg-[var(--accent-soft)] border-[var(--danger)] text-[var(--ink)] font-bold';
               } else {
                 optStyle =
-                  'bg-slate-900 border-slate-800 text-slate-500 opacity-60';
+                  'bg-[var(--surface-2)] border-[var(--line-soft)] text-[var(--muted)] opacity-60';
               }
             }
 
@@ -374,19 +384,19 @@ export const QuestionCard: React.FC<{ q: Question; index: number }> = ({
                 key={optIdx}
                 disabled={optionsLocked}
                 onClick={() => handleSelectOption(optIdx)}
-                className={`p-3 rounded-lg border text-left text-xs transition flex items-start gap-2.5 ${optStyle}`}
+                className={`flex items-start gap-2.5 rounded-[10px] border p-3 text-left text-xs transition ${optStyle}`}
               >
-                <span className="w-5 h-5 rounded-full border border-slate-600 flex items-center justify-center text-xs font-mono shrink-0 font-bold">
+                <span className="w-5 h-5 rounded-full border border-[var(--line-2)] flex items-center justify-center text-xs font-mono shrink-0 font-bold">
                   {String.fromCharCode(65 + optIdx)}
                 </span>
                 <div className="flex-1 mt-0.5 leading-snug"><RichText text={opt} /></div>
                 {hasAnswered &&
                   (isMulti ? effectiveCorrectSet.includes(optIdx) : effectiveCorrectIdx !== undefined && optIdx === effectiveCorrectIdx) && (
-                    <CheckCircle2 className={`w-4 h-4 shrink-0 ${isPartial && (isMulti ? userChoices : [optIdx]).includes(optIdx) ? 'text-amber-400' : 'text-emerald-400'}`} />
+                    <CheckCircle2 className={`ic shrink-0 ${isPartial && (isMulti ? userChoices : [optIdx]).includes(optIdx) ? 'text-[var(--warn-ink)]' : 'text-[var(--brand-ink)]'}`} aria-hidden="true" />
                   )}
                 {hasAnswered &&
                   (isMulti ? userChoices.includes(optIdx) && !effectiveCorrectSet.includes(optIdx) : optIdx === userChoice && optIdx !== effectiveCorrectIdx) && (
-                    <XCircle className="w-4 h-4 text-rose-400 shrink-0" />
+                    <XCircle className="ic shrink-0 text-[var(--danger-ink)]" aria-hidden="true" />
                   )}
               </Button>
             );
@@ -397,14 +407,15 @@ export const QuestionCard: React.FC<{ q: Question; index: number }> = ({
       {/* Category III: choose freely, then check the whole set. */}
       {isMulti && !isNumerical && options.length > 0 && (
         <div className="flex flex-wrap items-center gap-2">
-          <Button
-            variant="primary"
+          <button
+            type="button"
+            className="btn btn-primary btn-sm"
             onClick={() => void runServerCheck(q, userChoices)}
             disabled={checking || !userChoices.length || (check !== undefined && !check.error)}
           >
             {checking && !check ? 'Checking…' : 'Check answer'}
-          </Button>
-          <span className="text-xs text-slate-400">
+          </button>
+          <span className="gb-note">
             Ek ya zyada option tick karein — {userChoices.length ? `chune gaye: ${optionLetters(userChoices)}` : 'abhi kuch nahi chuna'}.
             WBJEE Category III: poore sahi set par full marks, adhoore par partial, galat option par 0 (negative nahi).
           </span>
@@ -412,42 +423,46 @@ export const QuestionCard: React.FC<{ q: Question; index: number }> = ({
       )}
 
       {/* Answer Status & Explanation Action Buttons */}
-      <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-800/80">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--line-soft)] pt-2">
         <div className="flex items-center gap-2">
           {hasAnswered && (
             <div className="flex items-center gap-1.5 text-xs font-semibold">
               {checking && !check ? (
-                <span className="text-slate-400 flex items-center gap-1">
+                <span className="text-[var(--muted)] flex items-center gap-1">
                   Checking…
                 </span>
               ) : check?.error ? (
-                <span className="text-amber-300 flex items-center gap-1">
-                  <XCircle className="w-4 h-4" /> {check.error}{' '}
-                  <Button variant="ghost" onClick={() => void runServerCheck(q, isMulti ? userChoices : userChoice)}>
+                <span className="text-[var(--warn-ink)] flex items-center gap-1">
+                  <XCircle className="ic" aria-hidden="true" /> {check.error}{' '}
+                  <button
+                    type="button"
+                    className="btn btn-danger-text btn-sm"
+                    onClick={() => void runServerCheck(q, isMulti ? userChoices : userChoice)}
+                  >
                     Retry answer check
-                  </Button>
+                  </button>
                 </span>
               ) : isCorrect === null ? (
-                <span className="text-slate-400 flex items-center gap-1">
+                <span className="text-[var(--muted)] flex items-center gap-1">
                   Checking…
                 </span>
               ) : isCorrect ? (
-                <span className="text-emerald-400 flex items-center gap-1">
-                  <CheckCircle2 className="w-4 h-4" /> Correct (+4 Marks)
+                <span className="text-[var(--brand-ink)] flex items-center gap-1">
+                  <CheckCircle2 className="ic" aria-hidden="true" /> Correct (+4 Marks)
                 </span>
               ) : isPartial ? (
-                <span className="text-amber-300 flex items-center gap-1">
-                  <CheckCircle2 className="w-4 h-4" /> Partially correct (WBJEE Cat III — partial marks, no negative)
+                <span className="text-[var(--warn-ink)] flex items-center gap-1">
+                  <CheckCircle2 className="ic" aria-hidden="true" /> Partially correct (WBJEE Cat III — partial marks, no negative)
                 </span>
               ) : (
-                <span className="text-rose-400 flex items-center gap-1">
-                  <XCircle className="w-4 h-4" /> Incorrect {isMulti ? '(0 marks — no negative in Category III)' : '(-1 Mark)'}
+                <span className="text-[var(--danger-ink)] flex items-center gap-1">
+                  <XCircle className="ic" aria-hidden="true" /> Incorrect {isMulti ? '(0 marks — no negative in Category III)' : '(-1 Mark)'}
                 </span>
               )}
             </div>
           )}
           {q.formulaUsed && (
-            <span className="text-xs font-mono text-slate-400 bg-slate-800/80 px-2 py-0.5 rounded border border-slate-700">
+            <span className="chip chip-quiet font-mono">
               Formula: {q.formulaUsed}
             </span>
           )}
@@ -455,8 +470,13 @@ export const QuestionCard: React.FC<{ q: Question; index: number }> = ({
 
         <div className="flex items-center gap-2">
           {!isDatedNeetPyq && (
-            <Button variant="secondary" onClick={() => void handleFetchAIExplanation()} disabled={loadingAi}>
-              <Sparkles className="w-3.5 h-3.5 text-blue-400" />
+            <button
+              type="button"
+              className="btn btn-outline btn-sm"
+              onClick={() => void handleFetchAIExplanation()}
+              disabled={loadingAi}
+            >
+              <Sparkles className="ic text-[var(--brand-ink)]" aria-hidden="true" />
               <span>
                 {loadingAi
                   ? 'Analyzing...'
@@ -464,18 +484,18 @@ export const QuestionCard: React.FC<{ q: Question; index: number }> = ({
                     ? 'Retry AI Breakdown'
                     : 'AI Step-by-Step Breakdown'}
               </span>
-            </Button>
+            </button>
           )}
 
-          <Button variant="secondary" onClick={handleToggleExplanation}>
+          <button type="button" className="btn btn-outline btn-sm" onClick={handleToggleExplanation}>
             {showExp ? 'Hide Solution' : 'View Solution'}
-          </Button>
+          </button>
         </div>
 
         {aiError && (
           <p
             role="alert"
-            className="text-xs leading-relaxed text-rose-300 bg-rose-500/10 border border-rose-500/30 rounded-lg px-3 py-2"
+            className="form-warn w-full"
           >
             AI explanation nahi mila — {aiError}
           </p>
@@ -484,14 +504,14 @@ export const QuestionCard: React.FC<{ q: Question; index: number }> = ({
 
       {/* Solution & AI Explanation Box */}
       {showExp && (
-        <div className="p-3 rounded-xl bg-slate-950 border border-slate-800 space-y-2 text-xs text-slate-300 animate-fadeIn">
-          <div className="flex items-center justify-between border-b border-slate-800 pb-2">
-            <span className="font-bold text-white uppercase tracking-wide flex items-center gap-1.5">
-              <BookOpen className="w-3.5 h-3.5 text-blue-400" />
+        <div className="inset-panel space-y-2 p-3 text-xs text-[var(--ink-2)] animate-fadeIn">
+          <div className="flex items-center justify-between border-b border-[var(--line-soft)] pb-2">
+            <span className="card-eyebrow mb-0 flex items-center gap-1.5 text-[var(--ink)]">
+              <BookOpen className="ic text-[var(--brand-ink)]" aria-hidden="true" />
               Detailed Answer & Solution:
             </span>
             {isMulti && effectiveCorrectSet.length ? (
-              <div className="text-emerald-400 font-bold font-mono">
+              <div className="text-[var(--brand-ink)] font-bold font-mono">
                 Correct: {optionLetters(effectiveCorrectSet)} (
                 {effectiveCorrectSet.map((i, index) => (
                   <React.Fragment key={i}>
@@ -501,12 +521,12 @@ export const QuestionCard: React.FC<{ q: Question; index: number }> = ({
                 ))})
               </div>
             ) : effectiveCorrectIdx !== undefined ? (
-              <div className="text-emerald-400 font-bold font-mono">
+              <div className="text-[var(--brand-ink)] font-bold font-mono">
                 Correct: Option {String.fromCharCode(65 + effectiveCorrectIdx)}{' '}
                 (<RichText text={String(options[effectiveCorrectIdx] ?? '')} />)
               </div>
             ) : (
-              <span className="text-amber-300 font-semibold">
+              <span className="text-[var(--warn-ink)] font-semibold">
                 {checking
                   ? 'Fetching the answer key…'
                   : check?.error ||
@@ -515,38 +535,38 @@ export const QuestionCard: React.FC<{ q: Question; index: number }> = ({
             )}
           </div>
 
-          <div className="leading-relaxed font-sans text-slate-200">
+          <div className="leading-relaxed font-sans text-[var(--ink-2)]">
             {explanation ? (
               // The shared AI-answer renderer, not a one-line <RichText>: a
               // written solution arrives with headings, steps and `$$` blocks,
               // and this panel was the surface still showing them raw.
-              <AiAnswerBody text={explanation} tone="dark" />
+              <AiAnswerBody text={explanation} tone="auto" />
             ) : (
-              <span className="text-slate-400">
+              <span className="text-[var(--muted)]">
                 No written solution is available for this question yet.
               </span>
             )}
           </div>
 
           {aiExp && (
-            <div className="p-3 rounded-lg bg-blue-950/40 border border-blue-500/30 space-y-2 mt-3 text-xs">
-              <div className="font-bold text-blue-300 flex items-center gap-1.5">
-                <Sparkles className="w-3.5 h-3.5 text-blue-400" />
+            <div className="inset-panel mt-3 space-y-2 p-3 text-xs">
+              <div className="font-bold text-[var(--brand-ink)] flex items-center gap-1.5">
+                <Sparkles className="ic" aria-hidden="true" />
                 <span>Connect AI Intuition & Shortcut Trick</span>
               </div>
               {aiExp.note && (
-                <div className="text-xs text-amber-300 bg-amber-950/40 border border-amber-500/30 rounded p-2">
+                <div className="rounded-[10px] bg-[var(--warn-soft)] p-2 text-xs text-[var(--warn-ink)]">
                   <RichText text={aiExp.note} />
                 </div>
               )}
-              <div className="text-slate-300 font-medium">
+              <div className="text-[var(--ink)] font-medium">
                 <RichText text={aiExp.intuition} />
               </div>
-              <div className="text-amber-300 font-mono text-xs bg-slate-900 p-2 rounded border border-slate-800">
+              <div className="rounded-[10px] border border-[var(--line-soft)] bg-[var(--surface)] p-2 font-mono text-xs text-[var(--warn-ink)]">
                 <strong>Shortcut Trick:</strong>{' '}
                 <RichText text={aiExp.shortcutTrick} />
               </div>
-              <div className="text-rose-300 text-xs">
+              <div className="text-xs text-[var(--danger-ink)]">
                 <strong>Common Pitfall:</strong>{' '}
                 <RichText text={aiExp.commonPitfall} />
               </div>
