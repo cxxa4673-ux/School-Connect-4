@@ -15,7 +15,7 @@ first role in the role-by-role redesign.
 | Screen | What it is now |
 | --- | --- |
 | **Shell** | Forest-green sidebar (collapsible rail on desktop, drawer on mobile), cream topbar with real search, batch filter, theme toggle, notifications and account menu. |
-| **Dashboard** | Template's page head, 4-stat strip and the 7/5 + 5/7 card grid, filled with real teacher data: students on batches, open doubts, authored questions, published tests, batch list, doubt queue grouped by subject, question-bank difficulty mix, published tests, teaching tools, and the template's class-averages bar chart. |
+| **Dashboard** | Template's page head, 4-stat strip and the 7/5 + 5/7 card grid, filled with real teacher data: students on batches, open doubts, authored questions, published tests, batch list, doubt queue grouped by subject, question-bank difficulty mix, published tests, teaching tools, and the template's last row — class-averages chart (5/12) beside the quick-attendance register (7/12). |
 | **My Batches** | Template's class-card grid with a real roster table. Topbar batch filter and the in-page exam/sort/search filters all work. "Assign drill" seeds a test title and opens the composer. |
 | **Gradebook** | The template's marks grid, fed by real submitted test attempts: one column per assessed test, per-student and per-test averages, a five-band scale, sticky name column and CSV export. Nothing is typed in by hand, so a cell can never drift from the student's own result screen. |
 | **Attendance** | The template's register, to the card: eyebrow `Quick attendance · <time> · <class>`, tallies (present / absent / late), a 4-across grid of learner pills, tap-to-cycle Present → Absent → Late, "Mark all present" and "Save register". Batch and date pickers sit in the card head. |
@@ -125,6 +125,8 @@ rules from `index.html`, drawn as an SVG at the template's 270px frame.
   the "Show table" view; the choice is stored with the teacher records
   (`settings.classTarget`) and the line, the facts and the table all follow it.
 - Highest / lowest / at-or-above-target are computed from the same numbers.
+- The chart sits at the template's 5/12 width in the dashboard row; the card
+  ratio and bar geometry therefore match the reference, not a stretched guess.
 
 ### C. Attendance register — built
 
@@ -134,6 +136,9 @@ one pill per learner on the selected batch — four across at `≥768px`, three 
 the template's avatar tone, `First S.` name and uppercase state line. The card
 head also selects the batch and the register date; the footer saves.
 
+- **Where it lives:** the same card is the dashboard's 7/12 "Quick attendance"
+  panel (one batch, today, no extra chrome in the head) and the full Attendance
+  tab (batch + date pickers in the head). Same component, same records.
 - **What it needs:** a `teacher_attendance` row per batch + learner + date.
   See §5 for where that is stored.
 - **Nothing is pre-filled:** an unmarked day reads "Not marked", never an

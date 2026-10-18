@@ -289,10 +289,10 @@ const TeacherAttendance: React.FC<TeacherAttendanceProps> = ({
 
         <p className="register-hint">
           Select a student to cycle present, absent and late.
-          {roster.length > 0 && ` ${marked.length} of ${roster.length} marked.`}
-          {storage === 'account' && ' Saved to your account.'}
-          {storage === 'local' && ' This device only.'}
-          {storage === 'checking' && ' Checking the server…'}
+          {variant === 'page' && roster.length > 0 && ` ${marked.length} of ${roster.length} marked.`}
+          {variant === 'page' && storage === 'account' && ' Saved to your account.'}
+          {variant === 'page' && storage === 'local' && ' This device only.'}
+          {variant === 'page' && storage === 'checking' && ' Checking the server…'}
         </p>
 
         {roster.length === 0 ? (
@@ -355,11 +355,13 @@ const TeacherAttendance: React.FC<TeacherAttendanceProps> = ({
         )}
       </form>
 
-      <p className="card-foot-note">
-        <CalendarCheck className="ic" aria-hidden="true" />
-        Attendance is teacher-side record keeping: it does not change a student&rsquo;s test score or
-        report card.
-      </p>
+      {variant === 'page' && (
+        <p className="card-foot-note">
+          <CalendarCheck className="ic" aria-hidden="true" />
+          Attendance is teacher-side record keeping: it does not change a student&rsquo;s test score
+          or report card.
+        </p>
+      )}
     </section>
   );
 };
