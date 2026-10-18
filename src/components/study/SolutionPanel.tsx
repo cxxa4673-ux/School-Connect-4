@@ -6,7 +6,6 @@ import { useChapterKnowledge } from '../../data/chapterKnowledge';
 import { findChapterKnowledge, relatedFormulas, structureSolution } from '../../lib/chapterContent';
 import { requestDeckOpen, requestStudyOpen } from '../../lib/studyHandoff';
 import { useApp } from '../../context/AppContext';
-import { Button } from '../ui/Button';
 
 /**
  * The written solution of a question, presented the way a student can follow:
@@ -43,7 +42,7 @@ export const SolutionPanel: React.FC<SolutionPanelProps> = ({
   questionText,
   explanation,
   finalAnswer,
-  tone = 'dark',
+  tone = 'auto',
   hideLinks,
   onSaveFlashcard,
 }) => {
@@ -73,28 +72,33 @@ export const SolutionPanel: React.FC<SolutionPanelProps> = ({
     <div className="space-y-3">
       {(chapter || topic || formulas.length > 0) && (
         <div
-          className={`rounded-xl border p-3 space-y-2 ${
-            dark ? 'bg-blue-950/30 border-blue-500/30' : 'bg-blue-50 border-blue-200 dark:bg-blue-950/30 dark:border-blue-500/30'
-          }`}
+          className={dark ? 'rounded-xl border border-blue-500/30 bg-blue-950/30 p-3 space-y-2' : 'inset-panel p-3 space-y-2'}
           data-testid="solution-concept-box"
         >
           <div className="flex flex-wrap items-center gap-2 text-xs">
-            <span className={`font-bold uppercase tracking-wide flex items-center gap-1 ${dark ? 'text-blue-300' : 'text-blue-700 dark:text-blue-300'}`}>
-              <Lightbulb className="w-3.5 h-3.5" /> Concept tested
+            <span
+              className={`flex items-center gap-1 ${dark ? 'font-bold uppercase tracking-wide text-blue-300' : 'card-eyebrow mb-0'}`}
+            >
+              <Lightbulb className="ic" aria-hidden="true" /> Concept tested
             </span>
-            {chapter && <span className={`px-2 py-0.5 rounded ${dark ? 'bg-slate-800 text-slate-200' : 'bg-white text-slate-700 dark:bg-slate-800 dark:text-slate-200'}`}>{chapter}</span>}
+            {chapter && <span className={dark ? 'px-2 py-0.5 rounded bg-slate-800 text-slate-200' : 'chip chip-quiet'}>{chapter}</span>}
             {topic && topic !== chapter && (
-              <span className={`px-2 py-0.5 rounded ${dark ? 'bg-slate-800 text-slate-300' : 'bg-white text-slate-600 dark:bg-slate-800 dark:text-slate-300'}`}>{topic}</span>
+              <span className={dark ? 'px-2 py-0.5 rounded bg-slate-800 text-slate-300' : 'chip chip-quiet'}>{topic}</span>
             )}
           </div>
           {formulas.length > 0 && (
-            <ul className="space-y-1">
+            <ul className="space-y-1" style={{ listStyle: 'none', padding: 0, margin: 0 }}>
               {formulas.map((f) => (
-                <li key={f.name} className={`flex items-start gap-2 text-xs ${dark ? 'text-slate-200' : 'text-slate-700 dark:text-slate-200'}`}>
-                  <Sigma className={`w-3.5 h-3.5 mt-0.5 shrink-0 ${dark ? 'text-cyan-300' : 'text-cyan-600 dark:text-cyan-300'}`} />
+                <li key={f.name} className={`flex items-start gap-2 text-xs ${dark ? 'text-slate-200' : ''}`}>
+                  <Sigma
+                    className="ic mt-0.5 shrink-0"
+                    aria-hidden="true"
+                    style={dark ? { color: '#67e8f9' } : { color: 'var(--brand-ink)' }}
+                  />
                   <span>
-                    <span className="font-semibold">{f.name}:</span> <span className="font-mono">{f.expr}</span>
-                    {f.note && <span className={dark ? 'text-slate-400' : 'text-slate-500 dark:text-slate-400'}> — {f.note}</span>}
+                    <span style={{ fontWeight: 600 }}>{f.name}:</span>{' '}
+                    <span className="font-mono">{f.expr}</span>
+                    {f.note && <span className="gb-note"> — {f.note}</span>}
                   </span>
                 </li>
               ))}
@@ -105,9 +109,9 @@ export const SolutionPanel: React.FC<SolutionPanelProps> = ({
 
       <div className={`leading-relaxed font-sans ${dark ? 'text-slate-200' : ''}`}>
         {text ? (
-          <AiAnswerBody text={text} tone={tone} />
+          <AiAnswerBody text={text} tone={dark ? 'dark' : 'auto'} />
         ) : (
-          <span className={dark ? 'text-slate-400' : 'text-slate-500'}>
+          <span className={dark ? 'text-slate-400' : 'gb-note'}>
             No written solution is available for this question yet.
             {finalAnswer && (
               <>
@@ -121,31 +125,31 @@ export const SolutionPanel: React.FC<SolutionPanelProps> = ({
 
       {!hideLinks && knowledge && (
         <div className="flex flex-wrap items-center gap-2 pt-1">
-          <span className={`text-xs ${dark ? 'text-slate-400' : 'text-slate-500'}`}>Revise this chapter:</span>
-          <Button variant="ghost" type="button" onClick={() => open('notes')} className="card-desk inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border text-xs font-semibold text-slate-200">
-            <BookOpen className="w-3.5 h-3.5 text-emerald-300" /> Lecture notes
-          </Button>
-          <Button variant="ghost" type="button" onClick={() => open('formulas')} className="card-desk inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border text-xs font-semibold text-slate-200">
-            <Sigma className="w-3.5 h-3.5 text-cyan-300" /> Formula sheet
-          </Button>
-          <Button variant="ghost" type="button" onClick={() => open('map')} className="card-desk inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border text-xs font-semibold text-slate-200">
-            <Network className="w-3.5 h-3.5 text-purple-300" /> Concept map
-          </Button>
-          <Button variant="ghost" type="button" onClick={openDeck} className="card-desk inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border text-xs font-semibold text-slate-200">
-            <Brain className="w-3.5 h-3.5 text-amber-300" /> Chapter flashcards
-          </Button>
+          <span className={`text-xs ${dark ? 'text-slate-400' : 'gb-note'}`}>Revise this chapter:</span>
+          <button type="button" onClick={() => open('notes')} className="btn btn-sm btn-outline">
+            <BookOpen className="ic" aria-hidden="true" /> Lecture notes
+          </button>
+          <button type="button" onClick={() => open('formulas')} className="btn btn-sm btn-outline">
+            <Sigma className="ic" aria-hidden="true" /> Formula sheet
+          </button>
+          <button type="button" onClick={() => open('map')} className="btn btn-sm btn-outline">
+            <Network className="ic" aria-hidden="true" /> Concept map
+          </button>
+          <button type="button" onClick={openDeck} className="btn btn-sm btn-outline">
+            <Brain className="ic" aria-hidden="true" /> Chapter flashcards
+          </button>
           {onSaveFlashcard && (
-            <Button variant="ghost" type="button" onClick={onSaveFlashcard} className="card-desk inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border text-xs font-semibold text-slate-200">
-              <Plus className="w-3.5 h-3.5 text-cyan-300" /> Save as flashcard
-            </Button>
+            <button type="button" onClick={onSaveFlashcard} className="btn btn-sm btn-outline">
+              <Plus className="ic" aria-hidden="true" /> Save as flashcard
+            </button>
           )}
         </div>
       )}
       {!hideLinks && !knowledge && onSaveFlashcard && (
         <div className="flex flex-wrap items-center gap-2 pt-1">
-          <Button variant="ghost" type="button" onClick={onSaveFlashcard} className="card-desk inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border text-xs font-semibold text-slate-200">
-            <Plus className="w-3.5 h-3.5 text-cyan-300" /> Save as flashcard
-          </Button>
+          <button type="button" onClick={onSaveFlashcard} className="btn btn-sm btn-outline">
+            <Plus className="ic" aria-hidden="true" /> Save as flashcard
+          </button>
         </div>
       )}
     </div>
