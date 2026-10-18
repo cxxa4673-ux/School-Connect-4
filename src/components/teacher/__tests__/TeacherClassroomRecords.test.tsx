@@ -201,6 +201,10 @@ describe('TeacherAttendance', () => {
   it('shows an unmarked register as empty rather than assuming present', () => {
     render(<TeacherAttendance batches={[batch]} students={students} />);
     expect(screen.getAllByText('Not marked')).toHaveLength(2);
+    // The template's pill grid, not the old row list: one chip per learner.
+    expect(document.querySelectorAll('.register-grid .reg-chip')).toHaveLength(2);
+    expect(document.querySelectorAll('.reg-chip[data-state="unmarked"]')).toHaveLength(2);
+    expect(document.querySelectorAll('.register-tally .tally')).toHaveLength(3);
     expect(screen.getByRole('button', { name: /save register/i })).toHaveProperty('disabled', true);
   });
 });
