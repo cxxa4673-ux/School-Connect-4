@@ -228,6 +228,7 @@ const CONVERTED_STUDENT_VIEWS = new Set<AppView>([
   'test-series',
   'ai-tools',
   'study-groups',
+  'institutes',
 ]);
 
 const teacherInitialTab = (view: AppView) => {
@@ -518,7 +519,7 @@ const AppShell: React.FC = () => {
   // the feature's whole point. Everything else still lands on the login gate.
   if ((!isAuthenticated || needsOnboarding) && (currentView === 'institutes' || currentView === 'institute-profile')) {
     return (
-      <main className="min-h-dvh bg-slate-950 text-slate-100 px-4 py-6 sm:px-8">
+      <main className="stu-portal min-h-dvh px-4 py-6 sm:px-8">
         <Suspense fallback={<ViewFallback />}>
           {currentView === 'institutes' ? <PublicInstitutesView /> : <PublicInstituteProfileView />}
         </Suspense>

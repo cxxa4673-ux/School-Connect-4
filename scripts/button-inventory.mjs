@@ -63,6 +63,8 @@ const TEMPLATE_BUTTON_CLASSES = [
   'streak-chip',
   'goal-row',
   'class-action',
+  // A whole card is the hit target (institute directory, class pickers).
+  'class-card',
   'brand',
   'gb-',
 ];
