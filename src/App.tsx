@@ -169,7 +169,7 @@ const ViewFallback: React.FC<{ fill?: boolean }> = ({ fill }) => (
 const FULL_HEIGHT_VIEWS = new Set<AppView>(['doubt-chat', 'chat']);
 
 /**
- * The teacher portal is a full-bleed surface: the Gradebook design ships its
+ * The teacher portal is a full-bleed surface: the desk's design ships its
  * own sidebar, topbar and page frame, so the shared Navbar/Sidebar must not
  * render around it. These views all belong to the same portal (the `?view=`
  * alias only chooses the starting tab).

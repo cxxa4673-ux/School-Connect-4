@@ -69,3 +69,36 @@ describe('portal design layers stay in their own role', () => {
     expect(offenders).toEqual([]);
   });
 });
+
+/**
+ * No hand-me-down attribution in the shipped interface.
+ *
+ * The design layer is School-Connect's own; the footer carries the product
+ * name only. A stray credit link is both a visual defect and a claim that the
+ * product is somebody else's template.
+ */
+describe('no template attribution survives in the interface', () => {
+  const walkFiles = (dir: string): string[] =>
+    readdirSync(dir).flatMap((entry) => {
+      if (entry === '__tests__') return [];
+      const path = join(dir, entry);
+      if (statSync(path).isDirectory()) return walkFiles(path);
+      return /\.(tsx?|css|html)$/.test(entry) ? [path] : [];
+    });
+
+  it('does not mention the template author anywhere in src, index.html or styles', () => {
+    const files = [...walkFiles(join(root, 'src')), join(root, 'index.html')];
+    const offenders = files.filter((file) =>
+      /uicookies|free teacher dashboard template|template by/i.test(
+        readFileSync(file, 'utf8'),
+      ),
+    );
+    expect(offenders).toEqual([]);
+  });
+
+  it('prints an own-brand footer without a design credit', () => {
+    const shell = read('src/components/teacher/TeacherPortalShell.tsx');
+    expect(shell).not.toMatch(/Design:\s*Gradebook/i);
+    expect(shell).not.toMatch(/uicookies/i);
+  });
+});

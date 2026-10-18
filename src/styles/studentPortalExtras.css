@@ -1,7 +1,7 @@
 /* ------------------------------------------------------------------
  * School-Connect student portal — shell glue
  *
- * The same Gradebook design layer the teacher portal uses (generated and
+ * The same design layer the faculty desk uses (generated and
  * scoped under `.stu-portal` by scripts/scope-teacher-portal-css.mjs). This
  * file holds only the pieces Bootstrap's JavaScript used to provide — the
  * mobile drawer and the dropdowns — plus the palette bridge that brings the

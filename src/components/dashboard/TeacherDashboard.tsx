@@ -104,7 +104,7 @@ import {
   StaggerList,
   StaggerItem,
 } from '../ui/animations';
-// Gradebook design layer (scoped to .gb-portal) + the shell and overview that
+// Faculty design layer (scoped to .gb-portal) + the shell and overview that
 // use it. The CSS is lazy-loaded with this chunk and cannot leak into the rest
 // of the app — every selector carries the .gb-portal prefix.
 import '../../styles/teacherPortal.css';

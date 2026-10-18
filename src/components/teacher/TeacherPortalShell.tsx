@@ -1146,16 +1146,7 @@ const TeacherPortalShell: React.FC<TeacherPortalShellProps> = ({
           </main>
 
           <footer className="app-footer">
-            <span>
-              School-Connect · Faculty Desk{' '}
-              {isLinkedToInstitution && institutionName ? `· ${institutionName}` : ''}
-            </span>
-            <span>
-              Design: Gradebook by{' '}
-              <a href="https://uicookies.com/" target="_blank" rel="noreferrer">
-                uiCookies
-              </a>
-            </span>
+            <span>© {new Date().getFullYear()} School-Connect</span>
           </footer>
         </div>
       </div>

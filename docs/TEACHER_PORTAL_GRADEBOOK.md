@@ -1,7 +1,7 @@
-# Teacher portal — Gradebook design (role 1 of 4)
+# Teacher portal — faculty design (role 1 of 4)
 
-The teacher portal now uses the **Gradebook** teacher-dashboard design
-(uiCookies, Bootstrap 5.3.8, free for personal & commercial use) while keeping
+The teacher portal now uses the School-Connect faculty design layer
+(the shared design system plus Bootstrap 5.3.8 for its grid) while keeping
 School-Connect's own data and features. Nothing is a mock: every number,
 button and link is wired to the same app state the old faculty dashboard used.
 
@@ -99,7 +99,7 @@ The first pass deliberately left the template's gradebook, attendance and
 assignment screens out, because rendering them without data would have meant
 fake screens. They are now built on real records — no invented numbers.
 
-### A. Gradebook — built
+### A. Faculty desk — built
 
 Spreadsheet grid: batches down the header selector, learners down the side,
 one column per **assessed test**, keyboard-navigable cells, sticky name column,

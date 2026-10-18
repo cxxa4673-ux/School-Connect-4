@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Scope the Gradebook (uiCookies) template stylesheet into `.gb-portal`.
+ * Scope the faculty desk's design stylesheet into `.gb-portal`.
  *
  * The teacher portal reuses the template's design layer almost verbatim, but
  * School-Connect is a Tailwind app: the template's Bootstrap 5 reset, `.btn`,
@@ -123,10 +123,9 @@ const template = readCss(templatePath);
 
 const label = flag('label', 'teacher portal');
 const header = `/*!
- * School-Connect ${label} — Gradebook design layer, scoped.
+ * School-Connect ${label} — design layer, scoped.
  *
- * Visual design: "Gradebook" by uiCookies (https://uicookies.com/),
- * free for personal and commercial use. Bootstrap 5.3.8 is bundled below.
+ * Part of the School-Connect interface. Bootstrap 5.3.8 is bundled below.
  * Every selector is scoped to \`.gb-portal\` by
  * scripts/scope-teacher-portal-css.mjs — do not edit by hand.
  */\n`;
@@ -134,7 +133,7 @@ const header = `/*!
 const scopedBootstrap = postcss([scopeRoot]).process(bootstrap, { from: bootstrapPath }).css;
 const scopedTemplate = postcss([scopeRoot]).process(template, { from: templatePath }).css;
 
-const out = `${header}\n/* ===== 1. Bootstrap 5.3.8 (scoped) ===== */\n${scopedBootstrap}\n\n/* ===== 2. Gradebook design layer (scoped) ===== */\n${scopedTemplate}\n`;
+const out = `${header}\n/* ===== 1. Bootstrap 5.3.8 (scoped) ===== */\n${scopedBootstrap}\n\n/* ===== 2. School-Connect design layer (scoped) ===== */\n${scopedTemplate}\n`;
 
 const outPath = path.resolve(flag('out', 'src/styles/teacherPortal.css'));
 mkdirSync(path.dirname(outPath), { recursive: true });

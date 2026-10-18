@@ -1,8 +1,8 @@
 /* ------------------------------------------------------------------
  * School-Connect teacher portal — shell glue
  *
- * The Gradebook design layer is generated verbatim (scoped under
- * .gb-portal) by scripts/scope-teacher-portal-css.mjs. This file holds the
+ * The base design layer is generated (scoped under .gb-portal) by
+ * scripts/scope-teacher-portal-css.mjs. This file holds the
  * few pieces the template delegated to Bootstrap's JavaScript (the mobile
  * offcanvas, dropdowns) plus the bridge that keeps the older teacher forms
  * legible inside the new cream/green shell while they are converted tab by tab.
