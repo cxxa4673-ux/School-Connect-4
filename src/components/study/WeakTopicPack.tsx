@@ -24,7 +24,50 @@ import { findChapterKnowledge } from '../../lib/chapterContent';
 import { chapterCandidates, type WeakPackItem } from '../../lib/weakTopics';
 import { usePyqIndex } from './usePyqIndex';
 import { useWeakTopicPack } from './useWeakTopicPack';
-import { Button } from '../ui/Button';
+
+/** Template button vocabulary for this screen (see ChapterPage's adapter). */
+type StudioButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> & {
+  variant?: 'primary' | 'secondary' | 'ghost' | 'danger';
+  size?: 'sm' | 'md';
+  fullWidth?: boolean;
+  stateful?: boolean;
+  align?: 'left' | 'center';
+  wrap?: boolean;
+};
+
+const Btn: React.FC<StudioButtonProps> = ({
+  variant = 'secondary',
+  size = 'md',
+  fullWidth,
+  stateful: _stateful,
+  align: _align,
+  wrap: _wrap,
+  className,
+  children,
+  ...rest
+}) => (
+  <button
+    type="button"
+    className={[
+      'btn',
+      variant === 'primary'
+        ? 'btn-primary'
+        : variant === 'ghost'
+          ? 'btn-quiet'
+          : variant === 'danger'
+            ? 'btn-danger-text'
+            : 'btn-outline',
+      size === 'sm' ? 'btn-sm' : '',
+      fullWidth ? 'w-full' : '',
+      className ?? '',
+    ]
+      .filter(Boolean)
+      .join(' ')}
+    {...rest}
+  >
+    {children}
+  </button>
+);
 
 interface WeakTopicPackProps {
   /** Start building as soon as the panel mounts (scorecard / dashboard handoff). */
@@ -36,13 +79,13 @@ interface WeakTopicPackProps {
 }
 
 const SUBJECT_TONE: Record<string, string> = {
-  Physics: 'bg-blue-950 text-blue-300 border-blue-800',
-  Chemistry: 'bg-emerald-950 text-emerald-300 border-emerald-800',
-  Mathematics: 'bg-purple-950 text-purple-300 border-purple-800',
-  Biology: 'bg-rose-950 text-rose-300 border-rose-800',
+  Physics: 'bg-[var(--brand-soft)] text-[var(--brand-ink)] border-[var(--line)]',
+  Chemistry: 'bg-[var(--ok-soft)] text-[var(--brand-ink)] border-[var(--brand)]',
+  Mathematics: 'bg-[var(--brand-soft)] text-[var(--brand-ink)] border-[var(--line)]',
+  Biology: 'bg-[var(--accent-soft)] text-[var(--danger-ink)] border-[var(--danger)]',
 };
 
-const card = 'rounded-2xl bg-slate-900 border border-slate-800 p-4';
+const card = 'rounded-2xl bg-[var(--surface-2)] border border-[var(--line-soft)] p-4';
 
 const when = (iso?: string) => {
   if (!iso) return '';
@@ -57,7 +100,7 @@ const SourceBadge: React.FC<{ source?: string }> = ({ source }) => {
   return (
     <span
       className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-xs font-bold border ${
-        ai ? 'bg-violet-950 text-violet-200 border-violet-700' : 'bg-slate-800 text-slate-300 border-slate-700'
+        ai ? 'bg-[var(--brand-soft)] text-[var(--brand-ink)] border-[var(--line)]' : 'bg-[var(--surface-2)] text-[var(--ink-2)] border-[var(--line)]'
       }`}
       title={ai ? 'Written by AI from your weak sub-topics' : 'Bundled School-Connect material'}
     >
@@ -163,39 +206,39 @@ export const WeakTopicPack: React.FC<WeakTopicPackProps> = ({ autoBuild, onOpenD
   return (
     <div className="space-y-5" data-testid="weak-topic-pack">
       {/* Header ------------------------------------------------------------ */}
-      <div className="rounded-2xl border border-violet-800/60 bg-gradient-to-br from-violet-950/70 via-slate-900 to-slate-900 p-5">
+      <div className="rounded-2xl border border-[var(--line)] bg-gradient-to-br from-[var(--brand-fill)] via-[var(--surface-2)] to-[var(--surface-2)] p-5">
         <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-4">
           <div className="space-y-2 max-w-2xl">
             <div className="flex items-center gap-2 flex-wrap">
-              <span className="inline-flex items-center gap-1 text-xs font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-violet-500/20 text-violet-200 border border-violet-500/40">
+              <span className="inline-flex items-center gap-1 text-xs font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[var(--brand-soft)] text-[var(--brand-ink)] border border-[var(--line)]">
                 <Brain className="w-3 h-3" /> Weak-topic AI pack
               </span>
               {aiConfigured === false && (
-                <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-200 border border-amber-500/40">
+                <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-[var(--warn-soft)] text-[var(--warn-ink)] border border-[var(--warn-ink)]">
                   AI is off right now — the pack uses the bundled material
                 </span>
               )}
               {pack && stale && !building && (
-                <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-cyan-500/15 text-cyan-200 border border-cyan-500/40">
+                <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-[var(--brand-soft)] text-[var(--brand-ink)] border border-[var(--line)]">
                   New results since the last pack — update it
                 </span>
               )}
             </div>
             <h2 className="card-title">Your weakest chapters, turned into study material</h2>
-            <p className="text-xs text-slate-300 leading-relaxed">
-              Built from <strong className="text-white">your own wrong answers</strong>: {basis.mockWrong} in mock tests
+            <p className="text-xs text-[var(--ink-2)] leading-relaxed">
+              Built from <strong className="text-[var(--ink)]">your own wrong answers</strong>: {basis.mockWrong} in mock tests
               {basis.latestTitle ? ` (latest: “${basis.latestTitle}”${basis.latestAt ? `, ${when(basis.latestAt)}` : ''})` : ''}
               {basis.practiceWrong ? ` and ${basis.practiceWrong} in PYQ practice` : ''}. One click creates a flashcard deck, a mind map, focused
               revision notes, a 7-day plan and a booster test for each weak chapter — saved in the app, not just answered in chat.
             </p>
           </div>
           <div className="flex flex-col items-stretch gap-2 min-w-[200px]">
-            <Button variant="primary" onClick={() => void build()} disabled={building || !ready || weak.length === 0} fullWidth data-testid="weak-pack-build">
+            <Btn variant="primary" onClick={() => void build()} disabled={building || !ready || weak.length === 0} fullWidth data-testid="weak-pack-build">
               {building ? <Loader2 className="w-4 h-4 animate-spin" /> : pack ? <RefreshCw className="w-4 h-4" /> : <Sparkles className="w-4 h-4" />}
               {building ? 'Building your pack…' : pack ? 'Update my pack' : 'Build my pack'}
-            </Button>
+            </Btn>
             {pack && (
-              <span className="text-xs text-slate-400 text-center">
+              <span className="text-xs text-[var(--muted)] text-center">
                 Last built {when(pack.builtAt)} · {pack.aiUsed ? 'AI + editorial' : 'editorial material'}
               </span>
             )}
@@ -203,16 +246,16 @@ export const WeakTopicPack: React.FC<WeakTopicPackProps> = ({ autoBuild, onOpenD
         </div>
 
         {(building || progress.length > 0) && (
-          <div className="mt-4 rounded-xl bg-slate-950/70 border border-slate-800 p-3" data-testid="weak-pack-progress">
-            <Button type="button" onClick={() => setShowLog((v) => !v)} className="w-full flex items-center justify-between text-xs font-bold text-slate-300">
+          <div className="mt-4 rounded-xl bg-[var(--surface-2)] border border-[var(--line-soft)] p-3" data-testid="weak-pack-progress">
+            <Btn type="button" onClick={() => setShowLog((v) => !v)} className="w-full flex items-center justify-between text-xs font-bold text-[var(--ink-2)]">
               <span className="inline-flex items-center gap-2">
-                {building && <Loader2 className="w-3.5 h-3.5 animate-spin text-cyan-300" />}
+                {building && <Loader2 className="w-3.5 h-3.5 animate-spin text-[var(--brand-ink)]" />}
                 {progress[progress.length - 1] || 'Starting…'}
               </span>
               {showLog ? <ChevronDown className="w-3.5 h-3.5" /> : <ChevronRight className="w-3.5 h-3.5" />}
-            </Button>
+            </Btn>
             {showLog && (
-              <ul className="mt-2 space-y-0.5 text-xs text-slate-400 font-mono max-h-48 overflow-auto">
+              <ul className="mt-2 space-y-0.5 text-xs text-[var(--muted)] font-mono max-h-48 overflow-auto">
                 {progress.map((line, i) => (
                   <li key={i} className="whitespace-pre-wrap">{line}</li>
                 ))}
@@ -221,7 +264,7 @@ export const WeakTopicPack: React.FC<WeakTopicPackProps> = ({ autoBuild, onOpenD
           </div>
         )}
         {error && (
-          <div className="mt-3 text-xs text-rose-200 bg-rose-950/50 border border-rose-800 rounded-xl px-3 py-2 flex items-start gap-2">
+          <div className="mt-3 text-xs text-[var(--danger-ink)] bg-[var(--accent-soft)] border border-[var(--danger)] rounded-xl px-3 py-2 flex items-start gap-2">
             <TriangleAlert className="w-4 h-4 shrink-0 mt-0.5" /> {error}
           </div>
         )}
@@ -230,20 +273,20 @@ export const WeakTopicPack: React.FC<WeakTopicPackProps> = ({ autoBuild, onOpenD
       {/* Empty state ------------------------------------------------------- */}
       {noEvidence && (
         <div className={`${card} text-center space-y-3`} data-testid="weak-pack-empty">
-          <Target className="w-8 h-8 mx-auto text-slate-500" />
-          <p className="text-sm font-bold text-slate-200">No weak topic recorded yet</p>
-          <p className="text-xs text-slate-400 max-w-lg mx-auto">
+          <Target className="w-8 h-8 mx-auto text-[var(--muted)]" />
+          <p className="text-sm font-bold text-[var(--ink-2)]">No weak topic recorded yet</p>
+          <p className="text-xs text-[var(--muted)] max-w-lg mx-auto">
             The pack is derived from your own results — mock-test mistakes, the post-test AI analysis and wrong answers in PYQ practice. Nothing is
             assumed. Attempt one mock or practise a few PYQs and come back.
           </p>
           <div className="flex flex-wrap justify-center gap-2">
-            <Button variant="secondary" size="sm" onClick={() => setCurrentView('test-series')}>
+            <Btn variant="secondary" size="sm" onClick={() => setCurrentView('test-series')}>
               <Play className="w-3 h-3" /> Attempt a mock
-            </Button>
+            </Btn>
             {pyqAllowed && (
-              <Button variant="secondary" size="sm" onClick={() => setCurrentView('pyq')}>
+              <Btn variant="secondary" size="sm" onClick={() => setCurrentView('pyq')}>
                 <Target className="w-3 h-3" /> Practise PYQs
-              </Button>
+              </Btn>
             )}
           </div>
         </div>
@@ -253,33 +296,33 @@ export const WeakTopicPack: React.FC<WeakTopicPackProps> = ({ autoBuild, onOpenD
       {weak.length > 0 && (
         <div className={card}>
           <div className="flex items-center justify-between mb-3">
-            <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-400 flex items-center gap-2">
-              <TriangleAlert className="w-4 h-4 text-amber-400" /> Weak chapters right now
+            <h3 className="text-xs font-extrabold uppercase tracking-wider text-[var(--muted)] flex items-center gap-2">
+              <TriangleAlert className="w-4 h-4 text-[var(--warn-ink)]" /> Weak chapters right now
             </h3>
-            <span className="text-xs text-slate-500">ranked by recent wrong answers</span>
+            <span className="text-xs text-[var(--muted)]">ranked by recent wrong answers</span>
           </div>
           <div className="grid gap-2 md:grid-cols-3">
             {weak.map((w, i) => {
               const pyq = w.knowledgeId ? byKnowledge.get(w.knowledgeId) : undefined;
               return (
-                <div key={w.key} className="rounded-xl bg-slate-950/60 border border-slate-800 p-3 space-y-2" data-testid="weak-topic-row">
+                <div key={w.key} className="rounded-xl bg-[var(--surface-2)] border border-[var(--line-soft)] p-3 space-y-2" data-testid="weak-topic-row">
                   <div className="flex items-start justify-between gap-2">
                     <div>
-                      <div className="text-xs text-slate-500 font-bold">#{i + 1}</div>
-                      <div className="text-sm font-bold text-white leading-tight">{w.chapter}</div>
+                      <div className="text-xs text-[var(--muted)] font-bold">#{i + 1}</div>
+                      <div className="text-sm font-bold text-[var(--ink)] leading-tight">{w.chapter}</div>
                     </div>
-                    <span className={`text-xs font-bold px-1.5 py-0.5 rounded border ${SUBJECT_TONE[w.subject] || 'bg-slate-800 text-slate-300 border-slate-700'}`}>
+                    <span className={`text-xs font-bold px-1.5 py-0.5 rounded border ${SUBJECT_TONE[w.subject] || 'bg-[var(--surface-2)] text-[var(--ink-2)] border-[var(--line)]'}`}>
                       {w.subject || 'Subject?'}
                     </span>
                   </div>
-                  <div className="text-xs text-slate-400">
+                  <div className="text-xs text-[var(--muted)]">
                     {w.wrongCount} wrong{w.mockWrong && w.practiceWrong ? ` (${w.mockWrong} mock · ${w.practiceWrong} practice)` : ''}
                     {w.aiFlagged ? ' · flagged by AI analysis' : ''}
                   </div>
                   {w.topics.length > 0 && (
                     <div className="flex flex-wrap gap-1">
                       {w.topics.map((t) => (
-                        <span key={t} className="px-1.5 py-0.5 rounded bg-amber-500/10 text-amber-200 border border-amber-500/30 text-xs">
+                        <span key={t} className="px-1.5 py-0.5 rounded bg-[var(--warn-soft)] text-[var(--warn-ink)] border border-[var(--warn-ink)] text-xs">
                           {t}
                         </span>
                       ))}
@@ -287,18 +330,18 @@ export const WeakTopicPack: React.FC<WeakTopicPackProps> = ({ autoBuild, onOpenD
                   )}
                   <div className="flex flex-wrap gap-1.5 pt-1">
                     {pyqAllowed && (
-                      <Button type="button" onClick={() => openPyqs(w.subject, w.chapter, w.knowledgeId)} variant="secondary">
+                      <Btn type="button" onClick={() => openPyqs(w.subject, w.chapter, w.knowledgeId)} variant="secondary">
                         <Target className="w-3 h-3" /> {pyq?.count ? `${pyq.count} PYQs` : 'PYQs'}
-                      </Button>
+                      </Btn>
                     )}
                     {w.knowledgeId && (
                       <>
-                        <Button type="button" onClick={() => onOpenFormulas(w.knowledgeId!)} variant="secondary">
+                        <Btn type="button" onClick={() => onOpenFormulas(w.knowledgeId!)} variant="secondary">
                           <Sigma className="w-3 h-3" /> Formulas
-                        </Button>
-                        <Button type="button" onClick={() => onOpenDrill(w.knowledgeId!)} variant="secondary">
+                        </Btn>
+                        <Btn type="button" onClick={() => onOpenDrill(w.knowledgeId!)} variant="secondary">
                           <Zap className="w-3 h-3" /> Drill
-                        </Button>
+                        </Btn>
                       </>
                     )}
                   </div>
@@ -308,15 +351,15 @@ export const WeakTopicPack: React.FC<WeakTopicPackProps> = ({ autoBuild, onOpenD
           </div>
 
           {(revisionQueue.length > 0 || latestAnalysis?.recommendation) && (
-            <div className="mt-4 pt-3 border-t border-slate-800" data-testid="weak-pack-queue">
-              <div className="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-2">From your latest scorecard analysis</div>
-              {latestAnalysis?.recommendation && <p className="text-xs text-slate-300 mb-2">{latestAnalysis.recommendation}</p>}
+            <div className="mt-4 pt-3 border-t border-[var(--line-soft)]" data-testid="weak-pack-queue">
+              <div className="text-xs font-extrabold uppercase tracking-wider text-[var(--muted)] mb-2">From your latest scorecard analysis</div>
+              {latestAnalysis?.recommendation && <p className="text-xs text-[var(--ink-2)] mb-2">{latestAnalysis.recommendation}</p>}
               {revisionQueue.length > 0 && (
                 <div className="flex flex-wrap gap-1.5">
                   {revisionQueue.map((q, i) => (
-                    <Button key={`${q}-${i}`} type="button" onClick={() => openQueueEntry(q)} variant="secondary" title="Open the notes or PYQs for this item">
+                    <Btn key={`${q}-${i}`} type="button" onClick={() => openQueueEntry(q)} variant="secondary" title="Open the notes or PYQs for this item">
                       <ChevronRight className="w-3 h-3" /> {q}
-                    </Button>
+                    </Btn>
                   ))}
                 </div>
               )}
@@ -328,81 +371,81 @@ export const WeakTopicPack: React.FC<WeakTopicPackProps> = ({ autoBuild, onOpenD
       {/* Pack items -------------------------------------------------------- */}
       {pack && pack.items.length > 0 && (
         <div className="space-y-3" data-testid="weak-pack-items">
-          <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-400 flex items-center gap-2">
-            <Layers className="w-4 h-4 text-cyan-400" /> Your pack
+          <h3 className="text-xs font-extrabold uppercase tracking-wider text-[var(--muted)] flex items-center gap-2">
+            <Layers className="w-4 h-4 text-[var(--brand-ink)]" /> Your pack
           </h3>
           <div className="grid gap-3 lg:grid-cols-3">
             {pack.items.map((item) => (
               <div key={item.key} className={`${card} space-y-3`}>
                 <div className="flex items-start justify-between gap-2">
                   <div>
-                    <div className="text-sm font-bold text-white">{item.chapter}</div>
-                    <div className="text-xs text-slate-400">
+                    <div className="text-sm font-bold text-[var(--ink)]">{item.chapter}</div>
+                    <div className="text-xs text-[var(--muted)]">
                       {item.subject} · {item.wrongCount} wrong{item.topics.length ? ` · ${item.topics.join(', ')}` : ''}
                     </div>
                   </div>
                 </div>
 
                 <div className="space-y-2 text-xs">
-                  <div className="flex items-center justify-between gap-2 rounded-lg bg-slate-950/60 border border-slate-800 px-3 py-2">
-                    <span className="inline-flex items-center gap-2 text-slate-200">
-                      <Layers className="w-3.5 h-3.5 text-cyan-300" /> Flashcards
-                      {item.deckCards ? <span className="text-slate-500">({item.deckCards})</span> : null}
+                  <div className="flex items-center justify-between gap-2 rounded-lg bg-[var(--surface-2)] border border-[var(--line-soft)] px-3 py-2">
+                    <span className="inline-flex items-center gap-2 text-[var(--ink-2)]">
+                      <Layers className="w-3.5 h-3.5 text-[var(--brand-ink)]" /> Flashcards
+                      {item.deckCards ? <span className="text-[var(--muted)]">({item.deckCards})</span> : null}
                       <SourceBadge source={item.deckSource} />
                     </span>
                     {item.deck ? (
-                      <Button type="button" onClick={() => openDeck(item.deck!)} variant="ghost" className="text-cyan-300">
+                      <Btn type="button" onClick={() => openDeck(item.deck!)} variant="ghost" className="text-[var(--brand-ink)]">
                         Open deck
-                      </Button>
+                      </Btn>
                     ) : (
-                      <span className="text-slate-500">—</span>
+                      <span className="text-[var(--muted)]">—</span>
                     )}
                   </div>
 
-                  <div className="flex items-center justify-between gap-2 rounded-lg bg-slate-950/60 border border-slate-800 px-3 py-2">
-                    <span className="inline-flex items-center gap-2 text-slate-200">
-                      <Network className="w-3.5 h-3.5 text-violet-300" /> Mind map
+                  <div className="flex items-center justify-between gap-2 rounded-lg bg-[var(--surface-2)] border border-[var(--line-soft)] px-3 py-2">
+                    <span className="inline-flex items-center gap-2 text-[var(--ink-2)]">
+                      <Network className="w-3.5 h-3.5 text-[var(--brand-ink)]" /> Mind map
                     </span>
                     {item.knowledgeId ? (
-                      <Button type="button" onClick={() => openMap(item)} variant="ghost" className="text-cyan-300">
+                      <Btn type="button" onClick={() => openMap(item)} variant="ghost" className="text-[var(--brand-ink)]">
                         Open map
-                      </Button>
+                      </Btn>
                     ) : (
-                      <span className="text-slate-500">—</span>
+                      <span className="text-[var(--muted)]">—</span>
                     )}
                   </div>
 
-                  <div className="rounded-lg bg-slate-950/60 border border-slate-800 px-3 py-2">
+                  <div className="rounded-lg bg-[var(--surface-2)] border border-[var(--line-soft)] px-3 py-2">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="inline-flex items-center gap-2 text-slate-200">
-                        <FileText className="w-3.5 h-3.5 text-emerald-300" /> Revision notes
+                      <span className="inline-flex items-center gap-2 text-[var(--ink-2)]">
+                        <FileText className="w-3.5 h-3.5 text-[var(--brand-ink)]" /> Revision notes
                         <SourceBadge source={item.notes?.source} />
                       </span>
                       {item.notes ? (
-                        <Button
+                        <Btn
                           variant="ghost"
                           size="sm"
                           type="button"
                           onClick={() => setOpenNotes((cur) => (cur === item.key ? null : item.key))}
-                          className="text-cyan-300"
+                          className="text-[var(--brand-ink)]"
                           aria-expanded={openNotes === item.key}
                         >
                           {openNotes === item.key ? 'Hide' : 'Read'}
-                        </Button>
+                        </Btn>
                       ) : (
-                        <span className="text-slate-500">—</span>
+                        <span className="text-[var(--muted)]">—</span>
                       )}
                     </div>
                     {openNotes === item.key && item.notes && (
-                      <div className="mt-3 pt-3 border-t border-slate-800 text-[13px] leading-relaxed" data-testid="weak-pack-notes">
+                      <div className="mt-3 pt-3 border-t border-[var(--line-soft)] text-[13px] leading-relaxed" data-testid="weak-pack-notes">
                         <AiAnswerBody text={item.notes.text} tone="dark" />
                         <div className="mt-3 flex flex-wrap gap-1.5">
                           {item.knowledgeId && (
-                            <Button type="button" onClick={() => onOpenNotes(item.knowledgeId!)} variant="secondary">
+                            <Btn type="button" onClick={() => onOpenNotes(item.knowledgeId!)} variant="secondary">
                               <FileText className="w-3 h-3" /> Full chapter notes
-                            </Button>
+                            </Btn>
                           )}
-                          <Button
+                          <Btn
                             variant="secondary"
                             size="sm"
                             type="button"
@@ -413,7 +456,7 @@ export const WeakTopicPack: React.FC<WeakTopicPackProps> = ({ autoBuild, onOpenD
                             }
                           >
                             <Sparkles className="w-3 h-3" /> Quiz me on these notes
-                          </Button>
+                          </Btn>
                         </div>
                       </div>
                     )}
@@ -422,14 +465,14 @@ export const WeakTopicPack: React.FC<WeakTopicPackProps> = ({ autoBuild, onOpenD
 
                 <div className="flex flex-wrap gap-1.5">
                   {pyqAllowed && (
-                    <Button type="button" onClick={() => openPyqs(item.subject, item.chapter, item.knowledgeId)} variant="secondary">
+                    <Btn type="button" onClick={() => openPyqs(item.subject, item.chapter, item.knowledgeId)} variant="secondary">
                       <Target className="w-3 h-3" /> PYQs
-                    </Button>
+                    </Btn>
                   )}
                   {item.knowledgeId && (
-                    <Button type="button" onClick={() => onOpenDrill(item.knowledgeId!)} variant="secondary">
+                    <Btn type="button" onClick={() => onOpenDrill(item.knowledgeId!)} variant="secondary">
                       <Zap className="w-3 h-3" /> Rapid drill
-                    </Button>
+                    </Btn>
                   )}
                 </div>
               </div>
@@ -440,8 +483,8 @@ export const WeakTopicPack: React.FC<WeakTopicPackProps> = ({ autoBuild, onOpenD
           <div className="grid gap-3 lg:grid-cols-3">
             <div className={`${card} lg:col-span-2`} data-testid="weak-pack-plan">
               <div className="flex items-center justify-between mb-3">
-                <h4 className="text-xs font-extrabold uppercase tracking-wider text-slate-400 flex items-center gap-2">
-                  <CalendarDays className="w-4 h-4 text-cyan-400" /> 7-day revision plan
+                <h4 className="text-xs font-extrabold uppercase tracking-wider text-[var(--muted)] flex items-center gap-2">
+                  <CalendarDays className="w-4 h-4 text-[var(--brand-ink)]" /> 7-day revision plan
                 </h4>
                 {pack.plan && <SourceBadge source={pack.plan.source === 'local' ? 'editorial' : 'ai'} />}
               </div>
@@ -450,7 +493,7 @@ export const WeakTopicPack: React.FC<WeakTopicPackProps> = ({ autoBuild, onOpenD
                   <div className="overflow-x-auto">
                     <table className="w-full text-xs">
                       <thead>
-                        <tr className="text-left text-slate-500 text-xs uppercase tracking-wider">
+                        <tr className="text-left text-[var(--muted)] text-xs uppercase tracking-wider">
                           <th className="py-1.5 pr-3">Day</th>
                           <th className="py-1.5 pr-3">Topic</th>
                           <th className="py-1.5 pr-3">Task</th>
@@ -462,32 +505,32 @@ export const WeakTopicPack: React.FC<WeakTopicPackProps> = ({ autoBuild, onOpenD
                         {pack.plan.days.map((d, i) => {
                           const match = pack.items.find((it) => d.topic.toLowerCase().includes(it.chapter.toLowerCase()));
                           return (
-                            <tr key={`${d.day}-${i}`} className="border-t border-slate-800/80 align-top">
-                              <td className="py-2 pr-3 font-bold text-slate-200 whitespace-nowrap">{d.day}</td>
-                              <td className="py-2 pr-3 text-slate-200">
+                            <tr key={`${d.day}-${i}`} className="border-t border-[var(--line-soft)] align-top">
+                              <td className="py-2 pr-3 font-bold text-[var(--ink-2)] whitespace-nowrap">{d.day}</td>
+                              <td className="py-2 pr-3 text-[var(--ink-2)]">
                                 {d.topic}
-                                {d.subject ? <span className="text-slate-500"> · {d.subject}</span> : null}
+                                {d.subject ? <span className="text-[var(--muted)]"> · {d.subject}</span> : null}
                               </td>
-                              <td className="py-2 pr-3 text-slate-400">{d.taskType}</td>
-                              <td className="py-2 pr-3 text-slate-400 whitespace-nowrap">{d.timeEstimate}</td>
+                              <td className="py-2 pr-3 text-[var(--muted)]">{d.taskType}</td>
+                              <td className="py-2 pr-3 text-[var(--muted)] whitespace-nowrap">{d.timeEstimate}</td>
                               <td className="py-2 whitespace-nowrap">
                                 {match ? (
                                   <span className="inline-flex gap-1">
                                     {pyqAllowed && (
-                                      <Button type="button" onClick={() => openPyqs(match.subject, match.chapter, match.knowledgeId)} variant="ghost" className="text-cyan-300">
+                                      <Btn type="button" onClick={() => openPyqs(match.subject, match.chapter, match.knowledgeId)} variant="ghost" className="text-[var(--brand-ink)]">
                                         PYQs
-                                      </Button>
+                                      </Btn>
                                     )}
                                     {match.deck && (
-                                      <Button type="button" onClick={() => openDeck(match.deck!)} variant="ghost" className="text-cyan-300">
+                                      <Btn type="button" onClick={() => openDeck(match.deck!)} variant="ghost" className="text-[var(--brand-ink)]">
                                         · Deck
-                                      </Button>
+                                      </Btn>
                                     )}
                                   </span>
                                 ) : (
-                                  <Button type="button" onClick={() => { setBoosterMsg(startBooster().message); }} variant="ghost" className="text-cyan-300" disabled={!boosterQuestions.length}>
+                                  <Btn type="button" onClick={() => { setBoosterMsg(startBooster().message); }} variant="ghost" className="text-[var(--brand-ink)]" disabled={!boosterQuestions.length}>
                                     {boosterQuestions.length ? 'Booster' : ''}
-                                  </Button>
+                                  </Btn>
                                 )}
                               </td>
                             </tr>
@@ -496,41 +539,41 @@ export const WeakTopicPack: React.FC<WeakTopicPackProps> = ({ autoBuild, onOpenD
                       </tbody>
                     </table>
                   </div>
-                  {pack.plan.aiTip && <p className="mt-3 text-xs text-slate-400 italic">{pack.plan.aiTip}</p>}
+                  {pack.plan.aiTip && <p className="mt-3 text-xs text-[var(--muted)] italic">{pack.plan.aiTip}</p>}
                 </>
               ) : (
-                <p className="text-xs text-slate-500">No plan yet.</p>
+                <p className="text-xs text-[var(--muted)]">No plan yet.</p>
               )}
             </div>
 
             <div className={`${card} flex flex-col`} data-testid="weak-pack-booster">
-              <h4 className="text-xs font-extrabold uppercase tracking-wider text-slate-400 flex items-center gap-2 mb-2">
-                <Zap className="w-4 h-4 text-amber-400" /> AI Booster test
+              <h4 className="text-xs font-extrabold uppercase tracking-wider text-[var(--muted)] flex items-center gap-2 mb-2">
+                <Zap className="w-4 h-4 text-[var(--warn-ink)]" /> AI Booster test
               </h4>
               {pack.booster && boosterQuestions.length > 0 ? (
                 <>
-                  <p className="text-sm font-bold text-white">{boosterQuestions.length} questions · {Math.min(90, Math.max(10, boosterQuestions.length * 3))} min</p>
-                  <ul className="mt-2 space-y-1 text-xs text-slate-400">
+                  <p className="text-sm font-bold text-[var(--ink)]">{boosterQuestions.length} questions · {Math.min(90, Math.max(10, boosterQuestions.length * 3))} min</p>
+                  <ul className="mt-2 space-y-1 text-xs text-[var(--muted)]">
                     {pack.items.map((it) => (
                       <li key={it.key} className="flex justify-between gap-2">
                         <span className="truncate">{it.chapter}</span>
-                        <span className="text-slate-500">{pack.booster?.perTopic[it.key] || 0} Q</span>
+                        <span className="text-[var(--muted)]">{pack.booster?.perTopic[it.key] || 0} Q</span>
                       </li>
                     ))}
                   </ul>
-                  <p className="mt-2 text-xs text-slate-500">
+                  <p className="mt-2 text-xs text-[var(--muted)]">
                     Real {currentExam} bank questions with official answer keys, picked from your weak chapters. Nothing here is model-written.
                   </p>
-                  <Button variant="primary" onClick={() => setBoosterMsg(startBooster().message)} className="mt-auto" fullWidth data-testid="weak-pack-start-booster">
+                  <Btn variant="primary" onClick={() => setBoosterMsg(startBooster().message)} className="mt-auto" fullWidth data-testid="weak-pack-start-booster">
                     <Play className="w-4 h-4" /> Start booster
-                  </Button>
+                  </Btn>
                 </>
               ) : (
-                <p className="text-xs text-slate-400">
+                <p className="text-xs text-[var(--muted)]">
                   The installed {currentExam} bank has no questions tagged with these chapters yet. Install more banks or practise from the PYQ explorer.
                 </p>
               )}
-              {boosterMsg && <p className="mt-2 text-xs text-amber-200">{boosterMsg}</p>}
+              {boosterMsg && <p className="mt-2 text-xs text-[var(--warn-ink)]">{boosterMsg}</p>}
             </div>
           </div>
         </div>

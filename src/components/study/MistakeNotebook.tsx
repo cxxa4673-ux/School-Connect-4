@@ -1,6 +1,4 @@
 // Shared button vocabulary: five colour variants, one geometry (issue 3).
-import { Button } from '../ui/Button';
-import { Chip } from '../ui/Chip';
 import React, { useMemo, useState } from 'react';
 import { Brain, ChevronDown, ChevronRight, Circle as XCircle, Sigma, Sparkles, Target, TriangleAlert } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
@@ -19,6 +17,63 @@ import { RichText } from '../../utils/mathRenderer';
 import { SolutionPanel } from './SolutionPanel';
 import { displayError } from '../../lib/userFacingError';
 import { seesPYQ } from '../../lib/trackRules';
+
+/** Template button vocabulary for this screen (see ChapterPage's adapter). */
+type StudioButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> & {
+  variant?: 'primary' | 'secondary' | 'ghost' | 'danger';
+  size?: 'sm' | 'md';
+  fullWidth?: boolean;
+  stateful?: boolean;
+  align?: 'left' | 'center';
+  wrap?: boolean;
+};
+
+const Btn: React.FC<StudioButtonProps> = ({
+  variant = 'secondary',
+  size = 'md',
+  fullWidth,
+  stateful: _stateful,
+  align: _align,
+  wrap: _wrap,
+  className,
+  children,
+  ...rest
+}) => (
+  <button
+    type="button"
+    className={[
+      'btn',
+      variant === 'primary'
+        ? 'btn-primary'
+        : variant === 'ghost'
+          ? 'btn-quiet'
+          : variant === 'danger'
+            ? 'btn-danger-text'
+            : 'btn-outline',
+      size === 'sm' ? 'btn-sm' : '',
+      fullWidth ? 'w-full' : '',
+      className ?? '',
+    ]
+      .filter(Boolean)
+      .join(' ')}
+    {...rest}
+  >
+    {children}
+  </button>
+);
+
+const Tag: React.FC<
+  React.ButtonHTMLAttributes<HTMLButtonElement> & { selected?: boolean }
+> = ({ selected, className, children, ...rest }) => (
+  <button
+    type="button"
+    aria-pressed={selected}
+    className={`seg-btn ${className ?? ''}`}
+    {...rest}
+  >
+    {children}
+  </button>
+);
 
 interface MistakeNotebookProps {
   onOpenDeck: (knowledgeId: string) => void;
@@ -117,49 +172,49 @@ export const MistakeNotebook: React.FC<MistakeNotebookProps> = ({
     <div className="space-y-4" data-testid="mistake-notebook">
       <div className="page-head">
         <div className="space-y-1">
-          <h3 className="text-sm font-bold text-amber-300 flex items-center gap-1.5"><TriangleAlert className="w-4 h-4" /> Mistake notebook</h3>
-          <p className="text-xs text-slate-400">
+          <h3 className="text-sm font-bold text-[var(--warn-ink)] flex items-center gap-1.5"><TriangleAlert className="w-4 h-4" /> Mistake notebook</h3>
+          <p className="text-xs text-[var(--muted)]">
             Every question you answered wrong in the PYQ bank, rapid drills and practice sets lands here with its full solution — until you get it right.
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
-          <Button variant="primary" onClick={retryAll} disabled={shown.length === 0}>
+          <Btn variant="primary" onClick={retryAll} disabled={shown.length === 0}>
             <Target className="w-3.5 h-3.5" /> Retry {Math.min(shown.length, 30) || ''} as a timed set
-          </Button>
-          <Button variant="secondary" onClick={() => setCurrentView('test-series')}>
+          </Btn>
+          <Btn variant="secondary" onClick={() => setCurrentView('test-series')}>
             {pyqAllowed ? 'Take a mock test' : 'Practice papers'}
-          </Button>
+          </Btn>
         </div>
       </div>
 
-      {flash && <div className="px-3 py-2 rounded-lg bg-amber-500/10 border border-amber-500/40 text-amber-200 text-xs">{flash}</div>}
+      {flash && <div className="px-3 py-2 rounded-lg bg-[var(--warn-soft)] border border-[var(--warn-ink)] text-[var(--warn-ink)] text-xs">{flash}</div>}
 
       {wrong.length === 0 ? (
-        <div className="p-8 text-center bg-slate-900 rounded-2xl border border-slate-800 space-y-2">
-          <p className="text-sm font-bold text-white">No unresolved mistakes yet</p>
-          <p className="text-xs text-slate-400">
+        <div className="p-8 text-center bg-[var(--surface-2)] rounded-2xl border border-[var(--line-soft)] space-y-2">
+          <p className="text-sm font-bold text-[var(--ink)]">No unresolved mistakes yet</p>
+          <p className="text-xs text-[var(--muted)]">
             {pyqAllowed
               ? 'Solve questions in the PYQ bank or run a rapid drill — anything you get wrong is collected here with its solution and chapter links.'
               : 'Solve your class papers or run a rapid drill — anything you get wrong is collected here with its solution and chapter links.'}
           </p>
           <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
             {pyqAllowed ? (
-              <Button variant="primary" onClick={() => setCurrentView('pyq')}>Open PYQ bank</Button>
+              <Btn variant="primary" onClick={() => setCurrentView('pyq')}>Open PYQ bank</Btn>
             ) : (
-              <Button variant="primary" onClick={() => setCurrentView('test-series')}>Open practice papers</Button>
+              <Btn variant="primary" onClick={() => setCurrentView('test-series')}>Open practice papers</Btn>
             )}
           </div>
         </div>
       ) : (
         <>
           <div className="flex items-center gap-1.5 overflow-x-auto custom-scrollbar pb-1">
-            <Chip selected={chapterFilter === 'All'} onClick={() => setChapterFilter('All')}>
+            <Tag selected={chapterFilter === 'All'} onClick={() => setChapterFilter('All')}>
               All ({wrong.length})
-            </Chip>
+            </Tag>
             {chapters.map(([c, n]) => (
-              <Chip selected={chapterFilter === c} key={c} onClick={() => setChapterFilter(c)}>
-                {c} <span className="font-mono text-xs text-rose-300">{n}</span>
-              </Chip>
+              <Tag selected={chapterFilter === c} key={c} onClick={() => setChapterFilter(c)}>
+                {c} <span className="font-mono text-xs text-[var(--danger-ink)]">{n}</span>
+              </Tag>
             ))}
           </div>
 
@@ -175,41 +230,41 @@ export const MistakeNotebook: React.FC<MistakeNotebookProps> = ({
                   ? answer.map((i) => `(${String.fromCharCode(97 + i)}) ${q.options?.[i] ?? ''}`.trim()).join(' ')
                   : `(${String.fromCharCode(97 + answer)}) ${q.options?.[answer] ?? ''}`;
               return (
-                <li key={q.id} className="p-4 rounded-2xl bg-slate-900 border border-slate-800 hover:border-rose-500/40 transition space-y-2">
+                <li key={q.id} className="p-4 rounded-2xl bg-[var(--surface-2)] border border-[var(--line-soft)] hover:border-[var(--danger)] transition space-y-2">
                   <div className="flex items-start gap-2">
-                    <XCircle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
+                    <XCircle className="w-4 h-4 text-[var(--danger-ink)] shrink-0 mt-0.5" />
                     <div className="min-w-0 flex-1 space-y-1">
-                      <div className="flex flex-wrap items-center gap-1.5 text-xs text-slate-400">
-                        <span className="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-700 text-slate-300">{q.subject}</span>
+                      <div className="flex flex-wrap items-center gap-1.5 text-xs text-[var(--muted)]">
+                        <span className="px-1.5 py-0.5 rounded bg-[var(--surface-2)] border border-[var(--line)] text-[var(--ink-2)]">{q.subject}</span>
                         <span>{q.chapter}{q.topic && q.topic !== q.chapter ? ` · ${q.topic}` : ''}</span>
                         <span>· {q.examType} {q.year}</span>
                         <span>· wrong {new Date(at).toLocaleDateString()}{attempts > 1 ? ` · ${attempts} attempts` : ''}</span>
                       </div>
-                      <div className={`text-xs sm:text-sm text-slate-200 ${open ? '' : 'line-clamp-2'}`}><RichText text={q.questionText} /></div>
+                      <div className={`text-xs sm:text-sm text-[var(--ink-2)] ${open ? '' : 'line-clamp-2'}`}><RichText text={q.questionText} /></div>
                       <div className="text-xs space-y-1">
-                        <div className="text-rose-300"><span className="font-semibold">Your answer:</span> <RichText text={yourAnswer} /></div>
-                        <div className="text-emerald-300"><span className="font-semibold">Correct:</span> <RichText text={answerLabel(q)} /></div>
+                        <div className="text-[var(--danger-ink)]"><span className="font-semibold">Your answer:</span> <RichText text={yourAnswer} /></div>
+                        <div className="text-[var(--brand-ink)]"><span className="font-semibold">Correct:</span> <RichText text={answerLabel(q)} /></div>
                       </div>
                     </div>
-                    <Button variant="ghost" onClick={() => setOpenId(open ? null : q.id)} aria-label={open ? 'Hide solution' : 'Show solution'}>
+                    <Btn variant="ghost" onClick={() => setOpenId(open ? null : q.id)} aria-label={open ? 'Hide solution' : 'Show solution'}>
                       {open ? <ChevronDown className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />}
-                    </Button>
+                    </Btn>
                   </div>
                   {open && (
-                    <div className="p-3 rounded-xl bg-slate-950 border border-slate-800">
+                    <div className="p-3 rounded-xl bg-[var(--surface-2)] border border-[var(--line-soft)]">
                       <SolutionPanel subject={q.subject} chapter={q.chapter} topic={q.topic} questionText={q.questionText} explanation={q.explanation} finalAnswer={answerLabel(q)} />
                     </div>
                   )}
                   <div className="flex flex-wrap gap-x-3 gap-y-1 text-xs pl-6">
-                    <Button variant="ghost" onClick={() => setOpenId(open ? null : q.id)}>{open ? 'Hide solution' : 'Show solution'}</Button>
+                    <Btn variant="ghost" onClick={() => setOpenId(open ? null : q.id)}>{open ? 'Hide solution' : 'Show solution'}</Btn>
                     {pyqAllowed ? (
-                      <Button variant="ghost" onClick={() => { requestPyqOpen({ subject: q.subject, chapter: q.chapter, search: q.questionText.replace(/\$[^$]*\$/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 48) }); setCurrentView('pyq'); }}>Retry in PYQ bank</Button>
+                      <Btn variant="ghost" onClick={() => { requestPyqOpen({ subject: q.subject, chapter: q.chapter, search: q.questionText.replace(/\$[^$]*\$/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 48) }); setCurrentView('pyq'); }}>Retry in PYQ bank</Btn>
                     ) : (
-                      <Button variant="ghost" onClick={() => openClassPractice(q.subject, q.chapter)}>Drill this chapter</Button>
+                      <Btn variant="ghost" onClick={() => openClassPractice(q.subject, q.chapter)}>Drill this chapter</Btn>
                     )}
-                    {k && <Button variant="ghost" onClick={() => onOpenDeck(k.id)}><Brain className="w-3 h-3" /> Chapter deck</Button>}
-                    {k && <Button variant="ghost" onClick={() => onOpenFormulas(k.id)}><Sigma className="w-3 h-3" /> Formula sheet</Button>}
-                    <Button variant="ghost" onClick={() => setFlash(importQuestionAsCard(q, `Mistakes · ${q.subject}`) ? 'Saved to your “Mistakes” deck.' : 'Already in your flashcards.')}>Save as flashcard</Button>
+                    {k && <Btn variant="ghost" onClick={() => onOpenDeck(k.id)}><Brain className="w-3 h-3" /> Chapter deck</Btn>}
+                    {k && <Btn variant="ghost" onClick={() => onOpenFormulas(k.id)}><Sigma className="w-3 h-3" /> Formula sheet</Btn>}
+                    <Btn variant="ghost" onClick={() => setFlash(importQuestionAsCard(q, `Mistakes · ${q.subject}`) ? 'Saved to your “Mistakes” deck.' : 'Already in your flashcards.')}>Save as flashcard</Btn>
                   </div>
                 </li>
               );
@@ -222,14 +277,14 @@ export const MistakeNotebook: React.FC<MistakeNotebookProps> = ({
         <div className="space-y-3" data-testid="common-traps">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h4 className="text-xs font-bold text-slate-300 uppercase tracking-wide">Common traps — {trapCount} across {trapChapters.length} chapters</h4>
-              <p className="text-xs text-slate-500">The mistakes examiners bank on, chapter by chapter, from the study guides. Read them before a test; drill the chapter when one feels familiar.</p>
+              <h4 className="text-xs font-bold text-[var(--ink-2)] uppercase tracking-wide">Common traps — {trapCount} across {trapChapters.length} chapters</h4>
+              <p className="text-xs text-[var(--muted)]">The mistakes examiners bank on, chapter by chapter, from the study guides. Read them before a test; drill the chapter when one feels familiar.</p>
             </div>
-            <div className="flex items-center gap-1 p-1 rounded-xl bg-slate-900 border border-slate-800">
+            <div className="flex items-center gap-1 p-1 rounded-xl bg-[var(--surface-2)] border border-[var(--line-soft)]">
               {['All', ...trapSubjects].map((sub) => (
-                <Chip selected={trapSubject === sub} key={sub} onClick={() => setTrapSubject(sub)}>
+                <Tag selected={trapSubject === sub} key={sub} onClick={() => setTrapSubject(sub)}>
                   {sub}
-                </Chip>
+                </Tag>
               ))}
             </div>
           </div>
@@ -238,30 +293,30 @@ export const MistakeNotebook: React.FC<MistakeNotebookProps> = ({
               const open = trapOpen === k.id;
               const visible = open ? k.mistakes : k.mistakes.slice(0, 2);
               return (
-                <li key={k.id} className="p-3 rounded-2xl bg-slate-900 border border-slate-800 hover:border-amber-500/40 transition space-y-2">
+                <li key={k.id} className="p-3 rounded-2xl bg-[var(--surface-2)] border border-[var(--line-soft)] hover:border-[var(--warn-ink)] transition space-y-2">
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
-                      <div className="text-xs text-slate-500">{k.subject} · {/^class/i.test(k.classLevel) ? k.classLevel : `Class ${k.classLevel}`}</div>
-                      <div className="text-sm font-bold text-white truncate">{k.chapter}</div>
+                      <div className="text-xs text-[var(--muted)]">{k.subject} · {/^class/i.test(k.classLevel) ? k.classLevel : `Class ${k.classLevel}`}</div>
+                      <div className="text-sm font-bold text-[var(--ink)] truncate">{k.chapter}</div>
                     </div>
-                    <span className="shrink-0 px-1.5 py-0.5 rounded bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-bold">{k.mistakes.length} traps</span>
+                    <span className="shrink-0 px-1.5 py-0.5 rounded bg-[var(--warn-soft)] border border-[var(--warn-ink)] text-[var(--warn-ink)] text-xs font-bold">{k.mistakes.length} traps</span>
                   </div>
                   <ul className="space-y-1">
                     {visible.map((m, i) => (
-                      <li key={i} className="flex items-start gap-1.5 text-xs text-slate-300"><TriangleAlert className="w-3 h-3 text-amber-400 shrink-0 mt-0.5" /><span>{m}</span></li>
+                      <li key={i} className="flex items-start gap-1.5 text-xs text-[var(--ink-2)]"><TriangleAlert className="w-3 h-3 text-[var(--warn-ink)] shrink-0 mt-0.5" /><span>{m}</span></li>
                     ))}
                   </ul>
                   <div className="flex flex-wrap gap-x-3 gap-y-1 text-xs">
                     {k.mistakes.length > 2 && (
-                      <Button variant="ghost" onClick={() => setTrapOpen(open ? null : k.id)}>{open ? 'Show less' : `All ${k.mistakes.length} traps`}</Button>
+                      <Btn variant="ghost" onClick={() => setTrapOpen(open ? null : k.id)}>{open ? 'Show less' : `All ${k.mistakes.length} traps`}</Btn>
                     )}
-                    {onOpenDrill && <Button variant="ghost" onClick={() => onOpenDrill(k.id)}><Target className="w-3 h-3" /> Drill this chapter</Button>}
-                    <Button variant="ghost" onClick={() => onOpenDeck(k.id)}><Brain className="w-3 h-3" /> Chapter deck</Button>
-                    <Button variant="ghost" onClick={() => onOpenFormulas(k.id)}><Sigma className="w-3 h-3" /> Formula sheet</Button>
+                    {onOpenDrill && <Btn variant="ghost" onClick={() => onOpenDrill(k.id)}><Target className="w-3 h-3" /> Drill this chapter</Btn>}
+                    <Btn variant="ghost" onClick={() => onOpenDeck(k.id)}><Brain className="w-3 h-3" /> Chapter deck</Btn>
+                    <Btn variant="ghost" onClick={() => onOpenFormulas(k.id)}><Sigma className="w-3 h-3" /> Formula sheet</Btn>
                     {pyqAllowed ? (
-                      <Button variant="ghost" onClick={() => { requestPyqOpen({ subject: k.subject, chapter: k.chapter }); setCurrentView('pyq'); }}>PYQs</Button>
+                      <Btn variant="ghost" onClick={() => { requestPyqOpen({ subject: k.subject, chapter: k.chapter }); setCurrentView('pyq'); }}>PYQs</Btn>
                     ) : (
-                      <Button variant="ghost" onClick={() => openClassPractice(k.subject, k.chapter)}>Drill this chapter</Button>
+                      <Btn variant="ghost" onClick={() => openClassPractice(k.subject, k.chapter)}>Drill this chapter</Btn>
                     )}
                   </div>
                 </li>
@@ -272,36 +327,36 @@ export const MistakeNotebook: React.FC<MistakeNotebookProps> = ({
       )}
 
       <div className="space-y-3">
-        <h4 className="text-xs font-bold text-slate-300 uppercase tracking-wide">Mock test attempts ({myAttempts.length})</h4>
+        <h4 className="text-xs font-bold text-[var(--ink-2)] uppercase tracking-wide">Mock test attempts ({myAttempts.length})</h4>
         {myAttempts.length === 0 ? (
-          <div className="p-6 text-center bg-slate-900 rounded-2xl border border-slate-800 text-slate-400 text-xs">No mock test attempted yet. Your per-test mistakes and weak chapters appear here after the first submission.</div>
+          <div className="p-6 text-center bg-[var(--surface-2)] rounded-2xl border border-[var(--line-soft)] text-[var(--muted)] text-xs">No mock test attempted yet. Your per-test mistakes and weak chapters appear here after the first submission.</div>
         ) : (
           myAttempts.slice(0, 12).map((attempt) => {
             const weakChapters = Array.from(new Set((attempt.incorrectDetails || []).map((d) => `${d.subject || ''}|${d.chapter || ''}`).filter((s) => s !== '|'))).slice(0, 8);
             return (
-              <div key={attempt.id} className="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-3 hover:border-cyan-500/40 transition">
+              <div key={attempt.id} className="p-4 rounded-2xl bg-[var(--surface-2)] border border-[var(--line-soft)] space-y-3 hover:border-[var(--line)] transition">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
-                    <h4 className="text-xs sm:text-sm font-bold text-white">{attempt.testTitle || 'Mock test'}</h4>
-                    <span className="text-xs text-slate-400 font-mono">
+                    <h4 className="text-xs sm:text-sm font-bold text-[var(--ink)]">{attempt.testTitle || 'Mock test'}</h4>
+                    <span className="text-xs text-[var(--muted)] font-mono">
                       {attempt.completedAt ? new Date(attempt.completedAt).toLocaleDateString() : '—'} · {Math.round((attempt.timeSpentSeconds || 0) / 60)} min · {attempt.targetExam}
                     </span>
                   </div>
-                  <span className="text-xs font-bold text-cyan-400">{attempt.score} / {attempt.maxScore} marks</span>
+                  <span className="text-xs font-bold text-[var(--brand-ink)]">{attempt.score} / {attempt.maxScore} marks</span>
                 </div>
                 <div className="grid grid-cols-3 gap-2 text-center text-xs">
-                  <div className="p-2 rounded-xl bg-emerald-950/40 border border-emerald-800/50"><span className="text-xs text-emerald-400 block font-semibold">Correct</span><span className="text-sm font-black text-emerald-300">{attempt.correctAnswers}</span></div>
-                  <div className="p-2 rounded-xl bg-rose-950/40 border border-rose-800/50"><span className="text-xs text-rose-400 block font-semibold">Incorrect</span><span className="text-sm font-black text-rose-300">{attempt.incorrectAnswers}</span></div>
-                  <div className="p-2 rounded-xl bg-slate-800 border border-slate-700"><span className="text-xs text-slate-400 block font-semibold">Accuracy</span><span className="text-sm font-black text-slate-200">{Math.round(attempt.accuracy || 0)}%</span></div>
+                  <div className="p-2 rounded-xl bg-[var(--ok-soft)] border border-[var(--brand)]"><span className="text-xs text-[var(--brand-ink)] block font-semibold">Correct</span><span className="text-sm font-black text-[var(--brand-ink)]">{attempt.correctAnswers}</span></div>
+                  <div className="p-2 rounded-xl bg-[var(--accent-soft)] border border-[var(--danger)]"><span className="text-xs text-[var(--danger-ink)] block font-semibold">Incorrect</span><span className="text-sm font-black text-[var(--danger-ink)]">{attempt.incorrectAnswers}</span></div>
+                  <div className="p-2 rounded-xl bg-[var(--surface-2)] border border-[var(--line)]"><span className="text-xs text-[var(--muted)] block font-semibold">Accuracy</span><span className="text-sm font-black text-[var(--ink-2)]">{Math.round(attempt.accuracy || 0)}%</span></div>
                 </div>
                 {weakChapters.length > 0 && (
                   <div className="flex flex-wrap items-center gap-1.5 text-xs">
-                    <span className="text-slate-500">Revise:</span>
+                    <span className="text-[var(--muted)]">Revise:</span>
                     {weakChapters.map((key) => {
                       const [subj, chap] = key.split('|');
                       const k = findChapterKnowledge(items, subj || undefined, chap || undefined);
                       return (
-                        <Chip
+                        <Tag
                           key={key}
                           onClick={() =>
                             k
@@ -312,14 +367,14 @@ export const MistakeNotebook: React.FC<MistakeNotebookProps> = ({
                           }
                         >
                           {chap || subj}
-                        </Chip>
+                        </Tag>
                       );
                     })}
                   </div>
                 )}
-                <Button variant="secondary" fullWidth onClick={() => triggerAIQuickPrompt(`Analyse my ${attempt.targetExam} mock "${attempt.testTitle}": ${attempt.score}/${attempt.maxScore} marks, ${attempt.correctAnswers} correct, ${attempt.incorrectAnswers} wrong, ${attempt.unattempted} unattempted, accuracy ${Math.round(attempt.accuracy || 0)}%. Weak chapters: ${weakChapters.map((w) => w.split('|')[1]).filter(Boolean).join(', ') || 'unknown'}. Give me a remedial plan for the next 7 days.`)}>
-                  <Sparkles className="w-3.5 h-3.5 text-amber-300" /> Explain my mistakes & remedial steps
-                </Button>
+                <Btn variant="secondary" fullWidth onClick={() => triggerAIQuickPrompt(`Analyse my ${attempt.targetExam} mock "${attempt.testTitle}": ${attempt.score}/${attempt.maxScore} marks, ${attempt.correctAnswers} correct, ${attempt.incorrectAnswers} wrong, ${attempt.unattempted} unattempted, accuracy ${Math.round(attempt.accuracy || 0)}%. Weak chapters: ${weakChapters.map((w) => w.split('|')[1]).filter(Boolean).join(', ') || 'unknown'}. Give me a remedial plan for the next 7 days.`)}>
+                  <Sparkles className="w-3.5 h-3.5 text-[var(--warn-ink)]" /> Explain my mistakes & remedial steps
+                </Btn>
               </div>
             );
           })
