@@ -369,7 +369,7 @@ export default function AuthForm({ onSuccess, defaultAuthType = 'email' }: Stand
         <div
           role="alert"
           aria-live="assertive"
-          className="mb-4 p-3 bg-[var(--danger)] border border-[var(--danger)] text-[var(--danger)] rounded-lg text-sm flex items-start gap-2"
+          className="mb-4 p-3 bg-[var(--danger-soft)] border border-[var(--danger)]/40 text-[var(--danger-ink)] rounded-lg text-sm flex items-start gap-2"
         >
           <ShieldAlert className="w-4 h-4 shrink-0 mt-0.5 text-[var(--danger)]" />
           <span>{displayError(error)}</span>
@@ -379,7 +379,7 @@ export default function AuthForm({ onSuccess, defaultAuthType = 'email' }: Stand
         <div
           role="status"
           aria-live="polite"
-          className="mb-4 p-3 bg-[var(--brand-fill)] border border-[var(--brand)] text-[var(--brand-ink)] rounded-lg text-sm flex items-start gap-2"
+          className="mb-4 p-3 bg-[var(--brand-soft)] border border-[var(--brand)]/40 text-[var(--brand-ink)] rounded-lg text-sm flex items-start gap-2"
         >
           <ShieldCheck className="w-4 h-4 shrink-0 mt-0.5 text-[var(--brand-ink)]" />
           <span>{displayError(successMsg, NOTICE_OK)}</span>
@@ -413,7 +413,7 @@ export default function AuthForm({ onSuccess, defaultAuthType = 'email' }: Stand
               every real deployment (the server never returns one in
               production), so this cannot leak a code to a visitor. */}
           {devCode && (
-            <div className="p-3 rounded-lg bg-[var(--warn-ink)] border border-[var(--line-2)] text-[var(--warn-ink)] text-xs flex items-center justify-between gap-2">
+            <div className="p-3 rounded-lg bg-[var(--warn-soft)] border border-[var(--warn-ink)]/40 text-[var(--warn-ink)] text-xs flex items-center justify-between gap-2">
               <span>
                 {isDevPanelEnabled()
                   ? 'Demo inbox — no real email is sent here. Your code:'
@@ -597,7 +597,7 @@ export default function AuthForm({ onSuccess, defaultAuthType = 'email' }: Stand
       {authType === 'phone' && (
         <div role="tabpanel" id="auth-panel-phone" aria-labelledby="auth-tab-phone">
           {!phoneUsable && (
-            <p className="mb-4 text-xs leading-relaxed text-[var(--warn-ink)] bg-[var(--warn-ink)] border border-[var(--line-2)] rounded-lg p-2.5">
+            <p className="mb-4 text-xs leading-relaxed text-[var(--warn-ink)] bg-[var(--warn-soft)] border border-[var(--warn-ink)]/30 rounded-lg p-2.5">
               {isDevPanelEnabled() ? (
                 <>
                   No SMS provider is enabled on this deployment yet. Sending will report exactly that instead of

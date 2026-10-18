@@ -815,10 +815,10 @@ export const CBTTestEngine: React.FC = () => {
                 {/* Badges follow the test's own marking scheme (teacher papers
                     carry negativeMarks: 0) — the old hardcoded +4.0/-1.0 lied
                     on every non-default paper. */}
-                <span className="px-2 py-0.5 rounded bg-[var(--brand-fill)] text-[var(--brand-ink)] border border-[var(--brand)] font-mono font-bold">
+                <span className="px-2 py-0.5 rounded bg-[var(--brand-fill)] text-[var(--on-brand)] border border-[var(--brand)] font-mono font-bold">
                   +{marksPerQuestion.toFixed(1)}
                 </span>
-                <span className="px-2 py-0.5 rounded bg-[var(--danger)] text-[var(--danger)] border border-[var(--danger)] font-mono font-bold">
+                <span className="px-2 py-0.5 rounded bg-[var(--danger)] text-[var(--on-brand)] border border-[var(--danger)] font-mono font-bold">
                   -{negativeMarks.toFixed(1)}
                 </span>
               </div>

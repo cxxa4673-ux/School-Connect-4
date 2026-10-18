@@ -659,7 +659,7 @@ export const AuthCard: React.FC = () => {
 
       {/* One message strip at a time. */}
       {error && !isRedirectMismatch && (
-        <div role="alert" aria-live="assertive" className="p-3 bg-[var(--danger)] border border-[var(--danger)] text-[var(--danger)] rounded-xl text-sm flex items-start gap-2">
+        <div role="alert" aria-live="assertive" className="p-3 bg-[var(--danger-soft)] border border-[var(--danger)]/40 text-[var(--danger-ink)] rounded-xl text-sm flex items-start gap-2">
           <ShieldAlert className="w-4 h-4 shrink-0 mt-px text-[var(--danger)]" />
           <span className="whitespace-pre-wrap break-words">{displayError(error)}</span>
         </div>
@@ -725,7 +725,7 @@ export const AuthCard: React.FC = () => {
         </div>
       )}
       {!error && notice && (
-        <div role="status" aria-live="polite" className="p-3 bg-[var(--brand-fill)] border border-[var(--brand)] text-[var(--brand-ink)] rounded-xl text-sm flex items-start gap-2">
+        <div role="status" aria-live="polite" className="p-3 bg-[var(--brand-soft)] border border-[var(--brand)]/40 text-[var(--brand-ink)] rounded-xl text-sm flex items-start gap-2">
           <CheckCircle2 className="w-4 h-4 shrink-0 mt-px text-[var(--brand-ink)]" />
           <span>{notice}</span>
         </div>
@@ -1210,7 +1210,7 @@ export const AuthCard: React.FC = () => {
       {view === 'login-otp' && (
         <>
           {loginOtpDevCode && (
-            <div className="p-3 rounded-lg bg-[var(--warn-ink)] border border-[var(--line-2)] text-[var(--warn-ink)] text-xs flex items-center justify-between gap-2">
+            <div className="p-3 rounded-lg bg-[var(--warn-soft)] border border-[var(--warn-ink)]/40 text-[var(--warn-ink)] text-xs flex items-center justify-between gap-2">
               <span>
                 {isDevPanelEnabled()
                   ? 'Demo inbox — no real email is sent here. Your code:'
@@ -1299,7 +1299,7 @@ export const AuthCard: React.FC = () => {
               this chip. It matters in Supabase mode too: a preview deployment
               with no EMAIL_API_KEY can confirm a sign-up with it end-to-end. */}
           {devCode && (
-            <div className="p-3 rounded-lg bg-[var(--warn-ink)] border border-[var(--line-2)] text-[var(--warn-ink)] text-xs flex items-center justify-between gap-2">
+            <div className="p-3 rounded-lg bg-[var(--warn-soft)] border border-[var(--warn-ink)]/40 text-[var(--warn-ink)] text-xs flex items-center justify-between gap-2">
               <span>
                 {isDevPanelEnabled()
                   ? 'Demo inbox — no real email is sent here. Your code:'

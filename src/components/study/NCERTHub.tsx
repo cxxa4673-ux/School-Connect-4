@@ -679,7 +679,7 @@ export const NCERTHub: React.FC<NCERTHubProps> = ({ onShowSchoolLibrary }) => {
 
         <Button variant="ghost"
           onClick={() => launchAIFormulaSheet('NCERT')}
-          className="flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[var(--brand-fill)] hover:bg-[var(--brand)] text-[var(--ink)] font-bold text-xs shadow-md transition"
+          className="flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[var(--brand-fill)] hover:bg-[var(--brand)] text-[var(--on-brand)] font-bold text-xs shadow-md transition"
         >
           <Sparkles className="w-4 h-4 text-[var(--brand-ink)]" />
           <span>Ask AI for NCERT Line Summary</span>
@@ -815,7 +815,7 @@ export const NCERTHub: React.FC<NCERTHubProps> = ({ onShowSchoolLibrary }) => {
                 <Button variant="ghost"
                   type="button"
                   onClick={onShowSchoolLibrary}
-                  className="px-3 py-1.5 rounded-lg bg-[var(--brand-fill)] hover:bg-[var(--brand)] text-[var(--ink)] text-xs font-bold transition"
+                  className="px-3 py-1.5 rounded-lg bg-[var(--brand-fill)] hover:bg-[var(--brand)] text-[var(--on-brand)] text-xs font-bold transition"
                 >
                   School Library kholo
                 </Button>
@@ -1018,7 +1018,7 @@ export const NCERTHub: React.FC<NCERTHubProps> = ({ onShowSchoolLibrary }) => {
                 </div>
                 <Button variant="ghost"
                   onClick={() => openChapter(ref.bookId, ref.fileNo)}
-                  className="px-3 py-1.5 rounded-lg border border-[var(--line-2)] text-[var(--brand-ink)] text-xs font-bold hover:bg-[var(--brand-fill)] hover:text-[var(--ink)] transition whitespace-nowrap"
+                  className="px-3 py-1.5 rounded-lg border border-[var(--line-2)] text-[var(--brand-ink)] text-xs font-bold hover:bg-[var(--brand-fill)] hover:text-[var(--on-brand)] transition whitespace-nowrap"
                 >
                   Open PDF →
                 </Button>
@@ -1095,7 +1095,7 @@ export const NCERTHub: React.FC<NCERTHubProps> = ({ onShowSchoolLibrary }) => {
                   triggerAIQuickPrompt(`Give me a detailed 10-minute revision note for ${activeReadingChapter.title} with 3 practice problems.`);
                   setActiveReadingChapter(null);
                 }}
-                className="w-full sm:w-auto px-4 py-2 rounded-lg bg-[var(--brand-fill)] hover:bg-[var(--brand)] text-[var(--ink)] font-bold text-xs transition flex items-center justify-center gap-1.5"
+                className="w-full sm:w-auto px-4 py-2 rounded-lg bg-[var(--brand-fill)] hover:bg-[var(--brand)] text-[var(--on-brand)] font-bold text-xs transition flex items-center justify-center gap-1.5"
               >
                 <Sparkles className="w-4 h-4" />
                 <span>Ask Connect AI for Full Chapter Notes</span>

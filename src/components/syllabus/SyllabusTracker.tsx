@@ -237,7 +237,7 @@ export const SyllabusTracker: React.FC = () => {
           <div className="pt-2">
             <Btn variant="ghost"
               onClick={() => setCurrentView('institution-portal')}
-              className="px-5 py-2.5 bg-[var(--accent-fill)] hover:bg-[var(--brand-fill)] text-[var(--ink)] rounded-xl text-xs font-bold transition shadow-lg shadow-indigo-600/30 inline-flex items-center gap-2"
+              className="px-5 py-2.5 bg-[var(--accent-fill)] hover:bg-[var(--brand-fill)] text-[var(--on-brand)] rounded-xl text-xs font-bold transition shadow-lg shadow-indigo-600/30 inline-flex items-center gap-2"
             >
               <span>Go to Institution Portal</span>
               <ArrowRight className="w-4 h-4" />
@@ -384,7 +384,7 @@ export const SyllabusTracker: React.FC = () => {
               {roster.length === 0 ? (
                 <Btn variant="ghost"
                   onClick={() => setCurrentView('parent-link')}
-                  className="px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-2 transition bg-[var(--brand)] text-[var(--ink)] shadow-sm hover:bg-[var(--brand-strong)]"
+                  className="px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-2 transition bg-[var(--brand)] text-[var(--on-brand)] shadow-sm hover:bg-[var(--brand-strong)]"
                 >
                   <User className="w-3.5 h-3.5" />
                   <span>Link a child</span>
@@ -421,7 +421,7 @@ export const SyllabusTracker: React.FC = () => {
                 );
                 if (!res.ok) setChatError(res.message);
               }}
-              className="px-4 py-2 bg-[var(--accent-fill)] hover:bg-[var(--brand-fill)] text-[var(--ink)] rounded-xl text-xs font-bold flex items-center gap-2 shadow transition"
+              className="px-4 py-2 bg-[var(--accent-fill)] hover:bg-[var(--brand-fill)] text-[var(--on-brand)] rounded-xl text-xs font-bold flex items-center gap-2 shadow transition"
             >
               <MessageSquare className="w-4 h-4" />
               <span>Chat with {displayChildFirst}</span>
@@ -1069,7 +1069,7 @@ export const SyllabusTracker: React.FC = () => {
                         );
                         if (!res.ok) setChatError(res.message);
                       }}
-                      className="px-3 py-1.5 bg-[var(--brand-fill)] hover:bg-[var(--brand-fill)] text-[var(--ink)] rounded-lg text-xs font-bold flex items-center gap-1.5 transition"
+                      className="px-3 py-1.5 bg-[var(--brand-fill)] hover:bg-[var(--brand-fill)] text-[var(--on-brand)] rounded-lg text-xs font-bold flex items-center gap-1.5 transition"
                     >
                       <MessageSquare className="w-3.5 h-3.5" />
                       <span>Message Student</span>
@@ -1211,7 +1211,7 @@ export const SyllabusTracker: React.FC = () => {
                   <Btn
                     variant="primary"
                     onClick={openAddChapterModal}
-                    className="px-4 py-2 bg-[var(--brand-fill)] hover:bg-[var(--brand-fill)] text-[var(--ink)] text-xs font-bold rounded-lg"
+                    className="px-4 py-2 bg-[var(--brand-fill)] hover:bg-[var(--brand-fill)] text-[var(--on-brand)] text-xs font-bold rounded-lg"
                   >
                     Create Chapter Now
                   </Btn>
@@ -1260,7 +1260,7 @@ export const SyllabusTracker: React.FC = () => {
                               deleteSyllabusChapter(ch.id);
                             }
                           }}
-                          className="px-3 py-1.5 bg-[var(--accent-soft)] hover:bg-[var(--accent)] text-[var(--danger-ink)] text-xs font-bold rounded-lg border border-[var(--danger)] flex items-center gap-1.5"
+                          className="px-3 py-1.5 bg-[var(--accent-soft)] hover:bg-[var(--accent)] text-[var(--danger-ink)] hover:text-[var(--on-accent)] text-xs font-bold rounded-lg border border-[var(--danger)] flex items-center gap-1.5"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
                           <span>Delete</span>
@@ -1841,7 +1841,7 @@ export const SyllabusTracker: React.FC = () => {
           <Btn
             variant="ghost"
             onClick={() => { setSelectedSubject('All'); setSelectedClass('All'); }}
-            className="px-4 py-2 bg-[var(--accent-fill)] hover:bg-[var(--brand-fill)] text-[var(--ink)] text-xs font-bold rounded-lg"
+            className="px-4 py-2 bg-[var(--accent-fill)] hover:bg-[var(--brand-fill)] text-[var(--on-brand)] text-xs font-bold rounded-lg"
           >
             Reset Filters
           </Btn>

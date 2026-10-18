@@ -35,7 +35,7 @@ export const MediaLightboxModal: React.FC<MediaLightboxModalProps> = ({ attachme
       {/* Top Controls Bar */}
       <div className="w-full max-w-4xl flex items-center justify-between py-3 px-4 bg-[var(--surface)] border border-[var(--line)] rounded-2xl mb-3 text-[var(--ink)]">
         <div className="flex items-center gap-2">
-          <span className="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-[var(--brand-fill)] text-[var(--brand-ink)] border border-[var(--brand)]">
+          <span className="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-[var(--brand-fill)] text-[var(--on-brand)] border border-[var(--brand)]">
             {attachment.type === 'video' ? '🎥 Video Player' : '📷 Image Viewer'}
           </span>
           <span className="text-sm font-semibold truncate max-w-md">{attachment.title}</span>

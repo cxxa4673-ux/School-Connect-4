@@ -642,7 +642,7 @@ export const LibraryManage: React.FC<{
                     type="button"
                     aria-label={`Delete ${item.title}`}
                     onClick={() => removeMarketplaceItem(item.id)}
-                    className="p-1.5 rounded-lg text-[var(--danger)] hover:text-[var(--danger)] hover:bg-[var(--danger)]"
+                    className="p-1.5 rounded-lg text-[var(--danger)] hover:text-[var(--on-brand)] hover:bg-[var(--danger)]"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                   </Button>

@@ -180,7 +180,7 @@ export const PhoneOtpForm: React.FC<{
           className={
             variant === 'light'
               ? 'p-3 rounded-lg bg-[var(--brand-soft)] border border-[var(--brand)] text-[var(--muted)] text-xs flex items-center justify-between gap-2'
-              : 'p-3 rounded-lg bg-[var(--warn-ink)] border border-[var(--line-2)] text-[var(--warn-ink)] text-xs flex items-center justify-between gap-2'
+              : 'p-3 rounded-lg bg-[var(--warn-soft)] border border-[var(--warn-ink)]/30 text-[var(--warn-ink)] text-xs flex items-center justify-between gap-2'
           }
         >
           <span>
@@ -418,7 +418,7 @@ export const PhoneOtpForm: React.FC<{
  * exactly these strings, with the reason on record.
  */
 const SmsOwnerSetup: React.FC = () => (
-  <details className="rounded-xl border border-[var(--line-2)] bg-[var(--warn-ink)] text-left">
+  <details className="rounded-xl border border-[var(--warn-ink)]/30 bg-[var(--warn-soft)] text-left">
     <summary className="cursor-pointer select-none px-3 py-2.5 text-xs font-semibold text-[var(--warn-ink)]">
       Website ke owner hain? Mobile OTP chalu karne ke 4 steps (~2 minute)
     </summary>

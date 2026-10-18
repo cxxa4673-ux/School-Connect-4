@@ -317,7 +317,7 @@ export const GoogleLoginDoctor: React.FC = () => {
               ) : null}
 
               {report?.addRedirectUris?.length ? (
-                <div className="rounded-lg bg-[var(--warn-ink)] border border-[var(--line-2)] p-2.5 space-y-1.5">
+                <div className="rounded-lg bg-[var(--warn-soft)] border border-[var(--warn-ink)]/30 p-2.5 space-y-1.5">
                   <p className="text-xs font-bold text-[var(--warn-ink)]">
                     Google Cloud Console → Credentials → OAuth client → Authorized redirect URIs me add karo:
                   </p>

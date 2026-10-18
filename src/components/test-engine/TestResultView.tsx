@@ -183,7 +183,7 @@ export const TestResultView: React.FC = () => {
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border-b border-[var(--line)] pb-5">
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-[var(--brand-fill)] text-[var(--brand-ink)] border border-[var(--brand)]">
+              <span className="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-[var(--brand-fill)] text-[var(--on-brand)] border border-[var(--brand)]">
                 Scorecard Evaluated
               </span>
               <span className="text-xs text-[var(--muted)] font-mono">
@@ -305,7 +305,7 @@ export const TestResultView: React.FC = () => {
             <Button variant="ghost"
               type="button"
               onClick={launchTargetedPractice}
-              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-[var(--warn-ink)] hover:bg-[var(--warn-ink)] text-[var(--muted)] text-xs font-black shadow-md"
+              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-[var(--brand)] hover:bg-[var(--brand-strong)] text-[var(--on-brand)] text-xs font-black shadow-md"
             >
               <Play className="w-4 h-4 fill-current" />
               Start Targeted Practice ({targetedPractice.questions.length} Q{targetedPractice.questions.length === 1 ? '' : 's'})
@@ -337,7 +337,7 @@ export const TestResultView: React.FC = () => {
       {latestAttempt.aiAnalysisError && !latestAttempt.aiAnalysis && (
         <div
           role="status"
-          className="p-4 rounded-xl bg-[var(--warn-ink)] border border-[var(--line-2)] text-xs leading-relaxed text-[var(--warn-ink)]"
+          className="p-4 rounded-xl bg-[var(--warn-soft)] border border-[var(--warn-ink)]/40 text-xs leading-relaxed text-[var(--warn-ink)]"
         >
           <span className="font-bold">AI weakness analysis nahi ho payi</span> — {latestAttempt.aiAnalysisError}. Test
           result aur score par koi asar nahi pada; analysis baad me dobara try kiya ja sakta hai.
@@ -352,7 +352,7 @@ export const TestResultView: React.FC = () => {
                 Connect AI Pro-Active Weakness Diagnostic
               </h2>
             </div>
-            <span className="text-xs px-2 py-0.5 rounded bg-[var(--brand-fill)] text-[var(--brand-ink)] font-medium font-mono">
+            <span className="text-xs px-2 py-0.5 rounded bg-[var(--brand-fill)] text-[var(--on-brand)] font-medium font-mono">
               Auto-Generated
             </span>
           </div>
@@ -557,15 +557,15 @@ export const TestResultView: React.FC = () => {
                   <div>
                     {hasAnswered ? (
                       isCorrect ? (
-                        <span className="px-2 py-0.5 rounded bg-[var(--brand-fill)] text-[var(--brand-ink)] font-bold flex items-center gap-1">
+                        <span className="px-2 py-0.5 rounded bg-[var(--brand-fill)] text-[var(--on-brand)] font-bold flex items-center gap-1">
                           <CheckCircle2 className="w-3.5 h-3.5" /> Correct (+{formatMark(resultMarksPerQuestion)})
                         </span>
                       ) : isPartial ? (
-                        <span className="px-2 py-0.5 rounded bg-[var(--warn-ink)] text-[var(--warn-ink)] font-bold flex items-center gap-1">
+                        <span className="px-2 py-0.5 rounded bg-[var(--warn-soft)] text-[var(--warn-ink)] font-bold flex items-center gap-1">
                           <CheckCircle2 className="w-3.5 h-3.5" /> Partial (+{formatMark(resp?.awarded ?? 0)})
                         </span>
                       ) : (
-                        <span className="px-2 py-0.5 rounded bg-[var(--danger)] text-[var(--danger)] font-bold flex items-center gap-1">
+                        <span className="px-2 py-0.5 rounded bg-[var(--danger)] text-[var(--on-brand)] font-bold flex items-center gap-1">
                           <XCircle className="w-3.5 h-3.5" /> Incorrect {resultNegativeMarks > 0 ? `(-${formatMark(resultNegativeMarks)})` : '(0)'}
                         </span>
                       )
@@ -584,7 +584,7 @@ export const TestResultView: React.FC = () => {
 
                 {/* Options */}
                 {!isNumerical && options.length === 0 && (
-                  <div className="rounded-lg border border-[var(--line-2)] bg-[var(--warn-ink)] px-3 py-2 text-xs text-[var(--warn-ink)]">
+                  <div className="rounded-lg border border-[var(--line-2)] bg-[var(--warn-soft)] px-3 py-2 text-xs text-[var(--warn-ink)]">
                     Options were not saved with this question, so only the solution is shown.
                   </div>
                 )}

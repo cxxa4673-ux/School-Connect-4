@@ -1404,7 +1404,7 @@ export const ChapterPage: React.FC<{
               className="relative ml-auto w-full max-w-md h-full bg-[var(--surface-2)] border-l border-[var(--line)] flex flex-col"
             >
               <div className="flex items-center gap-3 px-3 py-2.5 border-b border-[var(--line-soft)]">
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--brand-fill)] text-[var(--ink)]">
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--brand-fill)] text-[var(--on-brand)]">
                   <Filter className="w-4 h-4" aria-hidden="true" />
                 </span>
                 <div className="flex-1">

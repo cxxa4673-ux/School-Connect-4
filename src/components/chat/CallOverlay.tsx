@@ -281,7 +281,7 @@ export const CallOverlay: React.FC = () => {
       </div>
 
       {error ? (
-        <p className="mx-auto mt-3 max-w-md rounded-lg bg-[var(--danger)] px-3 py-2 text-center text-xs text-[var(--danger)]">
+        <p className="mx-auto mt-3 max-w-md rounded-lg bg-[var(--danger-soft)] px-3 py-2 text-center text-xs text-[var(--danger-ink)]">
           {error}
         </p>
       ) : null}

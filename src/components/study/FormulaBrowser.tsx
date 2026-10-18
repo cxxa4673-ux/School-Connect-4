@@ -320,7 +320,7 @@ export const FormulaBrowser: React.FC<FormulaBrowserProps> = ({
                   <Btn variant="ghost"
                     type="button"
                     onClick={() => addFormulaCards(selected)}
-                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[var(--brand-fill)] hover:bg-[var(--brand-fill)] text-[var(--ink)] text-xs font-bold"
+                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[var(--brand-fill)] hover:bg-[var(--brand-fill)] text-[var(--on-brand)] text-xs font-bold"
                   >
                     <Brain className="w-3 h-3" /> Add as flashcards
                   </Btn>

@@ -730,14 +730,14 @@ export const AuthForm: React.FC<{
             form a split-second before this screen replaced it, so no parent
             ever saw it. It now lives here — the screen they actually wait on. */}
         {selectedRole === 'parent' && parentChildId.trim() && (
-          <div className="p-3 rounded-xl bg-[var(--brand-fill)] border border-[var(--brand)] text-[var(--brand-ink)] text-xs leading-relaxed">
+          <div className="p-3 rounded-xl bg-[var(--brand-soft)] border border-[var(--brand)]/40 text-[var(--brand-ink)] text-xs leading-relaxed">
             Child ID <strong className="font-mono">{parentChildId.trim().toUpperCase()}</strong> saved — after
             verifying, press <strong>Link ID</strong> on your Parent Mirror dashboard to send the request.
           </div>
         )}
 
         {devOtp && (
-          <div className="p-3 rounded-xl bg-[var(--warn-ink)] border border-[var(--line-2)] text-[var(--warn-ink)] text-xs flex items-center justify-between gap-2">
+          <div className="p-3 rounded-xl bg-[var(--warn-soft)] border border-[var(--warn-ink)]/40 text-[var(--warn-ink)] text-xs flex items-center justify-between gap-2">
             <span>
               {isDevPanelEnabled()
                 ? 'Demo inbox — no real email is sent here. Your code:'
@@ -768,13 +768,13 @@ export const AuthForm: React.FC<{
           </div>
 
           {error && (
-            <div className="py-2.5 px-3 rounded-lg bg-[var(--danger)] border border-[var(--danger)] text-[var(--danger)] text-xs">
+            <div className="py-2.5 px-3 rounded-lg bg-[var(--danger-soft)] border border-[var(--danger)]/40 text-[var(--danger-ink)] text-xs">
               {displayError(error)}
             </div>
           )}
 
           {successMsg && (
-            <div className="py-2.5 px-3 rounded-lg bg-[var(--brand-fill)] border border-[var(--brand)] text-[var(--brand-ink)] text-xs flex items-center gap-2">
+            <div className="py-2.5 px-3 rounded-lg bg-[var(--brand-soft)] border border-[var(--brand)]/40 text-[var(--brand-ink)] text-xs flex items-center gap-2">
               <CheckCircle2 className="w-4 h-4 shrink-0" />
               <span>{displayError(successMsg, NOTICE_OK)}</span>
             </div>
@@ -978,7 +978,7 @@ export const AuthForm: React.FC<{
             </div>
 
             {error && (
-              <div className="py-2.5 px-3 rounded-lg bg-[var(--danger)] border border-[var(--danger)] text-[var(--danger)] text-xs">
+              <div className="py-2.5 px-3 rounded-lg bg-[var(--danger-soft)] border border-[var(--danger)]/40 text-[var(--danger-ink)] text-xs">
                 {displayError(error)}
               </div>
             )}
@@ -1044,13 +1044,13 @@ export const AuthForm: React.FC<{
             </div>
 
             {error && (
-              <div className="py-2.5 px-3 rounded-lg bg-[var(--danger)] border border-[var(--danger)] text-[var(--danger)] text-xs">
+              <div className="py-2.5 px-3 rounded-lg bg-[var(--danger-soft)] border border-[var(--danger)]/40 text-[var(--danger-ink)] text-xs">
                 {displayError(error)}
               </div>
             )}
 
             {successMsg && (
-              <div className="py-2.5 px-3 rounded-lg bg-[var(--brand-fill)] border border-[var(--brand)] text-[var(--brand-ink)] text-xs flex items-center gap-2">
+              <div className="py-2.5 px-3 rounded-lg bg-[var(--brand-soft)] border border-[var(--brand)]/40 text-[var(--brand-ink)] text-xs flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 shrink-0" />
                 <span>{displayError(successMsg, NOTICE_OK)}</span>
               </div>
@@ -1119,13 +1119,13 @@ export const AuthForm: React.FC<{
           </div>
 
           {error && (
-            <div className="py-2.5 px-3 rounded-lg bg-[var(--danger)] border border-[var(--danger)] text-[var(--danger)] text-xs">
+            <div className="py-2.5 px-3 rounded-lg bg-[var(--danger-soft)] border border-[var(--danger)]/40 text-[var(--danger-ink)] text-xs">
               {displayError(error)}
             </div>
           )}
 
           {successMsg && (
-            <div className="py-2.5 px-3 rounded-lg bg-[var(--brand-fill)] border border-[var(--brand)] text-[var(--brand-ink)] text-xs flex items-center gap-2">
+            <div className="py-2.5 px-3 rounded-lg bg-[var(--brand-soft)] border border-[var(--brand)]/40 text-[var(--brand-ink)] text-xs flex items-center gap-2">
               <CheckCircle2 className="w-4 h-4 shrink-0" />
               <span>{displayError(successMsg, NOTICE_OK)}</span>
             </div>
@@ -1256,13 +1256,13 @@ export const AuthForm: React.FC<{
           </div>
 
           {error && (
-            <div className="py-2.5 px-3 rounded-lg bg-[var(--danger)] border border-[var(--danger)] text-[var(--danger)] text-xs">
+            <div className="py-2.5 px-3 rounded-lg bg-[var(--danger-soft)] border border-[var(--danger)]/40 text-[var(--danger-ink)] text-xs">
               {displayError(error)}
             </div>
           )}
 
           {successMsg && (
-            <div className="py-2.5 px-3 rounded-lg bg-[var(--brand-fill)] border border-[var(--brand)] text-[var(--brand-ink)] text-xs flex items-center gap-2">
+            <div className="py-2.5 px-3 rounded-lg bg-[var(--brand-soft)] border border-[var(--brand)]/40 text-[var(--brand-ink)] text-xs flex items-center gap-2">
               <CheckCircle2 className="w-4 h-4 shrink-0" />
               <span>{displayError(successMsg, NOTICE_OK)}</span>
             </div>
@@ -1566,14 +1566,14 @@ export const AuthForm: React.FC<{
 
         {/* Error */}
         {error && (
-          <div className="py-2.5 px-3 rounded-lg bg-[var(--danger)] border border-[var(--danger)] text-[var(--danger)] text-xs">
+          <div className="py-2.5 px-3 rounded-lg bg-[var(--danger-soft)] border border-[var(--danger)]/40 text-[var(--danger-ink)] text-xs">
             {displayError(error)}
           </div>
         )}
 
         {/* Success */}
         {successMsg && (
-          <div className="py-2.5 px-3 rounded-lg bg-[var(--brand-fill)] border border-[var(--brand)] text-[var(--brand-ink)] text-xs flex items-center gap-2">
+          <div className="py-2.5 px-3 rounded-lg bg-[var(--brand-soft)] border border-[var(--brand)]/40 text-[var(--brand-ink)] text-xs flex items-center gap-2">
             <CheckCircle2 className="w-4 h-4 shrink-0" />
             <span>{displayError(successMsg, NOTICE_OK)}</span>
           </div>

@@ -337,7 +337,7 @@ export const ShortNotesGrid: React.FC<ShortNotesGridProps> = ({
               )}
 
               <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 pt-2 border-t border-[var(--line-soft)] text-xs mt-auto">
-                <Btn variant="ghost" type="button" onClick={() => setOpen(expanded ? null : k.id)} className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[var(--brand-fill)] hover:bg-[var(--brand-fill)] text-[var(--ink)] font-bold">
+                <Btn variant="ghost" type="button" onClick={() => setOpen(expanded ? null : k.id)} className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[var(--brand-fill)] hover:bg-[var(--brand-fill)] text-[var(--on-brand)] font-bold">
                   {expanded ? 'Collapse' : 'Read notes'} <ChevronRight className="w-3 h-3" />
                 </Btn>
                 <Btn variant="ghost" type="button" onClick={() => addNoteCards(k)} className="text-[var(--muted)] hover:text-[var(--brand-ink)] inline-flex items-center gap-1"><Brain className="w-3 h-3" /> Add to flashcards</Btn>

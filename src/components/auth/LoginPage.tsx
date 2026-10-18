@@ -406,7 +406,7 @@ export const LoginPage: React.FC<{ brandHeadingLevel?: 1 | 2; compact?: boolean 
             <DevOnly>
             <div className="space-y-4 text-left">
               {/* Hindi explanation box */}
-              <div className="rounded-xl bg-[var(--warn-ink)] border border-[var(--line-2)] p-4 space-y-3">
+              <div className="rounded-xl bg-[var(--warn-soft)] border border-[var(--warn-ink)]/30 p-4 space-y-3">
                 <div className="flex items-start gap-2">
                   <AlertTriangle className="w-5 h-5 text-[var(--warn-ink)] shrink-0 mt-0.5" />
                   <div className="space-y-1">
@@ -539,7 +539,7 @@ export const LoginPage: React.FC<{ brandHeadingLevel?: 1 | 2; compact?: boolean 
       ) : (
         <div className="w-full bg-[var(--surface)] backdrop-blur border border-[var(--line)] rounded-2xl p-5 sm:p-7 shadow-2xl relative z-10 animate-scaleUp">
           {import.meta.env.DEV && app ? (
-            <div className="mb-5 rounded-xl border border-[var(--line-2)] bg-[var(--warn-ink)] p-3">
+            <div className="mb-5 rounded-xl border border-[var(--warn-ink)]/30 bg-[var(--warn-soft)] p-3">
               <div className="mb-2.5 flex items-center gap-2">
                 <Sparkles className="h-4 w-4 text-[var(--warn-ink)]" />
                 <div>

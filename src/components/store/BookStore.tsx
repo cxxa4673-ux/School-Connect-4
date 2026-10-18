@@ -721,7 +721,7 @@ export const BookStore: React.FC = () => {
                           type="button"
                           onClick={() => void raiseIssue(o)}
                           disabled={issueBusyId === o.id}
-                          className="px-2.5 py-1 rounded-lg bg-[var(--accent-fill)] hover:bg-[var(--accent)] text-[var(--ink)] text-xs font-bold disabled:opacity-60"
+                          className="px-2.5 py-1 rounded-lg bg-[var(--accent-fill)] hover:bg-[var(--accent)] text-[var(--on-brand)] text-xs font-bold disabled:opacity-60"
                         >
                           Bhejo
                         </Btn>
@@ -982,7 +982,7 @@ export const BookStore: React.FC = () => {
                     <Btn variant="ghost"
                       type="button"
                       onClick={() => void openFile(openItem)}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--brand)] hover:bg-[var(--brand-strong)] text-[var(--ink)] text-xs font-bold disabled:opacity-60"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--brand)] hover:bg-[var(--brand-strong)] text-[var(--on-brand)] text-xs font-bold disabled:opacity-60"
                       disabled={openingFile}
                     >
                       {openingFile ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : null}
@@ -1027,7 +1027,7 @@ export const BookStore: React.FC = () => {
                             <div className="flex flex-col gap-1.5">
                               <a
                                 href={upi.link}
-                                className="inline-flex items-center justify-center rounded-lg bg-[var(--accent-fill)] hover:bg-[var(--accent)] px-3 py-1.5 text-xs font-bold text-[var(--ink)]"
+                                className="inline-flex items-center justify-center rounded-lg bg-[var(--accent-fill)] hover:bg-[var(--accent)] px-3 py-1.5 text-xs font-bold text-[var(--on-brand)]"
                               >
                                 UPI app me kholo
                               </a>
@@ -1055,7 +1055,7 @@ export const BookStore: React.FC = () => {
                 ) : (
                   <>
                     {cancelledOrderForItem(openItem) && (
-                      <p className="w-full rounded-lg border border-[var(--danger)] bg-[var(--danger)] px-3 py-2 text-xs text-[var(--danger)]">
+                      <p className="w-full rounded-lg border border-[var(--danger)]/40 bg-[var(--danger-soft)] px-3 py-2 text-xs text-[var(--danger-ink)]">
                         Pichhla order seller ne cancel kar diya tha (payment nahi aaya) — aap
                         dobara kharid sakte ho.
                       </p>
@@ -1063,7 +1063,7 @@ export const BookStore: React.FC = () => {
                     <Btn variant="ghost"
                       type="button"
                       onClick={() => void handleGet(openItem)}
-                      className="px-3 py-1.5 rounded-lg bg-[var(--accent-fill)] hover:bg-[var(--accent)] text-[var(--ink)] text-xs font-bold"
+                      className="px-3 py-1.5 rounded-lg bg-[var(--accent-fill)] hover:bg-[var(--accent)] text-[var(--on-brand)] text-xs font-bold"
                     >
                       {storeBadge(openItem).kind === 'free'
                         ? 'Free me lo'
@@ -1109,13 +1109,13 @@ const orderStatusMeta = (
         className: 'bg-[var(--warn-soft)] text-[var(--warn-ink)] border-[var(--warn-ink)]',
       };
     case 'cancelled':
-      return { label: 'Cancel hua', className: 'bg-[var(--danger)] text-[var(--danger)] border-[var(--danger)]' };
+      return { label: 'Cancel hua', className: 'bg-[var(--danger-soft)] text-[var(--danger-ink)] border border-[var(--danger)]/40' };
     case 'refund_review':
       return { label: 'Refund under review', className: 'bg-[var(--warn-soft)] text-[var(--warn-ink)] border-[var(--warn-ink)]' };
     case 'refunded':
       return { label: 'Refund', className: 'bg-[var(--surface-3)] text-[var(--ink-2)] border-[var(--line-2)]' };
     default:
-      return { label: 'Fail', className: 'bg-[var(--danger)] text-[var(--danger)] border-[var(--danger)]' };
+      return { label: 'Fail', className: 'bg-[var(--danger-soft)] text-[var(--danger-ink)] border border-[var(--danger)]/40' };
   }
 };
 

@@ -269,7 +269,7 @@ export const RapidDrill: React.FC<RapidDrillProps> = ({ onOpenDeck, focusKnowled
           <p className="text-sm font-bold text-[var(--ink)]">No {currentExam} questions for {focus.chapter} in the bank yet</p>
           <p className="text-xs text-[var(--muted)]">Revise the chapter deck and formula sheet instead, or run a mixed drill.</p>
           <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
-            <Btn variant="ghost" type="button" onClick={() => onOpenDeck(focus.id)} className="px-3 py-1.5 rounded-lg bg-[var(--brand-fill)] hover:bg-[var(--brand-fill)] text-[var(--ink)] text-xs font-bold">Chapter deck</Btn>
+            <Btn variant="ghost" type="button" onClick={() => onOpenDeck(focus.id)} className="px-3 py-1.5 rounded-lg bg-[var(--brand-fill)] hover:bg-[var(--brand-fill)] text-[var(--on-brand)] text-xs font-bold">Chapter deck</Btn>
             <Btn variant="ghost" type="button" onClick={() => restart(undefined, null)} className="card-desk px-3 py-1.5 rounded-lg border text-[var(--ink-2)] text-xs font-bold">Mixed drill</Btn>
           </div>
         </div>
@@ -379,7 +379,7 @@ export const RapidDrill: React.FC<RapidDrillProps> = ({ onOpenDeck, focusKnowled
 
           {picked !== null && (
             <div className="flex justify-end">
-              <Btn variant="ghost" type="button" onClick={next} className="px-4 py-2 rounded-xl bg-[var(--brand-fill)] hover:bg-[var(--brand-fill)] text-[var(--ink)] font-bold text-xs transition flex items-center gap-1.5 shadow-md shadow-cyan-600/30">
+              <Btn variant="ghost" type="button" onClick={next} className="px-4 py-2 rounded-xl bg-[var(--brand-fill)] hover:bg-[var(--brand-fill)] text-[var(--on-brand)] font-bold text-xs transition flex items-center gap-1.5 shadow-md shadow-cyan-600/30">
                 <span>{index < drill.length - 1 ? 'Next question' : 'See drill result'}</span>
                 <ChevronRight className="w-4 h-4" />
               </Btn>
@@ -425,7 +425,7 @@ export const RapidDrill: React.FC<RapidDrillProps> = ({ onOpenDeck, focusKnowled
             <Btn variant="ghost" type="button" onClick={() => restart()} className="card-desk px-4 py-2 rounded-xl text-[var(--ink-2)] font-semibold text-xs transition inline-flex items-center gap-1.5">
               <RotateCcw className="w-3.5 h-3.5" /> New 5-question set
             </Btn>
-            <Btn variant="ghost" type="button" onClick={practiceMore} className="px-4 py-2 rounded-xl bg-[var(--brand-fill)] hover:bg-[var(--brand-fill)] text-[var(--ink)] font-bold text-xs transition shadow-md shadow-cyan-600/30 inline-flex items-center gap-1.5">
+            <Btn variant="ghost" type="button" onClick={practiceMore} className="px-4 py-2 rounded-xl bg-[var(--brand-fill)] hover:bg-[var(--brand-fill)] text-[var(--on-brand)] font-bold text-xs transition shadow-md shadow-cyan-600/30 inline-flex items-center gap-1.5">
               <Target className="w-3.5 h-3.5" /> Timed 15-question practice
             </Btn>
             <Btn variant="ghost"

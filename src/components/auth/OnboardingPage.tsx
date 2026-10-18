@@ -821,7 +821,7 @@ export const OnboardingPage: React.FC = () => {
           )}
 
           {error && (
-            <div className="py-2.5 px-3 rounded-lg bg-[var(--danger)] border border-[var(--danger)] text-[var(--danger)] text-xs">
+            <div className="py-2.5 px-3 rounded-lg bg-[var(--danger-soft)] border border-[var(--danger)]/40 text-[var(--danger-ink)] text-xs">
               {error}
             </div>
           )}

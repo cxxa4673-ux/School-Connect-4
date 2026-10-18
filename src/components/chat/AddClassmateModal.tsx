@@ -104,7 +104,7 @@ export const AddClassmateModal: React.FC<AddClassmateModalProps> = ({ onClose, v
         {/* Header */}
         <div className="flex items-center justify-between border-b border-[var(--line)] pb-4">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-[var(--brand-fill)] border border-[var(--brand)] flex items-center justify-center text-[var(--brand-ink)]">
+            <div className="w-10 h-10 rounded-2xl bg-[var(--brand-fill)] border border-[var(--brand)] flex items-center justify-center text-[var(--on-brand)]">
               <UserPlus className="w-5 h-5" />
             </div>
             <div>

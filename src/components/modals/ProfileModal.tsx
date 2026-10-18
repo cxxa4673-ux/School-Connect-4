@@ -911,7 +911,7 @@ export const ProfileModal: React.FC = () => {
                 <Sparkles className="w-3.5 h-3.5 text-[var(--brand-ink)]" />
                 <span>Switch Role / Preview Persona</span>
               </span>
-              <span className="text-xs px-2 py-0.5 rounded-full bg-[var(--brand-fill)] text-[var(--brand-ink)] font-semibold border border-[var(--brand)]">
+              <span className="text-xs px-2 py-0.5 rounded-full bg-[var(--brand-fill)] text-[var(--on-brand)] font-semibold border border-[var(--brand)]">
                 Demo Mode
               </span>
             </div>
@@ -927,7 +927,7 @@ export const ProfileModal: React.FC = () => {
                   icon: GraduationCap,
                   color: 'text-[var(--brand-ink)]',
                   activeClass: 'border-[var(--brand)] bg-[var(--brand-soft)] text-[var(--brand-ink)] ring-1 ring-[color:var(--brand)] shadow-sm shadow-sm',
-                  badgeBg: 'bg-[var(--brand-fill)] text-[var(--brand-ink)]',
+                  badgeBg: 'bg-[var(--brand-fill)] text-[var(--on-brand)]',
                 },
                 {
                   id: 'parent' as UserRole,
@@ -936,7 +936,7 @@ export const ProfileModal: React.FC = () => {
                   icon: Users,
                   color: 'text-[var(--brand-ink)]',
                   activeClass: 'border-[var(--brand)] bg-[var(--brand-soft)] text-[var(--brand-ink)] ring-1 ring-[color:var(--brand)] shadow-sm shadow-sm',
-                  badgeBg: 'bg-[var(--brand-fill)] text-[var(--brand-ink)]',
+                  badgeBg: 'bg-[var(--brand-fill)] text-[var(--on-brand)]',
                 },
                 {
                   id: 'teacher' as UserRole,
@@ -1084,7 +1084,7 @@ export const ProfileModal: React.FC = () => {
           )}
 
           {linkOk && (
-            <div className="p-2.5 rounded-lg bg-[var(--brand-fill)] border border-[var(--brand)] text-[var(--brand-ink)] text-xs flex items-center gap-2">
+            <div className="p-2.5 rounded-lg bg-[var(--brand-fill)] border border-[var(--brand)] text-[var(--on-brand)] text-xs flex items-center gap-2">
               <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
               {linkOk}
             </div>
@@ -1116,7 +1116,7 @@ export const ProfileModal: React.FC = () => {
           {linkKind && (
             <div className="space-y-2">
               {linkDev && linkStage === 'code' && (
-                <div className="p-2.5 rounded-lg bg-[var(--warn-ink)] border border-[var(--line-2)] text-[var(--warn-ink)] text-xs flex items-center justify-between gap-2">
+                <div className="p-2.5 rounded-lg bg-[var(--warn-soft)] border border-[var(--warn-ink)]/40 text-[var(--warn-ink)] text-xs flex items-center justify-between gap-2">
                   <span>
                     {isDevPanelEnabled()
                       ? `Demo inbox — no real ${linkKind === 'email' ? 'email' : 'SMS'} is sent. Your code:`
@@ -2660,7 +2660,7 @@ export const ProfileModal: React.FC = () => {
                   ) : (
                     <>
                       {deleteDevOtp && (
-                        <div className="p-2.5 rounded-lg bg-[var(--warn-ink)] border border-[var(--line-2)] text-[var(--warn-ink)] text-xs flex items-center justify-between gap-2">
+                        <div className="p-2.5 rounded-lg bg-[var(--warn-soft)] border border-[var(--warn-ink)]/40 text-[var(--warn-ink)] text-xs flex items-center justify-between gap-2">
                           <span>
                             {isDevPanelEnabled()
                               ? 'Demo inbox — tap to fill:'

@@ -161,11 +161,11 @@ const channelGlyph = (
 ): { Icon: React.ElementType; tone: string; label: string } => {
   switch (type) {
     case 'parent_teacher':
-      return { Icon: Users, tone: 'bg-[var(--brand-fill)] text-[var(--brand-ink)]', label: 'Parent-faculty link' };
+      return { Icon: Users, tone: 'bg-[var(--brand-fill)] text-[var(--on-brand)]', label: 'Parent-faculty link' };
     case 'student_teacher':
-      return { Icon: GraduationCap, tone: 'bg-[var(--brand-fill)] text-[var(--brand-ink)]', label: '1-on-1 faculty' };
+      return { Icon: GraduationCap, tone: 'bg-[var(--brand-fill)] text-[var(--on-brand)]', label: '1-on-1 faculty' };
     case 'class_group':
-      return { Icon: Users, tone: 'bg-[var(--brand-fill)] text-[var(--brand-ink)]', label: 'Class group' };
+      return { Icon: Users, tone: 'bg-[var(--brand-fill)] text-[var(--on-brand)]', label: 'Class group' };
     case 'peer_student':
       return { Icon: User, tone: 'bg-[var(--phys)] text-[var(--phys-ink)]', label: 'Classmate' };
     case 'student_parent':
@@ -1078,21 +1078,21 @@ export const DoubtChatSystem: React.FC = () => {
     switch (type) {
       case 'parent_teacher':
         return (
-          <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-[var(--brand-fill)] text-[var(--brand-ink)] border border-[var(--brand)] flex items-center gap-1">
+          <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-[var(--brand-fill)] text-[var(--on-brand)] border border-[var(--brand)] flex items-center gap-1">
             <Users className="w-3 h-3 text-[var(--brand-ink)]" />
             <span>Parent-Faculty Link {subject ? `• ${subject}` : ''}</span>
           </span>
         );
       case 'student_teacher':
         return (
-          <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-[var(--brand-fill)] text-[var(--brand-ink)] border border-[var(--brand)] flex items-center gap-1">
+          <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-[var(--brand-fill)] text-[var(--on-brand)] border border-[var(--brand)] flex items-center gap-1">
             <GraduationCap className="w-3 h-3 text-[var(--brand-ink)]" />
             <span>1-on-1 Faculty {subject ? `• ${subject}` : ''}</span>
           </span>
         );
       case 'class_group':
         return (
-          <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-[var(--brand-fill)] text-[var(--brand-ink)] border border-[var(--brand)] flex items-center gap-1">
+          <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-[var(--brand-fill)] text-[var(--on-brand)] border border-[var(--brand)] flex items-center gap-1">
             <Users className="w-3 h-3 text-[var(--brand-ink)]" />
             <span>Class Group {subject ? `• ${subject}` : ''}</span>
           </span>
@@ -1266,7 +1266,7 @@ export const DoubtChatSystem: React.FC = () => {
                 aria-haspopup="listbox"
               >
                 <div className="flex items-center gap-2 min-w-0">
-                  <div className="w-6 h-6 rounded-lg bg-[var(--brand-fill)] text-[var(--brand-ink)] flex items-center justify-center shrink-0">
+                  <div className="w-6 h-6 rounded-lg bg-[var(--brand-fill)] text-[var(--on-brand)] flex items-center justify-center shrink-0">
                     <School className="w-3.5 h-3.5" />
                   </div>
                   <div className="text-left truncate">
@@ -1837,7 +1837,7 @@ export const DoubtChatSystem: React.FC = () => {
 
                 {currentMessages.length === 0 && (
                   <div className="mx-auto mt-3 w-full max-w-sm rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-5 text-center shadow-sm backdrop-blur-sm">
-                    <div className="mx-auto mb-3 grid h-12 w-12 place-items-center rounded-2xl bg-[var(--brand-fill)] text-[var(--brand-ink)]">
+                    <div className="mx-auto mb-3 grid h-12 w-12 place-items-center rounded-2xl bg-[var(--brand-fill)] text-[var(--on-brand)]">
                       <MessageSquare className="h-6 w-6" />
                     </div>
                     <h3 className="text-sm font-bold text-[var(--ink)]">No messages yet</h3>
@@ -2094,7 +2094,7 @@ export const DoubtChatSystem: React.FC = () => {
                                       className="p-3 rounded-xl bg-[var(--bg)] border border-[var(--line-2)] text-[var(--warn-ink)] flex items-center justify-between gap-3 shadow-inner"
                                     >
                                       <div className="flex items-center gap-2.5 min-w-0">
-                                        <div className="w-9 h-9 rounded-lg bg-[var(--warn-ink)] flex items-center justify-center text-[var(--warn-ink)] shrink-0">
+                                        <div className="w-9 h-9 rounded-lg bg-[var(--warn-soft)] flex items-center justify-center text-[var(--warn-ink)] shrink-0">
                                           <FileText className="w-5 h-5" />
                                         </div>
                                         <div className="min-w-0">

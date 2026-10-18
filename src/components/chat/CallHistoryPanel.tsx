@@ -113,7 +113,7 @@ export const CallHistoryPanel: React.FC<{
                     <span
                       className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full ${
                         missed
-                          ? 'bg-[var(--danger)] text-[var(--danger)]'
+                          ? 'bg-[var(--danger-soft)] text-[var(--danger-ink)] border border-[var(--danger)]/40'
                           : declined
                             ? 'bg-[var(--surface-3)] text-[var(--ink-2)]'
                             : 'bg-[var(--brand-fill)] text-[var(--brand-ink)]'
