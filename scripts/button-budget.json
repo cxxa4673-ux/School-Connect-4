@@ -1,4 +1,5 @@
 {
+  "src/components/analytics/StudyAnalyticsView.tsx": 11,
   "src/components/bookmarks/BookmarksView.tsx": 20,
   "src/components/dashboard/StudentDashboard.tsx": 9,
   "src/components/dashboard/TeacherDashboard.tsx": 1,

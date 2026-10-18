@@ -236,6 +236,7 @@ const CONVERTED_STUDENT_VIEWS = new Set<AppView>([
   'ncert',
   'study',
   'mind-maps',
+  'analytics',
 ]);
 
 const teacherInitialTab = (view: AppView) => {
