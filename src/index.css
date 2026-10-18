@@ -208,6 +208,10 @@ html.light
     [class~="bg-amber-600"], [class~="bg-amber-700"], [class~="bg-amber-800"],
     [class~="bg-yellow-600"], [class~="bg-yellow-700"], [class~="bg-yellow-800"],
     [class~="bg-lime-600"], [class~="bg-lime-700"], [class~="bg-lime-800"],
+    /* Legacy admin/institution consoles are authored dark in BOTH themes:
+       their slate inputs and buttons keep white text in light mode. */
+    [class~="bg-slate-600"], [class~="bg-slate-700"], [class~="bg-slate-800"],
+    [class~="bg-slate-900"], [class~="bg-slate-950"],
     [class~="from-emerald-400"], [class~="from-emerald-500"], [class~="from-emerald-600"],
     [class~="from-green-400"], [class~="from-green-500"], [class~="from-green-600"],
     [class~="from-teal-400"], [class~="from-teal-500"], [class~="from-teal-600"],
@@ -253,6 +257,10 @@ html.light
     [class~="bg-amber-600"], [class~="bg-amber-700"], [class~="bg-amber-800"],
     [class~="bg-yellow-600"], [class~="bg-yellow-700"], [class~="bg-yellow-800"],
     [class~="bg-lime-600"], [class~="bg-lime-700"], [class~="bg-lime-800"],
+    /* Legacy admin/institution consoles are authored dark in BOTH themes:
+       their slate inputs and buttons keep white text in light mode. */
+    [class~="bg-slate-600"], [class~="bg-slate-700"], [class~="bg-slate-800"],
+    [class~="bg-slate-900"], [class~="bg-slate-950"],
     [class~="from-emerald-400"], [class~="from-emerald-500"], [class~="from-emerald-600"],
     [class~="from-green-400"], [class~="from-green-500"], [class~="from-green-600"],
     [class~="from-teal-400"], [class~="from-teal-500"], [class~="from-teal-600"],
