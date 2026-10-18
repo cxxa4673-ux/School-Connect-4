@@ -1342,12 +1342,22 @@
 .gb-portal .class-next-when { display: block; font-weight: 600; }
 .gb-portal .class-next-topic { display: block; color: var(--muted); }
 .gb-portal .class-actions { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); }
-.gb-portal .class-actions a {
+/* The template renders these as links; the portal renders real <button>s with
+   the same look, so both children share one rule (a raw button here would fall
+   back to the browser's default chrome). */
+.gb-portal .class-actions a,
+.gb-portal .class-actions .class-action,
+.gb-portal .class-actions button {
   display: flex; align-items: center; justify-content: center; gap: .4rem; padding: .75rem .5rem; font-size: .84rem; font-weight: 600;
   color: var(--ink-2); text-decoration: none; border-left: 1px solid var(--line-soft);
+  background: none; border-top: 0; border-right: 0; border-bottom: 0; font-family: inherit; cursor: pointer;
 }
-.gb-portal .class-actions a:first-child { border-left: 0; }
-.gb-portal .class-actions a:hover { background: var(--surface-2); color: var(--brand-ink); }
+.gb-portal .class-actions a:first-child,
+.gb-portal .class-actions .class-action:first-child,
+.gb-portal .class-actions button:first-child { border-left: 0; }
+.gb-portal .class-actions a:hover,
+.gb-portal .class-actions .class-action:hover,
+.gb-portal .class-actions button:hover { background: var(--surface-2); color: var(--brand-ink); }
 .gb-portal .class-actions .ic { width: 16px; height: 16px; }
 
 /* ------------------------------------------------------------------

@@ -465,6 +465,30 @@
 .gb-bank-table tr.is-editing > td {
   background: var(--surface-2);
 }
+
+/* Batch roster — the same hairline table as the question bank. The markup was
+   already the template's (person chip, gb-type id, btn-outline action), but no
+   rule existed for `roster-table`, so it fell back to Bootstrap's generic table
+   and read as a different product inside a card. */
+.gb-portal .roster-table { margin-bottom: 0; font-size: 0.88rem; }
+.gb-portal .roster-table thead th {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  border-bottom-color: var(--line);
+  white-space: nowrap;
+}
+.gb-portal .roster-table tbody th,
+.gb-portal .roster-table tbody td {
+  padding-top: 0.7rem;
+  padding-bottom: 0.7rem;
+  border-color: var(--line-soft);
+  vertical-align: middle;
+}
+.gb-portal .roster-table tbody tr:hover > * { background: var(--surface-2); }
+.gb-portal .roster-table tbody th { font-weight: 500; }
 .gb-bank-q {
   margin: 0;
   color: var(--ink);
