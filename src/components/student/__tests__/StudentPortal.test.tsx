@@ -34,14 +34,16 @@ describe('student portal — Gradebook shell', () => {
     });
     assertCleanScreen();
 
+    // PYQs and Classroom Tests are deliberately NOT in this list: they are
+    // track-gated (a school-only account is never offered exam prep, and an
+    // account with no school link has no classroom papers). The negative case
+    // is pinned in full by lib/__tests__/schoolOnlyStudent.test.tsx.
     const destinations = [
       'Dashboard',
       'Syllabus Tracker',
       'Mind Map & Flashcards',
       'Revise',
       'Study',
-      'Previous Year Questions (PYQs)',
-      'Classroom Tests',
       'My Tests History',
       'Bookmark Questions',
       'Library',

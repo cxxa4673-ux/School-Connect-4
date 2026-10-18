@@ -17,7 +17,9 @@ import {
   BookOpen,
   Bookmark,
   CalendarDays,
+  Check,
   CheckSquare,
+  ChevronDown,
   ChevronRight,
   Compass,
   FileQuestion,
@@ -44,6 +46,8 @@ import {
 import { useApp } from '../../context/AppContext';
 import type { AppView } from '../../context/AppContext';
 import { useOptionalTheme, type Theme } from '../../context/ThemeContext';
+import { canSelectExam, examSwitchOptions, isSchoolOnly, seesClassroomTests, seesPYQ } from '../../lib/trackRules';
+import { nextExamDate } from '../../lib/examSchedule';
 // The frame owns this stylesheet: every screen it hosts needs the template's
 // vocabulary, whether or not the dashboard chunk happens to be loaded.
 import '../../styles/studentPortal.css';
@@ -84,7 +88,17 @@ const StudentPortalShell: React.FC<StudentPortalShellProps> = ({
   head,
   skin = 'paper',
 }) => {
-  const { currentUser, currentView, setCurrentView, logoutAccount, setIsProfileModalOpen } = useApp();
+  const {
+    currentUser,
+    currentView,
+    setCurrentView,
+    logoutAccount,
+    setIsProfileModalOpen,
+    currentExam,
+    setCurrentExam,
+    enrollExam,
+    availableExams,
+  } = useApp();
   const themeCtx = useOptionalTheme();
   const [localTheme, setLocalTheme] = React.useState<Theme>('light');
   const theme = themeCtx?.theme ?? localTheme;
@@ -93,8 +107,45 @@ const StudentPortalShell: React.FC<StudentPortalShellProps> = ({
     (() => setLocalTheme((current) => (current === 'dark' ? 'light' : 'dark')));
 
   const [drawerOpen, setDrawerOpen] = React.useState(false);
-  const [menu, setMenu] = React.useState<'account' | null>(null);
+  const [menu, setMenu] = React.useState<'account' | 'exam' | null>(null);
   const [query, setQuery] = React.useState('');
+  const examMenuRef = React.useRef<HTMLDivElement>(null);
+
+  // Clicking anywhere else closes the exam switcher, the same way the shared
+  // navbar did — a dropdown that only closes by picking something traps you.
+  React.useEffect(() => {
+    if (menu !== 'exam') return;
+    const onDown = (event: MouseEvent) => {
+      if (examMenuRef.current && !examMenuRef.current.contains(event.target as Node)) setMenu(null);
+    };
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setMenu(null);
+    };
+    document.addEventListener('mousedown', onDown);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('mousedown', onDown);
+      document.removeEventListener('keydown', onKey);
+    };
+  }, [menu]);
+
+  // The exams this student is preparing for, and the rest of the catalogue.
+  // Picking from the first group only changes what is being VIEWED; picking
+  // from the second is the explicit enrolment (it adds, never replaces).
+  const examSwitch = examSwitchOptions(currentUser, availableExams || []);
+  const examDate = nextExamDate(currentExam);
+  const examLabel = examDate ? `${currentExam} ${examDate.getFullYear()}` : currentExam;
+  const canSwitchExam = !isSchoolOnly(currentUser) && canSelectExam(currentUser.standardClass);
+
+  // The rail obeys the same track rules the old sidebar did: a school-only
+  // student is never offered exam-prep destinations (the guard would bounce
+  // them back), and a student with no school link gets no classroom-tests entry.
+  const trackFiltered = (items: Destination[]) =>
+    items.filter((item) => {
+      if (item.view === 'pyq') return seesPYQ(currentUser);
+      if (item.view === 'test-series') return seesClassroomTests(currentUser);
+      return true;
+    });
 
   const groups: Array<{ heading: string; items: Destination[] }> = [
     {
@@ -140,6 +191,10 @@ const StudentPortalShell: React.FC<StudentPortalShellProps> = ({
 
   const normalisedQuery = query.trim().toLowerCase();
   const visibleGroups = groups
+    .map((group) => ({
+      ...group,
+      items: trackFiltered(group.items),
+    }))
     .map((group) => ({
       ...group,
       items: normalisedQuery
@@ -299,10 +354,72 @@ const StudentPortalShell: React.FC<StudentPortalShellProps> = ({
             </div>
 
             <div className="topbar-end">
-              <span className="term-context term-select d-none d-md-flex">
-                <CalendarDays className="ic" aria-hidden="true" />
-                {currentUser.targetExam || 'Your exam'}
-              </span>
+              {isSchoolOnly(currentUser) ? (
+                <span
+                  className="term-context d-none d-md-flex"
+                  title={`${currentUser.standardClass || 'School'} · school / board track`}
+                >
+                  <CalendarDays className="ic" aria-hidden="true" />
+                  School
+                </span>
+              ) : canSwitchExam ? (
+                <div className="gb-dropdown exam-switch" ref={examMenuRef}>
+                  <button
+                    type="button"
+                    className="exam-switch-btn"
+                    title="Change Target Exam"
+                    aria-haspopup="menu"
+                    aria-expanded={menu === 'exam'}
+                    onClick={() => setMenu((value) => (value === 'exam' ? null : 'exam'))}
+                  >
+                    {examLabel}
+                    <ChevronDown className="ic" aria-hidden="true" />
+                  </button>
+                  {menu === 'exam' && (
+                    <div className="dropdown-menu gb-open exam-menu">
+                      <p className="exam-menu-head">Your exams</p>
+                      {examSwitch.enrolled.map((exam) => (
+                        <button
+                          key={exam}
+                          type="button"
+                          className="dropdown-item"
+                          aria-current={currentExam === exam ? 'true' : undefined}
+                          onClick={() => {
+                            setCurrentExam(exam);
+                            setMenu(null);
+                          }}
+                        >
+                          <span className="flex-1">{exam}</span>
+                          {currentExam === exam && <Check className="ic" aria-hidden="true" />}
+                        </button>
+                      ))}
+                      {examSwitch.more.length > 0 && (
+                        <>
+                          <p className="exam-menu-head">Add another exam</p>
+                          {examSwitch.more.map((exam) => (
+                            <button
+                              key={exam}
+                              type="button"
+                              className="dropdown-item"
+                              onClick={() => {
+                                enrollExam(exam);
+                                setMenu(null);
+                              }}
+                            >
+                              <span className="flex-1">{exam}</span>
+                            </button>
+                          ))}
+                        </>
+                      )}
+                    </div>
+                  )}
+                </div>
+              ) : (
+                <span className="term-context term-select d-none d-md-flex">
+                  <CalendarDays className="ic" aria-hidden="true" />
+                  {currentUser.targetExam || 'Your exam'}
+                </span>
+              )}
 
               <button
                 type="button"

@@ -630,3 +630,35 @@
   border: 0;
   border-top: 1px solid var(--line-soft);
 }
+
+/* Exam switcher in the topbar — same dropdown machinery as the account menu,
+   just wearing a text trigger. */
+.stu-portal .exam-switch { position: relative; }
+.stu-portal .exam-switch-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  padding: .4rem .7rem;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: .84rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.stu-portal .exam-switch-btn:hover { background: var(--surface-2); }
+.stu-portal .exam-switch-btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+.stu-portal .exam-switch-btn .ic { width: 15px; height: 15px; color: var(--muted); }
+.stu-portal .exam-menu { min-width: 13rem; }
+.stu-portal .exam-menu-head {
+  padding: .45rem .9rem .3rem;
+  font-size: .68rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  border-bottom: 1px solid var(--line-soft);
+}
+.stu-portal .exam-menu-head + .dropdown-item { margin-top: .2rem; }
