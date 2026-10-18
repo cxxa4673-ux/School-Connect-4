@@ -99,7 +99,11 @@ describe('QuestionCard — WBJEE Category III (multi-correct)', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Check answer' }));
     fireEvent.click(screen.getByRole('button', { name: 'View Solution' }));
 
-    const correctSummary = container.querySelector('.text-emerald-400.font-bold.font-mono');
+    // The card was re-skinned onto the template tokens; the summary is the
+    // brand-ink mono block inside the solution header.
+    const correctSummary = Array.from(container.querySelectorAll('.font-mono')).find((el) =>
+      (el.textContent || '').startsWith('Correct:'),
+    );
     expect(correctSummary?.textContent).toContain('Correct: A, C (');
     const richOptionTexts = screen.getAllByTestId('rich-text').map((node) => node.getAttribute('data-rich-text'));
     expect(richOptionTexts).toContain('one');

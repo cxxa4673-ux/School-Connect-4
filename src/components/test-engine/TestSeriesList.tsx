@@ -184,7 +184,7 @@ export const TestSeriesList: React.FC<{ source?: TestFeedSource }> = ({ source }
           <div className="toolbar-field toolbar-grow">
             <label htmlFor="test-search">Search test name</label>
             <div className="relative">
-              <Search className="w-4 h-4 text-muted absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true" />
+              <Search className="w-4 h-4 text-[var(--muted)] absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true" />
               <input
                 id="test-search"
                 type="text"
