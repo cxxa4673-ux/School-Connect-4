@@ -514,10 +514,13 @@ export const SellerPanel: React.FC = () => {
           </p>
         )}
 
-        <div className="row g-4">
-          <div className="col-lg-6">
+        {/* The four status cards sit in ONE row: two rows of two used to eat
+            half a screen of vertical space for four short lines each. Four
+            across on desktop, two on a tablet, stacked on a phone. */}
+        <div className="row g-3">
+          <div className="col-12 col-sm-6 col-xl-3">
             {/* Pending payments — seller confirm karta hai */}
-            <section className="card-desk h-100">
+            <section className="card-desk h-100 seller-status-card">
               <header className="card-desk-head">
                 <div>
                   <p className="card-eyebrow">Manual settlement</p>
@@ -534,14 +537,14 @@ export const SellerPanel: React.FC = () => {
                   {pending.map((o) => (
                     <li
                       key={o.id}
-                      className="inset-panel flex flex-wrap items-center gap-2 px-3 py-2"
+                      className="inset-panel flex flex-col gap-1.5 px-3 py-2"
                     >
                       <span className="text-sm text-[var(--ink-2)]">{o.itemTitle}</span>
                       <span className="text-xs text-[var(--muted)]">
                         {o.buyerName || 'Student'} · {formatPaise(o.amountPaise)} ·{' '}
                         {String(o.createdAt || '').slice(0, 10)}
                       </span>
-                      <span className="ml-auto flex items-center gap-1.5">
+                      <span className="flex flex-wrap items-center gap-1.5">
                         <Btn
                           variant="primary"
                           size="sm"
@@ -567,9 +570,9 @@ export const SellerPanel: React.FC = () => {
             </section>
           </div>
 
-          <div className="col-lg-6">
+          <div className="col-12 col-sm-6 col-xl-3">
             {/* Customer complaints — "paisa diya, access nahi mila" jaisi problems */}
-            <section className="card-desk h-100">
+            <section className="card-desk h-100 seller-status-card">
               <header className="card-desk-head">
                 <div>
                   <p className="card-eyebrow">Support</p>
@@ -622,12 +625,10 @@ export const SellerPanel: React.FC = () => {
               )}
             </section>
           </div>
-        </div>
 
-        <div className="row g-4">
-          <div className="col-lg-6">
+          <div className="col-12 col-sm-6 col-xl-3">
             {/* Refunds — paid order me kuch galat ho to seller yahan se refund kar sakta hai */}
-            <section className="card-desk h-100">
+            <section className="card-desk h-100 seller-status-card">
               <header className="card-desk-head">
                 <div>
                   <p className="card-eyebrow">Refunds</p>
@@ -646,7 +647,7 @@ export const SellerPanel: React.FC = () => {
                   {refundable.slice(0, 8).map((o) => (
                     <li
                       key={o.id}
-                      className="inset-panel flex flex-wrap items-center gap-2 px-3 py-2"
+                      className="inset-panel flex flex-col gap-1.5 px-3 py-2"
                     >
                       <span className="text-sm text-[var(--ink-2)]">{o.itemTitle}</span>
                       <span className="text-xs text-[var(--muted)]">
@@ -657,7 +658,6 @@ export const SellerPanel: React.FC = () => {
                         size="sm"
                         onClick={() => void refundOrder(o)}
                         disabled={refundBusyId === o.id}
-                        className="ml-auto"
                       >
                         {refundBusyId === o.id ? 'Refund ho raha…' : 'Refund'}
                       </Btn>
@@ -668,9 +668,9 @@ export const SellerPanel: React.FC = () => {
             </section>
           </div>
 
-          <div className="col-lg-6">
+          <div className="col-12 col-sm-6 col-xl-3">
             {/* Recent ratings — sirf kharidne wale ki rating yahan dikhti hai */}
-            <section className="card-desk h-100">
+            <section className="card-desk h-100 seller-status-card">
               <header className="card-desk-head">
                 <div>
                   <p className="card-eyebrow">Feedback</p>
@@ -687,7 +687,7 @@ export const SellerPanel: React.FC = () => {
                   {recentRatings.map((r) => (
                     <li
                       key={r.id}
-                      className="inset-panel flex flex-wrap items-center gap-2 px-3 py-2"
+                      className="inset-panel flex flex-col gap-1 px-3 py-2"
                     >
                       <span className="text-sm text-[var(--ink-2)]">{r.userName || 'Student'}</span>
                       <span className="chip chip-marking">
@@ -697,7 +697,7 @@ export const SellerPanel: React.FC = () => {
                       {r.text && (
                         <span className="text-sm text-[var(--muted)]">“{r.text}”</span>
                       )}
-                      <span className="ml-auto text-xs text-[var(--muted)]">
+                      <span className="text-xs text-[var(--muted)]">
                         {String(r.createdAt).slice(0, 10)}
                       </span>
                     </li>

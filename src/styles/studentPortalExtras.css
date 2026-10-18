@@ -1082,3 +1082,12 @@
   background: var(--surface);
   border-radius: inherit;
 }
+
+/* Four status cards in one row (seller desk). At a quarter width the head has
+   to wrap and the title steps down; at two-up and below nothing changes. */
+.stu-portal .seller-status-card .card-desk-head { flex-wrap: wrap; gap: .3rem .75rem; margin-bottom: .7rem; }
+.stu-portal .seller-status-card .card-title { font-size: 1.05rem; line-height: 1.25; }
+.stu-portal .seller-status-card .card-eyebrow { font-size: .66rem; letter-spacing: .11em; }
+@media (max-width: 1399.98px) and (min-width: 1200px) {
+  .stu-portal .seller-status-card { padding: 1rem .9rem 1.05rem; }
+}
