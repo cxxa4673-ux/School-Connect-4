@@ -519,7 +519,7 @@ const AppShell: React.FC = () => {
   const guestLegalDoc = LEGAL_DOC_FOR_VIEW[currentView];
   if ((!isAuthenticated || needsOnboarding) && guestLegalDoc) {
     return (
-      <main className="min-h-dvh bg-slate-950 text-slate-100 p-4 sm:p-8">
+      <main className="stu-portal min-h-dvh px-4 py-6 sm:px-8">
         <LegalPage kind={guestLegalDoc} />
       </main>
     );
