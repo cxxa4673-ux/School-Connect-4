@@ -163,6 +163,34 @@ describe('teacher portal — Gradebook shell', () => {
     assertCleanScreen();
   }, 300000);
 
+  it('opens Chat inside the desk, keeping the portal frame', async () => {
+    await signupConfirmed('teacher', 'gradebook.chat@example.com', 'Chat Teacher');
+    await boot();
+    await completeOnboarding('teacher');
+    await waitFor(() => expect(document.querySelector('.gb-portal')).toBeTruthy(), {
+      timeout: 20000,
+    });
+
+    const chat = Array.from(document.querySelectorAll<HTMLButtonElement>('.side-link')).find(
+      (button) => (button.textContent || '').replace(/\s+/g, ' ').trim().startsWith('Chat'),
+    );
+    expect(chat, 'the rail must offer Chat').toBeTruthy();
+    fireEvent.click(chat as HTMLButtonElement);
+
+    // The messenger mounts in the desk's page slot. Before this, the click
+    // dropped the teacher out of the portal into the shared dark chrome —
+    // which read as "chat didn't open at all".
+    await waitFor(
+      () => expect(document.querySelector('#doubt-chat-system-container')).toBeTruthy(),
+      { timeout: 20000 },
+    );
+    expect(document.querySelector('.gb-portal')).toBeTruthy();
+    expect(document.querySelector('.gb-embedded.is-chat')).toBeTruthy();
+    expect(document.querySelector('[data-embedded-view="doubt-chat"]')).toBeTruthy();
+    expect(document.body.textContent).toMatch(/Chat — messages, doubts and class groups/i);
+    assertCleanScreen();
+  }, 300000);
+
   it('opens every shared teacher destination without crashing', async () => {
     await signupConfirmed('teacher', 'gradebook.dest@example.com', 'Dest Teacher');
     await boot();
@@ -212,14 +240,17 @@ describe('teacher portal — Gradebook shell', () => {
       });
     }
 
-    // Chat keeps the shared full-window treatment: a thread pins its composer
-    // to the viewport, so it cannot live inside the desk's scroll column.
+    // Chat is the newest embedded destination (see the dedicated spec above);
+    // it keeps the desk frame and gets a definite-height box for its composer.
     const chat = Array.from(document.querySelectorAll<HTMLButtonElement>('.side-link')).find(
       (button) => (button.textContent || '').replace(/\s+/g, ' ').trim().startsWith('Chat'),
     );
     expect(chat, 'missing sidebar entry Chat').toBeTruthy();
     fireEvent.click(chat as HTMLButtonElement);
-    await waitFor(() => expect(document.querySelector('.gb-portal')).toBeNull(), { timeout: 20000 });
+    await waitFor(
+      () => expect(document.querySelector('[data-embedded-view="doubt-chat"]')).toBeTruthy(),
+      { timeout: 20000 },
+    );
     expect(window.location.search).toContain('view=doubt-chat');
     assertCleanScreen();
   }, 600000);

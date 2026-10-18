@@ -679,6 +679,7 @@ const TeacherPortalShell: React.FC<TeacherPortalShellProps> = ({
                 label="Chat"
                 icon="messages"
                 count={doubts.length || null}
+                active={activeView === 'doubt-chat'}
                 onClick={() => onOpenChat()}
                 tip="Chat with students and parents"
               />

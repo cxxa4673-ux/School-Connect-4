@@ -1846,3 +1846,39 @@
   .gb-portal .hist-plot { height: 180px; }
   .gb-portal .hist-tick { font-size: .62rem; }
 }
+
+/* ------------------------------------------------------------------
+ * Chat inside the desk
+ *
+ * The messenger is the one screen that needs a definite height: it pins its
+ * header, scrolls the feed and keeps the composer at the bottom. The desk's
+ * page slot is an auto-height block, so without a box the composer lands at
+ * the end of a long page. The desk gives it the viewport minus its own
+ * topbar/footer, clipped to the template's card radius.
+ * ------------------------------------------------------------------ */
+.gb-portal .gb-embedded.is-chat {
+  height: calc(100dvh - 96px);
+  min-height: 460px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-md);
+}
+@media (max-width: 991px) {
+  .gb-portal .gb-embedded.is-chat { height: calc(100dvh - 132px); }
+}
+/* `.gb-embedded .stu-portal` clears the page wrapper's paint for the
+   page-style screens. The chat IS the surface, so it gets its own back. */
+.gb-portal .gb-embedded.is-chat #doubt-chat-system-container {
+  height: 100%;
+  min-height: 0;
+  background: var(--surface);
+  border-radius: inherit;
+  overflow: hidden;
+}
+/* Inside the desk the messenger's own rail is the channel list; the shared
+   card padding would eat the feed's edges, so the pane is flush. */
+.gb-portal .gb-embedded.is-chat #doubt-chat-system-container > div {
+  border-radius: inherit;
+}

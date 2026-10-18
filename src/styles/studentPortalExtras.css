@@ -1056,3 +1056,29 @@
 }
 #doubt-chat-system-container .hover\:text-white:hover { color: var(--ink) !important; }
 #doubt-chat-system-container .hover\:text-slate-200:hover { color: var(--ink) !important; }
+
+/* ------------------------------------------------------------------
+ * Chat inside the student portal
+ *
+ * Same rule as the desk: the messenger pins its header, scrolls the feed and
+ * keeps the composer at the bottom, so it needs a definite-height box. The
+ * portal's page is auto-height, hence the explicit viewport arithmetic.
+ * The shell's page gutter is cancelled so the chat sits flush in its card.
+ * ------------------------------------------------------------------ */
+.stu-portal .chat-frame {
+  height: calc(100dvh - 104px);
+  min-height: 460px;
+  margin: 0 calc(-1 * clamp(1rem, 2.5vw, 2rem));
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+@media (max-width: 991px) {
+  .stu-portal .chat-frame { height: calc(100dvh - 148px); }
+}
+.stu-portal .chat-frame #doubt-chat-system-container {
+  height: 100%;
+  min-height: 0;
+  background: var(--surface);
+  border-radius: inherit;
+}

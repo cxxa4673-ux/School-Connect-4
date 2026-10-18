@@ -186,6 +186,12 @@ const FULL_HEIGHT_VIEWS = new Set<AppView>(['doubt-chat', 'chat']);
  * and the legal pages (they own the page).
  */
 const TEACHER_EMBEDDED_VIEWS = new Set<AppView>([
+  // The messenger opens INSIDE the desk now. Sending a teacher who clicked
+  // "Chat" out of the portal and into the shared dark shell read as "the chat
+  // didn't open at all": the whole screen changed shape and lost the rail the
+  // click came from. The desk's page slot gives it a definite height, so the
+  // feed and the composer keep their own scroll areas exactly as before.
+  'doubt-chat',
   'study-groups',
   'forum',
   'ai-tools',
@@ -223,6 +229,9 @@ const TEACHER_PORTAL_VIEWS = new Set<AppView>([
  * renders the shell itself.
  */
 const STUDENT_PORTAL_VIEWS = new Set<AppView>([
+  // The messenger opens in the student portal's own frame too — same reason as
+  // the teaching desk: clicking "Chat" must not throw the whole screen away.
+  'doubt-chat',
   'syllabus',
   'mind-maps',
   'revise',
@@ -684,7 +693,13 @@ const AppShell: React.FC = () => {
             head={null}
             skin={CONVERTED_STUDENT_VIEWS.has(currentView) ? 'paper' : 'legacy'}
           >
-            <Suspense fallback={<ViewFallback />}>{activeView}</Suspense>
+            {currentView === 'doubt-chat' ? (
+              <div className="chat-frame">
+                <Suspense fallback={<ViewFallback />}>{activeView}</Suspense>
+              </div>
+            ) : (
+              <Suspense fallback={<ViewFallback />}>{activeView}</Suspense>
+            )}
           </StudentPortalShell>
         </Suspense>
         <OfflineIndicator />

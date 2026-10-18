@@ -1057,7 +1057,10 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
              scope, so the screen keeps the cream sheet without nesting a
              second portal wrapper (which would repaint a white block and
              re-run the Bootstrap reset inside the desk). */
-          <div className="gb-embedded" data-embedded-view={embeddedView || ''}>
+          <div
+            className={`gb-embedded${embeddedView === 'doubt-chat' ? ' is-chat' : ''}`}
+            data-embedded-view={embeddedView || ''}
+          >
             {embeddedContent}
           </div>
         ) : null}
