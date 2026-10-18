@@ -607,3 +607,26 @@
 .stu-portal .gb-meta-tight { margin-top: .2rem; color: var(--muted); font-size: .78rem; }
 .stu-portal .chip-emerald { background: #e2ecdc; color: #2f5a3d; }
 .stu-portal .chip-marking { background: var(--accent-soft, #f3e0d5); color: var(--accent-ink, #8f3f1f); }
+
+/* Goal rows — the checklist a student works through, on paper.
+   A row is the whole hit target (click anywhere to tick), so it is a button
+   semantically and a list item visually. */
+.stu-portal .goal-list { display: flex; flex-direction: column; gap: .5rem; margin: 0; padding: 0; list-style: none; }
+.stu-portal .goal-row {
+  display: flex; align-items: center; justify-content: space-between; gap: .9rem;
+  padding: .7rem .9rem; border: 1px solid var(--line); border-radius: 11px;
+  background: var(--surface); cursor: pointer;
+  transition: border-color .15s var(--ease), background-color .15s var(--ease);
+}
+.stu-portal .goal-row:hover { border-color: var(--line-2, var(--line)); background: var(--surface-2); }
+.stu-portal .goal-row:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.stu-portal .goal-row.is-done { background: var(--surface-2); border-color: var(--line-soft); }
+
+/* A hairline between two blocks that share one card. */
+.stu-portal .rule,
+.stu-portal hr.rule {
+  height: 0;
+  margin: 1.4rem 0;
+  border: 0;
+  border-top: 1px solid var(--line-soft);
+}
