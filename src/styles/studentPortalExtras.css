@@ -373,10 +373,237 @@
 .stu-portal .sidebar-collapsed .side-legal { display: none; }
 
 /* ------------------------------------------------------------------
- * No palette bridge any more.
+ * Palette bridge for the existing dashboard body
  *
- * The dashboard body was converted card by card; nothing inside the student
- * portal still uses the dark slate palette, so the remap that used to stand in
- * for that work is gone. Any `slate` utility that reappears in this subtree is
- * now a real regression, not something silently papered over.
+ * The dashboard's cards are written against the Tailwind `slate` scale
+ * (bg-slate-900, text-slate-400, border-slate-800). Rather than rewriting
+ * 1,200 lines of JSX before anything ships, the same trick the app already
+ * uses for light mode is applied here — but scoped to the portal and pointed
+ * at the template's paper/ink tokens. Nothing outside `.stu-portal` moves.
+ *
+ *   slate-950/900/850  → page / card / raised surfaces
+ *   slate-800/750/700  → hairlines and inset fills
+ *   slate-100..500     → ink and muted text
+ *   text-white         → ink (every use sits on a slate card, none on a
+ *                        saturated fill)
+ *
+ * Scope: `data-skin="legacy"` only. The shell asks for that skin while a
+ * screen that has not been converted is mounted and drops it the moment a
+ * converted screen takes over — so a converted screen can never inherit a
+ * remap it no longer needs, and a stray `text-white` on a green button stays
+ * white.
  * ------------------------------------------------------------------ */
+.stu-portal[data-skin="legacy"] {
+  --color-slate-950: var(--bg);
+  --color-slate-900: var(--surface);
+  --color-slate-850: var(--surface-2);
+  --color-slate-800: var(--surface-3);
+  --color-slate-750: var(--line-soft);
+  --color-slate-700: var(--line);
+  --color-slate-100: var(--ink);
+  --color-slate-200: var(--ink);
+  --color-slate-300: var(--ink-2);
+  --color-slate-400: var(--muted);
+  --color-slate-500: var(--muted);
+  background: var(--bg);
+  color: var(--ink);
+}
+.stu-portal[data-skin="legacy"] .text-white { color: var(--ink); }
+
+/* A leftover gradient header on an unconverted screen becomes a paper card
+   with a brand hairline rather than a dark panel. */
+.stu-portal[data-skin="legacy"] .from-slate-900 {
+  --tw-gradient-from: var(--surface) var(--tw-gradient-from-position);
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
+}
+.stu-portal[data-skin="legacy"] .to-indigo-950 {
+  --tw-gradient-to: var(--surface-2) var(--tw-gradient-to-position);
+}
+
+/* Shadows on a cream canvas: the template uses hairlines, not glows. */
+.stu-portal .shadow-sm,
+.stu-portal .shadow-md,
+.stu-portal .shadow-lg,
+.stu-portal .shadow-xl {
+  box-shadow: 0 1px 2px rgba(30, 42, 35, .05);
+}
+
+/* Topbar context (the student's exam) and the empty search result. */
+.stu-portal .term-context {
+  font-size: .82rem;
+  color: var(--muted);
+  white-space: nowrap;
+  align-items: center;
+  gap: .4rem;
+}
+.stu-portal .side-empty {
+  margin: .75rem .9rem;
+  font-size: .82rem;
+  color: var(--side-muted, #a8bfb0);
+  line-height: 1.4;
+}
+
+/* Stat strip as a row of buttons — the whole tile is the link, like the
+   template's own clickable stats, so the tap target is the card itself. */
+.stu-portal .stat-btn {
+  text-align: left;
+  width: 100%;
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  transition: background-color .15s var(--ease), box-shadow .15s var(--ease);
+}
+.stu-portal .stat-btn:hover { background: var(--surface-2); }
+.stu-portal .stat-btn:focus-visible { outline: 2px solid var(--brand); outline-offset: -2px; }
+.stu-portal .stat-track {
+  display: block;
+  height: 5px;
+  margin-top: .55rem;
+  border-radius: 999px;
+  background: var(--surface-3);
+  overflow: hidden;
+}
+.stu-portal .stat-track > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--brand);
+}
+.stu-portal .stat {
+  display: flex;
+  flex-direction: column;
+  gap: .1rem;
+}
+.stu-portal .stat-value { display: flex; align-items: baseline; gap: .4rem; }
+
+/* The dashboard's own title block, wearing the template's page-head. */
+.stu-portal .page-head-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 1.4rem 1.5rem;
+  margin-bottom: .25rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+@media (min-width: 768px) {
+  .stu-portal .page-head-card {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+.stu-portal .page-head-card .card-title { margin: .1rem 0 0; }
+.stu-portal .page-head-card .chip {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  padding: .2rem .55rem;
+  border-radius: 999px;
+  font-size: .74rem;
+  font-weight: 700;
+}
+.stu-portal .page-head-card .chip-emerald {
+  background: var(--brand-soft);
+  color: var(--brand-ink);
+  border: 1px solid color-mix(in srgb, var(--brand) 25%, transparent);
+}
+
+/* Class/PYQ subject cards: the template's class-card, filled by real counts. */
+.stu-portal .class-card {
+  display: flex;
+  flex-direction: column;
+  gap: .35rem;
+  padding: .85rem .95rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.stu-portal .class-card:hover { border-color: var(--line-2); background: var(--surface-2); }
+.stu-portal .class-name { font-weight: 700; color: var(--ink); }
+.stu-portal .class-topic { margin: 0; }
+.stu-portal .class-meta { font-size: .76rem; color: var(--muted); }
+
+/* Template progress fills inside the dashboard's own tracks. */
+.stu-portal .stat-track { background: var(--surface-3); }
+.stu-portal .stat-fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--brand);
+}
+.stu-portal .stat-fill.is-done { background: var(--brand); }
+.stu-portal .stat-fill.is-late { background: var(--accent); }
+.stu-portal .text-brand { color: var(--brand-ink); }
+
+/* A notice card for the proactive weakness alert — paper, with an accent
+   hairline, instead of the old amber-on-dark panel. */
+.stu-portal .gb-alert-card {
+  padding: 1rem 1.15rem;
+  background: var(--surface);
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--line));
+  border-left: 3px solid var(--accent);
+  border-radius: 14px;
+}
+.stu-portal .gb-alert-ic {
+  width: 2.25rem;
+  height: 2.25rem;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  color: var(--accent-ink, #7c3a17);
+  flex-shrink: 0;
+}
+.stu-portal .gb-alert-title { font-size: .82rem; font-weight: 700; color: var(--accent-ink, #7c3a17); }
+
+/* A single request row inside a notice card. */
+.stu-portal .gb-request-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  padding: .65rem .8rem;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+/* Goal tick box — a real checkbox shape, in the template's palette. */
+.stu-portal .gb-goal-tick {
+  width: 1.25rem;
+  height: 1.25rem;
+  display: grid;
+  place-items: center;
+  border-radius: 5px;
+  border: 1px solid var(--line-2, var(--line));
+  background: var(--surface-2);
+  color: #fff;
+  transition: background-color .15s var(--ease), border-color .15s var(--ease);
+}
+.stu-portal .gb-goal-tick.is-done { background: var(--brand); border-color: var(--brand); }
+.stu-portal .chip-quiet {
+  display: inline-flex;
+  padding: .15rem .5rem;
+  border-radius: 999px;
+  font-size: .7rem;
+  font-weight: 600;
+  background: var(--surface-3);
+  color: var(--muted);
+}
+.stu-portal .text-muted { color: var(--muted); }
+
+/* ------------------------------------------------------------------
+ * Small type helpers used by the converted screens.
+ *
+ * They exist here, scoped to the portal, rather than being borrowed from the
+ * teacher sheet: a student screen must not depend on whether the teaching desk
+ * chunk happens to be loaded.
+ * ------------------------------------------------------------------ */
+.stu-portal .page-sub { margin-top: .55rem; color: var(--ink-2); font-size: 1rem; max-width: 62ch; }
+.stu-portal .gb-note { color: var(--muted); font-size: .78rem; line-height: 1.45; }
+.stu-portal .gb-meta-tight { margin-top: .2rem; color: var(--muted); font-size: .78rem; }
+.stu-portal .chip-emerald { background: #e2ecdc; color: #2f5a3d; }
+.stu-portal .chip-marking { background: var(--accent-soft, #f3e0d5); color: var(--accent-ink, #8f3f1f); }

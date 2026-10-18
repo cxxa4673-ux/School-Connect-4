@@ -3,10 +3,11 @@
  *
  * Student portal shell — the Gradebook frame, student side.
  *
- * Guards the two things a shell swap can silently break:
+ * Guards the three things a shell swap can silently break:
  *   1. every destination a student owns is on the rail and is a real button,
- *   2. leaving the dashboard through a rail entry lands on the real view
- *      (the portal frame is gone, the shared chrome is back).
+ *   2. a rail entry opens the real screen INSIDE the frame (the screen does not
+ *      lose its navigation, and the frame marks where you are),
+ *   3. the screen that opens is the destination's own, not a look-alike.
  */
 import { describe, expect, it } from 'vitest';
 import { fireEvent, waitFor } from '@testing-library/react';
@@ -23,7 +24,7 @@ const sideButton = (label: string) =>
   );
 
 describe('student portal — Gradebook shell', () => {
-  it('lists every student destination and leaves the portal on navigation', async () => {
+  it('lists every student destination and opens it inside the frame', async () => {
     await signupConfirmed('student', 'gradebook.student@example.com', 'Riya Student');
     await boot();
     await completeOnboarding('student');
@@ -58,14 +59,24 @@ describe('student portal — Gradebook shell', () => {
       expect(sideButton(label), `student rail is missing ${label}`).toBeTruthy();
     }
 
-    // A rail entry opens the REAL screen: the portal frame goes away and the
-    // shared chrome takes over, exactly like the teacher portal's shortcuts.
+    // A rail entry opens the REAL screen inside the same frame: the rail stays
+    // (so the student never loses their bearings), the entry becomes the
+    // current page, and the screen behind it is the library's own content.
+    const dashboard = sideButton('Dashboard');
+    expect(dashboard?.getAttribute('aria-current')).toBe('page');
+
     const library = sideButton('Library');
     expect(library).toBeTruthy();
     fireEvent.click(library as HTMLButtonElement);
-    await waitFor(() => expect(document.querySelector('.stu-portal')).toBeNull(), {
-      timeout: 20000,
-    });
+
+    await waitFor(() => {
+      const current = document.querySelector('.stu-portal .side-link[aria-current="page"]');
+      expect((current?.textContent || '').trim()).toBe('Library');
+    }, { timeout: 20000 });
+
+    // Still inside the portal frame — and the screen is not still the dashboard.
+    expect(document.querySelector('.stu-portal')).toBeTruthy();
+    expect(sideButton('Dashboard')?.getAttribute('aria-current')).toBeNull();
     assertCleanScreen();
   }, 300000);
 

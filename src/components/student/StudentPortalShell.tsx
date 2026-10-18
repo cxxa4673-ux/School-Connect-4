@@ -44,6 +44,10 @@ import {
 import { useApp } from '../../context/AppContext';
 import type { AppView } from '../../context/AppContext';
 import { useOptionalTheme, type Theme } from '../../context/ThemeContext';
+// The frame owns this stylesheet: every screen it hosts needs the template's
+// vocabulary, whether or not the dashboard chunk happens to be loaded.
+import '../../styles/studentPortal.css';
+import '../../styles/studentPortalExtras.css';
 
 interface Destination {
   view: AppView;
@@ -61,9 +65,25 @@ const initials = (name: string) =>
 
 export interface StudentPortalShellProps {
   children: React.ReactNode;
+  /**
+   * The block above the screen content. `undefined` renders the dashboard's
+   * greeting (the headline a student lands on first); `null` renders nothing so
+   * a screen that already owns its own title is not given a second heading.
+   */
+  head?: React.ReactNode | null;
+  /**
+   * Which body the frame is holding. `paper` means the screen is written in the
+   * template's own vocabulary. `legacy` keeps the interim slate-to-paper remap
+   * alive for the screens that have not been converted yet — nothing else.
+   */
+  skin?: 'paper' | 'legacy';
 }
 
-const StudentPortalShell: React.FC<StudentPortalShellProps> = ({ children }) => {
+const StudentPortalShell: React.FC<StudentPortalShellProps> = ({
+  children,
+  head,
+  skin = 'paper',
+}) => {
   const { currentUser, currentView, setCurrentView, logoutAccount, setIsProfileModalOpen } = useApp();
   const themeCtx = useOptionalTheme();
   const [localTheme, setLocalTheme] = React.useState<Theme>('light');
@@ -137,7 +157,7 @@ const StudentPortalShell: React.FC<StudentPortalShellProps> = ({ children }) => 
   const firstName = (currentUser.name || 'Student').split(' ')[0];
 
   return (
-    <div className="stu-portal" data-bs-theme={theme}>
+    <div className="stu-portal" data-bs-theme={theme} data-skin={skin}>
       {drawerOpen && (
         <button
           type="button"
@@ -348,24 +368,28 @@ const StudentPortalShell: React.FC<StudentPortalShellProps> = ({ children }) => 
           </header>
 
           <main id="main" className="page">
-            <div className="page-head">
-              <div>
-                <p className="card-eyebrow">Student desk</p>
-                <h1 className="page-title">
-                  Good {new Date().getHours() < 12 ? 'morning' : new Date().getHours() < 17 ? 'afternoon' : 'evening'}, {firstName}.
-                </h1>
-                <p className="page-sub">
-                  Everything you are preparing for, in one place.
-                </p>
+            {head === undefined ? (
+              <div className="page-head">
+                <div>
+                  <p className="card-eyebrow">Student desk</p>
+                  <h1 className="page-title">
+                    Good {new Date().getHours() < 12 ? 'morning' : new Date().getHours() < 17 ? 'afternoon' : 'evening'}, {firstName}.
+                  </h1>
+                  <p className="page-sub">
+                    Everything you are preparing for, in one place.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  className="btn btn-outline btn-sm"
+                  onClick={() => go('daily-goals')}
+                >
+                  Today&apos;s goals <ChevronRight className="ic" aria-hidden="true" />
+                </button>
               </div>
-              <button
-                type="button"
-                className="btn btn-outline btn-sm"
-                onClick={() => go('daily-goals')}
-              >
-                Today&apos;s goals <ChevronRight className="ic" aria-hidden="true" />
-              </button>
-            </div>
+            ) : (
+              head
+            )}
 
             {children}
           </main>

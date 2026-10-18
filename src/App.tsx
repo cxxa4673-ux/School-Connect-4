@@ -47,6 +47,9 @@ import { preferencesManager } from './lib/preferences';
 const StudentDashboard = lazy(() =>
   import('./components/dashboard/StudentDashboard').then((m) => ({ default: m.StudentDashboard }))
 );
+const StudentPortalShell = lazy(() =>
+  import('./components/student/StudentPortalShell').then((m) => ({ default: m.default }))
+);
 const ParentDashboard = lazy(() =>
   import('./components/dashboard/ParentDashboard').then((m) => ({ default: m.ParentDashboard }))
 );
@@ -179,6 +182,47 @@ const TEACHER_PORTAL_VIEWS = new Set<AppView>([
   'teacher-doubts',
   'teacher-marketplace',
 ]);
+
+/**
+ * Every student screen the student rail can hold. The rail is the portal's own
+ * navigation, so these views render inside `StudentPortalShell` instead of the
+ * shared Navbar/Sidebar — the same rule the teaching desk already follows.
+ *
+ * Deliberately absent: the exam engine (`cbt-engine`, `cbt-live`), a result
+ * sheet, the messenger and the legal pages. Those own the whole window (a live
+ * test must not be wrapped in a navigation rail, and a thread keeps its
+ * composer pinned to the viewport bottom), so they keep the shared shell and
+ * still open from the rail exactly as before. `dashboard` is absent because it
+ * renders the shell itself.
+ */
+const STUDENT_PORTAL_VIEWS = new Set<AppView>([
+  'syllabus',
+  'mind-maps',
+  'revise',
+  'study',
+  'pyq',
+  'test-series',
+  'history',
+  'bookmarks',
+  'ncert',
+  'book-store',
+  'institutes',
+  'daily-goals',
+  'analytics',
+  'ai-tools',
+  'friends',
+  'study-groups',
+  'forum',
+]);
+
+/**
+ * Student screens already rewritten in the template's own vocabulary. Any
+ * destination NOT in here asks the shell for the interim skin, which remaps the
+ * slate palette so a screen that is still dark-on-dark stays readable on the
+ * cream page while it waits its turn. Converting a screen means adding it here
+ * and deleting its dark utilities — never the other way round.
+ */
+const CONVERTED_STUDENT_VIEWS = new Set<AppView>(['history']);
 
 const teacherInitialTab = (view: AppView) => {
   switch (view) {
@@ -556,6 +600,39 @@ const AppShell: React.FC = () => {
         <BlockedViewNotice />
         <Suspense fallback={<ViewFallback />}>
           <StudentDashboard />
+        </Suspense>
+        <OfflineIndicator />
+        <AuthModal />
+        <ProfileModal />
+        {isAuthenticated && <PlatformNotificationListener />}
+        {showAssistant && (
+          <Suspense fallback={null}>
+            <ConnectAIAssistant />
+          </Suspense>
+        )}
+      </div>
+    );
+  }
+
+  if (
+    STUDENT_PORTAL_VIEWS.has(currentView) &&
+    currentUser.role === 'student' &&
+    canUserAccessView(currentUser, currentView)
+  ) {
+    return (
+      <div className="min-h-dvh bg-[#f3ede1] text-[#1e2a23]">
+        <SyncErrorBanner />
+        <SessionNoticeBanner />
+        <BlockedViewNotice />
+        <Suspense fallback={<ViewFallback />}>
+          <StudentPortalShell
+            // The screen owns its own title; a second heading above it would
+            // say the same thing twice.
+            head={null}
+            skin={CONVERTED_STUDENT_VIEWS.has(currentView) ? 'paper' : 'legacy'}
+          >
+            <Suspense fallback={<ViewFallback />}>{activeView}</Suspense>
+          </StudentPortalShell>
         </Suspense>
         <OfflineIndicator />
         <AuthModal />

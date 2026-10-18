@@ -1,7 +1,5 @@
 import { RevisionSchedule } from './RevisionSchedule';
 import StudentPortalShell from '../student/StudentPortalShell';
-import '../../styles/studentPortal.css';
-import '../../styles/studentPortalExtras.css';
 import React, { useState, useEffect, useMemo } from 'react';
 import { useApp } from '../../context/AppContext';
 import { todaysGoals, currentStreakDays as computeStreak } from '../../lib/dailyGoals';
