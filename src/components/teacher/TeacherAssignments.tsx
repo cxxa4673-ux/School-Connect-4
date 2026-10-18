@@ -579,7 +579,14 @@ const TeacherAssignments: React.FC<TeacherAssignmentsProps> = ({ batches, studen
                   <strong>{rubricTotal(criteria)}</strong> points in total
                 </span>
               </legend>
-              <div className="rubric-bar" aria-hidden="true" />
+              <div className="rubric-bar" aria-hidden="true">
+                {criteria.map((criterion) => (
+                  <span
+                    key={criterion.id}
+                    style={{ flexGrow: Math.max(0, Number(criterion.maxMarks) || 0) }}
+                  />
+                ))}
+              </div>
               <ol className="rubric-list">
                 {criteria.map((criterion, index) => (
                   <li className="rubric-row" key={criterion.id}>

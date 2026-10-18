@@ -341,6 +341,11 @@
   max-width: 190px;
 }
 
+/* Community tabs reach the desk with Tailwind's `text-brand`; the app has no
+   Tailwind brand colour, so the utility was a no-op and those icons fell back
+   to inherited ink. Same rule the student portal already carries. */
+.gb-portal .text-brand { color: var(--brand-ink); }
+
 /* Legacy tiles that used rounded-lg instead of rounded-xl/2xl still need the
  * template's hairline so they read as cards on the cream canvas. */
 .gb-portal .gb-legacy [class*='bg-slate-9'][class*='rounded-lg'] {
@@ -1443,18 +1448,7 @@
   color: var(--ink);
   font-variant-numeric: tabular-nums;
 }
-.gb-portal .rubric-bar {
-  clear: left;
-  height: 8px;
-  margin-bottom: .9rem;
-  border-radius: 4px;
-  background: repeating-linear-gradient(
-    90deg,
-    var(--brand-fill) 0 14px,
-    color-mix(in srgb, var(--brand-fill) 55%, var(--surface-2)) 14px 20px
-  );
-  opacity: .6;
-}
+
 .gb-portal .rubric-list {
   list-style: none;
   margin: 0 0 .75rem;

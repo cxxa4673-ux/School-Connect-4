@@ -353,7 +353,7 @@ describe('TeacherAttendance', () => {
 });
 
 describe('TeacherAssignments', () => {
-  it('creates an assignment with a rubric and caps marks at the rubric total', async () => {
+  it('creates an assignment with a weighted rubric bar and caps marks at its total', async () => {
     render(<TeacherAssignments batches={[batch]} students={students} />);
 
     fireEvent.change(screen.getByLabelText('Title'), {
@@ -362,6 +362,18 @@ describe('TeacherAssignments', () => {
     fireEvent.change(screen.getByLabelText(/criterion 1 maximum marks/i), {
       target: { value: '10' },
     });
+
+    // The template's rubric bar is one weighted segment per criterion, not a
+    // decorative stripe: 10 marks here, 5 for the second row.
+    fireEvent.click(screen.getByRole('button', { name: /add criterion/i }));
+    fireEvent.change(screen.getByLabelText(/criterion 2 maximum marks/i), {
+      target: { value: '5' },
+    });
+    const segments = Array.from(
+      document.querySelectorAll<HTMLElement>('.rubric-bar span'),
+    );
+    expect(segments.map((seg) => seg.style.flexGrow)).toEqual(['10', '5']);
+
     fireEvent.click(screen.getByRole('button', { name: /create assignment/i }));
 
     // The rebuilt screen lists the row instead of a counted heading; the row's
@@ -385,14 +397,14 @@ describe('TeacherAssignments', () => {
 
     const stored = localStorage.getItem('sc_teacher_records_teacher-1') || '';
     expect(stored).toContain('Kinematics problem set');
-    // Clamped to the rubric total of 10.
-    expect(stored).toMatch(/"marks":10/);
+    // Clamped to the rubric total of 15.
+    expect(stored).toMatch(/"marks":15/);
     await waitFor(() => expect(api.saveAssignmentMark).toHaveBeenCalled());
     const lastMarkCall = api.saveAssignmentMark.mock.calls.at(-1)!;
     expect(lastMarkCall[1]).toMatchObject({
       studentId: 'SC-1',
       status: 'graded',
-      marks: 10,
+      marks: 15,
     });
   });
 
