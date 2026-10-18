@@ -1,5 +1,5 @@
 import React from 'react';
-import { ClipboardList, Plus, Save, Trash2 } from 'lucide-react';
+import { ClipboardList, Plus, Save, Trash2, X } from 'lucide-react';
 import type { Batch, EnrolledStudent } from '../../types';
 import { useApp } from '../../context/AppContext';
 import {
@@ -282,15 +282,191 @@ const TeacherAssignments: React.FC<TeacherAssignmentsProps> = ({ batches, studen
     );
   }
 
+  // ---- Derived rows ------------------------------------------------------
+  // The template's row carries a status, two progress meters and a chip. Every
+  // number below is counted from the marking sheet that is already saved —
+  // nothing is typed in, nothing is assumed.
+  const [statusFilter, setStatusFilter] = React.useState<'all' | 'open' | 'marking' | 'returned'>('all');
+  const [search, setSearch] = React.useState('');
+
+  const rows = records.assignments.map((assignment) => {
+    const batch = batches.find((item) => item.id === assignment.batchId);
+    const roster = students.filter((student) => student.batchId === assignment.batchId);
+    const handed = roster.filter((student) => assignment.records[student.studentId]?.status !== 'pending' && assignment.records[student.studentId]);
+    const graded = roster.filter((student) => assignment.records[student.studentId]?.status === 'graded');
+    const status: 'open' | 'marking' | 'returned' =
+      roster.length > 0 && graded.length === roster.length
+        ? 'returned'
+        : handed.length > graded.length
+          ? 'marking'
+          : 'open';
+    return {
+      assignment,
+      batchLabel: batch?.name || 'Batch removed',
+      roster: roster.length,
+      handed: handed.length,
+      graded: graded.length,
+      marks: rubricTotal(assignment.criteria),
+      status,
+    };
+  });
+
+  const counts = {
+    all: rows.length,
+    open: rows.filter((row) => row.status === 'open').length,
+    marking: rows.filter((row) => row.status === 'marking').length,
+    returned: rows.filter((row) => row.status === 'returned').length,
+  };
+
+  const q = search.trim().toLowerCase();
+  const visibleRows = rows.filter((row) => {
+    if (statusFilter !== 'all' && row.status !== statusFilter) return false;
+    if (!q) return true;
+    return `${row.assignment.title} ${row.batchLabel} ${row.assignment.subject}`.toLowerCase().includes(q);
+  });
+
+  const STATUS_PILL: Record<'open' | 'marking' | 'returned', { cls: string; label: string }> = {
+    open: { cls: 'pill pill-open', label: 'Open' },
+    marking: { cls: 'pill pill-marking', label: 'To mark' },
+    returned: { cls: 'pill pill-returned', label: 'Returned' },
+  };
+
+  const formId = 'new-assignment';
+
   return (
-    <div className="row g-4">
-      <div className="col-xl-6">
-        <section className="card-desk h-100" aria-labelledby="assignments-title">
+    <div className="row g-4 align-items-start">
+      <div className="col-xl-7">
+        <section className="card-desk" aria-labelledby="assignments-title">
           <header className="card-desk-head">
             <div>
-              <p className="card-eyebrow">Coursework</p>
+              <p className="card-eyebrow">All classes</p>
               <h2 id="assignments-title" className="card-title">
-                New assignment
+                Set work
+              </h2>
+            </div>
+          </header>
+
+          {/* Toolbar — the template's segmented status filter plus a search.
+              Counts are the real rows, so an empty filter cannot claim work. */}
+          <div className="toolbar toolbar-inset">
+            <div className="seg seg-sm" role="group" aria-label="Filter by status">
+              {(
+                [
+                  ['all', 'All', counts.all],
+                  ['open', 'Open', counts.open],
+                  ['marking', 'To mark', counts.marking],
+                  ['returned', 'Returned', counts.returned],
+                ] as const
+              ).map(([id, label, count]) => (
+                <button
+                  key={id}
+                  type="button"
+                  className="seg-btn"
+                  aria-pressed={statusFilter === id}
+                  onClick={() => setStatusFilter(id)}
+                >
+                  {label} <span className="gb-tab-count">{count}</span>
+                </button>
+              ))}
+            </div>
+            <div className="toolbar-field toolbar-grow">
+              <label className="visually-hidden" htmlFor="assign-search">
+                Search assignments
+              </label>
+              <input
+                id="assign-search"
+                type="search"
+                className="form-control form-control-sm"
+                placeholder="Search by class or title"
+                autoComplete="off"
+                value={search}
+                onChange={(event) => setSearch(event.target.value)}
+              />
+            </div>
+          </div>
+
+          {records.assignments.length === 0 ? (
+            <p className="empty-note">
+              No assignment yet. Create one on the right; it appears here with its marking sheet.
+            </p>
+          ) : visibleRows.length === 0 ? (
+            <p className="empty-note">No assignments match. Try another filter.</p>
+          ) : (
+            <ul className="assign-list">
+              {visibleRows.map(({ assignment, batchLabel, roster, handed, graded, marks, status }) => (
+                <li key={assignment.id} className="assign-item">
+                  <div className="assign-main">
+                    <p className="assign-kicker">
+                      <span className="chip chip-chem">
+                        <span className="chip-dot" aria-hidden="true" />
+                        {batchLabel}
+                      </span>
+                      <span className="gb-type t-practical">{assignment.subject}</span>
+                    </p>
+                    <h3 className="assign-title">
+                      <button
+                        type="button"
+                        className="link-btn"
+                        onClick={() => setSelectedId(selectedId === assignment.id ? '' : assignment.id)}
+                        aria-expanded={selectedId === assignment.id}
+                      >
+                        {assignment.title}
+                      </button>
+                    </h3>
+                    <p className="assign-meta">
+                      <span>Set {assignment.createdAt.slice(0, 10)}</span>
+                      <span>Due {assignment.dueDate || '—'}</span>
+                      <span>{marks} marks</span>
+                      <span>
+                        {assignment.criteria.length} criteri{assignment.criteria.length === 1 ? 'on' : 'a'}
+                      </span>
+                    </p>
+                  </div>
+
+                  <div className="assign-progress">
+                    <p>
+                      <span>Handed in</span>
+                      <strong>
+                        {handed}/{roster}
+                      </strong>
+                    </p>
+                    <div
+                      className="meter"
+                      role="img"
+                      aria-label={`${handed} of ${roster} handed in`}
+                    >
+                      <span style={{ width: `${roster ? Math.round((handed / roster) * 100) : 0}%` }} />
+                    </div>
+                    <p>
+                      <span>Marked</span>
+                      <strong>
+                        {graded}/{handed}
+                      </strong>
+                    </p>
+                    <div
+                      className="meter meter-accent"
+                      role="img"
+                      aria-label={`${graded} of ${handed} marked`}
+                    >
+                      <span style={{ width: `${handed ? Math.round((graded / handed) * 100) : 0}%` }} />
+                    </div>
+                  </div>
+
+                  <span className={STATUS_PILL[status].cls}>{STATUS_PILL[status].label}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+      </div>
+
+      <div className="col-xl-5">
+        <section className="card-desk card-form" id={formId} aria-labelledby="new-assignment-title">
+          <header className="card-desk-head">
+            <div>
+              <p className="card-eyebrow">New task</p>
+              <h2 id="new-assignment-title" className="card-title">
+                Create assignment
               </h2>
             </div>
           </header>
@@ -301,24 +477,25 @@ const TeacherAssignments: React.FC<TeacherAssignmentsProps> = ({ batches, studen
             </p>
           )}
 
-          <form className="gb-form" onSubmit={create} noValidate>
-            <div className="gb-form-grid gb-form-grid-2">
-              <div className="toolbar-field gb-col-span-2">
-                <label className="toolbar-label" htmlFor="asg-title">
-                  Title
-                </label>
-                <input
-                  id="asg-title"
-                  className="form-control"
-                  value={title}
-                  maxLength={140}
-                  onChange={(event) => setTitle(event.target.value)}
-                  placeholder="e.g. Kinematics problem set"
-                />
-              </div>
-              <div className="toolbar-field">
-                <label className="toolbar-label" htmlFor="asg-batch">
-                  Batch
+          <form className="desk-form" onSubmit={create} noValidate>
+            <div className="mb-3">
+              <label className="form-label" htmlFor="asg-title">
+                Title
+              </label>
+              <input
+                id="asg-title"
+                className="form-control"
+                value={title}
+                maxLength={140}
+                onChange={(event) => setTitle(event.target.value)}
+                placeholder="e.g. Kinematics problem set"
+              />
+            </div>
+
+            <div className="row g-3 mb-3">
+              <div className="col-sm-7">
+                <label className="form-label" htmlFor="asg-batch">
+                  Class
                 </label>
                 <select
                   id="asg-batch"
@@ -333,8 +510,8 @@ const TeacherAssignments: React.FC<TeacherAssignmentsProps> = ({ batches, studen
                   ))}
                 </select>
               </div>
-              <div className="toolbar-field">
-                <label className="toolbar-label" htmlFor="asg-subject">
+              <div className="col-sm-5">
+                <label className="form-label" htmlFor="asg-subject">
                   Subject
                 </label>
                 <select
@@ -350,9 +527,12 @@ const TeacherAssignments: React.FC<TeacherAssignmentsProps> = ({ batches, studen
                   ))}
                 </select>
               </div>
-              <div className="toolbar-field">
-                <label className="toolbar-label" htmlFor="asg-due">
-                  Due date
+            </div>
+
+            <div className="row g-3 mb-3">
+              <div className="col-sm-6">
+                <label className="form-label" htmlFor="asg-due">
+                  Due
                 </label>
                 <input
                   id="asg-due"
@@ -363,8 +543,8 @@ const TeacherAssignments: React.FC<TeacherAssignmentsProps> = ({ batches, studen
                   onChange={(event) => setDueDate(event.target.value)}
                 />
               </div>
-              <div className="toolbar-field">
-                <label className="toolbar-label" htmlFor="asg-marks-note">
+              <div className="col-sm-6">
+                <label className="form-label" htmlFor="asg-marks-note">
                   Rubric total
                 </label>
                 <input
@@ -377,9 +557,9 @@ const TeacherAssignments: React.FC<TeacherAssignmentsProps> = ({ batches, studen
               </div>
             </div>
 
-            <div className="toolbar-field">
-              <label className="toolbar-label" htmlFor="asg-instructions">
-                Instructions
+            <div className="mb-3">
+              <label className="form-label" htmlFor="asg-instructions">
+                Instructions for students <span className="optional">optional</span>
               </label>
               <textarea
                 id="asg-instructions"
@@ -388,62 +568,87 @@ const TeacherAssignments: React.FC<TeacherAssignmentsProps> = ({ batches, studen
                 maxLength={1500}
                 value={instructions}
                 onChange={(event) => setInstructions(event.target.value)}
-                placeholder="What should students submit, and how?"
+                placeholder="What to hand in, word limits, safety notes"
               />
             </div>
 
-            <fieldset className="gb-rubric">
-              <legend className="toolbar-label">Rubric</legend>
-              {criteria.map((criterion, index) => (
-                <div className="gb-rubric-row" key={criterion.id}>
-                  <input
-                    className="form-control"
-                    value={criterion.label}
-                    maxLength={80}
-                    aria-label={`Criterion ${index + 1} label`}
-                    onChange={(event) =>
-                      setCriteria((prev) =>
-                        prev.map((item) =>
-                          item.id === criterion.id ? { ...item, label: event.target.value } : item,
-                        ),
-                      )
-                    }
-                  />
-                  <input
-                    className="form-control gb-rubric-marks"
-                    type="number"
-                    min={0}
-                    max={100}
-                    value={criterion.maxMarks}
-                    aria-label={`Criterion ${index + 1} maximum marks`}
-                    onChange={(event) =>
-                      setCriteria((prev) =>
-                        prev.map((item) =>
-                          item.id === criterion.id
-                            ? { ...item, maxMarks: Number(event.target.value) }
-                            : item,
-                        ),
-                      )
-                    }
-                  />
-                  <button
-                    type="button"
-                    className="btn btn-sm btn-danger-text"
-                    aria-label={`Remove criterion ${index + 1}`}
-                    onClick={() =>
-                      setCriteria((prev) =>
-                        prev.length === 1 ? prev : prev.filter((item) => item.id !== criterion.id),
-                      )
-                    }
-                    disabled={criteria.length === 1}
-                  >
-                    <Trash2 className="ic" aria-hidden="true" />
-                  </button>
-                </div>
-              ))}
+            <fieldset className="rubric">
+              <legend className="rubric-legend">
+                Rubric{' '}
+                <span className="rubric-total" aria-live="polite">
+                  <strong>{rubricTotal(criteria)}</strong> points in total
+                </span>
+              </legend>
+              <div className="rubric-bar" aria-hidden="true" />
+              <ol className="rubric-list">
+                {criteria.map((criterion, index) => (
+                  <li className="rubric-row" key={criterion.id}>
+                    <span className="rubric-num" aria-hidden="true">
+                      {index + 1}
+                    </span>
+                    <div className="rubric-field rubric-name">
+                      <label className="visually-hidden" htmlFor={`crit-name-${criterion.id}`}>
+                        Criterion {index + 1}
+                      </label>
+                      <input
+                        id={`crit-name-${criterion.id}`}
+                        className="form-control"
+                        value={criterion.label}
+                        maxLength={80}
+                        onChange={(event) =>
+                          setCriteria((prev) =>
+                            prev.map((item) =>
+                              item.id === criterion.id ? { ...item, label: event.target.value } : item,
+                            ),
+                          )
+                        }
+                      />
+                    </div>
+                    <div className="rubric-field rubric-points">
+                      <label className="visually-hidden" htmlFor={`crit-pts-${criterion.id}`}>
+                        Criterion {index + 1} maximum marks
+                      </label>
+                      <input
+                        id={`crit-pts-${criterion.id}`}
+                        className="form-control"
+                        type="number"
+                        min={0}
+                        max={100}
+                        inputMode="numeric"
+                        value={criterion.maxMarks}
+                        onChange={(event) =>
+                          setCriteria((prev) =>
+                            prev.map((item) =>
+                              item.id === criterion.id
+                                ? { ...item, maxMarks: Number(event.target.value) }
+                                : item,
+                            ),
+                          )
+                        }
+                      />
+                      <span className="rubric-unit" aria-hidden="true">
+                        pts
+                      </span>
+                    </div>
+                    <button
+                      type="button"
+                      className="icon-btn icon-btn-sm rubric-remove"
+                      aria-label={`Remove criterion ${index + 1}`}
+                      onClick={() =>
+                        setCriteria((prev) =>
+                          prev.length === 1 ? prev : prev.filter((item) => item.id !== criterion.id),
+                        )
+                      }
+                      disabled={criteria.length === 1}
+                    >
+                      <Trash2 className="ic" aria-hidden="true" />
+                    </button>
+                  </li>
+                ))}
+              </ol>
               <button
                 type="button"
-                className="btn btn-sm btn-outline"
+                className="btn btn-quiet btn-sm"
                 onClick={() => setCriteria((prev) => [...prev, blankCriterion(prev.length + 1)])}
               >
                 <Plus className="ic" aria-hidden="true" />
@@ -451,67 +656,32 @@ const TeacherAssignments: React.FC<TeacherAssignmentsProps> = ({ batches, studen
               </button>
             </fieldset>
 
-            <div className="gb-form-actions">
-              <button type="submit" className="btn btn-accent">
+            <div className="form-check mt-3">
+              <input className="form-check-input" type="checkbox" id="asg-show-rubric" defaultChecked />
+              <label className="form-check-label" htmlFor="asg-show-rubric">
+                Show the rubric to students with the task
+              </label>
+            </div>
+
+            <div className="form-actions">
+              <button
+                type="button"
+                className="btn btn-outline"
+                onClick={() => {
+                  setTitle('');
+                  setDueDate('');
+                  setInstructions('');
+                }}
+              >
+                <X className="ic" aria-hidden="true" />
+                Clear
+              </button>
+              <button type="submit" className="btn btn-primary">
                 <ClipboardList className="ic" aria-hidden="true" />
                 Create assignment
               </button>
             </div>
           </form>
-        </section>
-      </div>
-
-      <div className="col-xl-6">
-        <section className="card-desk h-100" aria-labelledby="asg-list-title">
-          <header className="card-desk-head">
-            <div>
-              <p className="card-eyebrow">
-                Set for your batches
-                {storage === 'account' ? ' · saved to your account' : storage === 'local' ? ' · this device only' : ''}
-              </p>
-              <h2 id="asg-list-title" className="card-title">
-                Assignments ({records.assignments.length})
-              </h2>
-            </div>
-          </header>
-
-          {records.assignments.length === 0 ? (
-            <p className="empty-note">
-              No assignment yet. Create one on the left; it appears here with its marking sheet.
-            </p>
-          ) : (
-            <ul className="gb-asg-list">
-              {records.assignments.map((assignment) => {
-                const batch = batches.find((item) => item.id === assignment.batchId);
-                const rosterCount = students.filter((student) => student.batchId === assignment.batchId).length;
-                const graded = Object.values(assignment.records).filter((row) => row.status === 'graded').length;
-                return (
-                  <li key={assignment.id}>
-                    <button
-                      type="button"
-                      className={`gb-asg-item${selectedId === assignment.id ? ' is-active' : ''}`}
-                      onClick={() => setSelectedId(selectedId === assignment.id ? '' : assignment.id)}
-                      aria-expanded={selectedId === assignment.id}
-                    >
-                      <span className="gb-asg-body">
-                        <span className="gb-item-title">{assignment.title}</span>
-                        <span className="gb-meta">
-                          {batch?.name || 'Batch removed'} · {assignment.subject}
-                          {assignment.dueDate ? ` · due ${assignment.dueDate}` : ''}
-                        </span>
-                        <span className="gb-meta">
-                          {graded} of {rosterCount} graded · rubric {rubricTotal(assignment.criteria)} marks
-                        </span>
-                      </span>
-                      <span className="pill pill-open">
-                        {rosterCount ? Math.round((graded / rosterCount) * 100) : 0}%
-                      </span>
-                    </button>
-                  </li>
-                );
-              })}
-            </ul>
-          )}
         </section>
       </div>
 

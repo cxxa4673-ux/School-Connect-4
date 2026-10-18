@@ -14,6 +14,12 @@ interface TeacherPageHeadProps {
   tab: TeacherTab;
   institutionName: string;
   counts: Counts;
+  /**
+   * The template's page-head action (its Assignments page carries a "Create
+   * assignment" button beside the title). Optional, because only the screens
+   * with a single obvious next action have one.
+   */
+  actions?: React.ReactNode;
 }
 
 const copy = (
@@ -38,28 +44,20 @@ const copy = (
                 counts.students === 1 ? '' : 's'
               } on your roster. Open a batch to see who is enrolled, and assign a practice drill in one tap.`,
       };
-    case 'my-questions':
+    case 'performance':
       return {
-        eyebrow: 'Question bank · Published work',
+        eyebrow: 'Reports · Term to date',
         title: (
           <>
-            Your question <em>bank</em>.
+            Class <em>performance</em>.
           </>
         ),
         lede:
-          counts.questions === 0
-            ? 'Nothing published yet. Add a question or a PYQ, then reuse it in every test you compose.'
-            : `${counts.questions} question${counts.questions === 1 ? '' : 's'} you authored. Correct a wording, change an answer key or withdraw a question — students see the update immediately.`,
-      };
-    case 'create-question':
-      return {
-        eyebrow: 'Question bank · New entry',
-        title: (
-          <>
-            Add a <em>question</em>.
-          </>
-        ),
-        lede: 'Write the question, mark the right answer and tag the chapter. It joins your bank and becomes available in the test composer.',
+          counts.batches === 0
+            ? 'No batch is assigned to you yet, so there is nothing to report on. Marks appear here as soon as your students sit a paper.'
+            : `How ${counts.students} student${counts.students === 1 ? '' : 's'} across ${
+                counts.batches
+              } batch${counts.batches === 1 ? '' : 'es'} are spread, who is flying and who needs a conversation. Figures come straight from the gradebook.`,
       };
     case 'create-test':
       return {
@@ -71,7 +69,7 @@ const copy = (
         ),
         lede:
           counts.tests === 0
-            ? 'Pick questions from your bank, set the duration and marks, and publish the first paper to Test Series.'
+            ? 'Pick questions from your own bank, set the duration and marks, and publish the first paper to Test Series.'
             : `${counts.tests} test${counts.tests === 1 ? '' : 's'} published. Compose a new paper or manage the ones already live.`,
       };
     case 'gradebook':
@@ -138,7 +136,7 @@ const copy = (
   }
 };
 
-const TeacherPageHead: React.FC<TeacherPageHeadProps> = ({ tab, institutionName, counts }) => {
+const TeacherPageHead: React.FC<TeacherPageHeadProps> = ({ tab, institutionName, counts, actions }) => {
   const { eyebrow, title, lede } = copy(tab, institutionName, counts);
   return (
     <section className="page-head" aria-labelledby="page-title">
@@ -147,6 +145,7 @@ const TeacherPageHead: React.FC<TeacherPageHeadProps> = ({ tab, institutionName,
         <h1 id="page-title">{title}</h1>
         <p className="lede">{lede}</p>
       </div>
+      {actions && <div className="page-head-actions">{actions}</div>}
     </section>
   );
 };

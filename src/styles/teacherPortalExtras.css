@@ -1512,3 +1512,337 @@
 .gb-portal [class*="bg-emerald-6"] { background-color: var(--brand-fill) !important; border-color: var(--brand-fill) !important; }
 .gb-portal [class*="bg-rose-6"], .gb-portal [class*="bg-red-6"] { background-color: var(--danger, #a33) !important; border-color: var(--danger, #a33) !important; }
 .gb-portal [class*="bg-amber-6"], .gb-portal [class*="bg-orange-6"] { background-color: var(--accent-fill) !important; border-color: var(--accent-fill) !important; }
+
+/* ------------------------------------------------------------------
+ * Assignments — the template's own classes (assignments.html)
+ *
+ * The screen used to be a Bootstrap `.row` of two generic cards. These are the
+ * reference styles, scoped to the desk: a one-column list of work with two
+ * progress meters per row, and a sticky "Create assignment" slip beside it.
+ * ------------------------------------------------------------------ */
+.gb-portal .assign-list { list-style: none; margin: 0; padding: 0; }
+
+.gb-portal .assign-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 170px 78px;
+  align-items: center;
+  gap: 1.1rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--line-soft);
+}
+.gb-portal .assign-item:last-child { border-bottom: 0; }
+.gb-portal .assign-item > .pill { justify-self: end; }
+
+.gb-portal .assign-kicker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .45rem;
+  margin-bottom: .35rem;
+}
+.gb-portal .assign-title { font-size: 1.12rem; font-weight: 500; line-height: 1.25; }
+.gb-portal .assign-title .link-btn { font-size: inherit; font-weight: inherit; color: var(--ink); }
+.gb-portal .assign-title .link-btn:hover { color: var(--brand-ink); }
+.gb-portal .assign-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .15rem .9rem;
+  margin-top: .25rem;
+  font-size: .8rem;
+  color: var(--muted);
+}
+.gb-portal .assign-progress {
+  display: grid;
+  gap: .25rem;
+  font-size: .76rem;
+  color: var(--muted);
+}
+.gb-portal .assign-progress p { display: flex; justify-content: space-between; margin: 0; }
+.gb-portal .assign-progress strong {
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+.gb-portal .assign-progress .meter { height: 5px; margin-bottom: .3rem; }
+
+.gb-portal .chip-chem { background: var(--chem-soft); color: var(--chem-ink); border-color: transparent; }
+.gb-portal .chip-chem .chip-dot { background: var(--chem); }
+.gb-portal .gb-type {
+  display: inline-block;
+  padding: 0 .38rem;
+  border-radius: 4px;
+  font-size: .64rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  line-height: 1.6;
+  background: var(--surface-3);
+  color: var(--ink-2);
+}
+
+.gb-portal .toolbar-inset {
+  margin-bottom: .5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--line-soft);
+  align-items: center;
+}
+
+.gb-portal .card-form { position: sticky; top: 88px; }
+.gb-portal .form-label { font-weight: 600; font-size: .84rem; color: var(--ink-2); margin-bottom: .35rem; }
+.gb-portal .form-label .optional,
+.gb-portal .optional { font-weight: 400; color: var(--muted); margin-left: .35rem; }
+.gb-portal .form-check { margin: 0; }
+.gb-portal .form-check-input { background-color: var(--surface); border-color: var(--line-2); }
+.gb-portal .form-check-input:checked { background-color: var(--brand-fill); border-color: var(--brand-fill); }
+.gb-portal .form-check-input:focus { outline: 2px solid var(--focus); outline-offset: 2px; box-shadow: none; }
+.gb-portal .form-check-label { font-size: .9rem; }
+.gb-portal .form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: .6rem;
+  flex-wrap: wrap;
+  margin-top: 1rem;
+}
+
+/* Rubric — numbered rows, a live proportion bar over the legend. */
+.gb-portal .rubric {
+  margin: 1.2rem 0 0;
+  padding: .9rem .8rem .8rem;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface-2);
+}
+.gb-portal .rubric-legend {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  width: 100%;
+  float: left;
+  margin-bottom: .6rem;
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+.gb-portal .rubric-total { font-family: var(--sans); font-size: .84rem; color: var(--muted); }
+.gb-portal .rubric-total strong {
+  font-size: 1.15rem;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.gb-portal .rubric-bar {
+  clear: left;
+  height: 8px;
+  margin-bottom: .9rem;
+  border-radius: 4px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--brand-fill) 0 14px,
+    color-mix(in srgb, var(--brand-fill) 55%, var(--surface-2)) 14px 20px
+  );
+  opacity: .6;
+}
+.gb-portal .rubric-list {
+  list-style: none;
+  margin: 0 0 .75rem;
+  padding: 0;
+  display: grid;
+  gap: .5rem;
+}
+.gb-portal .rubric-row {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr) 76px 32px;
+  align-items: center;
+  gap: .4rem;
+}
+.gb-portal .rubric-row .form-control {
+  padding-left: .6rem;
+  padding-right: .6rem;
+  font-size: .88rem;
+}
+.gb-portal .rubric-num {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 1px solid var(--line-2);
+  font-size: .74rem;
+  font-weight: 700;
+  color: var(--ink-2);
+}
+.gb-portal .rubric-points { position: relative; }
+.gb-portal .rubric-points .form-control {
+  padding-right: 1.9rem !important;
+  font-variant-numeric: tabular-nums;
+}
+.gb-portal .rubric-unit {
+  position: absolute;
+  right: .55rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: .74rem;
+  color: var(--muted);
+  pointer-events: none;
+}
+.gb-portal .rubric-remove { color: var(--muted); }
+.gb-portal .rubric-remove:hover { color: var(--danger-ink); background: var(--accent-soft); }
+
+@media (max-width: 720px) {
+  .gb-portal .assign-item { grid-template-columns: minmax(0, 1fr) auto; }
+  .gb-portal .assign-item .assign-progress { grid-column: 1 / -1; grid-row: 2; }
+  .gb-portal .assign-item > .pill { grid-column: 2; grid-row: 1; align-self: start; justify-self: end; }
+  .gb-portal .rubric-row { grid-template-columns: minmax(0, 1fr) 84px 34px; }
+  .gb-portal .rubric-num { display: none; }
+  .gb-portal .card-form { position: static; }
+}
+
+/* ------------------------------------------------------------------
+ * Class performance — the chart pieces reports.html draws in JS
+ * (histogram and the cross-class dumbbell). The axis, legend, table and
+ * card rules were already ported with the gradebook; these three families
+ * are the only new ones.
+ * ------------------------------------------------------------------ */
+.gb-portal .target-field {
+  display: inline-flex;
+  align-items: baseline;
+  gap: .2rem;
+  color: var(--ink-2);
+  font-weight: 600;
+}
+.gb-portal .target-field input {
+  width: 3.1rem;
+  padding: .05rem .25rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+.gb-portal .target-field input:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+
+.gb-portal .hist-plot {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: .5rem;
+  align-items: end;
+  height: 230px;
+  margin-bottom: 2.1rem;
+  padding: 0 .25rem;
+  border-bottom: 1px solid var(--axis);
+}
+.gb-portal .hist-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  gap: .3rem;
+  height: 100%;
+  position: relative;
+  min-width: 0;
+}
+.gb-portal .hist-val {
+  font-size: .74rem;
+  font-weight: 600;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.gb-portal .hist-bar {
+  width: min(52px, 72%);
+  border-radius: 4px 4px 0 0;
+  background: var(--chart-1);
+  transition: height .18s ease;
+  min-height: 2px;
+}
+.gb-portal .hist-bar.is-low { background: var(--chart-2); }
+.gb-portal .hist-tick {
+  position: absolute;
+  bottom: -1.7rem;
+  font-size: .72rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.gb-portal .cmp-list { list-style: none; margin: 0; padding: 0; }
+.gb-portal .cmp-row {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  align-items: center;
+  gap: 1rem;
+  padding: .5rem .6rem;
+  border-radius: 8px;
+}
+.gb-portal .cmp-row.is-current { background: var(--brand-soft); }
+.gb-portal .cmp-label {
+  font-size: .85rem;
+  color: var(--ink-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.gb-portal .cmp-track { position: relative; height: 28px; }
+.gb-portal .cmp-track::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  border-top: 1px dashed var(--line-2);
+  opacity: .55;
+}
+.gb-portal .cmp-target {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  width: 2px;
+  border-radius: 1px;
+  background: var(--ink-2);
+}
+.gb-portal .cmp-line {
+  position: absolute;
+  top: 50%;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--line-2);
+  transform: translateY(-50%);
+}
+.gb-portal .cmp-dot {
+  position: absolute;
+  top: 50%;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+.gb-portal .cmp-dot.is-prev { background: var(--surface); border: 2px solid var(--muted); }
+.gb-portal .cmp-dot.is-now {
+  width: 13px;
+  height: 13px;
+  background: var(--chart-1);
+  border: 2px solid var(--surface);
+}
+.gb-portal .cmp-val {
+  position: absolute;
+  top: 50%;
+  transform: translate(11px, -50%);
+  font-size: .76rem;
+  font-weight: 600;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+@media (max-width: 720px) {
+  .gb-portal .cmp-row { grid-template-columns: 84px minmax(0, 1fr); gap: .6rem; }
+  .gb-portal .cmp-val { display: none; }
+  .gb-portal .hist-plot { height: 180px; }
+  .gb-portal .hist-tick { font-size: .62rem; }
+}

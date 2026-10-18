@@ -168,7 +168,7 @@ const channelGlyph = (
     case 'peer_student':
       return { Icon: User, tone: 'bg-[var(--phys)] text-[var(--phys-ink)]', label: 'Classmate' };
     case 'student_parent':
-      return { Icon: Heart, tone: 'bg-[var(--danger)] text-[var(--danger)]', label: 'Family link' };
+      return { Icon: Heart, tone: 'bg-[var(--danger-soft)] text-[var(--danger-ink)]', label: 'Family link' };
     default:
       return { Icon: MessageSquare, tone: 'bg-[var(--surface-3)] text-[var(--ink-2)]', label: 'Chat' };
   }
@@ -1101,7 +1101,7 @@ export const DoubtChatSystem: React.FC = () => {
         );
       case 'student_parent':
         return (
-          <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-[var(--danger)] text-[var(--danger)] border border-[var(--danger)] flex items-center gap-1">
+          <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-[var(--danger-soft)] text-[var(--danger-ink)] border border-[var(--danger-ink)] flex items-center gap-1">
             <Heart className="w-3 h-3 text-[var(--danger)]" />
             <span>Family Link</span>
           </span>
@@ -1510,7 +1510,7 @@ export const DoubtChatSystem: React.FC = () => {
                     }}
                     className={`flex cursor-pointer items-center gap-3 rounded-xl border p-2.5 transition ${
                       isSelected
-                        ? 'border-[var(--brand)] bg-[var(--brand-fill)]'
+                        ? 'border-[var(--brand)] bg-[var(--brand-soft)]'
                         : 'border-transparent hover:bg-[var(--surface)]'
                     }`}
                   >
@@ -1656,7 +1656,7 @@ export const DoubtChatSystem: React.FC = () => {
                           mode can never reach the other person's account. */}
                       {chatRealtimeStatus === 'local' ? (
                         <span
-                          className="inline-flex items-center gap-1 rounded-full bg-[var(--danger)] border border-[var(--danger)] px-1.5 py-[1px] text-xs font-bold text-[var(--danger)] shrink-0"
+                          className="inline-flex items-center gap-1 rounded-full bg-[var(--danger-soft)] border border-[var(--danger-ink)] px-1.5 py-[1px] text-xs font-bold text-[var(--danger-ink)] shrink-0"
                           title={
                             isDevPanelEnabled()
                               ? 'No Supabase backend is configured for this build, so nothing you send is uploaded anywhere. Set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY (docs/DEPLOY_CHECKLIST.md) for messages to reach other accounts.'
@@ -2154,7 +2154,9 @@ export const DoubtChatSystem: React.FC = () => {
                           {/* Message time, ticks and the actions trigger */}
                           <div
                             className={`mt-1 flex items-center gap-1.5 text-xs ${
-                              isMine ? 'justify-end text-[var(--ink-2)]' : 'justify-start text-[var(--muted)]'
+                              isMine
+                                ? 'justify-end text-[var(--on-brand)] opacity-80'
+                                : 'justify-start text-[var(--muted)]'
                             }`}
                           >
                             {copiedId === msg.id && (

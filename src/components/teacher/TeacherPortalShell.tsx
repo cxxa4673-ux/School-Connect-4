@@ -22,12 +22,11 @@ import type { Batch, EnrolledStudent, Question, ResourceItem, Test } from '../..
 export type TeacherTab =
   | 'overview'
   | 'batches'
-  | 'my-questions'
-  | 'create-question'
   | 'create-test'
   | 'gradebook'
   | 'attendance'
   | 'assignments'
+  | 'performance'
   | 'doubts'
   | 'marketplace';
 
@@ -43,12 +42,11 @@ export interface TeacherDoubt {
 const TAB_LABELS: Record<TeacherTab, string> = {
   overview: 'Dashboard',
   batches: 'My Batches',
-  'my-questions': 'Question Bank',
-  'create-question': 'Add Question',
   'create-test': 'Create Test',
   gradebook: 'Gradebook',
   attendance: 'Attendance',
   assignments: 'Assignments',
+  performance: 'Class performance',
   doubts: 'Doubts',
   marketplace: 'Marketplace',
 };
@@ -139,6 +137,14 @@ const icons: Record<string, React.ReactNode> = {
       <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" />
       <path d="M14 2v6h6" />
       <path d="M12 12v6M9 15h6" />
+    </>
+  ),
+  performance: (
+    <>
+      <path d="M3 3v18h18" />
+      <rect x="7" y="11" width="3" height="6" rx="1" />
+      <rect x="12" y="7" width="3" height="10" rx="1" />
+      <rect x="17" y="4" width="3" height="13" rx="1" />
     </>
   ),
   createTest: (
@@ -483,7 +489,11 @@ const TeacherPortalShell: React.FC<TeacherPortalShellProps> = ({
             id: `question-${item.id}`,
             label: (item.questionText || 'Question').replace(/<[^>]*>/g, ' ').slice(0, 70),
             kind: 'Question',
-            tab: 'my-questions' as const,
+            // The standalone Question Bank tab is gone (the bank is an admin
+            // surface now), so a question result lands in the composer, whose
+            // picker is searchable — the only place this desk still shows a
+            // teacher their own questions.
+            tab: 'create-test' as const,
           })),
         ...tests
           .filter((t) => (t.title || '').toLowerCase().includes(q))
@@ -600,21 +610,12 @@ const TeacherPortalShell: React.FC<TeacherPortalShellProps> = ({
                 onClick={() => go('batches')}
                 tip="My batches"
               />
-              <SideLink
-                active={activeView ? false : activeTab === 'my-questions'}
-                label="Question Bank"
-                icon="bank"
-                count={questions.length || null}
-                onClick={() => go('my-questions')}
-                tip="Question bank"
-              />
-              <SideLink
-                active={activeView ? false : activeTab === 'create-question'}
-                label="Add Question"
-                icon="addQuestion"
-                onClick={() => go('create-question')}
-                tip="Add question"
-              />
+              {/* No "Question Bank" / "Add Question" here.
+                  The bank behind that tab is the platform's seeded JEE/NEET
+                  catalogue (3000+ papers) and belongs to the admin console.
+                  A school teacher's composer reads their OWN published
+                  questions, so a browse-the-world tab would be a screen with
+                  no use on this desk. */}
               <SideLink
                 active={activeView ? false : activeTab === 'create-test'}
                 label="Create Test"
@@ -642,6 +643,13 @@ const TeacherPortalShell: React.FC<TeacherPortalShellProps> = ({
                 icon="assignments"
                 onClick={() => go('assignments')}
                 tip="Coursework and rubric"
+              />
+              <SideLink
+                active={activeView ? false : activeTab === 'performance'}
+                label="Class performance"
+                icon="performance"
+                onClick={() => go('performance')}
+                tip="Class performance report"
               />
               <SideLink
                 active={activeView ? false : activeTab === 'doubts'}
@@ -914,7 +922,6 @@ const TeacherPortalShell: React.FC<TeacherPortalShellProps> = ({
                         <span className="sr-ic">
                           <Icon>
                             {result.kind === 'Student' || result.tab === 'batches' ? icons.classes : null}
-                            {result.tab === 'my-questions' ? icons.bank : null}
                             {result.tab === 'create-test' ? icons.createTest : null}
                             {result.tab === 'marketplace' ? icons.marketplace : null}
                           </Icon>

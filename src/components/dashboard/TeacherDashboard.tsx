@@ -84,6 +84,7 @@ import {
   BookOpen,
   FileText,
   ListChecks,
+  Printer,
   Calendar,
   MessageCircle,
   GraduationCap,
@@ -111,10 +112,10 @@ import '../../styles/teacherPortalExtras.css';
 import TeacherPortalShell, { type TeacherTab } from '../teacher/TeacherPortalShell';
 import TeacherOverview from '../teacher/TeacherOverview';
 import TeacherPageHead from '../teacher/TeacherPageHead';
-import TeacherQuestionBank from '../teacher/TeacherQuestionBank';
 import TeacherGradebook from '../teacher/TeacherGradebook';
 import TeacherAttendance from '../teacher/TeacherAttendance';
 import TeacherAssignments from '../teacher/TeacherAssignments';
+import TeacherPerformance from '../teacher/TeacherPerformance';
 import TeacherBatches from '../teacher/TeacherBatches';
 import TeacherDoubts from '../teacher/TeacherDoubts';
 
@@ -131,11 +132,10 @@ interface TeacherDashboardProps {
   initialTab?:
     | 'overview'
     | 'batches'
-    | 'create-question'
     | 'create-test'
     | 'marketplace'
     | 'doubts'
-    | 'my-questions';
+    | 'performance';
 }
 
 export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
@@ -728,19 +728,22 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
   const pickerRows = React.useMemo(() => {
     const q = pickerSearch.trim().toLowerCase();
     const selected = new Set(selectedQuestionIds);
+    // Scoped to the questions THIS faculty published. The platform bank behind
+    // it holds 3000+ seeded JEE/NEET papers and belongs to the admin console;
+    // a teacher composing a class test was being shown that whole catalogue.
     const matches = q
-      ? questions.filter((row) =>
+      ? myQuestionList.filter((row) =>
           `${row.subject} ${row.chapter} ${row.topic || ''} ${row.year || ''} ${row.questionText || ''}`
             .toLowerCase()
             .includes(q),
         )
-      : questions;
+      : myQuestionList;
     // Selected rows always stay visible so a pick can be reviewed and undone.
     const pinned = matches.filter((row) => selected.has(row.id));
     const rest = matches.filter((row) => !selected.has(row.id)).slice(0, Math.max(0, PICKER_LIMIT - pinned.length));
     const rows = [...pinned, ...rest];
     return { rows, total: matches.length, hidden: Math.max(0, matches.length - rows.length) };
-  }, [questions, pickerSearch, selectedQuestionIds]);
+  }, [myQuestionList, pickerSearch, selectedQuestionIds]);
   useHydratedQuestions(pickerRows.rows);
   const [createTestMsg, setCreateTestMsg] = useState<string | null>(null);
   const [createTestMsgKind, setCreateTestMsgKind] = useState<
@@ -1130,12 +1133,11 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
             {([
               { id: 'overview', label: 'Dashboard', count: null as number | null, cap: null },
               { id: 'batches', label: 'My Batches', count: myBatches.length || null, cap: null },
-              { id: 'create-question', label: 'Add Question', count: null, cap: 'T1' as TeachCap },
-              { id: 'my-questions', label: 'Question Bank', count: myQuestions || null, cap: 'T1' as TeachCap },
               { id: 'create-test', label: 'Create Test', count: null, cap: 'T2' as TeachCap },
               { id: 'gradebook', label: 'Gradebook', count: null, cap: 'T2' as TeachCap },
               { id: 'attendance', label: 'Attendance', count: null, cap: 'T3' as TeachCap },
               { id: 'assignments', label: 'Assignments', count: null, cap: 'T2' as TeachCap },
+              { id: 'performance', label: 'Class performance', count: null, cap: 'T2' as TeachCap },
               { id: 'doubts', label: 'Doubts', count: openDoubts.length || null, cap: 'T3' as TeachCap },
               { id: 'marketplace', label: 'Marketplace', count: myListings.length || null, cap: 'T4' as TeachCap },
             ] as const)
@@ -1169,6 +1171,35 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
               doubts: openDoubts.length,
               listings: myListings.length,
             }}
+            actions={
+              activeTab === 'assignments' ? (
+                <button
+                  type="button"
+                  className="btn btn-accent"
+                  onClick={() => {
+                    // The template's page-head action walks the eye to the
+                    // create slip and puts the caret in the first field.
+                    const form = document.getElementById('new-assignment');
+                    form?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    window.setTimeout(() => {
+                      document.getElementById('asg-title')?.focus();
+                    }, 250);
+                  }}
+                >
+                  <Plus className="ic" aria-hidden="true" />
+                  Create assignment
+                </button>
+              ) : activeTab === 'performance' ? (
+                <button
+                  type="button"
+                  className="btn btn-outline"
+                  onClick={() => window.print()}
+                >
+                  <Printer className="ic" aria-hidden="true" />
+                  Print report
+                </button>
+              ) : undefined
+            }
           />
         )}
 
@@ -1256,6 +1287,24 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
           />
         )}
 
+        {/* Tab: Class performance (reports.html) */}
+        {!embeddedContent && activeTab === 'performance' && (
+          <TeacherPerformance
+            batches={
+              myBatches.length
+                ? myBatches
+                : isLinkedToInstitution
+                  ? institution.batches.filter(
+                      (batch) => batch.teacherId === currentUser.id || !batch.teacherId,
+                    )
+                  : []
+            }
+            students={myBatchStudents}
+            tests={myTests}
+            attempts={testAttempts || []}
+          />
+        )}
+
         {/* Tab: Doubts */}
         {!embeddedContent && activeTab === 'doubts' && (
           <TeacherDoubts
@@ -1273,491 +1322,6 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
               setCurrentView('doubt-chat');
             }}
             onStartChat={() => setCurrentView('doubt-chat')}
-          />
-        )}
-
-        {/* Tab 2: Create Question Form */}
-        {!embeddedContent && activeTab === 'create-question' && (
-          <div className="card-desk gb-form-card">
-            <h2 className="card-title gb-form-title">
-              <Plus className="ic" />
-              <span>Question details</span>
-            </h2>
-
-            {/* FIX(M9): this banner was hardcoded emerald + CheckCircle2 even
-              when savedMsg held a validation ERROR, so a rejection looked like
-              a success. Colour and icon now follow the message kind. */}
-            {savedMsg && (
-              <div
-                role={savedMsgKind === 'error' ? 'alert' : 'status'}
-                className={`gb-banner ${savedMsgKind === 'error' ? 'is-red' : 'is-ok'}`}
-              >
-                {savedMsgKind === 'error' ? (
-                  <AlertCircle className="ic" />
-                ) : (
-                  <CheckCircle2 className="ic" />
-                )}
-                <span>{savedMsg}</span>
-              </div>
-            )}
-
-            <form onSubmit={handleCreateQuestion} className="gb-form">
-              <div className="gb-form-grid gb-form-grid-4">
-                <div>
-                  <label
-                    htmlFor="tq-subject"
-                    className={FIELD_LABEL}
-                  >
-                    Subject
-                  </label>
-                  <select
-                    id="tq-subject"
-                    value={newSubject}
-                    onChange={(e: any) => {
-                      setNewSubject(e.target.value);
-                      // FIX(M4): a chapter belongs to one subject — carrying the
-                      // old one over files the next question under the wrong
-                      // chapter.
-                      setNewChapter('');
-                      setNewTopic('');
-                    }}
-                    className={FIELD}
-                  >
-                    <option value="Physics">Physics</option>
-                    <option value="Chemistry">Chemistry</option>
-                    <option value="Mathematics">Mathematics</option>
-                    <option value="Biology">Biology</option>
-                    <option value="Science">Science</option>
-                  </select>
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="target-exam"
-                    className={FIELD_LABEL}
-                  >
-                    Target Exam
-                  </label>
-                  <select
-                    id="target-exam"
-                    value={newExam}
-                    onChange={(e: any) => setNewExam(e.target.value)}
-                    className={FIELD}
-                  >
-                    {availableExams.map((ex) => (
-                      <option key={ex} value={ex}>
-                        {ex}
-                      </option>
-                    ))}
-                    <option value={NEW_EXAM_CHOICE}>➕ New exam…</option>
-                  </select>
-                  {newExam === NEW_EXAM_CHOICE && (
-                    <input
-                      aria-label="New exam name"
-                      value={customExam}
-                      onChange={(e) => setCustomExam(e.target.value)}
-                      maxLength={MAX_EXAM_NAME_LENGTH}
-                      placeholder="e.g. WBJEE, CUET"
-                      className={`mt-1 ${FIELD}`}
-                    />
-                  )}
-                  <p className="gb-field-help">
-                    A new exam becomes selectable for students automatically
-                    once its first question is published.
-                  </p>
-                </div>
-
-                <div>
-                  {/* FIX(M16): every label in this dashboard was unassociated —
-                    30 label tags, 0 htmlFor. Screen readers could not tell which
-                    box each caption belonged to. (Spelled without the literal tag
-                    so the label-association count in teacherFixVerification stays
-                    honest.) */}
-                  <label
-                    htmlFor="tq-year"
-                    className={FIELD_LABEL}
-                  >
-                    Year / Shift
-                  </label>
-                  <input
-                    id="tq-year"
-                    type="number"
-                    min={1990}
-                    max={new Date().getFullYear() + 2}
-                    value={newYear}
-                    onChange={(e) => setNewYear(e.target.value)}
-                    className={FIELD}
-                  />
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="difficulty"
-                    className={FIELD_LABEL}
-                  >
-                    Difficulty
-                  </label>
-                  <select
-                    id="difficulty"
-                    value={difficulty}
-                    onChange={(e: any) => setDifficulty(e.target.value)}
-                    className={FIELD}
-                  >
-                    <option value="Easy">Easy</option>
-                    <option value="Medium">Medium</option>
-                    <option value="Hard">Hard</option>
-                  </select>
-                </div>
-              </div>
-
-              <div className="gb-form-grid gb-form-grid-2">
-                <div>
-                  <label
-                    htmlFor="tq-chapter"
-                    className={FIELD_LABEL}
-                  >
-                    Chapter Name
-                  </label>
-                  <input
-                    id="tq-chapter"
-                    type="text"
-                    maxLength={120}
-                    value={newChapter}
-                    onChange={(e) => setNewChapter(e.target.value)}
-                    placeholder={`e.g. a ${newSubject} chapter`}
-                    className={FIELD}
-                  />
-                </div>
-                <div>
-                  <label
-                    htmlFor="specific-micro-topic"
-                    className={FIELD_LABEL}
-                  >
-                    Specific Micro-Topic
-                  </label>
-                  <input
-                    id="specific-micro-topic"
-                    type="text"
-                    maxLength={120}
-                    value={newTopic}
-                    onChange={(e) => setNewTopic(e.target.value)}
-                    className={FIELD}
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label
-                  htmlFor="question-text-markdown-formu"
-                  className={FIELD_LABEL}
-                >
-                  Question Text (Markdown & Formula formatted)
-                </label>
-                <textarea
-                  id="question-text-markdown-formu"
-                  rows={3}
-                  maxLength={4000}
-                  value={newQuestionText}
-                  onChange={(e) => setNewQuestionText(e.target.value)}
-                  placeholder="Enter complete question statement..."
-                  className={FIELD}
-                />
-                <p className="gb-field-help">
-                  Repo image: <code className="gb-code">![diagram](/question-assets/folder/file.png)</code>. GitHub par file ko <code>public/question-assets/</code> mein rakhein; yahi syntax options aur solution mein bhi chalega.
-                </p>
-              </div>
-
-              <div>
-                <label
-                  htmlFor="question-type"
-                  className={FIELD_LABEL}
-                >
-                  Question Type
-                </label>
-                <select
-                  id="question-type"
-                  value={newQuestionType}
-                  onChange={(e) => {
-                    const next = e.target.value as typeof newQuestionType;
-                    setNewQuestionType(next);
-                    // FIX(m6): A–R uses the fixed standard option set — fill it in
-                    // and lock it, so a non-standard A–R question cannot be
-                    // published. Switching back to MCQ clears them for typing.
-                    if (next === 'assertion_reason') {
-                      setOpt1(ASSERTION_REASON_OPTIONS[0]);
-                      setOpt2(ASSERTION_REASON_OPTIONS[1]);
-                      setOpt3(ASSERTION_REASON_OPTIONS[2]);
-                      setOpt4(ASSERTION_REASON_OPTIONS[3]);
-                    } else if (opt1 === ASSERTION_REASON_OPTIONS[0]) {
-                      setOpt1('');
-                      setOpt2('');
-                      setOpt3('');
-                      setOpt4('');
-                    }
-                  }}
-                  className={FIELD}
-                >
-                  <option value="single_correct">Single Correct (MCQ)</option>
-                  <option value="multi_correct">Multiple Correct (WBJEE Category III)</option>
-                  <option value="numerical">Numerical Value</option>
-                  <option value="assertion_reason">Assertion–Reason</option>
-                </select>
-                {newQuestionType === 'multi_correct' && (
-                  <p className="gb-field-help">
-                    Multiple Correct: tick one or more correct options below.
-                    Grading follows the WBJEE Category III rule — full marks for
-                    the complete set, partial marks for a correct subset, zero
-                    (no negative) if a wrong option is ticked.
-                  </p>
-                )}
-                {newQuestionType === 'assertion_reason' && (
-                  <p className="gb-field-help">
-                    Assertion–Reason uses the four standard choices (locked).
-                    Put both the Assertion (A) and the Reason (R) in the
-                    Question Text.
-                  </p>
-                )}
-              </div>
-
-              {newQuestionType === 'numerical' ? (
-                <div className="gb-form-grid gb-form-grid-2">
-                  <div>
-                    <label
-                      htmlFor="correct-numerical-answer"
-                      className={FIELD_LABEL}
-                    >
-                      Correct Numerical Answer
-                    </label>
-                    <input
-                      id="correct-numerical-answer"
-                      type="number"
-                      step="any"
-                      value={numericalAnswer}
-                      onChange={(e) => setNumericalAnswer(e.target.value)}
-                      placeholder="e.g. 12.5"
-                      className={FIELD_TOTAL}
-                    />
-                  </div>
-                  <div>
-                    <label
-                      htmlFor="tolerance"
-                      className={FIELD_LABEL}
-                    >
-                      Tolerance (±)
-                    </label>
-                    <input
-                      id="tolerance"
-                      type="number"
-                      step="any"
-                      value={numericalTolerance}
-                      onChange={(e) => setNumericalTolerance(e.target.value)}
-                      placeholder="e.g. 0.01"
-                      className={FIELD}
-                    />
-                  </div>
-                </div>
-              ) : (
-                <div className="gb-form-grid gb-form-grid-2">
-                  <div>
-                    <label
-                      htmlFor="option-1"
-                      className={FIELD_LABEL}
-                    >
-                      Option 1
-                    </label>
-                    <input
-                      id="option-1"
-                      type="text"
-                      maxLength={500}
-                      value={opt1}
-                      onChange={(e) => setOpt1(e.target.value)}
-                      readOnly={newQuestionType === 'assertion_reason'}
-                      className={FIELD_READONLY}
-                    />
-                  </div>
-                  <div>
-                    <label
-                      htmlFor="option-2"
-                      className={FIELD_LABEL}
-                    >
-                      Option 2
-                    </label>
-                    <input
-                      id="option-2"
-                      type="text"
-                      maxLength={500}
-                      value={opt2}
-                      onChange={(e) => setOpt2(e.target.value)}
-                      readOnly={newQuestionType === 'assertion_reason'}
-                      className={FIELD_READONLY}
-                    />
-                  </div>
-                  <div>
-                    <label
-                      htmlFor="option-3"
-                      className={FIELD_LABEL}
-                    >
-                      Option 3
-                    </label>
-                    <input
-                      id="option-3"
-                      type="text"
-                      maxLength={500}
-                      value={opt3}
-                      onChange={(e) => setOpt3(e.target.value)}
-                      readOnly={newQuestionType === 'assertion_reason'}
-                      className={FIELD_READONLY}
-                    />
-                  </div>
-                  <div>
-                    <label
-                      htmlFor="option-4"
-                      className={FIELD_LABEL}
-                    >
-                      Option 4
-                    </label>
-                    <input
-                      id="option-4"
-                      type="text"
-                      maxLength={500}
-                      value={opt4}
-                      onChange={(e) => setOpt4(e.target.value)}
-                      readOnly={newQuestionType === 'assertion_reason'}
-                      className={FIELD_READONLY}
-                    />
-                  </div>
-                </div>
-              )}
-
-              <div className="gb-form-grid gb-form-grid-2">
-                {newQuestionType === 'multi_correct' ? (
-                  <div>
-                    <span className={FIELD_LABEL}>Correct Options (tick every correct one)</span>
-                    <div className="gb-form-actions">
-                      {[opt1, opt2, opt3, opt4].map((opt, idx) => (
-                        <label
-                          key={idx}
-                          htmlFor={`correct-option-${idx}`}
-                          className="gb-check-inline"
-                        >
-                          <input
-                            id={`correct-option-${idx}`}
-                            type="checkbox"
-                            checked={correctIdxs.includes(idx)}
-                            onChange={(e) =>
-                              setCorrectIdxs((prev) =>
-                                e.target.checked
-                                  ? [...prev, idx].sort((a, b) => a - b)
-                                  : prev.filter((i) => i !== idx),
-                              )
-                            }
-                          />
-                          <span className="gb-mono">{String.fromCharCode(65 + idx)}</span>
-                          {opt.trim() ? <div className="gb-cell-clamp"><RichText text={opt} /></div> : null}
-                        </label>
-                      ))}
-                    </div>
-                  </div>
-                ) : newQuestionType !== 'numerical' ? (
-                  <div>
-                    <label
-                      htmlFor="correct-option"
-                      className={FIELD_LABEL}
-                    >
-                      Correct Option
-                    </label>
-                    <select
-                      id="correct-option"
-                      value={correctIdx}
-                      onChange={(e) => setCorrectIdx(Number(e.target.value))}
-                      className={FIELD_TOTAL}
-                    >
-                      <option value={0}>Option 1</option>
-                      <option value={1}>Option 2</option>
-                      <option value={2}>Option 3</option>
-                      <option value={3}>Option 4</option>
-                    </select>
-                  </div>
-                ) : null}
-
-                <div>
-                  <label
-                    htmlFor="key-formula-used"
-                    className={FIELD_LABEL}
-                  >
-                    Key Formula Used
-                  </label>
-                  <input
-                    id="key-formula-used"
-                    type="text"
-                    maxLength={500}
-                    value={formulaUsed}
-                    onChange={(e) => setFormulaUsed(e.target.value)}
-                    placeholder="e.g. 1/f = (μ-1)(1/R1 - 1/R2)"
-                    className={FIELD}
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label
-                  htmlFor="detailed-step-by-step-soluti"
-                  className={FIELD_LABEL}
-                >
-                  Detailed Step-by-Step Solution & Teacher Notes
-                </label>
-                <textarea
-                  id="detailed-step-by-step-soluti"
-                  rows={3}
-                  maxLength={4000}
-                  value={explanation}
-                  onChange={(e) => setExplanation(e.target.value)}
-                  placeholder="Explain the intuition and derivation..."
-                  className={FIELD}
-                />
-              </div>
-
-              {(newQuestionText.trim() || explanation.trim() || (newQuestionType !== 'numerical' && [opt1, opt2, opt3, opt4].some((opt) => opt.trim()))) && (
-                <div className="gb-form-preview">
-                  <p className="card-eyebrow">Preview — student ko aise dikhega</p>
-                  {newQuestionText.trim() && <div className="gb-form-preview-q"><RichText text={newQuestionText} /></div>}
-                  {newQuestionType !== 'numerical' && (
-                    <div className="gb-form-preview-opts">
-                      {[opt1, opt2, opt3, opt4].map((opt, idx) => opt.trim() ? (
-                        <div key={idx} className="gb-opt-tile">
-                          <span className="gb-opt-letter">{String.fromCharCode(65 + idx)}.</span>
-                          <RichText text={opt} />
-                        </div>
-                      ) : null)}
-                    </div>
-                  )}
-                  {explanation.trim() && (
-                    <div className="gb-form-preview-expl">
-                      <RichText text={explanation} />
-                    </div>
-                  )}
-                </div>
-              )}
-
-              <Button variant="primary" type="submit">
-                Publish to Question Bank
-              </Button>
-            </form>
-          </div>
-        )}
-
-        {/* FIX(T-005/T-006): Tab — My Question Bank.
-          The only place a question was listed before was the Compose-Test
-          picker, which is read-only by design (you tick questions to include).
-          A teacher who published a question with a wrong answer key had no way
-          to fix it and no way to withdraw it. */}
-        {!embeddedContent && activeTab === 'my-questions' && (
-          <TeacherQuestionBank
-            questions={myQuestionList}
-            tests={myTests}
-            onUpdate={updateQuestion}
-            onDelete={deleteQuestion}
-            onGoCreate={() => setActiveTab('create-question')}
           />
         )}
 
@@ -2064,7 +1628,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                   id="ct-question-picker"
                   className={FIELD_LABEL}
                 >
-                  Select questions to include ({questions.length} in bank)
+                  Select questions to include ({myQuestions} of your own)
                 </span>
                 <input
                   type="search"
@@ -2101,18 +1665,27 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                       </span>
                     </label>
                   ))}
-                  {questions.length === 0 && (
+                  {myQuestionList.length === 0 ? (
                     <p className="gb-list-empty">
-                      Question bank is empty. Add questions first via "+ Add
-                      Question / PYQ".
+                      No question is on your desk yet. Your school admin publishes
+                      each term&apos;s bank; once it lands, pick from it here.
                     </p>
-                  )}
+                  ) : pickerRows.rows.length === 0 ? (
+                    <p className="gb-list-empty">
+                      No question matches “{pickerSearch}”. Try another chapter.
+                    </p>
+                  ) : null}
                 </div>
               </div>
 
-              <Button variant="primary" type="submit" disabled={isPublishing}>
+              <button
+                type="submit"
+                className="btn btn-accent"
+                disabled={isPublishing}
+                aria-busy={isPublishing || undefined}
+              >
                 {isPublishing ? 'Publishing…' : 'Publish Test to Test Series'}
-              </Button>
+              </button>
             </form>
 
             {/* My published tests — the author can withdraw one for real.

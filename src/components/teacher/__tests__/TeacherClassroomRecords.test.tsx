@@ -364,7 +364,13 @@ describe('TeacherAssignments', () => {
     });
     fireEvent.click(screen.getByRole('button', { name: /create assignment/i }));
 
-    await waitFor(() => expect(screen.getByText(/assignments \(1\)/i)).toBeTruthy());
+    // The rebuilt screen lists the row instead of a counted heading; the row's
+    // title is the stable marker that creation reached the list.
+    await waitFor(() =>
+      expect(
+        screen.getByRole('button', { name: /Kinematics problem set/i }),
+      ).toBeTruthy(),
+    );
     // The server id replaces the local one once the push succeeds.
     await waitFor(() =>
       expect(localStorage.getItem('sc_teacher_records_teacher-1')).toContain('server-asg-1'),

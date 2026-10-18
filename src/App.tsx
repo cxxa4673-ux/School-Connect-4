@@ -274,7 +274,10 @@ const teacherInitialTab = (view: AppView) => {
     case 'teacher-batches':
       return 'batches' as const;
     case 'teacher-create-question':
-      return 'create-question' as const;
+      // The standalone Add Question screen is an admin surface now; the view
+      // id stays (permissions, deep links, designations all reference it) and
+      // opens the teacher's test composer instead of dead-ending.
+      return 'create-test' as const;
     case 'teacher-create-test':
       return 'create-test' as const;
     case 'teacher-doubts':
@@ -393,7 +396,7 @@ const useActiveViewElement = (): React.ReactNode => {
             currentView === 'teacher-batches'
               ? 'batches'
               : currentView === 'teacher-create-question'
-              ? 'create-question'
+              ? 'create-test'
               : currentView === 'teacher-create-test'
               ? 'create-test'
               : currentView === 'teacher-doubts'

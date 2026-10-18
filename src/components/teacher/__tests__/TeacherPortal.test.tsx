@@ -72,12 +72,13 @@ describe('teacher portal — Gradebook shell', () => {
 
     const screens: Array<[RegExp, RegExp]> = [
       [/My Batches/i, /My batches\./i],
-      [/Question Bank/i, /question bank\./i],
-      [/Add Question/i, /Add a question\./i],
       [/Create Test/i, /Create a test\./i],
       [/Gradebook/i, /The gradebook\./i],
       [/Attendance/i, /Attendance register\./i],
       [/Assignments/i, /Assignments & rubric\./i],
+      /* The sandbox question bank and the standalone authoring form are admin
+         surfaces now; the desk's report page sits where they used to. */
+      [/Class performance/i, /Class performance\./i],
       [/Doubts/i, /Student doubts\./i],
       [/Marketplace/i, /Your marketplace\./i],
       [/Dashboard/i, /Good (morning|afternoon|evening), Tanay\./i],

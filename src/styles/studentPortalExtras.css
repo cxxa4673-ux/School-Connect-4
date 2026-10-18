@@ -1034,3 +1034,25 @@
 .stu-portal .form-control.search-with-ic::-webkit-search-cancel-button {
   margin-right: .15rem;
 }
+
+/* ------------------------------------------------------------------
+ * Messenger — the primitive's dark-theme controls, on paper
+ *
+ * DoubtChatSystem's own markup is tokenised, but its buttons are the shared
+ * Button primitive: ghost is `text-slate-300` (light grey, invisible on cream)
+ * and secondary is `bg-slate-800`. Remapped here, scoped to the chat root by
+ * id, so no other screen inherits the change.
+ * ------------------------------------------------------------------ */
+#doubt-chat-system-container .text-slate-300 { color: var(--ink-2) !important; }
+#doubt-chat-system-container .text-slate-200 { color: var(--ink) !important; }
+#doubt-chat-system-container .bg-slate-800 {
+  background-color: var(--surface-2) !important;
+  color: var(--ink) !important;
+}
+#doubt-chat-system-container .border-slate-700 { border-color: var(--line) !important; }
+#doubt-chat-system-container .hover\:bg-slate-800:hover,
+#doubt-chat-system-container .hover\:bg-slate-700:hover {
+  background-color: var(--surface-3) !important;
+}
+#doubt-chat-system-container .hover\:text-white:hover { color: var(--ink) !important; }
+#doubt-chat-system-container .hover\:text-slate-200:hover { color: var(--ink) !important; }

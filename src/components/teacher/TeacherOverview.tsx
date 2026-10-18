@@ -288,9 +288,9 @@ const TeacherOverview: React.FC<TeacherOverviewProps> = ({
             <HelpCircle className="ic" aria-hidden="true" />
             Answer doubts
           </button>
-          <button type="button" className="btn btn-outline" onClick={() => goTo('create-question')}>
+          <button type="button" className="btn btn-outline" onClick={() => goTo('create-test')}>
             <FilePlus2 className="ic" aria-hidden="true" />
-            New question
+            Create test
           </button>
         </div>
       </section>
@@ -352,21 +352,39 @@ const TeacherOverview: React.FC<TeacherOverviewProps> = ({
           </button>
         </section>
       ) : questionCount === 0 ? (
+        /* Question authoring is the school admin's surface, so there is no
+           "publish a question" button here — a dead CTA would be worse than
+           none. The note names the person who can unblock the desk. */
         <section className="gb-priority is-first" aria-label="First step">
           <span className="gb-priority-ic" aria-hidden="true">
             <Sparkles className="ic" />
           </span>
           <span className="gb-priority-body">
             <span className="gb-priority-eyebrow">Pehla kadam</span>
-            <span className="gb-priority-title">Publish your first question</span>
+            <span className="gb-priority-title">Your question bank is empty</span>
             <span className="gb-priority-note">
-              Bank bharne ke baad hi tests compose kiye ja sakte hain.
+              Your school admin publishes this term's questions. Once they are in,
+              compose the first paper here.
+            </span>
+          </span>
+        </section>
+      ) : tests.length === 0 ? (
+        <section className="gb-priority is-first" aria-label="First step">
+          <span className="gb-priority-ic" aria-hidden="true">
+            <Sparkles className="ic" />
+          </span>
+          <span className="gb-priority-body">
+            <span className="gb-priority-eyebrow">Pehla kadam</span>
+            <span className="gb-priority-title">Compose your first test</span>
+            <span className="gb-priority-note">
+              {questionCount} question{questionCount === 1 ? '' : 's'} ready — pick
+              them into a paper and publish.
             </span>
           </span>
           <button
             type="button"
             className="btn btn-sm btn-accent"
-            onClick={() => goTo('create-question')}
+            onClick={() => goTo('create-test')}
           >
             Start
             <ChevronRight className="ic" aria-hidden="true" />
@@ -565,18 +583,18 @@ const TeacherOverview: React.FC<TeacherOverviewProps> = ({
           <section className="card-desk h-100" aria-labelledby="bank-title">
             <header className="card-desk-head">
               <div>
-                <p className="card-eyebrow">Question bank</p>
+                <p className="card-eyebrow">Your questions</p>
                 <h2 id="bank-title" className="card-title">
                   Difficulty mix
                 </h2>
               </div>
-              <button type="button" className="link-btn" onClick={() => goTo('my-questions')}>
-                Open bank
+              <button type="button" className="link-btn" onClick={() => goTo('create-test')}>
+                Use in a test
               </button>
             </header>
             {questionCount === 0 ? (
               <p className="empty-note">
-                Publish your first question — the bank powers every test you compose.
+                Your school admin's questions appear here, ready to be picked into a paper.
               </p>
             ) : (
               <ul className="br-list">
@@ -825,13 +843,13 @@ const TeacherOverview: React.FC<TeacherOverviewProps> = ({
                   <FilePlus2 className="ic" />
                 </span>
                 <span className="person-main">
-                  <span className="person-name">Publish a question</span>
-                  <span className="person-note">Bank it once, reuse it in every paper</span>
+                  <span className="person-name">Compose a test</span>
+                  <span className="person-note">Pick your questions into a paper, set the marks</span>
                 </span>
                 <button
                   type="button"
                   className="btn btn-sm btn-quiet"
-                  onClick={() => goTo('create-question')}
+                  onClick={() => goTo('create-test')}
                 >
                   Start
                 </button>

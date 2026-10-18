@@ -474,6 +474,7 @@
   --warn-ink:    #7a5410;
   --danger:      #b3261e;
   --danger-ink:  #9b2c1c;
+  --danger-soft: #f8e3df;
   --ok-soft:     #dcebdf;
   --ok-ink:      #1d4a33;
 
@@ -560,6 +561,7 @@
   --warn-ink:    #efcf85;
   --danger:      #f08a7e;
   --danger-ink:  #f5a397;
+  --danger-soft: #3a201c;
   --ok-soft:     #1f3a2c;
   --ok-ink:      #b7e3c8;
 
