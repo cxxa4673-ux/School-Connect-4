@@ -26,12 +26,41 @@ green; the cards are converted in later passes.
 | Classroom Tests (`test-series`) | page head, visibility/type segs, filter card, paper cards as `class-card` with a real Start/Locked button. |
 | AI Tools | page head, labelled inputs, three utility cards, paper error notice. `AIStudyTools` keeps its internals behind the legacy restyler. |
 
-## Still on the legacy skin
+## Every screen, not just the rail
 
-syllabus, mind maps, revise, study, PYQs, bookmarks, Library (`ncert`), Book
-Store, Explore Institutes, Analytics, Friends, Study Groups, Discussion Forum.
-They are fully functional and readable (the interim remap keeps them on paper),
-but their cards are still the old markup.
+The rail was the easy half. The pages it opens had to change too, and so did
+everything one click further in (a book's detail sheet, a chapter reader, a
+solution panel, a flashcard, a group's thread). Three layers do that without
+touching a single handler:
+
+1. **Primitives wear the desk.** `Button` / `Chip` expose their closed
+   vocabulary as `data-variant` / `data-chip`; the portal styles those
+   attributes once, so every button inside a student screen is a template
+   control. Stateful controls (answer states, selected tabs) are explicitly
+   excluded — their colour *is* their meaning.
+2. **Card recipes are the desk's.** The shared `card` / `inputCls` constants and
+   ~80 repeated slate panels across Syllabus, Study, PYQs, Maps, Bookmarks,
+   Friends, Groups, Forum, Book Store, Library, analytics tiles, formula
+   sheets, drills and solution panels are `card-desk` / `class-card` / `stat` /
+   `inset-panel`.
+3. **Legacy surfaces are reshaped, not recoloured.** For the screens not yet
+   rewritten, `[data-skin="legacy"]` gives the old markup the template's
+   radius, padding rhythm, heading scale, table chrome, hairlines and brand
+   fills. It is scoped to that attribute, so a converted screen can never
+   inherit it.
+
+### Letterhead audit (rendered, not grepped)
+
+A probe boots a real student and walks the rail:
+
+| Destination | Page head | Card/section |
+| --- | --- | --- |
+| dashboard, syllabus, study, pyq, test-series, history, bookmarks, book-store, institutes, daily-goals, analytics, ai-tools, friends, study-groups, forum | ✓ | ✓ |
+| revise | ✓ | ✓ |
+| mind-maps | ✓ | canvas tab (map surface is its own frame) |
+| ncert | ✓ | ✓ (default section is the NCERT hub card) |
+
+## Verification
 
 ## Verification (this slice)
 
