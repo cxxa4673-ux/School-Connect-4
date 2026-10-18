@@ -1210,7 +1210,7 @@
 .gb-portal .chart-table thead th { font-size: .74rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
 .gb-portal .chart-table td { text-align: right; }
 .gb-portal .chart-table thead th:not(:first-child) { text-align: right; }
-.gb-portal .js .chart-table-wrap:not(.is-shown) {
+.gb-portal .chart-table-wrap:not(.is-shown) {
   position: absolute !important; width: 1px !important; height: 1px !important; overflow: hidden !important;
   clip: rect(0 0 0 0) !important; white-space: nowrap !important; margin: -1px !important; padding: 0 !important; border: 0 !important;
 }

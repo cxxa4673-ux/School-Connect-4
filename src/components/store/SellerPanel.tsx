@@ -1,5 +1,4 @@
 import React, { useMemo, useState } from 'react';
-import { motion } from 'motion/react';
 import { useApp } from '../../context/AppContext';
 import {
   availableForPayout,
@@ -26,7 +25,6 @@ import { storeBadge, listedStoreItems } from '../../lib/storeScope';
 import { setLibraryManageIntent } from '../../lib/libraryFocus';
 import { formatPaise, formatPrice, type StoreItem, type StoreOrder } from '../../types.store';
 import { StaggerItem, StaggerList } from '../ui/animations';
-import { Button } from '../ui/Button';
 import {
   BadgeIndianRupee,
   BookOpen,
@@ -44,6 +42,41 @@ type GatewayStatus = {
   active: string;
   gateways: { id: string; label: string; configured: boolean; publicKey?: string }[];
 };
+
+/** Template button vocabulary for this screen (same adapter as BookStore). */
+type SellerButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> & {
+  variant?: 'primary' | 'secondary' | 'ghost' | 'danger';
+  size?: 'sm' | 'md';
+};
+
+const Btn: React.FC<SellerButtonProps> = ({
+  variant = 'secondary',
+  size = 'md',
+  className,
+  children,
+  ...rest
+}) => (
+  <button
+    type="button"
+    className={[
+      'btn',
+      variant === 'primary'
+        ? 'btn-primary'
+        : variant === 'ghost'
+          ? 'btn-quiet'
+          : variant === 'danger'
+            ? 'btn-danger-text'
+            : 'btn-outline',
+      size === 'sm' ? 'btn-sm' : '',
+      className ?? '',
+    ]
+      .filter(Boolean)
+      .join(' ')}
+    {...rest}
+  >
+    {children}
+  </button>
+);
 
 /**
  * Seller panel — teacher/admin apni books ki bikri, rating aur earning dekhte
@@ -305,383 +338,448 @@ export const SellerPanel: React.FC = () => {
   };
 
   return (
-    <div className="max-w-7xl mx-auto pb-10 space-y-4">
-      <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-4 sm:p-5">
-        <div className="flex flex-wrap items-center gap-3">
-          <div className="flex items-center gap-2">
-            <span className="grid place-items-center w-9 h-9 rounded-xl bg-blue-500/15 border border-blue-500/30">
-              <BadgeIndianRupee className="w-4.5 h-4.5 text-blue-300" aria-hidden="true" />
-            </span>
-            <div>
-              <h1 className="text-lg font-bold text-slate-100">Meri Books / Bikri</h1>
-              <p className="text-xs text-slate-400">
-                Aapki publish ki hui books, unki bikri, rating aur earning.
-              </p>
-            </div>
+    <div className="stu-portal min-h-dvh bg-[var(--bg)] px-4 py-6 sm:px-8">
+      <div className="mx-auto w-full max-w-7xl space-y-5">
+        {/* Letterhead: kaun bech raha hai aur nayi book ka rasta */}
+        <section className="page-head">
+          <div className="page-head-text">
+            <p className="eyebrow">
+              <BadgeIndianRupee className="ic" aria-hidden="true" />
+              Library · Marketplace
+            </p>
+            <h1 className="page-title">Meri Books / Bikri</h1>
+            <p className="lede">Aapki publish ki hui books, unki bikri, rating aur earning.</p>
           </div>
-          <Button variant="primary"
-            type="button"
-            onClick={() => {
-              // Pehle ye button sirf Library khol deta tha — publish karne ka
-              // rasta Library ke andar chhupe "Upload / manage material" toggle
-              // ke peeche tha. Ab intent bhejte hain: Library seedha School
-              // Library section + khula hua publish panel (Book type chuna hua)
-              // par khulega, taaki yahin se dabe button se sach me publish ho.
-              setLibraryManageIntent({ contentType: 'Book', publishToStore: true });
-              setCurrentView('ncert' as never);
-            }}
-            title="Library ka publish panel khulta hai — Book type pehle se chuna hua"
-          >
-            Nayi book publish karo
-          </Button>
+          <div className="page-head-actions">
+            <Btn
+              variant="primary"
+              onClick={() => {
+                // Pehle ye button sirf Library khol deta tha — publish karne ka
+                // rasta Library ke andar chhupe "Upload / manage material" toggle
+                // ke peeche tha. Ab intent bhejte hain: Library seedha School
+                // Library section + khula hua publish panel (Book type chuna hua)
+                // par khulega, taaki yahin se dabe button se sach me publish ho.
+                setLibraryManageIntent({ contentType: 'Book', publishToStore: true });
+                setCurrentView('ncert' as never);
+              }}
+              title="Library ka publish panel khulta hai — Book type pehle se chuna hua"
+            >
+              Nayi book publish karo
+            </Btn>
+          </div>
+        </section>
+
+        {/* Template ka stat strip: ek hi row, dividers ke saath */}
+        <div className="stat-row">
+          <div className="stat">
+            <p className="stat-label">
+              <TrendingUp className="ic" aria-hidden="true" />
+              Kul bikri
+            </p>
+            <p className="stat-value">{formatPaise(stats.grossPaise)}</p>
+            <p className="stat-note">{stats.paidOrders} orders</p>
+          </div>
+          <div className="stat">
+            <p className="stat-label">
+              <BadgeIndianRupee className="ic" aria-hidden="true" />
+              Aapki kamai
+            </p>
+            <p className="stat-value">{formatPaise(stats.netPaise)}</p>
+            <p className="stat-note">platform fee {formatPaise(stats.platformFeePaise)}</p>
+          </div>
+          <div className="stat">
+            <p className="stat-label">
+              <BookOpen className="ic" aria-hidden="true" />
+              Books
+            </p>
+            <p className="stat-value">{myListed.length}</p>
+            <p className="stat-note">{myBooks.length - myListed.length} draft</p>
+          </div>
+          <div className="stat">
+            <p className="stat-label">
+              <Star className="ic" aria-hidden="true" />
+              Rating
+            </p>
+            <p className="stat-value">
+              {stats.ratingCount > 0 ? `${stats.avgRating.toFixed(1)}/5` : 'New'}
+            </p>
+            <p className="stat-note">{stats.ratingCount} rating</p>
+          </div>
         </div>
 
-        {/* Stats */}
-        <div className="mt-3 grid grid-cols-2 lg:grid-cols-4 gap-2">
-          <Stat
-            icon={<TrendingUp className="w-4 h-4 text-emerald-300" aria-hidden="true" />}
-            label="Kul bikri"
-            value={formatPaise(stats.grossPaise)}
-            hint={`${stats.paidOrders} orders`}
-          />
-          <Stat
-            icon={<BadgeIndianRupee className="w-4 h-4 text-blue-300" aria-hidden="true" />}
-            label="Aapki kamai"
-            value={formatPaise(stats.netPaise)}
-            hint={`platform fee ${formatPaise(stats.platformFeePaise)}`}
-          />
-          <Stat
-            icon={<BookOpen className="w-4 h-4 text-amber-300" aria-hidden="true" />}
-            label="Books"
-            value={`${myListed.length}`}
-            hint={`${myBooks.length - myListed.length} draft`}
-          />
-          <Stat
-            icon={<Star className="w-4 h-4 text-amber-300" aria-hidden="true" />}
-            label="Rating"
-            value={stats.ratingCount > 0 ? `${stats.avgRating.toFixed(1)}/5` : 'New'}
-            hint={`${stats.ratingCount} rating`}
-          />
+        {notice && (
+          <p className="form-success" role="status">
+            <CheckCircle2 className="ic" aria-hidden="true" />
+            <span>{notice}</span>
+          </p>
+        )}
+
+        {/* Payout + gateway ek hi row me, jaise template ke do cards */}
+        <div className="row g-4">
+          <div className="col-lg-7">
+            <section className="card-desk h-100">
+              <header className="card-desk-head">
+                <div>
+                  <p className="card-eyebrow">Payout</p>
+                  <h2 className="card-title">Kamai ka hisaab</h2>
+                </div>
+                <Btn
+                  variant="primary"
+                  size="sm"
+                  onClick={requestPayout}
+                  disabled={claimablePaise <= 0}
+                >
+                  {claimablePaise > 0
+                    ? `Payout maango (${formatPaise(claimablePaise)})`
+                    : 'Payout ke liye kuch pending nahi'}
+                </Btn>
+              </header>
+              <p className="flex flex-wrap items-center gap-2">
+                <span className="chip chip-marking">
+                  {formatPaise(payouts_summary.pendingPaise)} pending
+                </span>
+                <span className="chip chip-quiet">
+                  {formatPaise(payouts_summary.paidPaise)} bheja gaya
+                </span>
+              </p>
+              <p className="card-foot-note">
+                <ShieldCheck className="ic" aria-hidden="true" />
+                <span>
+                  Sirf paid orders ki kamai claim hoti hai — payout request banne par platform
+                  settle karke &lsquo;paid&rsquo; mark karta hai.
+                </span>
+              </p>
+            </section>
+          </div>
+
+          <div className="col-lg-5">
+            {/* Payment gateway — kaun live hai. Keys lagane par checkout apne aap
+                chalu ho jata hai (kuch aur badalna nahi padta). */}
+            <section className="card-desk h-100">
+              <header className="card-desk-head">
+                <div>
+                  <p className="card-eyebrow">Payments</p>
+                  <h2 className="card-title">Payment gateway</h2>
+                </div>
+                <CreditCard className="ic text-[var(--muted)]" aria-hidden="true" />
+              </header>
+              <p className="flex flex-wrap items-center gap-2 text-sm text-[var(--ink-2)]">
+                <span>Is waqt active:</span>
+                <span className="chip chip-emerald">
+                  {gatewayStatus
+                    ? gatewayStatus.active === 'manual'
+                      ? 'Offline / manual settlement'
+                      : gatewayStatus.active
+                    : 'jaanch ho rahi hai…'}
+                </span>
+              </p>
+              <ul className="mt-3 space-y-1.5">
+                {(gatewayStatus?.gateways || []).map((g) => (
+                  <li
+                    key={g.id}
+                    className="inset-panel flex flex-wrap items-center gap-2 px-3 py-1.5 text-sm"
+                  >
+                    <ShieldCheck
+                      className={`ic ${
+                        g.configured ? 'text-[var(--brand-ink)]' : 'text-[var(--muted)]'
+                      }`}
+                      aria-hidden="true"
+                    />
+                    <span className="text-[var(--ink-2)]">{g.label}</span>
+                    <span
+                      className={`chip ml-auto ${g.configured ? 'chip-emerald' : 'chip-quiet'}`}
+                    >
+                      {g.configured ? 'Live' : 'Configure nahi hai'}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+              <p className="card-foot-note">
+                <CreditCard className="ic" aria-hidden="true" />
+                <span>
+                  Offline mode me bhi bikri chalti hai: student order karta hai, aap yahan se
+                  payment confirm karte ho. Online gateway ke keys server par lagte hi wahi
+                  checkout student ko dikhne lagta hai — steps repo ki payment guide me hain.
+                </span>
+              </p>
+            </section>
+          </div>
         </div>
-        {/* Payout: kitna bhejna baaki hai, kitna bhej diya gaya */}
-        <p className="mt-2 flex flex-wrap items-center gap-2 text-xs text-slate-400">
-          <span className="uppercase tracking-wider text-slate-500">Payout</span>
-          <span className="px-2 py-0.5 rounded-md border border-amber-500/40 bg-amber-500/15 text-amber-300 font-semibold">
-            {formatPaise(payouts_summary.pendingPaise)} pending
-          </span>
-          <span className="px-2 py-0.5 rounded-md border border-slate-700 bg-slate-800/60 text-slate-300 font-semibold">
-            {formatPaise(payouts_summary.paidPaise)} bheja gaya
-          </span>
-          <Button
-            variant="success"
-            size="sm"
-            className="ml-auto"
-            onClick={requestPayout}
-            disabled={claimablePaise <= 0}
-          >
-            {claimablePaise > 0
-              ? `Payout maango (${formatPaise(claimablePaise)})`
-              : 'Payout ke liye kuch pending nahi'}
-          </Button>
-        </p>
 
         {refreshed && (
-          <p className="mt-2 text-xs text-slate-500">
+          <p className="text-sm text-[var(--muted)]">
             {myOrders.length === 0
               ? 'Abhi koi order nahi aaya. (Cloud sync on hone par orders yahin dikhenge.)'
               : 'Cloud se taaza kiya gaya.'}
           </p>
         )}
-      </div>
 
-      {/* Payment gateway — kaun live hai. Keys lagane par checkout apne aap
-          chalu ho jata hai (kuch aur badalna nahi padta). */}
-      <section className="rounded-2xl border border-slate-800 bg-slate-900/40 p-4">
-        <h2 className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-blue-300">
-          <CreditCard className="w-3.5 h-3.5" aria-hidden="true" />
-          Payment gateway
-        </h2>
-        <p className="mt-2 flex flex-wrap items-center gap-2 text-xs text-slate-300">
-          <span>Is waqt active:</span>
-          <span className="px-2 py-0.5 rounded-md border border-emerald-500/40 bg-emerald-500/15 text-emerald-300 font-bold text-xs">
-            {gatewayStatus
-              ? gatewayStatus.active === 'manual'
-                ? 'Offline / manual settlement'
-                : gatewayStatus.active
-              : 'jaanch ho rahi hai…'}
-          </span>
-        </p>
-        <ul className="mt-2 space-y-1.5">
-          {(gatewayStatus?.gateways || []).map((g) => (
-            <li key={g.id} className="flex flex-wrap items-center gap-2 text-xs text-slate-300">
-              <ShieldCheck
-                className={`w-3.5 h-3.5 ${g.configured ? 'text-emerald-300' : 'text-slate-600'}`}
-                aria-hidden="true"
-              />
-              <span>{g.label}</span>
-              <span
-                className={`ml-auto px-2 py-0.5 rounded-md border text-xs font-bold ${
-                  g.configured
-                    ? 'border-emerald-500/40 bg-emerald-500/15 text-emerald-300'
-                    : 'border-slate-700 bg-slate-800/60 text-slate-400'
-                }`}
-              >
-                {g.configured ? 'Live' : 'Configure nahi hai'}
-              </span>
-            </li>
-          ))}
-        </ul>
-        <p className="mt-2 text-xs text-slate-500">
-          Offline mode me bhi bikri chalti hai: student order karta hai, aap yahan se
-          payment confirm karte ho. Online gateway ke keys server par lagte hi wahi
-          checkout student ko dikhne lagta hai — steps repo ki payment guide me hain.
-        </p>
-      </section>
-
-      {notice && (
-        <motion.p
-          initial={{ opacity: 0, y: -6 }}
-          animate={{ opacity: 1, y: 0 }}
-          role="status"
-          className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-3 py-2 text-xs text-emerald-200"
-        >
-          {notice}
-        </motion.p>
-      )}
-
-      {/* Pending payments — seller confirm karta hai */}
-      <section className="rounded-2xl border border-slate-800 bg-slate-900/40 p-4">
-        <h2 className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-300">
-          <Clock className="w-3.5 h-3.5" aria-hidden="true" />
-          Payment pending ({pending.length})
-        </h2>
-        {pending.length === 0 ? (
-          <p className="mt-2 text-xs text-slate-500">Sab clear hai — koi payment pending nahi.</p>
-        ) : (
-          <ul className="mt-2 space-y-2">
-            {pending.map((o) => (
-              <li
-                key={o.id}
-                className="flex flex-wrap items-center gap-2 rounded-xl border border-slate-800 bg-slate-950/40 px-3 py-2"
-              >
-                <span className="text-xs text-slate-200">{o.itemTitle}</span>
-                <span className="text-xs text-slate-400">
-                  {o.buyerName || 'Student'} · {formatPaise(o.amountPaise)} ·{' '}
-                  {String(o.createdAt || '').slice(0, 10)}
-                </span>
-                <span className="ml-auto flex items-center gap-1.5">
-                  <Button
-                    variant="success"
-                    size="sm"
-                    onClick={() => void markPaid(o)}
-                    disabled={markPaidBusyId === o.id || cancelBusyId === o.id}
-                  >
-                    {markPaidBusyId === o.id ? 'Mark ho raha…' : 'Payment received'}
-                  </Button>
-                  <Button
-                    variant="danger"
-                    size="sm"
-                    onClick={() => void cancelPending(o)}
-                    disabled={markPaidBusyId === o.id || cancelBusyId === o.id}
-                    aria-label={`Cancel ${o.itemTitle}`}
-                  >
-                    {cancelBusyId === o.id ? 'Cancel ho raha…' : 'Cancel'}
-                  </Button>
-                </span>
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
-
-      {/* Customer complaints — "paisa diya, access nahi mila" jaisi problems */}
-      <section className="rounded-2xl border border-slate-800 bg-slate-900/40 p-4">
-        <h2 className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-red-300">
-          <Clock className="w-3.5 h-3.5" aria-hidden="true" />
-          Customer complaints ({openIssues.length})
-        </h2>
-        {openIssues.length === 0 ? (
-          <p className="mt-2 text-xs text-slate-500">Koi open complaint nahi hai.</p>
-        ) : (
-          <ul className="mt-2 space-y-2">
-            {openIssues.map((o) => (
-              <li key={o.id} className="rounded-xl border border-red-500/30 bg-red-500/5 px-3 py-2">
-                <p className="text-xs text-slate-200">
-                  <span className="font-semibold">{o.buyerName || 'Student'}</span> — {o.itemTitle}
-                </p>
-                <p className="mt-1 text-xs text-slate-300">“{o.supportNote}”</p>
-                <div className="mt-2 flex flex-wrap items-center gap-1.5">
-                  <input
-                    type="text"
-                    value={resolveDraft[o.id] || ''}
-                    onChange={(e) => setResolveDraft((d) => ({ ...d, [o.id]: e.target.value }))}
-                    placeholder="Apna jawab likho…"
-                    className="min-w-[180px] flex-1 rounded-lg border border-slate-700 bg-slate-950/60 px-2 py-1 text-xs text-slate-100 placeholder:text-slate-500"
-                  />
-                  <Button variant="ghost"
-                    type="button"
-                    onClick={() => void resolveIssue(o)}
-                    className="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold"
-                  >
-                    Resolve
-                  </Button>
-                  {o.status === 'paid' && (
-                    <Button variant="ghost"
-                      type="button"
-                      onClick={() => void refundOrder(o)}
-                      disabled={refundBusyId === o.id}
-                      className="px-2.5 py-1 rounded-lg border border-red-500/50 text-red-300 hover:bg-red-500/10 text-xs font-semibold disabled:opacity-60"
-                    >
-                      Refund
-                    </Button>
-                  )}
+        <div className="row g-4">
+          <div className="col-lg-6">
+            {/* Pending payments — seller confirm karta hai */}
+            <section className="card-desk h-100">
+              <header className="card-desk-head">
+                <div>
+                  <p className="card-eyebrow">Manual settlement</p>
+                  <h2 className="card-title">Payment pending ({pending.length})</h2>
                 </div>
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
+                <Clock className="ic text-[var(--muted)]" aria-hidden="true" />
+              </header>
+              {pending.length === 0 ? (
+                <p className="text-sm text-[var(--muted)]">
+                  Sab clear hai — koi payment pending nahi.
+                </p>
+              ) : (
+                <ul className="space-y-2">
+                  {pending.map((o) => (
+                    <li
+                      key={o.id}
+                      className="inset-panel flex flex-wrap items-center gap-2 px-3 py-2"
+                    >
+                      <span className="text-sm text-[var(--ink-2)]">{o.itemTitle}</span>
+                      <span className="text-xs text-[var(--muted)]">
+                        {o.buyerName || 'Student'} · {formatPaise(o.amountPaise)} ·{' '}
+                        {String(o.createdAt || '').slice(0, 10)}
+                      </span>
+                      <span className="ml-auto flex items-center gap-1.5">
+                        <Btn
+                          variant="primary"
+                          size="sm"
+                          onClick={() => void markPaid(o)}
+                          disabled={markPaidBusyId === o.id || cancelBusyId === o.id}
+                        >
+                          {markPaidBusyId === o.id ? 'Mark ho raha…' : 'Payment received'}
+                        </Btn>
+                        <Btn
+                          variant="ghost"
+                          size="sm"
+                          onClick={() => void cancelPending(o)}
+                          disabled={markPaidBusyId === o.id || cancelBusyId === o.id}
+                          aria-label={`Cancel ${o.itemTitle}`}
+                        >
+                          {cancelBusyId === o.id ? 'Cancel ho raha…' : 'Cancel'}
+                        </Btn>
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </section>
+          </div>
 
-      {/* Refunds — paid order me kuch galat ho to seller yahan se refund kar sakta hai */}
-      <section className="rounded-2xl border border-slate-800 bg-slate-900/40 p-4">
-        <h2 className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-300">
-          <BadgeIndianRupee className="w-3.5 h-3.5" aria-hidden="true" />
-          Refund karo ({refundable.length} paid order)
-        </h2>
-        {refundable.length === 0 ? (
-          <p className="mt-2 text-xs text-slate-500">Koi paid order nahi hai refund karne ke liye.</p>
-        ) : (
-          <ul className="mt-2 space-y-1.5">
-            {refundable.slice(0, 8).map((o) => (
-              <li
-                key={o.id}
-                className="flex flex-wrap items-center gap-2 rounded-xl border border-slate-800 bg-slate-950/40 px-3 py-2"
-              >
-                <span className="text-xs text-slate-200">{o.itemTitle}</span>
-                <span className="text-xs text-slate-400">
-                  {o.buyerName || 'Student'} · {formatPaise(o.amountPaise)} · {o.gateway}
-                </span>
-                <Button variant="ghost"
-                  type="button"
-                  onClick={() => void refundOrder(o)}
-                  disabled={refundBusyId === o.id}
-                  className="ml-auto px-2.5 py-1 rounded-lg border border-red-500/50 text-red-300 hover:bg-red-500/10 text-xs font-semibold disabled:opacity-60"
-                >
-                  {refundBusyId === o.id ? 'Refund ho raha…' : 'Refund'}
-                </Button>
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
-
-      {/* Recent ratings — sirf kharidne wale ki rating yahan dikhti hai */}
-      <section className="rounded-2xl border border-slate-800 bg-slate-900/40 p-4">
-        <h2 className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-300">
-          <Star className="w-3.5 h-3.5" aria-hidden="true" />
-          Latest ratings ({recentRatings.length})
-        </h2>
-        {recentRatings.length === 0 ? (
-          <p className="mt-2 text-xs text-slate-500">
-            Abhi koi rating nahi — jo khareedenge wahi rate kar payenge.
-          </p>
-        ) : (
-          <ul className="mt-2 space-y-1.5">
-            {recentRatings.map((r) => (
-              <li
-                key={r.id}
-                className="flex flex-wrap items-center gap-2 rounded-xl border border-slate-800 bg-slate-950/40 px-3 py-2"
-              >
-                <span className="text-xs text-slate-200">{r.userName || 'Student'}</span>
-                <span className="flex items-center gap-0.5 text-amber-300 text-xs font-bold">
-                  {r.rating}
-                  <Star className="w-3 h-3 fill-amber-300" aria-hidden="true" />
-                </span>
-                {r.text && <span className="text-xs text-slate-400 truncate">“{r.text}”</span>}
-                <span className="ml-auto text-xs text-slate-500">
-                  {String(r.createdAt).slice(0, 10)}
-                </span>
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
-
-      {/* Meri books */}
-      <section className="rounded-2xl border border-slate-800 bg-slate-900/40 p-4">
-        <h2 className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-blue-300">
-          <BookOpen className="w-3.5 h-3.5" aria-hidden="true" />
-          Meri books ({myBooks.length})
-        </h2>
-        {myBooks.length === 0 ? (
-          <p className="mt-2 text-xs text-slate-500">
-            Abhi kuch publish nahi kiya — upar “Nayi book publish karo” se apni pehli book daalo.
-          </p>
-        ) : (
-          <StaggerList className="mt-2 grid grid-cols-1 sm:grid-cols-2 gap-2">
-            {myBooks.map((item) => {
-              const badge = storeBadge(item);
-              const rating = ratingForItem(reviews, item.id);
-              const sold = myOrders.filter((o) => o.itemId === item.id && o.status === 'paid').length;
-              return (
-                <StaggerItem key={item.id}>
-                  <div className="rounded-xl border border-slate-800 bg-slate-950/40 p-3">
-                    <div className="flex items-start gap-2">
-                      <div className="min-w-0">
-                        <p className="text-xs font-semibold text-slate-100 line-clamp-2">{item.title}</p>
-                        <p className="mt-0.5 text-xs text-slate-400">
-                          {item.subject || 'General'} · {item.classLevel || '—'} · {item.contentType}
-                        </p>
+          <div className="col-lg-6">
+            {/* Customer complaints — "paisa diya, access nahi mila" jaisi problems */}
+            <section className="card-desk h-100">
+              <header className="card-desk-head">
+                <div>
+                  <p className="card-eyebrow">Support</p>
+                  <h2 className="card-title">Customer complaints ({openIssues.length})</h2>
+                </div>
+                <span className="chip chip-danger">open</span>
+              </header>
+              {openIssues.length === 0 ? (
+                <p className="text-sm text-[var(--muted)]">Koi open complaint nahi hai.</p>
+              ) : (
+                <ul className="space-y-2">
+                  {openIssues.map((o) => (
+                    <li key={o.id} className="inset-panel px-3 py-2">
+                      <p className="text-sm text-[var(--ink-2)]">
+                        <span className="font-semibold">{o.buyerName || 'Student'}</span> —{' '}
+                        {o.itemTitle}
+                      </p>
+                      <p className="mt-1 text-sm text-[var(--muted)]">“{o.supportNote}”</p>
+                      <div className="mt-2 flex flex-wrap items-center gap-1.5">
+                        <input
+                          type="text"
+                          value={resolveDraft[o.id] || ''}
+                          onChange={(e) =>
+                            setResolveDraft((d) => ({ ...d, [o.id]: e.target.value }))
+                          }
+                          placeholder="Apna jawab likho…"
+                          className="form-control form-control-sm min-w-[180px] flex-1"
+                        />
+                        <Btn
+                          variant="primary"
+                          size="sm"
+                          onClick={() => void resolveIssue(o)}
+                        >
+                          Resolve
+                        </Btn>
+                        {o.status === 'paid' && (
+                          <Btn
+                            variant="danger"
+                            size="sm"
+                            onClick={() => void refundOrder(o)}
+                            disabled={refundBusyId === o.id}
+                          >
+                            Refund
+                          </Btn>
+                        )}
                       </div>
-                      <span
-                        className={`ml-auto shrink-0 px-2 py-0.5 rounded-md text-xs font-bold border ${
-                          badge.kind === 'free'
-                            ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
-                            : 'bg-amber-500/20 text-amber-300 border-amber-500/40'
-                        }`}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </section>
+          </div>
+        </div>
+
+        <div className="row g-4">
+          <div className="col-lg-6">
+            {/* Refunds — paid order me kuch galat ho to seller yahan se refund kar sakta hai */}
+            <section className="card-desk h-100">
+              <header className="card-desk-head">
+                <div>
+                  <p className="card-eyebrow">Refunds</p>
+                  <h2 className="card-title">
+                    Refund karo ({refundable.length} paid order)
+                  </h2>
+                </div>
+                <BadgeIndianRupee className="ic text-[var(--muted)]" aria-hidden="true" />
+              </header>
+              {refundable.length === 0 ? (
+                <p className="text-sm text-[var(--muted)]">
+                  Koi paid order nahi hai refund karne ke liye.
+                </p>
+              ) : (
+                <ul className="space-y-1.5">
+                  {refundable.slice(0, 8).map((o) => (
+                    <li
+                      key={o.id}
+                      className="inset-panel flex flex-wrap items-center gap-2 px-3 py-2"
+                    >
+                      <span className="text-sm text-[var(--ink-2)]">{o.itemTitle}</span>
+                      <span className="text-xs text-[var(--muted)]">
+                        {o.buyerName || 'Student'} · {formatPaise(o.amountPaise)} · {o.gateway}
+                      </span>
+                      <Btn
+                        variant="danger"
+                        size="sm"
+                        onClick={() => void refundOrder(o)}
+                        disabled={refundBusyId === o.id}
+                        className="ml-auto"
                       >
-                        {badge.label}
+                        {refundBusyId === o.id ? 'Refund ho raha…' : 'Refund'}
+                      </Btn>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </section>
+          </div>
+
+          <div className="col-lg-6">
+            {/* Recent ratings — sirf kharidne wale ki rating yahan dikhti hai */}
+            <section className="card-desk h-100">
+              <header className="card-desk-head">
+                <div>
+                  <p className="card-eyebrow">Feedback</p>
+                  <h2 className="card-title">Latest ratings ({recentRatings.length})</h2>
+                </div>
+                <Star className="ic text-[var(--muted)]" aria-hidden="true" />
+              </header>
+              {recentRatings.length === 0 ? (
+                <p className="text-sm text-[var(--muted)]">
+                  Abhi koi rating nahi — jo khareedenge wahi rate kar payenge.
+                </p>
+              ) : (
+                <ul className="space-y-1.5">
+                  {recentRatings.map((r) => (
+                    <li
+                      key={r.id}
+                      className="inset-panel flex flex-wrap items-center gap-2 px-3 py-2"
+                    >
+                      <span className="text-sm text-[var(--ink-2)]">{r.userName || 'Student'}</span>
+                      <span className="chip chip-marking">
+                        {r.rating}
+                        <Star className="ic" aria-hidden="true" />
                       </span>
-                    </div>
-                    <p className="mt-2 flex flex-wrap items-center gap-2 text-xs text-slate-400">
-                      <span className="inline-flex items-center gap-1">
-                        <CheckCircle2 className="w-3 h-3 text-emerald-300" aria-hidden="true" />
-                        {sold} bik gayi
-                      </span>
-                      <span className="inline-flex items-center gap-1 text-amber-300">
-                        <Star className="w-3 h-3 fill-amber-300" aria-hidden="true" />
-                        {rating.count > 0 ? `${rating.rating.toFixed(1)} (${rating.count})` : 'New'}
-                      </span>
-                      {item.storeVisible === false && (
-                        <span className="inline-flex items-center gap-1 text-slate-500">
-                          <Inbox className="w-3 h-3" aria-hidden="true" />
-                          Sirf school library me
-                        </span>
+                      {r.text && (
+                        <span className="text-sm text-[var(--muted)]">“{r.text}”</span>
                       )}
-                    </p>
-                  </div>
-                </StaggerItem>
-              );
-            })}
-          </StaggerList>
-        )}
-      </section>
+                      <span className="ml-auto text-xs text-[var(--muted)]">
+                        {String(r.createdAt).slice(0, 10)}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </section>
+          </div>
+        </div>
+
+        {/* Meri books — catalogue, ek hi row me do columns */}
+        <section className="card-desk">
+          <header className="card-desk-head">
+            <div>
+              <p className="card-eyebrow">Catalogue</p>
+              <h2 className="card-title">Meri books ({myBooks.length})</h2>
+            </div>
+            <BookOpen className="ic text-[var(--muted)]" aria-hidden="true" />
+          </header>
+          {myBooks.length === 0 ? (
+            <p className="text-sm text-[var(--muted)]">
+              Abhi kuch publish nahi kiya — upar “Nayi book publish karo” se apni pehli book daalo.
+            </p>
+          ) : (
+            <StaggerList className="grid grid-cols-1 md:grid-cols-2 gap-2">
+              {myBooks.map((item) => {
+                const badge = storeBadge(item);
+                const rating = ratingForItem(reviews, item.id);
+                const sold = myOrders.filter(
+                  (o) => o.itemId === item.id && o.status === 'paid',
+                ).length;
+                return (
+                  <StaggerItem key={item.id}>
+                    <div className="inset-panel h-100 p-3">
+                      <div className="flex items-start gap-2">
+                        <div className="min-w-0">
+                          <p className="text-sm font-semibold text-[var(--ink)] line-clamp-2">
+                            {item.title}
+                          </p>
+                          <p className="mt-0.5 text-xs text-[var(--muted)]">
+                            {item.subject || 'General'} · {item.classLevel || '—'} ·{' '}
+                            {item.contentType}
+                          </p>
+                        </div>
+                        <span
+                          className={`chip ml-auto shrink-0 ${
+                            badge.kind === 'free' ? 'chip-emerald' : 'chip-marking'
+                          }`}
+                        >
+                          {badge.label}
+                        </span>
+                      </div>
+                      <p className="mt-2 flex flex-wrap items-center gap-2 text-xs text-[var(--muted)]">
+                        <span className="inline-flex items-center gap-1">
+                          <CheckCircle2
+                            className="ic text-[var(--brand-ink)]"
+                            aria-hidden="true"
+                          />
+                          {sold} bik gayi
+                        </span>
+                        <span className="inline-flex items-center gap-1 text-[var(--accent)]">
+                          <Star className="ic" aria-hidden="true" />
+                          {rating.count > 0
+                            ? `${rating.rating.toFixed(1)} (${rating.count})`
+                            : 'New'}
+                        </span>
+                        {item.storeVisible === false && (
+                          <span className="inline-flex items-center gap-1">
+                            <Inbox className="ic" aria-hidden="true" />
+                            Sirf school library me
+                          </span>
+                        )}
+                      </p>
+                    </div>
+                  </StaggerItem>
+                );
+              })}
+            </StaggerList>
+          )}
+        </section>
+      </div>
     </div>
   );
 };
 
-const Stat: React.FC<{
-  icon: React.ReactNode;
-  label: string;
-  value: string;
-  hint?: string;
-}> = ({ icon, label, value, hint }) => (
-  <div className="rounded-xl border border-slate-800 bg-slate-950/40 p-3">
-    <p className="flex items-center gap-1.5 text-xs text-slate-400">
-      {icon}
-      {label}
-    </p>
-    <p className="mt-1 text-base font-bold text-slate-100">{value}</p>
-    {hint && <p className="text-xs text-slate-500">{hint}</p>}
-  </div>
-);

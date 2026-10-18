@@ -602,6 +602,10 @@ const AppShell: React.FC = () => {
   // Chat views and the platform control room fill the viewport and own their
   // internal scroll areas.
   const isFullHeightView = FULL_HEIGHT_VIEWS.has(currentView);
+  // The seller panel renders the template page itself (cream sheet + its own
+  // gutter). The shell hands it the whole column instead of adding a second
+  // frame — otherwise the page would sit in a dark surround.
+  const isTemplatePage = currentView === 'seller-panel';
 
   // The teacher portal owns the whole window: it renders the Gradebook shell
   // (sidebar + topbar + page) itself, so the shared chrome is skipped. Role
@@ -716,6 +720,8 @@ const AppShell: React.FC = () => {
           className={
             isPlatformAdminConsole
               ? 'flex flex-1 flex-col min-w-0 min-h-0 overflow-hidden p-0'
+              : isTemplatePage
+              ? 'flex-1 min-w-0 min-h-0 overflow-y-auto custom-scrollbar p-0'
               : isFullHeightView
               ? // The messenger is flush on EVERY screen size — no gutter, no
                 // card: it owns the whole content column the way WhatsApp Web

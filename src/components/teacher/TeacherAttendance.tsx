@@ -116,7 +116,15 @@ const TeacherAttendance: React.FC<TeacherAttendanceProps> = ({
     };
   }, [userId, profile]);
 
-  const batch = batches.find((item) => item.id === batchId) || batches[0];
+  /* The dashboard card is the template's one-lesson register: it marks the
+     first batch that actually has a roster, because an empty first batch would
+     render an empty card. The page keeps the teacher's own batch picker. */
+  const batch =
+    variant === 'card'
+      ? batches.find((item) =>
+          students.some((student) => student.batchId === item.id),
+        ) || batches[0]
+      : batches.find((item) => item.id === batchId) || batches[0];
   const roster = React.useMemo(
     () =>
       batch

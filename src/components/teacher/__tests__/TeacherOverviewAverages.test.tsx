@@ -212,6 +212,45 @@ describe('TeacherOverview — class averages', () => {
     expect(document.querySelectorAll('.register-tally .tally')).toHaveLength(3);
   });
 
+  it('keeps the table closed until the teacher asks for it', () => {
+    render(
+      <TeacherOverview
+        {...props}
+        batches={[batch('b1', '12A Physics')]}
+        students={[student('SC-STU-1', 'b1')]}
+        tests={[test]}
+        attempts={[attempt({ id: 'a1', userSchoolConnectId: 'SC-STU-1', accuracy: 80 })]}
+      />,
+    );
+
+    // The template's card shows the chart, not a table with it. The wrap is the
+    // one the stylesheet hides while `is-shown` is absent.
+    const wrap = document.querySelector('.chart-table-wrap');
+    expect(wrap).toBeTruthy();
+    expect(wrap?.className).not.toContain('is-shown');
+
+    fireEvent.click(screen.getByRole('button', { name: /show table/i }));
+    expect(document.querySelector('.chart-table-wrap')?.className).toContain('is-shown');
+    expect(screen.getByRole('button', { name: /hide table/i })).toBeTruthy();
+  });
+
+  it('marks the first batch that actually has a roster', () => {
+    render(
+      <TeacherOverview
+        {...props}
+        batches={[batch('b1', '12A Physics'), batch('b2', '12B Chemistry')]}
+        students={[student('SC-STU-9', 'b2')]}
+        tests={[test]}
+        attempts={[]}
+      />,
+    );
+
+    // b1 has no roster, so the dashboard card marks b2 rather than rendering
+    // an empty register over an empty batch.
+    expect(screen.getByText('12B Chemistry register')).toBeTruthy();
+    expect(document.querySelectorAll('.register-grid .reg-chip')).toHaveLength(1);
+  });
+
   it('does not claim an average when the batch has nobody on it', () => {
     render(
       <TeacherOverview
