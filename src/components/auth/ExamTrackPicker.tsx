@@ -55,7 +55,7 @@ export function ExamTrackPicker({
       aria-label="Target exam"
       value={value}
       onChange={(e) => onChange(e.target.value as ExamType | typeof NO_EXAM_VALUE)}
-      className={className || 'w-full bg-slate-800/80 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500/40'}
+      className={className || 'w-full bg-[var(--surface-2)] border border-[var(--line)] rounded-xl px-3 py-2.5 text-sm text-[var(--ink)] focus:outline-none focus:ring-2 focus:ring-[color:var(--brand)]'}
     >
       {allowNone && <option value={NO_EXAM_VALUE}>{noneLabel}</option>}
       {options.map((ex) => (

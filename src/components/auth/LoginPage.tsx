@@ -267,7 +267,7 @@ export const LoginPage: React.FC<{ brandHeadingLevel?: 1 | 2; compact?: boolean 
   // The split layout (brand + benefits on the left, the card on the right) is
   // for the full-page login. `compact` is the card embedded in the public SEO
   // landing, which already carries its own content, so it stays a single column.
-  const brandHeadingCls = 'text-2xl sm:text-3xl font-extrabold text-slate-100 tracking-tight';
+  const brandHeadingCls = 'text-2xl sm:text-3xl font-extrabold text-[var(--ink)] tracking-tight';
   const brandHeading =
     brandHeadingLevel === 2 ? (
       <h2 className={brandHeadingCls}>School-Connect</h2>
@@ -277,13 +277,13 @@ export const LoginPage: React.FC<{ brandHeadingLevel?: 1 | 2; compact?: boolean 
 
   return (
     <div
-      className={`${
+      className={`stu-portal ${
         // `compact`: the public SEO landing renders its own heading above this
         // card, so claiming the full viewport would push the sign-in form below
         // the fold on a phone. `dvh` (not `vh`) keeps the card clear of the
         // mobile browser's collapsing address bar.
         compact ? 'min-h-[62vh]' : 'min-h-dvh'
-      } bg-slate-950 text-slate-100 flex flex-col items-center justify-center px-4 sm:px-6 pt-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] font-sans relative overflow-hidden`}
+      } bg-[var(--bg)] text-[var(--ink)] flex flex-col items-center justify-center px-4 sm:px-6 pt-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] font-sans relative overflow-hidden`}
     >
       <div
         className={
@@ -301,20 +301,20 @@ export const LoginPage: React.FC<{ brandHeadingLevel?: 1 | 2; compact?: boolean 
         <div className={`flex items-center justify-center gap-3 ${compact ? '' : 'lg:justify-start'}`}>
           <span
             aria-hidden="true"
-            className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-blue-600 to-cyan-600 shadow-lg shadow-blue-500/30"
+            className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-[var(--brand)] to-[var(--brand)] shadow-lg shadow-sm"
           >
-            <GraduationCap className="h-6 w-6 text-white" />
+            <GraduationCap className="h-6 w-6 text-[var(--ink)]" />
           </span>
           {brandHeading}
         </div>
-        <p className="text-sm text-slate-400 mt-2">CBT &amp; AI Academic Ecosystem</p>
+        <p className="text-sm text-[var(--muted)] mt-2">CBT &amp; AI Academic Ecosystem</p>
 
         {compact ? null : (
           <div className="hidden lg:block mt-10">
-            <p className="text-4xl xl:text-5xl font-extrabold leading-[1.1] tracking-tight text-slate-50 text-balance">
+            <p className="text-4xl xl:text-5xl font-extrabold leading-[1.1] tracking-tight text-[var(--ink)] text-balance">
               Turn every mistake into marks.
             </p>
-            <p className="mt-4 max-w-md text-base leading-relaxed text-slate-400">
+            <p className="mt-4 max-w-md text-base leading-relaxed text-[var(--muted)]">
               Practise on an exam-style screen, see exactly which chapters cost you marks, and fix them in short revision sessions.
             </p>
             <ul className="mt-8 space-y-5">
@@ -322,19 +322,19 @@ export const LoginPage: React.FC<{ brandHeadingLevel?: 1 | 2; compact?: boolean 
                 <li key={title} className="flex items-start gap-3.5">
                   <span
                     aria-hidden="true"
-                    className="mt-0.5 grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-slate-800 bg-slate-900/80"
+                    className="mt-0.5 grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-[var(--line)] bg-[var(--surface)]"
                   >
-                    <Icon className="h-5 w-5 text-cyan-300" />
+                    <Icon className="h-5 w-5 text-[var(--brand-ink)]" />
                   </span>
                   <span>
-                    <span className="block text-sm font-bold text-slate-100">{title}</span>
-                    <span className="block text-sm leading-relaxed text-slate-400">{text}</span>
+                    <span className="block text-sm font-bold text-[var(--ink)]">{title}</span>
+                    <span className="block text-sm leading-relaxed text-[var(--muted)]">{text}</span>
                   </span>
                 </li>
               ))}
             </ul>
-            <p className="mt-8 flex items-center gap-2 text-xs text-slate-400">
-              <ShieldCheck className="h-4 w-4 text-emerald-300" aria-hidden="true" />
+            <p className="mt-8 flex items-center gap-2 text-xs text-[var(--muted)]">
+              <ShieldCheck className="h-4 w-4 text-[var(--brand-ink)]" aria-hidden="true" />
               Free to start. Sign in with Google, email or mobile number.
             </p>
           </div>
@@ -345,41 +345,41 @@ export const LoginPage: React.FC<{ brandHeadingLevel?: 1 | 2; compact?: boolean 
       <div className="w-full">
 
       {oauthPhase === 'processing' || oauthPhase === 'switching' ? (
-        <div className="w-full max-w-md bg-slate-900/90 backdrop-blur-md border border-slate-800 rounded-2xl p-8 space-y-6 text-center shadow-2xl relative z-10 animate-scaleUp">
+        <div className="w-full max-w-md bg-[var(--surface)] backdrop-blur-md border border-[var(--line)] rounded-2xl p-8 space-y-6 text-center shadow-2xl relative z-10 animate-scaleUp">
           <div className="relative mx-auto w-16 h-16 flex items-center justify-center">
-            <div className="absolute inset-0 rounded-full bg-blue-500/20 animate-ping" />
-            <div className="relative w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-600 to-cyan-600 flex items-center justify-center shadow-lg shadow-blue-500/30">
-              <Loader2 className="w-7 h-7 text-white animate-spin" />
+            <div className="absolute inset-0 rounded-full bg-[var(--brand-fill)] animate-ping" />
+            <div className="relative w-14 h-14 rounded-2xl bg-gradient-to-br from-[var(--brand)] to-[var(--brand)] flex items-center justify-center shadow-lg shadow-sm">
+              <Loader2 className="w-7 h-7 text-[var(--ink)] animate-spin" />
             </div>
           </div>
           <div className="space-y-2">
-            <h2 className="text-xl font-bold text-slate-100 flex items-center justify-center gap-2">
-              <Sparkles className="w-5 h-5 text-amber-300" />
+            <h2 className="text-xl font-bold text-[var(--ink)] flex items-center justify-center gap-2">
+              <Sparkles className="w-5 h-5 text-[var(--warn-ink)]" />
               {oauthPhase === 'switching' ? 'Finishing Google Sign-In' : 'Completing Google Sign-In'}
             </h2>
-            <p className="text-xs text-slate-400 max-w-xs mx-auto leading-relaxed">
+            <p className="text-xs text-[var(--muted)] max-w-xs mx-auto leading-relaxed">
               {oauthPhase === 'switching'
                 ? 'That route was unavailable, so we are completing the same Google sign-in through our backup provider. Keep this tab open.'
                 : 'Validating your Google security handshake and preparing your customized academic dashboard...'}
             </p>
           </div>
-          <div className="py-2.5 px-4 rounded-xl bg-slate-800/60 border border-slate-700/50 flex items-center justify-center gap-2 text-xs text-slate-300">
-            <ShieldCheck className="w-4 h-4 text-emerald-300" />
+          <div className="py-2.5 px-4 rounded-xl bg-[var(--surface-2)] border border-[var(--line)] flex items-center justify-center gap-2 text-xs text-[var(--ink-2)]">
+            <ShieldCheck className="w-4 h-4 text-[var(--brand-ink)]" />
             <span>Encrypted OAuth 2.0 Handshake Active</span>
           </div>
         </div>
       ) : oauthPhase === 'error' ? (
-        <div className="w-full max-w-md bg-slate-900/90 backdrop-blur-md border border-slate-800 rounded-2xl p-6 sm:p-7 space-y-5 shadow-2xl relative z-10 animate-scaleUp">
-          <div className="mx-auto w-14 h-14 rounded-2xl bg-red-500/10 border border-red-500/30 flex items-center justify-center">
-            <XCircle className="w-7 h-7 text-rose-300" />
+        <div className="w-full max-w-md bg-[var(--surface)] backdrop-blur-md border border-[var(--line)] rounded-2xl p-6 sm:p-7 space-y-5 shadow-2xl relative z-10 animate-scaleUp">
+          <div className="mx-auto w-14 h-14 rounded-2xl bg-[var(--danger)] border border-[var(--danger)] flex items-center justify-center">
+            <XCircle className="w-7 h-7 text-[var(--danger)]" />
           </div>
           <div className="space-y-2 text-center">
-            <h2 className="text-xl font-bold text-slate-100">
+            <h2 className="text-xl font-bold text-[var(--ink)]">
               {isDevPanelEnabled() && isMismatch
                 ? 'Google Redirect Error (Fix Required)'
                 : 'Google sign-in did not complete'}
             </h2>
-            <p className="text-xs text-slate-400 max-w-sm mx-auto leading-relaxed">
+            <p className="text-xs text-[var(--muted)] max-w-sm mx-auto leading-relaxed">
               {isDevPanelEnabled() ? oauthError : userFacingMessage(oauthError, GOOGLE_UNAVAILABLE)}
             </p>
           </div>
@@ -390,13 +390,13 @@ export const LoginPage: React.FC<{ brandHeadingLevel?: 1 | 2; compact?: boolean 
               and is rendered only behind the dev gate (`?dev=1`). */}
           {isMismatch ? (
             <NotDev>
-              <div className="rounded-xl bg-slate-800/60 border border-slate-700/60 p-4 space-y-2 text-left">
-                <p className="text-xs leading-relaxed text-slate-300">
+              <div className="rounded-xl bg-[var(--surface-2)] border border-[var(--line)] p-4 space-y-2 text-left">
+                <p className="text-xs leading-relaxed text-[var(--ink-2)]">
                   This is a problem with the Google button on our side, not with your account —
                   nothing you typed was wrong.
                 </p>
-                <p className="text-xs leading-relaxed text-slate-300">
-                  You can sign in right now with <b className="text-slate-100">Email + Password</b>. Tap “Retry Login” to try Google once more.
+                <p className="text-xs leading-relaxed text-[var(--ink-2)]">
+                  You can sign in right now with <b className="text-[var(--ink)]">Email + Password</b>. Tap “Retry Login” to try Google once more.
                 </p>
               </div>
             </NotDev>
@@ -406,12 +406,12 @@ export const LoginPage: React.FC<{ brandHeadingLevel?: 1 | 2; compact?: boolean 
             <DevOnly>
             <div className="space-y-4 text-left">
               {/* Hindi explanation box */}
-              <div className="rounded-xl bg-amber-500/10 border border-amber-500/30 p-4 space-y-3">
+              <div className="rounded-xl bg-[var(--warn-ink)] border border-[var(--line-2)] p-4 space-y-3">
                 <div className="flex items-start gap-2">
-                  <AlertTriangle className="w-5 h-5 text-amber-300 shrink-0 mt-0.5" />
+                  <AlertTriangle className="w-5 h-5 text-[var(--warn-ink)] shrink-0 mt-0.5" />
                   <div className="space-y-1">
-                    <p className="text-xs font-bold text-amber-200">Error 400: redirect_uri_mismatch kya hai?</p>
-                    <p className="text-xs leading-relaxed text-amber-100/90">
+                    <p className="text-xs font-bold text-[var(--warn-ink)]">Error 400: redirect_uri_mismatch kya hai?</p>
+                    <p className="text-xs leading-relaxed text-[var(--warn-ink)]">
                       Ye tumhari galti nahi hai — Google Cloud Console me OAuth client me Supabase ka callback URL add nahi hai,
                       isliye Google ne request ko block kar diya. Admin ko ek baar ye URL add karna hoga, phir sabke liye thik ho jayega.
                     </p>
@@ -422,32 +422,32 @@ export const LoginPage: React.FC<{ brandHeadingLevel?: 1 | 2; compact?: boolean 
               {/* Exact URLs to copy — BOTH routes, because Google's block page
                   never says which one it rejected. */}
               <div className="space-y-2">
-                <p className="text-xs font-bold text-slate-200 uppercase tracking-wide">Step 1 — Ye URLs copy karo:</p>
+                <p className="text-xs font-bold text-[var(--ink)] uppercase tracking-wide">Step 1 — Ye URLs copy karo:</p>
                 {!checklist.length && (
-                  <p className="text-xs text-amber-200">No OAuth project URL is configured. Set VITE_SUPABASE_URL or configure Firebase before copying a redirect URI.</p>
+                  <p className="text-xs text-[var(--warn-ink)]">No OAuth project URL is configured. Set VITE_SUPABASE_URL or configure Firebase before copying a redirect URI.</p>
                 )}
                 {checklist.map((row) => (
                   <div key={row.route} className="space-y-1">
-                    <div className="flex items-center gap-2 p-2.5 rounded-xl bg-slate-800 border border-slate-700">
-                      <code className="flex-1 text-xs font-mono text-cyan-300 break-all leading-relaxed">{row.url}</code>
+                    <div className="flex items-center gap-2 p-2.5 rounded-xl bg-[var(--surface-2)] border border-[var(--line)]">
+                      <code className="flex-1 text-xs font-mono text-[var(--brand-ink)] break-all leading-relaxed">{row.url}</code>
                       <Button variant="secondary" onClick={() => handleCopy(row.url, row.route)} title="Copy URL">
-                        {copied === row.route ? <CheckCircle className="w-4 h-4 text-emerald-300" /> : <Copy className="w-4 h-4" />}
+                        {copied === row.route ? <CheckCircle className="w-4 h-4 text-[var(--brand-ink)]" /> : <Copy className="w-4 h-4" />}
                       </Button>
                     </div>
-                    <p className="text-xs text-slate-500">{row.why}</p>
+                    <p className="text-xs text-[var(--muted)]">{row.why}</p>
                   </div>
                 ))}
-                <p className="text-xs text-slate-500">Google Cloud Console → Credentials → tumhara Web OAuth client → "Authorized redirect URIs" me paste karo (dono add karna safe hai)</p>
+                <p className="text-xs text-[var(--muted)]">Google Cloud Console → Credentials → tumhara Web OAuth client → "Authorized redirect URIs" me paste karo (dono add karna safe hai)</p>
               </div>
 
               {/* Live verdict from the server: it asks Google which route works. */}
               <GoogleLoginDoctor />
 
               {/* Step by step Hindi guide */}
-              <div className="rounded-xl bg-slate-800/60 border border-slate-700/60 p-4 space-y-2.5">
-                <p className="text-xs font-bold text-slate-100">🔧 Thik kaise kare (2 minute):</p>
-                <ol className="space-y-1.5 text-xs leading-relaxed text-slate-300 list-decimal list-inside">
-                  <li>Google Cloud Console kholo: <a href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noreferrer" className="text-cyan-400 hover:underline inline-flex items-center gap-1">console.cloud.google.com/apis/credentials <ExternalLink className="w-3 h-3" /></a></li>
+              <div className="rounded-xl bg-[var(--surface-2)] border border-[var(--line)] p-4 space-y-2.5">
+                <p className="text-xs font-bold text-[var(--ink)]">🔧 Thik kaise kare (2 minute):</p>
+                <ol className="space-y-1.5 text-xs leading-relaxed text-[var(--ink-2)] list-decimal list-inside">
+                  <li>Google Cloud Console kholo: <a href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noreferrer" className="text-[var(--brand-ink)] hover:underline inline-flex items-center gap-1">console.cloud.google.com/apis/credentials <ExternalLink className="w-3 h-3" /></a></li>
                   <li>Apna project select karo (jisme OAuth client banaya hai)</li>
                   <li>Neeche "OAuth 2.0 Client IDs" me apna <b>Web application</b> client par click karo</li>
                   <li><b>Authorized redirect URIs</b> section me <b>+ ADD URI</b> dabao aur upar wala URL paste karo</li>
@@ -455,35 +455,35 @@ export const LoginPage: React.FC<{ brandHeadingLevel?: 1 | 2; compact?: boolean 
                 </ol>
                 <div className="space-y-1.5 pt-1">
                   {originChecklist.map((origin) => (
-                    <div key={origin} className="flex items-center gap-2 p-1.5 rounded-lg bg-slate-900/60 border border-slate-700/40">
-                      <code className="flex-1 text-xs font-mono text-slate-300">{origin}</code>
+                    <div key={origin} className="flex items-center gap-2 p-1.5 rounded-lg bg-[var(--surface)] border border-[var(--line)]">
+                      <code className="flex-1 text-xs font-mono text-[var(--ink-2)]">{origin}</code>
                       <Button variant="secondary" onClick={() => handleCopy(origin, origin)}>
-                        {copied === origin ? <CheckCircle className="w-3.5 h-3.5 text-emerald-300" /> : <Copy className="w-3.5 h-3.5" />}
+                        {copied === origin ? <CheckCircle className="w-3.5 h-3.5 text-[var(--brand-ink)]" /> : <Copy className="w-3.5 h-3.5" />}
                       </Button>
                     </div>
                   ))}
                 </div>
-                <p className="text-xs leading-relaxed text-slate-400">6. <b>SAVE</b> dabao → 2-3 minute wait karo (Google ko propagate hone me time lagta hai) → phir "Continue with Google" dobara try karo</p>
+                <p className="text-xs leading-relaxed text-[var(--muted)]">6. <b>SAVE</b> dabao → 2-3 minute wait karo (Google ko propagate hone me time lagta hai) → phir "Continue with Google" dobara try karo</p>
               </div>
 
               {/* Supabase check */}
-              <div className="rounded-xl bg-blue-500/10 border border-blue-500/20 p-3 space-y-2">
-                <p className="text-xs font-bold text-blue-300">Supabase me bhi check karo:</p>
-                <p className="text-xs leading-relaxed text-blue-100/90">
+              <div className="rounded-xl bg-[var(--brand-fill)] border border-[var(--brand)] p-3 space-y-2">
+                <p className="text-xs font-bold text-[var(--brand-ink)]">Supabase me bhi check karo:</p>
+                <p className="text-xs leading-relaxed text-[var(--brand-ink)]">
                   Supabase Dashboard → Authentication → Providers → Google me Client ID aur Client Secret sahi paste hai ya nahi.
                   Wahan se copy karke Google Cloud wala same Client ID use ho raha hai, ye confirm karo.
                 </p>
-                <a href={projectProvidersUrl || 'https://supabase.com/dashboard/projects'} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-xs text-blue-300 hover:underline">
+                <a href={projectProvidersUrl || 'https://supabase.com/dashboard/projects'} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-xs text-[var(--brand-ink)] hover:underline">
                   {projectProvidersUrl ? 'Supabase Auth Providers kholo' : 'Supabase Dashboard kholo (apna project chuno)'} <ExternalLink className="w-3 h-3" />
                 </a>
               </div>
 
               {/* Temporary workaround */}
-              <div className="rounded-xl bg-emerald-500/10 border border-emerald-500/20 p-3 space-y-1.5">
-                <p className="text-xs font-bold text-emerald-200 flex items-center gap-1.5">
+              <div className="rounded-xl bg-[var(--brand-fill)] border border-[var(--brand)] p-3 space-y-1.5">
+                <p className="text-xs font-bold text-[var(--brand-ink)] flex items-center gap-1.5">
                   <CheckCircle className="w-3.5 h-3.5" /> Temporary workaround:
                 </p>
-                <p className="text-xs leading-relaxed text-emerald-100/90">
+                <p className="text-xs leading-relaxed text-[var(--brand-ink)]">
                   Jab tak Google route fix nahi hota, tum <b>Email + Password</b> se sign in kar sakte ho.
                   Ya phir Firebase backup se Google try kar sakte ho (agar Firebase me Google enabled hai, to app apne aap wahan se retry karega).
                 </p>
@@ -537,14 +537,14 @@ export const LoginPage: React.FC<{ brandHeadingLevel?: 1 | 2; compact?: boolean 
           <StandaloneAuthForm />
         </div>
       ) : (
-        <div className="w-full bg-slate-900/90 backdrop-blur border border-slate-800 rounded-2xl p-5 sm:p-7 shadow-2xl relative z-10 animate-scaleUp">
+        <div className="w-full bg-[var(--surface)] backdrop-blur border border-[var(--line)] rounded-2xl p-5 sm:p-7 shadow-2xl relative z-10 animate-scaleUp">
           {import.meta.env.DEV && app ? (
-            <div className="mb-5 rounded-xl border border-amber-400/30 bg-amber-400/10 p-3">
+            <div className="mb-5 rounded-xl border border-[var(--line-2)] bg-[var(--warn-ink)] p-3">
               <div className="mb-2.5 flex items-center gap-2">
-                <Sparkles className="h-4 w-4 text-amber-300" />
+                <Sparkles className="h-4 w-4 text-[var(--warn-ink)]" />
                 <div>
-                  <p className="text-xs font-bold text-amber-200">Development mock school</p>
-                  <p className="text-xs text-amber-200/70">Choose a connected profile to preview. Production me ye panel nahi aata.</p>
+                  <p className="text-xs font-bold text-[var(--warn-ink)]">Development mock school</p>
+                  <p className="text-xs text-[var(--warn-ink)]">Choose a connected profile to preview. Production me ye panel nahi aata.</p>
                 </div>
               </div>
               <div className="grid grid-cols-2 gap-2">
@@ -579,26 +579,26 @@ export const LoginPage: React.FC<{ brandHeadingLevel?: 1 | 2; compact?: boolean 
       <div className="text-center mt-5">
         <a
           href="/landing.html"
-          className="inline-flex min-h-11 items-center gap-1.5 px-2 text-sm font-semibold text-blue-400 hover:text-blue-300 underline underline-offset-2"
+          className="inline-flex min-h-11 items-center gap-1.5 px-2 text-sm font-semibold text-[var(--brand-ink)] hover:text-[var(--brand-ink)] underline underline-offset-2"
         >
           Explore the platform — see how it works
           <span aria-hidden="true">→</span>
         </a>
       </div>
-      <nav aria-label="Legal information" className="flex flex-wrap justify-center gap-x-1 gap-y-0 text-xs text-slate-400 mt-1">
+      <nav aria-label="Legal information" className="flex flex-wrap justify-center gap-x-1 gap-y-0 text-xs text-[var(--muted)] mt-1">
         {LEGAL_PAGE_ORDER.map((doc) => (
           <a
             key={doc}
             href={`?view=${LEGAL_VIEW_FOR_DOC[doc]}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-9 items-center px-2 underline hover:text-white"
+            className="inline-flex min-h-9 items-center px-2 underline hover:text-[var(--ink)]"
           >
             {LOGIN_LEGAL_LABEL[doc]} <span className="sr-only">(opens in a new tab)</span>
           </a>
         ))}
       </nav>
-      <p className="text-center text-xs text-slate-400 mt-2">
+      <p className="text-center text-xs text-[var(--muted)] mt-2">
         © {new Date().getFullYear()} School-Connect · Secure Academic CBT Platform
       </p>
       </div>

@@ -50,27 +50,27 @@ function classesFor(variant: PhoneOtpVariant) {
   const light = variant === 'light';
   return {
     input: light
-      ? 'w-full bg-slate-50 border border-slate-200 rounded-lg min-h-12 py-3 px-3 text-base text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500/60 transition'
-      : 'w-full bg-slate-800 border border-slate-700 rounded-lg min-h-12 py-3 px-3 text-base text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/40 focus:border-blue-500/60 transition',
-    label: light ? 'block text-slate-500 mb-1 text-xs font-medium' : 'block text-slate-300 mb-1.5 text-sm font-semibold',
+      ? 'w-full bg-[var(--surface-2)] border border-[var(--line-soft)] rounded-lg min-h-12 py-3 px-3 text-base text-[var(--muted)] placeholder:text-[var(--muted)] focus:outline-none focus:ring-2 focus:ring-[color:var(--brand)] focus:border-[var(--brand)] transition'
+      : 'w-full bg-[var(--surface-2)] border border-[var(--line)] rounded-lg min-h-12 py-3 px-3 text-base text-[var(--ink)] placeholder:text-[var(--muted)] focus:outline-none focus:ring-2 focus:ring-[color:var(--brand)] focus:border-[var(--brand)] transition',
+    label: light ? 'block text-[var(--muted)] mb-1 text-xs font-medium' : 'block text-[var(--ink-2)] mb-1.5 text-sm font-semibold',
     chip: light
-      ? 'inline-flex items-center gap-1.5 text-xs font-semibold px-2 py-1 rounded bg-slate-100 border border-slate-200 text-slate-800'
-      : 'inline-flex items-center gap-1.5 text-xs font-semibold px-2 py-1 rounded bg-slate-800 border border-slate-700 text-slate-300',
+      ? 'inline-flex items-center gap-1.5 text-xs font-semibold px-2 py-1 rounded bg-[var(--surface-2)] border border-[var(--line-soft)] text-[var(--muted)]'
+      : 'inline-flex items-center gap-1.5 text-xs font-semibold px-2 py-1 rounded bg-[var(--surface-2)] border border-[var(--line)] text-[var(--ink-2)]',
     strip: light
-      ? 'p-2 rounded-lg bg-slate-100 border border-slate-200 text-slate-800 text-xs flex items-center justify-between gap-2'
-      : 'p-2 rounded-lg bg-slate-800/80 border border-slate-700/60 text-slate-300 text-xs flex items-center justify-between gap-2',
+      ? 'p-2 rounded-lg bg-[var(--surface-2)] border border-[var(--line-soft)] text-[var(--muted)] text-xs flex items-center justify-between gap-2'
+      : 'p-2 rounded-lg bg-[var(--surface-2)] border border-[var(--line)] text-[var(--ink-2)] text-xs flex items-center justify-between gap-2',
     error: light
-      ? 'py-2.5 px-3 rounded-lg bg-rose-500/10 border border-rose-500/40 text-rose-600 text-xs'
-      : 'py-2.5 px-3 rounded-lg bg-rose-500/10 border border-rose-500/40 text-rose-300 text-sm',
+      ? 'py-2.5 px-3 rounded-lg bg-[var(--danger)] border border-[var(--danger)] text-[var(--danger)] text-xs'
+      : 'py-2.5 px-3 rounded-lg bg-[var(--danger)] border border-[var(--danger)] text-[var(--danger)] text-sm',
     status: light
-      ? 'py-2.5 px-3 rounded-lg bg-emerald-500/10 border border-emerald-500/40 text-emerald-700 text-xs flex items-center gap-2'
-      : 'py-2.5 px-3 rounded-lg bg-emerald-500/10 border border-emerald-500/40 text-emerald-300 text-sm flex items-center gap-2',
-    hint: light ? 'text-xs text-slate-500 mt-1.5' : 'text-xs leading-relaxed text-slate-400 mt-1.5',
+      ? 'py-2.5 px-3 rounded-lg bg-[var(--brand-fill)] border border-[var(--brand)] text-[var(--brand-ink)] text-xs flex items-center gap-2'
+      : 'py-2.5 px-3 rounded-lg bg-[var(--brand-fill)] border border-[var(--brand)] text-[var(--brand-ink)] text-sm flex items-center gap-2',
+    hint: light ? 'text-xs text-[var(--muted)] mt-1.5' : 'text-xs leading-relaxed text-[var(--muted)] mt-1.5',
     select: light
-      ? 'bg-slate-50 border border-slate-200 rounded-lg min-h-12 px-2 py-3 text-base text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/40'
-      : 'bg-slate-800 border border-slate-700 rounded-lg min-h-12 px-2 py-3 text-base text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500/40',
-    icon: light ? 'text-slate-400' : 'text-slate-500',
-    foot: light ? 'flex items-center justify-between text-xs text-slate-500' : 'flex items-center justify-between text-xs text-slate-400',
+      ? 'bg-[var(--surface-2)] border border-[var(--line-soft)] rounded-lg min-h-12 px-2 py-3 text-base text-[var(--muted)] focus:outline-none focus:ring-2 focus:ring-[color:var(--brand)]'
+      : 'bg-[var(--surface-2)] border border-[var(--line)] rounded-lg min-h-12 px-2 py-3 text-base text-[var(--ink)] focus:outline-none focus:ring-2 focus:ring-[color:var(--brand)]',
+    icon: light ? 'text-[var(--muted)]' : 'text-[var(--muted)]',
+    foot: light ? 'flex items-center justify-between text-xs text-[var(--muted)]' : 'flex items-center justify-between text-xs text-[var(--muted)]',
   };
 }
 
@@ -164,7 +164,7 @@ export const PhoneOtpForm: React.FC<{
 
       <div className="flex items-center justify-between gap-2">
         <span className={c.chip}>
-          <ShieldCheck className="w-3.5 h-3.5 text-emerald-300" />
+          <ShieldCheck className="w-3.5 h-3.5 text-[var(--brand-ink)]" />
           {providerLabel}
         </span>
         {onBack && (
@@ -179,8 +179,8 @@ export const PhoneOtpForm: React.FC<{
         <div
           className={
             variant === 'light'
-              ? 'p-3 rounded-lg bg-indigo-50 border border-indigo-200 text-slate-800 text-xs flex items-center justify-between gap-2'
-              : 'p-3 rounded-lg bg-amber-500/10 border border-amber-500/25 text-amber-200 text-xs flex items-center justify-between gap-2'
+              ? 'p-3 rounded-lg bg-[var(--brand-soft)] border border-[var(--brand)] text-[var(--muted)] text-xs flex items-center justify-between gap-2'
+              : 'p-3 rounded-lg bg-[var(--warn-ink)] border border-[var(--line-2)] text-[var(--warn-ink)] text-xs flex items-center justify-between gap-2'
           }
         >
           <span>
@@ -388,11 +388,11 @@ export const PhoneOtpForm: React.FC<{
               a deployment setting, so the permanent switch is shown to the
               person who can set it — behind the dev gate, never to a student. */}
           {devPanel && canResendViaServer && (
-            <p className="text-xs leading-relaxed text-slate-400">
+            <p className="text-xs leading-relaxed text-[var(--muted)]">
               Ye rescue ek baar ke liye hai. Hamesha SMS chahiye to hosting dashboard ke environment
               variable me{' '}
-              <code className="rounded bg-slate-800 px-1 text-amber-200">PHONE_OTP_PROVIDER</code> ={' '}
-              <code className="rounded bg-slate-800 px-1 text-amber-200">sms</code> set karke redeploy
+              <code className="rounded bg-[var(--surface-2)] px-1 text-[var(--warn-ink)]">PHONE_OTP_PROVIDER</code> ={' '}
+              <code className="rounded bg-[var(--surface-2)] px-1 text-[var(--warn-ink)]">sms</code> set karke redeploy
               karein — tab code seedha server ke SMS sender se jayega, aur call fallback ka moka hi
               nahi bachega.
             </p>
@@ -418,17 +418,17 @@ export const PhoneOtpForm: React.FC<{
  * exactly these strings, with the reason on record.
  */
 const SmsOwnerSetup: React.FC = () => (
-  <details className="rounded-xl border border-amber-500/30 bg-amber-500/5 text-left">
-    <summary className="cursor-pointer select-none px-3 py-2.5 text-xs font-semibold text-amber-200">
+  <details className="rounded-xl border border-[var(--line-2)] bg-[var(--warn-ink)] text-left">
+    <summary className="cursor-pointer select-none px-3 py-2.5 text-xs font-semibold text-[var(--warn-ink)]">
       Website ke owner hain? Mobile OTP chalu karne ke 4 steps (~2 minute)
     </summary>
-    <ol className="list-decimal space-y-1.5 px-6 pb-3 text-xs leading-relaxed text-amber-100/90">
+    <ol className="list-decimal space-y-1.5 px-6 pb-3 text-xs leading-relaxed text-[var(--warn-ink)]">
       <li>
         <a
           href="https://2factor.in"
           target="_blank"
           rel="noopener noreferrer"
-          className="underline hover:text-amber-50"
+          className="underline hover:text-[var(--warn-ink)]"
         >
           2factor.in
         </a>{' '}
@@ -437,10 +437,10 @@ const SmsOwnerSetup: React.FC = () => (
       <li>Login ke baad apni SMS API key dashboard se copy kar lein.</li>
       <li>
         Apni site ke hosting dashboard → Settings → Environment Variables me ye do values add
-        karein: <code className="rounded bg-slate-800 px-1 text-amber-200">TWOFACTOR_API_KEY</code>{' '}
+        karein: <code className="rounded bg-[var(--surface-2)] px-1 text-[var(--warn-ink)]">TWOFACTOR_API_KEY</code>{' '}
         = (apni key) aur{' '}
-        <code className="rounded bg-slate-800 px-1 text-amber-200">SMS_PROVIDER</code> ={' '}
-        <code className="rounded bg-slate-800 px-1 text-amber-200">twofactor</code>
+        <code className="rounded bg-[var(--surface-2)] px-1 text-[var(--warn-ink)]">SMS_PROVIDER</code> ={' '}
+        <code className="rounded bg-[var(--surface-2)] px-1 text-[var(--warn-ink)]">twofactor</code>
       </li>
       <li>Save karke site dobara deploy karein — 2-3 minute me number par OTP aana shuru ho jayega.</li>
     </ol>
@@ -461,18 +461,18 @@ const AuthErrorNote: React.FC<{ error: string }> = ({ error }) => {
   if (!error || !/VITE_FIREBASE|FIREBASE_PROJECT_ID|Providers/i.test(error)) return null;
   if (!isDevPanelEnabled()) {
     return (
-      <p className="text-xs text-amber-300/90 leading-relaxed">
+      <p className="text-xs text-[var(--warn-ink)] leading-relaxed">
         Mobile OTP is not available on this device right now. Please sign in with your email and
         password instead — that works immediately.
       </p>
     );
   }
   return (
-    <p className="text-xs text-amber-300/90 leading-relaxed">
+    <p className="text-xs text-[var(--warn-ink)] leading-relaxed">
       This is a configuration gap on this deployment, not a problem with the number. Fix it in
-      <code className="px-1 rounded bg-slate-800 text-amber-200">.env</code> (see
-      <code className="px-1 ml-1 mr-1 rounded bg-slate-800 text-amber-200">.env.example</code>),
-      then restart <code className="px-1 rounded bg-slate-800 text-amber-200">npm run dev</code> —
+      <code className="px-1 rounded bg-[var(--surface-2)] text-[var(--warn-ink)]">.env</code> (see
+      <code className="px-1 ml-1 mr-1 rounded bg-[var(--surface-2)] text-[var(--warn-ink)]">.env.example</code>),
+      then restart <code className="px-1 rounded bg-[var(--surface-2)] text-[var(--warn-ink)]">npm run dev</code> —
       Vite only reads env vars at startup.
     </p>
   );

@@ -283,7 +283,7 @@ export const AuthForm: React.FC<{
   const phoneProvider = resolvePhoneProvider();
 
   const inputCls =
-    'w-full py-2.5 px-3.5 rounded-xl bg-slate-800 border border-slate-700 text-white text-sm placeholder-slate-500 focus:outline-none focus:border-blue-500 transition';
+    'w-full py-2.5 px-3.5 rounded-xl bg-[var(--surface-2)] border border-[var(--line)] text-[var(--ink)] text-sm placeholder:text-[var(--muted)] focus:outline-none focus:border-[var(--brand)] transition';
 
   const resetForm = () => {
     setError('');
@@ -702,24 +702,24 @@ export const AuthForm: React.FC<{
   if (mode === 'verify_email') {
     return (
       <div className="space-y-4 animate-fadeIn">
-        <div className="flex items-center gap-2 pb-1 border-b border-slate-800">
+        <div className="flex items-center gap-2 pb-1 border-b border-[var(--line)]">
           <Button variant="secondary" aria-label="Back to Sign In" onClick={() => { resetForm(); setMode('login'); }} title="Back to Sign In">
             <ArrowLeft className="w-4 h-4" />
           </Button>
           <div>
-            <h2 className="text-base font-bold text-white flex items-center gap-1.5">
-              <ShieldCheck className="w-4 h-4 text-emerald-300" />
+            <h2 className="text-base font-bold text-[var(--ink)] flex items-center gap-1.5">
+              <ShieldCheck className="w-4 h-4 text-[var(--brand-ink)]" />
               Verify Your Email
             </h2>
-            <p className="text-xs text-slate-400 truncate max-w-[240px]">
+            <p className="text-xs text-[var(--muted)] truncate max-w-[240px]">
               Mandatory security verification for {email}
             </p>
           </div>
         </div>
 
-        <div className="p-3.5 rounded-xl bg-blue-950/40 border border-blue-500/30 text-blue-300 text-xs space-y-2">
+        <div className="p-3.5 rounded-xl bg-[var(--brand-soft)] border border-[var(--brand)] text-[var(--brand-ink)] text-xs space-y-2">
           <div className="flex items-start gap-2">
-            <Mail className="w-4 h-4 text-blue-400 shrink-0 mt-0.5" />
+            <Mail className="w-4 h-4 text-[var(--brand-ink)] shrink-0 mt-0.5" />
             <p className="leading-relaxed">
               We dispatched a verification code and link to <strong>{email}</strong>. Please confirm your email address before accessing your {selectedRole === 'parent' ? 'Parent Mirror' : selectedRole === 'teacher' ? 'teacher' : 'student'} portal.
             </p>
@@ -730,14 +730,14 @@ export const AuthForm: React.FC<{
             form a split-second before this screen replaced it, so no parent
             ever saw it. It now lives here — the screen they actually wait on. */}
         {selectedRole === 'parent' && parentChildId.trim() && (
-          <div className="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-200 text-xs leading-relaxed">
+          <div className="p-3 rounded-xl bg-[var(--brand-fill)] border border-[var(--brand)] text-[var(--brand-ink)] text-xs leading-relaxed">
             Child ID <strong className="font-mono">{parentChildId.trim().toUpperCase()}</strong> saved — after
             verifying, press <strong>Link ID</strong> on your Parent Mirror dashboard to send the request.
           </div>
         )}
 
         {devOtp && (
-          <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-200 text-xs flex items-center justify-between gap-2">
+          <div className="p-3 rounded-xl bg-[var(--warn-ink)] border border-[var(--line-2)] text-[var(--warn-ink)] text-xs flex items-center justify-between gap-2">
             <span>
               {isDevPanelEnabled()
                 ? 'Demo inbox — no real email is sent here. Your code:'
@@ -751,9 +751,9 @@ export const AuthForm: React.FC<{
 
         <form onSubmit={handleVerifyEmail} className={wrapCls}>
           <div>
-            <label className="block text-slate-400 mb-1 text-xs">Enter 6-Digit Email Code</label>
+            <label className="block text-[var(--muted)] mb-1 text-xs">Enter 6-Digit Email Code</label>
             <div className="relative">
-              <KeyRound className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
+              <KeyRound className="w-4 h-4 text-[var(--muted)] absolute left-3 top-1/2 -translate-y-1/2" />
               <input aria-label="6-digit verification code"
                 type="text"
                 placeholder="123456"
@@ -768,13 +768,13 @@ export const AuthForm: React.FC<{
           </div>
 
           {error && (
-            <div className="py-2.5 px-3 rounded-lg bg-rose-500/10 border border-rose-500/40 text-rose-300 text-xs">
+            <div className="py-2.5 px-3 rounded-lg bg-[var(--danger)] border border-[var(--danger)] text-[var(--danger)] text-xs">
               {displayError(error)}
             </div>
           )}
 
           {successMsg && (
-            <div className="py-2.5 px-3 rounded-lg bg-emerald-500/10 border border-emerald-500/40 text-emerald-300 text-xs flex items-center gap-2">
+            <div className="py-2.5 px-3 rounded-lg bg-[var(--brand-fill)] border border-[var(--brand)] text-[var(--brand-ink)] text-xs flex items-center gap-2">
               <CheckCircle2 className="w-4 h-4 shrink-0" />
               <span>{displayError(successMsg, NOTICE_OK)}</span>
             </div>
@@ -796,13 +796,13 @@ export const AuthForm: React.FC<{
 
           {/* Live cross-device watcher status */}
           {crossDeviceStatus === 'watching' && (
-            <div className="flex items-center gap-2 rounded-lg bg-blue-950/30 border border-blue-800/40 px-3 py-2.5 text-xs text-blue-300">
-              <Loader2 className="w-3.5 h-3.5 shrink-0 animate-spin text-blue-400" />
+            <div className="flex items-center gap-2 rounded-lg bg-[var(--brand-soft)] border border-[var(--brand)] px-3 py-2.5 text-xs text-[var(--brand-ink)]">
+              <Loader2 className="w-3.5 h-3.5 shrink-0 animate-spin text-[var(--brand-ink)]" />
               <span>
                 Waiting for you to confirm on your other device…
-                {crossDeviceSeconds > 0 && <span className="text-blue-400"> ({crossDeviceSeconds}s)</span>}
+                {crossDeviceSeconds > 0 && <span className="text-[var(--brand-ink)]"> ({crossDeviceSeconds}s)</span>}
                 <br />
-                <span className="text-slate-400">
+                <span className="text-[var(--muted)]">
                   This screen will sign you in automatically — no need to come back here.
                 </span>
               </span>
@@ -810,15 +810,15 @@ export const AuthForm: React.FC<{
           )}
 
           {crossDeviceStatus === 'completing' && (
-            <div className="flex items-center gap-2 rounded-lg bg-emerald-950/30 border border-emerald-700/40 px-3 py-2.5 text-xs text-emerald-200">
-              <Loader2 className="w-3.5 h-3.5 shrink-0 animate-spin text-emerald-300" />
+            <div className="flex items-center gap-2 rounded-lg bg-[var(--brand-soft)] border border-[var(--brand)] px-3 py-2.5 text-xs text-[var(--brand-ink)]">
+              <Loader2 className="w-3.5 h-3.5 shrink-0 animate-spin text-[var(--brand-ink)]" />
               <span>Email confirmed! Signing you in on this device…</span>
             </div>
           )}
 
           {crossDeviceStatus === 'timedout' && (
-            <div className="flex items-center gap-2 rounded-lg bg-slate-800/60 border border-slate-700 px-3 py-2.5 text-xs text-slate-300">
-              <ExternalLink className="w-3.5 h-3.5 shrink-0 text-slate-400" />
+            <div className="flex items-center gap-2 rounded-lg bg-[var(--surface-2)] border border-[var(--line)] px-3 py-2.5 text-xs text-[var(--ink-2)]">
+              <ExternalLink className="w-3.5 h-3.5 shrink-0 text-[var(--muted)]" />
               <span>
                 Still waiting on the email link. Use the 6-digit code below, or press the
                 button underneath once you have opened the link.
@@ -827,8 +827,8 @@ export const AuthForm: React.FC<{
           )}
 
           {crossDeviceStatus === 'unsupported' && (
-            <div className="flex items-center gap-2 rounded-lg bg-slate-800/60 border border-slate-700 px-3 py-2.5 text-xs text-slate-300">
-              <ExternalLink className="w-3.5 h-3.5 shrink-0 text-slate-400" />
+            <div className="flex items-center gap-2 rounded-lg bg-[var(--surface-2)] border border-[var(--line)] px-3 py-2.5 text-xs text-[var(--ink-2)]">
+              <ExternalLink className="w-3.5 h-3.5 shrink-0 text-[var(--muted)]" />
               <span>
                 Automatic detection is unavailable right now — enter the 6-digit code from
                 your email, or press the button below after opening the link.
@@ -840,12 +840,12 @@ export const AuthForm: React.FC<{
           <Button variant="secondary" fullWidth disabled={checkingEmailStatus} onClick={handleCheckEmailLinkConfirmed}>
             {checkingEmailStatus ? (
               <>
-                <Loader2 className="w-3.5 h-3.5 animate-spin text-blue-400" />
+                <Loader2 className="w-3.5 h-3.5 animate-spin text-[var(--brand-ink)]" />
                 <span>Checking confirmation status…</span>
               </>
             ) : (
               <>
-                <ExternalLink className="w-3.5 h-3.5 text-blue-400" />
+                <ExternalLink className="w-3.5 h-3.5 text-[var(--brand-ink)]" />
                 <span>I've clicked the link in my email</span>
               </>
             )}
@@ -875,16 +875,16 @@ export const AuthForm: React.FC<{
     if (otpChannel === 'phone' && phoneProvider) {
       return (
         <div className="space-y-4 animate-fadeIn">
-          <div className="flex items-center gap-2 pb-1 border-b border-slate-800">
+          <div className="flex items-center gap-2 pb-1 border-b border-[var(--line)]">
             <Button variant="secondary" aria-label="Back to Password Sign In" onClick={() => { resetForm(); setMode('login'); }} title="Back to Password Sign In">
               <ArrowLeft className="w-4 h-4" />
             </Button>
             <div>
-              <h2 className="text-base font-bold text-white flex items-center gap-1.5">
-                <Smartphone className="w-4 h-4 text-cyan-400" />
+              <h2 className="text-base font-bold text-[var(--ink)] flex items-center gap-1.5">
+                <Smartphone className="w-4 h-4 text-[var(--brand-ink)]" />
                 Sign In with Mobile OTP
               </h2>
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-[var(--muted)]">
                 {isDevPanelEnabled()
                   ? `A 6-digit code, sent by ${phoneProvider === 'supabase' ? 'Supabase' : phoneProvider === 'server' ? 'Server SMS' : 'Firebase'} — no password to reset`
                   : 'A 6-digit code, sent to your mobile number — no password needed'}
@@ -892,7 +892,7 @@ export const AuthForm: React.FC<{
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-2 bg-slate-800 p-1 rounded-xl text-xs font-semibold">
+          <div className="grid grid-cols-2 gap-2 bg-[var(--surface-2)] p-1 rounded-xl text-xs font-semibold">
             <Chip selected={false} className="justify-center" onClick={() => { setOtpChannel('email'); setOtpIdentifier(''); setOtpSmsDeadEnd(false); }}>
               <Mail className="w-3.5 h-3.5" />
               <span>Email OTP</span>
@@ -910,22 +910,22 @@ export const AuthForm: React.FC<{
 
     return (
       <div className="space-y-4 animate-fadeIn">
-        <div className="flex items-center gap-2 pb-1 border-b border-slate-800">
+        <div className="flex items-center gap-2 pb-1 border-b border-[var(--line)]">
           <Button variant="secondary" aria-label="Back to Password Sign In" onClick={() => { resetForm(); setMode('login'); }} title="Back to Password Sign In">
             <ArrowLeft className="w-4 h-4" />
           </Button>
           <div>
-            <h2 className="text-base font-bold text-white flex items-center gap-1.5">
-              <Smartphone className="w-4 h-4 text-cyan-400" />
+            <h2 className="text-base font-bold text-[var(--ink)] flex items-center gap-1.5">
+              <Smartphone className="w-4 h-4 text-[var(--brand-ink)]" />
               Sign In with OTP
             </h2>
-            <p className="text-xs text-slate-400">Passwordless fast authentication</p>
+            <p className="text-xs text-[var(--muted)]">Passwordless fast authentication</p>
           </div>
         </div>
 
         {/* Channel selector (Email vs SMS) */}
         {!otpSent && (
-          <div className="grid grid-cols-2 gap-2 bg-slate-800 p-1 rounded-xl text-xs font-semibold">
+          <div className="grid grid-cols-2 gap-2 bg-[var(--surface-2)] p-1 rounded-xl text-xs font-semibold">
             <Chip selected={otpChannel === 'email'} className="justify-center" onClick={() => { setOtpChannel('email'); setOtpIdentifier(''); setOtpSmsDeadEnd(false); }}>
               <Mail className="w-3.5 h-3.5" />
               <span>Email OTP</span>
@@ -939,11 +939,11 @@ export const AuthForm: React.FC<{
 
         {/* Sandbox Dev Code Auto-fill */}
         {devLoginOtp && (
-          <div className="p-2.5 rounded-xl bg-cyan-950/40 border border-cyan-500/40 text-cyan-200 text-xs flex items-center justify-between">
+          <div className="p-2.5 rounded-xl bg-[var(--brand-soft)] border border-[var(--brand)] text-[var(--brand-ink)] text-xs flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-cyan-400 shrink-0" />
+              <Sparkles className="w-4 h-4 text-[var(--brand-ink)] shrink-0" />
               <span>
-                Dev OTP: <strong className="font-mono text-sm tracking-widest text-white">{devLoginOtp}</strong>
+                Dev OTP: <strong className="font-mono text-sm tracking-widest text-[var(--ink)]">{devLoginOtp}</strong>
               </span>
             </div>
             <Button variant="ghost" onClick={() => setOtpLoginCode(devLoginOtp)}>
@@ -955,14 +955,14 @@ export const AuthForm: React.FC<{
         {!otpSent ? (
           <form onSubmit={handleSendLoginOtp} className={wrapCls}>
             <div>
-              <label className="block text-slate-400 mb-1 text-xs">
+              <label className="block text-[var(--muted)] mb-1 text-xs">
                 {otpChannel === 'email' ? 'Registered Email Address' : '10-Digit Mobile Number'}
               </label>
               <div className="relative">
                 {otpChannel === 'email' ? (
-                  <Mail className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
+                  <Mail className="w-4 h-4 text-[var(--muted)] absolute left-3 top-1/2 -translate-y-1/2" />
                 ) : (
-                  <Smartphone className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
+                  <Smartphone className="w-4 h-4 text-[var(--muted)] absolute left-3 top-1/2 -translate-y-1/2" />
                 )}
                 <input
                   aria-label={otpChannel === 'email' ? 'Email for verification' : 'Mobile number for verification'}
@@ -978,7 +978,7 @@ export const AuthForm: React.FC<{
             </div>
 
             {error && (
-              <div className="py-2.5 px-3 rounded-lg bg-rose-500/10 border border-rose-500/40 text-rose-300 text-xs">
+              <div className="py-2.5 px-3 rounded-lg bg-[var(--danger)] border border-[var(--danger)] text-[var(--danger)] text-xs">
                 {displayError(error)}
               </div>
             )}
@@ -1003,13 +1003,13 @@ export const AuthForm: React.FC<{
 
             <div className="text-center pt-1">
               <Button variant="ghost" onClick={() => { resetForm(); setMode('login'); }}>
-                Prefer password? <span className="text-blue-400 font-semibold">Sign in with password</span>
+                Prefer password? <span className="text-[var(--brand-ink)] font-semibold">Sign in with password</span>
               </Button>
             </div>
           </form>
         ) : (
           <form onSubmit={handleVerifyLoginOtp} className={wrapCls}>
-            <div className="p-2 rounded-lg bg-slate-800/80 border border-slate-700/60 text-slate-300 text-xs flex items-center justify-between">
+            <div className="p-2 rounded-lg bg-[var(--surface-2)] border border-[var(--line)] text-[var(--ink-2)] text-xs flex items-center justify-between">
               <span className="truncate max-w-[220px]">Code sent to <strong>{otpIdentifier}</strong></span>
               <Button variant="ghost" onClick={() => { setOtpSent(false); setOtpLoginCode(''); }}>
                 Change
@@ -1020,16 +1020,16 @@ export const AuthForm: React.FC<{
               // Deliverability, said plainly: the code may be sitting in Spam
               // (Supabase's shared sender and a fresh domain both land there),
               // and nobody should be stuck on an inbox that already holds it.
-              <p className="text-xs text-slate-500 leading-relaxed">
+              <p className="text-xs text-[var(--muted)] leading-relaxed">
                 Not in your inbox within a minute? Check the <strong>Spam / Junk</strong> folder.
                 Google sign-in and your password work as well — no code needed.
               </p>
             )}
 
             <div>
-              <label className="block text-slate-400 mb-1 text-xs">6-Digit One-Time Code</label>
+              <label className="block text-[var(--muted)] mb-1 text-xs">6-Digit One-Time Code</label>
               <div className="relative">
-                <KeyRound className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
+                <KeyRound className="w-4 h-4 text-[var(--muted)] absolute left-3 top-1/2 -translate-y-1/2" />
                 <input aria-label="6-digit verification code"
                   type="text"
                   placeholder="123456"
@@ -1044,13 +1044,13 @@ export const AuthForm: React.FC<{
             </div>
 
             {error && (
-              <div className="py-2.5 px-3 rounded-lg bg-rose-500/10 border border-rose-500/40 text-rose-300 text-xs">
+              <div className="py-2.5 px-3 rounded-lg bg-[var(--danger)] border border-[var(--danger)] text-[var(--danger)] text-xs">
                 {displayError(error)}
               </div>
             )}
 
             {successMsg && (
-              <div className="py-2.5 px-3 rounded-lg bg-emerald-500/10 border border-emerald-500/40 text-emerald-300 text-xs flex items-center gap-2">
+              <div className="py-2.5 px-3 rounded-lg bg-[var(--brand-fill)] border border-[var(--brand)] text-[var(--brand-ink)] text-xs flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 shrink-0" />
                 <span>{displayError(successMsg, NOTICE_OK)}</span>
               </div>
@@ -1096,17 +1096,17 @@ export const AuthForm: React.FC<{
             <ArrowLeft className="w-4 h-4" />
           </Button>
           <div>
-            <h2 className="text-base font-bold text-white flex items-center gap-1.5">
-              <KeyRound className="w-4 h-4 text-cyan-400" />
+            <h2 className="text-base font-bold text-[var(--ink)] flex items-center gap-1.5">
+              <KeyRound className="w-4 h-4 text-[var(--brand-ink)]" />
               Reset Password
             </h2>
-            <p className="text-xs text-slate-400">We'll send a 6-digit verification code to your email</p>
+            <p className="text-xs text-[var(--muted)]">We'll send a 6-digit verification code to your email</p>
           </div>
         </div>
 
         <form onSubmit={handleRequestReset} className={wrapCls}>
           <div className="relative">
-            <Mail className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
+            <Mail className="w-4 h-4 text-[var(--muted)] absolute left-3 top-1/2 -translate-y-1/2" />
             <input aria-label="Enter your registered email"
               type="email"
               placeholder="Enter your registered email"
@@ -1119,13 +1119,13 @@ export const AuthForm: React.FC<{
           </div>
 
           {error && (
-            <div className="py-2.5 px-3 rounded-lg bg-rose-500/10 border border-rose-500/40 text-rose-300 text-xs">
+            <div className="py-2.5 px-3 rounded-lg bg-[var(--danger)] border border-[var(--danger)] text-[var(--danger)] text-xs">
               {displayError(error)}
             </div>
           )}
 
           {successMsg && (
-            <div className="py-2.5 px-3 rounded-lg bg-emerald-500/10 border border-emerald-500/40 text-emerald-300 text-xs flex items-center gap-2">
+            <div className="py-2.5 px-3 rounded-lg bg-[var(--brand-fill)] border border-[var(--brand)] text-[var(--brand-ink)] text-xs flex items-center gap-2">
               <CheckCircle2 className="w-4 h-4 shrink-0" />
               <span>{displayError(successMsg, NOTICE_OK)}</span>
             </div>
@@ -1150,7 +1150,7 @@ export const AuthForm: React.FC<{
               variant="ghost"
               onClick={() => { resetForm(); setMode('login'); }}
             >
-              Remember your password? <span className="text-blue-300 font-semibold">Sign In</span>
+              Remember your password? <span className="text-[var(--brand-ink)] font-semibold">Sign In</span>
             </Button>
           </div>
         </form>
@@ -1170,11 +1170,11 @@ export const AuthForm: React.FC<{
               <ArrowLeft className="w-4 h-4" />
             </Button>
             <div>
-              <h2 className="text-base font-bold text-white flex items-center gap-1.5">
-                <ShieldCheck className="w-4 h-4 text-emerald-300" />
+              <h2 className="text-base font-bold text-[var(--ink)] flex items-center gap-1.5">
+                <ShieldCheck className="w-4 h-4 text-[var(--brand-ink)]" />
                 Set New Password
               </h2>
-              <p className="text-xs text-slate-400 truncate max-w-[220px]">For {email}</p>
+              <p className="text-xs text-[var(--muted)] truncate max-w-[220px]">For {email}</p>
             </div>
           </div>
           <Button variant="ghost" onClick={() => setMode('forgot')}>
@@ -1186,12 +1186,12 @@ export const AuthForm: React.FC<{
             email provider (never in production); the "sandbox" framing stays
             behind the dev gate so a real user just sees their code. */}
         {devOtp && (
-          <div className="p-2.5 rounded-xl bg-cyan-950/40 border border-cyan-500/40 text-cyan-200 text-xs flex items-center justify-between">
+          <div className="p-2.5 rounded-xl bg-[var(--brand-soft)] border border-[var(--brand)] text-[var(--brand-ink)] text-xs flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-cyan-400 shrink-0" />
+              <Sparkles className="w-4 h-4 text-[var(--brand-ink)] shrink-0" />
               <span>
                 {isDevPanelEnabled() ? 'Verification Code: ' : 'Your code: '}
-                <strong className="font-mono text-sm tracking-widest text-white">{devOtp}</strong>
+                <strong className="font-mono text-sm tracking-widest text-[var(--ink)]">{devOtp}</strong>
               </span>
             </div>
             <Button variant="ghost" onClick={() => setOtp(devOtp)}>
@@ -1202,9 +1202,9 @@ export const AuthForm: React.FC<{
 
         <form onSubmit={handleConfirmReset} className={wrapCls}>
           <div>
-            <label className="block text-slate-400 mb-1 text-xs">6-Digit Verification Code</label>
+            <label className="block text-[var(--muted)] mb-1 text-xs">6-Digit Verification Code</label>
             <div className="relative">
-              <KeyRound className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
+              <KeyRound className="w-4 h-4 text-[var(--muted)] absolute left-3 top-1/2 -translate-y-1/2" />
               <input aria-label="6-digit verification code"
                 type="text"
                 placeholder="123456"
@@ -1219,9 +1219,9 @@ export const AuthForm: React.FC<{
           </div>
 
           <div>
-            <label className="block text-slate-400 mb-1 text-xs">New Password</label>
+            <label className="block text-[var(--muted)] mb-1 text-xs">New Password</label>
             <div className="relative">
-              <Lock className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
+              <Lock className="w-4 h-4 text-[var(--muted)] absolute left-3 top-1/2 -translate-y-1/2" />
               <input aria-label="New password (min 8 chars, letter + number)"
                 type={showPassword ? 'text' : 'password'}
                 placeholder="New password (min 8 chars, letter + number)"
@@ -1234,7 +1234,7 @@ export const AuthForm: React.FC<{
                 variant="ghost"
                 type="button"
                 data-glyph-cell="password-toggle"
-                className="absolute right-1.5 top-1/2 -translate-y-1/2 h-9 w-9 rounded-lg text-slate-400 hover:bg-slate-700 hover:text-slate-200 transition"
+                className="absolute right-1.5 top-1/2 -translate-y-1/2 h-9 w-9 rounded-lg text-[var(--muted)] hover:bg-[var(--surface-3)] hover:text-[var(--ink)] transition"
                 aria-label={showPassword ? 'Hide password' : 'Show password'}
                 onClick={() => setShowPassword(!showPassword)}
               >
@@ -1244,7 +1244,7 @@ export const AuthForm: React.FC<{
           </div>
 
           <div>
-            <label htmlFor="auth-form-field-1" className="block text-slate-400 mb-1 text-xs">Confirm New Password</label>
+            <label htmlFor="auth-form-field-1" className="block text-[var(--muted)] mb-1 text-xs">Confirm New Password</label>
             <input id="auth-form-field-1"
               type={showPassword ? 'text' : 'password'}
               placeholder="Confirm new password"
@@ -1256,13 +1256,13 @@ export const AuthForm: React.FC<{
           </div>
 
           {error && (
-            <div className="py-2.5 px-3 rounded-lg bg-rose-500/10 border border-rose-500/40 text-rose-300 text-xs">
+            <div className="py-2.5 px-3 rounded-lg bg-[var(--danger)] border border-[var(--danger)] text-[var(--danger)] text-xs">
               {displayError(error)}
             </div>
           )}
 
           {successMsg && (
-            <div className="py-2.5 px-3 rounded-lg bg-emerald-500/10 border border-emerald-500/40 text-emerald-300 text-xs flex items-center gap-2">
+            <div className="py-2.5 px-3 rounded-lg bg-[var(--brand-fill)] border border-[var(--brand)] text-[var(--brand-ink)] text-xs flex items-center gap-2">
               <CheckCircle2 className="w-4 h-4 shrink-0" />
               <span>{displayError(successMsg, NOTICE_OK)}</span>
             </div>
@@ -1322,14 +1322,14 @@ export const AuthForm: React.FC<{
       </Button>
 
       {/* Divider */}
-      <div className="flex items-center gap-3 text-xs text-slate-500">
-        <span className="flex-1 h-px bg-slate-800" />
+      <div className="flex items-center gap-3 text-xs text-[var(--muted)]">
+        <span className="flex-1 h-px bg-[var(--surface-2)]" />
         or
-        <span className="flex-1 h-px bg-slate-800" />
+        <span className="flex-1 h-px bg-[var(--surface-2)]" />
       </div>
 
       {/* Login / Sign up toggle */}
-      <div className="grid grid-cols-2 gap-2 bg-slate-800 p-1 rounded-xl text-xs font-bold">
+      <div className="grid grid-cols-2 gap-2 bg-[var(--surface-2)] p-1 rounded-xl text-xs font-bold">
         <Chip selected={mode === 'signup'} className="justify-center" onClick={() => { setError(''); setSuccessMsg(''); setMode('signup'); }}>
           Create Account
         </Chip>
@@ -1345,18 +1345,18 @@ export const AuthForm: React.FC<{
             {/* Entry type */}
             <div className="grid grid-cols-2 gap-2">
               <Chip selected={entryType === 'independent'} className="flex-col w-full gap-1" onClick={() => setEntryType('independent')}>
-                <Users className="w-4 h-4 mx-auto mb-1 text-blue-400" />
+                <Users className="w-4 h-4 mx-auto mb-1 text-[var(--brand-ink)]" />
                 <span className="block font-bold">Independent</span>
               </Chip>
               <Chip selected={entryType === 'institution'} className="flex-col w-full gap-1" onClick={() => setEntryType('institution')}>
-                <Building2 className="w-4 h-4 mx-auto mb-1 text-amber-300" />
+                <Building2 className="w-4 h-4 mx-auto mb-1 text-[var(--warn-ink)]" />
                 <span className="block font-bold">Institution</span>
               </Chip>
             </div>
 
             {entryType === 'independent' ? (
               <div>
-                <label className="block text-slate-400 mb-1 text-xs">Your Role</label>
+                <label className="block text-[var(--muted)] mb-1 text-xs">Your Role</label>
                 <div className="grid grid-cols-3 gap-2">
                   {(['student', 'parent', 'teacher'] as const).map((r) => (
                     <Chip selected={selectedRole === r} className="w-full" key={r} onClick={() => setSelectedRole(r)}>
@@ -1393,7 +1393,7 @@ export const AuthForm: React.FC<{
                     tuition owner who teaches their own batch picks
                     "Teacher / Founder" and gets both portals. */}
                 <div>
-                  <label className="block text-slate-400 mb-1 text-xs" htmlFor="af-inst-role">
+                  <label className="block text-[var(--muted)] mb-1 text-xs" htmlFor="af-inst-role">
                     Your role in this institute
                   </label>
                   <select
@@ -1409,7 +1409,7 @@ export const AuthForm: React.FC<{
                       </option>
                     ))}
                   </select>
-                  <p className="text-xs text-slate-500 mt-1">{DESIGNATION_HINTS[instituteDesignation]}</p>
+                  <p className="text-xs text-[var(--muted)] mt-1">{DESIGNATION_HINTS[instituteDesignation]}</p>
                 </div>
                 {designationTeaches(instituteDesignation) && (
                   <select aria-label="Teaching subject" value={teacherSubject} onChange={(e) => setTeacherSubject(e.target.value)} className={inputCls}>
@@ -1438,7 +1438,7 @@ export const AuthForm: React.FC<{
             {/* Student: target exam */}
             {entryType === 'independent' && selectedRole === 'student' && (
               <div>
-                <label className="block text-xs font-semibold text-slate-400 mb-1" htmlFor="af-exam">
+                <label className="block text-xs font-semibold text-[var(--muted)] mb-1" htmlFor="af-exam">
                   Target exam
                 </label>
                 <ExamTrackPicker id="af-exam" value={targetExam} onChange={setTargetExam} allowNone />
@@ -1465,7 +1465,7 @@ export const AuthForm: React.FC<{
             {selectedRole === 'parent' && (
               <div className="space-y-1.5">
                 <div className="relative">
-                  <Hash className="w-4 h-4 text-emerald-300 absolute left-3 top-1/2 -translate-y-1/2" />
+                  <Hash className="w-4 h-4 text-[var(--brand-ink)] absolute left-3 top-1/2 -translate-y-1/2" />
                   <input aria-label="Add child by ID (e.g. SC-STU-4821)"
                     type="text"
                     placeholder="Add child by ID (e.g. SC-STU-4821)"
@@ -1474,10 +1474,10 @@ export const AuthForm: React.FC<{
                     className={inputCls + ' pl-9'}
                   />
                 </div>
-                <p className="text-xs text-slate-500">Saved for now — the request is sent from your dashboard after signup. Your child appears once they accept.</p>
+                <p className="text-xs text-[var(--muted)]">Saved for now — the request is sent from your dashboard after signup. Your child appears once they accept.</p>
                 {!parentChildId.trim() && (
                   childIdSkipped ? (
-                    <p className="text-xs text-slate-400">Skipped — you can link your child any time from the Parent Mirror dashboard.</p>
+                    <p className="text-xs text-[var(--muted)]">Skipped — you can link your child any time from the Parent Mirror dashboard.</p>
                   ) : (
                     <Button variant="ghost" onClick={() => { setChildIdSkipped(true); setError(''); }}>
                       Skip for now — I’ll link my child later
@@ -1491,7 +1491,7 @@ export const AuthForm: React.FC<{
 
         {/* Shared credentials */}
         <div className="relative">
-          <Mail className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
+          <Mail className="w-4 h-4 text-[var(--muted)] absolute left-3 top-1/2 -translate-y-1/2" />
           <input aria-label="Email address"
             type="email"
             placeholder="Email address"
@@ -1504,7 +1504,7 @@ export const AuthForm: React.FC<{
         </div>
 
         <div className="relative">
-          <Lock className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
+          <Lock className="w-4 h-4 text-[var(--muted)] absolute left-3 top-1/2 -translate-y-1/2" />
           <input aria-label="Password (min 8 chars, letter + number)"
             type={showPassword ? 'text' : 'password'}
             placeholder="Password (min 8 chars, letter + number)"
@@ -1518,7 +1518,7 @@ export const AuthForm: React.FC<{
             variant="ghost"
             type="button"
             data-glyph-cell="password-toggle"
-            className="absolute right-1.5 top-1/2 -translate-y-1/2 h-9 w-9 rounded-lg text-slate-400 hover:bg-slate-700 hover:text-slate-200 transition"
+            className="absolute right-1.5 top-1/2 -translate-y-1/2 h-9 w-9 rounded-lg text-[var(--muted)] hover:bg-[var(--surface-3)] hover:text-[var(--ink)] transition"
             aria-label={showPassword ? 'Hide password' : 'Show password'}
             onClick={() => setShowPassword(!showPassword)}
           >
@@ -1528,7 +1528,7 @@ export const AuthForm: React.FC<{
 
         {/* Action options for Sign-In mode */}
         {mode === 'login' && (
-          <label className="flex items-center gap-2 text-xs text-slate-300 select-none">
+          <label className="flex items-center gap-2 text-xs text-[var(--ink-2)] select-none">
             <input
               type="checkbox"
               checked={rememberMe}
@@ -1566,14 +1566,14 @@ export const AuthForm: React.FC<{
 
         {/* Error */}
         {error && (
-          <div className="py-2.5 px-3 rounded-lg bg-rose-500/10 border border-rose-500/40 text-rose-300 text-xs">
+          <div className="py-2.5 px-3 rounded-lg bg-[var(--danger)] border border-[var(--danger)] text-[var(--danger)] text-xs">
             {displayError(error)}
           </div>
         )}
 
         {/* Success */}
         {successMsg && (
-          <div className="py-2.5 px-3 rounded-lg bg-emerald-500/10 border border-emerald-500/40 text-emerald-300 text-xs flex items-center gap-2">
+          <div className="py-2.5 px-3 rounded-lg bg-[var(--brand-fill)] border border-[var(--brand)] text-[var(--brand-ink)] text-xs flex items-center gap-2">
             <CheckCircle2 className="w-4 h-4 shrink-0" />
             <span>{displayError(successMsg, NOTICE_OK)}</span>
           </div>
@@ -1596,7 +1596,7 @@ export const AuthForm: React.FC<{
         {mode === 'login' && (
           <div className="pt-1 text-center">
             <Button variant="ghost" onClick={() => { resetForm(); setMode('otp_login'); }}>
-              <Smartphone className="w-3.5 h-3.5 text-cyan-400" />
+              <Smartphone className="w-3.5 h-3.5 text-[var(--brand-ink)]" />
               <span>Don't want to type your password? <strong>Use SMS or Email OTP</strong></span>
             </Button>
           </div>

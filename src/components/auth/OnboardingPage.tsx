@@ -278,7 +278,7 @@ export const OnboardingPage: React.FC = () => {
   }, [classes, currentUser.accountType]);
 
   const inputCls =
-    'w-full py-2.5 px-3.5 rounded-xl bg-slate-800 border border-slate-700 text-white text-sm placeholder-slate-500 focus:outline-none focus:border-blue-500';
+    'w-full py-2.5 px-3.5 rounded-xl bg-[var(--surface-2)] border border-[var(--line)] text-[var(--ink)] text-sm placeholder:text-[var(--muted)] focus:outline-none focus:border-[var(--brand)]';
 
   const roleCards: {
     id: UserRole;
@@ -292,57 +292,57 @@ export const OnboardingPage: React.FC = () => {
       icon: <GraduationCap className="w-6 h-6" />,
       title: 'Student',
       desc: 'Prepare for exams, PYQs, tests',
-      color: 'text-blue-400',
+      color: 'text-[var(--brand-ink)]',
     },
     {
       id: 'parent',
       icon: <Users className="w-6 h-6" />,
       title: 'Parent',
       desc: 'Monitor child progress & reports',
-      color: 'text-emerald-400',
+      color: 'text-[var(--brand-ink)]',
     },
     {
       id: 'teacher',
       icon: <UserIcon className="w-6 h-6" />,
       title: 'Teacher',
       desc: 'Create tests, answer doubts',
-      color: 'text-purple-400',
+      color: 'text-[var(--phys-ink)]',
     },
     {
       id: 'institution_admin',
       icon: <Building2 className="w-6 h-6" />,
       title: 'Institution',
       desc: 'Manage batches & students',
-      color: 'text-amber-400',
+      color: 'text-[var(--warn-ink)]',
     },
   ];
 
   const roleTitle = roleCards.find((r) => r.id === role)?.title || 'Student';
 
   return (
-    <div className="min-h-dvh bg-slate-950 text-slate-100 flex items-center justify-center p-4 font-sans">
+    <div className="stu-portal min-h-dvh bg-[var(--bg)] text-[var(--ink)] flex items-center justify-center p-4 font-sans">
       <div className="w-full max-w-lg">
         {/* Header */}
         <div className="text-center mb-6">
-          <div className="mx-auto w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-500 to-cyan-500 flex items-center justify-center shadow-lg shadow-cyan-500/30 mb-3">
-            <Sparkles className="w-7 h-7 text-white" />
+          <div className="mx-auto w-12 h-12 rounded-2xl bg-gradient-to-br from-[var(--brand)] to-[var(--brand)] flex items-center justify-center shadow-lg shadow-sm mb-3">
+            <Sparkles className="w-7 h-7 text-[var(--ink)]" />
           </div>
-          <h1 className="text-2xl font-bold text-white">
+          <h1 className="text-2xl font-bold text-[var(--ink)]">
             Welcome to School-Connect!
           </h1>
-          <p className="text-sm text-slate-400 mt-1">
+          <p className="text-sm text-[var(--muted)] mt-1">
             Let's set up your profile so we can show the right dashboard.
           </p>
-          <p className="text-xs text-slate-500 mt-2">
+          <p className="text-xs text-[var(--muted)] mt-2">
             Signed in as{' '}
-            <span className="text-cyan-300">{currentUser.email}</span>
+            <span className="text-[var(--brand-ink)]">{currentUser.email}</span>
           </p>
         </div>
 
         {/* Card */}
         <form
           onSubmit={handleFinish}
-          className="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-4 shadow-2xl"
+          className="bg-[var(--surface)] border border-[var(--line)] rounded-2xl p-5 space-y-4 shadow-2xl"
         >
           {/* Progress dots */}
           <div
@@ -354,15 +354,15 @@ export const OnboardingPage: React.FC = () => {
                 key={s}
                 className={`h-2.5 rounded-full transition-all duration-300 ${
                   step === s
-                    ? 'w-7 bg-blue-500'
+                    ? 'w-7 bg-[var(--brand-fill)]'
                     : step > s
-                      ? 'w-2.5 bg-blue-400/60'
-                      : 'w-2.5 bg-slate-700'
+                      ? 'w-2.5 bg-[var(--brand-fill)]'
+                      : 'w-2.5 bg-[var(--surface-3)]'
                 }`}
               />
             ))}
           </div>
-          <p className="text-center text-xs uppercase tracking-wide text-slate-500">
+          <p className="text-center text-xs uppercase tracking-wide text-[var(--muted)]">
             Step {step} of {TOTAL_STEPS}
           </p>
 
@@ -372,7 +372,7 @@ export const OnboardingPage: React.FC = () => {
               <div>
                 <label
                   htmlFor="onboarding-field-1"
-                  className="block text-slate-400 mb-1 text-xs font-semibold"
+                  className="block text-[var(--muted)] mb-1 text-xs font-semibold"
                 >
                   Your Name
                 </label>
@@ -388,17 +388,17 @@ export const OnboardingPage: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-slate-400 mb-2 text-xs font-semibold">
+                <label className="block text-[var(--muted)] mb-2 text-xs font-semibold">
                   Select your role
                 </label>
                 <div className="grid grid-cols-2 gap-2.5">
                   {roleCards.map((r) => (
                     <Chip selected={role === r.id} className="w-full flex-col items-start justify-start gap-1 text-left" key={r.id} onClick={() => setRole(r.id)}>
                       <div className={`mb-1.5 ${r.color}`}>{r.icon}</div>
-                      <span className="block font-bold text-white text-sm">
+                      <span className="block font-bold text-[var(--ink)] text-sm">
                         {r.title}
                       </span>
-                      <span className="text-xs text-slate-400">
+                      <span className="text-xs text-[var(--muted)]">
                         {r.desc}
                       </span>
                     </Chip>
@@ -417,7 +417,7 @@ export const OnboardingPage: React.FC = () => {
                   <div>
                     <label
                       htmlFor="onboarding-field-2"
-                      className="block text-slate-400 mb-1 text-xs font-semibold"
+                      className="block text-[var(--muted)] mb-1 text-xs font-semibold"
                     >
                       Target Exam
                     </label>
@@ -428,7 +428,7 @@ export const OnboardingPage: React.FC = () => {
                       allowNone
                       className={inputCls}
                     />
-                    <p className="mt-1 text-xs text-slate-500">
+                    <p className="mt-1 text-xs text-[var(--muted)]">
                       Exam prep (PYQ) isi exam ke liye khulega. Sirf class padhte ho? &quot;No exam&quot; chuno.
                     </p>
                   </div>
@@ -436,7 +436,7 @@ export const OnboardingPage: React.FC = () => {
                   <div>
                     <label
                       htmlFor="onboarding-field-3"
-                      className="block text-slate-400 mb-1 text-xs font-semibold"
+                      className="block text-[var(--muted)] mb-1 text-xs font-semibold"
                     >
                       Class / Standard
                     </label>
@@ -461,7 +461,7 @@ export const OnboardingPage: React.FC = () => {
                   <div>
                     <label
                       htmlFor="onboarding-field-4"
-                      className="block text-slate-400 mb-1 text-xs font-semibold"
+                      className="block text-[var(--muted)] mb-1 text-xs font-semibold"
                     >
                       Subject
                     </label>
@@ -490,7 +490,7 @@ export const OnboardingPage: React.FC = () => {
                   <div>
                     <label
                       htmlFor="onboarding-field-5"
-                      className="block text-slate-400 mb-1 text-xs font-semibold"
+                      className="block text-[var(--muted)] mb-1 text-xs font-semibold"
                     >
                       Qualifications
                     </label>
@@ -506,7 +506,7 @@ export const OnboardingPage: React.FC = () => {
                   <div>
                     <label
                       htmlFor="onboarding-field-6"
-                      className="block text-slate-400 mb-1 text-xs font-semibold"
+                      className="block text-[var(--muted)] mb-1 text-xs font-semibold"
                     >
                       Experience
                     </label>
@@ -523,8 +523,8 @@ export const OnboardingPage: React.FC = () => {
               )}
 
               {role === 'parent' && (
-                <div className="p-3 rounded-xl bg-emerald-950/30 border border-emerald-500/30">
-                  <label className="block text-emerald-300 mb-1.5 text-xs font-semibold flex items-center gap-1.5">
+                <div className="p-3 rounded-xl bg-[var(--brand-soft)] border border-[var(--brand)]">
+                  <label className="block text-[var(--brand-ink)] mb-1.5 text-xs font-semibold flex items-center gap-1.5">
                     <Hash className="w-3.5 h-3.5" /> Add your child (by
                     School-Connect ID)
                   </label>
@@ -536,7 +536,7 @@ export const OnboardingPage: React.FC = () => {
                     onChange={(e) => setParentChildId(e.target.value)}
                     className={inputCls}
                   />
-                  <p className="text-xs text-emerald-200/70 mt-1.5">
+                  <p className="text-xs text-[var(--brand-ink)] mt-1.5">
                     Saved for now — press Link ID on your Parent Mirror
                     dashboard to send the request. Your child appears once they
                     accept it. (Optional)
@@ -551,7 +551,7 @@ export const OnboardingPage: React.FC = () => {
                       "Teacher / Founder" and gets the campus console AND the
                       teaching desk. */}
                   <div>
-                    <label className="block text-slate-400 mb-1 text-xs font-semibold">
+                    <label className="block text-[var(--muted)] mb-1 text-xs font-semibold">
                       Your role in this institute
                     </label>
                     <select
@@ -567,15 +567,15 @@ export const OnboardingPage: React.FC = () => {
                         </option>
                       ))}
                     </select>
-                    <p className="text-xs leading-relaxed text-slate-400 mt-1.5">
+                    <p className="text-xs leading-relaxed text-[var(--muted)] mt-1.5">
                       {DESIGNATION_HINTS[instituteDesignation]}
                     </p>
                     {/* One question, one answer: the title on the profile
                         follows the role picked above. */}
-                    <p className="text-xs leading-relaxed text-slate-400 mt-1.5">
+                    <p className="text-xs leading-relaxed text-[var(--muted)] mt-1.5">
                       You are signing up as the{' '}
                       <span
-                        className="font-semibold text-slate-300"
+                        className="font-semibold text-[var(--ink-2)]"
                         data-designation-title=""
                       >
                         {designationTitle(instituteDesignation)}
@@ -590,7 +590,7 @@ export const OnboardingPage: React.FC = () => {
                     <div>
                       <label
                         htmlFor="onboarding-field-founder-subject"
-                        className="block text-slate-400 mb-1 text-xs font-semibold"
+                        className="block text-[var(--muted)] mb-1 text-xs font-semibold"
                       >
                         Subject you teach
                       </label>
@@ -615,7 +615,7 @@ export const OnboardingPage: React.FC = () => {
                   <div>
                     <label
                       htmlFor="onboarding-field-7"
-                      className="block text-slate-400 mb-1 text-xs font-semibold"
+                      className="block text-[var(--muted)] mb-1 text-xs font-semibold"
                     >
                       Institution Name
                     </label>
@@ -632,7 +632,7 @@ export const OnboardingPage: React.FC = () => {
                     <div>
                       <label
                         htmlFor="onboarding-field-8"
-                        className="block text-slate-400 mb-1 text-xs font-semibold"
+                        className="block text-[var(--muted)] mb-1 text-xs font-semibold"
                       >
                         Institute type
                       </label>
@@ -654,7 +654,7 @@ export const OnboardingPage: React.FC = () => {
                     <div>
                       <label
                         htmlFor="onboarding-field-9"
-                        className="block text-slate-400 mb-1 text-xs font-semibold"
+                        className="block text-[var(--muted)] mb-1 text-xs font-semibold"
                       >
                         City
                       </label>
@@ -670,7 +670,7 @@ export const OnboardingPage: React.FC = () => {
                     <div>
                       <label
                         htmlFor="onboarding-field-10"
-                        className="block text-slate-400 mb-1 text-xs font-semibold"
+                        className="block text-[var(--muted)] mb-1 text-xs font-semibold"
                       >
                         Contact Email
                       </label>
@@ -686,7 +686,7 @@ export const OnboardingPage: React.FC = () => {
                     <div>
                       <label
                         htmlFor="onboarding-field-11"
-                        className="block text-slate-400 mb-1 text-xs font-semibold"
+                        className="block text-[var(--muted)] mb-1 text-xs font-semibold"
                       >
                         Contact Phone
                       </label>
@@ -702,7 +702,7 @@ export const OnboardingPage: React.FC = () => {
                     <div>
                       <label
                         htmlFor="onboarding-field-12"
-                        className="block text-slate-400 mb-1 text-xs font-semibold"
+                        className="block text-[var(--muted)] mb-1 text-xs font-semibold"
                       >
                         Established Year
                       </label>
@@ -723,38 +723,38 @@ export const OnboardingPage: React.FC = () => {
 
           {/* STEP 3: Review */}
           {step === 3 && (
-            <div className="space-y-2 rounded-xl bg-slate-800/60 border border-slate-700 p-4 text-sm">
+            <div className="space-y-2 rounded-xl bg-[var(--surface-2)] border border-[var(--line)] p-4 text-sm">
               <div className="flex justify-between">
-                <span className="text-slate-400">Name</span>
-                <span className="text-white font-semibold">{name || '—'}</span>
+                <span className="text-[var(--muted)]">Name</span>
+                <span className="text-[var(--ink)] font-semibold">{name || '—'}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-slate-400">Role</span>
-                <span className="text-white font-semibold">{roleTitle}</span>
+                <span className="text-[var(--muted)]">Role</span>
+                <span className="text-[var(--ink)] font-semibold">{roleTitle}</span>
               </div>
               {role === 'student' && (
                 <>
                   {examEligible && (
                   <div className="flex justify-between gap-4">
-                    <span className="text-slate-400 shrink-0">Target Exam</span>
+                    <span className="text-[var(--muted)] shrink-0">Target Exam</span>
                     {/* `''` is a real answer ("no exam"), so the review step has
                         to SAY so instead of printing an empty cell. */}
-                    <span className="text-white text-right">
+                    <span className="text-[var(--ink)] text-right">
                       {targetExam || 'No exam — school / class only'}
                     </span>
                   </div>
                   )}
                   <div className="flex justify-between">
-                    <span className="text-slate-400">Class</span>
-                    <span className="text-white">{standardClass}</span>
+                    <span className="text-[var(--muted)]">Class</span>
+                    <span className="text-[var(--ink)]">{standardClass}</span>
                   </div>
                 </>
               )}
               {role === 'teacher' && (
                 <>
                   <div className="flex justify-between">
-                    <span className="text-slate-400">Subject</span>
-                    <span className="text-white">{teacherSubject}</span>
+                    <span className="text-[var(--muted)]">Subject</span>
+                    <span className="text-[var(--ink)]">{teacherSubject}</span>
                   </div>
                   {/* FIX(T-001): Qualifications and Experience are both REQUIRED on
                       step 2 (see the guards in goToStep/handleFinish) and both get
@@ -762,16 +762,16 @@ export const OnboardingPage: React.FC = () => {
                       the one screen whose whole job is "check this before you
                       finish" hid two of the three teacher fields. */}
                   <div className="flex justify-between gap-4">
-                    <span className="text-slate-400 shrink-0">
+                    <span className="text-[var(--muted)] shrink-0">
                       Qualifications
                     </span>
-                    <span className="text-white text-right break-words">
+                    <span className="text-[var(--ink)] text-right break-words">
                       {teacherQual.trim() || '—'}
                     </span>
                   </div>
                   <div className="flex justify-between gap-4">
-                    <span className="text-slate-400 shrink-0">Experience</span>
-                    <span className="text-white text-right break-words">
+                    <span className="text-[var(--muted)] shrink-0">Experience</span>
+                    <span className="text-[var(--ink)] text-right break-words">
                       {teacherExp.trim() || '—'}
                     </span>
                   </div>
@@ -780,14 +780,14 @@ export const OnboardingPage: React.FC = () => {
               {role === 'institution_admin' && (
                 <>
                   <div className="flex justify-between">
-                    <span className="text-slate-400">Institution</span>
-                    <span className="text-white">{instName || '—'}</span>
+                    <span className="text-[var(--muted)]">Institution</span>
+                    <span className="text-[var(--ink)]">{instName || '—'}</span>
                   </div>
                   {/* The role they picked decides which portal opens — so the
                       review screen has to show it. */}
                   <div className="flex justify-between gap-3">
-                    <span className="text-slate-400">Your role</span>
-                    <span className="text-white text-right">
+                    <span className="text-[var(--muted)]">Your role</span>
+                    <span className="text-[var(--ink)] text-right">
                       {designationTeaches(instituteDesignation)
                         ? `${DESIGNATION_LABELS[instituteDesignation]} — you teach here and run it`
                         : `${DESIGNATION_LABELS[instituteDesignation]} — you run the campus`}
@@ -800,8 +800,8 @@ export const OnboardingPage: React.FC = () => {
                   typo flowed silently into the dashboard stash. */}
               {role === 'parent' && (
                 <div className="flex justify-between gap-3">
-                  <span className="text-slate-400">Child ID</span>
-                  <span className="text-white font-mono text-[13px] text-right">
+                  <span className="text-[var(--muted)]">Child ID</span>
+                  <span className="text-[var(--ink)] font-mono text-[13px] text-right">
                     {parentChildId.trim()
                       ? parentChildId.trim().toUpperCase()
                       : '— skipped (link later)'}
@@ -809,19 +809,19 @@ export const OnboardingPage: React.FC = () => {
                 </div>
               )}
               {role === 'parent' && parentChildId.trim() && (
-                <p className="text-xs text-emerald-300/90 pt-1">
+                <p className="text-xs text-[var(--brand-ink)] pt-1">
                   Child ID saved — press Link ID on your dashboard to send the
                   request.
                 </p>
               )}
-              <p className="text-xs text-slate-500 pt-1">
+              <p className="text-xs text-[var(--muted)] pt-1">
                 Review your details, then finish to open your dashboard.
               </p>
             </div>
           )}
 
           {error && (
-            <div className="py-2.5 px-3 rounded-lg bg-rose-500/10 border border-rose-500/40 text-rose-300 text-xs">
+            <div className="py-2.5 px-3 rounded-lg bg-[var(--danger)] border border-[var(--danger)] text-[var(--danger)] text-xs">
               {error}
             </div>
           )}

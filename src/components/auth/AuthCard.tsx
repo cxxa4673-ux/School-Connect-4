@@ -107,12 +107,12 @@ const detectKind = detectIdentifierKind;
 // page when a focused field's font is smaller than 16px, which is how a phone
 // visitor ended up pinch-zooming out of the sign-in card after every tap.
 const inputCls =
-  'w-full min-h-12 bg-slate-800/80 border border-slate-700 rounded-xl pl-10 pr-10 py-3 text-base text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/40 focus:border-blue-500/60 transition';
-const labelCls = 'block text-sm font-semibold text-slate-300 mb-1.5';
+  'w-full min-h-12 bg-[var(--surface-2)] border border-[var(--line)] rounded-xl pl-10 pr-10 py-3 text-base text-[var(--ink)] placeholder:text-[var(--muted)] focus:outline-none focus:ring-2 focus:ring-[color:var(--brand)] focus:border-[var(--brand)] transition';
+const labelCls = 'block text-sm font-semibold text-[var(--ink-2)] mb-1.5';
 const selectCls =
-  'w-full min-h-12 bg-slate-800/80 border border-slate-700 rounded-xl px-3 py-3 text-base text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500/40';
+  'w-full min-h-12 bg-[var(--surface-2)] border border-[var(--line)] rounded-xl px-3 py-3 text-base text-[var(--ink)] focus:outline-none focus:ring-2 focus:ring-[color:var(--brand)]';
 /** Helper copy under a field. slate-400 (not 500) so it clears AA contrast on the card. */
-const hintCls = 'text-xs leading-relaxed text-slate-400 mt-1.5';
+const hintCls = 'text-xs leading-relaxed text-[var(--muted)] mt-1.5';
 
 export const AuthCard: React.FC = () => {
   const { loginAccount, registerAccount, loginWithGoogle, applyAuthResult, classes } = useApp();
@@ -610,8 +610,8 @@ export const AuthCard: React.FC = () => {
           the page's outline (one H1, H2 per section) is pinned for SEO, and this
           card is embedded in pages that already own those levels. */}
       <div>
-        <p className="text-xl font-bold tracking-tight text-slate-50">{CARD_TITLE[view][mode].title}</p>
-        <p className="mt-1 text-sm text-slate-400">{CARD_TITLE[view][mode].sub}</p>
+        <p className="text-xl font-bold tracking-tight text-[var(--ink)]">{CARD_TITLE[view][mode].title}</p>
+        <p className="mt-1 text-sm text-[var(--muted)]">{CARD_TITLE[view][mode].sub}</p>
       </div>
 
       {/* Social row — Google (real OAuth provider). */}
@@ -634,14 +634,14 @@ export const AuthCard: React.FC = () => {
           (`?dev=1` or a local dev build). A visitor just gets the button. */}
       <DevOnly>
         {getStorageMode() === 'local' && isFirebaseConfigured() && (
-          <p className="text-xs leading-relaxed text-slate-500">
+          <p className="text-xs leading-relaxed text-[var(--muted)]">
             Google login uses Firebase in this deployment. If the popup does not open, enable
             Google under Firebase Authentication → Sign-in method and add this domain in
             Authorized domains. Email + Password sign-in below is also available.
           </p>
         )}
         {getStorageMode() === 'local' && !isFirebaseConfigured() && (
-          <p className="text-xs leading-relaxed text-slate-500">
+          <p className="text-xs leading-relaxed text-[var(--muted)]">
             Google login turns on once this deployment is connected to Supabase or Firebase
             (set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY, then enable the Google provider).
             Email + Password sign-in below is also available.
@@ -652,15 +652,15 @@ export const AuthCard: React.FC = () => {
 
       {/* or divider */}
       <div className="flex items-center gap-3" aria-hidden="true">
-        <span className="h-px flex-1 bg-slate-700/70" />
-        <span className="text-xs font-semibold text-slate-500">or</span>
-        <span className="h-px flex-1 bg-slate-700/70" />
+        <span className="h-px flex-1 bg-[var(--surface-3)]" />
+        <span className="text-xs font-semibold text-[var(--muted)]">or</span>
+        <span className="h-px flex-1 bg-[var(--surface-3)]" />
       </div>
 
       {/* One message strip at a time. */}
       {error && !isRedirectMismatch && (
-        <div role="alert" aria-live="assertive" className="p-3 bg-rose-500/10 border border-rose-500/40 text-rose-300 rounded-xl text-sm flex items-start gap-2">
-          <ShieldAlert className="w-4 h-4 shrink-0 mt-px text-rose-400" />
+        <div role="alert" aria-live="assertive" className="p-3 bg-[var(--danger)] border border-[var(--danger)] text-[var(--danger)] rounded-xl text-sm flex items-start gap-2">
+          <ShieldAlert className="w-4 h-4 shrink-0 mt-px text-[var(--danger)]" />
           <span className="whitespace-pre-wrap break-words">{displayError(error)}</span>
         </div>
       )}
@@ -668,55 +668,55 @@ export const AuthCard: React.FC = () => {
           retry loop and a successful sign-in for every Google-created account
           that tries a password first (the "Gmail se login nahi ho raha" report). */}
       {error && !isRedirectMismatch && looksLikeCredentialMismatch && (
-        <p className="text-sm leading-relaxed text-slate-400">
+        <p className="text-sm leading-relaxed text-[var(--muted)]">
           Created this account with Google? Then it has no password yet — tap{' '}
-          <b className="text-slate-200">Continue with Google</b> above, or use{' '}
-          <b className="text-slate-200">Forgot password?</b> to set one and sign in here.
+          <b className="text-[var(--ink)]">Continue with Google</b> above, or use{' '}
+          <b className="text-[var(--ink)]">Forgot password?</b> to set one and sign in here.
         </p>
       )}
       {error && isRedirectMismatch && (
-        <div role="alert" aria-live="assertive" className="space-y-3 p-3 bg-rose-500/10 border border-amber-500/40 rounded-xl">
+        <div role="alert" aria-live="assertive" className="space-y-3 p-3 bg-[var(--danger)] border border-[var(--line-2)] rounded-xl">
           <div className="flex items-start gap-2">
-            <AlertTriangle className="w-4 h-4 shrink-0 mt-px text-amber-300" />
+            <AlertTriangle className="w-4 h-4 shrink-0 mt-px text-[var(--warn-ink)]" />
             <div className="space-y-2">
-              <p className="text-xs font-bold text-amber-200">
+              <p className="text-xs font-bold text-[var(--warn-ink)]">
                 {isDevPanelEnabled() ? 'Error 400: redirect_uri_mismatch' : 'Google sign-in could not be completed'}
               </p>
-              <p className="text-xs leading-relaxed text-rose-300 whitespace-pre-wrap">
+              <p className="text-xs leading-relaxed text-[var(--danger)] whitespace-pre-wrap">
                 {isDevPanelEnabled() ? error : userFacingMessage(error, GOOGLE_UNAVAILABLE)}
               </p>
             </div>
           </div>
           <DevOnly>
-          <div className="rounded-lg bg-slate-800/80 border border-slate-700 p-2.5 space-y-2">
-            <p className="text-xs font-bold text-slate-200">In URLs ko Google Cloud me add karo:</p>
+          <div className="rounded-lg bg-[var(--surface-2)] border border-[var(--line)] p-2.5 space-y-2">
+            <p className="text-xs font-bold text-[var(--ink)]">In URLs ko Google Cloud me add karo:</p>
             {!checklist.length && (
-              <p className="text-xs text-amber-200">No OAuth project URL is configured. Set VITE_SUPABASE_URL or configure Firebase first.</p>
+              <p className="text-xs text-[var(--warn-ink)]">No OAuth project URL is configured. Set VITE_SUPABASE_URL or configure Firebase first.</p>
             )}
             {checklist.map((row) => (
               <div key={row.route} className="space-y-1">
                 <div className="flex items-center gap-2">
-                  <code className="flex-1 text-xs font-mono text-cyan-300 break-all">{row.url}</code>
+                  <code className="flex-1 text-xs font-mono text-[var(--brand-ink)] break-all">{row.url}</code>
                   <Button variant="secondary" onClick={()=>handleCopy(row.url)} aria-label={`Copy ${row.route} redirect URI`}>
-                    {copied===row.url ? <CheckCircle2 className="w-3.5 h-3.5 text-emerald-300"/> : <Copy className="w-3.5 h-3.5"/>}
+                    {copied===row.url ? <CheckCircle2 className="w-3.5 h-3.5 text-[var(--brand-ink)]"/> : <Copy className="w-3.5 h-3.5"/>}
                   </Button>
                 </div>
-                <p className="text-xs text-slate-500">{row.why}</p>
+                <p className="text-xs text-[var(--muted)]">{row.why}</p>
               </div>
             ))}
-            <p className="text-xs text-slate-500">Google Cloud Console → Credentials → Web OAuth client → Authorized redirect URIs → + ADD URI → paste → SAVE → 5 min wait</p>
-            <a href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-xs text-cyan-400 hover:underline">Open Google Cloud Console <ExternalLink className="w-3 h-3"/></a>
+            <p className="text-xs text-[var(--muted)]">Google Cloud Console → Credentials → Web OAuth client → Authorized redirect URIs → + ADD URI → paste → SAVE → 5 min wait</p>
+            <a href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-xs text-[var(--brand-ink)] hover:underline">Open Google Cloud Console <ExternalLink className="w-3 h-3"/></a>
           </div>
-          <div className="rounded-lg bg-blue-500/10 border border-blue-500/20 p-2.5">
-            <p className="text-xs font-bold text-blue-300">Quick check:</p>
-            <p className="text-xs leading-relaxed text-blue-100/90">
+          <div className="rounded-lg bg-[var(--brand-fill)] border border-[var(--brand)] p-2.5">
+            <p className="text-xs font-bold text-[var(--brand-ink)]">Quick check:</p>
+            <p className="text-xs leading-relaxed text-[var(--brand-ink)]">
               Supabase Dashboard → Authentication → Providers → Google me Client ID/Secret sahi hai?
               Authorized JavaScript origins me{originList.length ? ` ${originList.join(', ')}` : ' is site ka domain'} bhi add hona chahiye.
             </p>
           </div>
           </DevOnly>
-          <div className="rounded-lg bg-emerald-500/10 border border-emerald-500/20 p-2">
-            <p className="text-xs leading-relaxed text-emerald-200">
+          <div className="rounded-lg bg-[var(--brand-fill)] border border-[var(--brand)] p-2">
+            <p className="text-xs leading-relaxed text-[var(--brand-ink)]">
               {isDevPanelEnabled()
                 ? 'Jab tak Google sign-in thik nahi hota, email + password se login kar sakte ho.'
                 : 'Email + Password se sign in kar sakte ho, ya Google sign-in dobara try karo.'}
@@ -725,8 +725,8 @@ export const AuthCard: React.FC = () => {
         </div>
       )}
       {!error && notice && (
-        <div role="status" aria-live="polite" className="p-3 bg-emerald-500/10 border border-emerald-500/40 text-emerald-300 rounded-xl text-sm flex items-start gap-2">
-          <CheckCircle2 className="w-4 h-4 shrink-0 mt-px text-emerald-300" />
+        <div role="status" aria-live="polite" className="p-3 bg-[var(--brand-fill)] border border-[var(--brand)] text-[var(--brand-ink)] rounded-xl text-sm flex items-start gap-2">
+          <CheckCircle2 className="w-4 h-4 shrink-0 mt-px text-[var(--brand-ink)]" />
           <span>{notice}</span>
         </div>
       )}
@@ -747,7 +747,7 @@ export const AuthCard: React.FC = () => {
           {/* Auto-detecting identifier */}
           <div>
             <div className="relative">
-              <Smartphone className="w-4 h-4 text-cyan-400 absolute left-3 top-1/2 -translate-y-1/2" />
+              <Smartphone className="w-4 h-4 text-[var(--brand-ink)] absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 ref={identifierRef}
                 aria-label="Email or mobile number"
@@ -798,11 +798,11 @@ export const AuthCard: React.FC = () => {
               <span className={labelCls} id="ac-entry-label">Joining as</span>
               <div className="grid grid-cols-2 gap-2 -mt-2" role="group" aria-labelledby="ac-entry-label">
                 <Chip selected={entryType === 'independent'} className="flex-col w-full gap-1 min-h-14!" onClick={() => setEntryType('independent')}>
-                  <Users className={`w-4 h-4 ${entryType === 'independent' ? 'text-blue-400' : 'text-slate-500'}`} />
+                  <Users className={`w-4 h-4 ${entryType === 'independent' ? 'text-[var(--brand-ink)]' : 'text-[var(--muted)]'}`} />
                   Independent
                 </Chip>
                 <Chip selected={entryType === 'institution'} className="flex-col w-full gap-1 min-h-14!" onClick={() => setEntryType('institution')}>
-                  <Building2 className="w-4 h-4 text-amber-300" />
+                  <Building2 className="w-4 h-4 text-[var(--warn-ink)]" />
                   Institution
                 </Chip>
               </div>
@@ -978,7 +978,7 @@ export const AuthCard: React.FC = () => {
                     <p className={hintCls}>
                       You are signing up as the{' '}
                       <span
-                        className="font-semibold text-slate-300"
+                        className="font-semibold text-[var(--ink-2)]"
                         data-designation-title=""
                       >
                         {designationTitle(instituteDesignation)}
@@ -1091,7 +1091,7 @@ export const AuthCard: React.FC = () => {
           {/* Auto-detecting identifier */}
           <div>
             <div className="relative">
-              <Mail className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
+              <Mail className="w-4 h-4 text-[var(--muted)] absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 ref={identifierRef}
                 aria-label="Email or mobile number"
@@ -1123,7 +1123,7 @@ export const AuthCard: React.FC = () => {
           {/* Password (both modes) */}
           <div>
             <div className="relative">
-              <Lock className="pointer-events-none w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
+              <Lock className="pointer-events-none w-4 h-4 text-[var(--muted)] absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 aria-label={mode === 'signup' ? 'Password (min 8 chars, letter + number)' : 'Password'}
                 name="password"
@@ -1140,7 +1140,7 @@ export const AuthCard: React.FC = () => {
               variant="ghost"
               type="button"
               data-glyph-cell="password-toggle"
-              className="absolute right-1.5 top-1/2 -translate-y-1/2 h-10 w-10 rounded-lg text-slate-400 hover:bg-slate-700 hover:text-slate-200 transition"
+              className="absolute right-1.5 top-1/2 -translate-y-1/2 h-10 w-10 rounded-lg text-[var(--muted)] hover:bg-[var(--surface-3)] hover:text-[var(--ink)] transition"
               onClick={() => setShowPassword((v) => !v)}
               aria-label={showPassword ? 'Hide password' : 'Show password'}
             >
@@ -1148,7 +1148,7 @@ export const AuthCard: React.FC = () => {
             </Button>
             </div>
             {mode === 'signup' && (
-              <p className={`text-xs leading-relaxed mt-1.5 ${password && !strength.valid ? 'text-amber-300' : 'text-slate-400'}`}>
+              <p className={`text-xs leading-relaxed mt-1.5 ${password && !strength.valid ? 'text-[var(--warn-ink)]' : 'text-[var(--muted)]'}`}>
                 {password
                   ? (strength.valid ? 'Strong enough.' : strength.message)
                   // QA-STU-02: the label said 8 while this hint promised 6 — the
@@ -1161,7 +1161,7 @@ export const AuthCard: React.FC = () => {
           {/* Confirm password (signup) */}
           {mode === 'signup' && (
             <div className="relative">
-              <Lock className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
+              <Lock className="w-4 h-4 text-[var(--muted)] absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 aria-label="Confirm password"
                 type={showPassword ? 'text' : 'password'}
@@ -1210,7 +1210,7 @@ export const AuthCard: React.FC = () => {
       {view === 'login-otp' && (
         <>
           {loginOtpDevCode && (
-            <div className="p-3 rounded-lg bg-amber-500/10 border border-amber-500/25 text-amber-200 text-xs flex items-center justify-between gap-2">
+            <div className="p-3 rounded-lg bg-[var(--warn-ink)] border border-[var(--line-2)] text-[var(--warn-ink)] text-xs flex items-center justify-between gap-2">
               <span>
                 {isDevPanelEnabled()
                   ? 'Demo inbox — no real email is sent here. Your code:'
@@ -1226,7 +1226,7 @@ export const AuthCard: React.FC = () => {
             </div>
           )}
           <form onSubmit={handleVerifyEmailLoginCode} className="space-y-4">
-            <div className="flex items-center justify-between gap-2 rounded-lg bg-slate-800/80 border border-slate-700/60 p-2 text-xs text-slate-300">
+            <div className="flex items-center justify-between gap-2 rounded-lg bg-[var(--surface-2)] border border-[var(--line)] p-2 text-xs text-[var(--ink-2)]">
               <span className="truncate">Code sent to <strong>{identifier.trim()}</strong></span>
               <Button
                 variant="ghost"
@@ -1239,13 +1239,13 @@ export const AuthCard: React.FC = () => {
                 Change
               </Button>
             </div>
-            <p className="text-xs text-slate-400 leading-relaxed">
+            <p className="text-xs text-[var(--muted)] leading-relaxed">
               Not in your inbox within a minute? Check the <strong>Spam / Junk</strong> folder.
             </p>
             <div>
               <label className={labelCls} htmlFor="ac-login-otp-code">6-digit email sign-in code</label>
               <div className="relative">
-                <KeyRound className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
+                <KeyRound className="w-4 h-4 text-[var(--muted)] absolute left-3 top-1/2 -translate-y-1/2" />
                 <input
                   id="ac-login-otp-code"
                   aria-label="6-digit email sign-in code"
@@ -1299,7 +1299,7 @@ export const AuthCard: React.FC = () => {
               this chip. It matters in Supabase mode too: a preview deployment
               with no EMAIL_API_KEY can confirm a sign-up with it end-to-end. */}
           {devCode && (
-            <div className="p-3 rounded-lg bg-amber-500/10 border border-amber-500/25 text-amber-200 text-xs flex items-center justify-between gap-2">
+            <div className="p-3 rounded-lg bg-[var(--warn-ink)] border border-[var(--line-2)] text-[var(--warn-ink)] text-xs flex items-center justify-between gap-2">
               <span>
                 {isDevPanelEnabled()
                   ? 'Demo inbox — no real email is sent here. Your code:'
@@ -1315,7 +1315,7 @@ export const AuthCard: React.FC = () => {
               6-digit code for {identifier.trim()}
             </label>
             <div className="relative">
-              <KeyRound className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
+              <KeyRound className="w-4 h-4 text-[var(--muted)] absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 id="ac-confirm-code"
                 type="text"
@@ -1331,7 +1331,7 @@ export const AuthCard: React.FC = () => {
             </div>
           </div>
 
-          <p className="text-xs text-slate-400 leading-relaxed">
+          <p className="text-xs text-[var(--muted)] leading-relaxed">
             Not there within 2–3 minutes? Check the <strong>Spam / Junk</strong> folder, then tap
             “Send the code again”. A Gmail address you signed up with Google can also use
             “Continue with Google” — no code needed.
@@ -1360,7 +1360,7 @@ export const AuthCard: React.FC = () => {
           {!resetSent ? (
             <form onSubmit={handleRequestReset} className="space-y-4">
               <div className="relative">
-                <Mail className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
+                <Mail className="w-4 h-4 text-[var(--muted)] absolute left-3 top-1/2 -translate-y-1/2" />
                 <input
                   aria-label="Email"
                   type="email"
@@ -1379,7 +1379,7 @@ export const AuthCard: React.FC = () => {
           ) : (
             <form onSubmit={handleReset} className="space-y-4">
               <div className="relative">
-                <KeyRound className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
+                <KeyRound className="w-4 h-4 text-[var(--muted)] absolute left-3 top-1/2 -translate-y-1/2" />
                 <input
                   aria-label="6-digit code"
                   type="text"
@@ -1393,7 +1393,7 @@ export const AuthCard: React.FC = () => {
                 />
               </div>
               <div className="relative">
-                <Lock className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
+                <Lock className="w-4 h-4 text-[var(--muted)] absolute left-3 top-1/2 -translate-y-1/2" />
                 <input
                   aria-label="New password (min 8 chars, letter + number)"
                   type="password"

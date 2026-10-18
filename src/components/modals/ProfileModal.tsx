@@ -105,9 +105,9 @@ const INSTITUTION_TYPES: Institution['type'][] = [
 /** `SC-INS-1234` — the shape every institution ID is issued in. */
 
 const labelCls =
-  'block text-xs font-bold text-slate-400 uppercase tracking-wider mb-1';
+  'block text-xs font-bold text-[var(--muted)] uppercase tracking-wider mb-1';
 const inputCls =
-  'w-full py-2 px-3 rounded-lg bg-slate-900 border border-slate-700 text-white text-xs placeholder-slate-500 focus:outline-none focus:border-blue-500';
+  'w-full py-2 px-3 rounded-lg bg-[var(--surface)] border border-[var(--line)] text-[var(--ink)] text-xs placeholder:text-[var(--muted)] focus:outline-none focus:border-[var(--brand)]';
 
 export const ProfileModal: React.FC = () => {
   const themeContext = useOptionalTheme();
@@ -803,37 +803,37 @@ export const ProfileModal: React.FC = () => {
     { icon: React.ReactNode; title: string }
   > = {
     student: {
-      icon: <GraduationCap className="w-4 h-4 text-blue-400" />,
+      icon: <GraduationCap className="w-4 h-4 text-[var(--brand-ink)]" />,
       title: 'Student Details',
     },
     parent: {
-      icon: <Users className="w-4 h-4 text-emerald-400" />,
+      icon: <Users className="w-4 h-4 text-[var(--brand-ink)]" />,
       title: 'Parent Details',
     },
     teacher: {
-      icon: <BookOpen className="w-4 h-4 text-violet-400" />,
+      icon: <BookOpen className="w-4 h-4 text-[var(--phys-ink)]" />,
       title: 'Teacher Details',
     },
     institution_admin: {
-      icon: <Landmark className="w-4 h-4 text-amber-400" />,
+      icon: <Landmark className="w-4 h-4 text-[var(--warn-ink)]" />,
       title: 'Administrator Details',
     },
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-end justify-center p-0 select-none overflow-hidden sm:items-center sm:p-4 sm:overflow-y-auto">
+    <div className="stu-portal fixed inset-0 z-50 bg-[rgba(30,42,35,0.55)] backdrop-blur-sm flex items-end justify-center p-0 select-none overflow-hidden sm:items-center sm:p-4 sm:overflow-y-auto">
       <AccessibleDialog
         aria-label="My School-Connect Profile"
         onClose={() => setIsProfileModalOpen(false)}
         dismissible={!(deleteLoading || deleteSending || pwLoading || linkBusy)}
-        className="safe-area-pb max-h-[92dvh] w-full max-w-md overflow-y-auto rounded-t-2xl border border-slate-700 bg-slate-900 p-4 space-y-5 shadow-2xl animate-scaleUp sm:my-auto sm:max-h-none sm:rounded-2xl sm:p-6"
+        className="safe-area-pb max-h-[92dvh] w-full max-w-md overflow-y-auto rounded-t-2xl border border-[var(--line)] bg-[var(--surface)] p-4 space-y-5 shadow-2xl animate-scaleUp sm:my-auto sm:max-h-none sm:rounded-2xl sm:p-6"
       >
-        <div className="mx-auto -mt-1 h-1 w-10 rounded-full bg-slate-600 sm:hidden" aria-hidden="true" />
+        <div className="mx-auto -mt-1 h-1 w-10 rounded-full bg-[var(--surface-2)] sm:hidden" aria-hidden="true" />
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-slate-800 pb-3">
+        <div className="flex items-center justify-between border-b border-[var(--line)] pb-3">
           <div className="flex items-center gap-2">
-            <User className="w-5 h-5 text-blue-400" />
-            <h2 className="text-sm font-bold text-white">
+            <User className="w-5 h-5 text-[var(--brand-ink)]" />
+            <h2 className="text-sm font-bold text-[var(--ink)]">
               My School-Connect Profile
             </h2>
           </div>
@@ -846,29 +846,29 @@ export const ProfileModal: React.FC = () => {
         </div>
 
         {/* User Card */}
-        <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 flex items-center gap-3.5">
+        <div className="p-4 rounded-xl bg-[var(--bg)] border border-[var(--line)] flex items-center gap-3.5">
           <img
             src={avatarSrc(isEditing ? draft.avatar : currentUser.avatar)}
             alt={currentUser.name}
-            className="w-14 h-14 rounded-full object-cover border-2 border-blue-500/50"
+            className="w-14 h-14 rounded-full object-cover border-2 border-[var(--brand)]"
           />
           <div className="flex-1 min-w-0">
-            <h3 className="text-base font-bold text-white truncate">
+            <h3 className="text-base font-bold text-[var(--ink)] truncate">
               {currentUser.name}
             </h3>
-            <span className="text-xs text-blue-400 font-semibold capitalize block">
+            <span className="text-xs text-[var(--brand-ink)] font-semibold capitalize block">
               {currentUser.role.replace('_', ' ')}
             </span>
             {currentUser.email ? (
               <a
                 href={`mailto:${currentUser.email}`}
-                className="text-xs text-slate-400 font-mono truncate block hover:text-cyan-300 transition"
+                className="text-xs text-[var(--muted)] font-mono truncate block hover:text-[var(--brand-ink)] transition"
                 title={`Email ${currentUser.email}`}
               >
                 {currentUser.email}
               </a>
             ) : (
-              <span className="text-xs text-slate-500 font-mono truncate block">
+              <span className="text-xs text-[var(--muted)] font-mono truncate block">
                 No email added
               </span>
             )}
@@ -888,10 +888,10 @@ export const ProfileModal: React.FC = () => {
         {/* The mobile header intentionally carries only navigation + account.
             Theme selection lives here, where it does not compete for 320px of
             top-bar width. Desktop keeps its one-click navbar toggle. */}
-        <section className="rounded-xl bg-slate-950 p-3 md:hidden" aria-labelledby="mobile-appearance-heading">
+        <section className="rounded-xl bg-[var(--bg)] p-3 md:hidden" aria-labelledby="mobile-appearance-heading">
           <div className="mb-2 flex items-center justify-between gap-3">
-            <h3 id="mobile-appearance-heading" className="text-sm font-bold text-slate-200">Appearance</h3>
-            <span className="text-sm capitalize text-slate-400">{theme}</span>
+            <h3 id="mobile-appearance-heading" className="text-sm font-bold text-[var(--ink)]">Appearance</h3>
+            <span className="text-sm capitalize text-[var(--muted)]">{theme}</span>
           </div>
           <div className="grid grid-cols-2 gap-2">
             <Button variant={theme === 'dark' ? 'primary' : 'secondary'} fullWidth aria-pressed={theme === 'dark'} onClick={() => setTheme('dark')}>
@@ -905,17 +905,17 @@ export const ProfileModal: React.FC = () => {
 
         {/* Demo Mode Role Switcher Bar (Gated exclusively to demo sessions so real users never see it) */}
         {canSwitchRoles() && isDemoUser(currentUser) && (
-          <div className="p-3 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
+          <div className="p-3 rounded-xl bg-[var(--bg)] border border-[var(--line)] space-y-2">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold text-slate-300 uppercase tracking-wider flex items-center gap-1.5">
-                <Sparkles className="w-3.5 h-3.5 text-cyan-400" />
+              <span className="text-xs font-bold text-[var(--ink-2)] uppercase tracking-wider flex items-center gap-1.5">
+                <Sparkles className="w-3.5 h-3.5 text-[var(--brand-ink)]" />
                 <span>Switch Role / Preview Persona</span>
               </span>
-              <span className="text-xs px-2 py-0.5 rounded-full bg-blue-500/20 text-blue-300 font-semibold border border-blue-500/30">
+              <span className="text-xs px-2 py-0.5 rounded-full bg-[var(--brand-fill)] text-[var(--brand-ink)] font-semibold border border-[var(--brand)]">
                 Demo Mode
               </span>
             </div>
-            <p className="text-xs text-slate-400 leading-snug">
+            <p className="text-xs text-[var(--muted)] leading-snug">
               Tap any role to immediately switch your active profile and inspect its portal:
             </p>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-0.5">
@@ -925,38 +925,38 @@ export const ProfileModal: React.FC = () => {
                   label: 'Student',
                   name: 'Aarav',
                   icon: GraduationCap,
-                  color: 'text-cyan-400',
-                  activeClass: 'border-cyan-500 bg-cyan-950/40 text-cyan-200 ring-1 ring-cyan-500/50 shadow-sm shadow-cyan-500/20',
-                  badgeBg: 'bg-cyan-500/20 text-cyan-300',
+                  color: 'text-[var(--brand-ink)]',
+                  activeClass: 'border-[var(--brand)] bg-[var(--brand-soft)] text-[var(--brand-ink)] ring-1 ring-[color:var(--brand)] shadow-sm shadow-sm',
+                  badgeBg: 'bg-[var(--brand-fill)] text-[var(--brand-ink)]',
                 },
                 {
                   id: 'parent' as UserRole,
                   label: 'Parent',
                   name: 'Rajesh',
                   icon: Users,
-                  color: 'text-emerald-400',
-                  activeClass: 'border-emerald-500 bg-emerald-950/40 text-emerald-200 ring-1 ring-emerald-500/50 shadow-sm shadow-emerald-500/20',
-                  badgeBg: 'bg-emerald-500/20 text-emerald-300',
+                  color: 'text-[var(--brand-ink)]',
+                  activeClass: 'border-[var(--brand)] bg-[var(--brand-soft)] text-[var(--brand-ink)] ring-1 ring-[color:var(--brand)] shadow-sm shadow-sm',
+                  badgeBg: 'bg-[var(--brand-fill)] text-[var(--brand-ink)]',
                 },
                 {
                   id: 'teacher' as UserRole,
                   label: 'Teacher',
                   name: 'Dr. Rao',
                   icon: BookOpen,
-                  color: 'text-purple-400',
-                  // `text-purple-200` existed only here; the ramp's purple step is
+                  color: 'text-[var(--phys-ink)]',
+                  // `text-[var(--phys-ink)]` existed only here; the ramp's purple step is
                   // `purple-300` (still ~9:1 on the purple-950 tint).
-                  activeClass: 'border-purple-500 bg-purple-950/40 text-purple-300 ring-1 ring-purple-500/50 shadow-sm shadow-purple-500/20',
-                  badgeBg: 'bg-purple-500/20 text-purple-300',
+                  activeClass: 'border-[var(--phys)] bg-[var(--phys-soft)] text-[var(--phys-ink)] ring-1 ring-[color:var(--phys)] shadow-sm shadow-sm',
+                  badgeBg: 'bg-[var(--phys)] text-[var(--phys-ink)]',
                 },
                 {
                   id: 'institution_admin' as UserRole,
                   label: 'Admin',
                   name: 'Dir. Verma',
                   icon: Building2,
-                  color: 'text-amber-400',
-                  activeClass: 'border-amber-500 bg-amber-950/40 text-amber-200 ring-1 ring-amber-500/50 shadow-sm shadow-amber-500/20',
-                  badgeBg: 'bg-amber-500/20 text-amber-300',
+                  color: 'text-[var(--warn-ink)]',
+                  activeClass: 'border-[var(--line-2)] bg-[var(--warn-soft)] text-[var(--warn-ink)] ring-1 ring-[color:var(--line-2)] shadow-sm shadow-sm',
+                  badgeBg: 'bg-[var(--warn-ink)] text-[var(--warn-ink)]',
                 },
               ].map((r) => {
                 const Icon = r.icon;
@@ -973,7 +973,7 @@ export const ProfileModal: React.FC = () => {
                     aria-label={`Switch to ${r.label} persona`}
                   >
                     <div className="flex items-center justify-between w-full">
-                      <Icon className={`w-4 h-4 ${isSelected ? r.color : 'text-slate-400'}`} />
+                      <Icon className={`w-4 h-4 ${isSelected ? r.color : 'text-[var(--muted)]'}`} />
                       {isSelected ? (
                         <span className={`text-xs font-bold px-1.5 py-0.2 rounded ${r.badgeBg}`}>
                           Active
@@ -981,8 +981,8 @@ export const ProfileModal: React.FC = () => {
                       ) : null}
                     </div>
                     <div className="min-w-0">
-                      <span className="text-xs font-bold block truncate text-white">{r.label}</span>
-                      <span className="text-xs text-slate-400 truncate block">{r.name}</span>
+                      <span className="text-xs font-bold block truncate text-[var(--ink)]">{r.label}</span>
+                      <span className="text-xs text-[var(--muted)] truncate block">{r.name}</span>
                     </div>
                   </Button>
                 );
@@ -990,10 +990,10 @@ export const ProfileModal: React.FC = () => {
             </div>
 
             {/* Platform Admin Console Quick Link */}
-            <div className="pt-2 border-t border-slate-800/80 flex items-center justify-between gap-2">
-              <div className="flex items-center gap-1.5 text-xs text-slate-300">
-                <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
-                <span className="font-semibold text-emerald-300">Platform Admin Panel</span>
+            <div className="pt-2 border-t border-[var(--line)] flex items-center justify-between gap-2">
+              <div className="flex items-center gap-1.5 text-xs text-[var(--ink-2)]">
+                <ShieldCheck className="w-4 h-4 text-[var(--brand-ink)] shrink-0" />
+                <span className="font-semibold text-[var(--brand-ink)]">Platform Admin Panel</span>
               </div>
               <Button variant="ghost"
                 type="button"
@@ -1002,7 +1002,7 @@ export const ProfileModal: React.FC = () => {
                   setCurrentView('admin-console');
                 }}
               >
-                <span className="text-emerald-300">Open Admin Console</span>
+                <span className="text-[var(--brand-ink)]">Open Admin Console</span>
                 <ChevronRight className="w-3 h-3" />
               </Button>
             </div>
@@ -1010,8 +1010,8 @@ export const ProfileModal: React.FC = () => {
         )}
 
         {/* Unique School-Connect ID Display & Copy */}
-        <div className="p-3.5 rounded-xl bg-blue-950/40 border border-blue-500/40 space-y-1.5">
-          <span className="text-xs font-bold text-blue-300 uppercase tracking-wider block">
+        <div className="p-3.5 rounded-xl bg-[var(--brand-soft)] border border-[var(--brand)] space-y-1.5">
+          <span className="text-xs font-bold text-[var(--brand-ink)] uppercase tracking-wider block">
             Your Unique School-Connect ID
             {role === 'parent'
               ? ' (linking uses your CHILD’s Student ID, not this one)'
@@ -1020,8 +1020,8 @@ export const ProfileModal: React.FC = () => {
                 : ' (Share with Parents / Coaching)'}
             :
           </span>
-          <div className="flex items-center justify-between bg-slate-900 p-2 rounded-lg border border-slate-700">
-            <span className="font-mono font-bold text-sm text-emerald-400 tracking-wider">
+          <div className="flex items-center justify-between bg-[var(--surface)] p-2 rounded-lg border border-[var(--line)]">
+            <span className="font-mono font-bold text-sm text-[var(--brand-ink)] tracking-wider">
               {currentUser.schoolConnectId}
             </span>
             <Button variant="primary"
@@ -1040,9 +1040,9 @@ export const ProfileModal: React.FC = () => {
         {/* --------------------------------------------------------------- */}
         {/* Contact details — attach the missing email / mobile number        */}
         {/* --------------------------------------------------------------- */}
-        <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-3">
-          <div className="flex items-center gap-2 text-xs font-bold text-slate-200">
-            <Smartphone className="w-4 h-4 text-cyan-400" />
+        <div className="p-4 rounded-xl bg-[var(--bg)] border border-[var(--line)] space-y-3">
+          <div className="flex items-center gap-2 text-xs font-bold text-[var(--ink)]">
+            <Smartphone className="w-4 h-4 text-[var(--brand-ink)]" />
             <span>Contact details</span>
           </div>
 
@@ -1050,21 +1050,21 @@ export const ProfileModal: React.FC = () => {
             <div>
               <span className={labelCls}>Email</span>
               {currentUser.email ? (
-                <p className="text-slate-200 font-mono truncate">
+                <p className="text-[var(--ink)] font-mono truncate">
                   {currentUser.email}
                 </p>
               ) : (
-                <p className="text-slate-500">Not added yet</p>
+                <p className="text-[var(--muted)]">Not added yet</p>
               )}
             </div>
             <div>
               <span className={labelCls}>Mobile</span>
               {currentUser.phone ? (
-                <p className="text-slate-200 font-mono truncate">
+                <p className="text-[var(--ink)] font-mono truncate">
                   {currentUser.phone}
                 </p>
               ) : (
-                <p className="text-slate-500">Not added yet</p>
+                <p className="text-[var(--muted)]">Not added yet</p>
               )}
             </div>
           </div>
@@ -1076,7 +1076,7 @@ export const ProfileModal: React.FC = () => {
               say why, which reads as an oversight rather than a decision. State
               the reason, and point at what this section does allow. */}
           {currentUser.email && !linkKind && (
-            <p className="text-xs text-slate-500 leading-relaxed">
+            <p className="text-xs text-[var(--muted)] leading-relaxed">
               Your email is your sign-in identifier, so it cannot be edited
               here. A mobile number or an email you have not added yet can be
               linked below and verified with a 6-digit code.
@@ -1084,7 +1084,7 @@ export const ProfileModal: React.FC = () => {
           )}
 
           {linkOk && (
-            <div className="p-2.5 rounded-lg bg-emerald-500/10 border border-emerald-500/40 text-emerald-300 text-xs flex items-center gap-2">
+            <div className="p-2.5 rounded-lg bg-[var(--brand-fill)] border border-[var(--brand)] text-[var(--brand-ink)] text-xs flex items-center gap-2">
               <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
               {linkOk}
             </div>
@@ -1097,7 +1097,7 @@ export const ProfileModal: React.FC = () => {
                   type="button"
                   onClick={() => startLink('email')}
                 >
-                  <Mail className="w-3.5 h-3.5 text-blue-400" />
+                  <Mail className="w-3.5 h-3.5 text-[var(--brand-ink)]" />
                   Add email address
                 </Button>
               )}
@@ -1106,7 +1106,7 @@ export const ProfileModal: React.FC = () => {
                   type="button"
                   onClick={() => startLink('phone')}
                 >
-                  <Smartphone className="w-3.5 h-3.5 text-cyan-400" />
+                  <Smartphone className="w-3.5 h-3.5 text-[var(--brand-ink)]" />
                   Add mobile number
                 </Button>
               )}
@@ -1116,7 +1116,7 @@ export const ProfileModal: React.FC = () => {
           {linkKind && (
             <div className="space-y-2">
               {linkDev && linkStage === 'code' && (
-                <div className="p-2.5 rounded-lg bg-amber-500/10 border border-amber-500/25 text-amber-200 text-xs flex items-center justify-between gap-2">
+                <div className="p-2.5 rounded-lg bg-[var(--warn-ink)] border border-[var(--line-2)] text-[var(--warn-ink)] text-xs flex items-center justify-between gap-2">
                   <span>
                     {isDevPanelEnabled()
                       ? `Demo inbox — no real ${linkKind === 'email' ? 'email' : 'SMS'} is sent. Your code:`
@@ -1187,7 +1187,7 @@ export const ProfileModal: React.FC = () => {
               )}
 
               {linkErr && (
-                <p className="text-xs text-rose-300">{linkErr}</p>
+                <p className="text-xs text-[var(--danger)]">{linkErr}</p>
               )}
 
               <Button variant="ghost"
@@ -1203,9 +1203,9 @@ export const ProfileModal: React.FC = () => {
         {/* --------------------------------------------------------------- */}
         {/* Role-specific profile — editable                                  */}
         {/* --------------------------------------------------------------- */}
-        <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-3">
+        <div className="p-4 rounded-xl bg-[var(--bg)] border border-[var(--line)] space-y-3">
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2 text-xs font-bold text-slate-200">
+            <div className="flex items-center gap-2 text-xs font-bold text-[var(--ink)]">
               {roleMeta[role].icon}
               <span>{roleMeta[role].title}</span>
             </div>
@@ -1215,7 +1215,7 @@ export const ProfileModal: React.FC = () => {
             <div
               role="status"
               aria-live="polite"
-              className="text-xs text-slate-300 space-y-2"
+              className="text-xs text-[var(--ink-2)] space-y-2"
             >
               <p>{saveMessage}</p>
               {getStorageMode() === 'supabase' &&
@@ -1327,7 +1327,7 @@ export const ProfileModal: React.FC = () => {
                 {showsField('bio') && currentUser.bio && (
                   <div className="col-span-2">
                     <span className={labelCls}>Bio</span>
-                    <p className="text-slate-300 leading-relaxed">
+                    <p className="text-[var(--ink-2)] leading-relaxed">
                       {currentUser.bio}
                     </p>
                   </div>
@@ -1377,39 +1377,39 @@ export const ProfileModal: React.FC = () => {
               {/* ---- Derived, read-only summaries ---- */}
               <div className="mt-3 space-y-3">
                 {role === 'student' && (
-                  <section className="rounded-xl border border-slate-800 bg-slate-900/60 p-3">
-                    <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2.5">
+                  <section className="rounded-xl border border-[var(--line)] bg-[var(--surface)] p-3">
+                    <h4 className="text-xs font-bold uppercase tracking-wider text-[var(--muted)] mb-2.5">
                       Academic Snapshot
                     </h4>
                     <div className="grid grid-cols-3 gap-2 text-center">
-                      <div className="rounded-lg bg-slate-950/60 py-2">
-                        <div className="text-lg font-bold text-white">
+                      <div className="rounded-lg bg-[var(--bg)] py-2">
+                        <div className="text-lg font-bold text-[var(--ink)]">
                           {academics.accuracy === null
                             ? '—'
                             : `${academics.accuracy}%`}
                         </div>
-                        <div className="text-xs text-slate-500">
+                        <div className="text-xs text-[var(--muted)]">
                           Accuracy
                         </div>
                       </div>
-                      <div className="rounded-lg bg-slate-950/60 py-2">
-                        <div className="text-lg font-bold text-white">
+                      <div className="rounded-lg bg-[var(--bg)] py-2">
+                        <div className="text-lg font-bold text-[var(--ink)]">
                           {academics.testsTaken}
                         </div>
-                        <div className="text-xs text-slate-500">Tests</div>
+                        <div className="text-xs text-[var(--muted)]">Tests</div>
                       </div>
-                      <div className="rounded-lg bg-slate-950/60 py-2">
-                        <div className="text-lg font-bold text-white">
+                      <div className="rounded-lg bg-[var(--bg)] py-2">
+                        <div className="text-lg font-bold text-[var(--ink)]">
                           {academics.bestPercentile === null
                             ? '—'
                             : academics.bestPercentile}
                         </div>
-                        <div className="text-xs text-slate-500">
+                        <div className="text-xs text-[var(--muted)]">
                           Best %ile
                         </div>
                       </div>
                     </div>
-                    <p className="mt-2 text-xs text-slate-500">
+                    <p className="mt-2 text-xs text-[var(--muted)]">
                       Computed from your own attempts — nothing here is seeded
                       or shared.
                     </p>
@@ -1417,12 +1417,12 @@ export const ProfileModal: React.FC = () => {
                 )}
 
                 {role === 'student' && (
-                  <section className="rounded-xl border border-slate-800 bg-slate-900/60 p-3">
-                    <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">
+                  <section className="rounded-xl border border-[var(--line)] bg-[var(--surface)] p-3">
+                    <h4 className="text-xs font-bold uppercase tracking-wider text-[var(--muted)] mb-2">
                       Today&apos;s Goals
                     </h4>
                     {goalsToday.length === 0 ? (
-                      <p className="text-xs text-slate-500">
+                      <p className="text-xs text-[var(--muted)]">
                         No goals set for today.
                       </p>
                     ) : (
@@ -1434,21 +1434,21 @@ export const ProfileModal: React.FC = () => {
                           >
                             <span
                               className={`h-1.5 w-1.5 rounded-full shrink-0 ${
-                                g.isDone ? 'bg-emerald-400' : 'bg-slate-600'
+                                g.isDone ? 'bg-[var(--brand-fill)]' : 'bg-[var(--surface-2)]'
                               }`}
                             />
                             <span
                               className={
                                 g.isDone
-                                  ? 'text-slate-500 line-through'
-                                  : 'text-slate-300'
+                                  ? 'text-[var(--muted)] line-through'
+                                  : 'text-[var(--ink-2)]'
                               }
                             >
                               {g.title}
                             </span>
                           </div>
                         ))}
-                        <p className="pt-1 text-xs text-slate-500">
+                        <p className="pt-1 text-xs text-[var(--muted)]">
                           {goalsToday.filter((g) => g.isDone).length}/
                           {goalsToday.length} done today
                         </p>
@@ -1458,13 +1458,13 @@ export const ProfileModal: React.FC = () => {
                 )}
 
                 {isParent && (
-                  <section className="rounded-xl border border-slate-800 bg-slate-900/60 p-3">
-                    <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2.5">
+                  <section className="rounded-xl border border-[var(--line)] bg-[var(--surface)] p-3">
+                    <h4 className="text-xs font-bold uppercase tracking-wider text-[var(--muted)] mb-2.5">
                       Linked Children
                     </h4>
                     {!currentUser.linkedChildIds?.length ? (
                       <div className="flex items-center justify-between gap-2">
-                        <p className="text-xs text-slate-500">
+                        <p className="text-xs text-[var(--muted)]">
                           No linked children yet. Send a request with the
                           child&apos;s School-Connect ID.
                         </p>
@@ -1484,13 +1484,13 @@ export const ProfileModal: React.FC = () => {
                         {currentUser.linkedChildIds.map((childId) => (
                           <div
                             key={childId}
-                            className="flex items-center justify-between gap-2 rounded-lg bg-slate-950/60 p-2.5"
+                            className="flex items-center justify-between gap-2 rounded-lg bg-[var(--bg)] p-2.5"
                           >
                             <div className="min-w-0">
-                              <div className="truncate text-xs font-semibold text-white">
+                              <div className="truncate text-xs font-semibold text-[var(--ink)]">
                                 {childNameFor(childId)}
                               </div>
-                              <div className="truncate text-xs text-slate-500 font-mono">
+                              <div className="truncate text-xs text-[var(--muted)] font-mono">
                                 {childId}
                               </div>
                             </div>
@@ -1512,8 +1512,8 @@ export const ProfileModal: React.FC = () => {
                 )}
 
                 {isTeacher && (
-                  <section className="rounded-xl border border-slate-800 bg-slate-900/60 p-3">
-                    <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2.5">
+                  <section className="rounded-xl border border-[var(--line)] bg-[var(--surface)] p-3">
+                    <h4 className="text-xs font-bold uppercase tracking-wider text-[var(--muted)] mb-2.5">
                       Affiliation &amp; Marketplace
                     </h4>
                     <div className="grid grid-cols-2 gap-x-3 gap-y-2 text-xs">
@@ -1541,18 +1541,18 @@ export const ProfileModal: React.FC = () => {
           ) : (
             /* ---- Edit view ---- */
             <div className="space-y-3 text-xs">
-              <div className="flex items-center gap-3 rounded-xl bg-slate-900/60 border border-slate-800 p-2.5">
+              <div className="flex items-center gap-3 rounded-xl bg-[var(--surface)] border border-[var(--line)] p-2.5">
                 <img
                   src={avatarSrc(draft.avatar)}
                   alt="Avatar preview"
-                  className="w-12 h-12 rounded-full object-cover border border-slate-700 shrink-0"
+                  className="w-12 h-12 rounded-full object-cover border border-[var(--line)] shrink-0"
                 />
                 <div className="flex-1 min-w-0">
                   <span className={labelCls}>Profile photo</span>
                   <div className="flex flex-wrap items-center gap-2 mt-1">
                     <label
                       htmlFor="profile-avatar-file"
-                      className={`px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-semibold transition cursor-pointer ${uploadBusy === 'avatar' ? 'opacity-50 pointer-events-none' : ''}`}
+                      className={`px-2.5 py-1 rounded-lg bg-[var(--surface-2)] hover:bg-[var(--surface-3)] border border-[var(--line)] text-[var(--ink)] text-xs font-semibold transition cursor-pointer ${uploadBusy === 'avatar' ? 'opacity-50 pointer-events-none' : ''}`}
                     >
                       {uploadBusy === 'avatar'
                         ? 'Uploading…'
@@ -1585,12 +1585,12 @@ export const ProfileModal: React.FC = () => {
                   </div>
                   {avatarMsg && (
                     <p
-                      className={`text-xs mt-1 ${avatarMsg.ok ? 'text-emerald-300' : 'text-rose-300'}`}
+                      className={`text-xs mt-1 ${avatarMsg.ok ? 'text-[var(--brand-ink)]' : 'text-[var(--danger)]'}`}
                     >
                       {avatarMsg.text}
                     </p>
                   )}
-                  <p className="text-xs text-slate-500 mt-1">
+                  <p className="text-xs text-[var(--muted)] mt-1">
                     PNG, JPG or WEBP up to 2 MB. Stored on your account, visible
                     to the people you share it with.
                   </p>
@@ -1631,7 +1631,7 @@ export const ProfileModal: React.FC = () => {
                     }}
                   />
                   {phoneError && (
-                    <p className="text-rose-400 text-xs mt-1" role="alert">
+                    <p className="text-[var(--danger)] text-xs mt-1" role="alert">
                       {phoneError}
                     </p>
                   )}
@@ -1758,18 +1758,18 @@ export const ProfileModal: React.FC = () => {
                           No exam — school / class only
                         </Chip>
                       </div>
-                      <p className="mt-1 text-xs text-slate-400">
+                      <p className="mt-1 text-xs text-[var(--muted)]">
                         {draftEnrolledExams.length === 0
                           ? 'Only your class / board study: PYQ Explorer and exam mocks stay hidden until you add an exam.'
                           : 'School screens and these exam tracks run side by side — nothing is replaced.'}
                       </p>
                     </div>
                   ) : (
-                    <p className="col-span-2 text-xs text-slate-400">
+                    <p className="col-span-2 text-xs text-[var(--muted)]">
                       Class 1–8 has no entrance exam — you are on the school / board track.
                     </p>
                   )}
-                  <p className="col-span-2 text-xs text-slate-400">Choose JEE/NEET or another entrance only if you are preparing for it. Attempt details are optional.</p>
+                  <p className="col-span-2 text-xs text-[var(--muted)]">Choose JEE/NEET or another entrance only if you are preparing for it. Attempt details are optional.</p>
                   <div className="col-span-2">
                     <label htmlFor="profile-attempt-status" className={labelCls}>Attempt status (optional)</label>
                     <select id="profile-attempt-status" className={inputCls} value={draft.attemptStatus || ''} onChange={e => set('attemptStatus', e.target.value)}>
@@ -1873,10 +1873,10 @@ export const ProfileModal: React.FC = () => {
                         ).map(([key, text]) => (
                           <label
                             key={key}
-                            className="flex cursor-not-allowed items-center justify-between rounded-lg bg-slate-900 px-2.5 py-2 opacity-60"
+                            className="flex cursor-not-allowed items-center justify-between rounded-lg bg-[var(--surface)] px-2.5 py-2 opacity-60"
                             title="Teacher alerts are not wired yet — nothing reads this preference, so it cannot fire until the app notifies teachers."
                           >
-                            <span className="text-slate-400">
+                            <span className="text-[var(--muted)]">
                               {text}{' '}
                               <span className="text-xs">(coming soon)</span>
                             </span>
@@ -1905,9 +1905,9 @@ export const ProfileModal: React.FC = () => {
                           return (
                             <label
                               key={key}
-                              className="flex cursor-pointer items-center justify-between rounded-lg bg-slate-900 px-2.5 py-2"
+                              className="flex cursor-pointer items-center justify-between rounded-lg bg-[var(--surface)] px-2.5 py-2"
                             >
-                              <span className="text-slate-300">{text}</span>
+                              <span className="text-[var(--ink-2)]">{text}</span>
                               <input
                                 type="checkbox"
                                 className="h-4 w-4 accent-blue-500"
@@ -1933,10 +1933,10 @@ export const ProfileModal: React.FC = () => {
                         carries its own disabled attendance row. */}
                     {isParent && (
                       <label
-                        className="flex cursor-not-allowed items-center justify-between rounded-lg bg-slate-900 px-2.5 py-2 opacity-60"
+                        className="flex cursor-not-allowed items-center justify-between rounded-lg bg-[var(--surface)] px-2.5 py-2 opacity-60"
                         title="Attendance tracking is not available yet — this alert cannot fire until the app records attendance."
                       >
-                        <span className="text-slate-400">
+                        <span className="text-[var(--muted)]">
                           Low attendance alert{' '}
                           <span className="text-xs">(coming soon)</span>
                         </span>
@@ -2037,7 +2037,7 @@ export const ProfileModal: React.FC = () => {
                       onChange={(e) => set('availability', e.target.value)}
                       placeholder="e.g. Mon–Fri, 5:00–7:00 PM"
                     />
-                    <p className="mt-1 text-xs text-slate-500">
+                    <p className="mt-1 text-xs text-[var(--muted)]">
                       Shown to students so they know when to raise a doubt.
                     </p>
                   </div>
@@ -2085,7 +2085,7 @@ export const ProfileModal: React.FC = () => {
                         </option>
                       ))}
                     </select>
-                    <p className="mt-1 text-xs text-slate-500">
+                    <p className="mt-1 text-xs text-[var(--muted)]">
                       {DESIGNATION_HINTS[
                         (currentUser.instituteDesignation || 'principal') as InstituteDesignation
                       ] ||
@@ -2093,7 +2093,7 @@ export const ProfileModal: React.FC = () => {
                     </p>
                     {designationMsg && (
                       <p
-                        className={`mt-1 text-xs ${designationMsg.ok ? 'text-emerald-300' : 'text-rose-300'}`}
+                        className={`mt-1 text-xs ${designationMsg.ok ? 'text-[var(--brand-ink)]' : 'text-[var(--danger)]'}`}
                       >
                         {designationMsg.message}
                       </p>
@@ -2117,15 +2117,15 @@ export const ProfileModal: React.FC = () => {
                         </option>
                       ))}
                     </select>
-                    <p className="mt-1 text-xs text-slate-500">
+                    <p className="mt-1 text-xs text-[var(--muted)]">
                       The word that appears next to your name. The role you pick
                       above is what decides which screens you get — change it
                       there.
                     </p>
                   </div>
 
-                  <div className="pt-1 border-t border-slate-800">
-                    <span className="text-xs font-bold text-amber-300 uppercase tracking-wider block mb-2">
+                  <div className="pt-1 border-t border-[var(--line)]">
+                    <span className="text-xs font-bold text-[var(--warn-ink)] uppercase tracking-wider block mb-2">
                       Institution Record
                     </span>
                     <div className="grid grid-cols-2 gap-3">
@@ -2186,7 +2186,7 @@ export const ProfileModal: React.FC = () => {
                           aria-readonly="true"
                           title="Issued by School-Connect — share this code with your students and parents."
                         />
-                        <p className="text-xs text-slate-500 mt-1">
+                        <p className="text-xs text-[var(--muted)] mt-1">
                           Issued automatically. Share this code with students so
                           they can link their account.
                         </p>
@@ -2212,11 +2212,11 @@ export const ProfileModal: React.FC = () => {
                             <img
                               src={avatarSrc(instDraft.logo)}
                               alt="Institution logo preview"
-                              className="h-8 w-8 rounded object-cover border border-slate-700 shrink-0"
+                              className="h-8 w-8 rounded object-cover border border-[var(--line)] shrink-0"
                             />
                           ) : (
                             <span
-                              className="h-8 w-8 rounded border border-slate-700 bg-slate-800 shrink-0"
+                              className="h-8 w-8 rounded border border-[var(--line)] bg-[var(--surface-2)] shrink-0"
                               aria-hidden="true"
                             />
                           )}
@@ -2224,7 +2224,7 @@ export const ProfileModal: React.FC = () => {
                               admin with a logo on disk could never use it. */}
                           <label
                             htmlFor="profile-logo-file"
-                            className="cursor-pointer px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-200"
+                            className="cursor-pointer px-2.5 py-1 rounded-lg bg-[var(--surface-2)] hover:bg-[var(--surface-3)] border border-[var(--line)] text-xs font-semibold text-[var(--ink)]"
                           >
                             {uploadBusy === 'logo'
                               ? 'Uploading…'
@@ -2265,7 +2265,7 @@ export const ProfileModal: React.FC = () => {
                         <div className="mt-1.5 flex items-center gap-2">
                           <label
                             htmlFor="profile-banner-file"
-                            className="cursor-pointer px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-200"
+                            className="cursor-pointer px-2.5 py-1 rounded-lg bg-[var(--surface-2)] hover:bg-[var(--surface-3)] border border-[var(--line)] text-xs font-semibold text-[var(--ink)]"
                           >
                             {uploadBusy === 'banner'
                               ? 'Uploading…'
@@ -2289,7 +2289,7 @@ export const ProfileModal: React.FC = () => {
                       </div>
                       {uploadMsg && (
                         <p
-                          className={`col-span-2 text-xs ${uploadMsg.ok ? 'text-emerald-300' : 'text-rose-300'}`}
+                          className={`col-span-2 text-xs ${uploadMsg.ok ? 'text-[var(--brand-ink)]' : 'text-[var(--danger)]'}`}
                         >
                           {uploadMsg.text}
                         </p>
@@ -2370,7 +2370,7 @@ export const ProfileModal: React.FC = () => {
               )}
 
               {editError && (
-                <p role="alert" className="pt-1 text-xs text-rose-300">
+                <p role="alert" className="pt-1 text-xs text-[var(--danger)]">
                   {editError}
                 </p>
               )}
@@ -2400,17 +2400,17 @@ export const ProfileModal: React.FC = () => {
 
         {/* Teacher rating — read-only, awarded by others */}
         {isTeacher && (
-          <div className="p-3.5 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-between text-xs">
-            <div className="flex items-center gap-1.5 text-slate-300 font-semibold text-xs">
-              <Star className="w-3.5 h-3.5 text-amber-400" />
+          <div className="p-3.5 rounded-xl bg-[var(--bg)] border border-[var(--line)] flex items-center justify-between text-xs">
+            <div className="flex items-center gap-1.5 text-[var(--ink-2)] font-semibold text-xs">
+              <Star className="w-3.5 h-3.5 text-[var(--warn-ink)]" />
               <span>Rating from students &amp; parents</span>
             </div>
-            <span className="text-amber-300 font-bold">
+            <span className="text-[var(--warn-ink)] font-bold">
               {currentUser.rating
                 ? `${currentUser.rating.toFixed(1)} / 5`
                 : 'No ratings yet'}
               {currentUser.totalRatings ? (
-                <span className="text-slate-500 font-normal">
+                <span className="text-[var(--muted)] font-normal">
                   {' '}
                   ({currentUser.totalRatings})
                 </span>
@@ -2421,9 +2421,9 @@ export const ProfileModal: React.FC = () => {
 
         {/* Parent: linked children + pending requests */}
         {isParent && (
-          <div className="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-2 text-xs">
-            <div className="flex items-center gap-1.5 text-slate-300 font-semibold text-xs">
-              <Users className="w-3.5 h-3.5 text-emerald-400" />
+          <div className="p-3.5 rounded-xl bg-[var(--bg)] border border-[var(--line)] space-y-2 text-xs">
+            <div className="flex items-center gap-1.5 text-[var(--ink-2)] font-semibold text-xs">
+              <Users className="w-3.5 h-3.5 text-[var(--brand-ink)]" />
               <span>Linked Children</span>
             </div>
             {currentUser.linkedChildIds?.length ? (
@@ -2431,21 +2431,21 @@ export const ProfileModal: React.FC = () => {
                 {currentUser.linkedChildIds.map((id) => (
                   <li
                     key={id}
-                    className="px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-800 font-mono text-xs text-emerald-300"
+                    className="px-2.5 py-1.5 rounded-lg bg-[var(--surface)] border border-[var(--line)] font-mono text-xs text-[var(--brand-ink)]"
                   >
                     {id}
                   </li>
                 ))}
               </ul>
             ) : (
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-[var(--muted)]">
                 No child linked yet. Use your child&apos;s School-Connect ID to
                 connect.
               </p>
             )}
             {currentUser.sentChildRequests?.length ||
             currentUser.incomingChildRequests?.length ? (
-              <p className="text-xs text-amber-300">
+              <p className="text-xs text-[var(--warn-ink)]">
                 {currentUser.sentChildRequests?.length || 0} request(s) sent ·{' '}
                 {currentUser.incomingChildRequests?.length || 0} pending for you
               </p>
@@ -2456,10 +2456,10 @@ export const ProfileModal: React.FC = () => {
         <AffiliationPanel allowRequest />
 
         {/* Account Security / Change Password Section */}
-        <div className="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-2 text-xs">
+        <div className="p-3.5 rounded-xl bg-[var(--bg)] border border-[var(--line)] space-y-2 text-xs">
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-1.5 text-slate-300 font-semibold text-xs">
-              <KeyRound className="w-3.5 h-3.5 text-cyan-400" />
+            <div className="flex items-center gap-1.5 text-[var(--ink-2)] font-semibold text-xs">
+              <KeyRound className="w-3.5 h-3.5 text-[var(--brand-ink)]" />
               <span>Account Security &amp; Password</span>
             </div>
             {!isChangingPassword && (
@@ -2480,7 +2480,7 @@ export const ProfileModal: React.FC = () => {
                 placeholder="Current password"
                 value={currentPassword}
                 onChange={(e) => setCurrentPassword(e.target.value)}
-                className="w-full py-2 px-3 rounded-lg bg-slate-900 border border-slate-700 text-white text-xs placeholder-slate-500 focus:outline-none focus:border-cyan-500"
+                className="w-full py-2 px-3 rounded-lg bg-[var(--surface)] border border-[var(--line)] text-[var(--ink)] text-xs placeholder:text-[var(--muted)] focus:outline-none focus:border-[var(--brand)]"
                 required
               />
               <div className="relative">
@@ -2490,7 +2490,7 @@ export const ProfileModal: React.FC = () => {
                   placeholder="New password (min 8 chars, letter + number)"
                   value={newPassword}
                   onChange={(e) => setNewPassword(e.target.value)}
-                  className="w-full py-2 px-3 pr-10 rounded-lg bg-slate-900 border border-slate-700 text-white text-xs placeholder-slate-500 focus:outline-none focus:border-cyan-500"
+                  className="w-full py-2 px-3 pr-10 rounded-lg bg-[var(--surface)] border border-[var(--line)] text-[var(--ink)] text-xs placeholder:text-[var(--muted)] focus:outline-none focus:border-[var(--brand)]"
                   required
                 />
                 <Button variant="ghost"
@@ -2498,7 +2498,7 @@ export const ProfileModal: React.FC = () => {
                   data-glyph-cell="password-toggle"
                   aria-label={showPw ? 'Hide password' : 'Show password'}
                   onClick={() => setShowPw(!showPw)}
-                  className="absolute right-1.5 top-1/2 -translate-y-1/2 h-8 w-8 rounded-lg text-slate-400 hover:bg-slate-700 hover:text-slate-200 transition"
+                  className="absolute right-1.5 top-1/2 -translate-y-1/2 h-8 w-8 rounded-lg text-[var(--muted)] hover:bg-[var(--surface-3)] hover:text-[var(--ink)] transition"
                 >
                   {showPw ? (
                     <EyeOff className="w-3.5 h-3.5" />
@@ -2514,15 +2514,15 @@ export const ProfileModal: React.FC = () => {
                 placeholder="Confirm new password"
                 value={confirmNewPassword}
                 onChange={(e) => setConfirmNewPassword(e.target.value)}
-                className="w-full py-2 px-3 rounded-lg bg-slate-900 border border-slate-700 text-white text-xs placeholder-slate-500 focus:outline-none focus:border-cyan-500"
+                className="w-full py-2 px-3 rounded-lg bg-[var(--surface)] border border-[var(--line)] text-[var(--ink)] text-xs placeholder:text-[var(--muted)] focus:outline-none focus:border-[var(--brand)]"
                 required
               />
 
               {pwError && (
-                <p className="text-rose-400 text-xs">{pwError}</p>
+                <p className="text-[var(--danger)] text-xs">{pwError}</p>
               )}
               {pwSuccess && (
-                <p className="text-emerald-400 text-xs">{pwSuccess}</p>
+                <p className="text-[var(--brand-ink)] text-xs">{pwSuccess}</p>
               )}
 
               <div className="flex items-center gap-2 pt-1">
@@ -2555,10 +2555,10 @@ export const ProfileModal: React.FC = () => {
         </div>
 
         {/* Privacy, GDPR & Account Data Erasure Section */}
-        <div className="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-2 text-xs">
+        <div className="p-3.5 rounded-xl bg-[var(--bg)] border border-[var(--line)] space-y-2 text-xs">
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-1.5 text-slate-300 font-semibold text-xs">
-              <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
+            <div className="flex items-center gap-1.5 text-[var(--ink-2)] font-semibold text-xs">
+              <ShieldCheck className="w-3.5 h-3.5 text-[var(--brand-ink)]" />
               <span>Privacy &amp; Right to Erasure (GDPR)</span>
             </div>
             {!isConfirmingDelete && (
@@ -2567,15 +2567,15 @@ export const ProfileModal: React.FC = () => {
                 onClick={() => setIsConfirmingDelete(true)}
               >
                 <Trash2 className="w-3 h-3" />
-                <span className="text-rose-300">Delete My Account</span>
+                <span className="text-[var(--danger)]">Delete My Account</span>
               </Button>
             )}
           </div>
 
           {isConfirmingDelete && (
-            <div className="p-3 rounded-lg bg-red-950/40 border border-red-500/40 space-y-2.5 animate-fadeIn">
-              <div className="flex items-start gap-2 text-rose-300 text-xs">
-                <AlertTriangle className="w-4 h-4 text-red-400 shrink-0 mt-0.5" />
+            <div className="p-3 rounded-lg bg-[var(--accent-soft)] border border-[var(--danger)] space-y-2.5 animate-fadeIn">
+              <div className="flex items-start gap-2 text-[var(--danger)] text-xs">
+                <AlertTriangle className="w-4 h-4 text-[var(--danger)] shrink-0 mt-0.5" />
                 <p>
                   This <strong>permanently deletes your account</strong> —
                   tests, bookmarks, syllabus progress, chats, study data and
@@ -2586,7 +2586,7 @@ export const ProfileModal: React.FC = () => {
               </div>
 
               {!hasAnyDeleteMethod && (
-                <p className="text-xs text-amber-300">
+                <p className="text-xs text-[var(--warn-ink)]">
                   Your account has no email, phone number or password to verify
                   with. Add an email or mobile number in Contact details above,
                   then come back here.
@@ -2601,10 +2601,10 @@ export const ProfileModal: React.FC = () => {
                       type="button"
                       onClick={() => pickDeleteMethod('email')}
                     >
-                      <Mail className="w-3.5 h-3.5 text-blue-400 shrink-0" />
-                      <span className="text-xs text-slate-200">
+                      <Mail className="w-3.5 h-3.5 text-[var(--brand-ink)] shrink-0" />
+                      <span className="text-xs text-[var(--ink)]">
                         Email OTP code{' '}
-                        <span className="text-slate-500 font-mono">
+                        <span className="text-[var(--muted)] font-mono">
                           → {maskEmail(currentUser.email || '')}
                         </span>
                       </span>
@@ -2615,10 +2615,10 @@ export const ProfileModal: React.FC = () => {
                       type="button"
                       onClick={() => pickDeleteMethod('phone')}
                     >
-                      <Smartphone className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
-                      <span className="text-xs text-slate-200">
+                      <Smartphone className="w-3.5 h-3.5 text-[var(--brand-ink)] shrink-0" />
+                      <span className="text-xs text-[var(--ink)]">
                         SMS OTP code{' '}
-                        <span className="text-slate-500 font-mono">
+                        <span className="text-[var(--muted)] font-mono">
                           → {maskPhone(currentUser.phone || '')}
                         </span>
                       </span>
@@ -2629,8 +2629,8 @@ export const ProfileModal: React.FC = () => {
                       type="button"
                       onClick={() => pickDeleteMethod('password')}
                     >
-                      <KeyRound className="w-3.5 h-3.5 text-amber-400 shrink-0" />
-                      <span className="text-xs text-slate-200">
+                      <KeyRound className="w-3.5 h-3.5 text-[var(--warn-ink)] shrink-0" />
+                      <span className="text-xs text-[var(--ink)]">
                         My current password
                       </span>
                     </Button>
@@ -2648,9 +2648,9 @@ export const ProfileModal: React.FC = () => {
               {(deleteMethod === 'email' || deleteMethod === 'phone') && (
                 <div className="space-y-2">
                   {!deleteCodeSent ? (
-                    <p className="text-xs text-slate-400">
+                    <p className="text-xs text-[var(--muted)]">
                       We will send a 6-digit deletion code to{' '}
-                      <strong className="text-slate-200 font-mono">
+                      <strong className="text-[var(--ink)] font-mono">
                         {deleteMethod === 'email'
                           ? maskEmail(currentUser.email || '')
                           : maskPhone(currentUser.phone || '')}
@@ -2660,7 +2660,7 @@ export const ProfileModal: React.FC = () => {
                   ) : (
                     <>
                       {deleteDevOtp && (
-                        <div className="p-2.5 rounded-lg bg-amber-500/10 border border-amber-500/25 text-amber-200 text-xs flex items-center justify-between gap-2">
+                        <div className="p-2.5 rounded-lg bg-[var(--warn-ink)] border border-[var(--line-2)] text-[var(--warn-ink)] text-xs flex items-center justify-between gap-2">
                           <span>
                             {isDevPanelEnabled()
                               ? 'Demo inbox — tap to fill:'
@@ -2689,13 +2689,13 @@ export const ProfileModal: React.FC = () => {
                             e.target.value.replace(/\D/g, '').slice(0, 6),
                           )
                         }
-                        className="w-full py-2 px-3 rounded-md bg-slate-900 border border-red-500/40 text-slate-100 text-xs font-mono tracking-[0.3em] text-center focus:outline-none focus:border-red-500 placeholder-slate-500 placeholder:tracking-normal"
+                        className="w-full py-2 px-3 rounded-md bg-[var(--surface)] border border-[var(--danger)] text-[var(--ink)] text-xs font-mono tracking-[0.3em] text-center focus:outline-none focus:border-[var(--danger)] placeholder:text-[var(--muted)] placeholder:tracking-normal"
                       />
                     </>
                   )}
 
                   {deleteError && (
-                    <p className="text-red-300 text-xs">{deleteError}</p>
+                    <p className="text-[var(--danger)] text-xs">{deleteError}</p>
                   )}
 
                   <div className="flex items-center gap-2 pt-1 flex-wrap">
@@ -2763,10 +2763,10 @@ export const ProfileModal: React.FC = () => {
                     value={deletePassword}
                     onChange={(e) => setDeletePassword(e.target.value)}
                     placeholder="Enter your current password"
-                    className="w-full py-2 px-3 rounded-md bg-slate-900 border border-red-500/40 text-slate-100 text-xs focus:outline-none focus:border-red-500 placeholder-slate-500"
+                    className="w-full py-2 px-3 rounded-md bg-[var(--surface)] border border-[var(--danger)] text-[var(--ink)] text-xs focus:outline-none focus:border-[var(--danger)] placeholder:text-[var(--muted)]"
                   />
                   {deleteError && (
-                    <p className="text-red-300 text-xs">{deleteError}</p>
+                    <p className="text-[var(--danger)] text-xs">{deleteError}</p>
                   )}
                   <div className="flex items-center gap-2 pt-1 flex-wrap">
                     <Button variant="danger"
@@ -2807,7 +2807,7 @@ export const ProfileModal: React.FC = () => {
             no Supabase backend (canSwitchRoles(), the same rule switchRole()
             enforces). In Supabase mode the control is hidden, so no button
             exists that silently does nothing. */}
-        <div className="space-y-2 pt-1 border-t border-slate-800">
+        <div className="space-y-2 pt-1 border-t border-[var(--line)]">
           {canSwitchRoles() && (
             <Button variant="ghost" fullWidth
               type="button"
@@ -2816,7 +2816,7 @@ export const ProfileModal: React.FC = () => {
                 setIsRoleSheetOpen(true);
               }}
             >
-              <Sparkles className="w-3.5 h-3.5 text-cyan-300" />
+              <Sparkles className="w-3.5 h-3.5 text-[var(--brand-ink)]" />
               {/* FIX(M11): "Switch Role" implied the account's role changes. It
                   opens the preview sheet, which only swaps the session lens and
                   now asks for confirmation on a real account. */}
@@ -2848,10 +2848,10 @@ const ReadOnlyField: React.FC<{ label: string; value?: string | number }> = ({
   <div>
     <span className={labelCls}>{label}</span>
     <p
-      className="text-slate-200 truncate"
+      className="text-[var(--ink)] truncate"
       title={value !== undefined ? String(value) : undefined}
     >
-      {value || <span className="text-slate-400">Not set</span>}
+      {value || <span className="text-[var(--muted)]">Not set</span>}
     </p>
   </div>
 );

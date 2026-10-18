@@ -71,9 +71,9 @@ import { Chip, ChipChoice } from './ui/Chip';
 type AuthType = 'email' | 'phone';
 
 const inputCls =
-  'mt-1 block w-full px-3 py-2.5 bg-slate-800 border border-slate-700 rounded-lg text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500/40 focus:border-blue-500/60 transition';
+  'mt-1 block w-full px-3 py-2.5 bg-[var(--surface-2)] border border-[var(--line)] rounded-lg text-sm text-[var(--ink)] placeholder:text-[var(--muted)] focus:outline-none focus:ring-2 focus:ring-[color:var(--brand)] focus:border-[var(--brand)] transition';
 
-const labelCls = 'block text-sm font-medium text-slate-300';
+const labelCls = 'block text-sm font-medium text-[var(--ink-2)]';
 
 
 export interface StandaloneAuthFormProps {
@@ -357,8 +357,8 @@ export default function AuthForm({ onSuccess, defaultAuthType = 'email' }: Stand
   };
 
   return (
-    <div className="max-w-md mx-auto mt-10 p-6 bg-slate-900/90 backdrop-blur rounded-2xl shadow-2xl border border-slate-800 text-slate-100">
-      <h2 className="text-2xl font-bold text-center mb-6 text-white">
+    <div className="stu-portal mx-auto mt-10 max-w-md rounded-[var(--radius)] border border-[var(--line)] bg-[var(--surface)] p-6 text-[var(--ink)] shadow-[var(--shadow-md)]">
+      <h2 className="text-2xl font-bold text-center mb-6 text-[var(--ink)]">
         {authType === 'email' ? (isLogin ? 'Email Login' : 'Email Sign Up') : 'Phone OTP Authentication'}
       </h2>
 
@@ -369,9 +369,9 @@ export default function AuthForm({ onSuccess, defaultAuthType = 'email' }: Stand
         <div
           role="alert"
           aria-live="assertive"
-          className="mb-4 p-3 bg-rose-500/10 border border-rose-500/40 text-rose-300 rounded-lg text-sm flex items-start gap-2"
+          className="mb-4 p-3 bg-[var(--danger)] border border-[var(--danger)] text-[var(--danger)] rounded-lg text-sm flex items-start gap-2"
         >
-          <ShieldAlert className="w-4 h-4 shrink-0 mt-0.5 text-rose-400" />
+          <ShieldAlert className="w-4 h-4 shrink-0 mt-0.5 text-[var(--danger)]" />
           <span>{displayError(error)}</span>
         </div>
       )}
@@ -379,15 +379,15 @@ export default function AuthForm({ onSuccess, defaultAuthType = 'email' }: Stand
         <div
           role="status"
           aria-live="polite"
-          className="mb-4 p-3 bg-emerald-500/10 border border-emerald-500/40 text-emerald-200 rounded-lg text-sm flex items-start gap-2"
+          className="mb-4 p-3 bg-[var(--brand-fill)] border border-[var(--brand)] text-[var(--brand-ink)] rounded-lg text-sm flex items-start gap-2"
         >
-          <ShieldCheck className="w-4 h-4 shrink-0 mt-0.5 text-emerald-300" />
+          <ShieldCheck className="w-4 h-4 shrink-0 mt-0.5 text-[var(--brand-ink)]" />
           <span>{displayError(successMsg, NOTICE_OK)}</span>
         </div>
       )}
 
       {/* Top Switcher Tabs */}
-      <div className="flex mb-6 border-b border-slate-800" role="tablist" aria-label="Sign-in method">
+      <div className="flex mb-6 border-b border-[var(--line)]" role="tablist" aria-label="Sign-in method">
         {(['email', 'phone'] as const).map((type) => {
           const Icon = type === 'email' ? Mail : Smartphone;
           const active = authType === type;
@@ -413,7 +413,7 @@ export default function AuthForm({ onSuccess, defaultAuthType = 'email' }: Stand
               every real deployment (the server never returns one in
               production), so this cannot leak a code to a visitor. */}
           {devCode && (
-            <div className="p-3 rounded-lg bg-amber-500/10 border border-amber-500/25 text-amber-200 text-xs flex items-center justify-between gap-2">
+            <div className="p-3 rounded-lg bg-[var(--warn-ink)] border border-[var(--line-2)] text-[var(--warn-ink)] text-xs flex items-center justify-between gap-2">
               <span>
                 {isDevPanelEnabled()
                   ? 'Demo inbox — no real email is sent here. Your code:'
@@ -556,14 +556,14 @@ export default function AuthForm({ onSuccess, defaultAuthType = 'email' }: Stand
                 variant="ghost"
                 type="button"
                 data-glyph-cell="password-toggle"
-                className="absolute right-1.5 top-1/2 -translate-y-1/2 h-7 w-7 rounded-lg text-slate-400 hover:bg-slate-700 hover:text-slate-200 transition"
+                className="absolute right-1.5 top-1/2 -translate-y-1/2 h-7 w-7 rounded-lg text-[var(--muted)] hover:bg-[var(--surface-3)] hover:text-[var(--ink)] transition"
                 onClick={() => setShowPassword((v) => !v)}
                 aria-label={showPassword ? 'Hide password' : 'Show password'}
               >
                 {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
               </Button>
             </div>
-            <p className="text-xs text-slate-500 mt-1.5">
+            <p className="text-xs text-[var(--muted)] mt-1.5">
               {isLogin ? 'Your password.' : 'At least 8 characters, including a letter and a number.'}
             </p>
           </div>
@@ -597,12 +597,12 @@ export default function AuthForm({ onSuccess, defaultAuthType = 'email' }: Stand
       {authType === 'phone' && (
         <div role="tabpanel" id="auth-panel-phone" aria-labelledby="auth-tab-phone">
           {!phoneUsable && (
-            <p className="mb-4 text-xs leading-relaxed text-amber-300/90 bg-amber-500/10 border border-amber-500/25 rounded-lg p-2.5">
+            <p className="mb-4 text-xs leading-relaxed text-[var(--warn-ink)] bg-[var(--warn-ink)] border border-[var(--line-2)] rounded-lg p-2.5">
               {isDevPanelEnabled() ? (
                 <>
                   No SMS provider is enabled on this deployment yet. Sending will report exactly that instead of
                   pretending a code is on its way — set the Supabase Phone provider or the Firebase keys in{' '}
-                  <code className="text-amber-200">.env</code> to switch this on.
+                  <code className="text-[var(--warn-ink)]">.env</code> to switch this on.
                 </>
               ) : (
                 <>
@@ -660,8 +660,8 @@ export default function AuthForm({ onSuccess, defaultAuthType = 'email' }: Stand
                   className={`${inputCls} tracking-widest text-center text-lg`}
                   placeholder="123456"
                 />
-                <p className="text-xs text-slate-500 mt-1.5">
-                  Sent to <span className="text-slate-300">{sentTo}</span>. Codes expire in ~5 minutes —{' '}
+                <p className="text-xs text-[var(--muted)] mt-1.5">
+                  Sent to <span className="text-[var(--ink-2)]">{sentTo}</span>. Codes expire in ~5 minutes —{' '}
                   if you already have one, enter it here.
                 </p>
               </div>
