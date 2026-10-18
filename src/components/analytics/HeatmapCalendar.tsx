@@ -18,7 +18,7 @@ interface HeatmapCalendarProps {
   selectedDay?: string | null;
 }
 
-const LEVEL_BG = ['bg-slate-800/80', 'bg-emerald-900/70', 'bg-emerald-700/80', 'bg-emerald-500/80', 'bg-emerald-300'];
+const LEVEL_BG = ['bg-[var(--surface-2)]', 'bg-[var(--brand-soft)]', 'bg-[color-mix(in_srgb,var(--brand-fill)_45%,var(--surface))]', 'bg-[color-mix(in_srgb,var(--brand-fill)_70%,var(--surface))]', 'bg-[var(--brand-fill)]'];
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const WEEKDAY_HEADINGS = ['', 'Mon', '', 'Wed', '', 'Fri', ''];
 
@@ -58,25 +58,25 @@ export const HeatmapCalendar: React.FC<HeatmapCalendarProps> = ({ minutesByDay, 
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-3 text-xs text-slate-400">
+        <div className="flex items-center gap-3 text-xs text-[var(--muted)]">
           <span>
-            <strong className="text-white text-sm font-bold">{formatMinutes(totals.total)}</strong> studied in {weeks * 7} days
+            <strong className="text-[var(--ink)] text-sm font-bold">{formatMinutes(totals.total)}</strong> studied in {weeks * 7} days
           </span>
-          <span className="text-slate-600">•</span>
+          <span className="text-[var(--muted)]">•</span>
           <span>
-            <strong className="text-white font-bold">{totals.active}</strong> active day{totals.active === 1 ? '' : 's'}
+            <strong className="text-[var(--ink)] font-bold">{totals.active}</strong> active day{totals.active === 1 ? '' : 's'}
           </span>
           {totals.best > 0 && (
             <>
-              <span className="text-slate-600">•</span>
+              <span className="text-[var(--muted)]">•</span>
               <span>
-                best <strong className="text-emerald-300 font-bold">{formatMinutes(totals.best)}</strong>
+                best <strong className="text-[var(--brand-ink)] font-bold">{formatMinutes(totals.best)}</strong>
                 {totals.bestDay ? ` on ${new Date(`${totals.bestDay}T12:00:00`).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}` : ''}
               </span>
             </>
           )}
         </div>
-        <div className="flex items-center gap-1 text-xs text-slate-500">
+        <div className="flex items-center gap-1 text-xs text-[var(--muted)]">
           <span>Less</span>
           {LEVEL_BG.map((bg, i) => (
             <span key={i} className={`w-2.5 h-2.5 rounded-xs ${bg}`} />
@@ -91,7 +91,7 @@ export const HeatmapCalendar: React.FC<HeatmapCalendarProps> = ({ minutesByDay, 
             {Array.from({ length: columns.length }).map((_, i) => {
               const mark = monthMarks.find((m) => m.index === i);
               return (
-                <div key={i} className="w-[13px] shrink-0 text-xs text-slate-500 leading-none">
+                <div key={i} className="w-[13px] shrink-0 text-xs text-[var(--muted)] leading-none">
                   {mark ? mark.label : ''}
                 </div>
               );
@@ -101,7 +101,7 @@ export const HeatmapCalendar: React.FC<HeatmapCalendarProps> = ({ minutesByDay, 
           <div className="flex gap-1">
             <div className="flex flex-col gap-[3px] pr-1 pt-[3px]">
               {WEEKDAY_HEADINGS.map((label, i) => (
-                <span key={i} className="h-[13px] text-xs leading-[13px] text-slate-500 w-6 text-right">
+                <span key={i} className="h-[13px] text-xs leading-[13px] text-[var(--muted)] w-6 text-right">
                   {label}
                 </span>
               ))}
@@ -145,9 +145,9 @@ export const HeatmapCalendar: React.FC<HeatmapCalendarProps> = ({ minutesByDay, 
         </div>
 
         {hover && (
-          <div className="absolute top-0 right-0 rounded-lg bg-slate-800 border border-slate-700 px-2.5 py-1 text-xs text-slate-200 shadow-xl pointer-events-none">
+          <div className="absolute top-0 right-0 rounded-lg bg-[var(--surface-2)] border border-[var(--line)] px-2.5 py-1 text-xs text-[var(--ink)] shadow-xl pointer-events-none">
             <strong>{hover.minutes > 0 ? formatMinutes(hover.minutes) : 'No study logged'}</strong>{' '}
-            <span className="text-slate-400">
+            <span className="text-[var(--muted)]">
               · {new Date(`${hover.day}T12:00:00`).toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' })}
             </span>
           </div>

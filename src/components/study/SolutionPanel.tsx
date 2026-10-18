@@ -72,24 +72,24 @@ export const SolutionPanel: React.FC<SolutionPanelProps> = ({
     <div className="space-y-3">
       {(chapter || topic || formulas.length > 0) && (
         <div
-          className={dark ? 'rounded-xl border border-blue-500/30 bg-blue-950/30 p-3 space-y-2' : 'inset-panel p-3 space-y-2'}
+          className={dark ? 'rounded-xl border border-[var(--brand)] bg-[var(--brand-soft)] p-3 space-y-2' : 'inset-panel p-3 space-y-2'}
           data-testid="solution-concept-box"
         >
           <div className="flex flex-wrap items-center gap-2 text-xs">
             <span
-              className={`flex items-center gap-1 ${dark ? 'font-bold uppercase tracking-wide text-blue-300' : 'card-eyebrow mb-0'}`}
+              className={`flex items-center gap-1 ${dark ? 'font-bold uppercase tracking-wide text-[var(--brand-ink)]' : 'card-eyebrow mb-0'}`}
             >
               <Lightbulb className="ic" aria-hidden="true" /> Concept tested
             </span>
-            {chapter && <span className={dark ? 'px-2 py-0.5 rounded bg-slate-800 text-slate-200' : 'chip chip-quiet'}>{chapter}</span>}
+            {chapter && <span className={dark ? 'px-2 py-0.5 rounded bg-[var(--surface-2)] text-[var(--ink)]' : 'chip chip-quiet'}>{chapter}</span>}
             {topic && topic !== chapter && (
-              <span className={dark ? 'px-2 py-0.5 rounded bg-slate-800 text-slate-300' : 'chip chip-quiet'}>{topic}</span>
+              <span className={dark ? 'px-2 py-0.5 rounded bg-[var(--surface-2)] text-[var(--ink-2)]' : 'chip chip-quiet'}>{topic}</span>
             )}
           </div>
           {formulas.length > 0 && (
             <ul className="space-y-1" style={{ listStyle: 'none', padding: 0, margin: 0 }}>
               {formulas.map((f) => (
-                <li key={f.name} className={`flex items-start gap-2 text-xs ${dark ? 'text-slate-200' : ''}`}>
+                <li key={f.name} className={`flex items-start gap-2 text-xs ${dark ? 'text-[var(--ink)]' : ''}`}>
                   <Sigma
                     className="ic mt-0.5 shrink-0"
                     aria-hidden="true"
@@ -107,11 +107,11 @@ export const SolutionPanel: React.FC<SolutionPanelProps> = ({
         </div>
       )}
 
-      <div className={`leading-relaxed font-sans ${dark ? 'text-slate-200' : ''}`}>
+      <div className={`leading-relaxed font-sans ${dark ? 'text-[var(--ink)]' : ''}`}>
         {text ? (
           <AiAnswerBody text={text} tone={dark ? 'dark' : 'auto'} />
         ) : (
-          <span className={dark ? 'text-slate-400' : 'gb-note'}>
+          <span className={dark ? 'text-[var(--muted)]' : 'gb-note'}>
             No written solution is available for this question yet.
             {finalAnswer && (
               <>
@@ -125,7 +125,7 @@ export const SolutionPanel: React.FC<SolutionPanelProps> = ({
 
       {!hideLinks && knowledge && (
         <div className="flex flex-wrap items-center gap-2 pt-1">
-          <span className={`text-xs ${dark ? 'text-slate-400' : 'gb-note'}`}>Revise this chapter:</span>
+          <span className={`text-xs ${dark ? 'text-[var(--muted)]' : 'gb-note'}`}>Revise this chapter:</span>
           <button type="button" onClick={() => open('notes')} className="btn btn-sm btn-outline">
             <BookOpen className="ic" aria-hidden="true" /> Lecture notes
           </button>

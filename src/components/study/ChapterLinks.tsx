@@ -47,7 +47,7 @@ export const ChapterLinks: React.FC<ChapterLinksProps> = ({ subject, chapter, co
 
   if (!knowledge && pyq.count === 0) return null;
 
-  const btn = 'inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-800/80 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-200 transition';
+  const btn = 'inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-[var(--surface-2)] hover:bg-[var(--surface-3)] border border-[var(--line)] text-xs font-semibold text-[var(--ink)] transition';
   const go = (kind: 'guide' | 'notes' | 'formulas' | 'map') => {
     if (!knowledge) return;
     requestStudyOpen({ knowledgeId: knowledge.id, kind });
@@ -56,14 +56,14 @@ export const ChapterLinks: React.FC<ChapterLinksProps> = ({ subject, chapter, co
 
   return (
     <div className={`flex flex-wrap items-center gap-1.5 ${className || ''}`} data-testid="chapter-links">
-      {!compact && <span className="text-xs uppercase tracking-wide font-bold text-slate-500 mr-0.5">Revise:</span>}
+      {!compact && <span className="text-xs uppercase tracking-wide font-bold text-[var(--muted)] mr-0.5">Revise:</span>}
       {knowledge && (
         <>
-          <Button variant="ghost" type="button" className={btn} onClick={() => go('guide')} title="Study guide"><BookOpen className="w-3.5 h-3.5 text-emerald-300" />{!compact && 'Guide'}</Button>
-          <Button variant="ghost" type="button" className={btn} onClick={() => { requestRevisionOpen({ tab: 'shortnotes', knowledgeId: knowledge.id }); setCurrentView('revise'); }} title="Short notes"><Sparkles className="w-3.5 h-3.5 text-amber-300" />{!compact && 'Notes'}</Button>
-          <Button variant="ghost" type="button" className={btn} onClick={() => { requestRevisionOpen({ tab: 'formulas', knowledgeId: knowledge.id }); setCurrentView('revise'); }} title="Formula sheet"><Sigma className="w-3.5 h-3.5 text-cyan-300" />{!compact && 'Formulas'}</Button>
-          <Button variant="ghost" type="button" className={btn} onClick={() => go('map')} title="Mind map"><Network className="w-3.5 h-3.5 text-purple-300" />{!compact && 'Mind map'}</Button>
-          <Button variant="ghost" type="button" className={btn} onClick={() => { requestDeckOpen(knowledge.chapter); setCurrentView('mind-maps'); }} title="Flashcard deck"><Brain className="w-3.5 h-3.5 text-rose-300" />{!compact && 'Flashcards'}</Button>
+          <Button variant="ghost" type="button" className={btn} onClick={() => go('guide')} title="Study guide"><BookOpen className="w-3.5 h-3.5 text-[var(--brand-ink)]" />{!compact && 'Guide'}</Button>
+          <Button variant="ghost" type="button" className={btn} onClick={() => { requestRevisionOpen({ tab: 'shortnotes', knowledgeId: knowledge.id }); setCurrentView('revise'); }} title="Short notes"><Sparkles className="w-3.5 h-3.5 text-[var(--warn-ink)]" />{!compact && 'Notes'}</Button>
+          <Button variant="ghost" type="button" className={btn} onClick={() => { requestRevisionOpen({ tab: 'formulas', knowledgeId: knowledge.id }); setCurrentView('revise'); }} title="Formula sheet"><Sigma className="w-3.5 h-3.5 text-[var(--brand-ink)]" />{!compact && 'Formulas'}</Button>
+          <Button variant="ghost" type="button" className={btn} onClick={() => go('map')} title="Mind map"><Network className="w-3.5 h-3.5 text-[var(--phys)]" />{!compact && 'Mind map'}</Button>
+          <Button variant="ghost" type="button" className={btn} onClick={() => { requestDeckOpen(knowledge.chapter); setCurrentView('mind-maps'); }} title="Flashcard deck"><Brain className="w-3.5 h-3.5 text-[var(--danger)]" />{!compact && 'Flashcards'}</Button>
         </>
       )}
       {pyqAllowed && pyq.count > 0 && (

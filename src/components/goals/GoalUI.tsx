@@ -7,7 +7,7 @@ import { motion } from 'motion/react';
  * panel, dusra amber banner) aur user ko do page jaisa lagta tha. Ab dono ek hi
  * page par, ek hi bhasha me likhe jaate hain:
  *
- *   • ek hi card chrome (slate-900/70 + border slate-800)
+ *   • ek hi card chrome (card-desk)
  *   • ek hi section heading (uppercase chip + hint)
  *   • ek hi progress bar (tone: amber = manual goal, cyan = auto count)
  *
@@ -20,21 +20,21 @@ export type GoalTone = 'amber' | 'cyan' | 'emerald';
 const TONE: Record<GoalTone, { bar: string; text: string; soft: string; border: string }> = {
   amber: {
     bar: 'bg-gradient-to-r from-amber-500 to-orange-400',
-    text: 'text-amber-300',
-    soft: 'bg-amber-500/15',
-    border: 'border-amber-500/30',
+    text: 'text-[var(--warn-ink)]',
+    soft: 'bg-[var(--warn-soft)]',
+    border: 'border-[var(--line-2)]',
   },
   cyan: {
     bar: 'bg-gradient-to-r from-cyan-500 to-blue-500',
-    text: 'text-cyan-300',
-    soft: 'bg-cyan-500/15',
-    border: 'border-cyan-500/30',
+    text: 'text-[var(--brand-ink)]',
+    soft: 'bg-[var(--brand-soft)]',
+    border: 'border-[var(--brand)]',
   },
   emerald: {
     bar: 'bg-gradient-to-r from-emerald-500 to-teal-400',
-    text: 'text-emerald-300',
-    soft: 'bg-emerald-500/15',
-    border: 'border-emerald-500/30',
+    text: 'text-[var(--brand-ink)]',
+    soft: 'bg-[var(--ok-soft)]',
+    border: 'border-[var(--line-2)]',
   },
 };
 
@@ -48,7 +48,7 @@ export const GoalCard: React.FC<{
 }> = ({ children, className = '', id }) => (
   <section
     id={id}
-    className={`rounded-2xl border border-slate-800 bg-slate-900/70 p-4 sm:p-5 space-y-4 shadow-sm ${className}`}
+    className={`rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-4 sm:p-5 space-y-4 shadow-sm ${className}`}
   >
     {children}
   </section>
@@ -70,8 +70,8 @@ export const SectionHead: React.FC<{
         {icon}
       </span>
       <div>
-        <h2 className="text-sm font-bold text-white uppercase tracking-wide">{title}</h2>
-        {hint && <p className="text-xs text-slate-400 mt-0.5">{hint}</p>}
+        <h2 className="text-sm font-bold text-[var(--ink)] uppercase tracking-wide">{title}</h2>
+        {hint && <p className="text-xs text-[var(--muted)] mt-0.5">{hint}</p>}
       </div>
     </div>
     {right}
@@ -86,7 +86,7 @@ export const Pill: React.FC<{
 }> = ({ children, tone = 'slate', className = '' }) => {
   const cls =
     tone === 'slate'
-      ? 'bg-slate-800 border-slate-700 text-slate-300'
+      ? 'bg-[var(--surface-2)] border-[var(--line)] text-[var(--ink-2)]'
       : `${TONE[tone].soft} ${TONE[tone].border} ${TONE[tone].text}`;
   return (
     <span className={`text-xs font-semibold px-2 py-0.5 rounded-full border ${cls} ${className}`}>
@@ -112,12 +112,12 @@ export const ProgressBar: React.FC<{
     <div className="space-y-1.5">
       {(label || right) && (
         <div className="flex items-center justify-between gap-2 text-xs">
-          {label && <span className="font-semibold text-slate-300">{label}</span>}
+          {label && <span className="font-semibold text-[var(--ink-2)]">{label}</span>}
           {right}
         </div>
       )}
       <div
-        className="w-full bg-slate-800 h-2 rounded-full overflow-hidden"
+        className="w-full bg-[var(--surface-2)] h-2 rounded-full overflow-hidden"
         role="progressbar"
         aria-valuenow={pct}
         aria-valuemin={0}
@@ -132,7 +132,7 @@ export const ProgressBar: React.FC<{
         />
       </div>
       {safeMax === 0 && (
-        <p className="text-xs text-slate-500">Target set karo — progress yahin dikhegi.</p>
+        <p className="text-xs text-[var(--muted)]">Target set karo — progress yahin dikhegi.</p>
       )}
     </div>
   );
@@ -163,7 +163,7 @@ export const RadialProgress: React.FC<{
           cy={size / 2}
           r={r}
           strokeWidth={stroke}
-          className="stroke-slate-800"
+          className="stroke-[var(--line)]"
           fill="none"
         />
         <motion.circle
@@ -209,8 +209,8 @@ export const GoalRow: React.FC<{
       onClick={onToggle}
       className={`p-3.5 rounded-xl border flex flex-col gap-2.5 transition ${
         done
-          ? 'bg-slate-900/60 border-slate-800 text-slate-500'
-          : 'bg-slate-900 border-slate-800 hover:border-slate-700 text-slate-200'
+          ? 'bg-[var(--surface)] border-[var(--line)] text-[var(--muted)]'
+          : 'bg-[var(--surface)] border-[var(--line)] hover:border-[var(--line)] text-[var(--ink)]'
       } ${clickable ? 'cursor-pointer' : ''}`}
     >
       <div className="flex items-center justify-between gap-3">
@@ -218,7 +218,7 @@ export const GoalRow: React.FC<{
           {clickable && (
             <div
               className={`w-6 h-6 rounded-lg flex items-center justify-center border shrink-0 transition ${
-                done ? 'bg-emerald-500 border-emerald-500 text-white' : 'border-slate-600 bg-slate-800'
+                done ? 'bg-[var(--brand-fill)] border-[var(--brand)] text-[var(--on-brand)]' : 'border-[var(--line)] bg-[var(--surface-2)]'
               }`}
               aria-hidden="true"
             >
@@ -228,13 +228,13 @@ export const GoalRow: React.FC<{
           <div className="min-w-0">
             <span
               className={`block text-sm font-semibold truncate ${
-                done ? 'line-through text-slate-500' : 'text-white'
+                done ? 'line-through text-[var(--muted)]' : 'text-[var(--ink)]'
               }`}
               title={typeof title === 'string' ? title : undefined}
             >
               {title}
             </span>
-            {meta && <span className="block text-xs text-slate-400 mt-0.5">{meta}</span>}
+            {meta && <span className="block text-xs text-[var(--muted)] mt-0.5">{meta}</span>}
           </div>
         </div>
         <div className="flex items-center gap-2 shrink-0">{right}</div>

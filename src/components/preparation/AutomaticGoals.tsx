@@ -84,7 +84,7 @@ export function AutomaticGoals() {
   ];
 
   const inputClass =
-    'w-full sm:w-24 rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-slate-100 text-center font-mono focus:outline-none focus:ring-2 focus:ring-cyan-500';
+    'w-full sm:w-24 rounded-lg border border-[var(--line)] bg-[var(--surface)] px-3 py-2 text-sm text-[var(--ink)] text-center font-mono focus:outline-none focus:ring-2 focus:ring-cyan-500';
 
   return (
     <div className="space-y-4">
@@ -125,7 +125,7 @@ export function AutomaticGoals() {
               meta={hint}
               progress={{ value, max: target }}
               right={
-                <label className="flex items-center gap-2 text-xs text-slate-400">
+                <label className="flex items-center gap-2 text-xs text-[var(--muted)]">
                   <span className="hidden sm:inline">Roz</span>
                   <input
                     className={inputClass}
@@ -150,7 +150,7 @@ export function AutomaticGoals() {
         <div className="flex flex-wrap items-center gap-3">
           <Button variant="ghost"
             type="submit"
-            className="flex items-center gap-2 px-4 py-2 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-xs transition active:scale-95"
+            className="flex items-center gap-2 px-4 py-2 btn btn-primary btn-sm font-bold text-xs transition active:scale-95"
           >
             <Save className="w-3.5 h-3.5" aria-hidden="true" />
             Save automatic targets
@@ -158,14 +158,14 @@ export function AutomaticGoals() {
           {targetFor('questions') > 0 && progress.questions >= targetFor('questions') && (
             <span
               role="status"
-              className="flex items-center gap-1.5 text-xs font-bold text-emerald-300"
+              className="flex items-center gap-1.5 text-xs font-bold text-[var(--brand-ink)]"
             >
               <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
               Daily target achieved!
             </span>
           )}
           {targetFor('tests') > 0 && progress.tests >= targetFor('tests') && (
-            <span className="flex items-center gap-1.5 text-xs font-bold text-emerald-300">
+            <span className="flex items-center gap-1.5 text-xs font-bold text-[var(--brand-ink)]">
               <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
               Tests ka target bhi pura!
             </span>
@@ -173,14 +173,14 @@ export function AutomaticGoals() {
         </div>
 
         {message && (
-          <p role="status" className="text-xs font-semibold text-cyan-300">
+          <p role="status" className="text-xs font-semibold text-[var(--brand-ink)]">
             {message}
           </p>
         )}
       </form>
 
-      <p className="text-xs text-slate-500 flex items-start gap-1.5">
-        <Zap className="w-3.5 h-3.5 mt-0.5 shrink-0 text-cyan-400" aria-hidden="true" />
+      <p className="text-xs text-[var(--muted)] flex items-start gap-1.5">
+        <Zap className="w-3.5 h-3.5 mt-0.5 shrink-0 text-[var(--brand-ink)]" aria-hidden="true" />
         <span>
           Ek question din me ek baar ginta hai — practice ho ya test, sirf solution kholne se
           count nahi hota. {cloudConnected() ? 'Cloud par sync hai.' : 'Device par save hai (cloud sync off).'}

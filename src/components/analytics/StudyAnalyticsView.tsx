@@ -149,7 +149,7 @@ export const StudyAnalyticsView: React.FC = () => {
     { label: 'Last 7 days', value: formatMinutes(weekMinutes), icon: Activity, tone: 'text-[var(--brand-ink)]', hint: `${allSessions.filter((s) => new Date(`${s.day}T23:59:59`).getTime() >= Date.now() - 7 * 86_400_000).length} blocks` },
     { label: 'Streak', value: `${streak}d`, icon: Flame, tone: 'text-[var(--warn-ink)]', hint: streak >= 3 ? 'Momentum — protect it today' : 'Study today to start it' },
     { label: 'Consistency', value: `${patterns.consistency}%`, icon: Target, tone: 'text-[var(--brand-ink)]', hint: 'active days in the last 14' },
-    { label: 'Avg / active day', value: formatMinutes(patterns.avgMinutesPerActiveDay), icon: Clock, tone: 'text-purple-300', hint: `${patterns.activeDays} day${patterns.activeDays === 1 ? '' : 's'} logged` },
+    { label: 'Avg / active day', value: formatMinutes(patterns.avgMinutesPerActiveDay), icon: Clock, tone: 'text-[var(--phys)]', hint: `${patterns.activeDays} day${patterns.activeDays === 1 ? '' : 's'} logged` },
     { label: 'Longest block', value: formatMinutes(patterns.longestSessionMinutes), icon: TrendingUp, tone: 'text-[var(--accent)]', hint: 'single sitting' },
   ];
 

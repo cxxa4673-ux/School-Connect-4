@@ -990,7 +990,7 @@ export const BookStore: React.FC = () => {
                 ) : (
                   <>
                     {cancelledOrderForItem(openItem) && (
-                      <p className="w-full rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2 text-xs text-red-200">
+                      <p className="w-full rounded-lg border border-[var(--danger)] bg-[var(--danger)] px-3 py-2 text-xs text-[var(--danger)]">
                         Pichhla order seller ne cancel kar diya tha (payment nahi aaya) — aap
                         dobara kharid sakte ho.
                       </p>
@@ -1044,13 +1044,13 @@ const orderStatusMeta = (
         className: 'bg-[var(--warn-soft)] text-[var(--warn-ink)] border-[var(--warn-ink)]',
       };
     case 'cancelled':
-      return { label: 'Cancel hua', className: 'bg-red-500/15 text-red-300 border-red-500/40' };
+      return { label: 'Cancel hua', className: 'bg-[var(--danger)] text-[var(--danger)] border-[var(--danger)]' };
     case 'refund_review':
       return { label: 'Refund under review', className: 'bg-[var(--warn-soft)] text-[var(--warn-ink)] border-[var(--warn-ink)]' };
     case 'refunded':
       return { label: 'Refund', className: 'bg-[var(--surface-3)] text-[var(--ink-2)] border-[var(--line-2)]' };
     default:
-      return { label: 'Fail', className: 'bg-red-500/15 text-red-300 border-red-500/40' };
+      return { label: 'Fail', className: 'bg-[var(--danger)] text-[var(--danger)] border-[var(--danger)]' };
   }
 };
 
