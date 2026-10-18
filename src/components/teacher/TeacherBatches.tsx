@@ -1,5 +1,5 @@
 import React from 'react';
-import { BarChart3, BookOpen, CalendarDays, FileText, MessageCircle } from 'lucide-react';
+import { ArrowRight, BarChart3, BookOpen, CalendarDays, FileText, MessageCircle } from 'lucide-react';
 import type { Batch, EnrolledStudent, Test, TestAttempt } from '../../types';
 import { teacherSubjectTone } from './TeacherPortalShell';
 
@@ -79,9 +79,13 @@ const TeacherBatches: React.FC<TeacherBatchesProps> = ({
   /**
    * The template draws a sparkline of assessment averages beside the class
    * average (classes.html). It is real here too: one point per paper that has
-   * marked attempts from this batch's roster, oldest first. Fewer than two
-   * papers means there is no line to draw, and no glyph is invented to fill
-   * the hole.
+   * marked attempts from this batch's roster, oldest first.
+   *
+   * The slot is ALWAYS drawn, because a missing graph read as a missing
+   * feature: with two or more papers it is the solid line, with one paper it is
+   * the same line dashed with the single reading marked by the end dot, and with
+   * no papers it is a dashed empty baseline whose label says exactly that. No
+   * percentage is invented in either of the last two states.
    */
   const sparkFor = (attemptPercents: Map<string, number[]>) => {
     const series = Array.from(attemptPercents.entries())
@@ -96,19 +100,32 @@ const TeacherBatches: React.FC<TeacherBatchesProps> = ({
       })
       .filter((point) => Number.isFinite(point.value))
       .sort((a, b) => a.when.localeCompare(b.when));
-    if (series.length < 2) return null;
+    if (series.length === 0) {
+      return {
+        d: 'M4 17 L116 17',
+        lastX: null as number | null,
+        lastY: null as number | null,
+        partial: true,
+        label: 'Abhi koi marked paper nahi — averages aate hi line ban jayegi.',
+      };
+    }
     const values = series.map((point) => point.value);
     const min = Math.min(...values);
     const max = Math.max(...values);
-    const x = (index: number) => 4 + (index * 112) / (series.length - 1);
+    const x = (index: number) =>
+      series.length === 1 ? 116 : 4 + (index * 112) / (series.length - 1);
     const y = (value: number) =>
       max === min ? 17 : Math.round((6 + ((max - value) / (max - min)) * 22) * 10) / 10;
     const points = series.map((point, index) => `${x(index)} ${y(point.value)}`);
+    const partial = series.length < 2;
     return {
-      d: `M${points[0]} L${points.slice(1).join(' L')}`,
+      d: partial ? `M4 ${y(values[0])} L116 ${y(values[0])}` : `M${points[0]} L${points.slice(1).join(' L')}`,
       lastX: x(series.length - 1),
-      lastY: y(series[series.length - 1].value),
-      label: series.map((point) => `${point.value}%`).join(', '),
+      lastY: y(values[values.length - 1]),
+      partial,
+      label: partial
+        ? `Ek hi paper marked hua hai: ${values[0]}%. Line doosre paper ke baad banegi.`
+        : `Assessment averages this term: ${series.map((point) => `${point.value}%`).join(', ')}`,
     };
   };
 
@@ -121,6 +138,29 @@ const TeacherBatches: React.FC<TeacherBatchesProps> = ({
       .sort((a, b) => String(a.scheduledAt || '').localeCompare(String(b.scheduledAt || '')))[0];
 
   const subjectChip = (exam?: string) => `chip chip-${teacherSubjectTone(exam)}`;
+
+  /* Papers due in the next seven days, grouped per batch. Counted from the
+     batch's own assignedTests list, so a batch with nothing assigned is a zero,
+     not a guess. */
+  const weekHorizon = Date.now() + 7 * 24 * 60 * 60 * 1000;
+  const weekPapers = visible.reduce(
+    (acc, batch) => {
+      const count = tests.filter(
+        (test) =>
+          Array.isArray(batch.assignedTests) &&
+          batch.assignedTests.includes(test.id) &&
+          test.scheduledAt &&
+          new Date(test.scheduledAt).getTime() >= Date.now() &&
+          new Date(test.scheduledAt).getTime() <= weekHorizon,
+      ).length;
+      if (count > 0) {
+        acc.rows.push({ id: batch.id, name: batch.name, exam: batch.targetExam, batch, count });
+        acc.total += count;
+      }
+      return acc;
+    },
+    { total: 0, rows: [] as Array<{ id: string; name: string; exam?: string; batch: Batch; count: number }> },
+  );
 
   return (
     <div className="mt-0">
@@ -174,6 +214,9 @@ const TeacherBatches: React.FC<TeacherBatchesProps> = ({
             <option value="size">Batch size</option>
           </select>
         </div>
+        <p className="toolbar-status visually-hidden" aria-live="polite">
+          {visible.length} of {batches.length} batches shown
+        </p>
         {batchFilter && (
           <p className="toolbar-note">
             Filtering {batches.find((batch) => batch.id === batchFilter)?.name || 'one batch'} ·{' '}
@@ -234,6 +277,27 @@ const TeacherBatches: React.FC<TeacherBatchesProps> = ({
             const classAverage = marks.length
               ? Math.round((marks.reduce((sum, value) => sum + value, 0) / marks.length) * 10) / 10
               : null;
+            /* classes.html prints "−1.3 pts vs target" in a small coloured line
+               under the average. The platform has no per-batch target column, so
+               the same slot carries the one delta we really have: this paper's
+               class average against the previous one. */
+            const seriesValues = Array.from(perTest.entries())
+              .map(([testId, values]) => {
+                const test = tests.find((candidate) => candidate.id === testId);
+                return {
+                  value: Math.round((values.reduce((sum, item) => sum + item, 0) / values.length) * 10) / 10,
+                  when: String(test?.scheduledAt || test?.createdAt || ''),
+                };
+              })
+              .sort((a, b) => a.when.localeCompare(b.when));
+            const trend =
+              seriesValues.length >= 2
+                ? Math.round(
+                    (seriesValues[seriesValues.length - 1].value -
+                      seriesValues[seriesValues.length - 2].value) *
+                      10,
+                  ) / 10
+                : null;
             return (
               <li className="class-col" key={batch.id}>
                 <article className="class-card" aria-labelledby={`batch-${batch.id}`}>
@@ -259,7 +323,11 @@ const TeacherBatches: React.FC<TeacherBatchesProps> = ({
                   </div>
                   <div className="class-body">
                     <h2 className="class-title" id={`batch-${batch.id}`}>
-                      {batch.name}
+                      {/* classes.html links the class name to its gradebook.
+                          Here the link switches the desk to the Gradebook tab. */}
+                      <button type="button" className="class-title-link" onClick={onOpenGradebook}>
+                        {batch.name}
+                      </button>
                     </h2>
                     <p className="class-course">
                       {batch.standardClass} · {batch.targetExam}
@@ -286,32 +354,39 @@ const TeacherBatches: React.FC<TeacherBatchesProps> = ({
                           {classAverage === null ? '—' : classAverage}
                           {classAverage !== null && <small>%</small>}
                         </p>
-                        <p className={`class-avg-diff ${classAverage === null ? '' : 'is-up'}`}>
+                        <p
+                          className={`class-avg-diff ${
+                            trend === null ? '' : trend >= 0 ? 'is-up' : 'is-down'
+                          }`}
+                        >
                           {classAverage === null
                             ? 'No marked paper yet'
-                            : `from ${marks.length} marked paper${marks.length === 1 ? '' : 's'}`}
+                            : trend !== null
+                              ? `${trend >= 0 ? '+' : '−'}${Math.abs(trend)} pts vs last paper`
+                              : `from ${marks.length} marked paper${marks.length === 1 ? '' : 's'}`}
                         </p>
                       </div>
-                      {spark && (
-                        <svg
-                          className="spark"
-                          viewBox="0 0 120 34"
-                          width="120"
-                          height="34"
-                          role="img"
-                          aria-label={`Assessment averages this term: ${spark.label}`}
-                        >
-                          <path
-                            d={spark.d}
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth={2}
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                          />
+                      <svg
+                        className={`spark${spark.partial ? ' is-partial' : ''}`}
+                        viewBox="0 0 120 34"
+                        width="120"
+                        height="34"
+                        role="img"
+                        aria-label={spark.label}
+                      >
+                        <path
+                          d={spark.d}
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth={2}
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeDasharray={spark.partial ? '3 5' : undefined}
+                        />
+                        {spark.lastX !== null && spark.lastY !== null && (
                           <circle cx={spark.lastX} cy={spark.lastY} r={4} />
-                        </svg>
-                      )}
+                        )}
+                      </svg>
                     </div>
                     <p className="class-next">
                       <CalendarDays className="ic" aria-hidden="true" />
@@ -355,6 +430,52 @@ const TeacherBatches: React.FC<TeacherBatchesProps> = ({
               </li>
             );
           })}
+          {/* classes.html closes the class grid with a "week at a glance" tile.
+              The desk has no timetable, so this one counts the papers the
+              batches actually have coming up in the next seven days. */}
+          <li className="class-col class-col-note">
+            <section className="glance-card" aria-labelledby="glance-title">
+              <p className="card-eyebrow">Next 7 days</p>
+              <h2 className="card-title" id="glance-title">
+                {weekPapers.total === 0
+                  ? 'Is hafte koi paper due nahi'
+                  : `${weekPapers.total} paper${weekPapers.total === 1 ? '' : 's'} across ${
+                      weekPapers.rows.length
+                    } batch${weekPapers.rows.length === 1 ? '' : 'es'}`}
+              </h2>
+              <p className="glance-lede">
+                Assigned papers due in the next seven days, per batch. A batch with nothing
+                scheduled is simply left out.
+              </p>
+              {weekPapers.rows.length === 0 ? null : (
+                <ul className="glance-list">
+                  {weekPapers.rows.map((row) => (
+                    <li key={row.id}>
+                      <span className="glance-name">
+                        <span className={subjectChip(row.exam)}>{batchCode(row.batch)}</span>
+                        {row.name}
+                      </span>
+                      <span className="glance-bar" aria-hidden="true">
+                        {Array.from({ length: Math.min(row.count, 5) }).map((_, index) => (
+                          <span key={index} />
+                        ))}
+                      </span>
+                      <span className="glance-num">
+                        {row.count}
+                        <span className="visually-hidden">
+                          {' '}
+                          paper{row.count === 1 ? '' : 's'}
+                        </span>
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              <button type="button" className="link-more" onClick={onOpenPlans}>
+                Assignments kholo <ArrowRight className="ic" aria-hidden="true" />
+              </button>
+            </section>
+          </li>
         </ul>
       )}
     </div>

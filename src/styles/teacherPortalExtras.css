@@ -1687,3 +1687,15 @@
 .gb-portal .gb-embedded.is-chat #doubt-chat-system-container > div {
   border-radius: inherit;
 }
+
+/* My Batches · the sparkline slot is always drawn (classes.html). A single
+   reading, or none at all, is the same line dashed and muted so the slot never
+   collapses; the accessible name says which of the three states it is. */
+.gb-portal .spark.is-partial { opacity: .55; }
+/* The glance tile closes the class grid with a link, as in the template; here
+   it is a button because it switches a desk tab instead of loading a page. */
+.gb-portal button.link-more {
+  appearance: none; background: none; border: 0; padding: 0; cursor: pointer;
+  color: var(--brand-ink); text-align: left;
+}
+.gb-portal button.link-more:hover { text-decoration: underline; }

@@ -54,6 +54,9 @@ const TEMPLATE_BUTTON_CLASSES = [
   'stat-btn',
   'link-more',
   'link-btn',
+  // The class name itself is the link in classes.html; the sheet styles
+  // `.class-title-link` right beside it.
+  'class-title-link',
   'reg-chip',
   // A template tone chip used as a hit target (chapter library material,
   // filter pills). The tone class carries the whole look.

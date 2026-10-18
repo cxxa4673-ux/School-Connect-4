@@ -3,6 +3,7 @@ import {
   AlertTriangle,
   ClipboardList,
   Target,
+  TrendingDown,
   TrendingUp,
   Users,
 } from 'lucide-react';
@@ -468,9 +469,20 @@ const TeacherPerformance: React.FC<TeacherPerformanceProps> = ({
                     <span className="person-main">
                       <span className="person-name">{row.name}</span>
                       <span className="person-note">
-                        {row.delta === null
-                          ? `${row.recorded} paper${row.recorded === 1 ? '' : 's'} marked`
-                          : `Recent work ${row.delta >= 0 ? 'up' : 'down'} ${Math.abs(row.delta)} pts`}
+                        {row.delta === null ? (
+                          `${row.recorded} paper${row.recorded === 1 ? '' : 's'} marked`
+                        ) : (
+                          <>
+                            {/* reports.html puts an arrow before this line; the
+                                classes for it were in the sheet but unused. */}
+                            {row.delta >= 0 ? (
+                              <TrendingUp className="ic ic-up" aria-hidden="true" />
+                            ) : (
+                              <TrendingDown className="ic ic-down" aria-hidden="true" />
+                            )}
+                            Recent work {row.delta >= 0 ? 'up' : 'down'} {Math.abs(row.delta)} pts
+                          </>
+                        )}
                       </span>
                     </span>
                     <span className={`person-avg ${bandClass(row.avg)}`}>{one(row.avg)}%</span>

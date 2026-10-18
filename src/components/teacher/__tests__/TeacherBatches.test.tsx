@@ -142,6 +142,105 @@ describe('TeacherBatches', () => {
     expect(spark.querySelectorAll('circle')).toHaveLength(1);
   });
 
+  it('draws the slot even with one paper or none — the graph is never simply missing', () => {
+    const { unmount } = render(
+      <TeacherBatches
+        batches={[batch]}
+        students={students}
+        tests={tests}
+        attempts={[paper('s1', 72)]}
+        isLinkedToInstitution
+        institutionName="West High"
+        independentNote=""
+        independentActionLabel="Message"
+        batchFilter=""
+        {...handlers}
+      />,
+    );
+    const one = screen.getByRole('img', { name: /Ek hi paper marked hua hai: 72%/i });
+    expect(one.getAttribute('class')).toContain('is-partial');
+    expect(one.querySelector('circle')).toBeTruthy();
+    unmount();
+
+    render(
+      <TeacherBatches
+        batches={[batch]}
+        students={students}
+        tests={tests}
+        attempts={[]}
+        isLinkedToInstitution
+        institutionName="West High"
+        independentNote=""
+        independentActionLabel="Message"
+        batchFilter=""
+        {...handlers}
+      />,
+    );
+    const none = screen.getByRole('img', { name: /Abhi koi marked paper nahi/i });
+    expect(none.getAttribute('class')).toContain('is-partial');
+    expect(none.querySelector('circle')).toBeNull();
+  });
+
+  it('prints a real delta against the previous paper, with the down tone', () => {
+    const twoPapers = [
+      { id: 't1', title: 'Atomic structure test', scheduledAt: '2026-10-20T09:30:00.000Z' },
+      { id: 't2', title: 'Bonding test', scheduledAt: '2026-10-25T09:30:00.000Z' },
+    ] as unknown as Test[];
+    const mark = (student: string, testId: string, pct: number) =>
+      ({ ...paper(student, pct), id: `${student}-${testId}`, testId }) as TestAttempt;
+    render(
+      <TeacherBatches
+        batches={[batch]}
+        students={students}
+        tests={twoPapers}
+        attempts={[
+          mark('s1', 't1', 80),
+          mark('s1', 't2', 60),
+          mark('s2', 't2', 50),
+        ]}
+        isLinkedToInstitution
+        institutionName="West High"
+        independentNote=""
+        independentActionLabel="Message"
+        batchFilter=""
+        {...handlers}
+      />,
+    );
+    // 80% then 55% — a 25 pt fall, so the template's is-down tone applies.
+    const diff = screen.getByText(/25 pts vs last paper/i);
+    expect(diff.className).toContain('is-down');
+  });
+
+  it('closes the grid with the template’s glance tile', () => {
+    // A paper due tomorrow, so the tile is not a slave to the wall clock.
+    const soon = [
+      {
+        id: 't1',
+        title: 'Atomic structure test',
+        scheduledAt: new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString(),
+      },
+    ] as unknown as Test[];
+    render(
+      <TeacherBatches
+        batches={[batch]}
+        students={students}
+        tests={soon}
+        attempts={[]}
+        isLinkedToInstitution
+        institutionName="West High"
+        independentNote=""
+        independentActionLabel="Message"
+        batchFilter=""
+        {...handlers}
+      />,
+    );
+    expect(screen.getByText(/Next 7 days/i)).toBeTruthy();
+    expect(screen.getByText(/1 paper across 1 batch/i)).toBeTruthy();
+    const link = screen.getByRole('button', { name: /Assignments kholo/i });
+    fireEvent.click(link);
+    expect(handlers.onOpenPlans).toHaveBeenCalledTimes(1);
+  });
+
   it('states the class average it really has', () => {
     renderBatches();
     expect(screen.getByText('Class average')).toBeTruthy();
