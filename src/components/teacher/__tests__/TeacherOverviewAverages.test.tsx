@@ -13,7 +13,7 @@
  */
 import React from 'react';
 import { describe, expect, it, vi } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import TeacherOverview from '../TeacherOverview';
 import type {
   Batch,
@@ -164,6 +164,34 @@ describe('TeacherOverview — class averages', () => {
     // One batch, average (40 + 90) / 2 = 65 — below the 70% default target.
     expect(facts).toContain('65%');
     expect(facts).toContain('0 of 1');
+  });
+
+  it('stores the target the teacher sets and reads the facts against it', () => {
+    localStorage.clear();
+    render(
+      <TeacherOverview
+        {...props}
+        batches={[batch('b1', '12A Physics')]}
+        students={[student('SC-STU-1', 'b1')]}
+        tests={[test]}
+        attempts={[attempt({ id: 'a1', userSchoolConnectId: 'SC-STU-1', accuracy: 80 })]}
+      />,
+    );
+
+    // 80% is above the 70% default…
+    expect(document.querySelector('.chart-facts')?.textContent).toContain('1 of 1');
+
+    fireEvent.click(screen.getByRole('button', { name: /show table/i }));
+    const input = screen.getByLabelText(/class target/i) as HTMLInputElement;
+    fireEvent.change(input, { target: { value: '85' } });
+
+    // …and below the target the teacher just set.
+    expect(document.querySelector('.chart-facts')?.textContent).toContain('0 of 1');
+    const stored = JSON.parse(localStorage.getItem('sc_teacher_records_t1') || '{}');
+    expect(stored.settings.classTarget).toBe(85);
+    // The table the toggle reveals carries the same target.
+    expect(document.querySelector('#avg-table')?.textContent).toContain('85%');
+    localStorage.clear();
   });
 
   it('does not claim an average when the batch has nobody on it', () => {
