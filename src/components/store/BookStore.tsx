@@ -42,7 +42,6 @@ import {
 } from '../../types.store';
 import { buildUpiCheckoutFromNote } from '../../services/payments/adapters/upi';
 import { StaggerItem, StaggerList } from '../ui/animations';
-import { Button } from '../ui/Button';
 import {
   BookOpen,
   Search,
@@ -66,6 +65,46 @@ import {
  * (offline) flow — order `pending` rehta hai aur seller apne panel se
  * "Payment received" mark karta hai.
  */
+
+/** Template button vocabulary for this screen (see ChapterPage's adapter). */
+type StoreButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> & {
+  variant?: 'primary' | 'secondary' | 'ghost' | 'danger';
+  size?: 'sm' | 'md';
+  fullWidth?: boolean;
+  stateful?: boolean;
+};
+
+const Btn: React.FC<StoreButtonProps> = ({
+  variant = 'secondary',
+  size = 'md',
+  fullWidth,
+  stateful: _stateful,
+  className,
+  children,
+  ...rest
+}) => (
+  <button
+    type="button"
+    className={[
+      'btn',
+      variant === 'primary'
+        ? 'btn-primary'
+        : variant === 'ghost'
+          ? 'btn-quiet'
+          : variant === 'danger'
+            ? 'btn-danger-text'
+            : 'btn-outline',
+      size === 'sm' ? 'btn-sm' : '',
+      fullWidth ? 'w-full' : '',
+      className ?? '',
+    ]
+      .filter(Boolean)
+      .join(' ')}
+    {...rest}
+  >
+    {children}
+  </button>
+);
 export const BookStore: React.FC = () => {
   const { currentUser, marketplaceItems, setCurrentView, updateUserProfile, updateMarketplaceItem } =
     useApp();
@@ -415,27 +454,29 @@ export const BookStore: React.FC = () => {
   return (
     <div className="max-w-7xl mx-auto pb-10 space-y-4">
       {/* Header */}
-      <div className="card-desk rounded-2xl border p-4 sm:p-5">
-        <div className="page-head">
-          <div>
-            <span className="eyebrow">Library</span>
-            <h1 className="page-title">Book Store</h1>
-            <p className="lede">
-              Har teacher ki book — free ya paid. Kharidne par Meri Study me.
-            </p>
-          </div>
-          <Button variant="ghost"
+      <section className="page-head">
+        <div className="page-head-text">
+          <p className="eyebrow">Library · Marketplace</p>
+          <h1 className="page-title">Book Store</h1>
+          <p className="lede">
+            Har teacher ki book — free ya paid. Kharidne par Meri Study me.
+          </p>
+        </div>
+        <div className="page-head-actions">
+          <button
             type="button"
+            className="btn btn-outline"
             onClick={() => setCurrentView('study' as never)}
-            className="ml-auto text-xs font-semibold text-emerald-300 hover:text-emerald-200 transition"
           >
             Meri Study me jao ↗
-          </Button>
+          </button>
         </div>
+      </section>
 
+      <section className="card-desk space-y-3" aria-label="Store filters">
         {/* Filters: class → subject → search */}
-        <div className="mt-3 flex flex-wrap items-center gap-2">
-          <div className="flex flex-wrap items-center gap-1.5">
+        <div className="flex flex-wrap items-center gap-2">
+          <div className="seg seg-sm flex-wrap">
             <Chip active={classLevel === 'all'} onClick={() => setClassLevel('all')}>
               Sab class
             </Chip>
@@ -447,7 +488,7 @@ export const BookStore: React.FC = () => {
           </div>
           <div className="relative ml-auto">
             <Search
-              className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-500"
+              className="ic absolute left-2.5 top-1/2 -translate-y-1/2 text-[var(--muted)]"
               aria-hidden="true"
             />
             <input
@@ -455,13 +496,13 @@ export const BookStore: React.FC = () => {
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Book ya teacher dhoondo"
               aria-label="Book Store me dhoondo"
-              className="w-52 pl-8 pr-3 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700 text-xs text-slate-200 placeholder:text-slate-500 focus:outline-none focus:border-blue-500"
+              className="form-control form-control-sm w-56 pl-9"
             />
           </div>
         </div>
 
         {subjectOptions.length > 0 && (
-          <div className="mt-2 flex flex-wrap items-center gap-1.5">
+          <div className="seg seg-sm flex-wrap">
             <Chip active={subject === 'all'} onClick={() => setSubject('all')}>
               Sab subject
             </Chip>
@@ -474,16 +515,16 @@ export const BookStore: React.FC = () => {
         )}
 
         <div className="mt-2 flex flex-wrap items-center gap-2">
-          <p className="text-xs text-slate-400">
+          <p className="text-xs text-[var(--muted)]">
             {visible.length} material{visible.length === 1 ? '' : 's'} · {ownedIds.length} aapke paas
           </p>
-          <label className="ml-auto flex items-center gap-1.5 text-xs text-slate-400">
+          <label className="ml-auto flex items-center gap-1.5 text-xs text-[var(--muted)]">
             <span>Sort:</span>
             <select
               value={sort}
               onChange={(e) => setSort(e.target.value as StoreSort)}
               aria-label="Store ka sort"
-              className="px-2 py-1 rounded-lg bg-slate-800/80 border border-slate-700 text-xs text-slate-200 focus:outline-none focus:border-blue-500"
+              className="form-control form-control-sm"
             >
               {STORE_SORTS.map((sopt) => (
                 <option key={sopt.id} value={sopt.id}>
@@ -493,7 +534,7 @@ export const BookStore: React.FC = () => {
             </select>
           </label>
         </div>
-      </div>
+      </section>
 
       <AnimatePresence>
         {notice && (
@@ -501,7 +542,7 @@ export const BookStore: React.FC = () => {
             initial={{ opacity: 0, y: -6 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -6 }}
-            className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-3 py-2 text-xs text-emerald-200"
+            className="rounded-xl border border-[var(--brand)] bg-[var(--ok-soft)] px-3 py-2 text-xs text-[var(--brand-ink)]"
             role="status"
           >
             {notice}
@@ -511,26 +552,26 @@ export const BookStore: React.FC = () => {
 
       {/* Mere orders — status ek jagah (pending / paid / cancel) */}
       {myOrders.length > 0 && (
-        <section className="card-desk rounded-2xl border">
-          <Button variant="ghost"
+        <section className="card-desk overflow-hidden p-0">
+          <Btn variant="ghost"
             type="button"
             onClick={() => setShowOrders((v) => !v)}
             aria-expanded={showOrders}
             className="w-full flex items-center gap-2 px-4 py-2.5 text-left"
           >
-            <ShoppingCart className="w-4 h-4 text-slate-400" aria-hidden="true" />
-            <span className="text-xs font-bold text-slate-200">
+            <ShoppingCart className="w-4 h-4 text-[var(--muted)]" aria-hidden="true" />
+            <span className="text-xs font-bold text-[var(--ink-2)]">
               Mere orders ({myOrders.length})
             </span>
             {pendingCount > 0 && (
-              <span className="px-2 py-0.5 rounded-md text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40">
+              <span className="px-2 py-0.5 rounded-md text-xs font-bold bg-[var(--warn-soft)] text-[var(--warn-ink)] border border-[var(--warn-ink)]">
                 {pendingCount} payment pending
               </span>
             )}
-            <span className="ml-auto text-xs text-slate-500">
+            <span className="ml-auto text-xs text-[var(--muted)]">
               {showOrders ? 'Band karo' : 'Dekho'}
             </span>
-          </Button>
+          </Btn>
           {showOrders && (
             <ul className="px-4 pb-3 space-y-1.5">
               {myOrders.map((o) => {
@@ -542,38 +583,38 @@ export const BookStore: React.FC = () => {
                     className="inset-panel px-3 py-2"
                   >
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="text-xs text-slate-200">{o.itemTitle}</span>
+                      <span className="text-xs text-[var(--ink-2)]">{o.itemTitle}</span>
                       <span className={`px-2 py-0.5 rounded-md text-xs font-bold border ${meta.className}`}>
                         {meta.label}
                       </span>
-                      <span className="text-xs text-slate-500">
+                      <span className="text-xs text-[var(--muted)]">
                         {formatPaise(o.amountPaise)} · {String(o.createdAt || '').slice(0, 10)}
                       </span>
                       {o.status === 'cancelled' && (
-                        <span className="text-xs text-slate-400">
+                        <span className="text-xs text-[var(--muted)]">
                           Item store me hai — dobara kharid sakte ho.
                         </span>
                       )}
                       {stuck && (
-                        <Button
+                        <Btn
                           variant="danger"
                           size="sm"
                           onClick={() => void expireStuckOrder(o)}
                         >
                           Cancel karo, dobara try karo
-                        </Button>
+                        </Btn>
                       )}
                       {o.status === 'paid' && (!o.supportStatus || o.supportStatus === 'none') && (
-                        <Button
+                        <Btn
                           variant="secondary"
                           size="sm"
                           onClick={() => setIssueOpenFor(issueOpenFor === o.id ? null : o.id)}
                         >
                           Problem hai?
-                        </Button>
+                        </Btn>
                       )}
                       {listed.some((i) => i.id === o.itemId) && (
-                        <Button
+                        <Btn
                           variant="secondary"
                           size="sm"
                           onClick={() => {
@@ -584,21 +625,21 @@ export const BookStore: React.FC = () => {
                           className="ml-auto"
                         >
                           Kholo
-                        </Button>
+                        </Btn>
                       )}
                     </div>
                     {o.supportStatus === 'open' && (
-                      <p className="mt-1.5 rounded-lg border border-amber-500/30 bg-amber-500/10 px-2 py-1 text-xs text-amber-200">
+                      <p className="mt-1.5 rounded-lg border border-[var(--warn-ink)] bg-[var(--warn-soft)] px-2 py-1 text-xs text-[var(--warn-ink)]">
                         Aapki complaint: “{o.supportNote}” — seller ka jawab abhi baaki hai.
                       </p>
                     )}
                     {o.supportStatus === 'resolved' && (
-                      <p className="mt-1.5 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-2 py-1 text-xs text-emerald-200">
+                      <p className="mt-1.5 rounded-lg border border-[var(--brand)] bg-[var(--ok-soft)] px-2 py-1 text-xs text-[var(--brand-ink)]">
                         Seller ka jawab: “{o.supportResolution}”
                       </p>
                     )}
                     {o.status === 'refund_review' && (
-                      <p className="mt-1.5 rounded-lg border border-amber-500/30 bg-amber-500/10 px-2 py-1 text-xs leading-5 text-amber-100">
+                      <p className="mt-1.5 rounded-lg border border-[var(--warn-ink)] bg-[var(--warn-soft)] px-2 py-1 text-xs leading-5 text-[var(--warn-ink)]">
                         The school is checking the payment provider’s record. We have not confirmed whether money was returned, so this is not a refund confirmation. Contact your school if you need help.
                       </p>
                     )}
@@ -609,16 +650,16 @@ export const BookStore: React.FC = () => {
                           value={issueDraft[o.id] || ''}
                           onChange={(e) => setIssueDraft((d) => ({ ...d, [o.id]: e.target.value }))}
                           placeholder="Kya problem hai? (jaise: access nahi mila)"
-                          className="card-desk min-w-[200px] flex-1 rounded-lg border px-2 py-1 text-xs text-slate-100 placeholder:text-slate-500"
+                          className="form-control form-control-sm min-w-[200px] flex-1"
                         />
-                        <Button variant="ghost"
+                        <Btn variant="ghost"
                           type="button"
                           onClick={() => void raiseIssue(o)}
                           disabled={issueBusyId === o.id}
-                          className="px-2.5 py-1 rounded-lg bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold disabled:opacity-60"
+                          className="px-2.5 py-1 rounded-lg bg-[var(--accent-fill)] hover:bg-[var(--accent)] text-[var(--ink)] text-xs font-bold disabled:opacity-60"
                         >
                           Bhejo
-                        </Button>
+                        </Btn>
                       </div>
                     )}
                   </li>
@@ -631,9 +672,9 @@ export const BookStore: React.FC = () => {
 
       {/* Cards */}
       {visible.length === 0 ? (
-        <div className="card-desk rounded-2xl border p-8 text-center">
-          <p className="text-sm text-slate-300">Is filter me kuch nahi mila.</p>
-          <p className="mt-1 text-xs text-slate-500">
+        <div className="card-desk p-8 text-center">
+          <p className="text-sm text-[var(--ink-2)]">Is filter me kuch nahi mila.</p>
+          <p className="mt-1 text-xs text-[var(--muted)]">
             Teacher/admin Library me apni book publish kar sakte hain.
           </p>
         </div>
@@ -648,90 +689,82 @@ export const BookStore: React.FC = () => {
               <StaggerItem key={item.id}>
                 <motion.article
                   whileHover={{ y: -3 }}
-                  className="card-desk relative h-full rounded-2xl border p-3.5 flex flex-col"
+                  className="card-desk relative flex h-full flex-col p-3.5"
                 >
-                  {/* Ribbon / badge */}
-                  <span
-                    className={`absolute -top-2 left-3 px-2 py-0.5 rounded-md text-xs font-bold border ${
-                      badge.kind === 'free'
-                        ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
-                        : 'bg-amber-500/20 text-amber-300 border-amber-500/40'
-                    }`}
-                  >
-                    {badge.label}
-                  </span>
-
-                  <div className="flex items-start gap-2 mt-2">
-                    <span className="grid place-items-center w-8 h-8 rounded-lg bg-slate-800 border border-slate-700 shrink-0">
-                      <BookOpen className="w-4 h-4 text-slate-300" aria-hidden="true" />
+                  <div className="flex items-start gap-2">
+                    <span className="chip chip-quiet grid h-8 w-8 shrink-0 place-items-center">
+                      <BookOpen className="w-4 h-4" aria-hidden="true" />
                     </span>
-                    <div className="min-w-0">
-                      <h3 className="text-sm font-semibold text-slate-100 leading-snug line-clamp-2">
+                    <div className="min-w-0 flex-1">
+                      <h3 className="text-sm font-semibold text-[var(--ink)] leading-snug line-clamp-2">
                         {item.title}
                       </h3>
-                      <p className="mt-0.5 text-xs text-slate-400 truncate">
+                      <p className="gb-note mt-0.5 truncate">
                         {item.authorName || 'School Connect'} · {item.subject || 'General'}
                         {item.classLevel ? ` · ${item.classLevel}` : ''}
                       </p>
                     </div>
+                    <span
+                      className={`chip shrink-0 ${
+                        badge.kind === 'free' ? 'chip-emerald' : 'chip-marking'
+                      }`}
+                    >
+                      {badge.label}
+                    </span>
                   </div>
 
-                  <div className="mt-2 flex items-center gap-2 text-xs text-slate-400">
-                    <span className="flex items-center gap-1 text-amber-300">
-                      <Star className="w-3 h-3 fill-amber-300" aria-hidden="true" />
+                  <div className="mt-2 flex items-center gap-2 text-xs text-[var(--muted)]">
+                    <span className="flex items-center gap-1 text-[var(--warn-ink)]">
+                      <Star className="w-3 h-3 fill-[var(--warn-ink)]" aria-hidden="true" />
                       {rating.rating > 0 ? rating.rating.toFixed(1) : 'New'}
                     </span>
                     {rating.count > 0 && <span>({rating.count})</span>}
-                    <span className="text-slate-600">·</span>
+                    <span className="text-[var(--muted)]">·</span>
                     <span>{item.contentType}</span>
                   </div>
 
                   <div className="mt-auto pt-3 flex items-center gap-2">
                     {owned ? (
                       <>
-                        <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-300">
+                        <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--brand-ink)]">
                           <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
                           Aapke paas hai
                         </span>
-                        <Button variant="ghost"
+                        <button
                           type="button"
+                          className="btn btn-primary btn-sm ml-1"
                           onClick={() => setCurrentView('study' as never)}
-                          className="ml-1 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold"
                         >
-                          <BookOpen className="w-3.5 h-3.5" aria-hidden="true" />
+                          <BookOpen className="ic" aria-hidden="true" />
                           Padho
-                        </Button>
+                        </button>
                       </>
                     ) : pending ? (
-                      <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-300">
+                      <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--warn-ink)]">
                         <Clock className="w-3.5 h-3.5" aria-hidden="true" />
                         {pending.status === 'refund_review' ? 'Refund under review' : 'Payment pending'}
                       </span>
                     ) : (
-                      <Button variant="ghost"
+                      <Btn variant="ghost"
                         type="button"
                         onClick={() => void handleGet(item)}
                         disabled={busyItemId === item.id}
-                        className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-bold transition disabled:opacity-60 ${
-                          badge.kind === 'free'
-                            ? 'bg-emerald-600 hover:bg-emerald-500 text-white'
-                            : 'bg-amber-600 hover:bg-amber-500 text-white'
-                        }`} stateful>
+                        className="btn btn-primary btn-sm disabled:opacity-60">
                         {busyItemId === item.id ? (
-                          <Loader2 className="w-3.5 h-3.5 animate-spin" aria-hidden="true" />
+                          <Loader2 className="ic animate-spin" aria-hidden="true" />
                         ) : (
-                          <ShoppingCart className="w-3.5 h-3.5" aria-hidden="true" />
+                          <ShoppingCart className="ic" aria-hidden="true" />
                         )}
                         {badge.kind === 'free' ? 'Free me lo' : `Kharido ${formatPrice(item.price)}`}
-                      </Button>
+                      </Btn>
                     )}
-                    <Button variant="ghost"
+                    <button
                       type="button"
+                      className="link-more ml-auto"
                       onClick={() => openDetail(item)}
-                      className="ml-auto text-xs font-semibold text-slate-300 hover:text-white transition"
                     >
                       Dekho
-                    </Button>
+                    </button>
                   </div>
                 </motion.article>
               </StaggerItem>
@@ -747,7 +780,7 @@ export const BookStore: React.FC = () => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm p-3 sm:p-6 overflow-y-auto"
+            className="fixed inset-0 z-50 bg-[rgba(20,30,26,0.55)] backdrop-blur-sm p-3 sm:p-6 overflow-y-auto"
             onClick={() => setOpenItem(null)}
           >
             <motion.div
@@ -755,7 +788,7 @@ export const BookStore: React.FC = () => {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 12 }}
               onClick={(e) => e.stopPropagation()}
-              className="card-desk mx-auto max-w-xl rounded-2xl border p-4"
+              className="card-desk mx-auto max-w-xl"
               role="dialog"
               aria-label={openItem.title}
             >
@@ -764,56 +797,54 @@ export const BookStore: React.FC = () => {
                   <span
                     className={`inline-block px-2 py-0.5 rounded-md text-xs font-bold border ${
                       storeBadge(openItem).kind === 'free'
-                        ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
-                        : 'bg-amber-500/20 text-amber-300 border-amber-500/40'
+                        ? 'bg-[var(--ok-soft)] text-[var(--brand-ink)] border-[var(--brand)]'
+                        : 'bg-[var(--warn-soft)] text-[var(--warn-ink)] border-[var(--warn-ink)]'
                     }`}
                   >
                     {storeBadge(openItem).label}
                   </span>
-                  <h2 className="mt-1.5 text-base font-bold text-slate-100">{openItem.title}</h2>
-                  <p className="mt-0.5 text-xs text-slate-400">
+                  <h2 className="mt-1.5 text-base font-bold text-[var(--ink)]">{openItem.title}</h2>
+                  <p className="mt-0.5 text-xs text-[var(--muted)]">
                     {openItem.authorName || 'School Connect'} · {openItem.subject || 'General'}
                     {openItem.classLevel ? ` · ${openItem.classLevel}` : ''} · {openItem.contentType}
                   </p>
                 </div>
-                <Button variant="ghost"
+                <button
                   type="button"
                   onClick={() => setOpenItem(null)}
                   aria-label="Band karo"
-                  className="ml-auto p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition"
+                  className="icon-btn ml-auto"
                 >
-                  <X className="w-4 h-4" aria-hidden="true" />
-                </Button>
+                  <X className="ic" aria-hidden="true" />
+                </button>
               </div>
 
               {openItem.description && (
-                <p className="mt-3 text-xs text-slate-300 leading-relaxed">{openItem.description}</p>
+                <p className="mt-3 text-xs text-[var(--ink-2)] leading-relaxed">{openItem.description}</p>
               )}
 
               {/* Rating — sirf kharidne wala de sakta hai */}
-              <div className="card-desk mt-4 rounded-xl border p-3">
-                <p className="text-xs font-bold uppercase tracking-wider text-amber-300">
-                  Rating
-                </p>
+              <div className="inset-panel mt-4 p-3">
+                <p className="card-eyebrow mb-0">Rating</p>
                 {isOwned(openItem) && canReview(orders, reviews, openItem.id, currentUser?.id || '') ? (
                   <div className="mt-2 space-y-2">
                     <div className="flex items-center gap-1">
                       {[1, 2, 3, 4, 5].map((n) => (
-                        <Button variant="ghost"
-                          key={n}
+                        <button
                           type="button"
+                          key={n}
                           onClick={() => setStars(n)}
                           aria-label={`${n} star`}
                           aria-pressed={stars === n}
-                          className="p-0.5"
+                          className="icon-btn"
                         >
                           <Star
                             className={`w-5 h-5 ${
-                              n <= stars ? 'text-amber-300 fill-amber-300' : 'text-slate-600'
+                              n <= stars ? 'text-[var(--warn-ink)] fill-[var(--warn-ink)]' : 'text-[var(--muted)]'
                             }`}
                             aria-hidden="true"
                           />
-                        </Button>
+                        </button>
                       ))}
                     </div>
                     <input
@@ -821,25 +852,25 @@ export const BookStore: React.FC = () => {
                       onChange={(e) => setReviewText(e.target.value)}
                       placeholder="Kaisi lagi? (optional)"
                       aria-label="Review likho"
-                      className="w-full px-2.5 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700 text-xs text-slate-200 placeholder:text-slate-500 focus:outline-none focus:border-blue-500"
+                      className="form-control form-control-sm w-full"
                     />
-                    <Button variant="ghost"
+                    <button
                       type="button"
+                      className="btn btn-primary btn-sm disabled:opacity-50"
                       onClick={() => submitReview(openItem)}
                       disabled={stars < 1}
-                      className="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold disabled:opacity-50"
                     >
                       Rating bhejo
-                    </Button>
+                    </button>
                   </div>
                 ) : (
-                  <p className="mt-1.5 text-xs text-slate-400">
+                  <p className="mt-1.5 text-xs text-[var(--muted)]">
                     {isOwned(openItem)
                       ? 'Aapki rating darj ho chuki hai — dhanyavaad!'
                       : 'Rating wahi de sakta hai jisne ye book li ho.'}
                   </p>
                 )}
-                <p className="mt-2 text-xs text-amber-200">
+                <p className="mt-2 text-xs text-[var(--warn-ink)]">
                   {(() => {
                     const r = ratingOf(openItem);
                     return r.count > 0
@@ -857,22 +888,22 @@ export const BookStore: React.FC = () => {
                   ).filter((r) => (r.text || '').trim());
                   if (written.length === 0) return null;
                   return (
-                    <ul className="mt-3 space-y-2 border-t border-slate-800 pt-2">
-                      <li className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                    <ul className="mt-3 space-y-2 border-t border-[var(--line-soft)] pt-2">
+                      <li className="card-eyebrow mb-0">
                         Students ne kya likha
                       </li>
                       {written.slice(0, 3).map((r) => (
-                        <li key={r.id} className="text-xs text-slate-300">
-                          <span className="font-semibold text-slate-200">
+                        <li key={r.id} className="text-xs text-[var(--ink-2)]">
+                          <span className="font-semibold text-[var(--ink-2)]">
                             {r.userName || 'Student'}
                           </span>{' '}
-                          <span className="text-amber-300">
+                          <span className="text-[var(--warn-ink)]">
                             {'★'.repeat(Math.max(1, Math.min(5, r.rating)))}
                           </span>{' '}
-                          <span className="text-slate-500">
+                          <span className="text-[var(--muted)]">
                             {String(r.createdAt || '').slice(0, 10)}
                           </span>
-                          <p className="text-slate-400">{r.text}</p>
+                          <p className="text-[var(--muted)]">{r.text}</p>
                         </li>
                       ))}
                     </ul>
@@ -883,25 +914,25 @@ export const BookStore: React.FC = () => {
               <div className="mt-4 flex items-center gap-2">
                 {isOwned(openItem) ? (
                   <>
-                    <Button variant="ghost"
+                    <Btn variant="ghost"
                       type="button"
                       onClick={() => void openFile(openItem)}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold disabled:opacity-60"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--brand)] hover:bg-[var(--brand-strong)] text-[var(--ink)] text-xs font-bold disabled:opacity-60"
                       disabled={openingFile}
                     >
                       {openingFile ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : null}
                       File kholo ↗
-                    </Button>
-                    <Button variant="ghost"
+                    </Btn>
+                    <Btn variant="ghost"
                       type="button"
                       onClick={() => {
                         setOpenItem(null);
                         setCurrentView('study' as never);
                       }}
-                      className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-100 text-xs font-bold"
+                      className="btn btn-outline btn-sm"
                     >
                       Meri Study me padho
-                    </Button>
+                    </Btn>
                   </>
                 ) : activeOrderFor(openItem) ? (
                   // Dobara order na ho — pehle wala pending hi rehne do.
@@ -909,7 +940,7 @@ export const BookStore: React.FC = () => {
                     const pending = activeOrderFor(openItem);
                     if (pending?.status === 'refund_review') {
                       return (
-                        <p className="w-full rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs leading-5 text-amber-100">
+                        <p className="w-full rounded-lg border border-[var(--warn-ink)] bg-[var(--warn-soft)] px-3 py-2 text-xs leading-5 text-[var(--warn-ink)]">
                           Refund outcome is under review. This does not confirm a refund, and a new purchase is paused until your school verifies the payment provider’s record.
                         </p>
                       );
@@ -917,8 +948,8 @@ export const BookStore: React.FC = () => {
                     const upi = upiCheckoutFor(pending);
                     if (upi) {
                       return (
-                        <div className="w-full rounded-lg border border-amber-500/30 bg-amber-500/5 p-3">
-                          <p className="flex items-center gap-1.5 text-xs font-bold text-amber-200">
+                        <div className="w-full rounded-lg border border-[var(--warn-ink)] bg-[var(--warn-soft)] p-3">
+                          <p className="flex items-center gap-1.5 text-xs font-bold text-[var(--warn-ink)]">
                             <Clock className="w-3.5 h-3.5" aria-hidden="true" />
                             UPI se ₹{upi.amount} pay karo — QR scan karo ya UPI app kholo
                           </p>
@@ -926,22 +957,22 @@ export const BookStore: React.FC = () => {
                             <img
                               src={upi.qrImage}
                               alt="UPI QR code"
-                              className="h-28 w-28 rounded-lg border border-slate-700 bg-white p-1"
+                              className="h-28 w-28 rounded-lg border border-[var(--line)] bg-white p-1"
                             />
                             <div className="flex flex-col gap-1.5">
                               <a
                                 href={upi.link}
-                                className="inline-flex items-center justify-center rounded-lg bg-amber-600 hover:bg-amber-500 px-3 py-1.5 text-xs font-bold text-white"
+                                className="inline-flex items-center justify-center rounded-lg bg-[var(--accent-fill)] hover:bg-[var(--accent)] px-3 py-1.5 text-xs font-bold text-[var(--ink)]"
                               >
                                 UPI app me kholo
                               </a>
-                              <p className="text-xs text-slate-400">
-                                UPI ID: <span className="text-slate-200">{upi.vpa}</span>
+                              <p className="text-xs text-[var(--muted)]">
+                                UPI ID: <span className="text-[var(--ink-2)]">{upi.vpa}</span>
                               </p>
-                              <p className="text-xs text-slate-400">
-                                Note likho: <span className="text-slate-200">{upi.note}</span>
+                              <p className="text-xs text-[var(--muted)]">
+                                Note likho: <span className="text-[var(--ink-2)]">{upi.note}</span>
                               </p>
-                              <p className="text-xs text-slate-500">
+                              <p className="text-xs text-[var(--muted)]">
                                 Pay karne ke baad automatically ya seller ke confirm karne par access mil jayega.
                               </p>
                             </div>
@@ -950,7 +981,7 @@ export const BookStore: React.FC = () => {
                       );
                     }
                     return (
-                      <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-amber-500/40 bg-amber-500/10 text-amber-200 text-xs font-bold">
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[var(--warn-ink)] bg-[var(--warn-soft)] text-[var(--warn-ink)] text-xs font-bold">
                         <Clock className="w-3.5 h-3.5" aria-hidden="true" />
                         Payment pending — seller confirm karega
                       </span>
@@ -964,24 +995,24 @@ export const BookStore: React.FC = () => {
                         dobara kharid sakte ho.
                       </p>
                     )}
-                    <Button variant="ghost"
+                    <Btn variant="ghost"
                       type="button"
                       onClick={() => void handleGet(openItem)}
-                      className="px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold"
+                      className="px-3 py-1.5 rounded-lg bg-[var(--accent-fill)] hover:bg-[var(--accent)] text-[var(--ink)] text-xs font-bold"
                     >
                       {storeBadge(openItem).kind === 'free'
                         ? 'Free me lo'
                         : `Kharido ${formatPrice(openItem.price)}`}
-                    </Button>
+                    </Btn>
                   </>
                 )}
-                <Button variant="ghost"
+                <Btn variant="ghost"
                   type="button"
                   onClick={() => setOpenItem(null)}
-                  className="px-3 py-1.5 rounded-lg border border-slate-700 text-slate-300 hover:text-white text-xs font-semibold"
+                  className="px-3 py-1.5 rounded-lg border border-[var(--line)] text-[var(--ink-2)] hover:text-[var(--ink)] text-xs font-semibold"
                 >
                   Band karo
-                </Button>
+                </Btn>
               </div>
             </motion.div>
           </motion.div>
@@ -1004,20 +1035,20 @@ const orderStatusMeta = (
     case 'paid':
       return {
         label: 'Paid',
-        className: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40',
+        className: 'bg-[var(--ok-soft)] text-[var(--brand-ink)] border-[var(--brand)]',
       };
     case 'pending':
     case 'created':
       return {
         label: 'Payment pending',
-        className: 'bg-amber-500/20 text-amber-300 border-amber-500/40',
+        className: 'bg-[var(--warn-soft)] text-[var(--warn-ink)] border-[var(--warn-ink)]',
       };
     case 'cancelled':
       return { label: 'Cancel hua', className: 'bg-red-500/15 text-red-300 border-red-500/40' };
     case 'refund_review':
-      return { label: 'Refund under review', className: 'bg-amber-500/20 text-amber-200 border-amber-500/40' };
+      return { label: 'Refund under review', className: 'bg-[var(--warn-soft)] text-[var(--warn-ink)] border-[var(--warn-ink)]' };
     case 'refunded':
-      return { label: 'Refund', className: 'bg-slate-700/40 text-slate-300 border-slate-600' };
+      return { label: 'Refund', className: 'bg-[var(--surface-3)] text-[var(--ink-2)] border-[var(--line-2)]' };
     default:
       return { label: 'Fail', className: 'bg-red-500/15 text-red-300 border-red-500/40' };
   }
@@ -1028,17 +1059,14 @@ const Chip: React.FC<{ active: boolean; onClick: () => void; children: React.Rea
   onClick,
   children,
 }) => (
-  <Button variant="ghost"
+  <button
     type="button"
     onClick={onClick}
     aria-pressed={active}
-    className={`px-2.5 py-1 rounded-lg text-xs font-semibold border transition ${
-      active
-        ? 'bg-blue-600 border-blue-500 text-white'
-        : 'bg-slate-800/70 border-slate-700 text-slate-300 hover:text-white'
-    }`} stateful>
+    className="seg-btn"
+  >
     {children}
-  </Button>
+  </button>
 );
 
 /**
