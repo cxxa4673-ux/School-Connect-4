@@ -687,7 +687,7 @@ export const NCERTHub: React.FC<NCERTHubProps> = ({ onShowSchoolLibrary }) => {
       </div>
 
       {/* One scope selector for books + highlights: syllabus classes, subjects, search */}
-      <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 shadow-sm">
+      <div className="card-desk">
         <div className="flex flex-wrap items-center gap-2">
           <div className="flex items-center gap-1.5 bg-slate-800/80 p-1 rounded-lg border border-slate-700 text-xs overflow-x-auto custom-scrollbar">
             {classes.map((cl) => (

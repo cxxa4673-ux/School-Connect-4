@@ -924,3 +924,19 @@
   border: 1px solid var(--line-soft);
   border-radius: 11px;
 }
+
+/* A flashcard: the card IS the surface — big, calm, tappable. */
+.stu-portal .flip-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 240px;
+  padding: 1.6rem 1.5rem;
+  text-align: left;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: var(--shadow-md);
+  cursor: pointer;
+}
+.stu-portal .flip-card:hover { border-color: var(--line-2); background: var(--surface-2); }

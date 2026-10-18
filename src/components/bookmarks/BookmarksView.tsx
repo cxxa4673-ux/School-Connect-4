@@ -423,7 +423,7 @@ export const BookmarksView: React.FC = () => {
                 </div>
 
                 {/* note */}
-                <div className="card-desk p-2.5 rounded-lg border">
+                <div className="inset-panel p-2.5 rounded-lg border">
                   {noteDraft?.id === bookmarkId ? (
                     <div className="space-y-2">
                       <textarea

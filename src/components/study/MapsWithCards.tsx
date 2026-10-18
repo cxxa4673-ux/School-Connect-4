@@ -530,7 +530,7 @@ export const MapsWithCards: React.FC = () => {
               <Button variant="ghost"
                 data-surface=""
                 onClick={() => setFlipped((f) => !f)}
-                className="page-head"
+                className="flip-card"
                 data-testid="flip-card"
               >
                 <div className="flex items-center justify-between text-xs uppercase tracking-wider text-slate-500 font-bold">

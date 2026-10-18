@@ -1227,7 +1227,7 @@ export const SyllabusTracker: React.FC = () => {
                       {ch.topics.map((tp) => (
                         <div
                           key={tp.id}
-                          className="card-desk p-2 rounded-lg border text-xs flex items-center justify-between gap-2"
+                          className="inset-panel p-2 rounded-lg border text-xs flex items-center justify-between gap-2"
                         >
                           <span className="truncate text-slate-300">{tp.name}</span>
                           <div className="flex items-center gap-1 shrink-0">

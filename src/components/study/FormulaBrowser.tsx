@@ -143,7 +143,7 @@ export const FormulaBrowser: React.FC<FormulaBrowserProps> = ({
 
   return (
     <div className="space-y-4" data-testid="formula-browser">
-      <div className="p-4 rounded-2xl bg-slate-900 border border-slate-800 flex flex-wrap items-center gap-3">
+      <div className="card-desk p-4 rounded-2xl border flex flex-wrap items-center gap-3">
         <div className="flex-1 min-w-[200px]">
           <h3 className="text-sm font-bold text-white flex items-center gap-2">
             <Sigma className="w-4 h-4 text-cyan-300" /> Formula sheets — {currentExam} {classFilter !== 'All' ? `(${classFilter})` : ''}
@@ -206,13 +206,13 @@ export const FormulaBrowser: React.FC<FormulaBrowserProps> = ({
       {flash && <div className="px-3 py-2 rounded-lg bg-emerald-500/10 border border-emerald-500/40 text-emerald-200 text-xs">{flash}</div>}
 
       {hits.length > 0 && (
-        <div className="p-4 rounded-2xl bg-slate-900 border border-cyan-500/30 space-y-2">
+        <div className="card-desk p-4 rounded-2xl border border-cyan-500/30 space-y-2">
           <div className="text-xs font-bold text-cyan-300 uppercase tracking-wide">{hits.length} matching formulas</div>
           <ul className="space-y-1.5">
             {hits.map(({ k, index }) => {
               const f = k.formulas[index];
               return (
-                <li key={`${k.id}-${index}`} className="p-2.5 rounded-lg bg-slate-950 border border-slate-800 text-xs flex flex-wrap items-start justify-between gap-2">
+                <li key={`${k.id}-${index}`} className="inset-panel p-2.5 rounded-lg border text-xs flex flex-wrap items-start justify-between gap-2">
                   <div className="min-w-0">
                     <div className="text-slate-200"><span className="font-semibold">{f.name}:</span> <span className="font-mono text-cyan-200">{f.expr}</span></div>
                     <div className="text-xs text-slate-400 mt-0.5">{f.note}</div>
@@ -264,7 +264,7 @@ export const FormulaBrowser: React.FC<FormulaBrowserProps> = ({
           </aside>
 
           {selected ? (
-            <section className="p-5 rounded-2xl bg-slate-900 border border-slate-800 space-y-4" data-testid="formula-sheet">
+            <section className="card-desk p-5 rounded-2xl border space-y-4" data-testid="formula-sheet">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
                   <div className={`text-xs font-bold ${SUBJECT_TONE[selected.subject]}`}>
@@ -284,7 +284,7 @@ export const FormulaBrowser: React.FC<FormulaBrowserProps> = ({
                   <Button variant="ghost"
                     type="button"
                     onClick={() => onOpenDeck(selected.id)}
-                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-bold"
+                    className="card-desk inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border text-slate-200 text-xs font-bold"
                   >
                     <Brain className="w-3 h-3 text-cyan-300" /> Chapter deck
                   </Button>
@@ -295,7 +295,7 @@ export const FormulaBrowser: React.FC<FormulaBrowserProps> = ({
                 {selected.formulas.map((f, i) => {
                   const inDeck = ownIds.has(libraryCardId(uid, `lib_${selected.id}`, `f${i}`));
                   return (
-                    <li key={i} className="p-3 rounded-xl bg-slate-950 border border-slate-800">
+                    <li key={i} className="inset-panel p-3 rounded-xl border">
                       <div className="flex items-start justify-between gap-2 flex-wrap">
                         <div className="text-xs text-slate-200 font-semibold flex items-center gap-2 flex-wrap">
                           <span>{i + 1}. {f.name}</span>
@@ -332,24 +332,24 @@ export const FormulaBrowser: React.FC<FormulaBrowserProps> = ({
 
               <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-800 text-xs">
                 <span className="text-slate-500">Go deeper:</span>
-                <Button variant="ghost" type="button" onClick={() => { requestStudyOpen({ knowledgeId: selected.id, kind: 'guide' }); setCurrentView('study'); }} className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-semibold">
+                <Button variant="ghost" type="button" onClick={() => { requestStudyOpen({ knowledgeId: selected.id, kind: 'guide' }); setCurrentView('study'); }} className="card-desk inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border text-slate-200 font-semibold">
                   <BookOpen className="w-3.5 h-3.5 text-emerald-300" /> Study guide
                 </Button>
-                <Button variant="ghost" type="button" onClick={() => (onOpenNotes ? onOpenNotes(selected.id) : (requestStudyOpen({ knowledgeId: selected.id, kind: 'notes' }), setCurrentView('study')))} className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-semibold">
+                <Button variant="ghost" type="button" onClick={() => (onOpenNotes ? onOpenNotes(selected.id) : (requestStudyOpen({ knowledgeId: selected.id, kind: 'notes' }), setCurrentView('study')))} className="card-desk inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border text-slate-200 font-semibold">
                   <Sparkles className="w-3.5 h-3.5 text-amber-300" /> Short notes
                 </Button>
-                <Button variant="ghost" type="button" onClick={() => { requestStudyOpen({ knowledgeId: selected.id, kind: 'map' }); setCurrentView('mind-maps'); }} className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-semibold">
+                <Button variant="ghost" type="button" onClick={() => { requestStudyOpen({ knowledgeId: selected.id, kind: 'map' }); setCurrentView('mind-maps'); }} className="card-desk inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border text-slate-200 font-semibold">
                   <Network className="w-3.5 h-3.5 text-purple-300" /> Mind map
                 </Button>
                 {pyqAllowed && (pyqIndex.get(selected.id)?.count || 0) > 0 && (
-                  <Button variant="ghost" type="button" onClick={() => { requestPyqOpen({ subject: selected.subject, chapter: pyqIndex.get(selected.id)?.bankChapters[0] }); setCurrentView('pyq'); }} className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-semibold">
+                  <Button variant="ghost" type="button" onClick={() => { requestPyqOpen({ subject: selected.subject, chapter: pyqIndex.get(selected.id)?.bankChapters[0] }); setCurrentView('pyq'); }} className="card-desk inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border text-slate-200 font-semibold">
                     <Target className="w-3.5 h-3.5 text-rose-300" /> Solve {pyqIndex.get(selected.id)?.count} PYQs
                   </Button>
                 )}
                 <Button variant="ghost"
                   type="button"
                   onClick={() => triggerAIQuickPrompt(`Extend this ${currentExam} formula sheet for "${selected.chapter}" (${selected.subject}). Base list: ${selected.formulas.map((f) => `${f.name}: ${f.expr}`).join('; ')}. Add the derived/special-case relations I am missing, one memory trick per formula, and the units/sign conventions students confuse.`)}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-semibold"
+                  className="card-desk inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border text-slate-200 font-semibold"
                 >
                   <Sparkles className="w-3.5 h-3.5 text-cyan-300" /> Ask AI to extend
                 </Button>

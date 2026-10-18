@@ -377,7 +377,7 @@ export const PerformanceTrendsAnalytics: React.FC = () => {
 
       {/* Aggregate KPI ribbon */}
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 pt-1">
-        <div className="p-3 rounded-xl bg-slate-800/40 border border-slate-800/80">
+        <div className="inset-panel p-3 rounded-xl border">
           <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider block">Average Score</span>
           <div className="flex items-baseline gap-1 mt-1">
             <span className="text-lg font-black text-blue-400 font-mono">{aggregateStats.avgScore}</span>
@@ -385,7 +385,7 @@ export const PerformanceTrendsAnalytics: React.FC = () => {
           </div>
         </div>
 
-        <div className="p-3 rounded-xl bg-slate-800/40 border border-slate-800/80">
+        <div className="inset-panel p-3 rounded-xl border">
           <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider block">Avg Accuracy</span>
           <div className="flex items-baseline gap-1 mt-1">
             <span className="text-lg font-black text-emerald-400 font-mono">{aggregateStats.avgAccuracy}%</span>
@@ -393,7 +393,7 @@ export const PerformanceTrendsAnalytics: React.FC = () => {
           </div>
         </div>
 
-        <div className="p-3 rounded-xl bg-slate-800/40 border border-slate-800/80">
+        <div className="inset-panel p-3 rounded-xl border">
           <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider block">Peak Percentile</span>
           <div className="flex items-baseline gap-1 mt-1">
             <span className="text-lg font-black text-purple-400 font-mono">
@@ -403,7 +403,7 @@ export const PerformanceTrendsAnalytics: React.FC = () => {
           </div>
         </div>
 
-        <div className="p-3 rounded-xl bg-slate-800/40 border border-slate-800/80">
+        <div className="inset-panel p-3 rounded-xl border">
           <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider block">Growth Rate</span>
           <div className="flex items-baseline gap-1 mt-1">
             <span
@@ -417,7 +417,7 @@ export const PerformanceTrendsAnalytics: React.FC = () => {
           </div>
         </div>
 
-        <div className="col-span-2 sm:col-span-1 p-3 rounded-xl bg-slate-800/40 border border-slate-800/80 flex flex-col justify-between">
+        <div className="card-desk col-span-2 sm:col-span-1 p-3 rounded-xl border flex flex-col justify-between">
           <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider block">Completed Tests</span>
           <div className="flex items-baseline gap-1.5 mt-1">
             <span className="text-lg font-black text-white font-mono">{aggregateStats.totalTests}</span>
@@ -452,7 +452,7 @@ export const PerformanceTrendsAnalytics: React.FC = () => {
       {/* Main Recharts Container */}
       <div className="w-full h-72 sm:h-80 pt-2">
         {chartData.length === 0 ? (
-          <div className="w-full h-full flex flex-col items-center justify-center text-center p-6 border border-dashed border-slate-800 rounded-xl bg-slate-900/40 space-y-3">
+          <div className="card-desk w-full h-full flex flex-col items-center justify-center text-center p-6 border border-dashed rounded-xl space-y-3">
             <div className="w-12 h-12 rounded-full bg-slate-800 flex items-center justify-center text-slate-500">
               <TrendingUp className="w-6 h-6" />
             </div>
@@ -633,7 +633,7 @@ export const PerformanceTrendsAnalytics: React.FC = () => {
       {chartData.length > 0 && subjectMastery.length > 0 && (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 pt-2">
           {/* Radar: per-subject accuracy */}
-          <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800">
+          <div className="card-desk p-4 rounded-xl border">
             <div className="flex items-center gap-2 mb-1">
               <Award className="w-4 h-4 text-cyan-400" />
               <h3 className="text-xs font-bold text-white uppercase tracking-wide">
@@ -673,7 +673,7 @@ export const PerformanceTrendsAnalytics: React.FC = () => {
           </div>
 
           {/* Smart insights */}
-          <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800">
+          <div className="card-desk p-4 rounded-xl border">
             <div className="flex items-center gap-2 mb-3">
               <Sparkles className="w-4 h-4 text-amber-400" />
               <h3 className="text-xs font-bold text-white uppercase tracking-wide">

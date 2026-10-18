@@ -133,7 +133,7 @@ export const ShortNotesGrid: React.FC<ShortNotesGridProps> = ({
 
   return (
     <div className="space-y-4" data-testid="short-notes">
-      <div className="p-4 rounded-2xl bg-slate-900 border border-slate-800 flex flex-wrap items-center gap-3">
+      <div className="card-desk p-4 rounded-2xl border flex flex-wrap items-center gap-3">
         <div className="flex-1 min-w-[200px]">
           <h3 className="text-sm font-bold text-white flex items-center gap-2"><Sparkles className="w-4 h-4 text-amber-300" /> High-yield short notes — {chapters.length} chapters</h3>
           <p className="text-xs text-slate-400 mt-0.5">
@@ -261,7 +261,7 @@ export const ShortNotesGrid: React.FC<ShortNotesGridProps> = ({
               {expanded && (
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
                   {k.notes.map((n, i) => (
-                    <div key={i} className="p-3 rounded-xl bg-slate-950 border border-slate-800">
+                    <div key={i} className="inset-panel p-3 rounded-xl border">
                       <div className="text-xs font-bold text-cyan-300 mb-1.5">{n.heading}</div>
                       <ul className="space-y-1 text-xs text-slate-300 leading-relaxed">
                         {n.points.map((p, j) => (

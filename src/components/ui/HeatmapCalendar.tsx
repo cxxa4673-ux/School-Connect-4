@@ -112,21 +112,21 @@ export const HeatmapCalendar: React.FC<HeatmapCalendarProps> = ({
 
       {/* Summary chips */}
       <div className="grid grid-cols-3 gap-2 mb-4">
-        <div className="flex items-center gap-2 p-2 rounded-lg bg-slate-800/60 border border-slate-800">
+        <div className="card-desk flex items-center gap-2 p-2 rounded-lg border">
           <Flame className="w-4 h-4 text-amber-400 fill-amber-400 shrink-0" />
           <div className="min-w-0">
             <div className="text-sm font-black text-amber-300 leading-none">{summary.currentStreak}</div>
             <div className="text-xs text-slate-400 mt-0.5">day streak</div>
           </div>
         </div>
-        <div className="flex items-center gap-2 p-2 rounded-lg bg-slate-800/60 border border-slate-800">
+        <div className="card-desk flex items-center gap-2 p-2 rounded-lg border">
           <Trophy className="w-4 h-4 text-emerald-400 shrink-0" />
           <div className="min-w-0">
             <div className="text-sm font-black text-emerald-300 leading-none">{summary.longestStreak}</div>
             <div className="text-xs text-slate-400 mt-0.5">longest run</div>
           </div>
         </div>
-        <div className="flex items-center gap-2 p-2 rounded-lg bg-slate-800/60 border border-slate-800">
+        <div className="card-desk flex items-center gap-2 p-2 rounded-lg border">
           <Target className="w-4 h-4 text-cyan-400 shrink-0" />
           <div className="min-w-0">
             <div className="text-sm font-black text-cyan-300 leading-none">{summary.consistency}<span className="text-xs">/7</span></div>
