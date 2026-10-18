@@ -1687,13 +1687,3 @@
 .gb-portal .gb-embedded.is-chat #doubt-chat-system-container > div {
   border-radius: inherit;
 }
-
-/* Where the template draws a sparkline, the desk draws the chart glyph: same
-   corner, same weight beside a 2rem average. */
-.gb-portal .class-avg .ic {
-  width: 34px;
-  height: 34px;
-  flex-shrink: 0;
-  color: var(--chart-1);
-  opacity: .75;
-}

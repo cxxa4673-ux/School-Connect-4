@@ -108,6 +108,41 @@ describe('TeacherBatches', () => {
     expect(screen.queryByText(/student roster/i)).toBeNull();
   });
 
+  it('draws the template sparkline from real per-paper averages', () => {
+    const twoPapers = [
+      { id: 't1', title: 'Atomic structure test', scheduledAt: '2026-10-20T09:30:00.000Z' },
+      { id: 't2', title: 'Bonding test', scheduledAt: '2026-10-25T09:30:00.000Z' },
+    ] as unknown as Test[];
+    const mark = (student: string, testId: string, pct: number) =>
+      ({ ...paper(student, pct), id: `${student}-${testId}`, testId }) as TestAttempt;
+    render(
+      <TeacherBatches
+        batches={[batch]}
+        students={students}
+        tests={twoPapers}
+        attempts={[
+          mark('s1', 't1', 70),
+          mark('s2', 't1', 90),
+          mark('s1', 't2', 50),
+          mark('s2', 't2', 70),
+        ]}
+        isLinkedToInstitution
+        institutionName="West High"
+        independentNote=""
+        independentActionLabel="Message"
+        batchFilter=""
+        {...handlers}
+      />,
+    );
+
+    // 80% then 60% across the two papers — the line is the data, not decoration.
+    const spark = screen.getByRole('img', {
+      name: /Assessment averages this term: 80%, 60%/i,
+    });
+    expect(spark.querySelector('path')?.getAttribute('d')).toMatch(/^M4 /);
+    expect(spark.querySelectorAll('circle')).toHaveLength(1);
+  });
+
   it('states the class average it really has', () => {
     renderBatches();
     expect(screen.getByText('Class average')).toBeTruthy();

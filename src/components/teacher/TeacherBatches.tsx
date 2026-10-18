@@ -78,6 +78,42 @@ const TeacherBatches: React.FC<TeacherBatchesProps> = ({
     return null;
   };
 
+  /**
+   * The template draws a sparkline of assessment averages beside the class
+   * average (classes.html). It is real here too: one point per paper that has
+   * marked attempts from this batch's roster, oldest first. Fewer than two
+   * papers means there is no line to draw, and no glyph is invented to fill
+   * the hole.
+   */
+  const sparkFor = (attemptPercents: Map<string, number[]>) => {
+    const series = Array.from(attemptPercents.entries())
+      .map(([testId, values]) => {
+        const test = tests.find((candidate) => candidate.id === testId);
+        const value =
+          Math.round((values.reduce((sum, item) => sum + item, 0) / values.length) * 10) / 10;
+        return {
+          value,
+          when: String(test?.scheduledAt || test?.createdAt || ''),
+        };
+      })
+      .filter((point) => Number.isFinite(point.value))
+      .sort((a, b) => a.when.localeCompare(b.when));
+    if (series.length < 2) return null;
+    const values = series.map((point) => point.value);
+    const min = Math.min(...values);
+    const max = Math.max(...values);
+    const x = (index: number) => 4 + (index * 112) / (series.length - 1);
+    const y = (value: number) =>
+      max === min ? 17 : Math.round((6 + ((max - value) / (max - min)) * 22) * 10) / 10;
+    const points = series.map((point, index) => `${x(index)} ${y(point.value)}`);
+    return {
+      d: `M${points[0]} L${points.slice(1).join(' L')}`,
+      lastX: x(series.length - 1),
+      lastY: y(series[series.length - 1].value),
+      label: series.map((point) => `${point.value}%`).join(', '),
+    };
+  };
+
   const nextTestFor = (batch: Batch) =>
     tests
       .filter(
@@ -184,13 +220,22 @@ const TeacherBatches: React.FC<TeacherBatchesProps> = ({
             const nextTest = nextTestFor(batch);
             const assigned = Array.isArray(batch.assignedTests) ? batch.assignedTests.length : 0;
             const rosterIds = new Set(batchRoster.map((student) => student.studentId));
-            const marks = attempts
-              .filter(
-                (attempt) =>
-                  attempt.userSchoolConnectId && rosterIds.has(attempt.userSchoolConnectId),
-              )
+            const batchAttempts = attempts.filter(
+              (attempt) =>
+                attempt.userSchoolConnectId && rosterIds.has(attempt.userSchoolConnectId),
+            );
+            const marks = batchAttempts
               .map(paperPercent)
               .filter((value): value is number => value !== null);
+            const perTest = new Map<string, number[]>();
+            batchAttempts.forEach((attempt) => {
+              const value = paperPercent(attempt);
+              if (value === null) return;
+              const bucket = perTest.get(attempt.testId) || [];
+              bucket.push(value);
+              perTest.set(attempt.testId, bucket);
+            });
+            const spark = sparkFor(perTest);
             const classAverage = marks.length
               ? Math.round((marks.reduce((sum, value) => sum + value, 0) / marks.length) * 10) / 10
               : null;
@@ -252,7 +297,26 @@ const TeacherBatches: React.FC<TeacherBatchesProps> = ({
                             : `from ${marks.length} marked paper${marks.length === 1 ? '' : 's'}`}
                         </p>
                       </div>
-                      <BarChart3 className="ic" aria-hidden="true" />
+                      {spark && (
+                        <svg
+                          className="spark"
+                          viewBox="0 0 120 34"
+                          width="120"
+                          height="34"
+                          role="img"
+                          aria-label={`Assessment averages this term: ${spark.label}`}
+                        >
+                          <path
+                            d={spark.d}
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth={2}
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          />
+                          <circle cx={spark.lastX} cy={spark.lastY} r={4} />
+                        </svg>
+                      )}
                     </div>
                     <p className="class-next">
                       <CalendarDays className="ic" aria-hidden="true" />
