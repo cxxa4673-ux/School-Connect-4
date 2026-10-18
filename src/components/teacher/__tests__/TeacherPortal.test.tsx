@@ -59,6 +59,16 @@ describe('teacher portal — Gradebook shell', () => {
     expect(pageTitle()).toMatch(/Good (morning|afternoon|evening), Tanay\./);
     expect(document.querySelector('.stat-row')).toBeTruthy();
 
+    // The template's dashboard closes with the averages chart (5/12) beside the
+    // quick-attendance register (7/12). Both must be on the page, in that row.
+    const avgCard = document.getElementById('avg-title')?.closest('section');
+    const registerCard = document.getElementById('attendance-title')?.closest('section');
+    expect(avgCard, 'class-averages card missing from the dashboard').toBeTruthy();
+    expect(registerCard, 'quick-attendance card missing from the dashboard').toBeTruthy();
+    expect(avgCard?.parentElement?.className).toContain('col-xl-5');
+    expect(registerCard?.parentElement?.className).toContain('col-xl-7');
+    expect(avgCard?.parentElement?.nextElementSibling).toBe(registerCard?.parentElement);
+
     const screens: Array<[RegExp, RegExp]> = [
       [/My Batches/i, /My batches\./i],
       [/Question Bank/i, /question bank\./i],
