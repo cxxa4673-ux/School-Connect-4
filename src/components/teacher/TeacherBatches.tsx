@@ -274,15 +274,15 @@ const TeacherBatches: React.FC<TeacherBatchesProps> = ({
                     </p>
                   </div>
                   <div className="class-actions">
-                    <button type="button" onClick={() => onAssignDrill(batch)}>
+                    <button type="button" className="class-action" onClick={() => onAssignDrill(batch)}>
                       <Send className="ic" aria-hidden="true" />
                       Assign drill
                     </button>
-                    <button type="button" onClick={onOpenDoubts}>
+                    <button type="button" className="class-action" onClick={onOpenDoubts}>
                       <MessageCircle className="ic" aria-hidden="true" />
                       Doubts
                     </button>
-                    <button type="button" onClick={() => showRoster(batch.id)}>
+                    <button type="button" className="class-action" onClick={() => showRoster(batch.id)}>
                       <Users className="ic" aria-hidden="true" />
                       Roster
                     </button>

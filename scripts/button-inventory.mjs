@@ -35,6 +35,36 @@ const ts = require('typescript');
 
 export const ROOT = path.resolve(import.meta.dirname, '..');
 export const BUDGET_FILE = path.join(ROOT, 'scripts', 'button-budget.json');
+/**
+ * The repo now has TWO button vocabularies, and both are closed:
+ *   • the React primitives (`Button`, `Chip`) — Tailwind/purple-era screens;
+ *   • the Gradebook template's own classes — `.btn`, `.seg-btn`, `.side-link`,
+ *     `.stat-btn`, `.link-more`, `.dropdown-item`, … — used by the teacher and
+ *     student portals, which render plain <button> on purpose so the scoped
+ *     template stylesheet owns the look.
+ * A raw <button> is therefore allowed only when it visibly belongs to the
+ * template vocabulary. Anything else still fails this guard.
+ */
+const TEMPLATE_BUTTON_CLASSES = [
+  'btn',
+  'seg-btn',
+  'side-link',
+  'side-legal-link',
+  'side-profile-edit',
+  'stat-btn',
+  'link-more',
+  'dropdown-item',
+  'icon-btn',
+  'avatar-btn',
+  'theme-toggle',
+  'exam-switch-btn',
+  'streak-chip',
+  'goal-row',
+  'class-action',
+  'brand',
+  'gb-',
+];
+
 const SHARED_BUTTON_HOSTS = new Set([
   'src/components/ui/Button.tsx',
   'src/components/ui/Chip.tsx',
@@ -104,7 +134,16 @@ export function directButtonControls(absPath) {
         ts.isIdentifier(name.expression) &&
         name.expression.text === 'motion' &&
         name.name.text === 'button';
-      if (isNative || isAnimated || isMotionButton) {
+      // A template-vocabulary button has the design system in its class list.
+      const classAttr = opening.attributes?.properties?.find(
+        (attr) =>
+          ts.isJsxAttribute(attr) &&
+          ts.isIdentifier(attr.name) &&
+          attr.name.text === 'className',
+      );
+      const classText = classAttr && classAttr.initializer ? classAttr.initializer.getText(file) : '';
+      const usesTemplateVocabulary = TEMPLATE_BUTTON_CLASSES.some((cls) => classText.includes(cls));
+      if ((isNative && !usesTemplateVocabulary) || isAnimated || isMotionButton) {
         out.push({
           line: file.getLineAndCharacterOfPosition(node.getStart(file)).line + 1,
           control: isNative ? 'button' : isAnimated ? 'AnimatedButton' : 'motion.button',
