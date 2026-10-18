@@ -22,7 +22,6 @@ import {
   UserCheck,
   Sparkles,
 } from 'lucide-react';
-import { Button } from '../ui/Button';
 
 /**
  * Friends — a real social graph, not just a chat list.
@@ -35,25 +34,20 @@ import { Button } from '../ui/Button';
  * leaderboard built from logged study minutes.
  */
 
-const card = 'card-desk';
-const inputCls = 'form-control';
 
 type Tab = 'friends' | 'requests' | 'find';
 
-const roleTint: Record<string, string> = {
-  student: 'bg-cyan-500/15 text-cyan-300 border-cyan-500/30',
-  parent: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
-  teacher: 'bg-purple-500/15 text-purple-300 border-purple-500/30',
-  institution_admin: 'bg-amber-500/15 text-amber-300 border-amber-500/30',
-};
-
 const Avatar: React.FC<{ src?: string; name: string; size?: number }> = ({ src, name, size = 40 }) => (
-  <div
-    className="rounded-full overflow-hidden bg-slate-700 border border-slate-600 shrink-0 flex items-center justify-center font-black text-white"
+  <span
+    className={`avatar av-${(name || '?').charCodeAt(0) % 6} shrink-0 overflow-hidden`}
     style={{ width: size, height: size, fontSize: size / 2.6 }}
   >
-    {src ? <img src={src} alt={name} className="w-full h-full object-cover" /> : name.slice(0, 1).toUpperCase()}
-  </div>
+    {src ? (
+      <img src={src} alt={name} className="w-full h-full object-cover" />
+    ) : (
+      name.slice(0, 1).toUpperCase()
+    )}
+  </span>
 );
 
 export const FriendsView: React.FC = () => {
@@ -174,170 +168,194 @@ export const FriendsView: React.FC = () => {
   };
 
   const tiles = [
-    { label: 'Friends', value: friends.length, icon: Users, tone: 'text-cyan-300' },
-    { label: 'Pending requests', value: incomingRequests.length + outgoingRequests.length, icon: UserCheck, tone: 'text-amber-300' },
-    { label: 'Your week', value: formatMinutes(myMinutesThisWeek), icon: Flame, tone: 'text-emerald-300' },
-    { label: 'Your streak', value: `${myStreak}d`, icon: Sparkles, tone: 'text-purple-300' },
+    { label: 'Friends', value: friends.length, icon: Users },
+    { label: 'Pending requests', value: incomingRequests.length + outgoingRequests.length, icon: UserCheck },
+    { label: 'Your week', value: formatMinutes(myMinutesThisWeek), icon: Flame },
+    { label: 'Your streak', value: `${myStreak}d`, icon: Sparkles },
   ];
 
   return (
-    <div className="space-y-5 max-w-[1300px] mx-auto pb-12">
-      <div className="page-head">
-        <div>
-          <div className="flex items-center gap-2">
-            <span className="eyebrow">
-              Friends
-            </span>
-            <span className="text-xs text-slate-400 font-mono">Your ID: {currentUser.schoolConnectId || '—'}</span>
-          </div>
+    <div className="max-w-[1300px] mx-auto w-full pb-12">
+      <section className="page-head">
+        <div className="page-head-text">
+          <p className="eyebrow">
+            Friends · your ID{' '}
+            <span className="font-mono">{currentUser.schoolConnectId || '—'}</span>
+          </p>
           <h1 className="page-title">Study partners, requests and pacts</h1>
-          <p className="text-xs text-slate-300 max-w-xl">
-            Share your School-Connect ID to get added. Requests, chats and the weekly leaderboard all read the same
-            account data — no separate social profile to maintain.
+          <p className="lede">
+            Share your School-Connect ID to get added. Requests, chats and the weekly leaderboard
+            all read the same account data — no separate social profile to maintain.
           </p>
         </div>
-        <Button variant="primary" onClick={() => setTab('find')}>
-          <UserPlus className="w-4 h-4" /> Add friend
-        </Button>
-      </div>
+        <div className="page-head-actions">
+          <button type="button" className="btn btn-primary" onClick={() => setTab('find')}>
+            <UserPlus className="ic" aria-hidden="true" /> Add friend
+          </button>
+        </div>
+      </section>
 
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+      <section className="grid grid-cols-2 md:grid-cols-4 gap-3" aria-label="Friends at a glance">
         {tiles.map((t) => {
           const Icon = t.icon;
           return (
-            <div key={t.label} className="card-desk p-4 rounded-xl border">
-              <div className="flex items-center justify-between">
-                <span className="text-xs uppercase tracking-wider text-slate-400 font-bold">{t.label}</span>
-                <Icon className={`w-4 h-4 ${t.tone}`} />
+            <div key={t.label} className="card-desk" style={{ padding: '.9rem 1rem' }}>
+              <div className="flex items-center justify-between gap-2">
+                <p className="card-eyebrow mb-0">{t.label}</p>
+                <Icon className="ic" aria-hidden="true" style={{ color: 'var(--brand-ink)' }} />
               </div>
-              <p className="text-2xl font-black text-white mt-1">{t.value}</p>
+              <p className="class-avg-value mt-1" style={{ fontSize: '1.55rem' }}>{t.value}</p>
             </div>
           );
         })}
-      </div>
+      </section>
 
       {feedback && (
         <div
-          className={`px-4 py-2.5 rounded-xl text-sm border flex items-center justify-between ${
-            feedback.kind === 'ok' ? 'bg-emerald-500/10 border-emerald-500/40 text-emerald-200' : 'bg-rose-500/10 border-rose-500/40 text-rose-200'
-          }`}
+          className={feedback.kind === 'ok' ? 'form-success flex items-center justify-between' : 'form-warn flex items-center justify-between'}
+          role="status"
         >
           <span>{feedback.text}</span>
-          <Button variant="ghost" aria-label="Dismiss notification" onClick={() => setFeedback(null)} className="text-current/70 hover:text-white">
-            <X className="w-4 h-4" />
-          </Button>
+          <button
+            type="button"
+            className="btn btn-quiet btn-sm"
+            aria-label="Dismiss notification"
+            onClick={() => setFeedback(null)}
+          >
+            <X className="ic" aria-hidden="true" />
+          </button>
         </div>
       )}
 
-      <div className="flex items-center gap-1.5 bg-slate-900/80 p-1 rounded-xl border border-slate-800 text-xs overflow-x-auto custom-scrollbar">
+      <div className="seg" role="tablist" aria-label="Friends sections">
         {(
           [
             { id: 'friends', label: `Friends (${friends.length})`, icon: Users },
-            { id: 'requests', label: `Requests (${incomingRequests.length + outgoingRequests.length})`, icon: ClipboardList },
+            {
+              id: 'requests',
+              label: `Requests (${incomingRequests.length + outgoingRequests.length})`,
+              icon: ClipboardList,
+            },
             { id: 'find', label: 'Find & add', icon: UserPlus },
           ] as const
         ).map((t) => {
           const Icon = t.icon;
           return (
-            <Button variant="ghost"
+            <button
               key={t.id}
+              type="button"
+              role="tab"
+              className="seg-btn"
+              aria-selected={tab === t.id}
+              aria-pressed={tab === t.id}
               onClick={() => setTab(t.id)}
-              className={`px-3.5 py-2 rounded-lg transition whitespace-nowrap flex items-center gap-1.5 font-semibold ${
-                tab === t.id ? 'bg-blue-600 text-white' : 'text-slate-400 hover:text-slate-200'
-              }`} stateful>
-              <Icon className="w-3.5 h-3.5" />
+            >
+              <Icon className="ic" aria-hidden="true" />
               {t.label}
-            </Button>
+            </button>
           );
         })}
       </div>
 
       {/* ---------------- FRIENDS ---------------- */}
       {tab === 'friends' && (
-        <div className="space-y-3">
-          <div className="relative">
-            <Search className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
-            <input
-              className={`${inputCls} w-full pl-9`}
-              placeholder="Search friends by name or ID…"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-            />
-          </div>
-
-          {filteredFriends.length === 0 ? (
-            <div className={card}>
-              <div className="text-center py-6">
-                <Users className="w-8 h-8 text-slate-600 mx-auto mb-2" />
-                <p className="text-sm font-bold text-white">
-                  {friends.length === 0 ? 'No friends yet' : 'Nobody matches that search'}
-                </p>
-                <p className="text-xs text-slate-400 mt-1 max-w-md mx-auto">
-                  {friends.length === 0
-                    ? 'Add a classmate by their School-Connect ID, or pick a suggestion under Find & add.'
-                    : 'Try a different name or ID.'}
-                </p>
-                {friends.length === 0 && (
-                  <Button variant="primary" className="mt-3" onClick={() => setTab('find')}>
-                    <UserPlus className="w-4 h-4" /> Add your first friend
-                  </Button>
-                )}
+        <div>
+          <section className="card-desk">
+            <div className="toolbar">
+              <div className="toolbar-field toolbar-grow">
+                <label className="toolbar-label" htmlFor="friend-search">
+                  Search friends
+                </label>
+                <input
+                  id="friend-search"
+                  className="form-control"
+                  placeholder="Search friends by name or ID…"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                />
               </div>
             </div>
+          </section>
+
+          {filteredFriends.length === 0 ? (
+            <section className="card-desk text-center">
+              <Users
+                className="mx-auto mb-2"
+                style={{ width: 30, height: 30, color: 'var(--line-2)' }}
+                aria-hidden="true"
+              />
+              <p className="card-title">
+                {friends.length === 0 ? 'No friends yet' : 'Nobody matches that search'}
+              </p>
+              <p className="gb-note" style={{ maxWidth: '46ch', margin: '0 auto' }}>
+                {friends.length === 0
+                  ? 'Add a classmate by their School-Connect ID, or pick a suggestion under Find & add.'
+                  : 'Try a different name or ID.'}
+              </p>
+              {friends.length === 0 && (
+                <button type="button" className="btn btn-primary mt-3" onClick={() => setTab('find')}>
+                  <UserPlus className="ic" aria-hidden="true" /> Add your first friend
+                </button>
+              )}
+            </section>
           ) : (
             <div className="grid md:grid-cols-2 gap-3">
               {filteredFriends.map((f) => {
                 const directory = directoryFor(f.friendSchoolConnectId);
                 const channel = f.channelId ? channels.find((c) => c.id === f.channelId) : undefined;
                 return (
-                  <div key={f.id} className="card-desk p-4 rounded-xl border transition space-y-3">
+                  <section key={f.id} className="card-desk">
                     <div className="flex items-start gap-3">
                       <Avatar src={f.friendAvatar} name={f.friendName} />
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center gap-2 flex-wrap">
-                          <p className="text-sm font-bold text-white truncate">{f.friendName}</p>
-                          <span className={`text-xs px-1.5 py-0.5 rounded border font-bold uppercase ${roleTint[f.friendRole || 'student']}`}>
+                          <p className="class-title mb-0 truncate">{f.friendName}</p>
+                          <span className="chip chip-quiet">
                             {f.friendRole?.replace('_', ' ') || 'student'}
                           </span>
                         </div>
-                        <p className="text-xs text-slate-500 font-mono mt-0.5">{f.friendSchoolConnectId}</p>
-                        <p className="text-xs text-slate-400 mt-1 line-clamp-2">
-                          {isDemoAccount && directory ? `${directory.standardClass} • ${directory.bio}` : f.since ? `Friends since ${new Date(f.since).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}` : 'Friend'}
+                        <p className="gb-note mb-0 font-mono mt-0.5">{f.friendSchoolConnectId}</p>
+                        <p className="gb-note mb-0 mt-1 line-clamp-2">
+                          {isDemoAccount && directory
+                            ? `${directory.standardClass} • ${directory.bio}`
+                            : f.since
+                              ? `Friends since ${new Date(f.since).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}`
+                              : 'Friend'}
                         </p>
                       </div>
                       {isDemoAccount && directory?.status && (
-                        <span className="flex items-center gap-1 text-xs text-emerald-300 shrink-0">
-                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                          {directory.status}
-                        </span>
+                        <span className="chip chip-emerald shrink-0">{directory.status}</span>
                       )}
                     </div>
 
-                    <div className="flex items-center gap-2 pt-1">
-                      <Button variant="ghost"
-                        className="flex-1 inline-flex items-center justify-center gap-1.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-lg px-3 py-2 text-xs font-bold text-slate-200 transition"
+                    <div className="flex items-center gap-2 pt-1 mt-3" style={{ borderTop: '1px solid var(--line-soft)', paddingTop: '.75rem' }}>
+                      <button
+                        type="button"
+                        className="btn btn-outline btn-sm flex-1"
                         onClick={() => messageFriend(f.id)}
                       >
-                        <MessageCircle className="w-3.5 h-3.5" />
+                        <MessageCircle className="ic" aria-hidden="true" />
                         {channel ? 'Open chat' : 'Message'}
-                      </Button>
-                      <Button variant="ghost"
-                        className="flex-1 inline-flex items-center justify-center gap-1.5 bg-cyan-600/20 hover:bg-cyan-600/35 border border-cyan-500/30 rounded-lg px-3 py-2 text-xs font-bold text-cyan-200 transition"
+                      </button>
+                      <button
+                        type="button"
+                        className="btn btn-outline btn-sm flex-1"
                         onClick={() => startPact(f.id)}
                         title="Send a 7-day study pact into the chat"
                       >
-                        <Swords className="w-3.5 h-3.5" /> Study pact
-                      </Button>
-                      <Button variant="ghost"
-                        className="p-2 rounded-lg text-slate-500 hover:text-rose-300 hover:bg-rose-500/10 transition"
+                        <Swords className="ic" aria-hidden="true" /> Study pact
+                      </button>
+                      <button
+                        type="button"
+                        className="btn btn-danger-text btn-sm"
                         aria-label={`Remove ${f.friendName}`}
                         title="Remove friend"
                         onClick={() => removeFriend(f.id)}
                       >
-                        <Trash2 className="w-3.5 h-3.5" />
-                      </Button>
+                        <Trash2 className="ic" aria-hidden="true" />
+                      </button>
                     </div>
-                  </div>
+                  </section>
                 );
               })}
             </div>
@@ -348,21 +366,30 @@ export const FriendsView: React.FC = () => {
       {/* ---------------- REQUESTS ---------------- */}
       {tab === 'requests' && (
         <div className="grid md:grid-cols-2 gap-4">
-          <div className={card}>
-            <h2 className="text-sm font-bold text-white mb-3">Incoming ({incomingRequests.length})</h2>
+          <section className="card-desk">
+            <header className="card-desk-head">
+              <h2 className="card-title mb-0">Incoming</h2>
+              <span className="chip chip-quiet">{incomingRequests.length}</span>
+            </header>
             {incomingRequests.length === 0 ? (
-              <p className="text-xs text-slate-400">Nobody is waiting on you. Share your ID: <span className="font-mono text-cyan-300">{currentUser.schoolConnectId}</span></p>
+              <p className="gb-note mb-0">
+                Nobody is waiting on you. Share your ID:{' '}
+                <span className="font-mono">{currentUser.schoolConnectId}</span>
+              </p>
             ) : (
-              <div className="space-y-2">
+              <ul className="space-y-2" style={{ listStyle: 'none', padding: 0, margin: 0 }}>
                 {incomingRequests.map((r) => (
-                  <div key={r.id} className="card-desk flex items-center gap-3 p-3 rounded-xl border">
+                  <li key={r.id} className="inset-panel flex items-center gap-3 p-3">
                     <Avatar src={r.friendAvatar} name={r.friendName} size={36} />
                     <div className="min-w-0 flex-1">
-                      <p className="text-xs font-bold text-white truncate">{r.friendName}</p>
-                      <p className="text-xs text-slate-500">{r.friendSchoolConnectId} • {timeAgo(r.requestedAt)}</p>
+                      <p className="mb-0" style={{ fontWeight: 600 }}>{r.friendName}</p>
+                      <p className="gb-note mb-0">
+                        {r.friendSchoolConnectId} • {timeAgo(r.requestedAt)}
+                      </p>
                     </div>
-                    <Button variant="ghost"
-                      className="p-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white"
+                    <button
+                      type="button"
+                      className="btn btn-primary btn-sm"
                       aria-label={`Accept friend request from ${r.friendName}`}
                       title="Accept"
                       onClick={() => {
@@ -370,55 +397,74 @@ export const FriendsView: React.FC = () => {
                         setFeedback({ kind: 'ok', text: `You and ${r.friendName} are now friends.` });
                       }}
                     >
-                      <Check className="w-3.5 h-3.5" />
-                    </Button>
-                    <Button variant="ghost" aria-label={`Decline friend request from ${r.friendName}`} className="p-2 rounded-lg bg-slate-800 hover:bg-rose-600 text-slate-300" title="Decline" onClick={() => declineFriendRequest(r.id)}>
-                      <X className="w-3.5 h-3.5" />
-                    </Button>
-                  </div>
+                      <Check className="ic" aria-hidden="true" />
+                    </button>
+                    <button
+                      type="button"
+                      className="btn btn-quiet btn-sm"
+                      aria-label={`Decline friend request from ${r.friendName}`}
+                      title="Decline"
+                      onClick={() => declineFriendRequest(r.id)}
+                    >
+                      <X className="ic" aria-hidden="true" />
+                    </button>
+                  </li>
                 ))}
-              </div>
+              </ul>
             )}
-          </div>
+          </section>
 
-          <div className={card}>
-            <h2 className="text-sm font-bold text-white mb-3">Sent ({outgoingRequests.length})</h2>
+          <section className="card-desk">
+            <header className="card-desk-head">
+              <h2 className="card-title mb-0">Sent</h2>
+              <span className="chip chip-quiet">{outgoingRequests.length}</span>
+            </header>
             {outgoingRequests.length === 0 ? (
-              <p className="text-xs text-slate-400">No pending requests.</p>
+              <p className="gb-note mb-0">No pending requests.</p>
             ) : (
-              <div className="space-y-2">
+              <ul className="space-y-2" style={{ listStyle: 'none', padding: 0, margin: 0 }}>
                 {outgoingRequests.map((r) => (
-                  <div key={r.id} className="card-desk flex items-center gap-3 p-3 rounded-xl border">
+                  <li key={r.id} className="inset-panel flex items-center gap-3 p-3">
                     <Avatar src={r.friendAvatar} name={r.friendName} size={36} />
                     <div className="min-w-0 flex-1">
-                      <p className="text-xs font-bold text-white truncate">{r.friendName}</p>
-                      <p className="text-xs text-slate-500">waiting • sent {timeAgo(r.requestedAt)}</p>
+                      <p className="mb-0" style={{ fontWeight: 600 }}>{r.friendName}</p>
+                      <p className="gb-note mb-0">waiting • sent {timeAgo(r.requestedAt)}</p>
                     </div>
-                    <Button variant="ghost" aria-label={`Cancel friend request to ${r.friendName}`} className="p-2 rounded-lg bg-slate-800 hover:bg-rose-600 text-slate-300" title="Cancel request" onClick={() => removeFriend(r.id)}>
-                      <X className="w-3.5 h-3.5" />
-                    </Button>
-                  </div>
+                    <button
+                      type="button"
+                      className="btn btn-quiet btn-sm"
+                      aria-label={`Cancel friend request to ${r.friendName}`}
+                      title="Cancel request"
+                      onClick={() => removeFriend(r.id)}
+                    >
+                      <X className="ic" aria-hidden="true" />
+                    </button>
+                  </li>
                 ))}
-              </div>
+              </ul>
             )}
-          </div>
+          </section>
         </div>
       )}
 
       {/* ---------------- FIND ---------------- */}
       {tab === 'find' && (
-        <div className="grid md:grid-cols-[1fr_1fr] gap-4">
-          <div className={card}>
-            <h2 className="text-sm font-bold text-white flex items-center gap-2">
-              <UserPlus className="w-4 h-4 text-blue-400" /> Add by School-Connect ID
+        <div className="grid md:grid-cols-2 gap-4">
+          <section className="card-desk">
+            <h2 className="card-title flex items-center gap-2">
+              <UserPlus className="ic" aria-hidden="true" /> Add by School-Connect ID
             </h2>
-            <p className="text-xs text-slate-400 mt-1 mb-3">
-              Format <span className="font-mono text-cyan-300">SC-STU-1234</span>. The ID is checked against real
+            <p className="gb-note">
+              Format <span className="font-mono">SC-STU-1234</span>. The ID is checked against real
               accounts, and your request lands in their inbox.
             </p>
-            <div className="space-y-2">
+            <div className="toolbar-field">
+              <label className="toolbar-label" htmlFor="friend-id">
+                School-Connect ID
+              </label>
               <input
-                className={`${inputCls} w-full uppercase font-mono`}
+                id="friend-id"
+                className="form-control uppercase font-mono"
                 placeholder="SC-STU-XXXX"
                 value={idInput}
                 onChange={(e) => setIdInput(e.target.value)}
@@ -426,117 +472,153 @@ export const FriendsView: React.FC = () => {
                   if (e.key === 'Enter' && !busy) void submitRequest();
                 }}
               />
+            </div>
+            <div className="toolbar-field mt-2">
+              <label className="toolbar-label" htmlFor="friend-name">
+                Their name (optional)
+              </label>
               <input
-                className={`${inputCls} w-full`}
+                id="friend-name"
+                className="form-control"
                 placeholder="Their name (optional)"
                 value={nameInput}
                 onChange={(e) => setNameInput(e.target.value)}
               />
-              <Button variant="primary" fullWidth onClick={() => void submitRequest()} disabled={busy || !idInput.trim()}>
-                {busy ? <Loader2 className="w-4 h-4 animate-spin" /> : <UserPlus className="w-4 h-4" />}
-                {busy ? 'Checking…' : 'Send request'}
-              </Button>
             </div>
+            <button
+              type="button"
+              className="btn btn-primary w-full mt-3"
+              onClick={() => void submitRequest()}
+              disabled={busy || !idInput.trim()}
+            >
+              {busy ? (
+                <Loader2 className="ic animate-spin" aria-hidden="true" />
+              ) : (
+                <UserPlus className="ic" aria-hidden="true" />
+              )}
+              {busy ? 'Checking…' : 'Send request'}
+            </button>
 
-            <div className="card-desk mt-4 p-3 rounded-lg border">
-              <p className="text-xs uppercase tracking-wide text-slate-500 font-bold mb-1">Your ID to share</p>
+            <div className="inset-panel p-3 mt-4">
+              <p className="card-eyebrow mb-1">Your ID to share</p>
               <div className="flex items-center justify-between gap-2">
-                <span className="font-mono text-sm text-cyan-300">{currentUser.schoolConnectId || 'not set'}</span>
-                <Button variant="ghost"
-                  className="text-xs text-slate-400 hover:text-white font-semibold"
+                <span className="font-mono" style={{ color: 'var(--brand-ink)' }}>
+                  {currentUser.schoolConnectId || 'not set'}
+                </span>
+                <button
+                  type="button"
+                  className="btn btn-outline btn-sm"
                   onClick={async () => {
                     const ok = await copyText(currentUser.schoolConnectId || '');
-                    setFeedback(ok ? { kind: 'ok', text: 'ID copied.' } : { kind: 'err', text: 'Clipboard blocked — long-press the ID to copy it manually.' });
+                    setFeedback(
+                      ok
+                        ? { kind: 'ok', text: 'ID copied.' }
+                        : {
+                            kind: 'err',
+                            text: 'Clipboard blocked — long-press the ID to copy it manually.',
+                          },
+                    );
                   }}
                 >
                   Copy
-                </Button>
+                </button>
               </div>
             </div>
-          </div>
+          </section>
 
           {isDemoAccount ? (
-          <div className={card}>
-            <h2 className="text-sm font-bold text-white mb-1">
-              {isDevPanelEnabled() ? 'Class directory suggestions (demo)' : 'Class directory suggestions'}
-            </h2>
-            <p className="text-xs text-slate-400 mb-3">
-              {isDevPanelEnabled()
-                ? 'Seeded for the demo batch so the flow is testable without a second account. Real accounts search the profiles table by ID instead.'
-                : 'A few classmates from your batch, so you can start a conversation right away.'}
-            </p>
-            <input
-              className={`${inputCls} w-full mb-3`}
-              placeholder="Search name, ID or batch…"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-            />
-            <div className="space-y-2 max-h-[320px] overflow-y-auto custom-scrollbar pr-1">
-              {suggestions.length === 0 && (
-                <p className="text-xs text-slate-400">
-                  {isDevPanelEnabled()
-                    ? 'Everyone in the demo directory is already added.'
-                    : 'You have already added everyone from your batch.'}
-                </p>
-              )}
-              {suggestions.map((cm) => (
-                <div key={cm.id} className="card-desk flex items-center gap-3 p-3 rounded-xl border">
-                  <Avatar src={cm.avatar} name={cm.name} size={36} />
-                  <div className="min-w-0 flex-1">
-                    <p className="text-xs font-bold text-white truncate">{cm.name}</p>
-                    <p className="text-xs text-slate-500 truncate">
-                      {cm.schoolConnectId} • {cm.batchName}
-                    </p>
+            <section className="card-desk">
+              <h2 className="card-title">
+                {isDevPanelEnabled()
+                  ? 'Class directory suggestions (demo)'
+                  : 'Class directory suggestions'}
+              </h2>
+              <p className="gb-note">
+                {isDevPanelEnabled()
+                  ? 'Seeded for the demo batch so the flow is testable without a second account. Real accounts search the profiles table by ID instead.'
+                  : 'A few classmates from your batch, so you can start a conversation right away.'}
+              </p>
+              <input
+                className="form-control mb-3"
+                placeholder="Search name, ID or batch…"
+                aria-label="Search the class directory"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+              />
+              <div className="space-y-2 max-h-[320px] overflow-y-auto pr-1">
+                {suggestions.length === 0 && (
+                  <p className="gb-note mb-0">
+                    {isDevPanelEnabled()
+                      ? 'Everyone in the demo directory is already added.'
+                      : 'You have already added everyone from your batch.'}
+                  </p>
+                )}
+                {suggestions.map((cm) => (
+                  <div key={cm.id} className="inset-panel flex items-center gap-3 p-3">
+                    <Avatar src={cm.avatar} name={cm.name} size={36} />
+                    <div className="min-w-0 flex-1">
+                      <p className="mb-0" style={{ fontWeight: 600 }}>{cm.name}</p>
+                      <p className="gb-note mb-0 truncate">
+                        {cm.schoolConnectId} • {cm.batchName}
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      className="btn btn-primary btn-sm"
+                      onClick={async () => {
+                        try {
+                          const res = await sendFriendRequest(cm.schoolConnectId, cm.name);
+                          setFeedback({ kind: res.ok ? 'ok' : 'err', text: res.message });
+                        } catch {
+                          setFeedback({
+                            kind: 'err',
+                            text: 'The directory lookup failed. Try again in a moment.',
+                          });
+                        }
+                      }}
+                    >
+                      Add
+                    </button>
+                    <button
+                      type="button"
+                      className="btn btn-outline btn-sm"
+                      disabled={busy}
+                      onClick={async () => {
+                        // This used to blank the active channel (`setActiveChannelId('')`)
+                        // and jump to an empty chat list — a button that looked like
+                        // "message this person" and did the opposite. openDirectChat
+                        // reuses an existing conversation or opens a real one with
+                        // this person's School-Connect ID, and says so if the ID
+                        // cannot be resolved.
+                        setBusy(true);
+                        try {
+                          const res = await openDirectChat(cm.schoolConnectId, cm.name);
+                          setFeedback({ kind: res.ok ? 'ok' : 'err', text: res.message });
+                        } catch {
+                          setFeedback({
+                            kind: 'err',
+                            text: 'Could not open that chat. Try again in a moment.',
+                          });
+                        } finally {
+                          setBusy(false);
+                        }
+                      }}
+                      title={`Open a chat with ${cm.name}`}
+                    >
+                      Chat
+                    </button>
                   </div>
-                  <Button variant="ghost"
-                    className="text-xs font-bold px-2.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white transition"
-                    onClick={async () => {
-                      try {
-                        const res = await sendFriendRequest(cm.schoolConnectId, cm.name);
-                        setFeedback({ kind: res.ok ? 'ok' : 'err', text: res.message });
-                      } catch {
-                        setFeedback({ kind: 'err', text: 'The directory lookup failed. Try again in a moment.' });
-                      }
-                    }}
-                  >
-                    Add
-                  </Button>
-                  <Button variant="ghost"
-                    className="text-xs font-bold px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 transition disabled:opacity-50"
-                    disabled={busy}
-                    onClick={async () => {
-                      // This used to blank the active channel (`setActiveChannelId('')`)
-                      // and jump to an empty chat list — a button that looked like
-                      // "message this person" and did the opposite. openDirectChat
-                      // reuses an existing conversation or opens a real one with
-                      // this person's School-Connect ID, and says so if the ID
-                      // cannot be resolved.
-                      setBusy(true);
-                      try {
-                        const res = await openDirectChat(cm.schoolConnectId, cm.name);
-                        setFeedback({ kind: res.ok ? 'ok' : 'err', text: res.message });
-                      } catch {
-                        setFeedback({ kind: 'err', text: 'Could not open that chat. Try again in a moment.' });
-                      } finally {
-                        setBusy(false);
-                      }
-                    }}
-                    title={`Open a chat with ${cm.name}`}
-                  >
-                    Chat
-                  </Button>
-                </div>
-              ))}
-            </div>
-          </div>
+                ))}
+              </div>
+            </section>
           ) : (
-          <div className={card}>
-            <h2 className="text-sm font-bold text-white mb-1">Find classmates</h2>
-            <p className="text-xs text-slate-400">
-              There is no public directory — ask your classmate for the School-Connect ID on
-              their profile and add them with the form.
-            </p>
-          </div>
+            <section className="card-desk">
+              <h2 className="card-title">Find classmates</h2>
+              <p className="gb-note mb-0">
+                There is no public directory — ask your classmate for the School-Connect ID on
+                their profile and add them with the form.
+              </p>
+            </section>
           )}
         </div>
       )}

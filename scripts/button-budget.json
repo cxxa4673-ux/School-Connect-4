@@ -6,6 +6,7 @@
   "src/components/forum/ForumView.tsx": 19,
   "src/components/goals/DailyGoalsTracker.tsx": 3,
   "src/components/history/TestHistoryView.tsx": 6,
+  "src/components/social/FriendsView.tsx": 14,
   "src/components/social/StudyGroupsView.tsx": 12,
   "src/components/student/StudentPortalShell.tsx": 18,
   "src/components/teacher/TeacherAssignments.tsx": 5,

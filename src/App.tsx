@@ -230,6 +230,7 @@ const CONVERTED_STUDENT_VIEWS = new Set<AppView>([
   'study-groups',
   'institutes',
   'forum',
+  'friends',
 ]);
 
 const teacherInitialTab = (view: AppView) => {
