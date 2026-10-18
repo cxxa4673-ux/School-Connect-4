@@ -321,6 +321,15 @@ const TeacherPortalShell: React.FC<TeacherPortalShellProps> = ({
     themeCtx?.toggleTheme ??
     (() => setLocalTheme((current) => (current === 'dark' ? 'light' : 'dark')));
 
+  /* The desk's top bar is page chrome, not a permanent fixture: it carries the
+     global search, the batch context, notifications and the account menu, and
+     the user asked for it on the dashboard only. Every other tab (and every
+     embedded screen) now gets a bare content area. On phones the bar is also
+     the only way to open the off-canvas rail, so a hamburger-only strip stays
+     there — hidden from `lg` up. */
+  const showTopbar = activeTab === 'overview' && !activeView;
+  const isChatView = activeView === 'doubt-chat';
+
   const [collapsed, setCollapsed] = React.useState(() => {
     try {
       return localStorage.getItem('sc_teacher_sidebar_collapsed') === '1';
@@ -529,7 +538,9 @@ const TeacherPortalShell: React.FC<TeacherPortalShellProps> = ({
 
   return (
     <div
-      className={`gb-portal${collapsed ? ' sidebar-collapsed' : ''}`}
+      className={`gb-portal${collapsed ? ' sidebar-collapsed' : ''}${
+        showTopbar ? '' : ' no-topbar'
+      }${isChatView ? ' is-chat-view' : ''}`}
       data-bs-theme={theme === 'dark' ? 'dark' : 'light'}
     >
       <a className="skip-link" href="#main">
@@ -820,6 +831,23 @@ const TeacherPortalShell: React.FC<TeacherPortalShellProps> = ({
         </aside>
 
         <div className="app-main">
+          {!showTopbar && (
+            <header className="topbar topbar-mini">
+              <button
+                type="button"
+                className="icon-btn"
+                aria-label="Open menu"
+                aria-controls="sidebar"
+                onClick={() => setDrawerOpen(true)}
+              >
+                <Icon>
+                  <path d="M4 6h16M4 12h16M4 18h16" />
+                </Icon>
+              </button>
+              <span className="topbar-mini-title">{TAB_LABELS[activeTab] || 'Faculty desk'}</span>
+            </header>
+          )}
+          {showTopbar && (
           <header className="topbar" ref={topbarRef}>
             <button
               type="button"
@@ -1109,6 +1137,7 @@ const TeacherPortalShell: React.FC<TeacherPortalShellProps> = ({
               </div>
             </div>
           </header>
+          )}
 
           <main id="main" className="page" tabIndex={-1}>
             {children}

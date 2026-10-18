@@ -33,6 +33,7 @@ import { filterScopedChannels, isDemoUser } from '../../lib/userScope';
 import { isDevPanelEnabled } from '../../lib/devPanel';
 import { avatarSrc } from '../../lib/avatar';
 import { useCalls } from '../../context/CallContext';
+import { useOptionalTheme } from '../../context/ThemeContext';
 import { CallHistoryPanel } from './CallHistoryPanel';
 
 /* -------------------------------------------------------------------------- *
@@ -198,6 +199,10 @@ const MenuAction: React.FC<{
 );
 
 export const DoubtChatSystem: React.FC = () => {
+  /* The messenger paints itself with `.stu-portal` tokens, and those flip only
+     when the scope itself carries `data-bs-theme`. Without it the chat stayed
+     cream while every other screen followed the toggle. */
+  const theme = useOptionalTheme()?.theme ?? 'light';
   const {
     currentUser,
     channels,
@@ -1112,7 +1117,11 @@ export const DoubtChatSystem: React.FC = () => {
   };
 
   return (
-    <div id="doubt-chat-system-container" className="stu-portal flex h-full min-h-0 w-full flex-col bg-[var(--bg)]">
+    <div
+      id="doubt-chat-system-container"
+      className="stu-portal flex h-full min-h-0 w-full flex-col bg-[var(--bg)]"
+      data-bs-theme={theme === 'dark' ? 'dark' : 'light'}
+    >
       {/* the page had no top-level heading — its highest heading was
           the H2 "Messages" inside the conversation column, so the document had
           no primary title for a screen reader's heading list (and no outline

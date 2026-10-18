@@ -1699,3 +1699,42 @@
   color: var(--brand-ink); text-align: left;
 }
 .gb-portal button.link-more:hover { text-decoration: underline; }
+
+/* ------------------------------------------------------------------
+ * The top bar is the dashboard's, not the desk's
+ *
+ * It carries global search, the batch context, notifications and the account
+ * menu. The user asked for it on the dashboard only, so every other tab drops
+ * it and the content starts at the top of the column. Phones keep a bare strip
+ * because the off-canvas rail has no other opener.
+ * ------------------------------------------------------------------ */
+.gb-portal .topbar-mini { display: none; }
+@media (max-width: 991.98px) {
+  .gb-portal .topbar-mini {
+    display: flex; align-items: center; gap: .5rem;
+    height: 54px; padding: 0 .9rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .gb-portal .topbar-mini .topbar-mini-title {
+    font-family: var(--serif); font-size: 1.05rem; color: var(--ink);
+  }
+}
+
+/* ------------------------------------------------------------------
+ * Chat is the screen: no page gutter, no card, no footer
+ * ------------------------------------------------------------------ */
+.gb-portal.is-chat-view .page { padding: 0; max-width: none; }
+.gb-portal.is-chat-view .app-main { height: 100dvh; min-height: 0; overflow: hidden; }
+.gb-portal.is-chat-view .app-main > main {
+  display: flex; flex: 1 1 auto; min-height: 0;
+}
+.gb-portal.is-chat-view .app-footer { display: none; }
+.gb-portal .gb-embedded.is-chat {
+  flex: 1 1 auto;
+  height: auto;
+  min-height: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.gb-portal.is-chat-view .gb-embedded.is-chat { height: 100%; }

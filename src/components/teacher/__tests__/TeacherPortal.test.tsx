@@ -288,3 +288,45 @@ describe('teacher portal — Gradebook shell', () => {
     assertCleanScreen();
   }, 600000);
 });
+
+describe('teacher portal — chrome, and the chat owns the window', () => {
+  it('keeps the top bar on the dashboard only and lets Chat fill the desk', async () => {
+    await signupConfirmed('teacher', 'chrome.teacher@example.com', 'Chrome Teacher');
+    await boot();
+    await completeOnboarding('teacher');
+    await waitFor(() => expect(document.querySelector('.gb-portal')).toBeTruthy(), {
+      timeout: 20000,
+    });
+
+    // Dashboard: the page-context bar is there (search, batch filter, account).
+    expect(document.querySelector('.topbar-search')).toBeTruthy();
+
+    const batches = sideButton(/^My Batches/i);
+    expect(batches).toBeTruthy();
+    fireEvent.click(batches as HTMLButtonElement);
+    await waitFor(() => expect(pageTitle()).toMatch(/My batches\./i), { timeout: 15000 });
+
+    // Every other tab drops it — the content starts at the top of the column.
+    expect(document.querySelector('.topbar-search')).toBeNull();
+    expect(document.querySelector('.gb-portal')?.className).toContain('no-topbar');
+
+    const chat = sideButton(/^Chat/i);
+    expect(chat).toBeTruthy();
+    fireEvent.click(chat as HTMLButtonElement);
+    await waitFor(
+      () => expect(document.querySelector('[data-embedded-view="doubt-chat"]')).toBeTruthy(),
+      { timeout: 20000 },
+    );
+
+    const portal = document.querySelector('.gb-portal') as HTMLElement;
+    // No page gutter, no card frame: the messenger is the screen.
+    expect(portal.className).toContain('is-chat-view');
+    expect(document.querySelector('.topbar-search')).toBeNull();
+
+    // The messenger paints with `.stu-portal` tokens, so its scope must know
+    // which theme is on — otherwise it stayed cream in dark mode.
+    const container = document.querySelector('#doubt-chat-system-container') as HTMLElement;
+    expect(container).toBeTruthy();
+    expect(container.getAttribute('data-bs-theme')).toBe(portal.getAttribute('data-bs-theme'));
+  }, 300000);
+});
