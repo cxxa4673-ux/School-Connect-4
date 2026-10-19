@@ -66,7 +66,7 @@ const TeacherAttendance: React.FC<TeacherAttendanceProps> = ({
   const app = useOptionalApp();
   const currentUser = givenUser ?? app?.currentUser ?? null;
   const userId = currentUser?.id ?? '';
-  const [records, setRecords] = React.useState(() => (userId ? readTeacherRecords(userId) : { attendance: {}, assignments: [] }));
+  const [records, setRecords] = React.useState(() => (userId ? readTeacherRecords(userId) : { attendance: {}, assignments: [], plans: [] }));
   const [batchId, setBatchId] = React.useState(batches[0]?.id || '');
   const [date, setDate] = React.useState(() => todayKey());
   const [draft, setDraft] = React.useState<Record<string, AttendanceStatus>>({});

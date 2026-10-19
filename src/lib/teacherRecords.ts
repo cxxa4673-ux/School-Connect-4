@@ -53,9 +53,26 @@ export interface Assignment {
   pendingSync?: boolean;
 }
 
+/**
+ * One entry on the teacher's week board. A plan is the teacher's own note for a
+ * day of a batch — it is not a calendar event, so it carries no period/time: a
+ * school's periods are not modelled yet, and inventing a slot would be a fake.
+ */
+export interface LessonPlan {
+  id: string;
+  batchId: string;
+  /** `YYYY-MM-DD` — the day the plan sits on. */
+  date: string;
+  title: string;
+  notes: string;
+  done: boolean;
+  createdAt: string;
+}
+
 export interface TeacherRecords {
   attendance: AttendanceLog;
   assignments: Assignment[];
+  plans: LessonPlan[];
   /**
    * Desk preferences. These belong to the teacher, not to a class: the grade
    * target is the number the class-averages chart draws its line at, and the
@@ -75,6 +92,7 @@ export const DEFAULT_CLASS_TARGET = 70;
 const empty = (): TeacherRecords => ({
   attendance: {},
   assignments: [],
+  plans: [],
   settings: { classTarget: DEFAULT_CLASS_TARGET },
 });
 
@@ -101,11 +119,20 @@ export function readTeacherRecords(userId: string): TeacherRecords {
           (item) => isObject(item) && typeof item.id === 'string' && typeof item.batchId === 'string',
         )
       : [];
+    const plans = Array.isArray(parsed.plans)
+      ? (parsed.plans as LessonPlan[]).filter(
+          (item) =>
+            isObject(item) &&
+            typeof item.id === 'string' &&
+            typeof item.batchId === 'string' &&
+            typeof item.date === 'string',
+        )
+      : [];
     const rawSettings = isObject(parsed.settings) ? parsed.settings : {};
     const settings: TeacherSettings = {
       classTarget: normaliseClassTarget(rawSettings.classTarget),
     };
-    return { attendance, assignments, settings };
+    return { attendance, assignments, plans, settings };
   } catch {
     return empty();
   }

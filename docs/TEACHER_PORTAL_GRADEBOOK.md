@@ -19,6 +19,7 @@ first role in the role-by-role redesign.
 | **My Batches** | Template's class-card grid with a real roster table. Topbar batch filter and the in-page exam/sort/search filters all work. "Assign drill" seeds a test title and opens the composer. |
 | **Gradebook** | The template's marks grid, fed by real submitted test attempts: one column per assessed test, per-student and per-test averages, a five-band scale, sticky name column and CSV export. Nothing is typed in by hand, so a cell can never drift from the student's own result screen. |
 | **Attendance** | The template's register, to the card: eyebrow `Quick attendance · <time> · <class>`, tallies (present / absent / late), a 4-across grid of learner pills, tap-to-cycle Present → Absent → Late, "Mark all present" and "Save register". Batch and date pickers sit in the card head. |
+| **Lesson plans** | The template's Mon–Fri week board: one column per weekday, plans per batch, done/undo and delete, week navigation and a batch filter. A plan is the teacher's own note — no period slot, because no timetable model exists. |
 | **Assignments & rubric** | The template's assignment list with a real rubric builder (criteria, points, weights), per-student status / marks / feedback, and the same create → mark flow as Add Question and Create Test. |
 | **Doubts** | Template queue/assignment styling: subject filters, search, real open threads, reply opens the actual chat thread. |
 | **Question Bank / Add Question / Create Test / Marketplace** | Same features and handlers as before, inside the new shell and palette, with the template's form vocabulary (`gb-form-*`, Bootstrap controls). |
@@ -183,8 +184,8 @@ bank do not export yet; the same helper is reusable when they do.
 
 ### F. Still not built, and why
 
-- **Lesson plans (Mon–Fri board):** needs a week/period model School-Connect
-  does not have.
+- **Lesson periods / timetable slots:** the week board records a plan per day,
+  not per period — a bell schedule is not modelled, so no slot is invented.
 - **Reports (distribution, top/at-risk, term comparison):** needs a term model
   and manual marks; the gradebook already answers "who is behind" per test.
 - **Term selector ("Autumn term · Week 4 of 15"):** a UK school concept. The
@@ -205,6 +206,7 @@ bank do not export yet; the same helper is reusable when they do.
 | Create Test | Template form vocabulary + question picker list |
 | Gradebook | **New.** Students × assessed tests, derived from submitted attempts, CSV export |
 | Attendance | **New.** Per-account register, mark-all, weekly percentage |
+| Lesson plans | **New.** Mon–Fri week board, batch filter, done/undo, account-scoped records |
 | Assignments & rubric | **New.** Rubric builder, per-student status/marks/feedback |
 | Doubts | Template-native |
 | Marketplace | Template form/card vocabulary |
@@ -269,4 +271,5 @@ attempt.
 3. **Manual assessment columns** in the gradebook (offline tests). Needs a
    marks table that is not a `TestAttempt`; only CBT attempts appear today.
 4. **Roster / question-bank CSV export**, reusing the gradebook helper.
-5. **Lesson plans and reports**, still without a data model (§4E).
+5. **Lesson-period slots / timetable** and **term comparisons** still have no
+   data model (§4F).

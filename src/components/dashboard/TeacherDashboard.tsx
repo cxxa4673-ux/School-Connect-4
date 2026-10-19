@@ -106,6 +106,7 @@ import TeacherPageHead from '../teacher/TeacherPageHead';
 import TeacherGradebook from '../teacher/TeacherGradebook';
 import TeacherAttendance from '../teacher/TeacherAttendance';
 import TeacherAssignments from '../teacher/TeacherAssignments';
+import TeacherPlans from '../teacher/TeacherPlans';
 import TeacherPerformance from '../teacher/TeacherPerformance';
 import TeacherBatches from '../teacher/TeacherBatches';
 
@@ -1030,7 +1031,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
             onOpenGradebook={() => setActiveTab('gradebook')}
             // "Plans" is the template's name for the coursework panel; the
             // desk's equivalent is Assignments (set work + rubric).
-            onOpenPlans={() => setActiveTab('assignments')}
+            onOpenPlans={() => setActiveTab('plans')}
             onOpenReport={() => setActiveTab('performance')}
           />
         )}
@@ -1082,6 +1083,21 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                   : []
             }
             students={myBatchStudents}
+          />
+        )}
+
+        {/* Tab: Lesson plans (plans.html) — the week board */}
+        {!embeddedContent && activeTab === 'plans' && (
+          <TeacherPlans
+            batches={
+              myBatches.length
+                ? myBatches
+                : isLinkedToInstitution
+                  ? institution.batches.filter(
+                      (batch) => batch.teacherId === currentUser.id || !batch.teacherId,
+                    )
+                  : []
+            }
           />
         )}
 

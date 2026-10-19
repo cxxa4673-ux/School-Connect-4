@@ -26,6 +26,7 @@ export type TeacherTab =
   | 'gradebook'
   | 'attendance'
   | 'assignments'
+  | 'plans'
   | 'performance';
 
 export interface TeacherDoubt {
@@ -44,6 +45,7 @@ const TAB_LABELS: Record<TeacherTab, string> = {
   gradebook: 'Gradebook',
   attendance: 'Attendance',
   assignments: 'Assignments',
+  plans: 'Lesson plans',
   performance: 'Class performance',
 };
 
@@ -646,6 +648,13 @@ const TeacherPortalShell: React.FC<TeacherPortalShellProps> = ({
                 icon="assignments"
                 onClick={() => go('assignments')}
                 tip="Coursework and rubric"
+              />
+              <SideLink
+                active={activeView ? false : activeTab === 'plans'}
+                label="Lesson plans"
+                icon="attendance"
+                onClick={() => go('plans')}
+                tip="The week board"
               />
               <SideLink
                 active={activeView ? false : activeTab === 'performance'}
