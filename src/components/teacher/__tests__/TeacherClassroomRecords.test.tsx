@@ -370,6 +370,8 @@ describe('TeacherAssignments', () => {
     fireEvent.change(screen.getByLabelText('Title'), {
       target: { value: 'Kinematics problem set' },
     });
+    // The template requires a due date; pick one after the default set date.
+    fireEvent.change(screen.getByLabelText('Due'), { target: { value: '2099-01-15' } });
     fireEvent.change(screen.getByLabelText(/criterion 1 maximum marks/i), {
       target: { value: '10' },
     });
@@ -424,11 +426,24 @@ describe('TeacherAssignments', () => {
     });
   });
 
+  it('refuses a due date before the set date, like the template', () => {
+    render(<TeacherAssignments batches={[batch]} students={students} />);
+
+    fireEvent.change(screen.getByLabelText('Title'), { target: { value: 'Impossible deadline' } });
+    fireEvent.change(screen.getByLabelText('Set on'), { target: { value: '2026-10-20' } });
+    fireEvent.change(screen.getByLabelText('Due'), { target: { value: '2026-10-19' } });
+    fireEvent.click(screen.getByRole('button', { name: /create assignment/i }));
+
+    expect(screen.getByRole('alert').textContent).toMatch(/due date cannot be before/i);
+    expect(api.createAssignmentOnServer).not.toHaveBeenCalled();
+  });
+
   it('keeps working offline and retries the pending assignment later', async () => {
     api.createAssignmentOnServer.mockResolvedValue({ ok: false, code: 'NETWORK_ERROR' });
     render(<TeacherAssignments batches={[batch]} students={students} />);
 
     fireEvent.change(screen.getByLabelText('Title'), { target: { value: 'Offline set' } });
+    fireEvent.change(screen.getByLabelText('Due'), { target: { value: '2099-01-15' } });
     fireEvent.click(screen.getByRole('button', { name: /create assignment/i }));
 
     await waitFor(() => expect(screen.getByText(/saved on this device/i)).toBeTruthy());

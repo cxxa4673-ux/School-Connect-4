@@ -166,6 +166,12 @@ const TeacherAssignments: React.FC<TeacherAssignmentsProps> = ({ batches, studen
     event.preventDefault();
     if (!title.trim()) return flash('Give the assignment a title first.', 'err');
     if (!batchId) return flash('Pick the batch this assignment is for.', 'err');
+    if (!dueDate) return flash('Pick a due date.', 'err');
+    // The template refuses a due date before the day the work is set; a task
+    // that is due before it exists can never be handed in on time.
+    if (setOn && dueDate < setOn) {
+      return flash('The due date cannot be before the set date.', 'err');
+    }
     const cleanCriteria = criteria
       .filter((criterion) => criterion.label.trim() && Number(criterion.maxMarks) > 0)
       .map((criterion) => ({ ...criterion, label: criterion.label.trim(), maxMarks: Number(criterion.maxMarks) }));
@@ -410,7 +416,7 @@ const TeacherAssignments: React.FC<TeacherAssignmentsProps> = ({ batches, studen
                 id="assign-search"
                 type="search"
                 className="form-control form-control-sm"
-                placeholder="Search by class or title"
+                placeholder="Search by class, title or type"
                 autoComplete="off"
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
@@ -585,7 +591,7 @@ const TeacherAssignments: React.FC<TeacherAssignmentsProps> = ({ batches, studen
                   id="asg-due"
                   type="date"
                   className="form-control"
-                  min={todayKey()}
+                  min={setOn || todayKey()}
                   value={dueDate}
                   onChange={(event) => setDueDate(event.target.value)}
                 />

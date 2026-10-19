@@ -8,6 +8,13 @@ import {
   Users,
 } from 'lucide-react';
 import type { Batch, EnrolledStudent, Test, TestAttempt } from '../../types';
+import { useApp } from '../../context/AppContext';
+import {
+  DEFAULT_CLASS_TARGET,
+  normaliseClassTarget,
+  readTeacherRecords,
+  writeTeacherRecords,
+} from '../../lib/teacherRecords';
 
 /**
  * Class performance — the template's reports.html, fed only by submitted work.
@@ -117,8 +124,21 @@ const TeacherPerformance: React.FC<TeacherPerformanceProps> = ({
   tests,
   attempts,
 }) => {
+  const { currentUser } = useApp();
   const [batchId, setBatchId] = React.useState('');
-  const [target, setTarget] = React.useState(50);
+  /* The dashboard's chart line and this page must agree on one number: both
+     read the teacher's saved preference. This screen used to start at a
+     hard-coded 50 while the desk drew its target at 70, so the same teacher
+     saw two different targets in the same session. */
+  const [target, setTargetState] = React.useState<number>(
+    () => readTeacherRecords(currentUser.id).settings?.classTarget ?? DEFAULT_CLASS_TARGET,
+  );
+  const setTarget = (next: number) => {
+    const value = normaliseClassTarget(next);
+    setTargetState(value);
+    const records = readTeacherRecords(currentUser.id);
+    writeTeacherRecords(currentUser.id, { ...records, settings: { classTarget: value } });
+  };
   const [showHistTable, setShowHistTable] = React.useState(false);
   const [showCmpTable, setShowCmpTable] = React.useState(false);
 
@@ -180,6 +200,7 @@ const TeacherPerformance: React.FC<TeacherPerformanceProps> = ({
   }, [roster, byStudent, assessedTests]);
 
   const averages = rows.map((row) => row.avg);
+  const hasMarks = rows.length > 0;
   const classAverage = mean(averages);
   const classMedian = median(averages);
   const atOrAbove = rows.filter((row) => row.avg >= target).length;
@@ -297,10 +318,7 @@ const TeacherPerformance: React.FC<TeacherPerformanceProps> = ({
               min={1}
               max={100}
               value={target}
-              onChange={(event) => {
-                const next = Number(event.target.value);
-                setTarget(Number.isFinite(next) ? Math.min(100, Math.max(1, next)) : 50);
-              }}
+              onChange={(event) => setTarget(Number(event.target.value))}
               aria-label="Target percentage"
             />
             %
@@ -315,11 +333,11 @@ const TeacherPerformance: React.FC<TeacherPerformanceProps> = ({
             Class average
           </p>
           <p className="stat-value">
-            {classAverage ? one(classAverage) : '—'}
+            {hasMarks ? one(classAverage) : '—'}
             <small>%</small>
           </p>
           <p className="stat-note">
-            {classAverage
+            {hasMarks
               ? `${classAverage >= target ? '+' : ''}${one(classAverage - target)} pts vs ${target}% target`
               : 'No marked work yet'}
           </p>
@@ -330,22 +348,29 @@ const TeacherPerformance: React.FC<TeacherPerformanceProps> = ({
             Median student
           </p>
           <p className="stat-value">
-            {classMedian ? one(classMedian) : '—'}
+            {hasMarks ? one(classMedian) : '—'}
             <small>%</small>
           </p>
-          <p className="stat-note">Half the class is above this</p>
+          <p className="stat-note">
+            {hasMarks ? 'Half the marked class is above this' : 'No marked work yet'}
+          </p>
         </div>
         <div className="stat">
           <p className="stat-label">
             <Users className="ic" aria-hidden="true" />
             At or above target
           </p>
+          {/* Denominator is the marked roster, not the whole class: an
+              unmarked student has no average, so counting them as "below
+              target" would invent a verdict nobody has data for. */}
           <p className="stat-value">
             {atOrAbove}
-            <small> of {rows.length}</small>
+            <small> of {rows.length} marked</small>
           </p>
           <p className="stat-note">
-            {rows.length ? `${Math.round((atOrAbove / rows.length) * 100)}% of the class` : '—'}
+            {rows.length
+              ? `${Math.round((atOrAbove / rows.length) * 100)}% of marked work`
+              : 'No marked work yet'}
           </p>
         </div>
         <div className="stat">

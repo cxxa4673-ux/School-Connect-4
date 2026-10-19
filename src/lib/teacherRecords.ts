@@ -108,23 +108,47 @@ export const planLines = (value: string): string[] =>
     .map((line) => line.trim())
     .filter(Boolean);
 
-/** Normalise a stored plan — older rows had `notes` + `done` only. */
-export const normalisePlan = (plan: LessonPlan & { notes?: string; done?: boolean }): LessonPlan => ({
-  id: plan.id,
-  batchId: plan.batchId,
-  date: plan.date,
-  title: plan.title,
-  slot: typeof plan.slot === 'string' ? plan.slot : '',
-  objectives: Array.isArray(plan.objectives) ? plan.objectives.filter((x) => typeof x === 'string') : [],
-  resources: Array.isArray(plan.resources) ? plan.resources.filter((x) => typeof x === 'string') : [],
-  status:
-    plan.status === 'taught' || plan.status === 'ready' || plan.status === 'draft'
-      ? plan.status
-      : plan.done
-        ? 'taught'
-        : 'draft',
-  createdAt: plan.createdAt,
-});
+const ISO_DAY = /^\d{4}-\d{2}-\d{2}$/;
+
+/**
+ * Normalise a stored plan.
+ *
+ * Rows written by the first version of this screen carried `title`, a free-text
+ * `notes` blob and a `done` flag. Dropping `notes` would silently lose what the
+ * teacher had written, so those lines become the plan's objectives; `done`
+ * becomes `taught`. A row with no title is still shown (renaming it to
+ * "Untitled plan" is a label, not invented content) — before this guard such a
+ * row crashed the board on its sort.
+ */
+export const normalisePlan = (plan: LessonPlan & { notes?: string; done?: boolean }): LessonPlan => {
+  const notes = typeof plan.notes === 'string' ? planLines(plan.notes) : [];
+  const objectives = Array.isArray(plan.objectives)
+    ? plan.objectives.filter((item): item is string => typeof item === 'string')
+    : notes;
+  const title = typeof plan.title === 'string' ? plan.title.trim() : '';
+  return {
+    id: plan.id,
+    batchId: plan.batchId,
+    date: typeof plan.date === 'string' ? plan.date : '',
+    title: title || 'Untitled plan',
+    slot: typeof plan.slot === 'string' ? plan.slot.trim() : '',
+    objectives,
+    resources: Array.isArray(plan.resources)
+      ? plan.resources.filter((item): item is string => typeof item === 'string')
+      : [],
+    status:
+      plan.status === 'taught' || plan.status === 'ready' || plan.status === 'draft'
+        ? plan.status
+        : plan.done
+          ? 'taught'
+          : 'draft',
+    createdAt: typeof plan.createdAt === 'string' ? plan.createdAt : '',
+  };
+};
+
+/** A stored day key, or `''` when the row cannot be placed on a week. */
+export const normalisePlanDay = (value: unknown): string =>
+  typeof value === 'string' && ISO_DAY.test(value) ? value : '';
 
 export interface TeacherRecords {
   attendance: AttendanceLog;
@@ -182,7 +206,8 @@ export function readTeacherRecords(userId: string): TeacherRecords {
             isObject(item) &&
             typeof item.id === 'string' &&
             typeof item.batchId === 'string' &&
-            typeof item.date === 'string',
+            typeof item.date === 'string' &&
+            normalisePlanDay(item.date) !== '',
         )
           .map(normalisePlan)
       : [];

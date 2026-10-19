@@ -138,4 +138,69 @@ describe('TeacherPlans', () => {
     expect(screen.getByText('Physics plan')).toBeTruthy();
     expect(screen.queryByText('Chemistry plan')).toBeNull();
   });
+
+  it('keeps one composer open, so a second day cannot discard a draft', () => {
+    render(<TeacherPlans batches={batches} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Add a plan for Monday' }));
+    fireEvent.change(screen.getByLabelText('Plan title'), { target: { value: 'Half-typed plan' } });
+
+    expect(
+      (screen.getByRole('button', { name: 'Add a plan for Tuesday' }) as HTMLButtonElement).disabled,
+    ).toBe(true);
+
+    fireEvent.click(screen.getByRole('button', { name: /cancel/i }));
+    expect(
+      (screen.getByRole('button', { name: 'Add a plan for Tuesday' }) as HTMLButtonElement).disabled,
+    ).toBe(false);
+  });
+
+  it('orders a day by period and survives legacy rows (notes, no title)', () => {
+    const now = new Date();
+    const monday = new Date(now);
+    monday.setDate(now.getDate() - (now.getDay() === 0 ? 6 : now.getDay() - 1));
+    const mondayKey = [
+      monday.getFullYear(),
+      String(monday.getMonth() + 1).padStart(2, '0'),
+      String(monday.getDate()).padStart(2, '0'),
+    ].join('-');
+
+    localStorage.setItem(
+      'sc_teacher_records_teacher-1',
+      JSON.stringify({
+        attendance: {},
+        assignments: [],
+        settings: { classTarget: 70 },
+        plans: [
+          {
+            id: 'legacy-plan',
+            batchId: 'b1',
+            date: mondayKey,
+            notes: 'Read the graph\nFind the gradient',
+            done: true,
+          },
+          {
+            id: 'late-plan',
+            batchId: 'b1',
+            date: mondayKey,
+            title: 'Afternoon lab',
+            slot: 'P5 · 14:00',
+            objectives: ['Wire the circuit'],
+            resources: [],
+            status: 'ready',
+            createdAt: '2026-10-01T00:00:00.000Z',
+          },
+        ],
+      }),
+    );
+
+    render(<TeacherPlans batches={batches} />);
+    const cards = Array.from(document.querySelectorAll('.day-col .plan-card'));
+    const titles = cards.map((card) => card.querySelector('.plan-title')?.textContent || '');
+    // The row with no slot sorts first; the legacy row keeps what was written
+    // and its `done` flag reads as Taught.
+    expect(titles).toEqual(['Untitled plan', 'Afternoon lab']);
+    const legacy = document.querySelector('[aria-labelledby="plan-legacy-plan"]');
+    expect(legacy?.textContent).toContain('Read the graph');
+    expect(legacy?.textContent).toContain('Taught');
+  });
 });

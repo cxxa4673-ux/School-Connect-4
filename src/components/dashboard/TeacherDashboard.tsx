@@ -958,21 +958,27 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
               listings: myListings.length,
             }}
             actions={
-              activeTab === 'plans' ? (
+              activeTab === 'plans' && myBatches.length > 0 ? (
                 <button
                   type="button"
                   className="btn btn-accent"
                   onClick={() => {
                     // Opens the first day's composer — the same button the
-                    // board carries under Monday.
+                    // board carries under Monday — and puts the caret in the
+                    // title, so the action is one click, not two.
                     const add = document.querySelector<HTMLButtonElement>('.plan-add');
                     add?.click();
+                    window.setTimeout(() => {
+                      document
+                        .querySelector<HTMLInputElement>('.plan-card input[id^="plan-title-"]')
+                        ?.focus();
+                    }, 0);
                   }}
                 >
                   <Plus className="ic" aria-hidden="true" />
                   New plan
                 </button>
-              ) : activeTab === 'assignments' ? (
+              ) : activeTab === 'assignments' && myBatches.length > 0 ? (
                 <button
                   type="button"
                   className="btn btn-accent"

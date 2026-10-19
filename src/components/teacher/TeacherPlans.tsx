@@ -133,7 +133,16 @@ const TeacherPlans: React.FC<TeacherPlansProps> = ({ batches }) => {
   const friday = addDays(monday, 4);
   const weekPlans = planList.filter((plan) => plan.date >= monday && plan.date <= friday);
   const visiblePlans = batchFilter ? weekPlans.filter((plan) => plan.batchId === batchFilter) : weekPlans;
-  const dayPlans = (date: string) => visiblePlans.filter((plan) => plan.date === date);
+  /** Card order matches the template: by period, then title. The store keeps
+   *  insertion order, which is not what a teacher reading a day expects. */
+  const dayPlans = (date: string) =>
+    visiblePlans
+      .filter((plan) => plan.date === date)
+      .sort(
+        (a, b) =>
+          a.slot.localeCompare(b.slot, undefined, { numeric: true }) ||
+          a.title.localeCompare(b.title),
+      );
 
   const stats = {
     lessons: visiblePlans.length,
@@ -331,7 +340,11 @@ const TeacherPlans: React.FC<TeacherPlansProps> = ({ batches }) => {
           <button
             type="button"
             className="btn btn-sm btn-outline"
-            onClick={() => setMonday((current) => addDays(current, -7))}
+            onClick={() => {
+              setDraft(null);
+              setError('');
+              setMonday((current) => addDays(current, -7));
+            }}
             aria-label="Previous week"
           >
             <ChevronLeft className="ic" aria-hidden="true" />
@@ -341,14 +354,22 @@ const TeacherPlans: React.FC<TeacherPlansProps> = ({ batches }) => {
             type="button"
             className="btn btn-sm btn-outline"
             aria-pressed={monday === thisWeek}
-            onClick={() => setMonday(thisWeek)}
+            onClick={() => {
+              setDraft(null);
+              setError('');
+              setMonday(thisWeek);
+            }}
           >
             This week
           </button>
           <button
             type="button"
             className="btn btn-sm btn-outline"
-            onClick={() => setMonday((current) => addDays(current, 7))}
+            onClick={() => {
+              setDraft(null);
+              setError('');
+              setMonday((current) => addDays(current, 7));
+            }}
             aria-label="Next week"
           >
             <ChevronRight className="ic" aria-hidden="true" />
@@ -360,7 +381,11 @@ const TeacherPlans: React.FC<TeacherPlansProps> = ({ batches }) => {
             id="plan-batch"
             className="form-select form-select-sm"
             value={batchFilter}
-            onChange={(event) => setBatchFilter(event.target.value)}
+            onChange={(event) => {
+              setDraft(null);
+              setError('');
+              setBatchFilter(event.target.value);
+            }}
           >
             <option value="">All classes</option>
             {batches.map((batch) => (
@@ -421,8 +446,8 @@ const TeacherPlans: React.FC<TeacherPlansProps> = ({ batches }) => {
                             <>
                               <p className="plan-label">Objectives</p>
                               <ul className="plan-obj">
-                                {plan.objectives.map((objective) => (
-                                  <li key={objective}>{objective}</li>
+                                {plan.objectives.map((objective, index) => (
+                                  <li key={`${plan.id}-obj-${index}`}>{objective}</li>
                                 ))}
                               </ul>
                             </>
@@ -431,8 +456,8 @@ const TeacherPlans: React.FC<TeacherPlansProps> = ({ batches }) => {
                             <>
                               <p className="plan-label">Resources</p>
                               <ul className="plan-res">
-                                {plan.resources.map((resource) => (
-                                  <li key={resource}>{resource}</li>
+                                {plan.resources.map((resource, index) => (
+                                  <li key={`${plan.id}-res-${index}`}>{resource}</li>
                                 ))}
                               </ul>
                             </>
@@ -463,6 +488,13 @@ const TeacherPlans: React.FC<TeacherPlansProps> = ({ batches }) => {
                             type="button"
                             className="plan-add"
                             aria-label={`Add a plan for ${long}`}
+                            /* One composer at a time: opening a second day
+                               used to replace the first draft and throw away
+                               whatever had been typed without a word. */
+                            disabled={draft !== null}
+                            title={
+                              draft ? 'Finish or cancel the open plan first' : undefined
+                            }
                             onClick={() => openDraft(date)}
                           >
                             <Plus className="ic" aria-hidden="true" />

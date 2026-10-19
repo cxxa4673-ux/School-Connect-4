@@ -475,8 +475,10 @@ const TeacherPortalShell: React.FC<TeacherPortalShellProps> = ({
        the Book Store appeared to do nothing. */
     if (activeView) onOpenView('dashboard');
     onTabChange(tab);
-    // The new screen takes focus; the menu button must not reclaim it.
-    skipDrawerFocusRef.current = true;
+    // The new screen takes focus; the menu button must not reclaim it. Only
+    // when a drawer was actually open — otherwise the flag would swallow the
+    // focus return on the *next* close.
+    if (drawerOpen) skipDrawerFocusRef.current = true;
     setDrawerOpen(false);
     setMenu(null);
   };

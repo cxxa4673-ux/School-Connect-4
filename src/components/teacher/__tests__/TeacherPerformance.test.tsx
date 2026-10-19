@@ -8,8 +8,14 @@
  * never submitted, and the target control moves the "at or above" count.
  */
 import React from 'react';
-import { describe, it, expect, afterEach } from 'vitest';
+import { describe, it, expect, afterEach, beforeEach, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+
+// The screen reads the signed-in teacher only to keep one class target in the
+// account bucket (the dashboard chart draws the same line).
+vi.mock('../../../context/AppContext', () => ({
+  useApp: () => ({ currentUser: { id: 'teacher-perf-1' } }),
+}));
 import TeacherPerformance from '../TeacherPerformance';
 import type { Batch, EnrolledStudent, Test, TestAttempt } from '../../../types';
 
@@ -78,6 +84,7 @@ const props = {
   attempts: [attempt('s1', 't1', 80), attempt('s1', 't2', 90)],
 };
 
+beforeEach(() => localStorage.clear());
 afterEach(cleanup);
 
 describe('TeacherPerformance', () => {
@@ -90,7 +97,8 @@ describe('TeacherPerformance', () => {
     expect(screen.getByText('Class average')).toBeTruthy();
     expect(stats[0]).toBe('85.0%'); // (80 + 90) / 2
     expect(stats[1]).toBe('85.0%'); // median of one student
-    expect(stats[2]).toBe('1 of 1'); // one student has marked work
+    // One student has marked work; the other two are absent, not "below".
+    expect(stats[2]).toBe('1 of 1 marked');
     // 3 students × 2 sat papers = 6 expected entries, 2 submitted.
     expect(stats[3]).toBe('4');
     expect(screen.getAllByText('Aarav Sen').length).toBeGreaterThan(0);
@@ -102,9 +110,37 @@ describe('TeacherPerformance', () => {
     const target = screen.getByLabelText('Target percentage') as HTMLInputElement;
     const above = () => document.querySelectorAll('.stat-value')[2].textContent || '';
     fireEvent.change(target, { target: { value: '90' } });
-    expect(above().replace(/\s+/g, ' ').trim()).toBe('0 of 1'); // 85.0 < 90
+    expect(above().replace(/\s+/g, ' ').trim()).toBe('0 of 1 marked'); // 85.0 < 90
     fireEvent.change(target, { target: { value: '80' } });
-    expect(above().replace(/\s+/g, ' ').trim()).toBe('1 of 1');
+    expect(above().replace(/\s+/g, ' ').trim()).toBe('1 of 1 marked');
+  });
+
+  it('keeps one class target with the dashboard instead of a private 50', () => {
+    render(<TeacherPerformance {...props} />);
+    const target = screen.getByLabelText('Target percentage') as HTMLInputElement;
+    // No saved preference yet: the desk's own default, not a second number.
+    expect(target.value).toBe('70');
+    fireEvent.change(target, { target: { value: '65' } });
+    const stored = JSON.parse(localStorage.getItem('sc_teacher_records_teacher-perf-1') || '{}');
+    expect(stored.settings.classTarget).toBe(65);
+
+    // A saved preference is what the report opens with.
+    cleanup();
+    render(<TeacherPerformance {...props} />);
+    expect((screen.getByLabelText('Target percentage') as HTMLInputElement).value).toBe('65');
+  });
+
+  it('prints a genuine zero rather than "no marked work"', () => {
+    const zero = {
+      ...props,
+      attempts: [attempt('s1', 't1', 0)],
+    };
+    render(<TeacherPerformance {...zero} />);
+    const stats = Array.from(document.querySelectorAll('.stat-value')).map((el) =>
+      (el.textContent || '').replace(/\s+/g, ' ').trim(),
+    );
+    expect(stats[0]).toBe('0.0%');
+    expect(stats[1]).toBe('0.0%');
   });
 
   it('shows the report table only when asked', () => {
