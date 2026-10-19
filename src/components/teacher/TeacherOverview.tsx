@@ -1090,7 +1090,7 @@ const TeacherOverview: React.FC<TeacherOverviewProps> = ({
                 </dl>
 
                 <div
-                  className={`chart-table-wrap${showAverageTable ? ' is-shown' : ''}`}
+                  className={`overflow-x-auto chart-table-wrap${showAverageTable ? ' is-shown' : ''}`}
                   id="avg-table"
                   inert={!showAverageTable}
                 >

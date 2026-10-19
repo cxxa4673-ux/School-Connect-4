@@ -409,7 +409,7 @@ const TeacherPerformance: React.FC<TeacherPerformanceProps> = ({
               <figcaption className="chart-caption">
                 Number of students in each band of term average.
               </figcaption>
-              <div className={`chart-table-wrap${showHistTable ? ' is-shown' : ''}`}>
+              <div className={`overflow-x-auto chart-table-wrap${showHistTable ? ' is-shown' : ''}`}>
                 <table className="chart-table">
                   <caption className="visually-hidden">Students per average band</caption>
                   <thead>
@@ -636,7 +636,7 @@ const TeacherPerformance: React.FC<TeacherPerformanceProps> = ({
                 Mean student average per class, earlier half of its marked work against the recent
                 half.
               </figcaption>
-              <div className={`chart-table-wrap${showCmpTable ? ' is-shown' : ''}`}>
+              <div className={`overflow-x-auto chart-table-wrap${showCmpTable ? ' is-shown' : ''}`}>
                 <table className="chart-table">
                   <caption className="visually-hidden">Class averages, earlier and recent</caption>
                   <thead>

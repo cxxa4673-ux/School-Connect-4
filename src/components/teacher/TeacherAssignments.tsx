@@ -724,7 +724,7 @@ const TeacherAssignments: React.FC<TeacherAssignmentsProps> = ({ batches, studen
               ))}
             </ul>
 
-            <div className="table-responsive">
+            <div className="table-responsive overflow-x-auto">
               <table className="table gb-grade-table align-middle">
                 <caption className="visually-hidden">
                   Marking sheet: status, marks and feedback for every student on the batch

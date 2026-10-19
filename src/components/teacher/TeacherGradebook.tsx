@@ -485,7 +485,7 @@ const TeacherGradebook: React.FC<TeacherGradebookProps> = ({
 
       {/* The grid */}
       <div className="gb-frame">
-        <div className="gb-scroll" role="region" aria-label="Gradebook grid" tabIndex={0}>
+        <div className="gb-scroll overflow-x-auto" role="region" aria-label="Gradebook grid" tabIndex={0}>
           <table className="gb-table is-readonly" aria-label={`${batch?.name} gradebook`}>
             <caption className="visually-hidden">
               {batch?.name} marks: each column is one of your tests, each cell that student&rsquo;s
