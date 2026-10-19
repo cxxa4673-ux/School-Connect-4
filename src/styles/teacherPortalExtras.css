@@ -18,8 +18,8 @@
   min-height: 100dvh;
 }
 
-.gb-portal /* ---------- Mobile sidebar (template used Bootstrap offcanvas JS) ---------- */
-.gb-scrim{
+/* ---------- Mobile sidebar (template used Bootstrap offcanvas JS) ---------- */
+.gb-portal .gb-scrim{
   position: fixed;
   inset: 0;
   z-index: 1990;
@@ -397,7 +397,7 @@
   .gb-portal .col-lg-6 { width: 50%; }
 }
 
-.gb-portal /* Tighter tile padding while four tiles share a narrow desk. */
+/* Tighter tile padding while four tiles share a narrow desk. */
 @container gbdesk (min-width: 720px) and (max-width: 880px){
   .gb-portal .stat {
     padding: 1rem 0.95rem 1.05rem;
@@ -414,10 +414,10 @@
   stroke-width: 1.75;
 }
 
-.gb-portal /* ------------------------------------------------------------------
+/* ------------------------------------------------------------------
  * Question bank (template-native rebuild of the old Tailwind tab)
  * ------------------------------------------------------------------ */
-.gb-bank-lede{
+.gb-portal .gb-bank-lede{
   margin: -0.35rem 0 1rem;
   color: var(--muted);
   font-size: 0.88rem;
@@ -440,10 +440,10 @@
   color: var(--danger-ink);
 }
 
-.gb-portal /* ------------------------------------------------------------------
+/* ------------------------------------------------------------------
  * Class averages + accuracy sparkline (overview)
  * ------------------------------------------------------------------ */
-.gb-avg-list{
+.gb-portal .gb-avg-list{
   list-style: none;
   margin: 0;
   padding: 0;
@@ -537,14 +537,14 @@
   box-shadow: 0 0 0 3px var(--focus);
 }
 
-.gb-portal /* ------------------------------------------------------------------
+/* ------------------------------------------------------------------
  * Template form vocabulary (teacher forms)
  *
  * The three remaining form tabs were rebuilt on the template's own controls.
  * These classes replace the old Tailwind grid/dark-card vocabulary so the
  * forms read as Gradebook pages: cream fields, hairline cards, one accent.
  * ------------------------------------------------------------------ */
-.gb-form-card{
+.gb-portal .gb-form-card{
   display: grid;
   gap: 1.1rem;
 }
@@ -666,10 +666,10 @@
   }
 }
 
-.gb-portal /* ------------------------------------------------------------------
+/* ------------------------------------------------------------------
  * Shared desk utilities used by the converted form tabs
  * ------------------------------------------------------------------ */
-.gb-stack{ display: grid; gap: 1rem; }
+.gb-portal .gb-stack{ display: grid; gap: 1rem; }
 .gb-portal .gb-stack-sm{ display: grid; gap: 0.75rem; }
 .gb-portal .gb-row{ display: flex; align-items: center; gap: 0.5rem; }
 .gb-portal .gb-row-between{ display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; }
@@ -743,10 +743,10 @@
   .gb-portal .gb-col-span-2, .gb-portal .gb-col-span-3{ grid-column: span 1; }
 }
 
-.gb-portal /* ------------------------------------------------------------------
+/* ------------------------------------------------------------------
  * Gradebook · Attendance · Assignments
  * ------------------------------------------------------------------ */
-.gb-metric{
+.gb-portal .gb-metric{
   height: 100%;
   padding: 0.85rem 1rem;
   border: 1px solid var(--line);
@@ -877,10 +877,10 @@
   .gb-portal .gb-rubric-row{ grid-template-columns: 1fr 5rem auto; }
 }
 
-.gb-portal /* ------------------------------------------------------------------
+/* ------------------------------------------------------------------
  * "Aaj ka kaam" priority strip (restored from the original desk)
  * ------------------------------------------------------------------ */
-.gb-priority{
+.gb-portal .gb-priority{
   display: flex;
   align-items: center;
   gap: 0.9rem;
@@ -1123,10 +1123,10 @@
   max-width: 62ch;
 }
 
-.gb-portal /* Breathing room for a screen rendered in the desk's page slot: the desk's own
+/* Breathing room for a screen rendered in the desk's page slot: the desk's own
    tab panels carry their spacing on `.gb-stack`, a foreign screen brings its
    own, so only the seam needs a rule. */
-.gb-embedded{ display: block; }
+.gb-portal .gb-embedded{ display: block; }
 .gb-portal .gb-embedded > :first-child{ margin-top: 0; }
 
 /* ------------------------------------------------------------------
@@ -1193,10 +1193,10 @@
 .gb-portal .av-4 { background: #efd9dc; color: #6b3240; }
 .gb-portal .av-5 { background: #e2e6cc; color: #475120; }
 
-.gb-portal /* The seller panel is a page in its own right — it brings `min-h-dvh`, its own
+/* The seller panel is a page in its own right — it brings `min-h-dvh`, its own
    gutter and a second `.stu-portal` wrapper. Inside the desk the page slot is
    already the page, so those three are handed back to the frame. */
-.gb-embedded .stu-portal{
+.gb-portal .gb-embedded .stu-portal{
   min-height: 0;
   padding: 0;
   background: transparent;
