@@ -1,12 +1,9 @@
 /**
  * Each portal's design layer belongs to that portal and nothing else.
  *
- * The faculty template was supplied for the TEACHER role only. Both teacher
- * stylesheets must therefore stay under `.gb-portal`; the student's sheets stay
- * under `.stu-portal`. A single unscoped rule is enough to repaint another
- * role's screen, and the two sheets are loaded in the same document — the
- * shared messenger imports the student sheet, so the desk has the student CSS
- * in memory too.
+ * The faculty template was supplied for the TEACHER role only. Both desk
+ * stylesheets must therefore stay under `.gb-portal`; a single unscoped rule is
+ * enough to repaint another role's screen. No other role imports them.
  */
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
@@ -41,8 +38,6 @@ const selectors = (css: string): string[] => {
 const sheets: Array<[string, string]> = [
   ['src/styles/teacherPortal.css', '.gb-portal'],
   ['src/styles/teacherPortalExtras.css', '.gb-portal'],
-  ['src/styles/studentPortal.css', '.stu-portal'],
-  ['src/styles/studentPortalExtras.css', '.stu-portal'],
 ];
 
 describe('portal design layers stay in their own role', () => {

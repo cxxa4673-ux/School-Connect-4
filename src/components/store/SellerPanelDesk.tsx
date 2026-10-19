@@ -338,7 +338,7 @@ export const SellerPanel: React.FC = () => {
   };
 
   return (
-    <div className="stu-portal min-h-dvh bg-[var(--bg)] px-4 py-6 sm:px-8">
+    <div className="gb-embedded-page min-h-dvh bg-[var(--bg)] px-4 py-6 sm:px-8">
       <div className="mx-auto w-full max-w-7xl space-y-5">
         {/* Letterhead: kaun bech raha hai aur nayi book ka rasta */}
         <section className="page-head">

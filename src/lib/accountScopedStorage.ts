@@ -82,8 +82,6 @@ export function accountScopedKeysFor(userId: string): string[] {
     'sc_teacher_records',
     // Which portal notification the account has already seen.
     'sc_teacher_notif_seen',
-    // The AI assistant's history was namespaced but never purged.
-    'sc_aiChatHistory',
   ];
   return bases.map((base) => accountScopedKey(base, userId));
 }

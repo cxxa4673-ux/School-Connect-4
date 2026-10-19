@@ -2,7 +2,7 @@
  * Connect AI — the assistant panel, dressed in the house palette.
  *
  * The drawer is mounted as a SIBLING of every portal (App.tsx), so it cannot
- * inherit `--surface` / `--brand` from `.gb-portal` or `.stu-portal`: those
+ * inherit `--surface` / `--brand` from the desk's `.gb-portal`: those
  * tokens are scoped to the portal roots. It therefore carries its own copy of
  * the same ramp under `--ai-*` names, keyed off the theme class ThemeContext
  * puts on <html> (dark-first, `html.light` for paper).

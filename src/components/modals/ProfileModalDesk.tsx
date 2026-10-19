@@ -1,7 +1,3 @@
-// The desk's profile sheet uses the paper tokens. The sheet is scoped to
-// `.stu-portal`, so loading it here repaints nothing outside this dialog.
-import '../../styles/studentPortal.css';
-import '../../styles/studentPortalExtras.css';
 import { AffiliationPanel } from '../institution/AffiliationPanel';
 import { AccessibleDialog } from '../ui/AccessibleDialog';
 import { Button } from '../ui/Button';
@@ -825,7 +821,7 @@ export const ProfileModal: React.FC = () => {
   };
 
   return (
-    <div className="stu-portal fixed inset-0 z-50 bg-[rgba(30,42,35,0.55)] backdrop-blur-sm flex items-end justify-center p-0 select-none overflow-hidden sm:items-center sm:p-4 sm:overflow-y-auto">
+    <div className="fixed inset-0 z-50 bg-[rgba(30,42,35,0.55)] backdrop-blur-sm flex items-end justify-center p-0 select-none overflow-hidden sm:items-center sm:p-4 sm:overflow-y-auto">
       <AccessibleDialog
         aria-label="My School-Connect Profile"
         onClose={() => setIsProfileModalOpen(false)}

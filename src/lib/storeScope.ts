@@ -35,21 +35,6 @@ export const storeClassOptions = (items: StoreItem[]): number[] => {
   return [...found].sort((a, b) => a - b);
 };
 
-/**
- * Sirf wo classes jinki inventory me **asli me** hai — desk ke store filter ke
- * liye. Purana `storeClassOptions` (fixed 6–12) hi student side ka contract hai;
- * ye addition sirf faculty desk padhta hai, isliye kisi doosre role ka filter
- * nahi badalta.
- */
-export const storeClassFacets = (items: StoreItem[]): number[] => {
-  const found = new Set<number>();
-  items.forEach((item) => {
-    const n = classNumberOf(item.classLevel);
-    if (n) found.add(n);
-  });
-  return [...found].sort((a, b) => a - b);
-};
-
 export const storeSubjectOptions = (items: StoreItem[]): string[] =>
   [...new Set(items.map((i) => (i.subject || '').trim()).filter(Boolean))].sort();
 

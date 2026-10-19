@@ -323,7 +323,7 @@ describe('teacher portal — chrome, and the chat owns the window', () => {
     expect(portal.className).toContain('is-chat-view');
     expect(document.querySelector('.topbar-search')).toBeNull();
 
-    // The messenger paints with `.stu-portal` tokens, so its scope must know
+    // The messenger paints with the desk's `.gb-portal` tokens, so its scope must know
     // which theme is on — otherwise it stayed cream in dark mode.
     const container = document.querySelector('#doubt-chat-system-container') as HTMLElement;
     expect(container).toBeTruthy();

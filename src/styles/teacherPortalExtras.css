@@ -1194,9 +1194,9 @@
 .gb-portal .av-5 { background: #e2e6cc; color: #475120; }
 
 /* The seller panel is a page in its own right — it brings `min-h-dvh`, its own
-   gutter and a second `.stu-portal` wrapper. Inside the desk the page slot is
-   already the page, so those three are handed back to the frame. */
-.gb-portal .gb-embedded .stu-portal{
+   gutter and a page wrapper (`.gb-embedded-page`). Inside the desk the page
+   slot is already the page, so those three are handed back to the frame. */
+.gb-portal .gb-embedded .gb-embedded-page {
   min-height: 0;
   padding: 0;
   background: transparent;
@@ -1638,7 +1638,7 @@
 @media (max-width: 991px) {
   .gb-portal .gb-embedded.is-chat { height: calc(100dvh - 132px); }
 }
-/* `.gb-embedded .stu-portal` clears the page wrapper's paint for the
+/* `.gb-embedded .gb-embedded-page` clears the page wrapper's paint for the
    page-style screens. The chat IS the surface, so it gets its own back. */
 .gb-portal .gb-embedded.is-chat #doubt-chat-system-container {
   height: 100%;
@@ -1703,3 +1703,26 @@
   box-shadow: none;
 }
 .gb-portal.is-chat-view .gb-embedded.is-chat { height: 100%; }
+
+
+/* ------------------------------------------------------------------
+ * Messenger inside the desk — the shared primitive's dark controls, on paper
+ *
+ * DoubtChatSystemDesk's own markup is tokenised, but its buttons are the shared
+ * Button primitive: ghost is `text-slate-300` (light grey, invisible on cream)
+ * and secondary is `bg-slate-800`. Remapped here, scoped to the messenger root
+ * by id, so no other screen inherits the change.
+ * ------------------------------------------------------------------ */
+.gb-portal #doubt-chat-system-container .text-slate-300 { color: var(--ink-2) !important; }
+.gb-portal #doubt-chat-system-container .text-slate-200 { color: var(--ink) !important; }
+.gb-portal #doubt-chat-system-container .bg-slate-800 {
+  background-color: var(--surface-2) !important;
+  color: var(--ink) !important;
+}
+.gb-portal #doubt-chat-system-container .border-slate-700 { border-color: var(--line) !important; }
+.gb-portal #doubt-chat-system-container .hover\:bg-slate-800:hover,
+.gb-portal #doubt-chat-system-container .hover\:bg-slate-700:hover {
+  background-color: var(--surface-3) !important;
+}
+.gb-portal #doubt-chat-system-container .hover\:text-white:hover { color: var(--ink) !important; }
+.gb-portal #doubt-chat-system-container .hover\:text-slate-200:hover { color: var(--ink) !important; }

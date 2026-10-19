@@ -8,7 +8,7 @@ import {
   sortStoreItems,
   STORE_SORTS,
   storeBadge,
-  storeClassFacets,
+  classNumberOf,
   storeSubjectOptions,
   type StoreSort,
 } from '../../lib/storeScope';
@@ -108,6 +108,19 @@ const Btn: React.FC<StoreButtonProps> = ({
     {children}
   </button>
 );
+/**
+ * Sirf wo classes jinki inventory me asli me hai — desk ke store filter ke
+ * liye. Ye helper desk-owned hai, shared `storeScope` ka contract nahi badalta.
+ */
+const storeClassFacets = (items: StoreItem[]): number[] => {
+  const found = new Set<number>();
+  items.forEach((item) => {
+    const n = classNumberOf(item.classLevel);
+    if (n) found.add(n);
+  });
+  return [...found].sort((a, b) => a - b);
+};
+
 export const BookStore: React.FC = () => {
   const { currentUser, marketplaceItems, setCurrentView, updateUserProfile, updateMarketplaceItem } =
     useApp();
