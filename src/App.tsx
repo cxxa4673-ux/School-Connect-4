@@ -225,8 +225,9 @@ const TEACHER_PORTAL_VIEWS = new Set<AppView>([
  * sheet, the messenger and the legal pages. Those own the whole window (a live
  * test must not be wrapped in a navigation rail, and a thread keeps its
  * composer pinned to the viewport bottom), so they keep the shared shell and
- * still open from the rail exactly as before. `dashboard` is absent because it
- * renders the shell itself.
+ * still open from the rail exactly as before. `dashboard` is absent because the
+ * dashboard deliberately renders in the shared chrome (see the note above the
+ * `STUDENT_PORTAL_VIEWS` branch) — it is a screen, not a desk.
  */
 const STUDENT_PORTAL_VIEWS = new Set<AppView>([
   // The messenger opens in the student portal's own frame too — same reason as
