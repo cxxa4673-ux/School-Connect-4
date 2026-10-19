@@ -472,8 +472,16 @@ const TeacherPortalShell: React.FC<TeacherPortalShellProps> = ({
     /* An embedded screen (chat, store, library, …) owns the page slot. Without
        clearing it here the rail looked dead: the tab state changed underneath,
        but the embedded view stayed on screen, so clicking Dashboard while in
-       the Book Store appeared to do nothing. */
-    if (activeView) onOpenView('dashboard');
+       the Book Store appeared to do nothing.
+
+       The reset must target a view this role owns. It used to ask for
+       `dashboard` — a STUDENT screen — so every rail click after visiting
+       Chat, Library or the Book Store was refused by the router and answered
+       with "dashboard is a screen for another part of School-Connect… it
+       stayed locked for your teacher account". The sidebar looked broken and
+       the teacher was told their own menu item was someone else's screen.
+       `teacher-portal` is this desk's home, so clearing to it is always legal. */
+    if (activeView) onOpenView('teacher-portal');
     onTabChange(tab);
     // The new screen takes focus; the menu button must not reclaim it. Only
     // when a drawer was actually open — otherwise the flag would swallow the
@@ -683,8 +691,16 @@ const TeacherPortalShell: React.FC<TeacherPortalShellProps> = ({
                 else setDrawerOpen(false);
               }}
             >
+              {/* A folded rail must still carry the way back. The dashboard's
+                  topbar has a toggle, but every other tab deliberately has no
+                  topbar at all — so hiding this button when collapsed left the
+                  rail stuck at 84px with no control to reopen it. */}
               <Icon>
-                <path d="M18 6 6 18M6 6l12 12" />
+                {isDesktop && collapsed ? (
+                  <path d="m9 6 6 6-6 6" />
+                ) : (
+                  <path d="M18 6 6 18M6 6l12 12" />
+                )}
               </Icon>
             </button>
           </div>

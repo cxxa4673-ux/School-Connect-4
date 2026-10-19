@@ -137,6 +137,71 @@ describe('teacher rail — open and closed', () => {
     });
     expect(document.querySelector('.gb-portal')!.classList.contains('sidebar-collapsed')).toBe(false);
     expect(document.querySelector('.gb-scrim')).toBeNull();
+  }, 20000);
+
+  it('can always be reopened from the rail itself, on a tab with no topbar', async () => {
+    installMatchMedia(true);
+    await bootDesk();
+
+    // Gradebook has no topbar at all — the rail header is the only control.
+    const sideButton = Array.from(document.querySelectorAll<HTMLButtonElement>('.side-link')).find(
+      (button) => /gradebook/i.test(button.textContent || ''),
+    )!;
+    await act(async () => {
+      fireEvent.click(sideButton);
+      await new Promise((resolve) => setTimeout(resolve, 300));
+    });
+    // The full topbar (the dashboard's) is gone; only the CSS-hidden phone
+    // strip remains in the tree, which jsdom cannot evaluate.
+    expect(document.querySelector('.topbar:not(.topbar-mini)')).toBeNull();
+
+    const railButton = () =>
+      Array.from(document.querySelectorAll<HTMLButtonElement>('#sidebar .sidebar-head .icon-btn')).find(
+        (button) => /sidebar/i.test(button.getAttribute('aria-label') || ''),
+      )!;
+    expect(railButton(), 'the rail must carry its own open/close control').toBeTruthy();
+
+    // Fold it from the rail…
+    await act(async () => {
+      fireEvent.click(railButton());
+    });
+    expect(document.querySelector('.gb-portal')!.classList.contains('sidebar-collapsed')).toBe(true);
+    expect(railButton().getAttribute('aria-label')).toMatch(/expand sidebar/i);
+
+    // …and open it again from the same button, with no topbar in sight. This is
+    // the control that used to be hidden while collapsed, which left an 84px
+    // stub and no way back on every tab except the dashboard.
+    await act(async () => {
+      fireEvent.click(railButton());
+    });
+    expect(document.querySelector('.gb-portal')!.classList.contains('sidebar-collapsed')).toBe(false);
+  }, 20000);
+
+  it('navigates from Chat back to a tab without a locked-screen banner', async () => {
+    installMatchMedia(true);
+    await bootDesk();
+
+    const rail = (label: RegExp) =>
+      Array.from(document.querySelectorAll<HTMLButtonElement>('.side-link')).find((button) =>
+        label.test((button.textContent || '').replace(/\s+/g, ' ').trim()),
+      )!;
+
+    await act(async () => {
+      fireEvent.click(rail(/^chat/i));
+      await new Promise((resolve) => setTimeout(resolve, 600));
+    });
+    expect(document.querySelector('[data-blocked-view]')).toBeNull();
+
+    await act(async () => {
+      fireEvent.click(rail(/^gradebook/i));
+      await new Promise((resolve) => setTimeout(resolve, 600));
+    });
+
+    // The regression: leaving an embedded view asked the router for the
+    // STUDENT dashboard, which a teacher may not open, so the desk answered
+    // with "dashboard is a screen for… it stayed locked for your teacher".
+    expect(document.querySelector('[data-blocked-view]')).toBeNull();
+    expect(document.querySelector('.page-head h1')?.textContent).toMatch(/gradebook/i);
   });
 
   it('opens and closes the phone drawer, leaving the page exactly as it was', async () => {

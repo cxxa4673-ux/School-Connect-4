@@ -1818,10 +1818,16 @@
 .gb-portal .gb-scrim { touch-action: none; }
 
 @media (min-width: 992px) {
-  /* Collapsed to the 84px icon column the header holds the brand mark alone:
-     the topbar toggle (present on every tab) is the way back, so a second
-     button here would only crowd the column. */
-  .gb-portal .sidebar-collapsed .sidebar-close { display: none; }
+  /* A folded rail is 84px wide: the brand mark and a second button cannot both
+     fit, and losing the button strands the rail (no other tab has a topbar).
+     The header keeps the toggle — a chevron pointing back out — and drops the
+     wordmark, which the rail's own Dashboard icon already stands in for. */
+  .gb-portal .sidebar-collapsed .sidebar-head .brand { display: none; }
+  .gb-portal .sidebar-collapsed .sidebar-close {
+    display: inline-grid; place-items: center;
+    width: 100%; height: 40px; margin: 0 auto;
+  }
+  .gb-portal .sidebar-collapsed .sidebar-close .ic { width: 18px; height: 18px; }
   /* The rail is a column, not a drawer: it never scrolls the page sideways
      and its own scrollbar must not push the labels. */
   .gb-portal .sidebar { overscroll-behavior: contain; }
