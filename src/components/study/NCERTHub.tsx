@@ -661,49 +661,49 @@ export const NCERTHub: React.FC<NCERTHubProps> = ({ onShowSchoolLibrary }) => {
   return (
     <div className="space-y-6 max-w-7xl mx-auto pb-10">
       {/* Header */}
-      <div className="page-head">
+      <div className="p-5 rounded-xl bg-gradient-to-r from-emerald-950/70 via-slate-900 to-slate-900 border border-emerald-500/30 text-white shadow-lg flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <span className="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-[var(--ok-soft)] text-[var(--brand-ink)] border border-[var(--line-2)]">
+            <span className="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
               NCERT Textbook & Exemplar Hub
             </span>
-            <span className="text-xs text-[var(--muted)] font-mono">{allChapters.length} curated chapter capsules (growing)</span>
+            <span className="text-xs text-slate-400 font-mono">{allChapters.length} curated chapter capsules (growing)</span>
           </div>
-          <h1 className="page-title">
+          <h1 className="text-xl sm:text-2xl font-black text-white mt-1">
             Line-by-Line NCERT Highlights & Exemplars
           </h1>
-          <p className="text-xs text-[var(--ink-2)]">
+          <p className="text-xs text-slate-300">
             Crucial NCERT textbook lines, boxed diagrams, solved examples, and direct exam-trap diagnostics.
           </p>
         </div>
 
         <Button variant="ghost"
           onClick={() => launchAIFormulaSheet('NCERT')}
-          className="flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[var(--brand-fill)] hover:bg-[var(--brand)] text-[var(--on-brand)] font-bold text-xs shadow-md transition"
+          className="flex items-center gap-2 px-4 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-md transition"
         >
-          <Sparkles className="w-4 h-4 text-[var(--on-brand)]" />
+          <Sparkles className="w-4 h-4 text-emerald-200" />
           <span>Ask AI for NCERT Line Summary</span>
         </Button>
       </div>
 
       {/* One scope selector for books + highlights: syllabus classes, subjects, search */}
-      <div className="card-desk">
+      <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 shadow-sm">
         <div className="flex flex-wrap items-center gap-2">
-          <div className="flex items-center gap-1.5 bg-[var(--surface-2)] p-1 rounded-lg border border-[var(--line)] text-xs overflow-x-auto custom-scrollbar">
+          <div className="flex items-center gap-1.5 bg-slate-800/80 p-1 rounded-lg border border-slate-700 text-xs overflow-x-auto custom-scrollbar">
             {classes.map((cl) => (
               <Button variant="ghost"
                 key={cl}
                 onClick={() => changeClass(cl)}
                 className={`px-3 py-1.5 rounded-lg transition whitespace-nowrap ${
                   selectedClass === cl
-                    ? 'bg-[var(--brand-fill)] text-[var(--on-brand)] font-bold'
-                    : 'text-[var(--muted)] hover:text-[var(--ink)]'
+                    ? 'bg-emerald-600 text-white font-bold'
+                    : 'text-slate-400 hover:text-slate-200'
                 }`} stateful>
                 Class {cl} NCERT
               </Button>
             ))}
           </div>
-          <div className="flex items-center gap-1.5 bg-[var(--surface-2)] p-1 rounded-lg border border-[var(--line)] text-xs overflow-x-auto custom-scrollbar">
+          <div className="flex items-center gap-1.5 bg-slate-800/80 p-1 rounded-lg border border-slate-700 text-xs overflow-x-auto custom-scrollbar">
             {subjects.map((sub) => (
               <Button variant="ghost"
                 key={sub}
@@ -713,22 +713,22 @@ export const NCERTHub: React.FC<NCERTHubProps> = ({ onShowSchoolLibrary }) => {
                 }}
                 className={`px-3 py-1 rounded-md transition whitespace-nowrap ${
                   selectedSubject === sub
-                    ? 'bg-[var(--surface-3)] text-[var(--brand-ink)] font-bold'
-                    : 'text-[var(--muted)] hover:text-[var(--ink)]'
+                    ? 'bg-slate-700 text-emerald-300 font-bold'
+                    : 'text-slate-400 hover:text-slate-200'
                 }`} stateful>
                 {sub}
               </Button>
             ))}
           </div>
           <div className="relative w-full sm:w-64 sm:ml-auto">
-            <Search className="w-4 h-4 text-[var(--muted)] absolute left-3 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               aria-label="Search NCERT chapters"
               placeholder="Search NCERT chapters & traps..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-9 pr-3 py-1.5 rounded-lg bg-[var(--surface-2)] border border-[var(--line)] text-xs text-[var(--ink)] placeholder:text-[var(--muted)] focus:outline-none focus:border-[var(--brand)]"
+              className="w-full pl-9 pr-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500"
             />
           </div>
         </div>
@@ -740,25 +740,25 @@ export const NCERTHub: React.FC<NCERTHubProps> = ({ onShowSchoolLibrary }) => {
           type="button"
           onClick={openLastRead}
           aria-label={`${lastRead.done ? 'Yaad kar lo' : 'Padhna jaari rakho'} — Chapter ${lastRead.chapter}`}
-          className="w-full flex items-center gap-3 p-3 rounded-xl border border-[var(--line-2)] bg-[var(--ok-soft)] hover:bg-[var(--ok-soft)] transition text-left"
+          className="w-full flex items-center gap-3 p-3 rounded-xl border border-emerald-500/30 bg-emerald-950/20 hover:bg-emerald-950/35 transition text-left"
         >
           <span
             className={`w-9 h-9 shrink-0 grid place-items-center rounded-lg ${
-              lastRead.done ? 'bg-[var(--ok-soft)] text-[var(--brand-ink)]' : 'bg-[var(--warn-soft)] text-[var(--warn-ink)]'
+              lastRead.done ? 'bg-emerald-500/15 text-emerald-300' : 'bg-amber-500/15 text-amber-300'
             }`}
             aria-hidden="true"
           >
             {lastRead.done ? <CheckCircle2 className="w-4 h-4" /> : <BookOpen className="w-4 h-4" />}
           </span>
           <span className="min-w-0">
-            <span className="block text-xs font-bold uppercase tracking-wider text-[var(--brand-ink)]">
+            <span className="block text-xs font-bold uppercase tracking-wider text-emerald-300">
               {lastRead.done ? 'Yaad kar lo — yahi chapter padha tha' : 'Padhna jaari rakho'}
             </span>
-            <span className="block text-sm font-bold text-[var(--ink)] truncate">
+            <span className="block text-sm font-bold text-white truncate">
               {lastRead.book.name} · Chapter {lastRead.chapter}
             </span>
           </span>
-          <span className="ml-auto text-xs font-semibold text-[var(--brand-ink)] whitespace-nowrap">
+          <span className="ml-auto text-xs font-semibold text-emerald-300 whitespace-nowrap">
             Kholo →
           </span>
         </Button>
@@ -784,23 +784,23 @@ export const NCERTHub: React.FC<NCERTHubProps> = ({ onShowSchoolLibrary }) => {
                 // three lines below must stack or they spill over the card.
                 className={`flex-col items-stretch p-3 text-left rounded-xl border transition ${
                   book === b.id
-                    ? 'border-[var(--brand)] bg-[var(--ok-soft)]'
-                    : 'border-[var(--line)] bg-[var(--surface)] hover:border-[var(--line-2)]'
+                    ? 'border-emerald-500 bg-emerald-950/30'
+                    : 'border-slate-800 bg-slate-900 hover:border-emerald-500/40'
                 }`} stateful>
-                <p className="text-xs text-[var(--brand-ink)] font-bold uppercase tracking-wider">
+                <p className="text-xs text-emerald-400 font-bold uppercase tracking-wider">
                   NCERT · Class {b.classLevel}
                 </p>
-                <h3 className="text-sm font-bold text-[var(--ink)] my-1">{b.name}</h3>
-                <p className="text-xs text-[var(--muted)]">
+                <h3 className="text-sm font-bold text-white my-1">{b.name}</h3>
+                <p className="text-xs text-slate-400">
                   {done}/{b.chapters} chapters read · Open →
                 </p>
               </Button>
             );
           })}
           {booksInView.length === 0 && (
-            <div className="p-5 rounded-xl border border-[var(--line)] bg-[var(--surface)] text-center text-sm text-[var(--muted)] sm:col-span-2 lg:col-span-3 space-y-3">
+            <div className="p-5 rounded-xl border border-slate-800 bg-slate-900 text-center text-sm text-slate-400 sm:col-span-2 lg:col-span-3 space-y-3">
               <div className="space-y-1">
-                <p className="text-[var(--ink)] font-semibold">
+                <p className="text-slate-200 font-semibold">
                   Class {selectedClass} · {selectedSubject} ki NCERT book file abhi app me nahi hai.
                 </p>
                 <p className="text-xs">
@@ -815,19 +815,19 @@ export const NCERTHub: React.FC<NCERTHubProps> = ({ onShowSchoolLibrary }) => {
                 <Button variant="ghost"
                   type="button"
                   onClick={onShowSchoolLibrary}
-                  className="px-3 py-1.5 rounded-lg bg-[var(--brand-fill)] hover:bg-[var(--brand)] text-[var(--on-brand)] text-xs font-bold transition"
+                  className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition"
                 >
                   School Library kholo
                 </Button>
                 <Button variant="ghost"
                   type="button"
                   onClick={() => setCurrentView('book-store' as never)}
-                  className="px-3 py-1.5 rounded-lg bg-[var(--surface-2)] hover:bg-[var(--surface-3)] text-[var(--warn-ink)] text-xs font-semibold transition"
+                  className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-200 text-xs font-semibold transition"
                 >
                   Book Store ↗
                 </Button>
                 <a
-                  className="px-3 py-1.5 rounded-lg bg-[var(--surface-2)] hover:bg-[var(--surface-2)] text-[var(--brand-ink)] text-xs font-semibold underline transition"
+                  className="px-3 py-1.5 rounded-lg bg-slate-800/70 hover:bg-slate-800 text-emerald-300 text-xs font-semibold underline transition"
                   href="https://ncert.nic.in/textbook.php"
                   target="_blank"
                   rel="noopener noreferrer"
@@ -842,9 +842,9 @@ export const NCERTHub: React.FC<NCERTHubProps> = ({ onShowSchoolLibrary }) => {
         {entry && (
           <div
             id="ncert-reader-panel"
-            className="p-3 rounded-xl border border-[var(--line)] bg-[var(--surface)] space-y-2.5"
+            className="p-3 rounded-xl border border-slate-800 bg-slate-900 space-y-2.5"
           >
-            <h3 className="text-sm font-bold text-[var(--ink)]">{entry.name}</h3>
+            <h3 className="text-sm font-bold text-white">{entry.name}</h3>
             <div className="flex flex-wrap gap-1.5">
               {Array.from({ length: entry.chapters }, (_, i) => (
                 <Button variant="ghost"
@@ -852,10 +852,10 @@ export const NCERTHub: React.FC<NCERTHubProps> = ({ onShowSchoolLibrary }) => {
                   onClick={() => openChapter(book, i + 1)}
                   className={`px-3 py-1.5 rounded-lg border text-xs transition ${
                     chapter === i + 1
-                      ? 'border-[var(--brand)] bg-[var(--brand-fill)] text-[var(--on-brand)] font-bold'
+                      ? 'border-emerald-500 bg-emerald-600 text-white font-bold'
                       : isChapterRead(book, i + 1)
-                        ? 'border-[var(--brand)] bg-[var(--ok-soft)] text-[var(--brand-ink)]'
-                        : 'border-[var(--line)] bg-[var(--surface-2)] text-[var(--ink-2)] hover:border-[var(--line-2)]'
+                        ? 'border-emerald-700 bg-emerald-950/40 text-emerald-300'
+                        : 'border-slate-700 bg-slate-800 text-slate-300 hover:border-emerald-500/40'
                   }`} stateful>
                   {isChapterRead(book, i + 1) ? '✓ ' : ''}
                   Chapter {i + 1}
@@ -864,7 +864,7 @@ export const NCERTHub: React.FC<NCERTHubProps> = ({ onShowSchoolLibrary }) => {
             </div>
             {chapter !== null && chapterUrl && (
               <>
-                <label className="flex gap-2 items-center text-xs text-[var(--ink-2)]">
+                <label className="flex gap-2 items-center text-xs text-slate-300">
                   <input
                     type="checkbox"
                     aria-label={`Chapter ${chapter} read`}
@@ -874,7 +874,7 @@ export const NCERTHub: React.FC<NCERTHubProps> = ({ onShowSchoolLibrary }) => {
                   Chapter {chapter} padh liya
                 </label>
                 {pdfLoading && (
-                  <p className="text-xs text-[var(--muted)] animate-pulse">
+                  <p className="text-xs text-slate-400 animate-pulse">
                     PDF load ho raha hai…
                   </p>
                 )}
@@ -882,18 +882,18 @@ export const NCERTHub: React.FC<NCERTHubProps> = ({ onShowSchoolLibrary }) => {
                   <Button variant="ghost"
                     type="button"
                     onClick={retryPdf}
-                    className="text-xs font-semibold text-[var(--muted)] hover:text-[var(--ink)] underline"
+                    className="text-xs font-semibold text-slate-400 hover:text-slate-200 underline"
                   >
                     Load nahi hua? Dobara try karo
                   </Button>
                 )}
                 {pdfFallback && (
-                  <p className="text-xs text-[var(--muted)]">
+                  <p className="text-xs text-slate-500">
                     {pdfSrc.includes('web.archive.org')
                       ? 'NCERT ki archived copy (Internet Archive) load ho rahi hai.'
                       : 'Official NCERT file direct load ho rahi hai.'}{' '}
                     <a
-                      className="text-[var(--brand-ink)] underline"
+                      className="text-emerald-300 underline"
                       href={pdfSrc}
                       target="_blank"
                       rel="noopener noreferrer"
@@ -914,7 +914,7 @@ export const NCERTHub: React.FC<NCERTHubProps> = ({ onShowSchoolLibrary }) => {
                     }}
                     // Source dead: cache se hata do aur chain dobara chalao.
                     onError={retryPdf}
-                    className="w-full h-[70vh] rounded-xl bg-white border border-[var(--line)]"
+                    className="w-full h-[70vh] rounded-xl bg-white border border-slate-700"
                   />
                 )}
               </>
@@ -923,16 +923,16 @@ export const NCERTHub: React.FC<NCERTHubProps> = ({ onShowSchoolLibrary }) => {
         )}
       </div>
 
-      <p className="text-xs font-bold uppercase tracking-wider text-[var(--brand-ink)]">
+      <p className="text-xs font-bold uppercase tracking-wider text-emerald-400">
         Line-by-Line Highlights & Exemplars
       </p>
 
       {/* Chapters Cards */}
       {filteredChapters.length === 0 && otherChapters.length === 0 ? (
-        <div className="p-8 text-center bg-[var(--surface)] border border-[var(--line)] rounded-xl space-y-2">
-          <BookOpen className="w-8 h-8 text-[var(--muted)] mx-auto" />
-          <p className="text-[var(--ink-2)] text-sm font-semibold">No chapters found for this filter.</p>
-          <p className="text-[var(--muted)] text-xs">Try selecting a different subject, class level, or clearing your search.</p>
+        <div className="p-8 text-center bg-slate-900 border border-slate-800 rounded-xl space-y-2">
+          <BookOpen className="w-8 h-8 text-slate-600 mx-auto" />
+          <p className="text-slate-300 text-sm font-semibold">No chapters found for this filter.</p>
+          <p className="text-slate-500 text-xs">Try selecting a different subject, class level, or clearing your search.</p>
         </div>
       ) : (
         <>
@@ -941,56 +941,50 @@ export const NCERTHub: React.FC<NCERTHubProps> = ({ onShowSchoolLibrary }) => {
           {filteredChapters.map((ch) => (
             <div
               key={ch.id}
-              className="p-5 rounded-xl bg-[var(--surface)] border border-[var(--line)] hover:border-[var(--line-2)] transition flex flex-col justify-between space-y-4 shadow-sm"
+              className="p-5 rounded-xl bg-slate-900 border border-slate-800 hover:border-emerald-500/40 transition flex flex-col justify-between space-y-4 shadow-sm"
             >
               <div className="space-y-2.5">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-[var(--brand-ink)] uppercase tracking-wider">
+                  <span className="text-xs font-bold text-emerald-400 uppercase tracking-wider">
                     {ch.subject} • {ch.classLevel}
                   </span>
-                  <span className="text-xs font-mono text-[var(--muted)]">
+                  <span className="text-xs font-mono text-slate-400">
                     {ch.highYieldPoints.length} High-Yield Points
                   </span>
                 </div>
 
-                <h3 className="text-sm font-bold text-[var(--ink)] leading-snug">{ch.title}</h3>
+                <h3 className="text-sm font-bold text-white leading-snug">{ch.title}</h3>
 
-                <div className="p-3 rounded-lg bg-[var(--surface)] border border-[var(--line)] text-xs text-[var(--ink-2)] italic">
+                <div className="p-3 rounded-lg bg-slate-950 border border-slate-800 text-xs text-slate-300 italic">
                   <RichText text={`\"${ch.readSnippet}\"`} />
                 </div>
 
-                <div className="form-warn text-xs">
+                <div className="p-2.5 rounded-lg bg-amber-950/30 border border-amber-500/30 text-xs text-amber-200">
                   <strong>NCERT Exam Trap: </strong>
                   <RichText text={ch.aiTrapWarning} />
                 </div>
               </div>
 
-              {/* Footer: the count on its own line, then the three actions on
-                  a grid. As one `justify-between` row the actions had no wrap,
-                  so in a half-width card the last one pushed past the edge and
-                  printed straight through the "1 Exemplar Problem" label. */}
-              <div className="space-y-2.5 border-t border-[var(--line)] pt-3">
-                <span className="block text-xs font-mono text-[var(--muted)]">
-                  {ch.exemplarProblems.length} Exemplar Problem{ch.exemplarProblems.length === 1 ? "" : "s"}
-                </span>
-                <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+              <div className="flex items-center justify-between pt-3 border-t border-slate-800 text-xs">
+                <span className="text-slate-400 font-mono">{ch.exemplarProblems.length} Exemplar Problem{ch.exemplarProblems.length === 1 ? "" : "s"}</span>
+                <div className="flex items-center gap-2">
                   <Button variant="ghost"
                     onClick={() => setActiveReadingChapter(ch)}
-                    className="w-full px-3 py-1.5 rounded-[10px] border border-[var(--line)] bg-[var(--surface-2)] hover:bg-[var(--surface-3)] text-[var(--ink)] font-medium transition flex items-center justify-center gap-1"
+                    className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium transition flex items-center gap-1"
                   >
-                    <BookOpen className="w-3.5 h-3.5 text-[var(--brand-ink)]" aria-hidden="true" />
+                    <BookOpen className="w-3.5 h-3.5 text-emerald-400" />
                     <span>Read Theory</span>
                   </Button>
                   <Button variant="ghost"
                     onClick={() => launchAIFormulaSheet(`NCERT ${ch.title}`)}
-                    className="w-full px-3 py-1.5 rounded-[10px] border border-[var(--brand-fill)] bg-[var(--brand-soft)] hover:bg-[var(--brand-fill)]/30 text-[var(--brand-ink)] font-semibold transition"
+                    className="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-semibold transition"
                     title="Generate an AI formula sheet for this chapter"
                   >
                     Formula Sheet
                   </Button>
                   <Button variant="ghost"
                     onClick={() => triggerAIQuickPrompt(`Generate 5 NCERT Exemplar type questions with detailed solutions for ${ch.title}`)}
-                    className="w-full px-3 py-1.5 rounded-[10px] border border-[var(--brand-fill)] bg-[var(--brand-soft)] hover:bg-[var(--brand-fill)]/30 text-[var(--brand-ink)] font-semibold transition"
+                    className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold transition"
                   >
                     Solve Exemplar with AI
                   </Button>
@@ -1005,20 +999,20 @@ export const NCERTHub: React.FC<NCERTHubProps> = ({ onShowSchoolLibrary }) => {
             {otherChapters.map((ref) => (
               <div
                 key={`${ref.bookId}-${ref.fileNo}`}
-                className="p-4 rounded-xl bg-[var(--surface)] border border-[var(--line)] hover:border-[var(--line-2)] transition flex items-center justify-between gap-3"
+                className="p-4 rounded-xl bg-slate-900 border border-slate-800 hover:border-emerald-500/40 transition flex items-center justify-between gap-3"
               >
                 <div className="min-w-0">
-                  <p className="text-xs text-[var(--muted)]">
+                  <p className="text-xs text-slate-500">
                     Chapter {ref.globalNo} · {ref.bookName}
                   </p>
-                  <h4 className="text-sm font-bold text-[var(--ink)]">
+                  <h4 className="text-sm font-bold text-white">
                     {isChapterRead(ref.bookId, ref.fileNo) ? '✓ ' : ''}
                     {ref.title}
                   </h4>
                 </div>
                 <Button variant="ghost"
                   onClick={() => openChapter(ref.bookId, ref.fileNo)}
-                  className="px-3 py-1.5 rounded-lg border border-[var(--line-2)] text-[var(--brand-ink)] text-xs font-bold hover:bg-[var(--brand-fill)] hover:text-[var(--on-brand)] transition whitespace-nowrap"
+                  className="px-3 py-1.5 rounded-lg border border-emerald-500/50 text-emerald-300 text-xs font-bold hover:bg-emerald-600 hover:text-white transition whitespace-nowrap"
                 >
                   Open PDF →
                 </Button>
@@ -1032,20 +1026,20 @@ export const NCERTHub: React.FC<NCERTHubProps> = ({ onShowSchoolLibrary }) => {
       {/* Reader Modal */}
       {activeReadingChapter && (
         <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="w-full max-w-2xl bg-[var(--surface)] border border-[var(--line)] rounded-2xl p-6 space-y-5 shadow-2xl max-h-[85vh] overflow-y-auto animate-scaleUp">
-            <div className="flex items-center justify-between border-b border-[var(--line)] pb-3">
+          <div className="w-full max-w-2xl bg-slate-900 border border-slate-700 rounded-2xl p-6 space-y-5 shadow-2xl max-h-[85vh] overflow-y-auto animate-scaleUp">
+            <div className="flex items-center justify-between border-b border-slate-800 pb-3">
               <div>
-                <span className="text-xs font-bold text-[var(--brand-ink)] uppercase tracking-wider">
+                <span className="text-xs font-bold text-emerald-400 uppercase tracking-wider">
                   {activeReadingChapter.subject} • {activeReadingChapter.classLevel}
                 </span>
-                <h2 className="text-base sm:text-lg font-bold text-[var(--ink)] mt-0.5">
+                <h2 className="text-base sm:text-lg font-bold text-white mt-0.5">
                   {activeReadingChapter.title}
                 </h2>
               </div>
               <Button variant="ghost"
                 aria-label="Close chapter reader"
                 onClick={() => setActiveReadingChapter(null)}
-                className="p-1.5 rounded-lg text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-2)] transition"
+                className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition"
               >
                 <X className="w-5 h-5" />
               </Button>
@@ -1053,14 +1047,14 @@ export const NCERTHub: React.FC<NCERTHubProps> = ({ onShowSchoolLibrary }) => {
 
             {/* High Yield Key Concepts */}
             <div className="space-y-3">
-              <h4 className="text-xs font-bold text-[var(--ink-2)] uppercase tracking-wide flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-[var(--brand-ink)]" />
+              <h4 className="text-xs font-bold text-slate-300 uppercase tracking-wide flex items-center gap-2">
+                <CheckCircle2 className="w-4 h-4 text-emerald-400" />
                 <span>Line-by-Line Key Highlights & Formulae</span>
               </h4>
               <div className="space-y-2">
                 {activeReadingChapter.highYieldPoints.map((pt, idx) => (
-                  <div key={idx} className="p-3 rounded-xl bg-[var(--surface)] border border-[var(--line)] text-xs text-[var(--ink)] leading-relaxed flex items-start gap-2.5">
-                    <span className="w-5 h-5 rounded-full bg-[var(--ok-soft)] text-[var(--brand-ink)] font-bold flex items-center justify-center shrink-0 text-xs">
+                  <div key={idx} className="p-3 rounded-xl bg-slate-950 border border-slate-800 text-xs text-slate-200 leading-relaxed flex items-start gap-2.5">
+                    <span className="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-300 font-bold flex items-center justify-center shrink-0 text-xs">
                       {idx + 1}
                     </span>
                     <div className="min-w-0"><RichText text={pt} /></div>
@@ -1071,38 +1065,38 @@ export const NCERTHub: React.FC<NCERTHubProps> = ({ onShowSchoolLibrary }) => {
 
             {/* Exemplar Section */}
             {activeReadingChapter.exemplarProblems.length > 0 && (
-              <div className="space-y-3 pt-2 border-t border-[var(--line)]">
-                <h4 className="text-xs font-bold text-[var(--ink-2)] uppercase tracking-wide flex items-center gap-2">
-                  <Bookmark className="w-4 h-4 text-[var(--warn-ink)]" />
+              <div className="space-y-3 pt-2 border-t border-slate-800">
+                <h4 className="text-xs font-bold text-slate-300 uppercase tracking-wide flex items-center gap-2">
+                  <Bookmark className="w-4 h-4 text-amber-400" />
                   <span>Curated NCERT Exemplar Problem</span>
                 </h4>
                 {activeReadingChapter.exemplarProblems.map((prob, idx) => (
-                  <div key={idx} className="p-4 rounded-xl bg-[var(--surface)] border border-[var(--line)] space-y-2 text-xs">
-                    <div className="font-semibold text-[var(--ink)]"><RichText text={prob.question} /></div>
-                    <div className="p-2.5 rounded-lg bg-[var(--ok-soft)] border border-[var(--line-2)] text-[var(--brand-ink)]">
+                  <div key={idx} className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2 text-xs">
+                    <div className="font-semibold text-white"><RichText text={prob.question} /></div>
+                    <div className="p-2.5 rounded-lg bg-emerald-950/40 border border-emerald-500/40 text-emerald-200">
                       <strong>Answer: </strong><RichText text={prob.answer} />
                     </div>
-                    <div className="text-[var(--ink-2)] leading-relaxed text-xs"><strong className="text-[var(--ink)]">Explanation: </strong><RichText text={prob.explanation} /></div>
+                    <div className="text-slate-300 leading-relaxed text-xs"><strong className="text-slate-200">Explanation: </strong><RichText text={prob.explanation} /></div>
                   </div>
                 ))}
               </div>
             )}
 
             {/* Modal Footer Actions */}
-            <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-3 border-t border-[var(--line)]">
+            <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-3 border-t border-slate-800">
               <Button variant="ghost"
                 onClick={() => {
                   triggerAIQuickPrompt(`Give me a detailed 10-minute revision note for ${activeReadingChapter.title} with 3 practice problems.`);
                   setActiveReadingChapter(null);
                 }}
-                className="w-full sm:w-auto px-4 py-2 rounded-lg bg-[var(--brand-fill)] hover:bg-[var(--brand)] text-[var(--on-brand)] font-bold text-xs transition flex items-center justify-center gap-1.5"
+                className="w-full sm:w-auto px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs transition flex items-center justify-center gap-1.5"
               >
                 <Sparkles className="w-4 h-4" />
                 <span>Ask Connect AI for Full Chapter Notes</span>
               </Button>
               <Button variant="ghost"
                 onClick={() => setActiveReadingChapter(null)}
-                className="w-full sm:w-auto px-4 py-2 rounded-lg bg-[var(--surface-2)] hover:bg-[var(--surface-3)] text-[var(--ink-2)] text-xs font-medium"
+                className="w-full sm:w-auto px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-medium"
               >
                 Close
               </Button>

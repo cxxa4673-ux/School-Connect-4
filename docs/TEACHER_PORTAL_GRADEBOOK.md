@@ -52,7 +52,10 @@ src/components/teacher/TeacherPortalShell.tsx
 src/components/teacher/TeacherPageHead.tsx
 src/components/teacher/TeacherOverview.tsx
 src/components/teacher/TeacherBatches.tsx
-src/components/teacher/TeacherDoubts.tsx
+src/components/teacher/TeacherGradebook.tsx
+src/components/teacher/TeacherPerformance.tsx
+src/components/teacher/TeacherAssignments.tsx
+src/components/teacher/TeacherAttendance.tsx
 ```
 
 Why scoped: the template is built on Bootstrap, while the rest of the app is
@@ -69,13 +72,35 @@ node scripts/scope-teacher-portal-css.mjs \
   path/to/bootstrap.min.css path/to/style.css
 ```
 
-Fonts: **Newsreader** (display serif) + **IBM Plex Sans** (UI/data), loaded from
-Google Fonts in `index.html`.
+Fonts: **Newsreader** (display serif) + **IBM Plex Sans** (UI/data), loaded by
+`teacherPortal.css` itself — not by `index.html` — so only the desk downloads
+the face.
 
 `TeacherDashboard` is rendered full-bleed for all six `teacher-*` views in
 `App.tsx`; the shared Navbar/Sidebar/MobileBottomNavigation are skipped because
 the Gradebook shell owns the window. Role gating is unchanged
 (`canUserAccessView`).
+
+### Role isolation (hard rule)
+
+The sheet belongs to the TEACHER role. Nothing a student, parent, institution
+admin or guest renders was touched for this redesign:
+
+- A screen the desk embeds keeps its **original component at the plain
+  filename** (`study/Library.tsx`, `store/BookStore.tsx`, `chat/DoubtChatSystem.tsx`,
+  …). That file is the pre-redesign code, byte for byte; no consumer other than
+  the desk was edited.
+- The template body lives beside it as `…Desk.tsx` (`LibraryDesk`,
+  `BookStoreDesk`, `DoubtChatSystemDesk`, …). Only `App.tsx` and other desk files
+  may import a `…Desk` module; `portalScope.test.ts` fails the build otherwise.
+- `App.tsx` switches with `opensFacultyDesk(currentUser)` — the same predicate
+  that decides the desk frame, so body and frame cannot disagree:
+  `isFacultyDesk ? <LibraryDesk /> : <Library />`.
+- Shared modals follow the same split: the desk opens `ProfileModalDesk`; the
+  rest of the app keeps `ProfileModal`. The floating assistant is
+  `ConnectAIAssistantDesk` inside the desk and `ConnectAIAssistant` elsewhere.
+- `Button`/`Chip` only gained inert `data-*` attributes so `aiAssistant.css`
+  (desk-only) can target them; no default class changed.
 
 ---
 

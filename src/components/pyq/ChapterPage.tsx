@@ -25,7 +25,7 @@ import {
   bucketSeries,
 } from '../../lib/pyqStats';
 import { QuestionCard } from './QuestionCard';
-import { ChapterLibraryStripClassic as ChapterLibraryStrip } from '../study/ChapterLibraryStripClassic';
+import { ChapterLibraryStrip } from '../study/ChapterLibraryStrip';
 import { RichText } from '../../utils/mathRenderer';
 import { StaggerList, StaggerItem } from '../ui/animations';
 import { Question, SubjectName } from '../../types';

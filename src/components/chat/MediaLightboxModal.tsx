@@ -30,12 +30,12 @@ export const MediaLightboxModal: React.FC<MediaLightboxModalProps> = ({ attachme
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
-      className="fixed inset-0 bg-[var(--ink)] backdrop-blur-md z-50 flex flex-col items-center justify-center p-4"
+      className="fixed inset-0 bg-black/90 backdrop-blur-md z-50 flex flex-col items-center justify-center p-4"
     >
       {/* Top Controls Bar */}
-      <div className="w-full max-w-4xl flex items-center justify-between py-3 px-4 bg-[var(--surface)] border border-[var(--line)] rounded-2xl mb-3 text-[var(--ink)]">
+      <div className="w-full max-w-4xl flex items-center justify-between py-3 px-4 bg-slate-900/80 border border-slate-800 rounded-2xl mb-3 text-white">
         <div className="flex items-center gap-2">
-          <span className="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-[var(--brand-fill)] text-[var(--on-brand)] border border-[var(--brand)]">
+          <span className="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-indigo-600/30 text-indigo-300 border border-indigo-500/30">
             {attachment.type === 'video' ? '🎥 Video Player' : '📷 Image Viewer'}
           </span>
           <span className="text-sm font-semibold truncate max-w-md">{attachment.title}</span>
@@ -67,13 +67,13 @@ export const MediaLightboxModal: React.FC<MediaLightboxModalProps> = ({ attachme
           )}
 
           <Button variant="ghost" onClick={onClose} aria-label="Close" title="Close">
-            <X className="w-5 h-5 text-[var(--danger)]" aria-hidden="true" />
+            <X className="w-5 h-5 text-rose-300" aria-hidden="true" />
           </Button>
         </div>
       </div>
 
       {/* Main Preview Container */}
-      <div className="w-full max-w-4xl flex-1 bg-[var(--bg)] border border-[var(--line)] rounded-2xl flex items-center justify-center p-4 overflow-hidden relative">
+      <div className="w-full max-w-4xl flex-1 bg-slate-950/70 border border-slate-800/80 rounded-2xl flex items-center justify-center p-4 overflow-hidden relative">
         {attachment.type === 'image' && (
           <img
             src={attachment.previewUrl || attachment.mediaUrl}
@@ -96,7 +96,7 @@ export const MediaLightboxModal: React.FC<MediaLightboxModalProps> = ({ attachme
               poster={attachment.previewUrl || PLACEHOLDER_IMAGE}
               controls
               autoPlay={isPlaying}
-              className="w-full max-w-2xl max-h-[70vh] rounded-xl bg-[var(--ink)] shadow-2xl"
+              className="w-full max-w-2xl max-h-[70vh] rounded-xl bg-black shadow-2xl"
               onPlay={() => setIsPlaying(true)}
               onPause={() => setIsPlaying(false)}
             >
@@ -105,14 +105,14 @@ export const MediaLightboxModal: React.FC<MediaLightboxModalProps> = ({ attachme
           ) : (
             // No real media URL was attached to this message — be honest about
             // it instead of faking a player that can never actually play.
-            <div className="relative w-full max-w-2xl aspect-video rounded-xl overflow-hidden bg-[var(--ink)] shadow-2xl flex flex-col items-center justify-center text-center p-6">
+            <div className="relative w-full max-w-2xl aspect-video rounded-xl overflow-hidden bg-black shadow-2xl flex flex-col items-center justify-center text-center p-6">
               <img
                 src={attachment.previewUrl || PLACEHOLDER_IMAGE}
                 alt={attachment.title}
                 className="absolute inset-0 w-full h-full object-cover opacity-40"
                 referrerPolicy="no-referrer"
               />
-              <div className="relative text-[var(--surface)] text-sm font-medium">
+              <div className="relative text-slate-300 text-sm font-medium">
                 Video source unavailable — this attachment has no playable media URL.
               </div>
             </div>
@@ -122,7 +122,7 @@ export const MediaLightboxModal: React.FC<MediaLightboxModalProps> = ({ attachme
 
       {/* Caption footer */}
       {attachment.content && (
-        <div className="w-full max-w-4xl mt-2 p-3 bg-[var(--surface)] border border-[var(--line)] rounded-xl text-xs text-[var(--ink-2)] text-center">
+        <div className="w-full max-w-4xl mt-2 p-3 bg-slate-900/90 border border-slate-800 rounded-xl text-xs text-slate-300 text-center">
           {attachment.content}
         </div>
       )}

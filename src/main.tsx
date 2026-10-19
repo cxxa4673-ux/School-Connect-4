@@ -10,13 +10,6 @@ import {initializeStorage} from './lib/storage';
 import {questionsCache, testsCache, userProgressCache} from './lib/cacheManager';
 // ✨ Single global provider (auth + data + navigation) — see context/AppContext.tsx
 import './index.css';
-// The `.stu-portal` palette is shared by the surfaces that still wear it: the
-// messenger, the profile/auth modals and the public discovery pages. It used to
-// arrive with the student portal shell; the shell is gone (the student side is
-// back on the shared chrome), so the token sheet is loaded here once. Every
-// selector in it is scoped to `.stu-portal`, so it cannot repaint another role.
-import './styles/studentPortal.css';
-import './styles/studentPortalExtras.css';
 import { configuredValue } from './lib/envValue';
 import { getStorageMode, loadRuntimeConfig } from './lib/config';
 import { syncDevPanelFromUrl } from './lib/devPanel';

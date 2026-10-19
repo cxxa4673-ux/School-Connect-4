@@ -8,14 +8,19 @@
  * shared messenger imports the student sheet, so the desk has the student CSS
  * in memory too.
  */
-import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 const root = join(__dirname, '..', '..', '..');
 const read = (relative: string) => readFileSync(join(root, relative), 'utf8');
 
-const stripComments = (css: string) => css.replace(/\/\*[\s\S]*?\*\//g, '');
+const stripComments = (css: string) =>
+  css
+    .replace(/\/\*[\s\S]*?\*\//g, '')
+    // `@import` is an at-rule without a block; drop it so it is not glued to
+    // the selector that follows when the rules are parsed.
+    .replace(/@import[^;]+;/g, '');
 
 /** Every selector a sheet applies, ignoring at-rule preludes and keyframe steps. */
 const selectors = (css: string): string[] => {
@@ -90,33 +95,62 @@ describe('faculty template identifiers stay on the faculty desk', () => {
       return /\.(tsx?|jsx?)$/.test(entry) ? [path] : [];
     });
 
-  it('every shared screen has a classic twin and routes by the desk predicate', () => {
-    // The Gradebook template is teacher-only. The screens the desk embeds are
-    // also student/parent/guest destinations, so each one needs a classic body
-    // and the switch must come from `opensFacultyDesk` — the same predicate
-    // that decides the frame, so body and frame can never disagree.
+  it('the desk body is a separate module and every other role keeps the plain screen', () => {
+    // The Gradebook template is teacher-only. A screen the desk embeds keeps its
+    // ORIGINAL component at the plain filename — that is what students, parents,
+    // admins and guests render, and nothing about it moved. The desk body lives
+    // in a sibling `…Desk` module that only the desk may import, and the switch
+    // comes from `opensFacultyDesk` — the same predicate that decides the frame,
+    // so body and frame can never disagree.
     const app = read('src/App.tsx');
     expect(app, 'one predicate decides the desk').toMatch(/const opensFacultyDesk =/);
     expect(app, 'and the body follows it').toMatch(/const isFacultyDesk = opensFacultyDesk\(currentUser\)/);
 
-    const shared = [
-      'Library',
-      'TestSeriesList',
-      'SyllabusTracker',
-      'AITools',
-      'FriendsView',
-      'StudyGroupsView',
-      'ForumView',
-      'PublicInstitutesView',
-      'PublicInstituteProfileView',
-      'BookStore',
-      'SellerPanel',
+    const shared: Array<[string, string]> = [
+      ['Library', 'study/Library'],
+      ['TestSeriesList', 'test-engine/TestSeriesList'],
+      ['SyllabusTracker', 'syllabus/SyllabusTracker'],
+      ['AITools', 'ai/AITools'],
+      ['FriendsView', 'social/FriendsView'],
+      ['StudyGroupsView', 'social/StudyGroupsView'],
+      ['ForumView', 'forum/ForumView'],
+      ['PublicInstitutesView', 'discovery/PublicInstitutesView'],
+      ['PublicInstituteProfileView', 'discovery/PublicInstituteProfileView'],
+      ['BookStore', 'store/BookStore'],
+      ['SellerPanel', 'store/SellerPanel'],
+      ['DoubtChatSystem', 'chat/DoubtChatSystem'],
     ];
-    for (const screen of shared) {
-      expect(app, `${screen} must keep a classic twin for non-faculty roles`).toContain(
-        `<${screen}Classic />`,
+    for (const [screen, file] of shared) {
+      expect(app, `${screen} would hand the desk body to another role`).toContain(
+        `isFacultyDesk ? <${screen}Desk /> : <${screen} />`,
       );
+      expect(existsSync(join(root, 'src', 'components', `${file}Desk.tsx`)), `${file}Desk`).toBe(true);
+      const plain = read(`src/components/${file}.tsx`);
+      expect(plain, `${file} must not pull a desk module`).not.toMatch(/Desk'/);
+      expect(plain, `${file} must not wear the template marker`).not.toMatch(/data-template="gradebook"/);
     }
+  });
+
+  it('no module outside the desk imports a desk body', () => {
+    const components = join(root, 'src', 'components');
+    const offenders: string[] = [];
+    const walk = (dir: string) => {
+      for (const entry of readdirSync(dir)) {
+        if (entry === '__tests__') continue;
+        const path = join(dir, entry);
+        if (statSync(path).isDirectory()) {
+          walk(path);
+          continue;
+        }
+        if (!/\.(tsx?|jsx?)$/.test(entry)) continue;
+        if (/Desk\.tsx$/.test(path)) continue;
+        if (/\/teacher\//.test(path)) continue;
+        const source = readFileSync(path, 'utf8');
+        if (/from '[^']*Desk'/.test(source)) offenders.push(path.replace(root + '/', ''));
+      }
+    };
+    walk(components);
+    expect(offenders).toEqual([]);
   });
 
   it('the student side renders on the shared chrome, not a portal frame', () => {

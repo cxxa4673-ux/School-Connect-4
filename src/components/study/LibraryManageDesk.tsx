@@ -91,7 +91,7 @@ const emptyDraft = (
  * 'Book' pehle se chuna hota hai, taaki flow wahi se shuru ho jahan user ne
  * button dabaya tha.
  */
-export const LibraryManageClassic: React.FC<{
+export const LibraryManage: React.FC<{
   initialContentType?: string;
   initialPublishToStore?: boolean;
 }> = ({ initialContentType, initialPublishToStore = false }) => {
@@ -326,17 +326,17 @@ export const LibraryManageClassic: React.FC<{
   };
 
   return (
-    <div className="p-4 rounded-xl border border-emerald-500/30 bg-emerald-950/20 text-white space-y-3">
+    <div className="p-4 rounded-xl border border-[var(--line-2)] bg-[var(--ok-soft)] text-[var(--ink)] space-y-3">
       <div className="flex items-center justify-between gap-2">
         <h3 className="text-sm font-black flex items-center gap-2">
-          <Plus className="w-4 h-4 text-emerald-300" />
+          <Plus className="w-4 h-4 text-[var(--brand-ink)]" />
           {draft.id ? 'Material edit karo' : 'Naya material daalo'}
         </h3>
         {draft.id && (
           <Button variant="ghost"
             type="button"
             onClick={() => setDraft(emptyDraft(draft.classLevel, draft.contentType))}
-            className="text-xs text-slate-300 hover:text-white flex items-center gap-1"
+            className="text-xs text-[var(--ink-2)] hover:text-[var(--ink)] flex items-center gap-1"
           >
             <X className="w-3 h-3" /> cancel edit
           </Button>
@@ -348,14 +348,14 @@ export const LibraryManageClassic: React.FC<{
           value={draft.title}
           onChange={(e) => setDraft({ ...draft, title: e.target.value })}
           placeholder="Title — jaise 'Ray Optics Practice Set 2026'"
-          className="px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:ring-1 focus:ring-emerald-500"
+          className="px-3 py-2 rounded-lg bg-[var(--surface)] border border-[var(--line)] text-xs text-[var(--ink)] placeholder:text-[var(--muted)] focus:outline-none focus:ring-1 focus:ring-emerald-500"
         />
         <select
           value={draft.contentType}
           onChange={(e) =>
             setDraft({ ...draft, contentType: e.target.value as ResourceItem['contentType'] })
           }
-          className="px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white focus:outline-none focus:ring-1 focus:ring-emerald-500"
+          className="px-3 py-2 rounded-lg bg-[var(--surface)] border border-[var(--line)] text-xs text-[var(--ink)] focus:outline-none focus:ring-1 focus:ring-emerald-500"
         >
           {MATERIAL_TYPES.map((t) => (
             <option key={t} value={t}>
@@ -378,7 +378,7 @@ export const LibraryManageClassic: React.FC<{
               customChapter: '',
             });
           }}
-          className="px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white focus:outline-none focus:ring-1 focus:ring-emerald-500"
+          className="px-3 py-2 rounded-lg bg-[var(--surface)] border border-[var(--line)] text-xs text-[var(--ink)] focus:outline-none focus:ring-1 focus:ring-emerald-500"
         >
           {CLASSES.map((c) => (
             <option key={c} value={c}>
@@ -396,7 +396,7 @@ export const LibraryManageClassic: React.FC<{
               customChapter: '',
             })
           }
-          className="px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white focus:outline-none focus:ring-1 focus:ring-emerald-500"
+          className="px-3 py-2 rounded-lg bg-[var(--surface)] border border-[var(--line)] text-xs text-[var(--ink)] focus:outline-none focus:ring-1 focus:ring-emerald-500"
         >
           {ncertSubjectsForClass(draft.classLevel).map((s) => (
             <option key={s} value={s}>
@@ -407,7 +407,7 @@ export const LibraryManageClassic: React.FC<{
         <select
           value={draft.chapter}
           onChange={(e) => setDraft({ ...draft, chapter: e.target.value })}
-          className="px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white focus:outline-none focus:ring-1 focus:ring-emerald-500"
+          className="px-3 py-2 rounded-lg bg-[var(--surface)] border border-[var(--line)] text-xs text-[var(--ink)] focus:outline-none focus:ring-1 focus:ring-emerald-500"
         >
           <option value="">Chapter (optional)</option>
           {chapters.map((c) => (
@@ -422,7 +422,7 @@ export const LibraryManageClassic: React.FC<{
             value={draft.customChapter}
             onChange={(e) => setDraft({ ...draft, customChapter: e.target.value })}
             placeholder="Chapter ka naam"
-            className="px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:ring-1 focus:ring-emerald-500"
+            className="px-3 py-2 rounded-lg bg-[var(--surface)] border border-[var(--line)] text-xs text-[var(--ink)] placeholder:text-[var(--muted)] focus:outline-none focus:ring-1 focus:ring-emerald-500"
           />
         )}
       </div>
@@ -430,7 +430,7 @@ export const LibraryManageClassic: React.FC<{
       {/* File: PDF seedha upload karo, ya link paste karo (dono chalte hain) */}
       <div className="space-y-2">
         <div className="flex flex-wrap items-center gap-2">
-          <label className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-slate-800 border border-slate-700 text-xs text-slate-200 cursor-pointer hover:bg-slate-700 transition">
+          <label className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-[var(--surface-2)] border border-[var(--line)] text-xs text-[var(--ink)] cursor-pointer hover:bg-[var(--surface-3)] transition">
             {uploading ? (
               <Loader2 className="w-3.5 h-3.5 animate-spin" aria-hidden="true" />
             ) : (
@@ -452,29 +452,29 @@ export const LibraryManageClassic: React.FC<{
           <Button variant="ghost"
           type="button"
           onClick={() => setCurrentView('seller-panel' as never)}
-          className="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-200"
+          className="px-3 py-2 rounded-lg bg-[var(--surface-2)] hover:bg-[var(--surface-3)] border border-[var(--line)] text-xs font-semibold text-[var(--ink)]"
         >
           Meri bikri / earning ↗
         </Button>
-        <span className="text-xs text-slate-500">
+        <span className="text-xs text-[var(--muted)]">
             {isMap ? 'Image ya PDF' : 'PDF'}, max {Math.round(MAX_BOOK_BYTES / (1024 * 1024))}MB
             {isMap ? ' · mind map ek-page image sabse achhi dikhti hai' : ''}
           </span>
         </div>
 
         <div className="flex items-center gap-2">
-          <Link2 className="w-3.5 h-3.5 text-slate-500 shrink-0" aria-hidden="true" />
+          <Link2 className="w-3.5 h-3.5 text-[var(--muted)] shrink-0" aria-hidden="true" />
           <input
             value={draft.url}
             onChange={(e) => setDraft({ ...draft, url: e.target.value })}
             placeholder="ya PDF / Drive ka link paste karo"
             aria-label="PDF ya Drive link"
-            className="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:ring-1 focus:ring-emerald-500"
+            className="w-full px-3 py-2 rounded-lg bg-[var(--surface)] border border-[var(--line)] text-xs text-[var(--ink)] placeholder:text-[var(--muted)] focus:outline-none focus:ring-1 focus:ring-emerald-500"
           />
         </div>
 
         {draft.url && (
-          <p className="text-xs text-emerald-300 truncate">File taiyar: {draft.url}</p>
+          <p className="text-xs text-[var(--brand-ink)] truncate">File taiyar: {draft.url}</p>
         )}
       </div>
 
@@ -483,12 +483,12 @@ export const LibraryManageClassic: React.FC<{
         onChange={(e) => setDraft({ ...draft, description: e.target.value })}
         placeholder="Thoda sa description (optional)"
         rows={2}
-        className="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:ring-1 focus:ring-emerald-500"
+        className="w-full px-3 py-2 rounded-lg bg-[var(--surface)] border border-[var(--line)] text-xs text-[var(--ink)] placeholder:text-[var(--muted)] focus:outline-none focus:ring-1 focus:ring-emerald-500"
       />
 
       {canChooseAudience && hasSchool && (
         <div className="flex flex-wrap items-center gap-3 text-xs">
-          <span className="text-slate-400">Kaun dekhega:</span>
+          <span className="text-[var(--muted)]">Kaun dekhega:</span>
           {(
             [
               ['school', 'Sirf mere school ke bacche'],
@@ -510,8 +510,8 @@ export const LibraryManageClassic: React.FC<{
       )}
 
       {/* Book Store (team ne bola: koi bhi apni book bech sake) */}
-      <div className="rounded-xl border border-amber-500/25 bg-amber-500/5 p-3 space-y-2">
-        <label className="flex items-center gap-2 text-xs text-amber-200 cursor-pointer">
+      <div className="rounded-xl border border-[var(--line-2)] bg-[var(--warn-soft)] p-3 space-y-2">
+        <label className="flex items-center gap-2 text-xs text-[var(--warn-ink)] cursor-pointer">
           <input
             type="checkbox"
             checked={draft.publishToStore}
@@ -526,14 +526,14 @@ export const LibraryManageClassic: React.FC<{
             onChange={(e) => setDraft({ ...draft, price: e.target.value })}
             placeholder="Free ya 299"
             aria-label="Book ka price"
-            className="w-28 px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:ring-1 focus:ring-amber-500"
+            className="w-28 px-3 py-2 rounded-lg bg-[var(--surface)] border border-[var(--line)] text-xs text-[var(--ink)] placeholder:text-[var(--muted)] focus:outline-none focus:ring-1 focus:ring-amber-500"
           />
-          <span className="text-xs text-slate-400">
+          <span className="text-xs text-[var(--muted)]">
             'Free' likho ya ₹ me daam. NCERT material free hi rahega.
           </span>
         </div>
         {draft.publishToStore && (
-          <ul className="text-xs text-slate-400 space-y-0.5">
+          <ul className="text-xs text-[var(--muted)] space-y-0.5">
             <li>• Checklist: naam, type, subject, class, valid PDF link — sab bhara ho.</li>
             <li>• Paid book par aapka naam dikhega (rating sirf kharidne wale dete hain).</li>
           </ul>
@@ -544,11 +544,11 @@ export const LibraryManageClassic: React.FC<{
         <Button variant="ghost"
           type="button"
           onClick={save}
-          className="px-4 py-2 rounded-lg bg-emerald-500 text-slate-900 text-xs font-bold hover:bg-emerald-400 transition"
+          className="btn btn-primary btn-sm"
         >
           {draft.id ? 'Save changes' : 'Publish to Library'}
         </Button>
-        <span className="text-xs text-slate-500">
+        <span className="text-xs text-[var(--muted)]">
           {isAdmin
             ? 'Admin: global material independent students ko bhi dikhega.'
             : 'Teacher: material sirf aapke school ke bacchon ko dikhega.'}
@@ -558,7 +558,7 @@ export const LibraryManageClassic: React.FC<{
       {msg && (
         <p
           className={`text-xs flex items-center gap-1.5 ${
-            msg.kind === 'ok' ? 'text-emerald-300' : 'text-amber-300'
+            msg.kind === 'ok' ? 'text-[var(--brand-ink)]' : 'text-[var(--warn-ink)]'
           }`}
         >
           {msg.kind === 'ok' ? (
@@ -573,15 +573,15 @@ export const LibraryManageClassic: React.FC<{
       {/* Publish hone ke baad "asli me kahan gayi" — seedha wahan jakar dekh
           sakte hain. Yeh links tabhi dikhte hain jab waqai publish hua ho. */}
       {published && (
-        <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/5 p-3 space-y-2">
-          <p className="text-xs text-emerald-200">
+        <div className="rounded-xl border border-[var(--line-2)] bg-[var(--ok-soft)] p-3 space-y-2">
+          <p className="text-xs text-[var(--brand-ink)]">
             <CheckCircle2 className="w-3.5 h-3.5 inline mr-1 align-[-2px]" />
             “{published.title}” ab live hai — kahan dikhegi:
           </p>
           <div className="flex flex-wrap items-center gap-2">
             <Button variant="ghost" type="button" size="sm"
               onClick={() => setCurrentView('study' as never)}
-              className="border border-slate-700"
+              className="border border-[var(--line)]"
               title="Study page — students yahan padhte hain"
             >
               Study page ↗
@@ -589,7 +589,7 @@ export const LibraryManageClassic: React.FC<{
             {published.storeVisible && (
               <Button variant="ghost" type="button" size="sm"
                 onClick={() => setCurrentView('book-store' as never)}
-                className="border border-slate-700"
+                className="border border-[var(--line)]"
                 title="Book Store ki listing"
               >
                 Book Store ↗
@@ -597,12 +597,12 @@ export const LibraryManageClassic: React.FC<{
             )}
             <Button variant="ghost" type="button" size="sm"
               onClick={() => setCurrentView('seller-panel' as never)}
-              className="border border-slate-700"
+              className="border border-[var(--line)]"
               title="Bikri, rating aur earning ka hisaab"
             >
               Meri books / bikri dekho ↗
             </Button>
-            <span className="text-xs text-slate-500">
+            <span className="text-xs text-[var(--muted)]">
               Library ki shelf me bhi class → subject → chapter ke saath dikhega.
             </span>
           </div>
@@ -610,19 +610,19 @@ export const LibraryManageClassic: React.FC<{
       )}
 
       {mine.length > 0 && (
-        <div className="pt-2 border-t border-slate-700/60">
-          <p className="text-xs uppercase tracking-wide text-slate-400 mb-2">
+        <div className="pt-2 border-t border-[var(--line)]">
+          <p className="text-xs uppercase tracking-wide text-[var(--muted)] mb-2">
             Mera material ({mine.length})
           </p>
           <ul className="space-y-1.5">
             {mine.map((item) => (
               <li
                 key={item.id}
-                className="flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-slate-900/70 border border-slate-700"
+                className="flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-[var(--surface)] border border-[var(--line)]"
               >
                 <div className="min-w-0">
                   <p className="text-xs font-semibold truncate">{item.title}</p>
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-[var(--muted)]">
                     {item.contentType}
                     {item.classLevel ? ` · ${item.classLevel}` : ''}
                     {item.chapter ? ` · ${item.chapter}` : ''}
@@ -634,7 +634,7 @@ export const LibraryManageClassic: React.FC<{
                     type="button"
                     aria-label={`Edit ${item.title}`}
                     onClick={() => edit(item)}
-                    className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800"
+                    className="p-1.5 rounded-lg text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-2)]"
                   >
                     <Pencil className="w-3.5 h-3.5" />
                   </Button>
@@ -642,7 +642,7 @@ export const LibraryManageClassic: React.FC<{
                     type="button"
                     aria-label={`Delete ${item.title}`}
                     onClick={() => removeMarketplaceItem(item.id)}
-                    className="p-1.5 rounded-lg text-rose-400 hover:text-rose-300 hover:bg-rose-500/10"
+                    className="p-1.5 rounded-lg text-[var(--danger)] hover:text-[var(--on-brand)] hover:bg-[var(--danger)]"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                   </Button>

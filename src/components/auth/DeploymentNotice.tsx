@@ -40,27 +40,27 @@ export const DeploymentNotice: React.FC = () => {
   return (
     <div
       role="alert"
-      className="p-3.5 bg-[var(--warn-soft)] border border-[var(--warn-ink)]/40 text-[var(--warn-ink)] rounded-xl text-xs space-y-2"
+      className="p-3.5 bg-amber-500/10 border border-amber-500/40 text-amber-100 rounded-xl text-xs space-y-2"
     >
       <div className="flex items-start gap-2">
-        <AlertTriangle className="w-4 h-4 shrink-0 mt-px text-[var(--warn-ink)]" />
+        <AlertTriangle className="w-4 h-4 shrink-0 mt-px text-amber-400" />
         <span className="font-bold">Ye login page purane address par khula hai</span>
       </div>
-      <p className="leading-relaxed text-[var(--warn-ink)]">
+      <p className="leading-relaxed text-amber-100/90">
         Is address par app ka login server nahi chal raha, isliye yahan Gmail, mobile number aur
         Google — teeno se login kaam nahi karega. “Send code” dabane par bhi code kabhi nahi aayega,
         aur Google ke baad wapas isi page par le aayega.
       </p>
       {elsewhere && (
         <>
-          <p className="leading-relaxed text-[var(--warn-ink)]">
+          <p className="leading-relaxed text-amber-100/90">
             Sahi address par teeno methods chal rahe hain — app wahan kholein:
           </p>
           {/* ONE link on purpose (deploymentNotice.test.tsx asserts exactly one,
               labelled with the host) and nothing else clickable in this card. */}
           <a
             href={productionUrl}
-            className="inline-flex w-full items-center justify-center gap-2 rounded-md border border-transparent bg-[var(--warn-soft)] px-3.5 py-2 text-xs font-semibold text-[var(--warn-ink)] transition-colors hover:bg-[var(--warn-soft)]"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-md border border-transparent bg-amber-500 px-3.5 py-2 text-xs font-semibold text-slate-950 transition-colors hover:bg-amber-400"
             rel="noreferrer"
           >
             {productionUrl.replace(/^https?:\/\//, '')}

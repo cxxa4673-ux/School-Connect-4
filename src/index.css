@@ -208,10 +208,6 @@ html.light
     [class~="bg-amber-600"], [class~="bg-amber-700"], [class~="bg-amber-800"],
     [class~="bg-yellow-600"], [class~="bg-yellow-700"], [class~="bg-yellow-800"],
     [class~="bg-lime-600"], [class~="bg-lime-700"], [class~="bg-lime-800"],
-    /* Legacy admin/institution consoles are authored dark in BOTH themes:
-       their slate inputs and buttons keep white text in light mode. */
-    [class~="bg-slate-600"], [class~="bg-slate-700"], [class~="bg-slate-800"],
-    [class~="bg-slate-900"], [class~="bg-slate-950"],
     [class~="from-emerald-400"], [class~="from-emerald-500"], [class~="from-emerald-600"],
     [class~="from-green-400"], [class~="from-green-500"], [class~="from-green-600"],
     [class~="from-teal-400"], [class~="from-teal-500"], [class~="from-teal-600"],
@@ -257,10 +253,6 @@ html.light
     [class~="bg-amber-600"], [class~="bg-amber-700"], [class~="bg-amber-800"],
     [class~="bg-yellow-600"], [class~="bg-yellow-700"], [class~="bg-yellow-800"],
     [class~="bg-lime-600"], [class~="bg-lime-700"], [class~="bg-lime-800"],
-    /* Legacy admin/institution consoles are authored dark in BOTH themes:
-       their slate inputs and buttons keep white text in light mode. */
-    [class~="bg-slate-600"], [class~="bg-slate-700"], [class~="bg-slate-800"],
-    [class~="bg-slate-900"], [class~="bg-slate-950"],
     [class~="from-emerald-400"], [class~="from-emerald-500"], [class~="from-emerald-600"],
     [class~="from-green-400"], [class~="from-green-500"], [class~="from-green-600"],
     [class~="from-teal-400"], [class~="from-teal-500"], [class~="from-teal-600"],
@@ -828,20 +820,6 @@ img, video, canvas, table {
 :where(button, a, input, select, textarea, [tabindex]):focus-visible {
   outline: 2px solid #3b82f6 !important;
   outline-offset: 3px;
-}
-
-/* The paper portals get their own focus colour.
- *
- * The rule above is the control-room blue. On the cream sheet — most visibly on
- * the syllabus subject <select> — it landed as a blue halo on every side of a
- * control that is otherwise forest green and terracotta, so it read as a
- * foreign element rather than a focus state. The portals define `--focus`
- * (#c2603c); reuse it, and keep the ring tight to the control's own radius.
- */
-.stu-portal :where(button, a, input, select, textarea, [tabindex]):focus-visible,
-.gb-portal :where(button, a, input, select, textarea, [tabindex]):focus-visible {
-  outline-color: var(--focus, #c2603c) !important;
-  outline-offset: 2px !important;
 }
 
 /* Chat wallpaper ------------------------------------------------------------ *

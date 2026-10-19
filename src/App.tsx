@@ -64,14 +64,13 @@ const RevisionHub = lazy(() =>
 const NCERTHub = lazy(() => import('./components/study/NCERTHub').then((m) => ({ default: m.NCERTHub })));
 const Library = lazy(() => import('./components/study/Library').then((m) => ({ default: m.Library })));
 const BookStore = lazy(() => import('./components/store/BookStore').then((m) => ({ default: m.BookStore })));
-// The student-facing shop, before the template pass. The template Book Store is
-// the faculty desk's embedded shop (the seller desk lives in it), so it stays
-// the teacher's body; everyone else sees the shelf they shipped with.
-const BookStoreClassic = lazy(() => import('./components/store/BookStoreClassic').then((m) => ({ default: m.BookStore })));
-const SellerPanelClassic = lazy(() =>
-  import('./components/store/SellerPanelClassic').then((m) => ({ default: m.SellerPanelClassic }))
+const BookStoreDesk = lazy(() =>
+  import('./components/store/BookStoreDesk').then((m) => ({ default: m.BookStore }))
 );
 const SellerPanel = lazy(() => import('./components/store/SellerPanel').then((m) => ({ default: m.SellerPanel })));
+const SellerPanelDesk = lazy(() =>
+  import('./components/store/SellerPanelDesk').then((m) => ({ default: m.SellerPanel }))
+);
 const PYQExplorer = lazy(() => import('./components/pyq/PYQExplorer').then((m) => ({ default: m.PYQExplorer })));
 const TestSeriesList = lazy(() =>
   import('./components/test-engine/TestSeriesList').then((m) => ({ default: m.TestSeriesList }))
@@ -87,6 +86,9 @@ const SyllabusTracker = lazy(() =>
 );
 const DoubtChatSystem = lazy(() =>
   import('./components/chat/DoubtChatSystem').then((m) => ({ default: m.DoubtChatSystem }))
+);
+const DoubtChatSystemDesk = lazy(() =>
+  import('./components/chat/DoubtChatSystemDesk').then((m) => ({ default: m.DoubtChatSystem }))
 );
 const TestHistoryView = lazy(() =>
   import('./components/history/TestHistoryView').then((m) => ({ default: m.TestHistoryView }))
@@ -114,6 +116,15 @@ const ForumView = lazy(() => import('./components/forum/ForumView').then((m) => 
 const ConnectAIAssistant = lazy(() =>
   import('./components/ai/ConnectAIAssistant').then((m) => ({ default: m.ConnectAIAssistant }))
 );
+const ConnectAIAssistantDesk = lazy(() =>
+  import('./components/ai/ConnectAIAssistantDesk').then((m) => ({ default: m.ConnectAIAssistant }))
+);
+
+// The desk opens the profile sheet from its own topbar. It keeps the paper
+// styling; every other role keeps the pre-redesign modal at the plain path.
+const ProfileModalDesk = lazy(() =>
+  import('./components/modals/ProfileModalDesk').then((m) => ({ default: m.ProfileModal }))
+);
 // Institute Discovery: the public directory + profile work for LOGGED-OUT
 // visitors too (rendered before the login gate), and the admin console is the
 // platform owner's review queue.
@@ -125,41 +136,41 @@ const PublicInstituteProfileView = lazy(() =>
 );
 
 // ---------------------------------------------------------------------------
-// Classic bodies for the screens the faculty desk shares with everyone else.
+// Desk bodies for the screens the faculty desk shares with everyone else.
 //
-// The Gradebook template is for the TEACHER role only. These ten screens are
-// embedded inside the teaching desk (so their template bodies must stay), but
-// students, parents, institution admins and guests see the same views — and for
-// them the pre-template body is the right one. Keeping both bodies side by side
-// is the price of "the template never appears outside the faculty desk"; the
-// switch is the role, never a runtime flag.
+// The Gradebook sheet is for the TEACHER role only. These screens keep their
+// original, pre-redesign body at the plain filename — that is what students,
+// parents, institution admins and guests render, untouched. The desk renders
+// the template body from the `…Desk` file next to it. The switch is the role,
+// never a runtime flag, and no consumer outside the desk imports a `…Desk`
+// module.
 // ---------------------------------------------------------------------------
-const SyllabusTrackerClassic = lazy(() =>
-  import('./components/syllabus/SyllabusTrackerClassic').then((m) => ({ default: m.SyllabusTracker }))
+const SyllabusTrackerDesk = lazy(() =>
+  import('./components/syllabus/SyllabusTrackerDesk').then((m) => ({ default: m.SyllabusTracker }))
 );
-const TestSeriesListClassic = lazy(() =>
-  import('./components/test-engine/TestSeriesListClassic').then((m) => ({ default: m.TestSeriesList }))
+const TestSeriesListDesk = lazy(() =>
+  import('./components/test-engine/TestSeriesListDesk').then((m) => ({ default: m.TestSeriesList }))
 );
-const LibraryClassic = lazy(() =>
-  import('./components/study/LibraryClassic').then((m) => ({ default: m.Library }))
+const LibraryDesk = lazy(() =>
+  import('./components/study/LibraryDesk').then((m) => ({ default: m.Library }))
 );
-const AIToolsClassic = lazy(() =>
-  import('./components/ai/AIToolsClassic').then((m) => ({ default: m.AITools }))
+const AIToolsDesk = lazy(() =>
+  import('./components/ai/AIToolsDesk').then((m) => ({ default: m.AITools }))
 );
-const FriendsViewClassic = lazy(() =>
-  import('./components/social/FriendsViewClassic').then((m) => ({ default: m.FriendsView }))
+const FriendsViewDesk = lazy(() =>
+  import('./components/social/FriendsViewDesk').then((m) => ({ default: m.FriendsView }))
 );
-const StudyGroupsViewClassic = lazy(() =>
-  import('./components/social/StudyGroupsViewClassic').then((m) => ({ default: m.StudyGroupsView }))
+const StudyGroupsViewDesk = lazy(() =>
+  import('./components/social/StudyGroupsViewDesk').then((m) => ({ default: m.StudyGroupsView }))
 );
-const ForumViewClassic = lazy(() =>
-  import('./components/forum/ForumViewClassic').then((m) => ({ default: m.ForumView }))
+const ForumViewDesk = lazy(() =>
+  import('./components/forum/ForumViewDesk').then((m) => ({ default: m.ForumView }))
 );
-const PublicInstitutesViewClassic = lazy(() =>
-  import('./components/discovery/PublicInstitutesViewClassic').then((m) => ({ default: m.PublicInstitutesView }))
+const PublicInstitutesViewDesk = lazy(() =>
+  import('./components/discovery/PublicInstitutesViewDesk').then((m) => ({ default: m.PublicInstitutesView }))
 );
-const PublicInstituteProfileViewClassic = lazy(() =>
-  import('./components/discovery/PublicInstituteProfileViewClassic').then((m) => ({ default: m.PublicInstituteProfileView }))
+const PublicInstituteProfileViewDesk = lazy(() =>
+  import('./components/discovery/PublicInstituteProfileViewDesk').then((m) => ({ default: m.PublicInstituteProfileView }))
 );
 
 const AdminConsoleView = lazy(() =>
@@ -303,8 +314,8 @@ const opensFacultyDesk = (
 const useActiveViewElement = (): React.ReactNode => {
   const { currentView, currentUser, platformAdmin, platformAdminPreview } = useApp();
   // The Gradebook skin belongs to the desk (see `opensFacultyDesk`). Every
-  // shared screen below has a classic body for everyone else, so a student,
-  // parent or guest can never be handed the faculty vocabulary.
+  // shared screen below keeps its pre-redesign body for everyone else, so a
+  // student, parent or guest can never be handed the faculty vocabulary.
   const isFacultyDesk = opensFacultyDesk(currentUser);
 
   // Role gate FIRST: a URL that belongs to another role is not this user's
@@ -329,25 +340,25 @@ const useActiveViewElement = (): React.ReactNode => {
     case 'revise':
       return <RevisionHub />;
     case 'ncert':
-      return isFacultyDesk ? <Library /> : <LibraryClassic />;
+      return isFacultyDesk ? <LibraryDesk /> : <Library />;
     case 'pyq':
       return <PYQExplorer />;
     case 'test-series':
-      return isFacultyDesk ? <TestSeriesList /> : <TestSeriesListClassic />;
+      return isFacultyDesk ? <TestSeriesListDesk /> : <TestSeriesList />;
     case 'book-store':
-      return isFacultyDesk ? <BookStore /> : <BookStoreClassic />;
+      return isFacultyDesk ? <BookStoreDesk /> : <BookStore />;
     case 'seller-panel':
-      return isFacultyDesk ? <SellerPanel /> : <SellerPanelClassic />;
+      return isFacultyDesk ? <SellerPanelDesk /> : <SellerPanel />;
     case 'cbt-engine':
     case 'cbt-live':
       return <CBTTestEngine />;
     case 'test-result':
       return <TestResultView />;
     case 'syllabus':
-      return isFacultyDesk ? <SyllabusTracker /> : <SyllabusTrackerClassic />;
+      return isFacultyDesk ? <SyllabusTrackerDesk /> : <SyllabusTracker />;
     case 'doubt-chat':
     case 'chat':
-      return <DoubtChatSystem />;
+      return isFacultyDesk ? <DoubtChatSystemDesk /> : <DoubtChatSystem />;
     case 'history':
       return <TestHistoryView />;
     case 'bookmarks':
@@ -355,18 +366,18 @@ const useActiveViewElement = (): React.ReactNode => {
     case 'daily-goals':
       return <DailyGoalsTracker />;
     case 'ai-tools':
-      return isFacultyDesk ? <AITools /> : <AIToolsClassic />;
+      return isFacultyDesk ? <AIToolsDesk /> : <AITools />;
     // ----- Study layer & community (added with the 12-feature build-out) -----
     case 'mind-maps':
       return <MapsWithCards />;
     case 'analytics':
       return <StudyAnalyticsView />;
     case 'friends':
-      return isFacultyDesk ? <FriendsView /> : <FriendsViewClassic />;
+      return isFacultyDesk ? <FriendsViewDesk /> : <FriendsView />;
     case 'study-groups':
-      return isFacultyDesk ? <StudyGroupsView /> : <StudyGroupsViewClassic />;
+      return isFacultyDesk ? <StudyGroupsViewDesk /> : <StudyGroupsView />;
     case 'forum':
-      return isFacultyDesk ? <ForumView /> : <ForumViewClassic />;
+      return isFacultyDesk ? <ForumViewDesk /> : <ForumView />;
     // ----- Legal -----
     case 'tos':
       return <LegalPage kind="terms" />;
@@ -451,9 +462,9 @@ const useActiveViewElement = (): React.ReactNode => {
       );
     // ----- Institute Discovery (public) + Platform Admin -----
     case 'institutes':
-      return isFacultyDesk ? <PublicInstitutesView /> : <PublicInstitutesViewClassic />;
+      return isFacultyDesk ? <PublicInstitutesViewDesk /> : <PublicInstitutesView />;
     case 'institute-profile':
-      return isFacultyDesk ? <PublicInstituteProfileView /> : <PublicInstituteProfileViewClassic />;
+      return isFacultyDesk ? <PublicInstituteProfileViewDesk /> : <PublicInstituteProfileView />;
     case 'admin-console':
       // Router-level VIEW_ROLES allows every signed-in role through. Production
       // requires the server-verified capability; dev may opt into a UI-only
@@ -560,9 +571,7 @@ const AppShell: React.FC = () => {
   const guestLegalDoc = LEGAL_DOC_FOR_VIEW[currentView];
   if ((!isAuthenticated || needsOnboarding) && guestLegalDoc) {
     return (
-      // The legal pages are the classic dark surface: their body prints light
-      // text, so this frame must not hand it the cream portal palette.
-      <main className="min-h-dvh bg-slate-950 text-slate-100 px-4 py-6 sm:px-8">
+      <main className="min-h-dvh bg-slate-950 text-slate-100 p-4 sm:p-8">
         <LegalPage kind={guestLegalDoc} />
       </main>
     );
@@ -573,7 +582,6 @@ const AppShell: React.FC = () => {
   // the feature's whole point. Everything else still lands on the login gate.
   if ((!isAuthenticated || needsOnboarding) && (currentView === 'institutes' || currentView === 'institute-profile')) {
     return (
-      // Same for the public directory: it is the classic dark body.
       <main className="min-h-dvh bg-slate-950 text-slate-100 px-4 py-6 sm:px-8">
         <Suspense fallback={<ViewFallback />}>
           {currentView === 'institutes' ? <PublicInstitutesView /> : <PublicInstituteProfileView />}
@@ -646,11 +654,6 @@ const AppShell: React.FC = () => {
   // Chat views and the platform control room fill the viewport and own their
   // internal scroll areas.
   const isFullHeightView = FULL_HEIGHT_VIEWS.has(currentView);
-  // The seller panel renders the template page itself (cream sheet + its own
-  // gutter). The shell hands it the whole column instead of adding a second
-  // frame — otherwise the page would sit in a dark surround.
-  const isTemplatePage = currentView === 'seller-panel';
-
   // The teacher portal owns the whole window: it renders the Gradebook shell
   // (sidebar + topbar + page) itself, so the shared chrome is skipped. Role
   // access is still the same `canUserAccessView` guard the switch above uses.
@@ -690,12 +693,12 @@ const AppShell: React.FC = () => {
         </Suspense>
         <OfflineIndicator />
         <AuthModal />
-        <ProfileModal />
+        <ProfileModalDesk />
         <RoleSwitcherBottomSheet />
         {isAuthenticated && <PlatformNotificationListener />}
         {showAssistant && (
           <Suspense fallback={null}>
-            <ConnectAIAssistant />
+            <ConnectAIAssistantDesk />
           </Suspense>
         )}
       </div>
@@ -725,8 +728,6 @@ const AppShell: React.FC = () => {
           className={
             isPlatformAdminConsole
               ? 'flex flex-1 flex-col min-w-0 min-h-0 overflow-hidden p-0'
-              : isTemplatePage
-              ? 'flex-1 min-w-0 min-h-0 overflow-y-auto custom-scrollbar p-0'
               : isFullHeightView
               ? // The messenger is flush on EVERY screen size — no gutter, no
                 // card: it owns the whole content column the way WhatsApp Web

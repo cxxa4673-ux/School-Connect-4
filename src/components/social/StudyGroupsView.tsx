@@ -18,6 +18,7 @@ import {
   ClipboardList,
   Sparkles,
 } from 'lucide-react';
+import { Button } from '../ui/Button';
 
 /**
  * Study Groups — create, join by code, announce, and chat.
@@ -28,6 +29,13 @@ import {
  * re-used forever), so group chat, unread counts and attachments all come free.
  */
 
+const card = 'bg-slate-800/70 border border-slate-700/60 rounded-2xl p-5 backdrop-blur';
+const inputCls =
+  'bg-slate-900/60 border border-slate-700 rounded-lg px-3 py-2.5 text-sm text-slate-200 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500';
+const btnPrimary =
+  'inline-flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-500 text-white rounded-xl px-4 py-2.5 text-sm font-semibold shadow-lg shadow-blue-600/30 active:scale-95 transition';
+const btnGhost =
+  'inline-flex items-center justify-center gap-1.5 bg-slate-800 border border-slate-700 hover:bg-slate-700 text-slate-200 rounded-lg px-3 py-2 text-xs font-bold transition';
 
 export const StudyGroupsView: React.FC = () => {
   const {
@@ -63,231 +71,180 @@ export const StudyGroupsView: React.FC = () => {
   const owned = groupsWithChannel.filter((g) => g.userId === currentUser.id);
   const joined = groupsWithChannel.filter((g) => g.userId !== currentUser.id && g.memberIds.includes(currentUser.id));
 
-  const visible = tab === 'mine' ? [...owned, ...joined] : groupsWithChannel.filter((g) => !g.isPrivate);
-
   return (
-    <div className="space-y-5 pb-10">
-      <section className="page-head">
-        <div className="page-head-text">
-          <p className="eyebrow">
-            Study groups · {studyGroups.length} group{studyGroups.length === 1 ? '' : 's'}
-          </p>
-          <h1 className="page-title">Groups you can actually run</h1>
-          <p className="lede">
-            A group has a join code, a member list, announcements and its own chat channel. Everything
-            is saved to your account, so it survives a refresh and follows you to another device.
+    <div className="space-y-5 max-w-[1300px] mx-auto pb-12">
+      <div className="p-5 rounded-xl bg-gradient-to-r from-indigo-950/70 via-slate-900 to-slate-900 border border-indigo-500/30 text-white shadow-lg flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <div className="flex items-center gap-2">
+            <span className="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-200 border border-indigo-500/30">
+              Study Groups
+            </span>
+            <span className="text-xs text-slate-400 font-mono">{studyGroups.length} group{studyGroups.length === 1 ? '' : 's'}</span>
+          </div>
+          <h1 className="text-xl sm:text-2xl font-black text-white mt-1">Groups you can actually run</h1>
+          <p className="text-xs text-slate-300 max-w-xl">
+            A group has a join code, a member list, announcements and its own chat channel. Everything is saved to
+            your account, so it survives a refresh and follows you to another device.
           </p>
         </div>
-        <div className="page-head-actions">
-          <button
-            type="button"
-            className="btn btn-outline"
-            onClick={() => setTab(tab === 'mine' ? 'browse' : 'mine')}
-          >
-            <Users className="ic" aria-hidden="true" />
+        <div className="flex items-center gap-2">
+          <Button variant="ghost" className={btnGhost} onClick={() => setTab(tab === 'mine' ? 'browse' : 'mine')}>
+            <Users className="w-3.5 h-3.5" />
             {tab === 'mine' ? 'Browse public' : 'My groups'}
-          </button>
-          <button type="button" className="btn btn-primary" onClick={() => setIsCreating((v) => !v)}>
-            <Plus className="ic" aria-hidden="true" />
-            New group
-          </button>
+          </Button>
+          <Button variant="ghost" className={btnPrimary} onClick={() => setIsCreating((v) => !v)}>
+            <Plus className="w-4 h-4" /> New group
+          </Button>
         </div>
-      </section>
+      </div>
 
       {toast && (
-        <p className={toast.kind === 'ok' ? 'form-success' : 'form-warn'} role="status">
+        <div
+          className={`px-4 py-2.5 rounded-xl text-sm border ${
+            toast.kind === 'ok' ? 'bg-emerald-500/10 border-emerald-500/40 text-emerald-200' : 'bg-rose-500/10 border-rose-500/40 text-rose-200'
+          }`}
+        >
           {toast.text}
-        </p>
+        </div>
       )}
 
       {isCreating && (
-        <section className="card-desk" aria-label="Create a study group">
-          <header className="card-desk-head">
-            <div>
-              <p className="card-eyebrow">New group</p>
-              <h2 className="card-title">Start a study group</h2>
-            </div>
-            <button
-              type="button"
-              className="btn btn-sm btn-quiet"
-              onClick={() => setIsCreating(false)}
+        <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 grid gap-3 md:grid-cols-2">
+          <label className="block">
+            <span className="text-xs uppercase tracking-wide text-slate-400 font-bold">Group name</span>
+            <input className={`${inputCls} w-full`} placeholder="Thermodynamics Warriors" maxLength={80} value={draft.name} onChange={(e) => setDraft({ ...draft, name: e.target.value })} />
+          </label>
+          <label className="block">
+            <span className="text-xs uppercase tracking-wide text-slate-400 font-bold">Subject</span>
+            <select className={`${inputCls} w-full`} value={draft.subject} onChange={(e) => setDraft({ ...draft, subject: e.target.value as SubjectName | 'General' })}>
+              {['Physics', 'Chemistry', 'Mathematics', 'Biology', 'General'].map((s) => (
+                <option key={s} value={s}>{s}</option>
+              ))}
+            </select>
+          </label>
+          <label className="block md:col-span-2">
+            <span className="text-xs uppercase tracking-wide text-slate-400 font-bold">Goal / description</span>
+            <textarea
+              className={`${inputCls} w-full`}
+              rows={2}
+              placeholder="45 min daily, one PYQ set each, Sunday full mock + review"
+              maxLength={1000} value={draft.description}
+              onChange={(e) => setDraft({ ...draft, description: e.target.value })}
+            />
+          </label>
+          <label className="flex items-center gap-2 text-xs text-slate-300">
+            <input type="checkbox" checked={draft.isPrivate} onChange={(e) => setDraft({ ...draft, isPrivate: e.target.checked })} className="accent-blue-600 w-4 h-4" />
+            Private — join only with the code
+          </label>
+          <div className="flex justify-end gap-2">
+            <Button variant="ghost" className={btnGhost} onClick={() => setIsCreating(false)}>Cancel</Button>
+            <Button variant="ghost"
+              className={btnPrimary}
+              onClick={() => {
+                if (!draft.name.trim()) {
+                  say('err', 'A group needs a name.');
+                  return;
+                }
+                const g = createGroup({
+                  name: draft.name,
+                  subject: draft.subject,
+                  description: draft.description,
+                  isPrivate: draft.isPrivate,
+                });
+                say('ok', `“${g.name}” created. Share code ${g.joinCode} to invite people.`);
+                setDraft({ name: '', subject: draft.subject, description: '', isPrivate: false });
+                setIsCreating(false);
+              }}
             >
-              Cancel
-            </button>
-          </header>
-          <div className="row g-3">
-            <div className="col-md-6">
-              <label className="form-label" htmlFor="group-name">
-                Group name
-              </label>
-              <input
-                id="group-name"
-                className="form-control"
-                placeholder="Thermodynamics Warriors"
-                maxLength={80}
-                value={draft.name}
-                onChange={(e) => setDraft({ ...draft, name: e.target.value })}
-              />
-            </div>
-            <div className="col-md-6">
-              <label className="form-label" htmlFor="group-subject">
-                Subject
-              </label>
-              <select
-                id="group-subject"
-                className="form-select"
-                value={draft.subject}
-                onChange={(e) => setDraft({ ...draft, subject: e.target.value as SubjectName | 'General' })}
-              >
-                {['Physics', 'Chemistry', 'Mathematics', 'Biology', 'General'].map((s) => (
-                  <option key={s} value={s}>
-                    {s}
-                  </option>
-                ))}
-              </select>
-            </div>
-            <div className="col-12">
-              <label className="form-label" htmlFor="group-goal">
-                Goal / description
-              </label>
-              <textarea
-                id="group-goal"
-                className="form-control"
-                rows={2}
-                placeholder="45 min daily, one PYQ set each, Sunday full mock + review"
-                maxLength={1000}
-                value={draft.description}
-                onChange={(e) => setDraft({ ...draft, description: e.target.value })}
-              />
-            </div>
-            <div className="col-12 flex flex-wrap items-center justify-between gap-3">
-              <label className="flex items-center gap-2 text-sm" htmlFor="group-private">
-                <input
-                  id="group-private"
-                  type="checkbox"
-                  className="form-check-input"
-                  checked={draft.isPrivate}
-                  onChange={(e) => setDraft({ ...draft, isPrivate: e.target.checked })}
-                />
-                Private — join only with the code
-              </label>
-              <button
-                type="button"
-                className="btn btn-primary"
-                onClick={() => {
-                  if (!draft.name.trim()) {
-                    say('err', 'A group needs a name.');
-                    return;
-                  }
-                  const g = createGroup({
-                    name: draft.name,
-                    subject: draft.subject,
-                    description: draft.description,
-                    isPrivate: draft.isPrivate,
-                  });
-                  say('ok', `“${g.name}” created. Share code ${g.joinCode} to invite people.`);
-                  setDraft({ name: '', subject: draft.subject, description: '', isPrivate: false });
-                  setIsCreating(false);
-                }}
-              >
-                Create group
-              </button>
-            </div>
+              Create group
+            </Button>
           </div>
-        </section>
+        </div>
       )}
 
-      <div className="row g-4">
-        <div className="col-xl-8 space-y-3">
-          {visible.length === 0 ? (
-            <section className="card-desk">
-              <p className="empty-note">
-                {tab === 'mine'
-                  ? 'No study groups yet. Create one and hand the code to your batch — or join somebody else’s with the box on the right.'
-                  : 'No public groups right now. Ask a friend for their 6-character code to join privately.'}
-              </p>
-            </section>
+      <div className="grid gap-4 xl:grid-cols-[1.7fr_1fr]">
+        <div className="space-y-3">
+          {(tab === 'mine' ? [...owned, ...joined] : groupsWithChannel.filter((g) => !g.isPrivate)).length === 0 ? (
+            <div className={card}>
+              <div className="text-center py-6">
+                <Users className="w-8 h-8 text-slate-600 mx-auto mb-2" />
+                <p className="text-sm font-bold text-white">
+                  {tab === 'mine' ? 'No study groups yet' : 'No public groups right now'}
+                </p>
+                <p className="text-xs text-slate-400 mt-1 max-w-md mx-auto">
+                  {tab === 'mine'
+                    ? 'Create one and hand the code to your batch — or join somebody else’s with the box on the right.'
+                    : 'Public groups appear here. Ask a friend for their 6-character code to join privately.'}
+                </p>
+              </div>
+            </div>
           ) : (
-            visible.map((g) => {
+            (tab === 'mine' ? [...owned, ...joined] : groupsWithChannel.filter((g) => !g.isPrivate)).map((g) => {
               const isOwner = g.userId === currentUser.id;
               const isMember = g.memberIds.includes(currentUser.id);
               return (
-                <article key={g.id} className="card-desk">
-                  <header className="card-desk-head">
-                    <div>
-                      <p className="card-eyebrow">
-                        {g.subject} · {g.members.length} member{g.members.length === 1 ? '' : 's'} ·
-                        created {timeAgo(g.createdAt)}
-                      </p>
-                      <h2 className="card-title">{g.name}</h2>
+                <div key={g.id} className="p-4 rounded-2xl bg-slate-900 border border-slate-800 hover:border-slate-700 transition space-y-3">
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="flex items-start gap-3 min-w-0">
+                      <div className="w-11 h-11 rounded-xl bg-indigo-600/25 border border-indigo-500/40 flex items-center justify-center shrink-0">
+                        <Users className="w-5 h-5 text-indigo-300" />
+                      </div>
+                      <div className="min-w-0">
+                        <div className="flex items-center gap-2 flex-wrap">
+                          <h2 className="text-sm font-black text-white truncate">{g.name}</h2>
+                          <span className="text-xs px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700 font-bold uppercase">
+                            {g.subject}
+                          </span>
+                          {isOwner && <span className="text-xs px-1.5 py-0.5 rounded bg-blue-600/20 text-blue-300 border border-blue-500/30 font-bold uppercase">Owner</span>}
+                          {!g.isPrivate && <span className="text-xs px-1.5 py-0.5 rounded bg-emerald-600/20 text-emerald-300 border border-emerald-500/30 font-bold uppercase inline-flex items-center gap-1"><Globe className="w-2.5 h-2.5" /> Public</span>}
+                          {g.isPrivate && <span className="text-xs px-1.5 py-0.5 rounded bg-amber-600/20 text-amber-300 border border-amber-500/30 font-bold uppercase inline-flex items-center gap-1"><Lock className="w-2.5 h-2.5" /> Private</span>}
+                        </div>
+                        {g.description && <p className="text-xs text-slate-300 mt-1 leading-relaxed">{g.description}</p>}
+                        <p className="text-xs text-slate-500 mt-1">
+                          {g.members.length} member{g.members.length === 1 ? '' : 's'} • created {timeAgo(g.createdAt)} • code{' '}
+                          <Button variant="ghost"
+                            className="font-mono text-cyan-300 hover:underline"
+                            onClick={async () => {
+                              const ok = await copyText(g.joinCode);
+                              say(ok ? 'ok' : 'err', ok ? 'Join code copied.' : 'Clipboard blocked — copy the code manually.');
+                            }}
+                          >
+                            {g.joinCode} <Copy className="inline w-2.5 h-2.5" />
+                          </Button>
+                        </p>
+                      </div>
                     </div>
-                    <div className="flex flex-wrap items-center gap-2">
-                      {isOwner && <span className="chip chip-sci">Owner</span>}
-                      {!g.isPrivate && (
-                        <span className="chip chip-quiet">
-                          <Globe className="ic" aria-hidden="true" />
-                          Public
-                        </span>
-                      )}
-                      {g.isPrivate && (
-                        <span className="chip chip-chem">
-                          <Lock className="ic" aria-hidden="true" />
-                          Private
-                        </span>
-                      )}
-                      <button
-                        type="button"
-                        className="btn btn-sm btn-quiet font-mono"
-                        aria-label={`Copy join code ${g.joinCode}`}
-                        onClick={async () => {
-                          const ok = await copyText(g.joinCode);
-                          say(
-                            ok ? 'ok' : 'err',
-                            ok ? 'Join code copied.' : 'Clipboard blocked — copy the code manually.',
-                          );
-                        }}
-                      >
-                        {g.joinCode} <Copy className="ic" aria-hidden="true" />
-                      </button>
-                    </div>
-                  </header>
-
-                  {g.description && <p className="gb-note">{g.description}</p>}
-
-                  <div className="flex flex-wrap items-center gap-2 mt-3">
-                    {g.members.slice(0, 8).map((m, index) => (
-                      <span key={m.id} title={m.name} className={`avatar av-${index % 6}`}>
-                        {m.avatar ? (
-                          <img src={m.avatar} alt={m.name} className="w-full h-full object-cover" />
-                        ) : (
-                          m.name.slice(0, 1).toUpperCase()
-                        )}
-                      </span>
-                    ))}
-                    {g.members.length > 8 && (
-                      <span className="gb-note">+{g.members.length - 8}</span>
-                    )}
                   </div>
 
+                  {/* members */}
+                  <div className="flex items-center gap-1.5 flex-wrap">
+                    {g.members.slice(0, 8).map((m) => (
+                      <span key={m.id} title={m.name} className="w-7 h-7 rounded-full overflow-hidden bg-slate-700 border border-slate-600 flex items-center justify-center text-xs font-black text-white">
+                        {m.avatar ? <img src={m.avatar} alt={m.name} className="w-full h-full object-cover" /> : m.name.slice(0, 1).toUpperCase()}
+                      </span>
+                    ))}
+                    {g.members.length > 8 && <span className="text-xs text-slate-400 font-semibold">+{g.members.length - 8}</span>}
+                  </div>
+
+                  {/* announcements */}
                   {g.announcements.length > 0 && (
-                    <div className="space-y-2 mt-3">
+                    <div className="space-y-1.5">
                       {g.announcements.slice(0, 2).map((a) => (
-                        <div key={a.id} className="inset-panel flex items-start gap-2">
-                          <Megaphone className="ic" aria-hidden="true" />
-                          <p className="flex-1 text-sm">{a.text}</p>
-                          <span className="gb-note shrink-0">{timeAgo(a.at)}</span>
+                        <div key={a.id} className="flex items-start gap-2 p-2 rounded-lg bg-slate-950 border border-slate-800">
+                          <Megaphone className="w-3.5 h-3.5 text-amber-300 shrink-0 mt-0.5" />
+                          <p className="text-xs text-slate-200 leading-relaxed flex-1">{a.text}</p>
+                          <span className="text-xs text-slate-500 shrink-0">{timeAgo(a.at)}</span>
                         </div>
                       ))}
                     </div>
                   )}
 
                   {isMember && (
-                    <div className="flex flex-col sm:flex-row gap-2 mt-3">
+                    <div className="flex flex-col sm:flex-row gap-2 pt-1">
                       <input
-                        className="form-control"
+                        className={`${inputCls} flex-1 !py-2 !text-xs`}
                         placeholder={isOwner ? 'Pin an announcement for the group…' : 'Post an update…'}
-                        maxLength={1000}
-                        value={announce[g.id] || ''}
+                        maxLength={1000} value={announce[g.id] || ''}
                         onChange={(e) => setAnnounce({ ...announce, [g.id]: e.target.value })}
                         onKeyDown={(e) => {
                           if (e.key === 'Enter' && (announce[g.id] || '').trim()) {
@@ -296,9 +253,8 @@ export const StudyGroupsView: React.FC = () => {
                           }
                         }}
                       />
-                      <button
-                        type="button"
-                        className="btn btn-outline"
+                      <Button variant="ghost"
+                        className={btnGhost}
                         onClick={() => {
                           if (!(announce[g.id] || '').trim()) {
                             say('err', 'Write something first.');
@@ -309,16 +265,14 @@ export const StudyGroupsView: React.FC = () => {
                           say('ok', 'Announcement posted.');
                         }}
                       >
-                        <Megaphone className="ic" aria-hidden="true" />
-                        Post
-                      </button>
+                        <Megaphone className="w-3.5 h-3.5" /> Post
+                      </Button>
                     </div>
                   )}
 
-                  <div className="flex flex-wrap items-center gap-2 mt-3 pt-3 rule">
-                    <button
-                      type="button"
-                      className="btn btn-sm btn-primary"
+                  <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-800">
+                    <Button variant="ghost"
+                      className="inline-flex items-center gap-1.5 bg-blue-600 hover:bg-blue-500 text-white rounded-lg px-3 py-2 text-xs font-bold transition"
                       onClick={() => {
                         if (!isMember) {
                           say('err', 'Join this group first to open its chat.');
@@ -327,92 +281,56 @@ export const StudyGroupsView: React.FC = () => {
                         openGroupChat(g.id);
                       }}
                     >
-                      <MessageCircle className="ic" aria-hidden="true" />
-                      {g.channel
-                        ? `Open chat (${(g.channel.unreadCount || 0) > 0 ? `${g.channel.unreadCount} new` : 'live'})`
-                        : 'Create chat channel'}
-                    </button>
-                    <button
-                      type="button"
-                      className="btn btn-sm btn-outline"
-                      onClick={() =>
-                        triggerAIQuickPrompt(
-                          `Make a 7-day group study plan for "${g.name}" (${g.subject}) with one 45-minute block a day and a Sunday test.`,
-                        )
-                      }
+                      <MessageCircle className="w-3.5 h-3.5" />
+                      {g.channel ? `Open chat (${(g.channel.unreadCount || 0) > 0 ? `${g.channel.unreadCount} new` : 'live'})` : 'Create chat channel'}
+                    </Button>
+                    <Button variant="ghost"
+                      className={btnGhost}
+                      onClick={() => triggerAIQuickPrompt(`Make a 7-day group study plan for "${g.name}" (${g.subject}) with one 45-minute block a day and a Sunday test.`)}
                     >
-                      <Sparkles className="ic" aria-hidden="true" />
-                      AI plan
-                    </button>
+                      <Sparkles className="w-3.5 h-3.5" /> AI plan
+                    </Button>
                     {isMember && !isOwner && (
-                      <button
-                        type="button"
-                        className="btn btn-sm btn-quiet"
-                        onClick={() => {
-                          leaveGroup(g.id);
-                          say('ok', `Left “${g.name}”.`);
-                        }}
-                      >
-                        <LogOut className="ic" aria-hidden="true" />
-                        Leave
-                      </button>
+                      <Button variant="ghost" className={btnGhost} onClick={() => { leaveGroup(g.id); say('ok', `Left “${g.name}”.`); }}>
+                        <LogOut className="w-3.5 h-3.5" /> Leave
+                      </Button>
                     )}
                     {isOwner && (
-                      <button
-                        type="button"
-                        className="btn btn-sm btn-danger-text ml-auto"
+                      <Button variant="ghost"
+                        className="inline-flex items-center gap-1.5 text-rose-300 hover:text-white hover:bg-rose-600 border border-rose-500/40 rounded-lg px-3 py-2 text-xs font-bold transition ml-auto"
                         onClick={() => {
-                          if (
-                            window.confirm(
-                              `Delete “${g.name}”? Members will lose access and the chat channel stays in history.`,
-                            )
-                          ) {
+                          if (window.confirm(`Delete “${g.name}”? Members will lose access and the chat channel stays in history.`)) {
                             deleteGroup(g.id);
                             say('ok', 'Group deleted.');
                           }
                         }}
                       >
-                        <Trash2 className="ic" aria-hidden="true" />
-                        Delete
-                      </button>
+                        <Trash2 className="w-3.5 h-3.5" /> Delete
+                      </Button>
                     )}
                     {!isMember && (
-                      <button
-                        type="button"
-                        className="btn btn-sm btn-primary ml-auto"
-                        onClick={async () => {
-                          const r = await joinGroupByCode(g.joinCode);
-                          say(r.ok ? 'ok' : 'err', r.message);
-                        }}
-                      >
-                        <Plus className="ic" aria-hidden="true" />
-                        Join group
-                      </button>
+                      <Button variant="ghost" className="inline-flex items-center gap-1.5 ml-auto bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg px-3 py-2 text-xs font-bold transition" onClick={async () => { const r = await joinGroupByCode(g.joinCode); say(r.ok ? 'ok' : 'err', r.message); }}>
+                        <Plus className="w-3.5 h-3.5" /> Join group
+                      </Button>
                     )}
                   </div>
-                </article>
+                </div>
               );
             })
           )}
         </div>
 
-        <div className="col-xl-4 space-y-4">
-          <section className="card-desk">
-            <header className="card-desk-head">
-              <div>
-                <p className="card-eyebrow">Have a code?</p>
-                <h2 className="card-title">
-                  <KeyRound className="ic" aria-hidden="true" /> Join with a code
-                </h2>
-              </div>
-            </header>
-            <p className="gb-note">Codes are 6 characters and shown on the group card.</p>
+        <div className="space-y-4">
+          <div className={card}>
+            <h2 className="text-sm font-bold text-white flex items-center gap-2">
+              <KeyRound className="w-4 h-4 text-emerald-400" /> Join with a code
+            </h2>
+            <p className="text-xs text-slate-400 mt-1">Codes are 6 characters and shown on the group card.</p>
             <div className="flex gap-2 mt-3">
               <input
-                className="form-control uppercase font-mono tracking-widest"
+                className={`${inputCls} flex-1 uppercase font-mono tracking-widest`}
                 maxLength={6}
                 placeholder="ABC123"
-                aria-label="Join code"
                 value={joinCode}
                 onChange={(e) => setJoinCode(e.target.value.toUpperCase())}
                 onKeyDown={async (e) => {
@@ -423,9 +341,8 @@ export const StudyGroupsView: React.FC = () => {
                   }
                 }}
               />
-              <button
-                type="button"
-                className="btn btn-primary"
+              <Button variant="ghost"
+                className={btnPrimary}
                 onClick={async () => {
                   const r = await joinGroupByCode(joinCode);
                   say(r.ok ? 'ok' : 'err', r.message);
@@ -433,33 +350,28 @@ export const StudyGroupsView: React.FC = () => {
                 }}
               >
                 Join
-              </button>
+              </Button>
             </div>
-          </section>
+          </div>
 
-          <section className="card-desk">
-            <header className="card-desk-head">
-              <div>
-                <p className="card-eyebrow">How it works</p>
-                <h2 className="card-title">
-                  <ClipboardList className="ic" aria-hidden="true" /> How groups work here
-                </h2>
-              </div>
-            </header>
-            <ul className="space-y-2.5">
+          <div className={card}>
+            <h2 className="text-sm font-bold text-white flex items-center gap-2 mb-3">
+              <ClipboardList className="w-4 h-4 text-purple-400" /> How groups work here
+            </h2>
+            <ul className="space-y-2.5 text-xs text-slate-300 leading-relaxed">
               {[
                 'Every group keeps its own chat channel — messages, attachments and reactions are the same system the rest of the app uses.',
                 'The join code is deterministic per group, so it never changes when you leave and rejoin.',
                 'If the owner leaves, ownership passes to the next member instead of deleting everyone’s group.',
                 'Announcements are visible on the card; the full history lives in the group chat.',
               ].map((tip, i) => (
-                <li key={i} className="flex gap-2 gb-note">
-                  <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-current shrink-0" />
+                <li key={i} className="flex gap-2">
+                  <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-purple-400 shrink-0" />
                   <span>{tip}</span>
                 </li>
               ))}
             </ul>
-          </section>
+          </div>
         </div>
       </div>
     </div>

@@ -9,7 +9,7 @@ import { useChapterKnowledge } from '../../data/chapterKnowledge';
 import { buildAllChapterResources } from '../../lib/chapterContent';
 import { useExamBundledFilter } from '../../lib/useExamChapterScope';
 import { ncertSubjectsForClass } from '../../lib/ncertScope';
-import { ExamScopeNoticeClassic as ExamScopeNotice } from './ExamScopeNoticeClassic';
+import { ExamScopeNotice } from './ExamScopeNotice';
 import { consumeStudyOpen } from '../../lib/studyHandoff';
 import { orderShelvesByUsage, readShelfUsage, recordShelfUse } from '../../lib/shelfUsage';
 import { storeBadge } from '../../lib/storeScope';

@@ -18,8 +18,6 @@ const state = vi.hoisted(() => ({
   marketplaceItems: [] as ResourceItem[],
   updateUserProfile: vi.fn(),
   updateMarketplaceItem: vi.fn(),
-  addMarketplaceItem: vi.fn(),
-  removeMarketplaceItem: vi.fn(),
   setCurrentView: vi.fn(),
 }));
 
@@ -50,8 +48,6 @@ beforeEach(() => {
   sessionStorage.clear();
   state.updateUserProfile = vi.fn();
   state.updateMarketplaceItem = vi.fn();
-  state.addMarketplaceItem = vi.fn();
-  state.removeMarketplaceItem = vi.fn();
   state.setCurrentView = vi.fn();
   state.marketplaceItems = [book({})];
 });
@@ -79,8 +75,6 @@ describe('Book Store browse', () => {
     expect(screen.getByText('Class 12 book')).toBeTruthy();
     expect(screen.getByText('Class 9 book')).toBeTruthy();
 
-    // Class and subject live behind the Filters control now.
-    fireEvent.click(screen.getByRole('button', { name: /^Filters/ }));
     fireEvent.click(screen.getByRole('button', { name: 'Class 9' }));
     expect(screen.queryByText('Class 12 book')).toBeNull();
     expect(screen.getByText('Class 9 book')).toBeTruthy();
@@ -92,7 +86,6 @@ describe('Book Store browse', () => {
       book({ id: 'phy', title: 'Ray Optics Master Guide', subject: 'Physics' }),
     ];
     render(<BookStore />);
-    fireEvent.click(screen.getByRole('button', { name: /^Filters/ }));
     fireEvent.click(screen.getByRole('button', { name: 'Physics' }));
     expect(screen.getByText('Ray Optics Master Guide')).toBeTruthy();
     expect(screen.queryByText('Organic Chemistry Deep Dive')).toBeNull();
@@ -103,24 +96,6 @@ describe('Book Store browse', () => {
     });
     expect(screen.getByText('Organic Chemistry Deep Dive')).toBeTruthy();
     expect(screen.queryByText('Ray Optics Master Guide')).toBeNull();
-  });
-
-  it('filter sirf wahi class aur subject dikhata hai jinme book hai', () => {
-    state.marketplaceItems = [
-      book({ id: 'c9', title: 'Class 9 book', classLevel: 'Class 9', subject: 'Science' }),
-      book({ id: 'c11', title: 'Class 11 book', classLevel: 'Class 11', subject: 'Physics' }),
-    ];
-    render(<BookStore />);
-    fireEvent.click(screen.getByRole('button', { name: /^Filters/ }));
-
-    expect(screen.getByRole('button', { name: 'Class 9' })).toBeTruthy();
-    expect(screen.getByRole('button', { name: 'Class 11' })).toBeTruthy();
-    // Classes with nothing on the shelf are not offered.
-    expect(screen.queryByRole('button', { name: 'Class 6' })).toBeNull();
-    expect(screen.queryByRole('button', { name: 'Class 12' })).toBeNull();
-    expect(screen.getByRole('button', { name: 'Science' })).toBeTruthy();
-    expect(screen.getByRole('button', { name: 'Physics' })).toBeTruthy();
-    expect(screen.queryByRole('button', { name: 'Chemistry' })).toBeNull();
   });
 
   it('store ke liye publish na hui cheez store me nahi dikhti (draft)', () => {
@@ -1014,52 +989,5 @@ describe('Report a problem aur auto-expire — buyer side', () => {
     } finally {
       fetchSpy.mockRestore();
     }
-  });
-});
-
-
-describe('Book Store sell desk', () => {
-  it('teacher publish karta hai, aur wahi book store me live dikhti hai', async () => {
-    state.currentUser = { ...state.currentUser, id: 'tea-1', name: 'Ravi Sir', role: 'teacher' };
-    state.marketplaceItems = [];
-    render(<BookStore />);
-
-    fireEvent.click(screen.getByRole('button', { name: /Nayi book/i }));
-    fireEvent.change(screen.getByLabelText('Title'), {
-      target: { value: 'Rotational Motion Notes' },
-    });
-    fireEvent.change(screen.getByLabelText('Price'), { target: { value: '299' } });
-    fireEvent.click(screen.getByRole('button', { name: /Publish to Book Store/i }));
-
-    expect(state.addMarketplaceItem).toHaveBeenCalledTimes(1);
-    const created = state.addMarketplaceItem.mock.calls[0][0] as ResourceItem;
-    expect(created).toMatchObject({
-      title: 'Rotational Motion Notes',
-      price: '299',
-      authorId: 'tea-1',
-    });
-    expect(screen.getByRole('status').textContent).toMatch(/Book Store me live hai/i);
-  });
-
-  it('nonsense price ko reject karta hai, silently store nahi karta', () => {
-    state.currentUser = { ...state.currentUser, id: 'tea-1', name: 'Ravi Sir', role: 'teacher' };
-    state.marketplaceItems = [];
-    render(<BookStore />);
-
-    fireEvent.click(screen.getByRole('button', { name: /Nayi book/i }));
-    fireEvent.change(screen.getByLabelText('Title'), { target: { value: 'Bad price book' } });
-    fireEvent.change(screen.getByLabelText('Price'), { target: { value: 'abc' } });
-    fireEvent.click(screen.getByRole('button', { name: /Publish to Book Store/i }));
-
-    expect(state.addMarketplaceItem).not.toHaveBeenCalled();
-    expect(screen.getByRole('alert').textContent).toMatch(/Price sirf number/i);
-  });
-
-  it('student ko sell desk nahi dikhta', () => {
-    state.currentUser = { ...state.currentUser, role: 'student', id: 'stu-1' };
-    state.marketplaceItems = [];
-    render(<BookStore />);
-    expect(screen.queryByText(/Book Store me becho/i)).toBeNull();
-    expect(screen.queryByRole('button', { name: /Nayi book/i })).toBeNull();
   });
 });

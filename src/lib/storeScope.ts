@@ -23,13 +23,23 @@ export const classNumberOf = (value?: string | number): number => {
   return Number.isFinite(n) && n >= 1 && n <= 12 ? n : 0;
 };
 
+export const STORE_CLASS_RANGE = [6, 7, 8, 9, 10, 11, 12] as const;
+
+/** Store me jo classes maujood hain (+ hamesha 6–12 range). */
+export const storeClassOptions = (items: StoreItem[]): number[] => {
+  const found = new Set<number>(STORE_CLASS_RANGE);
+  items.forEach((i) => {
+    const n = classNumberOf(i.classLevel);
+    if (n) found.add(n);
+  });
+  return [...found].sort((a, b) => a - b);
+};
+
 /**
- * Sirf wo classes jinki book store me **asli me** hai.
- *
- * Filter ki list inventory se aati hai, kisi fixed 6–12 range se nahi: jo role
- * jis store ko dekh raha hai, use wahi classes dikhni chahiye jinme wahan kuch
- * hai. Purani list har role me 6–12 dikhati thi, jisse aadhe filter khali
- * nikalte the.
+ * Sirf wo classes jinki inventory me **asli me** hai — desk ke store filter ke
+ * liye. Purana `storeClassOptions` (fixed 6–12) hi student side ka contract hai;
+ * ye addition sirf faculty desk padhta hai, isliye kisi doosre role ka filter
+ * nahi badalta.
  */
 export const storeClassFacets = (items: StoreItem[]): number[] => {
   const found = new Set<number>();

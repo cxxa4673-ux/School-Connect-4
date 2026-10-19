@@ -13,8 +13,9 @@ import { Button } from '../ui/Button';
 // a student sees first. The single-shot utilities (TTS, image, translate) stay
 // below it as smaller cards.
 
-const card = 'card-desk';
-const input = 'form-control';
+const card = 'bg-slate-800/70 border border-slate-700/60 rounded-2xl p-5 backdrop-blur';
+const input =
+  'w-full bg-slate-900/60 border border-slate-700 rounded-lg px-3 py-2.5 text-sm text-slate-200 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent';
 
 export const AITools: React.FC = () => {
   const [ttsText, setTtsText] = useState('Namaste! Main aapka AI study assistant hoon.');
@@ -73,45 +74,41 @@ export const AITools: React.FC = () => {
 
   return (
     <div className="space-y-6 max-w-7xl mx-auto pb-10">
-      <div className="page-head">
-        <div className="page-head-text">
-          <span className="eyebrow">AI Tools</span>
-          <h1>Study tools that do the boring part</h1>
-          <p className="lede">
-            {isDevPanelEnabled()
-              ? 'Study tools, Text-to-Speech, Image generation aur Translation — free.ai API se (key server par, .env me).'
-              : 'Study tools, Text-to-Speech, Image generation aur Translation — sab ek jagah.'}
-          </p>
-        </div>
+      <div>
+        <h1 className="text-2xl font-extrabold text-white flex items-center gap-2">
+          <Sparkles className="text-purple-400" /> AI Tools
+        </h1>
+        <p className="text-sm text-slate-400 mt-1">
+          {isDevPanelEnabled()
+            ? 'Study tools, Text-to-Speech, Image generation aur Translation — free.ai API se (key server par, .env me).'
+            : 'Study tools, Text-to-Speech, Image generation aur Translation — sab ek jagah.'}
+        </p>
       </div>
 
       {/* Primary surface: the study tools */}
-      <div className="gb-legacy">
-        <AIStudyTools />
-      </div>
+      <AIStudyTools />
 
       {/* Secondary: the single-shot utilities */}
       <div className="pt-2">
-        <p className="card-eyebrow mb-3">More AI tools</p>
+        <h2 className="text-xs font-bold uppercase tracking-wide text-slate-500 mb-3">More AI tools</h2>
       </div>
 
       {error && (
-        <div className="gb-alert-card">
+        <div className="rounded-xl border border-rose-500/40 bg-rose-500/10 text-rose-300 text-sm px-4 py-3">
           {/* free.ai ke failure upstream quota/model ki baat karte hain — dev gate
               khula ho to poori detail, warna sirf itna ki AI abhi jawab nahi de
               paya (server ki API key ki charcha visitor ke liye nahi). */}
-          <p className="gb-note">{displayError(error, AI_UNAVAILABLE)}</p>
+          {displayError(error, AI_UNAVAILABLE)}
         </div>
       )}
 
       <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
         {/* TTS */}
         <div className={card}>
-          <h2 className="card-title flex items-center gap-2">
-            <AudioLines className="w-4 h-4 text-brand" aria-hidden="true" /> Text-to-Speech
+          <h2 className="text-base font-bold text-white flex items-center gap-2">
+            <AudioLines className="text-cyan-400" /> Text-to-Speech
           </h2>
-          <label className="form-label mt-3" htmlFor="ai-tts-text">Text to read aloud</label>
-          <textarea id="ai-tts-text" className={input} rows={3} value={ttsText} onChange={(e) => setTtsText(e.target.value)} />
+          <textarea className={`${input} mt-3`} rows={3} value={ttsText} onChange={(e) => setTtsText(e.target.value)} />
           <Button variant="primary" className="mt-3" onClick={runTts} disabled={busyTts || !ttsText.trim()}>
             {busyTts ? <Loader2 className="animate-spin" /> : <AudioLines />} Sunen
           </Button>
@@ -120,11 +117,10 @@ export const AITools: React.FC = () => {
 
         {/* Image */}
         <div className={card}>
-          <h2 className="card-title flex items-center gap-2">
-            <ImageIcon className="w-4 h-4 text-brand" aria-hidden="true" /> Image Generator
+          <h2 className="text-base font-bold text-white flex items-center gap-2">
+            <ImageIcon className="text-emerald-400" /> Image Generator
           </h2>
-          <label className="form-label mt-3" htmlFor="ai-img-prompt">Describe the image</label>
-          <textarea id="ai-img-prompt" className={input} rows={3} value={imgPrompt} onChange={(e) => setImgPrompt(e.target.value)} />
+          <textarea className={`${input} mt-3`} rows={3} value={imgPrompt} onChange={(e) => setImgPrompt(e.target.value)} />
           <Button variant="primary" className="mt-3" onClick={runImg} disabled={busyImg || !imgPrompt.trim()}>
             {busyImg ? <Loader2 className="animate-spin" /> : <ImageIcon />} Generate
           </Button>
@@ -142,18 +138,12 @@ export const AITools: React.FC = () => {
 
         {/* Translate */}
         <div className={card}>
-          <h2 className="card-title flex items-center gap-2">
-            <Languages className="w-4 h-4 text-brand" aria-hidden="true" /> Translator
+          <h2 className="text-base font-bold text-white flex items-center gap-2">
+            <Languages className="text-amber-400" /> Translator
           </h2>
-          <label className="form-label mt-3" htmlFor="ai-tr-text">Text to translate</label>
-          <textarea id="ai-tr-text" className={input} rows={3} value={trText} onChange={(e) => setTrText(e.target.value)} />
+          <textarea className={`${input} mt-3`} rows={3} value={trText} onChange={(e) => setTrText(e.target.value)} />
           <div className="flex gap-2 mt-3">
-            <select
-              className={input}
-              aria-label="Translate to"
-              value={trTarget}
-              onChange={(e) => setTrTarget(e.target.value)}
-            >
+            <select className={input} value={trTarget} onChange={(e) => setTrTarget(e.target.value)}>
               <option value="hi">Hindi</option>
               <option value="en">English</option>
               <option value="es">Spanish</option>
@@ -163,7 +153,7 @@ export const AITools: React.FC = () => {
               {busyTr ? <Loader2 className="animate-spin" /> : <Languages />} Translate
             </Button>
           </div>
-          {trOut && <p className="mt-3 form-control">{trOut}</p>}
+          {trOut && <p className="mt-3 text-sm text-slate-200 bg-slate-900/60 border border-slate-700 rounded-lg px-3 py-2">{trOut}</p>}
         </div>
       </div>
     </div>

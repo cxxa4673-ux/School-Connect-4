@@ -6,16 +6,17 @@ import { visibleLibraryItems } from '../../lib/libraryScope';
 import { setLibraryFocus } from '../../lib/libraryFocus';
 import { contentUrlFor } from '../../services/storeService';
 import { BookOpen, ExternalLink, Library } from 'lucide-react';
+import { Button } from '../ui/Button';
 
 const TYPE_CHIP: Record<string, string> = {
-  Book: 'chip chip-quiet',
-  Guide: 'chip chip-sci',
-  Notes: 'chip chip-marking',
-  'Concept Map': 'chip chip-chem',
-  'Formula Sheet': 'chip chip-quiet',
-  'Practice Set': 'chip chip-marking',
-  'Test Series': 'chip chip-chem',
-  'Revision Paper': 'chip chip-sci',
+  Book: 'bg-sky-500/15 text-sky-300 border-sky-500/30',
+  Guide: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
+  Notes: 'bg-amber-500/15 text-amber-300 border-amber-500/30',
+  'Concept Map': 'bg-fuchsia-500/15 text-fuchsia-300 border-fuchsia-500/30',
+  'Formula Sheet': 'bg-indigo-500/15 text-indigo-300 border-indigo-500/30',
+  'Practice Set': 'bg-rose-500/15 text-rose-300 border-rose-500/30',
+  'Test Series': 'bg-orange-500/15 text-orange-300 border-orange-500/30',
+  'Revision Paper': 'bg-teal-500/15 text-teal-300 border-teal-500/30',
 };
 
 /**
@@ -74,36 +75,40 @@ export const ChapterLibraryStrip: React.FC<{
   };
 
   return (
-    <div className="border-t border-[var(--line-soft)] pt-2.5">
+    <div className="border-t border-slate-800 px-3 py-2.5">
       <div className="flex flex-wrap items-center gap-2">
-        <p className="card-eyebrow mb-0 flex items-center gap-2">
-          <Library className="ic text-[var(--brand-ink)]" aria-hidden="true" />
+        <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-400">
+          <Library className="w-3.5 h-3.5" aria-hidden="true" />
           Library material
         </p>
         <div className="flex flex-wrap items-center gap-1.5">
           {forChapter.slice(0, 4).map((item: ResourceItem) => (
-            <button
-              type="button"
+            <Button variant="ghost"
               key={item.id}
+              type="button"
               // Paid/school material ka link listing me nahi hota (RLS-protected
               // table me hai) — link resolve karke kholte hain; haq na ho to
               // Library me le jate hain (wahan poori detail dikhti hai).
               onClick={() => void openItem(item)}
-              className={
-                TYPE_CHIP[item.contentType] || 'chip chip-quiet'
-              }
-            >
-              <BookOpen className="ic" aria-hidden="true" />
+              className={`inline-flex items-center gap-1.5 px-2 py-1 rounded-lg border text-xs font-semibold transition hover:brightness-125 ${
+                TYPE_CHIP[item.contentType] ||
+                'bg-slate-800 text-slate-300 border-slate-700'
+              }`} stateful>
+              <BookOpen className="w-3 h-3" aria-hidden="true" />
               {item.title}
               {(item.url || item.contentType === 'Book') && (
                 <ExternalLink className="w-3 h-3" aria-hidden="true" />
               )}
-            </button>
+            </Button>
           ))}
         </div>
-        <button type="button" className="link-more ml-auto" onClick={openLibrary}>
+        <Button variant="ghost"
+          type="button"
+          onClick={openLibrary}
+          className="ml-auto text-xs font-semibold text-emerald-300 hover:text-emerald-200 transition"
+        >
           Library me kholo ↗
-        </button>
+        </Button>
       </div>
     </div>
   );

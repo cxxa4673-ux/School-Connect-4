@@ -90,25 +90,25 @@ export const AddParentModal: React.FC<AddParentModalProps> = ({
       role="dialog"
       aria-modal="true"
       aria-label="Student parents directory"
-      className="animate-fadeIn fixed inset-0 z-50 flex items-center justify-center bg-[var(--ink)] p-4 backdrop-blur-xs"
+      className="animate-fadeIn fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-xs"
       onClick={onClose}
     >
       <div
         id="add-parent-modal-card"
-        className="w-full max-w-2xl bg-[var(--surface)] rounded-2xl shadow-2xl border border-[var(--line)] flex flex-col max-h-[90vh] overflow-hidden"
+        className="w-full max-w-2xl bg-slate-900 rounded-2xl shadow-2xl border border-slate-800 flex flex-col max-h-[90vh] overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Modal Header */}
-        <div className="px-6 py-4 bg-gradient-to-r from-[var(--brand)] to-[var(--brand)] text-[var(--ink)] flex items-center justify-between shrink-0">
+        <div className="px-6 py-4 bg-gradient-to-r from-blue-700 to-indigo-700 text-white flex items-center justify-between shrink-0">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[var(--surface)] flex items-center justify-center backdrop-blur-xs">
-              <Users className="w-5 h-5 text-[var(--ink)]" />
+            <div className="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center backdrop-blur-xs">
+              <Users className="w-5 h-5 text-white" />
             </div>
             <div>
-              <h2 className="text-lg font-bold text-[var(--ink)] leading-snug">
+              <h2 className="text-lg font-bold text-white leading-snug">
                 Student Parents Directory
               </h2>
-              <p className="text-xs text-[var(--ink-2)]">
+              <p className="text-xs text-slate-300">
                 Connect with parents over test results, syllabus progress and upcoming tests
               </p>
             </div>
@@ -125,10 +125,10 @@ export const AddParentModal: React.FC<AddParentModalProps> = ({
         </div>
 
         {/* Quick ID connect & Search */}
-        <div className="p-5 border-b border-[var(--line)] bg-[var(--bg)] space-y-3 shrink-0">
+        <div className="p-5 border-b border-slate-800/70 bg-slate-950/60 space-y-3 shrink-0">
           <form onSubmit={handleIdSubmit} className="flex gap-2">
             <div className="relative flex-1">
-              <Sparkles className="w-4 h-4 text-[var(--brand-ink)] absolute left-3 top-1/2 -translate-y-1/2" />
+              <Sparkles className="w-4 h-4 text-indigo-400 absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 id="parent-unique-id-input"
                 type="text"
@@ -138,7 +138,7 @@ export const AddParentModal: React.FC<AddParentModalProps> = ({
                   if (feedback) setFeedback(null);
                 }}
                 placeholder="Enter Parent ID or Student ID (e.g. SC-PAR-1102 or SC-STU-4821)"
-                className="w-full pl-9 pr-3 py-2 text-sm bg-[var(--bg)] text-[var(--ink)] placeholder:text-[var(--muted)] border border-[var(--line)] rounded-xl focus:outline-none focus:ring-2 focus:ring-[color:var(--brand)] font-mono"
+                className="w-full pl-9 pr-3 py-2 text-sm bg-slate-950 text-slate-100 placeholder-slate-500 border border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 font-mono"
               />
             </div>
             <Button id="add-parent-by-id-btn" type="submit" variant="primary" loading={connecting} className="shrink-0">
@@ -151,14 +151,14 @@ export const AddParentModal: React.FC<AddParentModalProps> = ({
             <div
               className={`p-2.5 rounded-lg text-xs font-medium flex items-center gap-2 ${
                 feedback.type === 'success'
-                  ? 'bg-[var(--brand-soft)] text-[var(--brand-ink)] border border-[var(--brand)]'
-                  : 'bg-[var(--accent-soft)] text-[var(--danger)] border border-[var(--danger)]'
+                  ? 'bg-emerald-950/60 text-emerald-300 border border-emerald-500/30'
+                  : 'bg-rose-950/60 text-rose-300 border border-rose-500/30'
               }`}
             >
               {feedback.type === 'success' ? (
-                <CheckCircle2 className="w-4 h-4 text-[var(--brand-ink)] shrink-0" />
+                <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
               ) : (
-                <ShieldCheck className="w-4 h-4 text-[var(--danger)] shrink-0" />
+                <ShieldCheck className="w-4 h-4 text-rose-400 shrink-0" />
               )}
               {feedback.message}
             </div>
@@ -173,14 +173,14 @@ export const AddParentModal: React.FC<AddParentModalProps> = ({
           {isDemoAccount && (
           <div className="flex flex-col sm:flex-row gap-2.5 pt-1">
             <div className="relative flex-1">
-              <Search className="w-4 h-4 text-[var(--muted)] absolute left-3 top-1/2 -translate-y-1/2" />
+              <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 id="search-parent-input"
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search by student name, parent name, or roll no..."
-                className="w-full pl-9 pr-3 py-1.5 text-xs bg-[var(--bg)] text-[var(--ink)] placeholder:text-[var(--muted)] border border-[var(--line)] rounded-lg focus:outline-none focus:ring-1 focus:ring-[color:var(--brand)]"
+                className="w-full pl-9 pr-3 py-1.5 text-xs bg-slate-950 text-slate-100 placeholder-slate-500 border border-slate-800 rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500"
               />
             </div>
 
@@ -205,10 +205,10 @@ export const AddParentModal: React.FC<AddParentModalProps> = ({
         {/* Directory List with Prominent Student-Parent Relationship */}
         <div className="flex-1 overflow-y-auto p-5 space-y-3">
           <div className="flex items-center justify-between pb-1">
-            <span className="text-xs font-semibold text-[var(--muted)] uppercase tracking-wider">
+            <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider">
               Student &amp; Parent Mapping ({filteredItems.length})
             </span>
-            <span className="text-xs text-[var(--muted)]">
+            <span className="text-xs text-slate-400">
               Respective Student info linked to each parent
             </span>
           </div>
@@ -221,7 +221,7 @@ export const AddParentModal: React.FC<AddParentModalProps> = ({
               <div
                 key={item.id}
                 id={`parent-card-${item.id}`}
-                className="bg-[var(--bg)] border border-[var(--line)] hover:border-[var(--brand)] rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 transition-all shadow-xs hover:shadow-sm"
+                className="bg-slate-950/60 border border-slate-800 hover:border-indigo-500/60 rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 transition-all shadow-xs hover:shadow-sm"
               >
                 <div className="flex items-start sm:items-center gap-3 min-w-0">
                   {/* Parent Avatar */}
@@ -230,15 +230,15 @@ export const AddParentModal: React.FC<AddParentModalProps> = ({
                       src={item.parentAvatar}
                       alt={item.parentName}
                       referrerPolicy="no-referrer"
-                      className="w-11 h-11 rounded-xl object-cover border border-[var(--line)]"
+                      className="w-11 h-11 rounded-xl object-cover border border-slate-800"
                     />
                     <span
-                      className={`absolute -bottom-1 -right-1 w-3 h-3 rounded-full border-2 border-[var(--line)] ${
+                      className={`absolute -bottom-1 -right-1 w-3 h-3 rounded-full border-2 border-slate-900 ${
                         item.status === 'Online'
-                          ? 'bg-[var(--brand-fill)]'
+                          ? 'bg-emerald-500'
                           : item.status === 'Active today'
-                          ? 'bg-[var(--brand-fill)]'
-                          : 'bg-[var(--surface-2)]'
+                          ? 'bg-blue-400'
+                          : 'bg-slate-500'
                       }`}
                     />
                   </div>
@@ -246,42 +246,42 @@ export const AddParentModal: React.FC<AddParentModalProps> = ({
                   {/* Parent & Respective Student Details */}
                   <div className="min-w-0">
                     <div className="flex items-center gap-2 flex-wrap">
-                      <h4 className="text-sm font-bold text-[var(--ink)]">
+                      <h4 className="text-sm font-bold text-slate-100">
                         {item.parentName}
                       </h4>
-                      <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-[var(--brand-soft)] text-[var(--brand-ink)] border border-[var(--brand)]">
+                      <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-blue-950/60 text-blue-300 border border-blue-500/30">
                         {item.parentRelation}
                       </span>
-                      <span className="text-xs font-mono text-[var(--muted)] bg-[var(--surface-2)] px-1.5 py-0.2 rounded">
+                      <span className="text-xs font-mono text-slate-400 bg-slate-800 px-1.5 py-0.2 rounded">
                         {item.parentSchoolConnectId}
                       </span>
                     </div>
 
                     {/* Respective Student Highlight Box */}
-                    <div className="mt-1.5 bg-[var(--brand-soft)] border border-[var(--brand)] rounded-lg px-2.5 py-1.5 flex items-center gap-2.5 flex-wrap">
+                    <div className="mt-1.5 bg-indigo-950/60 border border-indigo-500/25 rounded-lg px-2.5 py-1.5 flex items-center gap-2.5 flex-wrap">
                       <div className="flex items-center gap-1.5">
                         <img
                           src={item.studentAvatar}
                           alt={item.studentName}
                           referrerPolicy="no-referrer"
-                          className="w-5 h-5 rounded-full object-cover border border-[var(--brand)]"
+                          className="w-5 h-5 rounded-full object-cover border border-indigo-500/30"
                         />
                         {/* this name was indigo-950 on
                             an indigo-950/60 panel — about 1.1:1, effectively
                             invisible. It is a person's name, so it takes the ramp's
                             strong step. */}
-                        <span className="text-xs font-semibold text-[var(--ink)]">
+                        <span className="text-xs font-semibold text-slate-100">
                           {item.studentName}
                         </span>
                       </div>
-                      <span className="text-[var(--ink-2)]">•</span>
-                      <span className="text-xs text-[var(--brand-ink)] font-medium">
+                      <span className="text-slate-300">•</span>
+                      <span className="text-xs text-indigo-300 font-medium">
                         {item.standardClass} ({item.rollNo})
                       </span>
                       {item.lastTestScore && (
                         <>
-                          <span className="text-[var(--ink-2)]">•</span>
-                          <span className="text-xs font-medium text-[var(--brand-ink)] flex items-center gap-0.5">
+                          <span className="text-slate-300">•</span>
+                          <span className="text-xs font-medium text-emerald-300 flex items-center gap-0.5">
                             <Award className="w-3 h-3" />
                             {item.lastTestScore}
                           </span>
@@ -289,8 +289,8 @@ export const AddParentModal: React.FC<AddParentModalProps> = ({
                       )}
                       {item.attendanceRate && (
                         <>
-                          <span className="text-[var(--ink-2)]">•</span>
-                          <span className="text-xs font-medium text-[var(--brand-ink)] flex items-center gap-0.5">
+                          <span className="text-slate-300">•</span>
+                          <span className="text-xs font-medium text-blue-300 flex items-center gap-0.5">
                             <CalendarCheck className="w-3 h-3" />
                             {item.attendanceRate} Attd
                           </span>
@@ -298,13 +298,13 @@ export const AddParentModal: React.FC<AddParentModalProps> = ({
                       )}
                     </div>
 
-                    <div className="flex items-center gap-3 mt-1 text-xs text-[var(--muted)]">
+                    <div className="flex items-center gap-3 mt-1 text-xs text-slate-400">
                       <span className="flex items-center gap-1">
-                        <Phone className="w-3 h-3 text-[var(--muted)]" />
+                        <Phone className="w-3 h-3 text-slate-400" />
                         {item.parentPhone}
                       </span>
                       <span>•</span>
-                      <span className="font-medium text-[var(--ink-2)]">{item.batchName}</span>
+                      <span className="font-medium text-slate-300">{item.batchName}</span>
                     </div>
                   </div>
                 </div>
@@ -336,14 +336,14 @@ export const AddParentModal: React.FC<AddParentModalProps> = ({
           })}
 
           {filteredItems.length === 0 && (
-            <div className="py-12 text-center text-[var(--muted)] text-xs">
+            <div className="py-12 text-center text-slate-400 text-xs">
               No parent found matching the search criteria. Try a different query or switch class.
             </div>
           )}
         </div>
 
         {/* Modal Footer */}
-        <div className="px-6 py-3 bg-[var(--bg)] border-t border-[var(--line)] flex items-center justify-between text-xs text-[var(--muted)]">
+        <div className="px-6 py-3 bg-slate-950/60 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
           <span>Teacher-Parent Academic Link</span>
           <Button variant="secondary" onClick={onClose}>
             Close

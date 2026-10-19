@@ -62,8 +62,8 @@ export const AudioPlayerBubble: React.FC<AudioPlayerBubbleProps> = ({ duration =
       <div
         className={`p-3 rounded-2xl flex items-center gap-3 w-full max-w-xs ${
           isMine
-            ? 'bg-[var(--brand-soft)] border border-[var(--line)] text-[var(--ink)]'
-            : 'bg-[var(--surface-2)] border border-[var(--line)] text-[var(--ink-2)]'
+            ? 'bg-white/12 border border-white/20 text-white'
+            : 'bg-slate-900/60 border border-slate-700 text-slate-100'
         }`}
       >
         <span className="flex items-center gap-1 text-xs font-mono shrink-0 opacity-80">
@@ -80,8 +80,8 @@ export const AudioPlayerBubble: React.FC<AudioPlayerBubbleProps> = ({ duration =
     <div
       className={`p-3 rounded-2xl flex items-center gap-3 w-full max-w-xs ${
         isMine
-          ? 'bg-[var(--brand-soft)] border border-[var(--line)] text-[var(--ink)]'
-          : 'bg-[var(--surface-2)] border border-[var(--line)] text-[var(--ink-2)]'
+          ? 'bg-white/12 border border-white/20 text-white'
+          : 'bg-slate-900/60 border border-slate-700 text-slate-100'
       }`}
     >
       {/* Play/Pause Button */}
@@ -90,8 +90,8 @@ export const AudioPlayerBubble: React.FC<AudioPlayerBubbleProps> = ({ duration =
         onClick={togglePlay}
         className={`w-9 h-9 rounded-full flex items-center justify-center shrink-0 shadow-md transition transform active:scale-95 ${
           isMine
-            ? 'bg-[var(--brand-fill)] text-[var(--on-brand)] hover:bg-[var(--brand-strong)]'
-            : 'bg-[var(--surface)] text-[var(--brand-ink)] border border-[var(--line-2)] hover:bg-[var(--surface-3)]'
+            ? 'bg-white text-indigo-700 hover:bg-indigo-50'
+            : 'bg-indigo-600 text-white hover:bg-indigo-500'
         }`} stateful>
         {isPlaying ? <Pause className="w-4 h-4 fill-current" /> : <Play className="w-4 h-4 fill-current ml-0.5" />}
       </Button>
@@ -109,11 +109,11 @@ export const AudioPlayerBubble: React.FC<AudioPlayerBubbleProps> = ({ duration =
                 className={`w-1 rounded-full transition-all duration-150 ${
                   isPlayed
                     ? isMine
-                      ? 'bg-[var(--brand-fill)]'
-                      : 'bg-[var(--brand)]'
+                      ? 'bg-white'
+                      : 'bg-indigo-400'
                     : isMine
-                    ? 'bg-[var(--line-2)]'
-                    : 'bg-[var(--line)]'
+                    ? 'bg-white/35'
+                    : 'bg-slate-600'
                 }`}
               />
             );

@@ -18,18 +18,18 @@ export const AuthModal: React.FC = () => {
   if (!isAuthModalOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center overflow-hidden bg-[var(--ink)] p-0 backdrop-blur-sm select-none sm:items-center sm:overflow-y-auto sm:p-4">
-      <AccessibleDialog aria-label="School-Connect Account" onClose={() => setIsAuthModalOpen(false)} dismissible className="safe-area-pb max-h-[92dvh] w-full max-w-lg overflow-y-auto rounded-t-2xl border border-[var(--line)] bg-[var(--surface)] p-4 space-y-5 shadow-2xl animate-scaleUp sm:my-auto sm:max-h-none sm:rounded-2xl sm:p-6">
-        <div className="mx-auto -mt-1 h-1 w-10 rounded-full bg-[var(--surface-2)] sm:hidden" aria-hidden="true" />
+    <div className="fixed inset-0 z-50 flex items-end justify-center overflow-hidden bg-black/80 p-0 backdrop-blur-sm select-none sm:items-center sm:overflow-y-auto sm:p-4">
+      <AccessibleDialog aria-label="School-Connect Account" onClose={() => setIsAuthModalOpen(false)} dismissible className="safe-area-pb max-h-[92dvh] w-full max-w-lg overflow-y-auto rounded-t-2xl border border-slate-700 bg-slate-900 p-4 space-y-5 shadow-2xl animate-scaleUp sm:my-auto sm:max-h-none sm:rounded-2xl sm:p-6">
+        <div className="mx-auto -mt-1 h-1 w-10 rounded-full bg-slate-600 sm:hidden" aria-hidden="true" />
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-[var(--line)] pb-3">
+        <div className="flex items-center justify-between border-b border-slate-800 pb-3">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-[var(--brand-fill)] flex items-center justify-center text-[var(--on-brand)] font-bold text-sm">
+            <div className="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center text-white font-bold text-sm">
               SC
             </div>
             <div>
-              <h2 className="text-sm font-bold text-[var(--ink)]">School-Connect Account</h2>
-              <span className="text-xs text-[var(--muted)]">Create account or sign in</span>
+              <h2 className="text-sm font-bold text-white">School-Connect Account</h2>
+              <span className="text-xs text-slate-400">Create account or sign in</span>
             </div>
           </div>
           <Button variant="ghost" onClick={() => setIsAuthModalOpen(false)} aria-label="Close">

@@ -219,6 +219,13 @@ describe('9.5 — a STUDENT can reach a teacher (was N-1/N-2)', () => {
     });
     await waitForViewSettled();
 
+    // The messenger's single Add control opens a menu; open it the way a
+    // student would before reading the actions it offers.
+    const addCtl = document.querySelector('#chat-add-btn') as HTMLButtonElement | null;
+    expect(addCtl, 'chat must offer an Add control').toBeTruthy();
+    fireEvent.click(addCtl!);
+    await settle(250);
+
     const all = Array.from(document.querySelectorAll('button')).map(accName);
     // N-2: a student adds CLASSMATES, not students.
     expect(all.some((n) => /Add Classmate/i.test(n)), 'a student must see "Add Classmate"').toBe(true);
