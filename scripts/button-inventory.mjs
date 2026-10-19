@@ -77,10 +77,6 @@ const TEMPLATE_BUTTON_CLASSES = [
   'card-media',
   'brand',
   'gb-',
-  // The student shell's own scrim: same off-canvas dismissal target as the
-  // faculty desk's `gb-scrim`, renamed so a learner screen carries no faculty
-  // template identifier (see portalScope.test.ts).
-  'stu-scrim',
 ];
 
 const SHARED_BUTTON_HOSTS = new Set([

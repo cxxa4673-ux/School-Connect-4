@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { AudioLines, Image as ImageIcon, Languages, Loader2, Sparkles } from 'lucide-react';
 import { freeaiTts, freeaiImage, freeaiTranslate } from '../../services/freeaiService';
-import { AIStudyTools } from './AIStudyTools';
+import { AIStudyToolsClassic as AIStudyTools } from './AIStudyToolsClassic';
 import { isDevPanelEnabled } from '../../lib/devPanel';
 import { AI_UNAVAILABLE, displayError } from '../../lib/userFacingError';
 import { Button } from '../ui/Button';

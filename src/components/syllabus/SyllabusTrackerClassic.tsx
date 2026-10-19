@@ -6,9 +6,9 @@ import { examTargetLabel } from '../../lib/examSchedule';
 import { subjectsForExam } from '../../lib/subjectScope';
 import { examMatches } from '../../lib/pyqExamMatch';
 import { BookOpen, CircleCheck as CheckCircle2, Sparkles, Layers, ChevronDown, ChevronUp, User, Users, Heart, GraduationCap, MessageSquare, ShieldAlert, ArrowRight, RefreshCw, Search, Plus, Trash2, Edit2, X, FileText, Check, Flame } from 'lucide-react';
-import { ChapterLibraryStrip } from '../study/ChapterLibraryStrip';
+import { ChapterLibraryStripClassic as ChapterLibraryStrip } from '../study/ChapterLibraryStripClassic';
 import { primarySubject } from '../../lib/teacherSubject';
-import { ChapterLinks } from '../study/ChapterLinks';
+import { ChapterLinksClassic as ChapterLinks } from '../study/ChapterLinksClassic';
 import { Button } from '../ui/Button';
 
 export const SyllabusTracker: React.FC = () => {

@@ -9,7 +9,7 @@ import { useStudy } from '../../context/StudyContext';
 import { usePreparation } from '../../context/PreparationContext';
 import { useChapterKnowledge } from '../../data/chapterKnowledge';
 import { useExamChapterScope } from '../../lib/useExamChapterScope';
-import { ExamScopeNotice } from './ExamScopeNotice';
+import { ExamScopeNoticeClassic as ExamScopeNotice } from './ExamScopeNoticeClassic';
 import { examTargetLabel } from '../../lib/examSchedule';
 import { buildChapterDeck, latestWrongAnswers } from '../../lib/revisionContent';
 import { consumeRevisionOpen, LAST_DECK_KEY, type RevisionTab } from '../../lib/studyHandoff';

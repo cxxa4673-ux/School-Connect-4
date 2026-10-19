@@ -35,9 +35,9 @@ import {
 import { ncertSubjectsForClass } from '../../lib/ncertScope';
 import { useExamBundledFilter } from '../../lib/useExamChapterScope';
 import { useChapterKnowledge } from '../../data/chapterKnowledge';
-import { ExamScopeNotice } from './ExamScopeNotice';
+import { ExamScopeNoticeClassic as ExamScopeNotice } from './ExamScopeNoticeClassic';
 import { orderShelvesByUsage, readShelfUsage, recordShelfUse } from '../../lib/shelfUsage';
-import { LibraryManage } from './LibraryManage';
+import { LibraryManageClassic as LibraryManage } from './LibraryManageClassic';
 import { Button } from '../ui/Button';
 
 /**

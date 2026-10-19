@@ -83,16 +83,16 @@ const ICONS: Record<StudyToolId, React.ComponentType<{ className?: string }>> = 
   eli5: Smile,
 };
 
-const cardCls = 'bg-slate-800/70 border border-slate-700/60 rounded-2xl backdrop-blur';
+const cardCls = 'bg-[var(--surface-2)] border border-[var(--line)] rounded-2xl backdrop-blur';
 const inputCls =
-  'w-full bg-slate-900/60 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-slate-200 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition';
+  'w-full bg-[var(--surface)] border border-[var(--line)] rounded-xl px-3 py-2.5 text-sm text-[var(--ink)] placeholder:text-[var(--muted)] focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition';
 
 // Every study tool is one option in the same selector, not a different kind
 // of button. Keeping a single geometry here prevents long names/descriptions
 // (for example “Step-by-Step Solve”) from creating a visibly uneven picker.
 const toolTileCls =
   'relative h-full min-h-28 w-full flex-col items-start justify-start rounded-2xl border border-transparent p-3 text-left transition-[background-color,box-shadow]';
-const labelCls = 'block text-slate-400 mb-1.5 text-xs font-semibold uppercase tracking-wide';
+const labelCls = 'block text-[var(--muted)] mb-1.5 text-xs font-semibold uppercase tracking-wide';
 
 const KNOWN_SUBJECTS: SubjectName[] = ['Physics', 'Chemistry', 'Mathematics', 'Biology'];
 const toFlashcardSubject = (value: string): SubjectName | 'General' =>
@@ -127,7 +127,7 @@ function QuizView({ questions }: { questions: StudyQuizQuestion[] }) {
   return (
     <div className="space-y-4">
       <div>
-        <div className="flex items-center justify-between text-xs text-slate-400 mb-1.5">
+        <div className="flex items-center justify-between text-xs text-[var(--muted)] mb-1.5">
           <span>
             {attempted} / {questions.length} attempted
           </span>
@@ -136,12 +136,12 @@ function QuizView({ questions }: { questions: StudyQuizQuestion[] }) {
             initial={reduceMotion ? undefined : { scale: 1 }}
             animate={reduceMotion ? undefined : { scale: [1, 1.18, 1] }}
             transition={{ duration: 0.35 }}
-            className="font-bold text-slate-100"
+            className="font-bold text-[var(--ink)]"
           >
             Score: {score}/{attempted || 0}
           </motion.span>
         </div>
-        <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-700/70">
+        <div className="h-1.5 w-full overflow-hidden rounded-full bg-[var(--surface-3)]">
           <motion.div
             className="h-full rounded-full bg-gradient-to-r from-emerald-500 to-blue-500"
             initial={{ width: 0 }}
@@ -162,8 +162,8 @@ function QuizView({ questions }: { questions: StudyQuizQuestion[] }) {
             transition={{ delay: reduceMotion ? 0 : qi * 0.05, duration: 0.3 }}
             className={`${cardCls} p-4`}
           >
-            <div className="text-sm font-semibold text-slate-100 mb-3">
-              <span className="text-slate-500 mr-1.5">Q{qi + 1}.</span>
+            <div className="text-sm font-semibold text-[var(--ink)] mb-3">
+              <span className="text-[var(--muted)] mr-1.5">Q{qi + 1}.</span>
               {renderRichText(q.question)}
             </div>
             <div className="grid gap-2 sm:grid-cols-2">
@@ -172,12 +172,12 @@ function QuizView({ questions }: { questions: StudyQuizQuestion[] }) {
                 const isChosen = chosen === oi;
                 const reveal = answered;
                 const tone = !reveal
-                  ? 'border-slate-700 hover:border-blue-400 text-slate-300'
+                  ? 'border-[var(--line)] hover:border-blue-400 text-[var(--ink-2)]'
                   : isCorrect
-                  ? 'border-emerald-500 bg-emerald-500/10 text-emerald-200'
+                  ? 'border-[var(--brand)] bg-[var(--ok-soft)] text-[var(--brand-ink)]'
                   : isChosen
-                  ? 'border-rose-500 bg-rose-500/10 text-rose-200'
-                  : 'border-slate-800 text-slate-500';
+                  ? 'border-[var(--danger)] bg-[var(--accent-soft)] text-[var(--danger)]'
+                  : 'border-[var(--line)] text-[var(--muted)]';
                 return (
                   <Button
                     stateful
@@ -194,9 +194,9 @@ function QuizView({ questions }: { questions: StudyQuizQuestion[] }) {
                     transition={reveal && isChosen && !reduceMotion ? { duration: 0.35, ease: 'easeOut' } : buttonSpring}
                     className={`text-left text-sm rounded-xl border px-3 py-2.5 transition-colors ${tone}`}
                   >
-                    <span className="font-semibold mr-2 text-slate-500">{String.fromCharCode(65 + oi)}.</span>
+                    <span className="font-semibold mr-2 text-[var(--muted)]">{String.fromCharCode(65 + oi)}.</span>
                     {renderRichText(opt)}
-                    {reveal && isCorrect && <Check className="inline w-4 h-4 ml-1.5 text-emerald-400" />}
+                    {reveal && isCorrect && <Check className="inline w-4 h-4 ml-1.5 text-[var(--brand-ink)]" />}
                   </Button>
                 );
               })}
@@ -209,10 +209,10 @@ function QuizView({ questions }: { questions: StudyQuizQuestion[] }) {
                   animate={reduceMotion ? { opacity: 1 } : { opacity: 1, height: 'auto' }}
                   exit={reduceMotion ? { opacity: 0 } : { opacity: 0, height: 0 }}
                   transition={{ duration: 0.25 }}
-                  className="overflow-hidden text-xs text-slate-400"
+                  className="overflow-hidden text-xs text-[var(--muted)]"
                 >
-                  <div className="mt-3 border-t border-slate-700 pt-2.5">
-                    <span className="font-semibold text-slate-300">Explanation: </span>
+                  <div className="mt-3 border-t border-[var(--line)] pt-2.5">
+                    <span className="font-semibold text-[var(--ink-2)]">Explanation: </span>
                     {renderRichText(q.explanation)}
                   </div>
                 </motion.div>
@@ -274,24 +274,24 @@ function FlashcardsView({
                 {/* Front */}
                 <div
                   style={{ backfaceVisibility: 'hidden' }}
-                  className={`absolute inset-0 ${cardCls} p-4 flex flex-col justify-between hover:border-blue-500/60`}
+                  className={`absolute inset-0 ${cardCls} p-4 flex flex-col justify-between hover:border-[var(--brand)]`}
                 >
-                  <p className="text-sm font-semibold text-slate-100">{renderRichText(card.front)}</p>
-                  <p className="text-xs text-slate-500">Tap to reveal answer ↻</p>
+                  <p className="text-sm font-semibold text-[var(--ink)]">{renderRichText(card.front)}</p>
+                  <p className="text-xs text-[var(--muted)]">Tap to reveal answer ↻</p>
                 </div>
                 {/* Back */}
                 <div
                   style={{ backfaceVisibility: 'hidden', transform: 'rotateY(180deg)' }}
-                  className={`absolute inset-0 ${cardCls} p-4 flex flex-col justify-center border-blue-500/50`}
+                  className={`absolute inset-0 ${cardCls} p-4 flex flex-col justify-center border-[var(--brand)]`}
                 >
-                  <p className="text-sm leading-relaxed text-slate-200">{renderRichText(card.back)}</p>
+                  <p className="text-sm leading-relaxed text-[var(--ink)]">{renderRichText(card.back)}</p>
                   {card.formula && (
-                    <p className="mt-2 text-xs text-emerald-300">{renderRichText(card.formula)}</p>
+                    <p className="mt-2 text-xs text-[var(--brand-ink)]">{renderRichText(card.formula)}</p>
                   )}
                 </div>
               </Button>
             </div>
-            <span className="mt-2 inline-block rounded-full bg-slate-900/70 border border-slate-700 px-2 py-0.5 text-xs font-semibold text-slate-400">
+            <span className="mt-2 inline-block rounded-full bg-[var(--surface)] border border-[var(--line)] px-2 py-0.5 text-xs font-semibold text-[var(--muted)]">
               {card.difficulty || 'Frequently Asked'}
             </span>
           </StaggerItem>
@@ -310,7 +310,7 @@ function FlashcardsView({
               initial={{ opacity: 0, x: -8 }}
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0 }}
-              className="inline-flex flex-wrap items-center gap-2 text-xs text-emerald-300"
+              className="inline-flex flex-wrap items-center gap-2 text-xs text-[var(--brand-ink)]"
               data-testid="flashcards-saved-banner"
             >
               {saved} cards saved{autoSavedDeck ? ` to “${autoSavedDeck}”` : ''} — available in Revision Hub.
@@ -318,7 +318,7 @@ function FlashcardsView({
                 <Button variant="ghost"
                   type="button"
                   onClick={onOpenDeck}
-                  className="rounded-full border border-emerald-500/40 bg-emerald-600/20 px-2.5 py-0.5 text-xs font-bold text-emerald-100 hover:bg-emerald-600/30"
+                  className="chip chip-emerald"
                 >
                   Open in Revision Hub
                 </Button>
@@ -352,7 +352,7 @@ function ResultSkeleton({ elapsedSeconds = 0 }: { elapsedSeconds?: number }) {
         again and cancelling the very answer that was about to arrive. A counted
         timer plus an honest expectation keeps them waiting.
       */}
-      <p className="text-xs text-slate-400">
+      <p className="text-xs text-[var(--muted)]">
         {elapsedSeconds < 6
           ? 'Sawal padh raha hai…'
           : elapsedSeconds < 20
@@ -360,10 +360,10 @@ function ResultSkeleton({ elapsedSeconds = 0 }: { elapsedSeconds?: number }) {
           : `Bade sawal me time lagta hai — ${elapsedSeconds}s ho gaye, kuch aur second ruko (tab band kar dein to answer aa hi nahi payega).`}
       </p>
       {[100, 92, 78, 60].map((width, i) => (
-        <div key={i} className="relative h-3 overflow-hidden rounded bg-slate-700/50" style={{ width: `${width}%` }}>
+        <div key={i} className="relative h-3 overflow-hidden rounded bg-[var(--surface-3)]" style={{ width: `${width}%` }}>
           {!reduceMotion && (
             <motion.div
-              className="absolute inset-0 bg-gradient-to-r from-transparent via-slate-500/40 to-transparent"
+              className="absolute inset-0 bg-gradient-to-r from-transparent via-[var(--line-2)] to-transparent"
               initial={{ x: '-100%' }}
               animate={{ x: '100%' }}
               transition={{ repeat: Infinity, duration: 1.3, ease: 'linear', delay: i * 0.12 }}
@@ -781,22 +781,22 @@ export const AIStudyTools: React.FC = () => {
     <PageLoadFade className="space-y-5">
       {/* Header */}
       <motion.div
-        className="relative overflow-hidden rounded-2xl border border-slate-700/60 bg-gradient-to-br from-blue-600/20 via-slate-800/60 to-purple-600/20 p-5"
+        className="card-desk relative overflow-hidden"
         initial={reduceMotion ? undefined : { opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4 }}
       >
-        <h2 className="relative text-xl font-extrabold text-white flex items-center gap-2">
+        <h2 className="relative text-xl font-extrabold text-[var(--ink)] flex items-center gap-2">
           <motion.span
             animate={reduceMotion ? undefined : { rotate: [0, 12, -8, 0] }}
             transition={{ repeat: Infinity, duration: 5, ease: 'easeInOut' }}
             className="inline-flex"
           >
-            <Sparkles className="text-blue-300" />
+            <Sparkles className="text-[var(--brand-ink)]" />
           </motion.span>
           AI Study Tools
         </h2>
-        <p className="relative text-sm text-slate-300 mt-1.5">
+        <p className="relative text-sm text-[var(--ink-2)] mt-1.5">
           {currentUser?.role === 'parent'
             ? `${childDisplayName} ke liye subject, level aur topic chuno — Explain, Quiz, Notes, Flashcards jaise tools se turant study material ban jayega, jise aap bachche ke saath revise kar sakte ho.`
             : 'Topic likho — subject Auto rahega, ya khud subject aur level chuno — Explain, Quiz, Notes, Flashcards jaise tools se turant study material ban jayega.'}
@@ -804,17 +804,17 @@ export const AIStudyTools: React.FC = () => {
         {currentUser && (
           <div className="relative mt-3 flex flex-wrap gap-1.5 text-xs">
             {currentUser.standardClass && (
-              <span className="rounded-full bg-slate-900/70 border border-slate-700 px-2.5 py-1 text-slate-300">
+              <span className="rounded-full bg-[var(--surface)] border border-[var(--line)] px-2.5 py-1 text-[var(--ink-2)]">
                 {currentUser.standardClass}
               </span>
             )}
             {currentUser.targetExam && (
-              <span className="rounded-full bg-slate-900/70 border border-slate-700 px-2.5 py-1 text-slate-300">
+              <span className="rounded-full bg-[var(--surface)] border border-[var(--line)] px-2.5 py-1 text-[var(--ink-2)]">
                 {currentUser.targetExam}
               </span>
             )}
             {subjects.length > 0 && (
-              <span className="rounded-full bg-slate-900/70 border border-slate-700 px-2.5 py-1 text-slate-400">
+              <span className="rounded-full bg-[var(--surface)] border border-[var(--line)] px-2.5 py-1 text-[var(--muted)]">
                 {subjects.length} subjects on file
               </span>
             )}
@@ -849,8 +849,8 @@ export const AIStudyTools: React.FC = () => {
                 transition={cardSpring}
                 className={`${toolTileCls} ${
                   active
-                    ? 'bg-blue-600/15 shadow-md shadow-blue-900/20'
-                    : 'bg-slate-800/50 shadow-sm shadow-slate-950/5 hover:bg-slate-800/75 hover:shadow-md'
+                    ? 'bg-[var(--brand-fill)]/15 shadow-md shadow-blue-900/20'
+                    : 'bg-[var(--surface-2)] hover:bg-[var(--surface-3)]'
                 }`}
               >
                 {active && (
@@ -865,10 +865,10 @@ export const AIStudyTools: React.FC = () => {
                   whileHover={reduceMotion ? undefined : { rotate: [0, -10, 10, 0] }}
                   transition={{ duration: 0.4 }}
                 >
-                  <Icon className={`w-4 h-4 ${active ? 'text-blue-300' : 'text-slate-400'}`} />
+                  <Icon className={`w-4 h-4 ${active ? 'text-[var(--brand-ink)]' : 'text-[var(--muted)]'}`} />
                 </motion.span>
-                <p className={`text-sm font-bold ${active ? 'text-white' : 'text-slate-200'}`}>{t.label}</p>
-                <p className="text-xs text-slate-400 mt-0.5 leading-snug">{t.hint}</p>
+                <p className={`text-sm font-bold ${active ? 'text-[var(--ink)]' : 'text-[var(--ink)]'}`}>{t.label}</p>
+                <p className="text-xs text-[var(--muted)] mt-0.5 leading-snug">{t.hint}</p>
               </Button>
             </StaggerItem>
           );
@@ -948,7 +948,7 @@ export const AIStudyTools: React.FC = () => {
                 </motion.select>
               )}
             </AnimatePresence>
-            <p className="mt-1.5 text-xs text-slate-500">
+            <p className="mt-1.5 text-xs text-[var(--muted)]">
               Auto mein AI har question se subject pehchanega. Aap chahein to khud bhi chun sakte hain.
             </p>
           </div>
@@ -1043,12 +1043,12 @@ export const AIStudyTools: React.FC = () => {
         {aiStatus && !aiStatus.configured && (
           <p
             role="status"
-            className="rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs leading-relaxed text-amber-200"
+            className="rounded-lg border border-[var(--line-2)] bg-[var(--warn-soft)]/10 px-3 py-2 text-xs leading-relaxed text-[var(--warn-ink)]"
           >
             {isDevPanelEnabled() ? (
               <>
                 AI is server par abhi configured nahi hai — Generate dabane par jawab nahi aayega. Admin ko
-                <code className="mx-1 font-mono text-amber-100">FREEAI_API_KEY</code> (ya GEMINI_API_KEY / NVIDIA_API_KEY)
+                <code className="mx-1 font-mono text-[var(--warn-ink)]">FREEAI_API_KEY</code> (ya GEMINI_API_KEY / NVIDIA_API_KEY)
                 .env me set karke server restart karna hoga.
               </>
             ) : (
@@ -1080,8 +1080,8 @@ export const AIStudyTools: React.FC = () => {
             }}
           />
           {/* Quick starts — built from the student's own subject, not a fixed list */}
-          <div className="mt-2 flex flex-wrap items-center gap-1.5">
-            <span className="text-xs text-slate-500">Try:</span>
+          <div className="ai-study-examples mt-2 flex flex-wrap items-center gap-1.5">
+            <span className="text-xs text-[var(--muted)]">Try:</span>
             {examples.map((example) => (
               <Button
                 variant="ghost"
@@ -1099,12 +1099,12 @@ export const AIStudyTools: React.FC = () => {
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="ai-study-actions flex flex-wrap items-center gap-3">
           {tool.countable && (
-            <label className="flex items-center gap-2 text-xs text-slate-400">
+            <label className="flex items-center gap-2 text-xs text-[var(--muted)]">
               {tool.kind === 'flashcards' ? 'Cards' : 'Questions'}
               <select
-                className="bg-slate-900/60 border border-slate-700 rounded-lg px-2 py-1.5 text-sm text-slate-200"
+                className="bg-[var(--surface)] border border-[var(--line)] rounded-lg px-2 py-1.5 text-sm text-[var(--ink)]"
                 value={count}
                 onChange={(e) => setCount(Number(e.target.value))}
               >
@@ -1152,7 +1152,7 @@ export const AIStudyTools: React.FC = () => {
               </>
             )}
           </Button>
-          <span id="ai-study-generate-help" className="text-xs text-slate-500">
+          <span id="ai-study-generate-help" className="text-xs text-[var(--muted)]">
             {!topic.trim() && !busy
               ? 'Pehle topic ya question likhein — tab Generate active hoga.'
               : 'Ctrl/Cmd + Enter se bhi chal sakta hai'}
@@ -1167,7 +1167,7 @@ export const AIStudyTools: React.FC = () => {
             initial={reduceMotion ? undefined : { opacity: 0, y: -6 }}
             animate={{ opacity: 1, y: 0 }}
             exit={reduceMotion ? undefined : { opacity: 0, y: -6 }}
-            className="rounded-xl border border-rose-500/40 bg-rose-500/10 text-rose-200 text-sm px-4 py-3"
+            className="form-warn text-sm"
             role="alert"
           >
             {error}
@@ -1188,20 +1188,20 @@ export const AIStudyTools: React.FC = () => {
             transition={{ duration: 0.35 }}
             className={`${cardCls} p-5`}
           >
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-700">
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-[var(--line)]">
               <div className="flex items-center gap-2">
-                <span className="text-sm font-bold text-white">{studyToolMeta(result.task).label}</span>
+                <span className="text-sm font-bold text-[var(--ink)]">{studyToolMeta(result.task).label}</span>
                 {result.subject && (
-                  <span className="rounded-full bg-slate-900/70 border border-slate-700 px-2 py-0.5 text-xs text-slate-300">
+                  <span className="rounded-full bg-[var(--surface)] border border-[var(--line)] px-2 py-0.5 text-xs text-[var(--ink-2)]">
                     {result.subject}
                   </span>
                 )}
                 {result.level && (
-                  <span className="rounded-full bg-slate-900/70 border border-slate-700 px-2 py-0.5 text-xs text-slate-300">
+                  <span className="rounded-full bg-[var(--surface)] border border-[var(--line)] px-2 py-0.5 text-xs text-[var(--ink-2)]">
                     {result.level}
                   </span>
                 )}
-                <span className="text-xs text-slate-500">{result.provider} · {result.model}</span>
+                <span className="text-xs text-[var(--muted)]">{result.provider} · {result.model}</span>
               </div>
               <div className="flex flex-wrap gap-1.5">
                 <Button variant="ghost" type="button" onClick={copyResult}>
@@ -1212,7 +1212,7 @@ export const AIStudyTools: React.FC = () => {
                     transition={buttonSpring}
                     className="inline-flex items-center gap-1.5"
                   >
-                    {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
+                    {copied ? <Check className="w-3.5 h-3.5 text-[var(--brand-ink)]" /> : <Copy className="w-3.5 h-3.5" />}
                     {copied ? 'Copied' : 'Copy'}
                   </motion.span>
                 </Button>
@@ -1247,7 +1247,7 @@ export const AIStudyTools: React.FC = () => {
                 that stops mid-topic looks finished, and the student revises from
                 half a chapter without knowing. */}
             {result.truncated && (
-              <p className="mb-3 rounded-lg border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-xs text-amber-200">
+              <p className="mb-3 rounded-lg border border-[var(--line-2)] bg-[var(--warn-soft)]/10 px-3 py-2 text-xs text-[var(--warn-ink)]">
                 Ye answer output limit par ruk gaya — aakhir me kuch chhoot sakta hai. Bade topic ko chhote parts me
                 poocho (ya dobara Generate karo) taaki poora answer aaye.
               </p>
@@ -1288,7 +1288,7 @@ export const AIStudyTools: React.FC = () => {
             className={`${cardCls} p-4`}
           >
             <div className="flex items-center justify-between mb-2.5">
-              <h3 className="text-xs font-bold uppercase tracking-wide text-slate-400 flex items-center gap-1.5">
+              <h3 className="text-xs font-bold uppercase tracking-wide text-[var(--muted)] flex items-center gap-1.5">
                 <History className="w-3.5 h-3.5" /> Recent
               </h3>
               <Button
@@ -1323,10 +1323,10 @@ export const AIStudyTools: React.FC = () => {
                   }}
                   // flex-col: label must sit ABOVE the topic, not beside it —
                   // the shared Button lays multiple lines out in a row.
-                  className="flex-col items-stretch text-left rounded-xl border border-slate-700 bg-slate-900/50 hover:border-blue-500 px-3 py-2 max-w-[230px]"
+                  className="flex-col items-stretch text-left rounded-xl border border-[var(--line)] bg-[var(--surface)] hover:border-[var(--brand)] px-3 py-2 max-w-[230px]"
                 >
-                  <p className="text-xs font-semibold text-slate-400">{studyToolMeta(entry.task).label}</p>
-                  <p className="text-xs text-slate-200 truncate">{entry.topic}</p>
+                  <p className="text-xs font-semibold text-[var(--muted)]">{studyToolMeta(entry.task).label}</p>
+                  <p className="text-xs text-[var(--ink)] truncate">{entry.topic}</p>
                 </Button>
               ))}
             </div>
@@ -1348,10 +1348,10 @@ export const AIStudyTools: React.FC = () => {
               animate={reduceMotion ? undefined : { y: [0, -6, 0] }}
               transition={{ repeat: Infinity, duration: 2.6, ease: 'easeInOut' }}
             >
-              <BookOpen className="w-7 h-7 text-slate-500 mb-2 mx-auto" />
+              <BookOpen className="w-7 h-7 text-[var(--muted)] mb-2 mx-auto" />
             </motion.div>
-            <p className="text-sm text-slate-300">Upar topic likho aur Generate dabao.</p>
-            <p className="text-xs text-slate-500 mt-1">
+            <p className="text-sm text-[var(--ink-2)]">Upar topic likho aur Generate dabao.</p>
+            <p className="text-xs text-[var(--muted)] mt-1">
               Subject aur level aapke profile/syllabus se aa rahe hain — chahe to naya bhi add kar sakte ho.
             </p>
           </motion.div>
@@ -1364,7 +1364,7 @@ export const AIStudyTools: React.FC = () => {
           dev copy behind isDevPanelEnabled() — this one was simply missed. It
           was also factually wrong whenever a different provider (NVIDIA/Gemini)
           actually answered. */}
-      <p className="text-xs text-slate-500 text-center flex items-center justify-center gap-1.5">
+      <p className="text-xs text-[var(--muted)] text-center flex items-center justify-center gap-1.5">
         <Plus className="w-3 h-3" />
         {isDevPanelEnabled()
           ? 'Powered by free.ai (qwen7b) — key server par surakshit hai, browser me kabhi nahi jati.'

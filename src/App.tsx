@@ -42,6 +42,7 @@ import { LEGAL_DOC_FOR_VIEW } from './data/legalContent';
 import { NO_ASSISTANT_VIEWS } from './lib/assistantVisibility';
 import { canUserAccessView } from './lib/viewRoute';
 import { preferencesManager } from './lib/preferences';
+import type { UserProfile } from './types';
 
 // Heavy / infrequently-visited views are lazy-loaded to keep the initial bundle lean.
 const StudentDashboard = lazy(() =>
@@ -67,6 +68,9 @@ const BookStore = lazy(() => import('./components/store/BookStore').then((m) => 
 // the faculty desk's embedded shop (the seller desk lives in it), so it stays
 // the teacher's body; everyone else sees the shelf they shipped with.
 const BookStoreClassic = lazy(() => import('./components/store/BookStoreClassic').then((m) => ({ default: m.BookStore })));
+const SellerPanelClassic = lazy(() =>
+  import('./components/store/SellerPanelClassic').then((m) => ({ default: m.SellerPanelClassic }))
+);
 const SellerPanel = lazy(() => import('./components/store/SellerPanel').then((m) => ({ default: m.SellerPanel })));
 const PYQExplorer = lazy(() => import('./components/pyq/PYQExplorer').then((m) => ({ default: m.PYQExplorer })));
 const TestSeriesList = lazy(() =>
@@ -280,15 +284,28 @@ const teacherInitialTab = (view: AppView) => {
 };
 
 /**
+ * Who gets the Gradebook desk — and therefore the template *bodies*.
+ *
+ * It is the same predicate the shell uses to decide the frame, deliberately:
+ * a screen and the frame around it must never disagree, or the cream page ends
+ * up holding a dark body (unreadable) or a dark page a cream one. A founder
+ * with a teaching capability opens the desk exactly like a teacher does, so the
+ * body has to follow the frame rather than the role name.
+ */
+const opensFacultyDesk = (
+  user: Pick<UserProfile, 'role' | 'instituteDesignation'> | null | undefined
+) => canUserAccessView(user, 'teacher-portal');
+
+/**
  * Maps the current AppView (and the active role) to the lazy component that
  * should fill the main content area. Called unconditionally (hooks rule).
  */
 const useActiveViewElement = (): React.ReactNode => {
   const { currentView, currentUser, platformAdmin, platformAdminPreview } = useApp();
-  // The Gradebook skin is the faculty desk's. Every shared screen below has a
-  // classic body for the other roles; a teacher (including a founder in the
-  // teaching desk) is the only one who gets the template body.
-  const isFacultyDesk = currentUser.role === 'teacher';
+  // The Gradebook skin belongs to the desk (see `opensFacultyDesk`). Every
+  // shared screen below has a classic body for everyone else, so a student,
+  // parent or guest can never be handed the faculty vocabulary.
+  const isFacultyDesk = opensFacultyDesk(currentUser);
 
   // Role gate FIRST: a URL that belongs to another role is not this user's
   // portal. `institutionViewCoverage.test.tsx` accepts the 404 card or the role
@@ -320,7 +337,7 @@ const useActiveViewElement = (): React.ReactNode => {
     case 'book-store':
       return isFacultyDesk ? <BookStore /> : <BookStoreClassic />;
     case 'seller-panel':
-      return <SellerPanel />;
+      return isFacultyDesk ? <SellerPanel /> : <SellerPanelClassic />;
     case 'cbt-engine':
     case 'cbt-live':
       return <CBTTestEngine />;
@@ -543,7 +560,9 @@ const AppShell: React.FC = () => {
   const guestLegalDoc = LEGAL_DOC_FOR_VIEW[currentView];
   if ((!isAuthenticated || needsOnboarding) && guestLegalDoc) {
     return (
-      <main className="stu-portal min-h-dvh px-4 py-6 sm:px-8">
+      // The legal pages are the classic dark surface: their body prints light
+      // text, so this frame must not hand it the cream portal palette.
+      <main className="min-h-dvh bg-slate-950 text-slate-100 px-4 py-6 sm:px-8">
         <LegalPage kind={guestLegalDoc} />
       </main>
     );
@@ -554,7 +573,8 @@ const AppShell: React.FC = () => {
   // the feature's whole point. Everything else still lands on the login gate.
   if ((!isAuthenticated || needsOnboarding) && (currentView === 'institutes' || currentView === 'institute-profile')) {
     return (
-      <main className="stu-portal min-h-dvh px-4 py-6 sm:px-8">
+      // Same for the public directory: it is the classic dark body.
+      <main className="min-h-dvh bg-slate-950 text-slate-100 px-4 py-6 sm:px-8">
         <Suspense fallback={<ViewFallback />}>
           {currentView === 'institutes' ? <PublicInstitutesView /> : <PublicInstituteProfileView />}
         </Suspense>
@@ -649,10 +669,10 @@ const AppShell: React.FC = () => {
   // refusing to paint for a non-faculty role, a blank screen). The desk's own
   // view ids stay role-gated by `canUserAccessView`, which is how an institute
   // admin with a teaching capability still opens the desk.
-  const opensInTeacherDesk =
-    TEACHER_PORTAL_VIEWS.has(currentView) ||
-    (currentUser.role === 'teacher' && TEACHER_EMBEDDED_VIEWS.has(currentView));
-  if (opensInTeacherDesk && canUserAccessView(currentUser, currentView)) {
+  const inTeacherDesk =
+    opensFacultyDesk(currentUser) &&
+    (TEACHER_PORTAL_VIEWS.has(currentView) || TEACHER_EMBEDDED_VIEWS.has(currentView));
+  if (inTeacherDesk && canUserAccessView(currentUser, currentView)) {
     return (
       <div className="min-h-dvh bg-[#f3ede1] text-[#1e2a23]">
         {/* The portal replaces the shared chrome, but the honest global

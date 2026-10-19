@@ -5,7 +5,7 @@ import { button, PrepSyncNotice } from '../preparation/PrepUI';
 // Shared button vocabulary: five colour variants, one geometry (issue 3).
 import { Button } from '../ui/Button';
 import { Chip, ChipChoice } from '../ui/Chip';
-import { CustomTestBuilder } from '../preparation/CustomTestBuilder';
+import { CustomTestBuilderClassic as CustomTestBuilder } from '../preparation/CustomTestBuilderClassic';
 import { TestSeriesList } from '../test-engine/TestSeriesList';
 import { SubjectPage } from './SubjectPage';
 import { ChapterPage } from './ChapterPage';

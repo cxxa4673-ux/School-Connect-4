@@ -90,6 +90,35 @@ describe('faculty template identifiers stay on the faculty desk', () => {
       return /\.(tsx?|jsx?)$/.test(entry) ? [path] : [];
     });
 
+  it('every shared screen has a classic twin and routes by the desk predicate', () => {
+    // The Gradebook template is teacher-only. The screens the desk embeds are
+    // also student/parent/guest destinations, so each one needs a classic body
+    // and the switch must come from `opensFacultyDesk` — the same predicate
+    // that decides the frame, so body and frame can never disagree.
+    const app = read('src/App.tsx');
+    expect(app, 'one predicate decides the desk').toMatch(/const opensFacultyDesk =/);
+    expect(app, 'and the body follows it').toMatch(/const isFacultyDesk = opensFacultyDesk\(currentUser\)/);
+
+    const shared = [
+      'Library',
+      'TestSeriesList',
+      'SyllabusTracker',
+      'AITools',
+      'FriendsView',
+      'StudyGroupsView',
+      'ForumView',
+      'PublicInstitutesView',
+      'PublicInstituteProfileView',
+      'BookStore',
+      'SellerPanel',
+    ];
+    for (const screen of shared) {
+      expect(app, `${screen} must keep a classic twin for non-faculty roles`).toContain(
+        `<${screen}Classic />`,
+      );
+    }
+  });
+
   it('the student side renders on the shared chrome, not a portal frame', () => {
     // The student portal was rolled back: no shell component, no per-view
     // portal map, and the dashboard does not import the scoped design layer.

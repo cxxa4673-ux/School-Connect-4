@@ -41,6 +41,13 @@ so those screens keep both bodies and pick by role in `App.tsx`:
 | Explore Institutes | `PublicInstitutesView` | `PublicInstitutesViewClassic` |
 | Institute profile | `PublicInstituteProfileView` | `PublicInstituteProfileViewClassic` |
 | Book Store | `BookStore` (+ seller desk) | `BookStoreClassic` |
+| Meri Books / Bikri | `SellerPanel` | `SellerPanelClassic` |
+
+Inside those screens the same rule continues one level down, because the desk's
+sub-cards are cream and would otherwise sit on a classic dark page (or the other
+way round): `AIStudyTools`, `LibraryManage`, `ExamScopeNotice`,
+`ChapterLibraryStrip`, `ChapterLinks`, `StructuredSeries` and `CustomTestBuilder`
+each keep a `…Classic` twin too.
 
 The switch is `currentUser.role === 'teacher'` (`isFacultyDesk` in
 `useActiveViewElement`) — one predicate, no runtime flags, no CSS tricks. Guests

@@ -1,5 +1,5 @@
-import { CustomTestBuilder } from '../preparation/CustomTestBuilder';
-import { StructuredSeries } from '../preparation/StructuredSeries';
+import { CustomTestBuilderClassic as CustomTestBuilder } from '../preparation/CustomTestBuilderClassic';
+import { StructuredSeriesClassic as StructuredSeries } from '../preparation/StructuredSeriesClassic';
 import React, { useState } from 'react';
 import { useApp } from '../../context/AppContext';
 import { Lock, Play, Search } from 'lucide-react';
