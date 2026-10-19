@@ -90,10 +90,15 @@ describe('faculty template identifiers stay on the faculty desk', () => {
       return /\.(tsx?|jsx?)$/.test(entry) ? [path] : [];
     });
 
-  it('the student shell emits no faculty class names', () => {
-    const source = read('src/components/student/StudentPortalShell.tsx');
-    expect(source).not.toMatch(/\bgb-(?:scrim|dropdown|open|tabbar|tab-count|portal)\b/);
-    expect(source).toContain('data-template="student"');
+  it('the student side renders on the shared chrome, not a portal frame', () => {
+    // The student portal was rolled back: no shell component, no per-view
+    // portal map, and the dashboard does not import the scoped design layer.
+    const app = read('src/App.tsx');
+    expect(app).not.toMatch(/StudentPortalShell/);
+    expect(app).not.toMatch(/STUDENT_PORTAL_VIEWS/);
+
+    const dashboard = read('src/components/dashboard/StudentDashboard.tsx');
+    expect(dashboard).not.toMatch(/StudentPortalShell|styles\/studentPortal/);
   });
 
   it('only teacher-owned surfaces stamp the Gradebook template marker', () => {

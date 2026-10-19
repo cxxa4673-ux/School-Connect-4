@@ -22,51 +22,8 @@ import { SolutionPanel } from './SolutionPanel';
 import { usePyqIndex } from './usePyqIndex';
 import type { Question, SubjectName } from '../../types';
 import { displayError } from '../../lib/userFacingError';
+import { Button } from '../ui/Button';
 import { examMatches } from '../../lib/pyqExamMatch';
-
-/** Template button vocabulary for this screen (see ChapterPage's adapter). */
-type StudioButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> & {
-  variant?: 'primary' | 'secondary' | 'ghost' | 'danger';
-  size?: 'sm' | 'md';
-  fullWidth?: boolean;
-  stateful?: boolean;
-  align?: 'left' | 'center';
-  wrap?: boolean;
-};
-
-const Btn: React.FC<StudioButtonProps> = ({
-  variant = 'secondary',
-  size = 'md',
-  fullWidth,
-  stateful: _stateful,
-  align: _align,
-  wrap: _wrap,
-  className,
-  children,
-  ...rest
-}) => (
-  <button
-    type="button"
-    className={[
-      'btn',
-      variant === 'primary'
-        ? 'btn-primary'
-        : variant === 'ghost'
-          ? 'btn-quiet'
-          : variant === 'danger'
-            ? 'btn-danger-text'
-            : 'btn-outline',
-      size === 'sm' ? 'btn-sm' : '',
-      fullWidth ? 'w-full' : '',
-      className ?? '',
-    ]
-      .filter(Boolean)
-      .join(' ')}
-    {...rest}
-  >
-    {children}
-  </button>
-);
 
 const DRILL_SIZE = 5;
 
@@ -225,68 +182,68 @@ export const RapidDrill: React.FC<RapidDrillProps> = ({ onOpenDeck, focusKnowled
 
   if (examPool.length === 0) {
     return (
-      <div className="p-8 text-center bg-[var(--surface-2)] rounded-2xl border border-[var(--line-soft)] space-y-2">
-        <p className="text-sm font-bold text-[var(--ink)]">No {currentExam} questions are installed yet</p>
-        <p className="text-xs text-[var(--muted)]">Ask your teacher or institution to install the question bank — the drill picks 5 fresh questions from it every time.</p>
+      <div className="p-8 text-center bg-slate-900 rounded-2xl border border-slate-800 space-y-2">
+        <p className="text-sm font-bold text-white">No {currentExam} questions are installed yet</p>
+        <p className="text-xs text-slate-400">Ask your teacher or institution to install the question bank — the drill picks 5 fresh questions from it every time.</p>
       </div>
     );
   }
 
   return (
     <div className="space-y-4" data-testid="rapid-drill">
-      <div className="card-desk p-4 rounded-2xl border flex flex-wrap items-center gap-3">
+      <div className="p-4 rounded-2xl bg-slate-900 border border-slate-800 flex flex-wrap items-center gap-3">
         <div className="flex-1 min-w-[200px]">
-          <h3 className="text-sm font-bold text-[var(--ink)] flex items-center gap-2"><Flame className="w-4 h-4 text-[var(--danger-ink)]" /> 5-minute rapid drill</h3>
-          <p className="text-xs text-[var(--muted)] mt-0.5">
+          <h3 className="text-sm font-bold text-white flex items-center gap-2"><Flame className="w-4 h-4 text-rose-400" /> 5-minute rapid drill</h3>
+          <p className="text-xs text-slate-400 mt-0.5">
             {focus
               ? `${Math.min(DRILL_SIZE, drillSource.filter((q) => examMatches(q.examType, currentExam)).length)} real ${currentExam} questions from ${focus.chapter} — unsolved ones first. Every answer counts towards your chapter readiness.`
               : `${DRILL_SIZE} real ${currentExam} questions from ${examPool.length} in the bank — new set every time, unsolved ones first. Every answer counts towards your chapter readiness.`}
           </p>
           {focus && (
-            <Btn variant="ghost" type="button" onClick={() => restart(undefined, null)} className="mt-1.5 inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[var(--brand-soft)] border border-[var(--line)] text-[var(--brand-ink)] text-xs font-bold hover:bg-[var(--brand-soft)]" title="Back to a mixed drill">
+            <Button variant="ghost" type="button" onClick={() => restart(undefined, null)} className="mt-1.5 inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-cyan-500/10 border border-cyan-500/30 text-cyan-200 text-xs font-bold hover:bg-cyan-500/20" title="Back to a mixed drill">
               Chapter: {focus.chapter} <X className="w-3 h-3" />
-            </Btn>
+            </Button>
           )}
         </div>
-        <div className="flex items-center gap-1 bg-[var(--surface-2)] border border-[var(--line)] rounded-lg p-1">
+        <div className="flex items-center gap-1 bg-slate-800/80 border border-slate-700 rounded-lg p-1">
           {(['All', ...scopedSubjects] as (SubjectName | 'All')[]).map((s) => (
-            <Btn variant="ghost"
+            <Button variant="ghost"
               key={s}
               type="button"
               onClick={() => restart(s, null)}
-              className={`px-2.5 py-1 rounded-md text-xs font-bold transition ${!focus && subject === s ? 'bg-[var(--brand-fill)] text-[var(--ink)]' : 'text-[var(--muted)] hover:text-[var(--ink-2)]'}`} stateful>
+              className={`px-2.5 py-1 rounded-md text-xs font-bold transition ${!focus && subject === s ? 'bg-cyan-600 text-white' : 'text-slate-400 hover:text-slate-200'}`} stateful>
               {s}
-            </Btn>
+            </Button>
           ))}
         </div>
-        <span className="inline-flex items-center gap-1 text-xs font-mono text-[var(--ink-2)]"><Timer className="w-3.5 h-3.5 text-[var(--muted)]" /> {mm}:{ss}</span>
+        <span className="inline-flex items-center gap-1 text-xs font-mono text-slate-300"><Timer className="w-3.5 h-3.5 text-slate-500" /> {mm}:{ss}</span>
       </div>
 
-      {flash && <div className="px-3 py-2 rounded-lg bg-[var(--warn-soft)] border border-[var(--warn-ink)] text-[var(--warn-ink)] text-xs">{flash}</div>}
+      {flash && <div className="px-3 py-2 rounded-lg bg-amber-500/10 border border-amber-500/40 text-amber-200 text-xs">{flash}</div>}
 
       {!done && !current && focus && (
-        <div className="p-8 text-center bg-[var(--surface-2)] rounded-2xl border border-[var(--line-soft)] space-y-2">
-          <p className="text-sm font-bold text-[var(--ink)]">No {currentExam} questions for {focus.chapter} in the bank yet</p>
-          <p className="text-xs text-[var(--muted)]">Revise the chapter deck and formula sheet instead, or run a mixed drill.</p>
+        <div className="p-8 text-center bg-slate-900 rounded-2xl border border-slate-800 space-y-2">
+          <p className="text-sm font-bold text-white">No {currentExam} questions for {focus.chapter} in the bank yet</p>
+          <p className="text-xs text-slate-400">Revise the chapter deck and formula sheet instead, or run a mixed drill.</p>
           <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
-            <Btn variant="ghost" type="button" onClick={() => onOpenDeck(focus.id)} className="px-3 py-1.5 rounded-lg bg-[var(--brand-fill)] hover:bg-[var(--brand-fill)] text-[var(--on-brand)] text-xs font-bold">Chapter deck</Btn>
-            <Btn variant="ghost" type="button" onClick={() => restart(undefined, null)} className="card-desk px-3 py-1.5 rounded-lg border text-[var(--ink-2)] text-xs font-bold">Mixed drill</Btn>
+            <Button variant="ghost" type="button" onClick={() => onOpenDeck(focus.id)} className="px-3 py-1.5 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-bold">Chapter deck</Button>
+            <Button variant="ghost" type="button" onClick={() => restart(undefined, null)} className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-bold">Mixed drill</Button>
           </div>
         </div>
       )}
 
       {!done && current && (
-        <div className="card-desk max-w-3xl mx-auto p-5 sm:p-6 rounded-2xl border space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--line-soft)]">
+        <div className="max-w-3xl mx-auto p-5 sm:p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-800">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-[var(--brand-soft)] text-[var(--brand-ink)] border border-[var(--line)]">Question {index + 1} of {drill.length}</span>
-              <span className="text-xs text-[var(--muted)]">{current.subject} · {current.chapter}{current.topic && current.topic !== current.chapter ? ` · ${current.topic}` : ''}</span>
-              <span className="text-xs px-1.5 py-0.5 rounded bg-[var(--surface-2)] text-[var(--ink-2)] border border-[var(--line)]">{current.examType} {current.year}</span>
+              <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-cyan-950 text-cyan-300 border border-cyan-800">Question {index + 1} of {drill.length}</span>
+              <span className="text-xs text-slate-400">{current.subject} · {current.chapter}{current.topic && current.topic !== current.chapter ? ` · ${current.topic}` : ''}</span>
+              <span className="text-xs px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">{current.examType} {current.year}</span>
             </div>
-            <span className="text-xs text-[var(--muted)] font-mono">Score {score}/{answers.length}</span>
+            <span className="text-xs text-slate-400 font-mono">Score {score}/{answers.length}</span>
           </div>
 
-          <div className="text-sm sm:text-base font-semibold text-[var(--ink)] leading-relaxed">
+          <div className="text-sm sm:text-base font-semibold text-white leading-relaxed">
             <RichText text={current.questionText} />
           </div>
 
@@ -296,47 +253,47 @@ export const RapidDrill: React.FC<RapidDrillProps> = ({ onOpenDeck, focusKnowled
               const correctSet = currentIsMulti ? resolveCorrectIndices(current) : [];
               const isCorrect = currentIsMulti ? correctSet.includes(i) : i === current.correctOptionIndex;
               const isPicked = currentIsMulti ? pickedSet.includes(i) : picked === i;
-              let cls = 'bg-[var(--surface-2)] hover:bg-[var(--surface-2)] border-[var(--line-soft)] text-[var(--ink-2)]';
-              if (currentIsMulti && !showResult && isPicked) cls = 'bg-[var(--brand-soft)] border-[var(--brand-fill)] text-[var(--brand-ink)] font-semibold';
-              else if (showResult && isCorrect && isPicked && multiVerdict?.outcome === 'partial') cls = 'bg-[var(--warn-soft)] border-[var(--warn-ink)] text-[var(--warn-ink)] font-semibold';
-              else if (showResult && isCorrect) cls = 'bg-[var(--ok-soft)] border-[var(--brand)] text-[var(--brand-ink)] font-semibold';
-              else if (showResult && isPicked) cls = 'bg-[var(--accent-soft)] border-[var(--danger)] text-[var(--danger-ink)] font-semibold';
+              let cls = 'bg-slate-950 hover:bg-slate-800 border-slate-800 text-slate-200';
+              if (currentIsMulti && !showResult && isPicked) cls = 'bg-cyan-950 border-cyan-500 text-cyan-100 font-semibold';
+              else if (showResult && isCorrect && isPicked && multiVerdict?.outcome === 'partial') cls = 'bg-amber-950 border-amber-500 text-amber-100 font-semibold';
+              else if (showResult && isCorrect) cls = 'bg-emerald-950 border-emerald-500 text-emerald-200 font-semibold';
+              else if (showResult && isPicked) cls = 'bg-rose-950 border-rose-500 text-rose-200 font-semibold';
               return (
-                <Btn variant="ghost"
+                <Button variant="ghost"
                   key={i}
                   type="button"
                   disabled={showResult}
                   onClick={() => (currentIsMulti ? toggleOption(i) : answer(i))}
                   className={`w-full p-3 rounded-xl border text-xs sm:text-sm text-left transition flex items-start justify-between gap-3 ${cls}`} stateful>
-                  <div className="flex gap-2 min-w-0"><span className="font-mono text-[var(--muted)] shrink-0">({String.fromCharCode(97 + i)})</span><div className="min-w-0 flex-1"><RichText text={opt} /></div></div>
+                  <div className="flex gap-2 min-w-0"><span className="font-mono text-slate-500 shrink-0">({String.fromCharCode(97 + i)})</span><div className="min-w-0 flex-1"><RichText text={opt} /></div></div>
                   {currentIsMulti && !showResult && (isPicked
-                    ? <CheckCircle2 className="w-4 h-4 text-[var(--brand-ink)] shrink-0 mt-0.5" />
-                    : <span className="w-4 h-4 rounded border border-[var(--line-2)] shrink-0 mt-0.5" />)}
-                  {showResult && isCorrect && <CheckCircle2 className={`w-4 h-4 shrink-0 mt-0.5 ${multiVerdict?.outcome === 'partial' && isPicked ? 'text-[var(--warn-ink)]' : 'text-[var(--brand-ink)]'}`} />}
-                  {showResult && isPicked && !isCorrect && <XCircle className="w-4 h-4 text-[var(--danger-ink)] shrink-0 mt-0.5" />}
-                </Btn>
+                    ? <CheckCircle2 className="w-4 h-4 text-cyan-400 shrink-0 mt-0.5" />
+                    : <span className="w-4 h-4 rounded border border-slate-600 shrink-0 mt-0.5" />)}
+                  {showResult && isCorrect && <CheckCircle2 className={`w-4 h-4 shrink-0 mt-0.5 ${multiVerdict?.outcome === 'partial' && isPicked ? 'text-amber-400' : 'text-emerald-400'}`} />}
+                  {showResult && isPicked && !isCorrect && <XCircle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />}
+                </Button>
               );
             })}
           </div>
 
           {currentIsMulti && picked === null && (
             <div className="flex flex-wrap items-center gap-2">
-              <Btn
+              <Button
                 variant="primary"
                 type="button"
                 onClick={checkMulti}
                 disabled={!pickedSet.length}
               >
                 Check answer
-              </Btn>
-              <span className="text-xs text-[var(--muted)]">
+              </Button>
+              <span className="text-xs text-slate-400">
                 Category III: ek ya zyada option tick karein — {pickedSet.length ? optionLetters(pickedSet) : 'kuch nahi chuna'}.
               </span>
             </div>
           )}
 
           {picked !== null && (
-            <div className="card-desk p-4 rounded-xl border border-[var(--line)] space-y-3 animate-fadeIn">
+            <div className="p-4 rounded-xl bg-slate-950 border border-cyan-500/30 space-y-3 animate-fadeIn">
               <SolutionPanel
                 subject={current.subject}
                 chapter={current.chapter}
@@ -346,32 +303,32 @@ export const RapidDrill: React.FC<RapidDrillProps> = ({ onOpenDeck, focusKnowled
                 finalAnswer={answerLabel(current)}
               />
               <div className="flex flex-wrap items-center gap-2 pt-1">
-                <Btn variant="ghost"
+                <Button variant="ghost"
                   type="button"
                   onClick={() => {
                     const k = findChapterKnowledge(items, current.subject, current.chapter);
                     const ok = importQuestionAsCard(current, k ? `PYQ · ${k.chapter}` : `PYQ · ${current.chapter}`);
                     setFlash(ok ? 'Saved as a flashcard.' : 'This question is already in your flashcards.');
                   }}
-                  className="card-desk inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border text-xs font-semibold text-[var(--ink-2)]"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-200"
                 >
-                  <Brain className="w-3.5 h-3.5 text-[var(--brand-ink)]" /> Add to flashcards
-                </Btn>
-                <Btn variant="ghost"
+                  <Brain className="w-3.5 h-3.5 text-cyan-300" /> Add to flashcards
+                </Button>
+                <Button variant="ghost"
                   type="button"
                   onClick={() => toggleBookmark(current)}
-                  className="card-desk inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border text-xs font-semibold text-[var(--ink-2)]"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-200"
                 >
                   {isBookmarked(current.id) ? 'Bookmarked ✓' : 'Bookmark'}
-                </Btn>
+                </Button>
                 {pyqAllowed && (
-                  <Btn variant="ghost"
+                  <Button variant="ghost"
                     type="button"
                     onClick={() => { requestPyqOpen({ subject: current.subject, chapter: current.chapter }); setCurrentView('pyq'); }}
-                    className="card-desk inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border text-xs font-semibold text-[var(--ink-2)]"
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-200"
                   >
-                    <Target className="w-3.5 h-3.5 text-[var(--danger-ink)]" /> More from this chapter
-                  </Btn>
+                    <Target className="w-3.5 h-3.5 text-rose-300" /> More from this chapter
+                  </Button>
                 )}
               </div>
             </div>
@@ -379,21 +336,21 @@ export const RapidDrill: React.FC<RapidDrillProps> = ({ onOpenDeck, focusKnowled
 
           {picked !== null && (
             <div className="flex justify-end">
-              <Btn variant="ghost" type="button" onClick={next} className="px-4 py-2 rounded-xl bg-[var(--brand-fill)] hover:bg-[var(--brand-fill)] text-[var(--on-brand)] font-bold text-xs transition flex items-center gap-1.5 shadow-md shadow-cyan-600/30">
+              <Button variant="ghost" type="button" onClick={next} className="px-4 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-xs transition flex items-center gap-1.5 shadow-md shadow-cyan-600/30">
                 <span>{index < drill.length - 1 ? 'Next question' : 'See drill result'}</span>
                 <ChevronRight className="w-4 h-4" />
-              </Btn>
+              </Button>
             </div>
           )}
         </div>
       )}
 
       {done && (
-        <div className="card-desk max-w-3xl mx-auto p-6 rounded-2xl border space-y-5" data-testid="drill-result">
+        <div className="max-w-3xl mx-auto p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-5" data-testid="drill-result">
           <div className="text-center space-y-2">
-            <div className="w-16 h-16 rounded-full bg-[var(--brand-soft)] border-2 border-[var(--brand-fill)] flex items-center justify-center mx-auto text-[var(--brand-ink)]"><Flame className="w-8 h-8" /></div>
-            <h3 className="text-lg font-black text-[var(--ink)]">Drill complete — {score}/{drill.length} in {mm}:{ss}</h3>
-            <p className="text-xs text-[var(--muted)]">
+            <div className="w-16 h-16 rounded-full bg-cyan-950 border-2 border-cyan-500 flex items-center justify-center mx-auto text-cyan-400"><Flame className="w-8 h-8" /></div>
+            <h3 className="text-lg font-black text-white">Drill complete — {score}/{drill.length} in {mm}:{ss}</h3>
+            <p className="text-xs text-slate-400">
               {score === drill.length ? 'Clean sweep. Try another set or a harder subject.' : `Revise the ${wrongChapters.length} chapter${wrongChapters.length === 1 ? '' : 's'} you slipped on, then retry.`}
             </p>
           </div>
@@ -402,16 +359,16 @@ export const RapidDrill: React.FC<RapidDrillProps> = ({ onOpenDeck, focusKnowled
             {answers.map(({ q, correct }, i) => {
               const k = findChapterKnowledge(items, q.subject, q.chapter);
               return (
-                <li key={q.id} className={`p-3 rounded-xl border text-xs ${correct ? 'bg-[var(--ok-soft)] border-[var(--brand)]' : 'bg-[var(--accent-soft)] border-[var(--danger)]'}`}>
+                <li key={q.id} className={`p-3 rounded-xl border text-xs ${correct ? 'bg-emerald-950/30 border-emerald-800/50' : 'bg-rose-950/30 border-rose-800/50'}`}>
                   <div className="flex items-start gap-2">
-                    {correct ? <CheckCircle2 className="w-4 h-4 text-[var(--brand-ink)] shrink-0 mt-0.5" /> : <XCircle className="w-4 h-4 text-[var(--danger-ink)] shrink-0 mt-0.5" />}
+                    {correct ? <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" /> : <XCircle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />}
                     <div className="min-w-0 flex-1">
-                      <div className="text-[var(--ink-2)] line-clamp-2"><span className="font-mono text-[var(--muted)] mr-1">Q{i + 1}.</span><RichText text={q.questionText} /></div>
-                      <div className="text-xs text-[var(--muted)] mt-1">Answer: <RichText text={answerLabel(q)} /> · {q.subject} · {q.chapter}</div>
+                      <div className="text-slate-200 line-clamp-2"><span className="font-mono text-slate-500 mr-1">Q{i + 1}.</span><RichText text={q.questionText} /></div>
+                      <div className="text-xs text-slate-400 mt-1">Answer: <RichText text={answerLabel(q)} /> · {q.subject} · {q.chapter}</div>
                       <div className="flex flex-wrap gap-x-3 gap-y-1 mt-1.5 text-xs">
-                        {k && <Btn variant="ghost" type="button" onClick={() => onOpenDeck(k.id)} className="text-[var(--brand-ink)] hover:underline">Chapter flashcards</Btn>}
+                        {k && <Button variant="ghost" type="button" onClick={() => onOpenDeck(k.id)} className="text-cyan-300 hover:underline">Chapter flashcards</Button>}
                         {pyqAllowed && (
-                          <Btn variant="ghost" type="button" onClick={() => { requestPyqOpen({ subject: q.subject, chapter: q.chapter }); setCurrentView('pyq'); }} className="text-[var(--brand-ink)] hover:underline">More PYQs from {q.chapter}</Btn>
+                          <Button variant="ghost" type="button" onClick={() => { requestPyqOpen({ subject: q.subject, chapter: q.chapter }); setCurrentView('pyq'); }} className="text-cyan-300 hover:underline">More PYQs from {q.chapter}</Button>
                         )}
                       </div>
                     </div>
@@ -422,19 +379,19 @@ export const RapidDrill: React.FC<RapidDrillProps> = ({ onOpenDeck, focusKnowled
           </ul>
 
           <div className="flex flex-wrap items-center justify-center gap-2 pt-2">
-            <Btn variant="ghost" type="button" onClick={() => restart()} className="card-desk px-4 py-2 rounded-xl text-[var(--ink-2)] font-semibold text-xs transition inline-flex items-center gap-1.5">
+            <Button variant="ghost" type="button" onClick={() => restart()} className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs transition inline-flex items-center gap-1.5">
               <RotateCcw className="w-3.5 h-3.5" /> New 5-question set
-            </Btn>
-            <Btn variant="ghost" type="button" onClick={practiceMore} className="px-4 py-2 rounded-xl bg-[var(--brand-fill)] hover:bg-[var(--brand-fill)] text-[var(--on-brand)] font-bold text-xs transition shadow-md shadow-cyan-600/30 inline-flex items-center gap-1.5">
+            </Button>
+            <Button variant="ghost" type="button" onClick={practiceMore} className="px-4 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-xs transition shadow-md shadow-cyan-600/30 inline-flex items-center gap-1.5">
               <Target className="w-3.5 h-3.5" /> Timed 15-question practice
-            </Btn>
-            <Btn variant="ghost"
+            </Button>
+            <Button variant="ghost"
               type="button"
               onClick={() => triggerAIQuickPrompt(`I just did a ${currentExam} rapid drill and got ${score}/${drill.length}. I went wrong on: ${answers.filter((a) => !a.correct).map((a) => `${a.q.chapter} (${a.q.topic || a.q.subject})`).join(', ') || 'nothing'}. Give me a 10-minute revision plan for exactly these weak points with one worked example each.`)}
-              className="card-desk px-4 py-2 rounded-xl text-[var(--ink-2)] font-semibold text-xs transition inline-flex items-center gap-1.5"
+              className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs transition inline-flex items-center gap-1.5"
             >
-              <Sparkles className="w-3.5 h-3.5 text-[var(--warn-ink)]" /> AI revision plan
-            </Btn>
+              <Sparkles className="w-3.5 h-3.5 text-amber-300" /> AI revision plan
+            </Button>
           </div>
         </div>
       )}

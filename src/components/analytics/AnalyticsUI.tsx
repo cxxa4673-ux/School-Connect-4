@@ -12,7 +12,8 @@ import type { LucideIcon } from 'lucide-react';
  */
 
 /** Page ka standard card — Study Analytics ke baaki cards ke saath ek hi shape. */
-export const analyticsCardClass = 'card-desk';
+export const analyticsCardClass =
+  'bg-slate-800/70 border border-slate-700/60 rounded-2xl p-5 backdrop-blur';
 
 export const AnalyticsCard: React.FC<{
   children: React.ReactNode;
@@ -31,14 +32,14 @@ export const StatTile: React.FC<{
   icon: LucideIcon;
   tone?: string;
   hint?: string;
-}> = ({ label, value, icon: Icon, hint }) => (
-  <div className="stat">
+}> = ({ label, value, icon: Icon, tone = 'text-indigo-300', hint }) => (
+  <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 hover:border-slate-700 transition">
     <div className="flex items-center justify-between gap-2">
-      <span className="stat-label">{label}</span>
-      <Icon className="ic" aria-hidden="true" />
+      <span className="text-xs uppercase tracking-wider text-slate-400 font-bold">{label}</span>
+      <Icon className={`w-4 h-4 shrink-0 ${tone}`} aria-hidden="true" />
     </div>
-    <p className="stat-value">{value}</p>
-    {hint && <p className="stat-note">{hint}</p>}
+    <p className="text-2xl font-black text-white mt-1.5">{value}</p>
+    {hint && <p className="text-xs text-slate-500 mt-0.5 leading-tight">{hint}</p>}
   </div>
 );
 
@@ -60,6 +61,7 @@ export const TileGroup: React.FC<{
   icon: Icon,
   title,
   hint,
+  tone = 'text-indigo-300',
   columns = 'grid-cols-2 md:grid-cols-4',
   children,
   right,
@@ -67,8 +69,11 @@ export const TileGroup: React.FC<{
   <section id={id} className="space-y-2.5">
     <div className="flex items-end justify-between gap-3 flex-wrap">
       <div>
-        <p className="card-eyebrow mb-1">{title}</p>
-        {hint && <p className="gb-note mb-0">{hint}</p>}
+        <h2 className="text-sm font-bold text-white flex items-center gap-2">
+          <Icon className={`w-4 h-4 ${tone}`} aria-hidden="true" />
+          {title}
+        </h2>
+        {hint && <p className="text-xs text-slate-400 mt-0.5">{hint}</p>}
       </div>
       {right}
     </div>
@@ -82,15 +87,20 @@ export const Pill: React.FC<{
   tone?: 'indigo' | 'cyan' | 'emerald' | 'amber' | 'slate';
   className?: string;
 }> = ({ children, tone = 'slate', className = '' }) => {
-  // The tones survive as names, but they resolve to the template's chip tones.
   const tones = {
-    indigo: 'chip-quiet',
-    cyan: 'chip-sci',
-    emerald: 'chip-emerald',
-    amber: 'chip-marking',
-    slate: 'chip-quiet',
+    indigo: 'bg-indigo-500/20 text-indigo-200 border-indigo-500/30',
+    cyan: 'bg-cyan-500/20 text-cyan-200 border-cyan-500/30',
+    emerald: 'bg-emerald-500/20 text-emerald-200 border-emerald-500/30',
+    amber: 'bg-amber-500/20 text-amber-200 border-amber-500/30',
+    slate: 'bg-slate-800 text-slate-300 border-slate-700',
   } as const;
-  return <span className={`chip ${tones[tone]} ${className}`}>{children}</span>;
+  return (
+    <span
+      className={`text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded border ${tones[tone]} ${className}`}
+    >
+      {children}
+    </span>
+  );
 };
 
 /** Reporting-period selector — dono page par same control. */
@@ -100,14 +110,13 @@ export const PeriodSelect: React.FC<{
   options: readonly number[];
   label?: string;
 }> = ({ value, onChange, options, label = 'Reporting period' }) => (
-  <label className="flex items-center gap-2 gb-note">
-    <span className="card-eyebrow mb-0">{label}</span>
+  <label className="flex items-center gap-2 text-xs text-slate-400">
+    <span className="font-semibold uppercase tracking-wider">{label}</span>
     <select
       aria-label={label}
       value={value}
       onChange={(e) => onChange(Number(e.target.value))}
-      className="form-control form-control-sm"
-      style={{ width: 'auto' }}
+      className="bg-slate-800 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-100 focus:outline-none focus:border-indigo-500"
     >
       {options.map((d) => (
         <option key={d} value={d}>

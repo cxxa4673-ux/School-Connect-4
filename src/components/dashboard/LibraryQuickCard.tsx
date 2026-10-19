@@ -74,7 +74,7 @@ export const LibraryQuickCard: React.FC = () => {
   ];
 
   return (
-    <div className="card-desk p-4 rounded-2xl">
+    <div className="p-4 rounded-2xl bg-slate-900 shadow-sm">
       <div className="flex items-start justify-between gap-2 mb-3">
         <div className="min-w-0 flex items-start gap-2">
           <Sparkles className="w-4 h-4 shrink-0 mt-0.5 text-emerald-400" aria-hidden="true" />

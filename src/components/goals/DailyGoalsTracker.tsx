@@ -21,7 +21,15 @@ import {
   ListChecks,
   X,
 } from 'lucide-react';
-import { PageLoadFade, fireGoalConfetti } from '../ui/animations';
+import {
+  PageLoadFade,
+  StaggerList,
+  StaggerItem,
+  StreakCounter,
+  fireGoalConfetti,
+} from '../ui/animations';
+import { GoalCard, GoalRow, Pill, ProgressBar, RadialProgress, SectionHead } from './GoalUI';
+import { Button } from '../ui/Button';
 
 /**
  * Daily Targets — EK page, EK design.
@@ -99,146 +107,143 @@ export const DailyGoalsTracker: React.FC = () => {
 
   return (
     <PageLoadFade>
-      <div className="space-y-5 pb-10" id="daily-targets-page">
-        {/* Head */}
-        <div className="page-head">
-          <div className="page-head-text">
-            <span className="eyebrow">Daily goals</span>
-            <h1>Daily Targets &amp; Streak</h1>
-            <p className="lede">
-              Auto targets (app khud ginta hai) aur apne daily goals (tum tick karte ho) — dono ek
-              jagah, ek hi progress me.
-            </p>
-            <div className="mt-3 flex flex-wrap items-center gap-2">
-              <span className="chip chip-quiet">
-                <CalendarDays className="w-3 h-3" aria-hidden="true" />
-                <span className="font-mono">{today}</span>
-              </span>
-              <span className="chip chip-emerald">{currentExam}</span>
+      <div className="space-y-5 max-w-6xl mx-auto pb-10" id="daily-targets-page">
+        {/* ---------------------------------------------------------- HERO */}
+        <div className="relative overflow-hidden rounded-2xl border border-amber-500/25 bg-gradient-to-br from-amber-950/50 via-slate-900 to-slate-900 p-4 sm:p-5 shadow-lg">
+          <div className="flex flex-col lg:flex-row lg:items-center gap-5">
+            <div className="flex-1 min-w-0 space-y-2">
+              <div className="flex items-center gap-2 flex-wrap">
+                <Pill tone="amber">Daily Target Tracker</Pill>
+                <Pill tone="slate" className="font-mono">
+                  <CalendarDays className="w-3 h-3 inline -mt-0.5 mr-1" aria-hidden="true" />
+                  {today}
+                </Pill>
+                <Pill tone="slate">{currentExam}</Pill>
+              </div>
+              <h1 className="text-xl sm:text-2xl font-black text-white flex items-center gap-2">
+                Daily Targets &amp; Streak
+                <Flame className="w-6 h-6 text-amber-400 fill-amber-400" aria-hidden="true" />
+              </h1>
+              <p className="text-xs text-slate-300 max-w-xl">
+                Auto targets (app khud ginta hai) aur apne daily goals (tum tick karte ho) — dono ek
+                jagah, ek hi progress me.
+              </p>
+
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 pt-1 max-w-lg">
+                <HeroStat
+                  icon={<Zap className="w-3.5 h-3.5" aria-hidden="true" />}
+                  label="Auto targets"
+                  value={autoTargets.length ? `${autoMet}/${autoTargets.length}` : 'set nahi'}
+                  tone="cyan"
+                />
+                <HeroStat
+                  icon={<ListChecks className="w-3.5 h-3.5" aria-hidden="true" />}
+                  label="Mere goals"
+                  value={visibleGoals.length ? `${completedGoalsCount}/${visibleGoals.length}` : 'koi nahi'}
+                  tone="amber"
+                />
+                <HeroStat
+                  icon={<Flame className="w-3.5 h-3.5" aria-hidden="true" />}
+                  label="Streak"
+                  value={`${streakDays} din`}
+                  tone="emerald"
+                  className="col-span-2 sm:col-span-1"
+                />
+              </div>
+            </div>
+
+            <div className="flex items-center gap-4 shrink-0">
+              <RadialProgress
+                pct={overallPct}
+                tone={overallPct >= 100 ? 'emerald' : 'amber'}
+                label={`Aaj ka overall target ${overallPct}% pura`}
+              >
+                <StreakCounter value={overallPct}>
+                  <span className="text-lg font-black text-white leading-none">{overallPct}%</span>
+                </StreakCounter>
+                <span className="text-xs text-slate-400 mt-0.5">aaj</span>
+              </RadialProgress>
+              <div className="text-xs space-y-1">
+                <p className="text-slate-300 font-semibold">
+                  {totalItems === 0
+                    ? 'Aaj koi target set nahi hai.'
+                    : doneItems >= totalItems
+                      ? 'Sab pura! Aaj ka din set hai 🔥'
+                      : `${totalItems - doneItems} cheez baaki hai.`}
+                </p>
+                <p className="text-slate-500">
+                  {doneItems} / {totalItems} target items complete
+                </p>
+                <div className="w-40 pt-0.5">
+                  <ProgressBar value={doneItems} max={totalItems} tone={overallPct >= 100 ? 'emerald' : 'amber'} />
+                </div>
+              </div>
             </div>
           </div>
         </div>
 
-        {/* Aaj ka hisaab — four cells, one row, the way the desk shows it */}
-        <section className="stat-row" aria-label="Today's progress">
-          <div className="stat">
-            <span className="stat-label">
-              <Zap className="ic" aria-hidden="true" /> Auto targets
-            </span>
-            <span className="stat-value">
-              {autoTargets.length ? `${autoMet}/${autoTargets.length}` : '—'}
-            </span>
-            <span className="stat-note">{autoTargets.length ? 'app ginta hai' : 'set nahi'}</span>
-          </div>
-          <div className="stat">
-            <span className="stat-label">
-              <ListChecks className="ic" aria-hidden="true" /> Mere goals
-            </span>
-            <span className="stat-value">
-              {visibleGoals.length ? `${completedGoalsCount}/${visibleGoals.length}` : '—'}
-            </span>
-            <span className="stat-note">{goalsPct}% aaj pura</span>
-          </div>
-          <div className="stat">
-            <span className="stat-label">
-              <Flame className="ic" aria-hidden="true" /> Streak
-            </span>
-            <span className="stat-value">{streakDays} din</span>
-            <span className="stat-note">roz goals complete karke badhao</span>
-          </div>
-          <div className="stat">
-            <span className="stat-label">
-              <Target className="ic" aria-hidden="true" /> Aaj ka overall
-            </span>
-            <span className="stat-value">{overallPct}%</span>
-            <span className="stat-note">
-              {totalItems === 0
-                ? 'Aaj koi target set nahi hai.'
-                : doneItems >= totalItems
-                  ? 'Sab pura! Aaj ka din set hai 🔥'
-                  : `${totalItems - doneItems} cheez baaki hai.`}
-            </span>
-          </div>
-        </section>
+        {/* ---------------------------------------- MERGED: auto + manual */}
+        <GoalCard id="daily-targets-card">
+          <SectionHead
+            tone="cyan"
+            icon={<Zap className="w-4 h-4" aria-hidden="true" />}
+            title="Automatic targets"
+            hint="Roz repeat hote hain · progress app khud bharta hai (checked questions + submitted tests)"
+            right={<Pill tone="cyan">app ginta hai</Pill>}
+          />
+          <AutomaticGoals />
 
-        {/* One card holds both halves — the app's own count and the student's
-            own ticks. Splitting them made the page read like two pages, which
-            is exactly what this screen was built to stop. */}
-        <section className="card-desk" id="daily-targets-card">
-          <header className="card-desk-head">
-            <div>
-              <p className="card-eyebrow">Aaj ka progress</p>
-              <h2 className="card-title">
-                {doneItems} / {totalItems} target items complete
-              </h2>
-            </div>
-            <span className="chip chip-emerald">{overallPct}% pura</span>
-          </header>
+          <div className="border-t border-slate-800" />
 
-          <div
-            className="stat-track mb-5"
-            role="progressbar"
-            aria-label={`Aaj ka overall target ${overallPct}% pura`}
-            aria-valuenow={overallPct}
-            aria-valuemin={0}
-            aria-valuemax={100}
-          >
-            <span className="stat-fill is-done" style={{ width: `${overallPct}%` }} />
-          </div>
+          <SectionHead
+            tone="amber"
+            icon={<Target className="w-4 h-4" aria-hidden="true" />}
+            title="Mere daily goals"
+            hint="Jo tum khud tick karte ho — category, quantity aur unit tumhare haath me"
+            right={
+              <Button
+                variant="primary"
+                onClick={() => setIsAdding((v) => !v)}
+              >
+                {isAdding ? (
+                  <>
+                    <X className="w-3.5 h-3.5" aria-hidden="true" />
+                    Band karo
+                  </>
+                ) : (
+                  <>
+                    <Plus className="w-3.5 h-3.5" aria-hidden="true" />
+                    Naya goal
+                  </>
+                )}
+              </Button>
+            }
+          />
 
-          <div className="card-desk-head">
-            <div>
-              <p className="card-eyebrow">App ginta hai</p>
-              <h3 className="card-title">Automatic targets</h3>
-              <p className="gb-note">
-                Roz repeat hote hain · progress app khud bharta hai (checked questions + submitted tests)
-              </p>
-            </div>
-          </div>
-          <div className="gb-legacy">
-            <AutomaticGoals />
-          </div>
-
-          <hr className="rule" />
-
-          <div className="card-desk-head">
-            <div>
-              <p className="card-eyebrow">Tum tick karte ho</p>
-              <h3 className="card-title">Mere daily goals</h3>
-              <p className="gb-note">
-                Jo tum khud tick karte ho — category, quantity aur unit tumhare haath me
-              </p>
-            </div>
-            <button type="button" className="btn btn-outline btn-sm" onClick={() => setIsAdding((v) => !v)}>
-              {isAdding ? (
-                <>
-                  <X className="w-3.5 h-3.5" aria-hidden="true" /> Band karo
-                </>
-              ) : (
-                <>
-                  <Plus className="w-3.5 h-3.5" aria-hidden="true" /> Naya goal
-                </>
-              )}
-            </button>
-          </div>
-
-          <div className="flex items-center justify-between gap-3 mb-2">
-            <span className="gb-note">Aaj ke goals</span>
-            <span className="gb-note font-mono">
-              {completedGoalsCount} of {visibleGoals.length} ({goalsPct}%)
-            </span>
-          </div>
-          <div className="stat-track mb-4" role="progressbar" aria-valuenow={goalsPct} aria-valuemin={0} aria-valuemax={100}>
-            <span className="stat-fill is-done" style={{ width: `${goalsPct}%` }} />
-          </div>
+          <ProgressBar
+            value={completedGoalsCount}
+            max={visibleGoals.length}
+            tone="amber"
+            label="Aaj ke goals"
+            right={
+              <span className="font-mono text-xs font-bold text-amber-300">
+                {completedGoalsCount} of {visibleGoals.length} ({goalsPct}%)
+              </span>
+            }
+          />
 
           {isAdding && (
-            <form onSubmit={handleAddGoal} className="card-form mb-4">
-              <h3 className="card-title mb-3">Naya daily goal</h3>
+            <form
+              onSubmit={handleAddGoal}
+              className="p-4 rounded-xl bg-slate-900 border border-slate-700 space-y-3 text-xs animate-scaleUp"
+            >
+              <h3 className="text-sm font-bold text-white uppercase tracking-wide">
+                Naya daily goal
+              </h3>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div className="sm:col-span-2">
-                  <label className="form-label" htmlFor="goal-title">
+                  <label className="block text-slate-400 mb-1" htmlFor="goal-title">
                     Goal description
                   </label>
                   <input
@@ -248,12 +253,12 @@ export const DailyGoalsTracker: React.FC = () => {
                     placeholder="jaise: 25 Organic Chemistry PYQ solve karo"
                     value={title}
                     onChange={(e) => setTitle(e.target.value)}
-                    className="form-control"
+                    className="w-full p-2 rounded-lg bg-slate-800 border border-slate-700 text-white focus:outline-none focus:border-amber-500"
                   />
                 </div>
 
                 <div>
-                  <label className="form-label" htmlFor="goal-category">
+                  <label className="block text-slate-400 mb-1" htmlFor="goal-category">
                     Category
                   </label>
                   <select
@@ -262,7 +267,7 @@ export const DailyGoalsTracker: React.FC = () => {
                     onChange={(e: React.ChangeEvent<HTMLSelectElement>) =>
                       setCategory(e.target.value as typeof category)
                     }
-                    className="form-select"
+                    className="w-full p-2 rounded-lg bg-slate-800 border border-slate-700 text-slate-200"
                   >
                     <option value="PYQs">PYQ Practice</option>
                     <option value="Mock Test">Mock Test</option>
@@ -272,9 +277,9 @@ export const DailyGoalsTracker: React.FC = () => {
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="form-label" htmlFor="goal-target">
+                  <label className="block text-slate-400 mb-1" htmlFor="goal-target">
                     Target quantity
                   </label>
                   <input
@@ -282,12 +287,12 @@ export const DailyGoalsTracker: React.FC = () => {
                     type="number"
                     value={targetCount}
                     onChange={(e) => setTargetCount(Number(e.target.value))}
-                    className="form-control"
+                    className="w-full p-2 rounded-lg bg-slate-800 border border-slate-700 text-white"
                   />
                 </div>
 
                 <div>
-                  <label className="form-label" htmlFor="goal-unit">
+                  <label className="block text-slate-400 mb-1" htmlFor="goal-unit">
                     Unit
                   </label>
                   <input
@@ -296,98 +301,119 @@ export const DailyGoalsTracker: React.FC = () => {
                     maxLength={24}
                     value={unit}
                     onChange={(e) => setUnit(e.target.value)}
-                    className="form-control"
+                    className="w-full p-2 rounded-lg bg-slate-800 border border-slate-700 text-white"
                   />
                 </div>
               </div>
 
-              <div className="form-actions mt-3">
-                <button type="submit" className="btn btn-primary">
-                  Goal save karo
-                </button>
-              </div>
+              <Button variant="primary" type="submit">
+                Goal save karo
+              </Button>
             </form>
           )}
 
           {visibleGoals.length === 0 ? (
-            <p className="empty-note">
+            <p className="text-xs text-slate-400 p-3 rounded-xl border border-dashed border-slate-700 bg-slate-900/40">
               Aaj koi manual goal nahi hai. `Naya goal` dabao — jaise "25 PYQ" ya "2 chapters NCERT
               reading".
             </p>
           ) : (
-            <ul className="goal-list">
+            <StaggerList className="space-y-2.5">
               {visibleGoals.map((goal) => (
-                <li key={goal.id}>
-                  <div
-                    className={`goal-row${goal.isDone ? ' is-done' : ''}`}
-                    onClick={() => handleToggleGoal(goal.id)}
-                    role="button"
-                    tabIndex={0}
-                    aria-pressed={goal.isDone}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter' || e.key === ' ') {
-                        e.preventDefault();
-                        handleToggleGoal(goal.id);
-                      }
-                    }}
-                  >
-                    <div className="flex items-center gap-3.5 min-w-0">
-                      <div className="gb-goal-tick" aria-hidden="true">
-                        {goal.isDone && <CheckMark />}
-                      </div>
-
-                      <div className="min-w-0">
-                        <span
-                          className={`block text-sm font-semibold truncate${goal.isDone ? ' line-through text-muted' : ''}`}
-                          title={goal.title}
-                        >
-                          {goal.title}
-                        </span>
-                        <span className="block gb-note font-mono mt-0.5">
-                          Target: {goal.completedCount}/{goal.targetCount} {goal.unit}
-                        </span>
-                      </div>
+                <StaggerItem
+                  key={goal.id}
+                  onClick={() => handleToggleGoal(goal.id)}
+                  className={`p-3.5 rounded-xl border flex items-center justify-between cursor-pointer transition ${
+                    goal.isDone
+                      ? 'bg-slate-900/60 border-slate-800 text-slate-500'
+                      : 'bg-slate-900 border-slate-800 hover:border-slate-700 text-slate-200'
+                  }`}
+                >
+                  <div className="flex items-center gap-3.5 min-w-0">
+                    <div
+                      className={`w-6 h-6 rounded-lg flex items-center justify-center border shrink-0 transition ${
+                        goal.isDone
+                          ? 'bg-emerald-500 border-emerald-500 text-white'
+                          : 'border-slate-600 bg-slate-800'
+                      }`}
+                      aria-hidden="true"
+                    >
+                      {goal.isDone && <CheckMark />}
                     </div>
 
-                    <div className="flex items-center gap-2 shrink-0">
-                      <span className="chip chip-quiet">{goal.category}</span>
-                      <button
-                        type="button"
-                        className="btn btn-danger-text btn-sm"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          deleteDailyGoal(goal.id);
-                        }}
-                        title="Goal delete karo"
-                        aria-label={`Delete goal ${goal.title}`}
+                    <div className="min-w-0">
+                      <span
+                        className={`block text-sm font-semibold truncate ${
+                          goal.isDone ? 'line-through text-slate-500' : 'text-white'
+                        }`}
+                        title={goal.title}
                       >
-                        <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
-                      </button>
+                        {goal.title}
+                      </span>
+                      <span className="block text-xs text-slate-400 font-mono mt-0.5">
+                        Target: {goal.completedCount}/{goal.targetCount} {goal.unit}
+                      </span>
                     </div>
                   </div>
-                </li>
-              ))}
-            </ul>
-          )}
-        </section>
 
-        {/* Consistency */}
-        <section className="card-desk">
-          <header className="card-desk-head">
-            <div>
-              <p className="card-eyebrow">Pichle 24 hafte</p>
-              <h2 className="card-title">Consistency</h2>
-              <p className="gb-note">
-                Pichle 24 hafte — goals complete + tests submit hone ke hisaab se
-              </p>
-            </div>
-          </header>
-          <div className="gb-legacy">
-            <HeatmapCalendar dailyGoals={dailyGoals} testAttempts={testAttempts} weeks={24} />
-          </div>
-        </section>
+                  <div className="flex items-center gap-2 shrink-0">
+                    <Pill tone="slate">{goal.category}</Pill>
+                    <Button
+                      variant="danger"
+                      size="sm"
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        deleteDailyGoal(goal.id);
+                      }}
+                      title="Goal delete karo"
+                      aria-label={`Delete goal ${goal.title}`}
+                    >
+                      <Trash2 className="w-3.5 h-3.5" />
+                    </Button>
+                  </div>
+                </StaggerItem>
+              ))}
+            </StaggerList>
+          )}
+        </GoalCard>
+
+        {/* ------------------------------------------------------- heatmap */}
+        <GoalCard>
+          <SectionHead
+            tone="emerald"
+            icon={<Flame className="w-4 h-4" aria-hidden="true" />}
+            title="Consistency"
+            hint="Pichle 24 hafte — goals complete + tests submit hone ke hisaab se"
+          />
+          <HeatmapCalendar dailyGoals={dailyGoals} testAttempts={testAttempts} weeks={24} />
+        </GoalCard>
       </div>
     </PageLoadFade>
+  );
+};
+
+/** Hero ke chhote stat tiles — teeno ek hi shape me. */
+const HeroStat: React.FC<{
+  icon: React.ReactNode;
+  label: string;
+  value: string;
+  tone: 'cyan' | 'amber' | 'emerald';
+  className?: string;
+}> = ({ icon, label, value, tone, className = '' }) => {
+  const toneCls = {
+    cyan: 'text-cyan-300 border-cyan-500/25 bg-cyan-500/10',
+    amber: 'text-amber-300 border-amber-500/25 bg-amber-500/10',
+    emerald: 'text-emerald-300 border-emerald-500/25 bg-emerald-500/10',
+  }[tone];
+  return (
+    <div className={`rounded-xl border px-3 py-2 ${toneCls} ${className}`}>
+      <span className="flex items-center gap-1 text-xs uppercase tracking-wide font-bold opacity-90">
+        {icon}
+        {label}
+      </span>
+      <span className="block text-sm font-black text-white mt-0.5">{value}</span>
+    </div>
   );
 };
 

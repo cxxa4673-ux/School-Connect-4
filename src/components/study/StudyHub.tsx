@@ -15,6 +15,9 @@ import { orderShelvesByUsage, readShelfUsage, recordShelfUse } from '../../lib/s
 import { storeBadge } from '../../lib/storeScope';
 import { loadOrders } from '../../services/storeService';
 import { entitledItemIds } from '../../services/storeService';
+// Shared button vocabulary: five colour variants, one geometry (issue 3).
+import { Button } from '../ui/Button';
+import { Chip } from '../ui/Chip';
 import { StaggerItem, StaggerList } from '../ui/animations';
 import {
   BookOpen,
@@ -291,26 +294,33 @@ export const StudyHub: React.FC = () => {
   return (
     <div className="mx-auto max-w-7xl space-y-3 pb-8">
       {/* Focused Study home: one clear purpose, two deliberate actions, then a compact finder. */}
-      <section className="page-head">
-        <div className="page-head-text">
-          <p className="eyebrow">Study library · {currentExam || 'Aapka exam'}</p>
-          <h1 className="page-title">Padhai, bina clutter ke.</h1>
-          <p className="lede">
-            Guides, notes, formula sheets aur concept maps — jo chahiye, use dhoondo aur seedha
-            padhna shuru karo.
-          </p>
+      <header className="rounded-2xl bg-slate-900/70 p-5 shadow-sm sm:p-6">
+        <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+          <div className="min-w-0 max-w-2xl">
+            <div className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em]">
+              <span className="text-blue-300">Study library</span>
+              <span className="h-1 w-1 rounded-full bg-slate-500" aria-hidden="true" />
+              <span className="text-slate-400">{currentExam || 'Aapka exam'}</span>
+            </div>
+            <h1 className="mt-2 text-2xl font-black tracking-tight text-white sm:text-3xl">
+              Padhai, bina clutter ke.
+            </h1>
+            <p className="mt-2 text-sm leading-relaxed text-slate-300">
+              Guides, notes, formula sheets aur concept maps — jo chahiye, use dhoondo aur seedha padhna shuru karo.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-2 lg:justify-end">
+            <Button variant="primary" onClick={() => launchAIFormulaSheet(currentExam)}>
+              <Sparkles className="h-4 w-4" aria-hidden="true" />
+              AI Formula Sheet
+            </Button>
+            <Button variant="secondary" onClick={() => setCurrentView('book-store' as never)}>
+              <Store className="h-4 w-4 text-amber-300" aria-hidden="true" />
+              Book Store
+            </Button>
+          </div>
         </div>
-        <div className="page-head-actions">
-          <button type="button" className="btn btn-primary" onClick={() => launchAIFormulaSheet(currentExam)}>
-            <Sparkles className="ic" aria-hidden="true" />
-            AI Formula Sheet
-          </button>
-          <button type="button" className="btn btn-outline" onClick={() => setCurrentView('book-store' as never)}>
-            <Store className="ic" aria-hidden="true" />
-            Book Store
-          </button>
-        </div>
-      </section>
+      </header>
 
       {/* Which exam's bundled chapters are on screen (see src/lib/examChapterScope.ts). */}
       <ExamScopeNotice
@@ -326,28 +336,35 @@ export const StudyHub: React.FC = () => {
       />
 
       {/* Browse controls: centred mode switch, then material cards and familiar subject chips. */}
-      <section className="card-desk rounded-2xl p-3 sm:p-4" aria-label="Study material finder">
+      <section className="rounded-2xl bg-slate-900/70 p-3 shadow-sm sm:p-4" aria-label="Study material finder">
         <div className="space-y-3">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div aria-label="Study sections" className="seg seg-sm">
+          <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2">
+            <span aria-hidden="true" />
+            <div aria-label="Study sections" className="flex items-center gap-1 rounded-xl bg-slate-950/40 p-1">
               {(
                 [
                   ['explore', 'Explore'],
                   ['mine', `Meri Study (${myItems.length})`],
                 ] as const
               ).map(([key, label]) => (
-                <button
+                <Button
+                  stateful
+                  variant={tab === key ? 'primary' : 'ghost'}
                   type="button"
                   aria-pressed={tab === key}
                   key={key}
                   onClick={() => setTab(key)}
-                  className="seg-btn min-w-32"
+                  className={`min-w-32 rounded-lg px-5 ${
+                    tab === key
+                      ? 'shadow-sm shadow-blue-900/20'
+                      : 'text-slate-400 hover:bg-slate-800 hover:text-slate-100'
+                  }`}
                 >
                   {label}
-                </button>
+                </Button>
               ))}
             </div>
-            <p className="gb-note mb-0 text-right">
+            <p className="justify-self-end text-right text-xs text-slate-400">
               {tab === 'explore'
                 ? `${visible.length} of ${allItems.length} resources`
                 : 'Saved material'}
@@ -356,28 +373,18 @@ export const StudyHub: React.FC = () => {
 
           {tab === 'explore' && (
             <>
-              <div className="toolbar-field">
-                <label className="toolbar-label" htmlFor="study-search">
-                  Study material me dhoondo
-                </label>
-                <div className="relative">
-                  <Search
-                    className="ic pointer-events-none absolute"
-                    aria-hidden="true"
-                    style={{ left: '.75rem', top: '50%', transform: 'translateY(-50%)' }}
-                  />
-                  <input
-                    id="study-search"
-                    type="text"
-                    placeholder="Topic, chapter ya teacher dhoondo…"
-                    aria-label="Study material me dhoondo"
-                    value={query}
-                    onChange={(e) => setQuery(e.target.value)}
-                    className="form-control w-full"
-                    style={{ paddingLeft: '2.1rem' }}
-                  />
-                </div>
-              </div>
+              <label className="relative block">
+                <span className="sr-only">Study material me dhoondo</span>
+                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" aria-hidden="true" />
+                <input
+                  type="text"
+                  placeholder="Topic, chapter ya teacher dhoondo…"
+                  aria-label="Study material me dhoondo"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  className="h-10 w-full rounded-xl bg-slate-950/50 py-2 pl-10 pr-3 text-xs text-white outline-none transition placeholder:text-slate-500 focus:ring-2 focus:ring-blue-500/60"
+                />
+              </label>
 
               <div className="grid grid-cols-2 gap-2 lg:grid-cols-4" aria-label="Material type">
                 {shelves.map((s) => {
@@ -385,7 +392,9 @@ export const StudyHub: React.FC = () => {
                   const count = allItems.filter((item) => itemMatchesShelf(item, s)).length;
                   const material = MATERIAL_CARDS[s];
                   return (
-                    <button
+                    <Button
+                      stateful
+                      variant={selected ? 'primary' : 'secondary'}
                       type="button"
                       data-shelf={s}
                       aria-pressed={selected}
@@ -397,79 +406,72 @@ export const StudyHub: React.FC = () => {
                           setUsageTick((n) => n + 1);
                         }
                       }}
-                      className="class-card p-3 text-start"
-                      style={
-                        selected
-                          ? { borderColor: 'var(--brand-fill)', background: 'var(--brand-soft)' }
-                          : undefined
-                      }
+                      className="h-full min-h-24 w-full flex-col items-start justify-start rounded-xl p-3 text-left"
                     >
-                      <span style={{ color: 'var(--brand-ink)' }} aria-hidden="true">{material.icon}</span>
-                      <span className="class-title mt-2" style={{ fontSize: '.95rem' }}>
+                      <span className={selected ? 'text-blue-100' : 'text-blue-400'}>{material.icon}</span>
+                      <span className="mt-2 text-sm font-bold">
                         {s === 'All' ? 'All material' : s}
                       </span>
-                      <span className="gb-note mb-0 mt-0.5">
+                      <span className={selected ? 'mt-0.5 text-xs text-blue-100/80' : 'mt-0.5 text-xs text-slate-400'}>
                         {material.description} · {count}
                       </span>
-                    </button>
+                    </Button>
                   );
                 })}
               </div>
 
               {classFilterOptions.length > 0 && (
-                <div className="seg seg-sm" aria-label="Class filters">
-                  <button
-                    type="button"
-                    className="seg-btn"
+                <div className="flex items-center gap-1.5 overflow-x-auto rounded-lg bg-slate-800/60 p-1 custom-scrollbar" aria-label="Class filters">
+                  <Chip
+                    selected={classFilter === 'All'}
                     onClick={() => setClassFilter('All')}
                     aria-pressed={classFilter === 'All'}
                   >
                     All Classes
-                  </button>
+                  </Chip>
                   {classFilterOptions.map((cls) => (
-                    <button
-                      type="button"
-                      className="seg-btn"
+                    <Chip
+                      selected={classFilter === cls}
                       key={cls}
                       onClick={() => setClassFilter(cls)}
                       aria-pressed={classFilter === cls}
                     >
                       {cls}
-                    </button>
+                    </Chip>
                   ))}
                 </div>
               )}
 
               {subjects.length > 0 && (
-                <div className="seg seg-sm" aria-label="Subject filters">
+                <div className="flex items-center gap-1.5 overflow-x-auto rounded-lg bg-slate-800/60 p-1 custom-scrollbar" aria-label="Subject filters">
                   {(['All', ...subjects] as const).map((sub) => (
-                    <button
-                      type="button"
-                      className="seg-btn"
+                    <Chip
+                      selected={subject === sub}
                       key={sub}
                       onClick={() => setSubject(sub as SubjectName | 'All')}
                       aria-pressed={subject === sub}
                     >
                       {sub}
-                    </button>
+                    </Chip>
                   ))}
                 </div>
               )}
 
               {(query || shelf !== 'All' || subject !== 'All' || classFilter !== 'All') && (
                 <div className="flex justify-end">
-                  <button
+                  <Button
+                    variant="ghost"
                     type="button"
-                    className="btn btn-quiet btn-sm"
                     onClick={() => {
                       setQuery('');
                       setShelf('All');
                       setSubject('All');
                       setClassFilter('All');
                     }}
+                    className="text-slate-400 hover:text-slate-100"
                   >
                     Clear filters
-                  </button>
+                  </Button>
                 </div>
               )}
             </>
@@ -478,45 +480,42 @@ export const StudyHub: React.FC = () => {
       </section>
 
       <div>
-        <p className="card-eyebrow mb-1">
+        <p className="text-xs font-bold uppercase tracking-[0.14em] text-blue-400">
           {tab === 'explore' ? 'Browse resources' : 'Your collection'}
         </p>
-        <h2 className="card-title">
+        <h2 className="mt-1 text-lg font-bold text-white">
           {tab === 'explore' ? 'Find the right material and get started.' : 'Continue from where you left off.'}
         </h2>
       </div>
 
       {/* ------------------------------------------------------- grid */}
       {visible.length === 0 ? (
-        <section className="card-desk text-center">
-          <BookOpen
-            className="mx-auto mb-2"
-            style={{ width: 30, height: 30, color: 'var(--line-2)' }}
-            aria-hidden="true"
-          />
-          <p className="card-title">
+        <div className="space-y-2 rounded-2xl bg-slate-900/70 p-8 text-center shadow-sm">
+          <BookOpen className="mx-auto h-8 w-8 text-slate-600" aria-hidden="true" />
+          <p className="text-slate-300 text-sm font-semibold">
             {tab === 'mine'
               ? 'Meri Study abhi khali hai.'
               : examScope.covered || showGeneral
                 ? 'Is filter me kuch nahi mila.'
                 : `${currentExam} ka bundled material abhi nahi hai.`}
           </p>
-          <p className="gb-note" style={{ maxWidth: '52ch', margin: '0 auto' }}>
+          <p className="text-slate-500 text-xs">
             {tab === 'mine'
               ? 'Book Store se koi book lo ya Library kholo — wo yahan apne aap aa jayegi.'
               : examScope.covered || showGeneral
                 ? 'Dusra material type, subject ya search try karo.'
                 : 'Upar se AI sheet banao, ya general (JEE/NEET) material dikhao — kuch bhi doosre exam ka nahi dikhega.'}
           </p>
-          <button
-            type="button"
-            className="btn btn-primary mt-3"
+          <Button
+            variant="primary"
+            className="mt-1"
+           
             onClick={() => setCurrentView((tab === 'mine' ? 'book-store' : 'ncert') as never)}
           >
             {tab === 'mine' ? 'Book Store kholo' : 'Library kholo'}
-            <ArrowRight className="ic" aria-hidden="true" />
-          </button>
-        </section>
+            <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+          </Button>
+        </div>
       ) : (
         <StaggerList className="grid grid-cols-1 md:grid-cols-2 gap-3">
           {visible.map((item) => {
@@ -530,13 +529,13 @@ export const StudyHub: React.FC = () => {
               <StaggerItem key={item.id} className="h-full">
                 <motion.article
                   whileHover={{ y: -3 }}
-                  className="card-desk relative flex h-full flex-col gap-3 rounded-2xl p-5"
+                  className="relative flex h-full flex-col gap-3 rounded-2xl bg-slate-900/75 p-5 shadow-sm transition-[background-color,box-shadow] hover:bg-slate-900 hover:shadow-md"
                 >
                   <div className="flex items-start gap-2">
-                    <span className="chip chip-quiet">
+                    <span className="rounded-full bg-blue-500/10 px-2.5 py-1 text-xs font-bold uppercase tracking-wide text-blue-300">
                       {item.subject || 'General'} · {item.contentType}
                     </span>
-                    <span className="ml-auto whitespace-nowrap gb-note">
+                    <span className="ml-auto whitespace-nowrap text-xs font-medium text-slate-400">
                       {readTimeFor(item)}
                     </span>
                   </div>
@@ -546,36 +545,43 @@ export const StudyHub: React.FC = () => {
                       so without this the "AI" and "Padho" buttons sit at
                       different heights across a row (audit #10). */}
                   <div className="flex-1">
-                    <h2 className="class-title leading-snug">{item.title}</h2>
+                    <h2 className="text-[15px] font-bold leading-snug text-white">{item.title}</h2>
                     {item.description && (
-                      <p className="gb-note mt-1.5 mb-0 line-clamp-3">{item.description}</p>
+                      <p className="mt-1.5 line-clamp-3 text-xs leading-relaxed text-slate-300">
+                        {item.description}
+                      </p>
                     )}
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-2 gb-note">
+                  <div className="flex flex-wrap items-center gap-2 text-xs text-slate-400">
                     <span className="truncate">{item.authorName || 'School Connect'}</span>
                     {points > 0 && (
                       <>
-                        <span>·</span>
+                        <span className="text-slate-600">·</span>
                         <span>{points} key points</span>
                       </>
                     )}
                     {item.chapter && (
                       <>
-                        <span>·</span>
+                        <span className="text-slate-600">·</span>
                         <span className="truncate">{item.chapter}</span>
                       </>
                     )}
                   </div>
 
                   <div className="mt-auto flex flex-wrap items-center justify-between gap-2 pt-1">
-                    <span className={`chip ${owned || badge.kind === 'free' ? 'chip-emerald' : 'chip-marking'}`}>
+                    <span
+                      className={`rounded-full px-2.5 py-1 text-xs font-bold ${
+                        owned || badge.kind === 'free'
+                          ? 'bg-emerald-500/15 text-emerald-300'
+                          : 'bg-amber-500/15 text-amber-300'
+                      }`}
+                    >
                       {owned ? 'MERI STUDY' : badge.label}
                     </span>
                     <div className="flex items-center gap-1.5">
-                      <button
-                        type="button"
-                        className="btn btn-quiet btn-sm"
+                      <Button
+                        variant="ghost"
                         onClick={() =>
                           triggerAIQuickPrompt(
                             `Give me an interactive quiz and study guide on: ${item.title}`,
@@ -584,18 +590,17 @@ export const StudyHub: React.FC = () => {
                         title="AI Study Guide"
                         aria-label={`AI se padho: ${item.title}`}
                       >
-                        <Sparkles className="ic" aria-hidden="true" />
+                        <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
                         Ask AI
-                      </button>
-                      <button
-                        type="button"
-                        className="btn btn-primary btn-sm"
+                      </Button>
+                      <Button
+                        variant="primary"
                         onClick={() => openGuide(item)}
                         aria-label={`Open ${item.title}`}
                       >
-                        <BookOpen className="ic" aria-hidden="true" />
+                        <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
                         Padho
-                      </button>
+                      </Button>
                     </div>
                   </div>
                 </motion.article>
@@ -612,8 +617,7 @@ export const StudyHub: React.FC = () => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 flex items-center justify-center p-4"
-            style={{ background: 'rgba(20, 30, 24, .55)' }}
+            className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4"
             onClick={() => setOpenItem(null)}
           >
             <motion.div
@@ -623,71 +627,71 @@ export const StudyHub: React.FC = () => {
               onClick={(e) => e.stopPropagation()}
               role="dialog"
               aria-label={openItem.title}
-              className="card-desk w-full max-w-2xl max-h-[85vh] overflow-y-auto"
+              className="w-full max-w-2xl bg-slate-900 border border-slate-700 rounded-2xl p-5 space-y-4 shadow-2xl max-h-[85vh] overflow-y-auto"
             >
-              <div className="flex items-start gap-3 pb-3" style={{ borderBottom: '1px solid var(--line-soft)' }}>
+              <div className="flex items-start gap-3 border-b border-slate-800 pb-3">
                 <div className="min-w-0">
-                  <span className="chip chip-quiet">
+                  <span className="text-xs font-bold text-blue-400 uppercase tracking-wider">
                     {openItem.subject || 'General'} • {openItem.contentType}
                   </span>
-                  <h2 className="card-title mt-1">{openItem.title}</h2>
-                  <p className="gb-note mt-0.5 mb-0">
+                  <h2 className="text-base sm:text-lg font-bold text-white mt-0.5">{openItem.title}</h2>
+                  <p className="text-xs text-slate-400 mt-0.5">
                     {openItem.authorName || 'School Connect'}
                     {openItem.classLevel ? ` · ${openItem.classLevel}` : ''}
                     {openItem.chapter ? ` · ${openItem.chapter}` : ''}
                   </p>
                 </div>
-                <button
-                  type="button"
-                  className="btn btn-quiet btn-sm"
+                <Button
+                  variant="ghost"
+                 
                   onClick={() => setOpenItem(null)}
                   aria-label="Band karo"
                 >
-                  <X className="ic" aria-hidden="true" />
-                </button>
+                  <X className="w-5 h-5" aria-hidden="true" />
+                </Button>
               </div>
 
               {openItem.description && (
-                <p className="inset-panel p-3.5 text-xs leading-relaxed">
+                <p className="p-3.5 rounded-xl bg-slate-950 border border-slate-800 text-xs text-slate-300 leading-relaxed">
                   {openItem.description}
                 </p>
               )}
 
               {(openItem.sections || []).map((section, idx) => (
-                <div key={`${section.heading}-${idx}`} className="space-y-1.5 mt-3">
-                  <h3 className="card-eyebrow mb-0 flex items-center gap-2">
-                    <CheckCircle2 className="ic" aria-hidden="true" style={{ color: 'var(--brand-ink)' }} />
+                <div key={`${section.heading}-${idx}`} className="space-y-1.5">
+                  <h3 className="text-xs font-bold text-slate-200 uppercase tracking-wide flex items-center gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-400" aria-hidden="true" />
                     {section.heading}
                   </h3>
-                  {section.body && <p className="inset-panel p-3 gb-note mb-0">{section.body}</p>}
+                  {section.body && (
+                    <p className="p-3 rounded-lg bg-slate-950 border border-slate-800 text-xs text-slate-300">
+                      {section.body}
+                    </p>
+                  )}
                   {(section.points || []).map((point, pIdx) => (
-                    <div key={pIdx} className="inset-panel p-2.5 flex items-start gap-2">
-                      <span
-                        className="mt-1 shrink-0"
-                        style={{ width: 6, height: 6, borderRadius: 999, background: 'var(--brand-fill)' }}
-                        aria-hidden="true"
-                      />
-                      <span className="gb-note mb-0 font-mono">{point}</span>
+                    <div
+                      key={pIdx}
+                      className="p-2.5 rounded-lg bg-blue-950/25 border border-blue-500/25 text-xs font-mono text-blue-200 flex items-start gap-2"
+                    >
+                      <span className="mt-1 w-1.5 h-1.5 rounded-full bg-blue-400 shrink-0" />
+                      <span>{point}</span>
                     </div>
                   ))}
                 </div>
               ))}
 
               {(openItem.rating || 0) > 0 && (
-                <p className="flex items-center gap-1.5 gb-note" style={{ color: 'var(--warn-ink)' }}>
-                  <Star className="ic" aria-hidden="true" style={{ fill: 'currentColor' }} />
+                <p className="flex items-center gap-1.5 text-xs text-amber-300">
+                  <Star className="w-3.5 h-3.5 fill-amber-300" aria-hidden="true" />
                   {Number(openItem.rating).toFixed(1)}
                   {openItem.totalRatings ? ` · ${openItem.totalRatings} rating` : ''}
                 </p>
               )}
 
-              <div
-                className="flex flex-col sm:flex-row sm:items-center gap-2 mt-4 pt-3"
-                style={{ borderTop: '1px solid var(--line-soft)' }}
-              >
-                <button
-                  type="button"
-                  className="btn btn-primary"
+              <div className="flex flex-col sm:flex-row sm:items-center gap-2 pt-3 border-t border-slate-800">
+                <Button
+                  variant="primary"
+                 
                   onClick={() => {
                     triggerAIQuickPrompt(
                       `Generate 5 challenging practice questions with full explanations based on: ${openItem.title}`,
@@ -695,27 +699,32 @@ export const StudyHub: React.FC = () => {
                     setOpenItem(null);
                   }}
                 >
-                  <Sparkles className="ic" aria-hidden="true" />
+                  <Sparkles className="w-4 h-4" aria-hidden="true" />
                   Practice with Connect AI
-                </button>
+                </Button>
                 {(openItem.url || ownedIds.includes(openItem.id)) && (
-                  <button type="button" className="btn btn-outline" onClick={() => void openFile(openItem)}>
-                    <ExternalLink className="ic" aria-hidden="true" />
+                  <Button
+                    variant="secondary"
+                   
+                    onClick={() => void openFile(openItem)}
+                  >
+                    <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
                     PDF / file kholo ↗
-                  </button>
+                  </Button>
                 )}
-                <button
-                  type="button"
-                  className="btn btn-quiet sm:ml-auto"
+                <Button
+                  variant="ghost"
+                  className="sm:ml-auto"
+                 
                   onClick={() => {
                     setOpenItem(null);
                     setOpenFileNote('');
                   }}
                 >
                   Band karo
-                </button>
+                </Button>
                 {openFileNote && (
-                  <p role="status" className="form-warn mb-0">
+                  <p role="status" className="text-xs text-amber-300">
                     {openFileNote}
                   </p>
                 )}

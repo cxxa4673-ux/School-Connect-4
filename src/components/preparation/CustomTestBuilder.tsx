@@ -11,6 +11,7 @@ import {
 } from "../../lib/preparation";
 import { examMatches } from "../../lib/pyqExamMatch";
 import { Panel, button, field, secondary, PrepSyncNotice } from "./PrepUI";
+import { Button } from '../ui/Button';
 
 interface BuilderProps {
   /** A separately scoped NEET safe-bank read, when the all-exam 5,000-row cap is hit. */
@@ -92,14 +93,13 @@ function Builder({ questionBank, initialFilters, startExpanded = false }: Builde
         title="Build your own practice test"
         description="Choose chapters, question types and timing. Save a setup and draw a fresh random set whenever you return."
       >
-        <button
-          type="button"
-          className="btn btn-outline"
+        <Button variant="ghost"
+          className={secondary}
           aria-expanded={open}
           onClick={() => setOpen(!open)}
         >
           {open ? "Close builder" : "Open custom-test builder"}
-        </button>
+        </Button>
         {open && (
           <div className="space-y-4">
             <div className="grid sm:grid-cols-2 gap-3">
@@ -219,7 +219,7 @@ function Builder({ questionBank, initialFilters, startExpanded = false }: Builde
                     placeholder="Optional question text…" value={config.searchText ?? ''}
                     onChange={(e) => patch({ searchText: e.target.value })} />
                 </label>
-                <p className="sm:col-span-2 text-xs text-[var(--muted)]">Correct answers aur detailed solutions test submit ke baad hi dikhte hain; unhe pehle se filter nahi karte.</p>
+                <p className="sm:col-span-2 text-xs text-slate-400">Correct answers aur detailed solutions test submit ke baad hi dikhte hain; unhe pehle se filter nahi karte.</p>
               </div>
             )}
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
@@ -271,22 +271,20 @@ function Builder({ questionBank, initialFilters, startExpanded = false }: Builde
                 />
               </label>
             </div>
-            <p className="text-sm text-[var(--ink-2)]">
+            <p className="text-sm text-blue-300">
               {matches.length} matching questions · Practice scheme: +4 / −1.
               Not an official exam-pattern simulation.
             </p>
             <div className="flex flex-wrap gap-2">
-              <button
-                type="button"
-                className="btn btn-primary"
+              <Button variant="ghost"
+                className={button}
                 disabled={!matches.length}
                 onClick={run}
               >
                 Start custom test
-              </button>
-              <button
-                type="button"
-                className="btn btn-outline"
+              </Button>
+              <Button variant="ghost"
+                className={secondary}
                 onClick={() => {
                   const problem = validateTemplate(config, matches.length);
                   if (problem) {
@@ -298,7 +296,7 @@ function Builder({ questionBank, initialFilters, startExpanded = false }: Builde
                 }}
               >
                 Save setup
-              </button>
+              </Button>
             </div>
             {templates.length > 0 && (
               <details>
@@ -311,9 +309,8 @@ function Builder({ questionBank, initialFilters, startExpanded = false }: Builde
                     className="flex justify-between gap-3 mt-2 text-sm"
                   >
                     <span>{String(t.data.name)}</span>
-                    <button
-                      type="button"
-                      className="btn btn-quiet btn-sm text-[var(--danger)]"
+                    <Button variant="ghost"
+                      className="text-rose-300"
                       onClick={() => {
                         if (window.confirm("Delete this saved setup?"))
                           put("template", t.id.split(":template:")[1], {
@@ -323,13 +320,13 @@ function Builder({ questionBank, initialFilters, startExpanded = false }: Builde
                       }}
                     >
                       Delete setup
-                    </button>
+                    </Button>
                   </div>
                 ))}
               </details>
             )}
             {message && (
-              <p role="status" className="text-sm text-[var(--warn-ink)]">
+              <p role="status" className="text-sm text-amber-300">
                 {message}
               </p>
             )}

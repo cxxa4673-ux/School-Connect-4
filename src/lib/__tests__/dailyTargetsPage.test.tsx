@@ -75,9 +75,8 @@ describe('Daily Targets page — auto + manual ek jagah', () => {
     expect(screen.getByText(/Daily Targets & Streak/)).toBeTruthy();
     expect(screen.getByText(localDayKey())).toBeTruthy();
     expect(screen.getByText('JEE Main')).toBeTruthy();
-    // Ek hi overall progress — auto + manual dono ka jod. (Progress is a
-    // progressbar now that the template draws it, not the old radial dial.)
-    expect(screen.getByRole('progressbar', { name: /Aaj ka overall target .* pura/ })).toBeTruthy();
+    // Ek hi overall progress — auto + manual dono ka jod.
+    expect(screen.getByRole('img', { name: /Aaj ka overall target .* pura/ })).toBeTruthy();
   });
 
   it('dono sections ek hi card me hain (do page jaisa nahi lagta)', () => {

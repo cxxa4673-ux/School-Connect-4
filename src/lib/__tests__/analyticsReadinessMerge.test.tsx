@@ -120,10 +120,9 @@ describe('Study Analytics — readiness ek hi page me', () => {
       (label) => expect(within(timeTiles).getByText(label)).toBeTruthy(),
     );
 
-    // Dono groups bilkul same tiles hain — 4 + 6 — aur wahi tile design jo
-    // desk ka hai (`.stat`), na ki purana dark `rounded-xl` slab.
-    expect(readiness.querySelectorAll('.stat').length).toBe(4);
-    expect(timeTiles.querySelectorAll('.stat').length).toBe(6);
+    // Dono groups bahut same tiles hain — 4 + 6.
+    expect(readiness.querySelectorAll('.rounded-xl').length).toBe(4);
+    expect(timeTiles.querySelectorAll('.rounded-xl').length).toBe(6);
   });
 
   it('reporting period isi page ka control hai aur numbers badalta hai', () => {

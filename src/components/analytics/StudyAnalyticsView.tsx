@@ -1,6 +1,8 @@
 import { ReadinessDetails, ReadinessTiles } from '../preparation/ReadinessOverview';
 import { Pill, TileGroup, StatTile, analyticsCardClass } from './AnalyticsUI';
 import { PrepSyncNotice } from '../preparation/PrepUI';
+import { Button } from '../ui/Button';
+import { Chip } from '../ui/Chip';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import type { SubjectName } from '../../types';
 import { useStudy } from '../../context/StudyContext';
@@ -51,7 +53,8 @@ type Tab = 'overview' | 'time' | 'patterns' | 'performance';
 // Card ki ek hi definition — `AnalyticsUI` se (readiness cards bhi wahi
 // use karte hain, isliye dono taraf same shape rehta hai).
 const card = analyticsCardClass;
-const inputCls = 'form-control';
+const inputCls =
+  'bg-slate-900/60 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-200 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500';
 const HOUR_LABELS = ['00', '03', '06', '09', '12', '15', '18', '21'];
 
 export const StudyAnalyticsView: React.FC = () => {
@@ -145,12 +148,12 @@ export const StudyAnalyticsView: React.FC = () => {
   );
 
   const statTiles = [
-    { label: 'Today', value: formatMinutes(todayMinutes), icon: Sun, tone: 'text-[var(--brand-ink)]', hint: 'logged on this device + finished tests' },
-    { label: 'Last 7 days', value: formatMinutes(weekMinutes), icon: Activity, tone: 'text-[var(--brand-ink)]', hint: `${allSessions.filter((s) => new Date(`${s.day}T23:59:59`).getTime() >= Date.now() - 7 * 86_400_000).length} blocks` },
-    { label: 'Streak', value: `${streak}d`, icon: Flame, tone: 'text-[var(--warn-ink)]', hint: streak >= 3 ? 'Momentum — protect it today' : 'Study today to start it' },
-    { label: 'Consistency', value: `${patterns.consistency}%`, icon: Target, tone: 'text-[var(--brand-ink)]', hint: 'active days in the last 14' },
-    { label: 'Avg / active day', value: formatMinutes(patterns.avgMinutesPerActiveDay), icon: Clock, tone: 'text-[var(--phys)]', hint: `${patterns.activeDays} day${patterns.activeDays === 1 ? '' : 's'} logged` },
-    { label: 'Longest block', value: formatMinutes(patterns.longestSessionMinutes), icon: TrendingUp, tone: 'text-[var(--accent)]', hint: 'single sitting' },
+    { label: 'Today', value: formatMinutes(todayMinutes), icon: Sun, tone: 'text-cyan-300', hint: 'logged on this device + finished tests' },
+    { label: 'Last 7 days', value: formatMinutes(weekMinutes), icon: Activity, tone: 'text-blue-300', hint: `${allSessions.filter((s) => new Date(`${s.day}T23:59:59`).getTime() >= Date.now() - 7 * 86_400_000).length} blocks` },
+    { label: 'Streak', value: `${streak}d`, icon: Flame, tone: 'text-amber-300', hint: streak >= 3 ? 'Momentum — protect it today' : 'Study today to start it' },
+    { label: 'Consistency', value: `${patterns.consistency}%`, icon: Target, tone: 'text-emerald-300', hint: 'active days in the last 14' },
+    { label: 'Avg / active day', value: formatMinutes(patterns.avgMinutesPerActiveDay), icon: Clock, tone: 'text-purple-300', hint: `${patterns.activeDays} day${patterns.activeDays === 1 ? '' : 's'} logged` },
+    { label: 'Longest block', value: formatMinutes(patterns.longestSessionMinutes), icon: TrendingUp, tone: 'text-rose-300', hint: 'single sitting' },
   ];
 
   const fmtClock = (secs: number) => {
@@ -168,32 +171,32 @@ export const StudyAnalyticsView: React.FC = () => {
       {/* Header — ek hi hero: exam readiness + study analytics.
           Pehle yahan upar alag blue "Exam readiness overview" panel hota tha,
           aur uske neeche ye indigo banner — do design, do page jaisa lagta tha. */}
-      <section className="page-head">
-        <div className="page-head-text">
-          <p className="eyebrow flex items-center gap-2 flex-wrap">
+      <div className="p-5 rounded-xl bg-gradient-to-r from-slate-900 via-indigo-950/70 to-slate-900 border border-indigo-500/30 text-white shadow-lg flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div>
+          <div className="flex items-center gap-2 flex-wrap">
             <Pill tone="indigo">Study Analytics</Pill>
             <Pill tone="cyan">Exam Readiness</Pill>
-            <span className="font-mono" style={{ letterSpacing: 0, textTransform: 'none' }}>
+            <span className="text-xs text-slate-400 font-mono">
               {currentExam} • {examAttemptCount} attempt{examAttemptCount === 1 ? '' : 's'} •{' '}
               {allSessions.length} time blocks
             </span>
-          </p>
-          <h1 className="page-title">
+          </div>
+          <h1 className="text-xl sm:text-2xl font-black text-white mt-1">
             {currentUser.name?.split(' ')[0] || 'You'}, here is exactly how you study
           </h1>
-          <p className="lede">
+          <p className="text-xs text-slate-300 max-w-2xl">
             Exam readiness, heatmap calendar, time tracking and pattern analysis — sab tumhare asli sessions
             aur finished CBT attempts se. Koi predicted percentile ya rank nahi.
           </p>
         </div>
 
-        <div className="page-head-actions">
-          <button type="button" className="btn btn-primary" onClick={() => setTab('time')}>
-            <Play className="ic" aria-hidden="true" /> Start focus block
-          </button>
-          <button
-            type="button"
-            className="btn btn-outline"
+        <div className="flex flex-wrap items-center gap-2">
+          <Button variant="primary" onClick={() => setTab('time')}>
+            <Play className="w-4 h-4" /> Start focus block
+          </Button>
+          <Button
+            variant="ghost"
+            className="text-violet-300"
             onClick={() =>
               triggerAIQuickPrompt(
                 `Analyse my study pattern: ${formatMinutes(patterns.totalMinutes)} logged, ${patterns.consistency}% consistency, best hour ${
@@ -202,10 +205,10 @@ export const StudyAnalyticsView: React.FC = () => {
               )
             }
           >
-            <Sparkles className="ic" aria-hidden="true" /> Ask AI to coach me
-          </button>
+            <Sparkles className="w-4 h-4" /> Ask AI to coach me
+          </Button>
         </div>
-      </section>
+      </div>
 
       {/* Storage/sync ki halat — readiness ka hissa pehle yahan dikhata tha, aur
           wo honesty signal rehna chahiye (device par hai ya cloud par). */}
@@ -219,7 +222,7 @@ export const StudyAnalyticsView: React.FC = () => {
         id="study-time-tiles"
         icon={Clock}
         title="Study time"
-        tone="text-[var(--brand-ink)]"
+        tone="text-cyan-300"
         hint="Focus timer, logged blocks aur finished tests — sab isi device par gine gaye"
         columns="grid-cols-2 md:grid-cols-3 xl:grid-cols-6"
       >
@@ -239,13 +242,13 @@ export const StudyAnalyticsView: React.FC = () => {
       <ReadinessDetails days={readinessDays} />
 
       {flash && (
-        <p className="form-success mb-0" role="status">
+        <div className="px-4 py-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/40 text-emerald-200 text-sm">
           {flash}
-        </p>
+        </div>
       )}
 
       {/* Tabs */}
-      <div className="seg seg-sm" aria-label="Analytics sections" style={{ maxWidth: '100%', overflowX: 'auto' }}>
+      <div className="flex items-center gap-1.5 bg-slate-900/80 p-1 rounded-xl border border-slate-800 text-xs overflow-x-auto custom-scrollbar">
         {(
           [
             { id: 'overview', label: 'Heatmap Calendar', icon: CalendarDays },
@@ -257,16 +260,15 @@ export const StudyAnalyticsView: React.FC = () => {
           const Icon = t.icon;
           const isActive = tab === t.id;
           return (
-            <button
+            <Chip
               key={t.id}
-              type="button"
-              className="seg-btn shrink-0"
-              aria-pressed={isActive}
+              selected={isActive}
               onClick={() => setTab(t.id)}
+              className="shrink-0"
             >
-              <Icon className="ic" aria-hidden="true" />
+              <Icon className="w-3.5 h-3.5" />
               {t.label}
-            </button>
+            </Chip>
           );
         })}
       </div>
@@ -278,11 +280,11 @@ export const StudyAnalyticsView: React.FC = () => {
         // horizontal scroller instead of the grid clipping to its column.
         <div className="grid gap-4 xl:grid-cols-[1.6fr_1fr]">
           <div className={`${card} min-w-0`}>
-            <h2 className="text-sm font-bold text-[var(--ink)] flex items-center gap-2 mb-4">
-              <CalendarDays className="ic" aria-hidden="true" /> Study heatmap
+            <h2 className="text-sm font-bold text-white flex items-center gap-2 mb-4">
+              <CalendarDays className="w-4 h-4 text-emerald-400" /> Study heatmap
             </h2>
             <HeatmapCalendar minutesByDay={byDay} weeks={26} selectedDay={selectedDay} onSelectDay={setSelectedDay} />
-            <p className="text-xs text-[var(--muted)] mt-3">
+            <p className="text-xs text-slate-500 mt-3">
               A square lights up from logged minutes: focus blocks, revision rounds and finished CBT tests all
               count. Click a day to inspect it.
             </p>
@@ -291,30 +293,30 @@ export const StudyAnalyticsView: React.FC = () => {
           <div className="space-y-4 min-w-0">
             <div className={card}>
               <div className="flex items-center justify-between">
-                <h3 className="card-title flex items-center gap-2" style={{ fontSize: '1rem' }}>
-                  <Clock className="ic" aria-hidden="true" />
+                <h3 className="text-sm font-bold text-white flex items-center gap-2">
+                  <Clock className="w-4 h-4 text-cyan-400" />
                   {selectedDay ? new Date(`${selectedDay}T12:00:00`).toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long' }) : 'Select a day'}
                 </h3>
-                {selectedDay && <span className="text-xs font-bold text-[var(--brand-ink)]">{formatMinutes(byDay[selectedDay] || 0)}</span>}
+                {selectedDay && <span className="text-xs font-bold text-emerald-300">{formatMinutes(byDay[selectedDay] || 0)}</span>}
               </div>
               <div className="mt-3 space-y-2 max-h-[220px] overflow-y-auto custom-scrollbar">
                 {dayDetail.length === 0 ? (
-                  <p className="text-xs text-[var(--muted)]">Nothing logged on this day. Add a block below — better than lying to yourself with a “study plan”.</p>
+                  <p className="text-xs text-slate-400">Nothing logged on this day. Add a block below — better than lying to yourself with a “study plan”.</p>
                 ) : (
                   dayDetail.map((s) => (
-                    <div key={s.id} className="flex items-center justify-between gap-2 p-2 rounded-lg bg-[var(--surface-2)] border border-[var(--line-soft)]">
+                    <div key={s.id} className="flex items-center justify-between gap-2 p-2 rounded-lg bg-slate-900/60 border border-slate-800">
                       <div className="min-w-0">
-                        <p className="text-xs font-bold text-[var(--ink)] truncate">{s.topic}</p>
-                        <p className="text-xs text-[var(--muted)]">
+                        <p className="text-xs font-bold text-white truncate">{s.topic}</p>
+                        <p className="text-xs text-slate-500">
                           {s.subject} • {formatHour(s.startHour)} • {s.source.replace('-', ' ')}
                         </p>
                       </div>
-                      <span className="text-xs font-mono text-[var(--brand-ink)] shrink-0">{s.minutes}m</span>
+                      <span className="text-xs font-mono text-emerald-300 shrink-0">{s.minutes}m</span>
                     </div>
                   ))
                 )}
               </div>
-              <div className="flex flex-wrap gap-2 mt-3 pt-3 border-t border-[var(--line-soft)]">
+              <div className="flex flex-wrap gap-2 mt-3 pt-3 border-t border-slate-800">
                 <input
                   className={`${inputCls} w-20`}
                   type="number"
@@ -335,9 +337,9 @@ export const StudyAnalyticsView: React.FC = () => {
                   value={manual.topic}
                   onChange={(e) => setManual({ ...manual, topic: e.target.value })}
                 />
-                <button
-                  type="button"
-                  className="btn btn-primary btn-sm"
+                <Button
+                  variant="success"
+                  size="sm"
                   onClick={() => {
                     const minutes = parseInt(manual.minutes, 10);
                     if (!minutes || minutes < 1) return;
@@ -351,14 +353,14 @@ export const StudyAnalyticsView: React.FC = () => {
                     setManual({ ...manual, topic: '' });
                   }}
                 >
-                  <Plus className="ic" aria-hidden="true" /> Log block
-                </button>
+                  <Plus className="w-3.5 h-3.5" /> Log block
+                </Button>
               </div>
             </div>
 
             <div className={card}>
-              <h3 className="card-title flex items-center gap-2" style={{ fontSize: '1rem' }}>
-                <Activity className="ic" aria-hidden="true" /> Last 14 days
+              <h3 className="text-sm font-bold text-white flex items-center gap-2">
+                <Activity className="w-4 h-4 text-purple-400" /> Last 14 days
               </h3>
               <div className="flex items-end gap-1.5 mt-4 h-24">
                 {patterns.perDay.map((d) => {
@@ -372,14 +374,14 @@ export const StudyAnalyticsView: React.FC = () => {
                       aria-label={`${d.day}: ${d.minutes} minutes`}
                       className="flex-1 flex flex-col items-center gap-1 group relative focus:outline-none"
                     >
-                      <div className="absolute -top-6 hidden group-hover:block group-focus:block group-focus-within:block group-active:block text-xs bg-[var(--surface-3)] border border-[var(--line)] rounded px-1.5 py-0.5 whitespace-nowrap z-10">
+                      <div className="absolute -top-6 hidden group-hover:block group-focus:block group-focus-within:block group-active:block text-xs bg-slate-800 border border-slate-700 rounded px-1.5 py-0.5 whitespace-nowrap z-10">
                         {d.minutes}m
                       </div>
                       <div
-                        className={`w-full rounded-t ${d.minutes > 0 ? 'bg-[var(--brand-fill)]' : 'bg-[var(--surface-3)]'}`}
+                        className={`w-full rounded-t ${d.minutes > 0 ? 'bg-gradient-to-t from-indigo-600 to-cyan-400' : 'bg-slate-800'}`}
                         style={{ height: `${Math.max(3, h)}%` }}
                       />
-                      <span className="text-xs text-[var(--muted)] font-mono">{d.day.slice(8)}</span>
+                      <span className="text-xs text-slate-500 font-mono">{d.day.slice(8)}</span>
                     </div>
                   );
                 })}
@@ -387,12 +389,12 @@ export const StudyAnalyticsView: React.FC = () => {
             </div>
 
             <div className={card}>
-              <h3 className="card-title flex items-center gap-2" style={{ fontSize: '1rem' }}>
-                <Coffee className="ic" aria-hidden="true" /> Where the time came from
+              <h3 className="text-sm font-bold text-white flex items-center gap-2">
+                <Coffee className="w-4 h-4 text-amber-400" /> Where the time came from
               </h3>
               <div className="mt-3 space-y-2">
                 {Object.keys(sourceTotals).length === 0 && (
-                  <p className="text-xs text-[var(--muted)]">No source data yet — run a focus block or finish a test.</p>
+                  <p className="text-xs text-slate-400">No source data yet — run a focus block or finish a test.</p>
                 )}
                 {Object.entries(sourceTotals)
                   .sort((a, b) => b[1] - a[1])
@@ -401,11 +403,11 @@ export const StudyAnalyticsView: React.FC = () => {
                     return (
                       <div key={source}>
                         <div className="flex justify-between text-xs mb-1">
-                          <span className="text-[var(--ink-2)] font-semibold capitalize">{source.replace('-', ' ')}</span>
-                          <span className="text-[var(--muted)] font-mono">{formatMinutes(minutes)} • {pct}%</span>
+                          <span className="text-slate-300 font-semibold capitalize">{source.replace('-', ' ')}</span>
+                          <span className="text-slate-500 font-mono">{formatMinutes(minutes)} • {pct}%</span>
                         </div>
-                        <div className="h-1.5 rounded-full bg-[var(--surface-3)]">
-                          <div className="h-1.5 rounded-full bg-[var(--brand-fill)]" style={{ width: `${pct}%` }} />
+                        <div className="h-1.5 rounded-full bg-slate-700">
+                          <div className="h-1.5 rounded-full bg-gradient-to-r from-indigo-500 to-cyan-400" style={{ width: `${pct}%` }} />
                         </div>
                       </div>
                     );
@@ -420,10 +422,10 @@ export const StudyAnalyticsView: React.FC = () => {
       {tab === 'time' && (
         <div className="grid gap-4 lg:grid-cols-[1fr_1fr]">
           <div className={card}>
-            <h2 className="card-title flex items-center gap-2">
-              <Clock className="ic" aria-hidden="true" /> Focus timer
+            <h2 className="text-sm font-bold text-white flex items-center gap-2">
+              <Clock className="w-4 h-4 text-cyan-400" /> Focus timer
             </h2>
-            <p className="text-xs text-[var(--muted)] mt-1">
+            <p className="text-xs text-slate-400 mt-1">
               Run it while you study. Stopping logs the block into the heatmap — no manual bookkeeping.
             </p>
 
@@ -443,8 +445,8 @@ export const StudyAnalyticsView: React.FC = () => {
                   />
                 </svg>
                 <div>
-                  <p className="text-3xl font-black text-[var(--ink)] font-mono">{fmtClock(elapsedSeconds)}</p>
-                  <p className="text-xs uppercase tracking-wider text-[var(--muted)] mt-1">
+                  <p className="text-3xl font-black text-white font-mono">{fmtClock(elapsedSeconds)}</p>
+                  <p className="text-xs uppercase tracking-wider text-slate-400 mt-1">
                     target {focus.status !== 'idle' ? focus.targetMinutes : timerForm.minutes} min
                   </p>
                 </div>
@@ -460,17 +462,17 @@ export const StudyAnalyticsView: React.FC = () => {
                   onChange={(e) => setTimerForm({ ...timerForm, topic: e.target.value })}
                 />
                 <div className="flex gap-2">
-                  <div className="flex items-center gap-1 bg-[var(--surface)] border border-[var(--line)] rounded-lg px-2">
+                  <div className="flex items-center gap-1 bg-slate-900 border border-slate-700 rounded-lg px-2">
                     {[15, 25, 45, 60].map((m) => (
-                      <button
-                        type="button"
+                      <Button
                         key={m}
-                        className={`btn btn-sm ${timerForm.minutes === m ? 'btn-primary' : 'btn-quiet'}`}
-                        aria-pressed={timerForm.minutes === m}
+                        size="sm"
+                        variant={timerForm.minutes === m ? 'primary' : 'ghost'}
                         onClick={() => setTimerForm({ ...timerForm, minutes: m })}
+                        className="px-2"
                       >
                         {m}m
-                      </button>
+                      </Button>
                     ))}
                   </div>
                   <select className={inputCls} aria-label="Subject to time" value={timerForm.subject} onChange={(e) => setTimerForm({ ...timerForm, subject: e.target.value as SubjectName | 'General' })}>
@@ -478,36 +480,38 @@ export const StudyAnalyticsView: React.FC = () => {
                       <option key={s} value={s}>{s}</option>
                     ))}
                   </select>
-                  <button
-                    type="button"
-                    className="btn btn-primary flex-1"
+                  <Button
+                    variant="primary"
+                    fullWidth
+                    className="flex-1"
                     onClick={() => startFocus({ minutes: timerForm.minutes, topic: timerForm.topic, subject: timerForm.subject })}
                   >
-                    <Play className="ic" aria-hidden="true" /> Start
-                  </button>
+                    <Play className="w-4 h-4" /> Start
+                  </Button>
                 </div>
               </div>
             ) : (
               <div className="mt-4 space-y-3">
-                <div className="p-3 rounded-xl bg-[var(--surface-2)] border border-[var(--line-soft)] text-center">
-                  <p className="text-xs font-bold text-[var(--ink)]">{focus.topic || 'Focus session'}</p>
-                  <p className="text-xs text-[var(--muted)] mt-0.5">
+                <div className="p-3 rounded-xl bg-slate-950 border border-slate-800 text-center">
+                  <p className="text-xs font-bold text-white">{focus.topic || 'Focus session'}</p>
+                  <p className="text-xs text-slate-500 mt-0.5">
                     {focus.subject} • {focus.status === 'running' ? 'running' : 'paused'}
                   </p>
                 </div>
                 <div className="flex gap-2">
                   {focus.status === 'running' ? (
-                    <button type="button" className="btn btn-primary flex-1" onClick={pauseFocus}>
-                      <Pause className="ic" aria-hidden="true" /> Pause
-                    </button>
+                    <Button variant="primary" fullWidth className="flex-1" onClick={pauseFocus}>
+                      <Pause className="w-4 h-4" /> Pause
+                    </Button>
                   ) : (
-                    <button type="button" className="btn btn-primary flex-1" onClick={resumeFocus}>
-                      <Play className="ic" aria-hidden="true" /> Resume
-                    </button>
+                    <Button variant="primary" fullWidth className="flex-1" onClick={resumeFocus}>
+                      <Play className="w-4 h-4" /> Resume
+                    </Button>
                   )}
-                  <button
-                    type="button"
-                    className="btn btn-primary flex-1"
+                  <Button
+                    variant="success"
+                    fullWidth
+                    className="flex-1"
                     onClick={() => {
                       const mins = stopFocus();
                       if (mins > 0) {
@@ -519,22 +523,16 @@ export const StudyAnalyticsView: React.FC = () => {
                       window.setTimeout(() => setFlash(null), 4000);
                     }}
                   >
-                    <Square className="ic" aria-hidden="true" /> Stop &amp; log
-                  </button>
-                  <button
-                    type="button"
-                    className="btn btn-danger-text"
-                    title="Discard without logging"
-                    aria-label="Discard without logging"
-                    onClick={() => stopFocus({ discard: true })}
-                  >
-                    <Trash2 className="ic" aria-hidden="true" />
-                  </button>
+                    <Square className="w-4 h-4" /> Stop &amp; log
+                  </Button>
+                  <Button variant="danger" title="Discard without logging" aria-label="Discard without logging" onClick={() => stopFocus({ discard: true })}>
+                    <Trash2 className="w-3.5 h-3.5" />
+                  </Button>
                 </div>
               </div>
             )}
 
-            <div className="mt-4 pt-4 border-t border-[var(--line-soft)] grid grid-cols-3 gap-2 text-center">
+            <div className="mt-4 pt-4 border-t border-slate-800 grid grid-cols-3 gap-2 text-center">
               {[
                 { label: 'Today', value: formatMinutes(todayMinutes), icon: Sun },
                 { label: 'This week', value: formatMinutes(weekMinutes), icon: CalendarDays },
@@ -542,10 +540,10 @@ export const StudyAnalyticsView: React.FC = () => {
               ].map((s) => {
                 const Icon = s.icon;
                 return (
-                  <div key={s.label} className="p-2 rounded-lg bg-[var(--surface-2)] border border-[var(--line-soft)]">
-                    <Icon className="w-3.5 h-3.5 text-[var(--muted)] mx-auto" />
-                    <p className="text-sm font-black text-[var(--ink)] mt-1">{s.value}</p>
-                    <p className="text-xs uppercase tracking-wide text-[var(--muted)]">{s.label}</p>
+                  <div key={s.label} className="p-2 rounded-lg bg-slate-950/60 border border-slate-800">
+                    <Icon className="w-3.5 h-3.5 text-slate-400 mx-auto" />
+                    <p className="text-sm font-black text-white mt-1">{s.value}</p>
+                    <p className="text-xs uppercase tracking-wide text-slate-500">{s.label}</p>
                   </div>
                 );
               })}
@@ -554,15 +552,15 @@ export const StudyAnalyticsView: React.FC = () => {
 
           <div className={card}>
             <div className="flex items-center justify-between">
-              <h2 className="card-title flex items-center gap-2">
-                <Activity className="ic" aria-hidden="true" /> Session log ({allSessions.length})
+              <h2 className="text-sm font-bold text-white flex items-center gap-2">
+                <Activity className="w-4 h-4 text-emerald-400" /> Session log ({allSessions.length})
               </h2>
-              <span className="text-xs text-[var(--muted)] font-mono">newest first</span>
+              <span className="text-xs text-slate-500 font-mono">newest first</span>
             </div>
 
             <div className="mt-3 space-y-2 max-h-[460px] overflow-y-auto custom-scrollbar pr-1">
               {allSessions.length === 0 && (
-                <p className="text-xs text-[var(--muted)] p-4 rounded-xl bg-[var(--surface-2)] border border-dashed border-[var(--line)] text-center">
+                <p className="text-xs text-slate-400 p-4 rounded-xl bg-slate-950 border border-dashed border-slate-700 text-center">
                   Nothing logged yet. Every CBT test you finish appears here automatically, and you can log self-study
                   from the heatmap tab.
                 </p>
@@ -570,28 +568,29 @@ export const StudyAnalyticsView: React.FC = () => {
               {allSessions.slice(0, 60).map((s) => {
                 const own = s.source !== 'cbt-test';
                 return (
-                  <div key={s.id} className="flex items-center gap-3 p-2.5 rounded-lg bg-[var(--surface-2)] border border-[var(--line-soft)] hover:border-[var(--line)] transition">
-                    <div className="w-9 h-9 rounded-lg bg-[var(--surface-3)] flex flex-col items-center justify-center shrink-0">
-                      <span className="text-xs uppercase text-[var(--muted)] leading-none">{new Date(`${s.day}T12:00:00`).toLocaleDateString('en-IN', { month: 'short' })}</span>
-                      <span className="text-[13px] font-black text-[var(--ink)] leading-none mt-0.5">{s.day.slice(8)}</span>
+                  <div key={s.id} className="flex items-center gap-3 p-2.5 rounded-lg bg-slate-900/60 border border-slate-800 hover:border-slate-700 transition">
+                    <div className="w-9 h-9 rounded-lg bg-slate-800 flex flex-col items-center justify-center shrink-0">
+                      <span className="text-xs uppercase text-slate-500 leading-none">{new Date(`${s.day}T12:00:00`).toLocaleDateString('en-IN', { month: 'short' })}</span>
+                      <span className="text-[13px] font-black text-white leading-none mt-0.5">{s.day.slice(8)}</span>
                     </div>
                     <div className="min-w-0 flex-1">
-                      <p className="text-xs font-bold text-[var(--ink)] truncate">{s.topic}</p>
-                      <p className="text-xs text-[var(--muted)]">
+                      <p className="text-xs font-bold text-white truncate">{s.topic}</p>
+                      <p className="text-xs text-slate-500">
                         {s.subject} • started {formatHour(s.startHour)} • {s.source.replace('-', ' ')}
                       </p>
                     </div>
-                    <span className="text-xs font-mono text-[var(--brand-ink)] shrink-0">{formatMinutes(s.minutes)}</span>
+                    <span className="text-xs font-mono text-emerald-300 shrink-0">{formatMinutes(s.minutes)}</span>
                     {own && (
-                      <button
-                        type="button"
-                        className="btn btn-danger-text btn-sm shrink-0"
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        className="shrink-0"
                         title="Delete this block"
                         aria-label="Delete this block"
                         onClick={() => deleteSession(s.id)}
                       >
-                        <Trash2 className="ic" aria-hidden="true" />
-                      </button>
+                        <Trash2 className="w-3.5 h-3.5 text-rose-400" />
+                      </Button>
                     )}
                   </div>
                 );
@@ -605,19 +604,19 @@ export const StudyAnalyticsView: React.FC = () => {
       {tab === 'patterns' && (
         <div className="grid gap-4 xl:grid-cols-[1.5fr_1fr]">
           <div className={`${card} min-w-0`}>
-            <h2 className="card-title flex items-center gap-2">
-              <BarChart3 className="ic" aria-hidden="true" /> When you actually study
+            <h2 className="text-sm font-bold text-white flex items-center gap-2">
+              <BarChart3 className="w-4 h-4 text-purple-400" /> When you actually study
             </h2>
-            <p className="text-xs text-[var(--muted)] mt-1">Rows are weekdays, columns are hours. Darker means more minutes.</p>
+            <p className="text-xs text-slate-400 mt-1">Rows are weekdays, columns are hours. Darker means more minutes.</p>
 
             <div className="mt-4 grid grid-cols-2 gap-2 sm:hidden" aria-label="Study time by part of day">
               {mobileDayParts.map((part) => (
-                <div key={part.label} className="rounded-xl bg-[var(--surface-2)] p-3">
+                <div key={part.label} className="rounded-xl bg-slate-900/70 p-3">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-sm font-bold text-[var(--ink-2)]">{part.label}</span>
-                    <span className="text-xs text-[var(--muted)]">{part.hours}</span>
+                    <span className="text-sm font-bold text-slate-200">{part.label}</span>
+                    <span className="text-xs text-slate-400">{part.hours}</span>
                   </div>
-                  <p className="mt-2 text-lg font-black text-[var(--brand-ink)]">{formatMinutes(part.minutes)}</p>
+                  <p className="mt-2 text-lg font-black text-indigo-300">{formatMinutes(part.minutes)}</p>
                 </div>
               ))}
             </div>
@@ -626,21 +625,21 @@ export const StudyAnalyticsView: React.FC = () => {
               <div className="min-w-[560px]">
                 <div className="flex gap-1 mb-1 pl-12">
                   {Array.from({ length: 24 }).map((_, h) => (
-                    <span key={h} className="flex-1 text-xs text-[var(--muted)] font-mono text-center">
+                    <span key={h} className="flex-1 text-xs text-slate-500 font-mono text-center">
                       {HOUR_LABELS.includes(String(h).padStart(2, '0')) ? String(h).padStart(2, '0') : ''}
                     </span>
                   ))}
                 </div>
                 {patterns.grid.map((row, d) => (
                   <div key={d} className="flex items-center gap-1 mb-1">
-                    <span className="w-11 text-xs text-[var(--muted)] font-semibold shrink-0">{weekdayLabel(d).slice(0, 3)}</span>
+                    <span className="w-11 text-xs text-slate-400 font-semibold shrink-0">{weekdayLabel(d).slice(0, 3)}</span>
                     {row.map((minutes, h) => {
                       const intensity = minutes === 0 ? 0 : Math.min(1, minutes / gridMax);
                       return (
                         <div
                           key={h}
                           title={`${weekdayLabel(d)} ${formatHour(h)} — ${minutes} min`}
-                          className="flex-1 h-6 rounded-xs border border-[var(--line-soft)]"
+                          className="flex-1 h-6 rounded-xs border border-slate-800/60"
                           style={{
                             background:
                               minutes === 0
@@ -657,41 +656,35 @@ export const StudyAnalyticsView: React.FC = () => {
 
             <div className="grid sm:grid-cols-2 gap-4 mt-5">
               <div>
-                <h3 className="text-xs uppercase tracking-wide font-bold text-[var(--muted)] mb-2">Minutes by weekday</h3>
+                <h3 className="text-xs uppercase tracking-wide font-bold text-slate-400 mb-2">Minutes by weekday</h3>
                 <div className="space-y-1.5">
                   {weekdayTotals.map((m, d) => (
                     <div key={d} className="flex items-center gap-2">
-                      <span className="w-8 text-xs text-[var(--muted)] font-semibold">{weekdayLabel(d).slice(0, 3)}</span>
-                      <div className="flex-1 h-2 rounded-full bg-[var(--surface-3)] overflow-hidden">
+                      <span className="w-8 text-xs text-slate-400 font-semibold">{weekdayLabel(d).slice(0, 3)}</span>
+                      <div className="flex-1 h-2 rounded-full bg-slate-700 overflow-hidden">
                         <div
-                          className="h-2 rounded-full"
-                          style={{
-                            width: `${(m / maxWeekday) * 100}%`,
-                            background:
-                              m > 0 && d === (patterns.bestDay?.weekday ?? -1)
-                                ? 'var(--accent-fill)'
-                                : 'var(--brand-fill)',
-                          }}
+                          className={`h-2 rounded-full ${m > 0 && d === (patterns.bestDay?.weekday ?? -1) ? 'bg-emerald-400' : 'bg-gradient-to-r from-indigo-500 to-purple-500'}`}
+                          style={{ width: `${(m / maxWeekday) * 100}%` }}
                         />
                       </div>
-                      <span className="w-12 text-right text-xs font-mono text-[var(--muted)]">{m ? formatMinutes(m) : '—'}</span>
+                      <span className="w-12 text-right text-xs font-mono text-slate-500">{m ? formatMinutes(m) : '—'}</span>
                     </div>
                   ))}
                 </div>
               </div>
               <div>
-                <h3 className="text-xs uppercase tracking-wide font-bold text-[var(--muted)] mb-2">Minutes by hour of day</h3>
+                <h3 className="text-xs uppercase tracking-wide font-bold text-slate-400 mb-2">Minutes by hour of day</h3>
                 <div className="flex items-end gap-0.5 h-24">
                   {hourTotals.map((m, h) => (
                     <div key={h} className="flex-1 flex flex-col justify-end" title={`${formatHour(h)} — ${m} min`}>
                       <div
-                        className={`rounded-t ${m === 0 ? 'bg-[var(--surface-3)]' : h >= 9 && h <= 17 ? 'bg-[var(--brand-fill)]' : 'bg-[var(--warn-ink)]'}`}
+                        className={`rounded-t ${m === 0 ? 'bg-slate-800' : h >= 9 && h <= 17 ? 'bg-emerald-400/80' : 'bg-amber-400/70'}`}
                         style={{ height: `${Math.max(2, (m / maxHour) * 100)}%` }}
                       />
                     </div>
                   ))}
                 </div>
-                  <p className="text-xs text-[var(--muted)] mt-1">
+                  <p className="text-xs text-slate-500 mt-1">
                     green = exam hours (09:00–17:30) • amber = off-peak
                   </p>
               </div>
@@ -700,35 +693,35 @@ export const StudyAnalyticsView: React.FC = () => {
 
           <div className="space-y-4">
             <div className={card}>
-              <h2 className="card-title flex items-center gap-2">
-                <Sparkles className="ic" aria-hidden="true" /> What the data says
+              <h2 className="text-sm font-bold text-white flex items-center gap-2">
+                <Sparkles className="w-4 h-4 text-cyan-400" /> What the data says
               </h2>
-              <p className="mt-2 text-sm font-bold text-[var(--ink)]">{patterns.verdict}</p>
+              <p className="mt-2 text-sm font-bold text-white">{patterns.verdict}</p>
               <div className="mt-3 grid grid-cols-2 gap-2">
-                <div className="p-2.5 rounded-lg bg-[var(--surface-2)] border border-[var(--line-soft)]">
-                  <p className="text-xs uppercase text-[var(--muted)] font-bold">Peak hour</p>
-                  <p className="text-sm font-black text-[var(--ink)]">{patterns.bestHour ? formatHour(patterns.bestHour.hour) : '—'}</p>
+                <div className="p-2.5 rounded-lg bg-slate-950 border border-slate-800">
+                  <p className="text-xs uppercase text-slate-500 font-bold">Peak hour</p>
+                  <p className="text-sm font-black text-white">{patterns.bestHour ? formatHour(patterns.bestHour.hour) : '—'}</p>
                 </div>
-                <div className="p-2.5 rounded-lg bg-[var(--surface-2)] border border-[var(--line-soft)]">
-                  <p className="text-xs uppercase text-[var(--muted)] font-bold">Peak day</p>
-                  <p className="text-sm font-black text-[var(--ink)]">{patterns.bestDay ? weekdayLabel(patterns.bestDay.weekday) : '—'}</p>
+                <div className="p-2.5 rounded-lg bg-slate-950 border border-slate-800">
+                  <p className="text-xs uppercase text-slate-500 font-bold">Peak day</p>
+                  <p className="text-sm font-black text-white">{patterns.bestDay ? weekdayLabel(patterns.bestDay.weekday) : '—'}</p>
                 </div>
-                <div className="p-2.5 rounded-lg bg-[var(--surface-2)] border border-[var(--line-soft)]">
-                  <p className="text-xs uppercase text-[var(--muted)] font-bold flex items-center gap-1">
+                <div className="p-2.5 rounded-lg bg-slate-950 border border-slate-800">
+                  <p className="text-xs uppercase text-slate-500 font-bold flex items-center gap-1">
                     <Moon className="w-2.5 h-2.5" /> Late night
                   </p>
-                  <p className={`text-sm font-black ${patterns.lateNightPct > 35 ? 'text-[var(--accent)]' : 'text-[var(--ink)]'}`}>{patterns.lateNightPct}%</p>
+                  <p className={`text-sm font-black ${patterns.lateNightPct > 35 ? 'text-rose-300' : 'text-white'}`}>{patterns.lateNightPct}%</p>
                 </div>
-                <div className="p-2.5 rounded-lg bg-[var(--surface-2)] border border-[var(--line-soft)]">
-                  <p className="text-xs uppercase text-[var(--muted)] font-bold">Total logged</p>
-                  <p className="text-sm font-black text-[var(--ink)]">{formatMinutes(patterns.totalMinutes)}</p>
+                <div className="p-2.5 rounded-lg bg-slate-950 border border-slate-800">
+                  <p className="text-xs uppercase text-slate-500 font-bold">Total logged</p>
+                  <p className="text-sm font-black text-white">{formatMinutes(patterns.totalMinutes)}</p>
                 </div>
               </div>
 
               <ul className="mt-3 space-y-2">
                 {patterns.suggestions.map((tip, i) => (
-                  <li key={i} className="text-xs text-[var(--ink-2)] leading-relaxed flex gap-2">
-                    <span className="mt-1.5 shrink-0" style={{ width: 6, height: 6, borderRadius: 999, background: 'var(--brand-fill)' }} aria-hidden="true" />
+                  <li key={i} className="text-xs text-slate-300 leading-relaxed flex gap-2">
+                    <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-cyan-400 shrink-0" />
                     <span>{tip}</span>
                   </li>
                 ))}
@@ -736,33 +729,31 @@ export const StudyAnalyticsView: React.FC = () => {
             </div>
 
             <div className={card}>
-              <h3 className="card-title">Subject mix</h3>
+              <h3 className="text-sm font-bold text-white mb-3">Subject mix</h3>
               {patterns.subjectMinutes.length === 0 ? (
-                <p className="text-xs text-[var(--muted)]">Tag your sessions with a subject and this fills in.</p>
+                <p className="text-xs text-slate-400">Tag your sessions with a subject and this fills in.</p>
               ) : (
                 <div className="space-y-2">
                   {patterns.subjectMinutes.map((s) => (
                     <div key={s.subject}>
                       <div className="flex justify-between text-xs mb-1">
-                        <span className="text-[var(--ink-2)] font-semibold">{s.subject}</span>
-                        <span className="text-[var(--muted)] font-mono">{formatMinutes(s.minutes)} • {s.pct}%</span>
+                        <span className="text-slate-200 font-semibold">{s.subject}</span>
+                        <span className="text-slate-500 font-mono">{formatMinutes(s.minutes)} • {s.pct}%</span>
                       </div>
-                      <div className="h-2 rounded-full bg-[var(--surface-3)]">
+                      <div className="h-2 rounded-full bg-slate-700">
                         <div
-                          className="h-2 rounded-full"
-                          style={{
-                            width: `${s.pct}%`,
-                            background:
-                              s.subject === 'Physics'
-                                ? 'var(--phys)'
-                                : s.subject === 'Chemistry'
-                                  ? 'var(--chem)'
-                                  : s.subject === 'Mathematics'
-                                    ? 'var(--accent-fill)'
-                                    : s.subject === 'Biology'
-                                      ? 'var(--sci)'
-                                      : 'var(--muted)',
-                          }}
+                          className={`h-2 rounded-full ${
+                            s.subject === 'Physics'
+                              ? 'bg-blue-500'
+                              : s.subject === 'Chemistry'
+                              ? 'bg-emerald-500'
+                              : s.subject === 'Mathematics'
+                              ? 'bg-purple-500'
+                              : s.subject === 'Biology'
+                              ? 'bg-rose-500'
+                              : 'bg-slate-500'
+                          }`}
+                          style={{ width: `${s.pct}%` }}
                         />
                       </div>
                     </div>
@@ -777,7 +768,7 @@ export const StudyAnalyticsView: React.FC = () => {
       {/* ---------------- PERFORMANCE ---------------- */}
       {tab === 'performance' && (
         <div className="space-y-4">
-          <div className="p-3 rounded-xl bg-[var(--surface)] border border-[var(--line-soft)] text-xs text-[var(--muted)]">
+          <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 text-xs text-slate-400">
             Score, accuracy, percentile and subject-wise trends from your finished attempts. The metrics above stay
             in sync because both read the same attempt records.
           </div>

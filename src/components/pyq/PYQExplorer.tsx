@@ -4,6 +4,7 @@ import { chapterKey, questionStats, ownAttempts, type TestTemplate } from '../..
 import { button, PrepSyncNotice } from '../preparation/PrepUI';
 // Shared button vocabulary: five colour variants, one geometry (issue 3).
 import { Button } from '../ui/Button';
+import { Chip, ChipChoice } from '../ui/Chip';
 import { CustomTestBuilder } from '../preparation/CustomTestBuilder';
 import { TestSeriesList } from '../test-engine/TestSeriesList';
 import { SubjectPage } from './SubjectPage';
@@ -71,34 +72,45 @@ const SUBJECTS: SubjectName[] = [
 const subjectAccent: Record<SubjectName, { chip: string; icon: React.ReactNode }> =
   {
     Physics: {
-      chip: 'chip chip-phys',
+      chip: 'bg-sky-950/60 border-sky-500/30 text-sky-300',
       icon: <Atom className="w-5 h-5" aria-hidden="true" />,
     },
     Chemistry: {
-      chip: 'chip chip-chem',
+      chip: 'bg-emerald-950/60 border-emerald-500/30 text-emerald-300',
       icon: <FlaskConical className="w-5 h-5" aria-hidden="true" />,
     },
     Mathematics: {
-      chip: 'chip chip-quiet',
+      chip: 'bg-violet-950/60 border-violet-500/30 text-violet-300',
       icon: <Sigma className="w-5 h-5" aria-hidden="true" />,
     },
     Biology: {
-      chip: 'chip chip-sci',
+      chip: 'bg-rose-950/60 border-rose-500/30 text-rose-300',
       icon: <Leaf className="w-5 h-5" aria-hidden="true" />,
     },
     'Computer Science': {
-      chip: 'chip chip-quiet',
+      chip: 'bg-cyan-950/60 border-cyan-500/30 text-cyan-300',
       icon: <Cpu className="w-5 h-5" aria-hidden="true" />,
     },
     // Class 6–10 ka NCERT Science (Library/Store me tag hota hai) — PYQ ke
     // subject chips me nahi, par Record<SubjectName> complete rehna chahiye.
     Science: {
-      chip: 'chip chip-sci',
+      chip: 'bg-teal-950/60 border-teal-500/30 text-teal-300',
       icon: <Atom className="w-5 h-5" aria-hidden="true" />,
     },
   };
 
-const statChip = 'chip chip-quiet';
+const rowPrimary =
+  'shrink-0 rounded-lg bg-blue-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-blue-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 transition';
+const rowGhost =
+  'shrink-0 flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-800 px-2.5 py-1.5 text-xs font-medium text-slate-300 hover:border-blue-500 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 transition';
+const rowAmber =
+  'shrink-0 flex items-center gap-1 rounded-lg border border-amber-500/40 bg-amber-500/10 px-2.5 py-1.5 text-xs font-semibold text-amber-300 hover:bg-amber-500/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 transition';
+const selectCls =
+  'px-2.5 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 focus:outline-none focus:border-blue-500 text-xs';
+const statChip =
+  'rounded-lg border border-slate-700 bg-slate-800/70 px-2.5 py-1 font-medium text-slate-300';
+const iconBtn =
+  'p-1.5 rounded-lg border border-slate-700 bg-slate-800 text-slate-400 hover:text-white hover:border-blue-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 transition';
 
 interface PaperEntry {
   label: string;
@@ -435,7 +447,7 @@ export const PYQExplorer: React.FC = () => {
       <div className="max-w-7xl mx-auto pb-10">
         <PrepSyncNotice />
         {chapterHydrating && (
-          <p role="status" className="mb-2 gb-note">Loading questions…</p>
+          <p role="status" className="mb-2 text-xs text-slate-400">Loading questions…</p>
         )}
         <ChapterPage
           subject={level.subject}
@@ -453,9 +465,12 @@ export const PYQExplorer: React.FC = () => {
       <PrepSyncNotice />
 
       {directoryQuestions.length === 0 && (
-        <div role="status" className="card-desk space-y-1">
-          <p className="font-semibold text-[var(--ink)]">No questions available yet</p>
-          <p className="gb-note">
+        <div
+          role="status"
+          className="p-3 rounded-xl border border-blue-500/40 bg-blue-950/40 text-sm text-blue-200 space-y-1"
+        >
+          <p className="font-bold text-white">No questions available yet</p>
+          <p className="text-xs text-slate-300">
             {isNeetExam
               ? 'NEET-UG ke PYQ papers abhi live nahi hain. Admin verified question bank install karega, tab yahan year-wise papers, filters aur solutions dikhenge.'
               : isDemoUser(currentUser)
@@ -466,46 +481,53 @@ export const PYQExplorer: React.FC = () => {
       )}
 
       {/* header */}
-      <section className="page-head">
-        <div className="page-head-text">
-          <p className="eyebrow">PYQ Practice Bank</p>
-          <h1 className="page-title">Previous Year Questions</h1>
-          <p className="lede">
-            Browse subjects, chapters and year-wise papers, or build a custom
-            test. Progress survives reloads and counts checked answers, not
-            solution views.
-          </p>
+      <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 shadow-sm space-y-2">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div>
+            <div className="flex items-center gap-2">
+              <span className="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-blue-500/20 text-blue-300 border border-blue-500/30">
+                PYQ Practice Bank
+              </span>
+              <span className="text-xs text-slate-400 font-mono">
+                PYQs &amp; Practice Questions
+              </span>
+            </div>
+            <h1 className="text-lg sm:text-xl font-black text-white mt-1">
+              Previous Year Questions
+            </h1>
+            <p className="text-xs text-slate-400 mt-1 max-w-xl">
+              Browse subjects, chapters and year-wise papers, or build a
+              custom test. Progress survives reloads and counts checked
+              answers, not solution views.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-2 text-xs">
+            <span className={statChip}>{stats.total} questions</span>
+            <span className={statChip}>{stats.attempted} attempted</span>
+            <span className={statChip}>
+              Accuracy: {stats.accuracy === null ? '—' : `${stats.accuracy}%`}
+            </span>
+            <span className={statChip}>{stats.coverage}% coverage</span>
+          </div>
         </div>
-        <div className="page-head-actions flex-wrap items-center">
-          <span className={statChip}>{stats.total} questions</span>
-          <span className={statChip}>{stats.attempted} attempted</span>
-          <span className={statChip}>
-            Accuracy: {stats.accuracy === null ? '—' : `${stats.accuracy}%`}
-          </span>
-          <span className={statChip}>{stats.coverage}% coverage</span>
-        </div>
-      </section>
+      </div>
 
       {/* tabs — normal page flow (scrolls away like everything else) */}
-      <div className="seg seg-sm w-fit" role="group" aria-label="PYQ sections">
-        <button
-          type="button"
-          className="seg-btn"
-          aria-pressed={tab === 'subjects'}
-          onClick={() => setTab('subjects')}
+      <div className="pt-1">
+        <div
+          role="tablist"
+          aria-label="PYQ sections"
+          className="flex items-center gap-1 bg-slate-800/80 p-1 rounded-lg border border-slate-700 w-fit mx-auto"
         >
-          <Layers className="ic" aria-hidden="true" />
-          Subjects &amp; Papers
-        </button>
-        <button
-          type="button"
-          className="seg-btn"
-          aria-pressed={tab === 'mocks'}
-          onClick={() => setTab('mocks')}
-        >
-          <Clock className="ic" aria-hidden="true" />
-          Mock Tests
-        </button>
+          <ChipChoice selected={tab === 'subjects'} className="flex-1 justify-center" role="tab" aria-selected={tab === 'subjects'} onClick={() => setTab('subjects')}>
+            <Layers className="w-3.5 h-3.5" aria-hidden="true" />
+            Subjects & Papers
+          </ChipChoice>
+          <ChipChoice selected={tab === 'mocks'} className="flex-1 justify-center" role="tab" aria-selected={tab === 'mocks'} onClick={() => setTab('mocks')}>
+            <Clock className="w-3.5 h-3.5" aria-hidden="true" />
+            Mock Tests
+          </ChipChoice>
+        </div>
       </div>
 
       <AnimatePresence mode="wait">
@@ -537,52 +559,51 @@ export const PYQExplorer: React.FC = () => {
                   <StaggerItem key={card.subject}>
                     <AnimatedCard
                       lift={-4}
-                      className="card-desk flex h-full flex-col gap-3"
+                      className="rounded-xl border border-slate-800 hover:border-blue-500/40 bg-slate-900 shadow-sm overflow-hidden transition-colors"
                     >
-                      <div className="card-desk-head mb-0">
+                      <div className="p-3 flex items-start justify-between gap-2">
                         <div className="flex items-start gap-3 min-w-0">
                           <span
-                            className={`flex h-10 w-10 shrink-0 items-center justify-center ${subjectAccent[card.subject].chip}`}
+                            className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border ${subjectAccent[card.subject].chip}`}
                           >
                             {subjectAccent[card.subject].icon}
                           </span>
                           <div className="min-w-0">
-                            <h2 className="card-title truncate">
+                            <h2 className="text-sm font-bold text-white truncate">
                               {card.subject}
                             </h2>
-                            <p className="gb-note">
+                            <p className="text-xs text-slate-400">
                               Chapter wise Questions with Solutions
+                            </p>
+                            <p className="text-xs text-slate-300 mt-1">
+                              <span className="font-bold">Years:</span>{' '}
+                              <span className="font-mono">
+                                {card.lo} - {card.hi}
+                              </span>
+                              <span className="text-slate-500">
+                                {' '}
+                                · {card.chapters} chapters · {card.total} Qs
+                              </span>
                             </p>
                           </div>
                         </div>
                         <div className="flex items-center gap-1 shrink-0">
-                          <button
-                            type="button"
-                            className="btn btn-quiet btn-sm"
-                            aria-label={`${card.subject} statistics`}
-                            title={`${card.subject} statistics`}
-                            onClick={() => setStatsTarget(card.subject)}
-                          >
-                            <BarChart3 className="ic" aria-hidden="true" />
-                          </button>
+                          <Button variant="secondary" aria-label={`${card.subject} statistics`} title={`${card.subject} statistics`} onClick={() => setStatsTarget(card.subject)}>
+                            <BarChart3 className="w-4 h-4" aria-hidden="true" />
+                          </Button>
                           <div className="relative">
-                            <button
-                              type="button"
-                              className="btn btn-quiet btn-sm"
-                              aria-label={`${card.subject} menu`}
-                              aria-haspopup="menu"
-                              aria-expanded={menuOpen === card.subject}
-                              title={`${card.subject} menu`}
-                              onClick={() =>
+                            <Button variant="secondary" aria-label={`${card.subject} menu`} aria-haspopup="menu" aria-expanded={menuOpen === card.subject} title={`${card.subject} menu`} onClick={() =>
                                 setMenuOpen(
                                   menuOpen === card.subject
                                     ? null
                                     : card.subject,
                                 )
-                              }
-                            >
-                              <MoreHorizontal className="ic" aria-hidden="true" />
-                            </button>
+                              }>
+                              <MoreHorizontal
+                                className="w-4 h-4"
+                                aria-hidden="true"
+                              />
+                            </Button>
                             <AnimatePresence>
                               {menuOpen === card.subject && (
                                 <>
@@ -599,41 +620,31 @@ export const PYQExplorer: React.FC = () => {
                                     animate={{ opacity: 1, y: 0, scale: 1 }}
                                     exit={{ opacity: 0, y: -4, scale: 0.98 }}
                                     transition={{ duration: 0.12 }}
-                                    className="dropdown-menu gb-open"
+                                    className="absolute right-0 z-30 mt-1 w-44 rounded-lg border border-slate-700 bg-slate-900 shadow-lg py-1"
                                   >
-                                    <button
-                                      type="button"
-                                      role="menuitem"
-                                      className="dropdown-item"
-                                      onClick={() => {
+                                    <Chip role="menuitem" aria-pressed={undefined} className="w-full justify-start" onClick={() => {
                                         setMenuOpen(null);
                                         setStatsTarget(card.subject);
-                                      }}
-                                    >
+                                      }}>
                                       <BarChart3
-                                        className="ic text-[var(--brand-ink)]"
+                                        className="w-3.5 h-3.5 text-blue-400"
                                         aria-hidden="true"
                                       />
                                       View Statistics
-                                    </button>
-                                    <button
-                                      type="button"
-                                      role="menuitem"
-                                      className="dropdown-item"
-                                      onClick={() => {
+                                    </Chip>
+                                    <Chip role="menuitem" aria-pressed={undefined} className="w-full justify-start" onClick={() => {
                                         setMenuOpen(null);
                                         setLevel({
                                           t: 'subject',
                                           subject: card.subject,
                                         });
-                                      }}
-                                    >
+                                      }}>
                                       <BookOpen
-                                        className="ic text-[var(--brand-ink)]"
+                                        className="w-3.5 h-3.5 text-blue-400"
                                         aria-hidden="true"
                                       />
                                       Explore chapters
-                                    </button>
+                                    </Chip>
                                   </motion.div>
                                 </>
                               )}
@@ -641,36 +652,18 @@ export const PYQExplorer: React.FC = () => {
                           </div>
                         </div>
                       </div>
-                      <p className="gb-note flex flex-wrap items-center gap-x-1.5">
-                        <span className="font-semibold text-[var(--ink)]">
-                          Years:
-                        </span>
-                        <span className="font-mono">
-                          {card.lo} - {card.hi}
-                        </span>
-                        <span aria-hidden="true">·</span>
-                        <span>{card.chapters} chapters</span>
-                        <span aria-hidden="true">·</span>
-                        <span>{card.total} Qs</span>
-                      </p>
-                      <div className="mt-auto flex items-center justify-end">
-                        <button
-                          type="button"
-                          className="link-more"
-                          onClick={() =>
-                            setLevel({ t: 'subject', subject: card.subject })
-                          }
-                        >
-                          Explore chapters
-                          <ArrowRight className="ic" aria-hidden="true" />
-                        </button>
-                      </div>
+                      <Button variant="secondary" className="w-full justify-between" onClick={() =>
+                          setLevel({ t: 'subject', subject: card.subject })
+                        }>
+                        Explore chapters
+                        <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                      </Button>
                     </AnimatedCard>
                   </StaggerItem>
                 ))}
               </StaggerList>
               {subjectCards.length === 0 && (
-                <div className="card-desk text-center gb-note">
+                <div className="p-6 rounded-xl border border-slate-800 bg-slate-900 text-center text-sm text-slate-400">
                   No subjects available for this exam yet — questions will
                   appear here once the bank has them.
                 </div>
@@ -678,47 +671,45 @@ export const PYQExplorer: React.FC = () => {
             </section>
 
             {/* create your perfect test */}
-            <section aria-label="Create your perfect test" className="card-desk">
-              <div className="card-desk-head">
-                <div>
-                  <p className="card-eyebrow">Custom practice</p>
-                  <h2 className="card-title">Create your perfect test</h2>
-                  <p className="gb-note mt-1">
-                    Build a personalized practice session, exactly the way you
-                    want.
+            <section
+              aria-label="Create your perfect test"
+              className="p-3.5 rounded-xl border border-blue-500/30 bg-gradient-to-r from-blue-950/80 via-slate-900 to-indigo-950 shadow-lg"
+            >
+              <div className="space-y-3">
+                <h2 className="text-base font-bold text-white">
+                  Create your perfect test
+                </h2>
+                <p className="text-xs text-slate-300">
+                  Build a personalized practice session, exactly the way you
+                  want.
+                </p>
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
+                  {builderFeatures.map((f) => (
+                    <div
+                      key={f.title}
+                      className="flex items-start gap-2 rounded-lg border border-slate-700/70 bg-slate-900/60 p-2"
+                    >
+                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-blue-500/30 bg-blue-500/10 text-blue-300">
+                        {f.icon}
+                      </span>
+                      <div>
+                        <p className="text-xs font-semibold text-slate-100">
+                          {f.title}
+                        </p>
+                        <p className="text-xs text-slate-400">{f.text}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+                <div className="flex flex-col items-center gap-1.5 pt-1 text-center">
+                  <Button variant="primary" onClick={() => { setBuilderPrefill(undefined); setBuilderOpen(true); }}>
+                    Start Creating
+                  </Button>
+                  <p className="text-xs text-slate-400">
+                    Uses your PYQ bank · saved setups reuse anytime
                   </p>
                 </div>
-                <button
-                  type="button"
-                  className="btn btn-primary shrink-0"
-                  onClick={() => {
-                    setBuilderPrefill(undefined);
-                    setBuilderOpen(true);
-                  }}
-                >
-                  Start Creating
-                </button>
               </div>
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
-                {builderFeatures.map((f) => (
-                  <div
-                    key={f.title}
-                    className="flex items-start gap-2 rounded-[10px] border border-[var(--line-soft)] bg-[var(--surface-2)] p-2.5"
-                  >
-                    <span className="chip chip-quiet shrink-0">{f.icon}</span>
-                    <div>
-                      <p className="text-xs font-semibold text-[var(--ink)]">
-                        {f.title}
-                      </p>
-                      <p className="gb-note">{f.text}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-              <p className="card-foot-note">
-                <Save className="ic" aria-hidden="true" />
-                Uses your PYQ bank · saved setups reuse anytime
-              </p>
             </section>
 
             {/* papers by year */}
@@ -726,14 +717,14 @@ export const PYQExplorer: React.FC = () => {
               {yearSections.map((section) => (
                 <div key={section.year} className="space-y-3">
                   <div className="flex items-center gap-2.5">
-                    <span className="chip chip-quiet flex h-8 w-8 shrink-0 items-center justify-center">
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border bg-blue-950/60 border-blue-500/30 text-blue-300">
                       <CalendarDays className="w-4 h-4" aria-hidden="true" />
                     </span>
                     <div>
-                      <h2 className="text-base font-semibold text-[var(--ink)]">
+                      <h2 className="text-sm font-bold text-white">
                         {section.year}
                       </h2>
-                      <p className="gb-note">
+                      <p className="text-xs text-slate-400">
                         {section.papers.length} papers · {section.total}{' '}
                         questions
                       </p>
@@ -744,32 +735,31 @@ export const PYQExplorer: React.FC = () => {
                       <StaggerItem key={paper.label}>
                         <AnimatedCard
                           lift={-4}
-                          className="card-desk flex h-full flex-col gap-2.5"
+                          className="flex flex-col gap-2.5 rounded-xl border border-slate-800 bg-slate-900 p-3 hover:border-blue-500/40 transition-colors"
                         >
                           <p
-                            className="block w-full text-left truncate font-semibold text-[var(--ink)]"
+                            className="block w-full text-left truncate text-sm font-semibold text-slate-100"
                             title={paper.label}
                           >
                             {paper.label}
                           </p>
-                          <p className="gb-note flex flex-wrap items-center gap-x-1.5">
+                          <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-xs text-slate-400">
                             <span>{paper.count} Qs</span>
                             <span aria-hidden="true">·</span>
                             <span>
                               {paper.subjects}{' '}
                               {paper.subjects === 1 ? 'subject' : 'subjects'}
                             </span>
-                          </p>
-                          <div className="mt-auto flex items-center justify-end">
-                            <button
-                              type="button"
-                              className="btn btn-outline btn-sm"
+                          </div>
+                          <div className="flex items-center gap-1.5">
+                            <Button
+                              variant="primary"
                               onClick={() => runPaper(section.year, paper)}
                               onMouseEnter={() => prefetchPaper(section.year, paper)}
                               onFocus={() => prefetchPaper(section.year, paper)}
                             >
                               Practice
-                            </button>
+                            </Button>
                           </div>
                         </AnimatedCard>
                       </StaggerItem>
@@ -778,7 +768,7 @@ export const PYQExplorer: React.FC = () => {
                 </div>
               ))}
               {yearSections.length === 0 && (
-                <div className="card-desk text-center gb-note">
+                <div className="p-6 rounded-xl border border-slate-800 bg-slate-900 text-center text-sm text-slate-400">
                   {isNeetExam
                     ? 'NEET-UG ke PYQ papers abhi live nahi hain. Admin verified question bank install karega, tab yahan year-wise papers dikhenge.'
                     : 'No papers available yet — year-wise papers appear here as questions sync.'}
@@ -803,7 +793,7 @@ export const PYQExplorer: React.FC = () => {
               data-structural=""
               tabIndex={-1}
               aria-label="Close statistics"
-              className="absolute inset-0 cursor-default bg-[rgba(20,30,26,0.55)] backdrop-blur-sm"
+              className="absolute inset-0 bg-slate-950/70 backdrop-blur-sm cursor-default"
               onClick={() => setStatsTarget(null)}
             />
             <motion.div
@@ -811,38 +801,32 @@ export const PYQExplorer: React.FC = () => {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.97, y: 6 }}
               transition={{ type: 'spring', stiffness: 320, damping: 26 }}
-              className="relative w-full max-w-md max-h-[85vh] overflow-y-auto custom-scrollbar card-desk space-y-2.5"
+              className="relative w-full max-w-md max-h-[85vh] overflow-y-auto custom-scrollbar rounded-2xl border border-slate-700 bg-slate-900 p-4 shadow-xl space-y-2.5"
             >
-              <header className="card-desk-head mb-0">
-                <div className="flex items-center gap-2.5 min-w-0">
+              <div className="flex items-center justify-between gap-2">
+                <h2 className="text-sm font-bold text-white flex items-center gap-2">
                   <span
-                    className={`flex h-8 w-8 shrink-0 items-center justify-center ${subjectAccent[statsData.subject].chip}`}
+                    className={`flex h-8 w-8 items-center justify-center rounded-lg border ${subjectAccent[statsData.subject].chip}`}
                   >
                     {subjectAccent[statsData.subject].icon}
                   </span>
-                  <h2 className="card-title truncate">{statsData.subject}</h2>
-                </div>
-                <button
-                  type="button"
-                  className="btn btn-quiet btn-sm"
-                  aria-label="Close statistics"
-                  title="Close"
-                  onClick={() => setStatsTarget(null)}
-                >
-                  <X className="ic" aria-hidden="true" />
-                </button>
-              </header>
+                  {statsData.subject}
+                </h2>
+                <Button variant="ghost" aria-label="Close statistics" onClick={() => setStatsTarget(null)} title="Close">
+                  <X className="w-4 h-4" aria-hidden="true" />
+                </Button>
+              </div>
               <div className="flex items-center justify-between text-xs">
-                <span className="font-semibold text-[var(--ink)]">
+                <span className="font-semibold text-slate-200">
                   Overall Progress
                 </span>
-                <span className="font-bold text-[var(--ink)]">
+                <span className="font-bold text-slate-100">
                   {statsData.progress}%
                 </span>
               </div>
-              <div className="h-2 w-full rounded-full bg-[var(--surface-2)] overflow-hidden flex">
+              <div className="h-2 w-full rounded-full bg-slate-800 overflow-hidden flex">
                 <div
-                  className="h-full bg-[var(--brand-fill)]"
+                  className="h-full bg-emerald-500"
                   style={{
                     width: `${
                       statsData.total
@@ -852,7 +836,7 @@ export const PYQExplorer: React.FC = () => {
                   }}
                 />
                 <div
-                  className="h-full bg-[var(--accent-fill)]"
+                  className="h-full bg-rose-500"
                   style={{
                     width: `${
                       statsData.total
@@ -863,59 +847,54 @@ export const PYQExplorer: React.FC = () => {
                 />
               </div>
               <div className="grid gap-2">
-                <div className="flex items-center justify-between rounded-[10px] border border-[var(--line-soft)] bg-[var(--surface-2)] px-3 py-2.5">
-                  <span className="flex items-center gap-2 text-xs font-semibold text-[var(--ink)]">
-                    <CheckCircle2 className="ic text-[var(--brand-ink)]" aria-hidden="true" />
+                <div className="flex items-center justify-between rounded-lg border border-emerald-500/30 bg-emerald-950/40 px-3 py-2.5">
+                  <span className="flex items-center gap-2 text-xs font-semibold text-emerald-300">
+                    <CheckCircle2 className="w-4 h-4" aria-hidden="true" />
                     Correct Answers
                   </span>
-                  <span className="text-sm font-black text-[var(--ink)]">
+                  <span className="text-sm font-black text-emerald-200">
                     {statsData.correct}
                   </span>
                 </div>
-                <div className="flex items-center justify-between rounded-[10px] border border-[var(--line-soft)] bg-[var(--surface-2)] px-3 py-2.5">
-                  <span className="flex items-center gap-2 text-xs font-semibold text-[var(--ink)]">
-                    <XCircle className="ic text-[var(--danger-ink)]" aria-hidden="true" />
+                <div className="flex items-center justify-between rounded-lg border border-rose-500/30 bg-rose-950/40 px-3 py-2.5">
+                  <span className="flex items-center gap-2 text-xs font-semibold text-rose-300">
+                    <XCircle className="w-4 h-4" aria-hidden="true" />
                     Wrong Answers
                   </span>
-                  <span className="text-sm font-black text-[var(--ink)]">
+                  <span className="text-sm font-black text-rose-200">
                     {statsData.wrong}
                   </span>
                 </div>
-                <div className="flex items-center justify-between rounded-[10px] border border-[var(--line-soft)] bg-[var(--surface-2)] px-3 py-2.5">
-                  <span className="flex items-center gap-2 text-xs font-semibold text-[var(--ink)]">
-                    <Target className="ic text-[var(--brand-ink)]" aria-hidden="true" />
+                <div className="flex items-center justify-between rounded-lg border border-blue-500/30 bg-blue-950/40 px-3 py-2.5">
+                  <span className="flex items-center gap-2 text-xs font-semibold text-blue-300">
+                    <Target className="w-4 h-4" aria-hidden="true" />
                     Accuracy Rate
                   </span>
-                  <span className="text-sm font-black text-[var(--ink)]">
+                  <span className="text-sm font-black text-blue-200">
                     {statsData.accuracy === null
                       ? '—'
                       : `${statsData.accuracy}%`}
                   </span>
                 </div>
-                <div className="flex items-center justify-between rounded-[10px] border border-[var(--line-soft)] bg-[var(--surface-2)] px-3 py-2.5">
-                  <span className="flex items-center gap-2 text-xs font-semibold text-[var(--ink)]">
-                    <Clock className="ic text-[var(--brand-ink)]" aria-hidden="true" />
+                <div className="flex items-center justify-between rounded-lg border border-blue-500/30 bg-blue-950/40 px-3 py-2.5">
+                  <span className="flex items-center gap-2 text-xs font-semibold text-blue-300">
+                    <Clock className="w-4 h-4" aria-hidden="true" />
                     Time Spent
                   </span>
-                  <span className="text-sm font-black text-[var(--ink)]">
+                  <span className="text-sm font-black text-blue-200">
                     {formatDuration(statsData.spent)}
                   </span>
                 </div>
               </div>
-              <button
-                type="button"
-                className="btn btn-danger-text w-full"
-                onClick={() =>
+              <Button variant="danger" className="w-full" onClick={() =>
                   put('reset', scopeKey(['subject', statsData.subject]), {
                     at: new Date().toISOString(),
                   })
-                }
-              >
-                <RotateCcw className="ic" aria-hidden="true" />
+                }>
+                <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
                 Reset Progress
-              </button>
-              <p className="form-warn">
-                <RotateCcw className="ic" aria-hidden="true" />
+              </Button>
+              <p className="rounded-lg border border-amber-500/40 bg-amber-950/40 px-3 py-2 text-xs text-amber-300">
                 Resetting subject progress will also reset all associated
                 chapters, topics, and buckets.
               </p>
@@ -937,7 +916,7 @@ export const PYQExplorer: React.FC = () => {
               data-structural=""
               tabIndex={-1}
               aria-label="Close test builder"
-              className="absolute inset-0 cursor-default bg-[rgba(20,30,26,0.55)] backdrop-blur-sm"
+              className="absolute inset-0 bg-slate-950/70 backdrop-blur-sm cursor-default"
               onClick={() => { setBuilderOpen(false); setBuilderPrefill(undefined); }}
             />
             <motion.div
@@ -945,20 +924,16 @@ export const PYQExplorer: React.FC = () => {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.97, y: 8 }}
               transition={{ type: 'spring', stiffness: 300, damping: 26 }}
-              className="relative w-full max-w-3xl max-h-[85vh] overflow-y-auto custom-scrollbar card-desk"
+              className="relative w-full max-w-3xl max-h-[85vh] overflow-y-auto custom-scrollbar rounded-2xl border border-slate-700 bg-slate-900 p-4 shadow-xl"
             >
-              <header className="card-desk-head">
-                <h2 className="card-title">Create your perfect test</h2>
-                <button
-                  type="button"
-                  className="btn btn-quiet btn-sm"
-                  aria-label="Close custom test builder"
-                  title="Close"
-                  onClick={() => { setBuilderOpen(false); setBuilderPrefill(undefined); }}
-                >
-                  <X className="ic" aria-hidden="true" />
-                </button>
-              </header>
+              <div className="flex items-center justify-between gap-2 mb-3">
+                <h2 className="text-sm font-bold text-white">
+                  Create your perfect test
+                </h2>
+                <Button variant="ghost" aria-label="Close custom test builder" onClick={() => { setBuilderOpen(false); setBuilderPrefill(undefined); }} title="Close">
+                  <X className="w-4 h-4" aria-hidden="true" />
+                </Button>
+              </div>
               <CustomTestBuilder
                 questionBank={isNeetExam ? directoryQuestions : undefined}
                 initialFilters={builderPrefill}

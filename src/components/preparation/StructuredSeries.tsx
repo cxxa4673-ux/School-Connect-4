@@ -45,7 +45,7 @@ export function StructuredSeries() {
       description={`${currentExam} · Named teacher series and exam/type collections. Browse the syllabus, optional recommended dates and your completion progress.`}
     >
       {!types.length ? (
-        <p className="text-sm text-[var(--muted)]">
+        <p className="text-sm text-slate-400">
           No published collections for this exam yet. Use the custom-test
           builder with available questions, or ask your teacher to publish
           tests.
@@ -63,7 +63,7 @@ export function StructuredSeries() {
                   key={type}
                   aria-pressed={active === type}
                   wrap
-                  className={`text-left rounded-xl border p-4 overflow-hidden ${active === type ? "border-[var(--brand)] bg-[var(--brand-soft)]" : "border-[var(--line)] bg-[var(--surface-2)]"}`}
+                  className={`text-left rounded-xl border p-4 overflow-hidden ${active === type ? "border-blue-500 bg-blue-950/30" : "border-slate-700 bg-slate-800"}`}
                   onClick={() => setSelected(active === type ? "" : type)} stateful>
                   {/* FIX: lamba series/exam naam card se bahar nikal jata tha —
                       wrap hone do, clip mat karo (title attribute poora naam dikhata hai). */}
@@ -81,7 +81,7 @@ export function StructuredSeries() {
                     max={group.length}
                     value={completed}
                   />
-                  <p className="text-xs text-[var(--muted)]">
+                  <p className="text-xs text-slate-400">
                     {completed}/{group.length} completed · Explore collection →
                   </p>
                 </Button>
@@ -122,48 +122,48 @@ export function StructuredSeries() {
               return (
                 <details
                   key={test.id}
-                  className="border border-[var(--line)] bg-[var(--surface-2)] rounded-xl p-4"
+                  className="border border-slate-700 bg-slate-800/40 rounded-xl p-4"
                 >
                   {/* FIX: lamba title + status ek line se nikal jate the — flex
                       row me title truncate/2-line, status chip apni jagah. */}
                   <summary className="cursor-pointer font-semibold flex items-center justify-between gap-3">
                     <span className="min-w-0 break-words">{test.title}</span>
-                    <span className="shrink-0 text-xs text-[var(--brand-ink)]">
+                    <span className="shrink-0 text-xs text-blue-400">
                       {done.length ? "Completed" : "Not attempted"}
                     </span>
                   </summary>
                   {/* 4 rect stat boxes — chhoti screen par 2 rows × 2 columns,
                       badi par ek row me 4. Pehle ye sab ek lambi dot-line tha. */}
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 my-3">
-                    <div className="p-2 rounded-lg bg-[var(--surface-2)] border border-[var(--line)] text-center">
-                      <span className="text-xs text-[var(--muted)] block truncate" title={test.testType}>Category</span>
-                      <span className="font-bold text-[var(--ink)] font-mono text-xs truncate" title={test.testType}>{test.testType}</span>
+                    <div className="p-2 rounded-lg bg-slate-800/80 border border-slate-700/80 text-center">
+                      <span className="text-xs text-slate-400 block truncate" title={test.testType}>Category</span>
+                      <span className="font-bold text-white font-mono text-xs truncate" title={test.testType}>{test.testType}</span>
                     </div>
-                    <div className="p-2 rounded-lg bg-[var(--surface-2)] border border-[var(--line)] text-center">
-                      <span className="text-xs text-[var(--muted)] block">Time</span>
-                      <span className="font-bold text-[var(--brand-ink)] font-mono text-xs">{test.durationMinutes}m</span>
+                    <div className="p-2 rounded-lg bg-slate-800/80 border border-slate-700/80 text-center">
+                      <span className="text-xs text-slate-400 block">Time</span>
+                      <span className="font-bold text-emerald-400 font-mono text-xs">{test.durationMinutes}m</span>
                     </div>
-                    <div className="p-2 rounded-lg bg-[var(--surface-2)] border border-[var(--line)] text-center">
-                      <span className="text-xs text-[var(--muted)] block">Marks</span>
-                      <span className="font-bold text-[var(--brand-ink)] font-mono text-xs">{test.totalMarks}</span>
+                    <div className="p-2 rounded-lg bg-slate-800/80 border border-slate-700/80 text-center">
+                      <span className="text-xs text-slate-400 block">Marks</span>
+                      <span className="font-bold text-blue-400 font-mono text-xs">{test.totalMarks}</span>
                     </div>
-                    <div className="p-2 rounded-lg bg-[var(--surface-2)] border border-[var(--line)] text-center">
-                      <span className="text-xs text-[var(--muted)] block">Questions</span>
-                      <span className="font-bold text-[var(--ink)] font-mono text-xs">{test.questions?.length || 0}</span>
+                    <div className="p-2 rounded-lg bg-slate-800/80 border border-slate-700/80 text-center">
+                      <span className="text-xs text-slate-400 block">Questions</span>
+                      <span className="font-bold text-white font-mono text-xs">{test.questions?.length || 0}</span>
                     </div>
                   </div>
-                  <p className="text-sm text-[var(--muted)] my-3 break-words">
+                  <p className="text-sm text-slate-400 my-3 break-words">
                     {test.subject || "Mixed subjects"} ·{" "}
                     {test.chapter || "Full syllabus"}
                   </p>
                   {test.scheduledAt && (
-                    <p className="text-xs text-[var(--brand-ink)] mb-3">
+                    <p className="text-xs text-blue-300 mb-3">
                       Recommended date:{" "}
                       {new Date(test.scheduledAt).toLocaleString()} (practice is
                       available anytime)
                     </p>
                   )}
-                  <ul className="text-xs text-[var(--muted)] list-disc pl-4 mb-3">
+                  <ul className="text-xs text-slate-400 list-disc pl-4 mb-3">
                     {test.instructions.map((v, i) => (
                       <li key={i}>{v}</li>
                     ))}
@@ -192,7 +192,7 @@ export function StructuredSeries() {
               );
             })}
             {!list.length && (
-              <p className="text-sm text-[var(--muted)]">
+              <p className="text-sm text-slate-400">
                 No tests match this status.
               </p>
             )}

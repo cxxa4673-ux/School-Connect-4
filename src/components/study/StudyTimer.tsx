@@ -320,14 +320,14 @@ export const StudyTimer: React.FC = () => {
   const modeColor = mode === 'study' ? '#38bdf8' : '#34d399';
 
   return (
-    <div className="p-4 sm:p-5 rounded-2xl bg-[var(--surface)] border border-[var(--line)] shadow-md">
+    <div className="p-4 sm:p-5 rounded-2xl bg-slate-900/90 border border-slate-800 shadow-md">
       {/* Header */}
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center gap-2">
-          <div className="w-7 h-7 rounded-lg bg-[var(--brand-soft)] border border-[var(--brand)] flex items-center justify-center text-[var(--brand-ink)]">
+          <div className="w-7 h-7 rounded-lg bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400">
             <Flame className="w-4 h-4" />
           </div>
-          <h3 className="text-sm font-bold text-[var(--ink)] tracking-tight">Focus Timer</h3>
+          <h3 className="text-sm font-bold text-white tracking-tight">Focus Timer</h3>
         </div>
         <Button
           variant="ghost"
@@ -340,7 +340,7 @@ export const StudyTimer: React.FC = () => {
       </div>
 
       {/* Mode tabs */}
-      <div className="flex gap-1 p-0.5 mb-4 bg-[var(--surface)] rounded-lg border border-[var(--line)] text-xs font-semibold">
+      <div className="flex gap-1 p-0.5 mb-4 bg-slate-950/60 rounded-lg border border-slate-800 text-xs font-semibold">
         {([['study', 'Focus'], ['break', 'Break'], ['long', 'Long']] as [Mode, string][]).map(([m, label]) => (
           <Chip
             key={m}
@@ -371,10 +371,10 @@ export const StudyTimer: React.FC = () => {
             />
           </svg>
           <div className="absolute inset-0 flex flex-col items-center justify-center">
-            <span className="text-3xl font-black font-mono text-[var(--ink)] tabular-nums">
+            <span className="text-3xl font-black font-mono text-white tabular-nums">
               {mm}:{ss}
             </span>
-            <span className="text-xs text-[var(--muted)] mt-1">
+            <span className="text-xs text-slate-400 mt-1">
               {mode === 'study' ? 'stay focused' : 'recharge'}
             </span>
           </div>
@@ -404,13 +404,13 @@ export const StudyTimer: React.FC = () => {
 
       {/* Session stats */}
       <div className="grid grid-cols-2 gap-2 mb-3">
-        <div className="p-2.5 rounded-lg bg-[var(--surface-2)] border border-[var(--line)] text-center">
-          <div className="text-lg font-black text-[var(--brand-ink)] leading-none">{todayStat.pomodoros}</div>
-          <div className="text-xs text-[var(--muted)] mt-1">sessions today</div>
+        <div className="p-2.5 rounded-lg bg-slate-800/60 border border-slate-800 text-center">
+          <div className="text-lg font-black text-cyan-300 leading-none">{todayStat.pomodoros}</div>
+          <div className="text-xs text-slate-400 mt-1">sessions today</div>
         </div>
-        <div className="p-2.5 rounded-lg bg-[var(--surface-2)] border border-[var(--line)] text-center">
-          <div className="text-lg font-black text-[var(--brand-ink)] leading-none">{todayStat.minutes}<span className="text-xs">m</span></div>
-          <div className="text-xs text-[var(--muted)] mt-1">focus minutes</div>
+        <div className="p-2.5 rounded-lg bg-slate-800/60 border border-slate-800 text-center">
+          <div className="text-lg font-black text-emerald-300 leading-none">{todayStat.minutes}<span className="text-xs">m</span></div>
+          <div className="text-xs text-slate-400 mt-1">focus minutes</div>
         </div>
       </div>
 
@@ -422,10 +422,10 @@ export const StudyTimer: React.FC = () => {
               initial={{ height: 0 }}
               animate={{ height: `${Math.max(4, (w.minutes / maxWeek) * 100)}%` }}
               transition={{ type: 'spring', stiffness: 200, damping: 24 }}
-              className={`w-full rounded-t ${w.minutes > 0 ? 'bg-[var(--brand-soft)]' : 'bg-[var(--surface-2)]'}`}
+              className={`w-full rounded-t ${w.minutes > 0 ? 'bg-cyan-500/80' : 'bg-slate-800'}`}
               title={`${w.minutes} min`}
             />
-            <span className="text-xs text-[var(--muted)]">{w.label}</span>
+            <span className="text-xs text-slate-500">{w.label}</span>
           </div>
         ))}
       </div>
@@ -433,9 +433,9 @@ export const StudyTimer: React.FC = () => {
       {/* Settings modal */}
       {showSettings && (
         <div className="fixed inset-0 z-[80] bg-black/60 backdrop-blur-sm flex items-center justify-center p-4" onClick={() => setShowSettings(false)}>
-          <div className="w-full max-w-sm bg-[var(--surface)] border border-[var(--line)] rounded-2xl p-5 shadow-2xl" onClick={(e) => e.stopPropagation()}>
+          <div className="w-full max-w-sm bg-slate-900 border border-slate-700 rounded-2xl p-5 shadow-2xl" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center justify-between mb-4">
-              <h4 className="text-sm font-bold text-[var(--ink)]">Timer Settings</h4>
+              <h4 className="text-sm font-bold text-white">Timer Settings</h4>
               <Button variant="ghost" onClick={() => setShowSettings(false)}  aria-label="Close settings">
                 <X className="w-4 h-4" aria-hidden="true" />
               </Button>
@@ -446,7 +446,7 @@ export const StudyTimer: React.FC = () => {
               ['long', 'Long break (min)'],
               ['longInterval', 'Pomodoros / long break'],
             ] as [keyof TimerSettings, string][]).map(([key, label]) => (
-              <label key={key} className="block mb-3 text-xs text-[var(--ink-2)]">
+              <label key={key} className="block mb-3 text-xs text-slate-300">
                 {label}
                 <input
                   type="number"
@@ -454,7 +454,7 @@ export const StudyTimer: React.FC = () => {
                   max={120}
                   value={settings[key]}
                   onChange={(e) => setSettings((s) => ({ ...s, [key]: Math.max(1, Number(e.target.value) || 1) }))}
-                  className="mt-1 w-full p-2 rounded-lg bg-[var(--surface-2)] border border-[var(--line)] text-[var(--ink)] focus:outline-none focus:border-[var(--brand)]"
+                  className="mt-1 w-full p-2 rounded-lg bg-slate-800 border border-slate-700 text-white focus:outline-none focus:border-cyan-500"
                 />
               </label>
             ))}

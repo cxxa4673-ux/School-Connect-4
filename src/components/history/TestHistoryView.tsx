@@ -2,10 +2,12 @@ import React, { useState } from 'react';
 import { attemptKind } from '../../lib/preparation';
 import { examMatches } from '../../lib/pyqExamMatch';
 import { isSchoolLinked, prepExamsFor } from '../../lib/trackRules';
+import { field, secondary } from '../preparation/PrepUI';
 import { useApp } from '../../context/AppContext';
-import { ArrowRight, Eye } from 'lucide-react';
+import { ArrowRight, Eye, FlaskConical } from 'lucide-react';
 import { SAMPLE_SCORECARD_ATTEMPT } from '../../data/sampleScorecard';
-import { PageLoadFade } from '../ui/animations';
+import { PageLoadFade, AnimatedCard, StaggerList, StaggerItem } from '../ui/animations';
+import { Button } from '../ui/Button';
 import { Pager } from '../ui/Pager';
 
 export const TestHistoryView: React.FC = () => {
@@ -51,214 +53,136 @@ export const TestHistoryView: React.FC = () => {
 
   return (
     <PageLoadFade>
-    <div className="space-y-6 pb-10">
-      <div className="page-head">
-        <div className="page-head-text">
-          <span className="eyebrow">Scorecards</span>
-          <h1>{isParent ? "Child's Tests History & Scorecards" : 'My Tests History & Scorecards'}</h1>
-          <p className="lede">
+    <div className="space-y-6 max-w-7xl mx-auto pb-10">
+      {/* Banner */}
+      <div className="p-5 rounded-xl bg-gradient-to-r from-slate-900 via-slate-800 to-indigo-950 border border-slate-800 text-white shadow-lg flex items-center justify-between">
+        <div>
+          <div className="flex items-center gap-2">
+            <span className="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-blue-500/20 text-blue-300 border border-blue-500/30">
+              CBT Test Logs
+            </span>
+          </div>
+          <h1 className="text-xl sm:text-2xl font-black text-white mt-1">
+            {isParent ? "Child's Tests History & Scorecards" : 'My Tests History & Scorecards'}
+          </h1>
+          <p className="text-xs text-slate-300">
             {isParent
               ? 'Your child’s scorecards live on the Parent Mirror — tests are taken from their login.'
               : 'Review detailed solutions, accuracy trends, and percentile growth over time.'}
           </p>
         </div>
-        <div className="page-head-actions">
-          <button
-            type="button"
-            className={isParent ? 'btn btn-success' : 'btn btn-primary'}
-            onClick={() => setCurrentView(isParent ? 'parent-mirror' : 'test-series')}
-          >
-            {isParent ? 'Open Parent Mirror' : 'Take New Test'}
-          </button>
-        </div>
+
+        <Button
+          variant={isParent ? 'success' : 'primary'}
+          onClick={() => setCurrentView(isParent ? 'parent-mirror' : 'test-series')}
+        >
+          {isParent ? 'Open Parent Mirror' : 'Take New Test'}
+        </Button>
       </div>
 
-      {!isParent && own.length > 0 && (
-        <section className="card-desk">
-          <header className="card-desk-head">
-            <div>
-              <p className="card-eyebrow">Filters</p>
-              <h2 className="card-title">Find an attempt</h2>
-            </div>
-            <p className="gb-note">
-              {filtered.length} matching attempts · Raw scores across different papers are not directly comparable.
-            </p>
-          </header>
-
-          <div className="seg seg-sm mb-3" role="group" aria-label="Attempt kind">
-            {['All', 'PYQ', 'Mock', 'Custom', 'Other'].map((k) => (
-              <button
-                key={k}
-                type="button"
-                className="seg-btn"
-                aria-pressed={kind === k}
-                onClick={() => { setKind(k); setPage(1); }}
-              >
-                {k}
-              </button>
-            ))}
-          </div>
-
-          <div className="toolbar">
-            <div className="toolbar-field toolbar-grow">
-              <label htmlFor="hist-search">Search history</label>
-              <input
-                id="hist-search"
-                className="form-control"
-                value={search}
-                onChange={(e) => { setSearch(e.target.value); setPage(1); }}
-              />
-            </div>
-            <div className="toolbar-field">
-              <label htmlFor="hist-exam">Exam</label>
-              <select
-                id="hist-exam"
-                className="form-select"
-                value={exam}
-                onChange={(e) => { setExam(e.target.value); setPage(1); }}
-              >
-                <option value="All">All exams</option>
-                {[...new Set(own.map((a) => a.targetExam))].map((e) => <option key={e}>{e}</option>)}
-              </select>
-            </div>
-            <div className="toolbar-field">
-              <label htmlFor="hist-from">From date</label>
-              <input
-                id="hist-from"
-                className="form-control"
-                type="date"
-                value={from}
-                onChange={(e) => { setFrom(e.target.value); setPage(1); }}
-              />
-            </div>
-            <div className="toolbar-field">
-              <label htmlFor="hist-to">To date</label>
-              <input
-                id="hist-to"
-                className="form-control"
-                type="date"
-                value={to}
-                onChange={(e) => { setTo(e.target.value); setPage(1); }}
-              />
-            </div>
-            <div className="toolbar-field">
-              <label htmlFor="hist-sort">Sort</label>
-              <select
-                id="hist-sort"
-                className="form-select"
-                value={sort}
-                onChange={(e) => { setSort(e.target.value); setPage(1); }}
-              >
-                <option value="newest">Newest first</option>
-                <option value="oldest">Oldest first</option>
-                <option value="score">Highest raw score</option>
-              </select>
-            </div>
-          </div>
-
-          {from && to && from > to && (
-            <p role="alert" className="gb-note">From date must not be after To date.</p>
-          )}
-          {own.length > 0 && !filtered.length && <p role="status" className="empty-note">No attempts match these filters.</p>}
-        </section>
-      )}
-
+      {!isParent && own.length > 0 && <section className="space-y-3 rounded-xl border border-slate-700 bg-slate-900 p-4 text-slate-200">
+        <div className="flex flex-wrap gap-2">{['All','PYQ','Mock','Custom','Other'].map(k => <Button variant="ghost" key={k} aria-pressed={kind===k} className={secondary + (kind===k?' ring-2 ring-blue-500':'')} onClick={()=>{setKind(k);setPage(1);}}>{k}</Button>)}</div>
+        <div className="grid grid-cols-2 lg:grid-cols-5 gap-3">
+          <label className="text-xs">Search history<input className={field} value={search} onChange={e=>{setSearch(e.target.value);setPage(1);}}/></label>
+          <label className="text-xs">Exam<select className={field} value={exam} onChange={e=>{setExam(e.target.value);setPage(1);}}><option value="All">All exams</option>{[...new Set(own.map(a=>a.targetExam))].map(e=><option key={e}>{e}</option>)}</select></label>
+          <label className="text-xs">From date<input className={field} type="date" value={from} onChange={e=>{setFrom(e.target.value);setPage(1);}}/></label>
+          <label className="text-xs">To date<input className={field} type="date" value={to} onChange={e=>{setTo(e.target.value);setPage(1);}}/></label>
+          <label className="text-xs">Sort<select className={field} value={sort} onChange={e=>{setSort(e.target.value);setPage(1);}}><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="score">Highest raw score</option></select></label>
+        </div><p className="text-xs text-slate-400">{filtered.length} matching attempts · Raw scores across different papers are not directly comparable.</p>
+        {from && to && from > to && <p role="alert" className="text-amber-300 text-sm">From date must not be after To date.</p>}
+        {own.length > 0 && !filtered.length && <p role="status">No attempts match these filters.</p>}
+      </section>}
       {isParent ? (
-        <section className="card-desk">
-          <div className="empty-note">
-            <p>
-              You’re signed in as a parent — mock tests are taken from your child’s login. Their scorecards, accuracy
-              trends, and AI diagnostics are on the Parent Mirror dashboard.
-            </p>
-            <button type="button" className="btn btn-success mt-3" onClick={() => setCurrentView('parent-mirror')}>
-              View Child's Scorecards
-            </button>
-          </div>
-        </section>
+        <div className="p-8 text-center bg-slate-900 border border-emerald-500/30 rounded-xl space-y-3">
+          <p className="text-emerald-100 text-xs leading-relaxed">
+            You’re signed in as a parent — mock tests are taken from your child’s login. Their scorecards, accuracy
+            trends, and AI diagnostics are on the Parent Mirror dashboard.
+          </p>
+          <Button variant="success" onClick={() => setCurrentView('parent-mirror')}>
+            View Child's Scorecards
+          </Button>
+        </div>
       ) : own.length === 0 ? (
         <div className="grid gap-4 md:grid-cols-2">
-          <section className="card-desk">
-            <header className="card-desk-head">
-              <div>
-                <p className="card-eyebrow">History</p>
-                <h2 className="card-title">No completed tests yet</h2>
-              </div>
-            </header>
-            <p className="gb-note">Take a CBT to create your first real scorecard and analytics record.</p>
-            <button type="button" className="btn btn-primary mt-3" onClick={() => setCurrentView('test-series')}>
+          <div className="p-8 text-center bg-slate-900 border border-slate-800 rounded-xl space-y-3">
+            <p className="text-sm font-bold text-white">No completed tests yet</p>
+            <p className="text-slate-400 text-xs">Take a CBT to create your first real scorecard and analytics record.</p>
+            <Button variant="primary" onClick={() => setCurrentView('test-series')}>
               Explore Test Series
-            </button>
-          </section>
+            </Button>
+          </div>
 
-          <section className="card-desk" data-testid="sample-scorecard-card">
-            <header className="card-desk-head">
-              <div>
-                <p className="card-eyebrow">How it works</p>
-                <h2 className="card-title">See how a completed scorecard works</h2>
-              </div>
-              <span className="chip chip-marking">Labelled sample — not your result</span>
-            </header>
-            <p className="gb-note">
+          <div className="p-6 bg-slate-900 border border-purple-500/30 rounded-xl space-y-3" data-testid="sample-scorecard-card">
+            <div className="flex items-center gap-2">
+              <FlaskConical className="w-4 h-4 text-purple-300" />
+              <span className="text-xs uppercase tracking-wider font-bold text-purple-300">Labelled sample — not your result</span>
+            </div>
+            <h2 className="text-sm font-bold text-white">See how a completed scorecard works</h2>
+            <p className="text-xs text-slate-400 leading-relaxed">
               Preview analytics, subject insights, targeted practice and detailed solutions. This sample is never added to your history or progress.
             </p>
-            <button type="button" className="btn btn-primary mt-3" onClick={() => viewAttemptResult(SAMPLE_SCORECARD_ATTEMPT)}>
-              <Eye className="w-4 h-4" aria-hidden="true" /> Open Sample Scorecard
-            </button>
-          </section>
+            <Button variant="primary" onClick={() => viewAttemptResult(SAMPLE_SCORECARD_ATTEMPT)}>
+              <Eye className="w-4 h-4" /> Open Sample Scorecard
+            </Button>
+          </div>
         </div>
       ) : (
-        <section className="card-desk">
-          <div className="table-responsive">
-            <table className="table align-middle mb-0">
-              <thead>
-                <tr>
-                  <th scope="col">Paper</th>
-                  <th scope="col">Completed</th>
-                  <th scope="col" className="text-end">Correct</th>
-                  <th scope="col" className="text-end">Wrong</th>
-                  <th scope="col" className="text-end">Unattempted</th>
-                  <th scope="col" className="text-end">Score</th>
-                  <th scope="col" className="text-end">Accuracy</th>
-                  <th scope="col" className="text-end">Percentile</th>
-                  <th scope="col" className="text-end"><span className="visually-hidden">Scorecard</span></th>
-                </tr>
-              </thead>
-              <tbody>
-                {visible.map((attempt) => (
-                  <tr key={attempt.id}>
-                    <td>
-                      <span className="chip chip-quiet">{attempt.targetExam}</span>{' '}
-                      {trackBadge(attempt.testId) && (
-                        <span className="chip chip-quiet">{trackBadge(attempt.testId)}</span>
-                      )}
-                      <span className="d-block fw-semibold mt-1">{attempt.testTitle}</span>
-                    </td>
-                    <td className="gb-note">
-                      {new Date(attempt.completedAt).toLocaleDateString()}{' '}
-                      {new Date(attempt.completedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
-                    </td>
-                    <td className="text-end">{attempt.correctAnswers}</td>
-                    <td className="text-end">{attempt.incorrectAnswers}</td>
-                    <td className="text-end">{attempt.unattempted}</td>
-                    <td className="text-end fw-semibold">
-                      {attempt.score} <span className="gb-note">/ {attempt.maxScore}</span>
-                    </td>
-                    <td className="text-end">{attempt.accuracy}%</td>
-                    <td className="text-end font-mono">
-                      {attempt.percentile != null ? `${attempt.percentile} %ile` : 'N/A'}
-                    </td>
-                    <td className="text-end">
-                      <button type="button" className="btn btn-outline btn-sm" onClick={() => viewAttemptResult(attempt)}>
-                        Scorecard <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                      </button>
-                      <span className="gb-note d-block">{Math.round(attempt.timeSpentSeconds / 60)} min spent</span>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </section>
+        <StaggerList className="space-y-4">
+          {visible.map((attempt) => (
+            <StaggerItem key={attempt.id}>
+            <AnimatedCard
+              className="p-5 rounded-xl bg-slate-900 border border-slate-800 hover:border-slate-700 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-sm"
+            >
+              <div className="space-y-1.5">
+                <div className="flex items-center gap-2">
+                  <span className="text-xs font-bold text-blue-400 font-mono">
+                    {attempt.targetExam}
+                  </span>
+                  {trackBadge(attempt.testId) && (
+                    <span className="rounded border border-slate-600 bg-slate-800 px-2 py-0.5 text-xs font-semibold text-slate-300">
+                      {trackBadge(attempt.testId)}
+                    </span>
+                  )}
+                  <span className="text-slate-500">•</span>
+                  <span className="text-xs text-slate-400 font-mono">
+                    {new Date(attempt.completedAt).toLocaleDateString()} at{' '}
+                    {new Date(attempt.completedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                  </span>
+                </div>
+                <h3 className="text-sm font-bold text-white">{attempt.testTitle}</h3>
+                <div className="flex items-center gap-3 text-xs text-slate-400 pt-1">
+                  <span>Correct: <strong className="text-emerald-400">{attempt.correctAnswers}</strong></span>
+                  <span>Wrong: <strong className="text-rose-400">{attempt.incorrectAnswers}</strong></span>
+                  <span>Unattempted: {attempt.unattempted}</span>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-6">
+                <div className="text-right">
+                  <span className="text-xs text-slate-400 block">Score</span>
+                  <div className="text-xl font-black text-blue-400">
+                    {attempt.score} <span className="text-xs text-slate-400 font-normal">/ {attempt.maxScore}</span>
+                  </div>
+                  <span className="text-xs text-emerald-400 font-bold">{attempt.accuracy}% Accuracy</span>
+                </div>
+
+                <div className="text-right">
+                  <span className="text-xs text-slate-400 block">Percentile</span>
+                  <div className="text-xl font-black text-purple-400 font-mono">
+                    {attempt.percentile != null ? `${attempt.percentile} %ile` : 'N/A'}
+                  </div>
+                  <span className="text-xs text-slate-400 font-mono">{Math.round(attempt.timeSpentSeconds / 60)} min spent</span>
+                </div>
+
+                <Button variant="secondary" onClick={() => viewAttemptResult(attempt)}>
+                  <span>Scorecard</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Button>
+              </div>
+            </AnimatedCard>
+            </StaggerItem>
+          ))}
+        </StaggerList>
       )}
       {!isParent && filtered.length > 0 && <Pager page={safePage - 1} pageSize={10} total={filtered.length} noun="attempts" onPageChange={(p) => setPage(p + 1)} />}
     </div>

@@ -79,28 +79,28 @@ export const ReadinessTiles: React.FC<{
         label="PYQ coverage"
         value={r.bankSize ? `${r.coveragePct}%` : '—'}
         icon={BarChart3}
-        tone="text-[var(--phys)]"
+        tone="text-indigo-300"
         hint={r.bankSize ? `of ${r.bankSize} questions in your bank` : 'no question bank yet'}
       />
       <StatTile
         label="Latest-answer accuracy"
         value={metric(r.accuracyPct)}
         icon={CheckCircle2}
-        tone="text-[var(--brand-ink)]"
+        tone="text-emerald-300"
         hint="most recent verdict per question"
       />
       <StatTile
         label="Submitted tests"
         value={r.submittedTests}
         icon={AlertTriangle}
-        tone="text-[var(--warn-ink)]"
+        tone="text-amber-300"
         hint={r.periodLabel.toLowerCase()}
       />
       <StatTile
         label="Test time / attempted Q"
         value={r.secondsPerQuestion === null ? '—' : `${r.secondsPerQuestion}s`}
         icon={ArrowRight}
-        tone="text-[var(--brand-ink)]"
+        tone="text-cyan-300"
         hint="unanswered time included"
       />
     </>
@@ -113,7 +113,7 @@ export const ReadinessTiles: React.FC<{
       id="readiness-tiles"
       icon={BarChart3}
       title="Exam readiness"
-      tone="text-[var(--phys)]"
+      tone="text-indigo-300"
       hint={`${r.periodLabel} · actual activity only — not a predicted percentile or rank`}
       columns={columns}
       right={
@@ -136,21 +136,21 @@ export const ReadinessDetails: React.FC<{ days: number; className?: string }> = 
     <div className={`space-y-2 ${className}`}>
       <div className="grid gap-4 lg:grid-cols-[1.4fr_1fr]">
       <AnalyticsCard>
-        <h3 className="text-sm font-bold text-[var(--ink)] flex items-center gap-2">
-          <AlertTriangle className="w-4 h-4 text-[var(--warn-ink)]" aria-hidden="true" />
+        <h3 className="text-sm font-bold text-white flex items-center gap-2">
+          <AlertTriangle className="w-4 h-4 text-amber-300" aria-hidden="true" />
           Chapters to review first
         </h3>
         {r.chapters.length ? (
-          <ul className="mt-3 divide-y divide-[var(--line-soft)]">
+          <ul className="mt-3 divide-y divide-slate-800">
             {r.chapters.map((c) => (
               <li key={c.key} className="flex items-center justify-between gap-3 py-2 text-sm">
-                <span className="text-[var(--ink)] truncate" title={c.name}>
+                <span className="text-slate-200 truncate" title={c.name}>
                   {c.name}
                 </span>
                 <span className="flex items-center gap-2 shrink-0">
                   <span
                     className={`text-xs font-bold ${
-                      (c.accuracy ?? 100) < 60 ? 'text-[var(--danger)]' : 'text-[var(--brand-ink)]'
+                      (c.accuracy ?? 100) < 60 ? 'text-rose-300' : 'text-emerald-300'
                     }`}
                   >
                     {c.accuracy ?? '—'}%
@@ -161,25 +161,25 @@ export const ReadinessDetails: React.FC<{ days: number; className?: string }> = 
             ))}
           </ul>
         ) : (
-          <p className="text-sm text-[var(--muted)] mt-3">
+          <p className="text-sm text-slate-400 mt-3">
             Complete some practice to reveal chapter-level insights.
           </p>
         )}
       </AnalyticsCard>
 
-      <AnalyticsCard className="border-[var(--line-2)] bg-[var(--brand-soft)]">
-        <h3 className="text-sm font-bold text-[var(--ink)]">Your next action</h3>
-        <p className="text-sm my-3 text-[var(--ink-2)]">{r.nextAction.text}</p>
+      <AnalyticsCard className="border-indigo-500/30 bg-indigo-950/20">
+        <h3 className="text-sm font-bold text-white">Your next action</h3>
+        <p className="text-sm my-3 text-slate-300">{r.nextAction.text}</p>
         <Button variant="ghost"
           onClick={() => setCurrentView(r.nextAction.view)}
-          className="btn btn-primary"
+          className="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-500 active:scale-95 transition disabled:opacity-40"
         >
           {r.nextAction.label}
         </Button>
       </AnalyticsCard>
       </div>
       {/* Honesty footnote — dono jagah (page par bhi, akela use par bhi) same. */}
-      <p className="text-xs text-[var(--muted)]">
+      <p className="text-xs text-slate-400">
         Coverage refers only to your available question bank. Test time includes time on unanswered
         questions. Small samples are not proof of mastery.
       </p>
@@ -202,7 +202,7 @@ export function ReadinessOverview() {
       <PrepSyncNotice />
       <ReadinessTiles days={days} onDaysChange={setDays} showPeriod />
       <ReadinessDetails days={days} />
-      <p className="text-xs text-[var(--muted)]">{currentExam} · readiness sirf isi exam ke attempts/events se.</p>
+      <p className="text-xs text-slate-500">{currentExam} · readiness sirf isi exam ke attempts/events se.</p>
     </div>
   );
 }

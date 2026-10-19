@@ -22,7 +22,7 @@ export function RevisionSchedule() {
     <div className="space-y-3 text-xs">
       <p className="text-slate-400">Your flashcard review dates update after each review.</p>
       {scheduled.length ? scheduled.map(({ card, due }) => (
-        <div key={card.id} className="inset-panel p-2.5 rounded-xl">
+        <div key={card.id} className="p-2.5 rounded-xl bg-slate-800/70">
           <span className={`text-xs font-semibold block ${due ? 'text-amber-400' : 'text-slate-400'}`}>
             {due ? 'Due for review' : 'Next review'} · <time dateTime={card.dueAt!}>{new Date(card.dueAt!).toLocaleDateString()}</time>
           </span>

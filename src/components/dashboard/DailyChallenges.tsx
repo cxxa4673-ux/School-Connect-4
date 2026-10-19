@@ -62,7 +62,7 @@ export const DailyChallenges: React.FC = () => {
   }, [data.challenges]);
 
   return (
-    <div className="card-desk p-4 sm:p-5 rounded-2xl border">
+    <div className="p-4 sm:p-5 rounded-2xl bg-slate-900/90 border border-slate-800 shadow-md">
       <div className="flex items-center justify-between mb-1">
         <div className="flex items-center gap-2">
           <div className="w-7 h-7 rounded-lg bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400">
