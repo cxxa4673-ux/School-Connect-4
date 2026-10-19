@@ -364,15 +364,16 @@
  *
  * These rules key off the *content* width instead, keeping the template's
  * one-row stat strip and side-by-side card rows for as long as they fit.
- * Below 720px of desk width the template's own 2×2 / stacked behaviour
- * takes over untouched.
+ * The threshold is 640px of desk width — wide enough to keep the template's
+ * 7/5 pairing on a normal laptop window, narrow enough that a two-column card
+ * row is not collapsed into a single stacked column in a phone-width pane.
  * ------------------------------------------------------------------ */
 .gb-portal .app-main {
   container-type: inline-size;
   container-name: gbdesk;
 }
 
-@container gbdesk (min-width: 720px) {
+@container gbdesk (min-width: 640px) {
   .gb-portal .stat-row {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
@@ -398,7 +399,7 @@
 }
 
 /* Tighter tile padding while four tiles share a narrow desk. */
-@container gbdesk (min-width: 720px) and (max-width: 880px){
+@container gbdesk (min-width: 640px) and (max-width: 880px){
   .gb-portal .stat {
     padding: 1rem 0.95rem 1.05rem;
   }
@@ -1730,23 +1731,26 @@
 
 
 /* ------------------------------------------------------------------
- * Lesson plans — the week board
+ * Lesson plans — board chrome the template sheet does not carry
  *
- * Five weekdays, one row, always. The board scrolls sideways on a narrow desk
- * instead of breaking into two rows of day cards (the user's standing rule:
- * a two-row block becomes one row).
+ * The board itself (`.board`, `.day-col`, `.plan-card`, `.plan-*`) is the
+ * template's own CSS. These are the editing bits on top of it.
  * ------------------------------------------------------------------ */
-.gb-portal .week-board {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(12.5rem, 1fr));
-  gap: .85rem;
-  overflow-x: auto;
-  padding-bottom: .25rem;
-}
-.gb-portal .week-board > * { min-width: 0; }
-@media (max-width: 640px) {
-  .gb-portal .week-board > .card-desk { min-height: 100%; }
-}
+.gb-portal .plan-toolbar { flex-wrap: wrap; gap: .75rem; }
+.gb-portal .plan-toolbar-right { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; }
+.gb-portal .plan-week { font-size: .84rem; font-weight: 600; color: var(--ink-2); white-space: nowrap; }
+.gb-portal .plan-toolbar-right .form-select { width: auto; min-width: 12rem; }
+.gb-portal .sdot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.gb-portal .sdot-taught { background: var(--muted); }
+.gb-portal .sdot-ready { background: var(--brand-fill); }
+.gb-portal .sdot-draft { border: 2px solid var(--accent-fill); width: 10px; height: 10px; background: transparent; }
+.gb-portal .plan-period-input { max-width: 9rem; }
+.gb-portal .plan-card .form-control,
+.gb-portal .plan-card .form-select { margin-bottom: .35rem; font-size: .84rem; }
+.gb-portal .plan-form-row { display: grid; grid-template-columns: minmax(0, 1fr) 8.5rem; gap: .4rem; }
+.gb-portal .plan-form-actions { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .35rem; }
+.gb-portal .plan-form-actions .btn { font-size: .8rem; }
+.gb-portal .plan-edit-actions { display: flex; justify-content: flex-end; }
 
 
 /* ------------------------------------------------------------------

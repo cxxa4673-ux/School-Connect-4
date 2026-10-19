@@ -1,5 +1,6 @@
 import { authorizedFetch, explainAuthFailure } from './serverAuth';
-import type { AttendanceStatus, Assignment, AssignmentStatus } from '../lib/teacherRecords';
+import { assignmentTypeOf } from '../lib/teacherRecords';
+import type { AttendanceStatus, Assignment, AssignmentStatus, AssignmentType } from '../lib/teacherRecords';
 
 /**
  * Client for the teacher classroom API.
@@ -106,6 +107,9 @@ export function createAssignmentOnServer(
     batchId: string;
     title: string;
     subject: string;
+    /** Sent when the API supports it; ignored by older servers. */
+    type?: AssignmentType;
+    setOn?: string;
     instructions: string;
     dueDate: string;
     criteria: Array<{ id: string; label: string; maxMarks: number }>;
@@ -152,6 +156,8 @@ export function toLocalAssignments(snapshot: ServerClassroom): Assignment[] {
       batchId: row.batch_id,
       title: row.title,
       subject: row.subject,
+      type: assignmentTypeOf({ title: row.title, type: undefined }),
+      setOn: (row.created_at || '').slice(0, 10),
       instructions: row.instructions,
       dueDate: row.due_date || '',
       criteria: (row.criteria || []).map((criterion, index) => ({

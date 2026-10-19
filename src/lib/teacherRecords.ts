@@ -22,6 +22,29 @@ export type AttendanceLog = Record<string, Record<string, Record<string, Attenda
 
 export type AssignmentStatus = 'pending' | 'submitted' | 'graded';
 
+/** The template's Create-assignment "Type" list, in its own order. */
+export const ASSIGNMENT_TYPES = ['Homework', 'Practical', 'Test', 'Quiz', 'Essay'] as const;
+export type AssignmentType = (typeof ASSIGNMENT_TYPES)[number];
+
+/** A stored type, or the best honest guess from the title for rows that
+ * predate the field / came back from the server without one. */
+export function assignmentTypeOf(assignment: Pick<Assignment, 'title' | 'type'>): AssignmentType {
+  if (assignment.type && (ASSIGNMENT_TYPES as readonly string[]).includes(assignment.type)) {
+    return assignment.type;
+  }
+  const title = assignment.title.toLowerCase();
+  if (title.includes('quiz')) return 'Quiz';
+  if (title.includes('test') || title.includes('exam')) return 'Test';
+  if (title.includes('practical') || title.includes('write-up') || title.includes('experiment')) return 'Practical';
+  if (title.includes('essay') || title.includes('essay')) return 'Essay';
+  return 'Homework';
+}
+
+/** `gb-type` class suffix for the type chip. */
+export function assignmentTypeClass(type: AssignmentType): string {
+  return 't-' + type.toLowerCase();
+}
+
 export interface AssignmentCriterion {
   id: string;
   label: string;
@@ -40,6 +63,10 @@ export interface Assignment {
   batchId: string;
   title: string;
   subject: string;
+  /** Homework / Practical / Test / Quiz / Essay — the template's Type. */
+  type?: AssignmentType;
+  /** The day the work was set (`YYYY-MM-DD`); defaults to the creation day. */
+  setOn?: string;
   instructions: string;
   dueDate: string;
   criteria: AssignmentCriterion[];
@@ -58,16 +85,46 @@ export interface Assignment {
  * day of a batch — it is not a calendar event, so it carries no period/time: a
  * school's periods are not modelled yet, and inventing a slot would be a fake.
  */
+export type LessonStatus = 'draft' | 'ready' | 'taught';
+
 export interface LessonPlan {
   id: string;
   batchId: string;
   /** `YYYY-MM-DD` — the day the plan sits on. */
   date: string;
   title: string;
-  notes: string;
-  done: boolean;
+  /** Free text the teacher types (e.g. `P1 · 08:50`). Never assumed. */
+  slot: string;
+  objectives: string[];
+  resources: string[];
+  status: LessonStatus;
   createdAt: string;
 }
+
+/** Keep only non-empty trimmed lines from a textarea. */
+export const planLines = (value: string): string[] =>
+  value
+    .split('\n')
+    .map((line) => line.trim())
+    .filter(Boolean);
+
+/** Normalise a stored plan — older rows had `notes` + `done` only. */
+export const normalisePlan = (plan: LessonPlan & { notes?: string; done?: boolean }): LessonPlan => ({
+  id: plan.id,
+  batchId: plan.batchId,
+  date: plan.date,
+  title: plan.title,
+  slot: typeof plan.slot === 'string' ? plan.slot : '',
+  objectives: Array.isArray(plan.objectives) ? plan.objectives.filter((x) => typeof x === 'string') : [],
+  resources: Array.isArray(plan.resources) ? plan.resources.filter((x) => typeof x === 'string') : [],
+  status:
+    plan.status === 'taught' || plan.status === 'ready' || plan.status === 'draft'
+      ? plan.status
+      : plan.done
+        ? 'taught'
+        : 'draft',
+  createdAt: plan.createdAt,
+});
 
 export interface TeacherRecords {
   attendance: AttendanceLog;
@@ -127,6 +184,7 @@ export function readTeacherRecords(userId: string): TeacherRecords {
             typeof item.batchId === 'string' &&
             typeof item.date === 'string',
         )
+          .map(normalisePlan)
       : [];
     const rawSettings = isObject(parsed.settings) ? parsed.settings : {};
     const settings: TeacherSettings = {

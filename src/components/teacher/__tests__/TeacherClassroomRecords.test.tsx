@@ -353,6 +353,17 @@ describe('TeacherAttendance', () => {
 });
 
 describe('TeacherAssignments', () => {
+  it('opens with the template form: Type, Set on and a 30-point starter rubric', () => {
+    render(<TeacherAssignments batches={[batch]} students={students} />);
+
+    // Template fields, in its order: Title, Class, Type, Set on, Due.
+    expect(screen.getByLabelText('Class')).toBeTruthy();
+    expect((screen.getByLabelText('Type') as HTMLSelectElement).value).toBe('Homework');
+    expect((screen.getByLabelText('Set on') as HTMLInputElement).value).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    expect(screen.getByText(/points in total/i).textContent).toMatch(/30/);
+    expect(document.querySelectorAll('.rubric-row')).toHaveLength(4);
+  });
+
   it('creates an assignment with a weighted rubric bar and caps marks at its total', async () => {
     render(<TeacherAssignments batches={[batch]} students={students} />);
 
@@ -363,16 +374,21 @@ describe('TeacherAssignments', () => {
       target: { value: '10' },
     });
 
-    // The template's rubric bar is one weighted segment per criterion, not a
-    // decorative stripe: 10 marks here, 5 for the second row.
-    fireEvent.click(screen.getByRole('button', { name: /add criterion/i }));
-    fireEvent.change(screen.getByLabelText(/criterion 2 maximum marks/i), {
-      target: { value: '5' },
-    });
+    // The template starts with four named criteria worth 30 points. The bar is
+    // one weighted segment per criterion, not a decorative stripe.
     const segments = Array.from(
       document.querySelectorAll<HTMLElement>('.rubric-bar span'),
     );
-    expect(segments.map((seg) => seg.style.flexGrow)).toEqual(['10', '5']);
+    // Criterion 1 was just retyped to 10; the other three keep their defaults.
+    expect(segments.map((seg) => seg.style.flexGrow)).toEqual(['10', '8', '10', '6']);
+
+    fireEvent.change(screen.getByLabelText(/criterion 2 maximum marks/i), {
+      target: { value: '5' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: /add criterion/i }));
+    const five = Array.from(document.querySelectorAll<HTMLElement>('.rubric-bar span'));
+    // 10 + 5 + 10 + 6 from the starter rubric, plus the new 5-mark row.
+    expect(five.map((seg) => seg.style.flexGrow)).toEqual(['10', '5', '10', '6', '5']);
 
     fireEvent.click(screen.getByRole('button', { name: /create assignment/i }));
 
@@ -397,14 +413,14 @@ describe('TeacherAssignments', () => {
 
     const stored = localStorage.getItem('sc_teacher_records_teacher-1') || '';
     expect(stored).toContain('Kinematics problem set');
-    // Clamped to the rubric total of 15.
-    expect(stored).toMatch(/"marks":15/);
+    // Clamped to the rubric total (10 + 5 + 10 + 6 + 5 = 36).
+    expect(stored).toMatch(/"marks":36/);
     await waitFor(() => expect(api.saveAssignmentMark).toHaveBeenCalled());
     const lastMarkCall = api.saveAssignmentMark.mock.calls.at(-1)!;
     expect(lastMarkCall[1]).toMatchObject({
       studentId: 'SC-1',
       status: 'graded',
-      marks: 15,
+      marks: 36,
     });
   });
 

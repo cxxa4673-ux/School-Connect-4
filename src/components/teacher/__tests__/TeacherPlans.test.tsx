@@ -1,10 +1,10 @@
 /** @vitest-environment jsdom */
 /**
- * Lesson plans — the week board.
+ * Lesson plans — the template's week board.
  *
- * Pins that the board is Mon–Fri, that a plan needs a title and a batch, that
- * it is written to the teacher's own account bucket, and that done/delete act
- * on that record. Nothing here reads a server: plans are teacher-side records.
+ * Pins the structure the template draws: five day columns, a plan card with its
+ * slot, class, title, objectives and resources, the taught/ready/draft state,
+ * an Edit panel, and the dashed Add plan under every column.
  */
 import React from 'react';
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
@@ -56,14 +56,15 @@ afterEach(() => {
 describe('TeacherPlans', () => {
   it('draws the template board: five weekday columns, Monday first', () => {
     render(<TeacherPlans batches={batches} />);
-    expect(screen.getByRole('heading', { name: 'Lesson plans' })).toBeTruthy();
+    expect(screen.getByRole('region', { name: 'Monday' })).toBeTruthy();
+    expect(screen.getByRole('region', { name: 'Friday' })).toBeTruthy();
     for (const day of ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday']) {
       expect(screen.getByRole('button', { name: `Add a plan for ${day}` })).toBeTruthy();
     }
-    expect(screen.queryByRole('button', { name: /Add a plan for Saturday/ })).toBeNull();
+    expect(screen.queryByRole('region', { name: 'Saturday' })).toBeNull();
   });
 
-  it('refuses a plan with no title or no batch', () => {
+  it('refuses a plan with no title and writes nothing', () => {
     render(<TeacherPlans batches={batches} />);
     fireEvent.click(screen.getByRole('button', { name: 'Add a plan for Monday' }));
     fireEvent.click(screen.getByRole('button', { name: 'Save plan' }));
@@ -71,37 +72,67 @@ describe('TeacherPlans', () => {
     expect(storedPlans()).toHaveLength(0);
   });
 
-  it('saves a plan to the teacher’s own account bucket', () => {
+  it('saves a plan with its objectives and resources into the account bucket', () => {
     render(<TeacherPlans batches={batches} />);
-    addPlan('Monday', 'Kinematics — problem set 3');
+    fireEvent.click(screen.getByRole('button', { name: 'Add a plan for Monday' }));
+    fireEvent.change(screen.getByLabelText('Plan title'), {
+      target: { value: 'Rates of reaction: practical' },
+    });
+    fireEvent.change(screen.getByLabelText('Period and time'), { target: { value: 'P2 · 09:50' } });
+    fireEvent.change(screen.getByLabelText('Objectives'), {
+      target: { value: 'Measure rate by collecting gas\nRecord results with units' },
+    });
+    fireEvent.change(screen.getByLabelText('Resources'), {
+      target: { value: 'Magnesium ribbon\nGas syringes × 8' },
+    });
+    fireEvent.change(screen.getByLabelText('Batch for this plan'), { target: { value: 'b1' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Save plan' }));
 
-    expect(screen.getByText('Kinematics — problem set 3')).toBeTruthy();
+    const monday = screen.getByRole('region', { name: 'Monday' });
+    expect(within(monday).getByText('Rates of reaction: practical')).toBeTruthy();
+    expect(within(monday).getByText('P2 · 09:50')).toBeTruthy();
+    expect(within(monday).getByText('Measure rate by collecting gas')).toBeTruthy();
+    expect(within(monday).getByText('Magnesium ribbon')).toBeTruthy();
+    expect(within(monday).getByText('Draft')).toBeTruthy();
+
     const plans = storedPlans();
     expect(plans).toHaveLength(1);
     expect(plans[0]).toMatchObject({
-      title: 'Kinematics — problem set 3',
+      title: 'Rates of reaction: practical',
+      slot: 'P2 · 09:50',
       batchId: 'b1',
-      done: false,
+      status: 'draft',
+      objectives: ['Measure rate by collecting gas', 'Record results with units'],
+      resources: ['Magnesium ribbon', 'Gas syringes × 8'],
     });
   });
 
-  it('marks a plan done and deletes it', () => {
+  it('edits a plan to Taught and deletes it', () => {
     render(<TeacherPlans batches={batches} />);
     addPlan('Wednesday', 'Mole concept recap');
 
-    fireEvent.click(screen.getByRole('button', { name: /Mark Mole concept recap done/ }));
-    expect(screen.getByText('Done')).toBeTruthy();
-    expect(storedPlans()[0].done).toBe(true);
+    fireEvent.click(screen.getByRole('button', { name: /Edit Mole concept recap/ }));
+    fireEvent.change(screen.getByLabelText('Status'), { target: { value: 'taught' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Save plan' }));
 
+    expect(screen.getByText('Taught')).toBeTruthy();
+    expect(storedPlans()[0].status).toBe('taught');
+
+    fireEvent.click(screen.getByRole('button', { name: /Edit Mole concept recap/ }));
     fireEvent.click(screen.getByRole('button', { name: /Delete Mole concept recap/ }));
     expect(within(document.body).queryByText('Mole concept recap')).toBeNull();
     expect(storedPlans()).toHaveLength(0);
   });
 
-  it('filters the board by batch', () => {
+  it('counts the week and filters the board by batch', () => {
     render(<TeacherPlans batches={batches} />);
     addPlan('Tuesday', 'Chemistry plan');
     addPlan('Tuesday', 'Physics plan', 'b2');
+
+    const stats = screen.getByLabelText('This week');
+    // "2 lessons" is the first stat; the two status counts are 0 each.
+    expect(within(stats).getAllByText('2')[0]).toBeTruthy();
+    expect(within(stats).getAllByText('lessons', { exact: false }).length).toBeGreaterThan(0);
 
     fireEvent.change(screen.getByLabelText('Filter by batch'), { target: { value: 'b2' } });
     expect(screen.getByText('Physics plan')).toBeTruthy();

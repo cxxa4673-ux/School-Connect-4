@@ -99,6 +99,16 @@ const copy = (
         ),
         lede: 'Pick a batch and a date, then mark the room. The register is kept against your account on this device; nothing is pre-filled.',
       };
+    case 'plans':
+      return {
+        eyebrow: `Week board · ${campus}`,
+        title: (
+          <>
+            <em>Lesson plans</em>.
+          </>
+        ),
+        lede: 'The week at a glance, lesson by lesson. Every card carries its objectives and the resources to have on the bench.',
+      };
     case 'assignments':
       return {
         eyebrow: `Coursework · ${campus}`,

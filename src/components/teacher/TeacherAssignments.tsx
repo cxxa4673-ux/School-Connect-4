@@ -3,6 +3,9 @@ import { ClipboardList, Plus, Save, Trash2, X } from 'lucide-react';
 import type { Batch, EnrolledStudent } from '../../types';
 import { useApp } from '../../context/AppContext';
 import {
+  assignmentTypeClass,
+  assignmentTypeOf,
+  ASSIGNMENT_TYPES,
   newId,
   readTeacherRecords,
   rubricTotal,
@@ -11,6 +14,7 @@ import {
   type Assignment,
   type AssignmentCriterion,
   type AssignmentStatus,
+  type AssignmentType,
 } from '../../lib/teacherRecords';
 import { teacherInitials } from './TeacherPortalShell';
 import {
@@ -39,6 +43,27 @@ const blankCriterion = (index: number): AssignmentCriterion => ({
   maxMarks: 5,
 });
 
+/** The template's starting rubric: four named criteria, 30 points in total. */
+const starterRubric = (): AssignmentCriterion[] =>
+  [
+    ['Hypothesis and variables', 6],
+    ['Method and risk assessment', 8],
+    ['Results table and graph', 10],
+    ['Conclusion and evaluation', 6],
+  ].map(([label, maxMarks]) => ({
+    id: newId('crit'),
+    label: String(label),
+    maxMarks: Number(maxMarks),
+  }));
+
+/** "Set Tue 22 Sep" — the list's own date wording. */
+const dayLabel = (iso: string): string => {
+  if (!iso) return '—';
+  const date = new Date(`${iso}T12:00:00`);
+  if (Number.isNaN(date.getTime())) return iso;
+  return date.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+};
+
 const TeacherAssignments: React.FC<TeacherAssignmentsProps> = ({ batches, students }) => {
   const { currentUser } = useApp();
   const [records, setRecords] = React.useState(() => readTeacherRecords(currentUser.id));
@@ -46,10 +71,11 @@ const TeacherAssignments: React.FC<TeacherAssignmentsProps> = ({ batches, studen
 
   const [title, setTitle] = React.useState('');
   const [batchId, setBatchId] = React.useState(batches[0]?.id || '');
-  const [subject, setSubject] = React.useState('Physics');
+  const [type, setType] = React.useState<AssignmentType>('Homework');
+  const [setOn, setSetOn] = React.useState(todayKey());
   const [dueDate, setDueDate] = React.useState('');
   const [instructions, setInstructions] = React.useState('');
-  const [criteria, setCriteria] = React.useState<AssignmentCriterion[]>([blankCriterion(1)]);
+  const [criteria, setCriteria] = React.useState<AssignmentCriterion[]>(starterRubric);
   const [msg, setMsg] = React.useState<{ text: string; kind: 'ok' | 'err' } | null>(null);
   const [storage, setStorage] = React.useState<'checking' | 'account' | 'local'>('checking');
   const profile = React.useMemo(
@@ -149,7 +175,9 @@ const TeacherAssignments: React.FC<TeacherAssignmentsProps> = ({ batches, studen
       id: newId('asg'),
       batchId,
       title: title.trim(),
-      subject,
+      subject: currentUser.subject || '',
+      type,
+      setOn,
       instructions: instructions.trim(),
       dueDate,
       criteria: cleanCriteria,
@@ -162,7 +190,8 @@ const TeacherAssignments: React.FC<TeacherAssignmentsProps> = ({ batches, studen
     setTitle('');
     setInstructions('');
     setDueDate('');
-    setCriteria([blankCriterion(1)]);
+    setSetOn(todayKey());
+    setCriteria(starterRubric());
     flash('Assignment created. Saving…');
 
     const pushed = await createAssignmentOnServer(
@@ -170,6 +199,8 @@ const TeacherAssignments: React.FC<TeacherAssignmentsProps> = ({ batches, studen
         batchId: local.batchId,
         title: local.title,
         subject: local.subject,
+        type: local.type,
+        setOn: local.setOn,
         instructions: local.instructions,
         dueDate: local.dueDate,
         criteria: local.criteria,
@@ -322,7 +353,9 @@ const TeacherAssignments: React.FC<TeacherAssignmentsProps> = ({ batches, studen
   const visibleRows = rows.filter((row) => {
     if (statusFilter !== 'all' && row.status !== statusFilter) return false;
     if (!q) return true;
-    return `${row.assignment.title} ${row.batchLabel} ${row.assignment.subject}`.toLowerCase().includes(q);
+    return `${row.assignment.title} ${row.batchLabel} ${assignmentTypeOf(row.assignment)}`
+      .toLowerCase()
+      .includes(q);
   });
 
   const STATUS_PILL: Record<'open' | 'marking' | 'returned', { cls: string; label: string }> = {
@@ -401,7 +434,9 @@ const TeacherAssignments: React.FC<TeacherAssignmentsProps> = ({ batches, studen
                         <span className="chip-dot" aria-hidden="true" />
                         {batchLabel}
                       </span>
-                      <span className="gb-type t-practical">{assignment.subject}</span>
+                      <span className={`gb-type ${assignmentTypeClass(assignmentTypeOf(assignment))}`}>
+                        {assignmentTypeOf(assignment)}
+                      </span>
                     </p>
                     <h3 className="assign-title">
                       <button
@@ -414,8 +449,8 @@ const TeacherAssignments: React.FC<TeacherAssignmentsProps> = ({ batches, studen
                       </button>
                     </h3>
                     <p className="assign-meta">
-                      <span>Set {assignment.createdAt.slice(0, 10)}</span>
-                      <span>Due {assignment.dueDate || '—'}</span>
+                      <span>Set {dayLabel(assignment.setOn || assignment.createdAt.slice(0, 10))}</span>
+                      <span>Due {assignment.dueDate ? dayLabel(assignment.dueDate) : '—'}</span>
                       <span>{marks} marks</span>
                       <span>
                         {assignment.criteria.length} criteri{assignment.criteria.length === 1 ? 'on' : 'a'}
@@ -511,16 +546,16 @@ const TeacherAssignments: React.FC<TeacherAssignmentsProps> = ({ batches, studen
                 </select>
               </div>
               <div className="col-sm-5">
-                <label className="form-label" htmlFor="asg-subject">
-                  Subject
+                <label className="form-label" htmlFor="asg-type">
+                  Type
                 </label>
                 <select
-                  id="asg-subject"
+                  id="asg-type"
                   className="form-select"
-                  value={subject}
-                  onChange={(event) => setSubject(event.target.value)}
+                  value={type}
+                  onChange={(event) => setType(event.target.value as AssignmentType)}
                 >
-                  {['Physics', 'Chemistry', 'Mathematics', 'Biology', 'Science'].map((item) => (
+                  {ASSIGNMENT_TYPES.map((item) => (
                     <option key={item} value={item}>
                       {item}
                     </option>
@@ -530,6 +565,18 @@ const TeacherAssignments: React.FC<TeacherAssignmentsProps> = ({ batches, studen
             </div>
 
             <div className="row g-3 mb-3">
+              <div className="col-sm-6">
+                <label className="form-label" htmlFor="asg-set">
+                  Set on
+                </label>
+                <input
+                  id="asg-set"
+                  type="date"
+                  className="form-control"
+                  value={setOn}
+                  onChange={(event) => setSetOn(event.target.value)}
+                />
+              </div>
               <div className="col-sm-6">
                 <label className="form-label" htmlFor="asg-due">
                   Due
@@ -541,18 +588,6 @@ const TeacherAssignments: React.FC<TeacherAssignmentsProps> = ({ batches, studen
                   min={todayKey()}
                   value={dueDate}
                   onChange={(event) => setDueDate(event.target.value)}
-                />
-              </div>
-              <div className="col-sm-6">
-                <label className="form-label" htmlFor="asg-marks-note">
-                  Rubric total
-                </label>
-                <input
-                  id="asg-marks-note"
-                  className="form-control gb-field-readonly"
-                  value={`${rubricTotal(criteria)} marks`}
-                  readOnly
-                  aria-readonly="true"
                 />
               </div>
             </div>

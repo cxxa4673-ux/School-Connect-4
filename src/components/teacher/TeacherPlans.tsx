@@ -1,39 +1,47 @@
 import React, { useMemo, useState } from 'react';
-import {
-  CalendarDays,
-  Check,
-  ChevronLeft,
-  ChevronRight,
-  Plus,
-  Trash2,
-  Undo2,
-  X,
-} from 'lucide-react';
+import { CalendarDays, ChevronLeft, ChevronRight, Pencil, Plus, Trash2, X } from 'lucide-react';
 import type { Batch } from '../../types';
 import { useApp } from '../../context/AppContext';
 import {
   newId,
+  normalisePlan,
+  planLines,
   readTeacherRecords,
   todayKey,
   writeTeacherRecords,
   type LessonPlan,
+  type LessonStatus,
 } from '../../lib/teacherRecords';
 
 /**
- * Lesson plans — the template's week board (`plans.html`).
+ * Lesson plans — the template's week board.
  *
- * Five day columns, Monday to Friday. A plan is the teacher's own note for a
- * day of a batch: title, optional notes, done or not. There is no period or
- * clock time on purpose — School-Connect has no timetable model, and an
- * invented slot would be a screen full of numbers nobody entered.
+ * The template (plans.html) draws five day columns, each holding lesson cards:
+ * period + class chip on top, the lesson title, OBJECTIVES, RESOURCES, and a
+ * footer with Edit and a taught/ready/draft state. A dashed "Add plan" closes
+ * every column.
+ *
+ * A plan is the teacher's own note for a day of a batch. `slot` is free text
+ * the teacher types ("P1 · 08:50"); nothing is assumed, because School-Connect
+ * has no timetable model.
  *
  * Records live in the account's classroom bucket (`sc_teacher_records_<uid>`),
- * the same one the register and the marking sheets use, so a second teacher on
- * the device starts empty and deleting the account clears it.
+ * the same one the register and the marking sheets use.
  */
 
-const DAY_LABEL = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'] as const;
-const DAY_LONG = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'] as const;
+const DAYS = [
+  { short: 'Mon', long: 'Monday' },
+  { short: 'Tue', long: 'Tuesday' },
+  { short: 'Wed', long: 'Wednesday' },
+  { short: 'Thu', long: 'Thursday' },
+  { short: 'Fri', long: 'Friday' },
+] as const;
+
+const STATUS_LABEL: Record<LessonStatus, string> = {
+  draft: 'Draft',
+  ready: 'Ready',
+  taught: 'Taught',
+};
 
 /** Monday of the week that contains `date`, as a local date key. */
 const mondayOf = (date: Date): string => {
@@ -59,21 +67,45 @@ const dayLabel = (dateKey: string): string => {
   });
 };
 
-const rangeLabel = (monday: string): string => {
-  const friday = addDays(monday, 4);
-  return `${dayLabel(monday)} – ${dayLabel(friday)}`;
-};
+const rangeLabel = (monday: string): string => `${dayLabel(monday)} – ${dayLabel(addDays(monday, 4))}`;
 
 interface TeacherPlansProps {
   batches: Batch[];
 }
 
 interface DraftState {
+  /** The day column the card is being written in. */
   date: string;
+  id: string | null;
   title: string;
-  notes: string;
+  slot: string;
+  objectives: string;
+  resources: string;
+  status: LessonStatus;
   batchId: string;
 }
+
+const blankDraft = (date: string, batchId: string): DraftState => ({
+  date,
+  id: null,
+  title: '',
+  slot: '',
+  objectives: '',
+  resources: '',
+  status: 'draft',
+  batchId,
+});
+
+const draftFrom = (plan: LessonPlan): DraftState => ({
+  date: plan.date,
+  id: plan.id,
+  title: plan.title,
+  slot: plan.slot,
+  objectives: plan.objectives.join('\n'),
+  resources: plan.resources.join('\n'),
+  status: plan.status,
+  batchId: plan.batchId,
+});
 
 const TeacherPlans: React.FC<TeacherPlansProps> = ({ batches }) => {
   const { currentUser } = useApp();
@@ -85,6 +117,7 @@ const TeacherPlans: React.FC<TeacherPlansProps> = ({ batches }) => {
 
   const batchName = (id: string) => batches.find((batch) => batch.id === id)?.name || 'Batch removed';
   const defaultBatch = batchFilter || batches[0]?.id || '';
+  const planList = useMemo(() => records.plans.map(normalisePlan), [records.plans]);
 
   const persist = (plans: LessonPlan[]) => {
     const next = { ...records, plans };
@@ -93,22 +126,25 @@ const TeacherPlans: React.FC<TeacherPlansProps> = ({ batches }) => {
   };
 
   const weekDays = useMemo(
-    () => DAY_LABEL.map((label, index) => ({ label, date: addDays(monday, index) })),
+    () => DAYS.map((day, index) => ({ ...day, date: addDays(monday, index) })),
     [monday],
   );
 
-  const weekPlans = records.plans.filter(
-    (plan) => plan.date >= monday && plan.date <= addDays(monday, 4),
-  );
-  const visiblePlans = batchFilter
-    ? weekPlans.filter((plan) => plan.batchId === batchFilter)
-    : weekPlans;
+  const friday = addDays(monday, 4);
+  const weekPlans = planList.filter((plan) => plan.date >= monday && plan.date <= friday);
+  const visiblePlans = batchFilter ? weekPlans.filter((plan) => plan.batchId === batchFilter) : weekPlans;
   const dayPlans = (date: string) => visiblePlans.filter((plan) => plan.date === date);
-  const doneCount = visiblePlans.filter((plan) => plan.done).length;
+
+  const stats = {
+    lessons: visiblePlans.length,
+    taught: visiblePlans.filter((plan) => plan.status === 'taught').length,
+    ready: visiblePlans.filter((plan) => plan.status === 'ready').length,
+    draft: visiblePlans.filter((plan) => plan.status === 'draft').length,
+  };
 
   const openDraft = (date: string) => {
     setError('');
-    setDraft({ date, title: '', notes: '', batchId: defaultBatch });
+    setDraft(blankDraft(date, defaultBatch));
   };
 
   const saveDraft = () => {
@@ -122,256 +158,341 @@ const TeacherPlans: React.FC<TeacherPlansProps> = ({ batches }) => {
       setError('Choose a batch first — a plan belongs to a class.');
       return;
     }
-    persist([
-      ...records.plans,
-      {
-        id: newId('plan'),
-        batchId: draft.batchId,
-        date: draft.date,
-        title,
-        notes: draft.notes.trim(),
-        done: false,
-        createdAt: new Date().toISOString(),
-      },
-    ]);
+    const fields = {
+      batchId: draft.batchId,
+      date: draft.date,
+      title,
+      slot: draft.slot.trim(),
+      objectives: planLines(draft.objectives),
+      resources: planLines(draft.resources),
+      status: draft.status,
+    };
+    if (draft.id) {
+      persist(planList.map((plan) => (plan.id === draft.id ? { ...plan, ...fields } : plan)));
+    } else {
+      persist([
+        ...planList,
+        { id: newId('plan'), createdAt: new Date().toISOString(), ...fields },
+      ]);
+    }
     setDraft(null);
     setError('');
   };
 
-  const toggleDone = (id: string) =>
-    persist(records.plans.map((plan) => (plan.id === id ? { ...plan, done: !plan.done } : plan)));
+  const remove = (id: string) => {
+    persist(planList.filter((plan) => plan.id !== id));
+    setDraft(null);
+  };
 
-  const remove = (id: string) => persist(records.plans.filter((plan) => plan.id !== id));
-
+  const today = todayKey();
   const thisWeek = mondayOf(new Date());
-  const atThisWeek = monday === thisWeek;
+
+  const statusPill = (status: LessonStatus) => (
+    <span className={`plan-status ${STATUS_LABEL[status].toLowerCase()}`}>{STATUS_LABEL[status]}</span>
+  );
+
+  /** The inline writer used for both a new plan and an edit. */
+  const planForm = (state: DraftState) => (
+    <form
+      className="plan-card status-draft"
+      onSubmit={(event) => {
+        event.preventDefault();
+        saveDraft();
+      }}
+    >
+      <div className="plan-top">
+        <label className="visually-hidden" htmlFor={`plan-slot-${state.date}`}>
+          Period and time
+        </label>
+        <input
+          id={`plan-slot-${state.date}`}
+          className="form-control form-control-sm plan-period-input"
+          placeholder="P1 · 08:50"
+          value={state.slot}
+          onChange={(event) => setDraft({ ...state, slot: event.target.value })}
+        />
+      </div>
+
+      <label className="visually-hidden" htmlFor={`plan-title-${state.date}`}>
+        Plan title
+      </label>
+      <input
+        id={`plan-title-${state.date}`}
+        className="form-control form-control-sm"
+        placeholder="e.g. Rates of reaction: practical"
+        autoComplete="off"
+        value={state.title}
+        onChange={(event) => setDraft({ ...state, title: event.target.value })}
+      />
+
+      <p className="plan-label">
+        <label htmlFor={`plan-obj-${state.date}`}>Objectives</label>
+      </p>
+      <textarea
+        id={`plan-obj-${state.date}`}
+        className="form-control form-control-sm"
+        rows={3}
+        placeholder="One objective per line"
+        value={state.objectives}
+        onChange={(event) => setDraft({ ...state, objectives: event.target.value })}
+      />
+
+      <p className="plan-label">
+        <label htmlFor={`plan-res-${state.date}`}>Resources</label>
+      </p>
+      <textarea
+        id={`plan-res-${state.date}`}
+        className="form-control form-control-sm"
+        rows={2}
+        placeholder="One resource per line"
+        value={state.resources}
+        onChange={(event) => setDraft({ ...state, resources: event.target.value })}
+      />
+
+      <div className="plan-form-row">
+        <label className="visually-hidden" htmlFor={`plan-batch-${state.date}`}>
+          Batch for this plan
+        </label>
+        <select
+          id={`plan-batch-${state.date}`}
+          className="form-select form-select-sm"
+          value={state.batchId}
+          onChange={(event) => setDraft({ ...state, batchId: event.target.value })}
+        >
+          <option value="">Choose a batch</option>
+          {batches.map((batch) => (
+            <option key={batch.id} value={batch.id}>
+              {batch.name}
+            </option>
+          ))}
+        </select>
+
+        <label className="visually-hidden" htmlFor={`plan-status-${state.date}`}>
+          Status
+        </label>
+        <select
+          id={`plan-status-${state.date}`}
+          className="form-select form-select-sm"
+          value={state.status}
+          onChange={(event) => setDraft({ ...state, status: event.target.value as LessonStatus })}
+        >
+          <option value="draft">Draft</option>
+          <option value="ready">Ready</option>
+          <option value="taught">Taught</option>
+        </select>
+      </div>
+
+      {error && (
+        <p className="field-error" role="alert">
+          {error}
+        </p>
+      )}
+
+      <div className="plan-form-actions">
+        <button type="submit" className="btn btn-sm btn-primary">
+          Save plan
+        </button>
+        <button
+          type="button"
+          className="btn btn-sm btn-outline"
+          onClick={() => {
+            setDraft(null);
+            setError('');
+          }}
+        >
+          <X className="ic" aria-hidden="true" /> Cancel
+        </button>
+      </div>
+    </form>
+  );
 
   return (
-    <div className="row g-4 align-items-start">
-      <div className="col-12">
-        <section className="card-desk" aria-labelledby="plans-title">
-          <header className="card-desk-head">
-            <div>
-              <p className="card-eyebrow">Week board</p>
-              <h2 id="plans-title" className="card-title">
-                Lesson plans
-              </h2>
-              <p className="page-sub">
-                {rangeLabel(monday)} · {visiblePlans.length} planned · {doneCount} done
-              </p>
-            </div>
-            <div className="toolbar-actions">
-              <label className="visually-hidden" htmlFor="plan-batch">
-                Filter by batch
-              </label>
-              <select
-                id="plan-batch"
-                className="form-select form-select-sm"
-                value={batchFilter}
-                onChange={(event) => setBatchFilter(event.target.value)}
-              >
-                <option value="">All batches</option>
-                {batches.map((batch) => (
-                  <option key={batch.id} value={batch.id}>
-                    {batch.name}
-                  </option>
-                ))}
-              </select>
-            </div>
-          </header>
+    <div className="gb-stack">
+      <div className="toolbar plan-toolbar">
+        <ul className="plan-stats" aria-label="This week">
+          <li>
+            <strong>{stats.lessons}</strong> {stats.lessons === 1 ? 'lesson' : 'lessons'}
+          </li>
+          <li>
+            <span className="sdot sdot-taught" aria-hidden="true" />
+            <strong>{stats.taught}</strong> taught
+          </li>
+          <li>
+            <span className="sdot sdot-ready" aria-hidden="true" />
+            <strong>{stats.ready}</strong> ready
+          </li>
+          <li>
+            <span className="sdot sdot-draft" aria-hidden="true" />
+            <strong>{stats.draft}</strong> drafts
+          </li>
+        </ul>
 
-          <div className="toolbar toolbar-inset">
-            <div className="seg seg-sm" role="group" aria-label="Change week">
-              <button
-                type="button"
-                className="seg-btn"
-                onClick={() => setMonday((current) => addDays(current, -7))}
-                aria-label="Previous week"
-              >
-                <ChevronLeft className="ic" aria-hidden="true" />
-              </button>
-              <button
-                type="button"
-                className="seg-btn"
-                aria-pressed={atThisWeek}
-                onClick={() => setMonday(thisWeek)}
-              >
-                This week
-              </button>
-              <button
-                type="button"
-                className="seg-btn"
-                onClick={() => setMonday((current) => addDays(current, 7))}
-                aria-label="Next week"
-              >
-                <ChevronRight className="ic" aria-hidden="true" />
-              </button>
-            </div>
-          </div>
+        <div className="plan-toolbar-right">
+          <button
+            type="button"
+            className="btn btn-sm btn-outline"
+            onClick={() => setMonday((current) => addDays(current, -7))}
+            aria-label="Previous week"
+          >
+            <ChevronLeft className="ic" aria-hidden="true" />
+          </button>
+          <span className="plan-week">{rangeLabel(monday)}</span>
+          <button
+            type="button"
+            className="btn btn-sm btn-outline"
+            aria-pressed={monday === thisWeek}
+            onClick={() => setMonday(thisWeek)}
+          >
+            This week
+          </button>
+          <button
+            type="button"
+            className="btn btn-sm btn-outline"
+            onClick={() => setMonday((current) => addDays(current, 7))}
+            aria-label="Next week"
+          >
+            <ChevronRight className="ic" aria-hidden="true" />
+          </button>
+          <label className="visually-hidden" htmlFor="plan-batch">
+            Filter by batch
+          </label>
+          <select
+            id="plan-batch"
+            className="form-select form-select-sm"
+            value={batchFilter}
+            onChange={(event) => setBatchFilter(event.target.value)}
+          >
+            <option value="">All classes</option>
+            {batches.map((batch) => (
+              <option key={batch.id} value={batch.id}>
+                {batch.name}
+              </option>
+            ))}
+          </select>
+        </div>
+      </div>
 
-          {batches.length === 0 ? (
-            <p className="empty-note">
-              No batch yet. A lesson plan belongs to a class, so the board fills once you have one.
-            </p>
-          ) : (
-            <div className="week-board">
-              {weekDays.map(({ label, date }, index) => {
-                const plans = dayPlans(date);
-                const isToday = date === todayKey();
-                return (
-                  <div key={date}>
-                    <article
-                      className={`card-desk h-100${isToday ? ' is-today' : ''}`}
-                      aria-labelledby={`day-${date}`}
-                    >
-                      <header className="card-desk-head">
-                        <div>
-                          <p className="card-eyebrow">
-                            <CalendarDays className="ic" aria-hidden="true" /> {dayLabel(date)}
-                            {isToday ? ' · today' : ''}
-                          </p>
-                          <h3 id={`day-${date}`} className="card-title">
-                            <abbr title={DAY_LONG[index]}>{label}</abbr>
-                          </h3>
-                        </div>
-                        <button
-                          type="button"
-                          className="icon-btn"
-                          aria-label={`Add a plan for ${DAY_LONG[index]}`}
-                          onClick={() => openDraft(date)}
+      {batches.length === 0 ? (
+        <section className="card-desk">
+          <p className="empty-note">
+            No batch yet. A lesson plan belongs to a class, so the board fills once you have one.
+          </p>
+        </section>
+      ) : (
+        <div className="board-wrap">
+          <div className="board">
+            {weekDays.map(({ short, long, date }) => {
+              const plans = dayPlans(date);
+              const isToday = date === today;
+              return (
+                <section className={`day-col${isToday ? ' is-today' : ''}`} key={date} aria-label={long}>
+                  <header className="day-head">
+                    <h2 className="day-name">
+                      {long}
+                      <span className="day-date">{dayLabel(date)}</span>
+                    </h2>
+                    {isToday && <span className="today-badge">Today</span>}
+                    <span className="day-count">
+                      {plans.length} {plans.length === 1 ? 'lesson' : 'lessons'}
+                    </span>
+                  </header>
+
+                  <div className="day-cards">
+                    {plans.map((plan) =>
+                      draft?.id === plan.id ? (
+                        <React.Fragment key={plan.id}>{planForm(draft)}</React.Fragment>
+                      ) : (
+                        <article
+                          key={plan.id}
+                          className={`plan-card status-${plan.status}`}
+                          aria-labelledby={`plan-${plan.id}`}
                         >
-                          <Plus className="ic" aria-hidden="true" />
-                        </button>
-                      </header>
-
-                      {plans.length === 0 && draft?.date !== date && (
-                        <p className="empty-note">Nothing planned.</p>
-                      )}
-
-                      {plans.length > 0 && (
-                        <ul className="assign-list">
-                          {plans.map((plan) => (
-                            <li key={plan.id} className="assign-item">
-                              <div className="assign-main">
-                                <p className="assign-kicker">
-                                  <span className={`chip${plan.done ? ' chip-chem' : ''}`}>
-                                    {batchName(plan.batchId)}
-                                  </span>
-                                  {plan.done && (
-                                    <span className="pill pill-returned">Done</span>
-                                  )}
-                                </p>
-                                <p className="assign-title">{plan.title}</p>
-                                {plan.notes && <p className="assign-sub">{plan.notes}</p>}
-                              </div>
-                              <div className="toolbar-actions">
-                                <button
-                                  type="button"
-                                  className="btn btn-sm btn-outline-secondary"
-                                  aria-pressed={plan.done}
-                                  aria-label={`Mark ${plan.title} ${plan.done ? 'not done' : 'done'}`}
-                                  onClick={() => toggleDone(plan.id)}
-                                >
-                                  {plan.done ? (
-                                    <Undo2 className="ic" aria-hidden="true" />
-                                  ) : (
-                                    <Check className="ic" aria-hidden="true" />
-                                  )}
-                                </button>
-                                <button
-                                  type="button"
-                                  className="btn btn-sm btn-outline-secondary"
-                                  aria-label={`Delete ${plan.title}`}
-                                  onClick={() => remove(plan.id)}
-                                >
-                                  <Trash2 className="ic" aria-hidden="true" />
-                                </button>
-                              </div>
-                            </li>
-                          ))}
-                        </ul>
-                      )}
-
-                      {draft?.date === date && (
-                        <div className="mt-2">
-                          <label className="visually-hidden" htmlFor={`plan-title-${date}`}>
-                            Plan title
-                          </label>
-                          <input
-                            id={`plan-title-${date}`}
-                            className="form-control form-control-sm"
-                            placeholder="e.g. Kinematics — problem set 3"
-                            autoComplete="off"
-                            value={draft.title}
-                            onChange={(event) =>
-                              setDraft({ ...draft, title: event.target.value })
-                            }
-                          />
-                          <label className="visually-hidden" htmlFor={`plan-notes-${date}`}>
-                            Notes
-                          </label>
-                          <textarea
-                            id={`plan-notes-${date}`}
-                            className="form-control form-control-sm mt-2"
-                            rows={2}
-                            placeholder="Optional notes"
-                            value={draft.notes}
-                            onChange={(event) =>
-                              setDraft({ ...draft, notes: event.target.value })
-                            }
-                          />
-                          <label className="visually-hidden" htmlFor={`plan-batch-${date}`}>
-                            Batch for this plan
-                          </label>
-                          <select
-                            id={`plan-batch-${date}`}
-                            className="form-select form-select-sm mt-2"
-                            value={draft.batchId}
-                            onChange={(event) =>
-                              setDraft({ ...draft, batchId: event.target.value })
-                            }
-                          >
-                            <option value="">Choose a batch</option>
-                            {batches.map((batch) => (
-                              <option key={batch.id} value={batch.id}>
-                                {batch.name}
-                              </option>
-                            ))}
-                          </select>
-                          {error && (
-                            <p className="text-danger small mt-2" role="alert">
-                              {error}
-                            </p>
+                          <div className="plan-top">
+                            {plan.slot && <span className="plan-period">{plan.slot}</span>}
+                            <span className="chip chip-sci">
+                              <span className="chip-dot" aria-hidden="true" />
+                              {batchName(plan.batchId)}
+                            </span>
+                          </div>
+                          <h3 className="plan-title" id={`plan-${plan.id}`}>
+                            {plan.title}
+                          </h3>
+                          {plan.objectives.length > 0 && (
+                            <>
+                              <p className="plan-label">Objectives</p>
+                              <ul className="plan-obj">
+                                {plan.objectives.map((objective) => (
+                                  <li key={objective}>{objective}</li>
+                                ))}
+                              </ul>
+                            </>
                           )}
-                          <div className="toolbar-actions mt-2">
+                          {plan.resources.length > 0 && (
+                            <>
+                              <p className="plan-label">Resources</p>
+                              <ul className="plan-res">
+                                {plan.resources.map((resource) => (
+                                  <li key={resource}>{resource}</li>
+                                ))}
+                              </ul>
+                            </>
+                          )}
+                          <div className="plan-foot">
                             <button
                               type="button"
-                              className="btn btn-sm btn-primary"
-                              onClick={saveDraft}
-                            >
-                              Save plan
-                            </button>
-                            <button
-                              type="button"
-                              className="btn btn-sm btn-outline-secondary"
+                              className="plan-edit"
+                              aria-label={`Edit ${plan.title}`}
                               onClick={() => {
-                                setDraft(null);
                                 setError('');
+                                setDraft(draftFrom(plan));
                               }}
                             >
-                              <X className="ic" aria-hidden="true" /> Cancel
+                              <Pencil className="ic" aria-hidden="true" />
+                              Edit
                             </button>
+                            {statusPill(plan.status)}
                           </div>
-                        </div>
-                      )}
-                    </article>
+                        </article>
+                      ),
+                    )}
+
+                    {draft && draft.id === null && draft.date === date
+                      ? planForm(draft)
+                      : !(draft?.id && plans.some((plan) => plan.id === draft.id)) && (
+                          <button
+                            type="button"
+                            className="plan-add"
+                            aria-label={`Add a plan for ${long}`}
+                            onClick={() => openDraft(date)}
+                          >
+                            <Plus className="ic" aria-hidden="true" />
+                            Add plan
+                          </button>
+                        )}
                   </div>
-                );
-              })}
-            </div>
-          )}
-        </section>
-      </div>
+                </section>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
+      {draft?.id && (
+        <div className="plan-edit-actions">
+          <button
+            type="button"
+            className="btn btn-sm btn-outline"
+            aria-label={`Delete ${draft.title}`}
+            onClick={() => remove(draft.id as string)}
+          >
+            <Trash2 className="ic" aria-hidden="true" /> Delete this plan
+          </button>
+        </div>
+      )}
+
+      <p className="visually-hidden" aria-live="polite">
+        {stats.lessons} lesson{stats.lessons === 1 ? '' : 's'} planned this week. <CalendarDays className="ic" aria-hidden="true" />
+      </p>
     </div>
   );
 };

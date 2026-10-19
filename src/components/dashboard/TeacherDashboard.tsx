@@ -958,7 +958,21 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
               listings: myListings.length,
             }}
             actions={
-              activeTab === 'assignments' ? (
+              activeTab === 'plans' ? (
+                <button
+                  type="button"
+                  className="btn btn-accent"
+                  onClick={() => {
+                    // Opens the first day's composer — the same button the
+                    // board carries under Monday.
+                    const add = document.querySelector<HTMLButtonElement>('.plan-add');
+                    add?.click();
+                  }}
+                >
+                  <Plus className="ic" aria-hidden="true" />
+                  New plan
+                </button>
+              ) : activeTab === 'assignments' ? (
                 <button
                   type="button"
                   className="btn btn-accent"
