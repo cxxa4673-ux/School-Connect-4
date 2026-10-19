@@ -214,12 +214,12 @@ const TeacherPlans: React.FC<TeacherPlansProps> = ({ batches }) => {
               No batch yet. A lesson plan belongs to a class, so the board fills once you have one.
             </p>
           ) : (
-            <div className="row g-3">
+            <div className="week-board">
               {weekDays.map(({ label, date }, index) => {
                 const plans = dayPlans(date);
                 const isToday = date === todayKey();
                 return (
-                  <div className="col-12 col-md-6 col-xl" key={date}>
+                  <div key={date}>
                     <article
                       className={`card-desk h-100${isToday ? ' is-today' : ''}`}
                       aria-labelledby={`day-${date}`}

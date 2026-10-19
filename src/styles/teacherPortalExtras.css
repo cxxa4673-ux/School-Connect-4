@@ -607,9 +607,13 @@
   line-height: 1.5;
 }
 .gb-portal .gb-form-preview-opts{
+  /* A–D on one row, like the paper preview it mirrors. */
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 0.4rem;
+}
+@media (max-width: 640px) {
+  .gb-portal .gb-form-preview-opts{ grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 .gb-portal .gb-opt-tile{
   padding: 0.4rem 0.6rem;
@@ -653,11 +657,8 @@
   max-height: 2.6rem;
   overflow: hidden;
 }
-@media (max-width: 900px) {
-  .gb-portal .gb-form-grid-4{
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
+/* Four fields stay one row of four (the 2×2 fallback is gone); only a
+   phone-width column stacks them, and then it is one column, not two rows. */
 @media (max-width: 640px) {
   .gb-portal .gb-form-grid-2,
   .gb-portal .gb-form-grid-4,
@@ -735,9 +736,9 @@
 .gb-portal .gb-col-span-2{ grid-column: span 2; }
 .gb-portal .gb-col-span-3{ grid-column: span 3; }
 .gb-portal .gb-form-grid-3{ grid-template-columns: repeat(3, minmax(0, 1fr)); }
+/* Three fields stay one row of three — the old 2+1 break made a second row. */
 @media (max-width: 900px) {
-  .gb-portal .gb-form-grid-3{ grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .gb-portal .gb-col-span-3{ grid-column: span 2; }
+  .gb-portal .gb-col-span-3{ grid-column: span 3; }
 }
 @media (max-width: 640px) {
   .gb-portal .gb-col-span-2, .gb-portal .gb-col-span-3{ grid-column: span 1; }
@@ -1726,3 +1727,80 @@
 }
 .gb-portal #doubt-chat-system-container .hover\:text-white:hover { color: var(--ink) !important; }
 .gb-portal #doubt-chat-system-container .hover\:text-slate-200:hover { color: var(--ink) !important; }
+
+
+/* ------------------------------------------------------------------
+ * Lesson plans — the week board
+ *
+ * Five weekdays, one row, always. The board scrolls sideways on a narrow desk
+ * instead of breaking into two rows of day cards (the user's standing rule:
+ * a two-row block becomes one row).
+ * ------------------------------------------------------------------ */
+.gb-portal .week-board {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(12.5rem, 1fr));
+  gap: .85rem;
+  overflow-x: auto;
+  padding-bottom: .25rem;
+}
+.gb-portal .week-board > * { min-width: 0; }
+@media (max-width: 640px) {
+  .gb-portal .week-board > .card-desk { min-height: 100%; }
+}
+
+
+/* ------------------------------------------------------------------
+ * Four status cards — one row, always
+ *
+ * Below 1200px these used to reflow into two rows of two. The desk keeps one
+ * row at every width; a narrow desk scrolls the row sideways instead.
+ * ------------------------------------------------------------------ */
+.gb-portal .seller-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(15rem, 1fr));
+  gap: .9rem;
+  overflow-x: auto;
+  padding-bottom: .25rem;
+}
+.gb-portal .seller-stats > * { min-width: 0; }
+
+/* ------------------------------------------------------------------
+ * A short fact list — one line per fact
+ *
+ * Six facts in a 2-column grid became three rows of two inside a third-width
+ * card, which read as a table nobody asked for. Label left, value right, one
+ * line each.
+ * ------------------------------------------------------------------ */
+.gb-portal .gb-facts-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin: 1rem 0;
+  padding: .2rem 0;
+  border-top: 1px solid var(--line-soft);
+  border-bottom: 1px solid var(--line-soft);
+}
+.gb-portal .gb-facts-list > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .75rem;
+  padding: .42rem 0;
+  border-top: 1px solid var(--line-soft);
+}
+.gb-portal .gb-facts-list > div:first-child { border-top: 0; }
+.gb-portal .gb-facts-list dt {
+  font-size: .7rem;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  min-width: 0;
+}
+.gb-portal .gb-facts-list dd {
+  margin: 0;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}

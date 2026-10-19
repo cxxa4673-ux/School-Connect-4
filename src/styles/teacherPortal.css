@@ -988,9 +988,11 @@
 
 /* Stat strip */
 .gb-portal .stat-row {
-  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  /* One row, always: four tiles never fall into a 2×2 block. When the desk is
+     narrower than the four tiles need, the strip scrolls sideways. */
+  display: grid; grid-template-columns: repeat(4, minmax(9rem, 1fr));
   background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-md);
-  margin-bottom: 1.5rem; overflow: hidden;
+  margin-bottom: 1.5rem; overflow: hidden auto;
 }
 .gb-portal .stat { padding: 1.15rem 1.35rem 1.2rem; border-left: 1px solid var(--line-soft); min-width: 0; }
 .gb-portal .stat:first-child { border-left: 0; }
@@ -1004,10 +1006,12 @@
 .gb-portal .delta .ic { width: 14px; height: 14px; }
 .gb-portal .delta-up { color: var(--brand-ink); }
 .gb-portal .delta-down { color: var(--accent); }
+/* No 2×2 fallback: below the four-tile width the strip scrolls, it does not
+   reflow into two rows. */
 @media (max-width: 991.98px) {
-  .gb-portal .stat-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .gb-portal .stat:nth-child(3) { border-left: 0; }
-  .gb-portal .stat:nth-child(n+3) { border-top: 1px solid var(--line-soft); }
+  .gb-portal .stat-row { overflow-x: auto; }
+  .gb-portal .stat { border-left: 1px solid var(--line-soft); }
+  .gb-portal .stat:first-child { border-left: 0; }
 }
 @media (max-width: 420px) {
   .gb-portal .stat { padding: 1rem; }

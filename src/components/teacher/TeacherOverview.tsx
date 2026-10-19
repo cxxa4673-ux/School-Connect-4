@@ -795,7 +795,7 @@ const TeacherOverview: React.FC<TeacherOverviewProps> = ({
                 </h2>
               </div>
             </header>
-            <dl className="class-facts" style={{ gridTemplateColumns: 'repeat(2, minmax(0, 1fr))' }}>
+            <dl className="gb-facts-list">
               <div>
                 <dt>Active Learners:</dt>
                 <dd>

@@ -514,11 +514,11 @@ export const SellerPanel: React.FC = () => {
           </p>
         )}
 
-        {/* The four status cards sit in ONE row: two rows of two used to eat
-            half a screen of vertical space for four short lines each. Four
-            across on desktop, two on a tablet, stacked on a phone. */}
-        <div className="row g-3">
-          <div className="col-12 col-sm-6 col-xl-3">
+        {/* The four status cards sit in ONE row — every desk width. They used
+            to fall into a 2×2 block below 1200px, which is the two-row layout
+            the desk must not have. Narrow desks scroll the row sideways. */}
+        <div className="seller-stats">
+          <div>
             {/* Pending payments — seller confirm karta hai */}
             <section className="card-desk h-100 seller-status-card">
               <header className="card-desk-head">
@@ -570,7 +570,7 @@ export const SellerPanel: React.FC = () => {
             </section>
           </div>
 
-          <div className="col-12 col-sm-6 col-xl-3">
+          <div>
             {/* Customer complaints — "paisa diya, access nahi mila" jaisi problems */}
             <section className="card-desk h-100 seller-status-card">
               <header className="card-desk-head">
@@ -626,7 +626,7 @@ export const SellerPanel: React.FC = () => {
             </section>
           </div>
 
-          <div className="col-12 col-sm-6 col-xl-3">
+          <div>
             {/* Refunds — paid order me kuch galat ho to seller yahan se refund kar sakta hai */}
             <section className="card-desk h-100 seller-status-card">
               <header className="card-desk-head">
@@ -668,7 +668,7 @@ export const SellerPanel: React.FC = () => {
             </section>
           </div>
 
-          <div className="col-12 col-sm-6 col-xl-3">
+          <div>
             {/* Recent ratings — sirf kharidne wale ki rating yahan dikhti hai */}
             <section className="card-desk h-100 seller-status-card">
               <header className="card-desk-head">
