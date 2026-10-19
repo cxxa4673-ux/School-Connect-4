@@ -1,6 +1,18 @@
 # ============================================================================
-# render.yaml — Render Blueprint (School-Connect preview)
+# render.yaml — Render Blueprint (OPTIONAL — current path nahi hai)
 # ============================================================================
+# ⚠️  Demo data ka asli tareeka ab ye NAHI hai. Pehle ye padho:
+#       docs/DEMO_DATA_SUPABASE.md   (2 min, Supabase SQL Editor se)
+#
+#     Ye file sirf tab kaam aayegi agar kabhi Render pe deploy karna ho.
+#     Render is file ko tabhi padhta hai jab tum Dashboard se "New → Blueprint"
+#     banao — warna ye bilkul ignore hoti hai (inert). Chahe to delete kar do.
+#
+# Yaad rakho: Render Postgres sirf database hai. Supabase Auth / PostgREST /
+# Realtime / Storage usme nahi milte — is app ke liye Supabase zaroori hai
+# (detail: docs/RENDER_PREVIEW_SETUP.md ke upar wala section).
+# ============================================================================
+#
 # Ye file repo ke root pe hai, isliye poora infra version-controlled hai.
 # Render Dashboard → New → Blueprint → repo select karo → ye file khud
 # service bana degi. `sync: false` wale vars ke liye Render setup ke waqt

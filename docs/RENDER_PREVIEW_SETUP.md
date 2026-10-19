@@ -1,5 +1,13 @@
 # Render Preview + Demo Data — line-by-line setup
 
+> ## ⚠️ Pehle [DEMO_DATA_SUPABASE.md](./DEMO_DATA_SUPABASE.md) padho
+>
+> Demo data ka **asli aur sabse aasan** tareeka wahan hai (2 minute, Supabase
+> SQL Editor). Ye Render wala doc sirf tab kaam ka hai jab tum Render pe deploy
+> karna chaho — aur tab bhi **database Supabase ka hi rahega**, kyunki Render
+> Postgres me Auth / PostgREST / Realtime / Storage nahi milte (is app ke liye
+> zaroori hain).
+
 > **Maqsad:** preview dekhna aasan ho, aur demo data Supabase me baar-baar
 > manually dalna band ho. Ab poora flow GitHub se chalta hai:
 >

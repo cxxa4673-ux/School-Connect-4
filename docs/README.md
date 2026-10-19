@@ -11,6 +11,7 @@ When a report and the code disagree, the code wins.
 
 | Doc | What it gives you |
 | --- | --- |
+| [DEMO_DATA_SUPABASE.md](DEMO_DATA_SUPABASE.md) | Demo data Supabase me dalna — 2-min SQL Editor copy-paste tareeka (+ alag "demo version" chalana) |
 | [ARCHITECTURE.md](ARCHITECTURE.md) | How the app fits together: request lifecycle, data flow, auth channels, AI layer, security model, tests |
 | [INFRASTRUCTURE.md](INFRASTRUCTURE.md) | Deploy targets, every env var group, what breaks when something is missing, post-deploy checks |
 | [VERIFICATION_2026-09-17.md](VERIFICATION_2026-09-17.md) | The last *executed* health record: tsc / vitest / build / dev+prod boot / security probes |
