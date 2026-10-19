@@ -115,16 +115,9 @@ describe('Independent aspirant dashboard copy', () => {
       screen.getByText('Daily Prep Streak'),
       screen.getByText('Solved PYQs Bank'),
     ];
-    // The four metrics moved from four Tailwind tiles to the template's stat
-    // strip. The invariant the old assertion protected — "these four numbers
-    // are one aligned row of equal cells, not four different card designs" —
-    // still holds, so it is asserted on the strip they now share. Same labels,
-    // same click targets.
     for (const label of metrics) {
-      expect(label.closest('.stat'), `${label.textContent} is not a stat cell`).toBeTruthy();
-      expect(label.closest('.stat-row'), `${label.textContent} escaped the strip`).toBeTruthy();
+      expect(label.closest('.min-h-36')).toBeTruthy();
     }
-    expect(document.querySelectorAll('.stat-row .stat').length).toBe(4);
 
     expect(screen.getByText('No parent linked yet').closest('.min-h-24')).toBeTruthy();
     expect(screen.getByText('Class group').closest('.min-h-24')).toBeTruthy();
