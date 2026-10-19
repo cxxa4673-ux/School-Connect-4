@@ -288,7 +288,12 @@ describe('Phase 11 — the surfaces no route reaches', () => {
       // is a click on the ALREADY-SELECTED tab — the panel cannot change, and that
       // is correct, not a dead control. aria-current (added to the tab bar for real
       // a11y reasons) tells us which tab was already selected.
-      const wasAlreadyActive = btn.getAttribute('aria-current') === 'true';
+      // The rail marks its active destination with aria-current="page" (a
+      // navigation landmark), the old in-page tab strip used "true" (a tab).
+      // Either spelling means "this control already shows this panel".
+      const wasAlreadyActive = ['true', 'page'].includes(
+        btn.getAttribute('aria-current') || '',
+      );
       fireEvent.click(btn);
       await settle(900);
       const after = (document.querySelector('main')?.textContent || '').replace(/\s+/g, ' ');
