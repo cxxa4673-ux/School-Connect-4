@@ -1,3 +1,4 @@
+import '../../styles/teacherPortalExtras.css';
 import { AffiliationPanel } from '../institution/AffiliationPanel';
 import { AccessibleDialog } from '../ui/AccessibleDialog';
 import { Button } from '../ui/Button';
@@ -822,6 +823,11 @@ export const ProfileModal: React.FC = () => {
 
   return (
     <div className="fixed inset-0 z-50 bg-[rgba(30,42,35,0.55)] backdrop-blur-sm flex items-end justify-center p-0 select-none overflow-hidden sm:items-center sm:p-4 sm:overflow-y-auto">
+      {/* `display: contents` scope: the dialog inherits the desk palette
+          (tokens, type, colour) without the page-level paint of `.gb-portal`
+          covering the scrim. The sheet renders outside the desk shell, so it
+          cannot inherit those variables from there. */}
+      <div className="gb-portal contents" data-bs-theme={theme === 'dark' ? 'dark' : 'light'}>
       <AccessibleDialog
         aria-label="My School-Connect Profile"
         onClose={() => setIsProfileModalOpen(false)}
@@ -2837,6 +2843,7 @@ export const ProfileModal: React.FC = () => {
           </Button>
         </div>
       </AccessibleDialog>
+      </div>
     </div>
   );
 };

@@ -61,7 +61,10 @@ describe('portal design layers stay in their own role', () => {
         if (!/\.(tsx?|jsx?)$/.test(entry)) continue;
         const source = readFileSync(path, 'utf8');
         if (!/teacherPortal(Extras)?\.css/.test(source)) continue;
-        if (/\/teacher\//.test(path) || /\/TeacherDashboard\.tsx$/.test(path)) continue;
+        // Teacher surfaces and the desk bodies (`…Desk.tsx`, e.g. the
+        // profile sheet) may import the sheets; nothing else may.
+        if (/\/teacher\//.test(path) || /Desk\.tsx$/.test(path) || /\/TeacherDashboard\.tsx$/.test(path))
+          continue;
         offenders.push(path);
       }
     };
