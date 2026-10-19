@@ -257,6 +257,52 @@ describe('teacher classroom API — assignments', () => {
     expect(criteria[1].maxMarks).toBe(5);
   });
 
+  it('stores the template’s Type and Set on instead of dropping them', async () => {
+    const { out, database } = await invoke('POST', '/api/teacher/assignments', {
+      body: {
+        batchId: 'b1',
+        title: 'Slide test',
+        subject: 'Physics',
+        type: 'Practical',
+        setOn: '2026-10-13',
+        dueDate: '2026-10-20',
+        criteria: [{ label: 'Diagram', maxMarks: 5 }],
+      },
+    });
+    expect(out.status).toBe(201);
+    const row = database?.written[0].rows[0];
+    expect(row?.type).toBe('Practical');
+    expect(row?.set_on).toBe('2026-10-13');
+  });
+
+  it('falls back to Homework for an unknown type and refuses due before Set on', async () => {
+    const accepted = await invoke('POST', '/api/teacher/assignments', {
+      body: {
+        batchId: 'b1',
+        title: 'Reading',
+        type: 'Project',
+        setOn: '2026-10-14',
+        dueDate: '2026-10-15',
+        criteria: [{ label: 'A', maxMarks: 5 }],
+      },
+    });
+    expect(accepted.out.status).toBe(201);
+    expect(accepted.database?.written[0].rows[0]?.type).toBe('Homework');
+
+    const refused = await invoke('POST', '/api/teacher/assignments', {
+      body: {
+        batchId: 'b1',
+        title: 'Reading',
+        setOn: '2026-10-14',
+        dueDate: '2026-10-13',
+        criteria: [{ label: 'A', maxMarks: 5 }],
+      },
+    });
+    expect(refused.out.status).toBe(400);
+    expect(refused.out.body.code).toBe('BAD_DUE_DATE');
+    expect(refused.database?.written).toHaveLength(0);
+  });
+
   it('refuses an assignment for another teacher’s batch', async () => {
     const { out } = await invoke('POST', '/api/teacher/assignments', {
       body: { batchId: 'b2', title: 'Nope', criteria: [{ label: 'A', maxMarks: 5 }] },

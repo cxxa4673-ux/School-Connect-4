@@ -30,9 +30,12 @@ const MAX_CRITERION_MARKS = 100;
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 const ATTENDANCE_STATUS = ['present', 'absent', 'late'] as const;
 const ASSIGNMENT_STATUS = ['pending', 'submitted', 'graded'] as const;
+/** The template's Type list, in its own order. */
+const ASSIGNMENT_TYPES = ['Homework', 'Practical', 'Test', 'Quiz', 'Essay'] as const;
 
 type AttendanceStatus = (typeof ATTENDANCE_STATUS)[number];
 type AssignmentStatus = (typeof ASSIGNMENT_STATUS)[number];
+type AssignmentType = (typeof ASSIGNMENT_TYPES)[number];
 
 interface Caller {
   id: string;
@@ -88,7 +91,7 @@ function migrationRequired(res: any) {
     ok: false,
     code: 'MIGRATION_MISSING',
     message:
-      'Apply the teacher classroom migration (20261018090000_teacher_classroom_records.sql) before using server-side registers.',
+      'Apply the teacher classroom migrations (20261018090000_teacher_classroom_records.sql and 20261020090000_teacher_assignments_type_and_set_on.sql) before using server-side classroom records.',
   });
 }
 
@@ -199,17 +202,35 @@ export function registerTeacherClassroom(
     });
   };
 
+  /**
+   * The assignment list. `type` and `set_on` arrived with migration
+   * 20261020090000; on a database that has not run it yet the select fails, and
+   * losing the register over two extra columns would be the wrong trade. The
+   * retry asks for the original columns only — the client then falls back to
+   * the title and the created day, exactly as it did before.
+   */
+  const ASSIGNMENT_COLUMNS =
+    'id,teacher_id,batch_id,title,subject,type,set_on,instructions,due_date,criteria,created_at';
+  const LEGACY_ASSIGNMENT_COLUMNS =
+    'id,teacher_id,batch_id,title,subject,instructions,due_date,criteria,created_at';
+
   const readAssignments = async (db: SupabaseClient, ctx: Ctx) => {
     if (!ctx.batchIds.size) return { assignments: [], marks: [] as Array<Record<string, unknown>> };
-    const { data: assignmentRows, error } = await db
-      .from('teacher_assignments')
-      .select('id,teacher_id,batch_id,title,subject,instructions,due_date,criteria,created_at')
-      .eq('teacher_id', ctx.caller.id)
-      .in('batch_id', [...ctx.batchIds])
-      .order('created_at', { ascending: false })
-      .limit(200);
+    const query = (columns: string) =>
+      db
+        .from('teacher_assignments')
+        .select(columns)
+        .eq('teacher_id', ctx.caller.id)
+        .in('batch_id', [...ctx.batchIds])
+        .order('created_at', { ascending: false })
+        .limit(200);
+
+    let { data: assignmentRows, error } = await query(ASSIGNMENT_COLUMNS);
+    if (error && migrationMissing(error)) {
+      ({ data: assignmentRows, error } = await query(LEGACY_ASSIGNMENT_COLUMNS));
+    }
     if (error) throw error;
-    const assignments = (assignmentRows as Array<Record<string, unknown>>) || [];
+    const assignments = ((assignmentRows || []) as unknown) as Array<Record<string, unknown>>;
     if (!assignments.length) return { assignments, marks: [] };
 
     const ids = assignments.map((row) => String(row.id));
@@ -370,6 +391,14 @@ export function registerTeacherClassroom(
       const title = text(req.body?.title, MAX_TITLE);
       const subject = text(req.body?.subject, MAX_SUBJECT) || 'Physics';
       const instructions = text(req.body?.instructions, MAX_INSTRUCTIONS);
+      const rawType = String(req.body?.type || 'Homework');
+      const type = (ASSIGNMENT_TYPES.includes(rawType as AssignmentType)
+        ? rawType
+        : 'Homework') as AssignmentType;
+      const setOnRaw = req.body?.setOn;
+      const setOn = isDate(setOnRaw)
+        ? setOnRaw
+        : new Date().toISOString().slice(0, 10);
       const dueDateRaw = req.body?.dueDate;
       const dueDate = isDate(dueDateRaw) ? dueDateRaw : null;
 
@@ -382,6 +411,13 @@ export function registerTeacherClassroom(
       }
       if (!title) {
         return res.status(400).json({ ok: false, code: 'BAD_TITLE', message: 'Give the assignment a title.' });
+      }
+      if (dueDate && dueDate < setOn) {
+        return res.status(400).json({
+          ok: false,
+          code: 'BAD_DUE_DATE',
+          message: 'The due date cannot be before the set date.',
+        });
       }
 
       const rawCriteria = Array.isArray(req.body?.criteria) ? req.body.criteria : [];
@@ -405,19 +441,28 @@ export function registerTeacherClassroom(
         };
       });
 
-      const { data, error } = await db
-        .from('teacher_assignments')
-        .insert({
-          teacher_id: ctx.caller.id,
-          batch_id: batchId,
-          title,
-          subject,
-          instructions,
-          due_date: dueDate,
-          criteria,
-        })
-        .select('id,teacher_id,batch_id,title,subject,instructions,due_date,criteria,created_at')
-        .limit(1);
+      const base = {
+        teacher_id: ctx.caller.id,
+        batch_id: batchId,
+        title,
+        subject,
+        instructions,
+        due_date: dueDate,
+        criteria,
+      };
+      const write = (payload: Record<string, unknown>, columns: string) =>
+        db.from('teacher_assignments').insert(payload).select(columns).limit(1);
+
+      let { data, error } = await write(
+        { ...base, type, set_on: setOn },
+        ASSIGNMENT_COLUMNS,
+      );
+      if (error && migrationMissing(error)) {
+        // Same trade as the read: an install that has not run the second
+        // migration can still create assignments — only the two new fields
+        // stay on this device until the SQL is applied.
+        ({ data, error } = await write(base, LEGACY_ASSIGNMENT_COLUMNS));
+      }
       if (error) {
         if (migrationMissing(error)) return migrationRequired(res);
         throw error;

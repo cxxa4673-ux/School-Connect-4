@@ -10004,3 +10004,66 @@ GRANT ALL ON TABLE public.teacher_assignments TO service_role;
 GRANT ALL ON TABLE public.teacher_assignment_marks TO service_role;
 
 NOTIFY pgrst, 'reload schema';
+
+-- ============================================================================
+-- FILE: 20261020090000_teacher_assignments_type_and_set_on.sql
+-- ============================================================================
+-- 20261020090000 — the template's Type and Set on survive a reload
+-- ============================================================================
+-- The Assignments screen sends a task TYPE (Homework / Practical / Test /
+-- Quiz / Essay) and two dates, "Set on" and "Due". The first version of the
+-- table had neither column, so the API dropped both and a practical set last
+-- Tuesday came back as Homework set today. These two columns fix that; the
+-- constraints keep the five template types and refuse a due date before the
+-- set date. Existing rows take Homework and their own creation day.
+
+ALTER TABLE public.teacher_assignments
+  ADD COLUMN IF NOT EXISTS type text NOT NULL DEFAULT 'Homework';
+
+ALTER TABLE public.teacher_assignments
+  ADD COLUMN IF NOT EXISTS set_on date;
+
+-- Existing rows: the day the assignment was created is the day it was set.
+-- If a legacy row was somehow due before it was created, the due day becomes
+-- the set day, so the due-after-set constraint below cannot abort the run.
+UPDATE public.teacher_assignments
+   SET set_on = LEAST(
+         (created_at AT TIME ZONE 'UTC')::date,
+         COALESCE(due_date, (created_at AT TIME ZONE 'UTC')::date)
+       )
+ WHERE set_on IS NULL;
+
+ALTER TABLE public.teacher_assignments
+  ALTER COLUMN set_on SET DEFAULT (now() AT TIME ZONE 'UTC')::date;
+
+ALTER TABLE public.teacher_assignments
+  ALTER COLUMN set_on SET NOT NULL;
+
+-- The five types the template offers, and nothing else.
+DO $$
+BEGIN
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_constraint WHERE conname = 'teacher_assignments_type_valid'
+  ) THEN
+    ALTER TABLE public.teacher_assignments
+      ADD CONSTRAINT teacher_assignments_type_valid
+      CHECK (type IN ('Homework', 'Practical', 'Test', 'Quiz', 'Essay'));
+  END IF;
+END $$;
+
+-- A task cannot be due before it was set.
+DO $$
+BEGIN
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_constraint WHERE conname = 'teacher_assignments_due_after_set'
+  ) THEN
+    ALTER TABLE public.teacher_assignments
+      ADD CONSTRAINT teacher_assignments_due_after_set
+      CHECK (due_date IS NULL OR due_date >= set_on);
+  END IF;
+END $$;
+
+CREATE INDEX IF NOT EXISTS idx_teacher_assignments_type
+  ON public.teacher_assignments (teacher_id, type);
+
+NOTIFY pgrst, 'reload schema';

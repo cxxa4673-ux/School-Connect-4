@@ -26,6 +26,9 @@ export interface ServerClassroom {
     batch_id: string;
     title: string;
     subject: string;
+    /** Present once migration 20261020090000 has run. */
+    type?: string | null;
+    set_on?: string | null;
     instructions: string;
     due_date: string | null;
     criteria: Array<{ id: string; label: string; maxMarks: number }>;
@@ -156,8 +159,11 @@ export function toLocalAssignments(snapshot: ServerClassroom): Assignment[] {
       batchId: row.batch_id,
       title: row.title,
       subject: row.subject,
-      type: assignmentTypeOf({ title: row.title, type: undefined }),
-      setOn: (row.created_at || '').slice(0, 10),
+      type: assignmentTypeOf({
+        title: row.title,
+        type: (row.type || undefined) as AssignmentType | undefined,
+      }),
+      setOn: (row.set_on || row.created_at || '').slice(0, 10),
       instructions: row.instructions,
       dueDate: row.due_date || '',
       criteria: (row.criteria || []).map((criterion, index) => ({
