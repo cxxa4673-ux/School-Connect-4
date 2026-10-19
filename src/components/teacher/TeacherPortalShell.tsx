@@ -290,6 +290,28 @@ const SideLink: React.FC<{
   </li>
 );
 
+/** The rail is a drawer below `lg` and a sticky column at `lg` and up — the
+ *  exact breakpoint `teacherPortal.css` uses. Reading it in JS matters: a
+ *  drawer left open while the window grows used to leave its scrim covering
+ *  the whole desk, and the close button sat *under* that scrim. */
+const DESKTOP_QUERY = '(min-width: 992px)';
+
+function useIsDesktop(): boolean {
+  const [isDesktop, setIsDesktop] = React.useState(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return true;
+    return window.matchMedia(DESKTOP_QUERY).matches;
+  });
+  React.useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return;
+    const mql = window.matchMedia(DESKTOP_QUERY);
+    const sync = () => setIsDesktop(mql.matches);
+    sync();
+    mql.addEventListener('change', sync);
+    return () => mql.removeEventListener('change', sync);
+  }, []);
+  return isDesktop;
+}
+
 const TeacherPortalShell: React.FC<TeacherPortalShellProps> = ({
   activeTab,
   activeView = null,
@@ -340,6 +362,15 @@ const TeacherPortalShell: React.FC<TeacherPortalShellProps> = ({
     }
   });
   const [drawerOpen, setDrawerOpen] = React.useState(false);
+  const isDesktop = useIsDesktop();
+  /** The control that opened the drawer gets focus back when it closes. */
+  const drawerOpenerRef = React.useRef<HTMLElement | null>(null);
+  /** True once the drawer has actually been opened, so a breakpoint change
+   *  does not yank focus back to a button the user never pressed. */
+  const drawerWasOpenRef = React.useRef(false);
+  /** Set when a nav click closes the drawer — focus belongs on the new page,
+   *  not back on the menu button. */
+  const skipDrawerFocusRef = React.useRef(false);
   const [menu, setMenu] = React.useState<'notifications' | 'account' | null>(null);
   const [query, setQuery] = React.useState('');
   const [selectedResult, setSelectedResult] = React.useState(0);
@@ -361,6 +392,50 @@ const TeacherPortalShell: React.FC<TeacherPortalShellProps> = ({
       /* storage blocked — the rail still collapses for this session */
     }
   }, [collapsed]);
+
+  /* Growing past the breakpoint must retire the drawer, not just hide it.
+     Below `lg` the rail is `position: fixed` with a full-screen scrim; at `lg`
+     it is a sticky column. Left open across that boundary, the scrim stayed on
+     top of the page (z-index 1990, the rail is 1030) and the whole desk became
+     unclickable — the "sidebar will not close" report. */
+  React.useEffect(() => {
+    if (isDesktop && drawerOpen) setDrawerOpen(false);
+  }, [isDesktop, drawerOpen]);
+
+  /* While the drawer is open it owns the screen: the page behind it must not
+     scroll under the thumb, and closing restores the page exactly as it was
+     (including the scrollbar gutter, which otherwise shifts the layout). */
+  React.useEffect(() => {
+    if (!drawerOpen || isDesktop) return;
+    const body = document.body;
+    const previousOverflow = body.style.overflow;
+    const previousPadding = body.style.paddingRight;
+    const gutter = window.innerWidth - document.documentElement.clientWidth;
+    body.style.overflow = 'hidden';
+    if (gutter > 0) body.style.paddingRight = `${gutter}px`;
+    return () => {
+      body.style.overflow = previousOverflow;
+      body.style.paddingRight = previousPadding;
+    };
+  }, [drawerOpen, isDesktop]);
+
+  /* Focus follows the drawer: into the rail when it opens, back to the control
+     that opened it when it closes, so keyboard users are never dropped at the
+     top of the document. */
+  React.useEffect(() => {
+    if (drawerOpen) {
+      drawerWasOpenRef.current = true;
+      document.querySelector<HTMLElement>('#sidebar .side-link')?.focus?.();
+      return;
+    }
+    if (!drawerWasOpenRef.current) return;
+    drawerWasOpenRef.current = false;
+    if (skipDrawerFocusRef.current) {
+      skipDrawerFocusRef.current = false;
+      return;
+    }
+    drawerOpenerRef.current?.focus?.();
+  }, [drawerOpen]);
 
   React.useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -400,6 +475,8 @@ const TeacherPortalShell: React.FC<TeacherPortalShellProps> = ({
        the Book Store appeared to do nothing. */
     if (activeView) onOpenView('dashboard');
     onTabChange(tab);
+    // The new screen takes focus; the menu button must not reclaim it.
+    skipDrawerFocusRef.current = true;
     setDrawerOpen(false);
     setMenu(null);
   };
@@ -550,11 +627,13 @@ const TeacherPortalShell: React.FC<TeacherPortalShellProps> = ({
         Skip to main content
       </a>
 
-      {drawerOpen && (
+      {drawerOpen && !isDesktop && (
         <button
           type="button"
           className="gb-scrim"
           aria-label="Close menu"
+          aria-hidden="true"
+          tabIndex={-1}
           onClick={() => setDrawerOpen(false)}
         />
       )}
@@ -585,11 +664,22 @@ const TeacherPortalShell: React.FC<TeacherPortalShellProps> = ({
                 </span>
               </span>
             </button>
+            {/* One control, both modes: below `lg` it closes the drawer, at
+                `lg` it folds the rail to its icon column. The template only
+                shipped the mobile half, so a desk with the rail open had no
+                way back on every tab that hides the full topbar. */}
             <button
               type="button"
-              className="icon-btn sidebar-close d-lg-none"
-              aria-label="Close menu"
-              onClick={() => setDrawerOpen(false)}
+              className="icon-btn sidebar-close"
+              aria-label={
+                isDesktop ? (collapsed ? 'Expand sidebar' : 'Collapse sidebar') : 'Close menu'
+              }
+              aria-expanded={isDesktop ? !collapsed : undefined}
+              aria-controls="sidebar"
+              onClick={() => {
+                if (isDesktop) setCollapsed((value) => !value);
+                else setDrawerOpen(false);
+              }}
             >
               <Icon>
                 <path d="M18 6 6 18M6 6l12 12" />
@@ -843,12 +933,25 @@ const TeacherPortalShell: React.FC<TeacherPortalShellProps> = ({
         <div className="app-main">
           {!showTopbar && (
             <header className="topbar topbar-mini">
+              {/* Phones open the drawer; a desk toggles the rail. This button
+                  used to open the drawer at every width, which on a desktop is
+                  a scrim with nothing behind it to close. */}
               <button
                 type="button"
                 className="icon-btn"
-                aria-label="Open menu"
+                aria-label={
+                  isDesktop ? (collapsed ? 'Expand sidebar' : 'Collapse sidebar') : 'Open menu'
+                }
                 aria-controls="sidebar"
-                onClick={() => setDrawerOpen(true)}
+                aria-expanded={isDesktop ? !collapsed : drawerOpen}
+                onClick={(event) => {
+                  if (isDesktop) {
+                    setCollapsed((value) => !value);
+                    return;
+                  }
+                  drawerOpenerRef.current = event.currentTarget;
+                  setDrawerOpen(true);
+                }}
               >
                 <Icon>
                   <path d="M4 6h16M4 12h16M4 18h16" />
@@ -864,7 +967,11 @@ const TeacherPortalShell: React.FC<TeacherPortalShellProps> = ({
               className="icon-btn d-lg-none"
               aria-label="Open menu"
               aria-controls="sidebar"
-              onClick={() => setDrawerOpen(true)}
+              aria-expanded={drawerOpen}
+              onClick={(event) => {
+                drawerOpenerRef.current = event.currentTarget;
+                setDrawerOpen(true);
+              }}
             >
               <Icon>
                 <path d="M4 6h16M4 12h16M4 18h16" />

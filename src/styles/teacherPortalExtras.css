@@ -1808,3 +1808,27 @@
   min-width: 0;
   overflow-wrap: anywhere;
 }
+
+/* ------------------------------------------------------------------
+   Rail open / closed — one consistent behaviour at every width
+------------------------------------------------------------------ */
+/* Below `lg` the rail is a drawer: the header button closes it and the scrim
+   behind it dismisses it. The scrim exists only while the drawer does, so a
+   closed (or desktop) page never carries a full-screen overlay. */
+.gb-portal .gb-scrim { touch-action: none; }
+
+@media (min-width: 992px) {
+  /* Collapsed to the 84px icon column the header holds the brand mark alone:
+     the topbar toggle (present on every tab) is the way back, so a second
+     button here would only crowd the column. */
+  .gb-portal .sidebar-collapsed .sidebar-close { display: none; }
+  /* The rail is a column, not a drawer: it never scrolls the page sideways
+     and its own scrollbar must not push the labels. */
+  .gb-portal .sidebar { overscroll-behavior: contain; }
+}
+
+@media (max-width: 991.98px) {
+  /* A drawer must never leave the page scrollable behind it, and closing it
+     must not leave a fixed rail swallowing taps meant for the content. */
+  .gb-portal .sidebar.is-open { overscroll-behavior: contain; }
+}
