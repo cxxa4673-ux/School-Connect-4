@@ -1,0 +1,142 @@
+# ============================================================================
+# render.yaml — Render Blueprint (School-Connect preview)
+# ============================================================================
+# Ye file repo ke root pe hai, isliye poora infra version-controlled hai.
+# Render Dashboard → New → Blueprint → repo select karo → ye file khud
+# service bana degi. `sync: false` wale vars ke liye Render setup ke waqt
+# poochega (secrets repo me nahi likhte).
+#
+# FLOW:
+#   git push <branch>  →  Render build (npm ci + vite build + seed:demo)
+#                      →  live on https://school-connect-preview.onrender.com
+#
+# ============================================================================
+#
+# ⚠️  FREE PLAN KI HADEN (pehle padh lo, baad me hairani na ho)
+#
+#   1. Free web service 15 minute idle rehne ke baad SO jata hai. Agla visit
+#      cold start ~30-60s leta hai. Preview ke liye theek hai, par "turant
+#      khule" chahiye to plan: starter ($7/mo) kar do — bas itna badlo.
+#   2. `preDeployCommand` free plan pe KAAM NAHI karta (Render sirf paid
+#      services pe allow karta hai). Isliye seed ko buildCommand me dala hai.
+#   3. Per-PR preview environments chahiye to Render Pro workspace ($25/mo)
+#      chahiye — neeche commented `previews:` block dekho.
+#   4. Free Postgres (agar kabhi chahiye) 30 din me expire ho jata hai.
+#      Hum Supabase use karte hain, to ye concern nahi.
+#
+# ============================================================================
+
+services:
+  - type: web
+    name: school-connect-preview
+    runtime: node
+    # Singapore = Kolkata ke sabse nazdeek Render region (kam latency).
+    region: singapore
+    # Free (Hobby). Agar preview hamesha chalu rakhna hai to "starter" ($7/mo).
+    plan: free
+
+    # Jis branch pe kaam chal raha hai, usi ka preview.
+    # Nayi branch pe jao to bas yahi ek line badlo aur Render sync kar do.
+    branch: arena/82884f93-school-connect-4
+
+    healthCheckPath: /api/health
+
+    # ── BUILD ──────────────────────────────────────────────────────────────
+    # 1. npm ci         — lockfile se exact deps (pg bhi isi me aata hai)
+    # 2. npm run build  — vite build + esbuild server → dist/
+    # 3. npm run seed:demo — supabase/seed.sql seedha Postgres me (DEMO DATA)
+    #
+    # seed:demo tabhi chalega jab SEED_DEMO_DATA=true ho, aur DATABASE_URL
+    # na ho to wo chup-chap skip karke exit 0 karta hai — matlab pehla deploy
+    # bina DB credentials ke bhi safal hoga.
+    buildCommand: npm ci && npm run build && npm run seed:demo
+
+    # Docker ki zaroorat nahi — native Node runtime fast hai (~2-3 min build).
+    startCommand: node dist/server.cjs
+
+    envVars:
+      # ── Runtime ──────────────────────────────────────────────────────────
+      - key: NODE_ENV
+        value: production
+      # PORT mat set karo — Render khud inject karta hai, server.ts usi ko padhta hai.
+
+      # ── Demo seeding ─────────────────────────────────────────────────────
+      - key: SEED_DEMO_DATA
+        value: "true"
+      # Agar demo data har deploy pe RESET nahi karna (sirf ek baar chalana hai)
+      # to isko "false" kar do.
+
+      # ── CORS: preview URL allow-list me hona chahiye ─────────────────────
+      # (naya service name diya to yahi do values bhi badalna)
+      - key: ALLOWED_ORIGIN
+        value: https://school-connect-preview.onrender.com
+      - key: CORS_ORIGIN
+        value: https://school-connect-preview.onrender.com
+
+      # ── App session signing ──────────────────────────────────────────────
+      # Free plan pe single instance hota hai, phir bhi set karna zaroori hai:
+      # warna har restart pe naya secret banega aur sab logout ho jayenge.
+      - key: APP_SESSION_SECRET
+        generateValue: true
+
+      # ── Secrets (sync: false → repo me nahi, Render setup me poochega) ───
+      # VITE_ wale BUILD time pe chahiye (vite.config.ts unhe process.env se
+      # padhta hai) — isliye ye deploy se pehle set hone chahiye.
+      - key: VITE_APP_URL
+        sync: false
+      - key: VITE_SUPABASE_URL
+        sync: false
+      - key: VITE_SUPABASE_ANON_KEY
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_ANON_KEY
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      # Demo data isi se Postgres me jata hai (Supabase → Database →
+      # Connection string → URI). Example:
+      #   postgresql://postgres.<ref>:<password>@aws-0-ap-south-1.pooler.supabase.com:6543/postgres
+      - key: DATABASE_URL
+        sync: false
+
+# ============================================================================
+# PER-PR PREVIEWS — Render Pro workspace ($25/mo) lene ke baad
+# ============================================================================
+# Agar chahte ho ki har Pull Request ka apna alag URL bane (merge/close pe
+# khud delete), to:
+#
+#   1. Render workspace ko Pro pe upgrade karo.
+#   2. Neeche wala block UNCOMMENT kar do.
+#   3. Har service me `branch:` hata do (warna har preview usi fixed branch ka
+#      code chalayega, PR ka nahi — Render docs me yahi chhetavani hai).
+#   4. Prod DB ki jagah demo DB use karne ke liye `previewValue:` ka istemal
+#      karo (neeche example me hai).
+#
+# NOTE: `sync: false` vars preview environments me COPY NAHI hote. Secrets
+# share karne hain to Render Dashboard me Environment Group banao aur usko
+# Blueprint se reference karo.
+#
+# previews:
+#   generation: automatic      # manual = sirf PR title me [render preview] ho to
+#   expireAfterDays: 3         # 3 din tak koi update nahi to auto-delete (paisa bacho)
+#
+#   services:
+#     - type: web
+#       name: school-connect-preview
+#       runtime: node
+#       region: singapore
+#       plan: free
+#       previews:
+#         plan: free            # preview ke liye alag (chhota) instance
+#       healthCheckPath: /api/health
+#       buildCommand: npm ci && npm run build && npm run seed:demo
+#       startCommand: node dist/server.cjs
+#       envVars:
+#         - key: SEED_DEMO_DATA
+#           value: "true"
+#         # Production aur preview ke alag database:
+#         - key: DATABASE_URL
+#           value: ""            # production: dashboard se set (sync: false)
+#           previewValue: ""     # preview: demo DB (env group se aayega)
+# ============================================================================
