@@ -954,41 +954,6 @@
   }
 }
 
-.gb-portal /* ------------------------------------------------------------------
- * In-page tab bar (restored desk navigation)
- * ------------------------------------------------------------------ */
-.gb-tabbar{
-  margin: 0 0 1.4rem;
-  padding-bottom: 1rem;
-  border-bottom: 1px solid var(--line);
-  overflow-x: auto;
-  scrollbar-width: thin;
-}
-.gb-portal .gb-tabbar .seg{
-  width: max-content;
-  max-width: 100%;
-}
-.gb-portal .gb-tabbar .seg-btn{
-  flex-shrink: 0;
-}
-.gb-portal .gb-tab-count{
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 1.35rem;
-  padding: 0 0.35rem;
-  border-radius: 999px;
-  background: var(--surface-3);
-  color: var(--muted);
-  font-size: 0.7rem;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-}
-.gb-portal .gb-tabbar .seg-btn[aria-selected='true'] .gb-tab-count{
-  background: var(--brand-soft);
-  color: var(--brand-ink);
-}
-
 /* The inline test editor carries the `border-t` locator class, but the rule
    itself already comes from .gb-section — repaint it in the template hairline. */
 .gb-portal .gb-section.border-t {

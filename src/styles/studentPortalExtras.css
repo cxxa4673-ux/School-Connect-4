@@ -20,7 +20,8 @@
 }
 
 /* ---------- Mobile sidebar (template used Bootstrap offcanvas JS) ---------- */
-.stu-portal .gb-scrim {
+.stu-portal .gb-scrim,
+.stu-portal .stu-scrim {
   position: fixed;
   inset: 0;
   z-index: 1990;
@@ -65,11 +66,13 @@
 }
 
 /* ---------- Dropdowns (no Bootstrap JS in the React shell) ---------- */
-.stu-portal .gb-dropdown {
+.stu-portal .gb-dropdown,
+.stu-portal .stu-dropdown {
   position: relative;
   display: inline-flex;
 }
-.stu-portal .dropdown-menu.gb-open {
+.stu-portal .dropdown-menu.gb-open,
+.stu-portal .dropdown-menu.stu-open {
   display: block;
   position: absolute;
   top: calc(100% + 8px);
@@ -78,7 +81,8 @@
   z-index: 1080;
   min-width: 220px;
 }
-.stu-portal .dropdown-menu.gb-open.notify-menu {
+.stu-portal .dropdown-menu.gb-open.notify-menu,
+.stu-portal .dropdown-menu.stu-open.notify-menu {
   width: min(360px, calc(100vw - 24px));
 }
 .stu-portal .notify-item-btn {

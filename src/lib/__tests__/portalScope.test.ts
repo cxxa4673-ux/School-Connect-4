@@ -71,6 +71,48 @@ describe('portal design layers stay in their own role', () => {
 });
 
 /**
+ * The template's vocabulary is teacher-only too.
+ *
+ * The student rail used to borrow three of the faculty sheet's class names
+ * (`gb-scrim`, `gb-dropdown`, `gb-open`) even though its CSS was scoped. A
+ * shared vocabulary is how a redesign leaks: the next person greps `gb-` and
+ * finds a learner screen. The student shell now names its own furniture, and
+ * the faculty template announces itself with `data-template="gradebook"`.
+ */
+describe('faculty template identifiers stay on the faculty desk', () => {
+  const components = join(root, 'src', 'components');
+
+  const walk = (dir: string): string[] =>
+    readdirSync(dir).flatMap((entry) => {
+      if (entry === '__tests__') return [];
+      const path = join(dir, entry);
+      if (statSync(path).isDirectory()) return walk(path);
+      return /\.(tsx?|jsx?)$/.test(entry) ? [path] : [];
+    });
+
+  it('the student shell emits no faculty class names', () => {
+    const source = read('src/components/student/StudentPortalShell.tsx');
+    expect(source).not.toMatch(/\bgb-(?:scrim|dropdown|open|tabbar|tab-count|portal)\b/);
+    expect(source).toContain('data-template="student"');
+  });
+
+  it('only teacher-owned surfaces stamp the Gradebook template marker', () => {
+    const owners = walk(components).filter((file) =>
+      /data-template="gradebook"/.test(readFileSync(file, 'utf8')),
+    );
+    expect(owners.map((file) => file.replace(root + '/', ''))).toEqual([
+      'src/components/teacher/TeacherPortalShell.tsx',
+    ]);
+  });
+
+  it('the desk refuses to paint for a non-faculty role', () => {
+    const source = read('src/components/dashboard/TeacherDashboard.tsx');
+    expect(source).toMatch(/currentUser\.role === 'teacher'/);
+    expect(source).toMatch(/if \(!isFacultyRole\) return null;/);
+  });
+});
+
+/**
  * No hand-me-down attribution in the shipped interface.
  *
  * The design layer is School-Connect's own; the footer carries the product

@@ -217,11 +217,11 @@ const StudentPortalShell: React.FC<StudentPortalShellProps> = ({
   const firstName = (currentUser.name || 'Student').split(' ')[0];
 
   return (
-    <div className="stu-portal" data-bs-theme={theme} data-skin={skin}>
+    <div className="stu-portal" data-bs-theme={theme} data-skin={skin} data-template="student">
       {drawerOpen && (
         <button
           type="button"
-          className="gb-scrim"
+          className="stu-scrim"
           aria-label="Close menu"
           onClick={() => setDrawerOpen(false)}
         />
@@ -368,7 +368,7 @@ const StudentPortalShell: React.FC<StudentPortalShellProps> = ({
                   School
                 </span>
               ) : canSwitchExam ? (
-                <div className="gb-dropdown exam-switch" ref={examMenuRef}>
+                <div className="stu-dropdown exam-switch" ref={examMenuRef}>
                   <button
                     type="button"
                     className="exam-switch-btn"
@@ -381,7 +381,7 @@ const StudentPortalShell: React.FC<StudentPortalShellProps> = ({
                     <ChevronDown className="ic" aria-hidden="true" />
                   </button>
                   {menu === 'exam' && (
-                    <div className="dropdown-menu gb-open exam-menu">
+                    <div className="dropdown-menu stu-open exam-menu">
                       <p className="exam-menu-head">Your exams</p>
                       {examSwitch.enrolled.map((exam) => (
                         <button
@@ -450,7 +450,7 @@ const StudentPortalShell: React.FC<StudentPortalShellProps> = ({
                 </span>
               </button>
 
-              <div className="gb-dropdown">
+              <div className="stu-dropdown">
                 <button
                   type="button"
                   className="avatar-btn"
@@ -464,7 +464,7 @@ const StudentPortalShell: React.FC<StudentPortalShellProps> = ({
                   </span>
                 </button>
                 {menu === 'account' && (
-                  <ul className="dropdown-menu dropdown-menu-end account-menu gb-open">
+                  <ul className="dropdown-menu dropdown-menu-end account-menu stu-open">
                     <li className="account-head">
                       <span className="account-name">{currentUser.name}</span>
                       <span className="account-mail">{currentUser.email}</span>

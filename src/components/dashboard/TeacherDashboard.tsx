@@ -824,6 +824,21 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
     }, 4000);
   };
 
+  /**
+   * The faculty template belongs to the TEACHER role.
+   *
+   * `VIEW_ROLES` already refuses these views to every other role, so this is the
+   * second lock on the same door: even if a desk were mounted with a learner's
+   * profile in scope (a stale role switch, a future route), the Gradebook shell
+   * must never paint over another role's screen. Returning the same tree under a
+   * condition — instead of an early `return null` — keeps every hook above it
+   * unconditional.
+   */
+  const isFacultyRole =
+    currentUser.role === 'teacher' || currentUser.role === 'institution_admin';
+
+  if (!isFacultyRole) return null;
+
   return (
     <PageLoadFade>
       <TeacherPortalShell
@@ -922,47 +937,12 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
           />
         )}
 
-        {/*
-          Tab bar — the desk's own navigation.
+        {/* No in-page tab strip.
+            The desk is navigated from its rail, which offers the same seven
+            destinations plus Classroom and Publishing; a second copy of the
+            navigation on every screen was pure repetition (and it pushed the
+            page head below the fold on a laptop). */}
 
-          The redesign moved the portal onto its own shell, which dropped this
-          row: every screen stayed reachable from the sidebar, but the in-page
-          tabs a teacher actually clicks were gone. Restored here in the
-          template's segmented-control styling, same seven destinations as
-          before plus the three new ones (gradebook, attendance, assignments).
-
-          The rows still follow the teaching caps: an institute account that
-          also teaches only sees the halves its designation grants, so a tab can
-          never lead to a screen the guard would bounce.
-        */}
-        {!embeddedContent && <div className="gb-tabbar">
-          <div className="seg seg-sm" role="tablist" aria-label="Faculty portal sections">
-            {([
-              { id: 'overview', label: 'Dashboard', count: null as number | null, cap: null },
-              { id: 'batches', label: 'My Batches', count: myBatches.length || null, cap: null },
-              { id: 'create-test', label: 'Create Test', count: null, cap: 'T2' as TeachCap },
-              { id: 'gradebook', label: 'Gradebook', count: null, cap: 'T2' as TeachCap },
-              { id: 'attendance', label: 'Attendance', count: null, cap: 'T3' as TeachCap },
-              { id: 'assignments', label: 'Assignments', count: null, cap: 'T2' as TeachCap },
-              { id: 'performance', label: 'Class performance', count: null, cap: 'T2' as TeachCap },
-            ] as const)
-              .filter((tab) => !tab.cap || canTeach(tab.cap))
-              .map((tab) => (
-                <button
-                  key={tab.id}
-                  type="button"
-                  role="tab"
-                  className="seg-btn"
-                  aria-selected={activeTab === tab.id}
-                  aria-current={activeTab === tab.id ? 'true' : undefined}
-                  onClick={() => setActiveTab(tab.id)}
-                >
-                  {tab.label}
-                  {tab.count != null && <span className="gb-tab-count">{tab.count}</span>}
-                </button>
-              ))}
-          </div>
-        </div>}
 
         {!embeddedContent && activeTab !== 'overview' && (
           <TeacherPageHead

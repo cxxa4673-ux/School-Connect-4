@@ -1,0 +1,140 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+ * Connect AI — the assistant panel, dressed in the house palette.
+ *
+ * The drawer is mounted as a SIBLING of every portal (App.tsx), so it cannot
+ * inherit `--surface` / `--brand` from `.gb-portal` or `.stu-portal`: those
+ * tokens are scoped to the portal roots. It therefore carries its own copy of
+ * the same ramp under `--ai-*` names, keyed off the theme class ThemeContext
+ * puts on <html> (dark-first, `html.light` for paper).
+ *
+ * Values are the faculty desk's palette on purpose — cream paper, forest ink,
+ * terracotta accent — because the assistant is the one surface every role
+ * shares and it should read as the same product, not the old neon-cyan panel.
+ * ───────────────────────────────────────────────────────────────────────────*/
+:root {
+  --ai-bg:           #111714;
+  --ai-surface:      #18201c;
+  --ai-surface-2:    #1d2621;
+  --ai-surface-3:    #242e29;
+  --ai-line:         #2c3832;
+  --ai-line-2:       #3a4841;
+
+  --ai-ink:          #ede6d6;
+  --ai-ink-2:        #cfc9ba;
+  --ai-muted:        #9ea79f;
+
+  --ai-brand:        #83c9a2;
+  --ai-brand-strong: #0f3a29;
+  --ai-brand-fill:   #4fa57b;
+  --ai-brand-soft:   #1f3a2d;
+  --ai-on-brand:     #0d1f16;
+
+  --ai-accent:       #ee9d79;
+  --ai-accent-fill:  #e0845a;
+  --ai-accent-soft:  #3a261d;
+  --ai-on-accent:    #1d0f08;
+
+  --ai-ok:           #83c9a2;
+  --ai-danger:       #f08a7e;
+}
+
+html.light {
+  --ai-bg:           #f3ede1;
+  --ai-surface:      #fffcf5;
+  --ai-surface-2:    #f8f2e6;
+  --ai-surface-3:    #f1e9d9;
+  --ai-line:         #e4dac7;
+  --ai-line-2:       #d4c7ae;
+
+  --ai-ink:          #1e2a23;
+  --ai-ink-2:        #3f4b44;
+  --ai-muted:        #5f6961;
+
+  --ai-brand:        #1d5a41;
+  --ai-brand-strong: #154532;
+  --ai-brand-fill:   #2e7a57;
+  --ai-brand-soft:   #e1ece3;
+  --ai-on-brand:     #fdf8ec;
+
+  --ai-accent:       #a64a28;
+  --ai-accent-fill:  #b0512d;
+  --ai-accent-soft:  #f6e2d6;
+  --ai-on-accent:    #fffaf2;
+
+  --ai-ok:           #2e7a57;
+  --ai-danger:       #b3261e;
+}
+
+.ai-sheet {
+  background: var(--ai-bg);
+  color: var(--ai-ink);
+}
+
+/* Display face, same pairing the desk uses for its page heads. */
+.ai-sheet .ai-display {
+  font-family: "Newsreader", "Iowan Old Style", Georgia, serif;
+  letter-spacing: -0.01em;
+}
+
+/* The panel's own scrollbars, in the hairline colour rather than neon. */
+.ai-sheet .custom-scrollbar::-webkit-scrollbar { width: 8px; height: 8px; }
+.ai-sheet .custom-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--ai-line-2);
+  border-radius: 999px;
+}
+.ai-sheet .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+
+/* ─────────────────────────────────────────────────────────────────────────────
+ * Primitives inside the panel.
+ *
+ * Button/Chip are app-wide legacy palettes (blue primary, slate secondary).
+ * The assistant is a drawer over every role's page, so it keeps its own copy of
+ * the house colours instead of repainting those primitives globally. The
+ * `html.light` twins are spelled out because the app-wide `text-white` remap
+ * (index.css) carries one extra specificity step and would otherwise darken a
+ * label sitting on the solid brand fill.
+ * ───────────────────────────────────────────────────────────────────────────*/
+.ai-sheet [data-variant='primary'],
+html.light .ai-sheet [data-variant='primary'] {
+  background: var(--ai-brand-fill);
+  color: var(--ai-on-brand);
+  border-color: transparent;
+}
+.ai-sheet [data-variant='primary']:hover,
+html.light .ai-sheet [data-variant='primary']:hover {
+  background: var(--ai-brand);
+}
+.ai-sheet [data-variant='secondary'] {
+  background: var(--ai-surface-2);
+  color: var(--ai-ink);
+  border-color: var(--ai-line);
+}
+.ai-sheet [data-variant='secondary']:hover {
+  background: var(--ai-surface-3);
+}
+.ai-sheet [data-variant='ghost'] {
+  color: var(--ai-ink-2);
+}
+.ai-sheet [data-variant='ghost']:hover {
+  background: var(--ai-surface-2);
+  color: var(--ai-ink);
+}
+.ai-sheet [data-variant='danger'],
+html.light .ai-sheet [data-variant='danger'] {
+  background: var(--ai-danger);
+  color: var(--ai-on-brand);
+}
+.ai-sheet [data-chip='default'] {
+  background: var(--ai-brand-soft);
+  color: var(--ai-ink);
+  border-color: var(--ai-line);
+}
+.ai-sheet [data-chip='default']:hover {
+  background: var(--ai-surface-3);
+}
+.ai-sheet [data-chip='selected'],
+html.light .ai-sheet [data-chip='selected'] {
+  background: var(--ai-brand-fill);
+  color: var(--ai-on-brand);
+  border-color: transparent;
+}

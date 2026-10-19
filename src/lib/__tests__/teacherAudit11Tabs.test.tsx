@@ -80,7 +80,10 @@ const accName = (b: Element) =>
 
 const mainButtons = () => Array.from(document.querySelectorAll('main button'));
 const findBtn = (re: RegExp) =>
-  mainButtons().find(
+  // The desk no longer prints a second copy of its navigation in the page: the
+  // rail is the only surface that switches sections, so the sweep looks there
+  // (and anywhere else a tab might live) rather than in `main` alone.
+  (Array.from(document.querySelectorAll('button')) as HTMLButtonElement[]).find(
     (b) =>
       re.test((b.textContent || '').replace(/\s+/g, ' ').trim()) ||
       re.test(b.getAttribute('aria-label') || '') ||
@@ -255,7 +258,7 @@ function auditSurface(surface: string, root: ParentNode = document) {
 }
 
 describe('Phase 11 — the surfaces no route reaches', () => {
-  it('11.1 every dashboard tab is reachable from the tab bar and sweeps clean', async () => {
+  it('11.1 every dashboard section is reachable from the rail and sweeps clean', async () => {
     await asTeacher();
 
     const reached: string[] = [];
@@ -355,7 +358,7 @@ describe('Phase 11 — the surfaces no route reaches', () => {
   it('11.3 the tab that no route selects is still deep-linkable or clearly in-app only', async () => {
     await asTeacher();
     // "My Question Bank" has no ?view= route. That is acceptable ONLY because the
-    // tab bar reaches it — so assert the tab bar does, and that arriving on the
+    // rail reaches it — so assert the rail does, and that arriving on the
     // dashboard from a deep link still lands somewhere usable rather than blank.
     await act(async () => {
       window.history.pushState({}, '', '/?view=teacher-portal');
@@ -377,7 +380,7 @@ describe('Phase 11 — the surfaces no route reaches', () => {
     }
     const reportTab = findBtn(/^Class performance/i);
     count('tabs:performance-reachable-from-dashboard', reportTab ? 1 : 0);
-    expect(reportTab, 'Class performance must be reachable from the tab bar').toBeTruthy();
+    expect(reportTab, 'Class performance must be reachable from the rail').toBeTruthy();
     fireEvent.click(reportTab!);
     await settle(900);
     // A fresh audit account has no batch yet, so the honest empty state is the

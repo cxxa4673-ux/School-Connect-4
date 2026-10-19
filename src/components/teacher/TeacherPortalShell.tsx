@@ -542,6 +542,7 @@ const TeacherPortalShell: React.FC<TeacherPortalShellProps> = ({
         showTopbar ? '' : ' no-topbar'
       }${isChatView ? ' is-chat-view' : ''}`}
       data-bs-theme={theme === 'dark' ? 'dark' : 'light'}
+      data-template="gradebook"
     >
       <a className="skip-link" href="#main">
         Skip to main content
