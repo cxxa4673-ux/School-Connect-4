@@ -8,6 +8,7 @@ import { decideDesignationChange, decideFacultyLink } from './src/server/institu
 import { isPubliclyListed, isVerifiedListing } from './src/lib/listing';
 import { batchesAndStudentsForTeacher } from './src/lib/batchOwnership';
 import { registerPlatformSafety } from './src/server/platformSafety';
+import { registerStorageUpload } from './src/server/storageUpload';
 import { registerTeacherClassroom } from './src/server/teacherClassroom';
 import { registerPlatformAdminAudit } from './src/server/platformAdminAudit';
 import { registerPlatformAdminDiagnostics } from './src/server/platformAdminDiagnostics';
@@ -801,6 +802,9 @@ const parentLinkLimiter = makeLimiter('rl:plink', 60 * 1000, 20, 'Too many link 
 const institutionLimiter = makeLimiter('rl:inst', 60 * 1000, 30, 'Too many institution updates. Please wait a minute and retry.');
 const notificationLimiter = makeLimiter('rl:platform-notification', 60 * 1000, 40, 'Too many notification requests. Please wait a minute and retry.');
 const platformDiagnosticsLimiter = makeLimiter('rl:platform-diagnostics', 60 * 1000, 12, 'Too many diagnostics checks. Please wait a minute and retry.');
+// Direct uploads: a presign + a complete per file, so a handful per minute is
+// already a lot of books. Downloads do not pass through this endpoint.
+const uploadDirectLimiter = makeLimiter('rl:upload-direct', 60 * 1000, 40, 'Too many upload requests. Please wait a minute and retry.');
 // Institute Discovery — public read-only directory (no session needed, so it
 // still gets its own budget instead of riding PUBLIC_BY_DESIGN).
 const directoryLimiter = makeLimiter('rl:dir', 60 * 1000, 60, 'Too many directory requests. Please wait a moment and retry.');
@@ -6156,6 +6160,14 @@ registerTeacherClassroom(app, requireAppAuth, notificationLimiter, getSupabaseRe
 registerPlatformCommerce(app, requireAppAuth, storePayLimiter, getSupabaseRest, isPlatformAdminEmail);
 registerPlatformAdminDirectory(app, requireAppAuth, notificationLimiter, getSupabaseRest, isPlatformAdminEmail);
 registerPlatformSafety(app, requireAppAuth, notificationLimiter, getSupabaseRest, isPlatformAdminEmail);
+// Direct (presigned) uploads — the only path that can carry a real textbook
+// past Vercel's 4.5 MB function-body cap. Quota is enforced from a ledger.
+registerStorageUpload(app, {
+  requireAppAuth,
+  limiter: uploadDirectLimiter,
+  getSupabaseRest,
+  bucket: process.env.SUPABASE_STORAGE_BUCKET || 'uploads',
+});
 registerPlatformAdminAudit(app, requireAppAuth, notificationLimiter, getSupabaseRest, isPlatformAdminEmail);
 registerPlatformAdminDiagnostics(app, requireAppAuth, platformDiagnosticsLimiter, getSupabaseRest, isPlatformAdminEmail, envValue);
 

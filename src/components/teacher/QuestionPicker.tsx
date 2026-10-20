@@ -17,6 +17,7 @@ import { useHydratedQuestions } from '../../lib/useHydratedQuestions';
 import { Chip } from '../ui/Chip';
 import { Button } from '../ui/Button';
 import { TeacherQuestionComposer } from './TeacherQuestionComposer';
+import { PdfQuestionImport } from './PdfQuestionImport';
 
 /**
  * Choosing questions for a paper — by syllabus, not by scrolling.
@@ -91,6 +92,7 @@ export const QuestionPicker: React.FC<QuestionPickerProps> = ({
   const [search, setSearch] = React.useState('');
   const [randomCount, setRandomCount] = React.useState('20');
   const [writing, setWriting] = React.useState(openAuthoring);
+  const [importing, setImporting] = React.useState(false);
   const [showAllChapters, setShowAllChapters] = React.useState(false);
 
   const chapterIndex = React.useMemo(() => buildChapterClassIndex(syllabus), [syllabus]);
@@ -213,11 +215,33 @@ export const QuestionPicker: React.FC<QuestionPickerProps> = ({
               Clear selection
             </Button>
           )}
+          <Button variant="secondary" onClick={() => setImporting((open) => !open)}>
+            Import PDF
+          </Button>
           <Button variant="primary" onClick={() => setWriting((open) => !open)}>
             {writing ? 'Close question form' : 'Write a question'}
           </Button>
         </div>
       </div>
+
+      {importing && (
+        <PdfQuestionImport
+          defaults={{
+            subject: subject === 'All' ? defaultSubject : subject,
+            chapter: chapters[0] || defaultChapter || '',
+            examType,
+          }}
+          authorId={authorId}
+          authorName={authorName}
+          onImport={(questions) => {
+            questions.forEach((question) => onCreate(question));
+            setImporting(false);
+            onFlash?.(`${questions.length} question${questions.length === 1 ? '' : 's'} imported and added to this paper.`);
+          }}
+          onCancel={() => setImporting(false)}
+          onFlash={onFlash}
+        />
+      )}
 
       {writing && (
         <TeacherQuestionComposer
