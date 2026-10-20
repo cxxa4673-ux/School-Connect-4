@@ -1,5 +1,6 @@
 import type { Express, Request, Response } from 'express';
 import type { SupabaseClient } from '@supabase/supabase-js';
+import { supabaseStorageProvider, type StorageProvider } from './storageProvider';
 import {
   STORAGE_QUOTA,
   buildStoragePath,
@@ -62,6 +63,12 @@ export interface StorageUploadDeps {
    * the upload starts.
    */
   bucketLimitBytes?: number;
+  /**
+   * Where the bytes live. Omitted = Supabase Storage (the original backend),
+   * so every existing deployment and test keeps its behaviour. `null` means the
+   * operator chose a provider and misconfigured it: uploads must fail loudly.
+   */
+  provider?: StorageProvider | null;
 }
 
 type RequestHandlerLike = (req: Request, res: Response, next: (err?: unknown) => void) => void;
@@ -164,6 +171,62 @@ async function bucketUsageBytes(client: SupabaseClient): Promise<number | null> 
   return data.reduce((sum, row) => sum + (Number((row as { bytes?: number }).bytes) || 0), 0);
 }
 
+interface StorageRow {
+  owner_id?: string;
+  object_path?: string;
+  listing_id?: string | null;
+  status?: string;
+}
+
+/**
+ * May this account download the object behind this row?
+ *
+ * Three ways in, and nothing else:
+ *   • they uploaded it (owner)
+ *   • they bought the listing it belongs to (`entitlements`, the table that also
+ *     survives the seller deleting the listing)
+ *   • they have a PAID order for it (deployments from before `entitlements`)
+ *
+ * A signed URL is a bearer token: whoever holds it can download the file. That
+ * is exactly why the check happens here, server-side, and not in the browser.
+ */
+async function mayReadObject(
+  client: SupabaseClient,
+  uid: string,
+  row: StorageRow,
+): Promise<boolean> {
+  if (row.owner_id && row.owner_id === uid) return true;
+  const itemId = String(row.listing_id || '');
+  if (!itemId) return false;
+
+  try {
+    const { data } = await client
+      .from('entitlements')
+      .select('id')
+      .eq('user_id', uid)
+      .eq('item_id', itemId)
+      .is('revoked_at', null)
+      .maybeSingle();
+    if (data) return true;
+  } catch {
+    /* table missing on an older project — fall through to orders */
+  }
+
+  try {
+    const { data } = await client
+      .from('store_orders')
+      .select('id')
+      .eq('buyer_id', uid)
+      .eq('item_id', itemId)
+      .eq('status', 'paid')
+      .maybeSingle();
+    if (data) return true;
+  } catch {
+    /* no orders table either: not entitled */
+  }
+  return false;
+}
+
 function noBackend(res: Response) {
   res.status(503).json({
     ok: false,
@@ -175,7 +238,16 @@ function noBackend(res: Response) {
 
 export function registerStorageUpload(app: Express, deps: StorageUploadDeps): void {
   const bucket = deps.bucket || DEFAULT_BUCKET;
-  const ttl = deps.linkTtlSeconds || DEFAULT_TTL;
+  const provider =
+    deps.provider === undefined
+      ? supabaseStorageProvider(() => deps.getSupabaseRest(), bucket)
+      : deps.provider;
+  // A provider that caps a link (S3: 7 days) must also cap the TTL we hand out,
+  // otherwise `expiresAt` promises a URL the backend will already have rejected.
+  const ttl = Math.min(
+    deps.linkTtlSeconds || DEFAULT_TTL,
+    provider?.maxLinkTtlSeconds || DEFAULT_TTL,
+  );
 
   /**
    * How much room is left — shown as a bar in the teacher desk before a file is
@@ -307,13 +379,13 @@ export function registerStorageUpload(app: Express, deps: StorageUploadDeps): vo
         | { object_path?: string; bytes?: number; mimetype?: string; original_name?: string }
         | null;
       if (found?.object_path) {
-        const signed = await client.storage.from(bucket).createSignedUrl(found.object_path, ttl);
+        const signedUrl = await provider?.signGet(found.object_path, ttl);
         res.json({
           ok: true,
           reused: true,
           path: found.object_path,
           bytes: Number(found.bytes || size),
-          url: signed.data?.signedUrl || null,
+          url: signedUrl,
           expiresAt: new Date(Date.now() + ttl * 1000).toISOString(),
         });
         return;
@@ -347,12 +419,18 @@ export function registerStorageUpload(app: Express, deps: StorageUploadDeps): vo
     }
 
     const path = buildStoragePath({ ownerId: id, scope: scope as StorageScope, filename, mimetype });
-    const signed = await client.storage.from(bucket).createSignedUploadUrl(path);
-    if (signed.error || !signed.data) {
+    const signed: { url: string } | { error: string } = provider
+      ? await provider.presignPut(path, mimetype)
+      : { error: 'NO_PROVIDER' };
+    if (!('url' in signed) || !signed.url) {
+      const reason = 'error' in signed ? signed.error : '';
       res.status(502).json({
         ok: false,
         code: 'PRESIGN_FAILED',
-        message: 'The storage bucket refused the upload token. Check that the bucket exists and allows signed uploads.',
+        message:
+          reason === 'BACKEND_NOT_CONFIGURED' || reason === 'NO_PROVIDER'
+            ? 'Storage is not configured on the server. Set SUPABASE_* or B2_* variables.'
+            : 'The storage bucket refused the upload token. Check that the bucket exists and allows signed uploads.',
       });
       return;
     }
@@ -364,8 +442,10 @@ export function registerStorageUpload(app: Express, deps: StorageUploadDeps): vo
       path,
       // The client PUTs the raw bytes here. No `Authorization` header — the
       // token in the URL is the credential, and it expires.
-      uploadUrl: signed.data.signedUrl,
-      token: signed.data.token,
+      uploadUrl: signed.url,
+      // Supabase hands the browser a token alongside the URL; an S3 presign
+      // carries its credential in the query string instead.
+      token: '',
       plan,
       institutionId,
       remainingBytes: decision.remainingBytes,
@@ -410,8 +490,8 @@ export function registerStorageUpload(app: Express, deps: StorageUploadDeps): vo
       return;
     }
 
-    const info = await client.storage.from(bucket).info(path);
-    if (info.error || !info.data) {
+    const info = await provider?.head(path);
+    if (!info) {
       res.status(404).json({
         ok: false,
         code: 'OBJECT_MISSING',
@@ -419,8 +499,8 @@ export function registerStorageUpload(app: Express, deps: StorageUploadDeps): vo
       });
       return;
     }
-    const size = Number((info.data as { size?: number }).size || 0);
-    const mimetype = String((info.data as { mimetype?: string }).mimetype || '').toLowerCase();
+    const size = Number(info.size || 0);
+    const mimetype = String(info.mimetype || '').toLowerCase();
 
     if (!size) {
       res.status(400).json({
@@ -443,7 +523,7 @@ export function registerStorageUpload(app: Express, deps: StorageUploadDeps): vo
     if (bucketLimit > 0) {
       const bucketUsed = await bucketUsageBytes(client);
       if (bucketUsed !== null && bucketUsed > bucketLimit) {
-        await client.storage.from(bucket).remove([path]).catch(() => undefined);
+        await provider?.remove(path);
         res.status(413).json({
           ok: false,
           code: 'BUCKET_FULL',
@@ -458,7 +538,7 @@ export function registerStorageUpload(app: Express, deps: StorageUploadDeps): vo
     if (!decision.ok) {
       // Over budget after the fact — remove the object so it never becomes a
       // cost the teacher was told they could not make.
-      await client.storage.from(bucket).remove([path]).catch(() => undefined);
+      await provider?.remove(path);
       res.status(413).json({
         ok: false,
         code: 'QUOTA_EXCEEDED',
@@ -488,7 +568,7 @@ export function registerStorageUpload(app: Express, deps: StorageUploadDeps): vo
     const write = await client.from('storage_objects').upsert(row, { onConflict: 'object_path' });
     if (write.error) {
       // Storage that cannot be counted must not be handed out for free.
-      await client.storage.from(bucket).remove([path]).catch(() => undefined);
+      await provider?.remove(path);
       res.status(503).json({
         ok: false,
         code: 'LEDGER_UNAVAILABLE',
@@ -498,17 +578,106 @@ export function registerStorageUpload(app: Express, deps: StorageUploadDeps): vo
       return;
     }
 
-    const signed = await client.storage.from(bucket).createSignedUrl(path, ttl);
+    const signedUrl = await provider?.signGet(path, ttl);
     res.status(201).json({
       ok: true,
       path,
       bytes: size,
       mimetype,
-      url: signed.data?.signedUrl || null,
+      url: signedUrl,
       expiresAt: new Date(Date.now() + ttl * 1000).toISOString(),
       plan,
       usedBytes: usage.usedBytes + size,
       remainingBytes: Math.max(0, decision.remainingBytes - size),
+    });
+  });
+
+/**
+   * GET /api/storage/link?listingId=… (or ?path=…)
+   *
+   * Why this route exists at all: the signed URL handed to the client at
+   * upload time is stored on the listing, and an S3-compatible backend (B2)
+   * caps a presigned URL at 7 days. A book bought today must still open next
+   * month, so the client asks for a fresh link instead of trusting the stored
+   * one — and this route is where the entitlement is re-checked, every time.
+   *
+   * TTL is deliberately short (1 hour): long enough to open a book, short
+   * enough that a leaked link stops working.
+   */
+  app.get('/api/storage/link', deps.requireAppAuth, deps.limiter, async (req: Request, res: Response) => {
+    const client = deps.getSupabaseRest();
+    if (!client || !provider) {
+      noBackend(res);
+      return;
+    }
+    const uid = callerId(req);
+    if (!uid) {
+      res.status(401).json({ ok: false, code: 'SESSION_MISSING', message: 'Sign in to open this file.' });
+      return;
+    }
+
+    const path = String(req.query?.path || '').slice(0, 400);
+    const itemId = String(req.query?.listingId || req.query?.itemId || '').slice(0, 120);
+    if ((!path && !itemId) || path.includes('..')) {
+      res.status(400).json({ ok: false, code: 'BAD_REQUEST', message: 'Which file?' });
+      return;
+    }
+
+    let row: StorageRow | null = null;
+    if (path) {
+      const { data } = await client
+        .from('storage_objects')
+        .select('owner_id, object_path, listing_id, status')
+        .eq('object_path', path)
+        .maybeSingle();
+      row = (data as StorageRow | null) || null;
+    } else {
+      const query = client
+        .from('storage_objects')
+        .select('owner_id, object_path, listing_id, status')
+        .eq('listing_id', itemId)
+        .in('status', ['live', 'retained']);
+      // Newest first: a re-uploaded version is the one the buyer should get.
+      const ordered =
+        typeof (query as { order?: unknown }).order === 'function'
+          ? (query as unknown as { order: (c: string, o: { ascending: boolean }) => typeof query }).order(
+              'created_at',
+              { ascending: false },
+            )
+          : query;
+      const { data } = await ordered.limit(1).maybeSingle();
+      row = (data as StorageRow | null) || null;
+    }
+
+    if (!row?.object_path) {
+      res.status(404).json({ ok: false, code: 'NOT_FOUND', message: 'This file is not in storage.' });
+      return;
+    }
+    if (!(await mayReadObject(client, uid, row))) {
+      res.status(403).json({
+        ok: false,
+        code: 'NOT_OWNED',
+        message: 'You do not have access to this file.',
+      });
+      return;
+    }
+
+    const linkTtl = Math.min(3600, provider.maxLinkTtlSeconds);
+    const url = await provider.signGet(row.object_path, linkTtl);
+    if (!url) {
+      res.status(502).json({
+        ok: false,
+        code: 'LINK_FAILED',
+        message: 'The file could not be opened right now. Try again.',
+      });
+      return;
+    }
+    res.json({
+      ok: true,
+      url,
+      path: row.object_path,
+      expiresAt: new Date(Date.now() + linkTtl * 1000).toISOString(),
+      provider: provider.kind,
     });
   });
 
@@ -551,7 +720,7 @@ export function registerStorageUpload(app: Express, deps: StorageUploadDeps): vo
       retained = !sale.error && Number(sale.data || 0) > 0;
     }
     if (!retained) {
-      await client.storage.from(bucket).remove([path]).catch(() => undefined);
+      await provider?.remove(path);
       await client
         .from('storage_objects')
         .update({ status: 'deleted', deleted_at: new Date().toISOString() })

@@ -60,7 +60,36 @@ non-HTML files distribute karna" par rok lagati hain. Isliye wahan sirf
 **official public PDFs** (NCERT/PYQ, jo pehle se sabke liye khule hain) rakho —
 apna paid book store nahi. Paid books B2 par hi rahenge.
 
-## 2. 1 GB ka matlab (asli numbers)
+## 2. B2 + Cloudflare Pages — kaam ho jayega?
+
+**Haan, ~6 schools tak bina paise ke.** Par limit storage nahi, **egress** hai.
+Yeh hisaab ek typical school par:
+
+| | Per month |
+|---|---|
+| 1 school: 3 kitaabein × 40 MB | **120 MB stored** |
+| 40 students × 3 books × 1 open | **4.8 GB egress** |
+| 3 schools | 360 MB · **14.4 GB** |
+| **6 schools** | 720 MB · **28.8 GB** ← B2 ka 30 GB yahan khatam |
+| 10 schools | 1.2 GB · **48 GB** ← ~₹160/month (18 GB × $0.01) |
+
+- **Storage 10 GB = ~250 scanned books.** Doosre shabd me storage wall bahut
+  door hai; **downloads** pehle khatam honge.
+- Cloudflare Pages is hisaab me madad nahi karta, kyunki hamare paid books
+  private hain — Pages sirf **public** cheez (NCERT/PYQ, jo already
+  ncert.nic.in se proxy hoti hai) serve karta hai. Public content pehle se
+  hamara bandwidth nahi kha raha.
+- B2 ke aage $0.01/GB hai (≈₹0.9/GB), isliye 10 schools bhi ~₹160/month me
+  chalenge — Supabase Pro ($25 ≈ ₹2,100) se sasta.
+- B2 ke saamne **Cloudflare free plan** laga sakte hain (100k requests/day,
+  cache) — tab repeat downloads B2 tak pahunchte hi nahi. Yeh tab karna jab
+  egress 20 GB/month cross kare.
+
+**Toh jawab:** aaj + agle kuch mahine **haan**. Jab 6+ schools regularly
+download karein, tab either B2 paid (~₹60/100 GB) ya Cloudflare cache lagana
+padega. Dono chhote step hain, architecture badalne ki zaroorat nahi.
+
+## 3. 1 GB ka matlab (asli numbers)
 
 Ek scanned school book ka PDF: **40–80 MB**. Ek digital/NCERT PDF: **5–15 MB**.
 
@@ -76,7 +105,7 @@ Ek scanned school book ka PDF: **40–80 MB**. Ek digital/NCERT PDF: **5–15 MB
 Isi liye: storage se pehle **egress** wall aati hai, aur wo tab aati hai jab
 ek hi kitaab bahut log baar-baar kholte hain.
 
-## 3. Jo pehle se already ho raha hai
+## 4. Jo pehle se already ho raha hai
 
 - **Dedupe by SHA-256** — wahi book dobara upload karne par 0 byte lagta hai
   (`/api/uploads/presign` `reused: true`).
@@ -87,7 +116,11 @@ ek hi kitaab bahut log baar-baar kholte hain.
 - **Per-owner quota** — free 25 MB/file · 100 MB · 10 files; paid 60 MB · 1 GB ·
   100; school 150 MB · 20 GB pool.
 
-## 4. Ab jo naya juda (is commit me)
+## 5. Ab jo naya juda (dono commits)
+
+**Provider switch + fresh links.** `src/server/storageProvider.ts` — Supabase
+(default) ya B2/S3, env se. B2 par har book-open par `/api/storage/link` naya
+1-ghante ka link deta hai aur entitlement dobara check karta hai (dekho §6).
 
 **Bucket headroom guard.** Pehle bucket bharne par browser ko bas
 `Upload failed (HTTP 400)` milta tha — storage layer ka error, koi number nahi,
@@ -103,7 +136,7 @@ koi next step nahi. Ab:
 - Env set nahi hai to **koi cap nahi** (paid bucket par default safe).
 - `/api/storage/quota` ab `bucketSpace` bhi deta hai, taaki UI meter dikha sake.
 
-## 5. Raasta (jab 1 GB chhota lage)
+## 6. Raasta (jab chhota lage)
 
 ### Step 1 — free rehna hai (aaj)
 Supabase free + guard + byte discipline:
@@ -123,15 +156,32 @@ Setup (~10 min):
 4. **Application Keys → Add** → bucket-scoped key → `keyID` + `applicationKey`
    save karo (key dobara nahi dikhti).
 
-Code side (ek hi file, `src/server/storageUpload.ts`):
-- Presign **PUT** aur **GET** dono S3 SigV4 se banenge; `complete` par `HEAD`
-  se size, `release` par `DELETE`.
-- **Caveat:** S3 presigned URL max **7 din** chalta hai, aur hum abhi books ke
-  liye 400-din ka link store karte hain. Isliye ek chhota
-  `GET /api/storage/link?path=…` route chahiye jo har baar fresh 7-din URL
-  banaye (entitlement check ke baad). Ye B2 adapter ke saath hi likhna hoga.
-- Env: `STORAGE_PROVIDER=b2`, `B2_KEY_ID`, `B2_APP_KEY`, `B2_BUCKET`,
-  `B2_REGION=us-west-004`.
+**Code side — ready hai (is commit me).** `src/server/storageProvider.ts` ek
+interface hai (`presignPut`, `head`, `signGet`, `remove`) aur do implementation:
+Supabase (default, jaisa pehle tha) aur S3/B2. Switch sirf env se hota hai —
+koi code change nahi:
+
+```env
+STORAGE_PROVIDER=b2
+B2_REGION=us-west-004
+B2_BUCKET=school-connect-books
+B2_KEY_ID=<application key id>
+B2_APP_KEY=<application key>
+# optional, default https://s3.<region>.backblazeb2.com
+# B2_ENDPOINT=https://s3.us-west-004.backblazeb2.com
+```
+
+- Upload wahi 3-step flow rehta hai: presign → browser PUT → complete (size
+  `HEAD` se padha jata hai, client ke dawawe se nahi).
+- B2/S3 presigned URL max **7 din** chalti hai, isliye kitab kholne par client
+  `GET /api/storage/link?listingId=…` se **fresh link** maangta hai. Wahi route
+  har baar entitlement dobara check karta hai (owner / buyer / paid order), aur
+  link sirf **1 ghante** ke liye deta hai — leak ho to jaldi mar jaye.
+- Purani listing par saved URL bhi kaam karta rahega: fresh link na mile to app
+  usi stored URL par chali jati hai (purana deployment bhi nahi tootta).
+- Env adhoora ho (B2 chuna par key nahi di) to server **upload refuse** karta
+  hai — chupchaap Supabase par girta nahi, warna aadhi kitaabein idhar aur
+  aadhi udhar ho jayengi.
 
 ### Step 3 — paisa lagega (jab schools aa jayein)
 - **B2 paid**: 100 GB ≈ ₹60/month, card chahiye (B2 par bhi). Card na ho to
@@ -156,7 +206,7 @@ Code side (ek hi file, `src/server/storageUpload.ts`):
 - **Google Drive link** ko storage backend banana — entitlement/private
   download, quota aur retention sab toot jayega.
 
-## 6. Kab move karna hai (trigger)
+## 7. Kab move karna hai (trigger)
 
 | Signal | Kya karo |
 |---|---|

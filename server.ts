@@ -9,6 +9,7 @@ import { isPubliclyListed, isVerifiedListing } from './src/lib/listing';
 import { batchesAndStudentsForTeacher } from './src/lib/batchOwnership';
 import { registerPlatformSafety } from './src/server/platformSafety';
 import { registerStorageUpload } from './src/server/storageUpload';
+import { resolveStorageProvider } from './src/server/storageProvider';
 import { registerGrading } from './src/server/grading';
 import { registerTeacherClassroom } from './src/server/teacherClassroom';
 import { registerPlatformAdminAudit } from './src/server/platformAdminAudit';
@@ -6163,9 +6164,24 @@ registerPlatformAdminDirectory(app, requireAppAuth, notificationLimiter, getSupa
 registerPlatformSafety(app, requireAppAuth, notificationLimiter, getSupabaseRest, isPlatformAdminEmail);
 // Direct (presigned) uploads — the only path that can carry a real textbook
 // past Vercel's 4.5 MB function-body cap. Quota is enforced from a ledger.
+// Where the bytes live: Supabase Storage by default, Backblaze B2 (or any S3)
+// when STORAGE_PROVIDER=b2. Resolved once, at boot, so a half-configured
+// deployment fails loudly here instead of splitting uploads across backends.
+const storageProvider = resolveStorageProvider({
+  env: process.env,
+  getClient: getSupabaseRest,
+  supabaseBucket: process.env.SUPABASE_STORAGE_BUCKET || 'uploads',
+});
+if (!storageProvider) {
+  console.error(
+    '[storage] STORAGE_PROVIDER is set but B2_REGION/B2_BUCKET/B2_KEY_ID/B2_APP_KEY are incomplete — uploads will be refused.',
+  );
+}
+
 registerStorageUpload(app, {
   requireAppAuth,
   limiter: uploadDirectLimiter,
+  provider: storageProvider,
   getSupabaseRest,
   bucket: process.env.SUPABASE_STORAGE_BUCKET || 'uploads',
   // Whole-bucket ceiling. Unset = no ceiling (a paid bucket). Supabase's free

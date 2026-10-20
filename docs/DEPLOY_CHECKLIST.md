@@ -29,6 +29,14 @@ SUPABASE_SUBSCRIBE=false
 # the API answer "storage full" in words instead of the bucket answering
 # 400 with nothing to act on. Leave it out on a paid bucket (= no ceiling).
 STORAGE_BUCKET_LIMIT_MB=950
+
+# Where the files live. Omit this line for Supabase Storage (default).
+# STORAGE_PROVIDER=b2
+# B2_REGION=us-west-004
+# B2_BUCKET=school-connect-books
+# B2_KEY_ID=your-application-key-id
+# B2_APP_KEY=your-application-key
+# B2_ENDPOINT=https://s3.us-west-004.backblazeb2.com   # optional, derived from region
 ```
 
 > **Ye do lines sabse zaroori hain.** `VITE_SUPABASE_URL` aur
