@@ -1,5 +1,5 @@
 import React from 'react';
-import { AlertTriangle, CheckCircle2, FileUp } from 'lucide-react';
+import { AlertTriangle, CheckCircle2, FileUp, ScanText } from 'lucide-react';
 import type { ExamType, Question, SubjectName } from '../../types';
 import {
   confirmParsedKey,
@@ -41,16 +41,25 @@ export interface PdfQuestionImportProps {
 
 type Stage = 'pick' | 'reading' | 'review';
 
-/** Read the text layer of a PDF. Scanned pages have none — we say so. */
-async function extractPdfText(file: File): Promise<string> {
+interface ExtractionResult {
+  text: string;
+  pages: number;
+  /** True when the PDF has no text layer (a scan / photo). */
+  empty: boolean;
+}
+
+/** Load a PDF once; both the text path and the OCR path need the document. */
+async function loadPdf(file: File) {
   const pdfjs = await import('pdfjs-dist');
-  // Vite turns the worker module into its own URL; without this pdfjs throws
-  // "No GlobalWorkerOptions.workerSrc specified" at runtime.
   const worker = await import('pdfjs-dist/build/pdf.worker.min.mjs?url');
   pdfjs.GlobalWorkerOptions.workerSrc = worker.default as string;
-
   const data = new Uint8Array(await file.arrayBuffer());
-  const doc = await pdfjs.getDocument({ data, isEvalSupported: false }).promise;
+  return pdfjs.getDocument({ data, isEvalSupported: false }).promise;
+}
+
+/** Read the text layer of a PDF. Scanned pages have none — we say so. */
+async function extractPdfText(file: File): Promise<ExtractionResult> {
+  const doc = await loadPdf(file);
   const pages: string[] = [];
   for (let pageNumber = 1; pageNumber <= doc.numPages; pageNumber += 1) {
     const page = await doc.getPage(pageNumber);
@@ -64,8 +73,68 @@ async function extractPdfText(file: File): Promise<string> {
         .replace(/\n{2,}/g, '\n'),
     );
   }
+  const total = doc.numPages;
   await doc.destroy();
-  return pages.join('\n');
+  const text = pages.join('\n');
+  return { text, pages: total, empty: text.replace(/\s/g, '').length < 40 };
+}
+
+/**
+ * OCR a scanned paper.
+ *
+ * No text layer means the PDF is a picture of a page — a photo, a scan, a
+ * photocopy of a photocopy. That is extremely common in Indian schools, and
+ * "retype 40 questions" is the alternative. Tesseract runs IN THE BROWSER, so
+ * the paper never leaves the teacher's device and there is no per-page bill.
+ *
+ * It is slow (roughly 2–4 s per page on a laptop) and its output is messier
+ * than a real text layer, which is exactly why the parse goes through the same
+ * review screen: every question is shown before it is imported, and a mangled
+ * one is visible rather than silently wrong.
+ */
+async function ocrPdf(
+  file: File,
+  onProgress: (done: number, total: number, phase: string) => void,
+): Promise<ExtractionResult> {
+  const doc = await loadPdf(file);
+  const tesseract = await import('tesseract.js');
+  const total = doc.numPages;
+  const worker = await tesseract.createWorker('eng', 1, {
+    logger: (message: { status?: string; progress?: number }) => {
+      if (message.status === 'recognizing text') {
+        onProgress(Math.min(total, Math.max(0, Math.round((message.progress || 0) * total))), total, 'Reading page text…');
+      }
+    },
+  });
+
+  const pages: string[] = [];
+  try {
+    for (let pageNumber = 1; pageNumber <= total; pageNumber += 1) {
+      onProgress(pageNumber - 1, total, `Scanning page ${pageNumber} of ${total}…`);
+      const page = await doc.getPage(pageNumber);
+      // 2× scale: enough resolution for 10-pt text without blowing memory on a
+      // 40-page paper. `getViewport` uses the page's own rotation.
+      const viewport = page.getViewport({ scale: 2 });
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.ceil(viewport.width);
+      canvas.height = Math.ceil(viewport.height);
+      const context = canvas.getContext('2d');
+      if (!context) throw new Error('This browser cannot render the PDF pages.');
+      await page.render({ canvasContext: context, viewport }).promise;
+      const result = await worker.recognize(canvas);
+      pages.push(String(result.data.text || ''));
+      // Release the bitmap before the next page; a big paper otherwise keeps
+      // every canvas alive and the tab runs out of memory.
+      canvas.width = 0;
+      canvas.height = 0;
+    }
+  } finally {
+    await worker.terminate().catch(() => undefined);
+    await doc.destroy();
+  }
+  onProgress(total, total, 'Done');
+  const text = pages.join('\n');
+  return { text, pages: total, empty: text.replace(/\s/g, '').length < 40 };
 }
 
 export const PdfQuestionImport: React.FC<PdfQuestionImportProps> = ({
@@ -83,6 +152,8 @@ export const PdfQuestionImport: React.FC<PdfQuestionImportProps> = ({
   const [rows, setRows] = React.useState<ParsedQuestion[]>([]);
   const [warnings, setWarnings] = React.useState<string[]>([]);
   const [readError, setReadError] = React.useState<string | null>(null);
+  const [lastFile, setLastFile] = React.useState<File | null>(null);
+  const [ocrState, setOcrState] = React.useState<{ done: number; total: number; phase: string } | null>(null);
   const [keys, setKeys] = React.useState<Record<number, string>>({});
 
   const runParse = React.useCallback(
@@ -105,19 +176,47 @@ export const PdfQuestionImport: React.FC<PdfQuestionImportProps> = ({
     }
     setStage('reading');
     setReadError(null);
+    setLastFile(file);
     try {
-      const text = await extractPdfText(file);
-      if (!text.trim()) {
+      const extracted = await extractPdfText(file);
+      if (extracted.empty) {
+        // A scan is not a failure: offer OCR instead of telling the teacher to
+        // go and find another tool.
         setReadError(
-          'This PDF has no text layer — it is a scan or a photo. Run it through an OCR tool first, or paste the questions below.',
+          `This PDF has no text layer — it is a scan or a photo (${extracted.pages} page${extracted.pages === 1 ? '' : 's'}). You can read it with OCR, or paste the questions below.`,
         );
         setStage('pick');
         return;
       }
-      runParse(text);
+      runParse(extracted.text);
     } catch (err) {
       setReadError((err as Error)?.message || 'The PDF could not be read.');
       setStage('pick');
+    }
+  };
+
+  const runOcr = async () => {
+    if (!lastFile) return;
+    setStage('reading');
+    setReadError(null);
+    setOcrState({ done: 0, total: 1, phase: 'Preparing OCR…' });
+    try {
+      const extracted = await ocrPdf(lastFile, (done, total, phase) => setOcrState({ done, total, phase }));
+      if (extracted.empty) {
+        setReadError(
+          'OCR could not read any text from this PDF. Try a sharper scan, or paste the questions below.',
+        );
+        setStage('pick');
+        return;
+      }
+      runParse(extracted.text);
+    } catch (err) {
+      setReadError(
+        `OCR could not run (${(err as Error)?.message || 'unknown error'}). Check the connection — the OCR engine is downloaded once — or paste the text below.`,
+      );
+      setStage('pick');
+    } finally {
+      setOcrState(null);
     }
   };
 
@@ -221,16 +320,25 @@ export const PdfQuestionImport: React.FC<PdfQuestionImportProps> = ({
           </div>
 
           {readError && (
-            <p className="gb-warn-text" role="alert">
-              {readError}
-            </p>
+            <div className="gb-callout" role="alert">
+              <AlertTriangle className="w-4 h-4" aria-hidden="true" />
+              <span>{readError}</span>
+            </div>
+          )}
+
+          {readError && lastFile && /no text layer/i.test(readError) && (
+            <Button variant="secondary" onClick={() => void runOcr()}>
+              <ScanText className="w-4 h-4" aria-hidden="true" /> Read this scan with OCR
+            </Button>
           )}
         </>
       )}
 
       {stage === 'reading' && (
         <p className="gb-field-help" role="status">
-          Reading the PDF…
+          {ocrState
+            ? `${ocrState.phase}${ocrState.total > 1 ? ` (${ocrState.done}/${ocrState.total})` : ''}`
+            : 'Reading the PDF…'}
         </p>
       )}
 

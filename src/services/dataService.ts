@@ -276,6 +276,10 @@ export const WRITABLE_COLUMNS: Record<CollectionKey, string[]> = {
   syllabus: [
     'id', 'subject', 'name', 'standardClass', 'targetExam', 'exams', 'weightagePercent',
     'expectedQuestions', 'topics', 'status', 'isHighYield', 'formulaSheetAvailable', 'createdAt',
+    // Migration 20261021150000/160000: NULL institution_id = the shared
+    // platform syllabus; a school's edit is stored as a copy pointing back at
+    // the default it came from.
+    'institutionId', 'parentId', 'sourceChapterId',
   ],
   preparation: ['id', 'userId', 'kind', 'data', 'updatedAt'],
   dailyGoals: [

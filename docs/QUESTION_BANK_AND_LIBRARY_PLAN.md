@@ -437,13 +437,50 @@ routes, idempotent), backfilled from past paid orders, and read into
 listing's book from that snapshot, with `contentUrlFor` still resolving the private
 file. A refund remains an admin action, only when retention is impossible.
 
+**Written answers — author, score, queue.** A fourth authorable type, `subjective`, carries
+a model answer and its own marks (default 5). The scoring engine never invents a mark for
+one: `gradeAttempt` leaves the question `pending` with 0 awarded and moves the paper to
+`gradingStatus: 'pending'`. `<GradingQueue>` (teacher desk → "Check answers", shown only
+when the teacher actually has a written question) groups pending answers by student, shows
+the typed answer, a *suggestion* built from model-answer keyword coverage (75 %) and length
+(25 %), flags low confidence (< 0.6, short model answer, or a very short answer), and waits
+for the teacher's number. `POST /api/grading/marks` accepts only paper authors / the school
+admin and only currently-pending ids; `applyGrades` clamps to `subjectiveMarks` → paper
+`marksPerQuestion` → 5 at half-mark precision and recomputes score, accuracy and the
+attempt's grading status. 10 engine tests + 6 route tests.
+
+**Scan fallback in PDF import.** A PDF with no text layer is no longer a dead end: the
+panel says it is a scan and offers "Read this scan with OCR". Tesseract runs in the browser
+(`tesseract.js`, dynamic import, ~2–4 s/page at 2× render scale), the paper never leaves
+the teacher's device, and OCR text goes through the same review screen — a mangled
+question is visible before import, and a missing key still lands in the verification queue.
+
+**Syllabus mapping report.** `src/lib/syllabusMapping.ts` scores each free-text chapter in
+the bank against the canonical chapter rows (`chapterSimilarity`: token Jaccard, with a
+containment bonus so "Ray Optics" matches "Ray Optics and Optical Instruments"), classifies
+it `exact` / `suggested` / `unmatched` / `already_mapped`, and `<SyllabusMappingPanel>`
+shows one row per chapter with its question count, the suggested target and a `<select>` of
+alternatives. **No bulk guessing:** only exact normalised matches are batchable, everything
+else is one click per row, and "Keep as it is" is always available. Mapping rewrites the
+questions' `chapterId`/`chapter` (and their subject/class when the canonical row differs).
+Report tests cover the thresholds and the untouched cases.
+
+**Copy-on-write syllabus.** Editing a platform chapter as a school now saves a *copy*: a
+fresh id, `institutionId` = the school, `sourceChapterId` = the default it came from, its
+own `status`/progress. `AppContext.updateSyllabusChapter` is the single funnel and decides
+`in_place` / `copy` / `foreign` (`syllabusWriteMode`); a school cannot edit or delete
+another school's row, cannot delete a platform default, and the studio hides a default
+once the school has its own copy (with a "School copy" badge). The API refuses a blind
+upsert/delete of someone else's id (`NOT_YOURS`) and stamps `institution_id` from the
+caller's profile, never from the payload — migration `20261021160000` adds
+`source_chapter_id` with a partial unique index, and `questions_safe` now exposes the
+non-answer ownership columns so the picker can tell the banks apart without a second query.
+
 **Also closed:** chat attachments larger than Vercel's 4.5 MB cap now use the same
 presigned direct upload as books; authored and imported questions carry a
 `content_hash` for literal-duplicate detection at rest.
 
-Still open (deliberately, not forgotten): the syllabus **mapping report** (fuzzy match
-of existing free-text chapters to canonical ids, one click each), copy-on-write of a
-default chapter into a school-owned row from the syllabus studio, and the subjective
-grading queue / OCR fallback in Phase E — OCR needs a provider decision and a
-subjective question type would touch the scoring engine, so neither belongs in this
-pass.
+Every engineering item on the earlier open list is now built. What is left is a business
+call (§12: seat price, school publishing into the store, who absorbs the gateway fee) and
+the parked R2/S3 move (§5) — Supabase Storage is the current backend and the quota ledger
+is provider-agnostic, so moving the bytes later changes `uploadService` only.

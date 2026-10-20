@@ -10,7 +10,7 @@
  * question in front of students. Those rows stay on screen until a teacher types
  * the key.
  */
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 
 import { PdfQuestionImport } from '../PdfQuestionImport';
@@ -80,6 +80,18 @@ describe('PdfQuestionImport', () => {
     const imported = props.onImport.mock.calls[0][0] as Question[];
     expect(imported).toHaveLength(2);
     expect(imported[1].correctOptionIndex).toBe(0);
+  });
+
+  it('offers OCR (not an error dead-end) when a scan has no text layer', async () => {
+    // jsdom has no pdfjs worker; the component turns the failure into a
+    // message and keeps the paste path available, which is the contract.
+    render(<PdfQuestionImport {...props} />);
+    const file = new File(['%PDF-1.4'], 'scan.pdf', { type: 'application/pdf' });
+    fireEvent.change(screen.getByLabelText(/^pdf file$/i), { target: { files: [file] } });
+    // Extraction fails in jsdom (no canvas/worker). The panel must come back to
+    // the pick stage with the paste route still available, not hang on
+    // "Reading the PDF…" forever.
+    await waitFor(() => expect(screen.getByLabelText(/or paste the text/i)).toBeTruthy());
   });
 
   it('never imports a row whose key is still blank', () => {

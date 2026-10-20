@@ -4,6 +4,7 @@ import { useApp } from '../../context/AppContext';
 import { mergeWithOrders, splitShelf, type Entitlement } from '../../lib/entitlements';
 import { fetchMyEntitlements } from '../../services/entitlementService';
 import { contentUrlFor, loadOrders } from '../../services/storeService';
+import { Button } from '../ui/Button';
 
 /**
  * "Meri Library" — the books you paid for, whether or not the seller kept them.
@@ -90,15 +91,16 @@ export const PurchasedShelf: React.FC<{ catalogueIds: string[] }> = ({ catalogue
             <p className="gb-note mt-0.5 truncate">
               {row.sellerName || 'Seller'} · version {row.versionPinned}
             </p>
-            <button
-              type="button"
-              className="btn btn-accent btn-sm mt-2"
+            <Button
+              variant="primary"
+              size="sm"
+              className="mt-2"
               onClick={() => void open(row)}
               disabled={opening === row.itemId}
             >
               <Download className="w-3.5 h-3.5" aria-hidden="true" />
               {opening === row.itemId ? 'Opening…' : 'Open'}
-            </button>
+            </Button>
           </article>
         ))}
       </div>

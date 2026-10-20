@@ -83,6 +83,7 @@ import { sendAIChatMessage, getWeaknessAnalysis } from '../services/aiService';
 import { getRoleFromId, isValidIdFormat, validateLinkedId } from '../lib/validate';
 import { makeSchoolConnectId } from '../lib/schoolConnectId';
 import { canUsePlatformAdminPreview } from '../lib/platformAdminAccess';
+import { copyOnWriteChapter } from '../lib/syllabusMapping';
 import {
   isDemoUser,
   isDemoRecord,
@@ -100,6 +101,8 @@ import { dropRetiredRecords } from '../lib/retiredContent';
 import { deriveAvailableExams } from '../lib/examCatalog';
 import { hydrateSyllabusChapter, mergePublishedSyllabus } from '../lib/syllabusHydration';
 import { canManageQuestion, scopeQuestion } from '../lib/questionScope';
+import { applyGrades } from '../lib/grading';
+import { authorizedFetch } from '../services/serverAuth';
 import { UpsertResult } from '../services/dataService';
 import { mergeRemoteMessages } from '../lib/chatMerge';
 import { chatPollIntervalMs, chatRealtimeHealth, type ChatStreamStatus } from '../lib/chatPolling';
@@ -547,6 +550,31 @@ interface AppContextType {
    * leaves the original — and its history — untouched.
    */
   duplicateTest: (testId: string) => Test | null;
+  /**
+   * Confirm marks for the written answers in one attempt (grading queue).
+   *
+   * Only the paper's author (or an institution admin) may grade it, and only
+   * questions that are actually `pending` are touched. Returns the updated
+   * attempt, or null when the caller is not allowed / nothing was pending.
+   * The AI suggestion is never written here — `grades` is the teacher's number.
+   */
+  gradeAttempt: (
+    attemptId: string,
+    grades: Record<string, number>,
+  ) => Promise<TestAttempt | null>;
+  /**
+   * Point every question carrying `fromChapter` at a canonical syllabus row.
+   *
+   * The mapping report confirms one free-text chapter at a time; this writes
+   * the id AND the official display name, so the coverage counts and the
+   * picker's chips agree from then on. Returns how many rows changed.
+   */
+  mapQuestionChapter: (fromChapter: string, target: {
+    id: string;
+    name: string;
+    subject?: Question['subject'];
+    standardClass?: string;
+  }) => number;
   /**
    * FIX(T-003): edit a test the current user owns.
    *
@@ -6537,6 +6565,73 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     return copy;
   };
 
+  /**
+   * Grade the written answers of one attempt.
+   *
+   * Cloud mode PATCHes through the server route, because a teacher is not the
+   * author of the student's attempt row and RLS would (correctly) refuse a
+   * browser write. Local/demo mode has no server, so the same rule is applied
+   * locally: the caller must own the paper.
+   */
+  const gradeAttempt = async (
+    attemptId: string,
+    grades: Record<string, number>,
+  ): Promise<TestAttempt | null> => {
+    const target = testAttempts.find((row) => row.id === attemptId);
+    if (!target) return null;
+    const paper = tests.find((row) => row.id === target.testId);
+    const isOwner =
+      paper?.authorId === currentUser.id || currentUser.role === 'institution_admin';
+    if (!isOwner) return null;
+
+    let updated: TestAttempt | null = null;
+    if (getStorageModeFromConfig() === 'supabase') {
+      try {
+        const res = await authorizedFetch('/api/grading/marks', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ attemptId, grades }),
+        });
+        const data = await res.json().catch(() => null);
+        if (!res.ok || !data?.ok) return null;
+        if (data.attempt) updated = data.attempt as TestAttempt;
+      } catch {
+        return null;
+      }
+    }
+    if (!updated) {
+      updated = applyGrades(target, grades, currentUser.id, Number(paper?.marksPerQuestion) || 5);
+    }
+    setTestAttempts((prev) => prev.map((row) => (row.id === attemptId ? updated! : row)));
+    setCurrentAttempt((prev) => (prev?.id === attemptId ? updated! : prev));
+    logAdminAction('grade_attempt', 'test_attempts', attemptId, undefined, { graded: Object.keys(grades).length }, currentUser.id, currentUser.role);
+    return updated;
+  };
+
+  const mapQuestionChapter = (
+    fromChapter: string,
+    target: { id: string; name: string; subject?: Question['subject']; standardClass?: string },
+  ): number => {
+    const wanted = String(fromChapter || '').trim().toLowerCase();
+    if (!wanted || !target.id) return 0;
+    let changed = 0;
+    setQuestions((prev) =>
+      prev.map((row) => {
+        if (String(row.chapter || '').trim().toLowerCase() !== wanted) return row;
+        if ((row as Question & { chapterId?: string }).chapterId === target.id) return row;
+        changed += 1;
+        return {
+          ...row,
+          chapter: target.name,
+          ...(target.subject ? { subject: target.subject } : {}),
+          ...(target.standardClass ? { standardClass: target.standardClass } : {}),
+          chapterId: target.id,
+        } as Question;
+      }),
+    );
+    return changed;
+  };
+
   // FIX(T-003): edit an owned test in place. Ownership mirrors deleteTest exactly
   // so the two helpers can never disagree about who may touch a row. Persistence
   // rides the existing `upsertCollection('tests', ...)` effect.
@@ -6798,15 +6893,64 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     return saved;
   };
 
+  /**
+   * Whose syllabus row is this, and may the current user write to it?
+   *
+   *   platform row (no owner)  → only the platform admin edits it in place
+   *   another school's row     → nobody but that school (and the admin)
+   *   my school's row          → me
+   *
+   * School staff editing a PLATFORM chapter get a copy instead (copy-on-write),
+   * because "Ray Optics" belongs to every school at once: one admin tidying up
+   * the topic list must not rewrite the curriculum the others bought.
+   */
+  const syllabusWriteMode = (
+    chapter: SyllabusChapter | undefined
+  ): 'in_place' | 'copy' | 'foreign' | 'missing' => {
+    if (!chapter) return 'missing';
+    const owner = (chapter as SyllabusChapter & { institutionId?: string | null }).institutionId || '';
+    const mine = currentUser?.institutionId || '';
+    if (!owner) return platformAdmin || !mine ? 'in_place' : 'copy';
+    if (owner === mine) return 'in_place';
+    return platformAdmin ? 'in_place' : 'foreign';
+  };
+
   const updateSyllabusChapter = async (
     chapterId: string,
     updates: Partial<SyllabusChapter>
   ): Promise<CatalogMutationResult> => {
+    const existing = syllabus.find((c) => c.id === chapterId);
+    const mode = syllabusWriteMode(existing);
+    if (mode === 'missing') return { ok: true, message: '' };
+    if (mode === 'foreign') {
+      return {
+        ok: false,
+        message: 'Yeh chapter kisi doosre school ka hai — ise edit nahi kar sakte.',
+      };
+    }
+    if (mode === 'copy' && existing) {
+      // A school editing the shared syllabus: save its own copy, leave the
+      // platform row exactly as every other reader sees it.
+      const freshId = `ch_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`;
+      const copy = copyOnWriteChapter(existing, currentUser.institutionId || '', {
+        id: freshId,
+        name: (updates.name || existing.name) as string,
+      });
+      const merged = { ...copy, ...updates, id: freshId } as SyllabusChapter;
+      // Topics edited here are the school's own; their ids must not collide with
+      // the platform row's topic ids in any aggregate view.
+      merged.topics = (updates.topics || copy.topics).map((topic) => ({ ...topic }));
+      merged.institutionId = currentUser.institutionId;
+      merged.sourceChapterId = existing.id;
+      const saved = await addSyllabusChapter(merged);
+      if (!saved.ok) return saved;
+      return {
+        ok: true,
+        message: `"${merged.name}" aapke school ka apna chapter ban gaya — default syllabus waise hi rahega.`,
+      };
+    }
     const previous = syllabus;
-    const merged = (() => {
-      const existing = previous.find((c) => c.id === chapterId);
-      return existing ? { ...existing, ...updates } : null;
-    })();
+    const merged = existing ? { ...existing, ...updates } : null;
     setSyllabus((prev) => prev.map((ch) => (ch.id === chapterId ? { ...ch, ...updates } : ch)));
     if (!merged) return { ok: true, message: '' };
     const saved = await persistSyllabusChapter('publish', merged);
@@ -6815,6 +6959,22 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   };
 
   const deleteSyllabusChapter = async (chapterId: string): Promise<CatalogMutationResult> => {
+    const existing = syllabus.find((ch) => ch.id === chapterId);
+    const mode = syllabusWriteMode(existing);
+    if (mode === 'foreign') {
+      return {
+        ok: false,
+        message: 'Yeh chapter kisi doosre school ka hai — ise delete nahi kar sakte.',
+      };
+    }
+    if (mode === 'copy') {
+      // Deleting a platform chapter must never remove it for everybody; a
+      // school that does not want it can simply leave it alone.
+      return {
+        ok: false,
+        message: 'Yeh default (platform) chapter hai — school ise delete nahi kar sakta.',
+      };
+    }
     const previous = syllabus;
     setSyllabus((prev) => prev.filter((ch) => ch.id !== chapterId));
     const saved = await persistSyllabusChapter('remove', chapterId);
@@ -8606,6 +8766,8 @@ id: uniqueLocalId('msg_ai'),
         createTest,
         deleteTest,
         duplicateTest,
+        gradeAttempt,
+        mapQuestionChapter,
         updateTest,
         marketplaceItems: accountDataReady ? marketplaceItems : [],
         addMarketplaceItem,

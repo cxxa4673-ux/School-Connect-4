@@ -687,6 +687,25 @@
 .gb-portal .gb-star{ color: var(--warn-ink); fill: currentColor; }
 .gb-portal .gb-note{ color: var(--muted); font-size: 0.78rem; line-height: 1.45; }
 .gb-portal .gb-note-tight{ margin-top: 0.25rem; color: var(--muted); font-size: 0.78rem; }
+/* A written answer in the grading queue. Kept as its own block because it is
+   user-typed text: line breaks matter (a derivation written over five lines is
+   not one paragraph), long words must wrap, and a 400-word essay gets a
+   scroll box instead of pushing the marks input off the screen. */
+.gb-portal .gb-answer-block{
+  display: block;
+  margin-top: 0.3rem;
+  padding: 0.4rem 0.55rem;
+  border-left: 2px solid var(--line-soft);
+  background: var(--surface-2);
+  border-radius: 0 0.35rem 0.35rem 0;
+  color: var(--ink);
+  font-size: 0.82rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 11rem;
+  overflow-y: auto;
+}
 .gb-portal .gb-meta{ color: var(--muted); font-size: 0.78rem; }
 .gb-portal .gb-meta-tight{ margin-top: 0.2rem; color: var(--muted); font-size: 0.78rem; }
 .gb-portal .gb-meta-clamp{

@@ -72,6 +72,8 @@ function safeQuestions(test: { questions?: Question[] | null } | null | undefine
 function canScoreLocally(questions: Question[]): boolean {
   if (questions.length === 0) return false;
   return questions.every((q) => {
+    // A written answer has no key to hold, so it never blocks local scoring.
+    if (q.questionType === 'subjective') return true;
     if (q.questionType === 'numerical') return typeof q.numericalAnswer === 'number';
     if (isMultiCorrectQuestion(q)) {
       // A Category III question is scorable when EITHER the array key or the
@@ -371,6 +373,7 @@ export const CBTTestEngine: React.FC = () => {
           selectedOption: optIdx,
           selectedOptions: undefined,
           numericalAnswer: undefined,
+          textAnswer: undefined,
         },
       };
     });
@@ -389,6 +392,23 @@ export const CBTTestEngine: React.FC = () => {
     }));
   };
 
+  /**
+   * Written answer. Kept in the same `responses` map as every other answer, so
+   * autosave / resume / submit need no special case; only scoring differs.
+   */
+  const handleSubjectiveInput = (value: string) => {
+    setResponses((prev) => ({
+      ...prev,
+      [currentQ.id]: {
+        ...prev[currentQ.id],
+        textAnswer: value,
+        selectedOption: undefined,
+        selectedOptions: undefined,
+        numericalAnswer: undefined,
+      },
+    }));
+  };
+
   const handleClearResponse = () => {
     setResponses((prev) => ({
       ...prev,
@@ -397,6 +417,7 @@ export const CBTTestEngine: React.FC = () => {
         selectedOption: undefined,
         selectedOptions: undefined,
         numericalAnswer: undefined,
+        textAnswer: undefined,
         status: 'not_answered',
       },
     }));
@@ -609,6 +630,9 @@ export const CBTTestEngine: React.FC = () => {
     let incorrect = 0;
     let unattempted = 0;
     let score = 0;
+    // Set when a written answer is waiting for a teacher; carried onto the
+    // attempt so the result screen can say "checking" instead of "wrong".
+    let hasPendingGrading = false;
 
     const subjectScores: TestAttempt['subjectScores'] = {};
     const incorrectDetails: any[] = [];
@@ -631,6 +655,17 @@ export const CBTTestEngine: React.FC = () => {
         // Category III rule (full set → full marks, a subset → partial, any
         // wrong option → 0, no negative marking).
         const evaluation = evaluateObjectiveAnswer(q, resp, { full: plus, negative: minus });
+        if (evaluation.outcome === 'pending') {
+          // Written answer: no mark yet, and NOT counted as wrong. The attempt
+          // goes to the teacher's grading queue (src/lib/grading.ts).
+          resp.gradingStatus = 'pending';
+          resp.awarded = 0;
+          delete resp.isCorrect;
+          resp.chapter = q.chapter;
+          resp.topic = q.topic;
+          hasPendingGrading = true;
+          return; // forEach — this question is scored later, by a human
+        }
         const isCorrect = evaluation.outcome === 'correct';
         score += evaluation.awarded;
         subjectScores[q.subject]!.score += evaluation.awarded;
@@ -710,6 +745,7 @@ export const CBTTestEngine: React.FC = () => {
       // Persisted alongside the attempt: this is the list the AI chat reads to say
       // "you got this one wrong, here is how to fix it". See `src/lib/answerTail.ts`.
       incorrectDetails,
+      ...(hasPendingGrading ? { gradingStatus: 'pending' as const } : {}),
     };
 
     // A scorecard is durable before any optional AI work. A slow/unavailable
@@ -835,7 +871,25 @@ export const CBTTestEngine: React.FC = () => {
                 One or more options are correct — tick every correct option (partial marks, no negative marking)
               </p>
             )}
-            {currentQ.questionType === 'numerical' ? (
+            {currentQ.questionType === 'subjective' ? (
+              <div className="space-y-2.5 pt-2">
+                <p className="text-xs font-bold text-slate-400 uppercase tracking-wider">
+                  Write your answer
+                </p>
+                <textarea
+                  id="subjective-answer-input"
+                  rows={7}
+                  value={currentResp?.textAnswer ?? ''}
+                  onChange={(e) => handleSubjectiveInput(e.target.value)}
+                  aria-label="Written answer"
+                  placeholder="Answer in your own words. This will be checked by your teacher."
+                  className="w-full p-4 rounded-xl border bg-slate-900/90 border-slate-800 text-white text-sm leading-relaxed focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500/50 placeholder-slate-600"
+                />
+                <p className="text-xs text-slate-500">
+                  Written answers are not scored automatically — your teacher reads and marks them.
+                </p>
+              </div>
+            ) : currentQ.questionType === 'numerical' ? (
               <div className="space-y-2.5 pt-2">
                 <p className="text-xs font-bold text-slate-400 uppercase tracking-wider">
                   Enter your numerical value

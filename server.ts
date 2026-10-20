@@ -9,6 +9,7 @@ import { isPubliclyListed, isVerifiedListing } from './src/lib/listing';
 import { batchesAndStudentsForTeacher } from './src/lib/batchOwnership';
 import { registerPlatformSafety } from './src/server/platformSafety';
 import { registerStorageUpload } from './src/server/storageUpload';
+import { registerGrading } from './src/server/grading';
 import { registerTeacherClassroom } from './src/server/teacherClassroom';
 import { registerPlatformAdminAudit } from './src/server/platformAdminAudit';
 import { registerPlatformAdminDiagnostics } from './src/server/platformAdminDiagnostics';
@@ -6168,6 +6169,8 @@ registerStorageUpload(app, {
   getSupabaseRest,
   bucket: process.env.SUPABASE_STORAGE_BUCKET || 'uploads',
 });
+// Written answers: a teacher confirms the mark (the AI only suggests it).
+registerGrading(app, { requireAppAuth, limiter: notificationLimiter, getSupabaseRest });
 registerPlatformAdminAudit(app, requireAppAuth, notificationLimiter, getSupabaseRest, isPlatformAdminEmail);
 registerPlatformAdminDiagnostics(app, requireAppAuth, platformDiagnosticsLimiter, getSupabaseRest, isPlatformAdminEmail, envValue);
 

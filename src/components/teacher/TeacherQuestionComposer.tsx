@@ -100,7 +100,7 @@ export const TeacherQuestionComposer: React.FC<TeacherQuestionComposerProps> = (
     );
   }, [draft.questionText, draft.options, draft.questionType, existing]);
 
-  const isOptionType = draft.questionType !== 'numerical';
+  const isOptionType = draft.questionType !== 'numerical' && draft.questionType !== 'subjective';
   const options = draft.questionType === 'assertion_reason' ? ASSERTION_OPTIONS : draft.options;
 
   const setOption = (index: number, value: string) => {
@@ -343,6 +343,35 @@ export const TeacherQuestionComposer: React.FC<TeacherQuestionComposerProps> = (
             </Button>
           )}
         </fieldset>
+      )}
+
+      {draft.questionType === 'subjective' && (
+        <div className="gb-form-grid gb-form-grid-2">
+          <label className={LABEL}>
+            Marks for this answer
+            <input
+              className={FIELD}
+              inputMode="decimal"
+              value={draft.subjectiveMarks ?? ''}
+              onChange={(e) => patch({ subjectiveMarks: e.target.value })}
+              placeholder="e.g. 5"
+            />
+          </label>
+          <p className="gb-field-help">
+            A written answer is never auto-scored. It goes to your grading queue, where a suggested
+            mark is waiting for you to confirm.
+          </p>
+          <label className={`${LABEL} gb-col-span-2`}>
+            Model answer (what a full-mark answer contains)
+            <textarea
+              className={FIELD}
+              rows={3}
+              value={draft.modelAnswer ?? ''}
+              onChange={(e) => patch({ modelAnswer: e.target.value })}
+              placeholder="The key points a correct answer must mention."
+            />
+          </label>
+        </div>
       )}
 
       {draft.questionType === 'numerical' && (

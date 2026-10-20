@@ -7195,15 +7195,62 @@ CREATE TRIGGER trg_stamp_question_owner
 -- ----------------------------------------------------------------------------
 DROP POLICY IF EXISTS "question_scope_no_cross_school" ON questions;
 CREATE POLICY "question_scope_no_cross_school" ON questions
-  AS RESTRICTIVE FOR SELECT TO authenticated
+  AS RESTRICTIVE FOR SELECT TO anon, authenticated
   USING (
+    -- Platform rows (practice bank / PYQ) stay readable by everyone, including
+    -- a signed-out visitor — that is the open practice bank the product sells.
     institution_id IS NULL
-    OR author_id = (select auth.uid())::text
-    OR owner_id = (select auth.uid())::text
-    OR institution_id = (
-      SELECT p.institution_id FROM profiles p WHERE p.id = (select auth.uid())::text
+    OR (
+      (select auth.uid()) IS NOT NULL
+      AND (
+        author_id = (select auth.uid())::text
+        OR owner_id = (select auth.uid())::text
+        OR institution_id = (
+          SELECT p.institution_id FROM profiles p WHERE p.id = (select auth.uid())::text
+        )
+      )
     )
   );
+
+-- ----------------------------------------------------------------------------
+-- The browser reads `questions` through `questions_safe` (migration 004), which
+-- lists columns explicitly — so a new column is invisible to the app until it
+-- is added to the view. These are ownership/syllabus columns, NOT answer keys:
+-- exposing them is what lets the picker tell "my school's row" from "the
+-- platform bank" without a second query, and it keeps every answer column out.
+-- ----------------------------------------------------------------------------
+DROP VIEW IF EXISTS public.questions_safe;
+CREATE VIEW public.questions_safe
+WITH (security_invoker = true)
+AS
+SELECT
+  id,
+  test_id,
+  subject,
+  chapter,
+  topic,
+  exam_type,
+  year,
+  shift_or_set,
+  question_text,
+  question_type,
+  options,
+  difficulty,
+  tags,
+  deleted_at,
+  owner_scope,
+  owner_id,
+  institution_id,
+  chapter_id,
+  topic_id,
+  source,
+  content_hash
+FROM public.questions;
+
+REVOKE ALL ON public.questions_safe FROM PUBLIC;
+REVOKE ALL ON public.questions_safe FROM anon, authenticated;
+GRANT SELECT ON public.questions_safe TO anon, authenticated;
+GRANT SELECT ON public.questions_safe TO service_role;
 
 -- ============================================================================
 -- 2. Syllabus ownership (NULL institution_id = the platform/NCERT default)
@@ -7281,5 +7328,36 @@ COMMENT ON TABLE entitlements IS
 ALTER TABLE store_content ADD COLUMN IF NOT EXISTS version integer NOT NULL DEFAULT 1;
 ALTER TABLE store_content ADD COLUMN IF NOT EXISTS sha256 text;
 ALTER TABLE store_content ADD COLUMN IF NOT EXISTS bytes bigint;
+
+NOTIFY pgrst, 'reload schema';
+
+-- ============================================================================
+-- FILE: 20261021160000_syllabus_copy_on_write.sql
+-- ============================================================================
+-- ============================================================================
+-- 20261021160000 — a school's syllabus copy remembers where it came from
+--
+-- Copy-on-write needs one extra column: when a school edits a platform chapter,
+-- the new row is owned by the school (`institution_id`) and points back at the
+-- default it was copied from. Without that pointer a school cannot tell "my
+-- version of Ray Optics" from "a chapter I invented", and a later sync cannot
+-- offer to pull in an updated default.
+--
+-- SAFE TO RUN ANYTIME.
+-- ============================================================================
+
+ALTER TABLE syllabus_chapters ADD COLUMN IF NOT EXISTS source_chapter_id text;
+
+COMMENT ON COLUMN syllabus_chapters.source_chapter_id IS
+  'Set on an institution-owned copy: the platform chapter it was created from. NULL for an original.';
+
+CREATE INDEX IF NOT EXISTS syllabus_chapters_source_idx
+  ON syllabus_chapters (source_chapter_id) WHERE source_chapter_id IS NOT NULL;
+
+-- A school must not end up with two copies of the same default chapter: the
+-- edit screen would then have to guess which one is "the" copy.
+CREATE UNIQUE INDEX IF NOT EXISTS syllabus_chapters_one_copy_per_school
+  ON syllabus_chapters (institution_id, source_chapter_id)
+  WHERE institution_id IS NOT NULL AND source_chapter_id IS NOT NULL;
 
 NOTIFY pgrst, 'reload schema';

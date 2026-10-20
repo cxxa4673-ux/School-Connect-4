@@ -190,15 +190,62 @@ CREATE TRIGGER trg_stamp_question_owner
 -- ----------------------------------------------------------------------------
 DROP POLICY IF EXISTS "question_scope_no_cross_school" ON questions;
 CREATE POLICY "question_scope_no_cross_school" ON questions
-  AS RESTRICTIVE FOR SELECT TO authenticated
+  AS RESTRICTIVE FOR SELECT TO anon, authenticated
   USING (
+    -- Platform rows (practice bank / PYQ) stay readable by everyone, including
+    -- a signed-out visitor — that is the open practice bank the product sells.
     institution_id IS NULL
-    OR author_id = (select auth.uid())::text
-    OR owner_id = (select auth.uid())::text
-    OR institution_id = (
-      SELECT p.institution_id FROM profiles p WHERE p.id = (select auth.uid())::text
+    OR (
+      (select auth.uid()) IS NOT NULL
+      AND (
+        author_id = (select auth.uid())::text
+        OR owner_id = (select auth.uid())::text
+        OR institution_id = (
+          SELECT p.institution_id FROM profiles p WHERE p.id = (select auth.uid())::text
+        )
+      )
     )
   );
+
+-- ----------------------------------------------------------------------------
+-- The browser reads `questions` through `questions_safe` (migration 004), which
+-- lists columns explicitly — so a new column is invisible to the app until it
+-- is added to the view. These are ownership/syllabus columns, NOT answer keys:
+-- exposing them is what lets the picker tell "my school's row" from "the
+-- platform bank" without a second query, and it keeps every answer column out.
+-- ----------------------------------------------------------------------------
+DROP VIEW IF EXISTS public.questions_safe;
+CREATE VIEW public.questions_safe
+WITH (security_invoker = true)
+AS
+SELECT
+  id,
+  test_id,
+  subject,
+  chapter,
+  topic,
+  exam_type,
+  year,
+  shift_or_set,
+  question_text,
+  question_type,
+  options,
+  difficulty,
+  tags,
+  deleted_at,
+  owner_scope,
+  owner_id,
+  institution_id,
+  chapter_id,
+  topic_id,
+  source,
+  content_hash
+FROM public.questions;
+
+REVOKE ALL ON public.questions_safe FROM PUBLIC;
+REVOKE ALL ON public.questions_safe FROM anon, authenticated;
+GRANT SELECT ON public.questions_safe TO anon, authenticated;
+GRANT SELECT ON public.questions_safe TO service_role;
 
 -- ============================================================================
 -- 2. Syllabus ownership (NULL institution_id = the platform/NCERT default)

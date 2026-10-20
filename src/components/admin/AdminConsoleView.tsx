@@ -64,6 +64,7 @@ import { BulkContentUpload } from './BulkContentUpload';
 import { ExamClassManager } from './ExamClassManager';
 import { QuestionBankManager } from './QuestionBankManager';
 import { SyllabusStudio } from './SyllabusStudio';
+import { SyllabusMappingPanel } from './SyllabusMappingPanel';
 import { Button } from '../ui/Button';
 import { MESSAGES } from '../../lib/messages';
 
@@ -443,7 +444,7 @@ export const AdminConsoleView: React.FC = () => {
   const renderModule = (selected: AdminModule) => {
     if (selected === 'approvals') return <AdminApprovalsPanel />;
     if (selected === 'institutes') return <AdminBadgesPanel />;
-    if (selected === 'curriculum') return <div className="space-y-6"><ExamClassManager /><section className="border-t border-slate-800 pt-6"><SyllabusStudio /></section><section className="border-t border-slate-800 pt-6"><BulkContentUpload /></section></div>;
+    if (selected === 'curriculum') return <div className="space-y-6"><ExamClassManager /><section className="border-t border-slate-800 pt-6"><SyllabusStudio /></section>{/* Free-text chapter names → canonical rows. Confirmed one at a time. */}<section className="border-t border-slate-800 pt-6"><SyllabusMappingPanel /></section><section className="border-t border-slate-800 pt-6"><BulkContentUpload /></section></div>;
     if (selected === 'questions') return <div className="space-y-5"><QuestionBankManager /><AdminQuestionBankPanel /></div>;
     if (selected === 'tests') return <AdminTestComposerPanel />;
     if (selected === 'library') return <AdminNotesPublisherPanel />;

@@ -10,6 +10,7 @@ import {
 } from '../../lib/examCatalog';
 import { setLibraryManageIntent } from '../../lib/libraryFocus';
 import { QuestionPicker } from '../teacher/QuestionPicker';
+import { GradingQueue } from '../teacher/GradingQueue';
 import { pickerQuestions } from '../../lib/questionScope';
 
 /* -------------------------------------------------------------------------- *
@@ -485,7 +486,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
   const [testClosesAt, setTestClosesAt] = useState('');
   const [testMaxAttempts, setTestMaxAttempts] = useState('1');
   /** Which of the Studio's three panes is open. */
-  const [studioPane, setStudioPane] = useState<'compose' | 'material' | 'published'>('compose');
+  const [studioPane, setStudioPane] = useState<'compose' | 'material' | 'published' | 'grading'>('compose');
   const [testVisibility, setTestVisibility] = useState<'school' | 'public'>(
     currentUser.institutionId ? 'school' : 'public',
   );
@@ -997,7 +998,13 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                 ['compose', 'Banayein'],
                 ['material', 'Upload material'],
                 ['published', `Published (${myTests.length})`],
-              ] as Array<['compose' | 'material' | 'published', string]>).map(([key, label]) => (
+                // Only appears once a paper can actually produce written answers.
+                ...(myTests.some((test) =>
+                  (test.questions || []).some((q) => q.questionType === 'subjective'),
+                )
+                  ? ([['grading', 'Check answers']] as Array<['grading', string]>)
+                  : []),
+              ] as Array<['compose' | 'material' | 'published' | 'grading', string]>).map(([key, label]) => (
                 <Chip
                   key={key}
                   selected={studioPane === key}
@@ -1608,6 +1615,10 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                 }
                 materials={marketplaceItems}
               />
+            )}
+
+            {studioPane === 'grading' && (
+              <GradingQueue onFlash={(text, kind) => sayTest(kind === 'error' ? 'error' : 'success', text)} />
             )}
 
             {studioPane === 'published' && (

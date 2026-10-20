@@ -28,6 +28,13 @@ export const MULTI_CORRECT = 'multi_correct' as const;
 
 export type MultiOutcome = 'unattempted' | 'correct' | 'partial' | 'wrong';
 
+/**
+ * A written answer is neither right nor wrong until a teacher says so, so it
+ * has its own outcome instead of being forced into `wrong` (which would add a
+ * negative mark and tell the student they failed before anyone read it).
+ */
+export type MarkOutcome = MultiOutcome | 'pending';
+
 /** True for a multi-select question (safe on a stub / partial object). */
 export function isMultiCorrectQuestion(q: { questionType?: string } | null | undefined): boolean {
   return q?.questionType === MULTI_CORRECT;
@@ -91,13 +98,16 @@ export function resolveSelectedIndices(
 
 /** True when a stored response represents a real attempt (any answer type). */
 export function responseIsAnswered(
-  r: Pick<QuestionResponse, 'selectedOption' | 'selectedOptions' | 'numericalAnswer'> | null | undefined,
+  r: Pick<QuestionResponse, 'selectedOption' | 'selectedOptions' | 'numericalAnswer'> & {
+    textAnswer?: string;
+  } | null | undefined,
 ): boolean {
   if (!r) return false;
   return (
     typeof r.selectedOption === 'number' ||
     (Array.isArray(r.selectedOptions) && r.selectedOptions.length > 0) ||
-    typeof r.numericalAnswer === 'number'
+    typeof r.numericalAnswer === 'number' ||
+    Boolean(String(r.textAnswer || '').trim())
   );
 }
 
@@ -117,7 +127,7 @@ export function evaluateMultiCorrect(
 }
 
 export interface MarkResult {
-  outcome: MultiOutcome;
+  outcome: MarkOutcome;
   /** Marks to ADD to the running total (negative for a wrong single/numerical). */
   awarded: number;
 }
@@ -165,6 +175,13 @@ export function evaluateObjectiveAnswer(
   scheme: { full: number; negative?: number },
 ): MarkResult {
   const negative = Number.isFinite(scheme.negative) ? Number(scheme.negative) : 0;
+  if (q?.questionType === 'subjective') {
+    // Nothing to score here. `awarded: 0` and a `pending` outcome mean the
+    // student is neither marked wrong nor given an unearned mark; the marks
+    // arrive later from the grading queue (src/lib/grading.ts).
+    const wrote = String((r as { textAnswer?: string } | null | undefined)?.textAnswer || '').trim();
+    return wrote ? { outcome: 'pending', awarded: 0 } : { outcome: 'unattempted', awarded: 0 };
+  }
   if (q?.questionType === 'numerical') {
     const given = r?.numericalAnswer;
     if (typeof given !== 'number' || !Number.isFinite(given)) return { outcome: 'unattempted', awarded: 0 };

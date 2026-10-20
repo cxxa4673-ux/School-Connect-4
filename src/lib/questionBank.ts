@@ -28,14 +28,19 @@
  */
 import type { Question, SubjectName, SyllabusChapter } from '../types';
 
-/** `numerical` is the JEE-Advanced one-line answer: a number, auto-scored. */
-export type AuthorableType = 'single_correct' | 'multi_correct' | 'assertion_reason' | 'numerical';
+/**
+ * `numerical` is the JEE-Advanced one-line answer: a number, auto-scored.
+ * `subjective` is a written answer: it is NEVER auto-scored — it lands in the
+ * teacher's grading queue with a suggested mark (src/lib/grading.ts).
+ */
+export type AuthorableType = 'single_correct' | 'multi_correct' | 'assertion_reason' | 'numerical' | 'subjective';
 
 export const AUTHORABLE_TYPES: AuthorableType[] = [
   'single_correct',
   'multi_correct',
   'assertion_reason',
   'numerical',
+  'subjective',
 ];
 
 export const TYPE_LABELS: Record<AuthorableType, string> = {
@@ -43,6 +48,7 @@ export const TYPE_LABELS: Record<AuthorableType, string> = {
   multi_correct: 'Multi correct (one or more)',
   assertion_reason: 'Assertion–Reason',
   numerical: 'Numerical (student types the answer)',
+  subjective: 'Written answer (teacher marks it)',
 };
 
 export interface QuestionFilters {
@@ -274,6 +280,10 @@ export interface QuestionDraft {
   correctOptionIndices: number[];
   numericalAnswer: string;
   numericalTolerance: string;
+  /** Subjective only: what a full-mark answer should contain. */
+  modelAnswer?: string;
+  /** Subjective only: marks this question alone is worth. */
+  subjectiveMarks?: string;
   explanation: string;
 }
 
@@ -291,6 +301,8 @@ export function blankDraft(subject: SubjectName = 'Physics'): QuestionDraft {
     correctOptionIndices: [],
     numericalAnswer: '',
     numericalTolerance: '',
+    modelAnswer: '',
+    subjectiveMarks: '',
     explanation: '',
   };
 }
@@ -314,6 +326,8 @@ export interface DraftValidation {
     correctOptionIndices: number[];
     numericalAnswer?: number;
     numericalTolerance?: number;
+    modelAnswer?: string;
+    subjectiveMarks?: number;
     explanation: string;
     chapter: string;
     topic: string;
@@ -343,6 +357,34 @@ export function validateQuestionDraft(draft: QuestionDraft): DraftValidation {
   if (questionText.length < 5) errors.push('Write the question (at least 5 characters).');
   if (!draft.subject) errors.push('Choose a subject.');
   if (!chapter) errors.push('Choose or type a chapter.');
+
+  if (draft.questionType === 'subjective') {
+    const model = String(draft.modelAnswer ?? '').trim();
+    const marksRaw = String(draft.subjectiveMarks ?? '').trim();
+    const marks = marksRaw === '' ? 5 : Number(marksRaw);
+    if (model.length < 10) {
+      errors.push('Write the model answer — it is what the suggested mark is based on.');
+    }
+    if (!Number.isFinite(marks) || marks <= 0) {
+      errors.push('Marks for a written question must be greater than 0.');
+    }
+    if (errors.length) return { ok: false, errors };
+    return {
+      ok: true,
+      errors,
+      clean: {
+        questionText,
+        options: [],
+        correctOptionIndex: 0,
+        correctOptionIndices: [],
+        modelAnswer: model,
+        subjectiveMarks: marks,
+        explanation,
+        chapter,
+        topic,
+      },
+    };
+  }
 
   if (draft.questionType === 'numerical') {
     const raw = String(draft.numericalAnswer ?? '').trim();
@@ -446,6 +488,9 @@ export function buildQuestion(
     ...(draft.questionType === 'multi_correct' ? { correctOptionIndices: clean.correctOptionIndices } : {}),
     ...(draft.questionType === 'numerical'
       ? { numericalAnswer: clean.numericalAnswer, numericalTolerance: clean.numericalTolerance }
+      : {}),
+    ...(draft.questionType === 'subjective'
+      ? { modelAnswer: clean.modelAnswer, subjectiveMarks: clean.subjectiveMarks }
       : {}),
     explanation: clean.explanation,
     difficulty: draft.difficulty,

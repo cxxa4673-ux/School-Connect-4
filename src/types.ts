@@ -439,7 +439,13 @@ export interface Question {
    * `multi_correct` = WBJEE Category III: one OR MORE options are correct and
    * the student ticks a set (see src/lib/multiCorrect.ts for the marking rule).
    */
-  questionType: 'single_correct' | 'multi_correct' | 'numerical' | 'assertion_reason';
+  /**
+   * `subjective` is a written answer: it has no machine-checkable key, so it is
+   * NEVER auto-scored. The attempt is submitted with a text answer and lands in
+   * the teacher's grading queue, where a suggested mark must be confirmed by a
+   * human (decision #2 in docs/QUESTION_BANK_AND_LIBRARY_PLAN.md).
+   */
+  questionType: 'single_correct' | 'multi_correct' | 'numerical' | 'assertion_reason' | 'subjective';
   options: string[];
   /**
    * The first correct option. Every single-answer reader, the
@@ -500,6 +506,10 @@ export interface Question {
   ownerScope?: 'platform' | 'institution' | 'teacher';
   ownerId?: string;
   institutionId?: string;
+  /** Subjective only: the answer a teacher would accept, used to suggest marks. */
+  modelAnswer?: string;
+  /** Subjective only: a cap on how much the answer is worth on its own. */
+  subjectiveMarks?: number;
   /** Canonical syllabus link; the text `chapter`/`topic` stay for display. */
   chapterId?: string;
   topicId?: string;
@@ -585,6 +595,14 @@ export interface QuestionResponse {
    */
   selectedOptions?: number[];
   numericalAnswer?: number;
+  /** `subjective` answers: what the student typed. Never auto-scored. */
+  textAnswer?: string;
+  /** Set once a teacher (or the AI suggestion route) has finalised a mark. */
+  gradedMarks?: number;
+  gradedBy?: string;
+  gradedAt?: string;
+  /** `pending` = waiting for a human; absent on auto-scored questions. */
+  gradingStatus?: 'pending' | 'graded';
   isMarkedForReview: boolean;
   status: 'not_visited' | 'not_answered' | 'answered' | 'marked_for_review' | 'answered_and_marked';
   timeSpentSeconds: number;
@@ -691,6 +709,13 @@ export interface TestAttempt {
    * analysis section simply missing with no explanation.
    */
   aiAnalysisError?: string;
+  /**
+   * Subjective grading state of the whole attempt:
+   *   none     no subjective question in the paper
+   *   pending  at least one written answer has no confirmed mark
+   *   graded   a teacher has confirmed every written answer
+   */
+  gradingStatus?: 'none' | 'pending' | 'graded';
   /** Explicit preview data; never counted as this user's progress or analytics. */
   isSample?: boolean;
 }
@@ -731,6 +756,16 @@ export interface SyllabusChapter {
   expectedQuestions?: number;
   targetExam?: string;
   exams?: string[];
+  /**
+   * NULL/absent = the shared platform (NCERT) syllabus. A school that edits a
+   * default chapter stores a COPY under its own id, so no other school's
+   * curriculum changes (migration 20261021150000).
+   */
+  institutionId?: string | null;
+  /** Topic-level rows, when a flat chapter row is not fine-grained enough. */
+  parentId?: string | null;
+  /** Set on a school's copy: the default chapter it was created from. */
+  sourceChapterId?: string;
 }
 
 export interface DailyGoal {
