@@ -340,6 +340,15 @@ export async function uploadChatFile(file: File): Promise<UploadResult> {
   const invalid = validateUploadFile(file);
   if (invalid) return { ok: false, error: invalid };
 
+  // A doubt-chat video is often 5–10 MB: above Vercel's 4.5 MB function-body
+  // cap, so the legacy multipart path cannot carry it. Route big attachments
+  // through the same presigned direct upload the books use. `uploadDirectFile`
+  // only falls back to THIS function for files below the threshold, so there
+  // is no recursion.
+  if (serverDataPlaneAvailable() && file.size > DIRECT_UPLOAD_THRESHOLD) {
+    return uploadDirectFile(file, { scope: 'chat' });
+  }
+
   if (serverDataPlaneAvailable()) {
     try {
       const form = new FormData();

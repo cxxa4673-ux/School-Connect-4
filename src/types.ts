@@ -485,6 +485,26 @@ export interface Question {
   /** Optional class level tag (e.g. 'Class 10', 'Class 12') for class-scoped filtering. */
   standardClass?: string;
   classLevel?: string;
+  /**
+   * Whose bank this row lives in (migration 20261021150000).
+   *
+   *   platform     the paid platform bank — admin console + student practice,
+   *                never a school's picker
+   *   institution  a school's own bank, shared with that school's faculty
+   *   teacher      an independent teacher's own rows
+   *
+   * Optional because rows written before the column existed have no value;
+   * `questionScopeOf()` derives one from the author instead of guessing
+   * "platform", which would hand a school the paid bank.
+   */
+  ownerScope?: 'platform' | 'institution' | 'teacher';
+  ownerId?: string;
+  institutionId?: string;
+  /** Canonical syllabus link; the text `chapter`/`topic` stay for display. */
+  chapterId?: string;
+  topicId?: string;
+  source?: 'authored' | 'import' | 'pyq';
+  contentHash?: string;
 }
 
 /** An image attached to an AI chat message (base64 data + MIME type). */

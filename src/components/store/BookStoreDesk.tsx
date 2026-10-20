@@ -43,6 +43,7 @@ import {
 import { buildUpiCheckoutFromNote } from '../../services/payments/adapters/upi';
 import { StaggerItem, StaggerList } from '../ui/animations';
 import { StoreSellerDesk } from './StoreSellerDesk';
+import { PurchasedShelf } from './PurchasedShelf';
 import {
   BookOpen,
   ChevronDown,
@@ -610,6 +611,10 @@ export const BookStore: React.FC = () => {
           {visible.length} material{visible.length === 1 ? '' : 's'} · {ownedIds.length} aapke paas
         </p>
       </section>
+
+      {/* Purchases whose listing is gone: rendered from entitlements, not from
+          the catalogue, so a deleted listing cannot remove a paid book. */}
+      <PurchasedShelf catalogueIds={marketplaceItems.map((item) => item.id)} />
 
       {/* Selling lives in the store it publishes into. */}
       <StoreSellerDesk />

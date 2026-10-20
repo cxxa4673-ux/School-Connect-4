@@ -10,6 +10,7 @@ import {
 } from '../../lib/examCatalog';
 import { setLibraryManageIntent } from '../../lib/libraryFocus';
 import { QuestionPicker } from '../teacher/QuestionPicker';
+import { pickerQuestions } from '../../lib/questionScope';
 
 /* -------------------------------------------------------------------------- *
  * Field vocabulary (redesign 2026-10-02)
@@ -309,8 +310,21 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
    * screen listing them — hence nowhere to edit or withdraw one. The list is now
    * kept and rendered in the "My Question Bank" tab.
    */
-  const myQuestionList = questions.filter(
-    (q) => q.authorId === currentUser.id || q.teacherId === currentUser.id,
+  /**
+   * The rows this teacher may put in a paper: their own, plus their school's
+   * shared bank. The platform bank is deliberately NOT here — a school's seat
+   * licence must never turn paid platform questions into free ones
+   * (src/lib/questionScope.ts states the rule; the server's trigger and a
+   * RESTRICTIVE RLS policy enforce it).
+   */
+  const myQuestionList = React.useMemo(
+    () =>
+      pickerQuestions(questions, {
+        id: currentUser.id,
+        institutionId: currentUser.institutionId,
+        role: currentUser.role,
+      }),
+    [questions, currentUser.id, currentUser.institutionId, currentUser.role],
   );
   const myQuestions = myQuestionList.length;
 

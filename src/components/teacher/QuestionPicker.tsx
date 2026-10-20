@@ -1,6 +1,7 @@
 import React from 'react';
 import { Shuffle, Sparkles, Wand2 } from 'lucide-react';
 import type { ExamType, Question, SubjectName, SyllabusChapter } from '../../types';
+import { chapterCoverage, emptyChapters } from '../../lib/questionScope';
 import {
   AUTHORABLE_TYPES,
   QUESTION_CLASSES,
@@ -92,6 +93,8 @@ export const QuestionPicker: React.FC<QuestionPickerProps> = ({
   const [search, setSearch] = React.useState('');
   const [randomCount, setRandomCount] = React.useState('20');
   const [writing, setWriting] = React.useState(openAuthoring);
+  /** Which chapter the form should pre-fill, when opened from a coverage gap. */
+  const [writingChapter, setWritingChapter] = React.useState<string | null>(null);
   const [importing, setImporting] = React.useState(false);
   const [showAllChapters, setShowAllChapters] = React.useState(false);
 
@@ -119,6 +122,15 @@ export const QuestionPicker: React.FC<QuestionPickerProps> = ({
     () => facetCounts(questions, filters, chapterIndex),
     [questions, filters, chapterIndex],
   );
+
+  /**
+   * "What is missing?" — per syllabus chapter, how many questions exist.
+   * Empty chapters come first because that IS the authoring to-do list; the
+   * chips below open the form pre-filled with that chapter instead of making a
+   * teacher retype a name the syllabus already knows.
+   */
+  const coverage = React.useMemo(() => chapterCoverage(questions, syllabus), [questions, syllabus]);
+  const gaps = React.useMemo(() => emptyChapters(coverage).slice(0, 6), [coverage]);
 
   /**
    * Selected rows are pinned; the rest fill the remaining budget.
@@ -246,14 +258,17 @@ export const QuestionPicker: React.FC<QuestionPickerProps> = ({
       {writing && (
         <TeacherQuestionComposer
           defaultSubject={subject === 'All' ? defaultSubject : subject}
-          defaultChapter={chapters.length === 1 ? chapters[0] : defaultChapter}
+          defaultChapter={writingChapter || (chapters.length === 1 ? chapters[0] : defaultChapter)}
           defaultClass={classLevel || defaultClass}
           chapterOptions={chapterOptions}
           existing={questions}
           examType={examType}
           authorId={authorId}
           authorName={authorName}
-          onCancel={() => setWriting(false)}
+          onCancel={() => {
+            setWriting(false);
+            setWritingChapter(null);
+          }}
           onCreated={(question) => {
             onCreate(question);
             onFlash?.(`“${question.questionText.replace(/<[^>]*>/g, ' ').slice(0, 40)}…” added to your bank and to this paper.`);
@@ -352,6 +367,25 @@ export const QuestionPicker: React.FC<QuestionPickerProps> = ({
                 onClick={() => setTopics((prev) => toggleIn(prev, entry.value))}
               >
                 {entry.value} · {entry.count}
+              </Chip>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {gaps.length > 0 && (
+        <div>
+          <span className={LABEL}>No question yet in these syllabus chapters</span>
+          <div className="cbt-chip-row">
+            {gaps.map((gap) => (
+              <Chip
+                key={gap.chapter}
+                onClick={() => {
+                  setWritingChapter(gap.chapter);
+                  setWriting(true);
+                }}
+              >
+                {gap.chapter} · write
               </Chip>
             ))}
           </div>

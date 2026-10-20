@@ -18,6 +18,7 @@
  */
 
 import type { Question } from '../types';
+import { questionFingerprint } from './questionBank';
 
 /** One question as it came out of the paper, before a teacher confirms it. */
 export interface ParsedQuestion {
@@ -359,6 +360,14 @@ export function toQuestion(
     authorId: meta.authorId,
     teacherId: meta.authorId,
     authorName: meta.authorName,
+    // Imported rows are marked as such and carry the same dedupe hash the
+    // authoring form writes, so re-importing the same paper is recognisable.
+    source: 'import' as const,
+    contentHash: questionFingerprint({
+      questionText: parsed.stem,
+      options,
+      questionType: isNumerical ? 'numerical' : isMulti ? 'multi_correct' : 'single_correct',
+    }),
   } as Question;
 }
 

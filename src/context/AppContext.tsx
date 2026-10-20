@@ -99,6 +99,7 @@ import {
 import { dropRetiredRecords } from '../lib/retiredContent';
 import { deriveAvailableExams } from '../lib/examCatalog';
 import { hydrateSyllabusChapter, mergePublishedSyllabus } from '../lib/syllabusHydration';
+import { canManageQuestion, scopeQuestion } from '../lib/questionScope';
 import { UpsertResult } from '../services/dataService';
 import { mergeRemoteMessages } from '../lib/chatMerge';
 import { chatPollIntervalMs, chatRealtimeHealth, type ChatStreamStatus } from '../lib/chatPolling';
@@ -6333,7 +6334,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   };
 
   const addNewQuestion = (q: Question) => {
-    setQuestions((prev) => [q, ...prev]);
+    // Stamp the BANK the row belongs to before it is stored. The server's
+    // trigger is authoritative (migration 20261021150000), but a local/demo
+    // session has no trigger, and the picker's "whose question is this?" test
+    // must behave identically in both. Platform scope is never set here — only
+    // the admin importer, which runs as the service role, may write it.
+    setQuestions((prev) => [scopeQuestion(q, currentUser) as Question, ...prev]);
   };
 
   /**
@@ -6346,9 +6352,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
    * rule `deleteTest` already applies.
    */
   const ownsQuestion = (q: Question): boolean =>
-    q.authorId === currentUser.id ||
-    q.teacherId === currentUser.id ||
-    currentUser.role === 'institution_admin';
+    canManageQuestion(q, {
+      id: currentUser.id,
+      institutionId: currentUser.institutionId,
+      role: currentUser.role,
+    });
 
   // FIX(T-001): edit an owned question. Mutating `questions` state is enough to
   // persist — the existing `upsertCollection('questions', questions)` effect

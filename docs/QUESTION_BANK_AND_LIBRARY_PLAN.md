@@ -419,7 +419,31 @@ action on a live paper calls `duplicateTest`, which copies it into a fresh draft
 with no attempts, no schedule and no audience. The original, and the results
 students already received against it, cannot be rewritten.
 
-Still open: Phase B (syllabus ids + `institution_id` on rows) and the rest of
-Phase D (version pinning / entitlement snapshots beyond the retention rule). The chat
-attachment path still uses `/api/uploads` under 4.5 MB — that is fine for a voice
-note, and it is the fallback `uploadDirectFile` uses when presigning is unavailable.
+**Phase B — bank ownership and syllabus as the spine.** Every question now belongs to
+one of three banks (`platform` / `institution` / `teacher`) and carries
+`institution_id`, `chapter_id`, `topic_id`, `source` and `content_hash`
+(migration `20261021150000`). A trigger stamps ownership from the author's profile —
+a client cannot file its rows into the platform bank — and a RESTRICTIVE RLS policy
+hides another school's rows. `src/lib/questionScope.ts` is the same rule on the client:
+the picker lists the teacher's own rows plus their school's, and never the platform
+bank. That is the standing constraint, now enforced in data rather than prose. The
+picker also shows **coverage**: syllabus chapters with zero questions, one click from a
+pre-filled form.
+
+**Phase D — entitlements.** `entitlements` (user, item, order, pinned version, title
+snapshot) is written when an order becomes paid (`grantEntitlement` in the payment
+routes, idempotent), backfilled from past paid orders, and read into
+`<PurchasedShelf>`. "Meri Library — no longer in the store" renders a deleted
+listing's book from that snapshot, with `contentUrlFor` still resolving the private
+file. A refund remains an admin action, only when retention is impossible.
+
+**Also closed:** chat attachments larger than Vercel's 4.5 MB cap now use the same
+presigned direct upload as books; authored and imported questions carry a
+`content_hash` for literal-duplicate detection at rest.
+
+Still open (deliberately, not forgotten): the syllabus **mapping report** (fuzzy match
+of existing free-text chapters to canonical ids, one click each), copy-on-write of a
+default chapter into a school-owned row from the syllabus studio, and the subjective
+grading queue / OCR fallback in Phase E — OCR needs a provider decision and a
+subjective question type would touch the scoring engine, so neither belongs in this
+pass.

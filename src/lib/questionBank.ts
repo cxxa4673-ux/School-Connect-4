@@ -454,6 +454,15 @@ export function buildQuestion(
     teacherId: meta.authorId,
     ...(meta.authorName ? { authorName: meta.authorName } : {}),
     ...(draft.standardClass ? { standardClass: draft.standardClass } : {}),
+    // Dedupe at rest: the same normalised stem + options has one hash, so the
+    // database (and the importer) can find a literal duplicate without
+    // re-reading every row through a similarity pass.
+    contentHash: questionFingerprint({
+      questionText: clean.questionText,
+      options: clean.options,
+      questionType: draft.questionType,
+    }),
+    source: 'authored' as const,
   } as Question;
 }
 
