@@ -161,6 +161,19 @@ Do alag cheezein hain — pehle ye pata karo kaunsi hai:
    par `[Security] framing: configured …` log hota hai. Default se kuch nahi
    badalta: bina config ke production same-origin-only hi rehta hai.
 
+**Vercel par pehle ye check karo:** `https://<domain>/api/health` kholo. Usme
+`build.commit` + `build.branch` likha hota hai — yahi batata hai kaunsa commit
+live hai. `build.commit: null` = ye deployment Vercel ka nahi hai (local/Docker).
+Isi response me `security.framing` bhi hota hai (`default` / `configured` /
+`preview` / `development`).
+
+> ⚠️ `vercel.json` ke `headers` me **kabhi** `X-Frame-Options` ya
+> `frame-ancestors` mat daalo. Wahan ke headers har deployment (preview samet)
+> par lagte hain aur static HTML kabhi Express se guzarta nahi, isliye wo
+> hamesha ke liye previews block kar dega — wahi "refused to connect" jo yahan
+> fix hua hai. Static HTML ke liye sirf `nosniff` / `Referrer-Policy` /
+> `Permissions-Policy` set hain.
+
 ### AI (study tools / doubt chat)
 
 ```env

@@ -2000,6 +2000,21 @@ app.get('/api/health', (req: Request, res: Response) => {
     environment: IS_PROD ? 'production' : 'development',
     timestamp: new Date().toISOString(),
     correlationId: (req as AuthedRequest).correlationId,
+    // WHICH build is answering. When someone says "the preview is blocked" or
+    // "it still shows the old app", this answers it in one request instead of
+    // opening the Vercel dashboard: Vercel injects these at build time, so a
+    // null commit means the deployment is not on Vercel at all.
+    build: {
+      commit: (process.env.VERCEL_GIT_COMMIT_SHA || '').trim().slice(0, 7) || null,
+      branch: (process.env.VERCEL_GIT_COMMIT_REF || '').trim() || null,
+      vercelEnv: (process.env.VERCEL_ENV || '').trim() || null,
+    },
+    // The framing policy this process actually chose, so "can this be framed?"
+    // is checkable without reading response headers.
+    security: {
+      framing: FRAME_POLICY.reason,
+      frameAncestors: FRAME_POLICY.ancestors,
+    },
     ai: aiProviderStatus(),
     queue: jobQueue.getStats(),
   });
