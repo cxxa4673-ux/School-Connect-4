@@ -42,7 +42,7 @@ const NAME = 'Tabs Teacher';
 const TABS: Array<{ id: string; match: RegExp }> = [
   { id: 'overview', match: /^Dashboard/i },
   { id: 'batches', match: /^My Batches/i },
-  { id: 'create-test', match: /^Create Test\b/i },
+  { id: 'create-test', match: /^CBT Studio\b/i },
   { id: 'gradebook', match: /^Gradebook/i },
   { id: 'attendance', match: /^Attendance/i },
   { id: 'assignments', match: /^Assignments/i },
@@ -343,8 +343,8 @@ describe('Phase 11 — the surfaces no route reaches', () => {
     // Question authoring and the standalone bank are admin surfaces now, so
     // this phase sweeps the panels a teacher still owns without seeded
     // content: the composer (empty picker) and the Book Store's sell desk.
-    const ctTab = findBtn(/^Create Test\b/i);
-    expect(ctTab, 'the Create Test tab must exist').toBeTruthy();
+    const ctTab = findBtn(/^CBT Studio\b/i);
+    expect(ctTab, 'the CBT Studio tab must exist').toBeTruthy();
     fireEvent.click(ctTab!);
     await settle(900);
     auditSurface('teacher-portal#create-test:empty');

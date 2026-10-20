@@ -72,7 +72,7 @@ describe('teacher portal — Gradebook shell', () => {
 
     const screens: Array<[RegExp, RegExp]> = [
       [/My Batches/i, /My batches\./i],
-      [/Create Test/i, /Create a test\./i],
+      [/CBT Studio/i, /CBT Studio\./i],
       [/Gradebook/i, /The gradebook\./i],
       [/Attendance/i, /Attendance register\./i],
       [/Assignments/i, /Assignments & rubric\./i],
@@ -106,7 +106,6 @@ describe('teacher portal — Gradebook shell', () => {
     // tracker stays.
     const destinations = [
       'Chat',
-      'My Tests',
       'Syllabus tracker',
       'Library',
       'Meri Books / Bikri',

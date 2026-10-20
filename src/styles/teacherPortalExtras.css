@@ -1838,3 +1838,76 @@
      must not leave a fixed rail swallowing taps meant for the content. */
   .gb-portal .sidebar.is-open { overscroll-behavior: contain; }
 }
+
+/* ------------------------------------------------------------------
+ * CBT Studio — the paper room (compose / material / published)
+ *
+ * Scoped to .gb-portal on purpose: the student feed and the campus tab reuse
+ * the same chips and cards through their own global classes, so a bare
+ * `.cbt-*` rule could leak into another role's screen.
+ * ------------------------------------------------------------------ */
+.gb-portal .cbt-chip-row{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.35rem;
+}
+.gb-portal .cbt-chip-row .chip{ cursor: pointer; }
+.gb-portal .cbt-actions{
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  margin-top: 0.5rem;
+}
+.gb-portal .cbt-actions .btn{ display: inline-flex; align-items: center; gap: 0.4rem; }
+.gb-portal .cbt-audience-line{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem;
+  align-items: baseline;
+  padding: 0.7rem 0.9rem;
+  border-radius: 12px;
+  background: var(--surface-2, #f4f1e9);
+  border: 1px solid var(--line-soft, #e3ded1);
+  font-size: 0.85rem;
+}
+.gb-portal .cbt-paper-list{ display: grid; gap: 0.85rem; }
+.gb-portal .cbt-paper-head{
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+.gb-portal .cbt-preflight{
+  border-left: 3px solid #b4451f;
+  background: #fdf3ee;
+  border-radius: 10px;
+  padding: 0.7rem 0.9rem;
+  font-size: 0.84rem;
+}
+.gb-portal .cbt-preflight ul{ margin: 0.35rem 0 0; padding-left: 1.1rem; }
+.gb-portal .cbt-auto-row{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 0.6rem;
+  align-items: end;
+  margin: 0.5rem 0 0.75rem;
+}
+.gb-portal .cbt-import-row{
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--line-soft, #e3ded1);
+}
+.gb-portal .cbt-import-report{
+  margin-top: 0.5rem;
+  font-size: 0.82rem;
+  display: grid;
+  gap: 0.15rem;
+}

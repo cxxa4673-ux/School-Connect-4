@@ -463,7 +463,7 @@ describe('Teacher account — Phase 7: definitive structural checks', () => {
     // lookup would be searching a sidebar that is no longer on screen.
     const order: Array<[RegExp, string]> = [
       [/^Dashboard/, 'teacher-portal'],
-      [/^Syllabus tracker/, 'syllabus'], [/^My Tests/, 'create-test'],
+      [/^Syllabus tracker/, 'syllabus'], [/^CBT Studio/, 'create-test'],
       [/^AI Tools/, 'ai-tools'], [/^Discussion Forum/, 'forum'],
       [/^Chat$/, 'doubt-chat'],
     ];

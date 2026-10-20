@@ -7902,6 +7902,27 @@ app.post('/api/tests/:testId/submit', requireAppAuth, submitLimiter, async (req:
     if (profileError || !profile) {
       return res.status(503).json({ evaluated: false, code: 'ATTEMPT_SAVE_FAILED', message: 'Your profile could not be loaded. Your answers are kept on this device; please retry.' });
     }
+    // Attempt policy (migration 20261020110000). `max_attempts` 0 = unlimited,
+    // which is what every paper written before the migration has. A retry of
+    // the SAME sitting must not be refused, so the already-stored id is checked
+    // before the count decides anything.
+    const maxAttemptsRaw = Number((testMeta as any)?.max_attempts);
+    if (Number.isFinite(maxAttemptsRaw) && maxAttemptsRaw > 0) {
+      const { data: mine } = await supabase
+        .from('test_attempts')
+        .select('id')
+        .eq('test_id', testId)
+        .eq('user_id', userId);
+      const rows = Array.isArray(mine) ? mine : [];
+      const alreadyStored = rows.some((row: any) => String(row?.id) === attemptId);
+      if (!alreadyStored && rows.length >= maxAttemptsRaw) {
+        return res.status(409).json({
+          evaluated: false,
+          code: 'ATTEMPTS_EXHAUSTED',
+          message: `This paper allows ${maxAttemptsRaw} attempt${maxAttemptsRaw === 1 ? '' : 's'} — you have already used ${rows.length}.`,
+        });
+      }
+    }
     const questionResponses = submittedResponses(qRows, responses, perQuestion);
     const { error: saveError } = await supabase.from('test_attempts').upsert({
       id: attemptId, test_id: testId, test_title: testMeta?.title || 'Completed test',

@@ -12,9 +12,18 @@ import {
 import { PageLoadFade, StaggerList, StaggerItem } from '../ui/animations';
 
 import { Pager } from '../ui/Pager';
+import { Button } from '../ui/Button';
 import { useClientPage } from '../../lib/useClientPage';
 import { examMatches } from '../../lib/pyqExamMatch';
 import { isSchoolLinked, testFeedFor, type TestFeedSource } from '../../lib/trackRules';
+import {
+  attemptsLabel,
+  attemptsLeft,
+  audienceLabel,
+  audienceReasonText,
+  paperStatus,
+  resolveAudience,
+} from '../../lib/testAudience';
 
 /**
  * The test catalogue is TWO feeds, and they must not be merged.
@@ -31,7 +40,17 @@ import { isSchoolLinked, testFeedFor, type TestFeedSource } from '../../lib/trac
  * asks `trackRules.testFeedFor` for the one this account belongs to.
  */
 export const TestSeriesList: React.FC<{ source?: TestFeedSource }> = ({ source }) => {
-  const { tests, startCBTTest, currentUser, currentExam, setCurrentView, testPaperNotice, clearTestPaperNotice } = useApp();
+  const {
+    tests,
+    startCBTTest,
+    currentUser,
+    currentExam,
+    setCurrentView,
+    testPaperNotice,
+    clearTestPaperNotice,
+    institution,
+    testAttempts,
+  } = useApp();
   // NH4: a parent can open this screen via URL even though it is not in the
   // sidebar — the old Start buttons silently bounced back to the dashboard.
   const isParent = currentUser.role === 'parent';
@@ -42,6 +61,56 @@ export const TestSeriesList: React.FC<{ source?: TestFeedSource }> = ({ source }
   // `!!institutionId && !== 'indep'` copy of it.
   const affiliated = isSchoolLinked(currentUser);
   const feed: TestFeedSource = source ?? testFeedFor(currentUser);
+
+  /*
+   * WHO MAY SEE WHICH PAPER — `src/lib/testAudience.ts`, not this file.
+   *
+   * A paper can target a class and, inside it, specific batches (12A but not
+   * 12B) or a batch the campus admin assigned it to. Before this, the feed only
+   * matched `institutionId` (and a `standardClass` that the database never
+   * stored), so every batch saw every paper.
+   */
+  const viewerBatches = React.useMemo(() => {
+    const fromProfile = Array.isArray(currentUser.enrolledBatches) ? [...currentUser.enrolledBatches] : [];
+    const roster = Array.isArray(institution?.enrolledStudents) ? institution.enrolledStudents : [];
+    const code = String(currentUser.schoolConnectId || '').trim().toUpperCase();
+    for (const row of roster) {
+      if (!row?.batchId) continue;
+      if (code && String(row.studentId || '').trim().toUpperCase() === code && !fromProfile.includes(row.batchId)) {
+        fromProfile.push(row.batchId);
+      }
+    }
+    return fromProfile;
+  }, [currentUser.enrolledBatches, currentUser.schoolConnectId, institution?.enrolledStudents]);
+
+  const viewer = {
+    id: currentUser.id,
+    role: currentUser.role,
+    institutionId: currentUser.institutionId,
+    standardClass: currentUser.standardClass,
+    schoolConnectId: currentUser.schoolConnectId,
+    batchIds: viewerBatches,
+  };
+
+  /** Batches the campus admin explicitly assigned this paper to. */
+  const assignedBatchesFor = (testId: string): string[] =>
+    (Array.isArray(institution?.batches) ? institution.batches : [])
+      .filter((batch) => Array.isArray(batch.assignedTests) && batch.assignedTests.includes(testId))
+      .map((batch) => batch.id);
+
+  /** Only a student is gated by the new rule; staff/parent paths are unchanged. */
+  const canSee = (test: (typeof tests)[number]): boolean => {
+    if (currentUser.role !== 'student') return true;
+    return resolveAudience({
+      paper: test,
+      viewer,
+      assignedBatchIds: assignedBatchesFor(test.id),
+    }).visible;
+  };
+
+  /** How many attempts this student has already recorded for a paper. */
+  const attemptsUsed = (testId: string): number =>
+    (testAttempts || []).filter((attempt) => attempt.testId === testId && attempt.userId === currentUser.id).length;
   const [searchQuery, setSearchQuery] = useState('');
 
   const isOwnInstitutionTest = (t: (typeof tests)[number]) =>
@@ -50,6 +119,7 @@ export const TestSeriesList: React.FC<{ source?: TestFeedSource }> = ({ source }
     Boolean(t.standardClass && currentUser.standardClass && t.standardClass === currentUser.standardClass);
 
   const feedScope = (t: (typeof tests)[number]) => {
+    if (!canSee(t)) return false;
     if (feed === 'school') return isOwnInstitutionTest(t) || matchesClass(t);
     if (feed === 'prep') return examMatches(t.targetExam, currentExam);
     return examMatches(t.targetExam, currentExam) || isOwnInstitutionTest(t) || matchesClass(t);
@@ -241,6 +311,15 @@ export const TestSeriesList: React.FC<{ source?: TestFeedSource }> = ({ source }
           // the author and staff preview it as before (see lib/testEmbargo).
           const locked = isTestEmbargoed(test, currentUser);
           const opensAt = embargoOpensAt(test);
+          // Lifecycle + attempt policy (migration 20261020110000). A closed
+          // paper stays on the card with its reason; it just cannot be started.
+          const status = paperStatus(test);
+          const closeMs = test.closesAt ? Date.parse(test.closesAt) : NaN;
+          const closed = status === 'closed' || (Number.isFinite(closeMs) && closeMs < Date.now());
+          const used = attemptsUsed(test.id);
+          const left = attemptsLeft(test.maxAttempts, used);
+          const exhausted = left !== null && left <= 0;
+          const scopeLabel = audienceLabel(test, (id) => institution?.batches?.find((b) => b.id === id)?.name);
           return (
             <StaggerItem key={test.id} className="h-full">
             <article className="class-card h-full flex flex-col justify-between gap-4">
@@ -253,6 +332,9 @@ export const TestSeriesList: React.FC<{ source?: TestFeedSource }> = ({ source }
                 </div>
 
                 <h3 className="class-name leading-snug">{test.title}</h3>
+                {scopeLabel && (
+                  <p className="class-meta" data-testid="paper-scope">{scopeLabel}</p>
+                )}
                 {affiliated && (
                   <div className="flex flex-wrap gap-2">
                     {test.institutionId === currentUser.institutionId && (
@@ -285,7 +367,27 @@ export const TestSeriesList: React.FC<{ source?: TestFeedSource }> = ({ source }
                   </div>
                 </div>
 
-                {locked && opensAt !== null ? (
+                {closed ? (
+                  <Button
+                    variant="secondary"
+                    fullWidth
+                    disabled
+                    title={audienceReasonText('closed')}
+                  >
+                    <Lock className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>Closed</span>
+                  </Button>
+                ) : exhausted ? (
+                  <Button
+                    variant="secondary"
+                    fullWidth
+                    disabled
+                    title={`This paper allows ${test.maxAttempts} attempt${test.maxAttempts === 1 ? '' : 's'} and you have used them.`}
+                  >
+                    <Lock className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>All attempts used</span>
+                  </Button>
+                ) : locked && opensAt !== null ? (
                   <button
                     type="button"
                     disabled
@@ -304,6 +406,9 @@ export const TestSeriesList: React.FC<{ source?: TestFeedSource }> = ({ source }
                     <Play className="w-3.5 h-3.5" aria-hidden="true" />
                     <span>Start CBT Test</span>
                   </button>
+                )}
+                {!closed && !exhausted && attemptsLabel(test.maxAttempts, used) && (
+                  <p className="class-meta text-center mt-1">{attemptsLabel(test.maxAttempts, used)}</p>
                 )}
               </div>
             </article>

@@ -238,6 +238,11 @@ export const WRITABLE_COLUMNS: Record<CollectionKey, string[]> = {
     'subject', 'chapter', 'year', 'questions', 'instructions', 'authorName',
     'authorId', 'institutionId', 'isPublic', 'difficulty', 'attemptsCount',
     'avgScore', 'createdAt', 'seriesTitle', 'scheduledAt',
+    // CBT Studio (migration 20261020110000): class + batch targeting and the
+    // draft/published/closed lifecycle. Without these in the allow-list the
+    // composer's choices were dropped on write — the bug the migration fixes.
+    'standardClass', 'classLevel', 'batchIds', 'status',
+    'closesAt', 'maxAttempts', 'audienceNote',
     // M1: the authoritative marking scheme (submit scores from these columns).
     'marksPerQuestion', 'negativeMarks',
   ],
@@ -2346,6 +2351,14 @@ export async function fetchTestPaper(testId: string): Promise<TestPaperResult> {
         opensAt: lockedUntil,
         message: `This paper opens on ${new Date(lockedUntil).toLocaleString()}.`,
       };
+    }
+    // Lifecycle refusals (migration 20261020110000) carry their own sentence,
+    // so a student is told the truth instead of "no access".
+    if (/paper_closed/i.test(error.message || '')) {
+      return { ok: false, reason: 'denied', message: 'This paper has closed. Your earlier attempts are in My Tests History.' };
+    }
+    if (/paper_not_published/i.test(error.message || '')) {
+      return { ok: false, reason: 'denied', message: 'This paper has not been published yet.' };
     }
     if (/not_allowed|not_signed_in|permission denied/i.test(error.message || '')) {
       return { ok: false, reason: 'denied', message: 'You do not have access to this paper.' };

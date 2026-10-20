@@ -41,7 +41,7 @@ export interface TeacherDoubt {
 const TAB_LABELS: Record<TeacherTab, string> = {
   overview: 'Dashboard',
   batches: 'My Batches',
-  'create-test': 'Create Test',
+  'create-test': 'CBT Studio',
   gradebook: 'Gradebook',
   attendance: 'Attendance',
   assignments: 'Assignments',
@@ -729,12 +729,16 @@ const TeacherPortalShell: React.FC<TeacherPortalShellProps> = ({
                   A school teacher's composer reads their OWN published
                   questions, so a browse-the-world tab would be a screen with
                   no use on this desk. */}
+              {/* ONE entry. "Create Test" and "My Tests" both opened this same
+                  screen (`go('create-test')`), so the rail offered the same
+                  destination twice. They are now the CBT Studio: compose, upload
+                  material and read results in one place. */}
               <SideLink
                 active={activeView ? false : activeTab === 'create-test'}
-                label="Create Test"
+                label="CBT Studio"
                 icon="createTest"
                 onClick={() => go('create-test')}
-                tip="Create test"
+                tip="Compose a CBT, upload material, read results"
               />
               <SideLink
                 active={activeView ? false : activeTab === 'gradebook'}
@@ -790,15 +794,11 @@ const TeacherPortalShell: React.FC<TeacherPortalShellProps> = ({
               {/* The desk is a teaching surface, not a learner one. The PYQ
                   bank and the student mock catalogue (`test-series`) used to
                   sit here and dropped a teacher into "start this JEE mock"
-                  screens; a teacher composes papers in Create Test and reads
-                  previous-year questions while authoring one. */}
-              <SideLink
-                label="My Tests"
-                icon="tests"
-                count={tests.length || null}
-                onClick={() => go('create-test')}
-                tip="The papers you publish, and the composer"
-              />
+                  screens; a teacher composes papers in CBT Studio and reads
+                  previous-year questions while authoring one.
+                  The "My Tests" entry that used to live here opened the same
+                  composer as "Create Test", so it was removed — one paper
+                  room, not two buttons for it. */}
               <SideLink
                 label="Syllabus tracker"
                 icon="syllabus"

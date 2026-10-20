@@ -1,6 +1,10 @@
 # CBT Studio — Teacher, Student aur Institution, teeno ke liye ek hi exam pipeline
 
-> **Status:** plan only. Koi code change nahi hua.
+> **Status (2026-10-20):** Phase 1 + Phase 2 + the upload pane shipped.
+> Migration `supabase/migrations/20261020110000_cbt_audience.sql`
+> (+ paste file `supabase/run-cbt-studio.sql`), `src/lib/testAudience.ts`,
+> `src/lib/cbtPaper.ts`, the single **CBT Studio** rail entry, and the student
+> feed / attempt rules. Phases 3–6 below are still open.
 > **Ek line:** rail ke do duplicate entries ("Create Test" + "My Tests") ko ek
 > **CBT Studio** tab se replace karna, jahan teacher CBT banaye (class-wise +
 > batch-wise), material upload kare, aur results dekhe — aur wahi paper student

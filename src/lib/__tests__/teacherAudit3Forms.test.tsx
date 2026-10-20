@@ -152,9 +152,9 @@ describe('Teacher account — Phase 3: forms, data entry and CRUD', () => {
     // The page prints no second copy of its navigation any more — the rail is
     // the one surface that switches sections, so the sweep looks there.
     const tab = Array.from(document.querySelectorAll<HTMLButtonElement>('.side-link, .seg-btn')).find(
-      (el) => /^Create Test\b/i.test((el.textContent || '').trim()),
+      (el) => /^CBT Studio\b/i.test((el.textContent || '').trim()),
     );
-    expect(tab, 'the Create Test section must exist').toBeTruthy();
+    expect(tab, 'the CBT Studio section must exist').toBeTruthy();
     await act(async () => {
       fireEvent.click(tab!);
       await new Promise((r) => setTimeout(r, 700));

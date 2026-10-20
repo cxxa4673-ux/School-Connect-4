@@ -495,9 +495,9 @@ describe('Teacher account — Phase 2b: navigation itself', () => {
     // syllabus screen is the batch tracker. Nothing a school teacher actually
     // does was dropped.
     const items = [
-      'Dashboard', 'My Batches', 'Create Test',
+      'Dashboard', 'My Batches', 'CBT Studio',
       'Gradebook', 'Attendance', 'Assignments',
-      'Chat', 'My Tests', 'Syllabus tracker', 'Library',
+      'Chat', 'Syllabus tracker', 'Library',
       'Meri Books / Bikri', 'Book Store',
       'Study Groups', 'Discussion Forum', 'AI Tools',
     ];
@@ -511,7 +511,7 @@ describe('Teacher account — Phase 2b: navigation itself', () => {
       const startView: AppView =
         label === 'My Batches' ? 'teacher-portal' : 'teacher-batches';
       const isPortalTab = [
-        'Dashboard', 'My Batches', 'Create Test',
+        'Dashboard', 'My Batches', 'CBT Studio',
         'Gradebook', 'Attendance', 'Assignments',
       ].includes(label);
       await goTo(isPortalTab ? startView : 'teacher-portal');

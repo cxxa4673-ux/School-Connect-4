@@ -1,5 +1,5 @@
 {
-  "src/components/dashboard/TeacherDashboard.tsx": 4,
+  "src/components/dashboard/TeacherDashboard.tsx": 5,
   "src/components/discovery/PublicInstituteProfileViewDesk.tsx": 11,
   "src/components/discovery/PublicInstitutesViewDesk.tsx": 6,
   "src/components/forum/ForumViewDesk.tsx": 19,

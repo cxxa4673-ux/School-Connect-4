@@ -524,6 +524,21 @@ export interface Test {
   standardClass?: string;
   classLevel?: string;
   batchId?: string;
+  /**
+   * Batches this paper targets. Empty/absent = the whole class.
+   * A teacher picks from batches they actually teach; the campus admin's
+   * "Assign CBT Test" adds a batch on the institution side. The one rule that
+   * reads this is `src/lib/testAudience.ts`.
+   */
+  batchIds?: string[];
+  /** draft = not published (author + campus staff only), closed = window over. */
+  status?: 'draft' | 'published' | 'closed';
+  /** End of the window. `scheduledAt` is the start (migration 043 embargo). */
+  closesAt?: string;
+  /** 0 / absent = unlimited. */
+  maxAttempts?: number;
+  /** One line the teacher can leave on a batch-scoped paper. */
+  audienceNote?: string;
   difficulty: 'Easy' | 'Moderate' | 'Challenging';
   /** Marks for a correct answer (default 4, JEE pattern). */
   marksPerQuestion?: number;

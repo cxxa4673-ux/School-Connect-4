@@ -6233,6 +6233,31 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       setTestPaperNotice(embargoMessage(test));
       return;
     }
+    // Lifecycle + attempt policy (migration 20261020110000). Students only —
+    // staff preview is a rehearsal and never counts against the paper.
+    if (currentUser.role === 'student') {
+      if (test.status === 'closed') {
+        setTestPaperNotice('This paper has closed. Earlier attempts are in My Tests History.');
+        return;
+      }
+      const closeMs = test.closesAt ? Date.parse(test.closesAt) : NaN;
+      if (Number.isFinite(closeMs) && closeMs < Date.now()) {
+        setTestPaperNotice('This paper closed on ' + new Date(closeMs).toLocaleString() + '.');
+        return;
+      }
+      const cap = Number(test.maxAttempts);
+      if (Number.isFinite(cap) && cap > 0) {
+        const used = (testAttempts || []).filter(
+          (attempt) => attempt.testId === test.id && attempt.userId === currentUser.id,
+        ).length;
+        if (used >= cap) {
+          setTestPaperNotice(
+            `This paper allows ${cap} attempt${cap === 1 ? '' : 's'} — you have already used ${used}.`,
+          );
+          return;
+        }
+      }
+    }
     setTestPaperNotice(null);
     setActiveTest(test);
     setCurrentView('cbt-engine');

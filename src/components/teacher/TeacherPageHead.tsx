@@ -65,16 +65,16 @@ const copy = (
       };
     case 'create-test':
       return {
-        eyebrow: 'Classroom tests · Compose',
+        eyebrow: 'Classroom tests · Compose & upload',
         title: (
           <>
-            Create a <em>test</em>.
+            CBT <em>Studio</em>.
           </>
         ),
         lede:
           counts.tests === 0
-            ? 'Pick questions from your own bank, set the duration and marks, and publish the first paper to Test Series.'
-            : `${counts.tests} test${counts.tests === 1 ? '' : 's'} published. Compose a new paper or manage the ones already live.`,
+            ? 'Build a paper for your class or for specific batches, upload the material those students need, and publish the first one.'
+            : `${counts.tests} paper${counts.tests === 1 ? '' : 's'} in your studio. Compose a new one, upload material, or read who has sat what.`,
       };
     case 'gradebook':
       return {

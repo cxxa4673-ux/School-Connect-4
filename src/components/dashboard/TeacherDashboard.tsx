@@ -109,6 +109,8 @@ import TeacherAssignments from '../teacher/TeacherAssignments';
 import TeacherPlans from '../teacher/TeacherPlans';
 import TeacherPerformance from '../teacher/TeacherPerformance';
 import TeacherBatches from '../teacher/TeacherBatches';
+import { CbtMaterialPane, CbtPublishedPane } from '../teacher/TeacherCbtStudio';
+import { buildCbtPaper } from '../../lib/cbtPaper';
 
 interface TeacherDashboardProps {
   /**
@@ -639,6 +641,13 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
     'Physics' | 'Chemistry' | 'Mathematics' | 'Biology' | 'Science' | 'All'
   >('Physics');
   const [testClass, setTestClass] = useState<string>('Class 12');
+  // CBT Studio (migration 20261020110000): a paper targets a class AND, when
+  // the teacher wants, specific batches. Empty `batchIds` = the whole class.
+  const [testBatchIds, setTestBatchIds] = useState<string[]>([]);
+  const [testClosesAt, setTestClosesAt] = useState('');
+  const [testMaxAttempts, setTestMaxAttempts] = useState('1');
+  /** Which of the Studio's three panes is open. */
+  const [studioPane, setStudioPane] = useState<'compose' | 'material' | 'published'>('compose');
   const [testVisibility, setTestVisibility] = useState<'school' | 'public'>(
     currentUser.institutionId ? 'school' : 'public',
   );
@@ -692,8 +701,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
     setTimeout(() => setCreateTestMsg(null), ms);
   };
 
-  const handleCreateTest = (e: React.FormEvent) => {
-    e.preventDefault();
+  const submitPaper = (status: 'published' | 'draft') => {
     if (isPublishing) return;
     if (scheduledAt && !Number.isFinite(Date.parse(scheduledAt))) {
       sayTest('error', 'Choose a valid recommended practice date.');
@@ -771,45 +779,35 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
 
     const schoolScopedTest =
       Boolean(currentUser.institutionId) && testVisibility === 'school';
-    const test: Test = {
-      // F11: random suffix — same-ms double submit par bhi id kabhi collide na ho.
+    const test: Test = buildCbtPaper({
       id: `test_fac_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`,
-      title: testTitle.trim(),
-      seriesTitle: seriesTitle.trim() || undefined,
-      scheduledAt: scheduledAt
-        ? new Date(scheduledAt).toISOString()
-        : undefined,
-      durationMinutes: durationNum,
-      totalMarks,
+      title: testTitle,
+      subject: testSubject,
+      standardClass: testClass,
+      batchIds: testBatchIds,
       targetExam: examChoice.exam,
       testType,
-      subject: testSubject,
-      standardClass: testClass || undefined,
-      classLevel: testClass || undefined,
-      institutionId: schoolScopedTest ? currentUser.institutionId : undefined,
-      questions: chosen,
-      // FIX(m7): the instruction list was the same three sentences for every
-      // exam, always claiming there is no negative marking.
-      instructions: [
-        'Read each question carefully.',
-        `Each correct answer carries ${mpqNum} mark${mpqNum === 1 ? '' : 's'}.`,
-        negNum > 0
-          ? `Each wrong answer deducts ${negNum} mark${negNum === 1 ? '' : 's'}.`
-          : 'There is no negative marking in this paper.',
-        `Total: ${chosen.length} questions · ${totalMarks} marks · ${durationNum} minutes.`,
-      ],
-      authorName: currentUser.name,
-      authorId: currentUser.id,
-      difficulty: 'Moderate',
+      seriesTitle,
+      durationMinutes: durationNum,
       marksPerQuestion: mpqNum,
       negativeMarks: negNum,
-      attemptsCount: 0,
-      avgScore: 0,
-    };
+      opensAt: scheduledAt ? new Date(scheduledAt).toISOString() : undefined,
+      closesAt: testClosesAt ? new Date(testClosesAt).toISOString() : undefined,
+      maxAttempts: Number.isFinite(Number(testMaxAttempts)) ? Number(testMaxAttempts) : 0,
+      // The builder writes the marking instructions from these same numbers —
+      // no second copy to drift (that drift was FIX(m7)).
+      questions: chosen,
+      authorId: currentUser.id,
+      authorName: currentUser.name,
+      institutionId: schoolScopedTest ? currentUser.institutionId : undefined,
+      status,
+    });
     createTest(test);
     sayTest(
       'success',
-      `✅ "${test.title}" (${chosen.length} Qs · ${totalMarks} marks) published! Find it in Test Series.${marksNote}`,
+      status === 'draft'
+        ? `"${test.title}" saved as a draft — students cannot see it until you publish it.${marksNote}`
+        : `✅ "${test.title}" (${chosen.length} Qs · ${totalMarks} marks) published! Find it in Test Series.${marksNote}`,
     );
     setTestTitle('');
     setSelectedQuestionIds([]);
@@ -823,6 +821,11 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
       setCreateTestMsg(null);
       setIsPublishing(false);
     }, 4000);
+  };
+
+  const handleCreateTest = (e: React.FormEvent) => {
+    e.preventDefault();
+    submitPaper('published');
   };
 
   /**
@@ -1142,6 +1145,26 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
         {/* Tab: Create Test (compose from question bank) */}
         {!embeddedContent && activeTab === 'create-test' && (
           <div className="gb-stack">
+            {/* One rail entry, three panes. "Create Test" and "My Tests" used
+                to be two buttons for this same screen. */}
+            <div className="seg" role="tablist" aria-label="CBT Studio sections">
+              {([
+                ['compose', 'Banayein'],
+                ['material', 'Upload material'],
+                ['published', `Published (${myTests.length})`],
+              ] as Array<['compose' | 'material' | 'published', string]>).map(([key, label]) => (
+                <Chip
+                  key={key}
+                  selected={studioPane === key}
+                  onClick={() => setStudioPane(key)}
+                >
+                  {label}
+                </Chip>
+              ))}
+            </div>
+
+            {studioPane === 'compose' && (
+            <>
             <div className="gb-row-between">
               <h2 className="card-title gb-form-title">
                 <FileText className="ic" />
@@ -1402,6 +1425,70 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                     </select>
                   </div>
                 )}
+
+                {/* Batch targeting. Unticked = the whole class; ticked = only
+                    those batches (a 12A paper does not reach 12B). The student
+                    feed answers to src/lib/testAudience.ts. */}
+                <div className="gb-col-span-2">
+                  <span className={FIELD_LABEL}>Batches</span>
+                  <p className="gb-field-help">
+                    Leave unticked to give this paper to every student in {testClass || 'the class'}. Ticked
+                    batches only — other batches will not see it.
+                  </p>
+                  {myBatches.length === 0 ? (
+                    <p className="gb-note">No batch is assigned to you yet, so this paper is class-wide.</p>
+                  ) : (
+                    <div className="cbt-chip-row">
+                      {myBatches.map((batch) => {
+                        const on = testBatchIds.includes(batch.id);
+                        return (
+                          <Chip
+                            key={batch.id}
+                            selected={on}
+                            onClick={() =>
+                              setTestBatchIds((prev) =>
+                                prev.includes(batch.id)
+                                  ? prev.filter((id) => id !== batch.id)
+                                  : [...prev, batch.id],
+                              )
+                            }
+                          >
+                            {batch.name}
+                          </Chip>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
+
+                <div>
+                  <label htmlFor="ct-closes" className={FIELD_LABEL}>
+                    Closes at (optional)
+                  </label>
+                  <input
+                    id="ct-closes"
+                    type="datetime-local"
+                    value={testClosesAt}
+                    onChange={(e) => setTestClosesAt(e.target.value)}
+                    className={FIELD}
+                  />
+                  <p className="gb-field-help">After this the paper stays in history but cannot be started.</p>
+                </div>
+
+                <div>
+                  <label htmlFor="ct-attempts" className={FIELD_LABEL}>
+                    Attempts allowed
+                  </label>
+                  <input
+                    id="ct-attempts"
+                    type="number"
+                    min={0}
+                    value={testMaxAttempts}
+                    onChange={(e) => setTestMaxAttempts(e.target.value)}
+                    className={FIELD}
+                  />
+                  <p className="gb-field-help">0 = unlimited. A school CBT is usually 1.</p>
+                </div>
               </div>
 
               <div className="gb-form-grid gb-form-grid-2 mb-4">
@@ -1492,14 +1579,23 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                 </div>
               </div>
 
-              <button
-                type="submit"
-                className="btn btn-accent"
-                disabled={isPublishing}
-                aria-busy={isPublishing || undefined}
-              >
-                {isPublishing ? 'Publishing…' : 'Publish Test to Test Series'}
-              </button>
+              <div className="cbt-actions">
+                <Button
+                  variant="secondary"
+                  disabled={isPublishing}
+                  onClick={() => submitPaper('draft')}
+                >
+                  Save as draft
+                </Button>
+                <button
+                  type="submit"
+                  className="btn btn-accent"
+                  disabled={isPublishing}
+                  aria-busy={isPublishing || undefined}
+                >
+                  {isPublishing ? 'Publishing…' : 'Publish Test to Test Series'}
+                </button>
+              </div>
             </form>
 
             {/* My published tests — the author can withdraw one for real.
@@ -1691,6 +1787,36 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                 </div>
               )}
             </div>
+            </>
+            )}
+
+            {studioPane === 'material' && (
+              <CbtMaterialPane
+                onFlash={(text, kind) => sayTest(kind === 'err' ? 'error' : 'success', text)}
+                chapters={Array.from(
+                  new Set(myQuestionList.map((row) => String(row.chapter || '').trim()).filter(Boolean)),
+                ).sort()}
+                defaultClass={testClass}
+                defaultSubject={
+                  testSubject === 'All' ? 'Physics' : (testSubject as 'Physics' | 'Chemistry' | 'Mathematics' | 'Biology' | 'Science')
+                }
+                materials={marketplaceItems}
+              />
+            )}
+
+            {studioPane === 'published' && (
+              <CbtPublishedPane
+                onFlash={(text, kind) => sayTest(kind === 'err' ? 'error' : 'success', text)}
+                tests={myTests}
+                attempts={testAttempts || []}
+                batches={myBatches}
+                students={myBatchStudents}
+                onEdit={(row) => {
+                  startEditTest(row);
+                  setStudioPane('compose');
+                }}
+              />
+            )}
           </div>
         )}
 
