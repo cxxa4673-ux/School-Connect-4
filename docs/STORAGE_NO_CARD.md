@@ -8,23 +8,57 @@ S3-compatible) jab 1 GB chhota padne lage.
 
 ---
 
-## 1. Aaj kahan khada hai
+## 1. Kaun kya free deta hai (Oct 2026 me check kiya)
 
-| | Supabase Free | Supabase Pro | B2 (no card) | Cloudinary Free |
+| Provider | Card? | Storage | Egress/month | Books ke liye? |
 |---|---|---|---|---|
-| Card chahiye? | **nahi** | haan | **nahi** | **nahi** |
-| Storage | **1 GB** | 100 GB | **10 GB** | 25 credits ≈ 25 GB |
-| Egress / month | **5 GB + 5 GB cached** | 250 + 250 GB | **30 GB** (3× stored) | 25 GB |
-| Pause | 7 din idle = paused | nahi | nahi | nahi |
-| PDF deliver | haan | haan | haan | **free par blocked** (setting se on) |
+| **Supabase Free** (aaj yahi chal raha hai) | nahi | 1 GB | 5 GB + 5 GB cached | Chalta hai, chhota hai |
+| **Backblaze B2** | **nahi** | **10 GB** | **30 GB** (3×) | **Haan — best fit** |
+| **Cloudflare Pages** (static) | nahi | 20,000 files, 25 MiB/file | **unlimited** | Sirf **public** PDFs |
+| ImageKit Free | nahi | 3 GB | 20 GB | Nahi — raw file cap **20 MB** |
+| Cloudinary Free | nahi | ~25 GB (credits) | ~25 GB | Risky — PDF delivery **default blocked** |
+| Firebase Storage | **card (Feb 2026 se)** | — | — | **Nahi** — Spark se hata diya |
+| Storj | nahi | 25 GB sirf **30 din** | 25 GB | Nahi — trial khatam, $5/mo minimum |
+| IDrive e2 | nahi | 10 GB (discontinue/reinstate hua) | 1:1, reports conflicted | Nahi — bharosa nahi |
+| Oracle Always Free | **card** | 200 GB | 10 TB | Achha hota, par card chahiye |
+| R2 | **card** | 10 GB | free | Card aane par |
+
+Do badi baatein jo log miss karte hain:
+
+1. **Firebase ka free Storage khatam ho gaya.** 3 Feb 2026 se Cloud Storage ke
+   liye Blaze (billing = card) chahiye, chahe usage $0 hi rahe. Purane guides
+   jo "5 GB free, no card" kehte hain, wo ab galat hain.
+2. **Storj ka free tier bhi nahi hai** — 25 GB sirf 30 din, uske baad $5/month
+   minimum. "25 GB free" wala number purane articles se aata hai.
+
+Isi liye **B2 hi single best no-card option** hai: permanent 10 GB, 30 GB
+egress, S3 API, signup me card nahi.
 
 Cost agar aage badhna ho: B2 **$0.00695/GB-month** (≈ ₹0.6/GB) — 100 GB ≈
 ₹60/month. Supabase Pro **$25/month** (100 GB storage + 250 GB egress) tab
 zaroori hota hai jab **database** bhi 500 MB ke paas pahunche, sirf files ke
-liye nahi.
+liye nahi. R2 card ke bina nahi; card aane par `docs/R2_SETUP.md`.
 
-> R2 abhi bhi parked hai: Cloudflare card maangta hai (₹ me 3-D Secure, ~$5
-> hold). Jab card aa jaye tab `docs/R2_SETUP.md` follow karna.
+### Sabse sasta "sab kuch free" combo
+
+Ek hi provider sab kuch free nahi deta — par teen free tiers milakar kaafi hai:
+
+```
+Supabase Free   → database + auth + realtime   (500 MB DB, 5 GB egress)
+Backblaze B2    → PAID books, private           (10 GB, 30 GB egress, no card)
+Cloudflare Pages→ PUBLIC content (NCERT/PYQ)    (unlimited bandwidth, no card)
+```
+
+Public PDFs ko private bucket me rakhna hi sabse bada waste hai: NCERT/PYQ
+waise bhi sabke liye khula hai, uspar signed URL ki zaroorat nahi, aur
+Cloudflare Pages static assets **unmetered** deta hai (builds 500/month, per
+file 25 MiB — bade scans ko 2 parts me todna padega). Isse B2 ka 30 GB egress
+sirf **paid** downloads par kharch hota hai.
+
+⚠️ **Pages ki fair-use limit:** Cloudflare ki self-serve terms "mainly bade
+non-HTML files distribute karna" par rok lagati hain. Isliye wahan sirf
+**official public PDFs** (NCERT/PYQ, jo pehle se sabke liye khule hain) rakho —
+apna paid book store nahi. Paid books B2 par hi rahenge.
 
 ## 2. 1 GB ka matlab (asli numbers)
 
@@ -107,6 +141,13 @@ Code side (ek hi file, `src/server/storageUpload.ts`):
   mehnga hai.
 
 ### Jo nahi karna
+- **Firebase Storage** — Feb 2026 se Blaze (card) ke bina bucket hi nahi milta.
+  Migration ka kaam bhi bekar jayega.
+- **Storj** — 30-din trial hai, free tier nahi. 31ve din $5/month minimum.
+- **IDrive e2** — 10 GB free do baar discontinue/reinstate hua hai, aur egress
+  policy par support ke jawab conflicting hain. Production is par nahi.
+- **ImageKit** — 20 GB bandwidth achha hai, par free plan par raw file cap
+  **20 MB** hai: ek bhi scanned textbook fit nahi hota. Images ke liye theek.
 - **Cloudinary** sirf images ke liye theek hai: free account par PDF delivery
   **default band** hoti hai (settings se on ho sakti hai, par naye accounts par
   restriction lagti hai) — book store ka bharosa us par nahi rakhna.
