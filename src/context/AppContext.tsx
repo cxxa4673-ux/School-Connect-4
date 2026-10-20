@@ -537,6 +537,16 @@ interface AppContextType {
   createTest: (test: Test) => void;
   deleteTest: (testId: string) => void;
   /**
+   * Copy a paper into a fresh DRAFT owned by the caller.
+   *
+   * The only way to change a published paper: a live paper already has
+   * recorded attempts scored against its questions, marks and duration, so
+   * editing it would silently rewrite the meaning of results students
+   * already received. "Duplicate & edit" moves the change to a copy and
+   * leaves the original — and its history — untouched.
+   */
+  duplicateTest: (testId: string) => Test | null;
+  /**
    * FIX(T-003): edit a test the current user owns.
    *
    * `deleteTest` existed but there was no update path, so changing a test's
@@ -6484,6 +6494,41 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     logAdminAction('delete_test', 'tests', testId, before, undefined, currentUser.id, currentUser.role);
   };
 
+  /**
+   * Duplicate a test as a private draft.
+   *
+   * Everything that made it a paper is copied (questions, duration, marks,
+   * negative marking, exam, audience scope); everything that belonged to the
+   * ORIGINAL is reset (id, attempt statistics, schedule, published status).
+   * A copy that inherited `attemptsCount` would report a history it never had.
+   */
+  const duplicateTest = (testId: string): Test | null => {
+    const source = tests.find((t) => t.id === testId);
+    if (!source) return null;
+    const isOwner =
+      source.authorId === currentUser.id || currentUser.role === 'institution_admin';
+    if (!isOwner) return null;
+    const copy: Test = {
+      ...source,
+      id: `test-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`,
+      title: `${source.title} (copy)`,
+      status: 'draft',
+      authorId: currentUser.id,
+      authorName: currentUser.name,
+      institutionId: currentUser.institutionId ?? source.institutionId,
+      createdAt: new Date().toISOString(),
+      attemptsCount: 0,
+      avgScore: 0,
+      // A copy is not live: a schedule and an audience would make it appear to
+      // students the moment it is saved.
+      scheduledAt: undefined,
+      closesAt: undefined,
+    };
+    setTests((prev) => [copy, ...prev]);
+    logAdminAction('duplicate_test', 'tests', copy.id, { from: testId, title: source.title }, { title: copy.title }, currentUser.id, currentUser.role);
+    return copy;
+  };
+
   // FIX(T-003): edit an owned test in place. Ownership mirrors deleteTest exactly
   // so the two helpers can never disagree about who may touch a row. Persistence
   // rides the existing `upsertCollection('tests', ...)` effect.
@@ -6498,6 +6543,22 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       target.authorId === currentUser.id ||
       currentUser.role === 'institution_admin';
     if (!isOwner) return false;
+    // A published paper is immutable in the fields that define scoring. The
+    // caller offers "duplicate & edit" instead; allowing this would rewrite
+    // what already-recorded attempts were scored against.
+    if (target.status === 'published') {
+      const paperFields: (keyof Test)[] = [
+        'questions',
+        'questionCount',
+        'durationMinutes',
+        'totalMarks',
+        'negativeMarks',
+        'difficulty',
+        'testType',
+        'targetExam',
+      ];
+      if (paperFields.some((field) => field in patch)) return false;
+    }
     const safe: Partial<Test> = { ...patch };
     delete safe.id;
     delete safe.authorId;
@@ -8536,6 +8597,7 @@ id: uniqueLocalId('msg_ai'),
         importQuestionBank,
         createTest,
         deleteTest,
+        duplicateTest,
         updateTest,
         marketplaceItems: accountDataReady ? marketplaceItems : [],
         addMarketplaceItem,

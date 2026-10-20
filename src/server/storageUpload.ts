@@ -92,13 +92,13 @@ async function planFor(
   const id = callerId(req);
   try {
     const { data } = await client
-      .from('users')
-      .select('subscription_plan, institution_id')
+      .from('profiles')
+      .select('storage_plan, institution_id')
       .eq('id', id)
       .maybeSingle();
     const plan = resolveStoragePlan({
       role,
-      plan: (data as { subscription_plan?: string } | null)?.subscription_plan,
+      plan: (data as { storage_plan?: string } | null)?.storage_plan,
     });
     return {
       plan,

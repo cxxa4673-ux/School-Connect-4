@@ -380,3 +380,46 @@ book.
    revenue.
 3. **Razorpay cut** on a school's bulk purchase (the gateway fee is on the platform,
    not the school) — decide who absorbs it.
+
+---
+
+## 13. Build status (2026-10-20)
+
+Shipped on `arena/3cc4cd2a-school-connect-4`:
+
+**Phase A — authoring and the syllabus picker.** A teacher with an empty bank can now
+write a question (single-correct, multi-correct, assertion–reason, numerical with a
+key + tolerance), see a named duplicate warning, and have it land in the bank *and*
+in the paper being built. The picker filters class → subject → chapter → topic with
+live counts, and two shortcuts exist: "pick N at random" and "auto-paper" (round-robin
+across the chapters in scope). `src/lib/questionBank.ts` holds the logic (35 tests);
+`<QuestionPicker>` and `<TeacherQuestionComposer>` hold the UI (9 tests). The dead
+`handleCreateQuestion` block in the teacher desk — a form no JSX rendered — is gone,
+and `teacher-create-question` now opens the form directly.
+
+**Phase C — direct uploads and the quota ledger.** `POST /api/uploads` cannot carry a
+book: Vercel caps a function body at 4.5 MB on every plan. Uploads now go
+presign → PUT straight to storage → complete, and `storage_objects` is the ledger the
+quota is computed from (`storage_usage_for`). Free 25 MB/file · 100 MB · 10 files;
+paid 60 MB · 1 GB · 100; school 150 MB · 20 GB pool. The same table is what keeps a
+sold book alive: `/api/storage/release` flips a listing's sold objects to `retained`
+instead of deleting them (§4). 19 quota tests.
+
+**Phase E — PDF → questions.** Numbering-based split, options on one line or many,
+key from `Ans.` inline or from a key page, numerical answers read as numbers. A
+question without a key is never guessed: it stays in the in-panel verification queue
+until the teacher sets the key (§7). 21 parser tests + 4 panel tests. Text extraction
+is dynamic-imported `pdfjs-dist`; a scan with no text layer says so instead of
+returning nothing.
+
+**Phase D (partial) — a published paper is immutable.** `updateTest` refuses any
+change to the fields that define scoring (questions, count, duration, marks,
+negative marking, difficulty, type, exam) once a paper is published; the Edit
+action on a live paper calls `duplicateTest`, which copies it into a fresh draft
+with no attempts, no schedule and no audience. The original, and the results
+students already received against it, cannot be rewritten.
+
+Still open: Phase B (syllabus ids + `institution_id` on rows) and the rest of
+Phase D (version pinning / entitlement snapshots beyond the retention rule). The chat
+attachment path still uses `/api/uploads` under 4.5 MB — that is fine for a voice
+note, and it is the fallback `uploadDirectFile` uses when presigning is unavailable.

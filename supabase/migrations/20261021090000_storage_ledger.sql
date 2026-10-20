@@ -62,6 +62,12 @@ CREATE INDEX IF NOT EXISTS storage_objects_owner_sha_idx
 CREATE INDEX IF NOT EXISTS storage_objects_listing_idx
   ON storage_objects (listing_id) WHERE listing_id IS NOT NULL;
 
+-- Which allowance an account is on. NULL = derive from the role (a teacher is
+-- 'free', an institution admin draws on the school pool). Set to 'paid' when a
+-- teacher buys the larger tier; the server reads this column, the browser never
+-- decides its own quota.
+ALTER TABLE profiles ADD COLUMN IF NOT EXISTS storage_plan text;
+
 -- ----------------------------------------------------------------------------
 -- Usage, as the server reads it. A security-definer function so the number is
 -- computed on the database side and cannot be nudged by a client-supplied
@@ -94,7 +100,8 @@ ALTER TABLE storage_objects ENABLE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS "storage_objects_select_own" ON storage_objects;
 CREATE POLICY "storage_objects_select_own" ON storage_objects FOR SELECT
   TO authenticated
-  USING (owner_id = (auth.uid())::text);
+  -- `(select auth.uid())` keeps the call an InitPlan instead of a per-row call.
+  USING (owner_id = (select auth.uid())::text);
 
 -- ----------------------------------------------------------------------------
 -- Retain what was sold. Called when a listing is deleted: every object tied to

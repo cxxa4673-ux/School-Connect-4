@@ -148,6 +148,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
     createTest,
     // FIX(T-003): edit an authored test in place instead of delete-and-rebuild.
     updateTest,
+    duplicateTest,
     questions,
     hydrateQuestions,
     institution,
@@ -236,12 +237,26 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
 
   const startEditTest = (t: Test) => {
     setPendingDeleteTestId(null);
-    setEditingTestId(t.id);
+    // A PUBLISHED paper is not editable: students may already have sat it and
+    // been scored against these very numbers. Editing happens on a draft copy
+    // ("duplicate & edit"), leaving the live paper and its history intact.
+    const target = t.status === 'published' ? duplicateTest(t.id) : null;
+    if (t.status === 'published' && !target) {
+      setTestDeleteMsg('A published paper cannot be edited. Duplicate it first to make changes.');
+      setTimeout(() => setTestDeleteMsg(null), 5000);
+      return;
+    }
+    if (target) {
+      setTestDeleteMsg(`⧉ “${t.title}” is live — editing a draft copy instead. The published paper is unchanged.`);
+      setTimeout(() => setTestDeleteMsg(null), 6000);
+    }
+    const editable = target || t;
+    setEditingTestId(editable.id);
     setEditT({
-      title: t.title || '',
-      durationMinutes: Number(t.durationMinutes) || 30,
-      totalMarks: Number(t.totalMarks) || 100,
-      difficulty: t.difficulty || 'Moderate',
+      title: editable.title || '',
+      durationMinutes: Number(editable.durationMinutes) || 30,
+      totalMarks: Number(editable.totalMarks) || 100,
+      difficulty: editable.difficulty || 'Moderate',
     });
   };
 
