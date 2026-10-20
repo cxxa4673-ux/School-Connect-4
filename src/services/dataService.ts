@@ -255,6 +255,12 @@ export const WRITABLE_COLUMNS: Record<CollectionKey, string[]> = {
     'correctOptionIndices',
     'numericalAnswer', 'numericalTolerance', 'explanation', 'formulaUsed',
     'keyConcept', 'difficulty', 'tags', 'authorId', 'teacherId',
+    // Migration 20261021150000: whose bank the row is in, and the canonical
+    // syllabus link. `ownerScope`/`ownerId`/`institutionId` are also re-stamped
+    // by a trigger from the author's profile — sending them is what keeps a
+    // local/demo session (no trigger) consistent with the cloud.
+    'ownerScope', 'ownerId', 'institutionId', 'chapterId', 'topicId',
+    'source', 'contentHash',
   ],
   testAttempts: [
     'id', 'testId', 'testTitle', 'userId', 'userName', 'userSchoolConnectId',
