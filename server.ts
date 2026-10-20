@@ -6168,6 +6168,11 @@ registerStorageUpload(app, {
   limiter: uploadDirectLimiter,
   getSupabaseRest,
   bucket: process.env.SUPABASE_STORAGE_BUCKET || 'uploads',
+  // Whole-bucket ceiling. Unset = no ceiling (a paid bucket). Supabase's free
+  // plan has 1 GB of file storage, so a free deployment should set
+  // STORAGE_BUCKET_LIMIT_MB=950 and let the API say "storage full" in words
+  // instead of letting the storage layer answer 400 with nothing to act on.
+  bucketLimitBytes: Math.max(0, Number(process.env.STORAGE_BUCKET_LIMIT_MB || 0)) * 1024 * 1024,
 });
 // Written answers: a teacher confirms the mark (the AI only suggests it).
 registerGrading(app, { requireAppAuth, limiter: notificationLimiter, getSupabaseRest });

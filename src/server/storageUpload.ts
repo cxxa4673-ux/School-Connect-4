@@ -50,6 +50,18 @@ export interface StorageUploadDeps {
   bucket: string;
   /** Download URL lifetime, seconds. Default 400 days (books are kept). */
   linkTtlSeconds?: number;
+  /**
+   * Hard ceiling for the whole bucket, in bytes (0/undefined = no ceiling).
+   *
+   * The per-owner quotas below assume the bucket is big enough for everyone.
+   * On a free project it is not: 1 GB total, while the plans alone promise
+   * 1 GB to one paid teacher and a 20 GB pool to one school. When the bucket
+   * fills, the bytes stop landing and the browser sees a bare
+   * `Upload failed (HTTP 400)` from the storage layer — no owner, no reason,
+   * nothing to act on. This turns that into an actionable refusal *before*
+   * the upload starts.
+   */
+  bucketLimitBytes?: number;
 }
 
 type RequestHandlerLike = (req: Request, res: Response, next: (err?: unknown) => void) => void;
@@ -129,6 +141,29 @@ async function usageFor(
   };
 }
 
+/**
+ * How many bytes the WHOLE bucket holds, across every owner.
+ *
+ * `retained` rows count too: a sold book is flipped to `retained` so it stops
+ * charging the seller, but the file is still sitting in the bucket and still
+ * costs storage. Counting only `live` would let a school fill the bucket with
+ * sold copies while the meter said there was room.
+ *
+ * Summed from the ledger rather than `storage.list()`, which pages at 100 and
+ * would need dozens of round-trips. `limit(5000)` is far more rows than a 1 GB
+ * bucket can hold at book sizes; if a deployment ever exceeds it the guard
+ * degrades to "no ceiling" — never to a wrong refusal of a small file.
+ */
+async function bucketUsageBytes(client: SupabaseClient): Promise<number | null> {
+  const { data, error } = await client
+    .from('storage_objects')
+    .select('bytes')
+    .in('status', ['live', 'retained'])
+    .limit(5000);
+  if (error || !Array.isArray(data)) return null;
+  return data.reduce((sum, row) => sum + (Number((row as { bytes?: number }).bytes) || 0), 0);
+}
+
 function noBackend(res: Response) {
   res.status(503).json({
     ok: false,
@@ -158,6 +193,8 @@ export function registerStorageUpload(app: Express, deps: StorageUploadDeps): vo
       : { plan: resolveStoragePlan({ role: callerRole(req) }), institutionId: null };
     const usage = client ? await usageFor(client, id) : { usedBytes: 0, usedFiles: 0 };
     const limits = STORAGE_QUOTA[plan];
+    const bucketLimit = Number(deps.bucketLimitBytes || 0);
+    const bucketUsed = client && bucketLimit > 0 ? await bucketUsageBytes(client) : null;
     res.json({
       ok: true,
       plan,
@@ -171,6 +208,20 @@ export function registerStorageUpload(app: Express, deps: StorageUploadDeps): vo
       usedLabel: formatBytes(usage.usedBytes),
       totalLabel: formatBytes(limits.totalBytes),
       perFileLabel: formatBytes(limits.perFileBytes),
+      // Only present when the deployment set a ceiling. `null` means "no cap",
+      // which is the right answer on a paid bucket. (`bucket` above is the
+      // bucket's NAME; this is its headroom.)
+      bucketSpace:
+        bucketLimit > 0
+          ? {
+              limitBytes: bucketLimit,
+              usedBytes: bucketUsed,
+              remainingBytes:
+                bucketUsed === null ? null : Math.max(0, bucketLimit - bucketUsed),
+              limitLabel: formatBytes(bucketLimit),
+              usedLabel: bucketUsed === null ? null : formatBytes(bucketUsed),
+            }
+          : null,
     });
   });
 
@@ -269,6 +320,32 @@ export function registerStorageUpload(app: Express, deps: StorageUploadDeps): vo
       }
     }
 
+    // Whole-bucket headroom, before the owner quota is even consulted: a paid
+    // teacher with 900 MB of their own allowance cannot upload into a bucket
+    // that has 20 MB left.
+    //
+    // AFTER the dedupe lookup on purpose — an upload whose bytes are already
+    // stored adds nothing, so a full bucket must not reject it. Retrying a
+    // failed upload is the most common reason to hit this path twice.
+    const bucketLimit = Number(deps.bucketLimitBytes || 0);
+    if (bucketLimit > 0) {
+      const bucketUsed = await bucketUsageBytes(client);
+      if (bucketUsed !== null && bucketUsed + size > bucketLimit) {
+        const remaining = Math.max(0, bucketLimit - bucketUsed);
+        res.status(413).json({
+          ok: false,
+          code: 'BUCKET_FULL',
+          message: `Storage is full: ${formatBytes(bucketUsed)} of ${formatBytes(bucketLimit)} used, so only ${formatBytes(remaining)} is left. Delete old files or increase the storage plan.`,
+          bucket: {
+            usedBytes: bucketUsed,
+            limitBytes: bucketLimit,
+            remainingBytes: remaining,
+          },
+        });
+        return;
+      }
+    }
+
     const path = buildStoragePath({ ownerId: id, scope: scope as StorageScope, filename, mimetype });
     const signed = await client.storage.from(bucket).createSignedUploadUrl(path);
     if (signed.error || !signed.data) {
@@ -358,6 +435,25 @@ export function registerStorageUpload(app: Express, deps: StorageUploadDeps): vo
     // about a declared size; this is the one that counts.
     const { plan, institutionId } = await planFor(client, req);
     const usage = await usageFor(client, id);
+
+    // The bucket may have filled between presign and now (another teacher's
+    // upload landed first). The bytes are already here, so remove them rather
+    // than keep a file the app just said it cannot store.
+    const bucketLimit = Number(deps.bucketLimitBytes || 0);
+    if (bucketLimit > 0) {
+      const bucketUsed = await bucketUsageBytes(client);
+      if (bucketUsed !== null && bucketUsed > bucketLimit) {
+        await client.storage.from(bucket).remove([path]).catch(() => undefined);
+        res.status(413).json({
+          ok: false,
+          code: 'BUCKET_FULL',
+          message: `Storage is full: ${formatBytes(bucketUsed)} of ${formatBytes(bucketLimit)} used. Delete old files or increase the storage plan.`,
+          bucket: { usedBytes: bucketUsed, limitBytes: bucketLimit, remainingBytes: 0 },
+        });
+        return;
+      }
+    }
+
     const decision = canStore(plan, usage, size);
     if (!decision.ok) {
       // Over budget after the fact — remove the object so it never becomes a

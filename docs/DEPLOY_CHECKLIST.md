@@ -25,6 +25,10 @@ SUPABASE_ANON_KEY=YOUR_SUPABASE_ANON_KEY
 SUPABASE_SERVICE_ROLE_KEY=YOUR_SERVICE_ROLE_KEY
 SUPABASE_STORAGE_BUCKET=uploads
 SUPABASE_SUBSCRIBE=false
+# Optional. Supabase's free plan has 1 GB of file storage; setting this makes
+# the API answer "storage full" in words instead of the bucket answering
+# 400 with nothing to act on. Leave it out on a paid bucket (= no ceiling).
+STORAGE_BUCKET_LIMIT_MB=950
 ```
 
 > **Ye do lines sabse zaroori hain.** `VITE_SUPABASE_URL` aur
