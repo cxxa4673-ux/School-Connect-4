@@ -23,6 +23,8 @@ interface FakeOptions {
   listingId?: string | null;
   entitled?: boolean;
   paidOrder?: boolean;
+  /** Which backend holds this object. Defaults to the write provider. */
+  rowProvider?: string;
 }
 
 function fakeSupabase(opts: FakeOptions) {
@@ -32,6 +34,7 @@ function fakeSupabase(opts: FakeOptions) {
         object_path: opts.objectPath,
         listing_id: opts.listingId ?? null,
         status: 'live',
+        provider: opts.rowProvider ?? 'b2',
       }
     : null;
 
@@ -64,20 +67,24 @@ let server: http.Server | null = null;
 let base = '';
 let signedFor: string[] = [];
 
+const makeProvider = (kind: 'supabase' | 'b2'): StorageProvider => ({
+  kind,
+  bucket: kind === 'b2' ? 'books' : 'uploads',
+  maxLinkTtlSeconds: kind === 'b2' ? 7 * 24 * 3600 : 400 * 24 * 3600,
+  presignPut: async () => ({ url: 'https://put' }),
+  head: async () => null,
+  signGet: async (path) => {
+    signedFor.push(`${kind}:${path}`);
+    return `https://${kind}.example/${path}`;
+  },
+  remove: async () => undefined,
+});
+
 async function start(opts: FakeOptions) {
   signedFor = [];
-  const provider: StorageProvider = {
-    kind: 'b2',
-    bucket: 'books',
-    maxLinkTtlSeconds: 7 * 24 * 3600,
-    presignPut: async () => ({ url: 'https://put' }),
-    head: async () => null,
-    signGet: async (path) => {
-      signedFor.push(path);
-      return `https://signed.example/${path}`;
-    },
-    remove: async () => undefined,
-  };
+  const provider = makeProvider('b2');
+  // The backend an old file was uploaded to, still configured after a switch.
+  const providers = { b2: provider, supabase: makeProvider('supabase') };
 
   const app = express();
   registerStorageUpload(app, {
@@ -89,6 +96,7 @@ async function start(opts: FakeOptions) {
     getSupabaseRest: () => fakeSupabase(opts),
     bucket: 'books',
     provider,
+    providers,
   });
   await new Promise<void>((resolve) => {
     server = app.listen(0, '127.0.0.1', () => {
@@ -120,7 +128,7 @@ describe('GET /api/storage/link', () => {
     const { status, body } = await get('path=u_buyer%2Fbooks%2Fa.pdf');
 
     expect(status).toBe(200);
-    expect(body.url).toBe('https://signed.example/u_buyer/books/a.pdf');
+    expect(body.url).toBe('https://b2.example/u_buyer/books/a.pdf');
     expect(body.provider).toBe('b2');
   });
 
@@ -153,6 +161,22 @@ describe('GET /api/storage/link', () => {
     expect(status).toBe(403);
     expect(body.code).toBe('NOT_OWNED');
     expect(signedFor).toHaveLength(0);
+  });
+
+  it('signs a pre-switch file with the backend that still holds it', async () => {
+    // The deployment moved to B2, but this row was uploaded to Supabase before
+    // the switch. Signing it with the B2 key would 404 — and the buyer who paid
+    // for it would lose the book.
+    await start({
+      objectPath: 'u_owner/books/old.pdf',
+      ownerId: 'u_buyer',
+      rowProvider: 'supabase',
+    });
+    const { status, body } = await get('path=u_owner%2Fbooks%2Fold.pdf');
+
+    expect(status).toBe(200);
+    expect(body.provider).toBe('supabase');
+    expect(body.url).toBe('https://supabase.example/u_owner/books/old.pdf');
   });
 
   it('404s for a file that is not in the ledger', async () => {

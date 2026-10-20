@@ -148,6 +148,9 @@ Supabase free + guard + byte discipline:
 **Backblaze B2** — account email se banta hai, **card nahi**. S3-compatible hai,
 isliye app ka same presign flow chalega.
 
+**Line-by-line steps** `docs/B2_SETUP.md` me hain (bucket private, SSE-C kabhi
+nahi, CORS, app key, Vercel env, verify, troubleshooting). Chhota summary:
+
 Setup (~10 min):
 1. backblaze.com → *Sign up for B2 Cloud Storage* → email verify.
 2. **Buckets → Create** → private bucket, e.g. `school-connect-books`.
@@ -182,6 +185,9 @@ B2_APP_KEY=<application key>
 - Env adhoora ho (B2 chuna par key nahi di) to server **upload refuse** karta
   hai — chupchaap Supabase par girta nahi, warna aadhi kitaabein idhar aur
   aadhi udhar ho jayengi.
+- **Purani files tooti nahi:** `storage_objects.provider` (migration
+  `20261021170000`) har row ke saath batata hai ki bytes kahan hain. Switch ke
+  baad purani kitab phir bhi Supabase se khulti hai, nayi B2 me jaati hai.
 
 ### Step 3 — paisa lagega (jab schools aa jayein)
 - **B2 paid**: 100 GB ≈ ₹60/month, card chahiye (B2 par bhi). Card na ho to

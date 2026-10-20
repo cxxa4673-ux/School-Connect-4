@@ -1,6 +1,10 @@
 import type { Express, Request, Response } from 'express';
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { supabaseStorageProvider, type StorageProvider } from './storageProvider';
+import {
+  supabaseStorageProvider,
+  type StorageProvider,
+  type StorageProviderKind,
+} from './storageProvider';
 import {
   STORAGE_QUOTA,
   buildStoragePath,
@@ -69,6 +73,16 @@ export interface StorageUploadDeps {
    * operator chose a provider and misconfigured it: uploads must fail loudly.
    */
   provider?: StorageProvider | null;
+  /**
+   * Every provider this deployment can READ from, keyed by kind.
+   *
+   * Switching STORAGE_PROVIDER does not move the bytes that are already stored:
+   * the files uploaded before the switch are still in the old bucket, and a
+   * buyer who paid for one must keep opening it (the standing rule). Each
+   * `storage_objects` row therefore records the provider that holds it, and a
+   * read is signed by THAT provider — not by whichever one is current.
+   */
+  providers?: Partial<Record<StorageProviderKind, StorageProvider>>;
 }
 
 type RequestHandlerLike = (req: Request, res: Response, next: (err?: unknown) => void) => void;
@@ -172,10 +186,13 @@ async function bucketUsageBytes(client: SupabaseClient): Promise<number | null> 
 }
 
 interface StorageRow {
+  id?: string;
   owner_id?: string;
   object_path?: string;
   listing_id?: string | null;
   status?: string;
+  /** Which backend physically holds the bytes ('supabase' | 'b2'). */
+  provider?: string | null;
 }
 
 /**
@@ -249,6 +266,14 @@ export function registerStorageUpload(app: Express, deps: StorageUploadDeps): vo
     provider?.maxLinkTtlSeconds || DEFAULT_TTL,
   );
 
+  /** The provider that holds a given row, falling back to the write provider. */
+  const providerFor = (kind?: string | null): StorageProvider | null => {
+    const key = (kind || '') as StorageProviderKind;
+    if (key && deps.providers?.[key]) return deps.providers[key] as StorageProvider;
+    if (!key || !provider || key === provider.kind) return provider;
+    return null;
+  };
+
   /**
    * How much room is left — shown as a bar in the teacher desk before a file is
    * chosen, so nobody learns about the limit from a failed upload.
@@ -272,6 +297,8 @@ export function registerStorageUpload(app: Express, deps: StorageUploadDeps): vo
       plan,
       institutionId,
       bucket,
+      // Which backend is live. The first thing to check after a switch.
+      provider: provider?.kind || null,
       usedBytes: usage.usedBytes,
       usedFiles: usage.usedFiles,
       limits,
@@ -370,16 +397,24 @@ export function registerStorageUpload(app: Express, deps: StorageUploadDeps): vo
     if (sha256) {
       const { data: existing } = await client
         .from('storage_objects')
-        .select('id, object_path, bytes, mimetype, original_name')
+        .select('id, object_path, bytes, mimetype, original_name, provider')
         .eq('owner_id', id)
         .eq('sha256', sha256)
         .eq('status', 'live')
         .maybeSingle();
       const found = existing as
-        | { object_path?: string; bytes?: number; mimetype?: string; original_name?: string }
+        | {
+            object_path?: string;
+            bytes?: number;
+            mimetype?: string;
+            original_name?: string;
+            provider?: string;
+          }
         | null;
       if (found?.object_path) {
-        const signedUrl = await provider?.signGet(found.object_path, ttl);
+        // The bytes are wherever they were first stored, even if the
+        // deployment has moved on to another backend since.
+        const signedUrl = await providerFor(found.provider)?.signGet(found.object_path, ttl);
         res.json({
           ok: true,
           reused: true,
@@ -554,6 +589,8 @@ export function registerStorageUpload(app: Express, deps: StorageUploadDeps): vo
       owner_id: id,
       institution_id: institutionId,
       scope: isStorageScope(scope) ? scope : 'material',
+      // Pinned per object so a later switch does not orphan this file.
+      provider: provider?.kind || 'supabase',
       object_path: path,
       bytes: size,
       sha256,
@@ -627,14 +664,14 @@ export function registerStorageUpload(app: Express, deps: StorageUploadDeps): vo
     if (path) {
       const { data } = await client
         .from('storage_objects')
-        .select('owner_id, object_path, listing_id, status')
+        .select('owner_id, object_path, listing_id, status, provider')
         .eq('object_path', path)
         .maybeSingle();
       row = (data as StorageRow | null) || null;
     } else {
       const query = client
         .from('storage_objects')
-        .select('owner_id, object_path, listing_id, status')
+        .select('owner_id, object_path, listing_id, status, provider')
         .eq('listing_id', itemId)
         .in('status', ['live', 'retained']);
       // Newest first: a re-uploaded version is the one the buyer should get.
@@ -662,8 +699,19 @@ export function registerStorageUpload(app: Express, deps: StorageUploadDeps): vo
       return;
     }
 
-    const linkTtl = Math.min(3600, provider.maxLinkTtlSeconds);
-    const url = await provider.signGet(row.object_path, linkTtl);
+    const owner = providerFor(row.provider);
+    if (!owner) {
+      res.status(409).json({
+        ok: false,
+        code: 'PROVIDER_NOT_CONFIGURED',
+        message:
+          'This file is stored on a storage backend that is no longer configured. Restore its credentials or re-upload the file.',
+      });
+      return;
+    }
+
+    const linkTtl = Math.min(3600, owner.maxLinkTtlSeconds);
+    const url = await owner.signGet(row.object_path, linkTtl);
     if (!url) {
       res.status(502).json({
         ok: false,
@@ -677,7 +725,7 @@ export function registerStorageUpload(app: Express, deps: StorageUploadDeps): vo
       url,
       path: row.object_path,
       expiresAt: new Date(Date.now() + linkTtl * 1000).toISOString(),
-      provider: provider.kind,
+      provider: owner.kind,
     });
   });
 
@@ -704,11 +752,11 @@ export function registerStorageUpload(app: Express, deps: StorageUploadDeps): vo
 
     const { data: found } = await client
       .from('storage_objects')
-      .select('id, listing_id, status')
+      .select('id, listing_id, status, provider')
       .eq('owner_id', id)
       .eq('object_path', path)
       .maybeSingle();
-    const row = found as { id?: string; listing_id?: string | null; status?: string } | null;
+    const row = found as StorageRow | null;
     if (!row?.id) {
       res.status(404).json({ ok: false, code: 'NOT_FOUND', message: 'No such upload.' });
       return;
@@ -720,7 +768,7 @@ export function registerStorageUpload(app: Express, deps: StorageUploadDeps): vo
       retained = !sale.error && Number(sale.data || 0) > 0;
     }
     if (!retained) {
-      await provider?.remove(path);
+      await providerFor(row.provider)?.remove(path);
       await client
         .from('storage_objects')
         .update({ status: 'deleted', deleted_at: new Date().toISOString() })

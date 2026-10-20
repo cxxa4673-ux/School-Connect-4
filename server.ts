@@ -9,7 +9,7 @@ import { isPubliclyListed, isVerifiedListing } from './src/lib/listing';
 import { batchesAndStudentsForTeacher } from './src/lib/batchOwnership';
 import { registerPlatformSafety } from './src/server/platformSafety';
 import { registerStorageUpload } from './src/server/storageUpload';
-import { resolveStorageProvider } from './src/server/storageProvider';
+import { resolveStorageProvider, supabaseStorageProvider } from './src/server/storageProvider';
 import { registerGrading } from './src/server/grading';
 import { registerTeacherClassroom } from './src/server/teacherClassroom';
 import { registerPlatformAdminAudit } from './src/server/platformAdminAudit';
@@ -6182,6 +6182,12 @@ registerStorageUpload(app, {
   requireAppAuth,
   limiter: uploadDirectLimiter,
   provider: storageProvider,
+  // Reads can come from an older backend: switching STORAGE_PROVIDER does not
+  // move the files already stored, and a buyer's book must keep opening.
+  providers: {
+    supabase: supabaseStorageProvider(getSupabaseRest, process.env.SUPABASE_STORAGE_BUCKET || 'uploads'),
+    ...(storageProvider?.kind === 'b2' ? { b2: storageProvider } : {}),
+  },
   getSupabaseRest,
   bucket: process.env.SUPABASE_STORAGE_BUCKET || 'uploads',
   // Whole-bucket ceiling. Unset = no ceiling (a paid bucket). Supabase's free
