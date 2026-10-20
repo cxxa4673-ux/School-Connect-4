@@ -414,6 +414,7 @@ const useActiveViewElement = (): React.ReactNode => {
     case 'teacher-marketplace':
       return (
         <TeacherDashboard
+          openAuthoring={currentView === 'teacher-create-question'}
           initialTab={
             currentView === 'teacher-batches'
               ? 'batches'
@@ -687,6 +688,7 @@ const AppShell: React.FC = () => {
         <Suspense fallback={<ViewFallback />}>
           <TeacherDashboard
             initialTab={teacherInitialTab(currentView)}
+            openAuthoring={currentView === 'teacher-create-question'}
             embeddedView={TEACHER_EMBEDDED_VIEWS.has(currentView) ? currentView : undefined}
             embeddedContent={TEACHER_EMBEDDED_VIEWS.has(currentView) ? activeView : undefined}
           />

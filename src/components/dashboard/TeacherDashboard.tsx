@@ -1,19 +1,15 @@
 import React, { useState } from 'react';
-import { useHydratedQuestions } from '../../lib/useHydratedQuestions';
 import { useApp } from '../../context/AppContext';
 import type { AppView } from '../../context/AppContext';
 import { Question, Test, Batch, EnrolledStudent } from '../../types';
-import { validateQuestion } from '../../lib/validate';
-import { primarySubject } from '../../lib/teacherSubject';
+import type { ExamType } from '../../types';
 import {
   MAX_EXAM_NAME_LENGTH,
   NEW_EXAM_CHOICE,
   resolveExamChoice,
 } from '../../lib/examCatalog';
 import { setLibraryManageIntent } from '../../lib/libraryFocus';
-
-/** The four subjects the question form offers. */
-type SubjectChoice = 'Physics' | 'Chemistry' | 'Mathematics' | 'Biology';
+import { QuestionPicker } from '../teacher/QuestionPicker';
 
 /* -------------------------------------------------------------------------- *
  * Field vocabulary (redesign 2026-10-02)
@@ -122,6 +118,12 @@ interface TeacherDashboardProps {
   embeddedContent?: React.ReactNode;
   /** The view inside `embeddedContent`; null for the normal tabbed desk. */
   embeddedView?: string;
+  /**
+   * The teacher clicked "Add Question" in the sidebar. Same composer, but the
+   * writing form is already open — that click used to land on a picker with no
+   * way to add anything.
+   */
+  openAuthoring?: boolean;
   initialTab?:
     | 'overview'
     | 'batches'
@@ -133,6 +135,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
   initialTab = 'overview',
   embeddedContent,
   embeddedView,
+  openAuthoring = false,
 }) => {
   const {
     currentUser,
@@ -160,6 +163,9 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
     deleteTest,
     startCBTTest,
     availableExams,
+    // The school's syllabus maps chapter → class, which is what lets the picker
+    // filter by Class without storing a class on every question.
+    syllabus,
   } = useApp();
 
   /**
@@ -418,207 +424,10 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
     }
   }, [initialTab]);
 
-  // New Question Form state
-  // FIX(M4): the subject defaulted to 'Physics' and the chapter/micro-topic were
-  // pre-filled with PHYSICS values ('Ray Optics & Optical Instruments' / 'Lens
-  // Maker Formula & Combination') for EVERY teacher — a Chemistry teacher who
-  // did not notice filed all their questions under a Physics chapter, and
-  // changing the Subject dropdown left those values behind because subject and
-  // chapter were never linked. Default to the teacher's own subject and start
-  // the chapter/topic empty.
-  // The `fallback` here is the one place a default subject is acceptable: this
-  // seeds a <select> the teacher is looking at and can change, so nothing is
-  // silently mislabelled. teacherSubject.ts warns against inventing a subject
-  // for READ-ONLY surfaces (the syllabus portal, the sidebar badge) — those pass
-  // no fallback and show an honest "not set" instead. See FIX(M1).
-  const ownSubject = primarySubject(currentUser, {
-    fallback: 'Physics',
-  }) as SubjectChoice;
-  const [newSubject, setNewSubject] = useState<SubjectChoice>(ownSubject);
-  const [newChapter, setNewChapter] = useState('');
-  const [newTopic, setNewTopic] = useState('');
-  // FIX(m1): was `useState(2025)` with `onChange={setNewYear(Number(e.target.value))}`
-  // and no min/max — clearing it stored year 0, and 99999 was accepted.
-  const [newYear, setNewYear] = useState('2025');
-  // Any known exam plus a free-text "new exam" — see examCatalog.ts. Publishing
-  // the first question of a new exam makes it appear for students automatically.
-  const [newExam, setNewExam] = useState<string>('JEE Main');
-  const [customExam, setCustomExam] = useState('');
-  const [newQuestionText, setNewQuestionText] = useState('');
-  const [opt1, setOpt1] = useState('');
-  const [opt2, setOpt2] = useState('');
-  const [opt3, setOpt3] = useState('');
-  const [opt4, setOpt4] = useState('');
-  const [correctIdx, setCorrectIdx] = useState(0);
-  /** Multi-correct (WBJEE Category III): every option ticked as correct. */
-  const [correctIdxs, setCorrectIdxs] = useState<number[]>([]);
-  const [explanation, setExplanation] = useState('');
-  const [formulaUsed, setFormulaUsed] = useState('');
-  const [difficulty, setDifficulty] = useState<'Easy' | 'Medium' | 'Hard'>(
-    'Medium',
-  );
-  const [savedMsg, setSavedMsg] = useState<string | null>(null);
-  // FIX(M9): `savedMsg` was a single state used for BOTH success and error text
-  // and rendered only inside the create-question tab — always green, with a
-  // CheckCircle2 tick. So an error looked like a success, and marketplace
-  // errors (which also called setSavedMsg) were invisible on their own tab.
-  const [savedMsgKind, setSavedMsgKind] = useState<'success' | 'error'>(
-    'success',
-  );
-  // Item 12: question type + numerical answer fields (JEE Advanced/NEET format).
-  const [newQuestionType, setNewQuestionType] = useState<
-    'single_correct' | 'multi_correct' | 'numerical' | 'assertion_reason'
-  >('single_correct');
-  const [numericalAnswer, setNumericalAnswer] = useState('');
-  const [numericalTolerance, setNumericalTolerance] = useState('0');
-
-  /** Show a question-form message in the right colour, then clear it. */
-  const sayQuestion = (
-    kind: 'success' | 'error',
-    message: string,
-    ms = kind === 'error' ? 6000 : 3000,
-  ) => {
-    setSavedMsgKind(kind);
-    setSavedMsg(message);
-    setTimeout(() => setSavedMsg(null), ms);
-  };
-
-  const handleCreateQuestion = (e: React.FormEvent) => {
-    e.preventDefault();
-    // FIX(M8): all three of these used to `return` silently. A teacher who left
-    // the question or an option blank pressed Publish and got NOTHING — no
-    // error, no hint, the form just sat there. Say what is missing.
-    if (!newQuestionText.trim()) {
-      sayQuestion('error', '⚠️ Question Text is required.');
-      return;
-    }
-
-    const isNumerical = newQuestionType === 'numerical';
-    // Guarded parse: Number('') is 0 but Number('abc') is NaN, and a NaN
-    // tolerance makes every submission wrong no matter what the student typed.
-    const parsedTolerance = Number(numericalTolerance.replace(',', '.'));
-    const safeTolerance = Number.isFinite(parsedTolerance)
-      ? Math.max(0, parsedTolerance)
-      : 0;
-    // MCQ/assertion need all 4 options; numerical needs a numeric answer.
-    if (!isNumerical && (!opt1 || !opt2 || !opt3 || !opt4)) {
-      const missing = [opt1, opt2, opt3, opt4]
-        .map((v, i) => (v.trim() ? null : `Option ${i + 1}`))
-        .filter(Boolean)
-        .join(', ');
-      sayQuestion(
-        'error',
-        `⚠️ ${missing} ${missing.includes(',') ? 'are' : 'is'} required for a ${newQuestionType === 'assertion_reason' ? 'Assertion–Reason' : 'multiple-choice'} question.`,
-      );
-      return;
-    }
-    if (isNumerical && numericalAnswer.trim() === '') {
-      sayQuestion('error', '⚠️ The numerical answer is required.');
-      return;
-    }
-
-    // FIX(m1): the year box had no range and `Number('')` stored 0, so a cleared
-    // box silently published a year-0 question into every year filter.
-    const yearNum = Number(newYear);
-    const maxYear = new Date().getFullYear() + 2;
-    if (
-      !newYear.trim() ||
-      !Number.isInteger(yearNum) ||
-      yearNum < 1990 ||
-      yearNum > maxYear
-    ) {
-      sayQuestion(
-        'error',
-        `⚠️ Enter a valid year between 1990 and ${maxYear}.`,
-      );
-      return;
-    }
-
-    const examChoice = resolveExamChoice(newExam, customExam, availableExams);
-    if (!examChoice.exam) {
-      sayQuestion('error', `⚠️ ${examChoice.error}`);
-      return;
-    }
-
-    const isMulti = newQuestionType === 'multi_correct';
-    const check = validateQuestion({
-      questionText: newQuestionText,
-      subject: newSubject,
-      chapter: newChapter,
-      questionType: newQuestionType,
-      options: isNumerical ? [] : [opt1, opt2, opt3, opt4],
-      correctOptionIndex: isNumerical ? 0 : isMulti ? (correctIdxs[0] ?? -1) : correctIdx,
-      correctOptionIndices: isMulti ? correctIdxs : undefined,
-      numericalAnswer: isNumerical ? Number(numericalAnswer) : undefined,
-      numericalTolerance: isNumerical ? safeTolerance : undefined,
-    });
-    if (!check.valid) {
-      sayQuestion('error', `⚠️ ${check.message}`);
-      return;
-    }
-
-    const q: Question = {
-      id: `q_user_${Date.now()}`,
-      subject: newSubject,
-      chapter: newChapter,
-      topic: newTopic,
-      examType: examChoice.exam,
-      year: yearNum,
-      // FIX(m4): the set name was hardcoded "… Faculty Curated Set" whatever the
-      // exam, so a CBSE or NEET paper was filed as a curated set too.
-      shiftOrSet: `${yearNum} ${examChoice.exam} — Faculty Curated`,
-      questionText: newQuestionText,
-      questionType: newQuestionType,
-      options: isNumerical ? [] : [opt1, opt2, opt3, opt4],
-      // `correctOptionIndex` stays the first key so every pre-multi reader and
-      // the NOT NULL column keep working; the array is the real Category III key.
-      correctOptionIndex: isNumerical ? 0 : isMulti ? (correctIdxs[0] ?? 0) : correctIdx,
-      correctOptionIndices: isMulti ? correctIdxs : undefined,
-      numericalAnswer: isNumerical ? Number(numericalAnswer) : undefined,
-      numericalTolerance: isNumerical ? safeTolerance : undefined,
-      explanation,
-      formulaUsed,
-      difficulty,
-      // FIX(M2): the stored question had NO author field at all, while
-      // handleCreateTest() and handleAddResource() both set authorId. That
-      // orphaned every teacher question: the Faculty Overview "Total Questions
-      // Curated" counter filters on authorId/teacherId so it stayed at 0
-      // forever, and the teacher could never list, edit or withdraw their own
-      // question (no attribution for RLS or moderation either).
-      authorId: currentUser.id,
-      teacherId: currentUser.id,
-      authorName: currentUser.name,
-      // FIX(m3): 'NTA CBT Standard' was stamped on EVERY question — including
-      // CBSE Class 12 and NEET papers — and 'Teacher Verified' was self-awarded
-      // by the act of publishing, with no verification step anywhere.
-      tags: ['Faculty Curated', newSubject, examChoice.exam],
-    };
-
-    addNewQuestion(q);
-    sayQuestion(
-      'success',
-      '✅ Question successfully published to School-Connect Practice Bank!',
-    );
-    setNewQuestionText('');
-    setOpt1('');
-    setOpt2('');
-    setOpt3('');
-    setOpt4('');
-    setExplanation('');
-    setNumericalAnswer('');
-    setNumericalTolerance('0');
-    setNewQuestionType('single_correct');
-    // FIX(m2): chapter/topic/formula/difficulty were left behind after publish,
-    // so the next question silently inherited the previous one's chapter and
-    // micro-topic. Subject and exam are kept on purpose — a teacher curating a
-    // set usually stays in the same subject.
-    setNewChapter('');
-    setNewTopic('');
-    setFormulaUsed('');
-    setDifficulty('Medium');
-    setCorrectIdx(0);
-    setCorrectIdxs([]);
-  };
+  // Authoring lives in <TeacherQuestionComposer>, rendered by the picker inside
+  // the composer. This screen used to carry a second, unreachable copy of the
+  // form: `handleCreateQuestion` + twelve `useState` rows that no JSX ever
+  // rendered, so a teacher with an empty bank had a form they could not reach.
 
   // ===== CREATE TEST FORM STATE =====
   const [testTitle, setTestTitle] = useState('');
@@ -652,31 +461,14 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
     currentUser.institutionId ? 'school' : 'public',
   );
   const [selectedQuestionIds, setSelectedQuestionIds] = useState<string[]>([]);
-  // Create-test picker: the bank can hold 15k+ rows, so never render them all.
-  // Search narrows; the first PICKER_LIMIT matches are listed and their text
-  // fetched on demand (cloud mode keeps a tags-only bank in context).
-  const PICKER_LIMIT = 60;
-  const [pickerSearch, setPickerSearch] = useState('');
-  const pickerRows = React.useMemo(() => {
-    const q = pickerSearch.trim().toLowerCase();
-    const selected = new Set(selectedQuestionIds);
-    // Scoped to the questions THIS faculty published. The platform bank behind
-    // it holds 3000+ seeded JEE/NEET papers and belongs to the admin console;
-    // a teacher composing a class test was being shown that whole catalogue.
-    const matches = q
-      ? myQuestionList.filter((row) =>
-          `${row.subject} ${row.chapter} ${row.topic || ''} ${row.year || ''} ${row.questionText || ''}`
-            .toLowerCase()
-            .includes(q),
-        )
-      : myQuestionList;
-    // Selected rows always stay visible so a pick can be reviewed and undone.
-    const pinned = matches.filter((row) => selected.has(row.id));
-    const rest = matches.filter((row) => !selected.has(row.id)).slice(0, Math.max(0, PICKER_LIMIT - pinned.length));
-    const rows = [...pinned, ...rest];
-    return { rows, total: matches.length, hidden: Math.max(0, matches.length - rows.length) };
-  }, [myQuestionList, pickerSearch, selectedQuestionIds]);
-  useHydratedQuestions(pickerRows.rows);
+  /**
+   * The exam a question authored inside the composer is tagged with — the same
+   * one the paper is being built for, so answers are scored by the same rules.
+   * `resolveExamChoice` strips the "add a new exam" sentinel and rejects an
+   * empty custom name, so fall back rather than stamping `''`.
+   */
+  const composerExamType = (resolveExamChoice(testExam, customTestExam, availableExams).exam ||
+    'JEE Main') as ExamType;
   const [createTestMsg, setCreateTestMsg] = useState<string | null>(null);
   const [createTestMsgKind, setCreateTestMsgKind] = useState<
     'success' | 'error'
@@ -689,6 +481,30 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
     setSelectedQuestionIds((prev) =>
       prev.includes(qid) ? prev.filter((id) => id !== qid) : [...prev, qid],
     );
+  };
+
+  /**
+   * Union a batch of ids into the selection (auto-paper, "pick N at random",
+   * "select all matches"). Union, not replace: a teacher who has already picked
+   * five questions by hand should not lose them to a random top-up.
+   */
+  const addQuestionIds = (ids: string[]) => {
+    if (!ids.length) return;
+    setSelectedQuestionIds((prev) => {
+      const next = new Set(prev);
+      ids.forEach((id) => next.add(id));
+      return Array.from(next);
+    });
+  };
+
+  /**
+   * A question authored inside the composer: save it to the bank AND put it in
+   * the paper being built. Sending the teacher back to a picker to tick the
+   * question they just wrote was the step that made the old flow feel broken.
+   */
+  const createQuestionInline = (question: Question) => {
+    addNewQuestion(question);
+    addQuestionIds([question.id]);
   };
 
   const sayTest = (
@@ -1520,64 +1336,25 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                   />
                 </label>
               </div>
-              {/* Question picker */}
-              {/* FIX(M16): this was a <label> heading a checkbox list — a label
-                with no single control to bind to. Expose it as a named group so
-                assistive tech announces the heading with the list. */}
-              <div role="group" aria-labelledby="ct-question-picker">
-                <span
-                  id="ct-question-picker"
-                  className={FIELD_LABEL}
-                >
-                  Select questions to include ({myQuestions} of your own)
-                </span>
-                <input
-                  type="search"
-                  value={pickerSearch}
-                  onChange={(e) => setPickerSearch(e.target.value)}
-                  placeholder="Search subject, chapter, topic or text…"
-                  aria-label="Search question bank"
-                  className="form-control mb-2"
-                />
-                {pickerRows.hidden > 0 && (
-                  <p className="gb-note-tight">
-                    Showing first {pickerRows.rows.length} of {pickerRows.total} — refine the search to find others.
-                  </p>
-                )}
-                <div className="gb-list">
-                  {pickerRows.rows.map((q) => (
-                    <label
-                      key={q.id}
-                      className={`gb-question-row${selectedQuestionIds.includes(q.id) ? ' is-selected' : ''}`}
-                    >
-                      <input
-                        type="checkbox"
-                        checked={selectedQuestionIds.includes(q.id)}
-                        onChange={() => toggleQuestionSelection(q.id)}
-                        className="gb-check"
-                      />
-                      <span className="gb-flex1">
-                        <span className="gb-item-title">
-                          {q.subject} · {q.chapter}
-                        </span>
-                        <div className="gb-meta-clamp">
-                          <RichText text={q.questionText} />
-                        </div>
-                      </span>
-                    </label>
-                  ))}
-                  {myQuestionList.length === 0 ? (
-                    <p className="gb-list-empty">
-                      No question is on your desk yet. Your school admin publishes
-                      each term&apos;s bank; once it lands, pick from it here.
-                    </p>
-                  ) : pickerRows.rows.length === 0 ? (
-                    <p className="gb-list-empty">
-                      No question matches “{pickerSearch}”. Try another chapter.
-                    </p>
-                  ) : null}
-                </div>
-              </div>
+              {/* Question picker — syllabus filters, auto-paper and inline
+                authoring live in <QuestionPicker>. */}
+              <QuestionPicker
+                questions={myQuestionList}
+                selectedIds={selectedQuestionIds}
+                onToggle={toggleQuestionSelection}
+                onAddMany={addQuestionIds}
+                onClearSelection={() => setSelectedQuestionIds([])}
+                syllabus={syllabus}
+                defaultSubject={testSubject === 'All' ? 'Physics' : testSubject}
+                defaultClass={testClass}
+                examType={composerExamType}
+                authorId={currentUser.id}
+                authorName={currentUser.name}
+                openAuthoring={openAuthoring}
+                onCreate={createQuestionInline}
+                onFlash={(text, kind) => sayTest(kind === 'error' ? 'error' : 'success', text)}
+              />
+
 
               <div className="cbt-actions">
                 <Button
