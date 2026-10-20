@@ -30,11 +30,9 @@ ho jaye.
 1. <https://secure.backblaze.com/b2_buckets.htm> kholo (ya left sidebar →
    **Buckets**).
 2. **Create a Bucket** button dabao.
-3. **Bucket Unique Name** — duniya me unique hona chahiye, sirf small letters,
-   digits aur `-` (6–50 chars). Example:
-   `school-connect-books-kolkata-01`
-   *(Naam agar taken hai to console "bucket name is already taken" bolega —
-   bas aage `-02` laga do.)*
+3. **Bucket Unique Name** — `school-connect-books`
+   *(yahi naam Vercel me `B2_BUCKET` hai; app isi se padhta hai. Naam badalna
+   ho to dono jagah — bucket aur env — ek saath badalna.)*
 4. **Files in Bucket are** → **Private** chuno. (Public mat chuno — dekho §0.)
 5. **Default Encryption** → **Disabled** ya **Enabled (SSE-B2)** — **dono theek
    hain**. Neeche §2 me poora reason likha hai.
@@ -142,7 +140,7 @@ Ye column purani saari rows ko `supabase` mark karta hai (jo sach hai), isliye
 |---|---|
 | `STORAGE_PROVIDER` | `b2` |
 | `B2_REGION` | `us-west-004` *(apne endpoint se)* |
-| `B2_BUCKET` | `school-connect-books-kolkata-01` |
+| `B2_BUCKET` | `school-connect-books` |
 | `B2_KEY_ID` | step 5 ka keyID |
 | `B2_APP_KEY` | step 5 ka applicationKey |
 | `B2_ENDPOINT` | `https://s3.us-west-004.backblazeb2.com` *(optional)* |

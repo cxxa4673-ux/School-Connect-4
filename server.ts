@@ -6176,6 +6176,10 @@ if (!storageProvider) {
   console.error(
     '[storage] STORAGE_PROVIDER is set but B2_REGION/B2_BUCKET/B2_KEY_ID/B2_APP_KEY are incomplete — uploads will be refused.',
   );
+} else {
+  // One line, so "which backend and which bucket is live?" is answerable from
+  // the deployment log — the same question /api/storage/quota answers.
+  console.log(`[storage] provider=${storageProvider.kind} bucket=${storageProvider.bucket}`);
 }
 
 registerStorageUpload(app, {

@@ -42,6 +42,10 @@ STORAGE_BUCKET_LIMIT_MB=950
 > B2 full walk-through (bucket private, encryption choice, CORS, app key,
 > redeploy, verify): **docs/B2_SETUP.md**. Env badalne ke baad **Redeploy**
 > zaroori hai.
+>
+> **Database migrations:** saari pending migrations ek paste me —
+> `supabase/RUN_PENDING_MIGRATIONS.sql`, phir
+> `supabase/CHECK_PENDING_MIGRATIONS.sql`. Detail: **docs/MIGRATIONS_TO_RUN.md**.
 
 > **Ye do lines sabse zaroori hain.** `VITE_SUPABASE_URL` aur
 > `VITE_SUPABASE_ANON_KEY` build ke waqt bundle me bake hote hain. Agar Vercel me

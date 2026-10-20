@@ -427,6 +427,23 @@ export function registerStorageUpload(app: Express, deps: StorageUploadDeps): vo
       }
     }
 
+    // A non-Supabase backend NEEDS `storage_objects.provider` (migration
+    // 20261021170000): without it the ledger cannot say where the bytes are,
+    // and a later read would sign the file with the wrong backend. Catch it
+    // here, before a 60 MB book is uploaded and thrown away.
+    if (provider && provider.kind !== 'supabase') {
+      const probe = await client.from('storage_objects').select('provider').limit(1);
+      if (probe.error) {
+        res.status(503).json({
+          ok: false,
+          code: 'MIGRATION_MISSING',
+          message:
+            'Storage backend ' + provider.kind + ' needs migration 20261021170000_storage_object_provider.sql. Run supabase/RUN_PENDING_MIGRATIONS.sql, then upload again.',
+        });
+        return;
+      }
+    }
+
     // Whole-bucket headroom, before the owner quota is even consulted: a paid
     // teacher with 900 MB of their own allowance cannot upload into a bucket
     // that has 20 MB left.
@@ -602,15 +619,32 @@ export function registerStorageUpload(app: Express, deps: StorageUploadDeps): vo
 
     // `object_path` is unique, so a retried complete() updates instead of
     // double-counting the same file.
-    const write = await client.from('storage_objects').upsert(row, { onConflict: 'object_path' });
+    let write = await client.from('storage_objects').upsert(row, { onConflict: 'object_path' });
+
+    // A deployment that has not run migration 20261021170000 has no `provider`
+    // column, and PostgREST rejects the WHOLE row for one unknown key. Keep
+    // such a deployment uploading exactly as before — but only while it still
+    // writes to Supabase, because only then is "where are the bytes?" obvious.
+    const providerColumnMissing = Boolean(
+      write.error && /provider/i.test(String(write.error.message || '')),
+    );
+    if (providerColumnMissing && provider?.kind === 'supabase') {
+      const { provider: _legacyProvider, ...legacyRow } = row;
+      void _legacyProvider;
+      write = await client
+        .from('storage_objects')
+        .upsert(legacyRow, { onConflict: 'object_path' });
+    }
+
     if (write.error) {
       // Storage that cannot be counted must not be handed out for free.
       await provider?.remove(path);
       res.status(503).json({
         ok: false,
-        code: 'LEDGER_UNAVAILABLE',
-        message:
-          'The storage ledger table is missing, so this upload cannot be counted. Apply supabase/migrations/20261021090000_storage_ledger.sql and try again.',
+        code: providerColumnMissing ? 'MIGRATION_MISSING' : 'LEDGER_UNAVAILABLE',
+        message: providerColumnMissing
+          ? 'This deployment writes to ' + String(provider?.kind) + ', which needs migration 20261021170000_storage_object_provider.sql. Run supabase/RUN_PENDING_MIGRATIONS.sql and try again.'
+          : 'The storage ledger table is missing, so this upload cannot be counted. Apply supabase/migrations/20261021090000_storage_ledger.sql and try again.',
       });
       return;
     }
