@@ -6608,17 +6608,32 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     return updated;
   };
 
+  /**
+   * File the questions tagged with a free-text chapter under the canonical one.
+   *
+   * OWNERSHIP IS PART OF THE RULE. The question list is the union of the
+   * platform bank and every school's rows, so the previous version rewrote a
+   * PLATFORM question when a school admin mapped "Ray Optics" — a school
+   * tidying its own curriculum must never rewrite what every other school (and
+   * every independent student) reads. `canManageQuestion` is the same guard the
+   * authoring form uses, so "may I edit this" has one answer.
+   *
+   * The return value is what actually changed, not what matched, so the panel
+   * can tell "nothing to do" apart from "these rows are not yours".
+   */
   const mapQuestionChapter = (
     fromChapter: string,
     target: { id: string; name: string; subject?: Question['subject']; standardClass?: string },
   ): number => {
     const wanted = String(fromChapter || '').trim().toLowerCase();
     if (!wanted || !target.id) return 0;
+    const viewer = { id: currentUser.id, institutionId: currentUser.institutionId, role: currentUser.role };
     let changed = 0;
     setQuestions((prev) =>
       prev.map((row) => {
         if (String(row.chapter || '').trim().toLowerCase() !== wanted) return row;
         if ((row as Question & { chapterId?: string }).chapterId === target.id) return row;
+        if (!canManageQuestion(row, viewer)) return row;
         changed += 1;
         return {
           ...row,
