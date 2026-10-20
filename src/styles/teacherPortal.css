@@ -5,6 +5,16 @@
  * Every selector is scoped to `.gb-portal` by
  * scripts/scope-teacher-portal-css.mjs — do not edit by hand.
  */
+/*
+ * ROOT-STATE CLASSES (one deliberate deviation from a plain `.gb-portal `
+ * prefix): the template put state on <body> (`<body class="sidebar-collapsed">`),
+ * so `.sidebar-collapsed .sidebar` matched by ancestry. The React shell puts
+ * that state on the SAME element as `.gb-portal`, so the scoped form must be a
+ * compound selector — `.gb-portal.sidebar-collapsed .sidebar`. Prefixing it as a
+ * descendant (`.gb-portal .sidebar-collapsed …`) matches nothing, which made the
+ * rail toggle flip a class and `aria-expanded` while the rail never moved.
+ * scripts/scope-teacher-portal-css.mjs now performs this rewrite itself.
+ */
 
 /* ===== 1. Bootstrap 5.3.8 (scoped) ===== */
 @charset "UTF-8";
@@ -754,7 +764,7 @@
 }
 @media (min-width: 992px) {
   .gb-portal .app { display: flex; background: linear-gradient(to right, var(--side-bg) var(--side-w), transparent 0); }
-  .gb-portal .sidebar-collapsed .app { background: linear-gradient(to right, var(--side-bg) var(--side-w-mini), transparent 0); }
+  .gb-portal.sidebar-collapsed .app { background: linear-gradient(to right, var(--side-bg) var(--side-w-mini), transparent 0); }
   .gb-portal .sidebar {
     position: sticky; top: 0; height: 100vh; width: var(--side-w); flex: 0 0 var(--side-w);
     overflow-y: auto; overflow-x: hidden; scrollbar-width: thin; scrollbar-color: var(--side-line) transparent;
@@ -820,23 +830,23 @@
 
 /* Collapsed rail (desktop) */
 @media (min-width: 992px) {
-  .gb-portal .sidebar-collapsed .sidebar { width: var(--side-w-mini); flex-basis: var(--side-w-mini); }
-  .gb-portal .sidebar-collapsed .sidebar-head { padding-left: 0; padding-right: 0; justify-content: center; }
-  .gb-portal .sidebar-collapsed .brand-text,
-.gb-portal .sidebar-collapsed .side-label,
-.gb-portal .sidebar-collapsed .side-profile-text,
-.gb-portal .sidebar-collapsed .side-count,
-.gb-portal .sidebar-collapsed .term-card {
+  .gb-portal.sidebar-collapsed .sidebar { width: var(--side-w-mini); flex-basis: var(--side-w-mini); }
+  .gb-portal.sidebar-collapsed .sidebar-head { padding-left: 0; padding-right: 0; justify-content: center; }
+  .gb-portal.sidebar-collapsed .brand-text,
+.gb-portal.sidebar-collapsed .side-label,
+.gb-portal.sidebar-collapsed .side-profile-text,
+.gb-portal.sidebar-collapsed .side-count,
+.gb-portal.sidebar-collapsed .term-card {
     position: absolute !important; width: 1px !important; height: 1px !important; overflow: hidden !important;
     clip: rect(0 0 0 0) !important; white-space: nowrap !important; padding: 0 !important; margin: -1px !important; border: 0 !important;
   }
-  .gb-portal .sidebar-collapsed .side-heading { font-size: 0; padding: .9rem 0 .5rem; }
-  .gb-portal .sidebar-collapsed .side-heading::after { content: ""; display: block; height: 1px; margin: 0 .6rem; background: var(--side-line); }
-  .gb-portal .sidebar-collapsed .side-link { justify-content: center; padding: .7rem 0; }
-  .gb-portal .sidebar-collapsed .side-link[aria-current="page"]::before { left: -.85rem; }
-  .gb-portal .sidebar-collapsed .side-profile { justify-content: center; padding-left: 0; padding-right: 0; }
-  .gb-portal .sidebar-collapsed .side-link:hover::after,
-.gb-portal .sidebar-collapsed .side-link:focus-visible::after {
+  .gb-portal.sidebar-collapsed .side-heading { font-size: 0; padding: .9rem 0 .5rem; }
+  .gb-portal.sidebar-collapsed .side-heading::after { content: ""; display: block; height: 1px; margin: 0 .6rem; background: var(--side-line); }
+  .gb-portal.sidebar-collapsed .side-link { justify-content: center; padding: .7rem 0; }
+  .gb-portal.sidebar-collapsed .side-link[aria-current="page"]::before { left: -.85rem; }
+  .gb-portal.sidebar-collapsed .side-profile { justify-content: center; padding-left: 0; padding-right: 0; }
+  .gb-portal.sidebar-collapsed .side-link:hover::after,
+.gb-portal.sidebar-collapsed .side-link:focus-visible::after {
     content: attr(data-tip); position: fixed; left: calc(var(--side-w-mini) + 6px); margin-top: 0;
     padding: .35rem .6rem; border-radius: 8px; background: var(--ink); color: var(--surface);
     font-size: .8rem; font-weight: 600; white-space: nowrap; pointer-events: none; z-index: 2000; box-shadow: var(--shadow-md);

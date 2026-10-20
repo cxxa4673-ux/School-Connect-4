@@ -85,6 +85,26 @@ function scopeSelector(selector) {
   if (sel.startsWith(DARK)) sel = SCOPE + DARK + sel.slice(DARK.length);
   else if (sel.startsWith(DARK_UNQUOTED)) sel = SCOPE + DARK + sel.slice(DARK_UNQUOTED.length);
 
+  // ROOT-STATE CLASSES.
+  //
+  // The template puts some state on <body>: `<body class="sidebar-collapsed">`,
+  // which is why its own stylesheet writes `.sidebar-collapsed .sidebar` and
+  // relies on ANCESTRY. In the React shell that state lives on the SAME element
+  // as `.gb-portal` (`className="gb-portal sidebar-collapsed"`), so prefixing it
+  // as a descendant — `.gb-portal .sidebar-collapsed .sidebar` — matches
+  // nothing at all: the toggle flipped the class and `aria-expanded`, and the
+  // rail never moved. The scoped form has to be compound, the same way
+  // `.gb-portal.is-chat-view` already is in teacherPortalExtras.css.
+  //
+  // Every class in this list is rendered on the wrapper, never inside it.
+  const ROOT_STATE_CLASSES = ['sidebar-collapsed'];
+  for (const cls of ROOT_STATE_CLASSES) {
+    const asDescendant = `${SCOPE} .${cls}`;
+    if (sel === asDescendant || sel.startsWith(`${asDescendant} `)) {
+      sel = `${SCOPE}.${cls}${sel.slice(asDescendant.length)}`;
+    }
+  }
+
   // Anything already scoped, or rooted at the scope, is left alone.
   if (sel === SCOPE || sel.startsWith(`${SCOPE} `) || sel.startsWith(`${SCOPE}.`) || sel.startsWith(`${SCOPE}[`) || sel.startsWith(`${SCOPE}:`)) {
     return sel;
