@@ -125,6 +125,42 @@ CORS_ORIGIN=https://school-connect-4-bvtv.vercel.app
 
 Without this, the API will reject requests coming from the live domain.
 
+Optional, only if the browser has to reach another host (self-hosted Supabase on
+your own domain, a second API domain, a school portal calling this API):
+
+```env
+# Extra origins the browser may call. Full origins, comma-separated.
+# A https:// entry automatically also allows its wss:// twin (Supabase realtime).
+ALLOWED_CONNECT_ORIGINS=https://db.yourschool.in
+```
+
+### Preview / embed dikh raha hai par khaali box (\"refused to connect\")
+
+Do alag cheezein hain — pehle ye pata karo kaunsi hai:
+
+1. **Vercel deployment protection.** Preview URL Vercel ka login maangta hai.
+   Wo page Vercel ka hai, is app ka nahi, aur wo khud framing refuse karta hai
+   (`X-Frame-Options: DENY`) — iframe me \"refused to connect\" dikhta hai.
+   Fix: Vercel → Project → **Settings → Deployment Protection** →
+   \"Vercel Authentication\" ko Preview ke liye off karo, ya link us browser me
+   kholo jo pehle se Vercel me signed-in hai. App ise code se change nahi kar
+   sakta.
+
+2. **App ki apni framing policy.** Production server
+   `X-Frame-Options: SAMEORIGIN` + `frame-ancestors 'self'` bhejta hai, yaani
+   sirf same-origin page hi ise frame kar sakta hai. Vercel previews
+   (`VERCEL_ENV=preview`) automatically allowed hote hain (`*.vercel.app` +
+   `*.e2b.app`). Koi aur embed host ho to:
+
+   ```env
+   # Full origins only, comma-separated. `*` / paths / quotes ignore ho jaate hain.
+   ALLOWED_FRAME_ANCESTORS=https://portal.yourschool.in, https://*.arena.ai
+   ```
+
+   Isse `X-Frame-Options` hat jaata hai (wo list express nahi kar sakta) aur boot
+   par `[Security] framing: configured …` log hota hai. Default se kuch nahi
+   badalta: bina config ke production same-origin-only hi rehta hai.
+
 ### AI (study tools / doubt chat)
 
 ```env

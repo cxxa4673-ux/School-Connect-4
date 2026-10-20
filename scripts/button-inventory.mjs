@@ -75,6 +75,13 @@ const TEMPLATE_BUTTON_CLASSES = [
   'flip-card',
   // An uploaded map is the hit target: the whole image opens the zoom view.
   'card-media',
+  // The lesson-plan board's own footer controls (plans.html): "Edit" inside a
+  // plan card and the dashed "Add plan" that closes each day column. Both are
+  // template vocabulary — `.gb-portal .plan-edit` / `.plan-add` in
+  // teacherPortal.css own their whole look, the same way `side-profile-edit`
+  // does — and the per-file budget already counts them as raw buttons.
+  'plan-edit',
+  'plan-add',
   'brand',
   'gb-',
 ];

@@ -105,6 +105,11 @@ import { PRESENTATION_CONTRACT } from './src/lib/answerPresentation';
 import { CHAT_BUDGET_MS, EXPLAIN_BUDGET_MS, STUDY_BUDGET_MS, STUDY_TOPIC_MAX_CHARS } from './src/lib/aiTimeBudget';
 import helmet from 'helmet';
 import {
+  buildContentSecurityPolicy,
+  readConnectOriginListEnv,
+  resolveFramePolicy,
+} from './src/server/securityHeaders';
+import {
   ApiError,
   MemoryKVStore,
   bearerToken,
@@ -483,12 +488,95 @@ app.use((req: Request, res: Response, next: NextFunction) => {
 // the user is bounced back to the login screen. COOP buys nothing for this app
 // (no SharedArrayBuffer / cross-origin isolation — COEP is already off), so it
 // stays disabled on purpose.
+/*
+ * Framing + CSP are deployment-dependent, so they live in
+ * `src/server/securityHeaders.ts` (pure, unit-tested):
+ *
+ *   • production default      → frame-ancestors 'self' + X-Frame-Options,
+ *                               exactly as before.
+ *   • ALLOWED_FRAME_ANCESTORS → those origins may also frame the app, and the
+ *                               legacy header is dropped (it cannot express a
+ *                               list and would keep the embed blocked).
+ *   • VERCEL_ENV=preview      → *.vercel.app and *.e2b.app are allowed too, so
+ *                               a preview surface is not a blank box. Never
+ *                               applied to a production deployment.
+ *
+ * The CSP also names the origins the browser really calls (Supabase REST +
+ * realtime, Firebase/Google auth, storage images). Helmet's `default-src
+ * 'self'` used to govern `connect-src` and `img-src` too, which refused those
+ * requests before they left the page — a school on a self-hosted/Docker
+ * deployment saw "blocked" requests and missing avatars.
+ */
+// Read RAW (`process.env`), not through `envValue`: both are comma-separated
+// lists, and `envValue` rejects any value containing whitespace — so the normal
+// `https://a, https://b` spelling would have been read as unset and the setting
+// would have done nothing. `readOriginListEnv` validates each entry instead.
+const FRAME_POLICY = resolveFramePolicy({
+  production: IS_PROD,
+  allowedFrameAncestors: process.env.ALLOWED_FRAME_ANCESTORS,
+  vercelEnv: process.env.VERCEL_ENV,
+});
+const CSP_CONNECT_ORIGINS = [
+  process.env.SUPABASE_URL,
+  process.env.VITE_SUPABASE_URL,
+  process.env.ALLOWED_CONNECT_ORIGINS,
+].flatMap((value) => readConnectOriginListEnv(value));
+
+// Razorpay's checkout is a script the BROWSER loads (`checkout.js`), which then
+// opens its own iframe on api.razorpay.com. Under helmet's default
+// `script-src 'self'` that script never ran, so "Pay online" silently did
+// nothing on every self-hosted deployment that had payment keys configured.
+// Only added when payments are actually on, so a plain school install keeps the
+// tightest possible script policy.
+const PAYMENTS_ENABLED = Boolean(
+  (process.env.RAZORPAY_KEY_ID || process.env.VITE_RAZORPAY_KEY_ID || '').trim(),
+);
+const CSP_SCRIPT_ORIGINS = PAYMENTS_ENABLED
+  ? ['https://checkout.razorpay.com']
+  : [];
+const CSP_PAYMENT_CONNECT = PAYMENTS_ENABLED
+  ? ['https://api.razorpay.com', 'https://lumberjack.razorpay.com']
+  : [];
+
+// The optional analytics SDK is also an injected third-party script; allow it
+// only for the provider that is actually configured. Without this the SDK was
+// loaded by `src/lib/analytics.ts` and then refused by the CSP, so a school
+// that switched analytics on got silence instead of stats.
+const ANALYTICS_ORIGINS: Record<string, { script: string[]; connect: string[] }> = {
+  ga4: {
+    script: ['https://www.googletagmanager.com'],
+    connect: ['https://www.google-analytics.com', 'https://region1.google-analytics.com'],
+  },
+  posthog: { script: ['https://app.posthog.com'], connect: ['https://app.posthog.com'] },
+  plausible: { script: ['https://plausible.io'], connect: ['https://plausible.io'] },
+};
+const ANALYTICS_PROVIDER = (process.env.VITE_ANALYTICS_PROVIDER || '').trim().toLowerCase();
+const ANALYTICS_SETUP = (process.env.VITE_ANALYTICS_KEY || '').trim()
+  ? ANALYTICS_ORIGINS[ANALYTICS_PROVIDER]
+  : undefined;
+const ANALYTICS_SCRIPT_ORIGINS = ANALYTICS_SETUP?.script ?? [];
+const ANALYTICS_CONNECT_ORIGINS = ANALYTICS_SETUP?.connect ?? [];
+
+if (IS_PROD) {
+  console.log(
+    `[Security] framing: ${FRAME_POLICY.reason} — ` +
+      (FRAME_POLICY.ancestors.length ? FRAME_POLICY.ancestors.join(' ') : 'unrestricted') +
+      (FRAME_POLICY.xFrameOptions ? ` (+ X-Frame-Options: ${FRAME_POLICY.xFrameOptions})` : ''),
+  );
+}
+
 app.use(
   helmet({
-    contentSecurityPolicy: IS_PROD ? undefined : false,
-    // The development preview is embedded on another origin; production
-    // keeps Helmet's clickjacking protection unchanged.
-    frameguard: IS_PROD ? { action: 'sameorigin' } : false,
+    contentSecurityPolicy: IS_PROD
+      ? {
+          directives: buildContentSecurityPolicy({
+            ancestors: FRAME_POLICY.ancestors,
+            connectOrigins: [...CSP_CONNECT_ORIGINS, ...CSP_PAYMENT_CONNECT, ...ANALYTICS_CONNECT_ORIGINS],
+            scriptOrigins: [...CSP_SCRIPT_ORIGINS, ...ANALYTICS_SCRIPT_ORIGINS],
+          }),
+        }
+      : false,
+    frameguard: FRAME_POLICY.xFrameOptions ? { action: 'sameorigin' } : false,
     crossOriginEmbedderPolicy: false,
     crossOriginOpenerPolicy: false,
   })
