@@ -316,7 +316,7 @@ const InstitutionSettings: React.FC = () => {
 
       {section === 'affiliation' ? (
         <Panel title="Affiliation" id="inst-settings-affiliation-title" sub="Which campus this account is linked to.">
-          <InstitutionAffiliationPanel />
+          <InstitutionAffiliationPanel embedded />
         </Panel>
       ) : null}
     </div>

@@ -24,7 +24,7 @@ import { EmptyState, InstitutionPageHead, Panel, RosterAvatar } from './Institut
  *   • approving with no batch chosen leaves the student on the roster
  *     unassigned rather than inventing a batch.
  */
-const InstitutionAffiliationPanel: React.FC = () => {
+const InstitutionAffiliationPanel: React.FC<{ embedded?: boolean }> = ({ embedded = false }) => {
   const {
     institution,
     currentUser,
@@ -119,6 +119,7 @@ const InstitutionAffiliationPanel: React.FC = () => {
 
   return (
     <div className="inst-stack">
+      {embedded ? null : (
       <InstitutionPageHead
         eyebrow="Campus · School office"
         title="Join requests"
@@ -139,6 +140,7 @@ const InstitutionAffiliationPanel: React.FC = () => {
           </button>
         }
       />
+      )}
 
       {note ? (
         <div className={`notice ${note.ok ? 'notice-ok' : 'notice-bad'}`} role="status">
@@ -239,6 +241,7 @@ const InstitutionAffiliationPanel: React.FC = () => {
             )}
           </Panel>
 
+          {embedded ? null : (
           <Panel title="What the student shares" id="inst-join-privacy-title">
             <ul className="inst-stack" style={{ gap: 8 }}>
               <li className="person-meta">Name, School-Connect ID, class and target exam</li>
@@ -249,6 +252,7 @@ const InstitutionAffiliationPanel: React.FC = () => {
               </li>
             </ul>
           </Panel>
+          )}
         </div>
       </div>
 
@@ -383,10 +387,12 @@ const InstitutionAffiliationPanel: React.FC = () => {
         </div>
       ) : null}
 
-      <p className="panel-sub inst-verified-line">
-        <ShieldCheck size={14} aria-hidden="true" />
-        Approving stamps the student&rsquo;s own profile and this campus roster in one step — the two cannot disagree.
-      </p>
+      {embedded ? null : (
+        <p className="panel-sub inst-verified-line">
+          <ShieldCheck size={14} aria-hidden="true" />
+          Approving stamps the student&rsquo;s own profile and this campus roster in one step — the two cannot disagree.
+        </p>
+      )}
     </div>
   );
 };
