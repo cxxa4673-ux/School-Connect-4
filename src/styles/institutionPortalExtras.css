@@ -751,3 +751,94 @@
   color: var(--rg-muted);
   white-space: nowrap;
 }
+
+/* --------------------------------------------------------------------------
+ * Shared screens opened INSIDE the console ("School tools").
+ *
+ * Library, the book store, AI tools and the institute directory are shared
+ * with every role. For a campus admin they now render in the console's page
+ * slot instead of replacing the whole frame, and they arrive as the desk
+ * variants — token-driven bodies with no dark Tailwind.
+ *
+ * Their sheet is scoped to `.gb-portal` and speaks the Gradebook's token names,
+ * so this block re-points those names at the Registrar palette. One block, no
+ * fork of five screens, and the same bodies still render cream in the faculty
+ * desk (this selector only matches inside `.inst-portal`).
+ * ------------------------------------------------------------------------ */
+.inst-portal .inst-embedded.gb-portal {
+  /* Re-point the desk's token names at the Registrar's own tokens rather than
+   * at hex values: the console has a dark mode, and `--rg-*` already carries
+   * both palettes. One source of truth, and the embedded page follows the
+   * theme toggle with everything else. */
+  --bg: var(--rg-bg);
+  --surface: var(--rg-surface);
+  --surface-2: var(--rg-surface-2);
+  --surface-3: var(--rg-surface-2);
+  --line: var(--rg-line);
+  --line-2: var(--rg-line-2);
+  --line-soft: var(--rg-line);
+  --rule: color-mix(in srgb, var(--rg-ink) 6%, transparent);
+
+  --ink: var(--rg-ink);
+  --ink-2: var(--rg-ink-2);
+  --muted: var(--rg-muted);
+
+  --brand: var(--rg-primary);
+  --brand-strong: var(--rg-primary-btn-hover);
+  --brand-ink: var(--rg-primary);
+  --brand-soft: var(--rg-primary-soft);
+  --brand-fill: var(--rg-primary-btn);
+  --on-brand: #ffffff;
+
+  --accent: var(--rg-warn);
+  --accent-fill: var(--rg-warn-fill);
+  --accent-hover: color-mix(in srgb, var(--rg-warn-fill) 86%, #000);
+  --accent-soft: var(--rg-warn-soft);
+  --accent-ink: var(--rg-accent-ink);
+  --on-accent: var(--rg-accent-ink);
+
+  --warn-soft: var(--rg-warn-soft);
+  --warn-ink: var(--rg-warn);
+  --danger: var(--rg-bad);
+  --danger-ink: var(--rg-bad);
+  --danger-soft: var(--rg-bad-soft);
+  --ok-soft: var(--rg-good-soft);
+  --ok-ink: var(--rg-good);
+
+  --chart-1: var(--viz-1);
+  --chart-2: var(--rg-warn-fill);
+  --grid: var(--viz-grid);
+  --axis: var(--viz-axis);
+
+  --focus: var(--rg-focus);
+  --shadow-sm: var(--rg-shadow-sm);
+  --shadow-md: var(--rg-shadow);
+  --shadow-lg: var(--rg-shadow);
+
+  --serif: var(--inst-font);
+  --sans: var(--inst-font);
+
+  --radius: var(--rg-radius);
+  --radius-sm: var(--rg-radius-sm);
+
+  --bs-body-font-family: var(--sans);
+  --bs-body-bg: var(--bg);
+  --bs-body-color: var(--ink);
+  --bs-border-color: var(--line);
+
+  min-height: 0;
+  width: 100%;
+  overflow-x: clip;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--inst-font);
+}
+
+/* The desk sheet brings a 100dvh page frame; inside the console the page slot
+   is already the page, exactly like the faculty desk's `.gb-embedded`. */
+.inst-portal .inst-embedded > :first-child { margin-top: 0; }
+.inst-portal .inst-embedded .gb-embedded-page {
+  min-height: 0;
+  padding: 0;
+  background: transparent;
+}

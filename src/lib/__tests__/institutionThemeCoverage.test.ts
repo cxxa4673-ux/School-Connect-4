@@ -105,6 +105,37 @@ describe('institution console theme coverage', () => {
     }
   });
 
+
+  it('opens the School tools inside the console, on the campus tokens', () => {
+    const app = read('src/App.tsx');
+    expect(app).toContain('const INSTITUTION_EMBEDDED_VIEWS = new Set<AppView>([');
+    for (const view of ["'ncert'", "'book-store'", "'ai-tools'", "'institutes'", "'institute-profile'"]) {
+      expect(app, `School tools lost ${view}`).toContain(view);
+    }
+    expect(app).toContain(
+      'INSTITUTION_PORTAL_VIEWS.has(currentView) || INSTITUTION_EMBEDDED_VIEWS.has(currentView)',
+    );
+    expect(app).toContain(
+      'embeddedContent={INSTITUTION_EMBEDDED_VIEWS.has(currentView) ? activeView : undefined}',
+    );
+
+    const host = read('src/components/institution/InstitutionEmbeddedScreen.tsx');
+    expect(host).toContain('gb-portal inst-embedded');
+    expect(host).toContain("import '../../styles/institutionDeskSheets'");
+
+    const css = read('src/styles/institutionPortalExtras.css');
+    expect(css).toContain('.inst-portal .inst-embedded.gb-portal');
+    const block = css.slice(css.indexOf('.inst-portal .inst-embedded.gb-portal'));
+    const remap = block.slice(0, block.indexOf('/* The desk sheet brings'));
+    // The embedded page must follow the console's dark mode, so its core
+    // tokens may only point at the Registrar tokens — never at hex values.
+    for (const token of ['--bg:', '--surface:', '--ink:', '--line:', '--brand:']) {
+      const line = remap.split('\n').find((entry) => entry.trim().startsWith(token));
+      expect(line, `${token} is missing from the embedded remap`).toBeTruthy();
+      expect(line, `${token} hard-codes a colour`).toMatch(/var\(--rg-/);
+    }
+  });
+
   it('defines every status variant the console emits', () => {
     const css = read('src/styles/institutionPortalExtras.css');
     for (const variant of ['badge-good', 'badge-warn', 'badge-bad', 'badge-info', 'badge-soft']) {

@@ -81,6 +81,8 @@ export interface InstitutionNotification {
 interface InstitutionPortalShellProps {
   activeTab: InstitutionTab;
   onTabChange: (tab: InstitutionTab) => void;
+  /** Set while a School tool is open inside the console; highlights its link. */
+  activeToolView?: AppView;
   institutionName: string;
   institutionCode: string;
   /** Shown under the crest; the designation the account holds on campus. */
@@ -164,6 +166,7 @@ const Crest: React.FC = () => (
 const InstitutionPortalShell: React.FC<InstitutionPortalShellProps> = ({
   activeTab,
   onTabChange,
+  activeToolView,
   institutionName,
   institutionCode,
   roleLabel,
@@ -306,7 +309,9 @@ const InstitutionPortalShell: React.FC<InstitutionPortalShellProps> = ({
                       {group.tabs.map((tab) => {
                         const item = byTab.get(tab);
                         const Icon = ICONS[tab];
-                        const active = activeTab === tab;
+                        // While a School tool owns the page slot, no campus tab
+                        // is the current page — exactly one link may say so.
+                        const active = !activeToolView && activeTab === tab;
                         return (
                           <li key={tab}>
                             <a
@@ -337,14 +342,18 @@ const InstitutionPortalShell: React.FC<InstitutionPortalShellProps> = ({
                     <ul className="nav-list">
                       {tools.map((tool) => {
                         const Icon = tool.icon;
+                        const toolActive = activeToolView === tool.view;
                         return (
                           <li key={tool.id}>
-                            {/* A real navigation, not a tab: these screens are
-                                shared with every other role and render in the
-                                app's own frame, so the console steps aside. */}
+                            {/* A real navigation, not a tab: the screen is shared
+                                with every other role. For a campus admin it
+                                opens INSIDE this console (see
+                                `INSTITUTION_EMBEDDED_VIEWS`), so the rail stays
+                                and the click never repaints the app shell. */}
                             <a
-                              className="nav-item-link"
+                              className={`nav-item-link${toolActive ? ' is-active' : ''}`}
                               href={`?view=${tool.view}`}
+                              aria-current={toolActive ? 'page' : undefined}
                               onClick={(event) => {
                                 event.preventDefault();
                                 setDrawerOpen(false);

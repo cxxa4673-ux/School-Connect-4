@@ -20,6 +20,7 @@ import InstitutionPublicProfile from './InstitutionPublicProfile';
 import InstitutionJoinRequests from './InstitutionJoinRequests';
 import InstitutionSettings from './InstitutionSettings';
 import InstitutionAudit from './InstitutionAudit';
+import InstitutionEmbeddedScreen from './InstitutionEmbeddedScreen';
 import '../../styles/institutionPortal.css';
 import '../../styles/institutionPortalExtras.css';
 
@@ -39,7 +40,29 @@ import '../../styles/institutionPortalExtras.css';
  */
 export interface InstitutionPortalProps {
   initialTab?: InstitutionTab;
+  /**
+   * Set when the console is hosting one of the shared "School tools" screens
+   * (`?view=ncert`, `?view=book-store`, …). The rail stays, the tab bodies step
+   * aside and the tool renders in the same page slot.
+   */
+  embeddedView?: AppView;
+  embeddedContent?: React.ReactNode;
 }
+
+/** The campus tab that owns each deep link — the inverse of `tabFromView`. */
+const viewFromTab: Record<InstitutionTab, AppView> = {
+  overview: 'institution-portal',
+  students: 'institution-students',
+  faculty: 'institution-faculty',
+  batches: 'institution-batches',
+  tests: 'institution-tests',
+  attendance: 'institution-attendance',
+  timetable: 'institution-timetable',
+  'public-profile': 'institution-public-profile',
+  'join-requests': 'institution-join-requests',
+  settings: 'institution-settings',
+  audit: 'institution-portal',
+};
 
 const tabFromView = (view: string): InstitutionTab => {
   switch (view) {
@@ -66,8 +89,12 @@ const tabFromView = (view: string): InstitutionTab => {
   }
 };
 
-export const InstitutionPortal: React.FC<InstitutionPortalProps> = ({ initialTab = 'overview' }) => {
-  const { institution, currentUser, tests } = useApp();
+export const InstitutionPortal: React.FC<InstitutionPortalProps> = ({
+  initialTab = 'overview',
+  embeddedView,
+  embeddedContent,
+}) => {
+  const { institution, currentUser, tests, setCurrentView } = useApp();
   const [tab, setTab] = useState<InstitutionTab>(initialTab);
   const [studentQuery, setStudentQuery] = useState('');
   const [studentBatchId, setStudentBatchId] = useState('');
@@ -190,17 +217,41 @@ export const InstitutionPortal: React.FC<InstitutionPortalProps> = ({ initialTab
     return notes;
   }, [pendingJoinRequests.length, draftPapers, institution.enrolledTeachers, institution.batches]);
 
-  const openStudent = useCallback((studentId: string | null) => {
-    setOpenStudentId(studentId);
-    if (studentId) setTab('students');
-  }, []);
+  /**
+   * Leave an embedded tool for a campus tab.
+   *
+   * The tab bodies are not mounted while a tool is open, so setting `tab` alone
+   * would look like a dead click. Navigating to the tab's own `?view=` re-enters
+   * the console through the router, which is what the rail links already do.
+   */
+  const goTab = useCallback(
+    (next: InstitutionTab) => {
+      if (embeddedView) {
+        setCurrentView(viewFromTab[next]);
+        return;
+      }
+      setTab(next);
+    },
+    [embeddedView, setCurrentView],
+  );
 
-  const search = useCallback((query: string) => {
-    setStudentQuery(query);
-    setStudentBatchId('');
-    setOpenStudentId(null);
-    setTab('students');
-  }, []);
+  const openStudent = useCallback(
+    (studentId: string | null) => {
+      setOpenStudentId(studentId);
+      if (studentId) goTab('students');
+    },
+    [goTab],
+  );
+
+  const search = useCallback(
+    (query: string) => {
+      setStudentQuery(query);
+      setStudentBatchId('');
+      setOpenStudentId(null);
+      goTab('students');
+    },
+    [goTab],
+  );
 
   const signedIn = currentUser || ({} as typeof currentUser);
   const initials = String(signedIn.name || 'Campus')
@@ -213,8 +264,9 @@ export const InstitutionPortal: React.FC<InstitutionPortalProps> = ({ initialTab
   return (
     <InstitutionPortalShell
       activeTab={tab}
+      activeToolView={embeddedView}
       onTabChange={(next: InstitutionTab) => {
-        setTab(next);
+        goTab(next);
         if (next !== 'students') setOpenStudentId(null);
       }}
       institutionName={institution.name || 'Campus'}
@@ -236,10 +288,14 @@ export const InstitutionPortal: React.FC<InstitutionPortalProps> = ({ initialTab
       tools={schoolTools}
       showTeachingSwitch
     >
-      {tab === 'overview' ? (
+      {embeddedContent ? (
+        <InstitutionEmbeddedScreen view={embeddedView}>{embeddedContent}</InstitutionEmbeddedScreen>
+      ) : null}
+
+      {embeddedContent ? null : tab === 'overview' ? (
         <InstitutionOverview onTabChange={setTab} onOpenStudent={openStudent} />
       ) : null}
-      {tab === 'students' ? (
+      {embeddedContent ? null : tab === 'students' ? (
         <InstitutionStudents
           initialQuery={studentQuery}
           initialBatchId={studentBatchId}
@@ -251,8 +307,8 @@ export const InstitutionPortal: React.FC<InstitutionPortalProps> = ({ initialTab
           }}
         />
       ) : null}
-      {tab === 'faculty' ? <InstitutionFaculty onOpenBatches={() => setTab('batches')} /> : null}
-      {tab === 'batches' ? (
+      {embeddedContent ? null : tab === 'faculty' ? <InstitutionFaculty onOpenBatches={() => setTab('batches')} /> : null}
+      {embeddedContent ? null : tab === 'batches' ? (
         <InstitutionBatches
           onOpenStudents={(batchId) => {
             setStudentQuery('');
@@ -262,15 +318,15 @@ export const InstitutionPortal: React.FC<InstitutionPortalProps> = ({ initialTab
           }}
         />
       ) : null}
-      {tab === 'tests' ? (
+      {embeddedContent ? null : tab === 'tests' ? (
         <InstitutionTests studentId={testStudentId} onClearScope={() => setTestStudentId(null)} />
       ) : null}
-      {tab === 'attendance' ? <InstitutionAttendance /> : null}
-      {tab === 'timetable' ? <InstitutionTimetable /> : null}
-      {tab === 'public-profile' ? <InstitutionPublicProfile /> : null}
-      {tab === 'join-requests' ? <InstitutionJoinRequests /> : null}
-      {tab === 'settings' ? <InstitutionSettings /> : null}
-      {tab === 'audit' ? <InstitutionAudit /> : null}
+      {embeddedContent ? null : tab === 'attendance' ? <InstitutionAttendance /> : null}
+      {embeddedContent ? null : tab === 'timetable' ? <InstitutionTimetable /> : null}
+      {embeddedContent ? null : tab === 'public-profile' ? <InstitutionPublicProfile /> : null}
+      {embeddedContent ? null : tab === 'join-requests' ? <InstitutionJoinRequests /> : null}
+      {embeddedContent ? null : tab === 'settings' ? <InstitutionSettings /> : null}
+      {embeddedContent ? null : tab === 'audit' ? <InstitutionAudit /> : null}
     </InstitutionPortalShell>
   );
 };

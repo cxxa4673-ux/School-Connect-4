@@ -141,7 +141,13 @@ describe('faculty template identifiers stay on the faculty desk', () => {
     // so body and frame can never disagree.
     const app = read('src/App.tsx');
     expect(app, 'one predicate decides the desk').toMatch(/const opensFacultyDesk =/);
-    expect(app, 'and the body follows it').toMatch(/const isFacultyDesk = opensFacultyDesk\(currentUser\)/);
+    // The body follows the frame. It is named for the SKIN, not the role,
+    // because the campus console also hosts these screens (inside its own
+    // frame) for the five "School tools" views — and only those: a deep link
+    // to any other shared screen keeps the plain body.
+    expect(app, 'and the body follows the frame').toMatch(
+      /const isDeskBody =\s*\n\s*opensFacultyDesk\(currentUser\) \|\|\s*\n\s*\(currentUser\?\.role === 'institution_admin' && INSTITUTION_EMBEDDED_VIEWS\.has\(currentView\)\)/,
+    );
 
     const shared: Array<[string, string]> = [
       ['Library', 'study/Library'],
@@ -159,7 +165,7 @@ describe('faculty template identifiers stay on the faculty desk', () => {
     ];
     for (const [screen, file] of shared) {
       expect(app, `${screen} would hand the desk body to another role`).toContain(
-        `isFacultyDesk ? <${screen}Desk /> : <${screen} />`,
+        `isDeskBody ? <${screen}Desk /> : <${screen} />`,
       );
       expect(existsSync(join(root, 'src', 'components', `${file}Desk.tsx`)), `${file}Desk`).toBe(true);
       const plain = read(`src/components/${file}.tsx`);

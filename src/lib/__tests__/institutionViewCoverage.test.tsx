@@ -223,16 +223,41 @@ describe('institution_admin — the console owns the window', () => {
 
     // The school's shared tools are still one click away from the rail (the
     // console replaced the standard sidebar, so it has to carry them).
-    const libraryLink = screen.getByRole('link', { name: /^Library$/ });
-    expect(libraryLink.getAttribute('href')).toBe('?view=ncert');
+    const rail = () => document.querySelector('.inst-portal .sidebar') as HTMLElement;
+    const toolLink = () =>
+      Array.from(rail().querySelectorAll('a')).find(
+        (anchor) => (anchor.textContent || '').trim() === 'Library',
+      ) as HTMLAnchorElement | undefined;
 
-    // …and a NON-campus destination still gets the shared app frame: the
-    // console is a mode, not a takeover of the whole app.
-    fireEvent.click(libraryLink);
-    await waitFor(() => expect(sharedChrome()).toBeTruthy(), { timeout: 15000 });
-    expect(consoleRoot()).toBeNull();
-    await goToView('institution-portal');
-    await waitFor(() => expect(consoleRoot()).toBeTruthy(), { timeout: 15000 });
+    expect(toolLink()?.getAttribute('href')).toBe('?view=ncert');
+
+    // Opening a shared tool no longer tears the console down. The library used
+    // to repaint the app's dark frame around a screen the click came from
+    // inside the campus — the rail vanished and the palette flipped. It now
+    // renders in the console's page slot, with its rail link marked current.
+    fireEvent.click(toolLink()!);
+    await waitFor(() => expect(document.querySelector('[data-testid="institution-embedded"]')).toBeTruthy(), {
+      timeout: 15000,
+    });
+    expect(consoleRoot()).toBeTruthy();
+    expect(sharedChrome()).toBeNull();
+    expect(document.querySelectorAll('.inst-portal .sidebar').length).toBe(1);
+    await waitFor(() => {
+      const current = rail().querySelector('[aria-current="page"]');
+      expect((current?.textContent || '').trim()).toBe('Library');
+    });
+
+    // A campus tab takes the console back to its own body.
+    fireEvent.click(
+      Array.from(rail().querySelectorAll('a')).find(
+        (anchor) => (anchor.textContent || '').trim() === 'Students',
+      ) as HTMLAnchorElement,
+    );
+    await waitFor(
+      () => expect(document.querySelector('[data-testid="institution-embedded"]')).toBeNull(),
+      { timeout: 15000 },
+    );
+    expect(consoleRoot()).toBeTruthy();
     expect(sharedChrome()).toBeNull();
   }, 300000);
 });

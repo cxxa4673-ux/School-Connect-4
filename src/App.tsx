@@ -316,6 +316,24 @@ const INSTITUTION_PORTAL_VIEWS = new Set<AppView>([
   'institution-join-requests',
 ]);
 
+/**
+ * Shared screens the campus rail opens WITHOUT leaving the console.
+ *
+ * They are not campus tabs — a student, teacher or parent opens the same
+ * library, store and directory from the shared frame — but for an institution
+ * admin they used to tear the Registrar console down and paint the app's dark
+ * shell around a screen the click came from inside the campus. The faculty desk
+ * embeds its equivalents (`TEACHER_EMBEDDED_VIEWS`) for exactly the same
+ * reason; these are the ones the "School tools" group links to.
+ */
+const INSTITUTION_EMBEDDED_VIEWS = new Set<AppView>([
+  'ncert',
+  'book-store',
+  'ai-tools',
+  'institutes',
+  'institute-profile',
+]);
+
 const TEACHER_PORTAL_VIEWS = new Set<AppView>([
   'teacher-portal',
   'teacher-batches',
@@ -368,10 +386,17 @@ const opensFacultyDesk = (
  */
 const useActiveViewElement = (): React.ReactNode => {
   const { currentView, currentUser, platformAdmin, platformAdminPreview } = useApp();
-  // The Gradebook skin belongs to the desk (see `opensFacultyDesk`). Every
-  // shared screen below keeps its pre-redesign body for everyone else, so a
-  // student, parent or guest can never be handed the faculty vocabulary.
-  const isFacultyDesk = opensFacultyDesk(currentUser);
+  // The desk skin belongs to the desk (see `opensFacultyDesk`). Every shared
+  // screen below keeps its pre-redesign body for everyone else, so a student,
+  // parent or guest can never be handed the faculty vocabulary.
+  //
+  // An institution admin gets the same bodies: their "School tools" open the
+  // library, store and directory inside the Registrar console, and the desk
+  // variants are the ones that survive being embedded in a light page slot
+  // (the student-sheet originals are dark Tailwind and paint their own page).
+  const isDeskBody =
+    opensFacultyDesk(currentUser) ||
+    (currentUser?.role === 'institution_admin' && INSTITUTION_EMBEDDED_VIEWS.has(currentView));
 
   // Role gate FIRST: a URL that belongs to another role is not this user's
   // portal. `institutionViewCoverage.test.tsx` accepts the 404 card or the role
@@ -395,25 +420,25 @@ const useActiveViewElement = (): React.ReactNode => {
     case 'revise':
       return <RevisionHub />;
     case 'ncert':
-      return isFacultyDesk ? <LibraryDesk /> : <Library />;
+      return isDeskBody ? <LibraryDesk /> : <Library />;
     case 'pyq':
       return <PYQExplorer />;
     case 'test-series':
-      return isFacultyDesk ? <TestSeriesListDesk /> : <TestSeriesList />;
+      return isDeskBody ? <TestSeriesListDesk /> : <TestSeriesList />;
     case 'book-store':
-      return isFacultyDesk ? <BookStoreDesk /> : <BookStore />;
+      return isDeskBody ? <BookStoreDesk /> : <BookStore />;
     case 'seller-panel':
-      return isFacultyDesk ? <SellerPanelDesk /> : <SellerPanel />;
+      return isDeskBody ? <SellerPanelDesk /> : <SellerPanel />;
     case 'cbt-engine':
     case 'cbt-live':
       return <CBTTestEngine />;
     case 'test-result':
       return <TestResultView />;
     case 'syllabus':
-      return isFacultyDesk ? <SyllabusTrackerDesk /> : <SyllabusTracker />;
+      return isDeskBody ? <SyllabusTrackerDesk /> : <SyllabusTracker />;
     case 'doubt-chat':
     case 'chat':
-      return isFacultyDesk ? <DoubtChatSystemDesk /> : <DoubtChatSystem />;
+      return isDeskBody ? <DoubtChatSystemDesk /> : <DoubtChatSystem />;
     case 'history':
       return <TestHistoryView />;
     case 'bookmarks':
@@ -421,18 +446,18 @@ const useActiveViewElement = (): React.ReactNode => {
     case 'daily-goals':
       return <DailyGoalsTracker />;
     case 'ai-tools':
-      return isFacultyDesk ? <AIToolsDesk /> : <AITools />;
+      return isDeskBody ? <AIToolsDesk /> : <AITools />;
     // ----- Study layer & community (added with the 12-feature build-out) -----
     case 'mind-maps':
       return <MapsWithCards />;
     case 'analytics':
       return <StudyAnalyticsView />;
     case 'friends':
-      return isFacultyDesk ? <FriendsViewDesk /> : <FriendsView />;
+      return isDeskBody ? <FriendsViewDesk /> : <FriendsView />;
     case 'study-groups':
-      return isFacultyDesk ? <StudyGroupsViewDesk /> : <StudyGroupsView />;
+      return isDeskBody ? <StudyGroupsViewDesk /> : <StudyGroupsView />;
     case 'forum':
-      return isFacultyDesk ? <ForumViewDesk /> : <ForumView />;
+      return isDeskBody ? <ForumViewDesk /> : <ForumView />;
     // ----- Legal -----
     case 'tos':
       return <LegalPage kind="terms" />;
@@ -500,9 +525,9 @@ const useActiveViewElement = (): React.ReactNode => {
       return <InstitutionPortal initialTab={institutionTabFor(currentView)} />;
     // ----- Institute Discovery (public) + Platform Admin -----
     case 'institutes':
-      return isFacultyDesk ? <PublicInstitutesViewDesk /> : <PublicInstitutesView />;
+      return isDeskBody ? <PublicInstitutesViewDesk /> : <PublicInstitutesView />;
     case 'institute-profile':
-      return isFacultyDesk ? <PublicInstituteProfileViewDesk /> : <PublicInstituteProfileView />;
+      return isDeskBody ? <PublicInstituteProfileViewDesk /> : <PublicInstituteProfileView />;
     case 'admin-console':
       // Router-level VIEW_ROLES allows every signed-in role through. Production
       // requires the server-verified capability; dev may opt into a UI-only
@@ -755,7 +780,7 @@ const AppShell: React.FC = () => {
   const inInstitutionDesk =
     !inTeacherDesk &&
     currentUser?.role === 'institution_admin' &&
-    INSTITUTION_PORTAL_VIEWS.has(currentView) &&
+    (INSTITUTION_PORTAL_VIEWS.has(currentView) || INSTITUTION_EMBEDDED_VIEWS.has(currentView)) &&
     canUserAccessView(currentUser, currentView);
   if (inInstitutionDesk) {
     return (
@@ -766,7 +791,11 @@ const AppShell: React.FC = () => {
         <SessionNoticeBanner />
         <BlockedViewNotice />
         <Suspense fallback={<ViewFallback />}>
-          <InstitutionPortal initialTab={institutionTabFor(currentView)} />
+          <InstitutionPortal
+            initialTab={institutionTabFor(currentView)}
+            embeddedView={INSTITUTION_EMBEDDED_VIEWS.has(currentView) ? currentView : undefined}
+            embeddedContent={INSTITUTION_EMBEDDED_VIEWS.has(currentView) ? activeView : undefined}
+          />
         </Suspense>
         <OfflineIndicator />
         <AuthModal />
