@@ -708,3 +708,46 @@
   --bs-btn-border-color: color-mix(in srgb, var(--rg-warn) 38%, transparent);
   --bs-btn-bg: var(--rg-surface);
 }
+
+/* --------------------------------------------------------------------------
+ * Panel tools + table footer.
+ *
+ * `InstitutionUi` renders `.panel-tools` (a panel's header buttons) and the
+ * `.table-foot` / `.table-count` / `.pager-page` trio for pagination, but the
+ * template names those `.panel-head > div` (implicit) and `.pager-wrap` /
+ * `.pager-info`. Unstyled, a pager read as three loose words under the table.
+ * ------------------------------------------------------------------------ */
+.inst-portal .panel-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.inst-portal .table-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  padding: 12px 20px;
+  border-top: 1px solid var(--rg-line);
+}
+
+.inst-portal .table-count {
+  margin: 0;
+  font-size: .8125rem;
+  color: var(--rg-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.inst-portal .pager-page {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 8px;
+  font-size: .8125rem;
+  font-weight: 600;
+  color: var(--rg-muted);
+  white-space: nowrap;
+}
