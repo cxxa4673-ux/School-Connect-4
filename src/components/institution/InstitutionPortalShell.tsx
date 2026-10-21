@@ -179,7 +179,7 @@ const InstitutionPortalShell: React.FC<InstitutionPortalShellProps> = ({
   showTeachingSwitch = false,
   tools = [],
 }) => {
-  const { currentUser, setCurrentView, setIsProfileModalOpen } = useApp();
+  const { currentUser, setCurrentView, setIsProfileModalOpen, logoutAccount } = useApp();
   const [theme, setTheme] = useState<'light' | 'dark'>(() => {
     const stored = readStored(THEME_KEY);
     return stored === 'dark' ? 'dark' : 'light';
@@ -583,9 +583,16 @@ const InstitutionPortalShell: React.FC<InstitutionPortalShellProps> = ({
                       <hr className="dropdown-divider" />
                     </li>
                     <li>
-                      <button type="button" className="dropdown-item" onClick={() => setCurrentView('dashboard' as AppView)}>
+                      {/* The console replaces the shared navbar — and the navbar
+                          is where signing out lived. Without this item a school
+                          admin had no way to end the session at all.
+                          ("Leave the campus console" used to sit here and sent
+                          the account to `dashboard`, a screen its role cannot
+                          open, so the guard bounced it straight back: a button
+                          that visibly did nothing.) */}
+                      <button type="button" className="dropdown-item" onClick={() => void logoutAccount()}>
                         <LogOut aria-hidden="true" />
-                        Leave the campus console
+                        Sign out
                       </button>
                     </li>
                   </ul>

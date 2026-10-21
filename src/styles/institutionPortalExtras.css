@@ -842,3 +842,56 @@
   padding: 0;
   background: transparent;
 }
+
+/* --------------------------------------------------------------------------
+   The shared screens' own buttons.
+
+   The desk sheet ships Bootstrap's `.btn` vocabulary scoped to `.gb-portal`,
+   and `.btn-primary` there hard-codes Bootstrap's blue (#0d6efd) in its
+   `--bs-btn-*` variables. The console's `.btn-primary` happens to win today
+   only because of stylesheet ORDER (the desk sheet is evaluated first), which
+   is far too fragile for a themed screen — and the desks also use two classes
+   (`.btn-outline`, `.btn-quiet`) that neither sheet defines, so they rendered
+   as bare text. Both are pinned to the Registrar tokens here, for the embedded
+   page slot only: the faculty desk keeps the sheet it has always had.
+   -------------------------------------------------------------------------- */
+.inst-portal .inst-embedded.gb-portal .btn-primary {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: var(--rg-primary-btn);
+  --bs-btn-border-color: var(--rg-primary-btn);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: var(--rg-primary-btn-hover);
+  --bs-btn-hover-border-color: var(--rg-primary-btn-hover);
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: var(--rg-primary-btn-hover);
+  --bs-btn-active-border-color: var(--rg-primary-btn-hover);
+  --bs-btn-disabled-color: #fff;
+  --bs-btn-disabled-bg: var(--rg-primary-btn);
+  --bs-btn-disabled-border-color: var(--rg-primary-btn);
+}
+
+.inst-portal .inst-embedded.gb-portal .btn-outline {
+  --bs-btn-color: var(--rg-ink);
+  --bs-btn-bg: var(--rg-surface);
+  --bs-btn-border-color: var(--rg-line-2);
+  --bs-btn-hover-color: var(--rg-primary);
+  --bs-btn-hover-bg: var(--rg-primary-soft);
+  --bs-btn-hover-border-color: var(--rg-primary);
+  --bs-btn-active-color: var(--rg-primary);
+  --bs-btn-active-bg: var(--rg-primary-soft);
+  --bs-btn-active-border-color: var(--rg-primary);
+  --bs-btn-disabled-color: var(--rg-muted);
+  --bs-btn-disabled-bg: var(--rg-surface);
+  --bs-btn-disabled-border-color: var(--rg-line);
+}
+
+.inst-portal .inst-embedded.gb-portal .btn-quiet {
+  --bs-btn-color: var(--rg-muted);
+  --bs-btn-bg: transparent;
+  --bs-btn-border-color: transparent;
+  --bs-btn-hover-color: var(--rg-ink);
+  --bs-btn-hover-bg: var(--rg-surface-2);
+  --bs-btn-hover-border-color: var(--rg-line);
+}
+
+.inst-portal .inst-embedded.gb-portal .btn-danger-text { --bs-btn-color: var(--rg-bad); }

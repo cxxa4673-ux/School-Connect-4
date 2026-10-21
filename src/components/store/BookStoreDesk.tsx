@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { useApp } from '../../context/AppContext';
+import { canUserAccessView } from '../../lib/viewRoute';
 import { STUDY_REPOSITORY_ITEMS } from '../../data/studyRepository';
 import {
   filterStoreItems,
@@ -125,6 +126,11 @@ const storeClassFacets = (items: StoreItem[]): number[] => {
 export const BookStore: React.FC = () => {
   const { currentUser, marketplaceItems, setCurrentView, updateUserProfile, updateMarketplaceItem } =
     useApp();
+  // "Meri Study" is the learner's own hub. A teacher or institute admin does
+  // not have it, so every one of these shortcuts used to bounce them back to
+  // their own home with a "blocked screen" notice. The book itself still opens
+  // from the reading dialog; only the dead jumps are gone.
+  const canOpenStudy = canUserAccessView(currentUser, 'study');
 
   const [classLevel, setClassLevel] = useState<number | 'all'>('all');
   const [subject, setSubject] = useState<string>('all');
@@ -484,15 +490,17 @@ export const BookStore: React.FC = () => {
             Har teacher ki book — free ya paid. Kharidne par Meri Study me.
           </p>
         </div>
-        <div className="page-head-actions">
-          <button
-            type="button"
-            className="btn btn-outline"
-            onClick={() => setCurrentView('study' as never)}
-          >
-            Meri Study me jao ↗
-          </button>
-        </div>
+        {canOpenStudy && (
+          <div className="page-head-actions">
+            <button
+              type="button"
+              className="btn btn-outline"
+              onClick={() => setCurrentView('study' as never)}
+            >
+              Meri Study me jao ↗
+            </button>
+          </div>
+        )}
       </section>
 
       <section className="card-desk space-y-3" aria-label="Store filters">
@@ -813,14 +821,16 @@ export const BookStore: React.FC = () => {
                           <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
                           Aapke paas hai
                         </span>
-                        <button
-                          type="button"
-                          className="btn btn-primary btn-sm ml-1"
-                          onClick={() => setCurrentView('study' as never)}
-                        >
-                          <BookOpen className="ic" aria-hidden="true" />
-                          Padho
-                        </button>
+                        {canOpenStudy && (
+                          <button
+                            type="button"
+                            className="btn btn-primary btn-sm ml-1"
+                            onClick={() => setCurrentView('study' as never)}
+                          >
+                            <BookOpen className="ic" aria-hidden="true" />
+                            Padho
+                          </button>
+                        )}
                       </>
                     ) : pending ? (
                       <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--warn-ink)]">
@@ -1006,16 +1016,18 @@ export const BookStore: React.FC = () => {
                       {openingFile ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : null}
                       File kholo ↗
                     </Btn>
-                    <Btn variant="ghost"
-                      type="button"
-                      onClick={() => {
-                        setOpenItem(null);
-                        setCurrentView('study' as never);
-                      }}
-                      className="btn btn-outline btn-sm"
-                    >
-                      Meri Study me padho
-                    </Btn>
+                    {canOpenStudy && (
+                      <Btn variant="ghost"
+                        type="button"
+                        onClick={() => {
+                          setOpenItem(null);
+                          setCurrentView('study' as never);
+                        }}
+                        className="btn btn-outline btn-sm"
+                      >
+                        Meri Study me padho
+                      </Btn>
+                    )}
                   </>
                 ) : activeOrderFor(openItem) ? (
                   // Dobara order na ho — pehle wala pending hi rehne do.

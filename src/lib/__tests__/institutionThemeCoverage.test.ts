@@ -136,6 +136,75 @@ describe('institution console theme coverage', () => {
     }
   });
 
+
+  it('paints the sign-up wizard in the campus palette only for a school', () => {
+    const page = read('src/components/auth/OnboardingPage.tsx');
+    expect(page).toContain("import './institutionOnboardingSkin.css'");
+    expect(page).toContain("role === 'institution_admin' || currentUser.role === 'institution_admin'");
+    expect(page).toContain("' inst-onboarding-skin'");
+
+    const skin = read('src/components/auth/institutionOnboardingSkin.css');
+    const stripped = skin.replace(/\/\*[\s\S]*?\*\//g, '');
+    const selectors = [...stripped.matchAll(/([^{}]+)\{/g)]
+      .map((match) => match[1].trim())
+      .filter((selector) => selector && !selector.startsWith('@'));
+    expect(selectors.length).toBeGreaterThan(10);
+    for (const selector of selectors) {
+      for (const piece of selector.split(',')) {
+        expect(piece.trim(), `unscoped sign-up selector: ${piece.trim()}`).toContain('.inst-onboarding-skin');
+      }
+    }
+  });
+
+  it('never leaves a console button pointing at a learner-only screen', () => {
+    // The embedded tools are the learner's own screens. "Study / Meri Study"
+    // sat in their headers for every role, so a teacher or an institute admin
+    // was offered a button whose only outcome was the guard bouncing them home.
+    for (const desk of ['src/components/study/LibraryDesk.tsx', 'src/components/store/BookStoreDesk.tsx']) {
+      const source = read(desk);
+      expect(source, `${desk} does not check the viewer's own allowlist`).toContain(
+        "canUserAccessView(currentUser, 'study')",
+      );
+      expect(source, `${desk} still renders the Study jump unconditionally`).toContain('{canOpenStudy && (');
+    }
+
+    // The embedded host must inherit the console's theme: pinning
+    // data-bs-theme="light" painted a cream page inside a dark console.
+    const host = read('src/components/institution/InstitutionEmbeddedScreen.tsx');
+    expect(host, 'the embedded host hard-codes a theme again').not.toMatch(/data-bs-theme=["']/);
+  });
+
+  it('bridges the dense authoring tools onto the campus palette', () => {
+    const css = read('src/styles/institutionPortalExtras.css');
+    const start = css.indexOf('.inst-portal .inst-legacy');
+    const end = css.indexOf('* Badges.');
+    expect(start, 'the .inst-legacy bridge is gone').toBeGreaterThan(-1);
+    expect(end, 'the bridge block lost its end marker').toBeGreaterThan(start);
+    const bridge = css.slice(start, end).replace(/\/\*[\s\S]*?\*\//g, '');
+
+    // The legacy screens are shared with the platform admin console, so every
+    // rule must stay inside the bridge class — no global restyle.
+    const selectors = [...bridge.matchAll(/([^{}]+)\{/g)]
+      .map((match) => match[1].trim())
+      .filter((selector) => selector && !selector.startsWith('@'));
+    expect(selectors.length).toBeGreaterThan(20);
+    for (const selector of selectors) {
+      for (const piece of selector.split(',')) {
+        expect(piece.trim(), `selector escaped the bridge: ${piece.trim()}`).toContain('.inst-legacy');
+      }
+    }
+
+    // Surfaces, ink and the semantic accents all resolve to Registrar tokens,
+    // so the tools follow dark mode instead of pinning a navy card.
+    for (const token of ['--rg-surface', '--rg-ink', '--rg-good-soft', '--rg-warn-soft', '--rg-bad-soft']) {
+      expect(bridge, `the bridge never maps ${token}`).toContain(token);
+    }
+    // Controls and nested cards must not keep their dark fills.
+    expect(bridge).toContain('button[class]');
+    expect(bridge).toContain('input[class]');
+    expect(bridge).toContain('> section[class]');
+  });
+
   it('defines every status variant the console emits', () => {
     const css = read('src/styles/institutionPortalExtras.css');
     for (const variant of ['badge-good', 'badge-warn', 'badge-bad', 'badge-info', 'badge-soft']) {

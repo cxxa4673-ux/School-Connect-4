@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { useApp } from '../../context/AppContext';
+import { canUserAccessView } from '../../lib/viewRoute';
 import { ExamType, ResourceItem, SubjectName } from '../../types';
 import { STUDY_REPOSITORY_ITEMS } from '../../data/studyRepository';
 import { contentUrlFor } from '../../services/storeService';
@@ -85,6 +86,9 @@ const TYPE_CHIP: Record<string, string> = {
  */
 export const Library: React.FC = () => {
   const { currentUser, platformAdmin = false, marketplaceItems, setCurrentView, currentExam, triggerAIQuickPrompt } = useApp();
+  // The shelf cross-links must respect the viewer's own allowlist, or a staff
+  // account is offered a button that only bounces it back home.
+  const canOpenStudy = canUserAccessView(currentUser, 'study');
   // Bundled editorial rows (repository guides + chapter resources) are chapter
   // material: they follow the EXAM, like every other chapter surface. Teacher /
   // admin uploads stay untouched.
@@ -140,7 +144,10 @@ export const Library: React.FC = () => {
               </button>
             ))}
           </div>
-          {/* Base ek hi hai — isliye yahan se hi Store aur Study tak jaata hai. */}
+          {/* Base ek hi hai — isliye yahan se hi Store aur Study tak jaata hai.
+              Study is the learner's own hub: a teacher or an institute admin
+              cannot open it, so the link used to bounce them home with a
+              "blocked" notice. Hidden instead of dead. */}
           <button
             type="button"
             className="btn btn-outline btn-sm"
@@ -148,13 +155,15 @@ export const Library: React.FC = () => {
           >
             Book Store ↗
           </button>
-          <button
-            type="button"
-            className="btn btn-outline btn-sm"
-            onClick={() => setCurrentView('study' as never)}
-          >
-            Study / Meri Study ↗
-          </button>
+          {canOpenStudy && (
+            <button
+              type="button"
+              className="btn btn-outline btn-sm"
+              onClick={() => setCurrentView('study' as never)}
+            >
+              Study / Meri Study ↗
+            </button>
+          )}
         </div>
       </section>
 

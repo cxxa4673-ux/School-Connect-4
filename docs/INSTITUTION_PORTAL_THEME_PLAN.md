@@ -414,3 +414,28 @@ Har step ke baad `tsc` + uske tests; commit step-wise usi branch pe, PR #… upd
 2. **Fees tab** — skip theek hai? (Model nahi hai; payments phase me bharega.)
 3. **Admin widgets** (`SyllabusStudio` 1164 + `BulkContentUpload` 781 lines) — full re-skin karun (zyada kaam, ek jaisa look) ya pehle `.inst-legacy` wrapper se chalayen (kam kaam, thoda mixed look)?
 4. **Attendance** — admin ke liye read-only theek hai, ya admin bhi teacher ki tarah mark/edit kare? (Read-only recommend, kyunki teacher hi class lekar jaata hai.)
+
+---
+
+## 12. Delivery status (jo bana, aur jo aage bacha)
+
+| # | Surface | Status |
+|---|---|---|
+| 1 | Console shell (rail, topbar, palette, dark mode, drawer) | ✅ owns the whole window — `App.tsx` renders it outside the shared chrome |
+| 2 | 11 campus tabs (overview → audit log) | ✅ native Registrar bodies, cap-gated (`capForTab`) |
+| 3 | Account sheet (Edit profile) | ✅ `inst-modal-skin` token remap, no fork of the 2,400-line sheet |
+| 4 | Sign-up wizard | ✅ `inst-onboarding-skin` once the role is a school (other roles keep the dark sheet) |
+| 5 | School tools — Library, Book store, AI tools, Explore institutes, Institute profile | ✅ render **inside** the console (`gb-portal inst-embedded`), desk bodies, `--rg-*` remap, `?view=` deep links intact |
+| 6 | Dead jumps inside those tools (`Study / Meri Study`) | ✅ hidden when the viewer's own allowlist does not contain `study` |
+| 7 | Console account menu | ✅ Sign out added; the “Leave the campus console” item (pointed at `dashboard`, which an institute account cannot open) removed |
+
+**Deliberately still dark:** the learner-only screens an admin can only reach by
+typing a URL (`?view=pyq`, `chat`, `forum`, `seller-panel`, the legal pages).
+They are not part of the campus console — the rail never links them — and they
+render in the shared frame exactly as they do for every other role. Pulling a
+full-height practice engine or messenger into the console's page slot would
+break it, not theme it.
+
+**Next, if asked:** those shared screens would need their own `gb-embedded`
+desk variants (the pattern used for the five School tools) before they can join
+`INSTITUTION_EMBEDDED_VIEWS`.

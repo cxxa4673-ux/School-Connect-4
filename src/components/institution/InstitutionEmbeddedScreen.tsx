@@ -22,9 +22,12 @@ const InstitutionEmbeddedScreen: React.FC<{
   view?: string;
   children: React.ReactNode;
 }> = ({ view, children }) => (
+  // NO `data-bs-theme` here on purpose: the console root already carries the
+  // one the admin chose, and the embedded sheet's tokens are re-pointed at
+  // `--rg-*` (which flip with it). Forcing "light" painted a cream page inside
+  // a dark console the moment somebody switched themes.
   <div
     className="gb-portal inst-embedded"
-    data-bs-theme="light"
     data-embedded-view={view || ''}
     data-testid="institution-embedded"
   >

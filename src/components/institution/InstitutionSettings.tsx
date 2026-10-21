@@ -101,6 +101,11 @@ const InstitutionSettings: React.FC = () => {
   };
 
   const visibleSections = SECTIONS.filter((entry) => !entry.cap || hasCampusCap(currentUser, entry.cap));
+  // A designation can change while this screen is open (the control below does
+  // exactly that). If the new one does not grant the section that was selected,
+  // its tab disappears — and the page used to render nothing at all. Fall back
+  // to the profile block, which every campus account can see.
+  const activeSection = visibleSections.some((entry) => entry.id === section) ? section : 'profile';
 
   return (
     <div className="inst-stack">
@@ -119,7 +124,7 @@ const InstitutionSettings: React.FC = () => {
       <div className="inst-toolbar" role="tablist" aria-label="Settings sections">
         {visibleSections.map((entry) => {
           const Icon = entry.icon;
-          const active = section === entry.id;
+          const active = activeSection === entry.id;
           return (
             <button
               key={entry.id}
@@ -136,7 +141,7 @@ const InstitutionSettings: React.FC = () => {
         })}
       </div>
 
-      {section === 'profile' ? (
+      {activeSection === 'profile' ? (
         <>
           <Panel title="Campus profile" id="inst-settings-profile-title" sub="Printed on papers, letters and the public listing.">
             <form onSubmit={saveProfile} className="inst-stack" style={{ gap: 12 }}>
@@ -275,7 +280,7 @@ const InstitutionSettings: React.FC = () => {
         </>
       ) : null}
 
-      {section === 'exams' ? (
+      {activeSection === 'exams' ? (
         <Panel title="Exams & classes" id="inst-settings-exams-title" sub="The boards, classes and streams this campus teaches.">
           <div className="inst-legacy">
             <ExamClassManager />
@@ -283,7 +288,7 @@ const InstitutionSettings: React.FC = () => {
         </Panel>
       ) : null}
 
-      {section === 'syllabus' ? (
+      {activeSection === 'syllabus' ? (
         <>
           <Panel title="Syllabus studio" id="inst-settings-syllabus-title" sub="Write the campus syllabus chapter by chapter.">
             <div className="inst-legacy">
@@ -298,7 +303,7 @@ const InstitutionSettings: React.FC = () => {
         </>
       ) : null}
 
-      {section === 'bulk' ? (
+      {activeSection === 'bulk' ? (
         <Panel title="Bulk content" id="inst-settings-bulk-title" sub="Upload a chapter set, a question bank or a PDF in one go.">
           <div className="inst-legacy">
             <BulkContentUpload />
@@ -306,7 +311,7 @@ const InstitutionSettings: React.FC = () => {
         </Panel>
       ) : null}
 
-      {section === 'bank' ? (
+      {activeSection === 'bank' ? (
         <Panel title="Question bank" id="inst-settings-bank-title" sub="This campus's own questions — never the platform's.">
           <div className="inst-legacy">
             <QuestionBankManager />
@@ -314,7 +319,7 @@ const InstitutionSettings: React.FC = () => {
         </Panel>
       ) : null}
 
-      {section === 'affiliation' ? (
+      {activeSection === 'affiliation' ? (
         <Panel title="Affiliation" id="inst-settings-affiliation-title" sub="Which campus this account is linked to.">
           <InstitutionAffiliationPanel embedded />
         </Panel>

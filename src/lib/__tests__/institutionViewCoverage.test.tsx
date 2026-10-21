@@ -222,30 +222,44 @@ describe('institution_admin — the console owns the window', () => {
     }
 
     // The school's shared tools are still one click away from the rail (the
-    // console replaced the standard sidebar, so it has to carry them).
+    // console replaced the standard sidebar, so it has to carry them) — and
+    // each of them opens INSIDE the console. They used to navigate out of the
+    // Registrar console and repaint the app's dark frame: the rail vanished,
+    // the palette flipped, and the click read as "I left the school".
     const rail = () => document.querySelector('.inst-portal .sidebar') as HTMLElement;
-    const toolLink = () =>
+    const railLink = (label: string) =>
       Array.from(rail().querySelectorAll('a')).find(
-        (anchor) => (anchor.textContent || '').trim() === 'Library',
+        (anchor) => (anchor.textContent || '').trim() === label,
       ) as HTMLAnchorElement | undefined;
 
-    expect(toolLink()?.getAttribute('href')).toBe('?view=ncert');
+    const tools: Array<{ label: string; view: string; marker: RegExp }> = [
+      { label: 'Library', view: '?view=ncert', marker: /Har book, ek hi shelf par/ },
+      { label: 'Book store', view: '?view=book-store', marker: /Book Store/ },
+      { label: 'AI tools', view: '?view=ai-tools', marker: /Study tools that do the boring part/ },
+      { label: 'Explore institutes', view: '?view=institutes', marker: /Apna perfect coaching khojein/ },
+    ];
 
-    // Opening a shared tool no longer tears the console down. The library used
-    // to repaint the app's dark frame around a screen the click came from
-    // inside the campus — the rail vanished and the palette flipped. It now
-    // renders in the console's page slot, with its rail link marked current.
-    fireEvent.click(toolLink()!);
-    await waitFor(() => expect(document.querySelector('[data-testid="institution-embedded"]')).toBeTruthy(), {
-      timeout: 15000,
-    });
-    expect(consoleRoot()).toBeTruthy();
-    expect(sharedChrome()).toBeNull();
-    expect(document.querySelectorAll('.inst-portal .sidebar').length).toBe(1);
-    await waitFor(() => {
-      const current = rail().querySelector('[aria-current="page"]');
-      expect((current?.textContent || '').trim()).toBe('Library');
-    });
+    for (const tool of tools) {
+      expect(railLink(tool.label)?.getAttribute('href'), `${tool.label} left the rail`).toBe(tool.view);
+      fireEvent.click(railLink(tool.label)!);
+      await waitFor(
+        () => expect(document.querySelector('[data-testid="institution-embedded"]')).toBeTruthy(),
+        { timeout: 15000 },
+      );
+      // The body is the tool's own screen, in the console's page slot …
+      await waitFor(
+        () => expect(document.body.textContent).toMatch(tool.marker),
+        { timeout: 15000 },
+      );
+      // … with the console still owning the window and exactly one current link.
+      expect(consoleRoot(), `${tool.label} tore the console down`).toBeTruthy();
+      expect(sharedChrome(), `${tool.label} still renders the shared sidebar`).toBeNull();
+      expect(document.querySelectorAll('.inst-portal .sidebar').length).toBe(1);
+      await waitFor(() => {
+        const current = rail().querySelector('[aria-current="page"]');
+        expect((current?.textContent || '').trim()).toBe(tool.label);
+      });
+    }
 
     // A campus tab takes the console back to its own body.
     fireEvent.click(
@@ -259,6 +273,62 @@ describe('institution_admin — the console owns the window', () => {
     );
     expect(consoleRoot()).toBeTruthy();
     expect(sharedChrome()).toBeNull();
+  }, 300000);
+
+  it('opens every settings section — including the bridged authoring tools — without blanking', async () => {
+    await signupConfirmed('institution_admin', 'settings.admin@example.com', 'Vikram Admin');
+    await boot();
+    await completeOnboarding('institution_admin');
+    await waitFor(() => expect(document.body.textContent).toMatch(ROLE_MARKER.institution_admin), { timeout: 20000 });
+    await goToView('institution-settings');
+    await waitFor(() => expect(document.body.textContent).toMatch(/Campus profile/), { timeout: 15000 });
+
+    const content = () => document.querySelector('.inst-portal .app-content') as HTMLElement;
+    const tabs = () => Array.from(document.querySelectorAll('.inst-portal [role="tab"]')) as HTMLElement[];
+    // A principal holds every campus cap, so all six sections must be here —
+    // including the four bridged authoring tools this test exists for.
+    expect(tabs().length, 'the settings rail lost its section tabs').toBeGreaterThanOrEqual(5);
+
+    // Every section is mounted for real: the four authoring tools are the dense
+    // admin widgets, and a runtime error in any of them used to leave the
+    // console with an empty page and no message.
+    for (const tab of tabs()) {
+      const label = (tab.textContent || '').trim();
+      fireEvent.click(tab);
+      await waitFor(
+        () => expect(content().textContent || '', `section "${label}" rendered nothing`).not.toHaveLength(0),
+        { timeout: 15000 },
+      );
+      expect((content().textContent || '').trim().length, `section "${label}" is blank`).toBeGreaterThan(30);
+      expect(document.querySelector('[data-testid="institution-portal"]'), `section "${label}" left the console`).toBeTruthy();
+      expect(tab.getAttribute('aria-selected')).toBe('true');
+    }
+  }, 300000);
+
+  it('the account menu ends the session instead of pointing at a screen the role cannot open', async () => {
+    await signupConfirmed('institution_admin', 'menu.admin@example.com', 'Vikram Admin');
+    await boot();
+    await completeOnboarding('institution_admin');
+    await waitFor(() => expect(document.body.textContent).toMatch(ROLE_MARKER.institution_admin), { timeout: 20000 });
+
+    fireEvent.click(screen.getByRole('button', { name: /Account menu,/ }));
+    const menu = () => document.querySelector('.inst-portal .dropdown-menu.show') as HTMLElement | null;
+    await waitFor(() => expect(menu()).toBeTruthy());
+
+    const items = () =>
+      Array.from((menu() as HTMLElement).querySelectorAll('button')).map((b) => (b.textContent || '').trim());
+    expect(items()).toEqual(expect.arrayContaining(['Edit profile', 'Campus roster', 'Campus settings', 'Sign out']));
+    // "Leave the campus console" used to sit here and navigate to `dashboard`,
+    // a view an institute account cannot open: the guard bounced it straight
+    // back home, so the item was a button that visibly did nothing.
+    expect(items().some((label) => /Leave the campus console/i.test(label)), 'the dead menu item is back').toBe(false);
+
+    // The console replaces the shared navbar — which is where signing out
+    // lived. Before this item existed a school admin could not end the session
+    // at all short of clearing storage.
+    fireEvent.click(Array.from((menu() as HTMLElement).querySelectorAll('button')).find((b) => /Sign out/i.test(b.textContent || ''))!);
+    await waitFor(() => expect(document.querySelector('[data-testid="institution-portal"]')).toBeNull(), { timeout: 15000 });
+    await waitFor(() => expect(document.body.textContent).toMatch(/Free to start\. Sign in with Google/), { timeout: 15000 });
   }, 300000);
 });
 
