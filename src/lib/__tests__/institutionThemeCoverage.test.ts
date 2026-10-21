@@ -208,6 +208,25 @@ describe('institution console theme coverage', () => {
     expect(bridge).toContain('> section[class]');
   });
 
+  it('keeps the account sheet skin inside its own class', () => {
+    // The sheet is shared with the dark app. Every rule must be scoped to the
+    // opt-in class, or a student's profile editor turns Registrar teal.
+    const css = read('src/styles/institutionModalSkin.css');
+    const stripped = css.replace(/\/\*[\s\S]*?\*\//g, '');
+    const selectors = [...stripped.matchAll(/([^{}]+)\{/g)]
+      .map((match) => match[1].trim())
+      .filter((selector) => selector && !selector.startsWith('@'));
+    expect(selectors.length).toBeGreaterThan(5);
+    for (const selector of selectors) {
+      for (const piece of selector.split(',')) {
+        expect(piece.trim(), `unscoped account-sheet selector: ${piece.trim()}`).toContain('.inst-modal-skin');
+      }
+    }
+    // …and only an institute account opts in.
+    const modal = read('src/components/modals/ProfileModalDesk.tsx');
+    expect(modal).toContain("currentUser.role === 'institution_admin' ? ' inst-modal-skin' : ''");
+  });
+
   it('defines every status variant the console emits', () => {
     const css = read('src/styles/institutionPortalExtras.css');
     for (const variant of ['badge-good', 'badge-warn', 'badge-bad', 'badge-info', 'badge-soft']) {

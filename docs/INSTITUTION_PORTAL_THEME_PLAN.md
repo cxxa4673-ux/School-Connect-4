@@ -318,7 +318,10 @@ Tests: `src/lib/__tests__/institutionPortalData.test.ts` (~18 cases) — empty d
 docs/design/institution-template/          ← committed theme source (18 files, 1.3 MB)
 docs/INSTITUTION_PORTAL_THEME_PLAN.md      ← ye document
 src/styles/institutionPortal.css           ← generated, scoped (.inst-portal)
-src/styles/institutionPortalExtras.css     ← our additions
+src/styles/institutionPortalExtras.css     ← our additions (bridge, badges, embedded slot)
+src/styles/institutionModalSkin.css        ← account sheet, scoped (.gb-portal.inst-modal-skin)
+src/styles/institutionDeskSheets.ts        ← loads the desk sheet for the embedded tools only
+src/components/auth/institutionOnboardingSkin.css  ← sign-up wizard, scoped (.inst-onboarding-skin)
 src/components/institution/
     InstitutionPortal.tsx                  ← new entry (tab state + lazy sections)
     InstitutionPortalShell.tsx             ← rail + topbar
