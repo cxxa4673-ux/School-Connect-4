@@ -33,8 +33,16 @@ const InstitutionTests: React.FC<{ studentId?: string | null; onClearScope?: () 
   studentId,
   onClearScope,
 }) => {
-  const { tests, testAttempts, institution, currentUser, updateInstitution, deleteTest, logInstitutionEvent } =
-    useApp();
+  const {
+    tests,
+    testAttempts,
+    institution,
+    currentUser,
+    updateInstitution,
+    deleteTest,
+    logInstitutionEvent,
+    setCurrentView,
+  } = useApp();
   const [query, setQuery] = useState('');
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [confirmDelete, setConfirmDelete] = useState<Test | null>(null);
@@ -202,6 +210,20 @@ const InstitutionTests: React.FC<{ studentId?: string | null; onClearScope?: () 
                 scopeKey
                   ? 'This student has not been set a paper and has not attempted one. Their batch assignments appear here as soon as a paper is published.'
                   : 'Papers authored by your faculty — and the platform papers your batches sit — appear here with their attempts.'
+              }
+              // A campus with no batch can never see a paper: papers reach
+              // students through batches. Saying so without a way to act left
+              // the principal on a screen with nothing to click.
+              action={
+                (institution.batches || []).length === 0 ? (
+                  <button
+                    type="button"
+                    className="btn btn-primary btn-sm"
+                    onClick={() => setCurrentView('institution-batches')}
+                  >
+                    Create a batch
+                  </button>
+                ) : null
               }
             />
           ) : (

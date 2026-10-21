@@ -821,16 +821,19 @@ export const BookStore: React.FC = () => {
                           <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
                           Aapke paas hai
                         </span>
-                        {canOpenStudy && (
-                          <button
-                            type="button"
-                            className="btn btn-primary btn-sm ml-1"
-                            onClick={() => setCurrentView('study' as never)}
-                          >
-                            <BookOpen className="ic" aria-hidden="true" />
-                            Padho
-                          </button>
-                        )}
+                        <button
+                          type="button"
+                          className="btn btn-primary btn-sm ml-1"
+                          // "Padho" opens the learner's shelf. A staff account
+                          // has no shelf, so it opens the book itself instead
+                          // of being offered a jump that gets refused.
+                          onClick={() =>
+                            canOpenStudy ? setCurrentView('study' as never) : void openFile(item)
+                          }
+                        >
+                          <BookOpen className="ic" aria-hidden="true" />
+                          Padho
+                        </button>
                       </>
                     ) : pending ? (
                       <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--warn-ink)]">

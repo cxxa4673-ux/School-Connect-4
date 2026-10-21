@@ -52,7 +52,7 @@ interface DraftSlot {
  * the same split the register uses — staff data, one writer, many readers.
  */
 const InstitutionTimetable: React.FC = () => {
-  const { institution, currentUser } = useApp();
+  const { institution, currentUser, setCurrentView } = useApp();
   const batches = institution.batches || [];
   const canEdit = hasCampusCap(currentUser, 'C6');
 
@@ -198,6 +198,15 @@ const InstitutionTimetable: React.FC = () => {
             icon={CalendarDays}
             title="A timetable needs a batch"
             text="Create a batch first — the grid hangs off it."
+            action={
+              <button
+                type="button"
+                className="btn btn-primary btn-sm"
+                onClick={() => setCurrentView('institution-batches')}
+              >
+                Create a batch
+              </button>
+            }
           />
         </Panel>
       ) : (

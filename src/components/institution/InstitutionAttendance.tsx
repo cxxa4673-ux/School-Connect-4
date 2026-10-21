@@ -22,7 +22,7 @@ const todayIso = (): string => new Date().toISOString().slice(0, 10);
  * marked at all.
  */
 const InstitutionAttendance: React.FC = () => {
-  const { institution } = useApp();
+  const { institution, setCurrentView } = useApp();
   const classroom = useCampusClassroom();
   const batches = institution.batches || [];
 
@@ -135,6 +135,15 @@ const InstitutionAttendance: React.FC = () => {
             icon={ClipboardCheck}
             title="Nothing to mark"
             text="Attendance follows batches. Create one, enrol students, and the register starts filling from the faculty side."
+            action={
+              <button
+                type="button"
+                className="btn btn-primary btn-sm"
+                onClick={() => setCurrentView('institution-batches')}
+              >
+                Create a batch
+              </button>
+            }
           />
         </Panel>
       ) : (

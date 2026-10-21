@@ -165,8 +165,11 @@ describe('institution console theme coverage', () => {
       expect(source, `${desk} does not check the viewer's own allowlist`).toContain(
         "canUserAccessView(currentUser, 'study')",
       );
-      expect(source, `${desk} still renders the Study jump unconditionally`).toContain('{canOpenStudy && (');
+      expect(source, `${desk} still jumps to Study without asking`).toMatch(/canOpenStudy/);
     }
+    // The store's "Padho" must still open the book for a staff account, just
+    // through the file instead of the learner's shelf.
+    expect(read('src/components/store/BookStoreDesk.tsx')).toContain('void openFile(item)');
 
     // The embedded host must inherit the console's theme: pinning
     // data-bs-theme="light" painted a cream page inside a dark console.

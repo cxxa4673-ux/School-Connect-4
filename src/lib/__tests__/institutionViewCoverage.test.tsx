@@ -305,6 +305,24 @@ describe('institution_admin — the console owns the window', () => {
     }
   }, 300000);
 
+  it('gives the batch-dependent tabs a way out when the campus has no batch yet', async () => {
+    // Examinations, Attendance and Timetable all read "create a batch first"
+    // and offered nothing to click: a dead end on three of the eleven tabs.
+    await signupConfirmed('institution_admin', 'empty.admin@example.com', 'Vikram Admin');
+    await boot();
+    await completeOnboarding('institution_admin');
+    await waitFor(() => expect(document.body.textContent).toMatch(ROLE_MARKER.institution_admin), { timeout: 20000 });
+
+    for (const view of ['institution-attendance', 'institution-timetable', 'institution-tests'] as const) {
+      await goToView(view);
+      const cta = await screen.findByRole('button', { name: /Create a batch/i }, { timeout: 15000 });
+      fireEvent.click(cta);
+      // The rail's Batches tab, not a new screen outside the console.
+      await waitFor(() => expect(document.body.textContent).toMatch(/New batch/), { timeout: 15000 });
+      expect(document.querySelector('[data-testid="institution-portal"]')).toBeTruthy();
+    }
+  }, 300000);
+
   it('the account menu ends the session instead of pointing at a screen the role cannot open', async () => {
     await signupConfirmed('institution_admin', 'menu.admin@example.com', 'Vikram Admin');
     await boot();
