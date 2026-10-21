@@ -5,7 +5,7 @@ import { useApp } from '../../context/AppContext';
 import { uploadDirectFile } from '../../services/uploadService';
 import { formatBytes } from '../../lib/storageQuota';
 import { submitAssignmentWork, withdrawSubmission } from '../../services/learnerClassroomService';
-import type { LearnerWorkItem } from '../../lib/learnerCampus';
+import { shortDate, type LearnerWorkItem } from '../../lib/learnerCampus';
 
 /**
  * "Kaam jama karo" — the one place a student hands work in.
@@ -131,7 +131,7 @@ export const LearnerSubmitSheet: React.FC<{
             </h3>
             <p className="mt-0.5 text-xs text-slate-400">
               {assignment.subject}
-              {assignment.dueDate ? ` · due ${assignment.dueDate}` : ''}
+              {assignment.dueDate ? ` · due ${shortDate(assignment.dueDate)}` : ''}
             </p>
           </div>
           <Button variant="ghost" size="sm" onClick={onClose} aria-label="Close submission form">
@@ -163,7 +163,7 @@ export const LearnerSubmitSheet: React.FC<{
                 ? `${file.name} · ${formatBytes(file.size)}`
                 : item.submission?.fileName
                   ? `Attached: ${item.submission.fileName}`
-                  : 'File attach karo (PDF ya photo, 25 MB tak)'}
+                  : 'File attach karo (PDF ya photo)'}
             </span>
             <Upload className="h-4 w-4 shrink-0 text-slate-400" aria-hidden="true" />
           </label>
