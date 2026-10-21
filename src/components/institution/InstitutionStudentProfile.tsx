@@ -7,8 +7,8 @@ import {
   type AttendanceRecord,
 } from '../../lib/institutionPortalData';
 import { EmptyState, Panel, RosterAvatar } from './InstitutionUi';
+import { dateInAppZone, recentDays } from '../../lib/appDate';
 
-const DAY = 24 * 60 * 60 * 1000;
 
 /**
  * One child, as the office sees them.
@@ -63,12 +63,14 @@ const InstitutionStudentProfile: React.FC<{
   const heat = useMemo(() => {
     const byDate = new Map<string, AttendanceRecord['status']>();
     for (const record of mine) byDate.set(record.classDate, record.status);
-    const today = new Date();
-    return Array.from({ length: 28 }).map((_, index) => {
-      const date = new Date(today.getTime() - (27 - index) * DAY);
-      const iso = date.toISOString().slice(0, 10);
-      return { iso, day: date.getDate(), state: byDate.get(iso) || null };
-    });
+    return recentDays(28).map((iso) => ({
+      iso,
+      // The number under the tile is the SAME day the key names. It used to be
+      // the device's local `getDate()` beside a UTC-derived key, so in IST the
+      // tile labelled "22" looked up the 21st and every square was shifted.
+      day: Number(iso.slice(8, 10)),
+      state: byDate.get(iso) || null,
+    }));
   }, [mine]);
 
   // Escape closes the sheet, the way a modal should.

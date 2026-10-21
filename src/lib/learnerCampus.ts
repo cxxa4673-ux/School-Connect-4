@@ -8,6 +8,8 @@
  * The shapes mirror `GET /api/learner/classroom` (src/server/learnerClassroom.ts).
  */
 
+import { dateInAppZone } from './appDate';
+
 export type AttendanceStatus = 'present' | 'absent' | 'late';
 
 export interface LearnerAttendanceRow {
@@ -130,7 +132,12 @@ export function summarizeAttendance(rows: LearnerAttendanceRow[]): AttendanceSum
  * Monday grid render Sunday's periods.
  */
 export function weekdayIndex(date: Date = new Date()): number {
-  const day = date.getDay();
+  // The SCHOOL's weekday, not the device's: `getDay()` reads the browser's
+  // timezone, so a laptop still on UTC at 00:30 IST asked for yesterday's grid
+  // and showed the wrong day's periods. Reading the date back through the app
+  // zone and parsing it as UTC midnight keeps the answer a calendar fact.
+  const iso = dateInAppZone(date);
+  const day = iso ? new Date(`${iso}T00:00:00Z`).getUTCDay() : date.getDay();
   return day === 0 ? 7 : day;
 }
 
@@ -210,7 +217,7 @@ export function workItems(payload: {
   const submissions = new Map(
     (payload.submissions || []).map((submission) => [submission.assignmentId, submission] as const),
   );
-  const today = payload.today || new Date().toISOString().slice(0, 10);
+  const today = payload.today || dateInAppZone();
 
   return (payload.assignments || []).map((assignment) => {
     const mark = marks.get(assignment.id) || null;
@@ -282,7 +289,7 @@ export function daysUntil(iso: string | null | undefined, today = new Date()): n
   const raw = String(iso || '').slice(0, 10);
   if (!/^\d{4}-\d{2}-\d{2}$/.test(raw)) return null;
   const due = Date.parse(`${raw}T00:00:00Z`);
-  const now = Date.parse(`${today.toISOString().slice(0, 10)}T00:00:00Z`);
+  const now = Date.parse(`${dateInAppZone(today)}T00:00:00Z`);
   if (!Number.isFinite(due) || !Number.isFinite(now)) return null;
   return Math.round((due - now) / 86400000);
 }

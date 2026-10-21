@@ -30,6 +30,7 @@ import {
 } from 'lucide-react';
 import { RichText } from '../../utils/mathRenderer';
 import { isMultiCorrectQuestion, optionLetters, resolveCorrectIndices } from '../../lib/multiCorrect';
+import { dateInAppZone } from '../../lib/appDate';
 
 /**
  * Bookmarks — from a flat list to a workable review queue.
@@ -153,7 +154,7 @@ export const BookmarksView: React.FC = () => {
     const url = URL.createObjectURL(new Blob([rows], { type: 'text/csv;charset=utf-8' }));
     const a = document.createElement('a');
     a.href = url;
-    a.download = `school-connect-bookmarks-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.download = `school-connect-bookmarks-${dateInAppZone()}.csv`;
     a.click();
     URL.revokeObjectURL(url);
     say('ok', 'CSV exported.');

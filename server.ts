@@ -6910,68 +6910,32 @@ app.post('/api/platform-admin/listings/feature', requireAppAuth, institutionLimi
 });
 
 app.post('/api/institution/enroll', requireAppAuth, institutionLimiter, async (req: Request, res: Response) => {
-  try {
-    const supabase = getSupabaseRest();
-    if (!supabase) {
-      return res.status(503).json({
-        ok: false,
-        code: 'BACKEND_NOT_CONFIGURED',
-        message: 'Enrollment sync is not available on this server right now. Please try again later.',
-        ...deployerDetail(req, 'institution-enroll', 'SUPABASE_SERVICE_ROLE_KEY is not set.'),
-      });
-    }
-
-    const studentCode = sanitizeString(req.body?.studentCode, 20).toUpperCase();
-    const institutionId = sanitizeString(req.body?.institutionId, 120);
-    const batchId = sanitizeString(req.body?.batchId, 120);
-    if (!studentCode || !institutionId) {
-      return res.status(400).json({ ok: false, code: 'BAD_REQUEST', message: 'studentCode and institutionId are required.' });
-    }
-
-    // The caller must be an institution_admin, and may only write its OWN
-    // institution id. Without both checks any signed-in student could park
-    // themselves inside (or out of) any school.
-    const callerId = String((req as Request & { user?: { id?: string } }).user?.id || '');
-    if (!callerId) {
-      return res.status(401).json({ ok: false, code: 'SESSION_EXPIRED', message: 'Please sign in again.' });
-    }
-    const { data: callerRow } = await supabase
-      .from('profiles')
-      .select('id,role,institution_id')
-      .eq('id', callerId)
-      .maybeSingle();
-    const caller = callerRow as { id?: string; role?: string; institution_id?: string | null } | null;
-    if (!caller || caller.role !== 'institution_admin') {
-      return res.status(403).json({ ok: false, code: 'NOT_AN_ADMIN', message: 'Only an institution admin can enrol students.' });
-    }
-    if ((caller.institution_id || `inst_${callerId}`) !== institutionId) {
-      return res.status(403).json({ ok: false, code: 'FORBIDDEN', message: 'You can only enrol students into your own institution.' });
-    }
-
-    const { data: studentRows } = await supabase
-      .from('profiles')
-      .select('id,role,enrolled_batches')
-      .eq('school_connect_id', studentCode)
-      .limit(1);
-    const student = (studentRows as unknown[] | null)?.[0] as
-      | { id?: string; role?: string; enrolled_batches?: string[] | null }
-      | undefined;
-    if (!student?.id) {
-      return res.status(404).json({ ok: false, code: 'STUDENT_NOT_FOUND', message: `No account found with ID ${studentCode}.` });
-    }
-    if (student.role !== 'student') {
-      return res.status(400).json({
-        ok: false,
-        code: 'NOT_A_STUDENT',
-        message: `${studentCode} belongs to a ${student.role} account, not a student.`,
-      });
-    }
-
-    return res.status(409).json({ ok: false, message: 'Direct enrollment is disabled. Send an invite or approve a pending join request.' });
-  } catch (err: unknown) {
-    console.error('[institution-enroll] error:', (err as Error)?.message);
-    res.status(500).json({ ok: false, code: 'ENROLL_FAILED', message: 'Could not complete the enrollment. Please retry.' });
+  // DISABLED — and disabled BEFORE any lookup.
+  //
+  // This route used to resolve the caller, read their profiles row, then look
+  // the target student up by School-Connect ID and answer 404 ("no account
+  // found") or 400 ("belongs to a teacher account") — before finally returning
+  // 409 "Direct enrollment is disabled". Those two answers made a switched-off
+  // endpoint a free oracle: any institution admin could probe arbitrary
+  // SC-… IDs and learn whether an account exists and what role it has.
+  //
+  // Enrolment now happens through the approval flow (an invite the student
+  // accepts, or a join request the office approves), so there is nothing to
+  // look up here. The 409 and its wording are unchanged for honest callers.
+  const supabase = getSupabaseRest();
+  if (!supabase) {
+    return res.status(503).json({
+      ok: false,
+      code: 'BACKEND_NOT_CONFIGURED',
+      message: 'Enrollment sync is not available on this server right now. Please try again later.',
+      ...deployerDetail(req, 'institution-enroll', 'SUPABASE_SERVICE_ROLE_KEY is not set.'),
+    });
   }
+  return res.status(409).json({
+    ok: false,
+    code: 'ENROLL_DISABLED',
+    message: 'Direct enrollment is disabled. Send an invite or approve a pending join request.',
+  });
 });
 
 // POST /api/institution/move
@@ -9743,7 +9707,13 @@ This particular question asks about something in the world that can change: give
     return res.json(guard.value as any);
   } catch (err: any) {
     console.error('[AI Chat Error]:', err?.message);
-    // Even if Gemini is unreachable, give a useful, role-aware answer.
+    // WHY the fallback answered goes to the LOG, never to `reply`:
+    // aiUnavailableReason() names provider keys and quotes provider errors, and
+    // apiResponseBody.test.ts pins that no credential name reaches a client.
+    // It used to be computed here and then dropped, so a chat route that threw
+    // left the operator with the exception and nothing about the provider.
+    console.error('[AI Chat Fallback reason]:', aiUnavailableReason().note);
+    // Even if the provider is unreachable, give a useful, role-aware answer.
     const fb = fallbackRoleReply(req.body?.message, {
       role: req.body?.context?.role,
       targetExam: req.body?.context?.targetExam,
@@ -9753,7 +9723,6 @@ This particular question asks about something in the world that can change: give
       subject: req.body?.context?.subject,
       accuracy: req.body?.context?.accuracy,
     });
-    const why = aiUnavailableReason();
     res.json({
       ...fb,
       reply: `${fb.reply}\n\n⚠️ This reply came from the offline fallback because the chat route threw: ${String(

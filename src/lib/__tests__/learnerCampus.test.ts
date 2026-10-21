@@ -110,6 +110,9 @@ describe('timetable helpers', () => {
   it('treats Sunday as day 7, not 0', () => {
     expect(weekdayIndex(new Date('2026-10-25T10:00:00'))).toBe(7); // Sunday
     expect(weekdayIndex(new Date('2026-10-26T10:00:00'))).toBe(1); // Monday
+    // 2026-10-25 19:00Z is already Monday 00:30 in Kolkata. The card must ask
+    // for Monday's periods; `getDay()` on a UTC device said Sunday.
+    expect(weekdayIndex(new Date('2026-10-25T19:00:00Z'))).toBe(1);
   });
 
   it('orders a day by period number', () => {

@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { History, RefreshCw, Search } from 'lucide-react';
 import { CsvButton, downloadCsv, EmptyState, InstitutionPageHead, LoadingRows, Panel, Pager } from './InstitutionUi';
 import { useInstitutionAudit, type InstitutionAuditEntry } from './useInstitutionAudit';
+import { dateInAppZone } from '../../lib/appDate';
 
 const csvField = (value: unknown): string => {
   const text = String(value ?? '');
@@ -88,7 +89,7 @@ const InstitutionAudit: React.FC = () => {
         actions={
           <>
             <CsvButton
-              onClick={() => downloadCsv(`activity-${new Date().toISOString().slice(0, 10)}.csv`, auditCsv(filtered))}
+              onClick={() => downloadCsv(`activity-${dateInAppZone()}.csv`, auditCsv(filtered))}
               disabled={filtered.length === 0}
             />
             <button type="button" className="btn btn-outline-secondary" onClick={reload}>

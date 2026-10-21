@@ -7,10 +7,13 @@ import {
   buildRoster,
   studentsNeedingFollowUp,
 } from '../../lib/institutionPortalData';
+import { dateInAppZone } from '../../lib/appDate';
 import { EmptyState, InstitutionPageHead, LoadingRows, Panel, RosterAvatar } from './InstitutionUi';
 import { useCampusClassroom } from './useCampusClassroom';
 
-const todayIso = (): string => new Date().toISOString().slice(0, 10);
+// The register's "today" is the SCHOOL's day (Asia/Kolkata), not UTC's.
+// `toISOString().slice(0, 10)` opened yesterday's register until 05:30 IST.
+const todayIso = (): string => dateInAppZone();
 
 /**
  * The register, read by the office.

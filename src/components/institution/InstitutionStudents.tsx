@@ -21,6 +21,7 @@ import {
 } from './InstitutionUi';
 import { useCampusClassroom } from './useCampusClassroom';
 import InstitutionStudentProfile from './InstitutionStudentProfile';
+import { dateInAppZone } from '../../lib/appDate';
 
 const PAGE_SIZE = 25;
 
@@ -122,7 +123,7 @@ const InstitutionStudents: React.FC<{
         actions={
           <>
             <CsvButton
-              onClick={() => downloadCsv(`roster-${new Date().toISOString().slice(0, 10)}.csv`, rosterToCsv(sorted))}
+              onClick={() => downloadCsv(`roster-${dateInAppZone()}.csv`, rosterToCsv(sorted))}
               disabled={sorted.length === 0}
             />
             <button

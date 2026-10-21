@@ -222,6 +222,44 @@ describe('teacher classroom API — ownership', () => {
     expect(out.body.code).toBe('BAD_DATE');
   });
 
+  it('accepts "today" during the IST hours that UTC still calls yesterday', async () => {
+    // 2026-10-21 19:00Z is 2026-10-22 00:30 in Kolkata. The register a teacher
+    // opens at half past midnight is the 22nd; the old UTC comparison called it
+    // a future date and refused to save the whole morning register.
+    vi.useFakeTimers();
+    try {
+      vi.setSystemTime(new Date('2026-10-21T19:00:00Z'));
+      const { out } = await invoke('PUT', '/api/teacher/attendance', {
+        body: {
+          batchId: 'b1',
+          date: '2026-10-22',
+          entries: [{ studentId: 'SC-1', status: 'present' }],
+        },
+      });
+      expect(out.status).toBe(200);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('still refuses tomorrow, one day past the IST date', async () => {
+    vi.useFakeTimers();
+    try {
+      vi.setSystemTime(new Date('2026-10-21T19:00:00Z')); // 00:30 IST on the 22nd
+      const { out } = await invoke('PUT', '/api/teacher/attendance', {
+        body: {
+          batchId: 'b1',
+          date: '2026-10-23',
+          entries: [{ studentId: 'SC-1', status: 'present' }],
+        },
+      });
+      expect(out.status).toBe(400);
+      expect(out.body.code).toBe('BAD_DATE');
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it('saves a valid register with an upsert key that matches the migration', async () => {
     const { out, database } = await invoke('PUT', '/api/teacher/attendance', {
       body: {

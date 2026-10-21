@@ -1,6 +1,7 @@
 import type { Express, Request } from 'express';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { batchBelongsToTeacher, batchesAndStudentsForTeacher } from '../lib/batchOwnership';
+import { dateInAppZone } from '../lib/appDate';
 
 /**
  * Teacher classroom API — attendance registers and assignments.
@@ -109,10 +110,16 @@ function isDate(value: unknown): value is string {
   return Number.isFinite(parsed);
 }
 
-/** Not in the future, and not older than two academic years. */
+/**
+ * Not in the future, and not older than two academic years.
+ *
+ * "Today" is the SCHOOL's day (Asia/Kolkata). Using the UTC date here refused a
+ * teacher's own today as "in the future" until 05:30 IST, so the morning
+ * register could not be saved at all.
+ */
 function sensibleDate(value: string): boolean {
   const day = Date.parse(`${value}T00:00:00Z`);
-  const today = Date.parse(`${new Date().toISOString().slice(0, 10)}T00:00:00Z`);
+  const today = Date.parse(`${dateInAppZone()}T00:00:00Z`);
   return day <= today && today - day <= 730 * 24 * 60 * 60 * 1000;
 }
 
@@ -445,7 +452,7 @@ export function registerTeacherClassroom(
       const setOnRaw = req.body?.setOn;
       const setOn = isDate(setOnRaw)
         ? setOnRaw
-        : new Date().toISOString().slice(0, 10);
+        : dateInAppZone();
       const dueDateRaw = req.body?.dueDate;
       const dueDate = isDate(dueDateRaw) ? dueDateRaw : null;
 
