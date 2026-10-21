@@ -228,7 +228,13 @@ export function registerTeacherClassroom(
     'id,teacher_id,batch_id,title,subject,instructions,due_date,criteria,created_at';
 
   const readAssignments = async (db: SupabaseClient, ctx: Ctx) => {
-    if (!ctx.batchIds.size) return { assignments: [], marks: [] as Array<Record<string, unknown>> };
+    if (!ctx.batchIds.size) {
+      return {
+        assignments: [] as Array<Record<string, unknown>>,
+        marks: [] as Array<Record<string, unknown>>,
+        submissions: [] as Array<Record<string, unknown>>,
+      };
+    }
     // Same rule as the register: the office sees every assignment set in its
     // batches, a teacher sees the ones they set.
     const query = (columns: string) => {
@@ -246,7 +252,7 @@ export function registerTeacherClassroom(
     }
     if (error) throw error;
     const assignments = ((assignmentRows || []) as unknown) as Array<Record<string, unknown>>;
-    if (!assignments.length) return { assignments, marks: [] };
+    if (!assignments.length) return { assignments, marks: [], submissions: [] };
 
     const ids = assignments.map((row) => String(row.id));
     const { data: markRows, error: markError } = await db
@@ -255,7 +261,29 @@ export function registerTeacherClassroom(
       .in('assignment_id', ids)
       .limit(5000);
     if (markError) throw markError;
-    return { assignments, marks: (markRows as Array<Record<string, unknown>>) || [] };
+
+    // What the students actually handed in. A mark says the teacher saw the
+    // work; the submission says there IS work to see, with its file and note.
+    // Deployments that have not run the submissions migration keep working —
+    // the list is simply empty and the screen shows the mark alone.
+    let submissions: Array<Record<string, unknown>> = [];
+    {
+      const { data: submissionRows, error: submissionError } = await db
+        .from('teacher_assignment_submissions')
+        .select('assignment_id,student_id,submitted_at,note,file_path,file_name,file_size')
+        .in('assignment_id', ids)
+        .limit(5000);
+      if (!submissionError) {
+        submissions = (submissionRows as Array<Record<string, unknown>>) || [];
+      } else if (!migrationMissing(submissionError)) {
+        throw submissionError;
+      }
+    }
+    return {
+      assignments,
+      marks: (markRows as Array<Record<string, unknown>>) || [],
+      submissions,
+    };
   };
 
   // -------------------------------------------------------------------------
@@ -274,7 +302,7 @@ export function registerTeacherClassroom(
         });
       }
 
-      const { assignments, marks } = await readAssignments(db, ctx);
+      const { assignments, marks, submissions } = await readAssignments(db, ctx);
 
       let attendance: Array<Record<string, unknown>> = [];
       if (ctx.batchIds.size) {
@@ -301,6 +329,7 @@ export function registerTeacherClassroom(
         attendance,
         assignments,
         marks,
+        submissions,
       });
     } catch (error) {
       if (migrationMissing(error)) return migrationRequired(res);

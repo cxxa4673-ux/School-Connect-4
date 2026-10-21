@@ -207,12 +207,77 @@ interface StorageRow {
  * A signed URL is a bearer token: whoever holds it can download the file. That
  * is exactly why the check happens here, server-side, and not in the browser.
  */
+/**
+ * Is this object a student's assignment submission that the caller may read?
+ *
+ * A submission's bytes live in the STUDENT's own folder, so the owner check
+ * alone would lock the teacher out of the work they set. Three readers are
+ * allowed, and each answers a real question:
+ *
+ *   • the student who handed it in (their own file),
+ *   • a parent linked to that student (they are told what was handed in),
+ *   • the teacher who set the assignment, and any admin of that campus.
+ *
+ * Anything else falls through to the listing/entitlement rules.
+ */
+async function mayReadSubmission(
+  client: SupabaseClient,
+  uid: string,
+  path: string,
+): Promise<boolean> {
+  if (!path) return false;
+  try {
+    const { data: submissionRows } = await client
+      .from('teacher_assignment_submissions')
+      .select('student_id,assignment_id,institution_id')
+      .eq('file_path', path)
+      .limit(1);
+    const submission = (submissionRows as Array<Record<string, unknown>> | null)?.[0];
+    if (!submission) return false;
+
+    const { data: profileRows } = await client
+      .from('profiles')
+      .select('school_connect_id,role,institution_id,linked_child_ids')
+      .eq('id', uid)
+      .limit(1);
+    const me = (profileRows as Array<Record<string, unknown>> | null)?.[0];
+    if (!me) return false;
+
+    const studentCode = String(submission.student_id || '').toUpperCase();
+    if (String(me.school_connect_id || '').toUpperCase() === studentCode) return true;
+
+    const linked = Array.isArray(me.linked_child_ids)
+      ? (me.linked_child_ids as unknown[]).map((value) => String(value || '').toUpperCase())
+      : [];
+    if (String(me.role || '') === 'parent' && linked.includes(studentCode)) return true;
+
+    const { data: assignmentRows } = await client
+      .from('teacher_assignments')
+      .select('teacher_id')
+      .eq('id', String(submission.assignment_id || ''))
+      .limit(1);
+    const assignment = (assignmentRows as Array<Record<string, unknown>> | null)?.[0];
+    if (assignment && String(assignment.teacher_id || '') === uid) return true;
+
+    if (
+      String(me.role || '') === 'institution_admin' &&
+      String(me.institution_id || '') === String(submission.institution_id || '')
+    ) {
+      return true;
+    }
+  } catch {
+    /* table missing on an older project — not a submission read */
+  }
+  return false;
+}
+
 async function mayReadObject(
   client: SupabaseClient,
   uid: string,
   row: StorageRow,
 ): Promise<boolean> {
   if (row.owner_id && row.owner_id === uid) return true;
+  if (await mayReadSubmission(client, uid, String(row.object_path || ''))) return true;
   const itemId = String(row.listing_id || '');
   if (!itemId) return false;
 

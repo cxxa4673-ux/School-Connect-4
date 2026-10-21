@@ -1930,3 +1930,18 @@
   display: grid;
   gap: 0.15rem;
 }
+
+/* ------------------------------------------------------------------
+   Assignment submissions, on the marking sheet.
+   The count line sits between the rubric and the table; the cell shows the
+   file (a button that mints a fresh signed link) or "note only".
+------------------------------------------------------------------ */
+.gb-portal .gb-submission-summary {
+  display: flex; align-items: center; gap: 6px;
+  margin: .2rem 0 1rem;
+  font-size: .8125rem; font-weight: 600; color: var(--muted);
+}
+.gb-portal .gb-submission-summary .ic { width: 14px; height: 14px; color: var(--accent); }
+.gb-portal .gb-submission { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; max-width: 220px; }
+.gb-portal .gb-submission .btn-quiet { padding-left: 8px; padding-right: 10px; }
+.gb-portal .gb-submission .cell-sub { white-space: normal; overflow-wrap: anywhere; }

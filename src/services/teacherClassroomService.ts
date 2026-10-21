@@ -41,6 +41,16 @@ export interface ServerClassroom {
     marks: number | null;
     feedback: string;
   }>;
+  /** What the students actually handed in (migration 20261022110000). */
+  submissions?: Array<{
+    assignment_id: string;
+    student_id: string;
+    submitted_at: string;
+    note: string;
+    file_path: string;
+    file_name: string;
+    file_size: number;
+  }>;
 }
 
 type Profile = Record<string, unknown> | null | undefined;

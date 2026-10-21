@@ -3,7 +3,7 @@
  * check-pending-batch.mjs — "kya ek hi paste me saari pending migration chal
  * jayengi, aur dobara chalane par bhi kuch nahi tootega?"
  *
- * The eight migrations this branch added are going to be run by hand, later,
+ * The nine migrations this branch added are going to be run by hand, later,
  * in one paste (the operator has not applied any of them yet). Two things can
  * go wrong with a hand-run batch and neither shows up in review:
  *
@@ -15,7 +15,7 @@
  * So this script does the real thing on an in-memory PostgreSQL (PGlite):
  *
  *   A. build a database that represents the operator's project TODAY — the
- *      base setup with the eight pending blocks removed,
+ *      base setup with the nine pending blocks removed,
  *   B. prove every check reports MISSING (the checks are not vacuous),
  *   C. apply supabase/RUN_PENDING_MIGRATIONS.sql, then apply it AGAIN,
  *   D. prove every check reports OK.
@@ -41,6 +41,7 @@ const PENDING = [
   '20261021160000_syllabus_copy_on_write.sql',
   '20261021170000_storage_object_provider.sql',
   '20261022090000_institution_timetable.sql',
+  '20261022110000_assignment_submissions.sql',
 ];
 
 const SUPABASE_SHIM = `

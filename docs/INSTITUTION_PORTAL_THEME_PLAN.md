@@ -370,7 +370,7 @@ npx tsc --noEmit                                     # ~52 s
 npx vitest run <paths> --maxWorkers=1                # full run kabhi nahi
 npm run check:buttons                                # naye files ki budget entries
 npm run check:design                                 # view map me institution add
-npm run check:pending-batch                          # 8 migrations, 8× OK
+npm run check:pending-batch                          # 9 migrations, 9× OK
 npm run check:schema                                 # drift + setup coverage
 npm run check:sql-applies
 ```

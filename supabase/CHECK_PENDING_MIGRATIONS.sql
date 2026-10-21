@@ -110,6 +110,18 @@ WITH checks AS (
                    WHERE table_schema = 'public' AND table_name = 'institution_timetable_slots'
                      AND column_name = 'teacher_name')
     )
+  UNION ALL
+  SELECT
+    9,
+    '20261022110000_assignment_submissions',
+    'assignment submissions (note + file)',
+    (
+      to_regclass('public.teacher_assignment_submissions') IS NOT NULL
+      AND EXISTS (SELECT 1 FROM information_schema.columns
+                   WHERE table_schema = 'public' AND table_name = 'teacher_assignment_submissions'
+                     AND column_name = 'file_path')
+    )
+
 )
 SELECT
   ord,

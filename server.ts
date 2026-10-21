@@ -13,6 +13,7 @@ import { resolveStorageProvider, supabaseStorageProvider } from './src/server/st
 import { registerGrading } from './src/server/grading';
 import { registerTeacherClassroom } from './src/server/teacherClassroom';
 import { registerInstitutionTimetable } from './src/server/institutionTimetable';
+import { registerLearnerClassroom } from './src/server/learnerClassroom';
 import { registerPlatformAdminAudit } from './src/server/platformAdminAudit';
 import { registerPlatformAdminDiagnostics } from './src/server/platformAdminDiagnostics';
 import { registerSyllabusAuthoring } from './src/server/syllabusAuthoring';
@@ -6163,6 +6164,10 @@ registerTeacherClassroom(app, requireAppAuth, notificationLimiter, getSupabaseRe
 // Campus timetable — one row per (batch, day, period). Server-only table; the
 // school is resolved from the caller's profile, never from the body.
 registerInstitutionTimetable(app, requireAppAuth, institutionLimiter, getSupabaseRest);
+// The learner's own classroom — attendance, timetable and homework for a
+// student, and for a parent's linked child. Read-only except the submit/
+// withdraw pair; the learner is always resolved from the session.
+registerLearnerClassroom(app, requireAppAuth, notificationLimiter, getSupabaseRest);
 registerPlatformCommerce(app, requireAppAuth, storePayLimiter, getSupabaseRest, isPlatformAdminEmail);
 registerPlatformAdminDirectory(app, requireAppAuth, notificationLimiter, getSupabaseRest, isPlatformAdminEmail);
 registerPlatformSafety(app, requireAppAuth, notificationLimiter, getSupabaseRest, isPlatformAdminEmail);

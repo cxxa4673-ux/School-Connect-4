@@ -1,5 +1,5 @@
 import React from 'react';
-import { ClipboardList, Plus, Save, Trash2, X } from 'lucide-react';
+import { ClipboardList, Paperclip, Plus, Save, Trash2, X } from 'lucide-react';
 import type { Batch, EnrolledStudent } from '../../types';
 import { useApp } from '../../context/AppContext';
 import {
@@ -17,6 +17,7 @@ import {
   type AssignmentType,
 } from '../../lib/teacherRecords';
 import { teacherInitials } from './TeacherPortalShell';
+import { authorizedFetch } from '../../services/serverAuth';
 import {
   createAssignmentOnServer,
   deleteAssignmentOnServer,
@@ -78,6 +79,16 @@ const TeacherAssignments: React.FC<TeacherAssignmentsProps> = ({ batches, studen
   const [criteria, setCriteria] = React.useState<AssignmentCriterion[]>(starterRubric);
   const [msg, setMsg] = React.useState<{ text: string; kind: 'ok' | 'err' } | null>(null);
   const [storage, setStorage] = React.useState<'checking' | 'account' | 'local'>('checking');
+  /**
+   * What each student handed in, keyed `${assignmentId}:${studentId}`.
+   *
+   * A mark says the teacher looked at the work; this says there IS work, with
+   * the note and the file the student attached. Both live in the same server
+   * read, so the marking sheet cannot claim "submitted" with nothing behind it.
+   */
+  const [submissions, setSubmissions] = React.useState<
+    Record<string, { note: string; fileName: string; filePath: string; submittedAt: string }>
+  >({});
   const profile = React.useMemo(
     () => ({ id: currentUser.id, email: currentUser.email, role: currentUser.role }),
     [currentUser.id, currentUser.email, currentUser.role],
@@ -86,6 +97,27 @@ const TeacherAssignments: React.FC<TeacherAssignmentsProps> = ({ batches, studen
   const flash = (text: string, kind: 'ok' | 'err' = 'ok') => {
     setMsg({ text, kind });
     window.setTimeout(() => setMsg(null), 4000);
+  };
+
+  /**
+   * Open a student's attachment. The stored value is an object PATH, not a
+   * URL — the signed link is minted per read (and re-checks access), because a
+   * B2 presign is dead after seven days.
+   */
+  const openSubmissionFile = async (filePath: string) => {
+    try {
+      const res = await authorizedFetch(`/api/storage/link?path=${encodeURIComponent(filePath)}`, {
+        method: 'GET',
+      }, { profile });
+      const body = (await res.json().catch(() => null)) as { ok?: boolean; url?: string; message?: string } | null;
+      if (res.ok && body?.url) {
+        window.open(body.url, '_blank', 'noopener,noreferrer');
+        return;
+      }
+      flash(body?.message || 'That file could not be opened.', 'err');
+    } catch {
+      flash('That file could not be opened. Check the connection.', 'err');
+    }
   };
 
   React.useEffect(() => {
@@ -97,6 +129,16 @@ const TeacherAssignments: React.FC<TeacherAssignmentsProps> = ({ batches, studen
         setStorage('local');
         return;
       }
+      const handedIn: typeof submissions = {};
+      for (const row of result.data.submissions || []) {
+        handedIn[`${row.assignment_id}:${row.student_id}`] = {
+          note: row.note || '',
+          fileName: row.file_name || '',
+          filePath: row.file_path || '',
+          submittedAt: row.submitted_at || '',
+        };
+      }
+      setSubmissions(handedIn);
       const shared = toLocalAssignments(result.data);
       const sharedIds = new Set(shared.map((item) => item.id));
 
@@ -155,6 +197,11 @@ const TeacherAssignments: React.FC<TeacherAssignmentsProps> = ({ batches, studen
         .filter((student) => student.batchId === selected.batchId)
         .sort((a, b) => a.studentName.localeCompare(b.studentName))
     : [];
+
+  /** How many of the selected batch's students have actually handed work in. */
+  const selectedHanded = selected
+    ? selectedRoster.filter((student) => submissions[`${selected.id}:${student.studentId}`]).length
+    : 0;
 
   const persist = (assignments: Assignment[]) => {
     const next = { ...records, assignments };
@@ -765,6 +812,16 @@ const TeacherAssignments: React.FC<TeacherAssignmentsProps> = ({ batches, studen
               ))}
             </ul>
 
+            {/* Handed-in count, from the submission rows — not from the marking
+                sheet. A teacher who has not marked anything still needs to see
+                who has already turned the work in. */}
+            <p className="gb-submission-summary">
+              <Paperclip className="ic" aria-hidden="true" />
+              {selectedHanded} of {selectedRoster.length} student
+              {selectedRoster.length === 1 ? '' : 's'} submitted
+              {selectedHanded === 0 ? ' — nothing handed in yet' : ''}
+            </p>
+
             <div className="table-responsive overflow-x-auto">
               <table className="table gb-grade-table align-middle">
                 <caption className="visually-hidden">
@@ -773,6 +830,7 @@ const TeacherAssignments: React.FC<TeacherAssignmentsProps> = ({ batches, studen
                 <thead>
                   <tr>
                     <th scope="col">Student</th>
+                    <th scope="col">Work</th>
                     <th scope="col">Status</th>
                     <th scope="col">Marks</th>
                     <th scope="col">Feedback</th>
@@ -793,6 +851,37 @@ const TeacherAssignments: React.FC<TeacherAssignmentsProps> = ({ batches, studen
                           </span>
                           <span className="gb-grade-name">{student.studentName}</span>
                         </th>
+                        <td>
+                          {(() => {
+                            const handed = submissions[`${selected.id}:${student.studentId}`];
+                            if (!handed) return <span className="muted">—</span>;
+                            return (
+                              <span className="gb-submission">
+                                {handed.filePath ? (
+                                  <button
+                                    type="button"
+                                    className="btn btn-quiet btn-sm"
+                                    onClick={() => void openSubmissionFile(handed.filePath)}
+                                  >
+                                    <Paperclip className="ic" aria-hidden="true" />
+                                    {handed.fileName || 'File'}
+                                  </button>
+                                ) : (
+                                  <span className="chip chip-quiet">Note only</span>
+                                )}
+                                <span className="cell-sub">
+                                  {handed.submittedAt
+                                    ? new Date(handed.submittedAt).toLocaleDateString(undefined, {
+                                        day: 'numeric',
+                                        month: 'short',
+                                      })
+                                    : ''}
+                                  {handed.note ? `${handed.submittedAt ? ' · ' : ''}${handed.note}` : ''}
+                                </span>
+                              </span>
+                            );
+                          })()}
+                        </td>
                         <td>
                           <select
                             className="form-select form-select-sm"

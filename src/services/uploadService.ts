@@ -41,6 +41,8 @@ export function validateUploadFile(file: File | null | undefined): string | null
 export interface UploadResult {
   ok: boolean;
   url?: string;
+  /** Storage object path — what a submission row stores (a URL expires). */
+  path?: string;
   error?: string;
 }
 
@@ -218,7 +220,9 @@ export async function uploadDirectFile(
 
   // Identical bytes already stored: nothing to upload, and nothing extra on
   // the quota ledger.
-  if (presign.reused && presign.url) return { ok: true, url: presign.url };
+  if (presign.reused && presign.url) {
+    return { ok: true, url: presign.url, path: presign.path };
+  }
 
   if (!presign.uploadUrl || !presign.path) {
     return { ok: false, error: 'The upload URL was missing from the server response.' };
@@ -266,7 +270,7 @@ export async function uploadDirectFile(
         error: done?.message || 'The file reached storage but could not be recorded.',
       };
     }
-    return { ok: true, url: done.url };
+    return { ok: true, url: done.url, path: String(done.path || presign.path || '') };
   } catch (err) {
     return { ok: false, error: (err as Error)?.message || 'The upload could not be confirmed.' };
   }

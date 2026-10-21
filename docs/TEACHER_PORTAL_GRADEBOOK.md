@@ -225,6 +225,7 @@ only as an offline cache:
 | Piece | Path |
 | --- | --- |
 | Schema | `supabase/migrations/20261018090000_teacher_classroom_records.sql` |
+| Submissions | `supabase/migrations/20261022110000_assignment_submissions.sql` (`teacher_assignment_submissions`, one row per assignment + student) |
 | Same SQL, self-serve installs | `supabase/dashboard_setup.sql` → `supabase/setup/*.sql` |
 | API | `src/server/teacherClassroom.ts` (registered in `src/server/server.ts`) |
 | Client | `src/services/teacherClassroomService.ts` |
@@ -238,6 +239,12 @@ PUT    /api/teacher/attendance                          { batchId, date, entries
 POST   /api/teacher/assignments                         { batchId, title, dueDate, rubric }
 DELETE /api/teacher/assignments/:assignmentId
 PUT    /api/teacher/assignments/:assignmentId/marks     { marks[] }
+
+# The learner side of the same records (a student is always themselves; a
+# parent may name a LINKED child and nothing else — staff get LEARNER_ONLY).
+GET    /api/learner/classroom[?child=SC-ID]
+POST   /api/learner/assignments/:assignmentId/submit    { note, filePath, fileName, fileSize }
+DELETE /api/learner/assignments/:assignmentId/submission
 ```
 
 Error codes are explicit (`BACKEND_NOT_CONFIGURED`, `MIGRATION_MISSING`,
@@ -256,20 +263,29 @@ Consequences, stated plainly:
   `sc_teacher_records_<uid>` and the UI says so.
 - Nothing is pre-filled: an unmarked register shows "Not marked", and an
   untaken test shows "—", never a zero.
-- Students, parents and the institution console cannot read these records yet;
-  they are teacher-side until a student-facing flow exists (§6).
+- Students and parents read them through the dashboard card (`Meri class` /
+  `<child> ki class`): attendance percentage, today's periods from the campus
+  timetable, and the homework list. A student hands work in from the same card;
+  the row keeps the note and the object PATH of the uploaded page.
 
 The Gradebook deliberately stores nothing — every cell is a real submitted
 attempt.
 
 ## 6. Remaining, honestly
 
-1. **Student/parent visibility** of attendance and assignments. The rows exist
-   server-side, but no student-facing screen reads them yet.
-2. **Student submission** for assignments; today the marking sheet is
-   teacher-side record keeping.
-3. **Manual assessment columns** in the gradebook (offline tests). Needs a
+1. **Manual assessment columns** in the gradebook (offline tests). Needs a
    marks table that is not a `TestAttempt`; only CBT attempts appear today.
-4. **Roster / question-bank CSV export**, reusing the gradebook helper.
-5. **Lesson-period slots / timetable** and **term comparisons** still have no
-   data model (§4F).
+2. **Roster / question-bank CSV export**, reusing the gradebook helper.
+3. **Term comparisons** still have no data model (§4F).
+
+Delivered since this list was written:
+
+- **Student/parent visibility** of attendance and assignments — the dashboard
+  card reads `/api/learner/classroom`; no new tab was added.
+- **Student submission** — done is not a tick any more. A student attaches a
+  PDF/photo (presigned upload, path stored, never a URL) or writes a note; the
+  teacher's marking sheet grows a **Work** column that mints a fresh signed
+  link on every open, and a `N of M submitted` line above the rubric.
+- **Lesson-period slots / timetable** — the office sets the campus grid
+  (`institution_timetable_slots`), and the learner card reads the batch's
+  slots from it. The timetable is not a copy: one source of truth.
