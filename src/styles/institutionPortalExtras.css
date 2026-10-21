@@ -649,3 +649,62 @@
 @media (prefers-reduced-motion: reduce) {
   .inst-portal .spin { animation: none; }
 }
+
+/* --------------------------------------------------------------------------
+ * Danger / success buttons.
+ *
+ * `btn-outline-danger` comes from the Bootstrap layer that ships inside the
+ * generated sheet, so its colour is Bootstrap's #dc3545 — next to the theme's
+ * own bad (#b1261d) it read as a different red. Anchor the semantic variants to
+ * the same triples the rest of the console uses.
+ * ------------------------------------------------------------------------ */
+.inst-portal .btn-danger {
+  --bs-btn-bg: var(--rg-bad-fill);
+  --bs-btn-border-color: var(--rg-bad-fill);
+  --bs-btn-color: #fff;
+  --bs-btn-hover-bg: color-mix(in srgb, var(--rg-bad-fill) 88%, #000);
+  --bs-btn-hover-border-color: color-mix(in srgb, var(--rg-bad-fill) 88%, #000);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-active-bg: color-mix(in srgb, var(--rg-bad-fill) 82%, #000);
+  --bs-btn-active-border-color: color-mix(in srgb, var(--rg-bad-fill) 82%, #000);
+  --bs-btn-active-color: #fff;
+  --bs-btn-disabled-bg: var(--rg-bad-fill);
+  --bs-btn-disabled-border-color: var(--rg-bad-fill);
+  --bs-btn-disabled-color: #fff;
+}
+
+.inst-portal .btn-outline-danger {
+  --bs-btn-color: var(--rg-bad);
+  --bs-btn-border-color: color-mix(in srgb, var(--rg-bad) 38%, transparent);
+  --bs-btn-bg: var(--rg-surface);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: var(--rg-bad-fill);
+  --bs-btn-hover-border-color: var(--rg-bad-fill);
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: var(--rg-bad-fill);
+  --bs-btn-active-border-color: var(--rg-bad-fill);
+}
+
+.inst-portal .btn-success {
+  --bs-btn-bg: var(--rg-good-fill);
+  --bs-btn-border-color: var(--rg-good-fill);
+  --bs-btn-color: #fff;
+  --bs-btn-hover-bg: color-mix(in srgb, var(--rg-good-fill) 88%, #000);
+  --bs-btn-hover-border-color: color-mix(in srgb, var(--rg-good-fill) 88%, #000);
+  --bs-btn-hover-color: #fff;
+}
+
+.inst-portal .btn-outline-success {
+  --bs-btn-color: var(--rg-good);
+  --bs-btn-border-color: color-mix(in srgb, var(--rg-good) 38%, transparent);
+  --bs-btn-bg: var(--rg-surface);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: var(--rg-good-fill);
+  --bs-btn-hover-border-color: var(--rg-good-fill);
+}
+
+.inst-portal .btn-outline-warning {
+  --bs-btn-color: var(--rg-warn);
+  --bs-btn-border-color: color-mix(in srgb, var(--rg-warn) 38%, transparent);
+  --bs-btn-bg: var(--rg-surface);
+}

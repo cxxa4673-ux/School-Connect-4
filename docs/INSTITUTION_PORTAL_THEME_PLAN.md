@@ -230,7 +230,17 @@ Aaj ye panels Tailwind ke **dark slate** cards hain (`bg-slate-900 border-slate-
 
 **Rule:** in panels ka *logic* (service calls, validations, cap gates, optimistic updates) **byte-for-byte** rahega — sirf JSX/className badlega. Isliye har ek ke saath ek behaviour test likhenge jo pehle bhi pass hota tha (same call counts, same error strings), taaki re-skin se koi regression na aaye.
 
-> Agar time bhaari pade to fallback: `.inst-legacy` wrapper jo Tailwind cards ko theme ke surface/border/ink pe remap kare. Ye **plan B** hai — default plan full re-skin hai, kyunki user ne "pura UI" kaha hai.
+**Status (2026-10-21).** `PublicProfilePanel` aur `JoinRequestsPanel` (plus hosted
+`discoveryService` inbox) **native re-skinned** ho gaye — service calls, validations,
+cap gates aur approval rules bilkul wahi, sirf chrome theme ka. Baaki paanch authoring tools (SyllabusStudio,
+BulkContentUpload, ExamClassManager, QuestionBankManager, SyllabusMappingPanel)
+shared hain platform admin console ke saath, isliye unka JSX nahi badla: unke
+liye `.inst-legacy` bridge ab **complete token map** hai (surfaces, ink ramp,
+hairlines, 10/14 radii, inputs + focus ring, attribute-driven button intents,
+tables, code blocks) aur sirf `.inst-portal` ke andar lagta hai. Iska matlab:
+wahi component admin console me dark rehta hai, campus console me Registrar
+theme ka. Bridge ke saath `badge-*` / `notice-*` variants bhi define hue, jo
+screens pehle se emit kar rahe the par stylesheet me maujood nahi the.
 
 ---
 
