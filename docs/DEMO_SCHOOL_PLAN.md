@@ -8,8 +8,9 @@ Independent student / platform content **is phase me nahi**.
 
 ## 0. Ek line me
 
-Ek demo school (7 classes, teachers, timetable, register, homework, papers) **server par
-asli rows** ke roop me banta hai — kisi real school se alag tenant. Jis account ko server ne
+Ek demo school (10 sections, 200 students, 20 staff, timetable, register, homework, papers,
+chat/doubts, parents) **server par asli rows** ke roop me banta hai — kisi real school se
+alag tenant. Jis account ko server ne
 demo access diya hai, use dashboard par **Load / Remove** button milta hai, aur load ke baad
 wahi account **School · Teacher · Student · Parent** lens me switch karke poora product chala
 ke dekh sakta hai. Lens server verify karta hai — demo session kabhi real data ko chhoota
@@ -46,19 +47,19 @@ nahi, aur asli account demo rows ke bina kuch aur nahi dekhta.
   aapka account (real)                        demo sandbox (alag tenant)
   ────────────────────                        ──────────────────────────
   email → demo access?  ──yes──┐              institution_profile  "… (Demo)"
-  (env allowlist / DB grant)   │               ├─ batches          Class 6-A … 12-A
-                               │               ├─ enrolled_students   70
-                               ▼               └─ enrolled_teachers    4
+  (env allowlist / DB grant)   │               ├─ batches          10 sections (9-A … 12-C)
+                               │               ├─ enrolled_students  200
+                               ▼               └─ enrolled_teachers   20
                    ┌────────────────────┐
                    │  X-Demo-Lens header │     profiles: demo principal / 4 teachers
-                   │  admin|teacher|     │               70 students / 3 parents
+                   │  admin|teacher|     │               200 students / 150 parents
                    │  student|parent     │
-                   └─────────┬───────────┘     teacher_attendance        1,470
-                             │                 teacher_assignments          21
-                             ▼                 …marks / submissions
-                   req.user := demo persona    institution_timetable_slots  252
-                   (sirf us request ke liye)   tests 6 · questions 24 · attempts 40
-                                               join requests 3 · audit 6
+                   └─────────┬───────────┘     teacher_attendance        4,000
+                             │                 teacher_assignments          60
+                             ▼                 …marks 1,200 / submissions 820
+                   req.user := demo persona    institution_timetable_slots  480
+                   (sirf us request ke liye)   tests 14 · questions 120 · attempts 600
+                                               chat 45 channels / 900 messages
 ```
 
 **Demo access = permission. Lens = identity.**
@@ -149,30 +150,29 @@ mushkil se pakda jata hai.
 
 ## 4. Demo school me kya hoga
 
-| Cheez | Count | Detail |
-|---|---|---|
-| Institution | 1 | `<aapke school ka naam> (Demo)`; `listing_status: 'off'` (public directory me kabhi nahi) |
-| Batches | 7 | Class 6-A … 12-A. Har ek: class teacher, room, schedule, seats |
-| Teachers | 4 | Physics (11–12), Maths (9–12), Science (6–10), English (6–10) |
-| Principal | 1 | `institute_designation: 'principal'` — non-teaching, console **campus skin** me |
-| Students | 70 | 10 per class, deterministic naam (hash se), 48% ladkiyan, `SC-DEMO-…` ids |
-| Parents | 3 | `linked_child_ids` se bachche se juda — parent lens ke liye |
-| Timetable | 252 | 7 batches × 6 days × 6 periods, teacher clash-free grid |
-| Attendance | 1,470 | pichhle 21 din × 70 students; ~88% present / 7% late / 5% absent |
-| Assignments | 21 | 3 per batch (2 homework + 1 test), rubric 4 criteria |
-| Marks | 210 | har assignment × har student; ~60% graded, 25% submitted, 15% pending |
-| Submissions | ~126 | note-only (demo me storage par depend nahi) |
-| Questions | 24 | `owner_scope: 'institution'`, `institution_id: DEMO-…` |
-| Tests | 6 | 5 published (class-targeted, window open) + 1 draft — audience rule pass |
-| Attempts | ~40 | student lens ke paas 3 (strong / average / weak) |
-| Join requests | 3 · **Audit** 6 | console ke tabs bhare dikhein |
+**Poora spec: [`docs/DEMO_SCHOOL_DATASET.md`](./DEMO_SCHOOL_DATASET.md).** Yahan sirf nichod:
 
-**≈ 2,300 rows, 0 files.** Seed target **< 10 seconds** (chunked, 3 parallel streams).
+| | |
+|---|---|
+| Structure | **10 sections** — 9-A/9-B, 10-A/10-B, **11-A (PCM), 11-B (PCB), 11-C (Commerce)**, 12-A/12-B/12-C — **20 students each = 200** |
+| Staff | **20** — principal, vice-principal, coordinator + **17 teachers** (Physics 2, Chemistry 2, Maths 3, Biology, English 2, Hindi, CS, Accountancy, Business Studies, Economics, History, PE) |
+| Parents | **150** (50 ke 2 bachche — sibling linking asli me test hota hai) |
+| Register | 20 school days × 200 = **4,000** attendance rows, har student ka apna pattern (95% / 88% / 74%) |
+| Timetable | 10 × 6 days × 8 periods = **480** slots, **teacher clash zero** (seed ke baad check) |
+| Coursework | **60** assignments, **1,200** marks, **820** submissions, **1,200** syllabus records |
+| Papers | **14** (unit test, half-yearly, pre-board, JEE/NEET mocks, 2 draft) · 120 questions · 600 attempts |
+| Chat & doubts | **45 channels** (class groups, 12 doubt threads, 15 parent-teacher/principal, staff & announcements) · **900 messages** — Hinglish, 3 hafte ke timestamps, 8 open doubts |
+| Personal | 600 goals · 1,000 bookmarks · 2,000 flashcards · 200 mind maps · 1,200 study sessions · 400 friend edges · 30 forum threads |
+| Store / library | 16 items (10 notes + 6 books), 12 orders, 14 reviews |
+| **Total** | **≈ 15,600 rows, 0 uploaded files**, seed < 30 s |
 
-> Upload bhi test hoga: demo student khud ek PDF attach karke submit kar sakta hai —
+Content "asli" kaise lagega — 10 rules (naam pools, attendance personas, ability-based marks,
+clash-free grid, real chat scripts, paper windows, late submissions, sibling parents) dataset
+doc ke §4 me hain. Jo **nahi** seed hoga (uploaded PDFs, public listing, payments, fake AI
+report text) doc ke §5 me — ye jaan-boojh kar hai, galti nahi.
+
+> Upload phir bhi test hoga: demo student khud ek PDF attach karke submit kar sakta hai —
 > storage configured ho to asli upload, warna note-only (dono valid states hain).
-
----
 
 ## 5. Data model
 
@@ -399,7 +399,8 @@ question scope → syllabus copy → storage provider → timetable → submissi
 |---|---|
 | `demoAccess.test.ts` | env allowlist + grant table ka OR; kisi ke paas na ho → 403 |
 | `demoLens.test.ts` | header ke bina `req.user` unchanged; access nahi → 403; dataset nahi → 409; persona nahi → 409; valid → `req.user` = persona, `demo_` prefix; **platform-admin path par lens ignore** |
-| `demoSeed.test.ts` | idempotent seed; counts; deterministic attendance; timetable clash-free; removal **har table** ko chhoota hai |
+| `demoDataset.test.ts` | **plan ke exact numbers**: 200 students · 10 sections · 20 staff · 4,000 attendance · 480 slots · 45 channels/900 messages · 600 attempts; deterministic (2 builds = identical); timetable clash-free; har chat ka sender usi channel ka participant |
+| `demoSeed.test.ts` | idempotent seed; chunked insert; delete **har table** ko chhoota hai; verification pass ke baad 0 leftover |
 | `demoIsolation.test.ts` | demo lens se kiya write real institution/student par kabhi na land kare |
 | `demoSchoolData.test.ts` | pure helpers: naam generator, attendance pattern, period grid, lens → home route |
 | `DemoSchoolCard.test.tsx` | 4 states; `demoAccess` false → kuch render nahi; remove 2-step |
@@ -417,11 +418,10 @@ wahi: fake identity kabhi na dikhe.
 |---|---|---|---|
 | **0** | Purana demo saaf: persona preview, chat directories, seeded identities, `mockData` split | **L** | App me koi fake naam/data nahi; khaali jagah par honest empty states |
 | **1** | Migration + access (env + admin grant + `/api/demo/status`) | **S** | Aapke account par `canUseDemo: true` (bas) |
-| **2** | Seed engine + delete + verification (server only) | **L** | `POST /api/demo/seed` se ~2,300 rows (UI nahi) |
-| **3** | Lens middleware + personas API + `apiFetch()` sweep | **M** | `curl` se teeno role ka data alag dikhega |
-| **4** | UI: Load/Remove card + lens switcher + persistent pill | **M** | Button, progress, switch — plan zameen par |
-| **5** | Polish: demo banner, audit entries, docs, guards | **S** | Feature finished |
-| **6** | *(optional)* Demo chat/doubts + library material — har tab bhara dikhe | **M** | Chat bhi zinda |
+| **2** | Dataset builders (`names` / `curriculum` / `build.ts`) + count tests — **~15,600 rows, 100% pure** | **L** | Numbers test me pin ho jayenge (chat/doubts included) |
+| **3** | Seed/delete engine (server, chunked, verify) + lens middleware + personas API | **L** | `POST /api/demo/seed` se poora school ban jayega |
+| **4** | UI: Load/Remove card + lens switcher + persistent pill | **M** | Button, progress, 4 lens — plan zameen par |
+| **5** | Polish: demo banner, audit entries, `apiFetch()` sweep, verify script, docs | **S** | Feature finished |
 
 **Order kyun:** 0 pehle (warna do demo systems saath), phir data (1–2), phir identity (3),
 phir UI (4). Har phase ke baad `tsc` + uske tests; ek hi branch, ek final verification
@@ -429,21 +429,18 @@ phir UI (4). Har phase ke baad `tsc` + uske tests; ek hi branch, ek final verifi
 
 ---
 
-## 13. Decisions — aapke jawab chahiye
+## 13. Decisions
 
-1. **School ka naam?** `<aapke school ka naam> (Demo)` (familiar) **ya** fixed
-   `Sunrise Public School (Demo)` (sabke liye same)? — mera vote: aapke naam wala.
-2. **Classes?** Class **6–12** (7 batches, 70 students) **ya** sirf **9–12** (4 batches,
-   40 students, chhota/tez)? — mera vote: 6–12, 8–10 students per class.
-3. **Demo access kaun de sakta hai?** Sirf **platform admin** (aaj ka admin email) in-app
-   grant kar sake — theek? (Env hamesha rahega.)
-4. **Phase 6 (chat/doubts) abhi chahiye ya baad me?** — mera vote: baad me.
+| # | Sawal | Faisla |
+|---|---|---|
+| 1 | School ka naam | `<aapke profile ka school naam> (Demo)`; profile me naam na ho to **Sunrise Public School (Demo)** |
+| 2 | Classes | **9–12, sections ke saath** (10 sections, 200 students) — aapne kaha "sections add karo", isliye poora school |
+| 3 | Demo grant kaun de | **Sirf platform admin** in-app (env allowlist hamesha) |
+| 4 | Chat/doubts | **Abhi, is phase me** — 45 channels / 900 messages, 8 open doubts |
 
 Baaki design main decide kar chuka hoon (alag tenant, per-user sandbox, prefix delete,
-`demo_owner` sirf `institution_profile` par, lens = header, purana demo delete) — kisi par
-aapki aapatti ho to bata dena.
-
----
+`demo_owner` sirf 2 tables par, lens = header, purana demo delete) — kisi par aapki aapatti
+ho to bata dena.
 
 ## 14. Non-goals
 
