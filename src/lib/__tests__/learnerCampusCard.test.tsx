@@ -9,6 +9,7 @@ import type { LearnerCampusPayload } from '../../lib/learnerCampus';
 
 const state = vi.hoisted(() => ({
   currentUser: null as unknown as UserProfile,
+  setCurrentView: vi.fn(),
 }));
 
 vi.mock('../../context/AppContext', () => ({
@@ -85,6 +86,7 @@ const parent = {
 
 describe('LearnerCampusCard', () => {
   beforeEach(() => {
+  state.setCurrentView.mockReset();
     cleanup();
     api.fetchLearnerClassroom.mockReset().mockResolvedValue({ ok: true, data: payload });
   });
@@ -151,12 +153,49 @@ describe('LearnerCampusCard', () => {
     expect(screen.queryByRole('button', { name: 'Update' })).toBeNull();
   });
 
-  it('renders nothing for a learner with no campus batch', async () => {
+  /**
+   * A student who is not in a batch used to get `return null` — the entire
+   * classroom feature vanished with no explanation, which is exactly how it was
+   * reported ("attendance mere student profile me dikh nahi raha"). Silence is
+   * not an empty state; the card must say which situation applies.
+   */
+  it('explains — instead of disappearing — when a student has no campus yet', async () => {
     state.currentUser = student;
     api.fetchLearnerClassroom.mockResolvedValue({
       ok: true,
       data: { ...payload, batch: null, campus: null, attendance: [], timetable: [], assignments: [] },
     });
+    render(<LearnerCampusCard />);
+    await waitFor(() => expect(api.fetchLearnerClassroom).toHaveBeenCalled());
+    expect(await screen.findByText(/kisi school se linked nahi ho/i)).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Explore Institutes' })).toBeTruthy();
+  });
+
+  it('says the batch is missing when the school exists but the batch does not', async () => {
+    state.currentUser = student;
+    api.fetchLearnerClassroom.mockResolvedValue({
+      ok: true,
+      data: { ...payload, batch: null, attendance: [], timetable: [], assignments: [] },
+    });
+    render(<LearnerCampusCard />);
+    expect(await screen.findByText(/kisi batch me nahi ho/i)).toBeTruthy();
+  });
+
+  it('shows the server’s reason and a retry instead of hiding a failed load', async () => {
+    state.currentUser = student;
+    api.fetchLearnerClassroom.mockResolvedValue({
+      ok: false,
+      code: 'BACKEND_NOT_CONFIGURED',
+      message: 'Class details are not available on this server yet.',
+    });
+    render(<LearnerCampusCard />);
+    expect(await screen.findByText(/not available on this server yet/i)).toBeTruthy();
+    expect(screen.getByRole('button', { name: /Refresh/i })).toBeTruthy();
+  });
+
+  it('stays silent for a parent with no linked child (the link card owns that)', async () => {
+    state.currentUser = parent;
+    api.fetchLearnerClassroom.mockResolvedValue({ ok: false, code: 'NO_CHILD', message: 'Link your child first.' });
     const { container } = render(<LearnerCampusCard />);
     await waitFor(() => expect(api.fetchLearnerClassroom).toHaveBeenCalled());
     expect(container.firstChild).toBeNull();
