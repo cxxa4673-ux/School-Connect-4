@@ -62,6 +62,26 @@ Yehi pattern `src/styles/teacherPortal.css` already use karta hai (IBM Plex Sans
 
 Boot script `localStorage['registrar-theme']` (`light|dark`) aur `localStorage['registrar-sidebar']` (`collapsed`) padhta hai. Mobile pe sidebar `.offcanvas-lg` ban jaata hai — CSS me already hai, React se sirf class toggle karni hai.
 
+**Shell integration (2026-10-21, fix):** `.inst-portal` poora window leta hai.
+`App.tsx` me `INSTITUTION_PORTAL_VIEWS` ke liye ek alag branch hai — exactly
+jaise teacher desk ke liye hai — kyunki template ka `.app` **apna** sidebar,
+topbar aur page frame laata hai. Pehle console standard `Navbar` + `Sidebar` ke
+andar render hota tha: do sidebars, do topbars, aur ek `min-height:100vh`
+template ek scrolling column ke andar (screenshot me yahi toota dikh raha tha).
+Global notices (`SyncErrorBanner`, `SessionNoticeBanner`, `BlockedViewNotice`,
+`OfflineIndicator`), `ProfileModalDesk`, `RoleSwitcherBottomSheet` aur assistant
+console ke upar hi render hote hain — chrome hatta, app ke bhookhe messages nahi.
+
+Do cheezein isse follow hui:
+
+* **Profile editor** ab console ke user menu me hai (`Edit profile`). Pehle wo
+  sirf navbar ke avatar button se khulta tha — jo console me hai hi nahi, to
+  campus ka logo/contact/founding year reachable nahi rehta.
+* **Rail ke aakhir me "School tools"** — Library (`ncert`), Book store, AI tools,
+  Explore institutes. Ye shared screens hain (campus record nahi), is liye
+  console se nikalte hain aur app ke apne frame me chalte hain; designation
+  matrix se filter hote hain taaki dead link na bane.
+
 ### 1.3 Demo data (jo hum **nahi** use karenge)
 
 `Harbourview Academy`, 2026–27, 35 `TEACHERS` (T01–T35), 24 `CLASSES` (7A–12D), 6 periods × Mon–Fri `PATTERNS`, 652 generated `STUDENTS`, `INVOICES`, "today = 2026-10-15". Ye sirf layout ko realistic dikhane ke liye hai. Hamare paas asli data hai — poora demo block discard, sirf `data-render` seams ko React props se replace karenge.

@@ -222,7 +222,11 @@ const InstitutionOverview: React.FC<{
         />
       </section>
 
-      <div className="inst-split">
+      {/* `alignItems: start` on purpose: the attendance panel is a short card
+          (often an empty state), and letting the grid stretch it to match the
+          three-panel column beside it produced a card with 400px of blank
+          space in it. Cards keep their own height. */}
+      <div className="inst-split" style={{ alignItems: 'start' }}>
         <Panel
           title="Attendance, week by week"
           id="inst-att-title"

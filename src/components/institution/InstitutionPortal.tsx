@@ -1,6 +1,8 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import { BookOpen, Compass, Sparkles, Store } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
-import { DESIGNATION_LABELS, hasCampusCap } from '../../lib/designations';
+import type { AppView } from '../../context/AppContext';
+import { DESIGNATION_LABELS, hasCampusCap, viewsForDesignation } from '../../lib/designations';
 import type { CampusCap } from '../../lib/designations';
 import InstitutionPortalShell, {
   type InstitutionNotification,
@@ -113,6 +115,23 @@ export const InstitutionPortal: React.FC<InstitutionPortalProps> = ({ initialTab
     setTab('overview');
   }, [tab, currentUser]);
 
+  /**
+   * The shared screens the rail offers after the campus groups.
+   *
+   * Filtered through the designation matrix rather than assumed: a warden who
+   * may not open the store must not be handed a link that bounces them back to
+   * the dashboard with a refusal notice.
+   */
+  const schoolTools = useMemo(() => {
+    const allowed = new Set(viewsForDesignation(currentUser));
+    return [
+      { id: 'library', label: 'Library', icon: BookOpen, view: 'ncert' as AppView },
+      { id: 'book-store', label: 'Book store', icon: Store, view: 'book-store' as AppView },
+      { id: 'ai-tools', label: 'AI tools', icon: Sparkles, view: 'ai-tools' as AppView },
+      { id: 'institutes', label: 'Explore institutes', icon: Compass, view: 'institutes' as AppView },
+    ].filter((tool) => allowed.has(tool.view));
+  }, [currentUser]);
+
   const items: InstitutionRailItem[] = useMemo(
     () => [
       { id: 'overview', label: 'Dashboard', cap: null },
@@ -214,6 +233,7 @@ export const InstitutionPortal: React.FC<InstitutionPortalProps> = ({ initialTab
       items={items}
       notifications={notifications}
       onSearch={search}
+      tools={schoolTools}
       showTeachingSwitch
     >
       {tab === 'overview' ? (

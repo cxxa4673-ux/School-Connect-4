@@ -12,6 +12,7 @@ import {
   Menu,
   PanelLeftClose,
   PanelLeftOpen,
+  Pencil,
   Search,
   Settings,
   Sun,
@@ -52,6 +53,23 @@ export interface InstitutionRailItem {
   cap: CampusCap | null;
 }
 
+/**
+ * A destination OUTSIDE the campus console — the library, the store, the AI
+ * tools, the institute directory.
+ *
+ * These live in the shared app rather than in this console: they are not campus
+ * records, and the plan keeps the rail to the office's own screens. They are
+ * still listed here because the console replaces the standard sidebar, and a
+ * school admin who could reach the Library from every other screen in the app
+ * must not lose it by opening the console.
+ */
+export interface InstitutionToolLink {
+  id: string;
+  label: string;
+  icon: React.ElementType;
+  view: AppView;
+}
+
 export interface InstitutionNotification {
   id: string;
   title: string;
@@ -77,6 +95,8 @@ interface InstitutionPortalShellProps {
   children: React.ReactNode;
   /** Rendered above the tabs when the account also teaches (owner-teacher). */
   showTeachingSwitch?: boolean;
+  /** Shared screens (library, store, AI tools) — the rail's last group. */
+  tools?: InstitutionToolLink[];
 }
 
 const ICONS: Record<InstitutionTab, React.ElementType> = {
@@ -154,8 +174,9 @@ const InstitutionPortalShell: React.FC<InstitutionPortalShellProps> = ({
   onSearch,
   children,
   showTeachingSwitch = false,
+  tools = [],
 }) => {
-  const { currentUser, setCurrentView } = useApp();
+  const { currentUser, setCurrentView, setIsProfileModalOpen } = useApp();
   const [theme, setTheme] = useState<'light' | 'dark'>(() => {
     const stored = readStored(THEME_KEY);
     return stored === 'dark' ? 'dark' : 'light';
@@ -309,6 +330,37 @@ const InstitutionPortalShell: React.FC<InstitutionPortalShellProps> = ({
                     </ul>
                   </React.Fragment>
                 ))}
+
+                {tools.length ? (
+                  <>
+                    <p className="nav-heading">School tools</p>
+                    <ul className="nav-list">
+                      {tools.map((tool) => {
+                        const Icon = tool.icon;
+                        return (
+                          <li key={tool.id}>
+                            {/* A real navigation, not a tab: these screens are
+                                shared with every other role and render in the
+                                app's own frame, so the console steps aside. */}
+                            <a
+                              className="nav-item-link"
+                              href={`?view=${tool.view}`}
+                              onClick={(event) => {
+                                event.preventDefault();
+                                setDrawerOpen(false);
+                                setOpenMenu(null);
+                                setCurrentView(tool.view);
+                              }}
+                            >
+                              <Icon aria-hidden="true" />
+                              <span className="nav-label">{tool.label}</span>
+                            </a>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </>
+                ) : null}
               </nav>
 
               <div className="sidebar-foot">
@@ -475,6 +527,24 @@ const InstitutionPortalShell: React.FC<InstitutionPortalShellProps> = ({
                         <span className="user-name">{person.name}</span>
                         <span className="user-role">{person.email}</span>
                       </span>
+                    </li>
+                    <li>
+                      {/* The console replaces the shared navbar, and with it the
+                          avatar button that used to be the way into the profile
+                          editor — where the campus logo, contacts and founding
+                          year live. Losing it would have made the school's own
+                          record unreachable from the screen that shows it. */}
+                      <button
+                        type="button"
+                        className="dropdown-item"
+                        onClick={() => {
+                          setOpenMenu(null);
+                          setIsProfileModalOpen(true);
+                        }}
+                      >
+                        <Pencil aria-hidden="true" />
+                        Edit profile
+                      </button>
                     </li>
                     <li>
                       <button type="button" className="dropdown-item" onClick={() => go('students')}>

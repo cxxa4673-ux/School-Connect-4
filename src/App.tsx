@@ -293,6 +293,29 @@ const TEACHER_EMBEDDED_VIEWS = new Set<AppView>([
   'test-series',
 ]);
 
+/**
+ * Every screen that belongs to the campus console.
+ *
+ * They are one surface, not ten pages: the Registrar shell draws the rail, the
+ * topbar and the palette itself, so the shared Navbar/Sidebar must not render
+ * around it. Rendering the console inside the standard shell is what shipped
+ * first, and it looked exactly as wrong as it was — two sidebars, two topbars,
+ * a 100vh template nested in a scrolling column, and the campus menu squeezed
+ * between them.
+ */
+const INSTITUTION_PORTAL_VIEWS = new Set<AppView>([
+  'institution-portal',
+  'institution-batches',
+  'institution-students',
+  'institution-faculty',
+  'institution-tests',
+  'institution-settings',
+  'institution-attendance',
+  'institution-timetable',
+  'institution-public-profile',
+  'institution-join-requests',
+]);
+
 const TEACHER_PORTAL_VIEWS = new Set<AppView>([
   'teacher-portal',
   'teacher-batches',
@@ -706,6 +729,44 @@ const AppShell: React.FC = () => {
             embeddedView={TEACHER_EMBEDDED_VIEWS.has(currentView) ? currentView : undefined}
             embeddedContent={TEACHER_EMBEDDED_VIEWS.has(currentView) ? activeView : undefined}
           />
+        </Suspense>
+        <OfflineIndicator />
+        <AuthModal />
+        <ProfileModalDesk />
+        <RoleSwitcherBottomSheet />
+        {isAuthenticated && <PlatformNotificationListener />}
+        {showAssistant && (
+          <Suspense fallback={null}>
+            <ConnectAIAssistantDesk />
+          </Suspense>
+        )}
+      </div>
+    );
+  }
+
+  // The campus console owns the whole window, for the same reason the faculty
+  // desk does: the template ships its own sidebar, topbar and page frame, and
+  // nesting it in the shared chrome produced two of everything.
+  //
+  // The role check is explicit rather than implied by `canUserAccessView`: a
+  // founder holds teaching capabilities as well, and their `?view=` ids are
+  // disjoint, but the console must never be handed to a plain teacher who
+  // guessed an institution URL (that path still renders the 404 card).
+  const inInstitutionDesk =
+    !inTeacherDesk &&
+    currentUser?.role === 'institution_admin' &&
+    INSTITUTION_PORTAL_VIEWS.has(currentView) &&
+    canUserAccessView(currentUser, currentView);
+  if (inInstitutionDesk) {
+    return (
+      <div className="min-h-dvh bg-[#f2f5f6] text-[#10262a]">
+        {/* Same global notices as the faculty desk: the console replaces the
+            chrome, not the app's ability to say something went wrong. */}
+        <SyncErrorBanner />
+        <SessionNoticeBanner />
+        <BlockedViewNotice />
+        <Suspense fallback={<ViewFallback />}>
+          <InstitutionPortal initialTab={institutionTabFor(currentView)} />
         </Suspense>
         <OfflineIndicator />
         <AuthModal />

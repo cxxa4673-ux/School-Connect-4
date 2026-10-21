@@ -196,6 +196,47 @@ describe('institution_admin — deep links render the screen they name', () => {
   }, 300000);
 });
 
+describe('institution_admin — the console owns the window', () => {
+  it('does not render the shared navbar/sidebar around the campus console', async () => {
+    await signupConfirmed('institution_admin', 'frame.admin@example.com', 'Vikram Admin');
+    await boot();
+    await completeOnboarding('institution_admin');
+    await waitFor(() => expect(document.body.textContent).toMatch(ROLE_MARKER.institution_admin), { timeout: 20000 });
+
+    // The Registrar shell draws its own rail and topbar. The standard chrome
+    // around it produced two sidebars, two topbars and a 100vh template nested
+    // in a scrolling column — the console rendered "inside" the old app.
+    const sharedChrome = () => document.querySelector('#core-navigation-sidebar');
+    const consoleRoot = () => document.querySelector('[data-testid="institution-portal"]');
+
+    expect(consoleRoot(), 'the console is on screen').toBeTruthy();
+    expect(sharedChrome(), 'the shared sidebar is still wrapping the console').toBeNull();
+    // One rail, one topbar.
+    expect(document.querySelectorAll('.inst-portal .sidebar').length).toBe(1);
+    expect(document.querySelectorAll('.inst-portal .topbar').length).toBe(1);
+
+    for (const view of ['institution-students', 'institution-tests', 'institution-settings'] as const) {
+      await goToView(view);
+      await waitFor(() => expect(consoleRoot()).toBeTruthy(), { timeout: 15000 });
+      expect(sharedChrome(), `${view} still renders the shared sidebar`).toBeNull();
+    }
+
+    // The school's shared tools are still one click away from the rail (the
+    // console replaced the standard sidebar, so it has to carry them).
+    const libraryLink = screen.getByRole('link', { name: /^Library$/ });
+    expect(libraryLink.getAttribute('href')).toBe('?view=ncert');
+
+    // …and a NON-campus destination still gets the shared app frame: the
+    // console is a mode, not a takeover of the whole app.
+    fireEvent.click(libraryLink);
+    await waitFor(() => expect(sharedChrome()).toBeTruthy(), { timeout: 15000 });
+    expect(consoleRoot()).toBeNull();
+    await goToView('institution-portal');
+    await waitFor(() => expect(consoleRoot()).toBeTruthy(), { timeout: 15000 });
+    expect(sharedChrome()).toBeNull();
+  }, 300000);
+});
+
 describe('institution_admin — a batch row carries its batch into the roster (M7)', () => {
   it('opens the roster already filtered to the batch that was clicked', async () => {
     await signupConfirmed('institution_admin', 'm7.admin@example.com', 'Vikram Admin');
@@ -302,15 +343,14 @@ describe('institution_admin — profile modal: logo upload + unique controls (M9
     await completeOnboarding('institution_admin');
     await waitFor(() => expect(document.body.textContent).toMatch(ROLE_MARKER.institution_admin), { timeout: 20000 });
 
-    // L3: the two Edit Profile entry points must not announce the same name.
-    const editLabels = Array.from(document.querySelectorAll('[aria-label^="Edit profile for"]')).map((el) =>
-      el.getAttribute('aria-label')
-    );
-    log('edit-profile controls:', JSON.stringify(editLabels));
-    expect(editLabels.length).toBeGreaterThanOrEqual(2);
-    expect(new Set(editLabels).size).toBe(editLabels.length); // no duplicates
+    // The console replaces the shared navbar/sidebar, so the profile editor
+    // lives in the account menu now. It used to be reachable from two chrome
+    // buttons whose accessible names collided (L3); there is exactly one entry
+    // point here, and it has to actually open the editor.
+    expect(document.querySelectorAll('[aria-label^="Edit profile for"]').length).toBe(0);
+    fireEvent.click(screen.getByRole('button', { name: /^Account menu/ }));
+    fireEvent.click(await screen.findByRole('button', { name: /^Edit profile$/ }));
 
-    fireEvent.click(screen.getAllByTitle('Edit Profile')[0]);
     await waitFor(() => expect(screen.getByRole('button', { name: /^Edit$/ })).toBeTruthy(), { timeout: 10000 });
     // The editable institution record (with the logo field) only renders once
     // the modal is switched into edit mode.
