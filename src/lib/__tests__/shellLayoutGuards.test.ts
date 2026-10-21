@@ -52,6 +52,11 @@ describe('console topbar', () => {
     expect(truncation.slice(0, 260)).toMatch(/text-overflow:\s*ellipsis/);
   });
 
+  it('ellipsises a long school name in the rail', () => {
+    const rail = css.slice(css.indexOf('.inst-portal .brand-name,'));
+    expect(rail.slice(0, 260)).toMatch(/text-overflow:\s*ellipsis/);
+  });
+
   it('keeps an oversized uploaded avatar inside its tile', () => {
     expect(rule(css, '.inst-portal .avatar img')).toMatch(/object-fit:\s*cover/);
     expect(css).toMatch(/\.inst-portal \.avatar \{\s*overflow:\s*hidden;?\s*\}/);
@@ -64,6 +69,10 @@ describe('faculty desk topbar', () => {
   it('anchors its menus and keeps the account cluster whole', () => {
     expect(rule(css, '.gb-portal .dropdown-menu.gb-open')).toMatch(/right:\s*0/);
     expect(ruleLast(css, '.gb-portal .topbar-end')).toMatch(/flex:\s*none/);
+  });
+
+  it('ellipsises the account name in the rail', () => {
+    expect(ruleLast(css, '.gb-portal .side-profile-name')).toMatch(/text-overflow:\s*ellipsis/);
   });
 });
 

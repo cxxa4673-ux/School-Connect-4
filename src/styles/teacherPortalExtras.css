@@ -1954,3 +1954,6 @@
 .gb-portal .topbar-end { flex: none; min-width: 0; }
 .gb-portal .topbar-search { min-width: 0; }
 .gb-portal .account-menu { max-width: calc(100vw - 24px); }
+
+/* Same rule on the desk's rail: a long name is ellipsised, never clipped mid-letter. */
+.gb-portal .side-profile-name { overflow: hidden; text-overflow: ellipsis; }
