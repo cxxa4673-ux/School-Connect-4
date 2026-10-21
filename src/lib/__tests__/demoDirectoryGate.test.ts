@@ -86,7 +86,6 @@ describe('demo directories are gated at every render/resolve site', () => {
     'src/components/chat/AddParentModal.tsx',
     'src/components/chat/AddTeacherModal.tsx',
     'src/components/chat/DoubtChatSystem.tsx',
-    'src/components/dashboard/InstitutionDashboard.tsx',
     'src/components/social/FriendsView.tsx',
     'src/context/AppContext.tsx',
     'src/context/StudyContext.tsx',
@@ -95,7 +94,7 @@ describe('demo directories are gated at every render/resolve site', () => {
   it('scan list is current (a new consumer cannot slip in ungated)', () => {
     // Pinned so that adding a file which imports a directory forces a decision
     // here rather than silently shipping an ungated lookup.
-    expect(consumers.length).toBe(8);
+    expect(consumers.length).toBe(7);
     for (const rel of consumers) {
       expect(SCAN_SKIP.has(rel), rel).toBe(false);
       expect(src(rel).length, rel).toBeGreaterThan(0);

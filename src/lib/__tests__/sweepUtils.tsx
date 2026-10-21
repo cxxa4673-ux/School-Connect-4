@@ -86,7 +86,9 @@ export const ROLE_MARKER: Record<string, RegExp> = {
   student: /Launch Live CBT Mock Test|Solve PYQs|Daily Prep Streak/i,
   parent: /Child Live Overview|Link child to view details/i,
   teacher: /Faculty Dashboard|Faculty Overview|\+ Compose Test|My Batches/i,
-  institution_admin: /Campus dashboard|Invite a student/i,
+  // The campus console is the Registrar template: its dashboard greets the
+  // admin by name and closes with the campus summary line.
+  institution_admin: /at a glance — roster, register and examinations|Campus dashboard|Invite a student/i,
 };
 
 /**

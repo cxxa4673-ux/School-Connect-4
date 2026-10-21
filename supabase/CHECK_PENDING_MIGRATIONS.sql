@@ -98,6 +98,18 @@ WITH checks AS (
     EXISTS (SELECT 1 FROM information_schema.columns
              WHERE table_schema = 'public' AND table_name = 'storage_objects'
                AND column_name = 'provider')
+
+  UNION ALL
+  SELECT
+    8,
+    '20261022090000_institution_timetable',
+    'campus timetable slots',
+    (
+      to_regclass('public.institution_timetable_slots') IS NOT NULL
+      AND EXISTS (SELECT 1 FROM information_schema.columns
+                   WHERE table_schema = 'public' AND table_name = 'institution_timetable_slots'
+                     AND column_name = 'teacher_name')
+    )
 )
 SELECT
   ord,

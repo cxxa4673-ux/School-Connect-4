@@ -54,8 +54,40 @@ const ParentDashboard = lazy(() =>
 const TeacherDashboard = lazy(() =>
   import('./components/dashboard/TeacherDashboard').then((m) => ({ default: m.TeacherDashboard }))
 );
-const InstitutionDashboard = lazy(() =>
-  import('./components/dashboard/InstitutionDashboard').then((m) => ({ default: m.InstitutionDashboard }))
+/**
+ * Deep link → campus tab.
+ *
+ * Kept here rather than imported from the portal module so the lazy chunk is
+ * still lazy: the route table must know the tab name before the console's code
+ * has loaded.
+ */
+const institutionTabFor = (view: AppView): 'overview' | 'students' | 'faculty' | 'batches' | 'tests' | 'attendance' | 'timetable' | 'settings' | 'public-profile' | 'join-requests' => {
+  switch (view) {
+    case 'institution-batches':
+      return 'batches';
+    case 'institution-students':
+      return 'students';
+    case 'institution-faculty':
+      return 'faculty';
+    case 'institution-tests':
+      return 'tests';
+    case 'institution-attendance':
+      return 'attendance';
+    case 'institution-timetable':
+      return 'timetable';
+    case 'institution-settings':
+      return 'settings';
+    case 'institution-public-profile':
+      return 'public-profile';
+    case 'institution-join-requests':
+      return 'join-requests';
+    default:
+      return 'overview';
+  }
+};
+
+const InstitutionPortal = lazy(() =>
+  import('./components/institution/InstitutionPortal').then((m) => ({ default: m.InstitutionPortal }))
 );
 const StudyHub = lazy(() => import('./components/study/StudyHub').then((m) => ({ default: m.StudyHub })));
 const RevisionHub = lazy(() =>
@@ -437,30 +469,12 @@ const useActiveViewElement = (): React.ReactNode => {
     case 'institution-faculty':
     case 'institution-tests':
     case 'institution-settings':
-    // Institute Discovery admin screens (same dashboard, different initial tab)
+    case 'institution-attendance':
+    case 'institution-timetable':
+    // Institute Discovery admin screens (same console, different initial tab)
     case 'institution-public-profile':
     case 'institution-join-requests':
-      return (
-        <InstitutionDashboard
-          initialTab={
-            currentView === 'institution-students'
-              ? 'students'
-              : currentView === 'institution-faculty'
-              ? 'faculty'
-              : currentView === 'institution-tests'
-              ? 'tests'
-              : currentView === 'institution-settings'
-              ? 'settings'
-              : currentView === 'institution-batches'
-              ? 'batches'
-              : currentView === 'institution-public-profile'
-              ? 'public-profile'
-              : currentView === 'institution-join-requests'
-              ? 'join-requests'
-              : 'overview'
-          }
-        />
-      );
+      return <InstitutionPortal initialTab={institutionTabFor(currentView)} />;
     // ----- Institute Discovery (public) + Platform Admin -----
     case 'institutes':
       return isFacultyDesk ? <PublicInstitutesViewDesk /> : <PublicInstitutesView />;

@@ -215,6 +215,8 @@ export type AppView =
   | 'institution-students'
   | 'institution-faculty'
   | 'institution-tests'
+  | 'institution-attendance'
+  | 'institution-timetable'
   | 'institution-settings'
   | 'institution-public-profile'
   | 'institution-join-requests'
@@ -6138,7 +6140,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       return { ok: false, message: `${cleanId} is already in ${target.name}.` };
     }
     const fromBatchId = row.batchId;
-    const fromName = row.batchName || row.batchId;
+    // Prefer the live batch list over the row's copy of the name: a batch can be
+    // renamed after a student joined it.
+    const fromName =
+      institution.batches.find((b) => String(b.id) === String(fromBatchId))?.name ||
+      row.batchName ||
+      row.batchId;
 
     setInstitution((prev) => ({
       ...prev,

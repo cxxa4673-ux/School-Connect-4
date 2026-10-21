@@ -10809,3 +10809,44 @@ CREATE INDEX IF NOT EXISTS storage_objects_listing_idx
   WHERE listing_id IS NOT NULL AND status IN ('live', 'retained');
 
 NOTIFY pgrst, 'reload schema';
+
+-- ============================================================================
+-- FILE: 20261022090000_institution_timetable.sql
+-- ============================================================================
+--
+-- Campus timetable slots: one row per (batch, day, period).
+--
+-- WHY
+--   The institution console's Timetable screen draws a week — periods down the
+--   side, Monday to Friday across. `batch.schedule` is one free-text line and
+--   cannot say which subject sits in period 3.
+--
+-- SAFE TO RE-RUN.
+-- ============================================================================
+
+CREATE TABLE IF NOT EXISTS public.institution_timetable_slots (
+  id text PRIMARY KEY DEFAULT gen_random_uuid()::text,
+  institution_id text NOT NULL,
+  batch_id text NOT NULL,
+  day_of_week smallint NOT NULL CHECK (day_of_week BETWEEN 1 AND 7),
+  period_no smallint NOT NULL CHECK (period_no BETWEEN 1 AND 12),
+  subject text NOT NULL DEFAULT '' CHECK (char_length(subject) <= 40),
+  teacher_id text NOT NULL DEFAULT '',
+  teacher_name text NOT NULL DEFAULT '' CHECK (char_length(teacher_name) <= 120),
+  room text NOT NULL DEFAULT '' CHECK (char_length(room) <= 24),
+  start_time time,
+  end_time time,
+  created_at timestamptz NOT NULL DEFAULT now(),
+  updated_at timestamptz NOT NULL DEFAULT now(),
+  CONSTRAINT institution_timetable_once UNIQUE (batch_id, day_of_week, period_no)
+);
+
+CREATE INDEX IF NOT EXISTS idx_institution_timetable_institution
+  ON public.institution_timetable_slots (institution_id, day_of_week, period_no);
+
+ALTER TABLE public.institution_timetable_slots ENABLE ROW LEVEL SECURITY;
+
+REVOKE ALL ON TABLE public.institution_timetable_slots FROM anon, authenticated;
+GRANT ALL ON TABLE public.institution_timetable_slots TO service_role;
+
+NOTIFY pgrst, 'reload schema';

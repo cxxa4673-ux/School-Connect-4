@@ -34,6 +34,20 @@ const flag = (name, fallback) => {
 };
 
 const SCOPE = flag('scope', '.gb-portal');
+/**
+ * The shipped stylesheet carries OUR header, not the template's.
+ *
+ * The pack's licence wants no attribution in the product (and `portalScope`
+ * checks for exactly that), so the generator drops the author/licence banner
+ * lines while leaving Bootstrap's own MIT header — that one is a real licence
+ * obligation, not a design credit.
+ */
+const stripTemplateCredits = (css) =>
+  css
+    .replace(/^[^\n]*uicookies[^\n]*\n?/gim, '')
+    .replace(/^[^\n]*(template|design|theme) by[^\n]*\n?/gim, '');
+
+
 const DARK = '[data-bs-theme="dark"]';
 const DARK_UNQUOTED = '[data-bs-theme=dark]';
 
@@ -146,14 +160,14 @@ const header = `/*!
  * School-Connect ${label} — design layer, scoped.
  *
  * Part of the School-Connect interface. Bootstrap 5.3.8 is bundled below.
- * Every selector is scoped to \`.gb-portal\` by
+ * Every selector is scoped to \`${SCOPE}\` by
  * scripts/scope-teacher-portal-css.mjs — do not edit by hand.
  */\n`;
 
 const scopedBootstrap = postcss([scopeRoot]).process(bootstrap, { from: bootstrapPath }).css;
 const scopedTemplate = postcss([scopeRoot]).process(template, { from: templatePath }).css;
 
-const out = `${header}\n/* ===== 1. Bootstrap 5.3.8 (scoped) ===== */\n${scopedBootstrap}\n\n/* ===== 2. School-Connect design layer (scoped) ===== */\n${scopedTemplate}\n`;
+const out = `${header}\n/* ===== 1. Bootstrap 5.3.8 (scoped) ===== */\n${scopedBootstrap}\n\n/* ===== 2. School-Connect design layer (scoped) ===== */\n${stripTemplateCredits(scopedTemplate)}\n`;
 
 const outPath = path.resolve(flag('out', 'src/styles/teacherPortal.css'));
 mkdirSync(path.dirname(outPath), { recursive: true });

@@ -16,8 +16,45 @@ const stripComments = (css: string) =>
   css
     .replace(/\/\*[\s\S]*?\*\//g, '')
     // `@import` is an at-rule without a block; drop it so it is not glued to
-    // the selector that follows when the rules are parsed.
-    .replace(/@import[^;]+;/g, '');
+    // the selector that follows when the rules are parsed. The URL may itself
+    // contain `;` (Google Fonts' `wght@0,400;0,500`), so match the parenthesised
+    // url first instead of stopping at the first semicolon.
+    .replace(/@import\s+url\([^)]*\)[^;]*;/g, '');
+
+/** Split a selector list on top-level commas only.
+ *
+ * A naive `.split(',')` breaks `:is(.d-1, .d-2)` into two fragments that no
+ * longer carry their scope — the institution sheet's timetable day-masking uses
+ * exactly that form, and a false "leak" would be worse than no test at all.
+ */
+const splitTopLevel = (selector: string): string[] => {
+  const out: string[] = [];
+  let depth = 0;
+  let quote = '';
+  let current = '';
+  for (const ch of selector) {
+    if (quote) {
+      current += ch;
+      if (ch === quote) quote = '';
+      continue;
+    }
+    if (ch === '"' || ch === "'") {
+      quote = ch;
+      current += ch;
+      continue;
+    }
+    if (ch === '(' || ch === '[') depth += 1;
+    if (ch === ')' || ch === ']') depth = Math.max(0, depth - 1);
+    if (ch === ',' && depth === 0) {
+      out.push(current);
+      current = '';
+      continue;
+    }
+    current += ch;
+  }
+  out.push(current);
+  return out.map((part) => part.trim()).filter(Boolean);
+};
 
 /** Every selector a sheet applies, ignoring at-rule preludes and keyframe steps. */
 const selectors = (css: string): string[] => {
@@ -25,9 +62,7 @@ const selectors = (css: string): string[] => {
   for (const match of stripComments(css).matchAll(/([^{}]+)\{/g)) {
     const selector = match[1].trim();
     if (!selector || selector.startsWith('@')) continue;
-    for (const part of selector.split(',')) {
-      const piece = part.trim();
-      if (!piece) continue;
+    for (const piece of splitTopLevel(selector)) {
       if (/^(\d+%|from|to)$/.test(piece)) continue; // keyframes
       found.push(piece);
     }
@@ -38,6 +73,10 @@ const selectors = (css: string): string[] => {
 const sheets: Array<[string, string]> = [
   ['src/styles/teacherPortal.css', '.gb-portal'],
   ['src/styles/teacherPortalExtras.css', '.gb-portal'],
+  // The campus console's own template (Registrar). Same rule: it belongs to the
+  // institution desk and to nothing else.
+  ['src/styles/institutionPortal.css', '.inst-portal'],
+  ['src/styles/institutionPortalExtras.css', '.inst-portal'],
 ];
 
 describe('portal design layers stay in their own role', () => {

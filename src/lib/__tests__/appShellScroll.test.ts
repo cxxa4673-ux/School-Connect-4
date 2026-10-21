@@ -55,12 +55,18 @@ describe('app shell: sidebar and dashboard scroll independently', () => {
     expect(text).toMatch(/React\.useEffect\(\(\) => \{[\s\S]*?const el = mainRef\.current[\s\S]*?\}, \[currentView\]\)/);
   });
 
-  it('the institution dashboard never adds a left-to-right scroll track', () => {
-    const text = readFileSync(join(process.cwd(), 'src/components/dashboard/InstitutionDashboard.tsx'), 'utf8');
-    expect(text).not.toMatch(/overflow-x-(?:auto|scroll)/);
-    expect(text).toContain('grid min-w-0 grid-cols-2');
-    expect(text).toContain('xl:hidden'); // card roster for narrower screens
-    expect(text).toContain('table-fixed'); // the wide roster table has a fixed, wrapped layout
+  it('the campus console never adds a left-to-right scroll track', () => {
+    // The console moved onto the school's own template. No Tailwind class can
+    // leak a horizontal track here any more; what matters is that every wide
+    // table is wrapped in the template's scroller (`.table-scroll`) instead of
+    // being allowed to push the page sideways.
+    const folder = join(process.cwd(), 'src/components/institution');
+    const files = readFileSync(join(folder, 'InstitutionPortalShell.tsx'), 'utf8')
+      + readFileSync(join(folder, 'InstitutionStudents.tsx'), 'utf8')
+      + readFileSync(join(folder, 'InstitutionTests.tsx'), 'utf8');
+    expect(files).not.toMatch(/overflow-x-(?:auto|scroll)/);
+    expect(files).toContain('table-scroll');
+    expect(files).not.toContain('min-width: 1200px'); // no fixed page width
   });
 
   it('the parent dashboard has no horizontal-scroll utilities and swaps cards for its wide table', () => {

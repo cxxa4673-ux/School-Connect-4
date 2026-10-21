@@ -84,6 +84,18 @@ const TEMPLATE_BUTTON_CLASSES = [
   'plan-add',
   'brand',
   'gb-',
+  // The campus console's template (Registrar) names its own hit targets the
+  // same way the faculty sheet does: a prefix plus a handful of one-off
+  // controls whose class IS the whole look (`.pager-btn`, `.th-sort`, a
+  // notification row, a timetable cell).
+  'inst-',
+  'pager-btn',
+  'th-sort',
+  'user-btn',
+  'notif',
+  'tt-cell-edit',
+  'tt-day-btn',
+  'sidebar-close',
 ];
 
 const SHARED_BUTTON_HOSTS = new Set([

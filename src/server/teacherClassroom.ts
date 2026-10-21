@@ -161,11 +161,24 @@ export function registerTeacherClassroom(
     const inst = (instRows as Array<Record<string, unknown>> | null)?.[0];
     if (!inst) return { caller, batchIds: new Set(), batches: [], roster: new Map() };
 
-    const { batches, students } = batchesAndStudentsForTeacher(
-      (inst.batches as Array<Record<string, unknown>>) || [],
-      (inst.enrolled_students as Array<Record<string, unknown>>) || [],
-      { id: caller.id, schoolConnectId: caller.schoolConnectId },
-    );
+    // The office reads the whole campus; a teacher reads their own batches.
+    //
+    // `institution_admin` used to be handed the same teacher-scoped slice as a
+    // faculty member, which meant a principal opening the register saw nothing
+    // at all — every row belonged to a teacher who was not them. The campus
+    // console now shows the office what the school actually recorded. Writing
+    // is still gated per batch by `ownerOf`, so this widens reading only.
+    const campusWide = caller.role === 'institution_admin';
+    const { batches, students } = campusWide
+      ? {
+          batches: (inst.batches as Array<Record<string, unknown>>) || [],
+          students: (inst.enrolled_students as Array<Record<string, unknown>>) || [],
+        }
+      : batchesAndStudentsForTeacher(
+          (inst.batches as Array<Record<string, unknown>>) || [],
+          (inst.enrolled_students as Array<Record<string, unknown>>) || [],
+          { id: caller.id, schoolConnectId: caller.schoolConnectId },
+        );
 
     const roster = new Map<string, Set<string>>();
     for (const student of students) {
@@ -216,14 +229,16 @@ export function registerTeacherClassroom(
 
   const readAssignments = async (db: SupabaseClient, ctx: Ctx) => {
     if (!ctx.batchIds.size) return { assignments: [], marks: [] as Array<Record<string, unknown>> };
-    const query = (columns: string) =>
-      db
+    // Same rule as the register: the office sees every assignment set in its
+    // batches, a teacher sees the ones they set.
+    const query = (columns: string) => {
+      const base = db
         .from('teacher_assignments')
         .select(columns)
-        .eq('teacher_id', ctx.caller.id)
-        .in('batch_id', [...ctx.batchIds])
-        .order('created_at', { ascending: false })
-        .limit(200);
+        .in('batch_id', [...ctx.batchIds]);
+      const scoped = ctx.caller.role === 'institution_admin' ? base : base.eq('teacher_id', ctx.caller.id);
+      return scoped.order('created_at', { ascending: false }).limit(200);
+    };
 
     let { data: assignmentRows, error } = await query(ASSIGNMENT_COLUMNS);
     if (error && migrationMissing(error)) {
@@ -263,11 +278,14 @@ export function registerTeacherClassroom(
 
       let attendance: Array<Record<string, unknown>> = [];
       if (ctx.batchIds.size) {
-        const { data, error } = await db
+        const attendanceQuery = db
           .from('teacher_attendance')
           .select('batch_id,student_id,class_date,status')
-          .eq('teacher_id', ctx.caller.id)
-          .in('batch_id', [...ctx.batchIds])
+          .in('batch_id', [...ctx.batchIds]);
+        const { data, error } = await (ctx.caller.role === 'institution_admin'
+          ? attendanceQuery
+          : attendanceQuery.eq('teacher_id', ctx.caller.id)
+        )
           .order('class_date', { ascending: false })
           .limit(5000);
         if (error) {

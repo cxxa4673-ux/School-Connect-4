@@ -141,10 +141,20 @@ const institution = {
 async function invoke(
   verb: 'GET' | 'POST' | 'PUT' | 'DELETE',
   path: string,
-  options: { body?: Record<string, unknown>; params?: Record<string, string>; db?: ReturnType<typeof fakeDb> | null } = {},
+  options: {
+    body?: Record<string, unknown>;
+    params?: Record<string, string>;
+    db?: ReturnType<typeof fakeDb> | null;
+    /** Sign in as somebody else (an institution admin, say). */
+    profile?: Record<string, unknown>;
+  } = {},
 ) {
   const { app, routes } = fakeApp();
-  const database = options.db === undefined ? fakeDb({ profiles: [profile], institution_profile: [institution] }) : options.db;
+  const acting = options.profile || profile;
+  const database =
+    options.db === undefined
+      ? fakeDb({ profiles: [acting], institution_profile: [institution] })
+      : options.db;
   registerTeacherClassroom(app, vi.fn(), vi.fn(), () => (database ? database.db : null));
 
   // Route keys keep their `:param` placeholders; resolve them against the
@@ -170,7 +180,7 @@ async function invoke(
   expect(handler, `no route for ${wanted}`).toBeTruthy();
 
   const req: any = {
-    user: { id: profile.id, role: 'teacher' },
+    user: { id: acting.id, role: acting.role },
     body: options.body || {},
     params,
     query: {},
@@ -234,6 +244,10 @@ describe('teacher classroom API — ownership', () => {
 });
 
 describe('teacher classroom API — assignments', () => {
+  /** A due date that is always in the future — the server defaults `setOn` to
+   *  today, so a hard-coded date quietly becomes a 400 the day after it passes. */
+  const futureDate = () => new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
+
   it('creates an assignment scoped to the caller and clamps rubric marks', async () => {
     const { out, database } = await invoke('POST', '/api/teacher/assignments', {
       body: {
@@ -241,7 +255,7 @@ describe('teacher classroom API — assignments', () => {
         title: '  Kinematics set  ',
         subject: 'Physics',
         instructions: 'Show working',
-        dueDate: '2026-10-20',
+        dueDate: futureDate(),
         criteria: [
           { label: 'Diagram', maxMarks: 500 },
           { label: 'Answer', maxMarks: 5 },
@@ -265,7 +279,7 @@ describe('teacher classroom API — assignments', () => {
         subject: 'Physics',
         type: 'Practical',
         setOn: '2026-10-13',
-        dueDate: '2026-10-20',
+        dueDate: futureDate(),
         criteria: [{ label: 'Diagram', maxMarks: 5 }],
       },
     });
@@ -389,5 +403,56 @@ describe('teacher classroom API — backend states', () => {
     expect(out.body.attendance[0].student_id).toBe('SC-1');
     expect(out.body.assignments.map((row: any) => row.title)).toEqual(['Mine']);
     expect(out.body.marks).toHaveLength(1);
+  });
+});
+
+/**
+ * The office reads the campus; it does not write it.
+ *
+ * A principal opening the register used to see nothing at all — the GET filtered
+ * on `teacher_id = caller`, and no row had ever been written by them. The fix
+ * widens READING for `institution_admin` only; every write still goes through
+ * `ownerOf`, so an admin cannot mark a register they never took.
+ */
+describe('institution admin — campus-wide read, unchanged write rules', () => {
+  const principal = {
+    id: 'admin-1',
+    role: 'institution_admin',
+    school_connect_id: 'SC-INS-1',
+    institution_id: 'SC-INST-1',
+    institution_name: 'Aurora Academy',
+  };
+
+  const seeded = () =>
+    fakeDb({
+      profiles: [principal],
+      institution_profile: [institution],
+      teacher_attendance: [
+        { teacher_id: 'teacher-1', batch_id: 'b1', student_id: 'SC-1', class_date: '2026-10-17', status: 'present' },
+        { teacher_id: 'teacher-2', batch_id: 'b2', student_id: 'SC-9', class_date: '2026-10-17', status: 'late' },
+      ],
+      teacher_assignments: [
+        { id: 'asg-1', teacher_id: 'teacher-1', batch_id: 'b1', title: 'Physics set', criteria: [] },
+        { id: 'asg-2', teacher_id: 'teacher-2', batch_id: 'b2', title: 'Maths set', criteria: [] },
+      ],
+      teacher_assignment_marks: [],
+    });
+
+  it('returns every register in the campus, whoever wrote it', async () => {
+    const { out } = await invoke('GET', '/api/teacher/classroom', { db: seeded(), profile: principal });
+    expect(out.status).toBe(200);
+    expect(out.body.attendance.map((row: any) => row.batch_id).sort()).toEqual(['b1', 'b2']);
+    expect(out.body.assignments.map((row: any) => row.title).sort()).toEqual(['Maths set', 'Physics set']);
+  });
+
+  it('still refuses to mark a register itself', async () => {
+    const database = seeded();
+    const { out } = await invoke('PUT', '/api/teacher/attendance', {
+      db: database,
+      profile: principal,
+      body: { batchId: 'b1', date: '2026-10-18', entries: [{ studentId: 'SC-1', status: 'absent' }] },
+    });
+    expect(out.status).toBe(403);
+    expect(database.written).toHaveLength(0);
   });
 });

@@ -1,0 +1,270 @@
+/*!
+ * School-Connect institution portal — additions on top of the scoped template.
+ *
+ * `institutionPortal.css` is generated from the supplied Registrar pack and must
+ * never be hand-edited. This file holds only what the pack does not have:
+ *
+ *   1. the font import (the pack loads Figtree from Google Fonts in its <head>)
+ *   2. the React host rules
+ *   3. empty / loading states
+ *   4. the `.inst-legacy` bridge for the dense admin tools that are still
+ *      Tailwind-dark (see docs/INSTITUTION_PORTAL_THEME_PLAN.md §5.2)
+ *
+ * Everything is scoped to `.inst-portal`, exactly like the generated sheet —
+ * `portalScope.test.ts` enforces it.
+ */
+@import url('https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap');
+
+.inst-portal {
+  --inst-font: 'Figtree', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-family: var(--inst-font);
+  min-height: 100vh;
+  background: var(--rg-bg);
+  color: var(--rg-ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+.inst-portal .app-shell { min-height: 100vh; }
+
+/* --- page tools the template does not ship ------------------------------- */
+
+.inst-portal .inst-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.inst-portal .inst-toolbar .form-label { margin-bottom: 4px; }
+
+.inst-portal .inst-toolbar-grow { flex: 1 1 220px; min-width: 180px; }
+
+.inst-portal .inst-count {
+  font-size: .8125rem;
+  color: var(--rg-muted);
+  align-self: center;
+}
+
+/* Empty and loading states — a panel that says WHY it is empty. */
+.inst-portal .inst-empty {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: 40px 20px;
+  text-align: center;
+  color: var(--rg-muted);
+}
+
+.inst-portal .inst-empty-icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--rg-primary-soft, rgba(14, 94, 97, .08));
+  color: var(--rg-primary);
+}
+
+.inst-portal .inst-empty-title {
+  margin: 0;
+  font-size: .9375rem;
+  font-weight: 700;
+  color: var(--rg-ink);
+}
+
+.inst-portal .inst-empty-text { margin: 0; max-width: 46ch; font-size: .875rem; }
+
+.inst-portal .inst-skeleton {
+  border-radius: 8px;
+  background: linear-gradient(90deg, var(--rg-line) 25%, rgba(226, 231, 235, .4) 37%, var(--rg-line) 63%);
+  background-size: 400% 100%;
+  animation: inst-skeleton 1.4s ease infinite;
+  min-height: 12px;
+}
+
+@keyframes inst-skeleton {
+  0% { background-position: 100% 50%; }
+  100% { background-position: 0 50%; }
+}
+
+.inst-portal .inst-avatar {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--rg-primary-soft, rgba(14, 94, 97, .1));
+  color: var(--rg-primary);
+  font-size: .8125rem;
+  font-weight: 700;
+  flex: none;
+}
+
+.inst-portal .inst-avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+.inst-portal .inst-row-link {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.inst-portal .inst-row-link:hover .person-name,
+.inst-portal .inst-row-link:focus-visible .person-name { text-decoration: underline; }
+
+.inst-portal .num-muted { color: var(--rg-muted); }
+
+.inst-portal .inst-split {
+  display: grid;
+  gap: var(--rg-gap, 16px);
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 1200px) {
+  .inst-portal .inst-split { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); }
+}
+
+.inst-portal .inst-stack { display: grid; gap: var(--rg-gap, 16px); }
+
+.inst-portal .inst-tag-soft {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--rg-line);
+  color: var(--rg-muted);
+  font-size: .75rem;
+  font-weight: 600;
+}
+
+.inst-portal .inst-heat {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+
+.inst-portal .inst-heat-cell {
+  aspect-ratio: 1;
+  border-radius: 4px;
+  background: var(--rg-line);
+}
+
+.inst-portal .inst-heat-cell[data-state='present'] { background: var(--rg-good, #1c8a52); }
+.inst-portal .inst-heat-cell[data-state='late'] { background: var(--rg-warn, #b8791a); }
+.inst-portal .inst-heat-cell[data-state='absent'] { background: var(--rg-bad, #b3372f); }
+
+.inst-portal .inst-timetable td { vertical-align: top; }
+.inst-portal .inst-timetable .tt-slot {
+  display: grid;
+  gap: 2px;
+  font-size: .8125rem;
+  line-height: 1.25;
+}
+.inst-portal .inst-timetable .tt-slot strong { color: var(--rg-ink); }
+.inst-portal .inst-timetable .tt-slot span { color: var(--rg-muted); }
+
+.inst-portal .inst-timetable .tt-cell-edit {
+  border: 0;
+  background: none;
+  padding: 0;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+}
+
+.inst-portal .inst-timetable .tt-cell-edit:hover { color: var(--rg-primary); }
+
+/* --- the legacy bridge ---------------------------------------------------- *
+ * The syllabus studio, bulk uploader, exam/class manager and question-bank
+ * manager were written against the app's dark Tailwind shell. Re-skinning
+ * 2 800 lines is its own piece of work; until then they sit inside a panel and
+ * this block maps the slate palette onto the template's light surfaces so the
+ * two do not share a screen looking like two different products.
+ *
+ * Scoped to `.inst-legacy` on purpose: nothing outside this wrapper changes.
+ */
+
+.inst-portal .inst-legacy .bg-slate-950,
+.inst-portal .inst-legacy .bg-slate-900 { background-color: var(--rg-surface) !important; }
+
+.inst-portal .inst-legacy .bg-slate-800,
+.inst-portal .inst-legacy .bg-slate-700 { background-color: #f4f7f8 !important; }
+
+.inst-portal .inst-legacy .border-slate-800,
+.inst-portal .inst-legacy .border-slate-700 { border-color: var(--rg-line) !important; }
+
+.inst-portal .inst-legacy .text-white,
+.inst-portal .inst-legacy .text-slate-100,
+.inst-portal .inst-legacy .text-slate-200 { color: var(--rg-ink) !important; }
+
+.inst-portal .inst-legacy .text-slate-300,
+.inst-portal .inst-legacy .text-slate-400,
+.inst-portal .inst-legacy .text-slate-500 { color: var(--rg-muted) !important; }
+
+.inst-portal .inst-legacy .text-emerald-300,
+.inst-portal .inst-legacy .text-emerald-400 { color: #17704a !important; }
+
+.inst-portal .inst-legacy .text-amber-200,
+.inst-portal .inst-legacy .text-amber-300,
+.inst-portal .inst-legacy .text-amber-400 { color: #8a5a10 !important; }
+
+.inst-portal .inst-legacy .text-rose-300,
+.inst-portal .inst-legacy .text-rose-400 { color: #9d2b25 !important; }
+
+.inst-portal .inst-legacy .text-indigo-300,
+.inst-portal .inst-legacy .text-indigo-400 { color: var(--rg-primary) !important; }
+
+.inst-portal .inst-legacy input,
+.inst-portal .inst-legacy select,
+.inst-portal .inst-legacy textarea {
+  background-color: #fff !important;
+  color: var(--rg-ink) !important;
+  border-color: var(--rg-line) !important;
+}
+
+.inst-portal .inst-legacy input::placeholder,
+.inst-portal .inst-legacy textarea::placeholder { color: #94a3af !important; }
+
+.inst-portal .inst-legacy option { background: #fff; color: var(--rg-ink); }
+
+.inst-portal .inst-legacy .divide-slate-800 > :not([hidden]) ~ :not([hidden]) {
+  border-color: var(--rg-line) !important;
+}
+
+/* --------------------------------------------------------------------------
+ * Form notes: one line of feedback under a control.
+ *
+ * The template ships `.form-note` as a neutral grey box; the campus screens
+ * use it for both outcomes ("Batch renamed", "That ID is not on the roster"),
+ * so the two variants are tinted rather than invented per screen.
+ * ------------------------------------------------------------------------ */
+.inst-portal .form-note.is-ok {
+  background: #e8f5ee;
+  color: #17704a;
+}
+
+.inst-portal .form-note.is-bad {
+  background: #fdeceb;
+  color: #9d2b25;
+}
+
+/* Toast-style banner at the top of a screen (`.notice` from the template). */
+.inst-portal .notice.notice-ok {
+  background: #e8f5ee;
+  border-color: #bfe3cf;
+  color: #17704a;
+}
+
+.inst-portal .notice.notice-bad {
+  background: #fdeceb;
+  border-color: #f3c6c2;
+  color: #9d2b25;
+}

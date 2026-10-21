@@ -218,8 +218,20 @@ export const DESIGNATION_CAPS: Record<
 /* Screens                                                                     */
 /* -------------------------------------------------------------------------- */
 
-/** The campus console shell. Every campus designation gets it. */
-export const CAMPUS_SHELL_VIEWS: AppView[] = ['institution-portal'];
+/**
+ * The campus console shell. Every campus designation gets it.
+ *
+ * `institution-attendance` and `institution-timetable` live here rather than
+ * behind a cap: the register and the week are things the whole office reads
+ * (a warden checking who was in, an administrator answering a parent). Writing
+ * them is still gated further in — the teacher owns the register, C6 owns the
+ * timetable — so the shell list can be generous without granting a write.
+ */
+export const CAMPUS_SHELL_VIEWS: AppView[] = [
+  'institution-portal',
+  'institution-attendance',
+  'institution-timetable',
+];
 
 /** The teaching desk shell. Any teaching capability gets it. */
 export const TEACHING_SHELL_VIEWS: AppView[] = ['teacher-portal', 'teacher-batches'];
@@ -422,8 +434,10 @@ export function viewsForDesignation(
 ): AppView[] {
   const caps = DESIGNATION_CAPS[designationOf(user)];
   const views = new Set<AppView>([...COMMON_SIGNED_IN_VIEWS]);
+  if (caps.campus.length) {
+    for (const v of CAMPUS_SHELL_VIEWS) views.add(v);
+  }
   for (const cap of caps.campus) {
-    views.add('institution-portal');
     for (const v of CAMPUS_CAP_VIEWS[cap]) views.add(v);
   }
   if (caps.teaching.length) {

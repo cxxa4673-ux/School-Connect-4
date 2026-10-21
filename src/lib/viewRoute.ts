@@ -30,7 +30,13 @@ export const ALL_APP_VIEWS = [
   'parent-tests', 'teacher-portal', 'teacher-batches', 'teacher-create-question',
   'teacher-create-test', 'teacher-doubts', 'teacher-marketplace',
   'institution-portal', 'institution-batches', 'institution-students',
-  'institution-faculty', 'institution-tests', 'institution-settings', 'ai-tools',
+  'institution-faculty', 'institution-tests', 'institution-settings',
+  // The register and the week. Both are reachable as `?view=` deep links, so
+  // they MUST be listed here — `isAppView()` is what turns a query string into
+  // a view, and a screen missing from this array is silently ignored by the
+  // popstate handler and by the boot read of the address bar (it renders the
+  // console's default tab instead, with no error anywhere).
+  'institution-attendance', 'institution-timetable', 'ai-tools',
   'mind-maps', 'analytics', 'friends', 'study-groups', 'forum',
   'book-store', 'seller-panel',
   // Institute Discovery (main): the public directory + one institute's public
@@ -151,6 +157,7 @@ export const VIEW_ROLES: Record<UserRole, AppView[]> = {
   institution_admin: [
     'institution-portal', 'institution-batches', 'institution-students',
     'institution-faculty', 'institution-tests', 'institution-settings',
+    'institution-attendance', 'institution-timetable',
     // Admins live on the independent-candidate side: PYQ yes, Classroom
     // Tests (the school's scheduled series) no. Scorecards + engine stay so
     // their own practice attempts still open. (test-series deliberately nahi.)

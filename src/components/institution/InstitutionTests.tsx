@@ -1,0 +1,397 @@
+import React, { useMemo, useState } from 'react';
+import { Award, Search, Trash2, Users } from 'lucide-react';
+import { useApp } from '../../context/AppContext';
+import type { Test } from '../../types';
+import { hasCampusCap } from '../../lib/designations';
+import { EmptyState, InstitutionPageHead, Panel } from './InstitutionUi';
+
+interface RankRow {
+  attemptId: string;
+  userName: string;
+  studentId: string;
+  score: number;
+  maxScore: number;
+  accuracy: number;
+  completedAt: string;
+}
+
+const statusTone = (status: Test['status']): string => {
+  if (status === 'published') return 'badge-good';
+  if (status === 'closed') return 'badge-soft';
+  return 'badge-warn';
+};
+
+/**
+ * Campus papers and their results.
+ *
+ * Two columns, one screen: the paper list on the left, and — once a paper is
+ * picked — who sat it and where they placed. Assignment to a batch writes
+ * straight onto `batch.assignedTests`, which is the field the learner side
+ * already reads, so this screen does not invent a second audience model.
+ */
+const InstitutionTests: React.FC<{ studentId?: string | null; onClearScope?: () => void }> = ({
+  studentId,
+  onClearScope,
+}) => {
+  const { tests, testAttempts, institution, currentUser, updateInstitution, deleteTest, logInstitutionEvent } =
+    useApp();
+  const [query, setQuery] = useState('');
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [confirmDelete, setConfirmDelete] = useState<Test | null>(null);
+  const [message, setMessage] = useState<{ ok: boolean; text: string } | null>(null);
+
+  const canManage = hasCampusCap(currentUser, 'C3');
+  const batches = institution.batches || [];
+
+  /**
+   * One child's papers.
+   *
+   * The office usually asks "what did this kid sit?" rather than "who topped
+   * this paper", so the same screen answers both: arriving from a student's
+   * sheet narrows the paper list to the batches they are in (plus anything they
+   * have already attempted) and the results column to their own attempts.
+   */
+  const scopeKey = (studentId || '').toUpperCase();
+  const scopedRow = scopeKey
+    ? (institution.enrolledStudents || []).find((row) => String(row.studentId || '').toUpperCase() === scopeKey)
+    : undefined;
+  const scopedBatchIds = new Set(
+    (institution.batches || [])
+      .filter((batch) => String(batch.id) === String(scopedRow?.batchId || ''))
+      .map((batch) => String(batch.id)),
+  );
+  const scopedTestIds = useMemo(() => {
+    if (!scopeKey) return null;
+    const ids = new Set<string>();
+    for (const attempt of testAttempts || []) {
+      if (String(attempt.userSchoolConnectId || '').toUpperCase() === scopeKey) ids.add(attempt.testId);
+    }
+    for (const batch of batches) {
+      if (!scopedBatchIds.has(String(batch.id))) continue;
+      for (const id of batch.assignedTests || []) ids.add(id);
+    }
+    return ids;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [scopeKey, testAttempts, batches, scopedRow?.batchId]);
+
+  const campusTests = useMemo(() => {
+    const needle = query.trim().toLowerCase();
+    return (tests || [])
+      .filter((test) => (scopedTestIds ? scopedTestIds.has(test.id) : true))
+      .filter((test) =>
+        !needle
+          ? true
+          : `${test.title} ${test.subject || ''} ${test.targetExam} ${test.authorName || ''}`
+              .toLowerCase()
+              .includes(needle),
+      )
+      .sort((a, b) => String(b.scheduledAt || '').localeCompare(String(a.scheduledAt || '')));
+  }, [tests, query, scopedTestIds]);
+
+  const selected = useMemo(
+    () => campusTests.find((test) => test.id === selectedId) || campusTests[0] || null,
+    [campusTests, selectedId],
+  );
+
+  const ranks = useMemo<RankRow[]>(() => {
+    if (!selected) return [];
+    const rows = (testAttempts || [])
+      .filter((attempt) => attempt.testId === selected.id)
+      .filter((attempt) => (scopeKey ? String(attempt.userSchoolConnectId || '').toUpperCase() === scopeKey : true))
+      .map((attempt) => ({
+        attemptId: attempt.id,
+        userName: attempt.userName,
+        studentId: attempt.userSchoolConnectId || '',
+        score: attempt.score,
+        maxScore: attempt.maxScore,
+        accuracy: attempt.accuracy,
+        completedAt: attempt.completedAt,
+      }));
+    // A rank is only a rank if a score produced it: sort by score, then by
+    // accuracy so two 40/50 papers are not announced in arbitrary order.
+    return rows.sort((a, b) => b.score - a.score || b.accuracy - a.accuracy);
+  }, [selected, testAttempts, scopeKey]);
+
+  const assignedBatches = useMemo(() => {
+    if (!selected) return new Set<string>();
+    return new Set(
+      batches.filter((batch) => (batch.assignedTests || []).includes(selected.id)).map((batch) => String(batch.id)),
+    );
+  }, [batches, selected]);
+
+  const toggleAssignment = (batchId: string) => {
+    if (!selected) return;
+    const next = batches.map((batch) => {
+      if (String(batch.id) !== batchId) return batch;
+      const assigned = new Set(batch.assignedTests || []);
+      if (assigned.has(selected.id)) assigned.delete(selected.id);
+      else assigned.add(selected.id);
+      return { ...batch, assignedTests: [...assigned] };
+    });
+    updateInstitution({ batches: next });
+    logInstitutionEvent(
+      assignedBatches.has(batchId) ? 'unassign_test' : 'assign_test',
+      selected.id,
+      { batchId },
+      { batchId },
+    );
+  };
+
+  const remove = (test: Test) => {
+    if (!canManage) return;
+    deleteTest(test.id);
+    logInstitutionEvent('delete_test', test.id, test, undefined);
+    setConfirmDelete(null);
+    setMessage({ ok: true, text: `"${test.title}" deleted.` });
+    if (selectedId === test.id) setSelectedId(null);
+  };
+
+  return (
+    <div className="inst-stack">
+      <InstitutionPageHead
+        eyebrow="Campus · Academics"
+        title="Examinations"
+        sub={`${(tests || []).length} paper${(tests || []).length === 1 ? '' : 's'} available · ${testAttempts?.length || 0} attempts recorded`}
+      />
+
+      {message ? (
+        <div className="notice notice-ok" role="status">
+          {message.text}
+        </div>
+      ) : null}
+
+      {scopeKey ? (
+        <div className="notice" role="status">
+          <span>
+            Showing {(scopedRow?.studentName || studentId) as string} ({scopeKey}) only
+          </span>
+          <button type="button" className="btn btn-sm btn-outline-secondary" onClick={() => onClearScope?.()}>
+            Clear filter
+          </button>
+        </div>
+      ) : null}
+
+      <div className="inst-split">
+        <Panel
+          title="Papers"
+          id="inst-tests-title"
+          tools={
+            <div style={{ position: 'relative' }}>
+              <Search
+                size={15}
+                aria-hidden="true"
+                style={{ position: 'absolute', left: 10, top: 10, color: 'var(--rg-muted)' }}
+              />
+              <input
+                type="search"
+                className="form-control form-control-sm"
+                style={{ paddingLeft: 30, minWidth: 200 }}
+                placeholder="Search papers"
+                aria-label="Search papers"
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+              />
+            </div>
+          }
+        >
+          {campusTests.length === 0 ? (
+            <EmptyState
+              icon={Award}
+              title={scopeKey ? 'No papers for this student yet' : 'No papers yet'}
+              text={
+                scopeKey
+                  ? 'This student has not been set a paper and has not attempted one. Their batch assignments appear here as soon as a paper is published.'
+                  : 'Papers authored by your faculty — and the platform papers your batches sit — appear here with their attempts.'
+              }
+            />
+          ) : (
+            <div className="table-scroll">
+              <table className="table-data">
+                <caption className="visually-hidden">Campus papers</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Paper</th>
+                    <th scope="col">Subject</th>
+                    <th scope="col">Status</th>
+                    <th scope="col" className="text-end">
+                      Marks
+                    </th>
+                    <th scope="col" className="text-end">
+                      Attempts
+                    </th>
+                    <th scope="col">
+                      <span className="visually-hidden">Actions</span>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {campusTests.map((test) => {
+                    const attemptCount = (testAttempts || []).filter((attempt) => attempt.testId === test.id).length;
+                    return (
+                      <tr key={test.id} aria-selected={selected?.id === test.id}>
+                        <td>
+                          <button type="button" className="inst-row-link" onClick={() => setSelectedId(test.id)}>
+                            <span className="person-name">{test.title}</span>
+                            <span className="person-meta">
+                              {test.authorName || 'School-Connect'} · {test.targetExam}
+                            </span>
+                          </button>
+                        </td>
+                        <td>{test.subject || '—'}</td>
+                        <td>
+                          <span className={`badge ${statusTone(test.status)}`}>{test.status || 'draft'}</span>
+                        </td>
+                        <td className="num">{test.totalMarks}</td>
+                        <td className="num">{attemptCount}</td>
+                        <td className="cell-actions">
+                          <button
+                            type="button"
+                            className="btn btn-sm btn-outline-secondary"
+                            onClick={() => setSelectedId(test.id)}
+                          >
+                            Results
+                          </button>
+                          {canManage ? (
+                            <button
+                              type="button"
+                              className="btn btn-sm btn-outline-danger"
+                              onClick={() => setConfirmDelete(test)}
+                              aria-label={`Delete ${test.title}`}
+                            >
+                              <Trash2 size={14} aria-hidden="true" />
+                            </button>
+                          ) : null}
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </Panel>
+
+        <div className="inst-stack">
+          <Panel
+            title={selected ? `Results · ${selected.title}` : 'Results'}
+            id="inst-results-title"
+            sub={selected ? `${ranks.length} attempt${ranks.length === 1 ? '' : 's'}` : 'Pick a paper to see who sat it.'}
+          >
+            {!selected ? (
+              <EmptyState icon={Award} title="Nothing selected" text="Choose a paper from the list." />
+            ) : ranks.length === 0 ? (
+              <EmptyState
+                icon={Award}
+                title="Nobody has sat this paper"
+                text="Attempts, scores and ranks appear here as soon as a student submits."
+              />
+            ) : (
+              <div className="table-scroll">
+                <table className="table-data table-compact">
+                  <caption className="visually-hidden">Attempts for {selected.title}</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">#</th>
+                      <th scope="col">Student</th>
+                      <th scope="col" className="text-end">
+                        Score
+                      </th>
+                      <th scope="col" className="text-end">
+                        Accuracy
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {ranks.map((row, index) => (
+                      <tr key={row.attemptId}>
+                        <td className="num">{index + 1}</td>
+                        <td>
+                          <span className="person-name">{row.userName}</span>
+                          {row.studentId ? <span className="person-meta">{row.studentId}</span> : null}
+                        </td>
+                        <td className="num">
+                          {row.score} / {row.maxScore}
+                        </td>
+                        <td className="num">{Math.round(row.accuracy)}%</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </Panel>
+
+          {selected ? (
+            <Panel
+              title="Set for batches"
+              id="inst-test-audience-title"
+              sub={
+                assignedBatches.size
+                  ? `Assigned to ${assignedBatches.size} batch${assignedBatches.size === 1 ? '' : 'es'}`
+                  : 'Not assigned — visible to the whole class.'
+              }
+            >
+              {batches.length === 0 ? (
+                <EmptyState icon={Users} title="No batches yet" text="Create a batch before assigning papers." />
+              ) : (
+                <div className="inst-stack" style={{ gap: 8 }}>
+                  {batches.map((batch) => {
+                    const on = assignedBatches.has(String(batch.id));
+                    return (
+                      <label key={batch.id} className="form-check" style={{ display: 'flex', gap: 10 }}>
+                        <input
+                          type="checkbox"
+                          className="form-check-input"
+                          checked={on}
+                          onChange={() => toggleAssignment(String(batch.id))}
+                          disabled={!canManage}
+                          aria-label={`${on ? 'Unassign' : 'Assign'} ${selected.title} to ${batch.name}`}
+                        />
+                        <span>
+                          <span className="person-name">{batch.name}</span>
+                          <span className="person-meta">
+                            {batch.standardClass} · {batch.studentCount || 0} students
+                          </span>
+                        </span>
+                      </label>
+                    );
+                  })}
+                </div>
+              )}
+            </Panel>
+          ) : null}
+        </div>
+      </div>
+
+      {confirmDelete ? (
+        <div className="modal fade show" style={{ display: 'block' }} role="dialog" aria-modal="true" aria-labelledby="inst-delete-test-title">
+          <div className="modal-dialog modal-dialog-centered">
+            <div className="modal-content">
+              <div className="modal-header">
+                <h2 className="modal-title" id="inst-delete-test-title">
+                  Delete this paper?
+                </h2>
+              </div>
+              <div className="modal-body">
+                <p>
+                  <strong>{confirmDelete.title}</strong> and the attempts recorded against it will leave the campus
+                  bank. This is appended to the activity log.
+                </p>
+              </div>
+              <div className="modal-footer">
+                <button type="button" className="btn btn-outline-secondary" onClick={() => setConfirmDelete(null)}>
+                  Keep it
+                </button>
+                <button type="button" className="btn btn-danger" onClick={() => remove(confirmDelete)}>
+                  Delete paper
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      ) : null}
+    </div>
+  );
+};
+
+export default InstitutionTests;

@@ -57,7 +57,6 @@ const PAGE_FILES = [
   'src/components/ui/HeatmapCalendar.tsx',
   // The same ?view=dashboard URL renders this one for a parent session…
   'src/components/dashboard/ParentDashboard.tsx',
-  'src/components/dashboard/InstitutionDashboard.tsx',
   // …and these two tabs for an institution session.
   'src/components/dashboard/PublicProfilePanel.tsx',
   'src/components/dashboard/JoinRequestsPanel.tsx',

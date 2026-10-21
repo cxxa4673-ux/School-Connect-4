@@ -4,12 +4,17 @@ import { PreparationProvider } from '../../context/PreparationContext';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import type { Flashcard } from '../../types';
-const state = vi.hoisted(() => ({ currentExam: 'JEE Main', flashcards: [] as any[], questions: [] as any[], setCurrentView: vi.fn(), toggleBookmark: vi.fn(), currentUser: {id:'admin-test',name:'Admin',role:'institution_admin',accountType:'institution'}, institution:{id:'institution-test',name:'Test School',batches:[],teachers:[],enrolledStudents:[{studentId:'SC-STU-2222',studentName:'Test Learner'}]}, tests:[], testAttempts:[] }));
+const state = vi.hoisted(() => ({ currentExam: 'JEE Main', flashcards: [] as any[], questions: [] as any[], setCurrentView: vi.fn(), toggleBookmark: vi.fn(), currentUser: {id:'admin-test',name:'Admin',role:'institution_admin',accountType:'institution',schoolConnectId:'SC-INS-1',instituteDesignation:'principal'}, institution:{id:'institution-test',name:'Test School',schoolConnectId:'SC-INS-1',type:'School',city:'Kolkata',batches:[{id:'b1',institutionId:'institution-test',name:'Class 10 A',targetExam:'Boards',standardClass:'Class 10',teacherName:'',teacherId:'',studentCount:1,schedule:''}],teachers:[],enrolledStudents:[{studentId:'SC-STU-2222',studentName:'Test Learner',batchId:'b1',enrolledAt:'2026-04-02'}]}, tests:[], testAttempts:[] }));
 vi.mock('../../context/StudyContext', () => ({ useStudy: () => state, useStudyOptional: () => state }));
 vi.mock('../../context/AppContext', () => ({ useApp: () => ({...state, refreshInstitutionLinks: async () => ({ ok: true, message: 'Refreshed' }), isBookmarked: () => false}) }));
 vi.mock('../../services/aiService', () => ({ explainQuestionAI: vi.fn() }));
+// The campus register is a server read; with no backend it simply answers with
+// an empty list, which is exactly the "no register yet" state the roster shows.
+vi.mock('../../services/teacherClassroomService', () => ({
+  fetchClassroom: vi.fn(async () => ({ ok: false, code: 'BACKEND_NOT_CONFIGURED', message: 'offline' })),
+}));
 import { RevisionSchedule, revisionSchedule } from '../../components/dashboard/RevisionSchedule';
-import { InstitutionDashboard } from '../../components/dashboard/InstitutionDashboard';
+import InstitutionStudents from '../../components/institution/InstitutionStudents';
 import { PYQExplorer } from '../../components/pyq/PYQExplorer';
 afterEach(cleanup);
 beforeEach(() => { state.flashcards=[]; state.questions=[]; vi.clearAllMocks(); });
@@ -56,17 +61,14 @@ describe('PYQ home directory', () => {
 });
 
 describe('Institution safe destination', () => {
-  it('keeps roster navigation within permitted institution tests, not restricted syllabus', () => {
-    render(<InstitutionDashboard initialTab="students" />);
-    // Overview summary and roster row both name the selected learner.
+  it('opens a student inside the campus console instead of navigating away', () => {
+    render(<InstitutionStudents initialQuery="" openStudentId={null} onOpenStudent={() => {}} />);
+    // The roster names the learner it holds, and the row is the way in.
     expect(screen.getAllByText('Test Learner').length).toBeGreaterThan(0);
-    // The row action is now student-scoped (M4): it opens this institution's
-    // own tests tab filtered to that student instead of navigating away.
-    // The responsive roster renders mobile-card and desktop-table actions; use
-    // the mobile card here, while the dashboard test covers the same handler.
-    fireEvent.click(screen.getAllByLabelText('View tests for Test Learner')[0]);
+    fireEvent.click(screen.getAllByRole('button', { name: 'Open' })[0]);
+    // `onOpenStudent` is the console's own state, so nothing leaves the school:
+    // no route change, and no student-only screen was reached.
     expect(state.setCurrentView).not.toHaveBeenCalled();
     expect(screen.queryByText('Student Syllabus Micro-Tracking Restricted')).toBeNull();
-    expect(screen.getByText(/Schedule one from the Test Series/)).toBeTruthy();
   });
 });

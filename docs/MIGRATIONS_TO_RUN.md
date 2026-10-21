@@ -8,7 +8,7 @@ Do file hi kaafi hain:
 
 | File | Kaam |
 |---|---|
-| `supabase/RUN_PENDING_MIGRATIONS.sql` | **saat migration, ek paste** (order already sahi) |
+| `supabase/RUN_PENDING_MIGRATIONS.sql` | **aath migration, ek paste** (order already sahi) |
 | `supabase/CHECK_PENDING_MIGRATIONS.sql` | read-only — har migration par `OK` / `MISSING` |
 
 ---
@@ -24,18 +24,19 @@ Do file hi kaafi hain:
 | 5 | `20261021150000_question_bank_scope.sql` | `questions.institution_id/owner_scope/chapter_id/source/content_hash`, ownership trigger, RLS, `entitlements`, naya `questions_safe` | School/platform bank alag nahi honge; kharida book "Meri Library" me nahi |
 | 6 | `20261021160000_syllabus_copy_on_write.sql` | `syllabus_chapters.source_chapter_id` | School default chapter edit karega to copy ka pata nahi chalega |
 | 7 | `20261021170000_storage_object_provider.sql` | `storage_objects.provider` (default `supabase`) | B2 upload **band** rahenge (neeche point 4 dekho) |
+| 8 | `20261022090000_institution_timetable.sql` | `institution_timetable_slots` | Campus console ka **Timetable** tab save nahi karega (`MIGRATION_MISSING`) — baaki 10 tabs theek chalenge |
 
-> Ye saat files `supabase/dashboard_setup.sql` me bhi **fold** ho chuki hain — jo
+> Ye aath files `supabase/dashboard_setup.sql` me bhi **fold** ho chuki hain — jo
 > project scratch se banaya jaye, usme ye alag se chalane ki zaroorat nahi.
 
 ## 2. Ek saath kaise chalana hai (recommended)
 
 1. Supabase dashboard → apna project → **SQL Editor** → **New query**.
 2. `supabase/RUN_PENDING_MIGRATIONS.sql` ka **poora** content paste karo
-   (993 lines — poora, beech se nahi).
+   (poora, beech se nahi).
 3. **Run** dabao. ~2–5 second lagenge. End me `Success. No rows returned`.
 4. Naya query → `supabase/CHECK_PENDING_MIGRATIONS.sql` paste → **Run**.
-   Saat rows aani chahiye, har ek `OK`.
+   Aath rows aani chahiye, har ek `OK`.
 5. Koi `MISSING` ho to bas step 2 dobara chala do — file **idempotent** hai
    (dobara chalane par kuch nahi tootta).
 
