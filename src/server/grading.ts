@@ -38,10 +38,13 @@ export function registerGrading(app: Express, deps: GradingDeps): void {
   app.post('/api/grading/marks', deps.requireAppAuth, deps.limiter, async (req: Request, res: Response) => {
     const client = deps.getSupabaseRest();
     if (!client) {
+      // The operator needs the env-var name; the teacher marking a paper does
+      // not. Copy stays clean, the detail goes to the server log.
+      console.error('[grading] no database client — SUPABASE_SERVICE_ROLE_KEY is missing from this deployment');
       res.status(503).json({
         ok: false,
         code: 'BACKEND_NOT_CONFIGURED',
-        message: 'Grading needs the protected database backend (SUPABASE_SERVICE_ROLE_KEY).',
+        message: 'Saving marks is temporarily unavailable. Try again in a moment.',
       });
       return;
     }

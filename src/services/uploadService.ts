@@ -291,7 +291,10 @@ export interface StorageQuotaSnapshot {
 }
 
 export async function fetchStorageQuota(): Promise<StorageQuotaSnapshot> {
-  if (!serverDataPlaneAvailable()) return { ok: false, error: 'Storage is not configured on this build.' };
+  if (!serverDataPlaneAvailable()) {
+    console.warn('[storage] quota unavailable: the server data plane is not configured on this build');
+    return { ok: false, error: 'Storage is not available right now. Try again in a moment.' };
+  }
   try {
     const res = await authorizedFetch('/api/storage/quota');
     const data = await res.json().catch(() => null);

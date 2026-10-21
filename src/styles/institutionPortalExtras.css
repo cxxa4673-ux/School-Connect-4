@@ -17,7 +17,7 @@
 
 .inst-portal {
   --inst-font: 'Figtree', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  font-family: var(--inst-font);
+  font-family: var(--rg-font);
   min-height: 100vh;
   background: var(--rg-bg);
   color: var(--rg-ink);
@@ -765,7 +765,19 @@
  * fork of five screens, and the same bodies still render cream in the faculty
  * desk (this selector only matches inside `.inst-portal`).
  * ------------------------------------------------------------------------ */
+/* Every School tool, whichever skin it wears: it fills the console's page
+   slot and never grows a horizontal scrollbar of its own. The background is
+   the desk's page token — cream for a teaching designation, the console's own
+   page for everybody else (the campus block below re-points `--bg`). */
 .inst-portal .inst-embedded.gb-portal {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: clip;
+  background: var(--bg);
+}
+
+.inst-portal .inst-embedded.gb-portal.inst-campus {
   /* Re-point the desk's token names at the Registrar's own tokens rather than
    * at hex values: the console has a dark mode, and `--rg-*` already carries
    * both palettes. One source of truth, and the embedded page follows the
@@ -834,6 +846,37 @@
   font-family: var(--inst-font);
 }
 
+/* The light/dark pair for the one token that must be a raw rgb triplet. */
+.inst-portal[data-bs-theme="dark"] .inst-embedded.gb-portal.inst-campus {
+  --bs-link-color-rgb: 92, 194, 186;
+}
+
+/* Controls: the desk's Bootstrap layer paints inputs with `--bs-body-bg` (the
+   page) and focuses them with Bootstrap blue. In the console both surfaces are
+   white and both focus rings are the Registrar's. */
+.inst-portal .inst-embedded.gb-portal.inst-campus .form-control,
+.inst-portal .inst-embedded.gb-portal.inst-campus .form-select {
+  background-color: var(--rg-surface);
+  border-color: var(--rg-line-2);
+  color: var(--rg-ink);
+  border-radius: var(--rg-radius-sm);
+}
+.inst-portal .inst-embedded.gb-portal.inst-campus .form-control::placeholder { color: var(--rg-faint); }
+.inst-portal .inst-embedded.gb-portal.inst-campus .form-control:focus,
+.inst-portal .inst-embedded.gb-portal.inst-campus .form-select:focus {
+  border-color: var(--rg-focus);
+  box-shadow: 0 0 0 3px var(--rg-ring);
+  outline: 0;
+}
+.inst-portal .inst-embedded.gb-portal.inst-campus .form-check-input {
+  background-color: var(--rg-surface);
+  border-color: var(--rg-line-2);
+}
+.inst-portal .inst-embedded.gb-portal.inst-campus .form-check-input:checked {
+  background-color: var(--rg-primary-btn);
+  border-color: var(--rg-primary-btn);
+}
+
 /* The desk sheet brings a 100dvh page frame; inside the console the page slot
    is already the page, exactly like the faculty desk's `.gb-embedded`. */
 .inst-portal .inst-embedded > :first-child { margin-top: 0; }
@@ -855,7 +898,7 @@
    as bare text. Both are pinned to the Registrar tokens here, for the embedded
    page slot only: the faculty desk keeps the sheet it has always had.
    -------------------------------------------------------------------------- */
-.inst-portal .inst-embedded.gb-portal .btn-primary {
+.inst-portal .inst-embedded.gb-portal.inst-campus .btn-primary {
   --bs-btn-color: #fff;
   --bs-btn-bg: var(--rg-primary-btn);
   --bs-btn-border-color: var(--rg-primary-btn);
@@ -870,7 +913,7 @@
   --bs-btn-disabled-border-color: var(--rg-primary-btn);
 }
 
-.inst-portal .inst-embedded.gb-portal .btn-outline {
+.inst-portal .inst-embedded.gb-portal.inst-campus .btn-outline {
   --bs-btn-color: var(--rg-ink);
   --bs-btn-bg: var(--rg-surface);
   --bs-btn-border-color: var(--rg-line-2);
@@ -885,7 +928,7 @@
   --bs-btn-disabled-border-color: var(--rg-line);
 }
 
-.inst-portal .inst-embedded.gb-portal .btn-quiet {
+.inst-portal .inst-embedded.gb-portal.inst-campus .btn-quiet {
   --bs-btn-color: var(--rg-muted);
   --bs-btn-bg: transparent;
   --bs-btn-border-color: transparent;
@@ -894,4 +937,117 @@
   --bs-btn-hover-border-color: var(--rg-line);
 }
 
-.inst-portal .inst-embedded.gb-portal .btn-danger-text { --bs-btn-color: var(--rg-bad); }
+.inst-portal .inst-embedded.gb-portal.inst-campus .btn-danger-text { --bs-btn-color: var(--rg-bad); }
+
+/* --------------------------------------------------------------------------
+   The School tools for a designation that does not teach.
+
+   Owner / director teach, so they live in the Gradebook every day and these
+   screens reading as the desk is right for them. A principal, coordinator or
+   administrator never opens the faculty desk at all — for those accounts the
+   desk's warm accents, ruled page head and display type were the last place
+   the campus theme stopped. `.inst-campus` (set by `InstitutionEmbeddedScreen`
+   from `designationTeaches`) turns the tools into console screens: the same
+   teal accent, the same page head and panel typography as every campus tab.
+   -------------------------------------------------------------------------- */
+
+.inst-portal .inst-embedded.gb-portal.inst-campus {
+  /* Links and focus: the desk sheet pins these to its own green and rust, and
+     they are not palette tokens, so the remap above cannot reach them. */
+  --bs-link-color-rgb: 14, 94, 97;
+  --bs-link-color: var(--rg-primary);
+  --bs-link-hover-color: var(--rg-primary-btn-hover);
+  --bs-focus-ring-color: var(--rg-ring);
+
+  /* Subject and priority tints: the desk sheet gives each subject its own
+     pastel, the campus palette has no per-subject hue. They collapse onto the
+     semantic ramp instead of inventing six colours the console never uses. */
+  --chem: var(--rg-warn);
+  --chem-soft: var(--rg-warn-soft);
+  --chem-ink: var(--rg-warn);
+  --phys: var(--rg-primary);
+  --phys-soft: var(--rg-primary-soft);
+  --phys-ink: var(--rg-primary);
+  --sci: var(--rg-good);
+  --sci-soft: var(--rg-good-soft);
+  --sci-ink: var(--rg-good);
+  --s1: var(--rg-warn-soft);
+  --s1-ink: var(--rg-warn);
+  --s2: var(--rg-bad-soft);
+  --s2-ink: var(--rg-bad);
+  --s3: var(--rg-surface-2);
+  --s3-ink: var(--rg-ink-2);
+  --s4: var(--rg-good-soft);
+  --s4-ink: var(--rg-good);
+  --s5: var(--rg-primary-soft);
+  --s5-ink: var(--rg-primary);
+
+}
+
+/* Page head: the console's, not the desk's. The desk draws ruled paper, a
+   bottom rule and a double accent line — its own letterhead, not a campus tab. */
+.inst-portal .inst-embedded.inst-campus .page-head {
+  padding: 0 0 4px;
+  border-bottom: 0;
+  background-image: none;
+}
+.inst-portal .inst-embedded.inst-campus .page-head::before,
+.inst-portal .inst-embedded.inst-campus .page-head::after { display: none; }
+
+/* The desk's display type: a 3rem medium serif title. A campus tab is 1.875rem
+   at 800 — this is the selector that actually wins the cascade, because
+   `.gb-portal .page-head h1` outranks `.inst-portal .page-title`. */
+.inst-portal .inst-embedded.inst-campus .page-head h1 {
+  font-family: var(--inst-font);
+  font-size: clamp(1.5rem, 1.25rem + .9vw, 1.875rem);
+  font-weight: 800;
+  letter-spacing: -.02em;
+  line-height: 1.2;
+  color: var(--rg-ink);
+}
+.inst-portal .inst-embedded.inst-campus .page-head h1 em {
+  font-style: normal;
+  color: inherit;
+}
+
+.inst-portal .inst-embedded.inst-campus .eyebrow {
+  margin: 0 0 4px;
+  font-size: .8125rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--rg-muted);
+}
+.inst-portal .inst-embedded.inst-campus .lede {
+  margin-top: 6px;
+  font-size: .875rem;
+  color: var(--rg-muted);
+  max-width: 68ch;
+}
+
+/* Cards: the console's panel scale, not the desk's 1.38rem display title. */
+.inst-portal .inst-embedded.inst-campus .card-title {
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -.005em;
+  line-height: 1.35;
+}
+.inst-portal .inst-embedded.inst-campus .card-eyebrow {
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--rg-muted);
+}
+.inst-portal .inst-embedded.inst-campus .card-desk { box-shadow: var(--rg-shadow-sm); }
+
+/* The two chips with literal colour pairs in the desk sheet: the rest read
+   subject/status tokens, which the block above already re-points. */
+.inst-portal .inst-embedded.inst-campus .chip-emerald {
+  background: var(--rg-good-soft);
+  color: var(--rg-good);
+}
+.inst-portal .inst-embedded.inst-campus .chip-marking {
+  background: var(--rg-warn-soft);
+  color: var(--rg-warn);
+}

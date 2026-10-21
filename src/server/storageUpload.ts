@@ -245,11 +245,12 @@ async function mayReadObject(
 }
 
 function noBackend(res: Response) {
+  // Deployment detail belongs in the log, not in a toast a teacher reads.
+  console.error('[storage] direct uploads unavailable — SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY must both be set');
   res.status(503).json({
     ok: false,
     code: 'BACKEND_NOT_CONFIGURED',
-    message:
-      'Direct uploads need SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY on the server. Set both, or upload a smaller file through the legacy endpoint.',
+    message: 'Direct uploads are unavailable right now. Try the smaller file upload instead.',
   });
 }
 
@@ -643,8 +644,8 @@ export function registerStorageUpload(app: Express, deps: StorageUploadDeps): vo
         ok: false,
         code: providerColumnMissing ? 'MIGRATION_MISSING' : 'LEDGER_UNAVAILABLE',
         message: providerColumnMissing
-          ? 'This deployment writes to ' + String(provider?.kind) + ', which needs migration 20261021170000_storage_object_provider.sql. Run supabase/RUN_PENDING_MIGRATIONS.sql and try again.'
-          : 'The storage ledger table is missing, so this upload cannot be counted. Apply supabase/migrations/20261021090000_storage_ledger.sql and try again.',
+          ? 'Uploads are paused until this school\'s storage is upgraded. An administrator can finish the pending update and try again.'
+          : 'Uploads are paused while the storage ledger is updated. An administrator can finish the pending update and try again.',
       });
       return;
     }

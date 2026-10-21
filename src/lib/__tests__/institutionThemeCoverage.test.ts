@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
+import { designationTeaches } from '../designations';
 
 /**
  * Guard: the campus console cannot slip back onto the old dark shell.
@@ -125,7 +126,7 @@ describe('institution console theme coverage', () => {
 
     const css = read('src/styles/institutionPortalExtras.css');
     expect(css).toContain('.inst-portal .inst-embedded.gb-portal');
-    const block = css.slice(css.indexOf('.inst-portal .inst-embedded.gb-portal'));
+    const block = css.slice(css.indexOf('.inst-portal .inst-embedded.gb-portal.inst-campus {'));
     const remap = block.slice(0, block.indexOf('/* The desk sheet brings'));
     // The embedded page must follow the console's dark mode, so its core
     // tokens may only point at the Registrar tokens — never at hex values.
@@ -136,6 +137,61 @@ describe('institution console theme coverage', () => {
     }
   });
 
+
+  it('gives the School tools the skin of the VIEWER, not of the screen', () => {
+    // The rule is the designations matrix, not a per-screen decision: a
+    // designation that teaches is faculty too and keeps the desk sheet; one
+    // that does not never sees it anywhere, so the tools wear the console.
+    for (const teaches of ['owner', 'teacher', 'director'] as const) {
+      expect(designationTeaches(teaches), `${teaches} lost the teaching desk`).toBe(true);
+    }
+    for (const campusOnly of ['principal', 'coordinator', 'administrator'] as const) {
+      expect(designationTeaches(campusOnly), `${campusOnly} was given the desk skin`).toBe(false);
+    }
+    // A legacy admin row with no designation reads as a principal, not a teacher.
+    expect(designationTeaches(undefined)).toBe(false);
+
+    const host = read('src/components/institution/InstitutionEmbeddedScreen.tsx');
+    expect(host).toContain("import { designationTeaches } from '../../lib/designations'");
+    expect(host).toMatch(/designationTeaches\(currentUser\?\.instituteDesignation\)/);
+    expect(host).toContain("' inst-campus'");
+
+    const css = read('src/styles/institutionPortalExtras.css');
+    // The campus tokens hang off the class, never off `.inst-embedded` alone —
+    // otherwise a teaching designation loses the desk it works in all day.
+    const base = css.slice(
+      css.indexOf('.inst-portal .inst-embedded.gb-portal {'),
+      css.indexOf('.inst-portal .inst-embedded.gb-portal.inst-campus {'),
+    );
+    expect(base.length).toBeGreaterThan(0);
+    expect(base, 'the shared host re-points palette tokens').not.toMatch(/^\s*--[a-z-]+:/m);
+    expect(css).toContain('.inst-portal .inst-embedded.gb-portal.inst-campus {');
+  });
+
+  it('re-points every desk token the School tools can read, except the rail they never draw', () => {
+    // The five bodies are token-driven, so "the campus theme covers them" is a
+    // countable claim: every palette name the desk sheet defines must be
+    // answered by the campus block. A new token added to the desk must not
+    // silently leak the paper palette into a principal's library.
+    const teacher = read('src/styles/teacherPortal.css');
+    const start = teacher.indexOf('\n.gb-portal {');
+    expect(start).toBeGreaterThan(-1);
+    const block = teacher.slice(start, teacher.indexOf('\n}', start));
+    const tokens = [...block.matchAll(/(--[a-z0-9-]+)\s*:/g)].map((m) => m[1]);
+    expect(tokens.length).toBeGreaterThan(60);
+
+    const css = read('src/styles/institutionPortalExtras.css');
+    const campus = new Set<string>();
+    for (const rule of css.matchAll(/\.inst-portal \.inst-embedded\.gb-portal\.inst-campus \{([^}]*)\}/g)) {
+      for (const token of rule[1].matchAll(/(--[a-z0-9-]+)\s*:/g)) campus.add(token[1]);
+    }
+
+    // `--side-*` paints the desk's own rail (the console has its own, and no
+    // embedded body renders a rail); `--ease` is motion, same in both skins.
+    const exempt = (token: string) => token.startsWith('--side-') || token === '--ease';
+    const missed = tokens.filter((token) => !campus.has(token) && !exempt(token));
+    expect(missed, `campus skin forgot: ${missed.join(', ')}`).toEqual([]);
+  });
 
   it('paints the sign-up wizard in the campus palette only for a school', () => {
     const page = read('src/components/auth/OnboardingPage.tsx');

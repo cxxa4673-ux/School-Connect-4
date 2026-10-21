@@ -431,6 +431,7 @@ Har step ke baad `tsc` + uske tests; commit step-wise usi branch pe, PR #… upd
 | 5 | School tools — Library, Book store, AI tools, Explore institutes, Institute profile | ✅ render **inside** the console (`gb-portal inst-embedded`), desk bodies, `--rg-*` remap, `?view=` deep links intact |
 | 6 | Dead jumps inside those tools (`Study / Meri Study`) | ✅ hidden when the viewer's own allowlist does not contain `study` |
 | 7 | Console account menu | ✅ Sign out added; the “Leave the campus console” item (pointed at `dashboard`, which an institute account cannot open) removed |
+| 8 | School-tools **skin** | ✅ follows the **designation**, not the screen: owner / teacher / director keep the desk sheet (`designationTeaches`), principal / coordinator / administrator get `.inst-campus` — campus tokens, campus page head, campus chips, Figtree |
 
 **Deliberately still dark:** the learner-only screens an admin can only reach by
 typing a URL (`?view=pyq`, `chat`, `forum`, `seller-panel`, the legal pages).
@@ -442,3 +443,33 @@ break it, not theme it.
 **Next, if asked:** those shared screens would need their own `gb-embedded`
 desk variants (the pattern used for the five School tools) before they can join
 `INSTITUTION_EMBEDDED_VIEWS`.
+
+### 12.1 School tools ka skin — kaun kya dekhta hai
+
+Ek hi body, do skin, aur faisla **viewer ki designation** se:
+
+| Designation | Teaching caps (`DESIGNATION_CAPS`) | School tools ka look |
+|---|---|---|
+| owner | T1–T5 | desk sheet (paper/cream) — ye unke roz ke tools hain |
+| teacher | T1–T5 | desk sheet — tuition ka malik teacher bhi isi me aata hai |
+| director | T1–T3 | desk sheet |
+| principal | — | **console skin** (`.inst-campus`) |
+| coordinator | — | console skin |
+| administrator | — | console skin |
+| legacy admin, `instituteDesignation` khaali | — | console skin (`designationOf` ⇒ `principal`) |
+
+Kaise: `InstitutionEmbeddedScreen` `designationTeaches(currentUser?.instituteDesignation)`
+dekhta hai aur `.inst-campus` tabhi lagata hai jab teaching role **na** ho.
+`.inst-campus` (in `institutionPortalExtras.css`) hi wo block hai jo `--rg-*`
+tokens re-point karta hai — plain `.inst-embedded` par kuch bhi re-point nahi
+hota, warna teaching designation apna desk kho deti.
+
+Us skin me jo cheezein alag se theek ki gayi (desk sheet unhe hard-code karti
+thi): page head ka letterhead, 3rem serif `h1`, `.eyebrow`/`.lede`/`.card-title`
+ka display scale, `.chip-emerald` + `.chip-marking` ke literal rang, Bootstrap
+inputs ka blue focus ring, `--bs-link-color-rgb`, aur 19 subject/pastel tokens
+(`--chem*`, `--phys*`, `--sci*`, `--s1…--s5`).
+
+Guards: `institutionThemeCoverage.test.ts` (source-level: class sirf teaching
+role par nahi lagta, plain `.inst-embedded` par koi token re-point nahi hota) +
+`institutionEmbeddedSkin.test.tsx` (render-level: saat designations).

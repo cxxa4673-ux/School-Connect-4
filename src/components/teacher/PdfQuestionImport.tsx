@@ -11,6 +11,7 @@ import {
   type ParsedQuestion,
 } from '../../lib/pdfQuestions';
 import { newId } from '../../lib/teacherRecords';
+import { forViewer, userFacingMessage } from '../../lib/userFacingError';
 import { Button } from '../ui/Button';
 
 /**
@@ -190,7 +191,13 @@ export const PdfQuestionImport: React.FC<PdfQuestionImportProps> = ({
       }
       runParse(extracted.text);
     } catch (err) {
-      setReadError((err as Error)?.message || 'The PDF could not be read.');
+      const raw = (err as Error)?.message || '';
+      setReadError(
+        forViewer(
+          raw,
+          userFacingMessage(raw, 'The PDF could not be read. Try another file, or paste the questions below.'),
+        ),
+      );
       setStage('pick');
     }
   };

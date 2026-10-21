@@ -51,6 +51,20 @@ const InstitutionTests: React.FC<{ studentId?: string | null; onClearScope?: () 
   const canManage = hasCampusCap(currentUser, 'C3');
   const batches = institution.batches || [];
 
+  // Papers reach students through a batch, so "no batches" is the one empty
+  // state on this screen that can be acted on. One element, two panels: the
+  // audience picker and the paper list both need it, and the button budget
+  // counts markup, not renders.
+  const createBatchAction = (
+    <button
+      type="button"
+      className="btn btn-primary btn-sm"
+      onClick={() => setCurrentView('institution-batches')}
+    >
+      Create a batch
+    </button>
+  );
+
   /**
    * One child's papers.
    *
@@ -214,17 +228,7 @@ const InstitutionTests: React.FC<{ studentId?: string | null; onClearScope?: () 
               // A campus with no batch can never see a paper: papers reach
               // students through batches. Saying so without a way to act left
               // the principal on a screen with nothing to click.
-              action={
-                (institution.batches || []).length === 0 ? (
-                  <button
-                    type="button"
-                    className="btn btn-primary btn-sm"
-                    onClick={() => setCurrentView('institution-batches')}
-                  >
-                    Create a batch
-                  </button>
-                ) : null
-              }
+              action={batches.length === 0 ? createBatchAction : null}
             />
           ) : (
             <div className="table-scroll">
@@ -354,7 +358,12 @@ const InstitutionTests: React.FC<{ studentId?: string | null; onClearScope?: () 
               }
             >
               {batches.length === 0 ? (
-                <EmptyState icon={Users} title="No batches yet" text="Create a batch before assigning papers." />
+                <EmptyState
+                  icon={Users}
+                  title="No batches yet"
+                  text="Create a batch before assigning papers."
+                  action={createBatchAction}
+                />
               ) : (
                 <div className="inst-stack" style={{ gap: 8 }}>
                   {batches.map((batch) => {

@@ -110,9 +110,9 @@ export const SyllabusMappingPanel: React.FC<SyllabusMappingPanelProps> = ({ onFl
                 >
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="text-sm font-medium text-slate-100">{row.text}</span>
-                    <span className="chip chip-quiet text-[11px]">{row.count} question{row.count === 1 ? '' : 's'}</span>
+                    <span className="chip chip-quiet text-xs">{row.count} question{row.count === 1 ? '' : 's'}</span>
                     <span
-                      className={`chip text-[11px] ${
+                      className={`chip text-xs ${
                         row.status === 'exact'
                           ? 'chip-emerald'
                           : row.status === 'suggested'
@@ -164,7 +164,7 @@ export const SyllabusMappingPanel: React.FC<SyllabusMappingPanelProps> = ({ onFl
                       Keep as it is
                     </Button>
                     {row.status === 'suggested' && (
-                      <span className="text-[11px] text-slate-500">
+                      <span className="text-xs text-slate-500">
                         <Sparkles className="inline w-3 h-3" aria-hidden="true" /> suggested, not applied
                       </span>
                     )}
