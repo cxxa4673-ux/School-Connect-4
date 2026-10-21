@@ -242,6 +242,11 @@ wahi component admin console me dark rehta hai, campus console me Registrar
 theme ka. Bridge ke saath `badge-*` / `notice-*` variants bhi define hue, jo
 screens pehle se emit kar rahe the par stylesheet me maujood nahi the.
 
+Account sheet (`ProfileModalDesk`) bhi cover hai: wahi component sab roles ke
+liye hai, isliye uske desk-tokens `.inst-modal-skin` ke andar Registrar palette
+pe re-point hote hain — class sirf `institution_admin` ke liye lagti hai, baaki
+roles ka sheet jaisa tha waisa hi rehta hai.
+
 ---
 
 ## 6. Data layer: sirf ek gap
