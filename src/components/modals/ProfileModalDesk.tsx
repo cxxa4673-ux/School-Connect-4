@@ -1,4 +1,5 @@
 import '../../styles/teacherPortalExtras.css';
+import '../../styles/institutionModalSkin.css';
 import { AffiliationPanel } from '../institution/AffiliationPanel';
 import { AccessibleDialog } from '../ui/AccessibleDialog';
 import { Button } from '../ui/Button';
@@ -827,7 +828,15 @@ export const ProfileModal: React.FC = () => {
           (tokens, type, colour) without the page-level paint of `.gb-portal`
           covering the scrim. The sheet renders outside the desk shell, so it
           cannot inherit those variables from there. */}
-      <div className="gb-portal contents" data-bs-theme={theme === 'dark' ? 'dark' : 'light'}>
+      {/* A campus admin opened this sheet from the Registrar console, so it
+          wears the same light palette as the console — otherwise the account
+          sheet is the one dark-green surface left on an otherwise light page.
+          This is a role check, not a theme change: the rest of the app keeps
+          the user's own appearance preference. */}
+      <div
+        className={`gb-portal contents${currentUser.role === 'institution_admin' ? ' inst-modal-skin' : ''}`}
+        data-bs-theme={currentUser.role === 'institution_admin' ? 'light' : theme === 'dark' ? 'dark' : 'light'}
+      >
       <AccessibleDialog
         aria-label="My School-Connect Profile"
         onClose={() => setIsProfileModalOpen(false)}

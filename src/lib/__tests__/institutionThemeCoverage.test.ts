@@ -87,6 +87,24 @@ describe('institution console theme coverage', () => {
     expect(joins).toContain('<InstitutionAffiliationPanel />');
   });
 
+
+  it('skins the account sheet only for a campus admin', () => {
+    const modal = read('src/components/modals/ProfileModalDesk.tsx');
+    expect(modal).toContain("currentUser.role === 'institution_admin' ? ' inst-modal-skin' : ''");
+
+    const sheet = read('src/styles/institutionModalSkin.css');
+    const stripped = sheet.replace(/\/\*[\s\S]*?\*\//g, '');
+    const selectors = [...stripped.matchAll(/([^{}]+)\{/g)]
+      .map((match) => match[1].trim())
+      .filter((selector) => selector && !selector.startsWith('@'));
+    expect(selectors.length).toBeGreaterThan(4);
+    for (const selector of selectors) {
+      for (const piece of selector.split(',')) {
+        expect(piece.trim(), `unscoped modal selector: ${piece.trim()}`).toContain('.inst-modal-skin');
+      }
+    }
+  });
+
   it('defines every status variant the console emits', () => {
     const css = read('src/styles/institutionPortalExtras.css');
     for (const variant of ['badge-good', 'badge-warn', 'badge-bad', 'badge-info', 'badge-soft']) {
