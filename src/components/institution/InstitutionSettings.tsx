@@ -8,7 +8,7 @@ import { SyllabusStudio } from '../admin/SyllabusStudio';
 import { BulkContentUpload } from '../admin/BulkContentUpload';
 import { QuestionBankManager } from '../admin/QuestionBankManager';
 import { SyllabusMappingPanel } from '../admin/SyllabusMappingPanel';
-import { AffiliationPanel } from '../institution/AffiliationPanel';
+import InstitutionAffiliationPanel from './InstitutionAffiliationPanel';
 import { InstitutionPageHead, Panel } from './InstitutionUi';
 
 type SettingsSection = 'profile' | 'exams' | 'syllabus' | 'bulk' | 'bank' | 'affiliation';
@@ -316,9 +316,7 @@ const InstitutionSettings: React.FC = () => {
 
       {section === 'affiliation' ? (
         <Panel title="Affiliation" id="inst-settings-affiliation-title" sub="Which campus this account is linked to.">
-          <div className="inst-legacy">
-            <AffiliationPanel />
-          </div>
+          <InstitutionAffiliationPanel />
         </Panel>
       ) : null}
     </div>

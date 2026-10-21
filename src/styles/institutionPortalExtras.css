@@ -181,90 +181,471 @@
 }
 
 .inst-portal .inst-timetable .tt-cell-edit:hover { color: var(--rg-primary); }
-
 /* --- the legacy bridge ---------------------------------------------------- *
- * The syllabus studio, bulk uploader, exam/class manager and question-bank
- * manager were written against the app's dark Tailwind shell. Re-skinning
- * 2 800 lines is its own piece of work; until then they sit inside a panel and
- * this block maps the slate palette onto the template's light surfaces so the
- * two do not share a screen looking like two different products.
+ * The syllabus studio, bulk uploader, exam/class manager, question-bank
+ * manager and chapter mapping were written against the app's dark Tailwind
+ * shell — navy cards, white headings, 2xl corners — and they are shared with
+ * the platform admin console. They keep their logic and their DOM; this block
+ * maps every utility they actually use onto the template's own tokens, so
+ * inside the campus console they read as ONE product: white surfaces,
+ * hairline borders, 10–14px corners, teal CTAs, Figtree type.
  *
- * Scoped to `.inst-legacy` on purpose: nothing outside this wrapper changes.
+ * Specificity discipline (this is why it works without touching the .tsx):
+ *   • the broad maps below are compound selectors (0,3,0);
+ *   • every structural rule — card, control, button — carries `[class]`, so it
+ *     is (0,3,1) and outranks the maps without !important ping-pong;
+ *   • the intent variants come last, so a cyan CTA beats the generic button.
+ *
+ * Scoped to `.inst-legacy` on purpose: the platform admin console still renders
+ * those same components on the dark shell and is untouched by any of this.
  */
 
-.inst-portal .inst-legacy .bg-slate-950,
-.inst-portal .inst-legacy .bg-slate-900 { background-color: var(--rg-surface) !important; }
+/* Surfaces — every slate fill, including the /40 … /95 opacity variants. */
+.inst-portal .inst-legacy [class*='bg-slate-9'],
+.inst-portal .inst-legacy [class*='bg-gray-9'],
+.inst-portal .inst-legacy [class*='bg-neutral-9'] {
+  background-color: var(--rg-surface) !important;
+}
 
-.inst-portal .inst-legacy .bg-slate-800,
-.inst-portal .inst-legacy .bg-slate-700 { background-color: #f4f7f8 !important; }
+.inst-portal .inst-legacy [class*='bg-slate-950'],
+.inst-portal .inst-legacy [class*='bg-slate-850'] {
+  background-color: var(--rg-surface-2) !important;
+}
 
-.inst-portal .inst-legacy .border-slate-800,
-.inst-portal .inst-legacy .border-slate-700 { border-color: var(--rg-line) !important; }
+.inst-portal .inst-legacy [class*='bg-slate-8'],
+.inst-portal .inst-legacy [class*='bg-gray-8'],
+.inst-portal .inst-legacy [class*='bg-neutral-8'] {
+  background-color: var(--rg-surface-2) !important;
+}
 
-.inst-portal .inst-legacy .text-white,
+/* The panel already draws the card — a legacy component's own <section> would
+ * be a card inside a card. Flatten the outermost one only. */
+.inst-portal .inst-legacy > section[class] {
+  background: transparent !important;
+  border-color: transparent !important;
+  padding: 0 !important;
+}
+
+/* Hover-only fills must stay hover-only (mapping them statically would paint a
+ * row grey from the start). */
+.inst-portal .inst-legacy [class*='hover:bg-slate-7']:hover,
+.inst-portal .inst-legacy [class*='hover:bg-slate-8']:hover {
+  background-color: var(--rg-surface-2) !important;
+}
+
+/* Hairlines. */
+.inst-portal .inst-legacy [class*='border-slate-'],
+.inst-portal .inst-legacy [class*='border-gray-'],
+.inst-portal .inst-legacy [class*='border-white/'] { border-color: var(--rg-line) !important; }
+
+/* Ink. */
+.inst-portal .inst-legacy [class*='text-white'],
 .inst-portal .inst-legacy .text-slate-100,
 .inst-portal .inst-legacy .text-slate-200 { color: var(--rg-ink) !important; }
 
 .inst-portal .inst-legacy .text-slate-300,
-.inst-portal .inst-legacy .text-slate-400,
-.inst-portal .inst-legacy .text-slate-500 { color: var(--rg-muted) !important; }
+.inst-portal .inst-legacy .text-slate-400 { color: var(--rg-ink-2) !important; }
 
-.inst-portal .inst-legacy .text-emerald-300,
-.inst-portal .inst-legacy .text-emerald-400 { color: #17704a !important; }
+.inst-portal .inst-legacy .text-slate-500,
+.inst-portal .inst-legacy .text-slate-600,
+.inst-portal .inst-legacy .text-slate-700 { color: var(--rg-muted) !important; }
 
-.inst-portal .inst-legacy .text-amber-200,
-.inst-portal .inst-legacy .text-amber-300,
-.inst-portal .inst-legacy .text-amber-400 { color: #8a5a10 !important; }
+/* Semantic accents, mapped onto the template's own triples. */
+.inst-portal .inst-legacy [class*='text-emerald-'],
+.inst-portal .inst-legacy [class*='text-green-'] { color: var(--rg-good) !important; }
 
-.inst-portal .inst-legacy .text-rose-300,
-.inst-portal .inst-legacy .text-rose-400 { color: #9d2b25 !important; }
+.inst-portal .inst-legacy [class*='text-amber-'],
+.inst-portal .inst-legacy [class*='text-yellow-'] { color: var(--rg-warn) !important; }
 
-.inst-portal .inst-legacy .text-indigo-300,
-.inst-portal .inst-legacy .text-indigo-400 { color: var(--rg-primary) !important; }
+.inst-portal .inst-legacy [class*='text-rose-'],
+.inst-portal .inst-legacy [class*='text-red-'] { color: var(--rg-bad) !important; }
 
-.inst-portal .inst-legacy input,
-.inst-portal .inst-legacy select,
-.inst-portal .inst-legacy textarea {
-  background-color: #fff !important;
+.inst-portal .inst-legacy [class*='text-indigo-'],
+.inst-portal .inst-legacy [class*='text-blue-'],
+.inst-portal .inst-legacy [class*='text-cyan-'],
+.inst-portal .inst-legacy [class*='text-sky-'],
+.inst-portal .inst-legacy [class*='text-teal-'],
+.inst-portal .inst-legacy [class*='text-violet-'],
+.inst-portal .inst-legacy [class*='text-purple-'] { color: var(--rg-primary) !important; }
+
+/* Tinted soft fills for notes and chips that used a /10 background. */
+.inst-portal .inst-legacy [class*='bg-emerald-5'],
+.inst-portal .inst-legacy [class*='bg-emerald-4'],
+.inst-portal .inst-legacy [class*='bg-green-5'] { background-color: var(--rg-good-soft) !important; }
+
+.inst-portal .inst-legacy [class*='bg-amber-5'],
+.inst-portal .inst-legacy [class*='bg-amber-4'],
+.inst-portal .inst-legacy [class*='bg-yellow-5'] { background-color: var(--rg-warn-soft) !important; }
+
+.inst-portal .inst-legacy [class*='bg-rose-5'],
+.inst-portal .inst-legacy [class*='bg-rose-4'],
+.inst-portal .inst-legacy [class*='bg-red-5'] { background-color: var(--rg-bad-soft) !important; }
+
+.inst-portal .inst-legacy [class*='bg-indigo-5'],
+.inst-portal .inst-legacy [class*='bg-blue-5'],
+.inst-portal .inst-legacy [class*='bg-cyan-5'],
+.inst-portal .inst-legacy [class*='bg-teal-5'],
+.inst-portal .inst-legacy [class*='bg-violet-5'] { background-color: var(--rg-primary-soft) !important; }
+
+/* Coloured hairlines keep their MEANING, softened for a light surface. */
+.inst-portal .inst-legacy [class*='border-emerald-'],
+.inst-portal .inst-legacy [class*='border-green-'] { border-color: color-mix(in srgb, var(--rg-good) 32%, transparent) !important; }
+
+.inst-portal .inst-legacy [class*='border-amber-'],
+.inst-portal .inst-legacy [class*='border-yellow-'] { border-color: color-mix(in srgb, var(--rg-warn) 32%, transparent) !important; }
+
+.inst-portal .inst-legacy [class*='border-rose-'],
+.inst-portal .inst-legacy [class*='border-red-'] { border-color: color-mix(in srgb, var(--rg-bad) 32%, transparent) !important; }
+
+.inst-portal .inst-legacy [class*='border-indigo-'],
+.inst-portal .inst-legacy [class*='border-blue-'],
+.inst-portal .inst-legacy [class*='border-cyan-'],
+.inst-portal .inst-legacy [class*='border-teal-'] { border-color: color-mix(in srgb, var(--rg-primary) 32%, transparent) !important; }
+
+/* Focus rings are drawn with Tailwind's --tw-ring-color, so set the variable. */
+.inst-portal .inst-legacy [class*='ring-emerald-'],
+.inst-portal .inst-legacy [class*='ring-green-'] { --tw-ring-color: var(--rg-good); }
+.inst-portal .inst-legacy [class*='ring-amber-'] { --tw-ring-color: var(--rg-warn); }
+.inst-portal .inst-legacy [class*='ring-rose-'],
+.inst-portal .inst-legacy [class*='ring-red-'] { --tw-ring-color: var(--rg-bad); }
+.inst-portal .inst-legacy [class*='ring-indigo-'],
+.inst-portal .inst-legacy [class*='ring-blue-'],
+.inst-portal .inst-legacy [class*='ring-cyan-'],
+.inst-portal .inst-legacy [class*='ring-teal-'] { --tw-ring-color: var(--rg-primary); }
+
+/* Gradients were the old shell's header glow — a light surface instead. */
+.inst-portal .inst-legacy [class*='bg-gradient'] {
+  background-image: none !important;
+  background-color: var(--rg-surface) !important;
+}
+
+/* A /950 accent chip (rose "danger zone" notes) is still a soft tint. */
+.inst-portal .inst-legacy [class*='bg-rose-9'],
+.inst-portal .inst-legacy [class*='bg-red-9'] { background-color: var(--rg-bad-soft) !important; }
+
+.inst-portal .inst-legacy [class*='bg-emerald-9'],
+.inst-portal .inst-legacy [class*='bg-green-9'] { background-color: var(--rg-good-soft) !important; }
+
+.inst-portal .inst-legacy [class*='bg-amber-9'],
+.inst-portal .inst-legacy [class*='bg-yellow-9'] { background-color: var(--rg-warn-soft) !important; }
+
+.inst-portal .inst-legacy [class*='bg-indigo-9'],
+.inst-portal .inst-legacy [class*='bg-blue-9'],
+.inst-portal .inst-legacy [class*='bg-cyan-9'],
+.inst-portal .inst-legacy [class*='bg-teal-9'] { background-color: var(--rg-primary-soft) !important; }
+
+/* Corners — the template's 14/10 scale, not Tailwind's 8/12/16 ramp. */
+.inst-portal .inst-legacy [class*='rounded-2xl'],
+.inst-portal .inst-legacy [class*='rounded-xl'] { border-radius: var(--rg-radius) !important; }
+
+.inst-portal .inst-legacy [class*='rounded-lg'],
+.inst-portal .inst-legacy [class*='rounded-md'] { border-radius: var(--rg-radius-sm) !important; }
+
+/* Type: the old screens shouted in uppercase; the template never does. */
+.inst-portal .inst-legacy h1,
+.inst-portal .inst-legacy h2,
+.inst-portal .inst-legacy h3,
+.inst-portal .inst-legacy h4 { color: var(--rg-ink) !important; font-weight: 700; }
+
+.inst-portal .inst-legacy [class*='uppercase'] { text-transform: none !important; letter-spacing: 0 !important; }
+.inst-portal .inst-legacy [class*='tracking-wide'],
+.inst-portal .inst-legacy [class*='tracking-wider'] { letter-spacing: 0 !important; }
+.inst-portal .inst-legacy .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+/* Shadows — the template's soft card shadow, never a coloured glow. */
+.inst-portal .inst-legacy [class*='shadow'] {
+  box-shadow: var(--rg-shadow-sm, 0 1px 2px rgba(15, 40, 45, .06)) !important;
+}
+
+/* Controls. `[class]` so these outrank the surface/border maps. */
+.inst-portal .inst-legacy input[class],
+.inst-portal .inst-legacy select[class],
+.inst-portal .inst-legacy textarea[class] {
+  background-color: var(--rg-surface) !important;
   color: var(--rg-ink) !important;
-  border-color: var(--rg-line) !important;
+  border: 1px solid var(--rg-line-2) !important;
+  border-radius: var(--rg-radius-sm) !important;
+  font-family: var(--inst-font);
+  font-size: .875rem;
+}
+
+.inst-portal .inst-legacy input[class]:focus,
+.inst-portal .inst-legacy select[class]:focus,
+.inst-portal .inst-legacy textarea[class]:focus {
+  border-color: var(--rg-focus) !important;
+  box-shadow: 0 0 0 3px var(--rg-ring) !important;
+  outline: none !important;
 }
 
 .inst-portal .inst-legacy input::placeholder,
-.inst-portal .inst-legacy textarea::placeholder { color: #94a3af !important; }
+.inst-portal .inst-legacy textarea::placeholder { color: var(--rg-faint) !important; }
+.inst-portal .inst-legacy input[type='file'] { padding: 8px; }
 
-.inst-portal .inst-legacy option { background: #fff; color: var(--rg-ink); }
+/* Buttons: one shape, colours by intent.
+ *
+ * The legacy screens set their own background on the button, so the rule is
+ * attribute-driven — a cyan/indigo/blue CTA is a primary button, emerald is a
+ * success button, rose is destructive, a transparent one is a ghost, and
+ * everything else falls back to the template's outline button. */
+.inst-portal .inst-legacy button[class] {
+  border-radius: var(--rg-radius-sm) !important;
+  font-family: var(--inst-font);
+  font-weight: 600 !important;
+  border: 1px solid var(--rg-line-2) !important;
+  background-color: var(--rg-surface) !important;
+  color: var(--rg-ink) !important;
+  transition: background-color .15s ease, color .15s ease, border-color .15s ease;
+}
 
-.inst-portal .inst-legacy .divide-slate-800 > :not([hidden]) ~ :not([hidden]) {
-  border-color: var(--rg-line) !important;
+.inst-portal .inst-legacy button[class]:hover { background-color: var(--rg-surface-2) !important; }
+
+.inst-portal .inst-legacy button[class*='bg-transparent'] {
+  background-color: transparent !important;
+  border-color: transparent !important;
+  color: var(--rg-ink-2) !important;
+}
+
+.inst-portal .inst-legacy button[class*='bg-transparent']:hover {
+  background-color: var(--rg-surface-2) !important;
+  color: var(--rg-primary) !important;
+}
+
+.inst-portal .inst-legacy button[class*='bg-cyan-6'],
+.inst-portal .inst-legacy button[class*='bg-indigo-6'],
+.inst-portal .inst-legacy button[class*='bg-blue-6'],
+.inst-portal .inst-legacy button[class*='bg-teal-6'] {
+  background-color: var(--rg-primary-btn) !important;
+  border-color: var(--rg-primary-btn) !important;
+  color: #fff !important;
+}
+
+.inst-portal .inst-legacy button[class*='bg-cyan-6']:hover,
+.inst-portal .inst-legacy button[class*='bg-indigo-6']:hover,
+.inst-portal .inst-legacy button[class*='bg-blue-6']:hover,
+.inst-portal .inst-legacy button[class*='bg-teal-6']:hover {
+  background-color: var(--rg-primary-btn-hover) !important;
+}
+
+.inst-portal .inst-legacy button[class*='bg-emerald-6'],
+.inst-portal .inst-legacy button[class*='bg-green-6'] {
+  background-color: var(--rg-good-fill) !important;
+  border-color: var(--rg-good-fill) !important;
+  color: #fff !important;
+}
+
+.inst-portal .inst-legacy button[class*='bg-rose-6'],
+.inst-portal .inst-legacy button[class*='bg-red-6'] {
+  background-color: var(--rg-bad-fill) !important;
+  border-color: var(--rg-bad-fill) !important;
+  color: #fff !important;
+}
+
+.inst-portal .inst-legacy button[class*='bg-amber-6'],
+.inst-portal .inst-legacy button[class*='bg-yellow-6'] {
+  background-color: var(--rg-warn-fill) !important;
+  border-color: var(--rg-warn-fill) !important;
+  color: var(--rg-accent-ink) !important;
+}
+
+/* Selected chips / segmented controls in the studios. */
+.inst-portal .inst-legacy button[aria-pressed='true'],
+.inst-portal .inst-legacy button[aria-selected='true'] {
+  background-color: var(--rg-primary-soft) !important;
+  border-color: var(--rg-primary) !important;
+  color: var(--rg-primary) !important;
+}
+
+.inst-portal .inst-legacy button:disabled { opacity: .55 !important; cursor: not-allowed !important; }
+
+/* Tables the studios render inline. */
+.inst-portal .inst-legacy table { width: 100%; border-collapse: collapse; font-size: .8125rem; }
+
+.inst-portal .inst-legacy thead th {
+  text-align: left;
+  font-size: .7188rem;
+  font-weight: 800;
+  color: var(--rg-muted);
+  text-transform: none;
+  letter-spacing: .02em;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--rg-line);
+  background: var(--rg-surface-2);
+}
+
+.inst-portal .inst-legacy tbody td { padding: 8px 10px; border-bottom: 1px solid var(--rg-line); color: var(--rg-ink); }
+.inst-portal .inst-legacy tbody tr:hover td { background: var(--rg-surface-2); }
+
+/* Code / summary blocks keep their monospace but stop looking like a terminal. */
+.inst-portal .inst-legacy pre,
+.inst-portal .inst-legacy code {
+  background: var(--rg-surface-2) !important;
+  color: var(--rg-ink) !important;
+  border: 1px solid var(--rg-line) !important;
+  border-radius: var(--rg-radius-sm) !important;
+}
+
+/* Progress tracks (bulk upload) — teal on a hairline rail. */
+.inst-portal .inst-legacy progress { accent-color: var(--rg-primary); }
+
+/* Scroll areas inside the studios. */
+.inst-portal .inst-legacy [class*='overflow-x-auto'],
+.inst-portal .inst-legacy [class*='overflow-y-auto'] { scrollbar-color: var(--rg-line-2) transparent; }
+
+/* --------------------------------------------------------------------------
+ * Badges.
+ *
+ * The screens have been emitting `badge-good` / `badge-warn` / `badge-soft`
+ * since the first pass, but nothing defined them — a paper marked "published"
+ * and one marked "draft" rendered as the same grey word. (Bootstrap's own
+ * `.badge` only paints a neutral pill.) Defined here once, for every screen.
+ * ------------------------------------------------------------------------ */
+.inst-portal .badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: .75rem;
+  font-weight: 700;
+  line-height: 1.4;
+  white-space: nowrap;
+  border: 1px solid transparent;
+}
+
+.inst-portal .badge-good { background: var(--rg-good-soft); color: var(--rg-good); border-color: color-mix(in srgb, var(--rg-good) 22%, transparent); }
+.inst-portal .badge-warn { background: var(--rg-warn-soft); color: var(--rg-warn); border-color: color-mix(in srgb, var(--rg-warn) 22%, transparent); }
+.inst-portal .badge-bad  { background: var(--rg-bad-soft);  color: var(--rg-bad);  border-color: color-mix(in srgb, var(--rg-bad) 22%, transparent); }
+.inst-portal .badge-info { background: var(--rg-info-soft); color: var(--rg-info); border-color: color-mix(in srgb, var(--rg-info) 22%, transparent); }
+.inst-portal .badge-soft { background: var(--rg-neutral-soft); color: var(--rg-muted); border-color: var(--rg-line); }
+
+/* --------------------------------------------------------------------------
+ * Join requests / listing helpers
+ * ------------------------------------------------------------------------ */
+.inst-portal .inst-request-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--rg-line);
+  border-radius: var(--rg-radius-sm);
+  background: var(--rg-surface);
+}
+
+.inst-portal .inst-request-who { flex: 1 1 auto; min-width: 0; display: grid; gap: 2px; }
+
+.inst-portal .inst-request-note {
+  margin-top: 4px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: var(--rg-surface-2);
+  color: var(--rg-ink-2);
+  font-size: .8125rem;
+  line-height: 1.35;
+}
+
+.inst-portal .inst-chip-row { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.inst-portal .inst-fact-list { display: grid; gap: 8px; margin: 0; }
+
+.inst-portal .inst-fact-list > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--rg-line);
+}
+
+.inst-portal .inst-fact-list > div:last-child { border-bottom: 0; padding-bottom: 0; }
+
+.inst-portal .inst-fact-list dt { font-size: .8125rem; color: var(--rg-muted); }
+.inst-portal .inst-fact-list dd { margin: 0; font-size: .8125rem; font-weight: 600; color: var(--rg-ink); text-align: right; }
+
+.inst-portal .inst-quote {
+  margin: 0;
+  padding: 10px 14px;
+  border-left: 3px solid var(--rg-primary);
+  background: var(--rg-primary-soft);
+  color: var(--rg-ink);
+  border-radius: 0 var(--rg-radius-sm) var(--rg-radius-sm) 0;
+  font-size: .875rem;
+}
+
+.inst-portal .inst-muted-strong { color: var(--rg-ink-2); font-weight: 600; }
+
+.inst-portal .inst-verified-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: var(--rg-muted);
 }
 
 /* --------------------------------------------------------------------------
- * Form notes: one line of feedback under a control.
+ * Status banners.
  *
- * The template ships `.form-note` as a neutral grey box; the campus screens
- * use it for both outcomes ("Batch renamed", "That ID is not on the roster"),
- * so the two variants are tinted rather than invented per screen.
+ * The template's `.notice` is a list ROW (announcement feed): no background, a
+ * hairline underneath. The console had started using it as a banner —
+ * `notice notice-ok` / `notice-bad` — which meant a saved draft and a failed
+ * save looked identical. The variants below keep the template's row intact and
+ * only style the boxed form the screens ask for.
  * ------------------------------------------------------------------------ */
-.inst-portal .form-note.is-ok {
-  background: #e8f5ee;
-  color: #17704a;
+.inst-portal .notice.notice-ok,
+.inst-portal .notice.notice-bad,
+.inst-portal .notice.notice-warn {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid transparent;
+  border-radius: var(--rg-radius-sm);
+  font-size: .8125rem;
+  font-weight: 600;
+  line-height: 1.45;
 }
 
-.inst-portal .form-note.is-bad {
-  background: #fdeceb;
-  color: #9d2b25;
-}
-
-/* Toast-style banner at the top of a screen (`.notice` from the template). */
 .inst-portal .notice.notice-ok {
-  background: #e8f5ee;
-  border-color: #bfe3cf;
-  color: #17704a;
+  background: var(--rg-good-soft);
+  border-color: color-mix(in srgb, var(--rg-good) 25%, transparent);
+  color: var(--rg-good);
 }
 
 .inst-portal .notice.notice-bad {
-  background: #fdeceb;
-  border-color: #f3c6c2;
-  color: #9d2b25;
+  background: var(--rg-bad-soft);
+  border-color: color-mix(in srgb, var(--rg-bad) 25%, transparent);
+  color: var(--rg-bad);
+}
+
+.inst-portal .notice.notice-warn {
+  background: var(--rg-warn-soft);
+  border-color: color-mix(in srgb, var(--rg-warn) 25%, transparent);
+  color: var(--rg-warn);
+}
+
+.inst-portal .form-note.is-good {
+  background: var(--rg-good-soft);
+  color: var(--rg-good);
+}
+
+.inst-portal .form-note.is-bad {
+  background: var(--rg-bad-soft);
+  color: var(--rg-bad);
+}
+
+/* Two even columns inside a panel, collapsing on narrow screens. */
+.inst-portal .inst-grid-2 {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 768px) {
+  .inst-portal .inst-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* A refresh icon that keeps turning while a request is in flight. */
+.inst-portal .spin { animation: inst-spin 1s linear infinite; }
+@keyframes inst-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .inst-portal .spin { animation: none; }
 }
