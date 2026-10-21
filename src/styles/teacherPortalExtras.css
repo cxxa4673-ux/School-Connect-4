@@ -1945,3 +1945,12 @@
 .gb-portal .gb-submission { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; max-width: 220px; }
 .gb-portal .gb-submission .btn-quiet { padding-left: 8px; padding-right: 10px; }
 .gb-portal .gb-submission .cell-sub { white-space: normal; overflow-wrap: anywhere; }
+
+/* ---------- Topbar cluster: never squeeze the last control off-screen ----------
+   `.topbar-end` is `margin-left: auto` and every child is `flex: none`. As a
+   shrinkable flex item it could be compressed below its content once the batch
+   selector and the search box claimed space — the account avatar then hung
+   past the right edge. The search is the only thing allowed to shrink. */
+.gb-portal .topbar-end { flex: none; min-width: 0; }
+.gb-portal .topbar-search { min-width: 0; }
+.gb-portal .account-menu { max-width: calc(100vw - 24px); }

@@ -1600,3 +1600,37 @@
   .inst-portal .tt-frame { overflow: visible; }
   .inst-portal .tt-table { min-width: 0; }
 }
+
+/* ------------------------------------------------------------------------
+   Shell robustness — the topbar cluster and its menus
+
+   Two defects came out of one missing rule:
+
+   1. The console has no Bootstrap JS, so `data-bs-popper` is never written.
+      `.dropdown-menu` is `position:absolute` and `.dropdown-menu-end` only
+      sets `right:0` under `[data-bs-popper]` — without it the menu stayed at
+      its static position, which starts at the 42px avatar button. A 260px
+      account menu therefore opened past the right edge of the window
+      ("profile icon bahar ja raha hai").
+   2. `.topbar-actions` was a shrinkable flex item whose children are all
+      `flex:none`. With a long institute name it was squeezed and the avatar
+      was clipped at the edge.
+
+   The menus are anchored to their own button, the account cluster never
+   shrinks, and a long name is ellipsised instead of pushing the row wider.
+   ------------------------------------------------------------------------ */
+.inst-portal .topbar .dropdown { position: relative; }
+.inst-portal .topbar .dropdown-menu {
+  top: calc(100% + 6px);
+  right: 0;
+  left: auto;
+  z-index: 1035;
+  max-width: calc(100vw - 24px);
+}
+.inst-portal .topbar-actions { flex: none; min-width: 0; }
+.inst-portal .user-btn { min-width: 0; }
+.inst-portal .user-text { min-width: 0; max-width: 14rem; }
+.inst-portal .user-name,
+.inst-portal .user-role { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.inst-portal .avatar { overflow: hidden; }
+.inst-portal .avatar img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
